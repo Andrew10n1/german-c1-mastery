@@ -448,6 +448,11 @@ internal fun FortschrittWerkzeugeCard(onOpenTool: (String) -> Unit) {
             onClick = { onOpenTool(com.example.ROUTE_WORT_SICHTUNGEN) },
         )
         FortschrittToolRow(
+            title = "Prüfungstraining",
+            subtitle = "Lesen und Hören im Prüfungsformat, mit Erklärung zu jeder Antwort",
+            onClick = { onOpenTool(com.example.ROUTE_EXAM_TRAINING) },
+        )
+        FortschrittToolRow(
             title = "Diktat",
             subtitle = "Schreib, was du hörst, Wort für Wort geprüft",
             onClick = { onOpenTool(com.example.ROUTE_DIKTAT) },

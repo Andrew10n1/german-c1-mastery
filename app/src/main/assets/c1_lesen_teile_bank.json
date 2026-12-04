@@ -1,0 +1,1079 @@
+{
+ "format": "Goethe C1 Lesen Teile 2-4 – Trainingssimulation",
+ "noticeDe": "Übungsbank im Format der Goethe-C1-Lesen-Teile 2 bis 4 (Satzergänzung, Multiple Choice, Zuordnung). Simulation des Prüfungsformats, kein Original-Prüfungsmaterial. Alle Texte sind eigens verfasste, fiktive Lerntexte.",
+ "reviewStatus": "machine-reviewed 4 Dec 2026 (Instinct); human German review pending",
+ "tasks": [
+  {
+   "id": "lesen_t3_mc_01",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "BUSINESS_CORPORATE",
+   "titleDe": "Die Vier-Tage-Woche im Mittelstand",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "Als die Maschinenbaufirma Hartmann & Söhne im vergangenen Jahr die Vier-Tage-Woche einführte, rechnete die Geschäftsführung mit Widerstand aus der Produktion. Tatsächlich kam die Skepsis zunächst aus einer anderen Richtung: Mehrere Abteilungsleiter befürchteten, die Kunden würden den freien Freitag als mangelnde Erreichbarkeit auslegen. Um dem vorzubeugen, wurde ein rotierender Bereitschaftsdienst eingerichtet, der nach Angaben der Personalleiterin kaum in Anspruch genommen wird. Die Fehlzeiten sind seither um ein Fünftel gesunken, die Zahl der Bewerbungen hat sich verdoppelt. Gleichwohl räumt die Geschäftsführung ein, dass sich die Bilanz erst nach einigen Jahren abschließend beurteilen lasse, zumal die Auftragslage im Berichtszeitraum ungewöhnlich günstig gewesen sei. Offen bleibe auch, ob das Modell in der Fertigung mit ihren starren Schichtplänen ebenso gut funktioniere wie in der Verwaltung.",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_01_q1",
+     "stemDe": "Woher kam die erste Skepsis gegenüber der Vier-Tage-Woche?",
+     "options": [
+      "Aus der Produktion.",
+      "Von einigen Abteilungsleitern.",
+      "Von den Kunden.",
+      "Von der Personalleiterin."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Der Text sagt, die Skepsis sei „aus einer anderen Richtung“ gekommen als aus der Produktion: Abteilungsleiter fürchteten, Kunden könnten den freien Freitag als mangelnde Erreichbarkeit verstehen. Die Kunden selbst äußern sich nicht."
+    },
+    {
+     "id": "lesen_t3_mc_01_q2",
+     "stemDe": "Wie wirkt sich der Bereitschaftsdienst laut Text aus?",
+     "options": [
+      "Er wird selten genutzt.",
+      "Er hat die Fehlzeiten gesenkt.",
+      "Er hat Bewerbungen verdoppelt.",
+      "Er musste wieder abgeschafft werden."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "„kaum in Anspruch genommen“ bedeutet: Er wird selten genutzt. Fehlzeiten und Bewerbungen werden im Text nicht auf den Bereitschaftsdienst zurückgeführt."
+    },
+    {
+     "id": "lesen_t3_mc_01_q3",
+     "stemDe": "Warum hält sich die Geschäftsführung mit einem abschließenden Urteil zurück?",
+     "options": [
+      "Die Fehlzeiten sind nur kurz gesunken.",
+      "Die Kunden haben sich beschwert.",
+      "Die gute Auftragslage könnte das Ergebnis verzerren.",
+      "Die Verwaltung hat das Modell abgelehnt."
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Der Text nennt die „ungewöhnlich günstige“ Auftragslage als Grund, die Bilanz nicht schon jetzt abschließend zu beurteilen. Beschwerden und eine Ablehnung kommen nicht vor."
+    }
+   ]
+  },
+  {
+   "id": "lesen_t2_satz_01",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "SCIENCE_TECHNOLOGY",
+   "titleDe": "Warum Stadtbäume Wasser brauchen",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "In vielen Städten leiden Straßenbäume unter den heißen und trockenen Sommern. [1] Der Boden unter dem Asphalt ist stark verdichtet, sodass Regenwasser kaum bis zu den Wurzeln gelangt. [2] Mehrere Kommunen setzen deshalb auf sogenannte Schwammstadt-Konzepte. [3] Erste Auswertungen zeigen, dass die Bäume an solchen Standorten deutlich seltener absterben. Ob sich der höhere Aufwand langfristig lohnt, wollen die Stadtplaner in den kommenden Jahren untersuchen.",
+   "pool": [
+    "Dabei wird das Regenwasser von Dächern und Straßen aufgefangen und in unterirdischen Speichern für die Wurzeln bereitgehalten.",
+    "Hinzu kommt, dass viele Bäume ohnehin zu eng gepflanzt wurden.",
+    "Das Problem liegt dabei weniger in der Hitze als im Wassermangel am Wurzelwerk.",
+    "Die Kosten dafür trägt in der Regel der Bund.",
+    "Fachleute warnen außerdem vor einer Überdüngung durch Streusalz."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_01_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 2,
+     "explanationDe": "Der Satz greift „leiden unter Hitze und Trockenheit“ auf und verengt das Problem auf den Wassermangel; der folgende Satz erklärt ihn mit dem verdichteten Boden."
+    },
+    {
+     "id": "lesen_t2_satz_01_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 1,
+     "explanationDe": "„Hinzu kommt“ ergänzt eine weitere Ursache, die zur Beschreibung des Standorts passt. Der Satz davor nennt den verdichteten Boden, danach beginnt die Lösung mit „deshalb“."
+    },
+    {
+     "id": "lesen_t2_satz_01_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 0,
+     "explanationDe": "„Dabei“ erklärt das Schwammstadt-Konzept aus dem vorigen Satz. Erst danach folgt das Ergebnis („an solchen Standorten“)."
+    }
+   ]
+  },
+  {
+   "id": "lesen_t3_mc_02",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "SCIENCE_TECHNOLOGY",
+   "titleDe": "Ein Algorithmus im Rathaus",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "Die Stadt Altenfeld erprobt seit dem Frühjahr ein Programm, das Bauanträge vorsortiert. Es prüft, ob die Unterlagen vollständig sind, und leitet einfache Fälle direkt an die zuständigen Sachbearbeiter weiter. Nach Angaben der Verwaltung hat sich die durchschnittliche Wartezeit von elf auf sieben Wochen verkürzt. Der Personalrat sieht die Entwicklung dennoch kritisch: Er befürchtet, dass Mitarbeiter künftig nur noch Fehler des Systems korrigieren und ihr Fachwissen verlieren. Die Verwaltung widerspricht und betont, das Programm entscheide nie selbst, sondern sortiere lediglich. Unklar ist bislang, wie das System mit ungewöhnlichen Anträgen umgeht, etwa mit Umbauten an denkmalgeschützten Gebäuden. Dazu soll im Herbst eine unabhängige Auswertung vorliegen, deren Ergebnis darüber entscheiden wird, ob das Projekt auf weitere Ämter ausgeweitet wird. Bis dahin bleibt es bei der Testphase in zwei Abteilungen. Bürgerinitiativen fordern zudem, dass die Stadt offenlegt, nach welchen Kriterien das Programm sortiert, und dass Antragsteller erfahren, wann ein Mensch ihren Fall prüft. Die Verwaltung hat angekündigt, eine entsprechende Information auf ihrer Internetseite zu veröffentlichen.",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_02_q1",
+     "stemDe": "Was leistet das Programm laut Text?",
+     "options": [
+      "Es genehmigt einfache Bauanträge selbstständig.",
+      "Es prüft Unterlagen und leitet einfache Fälle weiter.",
+      "Es ersetzt Sachbearbeiter in zwei Abteilungen.",
+      "Es berät Antragsteller bei Umbauten."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Das Programm prüft die Vollständigkeit und leitet einfache Fälle weiter. Dass es selbst genehmigt, bestreitet die Verwaltung ausdrücklich."
+    },
+    {
+     "id": "lesen_t3_mc_02_q2",
+     "stemDe": "Wovor warnt der Personalrat?",
+     "options": [
+      "Vor längeren Wartezeiten.",
+      "Vor einem Verlust an Fachwissen der Beschäftigten.",
+      "Vor höheren Kosten für die Stadt.",
+      "Vor Beschwerden von Antragstellern."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Der Personalrat fürchtet, Mitarbeiter würden nur noch Fehler korrigieren und ihr Fachwissen verlieren. Über Kosten oder Beschwerden steht nichts im Text."
+    },
+    {
+     "id": "lesen_t3_mc_02_q3",
+     "stemDe": "Wovon hängt eine Ausweitung des Projekts ab?",
+     "options": [
+      "Von der Zustimmung des Personalrats.",
+      "Von einer unabhängigen Auswertung im Herbst.",
+      "Von der Zahl der Bauanträge.",
+      "Von der Entscheidung des Denkmalschutzes."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Die Auswertung im Herbst soll darüber entscheiden. Der Personalrat hat laut Text kein Vetorecht."
+    }
+   ]
+  },
+  {
+   "id": "lesen_t3_mc_03",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "PSYCHOLOGY_SOCIETY",
+   "titleDe": "Nachbarschaft ohne Zaun",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "Wer in der Siedlung Lindenhof wohnt, kennt das Phänomen: Die Gärten sind nicht durch Zäune getrennt, sondern durch niedrige Hecken oder gar nichts. Die Architektin, die das Viertel vor zwanzig Jahren plante, wollte damit zufällige Begegnungen fördern. Eine Befragung unter den Bewohnern zeigt, dass diese Rechnung zum Teil aufgeht: Drei Viertel kennen mindestens fünf Nachbarn mit Namen, in vergleichbaren Siedlungen mit Zäunen sind es deutlich weniger. Andererseits berichten viele von Konflikten, die in der Folge entstanden, etwa wegen spielender Kinder oder abgestellter Fahrräder. Interessant ist, dass die Zufriedenheit dennoch hoch ist. Soziologen erklären das damit, dass offene Grenzen zwar mehr Anlass zum Streit, aber auch mehr Gelegenheiten zur Klärung bieten. Ob sich das Modell auf Neubaugebiete übertragen lässt, sei offen, da in Lindenhof viele Familien seit Jahrzehnten wohnen und sich kennen. Die Stadtverwaltung will die Ergebnisse nutzen, um bei der Planung künftiger Wohngebiete Beratungsangebote für Konfliktfälle einzurichten. Ein Nachbarschaftsverein bietet bereits heute regelmäßige Treffen im Gemeindehaus an, die von vielen Bewohnern besucht werden.",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_03_q1",
+     "stemDe": "Was wollte die Architektin mit der Gestaltung erreichen?",
+     "options": [
+      "Mehr Privatsphäre für jede Familie.",
+      "Mehr zufällige Begegnungen.",
+      "Geringere Baukosten.",
+      "Weniger Konflikte unter Nachbarn."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Sie wollte zufällige Begegnungen fördern. Konflikte waren nicht das Ziel, sondern eine Folge."
+    },
+    {
+     "id": "lesen_t3_mc_03_q2",
+     "stemDe": "Was zeigt die Befragung?",
+     "options": [
+      "Die meisten Bewohner streiten häufig.",
+      "Viele Bewohner kennen mehrere Nachbarn mit Namen.",
+      "Die Bewohner wünschen sich Zäune.",
+      "Die Siedlung ist unbeliebt."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Drei Viertel kennen mindestens fünf Nachbarn. Dass Bewohner Zäune wünschen, steht nicht im Text."
+    },
+    {
+     "id": "lesen_t3_mc_03_q3",
+     "stemDe": "Warum bleibt die Zufriedenheit nach Ansicht der Soziologen hoch?",
+     "options": [
+      "Es gibt keine Konflikte.",
+      "Offene Grenzen bieten auch mehr Gelegenheit, Streit zu klären.",
+      "Die Bewohner ziehen selten um.",
+      "Die Hecken sind gepflegt."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Die Soziologen sagen, offene Grenzen böten mehr Anlass zum Streit, aber auch mehr Gelegenheiten zur Klärung."
+    },
+    {
+     "id": "lesen_t3_mc_03_q4",
+     "stemDe": "Warum ist die Übertragbarkeit auf Neubaugebiete unklar?",
+     "options": [
+      "Viele Bewohner von Lindenhof wohnen schon lange dort und kennen sich.",
+      "Neubaugebiete sind zu teuer.",
+      "Es gibt dort keine Architekten.",
+      "Die Befragung war zu klein."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Der Text nennt als Grund, dass in Lindenhof viele Familien seit Jahrzehnten wohnen."
+    }
+   ]
+  },
+  {
+   "id": "lesen_t3_mc_04",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "BUSINESS_CORPORATE",
+   "titleDe": "Lieferketten im Wandel",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "Lange galt es als Gebot der Vernunft, Bauteile dort einzukaufen, wo sie am billigsten sind. Die Pandemie und mehrere Hafenblockaden haben dieses Prinzip erschüttert. Viele Industriebetriebe halten heute größere Lagerbestände vor und beziehen wichtige Komponenten von mindestens zwei Anbietern. Die Kosten dafür sind erheblich, denn gebundenes Kapital und Lagerflächen belasten die Bilanz. Betriebswirte sprechen vom Gegensatz zwischen Effizienz und Widerstandsfähigkeit. Ein mittelständischer Zulieferer aus Süddeutschland berichtet, er habe die Zahl seiner Lieferanten verdoppelt, zahle dafür aber im Schnitt acht Prozent mehr. Dennoch sei er überzeugt, dass sich die Mehrkosten rechnen, sobald es wieder zu einem Engpass komme. Andere Firmen setzen darauf, Produktion näher an die Kunden zu verlagern, stoßen dabei jedoch auf Fachkräftemangel und hohe Löhne. Einen Königsweg gebe es nicht, meint die Branchenexpertin. Gewerkschaften weisen darauf hin, dass größere Lager auch neue Arbeitsplätze schaffen können, während Umweltverbände zu bedenken geben, dass zusätzliche Transporte die Klimabilanz verschlechtern. Die Debatte dürfte die Branche noch einige Jahre beschäftigen.",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_04_q1",
+     "stemDe": "Wie haben sich die Einkaufsstrategien verändert?",
+     "options": [
+      "Es wird nur noch beim billigsten Anbieter gekauft.",
+      "Wichtige Teile kommen häufiger von mehreren Anbietern.",
+      "Lager werden grundsätzlich abgeschafft.",
+      "Die Produktion wurde ins Ausland verlegt."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Viele beziehen wichtige Komponenten von mindestens zwei Anbietern. Das Gegenteil, nur der billigste Anbieter, galt früher."
+    },
+    {
+     "id": "lesen_t3_mc_04_q2",
+     "stemDe": "Was meint der Begriff vom Gegensatz zwischen Effizienz und Widerstandsfähigkeit?",
+     "options": [
+      "Ein effizienter Betrieb ist automatisch robust.",
+      "Größere Sicherheit kostet in der Regel zusätzlich.",
+      "Lagerhaltung verbessert die Bilanz.",
+      "Widerstandsfähigkeit ist nicht messbar."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Der Text beschreibt, dass Lager und mehrere Lieferanten Geld binden und die Bilanz belasten."
+    },
+    {
+     "id": "lesen_t3_mc_04_q3",
+     "stemDe": "Wie begründet der Zulieferer seine Entscheidung?",
+     "options": [
+      "Er erhält dadurch Rabatte.",
+      "Er erwartet, dass sich die Mehrkosten bei einem Engpass lohnen.",
+      "Er wollte Fachkräfte gewinnen.",
+      "Er wurde dazu gesetzlich verpflichtet."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Er ist überzeugt, dass sich die Mehrkosten rechnen, sobald ein Engpass kommt."
+    }
+   ]
+  },
+  {
+   "id": "lesen_t3_mc_05",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "SCIENCE_TECHNOLOGY",
+   "titleDe": "Schlaf und Gedächtnis",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "Dass Schlaf für das Lernen wichtig ist, gilt unter Fachleuten als gesichert. Strittig ist, welche Phase des Schlafs welche Art von Erinnerung festigt. Eine neue Studie an Studierenden legt nahe, dass die Tiefschlafphase vor allem Faktenwissen stabilisiert, während der Traumschlaf eher bei der Verknüpfung von Gelerntem hilft. Die Teilnehmer lernten abends eine Liste von Fachbegriffen und sollten am nächsten Morgen sowohl die Begriffe wiedergeben als auch neue Zusammenhänge erkennen. Wer in der Nacht gestört wurde, schnitt bei beiden Aufgaben schlechter ab, die Einbußen waren beim Erkennen von Zusammenhängen jedoch größer. Die Autoren warnen davor, die Ergebnisse zu verallgemeinern: Die Gruppe war klein und bestand ausschließlich aus jungen Erwachsenen. Praktische Empfehlungen, etwa vor Prüfungen auf bestimmte Schlafzeiten zu achten, ließen sich daraus noch nicht ableiten. Ein Folgeprojekt soll nun untersuchen, ob sich die Ergebnisse bei älteren Erwachsenen und bei Schichtarbeitern wiederholen lassen. Dafür werden rund zweihundert Freiwillige gesucht, die ihren Schlaf über mehrere Wochen mit einem Armband aufzeichnen.",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_05_q1",
+     "stemDe": "Worüber sind sich Fachleute einig?",
+     "options": [
+      "Welche Schlafphase für Fakten zuständig ist.",
+      "Dass Schlaf für das Lernen bedeutsam ist.",
+      "Dass Traumschlaf überflüssig ist.",
+      "Wie lange man vor Prüfungen schlafen soll."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Gesichert ist laut Text nur, dass Schlaf wichtig fürs Lernen ist; die Rolle der Phasen ist strittig."
+    },
+    {
+     "id": "lesen_t3_mc_05_q2",
+     "stemDe": "Was legt die Studie nahe?",
+     "options": [
+      "Tiefschlaf festigt Fakten, Traumschlaf hilft beim Verknüpfen.",
+      "Traumschlaf festigt Fakten besser.",
+      "Tiefschlaf ist unwichtig.",
+      "Gestörter Schlaf verbessert das Erkennen von Zusammenhängen."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Das ist die Aussage der Studie. Die Einbußen nach Störung waren bei den Zusammenhängen größer."
+    },
+    {
+     "id": "lesen_t3_mc_05_q3",
+     "stemDe": "Warum sind die Autoren bei Empfehlungen vorsichtig?",
+     "options": [
+      "Die Gruppe war klein und einheitlich.",
+      "Die Teilnehmer lernten zu wenig.",
+      "Es gab keine Kontrollgruppe.",
+      "Die Begriffe waren zu schwer."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Der Text nennt die kleine Gruppe aus jungen Erwachsenen als Grund."
+    }
+   ]
+  },
+  {
+   "id": "lesen_t3_mc_06",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "PSYCHOLOGY_SOCIETY",
+   "titleDe": "Ehrenamt unter Druck",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "Die Zahl der Freiwilligen in Sportvereinen sinkt seit Jahren. Als Ursache wird häufig mangelndes Interesse junger Menschen genannt. Eine Untersuchung des Landessportbunds kommt zu einem anderen Ergebnis: Viele Jüngere würden sich gern engagieren, scheuen aber die Verbindlichkeit. Wer ein Amt übernimmt, soll es oft jahrelang ausfüllen und trägt rechtliche Verantwortung, etwa als Kassenwart. Einige Vereine reagieren darauf, indem sie Aufgaben in kleine Projekte zerlegen, die sich in wenigen Wochen abschließen lassen. Ein Verein berichtet, dadurch habe sich die Zahl der Helfer bei Turnieren verdoppelt. Kritiker geben zu bedenken, dass solche Modelle dauerhafte Aufgaben wie Buchhaltung nicht lösen. Der Verband empfiehlt daher eine Mischung: feste Ämter, die durch Stellvertreter entlastet werden, und befristete Projekte für alle, die sich nicht langfristig binden wollen. Mehrere Landesverbände haben angekündigt, Schulungen für Vorstände anzubieten, in denen auch die Frage der Haftung geklärt wird. Außerdem sollen Vereine künftig leichter Zuschüsse für befristete Projekte erhalten, wenn sie junge Helfer einbinden.",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_06_q1",
+     "stemDe": "Was ergibt die Untersuchung?",
+     "options": [
+      "Junge Menschen sind kaum interessiert.",
+      "Viele Jüngere scheuen die dauerhafte Verpflichtung.",
+      "Rechtliche Verantwortung ist kein Thema.",
+      "Turniere werden abgeschafft."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Die Jüngeren würden sich gern engagieren, scheuen aber die Verbindlichkeit."
+    },
+    {
+     "id": "lesen_t3_mc_06_q2",
+     "stemDe": "Was haben einige Vereine getan?",
+     "options": [
+      "Ämter abgeschafft.",
+      "Aufgaben in kurze Projekte zerlegt.",
+      "Mitgliedsbeiträge erhöht.",
+      "Die Buchhaltung ausgelagert."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Sie zerlegen Aufgaben in kleine Projekte von wenigen Wochen."
+    },
+    {
+     "id": "lesen_t3_mc_06_q3",
+     "stemDe": "Welche Kritik wird geäußert?",
+     "options": [
+      "Projekte sind zu teuer.",
+      "Dauerhafte Aufgaben wie Buchhaltung lassen sich so nicht lösen.",
+      "Turniere sind unbeliebt.",
+      "Stellvertreter sind rechtlich unzulässig."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Kritiker meinen, solche Modelle lösten dauerhafte Aufgaben nicht."
+    },
+    {
+     "id": "lesen_t3_mc_06_q4",
+     "stemDe": "Was empfiehlt der Verband?",
+     "options": [
+      "Nur befristete Projekte.",
+      "Nur feste Ämter.",
+      "Eine Mischung aus Ämtern mit Stellvertretern und befristeten Projekten.",
+      "Mehr Werbung für das Ehrenamt."
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Der Verband empfiehlt ausdrücklich die Mischung aus beidem."
+    }
+   ]
+  },
+  {
+   "id": "lesen_t2_satz_02",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "BUSINESS_CORPORATE",
+   "titleDe": "Das Ende des Dienstwagens?",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Die Arbeitswelt verändert sich in mehreren Bereichen gleichzeitig, und mit ihr ändern sich auch die Erwartungen an das, was ein Arbeitgeber bieten sollte. Gehalt und Aufstiegschancen bleiben wichtig, doch daneben treten Fragen der Flexibilität und der Mobilität in den Vordergrund. Der Dienstwagen galt lange als Statussymbol und fester Bestandteil vieler Gehaltspakete. [1] In Großstädten verzichten immer mehr Beschäftigte freiwillig darauf. [2] Der Grund liegt nicht nur im Klimabewusstsein, sondern auch in der Steuerlast, die die private Nutzung mit sich bringt. [3] Personalberater beobachten, dass vor allem jüngere Bewerber nach solchen Alternativen fragen. Ob der Dienstwagen ganz verschwindet, bleibt offen, in ländlichen Regionen ist er weiterhin kaum zu ersetzen. Gewerkschaften fordern, dass bei einem Wechsel zum Mobilitätsbudget niemand schlechtergestellt wird. Einige Unternehmen testen deshalb Modelle, bei denen Beschäftigte zwischen Dienstwagen und Budget wählen können, und werten die Ergebnisse nach einem Jahr aus. Die Steuerverwaltung prüft derzeit, ob die Regeln für Mobilitätsbudgets vereinfacht werden können.",
+   "pool": [
+    "Stattdessen erhalten sie ein Mobilitätsbudget, mit dem sich Bahn, Leihrad und Taxi bezahlen lassen.",
+    "Diese Selbstverständlichkeit gerät jedoch ins Wanken.",
+    "Die Autohersteller haben ihre Preise gesenkt.",
+    "Aus Sicht der Unternehmen bleibt das Modell dennoch teuer.",
+    "Manche Beschäftigte fahren ohnehin ungern Auto."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_02_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 1,
+     "explanationDe": "Der Satz greift das „Statussymbol“ auf und leitet mit „jedoch“ zur Veränderung über."
+    },
+    {
+     "id": "lesen_t2_satz_02_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 0,
+     "explanationDe": "„Stattdessen“ bezieht sich auf den Verzicht aus dem vorigen Satz und nennt die Alternative."
+    },
+    {
+     "id": "lesen_t2_satz_02_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 3,
+     "explanationDe": "Der Satz ergänzt die Perspektive der Unternehmen, passend zu „Steuerlast“ davor und „Personalberater“ danach."
+    }
+   ]
+  },
+  {
+   "id": "lesen_t2_satz_03",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "SCIENCE_TECHNOLOGY",
+   "titleDe": "Moore im Klimaschutz",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "In der Debatte um den Klimaschutz richten sich die Blicke meist auf Verkehr, Energie und Industrie. Weniger beachtet werden Landschaften, die auf den ersten Blick unscheinbar wirken, in Wahrheit aber eine wichtige Rolle spielen. Moore bedecken nur etwa drei Prozent der Landfläche, speichern aber doppelt so viel Kohlenstoff wie alle Wälder der Erde zusammen. [1] Werden sie entwässert, etwa für die Landwirtschaft, zersetzt sich der Torf und setzt große Mengen Kohlendioxid frei. [2] In Deutschland sind rund neunzig Prozent der Moorflächen entwässert. Das Land will dies ändern und stellt Fördermittel für die Wiedervernässung bereit. [3] Landwirte, die auf diesen Flächen wirtschaften, fürchten dennoch um ihre Einkünfte. Die Politik verweist auf neue Anbauformen wie Schilf, die auf nassen Böden gedeihen. Erste Pilotflächen in Norddeutschland zeigen, dass sich die Vegetation nach wenigen Jahren verändert und seltene Vogelarten zurückkehren. Naturschutzverbände sehen darin einen zusätzlichen Gewinn, der über den Klimaschutz hinausgeht. Auch Kommunen profitieren, weil nasse Moore bei Starkregen mehr Wasser aufnehmen können.",
+   "pool": [
+    "Dieser Speicher wird zur Emissionsquelle, sobald das Wasser fehlt.",
+    "Damit tragen sie überproportional zum Klimaschutz bei.",
+    "Sie wachsen nur auf nährstoffarmen Böden.",
+    "Der Bund hat dafür mehrere Milliarden Euro angekündigt.",
+    "Entscheidend ist dabei, den Wasserstand dauerhaft hoch zu halten."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_03_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 1,
+     "explanationDe": "„Damit“ zieht die Folgerung aus der Speicherleistung im ersten Satz."
+    },
+    {
+     "id": "lesen_t2_satz_03_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 0,
+     "explanationDe": "„Dieser Speicher“ greift den Kohlenstoffspeicher auf und führt zur Entwässerung weiter."
+    },
+    {
+     "id": "lesen_t2_satz_03_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 4,
+     "explanationDe": "Der Satz erklärt, worauf es bei der Wiedervernässung ankommt, bevor die Landwirte genannt werden."
+    }
+   ]
+  },
+  {
+   "id": "lesen_t2_satz_04",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "PSYCHOLOGY_SOCIETY",
+   "titleDe": "Warum wir lieber warten",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Jeder kennt das Gefühl, dass eine Aufgabe nicht erledigt ist und trotzdem immer wieder verschoben wird. Der Wunsch, endlich anzufangen, ist da, doch der Alltag bietet scheinbar immer etwas Dringenderes. Viele Menschen schieben unangenehme Aufgaben vor sich her, obwohl sie wissen, dass dies langfristig Nachteile hat. [1] Psychologen sprechen von Gegenwartsverzerrung: Der Nutzen einer Aufgabe liegt in der Zukunft, die Mühe aber im Jetzt. [2] Eine Möglichkeit, diesen Mechanismus zu überlisten, besteht darin, die Aufgabe so zu zerlegen, dass der erste Schritt kaum Überwindung kostet. [3] Wer zum Beispiel nur fünf Minuten an einem Bericht arbeiten will, kommt häufig ins Schreiben und bleibt dabei. Wichtig ist, sich dafür nicht zu schelten, denn Selbstvorwürfe erhöhen den Druck eher. Auch eine feste Uhrzeit im Kalender kann helfen, weil sie die Entscheidung vorwegnimmt und den inneren Streit über den richtigen Zeitpunkt verkürzt. Wer das mehrere Wochen durchhält, berichtet meist von weniger Anspannung und einem besseren Gefühl am Abend.",
+   "pool": [
+    "Das liegt weniger an Faulheit als an der Art, wie das Gehirn Belohnungen gewichtet.",
+    "Gerade Studierende sind davon betroffen.",
+    "Dadurch sinkt die Hemmschwelle zum Beginnen deutlich.",
+    "Die meisten Ratgeber empfehlen strenge Zeitpläne.",
+    "Das Ergebnis ist oft Stress kurz vor der Abgabefrist."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_04_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 0,
+     "explanationDe": "Der Satz erklärt die Ursache und bereitet die Fachbegriffe vor."
+    },
+    {
+     "id": "lesen_t2_satz_04_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 4,
+     "explanationDe": "Der Satz nennt die Folge der Gegenwartsverzerrung; der nächste Satz beginnt mit der Gegenmaßnahme."
+    },
+    {
+     "id": "lesen_t2_satz_04_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 2,
+     "explanationDe": "„Dadurch“ bezieht sich auf das Zerlegen der Aufgabe; das Beispiel danach illustriert die geringe Hemmschwelle."
+    }
+   ]
+  },
+  {
+   "id": "lesen_t2_satz_05",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "BUSINESS_CORPORATE",
+   "titleDe": "Gründen im Team",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Wer eine Firma gründen will, steht früh vor einer Reihe von Entscheidungen, die sich später kaum noch ändern lassen. Eine der wichtigsten betrifft die Frage, mit wem man das Unternehmen aufbaut. Start-ups, die von einem einzelnen Gründer geführt werden, scheitern nach mehreren Untersuchungen häufiger als solche mit zwei oder drei Gründern. [1] Allerdings ist ein Team keine Garantie für Erfolg. [2] Investoren achten deshalb stark darauf, wie die Gründer Aufgaben und Anteile verteilt haben. [3] Ein häufiger Fehler ist es, die Anteile gleichmäßig aufzuteilen, ohne zu berücksichtigen, wie unterschiedlich Einsatz und Beitrag später ausfallen können. Berater empfehlen, die Vereinbarung nach zwei Jahren zu überprüfen. Einige Gründerzentren bieten dafür Workshops an, in denen Teams Konfliktfälle durchspielen. Teilnehmer berichten, dass allein das offene Gespräch über Erwartungen viele Streitpunkte entschärft, bevor sie entstehen. Wer Fragen dazu hat, kann sich an die Gründungsberatung der Kammern wenden, die Erstgespräche kostenlos anbietet und auf Wunsch Muster für Gesellschaftervereinbarungen bereitstellt. Mehrere Gründerzentren führen zudem Listen mit erfahrenen Mentoren.",
+   "pool": [
+    "Mehrere Köpfe können Schwächen ausgleichen und Entscheidungen besser absichern.",
+    "Streit unter den Gründern gehört zu den häufigsten Ursachen für das Ende junger Firmen.",
+    "Die meisten Gründer sind zwischen dreißig und vierzig Jahre alt.",
+    "Banken verlangen in der Regel ein Mindestkapital von 25.000 Euro.",
+    "Unklare Zuständigkeiten gelten als Risiko."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_05_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 0,
+     "explanationDe": "Der Satz begründet den Vorteil von Teams und passt zum Vergleich davor."
+    },
+    {
+     "id": "lesen_t2_satz_05_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 1,
+     "explanationDe": "Er stützt „Allerdings … keine Garantie“ mit der Konfliktursache."
+    },
+    {
+     "id": "lesen_t2_satz_05_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 4,
+     "explanationDe": "„Unklare Zuständigkeiten“ passt zu „Aufgaben und Anteile verteilt“ im folgenden Satz und begründet das Interesse der Investoren."
+    }
+   ]
+  },
+  {
+   "id": "lesen_t3_mc_07",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "BUSINESS_CORPORATE",
+   "titleDe": "Transparenz bei Gehältern",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "Seit dem Frühjahr veröffentlicht die Versicherungsgruppe Nordwerk in ihren Stellenanzeigen die Gehaltsspanne. Die Personalabteilung hatte zunächst Bedenken, dass sich dadurch bestehende Mitarbeiter benachteiligt fühlen könnten. Tatsächlich gab es in den ersten Wochen mehrere Rückfragen aus der Belegschaft, die meisten betrafen jedoch nicht die Höhe, sondern die Kriterien der Einstufung. Das Unternehmen reagierte darauf mit einem internen Leitfaden, der erklärt, welche Erfahrung und welche Verantwortung welcher Stufe entsprechen. Die Zahl der Bewerbungen ist seither um ein Drittel gestiegen, vor allem bei Frauen und Berufseinsteigern. Eine Sprecherin der Gruppe sagt, die Maßnahme habe auch zu einem Umdenken in der Führungsebene geführt: Abteilungsleiter müssten nun Entscheidungen über Gehälter begründen, was bislang nicht üblich war. Ob sich dadurch langfristig die Lohnunterschiede verringern, lasse sich nach so kurzer Zeit nicht sagen. Der Betriebsrat begrüßt das Vorgehen, fordert aber, dass die Spannen auch für interne Stellenausschreibungen gelten. Die Geschäftsführung hat zugesagt, dies im kommenden Quartal zu prüfen und die Ergebnisse mit der Belegschaft zu besprechen.",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_07_q1",
+     "stemDe": "Was betraf die meisten Rückfragen der Belegschaft?",
+     "options": [
+      "Die Arbeitszeiten.",
+      "Die Kriterien der Einstufung.",
+      "Die Höhe der Gehälter.",
+      "Die Zahl der Bewerbungen."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Die meisten Rückfragen betrafen nicht die Höhe, sondern die Kriterien."
+    },
+    {
+     "id": "lesen_t3_mc_07_q2",
+     "stemDe": "Wie reagierte das Unternehmen?",
+     "options": [
+      "Es erstellte einen internen Leitfaden zur Einstufung.",
+      "Es erhöhte alle Gehälter.",
+      "Es stellte weniger Berufseinsteiger ein.",
+      "Es nahm die Maßnahme zurück."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Das Unternehmen veröffentlichte einen Leitfaden."
+    },
+    {
+     "id": "lesen_t3_mc_07_q3",
+     "stemDe": "Was hat sich laut Sprecherin in der Führungsebene verändert?",
+     "options": [
+      "Es gibt weniger Abteilungsleiter.",
+      "Abteilungsleiter müssen Gehaltsentscheidungen begründen.",
+      "Sie dürfen keine Gehälter mehr festlegen.",
+      "Führungskräfte verdienen weniger."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Begründungen für Gehaltsentscheidungen waren bislang nicht üblich."
+    },
+    {
+     "id": "lesen_t3_mc_07_q4",
+     "stemDe": "Was lässt sich laut Text noch nicht sagen?",
+     "options": [
+      "Ob die Rückfragen abnehmen.",
+      "Ob ein Leitfaden nötig ist.",
+      "Ob mehr Bewerbungen eingehen.",
+      "Ob sich Lohnunterschiede langfristig verringern."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Dazu sei es nach so kurzer Zeit zu früh."
+    }
+   ]
+  },
+  {
+   "id": "lesen_t3_mc_08",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "SCIENCE_TECHNOLOGY",
+   "titleDe": "Elektronische Patientenakte",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "Die elektronische Patientenakte soll Ärzte, Apotheken und Krankenhäuser besser vernetzen. Befunde, Medikationspläne und Röntgenbilder sollen an einem Ort liegen und bei Bedarf abrufbar sein. In der Praxis zeigt sich allerdings, dass viele Patienten die Akte nicht nutzen. Eine Umfrage ergab, dass jeder Zweite gar nicht weiß, wie man sie aktiviert, und jeder Dritte Bedenken wegen des Datenschutzes hat. Datenschützer betonen, dass Versicherte selbst festlegen können, wer welche Dokumente sehen darf. Das Problem liege eher darin, dass dieses Recht schwer verständlich sei. Ärzte wiederum beklagen, dass die Software in den Praxen häufig langsam laufe und der Zeitaufwand für die Einpflege der Daten hoch sei. Befürworter erwidern, dass sich die Mühe lohne, sobald genügend Daten vorhanden seien, etwa um Wechselwirkungen von Medikamenten zu erkennen. Bis dahin müsse allerdings noch viel Überzeugungsarbeit geleistet werden. Die Krankenkassen haben angekündigt, ihre Versicherten künftig verständlicher zu informieren und Beratungsstellen einzurichten. Ein Pilotprojekt in zwei Regionen soll zeigen, ob persönliche Beratung die Nutzung der Akte spürbar erhöht.",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_08_q1",
+     "stemDe": "Warum nutzen viele Patienten die Akte nicht?",
+     "options": [
+      "Ärzte lehnen sie ab.",
+      "Sie ist zu teuer.",
+      "Viele wissen nicht, wie man sie aktiviert, oder haben Datenschutzbedenken.",
+      "Sie ist nur in Krankenhäusern verfügbar."
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Die Umfrage nennt fehlendes Wissen und Datenschutzbedenken."
+    },
+    {
+     "id": "lesen_t3_mc_08_q2",
+     "stemDe": "Was sagen Datenschützer?",
+     "options": [
+      "Daten werden automatisch an alle Ärzte weitergegeben.",
+      "Die Akte sollte Pflicht werden.",
+      "Die Akte ist grundsätzlich unsicher.",
+      "Versicherte können selbst bestimmen, wer was sieht, aber das ist schwer verständlich."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Das Recht besteht, ist aber schwer verständlich."
+    },
+    {
+     "id": "lesen_t3_mc_08_q3",
+     "stemDe": "Was beklagen Ärzte?",
+     "options": [
+      "Patienten verweigerten Röntgenbilder.",
+      "Die Akte sei zu einfach.",
+      "Apotheken hätten keinen Zugang.",
+      "Die Software sei langsam und der Aufwand hoch."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Das wird im Text genannt."
+    },
+    {
+     "id": "lesen_t3_mc_08_q4",
+     "stemDe": "Wann sehen Befürworter den Nutzen?",
+     "options": [
+      "Wenn alle Praxen die gleiche Software haben.",
+      "Sofort nach Einführung.",
+      "Wenn Datenschützer zustimmen.",
+      "Wenn genügend Daten vorliegen."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Der Nutzen zeige sich, sobald genügend Daten vorhanden seien."
+    }
+   ]
+  },
+  {
+   "id": "lesen_t3_mc_09",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "PSYCHOLOGY_SOCIETY",
+   "titleDe": "Warum Eltern streiten, wenn Kinder lernen",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "Hausaufgaben gelten in vielen Familien als Anlass für Streit. Eine Befragung unter Eltern von Grundschulkindern zeigt, dass die Hälfte mindestens einmal pro Woche mit ihrem Kind über Hausaufgaben diskutiert. Als Hauptgrund nennen Eltern mangelnde Motivation der Kinder, während Lehrkräfte häufiger darauf verweisen, dass Eltern zu stark eingreifen. Pädagogen empfehlen daher, dass Eltern Hilfe anbieten, aber die Aufgaben nicht selbst erledigen. Wichtiger als jede Korrektur sei, dass Kinder erleben, wie man mit Schwierigkeiten umgeht. Einige Schulen verzichten deshalb auf Hausaufgaben und bieten stattdessen betreute Lernzeiten an. Die Erfahrungen sind gemischt: Während das Familienklima sich nach Aussage der Eltern verbessert, bemängeln manche Lehrkräfte, dass leistungsschwächere Kinder in den Lernzeiten weniger Unterstützung bekommen als zu Hause. Eine endgültige Bewertung des Modells stehe noch aus. Der Elternbeirat der betroffenen Schulen hat angeregt, nach einem Jahr eine gemeinsame Befragung von Eltern, Lehrkräften und Kindern durchzuführen. Erst dann solle entschieden werden, ob das Modell auf weitere Klassenstufen ausgedehnt wird.",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_09_q1",
+     "stemDe": "Was zeigt die Befragung?",
+     "options": [
+      "Die Hälfte diskutiert mindestens einmal wöchentlich mit dem Kind darüber.",
+      "Lehrkräfte sind die Hauptursache für Streit.",
+      "Die Hälfte der Eltern streitet nie über Hausaufgaben.",
+      "Hausaufgaben werden überall abgeschafft."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Genannt wird die Hälfte der Eltern mit mindestens einem Streit pro Woche."
+    },
+    {
+     "id": "lesen_t3_mc_09_q2",
+     "stemDe": "Was empfehlen Pädagogen?",
+     "options": [
+      "Eltern sollen Hilfe anbieten, aber nicht die Aufgaben erledigen.",
+      "Eltern sollen sich ganz raushalten.",
+      "Hausaufgaben sollen länger werden.",
+      "Eltern sollen die Aufgaben selbst erledigen."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Hilfe ja, Erledigen nein."
+    },
+    {
+     "id": "lesen_t3_mc_09_q3",
+     "stemDe": "Welche Kritik äußern manche Lehrkräfte an betreuten Lernzeiten?",
+     "options": [
+      "Sie seien für Eltern zu aufwendig.",
+      "Sie seien zu teuer.",
+      "Leistungsschwächere Kinder bekämen weniger Unterstützung als zu Hause.",
+      "Sie verschlechterten das Familienklima."
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Das ist die genannte Kritik."
+    },
+    {
+     "id": "lesen_t3_mc_09_q4",
+     "stemDe": "Wie ist der Stand der Bewertung?",
+     "options": [
+      "Alle Schulen führen es ein.",
+      "Das Modell gilt als Erfolg.",
+      "Eine endgültige Bewertung steht aus.",
+      "Das Modell wurde abgelehnt."
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Der Text sagt, eine endgültige Bewertung stehe noch aus."
+    }
+   ]
+  },
+  {
+   "id": "lesen_t3_mc_10",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "BUSINESS_CORPORATE",
+   "titleDe": "Ein Café wird zur Genossenschaft",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "Als das einzige Café im Stadtteil Brückfeld schließen sollte, gründeten Anwohner eine Genossenschaft und übernahmen den Betrieb. Rund zweihundert Menschen zahlten je fünfzig Euro ein; zusammen kam genug Geld für die Miete des ersten Jahres und neue Geräte zusammen. Die Mitglieder entscheiden einmal im Jahr über Preise und Öffnungszeiten, das Tagesgeschäft liegt bei einer angestellten Geschäftsführerin. Nach eineinhalb Jahren schreibt das Café schwarze Zahlen, allerdings nur knapp. Die Geschäftsführerin sagt, die größte Herausforderung sei, dass Mitglieder zugleich Kunden und Eigentümer seien: Wer sich über den Preis eines Cappuccinos ärgere, könne dies auf der Versammlung ansprechen, erwarte aber oft sofortige Änderungen. Als Nächstes plant die Genossenschaft, einen Raum für Veranstaltungen zu vermieten. Ob sich daraus zusätzliche Einnahmen ergeben, ist noch unklar. Mehrere Mitglieder haben angeboten, ehrenamtlich bei der Planung der Veranstaltungen zu helfen. Die Geschäftsführerin hofft, dass dadurch das Programm vielfältiger wird und neue Gäste ins Café kommen, die bisher nicht zur Stammkundschaft gehörten.",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_10_q1",
+     "stemDe": "Wie finanzierte die Genossenschaft den Start?",
+     "options": [
+      "Durch den Verkauf des Gebäudes.",
+      "Durch einen Zuschuss der Stadt.",
+      "Durch einen Bankkredit.",
+      "Durch Einzahlungen von etwa zweihundert Anwohnern."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Rund zweihundert Menschen zahlten je fünfzig Euro ein."
+    },
+    {
+     "id": "lesen_t3_mc_10_q2",
+     "stemDe": "Wer entscheidet über das Tagesgeschäft?",
+     "options": [
+      "Eine angestellte Geschäftsführerin.",
+      "Die Stadtverwaltung.",
+      "Die Mitgliederversammlung.",
+      "Alle Mitglieder gemeinsam täglich."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Die Versammlung entscheidet nur einmal im Jahr über Preise und Öffnungszeiten."
+    },
+    {
+     "id": "lesen_t3_mc_10_q3",
+     "stemDe": "Welche Herausforderung nennt die Geschäftsführerin?",
+     "options": [
+      "Es gibt zu wenig Kunden.",
+      "Die Miete ist zu hoch.",
+      "Die Geräte sind zu alt.",
+      "Mitglieder sind zugleich Kunden und Eigentümer und erwarten schnelle Änderungen."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Das ist die genannte Schwierigkeit."
+    },
+    {
+     "id": "lesen_t3_mc_10_q4",
+     "stemDe": "Was ist noch offen?",
+     "options": [
+      "Ob das Café schwarze Zahlen schreibt.",
+      "Ob die Vermietung eines Veranstaltungsraums zusätzliche Einnahmen bringt.",
+      "Ob die Mitglieder zustimmen.",
+      "Ob das Café schließt."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Der Text sagt, dies sei noch unklar."
+    }
+   ]
+  },
+  {
+   "id": "lesen_t3_mc_11",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "SCIENCE_TECHNOLOGY",
+   "titleDe": "Insektenschwund und Landwirtschaft",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "Seit etwa zwanzig Jahren verzeichnen Forscher einen Rückgang der Insekten in Mitteleuropa. Als Ursachen gelten der Verlust von Lebensräumen, Pflanzenschutzmittel und die zunehmende Lichtverschmutzung. Eine mehrjährige Untersuchung in Brandenburg hat nun gezeigt, dass breitere Blühstreifen am Feldrand die Zahl der Wildbienen erhöhen können. Landwirte, die solche Streifen anlegen, erhalten Förderung, verlieren aber Anbaufläche. Ein Bauernverband kritisiert, dass die Förderung die Ertragsausfälle nicht vollständig deckt. Die Autoren der Studie räumen ein, dass sich nicht alle Effekte auf andere Regionen übertragen lassen, da Böden und Klima unterschiedlich seien. Dennoch sprechen sie sich für eine Ausweitung des Programms aus, verbunden mit einer jährlichen Überprüfung der Ergebnisse. Entscheidend sei, die Landwirte als Partner einzubinden und nicht als Verursacher darzustellen. Mehrere Gemeinden haben bereits Interesse bekundet, ähnliche Streifen entlang ihrer Feldwege anzulegen. Das zuständige Landesamt will im kommenden Jahr einen Leitfaden veröffentlichen, der Landwirten und Kommunen praktische Hinweise zur Auswahl der Pflanzen gibt. Naturschutzverbände begrüßen den Vorstoß und bieten Schulungen für interessierte Betriebe an.",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_11_q1",
+     "stemDe": "Was ergab die Untersuchung in Brandenburg?",
+     "options": [
+      "Blühstreifen können die Zahl der Wildbienen erhöhen.",
+      "Wildbienen sind nicht zurückgegangen.",
+      "Pflanzenschutzmittel sind unschädlich.",
+      "Lichtverschmutzung ist die einzige Ursache."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Das ist das Ergebnis der Untersuchung."
+    },
+    {
+     "id": "lesen_t3_mc_11_q2",
+     "stemDe": "Was kritisiert der Bauernverband?",
+     "options": [
+      "Die Landwirte würden zu streng kontrolliert.",
+      "Die Förderung decke die Ertragsausfälle nicht vollständig.",
+      "Die Studie sei zu kurz.",
+      "Es gebe zu viele Blühstreifen."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Das ist die genannte Kritik."
+    },
+    {
+     "id": "lesen_t3_mc_11_q3",
+     "stemDe": "Warum lassen sich die Effekte nicht ohne Weiteres übertragen?",
+     "options": [
+      "Die Förderung fehlt in anderen Regionen.",
+      "Böden und Klima sind unterschiedlich.",
+      "Es gibt zu wenig Wildbienen.",
+      "Die Studie war zu groß."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Der Text nennt Böden und Klima als Grund."
+    },
+    {
+     "id": "lesen_t3_mc_11_q4",
+     "stemDe": "Was empfehlen die Autoren?",
+     "options": [
+      "Die Förderung zu streichen.",
+      "Das Programm auszuweiten und jährlich zu überprüfen.",
+      "Landwirte stärker zu verpflichten.",
+      "Das Programm einzustellen."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Sie sprechen sich für Ausweitung und jährliche Überprüfung aus."
+    }
+   ]
+  },
+  {
+   "id": "lesen_t3_mc_12",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "PSYCHOLOGY_SOCIETY",
+   "titleDe": "Die Mittagspause als Kulturthema",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "In deutschen Büros wird die Mittagspause zunehmend zur Streitfrage. Während ältere Beschäftigte oft Wert auf eine gemeinsame Pause in der Kantine legen, essen jüngere häufiger am Schreibtisch oder gehen allein spazieren. Eine Studie aus dem Personalwesen zeigt, dass Teams mit gemeinsamen Pausen besser zusammenarbeiten, dass aber auch Einzelpausen die Erholung fördern, wenn sie bewusst genutzt werden. Wer sich während der Pause weiter mit E-Mails befasst, erholt sich dagegen kaum. Einige Unternehmen reagieren, indem sie Pausenzeiten gestaffelt anbieten und Ruheräume einrichten. Kritiker bemängeln, dass solche Angebote vor allem in Großunternehmen existieren. In kleinen Betrieben, in denen alle gleichzeitig Pause machen, sei Flexibilität schwer umzusetzen. Die Studienautorin empfiehlt, die Pause nicht als verlorene Zeit zu betrachten, sondern als Teil der Arbeitsleistung. Eine Krankenkasse bietet inzwischen kostenlose Kurse zur bewussten Pausengestaltung an, die vor allem von Beschäftigten in Büroberufen gebucht werden. Erste Rückmeldungen deuten darauf hin, dass sich die Teilnehmer nach der Mittagspause konzentrierter fühlen als zuvor.",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_12_q1",
+     "stemDe": "Was zeigt die Studie über gemeinsame Pausen?",
+     "options": [
+      "Teams mit gemeinsamen Pausen arbeiten besser zusammen.",
+      "Sie schaden der Erholung.",
+      "Sie sind zeitraubend.",
+      "Sie werden von jüngeren bevorzugt."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Der Text nennt als Ergebnis der Studie, dass Teams mit gemeinsamen Pausen besser zusammenarbeiten. Schaden oder Zeitverlust werden nicht behauptet."
+    },
+    {
+     "id": "lesen_t3_mc_12_q2",
+     "stemDe": "Wann erholt man sich in der Pause kaum?",
+     "options": [
+      "Wenn man sich weiter mit E-Mails befasst.",
+      "Wenn man spazieren geht.",
+      "Wenn man allein ist.",
+      "Wenn man in der Kantine isst."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "E-Mails in der Pause verhindern Erholung."
+    },
+    {
+     "id": "lesen_t3_mc_12_q3",
+     "stemDe": "Welche Kritik gibt es an den Angeboten der Unternehmen?",
+     "options": [
+      "Sie verlängern die Arbeitszeit.",
+      "Sie gibt es vor allem in Großunternehmen.",
+      "Sie werden von jüngeren abgelehnt.",
+      "Sie sind zu teuer."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Kritiker bemängeln, dass solche Angebote vor allem in Großunternehmen existieren; in kleinen Betrieben sei Flexibilität schwer umzusetzen."
+    },
+    {
+     "id": "lesen_t3_mc_12_q4",
+     "stemDe": "Wie sollte man die Pause laut Autorin betrachten?",
+     "options": [
+      "Als Privatsache.",
+      "Als verlorene Zeit.",
+      "Als Pflicht.",
+      "Als Teil der Arbeitsleistung."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Die Studienautorin empfiehlt, die Pause nicht als verlorene Zeit, sondern als Teil der Arbeitsleistung zu betrachten."
+    }
+   ]
+  },
+  {
+   "id": "lesen_t4_zuord_02",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "LEGAL_ADMINISTRATIVE",
+   "titleDe": "Vier Stimmen zur Bürgerbeteiligung",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Aussage passt zu welchem Text? Eine Aussage bleibt übrig.",
+   "passageDe": "Text A: Als Verwaltungsangestellte begrüße ich frühe Beteiligung, weil sie Konflikte entschärft, bevor Pläne fertig sind. Allerdings braucht jedes Verfahren klare Regeln, wer wann gehört wird, sonst verzögern sich Entscheidungen um Monate und die Kosten steigen erheblich. Das Verfahren dauert derzeit durchschnittlich zwei Jahre.\n\nText B: Ich wohne direkt neben der geplanten Straße und habe von den Plänen erst durch die Zeitung erfahren. Beteiligung, die erst nach den wichtigen Weichenstellungen beginnt, ist für mich ein Schauspiel. Ich wünsche mir Information, bevor entschieden wird.\n\nText C: Als Stadtrat bin ich gewählt, um Entscheidungen zu treffen. Beteiligungsverfahren dürfen unsere Verantwortung nicht ersetzen. Sie sind sinnvoll, wenn sie Vorschläge liefern, aber die endgültige Abwägung muss bei den gewählten Vertretern bleiben.\n\nText D: Ich leite ein Bauunternehmen und erlebe, wie Verfahren Projekte verteuern. Zwar halte ich Anhörungen für richtig, aber unbegrenzte Einspruchsmöglichkeiten gefährden Investitionen. Nötig sind feste Fristen, nach denen Einwände nicht mehr berücksichtigt werden.",
+   "pool": [
+    "Beteiligung nützt nur, wenn sie rechtzeitig und mit Information vor der Entscheidung beginnt.",
+    "Beteiligung soll Vorschläge liefern, ohne die Verantwortung der Gewählten zu ersetzen.",
+    "Verfahren brauchen klare Regeln und Zeitrahmen, damit sie Entscheidungen nicht verzögern.",
+    "Einwände sollten nach festen Fristen ausgeschlossen werden, damit Investitionen sicher bleiben.",
+    "Bürger sollten über Bauprojekte direkt abstimmen dürfen."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_02_q1",
+     "stemDe": "Text A",
+     "correctIndex": 2,
+     "explanationDe": "Text A fordert klare Regeln, wer wann gehört wird, damit Verfahren nicht ewig dauern. Die Aussage zu festen Fristen für Einwände gehört dagegen zu Text D."
+    },
+    {
+     "id": "lesen_t4_zuord_02_q2",
+     "stemDe": "Text B",
+     "correctIndex": 0,
+     "explanationDe": "Text B kritisiert, dass Beteiligung zu spät beginnt, und wünscht Information vor der Entscheidung. Von einem Zeitrahmen für Verfahren ist hier keine Rede."
+    },
+    {
+     "id": "lesen_t4_zuord_02_q3",
+     "stemDe": "Text C",
+     "correctIndex": 1,
+     "explanationDe": "Text C will die letzte Abwägung bei den Gewählten lassen. Die Forderung nach rechtzeitiger Information gehört zu Text B."
+    },
+    {
+     "id": "lesen_t4_zuord_02_q4",
+     "stemDe": "Text D",
+     "correctIndex": 3,
+     "explanationDe": "Text D fordert feste Fristen, nach denen Einwände nicht mehr zählen. Die Aussage über klare Regeln und Zeitrahmen insgesamt passt eher zu Text A."
+    }
+   ]
+  },
+  {
+   "id": "lesen_t4_zuord_03",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "CULTURE_ARTS",
+   "titleDe": "Vier Stimmen zur Zukunft der Stadtbibliothek",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Aussage passt zu welchem Text? Eine Aussage bleibt übrig.",
+   "passageDe": "Text A: Ich komme seit dreißig Jahren in die Bibliothek und schätze den ruhigen Lesesaal. Digitale Angebote sind schön, aber sie ersetzen keinen Ort, an dem man ungestört denken kann. Wenn Flächen für Spielecken weichen, verliert die Bibliothek ihren Kern.\n\nText B: Als Mutter freue ich mich über die neue Kinderecke und die Vorlesestunden am Samstag. Meine Tochter hat dadurch Spaß am Lesen bekommen. Ich wünsche mir, dass die Bibliothek ein Ort für alle Generationen wird und nicht nur für Studierende.\n\nText C: Ich studiere und brauche vor allem Arbeitsplätze und stabiles Internet. Leider sind die Plätze in der Prüfungsphase ab neun Uhr belegt. Ich würde längere Öffnungszeiten am Abend sehr begrüßen, auch wenn dafür weniger Bücher angeschafft werden.\n\nText D: Als Bibliotheksleiterin versuche ich, alle Wünsche zu vereinen. Ein Umbau kann mehr Flächen schaffen, aber das Budget ist begrenzt. Wir prüfen deshalb, ob wir mit Vereinen kooperieren und Räume mehrfach nutzen können, etwa für Lesungen am Abend.",
+   "pool": [
+    "Die Bibliothek soll Familien und alle Altersgruppen ansprechen.",
+    "Der Wert der Bibliothek liegt für den Sprecher in ruhigen Räumen zum Lesen und Denken.",
+    "Längere Öffnungszeiten sind wichtiger als ein größerer Bestand.",
+    "Das begrenzte Budget soll durch Kooperationen und Mehrfachnutzung ausgeglichen werden.",
+    "Die Bibliothek sollte komplett digitalisiert werden."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_03_q1",
+     "stemDe": "Text A",
+     "correctIndex": 1,
+     "explanationDe": "Text A schätzt vor allem die ruhigen Räume zum Lesen und Denken. Die Aussage über Familien und alle Altersgruppen gehört zu Text B."
+    },
+    {
+     "id": "lesen_t4_zuord_03_q2",
+     "stemDe": "Text B",
+     "correctIndex": 0,
+     "explanationDe": "Text B freut sich über Kinderecke und Vorlesestunden und wünscht eine Bibliothek für alle Generationen. Die Aussage über ruhige Räume gehört zu Text A."
+    },
+    {
+     "id": "lesen_t4_zuord_03_q3",
+     "stemDe": "Text C",
+     "correctIndex": 2,
+     "explanationDe": "Text C will längere Öffnungszeiten, selbst auf Kosten des Bestands. Die Aussage zum Budget gehört zur Bibliotheksleiterin in Text D."
+    },
+    {
+     "id": "lesen_t4_zuord_03_q4",
+     "stemDe": "Text D",
+     "correctIndex": 3,
+     "explanationDe": "Text D nennt das begrenzte Budget und Ideen für Kooperationen und Mehrfachnutzung. Die Aussage über Öffnungszeiten gehört zu Text C."
+    }
+   ]
+  },
+  {
+   "id": "lesen_t4_zuord_04",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "ENVIRONMENT_URBAN",
+   "titleDe": "Vier Stimmen zum Radwegeausbau",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Aussage passt zu welchem Text? Eine Aussage bleibt übrig.",
+   "passageDe": "Text A: Ich fahre täglich zwölf Kilometer zur Arbeit und fühle mich auf vielen Strecken unsicher. Breitere, getrennte Radwege wären für mich entscheidend. Mit dem Auto wäre ich schneller, aber ich möchte nicht darauf angewiesen sein. Mein Arbeitsweg führt über drei große Kreuzungen.\n\nText B: Mein Geschäft liegt an einer Hauptstraße, auf der Parkplätze für neue Radwege wegfallen sollen. Ich verstehe das Anliegen, fürchte aber, dass ältere Kunden nicht mehr zu mir kommen können. Eine Lösung mit Kurzzeitparkplätzen in Nebenstraßen wäre ein Kompromiss.\n\nText C: Wir untersuchen seit zwei Jahren, wie sich Radwege auf das Unfallgeschehen auswirken. Städte mit baulich getrennten Wegen verzeichnen deutlich weniger schwere Unfälle. Allerdings zeigen unsere Daten auch, dass Kreuzungen weiterhin kritisch bleiben.\n\nText D: Als Mitglied des Stadtrats kenne ich beide Seiten. Der Ausbau kostet viel, und der Haushalt ist knapp. Ich plädiere für ein Programm in Etappen, das zuerst die gefährlichsten Strecken verbessert und die Wirkung jährlich überprüft.",
+   "pool": [
+    "Der Ausbau soll schrittweise und an den gefährlichsten Stellen beginnen, mit jährlicher Prüfung.",
+    "Wegfallende Parkplätze könnten durch Ersatz in Nebenstraßen ausgeglichen werden.",
+    "Getrennte Radwege senken schwere Unfälle, lösen aber nicht alle Probleme an Kreuzungen.",
+    "Sichere Radwege sind für den Sprecher die Voraussetzung, aufs Auto zu verzichten.",
+    "Radwege sollten aus dem Straßenverkehr ganz herausgenommen werden."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_04_q1",
+     "stemDe": "Text A",
+     "correctIndex": 3,
+     "explanationDe": "Text A fordert sichere, getrennte Wege, um nicht aufs Auto angewiesen zu sein. Die Aussage zum Ausbau in Etappen gehört zu Text D."
+    },
+    {
+     "id": "lesen_t4_zuord_04_q2",
+     "stemDe": "Text B",
+     "correctIndex": 1,
+     "explanationDe": "Text B schlägt Ersatz für wegfallende Parkplätze in Nebenstraßen vor. Von Sicherheit am Radweg ist in diesem Text nicht die Rede."
+    },
+    {
+     "id": "lesen_t4_zuord_04_q3",
+     "stemDe": "Text C",
+     "correctIndex": 2,
+     "explanationDe": "Text C belegt weniger schwere Unfälle, nennt aber Kreuzungen als Problem. Die Aussage zu Parkplätzen gehört zu Text B."
+    },
+    {
+     "id": "lesen_t4_zuord_04_q4",
+     "stemDe": "Text D",
+     "correctIndex": 0,
+     "explanationDe": "Text D plädiert für Etappen mit jährlicher Prüfung. Die Aussage über Unfallzahlen gehört zu Text C."
+    }
+   ]
+  },
+  {
+   "id": "lesen_t4_zuord_05",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "ACADEMIC_RESEARCH",
+   "titleDe": "Vier Stimmen zur Promotion",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Aussage passt zu welchem Text? Eine Aussage bleibt übrig.",
+   "passageDe": "Text A: Ich promoviere im dritten Jahr und arbeite nebenbei in einer Teilzeitstelle. Die Doppelbelastung ist enorm. Eine feste Finanzierung für die gesamte Promotionsdauer würde mir helfen, mich auf die Forschung zu konzentrieren und nicht jedes Semester nach Verträgen zu suchen. Nach meiner Erfahrung hängt der Erfolg stark von der Betreuung ab.\n\nText B: Als Betreuerin sehe ich, dass viele Doktoranden isoliert arbeiten. Regelmäßige Kolloquien und gemeinsame Seminare könnten den Austausch verbessern. Entscheidend ist, dass sich Betreuer nicht nur zum Abschluss, sondern schon früh Zeit für Gespräche nehmen.\n\nText C: Ich habe meine Promotion abgebrochen und arbeite heute in der Industrie. Rückblickend war mir zu unklar, welche Perspektiven die Wissenschaft bietet. Ich hätte mir früher Beratung zu Karrierewegen außerhalb der Universität gewünscht.\n\nText D: Als Professor halte ich die Qualität der Arbeiten für wichtiger als die Dauer. Eine feste Frist würde Studierende unter Druck setzen und gute Themen verhindern. Wichtig ist, dass Betreuung verbindlich ist und Meilensteine klar vereinbart werden.",
+   "pool": [
+    "Der Sprecher wünscht sich frühere Beratung zu Berufswegen außerhalb der Universität.",
+    "Der Sprecher fordert eine durchgehende Finanzierung, um sich auf die Forschung zu konzentrieren.",
+    "Regelmäßiger Austausch und früh verfügbare Betreuer sollen Isolation verringern.",
+    "Qualität geht vor Dauer, aber Betreuung soll verbindlich sein.",
+    "Promotionen sollten nur noch in Unternehmen stattfinden."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_05_q1",
+     "stemDe": "Text A",
+     "correctIndex": 1,
+     "explanationDe": "Text A wünscht sich eine durchgehende Finanzierung, um sich auf die Forschung zu konzentrieren. Die Aussage über Beratung zu Berufswegen gehört zu Text C."
+    },
+    {
+     "id": "lesen_t4_zuord_05_q2",
+     "stemDe": "Text B",
+     "correctIndex": 2,
+     "explanationDe": "Text B nennt Kolloquien und frühe Gespräche mit Betreuern gegen Isolation. Die Aussage über Qualität vor Dauer gehört zu Text D."
+    },
+    {
+     "id": "lesen_t4_zuord_05_q3",
+     "stemDe": "Text C",
+     "correctIndex": 0,
+     "explanationDe": "Text C wünscht frühere Beratung zu Berufswegen außerhalb der Universität. Die Aussage über Finanzierung gehört zu Text A."
+    },
+    {
+     "id": "lesen_t4_zuord_05_q4",
+     "stemDe": "Text D",
+     "correctIndex": 3,
+     "explanationDe": "Text D stellt Qualität vor Dauer und verlangt verbindliche Betreuung. Die Aussage über Austausch gehört zu Text B."
+    }
+   ]
+  },
+  {
+   "id": "lesen_t4_zuord_06",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "POLITICS_SOCIETY",
+   "titleDe": "Vier Stimmen zum Wahlalter",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Aussage passt zu welchem Text? Eine Aussage bleibt übrig.",
+   "passageDe": "Text A: Ich bin sechzehn und beschäftige mich seit Jahren mit Politik. Wenn Entscheidungen über Klima und Bildung meine Zukunft betreffen, möchte ich mitreden. Wer arbeiten und Steuern zahlen darf, kann auch wählen. Ich halte die Frage für wichtiger als die meisten Debatten dieses Jahres.\n\nText B: Ich bin Lehrerin und unterrichte Politik in der zehnten Klasse. Viele Schüler sind interessiert, aber das Wissen über Parteien und Abläufe ist sehr unterschiedlich. Wenn das Wahlalter sinkt, braucht es mehr politische Bildung ab der siebten Klasse.\n\nText C: Ich bin dagegen, das Wahlalter zu senken. Mit sechzehn sind viele noch stark von Eltern und Freunden beeinflusst. Ich sehe auch ein Risiko, dass populistische Parteien gezielt Jugendliche ansprechen.\n\nText D: Als Politikwissenschaftler weise ich darauf hin, dass die Wahlbeteiligung junger Menschen in Ländern mit Wahlalter 16 nicht niedriger ist. Vorläufige Studien deuten sogar auf eine höhere Beteiligung im späteren Leben hin, wenn früh gewählt wurde.",
+   "pool": [
+    "Ein niedrigeres Wahlalter erfordert zusätzliche politische Bildung in der Schule.",
+    "Der Sprecher lehnt die Absenkung wegen möglicher Beeinflussung ab.",
+    "Erste Studien deuten darauf hin, dass frühes Wählen die spätere Beteiligung erhöhen kann.",
+    "Wer von Entscheidungen betroffen ist, soll auch mitentscheiden dürfen.",
+    "Das Wahlalter sollte auf vierzehn gesenkt werden."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_06_q1",
+     "stemDe": "Text A",
+     "correctIndex": 3,
+     "explanationDe": "Text A begründet das Wahlrecht damit, dass Entscheidungen den Sprecher selbst betreffen. Die Aussage zu Studien über spätere Beteiligung gehört zu Text D."
+    },
+    {
+     "id": "lesen_t4_zuord_06_q2",
+     "stemDe": "Text B",
+     "correctIndex": 0,
+     "explanationDe": "Text B verlangt mehr politische Bildung bei sinkendem Wahlalter. Die Aussage zur Betroffenheit gehört zu Text A."
+    },
+    {
+     "id": "lesen_t4_zuord_06_q3",
+     "stemDe": "Text C",
+     "correctIndex": 1,
+     "explanationDe": "Text C lehnt die Absenkung wegen möglicher Beeinflussung ab. Die Aussage zur Bildung gehört zu Text B."
+    },
+    {
+     "id": "lesen_t4_zuord_06_q4",
+     "stemDe": "Text D",
+     "correctIndex": 2,
+     "explanationDe": "Text D verweist auf Studien zur späteren Beteiligung. Die Aussage über Ablehnung wegen Beeinflussung gehört zu Text C."
+    }
+   ]
+  }
+ ]
+}

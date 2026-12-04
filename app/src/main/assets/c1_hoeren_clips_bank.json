@@ -1,0 +1,967 @@
+{
+ "format": "Goethe C1 Hören, kurze Hörtexte – Trainingssimulation",
+ "noticeDe": "Übungsbank im Format kurzer Goethe-C1-Hörtexte (Multiple Choice, richtig/falsch). Die Texte sind eigens verfasste, fiktive Transkripte; die App spricht sie mit der KI-Stimme. Simulation des Prüfungsformats, kein Original-Prüfungsmaterial.",
+ "reviewStatus": "machine-reviewed 4 Dec 2026 (Instinct); human German review pending",
+ "tasks": [
+  {
+   "id": "hoeren_t1_rf_01",
+   "skill": "HOEREN",
+   "teil": 1,
+   "format": "RICHTIG_FALSCH",
+   "domain": "BUSINESS_CORPORATE",
+   "titleDe": "Durchsage zur Hausmesse",
+   "instructionDe": "Sie hören einen Text einmal. Entscheiden Sie: Ist die Aussage richtig oder falsch?",
+   "transcriptDe": "Guten Morgen, liebe Kolleginnen und Kollegen. Eine kurze Information zur Hausmesse am Donnerstag. Wegen der Bauarbeiten am Haupteingang findet die Anmeldung nicht wie sonst im Foyer, sondern im Erdgeschoss des Nebengebäudes statt. Die Eröffnungsrede der Geschäftsführung beginnt wie geplant um zehn Uhr. Neu ist, dass die Fachvorträge nicht mehr nacheinander, sondern parallel in drei Räumen laufen. Wer zwei Vorträge besuchen möchte, die sich überschneiden, kann sich den zweiten anschließend als Aufzeichnung ansehen. Bitte denken Sie daran, dass das Parken auf dem Werksgelände an diesem Tag nicht möglich ist.",
+   "questions": [
+    {
+     "id": "hoeren_t1_rf_01_q1",
+     "stemDe": "Die Anmeldung findet wie immer im Foyer statt.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Wegen der Bauarbeiten ist die Anmeldung im Erdgeschoss des Nebengebäudes."
+    },
+    {
+     "id": "hoeren_t1_rf_01_q2",
+     "stemDe": "Die Eröffnungsrede beginnt um zehn Uhr.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Sie beginnt „wie geplant um zehn Uhr“."
+    },
+    {
+     "id": "hoeren_t1_rf_01_q3",
+     "stemDe": "Die Fachvorträge laufen nacheinander in einem Raum.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Sie laufen jetzt parallel in drei Räumen."
+    },
+    {
+     "id": "hoeren_t1_rf_01_q4",
+     "stemDe": "Wer zwei Vorträge zur gleichen Zeit besuchen will, kann einen später als Aufzeichnung sehen.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Den zweiten gibt es anschließend als Aufzeichnung."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t2_mc_01",
+   "skill": "HOEREN",
+   "teil": 2,
+   "format": "MC",
+   "domain": "PSYCHOLOGY_SOCIETY",
+   "titleDe": "Kurzvortrag: Warum wir Pausen unterschätzen",
+   "instructionDe": "Sie hören einen Vortrag. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "transcriptDe": "Viele Menschen glauben, sie arbeiteten am produktivsten, wenn sie möglichst lange am Stück durchhalten. Die Forschung zeichnet ein anderes Bild. In Versuchen mit Büroangestellten schnitt die Gruppe am besten ab, die nach etwa fünfzig Minuten eine kurze Pause einlegte und dabei bewusst den Bildschirm verließ. Wer die Pause am Smartphone verbrachte, erholte sich dagegen kaum. Interessant ist auch, dass die Teilnehmenden ihre eigene Leistung falsch einschätzten: Gerade diejenigen, die durchgearbeitet hatten, hielten sich für besonders konzentriert, machten aber die meisten Fehler.",
+   "questions": [
+    {
+     "id": "hoeren_t2_mc_01_q1",
+     "stemDe": "Was zeigte sich in den Versuchen?",
+     "options": [
+      "Langes Durcharbeiten führte zu den besten Ergebnissen.",
+      "Kurze Pausen ohne Bildschirm halfen am meisten.",
+      "Pausen am Smartphone erholten besonders gut.",
+      "Die Länge der Pause spielte keine Rolle."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Die beste Gruppe machte nach etwa fünfzig Minuten eine kurze Pause und verließ den Bildschirm. Das Smartphone half kaum."
+    },
+    {
+     "id": "hoeren_t2_mc_01_q2",
+     "stemDe": "Was ist laut Sprecherin überraschend?",
+     "options": [
+      "Wer durcharbeitete, schätzte sich zu positiv ein.",
+      "Alle Teilnehmenden unterschätzten sich.",
+      "Büroangestellte machen keine Fehler.",
+      "Wer Pausen machte, wurde langsamer."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Wer durchgearbeitet hatte, hielt sich für besonders konzentriert, machte aber die meisten Fehler: eine Fehleinschätzung nach oben."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t1_rf_02",
+   "skill": "HOEREN",
+   "teil": 1,
+   "format": "RICHTIG_FALSCH",
+   "domain": "BUSINESS_CORPORATE",
+   "titleDe": "Ansage im Kundenzentrum",
+   "instructionDe": "Sie hören einen Text einmal. Entscheiden Sie: Ist die Aussage richtig oder falsch?",
+   "transcriptDe": "Guten Tag, liebe Kundinnen und Kunden. Wegen einer Systemumstellung sind unsere Schalter heute nur bis vierzehn Uhr geöffnet. Überweisungen und Kontoauszüge können Sie weiterhin an den Automaten im Foyer erledigen. Für Beratungsgespräche vereinbaren Sie bitte einen Termin, auch telefonisch. Die Geschäftsstelle am Marktplatz bleibt am Freitag komplett geschlossen. Wir bedanken uns für Ihr Verständnis.",
+   "questions": [
+    {
+     "id": "hoeren_t1_rf_02_q1",
+     "stemDe": "Die Schalter schließen heute um vierzehn Uhr.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Die Schalter sind nur bis vierzehn Uhr geöffnet. Eine Öffnung bis zum Abend wird nicht erwähnt."
+    },
+    {
+     "id": "hoeren_t1_rf_02_q2",
+     "stemDe": "Überweisungen sind heute nicht möglich.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Überweisungen sind weiterhin möglich, nämlich an den Automaten im Foyer; nur die Schalter sind eingeschränkt."
+    },
+    {
+     "id": "hoeren_t1_rf_02_q3",
+     "stemDe": "Für Beratungsgespräche braucht man einen Termin.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Für Beratung soll ein Termin vereinbart werden. Dass man einfach vorbeikommen kann, sagt der Text nicht."
+    },
+    {
+     "id": "hoeren_t1_rf_02_q4",
+     "stemDe": "Die Geschäftsstelle am Marktplatz ist am Freitag geöffnet.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Die Geschäftsstelle am Marktplatz bleibt am Freitag komplett geschlossen, nicht nur verkürzt geöffnet."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t1_rf_03",
+   "skill": "HOEREN",
+   "teil": 1,
+   "format": "RICHTIG_FALSCH",
+   "domain": "PSYCHOLOGY_SOCIETY",
+   "titleDe": "Nachricht vom Elternbeirat",
+   "instructionDe": "Sie hören einen Text einmal. Entscheiden Sie: Ist die Aussage richtig oder falsch?",
+   "transcriptDe": "Hallo zusammen, hier eine kurze Information vom Elternbeirat. Das Sommerfest findet nicht wie geplant am Samstag statt, sondern eine Woche später, weil für den ersten Termin Regen vorhergesagt ist. Wir suchen noch Helfer für den Kuchenverkauf, vor allem für den Nachmittag. Wer einen Kuchen mitbringen möchte, trägt sich bitte in die Liste im Eingang ein. Der Eintritt ist frei, für das Essen bitten wir um eine kleine Spende.",
+   "questions": [
+    {
+     "id": "hoeren_t1_rf_03_q1",
+     "stemDe": "Das Sommerfest wurde um eine Woche verschoben.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Das Fest findet wegen der Regenvorhersage eine Woche später statt, nicht am ursprünglichen Samstag."
+    },
+    {
+     "id": "hoeren_t1_rf_03_q2",
+     "stemDe": "Es werden Helfer für den Vormittag gesucht.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Helfer werden vor allem für den Nachmittag gesucht. Der Vormittag wird nicht genannt."
+    },
+    {
+     "id": "hoeren_t1_rf_03_q3",
+     "stemDe": "Der Eintritt kostet einen kleinen Betrag.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Der Eintritt ist frei; nur für das Essen wird um eine kleine Spende gebeten."
+    },
+    {
+     "id": "hoeren_t1_rf_03_q4",
+     "stemDe": "Kuchenspenden werden in eine Liste eingetragen.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Wer einen Kuchen mitbringen möchte, trägt sich in die Liste im Eingang ein. Eine Anmeldung per Telefon wird nicht erwähnt."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t1_rf_04",
+   "skill": "HOEREN",
+   "teil": 1,
+   "format": "RICHTIG_FALSCH",
+   "domain": "SCIENCE_TECHNOLOGY",
+   "titleDe": "Wetterhinweis für Wanderer",
+   "instructionDe": "Sie hören einen Text einmal. Entscheiden Sie: Ist die Aussage richtig oder falsch?",
+   "transcriptDe": "Und nun zum Wetter in den Bergen. Heute Vormittag bleibt es überwiegend sonnig, ab dem frühen Nachmittag ziehen von Westen Wolken auf. Gegen sechzehn Uhr sind im Hochgebirge Gewitter möglich. Wanderer sollten ihre Touren deshalb früh beginnen und spätestens am Mittag die Gipfel verlassen. Im Tal steigen die Temperaturen auf bis zu achtundzwanzig Grad, auf zweitausend Metern bleibt es bei etwa zwölf Grad.",
+   "questions": [
+    {
+     "id": "hoeren_t1_rf_04_q1",
+     "stemDe": "Am Vormittag ist es überwiegend sonnig.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Der Vormittag bleibt überwiegend sonnig, erst am Nachmittag ziehen Wolken auf."
+    },
+    {
+     "id": "hoeren_t1_rf_04_q2",
+     "stemDe": "Gewitter sind schon am Morgen möglich.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Gewitter sind erst gegen sechzehn Uhr möglich, nicht schon am Morgen."
+    },
+    {
+     "id": "hoeren_t1_rf_04_q3",
+     "stemDe": "Wanderer sollen die Gipfel spätestens am Mittag verlassen.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Wanderer sollen spätestens am Mittag die Gipfel verlassen, um Gewittern auszuweichen."
+    },
+    {
+     "id": "hoeren_t1_rf_04_q4",
+     "stemDe": "Auf zweitausend Metern sind es achtundzwanzig Grad.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Achtundzwanzig Grad gelten für das Tal; auf zweitausend Metern sind es etwa zwölf Grad."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t1_rf_05",
+   "skill": "HOEREN",
+   "teil": 1,
+   "format": "RICHTIG_FALSCH",
+   "domain": "BUSINESS_CORPORATE",
+   "titleDe": "Hinweis zum Betriebsausflug",
+   "instructionDe": "Sie hören einen Text einmal. Entscheiden Sie: Ist die Aussage richtig oder falsch?",
+   "transcriptDe": "Liebe Kolleginnen und Kollegen, zum Betriebsausflug am zwölften Juni noch zwei Hinweise. Der Bus fährt um acht Uhr am Haupteingang ab, nicht wie zuerst angekündigt am Parkplatz. Bitte melden Sie sich bis zum Ende der Woche verbindlich an, weil wir die Restaurantplätze festlegen müssen. Wer Vegetarisches oder Veganes essen möchte, gibt das bitte bei der Anmeldung an. Die Rückfahrt ist gegen achtzehn Uhr geplant.",
+   "questions": [
+    {
+     "id": "hoeren_t1_rf_05_q1",
+     "stemDe": "Der Bus fährt am Parkplatz ab.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Der Bus fährt am Haupteingang ab, nicht wie zuerst angekündigt am Parkplatz."
+    },
+    {
+     "id": "hoeren_t1_rf_05_q2",
+     "stemDe": "Die Anmeldung muss bis Ende der Woche erfolgen.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Die verbindliche Anmeldung ist bis zum Ende der Woche nötig, damit die Restaurantplätze feststehen."
+    },
+    {
+     "id": "hoeren_t1_rf_05_q3",
+     "stemDe": "Das Essen wird bei der Anmeldung nicht abgefragt.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Essenswünsche werden abgefragt; vegetarisches oder veganes Essen soll bei der Anmeldung angegeben werden."
+    },
+    {
+     "id": "hoeren_t1_rf_05_q4",
+     "stemDe": "Die Rückfahrt ist am frühen Nachmittag.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Die Rückfahrt ist gegen achtzehn Uhr geplant, nicht schon am frühen Nachmittag."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t2_mc_02",
+   "skill": "HOEREN",
+   "teil": 2,
+   "format": "MC",
+   "domain": "SCIENCE_TECHNOLOGY",
+   "titleDe": "Kurzvortrag: Wie Städte kühl bleiben",
+   "instructionDe": "Sie hören einen Vortrag. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "transcriptDe": "Städte heizen sich im Sommer stärker auf als das Umland, weil Asphalt und Beton Wärme speichern und nachts nur langsam abgeben. Die Temperaturunterschiede können bis zu zehn Grad betragen. Als wirksam haben sich vor allem zwei Maßnahmen erwiesen: Bäume, die Schatten spenden und Wasser verdunsten, und helle Dachflächen, die Sonnenlicht reflektieren. Weniger Wirkung zeigen dagegen Sprühnebel auf Plätzen, weil sie nur punktuell kühlen. Die Referentin betont, dass die Maßnahmen zusammen am besten wirken und dass Planung früh beginnen muss, weil Bäume Jahre brauchen, bis sie Schatten geben.",
+   "questions": [
+    {
+     "id": "hoeren_t2_mc_02_q1",
+     "stemDe": "Warum heizen sich Städte stärker auf?",
+     "options": [
+      "Weil es dort weniger regnet.",
+      "Weil dort mehr Menschen leben.",
+      "Weil Asphalt und Beton Wärme speichern.",
+      "Weil Bäume Wärme abgeben."
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Genannt wird die Wärmespeicherung von Asphalt und Beton."
+    },
+    {
+     "id": "hoeren_t2_mc_02_q2",
+     "stemDe": "Was bewertet die Referentin als weniger wirksam?",
+     "options": [
+      "Eine frühe Planung.",
+      "Helle Dächer.",
+      "Sprühnebel auf Plätzen.",
+      "Bäume."
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Sprühnebel kühlt nur punktuell."
+    },
+    {
+     "id": "hoeren_t2_mc_02_q3",
+     "stemDe": "Warum muss die Planung früh beginnen?",
+     "options": [
+      "Bäume brauchen Jahre, bis sie Schatten spenden.",
+      "Helle Dächer sind teuer.",
+      "Das Umland wird zu heiß.",
+      "Die Temperaturen steigen jedes Jahr um zehn Grad."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Bäume wachsen langsam; darauf bezieht sich die Aussage."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t2_mc_03",
+   "skill": "HOEREN",
+   "teil": 2,
+   "format": "MC",
+   "domain": "PSYCHOLOGY_SOCIETY",
+   "titleDe": "Gespräch: Wechsel in ein neues Team",
+   "instructionDe": "Sie hören einen Vortrag. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "transcriptDe": "Seit drei Monaten arbeite ich in dem neuen Team, und ehrlich gesagt war der Wechsel schwieriger, als ich dachte. Fachlich bin ich gut angekommen, aber ich habe unterschätzt, wie viel in einem Team über unausgesprochene Regeln läuft: wer wann Mails beantwortet, wie offen Kritik geäußert wird, ob man in Besprechungen widerspricht. Am Anfang habe ich viel nachgefragt, später habe ich beobachtet und mir Notizen gemacht. Heute würde ich jedem raten, in den ersten Wochen eine Vertrauensperson zu suchen, mit der man solche Fragen offen klären kann.",
+   "questions": [
+    {
+     "id": "hoeren_t2_mc_03_q1",
+     "stemDe": "Was war am Wechsel schwierig?",
+     "options": [
+      "Die fachlichen Aufgaben.",
+      "Die unausgesprochenen Regeln im Team.",
+      "Die Anfahrt zur Arbeit.",
+      "Die Bezahlung."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Fachlich ist die Sprecherin gut angekommen; schwierig waren die ungeschriebenen Regeln."
+    },
+    {
+     "id": "hoeren_t2_mc_03_q2",
+     "stemDe": "Was hat die Sprecherin später getan?",
+     "options": [
+      "Sie hat Kritik vermieden.",
+      "Sie hat die Abteilung gewechselt.",
+      "Sie hat eine Schulung besucht.",
+      "Sie hat aufgehört nachzufragen und stattdessen beobachtet."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Am Anfang fragte sie viel nach, später beobachtete sie und machte Notizen."
+    },
+    {
+     "id": "hoeren_t2_mc_03_q3",
+     "stemDe": "Was rät sie Neuen?",
+     "options": [
+      "Sich eine Vertrauensperson zu suchen.",
+      "Möglichst schnell Kritik zu äußern.",
+      "Alle Mails sofort zu beantworten.",
+      "Nur fachlich zu arbeiten."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Sie rät zu einer Vertrauensperson für offene Fragen."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t2_mc_04",
+   "skill": "HOEREN",
+   "teil": 2,
+   "format": "MC",
+   "domain": "BUSINESS_CORPORATE",
+   "titleDe": "Interview: Nachhaltige Verpackungen",
+   "instructionDe": "Sie hören einen Vortrag. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "transcriptDe": "Wir haben vor zwei Jahren damit begonnen, Kunststoffverpackungen durch Karton zu ersetzen. Das klingt einfach, ist es aber nicht, denn Karton schützt empfindliche Waren schlechter und ist im Versand schwerer. Wir mussten deshalb die Form der Pakete überarbeiten. Inzwischen verwenden wir bei achtzig Prozent unserer Sendungen Karton. Die Kunden reagieren überwiegend positiv, einige haben sich aber über Beschädigungen beschwert. Deshalb testen wir gerade eine Zusatzfolie aus Papier. Ob wir dadurch am Ende wirklich Kunststoff sparen, werden die nächsten Monate zeigen.",
+   "questions": [
+    {
+     "id": "hoeren_t2_mc_04_q1",
+     "stemDe": "Welches Problem gibt es bei Karton?",
+     "options": [
+      "Er ist schwerer zu bedrucken.",
+      "Er schützt empfindliche Waren schlechter.",
+      "Er ist nicht recycelbar.",
+      "Er ist teurer als Kunststoff."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Genannt wird der schlechtere Schutz und das höhere Gewicht."
+    },
+    {
+     "id": "hoeren_t2_mc_04_q2",
+     "stemDe": "Wie hoch ist der Anteil von Karton bei den Sendungen?",
+     "options": [
+      "Etwa zwanzig Prozent.",
+      "Achtzig Prozent.",
+      "Die Hälfte.",
+      "Alle Sendungen."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Achtzig Prozent der Sendungen."
+    },
+    {
+     "id": "hoeren_t2_mc_04_q3",
+     "stemDe": "Was ist noch offen?",
+     "options": [
+      "Ob Karton teurer wird.",
+      "Ob die Zusatzfolie tatsächlich Kunststoff spart.",
+      "Ob die Kunden Karton mögen.",
+      "Ob die Firma weiter wächst."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Der Sprecher sagt, die nächsten Monate würden es zeigen."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t2_mc_05",
+   "skill": "HOEREN",
+   "teil": 2,
+   "format": "MC",
+   "domain": "PSYCHOLOGY_SOCIETY",
+   "titleDe": "Vortrag: Lernen durch Wiederholen",
+   "instructionDe": "Sie hören einen Vortrag. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "transcriptDe": "Beim Lernen neuer Wörter hilft es, Inhalte in wachsenden Abständen zu wiederholen: erst am nächsten Tag, dann nach drei Tagen, dann nach einer Woche. Dieses Prinzip nennt man verteiltes Lernen. In Untersuchungen schnitten Gruppen, die so lernten, nach vier Wochen deutlich besser ab als solche, die dieselbe Zeit am Stück gelernt hatten. Allerdings empfinden viele Lernende das verteilte Lernen als anstrengender, weil sie zwischendurch vergessen und sich neu erinnern müssen. Genau diese Anstrengung ist es aber, die den Lerneffekt verstärkt.",
+   "questions": [
+    {
+     "id": "hoeren_t2_mc_05_q1",
+     "stemDe": "Was bedeutet verteiltes Lernen?",
+     "options": [
+      "Inhalte in wachsenden Abständen zu wiederholen.",
+      "Jeden Tag ein neues Thema zu lernen.",
+      "Alles an einem Tag zu lernen.",
+      "Nur mit anderen zusammen zu lernen."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Die Wiederholung erfolgt am nächsten Tag, nach drei Tagen, nach einer Woche."
+    },
+    {
+     "id": "hoeren_t2_mc_05_q2",
+     "stemDe": "Warum wirkt das Verfahren besser?",
+     "options": [
+      "Weil die Anstrengung des Erinnerns den Lerneffekt verstärkt.",
+      "Weil man weniger vergisst.",
+      "Weil es weniger Zeit braucht.",
+      "Weil man mehr Pausen macht."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Der Sprecher nennt die Anstrengung als Ursache des Effekts."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t2_mc_06",
+   "skill": "HOEREN",
+   "teil": 2,
+   "format": "MC",
+   "domain": "BUSINESS_CORPORATE",
+   "titleDe": "Gespräch: Änderung bei der Zeiterfassung",
+   "instructionDe": "Sie hören einen Vortrag. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "transcriptDe": "Wir stellen im nächsten Monat die Zeiterfassung um. Bisher haben Sie Ihre Stunden am Monatsende in eine Tabelle eingetragen, künftig erfassen Sie sie täglich in einer App. Das hat den Vorteil, dass Überstunden früher sichtbar werden. Der Betriebsrat hat zugestimmt, allerdings unter der Bedingung, dass die Daten nicht zur Leistungskontrolle genutzt werden. Wer Probleme mit der App hat, kann an zwei Terminen in der kommenden Woche eine Schulung besuchen. Eine Übergangsfrist von vier Wochen ist vorgesehen.",
+   "questions": [
+    {
+     "id": "hoeren_t2_mc_06_q1",
+     "stemDe": "Was ändert sich für die Beschäftigten?",
+     "options": [
+      "Sie müssen weniger arbeiten.",
+      "Die Überstunden entfallen.",
+      "Sie erfassen die Zeit täglich in einer App.",
+      "Sie tragen die Stunden jetzt wöchentlich ein."
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Künftig wird täglich in einer App erfasst."
+    },
+    {
+     "id": "hoeren_t2_mc_06_q2",
+     "stemDe": "Unter welcher Bedingung stimmte der Betriebsrat zu?",
+     "options": [
+      "Die Daten dienen nicht der Leistungskontrolle.",
+      "Es gibt mehr Urlaub.",
+      "Die Schulung ist Pflicht.",
+      "Die App ist kostenlos."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Das ist die genannte Bedingung."
+    },
+    {
+     "id": "hoeren_t2_mc_06_q3",
+     "stemDe": "Wie lange dauert die Übergangsfrist?",
+     "options": [
+      "Einen Monat nach der Schulung.",
+      "Vier Wochen.",
+      "Es gibt keine.",
+      "Zwei Wochen."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Vorgesehen sind vier Wochen."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t2_mc_07",
+   "skill": "HOEREN",
+   "teil": 2,
+   "format": "MC",
+   "domain": "SCIENCE_TECHNOLOGY",
+   "titleDe": "Kurzbericht: Recycling von Batterien",
+   "instructionDe": "Sie hören einen Vortrag. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "transcriptDe": "In Deutschland werden Batterien aus Elektroautos bislang nur zum Teil recycelt. Die Verfahren sind aufwendig, weil die Zellen mehrere wertvolle Metalle enthalten, die sich nur schwer trennen lassen. Eine neue Anlage im Norden soll künftig rund neunzig Prozent des enthaltenen Lithiums zurückgewinnen. Bis zum Start in einem Jahr müssen jedoch noch Genehmigungen eingeholt werden. Fachleute weisen darauf hin, dass ein Großteil der Batterien erst in einigen Jahren zurückgegeben wird, sodass die Anlage zunächst nur mit Produktionsabfällen arbeiten wird.",
+   "questions": [
+    {
+     "id": "hoeren_t2_mc_07_q1",
+     "stemDe": "Warum ist das Recycling von Batterien aufwendig?",
+     "options": [
+      "Weil Metalle schwer zu trennen sind.",
+      "Weil es zu wenige Batterien gibt.",
+      "Weil die Batterien zu klein sind.",
+      "Weil Lithium nicht wertvoll ist."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Die Zellen enthalten mehrere Metalle, die sich schwer trennen lassen."
+    },
+    {
+     "id": "hoeren_t2_mc_07_q2",
+     "stemDe": "Wie viel Lithium soll die neue Anlage zurückgewinnen?",
+     "options": [
+      "Etwa die Hälfte.",
+      "Ein Zehntel.",
+      "Alles.",
+      "Rund neunzig Prozent."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Genannt werden rund neunzig Prozent."
+    },
+    {
+     "id": "hoeren_t2_mc_07_q3",
+     "stemDe": "Womit arbeitet die Anlage zunächst?",
+     "options": [
+      "Mit alten Elektroauto-Batterien.",
+      "Mit importierten Zellen.",
+      "Mit Produktionsabfällen.",
+      "Mit Haushaltsbatterien."
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Ein Großteil der Batterien kommt erst später zurück."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t1_rf_06",
+   "skill": "HOEREN",
+   "teil": 1,
+   "format": "RICHTIG_FALSCH",
+   "domain": "LEGAL_ADMINISTRATIVE",
+   "titleDe": "Hinweis im Bürgerbüro",
+   "instructionDe": "Sie hören einen Text einmal. Entscheiden Sie: Ist die Aussage richtig oder falsch?",
+   "transcriptDe": "Guten Tag und herzlich willkommen im Bürgerbüro. Bitte ziehen Sie eine Wartenummer am Eingang. Für die Beantragung eines Personalausweises benötigen Sie ein biometrisches Foto und Ihren alten Ausweis. Anträge für einen Reisepass nehmen wir derzeit nur mit Termin an. Wer seinen Wohnsitz ummelden möchte, braucht zusätzlich die Bestätigung des Vermieters. Das Büro schließt heute bereits um sechzehn Uhr.",
+   "questions": [
+    {
+     "id": "hoeren_t1_rf_06_q1",
+     "stemDe": "Für den Personalausweis braucht man ein biometrisches Foto.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Für den Personalausweis werden ein biometrisches Foto und der alte Ausweis verlangt. Ein Reisepass wird hier nicht genannt."
+    },
+    {
+     "id": "hoeren_t1_rf_06_q2",
+     "stemDe": "Reisepassanträge werden ohne Termin angenommen.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Reisepassanträge werden derzeit nur mit Termin angenommen, nicht ohne."
+    },
+    {
+     "id": "hoeren_t1_rf_06_q3",
+     "stemDe": "Für die Ummeldung braucht man die Bestätigung des Vermieters.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Für die Ummeldung wird zusätzlich die Bestätigung des Vermieters verlangt."
+    },
+    {
+     "id": "hoeren_t1_rf_06_q4",
+     "stemDe": "Das Büro schließt heute um achtzehn Uhr.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Das Büro schließt heute bereits um sechzehn Uhr, nicht erst um achtzehn Uhr."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t1_rf_07",
+   "skill": "HOEREN",
+   "teil": 1,
+   "format": "RICHTIG_FALSCH",
+   "domain": "CULTURE_ARTS",
+   "titleDe": "Ansage im Theater",
+   "instructionDe": "Sie hören einen Text einmal. Entscheiden Sie: Ist die Aussage richtig oder falsch?",
+   "transcriptDe": "Meine Damen und Herren, die heutige Vorstellung beginnt mit zehn Minuten Verspätung, da der Hauptdarsteller im Stau steht. Die Pause dauert zwanzig Minuten und findet nach dem zweiten Akt statt. Bitte schalten Sie Ihre Mobiltelefone aus. Garderobe und Getränke finden Sie im Foyer. Wegen der Länge des Stücks endet die Aufführung voraussichtlich gegen dreiundzwanzig Uhr. Wir wünschen Ihnen einen schönen Abend.",
+   "questions": [
+    {
+     "id": "hoeren_t1_rf_07_q1",
+     "stemDe": "Die Vorstellung beginnt pünktlich.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Die Vorstellung beginnt zehn Minuten später, weil der Hauptdarsteller im Stau steht."
+    },
+    {
+     "id": "hoeren_t1_rf_07_q2",
+     "stemDe": "Die Pause findet nach dem zweiten Akt statt.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Die Pause findet nach dem zweiten Akt statt, nicht früher oder später."
+    },
+    {
+     "id": "hoeren_t1_rf_07_q3",
+     "stemDe": "Die Pause dauert eine halbe Stunde.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Die Pause dauert zwanzig Minuten, nicht eine halbe Stunde."
+    },
+    {
+     "id": "hoeren_t1_rf_07_q4",
+     "stemDe": "Die Aufführung endet gegen dreiundzwanzig Uhr.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Die Aufführung endet voraussichtlich gegen dreiundzwanzig Uhr. Dass sie früher endet, wird nicht gesagt."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t1_rf_08",
+   "skill": "HOEREN",
+   "teil": 1,
+   "format": "RICHTIG_FALSCH",
+   "domain": "ENVIRONMENT_URBAN",
+   "titleDe": "Meldung zur Altglassammlung",
+   "instructionDe": "Sie hören einen Text einmal. Entscheiden Sie: Ist die Aussage richtig oder falsch?",
+   "transcriptDe": "Liebe Anwohnerinnen und Anwohner, ab dem ersten Oktober ändert sich die Abholung des Altglases in unserem Stadtteil. Die Container werden nicht mehr montags, sondern donnerstags geleert. Bitte werfen Sie Glas nur zwischen acht und zwanzig Uhr ein. Zusätzlich werden an der Grundschule zwei neue Container aufgestellt. Wer Fragen hat, erreicht die Abfallberatung unter der Nummer auf der städtischen Internetseite.",
+   "questions": [
+    {
+     "id": "hoeren_t1_rf_08_q1",
+     "stemDe": "Die Container werden künftig donnerstags geleert.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Die Container werden künftig donnerstags geleert, nicht mehr montags."
+    },
+    {
+     "id": "hoeren_t1_rf_08_q2",
+     "stemDe": "Glas darf rund um die Uhr eingeworfen werden.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Glas darf nur zwischen acht und zwanzig Uhr eingeworfen werden, nicht rund um die Uhr."
+    },
+    {
+     "id": "hoeren_t1_rf_08_q3",
+     "stemDe": "An der Grundschule werden zwei Container aufgestellt.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: An der Grundschule werden zwei neue Container aufgestellt, nicht an einer anderen Stelle."
+    },
+    {
+     "id": "hoeren_t1_rf_08_q4",
+     "stemDe": "Die Änderung gilt ab dem ersten November.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Die Änderung gilt ab dem ersten Oktober, nicht erst ab dem ersten November."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t1_rf_09",
+   "skill": "HOEREN",
+   "teil": 1,
+   "format": "RICHTIG_FALSCH",
+   "domain": "POLITICS_SOCIETY",
+   "titleDe": "Hinweis zur Bürgerversammlung",
+   "instructionDe": "Sie hören einen Text einmal. Entscheiden Sie: Ist die Aussage richtig oder falsch?",
+   "transcriptDe": "Guten Abend, die Bürgerversammlung zum Thema Verkehrsberuhigung beginnt gleich. Zuerst stellt die Stadtplanerin die drei Varianten vor, danach haben Sie eine halbe Stunde Zeit für Fragen. Bitte melden Sie sich per Handzeichen, ein Mitarbeiter bringt Ihnen das Mikrofon. Abgestimmt wird heute nicht, die Rückmeldungen gehen an den Stadtrat, der im Dezember entscheidet. Wer nicht sprechen möchte, kann Anregungen auf den Zetteln am Ausgang hinterlassen.",
+   "questions": [
+    {
+     "id": "hoeren_t1_rf_09_q1",
+     "stemDe": "Es werden drei Varianten vorgestellt.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Die Stadtplanerin stellt drei Varianten vor. Dass es nur eine Variante gibt, wird nicht gesagt."
+    },
+    {
+     "id": "hoeren_t1_rf_09_q2",
+     "stemDe": "Heute wird über die Varianten abgestimmt.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Heute wird nicht abgestimmt; die Rückmeldungen gehen an den Stadtrat."
+    },
+    {
+     "id": "hoeren_t1_rf_09_q3",
+     "stemDe": "Der Stadtrat entscheidet im Dezember.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Der Stadtrat entscheidet im Dezember, nicht schon heute Abend."
+    },
+    {
+     "id": "hoeren_t1_rf_09_q4",
+     "stemDe": "Für Fragen gibt es zehn Minuten.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Für Fragen ist eine halbe Stunde vorgesehen, nicht nur zehn Minuten."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t2_mc_08",
+   "skill": "HOEREN",
+   "teil": 2,
+   "format": "MC",
+   "domain": "ACADEMIC_RESEARCH",
+   "titleDe": "Vortrag: Plagiate erkennen",
+   "instructionDe": "Sie hören einen Vortrag. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "transcriptDe": "Plagiate sind nicht nur ein moralisches, sondern auch ein praktisches Problem. Viele Hochschulen setzen Software ein, die Texte mit Datenbanken vergleicht. Das funktioniert gut bei wörtlichen Übernahmen, versagt aber bei Paraphrasen, also sinngemäßen Umformulierungen ohne Quellenangabe. Deshalb kommt es auf die Prüferinnen an: Wer die Literatur kennt, erkennt Passagen, die auffällig geschliffen wirken. Die Referentin empfiehlt, Studierende früh im Zitieren zu schulen, statt erst bei Verdacht zu reagieren.",
+   "questions": [
+    {
+     "id": "hoeren_t2_mc_08_q1",
+     "stemDe": "Wo versagt die Software?",
+     "options": [
+      "Bei wörtlichen Übernahmen.",
+      "Bei sinngemäßen Umformulierungen ohne Quelle.",
+      "Bei fremdsprachigen Texten.",
+      "Bei kurzen Texten."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Paraphrasen erkennt sie schlecht."
+    },
+    {
+     "id": "hoeren_t2_mc_08_q2",
+     "stemDe": "Was empfiehlt die Referentin?",
+     "options": [
+      "Mehr Software einzusetzen.",
+      "Prüfungen abzuschaffen.",
+      "Früh im Zitieren zu schulen.",
+      "Strengere Strafen."
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Schulung früh statt erst bei Verdacht."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t2_mc_09",
+   "skill": "HOEREN",
+   "teil": 2,
+   "format": "MC",
+   "domain": "CULTURE_ARTS",
+   "titleDe": "Interview: Ein kleines Kino überlebt",
+   "instructionDe": "Sie hören einen Vortrag. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "transcriptDe": "Wir haben vor drei Jahren fast geschlossen, weil nach der Pandemie die Besucher ausblieben. Dann haben wir das Programm geändert: weniger Blockbuster, mehr Dokumentarfilme und Gespräche mit Regisseuren. Das Publikum ist jünger geworden, als wir dachten. Die Eintrittspreise sind gleich geblieben, dafür haben wir das Café ausgebaut, das inzwischen ein Drittel der Einnahmen bringt. Allerdings bleibt die Lage unsicher, weil die Miete im nächsten Jahr steigt. Wir hoffen auf Unterstützung durch einen Förderverein.",
+   "questions": [
+    {
+     "id": "hoeren_t2_mc_09_q1",
+     "stemDe": "Wie hat das Kino sein Programm verändert?",
+     "options": [
+      "Weniger Blockbuster, mehr Dokumentarfilme.",
+      "Nur noch Kinderfilme.",
+      "Nur noch Stummfilme.",
+      "Mehr Blockbuster."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Dokumentarfilme und Gespräche."
+    },
+    {
+     "id": "hoeren_t2_mc_09_q2",
+     "stemDe": "Was bringt ein Drittel der Einnahmen?",
+     "options": [
+      "Die Vermietung.",
+      "Das Café.",
+      "Die Eintrittspreise.",
+      "Der Förderverein."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Das Café bringt laut Sprecher ein Drittel der Einnahmen; die Eintrittspreise sind gleich geblieben."
+    },
+    {
+     "id": "hoeren_t2_mc_09_q3",
+     "stemDe": "Warum bleibt die Lage unsicher?",
+     "options": [
+      "Das Publikum wird älter.",
+      "Die Miete steigt im nächsten Jahr.",
+      "Die Preise sinken.",
+      "Es gibt keine Förderung."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Die Mietsteigerung wird genannt."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t2_mc_10",
+   "skill": "HOEREN",
+   "teil": 2,
+   "format": "MC",
+   "domain": "POLITICS_SOCIETY",
+   "titleDe": "Gespräch: Wahlbeteiligung vor Ort",
+   "instructionDe": "Sie hören einen Vortrag. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "transcriptDe": "In unserer Gemeinde lag die Wahlbeteiligung bei der letzten Kommunalwahl bei nur vierzig Prozent. Wir haben die Menschen gefragt, warum sie nicht gewählt haben. Am häufigsten hörten wir, dass sie ihre Stimme für wirkungslos halten. Erst danach kamen Zeitmangel und Unwissen über die Kandidaten. Deshalb planen wir Gesprächsabende, bei denen sich die Kandidaten vorstellen. Außerdem sollen Briefwahlunterlagen künftig automatisch verschickt werden, um die Hürde zu senken. Ob das die Beteiligung erhöht, wird sich im nächsten Jahr zeigen.",
+   "questions": [
+    {
+     "id": "hoeren_t2_mc_10_q1",
+     "stemDe": "Was war der häufigste Grund fürs Nichtwählen?",
+     "options": [
+      "Die Briefwahl.",
+      "Unwissen über Kandidaten.",
+      "Zeitmangel.",
+      "Die Stimme für wirkungslos zu halten."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Der häufigste Grund war empfundene Wirkungslosigkeit."
+    },
+    {
+     "id": "hoeren_t2_mc_10_q2",
+     "stemDe": "Was ist geplant?",
+     "options": [
+      "Kürzere Wahlzeiten.",
+      "Gesprächsabende mit Kandidaten und automatisch verschickte Briefwahlunterlagen.",
+      "Eine Wahlpflicht.",
+      "Wahllokale im Supermarkt."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Genannt werden Gesprächsabende mit Kandidaten und automatisch verschickte Briefwahlunterlagen; eine Wahlpflicht ist nicht erwähnt."
+    },
+    {
+     "id": "hoeren_t2_mc_10_q3",
+     "stemDe": "Wann zeigt sich das Ergebnis?",
+     "options": [
+      "Im nächsten Jahr.",
+      "In fünf Jahren.",
+      "Sofort.",
+      "Nie."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Ob die Maßnahmen wirken, zeigt sich laut Text im nächsten Jahr, nicht sofort."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t2_mc_11",
+   "skill": "HOEREN",
+   "teil": 2,
+   "format": "MC",
+   "domain": "ENVIRONMENT_URBAN",
+   "titleDe": "Vortrag: Regenwasser in der Stadt",
+   "instructionDe": "Sie hören einen Vortrag. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "transcriptDe": "Bei Starkregen können die Kanäle in vielen Städten die Wassermengen nicht mehr aufnehmen. Eine Lösung sind Flächen, auf denen Wasser versickern kann: Grünstreifen, Mulden und durchlässige Pflaster. Diese Maßnahmen entlasten die Kanalisation und kühlen zugleich die Umgebung. Der Nachteil liegt in den Kosten für Pflege und im Platzbedarf. Der Referent betont, dass keine Einzelmaßnahme ausreicht, sondern eine Kombination aus Speicher, Versickerung und kontrolliertem Ablauf nötig sei.",
+   "questions": [
+    {
+     "id": "hoeren_t2_mc_11_q1",
+     "stemDe": "Welche Flächen helfen gegen Starkregen?",
+     "options": [
+      "Asphaltierte Plätze.",
+      "Parkplätze.",
+      "Dichte Pflaster.",
+      "Flächen, auf denen Wasser versickern kann."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Grünstreifen, Mulden, durchlässiges Pflaster."
+    },
+    {
+     "id": "hoeren_t2_mc_11_q2",
+     "stemDe": "Welcher Nachteil wird genannt?",
+     "options": [
+      "Sie sind illegal.",
+      "Sie sind zu laut.",
+      "Sie heizen die Stadt auf.",
+      "Pflegekosten und Platzbedarf."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Der Text nennt Kosten für Pflege und den Platzbedarf als Nachteil; Hitze wird nicht erwähnt."
+    },
+    {
+     "id": "hoeren_t2_mc_11_q3",
+     "stemDe": "Was fordert der Referent?",
+     "options": [
+      "Nur Kanäle ausbauen.",
+      "Nur Speicher bauen.",
+      "Nichts tun.",
+      "Eine Kombination mehrerer Maßnahmen."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Keine Einzelmaßnahme reicht."
+    }
+   ]
+  }
+ ]
+}
