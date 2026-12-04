@@ -9,7 +9,8 @@ Engine: collocation entries already reach the flashcard deck through the vocabul
 Not done: no screen offers a collocation session or shows the progress (visible UI, waits for the user's go). No new collocation content was authored.
 
 ## Cleanup pass (4 Dec 2026, Instinct)
-- 750 -> 691 entries: 47 duplicates (case and article insensitive), 4 exact matches of the existing vocab deck, 8 weak bare-pronoun entries dropped.
+- 750 -> 691 entries (first pass), 677 after the second pass: 47 duplicates (case and article insensitive), 4 exact matches of the existing vocab deck, 8 weak bare-pronoun entries dropped.
 - 176 type tags corrected by rule (they drive the pillar mapping), 2 capitalisations fixed.
 - Partnerwahl pins in CollocationPartnerBankTest updated to 691 / 553 tasks / 434 verb-final / 119 adjective-initial / 19 traps.
 - German naturalness stays pending human review.
+- Second pass: 14 near-duplicate variants dropped (same pattern, word-order or complement variants), 15 examples that did not contain their entry rewritten, 1 cue sharpened. Synonym-verb pairs (e.g. Anerkennung finden/erlangen) kept on purpose. Pins now 677 / 544 / 425 / 119 / 19.

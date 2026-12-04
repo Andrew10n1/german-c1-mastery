@@ -729,14 +729,6 @@
       "register": "Goethe C1 / Arbeit & Wirtschaft"
     },
     {
-      "id": "col_arb_041",
-      "pillar": "VERB_ADVERB",
-      "expression": "in Konkurrenz stehen",
-      "meaningEn": "to be in competition",
-      "exampleDe": "Die Startups stehen in direkter Konkurrenz zueinander.",
-      "register": "Goethe C1 / Arbeit & Wirtschaft"
-    },
-    {
       "id": "col_arb_042",
       "pillar": "VERB_ADVERB",
       "expression": "unter Druck geraten",
@@ -829,7 +821,7 @@
       "pillar": "NOMEN_VERB",
       "expression": "Medikamente verabreichen",
       "meaningEn": "to administer medication",
-      "exampleDe": "Auf der Station wurden Antithrombotika verabreicht.",
+      "exampleDe": "Auf der Station wurden Medikamente nur nach ärztlicher Anordnung verabreicht.",
       "register": "Goethe C1 / Gesundheit & Medizin"
     },
     {
@@ -1081,14 +1073,6 @@
       "register": "Goethe C1 / Gesundheit & Medizin"
     },
     {
-      "id": "col_ges_036",
-      "pillar": "VERB_ADVERB",
-      "expression": "unter Beobachtung",
-      "meaningEn": "under observation",
-      "exampleDe": "Der Patient bleibt 24 Stunden unter Beobachtung.",
-      "register": "Goethe C1 / Gesundheit & Medizin"
-    },
-    {
       "id": "col_ges_039",
       "pillar": "VERB_ADVERB",
       "expression": "auf Wunsch",
@@ -1125,7 +1109,7 @@
       "pillar": "NOMEN_VERB",
       "expression": "Abfälle entsorgen",
       "meaningEn": "to dispose of waste",
-      "exampleDe": "Sondermüll ist fachgerecht zu entsorgen.",
+      "exampleDe": "Gefährliche Abfälle sind fachgerecht zu entsorgen.",
       "register": "Goethe C1 / Umwelt & Verkehr"
     },
     {
@@ -1174,14 +1158,6 @@
       "expression": "drastische Folgen",
       "meaningEn": "drastic consequences",
       "exampleDe": "Die Dürre hatte drastische Folgen für die Landwirtschaft.",
-      "register": "Goethe C1 / Umwelt & Verkehr"
-    },
-    {
-      "id": "col_umw_010",
-      "pillar": "VERB_ADVERB",
-      "expression": "in Verbindung bringen",
-      "meaningEn": "to link, associate",
-      "exampleDe": "Feinstaub wird mit Atemwegserkrankungen in Verbindung gebracht.",
       "register": "Goethe C1 / Umwelt & Verkehr"
     },
     {
@@ -1264,14 +1240,6 @@
       "meaningEn": "to put into circulation",
       "exampleDe": "Falschmeldungen wurden erneut in Umlauf gebracht.",
       "register": "Goethe C1 / Medien & Technik"
-    },
-    {
-      "id": "col_ges2_001",
-      "pillar": "NOMEN_VERB",
-      "expression": "die Folge haben",
-      "meaningEn": "to have the consequence",
-      "exampleDe": "Das hat zur Folge, dass Mieten steigen.",
-      "register": "Goethe C1 / Gesellschaft & Politik"
     },
     {
       "id": "col_ges2_003",
@@ -1595,14 +1563,6 @@
       "register": "Goethe C1 / Alltag & Umzug"
     },
     {
-      "id": "col_umz_015",
-      "pillar": "NOMEN_VERB",
-      "expression": "etwas in Anspruch nehmen",
-      "meaningEn": "to make use of something",
-      "exampleDe": "Den Zuschuss für den Umzug konnte er in Anspruch nehmen.",
-      "register": "Goethe C1 / Alltag & Umzug"
-    },
-    {
       "id": "col_umz_016",
       "pillar": "NOMEN_VERB",
       "expression": "eine Besichtigung vereinbaren",
@@ -1847,7 +1807,7 @@
       "pillar": "NOMEN_VERB",
       "expression": "eine Entscheidung verantworten",
       "meaningEn": "to answer for a decision",
-      "exampleDe": "Die Regierung musste die Reform verantworten.",
+      "exampleDe": "Die Regierung musste die Entscheidung vor dem Parlament verantworten.",
       "register": "Goethe C1 / Gesellschaft & Politik"
     },
     {
@@ -2046,7 +2006,7 @@
       "id": "col_ges2_045",
       "pillar": "NOMEN_VERB",
       "expression": "Rücksicht nehmen auf",
-      "meaningEn": "to take into account",
+      "meaningEn": "to show consideration for",
       "exampleDe": "Die Politik muss Rücksicht auf alle Gruppen nehmen.",
       "register": "Goethe C1 / Gesellschaft & Politik"
     },
@@ -2183,7 +2143,7 @@
       "pillar": "NOMEN_VERB",
       "expression": "das Publikum ansprechen",
       "meaningEn": "to appeal to the audience",
-      "exampleDe": "Der klare Ansatz sprach vor allem junge Zuschauer an.",
+      "exampleDe": "Der klare Ansatz sprach das junge Publikum besonders an.",
       "register": "Goethe C1 / Kultur & Medien"
     },
     {
@@ -2359,7 +2319,7 @@
       "pillar": "VERB_ADVERB",
       "expression": "auf Traditionen zurückgreifen",
       "meaningEn": "to draw on traditions",
-      "exampleDe": "Der Regisseur griff auf alte Stilmittel zurück.",
+      "exampleDe": "Der Regisseur griff auf alte Traditionen der Stummfilmzeit zurück.",
       "register": "Goethe C1 / Kultur & Medien"
     },
     {
@@ -2803,14 +2763,6 @@
       "register": "Goethe C1 / Recht & Verwaltung"
     },
     {
-      "id": "col_rec_042",
-      "pillar": "VERB_ADVERB",
-      "expression": "in Verbindung mit etwas stehen",
-      "meaningEn": "to be connected with",
-      "exampleDe": "Der Vorgang steht mit einem früheren Verfahren in Verbindung.",
-      "register": "Goethe C1 / Recht & Verwaltung"
-    },
-    {
       "id": "col_rec_044",
       "pillar": "NOMEN_VERB",
       "expression": "eine Schweigepflicht bestehen",
@@ -2943,7 +2895,7 @@
       "pillar": "NOMEN_VERB",
       "expression": "Verkehr entlasten",
       "meaningEn": "to relieve traffic",
-      "exampleDe": "Die Umgehungsstraße entlastet den Stadtkern.",
+      "exampleDe": "Die Umgehungsstraße entlastet den Verkehr im Stadtkern.",
       "register": "Goethe C1 / Umwelt & Verkehr"
     },
     {
@@ -3115,14 +3067,6 @@
       "register": "Goethe C1 / Umwelt & Verkehr"
     },
     {
-      "id": "col_umw_049",
-      "pillar": "NOMEN_VERB",
-      "expression": "eine Debatte führen über",
-      "meaningEn": "to hold a debate on",
-      "exampleDe": "Der Rat führt eine Debatte über Tempo 30.",
-      "register": "Goethe C1 / Umwelt & Verkehr"
-    },
-    {
       "id": "col_ges_052",
       "pillar": "NOMEN_VERB",
       "expression": "Symptome lindern",
@@ -3267,14 +3211,6 @@
       "register": "Goethe C1 / Gesundheit & Medizin"
     },
     {
-      "id": "col_ges_083",
-      "pillar": "VERB_ADVERB",
-      "expression": "in Anspruch nehmen",
-      "meaningEn": "to make use of",
-      "exampleDe": "Viele Patienten nehmen Vorsorgeuntersuchungen in Anspruch.",
-      "register": "Goethe C1 / Gesundheit & Medizin"
-    },
-    {
       "id": "col_ges_084",
       "pillar": "NOMEN_VERB",
       "expression": "Unterlagen vorlegen",
@@ -3360,14 +3296,6 @@
       "expression": "auf Interessenausgleich achten",
       "meaningEn": "to seek balance of interests",
       "exampleDe": "Die Geschäftsführung achtete auf einen Interessenausgleich.",
-      "register": "Goethe C1 / Arbeit & Wirtschaft"
-    },
-    {
-      "id": "col_arb_062",
-      "pillar": "NOMEN_VERB",
-      "expression": "Kritik üben an",
-      "meaningEn": "to criticize",
-      "exampleDe": "Die Belegschaft übte Kritik an der neuen Schichtregel.",
       "register": "Goethe C1 / Arbeit & Wirtschaft"
     },
     {
@@ -3591,7 +3519,7 @@
       "pillar": "NOMEN_VERB",
       "expression": "eine Stelle innehaben",
       "meaningEn": "to hold a position",
-      "exampleDe": "Sie hat einen Lehrstuhl inne für Linguistik.",
+      "exampleDe": "Sie hat seit 2019 eine Stelle als Professorin für Linguistik inne.",
       "register": "Goethe C1 / Bildung & Wissenschaft"
     },
     {
@@ -3909,14 +3837,6 @@
       "trapWarning": "nicht: eine Aussage beweisen (Beweis bleibt der Mathematik/Justiz vorbehalten)"
     },
     {
-      "id": "col_bild_087",
-      "pillar": "NOMEN_VERB",
-      "expression": "Abstand nehmen",
-      "meaningEn": "to refrain from",
-      "exampleDe": "Von einer Verallgemeinerung der Ergebnisse ist Abstand zu nehmen.",
-      "register": "Goethe C1 / Bildung & Wissenschaft"
-    },
-    {
       "id": "col_bild_088",
       "pillar": "NOMEN_VERB",
       "expression": "eine Diskussion anstoßen",
@@ -4159,14 +4079,6 @@
       "register": "Goethe C1 / Arbeit & Wirtschaft"
     },
     {
-      "id": "col_arb_100",
-      "pillar": "NOMEN_VERB",
-      "expression": "Kosten deutlich senken",
-      "meaningEn": "to reduce costs significantly",
-      "exampleDe": "Durch Automatisierung ließen sich die Stückkosten deutlich senken.",
-      "register": "Goethe C1 / Arbeit & Wirtschaft"
-    },
-    {
       "id": "col_arb_101",
       "pillar": "VERB_ADVERB",
       "expression": "eng verzahnt sein",
@@ -4235,7 +4147,7 @@
       "pillar": "NOMEN_VERB",
       "expression": "eine Therapie ausschöpfen",
       "meaningEn": "to exhaust all therapeutic options",
-      "exampleDe": "Bevor operiert wird, sollen konservative Methoden ausgeschöpft werden.",
+      "exampleDe": "Bevor operiert wird, muss die konservative Therapie ausgeschöpft werden.",
       "register": "Goethe C1 / Gesundheit & Medizin"
     },
     {
@@ -4460,7 +4372,7 @@
       "pillar": "NOMEN_VERB",
       "expression": "Beweise verwerten",
       "meaningEn": "to admit/use evidence",
-      "exampleDe": "Das Gericht durfte die abgefangenen Nachrichten verwerten.",
+      "exampleDe": "Das Gericht durfte die Beweise verwerten, die bei der Durchsuchung gefunden wurden.",
       "register": "Goethe C1 / Recht & Verwaltung"
     },
     {
@@ -4606,7 +4518,7 @@
       "pillar": "NOMEN_VERB",
       "expression": "eine Rolle interpretieren",
       "meaningEn": "to interpret a role",
-      "exampleDe": "Sie interpretiert die Titelfigur ungewöhnlich nüchtern.",
+      "exampleDe": "Sie interpretiert die Rolle der Titelfigur ungewöhnlich nüchtern.",
       "register": "Goethe C1 / Kultur & Medien"
     },
     {
@@ -4646,7 +4558,7 @@
       "pillar": "NOMEN_VERB",
       "expression": "Publikum anziehen",
       "meaningEn": "to draw an audience",
-      "exampleDe": "Das Festival zieht jährlich 80.000 Besucher an.",
+      "exampleDe": "Das Festival zieht jährlich ein Publikum von 80.000 Besuchern an.",
       "register": "Goethe C1 / Kultur & Medien"
     },
     {
@@ -4891,14 +4803,6 @@
       "register": "Goethe C1 / Umwelt & Verkehr"
     },
     {
-      "id": "col_umw_052",
-      "pillar": "NOMEN_VERB",
-      "expression": "einen Beitrag leisten zum Klimaschutz",
-      "meaningEn": "to contribute to climate protection",
-      "exampleDe": "Jeder Betrieb kann einen Beitrag zum Klimaschutz leisten.",
-      "register": "Goethe C1 / Umwelt & Verkehr"
-    },
-    {
       "id": "col_umw_054",
       "pillar": "NOMEN_VERB",
       "expression": "Flächen versiegeln",
@@ -4911,7 +4815,7 @@
       "pillar": "NOMEN_VERB",
       "expression": "Treibhausgase einsparen",
       "meaningEn": "to save greenhouse gases",
-      "exampleDe": "Der Umstieg auf die Bahn spart pro Jahr vier Tonnen CO2 ein.",
+      "exampleDe": "Der Umstieg auf die Bahn spart pro Jahr vier Tonnen Treibhausgase ein.",
       "register": "Goethe C1 / Umwelt & Verkehr"
     },
     {
@@ -5055,7 +4959,7 @@
       "pillar": "NOMEN_VERB",
       "expression": "Protest anmelden",
       "meaningEn": "to register protest",
-      "exampleDe": "Gegen die Schließung wurde Widerspruch angemeldet.",
+      "exampleDe": "Gegen die Schließung wurde Protest angemeldet.",
       "register": "Goethe C1 / Gesellschaft & Politik"
     },
     {
@@ -5145,14 +5049,6 @@
       "expression": "öffentlich vertreten",
       "meaningEn": "to advocate publicly",
       "exampleDe": "Sie vertritt öffentlich die Position der Gewerkschaft.",
-      "register": "Goethe C1 / Gesellschaft & Politik"
-    },
-    {
-      "id": "col_ges2_082",
-      "pillar": "NOMEN_VERB",
-      "expression": "Verantwortung tragen",
-      "meaningEn": "to bear responsibility",
-      "exampleDe": "Minister tragen die politische Verantwortung für ihr Ressort.",
       "register": "Goethe C1 / Gesellschaft & Politik"
     },
     {
@@ -5284,14 +5180,6 @@
       "register": "Goethe C1 / Medien & Technik"
     },
     {
-      "id": "col_med_062",
-      "pillar": "NOMEN_VERB",
-      "expression": "einen Beitrag leisten zur Digitalisierung",
-      "meaningEn": "to contribute to digitalisation",
-      "exampleDe": "Cloud-Dienste leisten einen Beitrag zur Digitalisierung von Mittelstand.",
-      "register": "Goethe C1 / Medien & Technik"
-    },
-    {
       "id": "col_med_063",
       "pillar": "NOMEN_VERB",
       "expression": "Verbindungen herstellen",
@@ -5401,7 +5289,7 @@
       "pillar": "NOMEN_VERB",
       "expression": "eine Sprache erlernen",
       "meaningEn": "to learn a language",
-      "exampleDe": "Er hat Deutsch innerhalb von zwei Jahren erlernt.",
+      "exampleDe": "Er hat die deutsche Sprache innerhalb von zwei Jahren erlernt.",
       "register": "Goethe C1 / Migration & Integration"
     },
     {
@@ -5473,7 +5361,7 @@
       "pillar": "NOMEN_VERB",
       "expression": "Erfahrungen austauschen",
       "meaningEn": "to exchange experiences",
-      "exampleDe": "Im Netzwerk tauschen sich Neuzugezogene regelmäßig aus.",
+      "exampleDe": "Im Netzwerk tauschen Neuzugezogene regelmäßig Erfahrungen aus.",
       "register": "Goethe C1 / Migration & Integration"
     },
     {
@@ -5550,5 +5438,5 @@
       "register": "Goethe C1 / Migration & Integration"
     }
   ],
-  "cleanup": "4 Dec 2026, Instinct: type tags corrected by rule, leading articles lowercased, duplicates and weak bare-pronoun entries dropped; German naturalness still pending human review"
+  "cleanup": "4 Dec 2026, Instinct: type tags corrected by rule, leading articles lowercased, duplicates and weak bare-pronoun entries dropped; German naturalness still pending human review; second pass: 14 near-duplicate variants dropped, 15 examples rewritten to contain the entry, 1 cue sharpened"
 }
