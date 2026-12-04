@@ -1,0 +1,295 @@
+{
+ "provenance": "self-authored, Instinct, 2026-12-04; machine-written, pending human review; no third-party text",
+ "license": "self-authored (free-licence rule)",
+ "review": "pending human review",
+ "variants": [
+  {
+   "id": "ev_001",
+   "lemma": "halten",
+   "pos": "verb",
+   "senseEn": "to hold, grip",
+   "exampleDe": "Sie hielt das Kind fest an der Hand.",
+   "provenance": "self-authored, Instinct, 2026-12-04"
+  },
+  {
+   "id": "ev_002",
+   "lemma": "halten",
+   "pos": "verb",
+   "senseEn": "to stop (a vehicle)",
+   "exampleDe": "Der Zug hält an jedem kleinen Bahnhof.",
+   "provenance": "self-authored, Instinct, 2026-12-04"
+  },
+  {
+   "id": "ev_003",
+   "lemma": "halten",
+   "pos": "verb",
+   "senseEn": "to consider, regard as",
+   "exampleDe": "Ich halte seinen Vorschlag für sehr vernünftig.",
+   "provenance": "self-authored, Instinct, 2026-12-04"
+  },
+  {
+   "id": "ev_004",
+   "lemma": "halten",
+   "pos": "verb",
+   "senseEn": "to give (a talk)",
+   "exampleDe": "Die Professorin hielt einen Vortrag über Sprachwandel.",
+   "provenance": "self-authored, Instinct, 2026-12-04"
+  },
+  {
+   "id": "ev_005",
+   "lemma": "halten",
+   "pos": "verb",
+   "senseEn": "to keep (a promise)",
+   "exampleDe": "Er hat sein Versprechen gehalten.",
+   "provenance": "self-authored, Instinct, 2026-12-04"
+  },
+  {
+   "id": "ev_006",
+   "lemma": "stellen",
+   "pos": "verb",
+   "senseEn": "to put upright, place",
+   "exampleDe": "Sie stellte die Vase auf den Tisch.",
+   "provenance": "self-authored, Instinct, 2026-12-04"
+  },
+  {
+   "id": "ev_007",
+   "lemma": "stellen",
+   "pos": "verb",
+   "senseEn": "to ask (a question)",
+   "exampleDe": "Darf ich Ihnen eine Frage stellen?",
+   "provenance": "self-authored, Instinct, 2026-12-04"
+  },
+  {
+   "id": "ev_008",
+   "lemma": "stellen",
+   "pos": "verb",
+   "senseEn": "to set (a task, a demand)",
+   "exampleDe": "Der Arbeitgeber stellt hohe Anforderungen.",
+   "provenance": "self-authored, Instinct, 2026-12-04"
+  },
+  {
+   "id": "ev_009",
+   "lemma": "stellen",
+   "pos": "verb",
+   "senseEn": "to turn itself in, face",
+   "exampleDe": "Der Täter stellte sich der Polizei.",
+   "provenance": "self-authored, Instinct, 2026-12-04"
+  },
+  {
+   "id": "ev_010",
+   "lemma": "stellen",
+   "pos": "verb",
+   "senseEn": "to adjust (a device)",
+   "exampleDe": "Er stellte den Wecker auf sechs Uhr.",
+   "provenance": "self-authored, Instinct, 2026-12-04"
+  },
+  {
+   "id": "ev_011",
+   "lemma": "bringen",
+   "pos": "verb",
+   "senseEn": "to bring, take along",
+   "exampleDe": "Kannst du mir bitte das Buch bringen?",
+   "provenance": "self-authored, Instinct, 2026-12-04"
+  },
+  {
+   "id": "ev_012",
+   "lemma": "bringen",
+   "pos": "verb",
+   "senseEn": "to cause, lead to",
+   "exampleDe": "Die Nachricht brachte ihn zum Nachdenken.",
+   "provenance": "self-authored, Instinct, 2026-12-04"
+  },
+  {
+   "id": "ev_013",
+   "lemma": "bringen",
+   "pos": "verb",
+   "senseEn": "to achieve (a result)",
+   "exampleDe": "Der junge Spieler bringt konstant gute Leistungen.",
+   "provenance": "self-authored, Instinct, 2026-12-04"
+  },
+  {
+   "id": "ev_014",
+   "lemma": "bringen",
+   "pos": "verb",
+   "senseEn": "to broadcast, publish",
+   "exampleDe": "Die Zeitung brachte einen langen Bericht über das Projekt.",
+   "provenance": "self-authored, Instinct, 2026-12-04"
+  },
+  {
+   "id": "ev_015",
+   "lemma": "annehmen",
+   "pos": "verb",
+   "senseEn": "to accept",
+   "exampleDe": "Sie nahm das Angebot nach kurzem Zögern an.",
+   "provenance": "self-authored, Instinct, 2026-12-04"
+  },
+  {
+   "id": "ev_016",
+   "lemma": "annehmen",
+   "pos": "verb",
+   "senseEn": "to assume, suppose",
+   "exampleDe": "Wir nehmen an, dass die Zahlen stimmen.",
+   "provenance": "self-authored, Instinct, 2026-12-04"
+  },
+  {
+   "id": "ev_017",
+   "lemma": "annehmen",
+   "pos": "verb",
+   "senseEn": "to take on (a quality, a form)",
+   "exampleDe": "Die Debatte nahm eine unerwartete Wendung an.",
+   "provenance": "self-authored, Instinct, 2026-12-04"
+  },
+  {
+   "id": "ev_018",
+   "lemma": "aufgeben",
+   "pos": "verb",
+   "senseEn": "to give up, quit",
+   "exampleDe": "Trotz der Rückschläge gab sie ihr Ziel nicht auf.",
+   "provenance": "self-authored, Instinct, 2026-12-04"
+  },
+  {
+   "id": "ev_019",
+   "lemma": "aufgeben",
+   "pos": "verb",
+   "senseEn": "to post, send off",
+   "exampleDe": "Er hat den Brief gestern auf der Post aufgegeben.",
+   "provenance": "self-authored, Instinct, 2026-12-04"
+  },
+  {
+   "id": "ev_020",
+   "lemma": "aufgeben",
+   "pos": "verb",
+   "senseEn": "to assign (homework)",
+   "exampleDe": "Die Lehrerin gab den Schülern eine lange Hausaufgabe auf.",
+   "provenance": "self-authored, Instinct, 2026-12-04"
+  },
+  {
+   "id": "ev_021",
+   "lemma": "vertreten",
+   "pos": "verb",
+   "senseEn": "to represent, stand in for",
+   "exampleDe": "Frau Keller vertritt den erkrankten Abteilungsleiter.",
+   "provenance": "self-authored, Instinct, 2026-12-04"
+  },
+  {
+   "id": "ev_022",
+   "lemma": "vertreten",
+   "pos": "verb",
+   "senseEn": "to hold (a view)",
+   "exampleDe": "Er vertritt die Ansicht, dass Bildung kostenlos sein sollte.",
+   "provenance": "self-authored, Instinct, 2026-12-04"
+  },
+  {
+   "id": "ev_023",
+   "lemma": "vertreten",
+   "pos": "verb",
+   "senseEn": "to stretch one's legs (sich die Beine vertreten)",
+   "exampleDe": "Nach der langen Sitzung wollte ich mir kurz die Beine vertreten.",
+   "provenance": "self-authored, Instinct, 2026-12-04"
+  },
+  {
+   "id": "ev_024",
+   "lemma": "erreichen",
+   "pos": "verb",
+   "senseEn": "to reach (a place)",
+   "exampleDe": "Wir erreichten das Dorf kurz vor Einbruch der Dunkelheit.",
+   "provenance": "self-authored, Instinct, 2026-12-04"
+  },
+  {
+   "id": "ev_025",
+   "lemma": "erreichen",
+   "pos": "verb",
+   "senseEn": "to reach by phone",
+   "exampleDe": "Ich habe sie den ganzen Tag nicht erreicht.",
+   "provenance": "self-authored, Instinct, 2026-12-04"
+  },
+  {
+   "id": "ev_026",
+   "lemma": "erreichen",
+   "pos": "verb",
+   "senseEn": "to achieve",
+   "exampleDe": "Mit Geduld lässt sich oft mehr erreichen als mit Druck.",
+   "provenance": "self-authored, Instinct, 2026-12-04"
+  },
+  {
+   "id": "ev_027",
+   "lemma": "ansetzen",
+   "pos": "verb",
+   "senseEn": "to begin, start (to do something)",
+   "exampleDe": "Er setzte zu einer Antwort an, schwieg dann aber.",
+   "provenance": "self-authored, Instinct, 2026-12-04"
+  },
+  {
+   "id": "ev_028",
+   "lemma": "ansetzen",
+   "pos": "verb",
+   "senseEn": "to schedule, set (a date)",
+   "exampleDe": "Die Sitzung wurde für Donnerstag angesetzt.",
+   "provenance": "self-authored, Instinct, 2026-12-04"
+  },
+  {
+   "id": "ev_029",
+   "lemma": "ansetzen",
+   "pos": "verb",
+   "senseEn": "to attach, apply (a tool, a lever)",
+   "exampleDe": "Man muss das Werkzeug an der richtigen Stelle ansetzen.",
+   "provenance": "self-authored, Instinct, 2026-12-04"
+  },
+  {
+   "id": "ev_030",
+   "lemma": "Stelle",
+   "pos": "noun",
+   "senseEn": "place, spot",
+   "exampleDe": "An dieser Stelle möchte ich kurz unterbrechen.",
+   "provenance": "self-authored, Instinct, 2026-12-04"
+  },
+  {
+   "id": "ev_031",
+   "lemma": "Stelle",
+   "pos": "noun",
+   "senseEn": "job, position",
+   "exampleDe": "Sie hat sich auf eine freie Stelle beworben.",
+   "provenance": "self-authored, Instinct, 2026-12-04"
+  },
+  {
+   "id": "ev_032",
+   "lemma": "Stelle",
+   "pos": "noun",
+   "senseEn": "authority, office",
+   "exampleDe": "Bitte wenden Sie sich an die zuständige Stelle.",
+   "provenance": "self-authored, Instinct, 2026-12-04"
+  },
+  {
+   "id": "ev_033",
+   "lemma": "Stelle",
+   "pos": "noun",
+   "senseEn": "passage in a text",
+   "exampleDe": "Diese Stelle im Text ist schwer zu verstehen.",
+   "provenance": "self-authored, Instinct, 2026-12-04"
+  },
+  {
+   "id": "ev_034",
+   "lemma": "Rahmen",
+   "pos": "noun",
+   "senseEn": "frame",
+   "exampleDe": "Das Bild hängt in einem schlichten Rahmen.",
+   "provenance": "self-authored, Instinct, 2026-12-04"
+  },
+  {
+   "id": "ev_035",
+   "lemma": "Rahmen",
+   "pos": "noun",
+   "senseEn": "framework, scope",
+   "exampleDe": "Das Projekt bewegt sich im Rahmen des Budgets.",
+   "provenance": "self-authored, Instinct, 2026-12-04"
+  },
+  {
+   "id": "ev_036",
+   "lemma": "Rahmen",
+   "pos": "noun",
+   "senseEn": "setting, occasion",
+   "exampleDe": "Im Rahmen der Konferenz findet auch eine Podiumsdiskussion statt.",
+   "provenance": "self-authored, Instinct, 2026-12-04"
+  }
+ ]
+}
