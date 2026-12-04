@@ -74,7 +74,9 @@ fun PersonalisationStrip(mixLabel: String, modifier: Modifier = Modifier) {
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f)
                     )
-                    if (weight != null) Text("$weight", style = DaylightLabel, color = acc.glow)
+                    if (weight != null) {
+                        Text("$weight", style = DaylightLabel, color = acc.glow)
+                    }
                 }
                 if (weight != null) {
                     Box(Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(4.dp)).background(Color.White.copy(alpha = 0.12f))) {
