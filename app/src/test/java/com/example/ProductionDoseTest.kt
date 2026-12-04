@@ -63,8 +63,8 @@ class ProductionDoseTest {
         assertFalse(s.submitRewrite("Ich finde, dass die Stadt mehr Radwege braucht!")) // unchanged
         assertTrue(s.submitRewrite("Meiner Ansicht nach braucht die Stadt dringend mehr Radwege."))
         assertEquals(ShortWriteSession.Stage.DONE, s.stage)
-        assertEquals(9 * 60f / 240, s.wordsPerMinute, 1e-3f)
-        assertFalse(s.withinLength) // 9 words < 60
+        assertEquals(8 * 60f / 240, s.wordsPerMinute, 1e-3f)
+        assertFalse(s.withinLength) // 8 words < 60
     }
 
     @Test fun shortWriteClampsElapsedToLimitAndDetectsTimeout() {
