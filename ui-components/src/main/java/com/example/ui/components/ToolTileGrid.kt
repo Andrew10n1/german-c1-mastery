@@ -69,7 +69,7 @@ fun ToolTileGrid(
                             drawCircle(accent.glow.copy(alpha = 0.22f), radius = size.width * 0.55f, center = Offset(size.width * 0.95f, -size.height * 0.05f))
                             drawCircle(Color.White.copy(alpha = 0.07f), radius = size.width * 0.30f, center = Offset(size.width * 0.1f, size.height * 1.05f))
                         }
-                        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.SpaceBetween) {
+                        Column(Modifier.padding(horizontal = 12.dp, vertical = 16.dp), verticalArrangement = Arrangement.SpaceBetween) {
                             Box(
                                 Modifier.size(46.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.20f)),
                                 contentAlignment = Alignment.Center,
@@ -79,7 +79,7 @@ fun ToolTileGrid(
                             Spacer(Modifier.size(14.dp))
                             Text(
                                 text = tile.label,
-                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.ExtraBold, fontSize = 14.sp, lineHeight = 18.sp),
+                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.ExtraBold, fontSize = 13.sp, lineHeight = 17.sp),
                                 color = Color.White,
                                 maxLines = 2,
                                 softWrap = true,
