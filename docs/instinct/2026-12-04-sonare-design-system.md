@@ -49,3 +49,5 @@ Compile fix 2 (4 Dec 2026, Instinct): AiTraining back icon imports Icons and Aut
 - Worker 4: ImmersiveDialogs (dialog, modal sheet, menu row); AiContentReportDialog rebuilt on it.
 - Worker 2 v2 (replaces v1): ImmersiveHubs, ImmersiveMenus (GlassSegmentedMenu, GlassChoiceChip, GlassTextField, GlassListRow), CoachHub, CoachDebrief, Fortschritt and Roadmap headers, LaneH chrome.
 - Worker 3 batch 5 (replaces batch 4): SettingsKit, Settings groups, delete-data dialog, Bibliothek rows, Studio skill bands, Entdecken search.
+
+Worker 3 batch 6 (4 Dec 2026, Instinct, UNCOMPILED): Entdecken cards and ObjektivPicker on top of batch 5 (cumulative, replaces batch 4 and 5).
