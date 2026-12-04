@@ -69,7 +69,7 @@ internal fun renderVisualSituationBeat(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
                 color = palette.imprintStageBg,
-                border = BorderStroke(1.5.dp, palette.borderStroke)
+                border = null
             ) {
                 Column(Modifier.padding(DsSpace.xl), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
                     if (med.cefrDescriptor.isNotBlank()) {
@@ -86,7 +86,7 @@ internal fun renderVisualSituationBeat(
                             Text("· " + pit, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
                         }
                     }
-                    DsGhostAction(
+                    BeatGhost(
                         text = if (showModel) "Muster ausblenden" else "Musterreformulierung ansehen",
                         onClick = { showModel = !showModel },
                         background = palette.elevatedSurface
@@ -118,7 +118,7 @@ internal fun renderVisualSituationBeat(
                 else -> Unit
             }
             if (evalState !is SituationEvalUiState.Success) {
-                DsGlowButton(
+                BeatPrimary(
                     text = if (evalState is SituationEvalUiState.Error) "Erneut bewerten" else "Vermittlung bewerten",
                     onClick = { onEvaluate(med.title, med.sourceMaterial, med.recipientContext, response.trim(), beat.targetPillar) },
                     mood = DsMood.PRIMARY,
@@ -147,7 +147,7 @@ internal fun renderVisualSituationBeat(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
                 color = palette.imprintStageBg,
-                border = BorderStroke(1.5.dp, palette.borderStroke)
+                border = null
             ) {
                 Column(Modifier.padding(DsSpace.xl), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
                     Text("SITUATION", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
@@ -185,7 +185,7 @@ internal fun renderVisualSituationBeat(
                 else -> Unit
             }
             if (evalState !is SituationEvalUiState.Success) {
-                DsGlowButton(
+                BeatPrimary(
                     text = if (evalState is SituationEvalUiState.Error) "Erneut bewerten" else "Antwort bewerten",
                     onClick = { onEvaluate(exercise.title, exercise.interactionTask, exercise.learningObjective, response.trim(), exercise.mappedPillar) },
                     mood = DsMood.PRIMARY,

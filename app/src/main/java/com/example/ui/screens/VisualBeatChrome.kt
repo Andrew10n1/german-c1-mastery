@@ -119,7 +119,7 @@ internal fun AdaptiveProductionPracticeCard(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
         color = palette.imprintStageBg,
-        border = BorderStroke(1.5.dp, palette.borderStroke)
+        border = null
     ) {
         Column {
             // Anchor-article image as a 16:9 hero; absent without a credited
@@ -183,7 +183,7 @@ internal fun AdaptiveProductionPracticeCard(
                 }
             }
             if (onOpenArticle != null) {
-                DsGhostAction(text = "Artikel in der Lesansicht öffnen", onClick = onOpenArticle)
+                BeatGhost(text = "Artikel in der Lesansicht öffnen", onClick = onOpenArticle)
             }
             }
         }

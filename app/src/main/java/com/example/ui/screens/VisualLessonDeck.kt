@@ -240,14 +240,14 @@ fun VisualLessonDeck(
             }
         }
 
-        DsGlowButton(
+        BeatPrimary(
             text = primaryText,
             onClick = primaryAction,
             testTag = if (isLast && primaryText == finishText) "visual_deck_finish" else "visual_deck_next"
         )
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            if (index > 0) DsGhostAction(text = "Zurück", onClick = { back() })
-            DsGhostAction(text = "Überspringen", onClick = onFinished)
+            if (index > 0) BeatGhost(text = "Zurück", onClick = { back() })
+            BeatGhost(text = "Überspringen", onClick = onFinished)
         }
     }
 }
@@ -351,7 +351,7 @@ private fun CompressStage(slide: VisualSlide, compressed: Boolean) {
     Surface(
         shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
         color = palette.primaryAccent.copy(alpha = 0.14f),
-        border = BorderStroke(1.dp, palette.primaryAccent.copy(alpha = 0.4f))
+        border = null
     ) {
         Text(
             slide.highlightRule,
@@ -370,7 +370,7 @@ private fun WordTile(word: String, color: Color) {
     Surface(
         shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
         color = color.copy(alpha = 0.16f),
-        border = BorderStroke(1.2.dp, color.copy(alpha = 0.7f))
+        border = null
     ) {
         Text(
             word,
@@ -389,7 +389,7 @@ private fun ExampleStage(slide: VisualSlide) {
     Surface(
         shape = RoundedCornerShape(palette.visualStyle.optionRadiusDp.dp),
         color = palette.elevatedSurface,
-        border = BorderStroke(1.dp, palette.borderStroke),
+        border = null,
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -417,7 +417,7 @@ private fun TrapStage(slide: VisualSlide, shown: Boolean) {
         Surface(
             shape = RoundedCornerShape(palette.visualStyle.optionRadiusDp.dp),
             color = palette.warningRed.copy(alpha = 0.1f),
-            border = BorderStroke(1.dp, palette.warningRed.copy(alpha = 0.4f)),
+            border = null,
             modifier = Modifier.fillMaxWidth().heightIn(min = 120.dp)
         ) {
             Box(Modifier.fillMaxSize().padding(18.dp), contentAlignment = Alignment.Center) {
@@ -465,7 +465,7 @@ private fun TrapStage(slide: VisualSlide, shown: Boolean) {
                 Surface(
                     shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
                     color = palette.primaryAccent.copy(alpha = 0.14f),
-                    border = BorderStroke(1.dp, palette.primaryAccent.copy(alpha = 0.4f))
+                    border = null
                 ) {
                     Text(
                         "Merke: ${slide.highlightRule}",

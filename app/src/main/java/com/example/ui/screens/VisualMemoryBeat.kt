@@ -170,7 +170,7 @@ internal fun renderVisualMemoryBeat(
                 onClose = { productionMode = false }, independentRecall = delayedEligible
             )
         } else {
-        DsGhostAction(text = "Eigenständig verwenden und prüfen", onClick = { productionMode = true }, background = palette.elevatedSurface)
+        BeatGhost(text = "Eigenständig verwenden und prüfen", onClick = { productionMode = true }, background = palette.elevatedSurface)
         VisualMemoryCard(
             card = entry.card,
             pillarColor = pillarColor,

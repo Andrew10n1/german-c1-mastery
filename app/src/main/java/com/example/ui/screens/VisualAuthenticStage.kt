@@ -52,7 +52,7 @@ internal fun AuthenticStageResponseCard(
             .padding(horizontal = DsSpace.lg, vertical = DsSpace.sm),
         shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
         color = palette.imprintStageBg,
-        border = BorderStroke(1.5.dp, palette.borderStroke)
+        border = null
     ) {
         Column(modifier = Modifier.padding(DsSpace.xl), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
             Text(
@@ -75,7 +75,7 @@ internal fun AuthenticStageResponseCard(
                         style = MaterialTheme.typography.labelSmall,
                         color = palette.textSecondary
                     )
-                    DsGlowButton(
+                    BeatPrimary(
                         text = "Weiter",
                         onClick = onAdvance,
                         mood = DsMood.SUCCESS
@@ -106,7 +106,7 @@ internal fun AuthenticStageResponseCard(
                             color = palette.accentFor(DsMood.DANGER)
                         )
                     }
-                    DsGlowButton(
+                    BeatPrimary(
                         text = if (stageState is AuthenticAssessmentUiState.Error) "Erneut bewerten" else "Antwort bewerten",
                         onClick = { onSubmit(response.trim()) },
                         mood = pillarMood(beat.targetPillar),

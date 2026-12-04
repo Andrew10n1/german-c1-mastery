@@ -704,19 +704,19 @@ internal fun renderVisualLessonBeat(
                             }
                         }
                     }
-                    DsGhostAction(
+                    BeatGhost(
                         text = if (dialogueTts.isSpeaking) "Vorlesen … (Stoppen)" else "Vorlesen",
                         onClick = {
                             if (dialogueTts.isSpeaking) dialogueTts.stop() else dialogueTts.speak(unit.content.listening)
                         },
                         testTag = "dialogue_play"
                     )
-                    DsGhostAction(
+                    BeatGhost(
                         text = "Wiederholen",
                         onClick = { dialogueTts.replay() },
                         testTag = "dialogue_replay"
                     )
-                    DsGhostAction(
+                    BeatGhost(
                         text = "Tempo: ${speedLabel(dialogueTts.speed)}",
                         onClick = { dialogueTts.cycleSpeed() },
                         testTag = "dialogue_speed"
@@ -759,7 +759,7 @@ internal fun renderVisualLessonBeat(
                         style = MaterialTheme.typography.bodyMedium,
                         color = palette.textPrimary
                     )
-                    DsGhostAction(
+                    BeatGhost(
                         text = "Vorlesen (synthetische Stimme)",
                         onClick = { dialogueTts.speak(speakingTask) },
                         testTag = "unit_speaking_speak"
@@ -944,7 +944,7 @@ internal fun renderVisualLessonBeat(
                     }
                 )
             }
-            DaylightPrimaryButton(text = "Weiter zum Text", onClick = { advanceTo(4) }, mood = pillarMood(beat.targetPillar))
+            BeatPrimary(text = "Weiter zum Text", onClick = { advanceTo(4) }, mood = pillarMood(beat.targetPillar))
         }
         }
         pilotStageVideo()
@@ -982,7 +982,7 @@ internal fun renderVisualLessonBeat(
                     modifier = Modifier.fillMaxWidth().testTag("pilot_recall_input")
                 )
                 if (!solutionRevealed) {
-                    DsGhostAction(
+                    BeatGhost(
                         text = "Abgleichen & Lösung aufdecken",
                         testTag = "pilot_recall_reveal",
                         onClick = { if (retrievalText.isNotBlank()) solutionRevealed = true }
@@ -997,7 +997,7 @@ internal fun renderVisualLessonBeat(
                     visualTestTag = "pilot_recall_visual_summary"
                 )
             }
-            DaylightPrimaryButton(text = "Einheit abschließen", onClick = {
+            BeatPrimary(text = "Einheit abschließen", onClick = {
                 unit?.id?.let { onPilotStageAdvanced(it, PilotSessionRetention.STAGE_FINISHED) }
                 onComplete()
             }, mood = pillarMood(beat.targetPillar), enabled = solutionRevealed)
@@ -1050,7 +1050,7 @@ internal fun renderVisualLessonBeat(
                             },
                             footer = {
                                 if (selected != null) {
-                                    DaylightPrimaryButton(
+                                    BeatPrimary(
                                         text = if (taskIndex < passage.comprehensionTasks.lastIndex) "Nächste Abruffrage" else "Lesemission abschließen",
                                         onClick = {
                                             if (taskIndex < passage.comprehensionTasks.lastIndex) {
@@ -1101,11 +1101,11 @@ internal fun renderVisualLessonBeat(
                         }
                     }
                 }
-                if (!retrievalMode) DaylightPrimaryButton(
+                if (!retrievalMode) BeatPrimary(
                     text = "Abruffragen starten",
                     onClick = { retrievalMode = true; showText = false },
                     mood = pillarMood(beat.targetPillar)
-                ) else DsGhostAction(
+                ) else BeatGhost(
                     text = "Text wieder ausblenden",
                     onClick = { showText = false }
                 )
@@ -1117,7 +1117,7 @@ internal fun renderVisualLessonBeat(
                         color = palette.textSecondary
                     )
                 }
-                DsGhostAction(
+                BeatGhost(
                     text = "Text zum Nachprüfen öffnen",
                     onClick = { showText = true }
                 )
@@ -1329,7 +1329,7 @@ private fun MediaBeatPhaseChips(phase: Int, onPhaseSelected: (Int) -> Unit) {
             Surface(
                 shape = DsShape.pill,
                 color = if (active) palette.primaryAccent else palette.elevatedSurface,
-                border = BorderStroke(1.dp, if (active) palette.primaryAccent else palette.borderStroke),
+                border = null,
                 modifier = Modifier.clip(DsShape.pill).clickable { onPhaseSelected(index) }
             ) {
                 Text(
@@ -1356,7 +1356,7 @@ private fun MediaBeatSpeakingCard(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(palette.visualStyle.largeRadiusDp.dp),
             color = palette.elevatedSurface,
-            border = BorderStroke(1.dp, palette.borderStroke)
+            border = null
         ) {
             Column(modifier = Modifier.padding(DsSpace.lg), verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
                 Text(
@@ -1376,7 +1376,7 @@ private fun MediaBeatSpeakingCard(
                     style = MaterialTheme.typography.bodySmall,
                     color = palette.textSecondary
                 )
-                DsGhostAction(
+                BeatGhost(
                     text = "Antwort als Sprachnachricht aufnehmen",
                     onClick = { onRecordMission(mission.id, true) },
                     testTag = "media_beat_speak_reply"
@@ -1452,7 +1452,7 @@ internal fun renderVisualMediaBeat(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
                 color = palette.imprintStageBg,
-                border = BorderStroke(1.5.dp, palette.borderStroke)
+                border = null
             ) {
                 Column(
                     modifier = Modifier.padding(DsSpace.xl),
