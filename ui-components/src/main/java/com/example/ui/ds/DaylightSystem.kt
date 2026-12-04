@@ -346,7 +346,8 @@ fun DaylightSunArc(modifier: Modifier = Modifier, litSteps: Int = 1) {
             }
         }
         val points = listOf(
-            Triple("LESEN", 112f, 104f),
+            // 4 Dec 2026 (Instinct): moved inside the arc so the dotted course no longer runs through the L.
+            Triple("LESEN", 142f, 104f),
             Triple("HÖREN", 195f, 12f),
             Triple("SPRECHEN", 278f, 38f),
             Triple("SCHREIBEN", 336f, 104f)
@@ -365,7 +366,7 @@ fun DaylightSunArc(modifier: Modifier = Modifier, litSteps: Int = 1) {
                         letterSpacing = 1.6.sp,
                         textAlign = TextAlign.Center
                     ),
-                    color = if (i == 0) Color(0xFFFFD9A8) else Color.White.copy(alpha = 0.85f)
+                    color = if (i == 0) Color(0xFFE9EAFF) else Color.White.copy(alpha = 0.85f)
                 )
             }
         }

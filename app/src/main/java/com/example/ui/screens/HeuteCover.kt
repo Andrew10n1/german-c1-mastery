@@ -183,13 +183,15 @@ internal fun HeuteCover(
             imageRes = DaylightPlaces.hamburg,
             focusY = 0.55f,
             wash = listOf(
-                0f to com.example.ui.ds.PaletteB.BgTop,
+                0f to androidx.compose.ui.graphics.Color.Transparent,
                 0.5f to androidx.compose.ui.graphics.Color.Transparent,
                 1f to androidx.compose.ui.graphics.Color.Transparent
             ),
             scrim = listOf(
-                0f to com.example.ui.ds.PaletteB.BgBase.copy(alpha = 0.55f),
-                0.35f to com.example.ui.ds.PaletteB.BgBase.copy(alpha = 0.15f),
+                // 4 Dec 2026 (Instinct): no darker band at the top: the scrim starts at the same
+                // low strength as the middle and only rises toward the bottom fade.
+                0f to com.example.ui.ds.PaletteB.BgBase.copy(alpha = 0.12f),
+                0.35f to com.example.ui.ds.PaletteB.BgBase.copy(alpha = 0.12f),
                 0.60f to com.example.ui.ds.PaletteB.BgBase.copy(alpha = 0.70f),
                 0.85f to com.example.ui.ds.PaletteB.BgBase,
                 1f to com.example.ui.ds.PaletteB.BgBase
