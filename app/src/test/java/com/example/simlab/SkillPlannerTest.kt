@@ -47,7 +47,7 @@ class SkillPlannerTest {
 
     class Res(val mean: Double, val min: Double)
 
-    private fun run(arm: PArm, p: LearnerProfile, days: Int, fixedMinutes: Int?, forceAttend: Boolean, seed: Long): Res {
+    private fun run(arm: PArm, p: LearnerProfile, days: Int, fixedMinutes: Int?, forceAttend: Boolean, seed: Long, inputUplift: Double = 1.0, prodUplift: Double = 1.0): Res {
         val r = Random(seed * 7919 + p.id)
         val level = SK.associateWith { (0.35 + 0.14 * (r.nextDouble() + r.nextDouble() - 1.0) * 1.7 + (if (r.nextDouble() < 0.25) -0.15 else 0.0)).coerceIn(0.05, 0.9) }.toMutableMap()
         val est = level.toMutableMap(); var obsDays = 0
@@ -79,7 +79,7 @@ class SkillPlannerTest {
                 }
                 val bud = DailySessionPlanner.phaseBudgets(profile, input.duration, minutes)
                 val sm = skillMinutes(bud, profile)
-                val gains = SK.associateWith { s -> 0.02 * (1 - level.getValue(s)) * (1 - exp(-sm.getValue(s) / 8.0)) }
+                val gains = SK.associateWith { s -> (if (s == C1SkillDomain.READING || s == C1SkillDomain.LISTENING) inputUplift else if (s == C1SkillDomain.SPEAKING || s == C1SkillDomain.WRITING) prodUplift else 1.0) * 0.02 * (1 - level.getValue(s)) * (1 - exp(-sm.getValue(s) / 8.0)) }
                 for (s in SK) level[s] = level.getValue(s) + gains.getValue(s)
                 for ((s, t) in TRANSFER) level[t] = level.getValue(t) + 0.15 * gains.getValue(s) * (1 - level.getValue(t))
             }
@@ -110,5 +110,21 @@ class SkillPlannerTest {
         }
         File(out, "skill_planner_study.csv").writeText(sb.toString()); println(sb)
         assertTrue(sb.lines().size > 40)
+    }
+
+    @Test fun efficiencyUplifts() {
+        val ps = (0 until 200).map { LearnerProfile.generate(it, 5150L) }
+        val sb = StringBuilder("planner,input_uplift,production_uplift,days,mean_skill,min_skill,diff_mean_vs_1.0,diff_min_vs_1.0\n")
+        for (a in listOf(PArm.ADAPTIVE_REAL, PArm.RELATIVE_WEAKNESS)) for (days in listOf(90)) {
+            val base = ps.map { run(a, it, days, null, false, 11) }
+            for ((iu, pu) in listOf(1.0 to 1.0, 1.05 to 1.0, 1.10 to 1.0, 1.20 to 1.0, 1.0 to 1.10, 1.0 to 1.20, 1.10 to 1.10, 1.20 to 1.20)) {
+                val v = ps.map { run(a, it, days, null, false, 11, iu, pu) }
+                val dm = Stats.paired("m", Arm.FULL, Arm.FULL, v.map { it.mean }, base.map { it.mean })
+                val dn = Stats.paired("n", Arm.FULL, Arm.FULL, v.map { it.min }, base.map { it.min })
+                sb.append("$a,$iu,$pu,$days,${fmt(v.map { it.mean }.average())},${fmt(v.map { it.min }.average())},${fmt(dm.meanDiff)},${fmt(dn.meanDiff)}\n")
+            }
+        }
+        File(out, "skill_efficiency_uplifts.csv").writeText(sb.toString()); println(sb)
+        assertTrue(sb.lines().size > 10)
     }
 }

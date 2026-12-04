@@ -85,6 +85,11 @@ data class LearnerProfile(
  * spacing-dependent growth) on purpose.
  */
 class TrueTrace(val tau0: Double) {
+    companion object {
+        /** Truth-model knobs (robustness study). Defaults = registry values. */
+        @JvmStatic var failFactor = 0.4
+        @JvmStatic var gainSlope = 1.6
+    }
     var tau = 0.0            // days; 0 = never learned
     var lastDay = Double.NaN
     var introduced = false
@@ -97,8 +102,8 @@ class TrueTrace(val tau0: Double) {
     fun study(nowDay: Double, success: Boolean, pBefore: Double, learnable: Boolean) {
         if (learnable) {
             tau = if (!introduced) tau0
-            else if (success) tau * (1.0 + 1.6 * max(0.0, 1.15 - pBefore))
-            else max(tau0 / 2.0, tau * 0.4)
+            else if (success) tau * (1.0 + gainSlope * max(0.0, 1.15 - pBefore))
+            else max(tau0 / 2.0, tau * failFactor)
         }
         introduced = true
         lastDay = nowDay
