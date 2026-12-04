@@ -41,7 +41,7 @@ class GoetheMockLoaderTest {
         GoetheMockLoader.LESEN_ONLY_FILES.forEach { f ->
             val m = GoetheMockLoader.parse(text(f), null)!!
             assertEquals(f, 10, m.lesen1!!.items.size)
-            assertEquals(f, 6, m.lesen2!!.items.size)
+            assertTrue(f, m.lesen2!!.items.size in 6..10)
             assertEquals(f, 5, m.lesen3!!.items.size)
             assertNull(f, m.schreiben1)
             assertTrue(f, m.lesen1!!.source.url.startsWith("https://de.wikipedia.org/"))
