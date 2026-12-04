@@ -65,3 +65,7 @@ Compile fixes 3 (4 Dec 2026, Instinct, UNCOMPILED): SpeakHome keeps the onOpenBu
 Worker 2 v6 delta applied (4 Dec 2026, Instinct, UNCOMPILED app code): EditorialStoryCard kicker, StreakCalendarCard and ProficiencyTrendCard glass panels.
 
 SpeakHome Color import fix (4 Dec 2026, Instinct, UNCOMPILED).
+
+AiTrainingInteractionTest scrolls to nodes now below the fold (4 Dec 2026, Instinct); texts and tags unchanged.
+
+ExamPassagePanel (4 Dec 2026, Instinct, UNCOMPILED app call sites): dark panel with accent bar replaces the near-white passage card in ExamTraining and ExamSimulation; tag exam_passage kept.

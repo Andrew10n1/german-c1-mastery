@@ -199,9 +199,7 @@ internal fun ExamTaskPlayer(
         // The text folds away once you start answering, so the answer tiles come first.
         LaunchedEffect(answers.isNotEmpty()) { if (answers.isNotEmpty()) passageOpen = false }
         if (passageOpen) {
-            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(androidx.compose.ui.graphics.Color(0xFFF3F5FB)).padding(22.dp)) {
-                Text(it, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal, fontSize = 17.sp, lineHeight = 28.sp), color = com.example.ui.ds.Immersive.Ink, modifier = Modifier.testTag("exam_passage"))
-            }
+            com.example.ui.ds.ExamPassagePanel(it, ac)
         } else {
             DsButton("Text anzeigen", { passageOpen = true }, tone = DsButtonTone.Secondary, tag = "exam_passage_show")
         }
