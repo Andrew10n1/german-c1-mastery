@@ -28,18 +28,20 @@ fun prioritizeSrsCards(
     // 3 Dec 2026, Instinct: the due-cliff follows the learner's target retention
     // (was hardcoded 0.90 — a learner targeting 0.85 saw no change in due cards).
     targetRetention: Float = 0.90f,
-    // Short-session mode (SHSVL candidate spec, 3 Dec 2026, Instinct; model-only,
-    // weak-to-medium evidence, OFF unless shortSessionRecallFloor is set): when the
-    // planned session is under [SHORT_SESSION_MINUTES], scheduled cards rank by
-    // recall probability (easiest wins first) and cards below the floor defer to
-    // the end. New-card introductions keep their middle tier.
+    // Short-session mode (SHSVL release spec v1 items 3+4, 4 Dec 2026, Instinct;
+    // model-only, OFF unless shortSessionRecallFloor is set): when the planned
+    // session is under [SHORT_SESSION_MINUTES], scheduled cards rank by recall
+    // ASCENDING (nearly-lost first - the card closest to the floor has the
+    // highest marginal value; matches VocabSrsSlice NEARLY_LOST_FIRST, the only
+    // winning arm in the model) and cards below the floor defer to the end.
+    // New-card introductions keep their middle tier.
     plannedSessionMinutes: Int? = null,
     shortSessionRecallFloor: Float? = null
 ): SrsCardProjection {
         val retentionCliff = targetRetention.coerceIn(0.72f, 0.97f)
-        // Short-session mode (SHSVL candidate spec, 3 Dec 2026, Instinct; model-only,
-        // weak-to-medium evidence, OFF unless the floor parameter is set): sessions
-        // under SHORT_SESSION_MINUTES rank scheduled cards by recall probability and
+        // Short-session mode (SHSVL release spec v1 items 3+4, 4 Dec 2026,
+        // Instinct; model-only, OFF unless the floor parameter is set): sessions
+        // under SHORT_SESSION_MINUTES rank scheduled cards nearly-lost-first and
         // defer below-floor cards to the end. This OVERRIDES the reviewPriorityTier
         // sort on purpose - the spec's ordering replaces it for short sessions.
         val shortSessionFloorPct = shortSessionRecallFloor
@@ -115,15 +117,16 @@ fun prioritizeSrsCards(
             if (shortSessionFloorPct == null) {
                 compareBy<PrioritizedSrsCard> { it.reviewPriorityTier }.thenByDescending { it.priorityScore }
             } else {
-                // Recall-ranked scheduled cards first, then new introductions,
-                // then the deferred below-floor tail (easiest first within it).
+                // Nearly-lost-first (VocabSrsSlice NEARLY_LOST_FIRST): scheduled
+                // cards ascending by recall, then new introductions, then the
+                // deferred below-floor tail, ascending there too.
                 compareBy<PrioritizedSrsCard> {
                     when {
                         it.state != null && it.retrievabilityPercent < shortSessionFloorPct -> 2
                         it.state != null -> 0
                         else -> 1
                     }
-                }.thenByDescending { it.retrievabilityPercent }
+                }.thenBy { it.retrievabilityPercent }
             }
         )
 

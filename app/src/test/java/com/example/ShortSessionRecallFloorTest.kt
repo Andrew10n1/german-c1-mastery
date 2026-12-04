@@ -14,8 +14,10 @@ import org.junit.Test
 
 /**
  * Short-session recall floor (3 Dec 2026, Instinct; SHSVL release spec v1
- * item 3, model-only, weak-to-medium evidence): sessions under 25 minutes rank
- * scheduled cards by recall probability and defer cards below the floor to the end.
+ * items 3+4, model-only, weak-to-medium evidence): sessions under 25 minutes
+ * rank scheduled cards NEARLY-LOST-FIRST (recall ascending, matching VocabSrsSlice
+ * NEARLY_LOST_FIRST - the model's only winning arm) and defer cards below the
+ * floor to the end.
  * The floor is a parameter and defaults OFF until the SHSVL sweep lands.
  */
 class ShortSessionRecallFloorTest {
@@ -63,6 +65,18 @@ class ShortSessionRecallFloorTest {
         nextReviewAt = now - 60_000L,
         lastQuality = 4,
         lastReviewedAt = now - day
+    )
+
+    /** Due card with medium stability, 20 days out: recall about 0.75. */
+    private fun midRecallState(cardId: String) = SrsCardStateEntity(
+        cardId = cardId,
+        stabilityDays = 6f,
+        difficulty = 5f,
+        repetitions = 3,
+        lapses = 0,
+        nextReviewAt = now - 14 * day,
+        lastQuality = 4,
+        lastReviewedAt = now - 20 * day
     )
 
     /** Due card with tiny stability, unreviewed for a month: recall far below 0.6. */
@@ -132,9 +146,24 @@ class ShortSessionRecallFloorTest {
     }
 
     @Test
-    fun shortSessionRanksScheduledCardsByRecall() {
-        // Both scheduled cards above the floor: higher recall comes first.
-        val ids = order(minutes = 5, floor = 0.5f)
-        assertEquals("high", ids.first())
+    fun shortSessionServesNearlyLostBeforeSecure() {
+        // Above the floor the card CLOSEST to being lost comes first
+        // (NEARLY_LOST_FIRST): mid (about 75%) before high (about 100%).
+        val cards = listOf(card("low"), card("new"), card("high"), card("mid"))
+        val states = listOf(lowRecallState("low"), highRecallState("high"), midRecallState("mid"))
+        val ids = prioritizeSrsCards(
+            mergedVocab = cards,
+            srsStates = states,
+            snapshots = listOf(snapshot()),
+            now = now,
+            vocabularyRanker = null,
+            learningObservations = emptyList(),
+            unresolvedMistakes = emptyList(),
+            plannedSessionMinutes = 5,
+            shortSessionRecallFloor = 0.5f
+        ).orderedSrs.map { it.card.id }
+        assertEquals("mid", ids.first())
+        assertTrue(ids.indexOf("mid") < ids.indexOf("high"))
+        assertEquals("low", ids.last())
     }
 }
