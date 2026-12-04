@@ -10,3 +10,5 @@
 - Lane S scaled Lesen files swapped in (13:15, Instinct): Satzergänzung 40, Zuordnung 114, replacing the 20+20 prototypes. Branch only. UNCOMPILED until CI.
 
 - 13:25 (Instinct): rebuilt Lesen files swapped in (43 Satzergänzung, 120 Zuordnung). Spoken Wikipedia trial: SpokenClipLoader (data-app), 54 mp3 in assets/spoken_clips/, SatzordnungScreen (route satzordnung, Werkzeuge tile "Satzordnung"), SpokenClipLoaderTest. Audio checked by script only, not by ear. UNCOMPILED until CI.
+
+- 13:27 (Instinct): Bundestag speaking prototype (20 items, official Plenarprotokolle, section 5 UrhG). BundestagPromptLoader (data-app), BundestagSprechenScreen (route bundestag_sprechen), entry row "Bundestagsreden" (speak_bundestag_btn) in SpeakHomeScreen via optional onOpenBundestag. Credit line per item: speaker, party, protocol, date, licence, URL; political note shown. Not recorded or scored. UNCOMPILED until CI.
