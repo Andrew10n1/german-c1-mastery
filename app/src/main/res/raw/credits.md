@@ -644,3 +644,13 @@ which render any `DomainHero` with its credit.
   `hero_editorial_focus`, `chapter_stage`, `char_learner`: no per-photo
   source URL, photo ID, publish date or licence text was found for any
   bundled photograph; no provenance record was found for `char_*`.
+
+## 8. Vocabulary lists (4 Dec 2026, Instinct)
+
+- Erweiterte Vokabelkarten (`c1_vocab_ext_*.json`): die Wortauswahl nutzt
+  die Häufigkeitsliste FrequencyWords von Hermit Dave (hermitdave/FrequencyWords,
+  aus OpenSubtitles abgeleitet), Lizenz CC BY-SA 4.0.
+- Bedeutungen (englische Glossen): Wiktionary, deutsche Ausgabe, über
+  kaikki.org (Wiktionary-Mitwirkende), Lizenz CC BY-SA 4.0.
+- Die Beispielsätze sind selbst verfasst. Eine fachliche Prüfung durch
+  Muttersprachler steht noch aus.
