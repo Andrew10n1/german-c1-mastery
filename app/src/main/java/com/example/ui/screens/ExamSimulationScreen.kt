@@ -486,16 +486,7 @@ private fun ReadingProbesTask(
     Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
         if (task.passageTextDe != null) {
             // The passage sits on the paper card: near-white page, ink text.
-            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(Color(0xFFF3F5FB)).padding(22.dp)) {
-                Text(task.passageTitleDe, style = SimBody.copy(fontWeight = FontWeight.SemiBold), color = Immersive.Ink)
-                Spacer(Modifier.height(8.dp))
-                Text(
-                    text = task.passageTextDe.orEmpty(),
-                    style = daylightSerif(20.sp, lineHeightEm = 1.4f),
-                    color = Immersive.Ink,
-                    modifier = Modifier.testTag("exam_passage")
-                )
-            }
+            com.example.ui.ds.ExamPassagePanel(task.passageTextDe.orEmpty(), ac, title = task.passageTitleDe)
         } else {
             Text(task.passageTitleDe, style = SimBody.copy(fontWeight = FontWeight.SemiBold), color = Color.White)
         }
