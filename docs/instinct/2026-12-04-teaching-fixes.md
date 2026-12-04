@@ -37,3 +37,13 @@ ProbeDifficultyTargetTest (2).
 
 ## CI note (4 Dec 2026, Instinct)
 Tip commit 45126603 (compile fix: WritingRevisionAssessment wrap in DiagnosticController) touched only domain-engine, so the changed-module router skipped the app unit suite ("Nothing for shard"). This docs commit forces full app-test routing so the suite runs on the real tip.
+
+## Hysteresis repair (4 Dec 2026, Instinct)
+The 80-85% probe band compresses selectDifficultyTier cost gaps, so the 0.07
+promotion hysteresis stranded learners predicted above the band ceiling (e.g.
+93% success at tier 2) on too-easy tiers (AdaptiveLoopSimulationTest,
+PsychometricMathEngineTest.high_mastery_without_streak_cannot_promote).
+Hysteresis now yields when current predicted success exceeds the 0.85 ceiling;
+inside the band it is unchanged. Verified locally: PsychometricMathEngineTest,
+AdaptiveLoopSimulationTest (13), TierGateRegressionTest (8),
+PlacementEngineTest (6), ProbeDifficultyTargetTest (2) all green.
