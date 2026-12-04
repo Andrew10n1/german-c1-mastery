@@ -20,7 +20,7 @@
     "key": "aufgabenerfuellung",
     "labelDe": "Erfüllung der Aufgabe",
     "maxPoints": 5,
-    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+    "descriptorDe": "Alle fünf Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
    },
    {
     "key": "kohaerenz",
@@ -71,7 +71,7 @@
     "key": "aufgabenerfuellung",
     "labelDe": "Erfüllung der Aufgabe",
     "maxPoints": 5,
-    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+    "descriptorDe": "Alle fünf Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
    },
    {
     "key": "kohaerenz",
@@ -122,7 +122,7 @@
     "key": "aufgabenerfuellung",
     "labelDe": "Erfüllung der Aufgabe",
     "maxPoints": 5,
-    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+    "descriptorDe": "Alle fünf Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
    },
    {
     "key": "kohaerenz",
@@ -173,7 +173,7 @@
     "key": "aufgabenerfuellung",
     "labelDe": "Erfüllung der Aufgabe",
     "maxPoints": 5,
-    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+    "descriptorDe": "Alle fünf Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
    },
    {
     "key": "kohaerenz",
@@ -224,7 +224,7 @@
     "key": "aufgabenerfuellung",
     "labelDe": "Erfüllung der Aufgabe",
     "maxPoints": 5,
-    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+    "descriptorDe": "Alle fünf Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
    },
    {
     "key": "kohaerenz",
@@ -275,7 +275,7 @@
     "key": "aufgabenerfuellung",
     "labelDe": "Erfüllung der Aufgabe",
     "maxPoints": 5,
-    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+    "descriptorDe": "Alle fünf Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
    },
    {
     "key": "kohaerenz",
@@ -326,7 +326,7 @@
     "key": "aufgabenerfuellung",
     "labelDe": "Erfüllung der Aufgabe",
     "maxPoints": 5,
-    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+    "descriptorDe": "Alle fünf Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
    },
    {
     "key": "kohaerenz",
@@ -377,7 +377,7 @@
     "key": "aufgabenerfuellung",
     "labelDe": "Erfüllung der Aufgabe",
     "maxPoints": 5,
-    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+    "descriptorDe": "Alle fünf Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
    },
    {
     "key": "kohaerenz",
@@ -428,7 +428,7 @@
     "key": "aufgabenerfuellung",
     "labelDe": "Erfüllung der Aufgabe",
     "maxPoints": 5,
-    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+    "descriptorDe": "Alle fünf Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
    },
    {
     "key": "kohaerenz",
@@ -479,7 +479,7 @@
     "key": "aufgabenerfuellung",
     "labelDe": "Erfüllung der Aufgabe",
     "maxPoints": 5,
-    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+    "descriptorDe": "Alle fünf Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
    },
    {
     "key": "kohaerenz",
@@ -530,7 +530,7 @@
     "key": "aufgabenerfuellung",
     "labelDe": "Erfüllung der Aufgabe",
     "maxPoints": 5,
-    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+    "descriptorDe": "Alle fünf Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
    },
    {
     "key": "kohaerenz",
@@ -581,7 +581,7 @@
     "key": "aufgabenerfuellung",
     "labelDe": "Erfüllung der Aufgabe",
     "maxPoints": 5,
-    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+    "descriptorDe": "Alle fünf Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
    },
    {
     "key": "kohaerenz",
@@ -632,7 +632,7 @@
     "key": "aufgabenerfuellung",
     "labelDe": "Erfüllung der Aufgabe",
     "maxPoints": 5,
-    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+    "descriptorDe": "Alle fünf Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
    },
    {
     "key": "kohaerenz",
@@ -683,7 +683,7 @@
     "key": "aufgabenerfuellung",
     "labelDe": "Erfüllung der Aufgabe",
     "maxPoints": 5,
-    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+    "descriptorDe": "Alle fünf Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
    },
    {
     "key": "kohaerenz",
@@ -734,7 +734,7 @@
     "key": "aufgabenerfuellung",
     "labelDe": "Erfüllung der Aufgabe",
     "maxPoints": 5,
-    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+    "descriptorDe": "Alle fünf Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
    },
    {
     "key": "kohaerenz",
@@ -785,7 +785,7 @@
     "key": "aufgabenerfuellung",
     "labelDe": "Erfüllung der Aufgabe",
     "maxPoints": 5,
-    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+    "descriptorDe": "Alle fünf Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
    },
    {
     "key": "kohaerenz",
@@ -836,7 +836,7 @@
     "key": "aufgabenerfuellung",
     "labelDe": "Erfüllung der Aufgabe",
     "maxPoints": 5,
-    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+    "descriptorDe": "Alle fünf Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
    },
    {
     "key": "kohaerenz",
@@ -887,7 +887,7 @@
     "key": "aufgabenerfuellung",
     "labelDe": "Erfüllung der Aufgabe",
     "maxPoints": 5,
-    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+    "descriptorDe": "Alle fünf Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
    },
    {
     "key": "kohaerenz",
@@ -938,7 +938,7 @@
     "key": "aufgabenerfuellung",
     "labelDe": "Erfüllung der Aufgabe",
     "maxPoints": 5,
-    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+    "descriptorDe": "Alle fünf Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
    },
    {
     "key": "kohaerenz",
@@ -989,7 +989,7 @@
     "key": "aufgabenerfuellung",
     "labelDe": "Erfüllung der Aufgabe",
     "maxPoints": 5,
-    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+    "descriptorDe": "Alle fünf Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
    },
    {
     "key": "kohaerenz",
@@ -1040,7 +1040,7 @@
     "key": "aufgabenerfuellung",
     "labelDe": "Erfüllung der Aufgabe",
     "maxPoints": 5,
-    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+    "descriptorDe": "Alle fünf Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
    },
    {
     "key": "kohaerenz",
@@ -1091,7 +1091,7 @@
     "key": "aufgabenerfuellung",
     "labelDe": "Erfüllung der Aufgabe",
     "maxPoints": 5,
-    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+    "descriptorDe": "Alle fünf Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
    },
    {
     "key": "kohaerenz",
@@ -1142,7 +1142,7 @@
     "key": "aufgabenerfuellung",
     "labelDe": "Erfüllung der Aufgabe",
     "maxPoints": 5,
-    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+    "descriptorDe": "Alle fünf Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
    },
    {
     "key": "kohaerenz",
@@ -1193,7 +1193,7 @@
     "key": "aufgabenerfuellung",
     "labelDe": "Erfüllung der Aufgabe",
     "maxPoints": 5,
-    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+    "descriptorDe": "Alle fünf Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
    },
    {
     "key": "kohaerenz",
@@ -1244,7 +1244,7 @@
     "key": "aufgabenerfuellung",
     "labelDe": "Erfüllung der Aufgabe",
     "maxPoints": 5,
-    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+    "descriptorDe": "Alle fünf Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
    },
    {
     "key": "kohaerenz",
@@ -1295,7 +1295,7 @@
     "key": "aufgabenerfuellung",
     "labelDe": "Erfüllung der Aufgabe",
     "maxPoints": 5,
-    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+    "descriptorDe": "Alle fünf Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
    },
    {
     "key": "kohaerenz",
@@ -1346,7 +1346,7 @@
     "key": "aufgabenerfuellung",
     "labelDe": "Erfüllung der Aufgabe",
     "maxPoints": 5,
-    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+    "descriptorDe": "Alle fünf Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
    },
    {
     "key": "kohaerenz",
@@ -1397,7 +1397,7 @@
     "key": "aufgabenerfuellung",
     "labelDe": "Erfüllung der Aufgabe",
     "maxPoints": 5,
-    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+    "descriptorDe": "Alle fünf Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
    },
    {
     "key": "kohaerenz",
@@ -1449,7 +1449,7 @@
     "key": "aufgabenerfuellung",
     "labelDe": "Erfüllung der Aufgabe",
     "maxPoints": 5,
-    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+    "descriptorDe": "Alle fünf Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
    },
    {
     "key": "kohaerenz",
@@ -1501,7 +1501,7 @@
     "key": "aufgabenerfuellung",
     "labelDe": "Erfüllung der Aufgabe",
     "maxPoints": 5,
-    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+    "descriptorDe": "Alle fünf Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
    },
    {
     "key": "kohaerenz",
@@ -1553,7 +1553,7 @@
     "key": "aufgabenerfuellung",
     "labelDe": "Erfüllung der Aufgabe",
     "maxPoints": 5,
-    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+    "descriptorDe": "Alle fünf Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
    },
    {
     "key": "kohaerenz",
@@ -1605,7 +1605,7 @@
     "key": "aufgabenerfuellung",
     "labelDe": "Erfüllung der Aufgabe",
     "maxPoints": 5,
-    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+    "descriptorDe": "Alle fünf Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
    },
    {
     "key": "kohaerenz",
@@ -1657,7 +1657,7 @@
     "key": "aufgabenerfuellung",
     "labelDe": "Erfüllung der Aufgabe",
     "maxPoints": 5,
-    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+    "descriptorDe": "Alle fünf Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
    },
    {
     "key": "kohaerenz",
@@ -1709,7 +1709,7 @@
     "key": "aufgabenerfuellung",
     "labelDe": "Erfüllung der Aufgabe",
     "maxPoints": 5,
-    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+    "descriptorDe": "Alle fünf Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
    },
    {
     "key": "kohaerenz",
@@ -1761,7 +1761,7 @@
     "key": "aufgabenerfuellung",
     "labelDe": "Erfüllung der Aufgabe",
     "maxPoints": 5,
-    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+    "descriptorDe": "Alle fünf Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
    },
    {
     "key": "kohaerenz",
@@ -1813,7 +1813,7 @@
     "key": "aufgabenerfuellung",
     "labelDe": "Erfüllung der Aufgabe",
     "maxPoints": 5,
-    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+    "descriptorDe": "Alle fünf Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
    },
    {
     "key": "kohaerenz",
@@ -1865,7 +1865,7 @@
     "key": "aufgabenerfuellung",
     "labelDe": "Erfüllung der Aufgabe",
     "maxPoints": 5,
-    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+    "descriptorDe": "Alle fünf Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
    },
    {
     "key": "kohaerenz",
@@ -1917,7 +1917,7 @@
     "key": "aufgabenerfuellung",
     "labelDe": "Erfüllung der Aufgabe",
     "maxPoints": 5,
-    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+    "descriptorDe": "Alle fünf Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
    },
    {
     "key": "kohaerenz",
@@ -1969,7 +1969,7 @@
     "key": "aufgabenerfuellung",
     "labelDe": "Erfüllung der Aufgabe",
     "maxPoints": 5,
-    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+    "descriptorDe": "Alle fünf Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
    },
    {
     "key": "kohaerenz",
@@ -2021,7 +2021,7 @@
     "key": "aufgabenerfuellung",
     "labelDe": "Erfüllung der Aufgabe",
     "maxPoints": 5,
-    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+    "descriptorDe": "Alle fünf Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
    },
    {
     "key": "kohaerenz",
