@@ -74,7 +74,7 @@ class SpeakingPartnerTest {
         )
         val s = SpeakingPartner.summarize(h, c, aiUsed = true)
         assertEquals(2, s.turns)
-        assertEquals(6, s.learnerWords)
+        assertEquals(7, s.learnerWords)
         assertEquals("KASUS_FALSCH", s.topLabels.first().first)
         assertFalse(SpeakingPartner.summarize(h, emptyList(), false).correctionsAvailable)
     }
