@@ -20,3 +20,4 @@
 - 14:31: ExamTrainingShotTest also renders the Lesen task after the first answer (passage folded).
 - 14:33: Stronger visual language per Andrew: SkillAccent colours (Hören teal, Schreiben violet, Lesen green, Sprechen rose, no gold/amber/orange), ExamHero gradient header with canvas shapes, AccentButton, AccentDisc, gradient progress and ring. Applied to Hören üben and Schreibaufgaben. ui-components compiles locally; app module UNCOMPILED until CI.
 - 14:36: Accent roll-out: Goethe hub and list heroes, skill-coloured rows, Prüfungstraining task player (Lesen green, Hören teal, gradient progress and Prüfen button). UNCOMPILED at app level until CI.
+- 14:46: Immersive design system (ui-components ds/Immersive.kt): full-bleed skill backdrop with glows, glass tiles, segmented progress, pressed-scale, bottom sheets, score ring, confetti. Hören üben and Schreibaufgaben rebuilt on it. ui-components compiles locally; app module UNCOMPILED until CI.

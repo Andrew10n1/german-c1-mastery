@@ -41,9 +41,24 @@ import com.example.data.curriculum.HoerenPracticeSet
 import com.example.ui.ds.DaylightLabel
 import com.example.ui.ds.DsButton
 import com.example.ui.ds.DsButtonTone
-import com.example.ui.ds.AccentButton
-import com.example.ui.ds.AccentDisc
-import com.example.ui.ds.ExamHero
+import com.example.ui.ds.ConfettiLayer
+import com.example.ui.ds.BigScore
+import com.example.ui.ds.GlassChip
+import com.example.ui.ds.GlassState
+import com.example.ui.ds.GlassTile
+import com.example.ui.ds.GlowDisc
+import com.example.ui.ds.Immersive
+import com.example.ui.ds.ImmersiveBackdrop
+import com.example.ui.ds.ImmersiveButton
+import com.example.ui.ds.ImmersiveSheet
+import com.example.ui.ds.ImmersiveTopBar
+import com.example.ui.ds.SheetLine
+import com.example.ui.ds.SoundRings
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.foundation.layout.Row
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import com.example.ui.ds.HeroDecor
 import com.example.ui.ds.SkillAccent
 import com.example.ui.ds.ExamBadge
@@ -92,14 +107,15 @@ fun HoerenUebungScreen(
         }.getOrNull()
     }
 
-    Box(modifier.fillMaxSize().background(PaletteB.BgBase).testTag("hoeren_uebung")) {
+    val ac = SkillAccent.Hoeren
+    var sheet by remember { mutableStateOf(infoOpen) }
+    Box(modifier.fillMaxSize().testTag("hoeren_uebung")) {
+      ImmersiveBackdrop(ac, decor = HeroDecor.Waves) {
         if (set == null) {
             Column(Modifier.fillMaxSize().statusBarsPadding().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                ExamTopBar("Hören üben", 0f, onBack, "hoeren_uebung")
-                Spacer(Modifier.height(48.dp))
-                ExamBadge(Icons.Rounded.Hearing)
-                Spacer(Modifier.height(18.dp))
-                Text("Noch keine Aufgaben", style = daylightSerif(26.sp), color = PaletteB.TextPrimary, modifier = Modifier.testTag("hoeren_uebung_empty"))
+                ImmersiveTopBar("Hören", 0, 1, onBack, "hoeren_uebung", accent = ac)
+                Spacer(Modifier.height(80.dp))
+                Text("Noch keine Aufgaben", style = daylightSerif(30.sp).copy(fontWeight = FontWeight.Bold), color = Color.White, modifier = Modifier.testTag("hoeren_uebung_empty"))
             }
         } else androidx.compose.runtime.key(set.passageId) {
             val picked = remember { mutableStateMapOf<Int, String>().apply { putAll(previewPicks) } }
@@ -112,79 +128,80 @@ fun HoerenUebungScreen(
                 step <= n -> "Frage $step von $n"
                 else -> "Ergebnis"
             }
-            Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 24.dp, vertical = 16.dp)) {
-                ExamTopBar(label, step.toFloat() / (n + 1), onBack, "hoeren_uebung", accent = SkillAccent.Hoeren)
-                Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(top = 28.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            val rightCount = set.items.count { picked[it.n] == it.answer }
+            if (step > n && rightCount * 2 >= n) ConfettiLayer(ac)
+            Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 22.dp, vertical = 14.dp)) {
+                ImmersiveTopBar(label, step.coerceAtMost(n), n, onBack, "hoeren_uebung", onInfo = { sheet = true }, infoTag = "hoeren_uebung_info_btn", accent = ac)
+                Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(top = 18.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                     when {
                         step == 0 -> {
-                            ExamHero(SkillAccent.Hoeren, Icons.Rounded.Hearing, set.article, "$n Fragen", HeroDecor.Waves, "hoeren_uebung_hero")
-                            Spacer(Modifier.height(20.dp))
-                            AccentDisc(Icons.Rounded.PlayArrow, SkillAccent.Hoeren, { play(set) }, "hoeren_uebung_play")
-                            Spacer(Modifier.height(4.dp))
-                            Text("Tippe zum Anhören", style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal, fontSize = 16.sp), color = PaletteB.TextSecondary.copy(alpha = 0.8f), modifier = Modifier.testTag("hoeren_uebung_head"))
-                            Spacer(Modifier.height(20.dp))
-                            AccentButton("Zu den Fragen", SkillAccent.Hoeren, { step = 1 }, "hoeren_uebung_start")
+                            Box(Modifier.fillMaxWidth().height(300.dp), contentAlignment = Alignment.Center) {
+                                SoundRings(ac, Modifier.fillMaxSize())
+                                GlowDisc(Icons.Rounded.PlayArrow, ac, { play(set) }, "hoeren_uebung_play", size = 136)
+                            }
+                            Text(set.article, style = daylightSerif(44.sp).copy(fontWeight = FontWeight.Black, lineHeight = 46.sp), color = Color.White, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().testTag("hoeren_uebung_head"), maxLines = 3)
+                            Spacer(Modifier.height(14.dp))
+                            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { GlassChip("$n Fragen"); GlassChip("Tippe zum Anhören") }
                         }
                         step <= n -> {
                             val item = set.items[step - 1]
                             val chosen = picked[item.n]
-                            Text("${step}", style = daylightSerif(72.sp).copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold), color = SkillAccent.Hoeren.bright.copy(alpha = 0.45f), modifier = Modifier.fillMaxWidth())
-                            Text(item.questionDe, style = daylightSerif(28.sp).copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold), color = PaletteB.TextPrimary, modifier = Modifier.fillMaxWidth().testTag("hoeren_uebung_question"))
+                            Text("%02d".format(step), style = daylightSerif(104.sp).copy(fontWeight = FontWeight.Black, lineHeight = 100.sp), color = ac.glow.copy(alpha = 0.55f), modifier = Modifier.fillMaxWidth())
+                            Text(item.questionDe, style = daylightSerif(32.sp).copy(fontWeight = FontWeight.Bold, lineHeight = 36.sp), color = Color.White, modifier = Modifier.fillMaxWidth().testTag("hoeren_uebung_question"))
                             Spacer(Modifier.height(22.dp))
                             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                                 item.options.forEach { (k, v) ->
                                     val st = when {
-                                        chosen == null -> ExamTileState.Idle
-                                        k == item.answer -> ExamTileState.Right
-                                        k == chosen -> ExamTileState.Wrong
-                                        else -> ExamTileState.Dim
+                                        chosen == null -> GlassState.Idle
+                                        k == item.answer -> GlassState.Right
+                                        k == chosen -> GlassState.Wrong
+                                        else -> GlassState.Dim
                                     }
-                                    ExamOptionTile(k, v, st, { if (chosen == null) picked[item.n] = k }, "hoeren_uebung_opt_${item.n}_$k", accent = SkillAccent.Hoeren)
+                                    GlassTile(k, v, st, ac, { if (chosen == null) picked[item.n] = k }, "hoeren_uebung_opt_${item.n}_$k")
                                 }
                             }
-                            Spacer(Modifier.height(20.dp))
-                            Row2(
-                                left = { DsButton("Nochmal hören", { play(set) }, tone = DsButtonTone.Secondary, tag = "hoeren_uebung_replay") },
-                                right = if (chosen != null) ({ AccentButton(if (step == n) "Ergebnis" else "Weiter", SkillAccent.Hoeren, { step += 1 }, "hoeren_uebung_next_q", Modifier.width(160.dp)) }) else null
-                            )
+                            Spacer(Modifier.height(16.dp))
                         }
                         else -> {
-                            val right = set.items.count { picked[it.n] == it.answer }
-                            ExamHero(SkillAccent.Hoeren, Icons.Rounded.Hearing, if (right * 2 >= n) "Stark gehört" else "Weiter üben", "Ergebnis", HeroDecor.Waves, "hoeren_uebung_hero", height = 210)
+                            Spacer(Modifier.height(10.dp))
+                            Text(if (rightCount * 2 >= n) "Stark gehört!" else "Weiter üben", style = daylightSerif(40.sp).copy(fontWeight = FontWeight.Black), color = Color.White, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().testTag("hoeren_uebung_hero"))
                             Spacer(Modifier.height(18.dp))
-                            Text("$right / $n", style = daylightSerif(72.sp).copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold), color = SkillAccent.Hoeren.glow, modifier = Modifier.testTag("hoeren_uebung_score"))
-                            Text("richtig", style = DaylightLabel.copy(letterSpacing = 0.sp), color = PaletteB.TextSecondary.copy(alpha = 0.75f))
-                            Spacer(Modifier.height(24.dp))
-                            if (transcript != null) {
-                                DsButton(if (showText) "Text ausblenden" else "Text lesen", { showText = !showText }, modifier = Modifier.fillMaxWidth(), tone = DsButtonTone.Secondary, tag = "hoeren_uebung_toggle")
-                                if (showText) {
-                                    Spacer(Modifier.height(14.dp))
-                                    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(PaletteB.CardSurface).padding(18.dp)) {
-                                        Text(transcript, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal, fontSize = 16.sp, lineHeight = 22.sp), color = PaletteB.TextPrimary, modifier = Modifier.testTag("hoeren_uebung_text"))
-                                    }
-                                }
-                                Spacer(Modifier.height(12.dp))
-                            }
-                            DsButton("Nochmal", { picked.clear(); showText = false; step = 0 }, modifier = Modifier.fillMaxWidth(), tone = DsButtonTone.Secondary, tag = "hoeren_uebung_again")
-                            if (loadedSets.size > 1) {
-                                Spacer(Modifier.height(12.dp))
-                                AccentButton("Nächste Aufnahme", SkillAccent.Hoeren, { player[0]?.release(); player[0] = null; index = (index + 1) % loadedSets.size }, "hoeren_uebung_next")
+                            BigScore(rightCount, n, ac, "hoeren_uebung_score")
+                            Spacer(Modifier.height(16.dp))
+                            if (showText && transcript != null) {
+                                Text(transcript, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 16.sp, lineHeight = 24.sp), color = Color.White.copy(alpha = 0.92f),
+                                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(Immersive.Glass).padding(18.dp).testTag("hoeren_uebung_text"))
                             }
                         }
                     }
                 }
                 Spacer(Modifier.height(12.dp))
-                ExamInfoRow(
-                    "Quelle und Hinweise",
-                    listOf(
-                        "Fragen: ${set.itemsLabelDe}.",
-                        "Audio: ${set.audioLabelDe}.",
-                        "Quelle: ${set.attributionDe}"
-                    ),
-                    "hoeren_uebung_info", initiallyOpen = infoOpen
-                )
+                when {
+                    step == 0 -> ImmersiveButton("Zu den Fragen", { step = 1 }, "hoeren_uebung_start", accent = ac, icon = Icons.Rounded.ArrowForward)
+                    step <= n -> {
+                        val item = set.items[step - 1]
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                            ImmersiveButton("Nochmal hören", { play(set) }, "hoeren_uebung_replay", Modifier.weight(1f), primary = false, accent = ac)
+                            if (picked[item.n] != null) ImmersiveButton(if (step == n) "Ergebnis" else "Weiter", { step += 1 }, "hoeren_uebung_next_q", Modifier.weight(1f), accent = ac)
+                        }
+                    }
+                    else -> {
+                        if (transcript != null) ImmersiveButton(if (showText) "Text ausblenden" else "Text lesen", { showText = !showText }, "hoeren_uebung_toggle", primary = false, accent = ac)
+                        Spacer(Modifier.height(10.dp))
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            ImmersiveButton("Nochmal", { picked.clear(); showText = false; step = 0 }, "hoeren_uebung_again", Modifier.weight(1f), primary = false, accent = ac)
+                            if (loadedSets.size > 1) ImmersiveButton("Nächste", { player[0]?.release(); player[0] = null; index = (index + 1) % loadedSets.size }, "hoeren_uebung_next", Modifier.weight(1f), accent = ac)
+                        }
+                    }
+                }
+            }
+            ImmersiveSheet(sheet, "Quelle und Hinweise", { sheet = false }, "hoeren_uebung_info") {
+                SheetLine("Fragen: ${set.itemsLabelDe}.", "hoeren_uebung_info_line_0")
+                SheetLine("Audio: ${set.audioLabelDe}.", "hoeren_uebung_info_line_1")
+                SheetLine("Quelle: ${set.attributionDe}", "hoeren_uebung_info_line_2")
             }
         }
+      }
     }
 }
 
