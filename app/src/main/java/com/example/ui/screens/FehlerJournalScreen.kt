@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.ds.GlassPanel
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -78,7 +79,7 @@ fun FehlerJournalScreen(
         }
 
         if (digest.isEmpty()) {
-            DaylightCard {
+            GlassPanel {
                 Text(
                     text = "Noch keine Einträge.",
                     style = MaterialTheme.typography.titleMedium,
@@ -92,7 +93,7 @@ fun FehlerJournalScreen(
             }
         } else {
             digest.forEach { entry ->
-                DaylightCard {
+                GlassPanel {
                     Text(
                         text = journalCategoryLabel(entry.record.category).uppercase(),
                         style = MaterialTheme.typography.labelSmall,

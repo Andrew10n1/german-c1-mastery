@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.ds.GlassPanel
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -129,7 +130,7 @@ fun CoachHubScreen(
                         Text(
                             "RÜCKBLICK",
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                            color = palette.accentFor(DsMood.PRIMARY)
+                            color = com.example.ui.ds.HubAccent.Coach.glow
                         )
                         improvements.take(2).forEach { improvement ->
                             Text(
@@ -155,7 +156,7 @@ fun CoachHubScreen(
                     onClick = onOpenAiTraining
                 )
                 if (decisionFeed.isNotEmpty()) {
-                    DaylightCard(
+                    GlassPanel(
                         onClick = { showDecisionEvidence = !showDecisionEvidence },
                         contentPadding = DsSpace.md
                     ) {
@@ -203,7 +204,7 @@ fun CoachHubScreen(
                 }
             }
             CoachSection.PROFIL -> {
-                DaylightCard {
+                GlassPanel {
                     DaylightSectionHeader(title = "DEIN LERNPROFIL")
                     // summarize() always returns one row per skill, so an empty list is rare;
                     // a fresh learner is "no assessed skill yet", not nine empty bars.
@@ -263,7 +264,7 @@ fun CoachHubScreen(
                 // seven questions, each with the evidence behind the claim.
                 learnerEvidenceReport?.let { report ->
                     if (!report.insufficientData) {
-                        DaylightCard(
+                        GlassPanel(
                             onClick = { showLearnerEvidence = !showLearnerEvidence },
                             contentPadding = DsSpace.md
                         ) {
@@ -323,7 +324,7 @@ fun CoachHubScreen(
             }
             CoachSection.PLAN -> {
                 // §47.7: transparent adaptive priorities for the next 3 sessions.
-                DaylightCard(modifier = Modifier.testTag("next_sessions_card")) {
+                GlassPanel(modifier = Modifier.testTag("next_sessions_card")) {
                     DaylightSectionHeader(title = "NÄCHSTE 3 SESSIONS")
                     val priorities = com.example.domain.engine.SessionPriorityPlanner.nextThree(
                         evidence = skillEvidence,
@@ -353,7 +354,7 @@ fun CoachHubScreen(
                 // (basisDe), and the insufficient-data branch says so honestly
                 // instead of showing a date. If the basis ever stops being
                 // shown, this card goes with it.
-                DaylightCard(modifier = Modifier.testTag("finish_date_estimate_card")) {
+                GlassPanel(modifier = Modifier.testTag("finish_date_estimate_card")) {
                     DaylightSectionHeader(title = "WANN BIST DU FERTIG?")
                     when (val estimate = finishDateEstimate) {
                         com.example.domain.engine.FinishDateEstimate.InsufficientData -> {
@@ -367,7 +368,7 @@ fun CoachHubScreen(
                             Text(
                                 "Voraussichtlich fertig am ${com.example.domain.engine.FinishDateEstimator.formatTarget(estimate.targetEpochDay)}.",
                                 style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                                color = palette.primaryAccent
+                                color = com.example.ui.ds.HubAccent.Coach.glow
                             )
                             Text(estimate.basisDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
                         }
@@ -375,7 +376,7 @@ fun CoachHubScreen(
                 }
                 // Feature review #5: short completable workplace-themed paths — they run beside
                 // the 3-session plan above, so they are labelled as paths, not as the plan.
-                DaylightCard(modifier = Modifier.testTag("themenpfade_card")) {
+                GlassPanel(modifier = Modifier.testTag("themenpfade_card")) {
                     DaylightSectionHeader(title = "THEMENPFADE")
                     Text(
                         "Fünf-Tage-Pfade zu einem Thema. Sie laufen neben deinem Plan und ändern seine Prioritäten nicht.",
@@ -399,12 +400,12 @@ fun CoachHubScreen(
                     currentPriorityDe = currentPriorityDe,
                     upcomingTitles = adaptation?.nextStintPreviewTitles.orEmpty()
                 )
-                DaylightCard(modifier = Modifier.testTag("coach_priority_card")) {
+                GlassPanel(modifier = Modifier.testTag("coach_priority_card")) {
                     DaylightSectionHeader(title = "GESPRÄCH MIT DEINEM COACH")
                     if (priority != null) {
-                        Text("AKTUELLE PRIORITÄT", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.accentFor(DsMood.PRIMARY))
+                        Text("AKTUELLE PRIORITÄT", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = com.example.ui.ds.HubAccent.Coach.glow)
                         Text(priority.titleDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
-                        Text("WARUM DAS WICHTIG IST", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.accentFor(DsMood.PRIMARY))
+                        Text("WARUM DAS WICHTIG IST", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = com.example.ui.ds.HubAccent.Coach.glow)
                         Text(priority.whyDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
                     }
                     DsGlowButton(text = "Mit meinem Coach sprechen", onClick = onTalkToCoach, mood = DsMood.PRIMARY)

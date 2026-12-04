@@ -191,15 +191,16 @@ fun UebenHubScreen(
                         )
                     }
                 }
-                com.example.ui.ds.DsButton(
+                com.example.ui.ds.ImmersiveButton(
                     text = "Drill starten · $drillMinutes Min",
                     onClick = onStartDrill,
-                    tag = "uben_drill_start"
+                    tag = "uben_drill_start",
+                    accent = com.example.ui.ds.HubAccent.Ueben
                 )
-                com.example.ui.ds.DsButton(
+                com.example.ui.ds.ImmersiveButton(
                     text = if (reviewOpen) "Weniger" else "Alle Wendungen",
                     onClick = { reviewOpen = !reviewOpen },
-                    tone = com.example.ui.ds.DsButtonTone.Secondary,
+                    primary = false,
                     tag = "uben_collocation_toggle"
                 )
             }
@@ -262,7 +263,7 @@ fun UebenHubScreen(
                 onCheckpointAnswer = onCheckpointAnswer,
                 onFinished = { checkModule = null }
             )
-            com.example.ui.ds.DsButton(text = "Check beenden", onClick = { checkModule = null }, tone = com.example.ui.ds.DsButtonTone.Secondary)
+            com.example.ui.ds.ImmersiveButton(text = "Check beenden", onClick = { checkModule = null }, primary = false, tag = "uben_check_end")
         } else if (modules.isNotEmpty()) {
             // Quiet list, not a card: the module check is one row per module.
             var showAllModules by remember { mutableStateOf(false) }
@@ -270,19 +271,18 @@ fun UebenHubScreen(
                 DsSectionHeader(title = "Modul-Check")
                 val visibleModules = if (showAllModules) modules else modules.take(4)
                 visibleModules.forEach { module ->
-                    com.example.ui.ds.DsButton(
-                        text = module.title,
+                    com.example.ui.ds.GlassListRow(
+                        title = module.title,
                         onClick = { checkModule = module },
-                        tone = com.example.ui.ds.DsButtonTone.Secondary,
                         modifier = Modifier.padding(bottom = DsSpace.sm),
                         tag = "uben_module_${module.id}"
                     )
                 }
                 if (modules.size > 4) {
-                    com.example.ui.ds.DsButton(
+                    com.example.ui.ds.ImmersiveButton(
                         text = if (showAllModules) "Weniger Module anzeigen" else "Alle ${modules.size} Module anzeigen",
                         onClick = { showAllModules = !showAllModules },
-                        tone = com.example.ui.ds.DsButtonTone.Secondary,
+                        primary = false,
                         tag = "uben_module_show_all"
                     )
                 }
@@ -298,7 +298,7 @@ fun UebenHubScreen(
             }
         }
 
-        com.example.ui.ds.DsButton(text = "Zurück zu Heute", onClick = onBack, tone = com.example.ui.ds.DsButtonTone.Secondary)
+        com.example.ui.ds.ImmersiveButton(text = "Zurück zu Heute", onClick = onBack, primary = false, tag = "uben_back_home")
     }
 }
 
