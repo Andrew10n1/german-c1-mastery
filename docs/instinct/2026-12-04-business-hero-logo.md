@@ -1,0 +1,1 @@
+- Business hero: tiny Commerzbank logo retouched out (user decision 4 Dec 2026). Modification noted in credits.
