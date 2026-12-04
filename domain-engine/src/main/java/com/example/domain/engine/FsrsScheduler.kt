@@ -10,6 +10,41 @@ import kotlin.math.pow
  * [PsychometricMathEngine] functions remain the default so existing learner
  * data and migrations are unaffected; this object can be adopted per-cohort.
  */
+/**
+ * Tunable FSRS-style weights. [DEFAULT] reproduces the original hard-coded scheduler exactly,
+ * so existing learner data and tests are unaffected. Per-learner values come from [FsrsFitter].
+ */
+data class FsrsParams(
+    val initialStability: List<Float> = listOf(0.4f, 0.8f, 2.4f, 5.8f),
+    val difficultyStep: Float = 0.5f,
+    val gainScale: Float = exp(0.5f),
+    val stabilityExponent: Float = 0.5f,
+    val retrievabilityGain: Float = 0.8f,
+    val lapseFactor: Float = 0.35f,
+    val hardMultiplier: Float = 0.6f,
+    val easyMultiplier: Float = 1.5f
+) {
+    init { require(initialStability.size == 4) { "need 4 initial stabilities" } }
+
+    /** Flat view for the optimiser, same order as [fromVector]. */
+    fun toVector(): FloatArray = floatArrayOf(
+        initialStability[0], initialStability[1], initialStability[2], initialStability[3],
+        difficultyStep, gainScale, stabilityExponent, retrievabilityGain,
+        lapseFactor, hardMultiplier, easyMultiplier
+    )
+
+    companion object {
+        val DEFAULT = FsrsParams()
+        const val SIZE = 11
+        fun fromVector(v: FloatArray): FsrsParams {
+            require(v.size == SIZE)
+            return FsrsParams(
+                listOf(v[0], v[1], v[2], v[3]), v[4], v[5], v[6], v[7], v[8], v[9], v[10]
+            )
+        }
+    }
+}
+
 object FsrsScheduler {
     private const val FACTOR = 19f / 81f
     private const val DECAY = -0.5f
@@ -20,12 +55,8 @@ object FsrsScheduler {
         return (1f + FACTOR * (elapsedDays.coerceAtLeast(0f) / s)).pow(DECAY).coerceIn(0.01f, 1f)
     }
 
-    fun initialStability(grade: Int): Float = when (grade.coerceIn(1, 4)) {
-        1 -> 0.4f
-        2 -> 0.8f
-        3 -> 2.4f
-        else -> 5.8f
-    }
+    fun initialStability(grade: Int, params: FsrsParams = FsrsParams.DEFAULT): Float =
+        params.initialStability[grade.coerceIn(1, 4) - 1]
 
     fun initialDifficulty(grade: Int): Float = when (grade.coerceIn(1, 4)) {
         1 -> 9f
@@ -46,21 +77,22 @@ object FsrsScheduler {
         previousDifficulty: Float?,
         grade: Int,
         elapsedDays: Float,
-        targetRetention: Float
+        targetRetention: Float,
+        params: FsrsParams = FsrsParams.DEFAULT
     ): Schedule {
         val g = grade.coerceIn(1, 4)
         val r = if (previousStability == null) 1f
                 else retrievability(previousStability, elapsedDays)
-        val sPrev = previousStability ?: initialStability(g)
+        val sPrev = previousStability ?: initialStability(g, params)
         val dPrev = (previousDifficulty ?: initialDifficulty(g)).coerceIn(1f, 10f)
-        val dNext = (dPrev - 0.5f * (g - 3)).coerceIn(1f, 10f)
+        val dNext = (dPrev - params.difficultyStep * (g - 3)).coerceIn(1f, 10f)
         val sNext = if (g == 1) {
-            (sPrev * 0.35f).coerceIn(0.1f, 120f)
+            (sPrev * params.lapseFactor).coerceIn(0.1f, 120f)
         } else {
-            val hard = if (g == 2) 0.6f else 1f
-            val easy = if (g == 4) 1.5f else 1f
-            val inc = 1f + exp(0.5f) * (11f - dNext) * sPrev.pow(-0.5f) *
-                (exp(0.8f * (1f - r)) - 1f) * hard * easy
+            val hard = if (g == 2) params.hardMultiplier else 1f
+            val easy = if (g == 4) params.easyMultiplier else 1f
+            val inc = 1f + params.gainScale * (11f - dNext) * sPrev.pow(-params.stabilityExponent) *
+                (exp(params.retrievabilityGain * (1f - r)) - 1f) * hard * easy
             (sPrev * inc.coerceAtLeast(1f)).coerceIn(0.1f, 120f)
         }
         val retention = targetRetention.coerceIn(0.72f, 0.97f)
