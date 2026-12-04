@@ -285,9 +285,11 @@ fun WritingRouteScreen(
                     id = "route_writing_${prompt.id}",
                     sectorNumber = 0,
                     beatType = DailyBeatType.ADAPTIVE_PRODUCTION,
-                    title = "Schreibzyklus: ${prompt.topic}",
-                    controllerReason = "C1-Struktur, Register und Wiederholung aus eigenen Fehlern steuern",
-                    estimatedMinutes = 12,
+                    // Writing redesign (4 Dec 2026, Instinct): short timed write, same
+                    // shape as the planner's beat (WritingCadencePolicy).
+                    title = "Kurzschreiben (${com.example.domain.engine.WritingCadencePolicy.SHORT_WRITE_MINUTES} Min): ${prompt.topic}",
+                    controllerReason = "Kurzer zeitbegrenzter Text mit direkter Rückmeldung und Überarbeitung im selben Durchgang",
+                    estimatedMinutes = com.example.domain.engine.WritingCadencePolicy.SHORT_WRITE_MINUTES,
                     targetPillar = C1Pillar.RHETORIK,
                     evPerMinute = 22f,
                     writingPrompt = prompt,

@@ -145,6 +145,25 @@ Kein zusätzlicher Text. Score 100 = sicher prüfungstauglich auf C1-Niveau.
         )
     }
 
+    /**
+     * Same-session rewrite re-check as a free local assessment (owner-approved
+     * writing redesign, 4 Dec 2026, Instinct): wraps [localFallback] in the
+     * revision-loop assessment shape. Honest wording: it says what was measured
+     * (length, C1 connectors), never claims a full C1 judgement.
+     */
+    fun localRevisionAssessment(taskPrompt: String, essay: String): com.example.domain.model.AdaptiveProductionAssessment {
+        val fb = localFallback(taskPrompt, essay)
+        return com.example.domain.model.AdaptiveProductionAssessment(
+            scorePercent = fb.overallPercent,
+            dimensionScores = fb.dimensions.associate { it.dimension to it.score },
+            feedbackDe = "Lokale Schnellprüfung deiner Überarbeitung: " +
+                (fb.dimensions.firstOrNull()?.commentDe ?: "Länge und Konnektoren gemessen."),
+            nextStepDe = "Vergleiche mit der KI-Rückmeldung aus der ersten Runde und arbeite die markierten Fehler noch einmal nach.",
+            confidence = 0.3f,
+            evaluatorVersion = "local-heuristic"
+        )
+    }
+
     /** Deterministic offline fallback: length + connector diversity heuristic. */
     fun localFallback(taskPrompt: String, essay: String): WritingFeedback {
         val words = essay.split(Regex("\\s+")).filter { it.isNotBlank() }

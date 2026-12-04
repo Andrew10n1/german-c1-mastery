@@ -88,6 +88,9 @@ object StintSequenceOptimizer {
         // tokens the learner already knows (VocabCoverage.knownTokens over cards
         // recalled at least once). Empty = coverage targeting off (interest pick only).
         knownVocabTokens: Set<String> = emptySet(),
+        // Writing redesign (owner-approved, 4 Dec 2026, Instinct): short timed
+        // writes only on WritingCadencePolicy days. -1 = cadence off (tests, other callers).
+        todayEpochDay: Long = -1L,
         authenticLessonBeats: List<DailySessionBeat> = emptyList(),
         speakingPrompts: List<C1SpeakingPromptSpec> = emptyList(),
         skillGapBonuses: Map<C1SkillDomain, Float> = emptyMap(),
@@ -403,16 +406,19 @@ object StintSequenceOptimizer {
             )
         }
 
-        if (writingPrompts.isNotEmpty()) {
+        // Writing redesign (owner-approved, 4 Dec 2026, Instinct): 2-3 short timed
+        // writes per week (Mon/Wed/Fri) replace the weekly long write; immediate AI
+        // feedback + same-session rewrite happen in the writing flow itself.
+        if (writingPrompts.isNotEmpty() && (todayEpochDay < 0 || WritingCadencePolicy.isShortWriteDay(todayEpochDay))) {
             val prompt = writingPrompts[(stintOffset + topVital.targetDifficultyTier) % writingPrompts.size]
             candidates.add(
                 DailySessionBeat(
                     id = "beat_writing_${prompt.id}_$stintOffset",
                     sectorNumber = 0,
                     beatType = DailyBeatType.ADAPTIVE_PRODUCTION,
-                    title = "Schreibzyklus: ${prompt.topic}",
-                    controllerReason = "C1-Struktur, Register und Wiederholung aus eigenen Fehlern steuern",
-                    estimatedMinutes = 12,
+                    title = "Kurzschreiben (${WritingCadencePolicy.SHORT_WRITE_MINUTES} Min): ${prompt.topic}",
+                    controllerReason = "Kurzer zeitbegrenzter Text mit direkter Rückmeldung und Überarbeitung im selben Durchgang",
+                    estimatedMinutes = WritingCadencePolicy.SHORT_WRITE_MINUTES,
                     targetPillar = C1Pillar.RHETORIK,
                     evPerMinute = 22f,
                     writingPrompt = prompt,
