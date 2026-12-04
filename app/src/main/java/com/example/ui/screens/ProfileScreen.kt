@@ -412,9 +412,7 @@ fun ProfileScreen(
                     },
                     enabled = !geminiKeyBusy && geminiApiKeyDraft.length >= 20
                 )
-                DsGhostAction(background = com.example.ui.ds.PaletteB.ElevatedSurface, 
-                    text = "Verbindung testen",
-                    onClick = {
+                com.example.ui.ds.ImmersiveMenuRow(label = "Verbindung testen", tag = "settings_row_verbindung_testen", onClick = {
                         // (Bug scan A-16, 29 Nov 2026.) The busy flag was set
                         // but never guarded the tap: rapid taps launched
                         // concurrent testConnection() calls racing to write the
@@ -437,9 +435,7 @@ fun ProfileScreen(
                         }
                     }
                 )
-                DsGhostAction(background = com.example.ui.ds.PaletteB.ElevatedSurface, 
-                    text = "Gespeicherten API-Key löschen",
-                    onClick = {
+                com.example.ui.ds.ImmersiveMenuRow(label = "Gespeicherten API-Key löschen", tag = "settings_row_gespeicherten_api_key_loeschen", onClick = {
                         // N-A-12: the clear is an async DataStore write; without
                         // this guard a double tap started a second coroutine and
                         // both reset the key state / messages.
@@ -460,9 +456,7 @@ fun ProfileScreen(
                         }
                     }
                 )
-                DsGhostAction(background = com.example.ui.ds.PaletteB.ElevatedSurface, 
-                    text = "Eigenen Gemini-Key bei Google erstellen",
-                    onClick = { uriHandler.openUri("https://aistudio.google.com/app/apikey") }
+                com.example.ui.ds.ImmersiveMenuRow(label = "Eigenen Gemini-Key bei Google erstellen", tag = "settings_row_eigenen_gemini_key_bei_google_erstellen", onClick = { uriHandler.openUri("https://aistudio.google.com/app/apikey") }
                 )
             }
 
@@ -797,7 +791,7 @@ fun ProfileScreen(
                     color = palette.textSecondary
                 )
                 if (!premiumUnlocked) {
-                    DsGhostAction(background = com.example.ui.ds.PaletteB.ElevatedSurface, text = "Premium entdecken", onClick = onOpenPaywall)
+                    com.example.ui.ds.ImmersiveMenuRow(label = "Premium entdecken", tag = "settings_row_premium_entdecken", onClick = onOpenPaywall)
                 }
             }
 
@@ -807,11 +801,11 @@ fun ProfileScreen(
                     style = MaterialTheme.typography.bodySmall,
                     color = palette.textSecondary
                 )
-                DsGhostAction(background = com.example.ui.ds.PaletteB.ElevatedSurface, text = "Datenschutzerklärung", onClick = { onOpenLegal("privacy") })
-                DsGhostAction(background = com.example.ui.ds.PaletteB.ElevatedSurface, text = "Impressum", onClick = { onOpenLegal("imprint") })
-                DsGhostAction(background = com.example.ui.ds.PaletteB.ElevatedSurface, text = "Nutzungsbedingungen", onClick = { onOpenLegal("terms") })
-                DsGhostAction(background = com.example.ui.ds.PaletteB.ElevatedSurface, text = "Bildnachweise", onClick = { onOpenLegal("credits") })
-                DsGhostAction(background = com.example.ui.ds.PaletteB.ElevatedSurface, text = "KI-Inhalte melden", onClick = { showAiReportDialog = true })
+                com.example.ui.ds.ImmersiveMenuRow(label = "Datenschutzerklärung", tag = "settings_row_datenschutzerklaerung", onClick = { onOpenLegal("privacy") })
+                com.example.ui.ds.ImmersiveMenuRow(label = "Impressum", tag = "settings_row_impressum", onClick = { onOpenLegal("imprint") })
+                com.example.ui.ds.ImmersiveMenuRow(label = "Nutzungsbedingungen", tag = "settings_row_nutzungsbedingungen", onClick = { onOpenLegal("terms") })
+                com.example.ui.ds.ImmersiveMenuRow(label = "Bildnachweise", tag = "settings_row_bildnachweise", onClick = { onOpenLegal("credits") })
+                com.example.ui.ds.ImmersiveMenuRow(label = "KI-Inhalte melden", tag = "settings_row_ki_inhalte_melden", onClick = { showAiReportDialog = true })
             }
 
             if (showAiReportDialog) {
@@ -908,7 +902,7 @@ fun ProfileScreen(
                     color = palette.textPrimary
                 )
                 var exportMessage by remember { mutableStateOf<String?>(null) }
-                DsGhostAction(background = com.example.ui.ds.PaletteB.ElevatedSurface, text = "Diagnose exportieren", onClick = {
+                com.example.ui.ds.ImmersiveMenuRow(label = "Diagnose exportieren", tag = "settings_row_diagnose_exportieren", onClick = {
                     val target = File(
                         context.getExternalFilesDir(null) ?: context.filesDir,
                         "diagnose-export.json"
@@ -932,7 +926,7 @@ fun ProfileScreen(
                 exportMessage?.let {
                     Text(it, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
                 }
-                DsGhostAction(background = com.example.ui.ds.PaletteB.ElevatedSurface, text = "Berichte löschen", onClick = {
+                com.example.ui.ds.ImmersiveMenuRow(label = "Berichte löschen", tag = "settings_row_berichte_loeschen", onClick = {
                     CrashCapture.clear(context)
                     FunnelLog.trim(File(context.filesDir, "diagnostics"))
                 })
