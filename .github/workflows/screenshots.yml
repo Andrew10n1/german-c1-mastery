@@ -44,6 +44,9 @@ jobs:
             tests: "com.example.ui.screens.FlashcardShotTest com.example.ui.screens.PersonalisationShotTest"
           - shard: lane-j
             tests: "com.example.ui.screens.LaneJShotTest com.example.ui.screens.LaneJPlayerShotTest com.example.ui.screens.LaneJOrbShotTest"
+          - shard: s4-renders
+            # 4 Dec 2026 (Instinct): render proofs for the S4 stack (placement, phoneme strip, business card).
+            tests: "com.example.ui.screens.PhonemeCategoryStripShotTest com.example.ui.screens.PlacementSkillResultShotTest com.example.ui.screens.PlacementSkillFlowShotTest com.example.ui.screens.BusinessTopicCardShotTest"
           - shard: lane-n
             tests: "com.example.ui.screens.LaneNShotTest"
           - shard: lane-h
