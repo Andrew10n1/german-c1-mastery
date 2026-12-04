@@ -75,3 +75,5 @@ RedesignUnrenderedShotTest (4 Dec 2026, Instinct): render proof for SpeakHome an
 Integration 4 Dec 2026 19:05 (Instinct, app code UNCOMPILED): worker 2 v8 (glass panels, header bands, 2-line tool tiles, Coach buttons), worker 1 cumulative 4 (SpeakHome persona panel, compact AiTraining header, SkillPickerRow default accent; ExamPassagePanel kept for the passage), worker 4 delta (ArticleReader opening stage, WordTap sheet shell, cool paper palette in Color.kt). SpeakHome keeps onOpenBundestag; live deck has a 340dp minimum height.
 
 AiTraining back icon switched back to ArrowBack (worker 1 cumulative 4 used a missing AppIcon overload) (4 Dec 2026, Instinct, UNCOMPILED).
+
+Tool tile labels 14sp (4 Dec 2026, Instinct): 18sp broke long German words mid-word in the 2-column grid.

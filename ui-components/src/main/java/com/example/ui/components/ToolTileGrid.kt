@@ -79,7 +79,7 @@ fun ToolTileGrid(
                             Spacer(Modifier.size(14.dp))
                             Text(
                                 text = tile.label,
-                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.ExtraBold, fontSize = 18.sp, lineHeight = 22.sp),
+                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.ExtraBold, fontSize = 14.sp, lineHeight = 18.sp),
                                 color = Color.White,
                                 maxLines = 2,
                                 overflow = TextOverflow.Ellipsis,
