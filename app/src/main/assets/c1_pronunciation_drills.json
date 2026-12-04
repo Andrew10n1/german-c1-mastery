@@ -693,6 +693,167 @@
    "targetSpan": "Wort-",
    "category": "C1_WORD_STRESS",
    "tipDe": "Betonung auf Wort-."
+  },
+  {
+   "word": "Tag",
+   "ipa": "[taːk]",
+   "targetSpan": "g",
+   "category": "AUSLAUTVERHAERTUNG",
+   "tipDe": "Auslautverhärtung: g wird k."
+  },
+  {
+   "word": "Hund",
+   "ipa": "[hʊnt]",
+   "targetSpan": "d",
+   "category": "AUSLAUTVERHAERTUNG",
+   "tipDe": "Auslautverhärtung: d wird t."
+  },
+  {
+   "word": "Korb",
+   "ipa": "[kɔʁp]",
+   "targetSpan": "b",
+   "category": "AUSLAUTVERHAERTUNG",
+   "tipDe": "Auslautverhärtung: b wird p."
+  },
+  {
+   "word": "Berg",
+   "ipa": "[bɛʁk]",
+   "targetSpan": "g",
+   "category": "AUSLAUTVERHAERTUNG",
+   "tipDe": "Auslautverhärtung: g wird k."
+  },
+  {
+   "word": "Rad",
+   "ipa": "[ʁaːt]",
+   "targetSpan": "d",
+   "category": "AUSLAUTVERHAERTUNG",
+   "tipDe": "Auslautverhärtung: Rad klingt wie Rat."
+  },
+  {
+   "word": "Bund",
+   "ipa": "[bʊnt]",
+   "targetSpan": "d",
+   "category": "AUSLAUTVERHAERTUNG",
+   "tipDe": "Auslautverhärtung: Bund wie bunt."
+  },
+  {
+   "word": "Weg",
+   "ipa": "[veːk]",
+   "targetSpan": "g",
+   "category": "AUSLAUTVERHAERTUNG",
+   "tipDe": "Auslautverhärtung: g wird k."
+  },
+  {
+   "word": "Urlaub",
+   "ipa": "[ˈuːɐ̯laʊ̯p]",
+   "targetSpan": "b",
+   "category": "AUSLAUTVERHAERTUNG",
+   "tipDe": "Auslautverhärtung: b wird p."
+  },
+  {
+   "word": "Zeit",
+   "ipa": "[tsaɪ̯t]",
+   "targetSpan": "Z",
+   "category": "Z_TS",
+   "tipDe": "z am Wortanfang ist ts."
+  },
+  {
+   "word": "zwei",
+   "ipa": "[tsvaɪ̯]",
+   "targetSpan": "Zw",
+   "category": "Z_TS",
+   "tipDe": "ts-v, kein stimmhaftes s."
+  },
+  {
+   "word": "Zug",
+   "ipa": "[tsuːk]",
+   "targetSpan": "Z",
+   "category": "Z_TS",
+   "tipDe": "ts am Anfang."
+  },
+  {
+   "word": "Wasser",
+   "ipa": "[ˈvasɐ]",
+   "targetSpan": "W",
+   "category": "W_V",
+   "tipDe": "w wird als [v] gesprochen, Zähne an der Unterlippe."
+  },
+  {
+   "word": "Wetter",
+   "ipa": "[ˈvɛtɐ]",
+   "targetSpan": "W",
+   "category": "W_V",
+   "tipDe": "[v] mit leichtem Stimmton."
+  },
+  {
+   "word": "Vogel",
+   "ipa": "[ˈfoːɡl̩]",
+   "targetSpan": "V",
+   "category": "W_V",
+   "tipDe": "v ist hier [f]."
+  },
+  {
+   "word": "Vase",
+   "ipa": "[ˈvaːzə]",
+   "targetSpan": "V",
+   "category": "W_V",
+   "tipDe": "Fremdwort: v ist [v]."
+  },
+  {
+   "word": "Miete",
+   "ipa": "[ˈmiːtə]",
+   "targetSpan": "ie",
+   "category": "VOWEL_LENGTH",
+   "tipDe": "Langes i."
+  },
+  {
+   "word": "Mitte",
+   "ipa": "[ˈmɪtə]",
+   "targetSpan": "i",
+   "category": "VOWEL_LENGTH",
+   "tipDe": "Kurzes i."
+  },
+  {
+   "word": "Staat",
+   "ipa": "[ʃtaːt]",
+   "targetSpan": "aa",
+   "category": "VOWEL_LENGTH",
+   "tipDe": "Langes a."
+  },
+  {
+   "word": "Ofen",
+   "ipa": "[ˈoːfn̩]",
+   "targetSpan": "o",
+   "category": "VOWEL_LENGTH",
+   "tipDe": "Langes o."
+  },
+  {
+   "word": "offen",
+   "ipa": "[ˈɔfn̩]",
+   "targetSpan": "o",
+   "category": "VOWEL_LENGTH",
+   "tipDe": "Kurzes o."
+  },
+  {
+   "word": "Bett",
+   "ipa": "[bɛt]",
+   "targetSpan": "e",
+   "category": "VOWEL_LENGTH",
+   "tipDe": "Kurzes e."
+  },
+  {
+   "word": "Beet",
+   "ipa": "[beːt]",
+   "targetSpan": "ee",
+   "category": "VOWEL_LENGTH",
+   "tipDe": "Langes e."
+  },
+  {
+   "word": "Hütte",
+   "ipa": "[ˈhʏtə]",
+   "targetSpan": "ü",
+   "category": "VOWEL_LENGTH",
+   "tipDe": "Kurzes ü."
   }
  ]
 }

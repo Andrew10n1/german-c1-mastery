@@ -244,7 +244,7 @@ class GeminiC1Service(
         requiredStrings = listOf("actionableTipDe"),
         requiredIntegers = listOf(
             "overallPronunciationPercent", "ichAchScore", "umlautScore", "rLautScore",
-            "clustersScore", "stressScore", "assessmentConfidence",
+            "clustersScore", "stressScore", "auslautScore", "zTsScore", "wVScore", "vowelLengthScore", "assessmentConfidence",
         ),
         requiredArrays = listOf("flaggedWords", "phonemeAlignments"),
     )
@@ -1554,8 +1554,8 @@ class GeminiC1Service(
                 if (!targetReference.isNullOrBlank()) {
                     appendLine("Target reference phrase: \"$targetReference\"")
                 }
-                appendLine("Return all five category scores, nonempty model-estimated timed phoneme segments based on the supplied audio, confidence, concrete flagged words, and ONE crisp German mouth-position coaching tip. Do not infer pronunciation from transcript alone.")
-                appendLine("Return JSON with overallPronunciationPercent, flaggedWords, ichAchScore, umlautScore, rLautScore, clustersScore, stressScore, assessmentConfidence, phonemeAlignments (word, phoneme, expectedIpa, observedSound, observation, startMs, endMs, scorePercent, confidence, errorLabel), and actionableTipDe.")
+                appendLine("Return all nine category scores, nonempty model-estimated timed phoneme segments based on the supplied audio, confidence, concrete flagged words, and ONE crisp German mouth-position coaching tip. Do not infer pronunciation from transcript alone.")
+                appendLine("Return JSON with overallPronunciationPercent, flaggedWords, ichAchScore, umlautScore, rLautScore, clustersScore, stressScore, auslautScore (final devoicing), zTsScore (z as [ts]), wVScore (w as [v], v as [f]), vowelLengthScore, assessmentConfidence, phonemeAlignments (word, phoneme, expectedIpa, observedSound, observation, startMs, endMs, scorePercent, confidence, errorLabel), and actionableTipDe.")
             }
             val pronunciationRaw = sanitizeModelJson(orchestrator.run(AiTask.SPEAKING_EVALUATION, prompt, promptId = "pronunciation-coach-v1", audio = wavBytes).text)
             // D-03: same schema gate as the jsonClient path — a response missing a
@@ -1619,7 +1619,11 @@ class GeminiC1Service(
                 com.example.audio.GermanPhonemeCategory.UMLAUT_ROUNDING.id to requiredScore(obj, "umlautScore"),
                 com.example.audio.GermanPhonemeCategory.UVULAR_R_VOCALIC.id to requiredScore(obj, "rLautScore"),
                 com.example.audio.GermanPhonemeCategory.INITIAL_SP_ST_CLUSTERS.id to requiredScore(obj, "clustersScore"),
-                com.example.audio.GermanPhonemeCategory.C1_WORD_STRESS.id to requiredScore(obj, "stressScore")
+                com.example.audio.GermanPhonemeCategory.C1_WORD_STRESS.id to requiredScore(obj, "stressScore"),
+                com.example.audio.GermanPhonemeCategory.AUSLAUTVERHAERTUNG.id to requiredScore(obj, "auslautScore"),
+                com.example.audio.GermanPhonemeCategory.Z_TS.id to requiredScore(obj, "zTsScore"),
+                com.example.audio.GermanPhonemeCategory.W_V.id to requiredScore(obj, "wVScore"),
+                com.example.audio.GermanPhonemeCategory.VOWEL_LENGTH.id to requiredScore(obj, "vowelLengthScore")
             )
 
             val overall = requiredScore(obj, "overallPronunciationPercent")

@@ -306,12 +306,42 @@ object GermanPhonemeAnalyzer {
             return PhonemeClassification(
                 span = "-$suffix",
                 ipa = ipa,
-                category = GermanPhonemeCategory.INITIAL_SP_ST_CLUSTERS,
+                category = GermanPhonemeCategory.AUSLAUTVERHAERTUNG,
                 tip = if (lower.endsWith("ig")) {
                     "Endung ‚-ig‘ am Wortende wie weiches ‚-ich‘ [ɪç] sprechen!"
                 } else {
                     "Auslautverhärtung: ‚-$suffix‘ am Ende stimmlos und knackig ($ipa) abschließen."
                 }
+            )
+        }
+
+        // 7. z / tz is [ts]
+        if (lower.startsWith("z") || lower.contains("tz")) {
+            return PhonemeClassification(
+                span = if (lower.startsWith("z")) "z" else "tz",
+                ipa = "[ts]",
+                category = GermanPhonemeCategory.Z_TS,
+                tip = "‚z‘ in ‚$lower‘ ist immer [ts]: Zungenspitze an die Zähne, dann scharf lösen."
+            )
+        }
+        // 8. w is [v], word-initial v is usually [f]
+        if (lower.startsWith("w") || (lower.startsWith("v") && !lower.startsWith("ver"))) {
+            val isW = lower.startsWith("w")
+            return PhonemeClassification(
+                span = if (isW) "w" else "v",
+                ipa = if (isW) "[v]" else "[f]",
+                category = GermanPhonemeCategory.W_V,
+                tip = if (isW) "‚w‘ in ‚$lower‘ als stimmhaftes [v] sprechen, nicht wie englisches w." else "‚v‘ in ‚$lower‘ ist hier meist [f]."
+            )
+        }
+        // 9. Vowel length: doubled vowel or vowel + h is long
+        val longVowel = Regex("aa|ee|oo|[aeiou]h").find(lower)
+        if (longVowel != null) {
+            return PhonemeClassification(
+                span = longVowel.value,
+                ipa = "[ː]",
+                category = GermanPhonemeCategory.VOWEL_LENGTH,
+                tip = "In ‚$lower‘ ist der Vokal lang: ruhig halten, nicht verkürzen."
             )
         }
 

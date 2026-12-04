@@ -1069,7 +1069,7 @@ class ExampleRobolectricTest {
         )
 
         assertNull(report.overallAccuracyPercent)
-        assertEquals(5, report.categoryScores.size)
+        assertEquals(GermanPhonemeCategory.entries.size, report.categoryScores.size)
         assertTrue(report.wordBreakdown.any { it.category == GermanPhonemeCategory.ICH_ACH_CH })
         assertTrue(report.wordBreakdown.any { it.category == GermanPhonemeCategory.UMLAUT_ROUNDING })
         assertTrue(report.wordBreakdown.any { it.category == GermanPhonemeCategory.INITIAL_SP_ST_CLUSTERS })

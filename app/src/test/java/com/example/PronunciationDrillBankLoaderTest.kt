@@ -17,7 +17,7 @@ class PronunciationDrillBankLoaderTest {
     @Test
     fun shippedAsset_loadsAllDrillsWithKnownCategories() {
         val drills = PronunciationDrillBankLoader.load(ApplicationProvider.getApplicationContext())
-        assertEquals(99, drills.size)
+        assertEquals(122, drills.size)
         assertEquals(drills.size, drills.map { it.word }.toSet().size)
     }
 
