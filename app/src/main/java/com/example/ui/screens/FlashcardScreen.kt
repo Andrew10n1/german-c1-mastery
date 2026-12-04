@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -137,7 +139,7 @@ fun FlashcardScreen(onBack: () -> Unit, modifier: Modifier = Modifier, onRateCar
             d.deck.isEmpty() -> Column(Modifier.align(Alignment.Center).padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 Text("Noch keine Karten", style = daylightSerif(28.sp), color = OnDark)
                 Spacer(Modifier.height(16.dp))
-                DsButton("Zurück", onBack, tag = "flashcards_back")
+                com.example.ui.ds.ImmersiveButton("Zurück", onBack, "flashcards_back", accent = com.example.ui.ds.HubAccent.Wortschatz)
             }
             running -> androidx.compose.runtime.key(round) { FlashcardSession(if (colloquialOnly) FlashData(d.deck.filter { it.slice != null }, d.ranker, d.corpusTokens, d.byId) else d, store, today, onFinished = { running = false; round++ }, onBack = onBack, onRateCard = onRateCard) }
             else -> androidx.compose.runtime.key(round) { Overview(d, store, today, onStart = { onlyColloquial -> colloquialOnly = onlyColloquial; running = true }, onBack = onBack) }
@@ -164,7 +166,7 @@ private fun Overview(d: FlashData, store: FlashcardStore, today: Long, onStart: 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 26.dp, vertical = 14.dp).testTag("flashcards_overview")) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text("WORTSCHATZ", style = DaylightLabel, color = Soft, modifier = Modifier.weight(1f))
-            DsButton("Zurück", onBack, tone = DsButtonTone.Secondary, tag = "flashcards_back")
+            com.example.ui.ds.ImmersiveButton("Zurück", onBack, "flashcards_back", primary = false, accent = com.example.ui.ds.HubAccent.Wortschatz)
         }
         Spacer(Modifier.height(8.dp))
         Box(Modifier.fillMaxWidth().height(150.dp)) {
@@ -206,13 +208,13 @@ private fun Overview(d: FlashData, store: FlashcardStore, today: Long, onStart: 
             Spacer(Modifier.height(28.dp))
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
-            DsButton(if (due > 0) "Üben · $due fällig" else "Üben", { onStart(false) }, tag = "flashcards_start")
+            com.example.ui.ds.ImmersiveButton(if (due > 0) "Üben · $due fällig" else "Üben", { onStart(false) }, "flashcards_start", accent = com.example.ui.ds.HubAccent.Wortschatz)
         }
         val colloquial = d.deck.count { it.slice != null }
         if (colloquial > 0) {
             Spacer(Modifier.height(8.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
-                DsButton("Nur Umgangssprache · $colloquial", { onStart(true) }, tone = DsButtonTone.Chip, tag = "flashcards_start_colloquial")
+                com.example.ui.ds.ImmersiveButton("Nur Umgangssprache · $colloquial", { onStart(true) }, "flashcards_start_colloquial", primary = false, accent = com.example.ui.ds.HubAccent.Wortschatz)
             }
         }
         Spacer(Modifier.height(48.dp))
@@ -288,7 +290,7 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, o
             if (queue.isNotEmpty()) Text("$knew von ${queue.size} gewusst", style = DaylightLabel, color = Soft)
             Text("Abdeckung ${pct(before)} → ${pct(after)}", style = DaylightLabel, color = OnDark, modifier = Modifier.testTag("flashcards_bump"))
             Spacer(Modifier.height(26.dp))
-            DsButton("Weiter", onFinished, tag = "flashcards_finish", leadingIcon = { ArrowIcon(OnEmber) })
+            com.example.ui.ds.ImmersiveButton("Weiter", onFinished, "flashcards_finish", accent = com.example.ui.ds.HubAccent.Wortschatz, icon = Icons.AutoMirrored.Rounded.ArrowForward)
         }
         return
     }
@@ -394,7 +396,7 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, o
                     }
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
                         IconAction("flashcards_hint", { hint = true }) { BulbIcon(OnDark.copy(alpha = 0.75f)) }
-                        DsButton("Prüfen", { if (typed.isNotBlank()) check() }, tag = "flashcards_check", modifier = Modifier.padding(horizontal = 16.dp))
+                        com.example.ui.ds.ImmersiveButton("Prüfen", { if (typed.isNotBlank()) check() }, "flashcards_check", Modifier.weight(1f).padding(horizontal = 16.dp), accent = com.example.ui.ds.HubAccent.Wortschatz)
                         IconAction("flashcards_reveal", { revealed = true }) { EyeIcon(OnDark.copy(alpha = 0.75f)) }
                     }
                 } else {
@@ -402,9 +404,9 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, o
                         Text(answer, style = daylightSerif(40.sp), color = OnDark, textAlign = TextAlign.Center, modifier = Modifier.testTag("flashcards_answer"))
                         Spacer(Modifier.height(8.dp))
                         Spacer(Modifier.height(18.dp))
-                        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                            DsButton("Nochmal", { finish(CardGrade.MISSED) }, tone = DsButtonTone.Chip, tag = "flashcards_again")
-                            DsButton("Gewusst", { finish(CardGrade.KNEW) }, tag = "flashcards_knew")
+                        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            com.example.ui.ds.ImmersiveButton("Nochmal", { finish(CardGrade.MISSED) }, "flashcards_again", Modifier.weight(1f), primary = false, accent = com.example.ui.ds.HubAccent.Wortschatz)
+                            com.example.ui.ds.ImmersiveButton("Gewusst", { finish(CardGrade.KNEW) }, "flashcards_knew", Modifier.weight(1f), accent = com.example.ui.ds.HubAccent.Wortschatz)
                         }
                     }
                 }
