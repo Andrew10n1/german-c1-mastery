@@ -81,3 +81,5 @@ Tool tile labels 14sp (4 Dec 2026, Instinct): 18sp broke long German words mid-w
 Worker 1 cumulative 5 delta (4 Dec 2026, Instinct, UNCOMPILED): SpeakHome persona chips in a FlowRow, scene 116dp, deck min height 240dp; AiTraining back icon qualified.
 
 Worker 2 v9 delta (4 Dec 2026, Instinct, UNCOMPILED app code): Coach header without scene, tool tiles word-wrap at 14sp, Diktat disabled Prüfen as dark glass.
+
+Worker 4 cumulative 2 delta (4 Dec 2026, Instinct): consent dialog in LiveVoiceRoleplayDeck, PodcastTranscriptPlayer and NativeShadowingCard dialogs, SessionCover. ui-components and ui-media compile locally; app call sites UNCOMPILED.
