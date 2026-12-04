@@ -249,6 +249,7 @@ fun ListeningRouteScreen(
                         Column(modifier = Modifier.testTag("listening_mission_list")) {
                             loadedAuthentic.forEach { mission ->
                                 SkillPickerRow(
+                                    accent = SkillAccent.Hoeren,
                                     title = mission.title,
                                     meta = "${mission.sourceName} · ${mission.difficulty}",
                                     onClick = { selectedAuthenticId = mission.id }
@@ -257,6 +258,7 @@ fun ListeningRouteScreen(
                             }
                             loadedMedia.forEach { mission ->
                                 SkillPickerRow(
+                                    accent = SkillAccent.Hoeren,
                                     title = mission.title,
                                     meta = "${mission.sourceName} · ${mission.difficulty}",
                                     onClick = { selectedMediaId = mission.id }
@@ -389,6 +391,7 @@ fun WritingRouteScreen(
                     Column(modifier = Modifier.testTag("writing_prompt_list")) {
                         loadedPrompts.forEach { writingPrompt ->
                             SkillPickerRow(
+                                accent = SkillAccent.Schreiben,
                                 title = writingPrompt.topic,
                                 meta = "${writingPrompt.requiredRegister} · mindestens ${writingPrompt.minWords} Wörter",
                                 onClick = { selectedPromptId = writingPrompt.id }
