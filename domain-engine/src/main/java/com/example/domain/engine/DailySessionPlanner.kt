@@ -80,7 +80,9 @@ data class PlannerInput(
     val weaknessEvidenceCounts: Map<C1SkillDomain, Int> = emptyMap(),
     val recentPerformanceScores: Map<C1SkillDomain, Float> = emptyMap(),
     val dueSrsRatio: Float = 0f,
-    val interestScores: Map<String, Float> = emptyMap()
+    val interestScores: Map<String, Float> = emptyMap(),
+    /** What the learner already did this week; null keeps the legacy plan (no production add-on). */
+    val productionHistory: ProductionHistory? = null
 ) {
     init {
         require(targetMinutes == null || targetMinutes in 1..60) {
@@ -100,7 +102,9 @@ data class DailySessionBlueprint(
     val secondarySkill: C1SkillDomain,
     val phases: List<SessionPhasePlan>,
     val reviewItemIds: List<String>,
-    val objectiveDe: String
+    val objectiveDe: String,
+    /** Optional 4/3/2 or short timed write for the PRODUCE phase (see [ProductionDosePolicy]). */
+    val productionAddOn: ProductionAddOn? = null
 ) {
     val totalMinutes: Int get() = phases.sumOf { it.minutes }
 }
@@ -278,11 +282,15 @@ object DailySessionPlanner {
         else input.weeklyProfile
         val budgets = phaseBudgets(profile, input.duration, input.targetMinutes ?: input.duration.minutes)
         val hasAuthenticAnchor = anchorType != "UnanchoredSession" && anchorId.isNotBlank()
+        val addOn = input.productionHistory?.let {
+            ProductionDosePolicy.recommend(profile, input.targetMinutes ?: input.duration.minutes, input.weaknessScores, it)
+        }
         val phases = SessionPhase.LOOP.map { phase ->
             SessionPhasePlan(
                 phase = phase,
                 minutes = budgets[phase] ?: 0,
-                objectiveDe = objectiveFor(phase, topic, hasAuthenticAnchor),
+                objectiveDe = if (phase == SessionPhase.PRODUCE && addOn != null) addOn.reasonDe
+                else objectiveFor(phase, topic, hasAuthenticAnchor),
                 anchorRef = if (hasAuthenticAnchor && phase in setOf(SessionPhase.INPUT, SessionPhase.LISTEN, SessionPhase.LANGUAGE)) anchorId else null
             )
         }
@@ -300,7 +308,8 @@ object DailySessionPlanner {
                 "Verstehe „$topic“ aus einer authentischen Quelle und verwende die neuen Ausdrücke aktiv."
             } else {
                 "Arbeite mit verfügbaren C1-Materialien zu „$topic“ und verwende neue Ausdrücke aktiv."
-            }
+            },
+            productionAddOn = addOn
         )
     }
 
