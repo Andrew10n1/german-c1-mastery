@@ -14,3 +14,4 @@ New loader ExamTaskBankLoader (data-app) for c1_lesen_teile_bank.json and c1_hoe
 - Lesen batch 004 (5 tasks) merged; 27 Lesen tasks.
 - Hören batch 004 (7 tasks) merged; 35 Hören tasks.
 - Lesen 005-007 and Hören 005-006 merged (40 Lesen, 44 Hören tasks). Fortschritt Werkzeuge now icon tiles (ToolTileGrid, Material Icons Apache 2.0). UNCOMPILED for app module.
+- Lesen batch 008 merged (43 Lesen tasks).
