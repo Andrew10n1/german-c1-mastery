@@ -12,6 +12,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import com.example.ui.ds.ExamInfoRow
 import com.example.data.curriculum.BundestagPrompt
 import com.example.data.curriculum.BundestagPromptLoader
 import com.example.ui.ds.DaylightColors
@@ -39,8 +40,8 @@ fun BundestagSprechenScreen(
     LaneHDaylightScreen(
         kicker = "Sprechen",
         hero = LaneHHero.DIKTAT,
-        title = "Eine echte Rede, deine Stellungnahme.",
-        subtitle = "Auszüge aus Plenarprotokollen des Bundestags.",
+        title = "Lies, dann sprich.",
+        subtitle = "Ein Auszug aus dem Bundestag.",
         onBack = onBack,
         modifier = modifier,
     ) {
@@ -75,12 +76,6 @@ fun BundestagSprechenScreen(
                 color = DaylightColors.Ivory,
                 modifier = Modifier.testTag("bundestag-instruction"),
             )
-            Text(
-                text = p.politicalNote,
-                style = MaterialTheme.typography.bodyMedium,
-                color = DaylightColors.Ivory.copy(alpha = 0.72f),
-                modifier = Modifier.testTag("bundestag-political-note"),
-            )
         }
         if (loaded.size > 1) {
             DaylightPrimaryButton(
@@ -90,11 +85,6 @@ fun BundestagSprechenScreen(
                 testTag = "bundestag-next",
             )
         }
-        Text(
-            text = "Quelle: ${p.attributionDe}. ${p.licence}. ${p.url}",
-            style = MaterialTheme.typography.labelSmall,
-            color = DaylightColors.Ivory.copy(alpha = 0.6f),
-            modifier = Modifier.testTag("bundestag-attribution"),
-        )
+        ExamInfoRow("Hinweis und Quelle", listOf(p.politicalNote, "Quelle: ${p.attributionDe}. ${p.licence}. ${p.url}"), "bundestag-attribution")
     }
 }

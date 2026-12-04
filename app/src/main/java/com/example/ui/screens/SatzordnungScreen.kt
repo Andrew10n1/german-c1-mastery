@@ -19,6 +19,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import com.example.ui.ds.ExamInfoRow
 import androidx.compose.ui.unit.dp
 import com.example.data.curriculum.SpokenClip
 import com.example.data.curriculum.SpokenClipLoader
@@ -82,8 +83,8 @@ fun SatzordnungScreen(
         LaneHDaylightScreen(
             kicker = "Satzordnung",
             hero = LaneHHero.DIKTAT,
-            title = "Hör den Satz, ordne die Wörter.",
-            subtitle = "Echte Aufnahme aus Wikipedia. Tippe die Wörter in der Reihenfolge, die du hörst.",
+            title = "Hör zu, ordne die Wörter.",
+            subtitle = "Tippe sie in der Reihenfolge, die du hörst.",
             onBack = onBack,
             modifier = modifier,
         ) {
@@ -133,6 +134,7 @@ fun SatzordnungScreen(
                     }
                 }
             }
+            ExamInfoRow("Quelle", listOf("Quelle: ${clip.attributionDe}"), "satzordnung-attribution")
             if (!checked) {
                 DaylightPrimaryButton(
                     text = "Prüfen",
@@ -169,12 +171,6 @@ fun SatzordnungScreen(
                         testTag = "satzordnung-next",
                     )
                 }
-                Text(
-                    text = "Quelle: ${clip.attributionDe}",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = DaylightColors.Ivory.copy(alpha = 0.6f),
-                    modifier = Modifier.testTag("satzordnung-attribution"),
-                )
             }
         }
     }

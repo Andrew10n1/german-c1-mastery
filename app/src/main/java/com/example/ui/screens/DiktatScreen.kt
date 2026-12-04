@@ -20,6 +20,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import com.example.ui.ds.ExamInfoRow
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -213,12 +214,7 @@ fun DiktatScreen(
                 )
             }
             attributionDe?.let {
-                Text(
-                    text = "Quelle: $it",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = DaylightColors.Ivory.copy(alpha = 0.6f),
-                    modifier = Modifier.testTag("diktat-attribution"),
-                )
+                ExamInfoRow("Quelle", listOf("Quelle: $it"), "diktat-attribution")
             }
         }
     }
