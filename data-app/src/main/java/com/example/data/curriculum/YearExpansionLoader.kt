@@ -159,7 +159,7 @@ object YearExpansionLoader {
             }
             val writingPrompts = baseWritingPrompts + assessmentWritingPrompts
 
-            val vocabExtBatches = listOf("c1_vocab_ext_001.json", "c1_vocab_ext_002.json", "c1_vocab_ext_B001.json").flatMap { name ->
+            val vocabExtBatches = listOf("c1_vocab_ext_001.json", "c1_vocab_ext_002.json", "c1_vocab_ext_B001.json", "c1_vocab_ext_003.json").flatMap { name ->
                 runCatching { parseVocabCards(readJsonObject(context, name).optJSONArray("vocabCards")) }
                     .getOrDefault(emptyList())
             }
