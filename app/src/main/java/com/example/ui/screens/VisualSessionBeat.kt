@@ -680,7 +680,7 @@ internal fun renderVisualLessonBeat(
             }
             if (unit.content.listening.isNotBlank()) {
                 IvoryCard {
-                val palette = LocalVibePalette.current
+                    val palette = LocalVibePalette.current
                     Text(
                         "DIALOG DER EINHEIT · MITLESEN",
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
@@ -783,7 +783,7 @@ internal fun renderVisualLessonBeat(
             val speakingTask = anchorSpeakingPrompt ?: unit.content.speaking
             if (speakingTask.isNotBlank()) {
                 IvoryCard {
-                val palette = LocalVibePalette.current
+                    val palette = LocalVibePalette.current
                     Text(
                         "SPRECHEN · LAUT AUSSPRECHEN",
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
