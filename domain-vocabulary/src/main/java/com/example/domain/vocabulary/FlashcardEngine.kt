@@ -164,6 +164,31 @@ object FlashcardEngine {
         return picked + newCards
     }
 
+    /** Meetings a polysemous word needs before the example rotation has shown every variant at least once. */
+    const val TARGET_MEETINGS = 8
+
+    /**
+     * Example sentence for the n-th meeting (0-based) of a word. The card's own exampleDe is
+     * variant 0; extra self-authored or free-licence variants follow. Rotates through all
+     * variants in order, so consecutive meetings never repeat while another variant exists.
+     * Blank extras are dropped and an extra equal to the base is not shown twice.
+     */
+    fun exampleForMeeting(baseExample: String, extras: List<String>, meeting: Int): String {
+        val variants = (listOf(baseExample) + extras)
+            .map { it.trim() }
+            .filter { it.isNotEmpty() }
+            .distinct()
+        if (variants.isEmpty()) return baseExample
+        val m = if (meeting < 0) 0 else meeting
+        return variants[m % variants.size]
+    }
+
+    /** Extra variants still needed so a word can be met [TARGET_MEETINGS] times without repeating. */
+    fun missingExampleVariants(baseExample: String, extras: List<String>): Int {
+        val have = (listOf(baseExample) + extras).map { it.trim() }.filter { it.isNotEmpty() }.distinct().size
+        return (TARGET_MEETINGS - have).coerceAtLeast(0)
+    }
+
     fun dueCount(deck: List<Flashcard>, states: Map<String, CardState>, today: Long): Int =
         deck.count { states[it.id]?.let { s -> s.dueDay <= today } == true }
 
