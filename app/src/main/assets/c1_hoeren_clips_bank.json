@@ -1,0 +1,95 @@
+{
+ "format": "Goethe C1 Hören, kurze Hörtexte – Trainingssimulation",
+ "noticeDe": "Übungsbank im Format kurzer Goethe-C1-Hörtexte (Multiple Choice, richtig/falsch). Die Texte sind eigens verfasste, fiktive Transkripte; die App spricht sie mit der KI-Stimme. Simulation des Prüfungsformats, kein Original-Prüfungsmaterial.",
+ "reviewStatus": "machine-reviewed 4 Dec 2026 (Instinct); human German review pending",
+ "tasks": [
+  {
+   "id": "hoeren_t1_rf_01",
+   "skill": "HOEREN",
+   "teil": 1,
+   "format": "RICHTIG_FALSCH",
+   "domain": "BUSINESS_CORPORATE",
+   "titleDe": "Durchsage zur Hausmesse",
+   "instructionDe": "Sie hören einen Text einmal. Entscheiden Sie: Ist die Aussage richtig oder falsch?",
+   "transcriptDe": "Guten Morgen, liebe Kolleginnen und Kollegen. Eine kurze Information zur Hausmesse am Donnerstag. Wegen der Bauarbeiten am Haupteingang findet die Anmeldung nicht wie sonst im Foyer, sondern im Erdgeschoss des Nebengebäudes statt. Die Eröffnungsrede der Geschäftsführung beginnt wie geplant um zehn Uhr. Neu ist, dass die Fachvorträge nicht mehr nacheinander, sondern parallel in drei Räumen laufen. Wer zwei Vorträge besuchen möchte, die sich überschneiden, kann sich den zweiten anschließend als Aufzeichnung ansehen. Bitte denken Sie daran, dass das Parken auf dem Werksgelände an diesem Tag nicht möglich ist.",
+   "questions": [
+    {
+     "id": "hoeren_t1_rf_01_q1",
+     "stemDe": "Die Anmeldung findet wie immer im Foyer statt.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Wegen der Bauarbeiten ist die Anmeldung im Erdgeschoss des Nebengebäudes."
+    },
+    {
+     "id": "hoeren_t1_rf_01_q2",
+     "stemDe": "Die Eröffnungsrede beginnt um zehn Uhr.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Sie beginnt „wie geplant um zehn Uhr“."
+    },
+    {
+     "id": "hoeren_t1_rf_01_q3",
+     "stemDe": "Die Fachvorträge laufen nacheinander in einem Raum.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Falsch: Sie laufen jetzt parallel in drei Räumen."
+    },
+    {
+     "id": "hoeren_t1_rf_01_q4",
+     "stemDe": "Wer zwei Vorträge zur gleichen Zeit besuchen will, kann einen später als Aufzeichnung sehen.",
+     "options": [
+      "richtig",
+      "falsch"
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Richtig: Den zweiten gibt es anschließend als Aufzeichnung."
+    }
+   ]
+  },
+  {
+   "id": "hoeren_t2_mc_01",
+   "skill": "HOEREN",
+   "teil": 2,
+   "format": "MC",
+   "domain": "PSYCHOLOGY_SOCIETY",
+   "titleDe": "Kurzvortrag: Warum wir Pausen unterschätzen",
+   "instructionDe": "Sie hören einen Vortrag. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "transcriptDe": "Viele Menschen glauben, sie arbeiteten am produktivsten, wenn sie möglichst lange am Stück durchhalten. Die Forschung zeichnet ein anderes Bild. In Versuchen mit Büroangestellten schnitt die Gruppe am besten ab, die nach etwa fünfzig Minuten eine kurze Pause einlegte und dabei bewusst den Bildschirm verließ. Wer die Pause am Smartphone verbrachte, erholte sich dagegen kaum. Interessant ist auch, dass die Teilnehmenden ihre eigene Leistung falsch einschätzten: Gerade diejenigen, die durchgearbeitet hatten, hielten sich für besonders konzentriert, machten aber die meisten Fehler.",
+   "questions": [
+    {
+     "id": "hoeren_t2_mc_01_q1",
+     "stemDe": "Was zeigte sich in den Versuchen?",
+     "options": [
+      "Langes Durcharbeiten führte zu den besten Ergebnissen.",
+      "Kurze Pausen ohne Bildschirm halfen am meisten.",
+      "Pausen am Smartphone erholten besonders gut.",
+      "Die Länge der Pause spielte keine Rolle."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Die beste Gruppe machte nach etwa fünfzig Minuten eine kurze Pause und verließ den Bildschirm. Das Smartphone half kaum."
+    },
+    {
+     "id": "hoeren_t2_mc_01_q2",
+     "stemDe": "Was ist laut Sprecherin überraschend?",
+     "options": [
+      "Wer durcharbeitete, schätzte sich zu positiv ein.",
+      "Alle Teilnehmenden unterschätzten sich.",
+      "Büroangestellte machen keine Fehler.",
+      "Wer Pausen machte, wurde langsamer."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Wer durchgearbeitet hatte, hielt sich für besonders konzentriert, machte aber die meisten Fehler: eine Fehleinschätzung nach oben."
+    }
+   ]
+  }
+ ]
+}

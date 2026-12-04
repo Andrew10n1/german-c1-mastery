@@ -1,0 +1,92 @@
+{
+ "format": "Goethe C1 Lesen Teile 2-4 – Trainingssimulation",
+ "noticeDe": "Übungsbank im Format der Goethe-C1-Lesen-Teile 2 bis 4 (Satzergänzung, Multiple Choice, Zuordnung). Simulation des Prüfungsformats, kein Original-Prüfungsmaterial. Alle Texte sind eigens verfasste, fiktive Lerntexte.",
+ "reviewStatus": "machine-reviewed 4 Dec 2026 (Instinct); human German review pending",
+ "tasks": [
+  {
+   "id": "lesen_t3_mc_01",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "BUSINESS_CORPORATE",
+   "titleDe": "Die Vier-Tage-Woche im Mittelstand",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "Als die Maschinenbaufirma Hartmann & Söhne im vergangenen Jahr die Vier-Tage-Woche einführte, rechnete die Geschäftsführung mit Widerstand aus der Produktion. Tatsächlich kam die Skepsis zunächst aus einer anderen Richtung: Mehrere Abteilungsleiter befürchteten, die Kunden würden den freien Freitag als mangelnde Erreichbarkeit auslegen. Um dem vorzubeugen, wurde ein rotierender Bereitschaftsdienst eingerichtet, der nach Angaben der Personalleiterin kaum in Anspruch genommen wird. Die Fehlzeiten sind seither um ein Fünftel gesunken, die Zahl der Bewerbungen hat sich verdoppelt. Gleichwohl räumt die Geschäftsführung ein, dass sich die Bilanz erst nach einigen Jahren abschließend beurteilen lasse, zumal die Auftragslage im Berichtszeitraum ungewöhnlich günstig gewesen sei. Offen bleibe auch, ob das Modell in der Fertigung mit ihren starren Schichtplänen ebenso gut funktioniere wie in der Verwaltung.",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_01_q1",
+     "stemDe": "Woher kam die erste Skepsis gegenüber der Vier-Tage-Woche?",
+     "options": [
+      "Aus der Produktion.",
+      "Von einigen Abteilungsleitern.",
+      "Von den Kunden.",
+      "Von der Personalleiterin."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Der Text sagt, die Skepsis sei „aus einer anderen Richtung“ gekommen als aus der Produktion: Abteilungsleiter fürchteten, Kunden könnten den freien Freitag als mangelnde Erreichbarkeit verstehen. Die Kunden selbst äußern sich nicht."
+    },
+    {
+     "id": "lesen_t3_mc_01_q2",
+     "stemDe": "Wie wirkt sich der Bereitschaftsdienst laut Text aus?",
+     "options": [
+      "Er wird selten genutzt.",
+      "Er hat die Fehlzeiten gesenkt.",
+      "Er hat Bewerbungen verdoppelt.",
+      "Er musste wieder abgeschafft werden."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "„kaum in Anspruch genommen“ bedeutet: Er wird selten genutzt. Fehlzeiten und Bewerbungen werden im Text nicht auf den Bereitschaftsdienst zurückgeführt."
+    },
+    {
+     "id": "lesen_t3_mc_01_q3",
+     "stemDe": "Warum hält sich die Geschäftsführung mit einem abschließenden Urteil zurück?",
+     "options": [
+      "Die Fehlzeiten sind nur kurz gesunken.",
+      "Die Kunden haben sich beschwert.",
+      "Die gute Auftragslage könnte das Ergebnis verzerren.",
+      "Die Verwaltung hat das Modell abgelehnt."
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Der Text nennt die „ungewöhnlich günstige“ Auftragslage als Grund, die Bilanz nicht schon jetzt abschließend zu beurteilen. Beschwerden und eine Ablehnung kommen nicht vor."
+    }
+   ]
+  },
+  {
+   "id": "lesen_t2_satz_01",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "SCIENCE_TECHNOLOGY",
+   "titleDe": "Warum Stadtbäume Wasser brauchen",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "In vielen Städten leiden Straßenbäume unter den heißen und trockenen Sommern. [1] Der Boden unter dem Asphalt ist stark verdichtet, sodass Regenwasser kaum bis zu den Wurzeln gelangt. [2] Mehrere Kommunen setzen deshalb auf sogenannte Schwammstadt-Konzepte. [3] Erste Auswertungen zeigen, dass die Bäume an solchen Standorten deutlich seltener absterben. Ob sich der höhere Aufwand langfristig lohnt, wollen die Stadtplaner in den kommenden Jahren untersuchen.",
+   "pool": [
+    "Dabei wird das Regenwasser von Dächern und Straßen aufgefangen und in unterirdischen Speichern für die Wurzeln bereitgehalten.",
+    "Hinzu kommt, dass viele Bäume ohnehin zu eng gepflanzt wurden.",
+    "Das Problem liegt dabei weniger in der Hitze als im Wassermangel am Wurzelwerk.",
+    "Die Kosten dafür trägt in der Regel der Bund.",
+    "Fachleute warnen außerdem vor einer Überdüngung durch Streusalz."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_01_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 2,
+     "explanationDe": "Der Satz greift „leiden unter Hitze und Trockenheit“ auf und verengt das Problem auf den Wassermangel; der folgende Satz erklärt ihn mit dem verdichteten Boden."
+    },
+    {
+     "id": "lesen_t2_satz_01_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 1,
+     "explanationDe": "„Hinzu kommt“ ergänzt eine weitere Ursache, die zur Beschreibung des Standorts passt. Der Satz davor nennt den verdichteten Boden, danach beginnt die Lösung mit „deshalb“."
+    },
+    {
+     "id": "lesen_t2_satz_01_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 0,
+     "explanationDe": "„Dabei“ erklärt das Schwammstadt-Konzept aus dem vorigen Satz. Erst danach folgt das Ergebnis („an solchen Standorten“)."
+    }
+   ]
+  }
+ ]
+}

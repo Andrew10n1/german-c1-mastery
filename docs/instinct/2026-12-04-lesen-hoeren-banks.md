@@ -1,0 +1,2 @@
+# Lesen Teile 2-4 and Hören clip banks (4 Dec 2026, Instinct)
+New loader ExamTaskBankLoader (data-app) for c1_lesen_teile_bank.json and c1_hoeren_clips_bank.json. Seed content: 2 Lesen tasks (MC, Satzergänzung), 2 Hören tasks (richtig/falsch, MC), self-written, machine-reviewed only. Not wired to any screen. Format spec for lane S: docs/content/lane-s-lesen-hoeren-spec-2026-12-04.md. data-app compiles locally; tests UNCOMPILED until CI.
