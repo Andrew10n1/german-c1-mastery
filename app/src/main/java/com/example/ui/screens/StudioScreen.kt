@@ -17,6 +17,14 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.MenuBook
+import androidx.compose.material.icons.rounded.Quiz
+import androidx.compose.material.icons.rounded.Repeat
+import androidx.compose.material.icons.rounded.Style
+import androidx.compose.material.icons.rounded.TrendingUp
+import com.example.ui.components.ToolTile
+import com.example.ui.components.ToolTileGrid
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -172,43 +180,28 @@ fun StudioScreen(
                     color = ivory.copy(alpha = 0.75f),
                     modifier = Modifier.padding(start = 6.dp, bottom = 12.dp)
                 )
-                ToolRow(
-                    title = "Vokabelkarten",
-                    detail = "Ausdrücke im Satz, tippen und wiederholen",
-                    onClick = onStartFlashcards,
-                    testTag = "studio_start_flashcards"
-                )
-                Spacer(Modifier.height(10.dp))
-                ToolRow(
-                    title = "Wiederholung",
-                    detail = if (dueReviews > 0) {
-                        "$dueReviews Karten fällig · $savedWords gesammelt"
-                    } else {
-                        "Nichts fällig · $savedWords Wörter gesammelt"
+                val reviewDetail = if (dueReviews > 0) {
+                    "$dueReviews Karten fällig · $savedWords gesammelt"
+                } else {
+                    "Nichts fällig · $savedWords Wörter gesammelt"
+                }
+                ToolTileGrid(
+                    tiles = listOf(
+                        ToolTile("studio_start_flashcards", "Vokabelkarten", Icons.Rounded.Style, "Tippen und wiederholen"),
+                        ToolTile("studio_tool_review", "Wiederholung", Icons.Rounded.Repeat, reviewDetail),
+                        ToolTile("studio_tool_exam", "Prüfung", Icons.Rounded.Quiz, "C1-Modelltest"),
+                        ToolTile("studio_tool_curriculum", "Lehrwerk", Icons.Rounded.MenuBook, "Module und Aufgaben"),
+                        ToolTile("studio_tool_fortschritt", "Fortschritt", Icons.Rounded.TrendingUp, "Serie und Abdeckung"),
+                    ),
+                    onClick = { tile ->
+                        when (tile.tag) {
+                            "studio_start_flashcards" -> onStartFlashcards()
+                            "studio_tool_review" -> onReviewDue()
+                            "studio_tool_exam" -> onOpenExam()
+                            "studio_tool_curriculum" -> onOpenCurriculum()
+                            else -> onOpenFortschritt()
+                        }
                     },
-                    onClick = onReviewDue,
-                    testTag = "studio_tool_review"
-                )
-                Spacer(Modifier.height(10.dp))
-                ToolRow(
-                    title = "Prüfung",
-                    detail = "C1-Modelltest mit Bewertung",
-                    onClick = onOpenExam,
-                    testTag = "studio_tool_exam"
-                )
-                Spacer(Modifier.height(10.dp))
-                ToolRow(
-                    title = "Lehrwerk",
-                    detail = "Alle Module, Aufgaben und Kollokationen",
-                    onClick = onOpenCurriculum,
-                    testTag = "studio_tool_curriculum"
-                )
-                Spacer(Modifier.height(10.dp))
-                ToolRow(
-                    title = "Fortschritt",
-                    detail = "Serie, heutige Session und Abdeckung",
-                    onClick = onOpenFortschritt,
-                    testTag = "studio_tool_fortschritt"
                 )
                 Spacer(Modifier.height(120.dp))
             }
@@ -308,40 +301,6 @@ private fun SkillBand(
             contentAlignment = Alignment.Center
         ) {
             Text(text = tag, style = DaylightLabel.copy(letterSpacing = 0.sp), color = ivory)
-        }
-    }
-}
-
-@Composable
-private fun ToolRow(
-    title: String,
-    detail: String,
-    onClick: () -> Unit,
-    testTag: String
-) {
-    DaylightGlass(radius = 24.dp, modifier = Modifier.fillMaxWidth()) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = 72.dp)
-                .clickable(role = Role.Button, onClick = onClick)
-                .padding(horizontal = 20.dp, vertical = 14.dp)
-                .testTag(testTag),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = title,
-                    style = daylightSerif(26.sp),
-                    color = DaylightColors.Ivory
-                )
-                Text(
-                    text = detail,
-                    style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp),
-                    color = DaylightColors.Ivory.copy(alpha = 0.7f),
-                    maxLines = 2
-                )
-            }
         }
     }
 }

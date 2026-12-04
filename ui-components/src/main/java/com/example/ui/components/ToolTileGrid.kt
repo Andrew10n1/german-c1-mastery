@@ -25,7 +25,7 @@ import androidx.compose.ui.unit.dp
 import com.example.ui.theme.LocalVibePalette
 
 /** One tool: an icon and a short one-line label. [tag] becomes the test tag. */
-data class ToolTile(val tag: String, val label: String, val icon: ImageVector)
+data class ToolTile(val tag: String, val label: String, val icon: ImageVector, val detail: String? = null)
 
 /**
  * Icon tiles in a fixed-column grid (4 Dec 2026, Instinct): one clear icon and a one-line label per
@@ -63,6 +63,15 @@ fun ToolTileGrid(
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
+                        if (tile.detail != null) {
+                            Text(
+                                text = tile.detail,
+                                style = MaterialTheme.typography.labelMedium,
+                                color = palette.textSecondary,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
                     }
                 }
                 repeat(columns - rowTiles.size) { Spacer(Modifier.weight(1f)) }
