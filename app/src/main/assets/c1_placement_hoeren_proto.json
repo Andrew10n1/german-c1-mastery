@@ -1,0 +1,468 @@
+{
+ "format": "PLACEMENT_C1_HOEREN",
+ "noticeDe": "Hör-Teil des Einstufungstests: 10 echte Tatoeba-Sätze mit Originalaudio (CC BY 4.0 Audio, Text CC BY 2.0 FR). Der Nutzer tippt den Satz, die Auswertung vergleicht per Skript mit dem Referenztext. Auswahl nach Satzlänge per Skript, unkalibriert; Audio per Skript geprüft, nicht von Menschen angehört.",
+ "scoring": {
+  "label": "geschrieben von Instinct, nicht von Menschen geprüft",
+  "unit": "Anteil richtig geschriebener Wörter (Skript-Vergleich mit dem Referenztext)",
+  "bands": [
+   {
+    "from_": 0,
+    "to": 0.6,
+    "textDe": "Du verstehst noch nicht alles, hör die Sätze mehrmals."
+   },
+   {
+    "from_": 0.6,
+    "to": 0.85,
+    "textDe": "Du verstehst das meiste, achte auf Details."
+   },
+   {
+    "from_": 0.85,
+    "to": 1.01,
+    "textDe": "Du verstehst die Sätze auf C1-Niveau."
+   }
+  ],
+  "calibrated": false
+ },
+ "items": [
+  {
+   "id": "dikt_tat_06",
+   "format": "DIKTAT",
+   "skill": "HOEREN",
+   "language": "de",
+   "audioFile": "dikt_tatoeba_745033.mp3",
+   "audioDurationSec": 2.72,
+   "audioMime": "audio/mpeg",
+   "referenceTextDe": "Ich frage mich, wer dieses Gerücht in Umlauf gebracht hat.",
+   "wordCount": 10,
+   "levelTag": "unbewertet (Skriptfilter: mindestens 9 Wörter)",
+   "screening": {
+    "meanVolumeDb": -17.9,
+    "maxVolumeDb": -1.4,
+    "wordsPerSecond": 3.68,
+    "passed": [
+     "Dauer 2 bis 15 s",
+     "Pegel -32 bis -12 dB",
+     "kein Clipping",
+     "Sprechtempo 1,5 bis 4,5 Wörter/s",
+     "keine Ziffern",
+     "kein Beinahe-Duplikat"
+    ]
+   },
+   "source": {
+    "sourceName": "Tatoeba",
+    "sentenceUrl": "https://tatoeba.org/en/sentences/show/340872",
+    "sentenceId": 340872,
+    "audioId": 745033,
+    "audioUrl": "https://tatoeba.org/en/audio/download/745033",
+    "textLicense": "CC-BY-2.0-FR",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "textAuthor": "MUIRIEL",
+    "audioLicense": "CC-BY-4.0",
+    "audioLicenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "speaker": "MisterTrouser",
+    "speakerUrl": "https://tatoeba.org/eng/user/profile/MisterTrouser",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": false,
+    "attribution": "Satz 340872 von MUIRIEL (Tatoeba, CC BY 2.0 FR), Audio 745033 von MisterTrouser (Tatoeba, CC BY 4.0), https://tatoeba.org/en/sentences/show/340872"
+   },
+   "processing": "Keine. Originalsatz und Originalaufnahme, unverändert.",
+   "modified": false
+  },
+  {
+   "id": "dikt_tat_08",
+   "format": "DIKTAT",
+   "skill": "HOEREN",
+   "language": "de",
+   "audioFile": "dikt_tatoeba_745180.mp3",
+   "audioDurationSec": 3.07,
+   "audioMime": "audio/mpeg",
+   "referenceTextDe": "Würde es euch stören, wenn ich den Fernseher leiser stelle?",
+   "wordCount": 10,
+   "levelTag": "unbewertet (Skriptfilter: mindestens 9 Wörter)",
+   "screening": {
+    "meanVolumeDb": -19.3,
+    "maxVolumeDb": -1.2,
+    "wordsPerSecond": 3.26,
+    "passed": [
+     "Dauer 2 bis 15 s",
+     "Pegel -32 bis -12 dB",
+     "kein Clipping",
+     "Sprechtempo 1,5 bis 4,5 Wörter/s",
+     "keine Ziffern",
+     "kein Beinahe-Duplikat"
+    ]
+   },
+   "source": {
+    "sourceName": "Tatoeba",
+    "sentenceUrl": "https://tatoeba.org/en/sentences/show/1030890",
+    "sentenceId": 1030890,
+    "audioId": 745180,
+    "audioUrl": "https://tatoeba.org/en/audio/download/745180",
+    "textLicense": "CC-BY-2.0-FR",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "textAuthor": "al_ex_an_der",
+    "audioLicense": "CC-BY-4.0",
+    "audioLicenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "speaker": "MisterTrouser",
+    "speakerUrl": "https://tatoeba.org/eng/user/profile/MisterTrouser",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": false,
+    "attribution": "Satz 1030890 von al_ex_an_der (Tatoeba, CC BY 2.0 FR), Audio 745180 von MisterTrouser (Tatoeba, CC BY 4.0), https://tatoeba.org/en/sentences/show/1030890"
+   },
+   "processing": "Keine. Originalsatz und Originalaufnahme, unverändert.",
+   "modified": false
+  },
+  {
+   "id": "dikt_tat_10",
+   "format": "DIKTAT",
+   "skill": "HOEREN",
+   "language": "de",
+   "audioFile": "dikt_tatoeba_745245.mp3",
+   "audioDurationSec": 2.57,
+   "audioMime": "audio/mpeg",
+   "referenceTextDe": "Wenn du nicht zur Party gehen willst, musst du nicht.",
+   "wordCount": 10,
+   "levelTag": "unbewertet (Skriptfilter: mindestens 9 Wörter)",
+   "screening": {
+    "meanVolumeDb": -20.1,
+    "maxVolumeDb": -1.5,
+    "wordsPerSecond": 3.89,
+    "passed": [
+     "Dauer 2 bis 15 s",
+     "Pegel -32 bis -12 dB",
+     "kein Clipping",
+     "Sprechtempo 1,5 bis 4,5 Wörter/s",
+     "keine Ziffern",
+     "kein Beinahe-Duplikat"
+    ]
+   },
+   "source": {
+    "sourceName": "Tatoeba",
+    "sentenceUrl": "https://tatoeba.org/en/sentences/show/1516383",
+    "sentenceId": 1516383,
+    "audioId": 745245,
+    "audioUrl": "https://tatoeba.org/en/audio/download/745245",
+    "textLicense": "CC-BY-2.0-FR",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "textAuthor": "MisterTrouser",
+    "audioLicense": "CC-BY-4.0",
+    "audioLicenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "speaker": "MisterTrouser",
+    "speakerUrl": "https://tatoeba.org/eng/user/profile/MisterTrouser",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": false,
+    "attribution": "Satz 1516383 von MisterTrouser (Tatoeba, CC BY 2.0 FR), Audio 745245 von MisterTrouser (Tatoeba, CC BY 4.0), https://tatoeba.org/en/sentences/show/1516383"
+   },
+   "processing": "Keine. Originalsatz und Originalaufnahme, unverändert.",
+   "modified": false
+  },
+  {
+   "id": "dikt_tat_12",
+   "format": "DIKTAT",
+   "skill": "HOEREN",
+   "language": "de",
+   "audioFile": "dikt_tatoeba_745282.mp3",
+   "audioDurationSec": 2.87,
+   "audioMime": "audio/mpeg",
+   "referenceTextDe": "Erwart’, dass ich in Bälde mich wieder bei dir melde!",
+   "wordCount": 10,
+   "levelTag": "unbewertet (Skriptfilter: mindestens 9 Wörter)",
+   "screening": {
+    "meanVolumeDb": -18.0,
+    "maxVolumeDb": -0.7,
+    "wordsPerSecond": 3.48,
+    "passed": [
+     "Dauer 2 bis 15 s",
+     "Pegel -32 bis -12 dB",
+     "kein Clipping",
+     "Sprechtempo 1,5 bis 4,5 Wörter/s",
+     "keine Ziffern",
+     "kein Beinahe-Duplikat"
+    ]
+   },
+   "source": {
+    "sourceName": "Tatoeba",
+    "sentenceUrl": "https://tatoeba.org/en/sentences/show/1694972",
+    "sentenceId": 1694972,
+    "audioId": 745282,
+    "audioUrl": "https://tatoeba.org/en/audio/download/745282",
+    "textLicense": "CC-BY-2.0-FR",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "textAuthor": "Pfirsichbaeumchen",
+    "audioLicense": "CC-BY-4.0",
+    "audioLicenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "speaker": "MisterTrouser",
+    "speakerUrl": "https://tatoeba.org/eng/user/profile/MisterTrouser",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": false,
+    "attribution": "Satz 1694972 von Pfirsichbaeumchen (Tatoeba, CC BY 2.0 FR), Audio 745282 von MisterTrouser (Tatoeba, CC BY 4.0), https://tatoeba.org/en/sentences/show/1694972"
+   },
+   "processing": "Keine. Originalsatz und Originalaufnahme, unverändert.",
+   "modified": false
+  },
+  {
+   "id": "dikt_tat_14",
+   "format": "DIKTAT",
+   "skill": "HOEREN",
+   "language": "de",
+   "audioFile": "dikt_tatoeba_745438.mp3",
+   "audioDurationSec": 2.28,
+   "audioMime": "audio/mpeg",
+   "referenceTextDe": "Es freut mich, zu sehen, dass es Ihnen gut geht.",
+   "wordCount": 10,
+   "levelTag": "unbewertet (Skriptfilter: mindestens 9 Wörter)",
+   "screening": {
+    "meanVolumeDb": -21.3,
+    "maxVolumeDb": -2.2,
+    "wordsPerSecond": 4.39,
+    "passed": [
+     "Dauer 2 bis 15 s",
+     "Pegel -32 bis -12 dB",
+     "kein Clipping",
+     "Sprechtempo 1,5 bis 4,5 Wörter/s",
+     "keine Ziffern",
+     "kein Beinahe-Duplikat"
+    ]
+   },
+   "source": {
+    "sourceName": "Tatoeba",
+    "sentenceUrl": "https://tatoeba.org/en/sentences/show/2634476",
+    "sentenceId": 2634476,
+    "audioId": 745438,
+    "audioUrl": "https://tatoeba.org/en/audio/download/745438",
+    "textLicense": "CC-BY-2.0-FR",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "textAuthor": "Zaghawa",
+    "audioLicense": "CC-BY-4.0",
+    "audioLicenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "speaker": "MisterTrouser",
+    "speakerUrl": "https://tatoeba.org/eng/user/profile/MisterTrouser",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": false,
+    "attribution": "Satz 2634476 von Zaghawa (Tatoeba, CC BY 2.0 FR), Audio 745438 von MisterTrouser (Tatoeba, CC BY 4.0), https://tatoeba.org/en/sentences/show/2634476"
+   },
+   "processing": "Keine. Originalsatz und Originalaufnahme, unverändert.",
+   "modified": false
+  },
+  {
+   "id": "dikt_tat_16",
+   "format": "DIKTAT",
+   "skill": "HOEREN",
+   "language": "de",
+   "audioFile": "dikt_tatoeba_745669.mp3",
+   "audioDurationSec": 2.32,
+   "audioMime": "audio/mpeg",
+   "referenceTextDe": "Ich war mir nicht ganz sicher, was ich sagen sollte.",
+   "wordCount": 10,
+   "levelTag": "unbewertet (Skriptfilter: mindestens 9 Wörter)",
+   "screening": {
+    "meanVolumeDb": -20.1,
+    "maxVolumeDb": -1.1,
+    "wordsPerSecond": 4.31,
+    "passed": [
+     "Dauer 2 bis 15 s",
+     "Pegel -32 bis -12 dB",
+     "kein Clipping",
+     "Sprechtempo 1,5 bis 4,5 Wörter/s",
+     "keine Ziffern",
+     "kein Beinahe-Duplikat"
+    ]
+   },
+   "source": {
+    "sourceName": "Tatoeba",
+    "sentenceUrl": "https://tatoeba.org/en/sentences/show/4448480",
+    "sentenceId": 4448480,
+    "audioId": 745669,
+    "audioUrl": "https://tatoeba.org/en/audio/download/745669",
+    "textLicense": "CC-BY-2.0-FR",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "textAuthor": "Pfirsichbaeumchen",
+    "audioLicense": "CC-BY-4.0",
+    "audioLicenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "speaker": "MisterTrouser",
+    "speakerUrl": "https://tatoeba.org/eng/user/profile/MisterTrouser",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": false,
+    "attribution": "Satz 4448480 von Pfirsichbaeumchen (Tatoeba, CC BY 2.0 FR), Audio 745669 von MisterTrouser (Tatoeba, CC BY 4.0), https://tatoeba.org/en/sentences/show/4448480"
+   },
+   "processing": "Keine. Originalsatz und Originalaufnahme, unverändert.",
+   "modified": false
+  },
+  {
+   "id": "dikt_tat_18",
+   "format": "DIKTAT",
+   "skill": "HOEREN",
+   "language": "de",
+   "audioFile": "dikt_tatoeba_745694.mp3",
+   "audioDurationSec": 2.78,
+   "audioMime": "audio/mpeg",
+   "referenceTextDe": "Ich würde gerne wissen, wo ich meine Brille hingelegt habe.",
+   "wordCount": 10,
+   "levelTag": "unbewertet (Skriptfilter: mindestens 9 Wörter)",
+   "screening": {
+    "meanVolumeDb": -17.1,
+    "maxVolumeDb": -1.1,
+    "wordsPerSecond": 3.6,
+    "passed": [
+     "Dauer 2 bis 15 s",
+     "Pegel -32 bis -12 dB",
+     "kein Clipping",
+     "Sprechtempo 1,5 bis 4,5 Wörter/s",
+     "keine Ziffern",
+     "kein Beinahe-Duplikat"
+    ]
+   },
+   "source": {
+    "sourceName": "Tatoeba",
+    "sentenceUrl": "https://tatoeba.org/en/sentences/show/4803102",
+    "sentenceId": 4803102,
+    "audioId": 745694,
+    "audioUrl": "https://tatoeba.org/en/audio/download/745694",
+    "textLicense": "CC-BY-2.0-FR",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "textAuthor": "raggione",
+    "audioLicense": "CC-BY-4.0",
+    "audioLicenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "speaker": "MisterTrouser",
+    "speakerUrl": "https://tatoeba.org/eng/user/profile/MisterTrouser",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": false,
+    "attribution": "Satz 4803102 von raggione (Tatoeba, CC BY 2.0 FR), Audio 745694 von MisterTrouser (Tatoeba, CC BY 4.0), https://tatoeba.org/en/sentences/show/4803102"
+   },
+   "processing": "Keine. Originalsatz und Originalaufnahme, unverändert.",
+   "modified": false
+  },
+  {
+   "id": "dikt_tat_20",
+   "format": "DIKTAT",
+   "skill": "HOEREN",
+   "language": "de",
+   "audioFile": "dikt_tatoeba_745810.mp3",
+   "audioDurationSec": 2.62,
+   "audioMime": "audio/mpeg",
+   "referenceTextDe": "Ich wüsste gerne, warum Tom sich das Leben genommen hat.",
+   "wordCount": 10,
+   "levelTag": "unbewertet (Skriptfilter: mindestens 9 Wörter)",
+   "screening": {
+    "meanVolumeDb": -18.4,
+    "maxVolumeDb": -0.5,
+    "wordsPerSecond": 3.82,
+    "passed": [
+     "Dauer 2 bis 15 s",
+     "Pegel -32 bis -12 dB",
+     "kein Clipping",
+     "Sprechtempo 1,5 bis 4,5 Wörter/s",
+     "keine Ziffern",
+     "kein Beinahe-Duplikat"
+    ]
+   },
+   "source": {
+    "sourceName": "Tatoeba",
+    "sentenceUrl": "https://tatoeba.org/en/sentences/show/6372467",
+    "sentenceId": 6372467,
+    "audioId": 745810,
+    "audioUrl": "https://tatoeba.org/en/audio/download/745810",
+    "textLicense": "CC-BY-2.0-FR",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "textAuthor": "raggione",
+    "audioLicense": "CC-BY-4.0",
+    "audioLicenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "speaker": "MisterTrouser",
+    "speakerUrl": "https://tatoeba.org/eng/user/profile/MisterTrouser",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": false,
+    "attribution": "Satz 6372467 von raggione (Tatoeba, CC BY 2.0 FR), Audio 745810 von MisterTrouser (Tatoeba, CC BY 4.0), https://tatoeba.org/en/sentences/show/6372467"
+   },
+   "processing": "Keine. Originalsatz und Originalaufnahme, unverändert.",
+   "modified": false
+  },
+  {
+   "id": "dikt_tat_03",
+   "format": "DIKTAT",
+   "skill": "HOEREN",
+   "language": "de",
+   "audioFile": "dikt_tatoeba_745675.mp3",
+   "audioDurationSec": 2.93,
+   "audioMime": "audio/mpeg",
+   "referenceTextDe": "Ich kann es gar nicht erwarten, zu erfahren, was drinnen ist.",
+   "wordCount": 11,
+   "levelTag": "unbewertet (Skriptfilter: mindestens 9 Wörter)",
+   "screening": {
+    "meanVolumeDb": -17.5,
+    "maxVolumeDb": -1.7,
+    "wordsPerSecond": 3.75,
+    "passed": [
+     "Dauer 2 bis 15 s",
+     "Pegel -32 bis -12 dB",
+     "kein Clipping",
+     "Sprechtempo 1,5 bis 4,5 Wörter/s",
+     "keine Ziffern",
+     "kein Beinahe-Duplikat"
+    ]
+   },
+   "source": {
+    "sourceName": "Tatoeba",
+    "sentenceUrl": "https://tatoeba.org/en/sentences/show/4642236",
+    "sentenceId": 4642236,
+    "audioId": 745675,
+    "audioUrl": "https://tatoeba.org/en/audio/download/745675",
+    "textLicense": "CC-BY-2.0-FR",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "textAuthor": "brauchinet",
+    "audioLicense": "CC-BY-4.0",
+    "audioLicenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "speaker": "MisterTrouser",
+    "speakerUrl": "https://tatoeba.org/eng/user/profile/MisterTrouser",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": false,
+    "attribution": "Satz 4642236 von brauchinet (Tatoeba, CC BY 2.0 FR), Audio 745675 von MisterTrouser (Tatoeba, CC BY 4.0), https://tatoeba.org/en/sentences/show/4642236"
+   },
+   "processing": "Keine. Originalsatz und Originalaufnahme, unverändert.",
+   "modified": false
+  },
+  {
+   "id": "dikt_tat_05",
+   "format": "DIKTAT",
+   "skill": "HOEREN",
+   "language": "de",
+   "audioFile": "dikt_tatoeba_746692.mp3",
+   "audioDurationSec": 2.93,
+   "audioMime": "audio/mpeg",
+   "referenceTextDe": "Tom packte einen Stuhl und warf ihn quer durch den Raum.",
+   "wordCount": 11,
+   "levelTag": "unbewertet (Skriptfilter: mindestens 9 Wörter)",
+   "screening": {
+    "meanVolumeDb": -19.9,
+    "maxVolumeDb": -1.7,
+    "wordsPerSecond": 3.75,
+    "passed": [
+     "Dauer 2 bis 15 s",
+     "Pegel -32 bis -12 dB",
+     "kein Clipping",
+     "Sprechtempo 1,5 bis 4,5 Wörter/s",
+     "keine Ziffern",
+     "kein Beinahe-Duplikat"
+    ]
+   },
+   "source": {
+    "sourceName": "Tatoeba",
+    "sentenceUrl": "https://tatoeba.org/en/sentences/show/8237641",
+    "sentenceId": 8237641,
+    "audioId": 746692,
+    "audioUrl": "https://tatoeba.org/en/audio/download/746692",
+    "textLicense": "CC-BY-2.0-FR",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "textAuthor": "MisterTrouser",
+    "audioLicense": "CC-BY-4.0",
+    "audioLicenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "speaker": "MisterTrouser",
+    "speakerUrl": "https://tatoeba.org/eng/user/profile/MisterTrouser",
+    "retrievedAt": "2026-12-04",
+    "shareAlike": false,
+    "attribution": "Satz 8237641 von MisterTrouser (Tatoeba, CC BY 2.0 FR), Audio 746692 von MisterTrouser (Tatoeba, CC BY 4.0), https://tatoeba.org/en/sentences/show/8237641"
+   },
+   "processing": "Keine. Originalsatz und Originalaufnahme, unverändert.",
+   "modified": false
+  }
+ ]
+}
