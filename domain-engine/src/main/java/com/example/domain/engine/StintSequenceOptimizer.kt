@@ -55,6 +55,34 @@ object StintSequenceOptimizer {
     // mistake-repair boost (pillarMistakeCount * 4.0f).
     private const val TOPIC_CHANGE_DEMOTE = 2.5f
 
+    // Variety novelty bonus (3 Dec 2026, Instinct): formats/topics not played in the
+    // last days rise in EVPM order. Bounded well below the mistake-repair weight
+    // (4.0 per open mistake) so diagnosis still leads and novelty only breaks ties.
+    private const val NOVELTY_FORMAT_BONUS = 1.5f
+    private const val NOVELTY_TOPIC_BONUS = 1.0f
+
+    /** The content identity a beat is built from; null when the beat has no topic source. */
+    private fun beatTopicKey(beat: DailySessionBeat): String? =
+        beat.readingPassage?.id
+            ?: beat.authenticListeningMission?.id
+            ?: beat.mediaMission?.id
+            ?: beat.sessionAnchorId
+
+    /**
+     * Bounded novelty bonus: formats/topics absent from the recent log earn a lift;
+     * empty recency sets mean "no history" and earn nothing (legacy behavior).
+     */
+    fun noveltyBonus(
+        beatType: String,
+        topicKey: String?,
+        recentSessionFormats: Set<String>,
+        recentSessionTopics: Set<String>
+    ): Float {
+        val formatBonus = if (recentSessionFormats.isNotEmpty() && beatType !in recentSessionFormats) NOVELTY_FORMAT_BONUS else 0f
+        val topicBonus = if (recentSessionTopics.isNotEmpty() && topicKey != null && topicKey !in recentSessionTopics) NOVELTY_TOPIC_BONUS else 0f
+        return formatBonus + topicBonus
+    }
+
     fun buildOptimalStint(
         dailyGoalMinutes: Int,
         calibrated: Boolean,
@@ -109,7 +137,13 @@ object StintSequenceOptimizer {
         // Authentic-content-first (owner directive, 1 Dec 2026): unit writing
         // prompts grounded in the unit's verified authentic source, when the
         // curated anchor mapping provides one. Keyed by unit id.
-        anchorWritingPrompts: Map<String, String> = emptyMap()
+        anchorWritingPrompts: Map<String, String> = emptyMap(),
+        // Session variety (3 Dec 2026, Instinct): recency signals from the rolling
+        // session-content log (SessionVarietyLog). Empty sets keep legacy behavior.
+        recentSessionFormats: Set<String> = emptySet(),
+        recentSessionTopics: Set<String> = emptySet(),
+        usedAnchorIds: Set<String> = emptySet(),
+        todayEpochDay: Long = 0L
     ): OptimizedStintPlan {
         // Content trust gating: untrusted provenance never reaches the selection path.
         val trust = ContentTrustGate.gate(readingPassages, authenticListeningMissions)
@@ -140,11 +174,15 @@ object StintSequenceOptimizer {
         // deterministically among equally scored candidates.
         val topicEngine = TopicInterestEngine()
         val interestProfile = topicEngine.buildProfile(declaredInterestTopics, emptyList())
-        val readingCandidateTexts = readingPassages.map { "${it.title} ${it.domain} ${it.text.take(1200)}" }
+        // Finished reading/listening anchors stay out until the pool is used up:
+        // when the exclusion would empty a pool, the full pool returns (3 Dec, Instinct).
+        val freshReadingPassages = readingPassages.filter { it.id !in usedAnchorIds }.ifEmpty { readingPassages }
+        val readingCandidateTexts = freshReadingPassages.map { "${it.title} ${it.domain} ${it.text.take(1200)}" }
         // Listening sources need the richer transcript/probe/collocation contract
         // before they can serve as a coherent learning anchor.
         val eligibleListeningMissions = AuthenticLessonEngine.eligibleMissions(authenticListeningMissions)
-        val listeningCandidateTexts = eligibleListeningMissions.map {
+        val freshListeningMissions = eligibleListeningMissions.filter { it.id !in usedAnchorIds }.ifEmpty { eligibleListeningMissions }
+        val listeningCandidateTexts = freshListeningMissions.map {
             "${it.title} ${it.sourceName} ${it.contextTrack} ${it.listeningMissionDe}"
         }
         // Narrow reading (owner-approved, 4 Dec 2026, Instinct): when the learner has
@@ -157,26 +195,27 @@ object StintSequenceOptimizer {
         // (or no known-vocab model exists yet) fall back to the interest pick - the
         // honest fallback, never a forced out-of-band text.
         val coveragePassage = CoverageBandSelector.pickInBand(
-            candidates = readingPassages,
+            // Integration s2: variety rotation: pick among not-yet-used anchors (freshReadingPassages).
+            candidates = freshReadingPassages,
             textOf = { it.text },
             knownTokens = knownVocabTokens,
             minCoverage = CoverageBandSelector.READING_MIN,
             maxCoverage = CoverageBandSelector.READING_MAX,
             preferredIndex = interestPassageIndex ?: 0
-        )?.item ?: interestPassageIndex?.let { readingPassages[it] }
+        )?.item ?: interestPassageIndex?.let { freshReadingPassages[it] }
         // Integration s1: a started series wins over the coverage pick; otherwise the coverage pick stands.
         val selectedPassage = seriesContinuation ?: coveragePassage
         val interestMissionIndex = topicEngine.selectIndex(listeningCandidateTexts, interestProfile, stintOffset)
         // Listening at about 95% known: same selector, wider band around 0.95.
         val selectedMission = CoverageBandSelector.pickInBand(
-            candidates = eligibleListeningMissions,
+            candidates = freshListeningMissions,
             // No transcript on the model: same surrogate text as the interest ranker.
             textOf = { "${it.title} ${it.sourceName} ${it.contextTrack} ${it.listeningMissionDe}" },
             knownTokens = knownVocabTokens,
             minCoverage = CoverageBandSelector.LISTENING_MIN,
             maxCoverage = CoverageBandSelector.LISTENING_MAX,
             preferredIndex = interestMissionIndex ?: 0
-        )?.item ?: interestMissionIndex?.let { eligibleListeningMissions[it] }
+        )?.item ?: interestMissionIndex?.let { freshListeningMissions[it] }
         // Listening activities must be drawn from the TRUST-GATED mission pool,
         // not only from the stricter seven-stage lesson-eligible subset: a
         // verified episode without curated in-transcript collocations is still
@@ -1029,6 +1068,11 @@ object StintSequenceOptimizer {
             // The learner's own debrief answer overrides everything above — it is
             // explicit intent, not a diagnosis (§7.19).
             val coachBoost = coachAdjustments.skillBonuses[beat.primarySkill()] ?: 0f
+            // Variety: formats and topics not played in the last days earn a bounded
+            // novelty bonus (3 Dec 2026, Instinct). It never overrides diagnosis.
+            val noveltyBoost = noveltyBonus(
+                beat.beatType.name, beatTopicKey(beat), recentSessionFormats, recentSessionTopics
+            )
             beat.copy(
                 evPerMinute = beat.evPerMinute +
                     pillarMistakeCount * 4.0f +
@@ -1036,7 +1080,8 @@ object StintSequenceOptimizer {
                     srsDueBoost +
                     rhythmBoost +
                     skillGapBoost +
-                    coachBoost
+                    coachBoost +
+                    noveltyBoost
             )
         }
 
@@ -1206,7 +1251,8 @@ object StintSequenceOptimizer {
             skillGapBonuses = skillGapBonuses,
             readingPassages = readingPassages,
             authenticListeningMissions = authenticListeningMissions,
-            stintOffset = stintOffset
+            stintOffset = stintOffset,
+            todayEpochDay = todayEpochDay
         )
 
         // §7.19: the debrief request is explicit learner intent and must actually
@@ -1293,7 +1339,8 @@ object StintSequenceOptimizer {
         stintOffset: Int,
         effectiveGoalMinutes: Int,
         vocabCoverage: Double = 0.0,
-        vocabBlockShare: Float = VocabBlockPolicy.DEFAULT_SHARE
+        vocabBlockShare: Float = VocabBlockPolicy.DEFAULT_SHARE,
+        todayEpochDay: Long = 0L
     ): List<DailySessionBeat> {
         if (ordered.isEmpty()) return ordered
 
@@ -1382,7 +1429,8 @@ object StintSequenceOptimizer {
             dueSrsRatio = dueRatio,
             vocabCoverage = vocabCoverage,
             vocabBlockShare = vocabBlockShare,
-            interestScores = DailySessionPlanner.interestScoresFor(declaredInterestTopics)
+            interestScores = DailySessionPlanner.interestScoresFor(declaredInterestTopics),
+            epochDay = todayEpochDay
         )
 
         // Candidate beats already carry the interest-ranked sources chosen above.

@@ -874,7 +874,10 @@ class DiagnosticController(
         coachFeedbackRequests: List<CoachFeedbackRequest> = emptyList(),
         lastSessionPillars: Set<C1Pillar> = emptySet(),
         fieldTrackIds: List<String> = emptyList(),
-        personalisationProfile: PersonalisationProfile = PersonalisationProfile()
+        personalisationProfile: PersonalisationProfile = PersonalisationProfile(),
+        // Session variety (3 Dec 2026, Instinct): rolling session-content log; empty
+        // keeps legacy selection exactly.
+        sessionContentLog: List<SessionContentEntry> = emptyList()
     ): MasterControlState {
         val now = System.currentTimeMillis()
         val todayEpochDay = currentEpochDay()
@@ -1160,7 +1163,13 @@ class DiagnosticController(
             anchorWritingPrompts = curriculum.getAllAuthenticAnchors()
                 .mapNotNull { anchor ->
                     anchor.writingPromptDe.takeIf { it.isNotBlank() }?.let { anchor.unitId to it }
-                }.toMap()
+                }.toMap(),
+            // Variety guard: novelty bonus for formats/topics not seen in the last
+            // days, and finished anchors stay out until the pool is used up.
+            recentSessionFormats = SessionVarietyLog.recentFormats(sessionContentLog, todayEpochDay),
+            recentSessionTopics = SessionVarietyLog.recentTopics(sessionContentLog, todayEpochDay),
+            usedAnchorIds = SessionVarietyLog.usedAnchorIds(sessionContentLog),
+            todayEpochDay = todayEpochDay
         )
 
         // Persist each beat's predicted EVPM so a later plan build can score the

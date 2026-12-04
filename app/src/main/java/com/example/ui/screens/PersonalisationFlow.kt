@@ -500,7 +500,10 @@ fun MeinMixChip(label: String, onClick: () -> Unit, modifier: Modifier = Modifie
             .clip(CircleShape)
             .background(b.TextPrimary.copy(alpha = 0.16f))
             .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 14.dp)
+            // 3 Dec 2026 (render review 2.0x via Main): the label scales fully
+            // with font size, so the side padding grows with it - at 2.0x the
+            // text otherwise touched the pill edges.
+            .padding(horizontal = (16f * androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceIn(1f, 1.6f)).dp, vertical = 14.dp)
             .testTag("mein_mix_chip")
     )
 }
