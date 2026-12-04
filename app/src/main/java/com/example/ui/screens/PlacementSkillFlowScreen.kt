@@ -77,7 +77,7 @@ fun PlacementSkillFlowScreen(
     }
     Box(modifier.fillMaxSize().background(PaletteB.BgBase).testTag("placement_skill_flow")) {
         Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 28.dp)) {
-            com.example.ui.ds.ExamHero(com.example.ui.ds.SkillAccent.Lesen, androidx.compose.material.icons.Icons.Rounded.Quiz, "Einstufung", "Frage ${step + 1} von $total", com.example.ui.ds.HeroDecor.Dots, "placement_skill_progress", height = 170)
+            com.example.ui.ds.ExamHero(com.example.ui.ds.SkillAccent.Lesen, androidx.compose.material.icons.Icons.Rounded.Assignment, "Einstufung", "Frage ${step + 1} von $total", com.example.ui.ds.HeroDecor.Dots, "placement_skill_progress", height = 170)
             Spacer(Modifier.height(16.dp))
             Box(Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)).background(PaletteB.ElevatedSurface)) {
                 Box(Modifier.fillMaxWidth((step + 1f) / total.coerceAtLeast(1)).fillMaxHeight().clip(RoundedCornerShape(3.dp)).background(androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(com.example.ui.ds.SkillAccent.Lesen.deep, com.example.ui.ds.SkillAccent.Lesen.bright))))
