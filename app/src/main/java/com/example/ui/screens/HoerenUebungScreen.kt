@@ -114,8 +114,12 @@ fun HoerenUebungScreen(
         if (set == null) {
             Column(Modifier.fillMaxSize().statusBarsPadding().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 ImmersiveTopBar("Hören", 0, 1, onBack, "hoeren_uebung", accent = ac)
-                Spacer(Modifier.height(80.dp))
-                Text("Noch keine Aufgaben", style = daylightSerif(30.sp).copy(fontWeight = FontWeight.Bold), color = Color.White, modifier = Modifier.testTag("hoeren_uebung_empty"))
+                Spacer(Modifier.height(48.dp))
+                com.example.ui.ds.SkillScene(com.example.ui.ds.SceneKind.Hoeren, ac, Modifier.fillMaxWidth().height(170.dp))
+                Spacer(Modifier.height(18.dp))
+                Text("Noch keine Aufgaben", style = daylightSerif(30.sp).copy(fontWeight = FontWeight.Bold), color = Color.White, textAlign = TextAlign.Center, modifier = Modifier.testTag("hoeren_uebung_empty"))
+                Spacer(Modifier.height(24.dp))
+                ImmersiveButton("Zurück", onBack, "hoeren_uebung_empty_back", accent = ac)
             }
         } else androidx.compose.runtime.key(set.passageId) {
             val picked = remember { mutableStateMapOf<Int, String>().apply { putAll(previewPicks) } }
@@ -170,7 +174,7 @@ fun HoerenUebungScreen(
                             Spacer(Modifier.height(16.dp))
                             if (showText && transcript != null) {
                                 Text(transcript, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 16.sp, lineHeight = 24.sp), color = Color.White.copy(alpha = 0.92f),
-                                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(Immersive.Glass).padding(18.dp).testTag("hoeren_uebung_text"))
+                                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(Color(0xFF0B1020).copy(alpha = 0.74f)).padding(18.dp).testTag("hoeren_uebung_text"))
                             }
                         }
                     }

@@ -131,7 +131,7 @@ fun SchreibenAufgabenScreen(
                     }
                     if (loaded.isEmpty()) {
                         Spacer(Modifier.height(16.dp))
-                        Text("Noch keine Aufgaben verfügbar.", style = body, color = Color.White.copy(alpha = 0.8f), modifier = Modifier.testTag("schreiben_empty"))
+                        Text("Noch keine Aufgaben verfügbar.", style = body, color = Color.White.copy(alpha = 0.92f), modifier = Modifier.testTag("schreiben_empty"))
                     }
                 } else androidx.compose.runtime.key(task.id) {
                     val words = text.trim().split(Regex("\\s+")).count { it.isNotBlank() }
@@ -164,7 +164,7 @@ fun SchreibenAufgabenScreen(
                         BasicTextField(
                             value = text, onValueChange = { text = it },
                             textStyle = body.copy(color = Color.White, fontSize = 17.sp, lineHeight = 26.sp), cursorBrush = SolidColor(ac.glow),
-                            modifier = Modifier.fillMaxWidth().heightIn(min = 300.dp).clip(RoundedCornerShape(26.dp)).background(Immersive.Glass).padding(18.dp).testTag("schreiben_input")
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 300.dp).clip(RoundedCornerShape(26.dp)).background(Color(0xFF0B1020).copy(alpha = 0.74f)).padding(18.dp).testTag("schreiben_input")
                         )
                         Spacer(Modifier.height(12.dp))
                     }
@@ -234,7 +234,7 @@ internal fun FormatTile(label: String, icon: ImageVector, tag: String, onClick: 
 
 @Composable
 internal fun PointRow(n: Int, text: String) {
-    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Immersive.Glass).padding(horizontal = 14.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Color(0xFF0B1020).copy(alpha = 0.74f)).padding(horizontal = 14.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(32.dp).clip(RoundedCornerShape(16.dp)).background(Color.White), contentAlignment = Alignment.Center) {
             Text("$n", style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Bold), color = SkillAccent.Schreiben.deep)
         }
