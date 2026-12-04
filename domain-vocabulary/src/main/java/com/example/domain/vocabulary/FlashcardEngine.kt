@@ -164,6 +164,28 @@ object FlashcardEngine {
         return picked + newCards
     }
 
+    /** Config parameter: guaranteed minimum share of a session reviewed as production (meaning cue, learner types the German). */
+    const val DEFAULT_PRODUCTION_SHARE = 0.4f
+
+    /**
+     * Ids of the session cards to review in the production direction (cue in the learner's
+     * language, learner produces the German word). Cards without a cloze are production by
+     * nature. If they do not reach ceil(share * size), cloze cards are switched to production,
+     * rotated by day so the same cards are not always picked. Pure and deterministic.
+     */
+    fun productionIds(session: List<Flashcard>, today: Long, share: Float = DEFAULT_PRODUCTION_SHARE): Set<String> {
+        if (session.isEmpty()) return emptySet()
+        val s = if (share.isNaN()) DEFAULT_PRODUCTION_SHARE else share.coerceIn(0f, 1f)
+        val natural = session.filter { it.clozeAnswer == null }
+        val need = if (s <= 0f) 0 else kotlin.math.ceil((s * session.size).toDouble()).toInt().coerceIn(1, session.size)
+        val missing = (need - natural.size).coerceAtLeast(0)
+        val cloze = session.filter { it.clozeAnswer != null }
+        if (missing == 0 || cloze.isEmpty()) return natural.map { it.id }.toSet()
+        val start = ((today % cloze.size) + cloze.size).toInt() % cloze.size
+        val rotated = cloze.drop(start) + cloze.take(start)
+        return (natural + rotated.take(missing)).map { it.id }.toSet()
+    }
+
     fun dueCount(deck: List<Flashcard>, states: Map<String, CardState>, today: Long): Int =
         deck.count { states[it.id]?.let { s -> s.dueDay <= today } == true }
 
