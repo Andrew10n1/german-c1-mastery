@@ -185,4 +185,33 @@ class ComebackPolicyTest {
             assertTrue(text.contains("du") || text.contains("dein", ignoreCase = true))
         }
     }
+
+    @Test
+    fun `catch-up is offered after a break and for two weeks back only`() {
+        assertTrue(ComebackPolicy.catchUpOffered(ComebackPolicy.analyze(activeDays(today - 6), today)))
+        val back = ComebackPolicy.analyze(activeDays(today - 20) + listOf(today - 2, today - 1, today), today)
+        assertTrue(ComebackPolicy.catchUpOffered(back))
+        val late = ComebackPolicy.analyze(activeDays(today - 40) + (today - 20..today).toList(), today)
+        assertFalse(ComebackPolicy.catchUpOffered(late))
+        assertFalse(ComebackPolicy.catchUpOffered(ComebackPolicy.analyze(activeDays(today - 1, today), today)))
+    }
+
+    @Test
+    fun `catch-up session size follows the plan with a floor of five`() {
+        assertEquals(0, ComebackPolicy.catchUpSessionSize(0))
+        assertEquals(3, ComebackPolicy.catchUpSessionSize(3))
+        assertEquals(5, ComebackPolicy.catchUpSessionSize(30))
+        assertEquals(10, ComebackPolicy.catchUpSessionSize(140))
+        assertEquals(20, ComebackPolicy.catchUpSessionSize(900))
+    }
+
+    @Test
+    fun `a fresh install with a couple of days of history is not a comeback`() {
+        val state = ComebackPolicy.analyze(activeDays(today - 1, today), today)
+        assertEquals(ComebackPolicy.ReturnStage.NONE, state.stage)
+        assertTrue(state.newCardsAllowed)
+        val first = ComebackPolicy.analyze(activeDays(today), today)
+        assertEquals(ComebackPolicy.ReturnStage.NONE, first.stage)
+        assertTrue(first.newCardsAllowed)
+    }
 }

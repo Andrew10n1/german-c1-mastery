@@ -139,6 +139,17 @@ object ComebackPolicy {
         return CatchUpPlan(config.catchUpDays, perDay, covered, backlogCount - covered)
     }
 
+    /** Whether the one-tap catch-up entry should be offered: after a break, for two weeks. */
+    fun catchUpOffered(state: ComebackState, config: Config = Config()): Boolean =
+        state.stage != ReturnStage.NONE &&
+            (state.absenceDays > 0 || state.daysSinceReturn < config.catchUpDays)
+
+    /** Cards per catch-up session: the plan's daily share, never below 5 while anything is due. */
+    fun catchUpSessionSize(dueCount: Int, dailyCap: Int = 20, config: Config = Config()): Int {
+        if (dueCount <= 0) return 0
+        return catchUpPlan(dueCount, dailyCap, config).perDay.coerceAtLeast(minOf(5, dueCount))
+    }
+
     /**
      * Old-before-new, capped per day and in total: at most
      * relearningWeeks * 7 daily lists. Items that do not fit are deferred
@@ -214,6 +225,11 @@ object ComebackPolicy {
             return ComebackState(0, 0, ReturnStage.NONE, ReminderTier.NORMAL, true, false)
         }
         while (cursor > floor && !days.contains(cursor)) cursor--
+        if (!days.contains(cursor)) {
+            // The inactive stretch runs back past the first recorded activity: a new
+            // learner's first days, not a break. Never gate a fresh install.
+            return ComebackState(0, 0, ReturnStage.NONE, ReminderTier.NORMAL, true, false)
+        }
         val gapStart = cursor + 1
         val breakDays = gapEnd - gapStart + 1
         if (breakDays < MIN_BREAK_DAYS) {

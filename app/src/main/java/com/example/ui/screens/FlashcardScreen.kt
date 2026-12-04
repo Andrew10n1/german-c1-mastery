@@ -93,7 +93,7 @@ private val Ember = PaletteB.AccentVioletLight
 private val OnEmber = PaletteB.TextPrimary
 private val Soft = PaletteB.TextSecondary.copy(alpha = 0.65f)
 
-private class FlashData(val deck: List<Flashcard>, val ranker: VocabularyFrequencyRanker?, val corpusTokens: List<String>, val byId: Map<String, com.example.domain.model.C1VocabCard>, val newCardsAllowed: Boolean = true)
+private class FlashData(val deck: List<Flashcard>, val ranker: VocabularyFrequencyRanker?, val corpusTokens: List<String>, val byId: Map<String, com.example.domain.model.C1VocabCard>, val newCardsAllowed: Boolean = true, val comeback: com.example.domain.engine.ComebackPolicy.ComebackState? = null)
 
 private val CURVE_POINTS = listOf(100, 250, 500, 1000, 2000, 3000, 5000, 7500, 10000)
 
@@ -123,14 +123,15 @@ fun FlashcardScreen(onBack: () -> Unit, modifier: Modifier = Modifier, onRateCar
                 }.getOrNull()
                 // Comeback mode (4 Dec 2026, Instinct): no new cards for the first days after a
                 // break (3 days; 4 weeks after a long one). Any failure keeps new cards allowed.
-                val newAllowed = runCatching {
+                val comebackState = runCatching {
                     val days = com.example.data.local.AppDatabase.getInstance(context).diagnosticDao()
                         .observeDailyActivity().first().map { it.epochDay }
                     val now = System.currentTimeMillis()
                     val localDay = (now + java.util.TimeZone.getDefault().getOffset(now)) / 86_400_000L
-                    com.example.domain.engine.ComebackPolicy.analyze(days, localDay).newCardsAllowed
-                }.getOrDefault(true)
-                FlashData(deck, ranker, deck.flatMap { VocabCoverage.tokenize(it.exampleDe) }, libraryCards.associateBy { it.id }, newAllowed)
+                    com.example.domain.engine.ComebackPolicy.analyze(days, localDay)
+                }.getOrNull()
+                val newAllowed = comebackState?.newCardsAllowed ?: true
+                FlashData(deck, ranker, deck.flatMap { VocabCoverage.tokenize(it.exampleDe) }, libraryCards.associateBy { it.id }, newAllowed, comebackState)
             }.getOrDefault(FlashData(emptyList(), null, emptyList(), emptyMap()))
         }
     }
@@ -138,6 +139,7 @@ fun FlashcardScreen(onBack: () -> Unit, modifier: Modifier = Modifier, onRateCar
     var running by remember { mutableStateOf(false) }
     var colloquialOnly by remember { mutableStateOf(false) }
     var round by remember { mutableStateOf(0) }
+    var catchUp by remember { mutableStateOf(false) }
     Box(modifier.fillMaxSize().background(Brush.verticalGradient(listOf(PaletteB.BgTop, PaletteB.BgMid, StageBg))).statusBarsPadding()) {
         val d = data
         when {
@@ -147,8 +149,8 @@ fun FlashcardScreen(onBack: () -> Unit, modifier: Modifier = Modifier, onRateCar
                 Spacer(Modifier.height(16.dp))
                 DsButton("Zurück", onBack, tag = "flashcards_back")
             }
-            running -> androidx.compose.runtime.key(round) { FlashcardSession(if (colloquialOnly) FlashData(d.deck.filter { it.slice != null }, d.ranker, d.corpusTokens, d.byId, d.newCardsAllowed) else d, store, today, onFinished = { running = false; round++ }, onBack = onBack, onRateCard = onRateCard) }
-            else -> androidx.compose.runtime.key(round) { Overview(d, store, today, onStart = { onlyColloquial -> colloquialOnly = onlyColloquial; running = true }, onBack = onBack) }
+            running -> androidx.compose.runtime.key(round) { FlashcardSession(if (colloquialOnly) FlashData(d.deck.filter { it.slice != null }, d.ranker, d.corpusTokens, d.byId, d.newCardsAllowed, d.comeback) else d, store, today, sizeOverride = if (catchUp) com.example.domain.engine.ComebackPolicy.catchUpSessionSize(FlashcardEngine.dueCount(d.deck, store.load(), today)).takeIf { it > 0 } else null, onFinished = { running = false; round++ }, onBack = onBack, onRateCard = onRateCard) }
+            else -> androidx.compose.runtime.key(round) { Overview(d, store, today, onStart = { onlyColloquial -> colloquialOnly = onlyColloquial; catchUp = false; running = true }, onCatchUp = { colloquialOnly = false; catchUp = true; running = true }, onBack = onBack) }
         }
     }
 }
@@ -157,7 +159,7 @@ private fun knownExpressions(deck: List<Flashcard>, states: Map<String, CardStat
     deck.filter { (states[it.id]?.box ?: -1) >= minBox }.map { it.expression }
 
 @Composable
-private fun Overview(d: FlashData, store: FlashcardStore, today: Long, onStart: (Boolean) -> Unit, onBack: () -> Unit) {
+private fun Overview(d: FlashData, store: FlashcardStore, today: Long, onStart: (Boolean) -> Unit, onCatchUp: () -> Unit, onBack: () -> Unit) {
     val states = remember { store.load() }
     val inTraining = deck(d, states)
     val sure = d.deck.count { (states[it.id]?.box ?: 0) >= 3 }
@@ -185,6 +187,22 @@ private fun Overview(d: FlashData, store: FlashcardStore, today: Long, onStart: 
         if (mineCount > 0) Text("$mineCount Karten aus deinen gespeicherten Wörtern, dazu die C1-Bibliothek", style = DaylightLabel.copy(letterSpacing = 0.sp), color = Ember, modifier = Modifier.testTag("flashcards_mine"))
         else Text("Tippe in Artikeln, Videos und Podcasts auf ein Wort und speichere es: es kommt hier als Karte.", style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp), color = Soft, modifier = Modifier.testTag("flashcards_mine_hint"))
         Spacer(Modifier.height(28.dp))
+
+        // Comeback entry (4 Dec 2026, Instinct): calm du-form, flat text and one button, tokens only.
+        val comebackState = d.comeback
+        if (comebackState != null && com.example.domain.engine.ComebackPolicy.catchUpOffered(comebackState) && due > 0) {
+            val perDay = com.example.domain.engine.ComebackPolicy.catchUpSessionSize(due)
+            EmberRule()
+            Spacer(Modifier.height(20.dp))
+            Column(Modifier.fillMaxWidth().testTag("flashcards_catchup")) {
+                Text("Schön, dass du wieder da bist", style = daylightSerif(26.sp), color = OnDark)
+                Spacer(Modifier.height(8.dp))
+                Text("Der 2-Wochen-Aufholplan nimmt dir den Berg ab: $perDay Karten pro Tag, die am längsten fälligen zuerst, ohne neue Wörter obendrauf.", style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp), color = Soft)
+                Spacer(Modifier.height(12.dp))
+                DsButton("Aufholplan starten · $perDay Karten", onCatchUp, tag = "flashcards_catchup_start")
+            }
+            Spacer(Modifier.height(28.dp))
+        }
 
         EmberRule()
         Spacer(Modifier.height(20.dp))
@@ -273,12 +291,12 @@ private fun CoverageChart(curve: List<Pair<Int, Double>>, marker: Int) {
 }
 
 @Composable
-private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, onFinished: () -> Unit, onBack: () -> Unit, onRateCard: (com.example.domain.model.C1VocabCard, Int) -> Unit) {
+private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, sizeOverride: Int? = null, onFinished: () -> Unit, onBack: () -> Unit, onRateCard: (com.example.domain.model.C1VocabCard, Int) -> Unit) {
     val deck = d.deck
     val states = remember { store.load().toMutableMap() }
     val before = remember { VocabCoverage.knownCoverage(d.corpusTokens, VocabCoverage.knownTokens(knownExpressions(deck, states, 0))) }
     val trainedBefore = remember { states.size }
-    val queue = remember { mutableStateListOf<Flashcard>().also { it.addAll(FlashcardEngine.buildSession(deck, states, today, maxNew = if (d.newCardsAllowed) 6 else 0, rankOf = d.ranker?.let { r -> { c: Flashcard -> r.rankOfExpression(c.expression) } })) } }
+    val queue = remember { mutableStateListOf<Flashcard>().also { it.addAll(FlashcardEngine.buildSession(deck, states, today, size = sizeOverride ?: 12, maxNew = if (d.newCardsAllowed) 6 else 0, rankOf = d.ranker?.let { r -> { c: Flashcard -> r.rankOfExpression(c.expression) } })) } }
     var position by remember { mutableStateOf(0) }
     var knew by remember { mutableStateOf(0) }
     var requeued by remember { mutableStateOf(setOf<String>()) }
