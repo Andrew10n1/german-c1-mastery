@@ -8,3 +8,4 @@
 - 13:35: Schreiben tasks replaced by lane S v2 (40 tasks, 5 Leitpunkte, 200+ words, formats Forumsbeitrag, Leserbrief, UEBUNG_BRIEF_FREI, optional Ausgangssatz). Lane G Hören mocks 01-03 wired: Notizen scored by exact key words, MC scored, audio per passage, credit and audio-check label shown, transcript only after checking. Original-exam hearing counts (einmal, zweimal) are stated but not enforced. UNCOMPILED at app level until CI.
 - 13:36: Schreiben tasks replaced by lane S v3 (fixes the "drei Leitpunkte" criterion text).
 - 13:37: lane G Lesen-only mocks 04 to 06 added (tiles say "Nur Lesen"). Combined c1_modellsatz files ignored as duplicates.
+- 13:38: lane G Schreiben/Sprechen for mocks 04 to 06 merged in. Mocks 01 to 06 now have Lesen, Schreiben, Sprechen; Hören only for 01 to 03.
