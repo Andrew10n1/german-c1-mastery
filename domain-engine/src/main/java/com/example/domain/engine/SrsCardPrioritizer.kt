@@ -7,7 +7,7 @@ import com.example.domain.model.C1VocabCard
 import com.example.domain.vocabulary.VocabularyFrequencyRanker
 import kotlin.math.roundToInt
 
-/** Sessions shorter than this (minutes) use short-session ordering when a floor is set. 25 per the SHSVL floor sweep (4 Dec 2026, release spec v1 item 3; 28 also tested safe; model-only). */
+/** Historic short-session threshold (minutes). No longer gates the floor (applies at every length since 4 Dec 2026). 25 per the SHSVL floor sweep (4 Dec 2026, release spec v1 item 3; 28 also tested safe; model-only). */
 const val SHORT_SESSION_MINUTES = 25
 
 data class SrsCardProjection(
@@ -45,7 +45,9 @@ fun prioritizeSrsCards(
         // defer below-floor cards to the end. This OVERRIDES the reviewPriorityTier
         // sort on purpose - the spec's ordering replaces it for short sessions.
         val shortSessionFloorPct = shortSessionRecallFloor
-            ?.takeIf { plannedSessionMinutes != null && plannedSessionMinutes < SHORT_SESSION_MINUTES }
+            // 4 Dec 2026, Instinct: the floor applies at EVERY session length (sim: the
+            // 25-minute gate lost to today's scheduler at 25-30 min). plannedSessionMinutes is
+            // kept for callers but no longer gates anything.
             ?.let { (it * 100f).roundToInt().coerceIn(0, 100) }
         val srsMap = srsStates.associateBy { it.cardId }
         val pillarSnapMap = snapshots.associateBy { it.pillar }

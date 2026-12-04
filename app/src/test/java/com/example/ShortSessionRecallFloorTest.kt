@@ -124,17 +124,12 @@ class ShortSessionRecallFloorTest {
     }
 
     @Test
-    fun boundaryTwentyFiveMinutesKeepsLegacyOrder() {
-        // Exactly 25 minutes is NOT a short session (sweep threshold).
-        val ids = order(minutes = SHORT_SESSION_MINUTES, floor = 0.6f)
-        assertEquals("new", ids.last())
-    }
-
-    @Test
-    fun twentyFourMinutesActivatesShortSessionOrdering() {
-        val ids = order(minutes = SHORT_SESSION_MINUTES - 1, floor = 0.6f)
-        assertEquals("high", ids.first())
-        assertEquals("low", ids.last())
+    fun floorAppliesAtEverySessionLength() {
+        for (m in listOf(null, 10, SHORT_SESSION_MINUTES - 1, SHORT_SESSION_MINUTES, 35, 60)) {
+            val ids = order(minutes = m, floor = 0.6f)
+            assertEquals("high first at $m", "high", ids.first())
+            assertEquals("low last at $m", "low", ids.last())
+        }
     }
 
     @Test
