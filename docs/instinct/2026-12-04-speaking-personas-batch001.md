@@ -2,3 +2,5 @@
 
 Merged 23 speaking scenarios into c1_year_speaking_scenarios.json (10 -> 33) and 30 personas into c1_field_personas.json (14 -> 44). Same schemas, no id collisions. Only the array entries were merged; the lane's top-level provenance/status keys were not copied. The speaking file was re-serialised (indent 2), so its diff is large.
 Status: UNCOMPILED locally. CI is the proof. Test: SpeakingPersonaBankMergeTest.
+
+Speaking prompts batch 002: 38 prompts merged into c1_speaking_prompts.json (24 -> 62). category is a free-text String in the loader, not an enum. Test added to SpeakingPersonaBankMergeTest.

@@ -33,4 +33,16 @@ class SpeakingPersonaBankMergeTest {
         assertEquals(ids.size, ids.toSet().size)
         assertTrue(ids.none { it.isBlank() })
     }
+
+    @Test
+    fun speakingPrompts_mergedBatch_hasUniqueIdsAndPhoneticWords() {
+        val arr = JSONObject(context.assets.open("c1_speaking_prompts.json").bufferedReader().use { it.readText() })
+            .getJSONArray("speakingPrompts")
+        val ids = (0 until arr.length()).map { arr.getJSONObject(it).getString("id") }
+        assertEquals(62, ids.size)
+        assertEquals(ids.size, ids.toSet().size)
+        (0 until arr.length()).map { arr.getJSONObject(it) }.forEach {
+            assertTrue(it.getString("id"), it.getJSONArray("phoneticFocusWords").length() > 0)
+        }
+    }
 }
