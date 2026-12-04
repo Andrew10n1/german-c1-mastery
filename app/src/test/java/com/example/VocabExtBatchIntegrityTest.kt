@@ -20,17 +20,17 @@ class VocabExtBatchIntegrityTest {
 
     @Test
     fun allBatches_haveNoDuplicateIdsOrExpressionsAcrossBatches() {
-        val all = listOf("c1_vocab_ext_001.json", "c1_vocab_ext_002.json").flatMap { n ->
+        val all = listOf("c1_vocab_ext_001.json", "c1_vocab_ext_002.json", "c1_vocab_ext_B001.json").flatMap { n ->
             val a = batch(n); (0 until a.length()).map { a.getJSONObject(it) }
         }
-        assertEquals(317, all.size)
+        assertEquals(499, all.size)
         assertEquals(all.size, all.map { it.getString("id") }.toSet().size)
         assertEquals(all.size, all.map { it.getString("expression").trim().lowercase() }.toSet().size)
     }
 
     @Test
     fun batch002_isWellFormed() {
-        val arr = batch("c1_vocab_ext_002.json")
+        val arr = batch("c1_vocab_ext_002.json", "c1_vocab_ext_B001.json")
         assertEquals(197, arr.length())
         (0 until arr.length()).map { arr.getJSONObject(it) }.forEach { c ->
             val id = c.getString("id")
