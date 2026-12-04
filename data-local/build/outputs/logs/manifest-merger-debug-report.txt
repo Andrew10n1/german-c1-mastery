@@ -1,0 +1,16 @@
+-- Merging decision tree log ---
+manifest
+ADDED from /home/sandbox/work/repo/data-local/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest7637737118079806015.xml:2:13-83
+INJECTED from /home/sandbox/work/repo/data-local/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest7637737118079806015.xml:2:13-83
+	package
+		INJECTED from /home/sandbox/work/repo/data-local/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest7637737118079806015.xml
+	xmlns:android
+		ADDED from /home/sandbox/work/repo/data-local/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest7637737118079806015.xml:2:23-81
+uses-sdk
+INJECTED from /home/sandbox/work/repo/data-local/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest7637737118079806015.xml reason: use-sdk injection requested
+INJECTED from /home/sandbox/work/repo/data-local/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest7637737118079806015.xml
+INJECTED from /home/sandbox/work/repo/data-local/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest7637737118079806015.xml
+	android:targetSdkVersion
+		INJECTED from /home/sandbox/work/repo/data-local/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest7637737118079806015.xml
+	android:minSdkVersion
+		INJECTED from /home/sandbox/work/repo/data-local/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest7637737118079806015.xml
