@@ -994,7 +994,16 @@ fun GermanC1AppRoot(
                             onBack = { audioController.stop(); popOrGoHome() },
                             onSpeak = { script, taskId -> audioController.speakMissionTranscript(script, "exam_$taskId") },
                             onOpenModelltest = { openSubScreen(ROUTE_EXAM_MOCK) },
+                            onOpenModelltestGoethe = { openSubScreen(ROUTE_EXAM_MOCK_GOETHE) },
                         )
+                    }
+
+                    composable(ROUTE_SCHREIBEN_AUFGABEN) {
+                        com.example.ui.screens.SchreibenAufgabenScreen(onBack = { popOrGoHome() })
+                    }
+
+                    composable(ROUTE_EXAM_MOCK_GOETHE) {
+                        com.example.ui.screens.GoetheModelltestScreen(onBack = { popOrGoHome() })
                     }
 
                     composable(ROUTE_EXAM_MOCK) {

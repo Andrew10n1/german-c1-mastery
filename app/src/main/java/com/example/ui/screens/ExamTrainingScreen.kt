@@ -67,6 +67,7 @@ fun ExamTrainingScreen(
     initialSkill: ExamTaskSkill = ExamTaskSkill.LESEN,
     initialTaskId: String? = null,
     onOpenModelltest: (() -> Unit)? = null,
+    onOpenModelltestGoethe: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -95,6 +96,14 @@ fun ExamTrainingScreen(
                     ToolTileGrid(
                         tiles = listOf(ToolTile("exam_open_modelltest", "Modelltest", Icons.Rounded.Assignment, "Ganze Prüfung, 4 Fertigkeiten")),
                         onClick = { onOpenModelltest() },
+                        columns = 1
+                    )
+                    Spacer(Modifier.height(20.dp))
+                }
+                if (onOpenModelltestGoethe != null) {
+                    ToolTileGrid(
+                        tiles = listOf(ToolTile("exam_open_modelltest_goethe", "Modelltest nach Goethe-Aufbau", Icons.Rounded.Assignment, "Lesen 3 Aufgaben, Schreiben 2, Sprechen 2")),
+                        onClick = { onOpenModelltestGoethe() },
                         columns = 1
                     )
                     Spacer(Modifier.height(20.dp))

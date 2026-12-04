@@ -1,0 +1,2055 @@
+[
+ {
+  "id": "schreiben_c1_01",
+  "format": "FORUMSBEITRAG",
+  "topicDe": "Vier-Tage-Woche",
+  "situationDe": "In einem Online-Forum einer Wochenzeitung läuft eine Diskussion über die Vier-Tage-Woche.",
+  "leitpunkteDe": [
+   "Vorteile für Beschäftigte",
+   "mögliche Folgen für Unternehmen",
+   "Ihre eigene Erfahrung oder Erwartung",
+   "Begründen Sie Ihre Meinung mit einem Beispiel",
+   "Schließen Sie mit einer Schlussfolgerung oder einem Appell"
+  ],
+  "minWords": 200,
+  "targetWords": "200-250",
+  "taskDe": "Schreiben Sie einen Beitrag für das Forum und gehen Sie auf die folgenden Punkte ein.",
+  "register": "halbformell",
+  "criteria": [
+   {
+    "key": "aufgabenerfuellung",
+    "labelDe": "Erfüllung der Aufgabe",
+    "maxPoints": 5,
+    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+   },
+   {
+    "key": "kohaerenz",
+    "labelDe": "Kohärenz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Text hat einen klaren Aufbau; Absätze und Konnektoren verbinden die Gedanken."
+   },
+   {
+    "key": "wortschatz",
+    "labelDe": "Wortschatz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Wortschatz ist breit, genau und dem Thema angemessen."
+   },
+   {
+    "key": "strukturen",
+    "labelDe": "Strukturen",
+    "maxPoints": 5,
+    "descriptorDe": "Komplexe Satzstrukturen werden überwiegend korrekt verwendet."
+   }
+  ],
+  "modelAnswer": null,
+  "label": "written by Instinct, not human-reviewed",
+  "level": "C1 (intended, uncalibrated)",
+  "license": "own work for the app, no third-party text",
+  "sourceNote": "Format follows the public Goethe-Zertifikat C1 Schreiben structure (Beitrag / formeller Brief); no exam text copied.",
+  "inputDe": "Wer vier Tage arbeitet, ist nicht faul, sondern oft konzentrierter.",
+  "inputNote": "input sentence written by Instinct, not a quote, not human-reviewed",
+  "registerNote": "'halbformell' is an app-internal label, not an exam term"
+ },
+ {
+  "id": "schreiben_c1_02",
+  "format": "FORUMSBEITRAG",
+  "topicDe": "Homeoffice",
+  "situationDe": "Ein Karriereportal fragt seine Leser, ob Homeoffice zum Normalfall werden soll.",
+  "leitpunkteDe": [
+   "Auswirkungen auf Teamarbeit",
+   "Auswirkungen auf das Privatleben",
+   "Ihre Empfehlung an Arbeitgeber",
+   "Begründen Sie Ihre Meinung mit einem Beispiel",
+   "Schließen Sie mit einer Schlussfolgerung oder einem Appell"
+  ],
+  "minWords": 200,
+  "targetWords": "200-250",
+  "taskDe": "Schreiben Sie einen Beitrag für das Forum und gehen Sie auf die folgenden Punkte ein.",
+  "register": "halbformell",
+  "criteria": [
+   {
+    "key": "aufgabenerfuellung",
+    "labelDe": "Erfüllung der Aufgabe",
+    "maxPoints": 5,
+    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+   },
+   {
+    "key": "kohaerenz",
+    "labelDe": "Kohärenz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Text hat einen klaren Aufbau; Absätze und Konnektoren verbinden die Gedanken."
+   },
+   {
+    "key": "wortschatz",
+    "labelDe": "Wortschatz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Wortschatz ist breit, genau und dem Thema angemessen."
+   },
+   {
+    "key": "strukturen",
+    "labelDe": "Strukturen",
+    "maxPoints": 5,
+    "descriptorDe": "Komplexe Satzstrukturen werden überwiegend korrekt verwendet."
+   }
+  ],
+  "modelAnswer": null,
+  "label": "written by Instinct, not human-reviewed",
+  "level": "C1 (intended, uncalibrated)",
+  "license": "own work for the app, no third-party text",
+  "sourceNote": "Format follows the public Goethe-Zertifikat C1 Schreiben structure (Beitrag / formeller Brief); no exam text copied.",
+  "inputDe": "Das Büro ist nicht tot, aber es muss sich neu beweisen.",
+  "inputNote": "input sentence written by Instinct, not a quote, not human-reviewed",
+  "registerNote": "'halbformell' is an app-internal label, not an exam term"
+ },
+ {
+  "id": "schreiben_c1_03",
+  "format": "FORUMSBEITRAG",
+  "topicDe": "Autofreie Innenstädte",
+  "situationDe": "Eine Stadt plant eine autofreie Innenstadt. Auf der Website der Stadt können Bürger Beiträge schreiben.",
+  "leitpunkteDe": [
+   "Folgen für den Handel",
+   "Folgen für die Umwelt",
+   "Ihre Haltung zu dem Plan",
+   "Begründen Sie Ihre Meinung mit einem Beispiel",
+   "Schließen Sie mit einer Schlussfolgerung oder einem Appell"
+  ],
+  "minWords": 200,
+  "targetWords": "200-250",
+  "taskDe": "Schreiben Sie einen Beitrag für das Forum und gehen Sie auf die folgenden Punkte ein.",
+  "register": "halbformell",
+  "criteria": [
+   {
+    "key": "aufgabenerfuellung",
+    "labelDe": "Erfüllung der Aufgabe",
+    "maxPoints": 5,
+    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+   },
+   {
+    "key": "kohaerenz",
+    "labelDe": "Kohärenz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Text hat einen klaren Aufbau; Absätze und Konnektoren verbinden die Gedanken."
+   },
+   {
+    "key": "wortschatz",
+    "labelDe": "Wortschatz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Wortschatz ist breit, genau und dem Thema angemessen."
+   },
+   {
+    "key": "strukturen",
+    "labelDe": "Strukturen",
+    "maxPoints": 5,
+    "descriptorDe": "Komplexe Satzstrukturen werden überwiegend korrekt verwendet."
+   }
+  ],
+  "modelAnswer": null,
+  "label": "written by Instinct, not human-reviewed",
+  "level": "C1 (intended, uncalibrated)",
+  "license": "own work for the app, no third-party text",
+  "sourceNote": "Format follows the public Goethe-Zertifikat C1 Schreiben structure (Beitrag / formeller Brief); no exam text copied.",
+  "inputDe": "Eine Innenstadt gehört denen, die sich darin aufhalten, nicht denen, die durchfahren.",
+  "inputNote": "input sentence written by Instinct, not a quote, not human-reviewed",
+  "registerNote": "'halbformell' is an app-internal label, not an exam term"
+ },
+ {
+  "id": "schreiben_c1_04",
+  "format": "FORUMSBEITRAG",
+  "topicDe": "Social Media und Jugendliche",
+  "situationDe": "Ein Elternmagazin diskutiert ein Mindestalter für soziale Netzwerke.",
+  "leitpunkteDe": [
+   "Risiken für Jugendliche",
+   "Chancen digitaler Teilhabe",
+   "Ihr Vorschlag für eine Regelung",
+   "Begründen Sie Ihre Meinung mit einem Beispiel",
+   "Schließen Sie mit einer Schlussfolgerung oder einem Appell"
+  ],
+  "minWords": 200,
+  "targetWords": "200-250",
+  "taskDe": "Schreiben Sie einen Beitrag für das Forum und gehen Sie auf die folgenden Punkte ein.",
+  "register": "halbformell",
+  "criteria": [
+   {
+    "key": "aufgabenerfuellung",
+    "labelDe": "Erfüllung der Aufgabe",
+    "maxPoints": 5,
+    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+   },
+   {
+    "key": "kohaerenz",
+    "labelDe": "Kohärenz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Text hat einen klaren Aufbau; Absätze und Konnektoren verbinden die Gedanken."
+   },
+   {
+    "key": "wortschatz",
+    "labelDe": "Wortschatz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Wortschatz ist breit, genau und dem Thema angemessen."
+   },
+   {
+    "key": "strukturen",
+    "labelDe": "Strukturen",
+    "maxPoints": 5,
+    "descriptorDe": "Komplexe Satzstrukturen werden überwiegend korrekt verwendet."
+   }
+  ],
+  "modelAnswer": null,
+  "label": "written by Instinct, not human-reviewed",
+  "level": "C1 (intended, uncalibrated)",
+  "license": "own work for the app, no third-party text",
+  "sourceNote": "Format follows the public Goethe-Zertifikat C1 Schreiben structure (Beitrag / formeller Brief); no exam text copied.",
+  "inputDe": "Verbote lösen selten ein Problem, das im Alltag der Jugendlichen entsteht.",
+  "inputNote": "input sentence written by Instinct, not a quote, not human-reviewed",
+  "registerNote": "'halbformell' is an app-internal label, not an exam term"
+ },
+ {
+  "id": "schreiben_c1_05",
+  "format": "FORUMSBEITRAG",
+  "topicDe": "Ehrenamt",
+  "situationDe": "Eine Stiftung sammelt Meinungen zur Frage, wie man mehr Menschen für ein Ehrenamt gewinnt.",
+  "leitpunkteDe": [
+   "Gründe für fehlendes Engagement",
+   "Anreize, die Sie sinnvoll finden",
+   "ein Beispiel aus Ihrem Umfeld",
+   "Begründen Sie Ihre Meinung mit einem Beispiel",
+   "Schließen Sie mit einer Schlussfolgerung oder einem Appell"
+  ],
+  "minWords": 200,
+  "targetWords": "200-250",
+  "taskDe": "Schreiben Sie einen Beitrag für das Forum und gehen Sie auf die folgenden Punkte ein.",
+  "register": "halbformell",
+  "criteria": [
+   {
+    "key": "aufgabenerfuellung",
+    "labelDe": "Erfüllung der Aufgabe",
+    "maxPoints": 5,
+    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+   },
+   {
+    "key": "kohaerenz",
+    "labelDe": "Kohärenz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Text hat einen klaren Aufbau; Absätze und Konnektoren verbinden die Gedanken."
+   },
+   {
+    "key": "wortschatz",
+    "labelDe": "Wortschatz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Wortschatz ist breit, genau und dem Thema angemessen."
+   },
+   {
+    "key": "strukturen",
+    "labelDe": "Strukturen",
+    "maxPoints": 5,
+    "descriptorDe": "Komplexe Satzstrukturen werden überwiegend korrekt verwendet."
+   }
+  ],
+  "modelAnswer": null,
+  "label": "written by Instinct, not human-reviewed",
+  "level": "C1 (intended, uncalibrated)",
+  "license": "own work for the app, no third-party text",
+  "sourceNote": "Format follows the public Goethe-Zertifikat C1 Schreiben structure (Beitrag / formeller Brief); no exam text copied.",
+  "inputDe": "Ohne Ehrenamt würde vieles, was wir selbstverständlich finden, schlicht nicht stattfinden.",
+  "inputNote": "input sentence written by Instinct, not a quote, not human-reviewed",
+  "registerNote": "'halbformell' is an app-internal label, not an exam term"
+ },
+ {
+  "id": "schreiben_c1_06",
+  "format": "FORUMSBEITRAG",
+  "topicDe": "Fremdsprachen in der Grundschule",
+  "situationDe": "Ein Bildungsportal fragt, ob Fremdsprachen schon in der ersten Klasse beginnen sollen.",
+  "leitpunkteDe": [
+   "Vorteile eines frühen Beginns",
+   "mögliche Überforderung",
+   "Ihre Position",
+   "Begründen Sie Ihre Meinung mit einem Beispiel",
+   "Schließen Sie mit einer Schlussfolgerung oder einem Appell"
+  ],
+  "minWords": 200,
+  "targetWords": "200-250",
+  "taskDe": "Schreiben Sie einen Beitrag für das Forum und gehen Sie auf die folgenden Punkte ein.",
+  "register": "halbformell",
+  "criteria": [
+   {
+    "key": "aufgabenerfuellung",
+    "labelDe": "Erfüllung der Aufgabe",
+    "maxPoints": 5,
+    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+   },
+   {
+    "key": "kohaerenz",
+    "labelDe": "Kohärenz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Text hat einen klaren Aufbau; Absätze und Konnektoren verbinden die Gedanken."
+   },
+   {
+    "key": "wortschatz",
+    "labelDe": "Wortschatz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Wortschatz ist breit, genau und dem Thema angemessen."
+   },
+   {
+    "key": "strukturen",
+    "labelDe": "Strukturen",
+    "maxPoints": 5,
+    "descriptorDe": "Komplexe Satzstrukturen werden überwiegend korrekt verwendet."
+   }
+  ],
+  "modelAnswer": null,
+  "label": "written by Instinct, not human-reviewed",
+  "level": "C1 (intended, uncalibrated)",
+  "license": "own work for the app, no third-party text",
+  "sourceNote": "Format follows the public Goethe-Zertifikat C1 Schreiben structure (Beitrag / formeller Brief); no exam text copied.",
+  "inputDe": "Kinder lernen Sprachen spielerisch, aber nur, wenn man ihnen Zeit lässt.",
+  "inputNote": "input sentence written by Instinct, not a quote, not human-reviewed",
+  "registerNote": "'halbformell' is an app-internal label, not an exam term"
+ },
+ {
+  "id": "schreiben_c1_07",
+  "format": "FORUMSBEITRAG",
+  "topicDe": "Künstliche Intelligenz im Studium",
+  "situationDe": "Eine Universität diskutiert den Einsatz von KI-Werkzeugen bei Hausarbeiten.",
+  "leitpunkteDe": [
+   "Nutzen für Studierende",
+   "Probleme bei der Bewertung",
+   "Ihre Regel für den Umgang",
+   "Begründen Sie Ihre Meinung mit einem Beispiel",
+   "Schließen Sie mit einer Schlussfolgerung oder einem Appell"
+  ],
+  "minWords": 200,
+  "targetWords": "200-250",
+  "taskDe": "Schreiben Sie einen Beitrag für das Forum und gehen Sie auf die folgenden Punkte ein.",
+  "register": "halbformell",
+  "criteria": [
+   {
+    "key": "aufgabenerfuellung",
+    "labelDe": "Erfüllung der Aufgabe",
+    "maxPoints": 5,
+    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+   },
+   {
+    "key": "kohaerenz",
+    "labelDe": "Kohärenz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Text hat einen klaren Aufbau; Absätze und Konnektoren verbinden die Gedanken."
+   },
+   {
+    "key": "wortschatz",
+    "labelDe": "Wortschatz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Wortschatz ist breit, genau und dem Thema angemessen."
+   },
+   {
+    "key": "strukturen",
+    "labelDe": "Strukturen",
+    "maxPoints": 5,
+    "descriptorDe": "Komplexe Satzstrukturen werden überwiegend korrekt verwendet."
+   }
+  ],
+  "modelAnswer": null,
+  "label": "written by Instinct, not human-reviewed",
+  "level": "C1 (intended, uncalibrated)",
+  "license": "own work for the app, no third-party text",
+  "sourceNote": "Format follows the public Goethe-Zertifikat C1 Schreiben structure (Beitrag / formeller Brief); no exam text copied.",
+  "inputDe": "Ein Werkzeug ist nur so gut wie die Fragen, die man ihm stellt.",
+  "inputNote": "input sentence written by Instinct, not a quote, not human-reviewed",
+  "registerNote": "'halbformell' is an app-internal label, not an exam term"
+ },
+ {
+  "id": "schreiben_c1_08",
+  "format": "FORUMSBEITRAG",
+  "topicDe": "Bargeld",
+  "situationDe": "Ein Verbrauchermagazin fragt, ob man das Bargeld abschaffen sollte.",
+  "leitpunkteDe": [
+   "Vorteile des bargeldlosen Zahlens",
+   "Risiken, etwa für ältere Menschen",
+   "Ihre persönliche Gewohnheit",
+   "Begründen Sie Ihre Meinung mit einem Beispiel",
+   "Schließen Sie mit einer Schlussfolgerung oder einem Appell"
+  ],
+  "minWords": 200,
+  "targetWords": "200-250",
+  "taskDe": "Schreiben Sie einen Beitrag für das Forum und gehen Sie auf die folgenden Punkte ein.",
+  "register": "halbformell",
+  "criteria": [
+   {
+    "key": "aufgabenerfuellung",
+    "labelDe": "Erfüllung der Aufgabe",
+    "maxPoints": 5,
+    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+   },
+   {
+    "key": "kohaerenz",
+    "labelDe": "Kohärenz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Text hat einen klaren Aufbau; Absätze und Konnektoren verbinden die Gedanken."
+   },
+   {
+    "key": "wortschatz",
+    "labelDe": "Wortschatz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Wortschatz ist breit, genau und dem Thema angemessen."
+   },
+   {
+    "key": "strukturen",
+    "labelDe": "Strukturen",
+    "maxPoints": 5,
+    "descriptorDe": "Komplexe Satzstrukturen werden überwiegend korrekt verwendet."
+   }
+  ],
+  "modelAnswer": null,
+  "label": "written by Instinct, not human-reviewed",
+  "level": "C1 (intended, uncalibrated)",
+  "license": "own work for the app, no third-party text",
+  "sourceNote": "Format follows the public Goethe-Zertifikat C1 Schreiben structure (Beitrag / formeller Brief); no exam text copied.",
+  "inputDe": "Bargeld ist gedruckte Freiheit, sagen die einen. Für andere ist es ein Relikt.",
+  "inputNote": "input sentence written by Instinct, not a quote, not human-reviewed",
+  "registerNote": "'halbformell' is an app-internal label, not an exam term"
+ },
+ {
+  "id": "schreiben_c1_09",
+  "format": "FORUMSBEITRAG",
+  "topicDe": "Fleischkonsum",
+  "situationDe": "Ein Ernährungsblog diskutiert eine Steuer auf Fleisch.",
+  "leitpunkteDe": [
+   "Argumente für die Steuer",
+   "Argumente dagegen",
+   "Ihre Einschätzung der Wirkung",
+   "Begründen Sie Ihre Meinung mit einem Beispiel",
+   "Schließen Sie mit einer Schlussfolgerung oder einem Appell"
+  ],
+  "minWords": 200,
+  "targetWords": "200-250",
+  "taskDe": "Schreiben Sie einen Beitrag für das Forum und gehen Sie auf die folgenden Punkte ein.",
+  "register": "halbformell",
+  "criteria": [
+   {
+    "key": "aufgabenerfuellung",
+    "labelDe": "Erfüllung der Aufgabe",
+    "maxPoints": 5,
+    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+   },
+   {
+    "key": "kohaerenz",
+    "labelDe": "Kohärenz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Text hat einen klaren Aufbau; Absätze und Konnektoren verbinden die Gedanken."
+   },
+   {
+    "key": "wortschatz",
+    "labelDe": "Wortschatz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Wortschatz ist breit, genau und dem Thema angemessen."
+   },
+   {
+    "key": "strukturen",
+    "labelDe": "Strukturen",
+    "maxPoints": 5,
+    "descriptorDe": "Komplexe Satzstrukturen werden überwiegend korrekt verwendet."
+   }
+  ],
+  "modelAnswer": null,
+  "label": "written by Instinct, not human-reviewed",
+  "level": "C1 (intended, uncalibrated)",
+  "license": "own work for the app, no third-party text",
+  "sourceNote": "Format follows the public Goethe-Zertifikat C1 Schreiben structure (Beitrag / formeller Brief); no exam text copied.",
+  "inputDe": "Was auf dem Teller landet, ist längst keine reine Privatsache mehr.",
+  "inputNote": "input sentence written by Instinct, not a quote, not human-reviewed",
+  "registerNote": "'halbformell' is an app-internal label, not an exam term"
+ },
+ {
+  "id": "schreiben_c1_10",
+  "format": "FORUMSBEITRAG",
+  "topicDe": "Work-Life-Balance",
+  "situationDe": "Eine Zeitschrift für junge Berufstätige fragt, ob Karriere heute weniger wichtig ist als Freizeit.",
+  "leitpunkteDe": [
+   "Wandel der Werte",
+   "Folgen für die Wirtschaft",
+   "Ihre eigene Gewichtung",
+   "Begründen Sie Ihre Meinung mit einem Beispiel",
+   "Schließen Sie mit einer Schlussfolgerung oder einem Appell"
+  ],
+  "minWords": 200,
+  "targetWords": "200-250",
+  "taskDe": "Schreiben Sie einen Beitrag für das Forum und gehen Sie auf die folgenden Punkte ein.",
+  "register": "halbformell",
+  "criteria": [
+   {
+    "key": "aufgabenerfuellung",
+    "labelDe": "Erfüllung der Aufgabe",
+    "maxPoints": 5,
+    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+   },
+   {
+    "key": "kohaerenz",
+    "labelDe": "Kohärenz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Text hat einen klaren Aufbau; Absätze und Konnektoren verbinden die Gedanken."
+   },
+   {
+    "key": "wortschatz",
+    "labelDe": "Wortschatz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Wortschatz ist breit, genau und dem Thema angemessen."
+   },
+   {
+    "key": "strukturen",
+    "labelDe": "Strukturen",
+    "maxPoints": 5,
+    "descriptorDe": "Komplexe Satzstrukturen werden überwiegend korrekt verwendet."
+   }
+  ],
+  "modelAnswer": null,
+  "label": "written by Instinct, not human-reviewed",
+  "level": "C1 (intended, uncalibrated)",
+  "license": "own work for the app, no third-party text",
+  "sourceNote": "Format follows the public Goethe-Zertifikat C1 Schreiben structure (Beitrag / formeller Brief); no exam text copied.",
+  "inputDe": "Viele junge Beschäftigte fragen nicht mehr, wie viel sie verdienen, sondern wie sie leben.",
+  "inputNote": "input sentence written by Instinct, not a quote, not human-reviewed",
+  "registerNote": "'halbformell' is an app-internal label, not an exam term"
+ },
+ {
+  "id": "schreiben_c1_11",
+  "format": "FORUMSBEITRAG",
+  "topicDe": "Tourismus und Heimatorte",
+  "situationDe": "Ein Reiseforum diskutiert Besucherbegrenzungen in beliebten Orten.",
+  "leitpunkteDe": [
+   "Belastung für Einheimische",
+   "wirtschaftliche Bedeutung",
+   "mögliche Maßnahmen",
+   "Begründen Sie Ihre Meinung mit einem Beispiel",
+   "Schließen Sie mit einer Schlussfolgerung oder einem Appell"
+  ],
+  "minWords": 200,
+  "targetWords": "200-250",
+  "taskDe": "Schreiben Sie einen Beitrag für das Forum und gehen Sie auf die folgenden Punkte ein.",
+  "register": "halbformell",
+  "criteria": [
+   {
+    "key": "aufgabenerfuellung",
+    "labelDe": "Erfüllung der Aufgabe",
+    "maxPoints": 5,
+    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+   },
+   {
+    "key": "kohaerenz",
+    "labelDe": "Kohärenz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Text hat einen klaren Aufbau; Absätze und Konnektoren verbinden die Gedanken."
+   },
+   {
+    "key": "wortschatz",
+    "labelDe": "Wortschatz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Wortschatz ist breit, genau und dem Thema angemessen."
+   },
+   {
+    "key": "strukturen",
+    "labelDe": "Strukturen",
+    "maxPoints": 5,
+    "descriptorDe": "Komplexe Satzstrukturen werden überwiegend korrekt verwendet."
+   }
+  ],
+  "modelAnswer": null,
+  "label": "written by Instinct, not human-reviewed",
+  "level": "C1 (intended, uncalibrated)",
+  "license": "own work for the app, no third-party text",
+  "sourceNote": "Format follows the public Goethe-Zertifikat C1 Schreiben structure (Beitrag / formeller Brief); no exam text copied.",
+  "inputDe": "Wo alle hinwollen, will bald niemand mehr wohnen.",
+  "inputNote": "input sentence written by Instinct, not a quote, not human-reviewed",
+  "registerNote": "'halbformell' is an app-internal label, not an exam term"
+ },
+ {
+  "id": "schreiben_c1_12",
+  "format": "FORUMSBEITRAG",
+  "topicDe": "Lebenslanges Lernen",
+  "situationDe": "Ein Wirtschaftsmagazin fragt, wer für die Weiterbildung Erwachsener bezahlen soll.",
+  "leitpunkteDe": [
+   "Rolle der Arbeitgeber",
+   "Rolle des Staates",
+   "Ihre Erfahrung mit Weiterbildung",
+   "Begründen Sie Ihre Meinung mit einem Beispiel",
+   "Schließen Sie mit einer Schlussfolgerung oder einem Appell"
+  ],
+  "minWords": 200,
+  "targetWords": "200-250",
+  "taskDe": "Schreiben Sie einen Beitrag für das Forum und gehen Sie auf die folgenden Punkte ein.",
+  "register": "halbformell",
+  "criteria": [
+   {
+    "key": "aufgabenerfuellung",
+    "labelDe": "Erfüllung der Aufgabe",
+    "maxPoints": 5,
+    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+   },
+   {
+    "key": "kohaerenz",
+    "labelDe": "Kohärenz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Text hat einen klaren Aufbau; Absätze und Konnektoren verbinden die Gedanken."
+   },
+   {
+    "key": "wortschatz",
+    "labelDe": "Wortschatz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Wortschatz ist breit, genau und dem Thema angemessen."
+   },
+   {
+    "key": "strukturen",
+    "labelDe": "Strukturen",
+    "maxPoints": 5,
+    "descriptorDe": "Komplexe Satzstrukturen werden überwiegend korrekt verwendet."
+   }
+  ],
+  "modelAnswer": null,
+  "label": "written by Instinct, not human-reviewed",
+  "level": "C1 (intended, uncalibrated)",
+  "license": "own work for the app, no third-party text",
+  "sourceNote": "Format follows the public Goethe-Zertifikat C1 Schreiben structure (Beitrag / formeller Brief); no exam text copied.",
+  "inputDe": "Was man mit zwanzig gelernt hat, reicht mit fünfzig nicht mehr aus.",
+  "inputNote": "input sentence written by Instinct, not a quote, not human-reviewed",
+  "registerNote": "'halbformell' is an app-internal label, not an exam term"
+ },
+ {
+  "id": "schreiben_c1_13",
+  "format": "FORUMSBEITRAG",
+  "topicDe": "Regionale Produkte",
+  "situationDe": "Eine Verbraucherseite fragt, ob regionale Lebensmittel wirklich besser sind.",
+  "leitpunkteDe": [
+   "ökologische Aspekte",
+   "Preis und Verfügbarkeit",
+   "Ihr Kaufverhalten",
+   "Begründen Sie Ihre Meinung mit einem Beispiel",
+   "Schließen Sie mit einer Schlussfolgerung oder einem Appell"
+  ],
+  "minWords": 200,
+  "targetWords": "200-250",
+  "taskDe": "Schreiben Sie einen Beitrag für das Forum und gehen Sie auf die folgenden Punkte ein.",
+  "register": "halbformell",
+  "criteria": [
+   {
+    "key": "aufgabenerfuellung",
+    "labelDe": "Erfüllung der Aufgabe",
+    "maxPoints": 5,
+    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+   },
+   {
+    "key": "kohaerenz",
+    "labelDe": "Kohärenz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Text hat einen klaren Aufbau; Absätze und Konnektoren verbinden die Gedanken."
+   },
+   {
+    "key": "wortschatz",
+    "labelDe": "Wortschatz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Wortschatz ist breit, genau und dem Thema angemessen."
+   },
+   {
+    "key": "strukturen",
+    "labelDe": "Strukturen",
+    "maxPoints": 5,
+    "descriptorDe": "Komplexe Satzstrukturen werden überwiegend korrekt verwendet."
+   }
+  ],
+  "modelAnswer": null,
+  "label": "written by Instinct, not human-reviewed",
+  "level": "C1 (intended, uncalibrated)",
+  "license": "own work for the app, no third-party text",
+  "sourceNote": "Format follows the public Goethe-Zertifikat C1 Schreiben structure (Beitrag / formeller Brief); no exam text copied.",
+  "inputDe": "Nicht alles, was aus der Nähe kommt, ist automatisch besser für die Umwelt.",
+  "inputNote": "input sentence written by Instinct, not a quote, not human-reviewed",
+  "registerNote": "'halbformell' is an app-internal label, not an exam term"
+ },
+ {
+  "id": "schreiben_c1_14",
+  "format": "FORUMSBEITRAG",
+  "topicDe": "Öffentlicher Nahverkehr",
+  "situationDe": "Ein Stadtportal diskutiert ein günstiges Jahresticket für alle.",
+  "leitpunkteDe": [
+   "Nutzen für Pendler",
+   "Finanzierung",
+   "Ihre Bewertung des Vorschlags",
+   "Begründen Sie Ihre Meinung mit einem Beispiel",
+   "Schließen Sie mit einer Schlussfolgerung oder einem Appell"
+  ],
+  "minWords": 200,
+  "targetWords": "200-250",
+  "taskDe": "Schreiben Sie einen Beitrag für das Forum und gehen Sie auf die folgenden Punkte ein.",
+  "register": "halbformell",
+  "criteria": [
+   {
+    "key": "aufgabenerfuellung",
+    "labelDe": "Erfüllung der Aufgabe",
+    "maxPoints": 5,
+    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+   },
+   {
+    "key": "kohaerenz",
+    "labelDe": "Kohärenz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Text hat einen klaren Aufbau; Absätze und Konnektoren verbinden die Gedanken."
+   },
+   {
+    "key": "wortschatz",
+    "labelDe": "Wortschatz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Wortschatz ist breit, genau und dem Thema angemessen."
+   },
+   {
+    "key": "strukturen",
+    "labelDe": "Strukturen",
+    "maxPoints": 5,
+    "descriptorDe": "Komplexe Satzstrukturen werden überwiegend korrekt verwendet."
+   }
+  ],
+  "modelAnswer": null,
+  "label": "written by Instinct, not human-reviewed",
+  "level": "C1 (intended, uncalibrated)",
+  "license": "own work for the app, no third-party text",
+  "sourceNote": "Format follows the public Goethe-Zertifikat C1 Schreiben structure (Beitrag / formeller Brief); no exam text copied.",
+  "inputDe": "Ein Ticket für alle klingt einfach. Die Rechnung dafür ist es nicht.",
+  "inputNote": "input sentence written by Instinct, not a quote, not human-reviewed",
+  "registerNote": "'halbformell' is an app-internal label, not an exam term"
+ },
+ {
+  "id": "schreiben_c1_15",
+  "format": "LESERBRIEF",
+  "topicDe": "Lärm in Wohngebieten",
+  "situationDe": "Sie haben in Ihrer Tageszeitung einen Artikel über zunehmenden Lärm durch Lieferdienste gelesen.",
+  "leitpunkteDe": [
+   "Zustimmung oder Widerspruch zum Artikel",
+   "eigene Beobachtungen",
+   "konkrete Lösungsvorschläge",
+   "Beziehen Sie sich auf einen Punkt des Artikels genau",
+   "Schließen Sie mit einer Aufforderung an die Redaktion oder die Leser"
+  ],
+  "minWords": 200,
+  "targetWords": "200-250",
+  "taskDe": "Schreiben Sie einen Leserbrief an die Redaktion und gehen Sie auf die folgenden Punkte ein.",
+  "register": "formell",
+  "criteria": [
+   {
+    "key": "aufgabenerfuellung",
+    "labelDe": "Erfüllung der Aufgabe",
+    "maxPoints": 5,
+    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+   },
+   {
+    "key": "kohaerenz",
+    "labelDe": "Kohärenz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Text hat einen klaren Aufbau; Absätze und Konnektoren verbinden die Gedanken."
+   },
+   {
+    "key": "wortschatz",
+    "labelDe": "Wortschatz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Wortschatz ist breit, genau und dem Thema angemessen."
+   },
+   {
+    "key": "strukturen",
+    "labelDe": "Strukturen",
+    "maxPoints": 5,
+    "descriptorDe": "Komplexe Satzstrukturen werden überwiegend korrekt verwendet."
+   }
+  ],
+  "modelAnswer": null,
+  "label": "written by Instinct, not human-reviewed",
+  "level": "C1 (intended, uncalibrated)",
+  "license": "own work for the app, no third-party text",
+  "sourceNote": "Format follows the public Goethe-Zertifikat C1 Schreiben structure (Beitrag / formeller Brief); no exam text copied.",
+  "inputDe": "Ruhe ist in der Stadt zu einem Luxusgut geworden.",
+  "inputNote": "input sentence written by Instinct, not a quote, not human-reviewed",
+  "registerNote": "'halbformell' is an app-internal label, not an exam term"
+ },
+ {
+  "id": "schreiben_c1_16",
+  "format": "LESERBRIEF",
+  "topicDe": "Schließung der Stadtbibliothek",
+  "situationDe": "Ihre Zeitung berichtet, dass die Stadtbibliothek ihre Öffnungszeiten stark kürzen soll.",
+  "leitpunkteDe": [
+   "Bedeutung der Bibliothek",
+   "Kritik an der Entscheidung",
+   "Alternativen zum Sparen",
+   "Beziehen Sie sich auf einen Punkt des Artikels genau",
+   "Schließen Sie mit einer Aufforderung an die Redaktion oder die Leser"
+  ],
+  "minWords": 200,
+  "targetWords": "200-250",
+  "taskDe": "Schreiben Sie einen Leserbrief an die Redaktion und gehen Sie auf die folgenden Punkte ein.",
+  "register": "formell",
+  "criteria": [
+   {
+    "key": "aufgabenerfuellung",
+    "labelDe": "Erfüllung der Aufgabe",
+    "maxPoints": 5,
+    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+   },
+   {
+    "key": "kohaerenz",
+    "labelDe": "Kohärenz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Text hat einen klaren Aufbau; Absätze und Konnektoren verbinden die Gedanken."
+   },
+   {
+    "key": "wortschatz",
+    "labelDe": "Wortschatz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Wortschatz ist breit, genau und dem Thema angemessen."
+   },
+   {
+    "key": "strukturen",
+    "labelDe": "Strukturen",
+    "maxPoints": 5,
+    "descriptorDe": "Komplexe Satzstrukturen werden überwiegend korrekt verwendet."
+   }
+  ],
+  "modelAnswer": null,
+  "label": "written by Instinct, not human-reviewed",
+  "level": "C1 (intended, uncalibrated)",
+  "license": "own work for the app, no third-party text",
+  "sourceNote": "Format follows the public Goethe-Zertifikat C1 Schreiben structure (Beitrag / formeller Brief); no exam text copied.",
+  "inputDe": "Eine Bibliothek spart man nicht weg, ohne dass es jemand merkt.",
+  "inputNote": "input sentence written by Instinct, not a quote, not human-reviewed",
+  "registerNote": "'halbformell' is an app-internal label, not an exam term"
+ },
+ {
+  "id": "schreiben_c1_17",
+  "format": "LESERBRIEF",
+  "topicDe": "Schulessen",
+  "situationDe": "Ein Artikel kritisiert die Qualität des Schulessens.",
+  "leitpunkteDe": [
+   "Ihre Sicht auf die Kritik",
+   "Zuständigkeit von Eltern und Schule",
+   "Verbesserungsvorschläge",
+   "Beziehen Sie sich auf einen Punkt des Artikels genau",
+   "Schließen Sie mit einer Aufforderung an die Redaktion oder die Leser"
+  ],
+  "minWords": 200,
+  "targetWords": "200-250",
+  "taskDe": "Schreiben Sie einen Leserbrief an die Redaktion und gehen Sie auf die folgenden Punkte ein.",
+  "register": "formell",
+  "criteria": [
+   {
+    "key": "aufgabenerfuellung",
+    "labelDe": "Erfüllung der Aufgabe",
+    "maxPoints": 5,
+    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+   },
+   {
+    "key": "kohaerenz",
+    "labelDe": "Kohärenz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Text hat einen klaren Aufbau; Absätze und Konnektoren verbinden die Gedanken."
+   },
+   {
+    "key": "wortschatz",
+    "labelDe": "Wortschatz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Wortschatz ist breit, genau und dem Thema angemessen."
+   },
+   {
+    "key": "strukturen",
+    "labelDe": "Strukturen",
+    "maxPoints": 5,
+    "descriptorDe": "Komplexe Satzstrukturen werden überwiegend korrekt verwendet."
+   }
+  ],
+  "modelAnswer": null,
+  "label": "written by Instinct, not human-reviewed",
+  "level": "C1 (intended, uncalibrated)",
+  "license": "own work for the app, no third-party text",
+  "sourceNote": "Format follows the public Goethe-Zertifikat C1 Schreiben structure (Beitrag / formeller Brief); no exam text copied.",
+  "inputDe": "Ein Kind, das hungrig lernt, lernt schlechter.",
+  "inputNote": "input sentence written by Instinct, not a quote, not human-reviewed",
+  "registerNote": "'halbformell' is an app-internal label, not an exam term"
+ },
+ {
+  "id": "schreiben_c1_18",
+  "format": "LESERBRIEF",
+  "topicDe": "Radwege",
+  "situationDe": "Eine Zeitung berichtet über fehlende Radwege in Ihrer Stadt.",
+  "leitpunkteDe": [
+   "Sicherheit der Radfahrer",
+   "Konflikte mit Autofahrern",
+   "Ihre Forderung an die Stadt",
+   "Beziehen Sie sich auf einen Punkt des Artikels genau",
+   "Schließen Sie mit einer Aufforderung an die Redaktion oder die Leser"
+  ],
+  "minWords": 200,
+  "targetWords": "200-250",
+  "taskDe": "Schreiben Sie einen Leserbrief an die Redaktion und gehen Sie auf die folgenden Punkte ein.",
+  "register": "formell",
+  "criteria": [
+   {
+    "key": "aufgabenerfuellung",
+    "labelDe": "Erfüllung der Aufgabe",
+    "maxPoints": 5,
+    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+   },
+   {
+    "key": "kohaerenz",
+    "labelDe": "Kohärenz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Text hat einen klaren Aufbau; Absätze und Konnektoren verbinden die Gedanken."
+   },
+   {
+    "key": "wortschatz",
+    "labelDe": "Wortschatz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Wortschatz ist breit, genau und dem Thema angemessen."
+   },
+   {
+    "key": "strukturen",
+    "labelDe": "Strukturen",
+    "maxPoints": 5,
+    "descriptorDe": "Komplexe Satzstrukturen werden überwiegend korrekt verwendet."
+   }
+  ],
+  "modelAnswer": null,
+  "label": "written by Instinct, not human-reviewed",
+  "level": "C1 (intended, uncalibrated)",
+  "license": "own work for the app, no third-party text",
+  "sourceNote": "Format follows the public Goethe-Zertifikat C1 Schreiben structure (Beitrag / formeller Brief); no exam text copied.",
+  "inputDe": "Wer auf dem Rad unterwegs ist, braucht keine Mutprobe, sondern einen sicheren Weg.",
+  "inputNote": "input sentence written by Instinct, not a quote, not human-reviewed",
+  "registerNote": "'halbformell' is an app-internal label, not an exam term"
+ },
+ {
+  "id": "schreiben_c1_19",
+  "format": "LESERBRIEF",
+  "topicDe": "Pflegeberufe",
+  "situationDe": "Ein Artikel beschreibt den Mangel an Pflegekräften.",
+  "leitpunkteDe": [
+   "Gründe für den Mangel",
+   "Verantwortung der Politik",
+   "Ihr Vorschlag",
+   "Beziehen Sie sich auf einen Punkt des Artikels genau",
+   "Schließen Sie mit einer Aufforderung an die Redaktion oder die Leser"
+  ],
+  "minWords": 200,
+  "targetWords": "200-250",
+  "taskDe": "Schreiben Sie einen Leserbrief an die Redaktion und gehen Sie auf die folgenden Punkte ein.",
+  "register": "formell",
+  "criteria": [
+   {
+    "key": "aufgabenerfuellung",
+    "labelDe": "Erfüllung der Aufgabe",
+    "maxPoints": 5,
+    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+   },
+   {
+    "key": "kohaerenz",
+    "labelDe": "Kohärenz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Text hat einen klaren Aufbau; Absätze und Konnektoren verbinden die Gedanken."
+   },
+   {
+    "key": "wortschatz",
+    "labelDe": "Wortschatz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Wortschatz ist breit, genau und dem Thema angemessen."
+   },
+   {
+    "key": "strukturen",
+    "labelDe": "Strukturen",
+    "maxPoints": 5,
+    "descriptorDe": "Komplexe Satzstrukturen werden überwiegend korrekt verwendet."
+   }
+  ],
+  "modelAnswer": null,
+  "label": "written by Instinct, not human-reviewed",
+  "level": "C1 (intended, uncalibrated)",
+  "license": "own work for the app, no third-party text",
+  "sourceNote": "Format follows the public Goethe-Zertifikat C1 Schreiben structure (Beitrag / formeller Brief); no exam text copied.",
+  "inputDe": "Der Mangel an Pflegekräften ist kein Zukunftsproblem mehr, er ist Alltag.",
+  "inputNote": "input sentence written by Instinct, not a quote, not human-reviewed",
+  "registerNote": "'halbformell' is an app-internal label, not an exam term"
+ },
+ {
+  "id": "schreiben_c1_20",
+  "format": "LESERBRIEF",
+  "topicDe": "Wohnungsnot",
+  "situationDe": "Eine Zeitung diskutiert steigende Mieten für Studierende.",
+  "leitpunkteDe": [
+   "Folgen für Studierende",
+   "Rolle der Hochschulen",
+   "Ihre Lösung",
+   "Beziehen Sie sich auf einen Punkt des Artikels genau",
+   "Schließen Sie mit einer Aufforderung an die Redaktion oder die Leser"
+  ],
+  "minWords": 200,
+  "targetWords": "200-250",
+  "taskDe": "Schreiben Sie einen Leserbrief an die Redaktion und gehen Sie auf die folgenden Punkte ein.",
+  "register": "formell",
+  "criteria": [
+   {
+    "key": "aufgabenerfuellung",
+    "labelDe": "Erfüllung der Aufgabe",
+    "maxPoints": 5,
+    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+   },
+   {
+    "key": "kohaerenz",
+    "labelDe": "Kohärenz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Text hat einen klaren Aufbau; Absätze und Konnektoren verbinden die Gedanken."
+   },
+   {
+    "key": "wortschatz",
+    "labelDe": "Wortschatz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Wortschatz ist breit, genau und dem Thema angemessen."
+   },
+   {
+    "key": "strukturen",
+    "labelDe": "Strukturen",
+    "maxPoints": 5,
+    "descriptorDe": "Komplexe Satzstrukturen werden überwiegend korrekt verwendet."
+   }
+  ],
+  "modelAnswer": null,
+  "label": "written by Instinct, not human-reviewed",
+  "level": "C1 (intended, uncalibrated)",
+  "license": "own work for the app, no third-party text",
+  "sourceNote": "Format follows the public Goethe-Zertifikat C1 Schreiben structure (Beitrag / formeller Brief); no exam text copied.",
+  "inputDe": "Studieren kann man nur dort, wo man auch wohnen kann.",
+  "inputNote": "input sentence written by Instinct, not a quote, not human-reviewed",
+  "registerNote": "'halbformell' is an app-internal label, not an exam term"
+ },
+ {
+  "id": "schreiben_c1_21",
+  "format": "LESERBRIEF",
+  "topicDe": "Plastikverpackungen",
+  "situationDe": "Ein Artikel fordert ein Verbot von Einwegplastik im Supermarkt.",
+  "leitpunkteDe": [
+   "Ihre Haltung",
+   "Rolle der Verbraucher",
+   "Verantwortung der Hersteller",
+   "Beziehen Sie sich auf einen Punkt des Artikels genau",
+   "Schließen Sie mit einer Aufforderung an die Redaktion oder die Leser"
+  ],
+  "minWords": 200,
+  "targetWords": "200-250",
+  "taskDe": "Schreiben Sie einen Leserbrief an die Redaktion und gehen Sie auf die folgenden Punkte ein.",
+  "register": "formell",
+  "criteria": [
+   {
+    "key": "aufgabenerfuellung",
+    "labelDe": "Erfüllung der Aufgabe",
+    "maxPoints": 5,
+    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+   },
+   {
+    "key": "kohaerenz",
+    "labelDe": "Kohärenz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Text hat einen klaren Aufbau; Absätze und Konnektoren verbinden die Gedanken."
+   },
+   {
+    "key": "wortschatz",
+    "labelDe": "Wortschatz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Wortschatz ist breit, genau und dem Thema angemessen."
+   },
+   {
+    "key": "strukturen",
+    "labelDe": "Strukturen",
+    "maxPoints": 5,
+    "descriptorDe": "Komplexe Satzstrukturen werden überwiegend korrekt verwendet."
+   }
+  ],
+  "modelAnswer": null,
+  "label": "written by Instinct, not human-reviewed",
+  "level": "C1 (intended, uncalibrated)",
+  "license": "own work for the app, no third-party text",
+  "sourceNote": "Format follows the public Goethe-Zertifikat C1 Schreiben structure (Beitrag / formeller Brief); no exam text copied.",
+  "inputDe": "Jede Verpackung, die wir wegwerfen, haben wir vorher bezahlt.",
+  "inputNote": "input sentence written by Instinct, not a quote, not human-reviewed",
+  "registerNote": "'halbformell' is an app-internal label, not an exam term"
+ },
+ {
+  "id": "schreiben_c1_22",
+  "format": "LESERBRIEF",
+  "topicDe": "Digitale Verwaltung",
+  "situationDe": "Eine Zeitung berichtet über lange Wartezeiten in Bürgerämtern.",
+  "leitpunkteDe": [
+   "Ihre Erfahrung",
+   "Chancen der Digitalisierung",
+   "Grenzen der Digitalisierung",
+   "Beziehen Sie sich auf einen Punkt des Artikels genau",
+   "Schließen Sie mit einer Aufforderung an die Redaktion oder die Leser"
+  ],
+  "minWords": 200,
+  "targetWords": "200-250",
+  "taskDe": "Schreiben Sie einen Leserbrief an die Redaktion und gehen Sie auf die folgenden Punkte ein.",
+  "register": "formell",
+  "criteria": [
+   {
+    "key": "aufgabenerfuellung",
+    "labelDe": "Erfüllung der Aufgabe",
+    "maxPoints": 5,
+    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+   },
+   {
+    "key": "kohaerenz",
+    "labelDe": "Kohärenz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Text hat einen klaren Aufbau; Absätze und Konnektoren verbinden die Gedanken."
+   },
+   {
+    "key": "wortschatz",
+    "labelDe": "Wortschatz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Wortschatz ist breit, genau und dem Thema angemessen."
+   },
+   {
+    "key": "strukturen",
+    "labelDe": "Strukturen",
+    "maxPoints": 5,
+    "descriptorDe": "Komplexe Satzstrukturen werden überwiegend korrekt verwendet."
+   }
+  ],
+  "modelAnswer": null,
+  "label": "written by Instinct, not human-reviewed",
+  "level": "C1 (intended, uncalibrated)",
+  "license": "own work for the app, no third-party text",
+  "sourceNote": "Format follows the public Goethe-Zertifikat C1 Schreiben structure (Beitrag / formeller Brief); no exam text copied.",
+  "inputDe": "Der Gang zum Amt sollte kein Urlaubstag kosten.",
+  "inputNote": "input sentence written by Instinct, not a quote, not human-reviewed",
+  "registerNote": "'halbformell' is an app-internal label, not an exam term"
+ },
+ {
+  "id": "schreiben_c1_23",
+  "format": "LESERBRIEF",
+  "topicDe": "Sport im Verein",
+  "situationDe": "Ein Artikel meldet, dass viele Sportvereine Mitglieder verlieren.",
+  "leitpunkteDe": [
+   "Gründe für den Rückgang",
+   "Bedeutung der Vereine",
+   "Ihr Vorschlag zur Förderung",
+   "Beziehen Sie sich auf einen Punkt des Artikels genau",
+   "Schließen Sie mit einer Aufforderung an die Redaktion oder die Leser"
+  ],
+  "minWords": 200,
+  "targetWords": "200-250",
+  "taskDe": "Schreiben Sie einen Leserbrief an die Redaktion und gehen Sie auf die folgenden Punkte ein.",
+  "register": "formell",
+  "criteria": [
+   {
+    "key": "aufgabenerfuellung",
+    "labelDe": "Erfüllung der Aufgabe",
+    "maxPoints": 5,
+    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+   },
+   {
+    "key": "kohaerenz",
+    "labelDe": "Kohärenz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Text hat einen klaren Aufbau; Absätze und Konnektoren verbinden die Gedanken."
+   },
+   {
+    "key": "wortschatz",
+    "labelDe": "Wortschatz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Wortschatz ist breit, genau und dem Thema angemessen."
+   },
+   {
+    "key": "strukturen",
+    "labelDe": "Strukturen",
+    "maxPoints": 5,
+    "descriptorDe": "Komplexe Satzstrukturen werden überwiegend korrekt verwendet."
+   }
+  ],
+  "modelAnswer": null,
+  "label": "written by Instinct, not human-reviewed",
+  "level": "C1 (intended, uncalibrated)",
+  "license": "own work for the app, no third-party text",
+  "sourceNote": "Format follows the public Goethe-Zertifikat C1 Schreiben structure (Beitrag / formeller Brief); no exam text copied.",
+  "inputDe": "Im Verein lernt man mehr als einen Sport.",
+  "inputNote": "input sentence written by Instinct, not a quote, not human-reviewed",
+  "registerNote": "'halbformell' is an app-internal label, not an exam term"
+ },
+ {
+  "id": "schreiben_c1_24",
+  "format": "LESERBRIEF",
+  "topicDe": "Lesen unter Jugendlichen",
+  "situationDe": "Eine Studie zeigt, dass Jugendliche seltener Bücher lesen.",
+  "leitpunkteDe": [
+   "Ihre Meinung zu den Ursachen",
+   "Rolle der Schule",
+   "Rolle der Eltern",
+   "Beziehen Sie sich auf einen Punkt des Artikels genau",
+   "Schließen Sie mit einer Aufforderung an die Redaktion oder die Leser"
+  ],
+  "minWords": 200,
+  "targetWords": "200-250",
+  "taskDe": "Schreiben Sie einen Leserbrief an die Redaktion und gehen Sie auf die folgenden Punkte ein.",
+  "register": "formell",
+  "criteria": [
+   {
+    "key": "aufgabenerfuellung",
+    "labelDe": "Erfüllung der Aufgabe",
+    "maxPoints": 5,
+    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+   },
+   {
+    "key": "kohaerenz",
+    "labelDe": "Kohärenz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Text hat einen klaren Aufbau; Absätze und Konnektoren verbinden die Gedanken."
+   },
+   {
+    "key": "wortschatz",
+    "labelDe": "Wortschatz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Wortschatz ist breit, genau und dem Thema angemessen."
+   },
+   {
+    "key": "strukturen",
+    "labelDe": "Strukturen",
+    "maxPoints": 5,
+    "descriptorDe": "Komplexe Satzstrukturen werden überwiegend korrekt verwendet."
+   }
+  ],
+  "modelAnswer": null,
+  "label": "written by Instinct, not human-reviewed",
+  "level": "C1 (intended, uncalibrated)",
+  "license": "own work for the app, no third-party text",
+  "sourceNote": "Format follows the public Goethe-Zertifikat C1 Schreiben structure (Beitrag / formeller Brief); no exam text copied.",
+  "inputDe": "Wer nicht liest, verpasst nicht nur Geschichten, sondern auch Gedanken.",
+  "inputNote": "input sentence written by Instinct, not a quote, not human-reviewed",
+  "registerNote": "'halbformell' is an app-internal label, not an exam term"
+ },
+ {
+  "id": "schreiben_c1_25",
+  "format": "LESERBRIEF",
+  "topicDe": "Lebensmittelverschwendung",
+  "situationDe": "Ein Artikel berichtet über große Mengen weggeworfener Lebensmittel.",
+  "leitpunkteDe": [
+   "Verantwortung von Handel und Haushalten",
+   "gesetzliche Maßnahmen",
+   "Ihre eigenen Maßnahmen",
+   "Beziehen Sie sich auf einen Punkt des Artikels genau",
+   "Schließen Sie mit einer Aufforderung an die Redaktion oder die Leser"
+  ],
+  "minWords": 200,
+  "targetWords": "200-250",
+  "taskDe": "Schreiben Sie einen Leserbrief an die Redaktion und gehen Sie auf die folgenden Punkte ein.",
+  "register": "formell",
+  "criteria": [
+   {
+    "key": "aufgabenerfuellung",
+    "labelDe": "Erfüllung der Aufgabe",
+    "maxPoints": 5,
+    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+   },
+   {
+    "key": "kohaerenz",
+    "labelDe": "Kohärenz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Text hat einen klaren Aufbau; Absätze und Konnektoren verbinden die Gedanken."
+   },
+   {
+    "key": "wortschatz",
+    "labelDe": "Wortschatz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Wortschatz ist breit, genau und dem Thema angemessen."
+   },
+   {
+    "key": "strukturen",
+    "labelDe": "Strukturen",
+    "maxPoints": 5,
+    "descriptorDe": "Komplexe Satzstrukturen werden überwiegend korrekt verwendet."
+   }
+  ],
+  "modelAnswer": null,
+  "label": "written by Instinct, not human-reviewed",
+  "level": "C1 (intended, uncalibrated)",
+  "license": "own work for the app, no third-party text",
+  "sourceNote": "Format follows the public Goethe-Zertifikat C1 Schreiben structure (Beitrag / formeller Brief); no exam text copied.",
+  "inputDe": "Ein Drittel dessen, was produziert wird, landet im Müll.",
+  "inputNote": "input sentence written by Instinct, not a quote, not human-reviewed",
+  "registerNote": "'halbformell' is an app-internal label, not an exam term"
+ },
+ {
+  "id": "schreiben_c1_26",
+  "format": "LESERBRIEF",
+  "topicDe": "Nachtflugverbot",
+  "situationDe": "Eine Zeitung berichtet über die Pläne, Nachtflüge an einem Flughafen auszuweiten.",
+  "leitpunkteDe": [
+   "Folgen für Anwohner",
+   "wirtschaftliche Argumente",
+   "Ihre Forderung",
+   "Beziehen Sie sich auf einen Punkt des Artikels genau",
+   "Schließen Sie mit einer Aufforderung an die Redaktion oder die Leser"
+  ],
+  "minWords": 200,
+  "targetWords": "200-250",
+  "taskDe": "Schreiben Sie einen Leserbrief an die Redaktion und gehen Sie auf die folgenden Punkte ein.",
+  "register": "formell",
+  "criteria": [
+   {
+    "key": "aufgabenerfuellung",
+    "labelDe": "Erfüllung der Aufgabe",
+    "maxPoints": 5,
+    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+   },
+   {
+    "key": "kohaerenz",
+    "labelDe": "Kohärenz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Text hat einen klaren Aufbau; Absätze und Konnektoren verbinden die Gedanken."
+   },
+   {
+    "key": "wortschatz",
+    "labelDe": "Wortschatz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Wortschatz ist breit, genau und dem Thema angemessen."
+   },
+   {
+    "key": "strukturen",
+    "labelDe": "Strukturen",
+    "maxPoints": 5,
+    "descriptorDe": "Komplexe Satzstrukturen werden überwiegend korrekt verwendet."
+   }
+  ],
+  "modelAnswer": null,
+  "label": "written by Instinct, not human-reviewed",
+  "level": "C1 (intended, uncalibrated)",
+  "license": "own work for the app, no third-party text",
+  "sourceNote": "Format follows the public Goethe-Zertifikat C1 Schreiben structure (Beitrag / formeller Brief); no exam text copied.",
+  "inputDe": "Nachts hat der Mensch ein Recht auf Schlaf, ob der Flughafen es mag oder nicht.",
+  "inputNote": "input sentence written by Instinct, not a quote, not human-reviewed",
+  "registerNote": "'halbformell' is an app-internal label, not an exam term"
+ },
+ {
+  "id": "schreiben_c1_27",
+  "format": "LESERBRIEF",
+  "topicDe": "Prüfungsstress an Hochschulen",
+  "situationDe": "Ein Artikel beschreibt wachsenden Leistungsdruck bei Studierenden.",
+  "leitpunkteDe": [
+   "Ursachen",
+   "Angebote der Hochschulen",
+   "Ihre Verbesserungsvorschläge",
+   "Beziehen Sie sich auf einen Punkt des Artikels genau",
+   "Schließen Sie mit einer Aufforderung an die Redaktion oder die Leser"
+  ],
+  "minWords": 200,
+  "targetWords": "200-250",
+  "taskDe": "Schreiben Sie einen Leserbrief an die Redaktion und gehen Sie auf die folgenden Punkte ein.",
+  "register": "formell",
+  "criteria": [
+   {
+    "key": "aufgabenerfuellung",
+    "labelDe": "Erfüllung der Aufgabe",
+    "maxPoints": 5,
+    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+   },
+   {
+    "key": "kohaerenz",
+    "labelDe": "Kohärenz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Text hat einen klaren Aufbau; Absätze und Konnektoren verbinden die Gedanken."
+   },
+   {
+    "key": "wortschatz",
+    "labelDe": "Wortschatz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Wortschatz ist breit, genau und dem Thema angemessen."
+   },
+   {
+    "key": "strukturen",
+    "labelDe": "Strukturen",
+    "maxPoints": 5,
+    "descriptorDe": "Komplexe Satzstrukturen werden überwiegend korrekt verwendet."
+   }
+  ],
+  "modelAnswer": null,
+  "label": "written by Instinct, not human-reviewed",
+  "level": "C1 (intended, uncalibrated)",
+  "license": "own work for the app, no third-party text",
+  "sourceNote": "Format follows the public Goethe-Zertifikat C1 Schreiben structure (Beitrag / formeller Brief); no exam text copied.",
+  "inputDe": "Leistungsdruck beginnt oft dort, wo Neugier aufhört.",
+  "inputNote": "input sentence written by Instinct, not a quote, not human-reviewed",
+  "registerNote": "'halbformell' is an app-internal label, not an exam term"
+ },
+ {
+  "id": "schreiben_c1_28",
+  "format": "UEBUNG_BRIEF_FREI",
+  "topicDe": "Beschwerde über einen Online-Kurs",
+  "situationDe": "Sie haben einen kostenpflichtigen Online-Sprachkurs gebucht. Die Inhalte entsprechen nicht der Beschreibung.",
+  "leitpunkteDe": [
+   "Schildern Sie das Problem",
+   "Nennen Sie Ihre Erwartungen",
+   "Fordern Sie eine Lösung",
+   "Geben Sie eine kurze Erklärung zu Ihrer Situation",
+   "Bitten Sie um eine schriftliche Antwort bis zu einem genannten Datum"
+  ],
+  "minWords": 200,
+  "targetWords": "200-250",
+  "taskDe": "Schreiben Sie einen formellen Brief oder eine E-Mail und gehen Sie auf die folgenden Punkte ein.",
+  "register": "formell",
+  "criteria": [
+   {
+    "key": "aufgabenerfuellung",
+    "labelDe": "Erfüllung der Aufgabe",
+    "maxPoints": 5,
+    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+   },
+   {
+    "key": "kohaerenz",
+    "labelDe": "Kohärenz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Text hat einen klaren Aufbau; Absätze und Konnektoren verbinden die Gedanken."
+   },
+   {
+    "key": "wortschatz",
+    "labelDe": "Wortschatz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Wortschatz ist breit, genau und dem Thema angemessen."
+   },
+   {
+    "key": "strukturen",
+    "labelDe": "Strukturen",
+    "maxPoints": 5,
+    "descriptorDe": "Komplexe Satzstrukturen werden überwiegend korrekt verwendet."
+   }
+  ],
+  "modelAnswer": null,
+  "label": "written by Instinct, not human-reviewed",
+  "level": "C1 (intended, uncalibrated)",
+  "license": "own work for the app, no third-party text",
+  "sourceNote": "Format follows the public Goethe-Zertifikat C1 Schreiben structure (Beitrag / formeller Brief); no exam text copied.",
+  "formatLabelDe": "Übung Brief frei",
+  "inputDe": null,
+  "inputNote": "situation text is the input for this format",
+  "registerNote": "'halbformell' is an app-internal label, not an exam term"
+ },
+ {
+  "id": "schreiben_c1_29",
+  "format": "UEBUNG_BRIEF_FREI",
+  "topicDe": "Bewerbung um einen Praktikumsplatz",
+  "situationDe": "Sie möchten ein dreimonatiges Praktikum in einem Verlag machen.",
+  "leitpunkteDe": [
+   "Ihre Motivation",
+   "Ihre Vorkenntnisse",
+   "Ihr gewünschter Zeitraum",
+   "Geben Sie eine kurze Erklärung zu Ihrer Situation",
+   "Bitten Sie um eine schriftliche Antwort bis zu einem genannten Datum"
+  ],
+  "minWords": 200,
+  "targetWords": "200-250",
+  "taskDe": "Schreiben Sie einen formellen Brief oder eine E-Mail und gehen Sie auf die folgenden Punkte ein.",
+  "register": "formell",
+  "criteria": [
+   {
+    "key": "aufgabenerfuellung",
+    "labelDe": "Erfüllung der Aufgabe",
+    "maxPoints": 5,
+    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+   },
+   {
+    "key": "kohaerenz",
+    "labelDe": "Kohärenz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Text hat einen klaren Aufbau; Absätze und Konnektoren verbinden die Gedanken."
+   },
+   {
+    "key": "wortschatz",
+    "labelDe": "Wortschatz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Wortschatz ist breit, genau und dem Thema angemessen."
+   },
+   {
+    "key": "strukturen",
+    "labelDe": "Strukturen",
+    "maxPoints": 5,
+    "descriptorDe": "Komplexe Satzstrukturen werden überwiegend korrekt verwendet."
+   }
+  ],
+  "modelAnswer": null,
+  "label": "written by Instinct, not human-reviewed",
+  "level": "C1 (intended, uncalibrated)",
+  "license": "own work for the app, no third-party text",
+  "sourceNote": "Format follows the public Goethe-Zertifikat C1 Schreiben structure (Beitrag / formeller Brief); no exam text copied.",
+  "formatLabelDe": "Übung Brief frei",
+  "inputDe": null,
+  "inputNote": "situation text is the input for this format",
+  "registerNote": "'halbformell' is an app-internal label, not an exam term"
+ },
+ {
+  "id": "schreiben_c1_30",
+  "format": "UEBUNG_BRIEF_FREI",
+  "topicDe": "Anfrage an ein Hotel",
+  "situationDe": "Sie planen eine Tagung mit 40 Personen.",
+  "leitpunkteDe": [
+   "Raum und Technik",
+   "Verpflegung",
+   "Preise und Stornobedingungen",
+   "Geben Sie eine kurze Erklärung zu Ihrer Situation",
+   "Bitten Sie um eine schriftliche Antwort bis zu einem genannten Datum"
+  ],
+  "minWords": 200,
+  "targetWords": "200-250",
+  "taskDe": "Schreiben Sie einen formellen Brief oder eine E-Mail und gehen Sie auf die folgenden Punkte ein.",
+  "register": "formell",
+  "criteria": [
+   {
+    "key": "aufgabenerfuellung",
+    "labelDe": "Erfüllung der Aufgabe",
+    "maxPoints": 5,
+    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+   },
+   {
+    "key": "kohaerenz",
+    "labelDe": "Kohärenz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Text hat einen klaren Aufbau; Absätze und Konnektoren verbinden die Gedanken."
+   },
+   {
+    "key": "wortschatz",
+    "labelDe": "Wortschatz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Wortschatz ist breit, genau und dem Thema angemessen."
+   },
+   {
+    "key": "strukturen",
+    "labelDe": "Strukturen",
+    "maxPoints": 5,
+    "descriptorDe": "Komplexe Satzstrukturen werden überwiegend korrekt verwendet."
+   }
+  ],
+  "modelAnswer": null,
+  "label": "written by Instinct, not human-reviewed",
+  "level": "C1 (intended, uncalibrated)",
+  "license": "own work for the app, no third-party text",
+  "sourceNote": "Format follows the public Goethe-Zertifikat C1 Schreiben structure (Beitrag / formeller Brief); no exam text copied.",
+  "formatLabelDe": "Übung Brief frei",
+  "inputDe": null,
+  "inputNote": "situation text is the input for this format",
+  "registerNote": "'halbformell' is an app-internal label, not an exam term"
+ },
+ {
+  "id": "schreiben_c1_31",
+  "format": "UEBUNG_BRIEF_FREI",
+  "topicDe": "Einspruch gegen eine Nebenkostenabrechnung",
+  "situationDe": "Ihre Abrechnung enthält eine unerwartet hohe Nachzahlung.",
+  "leitpunkteDe": [
+   "Beschreiben Sie die Unstimmigkeiten",
+   "Bitten Sie um Belege",
+   "Setzen Sie eine Frist",
+   "Geben Sie eine kurze Erklärung zu Ihrer Situation",
+   "Bitten Sie um eine schriftliche Antwort bis zu einem genannten Datum"
+  ],
+  "minWords": 200,
+  "targetWords": "200-250",
+  "taskDe": "Schreiben Sie einen formellen Brief oder eine E-Mail und gehen Sie auf die folgenden Punkte ein.",
+  "register": "formell",
+  "criteria": [
+   {
+    "key": "aufgabenerfuellung",
+    "labelDe": "Erfüllung der Aufgabe",
+    "maxPoints": 5,
+    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+   },
+   {
+    "key": "kohaerenz",
+    "labelDe": "Kohärenz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Text hat einen klaren Aufbau; Absätze und Konnektoren verbinden die Gedanken."
+   },
+   {
+    "key": "wortschatz",
+    "labelDe": "Wortschatz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Wortschatz ist breit, genau und dem Thema angemessen."
+   },
+   {
+    "key": "strukturen",
+    "labelDe": "Strukturen",
+    "maxPoints": 5,
+    "descriptorDe": "Komplexe Satzstrukturen werden überwiegend korrekt verwendet."
+   }
+  ],
+  "modelAnswer": null,
+  "label": "written by Instinct, not human-reviewed",
+  "level": "C1 (intended, uncalibrated)",
+  "license": "own work for the app, no third-party text",
+  "sourceNote": "Format follows the public Goethe-Zertifikat C1 Schreiben structure (Beitrag / formeller Brief); no exam text copied.",
+  "formatLabelDe": "Übung Brief frei",
+  "inputDe": null,
+  "inputNote": "situation text is the input for this format",
+  "registerNote": "'halbformell' is an app-internal label, not an exam term"
+ },
+ {
+  "id": "schreiben_c1_32",
+  "format": "UEBUNG_BRIEF_FREI",
+  "topicDe": "Beschwerde bei der Bahn",
+  "situationDe": "Ihr Zug hatte große Verspätung, Sie haben einen wichtigen Termin verpasst.",
+  "leitpunkteDe": [
+   "Ablauf der Reise",
+   "Entstandener Schaden",
+   "Ihre Forderung",
+   "Geben Sie eine kurze Erklärung zu Ihrer Situation",
+   "Bitten Sie um eine schriftliche Antwort bis zu einem genannten Datum"
+  ],
+  "minWords": 200,
+  "targetWords": "200-250",
+  "taskDe": "Schreiben Sie einen formellen Brief oder eine E-Mail und gehen Sie auf die folgenden Punkte ein.",
+  "register": "formell",
+  "criteria": [
+   {
+    "key": "aufgabenerfuellung",
+    "labelDe": "Erfüllung der Aufgabe",
+    "maxPoints": 5,
+    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+   },
+   {
+    "key": "kohaerenz",
+    "labelDe": "Kohärenz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Text hat einen klaren Aufbau; Absätze und Konnektoren verbinden die Gedanken."
+   },
+   {
+    "key": "wortschatz",
+    "labelDe": "Wortschatz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Wortschatz ist breit, genau und dem Thema angemessen."
+   },
+   {
+    "key": "strukturen",
+    "labelDe": "Strukturen",
+    "maxPoints": 5,
+    "descriptorDe": "Komplexe Satzstrukturen werden überwiegend korrekt verwendet."
+   }
+  ],
+  "modelAnswer": null,
+  "label": "written by Instinct, not human-reviewed",
+  "level": "C1 (intended, uncalibrated)",
+  "license": "own work for the app, no third-party text",
+  "sourceNote": "Format follows the public Goethe-Zertifikat C1 Schreiben structure (Beitrag / formeller Brief); no exam text copied.",
+  "formatLabelDe": "Übung Brief frei",
+  "inputDe": null,
+  "inputNote": "situation text is the input for this format",
+  "registerNote": "'halbformell' is an app-internal label, not an exam term"
+ },
+ {
+  "id": "schreiben_c1_33",
+  "format": "UEBUNG_BRIEF_FREI",
+  "topicDe": "Antrag auf Verlängerung einer Abgabefrist",
+  "situationDe": "Sie schreiben an die Leiterin eines Seminars, weil Sie krank waren.",
+  "leitpunkteDe": [
+   "Grund der Verzögerung",
+   "Stand Ihrer Arbeit",
+   "Vorschlag für einen neuen Termin",
+   "Geben Sie eine kurze Erklärung zu Ihrer Situation",
+   "Bitten Sie um eine schriftliche Antwort bis zu einem genannten Datum"
+  ],
+  "minWords": 200,
+  "targetWords": "200-250",
+  "taskDe": "Schreiben Sie einen formellen Brief oder eine E-Mail und gehen Sie auf die folgenden Punkte ein.",
+  "register": "formell",
+  "criteria": [
+   {
+    "key": "aufgabenerfuellung",
+    "labelDe": "Erfüllung der Aufgabe",
+    "maxPoints": 5,
+    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+   },
+   {
+    "key": "kohaerenz",
+    "labelDe": "Kohärenz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Text hat einen klaren Aufbau; Absätze und Konnektoren verbinden die Gedanken."
+   },
+   {
+    "key": "wortschatz",
+    "labelDe": "Wortschatz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Wortschatz ist breit, genau und dem Thema angemessen."
+   },
+   {
+    "key": "strukturen",
+    "labelDe": "Strukturen",
+    "maxPoints": 5,
+    "descriptorDe": "Komplexe Satzstrukturen werden überwiegend korrekt verwendet."
+   }
+  ],
+  "modelAnswer": null,
+  "label": "written by Instinct, not human-reviewed",
+  "level": "C1 (intended, uncalibrated)",
+  "license": "own work for the app, no third-party text",
+  "sourceNote": "Format follows the public Goethe-Zertifikat C1 Schreiben structure (Beitrag / formeller Brief); no exam text copied.",
+  "formatLabelDe": "Übung Brief frei",
+  "inputDe": null,
+  "inputNote": "situation text is the input for this format",
+  "registerNote": "'halbformell' is an app-internal label, not an exam term"
+ },
+ {
+  "id": "schreiben_c1_34",
+  "format": "UEBUNG_BRIEF_FREI",
+  "topicDe": "Vorschlag an die Hausverwaltung",
+  "situationDe": "Sie wohnen in einem Mehrfamilienhaus ohne Fahrradstellplätze.",
+  "leitpunkteDe": [
+   "Beschreiben Sie die Situation",
+   "Machen Sie einen Vorschlag",
+   "Bitten Sie um ein Gespräch",
+   "Geben Sie eine kurze Erklärung zu Ihrer Situation",
+   "Bitten Sie um eine schriftliche Antwort bis zu einem genannten Datum"
+  ],
+  "minWords": 200,
+  "targetWords": "200-250",
+  "taskDe": "Schreiben Sie einen formellen Brief oder eine E-Mail und gehen Sie auf die folgenden Punkte ein.",
+  "register": "formell",
+  "criteria": [
+   {
+    "key": "aufgabenerfuellung",
+    "labelDe": "Erfüllung der Aufgabe",
+    "maxPoints": 5,
+    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+   },
+   {
+    "key": "kohaerenz",
+    "labelDe": "Kohärenz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Text hat einen klaren Aufbau; Absätze und Konnektoren verbinden die Gedanken."
+   },
+   {
+    "key": "wortschatz",
+    "labelDe": "Wortschatz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Wortschatz ist breit, genau und dem Thema angemessen."
+   },
+   {
+    "key": "strukturen",
+    "labelDe": "Strukturen",
+    "maxPoints": 5,
+    "descriptorDe": "Komplexe Satzstrukturen werden überwiegend korrekt verwendet."
+   }
+  ],
+  "modelAnswer": null,
+  "label": "written by Instinct, not human-reviewed",
+  "level": "C1 (intended, uncalibrated)",
+  "license": "own work for the app, no third-party text",
+  "sourceNote": "Format follows the public Goethe-Zertifikat C1 Schreiben structure (Beitrag / formeller Brief); no exam text copied.",
+  "formatLabelDe": "Übung Brief frei",
+  "inputDe": null,
+  "inputNote": "situation text is the input for this format",
+  "registerNote": "'halbformell' is an app-internal label, not an exam term"
+ },
+ {
+  "id": "schreiben_c1_35",
+  "format": "UEBUNG_BRIEF_FREI",
+  "topicDe": "Anfrage zu einem Masterstudium",
+  "situationDe": "Sie interessieren sich für einen Studiengang an einer Universität.",
+  "leitpunkteDe": [
+   "Bewerbungsvoraussetzungen",
+   "Sprachnachweise",
+   "Fristen",
+   "Geben Sie eine kurze Erklärung zu Ihrer Situation",
+   "Bitten Sie um eine schriftliche Antwort bis zu einem genannten Datum"
+  ],
+  "minWords": 200,
+  "targetWords": "200-250",
+  "taskDe": "Schreiben Sie einen formellen Brief oder eine E-Mail und gehen Sie auf die folgenden Punkte ein.",
+  "register": "formell",
+  "criteria": [
+   {
+    "key": "aufgabenerfuellung",
+    "labelDe": "Erfüllung der Aufgabe",
+    "maxPoints": 5,
+    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+   },
+   {
+    "key": "kohaerenz",
+    "labelDe": "Kohärenz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Text hat einen klaren Aufbau; Absätze und Konnektoren verbinden die Gedanken."
+   },
+   {
+    "key": "wortschatz",
+    "labelDe": "Wortschatz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Wortschatz ist breit, genau und dem Thema angemessen."
+   },
+   {
+    "key": "strukturen",
+    "labelDe": "Strukturen",
+    "maxPoints": 5,
+    "descriptorDe": "Komplexe Satzstrukturen werden überwiegend korrekt verwendet."
+   }
+  ],
+  "modelAnswer": null,
+  "label": "written by Instinct, not human-reviewed",
+  "level": "C1 (intended, uncalibrated)",
+  "license": "own work for the app, no third-party text",
+  "sourceNote": "Format follows the public Goethe-Zertifikat C1 Schreiben structure (Beitrag / formeller Brief); no exam text copied.",
+  "formatLabelDe": "Übung Brief frei",
+  "inputDe": null,
+  "inputNote": "situation text is the input for this format",
+  "registerNote": "'halbformell' is an app-internal label, not an exam term"
+ },
+ {
+  "id": "schreiben_c1_36",
+  "format": "UEBUNG_BRIEF_FREI",
+  "topicDe": "Reklamation eines Geräts",
+  "situationDe": "Ihr neues Gerät ist nach zwei Wochen defekt.",
+  "leitpunkteDe": [
+   "Beschreibung des Mangels",
+   "Bisherige Kontaktversuche",
+   "Ihre Forderung",
+   "Geben Sie eine kurze Erklärung zu Ihrer Situation",
+   "Bitten Sie um eine schriftliche Antwort bis zu einem genannten Datum"
+  ],
+  "minWords": 200,
+  "targetWords": "200-250",
+  "taskDe": "Schreiben Sie einen formellen Brief oder eine E-Mail und gehen Sie auf die folgenden Punkte ein.",
+  "register": "formell",
+  "criteria": [
+   {
+    "key": "aufgabenerfuellung",
+    "labelDe": "Erfüllung der Aufgabe",
+    "maxPoints": 5,
+    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+   },
+   {
+    "key": "kohaerenz",
+    "labelDe": "Kohärenz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Text hat einen klaren Aufbau; Absätze und Konnektoren verbinden die Gedanken."
+   },
+   {
+    "key": "wortschatz",
+    "labelDe": "Wortschatz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Wortschatz ist breit, genau und dem Thema angemessen."
+   },
+   {
+    "key": "strukturen",
+    "labelDe": "Strukturen",
+    "maxPoints": 5,
+    "descriptorDe": "Komplexe Satzstrukturen werden überwiegend korrekt verwendet."
+   }
+  ],
+  "modelAnswer": null,
+  "label": "written by Instinct, not human-reviewed",
+  "level": "C1 (intended, uncalibrated)",
+  "license": "own work for the app, no third-party text",
+  "sourceNote": "Format follows the public Goethe-Zertifikat C1 Schreiben structure (Beitrag / formeller Brief); no exam text copied.",
+  "formatLabelDe": "Übung Brief frei",
+  "inputDe": null,
+  "inputNote": "situation text is the input for this format",
+  "registerNote": "'halbformell' is an app-internal label, not an exam term"
+ },
+ {
+  "id": "schreiben_c1_37",
+  "format": "UEBUNG_BRIEF_FREI",
+  "topicDe": "Einladung einer Referentin",
+  "situationDe": "Sie organisieren einen Vortragsabend an Ihrer Hochschule.",
+  "leitpunkteDe": [
+   "Thema und Anlass",
+   "Rahmenbedingungen",
+   "Honorar und Reisekosten",
+   "Geben Sie eine kurze Erklärung zu Ihrer Situation",
+   "Bitten Sie um eine schriftliche Antwort bis zu einem genannten Datum"
+  ],
+  "minWords": 200,
+  "targetWords": "200-250",
+  "taskDe": "Schreiben Sie einen formellen Brief oder eine E-Mail und gehen Sie auf die folgenden Punkte ein.",
+  "register": "formell",
+  "criteria": [
+   {
+    "key": "aufgabenerfuellung",
+    "labelDe": "Erfüllung der Aufgabe",
+    "maxPoints": 5,
+    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+   },
+   {
+    "key": "kohaerenz",
+    "labelDe": "Kohärenz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Text hat einen klaren Aufbau; Absätze und Konnektoren verbinden die Gedanken."
+   },
+   {
+    "key": "wortschatz",
+    "labelDe": "Wortschatz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Wortschatz ist breit, genau und dem Thema angemessen."
+   },
+   {
+    "key": "strukturen",
+    "labelDe": "Strukturen",
+    "maxPoints": 5,
+    "descriptorDe": "Komplexe Satzstrukturen werden überwiegend korrekt verwendet."
+   }
+  ],
+  "modelAnswer": null,
+  "label": "written by Instinct, not human-reviewed",
+  "level": "C1 (intended, uncalibrated)",
+  "license": "own work for the app, no third-party text",
+  "sourceNote": "Format follows the public Goethe-Zertifikat C1 Schreiben structure (Beitrag / formeller Brief); no exam text copied.",
+  "formatLabelDe": "Übung Brief frei",
+  "inputDe": null,
+  "inputNote": "situation text is the input for this format",
+  "registerNote": "'halbformell' is an app-internal label, not an exam term"
+ },
+ {
+  "id": "schreiben_c1_38",
+  "format": "UEBUNG_BRIEF_FREI",
+  "topicDe": "Kündigung eines Vertrags mit Begründung",
+  "situationDe": "Sie möchten einen Fitnessvertrag wegen Umzugs kündigen.",
+  "leitpunkteDe": [
+   "Ihr Grund",
+   "Gewünschter Kündigungstermin",
+   "Bitte um Bestätigung",
+   "Geben Sie eine kurze Erklärung zu Ihrer Situation",
+   "Bitten Sie um eine schriftliche Antwort bis zu einem genannten Datum"
+  ],
+  "minWords": 200,
+  "targetWords": "200-250",
+  "taskDe": "Schreiben Sie einen formellen Brief oder eine E-Mail und gehen Sie auf die folgenden Punkte ein.",
+  "register": "formell",
+  "criteria": [
+   {
+    "key": "aufgabenerfuellung",
+    "labelDe": "Erfüllung der Aufgabe",
+    "maxPoints": 5,
+    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+   },
+   {
+    "key": "kohaerenz",
+    "labelDe": "Kohärenz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Text hat einen klaren Aufbau; Absätze und Konnektoren verbinden die Gedanken."
+   },
+   {
+    "key": "wortschatz",
+    "labelDe": "Wortschatz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Wortschatz ist breit, genau und dem Thema angemessen."
+   },
+   {
+    "key": "strukturen",
+    "labelDe": "Strukturen",
+    "maxPoints": 5,
+    "descriptorDe": "Komplexe Satzstrukturen werden überwiegend korrekt verwendet."
+   }
+  ],
+  "modelAnswer": null,
+  "label": "written by Instinct, not human-reviewed",
+  "level": "C1 (intended, uncalibrated)",
+  "license": "own work for the app, no third-party text",
+  "sourceNote": "Format follows the public Goethe-Zertifikat C1 Schreiben structure (Beitrag / formeller Brief); no exam text copied.",
+  "formatLabelDe": "Übung Brief frei",
+  "inputDe": null,
+  "inputNote": "situation text is the input for this format",
+  "registerNote": "'halbformell' is an app-internal label, not an exam term"
+ },
+ {
+  "id": "schreiben_c1_39",
+  "format": "UEBUNG_BRIEF_FREI",
+  "topicDe": "Beschwerde beim Arbeitgeber über Arbeitsbedingungen",
+  "situationDe": "Das Großraumbüro ist laut und überfüllt.",
+  "leitpunkteDe": [
+   "Schildern Sie die Lage",
+   "Folgen für Ihre Arbeit",
+   "Verbesserungsvorschläge",
+   "Geben Sie eine kurze Erklärung zu Ihrer Situation",
+   "Bitten Sie um eine schriftliche Antwort bis zu einem genannten Datum"
+  ],
+  "minWords": 200,
+  "targetWords": "200-250",
+  "taskDe": "Schreiben Sie einen formellen Brief oder eine E-Mail und gehen Sie auf die folgenden Punkte ein.",
+  "register": "formell",
+  "criteria": [
+   {
+    "key": "aufgabenerfuellung",
+    "labelDe": "Erfüllung der Aufgabe",
+    "maxPoints": 5,
+    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+   },
+   {
+    "key": "kohaerenz",
+    "labelDe": "Kohärenz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Text hat einen klaren Aufbau; Absätze und Konnektoren verbinden die Gedanken."
+   },
+   {
+    "key": "wortschatz",
+    "labelDe": "Wortschatz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Wortschatz ist breit, genau und dem Thema angemessen."
+   },
+   {
+    "key": "strukturen",
+    "labelDe": "Strukturen",
+    "maxPoints": 5,
+    "descriptorDe": "Komplexe Satzstrukturen werden überwiegend korrekt verwendet."
+   }
+  ],
+  "modelAnswer": null,
+  "label": "written by Instinct, not human-reviewed",
+  "level": "C1 (intended, uncalibrated)",
+  "license": "own work for the app, no third-party text",
+  "sourceNote": "Format follows the public Goethe-Zertifikat C1 Schreiben structure (Beitrag / formeller Brief); no exam text copied.",
+  "formatLabelDe": "Übung Brief frei",
+  "inputDe": null,
+  "inputNote": "situation text is the input for this format",
+  "registerNote": "'halbformell' is an app-internal label, not an exam term"
+ },
+ {
+  "id": "schreiben_c1_40",
+  "format": "UEBUNG_BRIEF_FREI",
+  "topicDe": "Stellungnahme zu einem Bauvorhaben",
+  "situationDe": "Neben Ihrer Wohnung soll ein Hochhaus entstehen. Sie schreiben an das Stadtplanungsamt.",
+  "leitpunkteDe": [
+   "Bedenken",
+   "Auswirkungen auf die Nachbarschaft",
+   "Alternativen",
+   "Geben Sie eine kurze Erklärung zu Ihrer Situation",
+   "Bitten Sie um eine schriftliche Antwort bis zu einem genannten Datum"
+  ],
+  "minWords": 200,
+  "targetWords": "200-250",
+  "taskDe": "Schreiben Sie einen formellen Brief oder eine E-Mail und gehen Sie auf die folgenden Punkte ein.",
+  "register": "formell",
+  "criteria": [
+   {
+    "key": "aufgabenerfuellung",
+    "labelDe": "Erfüllung der Aufgabe",
+    "maxPoints": 5,
+    "descriptorDe": "Alle drei Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+   },
+   {
+    "key": "kohaerenz",
+    "labelDe": "Kohärenz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Text hat einen klaren Aufbau; Absätze und Konnektoren verbinden die Gedanken."
+   },
+   {
+    "key": "wortschatz",
+    "labelDe": "Wortschatz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Wortschatz ist breit, genau und dem Thema angemessen."
+   },
+   {
+    "key": "strukturen",
+    "labelDe": "Strukturen",
+    "maxPoints": 5,
+    "descriptorDe": "Komplexe Satzstrukturen werden überwiegend korrekt verwendet."
+   }
+  ],
+  "modelAnswer": null,
+  "label": "written by Instinct, not human-reviewed",
+  "level": "C1 (intended, uncalibrated)",
+  "license": "own work for the app, no third-party text",
+  "sourceNote": "Format follows the public Goethe-Zertifikat C1 Schreiben structure (Beitrag / formeller Brief); no exam text copied.",
+  "formatLabelDe": "Übung Brief frei",
+  "inputDe": null,
+  "inputNote": "situation text is the input for this format",
+  "registerNote": "'halbformell' is an app-internal label, not an exam term"
+ }
+]
