@@ -1,0 +1,196 @@
+{
+  "readingPassages": [
+    {
+      "id": "rp_series_stadt_01",
+      "domain": "EDUCATION_SOCIETY",
+      "textType": "ESSAY",
+      "cefrLevel": "C1",
+      "wordCount": 129,
+      "source": "Selbstverfasster fiktiver Lerntext (Instinct, 4. Dezember 2026). Keine übernommene oder bearbeitete Veröffentlichung; alle Personen, Orte und Zahlen sind erfunden. Lizenz: CC BY-SA 4.0, Nennung: 'Sonare Lernredaktion (fiktiv)'.",
+      "title": "Teil 1: Das Viertel, das sich selbst genügt",
+      "text": "Selbstverfasster fiktiver Lerntext. Alle Personen, Orte und Zahlen sind erfunden.\n\nIn dem fiktiven Stadtteil Rosenhöhe begann alles mit einer leer stehenden Druckerei. Die fiktive Bezirksplanerin Mara Feldmann beschreibt, wie Anwohner dort zuerst einen Markt, dann eine Werkstatt und schließlich eine kleine Bibliothek einrichteten. Was wie ein Provisorium wirkte, erwies sich als tragfähiges Modell: Wege verkürzten sich, Begegnungen häuften sich, und die Leerstandsquote sank innerhalb von drei erfundenen Jahren auf die Hälfte.\n\nEntscheidend war nicht die Architektur, sondern die Reihenfolge. Zuerst kamen Alltagsorte, dann repräsentative. Wer umgekehrt plant, so Feldmanns These, produziere schöne Plätze, die nach der Eröffnung verstummen. Die Geschichte von Rosenhöhe wirft daher eine Frage auf, die weit über das Viertel hinausweist: Misst sich der Wert eines Stadtteils an seiner Gestalt oder an der Dichte seiner alltäglichen Beziehungen?",
+      "comprehensionTasks": [
+        {
+          "type": "MAIN_IDEA",
+          "question": "Welche These vertritt die Bezirksplanerin?",
+          "options": [
+            "Repräsentative Plätze müssen zuerst entstehen.",
+            "Alltagsorte sollten vor repräsentativen Orten geplant werden.",
+            "Architektur ist der entscheidende Erfolgsfaktor.",
+            "Leerstand lässt sich nur durch Mietregulierung senken."
+          ],
+          "correctIndex": 1,
+          "explanation": "Feldmann betont ausdrücklich die Reihenfolge: zuerst Alltagsorte, dann repräsentative."
+        },
+        {
+          "type": "DETAIL",
+          "question": "Was war der Ausgangspunkt der Entwicklung in Rosenhöhe?",
+          "options": [
+            "Eine neue Bibliothek",
+            "Ein Marktplatz",
+            "Eine leer stehende Druckerei",
+            "Ein Werkstatthof"
+          ],
+          "correctIndex": 2,
+          "explanation": "Der Text beginnt ausdrücklich mit der leer stehenden Druckerei."
+        },
+        {
+          "type": "INFERENCE",
+          "question": "Was legt die Schlussfrage des Textes nahe?",
+          "options": [
+            "Gestaltung ist unwichtig.",
+            "Alltägliche Beziehungen könnten wichtiger sein als Gestalt.",
+            "Stadtteile sollten nicht vermessen werden.",
+            "Beziehungen lassen sich nicht planen."
+          ],
+          "correctIndex": 1,
+          "explanation": "Die rhetorische Schlussfrage stellt die Dichte alltäglicher Beziehungen über die Gestalt."
+        },
+        {
+          "type": "VOCAB_IN_CONTEXT",
+          "question": "Was bedeutet 'Provisorium' im Kontext des Textes?",
+          "options": [
+            "Eine dauerhaft geplante Einrichtung",
+            "Eine vorläufige, behelfsmäßige Lösung",
+            "Eine behördlich verordnete Maßnahme",
+            "Ein architektonisches Prestigeobjekt"
+          ],
+          "correctIndex": 1,
+          "explanation": "Markt, Werkstatt und Bibliothek wirkten zunächst nur vorläufig, erwiesen sich aber als tragfähiges Modell."
+        }
+      ],
+      "seriesId": "series_stadt_zukunft",
+      "seriesTitle": "Die Stadt von übermorgen",
+      "seriesOrder": 1,
+      "seriesAuthor": "Mara Feldmann (fiktive Autorin)"
+    },
+    {
+      "id": "rp_series_stadt_02",
+      "domain": "EDUCATION_SOCIETY",
+      "textType": "ESSAY",
+      "cefrLevel": "C1",
+      "wordCount": 129,
+      "source": "Selbstverfasster fiktiver Lerntext (Instinct, 4. Dezember 2026). Keine übernommene oder bearbeitete Veröffentlichung; alle Personen, Orte und Zahlen sind erfunden. Lizenz: CC BY-SA 4.0, Nennung: 'Sonare Lernredaktion (fiktiv)'.",
+      "title": "Teil 2: Widerstand gegen die kurze Strecke",
+      "text": "Selbstverfasster fiktiver Lerntext. Alle Personen, Orte und Zahlen sind erfunden.\n\nKaum wurde Rosenhöhe zum Modellfall erklärt, meldeten sich die Zweifler. Ein erfundener Einzelhändlerverband warnte vor Umsatzverlusten, weil Kundinnen und Kunden ihre Einkäufe nun zu Fuß erledigten statt mit dem Auto ins Gewerbegebiet zu fahren. Feldmann kontert mit Zahlen einer fiktiven Erhebung: Wer zu Fuß komme, kaufe seltener groß, aber häufiger und insgesamt etwa gleich viel ein.\n\nDer eigentliche Konflikt, so liest sich der zweite Teil, ist kein ökonomischer, sondern ein emotionaler. Das Auto stehe für Reichweite und Unabhängigkeit; das Viertel der kurzen Wege für Nähe und Verbindlichkeit. Planung, die diesen Konflikt ignoriere und nur mit Flächennutzungsplänen antworte, verfehle die eigentliche Debatte. Feldmann plädiert deshalb für Übergangsräume: Parkplätze, die zeitweise Märkten weichen, und Straßen, die an Wochenenden den Fußgängern gehören.",
+      "comprehensionTasks": [
+        {
+          "type": "MAIN_IDEA",
+          "question": "Woran scheitert Planung laut Feldmann, wenn sie nur mit Plänen antwortet?",
+          "options": [
+            "Am fehlenden Budget",
+            "Am emotionalen Kern des Konflikts",
+            "An der Bürokratie",
+            "An fehlenden Parkplätzen"
+          ],
+          "correctIndex": 1,
+          "explanation": "Der Konflikt sei emotional, nicht ökonomisch; wer das ignoriere, verfehle die Debatte."
+        },
+        {
+          "type": "DETAIL",
+          "question": "Was behauptet die fiktive Erhebung über Fußgänger?",
+          "options": [
+            "Sie kaufen insgesamt weniger ein.",
+            "Sie kaufen häufiger, aber kleiner ein.",
+            "Sie meiden das Gewerbegebiet vollständig.",
+            "Sie kaufen nur auf Märkten ein."
+          ],
+          "correctIndex": 1,
+          "explanation": "Seltener groß, aber häufiger und insgesamt etwa gleich viel."
+        },
+        {
+          "type": "VOCAB_IN_CONTEXT",
+          "question": "Was sind 'Übergangsräume' im Text?",
+          "options": [
+            "Neubaugebiete am Stadtrand",
+            "Flächen mit zeitlich wechselnder Nutzung",
+            "Fluchtwege in öffentlichen Gebäuden",
+            "Büros für Vereine"
+          ],
+          "correctIndex": 1,
+          "explanation": "Parkplätze, die zeitweise Märkten weichen; Straßen, die zeitweise Fußgängern gehören."
+        },
+        {
+          "type": "INFERENCE",
+          "question": "Warum plädiert Feldmann für Übergangsräume statt für endgültige Festlegungen?",
+          "options": [
+            "Weil sie den Konflikt zwischen Auto und Viertel schrittweise vermitteln, statt eine Seite zu verdrängen",
+            "Weil sie billiger sind als jede Planung",
+            "Weil sie den Einzelhandel ersetzen",
+            "Weil sie Flächennutzungspläne überflüssig machen"
+          ],
+          "correctIndex": 0,
+          "explanation": "Die zeitweilige Nutzung vermittelt zwischen dem Auto (Reichweite, Unabhängigkeit) und dem Viertel (Nähe, Verbindlichkeit), statt den emotionalen Kern des Konflikts zu ignorieren."
+        }
+      ],
+      "seriesId": "series_stadt_zukunft",
+      "seriesTitle": "Die Stadt von übermorgen",
+      "seriesOrder": 2,
+      "seriesAuthor": "Mara Feldmann (fiktive Autorin)"
+    },
+    {
+      "id": "rp_series_stadt_03",
+      "domain": "EDUCATION_SOCIETY",
+      "textType": "ESSAY",
+      "cefrLevel": "C1",
+      "wordCount": 126,
+      "source": "Selbstverfasster fiktiver Lerntext (Instinct, 4. Dezember 2026). Keine übernommene oder bearbeitete Veröffentlichung; alle Personen, Orte und Zahlen sind erfunden. Lizenz: CC BY-SA 4.0, Nennung: 'Sonare Lernredaktion (fiktiv)'.",
+      "title": "Teil 3: Was bleibt, wenn das Modell wandert",
+      "text": "Selbstverfasster fiktiver Lerntext. Alle Personen, Orte und Zahlen sind erfunden.\n\nIm Abschlussteil besucht Feldmann zwei fiktive Städte, die Rosenhöhe kopieren wollten. Die erste übernahm das Konzept eins zu eins und scheiterte: Die Druckerei blieb leer, weil es an der informellen Netzwerkstruktur fehlte, die in Rosenhöhe über Jahre gewachsen war. Die zweite Stadt übernahm nur die Reihenfolge - zuerst Alltagsorte, dann Repräsentation - und übersetzte alles Übrige in die eigene Lage. Dort funktioniert das Modell bis heute.\n\nFeldmanns Fazit ist nüchtern: Stadtentwicklung lasse sich nicht vervielfältigen, sondern nur übersetzen. Was bleibe, sei eine Methode, kein Bauplan. Und sie schließt mit dem Satz, der die ganze Serie trägt: Eine Stadt von übermorgen beginnt nicht mit einer Vision, sondern mit einem Ort, an dem Menschen einander zufällig begegnen können.",
+      "comprehensionTasks": [
+        {
+          "type": "MAIN_IDEA",
+          "question": "Welches Fazit zieht Feldmann aus dem Vergleich der beiden Städte?",
+          "options": [
+            "Modelle müssen exakt kopiert werden.",
+            "Stadtentwicklung lässt sich nur übersetzen, nicht vervielfältigen.",
+            "Informelle Netzwerke sind unwichtig.",
+            "Die Reihenfolge der Planung spielt keine Rolle."
+          ],
+          "correctIndex": 1,
+          "explanation": "Ihr Fazit: nicht vervielfältigen, sondern übersetzen - Methode statt Bauplan."
+        },
+        {
+          "type": "DETAIL",
+          "question": "Warum scheiterte die erste Stadt?",
+          "options": [
+            "Das Konzept war zu teuer.",
+            "Die informelle Netzwerkstruktur fehlte.",
+            "Die Druckerei war abgerissen worden.",
+            "Die Einwohner protestierten."
+          ],
+          "correctIndex": 1,
+          "explanation": "Es fehlte die über Jahre gewachsene informelle Netzwerkstruktur."
+        },
+        {
+          "type": "INFERENCE",
+          "question": "Was betont der Schlusssatz der Serie?",
+          "options": [
+            "Visionen sind der Anfang jeder Planung.",
+            "Zufällige Begegnungen als Ausgangspunkt",
+            "Technik entscheidet über Städte.",
+            "Serien sollten offen enden."
+          ],
+          "correctIndex": 1,
+          "explanation": "Die Stadt von übermorgen beginne mit einem Ort zufälliger Begegnungen, nicht mit einer Vision."
+        },
+        {
+          "type": "DETAIL",
+          "question": "Was übernahm die zweite Stadt aus Rosenhöhe?",
+          "options": [
+            "Das gesamte Konzept eins zu eins",
+            "Nur die Reihenfolge der Planung",
+            "Die leer stehende Druckerei",
+            "Den Markt und die Werkstatt"
+          ],
+          "correctIndex": 1,
+          "explanation": "Sie übernahm nur die Reihenfolge - zuerst Alltagsorte, dann Repräsentation - und übersetzte alles Übrige in die eigene Lage."
+        }
+      ],
+      "seriesId": "series_stadt_zukunft",
+      "seriesTitle": "Die Stadt von übermorgen",
+      "seriesOrder": 3,
+      "seriesAuthor": "Mara Feldmann (fiktive Autorin)"
+    }
+  ]
+}

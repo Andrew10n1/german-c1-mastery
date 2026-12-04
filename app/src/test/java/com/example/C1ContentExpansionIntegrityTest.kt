@@ -391,9 +391,10 @@ class C1ContentExpansionIntegrityTest {
         val bankSize = asset("c1_reading_passages.json").getJSONArray("readingPassages").length()
         val expansionSize = asset("c1_reading_passages_expansion.json").getJSONArray("readingPassages").length()
         val longSize = asset("c1_reading_passages_long.json").getJSONArray("readingPassages").length()
+        val seriesSize = asset("c1_reading_series.json").getJSONArray("readingPassages").length()
         assertEquals(
-            "Repository must load bank, expansion, long-text and unit passages",
-            bankSize + expansionSize + longSize + 46, passages.size
+            "Repository must load bank, expansion, long-text, series and unit passages",
+            bankSize + expansionSize + longSize + seriesSize + 46, passages.size
         )
         passages.forEach { passage ->
             assertTrue(passage.id.isNotBlank())

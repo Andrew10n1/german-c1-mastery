@@ -129,7 +129,12 @@ data class C1ReadingPassage(
     val source: String,
     val title: String,
     val text: String,
-    val comprehensionTasks: List<ReadingComprehensionTask>
+    val comprehensionTasks: List<ReadingComprehensionTask>,
+    /** Narrow reading (owner-approved, 4 Dec 2026, Instinct): topic/author series. */
+    val seriesId: String? = null,
+    val seriesTitle: String? = null,
+    val seriesOrder: Int = 0,
+    val seriesAuthor: String? = null
 )
 
 data class WritingPromptSpec(

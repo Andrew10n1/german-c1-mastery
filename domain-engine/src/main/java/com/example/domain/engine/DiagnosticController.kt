@@ -1107,6 +1107,12 @@ class DiagnosticController(
                 recalled.toDouble() / mergedVocab.size
             },
             declaredInterestTopics = declaredInterestTopics,
+            // Narrow reading (owner-approved, 4 Dec 2026, Instinct): finished reading
+            // cards mark series parts as read (READING_CARD itemVersion = passage id).
+            completedReadingPassageIds = learningObservations
+                .filter { it.taskType == "READING_CARD" && it.isValid }
+                .map { it.itemVersion }
+                .toSet(),
             liveDiscoverPick = com.example.data.resource.LiveResourcePool.pick(
                 remediationPlan?.skill,
                 stintOffset

@@ -120,6 +120,12 @@ object YearExpansionLoader {
                 parseReadingPassages(
                     readJsonObject(context, "c1_reading_passages_long.json")
                         .optJSONArray("readingPassages")
+                ) +
+                // Narrow reading (owner-approved, 4 Dec 2026, Instinct):
+                // self-authored topic series, licence/credit in each source line.
+                parseReadingPassages(
+                    readJsonObject(context, "c1_reading_series.json")
+                        .optJSONArray("readingPassages")
                 )
 
             val missions = (
@@ -395,7 +401,11 @@ object YearExpansionLoader {
                     source = passage.optString("source"),
                     title = passage.optString("title"),
                     text = passage.optString("text"),
-                    comprehensionTasks = tasks
+                    comprehensionTasks = tasks,
+                    seriesId = passage.optString("seriesId").ifBlank { null },
+                    seriesTitle = passage.optString("seriesTitle").ifBlank { null },
+                    seriesOrder = passage.optInt("seriesOrder", 0),
+                    seriesAuthor = passage.optString("seriesAuthor").ifBlank { null }
                 )
             }.onFailure { Log.w(TAG, "Skipping reading passage ${passage.optString("id", "?")}: ${it.message}") }.getOrNull()
         }

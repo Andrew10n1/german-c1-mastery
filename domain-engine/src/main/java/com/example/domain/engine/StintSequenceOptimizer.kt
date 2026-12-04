@@ -95,6 +95,9 @@ object StintSequenceOptimizer {
         // Writing redesign (owner-approved, 4 Dec 2026, Instinct): short timed
         // writes only on WritingCadencePolicy days. -1 = cadence off (tests, other callers).
         todayEpochDay: Long = -1L,
+        // Narrow reading (owner-approved, 4 Dec 2026, Instinct): passages the learner
+        // already finished; a started series continues with its next part first.
+        completedReadingPassageIds: Set<String> = emptySet(),
         authenticLessonBeats: List<DailySessionBeat> = emptyList(),
         speakingPrompts: List<C1SpeakingPromptSpec> = emptyList(),
         skillGapBonuses: Map<C1SkillDomain, Float> = emptyMap(),
@@ -144,12 +147,16 @@ object StintSequenceOptimizer {
         val listeningCandidateTexts = eligibleListeningMissions.map {
             "${it.title} ${it.sourceName} ${it.contextTrack} ${it.listeningMissionDe}"
         }
+        // Narrow reading (owner-approved, 4 Dec 2026, Instinct): when the learner has
+        // started a topic/author series, its next unread part leads - staying with one
+        // author and topic recycles vocabulary (narrow-reading evidence).
+        val seriesContinuation = NarrowReadingPolicy.nextInSeries(readingPassages, completedReadingPassageIds)
         val interestPassageIndex = topicEngine.selectIndex(readingCandidateTexts, interestProfile, stintOffset)
         // Coverage-targeted input (owner-approved teaching fix, 4 Dec 2026, Instinct):
         // prefer a reading text at 95-98% known words. When nothing sits in the band
         // (or no known-vocab model exists yet) fall back to the interest pick - the
         // honest fallback, never a forced out-of-band text.
-        val selectedPassage = CoverageBandSelector.pickInBand(
+        val coveragePassage = CoverageBandSelector.pickInBand(
             candidates = readingPassages,
             textOf = { it.text },
             knownTokens = knownVocabTokens,
@@ -157,6 +164,8 @@ object StintSequenceOptimizer {
             maxCoverage = CoverageBandSelector.READING_MAX,
             preferredIndex = interestPassageIndex ?: 0
         )?.item ?: interestPassageIndex?.let { readingPassages[it] }
+        // Integration s1: a started series wins over the coverage pick; otherwise the coverage pick stands.
+        val selectedPassage = seriesContinuation ?: coveragePassage
         val interestMissionIndex = topicEngine.selectIndex(listeningCandidateTexts, interestProfile, stintOffset)
         // Listening at about 95% known: same selector, wider band around 0.95.
         val selectedMission = CoverageBandSelector.pickInBand(
