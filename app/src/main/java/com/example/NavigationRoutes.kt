@@ -59,6 +59,7 @@ const val ROUTE_EXAM_TRAINING = "exam_training"
 const val ROUTE_EXAM_MOCK = "exam_mock"
 // Diktat bank (4 Dec 2026, Instinct): human Tatoeba sentences with recordings; no visible entry yet.
 const val ROUTE_DIKTAT_BANK = "diktat_bank"
+const val ROUTE_SATZORDNUNG = "satzordnung"
 
 internal fun topDestinationsFor(iconSet: VibeIconSet) = listOf(
     DockDestinationSpec(
@@ -109,7 +110,7 @@ internal fun dockRouteFor(route: String?): String? = when (route) {
     // Audit M5 (3 Dec 2026, Instinct, lane I): the Fortschritt > Werkzeuge tools lit no
     // dock item; their parent Fortschritt belongs to Heute.
     ROUTE_FEHLER_JOURNAL, ROUTE_WORT_SICHTUNGEN, ROUTE_DIKTAT, ROUTE_REGISTER_LEITER,
-    ROUTE_SRS_PROGNOSE, ROUTE_WOCHEN_BRIEF, ROUTE_EXAM_TRAINING, ROUTE_EXAM_MOCK, ROUTE_DIKTAT_BANK -> ROUTE_HUB
+    ROUTE_SRS_PROGNOSE, ROUTE_WOCHEN_BRIEF, ROUTE_EXAM_TRAINING, ROUTE_EXAM_MOCK, ROUTE_DIKTAT_BANK, ROUTE_SATZORDNUNG -> ROUTE_HUB
     ROUTE_LESESAAL -> ROUTE_BIBLIOTHEK
     ROUTE_SPEAK, ROUTE_LISTENING, ROUTE_WRITING, ROUTE_FLASHCARDS, ROUTE_UBEN, ROUTE_EXAM -> ROUTE_STUDIO
     else -> route

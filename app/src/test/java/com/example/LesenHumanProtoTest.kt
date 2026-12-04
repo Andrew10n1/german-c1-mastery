@@ -6,13 +6,13 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Human-sourced Lesen prototype sets (4 Dec 2026, Instinct): 40 Satzergänzung + 114 Zuordnung, Wikipedia, CC BY-SA 4.0. */
+/** Human-sourced Lesen prototype sets (4 Dec 2026, Instinct): 43 Satzergänzung + 120 Zuordnung, Wikipedia, CC BY-SA 4.0. */
 class LesenHumanProtoTest {
     private val wp = ExamTaskBankLoader.loadLesen(null, null).filter { it.id.contains("_wp") }
 
     @Test fun wikipediaTasksLoad() {
-        assertEquals(40, wp.count { it.format == ExamTaskFormat.SATZERGAENZUNG })
-        assertEquals(114, wp.count { it.format == ExamTaskFormat.ZUORDNUNG })
+        assertEquals(43, wp.count { it.format == ExamTaskFormat.SATZERGAENZUNG })
+        assertEquals(120, wp.count { it.format == ExamTaskFormat.ZUORDNUNG })
     }
 
     @Test fun everyTaskCarriesAttributionAndLicence() {

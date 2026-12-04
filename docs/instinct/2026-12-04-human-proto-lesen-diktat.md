@@ -8,3 +8,5 @@
 - Werkzeuge tile "Diktat mit Aufnahmen" (tag fortschritt_tool_Diktat-Aufnahmen) opens diktat_bank. Modelltest tile already sits on Prüfungstraining (exam_open_modelltest, feat/exam-modelltest). UNCOMPILED until CI.
 
 - Lane S scaled Lesen files swapped in (13:15, Instinct): Satzergänzung 40, Zuordnung 114, replacing the 20+20 prototypes. Branch only. UNCOMPILED until CI.
+
+- 13:25 (Instinct): rebuilt Lesen files swapped in (43 Satzergänzung, 120 Zuordnung). Spoken Wikipedia trial: SpokenClipLoader (data-app), 54 mp3 in assets/spoken_clips/, SatzordnungScreen (route satzordnung, Werkzeuge tile "Satzordnung"), SpokenClipLoaderTest. Audio checked by script only, not by ear. UNCOMPILED until CI.

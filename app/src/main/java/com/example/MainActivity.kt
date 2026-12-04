@@ -1010,6 +1010,10 @@ fun GermanC1AppRoot(
                         com.example.ui.screens.DiktatBankScreen(onBack = { popOrGoHome() })
                     }
 
+                    composable(ROUTE_SATZORDNUNG) {
+                        com.example.ui.screens.SatzordnungScreen(onBack = { popOrGoHome() })
+                    }
+
                     composable(ROUTE_DIKTAT) {
                         val savedWords by viewModel.savedWords.collectAsStateWithLifecycle()
                         val reference = remember(savedWords) {
