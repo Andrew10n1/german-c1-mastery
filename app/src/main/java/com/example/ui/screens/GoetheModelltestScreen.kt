@@ -3,6 +3,7 @@ package com.example.ui.screens
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -55,6 +56,9 @@ import com.example.ui.ds.DsButtonTone
 import com.example.ui.ds.DsChip
 import com.example.ui.ds.ExamInfoRow
 import com.example.ui.ds.ExamOptionTile
+import com.example.ui.ds.ExamHero
+import com.example.ui.ds.HeroDecor
+import com.example.ui.ds.SkillAccent
 import com.example.ui.ds.ExamTileState
 import com.example.ui.ds.ExamTopBar
 import com.example.ui.ds.PaletteB
@@ -94,7 +98,8 @@ fun GoetheModelltestScreen(
         Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 24.dp, vertical = 16.dp)) {
             val label = when { mock == null -> "Modelltests"; section == null -> "Modelltest"; else -> section!!.replaceFirstChar { it.uppercase() } }
             ExamTopBar(label, if (mock == null) 0.2f else if (section == null) 0.55f else 0.9f,
-                { if (section != null) section = null else if (mock != null) mockId = null else onBack() }, "goethe")
+                { if (section != null) section = null else if (mock != null) mockId = null else onBack() }, "goethe",
+                accent = when (section) { "lesen" -> SkillAccent.Lesen; "hoeren" -> SkillAccent.Hoeren; "sprechen" -> SkillAccent.Sprechen; else -> SkillAccent.Schreiben })
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(top = 24.dp)) {
                 when {
                     mock == null -> GList(loaded, { mockId = it }, onBack)
@@ -109,17 +114,28 @@ fun GoetheModelltestScreen(
 
 private val Body = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal, fontSize = 16.sp, lineHeight = 22.sp)
 
+private fun accentFor(tag: String): SkillAccent = when {
+    tag.contains("lesen") -> SkillAccent.Lesen
+    tag.contains("hoeren") -> SkillAccent.Hoeren
+    tag.contains("sprechen") -> SkillAccent.Sprechen
+    else -> SkillAccent.Schreiben
+}
+
 @Composable private fun GRow(title: String, sub: String, icon: androidx.compose.ui.graphics.vector.ImageVector, tag: String, onClick: () -> Unit) {
+    val ac = accentFor(tag)
     androidx.compose.foundation.layout.Row(
-        Modifier.fillMaxWidth().testTag(tag).clip(RoundedCornerShape(22.dp)).background(PaletteB.ElevatedSurface)
-            .clickable(onClick = onClick).heightIn(min = 84.dp).padding(horizontal = 18.dp),
+        Modifier.fillMaxWidth().testTag(tag).clip(RoundedCornerShape(24.dp))
+            .background(androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(ac.deep.copy(alpha = 0.55f), PaletteB.ElevatedSurface)))
+            .clickable(onClick = onClick).heightIn(min = 88.dp).padding(horizontal = 18.dp),
         verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
     ) {
-        com.example.ui.ds.ExamBadge(icon, size = 52)
+        Box(Modifier.size(54.dp).clip(androidx.compose.foundation.shape.CircleShape).background(androidx.compose.ui.graphics.Brush.linearGradient(listOf(ac.deep, ac.bright))), contentAlignment = androidx.compose.ui.Alignment.Center) {
+            androidx.compose.material3.Icon(icon, contentDescription = null, tint = androidx.compose.ui.graphics.Color.White, modifier = Modifier.size(28.dp))
+        }
         androidx.compose.foundation.layout.Spacer(Modifier.width(16.dp))
         Column {
-            Text(title, style = daylightSerif(24.sp), color = PaletteB.TextPrimary)
-            Text(sub, style = DaylightLabel.copy(letterSpacing = 0.sp), color = PaletteB.TextSecondary.copy(alpha = 0.7f))
+            Text(title, style = daylightSerif(24.sp).copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold), color = PaletteB.TextPrimary)
+            Text(sub, style = DaylightLabel.copy(letterSpacing = 0.sp), color = PaletteB.TextSecondary.copy(alpha = 0.8f))
         }
     }
 }
@@ -157,8 +173,8 @@ private val Body = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = android
 
 @Composable
 private fun GList(mocks: List<GoetheMock>, onOpen: (String) -> Unit, onBack: () -> Unit) {
-    GTitle("Modelltest nach Goethe-Aufbau")
-    GBody("Wähle einen Modelltest.", dim = true)
+    ExamHero(SkillAccent.Schreiben, Icons.Rounded.Assignment, "Modelltest nach Goethe-Aufbau", "Wähle einen Modelltest.", HeroDecor.Dots, "goethe_list_hero", height = 240)
+    Spacer(Modifier.height(16.dp))
     ExamInfoRow("So ist er aufgebaut", listOf("Wie im Goethe-Zertifikat C1: Lesen 3 Aufgaben, Schreiben 2, Sprechen 2.", "Die Lesetexte sind echte Wikipedia-Texte. Die Fragen schreibt Instinct, sie sind nicht von Menschen geprüft."), "goethe_list_info")
     Spacer(Modifier.height(18.dp))
     if (mocks.isEmpty()) {
@@ -174,8 +190,8 @@ private fun GList(mocks: List<GoetheMock>, onOpen: (String) -> Unit, onBack: () 
 
 @Composable
 private fun GHub(mock: GoetheMock, hasHoeren: Boolean, onSection: (String) -> Unit, onBack: () -> Unit) {
-    GTitle("Modelltest", "goethe_title")
-    Spacer(Modifier.height(6.dp))
+    ExamHero(SkillAccent.Schreiben, Icons.Rounded.Assignment, "Modelltest", "Vier Fertigkeiten", HeroDecor.Dots, "goethe_title", height = 220)
+    Spacer(Modifier.height(18.dp))
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         if (mock.lesen1 != null || mock.lesen2 != null || mock.lesen3 != null) GRow("Lesen", "3 Aufgaben", Icons.Rounded.Newspaper, "goethe_skill_lesen") { onSection("lesen") }
         if (hasHoeren) GRow("Hören", if (mock.hoerenNotes != null) "2 Aufgaben" else "Echte Aufnahmen", Icons.Rounded.Hearing, "goethe_skill_hoeren") { onSection("hoeren") }

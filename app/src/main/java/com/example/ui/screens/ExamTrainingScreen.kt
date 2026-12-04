@@ -179,16 +179,17 @@ internal fun ExamTaskPlayer(
     LaunchedEffect(checked) { if (checked) onChecked?.invoke(ExamTaskScoring.score(task, answers.toMap())) }
     val result = if (checked) ExamTaskScoring.score(task, answers.toMap()) else null
 
-    Text("Teil ${task.teil} · ${ExamTaskScoring.formatLabelDe(task.format)}", style = DaylightLabel, color = PaletteB.AccentVioletLight)
+    val ac = if (task.skill == ExamTaskSkill.LESEN) com.example.ui.ds.SkillAccent.Lesen else com.example.ui.ds.SkillAccent.Hoeren
+    Text("Teil ${task.teil} · ${ExamTaskScoring.formatLabelDe(task.format)}", style = DaylightLabel, color = ac.glow)
     Spacer(Modifier.height(8.dp))
-    Text(task.titleDe, style = daylightSerif(26.sp), color = PaletteB.TextPrimary, modifier = Modifier.testTag("exam_task_title"))
+    Text(task.titleDe, style = daylightSerif(28.sp).copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold), color = PaletteB.TextPrimary, modifier = Modifier.testTag("exam_task_title"))
     Spacer(Modifier.height(10.dp))
     com.example.ui.ds.ExamInfoRow("Aufgabe", listOf(task.instructionDe), "exam_instruction_info", initiallyOpen = true)
     Spacer(Modifier.height(10.dp))
     Text("${answers.size} von ${task.questions.size} beantwortet", style = DaylightLabel.copy(letterSpacing = 0.sp), color = PaletteB.TextSecondary.copy(alpha = 0.7f), modifier = Modifier.testTag("exam_progress_label"))
     Spacer(Modifier.height(6.dp))
     Box(Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)).background(PaletteB.ElevatedSurface)) {
-        Box(Modifier.fillMaxWidth(answers.size.toFloat() / task.questions.size.coerceAtLeast(1)).fillMaxHeight().clip(RoundedCornerShape(3.dp)).background(PaletteB.PrimaryFill))
+        Box(Modifier.fillMaxWidth(answers.size.toFloat() / task.questions.size.coerceAtLeast(1)).fillMaxHeight().clip(RoundedCornerShape(3.dp)).background(androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(ac.deep, ac.bright))))
     }
     Spacer(Modifier.height(20.dp))
 
@@ -243,7 +244,7 @@ internal fun ExamTaskPlayer(
                 chosen -> com.example.ui.ds.ExamTileState.Selected
                 else -> com.example.ui.ds.ExamTileState.Idle
             }
-            com.example.ui.ds.ExamOptionTile(('A' + oi).toString(), text, st, { if (!checked) answers[q.id] = oi }, "exam_q${qi}_o$oi")
+            com.example.ui.ds.ExamOptionTile(('A' + oi).toString(), text, st, { if (!checked) answers[q.id] = oi }, "exam_q${qi}_o$oi", accent = ac)
             Spacer(Modifier.height(10.dp))
         }
         if (outcome != null) {
@@ -258,7 +259,7 @@ internal fun ExamTaskPlayer(
     }
 
     if (result == null) {
-        DsButton("Prüfen", { checked = true }, tag = "exam_check")
+        com.example.ui.ds.AccentButton("Prüfen", ac, { checked = true }, "exam_check")
         if (answers.size < task.questions.size) {
             Text("Noch ${task.questions.size - answers.size} offen. Unbeantwortete zählen als falsch.", style = DaylightLabel.copy(letterSpacing = 0.sp), color = PaletteB.TextSecondary.copy(alpha = 0.6f), modifier = Modifier.padding(top = 8.dp))
         }
