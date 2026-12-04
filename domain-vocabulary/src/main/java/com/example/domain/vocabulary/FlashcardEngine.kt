@@ -101,6 +101,10 @@ object FlashcardEngine {
             val answer = sentence.substring(idx, idx + phrase.length)
             return sentence.replaceRange(idx, idx + phrase.length, blankFor(answer)) to answer
         }
+        // Single verbs whose form changes (separable, strong): blank the real finite or attached form.
+        VerbClozeMatcher.match(core, sentence)?.let { m ->
+            return sentence.replaceRange(m.range, blankFor(m.answer)) to m.answer
+        }
         // Key-word fallback: separable verbs and inflection break the exact phrase,
         // so blank the longest expression word that still shows up in the sentence.
         val candidates = core.map { it.trim('(', ')', ',', '.', ';') }.filter { it.length >= 4 }.sortedByDescending { it.length }
