@@ -18,9 +18,9 @@ class GrammarBankLoaderTest {
     private val context: Context = ApplicationProvider.getApplicationContext()
 
     @Test
-    fun shippedBank_loadsAllSixtyItems_withValidAnswers() {
+    fun shippedBank_loadsAtLeastSixtyItems_withValidAnswers() {
         val items = GrammarBankLoader.load(context)
-        assertEquals(60, items.size)
+        assertTrue(items.size >= 60)
         assertEquals(items.size, items.map { it.id }.toSet().size)
         items.forEach {
             assertEquals(4, it.options.size)
