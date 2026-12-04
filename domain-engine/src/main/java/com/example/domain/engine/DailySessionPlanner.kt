@@ -84,7 +84,9 @@ data class PlannerInput(
     val vocabCoverage: Double = 0.0,
     /** Vocab-block share config parameter (owner decision 4 Dec 2026: not hard-coded). */
     val vocabBlockShare: Float = VocabBlockPolicy.DEFAULT_SHARE,
-    val interestScores: Map<String, Float> = emptyMap()
+    val interestScores: Map<String, Float> = emptyMap(),
+    /** Speaking practice minutes already done this week. null = unknown, no nudge. */
+    val speakingMinutesThisWeek: Int? = null
 ) {
     init {
         require(targetMinutes == null || targetMinutes in 1..60) {
@@ -117,6 +119,17 @@ object DailySessionPlanner {
     private const val W_SRS = 0.20f
     private const val W_WEEKLY = 0.15f
     private const val W_INTEREST = 0.10f
+
+    /** Minimum weekly speaking dose (minutes). Below it, Sprechen gets a bounded nudge. */
+    const val SPEAKING_WEEKLY_MIN_MINUTES = 30
+    private const val W_SPEAKING_DOSE = 0.15f
+
+    /** 0 when the dose is met or unknown, up to 1 when nothing was spoken yet this week. */
+    fun speakingDoseDeficit(minutesThisWeek: Int?): Float {
+        if (minutesThisWeek == null) return 0f
+        val done = minutesThisWeek.coerceAtLeast(0)
+        return ((SPEAKING_WEEKLY_MIN_MINUTES - done).coerceAtLeast(0).toFloat() / SPEAKING_WEEKLY_MIN_MINUTES)
+    }
 
     /**
      * Declared topic interests are content preferences, not skill evidence.
@@ -193,7 +206,8 @@ object DailySessionPlanner {
             val srs = if (skill == C1SkillDomain.VOCABULARY) input.dueSrsRatio else 0f
             val weekly = if (skill == weeklySkill) 1f else 0f
             val interest = input.interestScores[skill.name] ?: 0f
-            return weakness * W_WEAKNESS + recent * W_RECENT + srs * W_SRS + weekly * W_WEEKLY + interest * W_INTEREST
+            val dose = if (skill == C1SkillDomain.SPEAKING) speakingDoseDeficit(input.speakingMinutesThisWeek) * W_SPEAKING_DOSE else 0f
+            return weakness * W_WEAKNESS + recent * W_RECENT + srs * W_SRS + weekly * W_WEEKLY + interest * W_INTEREST + dose
         }
         return skills.maxByOrNull { score(it) } ?: C1SkillDomain.READING
     }

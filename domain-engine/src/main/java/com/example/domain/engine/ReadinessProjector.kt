@@ -9,7 +9,13 @@ data class ReadinessProjection(
     val functionalReadiness: Int,
     val hasFunctionalReadinessEvidence: Boolean,
     val readiness: Int,
-    val hasExamReadinessEvidence: Boolean
+    val hasExamReadinessEvidence: Boolean,
+    /** C1 readiness gated by the weakest evidenced skill (never an average). 0 when no skill has evidence. */
+    val gatedReadiness: Int = 0,
+    /** The skill that sets [gatedReadiness]; null without evidence. */
+    val gatingSkill: C1SkillDomain? = null,
+    /** Skills with no assessment yet. While any is missing the gated score is a ceiling, not a result. */
+    val skillsWithoutEvidence: List<C1SkillDomain> = emptyList()
 )
 
 fun projectReadiness(
@@ -48,7 +54,20 @@ fun projectReadiness(
         val readiness = (examEvidenceScores.takeIf { it.isNotEmpty() }?.average() ?: 0.0)
             .roundToInt().coerceIn(0, 100)
 
+    val gateSkills = listOf(
+        C1SkillDomain.READING, C1SkillDomain.LISTENING, C1SkillDomain.WRITING, C1SkillDomain.SPEAKING
+    )
+    val perSkill = gateSkills.mapNotNull { skill ->
+        val rows = skillEvidence.filter { it.skill == skill && it.assessmentCount > 0 }
+            .mapNotNull { it.averageScorePercent }
+        if (rows.isEmpty()) null else skill to rows.map { it.toFloat() }.average().roundToInt().coerceIn(0, 100)
+    }
+    val weakest = perSkill.minByOrNull { it.second }
+
     return ReadinessProjection(
+        gatedReadiness = weakest?.second ?: 0,
+        gatingSkill = weakest?.first,
+        skillsWithoutEvidence = gateSkills.filter { g -> perSkill.none { it.first == g } },
         functionalReadiness = functionalReadiness,
         hasFunctionalReadinessEvidence = hasFunctionalReadinessEvidence,
         readiness = readiness,
