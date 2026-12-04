@@ -102,12 +102,12 @@ fun SchreibenAufgabenScreen(
 
     val ac = SkillAccent.Schreiben
     var sheetKind by remember { mutableStateOf(if (infoOpen) "info" else "") }
+    val ticked = remember { mutableStateMapOf<String, Boolean>() }
     Box(modifier.fillMaxSize().testTag("schreiben_aufgaben")) {
       ImmersiveBackdrop(ac, decor = HeroDecor.Pages) {
         Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 22.dp, vertical = 14.dp)) {
             ImmersiveTopBar(stepLabel, step + 1, 3, { if (step == 0) onBack() else step -= 1 }, "schreiben", onInfo = { sheetKind = "info" }, infoTag = "schreiben_info_btn", accent = ac)
             Spacer(Modifier.height(18.dp))
-            val ticked = remember { mutableStateMapOf<String, Boolean>() }
             var text by remember(task?.id) { mutableStateOf(initialText) }
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
                 if (step == 0 || task == null) {
@@ -182,33 +182,33 @@ fun SchreibenAufgabenScreen(
                     ImmersiveButton("Nächste Aufgabe", { index = (index + 1) % pool.size; step = 1 }, "schreiben_next", accent = ac)
                 }
             }
+        }
             if (task != null) {
-                ImmersiveSheet(sheetKind == "task", "Aufgabe", { sheetKind = "" }, "schreiben_sheet_task") {
-                    SheetLine(task.taskDe, "schreiben_task_text")
-                    task.leitpunkteDe.forEachIndexed { i, p -> SheetLine("${i + 1}. $p", "schreiben_task_point_$i") }
-                }
-                ImmersiveSheet(sheetKind == "crit", "Kriterien", { sheetKind = "" }, "schreiben_sheet_criteria") {
-                    task.criteria.forEach { c ->
-                        val on = ticked[c.key] == true
-                        Row(
-                            Modifier.fillMaxWidth().testTag("schreiben_crit_${c.key}").pressScale { ticked[c.key] = !on }.heightIn(min = 52.dp).padding(vertical = 6.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Icon(if (on) Icons.Rounded.CheckCircle else Icons.Rounded.RadioButtonUnchecked, contentDescription = null,
-                                tint = if (on) Immersive.Good else Color.White.copy(alpha = 0.5f), modifier = Modifier.size(28.dp))
-                            Spacer(Modifier.width(12.dp))
-                            Column {
-                                Text(c.labelDe, style = body.copy(fontSize = 16.sp, fontWeight = FontWeight.SemiBold), color = Color.White)
-                                Text(c.descriptorDe, style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp), color = Color.White.copy(alpha = 0.7f))
-                            }
+            ImmersiveSheet(sheetKind == "task", "Aufgabe", { sheetKind = "" }, "schreiben_sheet_task") {
+                SheetLine(task.taskDe, "schreiben_task_text")
+                task.leitpunkteDe.forEachIndexed { i, p -> SheetLine("${i + 1}. $p", "schreiben_task_point_$i") }
+            }
+            ImmersiveSheet(sheetKind == "crit", "Kriterien", { sheetKind = "" }, "schreiben_sheet_criteria") {
+                task.criteria.forEach { c ->
+                    val on = ticked[c.key] == true
+                    Row(
+                        Modifier.fillMaxWidth().testTag("schreiben_crit_${c.key}").pressScale { ticked[c.key] = !on }.heightIn(min = 52.dp).padding(vertical = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(if (on) Icons.Rounded.CheckCircle else Icons.Rounded.RadioButtonUnchecked, contentDescription = null,
+                            tint = if (on) Immersive.Good else Color.White.copy(alpha = 0.5f), modifier = Modifier.size(28.dp))
+                        Spacer(Modifier.width(12.dp))
+                        Column {
+                            Text(c.labelDe, style = body.copy(fontSize = 16.sp, fontWeight = FontWeight.SemiBold), color = Color.White)
+                            Text(c.descriptorDe, style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp), color = Color.White.copy(alpha = 0.7f))
                         }
                     }
                 }
             }
-            ImmersiveSheet(sheetKind == "info", "Wer hat die Aufgaben geschrieben?", { sheetKind = "" }, "schreiben_info") {
-                SheetLine(task?.labelDe ?: "Die Aufgaben schreibt Instinct, sie sind nicht von Menschen geprüft.", "schreiben_info_line_0")
-                SheetLine("Du prüfst dich selbst. Es gibt keine Bewertung und nichts wird gespeichert.", "schreiben_info_line_1")
-            }
+        }
+        ImmersiveSheet(sheetKind == "info", "Wer hat die Aufgaben geschrieben?", { sheetKind = "" }, "schreiben_info") {
+            SheetLine(task?.labelDe ?: "Die Aufgaben schreibt Instinct, sie sind nicht von Menschen geprüft.", "schreiben_info_line_0")
+            SheetLine("Du prüfst dich selbst. Es gibt keine Bewertung und nichts wird gespeichert.", "schreiben_info_line_1")
         }
       }
     }

@@ -22,3 +22,4 @@
 - 14:36: Accent roll-out: Goethe hub and list heroes, skill-coloured rows, Prüfungstraining task player (Lesen green, Hören teal, gradient progress and Prüfen button). UNCOMPILED at app level until CI.
 - 14:46: Immersive design system (ui-components ds/Immersive.kt): full-bleed skill backdrop with glows, glass tiles, segmented progress, pressed-scale, bottom sheets, score ring, confetti. Hören üben and Schreibaufgaben rebuilt on it. ui-components compiles locally; app module UNCOMPILED until CI.
 - 14:50: fixed ArrowForward (AutoMirrored) in Hören üben.
+- 15:05: Schreiben sheets moved out of the content column (they swallowed its height), Hören replay label shortened.
