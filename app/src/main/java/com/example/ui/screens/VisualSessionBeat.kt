@@ -565,7 +565,7 @@ internal fun renderVisualLessonBeat(
     if (unitDeck != null && pilotStage == 0) {
         @Composable
         fun pilotStageDeckPuzzle() {
-        Column(Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md).testTag("unit_visual_deck"), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
+        Column(Modifier.fillMaxWidth().beatStage(com.example.ui.ds.SkillAccent.Lesen).padding(horizontal = DsSpace.lg, vertical = DsSpace.lg).testTag("unit_visual_deck"), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
             if (!showPuzzle) {
                 UnitVisualLearningExperience(
                     deck = unitDeck,
@@ -622,8 +622,8 @@ internal fun renderVisualLessonBeat(
                         )
                     }
                 )
-                androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth(), contentAlignment = androidx.compose.ui.Alignment.Center) { com.example.ui.ds.DsButton(text = "Weiter zum Wortschatz", onClick = { advanceTo(1) }) }
-                androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth(), contentAlignment = androidx.compose.ui.Alignment.Center) { com.example.ui.ds.DsButton(text = "Zurück zur Erklärung", onClick = { showPuzzle = false }, tone = com.example.ui.ds.DsButtonTone.Text) }
+                BeatPrimary(text = "Weiter zum Wortschatz", onClick = { advanceTo(1) })
+                BeatGhost(text = "Zurück zur Erklärung", onClick = { showPuzzle = false })
             }
         }
         }
@@ -633,7 +633,7 @@ internal fun renderVisualLessonBeat(
     if (unit != null && pilotStage == 1) {
         @Composable
         fun pilotStageVocab() {
-        Column(Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md).testTag("pilot_vocab_step"), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
+        Column(Modifier.fillMaxWidth().beatStage(com.example.ui.ds.SkillAccent.Lesen).padding(horizontal = DsSpace.lg, vertical = DsSpace.lg).testTag("pilot_vocab_step"), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
             val vocabWords = remember(unit) {
                 unit.content.expressions.map { vocabWordFrom(it, "Wortschatz") } +
                     unit.listeningEpisode?.keyTerms.orEmpty().map { vocabWordFrom(it, "Podcast") } +
@@ -641,7 +641,7 @@ internal fun renderVisualLessonBeat(
             }
             Text("Wörter zu „${unit.title}“", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
             VocabWordCards(words = vocabWords, onSpeak = { audioController?.speakPhrase(it) })
-            androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth(), contentAlignment = androidx.compose.ui.Alignment.Center) { com.example.ui.ds.DsButton(text = "Weiter zum Hören", onClick = { advanceTo(2) }) }
+            BeatPrimary(text = "Weiter zum Hören", onClick = { advanceTo(2) })
         }
         }
         pilotStageVocab()
@@ -870,7 +870,7 @@ internal fun renderVisualLessonBeat(
         } else {
             null
         }
-        Column(Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md).testTag("pilot_listening_step"), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
+        Column(Modifier.fillMaxWidth().beatStage(com.example.ui.ds.SkillAccent.Hoeren).padding(horizontal = DsSpace.lg, vertical = DsSpace.lg).testTag("pilot_listening_step"), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
             pilotListeningEpisodeCard(episode, playableEpisode)
             pilotListeningDialogueSpeakingCards()
             pilotListeningInteractionTransferCards()
@@ -936,7 +936,7 @@ internal fun renderVisualLessonBeat(
                 }
                 }
             }
-            androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth(), contentAlignment = androidx.compose.ui.Alignment.Center) { com.example.ui.ds.DsButton(text = "Weiter zum Video", onClick = { advanceTo(3) }) }
+            BeatPrimary(text = "Weiter zum Video", onClick = { advanceTo(3) })
         }
         }
         pilotStageListening()
@@ -946,7 +946,7 @@ internal fun renderVisualLessonBeat(
         @Composable
         fun pilotStageVideo() {
         val video = unit.video
-        Column(Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md).testTag("pilot_video_step"), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
+        Column(Modifier.fillMaxWidth().beatStage(com.example.ui.ds.SkillAccent.Hoeren).padding(horizontal = DsSpace.lg, vertical = DsSpace.lg).testTag("pilot_video_step"), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
             Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
                 Text("SCHRITT 4/6 · VIDEO · GLEICHES THEMA", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.textSecondary)
                 if (video != null) {
@@ -956,7 +956,7 @@ internal fun renderVisualLessonBeat(
                         "Externer Link (${hostOf(video.url)}). " + if (video.review == "reviewed_transcript") "Inhalt von uns per Transkript geprüft." else "Von uns bisher nur die Seite geprüft, nicht der Inhalt.",
                         style = MaterialTheme.typography.bodySmall, color = palette.textSecondary
                     )
-                    com.example.ui.ds.DsButton(text = "Video öffnen", onClick = { uriHandler.openUri(video.url) }, tone = com.example.ui.ds.DsButtonTone.Secondary)
+                    BeatGhost(text = "Video öffnen", onClick = { uriHandler.openUri(video.url) })
                 } else {
                     Text("Für diese Einheit ist noch kein passendes Video kuratiert. Es wird bewusst kein beliebiger Kanal verlinkt.", style = MaterialTheme.typography.bodyMedium, color = palette.textSecondary)
                 }
@@ -997,7 +997,7 @@ internal fun renderVisualLessonBeat(
         val deck = unit.visualDeck
         var retrievalText by rememberSaveable(beat.id) { mutableStateOf("") }
         var solutionRevealed by rememberSaveable(beat.id) { mutableStateOf(false) }
-        Column(Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md).testTag("pilot_recall_step"), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
+        Column(Modifier.fillMaxWidth().beatStage(com.example.ui.ds.SkillAccent.Pruefung).padding(horizontal = DsSpace.lg, vertical = DsSpace.lg).testTag("pilot_recall_step"), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
             // Lane J (3 Dec 2026 Berlin, Instinct): flat, no card around the recall prompt.
             Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
                 Text("SCHRITT 6/6 · RÜCKBLICK OHNE HILFE", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.textSecondary)
@@ -1130,7 +1130,7 @@ internal fun renderVisualLessonBeat(
                         val glossOpen = openGloss == glossIndex
                         Surface(
                             shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
-                            color = if (glossOpen) palette.cardSurface else androidx.compose.ui.graphics.Color.Transparent,
+                            color = if (glossOpen) com.example.ui.ds.Immersive.Glass else androidx.compose.ui.graphics.Color.Transparent,
                             modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp)).clickable { openGloss = if (glossOpen) -1 else glossIndex }.testTag("pilot_gloss_$glossIndex")
                         ) {
                             Column(modifier = Modifier.padding(horizontal = DsSpace.md, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -1165,7 +1165,7 @@ internal fun renderVisualLessonBeat(
             }
         }
         Column(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md),
+            modifier = Modifier.fillMaxWidth().beatStage(com.example.ui.ds.SkillAccent.Lesen).padding(horizontal = DsSpace.lg, vertical = DsSpace.lg),
             verticalArrangement = Arrangement.spacedBy(DsSpace.md)
         ) {
             if (anchor != null) {
