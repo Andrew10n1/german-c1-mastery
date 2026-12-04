@@ -7,6 +7,11 @@
   Item rules: answer in options, options distinct, ____ gap marker, https source_url, known
   C1Pillar, author and licence non-blank, unique id. A bad item is skipped (logged), a missing file
   is an empty list, a duplicate id keeps the first.
+- Wikipedia batches wired (4 Dec 2026, lane G): c1_cloze_wikipedia_004_nomen_verb.json (256),
+  005_nominalisierung.json (400), 006_adjektiv_nomen.json (400); 1,056 items, all CC BY-SA 4.0,
+  source de.wikipedia.org with per-item oldid URL and article title. ADJEKTIV_NOMEN is an existing
+  C1Pillar enum entry, so no pillar mapping was needed. The per-item "topic" field (e.g.
+  funktionsverbgefuege) is kept in the files but not parsed.
 - Not wired to any screen yet. Tests: GrammarClozeLoaderTest (inline fixtures),
-  ClozeBatchIntegrityTest (real assets). Local pre-check of both batches passed (counts, options,
+  ClozeBatchIntegrityTest (real assets). Local pre-check of all batches passed (counts, options,
   prompts, URLs). App side UNCOMPILED until CI.

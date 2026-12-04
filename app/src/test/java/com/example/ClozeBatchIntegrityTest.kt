@@ -47,6 +47,22 @@ class ClozeBatchIntegrityTest {
     }
 
     @Test
+    fun wikipediaBatchesAreWellFormed() {
+        val items = listOf(
+            "c1_cloze_wikipedia_004_nomen_verb.json",
+            "c1_cloze_wikipedia_005_nominalisierung.json",
+            "c1_cloze_wikipedia_006_adjektiv_nomen.json"
+        ).flatMap { batch(it) }
+        assertEquals(1056, items.size)
+        assertWellFormed(items)
+        items.forEach {
+            assertEquals("CC BY-SA 4.0", it.getString("licence"))
+            assertEquals("de.wikipedia.org", it.getString("source"))
+            assertTrue("source_title ${it.getString("id")}", it.getString("source_title").isNotBlank())
+        }
+    }
+
+    @Test
     fun wikinewsBatch003IsWellFormed() {
         val items = batch("c1_cloze_wikinews_003.json")
         assertEquals(25, items.size)
