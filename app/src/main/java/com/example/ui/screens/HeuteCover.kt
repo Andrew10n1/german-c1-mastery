@@ -226,7 +226,11 @@ internal fun HeuteCover(
             softWrap = false,
             modifier = Modifier.offset(x = 16.dp, y = 78.dp)
         )
-        DaylightSunArc(modifier = Modifier.offset(y = 250.dp), litSteps = if (nextIndex < 0) 4 else nextIndex + 1)
+        DawnArcScene(
+            modifier = Modifier.offset(y = 190.dp).fillMaxWidth().height(280.dp),
+            litSteps = if (nextIndex < 0) 4 else nextIndex + 1,
+            backdrop = false
+        )
         // 3 Dec 2026 (lane I): bottom-anchored cluster — location, headline and the glass
         // CTA card flow upward from the bottom edge, so the start button stays visible when
         // the cover is viewport-capped on small phones.

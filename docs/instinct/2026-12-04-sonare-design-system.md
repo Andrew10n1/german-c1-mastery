@@ -25,3 +25,9 @@ Empty states use the same backdrop with one line. Result screens show a big scor
 
 ## ToolTileGrid (4 Dec 2026, Instinct, compiled in ui-components only)
 Tiles are now gradient glass tiles, one skill hue each (rotating), glow circles, a frosted icon disc, press scale. Tags unchanged.
+
+## ImmersiveStates and StartupSkeleton (4 Dec 2026, Instinct, from worker 4; ui-components compiled, StartupSkeleton UNCOMPILED until CI)
+Empty/error/loading screens on the immersive system.
+
+## HomeScenes (4 Dec 2026, Instinct, from worker 3, UNCOMPILED until CI)
+Dawn arc, studio orbit, constellation and shelf scenes for Heute, Studio, Entdecken, Bibliothek; new SonareWelcome. SkillRingsScene written but not wired.

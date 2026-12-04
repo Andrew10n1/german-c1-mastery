@@ -119,6 +119,8 @@ fun SpeakHomeScreen(
     // MainActivity; the default is a no-op so existing call sites and
     // tests compile until that one line lands.
     onBack: () -> Unit = {},
+    /** Bundestag speech prompts (4 Dec 2026, Instinct): opens the human-sourced prototype screen. */
+    onOpenBundestag: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
@@ -349,6 +351,28 @@ fun SpeakHomeScreen(
             }
         }
 
+        if (onOpenBundestag != null) {
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp)
+                    .clickable(role = androidx.compose.ui.semantics.Role.Button) { onOpenBundestag() }
+                    .testTag("speak_bundestag_btn"),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                com.example.ui.ds.DsIconChip(
+                    icon = com.example.ui.icons.AppIcon.SPEAK,
+                    mood = com.example.ui.ds.DsMood.PRIMARY,
+                    size = 32.dp
+                )
+                Text(
+                    text = "Bundestagsreden",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = com.example.ui.ds.PaletteB.AccentVioletLight
+                )
+            }
+        }
         var showMoreSpeak by rememberSaveable { mutableStateOf(false) }
         Row(
             Modifier

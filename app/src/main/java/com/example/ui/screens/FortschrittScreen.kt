@@ -451,6 +451,8 @@ internal fun FortschrittWerkzeugeCard(onOpenTool: (String) -> Unit) {
         com.example.ui.components.ToolTile("fortschritt_tool_Hoeren-ueben", "Hören üben", Icons.Rounded.Hearing, "77 Fragen") to com.example.ROUTE_HOEREN_UEBUNG,
         com.example.ui.components.ToolTile("fortschritt_tool_Schreibaufgaben", "Schreibaufgaben", Icons.Rounded.Edit, "40 Aufgaben") to com.example.ROUTE_SCHREIBEN_AUFGABEN,
         com.example.ui.components.ToolTile("fortschritt_tool_Diktat", "Diktat", Icons.Rounded.Hearing) to com.example.ROUTE_DIKTAT,
+        com.example.ui.components.ToolTile("fortschritt_tool_Diktat-Aufnahmen", "Diktat mit Aufnahmen", Icons.Rounded.Hearing, "Echte Sätze, echte Stimmen") to com.example.ROUTE_DIKTAT_BANK,
+        com.example.ui.components.ToolTile("fortschritt_tool_Satzordnung", "Satzordnung", Icons.Rounded.Hearing, "Hören und Wörter ordnen") to com.example.ROUTE_SATZORDNUNG,
         com.example.ui.components.ToolTile("fortschritt_tool_Register-Leiter", "Register-Leiter", Icons.Rounded.Tune) to com.example.ROUTE_REGISTER_LEITER,
         com.example.ui.components.ToolTile("fortschritt_tool_Wiederhol-Prognose", "Wiederhol-Prognose", Icons.Rounded.Repeat) to com.example.ROUTE_SRS_PROGNOSE,
         com.example.ui.components.ToolTile("fortschritt_tool_Wochen-Brief", "Wochen-Brief", Icons.Rounded.Mail) to com.example.ROUTE_WOCHEN_BRIEF,

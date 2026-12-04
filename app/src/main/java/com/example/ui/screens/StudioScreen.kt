@@ -174,6 +174,7 @@ fun StudioScreen(
                 }
             }
             Column(modifier = Modifier.padding(horizontal = 18.dp)) {
+                StudioOrbitScene(modifier = Modifier.fillMaxWidth().height(150.dp), backdrop = false)
                 Text(
                     text = "DEIN LERNWERKZEUG",
                     style = DaylightLabel,

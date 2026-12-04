@@ -887,6 +887,7 @@ fun GermanC1AppRoot(
                                 // SPEAK back (29 Nov 2026, experience direction §06/§10): the
                                 // screen's DsBackAction ("Zurück", speak_back_btn) needs this
                                 // wiring — DsBackAction + SPEAK + onBack land together.
+                                onOpenBundestag = { navController.navigate(ROUTE_BUNDESTAG_SPRECHEN) },
                                 onBack = { popOrGoHome() }
                             )
                         }
@@ -1017,6 +1018,18 @@ fun GermanC1AppRoot(
                             onBack = { audioController.stop(); popOrGoHome() },
                             onSpeak = { script, taskId -> audioController.speakMissionTranscript(script, "exam_mock_$taskId") },
                         )
+                    }
+
+                    composable(ROUTE_DIKTAT_BANK) {
+                        com.example.ui.screens.DiktatBankScreen(onBack = { popOrGoHome() })
+                    }
+
+                    composable(ROUTE_SATZORDNUNG) {
+                        com.example.ui.screens.SatzordnungScreen(onBack = { popOrGoHome() })
+                    }
+
+                    composable(ROUTE_BUNDESTAG_SPRECHEN) {
+                        com.example.ui.screens.BundestagSprechenScreen(onBack = { popOrGoHome() })
                     }
 
                     composable(ROUTE_DIKTAT) {
