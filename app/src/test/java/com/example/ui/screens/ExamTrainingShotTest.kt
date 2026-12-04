@@ -7,6 +7,8 @@ import androidx.compose.ui.test.performScrollTo
 import com.example.data.curriculum.ExamTaskBankLoader
 import com.example.data.curriculum.ExamTaskSkill
 import com.example.ui.theme.GermanC1Theme
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.unit.dp
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -84,5 +86,15 @@ class ExamTrainingShotTest : BeatShotTestBase() {
         settle()
         compose.onNodeWithTag("exam_no_tts").assertExists()
         compose.onNodeWithTag("exam_transcript").assertDoesNotExist()
+    }
+
+    @Test
+    fun hubShowsThePruefungstrainingEntry() {
+        compose.setContent {
+            GermanC1Theme { androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.padding(16.dp)) { FortschrittWerkzeugeCard(onOpenTool = {}) } }
+        }
+        settle()
+        compose.onNodeWithTag("fortschritt_tool_Prüfungstraining").assertIsDisplayed()
+        shot("exam_training_hub_entry")
     }
 }
