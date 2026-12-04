@@ -411,7 +411,8 @@ class C1ContentExpansionIntegrityTest {
     fun speakingMediationAndLearnerValidationContentIsComplete() {
         val repo = C1CurriculumRepository(context)
         val speaking = repo.getGoetheSpeakingScenarios()
-        assertEquals(10, speaking.size)
+        // 4 Dec 2026 (Instinct): Lane S batch 001 added 23 scenarios (10 + 23 = 33); the floor is the original 10.
+        assertTrue("expected at least 10 Goethe speaking scenarios, was ${speaking.size}", speaking.size >= 10)
         speaking.forEach { scenario ->
             assertTrue("Blank speaking prompt ${scenario.id}", scenario.promptDe.isNotBlank())
             assertTrue("Missing structure ${scenario.id}", scenario.expectedStructure.size >= 5)
