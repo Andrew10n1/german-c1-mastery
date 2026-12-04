@@ -359,7 +359,7 @@ fun SpeakHomeScreen(
                     .padding(horizontal = 18.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text("Bundestagsreden", style = MaterialTheme.typography.titleMedium, color = Color.White)
+                Text("Bundestagsreden", style = MaterialTheme.typography.titleMedium, color = androidx.compose.ui.graphics.Color.White)
             }
             Spacer(Modifier.height(DsSpace.xs))
         }
