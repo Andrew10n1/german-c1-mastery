@@ -11,3 +11,5 @@ Branch feat/comeback-mode, step 1: pure ComebackPolicy in domain-engine plus Com
 - Review ordering: nearly-lost-first with recall floor 0.7 (same rank as VocabSrsSlice NEARLY_LOST_FIRST).
 
 NOT yet wired: LearningReminderWorker copy, FlashcardEngine maxNew gate, catch-up UI. Floor logic duplicates the feat/fsrs-scheduler one; unify at integration.
+
+Step 2 (4 Dec 2026, Instinct): LearningReminderWorker now shows the day-3 and day-7 copy on exactly those days of silence (ComebackPolicy.nudgeTierOnDay), falls back to the normal reminder on any error. Quiet hours and POST_NOTIFICATIONS gate unchanged. Worker change is UNCOMPILED until the CI/local run below says otherwise.

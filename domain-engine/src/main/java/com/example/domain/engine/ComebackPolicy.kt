@@ -99,6 +99,26 @@ object ComebackPolicy {
         else -> ReminderTier.NORMAL
     }
 
+    /**
+     * Tier for a once-a-day reminder: the day-3 and day-7 nudges fire on
+     * exactly those days of silence (not every day after), so a returner is
+     * never nagged. Other days keep the normal reminder.
+     */
+    fun nudgeTierOnDay(absenceDays: Long): ReminderTier = when (absenceDays) {
+        DAY_7_NUDGE_FROM -> ReminderTier.DAY_7
+        DAY_3_NUDGE_FROM -> ReminderTier.DAY_3
+        else -> ReminderTier.NORMAL
+    }
+
+    /** Calm du-form copy (title, body) for a nudge tier; null for NORMAL. */
+    fun nudgeCopy(tier: ReminderTier): Pair<String, String>? = when (tier) {
+        ReminderTier.DAY_3 -> "Ä · Schön, wenn du wieder reinschaust" to
+            "Ein paar Minuten reichen. Deine Wörter warten in Ruhe auf dich."
+        ReminderTier.DAY_7 -> "Ä · Dein Platz ist noch da" to
+            "Wenn du magst, starten wir klein: ein kurzer Einstieg, ohne Rückstand."
+        ReminderTier.NORMAL -> null
+    }
+
     fun stageFor(breakDays: Long, config: Config = Config()): ReturnStage = when {
         breakDays < MIN_BREAK_DAYS -> ReturnStage.NONE
         breakDays <= config.relearnSwitchDays -> ReturnStage.COMEBACK

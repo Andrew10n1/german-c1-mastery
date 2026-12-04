@@ -57,11 +57,24 @@ class LearningReminderWorker(
         val dueCount = runCatching { db.diagnosticDao().getDueSrsCount(System.currentTimeMillis()) }
             .getOrDefault(0)
 
-        sendLearningReminderNotification(dueCount)
+        // Comeback nudge (4 Dec 2026, Instinct): exactly day 3 and day 7 of silence
+        // get calm re-engagement copy; any failure falls back to the normal reminder.
+        val nudgeTier = runCatching {
+            val days = db.diagnosticDao().observeDailyActivity().first().map { it.epochDay }
+            val today = (System.currentTimeMillis() +
+                java.util.TimeZone.getDefault().getOffset(System.currentTimeMillis())) / 86_400_000L
+            val state = com.example.domain.engine.ComebackPolicy.analyze(days, today)
+            com.example.domain.engine.ComebackPolicy.nudgeTierOnDay(state.absenceDays)
+        }.getOrDefault(com.example.domain.engine.ComebackPolicy.ReminderTier.NORMAL)
+
+        sendLearningReminderNotification(dueCount, nudgeTier)
         return Result.success()
     }
 
-    private fun sendLearningReminderNotification(dueReviews: Int) {
+    private fun sendLearningReminderNotification(
+        dueReviews: Int,
+        nudgeTier: com.example.domain.engine.ComebackPolicy.ReminderTier = com.example.domain.engine.ComebackPolicy.ReminderTier.NORMAL
+    ) {
         val notificationManager = appContext.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
             ?: return
 
@@ -108,11 +121,14 @@ class LearningReminderWorker(
         } else {
             "Dein täglicher Sprachfokus steht bereit. Ohne Druck, in deinem Tempo."
         }
+        val nudge = com.example.domain.engine.ComebackPolicy.nudgeCopy(nudgeTier)
+        val titleText = nudge?.first ?: if (dueReviews > 1) "Ä · $dueReviews Wiederholungen warten" else if (dueReviews == 1) "Ä · 1 Wiederholung wartet" else "Ä · Dein Tag auf der Bühne"
+        val shownBody = nudge?.second ?: bodyText
         val notification = NotificationCompat.Builder(appContext, channelId)
             .setSmallIcon(R.drawable.ic_reminder_mask)
-            .setContentTitle(if (dueReviews > 1) "Ä · $dueReviews Wiederholungen warten" else if (dueReviews == 1) "Ä · 1 Wiederholung wartet" else "Ä · Dein Tag auf der Bühne")
-            .setContentText(bodyText)
-            .setStyle(NotificationCompat.BigTextStyle().bigText(bodyText))
+            .setContentTitle(titleText)
+            .setContentText(shownBody)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(shownBody))
             .setContentIntent(pendingIntent)
             .setAutoCancel(true)
             .setCategory(NotificationCompat.CATEGORY_REMINDER)

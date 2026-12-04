@@ -164,4 +164,25 @@ class ComebackPolicyTest {
         assertEquals(listOf("c", "a", "b"), ordered.map { it.first })
     }
 
+
+    @Test
+    fun `nudges fire only on day 3 and day 7`() {
+        assertEquals(ComebackPolicy.ReminderTier.NORMAL, ComebackPolicy.nudgeTierOnDay(2))
+        assertEquals(ComebackPolicy.ReminderTier.DAY_3, ComebackPolicy.nudgeTierOnDay(3))
+        assertEquals(ComebackPolicy.ReminderTier.NORMAL, ComebackPolicy.nudgeTierOnDay(5))
+        assertEquals(ComebackPolicy.ReminderTier.DAY_7, ComebackPolicy.nudgeTierOnDay(7))
+        assertEquals(ComebackPolicy.ReminderTier.NORMAL, ComebackPolicy.nudgeTierOnDay(8))
+    }
+
+    @Test
+    fun `nudge copy is calm du-form without guilt words`() {
+        assertEquals(null, ComebackPolicy.nudgeCopy(ComebackPolicy.ReminderTier.NORMAL))
+        val banned = listOf("streak", "verpasst", "versäumt", "schade", "leider", "Serie", "Sie ", "Ihr ")
+        for (tier in listOf(ComebackPolicy.ReminderTier.DAY_3, ComebackPolicy.ReminderTier.DAY_7)) {
+            val (title, body) = ComebackPolicy.nudgeCopy(tier)!!
+            val text = "$title $body"
+            banned.forEach { assertFalse("$tier contains $it", text.contains(it, ignoreCase = true)) }
+            assertTrue(text.contains("du") || text.contains("dein", ignoreCase = true))
+        }
+    }
 }
