@@ -154,7 +154,7 @@
    "grammarTag": "Verb",
    "register": "neutral / Alltag",
    "meaningEn": "to notice",
-   "exampleDe": "Ich habe gar nicht gemerkt, wie spät es geworden ist.",
+   "exampleDe": "Ich kann mir neue Vokabeln nur schwer merken.",
    "trapWarning": "",
    "visualHint": "",
    "diagramType": "COLLOCATION_NETWORK"
@@ -202,7 +202,7 @@
    "grammarTag": "Verb",
    "register": "neutral / Alltag",
    "meaningEn": "to end",
-   "exampleDe": "Die Verhandlungen endeten ohne Ergebnis.",
+   "exampleDe": "Die Sitzung soll spätestens um zwölf Uhr enden.",
    "trapWarning": "",
    "visualHint": "",
    "diagramType": "COLLOCATION_NETWORK"
@@ -370,7 +370,7 @@
    "grammarTag": "Verb",
    "register": "neutral / Alltag",
    "meaningEn": "to assume; to accept",
-   "exampleDe": "Wir nehmen an, dass die Zahlen stimmen.",
+   "exampleDe": "Wir wollen das Angebot gern annehmen.",
    "trapWarning": "",
    "visualHint": "",
    "diagramType": "COLLOCATION_NETWORK"
@@ -394,7 +394,7 @@
    "grammarTag": "Verb",
    "register": "neutral / Alltag",
    "meaningEn": "to enjoy",
-   "exampleDe": "Sie genoss die Ruhe nach der langen Woche.",
+   "exampleDe": "Sie wollte die Ruhe nach der Woche genießen.",
    "trapWarning": "",
    "visualHint": "",
    "diagramType": "COLLOCATION_NETWORK"
@@ -418,7 +418,7 @@
    "grammarTag": "Verb",
    "register": "neutral / Recht",
    "meaningEn": "to allow; to admit",
-   "exampleDe": "Die Universität lässt nur wenige Bewerber zu.",
+   "exampleDe": "Der Staat darf solche Verstöße nicht zulassen.",
    "trapWarning": "",
    "visualHint": "",
    "diagramType": "COLLOCATION_NETWORK"
@@ -514,7 +514,7 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to carry on",
-   "exampleDe": "Nach der Pause machen wir mit dem zweiten Kapitel weiter.",
+   "exampleDe": "Nach der Pause wollen wir mit dem Kapitel weitermachen.",
    "trapWarning": "",
    "visualHint": "",
    "diagramType": "COLLOCATION_NETWORK"
@@ -826,7 +826,7 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to open",
-   "exampleDe": "Machst du bitte kurz die Tür auf?",
+   "exampleDe": "Kannst du bitte kurz die Tür aufmachen?",
    "trapWarning": "",
    "visualHint": "",
    "diagramType": "COLLOCATION_NETWORK"
@@ -922,7 +922,7 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to run off; to clear off",
-   "exampleDe": "Der Typ ist einfach abgehauen, ohne zu bezahlen.",
+   "exampleDe": "Am liebsten würde ich einfach abhauen.",
    "trapWarning": "",
    "visualHint": "",
    "diagramType": "COLLOCATION_NETWORK"
@@ -946,7 +946,7 @@
    "grammarTag": "Verb",
    "register": "neutral / Alltag",
    "meaningEn": "to stop; to last",
-   "exampleDe": "Das schöne Wetter hält die ganze Woche an.",
+   "exampleDe": "Das schöne Wetter soll die ganze Woche anhalten.",
    "trapWarning": "",
    "visualHint": "",
    "diagramType": "COLLOCATION_NETWORK"
@@ -1042,7 +1042,7 @@
    "grammarTag": "Verb",
    "register": "neutral / Gesellschaft",
    "meaningEn": "to flee",
-   "exampleDe": "Tausende Menschen flohen vor dem Hochwasser.",
+   "exampleDe": "Viele Menschen mussten vor dem Hochwasser fliehen.",
    "trapWarning": "",
    "visualHint": "",
    "diagramType": "COLLOCATION_NETWORK"
@@ -1090,7 +1090,7 @@
    "grammarTag": "Verb",
    "register": "neutral / Alltag",
    "meaningEn": "to separate",
-   "exampleDe": "In Deutschland wird der Müll sorgfältig getrennt.",
+   "exampleDe": "In Deutschland muss man den Müll sorgfältig trennen.",
    "trapWarning": "",
    "visualHint": "",
    "diagramType": "COLLOCATION_NETWORK"
@@ -1174,7 +1174,7 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Alltag",
    "meaningEn": "to hit; to bang",
-   "exampleDe": "Er haute mit der Faust auf den Tisch.",
+   "exampleDe": "Du darfst deinen kleinen Bruder nicht hauen.",
    "trapWarning": "",
    "visualHint": "",
    "diagramType": "COLLOCATION_NETWORK"
@@ -1186,7 +1186,7 @@
    "grammarTag": "Verb",
    "register": "neutral / Alltag",
    "meaningEn": "to get into; to end up",
-   "exampleDe": "Sie gerieten auf der Autobahn in einen langen Stau.",
+   "exampleDe": "Wir wollten bloß nicht in einen Stau geraten.",
    "trapWarning": "",
    "visualHint": "",
    "diagramType": "COLLOCATION_NETWORK"
@@ -1246,7 +1246,7 @@
    "grammarTag": "Nomen",
    "register": "neutral / Gesundheit",
    "meaningEn": "ward; station",
-   "exampleDe": "Die Patientin liegt auf der Intensivstation.",
+   "exampleDe": "Die Patientin liegt auf der chirurgischen Station.",
    "trapWarning": "",
    "visualHint": "",
    "diagramType": "COLLOCATION_NETWORK"
@@ -1318,7 +1318,7 @@
    "grammarTag": "Verb",
    "register": "umgangssprachlich / Arbeit",
    "meaningEn": "to fire; to sack",
-   "exampleDe": "Der Chef hat ihn gestern gefeuert.",
+   "exampleDe": "Der Chef will ihn nächste Woche feuern.",
    "trapWarning": "",
    "visualHint": "",
    "diagramType": "COLLOCATION_NETWORK"
@@ -1402,7 +1402,7 @@
    "grammarTag": "Verb",
    "register": "neutral / Alltag",
    "meaningEn": "to drift; to drive",
-   "exampleDe": "Die Strömung trieb das Boot aufs offene Meer.",
+   "exampleDe": "Ich möchte mehr Sport treiben.",
    "trapWarning": "",
    "visualHint": "",
    "diagramType": "COLLOCATION_NETWORK"

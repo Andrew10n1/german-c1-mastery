@@ -15,10 +15,35 @@ import org.robolectric.annotation.Config
 class VocabExtBatchIntegrityTest {
     private val context: Context = ApplicationProvider.getApplicationContext()
 
+    private fun batch(name: String) = JSONObject(context.assets.open(name).bufferedReader().use { it.readText() })
+        .getJSONArray("vocabCards")
+
+    @Test
+    fun allBatches_haveNoDuplicateIdsOrExpressionsAcrossBatches() {
+        val all = listOf("c1_vocab_ext_001.json", "c1_vocab_ext_002.json").flatMap { n ->
+            val a = batch(n); (0 until a.length()).map { a.getJSONObject(it) }
+        }
+        assertEquals(317, all.size)
+        assertEquals(all.size, all.map { it.getString("id") }.toSet().size)
+        assertEquals(all.size, all.map { it.getString("expression").trim().lowercase() }.toSet().size)
+    }
+
+    @Test
+    fun batch002_isWellFormed() {
+        val arr = batch("c1_vocab_ext_002.json")
+        assertEquals(197, arr.length())
+        (0 until arr.length()).map { arr.getJSONObject(it) }.forEach { c ->
+            val id = c.getString("id")
+            assertTrue("blank expression $id", c.getString("expression").isNotBlank())
+            assertTrue("blank meaning $id", c.getString("meaningEn").isNotBlank())
+            assertTrue("blank example $id", c.getString("exampleDe").isNotBlank())
+            assertTrue("id prefix $id", id.startsWith("xv_"))
+        }
+    }
+
     @Test
     fun batch001_isWellFormedAndUnique() {
-        val root = JSONObject(context.assets.open("c1_vocab_ext_001.json").bufferedReader().use { it.readText() })
-        val arr = root.getJSONArray("vocabCards")
+        val arr = batch("c1_vocab_ext_001.json")
         assertEquals(120, arr.length())
         val ids = (0 until arr.length()).map { arr.getJSONObject(it).getString("id") }
         assertEquals("duplicate ids", ids.size, ids.toSet().size)
