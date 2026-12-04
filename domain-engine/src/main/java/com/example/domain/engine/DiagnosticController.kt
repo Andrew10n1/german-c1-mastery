@@ -48,6 +48,7 @@ import com.example.domain.model.LearnerProfileDefaults
 import com.example.data.resource.GermanLearningResource
 import com.example.data.resource.PersonalisationProfile
 import org.json.JSONObject
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.withLock
 import kotlin.math.max
@@ -663,6 +664,20 @@ class DiagnosticController(
         if (config != null) {
             dao.upsertControllerConfig(config.copy(diagnosticCalibrated = result.calibrated))
         }
+    }
+
+    /**
+     * Comeback hook (4 Dec 2026, Instinct): true only when a learner who was already
+     * calibrated returns after a break longer than the re-check line (~4 weeks).
+     * Read-only suggestion; it never reopens the first-run gate or changes calibration.
+     */
+    suspend fun isPlacementRecheckSuggested(
+        config: ComebackPolicy.Config = ComebackPolicy.Config()
+    ): Boolean {
+        val cfg = dao.getControllerConfigOnce() ?: return false
+        if (!cfg.diagnosticCalibrated) return false
+        val days = dao.observeDailyActivity().first().map { it.epochDay }
+        return ComebackPolicy.analyze(days, currentEpochDay(), config).placementRecheckSuggested
     }
 
     /** Whether a measured placement has been completed (drives the first-run gate). */
