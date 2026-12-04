@@ -30,7 +30,7 @@ class VocabExtBatchIntegrityTest {
 
     @Test
     fun batch002_isWellFormed() {
-        val arr = batch("c1_vocab_ext_002.json", "c1_vocab_ext_B001.json")
+        val arr = batch("c1_vocab_ext_002.json")
         assertEquals(197, arr.length())
         (0 until arr.length()).map { arr.getJSONObject(it) }.forEach { c ->
             val id = c.getString("id")
