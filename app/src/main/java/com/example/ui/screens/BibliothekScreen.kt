@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
+import com.example.ui.ds.pressScale
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -127,8 +128,8 @@ fun BibliothekScreen(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(MaterialTheme.shapes.large)
-                    .background(DaylightColors.Night.copy(alpha = 0.38f))
+                    .clip(androidx.compose.foundation.shape.RoundedCornerShape(28.dp))
+                    .background(com.example.ui.ds.Immersive.Glass)
                     .padding(DsSpace.xl),
                 verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
             ) {
@@ -142,27 +143,34 @@ fun BibliothekScreen(
                     style = daylightSerif(16.sp),
                     color = DaylightColors.Ivory.copy(alpha = 0.7f)
                 )
-                Text(
-                    text = "Neu laden",
-                    style = DaylightLabel,
-                    color = DaylightColors.Ivory.copy(alpha = 0.85f),
+                // Worker 3 (4 Dec 2026, UNCOMPILED): retry is a white pill with press scale.
+                Box(
                     modifier = Modifier
-                        .heightIn(min = 48.dp)
-                         .clickable(role = Role.Button, onClick = onRetry)
                         .padding(top = DsSpace.md)
-                )
+                        .heightIn(min = 52.dp)
+                        .clip(androidx.compose.foundation.shape.RoundedCornerShape(26.dp))
+                        .background(androidx.compose.ui.graphics.Color.White)
+                        .pressScale(onRetry)
+                        .padding(horizontal = 28.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(text = "Neu laden", style = DaylightLabel, color = com.example.ui.ds.Immersive.Ink)
+                }
             }
             return@BibliothekPage
         }
 
         if (isLoading) {
+            // Worker 3: skeleton rows pulse softly (glass, alpha 0.06 to 0.14).
+            val pulse = rememberScenePhase(3)
+            val a = 0.10f + 0.04f * kotlin.math.sin(pulse * 2f * Math.PI.toFloat())
             repeat(3) {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(64.dp)
-                        .clip(MaterialTheme.shapes.medium)
-                        .background(DaylightColors.Night.copy(alpha = 0.38f))
+                        .height(72.dp)
+                        .clip(androidx.compose.foundation.shape.RoundedCornerShape(22.dp))
+                        .background(androidx.compose.ui.graphics.Color.White.copy(alpha = a))
                 )
             }
             return@BibliothekPage
@@ -247,6 +255,8 @@ private fun WordsWall(
                 value = wordQuery,
                 onValueChange = { wordQuery = it },
                 modifier = Modifier.fillMaxWidth().testTag("library_words_search"),
+                colors = settingsFieldColors(com.example.ui.ds.SkillAccent.Lesen),
+                shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
                 singleLine = true,
                 label = { Text("Wörter und Kontext durchsuchen") },
                 supportingText = { Text("${filteredWords.size} von ${words.size}") }
@@ -292,11 +302,13 @@ private fun WordEntry(
         modifier = Modifier
             .fillMaxWidth()
             .testTag("library_word_${word.id}")
+            .clip(androidx.compose.foundation.shape.RoundedCornerShape(22.dp))
+            .background(androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(com.example.ui.ds.Immersive.Glass, androidx.compose.ui.graphics.Color.White.copy(alpha = 0.04f))))
             .clickable(role = Role.Button) {
                 if (meaningHidden) revealed = true
                 else onClick(word.word, word.contextSentence, word.sourceTitle, word.sourceUrl)
             }
-            .padding(vertical = DsSpace.md),
+            .padding(horizontal = 18.dp, vertical = DsSpace.md),
         verticalArrangement = Arrangement.spacedBy(2.dp)
     ) {
         // Lemma over meaning (3 Dec 2026, Instinct): side by side the long lemma ellipsized ("der Mietend…").
@@ -382,6 +394,8 @@ private fun SourcesIndex(
                 value = sourceQuery,
                 onValueChange = { sourceQuery = it },
                 modifier = Modifier.fillMaxWidth().testTag("library_sources_search"),
+                colors = settingsFieldColors(com.example.ui.ds.SkillAccent.Lesen),
+                shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
                 singleLine = true,
                 label = { Text("Quellen durchsuchen") },
                 supportingText = { Text("${filteredResources.size} von ${resources.size}") }

@@ -111,8 +111,16 @@ fun FortschrittScreen(
 ) {
     val palette = LocalVibePalette.current
     var showAllCurriculumMappings by remember { mutableStateOf(false) }
-    DsScreen(modifier = modifier) {
-        DsBackAction(text = "Zurück", onClick = onBack, testTag = "fortschritt_back_btn")
+    com.example.ui.ds.ImmersiveHubFrame(accent = com.example.ui.ds.HubAccent.Coach, modifier = modifier) {
+        com.example.ui.ds.ImmersiveHubHeader(
+            kicker = "Dein Stand",
+            title = "Fortschritt",
+            scene = com.example.ui.ds.HubSceneKind.Progress,
+            accent = com.example.ui.ds.HubAccent.Coach,
+            onBack = onBack,
+            backTag = "fortschritt_back_btn",
+            height = 210
+        )
         // 29 Nov 2026 (lane W6b): the decorative auroraWash behind the header
         // is deleted (§4.2) — a wash that carries no information is not a
         // header. The header leads plain.

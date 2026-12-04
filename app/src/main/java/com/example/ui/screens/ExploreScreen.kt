@@ -976,7 +976,9 @@ private fun PodcastAudioSheet(
     }
     androidx.compose.material3.ModalBottomSheet(
         onDismissRequest = onDismiss,
-        containerColor = palette.cardSurface
+        containerColor = com.example.ui.ds.Immersive.Sheet,
+        scrimColor = androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.60f),
+        shape = androidx.compose.foundation.shape.RoundedCornerShape(topStart = 34.dp, topEnd = 34.dp)
     ) {
         // No outer scroll here: PodcastPlayerCard scrolls its own content,
         // and nesting it in a verticalScroll measures it with infinite

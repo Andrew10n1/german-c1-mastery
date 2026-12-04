@@ -101,7 +101,7 @@ fun CoachHubScreen(
             backTag = "coach_back",
         )
 
-        SegmentedPillMenu(
+        com.example.ui.ds.GlassSegmentedMenu(
             options = sections.map { it.first },
             selectedIndex = sections.indexOfFirst { it.second == section }.coerceAtLeast(0),
             onSelect = { section = sections[it].second },

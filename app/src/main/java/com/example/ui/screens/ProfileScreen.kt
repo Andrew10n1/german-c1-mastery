@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import com.example.ui.ds.SkillAccent
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -334,8 +335,7 @@ fun ProfileScreen(
         if (settingsExpanded) {
             // One daylight look (owner decision 2 Dec 2026): the four accent themes and the
             // themed app icon are retired, so Profil has no accent selection.
-            DaylightCard {
-                DaylightSectionHeader(title = "Optionaler Lernkontext")
+            SettingsGroup(title = "Optionaler Lernkontext", accent = SkillAccent.Schreiben) {
                 Text(
                     text = "Bis zu 500 Zeichen, wird bei KI-Bewertungen an Gemini übermittelt.",
                     style = MaterialTheme.typography.bodySmall,
@@ -345,6 +345,7 @@ fun ProfileScreen(
                     value = learnerProfileDraft,
                     onValueChange = { if (it.length <= 500) learnerProfileDraft = it },
                     modifier = Modifier.fillMaxWidth(),
+                    colors = settingsFieldColors(),
                     minLines = 2,
                     maxLines = 4,
                     label = { Text("Lernkontext") }
@@ -356,8 +357,7 @@ fun ProfileScreen(
                 )
             }
 
-            DaylightCard {
-                DaylightSectionHeader(title = "Gemini API")
+            SettingsGroup(title = "Gemini API", accent = SkillAccent.Hoeren) {
                 // 29 Nov 2026 (visual-first de-text): one short line — the
                 // storage fact. The Firebase/billing sentences were cut here;
                 // restore them if the key-cost note is wanted back.
@@ -372,6 +372,7 @@ fun ProfileScreen(
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true,
                     visualTransformation = PasswordVisualTransformation(),
+                    colors = settingsFieldColors(SkillAccent.Hoeren),
                     label = { Text(if (hasGeminiApiKey) "Neuen API-Key eingeben" else "Gemini API-Key") },
                     enabled = !geminiKeyBusy
                 )
@@ -465,8 +466,7 @@ fun ProfileScreen(
                 )
             }
 
-            DaylightCard {
-                DaylightSectionHeader(title = "Klang der Bühne")
+            SettingsGroup(title = "Klang der Bühne", accent = SkillAccent.Sprechen) {
                 val soundMuted by com.example.ui.sound.FocusStageSoundManager.muted
                     .collectAsState(initial = false)
                 Text(
@@ -488,8 +488,7 @@ fun ProfileScreen(
                 )
             }
 
-            DaylightCard {
-                DaylightSectionHeader(title = "Deine Zeit")
+            SettingsGroup(title = "Deine Zeit", accent = SkillAccent.Lesen) {
                 Text(
                     text = "Wie viel Zeit soll eine adaptive Session ungefähr dauern?",
                     style = MaterialTheme.typography.bodySmall,
@@ -505,8 +504,7 @@ fun ProfileScreen(
                 )
             }
 
-            DaylightCard {
-                DaylightSectionHeader(title = "Lerneinstellungen")
+            SettingsGroup(title = "Lerneinstellungen", accent = SkillAccent.Schreiben) {
                 Text(
                     text = "Passe Intensität, Taktung und Medienformate an (§25.2).",
                     style = MaterialTheme.typography.bodySmall,
@@ -609,8 +607,7 @@ fun ProfileScreen(
                 }
             }
 
-            DaylightCard {
-                DaylightSectionHeader(title = "Lern-Erinnerungen (§31)")
+            SettingsGroup(title = "Lern-Erinnerungen (§31)", accent = SkillAccent.Hoeren) {
                 Text(
                     text = "Tägliche Impulse ohne Druck, abgestimmt auf deine Ruhezeiten.",
                     style = MaterialTheme.typography.bodySmall,
@@ -719,8 +716,7 @@ fun ProfileScreen(
                 }
             }
 
-            DaylightCard {
-                DaylightSectionHeader(title = "Themenkontext")
+            SettingsGroup(title = "Themenkontext", accent = SkillAccent.Sprechen) {
                 Text(
                     text = "Der Controller rotiert automatisch oder kann sich an einem Themenbereich orientieren.",
                     style = MaterialTheme.typography.bodySmall,
@@ -743,8 +739,7 @@ fun ProfileScreen(
             }
 
             if (trackScenes.isNotEmpty()) {
-                DaylightCard {
-                    DaylightSectionHeader(title = "Szenen: ${selectedTrack.shortLabel}")
+                SettingsGroup(title = "Szenen: ${selectedTrack.shortLabel}", accent = SkillAccent.Lesen) {
                     Text(
                         text = "Hör die Gespräche an, tippe jedes Wort für die Bedeutung und sprich den Schlusssatz nach.",
                         style = MaterialTheme.typography.bodySmall,
@@ -765,8 +760,7 @@ fun ProfileScreen(
                 }
             }
 
-            DaylightCard {
-                DaylightSectionHeader(title = "Deine Interessen")
+            SettingsGroup(title = "Deine Interessen", accent = SkillAccent.Schreiben) {
                 Text(
                     text = "Empfehlungen rücken Themen, die dich interessieren, nach vorn.",
                     style = MaterialTheme.typography.bodySmall,
@@ -795,8 +789,7 @@ fun ProfileScreen(
                 )
             }
 
-            DaylightCard {
-                DaylightSectionHeader(title = "Premium")
+            SettingsGroup(title = "Premium", accent = SkillAccent.Hoeren) {
                 Text(
                     text = if (premiumUnlocked) "Premium ist aktiv — vielen Dank!" else
                         "Alle Lektionen und Trainer freischalten.",
@@ -808,8 +801,7 @@ fun ProfileScreen(
                 }
             }
 
-            DaylightCard {
-                DaylightSectionHeader(title = "Rechtliches")
+            SettingsGroup(title = "Rechtliches", accent = SkillAccent.Sprechen) {
                 Text(
                     text = "Datenschutz, Impressum, Bedingungen, Bildnachweise, Inhalte melden.",
                     style = MaterialTheme.typography.bodySmall,
@@ -826,8 +818,7 @@ fun ProfileScreen(
                 AiContentReportDialog(onDismiss = { showAiReportDialog = false })
             }
 
-            DaylightCard {
-                DaylightSectionHeader(title = "Datenschutz")
+            SettingsGroup(title = "Datenschutz", accent = SkillAccent.Lesen) {
                 Text(
                     text = "Einstellungen für lokale Speicherung und Sprachaufnahmen.",
                     style = MaterialTheme.typography.bodySmall,
@@ -884,8 +875,7 @@ fun ProfileScreen(
                 }
             }
 
-            DaylightCard {
-                DaylightSectionHeader(title = "Daten auf diesem Gerät")
+            SettingsGroup(title = "Daten auf diesem Gerät", accent = SkillAccent.Schreiben) {
                 Text(
                     text = "Löscht alle Lerndaten auf diesem Gerät. Nicht rückgängig zu machen.",
                     style = MaterialTheme.typography.bodySmall,
@@ -949,25 +939,18 @@ fun ProfileScreen(
             }
         }
         if (confirmDeleteData) {
-            AlertDialog(
-                onDismissRequest = { confirmDeleteData = false },
-                title = { Text("Alle Lerndaten löschen?") },
-                text = { Text("Bewertungen, Fortschritt, generierte Inhalte und gespeicherte Aufnahmen werden dauerhaft entfernt.") },
-                confirmButton = {
-                    TextButton(
-                        onClick = {
-                            confirmDeleteData = false
-                            onDeleteAllLearnerData()
-                        }
-                    ) {
-                        Text("Löschen")
-                    }
+            SonareDialog(
+                title = "Alle Lerndaten löschen?",
+                text = "Bewertungen, Fortschritt, generierte Inhalte und gespeicherte Aufnahmen werden dauerhaft entfernt.",
+                confirmLabel = "Löschen",
+                dismissLabel = "Abbrechen",
+                danger = true,
+                tag = "delete_data_dialog",
+                onConfirm = {
+                    confirmDeleteData = false
+                    onDeleteAllLearnerData()
                 },
-                dismissButton = {
-                    TextButton(onClick = { confirmDeleteData = false }) {
-                        Text("Abbrechen")
-                    }
-                }
+                onDismiss = { confirmDeleteData = false }
             )
         }
     }

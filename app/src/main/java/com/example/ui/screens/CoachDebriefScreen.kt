@@ -110,19 +110,17 @@ fun CoachDebriefScreen(
 
     LaunchedEffect(debrief) { current = debrief }
 
-    Column(modifier = modifier.fillMaxSize().background(DaylightColors.Charcoal)) {
+    Column(modifier = modifier.fillMaxSize().background(com.example.ui.ds.Immersive.Base)) {
     Box(modifier = Modifier.weight(1f)) {
-    DaylightProfilePage {
-        DaylightProfileHeader(
+    com.example.ui.ds.ImmersiveHubFrame(accent = com.example.ui.ds.HubAccent.Coach) {
+        com.example.ui.ds.ImmersiveHubHeader(
             kicker = "Dein Coach",
             title = "Rückblick",
-            subtitle = null,
-            gradientColors = listOf(DaylightColors.Charcoal, DaylightColors.Charcoal, DaylightColors.Charcoal),
-            glowColor = androidx.compose.ui.graphics.Color.Transparent,
-            // Andrew's call (3 Dec 2026): wordmark stays, block ~40% shorter.
-            titleSize = 48.dp,
-            height = 84.dp,
-            contentTopPadding = 18.dp
+            scene = com.example.ui.ds.HubSceneKind.Coach,
+            accent = com.example.ui.ds.HubAccent.Coach,
+            onBack = onClose,
+            backTag = "debrief_back",
+            height = 220
         )
 
         val ivory = DaylightColors.Ivory

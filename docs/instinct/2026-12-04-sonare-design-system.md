@@ -44,3 +44,8 @@ SkillAccent.Pruefung, Pruefung/Kompass/Ki scenes; Placement, AiTraining, ExamSim
 Compile fixes after CI (4 Dec 2026, Instinct): AiTraining back icon uses the ImageVector arrow, Profil halo scene uses fillMaxSize.
 
 Compile fix 2 (4 Dec 2026, Instinct): AiTraining back icon imports Icons and AutoMirrored ArrowBack.
+
+## Batch 17:10 (4 Dec 2026, Instinct; app screens UNCOMPILED until CI, ui-components compiled)
+- Worker 4: ImmersiveDialogs (dialog, modal sheet, menu row); AiContentReportDialog rebuilt on it.
+- Worker 2 v2 (replaces v1): ImmersiveHubs, ImmersiveMenus (GlassSegmentedMenu, GlassChoiceChip, GlassTextField, GlassListRow), CoachHub, CoachDebrief, Fortschritt and Roadmap headers, LaneH chrome.
+- Worker 3 batch 5 (replaces batch 4): SettingsKit, Settings groups, delete-data dialog, Bibliothek rows, Studio skill bands, Entdecken search.

@@ -158,15 +158,20 @@ internal fun ExploreFeedCard(
         }
         DaylightGrain(modifier = Modifier.matchParentSize(), alpha = 0.10f)
         // Save / complete live behind a long-press (no buttons on the card, per mockup).
-        androidx.compose.material3.DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+        androidx.compose.material3.DropdownMenu(
+            expanded = menuOpen,
+            onDismissRequest = { menuOpen = false },
+            shape = RoundedCornerShape(22.dp),
+            containerColor = com.example.ui.ds.Immersive.Sheet
+        ) {
             androidx.compose.material3.DropdownMenuItem(
-                text = { Text(if (saved) "Nicht mehr merken" else "Für später merken") },
+                text = { Text(if (saved) "Nicht mehr merken" else "Für später merken", color = Color.White) },
                 onClick = { menuOpen = false; onToggleSave() },
                 modifier = Modifier.testTag("explore_card_save_${resource.id}")
             )
             if (onToggleCompleted != null) {
                 androidx.compose.material3.DropdownMenuItem(
-                    text = { Text(if (completed) "Erledigt-Markierung entfernen" else "Als abgeschlossen markieren") },
+                    text = { Text(if (completed) "Erledigt-Markierung entfernen" else "Als abgeschlossen markieren", color = Color.White) },
                     onClick = { menuOpen = false; onToggleCompleted() },
                     modifier = Modifier.testTag("explore_card_complete_${resource.id}")
                 )
@@ -177,7 +182,7 @@ internal fun ExploreFeedCard(
             // already on the card (badge), so no stale publisher credit is offered here.
             if (!credit.isNullOrBlank()) {
                 androidx.compose.material3.DropdownMenuItem(
-                    text = { Text("Bild: $credit") },
+                    text = { Text("Bild: $credit", color = Color.White.copy(alpha = 0.8f)) },
                     onClick = { menuOpen = false }
                 )
             }
