@@ -24,7 +24,7 @@ import org.robolectric.Shadows.shadowOf
  * 10 s check failed 4 tests in two shards on a loaded runner (same commit passed on
  * another run), so the wait is a load flake, not a leak.
  */
-fun shutdownMainViewModelForTest(viewModel: MainViewModel, timeoutMs: Long = 240_000L) {
+fun shutdownMainViewModelForTest(viewModel: MainViewModel, timeoutMs: Long = 60_000L) {
     val job = checkNotNull(viewModel.viewModelScope.coroutineContext[Job])
     job.cancel()
     val mainLooper = shadowOf(Looper.getMainLooper())
@@ -32,7 +32,10 @@ fun shutdownMainViewModelForTest(viewModel: MainViewModel, timeoutMs: Long = 240
     while (!job.isCompleted) {
         mainLooper.idle()
         check(System.nanoTime() < deadline) {
-            "MainViewModel jobs did not finish within ${timeoutMs}ms after cancel"
+            val stacks = Thread.getAllStackTraces().entries
+                .filter { (_, st) -> st.any { it.className.startsWith("com.example") || it.className.startsWith("kotlinx.coroutines") } }
+                .joinToString(" || ") { (th, st) -> th.name + ": " + st.take(8).joinToString(" < ") { it.className.substringAfterLast('.') + "." + it.methodName + ":" + it.lineNumber } }
+            "MainViewModel jobs did not finish within ${timeoutMs}ms after cancel. STACKS(measure 4 Dec 2026, Instinct): $stacks"
         }
         Thread.yield()
     }
