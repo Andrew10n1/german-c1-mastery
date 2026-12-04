@@ -51,6 +51,10 @@ import com.example.ui.ds.DaylightLabel
 import com.example.ui.ds.DsButton
 import com.example.ui.ds.DsButtonTone
 import com.example.ui.ds.DsChip
+import com.example.ui.ds.ExamInfoRow
+import com.example.ui.ds.ExamOptionTile
+import com.example.ui.ds.ExamTileState
+import com.example.ui.ds.ExamTopBar
 import com.example.ui.ds.PaletteB
 import com.example.ui.ds.daylightSerif
 import kotlinx.coroutines.Dispatchers
@@ -84,11 +88,17 @@ fun GoetheModelltestScreen(
     var section by remember { mutableStateOf(initialSection) }
     val mock = mockId?.let { id -> loaded.firstOrNull { it.id == id } }
     Box(modifier.fillMaxSize().background(PaletteB.BgBase).testTag("goethe_mock")) {
-        Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 28.dp)) {
-            when {
-                mock == null -> GList(loaded, { mockId = it }, onBack)
-                section == null -> GHub(mock, loadedPassages.isNotEmpty() || mock.hoerenNotes != null || mock.hoerenMc != null, { section = it }, { mockId = null })
-                else -> GSection(mock, section!!, loadedPassages) { section = null }
+        Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 24.dp, vertical = 16.dp)) {
+            val label = when { mock == null -> "Modelltests"; section == null -> "Modelltest"; else -> section!!.replaceFirstChar { it.uppercase() } }
+            ExamTopBar(label, if (mock == null) 0.2f else if (section == null) 0.55f else 0.9f,
+                { if (section != null) section = null else if (mock != null) mockId = null else onBack() }, "goethe")
+            Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(top = 24.dp)) {
+                when {
+                    mock == null -> GList(loaded, { mockId = it }, onBack)
+                    section == null -> GHub(mock, loadedPassages.isNotEmpty() || mock.hoerenNotes != null || mock.hoerenMc != null, { section = it }, { mockId = null })
+                    else -> GSection(mock, section!!, loadedPassages) { section = null }
+                }
+                Spacer(Modifier.height(24.dp))
             }
         }
     }
@@ -97,7 +107,7 @@ fun GoetheModelltestScreen(
 private val Body = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 22.sp)
 
 @Composable private fun GTitle(t: String, tag: String? = null) {
-    Text(t, style = daylightSerif(30.sp), color = PaletteB.TextPrimary, modifier = if (tag != null) Modifier.testTag(tag) else Modifier)
+    Text(t, style = daylightSerif(34.sp), color = PaletteB.TextPrimary, modifier = if (tag != null) Modifier.testTag(tag) else Modifier)
     Spacer(Modifier.height(10.dp))
 }
 @Composable private fun GKicker(t: String) { Text(t, style = DaylightLabel, color = PaletteB.AccentVioletLight); Spacer(Modifier.height(8.dp)) }
@@ -111,14 +121,8 @@ private val Body = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 22.sp)
     Spacer(Modifier.height(12.dp))
 }
 @Composable private fun GCredit(attribution: String, authorship: String, tag: String) {
-    Text("Quelle des Textes: $attribution", style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp),
-        color = PaletteB.TextSecondary.copy(alpha = 0.65f), modifier = Modifier.testTag("${tag}_source"))
-    Spacer(Modifier.height(4.dp))
-    if (authorship.isNotBlank()) {
-        Text(authorship, style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp),
-            color = PaletteB.TextSecondary.copy(alpha = 0.65f), modifier = Modifier.testTag("${tag}_authorship"))
-    }
-    Spacer(Modifier.height(16.dp))
+    ExamInfoRow("Quelle und Hinweise", listOfNotNull("Quelle des Textes: $attribution", authorship.takeIf { it.isNotBlank() }), "${tag}_info")
+    Spacer(Modifier.height(20.dp))
 }
 @Composable private fun GInput(value: String, tag: String, minHeight: Int = 44, onChange: (String) -> Unit) {
     BasicTextField(
@@ -137,7 +141,9 @@ private val Body = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 22.sp)
 @Composable
 private fun GList(mocks: List<GoetheMock>, onOpen: (String) -> Unit, onBack: () -> Unit) {
     GTitle("Modelltest nach Goethe-Aufbau")
-    GBody("Aufbau wie im Goethe-Zertifikat C1: Lesen 3 Aufgaben, Schreiben 2, Sprechen 2. Die Lesetexte sind echte Wikipedia-Texte, die Fragen schreibt Instinct, sie sind nicht von Menschen geprüft.", dim = true)
+    GBody("Wähle einen Modelltest.", dim = true)
+    ExamInfoRow("So ist er aufgebaut", listOf("Wie im Goethe-Zertifikat C1: Lesen 3 Aufgaben, Schreiben 2, Sprechen 2.", "Die Lesetexte sind echte Wikipedia-Texte. Die Fragen schreibt Instinct, sie sind nicht von Menschen geprüft."), "goethe_list_info")
+    Spacer(Modifier.height(18.dp))
     if (mocks.isEmpty()) {
         GBody("Gerade sind keine Modelltests geladen.", tag = "goethe_empty")
     } else {
@@ -150,8 +156,6 @@ private fun GList(mocks: List<GoetheMock>, onOpen: (String) -> Unit, onBack: () 
             onClick = { t -> byTag[t.tag]?.let { onOpen(it.id) } }
         )
     }
-    Spacer(Modifier.height(18.dp))
-    DsButton("Zurück", onBack, tone = DsButtonTone.Text, tag = "goethe_back")
 }
 
 @Composable
@@ -165,8 +169,6 @@ private fun GHub(mock: GoetheMock, hasHoeren: Boolean, onSection: (String) -> Un
         if (mock.sprechen1 != null || mock.sprechen2 != null) add(ToolTile("goethe_skill_sprechen", "Sprechen", Icons.Rounded.Mic, "2 Teile"))
     }
     ToolTileGrid(tiles = tiles, onClick = { onSection(it.tag.removePrefix("goethe_skill_")) })
-    Spacer(Modifier.height(18.dp))
-    DsButton("Zu den Modelltests", onBack, tone = DsButtonTone.Text, tag = "goethe_hub_back")
 }
 
 @Composable
@@ -177,8 +179,6 @@ private fun GSection(mock: GoetheMock, section: String, passages: List<HoerenPas
         "schreiben" -> GSchreiben(mock)
         else -> GSprechen(mock)
     }
-    Spacer(Modifier.height(18.dp))
-    DsButton("Zurück", onBack, tone = DsButtonTone.Text, tag = "goethe_section_back")
 }
 
 @Composable
@@ -217,18 +217,22 @@ private fun GLesen(mock: GoetheMock) {
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun GMc(item: com.example.data.curriculum.GoetheMcItem, picked: MutableMap<Int, String>, checked: Boolean, onChanged: () -> Unit) {
     GBody("${item.n}. ${item.sentenceDe}")
-    FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         item.options.forEach { (k, v) ->
-            DsChip(text = "$k) $v", selected = picked[item.n] == k, onClick = { picked[item.n] = k; onChanged() },
-                modifier = Modifier.heightIn(min = 48.dp), tag = "goethe_l3_opt_${item.n}_$k")
+            val st = when {
+                checked && k == item.answer -> ExamTileState.Right
+                checked && picked[item.n] == k -> ExamTileState.Wrong
+                checked -> ExamTileState.Dim
+                picked[item.n] == k -> ExamTileState.Selected
+                else -> ExamTileState.Idle
+            }
+            ExamOptionTile(k, v, st, { picked[item.n] = k; onChanged() }, "goethe_l3_opt_${item.n}_$k")
         }
     }
-    if (checked && picked[item.n] != item.answer) GBody("Lösung: ${item.answer}) ${item.options[item.answer].orEmpty()}", tag = "goethe_l3_solution_${item.n}", dim = true)
-    Spacer(Modifier.height(10.dp))
+    Spacer(Modifier.height(18.dp))
 }
 
 @OptIn(ExperimentalLayoutApi::class)
