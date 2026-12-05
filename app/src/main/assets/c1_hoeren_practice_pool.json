@@ -1669,7 +1669,178 @@
      "evidence": "führt dagegen zu einer Verminderung der Magensäureproduktion"
     }
    ]
+  },
+  {
+   "passage_id": "FidoNet_p000",
+   "article": "FidoNet",
+   "source": "https://de.wikipedia.org/wiki/FidoNet",
+   "revid": 269311190,
+   "audio_file_in_lane_S_bundle": "pas/FidoNet_p000.mp3",
+   "audio_source": "https://commons.wikimedia.org/wiki/File:De-FidoNet-article.ogg",
+   "text_licence": "CC BY-SA 4.0",
+   "audio_licence": "CC BY-SA 3.0 (Commons)",
+   "asr_match": 0.77,
+   "items": [
+    {
+     "n": 1,
+     "question": "Was ist das FidoNet?",
+     "options": {
+      "a": "Ein staatliches Telefonnetz der Bundespost.",
+      "b": "Ein Mailboxnetz, das sich in den 1980er und 1990er Jahren weltweit verbreitete.",
+      "c": "Ein Videospiel der 1990er Jahre."
+     },
+     "answer": "b",
+     "evidence": "Das FidoNet ist ein Mailboxnetz"
+    },
+    {
+     "n": 2,
+     "question": "Warum wurde viel Energie darauf verwandt, Verbindungen kurz zu halten?",
+     "options": {
+      "a": "Weil die Modems sehr langsam waren.",
+      "b": "Weil Ferngespräche und Auslandstelefonate sehr teuer waren.",
+      "c": "Weil das Netz nur nachts lief."
+     },
+     "answer": "b",
+     "evidence": "Da insbesondere Ferngespräche und Auslandstelefonate sehr teuer waren"
+    },
+    {
+     "n": 3,
+     "question": "Worin unterscheiden sich Netmails und Echomails?",
+     "options": {
+      "a": "Netmails sind individuelle Nachrichten, Echomails öffentliche.",
+      "b": "Es gibt keinen Unterschied.",
+      "c": "Netmails sind öffentlich, Echomails privat."
+     },
+     "answer": "a",
+     "evidence": "individueller (Netmails) und öffentlicher (Echomails) Nachrichten"
+    },
+    {
+     "n": 4,
+     "question": "Wie ist das Netz aufgebaut?",
+     "options": {
+      "a": "Als Ring.",
+      "b": "In einer Art Baumstruktur.",
+      "c": "Als einzelner Zentralserver."
+     },
+     "answer": "b",
+     "evidence": "in einer Art Baumstruktur aufgebaut"
+    }
+   ]
+  },
+  {
+   "passage_id": "Chiptune_p014",
+   "article": "Chiptune",
+   "source": "https://de.wikipedia.org/wiki/Chiptune",
+   "revid": 271740626,
+   "audio_file_in_lane_S_bundle": "pas/Chiptune_p014.mp3",
+   "audio_source": "https://commons.wikimedia.org/wiki/File:De-Chiptune-article.ogg",
+   "text_licence": "CC BY-SA 4.0",
+   "audio_licence": "CC BY-SA 3.0 (Commons)",
+   "asr_match": 0.88,
+   "items": [
+    {
+     "n": 1,
+     "question": "Was ist für Chiptunes charakteristisch?",
+     "options": {
+      "a": "Das seltene Vorkommen von mehrstimmigen Akkorden im klassischen Sinn.",
+      "b": "Besonders viele Schlagzeugspuren.",
+      "c": "Ein sehr langsames Tempo."
+     },
+     "answer": "a",
+     "evidence": "das seltene Vorkommen von tatsächlich mehrstimmigen Akkorden"
+    },
+    {
+     "n": 2,
+     "question": "Warum werden Akkorde über Arpeggios gebildet?",
+     "options": {
+      "a": "Um Tonspuren einzusparen.",
+      "b": "Weil es der Komponist so will.",
+      "c": "Weil Arpeggios lauter klingen."
+     },
+     "answer": "a",
+     "evidence": "um Tonspuren einzusparen"
+    },
+    {
+     "n": 3,
+     "question": "Wie viele Tonkanäle konnten die ersten Soundchips selten überschreiten?",
+     "options": {
+      "a": "Drei",
+      "b": "Zwanzig",
+      "c": "Zehn"
+     },
+     "answer": "a",
+     "evidence": "selten mehr als drei Tonkanäle"
+    },
+    {
+     "n": 4,
+     "question": "Wie entsteht der Eindruck einer Hi-Hat?",
+     "options": {
+      "a": "Durch ein echtes Schlagzeug.",
+      "b": "Durch ein kurzes Rauschen vor den Basstönen.",
+      "c": "Durch einen eigenen Hi-Hat-Kanal."
+     },
+     "answer": "b",
+     "evidence": "ein Rauschen gesetzt"
+    }
+   ]
+  },
+  {
+   "passage_id": "Peter_Ensikat_p011",
+   "article": "Peter Ensikat",
+   "source": "https://de.wikipedia.org/wiki/Peter Ensikat",
+   "revid": 270562120,
+   "audio_file_in_lane_S_bundle": "pas/Peter_Ensikat_p011.mp3",
+   "audio_source": "https://commons.wikimedia.org/wiki/File:De-Peter Ensikat-article.ogg",
+   "text_licence": "CC BY-SA 4.0",
+   "audio_licence": "CC BY-SA 3.0 (Commons)",
+   "asr_match": 0.76,
+   "items": [
+    {
+     "n": 1,
+     "question": "Wo wirkte Ensikat Anfang der 1970er Jahre als Schauspieler?",
+     "options": {
+      "a": "Am Theater der Freundschaft in Ost-Berlin",
+      "b": "In Brüssel",
+      "c": "Am Deutschen Theater in München"
+     },
+     "answer": "a",
+     "evidence": "am Theater der Freundschaft in Ost-Berlin"
+    },
+    {
+     "n": 2,
+     "question": "Was war Ensikat in den 1970er und 1980er Jahren?",
+     "options": {
+      "a": "Der meistgespielte Kabarettautor der DDR",
+      "b": "Ein Grafiker",
+      "c": "Ein bekannter Fernsehmoderator"
+     },
+     "answer": "a",
+     "evidence": "der meistgespielte Kabarettautor der DDR"
+    },
+    {
+     "n": 3,
+     "question": "Welche Aufgabe hatte er von 1999 bis 2006 bei der Distel?",
+     "options": {
+      "a": "Gesellschafter ohne Aufgabe",
+      "b": "Kartenverkäufer",
+      "c": "Künstlerischer Leiter"
+     },
+     "answer": "c",
+     "evidence": "künstlerischer Leiter der Distel"
+    },
+    {
+     "n": 4,
+     "question": "Wie heißt seine Autobiografie?",
+     "options": {
+      "a": "Meine ganzen Halbwahrheiten",
+      "b": "Der Staatsanwalt hat das Wort",
+      "c": "Wem die Mütze passt"
+     },
+     "answer": "a",
+     "evidence": "Meine ganzen Halbwahrheiten"
+    }
+   ]
   }
  ],
- "total_items": 124
+ "total_items": 136
 }
