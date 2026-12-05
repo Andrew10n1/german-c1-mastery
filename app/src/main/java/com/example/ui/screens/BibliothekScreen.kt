@@ -493,7 +493,7 @@ private fun BibliothekPage(
     androidx.compose.runtime.CompositionLocalProvider(
         androidx.compose.material3.LocalContentColor provides DaylightColors.Ivory
     ) {
-        Box(modifier = modifier.fillMaxSize().background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(com.example.ui.ds.HubAccent.Wortschatz.deep, DaylightColors.Night)))) {
+        Box(modifier = modifier.fillMaxSize().background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(com.example.ui.ds.HubAccent.Wortschatz.deep.copy(alpha = 0.22f), DaylightColors.Night)))) {
             Column(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
                 hero()
                 Column(

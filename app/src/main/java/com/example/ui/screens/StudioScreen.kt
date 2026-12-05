@@ -155,20 +155,20 @@ fun StudioScreen(
                     modifier = Modifier.align(Alignment.TopEnd).offset(x = (-12).dp, y = 28.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Box(Modifier.padding(start = 8.dp).clip(RoundedCornerShape(24.dp)).background(Color(0xFF0B1020).copy(alpha = 0.55f))) {
+                    Box(Modifier.padding(start = 8.dp).clip(RoundedCornerShape(14.dp)).background(Color(0xFF0B1020).copy(alpha = 0.88f))) {
                         com.example.ui.ds.AppButton(
                             text = "Coach",
                             onClick = onOpenCoach,
-                            style = com.example.ui.ds.AppButtonStyle.Tertiary,
+                            style = com.example.ui.ds.AppButtonStyle.Secondary,
                             fullWidth = false,
                             tag = "studio_tool_coach"
                         )
                     }
-                    Box(Modifier.padding(start = 8.dp).clip(RoundedCornerShape(24.dp)).background(Color(0xFF0B1020).copy(alpha = 0.55f))) {
+                    Box(Modifier.padding(start = 8.dp).clip(RoundedCornerShape(14.dp)).background(Color(0xFF0B1020).copy(alpha = 0.88f))) {
                         com.example.ui.ds.AppButton(
                             text = "Profil",
                             onClick = onOpenProfile,
-                            style = com.example.ui.ds.AppButtonStyle.Tertiary,
+                            style = com.example.ui.ds.AppButtonStyle.Secondary,
                             fullWidth = false,
                             tag = "studio_tool_profile"
                         )

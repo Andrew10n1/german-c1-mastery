@@ -330,7 +330,7 @@ private fun ConceptStage(
     ivory: com.example.ui.theme.VibePalette
 ) {
     Box(Modifier.fillMaxWidth().testTag("concept_stage")) {
-        Column(Modifier.fillMaxWidth().heightIn(min = 560.dp).padding(vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(18.dp, androidx.compose.ui.Alignment.CenterVertically), horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
+        Column(Modifier.fillMaxWidth().heightIn(min = 440.dp).padding(vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(18.dp, androidx.compose.ui.Alignment.CenterVertically), horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 repeat(total) { i ->
                     androidx.compose.foundation.layout.Box(
