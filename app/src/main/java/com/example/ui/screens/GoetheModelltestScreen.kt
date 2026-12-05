@@ -441,11 +441,7 @@ private fun GHoeren(passages: List<HoerenPassage>) {
     GBody("Aufnahme ${index % passages.size + 1} von ${passages.size} · etwa ${(p.durationSec / 60).let { "%.1f".format(it) }} Min. Eine echte Wikipedia-Aufnahme. Fragen dazu kommen noch.", tag = "goethe_h_info", dim = true)
     DsButton("Aufnahme anhören", {
         player[0]?.release()
-        player[0] = runCatching {
-            context.assets.openFd("${HoerenPassageLoader.AUDIO_DIR}/${p.audioFile}").use { fd ->
-                MediaPlayer().apply { setDataSource(fd.fileDescriptor, fd.startOffset, fd.length); prepare(); start() }
-            }
-        }.getOrNull()
+        player[0] = playAssetAudio(context, "${HoerenPassageLoader.AUDIO_DIR}/${p.audioFile}")
     }, tone = DsButtonTone.Secondary, tag = "goethe_h_play")
     Spacer(Modifier.height(12.dp))
     DsButton(if (showText) "Text ausblenden" else "Text zeigen", { showText = !showText }, tone = DsButtonTone.Text, tag = "goethe_h_toggle")
@@ -464,11 +460,7 @@ private fun GPlayer(p: GoetheHoerenPassage, tag: String) {
     DisposableEffect(p.id) { onDispose { player[0]?.release(); player[0] = null } }
     DsButton("Aufnahme anhören (${"%.1f".format(p.durationSec / 60)} Min.)", {
         player[0]?.release()
-        player[0] = runCatching {
-            context.assets.openFd("${HoerenPassageLoader.AUDIO_DIR}/${p.audioFile}").use { fd ->
-                MediaPlayer().apply { setDataSource(fd.fileDescriptor, fd.startOffset, fd.length); prepare(); start() }
-            }
-        }.getOrNull()
+        player[0] = playAssetAudio(context, "${HoerenPassageLoader.AUDIO_DIR}/${p.audioFile}")
     }, tone = DsButtonTone.Secondary, tag = "${tag}_play")
     Spacer(Modifier.height(10.dp))
 }

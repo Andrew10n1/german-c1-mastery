@@ -78,8 +78,14 @@ object PlacementEngine {
         C1Pillar.VERB_ADVERB to 56f
     )
 
-    /** Items answered at a tier far from the pillar's current estimate move it more. */
-    private const val TIER_WEIGHT = 4.0f
+    /**
+     * Fixed floor penalty for any miss. The distance-scaled `miss` term carries
+     * the "stronger pull for items well below the estimate" rule from the doc
+     * below. This floor used to be tier-scaled (TIER_WEIGHT * tier * 0.25), which
+     * penalised failing a hard item ~4x an easy one, the opposite of the doc
+     * (5 Dec 2026 audit). 2.5 equals the old mean over tiers 1..4.
+     */
+    private const val MISS_BASE_PENALTY = 2.5f
 
     /**
      * Score the placement. Answers may cover any subset of items; unanswered pillars
@@ -102,13 +108,17 @@ object PlacementEngine {
                 )
             } else {
                 var mastery = PRIOR_MASTERY.getValue(pillar)
-                for (answer in items) {
+                // Order-independent (5 Dec 2026 audit): the sequential update made the
+                // same answer set score differently by item order. Canonical order:
+                // tier ascending, misses before hits within a tier.
+                val canonical = items.sortedWith(compareBy({ it.difficultyTier }, { it.correct }))
+                for (answer in canonical) {
                     val tierBand = (answer.difficultyTier * 20f).coerceIn(B1_FLOOR, C1_CEILING)
                     if (answer.correct) {
                         mastery += (tierBand - mastery).coerceAtLeast(0f) * 0.30f
                     } else {
                         val miss = (mastery - tierBand).coerceAtLeast(0f)
-                        mastery -= (miss * 0.35f + TIER_WEIGHT * answer.difficultyTier * 0.25f)
+                        mastery -= (miss * 0.35f + MISS_BASE_PENALTY)
                     }
                 }
                 val clamped = mastery.coerceIn(B1_FLOOR, C1_CEILING)

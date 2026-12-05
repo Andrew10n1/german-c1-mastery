@@ -936,7 +936,6 @@ class DiagnosticController(
             learningObservations = learningObservations,
             unresolvedMistakes = unresolvedMistakes,
             targetRetention = srsSchedulingConfigProvider().targetRetention,
-            plannedSessionMinutes = config.dailyGoalMinutes,
             shortSessionRecallFloor = srsSchedulingConfigProvider().shortSessionRecallFloor
         )
         val orderedSrs = srsProjection.orderedSrs
@@ -1930,11 +1929,23 @@ class DiagnosticController(
     suspend fun recordPronunciationReview(line: String, accuracyPercent: Int) {
         ensureInitialized()
         if (accuracyPercent >= 80) return
-        val cardId = "pron_${line.hashCode().toUInt()}"
+        // 5 Dec 2026 audit: hashCode is not injective - two different lines
+        // could share one card. Content-addressed ids are collision-resistant.
+        // NOTE: cards written with the old hashCode id keep their old key and
+        // are no longer touched; the same line now starts a fresh card.
+        val cardId = VocabularySrsRollout.contentAddressedCardId("pron_", line)
         val rating = if (accuracyPercent < 60) 2 else 3
         val now = System.currentTimeMillis()
         val prev = dao.getSrsState(cardId)
-        val schedule = PsychometricMathEngine.computeCustomSrsNextState(prev, rating, now)
+        // 5 Dec 2026 audit: pronunciation cards share the vocabulary table and
+        // must follow the same owner-decided scheduling law (FSRS at rollout
+        // 100), not always the legacy fallback.
+        val srsConfig = srsSchedulingConfigProvider()
+        val schedule = if (srsConfig.useFsrs) {
+            VocabularySrsRollout.nextState(prev, rating, now, srsConfig.targetRetention)
+        } else {
+            PsychometricMathEngine.computeCustomSrsNextState(prev, rating, now)
+        }
         dao.upsertSrsState(
             SrsCardStateEntity(
                 cardId = cardId,

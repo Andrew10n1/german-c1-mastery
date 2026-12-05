@@ -61,15 +61,7 @@ fun SatzordnungScreen(
 
     fun play(c: SpokenClip) {
         player[0]?.release()
-        player[0] = runCatching {
-            context.assets.openFd("${SpokenClipLoader.AUDIO_DIR}/${c.audioFile}").use { fd ->
-                MediaPlayer().apply {
-                    setDataSource(fd.fileDescriptor, fd.startOffset, fd.length)
-                    prepare()
-                    start()
-                }
-            }
-        }.getOrNull()
+        player[0] = playAssetAudio(context, "${SpokenClipLoader.AUDIO_DIR}/${c.audioFile}")
     }
 
     androidx.compose.runtime.key(clip?.id) {

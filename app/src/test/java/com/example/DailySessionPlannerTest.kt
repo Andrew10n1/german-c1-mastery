@@ -139,4 +139,13 @@ class DailySessionPlannerTest {
         assertTrue(unanchored.phases.none { it.anchorRef != null })
         assertTrue(unanchored.objectiveDe.contains("verfügbaren C1-Materialien"))
     }
+
+    @Test
+    fun `interest scores never change the primary skill`() {
+        // Regression (5 Dec 2026, lane G audit): primarySkill added interest * W_INTEREST
+        // although declared interests must never bias the primary skill.
+        val base = com.example.domain.engine.PlannerInput()
+        val withInterest = base.copy(interestScores = mapOf("LISTENING" to 1f, "READING" to 1f))
+        assertEquals(DailySessionPlanner.primarySkill(base), DailySessionPlanner.primarySkill(withInterest))
+    }
 }

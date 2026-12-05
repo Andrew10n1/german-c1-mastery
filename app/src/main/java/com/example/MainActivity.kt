@@ -215,7 +215,10 @@ fun GermanC1AppRoot(
     val state = controlState
     if (state == null) {
         Scaffold(contentWindowInsets = WindowInsets.safeDrawing) { innerPadding ->
-            com.example.ui.screens.AppStartupSkeleton(modifier = Modifier.padding(innerPadding))
+            com.example.ui.screens.AppStartupSkeleton(
+                modifier = Modifier.padding(innerPadding),
+                onRetry = viewModel::retryStartup
+            )
         }
         return
     }

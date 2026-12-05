@@ -27,7 +27,7 @@ data class CoachFeedbackRequest(
         FORMAT_VERSION.toString(),
         recordedAtMs.toString(),
         if (accepted) "1" else "0",
-        requestedChanges.joinToString(LIST_SEP),
+        requestedChanges.joinToString(LIST_SEP) { sanitize(it) },
         sanitize(disagreementDe.orEmpty()),
         sanitize(sessionId.orEmpty())
     ).joinToString(FIELD_SEP)
@@ -170,17 +170,17 @@ object CoachDebriefCodec {
     private const val LIST_SEP = ";"
 
     fun encode(d: CoachDebrief): String = listOf(
-        d.sessionTitleDe,
+        field(d.sessionTitleDe),
         d.durationMinutes.toString(),
-        d.feedback.strength,
-        d.feedback.weakness.orEmpty(),
-        d.feedback.pattern,
-        d.feedback.correction.orEmpty(),
-        d.feedback.retention.orEmpty(),
-        d.feedback.action,
+        field(d.feedback.strength),
+        field(d.feedback.weakness.orEmpty()),
+        field(d.feedback.pattern),
+        field(d.feedback.correction.orEmpty()),
+        field(d.feedback.retention.orEmpty()),
+        field(d.feedback.action),
         d.plan.joinToString(LIST_SEP) { "${it.kind.name}$LIST_SEP${sanitize(it.headlineDe)}$LIST_SEP${sanitize(it.detailDe)}" },
         d.assessedSkills.joinToString(LIST_SEP) { it.id },
-        d.nextSessionSummaryDe,
+        field(d.nextSessionSummaryDe),
         sanitize(d.sessionId),
         d.elapsedDurationMinutes?.toString().orEmpty(),
         d.plannedDurationMinutes?.toString().orEmpty(),
@@ -225,6 +225,10 @@ object CoachDebriefCodec {
             }.toMap()
         )
     }
+
+    // A free-text field that contains the field separator shifts every later field on
+    // decode (5 Dec 2026 audit: only plan and session id were sanitized before).
+    private fun field(text: String) = text.replace(FIELD_SEP, " ")
 
     private fun sanitize(text: String) =
         text.replace(FIELD_SEP, " ").replace(LIST_SEP, " ")

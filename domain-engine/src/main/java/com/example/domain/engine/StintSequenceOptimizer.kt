@@ -1357,7 +1357,7 @@ object StintSequenceOptimizer {
             anchorMission != null -> "AuthenticListeningMission"
             else -> "UnanchoredSession"
         }
-        val topic = anchorPassage?.title ?: anchorMission?.title ?: ordered.first().title
+        val topic = anchorPassage?.title ?: anchorMission?.title ?: ordered.firstOrNull()?.title ?: "Tagesplan"
 
         val blueprint = DailySessionPlanner.build(
             topic = topic, anchorId = anchorId, anchorType = anchorType, input = input,

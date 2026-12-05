@@ -103,4 +103,33 @@ class FsrsSchedulerTest {
         assertEquals(FsrsScheduler.initialStability(3), schedule.stabilityDays, 1e-6f)
         assertEquals(1f, schedule.retrievability, 1e-6f)
     }
+
+    @Test
+    fun firstReviewPinsGradeInitialsWithoutDoubleAdjustment() {
+        // Regression (5 Dec 2026, lane G audit): a first review must return the
+        // grade's initial stability/difficulty exactly. The old code applied the
+        // lapse multiplier on top of initialStability(1) (0.4d -> 0.14d) and the
+        // difficulty shift on top of initialDifficulty(g) (grade 1: 9 -> 10),
+        // counting the grade twice.
+        (1..4).forEach { grade ->
+            val schedule = FsrsScheduler.next(null, null, grade = grade, elapsedDays = 0f, targetRetention = 0.9f)
+            assertEquals("first-review stability for grade $grade",
+                FsrsScheduler.initialStability(grade), schedule.stabilityDays, 1e-6f)
+            assertEquals("first-review difficulty for grade $grade",
+                FsrsScheduler.initialDifficulty(grade), schedule.difficulty, 1e-6f)
+            assertEquals("first-review retrievability for grade $grade",
+                1f, schedule.retrievability, 1e-6f)
+        }
+    }
+
+    @Test
+    fun firstReviewIntervalReproducesTargetRetention() {
+        val target = 0.9f
+        (1..4).forEach { grade ->
+            val schedule = FsrsScheduler.next(null, null, grade = grade, elapsedDays = 0f, targetRetention = target)
+            val atInterval = FsrsScheduler.retrievability(schedule.stabilityDays, schedule.intervalDays)
+            assertEquals("first-review interval must land on the target retention for grade $grade",
+                target, atInterval, 1e-3f)
+        }
+    }
 }

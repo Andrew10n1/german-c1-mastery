@@ -21,7 +21,7 @@ internal fun MainViewModel.evaluateSituationReplyImpl(
         val requestId = ++situationEvalRequestId
         val normalizedReply = userReply.trim()
         val trackLabel = controlState.value?.selectedContextTrack?.titleDe ?: ContextTrack.GENERAL.titleDe
-        viewModelScope.launch {
+        launchGuarded {
             _situationEvalState.value = SituationEvalUiState.Loading
             try {
                 val result = geminiService.evaluateSituationTurn(

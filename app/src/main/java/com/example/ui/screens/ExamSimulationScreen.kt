@@ -162,6 +162,28 @@ fun ExamSimulationScreen(
     var writingFeedback by rememberSaveable(saver = writingFeedbackSaver) { mutableStateOf(mapOf<String, WritingFeedbackEngine.WritingFeedback>()) }
     var spokenTranscripts by rememberSaveable { mutableStateOf(mapOf<String, String>()) }
 
+    // 5 Dec 2026 audit: the exam input is keyed on the personalisation profile, which
+    // starts as the default and hydrates a moment later (and again after process death).
+    // The paper could then be re-assembled in another order while the saved section index,
+    // clock and answers were kept, so answers landed on the wrong tasks. When the paper
+    // differs from the one the saved run was built on, start over from the intro.
+    val paperSignature = remember(paper) { ExamSimulationEngine.paperSignature(paper) }
+    var runSignature by rememberSaveable { mutableStateOf(paperSignature) }
+    LaunchedEffect(paperSignature) {
+        if (runSignature != paperSignature) {
+            runSignature = paperSignature
+            phase = "intro"
+            sectionIndex = 0
+            secondsLeft = paper.totalBudgetMinutes * 60
+            showReport = false
+            readingChoices = emptyMap()
+            gapAnswers = emptyMap()
+            essayDrafts = emptyMap()
+            writingFeedback = emptyMap()
+            spokenTranscripts = emptyMap()
+        }
+    }
+
     // Section clock: pauses automatically when the paper is handed in.
     LaunchedEffect(phase, sectionIndex) {
         while (phase == "running" && secondsLeft > 0) {
@@ -319,7 +341,17 @@ internal fun ExamIntro(
             color = Color.White.copy(alpha = 0.7f)
         )
         Spacer(Modifier.height(22.dp))
-        ImmersiveButton("Prüfung starten", onStart, "exam_start", accent = ac)
+        // 5 Dec 2026 audit: with no task pool the start button opened an empty report.
+        if (paper.sections.isEmpty()) {
+            Text(
+                "Noch keine Prüfungsaufgaben verfügbar.",
+                style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 16.sp),
+                color = Color.White,
+                modifier = Modifier.testTag("exam_empty")
+            )
+        } else {
+            ImmersiveButton("Prüfung starten", onStart, "exam_start", accent = ac)
+        }
         Spacer(Modifier.height(10.dp))
         ImmersiveButton("Zurück", onBack, "exam_intro_back", primary = false, accent = ac)
         Spacer(Modifier.height(24.dp))
@@ -421,7 +453,7 @@ private fun ExamSectionRunner(
                     id = task.id,
                     passageTitleDe = task.sourceTitleDe,
                     passageTextDe = null,
-                    items = task.items
+                    items = task.items.map { ExamSimulationEngine.ExamReadingItem.from(it) }
                 ),
                 choices = readingChoices,
                 onChoice = onReadingChoice,

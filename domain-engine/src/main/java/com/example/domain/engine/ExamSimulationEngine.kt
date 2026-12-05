@@ -4,9 +4,6 @@ import com.example.domain.model.C1QuizItem
 import com.example.domain.model.GoetheSpeakingScenario
 import com.example.domain.model.TranscriptTurn
 import com.example.domain.model.WritingPromptSpec
-import com.example.domain.model.C1Pillar
-import com.example.domain.model.ErrorArchetype
-import com.example.domain.model.VisualDiagramType
 import com.example.domain.model.C1ReadingPassage
 import com.example.domain.model.AuthenticListeningMission
 import kotlin.math.roundToInt
@@ -46,6 +43,29 @@ object ExamSimulationEngine {
     // Assembly
     // ------------------------------------------------------------------
 
+    /**
+     * One exam reading/listening probe. Unlike [C1QuizItem] this carries only
+     * what the exam flow scores and shows: passage-derived tasks have no
+     * measured pillar, archetype, difficulty tier or diagram, and assembling
+     * them as C1QuizItem used to fabricate those fields (every item was tagged
+     * NOMINALISIERUNG / CASE_GOVERNMENT / tier 3), a latent false-attribution
+     * trap for any future analytics consumer (5 Dec 2026 audit).
+     */
+    data class ExamReadingItem(
+        val id: String,
+        val promptDe: String,
+        val options: List<String>,
+        val correctIndex: Int,
+        val explanationDe: String
+    ) {
+        companion object {
+            /** Real banked probes keep their scored fields; the measured
+             *  metadata stays on the [C1QuizItem] the exam never records against. */
+            fun from(item: C1QuizItem): ExamReadingItem =
+                ExamReadingItem(item.id, item.promptDe, item.options, item.correctIndex, item.explanationDe)
+        }
+    }
+
     sealed interface ExamTask {
         val id: String
         val instructionDe: String
@@ -54,7 +74,7 @@ object ExamSimulationEngine {
             override val id: String,
             val passageTitleDe: String,
             val passageTextDe: String?,
-            val items: List<C1QuizItem>
+            val items: List<ExamReadingItem>
         ) : ExamTask {
             override val instructionDe: String = "Lesen Sie den Text und wählen Sie die richtige Antwort."
         }
@@ -140,6 +160,17 @@ object ExamSimulationEngine {
                 )
             }
 
+    /**
+     * Identity of a paper's content, independent of the assembly time. The screen keeps
+     * this in saved state to notice that a restored run (after process death) was
+     * assembled from different input, e.g. before the personalisation profile loaded
+     * (5 Dec 2026 audit).
+     */
+    fun paperSignature(paper: ExamPaper): String =
+        paper.sections.joinToString("/") { section ->
+            section.kind.name + ":" + section.tasks.joinToString(",") { it.id }
+        }
+
     fun assemble(input: AssemblyInput, nowMs: Long = System.currentTimeMillis()): ExamPaper {
         val lesenTasks = buildList {
             input.readingPassages.take(2).forEach { passage ->
@@ -150,19 +181,12 @@ object ExamSimulationEngine {
                             passageTitleDe = passage.title,
                             passageTextDe = passage.text,
                             items = passage.comprehensionTasks.mapIndexed { taskIndex, task ->
-                                C1QuizItem(
+                                ExamReadingItem(
                                     id = "lesen-${passage.id}-$taskIndex",
-                                    pillar = C1Pillar.NOMINALISIERUNG,
-                                    difficulty = 3,
-                                    archetype = ErrorArchetype.CASE_GOVERNMENT,
                                     promptDe = task.question,
-                                    contextSnippet = passage.text.take(400),
                                     options = task.options,
                                     correctIndex = task.correctIndex,
-                                    visualDiagram = VisualDiagramType.NOMINAL_TRANSFORM_FLOW,
-                                    trapNote = "",
-                                    explanationDe = task.explanation,
-                                    explanationEn = ""
+                                    explanationDe = task.explanation
                                 )
                             }
                         )
@@ -176,14 +200,16 @@ object ExamSimulationEngine {
                         id = "lesen-probes",
                         passageTitleDe = "Lesetexte aus Ihrem Trainingskorpus",
                         passageTextDe = null,
-                        items = probes
+                        items = probes.map { ExamReadingItem.from(it) }
                     )
                 )
             }
         }
 
         val hoerenTasks = buildList {
-            input.listeningMissions.forEach { mission ->
+            // Official Goethe C1 Hören is two tasks in 40 minutes; assembling every
+            // mission in the corpus produced an unbounded section (5 Dec 2026 audit).
+            input.listeningMissions.take(2).forEach { mission ->
                 val turns = parseTranscript(mission.transcriptDe)
                 val gaps = ListeningReconstructionEngine.buildGaps(turns, perTurn = 1)
                 if (gaps.isNotEmpty()) {
@@ -208,7 +234,10 @@ object ExamSimulationEngine {
             }
         }
 
-        val schreibenTasks = input.writingPrompts.distinctBy { it.id }.take(1).map { prompt ->
+        // Official Goethe C1 Schreiben is two texts in the 75-minute budget
+        // (Teil 1 Stellungnahme + Teil 2); the simulation used to assemble one
+        // (5 Dec 2026 audit).
+        val schreibenTasks = input.writingPrompts.distinctBy { it.id }.take(2).map { prompt ->
             ExamTask.WritingTask(id = "schreiben-${prompt.id}", prompt = prompt)
         }
 
@@ -266,7 +295,7 @@ object ExamSimulationEngine {
         else -> "80-100"
     }.let { it to (C1AssessmentRubric.bandDescriptors[it] ?: "") }
 
-    fun scoreReading(items: List<C1QuizItem>, answers: Map<String, Int>): SectionScores {
+    fun scoreReading(items: List<ExamReadingItem>, answers: Map<String, Int>): SectionScores {
         val answered = items.map { item -> answers[item.id] }
         val correct = items.zip(answered).count { (item, answer) -> answer == item.correctIndex }
         return SectionScores(correct = correct, total = items.size)
@@ -367,7 +396,10 @@ object ExamSimulationEngine {
                     }
                     val percent = scored.map { it.first }.takeIf { it.isNotEmpty() }
                         ?.average()?.roundToInt() ?: 0
-                    val weakest = scored.mapNotNull { it.second }.minOrNull()
+                    // Weakest = the dimension of the lowest-scoring task, not the
+                    // alphabetically first dimension name (minOrNull over the
+                    // strings returned "coherence" whenever it was present).
+                    val weakest = scored.minByOrNull { it.first }?.second
                     SectionResult(
                         kind = section.kind,
                         scorePercent = percent,
@@ -384,21 +416,20 @@ object ExamSimulationEngine {
             }
         }
 
-        val weighted = sectionResults
-            .filter { it.evaluated }
-            .sumOf { (it.scorePercent * it.weight).toDouble() }
-        val evaluatedWeight = sectionResults
-            .filter { it.evaluated }
-            .sumOf { it.weight.toDouble() }
-        val total = if (evaluatedWeight <= 0.0) {
+        // Honest totals (5 Dec 2026 audit): a section the learner skipped scores
+        // 0 at its full weight, exactly like a missing module in the real exam.
+        // Renormalizing over evaluated sections used to drop the skipped
+        // section's weight, inflating the readiness total.
+        val totalWeight = sectionResults.sumOf { it.weight.toDouble() }
+        val total = if (totalWeight <= 0.0) {
             0
         } else {
-            (weighted / evaluatedWeight).roundToInt()
+            (sectionResults.sumOf { (it.scorePercent * it.weight).toDouble() } / totalWeight).roundToInt()
         }
         val (band, descriptor) = bandFor(total)
 
+        // An unevaluated section is a 0, so it can surface as the weakest.
         val weakestSection = sectionResults
-            .filter { it.evaluated }
             .minByOrNull { it.scorePercent }?.kind
 
         val recommendations = buildList {
@@ -438,9 +469,12 @@ object ExamSimulationEngine {
     fun scoreSpeaking(scenario: GoetheSpeakingScenario, spokenTranscript: String): Pair<Int, String?> {
         val coverage = ShadowingCoverageScorer.score(scenario.modelResponse, spokenTranscript)
         val collocations = scenario.keyCollocations
+        // Whole-token membership, not substring containment: a collocation word
+        // like "Rat" used to match inside "Demokratie", inflating the hit rate.
+        // Reuse the coverage scorer's tokenizer so both signals see the same words.
+        val tokens = ShadowingCoverageScorer.tokenize(spokenTranscript).toSet()
         val hits = collocations.count { key ->
-            val tokens = spokenTranscript.lowercase()
-            key.lowercase().split(Regex("\\s+")).all { it in tokens }
+            ShadowingCoverageScorer.tokenize(key).all { it in tokens }
         }
         val collocationPercent = if (collocations.isEmpty()) coverage.coveragePercent
         else (hits * 100) / collocations.size

@@ -18,6 +18,14 @@ import org.junit.Test
 
 class ExamSimulationEngineTest {
 
+    private fun readingItem(id: String, correct: Int = 1) = ExamSimulationEngine.ExamReadingItem(
+        id = id,
+        promptDe = "Frage $id",
+        options = listOf("A", "B", "C"),
+        correctIndex = correct,
+        explanationDe = "Erklärung"
+    )
+
     private fun quiz(id: String, correct: Int = 1) = C1QuizItem(
         id = id,
         pillar = C1Pillar.NOMINALISIERUNG,
@@ -56,7 +64,7 @@ class ExamSimulationEngineTest {
 
     @Test
     fun `reading scoring is per item and honest about totals`() {
-        val items = listOf(quiz("a"), quiz("b", 0), quiz("c", 2))
+        val items = listOf(readingItem("a"), readingItem("b", 0), readingItem("c", 2))
         val s = ExamSimulationEngine.scoreReading(items, mapOf("a" to 1, "b" to 0, "c" to 1))
         assertEquals(2, s.correct)
         assertEquals(3, s.total)
@@ -65,10 +73,25 @@ class ExamSimulationEngineTest {
 
     @Test
     fun `unanswered items count as wrong, not as skipped-exempt`() {
-        val items = listOf(quiz("a"), quiz("b", 0))
+        val items = listOf(readingItem("a"), readingItem("b", 0))
         val s = ExamSimulationEngine.scoreReading(items, mapOf("a" to 1))
         assertEquals(1, s.correct)
         assertEquals(2, s.total)
+    }
+
+    @Test
+    fun `assembled lesen items carry no fabricated metadata`() {
+        // Regression (5 Dec 2026, lane G audit): passage-derived items used to
+        // be assembled as C1QuizItem with hardcoded pillar=NOMINALISIERUNG,
+        // archetype=CASE_GOVERNMENT, difficulty=3 - a false-attribution trap.
+        // They now carry only the fields the exam flow scores and shows.
+        val paper = ExamSimulationEngine.assemble(fullInput(), nowMs = 5_500L)
+        val lesen = paper.section(ExamSimulationEngine.SectionKind.LESEN)!!
+        val items = lesen.tasks.flatMap { (it as? ExamSimulationEngine.ExamTask.ReadingProbes)?.items ?: emptyList() }
+        assertTrue(items.isNotEmpty())
+        assertTrue(items.all { it is ExamSimulationEngine.ExamReadingItem })
+        assertEquals("lesen-p1-0", items.first().id)
+        assertEquals(0, items.first().correctIndex)
     }
 
     @Test
@@ -78,7 +101,7 @@ class ExamSimulationEngineTest {
             paper = paper,
             answers = ExamSimulationEngine.ExamAnswers(
                 readingChoices = mapOf(
-                    "lesen-p1-t0" to 0,
+                    "lesen-p1-0" to 0,
                     "hoeren-p0-0" to 0
                 ),
                 gapAnswers = mapOf(),
@@ -92,8 +115,11 @@ class ExamSimulationEngineTest {
         )
         assertEquals(4, report.sectionResults.size)
         assertTrue(report.sectionResults.all { it.evaluated })
-        // Lesen 0, Hören 33, Schreiben 80, Sprechen 80 -> equal weights, mean 48.
-        assertEquals(48, report.totalScorePercent)
+        // Lesen 33 (1 of 3 items answered right; the key is the real generated
+        // id "lesen-p1-0"), Hören 33, Schreiben 80, Sprechen 80 -> equal weights,
+        // mean 56.5 -> 57.
+        assertEquals(33, report.sectionResults.first { it.kind == ExamSimulationEngine.SectionKind.LESEN }.scorePercent)
+        assertEquals(57, report.totalScorePercent)
         assertEquals("40-59", report.band)
         assertEquals(ExamSimulationEngine.SectionKind.LESEN, report.weakestSection)
         assertTrue(report.disclaimerDe.contains("kein offizielles"))
@@ -138,6 +164,121 @@ class ExamSimulationEngineTest {
         assertEquals("t1-gap-3", ExamSimulationEngine.gapKey("t1", 3))
     }
 
+    @Test
+    fun `skipped sections score zero at their full weight`() {
+        // Regression (5 Dec 2026, lane G audit): the total used to renormalize
+        // over evaluated sections, so skipping Sprechen dropped its 25% weight
+        // instead of scoring 0.
+        val paper = ExamSimulationEngine.assemble(fullInput(), nowMs = 6_000L)
+        val report = ExamSimulationEngine.buildReport(
+            paper = paper,
+            answers = ExamSimulationEngine.ExamAnswers(
+                writingFeedback = mapOf("schreiben-w1" to feedbackWith(100))
+            )
+        )
+        // Lesen 0, Hören 0, Schreiben 100, Sprechen skipped = 0 -> 100/4 = 25.
+        assertEquals(25, report.totalScorePercent)
+        assertEquals("0-39", report.band)
+    }
+
+    @Test
+    fun `schreiben section assembles up to two official texts`() {
+        // Regression (5 Dec 2026, lane G audit): the official Goethe C1 Schreiben
+        // is two texts in 75 minutes; the simulation used to assemble one.
+        val input = ExamSimulationEngine.AssemblyInput.FromSessionState(
+            readingPassages = emptyList(), quizProbes = emptyList(), listeningMissions = emptyList(),
+            writingPrompts = listOf(
+                WritingPromptSpec(
+                    id = "w1", goethePart = "Schreiben Teil 1", topic = "Digitale Bildung",
+                    promptDe = "Erörtern Sie Vor- und Nachteile digitaler Bildung.",
+                    requiredRegister = "formell", minWords = 220,
+                    targetCollocations = listOf(), trapCollocations = listOf(),
+                    modelResponse = "", rubricVersion = "test", contextTrack = ContextTrack.GENERAL,
+                    difficulty = "C1"
+                ),
+                WritingPromptSpec(
+                    id = "w2", goethePart = "Schreiben Teil 2", topic = "Beschwerdebrief",
+                    promptDe = "Schreiben Sie einen Beschwerdebrief.",
+                    requiredRegister = "formell", minWords = 150,
+                    targetCollocations = listOf(), trapCollocations = listOf(),
+                    modelResponse = "", rubricVersion = "test", contextTrack = ContextTrack.GENERAL,
+                    difficulty = "C1"
+                )
+            ),
+            speakingScenarios = emptyList()
+        )
+        val paper = ExamSimulationEngine.assemble(input, nowMs = 9_000L)
+        val schreiben = paper.section(ExamSimulationEngine.SectionKind.SCHREIBEN)!!
+        assertEquals(2, schreiben.taskCount)
+        assertEquals(listOf("schreiben-w1", "schreiben-w2"), schreiben.tasks.map { it.id })
+    }
+
+    @Test
+    fun `hoeren section is capped at the official two tasks`() {
+        // Regression (5 Dec 2026, lane G audit): every listening mission in the
+        // corpus used to land in the 40-minute Hören section, unbounded. The
+        // official Goethe C1 Hören has two tasks.
+        val input = ExamSimulationEngine.AssemblyInput.FromSessionState(
+            readingPassages = emptyList(), quizProbes = emptyList(),
+            listeningMissions = listOf(mission("m1"), mission("m2"), mission("m3")),
+            writingPrompts = emptyList(), speakingScenarios = emptyList()
+        )
+        val paper = ExamSimulationEngine.assemble(input, nowMs = 8_000L)
+        val hoeren = paper.section(ExamSimulationEngine.SectionKind.HOEREN)!!
+        assertTrue("only the first two missions may contribute tasks",
+            hoeren.tasks.all { it.id.contains("m1") || it.id.contains("m2") })
+        assertEquals(4, hoeren.taskCount) // 2 missions x (gaps + probes)
+    }
+
+    @Test
+    fun `collocation hits require whole words not substrings`() {
+        // Regression (5 Dec 2026, lane G audit): the hit check used to be a
+        // substring search, so "Rat" matched inside "Demokratie" and every
+        // collocation containing it counted as hit.
+        val scenario = speaking("s4",
+            collocations = listOf("Rat geben"),
+            model = "In der Demokratie geben Abgeordnete Interviews.")
+        val (score, weakest) = ExamSimulationEngine.scoreSpeaking(
+            scenario, "In der Demokratie geben Abgeordnete Interviews.")
+        // Full coverage of the model response (100) but no real collocation hit:
+        // 0.6 * 100 + 0.4 * 0 = 60.
+        assertEquals(60, score)
+        assertEquals("lexical_range", weakest)
+    }
+
+    @Test
+    fun `speaking weakest dimension comes from the lowest score not the alphabet`() {
+        // Regression (5 Dec 2026, lane G audit): weakestDimension used to be the
+        // alphabetically smallest dimension name ("coherence" < "lexical_range"),
+        // not the dimension of the lowest-scoring task.
+        val input = ExamSimulationEngine.AssemblyInput.FromSessionState(
+            readingPassages = emptyList(), quizProbes = emptyList(), listeningMissions = emptyList(),
+            writingPrompts = emptyList(),
+            speakingScenarios = listOf(
+                // Lower score (80): one of two collocations missed -> lexical_range.
+                speaking("s1",
+                    collocations = listOf("CO2 einsparen", "Ressourcen schonen"),
+                    model = "Ich versuche CO2 einzusparen und Ressourcen zu schonen, indem ich Recycling konsequent Beachtung schenke."),
+                // Higher score (100): full coverage, heavy insertions -> coherence.
+                speaking("s3",
+                    collocations = emptyList(),
+                    model = "Ich übe täglich Deutsch.")
+            )
+        )
+        val paper = ExamSimulationEngine.assemble(input, nowMs = 7_000L)
+        val report = ExamSimulationEngine.buildReport(
+            paper = paper,
+            answers = ExamSimulationEngine.ExamAnswers(
+                spokenTranscripts = mapOf(
+                    "sprechen-s1" to "Ich versuche CO2 einzusparen und Ressourcen zu schonen, indem ich Recycling konsequent Beachtung schenke.",
+                    "sprechen-s3" to "Ich übe täglich Deutsch und noch viele weitere Wörter dazu heute."
+                )
+            )
+        )
+        val sprechen = report.sectionResults.first { it.kind == ExamSimulationEngine.SectionKind.SPRECHEN }
+        assertEquals("lexical_range", sprechen.weakestDimension)
+    }
+
     // ---- fixtures -----------------------------------------------------
 
     internal fun feedbackWith(percent: Int): WritingFeedbackEngine.WritingFeedback =
@@ -149,6 +290,34 @@ class ExamSimulationEngineTest {
             errorLabels = listOf(),
             improvedVersion = "",
             source = "test"
+        )
+
+    internal fun mission(id: String) =
+        com.example.domain.model.AuthenticListeningMission(
+            id = id, title = "Beitrag $id", sourceName = "DLF", sourceType = "radio",
+            podcastFeedId = "feed", externalUrl = "https://example.org/$id", audioUrl = "https://example.org/$id.mp3",
+            segmentStartSec = 0, segmentEndSec = 60, contextTrack = ContextTrack.GENERAL,
+            mappedPillar = C1Pillar.NOMINALISIERUNG, difficulty = "C1", goetheExamPartTag = "Hoeren-1",
+            listeningMissionDe = "Hören Sie zu.",
+            keyCollocationsToCatch = listOf(),
+            spokenFeaturesNoteDe = "Normales Tempo.",
+            comprehensionProbes = listOf(quiz("$id-probe", 0)),
+            speakingReactionPromptDe = "Reagieren Sie.",
+            writingTransferPromptDe = "Fassen Sie zusammen.",
+            transcriptDe = "Moderator: Willkommen zum Beitrag.\nGast: Danke, ich erkläre die Ergebnisse.",
+            transcriptEn = "", transcriptOrigin = "PUBLISHER", publishedAt = 0L
+        )
+
+    internal fun speaking(id: String, collocations: List<String>, model: String) =
+        GoetheSpeakingScenario(
+            id = id, format = ScenarioFormat.GOETHE_SPEAKEN_T1, topic = "Thema $id",
+            promptDe = "Sprechen Sie über das Thema.",
+            expectedStructure = listOf("Einleitung", "Fazit"),
+            keyCollocations = collocations,
+            followUpQuestions = emptyList(),
+            rubricWeights = mapOf("range" to 1f),
+            modelResponse = model,
+            contextTrack = ContextTrack.GENERAL, difficulty = "C1"
         )
 
     internal fun fullInput() = ExamSimulationEngine.AssemblyInput.FromSessionState(
@@ -214,4 +383,21 @@ class ExamSimulationEngineTest {
             )
         )
     )
+
+    @Test
+    fun `assembly is deterministic apart from the paper id`() {
+        val a = ExamSimulationEngine.assemble(fullInput(), nowMs = 1L)
+        val b = ExamSimulationEngine.assemble(fullInput(), nowMs = 999_999L)
+        assertEquals(ExamSimulationEngine.paperSignature(a), ExamSimulationEngine.paperSignature(b))
+    }
+
+    @Test
+    fun `signature differs when the task pool differs`() {
+        val input = fullInput()
+        val withoutWriting = input.copy(writingPrompts = emptyList())
+        assertTrue(
+            ExamSimulationEngine.paperSignature(ExamSimulationEngine.assemble(input, 1L)) !=
+                ExamSimulationEngine.paperSignature(ExamSimulationEngine.assemble(withoutWriting, 1L))
+        )
+    }
 }

@@ -141,6 +141,10 @@ class GermanSpeechRecognizerController(private val context: Context) {
                 finalTranscription = recognizedText
                 liveTranscription = recognizedText
                 analyzeProsody(recognizedText)
+            } else {
+                // 5 Dec 2026 audit: an empty result ended listening with no message, so
+                // the learner saw a silent reset.
+                errorMessage = "Keine Sprache erkannt. Bitte deutlicher sprechen."
             }
         }
 

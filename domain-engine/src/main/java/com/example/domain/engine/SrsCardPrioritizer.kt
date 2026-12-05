@@ -28,26 +28,23 @@ fun prioritizeSrsCards(
     // 3 Dec 2026, Instinct: the due-cliff follows the learner's target retention
     // (was hardcoded 0.90 — a learner targeting 0.85 saw no change in due cards).
     targetRetention: Float = 0.90f,
-    // Short-session mode (SHSVL release spec v1 items 3+4, 4 Dec 2026, Instinct;
-    // model-only, OFF unless shortSessionRecallFloor is set): when the planned
-    // session is under [SHORT_SESSION_MINUTES], scheduled cards rank by recall
-    // ASCENDING (nearly-lost first - the card closest to the floor has the
-    // highest marginal value; matches VocabSrsSlice NEARLY_LOST_FIRST, the only
-    // winning arm in the model) and cards below the floor defer to the end.
-    // New-card introductions keep their middle tier.
-    plannedSessionMinutes: Int? = null,
+    // Recall-floor mode (SHSVL release spec v1 items 3+4, 4 Dec 2026, Instinct;
+    // model-only, OFF unless shortSessionRecallFloor is set): scheduled cards
+    // rank by recall ASCENDING (nearly-lost first - the card closest to the
+    // floor has the highest marginal value; matches VocabSrsSlice
+    // NEARLY_LOST_FIRST, the only winning arm in the model) and cards below
+    // the floor defer to the end. New-card introductions keep their middle
+    // tier. Applies at every session length since 4 Dec 2026 (the 25-minute
+    // gate lost to today's scheduler at 25-30 min, model-only).
     shortSessionRecallFloor: Float? = null
 ): SrsCardProjection {
         val retentionCliff = targetRetention.coerceIn(0.72f, 0.97f)
-        // Short-session mode (SHSVL release spec v1 items 3+4, 4 Dec 2026,
-        // Instinct; model-only, OFF unless the floor parameter is set): sessions
-        // under SHORT_SESSION_MINUTES rank scheduled cards nearly-lost-first and
-        // defer below-floor cards to the end. This OVERRIDES the reviewPriorityTier
-        // sort on purpose - the spec's ordering replaces it for short sessions.
+        // Recall-floor mode (SHSVL release spec v1 items 3+4, 4 Dec 2026,
+        // Instinct; model-only, OFF unless the floor parameter is set): DUE
+        // scheduled cards rank nearly-lost-first and below-floor cards defer
+        // to the end. This OVERRIDES the reviewPriorityTier sort on purpose -
+        // the spec's ordering replaces it.
         val shortSessionFloorPct = shortSessionRecallFloor
-            // 4 Dec 2026, Instinct: the floor applies at EVERY session length (sim: the
-            // 25-minute gate lost to today's scheduler at 25-30 min). plannedSessionMinutes is
-            // kept for callers but no longer gates anything.
             ?.let { (it * 100f).roundToInt().coerceIn(0, 100) }
         val srsMap = srsStates.associateBy { it.cardId }
         val pillarSnapMap = snapshots.associateBy { it.pillar }
@@ -119,14 +116,19 @@ fun prioritizeSrsCards(
             if (shortSessionFloorPct == null) {
                 compareBy<PrioritizedSrsCard> { it.reviewPriorityTier }.thenByDescending { it.priorityScore }
             } else {
-                // Nearly-lost-first (VocabSrsSlice NEARLY_LOST_FIRST): scheduled
-                // cards ascending by recall, then new introductions, then the
-                // deferred below-floor tail, ascending there too.
+                // Nearly-lost-first (VocabSrsSlice NEARLY_LOST_FIRST) WITHOUT
+                // starving introductions (5 Dec 2026 audit fix): DUE scheduled
+                // cards ascending by recall, then new introductions, then
+                // scheduled cards that are NOT yet due (previously they ranked
+                // ahead of every introduction, so a card at 98% recall blocked
+                // new vocabulary), then the deferred below-floor tail,
+                // ascending there too.
                 compareBy<PrioritizedSrsCard> {
                     when {
-                        it.state != null && it.retrievabilityPercent < shortSessionFloorPct -> 2
-                        it.state != null -> 0
-                        else -> 1
+                        it.state != null && it.retrievabilityPercent < shortSessionFloorPct -> 3
+                        it.state != null && it.isDue -> 0
+                        it.state == null -> 1
+                        else -> 2
                     }
                 }.thenBy { it.retrievabilityPercent }
             }
