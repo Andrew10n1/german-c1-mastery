@@ -153,25 +153,19 @@ fun StudioScreen(
                     modifier = Modifier.align(Alignment.TopEnd).offset(x = (-12).dp, y = 38.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text(
-                        text = "COACH",
-                        style = DaylightLabel,
-                        color = ivory.copy(alpha = 0.9f),
-                        modifier = Modifier
-                            .heightIn(min = 48.dp)
-                            .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onOpenCoach)
-                            .testTag("studio_tool_coach")
-                            .padding(horizontal = 10.dp, vertical = 14.dp)
+                    com.example.ui.ds.AppButton(
+                        text = "Coach",
+                        onClick = onOpenCoach,
+                        style = com.example.ui.ds.AppButtonStyle.Tertiary,
+                        fullWidth = false,
+                        tag = "studio_tool_coach"
                     )
-                    Text(
-                        text = "PROFIL",
-                        style = DaylightLabel,
-                        color = ivory.copy(alpha = 0.9f),
-                        modifier = Modifier
-                            .heightIn(min = 48.dp)
-                            .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onOpenProfile)
-                            .testTag("studio_tool_profile")
-                            .padding(horizontal = 10.dp, vertical = 14.dp)
+                    com.example.ui.ds.AppButton(
+                        text = "Profil",
+                        onClick = onOpenProfile,
+                        style = com.example.ui.ds.AppButtonStyle.Tertiary,
+                        fullWidth = false,
+                        tag = "studio_tool_profile"
                     )
                 }
             }

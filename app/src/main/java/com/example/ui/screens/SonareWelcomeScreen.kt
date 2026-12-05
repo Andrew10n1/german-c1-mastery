@@ -112,18 +112,12 @@ fun SonareWelcomeScreen(
                 color = ivory.copy(alpha = 0.8f)
             )
             Spacer(Modifier.height(8.dp))
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 56.dp)
-                    .clip(RoundedCornerShape(28.dp))
-                    .background(Color.White)
-                    .pressScale(onStart)
-                    .testTag("sonare_welcome_start"),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(text = "Sonare öffnen →", style = DaylightLabel, color = DaylightColors.Ink)
-            }
+            com.example.ui.ds.AppButton(
+                text = "Sonare öffnen",
+                onClick = onStart,
+                trailingIcon = androidx.compose.material.icons.Icons.AutoMirrored.Rounded.ArrowForward,
+                tag = "sonare_welcome_start"
+            )
             Text(
                 text = "EIN SCHRITT GENÜGT. DEIN LERNWEG ENTWICKELT SICH MIT DIR.",
                 style = DaylightLabel,

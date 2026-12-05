@@ -615,9 +615,10 @@ fun WordFormationBuilder(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Button(
+                com.example.ui.ds.AppButton(
+                    text = "Prüfen",
                     onClick = {
-                        if (!isFull) return@Button
+                        if (!isFull) return@AppButton
                         attempts += 1
                         checked = true
                         if (selectedTexts == targetTexts) {
@@ -625,23 +626,18 @@ fun WordFormationBuilder(
                             onSolved()
                         }
                     },
-                    enabled = isFull && !completed,
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = palette.primaryAccent,
-                        contentColor = palette.onPrimaryAccent,
-                        disabledContainerColor = palette.elevatedSurface,
-                        disabledContentColor = palette.textSecondary
-                    ),
                     modifier = Modifier
                         .testTag("word_formation_builder_check")
                         .semantics {
                             contentDescription = "Prüfen: Reihenfolge der Bausteine kontrollieren"
                             stateDescription = if (isFull) "bereit" else "erst alle Bausteine einsetzen"
-                        }
-                ) {
-                    Text("Prüfen", style = MaterialTheme.typography.labelLarge)
-                }
-                OutlinedButton(
+                        },
+                    style = com.example.ui.ds.AppButtonStyle.Primary,
+                    enabled = isFull && !completed,
+                    fullWidth = false
+                )
+                com.example.ui.ds.AppButton(
+                    text = "Zurücksetzen",
                     onClick = {
                         selectedCsv = ""
                         checked = false
@@ -649,16 +645,11 @@ fun WordFormationBuilder(
                     },
                     modifier = Modifier
                         .testTag("word_formation_builder_reset")
-                        .semantics { contentDescription = "Zurücksetzen: Baukasten leeren und neu beginnen" }
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.Refresh,
-                        contentDescription = null,
-                        modifier = Modifier.size(16.dp)
-                    )
-                    Spacer(Modifier.size(4.dp))
-                    Text("Zurücksetzen", style = MaterialTheme.typography.labelLarge)
-                }
+                        .semantics { contentDescription = "Zurücksetzen: Baukasten leeren und neu beginnen" },
+                    style = com.example.ui.ds.AppButtonStyle.Secondary,
+                    icon = Icons.Rounded.Refresh,
+                    fullWidth = false
+                )
                 if (attempts > 0) {
                     Text(
                         text = "Versuch $attempts",

@@ -81,7 +81,7 @@ fun VocabularyProductionPractice(
         if (recallMode) {
             Text("Bedeutung: ${card.meaningEn.ifBlank { card.visualHint }}", color = palette.textPrimary)
             Text(if (independentRecall && !targetRevealed) "Verzögerter Abruf: seit 48+ Stunden nicht gezeigt. Antworte ohne Vorlage." else "Die Wortkarte war zuvor sichtbar. Dieser gestützte Abruf ist noch kein unabhängiger Gedächtnisnachweis.", color = palette.textSecondary)
-            if (independentRecall && !targetRevealed) TextButton(onClick = { targetRevealed = true; recallMode = false }, enabled = !loading) { Text("Ausdruck zeigen · nur Übung") }
+            if (independentRecall && !targetRevealed) com.example.ui.ds.AppButton("Ausdruck zeigen · nur Übung", { targetRevealed = true; recallMode = false }, style = com.example.ui.ds.AppButtonStyle.Tertiary, enabled = !loading, fullWidth = false)
         } else {
             Text("Ausdruck: ${card.expression}", color = palette.textPrimary)
             Text(contexts[contextIndex], color = palette.textPrimary)
@@ -104,20 +104,18 @@ fun VocabularyProductionPractice(
             feedback = null
             error = null
         }, label = { Text("Deine eigene Formulierung") }, modifier = Modifier.fillMaxWidth(), minLines = 3, enabled = !loading)
-        Button(onClick = {
+        com.example.ui.ds.AppButton(text = if (loading) "Wird bewertet …" else if (recallMode) "Abruf bewerten" else "Eigenständige Verwendung bewerten", onClick = {
             loading = true
             error = null
             onAssess(card, if (recallMode && independentRecall && !targetRevealed) "vocab-delayed-recall" else if (recallMode) "vocab-recall" else "vocab-context-$contextIndex", response) { result ->
                 loading = false
                 result.fold(onSuccess = { feedback = it.feedbackDe + "\n" + it.nextStepDe }, onFailure = { error = it.userFacingGerman("Das hat gerade nicht geklappt. Versuch es gleich nochmal.") })
             }
-        }, enabled = !loading && (if (recallMode) response.isNotBlank() else response.trim().split(Regex("\\s+")).size >= 8) && feedback == null) {
-            Text(if (loading) "Wird bewertet …" else if (recallMode) "Abruf bewerten" else "Eigenständige Verwendung bewerten")
-        }
+        }, enabled = !loading && (if (recallMode) response.isNotBlank() else response.trim().split(Regex("\\s+")).size >= 8) && feedback == null, style = com.example.ui.ds.AppButtonStyle.Primary)
         if (saveError) Text("Dein Text ist noch nicht gespeichert. Kopiere ihn, bevor du schließt.", color = palette.warningRed)
         feedback?.let { Text("KI-Bewertung\n$it", color = palette.textPrimary) }
         error?.let { Text(it, color = palette.warningRed) }
-        if (!recallMode) TextButton(onClick = { contextIndex = (contextIndex + 1) % contexts.size }, enabled = !loading) { Text("Anderer Transferkontext") }
-        TextButton(onClick = onClose, enabled = !loading) { Text("Zurück zur Wortkarte") }
+        if (!recallMode) com.example.ui.ds.AppButton("Anderer Transferkontext", { contextIndex = (contextIndex + 1) % contexts.size }, style = com.example.ui.ds.AppButtonStyle.Tertiary, enabled = !loading, fullWidth = false)
+        com.example.ui.ds.AppButton("Zurück zur Wortkarte", onClose, style = com.example.ui.ds.AppButtonStyle.Tertiary, enabled = !loading, fullWidth = false)
     }
 }

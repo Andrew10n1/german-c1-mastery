@@ -296,12 +296,13 @@ private fun ContextComparison(
                         Text("${context.avoidLabel}. ${context.grammarHint}", style = MaterialTheme.typography.bodyMedium, color = palette.imprintStageText)
                     }
                 }
-                OutlinedButton(
+                com.example.ui.ds.AppButton(
+                    text = "Passende Variante anhören",
                     onClick = { onSpeakLine(context.c1Phrase) },
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                ) {
-                    Text("Passende Variante anhören", maxLines = 1, overflow = TextOverflow.Ellipsis)
-                }
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                    style = com.example.ui.ds.AppButtonStyle.Secondary,
+                    fullWidth = true
+                )
             }
         }
     }

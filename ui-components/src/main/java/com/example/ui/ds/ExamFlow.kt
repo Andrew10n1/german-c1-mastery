@@ -218,15 +218,7 @@ fun ExamHero(accent: SkillAccent, icon: ImageVector, title: String, subtitle: St
 /** Filled gradient pill button in the skill colour. */
 @Composable
 fun AccentButton(text: String, accent: SkillAccent, onClick: () -> Unit, tag: String, modifier: Modifier = Modifier, icon: ImageVector? = null) {
-    Row(
-        modifier.fillMaxWidth().testTag(tag).heightIn(min = 60.dp).clip(RoundedCornerShape(30.dp))
-            .background(Brush.horizontalGradient(listOf(accent.deep, accent.bright)))
-            .clickable(role = Role.Button, onClick = onClick).padding(horizontal = 24.dp),
-        horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically
-    ) {
-        if (icon != null) { Icon(icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(22.dp)); Spacer(Modifier.width(10.dp)) }
-        Text(text, style = ExamBody.copy(fontWeight = FontWeight.SemiBold), color = Color.White)
-    }
+    AppButton(text, onClick, modifier, AppButtonStyle.Primary, icon = icon, tag = tag, accent = accent)
 }
 
 /** Big round gradient play/action disc with a soft halo. */

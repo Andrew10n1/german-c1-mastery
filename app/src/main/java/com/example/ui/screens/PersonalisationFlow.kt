@@ -154,11 +154,13 @@ fun PersonalisationFlow(
             }
         }
         if (onSkip != null && stage < 3) {
-            Text(
-                "SPÄTER", style = DaylightLabel, color = b.TextSecondary.copy(alpha = 0.8f),
-                modifier = Modifier.align(Alignment.TopEnd).padding(top = 40.dp, end = 12.dp)
-                    .heightIn(min = 48.dp).clickable(role = Role.Button, onClick = onSkip)
-                    .padding(horizontal = 12.dp, vertical = 14.dp).testTag("flow_skip")
+            com.example.ui.ds.AppButton(
+                text = "Später",
+                onClick = onSkip,
+                style = com.example.ui.ds.AppButtonStyle.Tertiary,
+                fullWidth = false,
+                tag = "flow_skip",
+                modifier = Modifier.align(Alignment.TopEnd).padding(top = 32.dp, end = 8.dp)
             )
         }
         // One progress line across all stages.
@@ -233,22 +235,13 @@ private fun FlowOpening(photo: Int, place: String, onStart: () -> Unit) {
                 color = b.TextSecondary.copy(alpha = 0.85f), modifier = Modifier.width(280.dp)
             )
             Spacer(Modifier.size(28.dp))
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier
-                    .heightIn(min = 64.dp)
-                    .clickable(role = Role.Button, onClick = onStart)
-                    .testTag("flow_start")
-            ) {
-                Box(
-                    Modifier.size(64.dp).drawBehind {
-                        drawCircle(Brush.radialGradient(listOf(b.GlowLavender.copy(alpha = 0.55f), Color.Transparent), radius = size.minDimension))
-                    }.clip(CircleShape).background(b.TextPrimary),
-                    contentAlignment = Alignment.Center
-                ) { Text("▶", color = b.InkOnLight, fontSize = 20.sp) }
-                Spacer(Modifier.width(18.dp))
-                Text("BEGINNEN", style = DaylightLabel, color = b.TextSecondary)
-            }
+            com.example.ui.ds.AppButton(
+                text = "Beginnen",
+                onClick = onStart,
+                trailingIcon = androidx.compose.material.icons.Icons.AutoMirrored.Rounded.ArrowForward,
+                fullWidth = false,
+                tag = "flow_start"
+            )
         }
     }
 }
@@ -410,22 +403,7 @@ private fun FlowReveal(photo: Int, fields: List<String>, lines: List<DayLine>, s
 
 @Composable
 private fun FlowButton(text: String, onClick: () -> Unit, tag: String, modifier: Modifier = Modifier) {
-    val b = PaletteB
-    Box(
-        modifier
-            .heightIn(min = 56.dp)
-            .clip(RoundedCornerShape(28.dp))
-            .background(b.PrimaryFill)
-            .clickable(role = Role.Button, onClick = onClick)
-            .testTag(tag),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(
-            text, fontFamily = InterDaylightFamily, fontWeight = FontWeight.SemiBold, fontSize = 16.sp,
-            color = b.TextPrimary, textAlign = TextAlign.Center, maxLines = 2,
-            modifier = Modifier.padding(horizontal = 20.dp, vertical = 14.dp)
-        )
-    }
+    com.example.ui.ds.AppButton(text = text, onClick = onClick, tag = tag, modifier = modifier)
 }
 
 /**
@@ -434,20 +412,13 @@ private fun FlowButton(text: String, onClick: () -> Unit, tag: String, modifier:
  */
 @Composable
 fun MeinMixChip(label: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val b = PaletteB
-    Text(
+    com.example.ui.ds.AppButton(
         text = label,
-        fontFamily = InterDaylightFamily,
-        fontWeight = FontWeight.SemiBold,
-        fontSize = 13.sp,
-        color = b.TextPrimary,
+        onClick = onClick,
+        style = com.example.ui.ds.AppButtonStyle.Secondary,
+        fullWidth = false,
+        tag = "mein_mix_chip",
         modifier = modifier
-            .heightIn(min = 48.dp)
-            .clip(CircleShape)
-            .background(b.TextPrimary.copy(alpha = 0.16f))
-            .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 14.dp)
-            .testTag("mein_mix_chip")
     )
 }
 

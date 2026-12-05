@@ -169,16 +169,20 @@ private fun LiveMicDeniedCard(
                                 modifier = Modifier.testTag("live_mic_denied_text")
                             )
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                TextButton(
-                                    onClick = {
-                                        onRetryPermission()
-                                    },
-                                    modifier = Modifier.heightIn(min = 48.dp).testTag("live_mic_retry_btn")
-                                ) { Text("Erneut versuchen") }
-                                TextButton(
+                                com.example.ui.ds.AppButton(
+                                    text = "Erneut versuchen",
+                                    onClick = { onRetryPermission() },
+                                    style = com.example.ui.ds.AppButtonStyle.Tertiary,
+                                    tag = "live_mic_retry_btn",
+                                    fullWidth = false
+                                )
+                                com.example.ui.ds.AppButton(
+                                    text = "Einstellungen öffnen",
                                     onClick = onOpenSettings,
-                                    modifier = Modifier.heightIn(min = 48.dp).testTag("live_mic_settings_btn")
-                                ) { Text("Einstellungen öffnen") }
+                                    style = com.example.ui.ds.AppButtonStyle.Tertiary,
+                                    tag = "live_mic_settings_btn",
+                                    fullWidth = false
+                                )
                             }
                         }
                     }
