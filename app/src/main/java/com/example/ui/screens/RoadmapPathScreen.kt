@@ -316,9 +316,9 @@ private fun RoadmapNodeCircle(
     }
     Box(contentAlignment = Alignment.Center) {
         Surface(
-            shape = CircleShape,
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(18.dp),
             color = bg,
-            border = borderColor?.let { androidx.compose.foundation.BorderStroke(2.5.dp, it) },
+            border = borderColor?.let { androidx.compose.foundation.BorderStroke(1.5.dp, it) },
             modifier = Modifier
                 .size((64 * pulse).dp)
                 .testTag("roadmap_node_${item.unit.id}")
@@ -336,13 +336,13 @@ private fun RoadmapNodeCircle(
                         // run, worker A — kept null deliberately, not a gap.)
                         contentDescription = null,
                         contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxWidth().clip(CircleShape)
+                        modifier = Modifier.fillMaxWidth().clip(androidx.compose.foundation.shape.RoundedCornerShape(18.dp))
                     )
                     if (state == RoadmapNodeState.LOCKED) {
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clip(CircleShape)
+                                .clip(androidx.compose.foundation.shape.RoundedCornerShape(18.dp))
                                 .background(palette.canvasBg.copy(alpha = 0.55f))
                         )
                     }
@@ -362,7 +362,7 @@ private fun RoadmapNodeCircle(
         }
         when (state) {
             RoadmapNodeState.DONE -> Surface(
-                shape = CircleShape,
+                shape = androidx.compose.foundation.shape.RoundedCornerShape(8.dp),
                 color = com.example.ui.ds.HubAccent.Ueben.glow,
                 modifier = Modifier.align(Alignment.BottomEnd).offset(x = 2.dp, y = 2.dp).size(22.dp)
             ) {
@@ -376,7 +376,7 @@ private fun RoadmapNodeCircle(
                 }
             }
             RoadmapNodeState.LOCKED -> Surface(
-                shape = CircleShape,
+                shape = androidx.compose.foundation.shape.RoundedCornerShape(8.dp),
                 color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.14f),
                 modifier = Modifier.align(Alignment.BottomEnd).offset(x = 2.dp, y = 2.dp).size(22.dp)
             ) {

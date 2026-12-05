@@ -91,6 +91,8 @@ internal fun HeuteCover(
         // bottom-anchored CTA sat under it on first open (emulator). Reserve the dock height.
         minOf(775.dp, maxOf(screenHeightDp.dp * 0.96f - 96.dp, 560.dp))
     }
+    // 5 Dec 2026 (worker 2): the pills sit at least 16dp below the descender of the "Heute" word block.
+    val pillTop = 78.dp + (minOf(148.dp, (androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp * 0.375f).dp) * 1.2f) + 16.dp
     val clock = remember {
         java.time.LocalTime.now().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm"))
     }
@@ -234,7 +236,7 @@ internal fun HeuteCover(
         if (coverHeight >= 700.dp) {
             // Editorial index (5 Dec 2026, worker 3): the four skills as a quiet typographic line under
             // the masthead. Done ones are bright, the rest dim. Real state only (skillsDoneToday).
-            Column(modifier = Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp).offset(y = 248.dp)) {
+            Column(modifier = Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp).offset(y = pillTop)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth().clearAndSetSemantics { }) {
                     DaylightSkill.entries.forEachIndexed { i, sk ->
                         val done = sk in skillsDoneToday
