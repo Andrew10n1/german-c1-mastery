@@ -578,5 +578,25 @@
   "processing": "consecutive sentences cut from spoken article by script; timing from Vosk small-de (Apache 2.0) matched to Wikipedia text; text unchanged",
   "modified": true,
   "audioChecked": "per Spracherkennung geprüft, nicht von Menschen angehört"
+ },
+ {
+  "id": "Aquarell_p071",
+  "article": "Aquarell",
+  "revid": 270577374,
+  "sentenceCount": 14,
+  "durationSec": 125.6,
+  "start": 670.6,
+  "end": 796.2,
+  "transcriptDe": "Die wichtigste Grundtechnik der Aquarellmalerei ist die Lasur; ihre Anwendung legt sich schon durch den Einsatz der speziellen, „lasierenden“ Farben nahe. Beim Lasieren wird die stark mit Wasser verdünnte Farbe auf den trockenen Malgrund aufgetragen. Die Farbe trocknet durch den dünnen Auftrag sehr schnell und lässt sich nach dem Trocknen mit weiteren Farbschichten übermalen. Wird immer der gleiche Farbton verwendet, entstehen so dunklere und hellere Bereiche. Die Lasur kann sowohl eine farbsteigernde als auch eine farbdämpfende Wirkung haben. Bei unterschiedlichen Farben entstehen durch die verschiedenen Lasuren neue Farbtöne. Die Farbschichten lassen sich über- und nebeneinander anlegen. Die Lasurtechnik zeichnet sich durch scharfe Ränder aus und verlangt eine hohe Präzision und genaue Kenntnis der Wirkung verschiedener Farbtechniken. Die zweite Grundtechnik ist die Lavierung. Darunter fällt zunächst die Verlauftechnik, zum weiteren die Nass-in-Nass-Technik. Umstritten ist, ob es sich bei diesen Techniken um Varianten der Lavierung handelt oder um zwei eigenständige Techniken. Von der Antwort auf diese Frage hängt es ab, ob man beim Aquarellieren von zwei oder von drei Grundtechniken spricht. Hier werden beide Techniken als Varianten des Lavierens verstanden. Unumstritten ist, dass die Verlauftechnik eine Lavierung (von lat. lavare „[ver]waschen“) im engeren Sinne ist.",
+  "wordCount": 193,
+  "reAsrMatch": 0.87,
+  "audioFile": "pas/Aquarell_p071.mp3",
+  "source": "https://de.wikipedia.org/wiki/Aquarell",
+  "audioSource": "https://commons.wikimedia.org/wiki/File:De-Aquarell-article.ogg",
+  "textLicense": "CC BY-SA 4.0",
+  "audioLicense": "CC BY-SA 3.0 (Commons)",
+  "processing": "consecutive sentences cut from spoken article by script; timing from Vosk small-de (Apache 2.0) matched to Wikipedia text; text unchanged",
+  "modified": true,
+  "audioChecked": "per Spracherkennung geprüft, nicht von Menschen angehört"
  }
 ]

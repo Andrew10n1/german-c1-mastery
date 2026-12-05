@@ -29,10 +29,10 @@ class HoerenPassageLoaderTest {
         assertEquals(listOf("a"), r.map { it.id })
     }
 
-    @Test fun realAssetHas29PassagesWithAudio() {
+    @Test fun realAssetHas30PassagesWithAudio() {
         val dir = listOf("src/main/assets", "app/src/main/assets").map { File(it) }.first { it.isDirectory }
         val r = HoerenPassageLoader.parse(JSONArray(File(dir, HoerenPassageLoader.FILE).readText()))
-        assertEquals(29, r.size)
+        assertEquals(30, r.size)
         r.forEach { assertTrue(it.id, File(dir, "${HoerenPassageLoader.AUDIO_DIR}/${it.audioFile}").isFile) }
     }
 }
