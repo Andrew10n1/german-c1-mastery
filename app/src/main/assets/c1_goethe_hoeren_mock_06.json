@@ -7,7 +7,7 @@
    "task": "Hören Aufgabe 1",
    "format": "Notizen machen, 10 Items, je 1 Punkt, Text wird einmal gehört",
    "time_min": 15,
-   "instruction": "Du hörst einen Text einmal. Notiere zu den Aufgaben 1 bis 10 Stichworte (ein bis zwei Wörter oder eine Zahl).",
+   "instruction": "Sie hören einen Text einmal. Notieren Sie zu den Aufgaben 1 bis 10 Stichworte (ein bis zwei Wörter oder eine Zahl).",
    "passage": {
     "passage_id": "Kaffee_2_p428",
     "article": "Kaffee_2",
@@ -96,7 +96,7 @@
    "task": "Hören Aufgabe 2",
    "format": "Multiple Choice a/b/c, 15 Items, je 1 Punkt, Texte werden zweimal gehört",
    "time_min": 25,
-   "instruction": "Du hörst zwei Texte, jeweils zweimal. Kreuze die richtige Antwort (a, b oder c) an.",
+   "instruction": "Sie hören zwei Texte, jeweils zweimal. Kreuzen Sie die richtige Antwort (a, b oder c) an.",
    "passages": [
     {
      "passage_id": "Hauptzollamt_(München)_p078",

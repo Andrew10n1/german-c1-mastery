@@ -511,8 +511,12 @@ internal fun ExamSectionRunner(
                 accent = ac
             )
         }
-        Spacer(Modifier.height(10.dp))
-        ImmersiveButton("Prüfung abgeben", onHandInEarly, "exam_hand_in", primary = false, accent = ac)
+        // On the last task of the last section "exam_next" already reads "Prüfung abgeben": one button, not two.
+        val onLastStep = taskIndex >= section.tasks.size - 1 && sectionIndex >= paper.sections.size - 1
+        if (!onLastStep) {
+            Spacer(Modifier.height(10.dp))
+            ImmersiveButton("Prüfung abgeben", onHandInEarly, "exam_hand_in", primary = false, accent = ac)
+        }
     }
     }
 }
@@ -579,7 +583,7 @@ private fun ListeningGapsTask(
             Text(task.sourceTitleDe, style = SimBody.copy(fontWeight = FontWeight.SemiBold), color = Color.White)
             Spacer(Modifier.height(8.dp))
             Text(
-                text = "Hör dir den Beitrag an (KI-generiertes Hörbeispiel) und setze die Lücken ein. Falls keine Stimme verfügbar ist, lies den Beitrag einmal laut mit, dann schreib die fehlenden Wörter aus dem Gedächtnis.",
+                text = "Hören Sie den Beitrag an (KI-generiertes Hörbeispiel) und setzen Sie die Lücken ein. Falls keine Stimme verfügbar ist, lesen Sie den Beitrag einmal laut mit und schreiben Sie dann die fehlenden Wörter aus dem Gedächtnis.",
                 style = daylightReading(17.sp, 1.5f),
                 color = Color.White.copy(alpha = 0.85f)
             )
@@ -648,7 +652,7 @@ private fun ExamHoerenPlayer(passage: ExamSimulationEngine.ExamHoerenPassage, ta
         Text(passage.titleDe, style = SimBody.copy(fontWeight = FontWeight.SemiBold), color = Color.White)
         Spacer(Modifier.height(4.dp))
         Text(
-            "Du hörst die Aufnahme nur einmal. Starte sie erst, wenn du bereit bist.",
+            "Sie hören die Aufnahme nur einmal. Starten Sie sie erst, wenn Sie bereit sind.",
             style = SimBody, color = Color.White.copy(alpha = 0.78f)
         )
         Spacer(Modifier.height(12.dp))
@@ -755,7 +759,7 @@ private fun WritingExamTask(
         val words = draft.split(Regex("\\s+")).count { it.isNotBlank() }
         SimInput(
             value = draft,
-            placeholder = "Dein Text (mindestens 220 Wörter empfohlen)",
+            placeholder = "Ihr Text (mindestens 220 Wörter empfohlen)",
             tag = "exam_essay",
             minHeight = 220,
             accent = ac,
@@ -811,7 +815,7 @@ private fun SpeakingExamTask(
             Text(task.scenario.promptDe, style = daylightReading(17.sp, 1.5f), color = Color.White.copy(alpha = 0.85f))
         }
         Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(Immersive.Glass).padding(20.dp)) {
-            Text("Dein Beitrag (Transkript)", style = SimBody.copy(fontWeight = FontWeight.SemiBold), color = Color.White)
+            Text("Ihr Beitrag (Transkript)", style = SimBody.copy(fontWeight = FontWeight.SemiBold), color = Color.White)
             Spacer(Modifier.height(6.dp))
             Text(
                 "Sprechen Sie laut, notieren Sie dann Ihre Kernaussagen. Bewertet werden Wortabdeckung und Wendungen.",
@@ -821,7 +825,7 @@ private fun SpeakingExamTask(
             Spacer(Modifier.height(10.dp))
             SimInput(
                 value = transcript,
-                placeholder = "Was du gesagt hast",
+                placeholder = "Was Sie gesagt haben",
                 tag = "exam_speaking_transcript",
                 minHeight = 140,
                 accent = ac,

@@ -61,7 +61,7 @@ private const val T2_SOURCE_NOTE = "Aufgaben und Lösungen sind von Instinct ges
 private fun T2Panel(content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) {
     Column(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Immersive.Surface1).padding(18.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
         content = content
     )
 }
@@ -191,12 +191,13 @@ fun Sprechen2PartnerRoute(onBack: () -> Unit) {
                 style = daylightSerif(28.sp).copy(fontWeight = FontWeight.Normal, lineHeight = 32.sp),
                 color = Color.White
             )
+            // One body style and one 10dp rhythm for situation, options, instruction and points.
             T2Panel {
                 Text(t.situationDe, style = T2Body, color = Color.White, modifier = Modifier.testTag("s2p_situation"))
-                t.options.forEachIndexed { i, o -> Text("${i + 1}. $o", style = T2Body, color = Color.White.copy(alpha = 0.8f)) }
+                t.options.forEachIndexed { i, o -> Text("${i + 1}. $o", style = T2Body, color = Color.White) }
                 Text(t.instructionDe, style = T2Body, color = Color.White)
                 if (t.contentPoints.isNotEmpty()) {
-                    Text("Sprich über: ${t.contentPoints.joinToString(", ")}", style = T2Body, color = Color.White.copy(alpha = 0.8f))
+                    Text("Sprechen Sie über: ${t.contentPoints.joinToString(", ")}", style = T2Body, color = Color.White, modifier = Modifier.testTag("s2p_points"))
                 }
             }
             AppButton("Gespräch starten", { turnIndex = 0 }, Modifier.fillMaxWidth(), AppButtonStyle.Primary, tag = "s2p_start")
@@ -214,8 +215,8 @@ fun Sprechen2PartnerRoute(onBack: () -> Unit) {
             Text("Gesprächspartner", style = DaylightLabel, color = Color.White.copy(alpha = 0.7f))
             Text(turn.partnerDe, style = T2Body.copy(fontSize = 17.sp), color = Color.White, modifier = Modifier.testTag("s2p_partner"))
         }
-        Text("Antworte laut oder tippe deine Antwort.", style = T2Small, color = Color.White.copy(alpha = 0.65f))
-        T2Input(answer, "Deine Antwort", "s2p_input", 96) { answer = it }
+        Text("Antworten Sie laut oder tippen Sie Ihre Antwort.", style = T2Small, color = Color.White.copy(alpha = 0.65f))
+        T2Input(answer, "Ihre Antwort", "s2p_input", 96) { answer = it }
         if (!revealed) {
             AppButton("Musterantwort zeigen", { revealed = true }, Modifier.fillMaxWidth(), AppButtonStyle.Secondary, tag = "s2p_reveal")
         } else {

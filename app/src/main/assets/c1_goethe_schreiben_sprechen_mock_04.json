@@ -6,7 +6,7 @@
    "task": "Schreiben Aufgabe 1",
    "format": "Text schreiben nach Vorgabe von 5 Leitpunkten (mindestens 200 Wörter), 20 Punkte",
    "time_min": 65,
-   "instruction": "Wähle eines der beiden Themen und schreibe eine Stellungnahme zu allen fünf Punkten.",
+   "instruction": "Wählen Sie eines der beiden Themen und schreiben Sie eine Stellungnahme zu allen fünf Punkten.",
    "min_words": 200,
    "topics": [
     {

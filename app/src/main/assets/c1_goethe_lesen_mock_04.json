@@ -8,7 +8,7 @@
    "task": "Lesen Aufgabe 1",
    "format": "Lückentext (Summary Cloze), 10 Items, je 1 Punkt",
    "time_min": 25,
-   "instruction": "Ergänze im Text die fehlenden Informationen. Lies dazu den Artikel. Schreibe nur das Wort bzw. die Zahl aus dem Text.",
+   "instruction": "Ergänzen Sie im Text die fehlenden Informationen. Lesen Sie dazu den Artikel. Schreiben Sie nur das Wort bzw. die Zahl aus dem Text.",
    "source_text": {
     "title": "Kreislaufwirtschaft (Abschnitt „Wirtschaftliche Bedeutung“, vollständig)",
     "source": "de.wikipedia.org",
@@ -97,7 +97,7 @@
    "task": "Lesen Aufgabe 2",
    "format": "Zuordnung, 7 Themen, 8 richtige Zuordnungen, je 1 Punkt",
    "time_min": 30,
-   "instruction": "Lies die vier Texte. In welchen Texten (A–D) gibt es Aussagen zu den Themen 1–7? Bei jedem Thema sind ein oder zwei Texte möglich. Schreibe die Buchstaben.",
+   "instruction": "Lesen Sie die vier Texte. In welchen Texten (A–D) gibt es Aussagen zu den Themen 1–7? Bei jedem Thema sind ein oder zwei Texte möglich. Schreiben Sie die Buchstaben.",
    "source_text": {
     "title": "Ehrenamt (Abschnitt „Kritik“, vier Absätze)",
     "source": "de.wikipedia.org",
@@ -193,7 +193,7 @@
    "task": "Lesen Aufgabe 3",
    "format": "Lückentext mit Multiple Choice (a–d), 5 Items, je 1 Punkt",
    "time_min": 15,
-   "instruction": "Lies den Text und wähle bei den Aufgaben 21–25 das Wort (a, b, c oder d), das in den Satz passt. Es gibt nur eine richtige Antwort.",
+   "instruction": "Lesen Sie den Text und wählen Sie bei den Aufgaben 21–25 das Wort (a, b, c oder d), das in den Satz passt. Es gibt nur eine richtige Antwort.",
    "source_text": {
     "title": "Kunststoff (Abschnitt „Biologischer Abbau herkömmlicher Kunststoffe“, erste vier Absätze)",
     "source": "de.wikipedia.org",

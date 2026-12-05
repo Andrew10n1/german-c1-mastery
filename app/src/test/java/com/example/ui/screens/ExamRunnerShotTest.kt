@@ -29,7 +29,7 @@ class ExamRunnerShotTest : BeatShotTestBase() {
         audioFile = "pas/none.mp3",
         durationSec = 214.0,
         attributionDe = "Spoken Wikipedia, CC BY-SA",
-        audioCheckDe = "Prüfe die Aufnahme einmal.",
+        audioCheckDe = "Audio per Spracherkennung geprüft.",
         transcriptDe = "Platzhalter."
     )
 

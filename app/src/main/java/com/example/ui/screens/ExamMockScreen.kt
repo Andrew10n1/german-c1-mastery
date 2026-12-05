@@ -373,7 +373,7 @@ private fun WritingSection(tasks: List<ExamWritingTask>, onBack: () -> Unit, ac:
                 Spacer(Modifier.height(6.dp))
                 Text(t.modelDe ?: "Für diese Aufgabe gibt es noch keinen Mustertext.", style = MockBody, color = Color.White.copy(alpha = 0.9f))
                 Spacer(Modifier.height(10.dp))
-                Text("Darauf achtest du: ${t.criteriaDe}", style = MockBody.copy(fontSize = 15.sp, lineHeight = 20.sp), color = Color.White.copy(alpha = 0.8f))
+                Text("Darauf achten Sie: ${t.criteriaDe}", style = MockBody.copy(fontSize = 15.sp, lineHeight = 20.sp), color = Color.White.copy(alpha = 0.8f))
             }
         }
         Spacer(Modifier.height(24.dp))
