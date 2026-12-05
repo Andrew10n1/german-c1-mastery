@@ -113,19 +113,32 @@ fun PublisherSourceStoryRoute(
             onSaveTappedWord = onSaveTappedWord, onDismissWordSheet = onDismissWordSheet, onClose = onClose
         )
     } else {
-        val palette = LocalVibePalette.current
-        Box(Modifier.fillMaxSize().background(palette.canvasBg).padding(24.dp), contentAlignment = Alignment.Center) {
-            Column(verticalArrangement = Arrangement.spacedBy(16.dp), horizontalAlignment = Alignment.Start) {
-                Text(
-                    when {
-                        loading -> "Originalquelle wird geladen …"
-                        failureMessage != null -> "Das hat gerade nicht geklappt. Versuch es gleich nochmal."
-                        else -> "Quelle wird vorbereitet."
-                    },
-                    style = MaterialTheme.typography.titleLarge, color = palette.textPrimary
+        // 5 Dec 2026 (worker 4, UNCOMPILED): shared Immersive loading and error scenes.
+        if (failureMessage != null) {
+            com.example.ui.ds.ImmersiveStateScreen(
+                scene = com.example.ui.ds.SceneKind.Lesen,
+                accent = com.example.ui.ds.SkillAccent.Lesen,
+                title = "Das hat gerade nicht geklappt.",
+                body = failureMessage ?: "Versuch es gleich nochmal.",
+                tag = "story_failed",
+                actionText = "Zurück",
+                onAction = onClose
+            )
+        } else {
+            Box(Modifier.fillMaxSize()) {
+                com.example.ui.ds.ImmersiveLoading(
+                    accent = com.example.ui.ds.SkillAccent.Lesen,
+                    tag = "story_loading",
+                    label = if (loading) "Originalquelle wird geladen …" else "Quelle wird vorbereitet."
                 )
-                failureMessage?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = palette.textSecondary) }
-                DsGhostAction("Zurück", onClick = onClose, modifier = Modifier.padding(top = 8.dp))
+                com.example.ui.ds.AppButton(
+                    text = "Zurück",
+                    onClick = onClose,
+                    style = com.example.ui.ds.AppButtonStyle.Tertiary,
+                    tag = "story_loading_back",
+                    modifier = Modifier.align(Alignment.BottomCenter).padding(24.dp),
+                    fullWidth = false
+                )
             }
         }
     }

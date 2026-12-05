@@ -29,6 +29,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -493,7 +494,14 @@ fun SessionPlayerScreen(
                             )
                         }
                         if (session.showHint) {
-                            DsCard {
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clip(androidx.compose.foundation.shape.RoundedCornerShape(14.dp))
+                                    .background(palette.primaryAccent.copy(alpha = 0.10f))
+                                    .padding(horizontal = DsSpace.lg, vertical = DsSpace.md),
+                                verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
+                            ) {
                                 Text(
                                     text = "HINWEIS",
                                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
@@ -526,7 +534,10 @@ fun SessionPlayerScreen(
                         }
                         Box(modifier = Modifier.fillMaxSize()) {
                             if (pilotUnitId != null && !pilotResumeLoaded) {
-                                DsCard {
+                                Column(
+                                    modifier = Modifier.fillMaxWidth().padding(DsSpace.lg),
+                                    verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
+                                ) {
                                     Text(
                                         text = "Gespeicherter Lernstand wird geladen",
                                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
