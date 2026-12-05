@@ -185,16 +185,7 @@ private val ExamBodyStyle = androidx.compose.ui.text.TextStyle(fontFamily = Inte
 /** Main action: white pill with dark text (primary) or glass pill (secondary). Disabled = dimmed, no tap. */
 @Composable
 fun ImmersiveButton(text: String, onClick: () -> Unit, tag: String, modifier: Modifier = Modifier, primary: Boolean = true, accent: SkillAccent = SkillAccent.Hoeren, icon: ImageVector? = null, enabled: Boolean = true) {
-    Row(
-        modifier.fillMaxWidth().testTag(tag).heightIn(min = 62.dp).clip(RoundedCornerShape(31.dp))
-            .background(if (primary) Brush.horizontalGradient(listOf(Color.White, Color(0xFFEAF0FF))) else Brush.horizontalGradient(listOf(Immersive.Glass, Immersive.Glass)))
-            .graphicsLayer { alpha = if (enabled) 1f else 0.45f }
-            .then(if (enabled) Modifier.pressScale(onClick) else Modifier).padding(horizontal = 24.dp),
-        horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically
-    ) {
-        if (icon != null) { Icon(icon, contentDescription = null, tint = if (primary) accent.deep else Color.White, modifier = Modifier.size(22.dp)); Spacer(Modifier.width(10.dp)) }
-        Text(text, style = ExamBodyStyle.copy(fontWeight = FontWeight.Bold, fontSize = 18.sp), color = if (primary) Immersive.Ink else Color.White)
-    }
+    AppButton(text, onClick, modifier, if (primary) AppButtonStyle.Primary else AppButtonStyle.Secondary, icon = icon, enabled = enabled, tag = tag)
 }
 
 /** Small glass chip. */

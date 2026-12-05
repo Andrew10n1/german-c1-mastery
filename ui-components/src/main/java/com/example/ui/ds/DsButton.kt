@@ -55,48 +55,10 @@ fun DsButton(
     tag: String? = null,
     leadingIcon: (@Composable () -> Unit)? = null
 ) {
-    val base = modifier.then(if (tag != null) Modifier.testTag(tag) else Modifier)
-    val shape = RoundedCornerShape(24.dp)
-    when (tone) {
-        DsButtonTone.Primary -> Row(
-            base.clip(shape).background(DsPrimaryGradient)
-                .clickable(role = Role.Button, onClick = onClick)
-                .heightIn(min = 46.dp).padding(horizontal = 22.dp, vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.Center
-        ) {
-            if (leadingIcon != null) { leadingIcon(); Spacer(Modifier.width(8.dp)) }
-            Text(text, style = DsButtonLabel, color = PaletteB.TextPrimary)
-        }
-        DsButtonTone.Secondary -> Row(
-            base.clip(shape).background(PaletteB.ElevatedSurface)
-                .clickable(role = Role.Button, onClick = onClick)
-                .heightIn(min = 46.dp).padding(horizontal = 22.dp, vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.Center
-        ) {
-            if (leadingIcon != null) { leadingIcon(); Spacer(Modifier.width(8.dp)) }
-            Text(text, style = DsButtonLabel, color = PaletteB.TextPrimary)
-        }
-        DsButtonTone.Chip -> Row(
-            base.clip(shape).background(Color.White.copy(alpha = 0.07f))
-                .clickable(role = Role.Button, onClick = onClick)
-                .heightIn(min = 46.dp).padding(horizontal = 20.dp, vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.Center
-        ) {
-            if (leadingIcon != null) { leadingIcon(); Spacer(Modifier.width(8.dp)) }
-            Text(text, style = DsButtonLabel, color = PaletteB.TextPrimary)
-        }
-        DsButtonTone.Text -> Row(
-            base.clip(shape)
-                .clickable(role = Role.Button, onClick = onClick)
-                .heightIn(min = 46.dp).padding(horizontal = 14.dp, vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.Center
-        ) {
-            if (leadingIcon != null) { leadingIcon(); Spacer(Modifier.width(6.dp)) }
-            Text(text, style = DsButtonLabel, color = PaletteB.TextSecondary.copy(alpha = 0.7f))
-        }
+    val style = when (tone) {
+        DsButtonTone.Primary -> AppButtonStyle.Primary
+        DsButtonTone.Secondary, DsButtonTone.Chip -> AppButtonStyle.Secondary
+        DsButtonTone.Text -> AppButtonStyle.Tertiary
     }
+    AppButton(text, onClick, modifier, style, leading = leadingIcon, tag = tag, fullWidth = false)
 }

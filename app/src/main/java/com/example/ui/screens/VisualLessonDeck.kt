@@ -166,13 +166,12 @@ fun VisualLessonDeck(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(32.dp))
-            .background(Brush.verticalGradient(listOf(deckAccent.deep.copy(alpha = 0.92f), com.example.ui.ds.Immersive.Ink)))
+            .clip(RoundedCornerShape(24.dp))
+            .background(Brush.verticalGradient(listOf(deckAccent.deep.copy(alpha = 0.50f), com.example.ui.ds.Immersive.Ink)))
             .drawBehind {
-                // Signature: one soft glow in the top corner plus two faint rings, like the Lesen scene.
-                val c = androidx.compose.ui.geometry.Offset(size.width * 0.9f, size.height * 0.04f)
-                drawCircle(Brush.radialGradient(listOf(deckAccent.bright.copy(alpha = 0.45f), Color.Transparent), center = c, radius = size.width * 0.8f), radius = size.width * 0.8f, center = c)
-                for (i in 1..2) drawCircle(Color.White.copy(alpha = 0.06f), radius = size.width * (0.25f + i * 0.14f), center = c, style = androidx.compose.ui.graphics.drawscope.Stroke(1.5.dp.toPx()))
+                // Restrained: one soft top wash, no rings.
+                val c = androidx.compose.ui.geometry.Offset(size.width * 0.5f, 0f)
+                drawCircle(Brush.radialGradient(listOf(deckAccent.bright.copy(alpha = 0.14f), Color.Transparent), center = c, radius = size.width * 0.9f), radius = size.width * 0.9f, center = c)
             }
             .padding(18.dp)
             .testTag("visual_lesson_deck")
