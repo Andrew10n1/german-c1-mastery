@@ -3,7 +3,6 @@ package com.example
 import com.example.data.local.SrsCardStateEntity
 import com.example.domain.engine.PillarDiagnosticSnapshot
 import com.example.domain.engine.PillarStatusTag
-import com.example.domain.engine.SHORT_SESSION_MINUTES
 import com.example.domain.engine.prioritizeSrsCards
 import com.example.domain.model.C1Pillar
 import com.example.domain.model.C1VocabCard
@@ -92,7 +91,6 @@ class ShortSessionRecallFloorTest {
     )
 
     private fun order(
-        minutes: Int?,
         floor: Float?
     ): List<String> {
         val cards = listOf(card("low"), card("new"), card("high"))
@@ -105,7 +103,6 @@ class ShortSessionRecallFloorTest {
             vocabularyRanker = null,
             learningObservations = emptyList(),
             unresolvedMistakes = emptyList(),
-            plannedSessionMinutes = minutes,
             shortSessionRecallFloor = floor
         ).orderedSrs.map { it.card.id }
     }
@@ -119,25 +116,57 @@ class ShortSessionRecallFloorTest {
     @Test
     fun noFloorKeepsLegacyOrder() {
         // Legacy: both due cards outrank the new introduction.
-        val ids = order(minutes = 10, floor = null)
+        val ids = order(floor = null)
         assertEquals("new", ids.last())
     }
 
     @Test
     fun floorAppliesAtEverySessionLength() {
-        for (m in listOf(null, 10, SHORT_SESSION_MINUTES - 1, SHORT_SESSION_MINUTES, 35, 60)) {
-            val ids = order(minutes = m, floor = 0.6f)
-            assertEquals("high first at $m", "high", ids.first())
-            assertEquals("low last at $m", "low", ids.last())
-        }
+        // The 25-minute gate was removed 4 Dec 2026 and the dead
+        // plannedSessionMinutes parameter with it (5 Dec 2026 audit): the floor
+        // no longer takes any session-length input, so it cannot gate.
+        val ids = order(floor = 0.6f)
+        assertEquals("high first", "high", ids.first())
+        assertEquals("low last", "low", ids.last())
     }
 
     @Test
     fun shortSessionDefersBelowFloorCardsToTheEnd() {
-        val ids = order(minutes = 10, floor = 0.6f)
+        val ids = order(floor = 0.6f)
         assertEquals("high", ids.first())
         assertEquals("low", ids.last())
         assertTrue(ids.indexOf("new") < ids.indexOf("low"))
+    }
+
+    @Test
+    fun notYetDueScheduledCardsDoNotStarveNewIntroductions() {
+        // Regression (5 Dec 2026, lane G audit): in recall-floor mode a
+        // scheduled card that was NOT yet due used to outrank every new
+        // introduction, so a card at 98% recall blocked new vocabulary.
+        // Due reviews stay first, introductions second, not-yet-due third.
+        val notDue = SrsCardStateEntity(
+            cardId = "notdue",
+            stabilityDays = 60f,
+            difficulty = 4f,
+            repetitions = 6,
+            lapses = 0,
+            nextReviewAt = now + 30 * day,
+            lastQuality = 4,
+            lastReviewedAt = now - day
+        )
+        val ids = prioritizeSrsCards(
+            mergedVocab = listOf(card("notdue"), card("new"), card("high")),
+            srsStates = listOf(notDue, highRecallState("high")),
+            snapshots = listOf(snapshot()),
+            now = now,
+            vocabularyRanker = null,
+            learningObservations = emptyList(),
+            unresolvedMistakes = emptyList(),
+            shortSessionRecallFloor = 0.6f
+        ).orderedSrs.map { it.card.id }
+        assertEquals("due review first", "high", ids.first())
+        assertEquals("new introduction before the not-yet-due card",
+            listOf("high", "new", "notdue"), ids)
     }
 
     @Test
@@ -154,7 +183,6 @@ class ShortSessionRecallFloorTest {
             vocabularyRanker = null,
             learningObservations = emptyList(),
             unresolvedMistakes = emptyList(),
-            plannedSessionMinutes = 5,
             shortSessionRecallFloor = 0.5f
         ).orderedSrs.map { it.card.id }
         assertEquals("mid", ids.first())

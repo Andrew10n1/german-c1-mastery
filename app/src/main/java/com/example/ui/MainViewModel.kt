@@ -226,7 +226,7 @@ class MainViewModel internal constructor(
     internal val draftsDataStore by lazy { application.draftsDataStore }
     private val cohortKeyLazy = lazy { com.example.domain.engine.VocabularySrsRollout.cohortKey(application) }
     init {
-        viewModelScope.launch(Dispatchers.IO) {
+        launchGuarded(Dispatchers.IO) {
             try {
                 contentDataStore
                 commanderDataStore
@@ -245,7 +245,7 @@ class MainViewModel internal constructor(
     // Lane P (3 Dec 2026, Instinct): the plan-block offset survives process death
     // within the same calendar day (stored as "date:offset"); a stale date is ignored.
     init {
-        viewModelScope.launch {
+        launchGuarded {
             val today = stintDayKey()
             val stored = try {
                 contentDataStore.data.first()[ContentPrefs.STINT_OFFSET_V1]
@@ -299,7 +299,7 @@ class MainViewModel internal constructor(
 
     /** Submit the completed placement: score, persist starting mastery, set calibrated. */
     fun submitPlacement(answers: List<PlacementEngine.PlacementAnswer>) {
-        viewModelScope.launch {
+        launchGuarded {
             val result = PlacementEngine.score(answers)
             diagnosticController.applyPlacementResult(result)
             _placementResult.value = result
@@ -308,16 +308,16 @@ class MainViewModel internal constructor(
     }
 
     init {
-        viewModelScope.launch {
+        launchGuarded {
             _placementPending.value = diagnosticController.isPlacementPending()
             _placementItems.value = runCatching {
                 com.example.data.curriculum.PlacementBankLoader.load(getApplication())
             }.getOrDefault(emptyList())
         }
-        viewModelScope.launch {
+        launchGuarded {
             diagnosticController.observeEvpmPredictions().collect { evpmPredictionState.value = it }
         }
-        viewModelScope.launch {
+        launchGuarded {
             _storyArcStates.value = diagnosticController.storyArcStates()
         }
         // Word-lookup TTS: app-scoped so any screen's word sheet can speak.
@@ -349,7 +349,7 @@ class MainViewModel internal constructor(
         // Bug-scan fix E-P1-4 (29 Nov 2026): the startup reminder reconcile
         // used to read _remindersEnabled before this collector ever ran.
         var reminderScheduleReconciled = false
-        viewModelScope.launch {
+        launchGuarded {
             contentDataStore.data.collect { prefs ->
                 val accent = AccentStyle.fromId(prefs[ContentPrefs.ACCENT_STYLE])
                 val iconEnabled = prefs[ContentPrefs.THEME_ICON_ENABLED] ?: false
@@ -412,15 +412,15 @@ class MainViewModel internal constructor(
                 }
             }
         }
-        viewModelScope.launch {
+        launchGuarded {
             commanderDataStore.data.collect { prefs -> _commanderConfig.value = commanderConfigFrom(prefs) }
         }
-        viewModelScope.launch {
+        launchGuarded {
             onboardingDataStore.data.collect { prefs ->
                 _onboardingCompleted.value = prefs[OnboardingPrefs.ONBOARDING_COMPLETED] ?: false
             }
         }
-        viewModelScope.launch {
+        launchGuarded {
             sessionProgressDataStore.data.collect { prefs ->
                 _sessionProgress.value = SessionResumePlanner.StoredProgress(
                     epochDay = prefs[SessionProgressPrefs.EPOCH_DAY] ?: -1L,
@@ -434,7 +434,7 @@ class MainViewModel internal constructor(
 
     fun selectAccentStyle(style: AccentStyle) {
         _accentStyle.value = style
-        viewModelScope.launch { contentDataStore.edit { it[ContentPrefs.ACCENT_STYLE] = style.id } }
+        launchGuarded { contentDataStore.edit { it[ContentPrefs.ACCENT_STYLE] = style.id } }
         if (_themeIconEnabled.value) {
             _themeIconError.value = !com.example.ui.theme.ThemeAppIcon.apply(getApplication(), style, true)
         }
@@ -449,7 +449,7 @@ class MainViewModel internal constructor(
         // Only claim the switch when the system confirmed it; otherwise fall back to the Standard icon state.
         val effective = enabled && ok
         _themeIconEnabled.value = effective
-        viewModelScope.launch { contentDataStore.edit { it[ContentPrefs.THEME_ICON_ENABLED] = effective } }
+        launchGuarded { contentDataStore.edit { it[ContentPrefs.THEME_ICON_ENABLED] = effective } }
         if (!ok) com.example.ui.theme.ThemeAppIcon.apply(getApplication(), _accentStyle.value, false)
     }
     private val _onboardingCompleted = MutableStateFlow(false)
@@ -487,7 +487,7 @@ class MainViewModel internal constructor(
     val examEpochDay: StateFlow<Long?> = _examEpochDay.asStateFlow()
     fun setExamEpochDay(day: Long?) {
         _examEpochDay.value = day
-        viewModelScope.launch {
+        launchGuarded {
             contentDataStore.edit { if (day == null) it.remove(ContentPrefs.EXAM_EPOCH_DAY) else it[ContentPrefs.EXAM_EPOCH_DAY] = day }
         }
     }
@@ -498,7 +498,7 @@ class MainViewModel internal constructor(
     fun setAppTextScale(scale: Float) {
         val v = scale.coerceIn(0.85f, 1.4f)
         _appTextScale.value = v
-        viewModelScope.launch { contentDataStore.edit { it[ContentPrefs.APP_TEXT_SCALE] = v } }
+        launchGuarded { contentDataStore.edit { it[ContentPrefs.APP_TEXT_SCALE] = v } }
     }
 
     private val _dialTickSound = MutableStateFlow(false)
@@ -506,7 +506,7 @@ class MainViewModel internal constructor(
     val dialTickSound: StateFlow<Boolean> = _dialTickSound.asStateFlow()
     fun setDialTickSound(enabled: Boolean) {
         _dialTickSound.value = enabled
-        viewModelScope.launch { contentDataStore.edit { it[ContentPrefs.DIAL_TICK_SOUND] = enabled } }
+        launchGuarded { contentDataStore.edit { it[ContentPrefs.DIAL_TICK_SOUND] = enabled } }
     }
 
     private val _lastFieldSuggestion = MutableStateFlow(-1L)
@@ -521,13 +521,13 @@ class MainViewModel internal constructor(
     fun markFieldSuggestionShown() {
         val day = todayEpochDay()
         _lastFieldSuggestion.value = day
-        viewModelScope.launch { contentDataStore.edit { it[ContentPrefs.FIELD_SUGGESTED_EPOCH_DAY] = day } }
+        launchGuarded { contentDataStore.edit { it[ContentPrefs.FIELD_SUGGESTED_EPOCH_DAY] = day } }
     }
 
     fun setStyleWeight(styleId: String, percent: Int) {
         val weights = _styleWeights.value + (styleId to percent.coerceIn(0, 100))
         _styleWeights.value = weights
-        viewModelScope.launch {
+        launchGuarded {
             contentDataStore.edit { it[ContentPrefs.SPRACHSTIL_WEIGHTS] = weights.map { (k, v) -> "$k:$v" }.toSet() }
         }
     }
@@ -583,7 +583,7 @@ class MainViewModel internal constructor(
 
     fun setFeedbackIntensity(intensity: String) {
         _feedbackIntensity.value = intensity
-        viewModelScope.launch { contentDataStore.edit { it[ContentPrefs.FEEDBACK_INTENSITY] = intensity } }
+        launchGuarded { contentDataStore.edit { it[ContentPrefs.FEEDBACK_INTENSITY] = intensity } }
         practicePreferencesRevision.value++
     }
 
@@ -592,7 +592,7 @@ class MainViewModel internal constructor(
 
     fun setSpeakingIntensity(intensity: String) {
         _speakingIntensity.value = intensity
-        viewModelScope.launch { contentDataStore.edit { it[ContentPrefs.SPEAKING_INTENSITY] = intensity } }
+        launchGuarded { contentDataStore.edit { it[ContentPrefs.SPEAKING_INTENSITY] = intensity } }
         practicePreferencesRevision.value++
     }
 
@@ -608,13 +608,13 @@ class MainViewModel internal constructor(
     fun setTargetRetention(retention: Float) {
         val clamped = retention.coerceIn(0.72f, 0.97f)
         _targetRetention.value = clamped
-        viewModelScope.launch { contentDataStore.edit { it[ContentPrefs.TARGET_RETENTION] = clamped } }
+        launchGuarded { contentDataStore.edit { it[ContentPrefs.TARGET_RETENTION] = clamped } }
         practicePreferencesRevision.value++
     }
 
     fun setReviewFrequencyDays(days: Int) {
         _reviewFrequencyDays.value = days
-        viewModelScope.launch { contentDataStore.edit { it[ContentPrefs.REVIEW_FREQUENCY_DAYS] = days } }
+        launchGuarded { contentDataStore.edit { it[ContentPrefs.REVIEW_FREQUENCY_DAYS] = days } }
         practicePreferencesRevision.value++
     }
 
@@ -629,7 +629,7 @@ class MainViewModel internal constructor(
             current + format
         }
         _preferredFormats.value = updated
-        viewModelScope.launch { contentDataStore.edit { it[ContentPrefs.PREFERRED_FORMATS] = updated } }
+        launchGuarded { contentDataStore.edit { it[ContentPrefs.PREFERRED_FORMATS] = updated } }
         practicePreferencesRevision.value++
     }
 
@@ -638,7 +638,7 @@ class MainViewModel internal constructor(
 
     fun setSaveRecordingsLocally(enabled: Boolean) {
         _saveRecordingsLocally.value = enabled
-        viewModelScope.launch { contentDataStore.edit { it[ContentPrefs.SAVE_RECORDINGS_LOCALLY] = enabled } }
+        launchGuarded { contentDataStore.edit { it[ContentPrefs.SAVE_RECORDINGS_LOCALLY] = enabled } }
     }
 
     // §38 privacy: explicit, revocable consent for voice recording (separate from
@@ -648,7 +648,7 @@ class MainViewModel internal constructor(
 
     fun setVoiceRecordingConsent(granted: Boolean) {
         _voiceRecordingConsent.value = granted
-        viewModelScope.launch { contentDataStore.edit { it[ContentPrefs.VOICE_RECORDING_CONSENT] = granted } }
+        launchGuarded { contentDataStore.edit { it[ContentPrefs.VOICE_RECORDING_CONSENT] = granted } }
     }
 
     private val _remindersEnabled = MutableStateFlow(true)
@@ -665,13 +665,13 @@ class MainViewModel internal constructor(
 
     fun setRemindersEnabled(enabled: Boolean) {
         _remindersEnabled.value = enabled
-        viewModelScope.launch { contentDataStore.edit { it[ContentPrefs.REMINDERS_ENABLED] = enabled } }
+        launchGuarded { contentDataStore.edit { it[ContentPrefs.REMINDERS_ENABLED] = enabled } }
         updateReminderSchedule()
     }
 
     fun setReminderHour(hour: Int) {
         _reminderHour.value = hour
-        viewModelScope.launch { contentDataStore.edit { it[ContentPrefs.REMINDER_HOUR] = hour } }
+        launchGuarded { contentDataStore.edit { it[ContentPrefs.REMINDER_HOUR] = hour } }
         updateReminderSchedule()
     }
 
@@ -689,7 +689,7 @@ class MainViewModel internal constructor(
     fun setQuietHours(start: Int, end: Int) {
         _quietHoursStart.value = start
         _quietHoursEnd.value = end
-        viewModelScope.launch {
+        launchGuarded {
             contentDataStore.edit {
                 it[ContentPrefs.QUIET_HOURS_START] = start
                 it[ContentPrefs.QUIET_HOURS_END] = end
@@ -919,7 +919,7 @@ class MainViewModel internal constructor(
     }
 
     fun reviewSavedWord(id: String, quality: Int) {
-        viewModelScope.launch {
+        launchGuarded {
             try {
                 personalVocabularyRepository.review(id, quality.coerceIn(1, 4))
             } catch (error: CancellationException) {
@@ -931,7 +931,7 @@ class MainViewModel internal constructor(
     }
 
     fun removeSavedWord(id: String) {
-        viewModelScope.launch {
+        launchGuarded {
             try {
                 personalVocabularyRepository.remove(id)
             } catch (error: CancellationException) {
@@ -950,7 +950,7 @@ class MainViewModel internal constructor(
     fun openNativeArticle(resource: GermanLearningResource, highlightSentence: String? = null) {
         val requestId = ++articleRequestId
         _articleReaderState.value = ArticleReaderUiState.Loading(resource)
-        viewModelScope.launch {
+        launchGuarded {
             val result = try {
                 val dao = com.example.data.local.AppDatabase.getInstance(getApplication()).cachedArticleDao()
                 com.example.data.resource.NativeArticleRepository.loadWithCache(resource, dao)
@@ -959,13 +959,13 @@ class MainViewModel internal constructor(
             } catch (error: Exception) {
                 Result.failure(error)
             }
-            if (requestId != articleRequestId) return@launch
+            if (requestId != articleRequestId) return@launchGuarded
             _articleReaderState.value = result.fold(
                 onSuccess = { (article, fromCache) ->
                     // Only a successfully loaded publisher article is ingested.
                     // The ContentAssetStore reads the cached body; metadata-only
                     // feed entries never get a fabricated word count or context.
-                    viewModelScope.launch(Dispatchers.IO) {
+                    launchGuarded(Dispatchers.IO) {
                         runCatching { diagnosticController.recordArticleResourceOpened(resource) }
                     }
                     ArticleReaderUiState.Ready(article, resource, fromCache, highlightSentence)
@@ -1010,7 +1010,7 @@ class MainViewModel internal constructor(
         sentenceTranslationRequestId++
         _sentenceTranslationState.value = SentenceTranslationUiState.Hidden
         _wordLookupState.value = WordLookupUiState.Loading(word, sentence)
-        viewModelScope.launch {
+        launchGuarded {
             val result = try {
                 personalVocabularyRepository.lookup(word, sentence, sourceTitle, sourceUrl)
             } catch (error: CancellationException) {
@@ -1018,7 +1018,7 @@ class MainViewModel internal constructor(
             } catch (error: Exception) {
                 Result.failure(error)
             }
-            if (requestId != wordLookupRequestId) return@launch
+            if (requestId != wordLookupRequestId) return@launchGuarded
             _wordLookupState.value = result.fold(
                 onSuccess = { WordLookupUiState.Ready(word, sentence, it) },
                 onFailure = {
@@ -1035,7 +1035,7 @@ class MainViewModel internal constructor(
         val current = _wordLookupState.value as? WordLookupUiState.Ready ?: return
         if (current.saved) return
         val requestId = wordLookupRequestId
-        viewModelScope.launch {
+        launchGuarded {
             try {
                 personalVocabularyRepository.save(current.meaning)
                 if (requestId == wordLookupRequestId) {
@@ -1103,7 +1103,7 @@ class MainViewModel internal constructor(
         }
         val requestId = ++sentenceTranslationRequestId
         _sentenceTranslationState.value = SentenceTranslationUiState.Loading(sentence)
-        viewModelScope.launch {
+        launchGuarded {
             val result = try {
                 sentenceTranslator.translate(sentence)
             } catch (error: CancellationException) {
@@ -1111,7 +1111,7 @@ class MainViewModel internal constructor(
             } catch (error: Exception) {
                 Result.failure(error)
             }
-            if (requestId != sentenceTranslationRequestId) return@launch
+            if (requestId != sentenceTranslationRequestId) return@launchGuarded
             lastTranslatedSentence = sentence
             _sentenceTranslationState.value = result.fold(
                 onSuccess = { SentenceTranslationUiState.Ready(sentence, it) },
@@ -1131,7 +1131,7 @@ class MainViewModel internal constructor(
     private var authenticAssessmentRequestId = 0
 
     fun beginAuthenticLessonStage(lessonId: String, stageId: String) {
-        viewModelScope.launch {
+        launchGuarded {
             try {
                 diagnosticController.beginAuthenticLessonStage(lessonId, stageId)
             } catch (error: CancellationException) {
@@ -1149,7 +1149,7 @@ class MainViewModel internal constructor(
             return
         }
         val requestId = ++authenticAssessmentRequestId
-        viewModelScope.launch {
+        launchGuarded {
             _authenticAssessmentState.value = AuthenticAssessmentUiState.Loading(stageId)
             val result = try {
                 diagnosticController.assessAuthenticLessonStage(lessonId, stageId, response)
@@ -1158,7 +1158,7 @@ class MainViewModel internal constructor(
             } catch (error: Exception) {
                 Result.failure(error)
             }
-            if (requestId != authenticAssessmentRequestId) return@launch
+            if (requestId != authenticAssessmentRequestId) return@launchGuarded
             _authenticAssessmentState.value = result.fold(
                 onSuccess = { AuthenticAssessmentUiState.Success(stageId, it) },
                 onFailure = {
@@ -1251,18 +1251,42 @@ class MainViewModel internal constructor(
         // hydration and always saw the default (true).
     }
 
+    /**
+     * Startup coroutines run in viewModelScope with no handler, so any exception from a
+     * DataStore read or a Room call ended the process (5 Dec 2026 audit: a crash on every
+     * cold start if one read keeps failing). Cancellation still propagates; any other
+     * failure is logged and the screen keeps its default state.
+     */
+    internal fun launchGuarded(
+        context: kotlin.coroutines.CoroutineContext = kotlin.coroutines.EmptyCoroutineContext,
+        block: suspend kotlinx.coroutines.CoroutineScope.() -> Unit
+    ) = viewModelScope.launch(context) {
+        try {
+            block()
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (error: Exception) {
+            runCatching { android.util.Log.w("MainViewModel", "startup job failed", error) }
+        }
+    }
+
+    /** Startup retry from the loading screen: seed the learner state again (idempotent). */
+    fun retryStartup() {
+        launchGuarded(Dispatchers.IO) { diagnosticController.ensureInitialized() }
+    }
+
     private fun launchStartupJobs() {
         // Warm the live publisher pool BEFORE choosing today's source. These
         // jobs are deliberately sequenced: otherwise the audio lesson could
         // claim the unique day row before a ready article is considered.
-        viewModelScope.launch(Dispatchers.IO) { warmLiveResourcesAndPrepareAuthenticLesson() }
-        viewModelScope.launch(Dispatchers.IO) {
+        launchGuarded(Dispatchers.IO) { warmLiveResourcesAndPrepareAuthenticLesson() }
+        launchGuarded(Dispatchers.IO) {
             diagnosticController.warmUpCurriculum()
         }
-        viewModelScope.launch(Dispatchers.IO) {
+        launchGuarded(Dispatchers.IO) {
             diagnosticController.ensureInitialized()
         }
-        viewModelScope.launch { observeRemediationPlansForAdaptiveTasks() }
+        launchGuarded { observeRemediationPlansForAdaptiveTasks() }
     }
 
     private suspend fun warmLiveResourcesAndPrepareAuthenticLesson() {
@@ -1428,7 +1452,7 @@ class MainViewModel internal constructor(
 
     private fun persistCommanderConfig(cfg: CommanderOverrideConfig) {
         _commanderConfig.value = cfg
-        viewModelScope.launch {
+        launchGuarded {
             commanderDataStore.edit {
                 it[CommanderPrefs.CMD_ENABLED] = cfg.commanderEnabled
                 cfg.pinnedFocusPillar?.id?.let { id -> it[CommanderPrefs.CMD_PILLAR] = id }
@@ -1528,7 +1552,7 @@ class MainViewModel internal constructor(
 
     private fun persistState(updated: SessionResumePlanner.StoredProgress, queueSize: Int) {
         _sessionProgress.value = updated
-        viewModelScope.launch {
+        launchGuarded {
             sessionProgressDataStore.edit {
                 it[SessionProgressPrefs.EPOCH_DAY] = updated.epochDay
                 it[SessionProgressPrefs.QUEUE_SIGNATURE] = updated.queueSignature
@@ -1541,7 +1565,7 @@ class MainViewModel internal constructor(
     }
 
     fun clearSessionBeatProgress() {
-        viewModelScope.launch {
+        launchGuarded {
             sessionProgressDataStore.edit {
                 it.clear()
                 it[SessionProgressPrefs.TODAY_PHASE_PROGRESS] = "0/0"
@@ -1555,7 +1579,7 @@ class MainViewModel internal constructor(
             if (!add(topic)) remove(topic)
         }.toSet()
         _contentInterests.value = updated
-        viewModelScope.launch { contentDataStore.edit { it[ContentPrefs.INTEREST_TOPICS] = updated } }
+        launchGuarded { contentDataStore.edit { it[ContentPrefs.INTEREST_TOPICS] = updated } }
     }
 
     fun toggleContentField(fieldId: String) {
@@ -1563,7 +1587,7 @@ class MainViewModel internal constructor(
             if (!add(fieldId)) remove(fieldId)
         }.toSet()
         _contentFields.value = updated
-        viewModelScope.launch { contentDataStore.edit { it[ContentPrefs.FACHGEBIETE] = updated } }
+        launchGuarded { contentDataStore.edit { it[ContentPrefs.FACHGEBIETE] = updated } }
     }
 
     fun setContentFieldWeight(fieldId: String, percent: Int) {
@@ -1572,7 +1596,7 @@ class MainViewModel internal constructor(
         val fields = _contentFields.value.let { if (p > 0) it + fieldId else it - fieldId }
         _fieldWeights.value = weights
         _contentFields.value = fields
-        viewModelScope.launch {
+        launchGuarded {
             contentDataStore.edit {
                 it[ContentPrefs.FACHGEBIETE] = fields
                 it[ContentPrefs.FACHGEBIET_WEIGHTS] = weights.map { (k, v) -> "$k:$v" }.toSet()
@@ -1583,11 +1607,11 @@ class MainViewModel internal constructor(
     fun saveLearnerProfile(value: String) {
         val normalized = LearnerProfileDefaults.normalize(value)
         _learnerProfile.value = normalized
-        viewModelScope.launch { contentDataStore.edit { it[ContentPrefs.LEARNER_PROFILE] = normalized } }
+        launchGuarded { contentDataStore.edit { it[ContentPrefs.LEARNER_PROFILE] = normalized } }
     }
 
     fun deleteAllLearnerData() {
-        viewModelScope.launch {
+        launchGuarded {
             try {
                 diagnosticController.deleteAllLearnerData()
                 draftsDataStore.edit { it.clear() }
@@ -1681,7 +1705,7 @@ class MainViewModel internal constructor(
             .filter { it.imageUrl == null && com.example.data.resource.ArticleImageEnricher.isEligible(it) }
         if (imageless.isEmpty()) return
         enrichJob?.cancel()
-        enrichJob = viewModelScope.launch {
+        enrichJob = launchGuarded {
             try {
                 imageless.chunked(12).forEach { chunk ->
                     com.example.data.resource.ArticleImageEnricher.warmAll(chunk) { feedId ->
@@ -1712,7 +1736,7 @@ class MainViewModel internal constructor(
             ?.let(C1SkillDomain::fromId)
         val currentSaved = _exploreState.value.savedResources
         _exploreState.update { it.copy(isLoading = true, error = null, savedResources = currentSaved) }
-        viewModelScope.launch {
+        launchGuarded {
             try {
                 GermanLearningResourceDiscovery.discoverForExplore(
                     getApplication(), focusSkill, effectiveNow(), forceRefresh = true
@@ -1764,35 +1788,18 @@ class MainViewModel internal constructor(
             )
         }
         val json = arr.toString()
-        viewModelScope.launch { contentDataStore.edit { it[ContentPrefs.SAVED_RESOURCES] = json } }
+        launchGuarded { contentDataStore.edit { it[ContentPrefs.SAVED_RESOURCES] = json } }
     }
 
-    private fun parseSavedResources(raw: String?): List<GermanLearningResource> {
-        if (raw.isNullOrEmpty()) return emptyList()
-        return try {
-            val arr = org.json.JSONArray(raw)
-            (0 until arr.length()).mapNotNull { i ->
-                val o = arr.getJSONObject(i)
-                val format = runCatching { com.example.data.resource.GermanResourceFormat.valueOf(o.getString("format")) }
-                    .getOrNull() ?: return@mapNotNull null
-                GermanLearningResource(
-                    id = o.getString("id"), title = o.getString("title"), sourceName = o.getString("source"),
-                    url = o.getString("url"), format = format, summaryDe = o.optString("summary"),
-                    publishedAt = if (o.isNull("published")) null else o.optString("published"),
-                    relatedSkills = emptySet(), accessNoteDe = o.optString("access")
-                )
-            }
-        } catch (e: Exception) {
-            emptyList()
-        }
-    }
+    private fun parseSavedResources(raw: String?): List<GermanLearningResource> =
+        SavedResourcesCodec.parse(raw)
 
     fun toggleResourceCompleted(resource: GermanLearningResource) {
         val updated = _exploreState.value.completedUrls.let {
             if (resource.url in it) it - resource.url else it + resource.url
         }
         _exploreState.update { it.copy(completedUrls = updated) }
-        viewModelScope.launch { contentDataStore.edit { it[ContentPrefs.COMPLETED_RESOURCE_URLS] = updated } }
+        launchGuarded { contentDataStore.edit { it[ContentPrefs.COMPLETED_RESOURCE_URLS] = updated } }
     }
 
     fun isResourceSaved(resource: GermanLearningResource): Boolean =
@@ -1811,13 +1818,13 @@ class MainViewModel internal constructor(
     fun getAllRepoUnits(): List<RepoCurriculumUnit> = diagnosticController.getAllRepoUnits()
 
     fun selectContextTrack(track: ContextTrack?) {
-        viewModelScope.launch {
+        launchGuarded {
             diagnosticController.updateContextTrack(track)
         }
     }
 
     fun recordRepoUnitStep(unitId: String, stepType: String) {
-        viewModelScope.launch {
+        launchGuarded {
             diagnosticController.recordRepoUnitStep(unitId, stepType)
         }
     }
@@ -1842,20 +1849,20 @@ class MainViewModel internal constructor(
         firstChoiceCorrect: Map<Int, Boolean>,
         totalQuestions: Int
     ) {
-        viewModelScope.launch {
+        launchGuarded {
             diagnosticController.recordReadingCardResult(passageId, pillar, firstChoiceCorrect, totalQuestions)
         }
     }
 
     fun recordPersonalizedBeat(exerciseId: String, beatType: String) {
-        viewModelScope.launch {
+        launchGuarded {
             diagnosticController.recordPersonalizedBeat(exerciseId, beatType)
         }
     }
 
     /** Pilot puzzle: first failed check is scoreable mistake evidence (Satzklammer ordering). */
     fun recordPilotPuzzleFirstWrong(unitId: String, pillarId: String, submittedOrder: String, targetOrder: String, syntaxRule: String) {
-        viewModelScope.launch {
+        launchGuarded {
             diagnosticController.recordPilotPuzzleFirstWrong(unitId, pillarId, submittedOrder, targetOrder, syntaxRule)
             // Lane H Fehler-Journal write path (3 Dec 2026, Instinct)
             journalMistake(com.example.domain.errorjournal.MistakeCategory.WORD_ORDER, com.example.domain.errorjournal.MistakeSkill.QUIZ, submittedOrder, targetOrder, syntaxRule)
@@ -1864,7 +1871,7 @@ class MainViewModel internal constructor(
 
     /** Pilot puzzle: a clean solve counts as a remediation pass against any open puzzle mistake. */
     fun recordPilotPuzzleSolved(unitId: String) {
-        viewModelScope.launch {
+        launchGuarded {
             diagnosticController.recordPilotPuzzleSolved(unitId)
         }
     }
@@ -1879,7 +1886,7 @@ class MainViewModel internal constructor(
         explanation: String,
         isCorrect: Boolean
     ) {
-        viewModelScope.launch {
+        launchGuarded {
             diagnosticController.recordPilotRecallFirstChoice(unitId, pillarId, prompt, chosenText, correctText, explanation, isCorrect)
             // Lane H Fehler-Journal write path (3 Dec 2026, Instinct)
             if (isCorrect) journalCorrectForm(correctText)
@@ -1898,7 +1905,7 @@ class MainViewModel internal constructor(
         grammarHint: String,
         isCorrect: Boolean
     ) {
-        viewModelScope.launch {
+        launchGuarded {
             diagnosticController.recordPilotContextFirstChoice(unitId, trackId, pillarId, chosenText, correctText, sceneLabel, grammarHint, isCorrect)
             // Lane H Fehler-Journal write path (3 Dec 2026, Instinct)
             if (isCorrect) journalCorrectForm(correctText)
@@ -1908,7 +1915,7 @@ class MainViewModel internal constructor(
 
     /** Persists the highest reached stage of a unit's staged pilot flow (survives restart). */
     fun recordPilotSectionCheckpoint(unitId: String, reachedStage: Int) {
-        viewModelScope.launch {
+        launchGuarded {
             diagnosticController.recordPilotSectionCheckpoint(unitId, reachedStage)
         }
     }
@@ -1920,14 +1927,14 @@ class MainViewModel internal constructor(
         firstChoiceCorrect: Map<Int, Boolean>,
         totalQuestions: Int
     ) {
-        viewModelScope.launch {
+        launchGuarded {
             diagnosticController.recordPilotMediaQuizResult(unitId, mediaKind, firstChoiceCorrect, totalQuestions)
         }
     }
 
     /** Loads the persisted resume stage of a unit's staged pilot flow (null = never started). */
     fun loadPilotResumeStage(unitId: String, onResult: (Int?) -> Unit) {
-        viewModelScope.launch {
+        launchGuarded {
             onResult(diagnosticController.getPilotResumeStage(unitId))
         }
     }
@@ -1942,7 +1949,7 @@ class MainViewModel internal constructor(
         interaction: Int,
         notes: String
     ) {
-        viewModelScope.launch {
+        launchGuarded {
             diagnosticController.recordHumanSpeakingBenchmark(
                 recordingId, transcript, promptId, raterId,
                 fluency, pronunciation, interaction, notes
@@ -2002,10 +2009,10 @@ class MainViewModel internal constructor(
         _playingSpeakingRecordingId.value = null
     }
 
-    fun deleteSpeakingRecording(recordingId: String) {        viewModelScope.launch(Dispatchers.IO) {
+    fun deleteSpeakingRecording(recordingId: String) {        launchGuarded(Dispatchers.IO) {
             _recordingActionError.value = null
             try {
-                val recording = diagnosticController.getSpeakingRecording(recordingId) ?: return@launch
+                val recording = diagnosticController.getSpeakingRecording(recordingId) ?: return@launchGuarded
                 recording.audioUri?.let { uri ->
                     val recordingsDirectory = File(getApplication<Application>().filesDir, "speaking-recordings")
                         .canonicalFile
@@ -2028,7 +2035,7 @@ class MainViewModel internal constructor(
     }
 
     fun rejectGeneratedContentVersion(versionId: String) {
-        viewModelScope.launch(Dispatchers.IO) {
+        launchGuarded(Dispatchers.IO) {
             _generatedContentActionError.value = null
             try {
                 val rejected = diagnosticController.rejectGeneratedContentVersion(
@@ -2057,7 +2064,7 @@ class MainViewModel internal constructor(
         val recall = contextId == "vocab-recall" || delayedRecall
         if (delayedRecall) {
             val lastReview = controlState.value?.orderedSrsCards?.firstOrNull { it.card.id == card.id }?.state?.lastReviewedAt ?: 0L
-            viewModelScope.launch {
+            launchGuarded {
                 // Delayed recall is independent evidence, so an unreadable
                 // exposure timestamp must fail closed rather than count as unseen.
                 val lastSeen = try {
@@ -2068,12 +2075,12 @@ class MainViewModel internal constructor(
                     onResult(Result.failure(
                         IllegalStateException("Der verzögerte Abruf kann gerade nicht verifiziert werden. Bitte als normale Übung fortsetzen.", error)
                     ))
-                    return@launch
+                    return@launchGuarded
                 }
                 if (!com.example.domain.vocabulary.VocabularyMasteryPolicy.delayedRecallEligible(
                         maxOf(lastSeen, lastReview), card.meaningEn, card.expression, System.currentTimeMillis())) {
                     onResult(Result.failure(IllegalStateException("Der Abruf ist noch nicht unabhängig verzögert. Bitte als Übung fortsetzen.")))
-                    return@launch
+                    return@launchGuarded
                 }
                 runVocabularyAssessment(card, contextId, response, recall = recall, delayedRecall = delayedRecall, onResult = onResult)
             }
@@ -2101,7 +2108,7 @@ class MainViewModel internal constructor(
         val state = controlState.value ?: return
         if (_aiOrchestrationState.value is AiOrchestrationUiState.Running) return
         _aiOrchestrationState.value = AiOrchestrationUiState.Running
-        viewModelScope.launch {
+        launchGuarded {
             try {
                 diagnosticController.orchestrateWithGemini(state).fold(
                     onSuccess = { report -> _aiOrchestrationState.value = AiOrchestrationUiState.Success(report) },
@@ -2122,33 +2129,33 @@ class MainViewModel internal constructor(
     }
 
     fun runParetoPruneSweep() {
-        viewModelScope.launch {
+        launchGuarded {
             val count = diagnosticController.runParetoPruneSweep()
             _lastPruneCount.value = count
         }
     }
 
     fun restorePrunedItem(contentId: String) {
-        viewModelScope.launch {
+        launchGuarded {
             diagnosticController.restorePrunedItem(contentId)
         }
     }
 
     fun recordSlideSeen(pillar: C1Pillar, slideIndex: Int, checkpointCorrect: Boolean?) {
-        viewModelScope.launch {
+        launchGuarded {
             diagnosticController.recordVisualSlideProgress(pillar, slideIndex, checkpointCorrect)
         }
     }
 
     fun rateSrsCard(card: C1VocabCard, quality: Int) {
-        viewModelScope.launch {
+        launchGuarded {
             diagnosticController.recordSrsReview(card, quality)
         }
     }
 
     /** Shadowing result below the accuracy bar lands in the SRS queue (item 6). */
     fun recordPronunciationResult(line: String, accuracyPercent: Int) {
-        viewModelScope.launch {
+        launchGuarded {
             diagnosticController.recordPronunciationReview(line, accuracyPercent)
         }
     }
@@ -2181,7 +2188,7 @@ class MainViewModel internal constructor(
     fun setDailyGoal(minutes: Int) {
         val selectedMinutes = minutes.coerceIn(5, 60)
         sessionDurationOverride.value = selectedMinutes
-        viewModelScope.launch {
+        launchGuarded {
             diagnosticController.updateDailyGoal(selectedMinutes)
         }
     }
@@ -2198,7 +2205,7 @@ class MainViewModel internal constructor(
     fun retryOfflineAssessments() {
         if (_offlineAssessmentRetrying.value) return
         _offlineAssessmentRetrying.value = true
-        viewModelScope.launch {
+        launchGuarded {
             _offlineAssessmentQueueError.value = null
             try {
                 val briefing = controlState.value?.aiDiagnosticBriefing ?: LearnerProfileDefaults.NEUTRAL
@@ -2248,16 +2255,16 @@ class MainViewModel internal constructor(
         track: ContextTrack? = null,
         dailyGoalMinutes: Int
     ) {
-        viewModelScope.launch { onboardingDataStore.edit { it[OnboardingPrefs.ONBOARDING_COMPLETED] = true } }
+        launchGuarded { onboardingDataStore.edit { it[OnboardingPrefs.ONBOARDING_COMPLETED] = true } }
         _onboardingCompleted.value = true
-        viewModelScope.launch {
+        launchGuarded {
             diagnosticController.updateContextTrack(track)
             diagnosticController.updateDailyGoal(dailyGoalMinutes)
         }
     }
 
     fun resetDiagnostics(reopenOnboarding: Boolean = true) {
-        viewModelScope.launch {
+        launchGuarded {
             diagnosticController.resetDiagnosticTelemetry()
             stintOffsetFlow.value = 0
             sessionQueueOrder.value = null
@@ -2301,7 +2308,7 @@ class MainViewModel internal constructor(
         }
         lastWritingDraft = userText.trim() to topic
         val normalizedDraft = userText.trim()
-        viewModelScope.launch { runWritingEvaluation(requestId, topic, isRevision, previousDraft, normalizedDraft) }
+        launchGuarded { runWritingEvaluation(requestId, topic, isRevision, previousDraft, normalizedDraft) }
     }
 
 
@@ -2334,7 +2341,7 @@ class MainViewModel internal constructor(
         )
         _coachFeedbackRequests.value = _coachFeedbackRequests.value + request
         debrief?.let { _lastCoachDebrief.value = it }
-        viewModelScope.launch {
+        launchGuarded {
             contentDataStore.edit { prefs ->
                 prefs[ContentPrefs.COACH_FEEDBACK_REQUESTS] = CoachFeedbackRequest
                     .encodeAll(_coachFeedbackRequests.value)
@@ -2372,7 +2379,7 @@ class MainViewModel internal constructor(
     ) {
         if (essay.isBlank()) return
         val requestId = ++examWritingRequestId
-        viewModelScope.launch {
+        launchGuarded {
             val feedback = try {
                 com.example.domain.engine.WritingFeedbackEngine.evaluate(
                     provider = com.example.ai.GeminiAIProvider(),
@@ -2395,7 +2402,7 @@ class MainViewModel internal constructor(
             return
         }
         val requestId = ++writingFeedbackRequestId
-        viewModelScope.launch {
+        launchGuarded {
             _writingFeedbackLoading.value = true
             try {
                 val feedback = try {
@@ -2409,7 +2416,7 @@ class MainViewModel internal constructor(
                 } catch (_: Exception) {
                     com.example.domain.engine.WritingFeedbackEngine.localFallback(taskPrompt, essay)
                 }
-                if (requestId != writingFeedbackRequestId) return@launch
+                if (requestId != writingFeedbackRequestId) return@launchGuarded
                 _writingFeedbackState.value = feedback
                 feedback.errorLabels.forEach { label ->
                     try {
@@ -2435,7 +2442,7 @@ class MainViewModel internal constructor(
     fun generateDiscussionTopic(domainHintDe: String = "") {
         val state = controlState.value ?: return
         val requestId = ++discussionTopicRequestId
-        viewModelScope.launch {
+        launchGuarded {
             try {
                 val result = geminiService.generateDiscussionTopic(domainHintDe, state.aiDiagnosticBriefing)
                 if (requestId == discussionTopicRequestId) _aiDiscussionTopic.value = result.getOrNull()
@@ -2457,7 +2464,7 @@ class MainViewModel internal constructor(
     ) {
         val state = controlState.value ?: return
         val requestId = ++simulationTurnRequestId
-        viewModelScope.launch {
+        launchGuarded {
             try {
                 val result = geminiService.generateSimulationTurn(
                     scenarioSituationDe = situationDe,
@@ -2483,7 +2490,7 @@ class MainViewModel internal constructor(
         if (current.saved || current.saving || originalUtterance.isBlank()) return
         val requestId = ++naturalnessSaveRequestId
         _naturalnessCoachState.value = current.copy(saving = true, saveError = null)
-        viewModelScope.launch {
+        launchGuarded {
             try {
                 personalVocabularyRepository.saveCorrectiveExpression(
                     guidance = current.guidance,
@@ -2529,7 +2536,7 @@ class MainViewModel internal constructor(
         rewrittenText: String?,
         result: WritingDiagnosticResult
     ) {
-        viewModelScope.launch {
+        launchGuarded {
             diagnosticController.saveWritingSubmission(
                 promptId = promptId,
                 writingType = writingType,
@@ -2554,7 +2561,7 @@ class MainViewModel internal constructor(
         }
         val archetype = state.dominantErrorArchetype
         val requestId = ++drillGenerationRequestId
-        viewModelScope.launch {
+        launchGuarded {
             _drillGenState.value = DrillGenUiState.Loading
             try {
                 val result = geminiService.generateAdaptiveDrills(
@@ -2563,7 +2570,7 @@ class MainViewModel internal constructor(
                     targetArchetype = archetype,
                     remediationPlan = state.remediationPlan
                 )
-                if (requestId != drillGenerationRequestId) return@launch
+                if (requestId != drillGenerationRequestId) return@launchGuarded
                 result.fold(
                     onSuccess = { items ->
                         activeAiDrills = items
@@ -2587,7 +2594,7 @@ class MainViewModel internal constructor(
     fun askSocraticCoach(question: String) {
         val state = controlState.value ?: return
         if (question.isBlank()) return
-        viewModelScope.launch {
+        launchGuarded {
             _tutorState.value = TutorStreamUiState.Loading
             val buffer = StringBuilder()
             try {
@@ -2630,7 +2637,7 @@ class MainViewModel internal constructor(
             if (correct) com.example.ui.sound.FocusStageSoundManager.Cue.CONFIRM
             else com.example.ui.sound.FocusStageSoundManager.Cue.MISS
         )
-        viewModelScope.launch {
+        launchGuarded {
             val shouldMutate = diagnosticController.recordQuizAnswer(
                 item = item,
                 selectedIndex = selectedIndex,
@@ -2653,14 +2660,14 @@ class MainViewModel internal constructor(
     }
 
     fun recordMediaMissionCompleted(missionId: String, quizCorrect: Boolean) {
-        viewModelScope.launch {
+        launchGuarded {
             diagnosticController.recordMediaMissionCompleted(missionId, quizCorrect)
         }
     }
 
     /** Listening free responses: production evidence, ungraded by design (§11.4). */
     fun recordListeningFreeResponse(missionId: String, mode: String, text: String) {
-        viewModelScope.launch {
+        launchGuarded {
             diagnosticController.recordListeningFreeResponse(missionId, mode, text)
         }
     }
@@ -2675,7 +2682,7 @@ class MainViewModel internal constructor(
         )
         val concludeStartedAt = android.os.SystemClock.elapsedRealtime()
         android.util.Log.i("LanePConclude", "concludeStintAndAdapt start sectors=$completedSectorsCount")
-        viewModelScope.launch {
+        launchGuarded {
             // Pillars the finished session actually drilled: they anchor the
             // "anderes Thema" demotion for tomorrow's plan (§7.19).
             val lastPillars = controlState.value?.dailySessionQueue
@@ -2701,7 +2708,7 @@ class MainViewModel internal constructor(
                     "Das hat gerade nicht geklappt. Versuch es gleich nochmal.",
                     error
                 )
-                return@launch
+                return@launchGuarded
             }
             _postSessionAdaptation.value = summary
             android.util.Log.i(

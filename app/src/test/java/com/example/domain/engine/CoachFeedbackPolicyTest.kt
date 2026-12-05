@@ -218,5 +218,35 @@ class CoachFeedbackPolicyTest {
         assertNull(CoachDebriefCodec.decode("a|b|c"))
     }
 
+    @Test
+    fun `debrief codec keeps later fields intact when free text contains the field separator`() {
+        // Regression (5 Dec 2026 audit): a pipe in a note shifted every later field.
+        val debrief = CoachDebrief(
+            sessionTitleDe = "Titel | Teil 2",
+            durationMinutes = 10,
+            feedback = CoachFeedback("stark | klar", "schwach | unklar", "muster", "wegen | dem", "a | b", "aktion | jetzt"),
+            plan = listOf(CoachPlanItem(CoachPlanKind.MORE_SPEAKING, "Mehr Sprechen", "Dialoge")),
+            assessedSkills = listOf(C1SkillDomain.SPEAKING),
+            nextSessionSummaryDe = "nächste | Schritt",
+            sessionId = "session-1",
+            skillScores = mapOf(C1SkillDomain.SPEAKING to 61)
+        )
+        val decoded = CoachDebriefCodec.decode(CoachDebriefCodec.encode(debrief))
+        assertNotNull(decoded)
+        assertEquals("session-1", decoded!!.sessionId)
+        assertEquals(mapOf(C1SkillDomain.SPEAKING to 61), decoded.skillScores)
+        assertEquals(listOf(C1SkillDomain.SPEAKING), decoded.assessedSkills)
+        assertEquals(1, decoded.plan.size)
+        assertEquals("aktion   jetzt", decoded.feedback.action)
+        assertEquals("nächste   Schritt", decoded.nextSessionSummaryDe)
+    }
+
+    @Test
+    fun `feedback request with separator characters in a change survives a round trip`() {
+        val request = CoachFeedbackRequest(now(), accepted = false, requestedChanges = listOf("mehr ~ Sprechen"), sessionId = "s1")
+        val all = CoachFeedbackRequest.decodeAll(CoachFeedbackRequest.encodeAll(listOf(request, request)))
+        assertEquals(2, all.size)
+    }
+
     private fun now(): Long = 1_700_000_000_000L
 }

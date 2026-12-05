@@ -85,7 +85,7 @@ internal fun ExploreFeedCard(
     titleSize: TextUnit = 26.sp
 ) {
     val ivory = DaylightColors.Ivory
-    val shape = RoundedCornerShape(30.dp)
+    val shape = RoundedCornerShape(16.dp)
     var menuOpen by remember { mutableStateOf(false) }
     val formatName = feedCardFormatLabel(resource.format)
     Box(
@@ -113,7 +113,7 @@ internal fun ExploreFeedCard(
         ) {
             when {
                 resource.format == GermanResourceFormat.PODCAST -> PodcastField(resource, Modifier.fillMaxSize())
-                else -> DrawnGlowField(modifier = Modifier.fillMaxSize(), glowX = 0.75f, glowY = 0.3f)
+                else -> Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0xFF1B1840), Color(0xFF0F1426)))))
             }
         }
         // Legibility scrim: clear down to ~50%, then darkening to 0.85 at the bottom.

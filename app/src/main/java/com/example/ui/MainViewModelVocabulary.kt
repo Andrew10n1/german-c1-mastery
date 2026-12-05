@@ -29,7 +29,7 @@ internal fun MainViewModel.runVocabularyAssessment(
             onResult(Result.failure(IllegalArgumentException("Keine bewertbare Antwort oder ungültiger Kontext.")))
             return
         }
-        viewModelScope.launch {
+        launchGuarded {
             try {
                 val prompt = AdaptiveProductionPrompt(
                     card.id, 0, C1SkillDomain.SPEAKING, "Ausdruck eigenständig verwenden",

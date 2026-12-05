@@ -525,14 +525,14 @@ private fun RowScope.DockItem(
                         .padding(top = 3.dp, end = 8.dp)
                         .size(8.dp)
                         .clip(CircleShape)
-                        .background(palette.goldAccent)
+                        .background(com.example.ui.ds.PaletteB.AccentVioletLight)
                 )
             }
         }
         Text(
             text = dest.label,
             style = MaterialTheme.typography.labelSmall.copy(
-                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                fontWeight = FontWeight.Medium, // one active indicator only (the pill); no weight jump
                 letterSpacing = 0.5.sp
             ),
             color = labelTint,

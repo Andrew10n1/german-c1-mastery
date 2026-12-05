@@ -27,7 +27,7 @@ fun MainViewModel.journalMistake(
     val correct = correctForm.trim()
     if (wrong.isEmpty() || correct.isEmpty() || wrong.equals(correct, ignoreCase = true)) return
     val store = getApplication<android.app.Application>().errorJournalDataStore
-    viewModelScope.launch(Dispatchers.IO) {
+    launchGuarded(Dispatchers.IO) {
         runCatching {
             ErrorJournalStore.record(
                 store,
@@ -48,7 +48,7 @@ fun MainViewModel.journalMistake(
 fun MainViewModel.journalCorrectForm(correctForm: String) {
     if (correctForm.isBlank()) return
     val store = getApplication<android.app.Application>().errorJournalDataStore
-    viewModelScope.launch(Dispatchers.IO) {
+    launchGuarded(Dispatchers.IO) {
         runCatching { ErrorJournalStore.markCorrectForm(store, correctForm) }
     }
 }

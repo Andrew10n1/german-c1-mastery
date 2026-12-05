@@ -6,14 +6,15 @@ import kotlin.math.pow
 /**
  * FSRS-4 style scheduler, offered alongside the legacy custom power-law model.
  * The retrievability curve uses the standard FSRS FACTOR/DECAY constants; the
- * stability transition follows the FSRS-4 linear-damping family. The legacy
- * [PsychometricMathEngine] functions remain the default so existing learner
- * data and migrations are unaffected; this object can be adopted per-cohort.
+ * stability transition follows the FSRS-4 linear-damping family.
+ * Since 3 Dec 2026 (owner decision, [VocabularySrsRollout.FSRS_ROLLOUT_PERCENT] = 100)
+ * this object schedules every vocabulary review; the legacy
+ * [PsychometricMathEngine] law remains as the cohort fallback and for
+ * non-vocabulary SRS rows (e.g. pronunciation cards).
  */
 object FsrsScheduler {
     private const val FACTOR = 19f / 81f
     private const val DECAY = -0.5f
-    private const val DAY_MS = 86_400_000f
 
     fun retrievability(stabilityDays: Float, elapsedDays: Float): Float {
         val s = stabilityDays.coerceAtLeast(0.1f)
@@ -49,9 +50,20 @@ object FsrsScheduler {
         targetRetention: Float
     ): Schedule {
         val g = grade.coerceIn(1, 4)
-        val r = if (previousStability == null) 1f
-                else retrievability(previousStability, elapsedDays)
-        val sPrev = previousStability ?: initialStability(g)
+        val retention = targetRetention.coerceIn(0.72f, 0.97f)
+        // First review: FSRS-4 fixes stability and difficulty to the grade's
+        // initial values. Applying the transition on top of them double-counts
+        // the grade: a first-review lapse used to shrink initialStability(1)
+        // from 0.4d to 0.14d, and the difficulty shift re-adjusted
+        // initialDifficulty(g) (grade 1: 9 -> 10).
+        if (previousStability == null) {
+            val s0 = initialStability(g)
+            val d0 = initialDifficulty(g)
+            val interval0 = s0 * (retention.pow(1f / DECAY) - 1f) / FACTOR
+            return Schedule(s0, d0, interval0.coerceIn(0.1f, 365f), 1f)
+        }
+        val r = retrievability(previousStability, elapsedDays)
+        val sPrev = previousStability
         val dPrev = (previousDifficulty ?: initialDifficulty(g)).coerceIn(1f, 10f)
         val dNext = (dPrev - 0.5f * (g - 3)).coerceIn(1f, 10f)
         val sNext = if (g == 1) {
@@ -63,7 +75,6 @@ object FsrsScheduler {
                 (exp(0.8f * (1f - r)) - 1f) * hard * easy
             (sPrev * inc.coerceAtLeast(1f)).coerceIn(0.1f, 120f)
         }
-        val retention = targetRetention.coerceIn(0.72f, 0.97f)
         val interval = sNext * (retention.pow(1f / DECAY) - 1f) / FACTOR
         return Schedule(sNext, dNext, interval.coerceIn(0.1f, 365f), r)
     }

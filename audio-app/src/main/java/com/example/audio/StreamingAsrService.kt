@@ -111,6 +111,12 @@ class StreamingAsrService : Service() {
         } catch (error: IllegalArgumentException) {
             foregroundStartError = "Der Mikrofon-Aufnahmedienst wird von Android nicht unterstützt."
             Log.e(TAG, "Could not promote the service to microphone foreground", error)
+        } catch (error: IllegalStateException) {
+            // 5 Dec 2026 audit: API 31+ throws ForegroundServiceStartNotAllowedException
+            // (an IllegalStateException) when the app is not allowed to start a
+            // foreground service right now. It was uncaught and ended the process.
+            foregroundStartError = "Die Aufnahme kann gerade nicht gestartet werden. Öffne die App und versuch es nochmal."
+            Log.e(TAG, "Could not promote the service to microphone foreground", error)
         }
         return START_NOT_STICKY
     }
@@ -167,6 +173,9 @@ class StreamingAsrService : Service() {
             return
         } catch (error: IllegalArgumentException) {
             rejectStart("Der Mikrofon-Aufnahmedienst wird von Android nicht unterstützt.")
+            return
+        } catch (error: IllegalStateException) {
+            rejectStart("Die Aufnahme kann gerade nicht gestartet werden. Öffne die App und versuch es nochmal.")
             return
         }
 

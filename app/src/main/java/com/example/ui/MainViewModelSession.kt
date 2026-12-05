@@ -21,7 +21,7 @@ internal fun MainViewModel.startSessionWithDurationImpl(minutes: Int, onReady: (
             FunnelLog.Events.SESSION_STARTED,
             mapOf("minutes" to selectedMinutes)
         )
-        viewModelScope.launch {
+        launchGuarded {
             // onReady must run on EVERY path out of this launch: the session screen is
             // built to render chrome over not-yet-loaded content, so a slow AI prompt
             // warm-up or its timeout must never swallow the navigation (the dead tap on

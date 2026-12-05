@@ -112,7 +112,6 @@ object DailySessionPlanner {
     private const val W_RECENT = 0.25f
     private const val W_SRS = 0.20f
     private const val W_WEEKLY = 0.15f
-    private const val W_INTEREST = 0.10f
 
     /**
      * Declared topic interests are content preferences, not skill evidence.
@@ -188,8 +187,10 @@ object DailySessionPlanner {
             val recent = input.recentPerformanceScores[skill] ?: 0f
             val srs = if (skill == C1SkillDomain.VOCABULARY) input.dueSrsRatio else 0f
             val weekly = if (skill == weeklySkill) 1f else 0f
-            val interest = input.interestScores[skill.name] ?: 0f
-            return weakness * W_WEAKNESS + recent * W_RECENT + srs * W_SRS + weekly * W_WEEKLY + interest * W_INTEREST
+            // Declared interests are content preferences, never skill evidence
+            // (see interestScoresFor): PlannerInput.interestScores is deliberately
+            // NOT part of the primary-skill score (5 Dec 2026 audit).
+            return weakness * W_WEAKNESS + recent * W_RECENT + srs * W_SRS + weekly * W_WEEKLY
         }
         return skills.maxByOrNull { score(it) } ?: C1SkillDomain.READING
     }
