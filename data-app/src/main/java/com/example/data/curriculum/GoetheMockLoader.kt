@@ -286,7 +286,7 @@ object GoetheMockLoader {
                 val id = o.getString("id")
                 if (!seen.add(id)) return@runCatching null
                 GoetheSchreiben2Training(id, o.optString("topicDe"), schreiben2(o))
-            }.onFailure { Log.w(TAG, "Skipping Schreiben-2 training task $i: ${it.message}") }.getOrNull()
+            }.onFailure { runCatching { Log.w(TAG, "Skipping Schreiben-2 training task $i: ${it.message}") } }.getOrNull()
         }
     }
 
@@ -314,7 +314,7 @@ object GoetheMockLoader {
                 }
                 require(turns.isNotEmpty()) { "no turns" }
                 GoetheSprechen2Partner(id, o.optString("topicDe"), sprechen2(o), turns)
-            }.onFailure { Log.w(TAG, "Skipping Sprechen-2 partner task $i: ${it.message}") }.getOrNull()
+            }.onFailure { runCatching { Log.w(TAG, "Skipping Sprechen-2 partner task $i: ${it.message}") } }.getOrNull()
         }
     }
 
