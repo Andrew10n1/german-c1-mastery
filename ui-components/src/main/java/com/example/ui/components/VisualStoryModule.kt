@@ -115,14 +115,13 @@ fun VisualStoryModule(
             Surface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp), color = pillarColor.copy(alpha = 0.1f)) {
                 Text(keyInsight, modifier = Modifier.padding(12.dp), style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold), color = palette.imprintStageText)
             }
-            Button(
+            com.example.ui.ds.AppButton(
+                text = "Abschnitt abschließen",
                 onClick = onSceneComplete,
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = palette.primaryAccent,
-                    contentColor = contentColorOnAccent(palette.primaryAccent)
-                ),
-                modifier = Modifier.heightIn(min = 48.dp)
-            ) { Text("Abschnitt abschließen") }
+                modifier = Modifier.heightIn(min = 48.dp),
+                style = com.example.ui.ds.AppButtonStyle.Primary,
+                fullWidth = false
+            )
         }
     }
 }

@@ -134,16 +134,11 @@ fun VisualMemoryCard(
                 )
             }
             if (hasDetails) {
-                OutlinedButton(
+                com.example.ui.ds.AppButton(
+                    text = if (showMeaning) "Bedeutung ausblenden" else "Bedeutung & Hinweis zeigen",
                     onClick = { showMeaning = !showMeaning },
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                ) {
-                    Text(
-                        text = if (showMeaning) "Bedeutung ausblenden" else "Bedeutung & Hinweis zeigen",
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
+                    style = com.example.ui.ds.AppButtonStyle.Secondary
+                )
                 if (showMeaning) {
                     Surface(
                         modifier = Modifier.fillMaxWidth(),
@@ -186,29 +181,10 @@ fun VisualMemoryCard(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 if (onSpeak != null) {
-                    OutlinedButton(
-                        onClick = onSpeak,
-                        modifier = Modifier.heightIn(min = 48.dp)
-                    ) {
-                        Text("Anhören", maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    }
+                    com.example.ui.ds.AppButton("Anhören", onSpeak, style = com.example.ui.ds.AppButtonStyle.Secondary, fullWidth = false)
                 }
-                OutlinedButton(
-                    onClick = { onRate(1) },
-                    modifier = Modifier.heightIn(min = 48.dp)
-                ) {
-                    Text("Nochmal", maxLines = 1, overflow = TextOverflow.Ellipsis)
-                }
-                Button(
-                    onClick = { onRate(3) },
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = palette.primaryAccent,
-                        contentColor = contentColorOnAccent(palette.primaryAccent)
-                    ),
-                    modifier = Modifier.heightIn(min = 48.dp)
-                ) {
-                    Text("Gewusst", maxLines = 1, overflow = TextOverflow.Ellipsis)
-                }
+                com.example.ui.ds.AppButton("Nochmal", { onRate(1) }, style = com.example.ui.ds.AppButtonStyle.Secondary, fullWidth = false)
+                com.example.ui.ds.AppButton("Gewusst", { onRate(3) }, style = com.example.ui.ds.AppButtonStyle.Primary, fullWidth = false)
             }
         }
     }

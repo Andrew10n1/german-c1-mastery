@@ -314,31 +314,19 @@ fun SentenceShadowingDeck(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 // Play Line with Synchronized Karaoke Highlight
-                Button(
+                com.example.ui.ds.AppButton(
+                    text = if (isKaraokePlaying) "Mitsprechen..." else "Anhören & Mitsprechen",
                     onClick = {
                         currentTurn?.let { turn ->
                             audio.speakPhrase(turn.line, speed = selectedSpeed)
                             isKaraokePlaying = true
                         }
                     },
-                    colors = ButtonDefaults.buttonColors(containerColor = palette.primaryAccent),
-                    shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
-                    modifier = Modifier.weight(1.3f).height(46.dp).testTag("play_shadowing_karaoke_btn")
-                ) {
-                    val fg = contentColorOnAccent(palette.primaryAccent)
-                    // Decorative icon: the "Anhören & Mitsprechen" label
-                    // next to it in the same button carries the meaning, so
-                    // the icon stays undescribed. (28 Nov 2026, completion
-                    // run, worker A — kept null deliberately, not a gap.)
-                    Icon(
-                        imageVector = if (isKaraokePlaying) Icons.Rounded.GraphicEq else Icons.Rounded.PlayArrow,
-                        contentDescription = null,
-                        tint = fg,
-                        modifier = Modifier.size(18.dp)
-                    )
-                    Spacer(Modifier.width(6.dp))
-                    Text(if (isKaraokePlaying) "Mitsprechen..." else "Anhören & Mitsprechen", color = fg, style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold))
-                }
+                    modifier = Modifier.weight(1.3f).testTag("play_shadowing_karaoke_btn"),
+                    style = com.example.ui.ds.AppButtonStyle.Primary,
+                    icon = if (isKaraokePlaying) Icons.Rounded.GraphicEq else Icons.Rounded.PlayArrow,
+                    fullWidth = false
+                )
 
                 // Next Sentence in Dialogue
                 Surface(
@@ -370,7 +358,8 @@ fun SentenceShadowingDeck(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                OutlinedButton(
+                com.example.ui.ds.AppButton(
+                    text = if (speechController.isListening) "Aufnahme stoppen" else "Selbst testen (Phoneme)",
                     onClick = {
                         if (speechController.isListening) {
                             speechController.stopListening()
@@ -387,29 +376,13 @@ fun SentenceShadowingDeck(
                             ).show()
                         }
                     },
-                    shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
-                    border = BorderStroke(
-                        1.dp,
-                        if (speechController.isListening) palette.warningRed else palette.secondaryAccent.copy(alpha = 0.7f)
-                    ),
                     modifier = Modifier
                         .weight(1f)
-                        .height(44.dp)
-                        .testTag("shadowing_self_check_btn")
-                ) {
-                    Icon(
-                        imageVector = if (speechController.isListening) Icons.Rounded.Stop else Icons.Rounded.Mic,
-                        contentDescription = "Selbst sprechen & Phoneme prüfen",
-                        tint = if (speechController.isListening) palette.warningRed else palette.secondaryAccent,
-                        modifier = Modifier.size(16.dp)
-                    )
-                    Spacer(Modifier.width(6.dp))
-                    Text(
-                        text = if (speechController.isListening) "Aufnahme stoppen" else "Selbst testen (Phoneme)",
-                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = if (speechController.isListening) palette.warningRed else palette.secondaryAccent
-                    )
-                }
+                        .testTag("shadowing_self_check_btn"),
+                    style = com.example.ui.ds.AppButtonStyle.Secondary,
+                    icon = if (speechController.isListening) Icons.Rounded.Stop else Icons.Rounded.Mic,
+                    fullWidth = false
+                )
 
                 if (modelPhonemePreview != null && modelPhonemePreview.wordBreakdown.isNotEmpty()) {
                     Surface(
