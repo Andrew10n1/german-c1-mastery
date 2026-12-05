@@ -112,7 +112,7 @@ fun AussprachePracticeScreen(
                 }
             }
             items(focuses) { f ->
-                FocusChip(f, focusFilter == f, "aussprache_filter_$f") {
+                FocusChip(ausspracheFocusLabel(f), focusFilter == f, "aussprache_filter_$f") {
                     focusFilter = f; visibleCount = 15
                 }
             }
@@ -135,7 +135,7 @@ fun AussprachePracticeScreen(
                             color = DaylightColors.Ivory.copy(alpha = 0.92f),
                         )
                         Text(
-                            text = "Schwerpunkt: ${item.focus}",
+                            text = "Schwerpunkt: ${ausspracheFocusLabel(item.focus)}",
                             style = MaterialTheme.typography.labelSmall,
                             color = DaylightColors.Cream,
                         )
@@ -192,13 +192,37 @@ private fun FocusChip(label: String, selected: Boolean, tag: String, onClick: ()
     Text(
         text = label,
         style = MaterialTheme.typography.labelLarge,
-        color = if (selected) DaylightColors.Night else DaylightColors.Ivory,
+        maxLines = 1,
+        softWrap = false,
+        // Reference spec 5: selected = violet 16% fill + violet text, idle = Surface 2, no white pill.
+        color = if (selected) Color(0xFFB4A9FA) else DaylightColors.Ivory,
         modifier = Modifier
             .heightIn(min = 48.dp)
             .clip(RoundedCornerShape(24.dp))
-            .background(if (selected) DaylightColors.Ivory else Color.White.copy(alpha = 0.12f))
+            .background(if (selected) Color(0xFF8B7CF6).copy(alpha = 0.16f) else Color(0xFF161C33))
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 13.dp)
             .testTag(tag)
     )
+}
+
+/**
+ * Display names for the pronunciation focus keys (5 Dec 2026, worker 4, UNCOMPILED). Unknown keys
+ * fall back to a prettified raw name: underscores to " / " pairs or spaces, first letter upper-case.
+ */
+internal fun ausspracheFocusLabel(key: String): String = when (key) {
+    "ei_ie" -> "ei / ie"
+    "ss_s" -> "ß / s"
+    "auslautverhaertung" -> "Auslautverhärtung"
+    "r" -> "R-Laute"
+    "oe" -> "ö"
+    "ue" -> "ü"
+    "ich_ach", "ich_ach_ch" -> "ich / ach"
+    "fremdwort_akzent" -> "Fremdwortakzent"
+    "st_sp" -> "st / sp"
+    else -> {
+        val parts = key.split('_').filter { it.isNotBlank() }
+        val joined = if (parts.size == 2 && parts.all { it.length <= 3 }) parts.joinToString(" / ") else parts.joinToString(" ")
+        joined.replaceFirstChar { it.uppercase() }.ifBlank { key }
+    }
 }
