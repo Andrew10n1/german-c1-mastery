@@ -111,7 +111,7 @@ def walk_exams(prefix):
             # one level deeper: whatever the exam hub offers
             xml = dump('%s_exam_hub' % prefix)
             L('exam hub labels: ' + ' | '.join(l[:40] for l in labels(xml))[:900])
-            for inner in ('Modelltest', 'Goethe', 'Lesen', 'Hören', 'Schreiben', 'Sprechen'):
+            for inner in ('Lesen', 'Hören', 'Schreiben', 'Sprechen', 'Prüfung starten'):
                 xml = dump('%s_exam_%s' % (prefix, inner))
                 if tap(xml, [inner], ymin=300):
                     time.sleep(6); shot('%s_exam_in_%s' % (prefix, inner))
