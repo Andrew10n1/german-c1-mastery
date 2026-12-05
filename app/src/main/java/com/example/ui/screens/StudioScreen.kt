@@ -152,7 +152,7 @@ fun StudioScreen(
                 )
                 // Coach and Profil moved out of the tool list into the header (2 Dec 2026).
                 Row(
-                    modifier = Modifier.align(Alignment.TopEnd).offset(x = (-12).dp, y = 28.dp),
+                    modifier = Modifier.align(Alignment.TopEnd).offset(x = (-16).dp, y = 44.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Box(Modifier.padding(start = 8.dp).clip(RoundedCornerShape(14.dp)).background(Color(0xFF0B1020).copy(alpha = 0.88f))) {
@@ -314,10 +314,11 @@ private fun SkillBand(
             modifier = Modifier
                 .align(Alignment.TopEnd)
                 .offset(x = (-18).dp, y = titleY)
+                .width(116.dp)
                 .heightIn(min = 40.dp)
                 .clip(RoundedCornerShape(20.dp))
-                .background(Color(0xFF0B1020).copy(alpha = 0.88f)) // solid scrim over the photo
-                .padding(horizontal = 16.dp, vertical = 9.dp),
+                .background(Color(0xFF0B1020).copy(alpha = 0.88f)) // solid scrim over the photo, fixed width so tags align
+                .padding(horizontal = 8.dp, vertical = 9.dp),
             contentAlignment = Alignment.Center
         ) {
             Text(text = tag, style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 13.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold), color = Color.White)

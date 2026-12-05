@@ -94,7 +94,6 @@ internal fun ExploreHero(
                 )
             )
         )
-        ConstellationScene(modifier = Modifier.matchParentSize(), backdrop = false)
         Text(
             text = "ENTDECKEN",
             style = DaylightLabel,

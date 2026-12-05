@@ -281,7 +281,7 @@ fun ProfileScreen(
         )
         if (libraryExpanded) {
             listOf(
-                LibraryArea("Wortschatz", "${savedWords.size} gespeichert"),
+                LibraryArea("Wortschatz", if (savedWords.isEmpty()) "Tippe im Text auf ein Wort" else "${savedWords.size} gespeichert"),
                 // 2 Dec 2026 (Instinct, Andrew 11:04): "Verlauf" and "Meine Notizen" are
                 // removed. Fortschritt already opens from the top of Profil and from
                 // Coach, and the app has no notes feature or storage.
@@ -323,7 +323,7 @@ fun ProfileScreen(
         // stays outside this toggle: it is an alert, not a setting.
         ProfileHubRow(
             title = "Einstellungen",
-            subtitle = "Lernkontext, Klang, Erinnerungen, Datenschutz",
+            subtitle = "Klang, Erinnerungen, Datenschutz",
             accent = SkillAccent.Hoeren,
             tag = "archive_settings_toggle",
             onClick = { settingsExpanded = !settingsExpanded },

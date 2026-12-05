@@ -103,7 +103,7 @@ class ObjektivShotTest : BeatShotTestBase() {
                         DayLine("19:00", "Sprich: Dein Training in 60 Sekunden", "Sprechen")
                     ),
                     onFinish = {},
-                    openingPlace = "Hamburg · 06:40",
+                    openingPlace = "Esslingen · 06:40",
                     sentence = personalSentence(listOf("IT", "Medizin"), listOf("Technologie"), "klar und professionell"),
                     payoff = { "Heute: 2 Lesetexte zu ${it.label}" }
                 )

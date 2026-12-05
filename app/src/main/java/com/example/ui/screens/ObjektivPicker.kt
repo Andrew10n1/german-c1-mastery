@@ -216,10 +216,13 @@ fun ObjektivPicker(
                         fontFamily = InterDaylightFamily,
                         fontWeight = FontWeight.SemiBold,
                         fontSize = 15.sp,
-                        color = b.InkOnLight,
+                        color = Color.White,
+                        maxLines = 1,
+                        softWrap = false,
                         modifier = Modifier
-                            .clip(CircleShape)
-                            .background(b.TextPrimary)
+                            .heightIn(min = 48.dp)
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(Color(0xFF8B7CF6).copy(alpha = 0.24f))
                             .clickable { onToggle(o.id) }
                             .padding(horizontal = 18.dp, vertical = 12.dp)
                     )
@@ -315,15 +318,15 @@ private fun Dial(
             // Tick ring, rotates with the turn.
             Canvas(Modifier.fillMaxSize().rotate(ring)) {
                 val r = size.minDimension / 2f
-                val ticks = 72
+                val ticks = 48
                 for (i in 0 until ticks) {
-                    val long = i % 6 == 0
+                    val long = i % 4 == 0
                     rotate(i * (360f / ticks)) {
                         drawLine(
-                            color = if (long) b.AccentVioletLight else b.AccentVioletLight.copy(alpha = 0.55f),
+                            color = if (long) b.AccentVioletLight.copy(alpha = 0.7f) else b.AccentVioletLight.copy(alpha = 0.22f),
                             start = Offset(center.x, center.y - r + 2.dp.toPx()),
-                            end = Offset(center.x, center.y - r + (if (long) 14.dp.toPx() else 8.dp.toPx())),
-                            strokeWidth = if (long) 3.dp.toPx() else 2.dp.toPx(),
+                            end = Offset(center.x, center.y - r + (if (long) 10.dp.toPx() else 6.dp.toPx())),
+                            strokeWidth = if (long) 2.dp.toPx() else 1.dp.toPx(),
                             cap = StrokeCap.Round
                         )
                     }
@@ -333,7 +336,7 @@ private fun Dial(
             Box(
                 Modifier
                     .align(Alignment.TopCenter)
-                    .size(18.dp)
+                    .size(8.dp)
                     .background(b.GlowLavender, CircleShape)
             )
             // Lens: photo crossfades per option, label on top.
@@ -352,8 +355,8 @@ private fun Dial(
                         wash = listOf(0f to b.BgMid, 1f to b.BgTop),
                         scrim = listOf(
                             0f to b.BgBase.copy(alpha = 0.0f),
-                            0.55f to b.BgBase.copy(alpha = 0.25f),
-                            1f to b.BgBase.copy(alpha = 0.55f)
+                            0.4f to b.BgBase.copy(alpha = 0.45f),
+                            1f to b.BgBase.copy(alpha = 0.78f)
                         ),
                         brightness = 1.3f,
                         modifier = Modifier.fillMaxSize()

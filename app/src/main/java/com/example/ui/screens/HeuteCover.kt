@@ -92,7 +92,7 @@ internal fun HeuteCover(
         minOf(775.dp, maxOf(screenHeightDp.dp * 0.96f - 96.dp, 560.dp))
     }
     // 5 Dec 2026 (worker 2): the pills sit at least 16dp below the descender of the "Heute" word block.
-    val pillTop = 78.dp + (minOf(148.dp, (androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp * 0.375f).dp) * 1.2f) + 16.dp
+    val pillTop = 78.dp + (minOf(148.dp, (androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp * 0.375f).dp) * 1.2f) + 28.dp
     val clock = remember {
         java.time.LocalTime.now().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm"))
     }
@@ -237,7 +237,7 @@ internal fun HeuteCover(
             // Editorial index (5 Dec 2026, worker 3): the four skills as a quiet typographic line under
             // the masthead. Done ones are bright, the rest dim. Real state only (skillsDoneToday).
             Column(modifier = Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp).offset(y = pillTop)) {
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth().clearAndSetSemantics { }) {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth().clearAndSetSemantics { }) {
                     DaylightSkill.entries.forEachIndexed { i, sk ->
                         val done = sk in skillsDoneToday
                         val next = i == nextIndex
@@ -257,7 +257,7 @@ internal fun HeuteCover(
                         ) {
                             Text(
                                 text = sk.labelDe.uppercase(),
-                                style = DaylightLabel.copy(fontSize = 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.8.sp),
+                                style = DaylightLabel.copy(fontSize = 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.sp),
                                 color = if (done || next) com.example.ui.ds.PaletteB.InkOnLight else Color.White,
                                 maxLines = 1,
                                 softWrap = false
@@ -272,7 +272,7 @@ internal fun HeuteCover(
             litSteps = if (nextIndex < 0) 4 else nextIndex + 1,
             backdrop = false,
             // Compact phones: the sun disc sat on the HAMBURG label (render 320dp), so it is hidden there.
-            showSun = coverHeight >= 700.dp,
+            showSun = false, // the hairline horizon floated mid-photo without purpose (5 Dec 2026 render)
             quiet = true
         )
         // 3 Dec 2026 (lane I): bottom-anchored cluster — location, headline and the glass

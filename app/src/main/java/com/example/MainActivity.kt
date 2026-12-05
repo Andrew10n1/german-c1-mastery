@@ -60,6 +60,7 @@ import com.example.data.settings.errorJournalDataStore
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.data.resource.ConnectivityMonitor
 import com.example.data.resource.GermanLearningResource
@@ -408,12 +409,12 @@ fun GermanC1AppRoot(
             if (!online) {
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
-                    color = palette.warningRed.copy(alpha = 0.14f)
+                    color = androidx.compose.ui.graphics.Color(0xFF161C33)
                 ) {
                     Text(
                         text = "Offline – gespeicherte Inhalte bleiben verfügbar; KI-Funktionen brauchen Verbindung.",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = palette.warningRed,
+                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp),
+                        color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.78f),
                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
                     )
                 }

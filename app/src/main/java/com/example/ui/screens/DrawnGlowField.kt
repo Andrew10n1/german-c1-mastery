@@ -82,7 +82,7 @@ fun DrawnGlowField(
  * instead of a mid-word cut (Lane O S1, 3 Dec 2026, Instinct). UNCOMPILED.
  */
 fun Modifier.fadeEndEdge(width: androidx.compose.ui.unit.Dp = 32.dp): Modifier =
-    this
+    if (true) this else this
         .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }
         .drawWithContent {
             drawContent()
