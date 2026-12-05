@@ -200,17 +200,9 @@ private fun LiveVoiceControlsRow(
         Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
             Box(
                 modifier = Modifier
-                    .size(220.dp)
-                    .background(
-                        androidx.compose.ui.graphics.Brush.radialGradient(
-                            0f to pb.GlowLavender.copy(alpha = 0.95f),
-                            0.38f to pb.AccentViolet.copy(alpha = 0.42f),
-                            0.70f to pb.AccentBlue.copy(alpha = 0.14f),
-                            1f to androidx.compose.ui.graphics.Color.Transparent
-                        ),
-                        CircleShape
-                    )
+                    .size(72.dp)
                     .clip(CircleShape)
+                    .background(pb.AccentVioletLight)
                     .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onPrimaryClick)
                     .testTag("live_voice_toggle_btn"),
                 contentAlignment = Alignment.Center
@@ -218,8 +210,8 @@ private fun LiveVoiceControlsRow(
                 Icon(
                     Icons.Rounded.Mic,
                     contentDescription = "Live-Gespräch starten",
-                    tint = pb.TextPrimary,
-                    modifier = Modifier.size(40.dp)
+                    tint = pb.BgBase,
+                    modifier = Modifier.size(30.dp)
                 )
             }
         }
@@ -572,16 +564,21 @@ fun LiveOrbStage(
     bigLine: String,
     level: Float,
     isLive: Boolean,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onRepeat: (() -> Unit)? = null,
+    onSkip: (() -> Unit)? = null
 ) {
     val accent = com.example.ui.ds.SkillAccent.Sprechen
     val lv = level.coerceIn(0f, 1f)
-    val pulse by androidx.compose.animation.core.rememberInfiniteTransition(label = "orb").animateFloat(
-        initialValue = 0.94f, targetValue = 1.06f,
-        animationSpec = androidx.compose.animation.core.infiniteRepeatable(androidx.compose.animation.core.tween(1600), androidx.compose.animation.core.RepeatMode.Reverse),
-        label = "orb_pulse"
-    )
-    val breathe = if (isLive) pulse else 1f
+    var elapsedSec by remember { mutableStateOf(0) }
+    LaunchedEffect(isLive) {
+        elapsedSec = 0
+        while (isLive) {
+            kotlinx.coroutines.delay(1000)
+            elapsedSec += 1
+        }
+    }
+    val clock = "%d:%02d".format(elapsedSec / 60, elapsedSec % 60)
     Column(
         modifier = modifier.fillMaxWidth().padding(vertical = 8.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -596,31 +593,37 @@ fun LiveOrbStage(
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.padding(horizontal = 16.dp)
         )
-        Box(
-            modifier = Modifier.size(132.dp).testTag("live_orb"),
-            contentAlignment = Alignment.Center
-        ) {
-            androidx.compose.foundation.Canvas(modifier = Modifier.fillMaxSize()) {
-                val base = size.minDimension / 2f
-                val core = base * 0.22f * (1f + 0.30f * lv) * breathe
-                // One hairline ring and a small solid core: quiet, no glow disc.
-                drawCircle(
-                    color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.22f),
-                    radius = base * (0.62f + 0.18f * lv), center = center,
-                    style = androidx.compose.ui.graphics.drawscope.Stroke(width = 1.dp.toPx())
-                )
-                drawCircle(color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.92f), radius = core, center = center)
-            }
-        }
-        Text(
-            text = status,
+        // Status line: small level meter plus "<status> · <time>". No orb (restraint pass).
+        Row(
             modifier = Modifier
                 .semantics { liveRegion = LiveRegionMode.Polite }
                 .background(com.example.ui.ds.Immersive.Glass, androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
                 .padding(horizontal = 14.dp, vertical = 8.dp),
-            style = com.example.ui.ds.DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 15.sp),
-            color = androidx.compose.ui.graphics.Color.White
-        )
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Row(
+                modifier = Modifier.height(18.dp).testTag("live_orb"),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(3.dp)
+            ) {
+                val weights = floatArrayOf(0.45f, 0.8f, 1f, 0.7f, 0.5f)
+                for (k in 0 until 5) {
+                    val h = if (isLive) (4f + 14f * lv * weights[k]).coerceAtMost(18f) else 4f
+                    Box(
+                        Modifier
+                            .width(3.dp)
+                            .height(h.dp)
+                            .background(androidx.compose.ui.graphics.Color.White.copy(alpha = if (isLive) 0.92f else 0.4f), androidx.compose.foundation.shape.RoundedCornerShape(2.dp))
+                    )
+                }
+            }
+            Text(
+                text = if (isLive) "$status \u00B7 $clock" else status,
+                style = com.example.ui.ds.DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 15.sp),
+                color = androidx.compose.ui.graphics.Color.White
+            )
+        }
         Text(
             text = bigLine,
             style = com.example.ui.ds.daylightSerif(28.sp).copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, lineHeight = 34.sp),
@@ -630,5 +633,33 @@ fun LiveOrbStage(
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp)
         )
+        if (onRepeat != null || onSkip != null) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (onRepeat != null) {
+                    Text(
+                        text = "Nochmal hören",
+                        style = com.example.ui.ds.DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 14.sp),
+                        color = androidx.compose.ui.graphics.Color.White,
+                        modifier = Modifier
+                            .heightIn(min = 48.dp)
+                            .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onRepeat)
+                            .padding(horizontal = 14.dp, vertical = 14.dp)
+                            .testTag("live_repeat_btn")
+                    )
+                }
+                if (onSkip != null) {
+                    Text(
+                        text = "Überspringen",
+                        style = com.example.ui.ds.DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 14.sp),
+                        color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.8f),
+                        modifier = Modifier
+                            .heightIn(min = 48.dp)
+                            .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onSkip)
+                            .padding(horizontal = 14.dp, vertical = 14.dp)
+                            .testTag("live_skip_btn")
+                    )
+                }
+            }
+        }
     }
 }
