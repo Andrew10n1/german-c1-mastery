@@ -370,7 +370,9 @@ fun ImmersiveHubHeader(
     // The scene lives in its own band above the text and never sits under a headline.
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Box(Modifier.fillMaxWidth().height(if (!showScene) 48.dp else if (height >= 260) 170.dp else 140.dp)) {
-            if (showScene) HubScene(scene, accent, Modifier.align(Alignment.CenterEnd).fillMaxHeight().fillMaxWidth(0.62f))
+            if (showScene) {
+                HubScene(scene, accent, Modifier.align(Alignment.CenterEnd).fillMaxHeight().fillMaxWidth(0.62f))
+            }
             Box(
                 Modifier.size(48.dp).clip(CircleShape).background(Color(0xFF0B1020).copy(alpha = 0.55f)).pressScale(onBack).testTag(backTag),
                 contentAlignment = Alignment.Center,

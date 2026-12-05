@@ -262,22 +262,21 @@ fun ProfileScreen(
         // the whole header row is the toggle (48 dp min touch height,
         // like LibraryRow); the chevron shows the state. The rows below
         // are unchanged navigation, only gated on the toggle.
-        DaylightSectionHeader(
+        ProfileHubRow(
             title = "Mein Mix",
-            modifier = Modifier
-                .padding(top = DsSpace.md)
-                .heightIn(min = 48.dp)
-                .clickable(onClick = onOpenMix)
-                .testTag("profile_open_mix"),
-            trailing = { Text("ÖFFNEN", style = com.example.ui.ds.DaylightLabel, color = palette.textSecondary) }
+            subtitle = "Felder und Gewichtung",
+            accent = SkillAccent.Schreiben,
+            tag = "profile_open_mix",
+            onClick = onOpenMix,
+            modifier = Modifier.padding(top = DsSpace.md),
+            trailing = { Text("ÖFFNEN", style = com.example.ui.ds.DaylightLabel, color = Color.White.copy(alpha = 0.85f)) }
         )
-        DaylightSectionHeader(
+        ProfileHubRow(
             title = "Meine Bibliothek",
-            modifier = Modifier
-                .padding(top = DsSpace.md)
-                .heightIn(min = 48.dp)
-                .clickable { libraryExpanded = !libraryExpanded }
-                .testTag("archive_library_toggle"),
+            subtitle = "Wortschatz und Wiederholung",
+            accent = SkillAccent.Lesen,
+            tag = "archive_library_toggle",
+            onClick = { libraryExpanded = !libraryExpanded },
             trailing = { ArchiveChevron(expanded = libraryExpanded) }
         )
         if (libraryExpanded) {
@@ -322,13 +321,12 @@ fun ProfileScreen(
         // they start closed and reveal on tap, so they never dominate the
         // screen. The conditional "Ausstehende KI-Bewertungen" card above
         // stays outside this toggle: it is an alert, not a setting.
-        DaylightSectionHeader(
+        ProfileHubRow(
             title = "Einstellungen",
-            modifier = Modifier
-                .padding(top = DsSpace.md)
-                .heightIn(min = 48.dp)
-                .clickable { settingsExpanded = !settingsExpanded }
-                .testTag("archive_settings_toggle"),
+            subtitle = "Lernkontext, Klang, Erinnerungen, Datenschutz",
+            accent = SkillAccent.Hoeren,
+            tag = "archive_settings_toggle",
+            onClick = { settingsExpanded = !settingsExpanded },
             trailing = { ArchiveChevron(expanded = settingsExpanded) }
         )
 
@@ -1006,7 +1004,7 @@ private fun ArchiveChevron(expanded: Boolean) {
     Icon(
         imageVector = if (expanded) Icons.Rounded.KeyboardArrowUp else Icons.Rounded.KeyboardArrowDown,
         contentDescription = null,
-        tint = palette.textSecondary
+        tint = Color.White.copy(alpha = 0.85f)
     )
 }
 

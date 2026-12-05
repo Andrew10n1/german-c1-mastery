@@ -234,8 +234,8 @@ fun VisualLessonDeck(
             val st = steps[target]
             val sl = slides[st.slide]
             Column(
-                Modifier.fillMaxWidth().testTag("visual_step_${st.stage.name}"),
-                verticalArrangement = Arrangement.spacedBy(14.dp)
+                Modifier.fillMaxWidth().heightIn(min = 420.dp).testTag("visual_step_${st.stage.name}"),
+                verticalArrangement = Arrangement.spacedBy(18.dp, Alignment.CenterVertically)
             ) {
                 when (st.stage) {
                     Stage.SEHEN -> SeeStage(sl, visualSupport, grammarVisual)
@@ -261,8 +261,10 @@ fun VisualLessonDeck(
             testTag = if (isLast && primaryText == finishText) "visual_deck_finish" else "visual_deck_next"
         )
         Row(Modifier.fillMaxWidth()) {
-            if (index > 0) BeatGhost(text = "Zurück", onClick = { back() }, modifier = Modifier.weight(1f))
-            if (index > 0) Spacer(Modifier.size(10.dp))
+            if (index > 0) {
+                BeatGhost(text = "Zurück", onClick = { back() }, modifier = Modifier.weight(1f))
+                Spacer(Modifier.size(10.dp))
+            }
             BeatGhost(text = "Überspringen", onClick = onFinished, modifier = Modifier.weight(1f))
         }
     }
@@ -307,13 +309,13 @@ private fun SeeStage(
             highlightIndex = 1,
             accent = deckAccent.glow,
             ink = com.example.ui.ds.DaylightColors.Ivory,
-            height = 230.dp
+            height = 280.dp
         )
         Text(
             slide.highlightRule,
-            style = MaterialTheme.typography.bodyLarge,
-            color = Color.White.copy(alpha = 0.82f),
-            maxLines = 2,
+            style = MaterialTheme.typography.titleMedium,
+            color = Color.White.copy(alpha = 0.9f),
+            maxLines = 3,
             modifier = Modifier.fillMaxWidth(),
             textAlign = androidx.compose.ui.text.style.TextAlign.Center
         )
@@ -346,7 +348,7 @@ private fun CompressStage(slide: VisualSlide, compressed: Boolean) {
         exit = fadeOut(animationSpec = tween(durationMillis = ms)) +
             shrinkHorizontally(animationSpec = tween(durationMillis = ms))
     ) {
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             slide.formulaBefore.split(" ").filter { it.isNotBlank() }.forEach { w ->
                 WordTile(w, palette.warningRed)
             }
@@ -358,7 +360,7 @@ private fun CompressStage(slide: VisualSlide, compressed: Boolean) {
             expandHorizontally(animationSpec = tween(durationMillis = ms)),
         exit = fadeOut(animationSpec = tween(durationMillis = ms))
     ) {
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             slide.formulaAfter.split(" ").filter { it.isNotBlank() }.forEach { w ->
                 WordTile(w, palette.tertiaryAccent)
             }
@@ -371,13 +373,13 @@ private fun CompressStage(slide: VisualSlide, compressed: Boolean) {
     ) {
         Text(
             slide.highlightRule,
-            style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
+            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
             color = deckAccent.glow,
             textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth().padding(DsSpace.md)
+            modifier = Modifier.fillMaxWidth().padding(DsSpace.lg)
         )
     }
-    Text(slide.keyInsight, style = MaterialTheme.typography.bodyMedium, color = Color.White.copy(alpha = 0.82f))
+    Text(slide.keyInsight, style = MaterialTheme.typography.bodyLarge, color = Color.White.copy(alpha = 0.88f))
 }
 
 @Composable
@@ -390,9 +392,9 @@ private fun WordTile(word: String, color: Color) {
     ) {
         Text(
             word,
-            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+            style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
             color = Color.White,
-            modifier = Modifier.padding(horizontal = DsSpace.md, vertical = 10.dp)
+            modifier = Modifier.padding(horizontal = DsSpace.lg, vertical = 14.dp)
         )
     }
 }
@@ -408,15 +410,15 @@ private fun ExampleStage(slide: VisualSlide) {
         border = null,
         modifier = Modifier.fillMaxWidth()
     ) {
-        Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Column(Modifier.padding(22.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             GrammarHighlight(
                 text = slide.microExampleDe,
                 highlightPhrase = key,
                 accent = palette.primaryAccent,
-                style = MaterialTheme.typography.titleLarge,
+                style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
                 color = Color.White
             )
-            Text(slide.microExampleGloss, style = MaterialTheme.typography.bodyMedium, color = Color.White.copy(alpha = 0.82f))
+            Text(slide.microExampleGloss, style = MaterialTheme.typography.bodyLarge, color = Color.White.copy(alpha = 0.82f))
         }
     }
 }
@@ -434,7 +436,7 @@ private fun TrapStage(slide: VisualSlide, shown: Boolean) {
             shape = RoundedCornerShape(palette.visualStyle.optionRadiusDp.dp),
             color = palette.warningRed.copy(alpha = 0.1f),
             border = null,
-            modifier = Modifier.fillMaxWidth().heightIn(min = 120.dp)
+            modifier = Modifier.fillMaxWidth().heightIn(min = 220.dp)
         ) {
             Box(Modifier.fillMaxSize().padding(18.dp), contentAlignment = Alignment.Center) {
                 Column(
@@ -443,13 +445,13 @@ private fun TrapStage(slide: VisualSlide, shown: Boolean) {
                 ) {
                     Text(
                         "DIE FALLE",
-                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.ExtraBold),
                         color = palette.warningRed,
                         textAlign = TextAlign.Center
                     )
                     Text(
                         "Hier passieren die meisten Fehler. Tippe auf „Falle zeigen“ — und sie schnappt zu.",
-                        style = MaterialTheme.typography.bodyMedium,
+                        style = MaterialTheme.typography.titleMedium,
                         color = Color.White.copy(alpha = 0.82f),
                         textAlign = TextAlign.Center
                     )
@@ -477,7 +479,7 @@ private fun TrapStage(slide: VisualSlide, shown: Boolean) {
                         color = palette.warningRed
                     )
                 }
-                Text(slide.commonTrap, style = MaterialTheme.typography.bodyLarge, color = Color.White)
+                Text(slide.commonTrap, style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold), color = Color.White)
                 Surface(
                     shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
                     color = Color.White.copy(alpha = 0.12f),

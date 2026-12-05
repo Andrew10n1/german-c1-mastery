@@ -727,9 +727,9 @@ fun PodcastPlayerCard(
                     artworkPublisher = episodeSourceName ?: mission.sourceName,
                     modifier = Modifier
                         .align(Alignment.CenterHorizontally)
-                        .widthIn(max = 420.dp)
+                        .widthIn(max = 520.dp)
                         .fillMaxWidth()
-                        .aspectRatio(1f)
+                        .aspectRatio(1.35f)
                 )
                 EpisodeMetaLine(
                     episode = episode,

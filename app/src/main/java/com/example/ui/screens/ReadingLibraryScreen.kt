@@ -282,6 +282,13 @@ fun ReadingLibraryScreen(
                             }
                         }
                         }
+                        // Closing scene so a short list does not end in an empty half screen.
+                        com.example.ui.ds.HubScene(
+                            com.example.ui.ds.HubSceneKind.Journal,
+                            com.example.ui.ds.HubAccent.Wortschatz,
+                            Modifier.fillMaxWidth().height(220.dp)
+                        )
+                        }
                     } else {
                         PassageReader(
                             passage = targetPassage,
@@ -379,6 +386,7 @@ private fun PassageCard(passage: C1ReadingPassage, onOpen: () -> Unit) {
                     painter = painterResource(photoRes),
                     contentDescription = "Artikelbild zur Domäne ${domainLabel(passage.domain)}",
                     contentScale = ContentScale.Crop,
+                    alignment = Alignment.TopCenter,
                     modifier = Modifier.matchParentSize()
                 )
             } else {
@@ -702,7 +710,9 @@ private fun LibraryEmptyFrame(
         Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text("Die Bibliothek ist leer", style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Black), color = androidx.compose.ui.graphics.Color.White)
             Text(hint, style = MaterialTheme.typography.bodyLarge, color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.9f))
-            if (actionLabel != null && onAction != null) com.example.ui.ds.GlassListRow(title = actionLabel, onClick = onAction, tag = "library_empty_action")
+            if (actionLabel != null && onAction != null) {
+                com.example.ui.ds.GlassListRow(title = actionLabel, onClick = onAction, tag = "library_empty_action")
+            }
         }
     }
 }
