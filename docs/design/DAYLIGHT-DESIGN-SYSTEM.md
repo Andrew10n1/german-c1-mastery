@@ -1,5 +1,8 @@
 # Sonare "Tageslicht" design system (2 Dec 2026, Instinct)
 
+> **Update (5 Dec 2026 (Berlin), Instinct):** the night-studio components of 4 Dec ([design system](../instinct/2026-12-04-sonare-design-system.md)) are partly applied on `main` next to this system. The Studio header buttons COACH and PROFIL exist, and Heute also opens Coach and Profil. Neither system is finished on every tab.
+
+
 Status: written on 2 Dec 2026 (Berlin) by Instinct from the redesign branch `feat/editorial-local`.
 > **Correction (3 Dec 2026, Berlin, Instinct):** the branch was merged into `main` as `ffca04ec`, and the inner session step cards were restyled afterwards (Lane J ivory cards, 3 Dec). The "not yet restyled" line at the end is closed. Current state: [CURRENT-STATE-2026-12-03](../CURRENT-STATE-2026-12-03.md).
 

@@ -2,7 +2,7 @@
 
 Sonare is a visual-first language-learning product. **Sonare German C1** is its first product: an Android app (Kotlin, Jetpack Compose) that takes an advanced learner to functional C1 German for real work and life in Germany. It is not Goethe exam prep. It is one app for reading, listening, speaking, writing, grammar and vocabulary, steered by an adaptive coach that decides what to learn next from the learner's own evidence.
 
-*README rewritten 3 Dec 2026 (Berlin) by Instinct, against `main` at `cfaa57a9`. It describes what is on `main`. Work that exists only on a lane branch is listed as such. Nothing here has been checked on a device.*
+*README rewritten 3 Dec 2026 (Berlin) by Instinct and corrected 5 Dec 2026 (Berlin) by Instinct against `main` at `40e2a3b`. It describes what is on `main`. Work that exists only on a lane branch is listed as such. Checked so far: CI compile and unit tests, and an emulator tab walk in CI. Nothing here has been checked on a physical device. Full guide: [App guide, 5 Dec 2026](docs/APP-GUIDE-2026-12-05.md).*
 
 **Product identity:** Languages for real life.
 **Platform:** Android (minSdk 24), Kotlin, Jetpack Compose. App version `1.2.6` (versionCode 8).
@@ -19,7 +19,7 @@ Sonare is a visual-first language-learning product. **Sonare German C1** is its 
 | **Studio** | The practice rooms (Lesen, Hören, Sprechen, Schreiben), Üben, Prüfung and the tool rows, including Vokabelkarten and the Werkzeuge list. |
 | **Bibliothek** | Saved words and texts, collections, filters, and the Lesesaal reading room. |
 
-Coach and Profil open from the Studio header buttons. Fortschritt, Coach, Profil and the roadmap are sub-routes that light a parent dock item. The immersive screens (session, reader, players) own the whole viewport and hide the dock. Route table: [navigation map](docs/ui/NAVIGATION-MAP.md).
+Coach and Profil open from the Studio header buttons and from Heute. Fortschritt, Coach, Profil and the roadmap are sub-routes that light a parent dock item. The immersive screens (session, reader, players) own the whole viewport and hide the dock. Route table: [navigation map](docs/ui/NAVIGATION-MAP.md).
 
 ### Tagesplan: the daily session
 
@@ -33,13 +33,13 @@ Learning is led by pictures and drawn structure, not by text blocks: infographic
 
 ### Vocabulary and Vokabelkarten
 
-Words saved while reading, watching or listening keep their source sentence and URL and feed the spaced-repetition schedule (FSRS-4 scheduler plus a review prioritizer). **Vokabelkarten** (route `flashcards`, entry in Studio) is the Lingvist-style card trainer: cloze cards with a key-word fallback, drawn from real vocabulary only (year cards, collocation bank, active vocabulary). Grades are Leitner-scheduled. The follow-up that merges saved words as the priority deck and writes grades back to the engine SRS is on the lane branch `feat/lane-m-lingvist` and is not on `main` yet.
+Words saved while reading, watching or listening keep their source sentence and URL and feed the spaced-repetition schedule (FSRS-4 scheduler plus a review prioritizer). **Vokabelkarten** (route `flashcards`, entry in Studio) is the Lingvist-style card trainer: cloze cards with a key-word fallback, drawn from real vocabulary only (year cards, collocation bank, active vocabulary). Grades are Leitner-scheduled. The follow-up that merges saved words into the deck is merged on `main` (corrected 5 Dec 2026, Instinct). The collocation bank named above was removed on 4 Dec 2026.
 
 ### Coach and adaptive engine
 
 The coach (`DiagnosticController`, `domain-engine`) tracks mastery per skill with Bayesian and IRT-style calibration, schedules reviews, picks the next lesson and writes a debrief with strengths and next steps. Mastery and CEFR figures are learning signals, not certification. See the [adaptive engine guide](docs/engine/adaptive-engine.md).
 
-### Werkzeuge (six learner tools)
+### Werkzeuge (eleven tiles, corrected 5 Dec 2026, Instinct; the list below names the first six, the full table is in the app guide)
 
 Reachable from Fortschritt: **Fehler-Journal** (recurring mistakes, fed by quiz picks, the puzzle and writing transformations), **Wort-Sichtungen** (your saved words found in current feeds, with inflection matching), **Diktat** (dictation with app TTS audio, noun capitalisation scored), **Register-Leiter** (colloquial, neutral and formal ladders, marked machine-reviewed), **SRS-Prognose** (7-day review load for saved words) and **Wochen-Brief** (weekly coach letter from real sessions, minutes, words and mistakes). Change note: [Lane H new features](docs/changes/2026-12-02-lane-h-new-features.md).
 
@@ -51,9 +51,12 @@ Gradle modules: `app` (screens, navigation, ViewModels), `core-model`, `core-dia
 
 | Document | What it is for |
 |---|---|
+| [App guide, 5 Dec 2026](docs/APP-GUIDE-2026-12-05.md) | Every tab, feature and content set, with what is verified and what is not |
+| [Current state, 5 Dec 2026](docs/CURRENT-STATE-2026-12-05.md) | What is on `main`, proof, open labels (supersedes 3 Dec) |
+| [Open items, 5 Dec 2026](docs/OPEN-ITEMS-2026-12-05.md) | The current to-do list (supersedes 3 Dec) |
 | [Current state, 3 Dec 2026](docs/CURRENT-STATE-2026-12-03.md) | What is on `main`, what is on lane branches, how it was verified, open items |
 | [Session log, 3 Dec 2026](docs/changes/2026-12-03-session-log.md) | Dated record of the day's lane work and CI runs |
-| [Open items, 3 Dec 2026](docs/OPEN-ITEMS-2026-12-03.md) | The current to-do list |
+| [Open items, 3 Dec 2026](docs/OPEN-ITEMS-2026-12-03.md) | Superseded |
 | [Design system](docs/design/DAYLIGHT-DESIGN-SYSTEM.md) | Palette, type, surfaces, screens, owner rules |
 | [Navigation map](docs/ui/NAVIGATION-MAP.md) | Dock, routes, parents, back-stack rules |
 | [Master specification](docs/MASTER-SPEC.md) | Requirements baseline. The four-destination shell supersedes its §05 and §47.1 wording; the rewrite of that body text is assigned to the audit-fix lane |

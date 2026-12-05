@@ -1,5 +1,8 @@
 # Open items (3 Dec 2026, Berlin, Instinct)
 
+> **Update (5 Dec 2026 (Berlin), Instinct):** superseded by [OPEN-ITEMS-2026-12-05](OPEN-ITEMS-2026-12-05.md). The merge queue below is out of date: only lane L stability, lane N and lane J are still ahead of `main`.
+
+
 Supersedes [OPEN-ITEMS-2026-12-02.md](OPEN-ITEMS-2026-12-02.md). Closed since then: the merge of `feat/editorial-local` (on `main`), the inner session step cards (Lane J ivory cards), Entdecken fallback-hero credit. Bibliothek empty meta was not re-checked.
 
 ## Needs the owner
