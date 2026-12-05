@@ -62,7 +62,7 @@ def check(step):
     return ok and not bad
 def launch():
     sh('adb shell monkey -p %s -c android.intent.category.LAUNCHER 1' % PKG, 30)
-TABS = ['Heute', 'Studio', 'Fortschritt', 'Entdecken', 'Bibliothek']
+TABS = ['Heute', 'Studio', 'Entdecken', 'Bibliothek']
 def labels(xml):
     return [l for l, _, _ in nodes(xml)]
 def dock_present(xml):
@@ -87,24 +87,44 @@ def walk_tabs(prefix):
             sh('adb shell input swipe 540 1900 540 700 400', 20); time.sleep(3)
         shot('%s_%s_2' % (prefix, t))
         check('%s tab %s' % (prefix, t))
-EXAMS = ['Modelltest', 'Prüfung', 'Lesen', 'Hören', 'Schreiben', 'Sprechen', 'Placement', 'Einstufung', 'Diktat', 'Aussprache']
+# Studio tool tiles sit below the fold: scroll Studio, tap the tile, look, come back.
+TILES = ['Prüfung', 'Fortschritt', 'Aussprache', 'Lehrwerk', 'Wiederholung', 'Vokabelkarten']
+def open_studio():
+    xml = dump('tmp_dock')
+    return tap(xml, ['Studio'], exact=True, ymin=1800)
 def walk_exams(prefix):
-    for t in ('Studio', 'Fortschritt'):
-        xml = dump('%s_ex_%s' % (prefix, t))
-        if not tap(xml, [t], exact=True, ymin=1800):
-            continue
-        time.sleep(5)
-        for ex in EXAMS:
-            xml = dump('%s_ex_%s_%s' % (prefix, t, ex))
-            if tap(xml, [ex]):
-                time.sleep(6); shot('%s_ex_%s_%s' % (prefix, t, ex))
-                sh('adb shell input swipe 540 1900 540 700 400', 20); time.sleep(2)
-                check('%s exam %s/%s' % (prefix, t, ex))
-                sh('adb shell input keyevent 4', 20); time.sleep(3)
-                if not alive():
-                    launch(); time.sleep(10)
-            else:
-                notes.append('%s: %s/%s not found' % (prefix, t, ex))
+    for tile in TILES:
+        if not open_studio():
+            notes.append('%s: Studio tab not found for %s' % (prefix, tile)); continue
+        time.sleep(4)
+        found = False
+        for k in range(4):
+            xml = dump('%s_ex_%s_%d' % (prefix, tile, k))
+            if tap(xml, [tile], exact=False, ymin=300):
+                found = True; break
+            sh('adb shell input swipe 540 1900 540 700 400', 20); time.sleep(2)
+        if not found:
+            notes.append('%s: Studio tile %s not found' % (prefix, tile)); continue
+        time.sleep(6); shot('%s_tile_%s' % (prefix, tile))
+        check('%s tile %s' % (prefix, tile))
+        if tile == 'Prüfung':
+            # one level deeper: whatever the exam hub offers
+            xml = dump('%s_exam_hub' % prefix)
+            L('exam hub labels: ' + ' | '.join(l[:40] for l in labels(xml))[:900])
+            for inner in ('Modelltest', 'Goethe', 'Lesen', 'Hören', 'Schreiben', 'Sprechen'):
+                xml = dump('%s_exam_%s' % (prefix, inner))
+                if tap(xml, [inner], ymin=300):
+                    time.sleep(6); shot('%s_exam_in_%s' % (prefix, inner))
+                    sh('adb shell input swipe 540 1900 540 700 400', 20); time.sleep(2)
+                    check('%s exam %s' % (prefix, inner))
+                    sh('adb shell input keyevent 4', 20); time.sleep(3)
+                    if not alive():
+                        launch(); time.sleep(10)
+                else:
+                    notes.append('%s: exam hub %s not found' % (prefix, inner))
+        sh('adb shell input keyevent 4', 20); time.sleep(3)
+        if not alive():
+            launch(); time.sleep(10)
 sh('adb logcat -c', 20)
 # 1. cold starts x3
 for i in range(3):
