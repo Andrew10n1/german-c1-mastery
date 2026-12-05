@@ -598,5 +598,25 @@
   "processing": "consecutive sentences cut from spoken article by script; timing from Vosk small-de (Apache 2.0) matched to Wikipedia text; text unchanged",
   "modified": true,
   "audioChecked": "per Spracherkennung geprüft, nicht von Menschen angehört"
+ },
+ {
+  "id": "Aspisviper_p030",
+  "article": "Aspisviper",
+  "revid": 270506441,
+  "sentenceCount": 19,
+  "durationSec": 148.9,
+  "start": 219.1,
+  "end": 368.0,
+  "transcriptDe": "Das maximal acht Kilometer lange und fünf Kilometer breite Areal dort wird als Überbleibsel einer Ausbreitung in postglazialer Warmzeit interpretiert, bei der das Rheintal überschritten und die südlichen Vorposten des Schwarzwalds besiedelt wurden. Als Lebensraum werden warme, trockene und steinige Biotope wie Geröllflächen, Steinbrüche und vegetationsfreie Schotterflächen an südexponierten Hängen bevorzugt. Die Aspisviper ist überwiegend tagaktiv, teilweise aber auch nachtaktiv und sehr standorttreu. Häufig beginnt sie ihre Tagesaktivität bereits früh morgens mit einem ersten intensiven Sonnenbad. Sie meidet Wind und starke Sonnenbestrahlung und flieht bei Störungen. Wird sie jedoch überrascht oder in die Enge getrieben, attackiert sie den Störer mit Bissen. Dabei kommt es immer zuerst zu einem Warnverhalten, bei dem sich die Tiere zusammenrollen, den Vorderkörper anheben und meistens deutlich hörbar zischen. Als Tagesverstecke werden vor allem Kleintierbauten, Wurzelhöhlen oder Verstecke unter Steinen und in Gebüschen genutzt. Als Nahrung dienen der solenoglyph bezahnten Schlange hauptsächlich Kleinsäuger, es werden aber auch Eidechsen und Vögel erbeutet. In Reichweite befindliche Beutetiere werden gebissen und danach verfolgt. Die verendete Beute wird dann mit dem Kopf voran verschlungen. Als Fressfeinde kommen unter anderem verschiedene Marderarten in Frage (Iltis, Steinmarder, Dachs) außerdem Igel, Rabenkrähen, Kolkraben und Mäusebussarde. Auch von der Schlingnatter (Coronella austriaca) und einigen anderen Schlangenarten wird angenommen, dass sie vor allem Jungtiere der Aspisviper angreifen und fressen. Während der Wintermonate – in Mitteleuropa von Mitte Oktober bis Mitte März – halten die Tiere eine Winterstarre, die meist in unterirdischen Verstecken in acht bis zehn Zentimeter Tiefe stattfindet. Die Durchschnittstemperatur in diesen Verstecken liegt bei etwa 8 °C und die Tiere überwintern meistens einzeln. Nach der Winterruhe kommt es im April bis Mai zu den Paarungen der Tiere, eine weitere kurze Paarungszeit kann im Herbst zwischen September und Oktober erfolgen. Dafür suchen die Männchen nach Duftspuren von Weibchen, die diese hinterlassen und die aufgrund spezifischer Pheromone erkannt werden. Die Aufnahme des Geruchs erfolgt dabei wie bei der Beuteverfolgung durch die Zunge und das Jacobsonsche Organ im Gaumen der Schlange. Hat das Männchen das Weibchen gefunden, kommt es zur Paarung, wobei das männliche Tier zuerst versucht, einen Körperkontakt mit dem Weibchen herzustellen und sich in ganzer Länge daneben legt.",
+  "wordCount": 354,
+  "reAsrMatch": 0.77,
+  "audioFile": "pas/Aspisviper_p030.mp3",
+  "source": "https://de.wikipedia.org/wiki/Aspisviper",
+  "audioSource": "https://commons.wikimedia.org/wiki/File:De-Aspisviper-article.ogg",
+  "textLicense": "CC BY-SA 4.0",
+  "audioLicense": "CC BY-SA 3.0 (Commons)",
+  "processing": "consecutive sentences cut from spoken article by script; timing from Vosk small-de (Apache 2.0) matched to Wikipedia text; text unchanged",
+  "modified": true,
+  "audioChecked": "per Spracherkennung geprüft, nicht von Menschen angehört"
  }
 ]
