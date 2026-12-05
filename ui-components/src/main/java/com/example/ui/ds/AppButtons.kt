@@ -53,11 +53,7 @@ import androidx.compose.ui.unit.sp
  * Secondary: 52dp pill, frosted glass fill (no outline), top sheen, white label, optional icon chip.
  * Tertiary: 48dp pill, quiet violet-tinted fill, light label.
  * All: springy press (scale 0.96 with a darkening veil), disabled = desaturated, no glow, not clickable.
-<<<<<<< ours
- * Final API: text, onClick, modifier, style, icon, leading, trailingIcon, enabled, tag, fullWidth, accent.
-=======
  * Final API: text, onClick, modifier, style, icon, leading, trailingIcon, enabled, tag, fullWidth, accent, onLight (dark ink and violet tints for the cool-paper surface), haptics (default on).
->>>>>>> theirs
  */
 enum class AppButtonStyle { Primary, Secondary, Tertiary }
 
@@ -81,11 +77,8 @@ fun AppButton(
     tag: String? = null,
     fullWidth: Boolean = true,
     accent: SkillAccent? = null,
-<<<<<<< ours
-=======
     onLight: Boolean = false,
     haptics: Boolean = true,
->>>>>>> theirs
 ) {
     val haptic = LocalHapticFeedback.current
     val src = remember { MutableInteractionSource() }
@@ -103,24 +96,15 @@ fun AppButton(
     val fill: Brush = when {
         style == AppButtonStyle.Primary && enabled -> Brush.verticalGradient(listOf(top, bottom))
         style == AppButtonStyle.Primary -> Brush.verticalGradient(listOf(Color(0xFF4A4670), Color(0xFF383559)))
-<<<<<<< ours
-        style == AppButtonStyle.Secondary -> Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.20f), Color.White.copy(alpha = 0.08f)))
-=======
         style == AppButtonStyle.Secondary && onLight -> Brush.verticalGradient(listOf(Color(0xFF5A3FE0).copy(alpha = 0.14f), Color(0xFF5A3FE0).copy(alpha = 0.08f)))
         style == AppButtonStyle.Secondary -> Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.20f), Color.White.copy(alpha = 0.08f)))
         onLight -> Brush.verticalGradient(listOf(Color(0xFF5A3FE0).copy(alpha = 0.10f), Color(0xFF5A3FE0).copy(alpha = 0.06f)))
->>>>>>> theirs
         else -> Brush.verticalGradient(listOf(top.copy(alpha = 0.20f), bottom.copy(alpha = 0.16f)))
     }
     val labelColor = when (style) {
         AppButtonStyle.Primary -> if (enabled) Color.White else Color.White.copy(alpha = 0.55f)
-<<<<<<< ours
-        AppButtonStyle.Secondary -> Color.White
-        AppButtonStyle.Tertiary -> Color.White.copy(alpha = 0.9f)
-=======
         AppButtonStyle.Secondary -> if (onLight) Color(0xFF2A1F6B) else Color.White
         AppButtonStyle.Tertiary -> if (onLight) Color(0xFF4A32C8) else Color.White.copy(alpha = 0.9f)
->>>>>>> theirs
     }
     val label = when (style) { AppButtonStyle.Primary -> PrimaryLabel; AppButtonStyle.Secondary -> SecondaryLabel; AppButtonStyle.Tertiary -> TertiaryLabel }
     Row(
@@ -139,11 +123,7 @@ fun AppButton(
             .background(fill)
             .drawBehind {
                 // Bright inner highlight over the top half, then a darkening veil while pressed.
-<<<<<<< ours
-                if (style != AppButtonStyle.Tertiary) {
-=======
                 if (style != AppButtonStyle.Tertiary && !onLight || style == AppButtonStyle.Primary) {
->>>>>>> theirs
                     drawRect(
                         Brush.verticalGradient(
                             listOf(Color.White.copy(alpha = if (style == AppButtonStyle.Primary && enabled) 0.38f else 0.14f), Color.Transparent),
@@ -182,11 +162,7 @@ fun AppButton(
 
 @Composable
 private fun IconChip(icon: ImageVector, tint: Color) {
-<<<<<<< ours
-    Box(Modifier.size(32.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.22f)), contentAlignment = Alignment.Center) {
-=======
     Box(Modifier.size(32.dp).clip(CircleShape).background(tint.copy(alpha = 0.14f).takeIf { tint != Color.White } ?: Color.White.copy(alpha = 0.22f)), contentAlignment = Alignment.Center) {
->>>>>>> theirs
         Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(18.dp))
     }
 }

@@ -458,7 +458,8 @@ private fun ArticleReaderBody(
                                         modifier = Modifier
                                             .weight(1f)
                                             .heightIn(min = 48.dp),
-                                        testTag = "article_failed_open_original_btn"
+                                        testTag = "article_failed_open_original_btn",
+                                        onLight = true
                                     )
                                     if (onRetry != null) {
                                         DsGhostAction(
@@ -467,7 +468,8 @@ private fun ArticleReaderBody(
                                             modifier = Modifier
                                                 .weight(1f)
                                                 .heightIn(min = 48.dp),
-                                            testTag = "article_retry_btn"
+                                            testTag = "article_retry_btn",
+                                        onLight = true
                                         )
                                     }
                                 }
@@ -1260,17 +1262,28 @@ fun ArticleReaderOverlay(
  * isSectionHeading.
  */
 /**
- * Filled, outline-free replacement for the old ghost action in the reader
- * (4 Dec 2026, worker 4; UNCOMPILED). Same call shape and test tags.
+ * Reader action: delegates to the shared AppButton with onLight = true, so the label stays
+ * legible on cool paper (failed state passes onLight = true) and on the night chrome (5 Dec 2026, worker 4, UNCOMPILED;
+ * needs AppButton's onLight parameter from cum22). Same call shape and test tags as before.
  */
 @Composable
 private fun DsGhostAction(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    testTag: String? = null
+    testTag: String? = null,
+    onLight: Boolean = false
 ) {
-    com.example.ui.ds.AppButton(text, onClick, modifier, com.example.ui.ds.AppButtonStyle.Secondary, tag = testTag, fullWidth = false)
+    com.example.ui.ds.AppButton(
+        text = text,
+        onClick = onClick,
+        modifier = modifier,
+        style = com.example.ui.ds.AppButtonStyle.Secondary,
+        tag = testTag,
+        fullWidth = false,
+        onLight = onLight
+    )
+
 }
 
 /** Designed error scene for blocked sources: a calm ringed page glyph, no red "!". */
