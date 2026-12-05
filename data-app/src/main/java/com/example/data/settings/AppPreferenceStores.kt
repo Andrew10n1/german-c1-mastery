@@ -40,6 +40,13 @@ object AppPreferenceStores {
         return stores.computeIfAbsent(file.absolutePath) {
             PreferenceDataStoreFactory.create(
                 produceFile = { file },
+                // 5 Dec 2026 audit: without a handler a corrupt preferences file made
+                // every `.data.collect` in MainViewModel.init throw an uncaught
+                // CorruptionException, so the app crashed on each launch. Reset that one
+                // store to empty instead (settings revert to defaults).
+                corruptionHandler = androidx.datastore.core.handlers.ReplaceFileCorruptionHandler {
+                    androidx.datastore.preferences.core.emptyPreferences()
+                },
                 migrations = listOf(
                     androidx.datastore.preferences.SharedPreferencesMigration(app, legacyPrefsName)
                 )

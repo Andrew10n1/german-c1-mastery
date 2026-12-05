@@ -308,16 +308,16 @@ class MainViewModel internal constructor(
     }
 
     init {
-        viewModelScope.launch {
+        launchGuarded {
             _placementPending.value = diagnosticController.isPlacementPending()
             _placementItems.value = runCatching {
                 com.example.data.curriculum.PlacementBankLoader.load(getApplication())
             }.getOrDefault(emptyList())
         }
-        viewModelScope.launch {
+        launchGuarded {
             diagnosticController.observeEvpmPredictions().collect { evpmPredictionState.value = it }
         }
-        viewModelScope.launch {
+        launchGuarded {
             _storyArcStates.value = diagnosticController.storyArcStates()
         }
         // Word-lookup TTS: app-scoped so any screen's word sheet can speak.
@@ -349,7 +349,7 @@ class MainViewModel internal constructor(
         // Bug-scan fix E-P1-4 (29 Nov 2026): the startup reminder reconcile
         // used to read _remindersEnabled before this collector ever ran.
         var reminderScheduleReconciled = false
-        viewModelScope.launch {
+        launchGuarded {
             contentDataStore.data.collect { prefs ->
                 val accent = AccentStyle.fromId(prefs[ContentPrefs.ACCENT_STYLE])
                 val iconEnabled = prefs[ContentPrefs.THEME_ICON_ENABLED] ?: false
@@ -412,15 +412,15 @@ class MainViewModel internal constructor(
                 }
             }
         }
-        viewModelScope.launch {
+        launchGuarded {
             commanderDataStore.data.collect { prefs -> _commanderConfig.value = commanderConfigFrom(prefs) }
         }
-        viewModelScope.launch {
+        launchGuarded {
             onboardingDataStore.data.collect { prefs ->
                 _onboardingCompleted.value = prefs[OnboardingPrefs.ONBOARDING_COMPLETED] ?: false
             }
         }
-        viewModelScope.launch {
+        launchGuarded {
             sessionProgressDataStore.data.collect { prefs ->
                 _sessionProgress.value = SessionResumePlanner.StoredProgress(
                     epochDay = prefs[SessionProgressPrefs.EPOCH_DAY] ?: -1L,
@@ -1251,18 +1251,37 @@ class MainViewModel internal constructor(
         // hydration and always saw the default (true).
     }
 
+    /**
+     * Startup coroutines run in viewModelScope with no handler, so any exception from a
+     * DataStore read or a Room call ended the process (5 Dec 2026 audit: a crash on every
+     * cold start if one read keeps failing). Cancellation still propagates; any other
+     * failure is logged and the screen keeps its default state.
+     */
+    private fun launchGuarded(
+        context: kotlin.coroutines.CoroutineContext = kotlin.coroutines.EmptyCoroutineContext,
+        block: suspend kotlinx.coroutines.CoroutineScope.() -> Unit
+    ) = viewModelScope.launch(context) {
+        try {
+            block()
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (error: Exception) {
+            runCatching { android.util.Log.w("MainViewModel", "startup job failed", error) }
+        }
+    }
+
     private fun launchStartupJobs() {
         // Warm the live publisher pool BEFORE choosing today's source. These
         // jobs are deliberately sequenced: otherwise the audio lesson could
         // claim the unique day row before a ready article is considered.
         viewModelScope.launch(Dispatchers.IO) { warmLiveResourcesAndPrepareAuthenticLesson() }
-        viewModelScope.launch(Dispatchers.IO) {
+        launchGuarded(Dispatchers.IO) {
             diagnosticController.warmUpCurriculum()
         }
-        viewModelScope.launch(Dispatchers.IO) {
+        launchGuarded(Dispatchers.IO) {
             diagnosticController.ensureInitialized()
         }
-        viewModelScope.launch { observeRemediationPlansForAdaptiveTasks() }
+        launchGuarded { observeRemediationPlansForAdaptiveTasks() }
     }
 
     private suspend fun warmLiveResourcesAndPrepareAuthenticLesson() {
@@ -1767,25 +1786,8 @@ class MainViewModel internal constructor(
         viewModelScope.launch { contentDataStore.edit { it[ContentPrefs.SAVED_RESOURCES] = json } }
     }
 
-    private fun parseSavedResources(raw: String?): List<GermanLearningResource> {
-        if (raw.isNullOrEmpty()) return emptyList()
-        return try {
-            val arr = org.json.JSONArray(raw)
-            (0 until arr.length()).mapNotNull { i ->
-                val o = arr.getJSONObject(i)
-                val format = runCatching { com.example.data.resource.GermanResourceFormat.valueOf(o.getString("format")) }
-                    .getOrNull() ?: return@mapNotNull null
-                GermanLearningResource(
-                    id = o.getString("id"), title = o.getString("title"), sourceName = o.getString("source"),
-                    url = o.getString("url"), format = format, summaryDe = o.optString("summary"),
-                    publishedAt = if (o.isNull("published")) null else o.optString("published"),
-                    relatedSkills = emptySet(), accessNoteDe = o.optString("access")
-                )
-            }
-        } catch (e: Exception) {
-            emptyList()
-        }
-    }
+    private fun parseSavedResources(raw: String?): List<GermanLearningResource> =
+        SavedResourcesCodec.parse(raw)
 
     fun toggleResourceCompleted(resource: GermanLearningResource) {
         val updated = _exploreState.value.completedUrls.let {
