@@ -317,6 +317,7 @@ internal fun HeuteCover(
                 com.example.ui.ds.AppButton(
                     text = actionLabel,
                     onClick = onAction,
+                    trailingIcon = androidx.compose.material.icons.Icons.AutoMirrored.Rounded.ArrowForward,
                     tag = "start_session_btn"
                 )
             }

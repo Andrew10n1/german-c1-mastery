@@ -110,11 +110,19 @@ fun UnitVisualLearningExperience(
                         total = steps.size,
                         ivory = ivory
                     )
-                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-                        if (safeIndex > 0) com.example.ui.ds.DsButton(text = "Zurück", onClick = { stepIndex = safeIndex - 1; onPageChanged() }, tone = com.example.ui.ds.DsButtonTone.Text) else androidx.compose.foundation.layout.Spacer(Modifier)
-                        com.example.ui.ds.DsButton(
+                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                        if (safeIndex > 0) {
+                            com.example.ui.ds.AppButton(
+                                text = "Zurück",
+                                onClick = { stepIndex = safeIndex - 1; onPageChanged() },
+                                modifier = Modifier.weight(1f),
+                                style = com.example.ui.ds.AppButtonStyle.Secondary
+                            )
+                        }
+                        com.example.ui.ds.AppButton(
                             text = if (safeIndex < steps.lastIndex) "Nächste Idee" else "Zum Vergleich",
                             tag = "visual_next_idea",
+                            modifier = Modifier.weight(1f),
                             onClick = {
                                 if (safeIndex < steps.lastIndex) {
                                     stepIndex = safeIndex + 1

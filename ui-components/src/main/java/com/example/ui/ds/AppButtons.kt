@@ -2,6 +2,7 @@ package com.example.ui.ds
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.draw.shadow
@@ -48,7 +49,7 @@ import androidx.compose.ui.unit.sp
 /**
  * The one shared button set (5 Dec 2026, redesign worker 1, UNCOMPILED).
  *
- * Primary: 56dp pill, filled vertical gradient (violet to deeper violet, or the given [accent]),
+ * v4: 18dp-radius rounded rectangles, not pills. Primary: 56dp, filled vertical gradient (violet to deeper violet, or the given [accent]),
  * bright inner top highlight, soft coloured glow shadow, white label, icon in a small glass chip.
  * Secondary: 52dp pill, frosted glass fill (no outline), top sheen, white label, optional icon chip.
  * Tertiary: 48dp pill, quiet violet-tinted fill, light label.
@@ -57,12 +58,12 @@ import androidx.compose.ui.unit.sp
  */
 enum class AppButtonStyle { Primary, Secondary, Tertiary }
 
-private val PrimaryLabel = TextStyle(fontSize = 17.sp, lineHeight = 22.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.1.sp)
+private val PrimaryLabel = TextStyle(fontSize = 17.sp, lineHeight = 22.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.1.sp)
 private val SecondaryLabel = TextStyle(fontSize = 16.sp, lineHeight = 21.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.1.sp)
 private val TertiaryLabel = TextStyle(fontSize = 15.sp, lineHeight = 20.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.1.sp)
 
-private val ViolTop = Color(0xFFB4A3FF)
-private val ViolBottom = Color(0xFF4B2FD0)
+private val ViolTop = Color(0xFF7D6AEB)
+private val ViolBottom = Color(0xFF6A54DD)
 
 @Composable
 fun AppButton(
@@ -88,16 +89,16 @@ fun AppButton(
         animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium),
         label = "app_button_press"
     )
-    val shape = CircleShape
-    val minHeight = when (style) { AppButtonStyle.Primary -> 56.dp; AppButtonStyle.Secondary -> 52.dp; AppButtonStyle.Tertiary -> 48.dp }
+    val shape = RoundedCornerShape(18.dp)
+    val minHeight = when (style) { AppButtonStyle.Primary -> 56.dp; AppButtonStyle.Secondary -> 56.dp; AppButtonStyle.Tertiary -> 48.dp }
     val top = accent?.bright ?: ViolTop
     val bottom = accent?.deep ?: ViolBottom
     val glow = accent?.glow ?: Color(0xFF7C5CFF)
     val fill: Brush = when {
-        style == AppButtonStyle.Primary && enabled -> Brush.verticalGradient(listOf(androidx.compose.ui.graphics.lerp(top, bottom, 0.15f), bottom))
+        style == AppButtonStyle.Primary && enabled -> Brush.verticalGradient(listOf(top, bottom))
         style == AppButtonStyle.Primary -> Brush.verticalGradient(listOf(Color(0xFF4A4670), Color(0xFF383559)))
         style == AppButtonStyle.Secondary && onLight -> Brush.verticalGradient(listOf(Color(0xFF5A3FE0).copy(alpha = 0.14f), Color(0xFF5A3FE0).copy(alpha = 0.08f)))
-        style == AppButtonStyle.Secondary -> Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.30f), Color.White.copy(alpha = 0.10f)))
+        style == AppButtonStyle.Secondary -> Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.12f), Color.White.copy(alpha = 0.08f)))
         onLight -> Brush.verticalGradient(listOf(Color(0xFF5A3FE0).copy(alpha = 0.10f), Color(0xFF5A3FE0).copy(alpha = 0.06f)))
         else -> Brush.verticalGradient(listOf(top.copy(alpha = 0.20f), bottom.copy(alpha = 0.16f)))
     }
@@ -114,27 +115,22 @@ fun AppButton(
             .graphicsLayer { scaleX = scale; scaleY = scale; alpha = if (enabled || style == AppButtonStyle.Primary) 1f else 0.45f }
             .then(
                 if (style == AppButtonStyle.Primary && enabled) {
-                    Modifier.shadow(if (pressed) 6.dp else 22.dp, shape, clip = false, ambientColor = glow, spotColor = glow)
+                    Modifier.shadow(if (pressed) 4.dp else 16.dp, shape, clip = false, ambientColor = glow.copy(alpha = 0.55f), spotColor = glow.copy(alpha = 0.55f))
                 } else {
                     Modifier
                 }
             )
             .clip(shape)
             .background(fill)
+            .then(
+                if (style == AppButtonStyle.Tertiary || onLight) {
+                    Modifier
+                } else {
+                    Modifier.border(1.dp, Color.White.copy(alpha = if (style == AppButtonStyle.Primary && enabled) 0.16f else 0.10f), shape)
+                }
+            )
             .drawBehind {
-                // Bright inner highlight over the top half, then a darkening veil while pressed.
-                if (style != AppButtonStyle.Tertiary && !onLight || style == AppButtonStyle.Primary) {
-                    drawRect(
-                        Brush.verticalGradient(
-                            listOf(Color.White.copy(alpha = if (style == AppButtonStyle.Primary && enabled) 0.22f else 0.10f), Color.Transparent),
-                            endY = size.height * 0.5f
-                        )
-                    )
-                }
-                if (style != AppButtonStyle.Tertiary && !onLight) {
-                    val hl = if (style == AppButtonStyle.Primary && enabled) 0.4f else 0.22f
-                    drawLine(Color.White.copy(alpha = hl), Offset(size.height * 0.45f, 1.5f), Offset(size.width - size.height * 0.45f, 1.5f), strokeWidth = 1.5f)
-                }
+                // Pressed veil only: no highlight band.
                 if (pressed && enabled) drawRect(Color.Black.copy(alpha = 0.2f))
             }
             .semantics(mergeDescendants = true) { role = Role.Button; if (!enabled) disabled() }
@@ -145,7 +141,7 @@ fun AppButton(
                 onClick()
             })
             .heightIn(min = minHeight)
-            .padding(start = if (icon != null || leading != null) 10.dp else 16.dp, end = if (trailingIcon != null) 10.dp else 16.dp, top = 8.dp, bottom = 8.dp),
+            .padding(start = if (icon != null || leading != null) 10.dp else 28.dp, end = if (trailingIcon != null) 10.dp else 28.dp, top = 8.dp, bottom = 8.dp),
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -166,7 +162,7 @@ fun AppButton(
 
 @Composable
 private fun IconChip(icon: ImageVector, tint: Color) {
-    Box(Modifier.size(34.dp).clip(CircleShape).background(tint.copy(alpha = 0.14f).takeIf { tint != Color.White } ?: Color.White.copy(alpha = 0.20f)), contentAlignment = Alignment.Center) {
+    Box(Modifier.size(32.dp).clip(RoundedCornerShape(10.dp)).background(tint.copy(alpha = 0.14f).takeIf { tint != Color.White } ?: Color.White.copy(alpha = 0.16f)), contentAlignment = Alignment.Center) {
         Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(20.dp))
     }
 }

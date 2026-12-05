@@ -418,7 +418,7 @@ fun MeinMixChip(label: String, onClick: () -> Unit, modifier: Modifier = Modifie
         text = label,
         onClick = onClick,
         style = com.example.ui.ds.AppButtonStyle.Secondary,
-        fullWidth = false,
+        fullWidth = true,
         tag = "mein_mix_chip",
         modifier = modifier
     )
