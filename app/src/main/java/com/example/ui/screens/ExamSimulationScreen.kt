@@ -814,7 +814,7 @@ private fun SpeakingExamTask(
             Text("Dein Beitrag (Transkript)", style = SimBody.copy(fontWeight = FontWeight.SemiBold), color = Color.White)
             Spacer(Modifier.height(6.dp))
             Text(
-                "Sprich laut, notiere dann deine Kernaussagen. Bewertet werden Wortabdeckung und Wendungen.",
+                "Sprechen Sie laut, notieren Sie dann Ihre Kernaussagen. Bewertet werden Wortabdeckung und Wendungen.",
                 style = daylightReading(17.sp, 1.5f),
                 color = Color.White.copy(alpha = 0.85f)
             )
