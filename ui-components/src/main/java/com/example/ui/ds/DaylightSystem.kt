@@ -124,9 +124,10 @@ val InterDaylightFamily = FontFamily(
 val DaylightLabel = TextStyle(
     fontFamily = InterDaylightFamily,
     fontWeight = FontWeight.SemiBold,
-    fontSize = 11.sp,
-    lineHeight = 15.sp,
-    letterSpacing = 2.42.sp
+    // 5 Dec 2026 (worker 3, audit D6): 11sp with 0.22em tracking read as micro-type; 12sp, 0.16em.
+    fontSize = 12.sp,
+    lineHeight = 16.sp,
+    letterSpacing = 1.9.sp
 )
 
 /** Giant Bodoni italic word; line height 0.9, tracking -0.04em. */
