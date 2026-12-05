@@ -329,7 +329,6 @@ private fun ConceptStage(
     total: Int,
     ivory: com.example.ui.theme.VibePalette
 ) {
-    val focus = step.nodes.getOrNull(highlightIndex.coerceIn(0, (step.nodes.size - 1).coerceAtLeast(0))).orEmpty()
     Box(Modifier.fillMaxWidth().testTag("concept_stage")) {
         Column(Modifier.fillMaxWidth().heightIn(min = 560.dp).padding(vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(18.dp, androidx.compose.ui.Alignment.CenterVertically), horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -348,12 +347,10 @@ private fun ConceptStage(
                 highlightIndex = highlightIndex,
                 accent = com.example.ui.ds.PaletteB.AccentVioletLight,
                 ink = com.example.ui.ds.DaylightColors.Ivory,
-                height = 340.dp
+                height = 200.dp,
+                labels = step.nodes
             )
-            if (focus.isNotBlank()) {
-                Text(focus, style = MaterialTheme.typography.headlineLarge.copy(fontFamily = com.example.ui.ds.InstrumentSerifFamily, fontWeight = FontWeight.Bold), color = ivory.textPrimary, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
-            }
-            Text(step.caption.substringBefore(";").take(70), style = MaterialTheme.typography.bodyMedium, color = ivory.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+            Text(step.caption.substringBefore(";"), style = MaterialTheme.typography.bodyLarge, color = ivory.textSecondary, maxLines = 4, overflow = TextOverflow.Ellipsis, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
         }
     }
 }

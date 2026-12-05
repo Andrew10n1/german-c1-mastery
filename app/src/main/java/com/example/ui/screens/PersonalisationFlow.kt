@@ -414,14 +414,17 @@ private fun FlowButton(text: String, onClick: () -> Unit, tag: String, modifier:
  */
 @Composable
 fun MeinMixChip(label: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    com.example.ui.ds.AppButton(
-        text = label,
-        onClick = onClick,
-        style = com.example.ui.ds.AppButtonStyle.Secondary,
-        fullWidth = true,
-        tag = "mein_mix_chip",
-        modifier = modifier
-    )
+    val b0 = PaletteB
+    Box(modifier.fillMaxWidth().heightIn(min = 56.dp).clip(RoundedCornerShape(16.dp)).background(b0.ElevatedSurface)) {
+        com.example.ui.ds.AppButton(
+            text = label,
+            onClick = onClick,
+            style = com.example.ui.ds.AppButtonStyle.Secondary,
+            fullWidth = true,
+            tag = "mein_mix_chip",
+            modifier = Modifier.heightIn(min = 56.dp)
+        )
+    }
 }
 
 /**
