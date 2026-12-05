@@ -119,22 +119,23 @@ def walk_exams(prefix):
         if tile == 'Prüfung':
             xml = dump('%s_exam_hub' % prefix)
             L('exam hub labels: ' + ' | '.join(l[:40] for l in labels(xml))[:900])
-            for inner in ('Lesen', 'Hören', 'Schreiben', 'Sprechen', 'Prüfung starten'):
-                if not open_tile(prefix, 'Prüfung'):
-                    notes.append('%s: could not reopen exam hub for %s' % (prefix, inner)); continue
-                if inner == 'Prüfung starten':
-                    for _k in range(3):
-                        sh('adb shell input swipe 540 1900 540 700 400', 20); time.sleep(2)
-                xml = dump('%s_exam_%s' % (prefix, inner))
-                if tap(xml, [inner], ymin=300):
-                    time.sleep(7); shot('%s_exam_in_%s' % (prefix, inner))
-                    xml2 = dump('%s_exam_in_%s' % (prefix, inner))
-                    L('after %s labels: ' % inner + ' | '.join(l[:40] for l in labels(xml2))[:700])
-                    sh('adb shell input swipe 540 1900 540 700 400', 20); time.sleep(2)
-                    shot('%s_exam_in_%s_b' % (prefix, inner))
-                    check('%s exam %s' % (prefix, inner))
+            # Section rows are info only (not clickable); only "Prüfung starten" navigates.
+            if open_tile(prefix, 'Prüfung'):
+                xml = dump('%s_exam_start' % prefix)
+                if tap(xml, ['Prüfung starten'], ymin=300):
+                    time.sleep(7)
+                    for step_i in range(8):
+                        shot('%s_exam_run_%d' % (prefix, step_i))
+                        xml2 = dump('%s_exam_run_%d' % (prefix, step_i))
+                        L('exam run %d labels: ' % step_i + ' | '.join(l[:40] for l in labels(xml2))[:700])
+                        check('%s exam run %d' % (prefix, step_i))
+                        if not tap(xml2, ['Weiter', 'Nächste', 'Überspringen', 'Starten', 'Los', 'Abgeben', 'Fertig', 'Beginnen'], ymin=300):
+                            sh('adb shell input swipe 540 1900 540 700 400', 20)
+                        time.sleep(5)
                 else:
-                    notes.append('%s: exam hub %s not found' % (prefix, inner))
+                    notes.append('%s: exam hub Prüfung starten not found' % prefix)
+            else:
+                notes.append('%s: could not reopen exam hub' % prefix)
         sh('adb shell input keyevent 4', 20); time.sleep(3)
         if not alive():
             launch(); time.sleep(10)
