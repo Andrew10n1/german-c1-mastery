@@ -1,5 +1,8 @@
 # Navigation map and routes (2 Dec 2026, Instinct)
 
+> **Update (5 Dec 2026 (Berlin), Instinct):** the route table below is out of date. The `werkstatt` route no longer exists in code. Routes missing from this page: `personalisation`, `exam_mock`, `exam_mock_goethe`, `exam_training`, `hoeren_uebung`, `schreiben_aufgaben`, `diktat_bank`, `satzordnung`, `bundestag_sprechen`. All tool routes (`fehler_journal`, `wort_sichtungen`, `diktat`, `diktat_bank`, `register_leiter`, `srs_prognose`, `wochen_brief`, `exam_training`, `exam_mock`, `exam_mock_goethe`, `schreiben_aufgaben`, `hoeren_uebung`, `satzordnung`, `bundestag_sprechen`) light Heute. `lesesaal` lights Bibliothek. `speak`, `listening`, `writing`, `flashcards`, `uben`, `exam` light Studio. See [APP-GUIDE-2026-12-05](../APP-GUIDE-2026-12-05.md).
+
+
 Source: `app/src/main/java/com/example/NavigationRoutes.kt` and `MainActivity.kt` as of 2 Dec 2026 (Berlin) on branch `feat/editorial-local`.
 
 > **Correction (3 Dec 2026, Berlin, Instinct):** that branch is merged into `main` (`ffca04ec`); this map describes `main`. Routes added since: `flashcards` (Studio, Vokabelkarten), and six tool routes opened from Fortschritt: `fehler_journal`, `wort_sichtungen`, `diktat`, `register_leiter`, `srs_prognose`, `wochen_brief`. The `werkstatt` alias has no composable and no navigate caller; its removal is on `feat/lane-p-flow` (`f26a5163`), not yet on `main`. Wortschatz is planned to lead to `flashcards`. Current state: [CURRENT-STATE-2026-12-03](../CURRENT-STATE-2026-12-03.md).

@@ -1,0 +1,326 @@
+{
+ "id": "c1_hoeren_mock_04",
+ "structure_note": "Goethe C1 Modellsatz Vs13_241014: Hören 2 Aufgaben, 25 Items",
+ "texts_human": "Alle Hörtexte: echte gesprochene Wikipedia-Artikel (Text CC BY-SA 4.0, Audio CC BY-SA 3.0 laut Commons; Batch 2)",
+ "tasks": [
+  {
+   "task": "Hören Aufgabe 1",
+   "format": "Notizen machen, 10 Items, je 1 Punkt, Text wird einmal gehört",
+   "time_min": 15,
+   "instruction": "Du hörst einen Text einmal. Notiere zu den Aufgaben 1 bis 10 Stichworte (ein bis zwei Wörter oder eine Zahl).",
+   "passage": {
+    "passage_id": "Der_Hörverlag_p008",
+    "article": "Der_Hörverlag",
+    "source": "https://de.wikipedia.org/wiki/Der Hörverlag",
+    "revid": 270031596,
+    "audio_source": "https://commons.wikimedia.org/wiki/File:De-Der Hörverlag-article.ogg",
+    "audio_file_in_lane_S_bundle": "pas/Der_Hörverlag_p008.mp3",
+    "start_sec": 84.0,
+    "end_sec": 223.0,
+    "duration_sec": 139.0,
+    "asr_match": 0.87,
+    "text_licence": "CC BY-SA 4.0",
+    "audio_licence": "CC BY-SA 3.0 (Commons)",
+    "audio_check": "Audio geprüft per Spracherkennungs-Abgleich (Vosk), nicht von Menschen angehört",
+    "transcript_de": "Als Vorbild für den Zusammenschluss diente der Deutsche Taschenbuch Verlag. Im angelsächsischen Raum waren die sogenannten Wortkassetten bereits sehr erfolgreich, was in Deutschland wiederholt werden sollte. September 1993 ins Handelsregister eingetragen, sein Sitz befand sich zunächst bei Klett-Cotta in Stuttgart. Leiterin des Hörverlags wurde Claudia Baumhöver, die 2007 von der Fachzeitschrift Buchmarkt als „Verlegerin des Jahres“ ausgezeichnet wurde. Bis 1994 beteiligten sich weitere Verlage am Hörverlag, unter anderem der Österreichische Bundesverlag, Piper, Schott Music und Suhrkamp. Die Beteiligung des Piper Verlags währte nur kurz, an seine Stelle trat später Kiepenheuer & Witsch. 1994 gründete man mit Ariola, Goldmann, Langenscheidt und anderen die „Initiative Wort Cassette“ (IWC), die die Verbreitung von Hörbüchern fördern sollte. Zu diesem Zeitpunkt befand sich der Sitz des Hörverlags bereits in München. 2004 begann die Zusammenarbeit mit BBC Audio, durch die das Angebot an englischsprachigen Hörbüchern ausgebaut werden sollte. Ein Jahr später gründete der Hörverlag mit dem Focus Magazin Verlag und Tomorrow Focus die „Claudio Medien GmbH“. Das Unternehmen entwickelte ein Download-Portal für den legalen Abruf von Hörbüchern im MP3-Format, das anlässlich der Frankfurter Buchmesse gestartet wurde. 2008 wurde bekannt, dass sich der Hörverlag für eine stärkere Regulierung des Marktes einsetzte, einschließlich einer Preisbindung für Hörbücher. Außerdem engagierte man sich für den Schutz geistigen Eigentums und gegen die Piraterie von Hörbüchern. Im Oktober 2010 kündigte die Verlagsgruppe Random House an, den Hörverlag vorbehaltlich der Zustimmung der Wettbewerbsbehörden zu übernehmen. Das Programm umfasste damals circa 600 bis 800 Titel. Beobachter sprachen im Zuge der Übernahme von einem „Verdrängungskampf auf einem schwindenden Markt“.",
+    "note": "Transkript ist der aktuelle Wikipedia-Text; die Aufnahme stammt von einer älteren Version, daher können einzelne Wörter abweichen.",
+    "audio_bundle_zip": "hoeren_passages_batch2_audio-2cca8aaa.zip",
+    "audio_checked_label": "per Spracherkennung geprüft, nicht von Menschen angehört"
+   },
+   "items": [
+    {
+     "n": 1,
+     "note_prompt": "Vorbild für den Zusammenschluss",
+     "answer": "Deutsche Taschenbuch Verlag",
+     "evidence": "Deutsche Taschenbuch Verlag"
+    },
+    {
+     "n": 2,
+     "note_prompt": "Erster Sitz des Hörverlags (Stadt)",
+     "answer": "Stuttgart",
+     "evidence": "Stuttgart"
+    },
+    {
+     "n": 3,
+     "note_prompt": "Leiterin des Hörverlags",
+     "answer": "Claudia Baumhöver",
+     "evidence": "Claudia Baumhöver"
+    },
+    {
+     "n": 4,
+     "note_prompt": "Jahr der Auszeichnung „Verlegerin des Jahres“",
+     "answer": "2007",
+     "evidence": "2007"
+    },
+    {
+     "n": 5,
+     "note_prompt": "Österreichischer Verlag, der sich beteiligte (zweiter Namensteil)",
+     "answer": "Bundesverlag",
+     "evidence": "Bundesverlag"
+    },
+    {
+     "n": 6,
+     "note_prompt": "Verlag, der später an die Stelle von Piper trat",
+     "answer": "Kiepenheuer & Witsch",
+     "evidence": "Kiepenheuer & Witsch"
+    },
+    {
+     "n": 7,
+     "note_prompt": "Name der Initiative von 1994",
+     "answer": "Initiative Wort Cassette",
+     "evidence": "Initiative Wort Cassette"
+    },
+    {
+     "n": 8,
+     "note_prompt": "Jahr der Zusammenarbeit mit BBC Audio",
+     "answer": "2004",
+     "evidence": "2004"
+    },
+    {
+     "n": 9,
+     "note_prompt": "Dateiformat des Download-Portals",
+     "answer": "MP3",
+     "evidence": "MP3"
+    },
+    {
+     "n": 10,
+     "note_prompt": "Verlagsgruppe, die den Hörverlag übernahm",
+     "answer": "Random House",
+     "evidence": "Random House"
+    }
+   ],
+   "deviation_from_exam": "Prüfung: Gespräch; hier: Monolog aus gesprochenem Wikipedia-Artikel",
+   "authorship": "Fragen geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "task": "Hören Aufgabe 2",
+   "format": "Multiple Choice a/b/c, 15 Items, je 1 Punkt, Texte werden zweimal gehört",
+   "time_min": 25,
+   "instruction": "Du hörst zwei Texte, jeweils zweimal. Kreuze die richtige Antwort (a, b oder c) an.",
+   "passages": [
+    {
+     "passage_id": "Über_Sinn_und_Bedeutung_p043",
+     "article": "Über_Sinn_und_Bedeutung",
+     "source": "https://de.wikipedia.org/wiki/Über Sinn und Bedeutung",
+     "revid": 267507063,
+     "audio_source": "https://commons.wikimedia.org/wiki/File:De-Über Sinn und Bedeutung-article.ogg",
+     "audio_file_in_lane_S_bundle": "pas/Über_Sinn_und_Bedeutung_p043.mp3",
+     "start_sec": 388.1,
+     "end_sec": 521.2,
+     "duration_sec": 133.0,
+     "asr_match": 0.84,
+     "text_licence": "CC BY-SA 4.0",
+     "audio_licence": "CC BY-SA 3.0 (Commons)",
+     "audio_check": "Audio geprüft per Spracherkennungs-Abgleich (Vosk), nicht von Menschen angehört",
+     "transcript_de": "Gerade Rede kommt also bei Zitaten vor, wenn eine Äußerung wörtlich wiedergegeben wird. Ungerade Rede liegt dagegen beispielsweise bei Nebensätzen, die mit „weil“ eingeleitet werden (S. 48), vor oder bei solchen, die mit „glauben, dass“ gebildet sind (S. 37). In diesen Fällen kann man nicht einfach einen Ausdruck durch einen anderen, der für dasselbe steht, ersetzen. B. kann man in dem Satz „Kepler glaubt, dass der Morgenstern die Venus ist“ nicht einfach „Morgenstern“ durch „Abendstern“ ersetzen, denn es könnte sein, dass Kepler zwar glaubt, dass der Morgenstern, aber nicht der Abendstern die Venus ist. Ebenso wenig kann man den ganzen Nebensatz durch einen mit demselben Wahrheitswert ersetzen, also z. B. durch „dass der Mount Everest der höchste Berg der Erde ist“, denn dies ist sicherlich nichts, was Kepler glaubt. Nach Frege haben in solchen (Neben-)Sätzen die Wörter als Bedeutung das, was in „gewöhnlicher“ Rede ihr Sinn ist. „Die ungerade Bedeutung eines Wortes ist also sein gewöhnlicher Sinn“ (S. 28). Der Satz als Ganzes bedeutet auch nicht seinen Wahrheitswert, sondern stattdessen den durch ihn ausgedrückten Gedanken. Es gilt also, „dass die Bedeutung des Satzes nicht immer sein Wahrheitswert ist und dass ‚Morgenstern‘ nicht immer den Planeten Venus bedeutet, nämlich dann nicht, wenn dies Wort seine ungerade Bedeutung hat“ (S. 38). Satzes in ungerader Rede ist nach Frege der Sinn seines gewöhnlichen Sinns (S. 37). Bei ungerader Rede drückt ein Nebensatz also keinen Gedanken aus (sondern den Gedanken eines Gedankens). Frege behandelt noch einen anderen Fall, in dem der Nebensatz keinen Gedanken ausdrückt. Sein Beispiel ist „wenn eine Zahl kleiner als 1 und größer als 0 ist, so ist auch ihr Quadrat kleiner als 1 und größer als 0“ (S. 43) Hier spielt der Ausdruck „eine Zahl“ die Rolle einer Variablen, Frege nennt diesen Ausdruck daher „einen unbestimmt andeutenden Bestandteil“ des Satzes (S. 46). Aufgrund dieses Bestandteils sind die Teile des Satzes unvollständig und haben daher als Sinn keinen vollständigen Gedanken.",
+     "note": "Transkript ist der aktuelle Wikipedia-Text; die Aufnahme stammt von einer älteren Version, daher können einzelne Wörter abweichen.",
+     "audio_bundle_zip": "hoeren_passages_batch2_audio-2cca8aaa.zip",
+     "audio_checked_label": "per Spracherkennung geprüft, nicht von Menschen angehört"
+    },
+    {
+     "passage_id": "Kaffee_2_p484",
+     "article": "Kaffee_2",
+     "source": "https://de.wikipedia.org/wiki/Kaffee",
+     "revid": 272651883,
+     "audio_source": "https://commons.wikimedia.org/wiki/File:De-Kaffee_2-article.ogg",
+     "audio_file_in_lane_S_bundle": "pas/Kaffee_2_p484.mp3",
+     "start_sec": 1736.2,
+     "end_sec": 1832.7,
+     "duration_sec": 96.5,
+     "asr_match": 0.84,
+     "text_licence": "CC BY-SA 4.0",
+     "audio_licence": "CC BY-SA 3.0 (Commons)",
+     "audio_check": "Audio geprüft per Spracherkennungs-Abgleich (Vosk), nicht von Menschen angehört",
+     "transcript_de": "Deswegen ist die am häufigsten berichtete Störwirkung das Sodbrennen. Je nach Ausmaß und Dauer des Refluxes ist auch die Entwicklung einer Refluxösophagitis möglich. Einen Zusammenhang mit Dyspepsie (Verdauungsstörung) haben Studien jedoch nicht ergeben. In jedem Fall regt koffeinhaltiger Kaffee die Produktion von Magensäure und die Kontraktion der Gallenblase an. Ein Forscherteam aus Mitgliedern vom Institut für Ernährungsphysiologie und Physiologische Chemie der Fakultät für Chemie an der Universität Wien und vom Deutschen Institut für Ernährungsforschung in Potsdam-Rehbrücke hat sich mit der Magensäureproduktion beim Kaffeetrinken beschäftigt. Es fand heraus, dass das Ausmaß der Produktion von Magensäure durch die im Kaffee enthaltenen Bitterstoffe reguliert wird. Im Verdauungstrakt sind an verschiedenen Stellen Rezeptoren für Bitterstoffe vorhanden, so im Magen und in der Mundhöhle. Die Rezeptoren in der Mundhöhle lösen den bitteren Geschmack aus. Werden nun ausschließlich die Rezeptoren im Magen aktiviert, führt dies zu einer vermehrten Produktion von Magensäure. Eine Aktivierung der Rezeptoren in der Mundhöhle (der bittere Geschmack) führt dagegen zu einer Verminderung der Magensäureproduktion.",
+     "note": "Transkript ist der aktuelle Wikipedia-Text; die Aufnahme stammt von einer älteren Version, daher können einzelne Wörter abweichen.",
+     "audio_bundle_zip": "hoeren_passages_batch2_audio-2cca8aaa.zip",
+     "audio_checked_label": "per Spracherkennung geprüft, nicht von Menschen angehört"
+    }
+   ],
+   "items": [
+    {
+     "n": 11,
+     "question": "Wann kommt nach dem Text gerade Rede vor?",
+     "options": {
+      "a": "wenn eine Äußerung wörtlich wiedergegeben wird",
+      "b": "wenn ein Satz übersetzt wird",
+      "c": "wenn ein Nebensatz mit „weil“ beginnt"
+     },
+     "answer": "a",
+     "evidence": "wenn eine Äußerung wörtlich wiedergegeben wird",
+     "passage_id": "Über_Sinn_und_Bedeutung_p043"
+    },
+    {
+     "n": 12,
+     "question": "Welche Nebensätze sind ein Beispiel für ungerade Rede?",
+     "options": {
+      "a": "solche mit Zahlen",
+      "b": "solche, die mit „weil“ eingeleitet werden",
+      "c": "solche ohne Verb"
+     },
+     "answer": "b",
+     "evidence": "die mit „weil“ eingeleitet werden",
+     "passage_id": "Über_Sinn_und_Bedeutung_p043"
+    },
+    {
+     "n": 13,
+     "question": "Warum darf man in „Kepler glaubt, dass der Morgenstern die Venus ist“ nicht „Morgenstern“ durch „Abendstern“ ersetzen?",
+     "options": {
+      "a": "Beide Wörter sind falsch.",
+      "b": "Kepler kannte die Venus nicht.",
+      "c": "Kepler glaubt vielleicht nur das eine."
+     },
+     "answer": "c",
+     "evidence": "es könnte sein, dass Kepler zwar glaubt, dass der Morgenstern, aber nicht der Abendstern die Venus ist",
+     "passage_id": "Über_Sinn_und_Bedeutung_p043"
+    },
+    {
+     "n": 14,
+     "question": "Warum kann man den Nebensatz nicht durch „dass der Mount Everest der höchste Berg der Erde ist“ ersetzen?",
+     "options": {
+      "a": "Das ist sicherlich nichts, was Kepler glaubt.",
+      "b": "Der Satz ist falsch.",
+      "c": "Der Everest liegt nicht in Europa."
+     },
+     "answer": "a",
+     "evidence": "dies ist sicherlich nichts, was Kepler glaubt",
+     "passage_id": "Über_Sinn_und_Bedeutung_p043"
+    },
+    {
+     "n": 15,
+     "question": "Was ist nach Frege die ungerade Bedeutung eines Wortes?",
+     "options": {
+      "a": "sein Wahrheitswert",
+      "b": "sein gewöhnlicher Sinn",
+      "c": "sein Klang"
+     },
+     "answer": "b",
+     "evidence": "Die ungerade Bedeutung eines Wortes ist also sein gewöhnlicher Sinn",
+     "passage_id": "Über_Sinn_und_Bedeutung_p043"
+    },
+    {
+     "n": 16,
+     "question": "Was bedeutet ein Satz in ungerader Rede als Ganzes?",
+     "options": {
+      "a": "seinen Wahrheitswert",
+      "b": "gar nichts",
+      "c": "den durch ihn ausgedrückten Gedanken"
+     },
+     "answer": "c",
+     "evidence": "den durch ihn ausgedrückten Gedanken",
+     "passage_id": "Über_Sinn_und_Bedeutung_p043"
+    },
+    {
+     "n": 17,
+     "question": "Welche Rolle spielt der Ausdruck „eine Zahl“ im Beispielsatz?",
+     "options": {
+      "a": "die einer Variablen",
+      "b": "die eines Eigennamens",
+      "c": "die eines Zitats"
+     },
+     "answer": "a",
+     "evidence": "die Rolle einer Variablen",
+     "passage_id": "Über_Sinn_und_Bedeutung_p043"
+    },
+    {
+     "n": 18,
+     "question": "Warum drücken die Teile des Beispielsatzes mit „eine Zahl“ keinen vollständigen Gedanken aus?",
+     "options": {
+      "a": "Sie sind zu lang.",
+      "b": "Sie sind wegen des unbestimmt andeutenden Bestandteils unvollständig.",
+      "c": "Sie stehen in gerader Rede."
+     },
+     "answer": "b",
+     "evidence": "Aufgrund dieses Bestandteils sind die Teile des Satzes unvollständig",
+     "passage_id": "Über_Sinn_und_Bedeutung_p043"
+    },
+    {
+     "n": 19,
+     "question": "Welche Störwirkung wird am häufigsten berichtet?",
+     "options": {
+      "a": "Sodbrennen",
+      "b": "Kopfschmerzen",
+      "c": "Übelkeit"
+     },
+     "answer": "a",
+     "evidence": "am häufigsten berichtete Störwirkung das Sodbrennen",
+     "passage_id": "Kaffee_2_p484"
+    },
+    {
+     "n": 20,
+     "question": "Was haben Studien zum Zusammenhang mit Dyspepsie ergeben?",
+     "options": {
+      "a": "einen starken Zusammenhang",
+      "b": "keinen Zusammenhang",
+      "c": "einen Zusammenhang nur bei Frauen"
+     },
+     "answer": "b",
+     "evidence": "Einen Zusammenhang mit Dyspepsie (Verdauungsstörung) haben Studien jedoch nicht ergeben",
+     "passage_id": "Kaffee_2_p484"
+    },
+    {
+     "n": 21,
+     "question": "Was regt koffeinhaltiger Kaffee an?",
+     "options": {
+      "a": "Leber und Niere",
+      "b": "Herz und Lunge",
+      "c": "Magensäure und Gallenblase"
+     },
+     "answer": "c",
+     "evidence": "die Produktion von Magensäure und die Kontraktion der Gallenblase an",
+     "passage_id": "Kaffee_2_p484"
+    },
+    {
+     "n": 22,
+     "question": "Wo arbeiteten die Forscher, die die Magensäureproduktion untersuchten?",
+     "options": {
+      "a": "in Wien und Potsdam-Rehbrücke",
+      "b": "in Detroit und Tokio",
+      "c": "in Berlin und Zürich"
+     },
+     "answer": "a",
+     "evidence": "Universität Wien und vom Deutschen Institut für Ernährungsforschung in Potsdam-Rehbrücke",
+     "passage_id": "Kaffee_2_p484"
+    },
+    {
+     "n": 23,
+     "question": "Was reguliert das Ausmaß der Magensäureproduktion?",
+     "options": {
+      "a": "die Temperatur des Kaffees",
+      "b": "die Bitterstoffe im Kaffee",
+      "c": "die Menge an Milch"
+     },
+     "answer": "b",
+     "evidence": "durch die im Kaffee enthaltenen Bitterstoffe reguliert",
+     "passage_id": "Kaffee_2_p484"
+    },
+    {
+     "n": 24,
+     "question": "Wo gibt es im Verdauungstrakt Rezeptoren für Bitterstoffe?",
+     "options": {
+      "a": "nur im Darm",
+      "b": "nur in der Speiseröhre",
+      "c": "im Magen und in der Mundhöhle"
+     },
+     "answer": "c",
+     "evidence": "so im Magen und in der Mundhöhle",
+     "passage_id": "Kaffee_2_p484"
+    },
+    {
+     "n": 25,
+     "question": "Was geschieht, wenn nur die Rezeptoren im Magen aktiviert werden?",
+     "options": {
+      "a": "Es wird mehr Magensäure produziert.",
+      "b": "Es wird weniger Magensäure produziert.",
+      "c": "Der Kaffee schmeckt bitter."
+     },
+     "answer": "a",
+     "evidence": "führt dies zu einer vermehrten Produktion von Magensäure",
+     "passage_id": "Kaffee_2_p484"
+    }
+   ],
+   "deviation_from_exam": "Prüfung: Radiosendung/Reportage; hier: Monologe aus gesprochenen Wikipedia-Artikeln",
+   "authorship": "Fragen und Antworten geschrieben von Instinct, nicht von Menschen geprüft"
+  }
+ ]
+}

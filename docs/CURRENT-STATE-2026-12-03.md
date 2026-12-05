@@ -5,6 +5,9 @@ type: status
 
 # Current product and implementation truth, 3 Dec 2026
 
+> **Update (5 Dec 2026 (Berlin), Instinct):** superseded by [CURRENT-STATE-2026-12-05](CURRENT-STATE-2026-12-05.md). Corrections: Werkzeuge has eleven tiles, not six; lane A, lane M chunk 2 and lane P are merged; the design is partly the night-studio system; CI now runs and is green on `40e2a3b`.
+
+
 Written 3 Dec 2026 (Berlin) by Instinct. Supersedes [CURRENT-STATE-2026-12-01.md](CURRENT-STATE-2026-12-01.md) (which stays as the 1 Dec record). Base: `main` at `cfaa57a9`. Read-only review of the repository, the Actions run history and the lane reports. No emulator, no device, no APK.
 
 **One-line truth:** the 2 Dec Tageslicht redesign and Lane A to H work are on `main` and CI on `main` is green on recent heads. Everything the learner sees is verified by Robolectric renders and unit tests on CI only. Nothing has been checked on a device since the redesign, and several lane branches carry work that is not merged.

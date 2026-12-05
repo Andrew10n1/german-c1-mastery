@@ -1,0 +1,988 @@
+{
+ "format": "PLACEMENT_C1_LESEN",
+ "noticeDe": "Einstufungstest aus echten Wikipedia-Texten (CC BY-SA 4.0). Auswahl und Reihenfolge per Skript nach Textschwierigkeit (Wortlänge, Satzlänge), unkalibriert. Die Auswertungsstufen unten sind von Instinct geschrieben, nicht von Menschen geprüft.",
+ "scoring": {
+  "label": "geschrieben von Instinct, nicht von Menschen geprüft",
+  "unit": "Anteil richtiger Antworten über alle Lücken und Zuordnungen",
+  "bands": [
+   {
+    "from_": 0,
+    "to": 0.5,
+    "textDe": "Du bist noch nicht auf C1-Leseniveau, nimm dir die Texte schrittweise vor."
+   },
+   {
+    "from_": 0.5,
+    "to": 0.8,
+    "textDe": "Du bist auf dem Weg zu C1, übe vor allem die schwierigeren Texte."
+   },
+   {
+    "from_": 0.8,
+    "to": 1.01,
+    "textDe": "Du liest auf C1-Niveau."
+   }
+  ],
+  "calibrated": false
+ },
+ "items": [
+  {
+   "placementOrder": 1,
+   "difficultyScore": 8.9,
+   "task": {
+    "id": "lesen_t4_zuord_wp115",
+    "skill": "LESEN",
+    "teil": 4,
+    "format": "ZUORDNUNG",
+    "domain": "SCIENCE_TECHNOLOGY",
+    "titleDe": "Wasserstoff",
+    "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+    "passageDe": "Text A: Bei Temperaturen unterhalb von 21,15 K (−252 °C) kondensiert Wasserstoff zu einer klaren, farblosen Flüssigkeit. Dieser Zustand wird als LH2 abgekürzt (engl. liquid, „flüssig“). Unterhalb von 14,02 K (−259,2 °C) bildet Wasserstoff einen kristallinen Festkörper mit hexagonal dichtester Kugelpackung (hcp), dort ist jedes Molekül von zwölf weiteren umgeben. Am Gefrierpunkt bildet sich beim Abkühlen ein schlammartiges Zweiphasengemisch, ein sogenannter Slush.\n\nText B: Aufgrund der Wirkung als Antioxidans hat Wasserstoff eine leistungssteigernde Wirkung bei anaeroben Belastungen. Er kann sowohl niedrig dosiert im Training über einen längeren Zeitraum verwendet werden als auch hochdosiert unmittelbar vor bzw. während des Wettkampfes, z. B. in Halbzeitpausen. Er kann sowohl zum unmittelbaren Gebrauch Getränken beigefügt werden als auch in Gasform ähnlich wie bei Sauerstoff z. B. über eine Maske eingeatmet werden. Nur die intravenöse Verabreichung ist durch die Anti-Doping-Bestimmungen verboten.\n\nText C: Wasserstoff in statu nascendi, d. h. im Zustand des Entstehens unmittelbar nach einer Wasserstoff erzeugenden Reaktion, existiert für Sekundenbruchteile in Form der einzelnen, sehr reaktiven H-Atome. Je zwei der Atome reagieren dann zum Molekül, das sich aber nach dem Zusammenschluss für kurze Zeit noch in einem angeregten Zustand befindet. Nascierender Wasserstoff kann – abweichend vom „normalen“ chemischen Verhalten – verschiedene Reaktionen bewirken, die mit molekularem Wasserstoff nicht möglich sind.\n\nText D: Im Periodensystem steht Wasserstoff in der I. Hauptgruppe, weil er 1 Valenzelektron besitzt. Ähnlich wie die ebenfalls dort stehenden Alkalimetalle hat er in vielen Verbindungen die Oxidationszahl +1. Allerdings ist sein Valenzelektron auf der K-Schale, die nur maximal 2 Elektronen haben kann und somit die Edelgaskonfiguration bereits mit 2 Elektronen und nicht mit 8, wie bei den anderen Schalen, erreicht.",
+    "pool": [
+     "Aggregatzustände",
+     "Nascierender Wasserstoff",
+     "Besonderheiten",
+     "Bildung im Universum",
+     "Bedeutung im Leistungssport"
+    ],
+    "questions": [
+     {
+      "id": "lesen_t4_zuord_wp115_q1",
+      "stemDe": "Text A",
+      "correctIndex": 0,
+      "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Aggregatzustände“."
+     },
+     {
+      "id": "lesen_t4_zuord_wp115_q2",
+      "stemDe": "Text B",
+      "correctIndex": 4,
+      "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Bedeutung im Leistungssport“."
+     },
+     {
+      "id": "lesen_t4_zuord_wp115_q3",
+      "stemDe": "Text C",
+      "correctIndex": 1,
+      "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Nascierender Wasserstoff“."
+     },
+     {
+      "id": "lesen_t4_zuord_wp115_q4",
+      "stemDe": "Text D",
+      "correctIndex": 2,
+      "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Besonderheiten“."
+     }
+    ],
+    "source": {
+     "sourceName": "Wikipedia (de)",
+     "sourceTitle": "Wasserstoff",
+     "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Wasserstoff&oldid=272385289",
+     "historyUrl": "https://de.wikipedia.org/w/index.php?title=Wasserstoff&action=history",
+     "revisionId": 272385289,
+     "revisionTimestamp": "2026-11-22T18:22:53Z",
+     "textLicense": "CC-BY-SA-4.0",
+     "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+     "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+     "retrievedAt": "2026-12-04",
+     "shareAlike": true,
+     "attribution": "„Wasserstoff“, Wikipedia (de), Version 272385289 vom 2026-11-22, https://de.wikipedia.org/w/index.php?title=Wasserstoff&oldid=272385289 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+    },
+    "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+    "modified": true
+   }
+  },
+  {
+   "placementOrder": 2,
+   "difficultyScore": 9.56,
+   "task": {
+    "id": "lesen_t2_satz_wp37",
+    "skill": "LESEN",
+    "teil": 2,
+    "format": "SATZERGAENZUNG",
+    "domain": "PSYCHOLOGY_SOCIETY",
+    "titleDe": "Schlaf: Aufrechterhaltung des Schlafs und Schlafphasen",
+    "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+    "passageDe": "Stadium IV (Tiefschlaf): Deltawellen machen nun mehr als 50 Prozent der gemessenen Gehirnwellen aus. Es ist die tiefste Schlafphase, entsprechend desorientiert und verschlafen wirken Schläfer, die jetzt geweckt werden. In dieser Schlafphase treten jedoch Phänomene wie Schlafwandeln und Sprechen im Schlaf auf. REM-Schlaf: Der sogenannte REM-Schlaf (englisch: rapid eye movement. auch Traumschlaf oder paradoxer Schlaf) unterscheidet sich in vielen Punkten von den anderen Schlafphasen. Das EEG ähnelt Schlafstadium I (vorwiegend Theta-Wellen). [1] Traumberichte bei Weckungen in dieser Phase sind deutlich lebendiger, visueller und emotionaler als bei Weckungen in anderen Phasen. [2] Es kommt zu einer Aktivierung der meisten vegetativen Funktionen mit Erhöhung des Blutdrucks, der Atmungs- und Herzfrequenz, sowie zu einer erhöhten Durchblutung des Genitals. Letzteres manifestiert sich beim Mann als Erektion. Das Stresshormon Adrenalin wird in dieser Phase vermehrt ausgeschüttet (möglicherweise mehr Herzinfarkte in dieser Phase) und die Magen- und Zwölffingerdarmaktivität steigt. Die Dauer der einzelnen REM-Phasen liegt zu Beginn des Nachtschlafs bei durchschnittlich fünf bis zehn Minuten und wird in den folgenden Phasen länger. Die durchschnittliche Gesamtdauer pro Nacht liegt beim Erwachsenen bei ca. 104 Minuten. Foeten und Neugeborene dagegen verbringen fast die gesamte Schlafdauer im REM-Schlaf. [3] Die Funktion dieser Schlafphase ist Gegenstand intensiver Forschungen.",
+    "pool": [
+     "Es wird daher angenommen, dass sich die krankhaften Veränderungen speziell im Stammhirn abspielen, das als entwicklungsgeschichtlich alter Teil des Gehirns den Aktivitätsrhythmus steuert.",
+     "Es wird auch nur ein Auge geschlossen, sodass die Umgebung noch wahrgenommen werden kann.",
+     "Während des REM-Schlafs sind die Skelett-Muskeln maximal relaxiert, nicht jedoch die Augenmuskulatur.",
+     "Es kommt jedoch in regelmäßigen Abständen zu schnellen, richtungslosen Bewegungen des Augapfels mit einer Frequenz von 1 bis 4 Hz.",
+     "Es scheint somit ein deutlicher Zusammenhang zwischen dem REM-Schlaf und der Reifung des ZNS zu bestehen."
+    ],
+    "questions": [
+     {
+      "id": "lesen_t2_satz_wp37_q1",
+      "stemDe": "Lücke 1",
+      "correctIndex": 3,
+      "explanationDe": "Im Originaltext steht an dieser Stelle: „Es kommt jedoch in regelmäßigen Abständen zu schnellen, richtungslosen Bewegungen des Augapfels mit einer Frequenz von 1 bis 4 Hz.“"
+     },
+     {
+      "id": "lesen_t2_satz_wp37_q2",
+      "stemDe": "Lücke 2",
+      "correctIndex": 2,
+      "explanationDe": "Im Originaltext steht an dieser Stelle: „Während des REM-Schlafs sind die Skelett-Muskeln maximal relaxiert, nicht jedoch die Augenmuskulatur.“"
+     },
+     {
+      "id": "lesen_t2_satz_wp37_q3",
+      "stemDe": "Lücke 3",
+      "correctIndex": 4,
+      "explanationDe": "Im Originaltext steht an dieser Stelle: „Es scheint somit ein deutlicher Zusammenhang zwischen dem REM-Schlaf und der Reifung des ZNS zu bestehen.“"
+     }
+    ],
+    "source": {
+     "sourceName": "Wikipedia (de)",
+     "sourceTitle": "Schlaf",
+     "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Schlaf&oldid=272417979",
+     "historyUrl": "https://de.wikipedia.org/w/index.php?title=Schlaf&action=history",
+     "revisionId": 272417979,
+     "revisionTimestamp": "2026-11-23T21:56:13Z",
+     "textLicense": "CC-BY-SA-4.0",
+     "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+     "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+     "retrievedAt": "2026-12-04",
+     "shareAlike": true,
+     "attribution": "„Schlaf“, Wikipedia (de), Version 272417979 vom 2026-11-23, https://de.wikipedia.org/w/index.php?title=Schlaf&oldid=272417979 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+    },
+    "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+    "modified": true
+   }
+  },
+  {
+   "placementOrder": 3,
+   "difficultyScore": 9.96,
+   "task": {
+    "id": "lesen_t4_zuord_wp24",
+    "skill": "LESEN",
+    "teil": 4,
+    "format": "ZUORDNUNG",
+    "domain": "SCIENCE_TECHNOLOGY",
+    "titleDe": "Cliquenanalyse",
+    "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+    "passageDe": "Text A: Das Ziel einer Cliquenanalyse ist es, kohäsive Subgruppen innerhalb eines Netzwerks zu identifizieren. Neben der Clique gibt es auch zahlreiche erweiterte Konzepte für Teilmengen oder Teilgruppen sozialer Netzwerke, die bei der Methode der Cliquenanalyse zur Anwendung kommen. Diese haben gemeinsam, dass sie eine größere Kohäsion und Dichte als ihre Umgebung im Netzwerk haben. Ein zweites Kriterium für Teilgruppen ist, dass ihre Mitglieder eine geringe Distanz zueinander aufweisen.\n\nText B: Der Hauptkritikpunkt an der Cliquenanalyse ist die geringe Robustheit von 1-Cliquen. Eine einzige fehlende Verbindung kann große Teile des Netzwerkes aus einer 1-Clique ausschließen. In der Praxis muss davon ausgegangen werden, dass die Netzwerke unvollständig sind. Dadurch sind 1-Cliquen in großen Netzwerken in der Regel klein im Verhältnis zum Gesamtnetzwerk.\n\nText C: Das Interesse an der Cliquenanalyse speist sich aus der Annahme, dass in „kohäsiven Teilgruppen“ oder Cliquen (im Sinne der Alltagssprache) gegenseitige Angleichung und Konsensbildung beobachtet werden können. Es wird weiter unterstellt, dass dort nicht nur Gruppenbildung, sondern auch eine Tendenz zur Homogenität vorherrscht.\n\nText D: Wenn Graphen nicht vollständig miteinander verbunden sind, lassen sie sich in Komponenten trennen. Zu einer Komponente gehören alle Knoten, die über eine beliebige Anzahl an Kanten verbunden sind. Es ist damit das am wenigsten strenge Konzept im Vergleich zu Clique, Plex und Clan.",
+    "pool": [
+     "Gegenstand",
+     "Relevanz der Cliquenanalyse",
+     "Affiliations-Netzwerke",
+     "Komponente",
+     "Kritik"
+    ],
+    "questions": [
+     {
+      "id": "lesen_t4_zuord_wp24_q1",
+      "stemDe": "Text A",
+      "correctIndex": 0,
+      "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Gegenstand“."
+     },
+     {
+      "id": "lesen_t4_zuord_wp24_q2",
+      "stemDe": "Text B",
+      "correctIndex": 4,
+      "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Kritik“."
+     },
+     {
+      "id": "lesen_t4_zuord_wp24_q3",
+      "stemDe": "Text C",
+      "correctIndex": 1,
+      "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Relevanz der Cliquenanalyse“."
+     },
+     {
+      "id": "lesen_t4_zuord_wp24_q4",
+      "stemDe": "Text D",
+      "correctIndex": 3,
+      "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Komponente“."
+     }
+    ],
+    "source": {
+     "sourceName": "Wikipedia (de)",
+     "sourceTitle": "Cliquenanalyse",
+     "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Cliquenanalyse&oldid=256084110",
+     "historyUrl": "https://de.wikipedia.org/w/index.php?title=Cliquenanalyse&action=history",
+     "revisionId": 256084110,
+     "revisionTimestamp": "2025-05-17T13:59:41Z",
+     "textLicense": "CC-BY-SA-4.0",
+     "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+     "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+     "retrievedAt": "2026-12-04",
+     "shareAlike": true,
+     "attribution": "„Cliquenanalyse“, Wikipedia (de), Version 256084110 vom 2025-05-17, https://de.wikipedia.org/w/index.php?title=Cliquenanalyse&oldid=256084110 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+    },
+    "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+    "modified": true
+   }
+  },
+  {
+   "placementOrder": 4,
+   "difficultyScore": 10.19,
+   "task": {
+    "id": "lesen_t2_satz_wp26",
+    "skill": "LESEN",
+    "teil": 2,
+    "format": "SATZERGAENZUNG",
+    "domain": "ENVIRONMENT_URBAN",
+    "titleDe": "Luftverschmutzung: Medizinische Erkenntnisse",
+    "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+    "passageDe": "Die Schadstoffe in der Luft können je nach Art des Stoffes und der vorherrschenden Konzentration(en) die menschliche Gesundheit beeinträchtigen (hauptsächlich Erkrankungen der Atemwege und des Kreislaufsystems) oder im schlimmsten Fall zum Tode führen. Wegen Luftverschmutzung sterben laut WHO jährlich etwa acht Millionen Menschen. Global ist die Nutzung fossiler Energieträger mit einem Anteil von ca. 65 % die Hauptursache für vorzeitige Todesfälle durch Luftverschmutzung. 133 von 100.000 Einwohnern sterben jedes Jahr vorzeitig an deren Folgen von Luftverschmutzung. [1] Weltweit sterben mehr Menschen an den Folgen der Luftverschmutzung (8,8 Millionen pro Jahr) als am Rauchen (7,2 Millionen pro Jahr). Luftverschmutzung kann Auswirkungen auf nahezu alle Organe, Systeme und Funktionen des menschlichen Körpers haben (u. a. auf Lunge, Herz, Gehirn, Blutkreislauf, Verdauungssystem und Fortpflanzung) und eine Vielzahl akuter wie chronischer Krankheiten verursachen. [2] Sie trägt zu Herzkrankheiten und Herzinfarkt bei, zu Schlaganfall, Krebs, Asthma, COPD, Diabetes mellitus, Allergien, Ekzemen und der Hautalterung. [3] Sogar ein deutlicher Zusammenhang mit der Gefährlichkeit der COVID-19-Erkrankung wurde gefunden. Viele dieser Zusammenhänge konnten bislang nur als sogenannte Korrelationen beschrieben werden, da in der Umweltmedizin Studiendesigns, die eine Kausation aufzeigen, schwer bis unmöglich zu gestalten sind. Notwendig dafür wäre eine sogenannte randomisierte-kontrollierte Studie. Wissenschaftler des BIPS in Bremen konnten durch ein spezielles Studiendesign zumindest für einige Gesundheitsprobleme (Diabetes, Bluthochdruck) einen kausalen Zusammenhang aufzeigen.",
+    "pool": [
+     "Es wird angenommen, dass die Energiewende zukünftig wesentlich zur Senkung der Luftverschmutzung beiträgt.",
+     "Somit liegt die Belastung in Europa über dem weltweiten Durchschnitt (120 von 100.000 Einwohnern).",
+     "Diese Emissionswerte konnten unter anderem durch die Verwendung „bleifreien“ Benzins und durch Auflagen für die Industrie gesenkt werden.",
+     "Sie ist wichtige Ursache für Lungenentzündung, Bronchitis und Asthma bei Kindern und verlangsamt das Wachstum der Lunge bei Kindern und Jugendlichen.",
+     "Zudem lassen neuere Erkenntnisse darauf schließen, dass sie auch zu Demenz führt und das Wachstum des Gehirns bei Kleinkindern beeinträchtigt."
+    ],
+    "questions": [
+     {
+      "id": "lesen_t2_satz_wp26_q1",
+      "stemDe": "Lücke 1",
+      "correctIndex": 1,
+      "explanationDe": "Im Originaltext steht an dieser Stelle: „Somit liegt die Belastung in Europa über dem weltweiten Durchschnitt (120 von 100.000 Einwohnern).“"
+     },
+     {
+      "id": "lesen_t2_satz_wp26_q2",
+      "stemDe": "Lücke 2",
+      "correctIndex": 3,
+      "explanationDe": "Im Originaltext steht an dieser Stelle: „Sie ist wichtige Ursache für Lungenentzündung, Bronchitis und Asthma bei Kindern und verlangsamt das Wachstum der Lunge bei Kindern und Jugendlichen.“"
+     },
+     {
+      "id": "lesen_t2_satz_wp26_q3",
+      "stemDe": "Lücke 3",
+      "correctIndex": 4,
+      "explanationDe": "Im Originaltext steht an dieser Stelle: „Zudem lassen neuere Erkenntnisse darauf schließen, dass sie auch zu Demenz führt und das Wachstum des Gehirns bei Kleinkindern beeinträchtigt.“"
+     }
+    ],
+    "source": {
+     "sourceName": "Wikipedia (de)",
+     "sourceTitle": "Luftverschmutzung",
+     "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Luftverschmutzung&oldid=271942362",
+     "historyUrl": "https://de.wikipedia.org/w/index.php?title=Luftverschmutzung&action=history",
+     "revisionId": 271942362,
+     "revisionTimestamp": "2026-11-06T19:55:27Z",
+     "textLicense": "CC-BY-SA-4.0",
+     "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+     "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+     "retrievedAt": "2026-12-04",
+     "shareAlike": true,
+     "attribution": "„Luftverschmutzung“, Wikipedia (de), Version 271942362 vom 2026-11-06, https://de.wikipedia.org/w/index.php?title=Luftverschmutzung&oldid=271942362 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+    },
+    "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+    "modified": true
+   }
+  },
+  {
+   "placementOrder": 5,
+   "difficultyScore": 10.47,
+   "task": {
+    "id": "lesen_t4_zuord_wp90",
+    "skill": "LESEN",
+    "teil": 4,
+    "format": "ZUORDNUNG",
+    "domain": "ACADEMIC_RESEARCH",
+    "titleDe": "Plagiat",
+    "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+    "passageDe": "Text A: Experten raten vom Einsatz von Software zur Erkennung von Plagiaten ab. Solche automatisierte Software erkennt Plagiate nur unzulänglich; sie unterscheidet beispielsweise nicht zwischen Zitaten und Plagiaten. Außerdem kann der Einsatz von Software dazu führen, dass Bildungsinstitute sich in falscher Sicherheit wiegen. Manche Experten empfehlen deshalb präventive Sensibilisierung, eine Förderung der Informationskompetenz sowie Arbeitsaufträge zu verteilen, die schlecht durch Plagiate gelöst werden können. Beispielsweise solle man Themen analysieren statt Fakten wiedergeben lassen.\n\nText B: Der Jurist Walter Frenz, Inhaber des Lehrstuhls für Berg-, Umwelt- und Europarecht der RWTH Aachen, stand im Verdacht, Teile eines Handbuchs der Doktorarbeit einer Doktorandin entnommen zu haben. Einige Monate später äußerte die juristische Fakultät der Universität Bonn Zweifel daran, dass Frenz die wissenschaftlichen Regeln eingehalten habe und seiner Sorgfaltspflicht gegenüber dem wissenschaftlichen Nachwuchs nachgekommen sei. Die Fakultät beendete die Kooperation mit Frenz und behielt sich die Überprüfung früherer Promotionsverfahren vor, an denen er beteiligt war.\n\nText C: Auch Journalisten plagiieren. Bekannte Beispiele sind Jayson Blair (New York Times) und Maureen Dowd, Kolumnistin bei der New York Times und Pulitzerpreisträgerin. Im Journalismus wie auch in der Wissenschaft gelten Zeitdruck und Streben nach Ansehen als wichtige Gründe für Plagiate. Nach den Soziologen Sattler und van Veen führt das dazu, dass die entsprechenden Medien sowie Journalisten an Glaubwürdigkeit einbüßen können. Auch die unveränderte Übernahme von Pressemitteilungen ohne Quellenangabe ist problematisch.\n\nText D: Vincent Rose musste 25.000 $ Schadensersatz für sein Plagiat Avalon an den Verlag Ricordi zahlen, da Rose das Thema aus der Arie des Cavaradossi in Giacomo Puccinis Oper Tosca lediglich von Moll nach Dur transponiert hatte. Die weiteren Tantiemen gingen fürderhin an Ricordi.",
+    "pool": [
+     "Wissenschaft",
+     "Journalismus",
+     "Musik",
+     "Abgrenzung",
+     "Software"
+    ],
+    "questions": [
+     {
+      "id": "lesen_t4_zuord_wp90_q1",
+      "stemDe": "Text A",
+      "correctIndex": 4,
+      "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Software“."
+     },
+     {
+      "id": "lesen_t4_zuord_wp90_q2",
+      "stemDe": "Text B",
+      "correctIndex": 0,
+      "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Wissenschaft“."
+     },
+     {
+      "id": "lesen_t4_zuord_wp90_q3",
+      "stemDe": "Text C",
+      "correctIndex": 1,
+      "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Journalismus“."
+     },
+     {
+      "id": "lesen_t4_zuord_wp90_q4",
+      "stemDe": "Text D",
+      "correctIndex": 2,
+      "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Musik“."
+     }
+    ],
+    "source": {
+     "sourceName": "Wikipedia (de)",
+     "sourceTitle": "Plagiat",
+     "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Plagiat&oldid=272590898",
+     "historyUrl": "https://de.wikipedia.org/w/index.php?title=Plagiat&action=history",
+     "revisionId": 272590898,
+     "revisionTimestamp": "2026-11-29T09:16:15Z",
+     "textLicense": "CC-BY-SA-4.0",
+     "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+     "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+     "retrievedAt": "2026-12-04",
+     "shareAlike": true,
+     "attribution": "„Plagiat“, Wikipedia (de), Version 272590898 vom 2026-11-29, https://de.wikipedia.org/w/index.php?title=Plagiat&oldid=272590898 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+    },
+    "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+    "modified": true
+   }
+  },
+  {
+   "placementOrder": 6,
+   "difficultyScore": 10.48,
+   "task": {
+    "id": "lesen_t2_satz_wp19",
+    "skill": "LESEN",
+    "teil": 2,
+    "format": "SATZERGAENZUNG",
+    "domain": "BUSINESS_CORPORATE",
+    "titleDe": "Inflation: Wirtschaftliche Aspekte",
+    "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+    "passageDe": "Aus Sicht des Monetarismus entsteht die Inflation dadurch, dass die Zunahme der Geldmenge das Wirtschaftswachstum übersteigt. Bei gegebenem Wirtschaftswachstum muss die Geldmenge durch die Geldpolitik der Zentralbank so reduziert werden, dass sie sich unterhalb des Wirtschaftswachstums bewegt. Das kann durch eine restriktive Geldpolitik wie etwa Erhöhung der Mindestreserven oder des Leitzinses erreicht werden. Längere Zeit andauernde Inflation führt zur Flucht in die Sachwerte. Die Bezieher fester Einkommen (Arbeitnehmer, Pensionäre) sind bei einer Inflation ebenso benachteiligt wie Sparer und sonstige Gläubiger von Nominalwerten. [1] Kapitalertrag übersteigt. Dann besteht ein negativer Realzins und eine negative Realrendite. Schuldner haben dagegen Vorteile, weil der Realwert ihrer Verbindlichkeiten abnimmt. Langfristig kann die Inflation die soziale Sicherheit und den Wohlstand gefährden. [2] Bei konstantem Konsum erhöhen sich durch Preissteigerungen bei Inflation die Konsum- und Investitionsausgaben, so dass Wirtschaftssubjekte bei gegebenem Einkommen an eine Konsum- und Investitionsgrenze stoßen, die sie zum Sparen durch Senkung ihrer Güternachfrage zwingt. [3] Die geringere Güternachfrage bewirkt bei konstantem Güterangebot wiederum einen Rückgang der Inflation.",
+    "pool": [
+     "Dies geschieht durch absolut geringeren Konsum oder durch Substitution teurerer Güter durch preiswertere Substitutionsgüter.",
+     "Während die Inflation den Vorgang als solchen beschreibt, ist die Inflationsrate (Preissteigerungsrate, Teuerungsrate) die volkswirtschaftliche Kennzahl, mit der das Ausmaß der Inflation gemessen wird.",
+     "Dieses Ziel wird von der EZB symmetrisch formuliert, Abweichungen nach oben und nach unten werden also gleichermaßen als nachteilig betrachtet.",
+     "Es kann eine Inflationsmentalität entstehen, die einen Kaufrausch auslöst, der die Umlaufgeschwindigkeit des Geldes und auch die Güternachfrage erhöht, was die Inflation noch beschleunigt.",
+     "Sie erleiden Vermögensverluste, wenn die Inflationsrate den Habenzins bzw."
+    ],
+    "questions": [
+     {
+      "id": "lesen_t2_satz_wp19_q1",
+      "stemDe": "Lücke 1",
+      "correctIndex": 4,
+      "explanationDe": "Im Originaltext steht an dieser Stelle: „Sie erleiden Vermögensverluste, wenn die Inflationsrate den Habenzins bzw.“"
+     },
+     {
+      "id": "lesen_t2_satz_wp19_q2",
+      "stemDe": "Lücke 2",
+      "correctIndex": 3,
+      "explanationDe": "Im Originaltext steht an dieser Stelle: „Es kann eine Inflationsmentalität entstehen, die einen Kaufrausch auslöst, der die Umlaufgeschwindigkeit des Geldes und auch die Güternachfrage erhöht, was die Inflation noch beschleunigt.“"
+     },
+     {
+      "id": "lesen_t2_satz_wp19_q3",
+      "stemDe": "Lücke 3",
+      "correctIndex": 0,
+      "explanationDe": "Im Originaltext steht an dieser Stelle: „Dies geschieht durch absolut geringeren Konsum oder durch Substitution teurerer Güter durch preiswertere Substitutionsgüter.“"
+     }
+    ],
+    "source": {
+     "sourceName": "Wikipedia (de)",
+     "sourceTitle": "Inflation",
+     "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Inflation&oldid=271861334",
+     "historyUrl": "https://de.wikipedia.org/w/index.php?title=Inflation&action=history",
+     "revisionId": 271861334,
+     "revisionTimestamp": "2026-11-03T16:26:26Z",
+     "textLicense": "CC-BY-SA-4.0",
+     "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+     "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+     "retrievedAt": "2026-12-04",
+     "shareAlike": true,
+     "attribution": "„Inflation“, Wikipedia (de), Version 271861334 vom 2026-11-03, https://de.wikipedia.org/w/index.php?title=Inflation&oldid=271861334 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+    },
+    "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+    "modified": true
+   }
+  },
+  {
+   "placementOrder": 7,
+   "difficultyScore": 10.82,
+   "task": {
+    "id": "lesen_t2_satz_wp29",
+    "skill": "LESEN",
+    "teil": 2,
+    "format": "SATZERGAENZUNG",
+    "domain": "PSYCHOLOGY_SOCIETY",
+    "titleDe": "Motivation: Definition",
+    "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+    "passageDe": "Die Bezeichnung Motivation ist auf das lateinische Verb movere (bewegen, antreiben) zurückzuführen. Motivation wird allgemein definiert als das, was erklärt, warum Menschen oder Tiere zu einem bestimmten Zeitpunkt ein bestimmtes Verhalten einleiten, fortsetzen oder beenden. In der Motivationspsychologie versteht man unter Motivation die aktivierende „Ausrichtung des momentanen Lebensvollzugs auf einen positiv bewerteten Zielzustand“. Motivationszustände treten in verschiedenen Stärkegraden auf. Je höher der Grad, desto wahrscheinlicher ist es, dass der Zustand einen Einfluss auf das Verhalten nimmt. [1] Ein Problem bei der Definition von Motivation über innere Kräfte besteht darin, dass es sehr schwierig ist, diese zu messen, weshalb empirisch orientierte Theoretiker oft Definitionen bevorzugen, die stärker mit beobachtbarem Verhalten verbunden sind. Ein Ansatz besteht darin, Motivation im Hinblick auf die Flexibilität des Verhaltens des Tieres zu definieren. [2] Ratten zum Beispiel können lernen, komplizierte Labyrinthe zu durchqueren, um ihren Hunger zu stillen. Das Fressverhalten von Fliegen hingegen ist nicht flexibel in diesem Sinne. Aus dieser Sicht ist es berechtigt, Ratten Motivationszustände zuzuschreiben, Fliegen jedoch nicht. [3] Eine völlig gelähmte Person könnte zum Beispiel immer noch eine Motivation haben, obwohl sie nicht in der Lage ist, ein Verhalten auszuführen. Das bedeutet, dass Flexibilität zwar ein hinreichendes, aber kein notwendiges Merkmal von Motivation sein kann. Einige Definitionen betonen die Kontinuität zwischen menschlicher und tierischer Motivation, während andere eine klare Unterscheidung zwischen den beiden treffen. Letzteres rührt oft von der Auffassung, dass menschliche Akteure aus Gründen handeln und sich auf die von ihnen gebildeten Absichten festlegen, während Tiere einfach nur ihrer stärksten Begierde folgen. Kausalistische Definitionen betonen den kausalen Zusammenhang zwischen der Motivation und dem daraus resultierenden Verhalten. Nicht-kausalistische Definitionen hingegen gehen davon aus, dass die Motivation das Verhalten auf eine nicht-kausale Weise erklärt.",
+    "pool": [
+     "Es wurde aber auch argumentiert, dass es Fälle von Motivation ohne flexibles Verhalten gibt.",
+     "Es wird oft angenommen, dass verschiedene mentale Zustände miteinander konkurrieren und dass nur der stärkste Zustand das Verhalten bestimmt.",
+     "Es wurde argumentiert, dass diese Unterscheidung für den Unterschied zwischen menschlicher Handlungsfähigkeit und tierischem Verhalten wichtig ist.",
+     "Diese Flexibilität beinhaltet zielgerichtetes Verhalten, das sich ändert, wenn das Tier durch neue Erfahrungen lernt.",
+     "Dies wird oft mit Kräften assoziiert, die innerhalb des Handelnden agieren und so zu zielgerichtetem Verhalten führen."
+    ],
+    "questions": [
+     {
+      "id": "lesen_t2_satz_wp29_q1",
+      "stemDe": "Lücke 1",
+      "correctIndex": 4,
+      "explanationDe": "Im Originaltext steht an dieser Stelle: „Dies wird oft mit Kräften assoziiert, die innerhalb des Handelnden agieren und so zu zielgerichtetem Verhalten führen.“"
+     },
+     {
+      "id": "lesen_t2_satz_wp29_q2",
+      "stemDe": "Lücke 2",
+      "correctIndex": 3,
+      "explanationDe": "Im Originaltext steht an dieser Stelle: „Diese Flexibilität beinhaltet zielgerichtetes Verhalten, das sich ändert, wenn das Tier durch neue Erfahrungen lernt.“"
+     },
+     {
+      "id": "lesen_t2_satz_wp29_q3",
+      "stemDe": "Lücke 3",
+      "correctIndex": 0,
+      "explanationDe": "Im Originaltext steht an dieser Stelle: „Es wurde aber auch argumentiert, dass es Fälle von Motivation ohne flexibles Verhalten gibt.“"
+     }
+    ],
+    "source": {
+     "sourceName": "Wikipedia (de)",
+     "sourceTitle": "Motivation",
+     "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Motivation&oldid=269456652",
+     "historyUrl": "https://de.wikipedia.org/w/index.php?title=Motivation&action=history",
+     "revisionId": 269456652,
+     "revisionTimestamp": "2026-08-07T18:51:54Z",
+     "textLicense": "CC-BY-SA-4.0",
+     "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+     "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+     "retrievedAt": "2026-12-04",
+     "shareAlike": true,
+     "attribution": "„Motivation“, Wikipedia (de), Version 269456652 vom 2026-08-07, https://de.wikipedia.org/w/index.php?title=Motivation&oldid=269456652 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+    },
+    "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+    "modified": true
+   }
+  },
+  {
+   "placementOrder": 8,
+   "difficultyScore": 10.88,
+   "task": {
+    "id": "lesen_t4_zuord_wp109",
+    "skill": "LESEN",
+    "teil": 4,
+    "format": "ZUORDNUNG",
+    "domain": "ENVIRONMENT_URBAN",
+    "titleDe": "Umweltschutz",
+    "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+    "passageDe": "Text A: Zum Schutz der menschlichen Gesundheit wird auch der Lebensraum des Menschen betrachtet. Hier spielen hauptsächlich Lärmschutz und Luftreinhaltung, in neuerer Zeit Schutz vor der Belästigung durch Gerüche eine Rolle. In vielen Teilen der Welt ist der Gewässerschutz für den Menschen überlebenswichtig, um ausreichend sauberes Trinkwasser zur Verfügung zu haben. Für die Landwirtschaft und die Sicherung der Ernährung kann – je nach örtlichen Voraussetzungen – der Bodenschutz einen hohen Stellenwert einnehmen.\n\nText B: Zudem weitete sich die Idee des Umweltschutzes auch auf die Agrarwirtschaft aus. So versucht die ökologische Landwirtschaft über den Verzicht auf synthetische Pflanzenschutzmittel schädliche Einflüsse auf die Umwelt zu minimieren. Die dort angewandten alternativen Methoden zur Schädlingsbekämpfung, wie der Einsatz von Nützlingen oder thermischen Verfahren (beispielsweise Dämpfen zur Bodenentseuchung) sollen negative Auswirkungen auf Umwelt und Gesundheit ausschließen. In Deutschland arbeiten heute bereits mehr Menschen im Umweltsektor als in der Autoindustrie.\n\nText C: In Deutschland sind von staatlicher Seite in erster Linie das Bundesministerium für Umwelt, Klimaschutz, Naturschutz und nukleare Sicherheit (BMUKN) und das Umweltbundesamt (UBA) für den Umweltschutz zuständig. Auf Länder- und Landkreisebene sind weitere Behörden auf dem Gebiet des Umweltschutzes tätig. Das Bundesministerium und das Umweltbundesamt veröffentlichen unter anderem jährliche Umweltzustandsberichte.\n\nText D: Im Bereich des Umweltschutzes wird der nationalstaatliche Einfluss immer geringer. Durch den steigenden Grad an internationalen Kommunikationsnetzwerken und weltwirtschaftlicher Verflechtungen entsteht eine kollektive Verantwortung für die Umwelt. Die Staaten werden dazu gezwungen gemeinsam nach Problemlösungen zu suchen. Umwelt kennt keine von Menschen gezogenen Grenzen. Länderübergreifende Umweltpolitik rückt folglich zunehmend in das außenpolitische Blickfeld zumindest der Staaten, denen durch die Summe der globalen Umweltverschmutzung auch höhere Umweltbelastungen entstehen. Internationale Foren und Organisationen sind eine Antwort auf diesen Prozess.",
+    "pool": [
+     "Inter- und supranationaler Umweltschutz",
+     "Gesundheitsschutz",
+     "Deutschland",
+     "Ziele und Philosophien",
+     "Umweltschutz im 20. Jahrhundert"
+    ],
+    "questions": [
+     {
+      "id": "lesen_t4_zuord_wp109_q1",
+      "stemDe": "Text A",
+      "correctIndex": 1,
+      "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Gesundheitsschutz“."
+     },
+     {
+      "id": "lesen_t4_zuord_wp109_q2",
+      "stemDe": "Text B",
+      "correctIndex": 4,
+      "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Umweltschutz im 20. Jahrhundert“."
+     },
+     {
+      "id": "lesen_t4_zuord_wp109_q3",
+      "stemDe": "Text C",
+      "correctIndex": 2,
+      "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Deutschland“."
+     },
+     {
+      "id": "lesen_t4_zuord_wp109_q4",
+      "stemDe": "Text D",
+      "correctIndex": 0,
+      "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Inter- und supranationaler Umweltschutz“."
+     }
+    ],
+    "source": {
+     "sourceName": "Wikipedia (de)",
+     "sourceTitle": "Umweltschutz",
+     "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Umweltschutz&oldid=268352109",
+     "historyUrl": "https://de.wikipedia.org/w/index.php?title=Umweltschutz&action=history",
+     "revisionId": 268352109,
+     "revisionTimestamp": "2026-06-30T09:54:16Z",
+     "textLicense": "CC-BY-SA-4.0",
+     "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+     "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+     "retrievedAt": "2026-12-04",
+     "shareAlike": true,
+     "attribution": "„Umweltschutz“, Wikipedia (de), Version 268352109 vom 2026-06-30, https://de.wikipedia.org/w/index.php?title=Umweltschutz&oldid=268352109 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+    },
+    "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+    "modified": true
+   }
+  },
+  {
+   "placementOrder": 9,
+   "difficultyScore": 11.23,
+   "task": {
+    "id": "lesen_t4_zuord_wp45",
+    "skill": "LESEN",
+    "teil": 4,
+    "format": "ZUORDNUNG",
+    "domain": "POLITICS_SOCIETY",
+    "titleDe": "Föderalismus in Deutschland",
+    "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+    "passageDe": "Text A: Die Föderalismusreform II sollte die Finanzbeziehungen zwischen Bund und Länder an die veränderten wirtschaftspolitischen Rahmenbedingungen anpassen. Das gleichzeitige Eintreten der Fiskal- und Eurokrise sorgte für eine Verschiebung der Interessen innerhalb der Föderalismuskommission. Es kam zur Lösung einiger Finanzverfassungsfragen sowie der Einführung der deutschen Schuldenbremse. Die Föderalismusreform II bereitet die Abkehr des Entflechtungsparadigmas vor und fokussierte eine Zentralisierung bzw. Vertikalisierung der Finanzverfassung zu Gunsten des Bundes.\n\nText B: Ständig wechselnde Machtverhältnisse im Bundesrat machen koordinierte Politik schwierig und verhindern notwendige Gesetzgebung, wenn die Initiativen der Bundesregierung und des Bundestages am Widerstand des Bundesrates scheitern. Der Bundesrat agiert oft als „Gegenparlament zum Bundestag“. Außerdem wird notwendige Gesetzgebung durch Anpassungsdruck an die Zusammensetzung des Bundesrats entweder unsachlich beschleunigt oder durch die Debatten des Bundesrats und der Länder verlangsamt.\n\nText C: Begründet wurde dies zum einen mit der föderalen Tradition Deutschlands. Zum anderen war durch die föderale Staatsordnung eine Beschränkung politischer Macht durch ihre Aufteilung auf unterschiedliche Ebenen gegeben. Des Weiteren bestand durch die bundesstaatliche Organisation die Möglichkeit des Beitritts weiterer Länder.\n\nText D: Der Föderalismus wird als Faktor zur Stärkung des Demokratie­verständnisses der Bürger verstanden, die durch Wahlen in den Kommunen und Bundesländern stärker in das politische Leben eingebunden sind. Außerdem können politische Entscheidungen und Verwaltungshandlungen in föderalistischen Systemen orts- und bürgernäher und dadurch oft auch sachgerechter erfolgen.",
+    "pool": [
+     "Nachkriegszeit 1945–1949",
+     "Blockade und Verlangsamung politischer Entscheidungen",
+     "Politische Integration und Bürgernähe",
+     "Kooperativer Föderalismus",
+     "Föderalismusreform II"
+    ],
+    "questions": [
+     {
+      "id": "lesen_t4_zuord_wp45_q1",
+      "stemDe": "Text A",
+      "correctIndex": 4,
+      "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Föderalismusreform II“."
+     },
+     {
+      "id": "lesen_t4_zuord_wp45_q2",
+      "stemDe": "Text B",
+      "correctIndex": 1,
+      "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Blockade und Verlangsamung politischer Entscheidungen“."
+     },
+     {
+      "id": "lesen_t4_zuord_wp45_q3",
+      "stemDe": "Text C",
+      "correctIndex": 0,
+      "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Nachkriegszeit 1945–1949“."
+     },
+     {
+      "id": "lesen_t4_zuord_wp45_q4",
+      "stemDe": "Text D",
+      "correctIndex": 2,
+      "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Politische Integration und Bürgernähe“."
+     }
+    ],
+    "source": {
+     "sourceName": "Wikipedia (de)",
+     "sourceTitle": "Föderalismus in Deutschland",
+     "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Föderalismus_in_Deutschland&oldid=270822173",
+     "historyUrl": "https://de.wikipedia.org/w/index.php?title=Föderalismus_in_Deutschland&action=history",
+     "revisionId": 270822173,
+     "revisionTimestamp": "2026-09-27T08:28:30Z",
+     "textLicense": "CC-BY-SA-4.0",
+     "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+     "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+     "retrievedAt": "2026-12-04",
+     "shareAlike": true,
+     "attribution": "„Föderalismus in Deutschland“, Wikipedia (de), Version 270822173 vom 2026-09-27, https://de.wikipedia.org/w/index.php?title=Föderalismus_in_Deutschland&oldid=270822173 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+    },
+    "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+    "modified": true
+   }
+  },
+  {
+   "placementOrder": 10,
+   "difficultyScore": 11.25,
+   "task": {
+    "id": "lesen_t2_satz_wp08",
+    "skill": "LESEN",
+    "teil": 2,
+    "format": "SATZERGAENZUNG",
+    "domain": "POLITICS_SOCIETY",
+    "titleDe": "Doxa (Soziologie): Doxa, Orthodoxie, Heterodoxie in Gesellschaften",
+    "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+    "passageDe": "Die Doxa wird bei Bourdieu häufig im Kontext mit den Begriffen der Orthodoxie und der Heterodoxie verwendet. Als Modell unterteilen die drei Konzepte alle gesellschaftlichen Überzeugungen und Wirklichkeitskonstruktionen in drei Kategorien: das Umstrittene (Heterodoxie), die Mehrheitsmeinung (Orthodoxie) und das Selbstverständliche (Doxa). Unter Heterodoxie versteht Bourdieu alle Meinungen, Vorstellungen und Behauptungen, die in einer Gesellschaft heftig debattiert werden und umstritten sind. Heterodoxe Inhalte werden regelmäßig ausdiskutiert, es gibt einen regen Diskurs über diese Inhalte. [1] Unter Orthodoxie versteht Bourdieu hingegen kollektive Überzeugungen und Wirklichkeitsannahmen, die die überwiegende Mehrheit der Gesellschaft teilt. Orthodoxe Inhalte werden nur ab und zu infrage gestellt oder angegriffen. Mehrheitsmeinungen, kollektive Wirklichkeiten und Konsensdenken fallen in den Bereich der Orthodoxie. Heterodoxie und Orthodoxie haben gemeinsam, dass sie regelmäßig sprachlich stabilisiert werden müssen. Durch Kommunikation werden die Inhalte immer wieder aufs Neue hervorgebracht und dadurch stabilisiert. Unter Doxa versteht Bourdieu hingegen alle als selbstverständlich wahrgenommenen Überzeugungen, Klassifikationen, und Annahmen. [2] Beide Punkte treffen jedoch nicht auf die Doxa zu: Doxische Wirklichkeitsüberzeugungen sind laut Bourdieu den Menschen weder bewusst noch werden sie über Sprache regelmäßig stabilisiert. [3] Doxische Überzeugungen werden somit in Gesellschaften fast nie kritisch hinterfragt und entziehen sich öffentlichen Diskursen und Debatten.„Paradoxerweise ist nichts dogmatischer als eine doxa, dies Ensemble grundlegender Glaubensinhalte, die nicht einmal in Form eines expliziten, seiner selbst bewußten Dogmas affirmiert werden müssen.“",
+    "pool": [
+     "Außerdem sind sich die Menschen in einer Gesellschaft mehr oder weniger bewusst, was als kollektive Meinung oder Streitthema gilt.",
+     "Sie werden von den Menschen als selbstevident, natürlich oder unanfechtbar wahrgenommen.",
+     "Es fehlt eine allgemeine Meinung oder ein Konsens, weil die Meinungen und Überzeugungen sehr divers sind.",
+     "Diese Überzeugungen werden in einer Gesellschaft oder in einem Feld nicht infrage gestellt, sondern gelten als selbstverständlich oder offensichtlich.",
+     "Außerdem widmet er sich immer nur stückchenweise und über verschiedene Werke verstreut dem Konzept der Doxa."
+    ],
+    "questions": [
+     {
+      "id": "lesen_t2_satz_wp08_q1",
+      "stemDe": "Lücke 1",
+      "correctIndex": 2,
+      "explanationDe": "Im Originaltext steht an dieser Stelle: „Es fehlt eine allgemeine Meinung oder ein Konsens, weil die Meinungen und Überzeugungen sehr divers sind.“"
+     },
+     {
+      "id": "lesen_t2_satz_wp08_q2",
+      "stemDe": "Lücke 2",
+      "correctIndex": 0,
+      "explanationDe": "Im Originaltext steht an dieser Stelle: „Außerdem sind sich die Menschen in einer Gesellschaft mehr oder weniger bewusst, was als kollektive Meinung oder Streitthema gilt.“"
+     },
+     {
+      "id": "lesen_t2_satz_wp08_q3",
+      "stemDe": "Lücke 3",
+      "correctIndex": 1,
+      "explanationDe": "Im Originaltext steht an dieser Stelle: „Sie werden von den Menschen als selbstevident, natürlich oder unanfechtbar wahrgenommen.“"
+     }
+    ],
+    "source": {
+     "sourceName": "Wikipedia (de)",
+     "sourceTitle": "Doxa (Soziologie)",
+     "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Doxa_(Soziologie)&oldid=245914879",
+     "historyUrl": "https://de.wikipedia.org/w/index.php?title=Doxa_(Soziologie)&action=history",
+     "revisionId": 245914879,
+     "revisionTimestamp": "2024-06-14T21:05:33Z",
+     "textLicense": "CC-BY-SA-4.0",
+     "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+     "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+     "retrievedAt": "2026-12-04",
+     "shareAlike": true,
+     "attribution": "„Doxa (Soziologie)“, Wikipedia (de), Version 245914879 vom 2024-06-14, https://de.wikipedia.org/w/index.php?title=Doxa_(Soziologie)&oldid=245914879 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+    },
+    "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+    "modified": true
+   }
+  },
+  {
+   "placementOrder": 11,
+   "difficultyScore": 11.55,
+   "task": {
+    "id": "lesen_t4_zuord_wp91",
+    "skill": "LESEN",
+    "teil": 4,
+    "format": "ZUORDNUNG",
+    "domain": "PSYCHOLOGY_SOCIETY",
+    "titleDe": "Psychologie",
+    "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+    "passageDe": "Text A: Zu den biologischen Einflüssen zählt die Selektion adaptiver Merkmale, also Merkmale, die für das Überleben und den Fortpflanzungserfolg eines Individuums vorteilhaft sind (Siehe Evolutionäre Psychologie, Evolutionäre Anpassung). Auch die genetischen Prädispositionen, also die erblich bedingte Empfänglichkeit für bestimmte Erkrankungen in der entsprechenden Umgebung, spielen eine große Rolle beim menschlichen Verhalten. Zudem wirken sich Gehirnmechanismen und die hormonellen Einflüsse unterschiedlich auf das Verhalten und Prozesse des Denkens, der Vorstellung, der Sprache und des Urteils aus.\n\nText B: Einfluss auf das menschliche Verhalten und die mentalen Prozesse haben die soziokulturellen Faktoren. Das soziale Umfeld in dem sich ein Individuum bewegt und die Anwesenheit Anderer hat Einfluss auf individuelle Verhaltensweisen. Auch die Erwartungen, die Kultur, Gesellschaft und Familie an den Einzelnen stellen, zählen zu den soziokulturellen Einflüssen. Wichtig sind zudem Einflüsse seitens der Gleichaltrigen und von anderen Gruppen.\n\nText C: Bis weit ins 19. Jahrhundert hinein war die Psychologie ein Teil der Philosophie. Sie wurde als „spekulative“ oder „rationale“, also nicht-empirische, Psychologie meist der Metaphysik zugeordnet. Der deutsche Aufklärungsphilosoph Christian Wolff setzte dieser „rationalen“ Psychologie bereits eine „empirische“ entgegen, meinte damit aber eine introspektive, also nach heutigem Sprachgebrauch gerade nicht empirische Psychologie.\n\nText D: Die Psychologie lässt sich in ihrer gesamten Breite weder nur den Naturwissenschaften noch den Sozialwissenschaften oder Geisteswissenschaften zuordnen. Eine übliche, aus dem angelsächsischen Raum stammende Einteilung untergliedert Psychologie im Sinne der Behavioural sciences in Verhaltenswissenschaft, Kognitionswissenschaft und Neurowissenschaft. Da mittels rein naturwissenschaftlich-empirischer Forschung nicht alle psychologischen Phänomene erfasst werden können, ist auch auf die Bedeutung der geisteswissenschaftlichen Anteile in der Psychologie zu verweisen. Mit der Experimentalpsychologie hat sich ein Zweig der psychologischen Forschung etabliert, der sich bereichsübergreifend des Experiments als wissenschaftlicher Methode bedient.",
+    "pool": [
+     "Soziokulturelle Einflüsse",
+     "Ursprung und Geschichte",
+     "Biologische Einflüsse",
+     "Analyseebenen der Psychologie",
+     "Einordnung"
+    ],
+    "questions": [
+     {
+      "id": "lesen_t4_zuord_wp91_q1",
+      "stemDe": "Text A",
+      "correctIndex": 2,
+      "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Biologische Einflüsse“."
+     },
+     {
+      "id": "lesen_t4_zuord_wp91_q2",
+      "stemDe": "Text B",
+      "correctIndex": 0,
+      "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Soziokulturelle Einflüsse“."
+     },
+     {
+      "id": "lesen_t4_zuord_wp91_q3",
+      "stemDe": "Text C",
+      "correctIndex": 1,
+      "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Ursprung und Geschichte“."
+     },
+     {
+      "id": "lesen_t4_zuord_wp91_q4",
+      "stemDe": "Text D",
+      "correctIndex": 4,
+      "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Einordnung“."
+     }
+    ],
+    "source": {
+     "sourceName": "Wikipedia (de)",
+     "sourceTitle": "Psychologie",
+     "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Psychologie&oldid=272514138",
+     "historyUrl": "https://de.wikipedia.org/w/index.php?title=Psychologie&action=history",
+     "revisionId": 272514138,
+     "revisionTimestamp": "2026-11-26T22:15:36Z",
+     "textLicense": "CC-BY-SA-4.0",
+     "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+     "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+     "retrievedAt": "2026-12-04",
+     "shareAlike": true,
+     "attribution": "„Psychologie“, Wikipedia (de), Version 272514138 vom 2026-11-26, https://de.wikipedia.org/w/index.php?title=Psychologie&oldid=272514138 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+    },
+    "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+    "modified": true
+   }
+  },
+  {
+   "placementOrder": 12,
+   "difficultyScore": 11.61,
+   "task": {
+    "id": "lesen_t2_satz_wp30",
+    "skill": "LESEN",
+    "teil": 2,
+    "format": "SATZERGAENZUNG",
+    "domain": "PSYCHOLOGY_SOCIETY",
+    "titleDe": "Motivation: Stärke des Begehrens und Handlung",
+    "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+    "passageDe": "Einige Theoretiker, oft solche aus einer humeanischen Tradition, bestreiten, dass andere Zustände als Begierden motivieren können. Wenn eine solche Ansicht mit der Idee kombiniert wird, dass Begierden in Graden auftreten, kann dies zu der These führen, dass man immer seiner stärksten Begierde folgt. [1] Daraus lassen sich Fälle erklären, in denen mehrere schwächere Begierden alle denselben Handlungsverlauf empfehlen und zusammen die stärkste Begierde übertrumpfen. Gegen diese These wurden verschiedene Arten von Einwänden erhoben. Einige stützen ihre Argumente auf die Annahme eines freien Willens, was bedeutet, dass es dem Handelnden überlassen ist, was er tut. Aus dieser Sichtweise ist es natürlich, einen Standpunkt abzulehnen, bei dem das Verhalten durch Begierden und nicht durch den Handelnden selbst bestimmt wird. Andere verweisen auf Gegenbeispiele, etwa wenn der Handelnde aus Pflichtgefühl heraus handelt, obwohl er eine viel stärkere Begierde hat, etwas anderes zu tun. Eine Argumentationslinie besagt, dass es einen wichtigen Unterschied zwischen der Motivation auf der Grundlage einer Begierde und einer Handlungsabsicht gibt: Eine Absicht beinhaltet eine Art Verpflichtung oder Identifikation mit dem beabsichtigten Handlungsverlauf. [2] Dieser Ansatz kann mit der Ansicht kombiniert werden, dass Begierden aufgrund ihrer Stärke irgendwie zur Bildung von Absichten beitragen. [3] Nach dieser Ansicht folgen Tiere automatisch ihrer stärksten Begierde, während menschliche Akteure gemäß ihrer Absicht handeln, die mit ihrer stärksten Begierde übereinstimmen kann oder auch nicht.",
+    "pool": [
+     "Dies geschieht auf der Seite des Handelnden und ist bei regulären Begierden nicht vorhanden.",
+     "Es wurde argumentiert, dass diese Unterscheidung für den Unterschied zwischen menschlicher Handlungsfähigkeit und tierischem Verhalten wichtig ist.",
+     "Diese sind die Möglichkeit, dass der Zielzustand im Voraus zu erkennen ist und/oder dass eine persönliche Bedeutung in diesem erfassbar ist.",
+     "Er umschreibt diese Kräfte mit den Befindlichkeiten des Menschen, aber auch von dessen Aktivwerden.",
+     "Diese Theorie lässt sich dahingehend modifizieren, dass man immer dem Handlungsverlauf mit der höchsten Nettomotivationskraft folgt."
+    ],
+    "questions": [
+     {
+      "id": "lesen_t2_satz_wp30_q1",
+      "stemDe": "Lücke 1",
+      "correctIndex": 4,
+      "explanationDe": "Im Originaltext steht an dieser Stelle: „Diese Theorie lässt sich dahingehend modifizieren, dass man immer dem Handlungsverlauf mit der höchsten Nettomotivationskraft folgt.“"
+     },
+     {
+      "id": "lesen_t2_satz_wp30_q2",
+      "stemDe": "Lücke 2",
+      "correctIndex": 0,
+      "explanationDe": "Im Originaltext steht an dieser Stelle: „Dies geschieht auf der Seite des Handelnden und ist bei regulären Begierden nicht vorhanden.“"
+     },
+     {
+      "id": "lesen_t2_satz_wp30_q3",
+      "stemDe": "Lücke 3",
+      "correctIndex": 1,
+      "explanationDe": "Im Originaltext steht an dieser Stelle: „Es wurde argumentiert, dass diese Unterscheidung für den Unterschied zwischen menschlicher Handlungsfähigkeit und tierischem Verhalten wichtig ist.“"
+     }
+    ],
+    "source": {
+     "sourceName": "Wikipedia (de)",
+     "sourceTitle": "Motivation",
+     "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Motivation&oldid=269456652",
+     "historyUrl": "https://de.wikipedia.org/w/index.php?title=Motivation&action=history",
+     "revisionId": 269456652,
+     "revisionTimestamp": "2026-08-07T18:51:54Z",
+     "textLicense": "CC-BY-SA-4.0",
+     "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+     "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+     "retrievedAt": "2026-12-04",
+     "shareAlike": true,
+     "attribution": "„Motivation“, Wikipedia (de), Version 269456652 vom 2026-08-07, https://de.wikipedia.org/w/index.php?title=Motivation&oldid=269456652 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+    },
+    "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+    "modified": true
+   }
+  },
+  {
+   "placementOrder": 13,
+   "difficultyScore": 11.85,
+   "task": {
+    "id": "lesen_t2_satz_wp02",
+    "skill": "LESEN",
+    "teil": 2,
+    "format": "SATZERGAENZUNG",
+    "domain": "ACADEMIC_RESEARCH",
+    "titleDe": "Aufmerksamkeitsverschiebung: Neuronale Überlappung für offene und verdeckte Aufmerksamkeit",
+    "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+    "passageDe": "Obwohl es nach der Betrachtung von Posners Forschung logisch erscheint, zu dem Schluss zu kommen, dass verdeckte und offene Aufmerksamkeitsverschiebungen unterschiedliche neuronale Mechanismen nutzen, haben andere, neuere Studien mehr Überschneidungen als Unterschiede gezeigt. Mehrere Studien haben gezeigt, dass sowohl bei offenen als auch bei verdeckten Aufmerksamkeitsverschiebungen Aktivität im Frontallappen, im Parietallappen und im lateralen Occipitallappen auftritt. Dies unterstützt die prämotorische Aufmerksamkeitstheorie. Während diese Studien hinsichtlich der Bereiche übereinstimmen, sind sie sich nicht immer einig, ob eine offene oder verdeckte Aufmerksamkeitsverschiebung mehr Aktivierung verursacht. Unter Einsatz der funktionellen Magnetresonanztomographie (fMRI) haben Corbetta et al. herausgefunden, dass bei Aufgaben mit offener und verdeckter Aufmerksamkeitsverschiebung eine Aktivierung in denselben Bereichen auftrat, nämlich im Frontal-, Parietal- und Temporallappen. [1] Es ist jedoch wichtig zu beachten, dass für den verdeckten und den offenen Zustand unterschiedliche Aufgaben verwendet wurden. Bei einer Aufgabe wurde eine Sonde auf die Fovea des Probanden gerichtet, während bei einer anderen Aufgabe die Sonde im peripheren Sichtfeld des Teilnehmers gezeigt wurde, wodurch es fraglich ist, ob diese Ergebnisse direkt verglichen werden können. Nobre et al. versuchten auch festzustellen, ob verdeckte und offene Aufmerksamkeitsverschiebungen eine Aktivierung in denselben Gehirnbereichen zeigten. [2] Die Ergebnisse zeigten eine Überlappung der aktivierten Bereiche für offene und verdeckte Aufmerksamkeitsverschiebungen, hauptsächlich in den Parietal- und Frontallappen. [3] Man sollte sich fragen, ob diese zusätzliche Aktivierung mit der ausgewählten Aufgabe für den verdeckten Zustand zu tun hat oder ob sie eher spezifisch für eine verdeckte Aufmerksamkeitsverschiebung ist.",
+    "pool": [
+     "Dies gilt zum Beispiel, wenn eine Person Auto fährt und den Blick auf die Straße gerichtet hält, sich dann aber, obwohl sie die Augen nicht bewegt, von der Straße abwendet und darüber nachdenkt, was sie im Supermarkt besorgen muss.",
+     "Außerdem wurde in dieser Studie berichtet, dass bei verdeckten Aufmerksamkeitsverschiebungen höhere Aktivitätsgrade als unter Bedingungen offener Aufmerksamkeit auftraten.",
+     "Auch hier wurde die fMRI-Technologie verwendet, sowie zwei separate Aufgaben, eine für verdeckte Aufmerksamkeit und eine für offene Aufmerksamkeit.",
+     "Es besteht Einigkeit darüber, dass mehrere Bereiche des Gehirns an Aufmerksamkeitsverschiebungen beteiligt sind.",
+     "Es zeigte sich jedoch, dass ein Bereich spezifisch für verdeckte Aufmerksamkeit war, nämlich der rechte dorsolaterale Kortex; typischerweise verbunden mit willkürlichen Aufmerksamkeitsverschiebungen und dem Arbeitsgedächtnis."
+    ],
+    "questions": [
+     {
+      "id": "lesen_t2_satz_wp02_q1",
+      "stemDe": "Lücke 1",
+      "correctIndex": 1,
+      "explanationDe": "Im Originaltext steht an dieser Stelle: „Außerdem wurde in dieser Studie berichtet, dass bei verdeckten Aufmerksamkeitsverschiebungen höhere Aktivitätsgrade als unter Bedingungen offener Aufmerksamkeit auftraten.“"
+     },
+     {
+      "id": "lesen_t2_satz_wp02_q2",
+      "stemDe": "Lücke 2",
+      "correctIndex": 2,
+      "explanationDe": "Im Originaltext steht an dieser Stelle: „Auch hier wurde die fMRI-Technologie verwendet, sowie zwei separate Aufgaben, eine für verdeckte Aufmerksamkeit und eine für offene Aufmerksamkeit.“"
+     },
+     {
+      "id": "lesen_t2_satz_wp02_q3",
+      "stemDe": "Lücke 3",
+      "correctIndex": 4,
+      "explanationDe": "Im Originaltext steht an dieser Stelle: „Es zeigte sich jedoch, dass ein Bereich spezifisch für verdeckte Aufmerksamkeit war, nämlich der rechte dorsolaterale Kortex; typischerweise verbunden mit willkürlichen Aufmerksamkeitsverschiebungen und dem Arbeitsgedächtnis.“"
+     }
+    ],
+    "source": {
+     "sourceName": "Wikipedia (de)",
+     "sourceTitle": "Aufmerksamkeitsverschiebung",
+     "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Aufmerksamkeitsverschiebung&oldid=269908817",
+     "historyUrl": "https://de.wikipedia.org/w/index.php?title=Aufmerksamkeitsverschiebung&action=history",
+     "revisionId": 269908817,
+     "revisionTimestamp": "2026-08-23T12:02:08Z",
+     "textLicense": "CC-BY-SA-4.0",
+     "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+     "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+     "retrievedAt": "2026-12-04",
+     "shareAlike": true,
+     "attribution": "„Aufmerksamkeitsverschiebung“, Wikipedia (de), Version 269908817 vom 2026-08-23, https://de.wikipedia.org/w/index.php?title=Aufmerksamkeitsverschiebung&oldid=269908817 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+    },
+    "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+    "modified": true
+   }
+  },
+  {
+   "placementOrder": 14,
+   "difficultyScore": 11.91,
+   "task": {
+    "id": "lesen_t4_zuord_wp83",
+    "skill": "LESEN",
+    "teil": 4,
+    "format": "ZUORDNUNG",
+    "domain": "ACADEMIC_RESEARCH",
+    "titleDe": "Open Access",
+    "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+    "passageDe": "Text A: Viele Verlage versuchen durch die Digitalisierung ihrer älteren Bestände, auch Retrodigitalisierung genannt, weitere Geschäftsfelder zu erschließen. Manche tun dies in Kooperation mit den Bibliotheken, beispielsweise in Projekten wie DigiZeitschriften. Einige Großverlage haben ihre Bestände in Eigenregie gescannt, obwohl sie vor der Verabschiedung des zweiten Korbs nach dem Deutschen Urheberrecht keine Rechte dafür besaßen.\n\nText B: Der „Grüne Weg“ ist die Parallel- oder Zweitveröffentlichung von wissenschaftlichen Publikationen, die auf Dokumentenservern (auch: Repositorien) erfolgt. Die Autoren archivieren und veröffentlichen dort eine Kopie ihres Aufsatzes oder ihrer Monografie (Selbstarchivierung), die sie beim Verlag eingereicht haben. Diese auf dem grünen Weg publizierten Dokumente sind häufig Pre- oder Postprints. Nur bei Postprints hat ein Peer Review stattgefunden.\n\nText C: Manche Wissenschaftler und Autoren wissenschaftlicher Arbeiten sehen in der zunehmenden Subventionierung freier Veröffentlichungen durch Wissenschaftsförderer und -organisationen einen unrechtmäßigen Zwang zu dieser Art der Veröffentlichung. Nach Ansicht der Kritiker wird der Autor derart eingeschränkt, dass er nicht mehr frei entscheiden kann, auf welche Weise er die Ergebnisse seiner wissenschaftlichen Arbeit veröffentlichen möchte.\n\nText D: Auch beim digitalen Veröffentlichen von Dokumenten entstehen Kosten, auch wenn sie nicht so hoch sind wie bei gedruckten Werken. In der traditionellen Publikationswirtschaft werden wissenschaftliche Publikation von den Wissenschaftsverlagen als verwertbare Marktware definiert, während bei Open Access Wissenschaftler, Forschungsförderer, Institutionen und Bibliotheken teilweise an die Stelle der Verlage treten und damit die Produktionskette des Publikationsmarktes verändern. Diese Richtung wird auch als Wissenschaftsgeleitetes Publizieren oder Scholar-led Open Access bezeichnet.",
+    "pool": [
+     "Grüner Weg",
+     "Veröffentlichungszwang in OA-Zeitschriften",
+     "Digitalisate",
+     "Diamantener Weg",
+     "Finanzierung"
+    ],
+    "questions": [
+     {
+      "id": "lesen_t4_zuord_wp83_q1",
+      "stemDe": "Text A",
+      "correctIndex": 2,
+      "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Digitalisate“."
+     },
+     {
+      "id": "lesen_t4_zuord_wp83_q2",
+      "stemDe": "Text B",
+      "correctIndex": 0,
+      "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Grüner Weg“."
+     },
+     {
+      "id": "lesen_t4_zuord_wp83_q3",
+      "stemDe": "Text C",
+      "correctIndex": 1,
+      "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Veröffentlichungszwang in OA-Zeitschriften“."
+     },
+     {
+      "id": "lesen_t4_zuord_wp83_q4",
+      "stemDe": "Text D",
+      "correctIndex": 4,
+      "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Finanzierung“."
+     }
+    ],
+    "source": {
+     "sourceName": "Wikipedia (de)",
+     "sourceTitle": "Open Access",
+     "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Open_Access&oldid=272672193",
+     "historyUrl": "https://de.wikipedia.org/w/index.php?title=Open_Access&action=history",
+     "revisionId": 272672193,
+     "revisionTimestamp": "2026-12-01T19:50:06Z",
+     "textLicense": "CC-BY-SA-4.0",
+     "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+     "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+     "retrievedAt": "2026-12-04",
+     "shareAlike": true,
+     "attribution": "„Open Access“, Wikipedia (de), Version 272672193 vom 2026-12-01, https://de.wikipedia.org/w/index.php?title=Open_Access&oldid=272672193 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+    },
+    "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+    "modified": true
+   }
+  },
+  {
+   "placementOrder": 15,
+   "difficultyScore": 12.25,
+   "task": {
+    "id": "lesen_t4_zuord_wp19",
+    "skill": "LESEN",
+    "teil": 4,
+    "format": "ZUORDNUNG",
+    "domain": "CULTURE_ARTS",
+    "titleDe": "Buchdruck",
+    "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+    "passageDe": "Text A: Jede Type trägt an der Vorderseite, in Finnland und Frankreich an der Rückseite, ihres Körpers eine Einkerbung, die Signatur, zum sofortigen richtigen Erfassen der Type. Da diese Einkerbungen verschieden sind für die unterschiedlichen, oft aber doch sehr ähnlichen Typengattungen, so erleichtern sie auch deren Unterscheidung. Ein Durcheinander von Typen verschiedener Schriftgattungen oder auch verschiedener Typen ein und derselben Gattung wird als „Zwiebelfische“ bezeichnet.\n\nText B: Gutenbergs Druckverfahren löste einerseits das manuelle Kopieren von Büchern ab, andererseits verdrängte es bald die herkömmliche Herstellung von Blockbüchern mittels Blockdruck. Das Setzen der vorgefertigten Lettern war viel einfacher und schneller als die Herstellung von Druckplatten für den Blockdruck. Der von Gutenberg erfundene Buchdruck mit beweglichen Lettern und Druckpresse machte das Buch zu einem Massenartikel, da Bücher für eine breitere Allgemeinheit erschwinglich wurden.\n\nText C: Die Nachhaltigkeitsberichterstattung in der Druckbranche wird durch die neue CSRD-Richtlinie der EU und die damit verbundenen europäischen Nachhaltigkeitsberichtsstandards (ESRS) maßgeblich beeinflusst. Diese verpflichten Unternehmen ab einer bestimmten Größe zur Erstellung eines Nachhaltigkeitsberichts, der Informationen über ihre ökologischen, sozialen und unternehmerischen Auswirkungen offenlegt. Entsprechend wird in der Druckbranche zunehmend auf einen energie- und ressourceneffizienten Buchdruck geachtet. Dies geschieht vornehmlich durch den Bezug von Ökostrom, den Einsatz von Recyclingpapier und den Verzicht auf mineralölhaltige Farben sowie durch CO2-Kompensation.\n\nText D: Setzt der Setzer in Buchseiten, so hat er diese auch mit einem Kolumnentitel zu versehen, der ein Toter genannt wird, wenn er nur aus der Seitenzahl besteht, oder ein Lebender, sobald er ein Stichwort oder eine kurze Angabe des Seiteninhalts enthält.",
+    "pool": [
+     "Frühe Buchproduktion in Europa",
+     "Technische Weiterentwicklung",
+     "Form und Ablage von Typen",
+     "Johannes Gutenberg",
+     "Verwendung der Typen, das Setzen"
+    ],
+    "questions": [
+     {
+      "id": "lesen_t4_zuord_wp19_q1",
+      "stemDe": "Text A",
+      "correctIndex": 2,
+      "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Form und Ablage von Typen“."
+     },
+     {
+      "id": "lesen_t4_zuord_wp19_q2",
+      "stemDe": "Text B",
+      "correctIndex": 3,
+      "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Johannes Gutenberg“."
+     },
+     {
+      "id": "lesen_t4_zuord_wp19_q3",
+      "stemDe": "Text C",
+      "correctIndex": 1,
+      "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Technische Weiterentwicklung“."
+     },
+     {
+      "id": "lesen_t4_zuord_wp19_q4",
+      "stemDe": "Text D",
+      "correctIndex": 4,
+      "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Verwendung der Typen, das Setzen“."
+     }
+    ],
+    "source": {
+     "sourceName": "Wikipedia (de)",
+     "sourceTitle": "Buchdruck",
+     "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Buchdruck&oldid=269019864",
+     "historyUrl": "https://de.wikipedia.org/w/index.php?title=Buchdruck&action=history",
+     "revisionId": 269019864,
+     "revisionTimestamp": "2026-07-22T18:45:10Z",
+     "textLicense": "CC-BY-SA-4.0",
+     "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+     "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+     "retrievedAt": "2026-12-04",
+     "shareAlike": true,
+     "attribution": "„Buchdruck“, Wikipedia (de), Version 269019864 vom 2026-07-22, https://de.wikipedia.org/w/index.php?title=Buchdruck&oldid=269019864 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+    },
+    "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+    "modified": true
+   }
+  },
+  {
+   "placementOrder": 16,
+   "difficultyScore": 12.37,
+   "task": {
+    "id": "lesen_t2_satz_wp13",
+    "skill": "LESEN",
+    "teil": 2,
+    "format": "SATZERGAENZUNG",
+    "domain": "POLITICS_SOCIETY",
+    "titleDe": "Europäische Union: Sicherheits- und Verteidigungspolitik",
+    "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+    "passageDe": "Auch die GSVP hat einige spezielle Institutionen: das Politische und Sicherheitspolitische Komitee, den Militärausschuss, den Militärstab, den Ausschuss für die zivilen Aspekte der Krisenbewältigung und die EU-Planungszelle für zivile und militärische Belange. Außerdem existiert eine Europäische Verteidigungsagentur mit der Aufgabe, „zur Ermittlung von Maßnahmen zur Stärkung der industriellen und technologischen Basis des Verteidigungssektors“ beizutragen. Entscheidungen können grundsätzlich nur einstimmig im Rat der EU getroffen werden. [1] Falls jedoch eine Gruppe von Mitgliedstaaten in der GSVP schneller voranschreiten möchte als andere, haben sie die Möglichkeit einer Ständigen Strukturierten Zusammenarbeit (Art. 46 EUV), die im Wesentlichen der Verstärkten Zusammenarbeit in anderen Politikfeldern entspricht. Ziel der GSVP ist die Erfüllung der sogenannten Petersberg-Aufgaben, nämlich humanitäre Aufgaben und Rettungseinsätze, friedenserhaltende Aufgaben und Kampfeinsätze bei der Krisenbewältigung inklusive Frieden schaffender Maßnahmen. Hierfür können die EU-Staaten gemeinsame militärische Missionen unternehmen, was erstmals 2003 in der Operation Artemis in Ost-Kongo geschah. Dem Vertragstext nach könnte die GSVP auch zu einer gemeinsamen europäischen Verteidigung, also einer Europaarmee, führen. [2] Die Mitgliedstaaten stellen Truppen für Missionen im Rahmen der GSVP, etwa die EU-Friedensmission EUFOR, jeweils auf freiwilliger Basis und nach nationalen Rechtsvorgaben (Deutschland etwa nur nach Zustimmung des Bundestags). Auf verstärktes praktisches Zusammenwirken im Rahmen der GSVP gerichtet sind die seit 2005 aufgestellten EU Battlegroups, bestehend aus zwei multinationalen Kampfverbänden mit einer Stärke von je 1500 Soldaten, die im Krisenfall kurzfristig einsatzbereit sein sollen. [3] Tatsächlich zum Einsatz gekommen sind diese supranationalen Verbände aber seit der Einführung wegen Streits über die Finanzierung bislang nicht.",
+    "pool": [
+     "Außerdem werden Infrastrukturprojekte initiiert und technische Hilfsmaßnahmen angewandt.",
+     "Hierfür wäre ein einstimmiger Beschluss des Europäischen Rates erforderlich.",
+     "Auch die sogenannte Passerelle-Regelung, durch die ansonsten Themen mit Einstimmigkeitserfordernis in den Bereich der Mehrheitsentscheidungen überführt werden können, ist auf die GSVP nicht anwendbar.",
+     "Sie werden jeweils für ein halbes Jahr von einer Gruppe von Mitgliedstaaten gestellt und danach wieder aufgelöst.",
+     "Hier finden keine formalen Entscheidungen, sondern nur eine informelle Abstimmung der Mitgliedstaaten im Rat statt; die Kommission wird nur unterstützend tätig."
+    ],
+    "questions": [
+     {
+      "id": "lesen_t2_satz_wp13_q1",
+      "stemDe": "Lücke 1",
+      "correctIndex": 2,
+      "explanationDe": "Im Originaltext steht an dieser Stelle: „Auch die sogenannte Passerelle-Regelung, durch die ansonsten Themen mit Einstimmigkeitserfordernis in den Bereich der Mehrheitsentscheidungen überführt werden können, ist auf die GSVP nicht anwendbar.“"
+     },
+     {
+      "id": "lesen_t2_satz_wp13_q2",
+      "stemDe": "Lücke 2",
+      "correctIndex": 1,
+      "explanationDe": "Im Originaltext steht an dieser Stelle: „Hierfür wäre ein einstimmiger Beschluss des Europäischen Rates erforderlich.“"
+     },
+     {
+      "id": "lesen_t2_satz_wp13_q3",
+      "stemDe": "Lücke 3",
+      "correctIndex": 3,
+      "explanationDe": "Im Originaltext steht an dieser Stelle: „Sie werden jeweils für ein halbes Jahr von einer Gruppe von Mitgliedstaaten gestellt und danach wieder aufgelöst.“"
+     }
+    ],
+    "source": {
+     "sourceName": "Wikipedia (de)",
+     "sourceTitle": "Europäische Union",
+     "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Europäische_Union&oldid=272491772",
+     "historyUrl": "https://de.wikipedia.org/w/index.php?title=Europäische_Union&action=history",
+     "revisionId": 272491772,
+     "revisionTimestamp": "2026-11-26T09:21:18Z",
+     "textLicense": "CC-BY-SA-4.0",
+     "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+     "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+     "retrievedAt": "2026-12-04",
+     "shareAlike": true,
+     "attribution": "„Europäische Union“, Wikipedia (de), Version 272491772 vom 2026-11-26, https://de.wikipedia.org/w/index.php?title=Europäische_Union&oldid=272491772 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+    },
+    "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+    "modified": true
+   }
+  }
+ ]
+}

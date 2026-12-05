@@ -1,0 +1,326 @@
+{
+ "id": "c1_hoeren_mock_06",
+ "structure_note": "Goethe C1 Modellsatz Vs13_241014: Hören 2 Aufgaben, 25 Items",
+ "texts_human": "Alle Hörtexte: echte gesprochene Wikipedia-Artikel (Text CC BY-SA 4.0, Audio CC BY-SA 3.0 laut Commons; Batch 2)",
+ "tasks": [
+  {
+   "task": "Hören Aufgabe 1",
+   "format": "Notizen machen, 10 Items, je 1 Punkt, Text wird einmal gehört",
+   "time_min": 15,
+   "instruction": "Du hörst einen Text einmal. Notiere zu den Aufgaben 1 bis 10 Stichworte (ein bis zwei Wörter oder eine Zahl).",
+   "passage": {
+    "passage_id": "Kaffee_2_p428",
+    "article": "Kaffee_2",
+    "source": "https://de.wikipedia.org/wiki/Kaffee",
+    "revid": 272651883,
+    "audio_source": "https://commons.wikimedia.org/wiki/File:De-Kaffee_2-article.ogg",
+    "audio_file_in_lane_S_bundle": "pas/Kaffee_2_p428.mp3",
+    "start_sec": 850.6,
+    "end_sec": 1074.1,
+    "duration_sec": 223.5,
+    "asr_match": 0.84,
+    "text_licence": "CC BY-SA 4.0",
+    "audio_licence": "CC BY-SA 3.0 (Commons)",
+    "audio_check": "Audio geprüft per Spracherkennungs-Abgleich (Vosk), nicht von Menschen angehört",
+    "transcript_de": "Kaffee kann außerdem die Aufnahme der essentiellen Mineralstoffe Calcium und Magnesium reduzieren und deren Ausscheidung erhöhen. Außerdem senkt er den Magnesiumspiegel im Blut. Kaffee scheint dem Knochenstoffwechsel allerdings eher zu nützen als zu schaden. 2020 wurde eine Metaanalyse zu 28 vorangegangenen Metaanalysen zum Zusammenhang zwischen Krebserkrankungen und Kaffeekonsum veröffentlicht, d. h., es wurden 28 wissenschaftliche Artikel untersucht, die ihrerseits jeweils mehrere wissenschaftliche Publikationen zu dem Thema untersucht hatten. Dabei fanden die Autoren heraus, dass moderate Kaffeetrinker sehr wahrscheinlich ein geringeres Risiko als Nicht-Kaffeetrinker haben, an Leberkrebs oder einem Krebs der Gebärmutterschleimhaut zu erkranken. Für das ungeborene Kind ist Kaffeekonsum in der Schwangerschaft allerdings auch in Bezug auf mögliche Krebserkrankungen schädlich: Es gibt deutliche Anhaltspunkte dafür, dass Kinder von Frauen, die während der Schwangerschaft viel Kaffee getrunken haben, ein erhöhtes Risiko haben, an akuter lymphatischer Leukämie zu erkranken. Die Metaanalyse stellte noch weitere mögliche positive Effekte für die Kaffeetrinker selbst fest. So könnten sie ein geringeres Risiko haben, ein malignes Melanom (schwarzen Hautkrebs), ein Mundhöhlenkarzinom oder Rachenkrebs zu entwickeln, als Nicht-Kaffeetrinker. Das Risiko für Blasenkrebs ist bei Kaffeetrinkern wiederum vermutlich höher. Bei diesen Krebsarten ist die Datenlage allerdings noch unsicher. Es ist auch noch nicht abschließend geklärt, „wie die Menge und Regelmäßigkeit des Konsums, die Kaffeesorte und die Art der Zubereitung, z. B. die Zugabe von Milch oder Zucker“, die Wirkung von Kaffee auf das Krebsrisiko verändern. Forscher von der Wayne State University in Detroit (USA) haben herausgefunden, dass regelmäßiger Genuss von Kaffee offenbar vor „nicht melanomartigem Hautkrebs (NMHK)“ schützt. Im Rahmen der Women’s Health Initiative wurden die klinischen Daten und Ernährungsgewohnheiten von über 93.000 Frauen erfasst. Dabei stellte sich heraus, dass zwischen Kaffeekonsum und Hautkrebsrisiko ein umgekehrter Zusammenhang bestand: Mit jeder Tasse Kaffee, die mehr getrunken wurde, sank die Häufigkeit der NMHK-Erkrankungen um 1 %. Frauen, die sechs oder mehr Tassen Kaffee pro Tag tranken, hatten ein um 30 % geringeres Risiko, an NMHK zu erkranken, als Frauen, die keinen Kaffee tranken. Für entkoffeinierten Kaffee gilt dieser Zusammenhang jedoch nicht. Die Forscher vermuten, dass die antioxidativen Eigenschaften von Koffein dafür verantwortlich sind. So kann, aktuellen Daten aus Japan zufolge, Koffein auch den Effekt einer Chemotherapie deutlich verbessern.",
+    "note": "Transkript ist der aktuelle Wikipedia-Text; die Aufnahme stammt von einer älteren Version, daher können einzelne Wörter abweichen.",
+    "audio_bundle_zip": "hoeren_passages_batch2_audio-2cca8aaa.zip",
+    "audio_checked_label": "per Spracherkennung geprüft, nicht von Menschen angehört"
+   },
+   "items": [
+    {
+     "n": 1,
+     "note_prompt": "Welcher Mineralstoffspiegel im Blut sinkt?",
+     "answer": "Magnesium",
+     "evidence": "Magnesium"
+    },
+    {
+     "n": 2,
+     "note_prompt": "Anzahl der untersuchten Metaanalysen",
+     "answer": "28",
+     "evidence": "28"
+    },
+    {
+     "n": 3,
+     "note_prompt": "Krebsart mit geringerem Risiko (1)",
+     "answer": "Leberkrebs",
+     "evidence": "Leberkrebs"
+    },
+    {
+     "n": 4,
+     "note_prompt": "Erkrankung der Kinder, wenn Mütter viel Kaffee tranken",
+     "answer": "lymphatischer Leukämie",
+     "evidence": "lymphatischer Leukämie"
+    },
+    {
+     "n": 5,
+     "note_prompt": "Krebsart mit vermutlich höherem Risiko",
+     "answer": "Blasenkrebs",
+     "evidence": "Blasenkrebs"
+    },
+    {
+     "n": 6,
+     "note_prompt": "Universität in Detroit",
+     "answer": "Wayne State University",
+     "evidence": "Wayne State University"
+    },
+    {
+     "n": 7,
+     "note_prompt": "Zahl der erfassten Frauen",
+     "answer": "93.000",
+     "evidence": "93.000"
+    },
+    {
+     "n": 8,
+     "note_prompt": "Rückgang der Erkrankungen pro Tasse",
+     "answer": "1 %",
+     "evidence": "1 %"
+    },
+    {
+     "n": 9,
+     "note_prompt": "Tassen pro Tag für 30 % geringeres Risiko (Zahl)",
+     "answer": "sechs",
+     "evidence": "sechs"
+    },
+    {
+     "n": 10,
+     "note_prompt": "Für welchen Kaffee gilt der Zusammenhang nicht?",
+     "answer": "entkoffeinierten",
+     "evidence": "entkoffeinierten"
+    }
+   ],
+   "deviation_from_exam": "Prüfung: Gespräch; hier: Monolog aus gesprochenem Wikipedia-Artikel",
+   "authorship": "Fragen geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "task": "Hören Aufgabe 2",
+   "format": "Multiple Choice a/b/c, 15 Items, je 1 Punkt, Texte werden zweimal gehört",
+   "time_min": 25,
+   "instruction": "Du hörst zwei Texte, jeweils zweimal. Kreuze die richtige Antwort (a, b oder c) an.",
+   "passages": [
+    {
+     "passage_id": "Hauptzollamt_(München)_p078",
+     "article": "Hauptzollamt_(München)",
+     "source": "https://de.wikipedia.org/wiki/Hauptzollamt (München)",
+     "revid": 271432784,
+     "audio_source": "https://commons.wikimedia.org/wiki/File:De-Hauptzollamt (München)-article.ogg",
+     "audio_file_in_lane_S_bundle": "pas/Hauptzollamt_(München)_p078.mp3",
+     "start_sec": 1070.7,
+     "end_sec": 1230.6,
+     "duration_sec": 159.8,
+     "asr_match": 0.86,
+     "text_licence": "CC BY-SA 4.0",
+     "audio_licence": "CC BY-SA 3.0 (Commons)",
+     "audio_check": "Audio geprüft per Spracherkennungs-Abgleich (Vosk), nicht von Menschen angehört",
+     "transcript_de": "Das Erdgeschoss diente zur Zollabfertigung, die Obergeschosse wurden als Zollfreilager verwendet. Für besondere Warengattungen standen eigene Lagerräume zur Verfügung: Feuergefährliche Güter hatten eine eigene kleine Halle im Hof, Kraftfahrzeuge wurden in einem geschlossenen Unterstand verwahrt, für übelriechende Waren gab es gesonderte Lagerflächen am Ende der Halle und eine überdachte, aber ansonsten weitgehend offene Veranda. Fette und Öle sowie Schaumwein wurden im Kellergeschoss gelagert. Außerdem standen Räume für die Fleischbeschau durch einen Tierarzt zur Verfügung. Im östlichen Drittel des Lagergebäudes unterbricht die Kuppel des 45 m hohen Lichtschachts das massive Satteldach. Sie überragt den First des Lagerhauses um 18 m und besteht aus einem „langgestreckten Zehneck, das kuppelförmig auf zwei Firstpunkte zuläuft.“ Ihre Rippen mit drei Umgängen gelten als „Prototyp des Eisenbetonfachwerks“. Zum Wetterschutz ist der Beton mit Kupfer verkleidet, das eine Patina angesetzt hat, die bei der Renovierung sorgfältig restauriert wurde. Der durch alle Etagen geführte Lichtschacht war früher zu den Lagerflächen hin offen. Nach den Umbauten wurden in den Lagerhaus-Etagen überwiegend Büros eingerichtet, der Lichtschacht wurde zu diesen hin weitgehend geschlossen. Die östlich des Ehrenhofs liegende Technische Prüfungs- und Lehranstalt der Zollverwaltung verfügte über Büro- und Geschäftsräume sowie mehrere Labors, daneben einen zentralen Hörsaal mit modernen Diaprojektoren und eine umfangreiche Sammlung an Warenmustern. An Laboratorien gab es eines für amtliche Untersuchungen im Allgemeinen und zu Studienzwecken, ein weiteres besonders für Bier- und Weinuntersuchungen, ein Übungslaboratorium für die Abhaltung praktischer Anleitungen der Kursteilnehmer in der Ausführung chemischer Untersuchungen, ein Zimmer für die Präzisionswaagen, ein Mikroskopierzimmer und einen Raum für Brennversuche im Keller. Außerdem waren in diesem Gebäude drei Dienstwohnungen eingerichtet. Die viergeschossigen Wohntrakte an der Landsberger Straße enthielten 47 Wohnungen für Mitarbeiter des Zollamtes.",
+     "note": "Transkript ist der aktuelle Wikipedia-Text; die Aufnahme stammt von einer älteren Version, daher können einzelne Wörter abweichen.",
+     "audio_bundle_zip": "hoeren_passages_batch2_audio-2cca8aaa.zip",
+     "audio_checked_label": "per Spracherkennung geprüft, nicht von Menschen angehört"
+    },
+    {
+     "passage_id": "Mathäser_p035",
+     "article": "Mathäser",
+     "source": "https://de.wikipedia.org/wiki/Mathäser",
+     "revid": 272498532,
+     "audio_source": "https://commons.wikimedia.org/wiki/File:De-Mathäser-article.ogg",
+     "audio_file_in_lane_S_bundle": "pas/Mathäser_p035.mp3",
+     "start_sec": 489.1,
+     "end_sec": 716.3,
+     "duration_sec": 227.2,
+     "asr_match": 0.75,
+     "text_licence": "CC BY-SA 4.0",
+     "audio_licence": "CC BY-SA 3.0 (Commons)",
+     "audio_check": "Audio geprüft per Spracherkennungs-Abgleich (Vosk), nicht von Menschen angehört",
+     "transcript_de": "Im Zweiten Weltkrieg wurde der Mathäser bei Luftangriffen der Alliierten total zerstört. Erst im Dezember 1957 konnte auf dem 8100 Quadratmeter großen Areal die neu erbaute Mathäser-Bierstadt eröffnet werden. Ernst Eckstein, der leitende Architekt der Löwenbrauerei, hatte entlang der Bayerstraße in Stahlbetonbauweise einen fünfgeschossigen, zweigiebeligen Baukörper realisiert, der eine Einkaufspassage, die Bierstadt mit 16 recht unterschiedlich ausgestatteten Lokalen mit Sitzplätzen für insgesamt über 5000 Gäste, den Mathäser-Filmpalast (als 129. Kino der Landeshauptstadt) mit einem 340 Quadratmeter großen Foyer, 1200 Plätzen im Kinosaal und der mit 21 auf achteinhalb Metern zur Bauzeit größten Leinwand Deutschlands, 4600 Quadratmeter Einzelhandels- und Bürofläche sowie eine Tiefgarage für 180 Fahrzeuge umfasste. Eine Presseerklärung erläuterte die Absicht des Bauvorhabens: „[…]Bewußt aber wurde der Mathäser nicht als modisch vergänglicher Glasbau gestaltet, sondern im Sinne der Bautradition unseres alpenländischen Raumes. Der Bau soll in seinem Äußeren und Inneren nicht nur einem kleinen Kreis, sondern möglichst Vielen gefallen und zum Verweilen einladen. Er soll auch die Fremden anziehen, die unsere Münchner Stadt besuchen.“ Der Weißbierkeller mit 500 Sitzplätzen stand unter der Leitung des Pächterehepaares Reinbold, das Pächterehepaar Georg und Rosa Reiss führte das Kino und die übrigen Lokale: die Schwemme neben dem Haupteingang mit einer Glasküche, die den Appetit der Gäste anregen sollte, bot 280 Sitzplätze, das Gewölbe hatte 260 Sitzplätze, die Bartl-, Soldaten-, Tölzer-, Mathäser- und Steyrer-Hanns-Stuben verfügten über insgesamt 170 Sitzplätze, die Schänke hatte 30 Plätze, die Arkaden 130, die Schießstand-Stuben 27, die Bierhalle, Münchner Stuben und das Zunftstüberl insgesamt 1.055 Sitzplätzen, der Kleine Festsaal bot 335 Gästen Platz, der Große Festsaal 1450 Plätze und schließlich gab es noch einen Biergarten mit 450 und die Terrassen mit 648 Sitzplätzen. Der Trakt an der Schlosserstraße war 105 Meter lang und verfügte über Keller, Erdgeschoss und zwei Obergeschosse. Der Große Festsaal hatte eine Größe von 1100 Quadratmetern und einem umlaufenden Balkon, außerdem lagen dort verschiedene kleinere Säle, Nebenzimmer und Schänken sowie die zentrale Großküche. Besonders stolz war man damals auf die erste und modernste vollautomatische Geschirrspülmaschine in Deutschland, die in einer Stunde bis zu 20.000 Teller und Tassen reinigen, auf Hochglanz polieren und vorgewärmt auf 80 °C bereitstellen konnte.",
+     "note": "Transkript ist der aktuelle Wikipedia-Text; die Aufnahme stammt von einer älteren Version, daher können einzelne Wörter abweichen.",
+     "audio_bundle_zip": "hoeren_passages_batch2_audio-2cca8aaa.zip",
+     "audio_checked_label": "per Spracherkennung geprüft, nicht von Menschen angehört"
+    }
+   ],
+   "items": [
+    {
+     "n": 11,
+     "question": "Wofür wurden die Obergeschosse verwendet?",
+     "options": {
+      "a": "als Zollfreilager",
+      "b": "als Büros",
+      "c": "als Wohnungen"
+     },
+     "answer": "a",
+     "evidence": "die Obergeschosse wurden als Zollfreilager verwendet",
+     "passage_id": "Hauptzollamt_(München)_p078"
+    },
+    {
+     "n": 12,
+     "question": "Wo wurden feuergefährliche Güter gelagert?",
+     "options": {
+      "a": "im Keller",
+      "b": "in einer eigenen kleinen Halle im Hof",
+      "c": "in der Veranda"
+     },
+     "answer": "b",
+     "evidence": "eigene kleine Halle im Hof",
+     "passage_id": "Hauptzollamt_(München)_p078"
+    },
+    {
+     "n": 13,
+     "question": "Wo lagerte man Fette, Öle und Schaumwein?",
+     "options": {
+      "a": "auf der Veranda",
+      "b": "im Erdgeschoss",
+      "c": "im Kellergeschoss"
+     },
+     "answer": "c",
+     "evidence": "im Kellergeschoss gelagert",
+     "passage_id": "Hauptzollamt_(München)_p078"
+    },
+    {
+     "n": 14,
+     "question": "Wie hoch ist der Lichtschacht?",
+     "options": {
+      "a": "45 m",
+      "b": "18 m",
+      "c": "4,5 m"
+     },
+     "answer": "a",
+     "evidence": "45 m hohen Lichtschachts",
+     "passage_id": "Hauptzollamt_(München)_p078"
+    },
+    {
+     "n": 15,
+     "question": "Um wie viel überragt die Kuppel den First?",
+     "options": {
+      "a": "um 45 m",
+      "b": "um 18 m",
+      "c": "um 8 m"
+     },
+     "answer": "b",
+     "evidence": "um 18 m",
+     "passage_id": "Hauptzollamt_(München)_p078"
+    },
+    {
+     "n": 16,
+     "question": "Womit ist der Beton zum Wetterschutz verkleidet?",
+     "options": {
+      "a": "mit Stahl",
+      "b": "mit Holz",
+      "c": "mit Kupfer"
+     },
+     "answer": "c",
+     "evidence": "mit Kupfer verkleidet",
+     "passage_id": "Hauptzollamt_(München)_p078"
+    },
+    {
+     "n": 17,
+     "question": "Was wurde nach den Umbauten in den Lagerhaus-Etagen überwiegend eingerichtet?",
+     "options": {
+      "a": "Büros",
+      "b": "Labors",
+      "c": "Hörsäle"
+     },
+     "answer": "a",
+     "evidence": "überwiegend Büros eingerichtet",
+     "passage_id": "Hauptzollamt_(München)_p078"
+    },
+    {
+     "n": 18,
+     "question": "Wie viele Wohnungen für Mitarbeiter enthielten die Wohntrakte an der Landsberger Straße?",
+     "options": {
+      "a": "27",
+      "b": "47",
+      "c": "74"
+     },
+     "answer": "b",
+     "evidence": "47 Wohnungen",
+     "passage_id": "Hauptzollamt_(München)_p078"
+    },
+    {
+     "n": 19,
+     "question": "Was geschah mit dem Mathäser im Zweiten Weltkrieg?",
+     "options": {
+      "a": "Er wurde bei Luftangriffen total zerstört.",
+      "b": "Er wurde verkauft.",
+      "c": "Er blieb unbeschädigt."
+     },
+     "answer": "a",
+     "evidence": "bei Luftangriffen der Alliierten total zerstört",
+     "passage_id": "Mathäser_p035"
+    },
+    {
+     "n": 20,
+     "question": "Wann wurde die neue Mathäser-Bierstadt eröffnet?",
+     "options": {
+      "a": "im Mai 1945",
+      "b": "im Dezember 1957",
+      "c": "im Januar 1960"
+     },
+     "answer": "b",
+     "evidence": "Dezember 1957",
+     "passage_id": "Mathäser_p035"
+    },
+    {
+     "n": 21,
+     "question": "Wer war der leitende Architekt?",
+     "options": {
+      "a": "Georg Reiss",
+      "b": "Herbert Reinbold",
+      "c": "Ernst Eckstein"
+     },
+     "answer": "c",
+     "evidence": "Ernst Eckstein",
+     "passage_id": "Mathäser_p035"
+    },
+    {
+     "n": 22,
+     "question": "Wie viele Plätze hatte der Kinosaal?",
+     "options": {
+      "a": "1200",
+      "b": "340",
+      "c": "5000"
+     },
+     "answer": "a",
+     "evidence": "1200 Plätzen im Kinosaal",
+     "passage_id": "Mathäser_p035"
+    },
+    {
+     "n": 23,
+     "question": "Was war zur Bauzeit besonders am Kino?",
+     "options": {
+      "a": "das älteste Foyer",
+      "b": "die größte Leinwand Deutschlands",
+      "c": "der kleinste Saal"
+     },
+     "answer": "b",
+     "evidence": "größten Leinwand Deutschlands",
+     "passage_id": "Mathäser_p035"
+    },
+    {
+     "n": 24,
+     "question": "Für wie viele Fahrzeuge war die Tiefgarage ausgelegt?",
+     "options": {
+      "a": "18",
+      "b": "1800",
+      "c": "180"
+     },
+     "answer": "c",
+     "evidence": "Tiefgarage für 180 Fahrzeuge",
+     "passage_id": "Mathäser_p035"
+    },
+    {
+     "n": 25,
+     "question": "Wie wurde der Bau laut Presseerklärung bewusst gestaltet?",
+     "options": {
+      "a": "im Sinne der alpenländischen Bautradition",
+      "b": "als moderner Glasbau",
+      "c": "als Hochhaus"
+     },
+     "answer": "a",
+     "evidence": "sondern im Sinne der Bautradition unseres alpenländischen Raumes",
+     "passage_id": "Mathäser_p035"
+    }
+   ],
+   "deviation_from_exam": "Prüfung: Radiosendung/Reportage; hier: Monologe aus gesprochenen Wikipedia-Artikeln",
+   "authorship": "Fragen und Antworten geschrieben von Instinct, nicht von Menschen geprüft"
+  }
+ ]
+}

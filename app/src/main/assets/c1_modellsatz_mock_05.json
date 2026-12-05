@@ -1,0 +1,801 @@
+{
+ "id": "c1_modellsatz_mock_05",
+ "note": "Goethe-C1-Format (Lesen, Hören, Schreiben, Sprechen). Echte Humantexte/-audio mit Quellen; Fragen/Aufgaben von Instinct geschrieben, nicht von Menschen geprüft; Hören: Audio per Spracherkennung geprüft, nicht von Menschen angehört.",
+ "lesen": {
+  "id": "c1_lesen_mock_05",
+  "structure_note": "Goethe C1 Modellsatz Vs13_241014: Lesen = 3 Aufgaben",
+  "texts_human": "Alle Lesetexte: echte Wikipedia-Texte, CC BY-SA 4.0",
+  "items_written_by": "Instinct, nicht von Menschen geprüft",
+  "tasks": [
+   {
+    "task": "Lesen Aufgabe 1",
+    "format": "Lückentext (Summary Cloze), 10 Items, je 1 Punkt",
+    "time_min": 25,
+    "instruction": "Ergänze im Text die fehlenden Informationen. Lies dazu den Artikel. Schreibe nur das Wort bzw. die Zahl aus dem Text.",
+    "source_text": {
+     "title": "Bedingungsloses Grundeinkommen (Abschnitt „Humanitärer Ansatz“, Anfang)",
+     "source": "de.wikipedia.org",
+     "source_url": "https://de.wikipedia.org/w/index.php?oldid=272067654",
+     "licence": "CC BY-SA 4.0",
+     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
+     "processing": "Auszug unverändert, nur Markup entfernt"
+    },
+    "text": "Die grundsätzliche Begründung eines BGE wird darin gesehen, dass es jedem Menschen ermögliche, ein menschenwürdiges Leben zu führen. Das BGE schaffe die Voraussetzung zur individuellen Freiheit zur Selbstverwirklichung auch mit Tätigkeiten, die nicht als Erwerbsarbeit entlohnt werden. In diesem Kontext wird diskutiert, ob das bedingungslose Grundeinkommen als Instrument der Freiheit den Liberalismus aus der Krise führen kann.\nDie gesellschaftliche Entwicklung habe dazu geführt, dass nur ein Teil der Tätigkeiten in der modernen, marktorientierten Gesellschaft als Erwerbsarbeit entlohnt werde. Tätigkeiten im sozialen Bereich wie beispielsweise in der Kindererziehung, in der Betreuung nicht selbstständiger Menschen (Alte, Behinderte) oder in der Jugendarbeit würden hingegen zumeist nicht finanziell vergütet, es sei denn, diese Tätigkeiten sind institutionalisiert. Das BGE sorge hier für einen Ausgleich und überwinde somit einen Arbeitsbegriff, der auf reine Erwerbsarbeit reduziert sei und nebenberufliche Aktivitäten zu sehr außer Acht ließe.\nAußerdem entfalle die Stigmatisierung Erwerbsloser, die bei einer im System liegenden Erwerbslosigkeit für eine große Zahl von Menschen unvermeidlich sei. Eine Gesellschaft, die eine solche Stigmatisierung Erwerbsloser systematisch in Kauf nehme, verstoße gegen die Menschenwürde und gegen das Grundrecht auf Arbeit. Das BGE führe zu einer Verbesserung der sozialen Sicherheit, ermögliche Teilhabe, vermeide Ausgrenzung und gestatte alternative Lebenspläne wie zum Beispiel Bildungsphasen, die die Erwerbsarbeit unterbrechen oder sinnstiftende Tätigkeiten außerhalb einer festen Erwerbsarbeit (Sinngesellschaft).\nDas System des BGE sei übersichtlich, transparent und schaffe Vertrauen in die Gesellschaft. Hierdurch erhöhe sich die individuelle Risikobereitschaft. Selbständigkeit und Unternehmergeist und damit Innovation und Flexibilität würden gefördert. Die Arbeitnehmer würden selbstbewusster und „klebten“ nicht mehr an einer bestimmten Stelle. Die größere Unabhängigkeit verringere den innerbetrieblichen Konkurrenzkampf, vermindere Mobbing und verbessere das Betriebsklima mit der Folge, dass negativer Stress und psychische Krankheiten abnähmen.\nDas BGE fördere nicht nur die Emanzipation und Unabhängigkeit von Frauen, sondern viele Bürger hätten durch die Einführung eines BGEs mehr Zeit und finanzielle Möglichkeiten, sich intensiver mit politischen Themen auseinanderzusetzen, aktiv zu werden und somit an einer lebendigen Demokratie zu partizipieren.\nGötz Werner, Anthroposoph und Gründer des Unternehmens dm-drogerie markt, war der Auffassung, ein bedingungsloses Grundeinkommen würde nach den Gesetzen freier Märkte dazu führen, dass bisher schlecht bezahlte, jedoch notwendige Arbeit besser bezahlt, attraktiver gestaltet oder durch automatisierte Prozesse ersetzt werde. Für notwendige oder weithin gewünschte Arbeiten würden zwangsläufig ansprechende und lohnende Arbeitsverhältnisse geschaffen werden und für ausreichend attraktive beziehungsweise lukrative Arbeitsangebote fänden sich im Mittel und mittelfristig immer genug Arbeitswillige. Folge wäre demnach ein Arbeitsmarkt, der sich an Angebot und Nachfrage orientiert, den es in unserer heutigen Marktwirtschaft wegen des Arbeitszwanges nicht gebe.\nDer Übergang von einer Gesellschaft, in der Arbeit durch wirtschaftliche Mittel erzwungen wird, zu einer Gesellschaft, in der Menschen einen Sinn in ihrem Schaffen sehen und vermehrt freiwillig arbeiten, schaffe eine intrinsische Arbeitsmotivation und sei eine der wichtigsten Grundvoraussetzungen für eine hohe Leistungsbereitschaft.\nMit einem BGE, so Michael Bohmeyer, hätten Bürger erstmals in der Geschichte die Freiheit, sich einer Arbeit, die sie nicht ausüben wollen, zu verweigern, ohne dabei Sanktionen fürchten zu müssen. Menschen hätten somit mehr Möglichkeiten, ihr Leben nach ihren Vorstellungen zu gestalten.",
+    "items": [
+     {
+      "n": 1,
+      "gap": "Das BGE soll jedem Menschen ein ____ Leben ermöglichen.",
+      "answer": "menschenwürdiges",
+      "evidence": "menschenwürdiges",
+      "checkable": "Antwort steht wörtlich im Text"
+     },
+     {
+      "n": 2,
+      "gap": "Es schaffe die Freiheit zur ____ auch mit unbezahlten Tätigkeiten.",
+      "answer": "Selbstverwirklichung",
+      "evidence": "Selbstverwirklichung",
+      "checkable": "Antwort steht wörtlich im Text"
+     },
+     {
+      "n": 3,
+      "gap": "Zu den meist unbezahlten sozialen Tätigkeiten zählt zum Beispiel die ____.",
+      "answer": "Kindererziehung",
+      "evidence": "Kindererziehung",
+      "checkable": "Antwort steht wörtlich im Text"
+     },
+     {
+      "n": 4,
+      "gap": "Außerdem entfalle die ____ Erwerbsloser.",
+      "answer": "Stigmatisierung",
+      "evidence": "Stigmatisierung",
+      "checkable": "Antwort steht wörtlich im Text"
+     },
+     {
+      "n": 5,
+      "gap": "Zu den alternativen Lebensplänen gehören sinnstiftende Tätigkeiten außerhalb fester Erwerbsarbeit, die man „____“ nennt.",
+      "answer": "Sinngesellschaft",
+      "evidence": "Sinngesellschaft",
+      "checkable": "Antwort steht wörtlich im Text"
+     },
+     {
+      "n": 6,
+      "gap": "Das System fördere Selbständigkeit und ____.",
+      "answer": "Unternehmergeist",
+      "evidence": "Unternehmergeist",
+      "checkable": "Antwort steht wörtlich im Text"
+     },
+     {
+      "n": 7,
+      "gap": "Größere Unabhängigkeit vermindere am Arbeitsplatz das ____.",
+      "answer": "Mobbing",
+      "evidence": "Mobbing",
+      "checkable": "Antwort steht wörtlich im Text"
+     },
+     {
+      "n": 8,
+      "gap": "Mehr Bürger könnten sich an einer lebendigen ____ beteiligen.",
+      "answer": "Demokratie",
+      "evidence": "Demokratie",
+      "checkable": "Antwort steht wörtlich im Text"
+     },
+     {
+      "n": 9,
+      "gap": "Götz Werner war der Gründer des Unternehmens ____.",
+      "answer": "dm-drogerie markt",
+      "evidence": "dm-drogerie markt",
+      "checkable": "Antwort steht wörtlich im Text"
+     },
+     {
+      "n": 10,
+      "gap": "Einen Arbeitsmarkt nach Angebot und Nachfrage gebe es heute wegen des ____ nicht.",
+      "answer": "Arbeitszwanges",
+      "evidence": "Arbeitszwanges",
+      "checkable": "Antwort steht wörtlich im Text"
+     }
+    ],
+    "authorship": "Lückensätze geschrieben von Instinct, nicht von Menschen geprüft"
+   },
+   {
+    "task": "Lesen Aufgabe 2",
+    "format": "Zuordnung, 7 Themen, 8 richtige Zuordnungen, je 1 Punkt",
+    "time_min": 30,
+    "instruction": "Lies die vier Texte. In welchen Texten (A–D) gibt es Aussagen zu den Themen 1–7? Bei jedem Thema sind ein oder zwei Texte möglich. Schreibe die Buchstaben.",
+    "source_text": {
+     "title": "Gentrifizierung (vier Absätze aus „Berlin“, „München“, „Supergentrifizierung“, „soziale Netzwerke“)",
+     "source": "de.wikipedia.org",
+     "source_url": "https://de.wikipedia.org/w/index.php?oldid=272610102",
+     "licence": "CC BY-SA 4.0",
+     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
+     "processing": "Absätze unverändert, nur Markup entfernt"
+    },
+    "texts": {
+     "A": "Über eine ansteigende Welle von „Luxusmodernisierungen“ in Altbauvierteln bundesdeutscher Großstädte (Berlin, München, Hamburg, Düsseldorf, Köln und Stuttgart) berichtete das Magazin Der Spiegel bereits 1981. In Berlin galten bis 1989 Kreuzberg sowie nach dem Mauerfall Friedrichshain und Prenzlauer Berg als Gegenstand von Gentrifizierungsprozessen. Die Volkskundlerin Barbara Lang spricht dabei von einem Mythos Kreuzberg, der mit der Realität nur wenig zu tun habe. Dabei werde mit Gentrifizierung eine angeblich von außen geplante und verursachte, regelrecht gewaltsame Umgestaltung eines angestammten Milieus bezeichnet. Lang zufolge sei der Gegensatz von Yuppies und Alternativen konstruiert. Zum einen seien die Verbraucher und Bewohner zumeist dieselben, die Konsumgewohnheiten wie kulturellen Ansprüche hätten sich geändert. Die tatsächlichen messbaren Anzeichen für Gentrifizierung in Kreuzberg seien geringer als in anderen Städten. Wenn die angestammte Kreuzberger Alternativszene aus der Mode käme, sei dies auf das Desinteresse der Generation X an derlei monolithischen Lebensentwürfen zurückzuführen. Langes Begriff einer lediglich „symbolischen Gentrifizierung“ (also nicht realen Umschichtung) gilt als wichtige Erweiterung des Begriffs und wurde auf das benachbarte Friedrichshain übertragen. Auch das Gebiet nordöstlich des Hermannplatzes (Reuterkiez/Kreuzkölln) in Neukölln gehört zu den Szenevierteln Berlins und ist von symbolischer Gentrifizierung betroffen.",
+     "B": "Ursachen der regelrechten Straßenschlachten im Rahmen der Schwabinger Krawalle von 1962 waren vor allem kulturelle Themen, so die Frage der Ruhestörung durch Straßenmusiker. In München wurde darauf lange vor den 68er-Unruhen begonnen, die Stadtentwicklung in Kooperation mit den Bewohnern zu begleiten und zu moderieren. Zudem wurde das Vorgehen der Ordnungskräfte durch den Einsatz von Psychologen, moderner Technik und neuer Polizeieinsatzstrategien angepasst. Das Instrument der Erhaltungssatzung ist in München unter anderem im Bereich des Lehels und der Maxvorstadt noch 2010 im Einsatz und ermöglicht unter anderem über ein Vorkaufsrecht der Stadt eine Einschränkung der Luxussanierung und Aufteilung von Wohnobjekten in teure Einzelwohnungen. Die vom Münchner Oberbürgermeister Christian Ude als Saufkneipe in einer ehemaligen Nachkriegsbaubaracke charakterisierte Schwabinger 7 wurde als klassischer Vertreter des ranzigen, nicht durchgestylt gentrifizierten Münchens für ein Luxuswohnprojekt abgerissen und unter Verwendung von Spolien der althergebrachten Einrichtung in der Nachbarschaft wieder eingerichtet.",
+     "C": "Kommt es in bereits gentrifizierten Quartieren von Global Cities auf extrem hohem Preisniveau zum Immobilienankauf durch internationale Investoren, wird von „Supergentrifizierung“ oder „hyper gentrification“ gesprochen. Loretta Lees vom King’s College London spricht angesichts der City of London von einem Prozess der „Supergentrifizierung“ durch Investmentbanker und weitere äußerst vermögende international Berufstätige. Beim Islingtoner Sprengel Barnsbury, in dem Tony Blair mit seiner Familie vor seiner Wahl 1997 lebte, lagen Preise für kleinere Einzelhäuser mit Garten um 700.000 £ und mehr. Vergleichbare Immobilien in benachbarten Vierteln lagen 2006 zumeist 100- oder 200.000 £ darunter. Die typischen Neuankömmlinge in Barnsbury haben eine Oxbridge-Universitätsausbildung. Sie sind zwar wohlhabend, sind aber im Gegensatz zu klassischen Superreichen auf ein regelmäßiges Einkommen angewiesen und verdienen jährlich 150.000 £ und mehr vor allem in der benachbarten City of London.\nIn den USA gilt Brooklyn Heights in New York als supergentrifiziert. In Deutschland zeigt der Standort Düsseldorf-Oberkassel eine Tendenz zur Supergentrifizierung. Preise für Einfamilienhäuser rangierten hier – getrieben durch internationale Nachfrage – im Jahr 2010 im Durchschnitt bei 1,4 Millionen Euro mit jährlichen Preisanstiegen von mehr als 20 Prozent.",
+     "D": "Tatsächlich ermöglichen soziale Netzwerke wie Twitter und Foursquare, Gentrifizierungsprozesse vorauszusagen. Die ärmsten und reichsten Bereiche in London sind vergleichsweise homogen – die Wahrscheinlichkeit der Gentrifizierung steigt mit einer Kombination aus hoher Diversität und einem wirtschaftlichen Niedergang in der Vergangenheit. Beim armen, aber eine hohe Diversität aufweisenden London Borough of Hackney weisen aktuell (2016) sowohl die Verhaltensweisen in sozialen Netzwerken wie steigende Grundstückspreise und sinkende Kriminalität auf eine Gentrifizierung hin."
+    },
+    "items": [
+     {
+      "n": 1,
+      "theme": "Ein Begriff beschreibt eine Veränderung, die keine reale Umschichtung der Bewohner ist",
+      "answer": [
+       "A"
+      ],
+      "evidence": {
+       "A0": "symbolischen Gentrifizierung"
+      }
+     },
+     {
+      "n": 2,
+      "theme": "Eine Stadt kann Luxussanierungen über ein Vorkaufsrecht begrenzen",
+      "answer": [
+       "B"
+      ],
+      "evidence": {
+       "B0": "Vorkaufsrecht"
+      }
+     },
+     {
+      "n": 3,
+      "theme": "Die Neuankömmlinge haben eine Universitätsausbildung und ein hohes regelmäßiges Einkommen",
+      "answer": [
+       "C"
+      ],
+      "evidence": {
+       "C0": "Oxbridge"
+      }
+     },
+     {
+      "n": 4,
+      "theme": "Daten aus dem Internet helfen, Entwicklungen im Stadtviertel vorherzusagen",
+      "answer": [
+       "D"
+      ],
+      "evidence": {
+       "D0": "vorauszusagen"
+      }
+     },
+     {
+      "n": 5,
+      "theme": "Ein Streit begann wegen Lärm auf der Straße",
+      "answer": [
+       "B"
+      ],
+      "evidence": {
+       "B0": "Straßenmusiker"
+      }
+     },
+     {
+      "n": 6,
+      "theme": "Hohe Vielfalt der Bevölkerung erhöht die Wahrscheinlichkeit einer Aufwertung",
+      "answer": [
+       "D"
+      ],
+      "evidence": {
+       "D0": "Diversität"
+      }
+     },
+     {
+      "n": 7,
+      "theme": "Beispiele für betroffene Viertel in Deutschland",
+      "answer": [
+       "A",
+       "C"
+      ],
+      "evidence": {
+       "A0": "Hamburg",
+       "C1": "Düsseldorf-Oberkassel"
+      }
+     }
+    ],
+    "authorship": "Themen geschrieben von Instinct, nicht von Menschen geprüft"
+   },
+   {
+    "task": "Lesen Aufgabe 3",
+    "format": "Lückentext mit Multiple Choice (a–d), 5 Items, je 1 Punkt",
+    "time_min": 15,
+    "instruction": "Lies den Text und wähle bei den Aufgaben 21–25 das Wort (a, b, c oder d), das in den Satz passt. Es gibt nur eine richtige Antwort.",
+    "source_text": {
+     "title": "Fachkräftemangel (Abschnitt „Folgen eines Fachkräftemangels“, erste drei Absätze)",
+     "source": "de.wikipedia.org",
+     "source_url": "https://de.wikipedia.org/w/index.php?oldid=271184491",
+     "licence": "CC BY-SA 4.0",
+     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
+     "processing": "Auszug unverändert, nur Markup entfernt"
+    },
+    "text": "Ein Fachkräftemangel schwächt das mögliche Wachstum einer Branche oder der Gesamtwirtschaft. Insbesondere in Ländern der Dritten Welt, früher auch in den Staaten des Realsozialismus, stellt er auch ein Problem für die Entwicklung der Gesellschaft dar, weil wesentliche Funktionen der Gesellschaft nicht besetzt werden können. In diesen Ländern kann ein „Braindrain“, die Auswanderung qualifizierter Arbeitskräfte, zu einem Fachkräftemangel führen.\nJohann Welsch postulierte 2001 aufgrund von Statistiken, dass das Wachstum der (west-)europäischen New Economy durch den Fachkräftemangel an IT-Personal stärker behindert wurde als durch einen Mangel an Risikokapital.\nDer Verband Insolvenzverwalter und Sachwalter Deutschlands (VID) gab im August 2022 an, dass seine Mitglieder vermehrt von Unternehmen insbesondere aus der Hotellerie und Gastronomie berichten würden, die aufgrund von Arbeitskräftemangel in die Insolvenz geraten seien, auch wenn „die Zahlen nicht dramatisch ansteigen“. Generell habe sich der Arbeitsmarkt „in den letzten Jahren zu einem Arbeitnehmermarkt entwickelt.“ Man müsse sich, so der VID, „wahrscheinlich von Geschäftsmodellen verabschieden, die auf die freie Verfügbarkeit vieler preiswerter Arbeitskräfte setzen.“ Damit stellt der VID fest, dass auf dem deutschen Arbeitsmarkt zumindest in einigen Branchen nicht nur das Fehlen von Fachkräften zu Problemen führt.",
+    "items": [
+     {
+      "n": 21,
+      "sentence": "Ein Fachkräftemangel ____ das mögliche Wachstum einer Branche",
+      "options": {
+       "a": "schwächt",
+       "b": "stärkt",
+       "c": "belebt",
+       "d": "beschleunigt"
+      },
+      "answer": "a",
+      "original_word": "schwächt",
+      "checkable": "Originalwort steht an dieser Stelle im Quelltext"
+     },
+     {
+      "n": 22,
+      "sentence": "weil wesentliche Funktionen der Gesellschaft nicht ____ werden können",
+      "options": {
+       "a": "besetzt",
+       "b": "besiegt",
+       "c": "besessen",
+       "d": "besprochen"
+      },
+      "answer": "a",
+      "original_word": "besetzt",
+      "checkable": "Originalwort steht an dieser Stelle im Quelltext"
+     },
+     {
+      "n": 23,
+      "sentence": "zu einem Fachkräftemangel ____.",
+      "options": {
+       "a": "führen",
+       "b": "fehlen",
+       "c": "fallen",
+       "d": "fordern"
+      },
+      "answer": "a",
+      "original_word": "führen",
+      "checkable": "Originalwort steht an dieser Stelle im Quelltext"
+     },
+     {
+      "n": 24,
+      "sentence": "durch einen ____ an Risikokapital",
+      "options": {
+       "a": "Mangel",
+       "b": "Besitz",
+       "c": "Zugang",
+       "d": "Anstieg"
+      },
+      "answer": "a",
+      "original_word": "Mangel",
+      "checkable": "Originalwort steht an dieser Stelle im Quelltext"
+     },
+     {
+      "n": 25,
+      "sentence": "die aufgrund von Arbeitskräftemangel in die ____ geraten seien",
+      "options": {
+       "a": "Insolvenz",
+       "b": "Instanz",
+       "c": "Inflation",
+       "d": "Infektion"
+      },
+      "answer": "a",
+      "original_word": "Insolvenz",
+      "checkable": "Originalwort steht an dieser Stelle im Quelltext"
+     }
+    ],
+    "authorship": "Distraktoren geschrieben von Instinct, nicht von Menschen geprüft"
+   }
+  ]
+ },
+ "hoeren": {
+  "id": "c1_hoeren_mock_05",
+  "structure_note": "Goethe C1 Modellsatz Vs13_241014: Hören 2 Aufgaben, 25 Items",
+  "texts_human": "Alle Hörtexte: echte gesprochene Wikipedia-Artikel (Text CC BY-SA 4.0, Audio CC BY-SA 3.0 laut Commons; Batch 2)",
+  "tasks": [
+   {
+    "task": "Hören Aufgabe 1",
+    "format": "Notizen machen, 10 Items, je 1 Punkt, Text wird einmal gehört",
+    "time_min": 15,
+    "instruction": "Du hörst einen Text einmal. Notiere zu den Aufgaben 1 bis 10 Stichworte (ein bis zwei Wörter oder eine Zahl).",
+    "passage": {
+     "passage_id": "Liz_Mohn_p015",
+     "article": "Liz_Mohn",
+     "source": "https://de.wikipedia.org/wiki/Liz_Mohn",
+     "revid": 267017487,
+     "audio_source": "https://commons.wikimedia.org/wiki/File:De-Liz_Mohn-article.ogg",
+     "audio_file_in_lane_S_bundle": "pas/Liz_Mohn_p015.mp3",
+     "start_sec": 134.9,
+     "end_sec": 357.9,
+     "duration_sec": 223.0,
+     "asr_match": 0.8,
+     "text_licence": "CC BY-SA 4.0",
+     "audio_licence": "CC BY-SA 3.0 (Commons)",
+     "audio_check": "Audio geprüft per Spracherkennungs-Abgleich (Vosk), nicht von Menschen angehört",
+     "transcript_de": "In den folgenden Jahren nahm Liz Mohn sukzessive eine wichtigere Rolle im Unternehmen und in der Stiftung ein: Ab 1986 war sie im Beirat der Bertelsmann Stiftung tätig. 1999 wurde sie in die Gesellschafterversammlung der Bertelsmann Verwaltungsgesellschaft berufen, welche die Stimmrechte in der Hauptversammlung des Konzerns kontrolliert. Außerdem zog sie im Jahr 2000 in das Präsidium der Bertelsmann Stiftung ein, die mittelbar mehrheitlich am Kapital des Unternehmens beteiligt ist. 2002 rückte Liz Mohn an die Spitze der Bertelsmann Verwaltungsgesellschaft, übernahm dort das Amt der Familiensprecherin und wurde Mitglied des Aufsichtsrats von Bertelsmann. Dadurch erhielt sie maßgeblichen Einfluss auf den Konzern. Nach dem Tod von Reinhard Mohn im Jahr 2009 trat Liz Mohn seine Nachfolge an. So übertrug er ihr unter anderem ein Vetorecht in der Bertelsmann Verwaltungsgesellschaft. Außerdem erhielt Liz Mohn weitgehend die Stifterrechte in der Bertelsmann Stiftung. Dazu zählt beispielsweise ein Vorschlagsrecht für die Berufung von Mitgliedern des Kuratoriums. Liz Mohn stand aufgrund ihrer Doppelrolle in Unternehmen und Stiftung unter besonderer medialer Beobachtung. Mit Erreichen der Altersgrenze von 80 Jahren im Jahr 2021 übergab sie den Vorsitz im Lenkungsausschuss der Bertelsmann Verwaltungsgesellschaft an Christoph Mohn. Zudem schied sie aus dem Vorstand der Bertelsmann Stiftung aus. Liz Mohn ist weiterhin Präsidentin des Patronats der Fundación Bertelsmann und Präsidentin des Direktoriums der Bertelsmann Foundation North America. Beides sind Tochterstiftungen der Bertelsmann Stiftung, die aber rechtlich selbstständig wirken. 1987 rief Liz Mohn den internationalen Gesangswettbewerb Neue Stimmen ins Leben. Dazu hatte sie Herbert von Karajan bewogen, der die fehlende Förderung auf dem Gebiet des Operngesangs beklagte. Der Wettbewerb entwickelte sich zu einer international anerkannten „Talentschmiede“. Er wird unter dem Dach der Bertelsmann Stiftung durchgeführt. Zusätzlich startete Liz Mohn 1999 ein Projekt für eine bessere Förderung der Musikkultur bei Kindern, insbesondere in Grundschulen. 1992 gründete Liz Mohn die gemeinnützige Stiftung Deutsche Schlaganfall-Hilfe, die sich für die Prävention und Früherkennung von Schlaganfällen einsetzt. Anlass waren gesundheitliche Probleme eines ihrer Söhne, die ähnliche Symptome wie ein Schlaganfall hervorriefen. Liz Mohn ist Präsidentin der Stiftung, ihre Tochter Brigitte Vorsitzende des Kuratoriums. Ein wichtiges Element ihres Engagements zu diesem Thema ist der „Rosenball“, auf dem Liz Mohn Spenden für den Kampf gegen die Krankheit sammelt. 2005 setzte Liz Mohn ihren Einsatz für die Musikkultur durch Gründung der gemeinnützigen Liz Mohn Kultur- und Musikstiftung fort. Mohn fungiert als Vorsitzende des Vorstands.",
+     "note": "Transkript ist der aktuelle Wikipedia-Text; die Aufnahme stammt von einer älteren Version, daher können einzelne Wörter abweichen.",
+     "audio_bundle_zip": "hoeren_passages_batch2_audio-2cca8aaa.zip",
+     "audio_checked_label": "per Spracherkennung geprüft, nicht von Menschen angehört"
+    },
+    "items": [
+     {
+      "n": 1,
+      "note_prompt": "Jahr des Eintritts in den Beirat der Stiftung",
+      "answer": "1986",
+      "evidence": "1986"
+     },
+     {
+      "n": 2,
+      "note_prompt": "1999 berufen in die …",
+      "answer": "Gesellschafterversammlung",
+      "evidence": "Gesellschafterversammlung"
+     },
+     {
+      "n": 3,
+      "note_prompt": "Jahr des Einzugs ins Präsidium",
+      "answer": "2000",
+      "evidence": "2000"
+     },
+     {
+      "n": 4,
+      "note_prompt": "Amt ab 2002",
+      "answer": "Familiensprecherin",
+      "evidence": "Familiensprecherin"
+     },
+     {
+      "n": 5,
+      "note_prompt": "Verstorbener Vorgänger (2009)",
+      "answer": "Reinhard Mohn",
+      "evidence": "Reinhard Mohn"
+     },
+     {
+      "n": 6,
+      "note_prompt": "Recht in der Verwaltungsgesellschaft",
+      "answer": "Vetorecht",
+      "evidence": "Vetorecht"
+     },
+     {
+      "n": 7,
+      "note_prompt": "Altersgrenze in Jahren",
+      "answer": "80",
+      "evidence": "80"
+     },
+     {
+      "n": 8,
+      "note_prompt": "Nachfolger im Lenkungsausschuss",
+      "answer": "Christoph Mohn",
+      "evidence": "Christoph Mohn"
+     },
+     {
+      "n": 9,
+      "note_prompt": "Name des Gesangswettbewerbs",
+      "answer": "Neue Stimmen",
+      "evidence": "Neue Stimmen"
+     },
+     {
+      "n": 10,
+      "note_prompt": "Stiftung von 1992",
+      "answer": "Deutsche Schlaganfall-Hilfe",
+      "evidence": "Deutsche Schlaganfall-Hilfe"
+     }
+    ],
+    "deviation_from_exam": "Prüfung: Gespräch; hier: Monolog aus gesprochenem Wikipedia-Artikel",
+    "authorship": "Fragen geschrieben von Instinct, nicht von Menschen geprüft"
+   },
+   {
+    "task": "Hören Aufgabe 2",
+    "format": "Multiple Choice a/b/c, 15 Items, je 1 Punkt, Texte werden zweimal gehört",
+    "time_min": 25,
+    "instruction": "Du hörst zwei Texte, jeweils zweimal. Kreuze die richtige Antwort (a, b oder c) an.",
+    "passages": [
+     {
+      "passage_id": "Hauptzollamt_(München)_p046",
+      "article": "Hauptzollamt_(München)",
+      "source": "https://de.wikipedia.org/wiki/Hauptzollamt (München)",
+      "revid": 271432784,
+      "audio_source": "https://commons.wikimedia.org/wiki/File:De-Hauptzollamt (München)-article.ogg",
+      "audio_file_in_lane_S_bundle": "pas/Hauptzollamt_(München)_p046.mp3",
+      "start_sec": 626.7,
+      "end_sec": 758.5,
+      "duration_sec": 131.9,
+      "asr_match": 0.86,
+      "text_licence": "CC BY-SA 4.0",
+      "audio_licence": "CC BY-SA 3.0 (Commons)",
+      "audio_check": "Audio geprüft per Spracherkennungs-Abgleich (Vosk), nicht von Menschen angehört",
+      "transcript_de": "Zwischen 1994 und 2002 wurden die ehemals drei Hauptzollämter in München (West, Mitte und Flughafen) fusioniert, bis zum Jahr 2007 zogen die Dienststellenleitung und die meisten Abteilungen nach und nach in den Dienstsitz Sophienstraße am Alten Botanischen Garten um. Auch die Zollabfertigung in der Landsberger Straße endete, nachdem zuletzt nur noch Postsendungen bearbeitet worden waren. Die freigewordenen Räume wurden von der Zollfahndung, der Kontrolleinheit Verkehrswege sowie 2004 von der Finanzkontrolle Schwarzarbeit übernommen, weshalb aus Sicherheitsgründen kein öffentlicher Zugang zum Gebäude mehr besteht. Das Hauptzollamt war auch Drehort für Fernsehproduktionen und Veranstaltungsort: Christian Dior stellte seine Herbst-/Winter-Kollektion 1999 in der Schalterhalle vor, das Tanzstudio der ZDF-Weihnachtsserie Anna wurde im Revisionssaal eingerichtet, zwei Folgen von Die Verbrechen des Professor Capellari und eine von Siska wurden maßgeblich im Gebäude gedreht. Auch für die Miniserie Der Wunschbaum wurde das Hauptzollamt genutzt. Im Hauptzollamt wurden bis 1998 sowohl der Bestand an so genannter Deutscher Kunst aus der Zeit des Nationalsozialismus als auch Raubkunst verwahrt. Der Oberfinanzdirektion München unterstanden Kunstwerke unter der Verwaltung des Bundes, die von staatlichen Sammlungen während des Dritten Reichs angekauft oder rechtswidrig aus ganz Europa zusammengeführt worden waren und nach dem Krieg von den Amerikanern im Central Collecting Point erfasst wurden. Der fünfte Stock des Lagerhauses ist heute an das Deutsche Museum vermietet, das dort Teile seines Depots ausgelagert hat.",
+      "note": "Transkript ist der aktuelle Wikipedia-Text; die Aufnahme stammt von einer älteren Version, daher können einzelne Wörter abweichen.",
+      "audio_bundle_zip": "hoeren_passages_batch2_audio-2cca8aaa.zip",
+      "audio_checked_label": "per Spracherkennung geprüft, nicht von Menschen angehört"
+     },
+     {
+      "passage_id": "Der_Hörverlag_p021",
+      "article": "Der_Hörverlag",
+      "source": "https://de.wikipedia.org/wiki/Der Hörverlag",
+      "revid": 270031596,
+      "audio_source": "https://commons.wikimedia.org/wiki/File:De-Der Hörverlag-article.ogg",
+      "audio_file_in_lane_S_bundle": "pas/Der_Hörverlag_p021.mp3",
+      "start_sec": 237.7,
+      "end_sec": 366.8,
+      "duration_sec": 129.1,
+      "asr_match": 0.78,
+      "text_licence": "CC BY-SA 4.0",
+      "audio_licence": "CC BY-SA 3.0 (Commons)",
+      "audio_check": "Audio geprüft per Spracherkennungs-Abgleich (Vosk), nicht von Menschen angehört",
+      "transcript_de": "Gründe für den Zusammenschluss waren in erster Linie der bessere Zugriff auf Lizenzen sowie die Herausforderungen digitaler Märkte. Nach der Übernahme löschte man den Hörverlag aus dem Handelsregister, er blieb aber auch unter dem Dach der Verlagsgruppe eine selbstständige Organisation mit eigenem Programm. Das Angebot des Hörverlags setzte sich zu Beginn etwa zur Hälfte aus Belletristik und zu jeweils einem Viertel aus Kinder- und Sachliteratur zusammen. Sein erstes Programm umfasste rund 50 Titel. Größere Beachtung erhielt die fünfzehnteilige Produktion von Sofies Welt des Südwestfunks und Mitteldeutschen Rundfunks, die in den folgenden Jahren zum Bestseller und über 100.000 Mal verkauft wurde. Mitte der 1990er Jahre übernahm der Hörverlag mit Cotta’s Hörbühne ein rund 80 Titel umfassendes Programm von Klett-Cotta. Zu den ersten Werken, die der Hörverlag 1996 auf Compact Disc statt auf Kassette veröffentlichte, zählten Rainer Werner Fassbinders Ganz in weiß und Keiner ist böse und keiner ist gut. 1998 startete der Hörverlag mit Suhrkamp und Terzio die LiteraMedia-Reihe: Zeitgleich zum Buch von Suhrkamp veröffentlichte man ein passendes Hörbuch sowie eine multimedial aufbereitete Fassung auf CD. 2000 erschien im Hörverlag mit „The Spoken Arts Treasury“ eine bedeutende Sammlung US-amerikanischer Poesie im O-Ton. Zu einem der kommerziell erfolgreichsten Stoffe entwickelte sich Harry Potter, von dem bis 2008 über 3,2 Millionen Exemplare verkauft wurden. 2013 brachte der Hörverlag den Hobbit auch auf Schallplatte heraus.",
+      "note": "Transkript ist der aktuelle Wikipedia-Text; die Aufnahme stammt von einer älteren Version, daher können einzelne Wörter abweichen.",
+      "audio_bundle_zip": "hoeren_passages_batch2_audio-2cca8aaa.zip",
+      "audio_checked_label": "per Spracherkennung geprüft, nicht von Menschen angehört"
+     }
+    ],
+    "items": [
+     {
+      "n": 11,
+      "question": "Was geschah zwischen 1994 und 2002 mit den Hauptzollämtern in München?",
+      "options": {
+       "a": "Drei Ämter wurden fusioniert.",
+       "b": "Ein Amt wurde geschlossen.",
+       "c": "Sie zogen nach Berlin."
+      },
+      "answer": "a",
+      "evidence": "ehemals drei Hauptzollämter in München (West, Mitte und Flughafen) fusioniert",
+      "passage_id": "Hauptzollamt_(München)_p046"
+     },
+     {
+      "n": 12,
+      "question": "Wohin zogen die Dienststellenleitung und die meisten Abteilungen?",
+      "options": {
+       "a": "in die Landsberger Straße",
+       "b": "in die Sophienstraße am Alten Botanischen Garten",
+       "c": "zum Flughafen"
+      },
+      "answer": "b",
+      "evidence": "Dienstsitz Sophienstraße am Alten Botanischen Garten",
+      "passage_id": "Hauptzollamt_(München)_p046"
+     },
+     {
+      "n": 13,
+      "question": "Was wurde zuletzt in der Landsberger Straße abgefertigt?",
+      "options": {
+       "a": "nur noch Autos",
+       "b": "nur noch Lebensmittel",
+       "c": "nur noch Postsendungen"
+      },
+      "answer": "c",
+      "evidence": "nur noch Postsendungen bearbeitet worden waren",
+      "passage_id": "Hauptzollamt_(München)_p046"
+     },
+     {
+      "n": 14,
+      "question": "Warum gibt es keinen öffentlichen Zugang mehr?",
+      "options": {
+       "a": "aus Sicherheitsgründen",
+       "b": "wegen eines Umbaus",
+       "c": "wegen Denkmalschutz"
+      },
+      "answer": "a",
+      "evidence": "aus Sicherheitsgründen kein öffentlicher Zugang",
+      "passage_id": "Hauptzollamt_(München)_p046"
+     },
+     {
+      "n": 15,
+      "question": "Wo stellte Christian Dior 1999 seine Kollektion vor?",
+      "options": {
+       "a": "im Revisionssaal",
+       "b": "in der Schalterhalle",
+       "c": "im Lichthof"
+      },
+      "answer": "b",
+      "evidence": "in der Schalterhalle vor",
+      "passage_id": "Hauptzollamt_(München)_p046"
+     },
+     {
+      "n": 16,
+      "question": "Was wurde im Revisionssaal eingerichtet?",
+      "options": {
+       "a": "ein Kinosaal",
+       "b": "ein Labor",
+       "c": "das Tanzstudio der Serie Anna"
+      },
+      "answer": "c",
+      "evidence": "im Revisionssaal eingerichtet",
+      "passage_id": "Hauptzollamt_(München)_p046"
+     },
+     {
+      "n": 17,
+      "question": "Was wurde bis 1998 im Hauptzollamt verwahrt?",
+      "options": {
+       "a": "NS-Kunst und Raubkunst",
+       "b": "Zollgut aus Italien",
+       "c": "Akten der Stadt"
+      },
+      "answer": "a",
+      "evidence": "als auch Raubkunst verwahrt",
+      "passage_id": "Hauptzollamt_(München)_p046"
+     },
+     {
+      "n": 18,
+      "question": "Wer nutzt heute den fünften Stock?",
+      "options": {
+       "a": "die Zollfahndung",
+       "b": "das Deutsche Museum",
+       "c": "die Polizei"
+      },
+      "answer": "b",
+      "evidence": "an das Deutsche Museum vermietet",
+      "passage_id": "Hauptzollamt_(München)_p046"
+     },
+     {
+      "n": 19,
+      "question": "Was war in erster Linie ein Grund für den Zusammenschluss?",
+      "options": {
+       "a": "der bessere Zugriff auf Lizenzen",
+       "b": "niedrigere Steuern",
+       "c": "ein neuer Standort"
+      },
+      "answer": "a",
+      "evidence": "der bessere Zugriff auf Lizenzen",
+      "passage_id": "Der_Hörverlag_p021"
+     },
+     {
+      "n": 20,
+      "question": "Welchen Status hatte der Hörverlag nach der Übernahme?",
+      "options": {
+       "a": "Er wurde aufgelöst.",
+       "b": "Er blieb eine selbstständige Organisation.",
+       "c": "Er wurde umbenannt."
+      },
+      "answer": "b",
+      "evidence": "eine selbstständige Organisation mit eigenem Programm",
+      "passage_id": "Der_Hörverlag_p021"
+     },
+     {
+      "n": 21,
+      "question": "Woraus bestand das Angebot zu Beginn etwa zur Hälfte?",
+      "options": {
+       "a": "aus Sachliteratur",
+       "b": "aus Kinderliteratur",
+       "c": "aus Belletristik"
+      },
+      "answer": "c",
+      "evidence": "etwa zur Hälfte aus Belletristik",
+      "passage_id": "Der_Hörverlag_p021"
+     },
+     {
+      "n": 22,
+      "question": "Wie oft wurde „Sofies Welt“ verkauft?",
+      "options": {
+       "a": "über 100.000 Mal",
+       "b": "etwa 1.000 Mal",
+       "c": "über eine Million Mal"
+      },
+      "answer": "a",
+      "evidence": "über 100.000 Mal verkauft",
+      "passage_id": "Der_Hörverlag_p021"
+     },
+     {
+      "n": 23,
+      "question": "Was war 1996 neu bei den ersten Veröffentlichungen?",
+      "options": {
+       "a": "Sie erschienen als Download.",
+       "b": "Sie erschienen auf CD statt auf Kassette.",
+       "c": "Sie erschienen auf Schallplatte."
+      },
+      "answer": "b",
+      "evidence": "auf Compact Disc statt auf Kassette",
+      "passage_id": "Der_Hörverlag_p021"
+     },
+     {
+      "n": 24,
+      "question": "Was bot die LiteraMedia-Reihe zeitgleich zum Buch?",
+      "options": {
+       "a": "einen Film",
+       "b": "ein Theaterstück",
+       "c": "ein passendes Hörbuch"
+      },
+      "answer": "c",
+      "evidence": "Zeitgleich zum Buch von Suhrkamp veröffentlichte man ein passendes Hörbuch",
+      "passage_id": "Der_Hörverlag_p021"
+     },
+     {
+      "n": 25,
+      "question": "Wie viele Exemplare von Harry Potter wurden bis 2008 verkauft?",
+      "options": {
+       "a": "über 3,2 Millionen",
+       "b": "etwa 32.000",
+       "c": "über 320 Millionen"
+      },
+      "answer": "a",
+      "evidence": "über 3,2 Millionen Exemplare",
+      "passage_id": "Der_Hörverlag_p021"
+     }
+    ],
+    "deviation_from_exam": "Prüfung: Radiosendung/Reportage; hier: Monologe aus gesprochenen Wikipedia-Artikeln",
+    "authorship": "Fragen und Antworten geschrieben von Instinct, nicht von Menschen geprüft"
+   }
+  ]
+ },
+ "schreiben_sprechen": {
+  "id": "c1_schreiben_sprechen_mock_05",
+  "structure_note": "Aufbau nach Goethe-Zertifikat C1 Modellsatz Vs13_241014",
+  "tasks": [
+   {
+    "task": "Schreiben Aufgabe 1",
+    "format": "Text schreiben nach Vorgabe von 5 Leitpunkten (mindestens 200 Wörter), 20 Punkte",
+    "time_min": 65,
+    "instruction": "Wähle eines der beiden Themen und schreibe eine Stellungnahme zu allen fünf Punkten.",
+    "min_words": 200,
+    "topics": [
+     {
+      "id": 1,
+      "title": "Autofreie Innenstadt",
+      "context": "In Ihrer Stadt soll die Innenstadt an Wochenenden für Autos gesperrt werden. In der Lokalzeitung gibt es dazu viele Leserbriefe.",
+      "task": "Schreiben Sie einen Leserbrief mit einer Stellungnahme zu folgenden Punkten:",
+      "leitpunkte": [
+       "Verkehrssituation in Ihrer Stadt",
+       "Bedeutung der Innenstadt für Einkauf und Freizeit",
+       "Vorteile für Bewohner und Umwelt",
+       "Nachteile für Geschäfte und ältere Menschen",
+       "Ihre persönliche Meinung oder Erfahrung"
+      ]
+     },
+     {
+      "id": 2,
+      "title": "Studium oder Ausbildung",
+      "context": "In einem Online-Forum für Schulabgänger wird diskutiert, ob ein Studium oder eine Berufsausbildung die bessere Wahl ist.",
+      "task": "Schreiben Sie einen Forumsbeitrag mit einer Stellungnahme zu folgenden Punkten:",
+      "leitpunkte": [
+       "Ihre eigene Entscheidung oder die Ihres Umfelds",
+       "Ansehen beider Wege in Ihrem Land",
+       "Vorteile eines Studiums",
+       "Vorteile einer Ausbildung",
+       "Ihre persönliche Meinung"
+      ]
+     }
+    ],
+    "checklist_for_self_assessment": [
+     "Alle fünf Leitpunkte behandelt?",
+     "Aufbau mit Einleitung, Hauptteil, Schluss?",
+     "Konnektoren und Nebensätze (z. B. obwohl, sodass, indem) benutzt?",
+     "Register passend (Forum: sachlich-persönlich; Leserbrief: formell)?",
+     "Mindestens 200 Wörter?"
+    ],
+    "checklist_note": "Eigene Checkliste, nicht die Goethe-Bewertungskriterien (urheberrechtlich geschützt).",
+    "authorship": "Aufgaben und Checkliste geschrieben von Instinct, nicht von Menschen geprüft"
+   },
+   {
+    "task": "Schreiben Aufgabe 2",
+    "format": "formelle E-Mail/Brief mit 10 Lücken, 10 x 0,5 Punkte, ein oder zwei Wörter pro Lücke",
+    "time_min": 15,
+    "instruction": "Der Autor/die Autorin schreibt zwei Briefe über denselben Vorfall: einen privaten und einen formellen. Fülle die Lücken im zweiten Brief. Nutze dazu eventuell die Informationen aus dem ersten Brief. Gewertet werden nur völlig korrekte Antworten.",
+    "letter_1": "Hallo Daniel,\n\nbei uns ist seit dem 3. Februar die Heizung ausgefallen, und es ist eiskalt, nur noch 13 Grad im Wohnzimmer. Ich habe die Vermieterin am 4. Februar angerufen und sie hat gesagt, am selben Tag komme noch ein Handwerker. Bis heute ist niemand gekommen.\n\nIch zahle 780 Euro Miete und will die Miete um 20 Prozent mindern, also auf 624 Euro. Ich schreibe ihr heute und verlange eine schriftliche Antwort bis Freitag.\n\nBis bald\nMia",
+    "letter_2": "An Frau Keller, Hausverwaltung Keller\n\nSehr __(0)__ Frau Keller,\n\nseit dem 3. Februar ist die Heizung in meiner Wohnung außer Betrieb. Ich habe Sie am 4. Februar telefonisch darüber __(01)__. Sie haben mir zugesagt, dass noch am selben Tag ein Handwerker __(02)__ werde. Bis heute ist jedoch niemand __(03)__.\n\nDie Temperatur im Wohnzimmer beträgt nur noch 13 Grad, __(04)__ ich mich dort kaum aufhalten kann. Ich bin daher gezwungen, die Miete um 20 Prozent zu __(05)__. Die Miete von 780 Euro __(06)__ sich damit auf 624 Euro.\n\nAußerdem fordere ich Sie auf, die Heizung umgehend reparieren zu __(07)__. Bis Freitag erwarte ich eine schriftliche __(08)__. Sollte die Heizung weiterhin ausfallen, behalte ich mir weitere Schritte __(09)__.\n\nMit freundlichen __(10)__\nMia Brandt",
+    "example": {
+     "gap": 0,
+     "answer": "geehrte"
+    },
+    "items": [
+     {
+      "n": 1,
+      "answer": [
+       "informiert"
+      ],
+      "why": "darüber informieren, Perfekt"
+     },
+     {
+      "n": 2,
+      "answer": [
+       "kommen",
+       "vorbeikommen"
+      ],
+      "why": "Konjunktiv I/werde-Form in indirekter Rede, Infinitiv"
+     },
+     {
+      "n": 3,
+      "answer": [
+       "gekommen",
+       "erschienen"
+      ],
+      "why": "Perfekt mit sein, vgl. Brief 1"
+     },
+     {
+      "n": 4,
+      "answer": [
+       "sodass",
+       "so dass"
+      ],
+      "why": "Konsekutiver Nebensatz"
+     },
+     {
+      "n": 5,
+      "answer": [
+       "mindern",
+       "kürzen",
+       "reduzieren"
+      ],
+      "why": "vgl. Brief 1: mindern"
+     },
+     {
+      "n": 6,
+      "answer": [
+       "verringert",
+       "reduziert",
+       "ermäßigt",
+       "vermindert"
+      ],
+      "why": "reflexives Verb + auf"
+     },
+     {
+      "n": 7,
+      "answer": [
+       "lassen"
+      ],
+      "why": "reparieren lassen"
+     },
+     {
+      "n": 8,
+      "answer": [
+       "Antwort",
+       "Rückmeldung",
+       "Stellungnahme",
+       "Bestätigung"
+      ],
+      "why": "Nomen nach Adjektiv, vgl. Brief 1"
+     },
+     {
+      "n": 9,
+      "answer": [
+       "vor"
+      ],
+      "why": "sich etwas vorbehalten: Schritte vor(behalten), 'behalte ich mir ... vor'"
+     },
+     {
+      "n": 10,
+      "answer": [
+       "Grüßen"
+      ],
+      "why": "feste Grußformel"
+     }
+    ],
+    "scoring_note": "Rechtschreibfehler im Lösungswort = falsch. Alle Alternativen in 'answer' sind akzeptiert.",
+    "authorship": "Briefe und Lösungen geschrieben von Instinct, nicht von Menschen geprüft"
+   },
+   {
+    "task": "Sprechen Aufgabe 1",
+    "format": "Vortrag, ca. 3 bis 4 Minuten, Kandidat/-in 1 und 2 bekommen verschiedene Themen, 5 Inhaltspunkte",
+    "prep_min": 15,
+    "prompts": [
+     {
+      "candidate": 1,
+      "stimulus": "Immer mehr Menschen ernähren sich vegetarisch oder vegan. Welche Folgen hat das für Gesundheit, Umwelt und Gesellschaft?",
+      "points": [
+       "Beispiel für Ernährungsgewohnheiten (eigene Erfahrung?)",
+       "Bedeutung von Fleisch in der Küche Ihres Landes",
+       "Argumente, die dafür sprechen",
+       "Argumente, die dagegen sprechen",
+       "Ihre persönliche Ansicht in dieser Sache"
+      ]
+     },
+     {
+      "candidate": 2,
+      "stimulus": "Viele Menschen lesen Nachrichten nur noch auf dem Smartphone. Was bedeutet das für die Qualität der Information?",
+      "points": [
+       "Beispiel für Nachrichtennutzung (eigene Erfahrung?)",
+       "Bedeutung von Zeitungen in Ihrem eigenen Land",
+       "Argumente, die dafür sprechen",
+       "Argumente, die dagegen sprechen",
+       "Ihre persönliche Ansicht in dieser Sache"
+      ]
+     }
+    ],
+    "authorship": "Aufgaben geschrieben von Instinct, nicht von Menschen geprüft"
+   },
+   {
+    "situation": "Ihre Hausgemeinschaft möchte den Innenhof umgestalten und hat dafür 3.000 Euro zur Verfügung. Sie müssen sich auf einen Vorschlag einigen.",
+    "options": [
+     "Hochbeete und ein kleiner Gemüsegarten",
+     "Eine überdachte Fahrradabstellanlage",
+     "Sitzbänke und ein Spielbereich für Kinder"
+    ],
+    "content_points": [
+     "Kosten und Pflege",
+     "Wer nutzt es?",
+     "Platzbedarf und Lärm"
+    ],
+    "task": "Sprechen Aufgabe 2",
+    "format": "Gespräch zu zweit, ca. 6 Minuten: Vorschläge vergleichen, widersprechen, gemeinsame Entscheidung",
+    "instruction": "Vergleichen Sie die verschiedenen Vorschläge und begründen Sie Ihren Standpunkt. Widersprechen Sie Ihrem Gesprächspartner / Ihrer Gesprächspartnerin, wenn Sie nicht einverstanden sind. Kommen Sie am Ende zu einer gemeinsamen Lösung.",
+    "authorship": "Aufgabe geschrieben von Instinct, nicht von Menschen geprüft"
+   }
+  ]
+ }
+}
