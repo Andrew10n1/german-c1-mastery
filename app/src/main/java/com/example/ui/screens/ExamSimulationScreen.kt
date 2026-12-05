@@ -421,7 +421,7 @@ internal fun ExamSectionRunner(
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
             for (i in 0 until 4) {
                 Box(Modifier.weight(1f).height(6.dp).clip(RoundedCornerShape(3.dp)).background(Color.White.copy(alpha = 0.14f))) {
-                    if (i <= sectionIndex) Box(Modifier.fillMaxWidth().fillMaxHeight().background(Brush.horizontalGradient(listOf(ac.glow, Color.White))))
+                    if (i <= sectionIndex) Box(Modifier.fillMaxWidth().fillMaxHeight().background(ac.glow))
                 }
             }
         }
