@@ -228,17 +228,11 @@ fun ObjektivPicker(
         }
 
         Spacer(Modifier.size(14.dp))
-        Text(
-            if (listMode) "ALS OBJEKTIV" else "ALS LISTE",
-            style = DaylightLabel,
-            color = b.AccentVioletLight,
-            textAlign = TextAlign.Center,
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = 48.dp)
-                .clickable(role = Role.Switch) { listMode = !listMode }
-                .padding(top = 14.dp)
-                .testTag("objektiv_list_toggle")
+        com.example.ui.ds.AppButton(
+            text = if (listMode) "Als Objektiv" else "Als Liste",
+            onClick = { listMode = !listMode },
+            style = com.example.ui.ds.AppButtonStyle.Tertiary,
+            tag = "objektiv_list_toggle"
         )
 
         val primaryLabel = when {
@@ -246,44 +240,19 @@ fun ObjektivPicker(
             isOn -> "${current.label} entfernen"
             else -> "${current.label} hinzufügen"
         }
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = 60.dp)
-                .clip(RoundedCornerShape(30.dp))
-                .background(if (isOn && !listMode) com.example.ui.ds.Immersive.Glass else androidx.compose.ui.graphics.Color.White)
-                .pressScale {
-                    if (listMode) onDone?.invoke() else onToggle(current.id)
-                }
-                .testTag("objektiv_primary"),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                primaryLabel,
-                fontFamily = InterDaylightFamily,
-                fontWeight = FontWeight.SemiBold,
-                fontSize = 17.sp,
-                color = if (isOn && !listMode) androidx.compose.ui.graphics.Color.White else com.example.ui.ds.Immersive.Ink,
-                textAlign = TextAlign.Center,
-                maxLines = 2,
-                modifier = Modifier.padding(horizontal = 20.dp, vertical = 14.dp)
-            )
-        }
+        com.example.ui.ds.AppButton(
+            text = primaryLabel,
+            onClick = { if (listMode) onDone?.invoke() else onToggle(current.id) },
+            style = if (isOn && !listMode) com.example.ui.ds.AppButtonStyle.Secondary else com.example.ui.ds.AppButtonStyle.Primary,
+            tag = "objektiv_primary"
+        )
         if (!listMode && onDone != null && selected.isNotEmpty()) {
-            Text(
-                doneLabel.uppercase(),
-                style = DaylightLabel.copy(fontWeight = FontWeight.Bold),
-                color = com.example.ui.ds.Immersive.Ink,
-                textAlign = TextAlign.Center,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 12.dp)
-                    .heightIn(min = 52.dp)
-                    .clip(RoundedCornerShape(26.dp))
-                    .background(b.AccentVioletLight)
-                    .pressScale { onDone() }
-                    .padding(vertical = 15.dp)
-                    .testTag("objektiv_done")
+            Spacer(Modifier.size(10.dp))
+            com.example.ui.ds.AppButton(
+                text = doneLabel,
+                onClick = { onDone() },
+                style = com.example.ui.ds.AppButtonStyle.Secondary,
+                tag = "objektiv_done"
             )
         }
     }
