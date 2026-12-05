@@ -92,37 +92,47 @@ TILES = ['Prüfung', 'Fortschritt', 'Aussprache', 'Lehrwerk', 'Wiederholung', 'V
 def open_studio():
     xml = dump('tmp_dock')
     return tap(xml, ['Studio'], exact=True, ymin=1800)
+def to_dock_studio():
+    if not alive():
+        launch(); time.sleep(10)
+    for _ in range(2):
+        if open_studio():
+            break
+        sh('adb shell input keyevent 4', 20); time.sleep(2)
+    time.sleep(3)
+    for _ in range(4):
+        sh('adb shell input swipe 540 800 540 1900 300', 20); time.sleep(1)
+def open_tile(prefix, tile):
+    to_dock_studio()
+    for k in range(5):
+        xml = dump('%s_ot_%s_%d' % (prefix, tile, k))
+        if tap(xml, [tile], exact=False, ymin=300):
+            time.sleep(6); return True
+        sh('adb shell input swipe 540 1900 540 700 400', 20); time.sleep(2)
+    return False
 def walk_exams(prefix):
     for tile in TILES:
-        if not open_studio():
-            notes.append('%s: Studio tab not found for %s' % (prefix, tile)); continue
-        time.sleep(4)
-        found = False
-        for k in range(4):
-            xml = dump('%s_ex_%s_%d' % (prefix, tile, k))
-            if tap(xml, [tile], exact=False, ymin=300):
-                found = True; break
-            sh('adb shell input swipe 540 1900 540 700 400', 20); time.sleep(2)
-        if not found:
+        if not open_tile(prefix, tile):
             notes.append('%s: Studio tile %s not found' % (prefix, tile)); continue
-        time.sleep(6); shot('%s_tile_%s' % (prefix, tile))
+        shot('%s_tile_%s' % (prefix, tile))
         check('%s tile %s' % (prefix, tile))
         if tile == 'Prüfung':
-            # one level deeper: whatever the exam hub offers
             xml = dump('%s_exam_hub' % prefix)
             L('exam hub labels: ' + ' | '.join(l[:40] for l in labels(xml))[:900])
             for inner in ('Lesen', 'Hören', 'Schreiben', 'Sprechen', 'Prüfung starten'):
+                if not open_tile(prefix, 'Prüfung'):
+                    notes.append('%s: could not reopen exam hub for %s' % (prefix, inner)); continue
                 if inner == 'Prüfung starten':
                     for _k in range(3):
                         sh('adb shell input swipe 540 1900 540 700 400', 20); time.sleep(2)
                 xml = dump('%s_exam_%s' % (prefix, inner))
                 if tap(xml, [inner], ymin=300):
-                    time.sleep(6); shot('%s_exam_in_%s' % (prefix, inner))
+                    time.sleep(7); shot('%s_exam_in_%s' % (prefix, inner))
+                    xml2 = dump('%s_exam_in_%s' % (prefix, inner))
+                    L('after %s labels: ' % inner + ' | '.join(l[:40] for l in labels(xml2))[:700])
                     sh('adb shell input swipe 540 1900 540 700 400', 20); time.sleep(2)
+                    shot('%s_exam_in_%s_b' % (prefix, inner))
                     check('%s exam %s' % (prefix, inner))
-                    sh('adb shell input keyevent 4', 20); time.sleep(3)
-                    if not alive():
-                        launch(); time.sleep(10)
                 else:
                     notes.append('%s: exam hub %s not found' % (prefix, inner))
         sh('adb shell input keyevent 4', 20); time.sleep(3)
