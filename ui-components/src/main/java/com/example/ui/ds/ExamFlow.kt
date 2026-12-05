@@ -39,6 +39,7 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -184,33 +185,24 @@ enum class HeroDecor { Waves, Pages, Dots }
 /** Gradient header with layered shapes, a frosted icon disc and a big title. Pure canvas, no images. */
 @Composable
 fun ExamHero(accent: SkillAccent, icon: ImageVector, title: String, subtitle: String?, decor: HeroDecor, tag: String, modifier: Modifier = Modifier, height: Int = 250, content: (@Composable () -> Unit)? = null) {
-    Box(modifier.fillMaxWidth().height(height.dp).clip(RoundedCornerShape(34.dp)).background(Brush.linearGradient(listOf(accent.deep, accent.bright))).testTag(tag)) {
+    Box(modifier.fillMaxWidth().height(height.dp).clip(RoundedCornerShape(34.dp)).background(Brush.linearGradient(listOf(accent.deep, accent.deep.copy(alpha = 0.78f).compositeOver(Color(0xFF080B18))))).testTag(tag)) {
         Canvas(Modifier.fillMaxWidth().height(height.dp)) {
-            drawCircle(Color.White.copy(alpha = 0.10f), radius = size.height * 0.85f, center = Offset(size.width * 0.95f, -size.height * 0.1f))
-            drawCircle(Color.White.copy(alpha = 0.08f), radius = size.height * 0.5f, center = Offset(size.width * 0.05f, size.height * 1.05f))
+            drawCircle(Color.White.copy(alpha = 0.04f), radius = size.height * 0.85f, center = Offset(size.width * 0.95f, -size.height * 0.1f))
+            drawCircle(Color.White.copy(alpha = 0.03f), radius = size.height * 0.5f, center = Offset(size.width * 0.05f, size.height * 1.05f))
             when (decor) {
                 HeroDecor.Waves -> {
                     val n = 22; val gap = size.width / (n + 1)
                     for (i in 1..n) {
                         val h = size.height * (0.10f + 0.34f * kotlin.math.abs(kotlin.math.sin(i * 0.62f)) * (0.5f + 0.5f * kotlin.math.cos(i * 0.21f)))
-                        drawRoundRect(Color.White.copy(alpha = 0.18f), topLeft = Offset(gap * i, size.height * 0.78f - h / 2), size = Size(gap * 0.45f, h), cornerRadius = CornerRadius(gap * 0.22f))
+                        drawRoundRect(Color.White.copy(alpha = 0.07f), topLeft = Offset(gap * i, size.height * 0.78f - h / 2), size = Size(gap * 0.45f, h), cornerRadius = CornerRadius(gap * 0.22f))
                     }
                 }
-                HeroDecor.Pages -> {
-                    for (k in 0..2) {
-                        val w = size.width * (0.34f - k * 0.04f)
-                        drawRoundRect(Color.White.copy(alpha = 0.10f + 0.04f * k), topLeft = Offset(size.width * 0.60f + k * 22.dp.toPx(), size.height * 0.30f - k * 12.dp.toPx()), size = Size(w, size.height * 0.62f), cornerRadius = CornerRadius(18.dp.toPx()))
-                    }
-                    for (l in 0..3) drawRoundRect(Color.White.copy(alpha = 0.22f), topLeft = Offset(size.width * 0.66f, size.height * (0.46f + l * 0.09f)), size = Size(size.width * (0.22f - l * 0.02f), 5.dp.toPx()), cornerRadius = CornerRadius(3.dp.toPx()))
-                }
-                HeroDecor.Dots -> {
-                    for (r in 0..4) for (c in 0..9) drawCircle(Color.White.copy(alpha = 0.14f), radius = 3.dp.toPx(), center = Offset(size.width * 0.5f + c * 18.dp.toPx(), 28.dp.toPx() + r * 18.dp.toPx()))
-                }
+                HeroDecor.Pages, HeroDecor.Dots -> Unit
             }
         }
         Column(Modifier.fillMaxSize().padding(24.dp), verticalArrangement = Arrangement.Bottom) {
-            Box(Modifier.size(56.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.22f)), contentAlignment = Alignment.Center) {
-                Icon(icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(30.dp))
+            Box(Modifier.size(36.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.10f)), contentAlignment = Alignment.Center) {
+                Icon(icon, contentDescription = null, tint = Color.White.copy(alpha = 0.9f), modifier = Modifier.size(20.dp))
             }
             Spacer(Modifier.height(14.dp))
             Text(title, style = daylightSerif(36.sp).copy(fontWeight = FontWeight.Bold, lineHeight = 40.sp), color = Color.White, maxLines = 2)

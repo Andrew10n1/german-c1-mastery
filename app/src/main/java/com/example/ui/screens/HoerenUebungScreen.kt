@@ -139,7 +139,7 @@ fun HoerenUebungScreen(
                 Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(top = 18.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                     when {
                         step == 0 -> {
-                            Box(Modifier.fillMaxWidth().height(300.dp), contentAlignment = Alignment.Center) {
+                            Box(Modifier.fillMaxWidth().height(180.dp), contentAlignment = Alignment.Center) {
                                 SoundRings(ac, Modifier.fillMaxSize())
                                 GlowDisc(Icons.Rounded.PlayArrow, ac, { play(set) }, "hoeren_uebung_play", size = 136)
                             }
