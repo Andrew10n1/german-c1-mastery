@@ -59,6 +59,7 @@ import com.example.ui.ds.ImmersiveButton
 import com.example.ui.ds.SceneKind
 import com.example.ui.ds.SkillAccent
 import com.example.ui.ds.SkillScene
+import com.example.ui.ds.daylightReading
 import com.example.ui.ds.daylightSerif
 import com.example.ui.ds.pressScale
 import com.example.ui.icons.AppIcon
@@ -201,11 +202,11 @@ private fun AiTrainingTutorSection(
             is TutorStreamUiState.Loading -> Text("Der Coach denkt …", style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 14.sp), color = Color.White.copy(alpha = 0.75f))
             is TutorStreamUiState.Streaming -> {
                 Text("DIE FRAGE DES COACHS", style = DaylightLabel.copy(fontWeight = FontWeight.Bold), color = ac.glow)
-                Text(t.text, style = daylightSerif(20.sp, lineHeightEm = 1.35f), color = Color.White)
+                Text(t.text, style = daylightReading(17.sp, 1.5f), color = Color.White)
             }
             is TutorStreamUiState.Success -> {
                 Text("DIE FRAGE DES COACHS", style = DaylightLabel.copy(fontWeight = FontWeight.Bold), color = ac.glow)
-                Text(t.text, style = daylightSerif(20.sp, lineHeightEm = 1.35f), color = Color.White)
+                Text(t.text, style = daylightReading(17.sp, 1.5f), color = Color.White)
             }
             is TutorStreamUiState.Error -> Text(
                 t.message,
@@ -340,7 +341,7 @@ private fun ConversationTaskBody(item: C1QuizItem, ac: SkillAccent) {
     Text(item.pillar.shortLabel, style = DaylightLabel.copy(fontWeight = FontWeight.Bold), color = ac.glow)
     Text(item.promptDe, style = daylightSerif(24.sp, lineHeightEm = 1.25f), color = Color.White)
     if (item.contextSnippet.isNotBlank()) {
-        Text(item.contextSnippet, style = daylightSerif(20.sp, lineHeightEm = 1.35f), color = Color.White.copy(alpha = 0.8f))
+        Text(item.contextSnippet, style = daylightReading(17.sp, 1.5f), color = Color.White.copy(alpha = 0.8f))
     }
 }
 

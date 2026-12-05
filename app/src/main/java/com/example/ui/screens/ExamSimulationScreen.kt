@@ -55,6 +55,7 @@ import com.example.ui.ds.ImmersiveButton
 import com.example.ui.ds.SceneKind
 import com.example.ui.ds.SkillAccent
 import com.example.ui.ds.SkillScene
+import com.example.ui.ds.daylightReading
 import com.example.ui.ds.daylightSerif
 import kotlinx.coroutines.delay
 import org.json.JSONArray
@@ -540,7 +541,7 @@ private fun ReadingProbesTask(
         task.items.forEachIndexed { itemIndex, item ->
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text("Aufgabe ${itemIndex + 1}", style = DaylightLabel, color = ac.glow)
-                Text(item.promptDe, style = daylightSerif(20.sp, lineHeightEm = 1.25f), color = Color.White)
+                Text(item.promptDe, style = daylightReading(17.sp, 1.5f), color = Color.White)
                 item.options.forEachIndexed { optionIndex, option ->
                     val selected = choices[item.id] == optionIndex
                     GlassTile(
@@ -576,7 +577,7 @@ private fun ListeningGapsTask(
             Spacer(Modifier.height(8.dp))
             Text(
                 text = "Hör dir den Beitrag an (KI-generiertes Hörbeispiel) und setze die Lücken ein. Falls keine Stimme verfügbar ist, lies den Beitrag einmal laut mit, dann schreib die fehlenden Wörter aus dem Gedächtnis.",
-                style = daylightSerif(18.sp, lineHeightEm = 1.4f),
+                style = daylightReading(17.sp, 1.5f),
                 color = Color.White.copy(alpha = 0.85f)
             )
             if (transcript.isNotEmpty()) {
@@ -610,7 +611,7 @@ private fun ListeningGapsTask(
                 }
                 if (showTranscript) {
                     Spacer(Modifier.height(10.dp))
-                    Text(transcript, style = daylightSerif(20.sp, lineHeightEm = 1.4f), color = Color.White.copy(alpha = 0.9f))
+                    Text(transcript, style = daylightReading(17.sp, 1.5f), color = Color.White.copy(alpha = 0.9f))
                 }
             }
         }
@@ -618,7 +619,7 @@ private fun ListeningGapsTask(
             Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(Immersive.Glass).padding(20.dp)) {
                 Text("Lücke ${gap.turnIndex + 1}", style = DaylightLabel, color = ac.glow)
                 Spacer(Modifier.height(6.dp))
-                Text(gap.maskedLine, style = daylightSerif(20.sp, lineHeightEm = 1.35f), color = Color.White)
+                Text(gap.maskedLine, style = daylightReading(17.sp, 1.5f), color = Color.White)
                 Spacer(Modifier.height(10.dp))
                 SimInput(
                     value = gapAnswers[ExamSimulationEngine.gapKey(task.id, gap.turnIndex)].orEmpty(),
@@ -668,11 +669,11 @@ private fun ListeningNotesTask(
     ac: SkillAccent
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
-        Text(task.instructionDe, style = daylightSerif(18.sp, lineHeightEm = 1.4f), color = Color.White.copy(alpha = 0.85f))
+        Text(task.instructionDe, style = daylightReading(17.sp, 1.5f), color = Color.White.copy(alpha = 0.85f))
         ExamHoerenPlayer(task.passage, "exam_hoeren_notes_play", ac)
         task.items.forEach { item ->
             Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(Immersive.Glass).padding(20.dp)) {
-                Text("${item.n}. ${item.promptDe}", style = daylightSerif(20.sp, lineHeightEm = 1.35f), color = Color.White)
+                Text("${item.n}. ${item.promptDe}", style = daylightReading(17.sp, 1.5f), color = Color.White)
                 Spacer(Modifier.height(10.dp))
                 val key = ExamSimulationEngine.gapKey(task.id, item.n)
                 SimInput(
@@ -696,12 +697,12 @@ private fun ListeningMcTask(
     ac: SkillAccent
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
-        Text(task.instructionDe, style = daylightSerif(18.sp, lineHeightEm = 1.4f), color = Color.White.copy(alpha = 0.85f))
+        Text(task.instructionDe, style = daylightReading(17.sp, 1.5f), color = Color.White.copy(alpha = 0.85f))
         task.passages.forEachIndexed { pi, passage ->
             ExamHoerenPlayer(passage, "exam_hoeren_mc_play_$pi", ac)
             task.items.filter { it.passageId == passage.id }.forEach { item ->
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text(item.questionDe, style = daylightSerif(20.sp, lineHeightEm = 1.25f), color = Color.White)
+                    Text(item.questionDe, style = daylightReading(17.sp, 1.5f), color = Color.White)
                     item.options.forEachIndexed { optionIndex, option ->
                         GlassTile(
                             "${'A' + optionIndex}", option,
@@ -732,7 +733,7 @@ private fun WritingExamTask(
             Spacer(Modifier.height(6.dp))
             Text(task.prompt.topic, style = SimBody.copy(fontWeight = FontWeight.SemiBold), color = Color.White)
             Spacer(Modifier.height(8.dp))
-            Text(task.prompt.promptDe, style = daylightSerif(20.sp, lineHeightEm = 1.4f), color = Color.White.copy(alpha = 0.85f))
+            Text(task.prompt.promptDe, style = daylightReading(17.sp, 1.5f), color = Color.White.copy(alpha = 0.85f))
         }
         val words = draft.split(Regex("\\s+")).count { it.isNotBlank() }
         SimInput(
@@ -790,14 +791,14 @@ private fun SpeakingExamTask(
             Spacer(Modifier.height(6.dp))
             Text(task.scenario.topic, style = SimBody.copy(fontWeight = FontWeight.SemiBold), color = Color.White)
             Spacer(Modifier.height(8.dp))
-            Text(task.scenario.promptDe, style = daylightSerif(20.sp, lineHeightEm = 1.4f), color = Color.White.copy(alpha = 0.85f))
+            Text(task.scenario.promptDe, style = daylightReading(17.sp, 1.5f), color = Color.White.copy(alpha = 0.85f))
         }
         Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(Immersive.Glass).padding(20.dp)) {
             Text("Dein Beitrag (Transkript)", style = SimBody.copy(fontWeight = FontWeight.SemiBold), color = Color.White)
             Spacer(Modifier.height(6.dp))
             Text(
                 "Sprich laut, notiere dann deine Kernaussagen. Bewertet werden Wortabdeckung und Wendungen.",
-                style = daylightSerif(18.sp, lineHeightEm = 1.4f),
+                style = daylightReading(17.sp, 1.5f),
                 color = Color.White.copy(alpha = 0.85f)
             )
             Spacer(Modifier.height(10.dp))
@@ -869,7 +870,7 @@ private fun ExamReportScreen(
                         Text("Schwachdimension: ${result.weakestDimension}", style = SimBody, color = Immersive.Bad)
                     }
                     Spacer(Modifier.height(6.dp))
-                    Text(result.detailDe, style = daylightSerif(18.sp, lineHeightEm = 1.4f), color = Color.White.copy(alpha = 0.85f))
+                    Text(result.detailDe, style = daylightReading(17.sp, 1.5f), color = Color.White.copy(alpha = 0.85f))
                 }
             }
         }
@@ -906,7 +907,7 @@ private fun ExamReportScreen(
             Spacer(Modifier.height(10.dp))
             Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Immersive.Glass).padding(18.dp)) {
                 report.recommendationsDe.forEach { rec ->
-                    Text("· $rec", style = daylightSerif(20.sp, lineHeightEm = 1.4f), color = Color.White)
+                    Text("· $rec", style = daylightReading(17.sp, 1.5f), color = Color.White)
                     Spacer(Modifier.height(6.dp))
                 }
             }

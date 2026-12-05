@@ -149,6 +149,19 @@ fun daylightSerif(size: TextUnit, italic: Boolean = false, lineHeightEm: Float =
     lineHeight = (size.value * lineHeightEm).sp
 )
 
+/**
+ * Reading face for passages, exam items and long copy (5 Dec 2026, worker 4, UNCOMPILED): Spectral
+ * (a text serif) instead of Instrument Serif, which is a condensed display face and crowds at body
+ * sizes. Line height 1.5 em, no negative tracking. Display titles keep [daylightSerif].
+ */
+fun daylightReading(size: TextUnit = 17.sp, lineHeightEm: Float = 1.5f): TextStyle = TextStyle(
+    fontFamily = com.example.ui.theme.SpectralReadingFamily,
+    fontWeight = FontWeight.Normal,
+    fontSize = size,
+    lineHeight = (size.value * lineHeightEm).sp,
+    letterSpacing = 0.1.sp
+)
+
 val DaylightButtonText = TextStyle(
     fontFamily = InterDaylightFamily,
     fontWeight = FontWeight.Bold,
