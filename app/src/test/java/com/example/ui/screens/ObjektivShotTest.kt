@@ -53,6 +53,9 @@ class ObjektivShotTest : BeatShotTestBase() {
     fun objektivPhone() {
         show(setOf("ENGINEERING_AUTOMOTIVE", "IT_SOFTWARE"))
         compose.waitForIdle()
+        compose.onNodeWithTag("objektiv_list_toggle").performClick()
+        compose.mainClock.advanceTimeBy(500)
+        compose.waitForIdle()
         compose.onNodeWithTag("objektiv_dial").assertExists()
         shot("objektiv_phone")
     }
@@ -60,8 +63,6 @@ class ObjektivShotTest : BeatShotTestBase() {
     @Test
     fun objektivListFallback() {
         show(setOf("LAW"))
-        compose.onNodeWithTag("objektiv_list_toggle").performClick()
-        compose.mainClock.advanceTimeBy(500)
         compose.waitForIdle()
         compose.onNodeWithTag("objektiv_list").assertExists()
         shot("objektiv_list")
@@ -71,6 +72,9 @@ class ObjektivShotTest : BeatShotTestBase() {
     fun tapLensTogglesFocusedOption() {
         var last: Set<String> = emptySet()
         show(emptySet()) { last = it }
+        compose.onNodeWithTag("objektiv_list_toggle").performClick()
+        compose.mainClock.advanceTimeBy(500)
+        compose.waitForIdle()
         compose.onNodeWithTag("objektiv_primary").assertTextContains("Medizin hinzufügen")
         compose.onNodeWithTag("objektiv_lens").performClick()
         compose.mainClock.advanceTimeBy(500)
@@ -110,6 +114,11 @@ class ObjektivShotTest : BeatShotTestBase() {
         shot("flow_1_opening")
         compose.onNodeWithTag("flow_start").performClick()
         compose.mainClock.advanceTimeBy(1500)
+        compose.onNodeWithTag("objektiv_list").assertExists()
+        shot("flow_2_list")
+        compose.onNodeWithTag("objektiv_list_toggle").performClick()
+        compose.mainClock.advanceTimeBy(500)
+        compose.waitForIdle()
         compose.onNodeWithTag("objektiv_dial").assertExists()
         shot("flow_2_dial")
         compose.onNodeWithTag("objektiv_done").performClick()
