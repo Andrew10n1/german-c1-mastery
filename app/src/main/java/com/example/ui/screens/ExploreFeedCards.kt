@@ -328,7 +328,7 @@ private fun androidx.compose.foundation.layout.BoxScope.FeedCardFallbackCredit(c
     if (credit.isNullOrBlank()) return
     Text(
         text = credit,
-        style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 11.sp),
+        style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 12.sp),
         color = DaylightColors.Ivory.copy(alpha = 0.75f),
         maxLines = 1,
         modifier = Modifier

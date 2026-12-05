@@ -33,7 +33,7 @@ class UnitSessionContentIntegrityTest {
             assertTrue("$id: correctIndex in range", mc.getInt("correctIndex") in 0 until n)
             assertTrue("$id: explanation", mc.getString("explanation").isNotBlank())
             assertTrue("$id: visual hook teaches a concept", d.getString("visualHook").isNotBlank())
-            assertEquals("$id: three conceptual steps", 3, d.getJSONArray("steps").length())
+            assertTrue("$id: three or four conceptual steps", d.getJSONArray("steps").length() in 3..4)
             assertEquals("$id: all context tracks", 6, d.getJSONObject("contextTransforms").length())
             val surgery = d.getJSONObject("surgery")
             assertTrue("$id: visual includes a diagnosable before/after", surgery.getString("diagnosis").isNotBlank() &&

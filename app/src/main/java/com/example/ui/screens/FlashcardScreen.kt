@@ -172,9 +172,7 @@ private fun Overview(d: FlashData, store: FlashcardStore, today: Long, onStart: 
         Box(Modifier.fillMaxWidth().height(150.dp)) {
             // 4 Dec 2026 redesign worker 2: Wortschatz scene (card fan + drifting words) behind the numeral.
             com.example.ui.ds.HubScene(com.example.ui.ds.HubSceneKind.Wortschatz, com.example.ui.ds.HubAccent.Wortschatz, Modifier.align(Alignment.CenterEnd).size(170.dp))
-            // Faint ember aura behind the numeral (reference-style atmosphere, drawn, 3 Dec 2026).
-            Box(Modifier.size(300.dp).align(Alignment.CenterStart).offset(x = (-90).dp).background(Brush.radialGradient(listOf(PaletteB.GlowLavender.copy(alpha = 0.16f), PaletteB.AccentViolet.copy(alpha = 0.06f), Color.Transparent))))
-            Text("$inTraining", style = daylightSerif(72.sp), color = OnDark, modifier = Modifier.align(Alignment.CenterStart).testTag("flashcards_count"))
+            Text("$inTraining", style = daylightSerif(56.sp), color = OnDark, modifier = Modifier.align(Alignment.CenterStart).testTag("flashcards_count"))
         }
         Text(if (inTraining == 1) "Wort im Training · $sure sicher" else "Wörter und Wendungen im Training · $sure sicher", style = DaylightLabel.copy(letterSpacing = 0.sp), color = Soft)
         val mineCount = d.deck.count { it.mine }
@@ -335,12 +333,10 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, o
                     Box(Modifier.fillMaxWidth(position.toFloat() / queue.size).height(2.dp).background(Ember))
                 }
                 Text("${position + 1}/${queue.size}", style = DaylightLabel, color = Soft, modifier = Modifier.padding(start = 12.dp).testTag("flashcards_progress"))
-                Box(Modifier.padding(start = 8.dp).size(44.dp).clickable(role = Role.Button, onClick = onBack).testTag("flashcards_back"), contentAlignment = Alignment.Center) { CloseIcon(OnDark.copy(alpha = 0.7f)) }
+                Box(Modifier.padding(start = 8.dp).size(48.dp).clickable(role = Role.Button, onClick = onBack).testTag("flashcards_back"), contentAlignment = Alignment.Center) { CloseIcon(OnDark.copy(alpha = 0.7f)) }
             }
             Spacer(Modifier.weight(1f))
             Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                // Faint ember aura behind the sentence hero (reference-style atmosphere, drawn, 3 Dec 2026).
-                Box(Modifier.size(460.dp).background(Brush.radialGradient(listOf(PaletteB.GlowLavender.copy(alpha = 0.16f), PaletteB.AccentViolet.copy(alpha = 0.06f), Color.Transparent))))
                 Column(Modifier.fillMaxWidth().testTag("flashcards_card"), horizontalAlignment = Alignment.CenterHorizontally) {
                 val prompt = if (hasCloze) card.clozeSentence!! else card.meaningEn
                 val shown = if ((result != null || revealed) && hasCloze) card.exampleDe else prompt
@@ -389,7 +385,7 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, o
                                     keyboardActions = KeyboardActions(onDone = { if (typed.isNotBlank()) check() }),
                                     modifier = Modifier.fillMaxWidth().testTag("flashcards_input")
                                 )
-                                if (typed.isEmpty()) Text("hier tippen", style = daylightSerif(20.sp, italic = true), color = Soft.copy(alpha = 0.55f))
+                                if (typed.isEmpty()) Text("hier tippen", style = daylightSerif(20.sp, italic = true), color = Soft.copy(alpha = 0.7f))
                             }
                             Box(Modifier.width(220.dp).height(2.dp).background(if (typed.isEmpty()) OnDark.copy(alpha = 0.3f) else Ember))
                         }
@@ -424,9 +420,9 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, o
 @Composable
 private fun ResultWash(grade: CardGrade, answer: String, onContinue: () -> Unit) {
     val glow = when (grade) {
-        CardGrade.KNEW -> Brush.radialGradient(listOf(Ember.copy(alpha = 0.32f), Color.Transparent), radius = 1100f)
-        CardGrade.ALMOST -> Brush.radialGradient(listOf(Ember.copy(alpha = 0.14f), Color.Transparent), radius = 1100f)
-        CardGrade.MISSED -> Brush.radialGradient(listOf(com.example.ui.ds.HubAccent.Wortschatz.bright.copy(alpha = 0.30f), Color.Transparent), radius = 1300f)
+        CardGrade.KNEW -> Brush.radialGradient(listOf(Ember.copy(alpha = 0.12f), Color.Transparent), radius = 1100f)
+        CardGrade.ALMOST -> Brush.radialGradient(listOf(Ember.copy(alpha = 0.06f), Color.Transparent), radius = 1100f)
+        CardGrade.MISSED -> Brush.radialGradient(listOf(com.example.ui.ds.HubAccent.Wortschatz.bright.copy(alpha = 0.10f), Color.Transparent), radius = 1300f)
     }
     Box(
         Modifier.fillMaxSize()
@@ -455,7 +451,7 @@ private fun ResultWash(grade: CardGrade, answer: String, onContinue: () -> Unit)
 @Composable
 private fun IconAction(tag: String, onClick: () -> Unit, icon: @Composable () -> Unit) {
     Box(
-        Modifier.size(46.dp).clip(RoundedCornerShape(23.dp)).background(Color.White.copy(alpha = 0.06f))
+        Modifier.size(48.dp).clip(RoundedCornerShape(12.dp)).background(Color.White.copy(alpha = 0.06f))
             .clickable(role = Role.Button, onClick = onClick).testTag(tag),
         contentAlignment = Alignment.Center
     ) { icon() }
@@ -475,15 +471,13 @@ private fun EmberRule() {
 private fun ResultMark(grade: CardGrade, size: Dp = 30.dp) {
     Canvas(Modifier.size(size)) {
         val r = this.size.minDimension / 2
-        val ring = if (grade == CardGrade.MISSED) OnDark.copy(alpha = 0.45f) else Ember
-        drawCircle(ring, r, style = Stroke(width = 2.dp.toPx()))
         if (grade == CardGrade.KNEW) {
             val check = Path().apply {
                 moveTo(r * 0.55f, r * 1.02f); lineTo(r * 0.9f, r * 1.38f); lineTo(r * 1.5f, r * 0.62f)
             }
             drawPath(check, Ember, style = Stroke(width = 2.5.dp.toPx(), cap = StrokeCap.Round))
         } else {
-            drawCircle(Ember, this.size.minDimension * 0.09f, Offset(r, r))
+            drawCircle(if (grade == CardGrade.MISSED) OnDark.copy(alpha = 0.6f) else Ember, this.size.minDimension * 0.07f, Offset(r, r))
         }
     }
 }

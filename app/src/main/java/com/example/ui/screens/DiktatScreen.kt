@@ -247,5 +247,5 @@ private fun DiktatDisabledCheck() {
 }
 
 private fun Modifier.disabledGlass(): Modifier =
-    this.clip(androidx.compose.foundation.shape.RoundedCornerShape(28.dp))
+    this.clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
         .background(androidx.compose.ui.graphics.Color.White.copy(alpha = 0.14f))

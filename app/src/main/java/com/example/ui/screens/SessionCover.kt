@@ -1,5 +1,7 @@
 package com.example.ui.screens
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -10,6 +12,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -24,12 +27,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.domain.engine.DailySessionBeat
 import com.example.domain.engine.MasterControlState
-import com.example.ui.ds.DsIconAction
-import com.example.ui.icons.AppIcon
 
 /**
  * Weakness-led editorial cover — the session opening (29 Nov 2026,
@@ -108,13 +111,25 @@ fun SessionCover(
                 horizontalArrangement = Arrangement.Start,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                DsIconAction(
-                    icon = AppIcon.CHEVRON_LEFT,
-                    contentDescription = "Sitzung verlassen",
-                    onClick = onExit,
-                    modifier = Modifier.testTag("session_cover_exit"),
-                    size = 48.dp
-                )
+                Row(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(14.dp))
+                        .clickable(role = Role.Button, onClick = onExit)
+                        .heightIn(min = 48.dp)
+                        .padding(horizontal = 10.dp)
+                        .semantics { contentDescription = "Sitzung verlassen" }
+                        .testTag("session_cover_exit"),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    androidx.compose.material3.Icon(
+                        Icons.AutoMirrored.Rounded.ArrowBack,
+                        contentDescription = null,
+                        tint = ivory,
+                        modifier = Modifier.size(24.dp)
+                    )
+                    Spacer(Modifier.width(6.dp))
+                    Text("Zurück", style = com.example.ui.ds.DaylightLabel, color = ivory.copy(alpha = 0.92f))
+                }
             }
             Column(
                 modifier = Modifier
@@ -128,7 +143,7 @@ fun SessionCover(
                 Spacer(Modifier.height(12.dp))
                 Text(
                     text = heroSentence,
-                    style = com.example.ui.ds.daylightSerif(40.sp, lineHeightEm = 1.1f).copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Black),
+                    style = com.example.ui.ds.daylightSerif(34.sp, lineHeightEm = 1.12f),
                     color = ivory,
                     modifier = Modifier.testTag("session_cover_hero")
                 )
@@ -155,16 +170,15 @@ fun SessionCover(
                 rail.forEachIndexed { i, title ->
                     val current = i == 0
                     Row(
-                        modifier = Modifier.fillMaxWidth().height(36.dp).testTag("session_cover_step_$i"),
+                        modifier = Modifier.fillMaxWidth().height(40.dp).testTag("session_cover_step_$i"),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Box(
-                            modifier = Modifier
-                                .size(if (current) 12.dp else 8.dp)
-                                .clip(androidx.compose.foundation.shape.CircleShape)
-                                .background(if (current) accent.glow else ivory.copy(alpha = 0.40f))
+                        Text(
+                            text = "0${i + 1}",
+                            style = com.example.ui.ds.DaylightLabel.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold),
+                            color = if (current) accent.glow else ivory.copy(alpha = 0.72f),
+                            modifier = Modifier.width(30.dp)
                         )
-                        Spacer(Modifier.width(if (current) 14.dp else 16.dp))
                         Text(
                             text = title,
                             style = com.example.ui.ds.daylightSerif(17.sp, lineHeightEm = 1.2f),
@@ -179,7 +193,7 @@ fun SessionCover(
                         text = "+ ${stepTitles.size - rail.size} weitere",
                         style = com.example.ui.ds.DaylightLabel,
                         color = ivory.copy(alpha = 0.75f),
-                        modifier = Modifier.padding(start = 26.dp)
+                        modifier = Modifier.padding(start = 30.dp)
                     )
                 }
                 Spacer(Modifier.height(24.dp))

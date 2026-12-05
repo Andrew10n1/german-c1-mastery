@@ -375,8 +375,8 @@ fun ImmersiveHubHeader(
 @Composable
 private fun HubBackdrop(accent: SkillAccent, modifier: Modifier = Modifier) {
     Canvas(modifier.fillMaxSize().background(Immersive.Base)) {
-        drawRect(Brush.verticalGradient(listOf(accent.deep.copy(alpha = 0.55f), Immersive.Base), startY = 0f, endY = size.height * 0.45f))
+        drawRect(Brush.verticalGradient(listOf(accent.deep.copy(alpha = 0.16f), Immersive.Base), startY = 0f, endY = size.height * 0.35f))
         val c1 = Offset(size.width * 0.85f, size.height * 0.10f)
-        drawCircle(Brush.radialGradient(listOf(accent.bright.copy(alpha = 0.16f), Color.Transparent), center = c1, radius = size.width * 0.9f), radius = size.width * 0.9f, center = c1)
+        drawCircle(Brush.radialGradient(listOf(accent.bright.copy(alpha = 0.04f), Color.Transparent), center = c1, radius = size.width * 0.9f), radius = size.width * 0.9f, center = c1)
     }
 }

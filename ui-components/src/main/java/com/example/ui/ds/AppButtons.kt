@@ -1,12 +1,9 @@
 package com.example.ui.ds
 
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.ui.draw.shadow
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.spring
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
@@ -27,9 +24,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -46,23 +40,30 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 /**
- * The one shared button set (5 Dec 2026, redesign worker 1, UNCOMPILED).
- *
- * Primary: 56dp pill, filled vertical gradient (violet to deeper violet, or the given [accent]),
- * bright inner top highlight, soft coloured glow shadow, white label, icon in a small glass chip.
- * Secondary: 52dp pill, frosted glass fill (no outline), top sheen, white label, optional icon chip.
- * Tertiary: 48dp pill, quiet violet-tinted fill, light label.
- * All: springy press (scale 0.96 with a darkening veil), disabled = desaturated, no glow, not clickable.
- * Final API: text, onClick, modifier, style, icon, leading, trailingIcon, enabled, tag, fullWidth, accent, onLight (dark ink and violet tints for the cool-paper surface), haptics (default on).
+ * The one shared button set, rebuilt to the reference spec section 4 (5 Dec 2026, redesign worker 1,
+ * UNCOMPILED). Flat, 12dp radius, no gradient, glow, sheen or icon chip.
+ * Primary: 52dp, flat violet #8B7CF6, dark label #0B0F1E 16sp SemiBold. Pressed: #7A6BE6, scale 0.98, 100ms.
+ * Disabled: white 10% fill, white 35% label.
+ * Secondary: 52dp, Surface 2 #161C33 with a strong hairline (white 14%), primary-text label. Pressed: white 12% over the fill.
+ * Tertiary: no fill, violet label 15sp Medium, 48dp touch, pressed 70%.
+ * Icons are 20dp with an 8dp gap. [onPhoto] gives Secondary the solid #0B1020 88% fill.
+ * [onLight] is for the cool-paper reading surface (dark ink, violet tint).
+ * [accent] is kept for source compatibility and ignored: the spec has one accent (violet).
+ * API: text, onClick, modifier, style, icon, leading, trailingIcon, enabled, tag, fullWidth, accent, onLight, haptics, onPhoto.
  */
 enum class AppButtonStyle { Primary, Secondary, Tertiary }
 
-private val PrimaryLabel = TextStyle(fontSize = 17.sp, lineHeight = 22.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.1.sp)
-private val SecondaryLabel = TextStyle(fontSize = 16.sp, lineHeight = 21.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.1.sp)
-private val TertiaryLabel = TextStyle(fontSize = 15.sp, lineHeight = 20.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.1.sp)
+private val PrimaryLabel = TextStyle(fontSize = 16.sp, lineHeight = 22.sp, fontWeight = FontWeight.SemiBold)
+private val SecondaryLabel = TextStyle(fontSize = 16.sp, lineHeight = 22.sp, fontWeight = FontWeight.SemiBold)
+private val TertiaryLabel = TextStyle(fontSize = 15.sp, lineHeight = 20.sp, fontWeight = FontWeight.Medium)
 
-private val ViolTop = Color(0xFF9B87FF)
-private val ViolBottom = Color(0xFF5A3FE0)
+private val Violet = Color(0xFF8B7CF6)
+private val VioletPressed = Color(0xFF7A6BE6)
+private val OnViolet = Color(0xFF0B0F1E)
+private val Surface2 = Color(0xFF161C33)
+private val TextPrimary = Color(0xFFF2F4FA)
+private val InkOnLight = Color(0xFF2A1F6B)
+private val VioletOnLight = Color(0xFF4A32C8)
 
 @Composable
 fun AppButton(
@@ -79,60 +80,65 @@ fun AppButton(
     accent: SkillAccent? = null,
     onLight: Boolean = false,
     haptics: Boolean = true,
+    onPhoto: Boolean = false,
 ) {
     val haptic = LocalHapticFeedback.current
     val src = remember { MutableInteractionSource() }
     val pressed by src.collectIsPressedAsState()
     val scale by animateFloatAsState(
-        if (pressed && enabled) 0.96f else 1f,
-        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium),
+        if (pressed && enabled) 0.98f else 1f,
+        animationSpec = tween(durationMillis = 100),
         label = "app_button_press"
     )
-    val shape = CircleShape
-    val minHeight = when (style) { AppButtonStyle.Primary -> 56.dp; AppButtonStyle.Secondary -> 52.dp; AppButtonStyle.Tertiary -> 48.dp }
-    val top = accent?.bright ?: ViolTop
-    val bottom = accent?.deep ?: ViolBottom
-    val glow = accent?.glow ?: Color(0xFF7C5CFF)
-    val fill: Brush = when {
-        style == AppButtonStyle.Primary && enabled -> Brush.verticalGradient(listOf(top, bottom))
-        style == AppButtonStyle.Primary -> Brush.verticalGradient(listOf(Color(0xFF4A4670), Color(0xFF383559)))
-        style == AppButtonStyle.Secondary && onLight -> Brush.verticalGradient(listOf(Color(0xFF5A3FE0).copy(alpha = 0.14f), Color(0xFF5A3FE0).copy(alpha = 0.08f)))
-        style == AppButtonStyle.Secondary -> Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.20f), Color.White.copy(alpha = 0.08f)))
-        onLight -> Brush.verticalGradient(listOf(Color(0xFF5A3FE0).copy(alpha = 0.10f), Color(0xFF5A3FE0).copy(alpha = 0.06f)))
-        else -> Brush.verticalGradient(listOf(top.copy(alpha = 0.20f), bottom.copy(alpha = 0.16f)))
+    val shape = RoundedCornerShape(12.dp)
+    val minHeight = when (style) { AppButtonStyle.Primary -> 52.dp; AppButtonStyle.Secondary -> 52.dp; AppButtonStyle.Tertiary -> 48.dp }
+    val fill: Color = when (style) {
+        AppButtonStyle.Primary -> when {
+            !enabled -> Color.White.copy(alpha = 0.10f)
+            pressed -> VioletPressed
+            else -> Violet
+        }
+        AppButtonStyle.Secondary -> {
+            val base = when {
+                onLight -> Violet.copy(alpha = 0.12f)
+                onPhoto -> Color(0xFF0B1020).copy(alpha = 0.88f)
+                else -> Surface2
+            }
+            if (pressed && enabled) base.compositeOverWhite(0.12f) else base
+        }
+        AppButtonStyle.Tertiary -> Color.Transparent
     }
-    val labelColor = when (style) {
-        AppButtonStyle.Primary -> if (enabled) Color.White else Color.White.copy(alpha = 0.55f)
-        AppButtonStyle.Secondary -> if (onLight) Color(0xFF2A1F6B) else Color.White
-        AppButtonStyle.Tertiary -> if (onLight) Color(0xFF4A32C8) else Color.White.copy(alpha = 0.9f)
+    val labelColor: Color = when (style) {
+        AppButtonStyle.Primary -> if (enabled) OnViolet else Color.White.copy(alpha = 0.35f)
+        AppButtonStyle.Secondary -> when {
+            !enabled -> Color.White.copy(alpha = 0.35f)
+            onLight -> InkOnLight
+            else -> TextPrimary
+        }
+        AppButtonStyle.Tertiary -> {
+            val c = if (onLight) VioletOnLight else Violet
+            when {
+                !enabled -> c.copy(alpha = 0.35f)
+                pressed -> c.copy(alpha = 0.7f)
+                else -> c
+            }
+        }
     }
     val label = when (style) { AppButtonStyle.Primary -> PrimaryLabel; AppButtonStyle.Secondary -> SecondaryLabel; AppButtonStyle.Tertiary -> TertiaryLabel }
     Row(
         modifier
             .then(if (fullWidth) Modifier.fillMaxWidth() else Modifier)
             .then(if (tag != null) Modifier.testTag(tag) else Modifier)
-            .graphicsLayer { scaleX = scale; scaleY = scale; alpha = if (enabled || style == AppButtonStyle.Primary) 1f else 0.45f }
+            .graphicsLayer { scaleX = scale; scaleY = scale }
+            .clip(shape)
+            .background(fill)
             .then(
-                if (style == AppButtonStyle.Primary && enabled) {
-                    Modifier.shadow(if (pressed) 4.dp else 14.dp, shape, clip = false, ambientColor = glow, spotColor = glow)
+                if (style == AppButtonStyle.Secondary && !onLight) {
+                    Modifier.border(1.dp, Color.White.copy(alpha = 0.14f), shape)
                 } else {
                     Modifier
                 }
             )
-            .clip(shape)
-            .background(fill)
-            .drawBehind {
-                // Bright inner highlight over the top half, then a darkening veil while pressed.
-                if (style != AppButtonStyle.Tertiary && !onLight || style == AppButtonStyle.Primary) {
-                    drawRect(
-                        Brush.verticalGradient(
-                            listOf(Color.White.copy(alpha = if (style == AppButtonStyle.Primary && enabled) 0.38f else 0.14f), Color.Transparent),
-                            endY = size.height * 0.5f
-                        )
-                    )
-                }
-                if (pressed && enabled) drawRect(Color.Black.copy(alpha = 0.16f))
-            }
             .semantics(mergeDescendants = true) { role = Role.Button; if (!enabled) disabled() }
             .clickable(interactionSource = src, indication = null, enabled = enabled, role = Role.Button, onClick = {
                 if (haptics) {
@@ -141,28 +147,24 @@ fun AppButton(
                 onClick()
             })
             .heightIn(min = minHeight)
-            .padding(start = if (icon != null || leading != null) 10.dp else 16.dp, end = if (trailingIcon != null) 10.dp else 16.dp, top = 8.dp, bottom = 8.dp),
+            .padding(horizontal = if (style == AppButtonStyle.Tertiary) 12.dp else 20.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (leading != null) {
             leading()
-            Spacer(Modifier.width(10.dp))
+            Spacer(Modifier.width(8.dp))
         } else if (icon != null) {
-            IconChip(icon, labelColor)
-            Spacer(Modifier.width(10.dp))
+            Icon(icon, contentDescription = null, tint = labelColor, modifier = Modifier.size(20.dp))
+            Spacer(Modifier.width(8.dp))
         }
-        Text(text, style = label, color = labelColor, maxLines = if (text.contains(' ')) 2 else 1, softWrap = text.contains(' '), textAlign = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.weight(1f, fill = fullWidth))
+        Text(text, style = label, color = labelColor)
         if (trailingIcon != null) {
-            Spacer(Modifier.width(12.dp))
-            IconChip(trailingIcon, labelColor)
+            Spacer(Modifier.width(8.dp))
+            Icon(trailingIcon, contentDescription = null, tint = labelColor, modifier = Modifier.size(20.dp))
         }
     }
 }
 
-@Composable
-private fun IconChip(icon: ImageVector, tint: Color) {
-    Box(Modifier.size(32.dp).clip(CircleShape).background(tint.copy(alpha = 0.14f).takeIf { tint != Color.White } ?: Color.White.copy(alpha = 0.22f)), contentAlignment = Alignment.Center) {
-        Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(18.dp))
-    }
-}
+/** Steps [this] toward white by [amount] (the Secondary pressed state, white 12%). */
+private fun Color.compositeOverWhite(amount: Float): Color = androidx.compose.ui.graphics.lerp(this, Color.White, amount)

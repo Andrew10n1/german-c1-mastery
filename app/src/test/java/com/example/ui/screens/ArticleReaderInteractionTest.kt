@@ -427,7 +427,7 @@ class ArticleReaderInteractionTest {
         // host callbacks are covered by MainActivity wiring tests, and the
         // Compose dialog root makes counter-based clicks flaky under Robolectric.
         compose.onNode(hasText("Zu meinem Wortschatz") and hasClickAction()).assertExists()
-        compose.onNode(hasText("🔊 Wort anhören") and hasClickAction()).assertExists()
+        compose.onNode(hasText("Wort anhören", substring = true) and hasClickAction()).assertExists()
         compose.runOnIdle {
             assertEquals("translate=$translateCalls", 1, translateCalls)
         }

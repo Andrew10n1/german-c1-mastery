@@ -18,6 +18,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -144,13 +145,7 @@ fun CoachDebriefScreen(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
             ) {
-                Box(
-                    modifier = Modifier
-                        .size(20.dp)
-                        .clip(CircleShape)
-                        .background(PaletteB.PrimaryFill),
-                    contentAlignment = Alignment.Center
-                ) { Text("✓", style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = PaletteB.TextPrimary) }
+                Text("✓", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Medium), color = PaletteB.AccentVioletLight)
                 Text(
                     "Session geschafft",
                     style = com.example.ui.ds.daylightSerif(20.sp, italic = true),
@@ -347,7 +342,7 @@ private fun ScoreRing(fraction: Float, centerText: String, caption: String) {
     val sweep = PaletteB.PrimaryFill  // 3 Dec 2026, Instinct (lane A): ember banned, PaletteB violet
     Box(contentAlignment = Alignment.Center) {
         Canvas(modifier = Modifier.size(184.dp)) {
-            val stroke = 13.dp.toPx()
+            val stroke = 5.dp.toPx()
             val diameter = size.minDimension - stroke
             val topLeft = Offset((size.width - diameter) / 2f, (size.height - diameter) / 2f)
             val arcSize = Size(diameter, diameter)
@@ -356,11 +351,11 @@ private fun ScoreRing(fraction: Float, centerText: String, caption: String) {
             drawArc(sweep, -90f, 360f * fraction, false, topLeft, arcSize, style = style)
         }
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(centerText, style = com.example.ui.ds.daylightSerif(38.sp), color = DaylightColors.Ivory)
+            Text(centerText, style = com.example.ui.ds.daylightSerif(34.sp), color = DaylightColors.Ivory)
             Text(
                 caption.uppercase(),
                 style = com.example.ui.ds.DaylightLabel,
-                color = DaylightColors.Ivory.copy(alpha = 0.55f),
+                color = DaylightColors.Ivory.copy(alpha = 0.72f),
                 maxLines = 1
             )
         }
@@ -494,8 +489,8 @@ private fun PlanTimeline(plan: List<CoachPlanItem>) {
                 ) {
                     Box(
                         modifier = Modifier
-                            .size(13.dp)
-                            .clip(CircleShape)
+                            .width(18.dp)
+                            .height(2.dp)
                             .background(PaletteB.PrimaryFill)
                     )
                     Spacer(Modifier.height(DsSpace.xs))

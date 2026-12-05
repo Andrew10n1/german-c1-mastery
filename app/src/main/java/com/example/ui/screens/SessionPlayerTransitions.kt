@@ -56,18 +56,21 @@ object SessionPlayerTransitions {
      * innovation run — recon `files/innovation/recon-opening-motion.md`
      * §A2/A4.3). The lesson's real German sentence, never a generic
      * greeting, in this priority:
-     * 1. grammar module: first slide's `microExampleDe`, then `germanSubtitle`
-     * 2. reading passage: first sentence of `passage.text`
-     * 3. listening mission: `listeningMissionDe`
+     * 1. reading passage: first sentence of `passage.text`
+     * 2. listening mission: `listeningMissionDe`
+     * 3. grammar module: first slide's `microExampleDe`, then `germanSubtitle`
      * 4. cold-start fallback: `beat.title`, then `sessionObjectiveDe`.
      * A beat whose type-specific payload is not loaded yet (cold start)
      * falls through to the always-available title / objective.
      */
     fun coverHeroSentence(beat: DailySessionBeat, module: VisualLessonModule?): String {
-        module?.slides?.firstOrNull()?.microExampleDe?.takeIf { it.isNotBlank() }?.let { return it }
-        module?.germanSubtitle?.takeIf { it.isNotBlank() }?.let { return it }
+        // 5 Dec 2026 (round 2 audit D3): the beat's own passage or mission comes first. A
+        // pillar-matched module slide used to win and printed a grammar sentence over a
+        // Tagesschau objective. The module sentence now only fronts beats without their own text.
         beat.readingPassage?.text?.let { firstSentenceOf(it) }?.let { return it }
         beat.authenticListeningMission?.listeningMissionDe?.takeIf { it.isNotBlank() }?.let { return it }
+        module?.slides?.firstOrNull()?.microExampleDe?.takeIf { it.isNotBlank() }?.let { return it }
+        module?.germanSubtitle?.takeIf { it.isNotBlank() }?.let { return it }
         beat.title.takeIf { it.isNotBlank() }?.let { return it }
         return beat.sessionObjectiveDe?.takeIf { it.isNotBlank() } ?: ""
     }

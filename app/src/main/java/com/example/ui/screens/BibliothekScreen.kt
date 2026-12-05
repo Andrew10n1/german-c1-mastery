@@ -128,7 +128,7 @@ fun BibliothekScreen(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(androidx.compose.foundation.shape.RoundedCornerShape(28.dp))
+                    .clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
                     .background(com.example.ui.ds.Immersive.Glass)
                     .padding(DsSpace.xl),
                 verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
@@ -148,7 +148,7 @@ fun BibliothekScreen(
                     modifier = Modifier
                         .padding(top = DsSpace.md)
                         .heightIn(min = 52.dp)
-                        .clip(androidx.compose.foundation.shape.RoundedCornerShape(26.dp))
+                        .clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
                         .background(androidx.compose.ui.graphics.Color.White)
                         .pressScale(onRetry)
                         .padding(horizontal = 28.dp),
@@ -169,7 +169,7 @@ fun BibliothekScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(72.dp)
-                        .clip(androidx.compose.foundation.shape.RoundedCornerShape(22.dp))
+                        .clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
                         .background(androidx.compose.ui.graphics.Color.White.copy(alpha = a))
                 )
             }
@@ -256,7 +256,7 @@ private fun WordsWall(
                 onValueChange = { wordQuery = it },
                 modifier = Modifier.fillMaxWidth().testTag("library_words_search"),
                 colors = settingsFieldColors(com.example.ui.ds.SkillAccent.Lesen),
-                shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
+                shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp),
                 singleLine = true,
                 label = { Text("Wörter und Kontext durchsuchen") },
                 supportingText = { Text("${filteredWords.size} von ${words.size}") }
@@ -302,7 +302,7 @@ private fun WordEntry(
         modifier = Modifier
             .fillMaxWidth()
             .testTag("library_word_${word.id}")
-            .clip(androidx.compose.foundation.shape.RoundedCornerShape(22.dp))
+            .clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
             .background(androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(com.example.ui.ds.Immersive.Glass, androidx.compose.ui.graphics.Color.White.copy(alpha = 0.04f))))
             .clickable(role = Role.Button) {
                 if (meaningHidden) revealed = true
@@ -396,7 +396,7 @@ private fun SourcesIndex(
                 onValueChange = { sourceQuery = it },
                 modifier = Modifier.fillMaxWidth().testTag("library_sources_search"),
                 colors = settingsFieldColors(com.example.ui.ds.SkillAccent.Lesen),
-                shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
+                shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp),
                 singleLine = true,
                 label = { Text("Quellen durchsuchen") },
                 supportingText = { Text("${filteredResources.size} von ${resources.size}") }

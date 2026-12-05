@@ -26,6 +26,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.EditNote
 import androidx.compose.material.icons.rounded.Hearing
+import androidx.compose.material.icons.rounded.Headphones
+import androidx.compose.material.icons.rounded.Keyboard
+import androidx.compose.material.icons.rounded.RecordVoiceOver
+import androidx.compose.material.icons.rounded.Reorder
 import androidx.compose.material.icons.rounded.Mail
 import androidx.compose.material.icons.rounded.Newspaper
 import androidx.compose.material.icons.rounded.Quiz
@@ -457,13 +461,13 @@ internal fun FortschrittWerkzeugeCard(onOpenTool: (String) -> Unit) {
         com.example.ui.components.ToolTile("fortschritt_tool_Fehler-Journal", "Fehler-Journal", Icons.Rounded.EditNote) to com.example.ROUTE_FEHLER_JOURNAL,
         com.example.ui.components.ToolTile("fortschritt_tool_Wort-Sichtungen", "Wort-Sichtungen", Icons.Rounded.Newspaper) to com.example.ROUTE_WORT_SICHTUNGEN,
         com.example.ui.components.ToolTile("fortschritt_tool_Prüfungstraining", "Prüfungstraining", Icons.Rounded.Quiz) to com.example.ROUTE_EXAM_TRAINING,
-        com.example.ui.components.ToolTile("fortschritt_tool_Hoeren-ueben", "Hören üben", Icons.Rounded.Hearing, "77 Fragen") to com.example.ROUTE_HOEREN_UEBUNG,
+        com.example.ui.components.ToolTile("fortschritt_tool_Hoeren-ueben", "Hören üben", Icons.Rounded.Headphones, "77 Fragen") to com.example.ROUTE_HOEREN_UEBUNG,
         com.example.ui.components.ToolTile("fortschritt_tool_Schreibaufgaben", "Schreibaufgaben", Icons.Rounded.Edit, "40 Aufgaben") to com.example.ROUTE_SCHREIBEN_AUFGABEN,
-        com.example.ui.components.ToolTile("fortschritt_tool_Diktat", "Diktat", Icons.Rounded.Hearing) to com.example.ROUTE_DIKTAT,
-        com.example.ui.components.ToolTile("fortschritt_tool_Diktat-Aufnahmen", "Diktat mit Aufnahmen", Icons.Rounded.Hearing, "Echte Sätze, echte Stimmen") to com.example.ROUTE_DIKTAT_BANK,
-        com.example.ui.components.ToolTile("fortschritt_tool_Satzordnung", "Satzordnung", Icons.Rounded.Hearing, "Hören und Wörter ordnen") to com.example.ROUTE_SATZORDNUNG,
+        com.example.ui.components.ToolTile("fortschritt_tool_Diktat", "Diktat", Icons.Rounded.Keyboard) to com.example.ROUTE_DIKTAT,
+        com.example.ui.components.ToolTile("fortschritt_tool_Diktat-Aufnahmen", "Diktat mit Aufnahmen", Icons.Rounded.RecordVoiceOver, "Echte Sätze, echte Stimmen") to com.example.ROUTE_DIKTAT_BANK,
+        com.example.ui.components.ToolTile("fortschritt_tool_Satzordnung", "Satzordnung", Icons.Rounded.Reorder, "Hören und Wörter ordnen") to com.example.ROUTE_SATZORDNUNG,
         com.example.ui.components.ToolTile("fortschritt_tool_Register-Leiter", "Register-Leiter", Icons.Rounded.Tune) to com.example.ROUTE_REGISTER_LEITER,
-        com.example.ui.components.ToolTile("fortschritt_tool_Wiederhol-Prognose", "Wiederhol-Prognose", Icons.Rounded.Repeat) to com.example.ROUTE_SRS_PROGNOSE,
+        com.example.ui.components.ToolTile("fortschritt_tool_Wiederhol-Prognose", "Prognose", Icons.Rounded.Repeat) to com.example.ROUTE_SRS_PROGNOSE,
         com.example.ui.components.ToolTile("fortschritt_tool_Wochen-Brief", "Wochen-Brief", Icons.Rounded.Mail) to com.example.ROUTE_WOCHEN_BRIEF,
     )
     androidx.compose.foundation.layout.Column(verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(10.dp)) {

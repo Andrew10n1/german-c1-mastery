@@ -228,7 +228,7 @@ fun ProficiencyTrendCard(
                         Text(
                             text = week.label,
                             // No type token (28 Nov 2026): 9.sp tabular chart label is a single use, below labelSmall (10.5.sp).
-                            style = tnumLabel.copy(fontSize = 11.sp),
+                            style = tnumLabel.copy(fontSize = 12.sp),
                             color = palette.textSecondary,
                             textAlign = TextAlign.Center,
                             maxLines = 1

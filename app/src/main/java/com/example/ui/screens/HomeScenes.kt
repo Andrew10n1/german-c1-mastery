@@ -46,7 +46,7 @@ fun rememberScenePhase(seconds: Int = 24): Float {
  * skill). Nodes up to [litSteps] glow; the next one breathes. Soft sound rings widen from the sun.
  */
 @Composable
-fun DawnArcScene(modifier: Modifier = Modifier, litSteps: Int = 1, backdrop: Boolean = true, showSun: Boolean = true, phase: Float = rememberScenePhase()) {
+fun DawnArcScene(modifier: Modifier = Modifier, litSteps: Int = 1, backdrop: Boolean = true, showSun: Boolean = true, quiet: Boolean = false, phase: Float = rememberScenePhase()) {
     Canvas(modifier) {
         val w = size.width; val h = size.height
         val sun = Offset(w * 0.5f, h * 0.78f)
@@ -57,26 +57,28 @@ fun DawnArcScene(modifier: Modifier = Modifier, litSteps: Int = 1, backdrop: Boo
             Brush.radialGradient(listOf(Color(0xFF8B5CF6).copy(alpha = 0.28f), Color(0xFF1AA6C4).copy(alpha = 0.08f), Color.Transparent), center = sun, radius = w * 0.95f),
             radius = w * 0.95f, center = sun
         )
-        // sound rings, each offset in phase, fading as they grow
-        for (i in 0 until 4) {
-            val f = (phase + i * 0.25f) % 1f
-            drawCircle(Color.White.copy(alpha = 0.06f * (1f - f)), radius = w * (0.12f + 0.62f * f), center = sun, style = Stroke(1f * density))
-        }
-        // arc with four nodes
-        val rx = w * 0.40f; val ry = h * 0.50f
-        val arcTop = Offset(sun.x - rx, sun.y - ry)
-        drawArc(Color.White.copy(alpha = 0.14f), 180f, 180f, false, arcTop, Size(rx * 2, ry * 2), style = Stroke(1f * density, cap = StrokeCap.Round))
-        for (i in 0 until 4) {
-            val a = PI * (1.0 - (i + 0.5) / 4.0)
-            val p = Offset(sun.x + (rx * cos(a)).toFloat(), sun.y - (ry * sin(a)).toFloat())
-            val acc = skillOrder[i]
-            val lit = i < litSteps
-            val current = i == litSteps - 1
-            val pulse = if (current) 1f + 0.10f * sin(phase * 2f * PI.toFloat() * 3f) else 1f
-            if (lit) {
-                drawCircle(Brush.radialGradient(listOf(acc.glow.copy(alpha = 0.30f), Color.Transparent), center = p, radius = 14f * density * pulse), radius = 14f * density * pulse, center = p)
+        if (!quiet) {
+            // sound rings, each offset in phase, fading as they grow
+            for (i in 0 until 4) {
+                val f = (phase + i * 0.25f) % 1f
+                drawCircle(Color.White.copy(alpha = 0.06f * (1f - f)), radius = w * (0.12f + 0.62f * f), center = sun, style = Stroke(1f * density))
             }
-            drawCircle(if (lit) acc.glow else Color.White.copy(alpha = 0.25f), radius = (if (lit) 3.5f else 2.5f) * density * pulse, center = p)
+            // arc with four nodes
+            val rx = w * 0.40f; val ry = h * 0.50f
+            val arcTop = Offset(sun.x - rx, sun.y - ry)
+            drawArc(Color.White.copy(alpha = 0.14f), 180f, 180f, false, arcTop, Size(rx * 2, ry * 2), style = Stroke(1f * density, cap = StrokeCap.Round))
+            for (i in 0 until 4) {
+                val a = PI * (1.0 - (i + 0.5) / 4.0)
+                val p = Offset(sun.x + (rx * cos(a)).toFloat(), sun.y - (ry * sin(a)).toFloat())
+                val acc = skillOrder[i]
+                val lit = i < litSteps
+                val current = i == litSteps - 1
+                val pulse = if (current) 1f + 0.10f * sin(phase * 2f * PI.toFloat() * 3f) else 1f
+                if (lit) {
+                    drawCircle(Brush.radialGradient(listOf(acc.glow.copy(alpha = 0.30f), Color.Transparent), center = p, radius = 14f * density * pulse), radius = 14f * density * pulse, center = p)
+                }
+                drawCircle(if (lit) acc.glow else Color.White.copy(alpha = 0.25f), radius = (if (lit) 3.5f else 2.5f) * density * pulse, center = p)
+            }
         }
         // hairline horizon instead of a sun disc (restrained, 5 Dec 2026)
         if (showSun) {

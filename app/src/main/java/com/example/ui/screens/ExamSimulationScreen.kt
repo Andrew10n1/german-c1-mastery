@@ -286,7 +286,7 @@ private fun SimInput(value: String, placeholder: String, tag: String, minHeight:
         modifier = Modifier.fillMaxWidth().heightIn(min = minHeight.dp).clip(RoundedCornerShape(22.dp)).background(Immersive.Glass).padding(16.dp).testTag(tag),
         decorationBox = { inner ->
             Box {
-                if (value.isEmpty()) Text(placeholder, style = SimBody, color = Color.White.copy(alpha = 0.5f))
+                if (value.isEmpty()) Text(placeholder, style = SimBody, color = Color.White.copy(alpha = 0.65f))
                 inner()
             }
         }

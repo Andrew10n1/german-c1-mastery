@@ -229,10 +229,7 @@ private fun ArticleOpeningStage(
             )
             // Source chip (4 Dec 2026, worker 4, UNCOMPILED): label sits on a glass pill so it stays legible on any
             // photo; credit follows in a lighter tone. Same texts as before.
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
+            Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
                 Text(
                     text = label,
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
@@ -245,10 +242,10 @@ private fun ArticleOpeningStage(
                 )
                 if (!credit.isNullOrBlank()) {
                     Text(
-                        text = "· $credit",
+                        text = credit,
                         style = MaterialTheme.typography.labelSmall,
-                        color = palette.imprintStageText.copy(alpha = 0.75f),
-                        maxLines = 1,
+                        color = palette.imprintStageText.copy(alpha = 0.85f),
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis
                     )
                 }
@@ -319,7 +316,8 @@ private fun ArticleReaderHeader(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(horizontal = DsSpace.screenX),
-                        verticalAlignment = Alignment.CenterVertically
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
                     ) {
                         DsGhostAction(
                             text = "Zurück",
@@ -348,10 +346,11 @@ private fun ArticleReaderHeader(
                         }
                         if (openOriginal != null) {
                             DsGhostAction(
-                                text = "Original öffnen",
+                                text = "Original",
+                                description = "Original öffnen",
                                 onClick = { onOpenOriginal(openOriginal) },
                                 modifier = Modifier
-                                    .weight(1.4f)
+                                    .weight(1f)
                                     .heightIn(min = 48.dp),
                                 testTag = "article_open_original_btn"
                             )
@@ -1259,10 +1258,13 @@ fun ArticleReaderOverlay(
  * The lede (paragraph 0) is never a heading: only the drop(1) loop calls
  * isSectionHeading.
  */
+enum class ReaderGlyph { None, Minus, Plus }
+
 /**
- * Reader action: delegates to the shared AppButton with onLight = true, so the label stays
- * legible on cool paper (failed state passes onLight = true) and on the night chrome (5 Dec 2026, worker 4, UNCOMPILED;
- * needs AppButton's onLight parameter from cum22). Same call shape and test tags as before.
+ * Reader action: a flat tonal 48 dp pill, single line, never truncated (5 Dec 2026, worker 4,
+ * UNCOMPILED). Night chrome gets a soft white tint; onLight (paper/failed state) a soft dark
+ * tint. Minus/Plus glyphs are drawn as bars so they never depend on font glyph coverage.
+ * Same call shape and test tags as before; [description] only overrides the spoken label.
  */
 @Composable
 private fun DsGhostAction(
@@ -1270,18 +1272,44 @@ private fun DsGhostAction(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     testTag: String? = null,
-    onLight: Boolean = false
+    onLight: Boolean = false,
+    description: String? = null,
+    glyph: ReaderGlyph = ReaderGlyph.None
 ) {
-    com.example.ui.ds.AppButton(
-        text = text,
-        onClick = onClick,
-        modifier = modifier,
-        style = com.example.ui.ds.AppButtonStyle.Secondary,
-        tag = testTag,
-        fullWidth = false,
-        onLight = onLight
-    )
-
+    val fg = if (onLight) Color(0xFF1B2333) else Color.White.copy(alpha = 0.94f)
+    val bg = if (onLight) Color(0xFF1B2333).copy(alpha = 0.08f) else Color.White.copy(alpha = 0.10f)
+    Box(
+        modifier = modifier
+            .heightIn(min = 48.dp)
+            .clip(DsShape.pill)
+            .background(bg)
+            .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
+            .then(if (testTag != null) Modifier.testTag(testTag) else Modifier)
+            .then(
+                if (description != null || glyph != ReaderGlyph.None)
+                    Modifier.semantics {
+                        contentDescription = description
+                            ?: if (glyph == ReaderGlyph.Plus) "Mehr" else "Weniger"
+                    }
+                else Modifier
+            )
+            .padding(horizontal = 12.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        if (glyph == ReaderGlyph.None) {
+            Text(
+                text = text,
+                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
+                color = fg,
+                maxLines = 1,
+                softWrap = false,
+                overflow = TextOverflow.Clip
+            )
+        } else {
+            Box(Modifier.width(14.dp).height(2.dp).background(fg))
+            if (glyph == ReaderGlyph.Plus) Box(Modifier.width(2.dp).height(14.dp).background(fg))
+        }
+    }
 }
 
 /** Designed error scene for blocked sources: a calm ringed page glyph, no red "!". */
@@ -1631,7 +1659,8 @@ private fun DrawerLesenSection(
                             modifier = Modifier.weight(1f)
                         )
                         DsGhostAction(
-                            text = "−",
+                            text = "",
+                            glyph = ReaderGlyph.Minus,
                             onClick = { onDimLevelChange((dimLevel - 0.1f).coerceAtLeast(0f)) },
                             modifier = Modifier
                                 .width(48.dp)
@@ -1645,7 +1674,8 @@ private fun DrawerLesenSection(
                             modifier = Modifier.testTag("article_dim_label")
                         )
                         DsGhostAction(
-                            text = "+",
+                            text = "",
+                            glyph = ReaderGlyph.Plus,
                             onClick = { onDimLevelChange((dimLevel + 0.1f).coerceAtMost(0.6f)) },
                             modifier = Modifier
                                 .width(48.dp)
@@ -1783,7 +1813,7 @@ internal fun ArticleContextDrawer(
                         DsGhostAction(
                             text = "Schließen",
                             onClick = onClose,
-                            modifier = Modifier.width(112.dp).heightIn(min = 48.dp),
+                            modifier = Modifier.widthIn(min = 112.dp).heightIn(min = 48.dp),
                             testTag = "article_context_close_btn"
                         )
                     }

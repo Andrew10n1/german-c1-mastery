@@ -7,7 +7,7 @@ import org.json.JSONArray
 /**
  * Schreiben task bank (4 Dec 2026, Instinct). Lane S: 40 tasks (v2, 4 Dec 2026: Forumsbeitrag, Leserbrief,
  * freie Brief-Übung), 5 Leitpunkte, 200+ words, four self-check criteria each, optional start sentence. Written by Instinct, not checked by humans
- * ([labelDe] says so, shown on screen). No model answers, no automatic grading. One bad item is
+ * ([labelDe] says so, shown on screen). Model answers are optional (modelAnswer, null until filled), no automatic grading. One bad item is
  * skipped (logged), a missing file is an empty list, a duplicate id keeps the first.
  */
 data class SchreibenCriterion(val key: String, val labelDe: String, val maxPoints: Int, val descriptorDe: String)
@@ -25,7 +25,9 @@ data class SchreibenTask(
     val criteria: List<SchreibenCriterion>,
     val labelDe: String,
     /** Optional start sentence (v2 files), written by Instinct, not a quote. */
-    val inputDe: String? = null
+    val inputDe: String? = null,
+    /** Optional Musterantwort (written by Instinct, not human-reviewed); null or blank in the file means none. */
+    val modelAnswer: String? = null
 ) {
     val formatDe: String
         get() = when (format) {
@@ -40,6 +42,7 @@ data class SchreibenTask(
 object SchreibenTaskLoader {
     private const val TAG = "SchreibenTaskLoader"
     const val FILE = "c1_schreiben_tasks_instinct.json"
+    const val MODEL_LABEL_DE = "Musterantwort, geschrieben von Instinct, nicht von Menschen geprüft."
     const val LABEL_DE = "Von Instinct geschrieben, nicht von Menschen geprüft."
 
     fun load(context: Context?): List<SchreibenTask> {
@@ -69,7 +72,8 @@ object SchreibenTaskLoader {
                 SchreibenTask(
                     id, o.getString("format"), o.getString("topicDe"), o.getString("situationDe"), o.getString("taskDe"),
                     points, o.optInt("minWords", 150), o.optString("targetWords"), o.optString("register"), criteria, LABEL_DE,
-                    if (o.isNull("inputDe")) null else o.optString("inputDe").ifBlank { null }
+                    if (o.isNull("inputDe")) null else o.optString("inputDe").ifBlank { null },
+                    if (o.isNull("modelAnswer")) null else o.optString("modelAnswer").ifBlank { null }
                 )
             }.onFailure { Log.w(TAG, "Skipping task ${o.optString("id", "?")}: ${it.message}") }.getOrNull()
         }

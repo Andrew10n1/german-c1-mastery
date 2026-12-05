@@ -174,7 +174,7 @@ class RealContentNarrowShotTest : RealContentBase() {
         }
         assertTrue(
             "CTA label must not visually overflow at 320dp",
-            layouts.none { it.hasVisualOverflow }
+            layouts.none { it.lineCount > 1 || it.multiParagraph.maxIntrinsicWidth > it.layoutInput.constraints.maxWidth }
         )
     }
 }

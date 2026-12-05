@@ -393,7 +393,7 @@ private fun FlowReveal(photo: Int, fields: List<String>, lines: List<DayLine>, s
                 ) {
                     Text(l.time, style = DaylightLabel, color = b.AccentVioletLight, modifier = Modifier.width(56.dp).padding(top = 8.dp))
                     Text(l.text, style = daylightSerif(24.sp), color = b.TextPrimary, modifier = Modifier.weight(1f))
-                    Text(l.kind.uppercase(), style = DaylightLabel, color = b.TextSecondary.copy(alpha = 0.6f), modifier = Modifier.padding(start = 8.dp, top = 8.dp))
+                    Text(l.kind.uppercase(), style = DaylightLabel, color = b.TextSecondary.copy(alpha = 0.8f), modifier = Modifier.padding(start = 8.dp, top = 8.dp))
                 }
                 Box(Modifier.fillMaxWidth().height(1.dp).background(b.TextPrimary.copy(alpha = 0.16f * a)))
             }
@@ -414,14 +414,17 @@ private fun FlowButton(text: String, onClick: () -> Unit, tag: String, modifier:
  */
 @Composable
 fun MeinMixChip(label: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    com.example.ui.ds.AppButton(
-        text = label,
-        onClick = onClick,
-        style = com.example.ui.ds.AppButtonStyle.Secondary,
-        fullWidth = false,
-        tag = "mein_mix_chip",
-        modifier = modifier
-    )
+    val b0 = PaletteB
+    Box(modifier.fillMaxWidth().heightIn(min = 56.dp).clip(RoundedCornerShape(16.dp)).background(b0.ElevatedSurface)) {
+        com.example.ui.ds.AppButton(
+            text = label,
+            onClick = onClick,
+            style = com.example.ui.ds.AppButtonStyle.Secondary,
+            fullWidth = true,
+            tag = "mein_mix_chip",
+            modifier = Modifier.heightIn(min = 56.dp)
+        )
+    }
 }
 
 /**

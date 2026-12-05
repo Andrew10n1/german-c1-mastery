@@ -25,6 +25,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.border
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
@@ -41,10 +42,15 @@ import androidx.compose.ui.unit.sp
  * outlined text field and the pill menu in hub screens. Filled glass only, no outlines.
  */
 
-/** Selectable glass chip, 48dp high. Selected = white with ink text; idle = glass with white text. */
+// Reference spec 1/5 tokens (5 Dec 2026, worker 2).
+private val SpecViolet = Color(0xFF8B7CF6)
+private val SpecSurface1 = Color(0xFF0F1426)
+private val SpecSurface2 = Color(0xFF161C33)
+
+/** Selectable chip, 48dp touch height. Selected = violet 16% fill with violet text; idle = Surface 2. Selected = white with ink text; idle = glass with white text. */
 @Composable
 fun GlassChoiceChip(label: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier, tag: String? = null) {
-    val bg by animateColorAsState(if (selected) Color.White else Immersive.Glass, label = "chip_bg")
+    val bg by animateColorAsState(if (selected) SpecViolet.copy(alpha = 0.16f) else SpecSurface2, label = "chip_bg")
     Box(
         modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(24.dp)).background(bg)
             .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
@@ -52,7 +58,7 @@ fun GlassChoiceChip(label: String, selected: Boolean, onClick: () -> Unit, modif
             .padding(horizontal = 18.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(label, style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 15.sp, fontWeight = FontWeight.SemiBold), color = if (selected) Immersive.Ink else Color.White, maxLines = 1)
+        Text(label, style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 14.sp, fontWeight = FontWeight.Medium), color = if (selected) SpecViolet else Color.White, maxLines = 1)
     }
 }
 
@@ -61,11 +67,11 @@ fun GlassChoiceChip(label: String, selected: Boolean, onClick: () -> Unit, modif
 fun GlassSegmentedMenu(options: List<String>, selectedIndex: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier, tagPrefix: String = "segmented_tab") {
     // Tabs share the width when each gets at least 80dp; otherwise the row scrolls and every label keeps its full width.
     androidx.compose.foundation.layout.BoxWithConstraints(
-        modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(Immersive.Glass).padding(4.dp),
+        modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(SpecSurface1).padding(4.dp),
     ) {
         val perTab = maxWidth / options.size.coerceAtLeast(1)
         val scrolling = perTab < 62.dp
-        val labelSize = if (perTab < 80.dp) 12.sp else 14.sp
+        val labelSize = if (perTab < 80.dp) 12.sp else 13.sp
         Row(
             (if (scrolling) Modifier.horizontalScroll(androidx.compose.foundation.rememberScrollState()) else Modifier.fillMaxWidth()).selectableGroup(),
             horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -74,15 +80,15 @@ fun GlassSegmentedMenu(options: List<String>, selectedIndex: Int, onSelect: (Int
                 val on = i == selectedIndex
                 Box(
                     (if (scrolling) Modifier else Modifier.weight(1f)).heightIn(min = 48.dp).clip(RoundedCornerShape(24.dp))
-                        .background(if (on) Color.White else Color.Transparent)
+                        .background(if (on) SpecSurface2 else Color.Transparent)
                         .selectable(selected = on, role = Role.Tab, onClick = { onSelect(i) })
                         .testTag("${tagPrefix}_$i"),
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
                         label,
-                        style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = labelSize, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center),
-                        color = if (on) Immersive.Ink else Color.White,
+                        style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = labelSize, fontWeight = FontWeight.Medium, textAlign = TextAlign.Center),
+                        color = if (on) Color.White else Color.White.copy(alpha = 0.64f),
                         maxLines = 1,
                         softWrap = false,
                         modifier = Modifier.padding(horizontal = if (scrolling) 18.dp else 2.dp),
@@ -96,8 +102,8 @@ fun GlassSegmentedMenu(options: List<String>, selectedIndex: Int, onSelect: (Int
 /** Filled glass text field with a placeholder; no outline. */
 @Composable
 fun GlassTextField(value: String, onValueChange: (String) -> Unit, placeholder: String, modifier: Modifier = Modifier, maxLines: Int = 3, tag: String? = null) {
-    Box(modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Immersive.Glass).padding(horizontal = 16.dp, vertical = 14.dp)) {
-        if (value.isEmpty()) Text(placeholder, style = TextStyle(fontSize = 16.sp), color = Color.White.copy(alpha = 0.65f))
+    Box(modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(SpecSurface2).padding(horizontal = 16.dp, vertical = 14.dp)) {
+        if (value.isEmpty()) Text(placeholder, style = TextStyle(fontSize = 16.sp), color = Color.White.copy(alpha = 0.7f))
         BasicTextField(
             value = value, onValueChange = onValueChange, maxLines = maxLines,
             textStyle = TextStyle(fontSize = 16.sp, lineHeight = 22.sp, color = Color.White),
@@ -111,7 +117,7 @@ fun GlassTextField(value: String, onValueChange: (String) -> Unit, placeholder: 
 @Composable
 fun GlassListRow(title: String, onClick: () -> Unit, tag: String, modifier: Modifier = Modifier, value: String? = null, trailing: (@Composable () -> Unit)? = null) {
     Row(
-        modifier.fillMaxWidth().heightIn(min = 64.dp).clip(RoundedCornerShape(22.dp))
+        modifier.fillMaxWidth().heightIn(min = 64.dp).clip(RoundedCornerShape(16.dp))
             .background(Brush.verticalGradient(listOf(Color(0xFF0B1020).copy(alpha = 0.74f), Color(0xFF0B1020).copy(alpha = 0.64f))))
             .pressScale(onClick).testTag(tag).padding(horizontal = 18.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -136,15 +142,15 @@ val LocalInsideGlass = androidx.compose.runtime.staticCompositionLocalOf { false
 fun GlassPanel(
     modifier: Modifier = Modifier,
     onClick: (() -> Unit)? = null,
-    contentPadding: androidx.compose.ui.unit.Dp = 18.dp,
+    contentPadding: androidx.compose.ui.unit.Dp = 16.dp,
     @Suppress("UNUSED_PARAMETER") surfaceColors: List<Color>? = null,
     content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit,
 ) {
     val nested = LocalInsideGlass.current
-    val shape = RoundedCornerShape(26.dp)
+    val shape = RoundedCornerShape(16.dp)
     Column(
         modifier.fillMaxWidth()
-            .then(if (nested) Modifier else Modifier.clip(shape).background(Brush.verticalGradient(listOf(Color(0xFF0B1020).copy(alpha = 0.74f), Color(0xFF0B1020).copy(alpha = 0.64f)))))
+            .then(if (nested) Modifier else Modifier.clip(shape).background(SpecSurface1).border(1.dp, Color.White.copy(alpha = 0.08f), shape))
             .then(if (onClick != null) Modifier.pressScale(onClick) else Modifier)
             .padding(if (nested) 0.dp else contentPadding),
         verticalArrangement = Arrangement.spacedBy(12.dp),

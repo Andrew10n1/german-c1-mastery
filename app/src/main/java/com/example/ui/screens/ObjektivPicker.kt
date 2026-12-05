@@ -204,7 +204,7 @@ fun ObjektivPicker(
         }
         if (selected.isNotEmpty()) {
             Spacer(Modifier.size(8.dp))
-            Text("GEWÄHLT", style = DaylightLabel, color = b.TextSecondary.copy(alpha = 0.6f))
+            Text("GEWÄHLT", style = DaylightLabel, color = b.TextSecondary.copy(alpha = 0.8f))
             Spacer(Modifier.size(10.dp))
             Row(
                 modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).testTag("objektiv_chosen"),

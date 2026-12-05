@@ -529,14 +529,12 @@ private fun WordMeaningReadyContent(
                     }
                     // Hear the word: German TTS, same controller family as the dialogues
                     if (onSpeakWord != null) {
-                        Box(
-                            modifier = Modifier
-                                .heightIn(min = 48.dp)
-                                .clickable { onSpeakWord(meaning.lemma) },
-                            contentAlignment = Alignment.Center
-                        ) {
-                            DsPill(text = "🔊 Wort anhören", mood = DsMood.NEUTRAL)
-                        }
+                        com.example.ui.ds.AppButton(
+                            text = "Wort anhören",
+                            onClick = { onSpeakWord(meaning.lemma) },
+                            style = com.example.ui.ds.AppButtonStyle.Tertiary,
+                            fullWidth = false
+                        )
                     }
                     if (state.saved) {
                         DsPill(text = "In deinem Wortschatz ✓", mood = DsMood.SUCCESS)

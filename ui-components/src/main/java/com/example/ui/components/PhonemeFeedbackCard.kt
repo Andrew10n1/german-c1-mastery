@@ -341,7 +341,7 @@ fun PhonemeFeedbackVisualCard(
         modifier = modifier
             .fillMaxWidth()
             .testTag("phoneme_feedback_card"),
-        shape = RoundedCornerShape(28.dp),
+        shape = RoundedCornerShape(16.dp),
         color = com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.08f)
     ) {
         Column(

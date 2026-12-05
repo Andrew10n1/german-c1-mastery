@@ -18,6 +18,9 @@ import com.example.ui.theme.LocalVibePalette
 import com.example.domain.engine.ExamSimulationEngine
 import com.example.domain.engine.PlacementEngine
 import com.example.domain.model.C1Pillar
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeUp
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -129,6 +132,27 @@ class LaneNShotTest : ScreenCoverageBase() {
         }
         settle()
         shot("lane_n_bibliothek_empty_390")
+    }
+
+    /** Fixture: a 200+ word Musterantwort in ImmersiveSheet, before and after a swipe, to prove the sheet scrolls. */
+    @Test fun musterantwortSheetScrolls() = runTestBlock {
+        val raw = java.io.File("src/main/assets/c1_schreiben_tasks_instinct.json").readText()
+        val arr = org.json.JSONArray(raw)
+        val model = (0 until arr.length()).map { arr.getJSONObject(it).optString("modelAnswer") }.first { it.split(" ").size >= 200 }
+        compose.setContent {
+            GermanC1Theme {
+                androidx.compose.foundation.layout.Box(Modifier.fillMaxSize()) {
+                    com.example.ui.ds.ImmersiveSheet(true, "Musterantwort", {}, "schreiben_sheet_model") {
+                        androidx.compose.material3.Text(model, color = androidx.compose.ui.graphics.Color.White)
+                    }
+                }
+            }
+        }
+        settle()
+        shot("lane_n_musterantwort_sheet_top_390")
+        compose.onNodeWithTag("schreiben_sheet_model").performTouchInput { swipeUp() }
+        settle()
+        shot("lane_n_musterantwort_sheet_scrolled_390")
     }
 
     @Test fun studioInSitu() = runTestBlock {

@@ -152,27 +152,30 @@ fun StudioScreen(
                 )
                 // Coach and Profil moved out of the tool list into the header (2 Dec 2026).
                 Row(
-                    modifier = Modifier.align(Alignment.TopEnd).offset(x = (-12).dp, y = 38.dp),
+                    modifier = Modifier.align(Alignment.TopEnd).offset(x = (-12).dp, y = 28.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    com.example.ui.ds.AppButton(
-                        text = "Coach",
-                        onClick = onOpenCoach,
-                        style = com.example.ui.ds.AppButtonStyle.Tertiary,
-                        fullWidth = false,
-                        tag = "studio_tool_coach"
-                    )
-                    com.example.ui.ds.AppButton(
-                        text = "Profil",
-                        onClick = onOpenProfile,
-                        style = com.example.ui.ds.AppButtonStyle.Tertiary,
-                        fullWidth = false,
-                        tag = "studio_tool_profile"
-                    )
+                    Box(Modifier.padding(start = 8.dp).clip(RoundedCornerShape(24.dp)).background(Color(0xFF0B1020).copy(alpha = 0.55f))) {
+                        com.example.ui.ds.AppButton(
+                            text = "Coach",
+                            onClick = onOpenCoach,
+                            style = com.example.ui.ds.AppButtonStyle.Tertiary,
+                            fullWidth = false,
+                            tag = "studio_tool_coach"
+                        )
+                    }
+                    Box(Modifier.padding(start = 8.dp).clip(RoundedCornerShape(24.dp)).background(Color(0xFF0B1020).copy(alpha = 0.55f))) {
+                        com.example.ui.ds.AppButton(
+                            text = "Profil",
+                            onClick = onOpenProfile,
+                            style = com.example.ui.ds.AppButtonStyle.Tertiary,
+                            fullWidth = false,
+                            tag = "studio_tool_profile"
+                        )
+                    }
                 }
             }
             Column(modifier = Modifier.padding(horizontal = 18.dp)) {
-                StudioOrbitScene(modifier = Modifier.fillMaxWidth().height(150.dp), backdrop = false)
                 Text(
                     text = "DEIN LERNWERKZEUG",
                     style = DaylightLabel,
@@ -311,13 +314,13 @@ private fun SkillBand(
             modifier = Modifier
                 .align(Alignment.TopEnd)
                 .offset(x = (-18).dp, y = titleY)
-                .heightIn(min = 32.dp)
-                .clip(RoundedCornerShape(18.dp))
-                .background(com.example.ui.ds.PaletteB.ElevatedSurface) // filled, no outline ghost (Lane O pass 3)
-                .padding(horizontal = 13.dp, vertical = 7.dp),
+                .heightIn(min = 40.dp)
+                .clip(RoundedCornerShape(20.dp))
+                .background(Color(0xFF0B1020).copy(alpha = 0.88f)) // solid scrim over the photo
+                .padding(horizontal = 16.dp, vertical = 9.dp),
             contentAlignment = Alignment.Center
         ) {
-            Text(text = tag, style = DaylightLabel.copy(letterSpacing = 0.sp), color = ivory)
+            Text(text = tag, style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 13.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold), color = Color.White)
         }
     }
 }

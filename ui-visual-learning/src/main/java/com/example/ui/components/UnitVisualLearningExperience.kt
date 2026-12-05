@@ -110,11 +110,19 @@ fun UnitVisualLearningExperience(
                         total = steps.size,
                         ivory = ivory
                     )
-                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-                        if (safeIndex > 0) com.example.ui.ds.DsButton(text = "Zurück", onClick = { stepIndex = safeIndex - 1; onPageChanged() }, tone = com.example.ui.ds.DsButtonTone.Text) else androidx.compose.foundation.layout.Spacer(Modifier)
-                        com.example.ui.ds.DsButton(
+                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                        if (safeIndex > 0) {
+                            com.example.ui.ds.AppButton(
+                                text = "Zurück",
+                                onClick = { stepIndex = safeIndex - 1; onPageChanged() },
+                                modifier = Modifier.weight(1f),
+                                style = com.example.ui.ds.AppButtonStyle.Secondary
+                            )
+                        }
+                        com.example.ui.ds.AppButton(
                             text = if (safeIndex < steps.lastIndex) "Nächste Idee" else "Zum Vergleich",
                             tag = "visual_next_idea",
+                            modifier = Modifier.weight(1f),
                             onClick = {
                                 if (safeIndex < steps.lastIndex) {
                                     stepIndex = safeIndex + 1
@@ -321,9 +329,8 @@ private fun ConceptStage(
     total: Int,
     ivory: com.example.ui.theme.VibePalette
 ) {
-    val focus = step.nodes.getOrNull(highlightIndex.coerceIn(0, (step.nodes.size - 1).coerceAtLeast(0))).orEmpty()
     Box(Modifier.fillMaxWidth().testTag("concept_stage")) {
-        Column(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(18.dp), horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
+        Column(Modifier.fillMaxWidth().heightIn(min = 560.dp).padding(vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(18.dp, androidx.compose.ui.Alignment.CenterVertically), horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 repeat(total) { i ->
                     androidx.compose.foundation.layout.Box(
@@ -333,18 +340,17 @@ private fun ConceptStage(
                     )
                 }
             }
+            Text("${position + 1} / $total", style = MaterialTheme.typography.labelMedium, color = ivory.textSecondary)
             ConceptDrawing(
                 diagramType = deck.diagramType,
                 nodeCount = step.nodes.size.coerceAtLeast(2),
                 highlightIndex = highlightIndex,
                 accent = com.example.ui.ds.PaletteB.AccentVioletLight,
                 ink = com.example.ui.ds.DaylightColors.Ivory,
-                height = 340.dp
+                height = 200.dp,
+                labels = step.nodes
             )
-            if (focus.isNotBlank()) {
-                Text(focus, style = MaterialTheme.typography.headlineLarge.copy(fontFamily = com.example.ui.ds.InstrumentSerifFamily, fontWeight = FontWeight.Bold), color = ivory.textPrimary, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
-            }
-            Text(step.caption.substringBefore(";").take(70), style = MaterialTheme.typography.bodyMedium, color = ivory.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+            Text(step.caption.substringBefore(";"), style = MaterialTheme.typography.bodyLarge, color = ivory.textSecondary, maxLines = 4, overflow = TextOverflow.Ellipsis, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
         }
     }
 }

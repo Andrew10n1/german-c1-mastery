@@ -837,9 +837,9 @@ fun PodcastPlayerCard(
                     ) {
                         Box(
                             modifier = Modifier
-                                .size(76.dp)
-                                .clip(androidx.compose.foundation.shape.CircleShape)
-                                .background(com.example.ui.ds.PaletteB.AccentVioletLight)
+                                .size(56.dp)
+                                .clip(androidx.compose.foundation.shape.RoundedCornerShape(12.dp))
+                                .background(androidx.compose.ui.graphics.Color(0xFF8B7CF6))
                                 .clickable(role = Role.Button) {
                                     if (!isActive && restoredPositionMs > 0) {
                                         audioController.playPodcastFrom(episode, restoredPositionMs)
@@ -852,10 +852,8 @@ fun PodcastPlayerCard(
                                 .testTag("podcast_play_pause_circle"),
                             contentAlignment = Alignment.Center
                         ) {
-                            Canvas(modifier = Modifier.size(26.dp)) {
-                                val c = androidx.compose.ui.graphics.Color(
-                                    palette.imprintStageBg.value
-                                )
+                            Canvas(modifier = Modifier.size(20.dp)) {
+                                val c = androidx.compose.ui.graphics.Color(0xFF0B0F1E)
                                 if (isPlaying) {
                                     val barW = size.width * 0.22f
                                     val gap = size.width * 0.18f

@@ -131,9 +131,7 @@ private fun accentFor(tag: String): SkillAccent = when {
             .clickable(onClick = onClick).heightIn(min = 88.dp).padding(horizontal = 18.dp),
         verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
     ) {
-        Box(Modifier.size(54.dp).clip(androidx.compose.foundation.shape.CircleShape).background(androidx.compose.ui.graphics.Brush.linearGradient(listOf(ac.deep, ac.bright))), contentAlignment = androidx.compose.ui.Alignment.Center) {
-            androidx.compose.material3.Icon(icon, contentDescription = null, tint = androidx.compose.ui.graphics.Color.White, modifier = Modifier.size(28.dp))
-        }
+        androidx.compose.material3.Icon(icon, contentDescription = null, tint = ac.glow, modifier = Modifier.size(28.dp))
         androidx.compose.foundation.layout.Spacer(Modifier.width(16.dp))
         Column {
             Text(title, style = daylightSerif(24.sp).copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold), color = PaletteB.TextPrimary)
@@ -359,7 +357,7 @@ private fun GSchreiben(mock: GoetheMock, initialSub: String? = null) {
                     Fold("Checkliste für dich", "goethe_s1_fold_checklist") {
                         t.checklist.forEach { Text(it, style = Body, color = PaletteB.TextSecondary) }
                         Spacer(Modifier.height(6.dp))
-                        Text(t.checklistNoteDe, style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp), color = PaletteB.TextSecondary.copy(alpha = 0.65f))
+                        Text(t.checklistNoteDe, style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp), color = PaletteB.TextSecondary.copy(alpha = 0.8f))
                     }
                     Spacer(Modifier.height(12.dp))
                 }

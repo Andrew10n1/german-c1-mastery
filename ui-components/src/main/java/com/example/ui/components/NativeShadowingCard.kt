@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import androidx.compose.ui.unit.dp
 import com.example.domain.model.userFacingGerman
 import android.Manifest
 import android.content.pm.PackageManager
@@ -38,6 +39,8 @@ import com.example.data.settings.contentDataStore
 import com.example.domain.engine.ShadowingCoverageScorer
 import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsGhostAction
+import com.example.ui.ds.AppButton
+import com.example.ui.ds.AppButtonStyle
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsPill
@@ -189,10 +192,10 @@ fun NativeShadowingCard(
                         },
                         modifier = Modifier.weight(1f)
                     )
-                    DsGlowButton(
+                    AppButton(
                         text = "Transkript zeigen",
-                        icon = com.example.ui.icons.AppIcon.LISTENING,
-                        mood = DsMood.SECONDARY,
+                        leading = { com.example.ui.components.ThemeIcon(icon = com.example.ui.icons.AppIcon.LISTENING, size = 18.dp) },
+                        style = AppButtonStyle.Secondary,
                         onClick = { transcriptRevealed = true },
                         modifier = Modifier.weight(1f)
                     )
@@ -224,10 +227,10 @@ fun NativeShadowingCard(
                         },
                         modifier = Modifier.weight(1f)
                     )
-                    DsGlowButton(
+                    AppButton(
                         text = if (speech.isListening) "Aufnahme stoppen" else "Selbst sprechen",
-                        icon = com.example.ui.icons.AppIcon.SPEAK,
-                        mood = DsMood.SECONDARY,
+                        leading = { com.example.ui.components.ThemeIcon(icon = com.example.ui.icons.AppIcon.SPEAK, size = 18.dp) },
+                        style = AppButtonStyle.Secondary,
                         onClick = {
                             when {
                                 speech.isListening -> speech.stopListening()
@@ -256,10 +259,10 @@ fun NativeShadowingCard(
                         onClick = { if (!modelDownloading) showModelDownloadConfirmation = true }
                     )
                 } else {
-                    DsGlowButton(
+                    AppButton(
                         text = if (localAsrState.isRecording) "Lokale Aufnahme stoppen" else "Lokal sprechen",
-                        icon = com.example.ui.icons.AppIcon.SPEAK,
-                        mood = DsMood.SECONDARY,
+                        leading = { com.example.ui.components.ThemeIcon(icon = com.example.ui.icons.AppIcon.SPEAK, size = 18.dp) },
+                        style = AppButtonStyle.Secondary,
                         onClick = {
                             when {
                                 localAsrState.isRecording -> localAsr.stop()
