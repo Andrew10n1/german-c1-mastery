@@ -422,7 +422,7 @@ private fun GSprechen(mock: GoetheMock) {
             Spacer(Modifier.height(8.dp))
             Text(t.instructionDe, style = Body, color = PaletteB.TextPrimary)
             Spacer(Modifier.height(8.dp))
-            Text("Sprich über: ${t.contentPoints.joinToString(", ")}", style = Body, color = PaletteB.TextSecondary)
+            Text("Sprechen Sie über: ${t.contentPoints.joinToString(", ")}", style = Body, color = PaletteB.TextSecondary)
         }
         GBody(t.authorship, tag = "goethe_sp2_authorship", dim = true)
     }
