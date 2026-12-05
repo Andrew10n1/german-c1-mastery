@@ -237,8 +237,8 @@ class CoachFeedbackPolicyTest {
         assertEquals(mapOf(C1SkillDomain.SPEAKING to 61), decoded.skillScores)
         assertEquals(listOf(C1SkillDomain.SPEAKING), decoded.assessedSkills)
         assertEquals(1, decoded.plan.size)
-        assertEquals("aktion  jetzt", decoded.feedback.action)
-        assertEquals("nächste  Schritt", decoded.nextSessionSummaryDe)
+        assertEquals("aktion   jetzt", decoded.feedback.action)
+        assertEquals("nächste   Schritt", decoded.nextSessionSummaryDe)
     }
 
     @Test
