@@ -1,6 +1,8 @@
 package com.example.ui.screens
 
 import androidx.compose.foundation.background
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -329,7 +331,7 @@ internal fun HeuteCover(
                 com.example.ui.ds.AppButton(
                     text = actionLabel,
                     onClick = onAction,
-                    trailingIcon = androidx.compose.material.icons.Icons.AutoMirrored.Rounded.ArrowForward,
+                    trailingIcon = Icons.AutoMirrored.Rounded.ArrowForward,
                     tag = "start_session_btn"
                 )
             }

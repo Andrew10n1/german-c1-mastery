@@ -46,13 +46,24 @@ class SessionPlayerTransitionsTest {
 
     // --- coverHeroSentence (29 Nov 2026, weakness-led session cover) ---
 
-    @Test fun `cover hero is the module first slide micro-example`() {
+    @Test fun `cover hero is the module first slide micro-example when the beat has no own text`() {
+        val beat = coverBeat()
+        assertEquals(
+            "Die Reform hätte längst kommen müssen.",
+            SessionPlayerTransitions.coverHeroSentence(
+                beat,
+                coverModule(microExampleDe = "Die Reform hätte längst kommen müssen.")
+            )
+        )
+    }
+
+    @Test fun `cover hero prefers the beat passage over a pillar-matched module`() {
         val beat = coverBeat(
             passage = coverPassage("Erster Satz des Textes. Zweiter Satz folgt."),
             mission = coverMission("Höre genau hin und notiere die Kernaussage.")
         )
         assertEquals(
-            "Die Reform hätte längst kommen müssen.",
+            "Erster Satz des Textes.",
             SessionPlayerTransitions.coverHeroSentence(
                 beat,
                 coverModule(microExampleDe = "Die Reform hätte längst kommen müssen.")

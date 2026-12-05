@@ -5882,7 +5882,7 @@
   },
   "s4-argument": {
    "unitId": "s4-argument",
-   "modelTitle": "4-Säulen-Argumentationsarchitektur",
+   "modelTitle": "Argumentationsarchitektur in drei Schritten",
    "diagramType": "SCALE",
    "visualHook": "C1-Argumentation hat vier feste Stockwerke: These → Belege (mit Quelle) → Konzessiver Einwand + Antwort → Revisionsbedingung.",
    "steps": [
