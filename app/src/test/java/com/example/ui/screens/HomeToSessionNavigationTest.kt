@@ -38,6 +38,16 @@ import org.robolectric.annotation.GraphicsMode
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class HomeToSessionNavigationTest : BeatShotTestBase() {
 
+    /** Settles and polls [condition]; returns as soon as it holds instead of burning the remaining iterations. */
+    private fun pollUntil(maxIterations: Int, sleepMs: Long = 120L, condition: () -> Boolean): Boolean {
+        repeat(maxIterations) {
+            settle()
+            if (condition()) return true
+            if (sleepMs > 0L) Thread.sleep(sleepMs)
+        }
+        return condition()
+    }
+
     @Test
     fun firstInstallStartOpensSessionThroughNavHost() {
         val db = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java)
@@ -56,65 +66,37 @@ class HomeToSessionNavigationTest : BeatShotTestBase() {
         }
         // 2 Dec 2026 (redesign merge): first install opens on the skippable
         // SonareWelcomeScreen — dismiss it to reach home.
-        repeat(60) {
-            settle()
-            Thread.sleep(120)
-            if (compose.onAllNodesWithTag("sonare_welcome_start").fetchSemanticsNodes().isNotEmpty()) return@repeat
-        }
+        pollUntil(60) { compose.onAllNodesWithTag("sonare_welcome_start").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithTag("sonare_welcome_start").performClick()
         // 3 Dec 2026 (Instinct, lane I): new installs now see Dein Deutsch after the welcome;
         // "Später" (flow_skip) leaves it and reaches home.
-        repeat(40) {
-            settle()
-            Thread.sleep(120)
-            if (compose.onAllNodesWithTag("flow_skip").fetchSemanticsNodes().isNotEmpty()) return@repeat
-        }
+        pollUntil(40) { compose.onAllNodesWithTag("flow_skip").fetchSemanticsNodes().isNotEmpty() }
         if (compose.onAllNodesWithTag("flow_skip").fetchSemanticsNodes().isNotEmpty()) {
             compose.onNodeWithTag("flow_skip").performClick()
         }
         // Wait for startup seeding + the control-state flow past its 120ms debounce.
-        repeat(60) {
-            settle()
-            Thread.sleep(120)
-            if (compose.onAllNodesWithTag("start_session_btn").fetchSemanticsNodes().isNotEmpty()) return@repeat
-        }
+        pollUntil(60) { compose.onAllNodesWithTag("start_session_btn").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithTag("start_session_btn").assertExists()
         shot("nav_first_install_home")
         compose.onNodeWithTag("start_session_btn").performClick()
         // startSessionWithDuration -> prepareNewSession -> onReady -> navigate("session?startIndex=0")
         // 2 Dec 2026 (redesign): the session opens on a cover interstitial
         // (session_cover) whose Beginnen button starts the beat chrome.
-        repeat(60) {
-            settle()
-            Thread.sleep(120)
-            if (compose.onAllNodesWithTag("session_cover_begin").fetchSemanticsNodes().isNotEmpty() ||
+        pollUntil(60) {
+            compose.onAllNodesWithTag("session_cover_begin").fetchSemanticsNodes().isNotEmpty() ||
                 compose.onAllNodesWithTag("session_progress_bar").fetchSemanticsNodes().isNotEmpty()
-            ) return@repeat
         }
         if (compose.onAllNodesWithTag("session_cover_begin").fetchSemanticsNodes().isNotEmpty()) {
             compose.onNodeWithTag("session_cover_begin").performClick()
         }
-        var navigated = false
-        repeat(60) {
-            settle()
-            Thread.sleep(120)
-            if (compose.onAllNodesWithTag("session_progress_bar").fetchSemanticsNodes().isNotEmpty()) {
-                navigated = true
-                return@repeat
-            }
-        }
+        val navigated = pollUntil(60) { compose.onAllNodesWithTag("session_progress_bar").fetchSemanticsNodes().isNotEmpty() }
         if (!navigated) {
             System.err.println("NAV DEBUG tree:\n" + compose.onRoot().printToString().take(4000))
         }
         // Destination proof: the stable session markers the worker keeps.
         compose.onNodeWithTag("session_progress_bar").assertExists()
-        var headerFound = false
-        repeat(20) {
-            settle()
-            if (compose.onAllNodesWithText("TEIL 1 /", substring = true).fetchSemanticsNodes().isNotEmpty()) {
-                headerFound = true
-                return@repeat
-            }
+        val headerFound = pollUntil(20, sleepMs = 0L) {
+            compose.onAllNodesWithText("TEIL 1 /", substring = true).fetchSemanticsNodes().isNotEmpty()
         }
         if (!headerFound) {
             System.err.println("HEADER DEBUG tree:\n" + compose.onRoot().printToString().take(4000))

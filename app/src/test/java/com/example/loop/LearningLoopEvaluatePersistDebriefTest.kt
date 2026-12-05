@@ -65,6 +65,12 @@ class LearningLoopEvaluatePersistDebriefTest {
 
     private fun wrongIndex(item: C1QuizItem): Int = (item.correctIndex + 1) % item.options.size
 
+    /** Spins until the wall clock has moved on by at least 1 ms, so later timestamps are strictly greater without a fixed sleep. */
+    private fun awaitNextClockMillis() {
+        val t = System.currentTimeMillis()
+        while (System.currentTimeMillis() <= t) { /* spin */ }
+    }
+
     private suspend fun answer(item: C1QuizItem, correct: Boolean) {
         val index = if (correct) item.correctIndex else wrongIndex(item)
         controller.recordQuizAnswer(item, index, isCorrect = correct, responseTimeMs = 4_000L)
@@ -76,7 +82,7 @@ class LearningLoopEvaluatePersistDebriefTest {
     fun evaluate_accuracyAndScoreFollowTheAnswersGiven() = runBlocking {
         controller.ensureInitialized()
         val start = System.currentTimeMillis()
-        Thread.sleep(5)
+        awaitNextClockMillis()
         val quiz = items(4)
         answer(quiz[0], true)
         answer(quiz[1], false)
@@ -99,9 +105,9 @@ class LearningLoopEvaluatePersistDebriefTest {
         val earlier = items(2)
         answer(earlier[0], false)
         answer(earlier[1], false)
-        Thread.sleep(5)
+        awaitNextClockMillis()
         val start = System.currentTimeMillis()
-        Thread.sleep(5)
+        awaitNextClockMillis()
         answer(items(1, skip = 2).single(), true)
 
         val summary = controller.concludeDailyStintAndAdapt(
@@ -133,7 +139,7 @@ class LearningLoopEvaluatePersistDebriefTest {
     fun evaluate_sessionWithoutAnswersClaimsNoScore() = runBlocking {
         controller.ensureInitialized()
         val start = System.currentTimeMillis()
-        Thread.sleep(5)
+        awaitNextClockMillis()
 
         val summary = controller.concludeDailyStintAndAdapt(
             completedSectorsCount = 0, nextStintOffset = 1,
@@ -179,7 +185,7 @@ class LearningLoopEvaluatePersistDebriefTest {
         controller.ensureInitialized()
         val dao = db.diagnosticDao()
         val start = System.currentTimeMillis()
-        Thread.sleep(5)
+        awaitNextClockMillis()
         val quiz = items(3)
         quiz.forEach { answer(it, true) }
         controller.concludeDailyStintAndAdapt(
@@ -222,7 +228,7 @@ class LearningLoopEvaluatePersistDebriefTest {
     fun debrief_carriesTheSessionIdentityAndRealScores() = runBlocking {
         controller.ensureInitialized()
         val start = System.currentTimeMillis()
-        Thread.sleep(5)
+        awaitNextClockMillis()
         items(3).forEach { answer(it, false) }
 
         val debrief = checkNotNull(
@@ -241,7 +247,7 @@ class LearningLoopEvaluatePersistDebriefTest {
     fun debrief_correctAnswersAreScoredAsCorrect() = runBlocking {
         controller.ensureInitialized()
         val start = System.currentTimeMillis()
-        Thread.sleep(5)
+        awaitNextClockMillis()
         items(3).forEach { answer(it, true) }
 
         val debrief = checkNotNull(
@@ -258,7 +264,7 @@ class LearningLoopEvaluatePersistDebriefTest {
     fun debrief_withoutEvidenceInventsNoSkillAssessment() = runBlocking {
         controller.ensureInitialized()
         val start = System.currentTimeMillis()
-        Thread.sleep(5)
+        awaitNextClockMillis()
         val debrief = checkNotNull(
             controller.concludeDailyStintAndAdapt(
                 completedSectorsCount = 0, nextStintOffset = 1,
@@ -275,7 +281,7 @@ class LearningLoopEvaluatePersistDebriefTest {
     fun continue_wrongAnswersLeaveUnresolvedMistakesAndAPlan() = runBlocking {
         controller.ensureInitialized()
         val start = System.currentTimeMillis()
-        Thread.sleep(5)
+        awaitNextClockMillis()
         items(4).forEach { answer(it, false) }
 
         val summary = controller.concludeDailyStintAndAdapt(
