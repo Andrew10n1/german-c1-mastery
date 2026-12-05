@@ -1,6 +1,6 @@
 {
  "id": "c1_hoeren_practice_pool",
- "format": "Multiple Choice a/b/c, Übungsitems zu den 9 Lane-S-Passagen (Goethe C1 Hören Aufgabe 2 Stil)",
+ "format": "Multiple Choice a/b/c, Übungsitems zu den 14 Lane-S-Passagen (Goethe C1 Hören Aufgabe 2 Stil)",
  "labels": {
   "items": "Fragen und Optionen geschrieben von Instinct, nicht von Menschen geprüft",
   "audio": "Audio geprüft per Spracherkennungs-Abgleich, nicht von Menschen angehört"
@@ -970,7 +970,292 @@
      "evidence": "Beispiel: Modell der OhmyNews"
     }
    ]
+  },
+  {
+   "passage_id": "Chruschtschowka_p004",
+   "article": "Chruschtschowka",
+   "source": "https://de.wikipedia.org/wiki/Chruschtschowka",
+   "revid": 271658670,
+   "audio_file_in_lane_S_bundle": "pas/Chruschtschowka_p004.mp3",
+   "audio_source": "https://commons.wikimedia.org/wiki/File:De-Chruschtschowka-article.ogg",
+   "text_licence": "CC BY-SA 4.0",
+   "audio_licence": "CC BY-SA 3.0 (Commons)",
+   "asr_match": 0.75,
+   "items": [
+    {
+     "n": 1,
+     "question": "Welches Baumaterial wird für Chruschtschowkas meist verwendet?",
+     "options": {
+      "a": "Betonfertigteilplatten",
+      "b": "Holz",
+      "c": "Naturstein"
+     },
+     "answer": "a",
+     "evidence": "meist Betonfertigteilplatten"
+    },
+    {
+     "n": 2,
+     "question": "Warum waren die Häuser nach dem Text nicht besonders komfortabel?",
+     "options": {
+      "a": "Sie wurden nur für wenige Monate genutzt.",
+      "b": "Sie waren aus Kostengründen billig gebaut, mit wenig Dämmung und ohne Aufzug.",
+      "c": "Sie standen alle in kleinen Dörfern ohne Anschluss."
+     },
+     "answer": "b",
+     "evidence": "Die Häuser verfügen über keinen Aufzug"
+    },
+    {
+     "n": 3,
+     "question": "Wann begann man mit dem Bau der ersten Chruschtschowkas?",
+     "options": {
+      "a": "In den 1980er Jahren",
+      "b": "Ende der 1950er Jahre",
+      "c": "In den 1930er Jahren"
+     },
+     "answer": "b",
+     "evidence": "Die ersten Chruschtschowkas entstanden 1958"
+    },
+    {
+     "n": 4,
+     "question": "Warum gelten viele heute noch genutzte Chruschtschowkas als problematisch?",
+     "options": {
+      "a": "Weil sie ihre geplante Nutzungsdauer von etwa 20 Jahren deutlich überschritten haben.",
+      "b": "Weil sie viel zu groß für die Familien sind.",
+      "c": "Weil es inzwischen zu viele Aufzüge gibt."
+     },
+     "answer": "a",
+     "evidence": "Nutzungsdauer jeweils nur etwa 20 Jahre betragen sollte"
+    }
+   ]
+  },
+  {
+   "passage_id": "Dialektische_Aufhebung_p006",
+   "article": "Dialektische Aufhebung",
+   "source": "https://de.wikipedia.org/wiki/Dialektische Aufhebung",
+   "revid": 267690673,
+   "audio_file_in_lane_S_bundle": "pas/Dialektische_Aufhebung_p006.mp3",
+   "audio_source": "https://commons.wikimedia.org/wiki/File:De-Dialektische Aufhebung-article.ogg",
+   "text_licence": "CC BY-SA 4.0",
+   "audio_licence": "CC BY-SA 3.0 (Commons)",
+   "asr_match": 0.78,
+   "items": [
+    {
+     "n": 1,
+     "question": "Was postulierte Friedrich Engels im Anschluss an Hegel?",
+     "options": {
+      "a": "Das Gesetz der Gewaltenteilung",
+      "b": "Das Gesetz von Angebot und Nachfrage",
+      "c": "Das Gesetz von der Negation der Negation"
+     },
+     "answer": "c",
+     "evidence": "postulierte Friedrich Engels das Gesetz von der Negation der Negation"
+    },
+    {
+     "n": 2,
+     "question": "Wovon wurde Das Kapital nach dem Text in seinem Aufbau inspiriert?",
+     "options": {
+      "a": "Von Feuerbachs Thesen allein",
+      "b": "Von Hegels Logik",
+      "c": "Von Aristoteles' Poetik"
+     },
+     "answer": "b",
+     "evidence": "Das Kapital ist in seinem Aufbau von Hegels Logik inspiriert"
+    },
+    {
+     "n": 3,
+     "question": "Was betont der Begriff Aufhebung bei Marx im Unterschied zu Hegel?",
+     "options": {
+      "a": "Die menschliche Arbeit als Formung der Welt",
+      "b": "Die Abschaffung jeder Philosophie",
+      "c": "Die innere Selbstbewegung eines Inhalts"
+     },
+     "answer": "a",
+     "evidence": "betont den Aspekt menschlicher Arbeit als Formung der Welt"
+    },
+    {
+     "n": 4,
+     "question": "Was sagt Althusser über die Formulierung vom Kopf auf die Füße stellen?",
+     "options": {
+      "a": "Sie sei die einzige richtige Deutung.",
+      "b": "Sie habe nie jemand verwendet.",
+      "c": "Sie habe zu Missverständnissen geführt."
+     },
+     "answer": "c",
+     "evidence": "zu Missverständnissen führte"
+    }
+   ]
+  },
+  {
+   "passage_id": "Genre-Theorie_p005",
+   "article": "Genre-Theorie",
+   "source": "https://de.wikipedia.org/wiki/Genre-Theorie",
+   "revid": 270892881,
+   "audio_file_in_lane_S_bundle": "pas/Genre-Theorie_p005.mp3",
+   "audio_source": "https://commons.wikimedia.org/wiki/File:De-Genre-Theorie-article.ogg",
+   "text_licence": "CC BY-SA 4.0",
+   "audio_licence": "CC BY-SA 3.0 (Commons)",
+   "asr_match": 0.77,
+   "items": [
+    {
+     "n": 1,
+     "question": "Seit wann hat sich die Genretheorie in der Filmwissenschaft etabliert?",
+     "options": {
+      "a": "Seit den 1990er Jahren",
+      "b": "Seit den 1970er Jahren",
+      "c": "Seit dem 18. Jahrhundert"
+     },
+     "answer": "b",
+     "evidence": "Seit den 1970er Jahren hat er sich"
+    },
+    {
+     "n": 2,
+     "question": "Wie werden Gattung und Genre im Deutschen oft unterschieden?",
+     "options": {
+      "a": "Die Gattung gilt nur für Filme, das Genre nur für Bücher.",
+      "b": "Die Gattung gliedert eher die hohe, das Genre eher die niedere Kunst.",
+      "c": "Es gibt keinen Unterschied zwischen beiden Begriffen."
+     },
+     "answer": "b",
+     "evidence": "Die Gattung gliedert der Tendenz nach die „hohe“ und das Genre die „niedere“ Kunst"
+    },
+    {
+     "n": 3,
+     "question": "Welches Beispiel nennt der Text für typische Genreliteratur?",
+     "options": {
+      "a": "Den Arztroman",
+      "b": "Den Bildungsroman",
+      "c": "Das bürgerliche Trauerspiel"
+     },
+     "answer": "a",
+     "evidence": "Der Arztroman ist beispielsweise typische Genreliteratur"
+    },
+    {
+     "n": 4,
+     "question": "Warum führt der Satz, der nonfiction film sei ein genre, im deutschen Kontext zu Diskussionen?",
+     "options": {
+      "a": "Weil es den Begriff nonfiction im Deutschen nicht gibt.",
+      "b": "Weil Dokumentarfilme verboten sind.",
+      "c": "Weil Genre hier normalerweise als kleinere Einheit verstanden wird."
+     },
+     "answer": "c",
+     "evidence": "weil Genre hier normalerweise als kleinere Einheit verstanden wird"
+    }
+   ]
+  },
+  {
+   "passage_id": "Cupcake_p044",
+   "article": "Cupcake",
+   "source": "https://de.wikipedia.org/wiki/Cupcake",
+   "revid": 262044813,
+   "audio_file_in_lane_S_bundle": "pas/Cupcake_p044.mp3",
+   "audio_source": "https://commons.wikimedia.org/wiki/File:De-Cupcake-article.ogg",
+   "text_licence": "CC BY-SA 4.0",
+   "audio_licence": "CC BY-SA 3.0 (Commons)",
+   "asr_match": 0.82,
+   "items": [
+    {
+     "n": 1,
+     "question": "Was gilt nach dem Text als Auslöser des US-weiten Cupcake-Trends?",
+     "options": {
+      "a": "Ein Kochbuch aus dem Jahr 1796",
+      "b": "Ein Werbespot für Backmischungen",
+      "c": "Eine kurze Szene in der Serie Sex and the City"
+     },
+     "answer": "c",
+     "evidence": "gilt aber als ursächlich dafür"
+    },
+    {
+     "n": 2,
+     "question": "Wie hat sich laut Jennifer Appel die Kundschaft der Magnolia Bakery verändert?",
+     "options": {
+      "a": "Der durchschnittliche Kunde war nun eine junge, auffallend schlanke Frau.",
+      "b": "Es kamen vor allem Kinder.",
+      "c": "Es kamen kaum noch Stammkunden."
+     },
+     "answer": "a",
+     "evidence": "eine junge, auffallend schlanke Frau"
+    },
+    {
+     "n": 3,
+     "question": "Warum war es nach David Sax wesentlich, dass der Trend in New York entstand?",
+     "options": {
+      "a": "Weil dort die meisten Bäckereien der USA stehen.",
+      "b": "Weil New York besonders günstige Zutaten hat.",
+      "c": "Weil dort viele Journalisten leben und die Stadt eine hohe Medienpräsenz hat."
+     },
+     "answer": "c",
+     "evidence": "Die Stadt weist eine hohe Medienpräsenz auf"
+    },
+    {
+     "n": 4,
+     "question": "Wie hat sich das Fernsehen zur selben Zeit verändert?",
+     "options": {
+      "a": "Kochsendungen zielten nur noch auf Gourmets.",
+      "b": "Kochsendungen richteten sich nun an ein Massenpublikum.",
+      "c": "Kochsendungen wurden eingestellt."
+     },
+     "answer": "b",
+     "evidence": "zielten nun auf ein Massenpublikum ab"
+    }
+   ]
+  },
+  {
+   "passage_id": "Christlicher_Verein_Junger_Menschen_p077",
+   "article": "Christlicher Verein Junger Menschen",
+   "source": "https://de.wikipedia.org/wiki/Christlicher Verein Junger Menschen",
+   "revid": 272734542,
+   "audio_file_in_lane_S_bundle": "pas/Christlicher_Verein_Junger_Menschen_p077.mp3",
+   "audio_source": "https://commons.wikimedia.org/wiki/File:De-Christlicher Verein Junger Menschen-article.ogg",
+   "text_licence": "CC BY-SA 4.0",
+   "audio_licence": "CC BY-SA 3.0 (Commons)",
+   "asr_match": 0.85,
+   "items": [
+    {
+     "n": 1,
+     "question": "Wofür steht die Pariser Basis nach dem Text?",
+     "options": {
+      "a": "Für ein Grundsatzpapier, das Christus ins Zentrum der weltweiten Gemeinschaft stellt",
+      "b": "Für eine Bedingung, die jedes Einzelmitglied erfüllen muss",
+      "c": "Für ein Gesetz über Mitgliedsbeiträge"
+     },
+     "answer": "a",
+     "evidence": "dass Christus das Zentrum der als weltweite Gemeinschaft verstandenen Bewegung ist"
+    },
+    {
+     "n": 2,
+     "question": "Was bleibt nach dem Text ausdrücklich den Mitgliedsbewegungen überlassen?",
+     "options": {
+      "a": "Die Entscheidung über die Einzelmitgliedschaft",
+      "b": "Die Wahl des Namens der Weltorganisation",
+      "c": "Die Höhe des Mitgliedsbeitrags"
+     },
+     "answer": "a",
+     "evidence": "dem Ermessen der Mitgliedsbewegungen des Weltbundes überlassen bleibt"
+    },
+    {
+     "n": 3,
+     "question": "Wann wurde der CVJM in Deutschland von Männern auf Menschen umbenannt?",
+     "options": {
+      "a": "Im Jahr 2000",
+      "b": "In den 1920er Jahren",
+      "c": "In den 1970er Jahren"
+     },
+     "answer": "c",
+     "evidence": "in den 1970er Jahren"
+    },
+    {
+     "n": 4,
+     "question": "Was gab es weltweit neben den Männervereinen?",
+     "options": {
+      "a": "Reine Jugendvereine ohne Religion",
+      "b": "Reine Frauenvereine, die sich YWCA nennen",
+      "c": "Gemischte Schulen"
+     },
+     "answer": "b",
+     "evidence": "reine „Frauenvereine“, die sich YWCA nennen"
+    }
+   ]
   }
  ],
- "total_items": 77
+ "total_items": 97
 }
