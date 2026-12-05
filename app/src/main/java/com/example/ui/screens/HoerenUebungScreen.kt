@@ -100,11 +100,7 @@ fun HoerenUebungScreen(
     DisposableEffect(Unit) { onDispose { player[0]?.release(); player[0] = null } }
     fun play(s: HoerenPracticeSet) {
         player[0]?.release()
-        player[0] = runCatching {
-            context.assets.openFd("${HoerenPassageLoader.AUDIO_DIR}/${s.audioFile}").use { fd ->
-                MediaPlayer().apply { setDataSource(fd.fileDescriptor, fd.startOffset, fd.length); prepare(); start() }
-            }
-        }.getOrNull()
+        player[0] = playAssetAudio(context, "${HoerenPassageLoader.AUDIO_DIR}/${s.audioFile}")
     }
 
     val ac = SkillAccent.Hoeren

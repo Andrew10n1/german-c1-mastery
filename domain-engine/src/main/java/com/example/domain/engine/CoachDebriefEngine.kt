@@ -95,7 +95,12 @@ object CoachDebriefEngine {
             val source = observationsBySkill[item.skill].orEmpty()
             source.size >= 2 || source.any { it.recurring }
         }
-        val worst = stableEvidence.minByOrNull { it.scorePercent!! }
+        // A skill is only "worst" when it is actually weak. The plan used to take the
+        // lowest stable skill whatever its score, so a skill at 90% got a "gezielt
+        // ueben" item next to "nicht unnoetig wiederholen" (5 Dec 2026 audit).
+        val worst = stableEvidence.minByOrNull { it.scorePercent!! }?.takeIf {
+            it.scorePercent!! < 70 || it.scorePercent!! < best.scorePercent!! - 5
+        }
         val recurringAcrossSessions = stableEvidence.filter {
             it.recurring && it.scorePercent!! < 70
         }
@@ -106,9 +111,7 @@ object CoachDebriefEngine {
         // A single task can describe today's performance, but it must not be
         // promoted to a persistent skill weakness or mastery decision.
         val strength = "Heute stärkste beobachtete Leistung: ${best.skill.labelDe}: ${best.noteDe.ifBlank { "solide Leistung" }} (${best.scorePercent}%)."
-        val weakness = worst?.takeIf {
-            it.scorePercent!! < 70 || it.scorePercent!! < best.scorePercent!! - 5
-        }?.let {
+        val weakness = worst?.let {
             "${it.skill.labelDe}: ${it.noteDe.ifBlank { "hier gibt es Luft nach oben" }} (${it.scorePercent}%, mehrfach belegt)."
         }
         val pattern = when {
@@ -121,7 +124,12 @@ object CoachDebriefEngine {
         }
         // Correction: the observed mistake stays the source when there is one;
         // otherwise the picked field item gives a concrete typical-error example.
-        val correction = valid.firstOrNull { it.noteDe.isNotBlank() }?.noteDe
+        // The UI shows this under "Grammatisch richtig", so it must be a note from a
+        // weak answer, not praise from a strong one (5 Dec 2026 audit): lowest-scoring
+        // observation with a note, below the 80% line.
+        val correction = valid
+            .filter { it.noteDe.isNotBlank() && it.scorePercent!! < 80 }
+            .minByOrNull { it.scorePercent!! }?.noteDe
             ?: pickedError?.takeIf { it.correctedDe.isNotBlank() }?.let { err ->
                 val explanation = err.explanationFor(profile.registerFor(0))
                 val base = "Statt „${err.typicalErrorDe}“ – richtig: „${err.correctedDe}“"

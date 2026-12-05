@@ -141,4 +141,52 @@ class CoachDebriefEngineEvidenceTest {
         val retrain = disagreed.plan.single { it.kind == CoachPlanKind.RETRAIN_EXPRESSIONS }
         assertTrue(retrain.headlineDe.contains("Abruf"))
     }
+
+    @Test
+    fun strongSkillGetsNoTargetedPracticeNextToSkipMastered() {
+        // Regression (5 Dec 2026, lane G audit): the plan took the lowest stable skill
+        // whatever its score, so a skill at 91% got "gezielt ueben" next to "nicht
+        // unnoetig wiederholen".
+        val debrief = CoachDebriefEngine.build(
+            sessionTitleDe = "Testsession",
+            durationMinutes = 20,
+            observations = listOf(obs(C1SkillDomain.GRAMMAR, 90), obs(C1SkillDomain.GRAMMAR, 92))
+        )
+        assertTrue(debrief.plan.any { it.kind == CoachPlanKind.SKIP_MASTERED })
+        assertTrue(debrief.plan.none { it.kind == CoachPlanKind.TARGETED_SKILL_PRACTICE })
+    }
+
+    @Test
+    fun repeatedMidScoreWithoutWeaknessKeepsDifficultyInsteadOfInventingOne() {
+        // The "Schwierigkeit beibehalten" branch tested worst == null, which could
+        // never be true once stable evidence existed; it is reachable now.
+        val debrief = CoachDebriefEngine.build(
+            sessionTitleDe = "Testsession",
+            durationMinutes = 20,
+            observations = listOf(obs(C1SkillDomain.READING, 75), obs(C1SkillDomain.READING, 75))
+        )
+        assertNull(debrief.feedback.weakness)
+        assertEquals(listOf(CoachPlanKind.HARDER_CONTENT), debrief.plan.map { it.kind })
+    }
+
+    @Test
+    fun correctionNeverQuotesPraiseFromAStrongAnswer() {
+        // Regression (5 Dec 2026, lane G audit): the correction was the first note in
+        // the list, so praise for a 92% answer showed up under "Grammatisch richtig".
+        val debrief = CoachDebriefEngine.build(
+            sessionTitleDe = "Testsession",
+            durationMinutes = 20,
+            observations = listOf(
+                CoachObservation(C1SkillDomain.GRAMMAR, 92, noteDe = "sicher"),
+                CoachObservation(C1SkillDomain.WRITING, 48, noteDe = "Kasus nach wegen falsch")
+            )
+        )
+        assertEquals("Kasus nach wegen falsch", debrief.feedback.correction)
+        val onlyPraise = CoachDebriefEngine.build(
+            sessionTitleDe = "Testsession",
+            durationMinutes = 20,
+            observations = listOf(CoachObservation(C1SkillDomain.GRAMMAR, 92, noteDe = "sicher"))
+        )
+        assertNull(onlyPraise.feedback.correction)
+    }
 }

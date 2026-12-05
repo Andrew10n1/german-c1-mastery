@@ -39,6 +39,21 @@ class ErrorPatternMicroDrillTest {
     }
 
     @Test
+    fun wrongExampleDiffersFromRightExampleOnceAnnotationIsRemoved() {
+        // Regression (5 Dec 2026 audit): the case-government drill showed the same
+        // sentence as "wrong" and "right"; only the "(... + Akkusativ)" note differed,
+        // so the old wrong != right check passed.
+        val diagnoses = listOf("CASE_GOVERNMENT", "WORD_ORDER_KLAMMER", "REGISTER_COLLOCATION", "MOOD_MODALITY", "PARTICIPLE_AGREEMENT")
+            .map { ErrorPatternDiagnosis(it, 2, 2, listOf("a", "b"), "test") }
+        val drills = ErrorPatternEngine.generateMicroDrills(diagnoses)
+        assertEquals(5, drills.size)
+        drills.forEach { drill ->
+            val rightCore = drill.exampleRight.substringBefore(" (").trim()
+            assertTrue(drill.archetypeId, drill.exampleWrong.trim() != rightCore)
+        }
+    }
+
+    @Test
     fun unknownArchetypeDoesNotCrash() {
         val diagnoses = listOf(
             ErrorPatternDiagnosis("UNKNOWN", 1, 1, listOf("x"), "test")

@@ -86,8 +86,8 @@ object ErrorPatternEngine {
     private val MICRO_DRILL_TEMPLATES = mapOf(
         ErrorArchetype.CASE_GOVERNMENT.id to MicroDrillTemplate(
             "Korrigiere die Rektion: Wähle die richtige Präposition mit dem richtigen Kasus.",
-            "Wir haben uns über das Ergebnis geärgert.",
-            "Wir haben uns über das Ergebnis geärgert. („über“ + Akkusativ)",
+            "Wir haben uns über dem Ergebnis geärgert.",
+            "Wir haben uns über das Ergebnis geärgert. („sich ärgern über“ + Akkusativ)",
             "Bilde einen neuen Satz mit „angesichts“ + Genitiv."
         ),
         ErrorArchetype.WORD_ORDER_KLAMMER.id to MicroDrillTemplate(
@@ -98,14 +98,14 @@ object ErrorPatternEngine {
         ),
         ErrorArchetype.REGISTER_COLLOCATION.id to MicroDrillTemplate(
             "Ersetze die umgangssprachliche Wendung durch die passende C1-Kollokation.",
-            "Wir haben das Problem gelöst.",
+            "Wir haben uns das Problem mal kurz angeschaut.",
             "Wir haben das Problem einer kritischen Prüfung unterzogen.",
             "Bilde einen Satz mit „in Betracht ziehen“ im formellen Register."
         ),
         ErrorArchetype.MOOD_MODALITY.id to MicroDrillTemplate(
             "Wähle den korrekten Modus für die indirekte Rede oder die Vermutung.",
-            "Er sagt, dass er die Zahlen geprüft hat.",
-            "Er sagt, er habe die Zahlen geprüft. (Konjunktiv I)",
+            "Er sagte, er hat die Zahlen geprüft.",
+            "Er sagte, er habe die Zahlen geprüft. (Konjunktiv I)",
             "Formuliere eine Vermutung mit „dürfte“ und Begründung."
         ),
         ErrorArchetype.PARTICIPLE_AGREEMENT.id to MicroDrillTemplate(
@@ -343,8 +343,8 @@ object ErrorPatternEngine {
                     },
                     redFlags = listOf(
                         "Verwechslung Genitiv/Dativ nach 'trotz', 'wegen', 'während'",
-                        "Fehlende Genitiv-Endung bei Namen ('trotz Hans' statt 'trotz Hans' / 'trotz des Hans')",
-                        "Falsche Rektion: 'abhängig von' (nicht 'abhängig auf'), 'bestehen aus' (nicht 'bestehen in')"
+                        "Fehlende Genitiv-Endung bei Namen ('wegen Annas Verspätung', nicht 'wegen Anna Verspätung')",
+                        "Falsche Rektion: 'abhängig von' (nicht 'abhängig auf'), 'sich beschränken auf' (nicht 'sich beschränken an')"
                     ),
                     visualDiagramHint = "CASE_GOVERNMENT_MATRIX: Präposition × Kasus × Kontext-Track"
                 )
@@ -525,7 +525,7 @@ object ErrorPatternEngine {
                     },
                     redFlags = listOf(
                         "B2-Verben statt NV-Verbindungen: 'machen', 'tun', 'haben', 'geben'",
-                        "Falsche Präposition: 'bestehen in' (statt 'aus'), 'abhängig auf' (statt 'von')",
+                        "Falsche Präposition: 'warten für' (statt 'auf'), 'abhängig auf' (statt 'von')",
                         "Registerbruch: Umgangssprache in formellem Kontext ('cool', 'geil', 'klappt')"
                     ),
                     visualDiagramHint = "COLLOCATION_NETWORK: NV-Verbindung × Register × Kontext-Track"
