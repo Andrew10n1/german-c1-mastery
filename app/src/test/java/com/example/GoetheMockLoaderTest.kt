@@ -82,4 +82,20 @@ class GoetheMockLoaderTest {
             m.hoerenMc!!.items.forEach { i -> assertTrue(f, m.hoerenMc!!.passages.any { it.id == i.passageId }) }
         }
     }
+
+    @Test fun everyHoerenMockAdaptsToTheExamHoerenPaper() {
+        (GoetheMockLoader.HOEREN_FILES + GoetheMockLoader.HOEREN_FILES_456).forEach { f ->
+            val m = GoetheMockLoader.parse(null, null, text(f))!!
+            val p = GoetheMockLoader.toExamHoerenPaper(m)!!
+            assertEquals(f, 10, p.notes.size)
+            assertEquals(f, 15, p.mcItems.size)
+            assertNotNull(f, p.notesPassage)
+            assertEquals(f, 2, p.mcPassages.size)
+            p.mcItems.forEach { i ->
+                assertTrue(f, i.correctIndex in i.options.indices)
+                assertTrue(f, p.mcPassages.any { it.id == i.passageId })
+            }
+            assertEquals(f, 25, p.mcItems.map { it.id }.toSet().size + p.notes.size)
+        }
+    }
 }

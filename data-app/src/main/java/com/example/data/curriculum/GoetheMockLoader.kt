@@ -114,6 +114,53 @@ object GoetheMockLoader {
     fun isCorrect(answer: String, accepted: List<String>): Boolean =
         normalise(answer).isNotEmpty() && accepted.any { normalise(it) == normalise(answer) }
 
+    /**
+     * The exam simulation's Hören paper from one Hören mock (5 Dec 2026, Instinct, UNCOMPILED until
+     * CI): 2 Aufgaben, 25 items, bundled Spoken-Wikipedia audio. [slot] picks the mock (wraps over
+     * all six files), so the caller can rotate recordings between runs. Null when the file is
+     * missing or has neither task, so the exam falls back to no Hören section.
+     */
+    fun loadExamHoerenPaper(context: Context?, slot: Int): com.example.domain.engine.ExamSimulationEngine.ExamHoerenPaper? {
+        if (context == null) return null
+        val files = HOEREN_FILES + HOEREN_FILES_456
+        val name = files[Math.floorMod(slot, files.size)]
+        val json = runCatching { context.assets.open(name).bufferedReader().use { it.readText() } }
+            .onFailure { Log.w(TAG, "$name unreadable: ${it.message}") }.getOrNull() ?: return null
+        val mock = parse(null, null, json) ?: return null
+        return toExamHoerenPaper(mock)
+    }
+
+    fun toExamHoerenPaper(mock: GoetheMock): com.example.domain.engine.ExamSimulationEngine.ExamHoerenPaper? {
+        val notes = mock.hoerenNotes
+        val mc = mock.hoerenMc
+        if (notes == null && mc == null) return null
+        fun passage(p: GoetheHoerenPassage) = com.example.domain.engine.ExamSimulationEngine.ExamHoerenPassage(
+            id = p.id, titleDe = p.article, audioFile = p.audioFile, durationSec = p.durationSec,
+            attributionDe = p.attributionDe, audioCheckDe = p.audioCheckDe, transcriptDe = p.transcriptDe
+        )
+        val mcItems = mc?.items.orEmpty().mapNotNull { item ->
+            val keys = item.options.keys.sorted()
+            val correct = keys.indexOf(item.answer)
+            if (correct < 0) null else com.example.domain.engine.ExamSimulationEngine.ExamHoerenMcItem(
+                id = "hoeren-mc-${item.n}", questionDe = item.questionDe,
+                options = keys.map { item.options.getValue(it) }, correctIndex = correct, passageId = item.passageId
+            )
+        }
+        return com.example.domain.engine.ExamSimulationEngine.ExamHoerenPaper(
+            notesInstructionDe = notes?.instructionDe.orEmpty(),
+            notesMinutes = notes?.minutes ?: 0,
+            notesPassage = notes?.passage?.let(::passage),
+            notes = notes?.items.orEmpty().map {
+                com.example.domain.engine.ExamSimulationEngine.ExamHoerenNote(it.n, it.promptDe, it.answer)
+            },
+            mcInstructionDe = mc?.instructionDe.orEmpty(),
+            mcMinutes = mc?.minutes ?: 0,
+            mcPassages = mc?.passages.orEmpty().map(::passage),
+            mcItems = mcItems,
+            authorshipDe = listOfNotNull(notes?.authorship, mc?.authorship).distinct().joinToString(" ")
+        )
+    }
+
     /** Mocks 01 to 06 each have Lesen, Hören, Schreiben and Sprechen. */
     fun load(context: Context?): List<GoetheMock> {
         if (context == null) return emptyList()

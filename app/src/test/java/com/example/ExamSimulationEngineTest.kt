@@ -265,6 +265,49 @@ class ExamSimulationEngineTest {
         assertTrue(paper.section(ExamSimulationEngine.SectionKind.HOEREN) != null)
     }
 
+    private fun hoerenPaper(): ExamSimulationEngine.ExamHoerenPaper {
+        fun passage(id: String) = ExamSimulationEngine.ExamHoerenPassage(id, id, "pas/$id.mp3", 60.0, "Quelle", "Audio geprüft", "Text")
+        return ExamSimulationEngine.ExamHoerenPaper(
+            notesInstructionDe = "Notiere.", notesMinutes = 15, notesPassage = passage("n1"),
+            notes = listOf(ExamSimulationEngine.ExamHoerenNote(1, "Jahr", "1871"), ExamSimulationEngine.ExamHoerenNote(2, "Ort", "Bridgeport")),
+            mcInstructionDe = "Wähle.", mcMinutes = 25, mcPassages = listOf(passage("m1"), passage("m2")),
+            mcItems = listOf(
+                ExamSimulationEngine.ExamHoerenMcItem("hoeren-mc-11", "Frage 1", listOf("a", "b", "c"), 0, "m1"),
+                ExamSimulationEngine.ExamHoerenMcItem("hoeren-mc-12", "Frage 2", listOf("a", "b", "c"), 2, "m2")
+            ),
+            authorshipDe = "von Instinct"
+        )
+    }
+
+    @Test
+    fun `official layout Hoeren paper becomes exactly two tasks and replaces mission tasks`() {
+        val paper = ExamSimulationEngine.assemble(fullInput().copy(hoerenPaper = hoerenPaper()), nowMs = 7_000L)
+        val hoeren = paper.section(ExamSimulationEngine.SectionKind.HOEREN)!!
+        assertEquals(2, hoeren.taskCount)
+        assertTrue(hoeren.tasks[0] is ExamSimulationEngine.ExamTask.ListeningNotes)
+        assertTrue(hoeren.tasks[1] is ExamSimulationEngine.ExamTask.ListeningMc)
+    }
+
+    @Test
+    fun `Hoeren notes and multiple choice are scored from the answers`() {
+        val paper = ExamSimulationEngine.assemble(fullInput().copy(hoerenPaper = hoerenPaper()), nowMs = 7_100L)
+        val notesId = paper.section(ExamSimulationEngine.SectionKind.HOEREN)!!.tasks[0].id
+        val report = ExamSimulationEngine.buildReport(
+            paper = paper,
+            answers = ExamSimulationEngine.ExamAnswers(
+                gapAnswers = mapOf(
+                    ExamSimulationEngine.gapKey(notesId, 1) to " 1871 ",
+                    ExamSimulationEngine.gapKey(notesId, 2) to "bridgeport"
+                ),
+                readingChoices = mapOf("hoeren-mc-11" to 0, "hoeren-mc-12" to 1)
+            )
+        )
+        val h = report.sectionResults.first { it.kind == ExamSimulationEngine.SectionKind.HOEREN }
+        // 1871 right (trimmed), "bridgeport" wrong (case counts), MC 1 right, MC 2 wrong -> 2 of 4.
+        assertEquals(50, h.scorePercent)
+        assertTrue(h.detailDe.startsWith("2 von 4"))
+    }
+
     @Test
     fun `speaking weakest dimension comes from the lowest score not the alphabet`() {
         // Regression (5 Dec 2026, lane G audit): weakestDimension used to be the

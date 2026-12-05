@@ -461,6 +461,20 @@ private fun ExamSectionRunner(
                 ac = ac
             )
 
+            is ExamSimulationEngine.ExamTask.ListeningNotes -> ListeningNotesTask(
+                task = task,
+                gapAnswers = gapAnswers,
+                onGapAnswer = onGapAnswer,
+                ac = ac
+            )
+
+            is ExamSimulationEngine.ExamTask.ListeningMc -> ListeningMcTask(
+                task = task,
+                choices = readingChoices,
+                onChoice = onReadingChoice,
+                ac = ac
+            )
+
             is ExamSimulationEngine.ExamTask.WritingTask -> WritingExamTask(
                 task = task,
                 draft = essayDrafts[task.id].orEmpty(),
@@ -615,6 +629,90 @@ private fun ListeningGapsTask(
                 ) { onGapAnswer(ExamSimulationEngine.gapKey(task.id, gap.turnIndex), it) }
             }
         }
+    }
+}
+
+/** One bundled recording with a play button; stops when the task is left. */
+@Composable
+private fun ExamHoerenPlayer(passage: ExamSimulationEngine.ExamHoerenPassage, tag: String, ac: SkillAccent) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val player = remember(passage.id) { arrayOfNulls<android.media.MediaPlayer>(1) }
+    DisposableEffect(passage.id) { onDispose { player[0]?.release(); player[0] = null } }
+    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(Immersive.Glass).padding(20.dp)) {
+        Text(passage.titleDe, style = SimBody.copy(fontWeight = FontWeight.SemiBold), color = Color.White)
+        Spacer(Modifier.height(10.dp))
+        ImmersiveButton(
+            text = "Aufnahme anhören (${"%.1f".format(passage.durationSec / 60)} Min.)",
+            onClick = {
+                player[0]?.release()
+                player[0] = playAssetAudio(context, "hoeren_passages/${passage.audioFile}")
+            },
+            tag = tag,
+            primary = false,
+            accent = ac
+        )
+        Spacer(Modifier.height(8.dp))
+        Text(
+            "${passage.attributionDe} ${passage.audioCheckDe}",
+            style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 12.sp),
+            color = Color.White.copy(alpha = 0.6f)
+        )
+    }
+}
+
+@Composable
+private fun ListeningNotesTask(
+    task: ExamSimulationEngine.ExamTask.ListeningNotes,
+    gapAnswers: Map<String, String>,
+    onGapAnswer: (String, String) -> Unit,
+    ac: SkillAccent
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
+        Text(task.instructionDe, style = daylightSerif(18.sp, lineHeightEm = 1.4f), color = Color.White.copy(alpha = 0.85f))
+        ExamHoerenPlayer(task.passage, "exam_hoeren_notes_play", ac)
+        task.items.forEach { item ->
+            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(Immersive.Glass).padding(20.dp)) {
+                Text("${item.n}. ${item.promptDe}", style = daylightSerif(20.sp, lineHeightEm = 1.35f), color = Color.White)
+                Spacer(Modifier.height(10.dp))
+                val key = ExamSimulationEngine.gapKey(task.id, item.n)
+                SimInput(
+                    value = gapAnswers[key].orEmpty(),
+                    placeholder = "Stichwort oder Zahl",
+                    tag = "exam_hoeren_note_${item.n}",
+                    minHeight = 52,
+                    accent = ac
+                ) { onGapAnswer(key, it) }
+            }
+        }
+        Text(task.authorshipDe, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 12.sp), color = Color.White.copy(alpha = 0.6f))
+    }
+}
+
+@Composable
+private fun ListeningMcTask(
+    task: ExamSimulationEngine.ExamTask.ListeningMc,
+    choices: Map<String, Int>,
+    onChoice: (String, Int) -> Unit,
+    ac: SkillAccent
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
+        Text(task.instructionDe, style = daylightSerif(18.sp, lineHeightEm = 1.4f), color = Color.White.copy(alpha = 0.85f))
+        task.passages.forEachIndexed { pi, passage ->
+            ExamHoerenPlayer(passage, "exam_hoeren_mc_play_$pi", ac)
+            task.items.filter { it.passageId == passage.id }.forEach { item ->
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text(item.questionDe, style = daylightSerif(20.sp, lineHeightEm = 1.25f), color = Color.White)
+                    item.options.forEachIndexed { optionIndex, option ->
+                        GlassTile(
+                            "${'A' + optionIndex}", option,
+                            if (choices[item.id] == optionIndex) GlassState.Selected else GlassState.Idle,
+                            ac, { onChoice(item.id, optionIndex) }, "exam_sim_opt_${item.id}_$optionIndex"
+                        )
+                    }
+                }
+            }
+        }
+        Text(task.authorshipDe, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 12.sp), color = Color.White.copy(alpha = 0.6f))
     }
 }
 

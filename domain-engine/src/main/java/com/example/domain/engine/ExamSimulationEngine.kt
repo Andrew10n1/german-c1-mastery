@@ -66,6 +66,45 @@ object ExamSimulationEngine {
         }
     }
 
+    /** One bundled Hören recording with its licence line (from a Goethe-structure Hören mock). */
+    data class ExamHoerenPassage(
+        val id: String,
+        val titleDe: String,
+        /** Path under assets/hoeren_passages/. */
+        val audioFile: String,
+        val durationSec: Double,
+        val attributionDe: String,
+        val audioCheckDe: String,
+        val transcriptDe: String
+    )
+
+    data class ExamHoerenNote(val n: Int, val promptDe: String, val answer: String)
+
+    data class ExamHoerenMcItem(
+        val id: String,
+        val questionDe: String,
+        val options: List<String>,
+        val correctIndex: Int,
+        val passageId: String
+    )
+
+    /**
+     * Hören in the official C1 layout: Aufgabe 1 notes (one recording, 10 items),
+     * Aufgabe 2 multiple choice (several recordings, 15 items). Built by the data
+     * layer from a Goethe Hören mock; the audio is bundled, so no network is needed.
+     */
+    data class ExamHoerenPaper(
+        val notesInstructionDe: String,
+        val notesMinutes: Int,
+        val notesPassage: ExamHoerenPassage?,
+        val notes: List<ExamHoerenNote>,
+        val mcInstructionDe: String,
+        val mcMinutes: Int,
+        val mcPassages: List<ExamHoerenPassage>,
+        val mcItems: List<ExamHoerenMcItem>,
+        val authorshipDe: String
+    )
+
     sealed interface ExamTask {
         val id: String
         val instructionDe: String
@@ -96,6 +135,26 @@ object ExamSimulationEngine {
         ) : ExamTask {
             override val instructionDe: String =
                 "Beantworten Sie die Verständnisfragen zum Gehörten."
+        }
+
+        data class ListeningNotes(
+            override val id: String,
+            val passage: ExamHoerenPassage,
+            val items: List<ExamHoerenNote>,
+            val instructionText: String,
+            val authorshipDe: String
+        ) : ExamTask {
+            override val instructionDe: String get() = instructionText
+        }
+
+        data class ListeningMc(
+            override val id: String,
+            val passages: List<ExamHoerenPassage>,
+            val items: List<ExamHoerenMcItem>,
+            val instructionText: String,
+            val authorshipDe: String
+        ) : ExamTask {
+            override val instructionDe: String get() = instructionText
         }
 
         data class WritingTask(
@@ -135,13 +194,16 @@ object ExamSimulationEngine {
         val listeningMissions: List<AuthenticListeningMission>
         val writingPrompts: List<WritingPromptSpec>
         val speakingScenarios: List<GoetheSpeakingScenario>
+        /** Official-layout Hören paper; null when no Hören mock is available. */
+        val hoerenPaper: ExamHoerenPaper? get() = null
 
         data class FromSessionState(
             override val readingPassages: List<C1ReadingPassage>,
             override val quizProbes: List<C1QuizItem>,
             override val listeningMissions: List<AuthenticListeningMission>,
             override val writingPrompts: List<WritingPromptSpec>,
-            override val speakingScenarios: List<GoetheSpeakingScenario>
+            override val speakingScenarios: List<GoetheSpeakingScenario>,
+            override val hoerenPaper: ExamHoerenPaper? = null
         ) : AssemblyInput
     }
 
@@ -212,6 +274,33 @@ object ExamSimulationEngine {
         }
 
         val hoerenTasks = buildList {
+            input.hoerenPaper?.let { paper ->
+                val notesPassage = paper.notesPassage
+                if (notesPassage != null && paper.notes.isNotEmpty()) {
+                    add(
+                        ExamTask.ListeningNotes(
+                            id = "hoeren-notes-${notesPassage.id}",
+                            passage = notesPassage,
+                            items = paper.notes,
+                            instructionText = paper.notesInstructionDe,
+                            authorshipDe = paper.authorshipDe
+                        )
+                    )
+                }
+                if (paper.mcPassages.isNotEmpty() && paper.mcItems.isNotEmpty()) {
+                    add(
+                        ExamTask.ListeningMc(
+                            id = "hoeren-mc-${paper.mcPassages.first().id}",
+                            passages = paper.mcPassages,
+                            items = paper.mcItems,
+                            instructionText = paper.mcInstructionDe,
+                            authorshipDe = paper.authorshipDe
+                        )
+                    )
+                }
+            }
+            // Mission fallback only when there is no official-layout paper.
+            if (input.hoerenPaper != null) return@buildList
             // Official Goethe C1 Hören is two tasks in 40 minutes; assembling every
             // mission in the corpus produced an unbounded section (5 Dec 2026 audit).
             // Only missions that are real exam material count: bundled audio and
@@ -363,6 +452,17 @@ object ExamSimulationEngine {
                                 if (answers.readingChoices[item.id] == item.correctIndex) correct++
                             }
 
+                            is ExamTask.ListeningNotes -> task.items.forEach { note ->
+                                total++
+                                val given = normaliseAnswer(answers.gapAnswers[gapKey(task.id, note.n)].orEmpty())
+                                if (given.isNotEmpty() && given == normaliseAnswer(note.answer)) correct++
+                            }
+
+                            is ExamTask.ListeningMc -> task.items.forEach { item ->
+                                total++
+                                if (answers.readingChoices[item.id] == item.correctIndex) correct++
+                            }
+
                             else -> Unit
                         }
                     }
@@ -371,7 +471,7 @@ object ExamSimulationEngine {
                         kind = section.kind,
                         scorePercent = s.percent,
                         weight = sectionWeights.getValue(section.kind),
-                        detailDe = "${s.correct} von ${s.total} Hör-Aufgaben korrekt rekonstruiert.",
+                        detailDe = "${s.correct} von ${s.total} Hör-Aufgaben richtig.",
                         weakestDimension = "coherence".takeIf { s.percent < 80 },
                         evaluated = total > 0
                     )
@@ -500,6 +600,9 @@ object ExamSimulationEngine {
         }
         return blended to weakest
     }
+
+    /** Same normal form as the Goethe mocks: trimmed, single spaces; spelling and case count. */
+    internal fun normaliseAnswer(s: String): String = s.trim().replace(Regex("\\s+"), " ")
 
     fun gapKey(taskId: String, turnIndex: Int): String = "$taskId-gap-$turnIndex"
 }

@@ -1481,7 +1481,12 @@ fun GermanC1AppRoot(
                                     quizProbes = examRepo.getAllQuizItems(),
                                     listeningMissions = examRepo.getAuthenticListeningMissions(examProfile),
                                     writingPrompts = examRepo.getWritingPrompts(examProfile),
-                                    speakingScenarios = examRepo.getGoetheSpeakingScenarios(examProfile)
+                                    speakingScenarios = examRepo.getGoetheSpeakingScenarios(examProfile),
+                                    // Official-layout Hören (2 Aufgaben, 25 Items, bundled audio); the
+                                    // mock rotates by day so recordings do not repeat run to run.
+                                    hoerenPaper = com.example.data.curriculum.GoetheMockLoader.loadExamHoerenPaper(
+                                        appContext, (System.currentTimeMillis() / 86_400_000L).toInt()
+                                    )
                                 )
                             }
                             ExamSimulationScreen(
