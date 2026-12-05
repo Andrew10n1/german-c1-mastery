@@ -25,7 +25,7 @@ internal fun MainViewModel.startArenaSessionImpl(
             mapOf("pillar" to pinnedPillar?.id, "mode" to mode.name)
         )
         if (customAiItems.isNotEmpty()) activeAiDrills = customAiItems
-        viewModelScope.launch {
+        launchGuarded {
             try {
                 val activePool = diagnosticController.getActiveQuizPool()
                 val activeTask = state.activeAdaptiveTask
@@ -65,7 +65,7 @@ internal fun MainViewModel.startArenaSessionImpl(
                     pinnedPillar = pinnedPillar,
                     mistakeRepairMode = mode == ArenaMode.MISTAKE_REPAIR
                 )
-                if (requestId != arenaSessionRequestId) return@launch
+                if (requestId != arenaSessionRequestId) return@launchGuarded
                 arenaAnswerRequestId++
                 arenaAdvanceRequestId++
                 _arenaState.value = ArenaUiState(
@@ -124,7 +124,7 @@ internal fun MainViewModel.submitArenaAnswerImpl() {
             } else state
         }
 
-        viewModelScope.launch {
+        launchGuarded {
             try {
                 val isLastCalibration = current.mode == ArenaMode.CALIBRATION_SWEEP &&
                     current.questionNumber >= current.totalQuestions
@@ -137,7 +137,7 @@ internal fun MainViewModel.submitArenaAnswerImpl() {
                     isLastInBurst = current.adaptiveTaskSession &&
                         current.questionNumber >= current.totalQuestions
                 )
-                if (requestId != arenaAnswerRequestId) return@launch
+                if (requestId != arenaAnswerRequestId) return@launchGuarded
                 _arenaState.update { state ->
                     if (state.currentItem?.id != item.id || !state.isRecording) state
                     else state.copy(
@@ -191,7 +191,7 @@ internal fun MainViewModel.advanceArenaQuestionImpl() {
                 active.copy(isAdvancing = true, submissionError = null)
             } else active
         }
-        viewModelScope.launch {
+        launchGuarded {
             try {
                 val activePool = diagnosticController.getActiveQuizPool()
                 val customPool = activeAiDrills
@@ -206,7 +206,7 @@ internal fun MainViewModel.advanceArenaQuestionImpl() {
                     pinnedPillar = current.pinnedPillar,
                     mistakeRepairMode = current.mode == ArenaMode.MISTAKE_REPAIR
                 )
-                if (requestId != arenaAdvanceRequestId) return@launch
+                if (requestId != arenaAdvanceRequestId) return@launchGuarded
                 _arenaState.update { active ->
                     if (active.currentItem?.id != currentItemId || !active.isAdvancing) active
                     else active.copy(

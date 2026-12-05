@@ -380,4 +380,21 @@ class ExamSimulationEngineTest {
             )
         )
     )
+
+    @Test
+    fun `assembly is deterministic apart from the paper id`() {
+        val a = ExamSimulationEngine.assemble(fullInput(), nowMs = 1L)
+        val b = ExamSimulationEngine.assemble(fullInput(), nowMs = 999_999L)
+        assertEquals(ExamSimulationEngine.paperSignature(a), ExamSimulationEngine.paperSignature(b))
+    }
+
+    @Test
+    fun `signature differs when the task pool differs`() {
+        val input = fullInput()
+        val withoutWriting = input.copy(writingPrompts = emptyList())
+        assertTrue(
+            ExamSimulationEngine.paperSignature(ExamSimulationEngine.assemble(input, 1L)) !=
+                ExamSimulationEngine.paperSignature(ExamSimulationEngine.assemble(withoutWriting, 1L))
+        )
+    }
 }

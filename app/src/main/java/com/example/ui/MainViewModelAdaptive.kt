@@ -39,7 +39,7 @@ internal fun MainViewModel.evaluateAdaptiveProductionResponseImpl(
             }
         val requestId = ++adaptiveProductionEvalRequestId
         val normalizedResponse = response.trim()
-        viewModelScope.launch {
+        launchGuarded {
             _adaptiveProductionEval.value = AdaptiveProductionEvalUiState.Loading(prompt.promptId)
             try {
                 val result = geminiService.evaluateAdaptiveProductionResponse(

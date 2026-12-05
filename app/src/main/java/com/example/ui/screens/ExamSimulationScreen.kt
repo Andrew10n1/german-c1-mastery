@@ -162,6 +162,28 @@ fun ExamSimulationScreen(
     var writingFeedback by rememberSaveable(saver = writingFeedbackSaver) { mutableStateOf(mapOf<String, WritingFeedbackEngine.WritingFeedback>()) }
     var spokenTranscripts by rememberSaveable { mutableStateOf(mapOf<String, String>()) }
 
+    // 5 Dec 2026 audit: the exam input is keyed on the personalisation profile, which
+    // starts as the default and hydrates a moment later (and again after process death).
+    // The paper could then be re-assembled in another order while the saved section index,
+    // clock and answers were kept, so answers landed on the wrong tasks. When the paper
+    // differs from the one the saved run was built on, start over from the intro.
+    val paperSignature = remember(paper) { ExamSimulationEngine.paperSignature(paper) }
+    var runSignature by rememberSaveable { mutableStateOf(paperSignature) }
+    LaunchedEffect(paperSignature) {
+        if (runSignature != paperSignature) {
+            runSignature = paperSignature
+            phase = "intro"
+            sectionIndex = 0
+            secondsLeft = paper.totalBudgetMinutes * 60
+            showReport = false
+            readingChoices = emptyMap()
+            gapAnswers = emptyMap()
+            essayDrafts = emptyMap()
+            writingFeedback = emptyMap()
+            spokenTranscripts = emptyMap()
+        }
+    }
+
     // Section clock: pauses automatically when the paper is handed in.
     LaunchedEffect(phase, sectionIndex) {
         while (phase == "running" && secondsLeft > 0) {

@@ -160,6 +160,17 @@ object ExamSimulationEngine {
                 )
             }
 
+    /**
+     * Identity of a paper's content, independent of the assembly time. The screen keeps
+     * this in saved state to notice that a restored run (after process death) was
+     * assembled from different input, e.g. before the personalisation profile loaded
+     * (5 Dec 2026 audit).
+     */
+    fun paperSignature(paper: ExamPaper): String =
+        paper.sections.joinToString("/") { section ->
+            section.kind.name + ":" + section.tasks.joinToString(",") { it.id }
+        }
+
     fun assemble(input: AssemblyInput, nowMs: Long = System.currentTimeMillis()): ExamPaper {
         val lesenTasks = buildList {
             input.readingPassages.take(2).forEach { passage ->

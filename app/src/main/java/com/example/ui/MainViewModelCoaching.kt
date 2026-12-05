@@ -15,7 +15,7 @@ internal fun MainViewModel.evaluateSpontaneousExerciseImpl(exercise: Personalize
     }
     val requestId = ++spontaneousEvalRequestId
     val normalizedReply = userReply.trim()
-    viewModelScope.launch {
+    launchGuarded {
         _spontaneousEvalState.value = SpontaneousEvalUiState.Loading
         try {
             val result = geminiService.evaluateSpontaneousCounterpart(
@@ -82,7 +82,7 @@ internal fun MainViewModel.coachNaturalnessImpl(utterance: String, contextDe: St
     val normalizedUtterance = utterance.trim()
     val normalizedContext = contextDe.trim()
     val state = controlState.value ?: return
-    viewModelScope.launch {
+    launchGuarded {
         _naturalnessCoachState.value = NaturalnessCoachUiState.Loading
         try {
             val result = geminiService.coachNaturalness(
