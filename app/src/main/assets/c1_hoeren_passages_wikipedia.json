@@ -558,5 +558,25 @@
   "processing": "consecutive sentences cut from spoken article by script; timing from Vosk small-de (Apache 2.0) matched to Wikipedia text; text unchanged",
   "modified": true,
   "audioChecked": "per Spracherkennung geprüft, nicht von Menschen angehört"
+ },
+ {
+  "id": "Aortendissektion_p000",
+  "article": "Aortendissektion",
+  "revid": 268767332,
+  "sentenceCount": 11,
+  "durationSec": 119.1,
+  "start": 15.9,
+  "end": 135.0,
+  "transcriptDe": "Als Aortendissektion beziehungsweise Aneurysma dissecans aortae bezeichnet man in der Medizin eine Aufspaltung der Wandschichten der Hauptschlagader (Aorta), meist verursacht durch einen Einriss der inneren Gefäßwand (Tunica intima) mit nachfolgender Einblutung zwischen den Schichten. Sie verursacht in aller Regel plötzliche, heftige Schmerzen und ist unmittelbar lebensbedrohlich, weil sie zu einem Aufplatzen der Hauptschlagader (Aortenruptur) und zu akuten Durchblutungsstörungen verschiedener Organe führen kann. Während sie noch in den 1960er Jahren meist tödlich endete, überlebt heute die Mehrzahl der Betroffenen. Dies ist hauptsächlich einer möglichst rasch eingeleiteten Operation der gefährlichsten Formen zu verdanken. Eine unverzügliche Diagnostik ist deshalb bei dieser Krankheit von entscheidender Bedeutung. Die Gefäßwand der Aorta besteht, von außen nach innen betrachtet, aus den drei Schichten Adventitia (Tunica adventitia), Media (Tunica media) und Intima (Tunica intima). Wenn die elastischen oder muskulären Anteile der Media geschwächt sind, kann sich eine Blutung dort mehr oder weniger ungehindert ausdehnen und zu einer Aufspaltung (Dissektion) der Gefäßwand zwischen Intima und Adventitia führen. Als unmittelbare Auslöser der Dissektion werden zwei verschiedene Mechanismen diskutiert. Am häufigsten kommt es zunächst zu einem Einriss der Intima, der dem Blutstrom einen Zugang zur Media öffnet. Durch diese Öffnung (engl.: entry) presst der arterielle Blutdruck das Blut zwischen Intima und Adventitia, wo es sich meist in Längsrichtung des Gefäßes weiter ausdehnt und einen künstlichen Raum („falsches Lumen“) schafft. Seltener scheint eine Blutung in die Media als primäres Ereignis zu einem zunächst kleinen Bluterguss (Hämatom) zu führen.",
+  "wordCount": 236,
+  "reAsrMatch": 0.82,
+  "audioFile": "pas/Aortendissektion_p000.mp3",
+  "source": "https://de.wikipedia.org/wiki/Aortendissektion",
+  "audioSource": "https://commons.wikimedia.org/wiki/File:De-Aortendissektion-article.ogg",
+  "textLicense": "CC BY-SA 4.0",
+  "audioLicense": "CC BY-SA 3.0 (Commons)",
+  "processing": "consecutive sentences cut from spoken article by script; timing from Vosk small-de (Apache 2.0) matched to Wikipedia text; text unchanged",
+  "modified": true,
+  "audioChecked": "per Spracherkennung geprüft, nicht von Menschen angehört"
  }
 ]
