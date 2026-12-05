@@ -283,19 +283,9 @@ private fun SkillBand(
             Modifier.matchParentSize().background(
                 androidx.compose.ui.graphics.Brush.horizontalGradient(
                     0.35f to Color.Transparent,
-                    1f to bandAccent.bright.copy(alpha = 0.38f)
+                    1f to bandAccent.bright.copy(alpha = 0.30f)
                 )
             )
-        )
-        com.example.ui.ds.SkillScene(
-            kind = when (skill) {
-                DaylightSkill.LESEN -> com.example.ui.ds.SceneKind.Lesen
-                DaylightSkill.HOEREN -> com.example.ui.ds.SceneKind.Hoeren
-                DaylightSkill.SPRECHEN -> com.example.ui.ds.SceneKind.Sprechen
-                DaylightSkill.SCHREIBEN -> com.example.ui.ds.SceneKind.Schreiben
-            },
-            accent = bandAccent,
-            modifier = Modifier.align(Alignment.BottomEnd).padding(end = 10.dp, bottom = if (last) 14.dp else 38.dp).size(112.dp)
         )
         Text(
             text = skill.labelDe,
