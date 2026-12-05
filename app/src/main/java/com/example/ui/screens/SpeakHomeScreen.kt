@@ -165,6 +165,11 @@ fun SpeakHomeScreen(
         com.example.domain.engine.PronunciationDrillEngine.coachingSummary(pronunciationDrills)
     }
 
+    var partnerOpen by rememberSaveable { mutableStateOf(false) }
+    if (partnerOpen) {
+        Sprechen2PartnerRoute(onBack = { partnerOpen = false })
+        return
+    }
     com.example.ui.ds.ImmersiveBackdrop(
         accent = com.example.ui.ds.SkillAccent.Sprechen,
         modifier = modifier,
@@ -367,6 +372,24 @@ fun SpeakHomeScreen(
             }
             Spacer(Modifier.height(DsSpace.xs))
         }
+
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .heightIn(min = 56.dp)
+                .clip(RoundedCornerShape(16.dp))
+                .background(com.example.ui.ds.Immersive.Surface1)
+                .pressScale { partnerOpen = true }
+                .testTag("speak_partner_btn")
+                .padding(horizontal = 18.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text("Teil 2 Gespräch: Partner", style = MaterialTheme.typography.titleMedium, color = androidx.compose.ui.graphics.Color.White)
+                Text("Gesprächsszenarien mit Partner · von Instinct geschrieben", style = MaterialTheme.typography.bodySmall, color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.65f))
+            }
+        }
+        Spacer(Modifier.height(DsSpace.xs))
 
         var showMoreSpeak by rememberSaveable { mutableStateOf(false) }
         Row(

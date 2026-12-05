@@ -302,6 +302,11 @@ fun WritingRouteScreen(
         if (selected != null) onResetWritingEval()
     }
 
+    var teil2Open by rememberSaveable { mutableStateOf(false) }
+    if (selected == null && teil2Open) {
+        Schreiben2TrainingRoute(onBack = { teil2Open = false })
+        return
+    }
     if (selected == null) {
         val lp = prompts
         ImmersivePicker(
@@ -310,7 +315,8 @@ fun WritingRouteScreen(
             backTag = "writing_back_btn", onBack = onBack,
             loading = lp == null, loadingText = "Schreibaufgaben werden geladen …", loadingTag = "writing_loading",
             emptyText = "Keine Schreibaufgaben verfügbar.", listTag = "writing_prompt_list",
-            rows = lp.orEmpty().map { w -> Triple(w.topic, "${w.requiredRegister} · mindestens ${w.minWords} Wörter", { selectedPromptId = w.id }) },
+            rows = (if (lp.isNullOrEmpty()) emptyList() else listOf(Triple("Teil 2 Übung: formelle E-Mail", "Lückentext-Aufgaben · von Instinct geschrieben", { teil2Open = true }))) +
+                lp.orEmpty().map { w -> Triple(w.topic, "${w.requiredRegister} · mindestens ${w.minWords} Wörter", { selectedPromptId = w.id }) },
         )
         return
     }
@@ -404,7 +410,7 @@ fun WritingRouteScreen(
 
 /** Immersive picker page: accent backdrop, vector scene, big title, one flat glass row per entry. */
 @Composable
-private fun ImmersivePicker(
+internal fun ImmersivePicker(
     kicker: String,
     title: String,
     scene: SceneKind,
