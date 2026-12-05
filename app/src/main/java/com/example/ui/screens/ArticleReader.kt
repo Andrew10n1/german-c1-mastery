@@ -1317,34 +1317,6 @@ private fun ReaderUnavailableScene(title: String, body: String) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(DsSpace.md)
     ) {
-        androidx.compose.foundation.Canvas(modifier = Modifier.size(132.dp)) {
-            val c = center
-            for (i in 1..3) {
-                drawCircle(
-                    color = Color(0xFF8B7BFF).copy(alpha = 0.55f - i * 0.13f),
-                    radius = size.minDimension * 0.17f * i,
-                    center = c,
-                    style = androidx.compose.ui.graphics.drawscope.Stroke(width = 2.dp.toPx())
-                )
-            }
-            val w = size.width * 0.20f
-            val h = size.height * 0.26f
-            drawRoundRect(
-                color = Color(0xFF8B7BFF),
-                topLeft = androidx.compose.ui.geometry.Offset(c.x - w / 2f, c.y - h / 2f),
-                size = androidx.compose.ui.geometry.Size(w, h),
-                cornerRadius = androidx.compose.ui.geometry.CornerRadius(5.dp.toPx())
-            )
-            for (k in 0..2) {
-                drawLine(
-                    color = Color.White.copy(alpha = 0.85f),
-                    start = androidx.compose.ui.geometry.Offset(c.x - w * 0.3f, c.y - h * 0.22f + k * h * 0.22f),
-                    end = androidx.compose.ui.geometry.Offset(c.x + w * (if (k == 2) 0.05f else 0.3f), c.y - h * 0.22f + k * h * 0.22f),
-                    strokeWidth = 2.dp.toPx(),
-                    cap = androidx.compose.ui.graphics.StrokeCap.Round
-                )
-            }
-        }
         Text(
             text = title,
             style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),

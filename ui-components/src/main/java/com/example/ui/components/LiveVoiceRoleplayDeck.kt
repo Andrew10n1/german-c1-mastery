@@ -597,31 +597,19 @@ fun LiveOrbStage(
             modifier = Modifier.padding(horizontal = 16.dp)
         )
         Box(
-            modifier = Modifier.size(260.dp).testTag("live_orb"),
+            modifier = Modifier.size(132.dp).testTag("live_orb"),
             contentAlignment = Alignment.Center
         ) {
             androidx.compose.foundation.Canvas(modifier = Modifier.fillMaxSize()) {
                 val base = size.minDimension / 2f
-                val core = base * 0.46f * (1f + 0.22f * lv) * breathe
-                for (i in 3 downTo 1) {
-                    val rr = core * (1f + i * (0.30f + 0.16f * lv))
-                    drawCircle(
-                        color = accent.glow.copy(alpha = (0.20f - i * 0.04f).coerceAtLeast(0.04f)),
-                        radius = rr, center = center,
-                        style = androidx.compose.ui.graphics.drawscope.Stroke(width = (3.5f - i * 0.6f).dp.toPx())
-                    )
-                }
+                val core = base * 0.22f * (1f + 0.30f * lv) * breathe
+                // One hairline ring and a small solid core: quiet, no glow disc.
                 drawCircle(
-                    brush = androidx.compose.ui.graphics.Brush.radialGradient(
-                        0f to accent.bright.copy(alpha = 0.55f), 1f to androidx.compose.ui.graphics.Color.Transparent,
-                        center = center, radius = base
-                    ),
-                    radius = base, center = center
+                    color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.22f),
+                    radius = base * (0.62f + 0.18f * lv), center = center,
+                    style = androidx.compose.ui.graphics.drawscope.Stroke(width = 1.dp.toPx())
                 )
-                drawCircle(
-                    brush = androidx.compose.ui.graphics.Brush.linearGradient(listOf(androidx.compose.ui.graphics.Color.White, accent.glow)),
-                    radius = core, center = center
-                )
+                drawCircle(color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.92f), radius = core, center = center)
             }
         }
         Text(

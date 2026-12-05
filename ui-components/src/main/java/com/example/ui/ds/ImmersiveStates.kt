@@ -55,7 +55,7 @@ fun ImmersiveStateScreen(
     actionText: String? = null,
     onAction: (() -> Unit)? = null,
     actionTag: String = "${tag}_action",
-    decor: HeroDecor = HeroDecor.Dots
+    decor: HeroDecor = HeroDecor.Waves
 ) {
     ImmersiveBackdrop(accent, modifier.testTag(tag), decor) {
         Column(
@@ -63,7 +63,7 @@ fun ImmersiveStateScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            SkillScene(scene, accent, Modifier.size(240.dp).testTag("${tag}_scene"))
+            SkillScene(scene, accent, Modifier.size(128.dp).testTag("${tag}_scene"))
             Spacer(Modifier.height(28.dp))
             Text(
                 title,
@@ -88,15 +88,7 @@ fun ImmersiveLoading(accent: SkillAccent, tag: String, modifier: Modifier = Modi
     val sweep by t.animateFloat(-0.4f, 1.4f, infiniteRepeatable(tween(1500, easing = LinearEasing)), label = "sweep")
     ImmersiveBackdrop(accent, modifier.testTag(tag), HeroDecor.Waves) {
         Column(Modifier.fillMaxSize().padding(22.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-            Box(Modifier.size(200.dp).alpha(breathe)) {
-                SoundRings(accent, Modifier.fillMaxSize())
-                Canvas(Modifier.fillMaxSize()) {
-                    drawCircle(Brush.linearGradient(listOf(Color.White, accent.glow)), radius = size.minDimension * 0.12f, center = Offset(size.width / 2, size.height / 2))
-                    drawCircle(Color.White.copy(alpha = 0.5f), radius = size.minDimension * 0.19f, center = Offset(size.width / 2, size.height / 2), style = Stroke(2.dp.toPx()))
-                }
-            }
-            Spacer(Modifier.height(28.dp))
-            Box(Modifier.fillMaxWidth(0.5f).height(8.dp).clip(RoundedCornerShape(4.dp)).background(Immersive.Glass).testTag("${tag}_bar")) {
+            Box(Modifier.fillMaxWidth(0.34f).height(3.dp).clip(RoundedCornerShape(2.dp)).background(Immersive.Glass).testTag("${tag}_bar")) {
                 Canvas(Modifier.fillMaxSize()) {
                     val w = size.width * 0.4f
                     drawRect(Brush.horizontalGradient(listOf(Color.Transparent, accent.glow, Color.Transparent), startX = size.width * sweep, endX = size.width * sweep + w))

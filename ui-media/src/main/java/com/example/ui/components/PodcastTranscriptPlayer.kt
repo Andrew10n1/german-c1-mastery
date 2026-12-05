@@ -2246,25 +2246,12 @@ fun EditorialCoverPanel(
             ) {
                 val w = size.width
                 val h = size.height
-                val c = Offset(w * 0.5f, h * 0.34f)
-                drawCircle(
-                    brush = Brush.radialGradient(
-                        listOf(ember.copy(alpha = 0.38f), androidx.compose.ui.graphics.Color.Transparent),
-                        center = c,
-                        radius = w * 0.46f
-                    ),
-                    radius = w * 0.46f,
-                    center = c
+                // Restrained: one hairline rule near the top, no rings or discs.
+                drawLine(
+                    color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.18f),
+                    start = Offset(w * 0.08f, h * 0.16f), end = Offset(w * 0.92f, h * 0.16f),
+                    strokeWidth = 1.dp.toPx()
                 )
-                for (i in 1..4) {
-                    drawCircle(
-                        color = ember.copy(alpha = 0.7f - i * 0.14f),
-                        radius = w * 0.075f * i,
-                        center = c,
-                        style = androidx.compose.ui.graphics.drawscope.Stroke(width = if (i == 1) 3.dp.toPx() else 1.5.dp.toPx())
-                    )
-                }
-                drawCircle(color = androidx.compose.ui.graphics.Color.White, radius = 9.dp.toPx(), center = c)
             }
         }
         Column(
