@@ -288,7 +288,6 @@ fun ReadingLibraryScreen(
                             com.example.ui.ds.HubAccent.Wortschatz,
                             Modifier.fillMaxWidth().height(220.dp)
                         )
-                        }
                     } else {
                         PassageReader(
                             passage = targetPassage,
