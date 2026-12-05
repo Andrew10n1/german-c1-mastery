@@ -74,7 +74,7 @@ import kotlinx.coroutines.withContext
 /**
  * Schreibaufgaben, redesigned 4 Dec 2026 (Instinct; UNCOMPILED until CI). Three steps, one idea each:
  * choose a Textsorte (big tiles), read the task (short briefing), write (word-count ring, task and
- * criteria as collapsible rows). The authorship label sits behind an info row. No model answer, no
+ * criteria as collapsible rows). The authorship label sits behind an info row. The Musterantwort (when the bank has one) opens in a sheet on tap, with its authorship label. No
  * grading, nothing saved. [initialStep] (0 pick, 1 briefing, 2 write), [initialText] and [infoOpen]
  * let renders show a state. Du-form UI, Sie only inside the task wording.
  */
@@ -178,6 +178,10 @@ fun SchreibenAufgabenScreen(
                     ImmersiveButton("Aufgabe", { sheetKind = "task" }, "schreiben_fold_task", Modifier.weight(1f), primary = false, accent = ac)
                     ImmersiveButton("Kriterien ${ticked.values.count { it }}/${task.criteria.size}", { sheetKind = "crit" }, "schreiben_fold_criteria", Modifier.weight(1f), primary = false, accent = ac)
                 }
+                if (task.modelAnswer != null) {
+                    Spacer(Modifier.height(10.dp))
+                    ImmersiveButton("Musterantwort", { sheetKind = "model" }, "schreiben_fold_model", primary = false, accent = ac)
+                }
                 if (pool.size > 1) {
                     Spacer(Modifier.height(10.dp))
                     ImmersiveButton("Nächste Aufgabe", { index = (index + 1) % pool.size; step = 1 }, "schreiben_next", accent = ac)
@@ -188,6 +192,12 @@ fun SchreibenAufgabenScreen(
             ImmersiveSheet(sheetKind == "task", "Aufgabe", { sheetKind = "" }, "schreiben_sheet_task") {
                 SheetLine(task.taskDe, "schreiben_task_text")
                 task.leitpunkteDe.forEachIndexed { i, p -> SheetLine("${i + 1}. $p", "schreiben_task_point_$i") }
+            }
+            task.modelAnswer?.let { model ->
+                ImmersiveSheet(sheetKind == "model", "Musterantwort", { sheetKind = "" }, "schreiben_sheet_model") {
+                    SheetLine(SchreibenTaskLoader.MODEL_LABEL_DE, "schreiben_model_label")
+                    SheetLine(model, "schreiben_model_text")
+                }
             }
             ImmersiveSheet(sheetKind == "crit", "Kriterien", { sheetKind = "" }, "schreiben_sheet_criteria") {
                 task.criteria.forEach { c ->

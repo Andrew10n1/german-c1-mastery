@@ -25,6 +25,16 @@ class SchreibenTaskLoaderTest {
         assertEquals("Brief, freie Übung", SchreibenTaskLoader.parse(JSONArray("[${item("c").replace("LESERBRIEF", "UEBUNG_BRIEF_FREI")}]"))[0].formatDe)
     }
 
+    @Test fun modelAnswerMapsWhenPresentAndIsNullOtherwise() {
+        val with = item("m").replace("\"label\"", "\"modelAnswer\":\"Sehr geehrte Damen und Herren, ...\",\"label\"")
+        val blank = item("b").replace("\"label\"", "\"modelAnswer\":\"  \",\"label\"")
+        val nul = item("n").replace("\"label\"", "\"modelAnswer\":null,\"label\"")
+        val r = SchreibenTaskLoader.parse(JSONArray("[$with,$blank,$nul,${item("x")}]"))
+        assertEquals("Sehr geehrte Damen und Herren, ...", r[0].modelAnswer)
+        assertEquals(listOf(null, null, null), r.drop(1).map { it.modelAnswer })
+        assertTrue(SchreibenTaskLoader.MODEL_LABEL_DE.contains("nicht von Menschen geprüft"))
+    }
+
     @Test fun duplicateKeepsFirstAndEmptyPointsSkipped() {
         val r = SchreibenTaskLoader.parse(JSONArray("[${item("a")},${item("a")},${item("b", "[]")}]"))
         assertEquals(listOf("a"), r.map { it.id })
