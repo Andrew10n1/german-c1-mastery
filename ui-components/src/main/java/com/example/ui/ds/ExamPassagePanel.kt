@@ -15,6 +15,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
@@ -29,10 +30,14 @@ import androidx.compose.ui.unit.sp
 @Composable
 fun ExamPassagePanel(text: String, accent: SkillAccent, modifier: Modifier = Modifier, title: String? = null, textTag: String = "exam_passage") {
     Row(
-        modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).height(IntrinsicSize.Min)
+        modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp))
             .background(Color(0xFF0F1426))
+            // Accent bar drawn behind the content (suspected fix, unproven): IntrinsicSize.Min on a Row around a ~5000 character
+            // passage may re-measure the text several times; one frame took 12 s on the
+            // emulator (ANR, rc-smoke run 47540093876), so no intrinsic measurement here.
+            .drawBehind { drawRect(accent.bright.copy(alpha = 0.75f), size = androidx.compose.ui.geometry.Size(2.dp.toPx(), size.height)) }
     ) {
-        Spacer(Modifier.width(2.dp).fillMaxHeight().background(accent.bright.copy(alpha = 0.75f)))
+        Spacer(Modifier.width(2.dp))
         Column(Modifier.weight(1f).padding(horizontal = 20.dp, vertical = 20.dp)) {
             if (!title.isNullOrBlank()) {
                 Text(title, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Bold, fontSize = 15.sp), color = accent.glow)
