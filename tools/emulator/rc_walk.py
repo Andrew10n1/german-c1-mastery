@@ -1,0 +1,148 @@
+import re, subprocess, time, os
+# Release-candidate walk (5 Dec 2026, Instinct). Emulator evidence (x86_64 API 34), not a physical phone.
+# Hard fails: app process dead, or FATAL EXCEPTION / ANR for the app package in logcat.
+# Soft notes: a label not found (UI text changed). Writes emulator-shots/rc_verdict.txt + rc_log.txt.
+PKG = 'com.aistudio.germanc1.vxmqpl.debug'
+OUT = 'emulator-shots'
+os.makedirs(OUT, exist_ok=True)
+log = open(OUT + '/rc_log.txt', 'a')
+fails, notes, passes = [], [], []
+def L(s):
+    log.write(s + '\n'); log.flush()
+def sh(cmd, timeout=40):
+    try:
+        return subprocess.run(cmd, shell=True, timeout=timeout, capture_output=True, text=True)
+    except Exception as e:
+        L('ERR %s %s' % (cmd, e)); return None
+def shot(name):
+    sh('adb exec-out screencap -p > %s/%s.png' % (OUT, name), 40)
+def dump(name):
+    sh('adb shell uiautomator dump /sdcard/t.xml', 40)
+    sh('adb pull /sdcard/t.xml %s/%s.xml' % (OUT, name), 20)
+    try:
+        return open('%s/%s.xml' % (OUT, name), encoding='utf-8').read()
+    except Exception:
+        return ''
+def nodes(xml):
+    out = []
+    for tag in re.findall(r'<node[^>]*/?>', xml):
+        t = re.search(r'text="([^"]*)"', tag); d = re.search(r'content-desc="([^"]*)"', tag)
+        b = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', tag)
+        lab = (t.group(1) if t and t.group(1) else (d.group(1) if d else ''))
+        if lab and b:
+            out.append((lab, (int(b.group(1)) + int(b.group(3))) // 2, (int(b.group(2)) + int(b.group(4))) // 2))
+    return out
+def tap(xml, needles, exact=False, ymin=0):
+    ns = nodes(xml)
+    for needle in needles:
+        for lab, x, y in ns:
+            ok = lab.strip().lower() == needle.lower() if exact else needle.lower() in lab.lower()
+            if ok and y >= ymin:
+                sh('adb shell input tap %d %d' % (x, y), 20); L('tap "%s" at %d,%d' % (lab[:50], x, y)); return True
+    return False
+def alive():
+    r = sh('adb shell pidof %s' % PKG, 20)
+    return bool(r and r.stdout.strip())
+def fatal_since_clear():
+    r = sh('adb logcat -d -b crash', 40)
+    txt = (r.stdout if r else '') or ''
+    r2 = sh('adb logcat -d -b main -s ActivityManager:E AndroidRuntime:E', 40)
+    txt2 = (r2.stdout if r2 else '') or ''
+    bad = [l for l in (txt + '\n' + txt2).splitlines() if PKG in l and ('FATAL' in l or 'ANR in' in l)]
+    return bad
+def check(step):
+    ok = alive(); bad = fatal_since_clear()
+    if not ok:
+        fails.append('%s: app process not running' % step)
+    if bad:
+        fails.append('%s: crash/ANR in logcat: %s' % (step, bad[0][:160]))
+    if ok and not bad:
+        passes.append(step)
+    L('CHECK %s alive=%s fatal=%d' % (step, ok, len(bad)))
+    return ok and not bad
+def launch():
+    sh('adb shell monkey -p %s -c android.intent.category.LAUNCHER 1' % PKG, 30)
+TABS = ['Heute', 'Studio', 'Fortschritt', 'Entdecken', 'Bibliothek']
+def labels(xml):
+    return [l for l, _, _ in nodes(xml)]
+def dock_present(xml):
+    ls = [l.strip().lower() for l in labels(xml)]
+    return sum(1 for t in TABS if t.lower() in ls) >= 3
+def pass_onboarding():
+    for i in range(14):
+        xml = dump('rc_onb_%02d' % i)
+        if dock_present(xml):
+            return True
+        if not tap(xml, ['Sonare öffnen', 'Später', 'Beginnen', 'Weiter', 'Überspringen', 'Fertig', 'Los']):
+            sh('adb shell input swipe 540 1800 540 700 400', 20)
+        time.sleep(6)
+    return False
+def walk_tabs(prefix):
+    for t in TABS:
+        xml = dump('%s_%s_pre' % (prefix, t))
+        if not tap(xml, [t], exact=True, ymin=1800):
+            notes.append('%s: tab %s not found' % (prefix, t)); continue
+        time.sleep(6); shot('%s_%s_0' % (prefix, t))
+        for k in (1, 2):
+            sh('adb shell input swipe 540 1900 540 700 400', 20); time.sleep(3)
+        shot('%s_%s_2' % (prefix, t))
+        check('%s tab %s' % (prefix, t))
+EXAMS = ['Modelltest', 'Prüfung', 'Lesen', 'Hören', 'Schreiben', 'Sprechen', 'Placement', 'Einstufung', 'Diktat', 'Aussprache']
+def walk_exams(prefix):
+    for t in ('Studio', 'Fortschritt'):
+        xml = dump('%s_ex_%s' % (prefix, t))
+        if not tap(xml, [t], exact=True, ymin=1800):
+            continue
+        time.sleep(5)
+        for ex in EXAMS:
+            xml = dump('%s_ex_%s_%s' % (prefix, t, ex))
+            if tap(xml, [ex]):
+                time.sleep(6); shot('%s_ex_%s_%s' % (prefix, t, ex))
+                sh('adb shell input swipe 540 1900 540 700 400', 20); time.sleep(2)
+                check('%s exam %s/%s' % (prefix, t, ex))
+                sh('adb shell input keyevent 4', 20); time.sleep(3)
+                if not alive():
+                    launch(); time.sleep(10)
+            else:
+                notes.append('%s: %s/%s not found' % (prefix, t, ex))
+sh('adb logcat -c', 20)
+# 1. cold starts x3
+for i in range(3):
+    sh('adb shell am force-stop %s' % PKG, 20); time.sleep(2)
+    launch(); time.sleep(15); shot('rc_cold_%d' % i)
+    check('cold start %d' % i)
+# 2. onboarding + dock
+reached = pass_onboarding()
+(passes if reached else fails).append('dock reached after onboarding')
+# 3. tabs, exam types
+walk_tabs('rc_a')
+walk_exams('rc_a')
+# 4. rotate on each tab
+sh('adb shell settings put system accelerometer_rotation 0', 20)
+for rot in (1, 0, 3, 0):
+    sh('adb shell settings put system user_rotation %d' % rot, 20); time.sleep(4); shot('rc_rot_%d' % rot)
+    check('rotation %d' % rot)
+walk_tabs('rc_rot')
+sh('adb shell settings put system user_rotation 0', 20)
+# 5. background / resume x3
+for i in range(3):
+    sh('adb shell input keyevent 3', 20); time.sleep(6)
+    launch(); time.sleep(6); shot('rc_resume_%d' % i)
+    check('background/resume %d' % i)
+# 6. offline walk
+sh('adb shell svc wifi disable', 20); sh('adb shell svc data disable', 20)
+sh('adb shell cmd connectivity airplane-mode enable', 20)
+time.sleep(5)
+walk_tabs('rc_off')
+walk_exams('rc_off')
+sh('adb shell cmd connectivity airplane-mode disable', 20)
+sh('adb shell svc wifi enable', 20)
+# 7. final cold start
+sh('adb shell am force-stop %s' % PKG, 20); launch(); time.sleep(12); check('final cold start')
+with open(OUT + '/rc_verdict.txt', 'w') as f:
+    f.write('RESULT: %s\n' % ('FAIL' if fails else 'PASS'))
+    f.write('emulator evidence only (x86_64 API 34); not a physical phone; audio not audible-verified; online AI/ASR paths not exercised\n')
+    f.write('PASSED CHECKS: %d\n' % len(passes))
+    for x in fails: f.write('FAIL: %s\n' % x)
+    for x in notes: f.write('NOTE: %s\n' % x)
+L('verdict written: %s' % ('FAIL' if fails else 'PASS'))
