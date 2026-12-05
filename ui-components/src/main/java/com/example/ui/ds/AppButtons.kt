@@ -141,7 +141,7 @@ fun AppButton(
                 onClick()
             })
             .heightIn(min = minHeight)
-            .padding(start = if (icon != null || leading != null) 10.dp else 24.dp, end = if (trailingIcon != null) 10.dp else 24.dp, top = 8.dp, bottom = 8.dp),
+            .padding(start = if (icon != null || leading != null) 10.dp else 16.dp, end = if (trailingIcon != null) 10.dp else 16.dp, top = 8.dp, bottom = 8.dp),
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -152,7 +152,7 @@ fun AppButton(
             IconChip(icon, labelColor)
             Spacer(Modifier.width(10.dp))
         }
-        Text(text, style = label, color = labelColor, maxLines = 2, textAlign = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.weight(1f, fill = false))
+        Text(text, style = label, color = labelColor, maxLines = if (text.contains(' ')) 2 else 1, softWrap = text.contains(' '), textAlign = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.weight(1f, fill = false))
         if (trailingIcon != null) {
             Spacer(Modifier.width(12.dp))
             IconChip(trailingIcon, labelColor)

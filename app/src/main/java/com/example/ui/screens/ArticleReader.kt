@@ -458,8 +458,7 @@ private fun ArticleReaderBody(
                                         modifier = Modifier
                                             .weight(1f)
                                             .heightIn(min = 48.dp),
-                                        testTag = "article_failed_open_original_btn",
-                                        onLight = true
+                                        testTag = "article_failed_open_original_btn"
                                     )
                                     if (onRetry != null) {
                                         DsGhostAction(
@@ -469,7 +468,6 @@ private fun ArticleReaderBody(
                                                 .weight(1f)
                                                 .heightIn(min = 48.dp),
                                             testTag = "article_retry_btn",
-                                        onLight = true
                                         )
                                     }
                                 }
