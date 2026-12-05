@@ -119,12 +119,11 @@ private fun WordScene(seed: String, modifier: Modifier = Modifier) {
     androidx.compose.foundation.Canvas(modifier.testTag("word_scene")) {
         val w = size.width; val ht = size.height
         val sun = androidx.compose.ui.geometry.Offset(w * sunX, ht * sunY)
-        drawCircle(ember.copy(alpha = 0.18f), radius = ht * 0.34f, center = sun)
-        drawCircle(ember, radius = ht * 0.17f, center = sun)
+        drawCircle(ember.copy(alpha = 0.85f), radius = ht * 0.09f, center = sun)
         repeat(7) { i ->
             val sx = w * (((h shr (i + 3)) and 0x7F) / 127f)
             val sy = ht * (0.06f + (((h shr (i + 9)) and 0x3F) / 63f) * 0.3f)
-            drawCircle(ivory.copy(alpha = 0.6f), radius = 2.dp.toPx(), center = androidx.compose.ui.geometry.Offset(sx, sy))
+            drawCircle(ivory.copy(alpha = 0.35f), radius = 1.dp.toPx(), center = androidx.compose.ui.geometry.Offset(sx, sy))
         }
         val far = androidx.compose.ui.graphics.Path().apply {
             moveTo(0f, ht * (hill - 0.04f)); quadraticBezierTo(w * 0.3f, ht * (hill - 0.2f), w * 0.6f, ht * (hill - 0.05f)); quadraticBezierTo(w * 0.85f, ht * (hill + 0.05f), w, ht * (hill - 0.08f)); lineTo(w, ht); lineTo(0f, ht); close()

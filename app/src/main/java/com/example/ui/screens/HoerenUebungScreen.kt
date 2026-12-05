@@ -143,14 +143,14 @@ fun HoerenUebungScreen(
                                 SoundRings(ac, Modifier.fillMaxSize())
                                 GlowDisc(Icons.Rounded.PlayArrow, ac, { play(set) }, "hoeren_uebung_play", size = 136)
                             }
-                            Text(set.article, style = daylightSerif(44.sp).copy(fontWeight = FontWeight.Black, lineHeight = 46.sp), color = Color.White, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().testTag("hoeren_uebung_head"), maxLines = 3)
+                            Text(set.article, style = daylightSerif(44.sp).copy(fontWeight = FontWeight.SemiBold, lineHeight = 46.sp), color = Color.White, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().testTag("hoeren_uebung_head"), maxLines = 3)
                             Spacer(Modifier.height(14.dp))
                             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { GlassChip("$n Fragen"); GlassChip("Tippe zum Anhören") }
                         }
                         step <= n -> {
                             val item = set.items[step - 1]
                             val chosen = picked[item.n]
-                            Text("%02d".format(step), style = daylightSerif(104.sp).copy(fontWeight = FontWeight.Black, lineHeight = 100.sp), color = ac.glow.copy(alpha = 0.55f), modifier = Modifier.fillMaxWidth())
+                            Text("%02d".format(step), style = daylightSerif(104.sp).copy(fontWeight = FontWeight.Normal, lineHeight = 100.sp), color = ac.glow.copy(alpha = 0.55f), modifier = Modifier.fillMaxWidth())
                             Text(item.questionDe, style = daylightSerif(32.sp).copy(fontWeight = FontWeight.Bold, lineHeight = 36.sp), color = Color.White, modifier = Modifier.fillMaxWidth().testTag("hoeren_uebung_question"))
                             Spacer(Modifier.height(22.dp))
                             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -168,7 +168,7 @@ fun HoerenUebungScreen(
                         }
                         else -> {
                             com.example.ui.ds.SkillScene(com.example.ui.ds.SceneKind.Hoeren, ac, Modifier.fillMaxWidth().height(150.dp))
-                            Text(if (rightCount * 2 >= n) "Stark gehört!" else "Weiter üben", style = daylightSerif(40.sp).copy(fontWeight = FontWeight.Black), color = Color.White, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().testTag("hoeren_uebung_hero"))
+                            Text(if (rightCount * 2 >= n) "Stark gehört!" else "Weiter üben", style = daylightSerif(40.sp).copy(fontWeight = FontWeight.SemiBold), color = Color.White, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().testTag("hoeren_uebung_hero"))
                             Spacer(Modifier.height(18.dp))
                             BigScore(rightCount, n, ac, "hoeren_uebung_score")
                             Spacer(Modifier.height(16.dp))

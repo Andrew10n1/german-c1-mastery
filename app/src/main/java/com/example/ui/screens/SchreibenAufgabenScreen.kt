@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
@@ -112,7 +113,7 @@ fun SchreibenAufgabenScreen(
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
                 if (step == 0 || task == null) {
                     com.example.ui.ds.SkillScene(com.example.ui.ds.SceneKind.Schreiben, ac, Modifier.fillMaxWidth().height(200.dp))
-                    Text("Was schreibst du heute?", style = daylightSerif(44.sp).copy(fontWeight = FontWeight.Black, lineHeight = 46.sp), color = Color.White, modifier = Modifier.testTag("schreiben_title"))
+                    Text("Was schreibst du heute?", style = daylightSerif(44.sp).copy(fontWeight = FontWeight.SemiBold, lineHeight = 46.sp), color = Color.White, modifier = Modifier.testTag("schreiben_title"))
                     Spacer(Modifier.height(8.dp))
                     Text("Wähle eine Textsorte.", style = body.copy(fontSize = 17.sp), color = Color.White.copy(alpha = 0.8f))
                     Spacer(Modifier.height(24.dp))
@@ -139,7 +140,7 @@ fun SchreibenAufgabenScreen(
                     if (step == 1) {
                         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.testTag("schreiben_head")) { GlassChip(task.formatDe); GlassChip(task.register) }
                         Spacer(Modifier.height(16.dp))
-                        Text(task.topicDe, style = daylightSerif(44.sp).copy(fontWeight = FontWeight.Black, lineHeight = 46.sp), color = Color.White)
+                        Text(task.topicDe, style = daylightSerif(44.sp).copy(fontWeight = FontWeight.SemiBold, lineHeight = 46.sp), color = Color.White)
                         Spacer(Modifier.height(14.dp))
                         Text(task.situationDe, style = body.copy(fontSize = 17.sp, lineHeight = 25.sp), color = Color.White.copy(alpha = 0.85f), modifier = Modifier.testTag("schreiben_situation"))
                         task.inputDe?.let {
@@ -154,7 +155,7 @@ fun SchreibenAufgabenScreen(
                     } else {
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                             Column(Modifier.weight(1f)) {
-                                Text(task.topicDe, style = daylightSerif(30.sp).copy(fontWeight = FontWeight.Black, lineHeight = 32.sp), color = Color.White, maxLines = 2)
+                                Text(task.topicDe, style = daylightSerif(30.sp).copy(fontWeight = FontWeight.SemiBold, lineHeight = 32.sp), color = Color.White, maxLines = 2)
                                 Spacer(Modifier.height(4.dp))
                                 Text("mindestens ${task.minWords} Wörter", style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 14.sp), color = Color.White.copy(alpha = 0.75f), modifier = Modifier.testTag("schreiben_count"))
                             }
@@ -229,25 +230,22 @@ fun SchreibenAufgabenScreen(
 internal fun FormatTile(label: String, icon: ImageVector, tag: String, onClick: () -> Unit) {
     val ac = SkillAccent.Schreiben
     Row(
-        Modifier.fillMaxWidth().testTag(tag).clip(RoundedCornerShape(28.dp))
-            .background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.16f), Color.White.copy(alpha = 0.07f))))
-            .pressScale(onClick).heightIn(min = 92.dp).padding(horizontal = 18.dp),
+        Modifier.fillMaxWidth().testTag(tag).clip(RoundedCornerShape(18.dp))
+            .background(Color.White.copy(alpha = 0.06f))
+            .border(1.dp, Color.White.copy(alpha = 0.12f), RoundedCornerShape(18.dp))
+            .pressScale(onClick).heightIn(min = 76.dp).padding(horizontal = 18.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Box(Modifier.size(58.dp).clip(androidx.compose.foundation.shape.CircleShape).background(androidx.compose.ui.graphics.Brush.linearGradient(listOf(Color.White, ac.glow))), contentAlignment = Alignment.Center) {
-            Icon(icon, contentDescription = null, tint = ac.deep, modifier = Modifier.size(30.dp))
-        }
+        Icon(icon, contentDescription = null, tint = ac.glow, modifier = Modifier.size(26.dp))
         Spacer(Modifier.width(16.dp))
-        Text(label, style = daylightSerif(26.sp).copy(fontWeight = FontWeight.Black), color = Color.White)
+        Text(label, style = daylightSerif(22.sp).copy(fontWeight = FontWeight.SemiBold), color = Color.White)
     }
 }
 
 @Composable
 internal fun PointRow(n: Int, text: String) {
-    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Color(0xFF0B1020).copy(alpha = 0.74f)).padding(horizontal = 14.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.size(32.dp).clip(RoundedCornerShape(16.dp)).background(Color.White), contentAlignment = Alignment.Center) {
-            Text("$n", style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Bold), color = SkillAccent.Schreiben.deep)
-        }
+    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Color.White.copy(alpha = 0.06f)).padding(horizontal = 14.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text("$n", style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.SemiBold), color = SkillAccent.Schreiben.glow, modifier = Modifier.width(20.dp))
         Spacer(Modifier.width(12.dp))
         Text(text, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 16.sp, lineHeight = 22.sp), color = Color.White)
     }

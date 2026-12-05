@@ -723,7 +723,7 @@ private fun LibraryEmptyFrame(
     com.example.ui.ds.GlassPanel(modifier = Modifier.testTag("library_empty"), contentPadding = 0.dp) {
         com.example.ui.ds.HubScene(com.example.ui.ds.HubSceneKind.Journal, com.example.ui.ds.HubAccent.Wortschatz, Modifier.fillMaxWidth().height(130.dp))
         Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("Die Bibliothek ist leer", style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Black), color = androidx.compose.ui.graphics.Color.White)
+            Text("Die Bibliothek ist leer", style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold), color = androidx.compose.ui.graphics.Color.White)
             Text(hint, style = MaterialTheme.typography.bodyLarge, color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.9f))
             if (actionLabel != null && onAction != null) {
                 com.example.ui.ds.GlassListRow(title = actionLabel, onClick = onAction, tag = "library_empty_action")
@@ -737,7 +737,7 @@ private fun LibraryErrorFrame(message: String, onRetry: () -> Unit) {
     com.example.ui.ds.GlassPanel(modifier = Modifier.testTag("library_error"), contentPadding = 0.dp) {
         com.example.ui.ds.HubScene(com.example.ui.ds.HubSceneKind.Journal, com.example.ui.ds.HubAccent.Wortschatz, Modifier.fillMaxWidth().height(130.dp))
         Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("Bibliothek nicht geladen", style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Black), color = androidx.compose.ui.graphics.Color.White)
+            Text("Bibliothek nicht geladen", style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold), color = androidx.compose.ui.graphics.Color.White)
             Text(message, style = MaterialTheme.typography.bodyLarge, color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.9f))
             com.example.ui.ds.GlassListRow(title = "Erneut versuchen", onClick = onRetry, tag = "library_error_retry")
         }

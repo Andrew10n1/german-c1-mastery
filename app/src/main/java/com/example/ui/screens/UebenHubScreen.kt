@@ -236,7 +236,7 @@ fun UebenHubScreen(
                         Column(Modifier.weight(1.25f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text(
                                 text = category.title,
-                                style = com.example.ui.ds.daylightSerif(28.sp).copy(fontWeight = FontWeight.Black),
+                                style = com.example.ui.ds.daylightSerif(28.sp).copy(fontWeight = FontWeight.SemiBold),
                                 color = androidx.compose.ui.graphics.Color.White,
                                 maxLines = 1,
                                 softWrap = false
