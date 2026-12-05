@@ -1,0 +1,1927 @@
+{
+ "format": "Goethe C1 Lesen Teil 3 – Wikipedia-Text mit Multiple Choice (Prototyp)",
+ "noticeDe": "Texte: echte, von Menschen geschriebene Wikipedia-Absätze (CC BY-SA 4.0), unverändert. Fragen und Optionen: geschrieben von Instinct, nicht von Menschen geprüft. Kein Original-Prüfungsmaterial.",
+ "reviewStatus": "text human-written (Wikipedia); questions written by Instinct, not human-reviewed; no pilot",
+ "tasks": [
+  {
+   "id": "lesen_t3_mc_wp01",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "POLITICS_SOCIETY",
+   "titleDe": "Meinungsfreiheit: Bedeutung des Grundrechts auf Meinungsfreiheit, Schutzbereich",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "Unwahre Tatsachenbehauptungen müssen in der Regel nicht hingenommen werden, wahre Tatsachenbehauptungen schon. Wer eine das Persönlichkeitsrecht eines anderen beeinträchtigende Tatsachenbehauptung aufstellt, hat diese nach den §§ 186 StGB, 823 Abs. 2 BGB entsprechend zu beweisen. Ist eine Tatsachenbehauptung weder erweislich wahr noch erweislich falsch, so hat eine Abwägung zu erfolgen. Es bedarf eines Ausgleichs zwischen der Meinungsfreiheit und dem Persönlichkeitsschutz. „Hiernach kann unter bestimmten Umständen auch eine möglicherweise unwahre Behauptung denjenigen, die sie aufstellen oder verbreiten, so lange nicht untersagt werden, wie sie im Vorfeld hinreichend sorgfältige Recherchen über den Wahrheitsgehalt angestellt haben“. Zu berücksichtigen ist auch die Schwere des Eingriffs in das Persönlichkeitsrecht und der Umgang mit Sorgfalts- und Aufklärungspflichten und -möglichkeiten (verstärkt im Fall der Presse). „Wird offenbar, dass die Wahrheit einer persönlichkeitsverletzenden Behauptung sich nicht erweisen lässt, ist es zuzumuten, auch nach Abschluss umfassender Recherchen kenntlich zu machen, wenn verbreitete Behauptungen durch das Ergebnis eigener Nachforschungen nicht gedeckt sind oder kontrovers beurteilt werden.“",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_wp01_q1",
+     "stemDe": "Was gilt nach dem Text für unwahre Tatsachenbehauptungen?",
+     "options": [
+      "Sie werden wie Meinungen behandelt.",
+      "Sie müssen in der Regel nicht hingenommen werden.",
+      "Sie sind immer erlaubt.",
+      "Sie müssen von der Presse nie belegt werden."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Im Text steht: „Unwahre Tatsachenbehauptungen müssen in der Regel nicht hingenommen werden“"
+    },
+    {
+     "id": "lesen_t3_mc_wp01_q2",
+     "stemDe": "Was muss geschehen, wenn eine Tatsachenbehauptung weder erweislich wahr noch erweislich falsch ist?",
+     "options": [
+      "Das Gericht lehnt den Fall ab.",
+      "Sie wird automatisch erlaubt.",
+      "Es muss abgewogen werden.",
+      "Sie wird automatisch verboten."
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Im Text steht: „so hat eine Abwägung zu erfolgen“"
+    },
+    {
+     "id": "lesen_t3_mc_wp01_q3",
+     "stemDe": "Wann darf eine möglicherweise unwahre Behauptung nach dem zitierten Urteil nicht untersagt werden?",
+     "options": [
+      "Wenn der Betroffene zustimmt.",
+      "Wenn vorher hinreichend sorgfältig recherchiert wurde.",
+      "Wenn die Behauptung sehr kurz ist.",
+      "Wenn sie nur im Internet steht."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Im Text steht: „hinreichend sorgfältige Recherchen über den Wahrheitsgehalt angestellt haben“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Meinungsfreiheit",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Meinungsfreiheit&oldid=270117706",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Meinungsfreiheit&action=history",
+    "revisionId": 270117706,
+    "revisionTimestamp": "2026-08-31T08:46:28Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Meinungsfreiheit“, Wikipedia (de), Version 270117706 vom 2026-08-31, https://de.wikipedia.org/w/index.php?title=Meinungsfreiheit&oldid=270117706 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: zusammenhängende Absätze aus dem Originalartikel, Text unverändert. Fragen und Antwortoptionen geschrieben von Instinct, nicht von Menschen geprüft.",
+   "modified": false
+  },
+  {
+   "id": "lesen_t3_mc_wp02",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "BUSINESS_CORPORATE",
+   "titleDe": "Arbeitsprozess (Arbeitssoziologie): Arbeitsprozesstheorie",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "Als Begründer der Arbeitsprozesstheorie (englisch labor process theory) gilt Harry Braverman, der 1974 in der Tradition des Marxismus davon ausging, dass Managementstrategien insbesondere der Kontrolle des Personals und der Sicherung der Herrschaft dienen. Für ihn führe die zunehmende Trennung von körperlicher und geistiger Arbeit zur Degradierung menschlicher Arbeit und sei verantwortlich für die Dequalifizierung der Arbeiter. Er lässt dabei jedoch nicht nur die Marktentwicklung und die Marktregulierung außer Acht, sondern auch die Tatsache, dass der Arbeitgeber auf Verhandlungen mit den Arbeitnehmern und auf Kompromisse angewiesen ist. Im Mittelpunkt der Arbeitsprozesstheorie stehen Strategien, mit denen das Management versucht, die Kontrolle über den Arbeitsprozess zu gewinnen und zu behalten. Das bedeutet konkret, opportunistisches Verhalten der Arbeitnehmer zu verhindern und ein aus betrieblicher Sicht möglichst günstiges Verhältnis von Arbeitsentgelt und Arbeitsleistung zu erreichen; in den einschlägigen Studien erscheint der Arbeitsprozess dementsprechend als ein Kampf um Arbeitsbedingungen und den Anteil am Arbeitsertrag. Der Arbeitsertrag ist nach Silvio Gesell nicht das Produkt der Arbeit, sondern das eines Vertrages, also der erzielte Umsatzerlös von Gütern und Dienstleistungen.",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_wp02_q1",
+     "stemDe": "Wer gilt als Begründer der Arbeitsprozesstheorie?",
+     "options": [
+      "Karl Marx",
+      "Harry Braverman",
+      "Joseph Schumpeter",
+      "Silvio Gesell"
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Im Text steht: „Als Begründer der Arbeitsprozesstheorie (englisch labor process theory) gilt Harry Braverman“"
+    },
+    {
+     "id": "lesen_t3_mc_wp02_q2",
+     "stemDe": "Was steht im Mittelpunkt der Arbeitsprozesstheorie?",
+     "options": [
+      "Die Marktregulierung.",
+      "Die Höhe der Löhne.",
+      "Strategien des Managements, die Kontrolle über den Arbeitsprozess zu gewinnen und zu behalten.",
+      "Die Gründung von Firmen."
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Im Text steht: „Im Mittelpunkt der Arbeitsprozesstheorie stehen Strategien“"
+    },
+    {
+     "id": "lesen_t3_mc_wp02_q3",
+     "stemDe": "Was wird Braverman im Text vorgeworfen?",
+     "options": [
+      "Er habe die Arbeit überschätzt.",
+      "Er habe Gesell falsch zitiert.",
+      "Er lasse Marktentwicklung und die Verhandlungsabhängigkeit des Arbeitgebers außer Acht.",
+      "Er habe kein Buch geschrieben."
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Im Text steht: „lässt dabei jedoch nicht nur die Marktentwicklung und die Marktregulierung außer Acht“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Arbeitsprozess (Arbeitssoziologie)",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Arbeitsprozess_(Arbeitssoziologie)&oldid=232061652",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Arbeitsprozess_(Arbeitssoziologie)&action=history",
+    "revisionId": 232061652,
+    "revisionTimestamp": "2023-03-22T12:59:05Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Arbeitsprozess (Arbeitssoziologie)“, Wikipedia (de), Version 232061652 vom 2023-03-22, https://de.wikipedia.org/w/index.php?title=Arbeitsprozess_(Arbeitssoziologie)&oldid=232061652 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: zusammenhängende Absätze aus dem Originalartikel, Text unverändert. Fragen und Antwortoptionen geschrieben von Instinct, nicht von Menschen geprüft.",
+   "modified": false
+  },
+  {
+   "id": "lesen_t3_mc_wp03",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "LEGAL_ADMINISTRATIVE",
+   "titleDe": "Nichtraucherschutzgesetze in Deutschland: Arbeitsplatz",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "Sind feuergefährliche oder explosive Stoffe vorhanden, ist ein Rauchverbot anzuordnen, um die Gefahr eines Brandes oder einer Explosion zu verringern.\n\nArbeitgeber sind daneben durch die Arbeitsstättenverordnung verpflichtet, den Nichtraucherschutz am Arbeitsplatz zu gewährleisten. Der Arbeitgeber hat danach die erforderlichen Maßnahmen zu treffen, damit die nicht rauchenden Beschäftigten in Arbeitsstätten wirksam vor den Gesundheitsgefahren durch Tabakrauch geschützt sind (§ 5 ArbStättV). Er hat ein allgemeines oder auf einzelne Bereiche des Betriebes beschränktes Rauchverbot zu erlassen, falls der Nichtraucherschutz nicht anders erreicht werden kann.\n\nArbeitnehmer haben demnach grundsätzlich Anspruch auf einen rauchfreien Arbeitsplatz. Dagegen haben Raucher keinen Anspruch, dass ihnen das Rauchen während der Arbeit oder der Pause ermöglicht wird. Ausnahmen davon gelten jedoch in Arbeitsstätten mit Publikumsverkehr. Hier braucht der Arbeitgeber Schutzmaßnahmen nur insoweit zu treffen, als die Natur des Betriebes und die Art der Beschäftigung es zulassen (§ 5 Abs. 2 ArbStättV). Arbeitnehmer, die in einer Gaststätte arbeiten, in der das Rauchen gesetzlich verboten ist, haben Anspruch auf einen rauchfreien Arbeitsplatz.",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_wp03_q1",
+     "stemDe": "Was ist anzuordnen, wenn feuergefährliche oder explosive Stoffe vorhanden sind?",
+     "options": [
+      "Ein Rauchverbot.",
+      "Ein Betriebsurlaub.",
+      "Eine Brandschutzübung.",
+      "Eine Raucherzone."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Im Text steht: „ist ein Rauchverbot anzuordnen“"
+    },
+    {
+     "id": "lesen_t3_mc_wp03_q2",
+     "stemDe": "Welchen Anspruch haben Arbeitnehmer grundsätzlich?",
+     "options": [
+      "Auf höheren Lohn bei Rauch.",
+      "Auf eine Raucherpause.",
+      "Auf einen eigenen Raucherraum.",
+      "Auf einen rauchfreien Arbeitsplatz."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Im Text steht: „grundsätzlich Anspruch auf einen rauchfreien Arbeitsplatz“"
+    },
+    {
+     "id": "lesen_t3_mc_wp03_q3",
+     "stemDe": "Was gilt für Arbeitsstätten mit Publikumsverkehr?",
+     "options": [
+      "Dort gilt immer ein Rauchverbot.",
+      "Dort darf unbeschränkt geraucht werden.",
+      "Der Arbeitgeber muss Schutzmaßnahmen nur insoweit treffen, wie Betrieb und Beschäftigung es zulassen.",
+      "Dort gilt die Arbeitsstättenverordnung nicht."
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Im Text steht: „nur insoweit zu treffen, als die Natur des Betriebes und die Art der Beschäftigung es zulassen“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Nichtraucherschutzgesetze in Deutschland",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Nichtraucherschutzgesetze_in_Deutschland&oldid=271133738",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Nichtraucherschutzgesetze_in_Deutschland&action=history",
+    "revisionId": 271133738,
+    "revisionTimestamp": "2026-10-08T00:28:05Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Nichtraucherschutzgesetze in Deutschland“, Wikipedia (de), Version 271133738 vom 2026-10-08, https://de.wikipedia.org/w/index.php?title=Nichtraucherschutzgesetze_in_Deutschland&oldid=271133738 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: zusammenhängende Absätze aus dem Originalartikel, Text unverändert. Fragen und Antwortoptionen geschrieben von Instinct, nicht von Menschen geprüft.",
+   "modified": false
+  },
+  {
+   "id": "lesen_t3_mc_wp04",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "POLITICS_SOCIETY",
+   "titleDe": "Föderalismus in Deutschland",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "Der Föderalismus in Deutschland (von lateinisch foedus „Bund“, „Bündnis“) ist ein Prinzip der Staatsorganisation. Die Bundesrepublik Deutschland besteht aus dem Bund und teilsouveränen Gliedstaaten, die ihrerseits eigene staatliche Aufgaben erfüllen, den Bundesländern. Bund und Länder sind zu einem übergeordneten Ganzen zusammengeschlossen, sodass die Staatsqualität des Gesamtstaates durch die föderale Vereinigung begründet wird.\n\nIn der Bundesrepublik ist der Föderalismus durch Artikel 20 des Grundgesetzes ein Staatsstrukturprinzip und somit grundlegender Teil des politischen Systems. Die Ewigkeitsklausel legt fest, dass er unabänderlich festgeschrieben ist.\n\nIm föderalen Bundesstaat sind die staatlichen Aufgaben zwischen Bund und Gliedstaaten so aufgeteilt, dass beide politischen Ebenen jeweils für bestimmte (verfassungsgemäß festgelegte) Aufgaben selbst zuständig sind. Die Autonomie der Gliedstaaten in einem föderativen System zeigt sich darin, dass die Glieder des Bundes über eigene Legitimität, Rechte und Kompetenzen verfügen. So hat jedes Land eine eigene Landesverfassung (Verfassungsautonomie) und dementsprechend eigenständige politische Institutionen für die Exekutive, die Judikative und die Legislative.",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_wp04_q1",
+     "stemDe": "Was bedeutet Föderalismus in Deutschland nach dem Text?",
+     "options": [
+      "Ein Bündnis mit anderen Staaten.",
+      "Ein Wahlsystem für den Bundestag.",
+      "Ein Prinzip der Staatsorganisation, bei dem Bund und Länder eigene Aufgaben haben.",
+      "Eine zentrale Regierung ohne Länder."
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Im Text steht: „ist ein Prinzip der Staatsorganisation“"
+    },
+    {
+     "id": "lesen_t3_mc_wp04_q2",
+     "stemDe": "Was legt die Ewigkeitsklausel fest?",
+     "options": [
+      "Dass der Föderalismus unabänderlich festgeschrieben ist.",
+      "Dass der Bund alle Aufgaben übernimmt.",
+      "Dass es nur eine Verfassung gibt.",
+      "Dass die Länder aufgelöst werden können."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Im Text steht: „dass er unabänderlich festgeschrieben ist“"
+    },
+    {
+     "id": "lesen_t3_mc_wp04_q3",
+     "stemDe": "Woran zeigt sich die Autonomie der Länder?",
+     "options": [
+      "Daran, dass sie eigene Währungen ausgeben.",
+      "Daran, dass sie keinen Bundesgesetzen unterliegen.",
+      "Daran, dass sie ihre Grenzen frei ändern.",
+      "Unter anderem daran, dass jedes Land eine eigene Landesverfassung hat."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Im Text steht: „jedes Land eine eigene Landesverfassung“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Föderalismus in Deutschland",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Föderalismus_in_Deutschland&oldid=270822173",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Föderalismus_in_Deutschland&action=history",
+    "revisionId": 270822173,
+    "revisionTimestamp": "2026-09-27T08:28:30Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Föderalismus in Deutschland“, Wikipedia (de), Version 270822173 vom 2026-09-27, https://de.wikipedia.org/w/index.php?title=Föderalismus_in_Deutschland&oldid=270822173 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: zusammenhängende Absätze aus dem Originalartikel, Text unverändert. Fragen und Antwortoptionen geschrieben von Instinct, nicht von Menschen geprüft.",
+   "modified": false
+  },
+  {
+   "id": "lesen_t3_mc_wp05",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "ACADEMIC_RESEARCH",
+   "titleDe": "Bildungsmonitoring: Deutschland",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "Die Ergebnisse werden sowohl der Bildungspolitik in Form von Steuerungs- und Handlungswissen als auch Bildungseinrichtungen für ihre Qualitätsentwicklung zur Verfügung gestellt, um deren Entscheidungen und Entwicklungsprozesse auf fundierter Datenbasis zu verbessern. Das Institut zur Qualitätsentwicklung im Bildungswesen (IQB) in Berlin ist eine weitere wichtige Forschungseinrichtung, die mit den bundesweiten Vergleichsarbeiten in der Schule ein Bildungsmonitoring betreibt.\n\nZusätzlich erhebt ein kommunales Bildungsmonitoring in 40 teilnehmenden Kommunen die jeweilige Bildungssituation vor Ort und gibt ein geeignetes Instrument zur Steuerung und Koordination der lokalen Bildungsprozesse und Bildungsakteure, unterstützt durch das Bundesförderprogramm Lernen vor Ort, einer gemeinsamen Initiative des Bundesministeriums für Bildung und Forschung (BMBF) und deutscher Stiftungen. Im Rahmen lokaler Bildungslandschaften werden ein lebenslanges, aufeinander abgestimmtes Lernen und erfolgreiche Bildungsbiografien angebahnt. Auch die Übertragung auf weitere Bildungsregionen wird angestrebt.\n\nZum Bildungsmonitoring gehören auch private Initiativen wie der alljährliche Bildungsmonitor der Initiative Neue Soziale Marktwirtschaft, die die Bildungspolitik der Länder einem Ranking unterzieht. Wenn dabei Maßnahmen hoch bewertet werden, die den Interessen von Arbeitgebern entsprechen, wie eine hohe MINT-Ausrichtung, die in der Aufmerksamkeit und den Stundenzahlen auf Kosten von gesellschaftswissenschaftlichen Fächer in der Bildung geht, zeigt das die Problematik gerade am Beispiel des bestbewerteten Landes Sachsen. Es weist eine nur geringe demokratische Orientierung auf.",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_wp05_q1",
+     "stemDe": "Wofür werden die Ergebnisse des Bildungsmonitorings zur Verfügung gestellt?",
+     "options": [
+      "Nur für Eltern.",
+      "Nur für Zeitungen.",
+      "Für Bildungspolitik und Bildungseinrichtungen, um Entscheidungen auf fundierter Datenbasis zu verbessern.",
+      "Nur für Schüler."
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Im Text steht: „auf fundierter Datenbasis zu verbessern“"
+    },
+    {
+     "id": "lesen_t3_mc_wp05_q2",
+     "stemDe": "Was erhebt das kommunale Bildungsmonitoring?",
+     "options": [
+      "Die Löhne der Lehrer.",
+      "Die Zahl der Schulbücher.",
+      "Die jeweilige Bildungssituation vor Ort.",
+      "Die Kosten der Universitäten."
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Im Text steht: „erhebt ein kommunales Bildungsmonitoring in 40 teilnehmenden Kommunen die jeweilige Bildungssituation vor Ort“"
+    },
+    {
+     "id": "lesen_t3_mc_wp05_q3",
+     "stemDe": "Was zeigt das Beispiel des Bildungsmonitors laut Text?",
+     "options": [
+      "Dass es keine Rankings gibt.",
+      "Das Problem einer Bewertung, die Arbeitgeberinteressen bevorzugt, am Beispiel Sachsens.",
+      "Dass alle Länder gleich gut sind.",
+      "Dass Sachsen am schlechtesten ist."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Im Text steht: „zeigt das die Problematik gerade am Beispiel des bestbewerteten Landes Sachsen“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Bildungsmonitoring",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Bildungsmonitoring&oldid=268987756",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Bildungsmonitoring&action=history",
+    "revisionId": 268987756,
+    "revisionTimestamp": "2026-07-21T09:51:36Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Bildungsmonitoring“, Wikipedia (de), Version 268987756 vom 2026-07-21, https://de.wikipedia.org/w/index.php?title=Bildungsmonitoring&oldid=268987756 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: zusammenhängende Absätze aus dem Originalartikel, Text unverändert. Fragen und Antwortoptionen geschrieben von Instinct, nicht von Menschen geprüft.",
+   "modified": false
+  },
+  {
+   "id": "lesen_t3_mc_wp06",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "ENVIRONMENT_URBAN",
+   "titleDe": "Recycling: Downcycling und Upcycling",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "Das Ausgangsprodukt, das Erfassungskonzept (Gelber Sack, Recyclinghof, gewerbliche Sammlung etc.) und die zur Aufbereitung nutzbare Infrastruktur entscheiden darüber, welche Recyclingrouten möglich sind, und damit über die Qualität des gewonnenen Rezyklats. Viele vermischte oder verschmutzte Stoffe lassen sich nicht ökonomisch aufbereiten, ohne die Stoffeigenschaften oder die Verarbeitbarkeit zu verschlechtern. Um die Qualitätsminderung, die mit vielen Recyclingprozessen einhergeht, zu verdeutlichen, wird der Begriff Downcycling verwendet.\n\nWird ein Produkt hingegen in ein neues, höherwertiges Produkt umgewandelt, wird dies als Upcycling bezeichnet. Dabei sind viele Formen des Upcyclings wie die Bearbeitung von Produktionsresten für Kunstprojekte oder die Sammlung von Fallobst eigentlich eine Vorbereitung zur Wiederverwendung, also kein Recycling im Sinne des KrWG, sondern eine Maßnahme zur Abfallvermeidung. Beispiele für Upcycling als Formen des Recyclings im engeren Sinn sind die Verwertung von Kaffeesatz bei der Produktion von Kaffeetassen oder die Herstellung von Designermode aus Textilabfällen.\n\nDie Verwertung von Kunststoffabfällen ist in der Regel ein Downcycling, da Polymere bei der Wiederverarbeitung und unter Umwelteinflüssen dazu neigen zu degradieren. Der Grad der Degradation hängt vom Grundpolymer, von der Beanspruchung während der Nutzung, vom gewählten Aufbereitungs- und dem anschließenden Verarbeitungsverfahren sowie vom Gehalt an Additiven ab. Stabilisierende Additive können den oxidativen Abbau der Molekülketten bei der Verarbeitung und während der Gebrauchsphase stark herabsetzen. In einigen Fällen erreicht der verwertete Kunststoff durchaus das Eigenschaftsniveau der Primärware, insbesondere bei hoher Qualität und Sortenreinheit der Ausgangsstoffe.",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_wp06_q1",
+     "stemDe": "Wofür wird der Begriff Downcycling verwendet?",
+     "options": [
+      "Für die Herstellung höherwertiger Produkte.",
+      "Für die Qualitätsminderung, die mit vielen Recyclingprozessen einhergeht.",
+      "Für das Verbrennen von Abfall.",
+      "Für das Sammeln von Fallobst."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Im Text steht: „Um die Qualitätsminderung, die mit vielen Recyclingprozessen einhergeht, zu verdeutlichen, wird der Begriff Downcycling verwendet“"
+    },
+    {
+     "id": "lesen_t3_mc_wp06_q2",
+     "stemDe": "Welches Beispiel nennt der Text für Upcycling im engeren Sinn?",
+     "options": [
+      "Das Sammeln von Fallobst.",
+      "Designermode aus Textilabfällen.",
+      "Das Entsorgen im Gelben Sack.",
+      "Die Verbrennung von Kunststoff."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Im Text steht: „die Herstellung von Designermode aus Textilabfällen“"
+    },
+    {
+     "id": "lesen_t3_mc_wp06_q3",
+     "stemDe": "Warum ist die Verwertung von Kunststoffabfällen meist ein Downcycling?",
+     "options": [
+      "Weil Polymere bei der Wiederverarbeitung dazu neigen zu degradieren.",
+      "Weil Additive verboten sind.",
+      "Weil Kunststoff zu teuer ist.",
+      "Weil Kunststoff nicht gesammelt wird."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Im Text steht: „da Polymere bei der Wiederverarbeitung und unter Umwelteinflüssen dazu neigen zu degradieren“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Recycling",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Recycling&oldid=272122699",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Recycling&action=history",
+    "revisionId": 272122699,
+    "revisionTimestamp": "2026-11-13T09:56:05Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Recycling“, Wikipedia (de), Version 272122699 vom 2026-11-13, https://de.wikipedia.org/w/index.php?title=Recycling&oldid=272122699 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: zusammenhängende Absätze aus dem Originalartikel, Text unverändert. Fragen und Antwortoptionen geschrieben von Instinct, nicht von Menschen geprüft.",
+   "modified": false
+  },
+  {
+   "id": "lesen_t3_mc_wp07",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "SCIENCE_TECHNOLOGY",
+   "titleDe": "Cliquenanalyse: Kritik",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "Der Hauptkritikpunkt an der Cliquenanalyse ist die geringe Robustheit von 1-Cliquen. Eine einzige fehlende Verbindung kann große Teile des Netzwerkes aus einer 1-Clique ausschließen. In der Praxis muss davon ausgegangen werden, dass die Netzwerke unvollständig sind. Dadurch sind 1-Cliquen in großen Netzwerken in der Regel klein im Verhältnis zum Gesamtnetzwerk.\n\nBei n-Cliquen höheren Grades, die als Reaktion auf diese Probleme als Alternative verwendet werden, entfernt man sich jedoch zunehmend von einem Verständnis der „Clique“ als „Gruppe, die eng verbunden ist“: 2-Cliquen inkludieren Freunde von Freunden, 3-Cliquen bereits Personen, die man „über 3 Ecken“ kennt (siehe Kleine-Welt-Phänomen).\n\nIn der Cliquenanalyse wird häufig angenommen, dass in Cliquen Homophilie zu beobachten ist. Allerdings sind Cliquen in der Netzwerkanalyse zunächst ausschließlich über ein relationales Merkmal definiert. Eine qualitative Differenzierung der sozialen Beziehungen findet nicht statt. Alle Kinder einer Schulklasse kennen sich, gehören also zur selben Clique. Die Beziehung zwischen besten Freunden und das Verhältnis beliebiger Kinder in der Schulklasse werden gleich behandelt. Das Konstrukt der Clique kann also nicht ohne weiteres, wie in der Alltagssprache, mit dem Konzept der Peergroup synonym verwendet werden.",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_wp07_q1",
+     "stemDe": "Was ist der Hauptkritikpunkt an der Cliquenanalyse?",
+     "options": [
+      "Dass sie zu große Netzwerke braucht.",
+      "Die geringe Robustheit von 1-Cliquen.",
+      "Dass sie nur Kinder untersucht.",
+      "Dass sie keine Netzwerke erfasst."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Im Text steht: „Der Hauptkritikpunkt an der Cliquenanalyse ist die geringe Robustheit von 1-Cliquen“"
+    },
+    {
+     "id": "lesen_t3_mc_wp07_q2",
+     "stemDe": "Was bedeutet es, wenn n-Cliquen höheren Grades verwendet werden?",
+     "options": [
+      "Die Cliquen werden kleiner.",
+      "Es werden nur beste Freunde erfasst.",
+      "Man entfernt sich vom Verständnis der Clique als eng verbundene Gruppe.",
+      "Das Netzwerk wird vollständig."
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Im Text steht: „entfernt man sich jedoch zunehmend von einem Verständnis der „Clique“ als „Gruppe, die eng verbunden ist““"
+    },
+    {
+     "id": "lesen_t3_mc_wp07_q3",
+     "stemDe": "Warum ist Clique nicht ohne Weiteres gleich Peergroup?",
+     "options": [
+      "Weil Cliquen nur im Internet vorkommen.",
+      "Weil beides dasselbe bedeutet.",
+      "Weil Peergroups immer größer sind.",
+      "Weil Cliquen nur über ein relationales Merkmal definiert werden und soziale Beziehungen nicht qualitativ unterschieden werden."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Im Text steht: „Eine qualitative Differenzierung der sozialen Beziehungen findet nicht statt“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Cliquenanalyse",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Cliquenanalyse&oldid=256084110",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Cliquenanalyse&action=history",
+    "revisionId": 256084110,
+    "revisionTimestamp": "2025-05-17T13:59:41Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Cliquenanalyse“, Wikipedia (de), Version 256084110 vom 2025-05-17, https://de.wikipedia.org/w/index.php?title=Cliquenanalyse&oldid=256084110 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: zusammenhängende Absätze aus dem Originalartikel, Text unverändert. Fragen und Antwortoptionen geschrieben von Instinct, nicht von Menschen geprüft.",
+   "modified": false
+  },
+  {
+   "id": "lesen_t3_mc_wp08",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "ENVIRONMENT_URBAN",
+   "titleDe": "Urbanisierung: Ursachen",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "In den Industrienationen war einer der Gründe die Reduktion des Arbeitskräftebedarfs durch die Mechanisierung der Landwirtschaft. In ländlichen Regionen wurde die Infrastruktur aufgrund höherer Kosten und geringerer Rentabilität nicht in dem Umfang zur Verfügung gestellt wie im städtischen Bereich.\n\nHinzu kommen Urbanitäts- und Infrastrukturverluste durch kommunale Gebietsreformen, die die Abwanderung beschleunigen. In Deutschland verloren dadurch über 20.000 Dörfer und Kleinstädte ihre ökonomische Basis.\n\nHeute findet der Urbanisierungsprozess vor allem in Ländern statt, deren ländliche Regionen kaum Erwerbsmöglichkeiten bieten. In diesen Ländern entwickeln sich rapide wachsende Millionenstädte mit einer häufig kaum überschaubaren oder gar steuerbaren Bebauung. Beispiele für solche Städte sind Istanbul (mit über 15 Millionen Einwohnern), Lagos (10 Millionen) oder Mexiko-Stadt (20 Millionen). Die Bedingungen in den Slums der neuen Megastädte sind häufig in vielen Aspekten katastrophal, aber für die Landflüchtenden oft attraktiver als in ihrer Herkunftsregion. Diese Land-Stadt-Migration trifft zunehmend auch auf die länderübergreifende Migration zu, also auf die Wanderung von der ländlichen Region eines Landes in die Stadt eines anderen. Diese Form der Migration vollzieht sich häufig in Form der Kettenwanderung, was bedeutet, dass ein Pionierwanderer über Netzwerke erste Kontakte in die Zielregion anbahnt, migriert, einen Arbeitsplatz sucht und später Ehepartner, Kinder oder Verwandte nachholt.",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_wp08_q1",
+     "stemDe": "Was war in Industrienationen einer der Gründe für die Urbanisierung?",
+     "options": [
+      "Die Abschaffung der Städte.",
+      "Die Mechanisierung der Landwirtschaft verringerte den Bedarf an Arbeitskräften.",
+      "Der Bau von Autobahnen.",
+      "Das Verbot der Landwirtschaft."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Im Text steht: „die Reduktion des Arbeitskräftebedarfs durch die Mechanisierung der Landwirtschaft“"
+    },
+    {
+     "id": "lesen_t3_mc_wp08_q2",
+     "stemDe": "Wo findet der Urbanisierungsprozess heute vor allem statt?",
+     "options": [
+      "In Ländern, deren ländliche Regionen kaum Erwerbsmöglichkeiten bieten.",
+      "In Ländern ohne Städte.",
+      "In Ländern mit hoher Landwirtschaft.",
+      "Nur in Deutschland."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Im Text steht: „in Ländern statt, deren ländliche Regionen kaum Erwerbsmöglichkeiten bieten“"
+    },
+    {
+     "id": "lesen_t3_mc_wp08_q3",
+     "stemDe": "Was bedeutet Kettenwanderung?",
+     "options": [
+      "Die Rückkehr aller Migranten.",
+      "Eine Wanderung entlang von Flüssen.",
+      "Eine Wanderung nur innerhalb eines Dorfes.",
+      "Ein Pionierwanderer bahnt Kontakte an und holt später Verwandte nach."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Im Text steht: „ein Pionierwanderer über Netzwerke erste Kontakte in die Zielregion anbahnt“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Urbanisierung",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Urbanisierung&oldid=272080931",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Urbanisierung&action=history",
+    "revisionId": 272080931,
+    "revisionTimestamp": "2026-11-11T18:41:49Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Urbanisierung“, Wikipedia (de), Version 272080931 vom 2026-11-11, https://de.wikipedia.org/w/index.php?title=Urbanisierung&oldid=272080931 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: zusammenhängende Absätze aus dem Originalartikel, Text unverändert. Fragen und Antwortoptionen geschrieben von Instinct, nicht von Menschen geprüft.",
+   "modified": false
+  },
+  {
+   "id": "lesen_t3_mc_wp09",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "LEGAL_ADMINISTRATIVE",
+   "titleDe": "Urheberrecht: Werke mehrerer Autoren",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "Bearbeitungen: Hierunter lassen sich diejenigen Schöpfungen fassen, bei denen auf Grundlage eines bereits vorhandenen Werkes ein anderer ein neues Werk schafft. Wesentliches Merkmal dieser Fallgruppe ist, dass Original und Bearbeitung klar voneinander unterschieden werden können. Das Original bleibt von der Adaption vollkommen unberührt und weiterhin selbstständig nutzbar, die Bearbeitung hingegen kann nicht ohne das Original in modifizierter Form verwandt werden. In diese Fallgruppe gehören etwa das œuvre composite (Art. 113-2 CPI) des französischen und das derivative work (U.S.C. 17 § 101) des US-amerikanischen Urheberrechts.\n\nKompilationen und Anthologien: Diese Fallgruppe zeichnet sich dadurch aus, dass zwar auch hier die schöpferischen Beiträge der einzelnen Autoren klar trennbar bleiben, die einzelnen Beiträge jedoch im Wesentlichen unverändert bleiben. In diese Kategorie fallen die Sammelwerke des deutschen Rechts sowie compilations und collective works nach US-amerikanischem Recht.\n\nGemeinschaftswerke: In diesen Fällen arbeiten mindestens zwei natürliche Personen derart zusammen, dass ein gemeinsames Endprodukt entsteht. Es besteht hierbei die Möglichkeit, dass die einzelnen schöpferischen Beiträge am Ende nicht mehr eindeutig einer Person zugeordnet werden können. Häufig entstammen die Beiträge unterschiedlichen Genres; klassisches Beispiel hierfür ist die Oper.",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_wp09_q1",
+     "stemDe": "Was ist das wesentliche Merkmal von Bearbeitungen?",
+     "options": [
+      "Es gibt kein Original.",
+      "Die Beiträge sind nicht mehr trennbar.",
+      "Es arbeiten immer mehrere Personen zusammen.",
+      "Original und Bearbeitung können klar voneinander unterschieden werden."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Im Text steht: „Original und Bearbeitung klar voneinander unterschieden werden können“"
+    },
+    {
+     "id": "lesen_t3_mc_wp09_q2",
+     "stemDe": "Was zeichnet Kompilationen und Anthologien aus?",
+     "options": [
+      "Es gibt nur einen Autor.",
+      "Die Beiträge werden vollständig umgeschrieben.",
+      "Das Original wird zerstört.",
+      "Die einzelnen Beiträge bleiben im Wesentlichen unverändert."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Im Text steht: „die einzelnen Beiträge jedoch im Wesentlichen unverändert bleiben“"
+    },
+    {
+     "id": "lesen_t3_mc_wp09_q3",
+     "stemDe": "Welches Beispiel nennt der Text für ein Gemeinschaftswerk?",
+     "options": [
+      "Das Gemälde.",
+      "Die Oper.",
+      "Der Roman.",
+      "Das Wörterbuch."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Im Text steht: „klassisches Beispiel hierfür ist die Oper“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Urheberrecht",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Urheberrecht&oldid=272687225",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Urheberrecht&action=history",
+    "revisionId": 272687225,
+    "revisionTimestamp": "2026-12-02T08:47:07Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Urheberrecht“, Wikipedia (de), Version 272687225 vom 2026-12-02, https://de.wikipedia.org/w/index.php?title=Urheberrecht&oldid=272687225 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: zusammenhängende Absätze aus dem Originalartikel, Text unverändert. Fragen und Antwortoptionen geschrieben von Instinct, nicht von Menschen geprüft.",
+   "modified": false
+  },
+  {
+   "id": "lesen_t3_mc_wp10",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "ACADEMIC_RESEARCH",
+   "titleDe": "Chronozentrismus: Begriffsgeschichte",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "FOWLES vorgebrachte Kritik galt einer Gruppe von damaligen Futuristen, die die Vorstellung teilten, die Gegenwart sei das Scharnier der Geschichte. So würden gegenwärtige (im Sinne von contemporary) gesellschaftliche Verhältnisse als ein Umbruch in der Zeit wahrgenommen. Auf die Zukunft werde sich mittels langfristiger Planung und initiierten Programmen vorbereitet, um diese zu kontrollieren. Damit würden jedoch Strukturen geschaffen, die den zukünftigen Generationen unpraktikabel erscheinen mögen. In der angelegten Analogie zum Ethnozentrismus, postuliert FOWLES daher einen temporalen Imperialismus, wenn er schreibt: Just as ethnocentrism accompanied imperialism, chronocentrism suits a growing conviction that the future must be dominated. The propriety of tampering with the future has become the first article of faith among futurists. „We want to forecast in order to act“ , says Bertrand de Jouvenel, the pre-eminent theorist of futures research, echoing the pattern of missionaries who first familiarised themselves with the language and ways of those they intended to bring under their sway. Futurists seem little concerned with what it means to make the future the subject of actions taken in the present (FOWLES 1974, S. 65).",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_wp10_q1",
+     "stemDe": "Welche Vorstellung teilte die von Fowles kritisierte Gruppe von Futuristen?",
+     "options": [
+      "Die Vergangenheit sei wichtiger.",
+      "Die Gegenwart sei unbedeutend.",
+      "Die Zukunft sei unplanbar.",
+      "Die Gegenwart sei das Scharnier der Geschichte."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Im Text steht: „die Gegenwart sei das Scharnier der Geschichte“"
+    },
+    {
+     "id": "lesen_t3_mc_wp10_q2",
+     "stemDe": "Wie nennt Fowles den Vorgang in Analogie zum Ethnozentrismus?",
+     "options": [
+      "Kulturellen Wandel.",
+      "Futuristischen Pluralismus.",
+      "Historischen Realismus.",
+      "Temporalen Imperialismus."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Im Text steht: „postuliert FOWLES daher einen temporalen Imperialismus“"
+    },
+    {
+     "id": "lesen_t3_mc_wp10_q3",
+     "stemDe": "Welche Gefahr sieht der Text in langfristiger Planung?",
+     "options": [
+      "Die Zukunft wird unwichtig.",
+      "Man vergisst die Geschichte.",
+      "Es entstehen Strukturen, die künftigen Generationen unpraktikabel erscheinen mögen.",
+      "Es werden zu viele Programme gestrichen."
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Im Text steht: „Strukturen geschaffen, die den zukünftigen Generationen unpraktikabel erscheinen mögen“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Chronozentrismus",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Chronozentrismus&oldid=254249008",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Chronozentrismus&action=history",
+    "revisionId": 254249008,
+    "revisionTimestamp": "2025-03-16T09:35:42Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Chronozentrismus“, Wikipedia (de), Version 254249008 vom 2025-03-16, https://de.wikipedia.org/w/index.php?title=Chronozentrismus&oldid=254249008 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: zusammenhängende Absätze aus dem Originalartikel, Text unverändert. Fragen und Antwortoptionen geschrieben von Instinct, nicht von Menschen geprüft.",
+   "modified": false
+  },
+  {
+   "id": "lesen_t3_mc_wp11",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "LEGAL_ADMINISTRATIVE",
+   "titleDe": "Datenschutz-Grundverordnung: Transparenz",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "Nach Art. 13 und 14 muss jeder betroffenen Person bei einer Datenerhebung in einer Datenschutzerklärung umfangreich Auskunft unter anderem über Zweck, Empfänger und Verantwortliche der Datenverarbeitung, Dauer der Datenspeicherung, Rechte zur Berichtigung, Sperren und Löschen und Verwendung der Daten für Profiling-Zwecke gegeben werden. Wenn sich der Zweck ändert, ist die betroffene Person aktiv zu informieren.\n\nNach Art. 16 hat die betroffene Person ein Recht auf Berichtigung falscher Daten sowie laut Art. 18 ein Recht auf Einschränkung („Sperrung“) der Datenverarbeitung, wenn Richtigkeit oder Grundlage der Datenverarbeitung bestritten werden.\n\nNach Art. 30 hat jeder Verantwortliche und gegebenenfalls sein Vertreter ein Verzeichnis von Verarbeitungstätigkeiten, die ihrer Zuständigkeit unterliegen, zu führen.\n\nDie Effektivität all dieser Rechte ist allerdings von der unausgesprochenen Voraussetzung abhängig, dass betroffene Personen selbst verpflichtet sind, sich aktiv darum zu kümmern, von wem und wie ihre Daten verarbeitet werden, und ihre Rechte einzufordern. Dies wird von Kritikern als nicht realistisch angesehen.",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_wp11_q1",
+     "stemDe": "Worüber muss nach Art. 13 und 14 jede betroffene Person informiert werden?",
+     "options": [
+      "Über die Löhne der Mitarbeiter.",
+      "Über die Höhe der Bußgelder.",
+      "Nur über den Namen des Verantwortlichen.",
+      "Unter anderem über Zweck, Empfänger und Dauer der Datenspeicherung."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Im Text steht: „Zweck, Empfänger und Verantwortliche der Datenverarbeitung, Dauer der Datenspeicherung“"
+    },
+    {
+     "id": "lesen_t3_mc_wp11_q2",
+     "stemDe": "Welches Recht gibt Art. 16?",
+     "options": [
+      "Das Recht auf Löschung aller Daten.",
+      "Das Recht auf Entschädigung.",
+      "Das Recht auf Datenverkauf.",
+      "Das Recht auf Berichtigung falscher Daten."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Im Text steht: „ein Recht auf Berichtigung falscher Daten“"
+    },
+    {
+     "id": "lesen_t3_mc_wp11_q3",
+     "stemDe": "Welche Kritik wird an den Rechten geäußert?",
+     "options": [
+      "Sie sind zu streng für Unternehmen.",
+      "Sie sind nicht rechtlich bindend.",
+      "Sie setzen voraus, dass Betroffene sich aktiv selbst kümmern, was als nicht realistisch gilt.",
+      "Sie gelten nur für Behörden."
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Im Text steht: „Dies wird von Kritikern als nicht realistisch angesehen“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Datenschutz-Grundverordnung",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Datenschutz-Grundverordnung&oldid=272663040",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Datenschutz-Grundverordnung&action=history",
+    "revisionId": 272663040,
+    "revisionTimestamp": "2026-12-01T14:39:14Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Datenschutz-Grundverordnung“, Wikipedia (de), Version 272663040 vom 2026-12-01, https://de.wikipedia.org/w/index.php?title=Datenschutz-Grundverordnung&oldid=272663040 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: zusammenhängende Absätze aus dem Originalartikel, Text unverändert. Fragen und Antwortoptionen geschrieben von Instinct, nicht von Menschen geprüft.",
+   "modified": false
+  },
+  {
+   "id": "lesen_t3_mc_wp12",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "ENVIRONMENT_URBAN",
+   "titleDe": "Biodiversität: Verlust von Biodiversität",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "Das Ergebnis der Berechnung bedeutet jedoch nicht, dass die Zahl der Wirbeltiere oder gar der Populationen um 73 Prozent zurückgegangen ist. Es bedeutet auch nicht, dass 73 Prozent der Populationen oder der Arten im Rückgang begriffen sind. Bereits beim LPI 2018 war festzustellen, dass der berechnete durchschnittliche 60-prozentige Rückgang der Abundanz von weniger als 3 Prozent der Wirbeltierpopulationen verursacht wurde; wenn diese extrem rückläufigen Populationen ausgeschlossen werden, verschiebt sich der globale Trend zu einer Zunahme.\n\nBei dem Rückgang „der weltweiten, biologischen Vielfalt“ handelt es sich aber nicht nur um ein Artensterben, d. h. nicht nur um einen Verlust taxonomischer Diversität, sondern auch um einen Verlust genetischer Vielfalt innerhalb von Arten, oder deren Populationen, infolge eines Rückgangs der Anzahl entsprechender Individuen. Insbesondere der Living Planet Report, ein jährlicher Bericht zum Living Planet Index, informiert in erster Linie über die Entwicklung der Individuenbestände und damit über die Entwicklung der genetischen Vielfalt. Der Verlust genetischer Vielfalt wird auch Generosion genannt. Generosion wird unter anderem durch den Rückgang der Populationsgröße, etwa durch Habitatverlust verursacht und verstärkt diesen weiter, indem sie die Fähigkeit der Arten vermindert, sich an Veränderungen ihrer Umwelt anzupassen. Es konnte etwa bei Wirbeltierarten gezeigt werden, dass die genetische Vielfalt von bedrohten Arten tatsächlich niedriger ist als diejenige von ungefährdeten und dass sie im Zuge der dramatischen Bestandsrückgänge der vergangenen Jahrzehnte aktuell weiter abfällt.",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_wp12_q1",
+     "stemDe": "Was bedeutet das Ergebnis der Berechnung nicht?",
+     "options": [
+      "Dass Arten bedroht sind.",
+      "Dass es einen Living Planet Index gibt.",
+      "Dass die Zahl der Wirbeltiere um 73 Prozent zurückgegangen ist.",
+      "Dass die Abundanz gemessen wurde."
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Im Text steht: „nicht, dass die Zahl der Wirbeltiere oder gar der Populationen um 73 Prozent zurückgegangen ist“"
+    },
+    {
+     "id": "lesen_t3_mc_wp12_q2",
+     "stemDe": "Was versteht man unter Generosion?",
+     "options": [
+      "Das Aussterben einer Art.",
+      "Das Wachstum der Populationen.",
+      "Den Verlust von Lebensräumen.",
+      "Den Verlust genetischer Vielfalt."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Im Text steht: „Der Verlust genetischer Vielfalt wird auch Generosion genannt“"
+    },
+    {
+     "id": "lesen_t3_mc_wp12_q3",
+     "stemDe": "Wie unterscheidet sich die genetische Vielfalt bedrohter und ungefährdeter Arten?",
+     "options": [
+      "Sie ist bei bedrohten Arten niedriger.",
+      "Sie ist bei bedrohten Arten höher.",
+      "Sie ist bei beiden gleich.",
+      "Sie wurde nicht untersucht."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Im Text steht: „die genetische Vielfalt von bedrohten Arten tatsächlich niedriger ist“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Biodiversität",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Biodiversität&oldid=270842972",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Biodiversität&action=history",
+    "revisionId": 270842972,
+    "revisionTimestamp": "2026-09-28T06:24:15Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Biodiversität“, Wikipedia (de), Version 270842972 vom 2026-09-28, https://de.wikipedia.org/w/index.php?title=Biodiversität&oldid=270842972 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: zusammenhängende Absätze aus dem Originalartikel, Text unverändert. Fragen und Antwortoptionen geschrieben von Instinct, nicht von Menschen geprüft.",
+   "modified": false
+  },
+  {
+   "id": "lesen_t3_mc_wp13",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "ENVIRONMENT_URBAN",
+   "titleDe": "Artikel 20a des Grundgesetzes für die Bundesrepublik Deutschland: Gesetzgebung",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "Der Schutz der Umwelt bedeutet zum einen das Unterlassen schädigender Eingriffe, die Abwehr akuter Gefahren für die Umwelt und schließlich die aktive Vorsorge gegenüber künftigen Risiken. Inhalt des Umweltschutzes ist auch der Schutz der Artenvielfalt und die Sicherung eines artgerechten Lebens bedrohter Tier- und Pflanzenarten. Als Teilprinzipien sind in Art. 20a GG das Vorsorge-, das Verursacher-, das Ursprungs- sowie das Nachhaltigkeitsprinzip verankert.\n\nHieraus folgt die Notwendigkeit der sachgerechten Abwägung der Staatsziele aus Art. 20a GG mit anderen Verfassungsgütern und Werten des Grundgesetzes (praktische Konkordanz etwa im Anlagen- oder Baurecht). Art. 20a GG enthält aber keine konkreten Gewichtungsfaktoren. Auf eine ausdrückliche Vorrangstellung des Umweltschutzes vor anderen verfassungsrechtlichen Rechtsgütern und Prinzipien ist laut Begründung der Verfassungskommission ausdrücklich verzichtet worden. Im einfachen Recht könnte der Gesetzgeber jedoch bestimmen, dass die Sicherung der natürlichen Lebensgrundlagen im Einzelfall den Vorrang vor anderen Belangen haben soll.\n\nDasselbe gilt für das Staatsziel „Tierschutz.“ Als Belang von Verfassungsrang ist der Tierschutz, nicht anders als der in Art. 20a GG schon früher zum Staatsziel erhobene Umweltschutz, im Rahmen von Abwägungsentscheidungen zu berücksichtigen und kann geeignet sein, ein Zurücksetzen anderer Belange von verfassungsrechtlichem Gewicht – wie etwa die Einschränkung von Grundrechten – zu rechtfertigen. Er setzt sich aber gegen konkurrierende Belange von verfassungsrechtlichem Gewicht nicht notwendigerweise durch.",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_wp13_q1",
+     "stemDe": "Was bedeutet Umweltschutz nach dem Text auch?",
+     "options": [
+      "Die aktive Vorsorge gegenüber künftigen Risiken.",
+      "Nur das Verbot von Fabriken.",
+      "Nur den Schutz von Haustieren.",
+      "Nur Abwehr akuter Gefahren."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Im Text steht: „die aktive Vorsorge gegenüber künftigen Risiken“"
+    },
+    {
+     "id": "lesen_t3_mc_wp13_q2",
+     "stemDe": "Was enthält Art. 20a GG laut Text nicht?",
+     "options": [
+      "Das Verursacherprinzip.",
+      "Das Vorsorgeprinzip.",
+      "Das Nachhaltigkeitsprinzip.",
+      "Konkrete Gewichtungsfaktoren."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Im Text steht: „enthält aber keine konkreten Gewichtungsfaktoren“"
+    },
+    {
+     "id": "lesen_t3_mc_wp13_q3",
+     "stemDe": "Wie ist der Tierschutz im Rahmen von Abwägungen zu behandeln?",
+     "options": [
+      "Als Belang von Verfassungsrang, der sich aber nicht notwendigerweise durchsetzt.",
+      "Er hat immer Vorrang.",
+      "Er gilt nur für Haustiere.",
+      "Er spielt keine Rolle."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Im Text steht: „setzt sich aber gegen konkurrierende Belange von verfassungsrechtlichem Gewicht nicht notwendigerweise durch“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Artikel 20a des Grundgesetzes für die Bundesrepublik Deutschland",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Artikel_20a_des_Grundgesetzes_für_die_Bundesrepublik_Deutschland&oldid=266611774",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Artikel_20a_des_Grundgesetzes_für_die_Bundesrepublik_Deutschland&action=history",
+    "revisionId": 266611774,
+    "revisionTimestamp": "2026-04-30T08:16:26Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Artikel 20a des Grundgesetzes für die Bundesrepublik Deutschland“, Wikipedia (de), Version 266611774 vom 2026-04-30, https://de.wikipedia.org/w/index.php?title=Artikel_20a_des_Grundgesetzes_für_die_Bundesrepublik_Deutschland&oldid=266611774 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: zusammenhängende Absätze aus dem Originalartikel, Text unverändert. Fragen und Antwortoptionen geschrieben von Instinct, nicht von Menschen geprüft.",
+   "modified": false
+  },
+  {
+   "id": "lesen_t3_mc_wp14",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "ENVIRONMENT_URBAN",
+   "titleDe": "City (Stadt): Stadtforschung",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "Die deutsche Stadtforschung befasst sich unter anderem mit der Kernstadt, Global City und World City. Die Konzepte von Global City und World City stellen in der jüngeren Stadtforschung wohl die einflussreichsten Repräsentanten gegenwärtiger Urbanisierungsprozesse im globalen Maßstab dar. Das Global City-Konzept geht davon aus, dass die Art und Weise der Integration einer Stadt in die Weltwirtschaft ihre ökonomisch-soziale Entwicklung bestimmt. Die Autorin Saskia Sassen prägte 1996 den Begriff der Global City. Sind in einer Stadt die Wirtschaftszweige Finanzwirtschaft, Versicherungswesen und Immobilienwirtschaft (englisch Finances, Insurance, Real Estate, FIRE) besonders stark vertreten, formieren sie ein Netzwerk, in denen die Städte einen Knotenpunkt bilden. Internationale Finanzplätze wie Frankfurt am Main, London, New York City, Singapur oder Tokio sind dadurch automatisch eine Global City.\n\nIn der deutschen Sprache ist die City in erster Linie ein Funktionsbegriff. Es handelt sich um den zentral gelegenen Teilraum einer Großstadt mit einer räumlichen Konzentration hochrangiger zentraler Funktionen des tertiären und quartären Sektors, deren Standorte vielfältig miteinander in Beziehung stehen, d. h. so genannte Standort- und Funktionsgemeinschaften bilden.",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_wp14_q1",
+     "stemDe": "Wovon geht das Global City-Konzept aus?",
+     "options": [
+      "Nur Hauptstädte sind Global Cities.",
+      "Die Integration einer Stadt in die Weltwirtschaft bestimmt ihre Entwicklung.",
+      "Städte sollen klein bleiben.",
+      "Städte sind unabhängig von der Wirtschaft."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Im Text steht: „die Art und Weise der Integration einer Stadt in die Weltwirtschaft ihre ökonomisch-soziale Entwicklung bestimmt“"
+    },
+    {
+     "id": "lesen_t3_mc_wp14_q2",
+     "stemDe": "Wer prägte 1996 den Begriff der Global City?",
+     "options": [
+      "Silvio Gesell",
+      "Joseph Schumpeter",
+      "Harry Braverman",
+      "Saskia Sassen"
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Im Text steht: „Die Autorin Saskia Sassen prägte 1996 den Begriff der Global City“"
+    },
+    {
+     "id": "lesen_t3_mc_wp14_q3",
+     "stemDe": "Was ist die City im Deutschen in erster Linie?",
+     "options": [
+      "Ein Name für kleine Dörfer.",
+      "Ein Stadtteil am Rand.",
+      "Ein Verwaltungsbezirk.",
+      "Ein Funktionsbegriff für den zentralen Teilraum einer Großstadt."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Im Text steht: „ist die City in erster Linie ein Funktionsbegriff“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "City (Stadt)",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=City_(Stadt)&oldid=266293348",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=City_(Stadt)&action=history",
+    "revisionId": 266293348,
+    "revisionTimestamp": "2026-04-18T01:21:14Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„City (Stadt)“, Wikipedia (de), Version 266293348 vom 2026-04-18, https://de.wikipedia.org/w/index.php?title=City_(Stadt)&oldid=266293348 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: zusammenhängende Absätze aus dem Originalartikel, Text unverändert. Fragen und Antwortoptionen geschrieben von Instinct, nicht von Menschen geprüft.",
+   "modified": false
+  },
+  {
+   "id": "lesen_t3_mc_wp15",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "BUSINESS_CORPORATE",
+   "titleDe": "Innovation",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "Innovation (wörtlich „Neuerung“ oder „Erneuerung“; von lateinisch innovare  ‚erneuern‘ abgeleitet) wird in der Umgangssprache im Sinne von neuen Ideen und Erfindungen und für deren wirtschaftliche Umsetzung verwendet. Im engeren Sinne resultieren Innovationen erst dann aus Ideen, wenn diese in neue Produkte, Dienstleistungen oder Verfahren umgesetzt werden, die tatsächlich erfolgreich Anwendung finden und den Markt durchdringen (Diffusion). Der komplementäre Prozess zur Innovation ist die Exnovation, die Abschaffung von nicht mehr wirksamen oder gewünschten Prozessen, Produkten oder Technologien.\n\nIn die Wirtschaftswissenschaft wurde der Begriff durch Joseph Schumpeter mit seiner Theorie der Innovationen eingeführt; hier ist er als Aufstellung einer neuen Produktionsfunktion definiert. Die Innovation ist ein willentlicher und gezielter Veränderungsprozess hin zu etwas Erstmaligem, „Neuem“. Wirtschaft und Gesellschaft wandeln sich, wenn Produktionsfaktoren auf eine neuartige Art und Weise kombiniert werden.\n\nAuch in der Geisteswissenschaft und der Kultur wird der Begriff Innovation verwendet. Das forschende Suchen nach neuen Erkenntnissen oder künstlerischen Lösungswegen und Lösungen setzt Neugier, Kreativität und Lust auf Erneuerung voraus. Merkmal künstlerischer Avantgarden ist es, bisher unbekannte („innovative“) Ausdrucksformen zu finden und zu nutzen.",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_wp15_q1",
+     "stemDe": "Wann resultieren Innovationen im engeren Sinn aus Ideen?",
+     "options": [
+      "Wenn eine Idee veröffentlicht wird.",
+      "Wenn eine Idee patentiert wird.",
+      "Wenn diese in Produkte, Dienstleistungen oder Verfahren umgesetzt werden, die erfolgreich Anwendung finden.",
+      "Sobald jemand eine Idee hat."
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Im Text steht: „tatsächlich erfolgreich Anwendung finden“"
+    },
+    {
+     "id": "lesen_t3_mc_wp15_q2",
+     "stemDe": "Was ist die Exnovation?",
+     "options": [
+      "Eine besonders teure Innovation.",
+      "Ein anderes Wort für Erfindung.",
+      "Die Einführung neuer Technik.",
+      "Die Abschaffung von nicht mehr wirksamen Prozessen, Produkten oder Technologien."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Im Text steht: „die Abschaffung von nicht mehr wirksamen oder gewünschten Prozessen“"
+    },
+    {
+     "id": "lesen_t3_mc_wp15_q3",
+     "stemDe": "Wer führte den Begriff in die Wirtschaftswissenschaft ein?",
+     "options": [
+      "Richard Steers",
+      "Jeremy Bentham",
+      "Saskia Sassen",
+      "Joseph Schumpeter"
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Im Text steht: „durch Joseph Schumpeter mit seiner Theorie der Innovationen eingeführt“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Innovation",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Innovation&oldid=271934205",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Innovation&action=history",
+    "revisionId": 271934205,
+    "revisionTimestamp": "2026-11-06T14:06:36Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Innovation“, Wikipedia (de), Version 271934205 vom 2026-11-06, https://de.wikipedia.org/w/index.php?title=Innovation&oldid=271934205 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: zusammenhängende Absätze aus dem Originalartikel, Text unverändert. Fragen und Antwortoptionen geschrieben von Instinct, nicht von Menschen geprüft.",
+   "modified": false
+  },
+  {
+   "id": "lesen_t3_mc_wp16",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "POLITICS_SOCIETY",
+   "titleDe": "Frieden",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "Friede oder Frieden (von althochdeutsch fridu „Friede“, „Schutz“) ist allgemein definiert als ein heilsamer Zustand der Stille oder Ruhe, als die Abwesenheit von Störung oder Beunruhigung und besonders von Krieg. Frieden ist das Ergebnis der Tugend der „Friedfertigkeit“ und damit verbundener Friedensbemühungen.\n\nFriede ist im heutigen Sprachgebrauch der allgemeine Zustand zwischen Menschen, sozialen Gruppen oder Staaten, in dem bestehende Konflikte in rechtlich festgelegten Normen ohne Gewalt ausgetragen werden. Der Begriff bezeichnet einen Zustand in der Beziehung zwischen Völkern und Staaten, der den Krieg zur Durchsetzung von Politik ausschließt.\n\nIn der Sprache deutschsprachiger Juristen ist von Frieden auch im Zusammenhang mit innenpolitischen Auseinandersetzungen (Straftatbestand des Landfriedensbruchs), mit dem Arbeitsleben (Störung des Betriebsfriedens als Kategorie des Betriebsverfassungsgesetzes) und mit dem Schutz des Privateigentums (Straftatbestand des Hausfriedensbruchs) die Rede. Zur Kennzeichnung von Grundstücken, die gegen Hausfriedensbrüche geschützt werden sollen, werden diese oft eingefriedet.\n\nIn der Sprache der Psychologie und der Theologie gibt es den Begriff Seelenfrieden (vgl. den englischen Begriff „peace of mind“ oder „inner peace“); diesen sollen Lebende anstreben und Verstorbene auf dem Friedhof bzw. im Jenseits finden.",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_wp16_q1",
+     "stemDe": "Wie wird Frieden im heutigen Sprachgebrauch beschrieben?",
+     "options": [
+      "Als Zustand ohne Gesetze.",
+      "Als Abwesenheit jeder Meinungsverschiedenheit.",
+      "Als Sieg einer Seite im Krieg.",
+      "Als Zustand, in dem Konflikte in rechtlichen Normen ohne Gewalt ausgetragen werden."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Im Text steht: „in dem bestehende Konflikte in rechtlich festgelegten Normen ohne Gewalt ausgetragen werden“"
+    },
+    {
+     "id": "lesen_t3_mc_wp16_q2",
+     "stemDe": "Wofür steht der Straftatbestand des Hausfriedensbruchs?",
+     "options": [
+      "Für den Schutz des Privateigentums.",
+      "Für den Seelenfrieden.",
+      "Für Konflikte im Betrieb.",
+      "Für innenpolitische Auseinandersetzungen."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Im Text steht: „dem Schutz des Privateigentums (Straftatbestand des Hausfriedensbruchs)“"
+    },
+    {
+     "id": "lesen_t3_mc_wp16_q3",
+     "stemDe": "Was bezeichnet der Begriff Seelenfrieden?",
+     "options": [
+      "Ein Gesetz.",
+      "Einen Vertrag zwischen Staaten.",
+      "Etwas, das Lebende anstreben und Verstorbene im Jenseits finden sollen.",
+      "Einen Zustand zwischen Gruppen."
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Im Text steht: „diesen sollen Lebende anstreben und Verstorbene auf dem Friedhof bzw. im Jenseits finden“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Frieden",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Frieden&oldid=272603889",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Frieden&action=history",
+    "revisionId": 272603889,
+    "revisionTimestamp": "2026-11-29T17:53:10Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Frieden“, Wikipedia (de), Version 272603889 vom 2026-11-29, https://de.wikipedia.org/w/index.php?title=Frieden&oldid=272603889 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: zusammenhängende Absätze aus dem Originalartikel, Text unverändert. Fragen und Antwortoptionen geschrieben von Instinct, nicht von Menschen geprüft.",
+   "modified": false
+  },
+  {
+   "id": "lesen_t3_mc_wp17",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "POLITICS_SOCIETY",
+   "titleDe": "Crowding-in: Alternative Definition",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "In der Regel bezieht sich der Effekt eines Crowding-in auf einen längeren Zeitraum. Alternativ kann ein Crowding-in aber durchaus auch in der kurzen Frist eintreten. In diesem Fall ist der Crowding-in-Effekt auf die Geldpolitik zurückzuführen, die neben der Fiskalpolitik die zweite Säule der Konjunkturpolitik bildet. Insbesondere die in einer rezessiven Situation oft eingesetzte expansive Geldpolitik führt in der kurzen Frist zu einer Erhöhung der realen Geldmenge, Zunahme der Produktion und Reduktion des Zinssatzes, was erhöhte Investitionen nach sich zieht. Im Zeitverlauf steigt allerdings das Preisniveau, so dass die Auswirkungen auf Produktion und Zinssatz abklingen. Dieser Anpassungseffekt setzt sich so lange fort, bis sich die Produktion in ihrem natürlichen Niveau befindet. In der mittleren Frist nimmt der Zinssatz seinen ursprünglichen Wert an und die nominale Geldmengenerhöhung äußert sich vollständig in einem proportionalen Anstieg des Preisniveaus. Die expansive Geldpolitik führt also im Ergebnis nur in der kurzen Frist zu einem Crowding-in-Effekt, indem der Zinssatz sinkt und die Investitionsnachfrage steigt, und mittelfristig lediglich zu einem Anstieg des Preisniveaus.",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_wp17_q1",
+     "stemDe": "Worauf ist ein Crowding-in in der kurzen Frist zurückzuführen?",
+     "options": [
+      "Auf sinkende Preise.",
+      "Auf die Geldpolitik.",
+      "Auf die Fiskalpolitik.",
+      "Auf höhere Steuern."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Im Text steht: „der Crowding-in-Effekt auf die Geldpolitik zurückzuführen“"
+    },
+    {
+     "id": "lesen_t3_mc_wp17_q2",
+     "stemDe": "Was geschieht mit dem Preisniveau im Zeitverlauf?",
+     "options": [
+      "Es schwankt zufällig.",
+      "Es steigt.",
+      "Es sinkt.",
+      "Es bleibt gleich."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Im Text steht: „steigt allerdings das Preisniveau“"
+    },
+    {
+     "id": "lesen_t3_mc_wp17_q3",
+     "stemDe": "Was bewirkt die expansive Geldpolitik mittelfristig?",
+     "options": [
+      "Lediglich einen Anstieg des Preisniveaus.",
+      "Mehr Investitionen.",
+      "Eine dauerhaft höhere Produktion.",
+      "Einen dauerhaft niedrigeren Zinssatz."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Im Text steht: „mittelfristig lediglich zu einem Anstieg des Preisniveaus“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Crowding-in",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Crowding-in&oldid=272438301",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Crowding-in&action=history",
+    "revisionId": 272438301,
+    "revisionTimestamp": "2026-11-24T16:42:15Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Crowding-in“, Wikipedia (de), Version 272438301 vom 2026-11-24, https://de.wikipedia.org/w/index.php?title=Crowding-in&oldid=272438301 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: zusammenhängende Absätze aus dem Originalartikel, Text unverändert. Fragen und Antwortoptionen geschrieben von Instinct, nicht von Menschen geprüft.",
+   "modified": false
+  },
+  {
+   "id": "lesen_t3_mc_wp18",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "PSYCHOLOGY_SOCIETY",
+   "titleDe": "Psychologie: Standortbestimmung",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "Entgegen ihrem Bild und dem Verständnis in der Öffentlichkeit ist die in den akademischen Institutionen betriebene und gelehrte Psychologie eine streng empirische Wissenschaft. Als empirischer Wissenschaft vom Erleben und Verhalten obliegt es der Psychologie, Theorien und daraus abgeleitete Modelle, Hypothesen, Annahmen für die Beantwortung einer konkreten Fragestellung usw. mit geeigneten wissenschaftlichen Methoden empirisch zu prüfen. Die Methodik ist überwiegend naturwissenschaftlich, mithin quantitativ, in Verbindung mit experimentellem oder quasi-experimentellem Vorgehen, ausgelegt. Daher stellen die Mathematik, insbesondere die Deskriptive Statistik, die Stochastik – hier besonders die Induktive Statistik und die statistischen Testverfahren – sowie zunehmend Ansätze der Systemtheorie – insbesondere die mathematische Systemanalyse – wichtige Werkzeuge der Psychologen dar.\n\nAls empirische Humanwissenschaft unterscheidet sich Psychologie von verwandten Forschungsgebieten anderer Fächer, die zum Teil eigene „Psychologien“ inkorporieren, wie beispielsweise Philosophie, Soziologie, Pädagogik, Anthropologie, Ethnologie, Politikwissenschaft, Wirtschaftswissenschaften, Allgemeine Linguistik, Medizin und Zahnmedizin oder Biologie, durch naturwissenschaftlich-experimentelle Ausrichtung: Mentale Prozesse, konkrete Verhaltensmechanismen sowie Interaktionen von mentalen Prozessen und dem Verhalten von Menschen werden beschrieben und erklärt, wobei Überschneidungen bis hin zur Interdisziplinarität möglich sind. Diese Abgrenzung kann als eine erweiterte Definition der Psychologie gelesen werden.",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_wp18_q1",
+     "stemDe": "Was für eine Wissenschaft ist die akademische Psychologie laut Text?",
+     "options": [
+      "Eine streng empirische Wissenschaft.",
+      "Eine rein philosophische Disziplin.",
+      "Eine Kunstform.",
+      "Eine Hilfswissenschaft der Medizin."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Im Text steht: „eine streng empirische Wissenschaft“"
+    },
+    {
+     "id": "lesen_t3_mc_wp18_q2",
+     "stemDe": "Welche Methodik wird überwiegend verwendet?",
+     "options": [
+      "Eine naturwissenschaftliche, quantitative Methodik.",
+      "Eine rein historische Methodik.",
+      "Eine rein literarische Methodik.",
+      "Eine rein qualitative Methodik."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Im Text steht: „Die Methodik ist überwiegend naturwissenschaftlich, mithin quantitativ“"
+    },
+    {
+     "id": "lesen_t3_mc_wp18_q3",
+     "stemDe": "Wodurch unterscheidet sich Psychologie von verwandten Fächern?",
+     "options": [
+      "Durch den Ausschluss der Statistik.",
+      "Durch ihren Fokus auf Literatur.",
+      "Durch ihren Verzicht auf Theorien.",
+      "Durch ihre naturwissenschaftlich-experimentelle Ausrichtung."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Im Text steht: „durch naturwissenschaftlich-experimentelle Ausrichtung“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Psychologie",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Psychologie&oldid=272514138",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Psychologie&action=history",
+    "revisionId": 272514138,
+    "revisionTimestamp": "2026-11-26T22:15:36Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Psychologie“, Wikipedia (de), Version 272514138 vom 2026-11-26, https://de.wikipedia.org/w/index.php?title=Psychologie&oldid=272514138 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: zusammenhängende Absätze aus dem Originalartikel, Text unverändert. Fragen und Antwortoptionen geschrieben von Instinct, nicht von Menschen geprüft.",
+   "modified": false
+  },
+  {
+   "id": "lesen_t3_mc_wp19",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "LEGAL_ADMINISTRATIVE",
+   "titleDe": "Denkmalschutz: Zweck",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "Der Denkmalschutz verfolgt das Ziel, Kulturdenkmale dauerhaft zu erhalten. Dem kulturellen Erbe einer Gesellschaft kommt die Funktion zu, anhand dinglicher und sinnlich wahrnehmbarer historischer Zeugnisse über die Geschichte der Gesellschaft zu informieren und im Bereich des Denkmalschutzes so ein lebendiges Bild der Baukunst und Lebensweise vergangener Zeiten zu erhalten. Denkmalschutz kann auch als Bestandteil der Erhaltung von Lebensqualität betrachtet werden.\n\nEs gibt internationale, nationale und landesspezifische rechtliche Grundlagen zum Denkmalschutz. Die internationale Grundlage bildet das Übereinkommen zum Schutz des Kultur- und Naturerbes der Menschheit (Convention Concerning the Protection of the World Cultural and Natural Heritage), das am 16. November 1972 von der Generalkonferenz der UNESCO verabschiedet wurde. Die operativen Richtlinien des Übereinkommens machen genaue Angaben zur praktischen Umsetzung der Welterbekonvention und leiten die Vertragsstaaten an, wie das Übereinkommen anzuwenden ist. Dieses internationale Unterfangen schuf ein Bewusstsein dafür, dass es Denkmäler, aber auch Bauten oder Orte auf der ganzen Welt gibt, deren Erhalt im Interesse der gesamten Menschheit steht, da sie einzigartige Zeugnisse der Menschheitsgeschichte, Naturgeschichte und Kulturgeschichte darstellen. In der Folge wurden auch viele Staaten hinsichtlich dem Aufbau beziehungsweise der Verbesserung ihrer nationalen Bestimmungen zum Denkmalschutz tätig.",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_wp19_q1",
+     "stemDe": "Welches Ziel verfolgt der Denkmalschutz?",
+     "options": [
+      "Städte zu vergrößern.",
+      "Tourismus zu fördern.",
+      "Kulturdenkmale dauerhaft zu erhalten.",
+      "Neue Gebäude zu planen."
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Im Text steht: „Kulturdenkmale dauerhaft zu erhalten“"
+    },
+    {
+     "id": "lesen_t3_mc_wp19_q2",
+     "stemDe": "Was bildet die internationale Grundlage zum Denkmalschutz?",
+     "options": [
+      "Ein deutsches Bundesgesetz.",
+      "Eine EU-Richtlinie.",
+      "Ein Vertrag zwischen zwei Städten.",
+      "Das UNESCO-Übereinkommen zum Schutz des Kultur- und Naturerbes der Menschheit."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Im Text steht: „Die internationale Grundlage bildet das Übereinkommen zum Schutz des Kultur- und Naturerbes der Menschheit“"
+    },
+    {
+     "id": "lesen_t3_mc_wp19_q3",
+     "stemDe": "Wann wurde das Übereinkommen verabschiedet?",
+     "options": [
+      "Im Jahr 1945",
+      "Am 1. Januar 2000",
+      "Im Jahr 1990",
+      "Am 16. November 1972"
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Im Text steht: „am 16. November 1972 von der Generalkonferenz der UNESCO verabschiedet“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Denkmalschutz",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Denkmalschutz&oldid=271963766",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Denkmalschutz&action=history",
+    "revisionId": 271963766,
+    "revisionTimestamp": "2026-11-07T16:15:38Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Denkmalschutz“, Wikipedia (de), Version 271963766 vom 2026-11-07, https://de.wikipedia.org/w/index.php?title=Denkmalschutz&oldid=271963766 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: zusammenhängende Absätze aus dem Originalartikel, Text unverändert. Fragen und Antwortoptionen geschrieben von Instinct, nicht von Menschen geprüft.",
+   "modified": false
+  },
+  {
+   "id": "lesen_t3_mc_wp20",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "LEGAL_ADMINISTRATIVE",
+   "titleDe": "Anstandsrest",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "Als Anstandsrest wird seit dem 19. Jahrhundert der Rest einer Mahlzeit bezeichnet, der aus Gründen des Anstands zurückgelassen wird. Weitere Bezeichnungen sind Anstandsstück, Anstandshappen, Anstandsbissen, Anstandsbrocken; früher auch: Reputationsbissen; Respekt; bei Getränken: Anstandsschluck. Während in früheren Tischsitten Reste dokumentiert sind, die von Wohlhabenden für andere zurückgelassen wurden, hat der heutige Anstandsrest eine rein symbolische Bedeutung. Im Gegensatz zu Speiseresten, die aufgrund von Sättigung übrigbleiben, drückt der Anstandsrest einen freiwilligen Verzicht aus. Dabei kann durch Bestecksprache signalisiert werden, dass die Mahlzeit beendet ist, obwohl sich ein Rest auf dem Teller befindet.\n\nBräuche, Reste von Mahlzeiten freiwillig zurückzulassen, um gute Manieren zu zeigen, sind seit der Antike überliefert. Die Sitte des Anstandsrests wird seit dem 19. Jahrhundert in Benimmbüchern, Ratgeberliteratur und -journalismus als veraltet bezeichnet. Im Gegensatz zum Wort Anstandsrest können die Wörter Anstandsstück, -happen, -bissen, -schluck oder -tropfen auch das einmalige Probieren von einem Gericht oder Nippen von einem Getränk bezeichnen. Für die Neige oder den Bodensatz von Getränken sowie für Menschen, die Reste aus Trinkbehältern zu sich nehmen, gibt es in zahlreichen Sprachen negative Bezeichnungen. Zum Trinken des letzten Schlucks existiert eine Vielzahl von Redewendungen und Bräuchen.",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_wp20_q1",
+     "stemDe": "Was ist ein Anstandsrest?",
+     "options": [
+      "Ein Besteck.",
+      "Der Rest einer Mahlzeit, der aus Gründen des Anstands zurückgelassen wird.",
+      "Ein Tischgebet.",
+      "Ein übrig gebliebener Speiserest wegen Sättigung."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Im Text steht: „der Rest einer Mahlzeit bezeichnet, der aus Gründen des Anstands zurückgelassen wird“"
+    },
+    {
+     "id": "lesen_t3_mc_wp20_q2",
+     "stemDe": "Wie unterscheidet sich der Anstandsrest von Speiseresten aus Sättigung?",
+     "options": [
+      "Er wird versteckt.",
+      "Er wird immer gegessen.",
+      "Er drückt einen freiwilligen Verzicht aus.",
+      "Er ist größer."
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Im Text steht: „drückt der Anstandsrest einen freiwilligen Verzicht aus“"
+    },
+    {
+     "id": "lesen_t3_mc_wp20_q3",
+     "stemDe": "Wie wird die Sitte seit dem 19. Jahrhundert in Benimmbüchern beurteilt?",
+     "options": [
+      "Als neu.",
+      "Als Pflicht.",
+      "Als gesetzlich vorgeschrieben.",
+      "Als veraltet."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Im Text steht: „als veraltet bezeichnet“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Anstandsrest",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Anstandsrest&oldid=272410449",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Anstandsrest&action=history",
+    "revisionId": 272410449,
+    "revisionTimestamp": "2026-11-23T15:33:35Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Anstandsrest“, Wikipedia (de), Version 272410449 vom 2026-11-23, https://de.wikipedia.org/w/index.php?title=Anstandsrest&oldid=272410449 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: zusammenhängende Absätze aus dem Originalartikel, Text unverändert. Fragen und Antwortoptionen geschrieben von Instinct, nicht von Menschen geprüft.",
+   "modified": false
+  },
+  {
+   "id": "lesen_t3_mc_wp21",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "PSYCHOLOGY_SOCIETY",
+   "titleDe": "Motivation: Geschichte",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "Die bedeutendsten Meilensteine der Geschichte von Motivationstheorien fassten Richard Steers Co-Autoren 2004 zusammen:\n\nIm antiken Griechenland hat man versucht, das menschliche Verhalten und seine Beweggründe mit dem Prinzip des Hedonismus zu erklären. Demnach liegt es in der Natur des Menschen, Vergnügen oder Lust anzustreben und Unlust oder Schmerz zu vermeiden. Der griechische Philosoph Aristippos, Schüler des Sokrates, sah in diesen subjektiven Empfindungen den wichtigsten Erkenntnisgrund für menschliches Verhalten.\n\nEine Weiterentwicklung dieser Überlegungen waren die Ansätze des Utilitarismus von Jeremy Bentham und John Stuart Mill. Mit dem Aufkommen der (wissenschaftlichen) Psychologie im 19. Jahrhundert versuchte man, die Gründe und Ursachen des Verhaltens mit mehr oder weniger bewussten Instinkten und Trieben zu erklären.\n\nAm bekanntesten ist die Theorie von Sigmund Freud. Er stellte die Libido als Lebenstrieb (psychische Energie) in den Vordergrund seines Konzeptes. Dieser Trieb (aus dem Es) lenkt je nach internen und externen Rahmenbedingungen (Ich und Überich) die Wahrnehmung und das Verhalten des Menschen.",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_wp21_q1",
+     "stemDe": "Wie versuchte man im antiken Griechenland menschliches Verhalten zu erklären?",
+     "options": [
+      "Mit der Statistik.",
+      "Mit dem Utilitarismus.",
+      "Mit der Libido.",
+      "Mit dem Prinzip des Hedonismus."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Im Text steht: „mit dem Prinzip des Hedonismus zu erklären“"
+    },
+    {
+     "id": "lesen_t3_mc_wp21_q2",
+     "stemDe": "Wer sah in subjektiven Empfindungen den wichtigsten Erkenntnisgrund für Verhalten?",
+     "options": [
+      "John Stuart Mill",
+      "Sigmund Freud",
+      "Sokrates",
+      "Aristippos"
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Im Text steht: „Der griechische Philosoph Aristippos“"
+    },
+    {
+     "id": "lesen_t3_mc_wp21_q3",
+     "stemDe": "Was stellte Freud in den Vordergrund seines Konzeptes?",
+     "options": [
+      "Die Libido als Lebenstrieb.",
+      "Die Lust ohne Unlust.",
+      "Die Vernunft.",
+      "Den Nutzen für die Gesellschaft."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Im Text steht: „Er stellte die Libido als Lebenstrieb“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Motivation",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Motivation&oldid=269456652",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Motivation&action=history",
+    "revisionId": 269456652,
+    "revisionTimestamp": "2026-08-07T18:51:54Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Motivation“, Wikipedia (de), Version 269456652 vom 2026-08-07, https://de.wikipedia.org/w/index.php?title=Motivation&oldid=269456652 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: zusammenhängende Absätze aus dem Originalartikel, Text unverändert. Fragen und Antwortoptionen geschrieben von Instinct, nicht von Menschen geprüft.",
+   "modified": false
+  },
+  {
+   "id": "lesen_t3_mc_wp22",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "PSYCHOLOGY_SOCIETY",
+   "titleDe": "Entscheidung: Allgemeines",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "Entscheidungen werden im Alltag von natürlichen Personen getroffen, die man Entscheidungsträger nennt. Entscheidungsträger können Entscheidungen für sich (etwa jemand kauft sich ein Buch) oder für Organisationen (Unternehmen, Behörden) treffen. Im letzteren Falle treffen Führungskräfte im Rahmen ihrer Führungskompetenz und andere Mitarbeiter im Rahmen ihrer Durchführungskompetenz Entscheidungen, die für oder gegen ihre Organisation wirken. Diese Entscheidungskompetenz wurde den Entscheidungsträgern durch Delegation ausdrücklich übertragen. Computer entscheiden nicht selbst, sondern nur aufgrund von Computerprogrammen, die von Menschen geschaffen wurden.\n\nIm Alltag tauchen Entscheidungssituationen täglich sehr häufig auf, ohne dass man sich hierüber bewusst ist. Der Fahrer muss entscheiden, ob er die Fahrtrichtung geradeaus wählt oder rechts abbiegt. Die Auswahl von einer dieser beiden Handlungsalternativen hängt vom Fahrtziel ab, so dass also selbst bei dieser simplen Entscheidung wiederum das Ziel für die Auswahl der richtigen Handlungsalternative von Bedeutung ist. Der Fahrer muss kurzfristig entscheiden, während sich etwa ein Richter während eines langwierigen Gerichtsverfahrens für das Urteil bis zum Verkündungstermin Zeit lassen kann. Eine Entscheidung kann oft bis zum spätesten möglichen Zeitpunkt hinausgeschoben werden, wobei in der Zwischenzeit weitere Informationen eingehen und den Informationsgrad erhöhen. Informationen – deren Quantität und Qualität – sind essentiell für das Treffen richtiger Entscheidungen. Der Informationsgrad misst die Unvollkommenheit von Informationen:",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_wp22_q1",
+     "stemDe": "Wer trifft im Alltag Entscheidungen?",
+     "options": [
+      "Nur Behörden.",
+      "Nur Richter.",
+      "Nur Computer.",
+      "Natürliche Personen, die Entscheidungsträger heißen."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Im Text steht: „Entscheidungen werden im Alltag von natürlichen Personen getroffen“"
+    },
+    {
+     "id": "lesen_t3_mc_wp22_q2",
+     "stemDe": "Warum entscheiden Computer nach dem Text nicht selbst?",
+     "options": [
+      "Weil sie keinen Strom haben.",
+      "Weil sie zu langsam sind.",
+      "Weil sie nur Zahlen kennen.",
+      "Weil sie nur aufgrund von Programmen handeln, die Menschen geschaffen haben."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Im Text steht: „Computer entscheiden nicht selbst“"
+    },
+    {
+     "id": "lesen_t3_mc_wp22_q3",
+     "stemDe": "Was kann bei vielen Entscheidungen bis zum spätesten Zeitpunkt geschehen?",
+     "options": [
+      "Sie werden automatisch getroffen.",
+      "Sie werden von Richtern ersetzt.",
+      "Sie können hinausgeschoben werden, während weitere Informationen eingehen.",
+      "Sie müssen sofort fallen."
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Im Text steht: „bis zum spätesten möglichen Zeitpunkt hinausgeschoben werden“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Entscheidung",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Entscheidung&oldid=272171688",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Entscheidung&action=history",
+    "revisionId": 272171688,
+    "revisionTimestamp": "2026-11-15T03:51:28Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Entscheidung“, Wikipedia (de), Version 272171688 vom 2026-11-15, https://de.wikipedia.org/w/index.php?title=Entscheidung&oldid=272171688 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: zusammenhängende Absätze aus dem Originalartikel, Text unverändert. Fragen und Antwortoptionen geschrieben von Instinct, nicht von Menschen geprüft.",
+   "modified": false
+  },
+  {
+   "id": "lesen_t3_mc_wp23",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "PSYCHOLOGY_SOCIETY",
+   "titleDe": "Häme (Kommunikation): Häme als Spiel",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "Wegen der Bloßstellung von Mitspielern gehören die sogenannten Hämespiele allerdings zu den spielpsychologisch kritisch beurteilten Spielformen, denn dem Triumph der gelungenen Täuschung auf der Seite der Spielmacher steht auf der Seite der Betroffenen oft das Gefühl einer Erniedrigung gegenüber.\n\nEin typisches Beispiel für diese Spielgattung ist das alte Straßenspiel „Die fliehende Geldbörse“, bei dem der vermeintlich glückliche Fund sich als ein übler Scherz entpuppt. Das alte Kinderspiel vom „Gänsedieb“, bei dem ein Kind in einem rituellen Kreisspiel als „Gänsedieb“ angeprangert wird, den kein Mensch mehr lieb hat, erweist sich für die betroffenen Kinder oft als kaum erträglich. Der vor einem Millionenpublikum verbal herabwürdigend vollzogene Hinauswurf aus dem Spiel in der Fernsehsendung „Der Schwächste fliegt“ trieb selbst den betroffenen erwachsenen Spielteilnehmern die Tränen in die Augen.\n\nHämespiele sind vor allem im freien (ungelenkten und unbeaufsichtigten) Kinderspiel beliebt. Im pädagogischen Rahmen erfahren sie wegen der hohen Verletzbarkeit und der entsprechenden Produktion von Spielverdruss einer behutsamen Begleitung und methodischen Gestaltung durch spielerfahrene Erwachsene. Als positive Effekte dieser Spielformen nennen die Spielwissenschaftler Warwitz/Rudolf einerseits das Erlernen von Frustrationstoleranz, d. h. eine Stabilisierung der Ich-Identität über die Verbesserung der seelischen Belastbarkeit, und die daraus erwachsende Möglichkeit, auch über sich selbst einmal lachen zu können. Auf der anderen Seite sehen sie in der Metareflexion die Chance einer sozialen Sensibilisierung für die bei den Mitspielenden ausgelösten Gefühle. Auch Wygotsky betont die Bedeutung der Nutzung des ganzen Spektrums der Spielformen für die psychische Entwicklung des Kindes.",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_wp23_q1",
+     "stemDe": "Warum werden Hämespiele kritisch beurteilt?",
+     "options": [
+      "Weil sie zu teuer sind.",
+      "Wegen der Bloßstellung von Mitspielern.",
+      "Weil sie nur Erwachsene betreffen.",
+      "Weil sie zu lange dauern."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Im Text steht: „Wegen der Bloßstellung von Mitspielern“"
+    },
+    {
+     "id": "lesen_t3_mc_wp23_q2",
+     "stemDe": "Wo sind Hämespiele vor allem beliebt?",
+     "options": [
+      "In der Schule im Unterricht.",
+      "Im Sport.",
+      "In Büros.",
+      "Im freien, unbeaufsichtigten Kinderspiel."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Im Text steht: „vor allem im freien (ungelenkten und unbeaufsichtigten) Kinderspiel beliebt“"
+    },
+    {
+     "id": "lesen_t3_mc_wp23_q3",
+     "stemDe": "Welchen positiven Effekt nennen Warwitz und Rudolf?",
+     "options": [
+      "Schnelleres Lesenlernen.",
+      "Das Erlernen von Frustrationstoleranz.",
+      "Bessere Noten.",
+      "Mehr Freunde."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Im Text steht: „das Erlernen von Frustrationstoleranz“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Häme (Kommunikation)",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Häme_(Kommunikation)&oldid=255864699",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Häme_(Kommunikation)&action=history",
+    "revisionId": 255864699,
+    "revisionTimestamp": "2025-05-09T15:22:12Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Häme (Kommunikation)“, Wikipedia (de), Version 255864699 vom 2025-05-09, https://de.wikipedia.org/w/index.php?title=Häme_(Kommunikation)&oldid=255864699 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: zusammenhängende Absätze aus dem Originalartikel, Text unverändert. Fragen und Antwortoptionen geschrieben von Instinct, nicht von Menschen geprüft.",
+   "modified": false
+  },
+  {
+   "id": "lesen_t3_mc_wp24",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "BUSINESS_CORPORATE",
+   "titleDe": "Genossenschaft",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "Genossenschaft oder Kooperative (von Kooperation) bezeichnet einen Zusammenschluss oder Verband von Personen (natürlichen oder juristischen) zu Zwecken der Erwerbstätigkeit oder der wirtschaftlichen oder sozialen Förderung der Mitglieder durch gemeinschaftlichen wirtschaftlichen Geschäftsbetrieb. Die Genossenschaft folgt der Genossenschaftsidee mit ihrem Prinzip der „Hilfe durch Selbsthilfe“. Eine genossenschaftliche Kooperation bietet sich immer dann an, wenn das Verfolgen eines wirtschaftlichen Ziels die Leistungsfähigkeit des Einzelnen übersteigt, zugleich aber die selbständige Existenz gewahrt werden soll. Anders als bei Kapitalgesellschaften (AG, GmbH) hängt die Geschäftspolitik nicht von den Interessen außenstehender Investoren ab, sondern wird allein von den Belangen der Mitglieder bestimmt. Bei einer Genossenschaft handelt es sich um eine Gesellschaft (juristische Person) des privaten Rechts.\n\nIn Deutschland ist die Rechtsgrundlage das Genossenschaftsgesetz (GenG). Jede Genossenschaft muss demnach über eine Satzung verfügen, welche die gesetzlichen Bestimmungen ergänzt und als innere Verfassung einer Genossenschaft gilt, und Mitglied eines Prüfungsverbandes sein, welcher in regelmäßigen Abständen die Wirtschaftlichkeit und Rechtmäßigkeit der Genossenschaft überprüft.",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_wp24_q1",
+     "stemDe": "Was kennzeichnet das Prinzip der Genossenschaftsidee?",
+     "options": [
+      "Kostenlose Mitgliedschaft.",
+      "Gewinnmaximierung für Investoren.",
+      "Hilfe durch Selbsthilfe.",
+      "Staatliche Lenkung der Mitglieder."
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Im Text steht: „Prinzip der „Hilfe durch Selbsthilfe““"
+    },
+    {
+     "id": "lesen_t3_mc_wp24_q2",
+     "stemDe": "Wann bietet sich eine genossenschaftliche Kooperation an?",
+     "options": [
+      "Wenn außenstehende Investoren gesucht werden.",
+      "Wenn eine Firma aufgelöst werden soll.",
+      "Wenn der Staat es anordnet.",
+      "Wenn das Verfolgen eines wirtschaftlichen Ziels die Leistungsfähigkeit des Einzelnen übersteigt, die selbständige Existenz aber gewahrt bleiben soll."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Im Text steht: „wenn das Verfolgen eines wirtschaftlichen Ziels die Leistungsfähigkeit des Einzelnen übersteigt, zugleich aber die selbständige Existenz gewahrt werden soll“"
+    },
+    {
+     "id": "lesen_t3_mc_wp24_q3",
+     "stemDe": "Wovon wird die Geschäftspolitik einer Genossenschaft bestimmt, anders als bei Kapitalgesellschaften?",
+     "options": [
+      "Von den Interessen außenstehender Investoren.",
+      "Allein von den Belangen der Mitglieder.",
+      "Vom Prüfungsverband.",
+      "Von der Zentralbank."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Im Text steht: „wird allein von den Belangen der Mitglieder bestimmt“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Genossenschaft",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Genossenschaft&oldid=272606165",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Genossenschaft&action=history",
+    "revisionId": 272606165,
+    "revisionTimestamp": "2026-11-29T19:40:59Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Genossenschaft“, Wikipedia (de), Version 272606165 vom 2026-11-29, https://de.wikipedia.org/w/index.php?title=Genossenschaft&oldid=272606165 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Text unverändert aus Wikipedia (CC BY-SA 4.0); Fragen, Optionen und Erklärungen von Instinct geschrieben; Belegstellen per Skript als Teilzeichenkette des Textes geprüft.",
+   "modified": false
+  },
+  {
+   "id": "lesen_t3_mc_wp25",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "BUSINESS_CORPORATE",
+   "titleDe": "Kommunikation (Handlungstheorie)",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "Der handlungstheoretische Zugang zum Phänomen Kommunikation besteht in einer Reihe von Grundannahmen, die sich auf die Kommunizierenden beziehen, und auf denen eine entsprechende handlungstheoretische Beschreibung und Modellierung des Phänomens aufbaut. Die hauptsächliche Grundannahme besteht darin, dass die Kommunizierenden als Handelnde angesehen werden. Das bedeutet, dass Elemente wie Problemstellung, Planung, Ziele, Zwecke, Vorstellungen, Meinungen in die Beschreibung von Kommunikation eingehen.\n\nWenn davon ausgegangen wird, dass Menschen sich in der Regel als Handelnde ansehen und beschreiben, kann der handlungstheoretische Zugang auch als der alltägliche Zugang zum Phänomen Kommunikation angesehen werden. Dass dieser Zugang als handlungs-„theoretisch“ angesehen wird, bedeutet nicht, dass er in der „Praxis“ keine Anwendung findet. Vielmehr kann auch davon ausgegangen werden, dass Jeder und Jede sich eine individualisierte Kommunikationstheorie gebildet hat, die er oder sie teilweise unbewusst anwendet.\n\nDer handlungstheoretische Zugang ist scharf vom systemtheoretischen Zugang nach Niklas Luhmann abgegrenzt. Die systemtheoretischen Grundannahmen sind zu großen Teilen mit dem hier beschriebenen Ansatz nicht kompatibel.",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_wp25_q1",
+     "stemDe": "Was ist die hauptsächliche Grundannahme des handlungstheoretischen Zugangs?",
+     "options": [
+      "Kommunizierende haben keine Ziele.",
+      "Kommunikation ist rein mechanisch.",
+      "Die Kommunizierenden werden als Handelnde angesehen.",
+      "Kommunikation folgt festen Systemregeln."
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Im Text steht: „dass die Kommunizierenden als Handelnde angesehen werden“"
+    },
+    {
+     "id": "lesen_t3_mc_wp25_q2",
+     "stemDe": "Warum kann der handlungstheoretische Zugang auch als alltäglicher Zugang angesehen werden?",
+     "options": [
+      "Weil er von Luhmann stammt.",
+      "Weil Menschen sich in der Regel selbst als Handelnde ansehen und beschreiben.",
+      "Weil er an Schulen gelehrt wird.",
+      "Weil er sehr alt ist."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Im Text steht: „dass Menschen sich in der Regel als Handelnde ansehen und beschreiben“"
+    },
+    {
+     "id": "lesen_t3_mc_wp25_q3",
+     "stemDe": "Wie verhält sich der handlungstheoretische Zugang zum systemtheoretischen Zugang nach Niklas Luhmann?",
+     "options": [
+      "Er ist mit ihm identisch.",
+      "Er wird darin nicht erwähnt.",
+      "Er ist scharf von ihm abgegrenzt; die Grundannahmen sind zu großen Teilen nicht kompatibel.",
+      "Er baut vollständig auf ihm auf."
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Im Text steht: „scharf vom systemtheoretischen Zugang nach Niklas Luhmann abgegrenzt“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Kommunikation (Handlungstheorie)",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Kommunikation_(Handlungstheorie)&oldid=259259108",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Kommunikation_(Handlungstheorie)&action=history",
+    "revisionId": 259259108,
+    "revisionTimestamp": "2025-08-28T11:53:33Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Kommunikation (Handlungstheorie)“, Wikipedia (de), Version 259259108 vom 2025-08-28, https://de.wikipedia.org/w/index.php?title=Kommunikation_(Handlungstheorie)&oldid=259259108 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Text unverändert aus Wikipedia (CC BY-SA 4.0); Fragen, Optionen und Erklärungen von Instinct geschrieben; Belegstellen per Skript als Teilzeichenkette des Textes geprüft.",
+   "modified": false
+  },
+  {
+   "id": "lesen_t3_mc_wp26",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "BUSINESS_CORPORATE",
+   "titleDe": "Beratung: Abgrenzungen",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "Der Beratene kann am Ende der Beratung entscheiden, ob er den Rat annimmt und welches Verhalten er jetzt wählt. Dies unterscheidet die Beratung von Belehrung und Betreuung. Während der Beratene bei der Belehrung eine bestimmte Sichtweise zu berücksichtigen hat, muss er bei der Betreuung Fremdentscheidungen des Beraters hinnehmen. Zu unterscheiden ist ferner zwischen Auskunft (englisch information), Empfehlung (englisch recommendation), Ratschlag (englisch advice) und gemeinsam gefundenem Entscheid (englisch decision). Auskunft ist die vom Anfragenden erbetene Mitteilung von Tatsachen, Empfehlung ist der Vorschlag eines bestimmten Verhaltens als im Interesse des Beratenen liegend. Im Vergleich zur Beratung fehlt der bloßen Empfehlung das Werturteil. Beide können den Willen des Adressaten beeinflussen, bei der Beratung ist diese Funktion jedoch stärker. Der Ratschlag ist eine meistens unverbindliche, in der Regel verbale Empfehlung.\n\nBeratung kann im Speziellen auch ein Verfahren sein, bei dem es keine Beratenen gibt, sondern alle Anwesenden gleichberechtigt miteinander beraten, z. B. bei der Baha'i-Beratung.",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_wp26_q1",
+     "stemDe": "Was unterscheidet die Beratung von Belehrung und Betreuung?",
+     "options": [
+      "Der Beratene muss den Rat immer annehmen.",
+      "Beratung ist immer kostenlos.",
+      "Der Berater trifft alle Entscheidungen.",
+      "Der Beratene kann am Ende selbst entscheiden, ob er den Rat annimmt."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Im Text steht: „kann am Ende der Beratung entscheiden, ob er den Rat annimmt“"
+    },
+    {
+     "id": "lesen_t3_mc_wp26_q2",
+     "stemDe": "Was fehlt der bloßen Empfehlung im Vergleich zur Beratung?",
+     "options": [
+      "Der Adressat.",
+      "Das Werturteil.",
+      "Der mündliche Vortrag.",
+      "Die Information."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Im Text steht: „fehlt der bloßen Empfehlung das Werturteil“"
+    },
+    {
+     "id": "lesen_t3_mc_wp26_q3",
+     "stemDe": "Was ist ein Ratschlag nach dem Text?",
+     "options": [
+      "Eine verbindliche Anordnung.",
+      "Ein gemeinsam gefundener Entscheid.",
+      "Eine meistens unverbindliche, in der Regel verbale Empfehlung.",
+      "Eine Mitteilung von Tatsachen."
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Im Text steht: „eine meistens unverbindliche, in der Regel verbale Empfehlung“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Beratung",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Beratung&oldid=271967815",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Beratung&action=history",
+    "revisionId": 271967815,
+    "revisionTimestamp": "2026-11-07T18:51:20Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Beratung“, Wikipedia (de), Version 271967815 vom 2026-11-07, https://de.wikipedia.org/w/index.php?title=Beratung&oldid=271967815 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Text unverändert aus Wikipedia (CC BY-SA 4.0); Fragen, Optionen und Erklärungen von Instinct geschrieben; Belegstellen per Skript als Teilzeichenkette des Textes geprüft.",
+   "modified": false
+  },
+  {
+   "id": "lesen_t3_mc_wp27",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "ACADEMIC_RESEARCH",
+   "titleDe": "Eriksen-Flanker-Test: Neurologische Grundlagen",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "Wenn Versuchspersonen am Eriksen-Flanker-Test teilnehmen, wird der vordere cinguläre Kortex (anterior cingulate cortex) bzw. der ACC aktiviert. Der ACC ist eine frontale Hirnstruktur, die für eine Vielzahl autonomer Funktionen zuständig ist. Es wurde beobachtet, dass er bei der Verarbeitung inkongruenter Reize aktiver ist als bei kongruenten Reizen. Man geht davon aus, dass der ACC das Ausmaß des Konflikts in einem Eriksen-Flanker-Versuch überwachen kann. Dieser gemessene Konflikt wird dann verwendet, um das Maß an Kontrolle zu erhöhen, das der Versuchsteilnehmer im nächsten Versuch hat. Dies deutet darauf hin, dass je mehr Konflikte in Versuch n präsentiert werden, desto mehr Kontrolle wird in Versuch n + 1 ausgedrückt.\n\nDieser Prozess führt zu einer Interaktion, die Gratton-Effekt genannt wird. Dabei handelt es sich um die Feststellung eines geringeren Interferenzeffekts nach einem inkongruenten Versuch im Vergleich zu dem Effekt nach einem kongruenten Versuch. Bei diesem ersten Versuch (Versuch n) führt der präsentierte inkongruente Reiz zu einer Zunahme des vom ACC erkannten Konflikts. Bei Versuch n + 1 führt der erhöhte Konflikt zu mehr Kontrolle, wodurch die ablenkenden oder flankierenden Reize leichter ignoriert werden.",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_wp27_q1",
+     "stemDe": "Welche Hirnstruktur wird aktiviert, wenn Versuchspersonen am Eriksen-Flanker-Test teilnehmen?",
+     "options": [
+      "Das Kleinhirn.",
+      "Der Hirnstamm.",
+      "Der Hippocampus.",
+      "Der vordere cinguläre Kortex (ACC)."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Im Text steht: „wird der vordere cinguläre Kortex“"
+    },
+    {
+     "id": "lesen_t3_mc_wp27_q2",
+     "stemDe": "Wann ist der ACC aktiver?",
+     "options": [
+      "Beim Lesen von Texten.",
+      "Bei der Verarbeitung inkongruenter Reize als bei kongruenten Reizen.",
+      "Im Schlaf.",
+      "Bei kongruenten Reizen als bei inkongruenten."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Im Text steht: „bei der Verarbeitung inkongruenter Reize aktiver ist als bei kongruenten Reizen“"
+    },
+    {
+     "id": "lesen_t3_mc_wp27_q3",
+     "stemDe": "Was besagt der Gratton-Effekt?",
+     "options": [
+      "Der ACC wird dauerhaft deaktiviert.",
+      "Der Interferenzeffekt bleibt immer gleich.",
+      "Inkongruente Reize werden schneller erkannt.",
+      "Nach einem inkongruenten Versuch ist der Interferenzeffekt geringer als nach einem kongruenten Versuch."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Im Text steht: „eines geringeren Interferenzeffekts nach einem inkongruenten Versuch im Vergleich zu dem Effekt nach einem kongruenten Versuch“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Eriksen-Flanker-Test",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Eriksen-Flanker-Test&oldid=270122386",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Eriksen-Flanker-Test&action=history",
+    "revisionId": 270122386,
+    "revisionTimestamp": "2026-08-31T12:46:09Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Eriksen-Flanker-Test“, Wikipedia (de), Version 270122386 vom 2026-08-31, https://de.wikipedia.org/w/index.php?title=Eriksen-Flanker-Test&oldid=270122386 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Text unverändert aus Wikipedia (CC BY-SA 4.0); Fragen, Optionen und Erklärungen von Instinct geschrieben; Belegstellen per Skript als Teilzeichenkette des Textes geprüft.",
+   "modified": false
+  },
+  {
+   "id": "lesen_t3_mc_wp28",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "POLITICS_SOCIETY",
+   "titleDe": "Crowding-out: IS-LM-Modell / Neoklassische Synthese",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "Zunächst analysiert das IS-LM-Modell Verflechtungen auf Güter-, Geld- und Finanzmärkten bei simultanem Gleichgewicht. Beide Kurven zeigen die Kombinationen von Zinssatz und Einkommen. Die Güternachfragekurve IS bildet die Verhältnisse auf dem Gütermarkt, die Geldangebotskurve LM die Beziehung auf dem Geldmarkt ab. Das Geldangebot ist jedoch allein durch die Zentralbank bestimmt, so dass die folgende Darstellung im IS-LM-Modell nur unter der Voraussetzung zutrifft, dass die Zentralbank ihr Geldangebot absichtlich nicht erhöht, damit die Zinsen steigen. John Hicks hat gegen diese Interpretation seines Modells betont, dass das Geldangebot in der LM-Funktion nicht als konstant angenommen werden darf, weil die Verantwortlichen der Geldpolitik es vorziehen würden, die Geldmenge auszuweiten, um einen Anstieg der Zinsen zu verhindern.\n\nDie Durchführung einer expansiven Fiskalpolitik geht mit einer Erhöhung der Staatsausgaben beziehungsweise einer Steuersenkung einher. Dies führt zu einer Steigerung des Konsums und der Investitionstätigkeiten (I0 zu I1), was eine Erhöhung der Güternachfrage nach sich zieht. Aufgrund der Nachfrageerhöhung steigt das Realeinkommen (y0 zu y1).",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_wp28_q1",
+     "stemDe": "Wodurch ist das Geldangebot im IS-LM-Modell bestimmt?",
+     "options": [
+      "Durch den Zinssatz allein.",
+      "Durch die Haushalte.",
+      "Allein durch die Zentralbank.",
+      "Durch die Güternachfrage."
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Im Text steht: „allein durch die Zentralbank bestimmt“"
+    },
+    {
+     "id": "lesen_t3_mc_wp28_q2",
+     "stemDe": "Womit geht eine expansive Fiskalpolitik einher?",
+     "options": [
+      "Mit einer Senkung der Staatsausgaben.",
+      "Mit einem Verbot von Investitionen.",
+      "Mit einer Erhöhung der Staatsausgaben beziehungsweise einer Steuersenkung.",
+      "Mit einer Erhöhung der Steuern."
+     ],
+     "correctIndex": 2,
+     "explanationDe": "Im Text steht: „einer Erhöhung der Staatsausgaben beziehungsweise einer Steuersenkung“"
+    },
+    {
+     "id": "lesen_t3_mc_wp28_q3",
+     "stemDe": "Was hat John Hicks gegen die Interpretation seines Modells betont?",
+     "options": [
+      "Dass das Modell nutzlos ist.",
+      "Dass die Zinsen nie steigen.",
+      "Dass die Zentralbank keine Rolle spielt.",
+      "Dass das Geldangebot in der LM-Funktion nicht als konstant angenommen werden darf."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Im Text steht: „dass das Geldangebot in der LM-Funktion nicht als konstant angenommen werden darf“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Crowding-out",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Crowding-out&oldid=268133777",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Crowding-out&action=history",
+    "revisionId": 268133777,
+    "revisionTimestamp": "2026-06-22T10:26:21Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Crowding-out“, Wikipedia (de), Version 268133777 vom 2026-06-22, https://de.wikipedia.org/w/index.php?title=Crowding-out&oldid=268133777 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Text unverändert aus Wikipedia (CC BY-SA 4.0); Fragen, Optionen und Erklärungen von Instinct geschrieben; Belegstellen per Skript als Teilzeichenkette des Textes geprüft.",
+   "modified": false
+  },
+  {
+   "id": "lesen_t3_mc_wp29",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "SCIENCE_TECHNOLOGY",
+   "titleDe": "Digitaler Dualismus: Kritik",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "Auch Zeynep Tufecki argumentiert dahingehend, Technologie habe schon immer die physische Welt erweitert, indem sie dem Menschen die Möglichkeit gegeben hat, symbolische Kommunikation von der Präsenz des Körpers zu trennen. Gäbe es eine von der realen getrennte physische Welt, würde sie schon seit der Verschriftlichung von menschlicher Rede existieren, argumentieren Kritiker des Digitalen Dualismus.\n\nIn der Praxis lassen sich durchaus Wechselwirkungen zwischen virtuellen und realen Prozessen beschreiben, die gegen eine Trennung sprechen. So haben Beziehungen heute oft eine virtuelle und eine reale Dimension, die sich nicht trennen lassen. Die Orientierung im geografischen Raum erfolgt für viele Menschen ausschließlich über die virtuelle Repräsentation des Raums auf ihren Smartphones.\n\nIn der deutschsprachigen Diskussionen haben Volker Frederking und Axel Krommer darauf hingewiesen, dass die Kritik am Digitalen Dualismus auch Konsequenzen für die Medienpädagogik hat, weil diese zumindest im Internet nicht mehr voraussetzen kann, dass die Trennung von real-alltäglicher Primärerfahrung und Medialitätsbewusstsein ein sinnvolles Ziel darstellen kann, weil „zwischen Realität und Medialität“ „vielschichtige Verflechtungen“ bestehen.",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_wp29_q1",
+     "stemDe": "Welches Beispiel nennt der Text für Wechselwirkungen zwischen virtuellen und realen Prozessen?",
+     "options": [
+      "Beziehungen haben heute oft eine virtuelle und eine reale Dimension, die sich nicht trennen lassen.",
+      "Smartphones ersetzen alle Beziehungen.",
+      "Virtuelle Welten sind völlig getrennt.",
+      "Karten aus Papier sind genauer."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Im Text steht: „eine virtuelle und eine reale Dimension, die sich nicht trennen lassen“"
+    },
+    {
+     "id": "lesen_t3_mc_wp29_q2",
+     "stemDe": "Wie erfolgt die Orientierung im geografischen Raum für viele Menschen?",
+     "options": [
+      "Ausschließlich über die virtuelle Repräsentation des Raums auf ihren Smartphones.",
+      "Nur über Wegweiser.",
+      "Nur über gedruckte Karten.",
+      "Gar nicht mehr."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Im Text steht: „ausschließlich über die virtuelle Repräsentation des Raums auf ihren Smartphones“"
+    },
+    {
+     "id": "lesen_t3_mc_wp29_q3",
+     "stemDe": "Welche Konsequenz ziehen Volker Frederking und Axel Krommer aus der Kritik am Digitalen Dualismus?",
+     "options": [
+      "Primärerfahrung ist unwichtig geworden.",
+      "Die Medienpädagogik kann nicht mehr voraussetzen, dass die Trennung von real-alltäglicher Primärerfahrung und Medialitätsbewusstsein ein sinnvolles Ziel ist.",
+      "Medienpädagogik sollte abgeschafft werden.",
+      "Das Internet sollte in Schulen verboten werden."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Im Text steht: „nicht mehr voraussetzen kann, dass die Trennung von real-alltäglicher Primärerfahrung und Medialitätsbewusstsein ein sinnvolles Ziel darstellen kann“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Digitaler Dualismus",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Digitaler_Dualismus&oldid=264517713",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Digitaler_Dualismus&action=history",
+    "revisionId": 264517713,
+    "revisionTimestamp": "2026-02-21T12:11:01Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Digitaler Dualismus“, Wikipedia (de), Version 264517713 vom 2026-02-21, https://de.wikipedia.org/w/index.php?title=Digitaler_Dualismus&oldid=264517713 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Text unverändert aus Wikipedia (CC BY-SA 4.0); Fragen, Optionen und Erklärungen von Instinct geschrieben; Belegstellen per Skript als Teilzeichenkette des Textes geprüft.",
+   "modified": false
+  },
+  {
+   "id": "lesen_t3_mc_wp30",
+   "skill": "LESEN",
+   "teil": 3,
+   "format": "MC",
+   "domain": "SCIENCE_TECHNOLOGY",
+   "titleDe": "Wasserstoff: Bildung im Universum",
+   "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
+   "passageDe": "Kurz nach der Entstehung des Universums waren nach der mutmaßlichen Vernichtung der Antimaterie durch ein geringes Übermaß der Materie und der Kondensation eines Quark-Gluon-Plasmas zu Baryonen nur mehr Protonen und Neutronen (nebst Elektronen) vorhanden. Bei den vorherrschenden hohen Temperaturen vereinigten sich diese zu leichten Atomkernen, wie 2H und 4He. Die meisten Protonen blieben unverändert und stellten die zukünftigen 1H-Kerne dar.\n\nNach ungefähr 380.000 Jahren war die Strahlungsdichte des Universums so gering geworden, dass sich Wasserstoff-Atome einfach durch Zusammenschluss der Kerne mit den Elektronen bilden konnten, ohne gleich wieder durch ein Photon auseinandergerissen zu werden.\n\nMit der weitergehenden Abkühlung des Universums formten sich unter dem Einfluss der Gravitation und ausgehend von räumlichen Dichteschwankungen allmählich Wolken aus Wasserstoffgas, die sich zunächst großräumig zu Galaxien und darin zu Protosternen zusammenballten. Unter dem wachsenden Druck der Schwerkraft setzte schließlich die Kernfusion ein, bei der Wasserstoff zu Helium verschmilzt (siehe Abschnitt „Kernfusion in der Sonne und in Sternen“).  So entstanden erste Sterne und später die Sonne.",
+   "questions": [
+    {
+     "id": "lesen_t3_mc_wp30_q1",
+     "stemDe": "Was war kurz nach der Entstehung des Universums vorhanden?",
+     "options": [
+      "Wassermoleküle.",
+      "Nur mehr Protonen und Neutronen nebst Elektronen.",
+      "Fertige Sterne.",
+      "Schwere Metalle."
+     ],
+     "correctIndex": 1,
+     "explanationDe": "Im Text steht: „nur mehr Protonen und Neutronen (nebst Elektronen) vorhanden“"
+    },
+    {
+     "id": "lesen_t3_mc_wp30_q2",
+     "stemDe": "Nach wie vielen Jahren konnten sich Wasserstoff-Atome bilden?",
+     "options": [
+      "Nach einer Milliarde Jahren.",
+      "Nach einer Million Jahren.",
+      "Nach zehn Jahren.",
+      "Nach ungefähr 380.000 Jahren."
+     ],
+     "correctIndex": 3,
+     "explanationDe": "Im Text steht: „Nach ungefähr 380.000 Jahren“"
+    },
+    {
+     "id": "lesen_t3_mc_wp30_q3",
+     "stemDe": "Wodurch entstanden erste Sterne und später die Sonne?",
+     "options": [
+      "Wolken aus Wasserstoffgas ballten sich zu Protosternen zusammen, und unter dem Druck der Schwerkraft setzte die Kernfusion ein.",
+      "Durch die Explosion der Sonne.",
+      "Durch den Zusammenstoß von Galaxien.",
+      "Durch chemische Verbrennung."
+     ],
+     "correctIndex": 0,
+     "explanationDe": "Im Text steht: „setzte schließlich die Kernfusion ein“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Wasserstoff",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Wasserstoff&oldid=272385289",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Wasserstoff&action=history",
+    "revisionId": 272385289,
+    "revisionTimestamp": "2026-11-22T18:22:53Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Wasserstoff“, Wikipedia (de), Version 272385289 vom 2026-11-22, https://de.wikipedia.org/w/index.php?title=Wasserstoff&oldid=272385289 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Text unverändert aus Wikipedia (CC BY-SA 4.0); Fragen, Optionen und Erklärungen von Instinct geschrieben; Belegstellen per Skript als Teilzeichenkette des Textes geprüft.",
+   "modified": false
+  }
+ ]
+}

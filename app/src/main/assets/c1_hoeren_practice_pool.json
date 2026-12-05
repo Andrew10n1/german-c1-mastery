@@ -1,6 +1,6 @@
 {
  "id": "c1_hoeren_practice_pool",
- "format": "Multiple Choice a/b/c, Übungsitems zu den 9 Lane-S-Passagen (Goethe C1 Hören Aufgabe 2 Stil)",
+ "format": "Multiple Choice a/b/c, Übungsitems zu den 14 Lane-S-Passagen (Goethe C1 Hören Aufgabe 2 Stil)",
  "labels": {
   "items": "Fragen und Optionen geschrieben von Instinct, nicht von Menschen geprüft",
   "audio": "Audio geprüft per Spracherkennungs-Abgleich, nicht von Menschen angehört"
@@ -970,7 +970,934 @@
      "evidence": "Beispiel: Modell der OhmyNews"
     }
    ]
+  },
+  {
+   "passage_id": "Chruschtschowka_p004",
+   "article": "Chruschtschowka",
+   "source": "https://de.wikipedia.org/wiki/Chruschtschowka",
+   "revid": 271658670,
+   "audio_file_in_lane_S_bundle": "pas/Chruschtschowka_p004.mp3",
+   "audio_source": "https://commons.wikimedia.org/wiki/File:De-Chruschtschowka-article.ogg",
+   "text_licence": "CC BY-SA 4.0",
+   "audio_licence": "CC BY-SA 3.0 (Commons)",
+   "asr_match": 0.75,
+   "items": [
+    {
+     "n": 1,
+     "question": "Welches Baumaterial wird für Chruschtschowkas meist verwendet?",
+     "options": {
+      "a": "Betonfertigteilplatten",
+      "b": "Holz",
+      "c": "Naturstein"
+     },
+     "answer": "a",
+     "evidence": "meist Betonfertigteilplatten"
+    },
+    {
+     "n": 2,
+     "question": "Warum waren die Häuser nach dem Text nicht besonders komfortabel?",
+     "options": {
+      "a": "Sie wurden nur für wenige Monate genutzt.",
+      "b": "Sie waren aus Kostengründen billig gebaut, mit wenig Dämmung und ohne Aufzug.",
+      "c": "Sie standen alle in kleinen Dörfern ohne Anschluss."
+     },
+     "answer": "b",
+     "evidence": "Die Häuser verfügen über keinen Aufzug"
+    },
+    {
+     "n": 3,
+     "question": "Wann begann man mit dem Bau der ersten Chruschtschowkas?",
+     "options": {
+      "a": "In den 1980er Jahren",
+      "b": "Ende der 1950er Jahre",
+      "c": "In den 1930er Jahren"
+     },
+     "answer": "b",
+     "evidence": "Die ersten Chruschtschowkas entstanden 1958"
+    },
+    {
+     "n": 4,
+     "question": "Warum gelten viele heute noch genutzte Chruschtschowkas als problematisch?",
+     "options": {
+      "a": "Weil sie ihre geplante Nutzungsdauer von etwa 20 Jahren deutlich überschritten haben.",
+      "b": "Weil sie viel zu groß für die Familien sind.",
+      "c": "Weil es inzwischen zu viele Aufzüge gibt."
+     },
+     "answer": "a",
+     "evidence": "Nutzungsdauer jeweils nur etwa 20 Jahre betragen sollte"
+    }
+   ]
+  },
+  {
+   "passage_id": "Dialektische_Aufhebung_p006",
+   "article": "Dialektische Aufhebung",
+   "source": "https://de.wikipedia.org/wiki/Dialektische Aufhebung",
+   "revid": 267690673,
+   "audio_file_in_lane_S_bundle": "pas/Dialektische_Aufhebung_p006.mp3",
+   "audio_source": "https://commons.wikimedia.org/wiki/File:De-Dialektische Aufhebung-article.ogg",
+   "text_licence": "CC BY-SA 4.0",
+   "audio_licence": "CC BY-SA 3.0 (Commons)",
+   "asr_match": 0.78,
+   "items": [
+    {
+     "n": 1,
+     "question": "Was postulierte Friedrich Engels im Anschluss an Hegel?",
+     "options": {
+      "a": "Das Gesetz der Gewaltenteilung",
+      "b": "Das Gesetz von Angebot und Nachfrage",
+      "c": "Das Gesetz von der Negation der Negation"
+     },
+     "answer": "c",
+     "evidence": "postulierte Friedrich Engels das Gesetz von der Negation der Negation"
+    },
+    {
+     "n": 2,
+     "question": "Wovon wurde Das Kapital nach dem Text in seinem Aufbau inspiriert?",
+     "options": {
+      "a": "Von Feuerbachs Thesen allein",
+      "b": "Von Hegels Logik",
+      "c": "Von Aristoteles' Poetik"
+     },
+     "answer": "b",
+     "evidence": "Das Kapital ist in seinem Aufbau von Hegels Logik inspiriert"
+    },
+    {
+     "n": 3,
+     "question": "Was betont der Begriff Aufhebung bei Marx im Unterschied zu Hegel?",
+     "options": {
+      "a": "Die menschliche Arbeit als Formung der Welt",
+      "b": "Die Abschaffung jeder Philosophie",
+      "c": "Die innere Selbstbewegung eines Inhalts"
+     },
+     "answer": "a",
+     "evidence": "betont den Aspekt menschlicher Arbeit als Formung der Welt"
+    },
+    {
+     "n": 4,
+     "question": "Was sagt Althusser über die Formulierung vom Kopf auf die Füße stellen?",
+     "options": {
+      "a": "Sie sei die einzige richtige Deutung.",
+      "b": "Sie habe nie jemand verwendet.",
+      "c": "Sie habe zu Missverständnissen geführt."
+     },
+     "answer": "c",
+     "evidence": "zu Missverständnissen führte"
+    }
+   ]
+  },
+  {
+   "passage_id": "Genre-Theorie_p005",
+   "article": "Genre-Theorie",
+   "source": "https://de.wikipedia.org/wiki/Genre-Theorie",
+   "revid": 270892881,
+   "audio_file_in_lane_S_bundle": "pas/Genre-Theorie_p005.mp3",
+   "audio_source": "https://commons.wikimedia.org/wiki/File:De-Genre-Theorie-article.ogg",
+   "text_licence": "CC BY-SA 4.0",
+   "audio_licence": "CC BY-SA 3.0 (Commons)",
+   "asr_match": 0.77,
+   "items": [
+    {
+     "n": 1,
+     "question": "Seit wann hat sich die Genretheorie in der Filmwissenschaft etabliert?",
+     "options": {
+      "a": "Seit den 1990er Jahren",
+      "b": "Seit den 1970er Jahren",
+      "c": "Seit dem 18. Jahrhundert"
+     },
+     "answer": "b",
+     "evidence": "Seit den 1970er Jahren hat er sich"
+    },
+    {
+     "n": 2,
+     "question": "Wie werden Gattung und Genre im Deutschen oft unterschieden?",
+     "options": {
+      "a": "Die Gattung gilt nur für Filme, das Genre nur für Bücher.",
+      "b": "Die Gattung gliedert eher die hohe, das Genre eher die niedere Kunst.",
+      "c": "Es gibt keinen Unterschied zwischen beiden Begriffen."
+     },
+     "answer": "b",
+     "evidence": "Die Gattung gliedert der Tendenz nach die „hohe“ und das Genre die „niedere“ Kunst"
+    },
+    {
+     "n": 3,
+     "question": "Welches Beispiel nennt der Text für typische Genreliteratur?",
+     "options": {
+      "a": "Den Arztroman",
+      "b": "Den Bildungsroman",
+      "c": "Das bürgerliche Trauerspiel"
+     },
+     "answer": "a",
+     "evidence": "Der Arztroman ist beispielsweise typische Genreliteratur"
+    },
+    {
+     "n": 4,
+     "question": "Warum führt der Satz, der nonfiction film sei ein genre, im deutschen Kontext zu Diskussionen?",
+     "options": {
+      "a": "Weil es den Begriff nonfiction im Deutschen nicht gibt.",
+      "b": "Weil Dokumentarfilme verboten sind.",
+      "c": "Weil Genre hier normalerweise als kleinere Einheit verstanden wird."
+     },
+     "answer": "c",
+     "evidence": "weil Genre hier normalerweise als kleinere Einheit verstanden wird"
+    }
+   ]
+  },
+  {
+   "passage_id": "Cupcake_p044",
+   "article": "Cupcake",
+   "source": "https://de.wikipedia.org/wiki/Cupcake",
+   "revid": 262044813,
+   "audio_file_in_lane_S_bundle": "pas/Cupcake_p044.mp3",
+   "audio_source": "https://commons.wikimedia.org/wiki/File:De-Cupcake-article.ogg",
+   "text_licence": "CC BY-SA 4.0",
+   "audio_licence": "CC BY-SA 3.0 (Commons)",
+   "asr_match": 0.82,
+   "items": [
+    {
+     "n": 1,
+     "question": "Was gilt nach dem Text als Auslöser des US-weiten Cupcake-Trends?",
+     "options": {
+      "a": "Ein Kochbuch aus dem Jahr 1796",
+      "b": "Ein Werbespot für Backmischungen",
+      "c": "Eine kurze Szene in der Serie Sex and the City"
+     },
+     "answer": "c",
+     "evidence": "gilt aber als ursächlich dafür"
+    },
+    {
+     "n": 2,
+     "question": "Wie hat sich laut Jennifer Appel die Kundschaft der Magnolia Bakery verändert?",
+     "options": {
+      "a": "Der durchschnittliche Kunde war nun eine junge, auffallend schlanke Frau.",
+      "b": "Es kamen vor allem Kinder.",
+      "c": "Es kamen kaum noch Stammkunden."
+     },
+     "answer": "a",
+     "evidence": "eine junge, auffallend schlanke Frau"
+    },
+    {
+     "n": 3,
+     "question": "Warum war es nach David Sax wesentlich, dass der Trend in New York entstand?",
+     "options": {
+      "a": "Weil dort die meisten Bäckereien der USA stehen.",
+      "b": "Weil New York besonders günstige Zutaten hat.",
+      "c": "Weil dort viele Journalisten leben und die Stadt eine hohe Medienpräsenz hat."
+     },
+     "answer": "c",
+     "evidence": "Die Stadt weist eine hohe Medienpräsenz auf"
+    },
+    {
+     "n": 4,
+     "question": "Wie hat sich das Fernsehen zur selben Zeit verändert?",
+     "options": {
+      "a": "Kochsendungen zielten nur noch auf Gourmets.",
+      "b": "Kochsendungen richteten sich nun an ein Massenpublikum.",
+      "c": "Kochsendungen wurden eingestellt."
+     },
+     "answer": "b",
+     "evidence": "zielten nun auf ein Massenpublikum ab"
+    }
+   ]
+  },
+  {
+   "passage_id": "Christlicher_Verein_Junger_Menschen_p077",
+   "article": "Christlicher Verein Junger Menschen",
+   "source": "https://de.wikipedia.org/wiki/Christlicher Verein Junger Menschen",
+   "revid": 272734542,
+   "audio_file_in_lane_S_bundle": "pas/Christlicher_Verein_Junger_Menschen_p077.mp3",
+   "audio_source": "https://commons.wikimedia.org/wiki/File:De-Christlicher Verein Junger Menschen-article.ogg",
+   "text_licence": "CC BY-SA 4.0",
+   "audio_licence": "CC BY-SA 3.0 (Commons)",
+   "asr_match": 0.85,
+   "items": [
+    {
+     "n": 1,
+     "question": "Wofür steht die Pariser Basis nach dem Text?",
+     "options": {
+      "a": "Für ein Grundsatzpapier, das Christus ins Zentrum der weltweiten Gemeinschaft stellt",
+      "b": "Für eine Bedingung, die jedes Einzelmitglied erfüllen muss",
+      "c": "Für ein Gesetz über Mitgliedsbeiträge"
+     },
+     "answer": "a",
+     "evidence": "dass Christus das Zentrum der als weltweite Gemeinschaft verstandenen Bewegung ist"
+    },
+    {
+     "n": 2,
+     "question": "Was bleibt nach dem Text ausdrücklich den Mitgliedsbewegungen überlassen?",
+     "options": {
+      "a": "Die Entscheidung über die Einzelmitgliedschaft",
+      "b": "Die Wahl des Namens der Weltorganisation",
+      "c": "Die Höhe des Mitgliedsbeitrags"
+     },
+     "answer": "a",
+     "evidence": "dem Ermessen der Mitgliedsbewegungen des Weltbundes überlassen bleibt"
+    },
+    {
+     "n": 3,
+     "question": "Wann wurde der CVJM in Deutschland von Männern auf Menschen umbenannt?",
+     "options": {
+      "a": "Im Jahr 2000",
+      "b": "In den 1920er Jahren",
+      "c": "In den 1970er Jahren"
+     },
+     "answer": "c",
+     "evidence": "in den 1970er Jahren"
+    },
+    {
+     "n": 4,
+     "question": "Was gab es weltweit neben den Männervereinen?",
+     "options": {
+      "a": "Reine Jugendvereine ohne Religion",
+      "b": "Reine Frauenvereine, die sich YWCA nennen",
+      "c": "Gemischte Schulen"
+     },
+     "answer": "b",
+     "evidence": "reine „Frauenvereine“, die sich YWCA nennen"
+    }
+   ]
+  },
+  {
+   "passage_id": "Über_Sinn_und_Bedeutung_p043",
+   "article": "Über Sinn und Bedeutung",
+   "source": "https://de.wikipedia.org/wiki/Über Sinn und Bedeutung",
+   "revid": 267507063,
+   "audio_file_in_lane_S_bundle": "pas/Über_Sinn_und_Bedeutung_p043.mp3",
+   "audio_source": "https://commons.wikimedia.org/wiki/File:De-Über Sinn und Bedeutung-article.ogg",
+   "text_licence": "CC BY-SA 4.0",
+   "audio_licence": "CC BY-SA 3.0 (Commons)",
+   "asr_match": 0.84,
+   "items": [
+    {
+     "n": 1,
+     "question": "Wann liegt nach dem Text gerade Rede vor?",
+     "options": {
+      "a": "Wenn der Satz einen Wahrheitswert hat.",
+      "b": "Wenn ein Nebensatz mit „weil“ beginnt.",
+      "c": "Wenn eine Äußerung wörtlich wiedergegeben wird."
+     },
+     "answer": "c",
+     "evidence": "wenn eine Äußerung wörtlich wiedergegeben wird"
+    },
+    {
+     "n": 2,
+     "question": "Welches Beispiel nennt der Text, um zu zeigen, dass man in ungerader Rede Ausdrücke nicht einfach ersetzen kann?",
+     "options": {
+      "a": "Kepler und der Morgenstern, der nicht einfach durch Abendstern ersetzt werden kann.",
+      "b": "Einstein und die Relativitätstheorie.",
+      "c": "Goethe und der Faust."
+     },
+     "answer": "a",
+     "evidence": "nicht einfach „Morgenstern“ durch „Abendstern“ ersetzen"
+    },
+    {
+     "n": 3,
+     "question": "Was drückt ein Nebensatz in ungerader Rede nach Frege aus?",
+     "options": {
+      "a": "Einen vollständigen Wahrheitswert.",
+      "b": "Den Gedanken eines Gedankens.",
+      "c": "Gar keinen Sinn."
+     },
+     "answer": "b",
+     "evidence": "den Gedanken eines Gedankens"
+    }
+   ]
+  },
+  {
+   "passage_id": "Hauptzollamt_(München)_p078",
+   "article": "Hauptzollamt (München)",
+   "source": "https://de.wikipedia.org/wiki/Hauptzollamt (München)",
+   "revid": 271432784,
+   "audio_file_in_lane_S_bundle": "pas/Hauptzollamt_(München)_p078.mp3",
+   "audio_source": "https://commons.wikimedia.org/wiki/File:De-Hauptzollamt (München)-article.ogg",
+   "text_licence": "CC BY-SA 4.0",
+   "audio_licence": "CC BY-SA 3.0 (Commons)",
+   "asr_match": 0.86,
+   "items": [
+    {
+     "n": 1,
+     "question": "Wofür wurden die Obergeschosse des Lagergebäudes verwendet?",
+     "options": {
+      "a": "Als Labore.",
+      "b": "Als Zollfreilager.",
+      "c": "Als Wohnungen für Zollbeamte."
+     },
+     "answer": "b",
+     "evidence": "die Obergeschosse wurden als Zollfreilager verwendet"
+    },
+    {
+     "n": 2,
+     "question": "Was war das Besondere an der Kuppel über dem Lichtschacht?",
+     "options": {
+      "a": "Sie wurde erst nach dem Krieg angebaut.",
+      "b": "Sie war mit Kupfer verkleidet und gilt als Prototyp des Eisenbetonfachwerks.",
+      "c": "Sie war aus Glas und öffnete sich bei Regen."
+     },
+     "answer": "b",
+     "evidence": "Prototyp des Eisenbetonfachwerks"
+    },
+    {
+     "n": 3,
+     "question": "Wie viele Wohnungen für Mitarbeiter enthielten die Wohntrakte an der Landsberger Straße?",
+     "options": {
+      "a": "47",
+      "b": "12",
+      "c": "120"
+     },
+     "answer": "a",
+     "evidence": "47 Wohnungen für Mitarbeiter"
+    }
+   ]
+  },
+  {
+   "passage_id": "Hauptzollamt_(München)_p046",
+   "article": "Hauptzollamt (München)",
+   "source": "https://de.wikipedia.org/wiki/Hauptzollamt (München)",
+   "revid": 271432784,
+   "audio_file_in_lane_S_bundle": "pas/Hauptzollamt_(München)_p046.mp3",
+   "audio_source": "https://commons.wikimedia.org/wiki/File:De-Hauptzollamt (München)-article.ogg",
+   "text_licence": "CC BY-SA 4.0",
+   "audio_licence": "CC BY-SA 3.0 (Commons)",
+   "asr_match": 0.86,
+   "items": [
+    {
+     "n": 1,
+     "question": "Was geschah zwischen 1994 und 2002 mit den Hauptzollämtern in München?",
+     "options": {
+      "a": "Sie wurden geschlossen.",
+      "b": "Sie zogen an den Flughafen.",
+      "c": "Sie wurden fusioniert."
+     },
+     "answer": "c",
+     "evidence": "wurden die ehemals drei Hauptzollämter in München (West, Mitte und Flughafen) fusioniert"
+    },
+    {
+     "n": 2,
+     "question": "Warum gibt es aus Sicherheitsgründen keinen öffentlichen Zugang mehr zum Gebäude?",
+     "options": {
+      "a": "Weil dort jetzt Zollfahndung, Kontrolleinheit und Finanzkontrolle Schwarzarbeit untergebracht sind.",
+      "b": "Weil es an ein Museum verkauft wurde.",
+      "c": "Weil das Gebäude einsturzgefährdet ist."
+     },
+     "answer": "a",
+     "evidence": "von der Zollfahndung, der Kontrolleinheit Verkehrswege sowie 2004 von der Finanzkontrolle Schwarzarbeit übernommen"
+    },
+    {
+     "n": 3,
+     "question": "Wer nutzt heute den fünften Stock des Lagerhauses?",
+     "options": {
+      "a": "Das ZDF als Studio.",
+      "b": "Die Oberfinanzdirektion als Archiv.",
+      "c": "Das Deutsche Museum für sein Depot."
+     },
+     "answer": "c",
+     "evidence": "an das Deutsche Museum vermietet"
+    }
+   ]
+  },
+  {
+   "passage_id": "Mathäser_p035",
+   "article": "Mathäser",
+   "source": "https://de.wikipedia.org/wiki/Mathäser",
+   "revid": 272498532,
+   "audio_file_in_lane_S_bundle": "pas/Mathäser_p035.mp3",
+   "audio_source": "https://commons.wikimedia.org/wiki/File:De-Mathäser-article.ogg",
+   "text_licence": "CC BY-SA 4.0",
+   "audio_licence": "CC BY-SA 3.0 (Commons)",
+   "asr_match": 0.75,
+   "items": [
+    {
+     "n": 1,
+     "question": "Wann konnte die neue Mathäser-Bierstadt eröffnet werden?",
+     "options": {
+      "a": "Im Jahr 1927",
+      "b": "Im Jahr 1989",
+      "c": "Im Dezember 1957"
+     },
+     "answer": "c",
+     "evidence": "Erst im Dezember 1957"
+    },
+    {
+     "n": 2,
+     "question": "Wie viele Plätze hatte der Große Festsaal?",
+     "options": {
+      "a": "1450",
+      "b": "335",
+      "c": "450"
+     },
+     "answer": "a",
+     "evidence": "der Große Festsaal 1450 Plätze"
+    },
+    {
+     "n": 3,
+     "question": "Worauf war man bei der Eröffnung besonders stolz?",
+     "options": {
+      "a": "Auf die erste und modernste vollautomatische Geschirrspülmaschine Deutschlands.",
+      "b": "Auf eine eigene Brauerei im Keller.",
+      "c": "Auf den höchsten Turm Münchens."
+     },
+     "answer": "a",
+     "evidence": "vollautomatische Geschirrspülmaschine in Deutschland"
+    }
+   ]
+  },
+  {
+   "passage_id": "Der_Hörverlag_p008",
+   "article": "Der Hörverlag",
+   "source": "https://de.wikipedia.org/wiki/Der Hörverlag",
+   "revid": 270031596,
+   "audio_file_in_lane_S_bundle": "pas/Der_Hörverlag_p008.mp3",
+   "audio_source": "https://commons.wikimedia.org/wiki/File:De-Der Hörverlag-article.ogg",
+   "text_licence": "CC BY-SA 4.0",
+   "audio_licence": "CC BY-SA 3.0 (Commons)",
+   "asr_match": 0.87,
+   "items": [
+    {
+     "n": 1,
+     "question": "Was diente als Vorbild für den Zusammenschluss der Verlage?",
+     "options": {
+      "a": "Der Deutsche Taschenbuch Verlag.",
+      "b": "Die BBC.",
+      "c": "Das Radio."
+     },
+     "answer": "a",
+     "evidence": "Als Vorbild für den Zusammenschluss diente der Deutsche Taschenbuch Verlag"
+    },
+    {
+     "n": 2,
+     "question": "Wer leitete den Hörverlag und wurde 2007 ausgezeichnet?",
+     "options": {
+      "a": "Rosa Reiss",
+      "b": "Liz Mohn",
+      "c": "Claudia Baumhöver"
+     },
+     "answer": "c",
+     "evidence": "Leiterin des Hörverlags wurde Claudia Baumhöver"
+    },
+    {
+     "n": 3,
+     "question": "Was kündigte die Verlagsgruppe Random House im Oktober 2010 an?",
+     "options": {
+      "a": "Den Hörverlag zu übernehmen, vorbehaltlich der Zustimmung der Wettbewerbsbehörden.",
+      "b": "Den Hörverlag zu schließen.",
+      "c": "Eine neue Preisbindung für Hörbücher."
+     },
+     "answer": "a",
+     "evidence": "den Hörverlag vorbehaltlich der Zustimmung der Wettbewerbsbehörden zu übernehmen"
+    }
+   ]
+  },
+  {
+   "passage_id": "Der_Hörverlag_p021",
+   "article": "Der Hörverlag",
+   "source": "https://de.wikipedia.org/wiki/Der Hörverlag",
+   "revid": 270031596,
+   "audio_file_in_lane_S_bundle": "pas/Der_Hörverlag_p021.mp3",
+   "audio_source": "https://commons.wikimedia.org/wiki/File:De-Der Hörverlag-article.ogg",
+   "text_licence": "CC BY-SA 4.0",
+   "audio_licence": "CC BY-SA 3.0 (Commons)",
+   "asr_match": 0.78,
+   "items": [
+    {
+     "n": 1,
+     "question": "Was waren die Gründe für den Zusammenschluss?",
+     "options": {
+      "a": "Die Kündigung aller Mitarbeiter.",
+      "b": "Der bessere Zugriff auf Lizenzen und die Herausforderungen digitaler Märkte.",
+      "c": "Der Umzug nach Stuttgart."
+     },
+     "answer": "b",
+     "evidence": "der bessere Zugriff auf Lizenzen sowie die Herausforderungen digitaler Märkte"
+    },
+    {
+     "n": 2,
+     "question": "Welche Produktion wurde zum Bestseller und über 100.000 Mal verkauft?",
+     "options": {
+      "a": "Sofies Welt",
+      "b": "Der Hobbit",
+      "c": "Harry Potter"
+     },
+     "answer": "a",
+     "evidence": "Sofies Welt des Südwestfunks"
+    },
+    {
+     "n": 3,
+     "question": "Was erschien 2013 auf Schallplatte?",
+     "options": {
+      "a": "Harry Potter",
+      "b": "Ganz in weiß",
+      "c": "Der Hobbit"
+     },
+     "answer": "c",
+     "evidence": "2013 brachte der Hörverlag den Hobbit auch auf Schallplatte heraus"
+    }
+   ]
+  },
+  {
+   "passage_id": "Liz_Mohn_p015",
+   "article": "Liz Mohn",
+   "source": "https://de.wikipedia.org/wiki/Liz_Mohn",
+   "revid": 267017487,
+   "audio_file_in_lane_S_bundle": "pas/Liz_Mohn_p015.mp3",
+   "audio_source": "https://commons.wikimedia.org/wiki/File:De-Liz_Mohn-article.ogg",
+   "text_licence": "CC BY-SA 4.0",
+   "audio_licence": "CC BY-SA 3.0 (Commons)",
+   "asr_match": 0.8,
+   "items": [
+    {
+     "n": 1,
+     "question": "Was geschah nach dem Tod von Reinhard Mohn im Jahr 2009?",
+     "options": {
+      "a": "Die Stiftung wurde aufgelöst.",
+      "b": "Liz Mohn trat seine Nachfolge an.",
+      "c": "Christoph Mohn übernahm sofort den Vorsitz."
+     },
+     "answer": "b",
+     "evidence": "trat Liz Mohn seine Nachfolge an"
+    },
+    {
+     "n": 2,
+     "question": "Wann übergab Liz Mohn den Vorsitz im Lenkungsausschuss an Christoph Mohn?",
+     "options": {
+      "a": "1999",
+      "b": "2009",
+      "c": "2021, mit Erreichen der Altersgrenze von 80 Jahren"
+     },
+     "answer": "c",
+     "evidence": "Mit Erreichen der Altersgrenze von 80 Jahren im Jahr 2021"
+    },
+    {
+     "n": 3,
+     "question": "Wofür setzt sich die Stiftung Deutsche Schlaganfall-Hilfe ein?",
+     "options": {
+      "a": "Für Musikunterricht an Grundschulen.",
+      "b": "Für Prävention und Früherkennung von Schlaganfällen.",
+      "c": "Für die Förderung des Opernsingens."
+     },
+     "answer": "b",
+     "evidence": "Prävention und Früherkennung von Schlaganfällen"
+    }
+   ]
+  },
+  {
+   "passage_id": "Kaffee_2_p428",
+   "article": "Kaffee 2",
+   "source": "https://de.wikipedia.org/wiki/Kaffee",
+   "revid": 272651883,
+   "audio_file_in_lane_S_bundle": "pas/Kaffee_2_p428.mp3",
+   "audio_source": "https://commons.wikimedia.org/wiki/File:De-Kaffee_2-article.ogg",
+   "text_licence": "CC BY-SA 4.0",
+   "audio_licence": "CC BY-SA 3.0 (Commons)",
+   "asr_match": 0.84,
+   "items": [
+    {
+     "n": 1,
+     "question": "Wie wirkt Kaffee nach dem Text auf Calcium und Magnesium?",
+     "options": {
+      "a": "Er kann die Aufnahme verringern und die Ausscheidung erhöhen.",
+      "b": "Er erhöht die Aufnahme beider Stoffe.",
+      "c": "Er hat keinen Einfluss."
+     },
+     "answer": "a",
+     "evidence": "die Aufnahme der essentiellen Mineralstoffe Calcium und Magnesium reduzieren"
+    },
+    {
+     "n": 2,
+     "question": "Welches Risiko haben Kinder von Frauen, die in der Schwangerschaft viel Kaffee tranken?",
+     "options": {
+      "a": "Ein erhöhtes Risiko für akute lymphatische Leukämie.",
+      "b": "Ein erhöhtes Risiko für Blasenkrebs.",
+      "c": "Ein geringeres Risiko für Hautkrebs."
+     },
+     "answer": "a",
+     "evidence": "akuter lymphatischer Leukämie"
+    },
+    {
+     "n": 3,
+     "question": "Wie viel geringer war das Hautkrebsrisiko bei Frauen mit sechs oder mehr Tassen pro Tag?",
+     "options": {
+      "a": "Um 1 Prozent",
+      "b": "Um 60 Prozent",
+      "c": "Um 30 Prozent"
+     },
+     "answer": "c",
+     "evidence": "ein um 30 % geringeres Risiko"
+    }
+   ]
+  },
+  {
+   "passage_id": "Kaffee_2_p484",
+   "article": "Kaffee 2",
+   "source": "https://de.wikipedia.org/wiki/Kaffee",
+   "revid": 272651883,
+   "audio_file_in_lane_S_bundle": "pas/Kaffee_2_p484.mp3",
+   "audio_source": "https://commons.wikimedia.org/wiki/File:De-Kaffee_2-article.ogg",
+   "text_licence": "CC BY-SA 4.0",
+   "audio_licence": "CC BY-SA 3.0 (Commons)",
+   "asr_match": 0.84,
+   "items": [
+    {
+     "n": 1,
+     "question": "Was ist die am häufigsten berichtete Störwirkung von Kaffee?",
+     "options": {
+      "a": "Kopfschmerz",
+      "b": "Sodbrennen",
+      "c": "Schlaflosigkeit"
+     },
+     "answer": "b",
+     "evidence": "die am häufigsten berichtete Störwirkung das Sodbrennen"
+    },
+    {
+     "n": 2,
+     "question": "Wodurch wird die Magensäureproduktion beim Kaffeetrinken laut Forschern reguliert?",
+     "options": {
+      "a": "Durch Milch und Zucker.",
+      "b": "Durch die im Kaffee enthaltenen Bitterstoffe.",
+      "c": "Durch die Temperatur des Kaffees."
+     },
+     "answer": "b",
+     "evidence": "durch die im Kaffee enthaltenen Bitterstoffe reguliert"
+    },
+    {
+     "n": 3,
+     "question": "Was bewirkt die Aktivierung der Rezeptoren in der Mundhöhle?",
+     "options": {
+      "a": "Eine vermehrte Magensäureproduktion.",
+      "b": "Eine Kontraktion der Gallenblase.",
+      "c": "Eine Verminderung der Magensäureproduktion."
+     },
+     "answer": "c",
+     "evidence": "führt dagegen zu einer Verminderung der Magensäureproduktion"
+    }
+   ]
+  },
+  {
+   "passage_id": "FidoNet_p000",
+   "article": "FidoNet",
+   "source": "https://de.wikipedia.org/wiki/FidoNet",
+   "revid": 269311190,
+   "audio_file_in_lane_S_bundle": "pas/FidoNet_p000.mp3",
+   "audio_source": "https://commons.wikimedia.org/wiki/File:De-FidoNet-article.ogg",
+   "text_licence": "CC BY-SA 4.0",
+   "audio_licence": "CC BY-SA 3.0 (Commons)",
+   "asr_match": 0.77,
+   "items": [
+    {
+     "n": 1,
+     "question": "Was ist das FidoNet?",
+     "options": {
+      "a": "Ein staatliches Telefonnetz der Bundespost.",
+      "b": "Ein Mailboxnetz, das sich in den 1980er und 1990er Jahren weltweit verbreitete.",
+      "c": "Ein Videospiel der 1990er Jahre."
+     },
+     "answer": "b",
+     "evidence": "Das FidoNet ist ein Mailboxnetz"
+    },
+    {
+     "n": 2,
+     "question": "Warum wurde viel Energie darauf verwandt, Verbindungen kurz zu halten?",
+     "options": {
+      "a": "Weil die Modems sehr langsam waren.",
+      "b": "Weil Ferngespräche und Auslandstelefonate sehr teuer waren.",
+      "c": "Weil das Netz nur nachts lief."
+     },
+     "answer": "b",
+     "evidence": "Da insbesondere Ferngespräche und Auslandstelefonate sehr teuer waren"
+    },
+    {
+     "n": 3,
+     "question": "Worin unterscheiden sich Netmails und Echomails?",
+     "options": {
+      "a": "Netmails sind individuelle Nachrichten, Echomails öffentliche.",
+      "b": "Es gibt keinen Unterschied.",
+      "c": "Netmails sind öffentlich, Echomails privat."
+     },
+     "answer": "a",
+     "evidence": "individueller (Netmails) und öffentlicher (Echomails) Nachrichten"
+    },
+    {
+     "n": 4,
+     "question": "Wie ist das Netz aufgebaut?",
+     "options": {
+      "a": "Als Ring.",
+      "b": "In einer Art Baumstruktur.",
+      "c": "Als einzelner Zentralserver."
+     },
+     "answer": "b",
+     "evidence": "in einer Art Baumstruktur aufgebaut"
+    }
+   ]
+  },
+  {
+   "passage_id": "Chiptune_p014",
+   "article": "Chiptune",
+   "source": "https://de.wikipedia.org/wiki/Chiptune",
+   "revid": 271740626,
+   "audio_file_in_lane_S_bundle": "pas/Chiptune_p014.mp3",
+   "audio_source": "https://commons.wikimedia.org/wiki/File:De-Chiptune-article.ogg",
+   "text_licence": "CC BY-SA 4.0",
+   "audio_licence": "CC BY-SA 3.0 (Commons)",
+   "asr_match": 0.88,
+   "items": [
+    {
+     "n": 1,
+     "question": "Was ist für Chiptunes charakteristisch?",
+     "options": {
+      "a": "Das seltene Vorkommen von mehrstimmigen Akkorden im klassischen Sinn.",
+      "b": "Besonders viele Schlagzeugspuren.",
+      "c": "Ein sehr langsames Tempo."
+     },
+     "answer": "a",
+     "evidence": "das seltene Vorkommen von tatsächlich mehrstimmigen Akkorden"
+    },
+    {
+     "n": 2,
+     "question": "Warum werden Akkorde über Arpeggios gebildet?",
+     "options": {
+      "a": "Um Tonspuren einzusparen.",
+      "b": "Weil es der Komponist so will.",
+      "c": "Weil Arpeggios lauter klingen."
+     },
+     "answer": "a",
+     "evidence": "um Tonspuren einzusparen"
+    },
+    {
+     "n": 3,
+     "question": "Wie viele Tonkanäle konnten die ersten Soundchips selten überschreiten?",
+     "options": {
+      "a": "Drei",
+      "b": "Zwanzig",
+      "c": "Zehn"
+     },
+     "answer": "a",
+     "evidence": "selten mehr als drei Tonkanäle"
+    },
+    {
+     "n": 4,
+     "question": "Wie entsteht der Eindruck einer Hi-Hat?",
+     "options": {
+      "a": "Durch ein echtes Schlagzeug.",
+      "b": "Durch ein kurzes Rauschen vor den Basstönen.",
+      "c": "Durch einen eigenen Hi-Hat-Kanal."
+     },
+     "answer": "b",
+     "evidence": "ein Rauschen gesetzt"
+    }
+   ]
+  },
+  {
+   "passage_id": "Peter_Ensikat_p011",
+   "article": "Peter Ensikat",
+   "source": "https://de.wikipedia.org/wiki/Peter Ensikat",
+   "revid": 270562120,
+   "audio_file_in_lane_S_bundle": "pas/Peter_Ensikat_p011.mp3",
+   "audio_source": "https://commons.wikimedia.org/wiki/File:De-Peter Ensikat-article.ogg",
+   "text_licence": "CC BY-SA 4.0",
+   "audio_licence": "CC BY-SA 3.0 (Commons)",
+   "asr_match": 0.76,
+   "items": [
+    {
+     "n": 1,
+     "question": "Wo wirkte Ensikat Anfang der 1970er Jahre als Schauspieler?",
+     "options": {
+      "a": "Am Theater der Freundschaft in Ost-Berlin",
+      "b": "In Brüssel",
+      "c": "Am Deutschen Theater in München"
+     },
+     "answer": "a",
+     "evidence": "am Theater der Freundschaft in Ost-Berlin"
+    },
+    {
+     "n": 2,
+     "question": "Was war Ensikat in den 1970er und 1980er Jahren?",
+     "options": {
+      "a": "Der meistgespielte Kabarettautor der DDR",
+      "b": "Ein Grafiker",
+      "c": "Ein bekannter Fernsehmoderator"
+     },
+     "answer": "a",
+     "evidence": "der meistgespielte Kabarettautor der DDR"
+    },
+    {
+     "n": 3,
+     "question": "Welche Aufgabe hatte er von 1999 bis 2006 bei der Distel?",
+     "options": {
+      "a": "Gesellschafter ohne Aufgabe",
+      "b": "Kartenverkäufer",
+      "c": "Künstlerischer Leiter"
+     },
+     "answer": "c",
+     "evidence": "künstlerischer Leiter der Distel"
+    },
+    {
+     "n": 4,
+     "question": "Wie heißt seine Autobiografie?",
+     "options": {
+      "a": "Meine ganzen Halbwahrheiten",
+      "b": "Der Staatsanwalt hat das Wort",
+      "c": "Wem die Mütze passt"
+     },
+     "answer": "a",
+     "evidence": "Meine ganzen Halbwahrheiten"
+    }
+   ]
+  },
+  {
+   "passage_id": "Ammersee_p057",
+   "article": "Ammersee",
+   "source": "https://de.wikipedia.org/wiki/Ammersee",
+   "revid": 268200340,
+   "audio_file_in_lane_S_bundle": "pas/Ammersee_p057.mp3",
+   "audio_source": "https://commons.wikimedia.org/wiki/File:De-Ammersee-article.ogg",
+   "text_licence": "CC BY-SA 4.0",
+   "audio_licence": "CC BY-SA 3.0 (Commons)",
+   "asr_match": 0.78,
+   "items": [
+    {
+     "n": 1,
+     "question": "Für wie lange erteilt die Schlösser- und Seenverwaltung die Bojengenehmigung?",
+     "options": {
+      "a": "Für zwanzig Jahre",
+      "b": "Für sieben Jahre",
+      "c": "Für ein Jahr"
+     },
+     "answer": "b",
+     "evidence": "für die Dauer von sieben Jahren erteilt"
+    },
+    {
+     "n": 2,
+     "question": "Wie lange beträgt die Wartezeit auf der Motorbootvormerkliste ungefähr?",
+     "options": {
+      "a": "Etwa drei Monate",
+      "b": "Etwa drei Jahre",
+      "c": "Etwa zehn Jahre"
+     },
+     "answer": "b",
+     "evidence": "Wartezeit von ungefähr drei Jahren"
+    },
+    {
+     "n": 3,
+     "question": "Wer darf trotz strenger Reglementierung Motorboote nutzen?",
+     "options": {
+      "a": "Zum Beispiel die Wasserwacht, die Wasserschutzpolizei und die Fischer",
+      "b": "Nur private Wassersportler am Ostufer",
+      "c": "Alle Urlauber ohne Genehmigung"
+     },
+     "answer": "a",
+     "evidence": "Ausnahmegenehmigungen haben die Wasserwacht"
+    },
+    {
+     "n": 4,
+     "question": "Wie lange gilt die Urlaubergenehmigung für Segel- und Elektroboote höchstens?",
+     "options": {
+      "a": "Sechs Monate",
+      "b": "Vier Wochen",
+      "c": "Zwei Tage"
+     },
+     "answer": "b",
+     "evidence": "für maximal vier Wochen erhalten"
+    }
+   ]
   }
  ],
- "total_items": 77
+ "total_items": 140
 }
