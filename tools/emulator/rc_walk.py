@@ -147,7 +147,11 @@ def walk_exams(prefix):
                             if not tap_btn(xml3, ['Weiter', 'Prüfung abgeben'], ymin=300):
                                 L('exam run %d: no Weiter found' % step_i)
                                 break
-                        time.sleep(4)
+                        time.sleep(2)
+                        for _k in range(2):
+                            sh('adb shell kill -3 $(adb shell pidof %s)' % PKG, 20); time.sleep(1.5)
+                        sh('adb logcat -d -t 1500 > %s/threads_%s_%d.txt' % (OUT, prefix, step_i), 40)
+                        time.sleep(1)
                 else:
                     notes.append('%s: exam hub Prüfung starten not found' % prefix)
             else:
