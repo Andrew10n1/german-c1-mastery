@@ -272,8 +272,7 @@ fun SkillScene(kind: SceneKind, accent: SkillAccent, modifier: Modifier = Modifi
     Canvas(modifier) {
         val w = size.width; val h = size.height
         val c = Offset(w / 2, h / 2)
-        drawCircle(Brush.radialGradient(listOf(accent.bright.copy(alpha = 0.55f), Color.Transparent), center = c, radius = h * 0.75f), radius = h * 0.75f, center = c)
-        drawCircle(Color.White.copy(alpha = 0.08f), radius = h * 0.46f, center = c)
+        // 5 Dec 2026 (spec section 8): no glow orb or disc behind the scene. Flat, the glyph stands on the screen.
         val white = Color.White; val soft = Color.White.copy(alpha = 0.55f)
         when (kind) {
             SceneKind.Hoeren -> {
@@ -321,9 +320,8 @@ fun SkillScene(kind: SceneKind, accent: SkillAccent, modifier: Modifier = Modifi
             }
             // 4 Dec 2026 (redesign worker 1): scenes for the exam/practice group.
             SceneKind.Pruefung -> {
-                // Target with a check stroke: the exam is a goal you hit.
-                for (i in 1..3) drawCircle(white.copy(alpha = 0.85f - i * 0.22f), radius = h * (0.13f + i * 0.10f), center = c, style = Stroke(h * 0.028f, cap = StrokeCap.Round))
-                drawCircle(white, radius = h * 0.062f, center = c)
+                // A tick on a flat rounded square: no target rings (spec section 8).
+                drawRoundRect(white.copy(alpha = 0.55f), Offset(c.x - h * 0.30f, c.y - h * 0.30f), Size(h * 0.60f, h * 0.60f), CornerRadius(h * 0.10f), style = Stroke(h * 0.028f))
                 val tick = androidx.compose.ui.graphics.Path().apply {
                     moveTo(c.x - h * 0.17f, c.y + h * 0.005f)
                     lineTo(c.x - h * 0.045f, c.y + h * 0.125f)

@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
@@ -301,22 +302,22 @@ internal fun ExamIntro(
     onBack: () -> Unit
 ) {
     val ac = SkillAccent.Pruefung
-    Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = 22.dp, vertical = 16.dp)) {
+    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(start = 22.dp, end = 22.dp, top = 16.dp, bottom = 32.dp)) {
         Spacer(Modifier.height(8.dp))
         Text("SONARE · PRÜFUNG", style = DaylightLabel, color = ac.glow)
         Spacer(Modifier.height(14.dp))
         SkillScene(SceneKind.Pruefung, ac, Modifier.fillMaxWidth().height(170.dp))
         Spacer(Modifier.height(14.dp))
-        Text("Prüfung", style = daylightSerif(44.sp).copy(fontWeight = FontWeight.Black, lineHeight = 46.sp), color = Color.White)
+        Text("Prüfung", style = daylightSerif(34.sp).copy(fontWeight = FontWeight.Normal, lineHeight = 38.sp), color = Color.White)
         Spacer(Modifier.height(20.dp))
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             paper.sections.forEachIndexed { index, section ->
                 Row(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Immersive.Glass).padding(horizontal = 16.dp, vertical = 14.dp),
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Immersive.Glass).padding(horizontal = 16.dp, vertical = 14.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text("0" + (index + 1), style = DaylightLabel, color = ac.glow)
-                    Spacer(Modifier.width(14.dp))
+                    Text("0" + (index + 1), style = DaylightLabel, color = ac.glow, modifier = Modifier.width(28.dp))
+                    Spacer(Modifier.width(8.dp))
                     Column(Modifier.weight(1f)) {
                         Text(section.kind.labelDe, style = SimBody.copy(fontWeight = FontWeight.SemiBold), color = Color.White)
                         Text(
@@ -332,7 +333,7 @@ internal fun ExamIntro(
         Spacer(Modifier.height(14.dp))
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text("GESAMTDAUER", modifier = Modifier.weight(1f), style = DaylightLabel, color = Color.White.copy(alpha = 0.7f))
-            Text("${paper.totalBudgetMinutes} MINUTEN", style = daylightSerif(20.sp).copy(fontWeight = FontWeight.Bold), color = Color.White)
+            Text("${paper.totalBudgetMinutes} MINUTEN", style = SimBody.copy(fontWeight = FontWeight.SemiBold), color = Color.White)
         }
         Spacer(Modifier.height(10.dp))
         Text(
@@ -352,9 +353,9 @@ internal fun ExamIntro(
         } else {
             ImmersiveButton("Prüfung starten", onStart, "exam_start", accent = ac)
         }
-        Spacer(Modifier.height(10.dp))
+        Spacer(Modifier.height(12.dp))
         ImmersiveButton("Zurück", onBack, "exam_intro_back", primary = false, accent = ac)
-        Spacer(Modifier.height(24.dp))
+        Spacer(Modifier.height(16.dp))
     }
 }
 

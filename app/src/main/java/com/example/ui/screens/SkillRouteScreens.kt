@@ -432,7 +432,7 @@ private fun ImmersivePicker(
             Text(kicker, style = DaylightLabel, color = accent.glow)
             Text(
                 title,
-                style = TextStyle(fontSize = 38.sp, lineHeight = 42.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.5).sp),
+                style = com.example.ui.ds.daylightSerif(34.sp).copy(fontWeight = FontWeight.Normal, lineHeight = 38.sp),
                 color = Color.White,
                 modifier = Modifier.semantics { heading() }
             )
@@ -452,18 +452,16 @@ private fun ImmersivePicker(
 @Composable
 private fun SkillPickerRow(title: String, meta: String, accent: SkillAccent = SkillAccent.Hoeren, onClick: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Immersive.Glass)
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Immersive.Glass)
             .pressScale(onClick).testTag("skill_picker_entry").padding(horizontal = 18.dp, vertical = 16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(Modifier.weight(1f)) {
-            Text(title, style = TextStyle(fontSize = 18.sp, lineHeight = 24.sp, fontWeight = FontWeight.Bold), color = Color.White)
+            Text(title, style = TextStyle(fontSize = 17.sp, lineHeight = 22.sp, fontWeight = FontWeight.SemiBold), color = Color.White, maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
             Spacer(Modifier.height(2.dp))
-            Text(meta, style = MaterialTheme.typography.bodyMedium, color = Color.White.copy(alpha = 0.75f))
+            Text(meta, style = MaterialTheme.typography.bodyMedium, color = Color.White.copy(alpha = 0.75f), maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
         }
         Spacer(Modifier.size(12.dp))
-        Box(Modifier.size(40.dp).clip(CircleShape).background(accent.bright.copy(alpha = 0.55f)), contentAlignment = Alignment.Center) {
-            Icon(Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
-        }
+        Icon(Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = null, tint = Color.White.copy(alpha = 0.6f), modifier = Modifier.size(20.dp))
     }
 }
