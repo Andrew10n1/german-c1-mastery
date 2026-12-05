@@ -34,6 +34,9 @@ import com.example.ui.ds.DsSpace
 import com.example.ui.ds.Immersive
 import com.example.ui.ds.SkillAccent
 import com.example.ui.ds.pressScale
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import com.example.ui.icons.AppIcon
 
 /**
@@ -56,7 +59,7 @@ internal fun BeatPrimary(
 ) {
     com.example.ui.ds.AppButton(
         text, onClick, modifier, com.example.ui.ds.AppButtonStyle.Primary,
-        trailingIcon = androidx.compose.material.icons.Icons.AutoMirrored.Rounded.ArrowForward,
+        trailingIcon = Icons.AutoMirrored.Rounded.ArrowForward,
         enabled = enabled, tag = testTag
     )
 }
@@ -74,7 +77,7 @@ internal fun BeatGhost(
         label.contains("Überspringen") -> com.example.ui.ds.AppButton(label, onClick, modifier, com.example.ui.ds.AppButtonStyle.Tertiary, tag = testTag)
         label.startsWith("Zurück") -> com.example.ui.ds.AppButton(
             label, onClick, modifier, com.example.ui.ds.AppButtonStyle.Secondary,
-            icon = androidx.compose.material.icons.Icons.AutoMirrored.Rounded.ArrowBack, tag = testTag
+            icon = Icons.AutoMirrored.Rounded.ArrowBack, tag = testTag
         )
         else -> com.example.ui.ds.AppButton(label, onClick, modifier, com.example.ui.ds.AppButtonStyle.Secondary, tag = testTag)
     }
