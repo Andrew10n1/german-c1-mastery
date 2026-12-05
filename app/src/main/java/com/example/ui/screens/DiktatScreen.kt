@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.ds.GlassPanel
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -19,7 +20,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.border
+import androidx.compose.foundation.background
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import com.example.ui.ds.ExamInfoRow
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -51,6 +56,9 @@ fun DiktatScreen(
     modifier: Modifier = Modifier,
     onPlayAudio: () -> Unit = {},
     onMiss: (wrong: String, correct: String) -> Unit = { _, _ -> },
+    /** Credit line of the human sentence and recording (Diktat bank), shown with the result. */
+    attributionDe: String? = null,
+    onNext: (() -> Unit)? = null,
 ) {
     var answer by remember { mutableStateOf("") }
     var result by remember { mutableStateOf<DictationResult?>(null) }
@@ -65,7 +73,7 @@ fun DiktatScreen(
         modifier = modifier,
     ) {
         if (reference.isBlank()) {
-            DaylightCard {
+            GlassPanel {
                 com.example.ui.ds.DaylightEmptyVisual(com.example.ui.ds.EmptyVisualKind.EAR)
                 Text(
                     text = "Noch kein Satz verfügbar.",
@@ -75,7 +83,7 @@ fun DiktatScreen(
                 Text(
                     text = "Speichere Wörter mit Beispielsatz, dann startet das Diktat.",
                     style = MaterialTheme.typography.bodyMedium,
-                    color = DaylightColors.Ivory.copy(alpha = 0.72f),
+                    color = DaylightColors.Ivory.copy(alpha = 0.92f),
                 )
             }
             return@LaneHDaylightScreen
@@ -88,11 +96,11 @@ fun DiktatScreen(
             testTag = "diktat-play",
         )
 
-        DaylightCard {
+        GlassPanel {
             Text(
                 text = "DEIN SATZ",
                 style = MaterialTheme.typography.labelSmall,
-                color = DaylightColors.Cream.copy(alpha = 0.85f),
+                color = DaylightColors.Cream,
             )
             TextField(
                 value = answer,
@@ -128,7 +136,9 @@ fun DiktatScreen(
             )
         }
 
-        DaylightPrimaryButton(
+        if (answer.isBlank()) {
+            DiktatDisabledCheck()
+        } else DaylightPrimaryButton(
             text = "Prüfen",
             onClick = {
                 val r = DictationScorer.score(
@@ -155,7 +165,7 @@ fun DiktatScreen(
         )
 
         result?.let { r ->
-            DaylightCard {
+            GlassPanel {
                 Text(
                     text = if (r.perfect) "Perfekt." else "${(r.score * 100).toInt()} % richtig",
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
@@ -201,6 +211,41 @@ fun DiktatScreen(
                 },
                 testTag = "diktat-retry",
             )
+            if (onNext != null) {
+                DaylightPrimaryButton(
+                    text = "Nächster Satz",
+                    onClick = onNext,
+                    mood = com.example.ui.ds.DsMood.SECONDARY,
+                    testTag = "diktat-next",
+                )
+            }
+            attributionDe?.let {
+                ExamInfoRow("Quelle", listOf("Quelle: $it"), "diktat-attribution")
+            }
         }
     }
 }
+
+
+/** Deliberate disabled state for "Prüfen": dark glass pill with a lock-quiet label, not flat grey. */
+@androidx.compose.runtime.Composable
+private fun DiktatDisabledCheck() {
+    androidx.compose.foundation.layout.Row(
+        Modifier.fillMaxWidth()
+            .heightIn(min = 56.dp)
+            .disabledGlass()
+            .testTag("diktat-check"),
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+    ) {
+        Text(
+            "Prüfen",
+            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+            color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.62f),
+        )
+    }
+}
+
+private fun Modifier.disabledGlass(): Modifier =
+    this.clip(androidx.compose.foundation.shape.RoundedCornerShape(28.dp))
+        .background(androidx.compose.ui.graphics.Color.White.copy(alpha = 0.14f))

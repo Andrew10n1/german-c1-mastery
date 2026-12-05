@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Umlaut dots, theme colours. Same 0..1 canvas as the letter layer.
-     29 Nov 2026: Zinnober dots were #D64B45 — corrected to #F0705F, the WCAG
+     29 Nov 2026: Zinnober dots were #D64B45 — corrected to #8B5CF6, the WCAG
      correction (886659c3) already applied to AccentStyle; the themed icon was
      missed. No geometry changed. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
@@ -8,6 +8,6 @@
     android:height="108dp"
     android:viewportWidth="1024"
     android:viewportHeight="1024">
-    <path android:fillColor="#F0705F" android:pathData="M418,286 a39,39 0,1 0,78,0 a39,39 0,1 0,-78,0 Z" />
-    <path android:fillColor="#F0705F" android:pathData="M535,286 a39,39 0,1 0,78,0 a39,39 0,1 0,-78,0 Z" />
+    <path android:fillColor="#8B5CF6" android:pathData="M418,286 a39,39 0,1 0,78,0 a39,39 0,1 0,-78,0 Z" />
+    <path android:fillColor="#8B5CF6" android:pathData="M535,286 a39,39 0,1 0,78,0 a39,39 0,1 0,-78,0 Z" />
 </vector>

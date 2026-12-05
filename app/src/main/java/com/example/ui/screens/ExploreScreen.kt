@@ -974,9 +974,10 @@ private fun PodcastAudioSheet(
     androidx.compose.runtime.DisposableEffect(Unit) {
         onDispose { audio.release() }
     }
-    androidx.compose.material3.ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        containerColor = palette.cardSurface
+    com.example.ui.ds.ImmersiveModalSheet(
+        title = null,
+        onDismiss = onDismiss,
+        tag = "podcast_audio_sheet"
     ) {
         // No outer scroll here: PodcastPlayerCard scrolls its own content,
         // and nesting it in a verticalScroll measures it with infinite

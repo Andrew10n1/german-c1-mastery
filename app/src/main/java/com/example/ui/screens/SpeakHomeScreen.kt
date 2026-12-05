@@ -1,5 +1,13 @@
 package com.example.ui.screens
 
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import com.example.ui.ds.pressScale
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -13,7 +21,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -71,13 +78,9 @@ import com.example.domain.engine.SpeakingReformulationLoop
 import com.example.ui.NaturalnessCoachUiState
 import com.example.ui.components.visuallearning.DiscussionMapCard
 import com.example.ui.components.visuallearning.discussionMapFromTopic
-import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsBackAction
-import com.example.ui.ds.DsGhostAction
-import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.accentFor
-import com.example.ui.ds.DsPill
 import com.example.ui.ds.DsSpace
 import com.example.ui.ds.DsSectionHeader
 import com.example.ui.ds.DsShape
@@ -89,6 +92,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 fun SpeakHomeScreen(
     controlState: MasterControlState,
@@ -118,6 +122,7 @@ fun SpeakHomeScreen(
     // wires this to popOrGoHome() at the ROUTE_SPEAK call site in
     // MainActivity; the default is a no-op so existing call sites and
     // tests compile until that one line lands.
+    onOpenBundestag: (() -> Unit)? = null,
     onBack: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
@@ -160,9 +165,16 @@ fun SpeakHomeScreen(
         com.example.domain.engine.PronunciationDrillEngine.coachingSummary(pronunciationDrills)
     }
 
+    com.example.ui.ds.ImmersiveBackdrop(
+        accent = com.example.ui.ds.SkillAccent.Sprechen,
+        modifier = modifier,
+        decor = com.example.ui.ds.HeroDecor.Waves
+    ) {
     Column(
-        modifier = modifier
+        modifier = Modifier
             .fillMaxSize()
+            .statusBarsPadding()
+            .navigationBarsPadding()
             .verticalScroll(scrollState)
             .padding(horizontal = DsSpace.screenX, vertical = DsSpace.lg),
         verticalArrangement = Arrangement.spacedBy(DsSpace.lg)
@@ -171,59 +183,49 @@ fun SpeakHomeScreen(
         // dock hides on ROUTE_SPEAK, so this is the one quiet way back.
         // DsBackAction is the nav-design lane's shared back control
         // (DesignSystem.kt); it must land before or with this file.
-        DsBackAction(text = "Zurück", onClick = onBack, testTag = "speak_back_btn")
-        // Redesign 26 Nov 2026 (Instinct): decorative stage scene removed so action and
-        // coaching content start in the first viewport.
-        // 30 Nov 2026 overhaul: one dark voice stage. Photo header, a single
-        // strip of partner names, then the live deck. Nothing else above it.
         Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(168.dp)
-                .clip(RoundedCornerShape(20.dp))
+            Modifier.size(48.dp).clip(CircleShape).background(com.example.ui.ds.Immersive.Glass)
+                .pressScale(onBack).testTag("speak_back_btn"),
+            contentAlignment = Alignment.Center
         ) {
-            // City photo with the shared palette B scrim (same as Bibliothek and Profil).
-            MastheadPhoto(com.example.ui.ds.DaylightPlaces.esslingen, 0.3f, Modifier.fillMaxSize())
-            // Left scrim: keeps the white serif title readable on the bright photo.
-            Box(
-                modifier = Modifier.matchParentSize().background(
-                    androidx.compose.ui.graphics.Brush.horizontalGradient(
-                        0f to com.example.ui.ds.PaletteB.BgBase.copy(alpha = 0.85f),
-                        0.6f to com.example.ui.ds.PaletteB.BgBase.copy(alpha = 0.45f),
-                        1f to androidx.compose.ui.graphics.Color.Transparent
-                    )
-                )
-            )
-            Column(
-                modifier = Modifier.align(Alignment.BottomStart).padding(DsSpace.lg),
-                verticalArrangement = Arrangement.spacedBy(2.dp)
-            ) {
-                Text(
-                    text = "SPRECHEN",
-                    style = MaterialTheme.typography.labelMedium,
-                    color = com.example.ui.ds.PaletteB.AccentVioletLight
-                )
-                Text(
-                    text = "Sag es auf Deutsch.",
-                    style = com.example.ui.ds.daylightHero(44.sp),
-                    color = com.example.ui.ds.PaletteB.TextPrimary
-                )
-            }
+            Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Zurück", tint = androidx.compose.ui.graphics.Color.White, modifier = Modifier.size(24.dp))
         }
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .horizontalScroll(rememberScrollState()),
-            horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
-        ) {
-            LiveRoleplayPersona.entries.forEach { persona ->
-                val on = persona == voiceController.activePersona
-                com.example.ui.ds.DsChip(
-                    text = persona.badgeDe,
-                    selected = on,
-                    onClick = { voiceController.selectPersona(persona) },
-                    tag = "live_persona_${persona.id}"
-                )
+        // Signature scene: speech bubbles with a sound pulse, over the rose Sprechen backdrop.
+        com.example.ui.ds.SkillScene(
+            com.example.ui.ds.SceneKind.Sprechen,
+            com.example.ui.ds.SkillAccent.Sprechen,
+            Modifier.fillMaxWidth().height(116.dp)
+        )
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(
+                text = "SPRECHEN",
+                style = com.example.ui.ds.DaylightLabel,
+                color = com.example.ui.ds.SkillAccent.Sprechen.glow
+            )
+            Text(
+                text = "Sag es auf Deutsch.",
+                style = androidx.compose.ui.text.TextStyle(fontSize = 40.sp, lineHeight = 44.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.5).sp),
+                color = androidx.compose.ui.graphics.Color.White,
+                modifier = Modifier.semantics { heading() }
+            )
+        }
+        SpeakCard(modifier = Modifier.testTag("speak_persona_panel")) {
+            Text("GESPRÄCHSPARTNER", style = com.example.ui.ds.DaylightLabel, color = SpeakAccent.glow)
+            // Chips wrap into rows instead of scrolling sideways, so none is cut at the edge.
+            androidx.compose.foundation.layout.FlowRow(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
+                verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
+            ) {
+                LiveRoleplayPersona.entries.forEach { persona ->
+                    val on = persona == voiceController.activePersona
+                    SpeakChip(
+                        text = persona.badgeDe,
+                        selected = on,
+                        onClick = { voiceController.selectPersona(persona) },
+                        tag = "live_persona_${persona.id}"
+                    )
+                }
             }
         }
         // Lane P (3 Dec 2026, Instinct): the coach's current speaking objective was fed to the
@@ -232,9 +234,9 @@ fun SpeakHomeScreen(
         task?.takeIf { it.skill.id == "SPEAKING" || it.skill.id == "TRANSFER" }?.let { active ->
             Surface(
                 modifier = Modifier.fillMaxWidth().testTag("speak_coach_focus"),
-                shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
-                color = palette.cardSurface,
-                border = BorderStroke(1.dp, palette.borderStroke)
+                shape = RoundedCornerShape(24.dp),
+                color = com.example.ui.ds.Immersive.Glass,
+                border = null
             ) {
                 Column(
                     modifier = Modifier.padding(DsSpace.lg),
@@ -254,7 +256,7 @@ fun SpeakHomeScreen(
             }
         }
         Surface(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().heightIn(min = 240.dp),
             shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
             // Lane N: no card around the deck; it sits on the canvas (no box in a box).
             color = androidx.compose.ui.graphics.Color.Transparent,
@@ -327,7 +329,7 @@ fun SpeakHomeScreen(
                                 Icon(
                                     imageVector = if (isPlayingThis) Icons.Rounded.Stop else Icons.Rounded.PlayArrow,
                                     contentDescription = if (isPlayingThis) "Wiedergabe stoppen" else "Aufnahme abspielen",
-                                    tint = com.example.ui.ds.PaletteB.AccentVioletLight
+                                    tint = com.example.ui.ds.SkillAccent.Sprechen.glow
                                 )
                             }
                         }
@@ -349,13 +351,33 @@ fun SpeakHomeScreen(
             }
         }
 
+        if (onOpenBundestag != null) {
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 56.dp)
+                    .clip(RoundedCornerShape(28.dp))
+                    .background(com.example.ui.ds.Immersive.Glass)
+                    .pressScale { onOpenBundestag() }
+                    .testTag("speak_bundestag_btn")
+                    .padding(horizontal = 18.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text("Bundestagsreden", style = MaterialTheme.typography.titleMedium, color = androidx.compose.ui.graphics.Color.White)
+            }
+            Spacer(Modifier.height(DsSpace.xs))
+        }
+
         var showMoreSpeak by rememberSaveable { mutableStateOf(false) }
         Row(
             Modifier
                 .fillMaxWidth()
-                .heightIn(min = 48.dp)
-                .clickable(role = androidx.compose.ui.semantics.Role.Button) { showMoreSpeak = !showMoreSpeak }
-                .testTag("speak_more_btn"),
+                .heightIn(min = 56.dp)
+                .clip(RoundedCornerShape(28.dp))
+                .background(androidx.compose.ui.graphics.Color(0xFF0E1428).copy(alpha = 0.94f))
+                .pressScale { showMoreSpeak = !showMoreSpeak }
+                .testTag("speak_more_btn")
+                .padding(horizontal = 14.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
@@ -366,8 +388,8 @@ fun SpeakHomeScreen(
             )
             Text(
                 text = if (showMoreSpeak) "Weniger" else "Mehr Übungen",
-                style = MaterialTheme.typography.titleMedium,
-                color = com.example.ui.ds.PaletteB.AccentVioletLight
+                style = androidx.compose.ui.text.TextStyle(fontSize = 17.sp, fontWeight = FontWeight.Bold),
+                color = androidx.compose.ui.graphics.Color.White
             )
         }
         if (showMoreSpeak) {
@@ -377,7 +399,7 @@ fun SpeakHomeScreen(
         var expandedScenarioId by remember { mutableStateOf<String?>(null) }
 
         speakingScenarios.forEach { scenario ->
-            DsCard(modifier = Modifier.testTag("speak_scenario_${scenario.id}"), contentPadding = 0.dp) {
+            SpeakCard(modifier = Modifier.testTag("speak_scenario_${scenario.id}"), contentPadding = 0.dp) {
                 Column {
                     // The cast: the context track's artwork leads the card so the
                     // scenario index reads as scenes, not a text list (26 Nov 2026).
@@ -442,10 +464,9 @@ fun SpeakHomeScreen(
                         )
                         Text(scenario.modelResponse, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
                     }
-                    com.example.ui.ds.DsButton(
+                    SpeakSecondary(
                         text = if (expandedScenarioId == scenario.id) "Weniger" else "Musterantwort",
-                        onClick = { expandedScenarioId = if (expandedScenarioId == scenario.id) null else scenario.id },
-                        tone = com.example.ui.ds.DsButtonTone.Secondary
+                        onClick = { expandedScenarioId = if (expandedScenarioId == scenario.id) null else scenario.id }
                     )
                     }
                 }
@@ -461,7 +482,7 @@ fun SpeakHomeScreen(
                 // this scenario is consumed — a new turn is needed.
                 val mediationDraft = spokenUtterance.takeIf { it.isNotBlank() && mediationEvaluated[med.id] != it }
                 val mediationFeedback = mediationFeedbacks[med.id]
-                DsCard(modifier = Modifier.testTag("speak_mediation_${med.id}")) {
+                SpeakCard(modifier = Modifier.testTag("speak_mediation_${med.id}")) {
                     Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text(
                             med.title,
@@ -511,14 +532,13 @@ fun SpeakHomeScreen(
                                 color = palette.textPrimary,
                                 modifier = Modifier.testTag("speak_mediation_spoken_${med.id}")
                             )
-                            com.example.ui.ds.DsButton(
+                            SpeakSecondary(
                                 text = "Bewerten",
                                 onClick = {
                                     mediationFeedbacks = mediationFeedbacks + (med.id to
                                         com.example.domain.engine.MediationPracticeEngine.evaluate(med, draft))
                                     mediationEvaluated = mediationEvaluated + (med.id to draft)
-                                },
-                                tone = com.example.ui.ds.DsButtonTone.Secondary
+                                }
                             )
                         }
                         mediationFeedback?.let { fb ->
@@ -561,7 +581,7 @@ fun SpeakHomeScreen(
                 // is consumed — a new turn is needed.
                 val drillDraft = spokenUtterance.takeIf { it.isNotBlank() && drillEvaluated[drill.id] != it }
                 val drillCoverage = drillCoverages[drill.id]
-                DsCard(modifier = Modifier.testTag("speak_quickreply_${drill.id}")) {
+                SpeakCard(modifier = Modifier.testTag("speak_quickreply_${drill.id}")) {
                     Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text(drill.situationDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
                         drillDraft?.let { draft ->
@@ -576,14 +596,13 @@ fun SpeakHomeScreen(
                                 color = palette.textPrimary,
                                 modifier = Modifier.testTag("speak_quickreply_spoken_${drill.id}")
                             )
-                            com.example.ui.ds.DsButton(
+                            SpeakSecondary(
                                 text = "Antwort prüfen",
                                 onClick = {
                                     drillCoverages = drillCoverages + (drill.id to
                                         com.example.domain.engine.SimulationEngine.checkQuickReply(drill, draft))
                                     drillEvaluated = drillEvaluated + (drill.id to draft)
-                                },
-                                tone = com.example.ui.ds.DsButtonTone.Secondary
+                                }
                             )
                         }
                         drillCoverage?.let { cov ->
@@ -641,6 +660,7 @@ fun SpeakHomeScreen(
         // this Surface at the bottom of the screen. It now renders first,
         // directly under the header; this Surface is deleted, not moved.
     }
+    }
 }
 
 @Composable
@@ -648,7 +668,7 @@ private fun RepairDrillCard() {
     val palette = LocalVibePalette.current
     // One curated drill per day, deterministic rotation — no AI generation.
     val drill = remember { RepairDrillFactory.todaysDrill(System.currentTimeMillis() / 86_400_000L) }
-    DsCard(modifier = Modifier.testTag("speak_repair_drill")) {
+    SpeakCard(modifier = Modifier.testTag("speak_repair_drill")) {
         DsSectionHeader(title = "Reparatur-Drill des Tages")
         Text(
             drill.titleDe,
@@ -662,7 +682,7 @@ private fun RepairDrillCard() {
         Text(drill.instructionDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
         if (drill.targetObjectiveDe.isNotBlank()) {
             Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm), verticalAlignment = Alignment.CenterVertically) {
-                Text("ZIEL", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = com.example.ui.ds.PaletteB.AccentVioletLight)
+                Text("ZIEL", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = com.example.ui.ds.SkillAccent.Sprechen.glow)
                 Text(drill.targetObjectiveDe, style = MaterialTheme.typography.labelMedium, color = palette.textSecondary)
             }
         }
@@ -694,7 +714,7 @@ private fun NaturalnessCoachCard(
     var consumedReformulation by remember { mutableStateOf<String?>(null) }
     var consumedTransfer by remember { mutableStateOf<String?>(null) }
     var pendingTransferToSave by remember { mutableStateOf<String?>(null) }
-    DsCard(modifier = Modifier.testTag("speak_naturalness_coach")) {
+    SpeakCard(modifier = Modifier.testTag("speak_naturalness_coach")) {
         // 2 Dec 2026, Instinct (lane E): no mascot beside the feedback header.
         DsSectionHeader(title = "Natürlichkeits-Coach")
         Text(
@@ -762,7 +782,7 @@ private fun NaturalnessCoachCard(
                 Text(
                     "NATÜRLICHERE FASSUNG" + (chosenOption?.let { " · ${it.labelDe}" } ?: ""),
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                    color = com.example.ui.ds.PaletteB.AccentVioletLight
+                    color = com.example.ui.ds.SkillAccent.Sprechen.glow
                 )
                 Text(
                     chosenOption?.textDe ?: "Wähle unten eine Fassung.",
@@ -779,7 +799,7 @@ private fun NaturalnessCoachCard(
                 Text(
                     "VIER BLICKWINKEL — KEINE NOTE",
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                    color = com.example.ui.ds.PaletteB.AccentVioletLight
+                    color = com.example.ui.ds.SkillAccent.Sprechen.glow
                 )
                 listOf(
                     "1 · Grammatisch richtig" to
@@ -808,12 +828,12 @@ private fun NaturalnessCoachCard(
                     val chosen = selected == index
                     Surface(
                         shape = RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp),
-                        color = if (chosen) com.example.ui.ds.PaletteB.AccentVioletLight.copy(alpha = 0.12f) else com.example.ui.ds.PaletteB.ElevatedSurface,
-                        border = BorderStroke(1.dp, if (chosen) com.example.ui.ds.PaletteB.AccentVioletLight else palette.borderStroke),
+                        color = if (chosen) com.example.ui.ds.SkillAccent.Sprechen.bright.copy(alpha = 0.6f) else com.example.ui.ds.Immersive.Glass,
+                        border = null,
                         modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp)).clickable { selected = index }
                     ) {
                         Column(modifier = Modifier.padding(DsSpace.md), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Text(option.labelDe, style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = com.example.ui.ds.PaletteB.AccentVioletLight)
+                            Text(option.labelDe, style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = com.example.ui.ds.SkillAccent.Sprechen.glow)
                             Text(option.textDe, style = DsReadingBodySmall, color = palette.textPrimary)
                         }
                     }
@@ -822,14 +842,14 @@ private fun NaturalnessCoachCard(
                     Text(
                         "DEINE NÄCHSTE AUFGABE",
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = com.example.ui.ds.PaletteB.AccentVioletLight
+                        color = com.example.ui.ds.SkillAccent.Sprechen.glow
                     )
                     Text(challenge, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
                 }
                 when (stage) {
                     SpeakingReformulationLoop.Stage.DRAFT,
                     SpeakingReformulationLoop.Stage.FEEDBACK -> {
-                        DsGlowButton(
+                        SpeakPrimary(
                             text = "Jetzt selbst neu formulieren",
                             onClick = { stage = SpeakingReformulationLoop.Stage.REFORMULATE },
                             modifier = Modifier.testTag("speak_begin_reformulation")
@@ -859,7 +879,7 @@ private fun NaturalnessCoachCard(
                                 Text("Bitte verändere deinen Satz wirklich – eine Kopie zählt nicht.", color = palette.warningRed)
                             }
                         }
-                        DsGlowButton(
+                        SpeakPrimary(
                             text = "Reformulierung abschicken",
                             onClick = { consumedReformulation = draft; stage = SpeakingReformulationLoop.Stage.TRANSFER },
                             enabled = draft != null && SpeakingReformulationLoop.canSubmit(state.utterance, draft),
@@ -867,7 +887,7 @@ private fun NaturalnessCoachCard(
                         )
                     }
                     SpeakingReformulationLoop.Stage.TRANSFER -> {
-                        Text("Transfer in eine neue Situation", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = com.example.ui.ds.PaletteB.AccentVioletLight)
+                        Text("Transfer in eine neue Situation", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = com.example.ui.ds.SkillAccent.Sprechen.glow)
                         Text(guidance.reusePromptDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
                         // Spoken transfer: a fresh turn for the new situation
                         // — not the coached sentence, not the reformulation,
@@ -894,7 +914,7 @@ private fun NaturalnessCoachCard(
                             state.saveError?.let {
                                 Text(it, style = MaterialTheme.typography.bodySmall, color = palette.warningRed)
                             }
-                            DsGlowButton(
+                            SpeakPrimary(
                                 text = if (state.saving) "Wird gespeichert …" else "Zum Wiederholen speichern",
                                 onClick = {
                                     val source = draft
@@ -913,7 +933,7 @@ private fun NaturalnessCoachCard(
                     }
                     SpeakingReformulationLoop.Stage.DONE -> Unit
                 }
-                DsGhostAction(
+                SpeakSecondary(
                     text = "Neuer Satz",
                     onClick = {
                         onReset()
@@ -924,7 +944,7 @@ private fun NaturalnessCoachCard(
             }
             NaturalnessCoachUiState.Loading -> {
                 listOf(14, 64, 14).forEach { h ->
-                    Surface(shape = RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp), color = com.example.ui.ds.PaletteB.ElevatedSurface, modifier = Modifier.fillMaxWidth().height(h.dp)) {}
+                    Surface(shape = RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp), color = com.example.ui.ds.Immersive.Glass, modifier = Modifier.fillMaxWidth().height(h.dp)) {}
                 }
             }
             else -> {
@@ -949,7 +969,7 @@ private fun NaturalnessCoachCard(
                     Text(state.message, style = MaterialTheme.typography.bodySmall, color = palette.warningRed)
                 }
                 if (spokenUtterance.isNotBlank()) {
-                    DsGlowButton(text = "Coach fragen", onClick = { selected = null; onCoach(spokenUtterance, contextDe) })
+                    SpeakPrimary(text = "Coach fragen", onClick = { selected = null; onCoach(spokenUtterance, contextDe) })
                 }
             }
         }
@@ -984,7 +1004,7 @@ private fun DiscussionCard(
     var selectedTopicId by remember { mutableStateOf(DiscussionEngine.topics.firstOrNull()?.id) }
     val curated = remember(selectedTopicId) { selectedTopicId?.let { DiscussionEngine.topic(it) } }
     val topic = aiTopic ?: curated
-    DsCard(modifier = Modifier.testTag("speak_discussion_card")) {
+    SpeakCard(modifier = Modifier.testTag("speak_discussion_card")) {
         DsSectionHeader(title = "Diskussion (§19)")
         Text(
             "Mehrere Perspektiven. Vertritt auch mal die Gegenposition.",
@@ -1005,22 +1025,22 @@ private fun DiscussionCard(
             DiscussionEngine.topics.forEach { t ->
                 Surface(
                     shape = DsShape.pill,
-                    color = if (t.id == selectedTopicId && aiTopic == null) com.example.ui.ds.PaletteB.AccentVioletLight.copy(alpha = 0.14f) else com.example.ui.ds.PaletteB.ElevatedSurface,
-                    border = BorderStroke(1.dp, if (t.id == selectedTopicId && aiTopic == null) com.example.ui.ds.PaletteB.AccentVioletLight else palette.borderStroke),
+                    color = if (t.id == selectedTopicId && aiTopic == null) com.example.ui.ds.SkillAccent.Sprechen.bright.copy(alpha = 0.6f) else com.example.ui.ds.Immersive.Glass,
+                    border = null,
                     // (Bug scan A-03, 29 Nov 2026.) The chip was ~26 dp tall;
                     // heightIn(48.dp) + symmetric 16 dp vertical padding make
                     // it a 48 dp touch target with a centred label.
                     modifier = Modifier.padding(end = DsSpace.sm).heightIn(min = 48.dp).clip(DsShape.pill).clickable { selectedTopicId = t.id }
                 ) {
                     Text(t.titleDe, style = MaterialTheme.typography.labelSmall,
-                        color = if (t.id == selectedTopicId && aiTopic == null) com.example.ui.ds.PaletteB.AccentVioletLight else palette.textSecondary,
+                        color = if (t.id == selectedTopicId && aiTopic == null) com.example.ui.ds.SkillAccent.Sprechen.glow else palette.textSecondary,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 16.dp))
                 }
             }
         }
-        DsGhostAction(text = " KI-Topic generieren", onClick = onGenerate, testTag = "speak_discussion_generate")
+        SpeakSecondary(text = " KI-Topic generieren", onClick = onGenerate, testTag = "speak_discussion_generate")
         if (aiTopic != null) {
-            DsPill(text = "KI-generiert", mood = DsMood.GOLD)
+            SpeakPill("KI-generiert")
         }
         // Discussion visual, progression and feedback (28 Nov 2026,
         // completion run): the multi-perspective argument map for the
@@ -1111,7 +1131,7 @@ private fun DiscussionCard(
                     color = palette.textPrimary,
                     modifier = Modifier.testTag("speak_discussion_spoken")
                 )
-                DsGlowButton(
+                SpeakPrimary(
                     text = "Beitrag hinzufügen",
                     onClick = {
                         val updated = progress.recordTurn(
@@ -1170,38 +1190,38 @@ private fun SimulationCard(
     val scenario = remember(selectedId) { selectedId?.let { SimulationEngine.scenario(it) } }
     val scripted = remember(scenario) { scenario?.let { SimulationEngine.turns(it) }.orEmpty() }
     val turn = aiTurn ?: scripted.getOrNull(turnIndex)
-    DsCard(modifier = Modifier.testTag("speak_simulation_card")) {
+    SpeakCard(modifier = Modifier.testTag("speak_simulation_card")) {
         DsSectionHeader(title = "Szenario-Simulation (§20)")
         Row(modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
             SimulationEngine.scenarios.forEach { s ->
                 Surface(
                     shape = DsShape.pill,
-                    color = if (s.id == selectedId && aiTurn == null) com.example.ui.ds.PaletteB.AccentVioletLight.copy(alpha = 0.14f) else com.example.ui.ds.PaletteB.ElevatedSurface,
-                    border = BorderStroke(1.dp, if (s.id == selectedId && aiTurn == null) com.example.ui.ds.PaletteB.AccentVioletLight else palette.borderStroke),
+                    color = if (s.id == selectedId && aiTurn == null) com.example.ui.ds.SkillAccent.Sprechen.bright.copy(alpha = 0.6f) else com.example.ui.ds.Immersive.Glass,
+                    border = null,
                     // A-03: 48 dp touch target (see discussion chips above).
                     modifier = Modifier.padding(end = DsSpace.sm).heightIn(min = 48.dp).clip(DsShape.pill).clickable { selectedId = s.id; turnIndex = 0 }
                 ) {
                     Text(s.situationDe.take(28), style = MaterialTheme.typography.labelSmall,
-                        color = if (s.id == selectedId && aiTurn == null) com.example.ui.ds.PaletteB.AccentVioletLight else palette.textSecondary,
+                        color = if (s.id == selectedId && aiTurn == null) com.example.ui.ds.SkillAccent.Sprechen.glow else palette.textSecondary,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 16.dp))
                 }
             }
         }
         scenario?.let { s ->
             Text(s.situationDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
-            Text("Ziel: ${s.goalDe}", style = MaterialTheme.typography.bodySmall, color = com.example.ui.ds.PaletteB.AccentVioletLight)
+            Text("Ziel: ${s.goalDe}", style = MaterialTheme.typography.bodySmall, color = com.example.ui.ds.SkillAccent.Sprechen.glow)
             turn?.let { t ->
-                Surface(shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp), color = com.example.ui.ds.PaletteB.ElevatedSurface, modifier = Modifier.fillMaxWidth()) {
+                Surface(shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp), color = androidx.compose.ui.graphics.Color.Transparent, modifier = Modifier.fillMaxWidth()) {
                     Column(modifier = Modifier.padding(DsSpace.md), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text("ZUG ${t.turnNumber}", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = com.example.ui.ds.PaletteB.AccentVioletLight)
+                        Text("ZUG ${t.turnNumber}", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = com.example.ui.ds.SkillAccent.Sprechen.glow)
                         // No type token (28 Nov 2026): 15.sp here keeps DsReadingBody's 28.sp line height, unlike DsReadingBodyCompact (15.sp/24.sp).
                         Text("${s.character.name}: „${t.characterLineDe}“", style = DsReadingBody.copy(fontSize = 15.sp), color = palette.imprintStageText)
                         t.unexpectedDevelopmentDe?.let {
-                            Text("Unerwartete Wendung: $it", style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold), color = com.example.ui.ds.PaletteB.AccentVioletLight)
+                            Text("Unerwartete Wendung: $it", style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold), color = com.example.ui.ds.SkillAccent.Sprechen.glow)
                         }
                     }
                 }
-                if (aiTurn != null) DsPill(text = "KI-generiert", mood = DsMood.GOLD)
+                if (aiTurn != null) SpeakPill("KI-generiert")
             }
             draft?.let { spoken ->
                 Text(
@@ -1215,7 +1235,7 @@ private fun SimulationCard(
                     color = palette.textPrimary,
                     modifier = Modifier.testTag("speak_simulation_spoken")
                 )
-                DsGhostAction(
+                SpeakSecondary(
                     text = "KI antwortet als ${s.character.name}",
                     onClick = {
                         consumedSpoken = spoken
@@ -1224,7 +1244,7 @@ private fun SimulationCard(
                     testTag = "speak_simulation_ai"
                 )
             }
-            DsGhostAction(
+            SpeakSecondary(
                 text = "Skript-Zug weiter",
                 onClick = {
                     turnIndex = if (turnIndex < scripted.lastIndex) turnIndex + 1 else 0
@@ -1261,7 +1281,7 @@ private fun ListeningCard(
     var consumedSpoken by remember { mutableStateOf<String?>(null) }
     val draft = spokenUtterance.takeIf { it.isNotBlank() && it != consumedSpoken }
     var result by remember { mutableStateOf<com.example.domain.engine.ReconstructionResult?>(null) }
-    DsCard(modifier = Modifier.testTag("speak_listening_card")) {
+    SpeakCard(modifier = Modifier.testTag("speak_listening_card")) {
         DsSectionHeader(title = "Hören (§15)")
         Text(
             "Schattenhören trainiert die Melodie, Rekonstruktion das Verstehen.",
@@ -1271,13 +1291,13 @@ private fun ListeningCard(
             listOf("Schattenhören", "Rekonstruktion", "Native Folge").forEachIndexed { idx, label ->
                 Surface(
                     shape = DsShape.pill,
-                    color = if (mode == idx) com.example.ui.ds.PaletteB.AccentVioletLight.copy(alpha = 0.14f) else com.example.ui.ds.PaletteB.ElevatedSurface,
-                    border = BorderStroke(1.dp, if (mode == idx) com.example.ui.ds.PaletteB.AccentVioletLight else palette.borderStroke),
+                    color = if (mode == idx) com.example.ui.ds.SkillAccent.Sprechen.bright.copy(alpha = 0.6f) else com.example.ui.ds.Immersive.Glass,
+                    border = null,
                     // A-03: 48 dp touch target (see discussion chips above).
                     modifier = Modifier.padding(end = DsSpace.sm).heightIn(min = 48.dp).clip(DsShape.pill).clickable { mode = idx }
                 ) {
                     Text(label, style = MaterialTheme.typography.labelSmall,
-                        color = if (mode == idx) com.example.ui.ds.PaletteB.AccentVioletLight else palette.textSecondary,
+                        color = if (mode == idx) com.example.ui.ds.SkillAccent.Sprechen.glow else palette.textSecondary,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 16.dp))
                 }
             }
@@ -1309,12 +1329,12 @@ private fun ListeningCard(
                 Text(
                     "Textabdeckung $coverage% · keine Aussprachebewertung",
                     style = MaterialTheme.typography.labelSmall,
-                    color = com.example.ui.ds.PaletteB.AccentVioletLight
+                    color = com.example.ui.ds.SkillAccent.Sprechen.glow
                 )
             }
         } else {
             gaps.firstOrNull()?.let { gap ->
-                Text("Rekonstruiere die Lücke:", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = com.example.ui.ds.PaletteB.AccentVioletLight)
+                Text("Rekonstruiere die Lücke:", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = com.example.ui.ds.SkillAccent.Sprechen.glow)
                 // No type token (28 Nov 2026): 15.sp here keeps DsReadingBody's 28.sp line height, unlike DsReadingBodyCompact (15.sp/24.sp).
                 Text(gap.maskedLine, style = DsReadingBody.copy(fontSize = 15.sp), color = palette.textPrimary)
                 // §06: the reconstruction is spoken aloud, not typed —
@@ -1333,7 +1353,7 @@ private fun ListeningCard(
                         modifier = Modifier.testTag("speak_reconstruction_spoken")
                     )
                 }
-                DsGlowButton(
+                SpeakPrimary(
                     text = "Prüfen",
                     onClick = {
                         draft?.let {
@@ -1368,7 +1388,92 @@ private fun SpeakSectionHeader(title: String, icon: com.example.ui.icons.AppIcon
         Text(
             text = title,
             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-            color = LocalVibePalette.current.textPrimary
+            color = androidx.compose.ui.graphics.Color.White
         )
+    }
+}
+
+/** Flat glass card for the Sprechen page (4 Dec 2026, redesign worker 1). Same signature as the old DsCard use. */
+@Composable
+private fun SpeakCard(
+    modifier: Modifier = Modifier,
+    contentPadding: androidx.compose.ui.unit.Dp = DsSpace.lg,
+    content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit
+) {
+    Column(
+        modifier = modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(com.example.ui.ds.Immersive.Glass).padding(contentPadding),
+        verticalArrangement = Arrangement.spacedBy(DsSpace.sm),
+        content = content
+    )
+}
+
+private val SpeakAccent get() = com.example.ui.ds.SkillAccent.Sprechen
+
+/** Solid white pill, accent-deep label. Tag comes in through [modifier] like the old DsGlowButton. */
+@Composable
+private fun SpeakPrimary(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    mood: DsMood = DsMood.PRIMARY,
+    icon: com.example.ui.icons.AppIcon? = null,
+    enabled: Boolean = true,
+    testTag: String? = null
+) {
+    Box(
+        modifier.fillMaxWidth().heightIn(min = 58.dp)
+            .then(if (testTag != null) Modifier.testTag(testTag) else Modifier)
+            .clip(RoundedCornerShape(29.dp))
+            .background(androidx.compose.ui.graphics.Color.White.copy(alpha = if (enabled) 1f else 0.38f))
+            .pressScale { if (enabled) onClick() },
+        contentAlignment = Alignment.Center
+    ) {
+        Text(text, style = androidx.compose.ui.text.TextStyle(fontSize = 17.sp, fontWeight = FontWeight.Bold), color = SpeakAccent.deep, modifier = Modifier.padding(horizontal = 20.dp))
+    }
+}
+
+/** Glass pill for secondary actions. No outline. */
+@Composable
+private fun SpeakSecondary(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    testTag: String? = null
+) {
+    Box(
+        modifier.fillMaxWidth().heightIn(min = 52.dp)
+            .then(if (testTag != null) Modifier.testTag(testTag) else Modifier)
+            .clip(RoundedCornerShape(26.dp))
+            .background(com.example.ui.ds.Immersive.Glass)
+            .pressScale(onClick),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(text.trim(), style = androidx.compose.ui.text.TextStyle(fontSize = 16.sp, fontWeight = FontWeight.SemiBold), color = androidx.compose.ui.graphics.Color.White, modifier = Modifier.padding(horizontal = 20.dp))
+    }
+}
+
+/** Small status chip, replaces the old gold pill. */
+@Composable
+private fun SpeakPill(text: String) {
+    Text(
+        text,
+        style = com.example.ui.ds.DaylightLabel,
+        color = SpeakAccent.glow,
+        modifier = Modifier.clip(RoundedCornerShape(14.dp)).background(com.example.ui.ds.Immersive.Glass).padding(horizontal = 12.dp, vertical = 6.dp)
+    )
+}
+
+/** Glass selection chip: white fill with rose-deep label when selected. 48dp target. */
+@Composable
+private fun SpeakChip(text: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier, tag: String? = null) {
+    Box(
+        modifier.heightIn(min = 48.dp)
+            .then(if (tag != null) Modifier.testTag(tag) else Modifier)
+            .clip(RoundedCornerShape(24.dp))
+            .background(if (selected) androidx.compose.ui.graphics.Color.White else com.example.ui.ds.Immersive.Glass)
+            .pressScale(onClick).padding(horizontal = 18.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(text, style = androidx.compose.ui.text.TextStyle(fontSize = 15.sp, fontWeight = FontWeight.SemiBold), color = if (selected) SpeakAccent.deep else androidx.compose.ui.graphics.Color.White)
     }
 }

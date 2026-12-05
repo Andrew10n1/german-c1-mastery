@@ -194,30 +194,32 @@ fun darkVibePalette(): VibePalette = VibePalette(
  */
 fun paperVibePalette(): VibePalette = VibePalette(
     isDark = false,
-    canvasBg = Color(0xFFF2F3FF),        // Editorial Paper — reading environments (§10)
-    cardSurface = Color(0xFFF2F3FF),     // Deeper paper (drawer, cards)
-    elevatedSurface = Color(0xFFE6DABD), // Paper rail/track
+    // Cool paper (4 Dec 2026, worker 4, UNCOMPILED; owner decision: no cream, no print amber).
+    // Contrast on 0xFFF3F5FB: ink 17.1, secondary 7.1, primary 6.9, teal 5.6, green 6.0; on elevated 0xFFE3E8F5 all >= 5.0.
+    canvasBg = Color(0xFFF3F5FB),
+    cardSurface = Color(0xFFF3F5FB),
+    elevatedSurface = Color(0xFFE3E8F5), // Paper rail/track
     imprintStageBg = Color(0xFF0C0E10),  // Photo stage stays dark
     imprintStageSurface = Color(0xFF171A1D),
     imprintStageText = Color(0xFFF2F3FF),
     imprintStageSubtext = stageSilver,
-    borderStroke = Color(0xFFD5C9AC),    // Paper hairline (decorative, 1.43:1)
-    primaryAccent = Color(0xFF7C5110),   // Print amber — 5.71:1 on Editorial Paper
-    onPrimaryAccent = Color(0xFFF2F3FF), // Editorial Paper on print amber — 5.71:1
-    secondaryAccent = Color(0xFF5F584A), // Warm stone (dark mirrors this: secondary == textSecondary)
-    onSecondaryAccent = Color(0xFFF2F3FF), // Editorial Paper on warm stone — 5.82:1
-    tertiaryAccent = Color(0xFF37632B),  // Print green
-    goldAccent = Color(0xFF6B5412),      // Print gold
+    borderStroke = Color(0xFFCBD3E8),    // Paper hairline (decorative)
+    primaryAccent = Color(0xFF4B3FC4),   // Deep violet, 6.9:1 on paper
+    onPrimaryAccent = Color(0xFFF3F5FB),
+    secondaryAccent = Color(0xFF4A5170), // Cool slate, 7.1:1
+    onSecondaryAccent = Color(0xFFF3F5FB),
+    tertiaryAccent = Color(0xFF0B6B52),  // Print green, cool teal-green
+    goldAccent = Color(0xFF0E6B7E),      // Name is stale; renders teal 5.6:1
     warningRed = Color(0xFFA02C22),      // Print red
-    textPrimary = Color(0xFF0E1513),     // Deep ink
-    textSecondary = Color(0xFF5F584A),   // Warm stone — 5.82:1 on Editorial Paper
+    textPrimary = Color(0xFF0E1220),     // Cool ink
+    textSecondary = Color(0xFF4A5170),
     heroTintTop = Color(0x300E1116),
     heroTintBottom = Color(0xEC0E1116),
-    heroSecondaryAccent = Color(0xFFF5D9A8),
+    heroSecondaryAccent = Color(0xFFC4B5FD),
     heroDrawableRes = R.drawable.img_vibe_eq_cyan,
-    ambientGlow = Color(0x147C5110),     // Print amber glow, dialed low
+    ambientGlow = Color(0x144B3FC4),
     surfaceBorderRim = Color(0x40FFFFFF),
-    dockSurface = Color(0xF2EDE3CC)
+    dockSurface = Color(0xF2E3E8F5)
 )
 
 /**

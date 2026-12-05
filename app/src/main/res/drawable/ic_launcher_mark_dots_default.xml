@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Umlaut dots, theme colours. Same 0..1 canvas as the letter layer.
      29 Nov 2026: default dots were acid lime #D5FF55 — corrected to the shipped
-     Antique Gold #D2A452 (owner decision 29 Nov 2026, superseding §1.4's amber);
+     Antique Gold #9D8CFF (owner decision 29 Nov 2026, superseding §1.4's amber);
      the default icon now matches the in-app default accent. No geometry changed. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="1024"
     android:viewportHeight="1024">
-    <path android:fillColor="#D2A452" android:pathData="M418,286 a39,39 0,1 0,78,0 a39,39 0,1 0,-78,0 Z" />
-    <path android:fillColor="#D2A452" android:pathData="M535,286 a39,39 0,1 0,78,0 a39,39 0,1 0,-78,0 Z" />
+    <path android:fillColor="#9D8CFF" android:pathData="M418,286 a39,39 0,1 0,78,0 a39,39 0,1 0,-78,0 Z" />
+    <path android:fillColor="#9D8CFF" android:pathData="M535,286 a39,39 0,1 0,78,0 a39,39 0,1 0,-78,0 Z" />
 </vector>

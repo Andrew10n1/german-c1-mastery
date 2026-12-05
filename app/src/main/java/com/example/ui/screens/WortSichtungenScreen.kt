@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.ds.GlassPanel
 import androidx.compose.foundation.clickable
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -41,7 +42,7 @@ fun WortSichtungenScreen(
         modifier = modifier,
     ) {
         if (sightings.isEmpty()) {
-            DaylightCard {
+            GlassPanel {
                 Text(
                     text = "Noch keine Sichtungen.",
                     style = MaterialTheme.typography.titleMedium,
@@ -50,12 +51,12 @@ fun WortSichtungenScreen(
                 Text(
                     text = "Sobald eines deiner Wörter in einem neuen Artikel oder Transkript auftaucht, siehst du den Satz hier.",
                     style = MaterialTheme.typography.bodyMedium,
-                    color = DaylightColors.Ivory.copy(alpha = 0.72f),
+                    color = DaylightColors.Ivory.copy(alpha = 0.92f),
                 )
             }
         } else {
             sightings.forEach { sighting ->
-                DaylightCard {
+                GlassPanel {
                     Text(
                         text = sighting.lemma,
                         style = MaterialTheme.typography.labelLarge,
@@ -78,7 +79,7 @@ fun WortSichtungenScreen(
                         color = if (url != null) {
                             DaylightColors.Cream
                         } else {
-                            DaylightColors.Ivory.copy(alpha = 0.72f)
+                            DaylightColors.Ivory.copy(alpha = 0.92f)
                         },
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,

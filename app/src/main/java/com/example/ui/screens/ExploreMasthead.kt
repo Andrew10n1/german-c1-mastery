@@ -94,6 +94,7 @@ internal fun ExploreHero(
                 )
             )
         )
+        ConstellationScene(modifier = Modifier.matchParentSize(), backdrop = false)
         Text(
             text = "ENTDECKEN",
             style = DaylightLabel,
@@ -234,16 +235,16 @@ internal fun ExploreSearchField(
         cursorBrush = androidx.compose.ui.graphics.SolidColor(DaylightColors.Ivory),
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = 48.dp)
-            .background(DaylightColors.Night, androidx.compose.foundation.shape.RoundedCornerShape(24.dp))
-            .padding(horizontal = 18.dp, vertical = 12.dp)
+            .heightIn(min = 56.dp)
+            .background(com.example.ui.ds.Immersive.Glass, androidx.compose.foundation.shape.RoundedCornerShape(28.dp))
+            .padding(horizontal = 22.dp, vertical = 15.dp)
             .testTag("explore_search_field"),
         decorationBox = { inner ->
             if (query.isEmpty()) {
                 Text(
                     text = "Titel, Quelle oder Thema",
                     style = com.example.ui.ds.daylightSerif(20.sp, italic = true),
-                    color = DaylightColors.Ivory.copy(alpha = 0.5f)
+                    color = DaylightColors.Ivory.copy(alpha = 0.72f)
                 )
             }
             inner()

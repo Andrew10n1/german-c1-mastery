@@ -78,7 +78,7 @@ fun SessionCover(
     // 2 Dec 2026 daylight redesign: a place photograph (no people, no mascot) graded like the
     // Heute cover, the lesson sentence as a large serif headline, the four parts of the session
     // as a lit course, and one cream pill button. Test tags are unchanged.
-    val ivory = com.example.ui.ds.DaylightColors.Ivory
+    val ivory = Color.White
     val objective = beat.sessionObjectiveDe?.takeIf { it.isNotBlank() }
     val reason = beat.controllerReason.takeIf { it.isNotBlank() }
     val archetypeLabel = controlState.dominantErrorArchetype?.labelDe?.takeIf { it.isNotBlank() }
@@ -90,29 +90,18 @@ fun SessionCover(
         append(beat.targetPillar.shortLabel.uppercase())
         beat.sessionPhase?.let { append(" · ${it.labelDe}") }
     }
-    val photos = listOf(
-        com.example.ui.ds.DaylightPlaces.hamburg,
-        com.example.ui.ds.DaylightPlaces.heidelberg,
-        com.example.ui.ds.DaylightPlaces.rothenburg,
-        com.example.ui.ds.DaylightPlaces.berlin
-    )
-    val photo = photos[kotlin.math.abs(beat.targetPillar.name.hashCode()) % photos.size]
     val parts = totalBeats.coerceAtLeast(1)
 
-    Box(modifier = modifier.fillMaxSize().testTag("session_cover").background(com.example.ui.ds.PaletteB.BgBase)) {
-        // Lane J (3 Dec 2026 Berlin, Instinct): no photo, no wash. A drawn rising-path line on charcoal, ember only.
-        androidx.compose.foundation.Canvas(modifier = Modifier.fillMaxSize()) {
-            val w = size.width; val h = size.height
-            val ember = com.example.ui.ds.PaletteB.AccentVioletLight
-            val path = androidx.compose.ui.graphics.Path().apply {
-                moveTo(-w * 0.05f, h * 0.22f)
-                cubicTo(w * 0.25f, h * 0.22f, w * 0.30f, h * 0.10f, w * 0.55f, h * 0.14f)
-                cubicTo(w * 0.80f, h * 0.16f, w * 0.85f, h * 0.30f, w * 1.05f, h * 0.10f)
-            }
-            drawPath(path, ember.copy(alpha = 0.85f), style = androidx.compose.ui.graphics.drawscope.Stroke(width = 3.dp.toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round))
-            drawCircle(ember, radius = 9.dp.toPx(), center = androidx.compose.ui.geometry.Offset(w * 0.55f, h * 0.14f))
-            drawCircle(ember.copy(alpha = 0.18f), radius = 26.dp.toPx(), center = androidx.compose.ui.geometry.Offset(w * 0.55f, h * 0.14f))
-        }
+    // Immersive night stage (4 Dec 2026, worker 4, UNCOMPILED): skill-coloured backdrop with glows instead of the
+    // drawn rising-path line. Accent follows the pillar by name; unknown pillars use Lesen. No photo, no people.
+    val pillarName = beat.targetPillar.name.uppercase()
+    val accent = when {
+        pillarName.contains("HOER") || pillarName.contains("LISTEN") -> com.example.ui.ds.SkillAccent.Hoeren
+        pillarName.contains("SCHREIB") || pillarName.contains("WRIT") -> com.example.ui.ds.SkillAccent.Schreiben
+        pillarName.contains("SPRECH") || pillarName.contains("SPEAK") -> com.example.ui.ds.SkillAccent.Sprechen
+        else -> com.example.ui.ds.SkillAccent.Lesen
+    }
+    com.example.ui.ds.ImmersiveBackdrop(accent, modifier.testTag("session_cover"), com.example.ui.ds.HeroDecor.Dots) {
         Column(modifier = Modifier.fillMaxSize()) {
             Row(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 10.dp),
@@ -139,7 +128,7 @@ fun SessionCover(
                 Spacer(Modifier.height(12.dp))
                 Text(
                     text = heroSentence,
-                    style = com.example.ui.ds.daylightSerif(36.sp, italic = true),
+                    style = com.example.ui.ds.daylightSerif(40.sp, lineHeightEm = 1.1f).copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Black),
                     color = ivory,
                     modifier = Modifier.testTag("session_cover_hero")
                 )
@@ -173,13 +162,13 @@ fun SessionCover(
                             modifier = Modifier
                                 .size(if (current) 12.dp else 8.dp)
                                 .clip(androidx.compose.foundation.shape.CircleShape)
-                                .background(if (current) com.example.ui.ds.PaletteB.AccentVioletLight else ivory.copy(alpha = 0.35f))
+                                .background(if (current) accent.glow else ivory.copy(alpha = 0.40f))
                         )
                         Spacer(Modifier.width(if (current) 14.dp else 16.dp))
                         Text(
                             text = title,
                             style = com.example.ui.ds.daylightSerif(17.sp, lineHeightEm = 1.2f),
-                            color = if (current) ivory else ivory.copy(alpha = 0.6f),
+                            color = if (current) ivory else ivory.copy(alpha = 0.78f),
                             maxLines = 1,
                             overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                         )
@@ -189,7 +178,7 @@ fun SessionCover(
                     Text(
                         text = "+ ${stepTitles.size - rail.size} weitere",
                         style = com.example.ui.ds.DaylightLabel,
-                        color = ivory.copy(alpha = 0.55f),
+                        color = ivory.copy(alpha = 0.75f),
                         modifier = Modifier.padding(start = 26.dp)
                     )
                 }
@@ -200,7 +189,7 @@ fun SessionCover(
                 modifier = Modifier.padding(horizontal = 24.dp, vertical = 20.dp).fillMaxWidth(),
                 contentAlignment = Alignment.Center
             ) {
-                com.example.ui.ds.DsButton(text = "Beginnen", onClick = onBegin, tag = "session_cover_begin")
+                com.example.ui.ds.ImmersiveButton("Beginnen", onBegin, "session_cover_begin", accent = accent)
             }
         }
     }

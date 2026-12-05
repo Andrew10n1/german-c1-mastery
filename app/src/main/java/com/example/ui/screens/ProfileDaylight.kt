@@ -168,7 +168,9 @@ internal fun DaylightProfileHeader(
     glowColor: Color = com.example.ui.ds.PaletteB.BgTop,
     contentTopPadding: androidx.compose.ui.unit.Dp = 54.dp,
     photo: Int? = null,
-    photoFocusY: Float = 0.5f
+    photoFocusY: Float = 0.5f,
+    /** Optional decorative scene drawn over the photo, under the text (redesign worker 3). */
+    scene: (@Composable () -> Unit)? = null
 ) {
     val ivory = DaylightColors.Ivory
     val density = LocalDensity.current
@@ -191,6 +193,7 @@ internal fun DaylightProfileHeader(
             }
     ) {
         if (photo != null) MastheadPhoto(photo, photoFocusY, Modifier.matchParentSize())
+        scene?.invoke()
         val availablePx = with(density) { (maxWidth - 44.dp).roundToPx() }
         val sizes = listOf(78.dp, 70.dp, 64.dp, 56.dp)
         val fitted = remember(title, availablePx, titleSize) {
@@ -279,7 +282,9 @@ internal fun DaylightCard(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .daylightGlassSurface(28.dp)
+            // Worker 3 (4 Dec 2026, UNCOMPILED): Immersive glass, soft vertical gradient, 26dp, no border.
+            .clip(androidx.compose.foundation.shape.RoundedCornerShape(26.dp))
+            .background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.10f), Color.White.copy(alpha = 0.05f))))
             .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier)
             .padding(contentPadding),
         verticalArrangement = Arrangement.spacedBy(DsSpace.sm),

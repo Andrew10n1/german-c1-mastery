@@ -20,6 +20,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -32,6 +33,7 @@ import com.example.ui.ds.DaylightGrain
 import com.example.ui.ds.DaylightLabel
 import com.example.ui.ds.DaylightPhoto
 import com.example.ui.ds.daylightHero
+import com.example.ui.ds.pressScale
 import com.example.ui.ds.daylightSerif
 
 /**
@@ -57,6 +59,20 @@ fun SonareWelcomeScreen(
                 1f to com.example.ui.ds.PaletteB.BgBase.copy(alpha = 0.88f)
             ),
             modifier = Modifier.fillMaxSize()
+        )
+        // Redesign worker 3 (4 Dec 2026, UNCOMPILED): signature scene, first light over a horizon with
+        // four skill nodes; it sits over the photo (82%) so the photo credit below stays true.
+        DawnArcScene(
+            modifier = Modifier.fillMaxSize().graphicsLayer { alpha = 0.82f },
+            litSteps = 1
+        )
+        Box(
+            modifier = Modifier.fillMaxSize().background(
+                androidx.compose.ui.graphics.Brush.verticalGradient(
+                    0.45f to Color.Transparent,
+                    1f to com.example.ui.ds.PaletteB.BgBase.copy(alpha = 0.92f)
+                )
+            )
         )
         Column(
             modifier = Modifier
@@ -101,8 +117,8 @@ fun SonareWelcomeScreen(
                     .fillMaxWidth()
                     .heightIn(min = 56.dp)
                     .clip(RoundedCornerShape(28.dp))
-                    .background(DaylightColors.Cream)
-                    .clickable(role = Role.Button, onClick = onStart)
+                    .background(Color.White)
+                    .pressScale(onStart)
                     .testTag("sonare_welcome_start"),
                 contentAlignment = Alignment.Center
             ) {

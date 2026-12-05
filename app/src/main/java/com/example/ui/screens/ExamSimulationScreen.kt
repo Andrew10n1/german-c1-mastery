@@ -1,50 +1,60 @@
 package com.example.ui.screens
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.unit.sp
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.domain.engine.ExamSimulationEngine
-import com.example.domain.engine.WritingFeedbackEngine
 import com.example.domain.engine.PillarReadiness
-import com.example.ui.ds.DsGhostAction
-import com.example.ui.ds.DsGlowButton
-import com.example.ui.ds.accentFor
-import com.example.ui.ds.DsMood
-import com.example.ui.ds.DsMonoValue
-import com.example.ui.ds.DsSpace
-import com.example.ui.theme.LocalVibePalette
+import com.example.domain.engine.WritingFeedbackEngine
+import com.example.ui.ds.ConfettiLayer
+import com.example.ui.ds.DaylightLabel
+import com.example.ui.ds.GlassState
+import com.example.ui.ds.GlassTile
+import com.example.ui.ds.HeroDecor
+import com.example.ui.ds.Immersive
+import com.example.ui.ds.ImmersiveBackdrop
+import com.example.ui.ds.ImmersiveButton
+import com.example.ui.ds.SceneKind
+import com.example.ui.ds.SkillAccent
+import com.example.ui.ds.SkillScene
+import com.example.ui.ds.daylightSerif
 import kotlinx.coroutines.delay
 import org.json.JSONArray
 import org.json.JSONObject
@@ -114,9 +124,12 @@ private val writingFeedbackSaver: Saver<MutableState<Map<String, WritingFeedback
     )
 
 /**
- * Exam simulation mode: one full timed Goethe-C1 mock (Lesen / Hören /
- * Schreiben / Sprechen) in the Annotated Reader idiom — the paper itself is
- * the page, serif long-form type, gold readiness cues, quiet chrome.
+ * Exam simulation, rebuilt on the Immersive system (4 Dec 2026, Instinct, redesign worker 1;
+ * UNCOMPILED until CI): one full timed Goethe-C1 mock (Lesen / Hören / Schreiben / Sprechen) on the
+ * Pruefung stage — signature scene is the target, sections are glass rows, the clock is a quiet
+ * serif value, answers are glass tiles and inputs are glass fields. The old gold readiness cues and
+ * ghost/outline actions are gone (Andrew: no gold/amber/ember/orange, no outline ghost buttons).
+ * All engine glue, savers, clocks, test tags and texts are unchanged.
  */
 @Composable
 fun ExamSimulationScreen(
@@ -126,7 +139,6 @@ fun ExamSimulationScreen(
     onBack: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val palette = daylightNightPalette(LocalVibePalette.current)
     val paper = remember(assemblyInput) {
         ExamSimulationEngine.assemble(assemblyInput)
     }
@@ -173,61 +185,90 @@ fun ExamSimulationScreen(
         }
     }
 
-    when {
-        phase == "intro" -> ExamIntro(
-            paper = paper,
-            onStart = { phase = "running" },
-            onBack = onBack
-        )
+    Box(modifier.fillMaxSize().testTag("exam_simulation")) {
+        ImmersiveBackdrop(SkillAccent.Pruefung, decor = HeroDecor.Pages) {
+            when {
+                phase == "intro" -> ExamIntro(
+                    paper = paper,
+                    onStart = { phase = "running" },
+                    onBack = onBack
+                )
 
-        phase == "running" && sectionIndex < paper.sections.size -> {
-            val section = paper.sections[sectionIndex]
-            ExamSectionRunner(
-                paper = paper,
-                sectionIndex = sectionIndex,
-                section = section,
-                secondsLeftInExam = secondsLeft,
-                readingChoices = readingChoices,
-                onReadingChoice = { id, choice ->
-                    readingChoices = readingChoices + (id to choice)
-                },
-                gapAnswers = gapAnswers,
-                onGapAnswer = { id, text -> gapAnswers = gapAnswers + (id to text) },
-                essayDrafts = essayDrafts,
-                onEssayChange = { id, text -> essayDrafts = essayDrafts + (id to text) },
-                writingFeedback = writingFeedback,
-                onRequestWritingFeedback = onRequestWritingFeedback,
-                onFeedbackReceived = { id, fb -> writingFeedback = writingFeedback + (id to fb) },
-                spokenTranscripts = spokenTranscripts,
-                onSpokenTranscript = { id, text -> spokenTranscripts = spokenTranscripts + (id to text) },
-                onNextSection = {
-                    sectionIndex += 1
-                    if (sectionIndex >= paper.sections.size) {
-                        phase = "report"
-                        showReport = true
-                    }
-                },
-                onHandInEarly = {
-                    phase = "report"
-                    showReport = true
-                },
-                onAbort = onBack
-            )
+                phase == "running" && sectionIndex < paper.sections.size -> {
+                    val section = paper.sections[sectionIndex]
+                    ExamSectionRunner(
+                        paper = paper,
+                        sectionIndex = sectionIndex,
+                        section = section,
+                        secondsLeftInExam = secondsLeft,
+                        readingChoices = readingChoices,
+                        onReadingChoice = { id, choice ->
+                            readingChoices = readingChoices + (id to choice)
+                        },
+                        gapAnswers = gapAnswers,
+                        onGapAnswer = { id, text -> gapAnswers = gapAnswers + (id to text) },
+                        essayDrafts = essayDrafts,
+                        onEssayChange = { id, text -> essayDrafts = essayDrafts + (id to text) },
+                        writingFeedback = writingFeedback,
+                        onRequestWritingFeedback = onRequestWritingFeedback,
+                        onFeedbackReceived = { id, fb -> writingFeedback = writingFeedback + (id to fb) },
+                        spokenTranscripts = spokenTranscripts,
+                        onSpokenTranscript = { id, text -> spokenTranscripts = spokenTranscripts + (id to text) },
+                        onNextSection = {
+                            sectionIndex += 1
+                            if (sectionIndex >= paper.sections.size) {
+                                phase = "report"
+                                showReport = true
+                            }
+                        },
+                        onHandInEarly = {
+                            phase = "report"
+                            showReport = true
+                        },
+                        onAbort = onBack
+                    )
+                }
+
+                else -> ExamReportScreen(
+                    paper = paper,
+                    answers = ExamSimulationEngine.ExamAnswers(
+                        readingChoices = readingChoices,
+                        gapAnswers = gapAnswers,
+                        essays = essayDrafts,
+                        writingFeedback = writingFeedback,
+                        spokenTranscripts = spokenTranscripts
+                    ),
+                    pillarReadiness = pillarReadiness,
+                    onBack = onBack
+                )
+            }
         }
-
-        else -> ExamReportScreen(
-            paper = paper,
-            answers = ExamSimulationEngine.ExamAnswers(
-                readingChoices = readingChoices,
-                gapAnswers = gapAnswers,
-                essays = essayDrafts,
-                writingFeedback = writingFeedback,
-                spokenTranscripts = spokenTranscripts
-            ),
-            pillarReadiness = pillarReadiness,
-            onBack = onBack
-        )
     }
+}
+
+private val SimBody = androidx.compose.ui.text.TextStyle(
+    fontFamily = com.example.ui.ds.InterDaylightFamily,
+    fontWeight = FontWeight.Normal,
+    fontSize = 16.sp,
+    lineHeight = 24.sp
+)
+
+/** Glass field on the dark stage; the white cursor matches the accent glow. */
+@Composable
+private fun SimInput(value: String, placeholder: String, tag: String, minHeight: Int, accent: SkillAccent, onChange: (String) -> Unit) {
+    BasicTextField(
+        value = value,
+        onValueChange = onChange,
+        textStyle = SimBody.copy(color = Color.White),
+        cursorBrush = SolidColor(accent.glow),
+        modifier = Modifier.fillMaxWidth().heightIn(min = minHeight.dp).clip(RoundedCornerShape(22.dp)).background(Immersive.Glass).padding(16.dp).testTag(tag),
+        decorationBox = { inner ->
+            Box {
+                if (value.isEmpty()) Text(placeholder, style = SimBody, color = Color.White.copy(alpha = 0.5f))
+                inner()
+            }
+        }
+    )
 }
 
 /** Lightweight UI wrapper so the screen does not import the AI layer directly. */
@@ -237,97 +278,51 @@ internal fun ExamIntro(
     onStart: () -> Unit,
     onBack: () -> Unit
 ) {
-    val palette = daylightNightPalette(LocalVibePalette.current)
-    DaylightProfilePage(modifier = Modifier) {
-        DaylightProfileHeader(
-            kicker = "Sonare · Prüfung",
-            title = "Prüfung",
-            subtitle = null,
-            photo = com.example.ui.ds.DaylightPlaces.esslingenBurg,
-            photoFocusY = 0.45f
-        )
-        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
-            com.example.ui.ds.DaylightSplitBar(
-                weights = paper.sections.map { it.kind.budgetMinutes.toFloat() },
-                accent = com.example.ui.ds.PaletteB.AccentViolet
-            )
-
-            Column(
-                modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
-            ) {
-                paper.sections.forEachIndexed { index, section ->
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = DsSpace.xs),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
+    val ac = SkillAccent.Pruefung
+    Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = 22.dp, vertical = 16.dp)) {
+        Spacer(Modifier.height(8.dp))
+        Text("SONARE · PRÜFUNG", style = DaylightLabel, color = ac.glow)
+        Spacer(Modifier.height(14.dp))
+        SkillScene(SceneKind.Pruefung, ac, Modifier.fillMaxWidth().height(170.dp))
+        Spacer(Modifier.height(14.dp))
+        Text("Prüfung", style = daylightSerif(44.sp).copy(fontWeight = FontWeight.Black, lineHeight = 46.sp), color = Color.White)
+        Spacer(Modifier.height(20.dp))
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            paper.sections.forEachIndexed { index, section ->
+                Row(
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Immersive.Glass).padding(horizontal = 16.dp, vertical = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text("0" + (index + 1), style = DaylightLabel, color = ac.glow)
+                    Spacer(Modifier.width(14.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(section.kind.labelDe, style = SimBody.copy(fontWeight = FontWeight.SemiBold), color = Color.White)
                         Text(
-                            "0" + (index + 1),
-                            style = com.example.ui.ds.DaylightLabel,
-                            color = palette.primaryAccent
-                        )
-                        Column(
-                            modifier = Modifier
-                                .weight(1f)
-                                .padding(start = DsSpace.md),
-                            verticalArrangement = Arrangement.spacedBy(2.dp)
-                        ) {
-                            Text(
-                                section.kind.labelDe,
-                                style = MaterialTheme.typography.titleMedium,
-                                color = palette.textPrimary
-                            )
-                            Text(
-                                if (section.taskCount == 1) "1 Aufgabe" else "${section.taskCount} Aufgaben",
-                                style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
-                                color = palette.textSecondary
-                            )
-                        }
-                        DsMonoValue(
-                            text = "${section.kind.budgetMinutes} MIN",
-                            color = palette.textSecondary
+                            if (section.taskCount == 1) "1 Aufgabe" else "${section.taskCount} Aufgaben",
+                            style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 14.sp),
+                            color = Color.White.copy(alpha = 0.7f)
                         )
                     }
-                    if (index < paper.sections.lastIndex) {
-                        HorizontalDivider(color = palette.borderStroke.copy(alpha = 0.75f))
-                    }
+                    Text("${section.kind.budgetMinutes} MIN", style = DaylightLabel, color = Color.White.copy(alpha = 0.75f))
                 }
             }
-
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = DsSpace.sm),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    "GESAMTDAUER",
-                    modifier = Modifier.weight(1f),
-                    style = com.example.ui.ds.DaylightLabel,
-                    color = palette.textSecondary
-                )
-                Text(
-                    "${paper.totalBudgetMinutes} MINUTEN",
-                    style = MaterialTheme.typography.titleMedium,
-                    color = palette.primaryAccent
-                )
-            }
-
-            Text(
-                "Lernorientierung, kein offizielles Zertifikat.",
-                style = MaterialTheme.typography.labelMedium,
-                color = palette.textSecondary
-            )
-
-            com.example.ui.ds.DsButton(
-                text = "Prüfung starten",
-                onClick = onStart,
-                tag = "exam_start"
-            )
-            DsGhostAction(text = "Zurück", onClick = onBack)
         }
+        Spacer(Modifier.height(14.dp))
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Text("GESAMTDAUER", modifier = Modifier.weight(1f), style = DaylightLabel, color = Color.White.copy(alpha = 0.7f))
+            Text("${paper.totalBudgetMinutes} MINUTEN", style = daylightSerif(20.sp).copy(fontWeight = FontWeight.Bold), color = Color.White)
+        }
+        Spacer(Modifier.height(10.dp))
+        Text(
+            "Lernorientierung, kein offizielles Zertifikat.",
+            style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 14.sp),
+            color = Color.White.copy(alpha = 0.7f)
+        )
+        Spacer(Modifier.height(22.dp))
+        ImmersiveButton("Prüfung starten", onStart, "exam_start", accent = ac)
+        Spacer(Modifier.height(10.dp))
+        ImmersiveButton("Zurück", onBack, "exam_intro_back", primary = false, accent = ac)
+        Spacer(Modifier.height(24.dp))
     }
 }
 
@@ -356,7 +351,7 @@ private fun ExamSectionRunner(
     onHandInEarly: () -> Unit,
     onAbort: () -> Unit
 ) {
-    val palette = daylightNightPalette(LocalVibePalette.current)
+    val ac = SkillAccent.Pruefung
     // N-A-13: the task cursor belongs to the SECTION, not to its kind. A paper
     // may hold two sections of the same kind (e.g. two writing blocks); keying
     // on kind.name carried the cursor from one into the other. The first task
@@ -371,64 +366,54 @@ private fun ExamSectionRunner(
     // for an empty list, so "Weiter" hands to the next section).
     val task = section.tasks.getOrNull(taskIndex) ?: section.tasks.firstOrNull()
 
-    DaylightProfilePage(modifier = Modifier, topPadding = DsSpace.lg) {
-        // Quiet exam chrome: section progress + honest exam clock.
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
+    Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = 22.dp, vertical = 16.dp)) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text(
                 text = "TEIL ${sectionIndex + 1}/${paper.sections.size} · ${section.kind.labelDe.uppercase()}",
-                style = com.example.ui.ds.DaylightLabel,
-                color = palette.accentFor(DsMood.PRIMARY),
+                style = DaylightLabel,
+                color = ac.glow,
                 modifier = Modifier.weight(1f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
-            DsMonoValue(
+            Text(
                 text = formatClock(secondsLeftInExam),
-                color = if (secondsLeftInExam < 300) palette.accentFor(DsMood.DANGER) else palette.textSecondary,
+                style = daylightSerif(22.sp).copy(fontWeight = FontWeight.Bold),
+                color = if (secondsLeftInExam < 300) Immersive.Bad else Color.White,
                 modifier = Modifier.testTag("exam_clock")
             )
         }
-
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(4.dp)
-        ) {
+        Spacer(Modifier.height(12.dp))
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
             for (i in 0 until 4) {
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(5.dp)
-                        .clip(RoundedCornerShape(3.dp))
-                        .background(
-                            if (i <= sectionIndex) com.example.ui.ds.DaylightColors.Cream
-                            else com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.18f)
-                        )
-                )
+                Box(Modifier.weight(1f).height(6.dp).clip(RoundedCornerShape(3.dp)).background(Color.White.copy(alpha = 0.14f))) {
+                    if (i <= sectionIndex) Box(Modifier.fillMaxWidth().fillMaxHeight().background(Brush.horizontalGradient(listOf(ac.glow, Color.White))))
+                }
             }
         }
+        Spacer(Modifier.height(20.dp))
 
         if (task == null) {
             // S-05 empty state: no tasks in this section.
             Text(
                 text = "Für diesen Abschnitt liegen keine Aufgaben vor.",
-                style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
-                color = palette.textSecondary
+                style = SimBody,
+                color = Color.White.copy(alpha = 0.8f)
             )
         } else {
             when (task) {
             is ExamSimulationEngine.ExamTask.ReadingProbes -> ReadingProbesTask(
                 task = task,
                 choices = readingChoices,
-                onChoice = onReadingChoice
+                onChoice = onReadingChoice,
+                ac = ac
             )
 
             is ExamSimulationEngine.ExamTask.ListeningGaps -> ListeningGapsTask(
                 task = task,
                 gapAnswers = gapAnswers,
-                onGapAnswer = onGapAnswer
+                onGapAnswer = onGapAnswer,
+                ac = ac
             )
 
             is ExamSimulationEngine.ExamTask.ListeningProbes -> ReadingProbesTask(
@@ -439,7 +424,8 @@ private fun ExamSectionRunner(
                     items = task.items
                 ),
                 choices = readingChoices,
-                onChoice = onReadingChoice
+                onChoice = onReadingChoice,
+                ac = ac
             )
 
             is ExamSimulationEngine.ExamTask.WritingTask -> WritingExamTask(
@@ -448,41 +434,35 @@ private fun ExamSectionRunner(
                 onDraftChange = { onEssayChange(task.id, it) },
                 feedback = writingFeedback[task.id],
                 onRequestFeedback = onRequestWritingFeedback,
-                onFeedback = { onFeedbackReceived(task.id, it) }
+                onFeedback = { onFeedbackReceived(task.id, it) },
+                ac = ac
             )
 
             is ExamSimulationEngine.ExamTask.SpeakingTask -> SpeakingExamTask(
                 task = task,
                 transcript = spokenTranscripts[task.id].orEmpty(),
-                onTranscript = { onSpokenTranscript(task.id, it) }
+                onTranscript = { onSpokenTranscript(task.id, it) },
+                ac = ac
             )
             }
         }
 
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(DsSpace.md),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
+        Spacer(Modifier.height(20.dp))
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
             if (taskIndex > 0) {
-                DsGhostAction(
-                    text = "Zurück",
-                    onClick = { taskIndex -= 1 },
-                    modifier = Modifier.weight(1f)
-                )
+                ImmersiveButton("Zurück", { taskIndex -= 1 }, "exam_prev", Modifier.weight(1f), primary = false, accent = ac)
             }
-            DsGlowButton(
+            ImmersiveButton(
                 text = if (taskIndex < section.tasks.size - 1) "Weiter" else nextSectionLabel(paper, sectionIndex),
-                onClick = {
-                    if (taskIndex < section.tasks.size - 1) taskIndex += 1 else onNextSection()
-                },
-                mood = DsMood.GOLD,
-                enabled = true,
-                testTag = "exam_next",
-                modifier = Modifier.weight(1.4f)
+                onClick = { if (taskIndex < section.tasks.size - 1) taskIndex += 1 else onNextSection() },
+                tag = "exam_next",
+                modifier = Modifier.weight(1.4f),
+                accent = ac
             )
         }
-        DsGhostAction(text = "Prüfung abgeben", onClick = onHandInEarly)
+        Spacer(Modifier.height(10.dp))
+        ImmersiveButton("Prüfung abgeben", onHandInEarly, "exam_hand_in", primary = false, accent = ac)
+        Spacer(Modifier.height(24.dp))
     }
 }
 
@@ -500,73 +480,27 @@ private fun formatClock(seconds: Int): String {
 private fun ReadingProbesTask(
     task: ExamSimulationEngine.ExamTask.ReadingProbes,
     choices: Map<String, Int>,
-    onChoice: (String, Int) -> Unit
+    onChoice: (String, Int) -> Unit,
+    ac: SkillAccent
 ) {
-    val palette = daylightNightPalette(LocalVibePalette.current)
-    Column(verticalArrangement = Arrangement.spacedBy(DsSpace.lg)) {
+    Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
         if (task.passageTextDe != null) {
-            DaylightCard {
-                Text(
-                    text = task.passageTitleDe,
-                    style = MaterialTheme.typography.titleMedium,
-                    color = palette.textPrimary
-                )
-                // The passage IS the page: serif long-form, generous leading.
-                Text(
-                    text = task.passageTextDe.orEmpty(),
-                    style = com.example.ui.ds.daylightSerif(22.sp),
-                    color = palette.textPrimary,
-                    modifier = Modifier.testTag("exam_passage")
-                )
-            }
+            com.example.ui.ds.ExamPassagePanel(task.passageTextDe.orEmpty(), ac, title = task.passageTitleDe)
         } else {
-            Text(
-                text = task.passageTitleDe,
-                style = MaterialTheme.typography.titleMedium,
-                color = palette.textPrimary
-            )
+            Text(task.passageTitleDe, style = SimBody.copy(fontWeight = FontWeight.SemiBold), color = Color.White)
         }
 
         task.items.forEachIndexed { itemIndex, item ->
-            DaylightCard {
-                Text(
-                    text = "Aufgabe ${itemIndex + 1}",
-                    style = com.example.ui.ds.DaylightLabel,
-                    color = palette.accentFor(DsMood.PRIMARY)
-                )
-                Text(
-                    text = item.promptDe,
-                    style = com.example.ui.ds.daylightSerif(18.sp, lineHeightEm = 1.25f),
-                    color = palette.textPrimary
-                )
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text("Aufgabe ${itemIndex + 1}", style = DaylightLabel, color = ac.glow)
+                Text(item.promptDe, style = daylightSerif(20.sp, lineHeightEm = 1.25f), color = Color.White)
                 item.options.forEachIndexed { optionIndex, option ->
                     val selected = choices[item.id] == optionIndex
-                    val optShape = RoundedCornerShape(20.dp)
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(optShape)
-                            .background(
-                                if (selected) com.example.ui.ds.DaylightColors.Cream
-                                else com.example.ui.ds.DaylightColors.Night.copy(alpha = 0.45f)
-                            )
-                            .border(1.dp, if (selected) com.example.ui.ds.DaylightColors.Cream else com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.25f), optShape)
-                            .clickable { onChoice(item.id, optionIndex) }
-                            .padding(horizontal = 14.dp, vertical = DsSpace.md),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            text = "${'A' + optionIndex}",
-                            style = com.example.ui.ds.DaylightLabel,
-                            color = if (selected) com.example.ui.ds.DaylightColors.Ink else com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.7f)
-                        )
-                        Spacer(Modifier.width(10.dp))
-                        Text(
-                            text = option,
-                            style = com.example.ui.ds.daylightSerif(18.sp, lineHeightEm = 1.25f),
-                            color = if (selected) com.example.ui.ds.DaylightColors.Ink else com.example.ui.ds.DaylightColors.Ivory
-                        )
-                    }
+                    GlassTile(
+                        "${'A' + optionIndex}", option,
+                        if (selected) GlassState.Selected else GlassState.Idle,
+                        ac, { onChoice(item.id, optionIndex) }, "exam_sim_opt_${item.id}_$optionIndex"
+                    )
                 }
             }
         }
@@ -577,9 +511,9 @@ private fun ReadingProbesTask(
 private fun ListeningGapsTask(
     task: ExamSimulationEngine.ExamTask.ListeningGaps,
     gapAnswers: Map<String, String>,
-    onGapAnswer: (String, String) -> Unit
+    onGapAnswer: (String, String) -> Unit,
+    ac: SkillAccent
 ) {
-    val palette = daylightNightPalette(LocalVibePalette.current)
     val audio = com.example.audio.rememberHybridC1AudioController()
     val transcript = task.transcriptNoteDe.trim()
     var showTranscript by remember(task.id) { mutableStateOf(false) }
@@ -589,76 +523,63 @@ private fun ListeningGapsTask(
         onDispose { audio.stop() }
     }
 
-    Column(verticalArrangement = Arrangement.spacedBy(DsSpace.lg)) {
-        DaylightCard {
-            Text(
-                text = task.sourceTitleDe,
-                style = MaterialTheme.typography.titleMedium,
-                color = palette.textPrimary
-            )
+    Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
+        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(Immersive.Glass).padding(20.dp)) {
+            Text(task.sourceTitleDe, style = SimBody.copy(fontWeight = FontWeight.SemiBold), color = Color.White)
+            Spacer(Modifier.height(8.dp))
             Text(
                 text = "Hör dir den Beitrag an (KI-generiertes Hörbeispiel) und setze die Lücken ein. Falls keine Stimme verfügbar ist, lies den Beitrag einmal laut mit, dann schreib die fehlenden Wörter aus dem Gedächtnis.",
-                style = com.example.ui.ds.daylightSerif(18.sp),
-                color = palette.textSecondary
+                style = daylightSerif(18.sp, lineHeightEm = 1.4f),
+                color = Color.White.copy(alpha = 0.85f)
             )
             if (transcript.isNotEmpty()) {
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
-                    modifier = Modifier.padding(top = DsSpace.sm)
-                ) {
-                    DsGlowButton(
+                Spacer(Modifier.height(12.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    ImmersiveButton(
                         text = when {
                             audio.isLoading -> "Beitrag wird vorbereitet …"
                             audio.isPlaying -> "Stopp"
                             else -> "Beitrag abspielen"
                         },
                         onClick = { audio.speakMissionTranscript(transcript, task.id) },
+                        tag = "exam_gap_play",
+                        modifier = Modifier.weight(1f),
+                        primary = false,
+                        accent = ac,
                         enabled = !audio.isLoading || audio.isPlaying
                     )
-                    DsGlowButton(
+                    ImmersiveButton(
                         text = if (showTranscript) "Schriftbild ausblenden" else "Schriftbild zeigen",
                         onClick = { showTranscript = !showTranscript },
-                        enabled = true
+                        tag = "exam_gap_transcript_toggle",
+                        modifier = Modifier.weight(1f),
+                        primary = false,
+                        accent = ac
                     )
                 }
                 audio.errorMessage?.let { msg ->
-                    Text(
-                        text = msg,
-                        style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
-                        color = palette.accentFor(DsMood.DANGER)
-                    )
+                    Spacer(Modifier.height(8.dp))
+                    Text(msg, style = SimBody, color = Immersive.Bad)
                 }
                 if (showTranscript) {
-                    Text(
-                        text = transcript,
-                        style = com.example.ui.ds.daylightSerif(22.sp),
-                        color = palette.textSecondary,
-                        modifier = Modifier.padding(top = DsSpace.sm)
-                    )
+                    Spacer(Modifier.height(10.dp))
+                    Text(transcript, style = daylightSerif(20.sp, lineHeightEm = 1.4f), color = Color.White.copy(alpha = 0.9f))
                 }
             }
         }
         task.gaps.forEach { gap ->
-            DaylightCard {
-                Text(
-                    text = "Lücke ${gap.turnIndex + 1}",
-                    style = com.example.ui.ds.DaylightLabel,
-                    color = palette.accentFor(DsMood.PRIMARY)
-                )
-                Text(
-                    text = gap.maskedLine,
-                    style = com.example.ui.ds.daylightSerif(22.sp),
-                    color = palette.textPrimary
-                )
-                OutlinedTextField(
+            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(Immersive.Glass).padding(20.dp)) {
+                Text("Lücke ${gap.turnIndex + 1}", style = DaylightLabel, color = ac.glow)
+                Spacer(Modifier.height(6.dp))
+                Text(gap.maskedLine, style = daylightSerif(20.sp, lineHeightEm = 1.35f), color = Color.White)
+                Spacer(Modifier.height(10.dp))
+                SimInput(
                     value = gapAnswers[ExamSimulationEngine.gapKey(task.id, gap.turnIndex)].orEmpty(),
-                    onValueChange = { onGapAnswer(ExamSimulationEngine.gapKey(task.id, gap.turnIndex), it) },
-                    label = { Text("Fehlende Wörter") },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("exam_gap_${gap.turnIndex}"),
-                    singleLine = true
-                )
+                    placeholder = "Fehlende Wörter",
+                    tag = "exam_gap_${gap.turnIndex}",
+                    minHeight = 52,
+                    accent = ac
+                ) { onGapAnswer(ExamSimulationEngine.gapKey(task.id, gap.turnIndex), it) }
             }
         }
     }
@@ -671,75 +592,53 @@ private fun WritingExamTask(
     onDraftChange: (String) -> Unit,
     feedback: WritingFeedbackEngine.WritingFeedback?,
     onRequestFeedback: ((String, String, (WritingFeedbackEngine.WritingFeedback) -> Unit) -> Unit)?,
-    onFeedback: (WritingFeedbackEngine.WritingFeedback) -> Unit
+    onFeedback: (WritingFeedbackEngine.WritingFeedback) -> Unit,
+    ac: SkillAccent
 ) {
-    val palette = daylightNightPalette(LocalVibePalette.current)
-    Column(verticalArrangement = Arrangement.spacedBy(DsSpace.lg)) {
-        DaylightCard {
-            Text(
-                text = "Schreiben · ${task.prompt.goethePart}",
-                style = com.example.ui.ds.DaylightLabel,
-                color = palette.accentFor(DsMood.PRIMARY)
-            )
-            Text(
-                text = task.prompt.topic,
-                style = MaterialTheme.typography.titleMedium,
-                color = palette.textPrimary
-            )
-            Text(
-                text = task.prompt.promptDe,
-                style = com.example.ui.ds.daylightSerif(22.sp),
-                color = palette.textSecondary
-            )
+    Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
+        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(Immersive.Glass).padding(20.dp)) {
+            Text("Schreiben · ${task.prompt.goethePart}", style = DaylightLabel, color = ac.glow)
+            Spacer(Modifier.height(6.dp))
+            Text(task.prompt.topic, style = SimBody.copy(fontWeight = FontWeight.SemiBold), color = Color.White)
+            Spacer(Modifier.height(8.dp))
+            Text(task.prompt.promptDe, style = daylightSerif(20.sp, lineHeightEm = 1.4f), color = Color.White.copy(alpha = 0.85f))
         }
-        OutlinedTextField(
+        val words = draft.split(Regex("\\s+")).count { it.isNotBlank() }
+        SimInput(
             value = draft,
-            onValueChange = onDraftChange,
-            label = { Text("Dein Text (mindestens 220 Wörter empfohlen)") },
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(220.dp)
-                .testTag("exam_essay"),
-            supportingText = {
-                val words = draft.split(Regex("\\s+")).count { it.isNotBlank() }
-                Text("$words Wörter")
-            }
+            placeholder = "Dein Text (mindestens 220 Wörter empfohlen)",
+            tag = "exam_essay",
+            minHeight = 220,
+            accent = ac,
+            onChange = onDraftChange
         )
+        Text("$words Wörter", style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 14.sp), color = Color.White.copy(alpha = 0.7f))
         if (onRequestFeedback != null) {
-            DsGlowButton(
+            ImmersiveButton(
                 text = if (feedback == null) "Bewerten lassen" else "Neu bewerten",
-                onClick = {
-                    onRequestFeedback(task.prompt.id, draft) { fb -> onFeedback(fb) }
-                },
-                mood = DsMood.SECONDARY,
-                enabled = draft.split(Regex("\\s+")).count { it.isNotBlank() } >= 40,
-                testTag = "exam_writing_evaluate"
+                onClick = { onRequestFeedback(task.prompt.id, draft) { fb -> onFeedback(fb) } },
+                tag = "exam_writing_evaluate",
+                accent = ac,
+                enabled = words >= 40
             )
         }
         feedback?.let { fb ->
-            DaylightCard {
+            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(Immersive.Glass).padding(20.dp)) {
                 // §3.5 (29 Nov 2026, W6a, P6): the % is no longer the headline.
                 // The rubric dimensions below ARE the split the data supports;
                 // the total is a quiet orientation line, not a grade.
+                Text("Bewertung nach Rubrik", style = SimBody.copy(fontWeight = FontWeight.SemiBold), color = Color.White)
+                Spacer(Modifier.height(4.dp))
                 Text(
-                    text = "Bewertung nach Rubrik",
-                    style = MaterialTheme.typography.titleSmall,
-                    color = palette.textPrimary
+                    "Gesamt: ${fb.overallPercent} % — Orientierung, keine Note",
+                    style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 14.sp),
+                    color = Color.White.copy(alpha = 0.7f)
                 )
-                Text(
-                    text = "Gesamt: ${fb.overallPercent} % — Orientierung, keine Note",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = palette.textSecondary
-                )
+                Spacer(Modifier.height(10.dp))
                 fb.dimensions.forEach { dim ->
-                    Row(modifier = Modifier.fillMaxWidth()) {
-                        Text(
-                            text = dim.dimension,
-                            style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
-                            color = palette.textSecondary,
-                            modifier = Modifier.weight(1f)
-                        )
-                        DsMonoValue(text = "${dim.score}", color = palette.textPrimary)
+                    Row(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+                        Text(dim.dimension, style = SimBody, color = Color.White.copy(alpha = 0.85f), modifier = Modifier.weight(1f))
+                        Text("${dim.score}", style = SimBody.copy(fontWeight = FontWeight.SemiBold), color = Color.White)
                     }
                 }
             }
@@ -751,46 +650,33 @@ private fun WritingExamTask(
 private fun SpeakingExamTask(
     task: ExamSimulationEngine.ExamTask.SpeakingTask,
     transcript: String,
-    onTranscript: (String) -> Unit
+    onTranscript: (String) -> Unit,
+    ac: SkillAccent
 ) {
-    val palette = daylightNightPalette(LocalVibePalette.current)
-    Column(verticalArrangement = Arrangement.spacedBy(DsSpace.lg)) {
-        DaylightCard {
-            Text(
-                text = "Sprechen · ${task.scenario.format}",
-                style = com.example.ui.ds.DaylightLabel,
-                color = palette.accentFor(DsMood.PRIMARY)
-            )
-            Text(
-                text = task.scenario.topic,
-                style = MaterialTheme.typography.titleMedium,
-                color = palette.textPrimary
-            )
-            Text(
-                text = task.scenario.promptDe,
-                style = com.example.ui.ds.daylightSerif(22.sp),
-                color = palette.textSecondary
-            )
+    Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
+        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(Immersive.Glass).padding(20.dp)) {
+            Text("Sprechen · ${task.scenario.format}", style = DaylightLabel, color = ac.glow)
+            Spacer(Modifier.height(6.dp))
+            Text(task.scenario.topic, style = SimBody.copy(fontWeight = FontWeight.SemiBold), color = Color.White)
+            Spacer(Modifier.height(8.dp))
+            Text(task.scenario.promptDe, style = daylightSerif(20.sp, lineHeightEm = 1.4f), color = Color.White.copy(alpha = 0.85f))
         }
-        DaylightCard {
+        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(Immersive.Glass).padding(20.dp)) {
+            Text("Dein Beitrag (Transkript)", style = SimBody.copy(fontWeight = FontWeight.SemiBold), color = Color.White)
+            Spacer(Modifier.height(6.dp))
             Text(
-                text = "Dein Beitrag (Transkript)",
-                style = MaterialTheme.typography.titleSmall,
-                color = palette.textPrimary
+                "Sprich laut, notiere dann deine Kernaussagen. Bewertet werden Wortabdeckung und Wendungen.",
+                style = daylightSerif(18.sp, lineHeightEm = 1.4f),
+                color = Color.White.copy(alpha = 0.85f)
             )
-            Text(
-                text = "Sprich laut, notiere dann deine Kernaussagen. Bewertet werden Wortabdeckung und Wendungen.",
-                style = com.example.ui.ds.daylightSerif(18.sp, lineHeightEm = 1.4f),
-                color = palette.textSecondary
-            )
-            OutlinedTextField(
+            Spacer(Modifier.height(10.dp))
+            SimInput(
                 value = transcript,
-                onValueChange = onTranscript,
-                label = { Text("Was du gesagt hast") },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(140.dp)
-                    .testTag("exam_speaking_transcript")
+                placeholder = "Was du gesagt hast",
+                tag = "exam_speaking_transcript",
+                minHeight = 140,
+                accent = ac,
+                onChange = onTranscript
             )
         }
     }
@@ -803,103 +689,80 @@ private fun ExamReportScreen(
     pillarReadiness: List<PillarReadiness>,
     onBack: () -> Unit
 ) {
-    val palette = daylightNightPalette(LocalVibePalette.current)
+    val ac = SkillAccent.Pruefung
     val report = remember(paper, answers) {
         ExamSimulationEngine.buildReport(paper, answers, pillarReadiness)
     }
 
-    DaylightProfilePage(modifier = Modifier) {
-        DaylightProfileHeader(kicker = "Prüfungsbericht", title = "Bericht", subtitle = null)
-        // §3.5 (29 Nov 2026, W6a, P6): the exam is a formal instrument, and
-        // the report is one too. The total % is demoted from a displayMedium
-        // headline on a gold-trimmed plate to a quiet line; the report leads
-        // with the BAND (the formal verdict, in words) and splits by section
-        // with the weakest dimension first — that is the concept-level
-        // reading the data supports. The full four-concept split (§3.5
-        // Sprechen) is NOT available here: ExamReport carries only
-        // total/band/sections/recommendations, so Sprechen/Hören/Lesen have
-        // no per-concept data and none is invented (open). The one place the
-        // data DOES support a dimension split is Schreiben: the per-task
-        // writing feedback in `answers` carries rubric dimensions, rendered
-        // below under "Schreiben nach Rubrik".
+    if (report.totalScorePercent >= 80) ConfettiLayer(ac)
+
+    Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = 22.dp, vertical = 16.dp)) {
+        Spacer(Modifier.height(8.dp))
+        Text("PRÜFUNGSBERICHT", style = DaylightLabel, color = ac.glow)
+        Spacer(Modifier.height(14.dp))
+        SkillScene(SceneKind.Pruefung, ac, Modifier.fillMaxWidth().height(120.dp))
+        Spacer(Modifier.height(14.dp))
+        // §3.5 (29 Nov 2026, W6a, P6): the report leads with the BAND (the formal verdict, in
+        // words); the total % stays a quiet orientation line. The per-concept split is NOT
+        // available outside Schreiben and none is invented (open).
+        Text("Band ${report.band}", style = daylightSerif(34.sp, italic = true), color = Color.White)
+        Spacer(Modifier.height(6.dp))
+        Text(report.bandDescriptor, style = daylightSerif(22.sp, italic = true), color = Color.White.copy(alpha = 0.85f))
+        Spacer(Modifier.height(10.dp))
         Text(
-            text = "Band ${report.band}",
-            style = com.example.ui.ds.daylightSerif(30.sp, italic = true),
-            color = palette.textPrimary
-        )
-        Text(
-            text = report.bandDescriptor,
-            style = com.example.ui.ds.daylightSerif(22.sp, italic = true),
-            color = palette.textSecondary
-        )
-        DsMonoValue(
-            text = "Gesamt: ${report.totalScorePercent} % · Orientierung, keine Note",
-            color = palette.textSecondary,
+            "Gesamt: ${report.totalScorePercent} % · Orientierung, keine Note",
+            style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.SemiBold, fontSize = 14.sp),
+            color = Color.White.copy(alpha = 0.8f),
             modifier = Modifier.testTag("exam_total_score")
         )
-        Text(
-            text = report.disclaimerDe,
-            style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
-            color = palette.textSecondary
-        )
+        Spacer(Modifier.height(10.dp))
+        Text(report.disclaimerDe, style = SimBody, color = Color.White.copy(alpha = 0.8f))
+        Spacer(Modifier.height(22.dp))
 
-        DaylightSectionHeader(title = "Teilbewertungen")
-        report.sectionResults.forEach { result ->
-            DaylightCard {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = result.kind.labelDe,
-                        style = MaterialTheme.typography.titleMedium,
-                        color = palette.textPrimary,
-                        modifier = Modifier.weight(1f)
-                    )
-                    DsMonoValue(
-                        text = if (result.evaluated) "${result.scorePercent} %" else "—",
-                        color = if (result.evaluated) palette.accentFor(DsMood.SUCCESS) else palette.textSecondary,
-                        modifier = Modifier.testTag("exam_score_${result.kind.name.lowercase()}")
-                    )
+        Text("TEILBEWERTUNGEN", style = DaylightLabel, color = Color.White.copy(alpha = 0.7f))
+        Spacer(Modifier.height(10.dp))
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            report.sectionResults.forEach { result ->
+                Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Immersive.Glass).padding(18.dp)) {
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        Text(result.kind.labelDe, style = SimBody.copy(fontWeight = FontWeight.SemiBold), color = Color.White, modifier = Modifier.weight(1f))
+                        Text(
+                            text = if (result.evaluated) "${result.scorePercent} %" else "—",
+                            style = daylightSerif(22.sp).copy(fontWeight = FontWeight.Bold),
+                            color = if (result.evaluated) Immersive.Good else Color.White.copy(alpha = 0.6f),
+                            modifier = Modifier.testTag("exam_score_${result.kind.name.lowercase()}")
+                        )
+                    }
+                    if (result.weakestDimension != null) {
+                        Spacer(Modifier.height(4.dp))
+                        Text("Schwachdimension: ${result.weakestDimension}", style = SimBody, color = Immersive.Bad)
+                    }
+                    Spacer(Modifier.height(6.dp))
+                    Text(result.detailDe, style = daylightSerif(18.sp, lineHeightEm = 1.4f), color = Color.White.copy(alpha = 0.85f))
                 }
-                if (result.weakestDimension != null) {
-                    Text(
-                        text = "Schwachdimension: ${result.weakestDimension}",
-                        style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
-                        color = palette.accentFor(DsMood.DANGER)
-                    )
-                }
-                Text(
-                    text = result.detailDe,
-                    style = com.example.ui.ds.daylightSerif(18.sp, lineHeightEm = 1.4f),
-                    color = palette.textSecondary
-                )
             }
         }
 
         if (answers.writingFeedback.isNotEmpty()) {
-            DaylightSectionHeader(title = "Schreiben nach Rubrik")
-            answers.writingFeedback.forEach { (_, fb) ->
-                DaylightCard {
-                    Text(
-                        text = "Rubrikdimensionen",
-                        style = MaterialTheme.typography.titleSmall,
-                        color = palette.textPrimary
-                    )
-                    Text(
-                        text = "Gesamt: ${fb.overallPercent} % — Orientierung, keine Note",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = palette.textSecondary
-                    )
-                    fb.dimensions.forEach { dim ->
-                        Row(modifier = Modifier.fillMaxWidth()) {
-                            Text(
-                                text = dim.dimension,
-                                style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
-                                color = palette.textSecondary,
-                                modifier = Modifier.weight(1f)
-                            )
-                            DsMonoValue(text = "${dim.score}", color = palette.textPrimary)
+            Spacer(Modifier.height(22.dp))
+            Text("SCHREIBEN NACH RUBRIK", style = DaylightLabel, color = Color.White.copy(alpha = 0.7f))
+            Spacer(Modifier.height(10.dp))
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                answers.writingFeedback.forEach { (_, fb) ->
+                    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Immersive.Glass).padding(18.dp)) {
+                        Text("Rubrikdimensionen", style = SimBody.copy(fontWeight = FontWeight.SemiBold), color = Color.White)
+                        Spacer(Modifier.height(4.dp))
+                        Text(
+                            "Gesamt: ${fb.overallPercent} % — Orientierung, keine Note",
+                            style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 14.sp),
+                            color = Color.White.copy(alpha = 0.7f)
+                        )
+                        Spacer(Modifier.height(10.dp))
+                        fb.dimensions.forEach { dim ->
+                            Row(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+                                Text(dim.dimension, style = SimBody, color = Color.White.copy(alpha = 0.85f), modifier = Modifier.weight(1f))
+                                Text("${dim.score}", style = SimBody.copy(fontWeight = FontWeight.SemiBold), color = Color.White)
+                            }
                         }
                     }
                 }
@@ -907,18 +770,19 @@ private fun ExamReportScreen(
         }
 
         if (report.recommendationsDe.isNotEmpty()) {
-            DaylightSectionHeader(title = "Nächste Schritte")
-            DaylightCard {
+            Spacer(Modifier.height(22.dp))
+            Text("NÄCHSTE SCHRITTE", style = DaylightLabel, color = Color.White.copy(alpha = 0.7f))
+            Spacer(Modifier.height(10.dp))
+            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Immersive.Glass).padding(18.dp)) {
                 report.recommendationsDe.forEach { rec ->
-                    Text(
-                        text = "· $rec",
-                        style = com.example.ui.ds.daylightSerif(22.sp),
-                        color = palette.textPrimary
-                    )
+                    Text("· $rec", style = daylightSerif(20.sp, lineHeightEm = 1.4f), color = Color.White)
+                    Spacer(Modifier.height(6.dp))
                 }
             }
         }
 
-        DsGlowButton(text = "Zurück zum Coach", onClick = onBack, mood = DsMood.GOLD)
+        Spacer(Modifier.height(22.dp))
+        ImmersiveButton("Zurück zum Coach", onBack, "exam_report_back", accent = ac)
+        Spacer(Modifier.height(28.dp))
     }
 }

@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.ds.GlassPanel
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -48,11 +49,11 @@ fun ReviewForecastScreen(
         onBack = onBack,
         modifier = modifier,
     ) {
-        DaylightCard {
+        GlassPanel {
             Text(
                 text = "HEUTE · GESPEICHERTE WÖRTER",
                 style = MaterialTheme.typography.labelSmall,
-                color = DaylightColors.Cream.copy(alpha = 0.85f),
+                color = DaylightColors.Cream,
             )
             Text(
                 text = "${forecast.dueToday} fällig",
@@ -62,7 +63,7 @@ fun ReviewForecastScreen(
             Text(
                 text = "Diese Woche insgesamt ${forecast.weekTotal}. Ein ruhiges Tempo wären ${forecast.suggestedDailyPace} pro Tag.",
                 style = MaterialTheme.typography.bodyMedium,
-                color = DaylightColors.Ivory.copy(alpha = 0.72f),
+                color = DaylightColors.Ivory.copy(alpha = 0.92f),
             )
         }
 
@@ -74,11 +75,11 @@ fun ReviewForecastScreen(
             )
         }
 
-        DaylightCard {
+        GlassPanel {
             Text(
                 text = "7-TAGE-BLICK",
                 style = MaterialTheme.typography.labelSmall,
-                color = DaylightColors.Cream.copy(alpha = 0.85f),
+                color = DaylightColors.Cream,
             )
             val maxCount = (forecast.days.maxOfOrNull { it.dueCount } ?: 0).coerceAtLeast(1)
             forecast.days.forEach { day ->
@@ -90,7 +91,7 @@ fun ReviewForecastScreen(
                     Text(
                         text = dayLabel(day.dayOffset),
                         style = MaterialTheme.typography.labelMedium,
-                        color = DaylightColors.Ivory.copy(alpha = 0.72f),
+                        color = DaylightColors.Ivory.copy(alpha = 0.92f),
                         modifier = Modifier.width(52.dp),
                     )
                     Box(

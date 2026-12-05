@@ -164,7 +164,9 @@ class AiTrainingInteractionTest {
         }
         // De-text redesign (29 Nov 2026): the tutor field is the learner's
         // answer box, not a chat input; its placeholder and button changed.
+        compose.onNodeWithText("Deine Antwort …").performScrollTo()
         compose.onNodeWithText("Deine Antwort …").performTextInput("Warum Genitiv hier?")
+        compose.onNodeWithText("Antworten").performScrollTo()
         compose.onNodeWithText("Antworten").performClick()
         compose.runOnIdle { assertEquals(listOf("Warum Genitiv hier?"), asked) }
     }
@@ -309,7 +311,9 @@ class AiTrainingInteractionTest {
                 )
             }
         }
+        compose.onNodeWithText("Hörverstehen").performScrollTo()
         compose.onNodeWithText("Hörverstehen").assertIsDisplayed()
+        compose.onNodeWithText("Anhören").performScrollTo()
         compose.onNodeWithText("Anhören").assertIsDisplayed()
         compose.onNodeWithText("Guten Morgen, liebe Zuhörerinnen und Zuhörer.").assertDoesNotExist()
         compose.onNodeWithTag("listening_play").performScrollTo().performClick()
@@ -340,7 +344,9 @@ class AiTrainingInteractionTest {
                 )
             }
         }
+        compose.onNodeWithText("eine ___ Entscheidung").performScrollTo()
         compose.onNodeWithText("eine ___ Entscheidung").assertIsDisplayed()
+        compose.onNodeWithText("Welches Adjektiv passt?").performScrollTo()
         compose.onNodeWithText("Welches Adjektiv passt?").assertIsDisplayed()
     }
 }

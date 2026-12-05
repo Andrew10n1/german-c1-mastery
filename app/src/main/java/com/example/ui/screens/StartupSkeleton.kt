@@ -15,62 +15,43 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.example.ui.ds.DsSpace
-import com.example.ui.theme.LocalVibePalette
-import androidx.compose.runtime.getValue
+import com.example.ui.ds.Immersive
+import com.example.ui.ds.SkillAccent
 
 /**
- * Shown while the controller state is still being built (first build plus
- * debounce). Mirrors the home layout (header, hero card, three rows) so the
- * first real frame replaces it without a jump. Skeleton, no spinner, no copy.
+ * Startup skeleton on the Immersive night stage (4 Dec 2026, worker 4; UNCOMPILED). Same layout as
+ * before (header, hero, three rows) so the first real frame does not jump; glass bars breathe on
+ * the deep gradient instead of flat grey. Tag unchanged: startup_skeleton. Drops the palette import.
  */
 @Composable
 fun AppStartupSkeleton(modifier: Modifier = Modifier) {
-    val palette = LocalVibePalette.current
+    val accent = SkillAccent.Lesen
     val transition = rememberInfiniteTransition(label = "startupSkeleton")
-    val animatedPulse by transition.animateFloat(
-        initialValue = 0.45f,
-        targetValue = 0.9f,
-        animationSpec = infiniteRepeatable(tween(900), RepeatMode.Reverse),
-        label = "pulse"
-    )
-    // The first frame in the app is decorative motion; under reduced motion the
-    // bars hold one readable alpha instead of breathing.
-    val pulse = animatedPulse
+    val pulse by transition.animateFloat(0.45f, 1f, infiniteRepeatable(tween(900), RepeatMode.Reverse), label = "pulse")
 
     @Composable
-    // No token (28 Nov 2026): default 8.dp equals smallRadiusDp, but a Dp parameter default cannot read the palette.
-    fun Bar(fraction: Float, height: Dp, radius: Dp = 8.dp) {
-        Box(
-            modifier = Modifier
-                .fillMaxWidth(fraction)
-                .height(height)
-                .alpha(pulse)
-                .clip(RoundedCornerShape(radius))
-                .background(palette.elevatedSurface)
-        )
+    fun Bar(fraction: Float, height: Dp, radius: Dp = 12.dp) {
+        Box(Modifier.fillMaxWidth(fraction).height(height).alpha(pulse).clip(RoundedCornerShape(radius)).background(Immersive.Glass))
     }
 
     Column(
-        verticalArrangement = Arrangement.spacedBy(DsSpace.md),
-        modifier = modifier
-            .fillMaxSize()
-            .background(palette.canvasBg)
-            .padding(DsSpace.md)
-            .testTag("startup_skeleton")
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+        modifier = modifier.fillMaxSize()
+            .background(Brush.verticalGradient(listOf(accent.deep.copy(alpha = 0.9f), Immersive.Base), endY = 1400f))
+            .padding(22.dp).testTag("startup_skeleton")
     ) {
         Bar(0.4f, 14.dp)
         Bar(0.75f, 32.dp)
-        // No radius token (28 Nov 2026): 20.dp / 16.dp are these bars' own radii (180.dp hero bar / 64.dp bars), not scale steps.
-        Bar(1f, 180.dp, radius = 20.dp)
-        repeat(3) {
-            Bar(1f, 64.dp, radius = 16.dp)
-        }
+        Bar(1f, 180.dp, radius = 28.dp)
+        repeat(3) { Bar(1f, 64.dp, radius = 24.dp) }
     }
 }

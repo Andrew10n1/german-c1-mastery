@@ -58,7 +58,7 @@ fun EditorialSectionHeader(
 ) {
     val palette = LocalVibePalette.current
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Text(text = kicker, style = DsKickerStyle, color = palette.goldAccent, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(text = kicker, style = DsKickerStyle, color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.88f), maxLines = 1, overflow = TextOverflow.Ellipsis)
         Text(
             text = title,
             style = MaterialTheme.typography.headlineSmall.copy(
@@ -116,7 +116,7 @@ fun EditorialStoryCard(
             Text(
                 text = kicker,
                 style = DsKickerStyle,
-                color = palette.goldAccent,
+                color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.88f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )

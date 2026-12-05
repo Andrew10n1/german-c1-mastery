@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
@@ -166,13 +167,20 @@ fun PersonalisationFlow(
             horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             repeat(STAGE_COUNT) { i ->
+                // Worker 3 (4 Dec 2026, UNCOMPILED): 5dp segments, the fill animates in, current stage is brightest.
+                val fill by androidx.compose.animation.core.animateFloatAsState(if (i <= stage) 1f else 0f, tween(500), label = "flow_seg")
                 Box(
                     Modifier
                         .weight(1f)
-                        .height(2.dp)
-                        .clip(RoundedCornerShape(1.dp))
-                        .background(if (i <= stage) b.TextPrimary else b.TextPrimary.copy(alpha = 0.25f))
-                )
+                        .height(5.dp)
+                        .clip(RoundedCornerShape(3.dp))
+                        .background(b.TextPrimary.copy(alpha = 0.22f))
+                ) {
+                    Box(
+                        Modifier.fillMaxWidth(fill).fillMaxHeight()
+                            .background(if (i == stage) b.TextPrimary else b.AccentVioletLight)
+                    )
+                }
             }
         }
     }

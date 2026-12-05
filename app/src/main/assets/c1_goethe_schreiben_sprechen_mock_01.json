@@ -1,0 +1,193 @@
+{
+ "id": "c1_mock_01_schreiben_sprechen",
+ "structure_note": "Aufbau nach Goethe-Zertifikat C1 Modellsatz Vs13_241014",
+ "tasks": [
+  {
+   "task": "Schreiben Aufgabe 1",
+   "format": "Text schreiben nach Vorgabe von 5 Leitpunkten (mindestens 200 Wörter), 20 Punkte",
+   "time_min": 65,
+   "instruction": "Wähle eines der beiden Themen und schreibe eine Stellungnahme zu allen fünf Punkten.",
+   "min_words": 200,
+   "topics": [
+    {
+     "id": 1,
+     "title": "Bedingungsloses Grundeinkommen",
+     "context": "In einem Online-Forum Ihrer Stadt wird über ein bedingungsloses Grundeinkommen diskutiert. Bundespräsident Steinmeier sagte 2018, der Verweis darauf sei zu defensiv, denn Arbeit sei mehr als Einkommen und bedeute Lebensgestaltung und Selbstbestimmung (Quelle: Wikipedia, Bedingungsloses Grundeinkommen, CC BY-SA 4.0, https://de.wikipedia.org/w/index.php?oldid=272067654, sinngemäß).",
+     "task": "Schreiben Sie einen Forumsbeitrag mit einer Stellungnahme zu folgenden Punkten:",
+     "leitpunkte": [
+      "Kurze Beschreibung der Idee eines bedingungslosen Grundeinkommens",
+      "Mögliche Folgen für die Motivation zu arbeiten",
+      "Argumente der Befürworter",
+      "Argumente der Gegner",
+      "Ihre persönliche Meinung und Erfahrungen in Ihrem Land"
+     ]
+    },
+    {
+     "id": 2,
+     "title": "Gentrifizierung",
+     "context": "In Ihrer Stadt steigen die Mieten in einem Stadtteil, weil dort viele neue Cafés und Boutiquen eröffnen. Der Soziologe Andrej Holm kritisiert, dass der Begriff Gentrifizierung in öffentlichen Auseinandersetzungen inflationär gebraucht werde (Quelle: Wikipedia, Gentrifizierung, CC BY-SA 4.0, https://de.wikipedia.org/w/index.php?oldid=272610102, sinngemäß).",
+     "task": "Schreiben Sie einen Leserbrief an die Lokalzeitung mit einer Stellungnahme zu folgenden Punkten:",
+     "leitpunkte": [
+      "Beschreibung der Veränderungen in einem Stadtviertel",
+      "Folgen für die bisherigen Bewohnerinnen und Bewohner",
+      "Chancen, die eine Aufwertung bietet",
+      "Mögliche Maßnahmen der Stadt",
+      "Ihre persönliche Meinung oder Erfahrung"
+     ]
+    }
+   ],
+   "checklist_for_self_assessment": [
+    "Alle fünf Leitpunkte behandelt?",
+    "Aufbau mit Einleitung, Hauptteil, Schluss?",
+    "Konnektoren und Nebensätze (z. B. obwohl, sodass, indem) benutzt?",
+    "Register passend (Forum: sachlich-persönlich; Leserbrief: formell)?",
+    "Mindestens 200 Wörter?"
+   ],
+   "checklist_note": "Eigene Checkliste, nicht die Goethe-Bewertungskriterien (urheberrechtlich geschützt).",
+   "authorship": "Aufgaben und Checkliste geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "task": "Schreiben Aufgabe 2",
+   "format": "formelle E-Mail/Brief mit 10 Lücken, 10 x 0,5 Punkte, ein oder zwei Wörter pro Lücke",
+   "time_min": 15,
+   "instruction": "Marie Keller schreibt zwei Briefe über denselben Vorfall: einen privaten an einen Freund und einen formellen an die Hausverwaltung. Fülle die Lücken im zweiten Brief. Nutze dazu eventuell die Informationen aus dem ersten Brief. Gewertet werden nur völlig korrekte Antworten.",
+   "letter_1": "Lieber Jonas,\n\ndu glaubst nicht, was mir am Samstag passiert ist! Ich hatte mit der Hausverwaltung Brandt einen Besichtigungstermin für die Wohnung in der Karlstraße vereinbart, Samstag um 14 Uhr, und man hatte mir das am Telefon ausdrücklich bestätigt. Als ich pünktlich ankam, wusste vor Ort niemand etwas von dem Termin. Eine Mitarbeiterin sagte nur, der Schlüssel liege bei einem Kollegen, der erst am Montag wieder im Büro sei.\n\nIch bin fast eine Stunde vor dem Haus gestanden und danach wieder nach Hause gefahren, immerhin 45 Kilometer pro Strecke. Bis heute hat sich niemand bei mir entschuldigt. Deshalb schreibe ich jetzt an die Geschäftsleitung und hoffe, dass man mir wenigstens die Fahrtkosten von 38 Euro erstattet.\n\nHerzliche Grüße\nMarie",
+   "letter_2": "An die Hausverwaltung Brandt GmbH, Geschäftsleitung\n\nSehr __(0)__ Damen und Herren,\n\nheute __(01)__ ich mich an Sie, weil ein Besichtigungstermin am vergangenen Samstag nicht stattfinden konnte. Ich hatte mit Ihrer Mitarbeiterin telefonisch einen Termin für 14 Uhr __(02)__, und er wurde mir bestätigt. Zu meiner großen Überraschung wusste vor Ort jedoch niemand __(03)__ diesen Termin.\n\nIch habe fast eine Stunde vergeblich vor dem Haus __(04)__. Dabei habe ich eine Anreise von 45 Kilometern pro Strecke auf mich genommen, und eine Entschuldigung habe ich bis heute __(05)__ erhalten. Ein solcher Umgang mit Kundinnen und Kunden ist für ein Unternehmen Ihrer Größe nicht angemessen.\n\nIch bitte Sie daher, mir die Fahrtkosten in Höhe von 38 Euro zu __(06)__. Außerdem bitte ich __(07)__ eine schriftliche Stellungnahme. __(08)__ Sie mir zudem einen neuen Termin anbieten könnten, wäre ich Ihnen dankbar. Bitte teilen Sie mir mit, bis wann ich mit einer Antwort rechnen __(09)__.\n\nMit freundlichen __(10)__\nMarie Keller",
+   "example": {
+    "gap": 0,
+    "answer": "geehrte"
+   },
+   "items": [
+    {
+     "n": 1,
+     "answer": [
+      "wende"
+     ],
+     "why": "sich an jemanden wenden, 1. Person Singular Präsens"
+    },
+    {
+     "n": 2,
+     "answer": [
+      "vereinbart",
+      "ausgemacht"
+     ],
+     "why": "Termin vereinbaren, Partizip II"
+    },
+    {
+     "n": 3,
+     "answer": [
+      "von"
+     ],
+     "why": "von etwas wissen"
+    },
+    {
+     "n": 4,
+     "answer": [
+      "gewartet",
+      "gestanden"
+     ],
+     "why": "Perfekt, vgl. Brief 1: gestanden"
+    },
+    {
+     "n": 5,
+     "answer": [
+      "nicht"
+     ],
+     "why": "Verneinung des Partizips: bis heute nicht erhalten"
+    },
+    {
+     "n": 6,
+     "answer": [
+      "erstatten",
+      "ersetzen",
+      "zurückzahlen",
+      "überweisen",
+      "rückerstatten"
+     ],
+     "why": "Fahrtkosten erstatten, vgl. Brief 1"
+    },
+    {
+     "n": 7,
+     "answer": [
+      "um"
+     ],
+     "why": "bitten um + Akkusativ"
+    },
+    {
+     "n": 8,
+     "answer": [
+      "Falls",
+      "Wenn",
+      "Sofern"
+     ],
+     "why": "Konditionalsatz mit Verbend, Satzanfang großgeschrieben"
+    },
+    {
+     "n": 9,
+     "answer": [
+      "darf",
+      "kann"
+     ],
+     "why": "mit einer Antwort rechnen dürfen/können, Nebensatz Verbend"
+    },
+    {
+     "n": 10,
+     "answer": [
+      "Grüßen"
+     ],
+     "why": "Grußformel Dativ Plural"
+    }
+   ],
+   "scoring_note": "Rechtschreibfehler im Lösungswort = falsch. Alternativen in 'answer' sind alle akzeptiert.",
+   "authorship": "Briefe und Lösungen geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "task": "Sprechen Aufgabe 1",
+   "format": "Vortrag, ca. 3 bis 4 Minuten, Kandidat/-in 1 und 2 bekommen verschiedene Themen, 5 Inhaltspunkte",
+   "prep_min": 15,
+   "prompts": [
+    {
+     "candidate": 1,
+     "stimulus": "Immer mehr Menschen arbeiten ganz oder teilweise im Homeoffice. Welche Vor- und welche Nachteile sehen Sie darin im Vergleich zur Arbeit im Büro?",
+     "points": [
+      "Beispiele für Homeoffice (eigene Erfahrung?)",
+      "Bedeutung von Homeoffice in Ihrem eigenen Land",
+      "Argumente, die dafür sprechen",
+      "Argumente, die dagegen sprechen",
+      "Ihre persönliche Ansicht in dieser Sache"
+     ]
+    },
+    {
+     "candidate": 2,
+     "stimulus": "Viele Städte wollen die Innenstadt für Autos sperren und mehr Platz für Fußgänger und Radfahrer schaffen. Manche Geschäftsleute und Anwohner sind dagegen.",
+     "points": [
+      "Beispiel für eine autofreie Zone (eigene Erfahrung?)",
+      "Bedeutung des Autos in Ihrem eigenen Land",
+      "Argumente, die für autofreie Innenstädte sprechen",
+      "Argumente, die dagegen sprechen",
+      "Ihre persönliche Ansicht in dieser Sache"
+     ]
+    }
+   ],
+   "authorship": "Aufgaben geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "task": "Sprechen Aufgabe 2",
+   "format": "Gespräch zu zweit, ca. 6 Minuten: Vorschläge vergleichen, widersprechen, gemeinsame Entscheidung",
+   "prep_min": 0,
+   "situation": "Ihre Abteilung bekommt ein Budget für eine Weiterbildung im Team. Sie müssen sich auf einen Vorschlag einigen.",
+   "instruction": "Vergleichen Sie die verschiedenen Vorschläge und begründen Sie Ihren Standpunkt. Widersprechen Sie Ihrem Gesprächspartner / Ihrer Gesprächspartnerin, wenn Sie nicht einverstanden sind. Kommen Sie am Ende zu einer gemeinsamen Lösung.",
+   "options": [
+    "Ein zweitägiges Seminar zu Kommunikation im Team in einem Hotel",
+    "Ein Online-Kurs, den jede Person in ihrer eigenen Zeit macht",
+    "Ein gemeinsamer Besuch einer Fachmesse mit Vorträgen und Workshops"
+   ],
+   "content_points": [
+    "Kosten und Aufwand",
+    "Nutzen für die tägliche Arbeit",
+    "Zeit und Organisation"
+   ],
+   "authorship": "Aufgabe geschrieben von Instinct, nicht von Menschen geprüft"
+  }
+ ]
+}

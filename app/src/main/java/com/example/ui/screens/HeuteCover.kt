@@ -26,6 +26,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -226,7 +227,13 @@ internal fun HeuteCover(
             softWrap = false,
             modifier = Modifier.offset(x = 16.dp, y = 78.dp)
         )
-        DaylightSunArc(modifier = Modifier.offset(y = 250.dp), litSteps = if (nextIndex < 0) 4 else nextIndex + 1)
+        DawnArcScene(
+            modifier = Modifier.offset(y = 190.dp).fillMaxWidth().height(if (coverHeight < 700.dp) 200.dp else 280.dp),
+            litSteps = if (nextIndex < 0) 4 else nextIndex + 1,
+            backdrop = false,
+            // Compact phones: the sun disc sat on the HAMBURG label (render 320dp), so it is hidden there.
+            showSun = coverHeight >= 700.dp
+        )
         // 3 Dec 2026 (lane I): bottom-anchored cluster — location, headline and the glass
         // CTA card flow upward from the bottom edge, so the start button stays visible when
         // the cover is viewport-capped on small phones.
@@ -245,13 +252,30 @@ internal fun HeuteCover(
             Spacer(Modifier.height(8.dp))
             Text(
                 text = headline,
-                style = daylightSerif(21.sp, italic = true),
-                color = ivory.copy(alpha = 0.92f),
+                style = daylightSerif(17.sp, italic = true),
+                color = ivory.copy(alpha = 0.85f),
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
             Spacer(Modifier.height(14.dp))
             Column(modifier = Modifier.fillMaxWidth()) {
+                // Redesign worker 3 (4 Dec 2026, UNCOMPILED): four segments, one per skill light.
+                // Done ones carry the skill colour, the next one is white, the rest stay glass.
+                Row(horizontalArrangement = Arrangement.spacedBy(5.dp), modifier = Modifier.fillMaxWidth().clearAndSetSemantics { }) {
+                    DaylightSkill.entries.forEachIndexed { i, sk ->
+                        val done = sk in skillsDoneToday
+                        Box(
+                            Modifier.weight(1f).height(5.dp).clip(RoundedCornerShape(3.dp)).background(
+                                when {
+                                    done -> androidx.compose.ui.graphics.lerp(sk.color, Color.White, 0.40f)
+                                    i == nextIndex -> Color.White
+                                    else -> Color.White.copy(alpha = 0.16f)
+                                }
+                            )
+                        )
+                    }
+                }
+                Spacer(Modifier.height(10.dp))
                 Text(
                     text = stepLabel.uppercase(),
                     style = DaylightLabel,
@@ -262,9 +286,9 @@ internal fun HeuteCover(
                 Spacer(Modifier.height(8.dp))
                 Text(
                     text = phrase?.german ?: standfirst ?: headline,
-                    style = daylightSerif(28.sp),
+                    style = daylightSerif(28.sp, lineHeightEm = 1.1f),
                     color = ivory,
-                    maxLines = 2,
+                    maxLines = 3,
                     overflow = TextOverflow.Ellipsis
                 )
                 Spacer(Modifier.height(18.dp))
@@ -282,13 +306,16 @@ internal fun HeuteCover(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.Center
                 ) {
+                    val ctaScaleState = androidx.compose.runtime.remember(actionLabel) { androidx.compose.runtime.mutableFloatStateOf(1f) }
                     Text(
                         text = actionLabel,
-                        style = DaylightButtonText,
+                        style = DaylightButtonText.copy(fontSize = DaylightButtonText.fontSize * ctaScaleState.floatValue),
                         color = com.example.ui.ds.PaletteB.InkOnLight,
                         textAlign = TextAlign.Center,
-                        maxLines = 2,
+                        maxLines = 1,
+                        softWrap = false,
                         overflow = TextOverflow.Ellipsis,
+                        onTextLayout = { r -> if (r.hasVisualOverflow && ctaScaleState.floatValue > 0.7f) ctaScaleState.floatValue = ctaScaleState.floatValue - 0.08f },
                         // CI diagnostic (14:48): a one-line label 586px wide inside a 714px box still
                         // reported visual overflow; filling the width makes layout width == box width.
                         modifier = Modifier.fillMaxWidth()

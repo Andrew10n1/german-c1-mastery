@@ -15,6 +15,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -22,6 +23,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import com.example.ui.ds.SkillAccent
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -234,7 +237,8 @@ fun ProfileScreen(
             subtitle = "Ziele, Stil und Einstellungen.",
             trailing = { StyleCrest(style = accentStyle) },
             photo = com.example.ui.ds.DaylightPlaces.heidelberg,
-            photoFocusY = 0.55f
+            photoFocusY = 0.55f,
+            scene = { HaloScene(Modifier.fillMaxSize()) }
         )
 
         // 3 Dec 2026 (Instinct, lane I): the one action Profil offers up front is the
@@ -331,8 +335,7 @@ fun ProfileScreen(
         if (settingsExpanded) {
             // One daylight look (owner decision 2 Dec 2026): the four accent themes and the
             // themed app icon are retired, so Profil has no accent selection.
-            DaylightCard {
-                DaylightSectionHeader(title = "Optionaler Lernkontext")
+            SettingsGroup(title = "Optionaler Lernkontext", accent = SkillAccent.Schreiben) {
                 Text(
                     text = "Bis zu 500 Zeichen, wird bei KI-Bewertungen an Gemini übermittelt.",
                     style = MaterialTheme.typography.bodySmall,
@@ -342,6 +345,7 @@ fun ProfileScreen(
                     value = learnerProfileDraft,
                     onValueChange = { if (it.length <= 500) learnerProfileDraft = it },
                     modifier = Modifier.fillMaxWidth(),
+                    colors = settingsFieldColors(),
                     minLines = 2,
                     maxLines = 4,
                     label = { Text("Lernkontext") }
@@ -353,8 +357,7 @@ fun ProfileScreen(
                 )
             }
 
-            DaylightCard {
-                DaylightSectionHeader(title = "Gemini API")
+            SettingsGroup(title = "Gemini API", accent = SkillAccent.Hoeren) {
                 // 29 Nov 2026 (visual-first de-text): one short line — the
                 // storage fact. The Firebase/billing sentences were cut here;
                 // restore them if the key-cost note is wanted back.
@@ -369,6 +372,7 @@ fun ProfileScreen(
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true,
                     visualTransformation = PasswordVisualTransformation(),
+                    colors = settingsFieldColors(SkillAccent.Hoeren),
                     label = { Text(if (hasGeminiApiKey) "Neuen API-Key eingeben" else "Gemini API-Key") },
                     enabled = !geminiKeyBusy
                 )
@@ -408,9 +412,7 @@ fun ProfileScreen(
                     },
                     enabled = !geminiKeyBusy && geminiApiKeyDraft.length >= 20
                 )
-                DsGhostAction(background = com.example.ui.ds.PaletteB.ElevatedSurface, 
-                    text = "Verbindung testen",
-                    onClick = {
+                com.example.ui.ds.ImmersiveMenuRow(label = "Verbindung testen", tag = "settings_row_verbindung_testen", onClick = {
                         // (Bug scan A-16, 29 Nov 2026.) The busy flag was set
                         // but never guarded the tap: rapid taps launched
                         // concurrent testConnection() calls racing to write the
@@ -433,9 +435,7 @@ fun ProfileScreen(
                         }
                     }
                 )
-                DsGhostAction(background = com.example.ui.ds.PaletteB.ElevatedSurface, 
-                    text = "Gespeicherten API-Key löschen",
-                    onClick = {
+                com.example.ui.ds.ImmersiveMenuRow(label = "Gespeicherten API-Key löschen", tag = "settings_row_gespeicherten_api_key_loeschen", onClick = {
                         // N-A-12: the clear is an async DataStore write; without
                         // this guard a double tap started a second coroutine and
                         // both reset the key state / messages.
@@ -456,14 +456,11 @@ fun ProfileScreen(
                         }
                     }
                 )
-                DsGhostAction(background = com.example.ui.ds.PaletteB.ElevatedSurface, 
-                    text = "Eigenen Gemini-Key bei Google erstellen",
-                    onClick = { uriHandler.openUri("https://aistudio.google.com/app/apikey") }
+                com.example.ui.ds.ImmersiveMenuRow(label = "Eigenen Gemini-Key bei Google erstellen", tag = "settings_row_eigenen_gemini_key_bei_google_erstellen", onClick = { uriHandler.openUri("https://aistudio.google.com/app/apikey") }
                 )
             }
 
-            DaylightCard {
-                DaylightSectionHeader(title = "Klang der Bühne")
+            SettingsGroup(title = "Klang der Bühne", accent = SkillAccent.Sprechen) {
                 val soundMuted by com.example.ui.sound.FocusStageSoundManager.muted
                     .collectAsState(initial = false)
                 Text(
@@ -485,8 +482,7 @@ fun ProfileScreen(
                 )
             }
 
-            DaylightCard {
-                DaylightSectionHeader(title = "Deine Zeit")
+            SettingsGroup(title = "Deine Zeit", accent = SkillAccent.Lesen) {
                 Text(
                     text = "Wie viel Zeit soll eine adaptive Session ungefähr dauern?",
                     style = MaterialTheme.typography.bodySmall,
@@ -502,8 +498,7 @@ fun ProfileScreen(
                 )
             }
 
-            DaylightCard {
-                DaylightSectionHeader(title = "Lerneinstellungen")
+            SettingsGroup(title = "Lerneinstellungen", accent = SkillAccent.Schreiben) {
                 Text(
                     text = "Passe Intensität, Taktung und Medienformate an (§25.2).",
                     style = MaterialTheme.typography.bodySmall,
@@ -606,8 +601,7 @@ fun ProfileScreen(
                 }
             }
 
-            DaylightCard {
-                DaylightSectionHeader(title = "Lern-Erinnerungen (§31)")
+            SettingsGroup(title = "Lern-Erinnerungen (§31)", accent = SkillAccent.Hoeren) {
                 Text(
                     text = "Tägliche Impulse ohne Druck, abgestimmt auf deine Ruhezeiten.",
                     style = MaterialTheme.typography.bodySmall,
@@ -716,8 +710,7 @@ fun ProfileScreen(
                 }
             }
 
-            DaylightCard {
-                DaylightSectionHeader(title = "Themenkontext")
+            SettingsGroup(title = "Themenkontext", accent = SkillAccent.Sprechen) {
                 Text(
                     text = "Der Controller rotiert automatisch oder kann sich an einem Themenbereich orientieren.",
                     style = MaterialTheme.typography.bodySmall,
@@ -740,8 +733,7 @@ fun ProfileScreen(
             }
 
             if (trackScenes.isNotEmpty()) {
-                DaylightCard {
-                    DaylightSectionHeader(title = "Szenen: ${selectedTrack.shortLabel}")
+                SettingsGroup(title = "Szenen: ${selectedTrack.shortLabel}", accent = SkillAccent.Lesen) {
                     Text(
                         text = "Hör die Gespräche an, tippe jedes Wort für die Bedeutung und sprich den Schlusssatz nach.",
                         style = MaterialTheme.typography.bodySmall,
@@ -762,8 +754,7 @@ fun ProfileScreen(
                 }
             }
 
-            DaylightCard {
-                DaylightSectionHeader(title = "Deine Interessen")
+            SettingsGroup(title = "Deine Interessen", accent = SkillAccent.Schreiben) {
                 Text(
                     text = "Empfehlungen rücken Themen, die dich interessieren, nach vorn.",
                     style = MaterialTheme.typography.bodySmall,
@@ -792,8 +783,7 @@ fun ProfileScreen(
                 )
             }
 
-            DaylightCard {
-                DaylightSectionHeader(title = "Premium")
+            SettingsGroup(title = "Premium", accent = SkillAccent.Hoeren) {
                 Text(
                     text = if (premiumUnlocked) "Premium ist aktiv — vielen Dank!" else
                         "Alle Lektionen und Trainer freischalten.",
@@ -801,30 +791,28 @@ fun ProfileScreen(
                     color = palette.textSecondary
                 )
                 if (!premiumUnlocked) {
-                    DsGhostAction(background = com.example.ui.ds.PaletteB.ElevatedSurface, text = "Premium entdecken", onClick = onOpenPaywall)
+                    com.example.ui.ds.ImmersiveMenuRow(label = "Premium entdecken", tag = "settings_row_premium_entdecken", onClick = onOpenPaywall)
                 }
             }
 
-            DaylightCard {
-                DaylightSectionHeader(title = "Rechtliches")
+            SettingsGroup(title = "Rechtliches", accent = SkillAccent.Sprechen) {
                 Text(
                     text = "Datenschutz, Impressum, Bedingungen, Bildnachweise, Inhalte melden.",
                     style = MaterialTheme.typography.bodySmall,
                     color = palette.textSecondary
                 )
-                DsGhostAction(background = com.example.ui.ds.PaletteB.ElevatedSurface, text = "Datenschutzerklärung", onClick = { onOpenLegal("privacy") })
-                DsGhostAction(background = com.example.ui.ds.PaletteB.ElevatedSurface, text = "Impressum", onClick = { onOpenLegal("imprint") })
-                DsGhostAction(background = com.example.ui.ds.PaletteB.ElevatedSurface, text = "Nutzungsbedingungen", onClick = { onOpenLegal("terms") })
-                DsGhostAction(background = com.example.ui.ds.PaletteB.ElevatedSurface, text = "Bildnachweise", onClick = { onOpenLegal("credits") })
-                DsGhostAction(background = com.example.ui.ds.PaletteB.ElevatedSurface, text = "KI-Inhalte melden", onClick = { showAiReportDialog = true })
+                com.example.ui.ds.ImmersiveMenuRow(label = "Datenschutzerklärung", tag = "settings_row_datenschutzerklaerung", onClick = { onOpenLegal("privacy") })
+                com.example.ui.ds.ImmersiveMenuRow(label = "Impressum", tag = "settings_row_impressum", onClick = { onOpenLegal("imprint") })
+                com.example.ui.ds.ImmersiveMenuRow(label = "Nutzungsbedingungen", tag = "settings_row_nutzungsbedingungen", onClick = { onOpenLegal("terms") })
+                com.example.ui.ds.ImmersiveMenuRow(label = "Bildnachweise", tag = "settings_row_bildnachweise", onClick = { onOpenLegal("credits") })
+                com.example.ui.ds.ImmersiveMenuRow(label = "KI-Inhalte melden", tag = "settings_row_ki_inhalte_melden", onClick = { showAiReportDialog = true })
             }
 
             if (showAiReportDialog) {
                 AiContentReportDialog(onDismiss = { showAiReportDialog = false })
             }
 
-            DaylightCard {
-                DaylightSectionHeader(title = "Datenschutz")
+            SettingsGroup(title = "Datenschutz", accent = SkillAccent.Lesen) {
                 Text(
                     text = "Einstellungen für lokale Speicherung und Sprachaufnahmen.",
                     style = MaterialTheme.typography.bodySmall,
@@ -881,8 +869,7 @@ fun ProfileScreen(
                 }
             }
 
-            DaylightCard {
-                DaylightSectionHeader(title = "Daten auf diesem Gerät")
+            SettingsGroup(title = "Daten auf diesem Gerät", accent = SkillAccent.Schreiben) {
                 Text(
                     text = "Löscht alle Lerndaten auf diesem Gerät. Nicht rückgängig zu machen.",
                     style = MaterialTheme.typography.bodySmall,
@@ -915,7 +902,7 @@ fun ProfileScreen(
                     color = palette.textPrimary
                 )
                 var exportMessage by remember { mutableStateOf<String?>(null) }
-                DsGhostAction(background = com.example.ui.ds.PaletteB.ElevatedSurface, text = "Diagnose exportieren", onClick = {
+                com.example.ui.ds.ImmersiveMenuRow(label = "Diagnose exportieren", tag = "settings_row_diagnose_exportieren", onClick = {
                     val target = File(
                         context.getExternalFilesDir(null) ?: context.filesDir,
                         "diagnose-export.json"
@@ -939,33 +926,27 @@ fun ProfileScreen(
                 exportMessage?.let {
                     Text(it, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
                 }
-                DsGhostAction(background = com.example.ui.ds.PaletteB.ElevatedSurface, text = "Berichte löschen", onClick = {
+                com.example.ui.ds.ImmersiveMenuRow(label = "Berichte löschen", tag = "settings_row_berichte_loeschen", onClick = {
                     CrashCapture.clear(context)
                     FunnelLog.trim(File(context.filesDir, "diagnostics"))
                 })
             }
         }
         if (confirmDeleteData) {
-            AlertDialog(
-                onDismissRequest = { confirmDeleteData = false },
-                title = { Text("Alle Lerndaten löschen?") },
-                text = { Text("Bewertungen, Fortschritt, generierte Inhalte und gespeicherte Aufnahmen werden dauerhaft entfernt.") },
-                confirmButton = {
-                    TextButton(
-                        onClick = {
-                            confirmDeleteData = false
-                            onDeleteAllLearnerData()
-                        }
-                    ) {
-                        Text("Löschen")
-                    }
+            com.example.ui.ds.ImmersiveDialog(
+                title = "Alle Lerndaten löschen?",
+                onDismiss = { confirmDeleteData = false },
+                tag = "delete_data_dialog",
+                confirmText = "Löschen",
+                onConfirm = {
+                    confirmDeleteData = false
+                    onDeleteAllLearnerData()
                 },
-                dismissButton = {
-                    TextButton(onClick = { confirmDeleteData = false }) {
-                        Text("Abbrechen")
-                    }
-                }
-            )
+                dismissText = "Abbrechen",
+                accent = SkillAccent.Sprechen
+            ) {
+                com.example.ui.ds.DialogText("Bewertungen, Fortschritt, generierte Inhalte und gespeicherte Aufnahmen werden dauerhaft entfernt.")
+            }
         }
     }
 }
@@ -1296,6 +1277,28 @@ internal fun ProgressionReportSection(report: com.example.domain.engine.Progress
     // column on the page: headline + week pill as the focal element, plain
     // divider-separated skill rows with counts (NatGeo-board style).
     Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+        // Redesign worker 3 (4 Dec 2026, UNCOMPILED): four nested rings, one per skill, from the
+        // report's real currentLevelPercent. Skills without evidence stay at 0 (empty ring), nothing
+        // is invented. Only shown once at least one skill is assessed. Rings are decoration; the
+        // rows below stay the readable source, so the rings carry no semantics of their own.
+        if (report.assessedSkillCount > 0) {
+            fun levelOf(d: com.example.domain.model.C1SkillDomain): Float =
+                (report.skills.firstOrNull { it.skill == d }?.currentLevelPercent ?: 0) / 100f
+            SkillRingsScene(
+                fractions = listOf(
+                    levelOf(com.example.domain.model.C1SkillDomain.READING),
+                    levelOf(com.example.domain.model.C1SkillDomain.LISTENING),
+                    levelOf(com.example.domain.model.C1SkillDomain.SPEAKING),
+                    levelOf(com.example.domain.model.C1SkillDomain.WRITING)
+                ),
+                modifier = Modifier.fillMaxWidth().height(200.dp).clearAndSetSemantics { }
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(14.dp), modifier = Modifier.fillMaxWidth()) {
+                listOf("Lesen", "Hören", "Sprechen", "Schreiben").forEach { lbl ->
+                    Text(text = lbl, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.8f))
+                }
+            }
+        }
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 text = report.narrative.headlineDe,

@@ -1,5 +1,32 @@
 package com.example.ui.screens
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material3.Icon
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.unit.sp
+import com.example.ui.ds.DaylightLabel
+import com.example.ui.ds.HeroDecor
+import com.example.ui.ds.Immersive
+import com.example.ui.ds.ImmersiveBackdrop
+import com.example.ui.ds.SceneKind
+import com.example.ui.ds.SkillAccent
+import com.example.ui.ds.SkillScene
+import com.example.ui.ds.pressScale
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -104,6 +131,21 @@ fun ListeningRouteScreen(
         }
     }
 
+    if (authenticMission == null && mediaMission == null) {
+        val la = authenticMissions
+        val lm = mediaMissions
+        ImmersivePicker(
+            kicker = "HÖREN", title = "Echtes Deutsch, Ohr zuerst.",
+            scene = SceneKind.Hoeren, accent = SkillAccent.Hoeren,
+            backTag = "listening_back_btn", onBack = onBack,
+            loading = la == null || lm == null, loadingText = "Hörmissionen werden geladen …", loadingTag = "listening_loading",
+            emptyText = "Keine Hörmissionen verfügbar.", listTag = "listening_mission_list",
+            rows = if (la == null || lm == null) emptyList() else
+                la.map { m -> Triple(m.title, "${m.sourceName} · ${m.difficulty}", { selectedAuthenticId = m.id }) } +
+                    lm.map { m -> Triple(m.title, "${m.sourceName} · ${m.difficulty}", { selectedMediaId = m.id }) },
+        )
+        return
+    }
     Column(
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())
     ) {
@@ -260,6 +302,18 @@ fun WritingRouteScreen(
         if (selected != null) onResetWritingEval()
     }
 
+    if (selected == null) {
+        val lp = prompts
+        ImmersivePicker(
+            kicker = "SCHREIBEN", title = "Entwurf, Korrektur, Feinschliff.",
+            scene = SceneKind.Schreiben, accent = SkillAccent.Schreiben,
+            backTag = "writing_back_btn", onBack = onBack,
+            loading = lp == null, loadingText = "Schreibaufgaben werden geladen …", loadingTag = "writing_loading",
+            emptyText = "Keine Schreibaufgaben verfügbar.", listTag = "writing_prompt_list",
+            rows = lp.orEmpty().map { w -> Triple(w.topic, "${w.requiredRegister} · mindestens ${w.minWords} Wörter", { selectedPromptId = w.id }) },
+        )
+        return
+    }
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -348,50 +402,68 @@ fun WritingRouteScreen(
     }
 }
 
-/** Quiet text-led picker row: title + one meta line, no card chrome. */
+/** Immersive picker page: accent backdrop, vector scene, big title, one flat glass row per entry. */
 @Composable
-private fun SkillPickerRow(
+private fun ImmersivePicker(
+    kicker: String,
     title: String,
-    meta: String,
-    onClick: () -> Unit
+    scene: SceneKind,
+    accent: SkillAccent,
+    backTag: String,
+    onBack: () -> Unit,
+    loading: Boolean,
+    loadingText: String,
+    loadingTag: String,
+    emptyText: String,
+    listTag: String,
+    rows: List<Triple<String, String, () -> Unit>>,
 ) {
-    val palette = LocalVibePalette.current
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick, role = Role.Button)
-            .testTag("skill_picker_entry")
-            .padding(vertical = DsSpace.md)
-    ) {
-        androidx.compose.foundation.layout.Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
+    ImmersiveBackdrop(accent = accent, decor = HeroDecor.Dots) {
+        Column(
+            Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()
+                .verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(top = 8.dp, bottom = 32.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    title,
-                    style = MaterialTheme.typography.titleLarge.copy(
-                        fontWeight = FontWeight.Medium,
-                        fontFamily = com.example.ui.theme.SpectralReadingFamily
-                    ),
-                    color = palette.textPrimary
-                )
-                Text(
-                    meta,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = palette.textSecondary
-                )
-            }
+            Box(
+                Modifier.size(48.dp).clip(CircleShape).background(Immersive.Glass).pressScale(onBack).testTag(backTag),
+                contentAlignment = Alignment.Center
+            ) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Zurück", tint = Color.White, modifier = Modifier.size(24.dp)) }
+            SkillScene(scene, accent, Modifier.fillMaxWidth().height(168.dp))
+            Text(kicker, style = DaylightLabel, color = accent.glow)
             Text(
-                "↗",
-                style = MaterialTheme.typography.titleLarge,
-                color = palette.goldAccent
+                title,
+                style = TextStyle(fontSize = 38.sp, lineHeight = 42.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.5).sp),
+                color = Color.White,
+                modifier = Modifier.semantics { heading() }
             )
+            Spacer(Modifier.height(4.dp))
+            when {
+                loading -> Text(loadingText, style = MaterialTheme.typography.bodyLarge, color = Color.White.copy(alpha = 0.82f), modifier = Modifier.testTag(loadingTag))
+                rows.isEmpty() -> Text(emptyText, style = MaterialTheme.typography.bodyLarge, color = Color.White.copy(alpha = 0.82f))
+                else -> Column(Modifier.testTag(listTag), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    rows.forEach { (t, m, click) -> SkillPickerRow(t, m, accent, click) }
+                }
+            }
         }
-        Spacer(Modifier.height(DsSpace.md))
-        androidx.compose.foundation.layout.Box(
-            modifier = Modifier.fillMaxWidth().height(1.dp)
-                .background(palette.borderStroke.copy(alpha = 0.65f))
-        )
+    }
+}
+
+/** Flat glass picker row: bold title, one meta line, chevron disc. */
+@Composable
+private fun SkillPickerRow(title: String, meta: String, accent: SkillAccent = SkillAccent.Hoeren, onClick: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Immersive.Glass)
+            .pressScale(onClick).testTag("skill_picker_entry").padding(horizontal = 18.dp, vertical = 16.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(title, style = TextStyle(fontSize = 18.sp, lineHeight = 24.sp, fontWeight = FontWeight.Bold), color = Color.White)
+            Spacer(Modifier.height(2.dp))
+            Text(meta, style = MaterialTheme.typography.bodyMedium, color = Color.White.copy(alpha = 0.75f))
+        }
+        Spacer(Modifier.size(12.dp))
+        Box(Modifier.size(40.dp).clip(CircleShape).background(accent.bright.copy(alpha = 0.55f)), contentAlignment = Alignment.Center) {
+            Icon(Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
+        }
     }
 }

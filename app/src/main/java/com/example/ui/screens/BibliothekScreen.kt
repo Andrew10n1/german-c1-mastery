@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
+import com.example.ui.ds.pressScale
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -127,8 +128,8 @@ fun BibliothekScreen(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(MaterialTheme.shapes.large)
-                    .background(DaylightColors.Night.copy(alpha = 0.38f))
+                    .clip(androidx.compose.foundation.shape.RoundedCornerShape(28.dp))
+                    .background(com.example.ui.ds.Immersive.Glass)
                     .padding(DsSpace.xl),
                 verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
             ) {
@@ -142,27 +143,34 @@ fun BibliothekScreen(
                     style = daylightSerif(16.sp),
                     color = DaylightColors.Ivory.copy(alpha = 0.7f)
                 )
-                Text(
-                    text = "Neu laden",
-                    style = DaylightLabel,
-                    color = DaylightColors.Ivory.copy(alpha = 0.85f),
+                // Worker 3 (4 Dec 2026, UNCOMPILED): retry is a white pill with press scale.
+                Box(
                     modifier = Modifier
-                        .heightIn(min = 48.dp)
-                         .clickable(role = Role.Button, onClick = onRetry)
                         .padding(top = DsSpace.md)
-                )
+                        .heightIn(min = 52.dp)
+                        .clip(androidx.compose.foundation.shape.RoundedCornerShape(26.dp))
+                        .background(androidx.compose.ui.graphics.Color.White)
+                        .pressScale(onRetry)
+                        .padding(horizontal = 28.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(text = "Neu laden", style = DaylightLabel, color = com.example.ui.ds.Immersive.Ink)
+                }
             }
             return@BibliothekPage
         }
 
         if (isLoading) {
+            // Worker 3: skeleton rows pulse softly (glass, alpha 0.06 to 0.14).
+            val pulse = rememberScenePhase(3)
+            val a = 0.10f + 0.04f * kotlin.math.sin(pulse * 2f * Math.PI.toFloat())
             repeat(3) {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(64.dp)
-                        .clip(MaterialTheme.shapes.medium)
-                        .background(DaylightColors.Night.copy(alpha = 0.38f))
+                        .height(72.dp)
+                        .clip(androidx.compose.foundation.shape.RoundedCornerShape(22.dp))
+                        .background(androidx.compose.ui.graphics.Color.White.copy(alpha = a))
                 )
             }
             return@BibliothekPage
@@ -247,6 +255,8 @@ private fun WordsWall(
                 value = wordQuery,
                 onValueChange = { wordQuery = it },
                 modifier = Modifier.fillMaxWidth().testTag("library_words_search"),
+                colors = settingsFieldColors(com.example.ui.ds.SkillAccent.Lesen),
+                shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
                 singleLine = true,
                 label = { Text("Wörter und Kontext durchsuchen") },
                 supportingText = { Text("${filteredWords.size} von ${words.size}") }
@@ -292,11 +302,13 @@ private fun WordEntry(
         modifier = Modifier
             .fillMaxWidth()
             .testTag("library_word_${word.id}")
+            .clip(androidx.compose.foundation.shape.RoundedCornerShape(22.dp))
+            .background(androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(com.example.ui.ds.Immersive.Glass, androidx.compose.ui.graphics.Color.White.copy(alpha = 0.04f))))
             .clickable(role = Role.Button) {
                 if (meaningHidden) revealed = true
                 else onClick(word.word, word.contextSentence, word.sourceTitle, word.sourceUrl)
             }
-            .padding(vertical = DsSpace.md),
+            .padding(horizontal = 18.dp, vertical = DsSpace.md),
         verticalArrangement = Arrangement.spacedBy(2.dp)
     ) {
         // Lemma over meaning (3 Dec 2026, Instinct): side by side the long lemma ellipsized ("der Mietend…").
@@ -382,6 +394,8 @@ private fun SourcesIndex(
                 value = sourceQuery,
                 onValueChange = { sourceQuery = it },
                 modifier = Modifier.fillMaxWidth().testTag("library_sources_search"),
+                colors = settingsFieldColors(com.example.ui.ds.SkillAccent.Lesen),
+                shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
                 singleLine = true,
                 label = { Text("Quellen durchsuchen") },
                 supportingText = { Text("${filteredResources.size} von ${resources.size}") }
@@ -453,17 +467,21 @@ private fun EmptyBibliothek(onExploreMore: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .clip(MaterialTheme.shapes.large)
-            .background(DaylightColors.Night.copy(alpha = 0.38f))
+            .background(androidx.compose.ui.graphics.Color(0xFF0B1020).copy(alpha = 0.74f))
             .padding(DsSpace.xxl),
         verticalArrangement = Arrangement.spacedBy(DsSpace.md)
     ) {
-        com.example.ui.ds.DaylightEmptyVisual(com.example.ui.ds.EmptyVisualKind.WORDS)
+        com.example.ui.ds.HubScene(
+            com.example.ui.ds.HubSceneKind.Wortschatz,
+            com.example.ui.ds.HubAccent.Wortschatz,
+            Modifier.fillMaxWidth().height(140.dp)
+        )
         Text(
             text = "Was bleibt, wenn du weiterliest.",
             style = daylightSerif(30.sp, italic = true),
             color = DaylightColors.Ivory
         )
-        com.example.ui.ds.DsButton(text = "Entdecken öffnen", onClick = onExploreMore)
+        com.example.ui.ds.GlassListRow(title = "Entdecken öffnen", onClick = onExploreMore, tag = "library_empty_explore")
     }
 }
 
@@ -476,7 +494,7 @@ private fun BibliothekPage(
     androidx.compose.runtime.CompositionLocalProvider(
         androidx.compose.material3.LocalContentColor provides DaylightColors.Ivory
     ) {
-        Box(modifier = modifier.fillMaxSize().background(DaylightColors.Night)) {
+        Box(modifier = modifier.fillMaxSize().background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(com.example.ui.ds.HubAccent.Wortschatz.deep, DaylightColors.Night)))) {
             Column(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
                 hero()
                 Column(
@@ -518,69 +536,58 @@ private fun BibliothekFilterChips(selected: Int, onSelect: (Int) -> Unit) {
  */
 @Composable
 private fun BibliothekHero(summary: String, onOpenReadingRoom: () -> Unit) {
+    // Scene band on top, text below it: the shelf scene never sits under the headline.
     val ivory = DaylightColors.Ivory
-    val heroSize = with(androidx.compose.ui.platform.LocalDensity.current) { 70.dp.toSp() }
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(170.dp)
-            .background(DaylightColors.Night)
-            .drawWithCache {
-                val linear = Brush.verticalGradient(
-                    0f to com.example.ui.ds.PaletteB.BgBase, 0.6f to com.example.ui.ds.PaletteB.BgMid, 1f to com.example.ui.ds.PaletteB.BgBase
-                )
-                val glow = Brush.radialGradient(
-                    colors = listOf(com.example.ui.ds.PaletteB.BgTop.copy(alpha = 0.55f), Color.Transparent),
-                    center = androidx.compose.ui.geometry.Offset(size.width, 0f),
-                    radius = 900f
-                )
-                onDrawBehind {
-                    drawRect(linear)
-                    drawRect(glow)
-                }
-            }
+    val heroSize = with(androidx.compose.ui.platform.LocalDensity.current) { 46.dp.toSp() }
+    Column(
+        modifier = Modifier.fillMaxWidth().padding(bottom = 6.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        MastheadPhoto(com.example.ui.ds.DaylightPlaces.hamburg, 0.6f, Modifier.matchParentSize(), scrimTop = 0.0f, scrimMid = 0.12f, washAlpha = 0.35f, brightness = 1.25f)
-        Text(
-            text = "BIBLIOTHEK",
-            style = DaylightLabel,
-            color = ivory.copy(alpha = 0.85f),
-            maxLines = 1,
-            modifier = Modifier.align(Alignment.TopStart).padding(start = 24.dp, top = 54.dp)
-        )
-        Text(
-            text = "LESEN",
-            style = DaylightLabel,
-            color = ivory.copy(alpha = 0.85f),
-            maxLines = 1,
-            modifier = Modifier
-                .align(Alignment.TopEnd)
-                .padding(end = 6.dp, top = 38.dp)
-                .heightIn(min = 48.dp)
-                .clickable(role = Role.Button, onClick = onOpenReadingRoom)
-                .testTag("library_reading_room")
-                .padding(horizontal = 18.dp, vertical = 16.dp)
-        )
-        Column(
-            modifier = Modifier.fillMaxSize().padding(start = 22.dp, end = 22.dp, top = 66.dp, bottom = 12.dp),
-            verticalArrangement = Arrangement.SpaceBetween
+        Box(Modifier.fillMaxWidth().height(160.dp)) {
+            MastheadPhoto(com.example.ui.ds.DaylightPlaces.hamburg, 0.6f, Modifier.matchParentSize(), scrimTop = 0.0f, scrimMid = 0.12f, washAlpha = 0.35f, brightness = 1.25f)
+            ShelfScene(modifier = Modifier.matchParentSize(), backdrop = false)
+        }
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 22.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Text(
-                text = "Fundstücke",
-                style = daylightHero(heroSize),
-                color = ivory,
-                maxLines = 1,
-                softWrap = false,
-                modifier = Modifier.semantics { heading() }
+                text = "BIBLIOTHEK",
+                style = DaylightLabel,
+                color = ivory.copy(alpha = 0.92f),
+                maxLines = 1
             )
             Text(
-                text = summary.uppercase(),
+                text = "LESEN",
                 style = DaylightLabel,
-                color = ivory.copy(alpha = 0.8f),
+                color = Color.White,
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis
+                modifier = Modifier
+                    .heightIn(min = 48.dp)
+                    .clip(androidx.compose.foundation.shape.RoundedCornerShape(24.dp))
+                    .background(Color.White.copy(alpha = 0.16f))
+                    .clickable(role = Role.Button, onClick = onOpenReadingRoom)
+                    .testTag("library_reading_room")
+                    .padding(horizontal = 18.dp, vertical = 14.dp)
             )
         }
+        Text(
+            text = "Fundstücke",
+            style = daylightHero(heroSize),
+            color = ivory,
+            maxLines = 1,
+            softWrap = false,
+            modifier = Modifier.padding(horizontal = 22.dp).semantics { heading() }
+        )
+        Text(
+            text = summary.uppercase(),
+            style = DaylightLabel,
+            color = ivory.copy(alpha = 0.9f),
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.padding(horizontal = 22.dp)
+        )
     }
 }
 

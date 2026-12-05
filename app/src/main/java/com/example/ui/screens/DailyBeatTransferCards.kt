@@ -105,7 +105,7 @@ internal fun StintCompletedCard(
 
     Column(verticalArrangement = Arrangement.spacedBy(DsSpace.lg)) {
         // Compact hero — glanceable, no paragraphs
-        DaylightCard {
+        BeatPanel {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
@@ -150,7 +150,7 @@ internal fun StintCompletedCard(
         // (adaptationSummary == null) show the debrief as "being prepared" so
         // the user waits for it instead of leaving.
         if (adaptationSummary?.coachDebrief != null) {
-            DaylightCard(modifier = Modifier.testTag("open_coach_debrief_btn")) {
+            BeatPanel(modifier = Modifier.testTag("open_coach_debrief_btn")) {
                 Text(
                     text = "SESSION DEBRIEF",
                     style = com.example.ui.ds.DaylightLabel,
@@ -167,10 +167,10 @@ internal fun StintCompletedCard(
                     color = palette.textSecondary
                 )
                 Spacer(Modifier.height(DsSpace.sm))
-                DsGlowButton(text = "Coach-Debrief öffnen", onClick = onOpenCoachDebrief, mood = DsMood.PRIMARY)
+                BeatPrimary(text = "Coach-Debrief öffnen", onClick = onOpenCoachDebrief, mood = DsMood.PRIMARY)
             }
         } else if (adaptationSummary == null) {
-            DaylightCard(modifier = Modifier.testTag("open_coach_debrief_btn")) {
+            BeatPanel(modifier = Modifier.testTag("open_coach_debrief_btn")) {
                 Text(
                     text = "SESSION DEBRIEF",
                     style = com.example.ui.ds.DaylightLabel,
@@ -186,7 +186,7 @@ internal fun StintCompletedCard(
 
         // §7.7: what was learned / practiced / encountered, plus the key correction.
         if (practicedSkills.isNotEmpty() || expressionsEncountered > 0 || keyCorrectionDe.isNotBlank()) {
-            DaylightCard(modifier = Modifier.testTag("post_session_learned_card")) {
+            BeatPanel(modifier = Modifier.testTag("post_session_learned_card")) {
                 Text(
                     text = "GELERNT & GEÜBT",
                     style = com.example.ui.ds.DaylightLabel,
@@ -211,14 +211,14 @@ internal fun StintCompletedCard(
                     Text(
                         text = "Wichtigste Korrektur: $keyCorrectionDe",
                         style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
-                        color = palette.accentFor(DsMood.GOLD)
+                        color = palette.accentFor(DsMood.PRIMARY)
                     )
                 }
             }
         }
 
         // 1. WHAT THE COACH OBSERVED — centerpiece, right after the hero
-        DaylightCard(modifier = Modifier.testTag("post_session_diagnostic_card")) {
+        BeatPanel(modifier = Modifier.testTag("post_session_diagnostic_card")) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -331,7 +331,7 @@ internal fun StintCompletedCard(
 
         // 2. WHAT THE COACH DECIDED
         if (adaptationSummary != null) {
-            DaylightCard(modifier = Modifier.testTag("post_session_adaptation_card")) {
+            BeatPanel(modifier = Modifier.testTag("post_session_adaptation_card")) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -344,7 +344,7 @@ internal fun StintCompletedCard(
                     )
                     DsPill(
                         text = if (adaptationSummary.strategyChanged) "Neue Strategie" else "Aktiv",
-                        mood = DsMood.GOLD
+                        mood = DsMood.PRIMARY
                     )
                 }
 
@@ -371,7 +371,7 @@ internal fun StintCompletedCard(
                 adaptationSummary.prunedLowRoiCount > 0 ||
                 adaptationSummary.nextStintPreviewTitles.isNotEmpty()
             ) {
-                DaylightCard {
+                BeatPanel {
                     Text(
                         text = "DAS ÄNDERT SICH NÄCHSTES MAL",
                         style = com.example.ui.ds.DaylightLabel,
@@ -407,7 +407,7 @@ internal fun StintCompletedCard(
         }
 
         // Long-term trajectory + session numbers, compact
-        DaylightCard(modifier = Modifier.testTag("post_session_completion_card")) {
+        BeatPanel(modifier = Modifier.testTag("post_session_completion_card")) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -459,20 +459,20 @@ internal fun StintCompletedCard(
 
         // ACTIONS
         Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
-            DsGlowButton(
+            BeatPrimary(
                 text = "Zurück zur Übersicht",
                 onClick = onBackToHome,
                 icon = AppIcon.CHEVRON_LEFT,
                 testTag = "finish_session_to_home_btn"
             )
-            DsGlowButton(
+            BeatPrimary(
                 text = "Nächste Session direkt starten",
                 onClick = onNextStint,
                 mood = DsMood.SECONDARY,
                 icon = AppIcon.PLAY,
                 testTag = "start_next_stint_btn"
             )
-            DsGhostAction(
+            BeatGhost(
                 text = "Stint-Länge, Theme & Engine anpassen",
                 onClick = onOpenEngine
             )

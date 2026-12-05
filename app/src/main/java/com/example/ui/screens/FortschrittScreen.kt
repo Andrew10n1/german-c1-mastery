@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.ds.GlassPanel
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.foundation.Canvas
@@ -21,6 +22,15 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.EditNote
+import androidx.compose.material.icons.rounded.Hearing
+import androidx.compose.material.icons.rounded.Mail
+import androidx.compose.material.icons.rounded.Newspaper
+import androidx.compose.material.icons.rounded.Quiz
+import androidx.compose.material.icons.rounded.Repeat
+import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -102,8 +112,16 @@ fun FortschrittScreen(
 ) {
     val palette = LocalVibePalette.current
     var showAllCurriculumMappings by remember { mutableStateOf(false) }
-    DsScreen(modifier = modifier) {
-        DsBackAction(text = "Zurück", onClick = onBack, testTag = "fortschritt_back_btn")
+    com.example.ui.ds.ImmersiveHubFrame(accent = com.example.ui.ds.HubAccent.Coach, modifier = modifier) {
+        com.example.ui.ds.ImmersiveHubHeader(
+            kicker = "Dein Stand",
+            title = "Fortschritt",
+            scene = com.example.ui.ds.HubSceneKind.Progress,
+            accent = com.example.ui.ds.HubAccent.Coach,
+            onBack = onBack,
+            backTag = "fortschritt_back_btn",
+            height = 210
+        )
         // 29 Nov 2026 (lane W6b): the decorative auroraWash behind the header
         // is deleted (§4.2) — a wash that carries no information is not a
         // header. The header leads plain.
@@ -132,7 +150,7 @@ fun FortschrittScreen(
         // LearningInsightEngine (wired 25 Nov 2026): honest pattern claims with evidence.
         val insights = learningInsights?.insights.orEmpty()
         when {
-            insights.isNotEmpty() -> DsCard {
+            insights.isNotEmpty() -> GlassPanel {
                 DsSectionHeader(title = "Was dein Lernmuster zeigt")
                 insights.take(3).forEach { insight ->
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -154,7 +172,7 @@ fun FortschrittScreen(
                             Text(
                                 "→ ${insight.suggestedActionDe}",
                                 style = MaterialTheme.typography.bodySmall,
-                                color = palette.accentFor(DsMood.PRIMARY),
+                                color = com.example.ui.ds.HubAccent.Coach.glow,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )
@@ -199,7 +217,7 @@ fun FortschrittScreen(
             if (loaded == null) coverageFailed = true else curriculumCoverage = loaded
         }
         curriculumCoverage?.let { coverage ->
-            DsCard {
+            GlassPanel {
                 DsSectionHeader(title = "Lehrplan-Abdeckung")
                 CurriculumCoverageMeter(coverage = coverage)
                 Spacer(modifier = Modifier.height(DsSpace.sm))
@@ -263,7 +281,7 @@ fun FortschrittScreen(
         }
         // A-18: a failed load is shown, not silently swallowed.
         if (coverageFailed) {
-            DsCard {
+            GlassPanel {
                 DsSectionHeader(title = "Lehrplan-Abdeckung")
                 Text(
                     text = "Die Lehrplan-Abdeckung erscheint, sobald sie bereit ist.",
@@ -275,11 +293,11 @@ fun FortschrittScreen(
 
         // Visual Memory Wall: mastered competencies as drawn tokens (recall layer)
         if (proficiencyProfile.demonstratedCompetencies.isNotEmpty()) {
-            DsCard {
+            GlassPanel {
                 DsSectionHeader(title = "Deine Bildergalerie")
                 com.example.ui.components.VisualMemoryWall(
                     competencies = proficiencyProfile.demonstratedCompetencies,
-                    accent = palette.accentFor(DsMood.PRIMARY)
+                    accent = com.example.ui.ds.HubAccent.Coach.glow
                 )
             }
         }
@@ -289,7 +307,7 @@ fun FortschrittScreen(
             proficiencyProfile.demonstratedCompetencies.isEmpty() &&
             proficiencyProfile.remainingWeaknesses.isEmpty()
         ) {
-            DsCard {
+            GlassPanel {
                 DsSectionHeader(title = "Dein Niveau")
                 Text(
                     text = "Sobald dein Coach erste Antworten bewertet hat, erscheint hier dein echtes C1-Profil.",
@@ -300,7 +318,7 @@ fun FortschrittScreen(
         } else {
             // Competence dashboard: one real bar per evaluated skill
             if (proficiencyProfile.demonstratedCompetencies.isNotEmpty()) {
-                DsCard {
+                GlassPanel {
                     DsSectionHeader(title = "Sprachprofil")
                     // 29 Nov 2026 (lane W6b): the overall ring led this card — a
                     // ring never leads and never outranks learning content
@@ -354,7 +372,7 @@ fun FortschrittScreen(
                 }
             }
             if (proficiencyProfile.demonstratedCompetencies.isNotEmpty()) {
-                DsCard {
+                GlassPanel {
                     DsSectionHeader(title = "Das kannst du schon")
                     // Label wraps instead of clipping; evidence as quiet caption.
                     // 29 Nov 2026 (§08, moves 1 + 10): the "Ø NN%" average is
@@ -376,7 +394,7 @@ fun FortschrittScreen(
                 }
             }
             if (proficiencyProfile.remainingWeaknesses.isNotEmpty()) {
-                DsCard {
+                GlassPanel {
                     DsSectionHeader(title = "Daran arbeitest du")
                     proficiencyProfile.remainingWeaknesses.take(3).forEach { weakness ->
                         // 29 Nov 2026 (§08, moves 1 + 10): the accuracy
@@ -420,7 +438,7 @@ fun FortschrittScreen(
         // Lernpfad: the Roadmap stays one tap away, contextual (spec §5:
         // five primary destinations only; features may be accessed
         // contextually — Roadmap is not a sixth tab).
-        DsCard(onClick = onOpenRoadmap) {
+        GlassPanel(onClick = onOpenRoadmap) {
             DsSectionHeader(title = "Lernpfad")
             Text(
                 text = "Deine Roadmap: alle Stufen und Units im Überblick.",
@@ -432,80 +450,27 @@ fun FortschrittScreen(
     }
 }
 
-/** Werkzeuge card, extracted so the list can be rendered alone (3 Dec 2026, Instinct). */
+/** Werkzeuge section as icon tiles (4 Dec 2026, Instinct): one icon and a one-line label per tool. */
 @Composable
 internal fun FortschrittWerkzeugeCard(onOpenTool: (String) -> Unit) {
-    DsCard {
+    val tiles = listOf(
+        com.example.ui.components.ToolTile("fortschritt_tool_Fehler-Journal", "Fehler-Journal", Icons.Rounded.EditNote) to com.example.ROUTE_FEHLER_JOURNAL,
+        com.example.ui.components.ToolTile("fortschritt_tool_Wort-Sichtungen", "Wort-Sichtungen", Icons.Rounded.Newspaper) to com.example.ROUTE_WORT_SICHTUNGEN,
+        com.example.ui.components.ToolTile("fortschritt_tool_Prüfungstraining", "Prüfungstraining", Icons.Rounded.Quiz) to com.example.ROUTE_EXAM_TRAINING,
+        com.example.ui.components.ToolTile("fortschritt_tool_Hoeren-ueben", "Hören üben", Icons.Rounded.Hearing, "77 Fragen") to com.example.ROUTE_HOEREN_UEBUNG,
+        com.example.ui.components.ToolTile("fortschritt_tool_Schreibaufgaben", "Schreibaufgaben", Icons.Rounded.Edit, "40 Aufgaben") to com.example.ROUTE_SCHREIBEN_AUFGABEN,
+        com.example.ui.components.ToolTile("fortschritt_tool_Diktat", "Diktat", Icons.Rounded.Hearing) to com.example.ROUTE_DIKTAT,
+        com.example.ui.components.ToolTile("fortschritt_tool_Diktat-Aufnahmen", "Diktat mit Aufnahmen", Icons.Rounded.Hearing, "Echte Sätze, echte Stimmen") to com.example.ROUTE_DIKTAT_BANK,
+        com.example.ui.components.ToolTile("fortschritt_tool_Satzordnung", "Satzordnung", Icons.Rounded.Hearing, "Hören und Wörter ordnen") to com.example.ROUTE_SATZORDNUNG,
+        com.example.ui.components.ToolTile("fortschritt_tool_Register-Leiter", "Register-Leiter", Icons.Rounded.Tune) to com.example.ROUTE_REGISTER_LEITER,
+        com.example.ui.components.ToolTile("fortschritt_tool_Wiederhol-Prognose", "Wiederhol-Prognose", Icons.Rounded.Repeat) to com.example.ROUTE_SRS_PROGNOSE,
+        com.example.ui.components.ToolTile("fortschritt_tool_Wochen-Brief", "Wochen-Brief", Icons.Rounded.Mail) to com.example.ROUTE_WOCHEN_BRIEF,
+    )
+    androidx.compose.foundation.layout.Column(verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(10.dp)) {
         DsSectionHeader(title = "Werkzeuge")
-        FortschrittToolRow(
-            title = "Fehler-Journal",
-            subtitle = "Deine wiederkehrenden Muster, gesammelt aus allen Fertigkeiten",
-            onClick = { onOpenTool(com.example.ROUTE_FEHLER_JOURNAL) },
-        )
-        FortschrittToolRow(
-            title = "Wort-Sichtungen",
-            subtitle = "Deine gespeicherten Wörter in echten Pressesätzen",
-            onClick = { onOpenTool(com.example.ROUTE_WORT_SICHTUNGEN) },
-        )
-        FortschrittToolRow(
-            title = "Diktat",
-            subtitle = "Schreib, was du hörst, Wort für Wort geprüft",
-            onClick = { onOpenTool(com.example.ROUTE_DIKTAT) },
-        )
-        FortschrittToolRow(
-            title = "Register-Leiter",
-            subtitle = "Locker, neutral, formell: das richtige Wort wählen",
-            onClick = { onOpenTool(com.example.ROUTE_REGISTER_LEITER) },
-        )
-        FortschrittToolRow(
-            title = "Wiederhol-Prognose",
-            subtitle = "Die nächsten 7 Tage deiner Wiederholungen",
-            onClick = { onOpenTool(com.example.ROUTE_SRS_PROGNOSE) },
-        )
-        FortschrittToolRow(
-            title = "Wochen-Brief",
-            subtitle = "Dein Brief der Woche vom Coach",
-            onClick = { onOpenTool(com.example.ROUTE_WOCHEN_BRIEF) },
-        )
-    }
-}
-
-/** Lane H tool row: one feature entry point, 48dp touch target (2 Dec 2026, Instinct). */
-@Composable
-private fun FortschrittToolRow(
-    title: String,
-    subtitle: String,
-    onClick: () -> Unit,
-) {
-    val palette = LocalVibePalette.current
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .heightIn(min = 48.dp)
-            .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
-            .testTag("fortschritt_tool_$title"),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
-                color = palette.textPrimary,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            Text(
-                text = subtitle,
-                style = MaterialTheme.typography.bodySmall,
-                color = palette.textSecondary,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
-        Text(
-            text = "→",
-            style = MaterialTheme.typography.bodyMedium,
-            color = palette.textSecondary,
+        com.example.ui.components.ToolTileGrid(
+            tiles = tiles.map { it.first },
+            onClick = { tile -> tiles.first { it.first.tag == tile.tag }.second.let(onOpenTool) },
         )
     }
 }
@@ -513,7 +478,7 @@ private fun FortschrittToolRow(
 @Composable
 private fun WeeklyProgressCard(report: WeeklyProgressReport) {
     val palette = LocalVibePalette.current
-    DsCard {
+    GlassPanel {
         DsSectionHeader(title = "Wochenbericht (7 Tage)")
         Text(
             text = report.noteDe,
@@ -529,14 +494,13 @@ private fun WeeklyProgressCard(report: WeeklyProgressReport) {
             Column(
                 modifier = Modifier
                     .weight(1f)
-                    .background(palette.elevatedSurface, RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp))
                     .padding(DsSpace.sm),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
                     text = "${report.totalValidAssessments}",
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                    color = palette.accentFor(DsMood.PRIMARY)
+                    color = com.example.ui.ds.HubAccent.Coach.glow
                 )
                 Text(
                     text = "Bewertungen",
@@ -547,7 +511,6 @@ private fun WeeklyProgressCard(report: WeeklyProgressReport) {
             Column(
                 modifier = Modifier
                     .weight(1f)
-                    .background(palette.elevatedSurface, RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp))
                     .padding(DsSpace.sm),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
@@ -652,7 +615,7 @@ private fun CurriculumCoverageMeter(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
-    val accent = palette.accentFor(DsMood.PRIMARY)
+    val accent = com.example.ui.ds.HubAccent.Coach.glow
     val unlinked = palette.textSecondary.copy(alpha = 0.35f)
     val unmapped = coverage.unmappedUnitIds.toSet()
     val units = coverage.mappings.map { it.unitId } + coverage.unmappedUnitIds
@@ -757,7 +720,7 @@ private fun FortschrittHero(
     androidx.compose.foundation.layout.Box(
         modifier = Modifier
             .bleedWidth(18.dp)
-            .height(790.dp)
+            .height(734.dp)
     ) {
         // Drawn navy field with one violet glow, no stock photo (3 Dec 2026, Instinct, lane I).
         DrawnGlowField(
@@ -767,24 +730,18 @@ private fun FortschrittHero(
             transparentTop = true
         )
         Text(
-            text = "FORTSCHRITT",
-            style = com.example.ui.ds.DaylightLabel,
-            color = ivory,
-            modifier = Modifier.padding(start = 24.dp, top = 54.dp)
-        )
-        Text(
             text = streakDays.toString(),
             style = com.example.ui.ds.daylightHero(heroSize),
             color = ivory,
             maxLines = 1,
             softWrap = false,
-            modifier = Modifier.padding(start = 20.dp, top = 80.dp)
+            modifier = Modifier.padding(start = 20.dp, top = 24.dp)
         )
         Text(
             text = if (streakDays == 1) "Tag in Folge." else "Tage in Folge.",
             style = com.example.ui.ds.daylightSerif(30.sp, italic = true),
             color = ivory,
-            modifier = Modifier.padding(start = 26.dp, top = 248.dp)
+            modifier = Modifier.padding(start = 26.dp, top = 192.dp)
         )
         // 3 Dec 2026 (lane I): 7 x 38dp + gaps overflowed a 320dp phone by 6dp
         // and clipped the last day; shrink the dots on narrow screens.
@@ -793,7 +750,7 @@ private fun FortschrittHero(
             ((androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp - 60) / 7).dp
         )
         androidx.compose.foundation.layout.Row(
-            modifier = Modifier.padding(start = 24.dp, top = 306.dp),
+            modifier = Modifier.padding(start = 24.dp, top = 250.dp),
             horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             for (offset in 6 downTo 0) {
@@ -830,8 +787,8 @@ private fun FortschrittHero(
                 }
             }
         }
-        com.example.ui.ds.DsCard(
-            modifier = Modifier.padding(start = 18.dp, end = 18.dp, top = 361.dp).fillMaxWidth(),
+        GlassPanel(
+            modifier = Modifier.padding(start = 18.dp, end = 18.dp, top = 305.dp).fillMaxWidth(),
             contentPadding = 0.dp,
             surfaceColors = listOf(com.example.ui.ds.PaletteB.CardSurface, com.example.ui.ds.PaletteB.CardSurface)
         ) {
@@ -869,8 +826,8 @@ private fun FortschrittHero(
                 )
             }
         }
-        com.example.ui.ds.DsCard(
-            modifier = Modifier.padding(start = 18.dp, end = 18.dp, top = 513.dp).fillMaxWidth(),
+        GlassPanel(
+            modifier = Modifier.padding(start = 18.dp, end = 18.dp, top = 457.dp).fillMaxWidth(),
             contentPadding = 0.dp,
             surfaceColors = listOf(com.example.ui.ds.PaletteB.CardSurface, com.example.ui.ds.PaletteB.CardSurface)
         ) {
@@ -921,3 +878,4 @@ private fun FortschrittHero(
     }
     }
 }
+

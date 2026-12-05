@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.ds.GlassPanel
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -73,12 +74,12 @@ fun FehlerJournalScreen(
             Text(
                 text = "${stats.mastered} gemeistert",
                 style = MaterialTheme.typography.labelLarge,
-                color = DaylightColors.Ivory.copy(alpha = 0.72f),
+                color = DaylightColors.Ivory.copy(alpha = 0.92f),
             )
         }
 
         if (digest.isEmpty()) {
-            DaylightCard {
+            GlassPanel {
                 Text(
                     text = "Noch keine Einträge.",
                     style = MaterialTheme.typography.titleMedium,
@@ -87,16 +88,16 @@ fun FehlerJournalScreen(
                 Text(
                     text = "Sobald dir in Übungen etwas wiederholt passiert, erscheint es hier mit dem richtigen Muster.",
                     style = MaterialTheme.typography.bodyMedium,
-                    color = DaylightColors.Ivory.copy(alpha = 0.72f),
+                    color = DaylightColors.Ivory.copy(alpha = 0.92f),
                 )
             }
         } else {
             digest.forEach { entry ->
-                DaylightCard {
+                GlassPanel {
                     Text(
                         text = journalCategoryLabel(entry.record.category).uppercase(),
                         style = MaterialTheme.typography.labelSmall,
-                        color = DaylightColors.Cream.copy(alpha = 0.85f),
+                        color = DaylightColors.Cream,
                     )
                     Text(
                         text = "„${entry.record.wrongForm}“ → „${entry.record.correctForm}“",
@@ -111,7 +112,7 @@ fun FehlerJournalScreen(
                     Text(
                         text = "${entry.record.occurrences}× gesehen · $skills",
                         style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
-                        color = DaylightColors.Ivory.copy(alpha = 0.72f),
+                        color = DaylightColors.Ivory.copy(alpha = 0.92f),
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )

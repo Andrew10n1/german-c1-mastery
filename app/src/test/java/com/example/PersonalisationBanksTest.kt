@@ -31,7 +31,8 @@ class PersonalisationBanksTest {
         return JSONObject(f.readText())
     }
 
-    private val fieldIds = Fachgebiet.ALL.map { it.id }.toSet()
+    // GENERAL = field-neutral everyday personas (lane S batch 001, 4 Dec 2026, Instinct).
+    private val fieldIds = Fachgebiet.ALL.map { it.id }.toSet() + "GENERAL"
 
     private fun tagsOf(item: JSONObject): List<String> =
         item.getJSONArray("tags").let { arr -> (0 until arr.length()).map { arr.getString(it) } }

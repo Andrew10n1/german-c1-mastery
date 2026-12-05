@@ -887,6 +887,7 @@ fun GermanC1AppRoot(
                                 // SPEAK back (29 Nov 2026, experience direction §06/§10): the
                                 // screen's DsBackAction ("Zurück", speak_back_btn) needs this
                                 // wiring — DsBackAction + SPEAK + onBack land together.
+                                onOpenBundestag = { navController.navigate(ROUTE_BUNDESTAG_SPRECHEN) },
                                 onBack = { popOrGoHome() }
                             )
                         }
@@ -985,6 +986,50 @@ fun GermanC1AppRoot(
                                 onBack = { popOrGoHome() },
                             )
                         }
+                    }
+
+                    composable(ROUTE_EXAM_TRAINING) {
+                        val audioController = com.example.audio.rememberHybridC1AudioController()
+                        androidx.compose.runtime.DisposableEffect(Unit) { onDispose { audioController.stop() } }
+                        com.example.ui.screens.ExamTrainingScreen(
+                            onBack = { audioController.stop(); popOrGoHome() },
+                            onSpeak = { script, taskId -> audioController.speakMissionTranscript(script, "exam_$taskId") },
+                            onOpenModelltest = { openSubScreen(ROUTE_EXAM_MOCK) },
+                            onOpenModelltestGoethe = { openSubScreen(ROUTE_EXAM_MOCK_GOETHE) },
+                        )
+                    }
+
+                    composable(ROUTE_HOEREN_UEBUNG) {
+                        com.example.ui.screens.HoerenUebungScreen(onBack = { popOrGoHome() })
+                    }
+
+                    composable(ROUTE_SCHREIBEN_AUFGABEN) {
+                        com.example.ui.screens.SchreibenAufgabenScreen(onBack = { popOrGoHome() })
+                    }
+
+                    composable(ROUTE_EXAM_MOCK_GOETHE) {
+                        com.example.ui.screens.GoetheModelltestScreen(onBack = { popOrGoHome() })
+                    }
+
+                    composable(ROUTE_EXAM_MOCK) {
+                        val audioController = com.example.audio.rememberHybridC1AudioController()
+                        androidx.compose.runtime.DisposableEffect(Unit) { onDispose { audioController.stop() } }
+                        com.example.ui.screens.ExamMockScreen(
+                            onBack = { audioController.stop(); popOrGoHome() },
+                            onSpeak = { script, taskId -> audioController.speakMissionTranscript(script, "exam_mock_$taskId") },
+                        )
+                    }
+
+                    composable(ROUTE_DIKTAT_BANK) {
+                        com.example.ui.screens.DiktatBankScreen(onBack = { popOrGoHome() })
+                    }
+
+                    composable(ROUTE_SATZORDNUNG) {
+                        com.example.ui.screens.SatzordnungScreen(onBack = { popOrGoHome() })
+                    }
+
+                    composable(ROUTE_BUNDESTAG_SPRECHEN) {
+                        com.example.ui.screens.BundestagSprechenScreen(onBack = { popOrGoHome() })
                     }
 
                     composable(ROUTE_DIKTAT) {

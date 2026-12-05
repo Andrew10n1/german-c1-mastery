@@ -173,7 +173,7 @@ fun ReadingLibraryScreen(
     // progress hairline needs this screen's own scroll state, which DsScreen
     // does not expose.
     DaylightNightScope {
-    Box(modifier = modifier.fillMaxSize().background(DaylightColors.Night)) {
+    Box(modifier = modifier.fillMaxSize().background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(com.example.ui.ds.HubAccent.Wortschatz.deep, DaylightColors.Night)))) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -223,12 +223,16 @@ fun ReadingLibraryScreen(
                         label = "passage_entry"
                     ) { targetPassage ->
                         if (targetPassage == null) {
+                        // AnimatedContent stacks its children in a Box, so the list needs its own Column.
+                        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(DsSpace.sectionGap)) {
                         DaylightProfileHeader(
                             kicker = "Lesen",
                             title = "Lesesaal",
                             subtitle = "Lies, was Menschen schreiben.",
                             bleed = DsSpace.screenX,
-                            subtitleCaps = false
+                            subtitleCaps = false,
+                            height = 236.dp,
+                            scene = { ShelfScene(Modifier.fillMaxSize(), backdrop = false) }
                         )
                         // 30 Nov 2026: the domain chip rail is gone (flat navigation).
                         if (false && domains.size > 1) {
@@ -249,7 +253,7 @@ fun ReadingLibraryScreen(
                                     Text(
                                         "AUTHENTISCHE QUELLEN",
                                         style = DaylightLabel,
-                                        color = palette.primaryAccent,
+                                        color = androidx.compose.ui.graphics.Color.White,
                                         modifier = Modifier.testTag("lesesaal_anchor_header")
                                     )
                                     state.anchors.forEach { anchor ->
@@ -265,7 +269,7 @@ fun ReadingLibraryScreen(
                                     Text(
                                         com.example.ui.components.AI_LERNTEXT_LABEL + " · ÜBUNGSMATERIAL",
                                         style = DaylightLabel,
-                                        color = palette.textSecondary,
+                                        color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.85f),
                                         modifier = Modifier.testTag("lesesaal_ai_header")
                                     )
                                 }
@@ -276,6 +280,7 @@ fun ReadingLibraryScreen(
                                     )
                                 }
                             }
+                        }
                         }
                     } else {
                         PassageReader(
@@ -358,95 +363,62 @@ private fun DomainRail(
 /** One passage as a page: serif title, annotation rail on the leading edge. */
 @Composable
 private fun PassageCard(passage: C1ReadingPassage, onOpen: () -> Unit) {
-    val palette = LocalVibePalette.current
-    // Lane N: filled charcoal DsCard (no glass), photo desaturated so no warm architecture tone.
+    // One panel: photo flush to the top edge, text below it. No nested card, no ghost text.
     val hero = variedDomainHero(passage.domain, passage.id)
-    val licensedPhoto = com.example.ui.components.ScenePhotoResolver.photoFor(passage.id)
-    com.example.ui.ds.DsCard(
+    val licensed = com.example.ui.components.ScenePhotoResolver.photoFor(passage.id)
+    val photoRes: Int? = licensed?.resId ?: hero?.resId
+    val credit: String? = licensed?.credit ?: hero?.credit
+    com.example.ui.ds.GlassPanel(
         onClick = onOpen,
-        modifier = Modifier.testTag("passage_card_${passage.id}")
+        modifier = Modifier.testTag("passage_card_${passage.id}"),
+        contentPadding = 0.dp
     ) {
-        // Content images first (Andrew, 3 Dec 2026): the passage's own licensed photo, then
-        // the domain photo with its credit. Drawn glow field only when neither exists.
-        if (licensedPhoto != null) {
-            com.example.ui.components.ScenePhotoHero(
-                contentId = passage.id,
-                accent = palette.primaryAccent,
-                ground = palette.cardSurface
-            )
-        } else if (hero != null) {
-            Image(
-                painter = painterResource(hero.resId),
-                contentDescription = "Artikelbild zur Domäne ${domainLabel(passage.domain)}",
-                contentScale = ContentScale.Crop,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .aspectRatio(16f / 7f)
-                    .clip(MaterialTheme.shapes.medium)
+        Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f)) {
+            if (photoRes != null) {
+                Image(
+                    painter = painterResource(photoRes),
+                    contentDescription = "Artikelbild zur Domäne ${domainLabel(passage.domain)}",
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.matchParentSize()
+                )
+            } else {
+                com.example.ui.ds.HubScene(
+                    com.example.ui.ds.HubSceneKind.Journal,
+                    com.example.ui.ds.HubAccent.Wortschatz,
+                    Modifier.matchParentSize()
+                )
+            }
+        }
+        Column(
+            Modifier.fillMaxWidth().padding(horizontal = 18.dp).padding(bottom = 18.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Text(
+                text = "LESEBIBLIOTHEK · DOMÄNE ${domainLabel(passage.domain).uppercase()}",
+                style = DsKickerStyle,
+                color = com.example.ui.ds.HubAccent.Wortschatz.glow,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
             )
             Text(
-                text = hero.credit,
-                style = MaterialTheme.typography.labelSmall,
-                color = palette.textSecondary
+                text = passage.title,
+                style = DsArticleTitle,
+                color = androidx.compose.ui.graphics.Color.White,
+                maxLines = 3,
+                overflow = TextOverflow.Ellipsis
             )
-        } else {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .aspectRatio(16f / 7f)
-                    .clip(MaterialTheme.shapes.medium)
-                    .background(
-                        androidx.compose.ui.graphics.Brush.verticalGradient(
-                            listOf(com.example.ui.ds.PaletteB.BgTop, com.example.ui.ds.PaletteB.BgMid)
-                        )
-                    )
-                    .background(
-                        androidx.compose.ui.graphics.Brush.radialGradient(
-                            colors = listOf(
-                                com.example.ui.ds.PaletteB.AccentViolet.copy(alpha = 0.40f),
-                                androidx.compose.ui.graphics.Color.Transparent
-                            ),
-                            center = androidx.compose.ui.geometry.Offset(
-                                x = 160f + (passage.id.hashCode().and(0x7fffffff) % 5) * 150f,
-                                y = 90f
-                            ),
-                            radius = 520f
-                        )
-                    )
+            Text(
+                text = "~${passage.wordCount / 200 + 1} Min · ${passage.cefrLevel}",
+                style = MaterialTheme.typography.labelMedium,
+                color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.85f)
             )
-        }
-        Spacer(Modifier.height(DsSpace.md))
-        Row(verticalAlignment = Alignment.Top) {
-            // Margin annotation rail — the spine the composition is built on.
-            // Static accent rail: the spine the composition is built on. The
-            // old draw-in animation was decorative entrance motion
-            // (directive §1.2) and is gone.
-            Box(
-                modifier = Modifier
-                    .width(4.dp)
-                    .height(72.dp)
-                    .background(palette.primaryAccent, RoundedCornerShape(palette.visualStyle.trackRadiusDp.dp))
-            )
-            Spacer(Modifier.width(DsSpace.md))
-            Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+            if (credit != null) {
                 Text(
-                    text = "LESEBIBLIOTHEK · DOMÄNE ${domainLabel(passage.domain).uppercase()}",
-                    style = DsKickerStyle,
-                    color = palette.accentFor(DsMood.PRIMARY),
+                    text = credit,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.7f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
-                )
-                Text(
-                    text = passage.title,
-                    style = DsArticleTitle,
-                    color = palette.textPrimary,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
-                )
-                Text(
-                    text = "~${passage.wordCount / 200 + 1} Min · ${passage.cefrLevel}",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = palette.textSecondary
                 )
             }
         }
@@ -477,25 +449,25 @@ private fun PassageReader(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(3.dp)
-                .background(palette.textPrimary.copy(alpha = 0.08f), RoundedCornerShape(palette.visualStyle.trackRadiusDp.dp))
+                .background(androidx.compose.ui.graphics.Color.White.copy(alpha = 0.14f), RoundedCornerShape(palette.visualStyle.trackRadiusDp.dp))
         ) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth(readFraction.coerceIn(0.02f, 1f))
                     .height(3.dp)
-                    .background(palette.primaryAccent, RoundedCornerShape(palette.visualStyle.trackRadiusDp.dp))
+                    .background(com.example.ui.ds.HubAccent.Wortschatz.glow, RoundedCornerShape(palette.visualStyle.trackRadiusDp.dp))
                     .testTag("reading_progress")
             )
         }
         Text(
             text = "LESEBIBLIOTHEK · DOMÄNE ${domainLabel(passage.domain).uppercase()}",
             style = DsKickerStyle,
-            color = palette.accentFor(DsMood.PRIMARY)
+            color = com.example.ui.ds.HubAccent.Wortschatz.glow
         )
         Text(
             text = passage.title,
             style = DsArticleTitle,
-            color = palette.textPrimary
+            color = androidx.compose.ui.graphics.Color.White
         )
         // Verified licensed photo first (photo-licences lane, 29 Nov 2026):
         // same precedence fix as PassageCard — the licensed map used to be
@@ -505,7 +477,7 @@ private fun PassageReader(
         if (licensedPhoto != null) {
             com.example.ui.components.ScenePhotoHero(
                 contentId = passage.id,
-                accent = palette.primaryAccent,
+                accent = com.example.ui.ds.HubAccent.Wortschatz.glow,
                 ground = palette.cardSurface
             )
         } else variedDomainHero(passage.domain, passage.id)?.let { hero ->
@@ -524,7 +496,7 @@ private fun PassageReader(
             Text(
                 text = hero.credit,
                 style = MaterialTheme.typography.labelSmall,
-                color = palette.textSecondary
+                color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.82f)
             )
         } ?: run {
             // No photo for this domain and none licensed for this passage:
@@ -532,7 +504,7 @@ private fun PassageReader(
             // scene (lane 7, 29 Nov 2026).
             com.example.ui.components.ScenePhotoHero(
                 contentId = passage.id,
-                accent = palette.primaryAccent,
+                accent = com.example.ui.ds.HubAccent.Wortschatz.glow,
                 ground = palette.cardSurface
             )
         }
@@ -541,7 +513,7 @@ private fun PassageReader(
             DsPill(text = "~${passage.wordCount / 200 + 1} Min", mood = DsMood.NEUTRAL)
         }
         // Annotation rail: provenance, level, and margin notes on the source.
-        DaylightCard {
+        com.example.ui.ds.GlassPanel {
             Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
                 AnnotationLine("Quelle", passage.source)
                 AnnotationLine("Niveau", passage.cefrLevel)
@@ -572,7 +544,7 @@ private fun PassageReader(
                         "MARGINALE · VERSTÄNDNIS"
                     },
                     style = DsKickerStyle,
-                    color = palette.accentFor(DsMood.PRIMARY)
+                    color = com.example.ui.ds.HubAccent.Wortschatz.glow
                 )
                 passage.comprehensionTasks.forEachIndexed { index, task ->
                     MarginQuestionCard(
@@ -584,11 +556,7 @@ private fun PassageReader(
                 }
             }
         }
-        DsGhostAction(
-            text = "Zurück zur Bibliothek",
-            onClick = onClose,
-            testTag = "passage_close_btn"
-        )
+        com.example.ui.ds.GlassListRow(title = "Zurück zur Bibliothek", onClick = onClose, tag = "passage_close_btn")
     }
 }
 
@@ -599,30 +567,29 @@ private fun MarginQuestionCard(
     selectedOption: Int?,
     onAnswered: (Int) -> Unit
 ) {
-    val palette = LocalVibePalette.current
     val haptics = LocalHapticFeedback.current
     val revealed = selectedOption != null
     val isCorrect = selectedOption == task.correctIndex
-    DaylightCard {
+    com.example.ui.ds.GlassPanel {
         Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
             Text(
                 text = "Frage $index",
                 style = MaterialTheme.typography.labelMedium,
-                color = palette.accentFor(DsMood.PRIMARY)
+                color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.78f)
             )
             Text(
                 text = task.question,
                 style = DsReadingBody,
-                color = palette.textPrimary
+                color = androidx.compose.ui.graphics.Color.White
             )
             task.options.forEachIndexed { optionIndex, option ->
                 val isAnswer = optionIndex == task.correctIndex
                 val chosen = selectedOption == optionIndex
                 val optionColor = when {
-                    revealed && isAnswer -> palette.primaryAccent
-                    revealed && chosen -> palette.errorColor
-                    revealed -> palette.textSecondary
-                    else -> palette.textPrimary
+                    revealed && isAnswer -> androidx.compose.ui.graphics.Color(0xFF7BE0A4)
+                    revealed && chosen -> androidx.compose.ui.graphics.Color(0xFFFF9A9A)
+                    revealed -> androidx.compose.ui.graphics.Color.White.copy(alpha = 0.7f)
+                    else -> androidx.compose.ui.graphics.Color.White
                 }
                 val washAlpha by animateFloatAsState(
                     targetValue = if (revealed && (isAnswer || chosen)) 0.14f else 0.05f,
@@ -654,8 +621,8 @@ private fun MarginQuestionCard(
                     Text(
                         text = option,
                         style = MaterialTheme.typography.bodyMedium,
-                        color = if (revealed && !isAnswer && !chosen) palette.textSecondary
-                        else palette.textPrimary
+                        color = if (revealed && !isAnswer && !chosen) androidx.compose.ui.graphics.Color.White.copy(alpha = 0.8f)
+                        else androidx.compose.ui.graphics.Color.White
                     )
                 }
             }
@@ -668,12 +635,12 @@ private fun MarginQuestionCard(
                     Text(
                         text = if (isCorrect) "Richtig." else "Nicht ganz.",
                         style = MaterialTheme.typography.labelMedium,
-                        color = if (isCorrect) palette.primaryAccent else palette.errorColor
+                        color = if (isCorrect) androidx.compose.ui.graphics.Color(0xFF7BE0A4) else androidx.compose.ui.graphics.Color(0xFFFF9A9A)
                     )
                     Text(
                         text = task.explanation,
                         style = MaterialTheme.typography.bodySmall,
-                        color = palette.textSecondary
+                        color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.8f)
                     )
                 }
             }
@@ -688,13 +655,13 @@ private fun AnnotationLine(label: String, value: String) {
         Text(
             text = label,
             style = MaterialTheme.typography.labelMedium,
-            color = palette.textSecondary,
+            color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.82f),
             modifier = Modifier.width(72.dp)
         )
         Text(
             text = value,
             style = MaterialTheme.typography.bodySmall,
-            color = palette.textPrimary
+            color = androidx.compose.ui.graphics.Color.White
         )
     }
 }
@@ -730,27 +697,25 @@ private fun LibraryEmptyFrame(
 ) {
     // An invitation, not a dead end (directive §3.4): the empty frame always
     // offers a next step — reload the library, or clear the domain filter.
-    DaylightCard(modifier = Modifier.testTag("library_empty")) {
-        DsStateView(
-            kind = DsStateKind.EMPTY,
-            title = "Die Bibliothek ist leer",
-            body = hint,
-            actionLabel = actionLabel,
-            onAction = onAction
-        )
+    com.example.ui.ds.GlassPanel(modifier = Modifier.testTag("library_empty"), contentPadding = 0.dp) {
+        com.example.ui.ds.HubScene(com.example.ui.ds.HubSceneKind.Journal, com.example.ui.ds.HubAccent.Wortschatz, Modifier.fillMaxWidth().height(130.dp))
+        Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text("Die Bibliothek ist leer", style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Black), color = androidx.compose.ui.graphics.Color.White)
+            Text(hint, style = MaterialTheme.typography.bodyLarge, color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.9f))
+            if (actionLabel != null && onAction != null) com.example.ui.ds.GlassListRow(title = actionLabel, onClick = onAction, tag = "library_empty_action")
+        }
     }
 }
 
 @Composable
 private fun LibraryErrorFrame(message: String, onRetry: () -> Unit) {
-    DaylightCard(modifier = Modifier.testTag("library_error")) {
-        DsStateView(
-            kind = DsStateKind.ERROR,
-            title = "Bibliothek nicht geladen",
-            body = message,
-            actionLabel = "Erneut versuchen",
-            onAction = onRetry
-        )
+    com.example.ui.ds.GlassPanel(modifier = Modifier.testTag("library_error"), contentPadding = 0.dp) {
+        com.example.ui.ds.HubScene(com.example.ui.ds.HubSceneKind.Journal, com.example.ui.ds.HubAccent.Wortschatz, Modifier.fillMaxWidth().height(130.dp))
+        Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text("Bibliothek nicht geladen", style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Black), color = androidx.compose.ui.graphics.Color.White)
+            Text(message, style = MaterialTheme.typography.bodyLarge, color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.9f))
+            com.example.ui.ds.GlassListRow(title = "Erneut versuchen", onClick = onRetry, tag = "library_error_retry")
+        }
     }
 }
 
@@ -758,7 +723,7 @@ private fun LibraryErrorFrame(message: String, onRetry: () -> Unit) {
 @Composable
 private fun AnchorListCard(anchor: com.example.domain.model.AuthenticReadingAnchor, onOpen: () -> Unit) {
     val palette = LocalVibePalette.current
-    DaylightCard(
+    com.example.ui.ds.GlassPanel(
         onClick = onOpen,
         modifier = Modifier.testTag("anchor_card_${anchor.unitId}")
     ) {
@@ -767,21 +732,21 @@ private fun AnchorListCard(anchor: com.example.domain.model.AuthenticReadingAnch
                 modifier = Modifier
                     .width(4.dp)
                     .height(72.dp)
-                    .background(palette.primaryAccent, RoundedCornerShape(palette.visualStyle.trackRadiusDp.dp))
+                    .background(com.example.ui.ds.HubAccent.Wortschatz.glow, RoundedCornerShape(palette.visualStyle.trackRadiusDp.dp))
             )
             Spacer(Modifier.width(DsSpace.md))
             Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
                 Text(
                     text = "AUTHENTISCH · ${anchor.primary.publisher.uppercase()}",
                     style = DsKickerStyle,
-                    color = palette.accentFor(DsMood.PRIMARY),
+                    color = com.example.ui.ds.HubAccent.Wortschatz.glow,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
                     text = anchor.primary.title,
                     style = DsArticleTitle,
-                    color = palette.textPrimary,
+                    color = androidx.compose.ui.graphics.Color.White,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -799,13 +764,13 @@ private fun AnchorListCard(anchor: com.example.domain.model.AuthenticReadingAnch
                         )
                     },
                     style = MaterialTheme.typography.labelSmall,
-                    color = palette.textSecondary
+                    color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.82f)
                 )
                 if (anchor.summaryDe.isNotBlank()) {
                     Text(
                         text = anchor.summaryDe,
                         style = MaterialTheme.typography.bodySmall,
-                        color = palette.textSecondary,
+                        color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.82f),
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis
                     )

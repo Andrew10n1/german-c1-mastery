@@ -8,6 +8,7 @@ import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import com.example.ui.ds.pressScale
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -138,7 +139,7 @@ fun ObjektivPicker(
             .padding(horizontal = 22.dp, vertical = 28.dp)
             .testTag("objektiv_picker")
     ) {
-        Text(kicker.uppercase(), style = DaylightLabel, color = b.TextSecondary.copy(alpha = 0.7f))
+        Text(kicker.uppercase(), style = DaylightLabel, color = b.TextSecondary.copy(alpha = 0.88f))
         Spacer(Modifier.size(10.dp))
         Text(headline, style = daylightSerif(44.sp), color = b.TextPrimary)
 
@@ -242,10 +243,10 @@ fun ObjektivPicker(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .heightIn(min = 56.dp)
-                .clip(RoundedCornerShape(28.dp))
-                .background(b.PrimaryFill)
-                .clickable(role = Role.Button) {
+                .heightIn(min = 60.dp)
+                .clip(RoundedCornerShape(30.dp))
+                .background(if (isOn && !listMode) com.example.ui.ds.Immersive.Glass else androidx.compose.ui.graphics.Color.White)
+                .pressScale {
                     if (listMode) onDone?.invoke() else onToggle(current.id)
                 }
                 .testTag("objektiv_primary"),
@@ -256,7 +257,7 @@ fun ObjektivPicker(
                 fontFamily = InterDaylightFamily,
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 17.sp,
-                color = b.TextPrimary,
+                color = if (isOn && !listMode) androidx.compose.ui.graphics.Color.White else com.example.ui.ds.Immersive.Ink,
                 textAlign = TextAlign.Center,
                 maxLines = 2,
                 modifier = Modifier.padding(horizontal = 20.dp, vertical = 14.dp)
@@ -265,14 +266,17 @@ fun ObjektivPicker(
         if (!listMode && onDone != null && selected.isNotEmpty()) {
             Text(
                 doneLabel.uppercase(),
-                style = DaylightLabel,
-                color = b.TextSecondary,
+                style = DaylightLabel.copy(fontWeight = FontWeight.Bold),
+                color = com.example.ui.ds.Immersive.Ink,
                 textAlign = TextAlign.Center,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .heightIn(min = 48.dp)
-                    .clickable(role = Role.Button) { onDone() }
-                    .padding(top = 16.dp)
+                    .padding(top = 12.dp)
+                    .heightIn(min = 52.dp)
+                    .clip(RoundedCornerShape(26.dp))
+                    .background(b.AccentVioletLight)
+                    .pressScale { onDone() }
+                    .padding(vertical = 15.dp)
                     .testTag("objektiv_done")
             )
         }
@@ -394,8 +398,13 @@ private fun Dial(
                     Text(
                         (if (on) "✓  " else "") + "$unitLabel ${idx + 1} von $n".uppercase(),
                         style = DaylightLabel,
-                        color = if (on) b.AccentVioletLight else b.TextSecondary,
-                        textAlign = TextAlign.Center
+                        // Render 4 Dec: the label sat on the photo at low contrast; now white on a dark chip.
+                        color = androidx.compose.ui.graphics.Color.White,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(androidx.compose.ui.graphics.Color.Black.copy(alpha = if (on) 0.70f else 0.55f))
+                            .padding(horizontal = 12.dp, vertical = 6.dp)
                     )
                 }
             }

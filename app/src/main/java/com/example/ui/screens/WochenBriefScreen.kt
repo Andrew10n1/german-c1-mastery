@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.ds.GlassPanel
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -32,7 +33,7 @@ fun WochenBriefScreen(
         onBack = onBack,
         modifier = modifier,
     ) {
-        DaylightCard {
+        GlassPanel {
             Text(
                 text = letter.body,
                 style = daylightSerif(19.sp, lineHeightEm = 1.35f),

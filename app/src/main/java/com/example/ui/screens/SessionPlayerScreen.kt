@@ -627,41 +627,39 @@ fun SessionPlayerScreen(
                         }
                         // §7.6 Pause: scrim over the (state-preserving) beat; resume returns to it.
                         if (session.paused) {
-                            Surface(
-                                modifier = Modifier.fillMaxSize(),
-                                color = palette.canvasBg.copy(alpha = 0.94f)
+                            com.example.ui.ds.ImmersiveBackdrop(
+                                accent = com.example.ui.ds.SkillAccent.Hoeren,
+                                modifier = Modifier.fillMaxSize()
                             ) {
                                 Column(
                                     modifier = Modifier.fillMaxSize().padding(DsSpace.xxl),
-                                    verticalArrangement = Arrangement.Center,
+                                    verticalArrangement = Arrangement.spacedBy(DsSpace.lg, Alignment.CenterVertically),
                                     horizontalAlignment = Alignment.CenterHorizontally
                                 ) {
-                                    DsCard {
-                                        Text(
-                                            text = "Pausiert",
-                                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                                            color = palette.textPrimary
-                                        )
-                                        DsGlowButton(
-                                            text = "Weiter lernen",
-                                            // S-01: bump the revision so the
-                                            // scrim recomposes away on resume.
-                                            onClick = { session.togglePause(); sessionUiRevision += 1 },
-                                            mood = DsMood.PRIMARY,
-                                            testTag = "session_resume"
-                                        )
-                                        // Leave from the pause sheet: same exit path as the header exit.
-                                        DsGhostAction(
-                                            text = "Sitzung verlassen",
-                                            onClick = {
-                                                stopAudio()
-                                                com.example.ui.sound.FocusStageSoundManager.stopAmbience()
-                                                onExitToHome()
-                                            },
-                                            testTag = "session_pause_leave",
-                                            modifier = Modifier.heightIn(min = 48.dp)
-                                        )
-                                    }
+                                    Text(
+                                        text = "Pausiert",
+                                        style = MaterialTheme.typography.displaySmall.copy(fontWeight = FontWeight.Bold),
+                                        color = androidx.compose.ui.graphics.Color.White
+                                    )
+                                    com.example.ui.ds.ImmersiveButton(
+                                        text = "Weiter lernen",
+                                        // S-01: bump the revision so the
+                                        // scrim recomposes away on resume.
+                                        onClick = { session.togglePause(); sessionUiRevision += 1 },
+                                        tag = "session_resume",
+                                        accent = com.example.ui.ds.SkillAccent.Hoeren
+                                    )
+                                    // Leave from the pause sheet: same exit path as the header exit.
+                                    com.example.ui.ds.ImmersiveButton(
+                                        text = "Sitzung verlassen",
+                                        onClick = {
+                                            stopAudio()
+                                            com.example.ui.sound.FocusStageSoundManager.stopAmbience()
+                                            onExitToHome()
+                                        },
+                                        tag = "session_pause_leave",
+                                        primary = false
+                                    )
                                 }
                             }
                         }

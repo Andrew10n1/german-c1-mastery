@@ -52,7 +52,7 @@ class C1CurriculumRepository(context: Context? = null) : com.example.domain.engi
     }
 
     private val mergedVocab: List<C1VocabCard> by lazy {
-        (yearExpansion.extraVocabCards +
+        (yearExpansion.extraVocabCards.filter { !it.register.contains("derb", ignoreCase = true) } +
             PersonalizedLibraryLoader.extractContextualExpressionCards(personalizedBundle) +
             bundle.repoVocabCards +
             C1VocabAndQuizData.vocabCards
@@ -62,6 +62,7 @@ class C1CurriculumRepository(context: Context? = null) : com.example.domain.engi
     private val mergedQuiz: List<C1QuizItem> by lazy {
         (yearExpansion.extraQuizProbes +
             PrecisionTaskLoader.load(context) +
+            GrammarBankLoader.load(context) +
             bundle.repoQuizItems +
             C1VocabAndQuizData.quizItems
         ).distinctBy { it.id }

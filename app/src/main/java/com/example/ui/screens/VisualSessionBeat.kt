@@ -203,7 +203,7 @@ fun VisualSessionBeat(
     val haptic = LocalHapticFeedback.current
     val queue = controlState.dailySessionQueue
     // One signal accent: amber. Pillar identity lives in label + icon, not hue.
-    // Lane J (3 Dec 2026 Berlin, Instinct): amber/ember is banned; the signal accent is PaletteB violet.
+    // Lane J (3 Dec 2026 Berlin, Instinct): amber/signal is banned; the signal accent is PaletteB violet.
     val pillarColor = com.example.ui.ds.PaletteB.AccentVioletLight
 
     // Visual beat type mapping
@@ -211,7 +211,9 @@ fun VisualSessionBeat(
 
     Box(modifier = modifier.fillMaxSize()) {
         // Theme ambient backdrop
-        SessionAmbientBackdrop(palette = palette, pillarColor = pillarColor)
+        // 4 Dec 2026 (redesign worker 1): immersive accent backdrop per beat type replaces the flat ambient gradient.
+        val (beatAccent, beatScene) = beatLook(visualBeatType)
+        com.example.ui.ds.ImmersiveBackdrop(accent = beatAccent, decor = com.example.ui.ds.HeroDecor.Dots) {}
         // Focus Stage scene stage (item 1): full-bleed key art for this beat's
         // scene type, drifting slowly behind the content, scrimmed for readability.
         val stageSceneType = beat.personalizedExercise?.visualSceneType
@@ -245,6 +247,7 @@ fun VisualSessionBeat(
                     .padding(bottom = 100.dp),
                 verticalArrangement = Arrangement.spacedBy(0.dp)
             ) {
+                BeatHeader(beat = beat, accent = beatAccent, scene = beatScene)
                 val isAuthenticStage = beat.authenticLessonStageId != null &&
                     beat.authenticListeningMission == null && beat.readingPassage == null
                 val gatePass = beatHasRenderableContent(
@@ -432,11 +435,49 @@ private fun VisualBeatBottomAction(
     Box(
         modifier = Modifier
             .fillMaxWidth()
+            .background(Brush.verticalGradient(listOf(Color.Transparent, com.example.ui.ds.Immersive.Base.copy(alpha = 0.85f))))
             .padding(horizontal = DsSpace.screenX, vertical = DsSpace.md)
     ) {
-        androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth(), contentAlignment = androidx.compose.ui.Alignment.Center) {
-            com.example.ui.ds.DsButton(text = "Weiter zum nächsten Schritt", onClick = onContinue)
+        BeatPrimary(text = "Weiter zum nächsten Schritt", onClick = onContinue, testTag = "beat_continue_btn")
+    }
+}
+
+/** Accent and vector scene per beat type, so every step has its own look. */
+private fun beatLook(type: VisualBeatType): Pair<com.example.ui.ds.SkillAccent, com.example.ui.ds.SceneKind> = when (type) {
+    VisualBeatType.VISUAL_LESSON -> com.example.ui.ds.SkillAccent.Lesen to com.example.ui.ds.SceneKind.Lesen
+    VisualBeatType.VISUAL_STORY -> com.example.ui.ds.SkillAccent.Lesen to com.example.ui.ds.SceneKind.Lesen
+    VisualBeatType.VISUAL_MEMORY -> com.example.ui.ds.SkillAccent.Pruefung to com.example.ui.ds.SceneKind.Kompass
+    VisualBeatType.VISUAL_PRODUCTION -> com.example.ui.ds.SkillAccent.Schreiben to com.example.ui.ds.SceneKind.Schreiben
+    VisualBeatType.VISUAL_SITUATION -> com.example.ui.ds.SkillAccent.Sprechen to com.example.ui.ds.SceneKind.Sprechen
+    VisualBeatType.VISUAL_MEDIA -> com.example.ui.ds.SkillAccent.Hoeren to com.example.ui.ds.SceneKind.Hoeren
+    VisualBeatType.VISUAL_TRANSFER -> com.example.ui.ds.SkillAccent.Pruefung to com.example.ui.ds.SceneKind.Kompass
+}
+
+/**
+ * Compact step header: kicker + big title on the left, a 84dp vector scene mark on the right.
+ * Kept short on purpose so the first interaction of every beat stays above the fold.
+ */
+@Composable
+private fun BeatHeader(beat: DailySessionBeat, accent: com.example.ui.ds.SkillAccent, scene: com.example.ui.ds.SceneKind) {
+    Row(
+        Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg).padding(top = DsSpace.sm, bottom = DsSpace.xs).testTag("beat_header"),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(
+                beat.targetPillar.shortLabel.uppercase(),
+                style = com.example.ui.ds.DaylightLabel,
+                color = accent.glow
+            )
+            Text(
+                beat.title,
+                style = androidx.compose.ui.text.TextStyle(fontSize = 26.sp, lineHeight = 30.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.3).sp),
+                color = Color.White,
+                maxLines = 3,
+                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+            )
         }
+        com.example.ui.ds.SkillScene(scene, accent, Modifier.size(84.dp))
     }
 }
 
@@ -524,7 +565,7 @@ internal fun renderVisualLessonBeat(
     if (unitDeck != null && pilotStage == 0) {
         @Composable
         fun pilotStageDeckPuzzle() {
-        Column(Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md).testTag("unit_visual_deck"), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
+        Column(Modifier.fillMaxWidth().beatStage(com.example.ui.ds.SkillAccent.Lesen).padding(horizontal = DsSpace.lg, vertical = DsSpace.lg).testTag("unit_visual_deck"), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
             if (!showPuzzle) {
                 UnitVisualLearningExperience(
                     deck = unitDeck,
@@ -581,8 +622,8 @@ internal fun renderVisualLessonBeat(
                         )
                     }
                 )
-                androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth(), contentAlignment = androidx.compose.ui.Alignment.Center) { com.example.ui.ds.DsButton(text = "Weiter zum Wortschatz", onClick = { advanceTo(1) }) }
-                androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth(), contentAlignment = androidx.compose.ui.Alignment.Center) { com.example.ui.ds.DsButton(text = "Zurück zur Erklärung", onClick = { showPuzzle = false }, tone = com.example.ui.ds.DsButtonTone.Text) }
+                BeatPrimary(text = "Weiter zum Wortschatz", onClick = { advanceTo(1) })
+                BeatGhost(text = "Zurück zur Erklärung", onClick = { showPuzzle = false })
             }
         }
         }
@@ -592,7 +633,7 @@ internal fun renderVisualLessonBeat(
     if (unit != null && pilotStage == 1) {
         @Composable
         fun pilotStageVocab() {
-        Column(Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md).testTag("pilot_vocab_step"), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
+        Column(Modifier.fillMaxWidth().beatStage(com.example.ui.ds.SkillAccent.Lesen).padding(horizontal = DsSpace.lg, vertical = DsSpace.lg).testTag("pilot_vocab_step"), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
             val vocabWords = remember(unit) {
                 unit.content.expressions.map { vocabWordFrom(it, "Wortschatz") } +
                     unit.listeningEpisode?.keyTerms.orEmpty().map { vocabWordFrom(it, "Podcast") } +
@@ -600,7 +641,7 @@ internal fun renderVisualLessonBeat(
             }
             Text("Wörter zu „${unit.title}“", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
             VocabWordCards(words = vocabWords, onSpeak = { audioController?.speakPhrase(it) })
-            androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth(), contentAlignment = androidx.compose.ui.Alignment.Center) { com.example.ui.ds.DsButton(text = "Weiter zum Hören", onClick = { advanceTo(2) }) }
+            BeatPrimary(text = "Weiter zum Hören", onClick = { advanceTo(2) })
         }
         }
         pilotStageVocab()
@@ -639,7 +680,7 @@ internal fun renderVisualLessonBeat(
             }
             if (unit.content.listening.isNotBlank()) {
                 IvoryCard {
-                val palette = LocalVibePalette.current
+                    val palette = LocalVibePalette.current
                     Text(
                         "DIALOG DER EINHEIT · MITLESEN",
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
@@ -653,14 +694,14 @@ internal fun renderVisualLessonBeat(
                         modifier = Modifier.testTag("unit_listening_voice_label")
                     )
                     val speakers = remember(unit.id) { unit.content.listening.lines().map { it.substringBefore(": ", "") }.filter { it.isNotBlank() }.distinct().take(4) }
-                    val ember = com.example.ui.ds.PaletteB.AccentVioletLight
+                    val signal = com.example.ui.ds.PaletteB.AccentVioletLight
                     val ivoryC = com.example.ui.ds.DaylightColors.Ivory
                     @Composable
                     fun Avatar(name: String, size: androidx.compose.ui.unit.Dp, ring: Boolean) {
                         Box(
                             Modifier.size(size).clip(androidx.compose.foundation.shape.CircleShape)
                                 .background(ivoryC.copy(alpha = 0.10f))
-                                .border(if (ring) 2.dp else 1.dp, if (ring) ember else ivoryC.copy(alpha = 0.3f), androidx.compose.foundation.shape.CircleShape),
+                                .border(if (ring) 2.dp else 1.dp, if (ring) signal else ivoryC.copy(alpha = 0.3f), androidx.compose.foundation.shape.CircleShape),
                             contentAlignment = Alignment.Center
                         ) {
                             Text(name.take(1).uppercase(), style = androidx.compose.ui.text.TextStyle(fontFamily = com.example.ui.ds.InstrumentSerifFamily, fontSize = (size.value * 0.46f).sp, color = ivoryC))
@@ -684,12 +725,12 @@ internal fun renderVisualLessonBeat(
                             val bubble: @Composable () -> Unit = {
                                 Box(
                                     Modifier.widthIn(max = 270.dp)
-                                        .background(if (right) ember.copy(alpha = 0.2f) else ivoryC.copy(alpha = 0.10f), androidx.compose.foundation.shape.RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp, bottomStart = if (right) 18.dp else 4.dp, bottomEnd = if (right) 4.dp else 18.dp))
+                                        .background(if (right) signal.copy(alpha = 0.2f) else ivoryC.copy(alpha = 0.10f), androidx.compose.foundation.shape.RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp, bottomStart = if (right) 18.dp else 4.dp, bottomEnd = if (right) 4.dp else 18.dp))
                                         .padding(horizontal = 14.dp, vertical = 10.dp)
                                 ) {
                                     Text(
                                         buildAnnotatedString {
-                                            withStyle(SpanStyle(fontWeight = FontWeight.Bold, color = ember)) { append("$speaker: ") }
+                                            withStyle(SpanStyle(fontWeight = FontWeight.Bold, color = signal)) { append("$speaker: ") }
                                             append(line.substringAfter(": "))
                                         },
                                         style = MaterialTheme.typography.bodyMedium,
@@ -704,19 +745,19 @@ internal fun renderVisualLessonBeat(
                             }
                         }
                     }
-                    DsGhostAction(
+                    BeatGhost(
                         text = if (dialogueTts.isSpeaking) "Vorlesen … (Stoppen)" else "Vorlesen",
                         onClick = {
                             if (dialogueTts.isSpeaking) dialogueTts.stop() else dialogueTts.speak(unit.content.listening)
                         },
                         testTag = "dialogue_play"
                     )
-                    DsGhostAction(
+                    BeatGhost(
                         text = "Wiederholen",
                         onClick = { dialogueTts.replay() },
                         testTag = "dialogue_replay"
                     )
-                    DsGhostAction(
+                    BeatGhost(
                         text = "Tempo: ${speedLabel(dialogueTts.speed)}",
                         onClick = { dialogueTts.cycleSpeed() },
                         testTag = "dialogue_speed"
@@ -742,7 +783,7 @@ internal fun renderVisualLessonBeat(
             val speakingTask = anchorSpeakingPrompt ?: unit.content.speaking
             if (speakingTask.isNotBlank()) {
                 IvoryCard {
-                val palette = LocalVibePalette.current
+                    val palette = LocalVibePalette.current
                     Text(
                         "SPRECHEN · LAUT AUSSPRECHEN",
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
@@ -759,7 +800,7 @@ internal fun renderVisualLessonBeat(
                         style = MaterialTheme.typography.bodyMedium,
                         color = palette.textPrimary
                     )
-                    DsGhostAction(
+                    BeatGhost(
                         text = "Vorlesen (synthetische Stimme)",
                         onClick = { dialogueTts.speak(speakingTask) },
                         testTag = "unit_speaking_speak"
@@ -829,7 +870,7 @@ internal fun renderVisualLessonBeat(
         } else {
             null
         }
-        Column(Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md).testTag("pilot_listening_step"), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
+        Column(Modifier.fillMaxWidth().beatStage(com.example.ui.ds.SkillAccent.Hoeren).padding(horizontal = DsSpace.lg, vertical = DsSpace.lg).testTag("pilot_listening_step"), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
             pilotListeningEpisodeCard(episode, playableEpisode)
             pilotListeningDialogueSpeakingCards()
             pilotListeningInteractionTransferCards()
@@ -895,7 +936,7 @@ internal fun renderVisualLessonBeat(
                 }
                 }
             }
-            androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth(), contentAlignment = androidx.compose.ui.Alignment.Center) { com.example.ui.ds.DsButton(text = "Weiter zum Video", onClick = { advanceTo(3) }) }
+            BeatPrimary(text = "Weiter zum Video", onClick = { advanceTo(3) })
         }
         }
         pilotStageListening()
@@ -905,7 +946,7 @@ internal fun renderVisualLessonBeat(
         @Composable
         fun pilotStageVideo() {
         val video = unit.video
-        Column(Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md).testTag("pilot_video_step"), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
+        Column(Modifier.fillMaxWidth().beatStage(com.example.ui.ds.SkillAccent.Hoeren).padding(horizontal = DsSpace.lg, vertical = DsSpace.lg).testTag("pilot_video_step"), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
             Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
                 Text("SCHRITT 4/6 · VIDEO · GLEICHES THEMA", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.textSecondary)
                 if (video != null) {
@@ -915,7 +956,7 @@ internal fun renderVisualLessonBeat(
                         "Externer Link (${hostOf(video.url)}). " + if (video.review == "reviewed_transcript") "Inhalt von uns per Transkript geprüft." else "Von uns bisher nur die Seite geprüft, nicht der Inhalt.",
                         style = MaterialTheme.typography.bodySmall, color = palette.textSecondary
                     )
-                    com.example.ui.ds.DsButton(text = "Video öffnen", onClick = { uriHandler.openUri(video.url) }, tone = com.example.ui.ds.DsButtonTone.Secondary)
+                    BeatGhost(text = "Video öffnen", onClick = { uriHandler.openUri(video.url) })
                 } else {
                     Text("Für diese Einheit ist noch kein passendes Video kuratiert. Es wird bewusst kein beliebiger Kanal verlinkt.", style = MaterialTheme.typography.bodyMedium, color = palette.textSecondary)
                 }
@@ -944,7 +985,7 @@ internal fun renderVisualLessonBeat(
                     }
                 )
             }
-            DaylightPrimaryButton(text = "Weiter zum Text", onClick = { advanceTo(4) }, mood = pillarMood(beat.targetPillar))
+            BeatPrimary(text = "Weiter zum Text", onClick = { advanceTo(4) }, mood = pillarMood(beat.targetPillar))
         }
         }
         pilotStageVideo()
@@ -956,7 +997,7 @@ internal fun renderVisualLessonBeat(
         val deck = unit.visualDeck
         var retrievalText by rememberSaveable(beat.id) { mutableStateOf("") }
         var solutionRevealed by rememberSaveable(beat.id) { mutableStateOf(false) }
-        Column(Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md).testTag("pilot_recall_step"), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
+        Column(Modifier.fillMaxWidth().beatStage(com.example.ui.ds.SkillAccent.Pruefung).padding(horizontal = DsSpace.lg, vertical = DsSpace.lg).testTag("pilot_recall_step"), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
             // Lane J (3 Dec 2026 Berlin, Instinct): flat, no card around the recall prompt.
             Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
                 Text("SCHRITT 6/6 · RÜCKBLICK OHNE HILFE", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.textSecondary)
@@ -982,7 +1023,7 @@ internal fun renderVisualLessonBeat(
                     modifier = Modifier.fillMaxWidth().testTag("pilot_recall_input")
                 )
                 if (!solutionRevealed) {
-                    DsGhostAction(
+                    BeatGhost(
                         text = "Abgleichen & Lösung aufdecken",
                         testTag = "pilot_recall_reveal",
                         onClick = { if (retrievalText.isNotBlank()) solutionRevealed = true }
@@ -997,7 +1038,7 @@ internal fun renderVisualLessonBeat(
                     visualTestTag = "pilot_recall_visual_summary"
                 )
             }
-            DaylightPrimaryButton(text = "Einheit abschließen", onClick = {
+            BeatPrimary(text = "Einheit abschließen", onClick = {
                 unit?.id?.let { onPilotStageAdvanced(it, PilotSessionRetention.STAGE_FINISHED) }
                 onComplete()
             }, mood = pillarMood(beat.targetPillar), enabled = solutionRevealed)
@@ -1050,7 +1091,7 @@ internal fun renderVisualLessonBeat(
                             },
                             footer = {
                                 if (selected != null) {
-                                    DaylightPrimaryButton(
+                                    BeatPrimary(
                                         text = if (taskIndex < passage.comprehensionTasks.lastIndex) "Nächste Abruffrage" else "Lesemission abschließen",
                                         onClick = {
                                             if (taskIndex < passage.comprehensionTasks.lastIndex) {
@@ -1089,7 +1130,7 @@ internal fun renderVisualLessonBeat(
                         val glossOpen = openGloss == glossIndex
                         Surface(
                             shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
-                            color = if (glossOpen) palette.cardSurface else androidx.compose.ui.graphics.Color.Transparent,
+                            color = if (glossOpen) com.example.ui.ds.Immersive.Glass else androidx.compose.ui.graphics.Color.Transparent,
                             modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp)).clickable { openGloss = if (glossOpen) -1 else glossIndex }.testTag("pilot_gloss_$glossIndex")
                         ) {
                             Column(modifier = Modifier.padding(horizontal = DsSpace.md, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -1101,11 +1142,11 @@ internal fun renderVisualLessonBeat(
                         }
                     }
                 }
-                if (!retrievalMode) DaylightPrimaryButton(
+                if (!retrievalMode) BeatPrimary(
                     text = "Abruffragen starten",
                     onClick = { retrievalMode = true; showText = false },
                     mood = pillarMood(beat.targetPillar)
-                ) else DsGhostAction(
+                ) else BeatGhost(
                     text = "Text wieder ausblenden",
                     onClick = { showText = false }
                 )
@@ -1117,14 +1158,14 @@ internal fun renderVisualLessonBeat(
                         color = palette.textSecondary
                     )
                 }
-                DsGhostAction(
+                BeatGhost(
                     text = "Text zum Nachprüfen öffnen",
                     onClick = { showText = true }
                 )
             }
         }
         Column(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md),
+            modifier = Modifier.fillMaxWidth().beatStage(com.example.ui.ds.SkillAccent.Lesen).padding(horizontal = DsSpace.lg, vertical = DsSpace.lg),
             verticalArrangement = Arrangement.spacedBy(DsSpace.md)
         ) {
             if (anchor != null) {
@@ -1329,7 +1370,7 @@ private fun MediaBeatPhaseChips(phase: Int, onPhaseSelected: (Int) -> Unit) {
             Surface(
                 shape = DsShape.pill,
                 color = if (active) palette.primaryAccent else palette.elevatedSurface,
-                border = BorderStroke(1.dp, if (active) palette.primaryAccent else palette.borderStroke),
+                border = null,
                 modifier = Modifier.clip(DsShape.pill).clickable { onPhaseSelected(index) }
             ) {
                 Text(
@@ -1356,7 +1397,7 @@ private fun MediaBeatSpeakingCard(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(palette.visualStyle.largeRadiusDp.dp),
             color = palette.elevatedSurface,
-            border = BorderStroke(1.dp, palette.borderStroke)
+            border = null
         ) {
             Column(modifier = Modifier.padding(DsSpace.lg), verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
                 Text(
@@ -1376,7 +1417,7 @@ private fun MediaBeatSpeakingCard(
                     style = MaterialTheme.typography.bodySmall,
                     color = palette.textSecondary
                 )
-                DsGhostAction(
+                BeatGhost(
                     text = "Antwort als Sprachnachricht aufnehmen",
                     onClick = { onRecordMission(mission.id, true) },
                     testTag = "media_beat_speak_reply"
@@ -1452,7 +1493,7 @@ internal fun renderVisualMediaBeat(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
                 color = palette.imprintStageBg,
-                border = BorderStroke(1.5.dp, palette.borderStroke)
+                border = null
             ) {
                 Column(
                     modifier = Modifier.padding(DsSpace.xl),

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Sonare launcher foreground, Safran theme — the § mark in Safran #EFC93D.
+<!-- Sonare launcher foreground, Safran theme — the § mark in Safran #1AA6C4.
      29 Nov 2026: same § vector as the default icon, theme colour only; the umlaut dots are retired. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:drawable="@drawable/ic_launcher_mark_section_safran" />

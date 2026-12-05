@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.ds.GlassPanel
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -110,19 +111,17 @@ fun CoachDebriefScreen(
 
     LaunchedEffect(debrief) { current = debrief }
 
-    Column(modifier = modifier.fillMaxSize().background(DaylightColors.Charcoal)) {
+    Column(modifier = modifier.fillMaxSize().background(com.example.ui.ds.Immersive.Base)) {
     Box(modifier = Modifier.weight(1f)) {
-    DaylightProfilePage {
-        DaylightProfileHeader(
+    com.example.ui.ds.ImmersiveHubFrame(accent = com.example.ui.ds.HubAccent.Coach) {
+        com.example.ui.ds.ImmersiveHubHeader(
             kicker = "Dein Coach",
             title = "Rückblick",
-            subtitle = null,
-            gradientColors = listOf(DaylightColors.Charcoal, DaylightColors.Charcoal, DaylightColors.Charcoal),
-            glowColor = androidx.compose.ui.graphics.Color.Transparent,
-            // Andrew's call (3 Dec 2026): wordmark stays, block ~40% shorter.
-            titleSize = 48.dp,
-            height = 84.dp,
-            contentTopPadding = 18.dp
+            scene = com.example.ui.ds.HubSceneKind.Coach,
+            accent = com.example.ui.ds.HubAccent.Coach,
+            onBack = onClose,
+            backTag = "debrief_back",
+            height = 220
         )
 
         val ivory = DaylightColors.Ivory
@@ -181,7 +180,7 @@ fun CoachDebriefScreen(
 
         // The coach speaks from one distinct card (Andrew's reference element):
         // sparkle, "Dein Coach", ONE line. Flat ivory veil on charcoal, zero purple.
-        DsCard(
+        GlassPanel(
             modifier = Modifier.testTag("debrief_coach_card"),
             surfaceColors = listOf(ivory.copy(alpha = 0.05f), ivory.copy(alpha = 0.05f))
         ) {
@@ -248,7 +247,7 @@ fun CoachDebriefScreen(
                 Text(
                     adjustmentSummaryDe,
                     style = MaterialTheme.typography.bodySmall,
-                    color = palette.accentFor(DsMood.PRIMARY),
+                    color = com.example.ui.ds.HubAccent.Coach.glow,
                     modifier = Modifier.padding(top = DsSpace.xs)
                 )
             }
@@ -267,7 +266,7 @@ fun CoachDebriefScreen(
                     style = MaterialTheme.typography.bodyMedium,
                     color = palette.accentFor(DsMood.SUCCESS)
                 )
-                DsButton(text = "Antwort ändern", tone = DsButtonTone.Secondary, modifier = Modifier.fillMaxWidth(), onClick = { answered = false })
+                com.example.ui.ds.ImmersiveButton(text = "Antwort ändern", onClick = { answered = false }, tag = "debrief_change_answer", primary = false)
             } else {
             if (!showAdjust && !showDisagree) {
                 DsGlowButton(text = "Ja, klingt gut", onClick = {
@@ -278,15 +277,15 @@ fun CoachDebriefScreen(
                 Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.lg)) {
                     // 3 Dec 2026, Instinct (lane A): ghost actions are filled DsButton Secondary
                     // now (owner decision via Main); weights keep them side by side.
-                    DsButton(text = "Anpassen", tone = DsButtonTone.Secondary, modifier = Modifier.weight(1f), onClick = { showAdjust = true })
-                    DsButton(text = "Feedback", tone = DsButtonTone.Secondary, modifier = Modifier.weight(1f), onClick = { showDisagree = true })
+                    com.example.ui.ds.ImmersiveButton(text = "Anpassen", onClick = { showAdjust = true }, tag = "debrief_adjust", modifier = Modifier.weight(1f), primary = false)
+                    com.example.ui.ds.ImmersiveButton(text = "Feedback", onClick = { showDisagree = true }, tag = "debrief_feedback", modifier = Modifier.weight(1f), primary = false)
                 }
             } else if (showAdjust) {
                 val options = listOf("mehr Sprechen", "weniger Grammatik", "mehr Schreiben", "leichteres Hören", "schwerere Inhalte", "kürzere Sessions", "anderes Thema")
                 options.forEach { option ->
-                    DsButton(
-                        text = if (option in chosenChanges) "✓ $option" else "$option",
-                        tone = DsButtonTone.Secondary,
+                    com.example.ui.ds.GlassChoiceChip(
+                        label = if (option in chosenChanges) "✓ $option" else "$option",
+                        selected = option in chosenChanges,
                         modifier = Modifier.fillMaxWidth(),
                         onClick = { chosenChanges = if (option in chosenChanges) chosenChanges - option else chosenChanges + option }
                     )
@@ -298,12 +297,11 @@ fun CoachDebriefScreen(
                     showAdjust = false
                 }, mood = DsMood.PRIMARY)
             } else {
-                androidx.compose.material3.OutlinedTextField(
+                com.example.ui.ds.GlassTextField(
                     value = disagreeText,
                     onValueChange = { disagreeText = it },
-                    label = { Text("Was stimmt an der Einschätzung nicht?") },
-                    modifier = Modifier.fillMaxWidth(),
-                    minLines = 2
+                    placeholder = "Was stimmt an der Einschätzung nicht?",
+                    maxLines = 4
                 )
                 DsGlowButton(text = "Feedback senden", onClick = {
                     current = CoachDebriefEngine.applyResponse(current, LearnerResponse(false, disagreementDe = disagreeText))

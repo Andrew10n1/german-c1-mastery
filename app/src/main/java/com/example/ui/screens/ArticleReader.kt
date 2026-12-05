@@ -85,7 +85,6 @@ import com.example.ui.components.TappableGermanText
 import com.example.ui.components.domainHero
 import com.example.ui.components.WordMeaningSheet
 import com.example.ui.components.rememberCollocationsFor
-import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsPill
 import com.example.ui.ds.DsShape
@@ -228,22 +227,27 @@ private fun ArticleOpeningStage(
                 maxLines = 3,
                 overflow = TextOverflow.Ellipsis
             )
+            // Source chip (4 Dec 2026, worker 4, UNCOMPILED): label sits on a glass pill so it stays legible on any
+            // photo; credit follows in a lighter tone. Same texts as before.
             Row(
                 horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
                     text = label,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = palette.imprintStageText.copy(alpha = 0.78f),
+                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                    color = androidx.compose.ui.graphics.Color.White,
                     maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier
+                        .background(androidx.compose.ui.graphics.Color.White.copy(alpha = 0.14f), DsShape.pill)
+                        .padding(horizontal = 10.dp, vertical = 5.dp)
                 )
                 if (!credit.isNullOrBlank()) {
                     Text(
                         text = "· $credit",
                         style = MaterialTheme.typography.labelSmall,
-                        color = palette.imprintStageText.copy(alpha = 0.62f),
+                        color = palette.imprintStageText.copy(alpha = 0.75f),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -254,8 +258,8 @@ private fun ArticleOpeningStage(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .fillMaxWidth()
-                .height(2.dp)
-                .background(palette.primaryAccent)
+                .height(3.dp)
+                .background(androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(palette.primaryAccent, palette.heroSecondaryAccent)))
         )
     }
 }
@@ -436,8 +440,7 @@ private fun ArticleReaderBody(
                                 modifier = Modifier.testTag("article_failed_state"),
                                 verticalArrangement = Arrangement.spacedBy(DsSpace.md)
                             ) {
-                                DsStateView(
-                                    kind = DsStateKind.ERROR,
+                                ReaderUnavailableScene(
                                     title = "Nicht als Volltext verfügbar",
                                     body = state.resource.summaryDe.ifBlank {
                                         "Die Quelle erlaubt keinen Abruf in der App."
@@ -1274,6 +1277,89 @@ fun ArticleReaderOverlay(
  * The lede (paragraph 0) is never a heading: only the drop(1) loop calls
  * isSectionHeading.
  */
+/**
+ * Filled, outline-free replacement for the old ghost action in the reader
+ * (4 Dec 2026, worker 4; UNCOMPILED). Same call shape and test tags.
+ */
+@Composable
+private fun DsGhostAction(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    testTag: String? = null
+) {
+    val palette = LocalVibePalette.current
+    Box(
+        modifier = modifier
+            .then(if (testTag != null) Modifier.testTag(testTag) else Modifier)
+            .heightIn(min = 48.dp)
+            .clip(RoundedCornerShape(24.dp))
+            .background(palette.textPrimary.copy(alpha = 0.10f))
+            .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
+            .padding(horizontal = 20.dp, vertical = 12.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = text,
+            style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
+            color = palette.textPrimary,
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center
+        )
+    }
+}
+
+/** Designed error scene for blocked sources: a calm ringed page glyph, no red "!". */
+@Composable
+private fun ReaderUnavailableScene(title: String, body: String) {
+    val palette = LocalVibePalette.current
+    Column(
+        modifier = Modifier.fillMaxWidth().padding(vertical = DsSpace.xl),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(DsSpace.md)
+    ) {
+        androidx.compose.foundation.Canvas(modifier = Modifier.size(132.dp)) {
+            val c = center
+            for (i in 1..3) {
+                drawCircle(
+                    color = Color(0xFF8B7BFF).copy(alpha = 0.55f - i * 0.13f),
+                    radius = size.minDimension * 0.17f * i,
+                    center = c,
+                    style = androidx.compose.ui.graphics.drawscope.Stroke(width = 2.dp.toPx())
+                )
+            }
+            val w = size.width * 0.20f
+            val h = size.height * 0.26f
+            drawRoundRect(
+                color = Color(0xFF8B7BFF),
+                topLeft = androidx.compose.ui.geometry.Offset(c.x - w / 2f, c.y - h / 2f),
+                size = androidx.compose.ui.geometry.Size(w, h),
+                cornerRadius = androidx.compose.ui.geometry.CornerRadius(5.dp.toPx())
+            )
+            for (k in 0..2) {
+                drawLine(
+                    color = Color.White.copy(alpha = 0.85f),
+                    start = androidx.compose.ui.geometry.Offset(c.x - w * 0.3f, c.y - h * 0.22f + k * h * 0.22f),
+                    end = androidx.compose.ui.geometry.Offset(c.x + w * (if (k == 2) 0.05f else 0.3f), c.y - h * 0.22f + k * h * 0.22f),
+                    strokeWidth = 2.dp.toPx(),
+                    cap = androidx.compose.ui.graphics.StrokeCap.Round
+                )
+            }
+        }
+        Text(
+            text = title,
+            style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
+            color = palette.textPrimary,
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center
+        )
+        Text(
+            text = body,
+            style = MaterialTheme.typography.bodyMedium,
+            color = palette.textSecondary,
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center
+        )
+    }
+}
+
 internal fun isMarkedHeading(paragraph: String): Boolean = paragraph.startsWith("## ")
 
 internal fun looksLikeHeading(paragraph: String): Boolean {

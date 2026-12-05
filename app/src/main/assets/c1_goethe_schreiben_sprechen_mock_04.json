@@ -1,0 +1,186 @@
+{
+ "id": "c1_schreiben_sprechen_mock_04",
+ "structure_note": "Aufbau nach Goethe-Zertifikat C1 Modellsatz Vs13_241014",
+ "tasks": [
+  {
+   "task": "Schreiben Aufgabe 1",
+   "format": "Text schreiben nach Vorgabe von 5 Leitpunkten (mindestens 200 Wörter), 20 Punkte",
+   "time_min": 65,
+   "instruction": "Wähle eines der beiden Themen und schreibe eine Stellungnahme zu allen fünf Punkten.",
+   "min_words": 200,
+   "topics": [
+    {
+     "id": 1,
+     "title": "Homeoffice",
+     "context": "In Ihrem Unternehmen wird diskutiert, ob alle Mitarbeitenden künftig zwei Tage pro Woche im Homeoffice arbeiten dürfen.",
+     "task": "Schreiben Sie einen Forumsbeitrag mit einer Stellungnahme zu folgenden Punkten:",
+     "leitpunkte": [
+      "Entwicklung der Arbeit von zu Hause in den letzten Jahren",
+      "Bedeutung des Büros als sozialer Ort",
+      "Vorteile für Mitarbeitende und Unternehmen",
+      "Mögliche Nachteile und Probleme",
+      "Ihre persönliche Meinung oder Erfahrung"
+     ]
+    },
+    {
+     "id": 2,
+     "title": "Soziale Medien und Jugendliche",
+     "context": "Eine Zeitung hat berichtet, dass viele Jugendliche mehrere Stunden täglich in sozialen Netzwerken verbringen. Einige fordern ein Mindestalter von 16 Jahren.",
+     "task": "Schreiben Sie einen Leserbrief mit einer Stellungnahme zu folgenden Punkten:",
+     "leitpunkte": [
+      "Ihre eigene Nutzung sozialer Netzwerke oder die Ihres Umfelds",
+      "Bedeutung dieser Netzwerke für junge Menschen in Ihrem Land",
+      "Argumente für ein Mindestalter",
+      "Argumente dagegen",
+      "Ihre persönliche Meinung"
+     ]
+    }
+   ],
+   "checklist_for_self_assessment": [
+    "Alle fünf Leitpunkte behandelt?",
+    "Aufbau mit Einleitung, Hauptteil, Schluss?",
+    "Konnektoren und Nebensätze (z. B. obwohl, sodass, indem) benutzt?",
+    "Register passend (Forum: sachlich-persönlich; Leserbrief: formell)?",
+    "Mindestens 200 Wörter?"
+   ],
+   "checklist_note": "Eigene Checkliste, nicht die Goethe-Bewertungskriterien (urheberrechtlich geschützt).",
+   "authorship": "Aufgaben und Checkliste geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "task": "Schreiben Aufgabe 2",
+   "format": "formelle E-Mail/Brief mit 10 Lücken, 10 x 0,5 Punkte, ein oder zwei Wörter pro Lücke",
+   "time_min": 15,
+   "instruction": "Der Autor/die Autorin schreibt zwei Briefe über denselben Vorfall: einen privaten und einen formellen. Fülle die Lücken im zweiten Brief. Nutze dazu eventuell die Informationen aus dem ersten Brief. Gewertet werden nur völlig korrekte Antworten.",
+   "letter_1": "Liebe Sophie,\n\nstell dir vor, meine neue Waschmaschine ist nach drei Wochen angekommen, obwohl der Händler fünf Werktage versprochen hatte. Und jetzt dreht sich die Trommel nicht mehr! Beim Kundendienst habe ich mehrmals angerufen, aber man hat mich jedes Mal auf später vertröstet.\n\nIch habe 489 Euro bezahlt und will das Geld zurück. Heute schreibe ich dem Händler, dass ich vom Kauf zurücktrete.\n\nLiebe Grüße\nJana",
+   "letter_2": "An den Online-Shop HausTechnik24, Kundenservice\n\nSehr __(0)__ Damen und Herren,\n\nam 12. März habe ich bei Ihnen eine Waschmaschine __(01)__. Laut Bestellbestätigung sollte sie innerhalb von fünf Werktagen __(02)__ werden. Geliefert wurde sie jedoch erst nach drei Wochen, und die Trommel dreht sich __(03)__ mehr.\n\nIch habe Ihren Kundendienst mehrfach angerufen, aber jedes Mal __(04)__ man mich auf später. __(05)__ diesen Umständen bin ich nicht bereit, das Gerät zu behalten.\n\nDeshalb trete ich vom Kaufvertrag __(06)__. Bitte überweisen Sie den Kaufpreis von 489 Euro bis spätestens 20. April auf mein Konto. Das Gerät steht zur Abholung __(07)__. Ich bitte Sie, mir den Eingang dieses Schreibens schriftlich zu __(08)__. Sollte der Betrag nicht rechtzeitig eingehen, werde ich rechtliche Schritte __(09)__.\n\nMit freundlichen __(10)__\nJana Schubert",
+   "example": {
+    "gap": 0,
+    "answer": "geehrte"
+   },
+   "items": [
+    {
+     "n": 1,
+     "answer": [
+      "bestellt",
+      "gekauft"
+     ],
+     "why": "Perfekt, vgl. Brief 1 (Kauf)"
+    },
+    {
+     "n": 2,
+     "answer": [
+      "geliefert"
+     ],
+     "why": "Passiv Infinitiv-Form: geliefert werden"
+    },
+    {
+     "n": 3,
+     "answer": [
+      "nicht"
+     ],
+     "why": "Verneinung vor 'mehr', vgl. Brief 1"
+    },
+    {
+     "n": 4,
+     "answer": [
+      "vertröstete"
+     ],
+     "why": "Präteritum, formeller Stil, vgl. 'vertröstet'"
+    },
+    {
+     "n": 5,
+     "answer": [
+      "unter"
+     ],
+     "why": "Unter diesen Umständen (feste Wendung)"
+    },
+    {
+     "n": 6,
+     "answer": [
+      "zurück"
+     ],
+     "why": "zurücktreten, trennbares Verb am Satzende"
+    },
+    {
+     "n": 7,
+     "answer": [
+      "bereit"
+     ],
+     "why": "bereitstehen, vgl. zur Abholung bereit"
+    },
+    {
+     "n": 8,
+     "answer": [
+      "bestätigen"
+     ],
+     "why": "bitten, zu + Infinitiv"
+    },
+    {
+     "n": 9,
+     "answer": [
+      "einleiten",
+      "unternehmen",
+      "ergreifen"
+     ],
+     "why": "Kollokation: rechtliche Schritte einleiten"
+    },
+    {
+     "n": 10,
+     "answer": [
+      "Grüßen"
+     ],
+     "why": "feste Grußformel"
+    }
+   ],
+   "scoring_note": "Rechtschreibfehler im Lösungswort = falsch. Alle Alternativen in 'answer' sind akzeptiert.",
+   "authorship": "Briefe und Lösungen geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "task": "Sprechen Aufgabe 1",
+   "format": "Vortrag, ca. 3 bis 4 Minuten, Kandidat/-in 1 und 2 bekommen verschiedene Themen, 5 Inhaltspunkte",
+   "prep_min": 15,
+   "prompts": [
+    {
+     "candidate": 1,
+     "stimulus": "Immer mehr Menschen arbeiten oder studieren im Ausland. Welche Chancen und welche Probleme sehen Sie darin?",
+     "points": [
+      "Beispiel für Auslandsaufenthalt (eigene Erfahrung?)",
+      "Bedeutung von Auslandserfahrung in Ihrem eigenen Land",
+      "Argumente, die dafür sprechen",
+      "Argumente, die dagegen sprechen",
+      "Ihre persönliche Ansicht in dieser Sache"
+     ]
+    },
+    {
+     "candidate": 2,
+     "stimulus": "Viele Städte wollen weniger Autos in der Innenstadt. Welche Folgen hätte das für Bewohner und Geschäfte?",
+     "points": [
+      "Beispiel für Verkehrsmaßnahmen (eigene Erfahrung?)",
+      "Bedeutung des Autos in Ihrem eigenen Land",
+      "Argumente, die dafür sprechen",
+      "Argumente, die dagegen sprechen",
+      "Ihre persönliche Ansicht in dieser Sache"
+     ]
+    }
+   ],
+   "authorship": "Aufgaben geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "situation": "Ihr Kollegium plant einen Betriebsausflug für 25 Personen mit einem Budget von 1.500 Euro. Sie müssen sich auf einen Vorschlag einigen.",
+   "options": [
+    "Ein Tag in einem Kletterpark",
+    "Eine Schifffahrt mit gemeinsamem Essen",
+    "Ein Kochkurs im Team"
+   ],
+   "content_points": [
+    "Kosten",
+    "Wer kann teilnehmen?",
+    "Wirkung auf den Zusammenhalt im Team"
+   ],
+   "task": "Sprechen Aufgabe 2",
+   "format": "Gespräch zu zweit, ca. 6 Minuten: Vorschläge vergleichen, widersprechen, gemeinsame Entscheidung",
+   "instruction": "Vergleichen Sie die verschiedenen Vorschläge und begründen Sie Ihren Standpunkt. Widersprechen Sie Ihrem Gesprächspartner / Ihrer Gesprächspartnerin, wenn Sie nicht einverstanden sind. Kommen Sie am Ende zu einer gemeinsamen Lösung.",
+   "authorship": "Aufgabe geschrieben von Instinct, nicht von Menschen geprüft"
+  }
+ ]
+}

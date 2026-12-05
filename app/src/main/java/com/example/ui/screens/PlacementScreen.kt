@@ -1,45 +1,62 @@
 package com.example.ui.screens
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.unit.sp
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.domain.engine.PlacementEngine
 import com.example.ui.MainViewModel
-import com.example.ui.ds.DsGlowButton
+import com.example.ui.ds.BigScore
+import com.example.ui.ds.DaylightLabel
+import com.example.ui.ds.DaylightRadar
 import com.example.ui.ds.DsSkeletonLines
-import com.example.ui.ds.DsSpace
-import com.example.ui.theme.LocalVibePalette
+import com.example.ui.ds.GlassState
+import com.example.ui.ds.GlassTile
+import com.example.ui.ds.HeroDecor
+import com.example.ui.ds.Immersive
+import com.example.ui.ds.ImmersiveBackdrop
+import com.example.ui.ds.ImmersiveButton
+import com.example.ui.ds.SceneKind
+import com.example.ui.ds.SkillAccent
+import com.example.ui.ds.SkillScene
+import com.example.ui.ds.daylightSerif
 import com.example.ui.theme.VibePalette
 
 /**
- * Sonare placement: a short editorial assessment, not a generic quiz form.
- * It remains an orientation signal for the six assessed grammar pillars only.
- * Answers still flow through PlacementEngine and the existing diagnostic model.
+ * Sonare placement, rebuilt on the Immersive system (4 Dec 2026, Instinct, redesign worker 1;
+ * UNCOMPILED until CI). Signature scene: the compass — the placement shows where you start, not a
+ * grade. One question per screen on the Pruefung backdrop, big glass answer tiles, a score ring and
+ * the six-pillar radar on the result. It remains an orientation signal for the six assessed grammar
+ * pillars only; answers still flow through PlacementEngine and the existing diagnostic model. All
+ * previous test tags and texts are kept.
  */
 @Composable
 internal fun PlacementResultScreen(
@@ -47,128 +64,100 @@ internal fun PlacementResultScreen(
     palette: VibePalette,
     onFinished: () -> Unit
 ) {
-        DaylightProfilePage {
-            DaylightProfileHeader(
-                kicker = "Dein Startpunkt",
-                title = "Startpunkt",
-                subtitle = null,
-                photo = com.example.R.drawable.photo_heute_stuttgart,
-                photoFocusY = 0.5f
-            )
-            Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
-                com.example.ui.ds.DsCard {
-                    Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
-                        Text("GRAMMATIK · ORIENTIERUNGSINDEX", style = com.example.ui.ds.DaylightLabel, color = palette.textSecondary)
-                        Text(
-                            "${r.overallGrammarMastery.toInt()} / 100",
-                            style = com.example.ui.ds.daylightHero(64.sp),
-                            color = com.example.ui.ds.PaletteB.TextPrimary
-                        )
-                        Text(
-                            if (r.calibrated) {
-                                "Orientierung, keine Note und keine GER-Einstufung."
-                            } else {
-                                "Vorläufig. Je Grammatikbereich fehlen noch mindestens zwei Antworten."
-                            },
-                            style = MaterialTheme.typography.labelMedium,
-                            color = palette.textSecondary
-                        )
-                    }
+    val ac = SkillAccent.Schreiben // violet: Pruefung indigo read as flat navy in renders
+    Column(
+        Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = 22.dp, vertical = 20.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Spacer(Modifier.height(18.dp))
+        Text("GRAMMATIK · ORIENTIERUNGSINDEX", style = DaylightLabel, color = ac.glow)
+        Spacer(Modifier.height(20.dp))
+        BigScore(r.overallGrammarMastery.toInt(), 100, ac, "placement_score")
+        Spacer(Modifier.height(16.dp))
+        Text(
+            if (r.calibrated) {
+                "Orientierung, keine Note und keine GER-Einstufung."
+            } else {
+                "Vorläufig. Je Grammatikbereich fehlen noch mindestens zwei Antworten."
+            },
+            style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 15.sp, lineHeight = 21.sp),
+            color = Color.White.copy(alpha = 0.8f),
+            textAlign = TextAlign.Center
+        )
+        Spacer(Modifier.height(28.dp))
+        Text("SECHS GRAMMATIKBEREICHE", style = DaylightLabel, color = Color.White.copy(alpha = 0.7f), modifier = Modifier.fillMaxWidth())
+        Spacer(Modifier.height(8.dp))
+        DaylightRadar(
+            values = r.placedPillars.sortedBy { it.masteryScore }.map { it.masteryScore / 100f },
+            accent = ac.glow
+        )
+        Spacer(Modifier.height(10.dp))
+        r.placedPillars.sortedBy { it.masteryScore }.forEachIndexed { index, pillar ->
+            Column(Modifier.fillMaxWidth().padding(vertical = 7.dp)) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        pillar.pillar.titleDe,
+                        modifier = Modifier.weight(1f),
+                        style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 15.sp, lineHeight = 22.sp),
+                        color = Color.White
+                    )
+                    Text(
+                        "${pillar.masteryScore.toInt()} / 100",
+                        style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.SemiBold, fontSize = 14.sp),
+                        color = Color.White.copy(alpha = 0.75f)
+                    )
                 }
-
-                DaylightSectionHeader(title = "SECHS GRAMMATIKBEREICHE")
-                com.example.ui.ds.DaylightRadar(
-                    values = r.placedPillars.sortedBy { it.masteryScore }.map { it.masteryScore / 100f },
-                    accent = com.example.ui.ds.PaletteB.AccentVioletLight
-                )
-                r.placedPillars.sortedBy { it.masteryScore }.forEachIndexed { index, pillar ->
-                    Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Text(
-                                pillar.pillar.titleDe,
-                                modifier = Modifier.weight(1f),
-                                style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
-                                color = palette.textPrimary
-                            )
-                            Text(
-                                "${pillar.masteryScore.toInt()} / 100",
-                                style = MaterialTheme.typography.labelLarge,
-                                color = palette.textSecondary
-                            )
-                        }
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(3.dp)
-                                .clip(RoundedCornerShape(2.dp))
-                                .background(palette.elevatedSurface)
-                        ) {
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxWidth((pillar.masteryScore / 100f).coerceIn(0f, 1f))
-                                    .fillMaxHeight()
-                                    .background(if (index == 0) palette.primaryAccent else palette.secondaryAccent)
-                            )
-                        }
-                    }
+                Spacer(Modifier.height(6.dp))
+                Box(Modifier.fillMaxWidth().height(5.dp).clip(RoundedCornerShape(3.dp)).background(Color.White.copy(alpha = 0.14f))) {
+                    Box(
+                        Modifier.fillMaxWidth((pillar.masteryScore / 100f).coerceIn(0f, 1f)).fillMaxHeight()
+                            .background(if (index == 0) Brush.horizontalGradient(listOf(ac.bright, ac.glow)) else Brush.horizontalGradient(listOf(ac.glow, Color.White)))
+                    )
                 }
-
-                Text(
-                    "Nicht bewertet: Hören, Lesen, Schreiben, Sprechen.",
-                    style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
-                    color = palette.textSecondary
-                )
-                DsGlowButton(
-                    text = "Weiter zu Heute",
-                    onClick = onFinished,
-                    testTag = "placement_continue"
-                )
             }
         }
+        Spacer(Modifier.height(16.dp))
+        Text(
+            "Nicht bewertet: Hören, Lesen, Schreiben, Sprechen.",
+            style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 15.sp, lineHeight = 22.sp),
+            color = Color.White.copy(alpha = 0.75f),
+            modifier = Modifier.fillMaxWidth()
+        )
+        Spacer(Modifier.height(18.dp))
+        ImmersiveButton("Weiter zu Heute", onFinished, "placement_continue", accent = ac)
+        Spacer(Modifier.height(28.dp))
+    }
 }
 
 @Composable
-private fun PlacementLoadingScreen(palette: VibePalette) {
-        DaylightProfilePage(topPadding = DsSpace.lg) {
-            Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
-                Text("SONARE · EINSTUFUNG", style = com.example.ui.ds.DaylightLabel, color = palette.primaryAccent)
-                Text(
-                    "Dein Ausgangspunkt.",
-                    style = com.example.ui.ds.daylightSerif(18.sp),
-                    color = palette.textPrimary
-                )
-                DsSkeletonLines(Modifier.fillMaxWidth(0.7f), lineCount = 4)
-            }
-        }
+private fun PlacementLoadingScreen() {
+    Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 22.dp, vertical = 20.dp)) {
+        Spacer(Modifier.height(24.dp))
+        Text("SONARE · EINSTUFUNG", style = DaylightLabel, color = SkillAccent.Pruefung.glow)
+        Spacer(Modifier.height(10.dp))
+        Text("Dein Ausgangspunkt.", style = daylightSerif(30.sp).copy(fontWeight = FontWeight.Bold), color = Color.White)
+        Spacer(Modifier.height(20.dp))
+        DsSkeletonLines(Modifier.fillMaxWidth(0.7f), lineCount = 4)
+    }
 }
 
 @Composable
-private fun PlacementStaleScreen(
-    palette: VibePalette,
-    onRestart: () -> Unit
-) {
-        DaylightProfilePage(topPadding = DsSpace.lg) {
-            Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
-                Text("EINSTUFUNG", style = com.example.ui.ds.DaylightLabel, color = palette.primaryAccent)
-                Text(
-                    "Die Aufgaben haben sich geändert.",
-                    style = com.example.ui.ds.daylightSerif(18.sp),
-                    color = palette.textPrimary
-                )
-                Text(
-                    "Die Aufgabenfolge hat sich geändert. Starte die Einstufung neu.",
-                    style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
-                    color = palette.textSecondary
-                )
-                DsGlowButton(
-                    text = "Von vorn beginnen",
-                    onClick = onRestart
-                )
-            }
-        }
+private fun PlacementStaleScreen(onRestart: () -> Unit) {
+    val ac = SkillAccent.Schreiben // violet: Pruefung indigo read as flat navy in renders
+    Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 22.dp, vertical = 20.dp)) {
+        Spacer(Modifier.height(24.dp))
+        Text("EINSTUFUNG", style = DaylightLabel, color = ac.glow)
+        Spacer(Modifier.height(10.dp))
+        Text("Die Aufgaben haben sich geändert.", style = daylightSerif(30.sp).copy(fontWeight = FontWeight.Bold), color = Color.White)
+        Spacer(Modifier.height(10.dp))
+        Text(
+            "Die Aufgabenfolge hat sich geändert. Starte die Einstufung neu.",
+            style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 15.sp, lineHeight = 22.sp),
+            color = Color.White.copy(alpha = 0.8f)
+        )
+        Spacer(Modifier.height(22.dp))
+        ImmersiveButton("Von vorn beginnen", onRestart, "placement_restart", accent = ac)
+    }
 }
 
 @Composable
@@ -176,100 +165,63 @@ private fun PlacementQuestionContent(
     item: PlacementEngine.PlacementItem,
     itemCount: Int,
     index: Int,
-    chosenOptions: Map<String, Int>,
     progress: Float,
-    palette: VibePalette,
     onOptionChosen: (Int) -> Unit
 ) {
-        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                    Text("SONARE · EINSTUFUNG", style = com.example.ui.ds.DaylightLabel, color = palette.primaryAccent)
-                    Text(
-                        "Aufgabe ${index + 1} von $itemCount",
-                        style = MaterialTheme.typography.labelMedium,
-                        color = palette.textSecondary
-                    )
-                }
+    val ac = SkillAccent.Schreiben // violet: Pruefung indigo read as flat navy in renders
+    Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = 22.dp, vertical = 20.dp)) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text("SONARE · EINSTUFUNG", style = DaylightLabel, color = ac.glow)
+                Spacer(Modifier.height(4.dp))
                 Text(
-                    "${(progress * 100).toInt()} %",
-                    style = MaterialTheme.typography.labelLarge,
-                    color = palette.textSecondary
+                    "Aufgabe ${index + 1} von $itemCount",
+                    style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 14.sp),
+                    color = Color.White.copy(alpha = 0.75f)
                 )
             }
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(3.dp)
-                    .clip(RoundedCornerShape(2.dp))
-                    .background(palette.elevatedSurface)
-                    .testTag("placement_progress")
-            ) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth(progress)
-                        .fillMaxHeight()
-                        .background(palette.primaryAccent)
-                )
-            }
-
             Text(
-                item.pillar.name.lowercase().replaceFirstChar { it.uppercase() },
-                style = com.example.ui.ds.DaylightLabel,
-                color = palette.textSecondary
-            )
-            Text(
-                item.promptDe,
-                modifier = Modifier.testTag("placement_prompt"),
-                style = com.example.ui.ds.daylightSerif(22.sp),
-                color = palette.textPrimary
-            )
-            Text(
-                "Wähle die sprachlich passende Antwort.",
-                style = com.example.ui.ds.daylightSerif(18.sp, lineHeightEm = 1.4f),
-                color = palette.textSecondary
-            )
-
-            item.options.forEachIndexed { optionIndex, option ->
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 60.dp)
-                        .daylightGlassSurface(20.dp, 0.dp)
-                        .clickable(
-                            role = Role.Button,
-                            onClick = { onOptionChosen(optionIndex) }
-                        )
-                        .testTag("placement_option_$optionIndex")
-                        .padding(horizontal = DsSpace.md, vertical = DsSpace.md),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
-                ) {
-                    Text(
-                        ('A'.code + optionIndex).toChar().toString(),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = palette.primaryAccent
-                    )
-                    Text(
-                        option,
-                        modifier = Modifier.weight(1f),
-                        style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp),
-                        color = palette.textPrimary,
-                        maxLines = 4,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-            }
-
-            Text(
-                "Sechs Grammatikbereiche, keine produktiven Fertigkeiten.",
-                style = MaterialTheme.typography.labelMedium,
-                color = palette.textSecondary
+                "${(progress * 100).toInt()} %",
+                style = daylightSerif(24.sp).copy(fontWeight = FontWeight.Bold),
+                color = Color.White
             )
         }
+        Spacer(Modifier.height(14.dp))
+        Box(Modifier.fillMaxWidth().height(7.dp).clip(RoundedCornerShape(4.dp)).background(Color.White.copy(alpha = 0.14f)).testTag("placement_progress")) {
+            Box(Modifier.fillMaxWidth(progress).fillMaxHeight().background(Brush.horizontalGradient(listOf(ac.glow, Color.White))))
+        }
+        Spacer(Modifier.height(22.dp))
+        SkillScene(SceneKind.Kompass, ac, Modifier.fillMaxWidth().height(120.dp))
+        Spacer(Modifier.height(18.dp))
+        Text(
+            item.pillar.name.lowercase().replaceFirstChar { it.uppercase() },
+            style = DaylightLabel,
+            color = Color.White.copy(alpha = 0.7f)
+        )
+        Spacer(Modifier.height(8.dp))
+        Text(
+            item.promptDe,
+            modifier = Modifier.testTag("placement_prompt"),
+            style = daylightSerif(28.sp).copy(fontWeight = FontWeight.Bold, lineHeight = 34.sp),
+            color = Color.White
+        )
+        Spacer(Modifier.height(22.dp))
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            item.options.forEachIndexed { optionIndex, option ->
+                GlassTile(
+                    ('A'.code + optionIndex).toChar().toString(), option,
+                    GlassState.Idle, ac, { onOptionChosen(optionIndex) }, "placement_option_$optionIndex"
+                )
+            }
+        }
+        Spacer(Modifier.height(18.dp))
+        Text(
+            "Sechs Grammatikbereiche, keine produktiven Fertigkeiten.",
+            style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 14.sp),
+            color = Color.White.copy(alpha = 0.7f)
+        )
+        Spacer(Modifier.height(24.dp))
+    }
 }
 
 @Composable
@@ -279,71 +231,58 @@ fun PlacementScreen(
 ) {
     val items by viewModel.placementItems.collectAsStateWithLifecycle()
     val result by viewModel.placementResult.collectAsStateWithLifecycle()
-    val palette = daylightNightPalette(LocalVibePalette.current)
+    val ac = SkillAccent.Schreiben // violet: Pruefung indigo read as flat navy in renders
 
-    val r = result
-    if (r != null) {
-        DaylightProfilePage(topPadding = DsSpace.lg) {
-            PlacementResultScreen(r = r, palette = palette, onFinished = onFinished)
-        }
-        return
-    }
-
-    // Index and answers survive process death. Answers are rebuilt from the
-    // current item bank at submission time, preserving its pillar and tier data.
-    var index by rememberSaveable { mutableStateOf(0) }
-    var chosenOptions by rememberSaveable { mutableStateOf(mapOf<String, Int>()) }
-
-    if (items.isEmpty()) {
-        DaylightProfilePage(topPadding = DsSpace.lg) {
-            PlacementLoadingScreen(palette)
-        }
-        return
-    }
-
-    val item = items.getOrNull(index)
-    if (item == null) {
-        DaylightProfilePage(topPadding = DsSpace.lg) {
-            PlacementStaleScreen(
-                palette = palette,
-                onRestart = {
-                    chosenOptions = emptyMap()
-                    index = 0
-                }
-            )
-        }
-        return
-    }
-
-    val progress = ((index + 1f) / items.size).coerceIn(0f, 1f)
-    DaylightProfilePage(topPadding = DsSpace.lg) {
-        PlacementQuestionContent(
-            item = item,
-            itemCount = items.size,
-            index = index,
-            chosenOptions = chosenOptions,
-            progress = progress,
-            palette = palette,
-            onOptionChosen = { optionIndex ->
-                val updated = chosenOptions + (item.id to optionIndex)
-                chosenOptions = updated
-                if (index + 1 < items.size) {
-                    index += 1
-                } else {
-                    viewModel.submitPlacement(
-                        items.mapNotNull { entry ->
-                            updated[entry.id]?.let { chosen ->
-                                PlacementEngine.PlacementAnswer(
-                                    itemId = entry.id,
-                                    pillar = entry.pillar,
-                                    difficultyTier = entry.difficultyTier,
-                                    correct = chosen == entry.correctIndex
-                                )
+    Box(Modifier.fillMaxSize().testTag("placement")) {
+        ImmersiveBackdrop(ac, decor = HeroDecor.Dots) {
+            val r = result
+            when {
+                r != null -> PlacementResultScreen(r = r, palette = com.example.ui.theme.LocalVibePalette.current, onFinished = onFinished)
+                items.isEmpty() -> PlacementLoadingScreen()
+                else -> {
+                    // Index and answers survive process death. Answers are rebuilt from the
+                    // current item bank at submission time, preserving its pillar and tier data.
+                    var index by rememberSaveable { mutableStateOf(0) }
+                    var chosenOptions by rememberSaveable { mutableStateOf(mapOf<String, Int>()) }
+                    val item = items.getOrNull(index)
+                    if (item == null) {
+                        PlacementStaleScreen(
+                            onRestart = {
+                                chosenOptions = emptyMap()
+                                index = 0
                             }
-                        }
-                    )
+                        )
+                    } else {
+                        val progress = ((index + 1f) / items.size).coerceIn(0f, 1f)
+                        PlacementQuestionContent(
+                            item = item,
+                            itemCount = items.size,
+                            index = index,
+                            progress = progress,
+                            onOptionChosen = { optionIndex ->
+                                val updated = chosenOptions + (item.id to optionIndex)
+                                chosenOptions = updated
+                                if (index + 1 < items.size) {
+                                    index += 1
+                                } else {
+                                    viewModel.submitPlacement(
+                                        items.mapNotNull { entry ->
+                                            updated[entry.id]?.let { chosen ->
+                                                PlacementEngine.PlacementAnswer(
+                                                    itemId = entry.id,
+                                                    pillar = entry.pillar,
+                                                    difficultyTier = entry.difficultyTier,
+                                                    correct = chosen == entry.correctIndex
+                                                )
+                                            }
+                                        }
+                                    )
+                                }
+                            }
+                        )
+                    }
                 }
             }
-        )
+        }
     }
 }

@@ -3,6 +3,7 @@ package com.example.ui.screens
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import com.example.ui.theme.GermanC1Theme
 import org.junit.Assert.assertTrue
@@ -31,7 +32,7 @@ class FlashcardShotTest : BeatShotTestBase() {
         }
         assertTrue("overview loaded", compose.onAllNodesWithTag("flashcards_overview").fetchSemanticsNodes().isNotEmpty())
         shot("lane_m_overview")
-        compose.onNodeWithTag("flashcards_start").performClick()
+        compose.onNodeWithTag("flashcards_start").performScrollTo().performClick()
         settle()
         shot("lane_m_flashcard_front")
         compose.onNodeWithTag("flashcards_reveal").performClick()

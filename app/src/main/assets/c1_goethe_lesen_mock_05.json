@@ -1,0 +1,277 @@
+{
+ "id": "c1_lesen_mock_05",
+ "structure_note": "Goethe C1 Modellsatz Vs13_241014: Lesen = 3 Aufgaben",
+ "texts_human": "Alle Lesetexte: echte Wikipedia-Texte, CC BY-SA 4.0",
+ "items_written_by": "Instinct, nicht von Menschen geprüft",
+ "tasks": [
+  {
+   "task": "Lesen Aufgabe 1",
+   "format": "Lückentext (Summary Cloze), 10 Items, je 1 Punkt",
+   "time_min": 25,
+   "instruction": "Ergänze im Text die fehlenden Informationen. Lies dazu den Artikel. Schreibe nur das Wort bzw. die Zahl aus dem Text.",
+   "source_text": {
+    "title": "Bedingungsloses Grundeinkommen (Abschnitt „Humanitärer Ansatz“, Anfang)",
+    "source": "de.wikipedia.org",
+    "source_url": "https://de.wikipedia.org/w/index.php?oldid=272067654",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
+    "processing": "Auszug unverändert, nur Markup entfernt"
+   },
+   "text": "Die grundsätzliche Begründung eines BGE wird darin gesehen, dass es jedem Menschen ermögliche, ein menschenwürdiges Leben zu führen. Das BGE schaffe die Voraussetzung zur individuellen Freiheit zur Selbstverwirklichung auch mit Tätigkeiten, die nicht als Erwerbsarbeit entlohnt werden. In diesem Kontext wird diskutiert, ob das bedingungslose Grundeinkommen als Instrument der Freiheit den Liberalismus aus der Krise führen kann.\nDie gesellschaftliche Entwicklung habe dazu geführt, dass nur ein Teil der Tätigkeiten in der modernen, marktorientierten Gesellschaft als Erwerbsarbeit entlohnt werde. Tätigkeiten im sozialen Bereich wie beispielsweise in der Kindererziehung, in der Betreuung nicht selbstständiger Menschen (Alte, Behinderte) oder in der Jugendarbeit würden hingegen zumeist nicht finanziell vergütet, es sei denn, diese Tätigkeiten sind institutionalisiert. Das BGE sorge hier für einen Ausgleich und überwinde somit einen Arbeitsbegriff, der auf reine Erwerbsarbeit reduziert sei und nebenberufliche Aktivitäten zu sehr außer Acht ließe.\nAußerdem entfalle die Stigmatisierung Erwerbsloser, die bei einer im System liegenden Erwerbslosigkeit für eine große Zahl von Menschen unvermeidlich sei. Eine Gesellschaft, die eine solche Stigmatisierung Erwerbsloser systematisch in Kauf nehme, verstoße gegen die Menschenwürde und gegen das Grundrecht auf Arbeit. Das BGE führe zu einer Verbesserung der sozialen Sicherheit, ermögliche Teilhabe, vermeide Ausgrenzung und gestatte alternative Lebenspläne wie zum Beispiel Bildungsphasen, die die Erwerbsarbeit unterbrechen oder sinnstiftende Tätigkeiten außerhalb einer festen Erwerbsarbeit (Sinngesellschaft).\nDas System des BGE sei übersichtlich, transparent und schaffe Vertrauen in die Gesellschaft. Hierdurch erhöhe sich die individuelle Risikobereitschaft. Selbständigkeit und Unternehmergeist und damit Innovation und Flexibilität würden gefördert. Die Arbeitnehmer würden selbstbewusster und „klebten“ nicht mehr an einer bestimmten Stelle. Die größere Unabhängigkeit verringere den innerbetrieblichen Konkurrenzkampf, vermindere Mobbing und verbessere das Betriebsklima mit der Folge, dass negativer Stress und psychische Krankheiten abnähmen.\nDas BGE fördere nicht nur die Emanzipation und Unabhängigkeit von Frauen, sondern viele Bürger hätten durch die Einführung eines BGEs mehr Zeit und finanzielle Möglichkeiten, sich intensiver mit politischen Themen auseinanderzusetzen, aktiv zu werden und somit an einer lebendigen Demokratie zu partizipieren.\nGötz Werner, Anthroposoph und Gründer des Unternehmens dm-drogerie markt, war der Auffassung, ein bedingungsloses Grundeinkommen würde nach den Gesetzen freier Märkte dazu führen, dass bisher schlecht bezahlte, jedoch notwendige Arbeit besser bezahlt, attraktiver gestaltet oder durch automatisierte Prozesse ersetzt werde. Für notwendige oder weithin gewünschte Arbeiten würden zwangsläufig ansprechende und lohnende Arbeitsverhältnisse geschaffen werden und für ausreichend attraktive beziehungsweise lukrative Arbeitsangebote fänden sich im Mittel und mittelfristig immer genug Arbeitswillige. Folge wäre demnach ein Arbeitsmarkt, der sich an Angebot und Nachfrage orientiert, den es in unserer heutigen Marktwirtschaft wegen des Arbeitszwanges nicht gebe.\nDer Übergang von einer Gesellschaft, in der Arbeit durch wirtschaftliche Mittel erzwungen wird, zu einer Gesellschaft, in der Menschen einen Sinn in ihrem Schaffen sehen und vermehrt freiwillig arbeiten, schaffe eine intrinsische Arbeitsmotivation und sei eine der wichtigsten Grundvoraussetzungen für eine hohe Leistungsbereitschaft.\nMit einem BGE, so Michael Bohmeyer, hätten Bürger erstmals in der Geschichte die Freiheit, sich einer Arbeit, die sie nicht ausüben wollen, zu verweigern, ohne dabei Sanktionen fürchten zu müssen. Menschen hätten somit mehr Möglichkeiten, ihr Leben nach ihren Vorstellungen zu gestalten.",
+   "items": [
+    {
+     "n": 1,
+     "gap": "Das BGE soll jedem Menschen ein ____ Leben ermöglichen.",
+     "answer": "menschenwürdiges",
+     "evidence": "menschenwürdiges",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 2,
+     "gap": "Es schaffe die Freiheit zur ____ auch mit unbezahlten Tätigkeiten.",
+     "answer": "Selbstverwirklichung",
+     "evidence": "Selbstverwirklichung",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 3,
+     "gap": "Zu den meist unbezahlten sozialen Tätigkeiten zählt zum Beispiel die ____.",
+     "answer": "Kindererziehung",
+     "evidence": "Kindererziehung",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 4,
+     "gap": "Außerdem entfalle die ____ Erwerbsloser.",
+     "answer": "Stigmatisierung",
+     "evidence": "Stigmatisierung",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 5,
+     "gap": "Zu den alternativen Lebensplänen gehören sinnstiftende Tätigkeiten außerhalb fester Erwerbsarbeit, die man „____“ nennt.",
+     "answer": "Sinngesellschaft",
+     "evidence": "Sinngesellschaft",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 6,
+     "gap": "Das System fördere Selbständigkeit und ____.",
+     "answer": "Unternehmergeist",
+     "evidence": "Unternehmergeist",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 7,
+     "gap": "Größere Unabhängigkeit vermindere am Arbeitsplatz das ____.",
+     "answer": "Mobbing",
+     "evidence": "Mobbing",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 8,
+     "gap": "Mehr Bürger könnten sich an einer lebendigen ____ beteiligen.",
+     "answer": "Demokratie",
+     "evidence": "Demokratie",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 9,
+     "gap": "Götz Werner war der Gründer des Unternehmens ____.",
+     "answer": "dm-drogerie markt",
+     "evidence": "dm-drogerie markt",
+     "checkable": "Antwort steht wörtlich im Text"
+    },
+    {
+     "n": 10,
+     "gap": "Einen Arbeitsmarkt nach Angebot und Nachfrage gebe es heute wegen des ____ nicht.",
+     "answer": "Arbeitszwanges",
+     "evidence": "Arbeitszwanges",
+     "checkable": "Antwort steht wörtlich im Text"
+    }
+   ],
+   "authorship": "Lückensätze geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "task": "Lesen Aufgabe 2",
+   "format": "Zuordnung, 7 Themen, 8 richtige Zuordnungen, je 1 Punkt",
+   "time_min": 30,
+   "instruction": "Lies die vier Texte. In welchen Texten (A–D) gibt es Aussagen zu den Themen 1–7? Bei jedem Thema sind ein oder zwei Texte möglich. Schreibe die Buchstaben.",
+   "source_text": {
+    "title": "Gentrifizierung (vier Absätze aus „Berlin“, „München“, „Supergentrifizierung“, „soziale Netzwerke“)",
+    "source": "de.wikipedia.org",
+    "source_url": "https://de.wikipedia.org/w/index.php?oldid=272610102",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
+    "processing": "Absätze unverändert, nur Markup entfernt"
+   },
+   "texts": {
+    "A": "Über eine ansteigende Welle von „Luxusmodernisierungen“ in Altbauvierteln bundesdeutscher Großstädte (Berlin, München, Hamburg, Düsseldorf, Köln und Stuttgart) berichtete das Magazin Der Spiegel bereits 1981. In Berlin galten bis 1989 Kreuzberg sowie nach dem Mauerfall Friedrichshain und Prenzlauer Berg als Gegenstand von Gentrifizierungsprozessen. Die Volkskundlerin Barbara Lang spricht dabei von einem Mythos Kreuzberg, der mit der Realität nur wenig zu tun habe. Dabei werde mit Gentrifizierung eine angeblich von außen geplante und verursachte, regelrecht gewaltsame Umgestaltung eines angestammten Milieus bezeichnet. Lang zufolge sei der Gegensatz von Yuppies und Alternativen konstruiert. Zum einen seien die Verbraucher und Bewohner zumeist dieselben, die Konsumgewohnheiten wie kulturellen Ansprüche hätten sich geändert. Die tatsächlichen messbaren Anzeichen für Gentrifizierung in Kreuzberg seien geringer als in anderen Städten. Wenn die angestammte Kreuzberger Alternativszene aus der Mode käme, sei dies auf das Desinteresse der Generation X an derlei monolithischen Lebensentwürfen zurückzuführen. Langes Begriff einer lediglich „symbolischen Gentrifizierung“ (also nicht realen Umschichtung) gilt als wichtige Erweiterung des Begriffs und wurde auf das benachbarte Friedrichshain übertragen. Auch das Gebiet nordöstlich des Hermannplatzes (Reuterkiez/Kreuzkölln) in Neukölln gehört zu den Szenevierteln Berlins und ist von symbolischer Gentrifizierung betroffen.",
+    "B": "Ursachen der regelrechten Straßenschlachten im Rahmen der Schwabinger Krawalle von 1962 waren vor allem kulturelle Themen, so die Frage der Ruhestörung durch Straßenmusiker. In München wurde darauf lange vor den 68er-Unruhen begonnen, die Stadtentwicklung in Kooperation mit den Bewohnern zu begleiten und zu moderieren. Zudem wurde das Vorgehen der Ordnungskräfte durch den Einsatz von Psychologen, moderner Technik und neuer Polizeieinsatzstrategien angepasst. Das Instrument der Erhaltungssatzung ist in München unter anderem im Bereich des Lehels und der Maxvorstadt noch 2010 im Einsatz und ermöglicht unter anderem über ein Vorkaufsrecht der Stadt eine Einschränkung der Luxussanierung und Aufteilung von Wohnobjekten in teure Einzelwohnungen. Die vom Münchner Oberbürgermeister Christian Ude als Saufkneipe in einer ehemaligen Nachkriegsbaubaracke charakterisierte Schwabinger 7 wurde als klassischer Vertreter des ranzigen, nicht durchgestylt gentrifizierten Münchens für ein Luxuswohnprojekt abgerissen und unter Verwendung von Spolien der althergebrachten Einrichtung in der Nachbarschaft wieder eingerichtet.",
+    "C": "Kommt es in bereits gentrifizierten Quartieren von Global Cities auf extrem hohem Preisniveau zum Immobilienankauf durch internationale Investoren, wird von „Supergentrifizierung“ oder „hyper gentrification“ gesprochen. Loretta Lees vom King’s College London spricht angesichts der City of London von einem Prozess der „Supergentrifizierung“ durch Investmentbanker und weitere äußerst vermögende international Berufstätige. Beim Islingtoner Sprengel Barnsbury, in dem Tony Blair mit seiner Familie vor seiner Wahl 1997 lebte, lagen Preise für kleinere Einzelhäuser mit Garten um 700.000 £ und mehr. Vergleichbare Immobilien in benachbarten Vierteln lagen 2006 zumeist 100- oder 200.000 £ darunter. Die typischen Neuankömmlinge in Barnsbury haben eine Oxbridge-Universitätsausbildung. Sie sind zwar wohlhabend, sind aber im Gegensatz zu klassischen Superreichen auf ein regelmäßiges Einkommen angewiesen und verdienen jährlich 150.000 £ und mehr vor allem in der benachbarten City of London.\nIn den USA gilt Brooklyn Heights in New York als supergentrifiziert. In Deutschland zeigt der Standort Düsseldorf-Oberkassel eine Tendenz zur Supergentrifizierung. Preise für Einfamilienhäuser rangierten hier – getrieben durch internationale Nachfrage – im Jahr 2010 im Durchschnitt bei 1,4 Millionen Euro mit jährlichen Preisanstiegen von mehr als 20 Prozent.",
+    "D": "Tatsächlich ermöglichen soziale Netzwerke wie Twitter und Foursquare, Gentrifizierungsprozesse vorauszusagen. Die ärmsten und reichsten Bereiche in London sind vergleichsweise homogen – die Wahrscheinlichkeit der Gentrifizierung steigt mit einer Kombination aus hoher Diversität und einem wirtschaftlichen Niedergang in der Vergangenheit. Beim armen, aber eine hohe Diversität aufweisenden London Borough of Hackney weisen aktuell (2016) sowohl die Verhaltensweisen in sozialen Netzwerken wie steigende Grundstückspreise und sinkende Kriminalität auf eine Gentrifizierung hin."
+   },
+   "items": [
+    {
+     "n": 1,
+     "theme": "Ein Begriff beschreibt eine Veränderung, die keine reale Umschichtung der Bewohner ist",
+     "answer": [
+      "A"
+     ],
+     "evidence": {
+      "A0": "symbolischen Gentrifizierung"
+     }
+    },
+    {
+     "n": 2,
+     "theme": "Eine Stadt kann Luxussanierungen über ein Vorkaufsrecht begrenzen",
+     "answer": [
+      "B"
+     ],
+     "evidence": {
+      "B0": "Vorkaufsrecht"
+     }
+    },
+    {
+     "n": 3,
+     "theme": "Die Neuankömmlinge haben eine Universitätsausbildung und ein hohes regelmäßiges Einkommen",
+     "answer": [
+      "C"
+     ],
+     "evidence": {
+      "C0": "Oxbridge"
+     }
+    },
+    {
+     "n": 4,
+     "theme": "Daten aus dem Internet helfen, Entwicklungen im Stadtviertel vorherzusagen",
+     "answer": [
+      "D"
+     ],
+     "evidence": {
+      "D0": "vorauszusagen"
+     }
+    },
+    {
+     "n": 5,
+     "theme": "Ein Streit begann wegen Lärm auf der Straße",
+     "answer": [
+      "B"
+     ],
+     "evidence": {
+      "B0": "Straßenmusiker"
+     }
+    },
+    {
+     "n": 6,
+     "theme": "Hohe Vielfalt der Bevölkerung erhöht die Wahrscheinlichkeit einer Aufwertung",
+     "answer": [
+      "D"
+     ],
+     "evidence": {
+      "D0": "Diversität"
+     }
+    },
+    {
+     "n": 7,
+     "theme": "Beispiele für betroffene Viertel in Deutschland",
+     "answer": [
+      "A",
+      "C"
+     ],
+     "evidence": {
+      "A0": "Hamburg",
+      "C1": "Düsseldorf-Oberkassel"
+     }
+    }
+   ],
+   "authorship": "Themen geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "task": "Lesen Aufgabe 3",
+   "format": "Lückentext mit Multiple Choice (a–d), 5 Items, je 1 Punkt",
+   "time_min": 15,
+   "instruction": "Lies den Text und wähle bei den Aufgaben 21–25 das Wort (a, b, c oder d), das in den Satz passt. Es gibt nur eine richtige Antwort.",
+   "source_text": {
+    "title": "Fachkräftemangel (Abschnitt „Folgen eines Fachkräftemangels“, erste drei Absätze)",
+    "source": "de.wikipedia.org",
+    "source_url": "https://de.wikipedia.org/w/index.php?oldid=271184491",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
+    "processing": "Auszug unverändert, nur Markup entfernt"
+   },
+   "text": "Ein Fachkräftemangel schwächt das mögliche Wachstum einer Branche oder der Gesamtwirtschaft. Insbesondere in Ländern der Dritten Welt, früher auch in den Staaten des Realsozialismus, stellt er auch ein Problem für die Entwicklung der Gesellschaft dar, weil wesentliche Funktionen der Gesellschaft nicht besetzt werden können. In diesen Ländern kann ein „Braindrain“, die Auswanderung qualifizierter Arbeitskräfte, zu einem Fachkräftemangel führen.\nJohann Welsch postulierte 2001 aufgrund von Statistiken, dass das Wachstum der (west-)europäischen New Economy durch den Fachkräftemangel an IT-Personal stärker behindert wurde als durch einen Mangel an Risikokapital.\nDer Verband Insolvenzverwalter und Sachwalter Deutschlands (VID) gab im August 2022 an, dass seine Mitglieder vermehrt von Unternehmen insbesondere aus der Hotellerie und Gastronomie berichten würden, die aufgrund von Arbeitskräftemangel in die Insolvenz geraten seien, auch wenn „die Zahlen nicht dramatisch ansteigen“. Generell habe sich der Arbeitsmarkt „in den letzten Jahren zu einem Arbeitnehmermarkt entwickelt.“ Man müsse sich, so der VID, „wahrscheinlich von Geschäftsmodellen verabschieden, die auf die freie Verfügbarkeit vieler preiswerter Arbeitskräfte setzen.“ Damit stellt der VID fest, dass auf dem deutschen Arbeitsmarkt zumindest in einigen Branchen nicht nur das Fehlen von Fachkräften zu Problemen führt.",
+   "items": [
+    {
+     "n": 21,
+     "sentence": "Ein Fachkräftemangel ____ das mögliche Wachstum einer Branche",
+     "options": {
+      "a": "schwächt",
+      "b": "stärkt",
+      "c": "belebt",
+      "d": "beschleunigt"
+     },
+     "answer": "a",
+     "original_word": "schwächt",
+     "checkable": "Originalwort steht an dieser Stelle im Quelltext"
+    },
+    {
+     "n": 22,
+     "sentence": "weil wesentliche Funktionen der Gesellschaft nicht ____ werden können",
+     "options": {
+      "a": "besetzt",
+      "b": "besiegt",
+      "c": "besessen",
+      "d": "besprochen"
+     },
+     "answer": "a",
+     "original_word": "besetzt",
+     "checkable": "Originalwort steht an dieser Stelle im Quelltext"
+    },
+    {
+     "n": 23,
+     "sentence": "zu einem Fachkräftemangel ____.",
+     "options": {
+      "a": "führen",
+      "b": "fehlen",
+      "c": "fallen",
+      "d": "fordern"
+     },
+     "answer": "a",
+     "original_word": "führen",
+     "checkable": "Originalwort steht an dieser Stelle im Quelltext"
+    },
+    {
+     "n": 24,
+     "sentence": "durch einen ____ an Risikokapital",
+     "options": {
+      "a": "Mangel",
+      "b": "Besitz",
+      "c": "Zugang",
+      "d": "Anstieg"
+     },
+     "answer": "a",
+     "original_word": "Mangel",
+     "checkable": "Originalwort steht an dieser Stelle im Quelltext"
+    },
+    {
+     "n": 25,
+     "sentence": "die aufgrund von Arbeitskräftemangel in die ____ geraten seien",
+     "options": {
+      "a": "Insolvenz",
+      "b": "Instanz",
+      "c": "Inflation",
+      "d": "Infektion"
+     },
+     "answer": "a",
+     "original_word": "Insolvenz",
+     "checkable": "Originalwort steht an dieser Stelle im Quelltext"
+    }
+   ],
+   "authorship": "Distraktoren geschrieben von Instinct, nicht von Menschen geprüft"
+  }
+ ]
+}

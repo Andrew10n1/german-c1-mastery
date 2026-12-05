@@ -133,7 +133,7 @@ internal fun TodayRoute(
                 Text(
                     text = emptyBadgeText.uppercase(),
                     style = DsKickerStyle,
-                    color = palette.goldAccent
+                    color = com.example.ui.ds.HubAccent.Coach.glow
                 )
             }
             // Fux keeps the empty queue company — he adds no new copy;
@@ -168,7 +168,7 @@ internal fun TodayRoute(
                 Text(
                     text = "01 · ${lead.targetPillar.shortLabel} · ${lead.estimatedMinutes} Min",
                     style = DsKickerStyle,
-                    color = palette.goldAccent
+                    color = com.example.ui.ds.HubAccent.Coach.glow
                 )
                 Text(
                     text = lead.title,
@@ -251,7 +251,7 @@ private fun RouteRow(index: Int, beat: DailySessionBeat) {
             Text(
                 text = "0${index + 1}",
                 style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                color = palette.goldAccent
+                color = com.example.ui.ds.HubAccent.Coach.glow
             )
             Column(
                 modifier = Modifier.weight(1f),
@@ -306,7 +306,7 @@ internal fun DurationSegments(
                     // the 48 dp touch-target directive.
                     .heightIn(min = 48.dp)
                     .clip(DsShape.pill)
-                    .background(if (on) com.example.ui.ds.DaylightColors.Ivory else com.example.ui.ds.PaletteB.ElevatedSurface)
+                    .background(if (on) com.example.ui.ds.DaylightColors.Ivory else com.example.ui.ds.Immersive.Glass)
                     .clickable { onSelect(minutes) }
                     .semantics { contentDescription = "$minutes Minuten" }
                     .testTag("duration_$minutes"),

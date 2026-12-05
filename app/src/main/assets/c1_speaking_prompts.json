@@ -1,497 +1,1865 @@
 {
- "speakingPrompts": [
-  {
-   "id": "sp_01",
-   "title": "Abschwächung im Amt",
-   "targetSentence": "Ich wollte lediglich nachfragen, ob sich bezüglich meines Antrags inzwischen etwas getan hat.",
-   "category": "PRAGMATIK_ABSCHWAECHUNG",
-   "contextBrief": "Höfliche Rückfrage bei Behörde oder Verwaltung, ohne Ungeduld zu signalisieren.",
-   "difficultyLevel": "C1.1",
-   "phoneticFocusWords": [
+  "speakingPrompts": [
     {
-     "word": "Antrags",
-     "ipa": "ˈantʁaːks",
-     "focusArea": "Auslautverhärtung",
-     "tipDe": "Das g wird vor s als k gesprochen. Das a bleibt lang."
-    }
-   ],
-   "audioPromptSpeed": 0.95,
-   "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
-  },
-  {
-   "id": "sp_02",
-   "title": "Widerspruch in der Diskussion",
-   "targetSentence": "Dem würde ich grundsätzlich zustimmen, allerdings halte ich die vorgeschlagene Umsetzung für überstürzt.",
-   "category": "DISKURS_EINWAND",
-   "contextBrief": "Differenziertes Widersprechen in Seminar, Meeting oder Podium.",
-   "difficultyLevel": "C1.1",
-   "phoneticFocusWords": [
-    {
-     "word": "grundsätzlich",
-     "ipa": "ˈɡʁʊntzɛtslɪç",
-     "focusArea": "Konsonantenfolge ts",
-     "tipDe": "Das z steht für die Lautfolge t+s. In -lich steht der ich-Laut."
-    }
-   ],
-   "audioPromptSpeed": 0.95,
-   "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
-  },
-  {
-   "id": "sp_03",
-   "title": "Zusammenfassung nach Vortrag",
-   "targetSentence": "Fassen wir zusammen: Entscheidend ist weniger das Tempo der Umstellung als vielmehr ihre gesellschaftliche Akzeptanz.",
-   "category": "RHETORIK_ABSCHLUSS",
-   "contextBrief": "Schlusswort nach eigenem Vortrag oder Gruppenbeitrag.",
-   "difficultyLevel": "C1.2",
-   "phoneticFocusWords": [
-    {
-     "word": "Tempo",
-     "ipa": "ˈtɛmpo",
-     "focusArea": "Wortakzent",
-     "tipDe": "Die erste Silbe ist betont und hat ein kurzes e."
-    }
-   ],
-   "audioPromptSpeed": 0.9,
-   "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
-  },
-  {
-   "id": "sp_04",
-   "title": "Vermutung äußern",
-   "targetSentence": "Es dürfte sich hierbei um ein schlichtes Kommunikationsproblem handeln, nicht um böse Absicht.",
-   "category": "DISKURS_HYPOTHESE",
-   "contextBrief": "Deeskalierende Deutung eines Konflikts im Gespräch.",
-   "difficultyLevel": "C1.1",
-   "phoneticFocusWords": [
-    {
-     "word": "Absicht",
-     "ipa": "ˈapzɪçt",
-     "focusArea": "Auslautverhärtung und ich-Laut",
-     "tipDe": "Das b in ab- wird stimmlos. Nach i folgt der ich-Laut."
-    }
-   ],
-   "audioPromptSpeed": 0.95,
-   "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
-  },
-  {
-   "id": "sp_05",
-   "title": "Prioritäten im Projekt",
-   "targetSentence": "Vorrangig müssen wir die Schnittstellen klären, bevor wir zusätzliche Ressourcen binden.",
-   "category": "BERUF_PROJEKT",
-   "contextBrief": "Steuerungsimpuls in Projektbesprechung oder Sprint-Review.",
-   "difficultyLevel": "C1.2",
-   "phoneticFocusWords": [
-    {
-     "word": "klären",
-     "ipa": "ˈklɛːʁən",
-     "focusArea": "Langes ä",
-     "tipDe": "Das ä in der betonten Silbe lang halten. Die Endung -en bleibt unbetont."
-    }
-   ],
-   "audioPromptSpeed": 0.9,
-   "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
-  },
-  {
-   "id": "sp_06",
-   "title": "Rückversicherung im Gespräch",
-   "targetSentence": "Habe ich Sie richtig verstanden, dass die Frist nur unter Vorbehalt besteht?",
-   "category": "GESPRAECH_KLAERUNG",
-   "contextBrief": "Aktives Zuhören: Gehörtes zurückspiegeln und präzisieren.",
-   "difficultyLevel": "C1.1",
-   "phoneticFocusWords": [
-    {
-     "word": "richtig",
-     "ipa": "ˈʁɪçtɪç",
-     "focusArea": "Zwei ich-Laute",
-     "tipDe": "Beide ch-Laute weich sprechen. Die Endung -ig klingt in dieser Standardvariante wie -ich."
-    }
-   ],
-   "audioPromptSpeed": 0.95,
-   "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
-  },
-  {
-   "id": "sp_07",
-   "title": "Einwand zurückweisen",
-   "targetSentence": "Dieser Einwand ist berechtigt, ändert jedoch nichts an der grundsätzlichen Tragfähigkeit des Konzepts.",
-   "category": "DISKURS_EINWAND",
-   "contextBrief": "Argumentative Verteidigung in Erörterung oder Debatte.",
-   "difficultyLevel": "C1.2",
-   "phoneticFocusWords": [
-    {
-     "word": "Einwand",
-     "ipa": "ˈaɪnvant",
-     "focusArea": "Auslautverhärtung",
-     "tipDe": "Das d am Wortende wird als t gesprochen."
-    }
-   ],
-   "audioPromptSpeed": 0.9,
-   "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
-  },
-  {
-   "id": "sp_08",
-   "title": "Bedauern ausdrücken",
-   "targetSentence": "Ich bedaure aufrichtig, dass Ihre Bewerbung diesmal nicht berücksichtigt werden konnte.",
-   "category": "PRAGMATIK_NEGATIVE_BOTSCHAFT",
-   "contextBrief": "Formelle Absage oder negative Nachricht wertschätzend übermitteln.",
-   "difficultyLevel": "C1.1",
-   "phoneticFocusWords": [
-    {
-     "word": "aufrichtig",
-     "ipa": "ˈaʊfʁɪçtɪç",
-     "focusArea": "Diphthong und ich-Laut",
-     "tipDe": "Au als gleitenden Doppellaut sprechen. Beide ch-Laute sind weich."
-    }
-   ],
-   "audioPromptSpeed": 0.95,
-   "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
-  },
-  {
-   "id": "sp_09",
-   "title": "Nachfrage in der Vorlesung",
-   "targetSentence": "Dürfte ich darauf zurückkommen, inwiefern sich die Ergebnisse auf kleinere Stichproben übertragen lassen?",
-   "category": "AKADEMIE_NACHFRAGE",
-   "contextBrief": "Fachliche Rückfrage in Seminar, Vorlesung oder Fachvortrag.",
-   "difficultyLevel": "C1.2",
-   "phoneticFocusWords": [
-    {
-     "word": "Stichproben",
-     "ipa": "ˈʃtɪçpʁoːbən",
-     "focusArea": "st am Silbenanfang",
-     "tipDe": "St am Anfang klingt wie scht; in Stich folgt auf i der ich-Laut."
-    }
-   ],
-   "audioPromptSpeed": 0.9,
-   "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
-  },
-  {
-   "id": "sp_10",
-   "title": "Kompromiss vorschlagen",
-   "targetSentence": "Ich schlage vor, wir einigen uns auf einen Zwischenschritt und bewerten die Wirkung nach einem Vierteljahr.",
-   "category": "VERHANDLUNG_KOMPROMISS",
-   "contextBrief": "Lösungsorientierter Vorschlag bei festgefahrener Verhandlung.",
-   "difficultyLevel": "C1.1",
-   "phoneticFocusWords": [
-    {
-     "word": "Wirkung",
-     "ipa": "ˈvɪʁkʊŋ",
-     "focusArea": "ng ohne zusätzlichen Verschlusslaut",
-     "tipDe": "Die Endung -ung endet auf dem Nasallaut ŋ, ohne zusätzliches g."
-    }
-   ],
-   "audioPromptSpeed": 0.95,
-   "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
-  },
-  {
-   "id": "sp_11",
-   "title": "Sachverhalt gewichten",
-   "targetSentence": "Bei aller Anerkennung des Engagements: Die Ergebnisse sind schlichtweg unzureichend dokumentiert.",
-   "category": "BEURTEILUNG_GEWICHTUNG",
-   "contextBrief": "Kritische, faire Rückmeldung in Review oder Begutachtung.",
-   "difficultyLevel": "C1.2",
-   "phoneticFocusWords": [
-    {
-     "word": "Ergebnisse",
-     "ipa": "ɛɐ̯ˈɡeːpnɪsə",
-     "focusArea": "Langes e und stimmloses b",
-     "tipDe": "Die zweite Silbe trägt den Akzent. Das b vor n wird hier stimmlos gesprochen."
-    }
-   ],
-   "audioPromptSpeed": 0.9,
-   "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
-  },
-  {
-   "id": "sp_12",
-   "title": "Übergang im Referat",
-   "targetSentence": "Soweit zum theoretischen Rahmen; im Folgenden möchte ich die praktischen Implikationen herausarbeiten.",
-   "category": "RHETORIK_UEBERGANG",
-   "contextBrief": "Strukturierender Übergang zwischen Vortragsteilen.",
-   "difficultyLevel": "C1.1",
-   "phoneticFocusWords": [
-    {
-     "word": "praktischen",
-     "ipa": "ˈpʁaktɪʃən",
-     "focusArea": "Wortakzent und sch",
-     "tipDe": "Die erste Silbe trägt den Akzent; sch in -tischen bleibt ein einzelner Reibelaut."
-    }
-   ],
-   "audioPromptSpeed": 0.95,
-   "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
-  },
-  {
-   "id": "uni-speak-seminar",
-   "title": "Seminardebatte: Mündliche statt schriftlicher Prüfungen",
-   "targetSentence": "Mündliche Prüfungen sollten Hausarbeiten zumindest ergänzen, weil sie Transfer statt Auswendiglernen prüfen.",
-   "category": "Argumentation & Debatte",
-   "contextBrief": "UNIVERSITY-Track: Seminardiskussion zur Prüfungsreform; du begründest deine Position und greifst ein Gegenargument auf.",
-   "difficultyLevel": "C1.1",
-   "phoneticFocusWords": [
-    {
-     "word": "Prüfungen",
-     "ipa": "[ˈpʁyːfʊŋən]",
-     "focusArea": "Langes ü [yː] am Wortanfang",
-     "tipDe": "Lippen rund und gespannt halten, wie ein langes i mit gerundeten Lippen."
+      "id": "sp_01",
+      "title": "Abschwächung im Amt",
+      "targetSentence": "Ich wollte lediglich nachfragen, ob sich bezüglich meines Antrags inzwischen etwas getan hat.",
+      "category": "PRAGMATIK_ABSCHWAECHUNG",
+      "contextBrief": "Höfliche Rückfrage bei Behörde oder Verwaltung, ohne Ungeduld zu signalisieren.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Antrags",
+          "ipa": "ˈantʁaːks",
+          "focusArea": "Auslautverhärtung",
+          "tipDe": "Das g wird vor s als k gesprochen. Das a bleibt lang."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
     },
     {
-     "word": "zumindest",
-     "ipa": "[tsuˈmɪndəst]",
-     "focusArea": "Betonung auf der zweiten Silbe",
-     "tipDe": "Nicht 'ZUmindest' sagen; die Betonung liegt auf 'mindest'."
-    }
-   ],
-   "audioPromptSpeed": 1.0
-  },
-  {
-   "id": "uni-speak-konflikt",
-   "title": "WG-Konflikt: Der ausgebliebene Putzdienst",
-   "targetSentence": "Ich möchte das Putzproblem direkt ansprechen, bevor daraus ein richtiger Streit wird.",
-   "category": "Konflikt & Deeskalation",
-   "contextBrief": "UNIVERSITY-Track: Du sprichst deinen WG-Mitbewohner sachlich an und schlägst eine verbindliche Lösung vor.",
-   "difficultyLevel": "C1.1",
-   "phoneticFocusWords": [
-    {
-     "word": "ansprechen",
-     "ipa": "[ˈanˌʃpʁɛçən]",
-     "focusArea": "sch-Laut [ʃ] vor p",
-     "tipDe": "Wie 'Schp...' mit rundem sch, nicht wie ein hartes 'sp'."
+      "id": "sp_02",
+      "title": "Widerspruch in der Diskussion",
+      "targetSentence": "Dem würde ich grundsätzlich zustimmen, allerdings halte ich die vorgeschlagene Umsetzung für überstürzt.",
+      "category": "DISKURS_EINWAND",
+      "contextBrief": "Differenziertes Widersprechen in Seminar, Meeting oder Podium.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "grundsätzlich",
+          "ipa": "ˈɡʁʊntzɛtslɪç",
+          "focusArea": "Konsonantenfolge ts",
+          "tipDe": "Das z steht für die Lautfolge t+s. In -lich steht der ich-Laut."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
     },
     {
-     "word": "bevor",
-     "ipa": "[bəˈfoːɐ̯]",
-     "focusArea": "Vokales r am Wortende [ɐ̯]",
-     "tipDe": "Das r am Ende klingt wie ein kurzes a: 'befo-a'."
-    }
-   ],
-   "audioPromptSpeed": 1.0
-  },
-  {
-   "id": "uni-speak-termin",
-   "title": "Studentenwerk: Dringend einen früheren Termin aushandeln",
-   "targetSentence": "Ich brauche dringend einen früheren Termin und wäre Ihnen dankbar, wenn Sie mich bei einer Absage nachrücken ließen.",
-   "category": "Verhandlung & Amt",
-   "contextBrief": "UNIVERSITY-Track: Du schilderst am Telefon die Dringlichkeit und handelst einen früheren Beratungstermin aus.",
-   "difficultyLevel": "C1.2",
-   "phoneticFocusWords": [
-    {
-     "word": "dringend",
-     "ipa": "[ˈdʁɪŋənt]",
-     "focusArea": "dr-Verschluss mit gerolltem oder uvularem r",
-     "tipDe": "Das r direkt nach dem d anschließen, ohne Vokal dazwischen."
+      "id": "sp_03",
+      "title": "Zusammenfassung nach Vortrag",
+      "targetSentence": "Fassen wir zusammen: Entscheidend ist weniger das Tempo der Umstellung als vielmehr ihre gesellschaftliche Akzeptanz.",
+      "category": "RHETORIK_ABSCHLUSS",
+      "contextBrief": "Schlusswort nach eigenem Vortrag oder Gruppenbeitrag.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Tempo",
+          "ipa": "ˈtɛmpo",
+          "focusArea": "Wortakzent",
+          "tipDe": "Die erste Silbe ist betont und hat ein kurzes e."
+        }
+      ],
+      "audioPromptSpeed": 0.9,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
     },
     {
-     "word": "nachrücken",
-     "ipa": "[ˈnaːxˌʁʏkən]",
-     "focusArea": "Ach-Laut [x] nach langem a",
-     "tipDe": "Nach dem langen a hinten im Rachen reiben, nicht wie ein k abstoßen."
-    }
-   ],
-   "audioPromptSpeed": 1.0
-  },
-  {
-   "id": "wp-speak-problem",
-   "title": "Problemmeldung: Die verspätete Lieferantendoku",
-   "targetSentence": "Die Dokumentation fehlt seit drei Tagen; ich schlage vor, den Lieferanten heute in Verzug zu setzen und parallel die Rahmenstruktur vorzubereiten.",
-   "category": "Problemmeldung & Status",
-   "contextBrief": "WORKPLACE-Track: Du meldest der Projektleitung ein blockierendes Problem mit Lage und zwei Handlungsoptionen.",
-   "difficultyLevel": "C1.1",
-   "phoneticFocusWords": [
-    {
-     "word": "Dokumentation",
-     "ipa": "[dokumɛntaˈtsi̯oːn]",
-     "focusArea": "Endung -tion als [tsi̯oːn] mit Endbetonung",
-     "tipDe": "Das -tion wie 'zi-on' sprechen und die letzte Silbe betonen: Do-ku-men-ta-ZION."
+      "id": "sp_04",
+      "title": "Vermutung äußern",
+      "targetSentence": "Es dürfte sich hierbei um ein schlichtes Kommunikationsproblem handeln, nicht um böse Absicht.",
+      "category": "DISKURS_HYPOTHESE",
+      "contextBrief": "Deeskalierende Deutung eines Konflikts im Gespräch.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Absicht",
+          "ipa": "ˈapzɪçt",
+          "focusArea": "Auslautverhärtung und ich-Laut",
+          "tipDe": "Das b in ab- wird stimmlos. Nach i folgt der ich-Laut."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
     },
     {
-     "word": "Verzug",
-     "ipa": "[fɛɐ̯ˈtsuːk]",
-     "focusArea": "Betonung auf der zweiten Silbe, langes u",
-     "tipDe": "Ver-ZUG: das u lang und dunkel ziehen, die erste Silbe ganz kurz."
-    }
-   ],
-   "audioPromptSpeed": 1.0
-  },
-  {
-   "id": "wp-speak-deadline",
-   "title": "Deadline verhandeln: Teillieferung statt Verzicht",
-   "targetSentence": "Wir liefern den Hauptbericht eine Woche früher und schieben den Anhang auf den ursprünglichen Termin, ohne dass die Qualität leidet.",
-   "category": "Verhandlung & Amt",
-   "contextBrief": "WORKPLACE-Track: Der Kunde verschärft die Deadline; du verhandelst eine Teillieferung mit Begründung.",
-   "difficultyLevel": "C1.2",
-   "phoneticFocusWords": [
-    {
-     "word": "ursprünglichen",
-     "ipa": "[ˈuːɐ̯ˌʃpʁʏŋlɪçən]",
-     "focusArea": "sch-Laut [ʃ] nach r",
-     "tipDe": "Nach dem r das sch anschließen: 'ur-schprüng-lichen', ruhig einzeln aufbauen."
+      "id": "sp_05",
+      "title": "Prioritäten im Projekt",
+      "targetSentence": "Vorrangig müssen wir die Schnittstellen klären, bevor wir zusätzliche Ressourcen binden.",
+      "category": "BERUF_PROJEKT",
+      "contextBrief": "Steuerungsimpuls in Projektbesprechung oder Sprint-Review.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "klären",
+          "ipa": "ˈklɛːʁən",
+          "focusArea": "Langes ä",
+          "tipDe": "Das ä in der betonten Silbe lang halten. Die Endung -en bleibt unbetont."
+        }
+      ],
+      "audioPromptSpeed": 0.9,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
     },
     {
-     "word": "Qualität",
-     "ipa": "[kvaliˈtɛːt]",
-     "focusArea": "Endbetonung mit langem ä",
-     "tipDe": "Qua-li-TÄT: die letzte Silbe betonen und das ä lang ziehen."
-    }
-   ],
-   "audioPromptSpeed": 1.0
-  },
-  {
-   "id": "wp-speak-feedback",
-   "title": "Feedbackgespräch: Stärke benennen, Vorschlag machen",
-   "targetSentence": "Deine Argumentation war überzeugend; wenn du die Zahlen früher einordnest, können auch die nicht-technischen Entscheider folgen.",
-   "category": "Feedback & Würdigung",
-   "contextBrief": "WORKPLACE-Track: Du gibst einer Kollegin nach ihrer Präsentation strukturiertes Feedback.",
-   "difficultyLevel": "C1.1",
-   "phoneticFocusWords": [
-    {
-     "word": "überzeugend",
-     "ipa": "[yːbɐˈtsoɪ̯ɡənt]",
-     "focusArea": "eu-Laut [ɔɪ̯] in Wortmitte",
-     "tipDe": "Von o nach i gleiten lassen, wie in 'heute'."
+      "id": "sp_06",
+      "title": "Rückversicherung im Gespräch",
+      "targetSentence": "Habe ich Sie richtig verstanden, dass die Frist nur unter Vorbehalt besteht?",
+      "category": "GESPRAECH_KLAERUNG",
+      "contextBrief": "Aktives Zuhören: Gehörtes zurückspiegeln und präzisieren.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "richtig",
+          "ipa": "ˈʁɪçtɪç",
+          "focusArea": "Zwei ich-Laute",
+          "tipDe": "Beide ch-Laute weich sprechen. Die Endung -ig klingt in dieser Standardvariante wie -ich."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
     },
     {
-     "word": "einordnest",
-     "ipa": "[ˈaɪ̯nˌʔɔɐ̯dnəst]",
-     "focusArea": "Vokalischer Einsatz (Knacklaut) nach n",
-     "tipDe": "Zwischen 'ein' und 'ordnest' kurz die Stimme absetzen, nicht durchziehen."
-    }
-   ],
-   "audioPromptSpeed": 1.0
-  },
-  {
-   "id": "eng-speak-messabweichung",
-   "title": "Messabweichung erklären: Hypothese vor Befund",
-   "targetSentence": "Die Abweichung korreliert mit der Durchflussrate; das spricht dafür, dass ein Sensorfehler und nicht der Antrieb die Ursache ist.",
-   "category": "Befund & Hypothese",
-   "contextBrief": "ENGINEERING-Track: Dr. Weber fragt im System-Review nach deiner Hypothese zur Messabweichung am Prüfstand.",
-   "difficultyLevel": "C1.2",
-   "phoneticFocusWords": [
-    {
-     "word": "korreliert",
-     "ipa": "[kɔʁeˈliːɐ̯t]",
-     "focusArea": "Betonung auf der dritten Silbe",
-     "tipDe": "Das 'liert' lang und betont sprechen: kor-re-LIERT, nicht am Anfang drücken."
+      "id": "sp_07",
+      "title": "Einwand zurückweisen",
+      "targetSentence": "Dieser Einwand ist berechtigt, ändert jedoch nichts an der grundsätzlichen Tragfähigkeit des Konzepts.",
+      "category": "DISKURS_EINWAND",
+      "contextBrief": "Argumentative Verteidigung in Erörterung oder Debatte.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Einwand",
+          "ipa": "ˈaɪnvant",
+          "focusArea": "Auslautverhärtung",
+          "tipDe": "Das d am Wortende wird als t gesprochen."
+        }
+      ],
+      "audioPromptSpeed": 0.9,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
     },
     {
-     "word": "Durchflussrate",
-     "ipa": "[ˈdʊʁçˌflʊsˌʁaːtə]",
-     "focusArea": "ch-Laut [ç] nach u",
-     "tipDe": "Weiches ch wie in 'ich', auch nach dem dunklen u nicht hart werden lassen."
-    }
-   ],
-   "audioPromptSpeed": 1.0
-  },
-  {
-   "id": "eng-speak-validierung",
-   "title": "Versuchsbedingungen verteidigen: Validierung erklären",
-   "targetSentence": "Wir haben die Messung unter identischen Versuchsbedingungen dreimal wiederholt, sodass die Validierung der Hypothese abgesichert ist.",
-   "category": "Befund & Hypothese",
-   "contextBrief": "ENGINEERING-Track: Du erklärst Dr. Weber, warum deine Messreihe die Hypothese zur Belastungsspitze trägt.",
-   "difficultyLevel": "C1.2",
-   "phoneticFocusWords": [
-    {
-     "word": "Versuchsbedingungen",
-     "ipa": "[fɛɐ̯ˈzuːksbəˌdɪŋʊŋən]",
-     "focusArea": "Langes Kompositum ohne Pause",
-     "tipDe": "In zwei Bögen sprechen: Ver-SUCHS-be-DIN-gun-gen, das Wort nicht zerreißen."
+      "id": "sp_08",
+      "title": "Bedauern ausdrücken",
+      "targetSentence": "Ich bedaure aufrichtig, dass Ihre Bewerbung diesmal nicht berücksichtigt werden konnte.",
+      "category": "PRAGMATIK_NEGATIVE_BOTSCHAFT",
+      "contextBrief": "Formelle Absage oder negative Nachricht wertschätzend übermitteln.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "aufrichtig",
+          "ipa": "ˈaʊfʁɪçtɪç",
+          "focusArea": "Diphthong und ich-Laut",
+          "tipDe": "Au als gleitenden Doppellaut sprechen. Beide ch-Laute sind weich."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
     },
     {
-     "word": "identischen",
-     "ipa": "[iˈdɛntɪʃən]",
-     "focusArea": "Betonung auf 'den'",
-     "tipDe": "i-DEN-tischen: die zweite Silbe trägt, das erste i ganz kurz."
-    }
-   ],
-   "audioPromptSpeed": 1.0
-  },
-  {
-   "id": "eng-speak-ergebnis",
-   "title": "Ergebnis präsentieren: Wirkungsgrad und Ausblick",
-   "targetSentence": "Der Wirkungsgrad steigt um zwei Prozentpunkte, und die Belastungsspitze bleibt auch im Dauerbetrieb unter dem Grenzwert.",
-   "category": "Ergebnis & Ausblick",
-   "contextBrief": "ENGINEERING-Track: Im Abschluss-Meeting fasst du das Ergebnis der Prüfstandsreihe für Dr. Weber zusammen.",
-   "difficultyLevel": "C1.1",
-   "phoneticFocusWords": [
-    {
-     "word": "Wirkungsgrad",
-     "ipa": "[ˈvɪʁkʊŋsˌɡʁaːt]",
-     "focusArea": "Übergang s-g im Kompositum",
-     "tipDe": "Das s leicht an das g binden: Wir-kungs-grad, sauberes langes a am Ende."
+      "id": "sp_09",
+      "title": "Nachfrage in der Vorlesung",
+      "targetSentence": "Dürfte ich darauf zurückkommen, inwiefern sich die Ergebnisse auf kleinere Stichproben übertragen lassen?",
+      "category": "AKADEMIE_NACHFRAGE",
+      "contextBrief": "Fachliche Rückfrage in Seminar, Vorlesung oder Fachvortrag.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Stichproben",
+          "ipa": "ˈʃtɪçpʁoːbən",
+          "focusArea": "st am Silbenanfang",
+          "tipDe": "St am Anfang klingt wie scht; in Stich folgt auf i der ich-Laut."
+        }
+      ],
+      "audioPromptSpeed": 0.9,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
     },
     {
-     "word": "Prozentpunkte",
-     "ipa": "[pʁoˈtsɛntˌpʊŋktə]",
-     "focusArea": "ts-Laut [ts] am Silbenanfang",
-     "tipDe": "Das z wie in 'Zeit' sprechen: Pro-TZENT-punk-te, nicht wie ein englisches s."
-    }
-   ],
-   "audioPromptSpeed": 1.0
-  },
-  {
-   "id": "fb-speak-elfmeter",
-   "title": "Meinung sagen: Den strittigen Elfmeter einordnen",
-   "targetSentence": "Der Elfmeter war strittig, weil der Kontakt zwar vorhanden, aber sehr leicht war; ich hätte ihn nicht gegeben.",
-   "category": "Meinung & Spielanalyse",
-   "contextBrief": "COACHING-Track: Mark fragt dich nach dem Derby spontan nach deiner Meinung zum Elfmeter in der Nachspielzeit.",
-   "difficultyLevel": "C1.1",
-   "phoneticFocusWords": [
-    {
-     "word": "strittig",
-     "ipa": "[ˈʃtʁɪtɪç]",
-     "focusArea": "sch-Laut [ʃ] vor tr",
-     "tipDe": "Am Anfang wie 'sch-trittig' sprechen, das st wird zu scht."
+      "id": "sp_10",
+      "title": "Kompromiss vorschlagen",
+      "targetSentence": "Ich schlage vor, wir einigen uns auf einen Zwischenschritt und bewerten die Wirkung nach einem Vierteljahr.",
+      "category": "VERHANDLUNG_KOMPROMISS",
+      "contextBrief": "Lösungsorientierter Vorschlag bei festgefahrener Verhandlung.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Wirkung",
+          "ipa": "ˈvɪʁkʊŋ",
+          "focusArea": "ng ohne zusätzlichen Verschlusslaut",
+          "tipDe": "Die Endung -ung endet auf dem Nasallaut ŋ, ohne zusätzliches g."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
     },
     {
-     "word": "vorhanden",
-     "ipa": "[ˈfoːɐ̯ˌhandn̩]",
-     "focusArea": "Langes o am Wortanfang",
-     "tipDe": "Das o lang ziehen: 'vooor-handen', das End-e fast weglassen."
-    }
-   ],
-   "audioPromptSpeed": 1.0
-  },
-  {
-   "id": "fb-speak-spielervergleich",
-   "title": "Spieler vergleichen: Startelf gegen Fünferkette",
-   "targetSentence": "Gegen eine tief stehende Fünferkette bringt Keller mehr, weil er die engen Räume im Strafraum besser besetzt.",
-   "category": "Meinung & Spielanalyse",
-   "contextBrief": "COACHING-Track: Du begründest vor dem Derby, warum Keller statt Öztürk in die Startelf soll.",
-   "difficultyLevel": "C1.2",
-   "phoneticFocusWords": [
-    {
-     "word": "Fünferkette",
-     "ipa": "[ˈfʏnfɐˌkɛtə]",
-     "focusArea": "Kurzes ü im Kompositum",
-     "tipDe": "Das ü kurz und rund: 'Fünf-fer-ket-te', alle vier Silben gleichmäßig."
+      "id": "sp_11",
+      "title": "Sachverhalt gewichten",
+      "targetSentence": "Bei aller Anerkennung des Engagements: Die Ergebnisse sind schlichtweg unzureichend dokumentiert.",
+      "category": "BEURTEILUNG_GEWICHTUNG",
+      "contextBrief": "Kritische, faire Rückmeldung in Review oder Begutachtung.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Ergebnisse",
+          "ipa": "ɛɐ̯ˈɡeːpnɪsə",
+          "focusArea": "Langes e und stimmloses b",
+          "tipDe": "Die zweite Silbe trägt den Akzent. Das b vor n wird hier stimmlos gesprochen."
+        }
+      ],
+      "audioPromptSpeed": 0.9,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
     },
     {
-     "word": "Strafraum",
-     "ipa": "[ˈʃtʁaːfˌʁaʊ̯m]",
-     "focusArea": "au-Laut [aʊ̯] am Wortende",
-     "tipDe": "Von a nach u gleiten: 'Straf-rauum', nicht 'au' wie zwei getrennte Laute sprechen."
-    }
-   ],
-   "audioPromptSpeed": 1.0
-  },
-  {
-   "id": "fb-speak-spielanalyse",
-   "title": "Spiel spontan besprechen: Remis nach Führung einordnen",
-   "targetSentence": "Dem Spielverlauf nach war das Remis selbst verschenkt, weil wir nach der Führung zu tief abgerutscht sind.",
-   "category": "Meinung & Spielanalyse",
-   "contextBrief": "COACHING-Track: Nach dem 2:2 ordnest du das ganze Spiel ein, nicht nur den strittigen Elfmeter.",
-   "difficultyLevel": "C1.2",
-   "phoneticFocusWords": [
-    {
-     "word": "Spielverlauf",
-     "ipa": "[ˈʃpiːlfɛɐ̯ˌlaʊ̯f]",
-     "focusArea": "Langes ie [iː] am Anfang",
-     "tipDe": "Das ie lang und hell: 'Schpiiiel-verlauf', dann das au sauber gleiten lassen."
+      "id": "sp_12",
+      "title": "Übergang im Referat",
+      "targetSentence": "Soweit zum theoretischen Rahmen; im Folgenden möchte ich die praktischen Implikationen herausarbeiten.",
+      "category": "RHETORIK_UEBERGANG",
+      "contextBrief": "Strukturierender Übergang zwischen Vortragsteilen.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "praktischen",
+          "ipa": "ˈpʁaktɪʃən",
+          "focusArea": "Wortakzent und sch",
+          "tipDe": "Die erste Silbe trägt den Akzent; sch in -tischen bleibt ein einzelner Reibelaut."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
     },
     {
-     "word": "abgerutscht",
-     "ipa": "[ˈapˌɡəʁʊʃt]",
-     "focusArea": "schlussverhärtetes b [p]",
-     "tipDe": "Das b am Silbenende wie ein p sprechen: 'ap-geruscht'."
+      "id": "uni-speak-seminar",
+      "title": "Seminardebatte: Mündliche statt schriftlicher Prüfungen",
+      "targetSentence": "Mündliche Prüfungen sollten Hausarbeiten zumindest ergänzen, weil sie Transfer statt Auswendiglernen prüfen.",
+      "category": "Argumentation & Debatte",
+      "contextBrief": "UNIVERSITY-Track: Seminardiskussion zur Prüfungsreform; du begründest deine Position und greifst ein Gegenargument auf.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Prüfungen",
+          "ipa": "[ˈpʁyːfʊŋən]",
+          "focusArea": "Langes ü [yː] am Wortanfang",
+          "tipDe": "Lippen rund und gespannt halten, wie ein langes i mit gerundeten Lippen."
+        },
+        {
+          "word": "zumindest",
+          "ipa": "[tsuˈmɪndəst]",
+          "focusArea": "Betonung auf der zweiten Silbe",
+          "tipDe": "Nicht 'ZUmindest' sagen; die Betonung liegt auf 'mindest'."
+        }
+      ],
+      "audioPromptSpeed": 1.0
+    },
+    {
+      "id": "uni-speak-konflikt",
+      "title": "WG-Konflikt: Der ausgebliebene Putzdienst",
+      "targetSentence": "Ich möchte das Putzproblem direkt ansprechen, bevor daraus ein richtiger Streit wird.",
+      "category": "Konflikt & Deeskalation",
+      "contextBrief": "UNIVERSITY-Track: Du sprichst deinen WG-Mitbewohner sachlich an und schlägst eine verbindliche Lösung vor.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "ansprechen",
+          "ipa": "[ˈanˌʃpʁɛçən]",
+          "focusArea": "sch-Laut [ʃ] vor p",
+          "tipDe": "Wie 'Schp...' mit rundem sch, nicht wie ein hartes 'sp'."
+        },
+        {
+          "word": "bevor",
+          "ipa": "[bəˈfoːɐ̯]",
+          "focusArea": "Vokales r am Wortende [ɐ̯]",
+          "tipDe": "Das r am Ende klingt wie ein kurzes a: 'befo-a'."
+        }
+      ],
+      "audioPromptSpeed": 1.0
+    },
+    {
+      "id": "uni-speak-termin",
+      "title": "Studentenwerk: Dringend einen früheren Termin aushandeln",
+      "targetSentence": "Ich brauche dringend einen früheren Termin und wäre Ihnen dankbar, wenn Sie mich bei einer Absage nachrücken ließen.",
+      "category": "Verhandlung & Amt",
+      "contextBrief": "UNIVERSITY-Track: Du schilderst am Telefon die Dringlichkeit und handelst einen früheren Beratungstermin aus.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "dringend",
+          "ipa": "[ˈdʁɪŋənt]",
+          "focusArea": "dr-Verschluss mit gerolltem oder uvularem r",
+          "tipDe": "Das r direkt nach dem d anschließen, ohne Vokal dazwischen."
+        },
+        {
+          "word": "nachrücken",
+          "ipa": "[ˈnaːxˌʁʏkən]",
+          "focusArea": "Ach-Laut [x] nach langem a",
+          "tipDe": "Nach dem langen a hinten im Rachen reiben, nicht wie ein k abstoßen."
+        }
+      ],
+      "audioPromptSpeed": 1.0
+    },
+    {
+      "id": "wp-speak-problem",
+      "title": "Problemmeldung: Die verspätete Lieferantendoku",
+      "targetSentence": "Die Dokumentation fehlt seit drei Tagen; ich schlage vor, den Lieferanten heute in Verzug zu setzen und parallel die Rahmenstruktur vorzubereiten.",
+      "category": "Problemmeldung & Status",
+      "contextBrief": "WORKPLACE-Track: Du meldest der Projektleitung ein blockierendes Problem mit Lage und zwei Handlungsoptionen.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Dokumentation",
+          "ipa": "[dokumɛntaˈtsi̯oːn]",
+          "focusArea": "Endung -tion als [tsi̯oːn] mit Endbetonung",
+          "tipDe": "Das -tion wie 'zi-on' sprechen und die letzte Silbe betonen: Do-ku-men-ta-ZION."
+        },
+        {
+          "word": "Verzug",
+          "ipa": "[fɛɐ̯ˈtsuːk]",
+          "focusArea": "Betonung auf der zweiten Silbe, langes u",
+          "tipDe": "Ver-ZUG: das u lang und dunkel ziehen, die erste Silbe ganz kurz."
+        }
+      ],
+      "audioPromptSpeed": 1.0
+    },
+    {
+      "id": "wp-speak-deadline",
+      "title": "Deadline verhandeln: Teillieferung statt Verzicht",
+      "targetSentence": "Wir liefern den Hauptbericht eine Woche früher und schieben den Anhang auf den ursprünglichen Termin, ohne dass die Qualität leidet.",
+      "category": "Verhandlung & Amt",
+      "contextBrief": "WORKPLACE-Track: Der Kunde verschärft die Deadline; du verhandelst eine Teillieferung mit Begründung.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "ursprünglichen",
+          "ipa": "[ˈuːɐ̯ˌʃpʁʏŋlɪçən]",
+          "focusArea": "sch-Laut [ʃ] nach r",
+          "tipDe": "Nach dem r das sch anschließen: 'ur-schprüng-lichen', ruhig einzeln aufbauen."
+        },
+        {
+          "word": "Qualität",
+          "ipa": "[kvaliˈtɛːt]",
+          "focusArea": "Endbetonung mit langem ä",
+          "tipDe": "Qua-li-TÄT: die letzte Silbe betonen und das ä lang ziehen."
+        }
+      ],
+      "audioPromptSpeed": 1.0
+    },
+    {
+      "id": "wp-speak-feedback",
+      "title": "Feedbackgespräch: Stärke benennen, Vorschlag machen",
+      "targetSentence": "Deine Argumentation war überzeugend; wenn du die Zahlen früher einordnest, können auch die nicht-technischen Entscheider folgen.",
+      "category": "Feedback & Würdigung",
+      "contextBrief": "WORKPLACE-Track: Du gibst einer Kollegin nach ihrer Präsentation strukturiertes Feedback.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "überzeugend",
+          "ipa": "[yːbɐˈtsoɪ̯ɡənt]",
+          "focusArea": "eu-Laut [ɔɪ̯] in Wortmitte",
+          "tipDe": "Von o nach i gleiten lassen, wie in 'heute'."
+        },
+        {
+          "word": "einordnest",
+          "ipa": "[ˈaɪ̯nˌʔɔɐ̯dnəst]",
+          "focusArea": "Vokalischer Einsatz (Knacklaut) nach n",
+          "tipDe": "Zwischen 'ein' und 'ordnest' kurz die Stimme absetzen, nicht durchziehen."
+        }
+      ],
+      "audioPromptSpeed": 1.0
+    },
+    {
+      "id": "eng-speak-messabweichung",
+      "title": "Messabweichung erklären: Hypothese vor Befund",
+      "targetSentence": "Die Abweichung korreliert mit der Durchflussrate; das spricht dafür, dass ein Sensorfehler und nicht der Antrieb die Ursache ist.",
+      "category": "Befund & Hypothese",
+      "contextBrief": "ENGINEERING-Track: Dr. Weber fragt im System-Review nach deiner Hypothese zur Messabweichung am Prüfstand.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "korreliert",
+          "ipa": "[kɔʁeˈliːɐ̯t]",
+          "focusArea": "Betonung auf der dritten Silbe",
+          "tipDe": "Das 'liert' lang und betont sprechen: kor-re-LIERT, nicht am Anfang drücken."
+        },
+        {
+          "word": "Durchflussrate",
+          "ipa": "[ˈdʊʁçˌflʊsˌʁaːtə]",
+          "focusArea": "ch-Laut [ç] nach u",
+          "tipDe": "Weiches ch wie in 'ich', auch nach dem dunklen u nicht hart werden lassen."
+        }
+      ],
+      "audioPromptSpeed": 1.0
+    },
+    {
+      "id": "eng-speak-validierung",
+      "title": "Versuchsbedingungen verteidigen: Validierung erklären",
+      "targetSentence": "Wir haben die Messung unter identischen Versuchsbedingungen dreimal wiederholt, sodass die Validierung der Hypothese abgesichert ist.",
+      "category": "Befund & Hypothese",
+      "contextBrief": "ENGINEERING-Track: Du erklärst Dr. Weber, warum deine Messreihe die Hypothese zur Belastungsspitze trägt.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Versuchsbedingungen",
+          "ipa": "[fɛɐ̯ˈzuːksbəˌdɪŋʊŋən]",
+          "focusArea": "Langes Kompositum ohne Pause",
+          "tipDe": "In zwei Bögen sprechen: Ver-SUCHS-be-DIN-gun-gen, das Wort nicht zerreißen."
+        },
+        {
+          "word": "identischen",
+          "ipa": "[iˈdɛntɪʃən]",
+          "focusArea": "Betonung auf 'den'",
+          "tipDe": "i-DEN-tischen: die zweite Silbe trägt, das erste i ganz kurz."
+        }
+      ],
+      "audioPromptSpeed": 1.0
+    },
+    {
+      "id": "eng-speak-ergebnis",
+      "title": "Ergebnis präsentieren: Wirkungsgrad und Ausblick",
+      "targetSentence": "Der Wirkungsgrad steigt um zwei Prozentpunkte, und die Belastungsspitze bleibt auch im Dauerbetrieb unter dem Grenzwert.",
+      "category": "Ergebnis & Ausblick",
+      "contextBrief": "ENGINEERING-Track: Im Abschluss-Meeting fasst du das Ergebnis der Prüfstandsreihe für Dr. Weber zusammen.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Wirkungsgrad",
+          "ipa": "[ˈvɪʁkʊŋsˌɡʁaːt]",
+          "focusArea": "Übergang s-g im Kompositum",
+          "tipDe": "Das s leicht an das g binden: Wir-kungs-grad, sauberes langes a am Ende."
+        },
+        {
+          "word": "Prozentpunkte",
+          "ipa": "[pʁoˈtsɛntˌpʊŋktə]",
+          "focusArea": "ts-Laut [ts] am Silbenanfang",
+          "tipDe": "Das z wie in 'Zeit' sprechen: Pro-TZENT-punk-te, nicht wie ein englisches s."
+        }
+      ],
+      "audioPromptSpeed": 1.0
+    },
+    {
+      "id": "fb-speak-elfmeter",
+      "title": "Meinung sagen: Den strittigen Elfmeter einordnen",
+      "targetSentence": "Der Elfmeter war strittig, weil der Kontakt zwar vorhanden, aber sehr leicht war; ich hätte ihn nicht gegeben.",
+      "category": "Meinung & Spielanalyse",
+      "contextBrief": "COACHING-Track: Mark fragt dich nach dem Derby spontan nach deiner Meinung zum Elfmeter in der Nachspielzeit.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "strittig",
+          "ipa": "[ˈʃtʁɪtɪç]",
+          "focusArea": "sch-Laut [ʃ] vor tr",
+          "tipDe": "Am Anfang wie 'sch-trittig' sprechen, das st wird zu scht."
+        },
+        {
+          "word": "vorhanden",
+          "ipa": "[ˈfoːɐ̯ˌhandn̩]",
+          "focusArea": "Langes o am Wortanfang",
+          "tipDe": "Das o lang ziehen: 'vooor-handen', das End-e fast weglassen."
+        }
+      ],
+      "audioPromptSpeed": 1.0
+    },
+    {
+      "id": "fb-speak-spielervergleich",
+      "title": "Spieler vergleichen: Startelf gegen Fünferkette",
+      "targetSentence": "Gegen eine tief stehende Fünferkette bringt Keller mehr, weil er die engen Räume im Strafraum besser besetzt.",
+      "category": "Meinung & Spielanalyse",
+      "contextBrief": "COACHING-Track: Du begründest vor dem Derby, warum Keller statt Öztürk in die Startelf soll.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Fünferkette",
+          "ipa": "[ˈfʏnfɐˌkɛtə]",
+          "focusArea": "Kurzes ü im Kompositum",
+          "tipDe": "Das ü kurz und rund: 'Fünf-fer-ket-te', alle vier Silben gleichmäßig."
+        },
+        {
+          "word": "Strafraum",
+          "ipa": "[ˈʃtʁaːfˌʁaʊ̯m]",
+          "focusArea": "au-Laut [aʊ̯] am Wortende",
+          "tipDe": "Von a nach u gleiten: 'Straf-rauum', nicht 'au' wie zwei getrennte Laute sprechen."
+        }
+      ],
+      "audioPromptSpeed": 1.0
+    },
+    {
+      "id": "fb-speak-spielanalyse",
+      "title": "Spiel spontan besprechen: Remis nach Führung einordnen",
+      "targetSentence": "Dem Spielverlauf nach war das Remis selbst verschenkt, weil wir nach der Führung zu tief abgerutscht sind.",
+      "category": "Meinung & Spielanalyse",
+      "contextBrief": "COACHING-Track: Nach dem 2:2 ordnest du das ganze Spiel ein, nicht nur den strittigen Elfmeter.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Spielverlauf",
+          "ipa": "[ˈʃpiːlfɛɐ̯ˌlaʊ̯f]",
+          "focusArea": "Langes ie [iː] am Anfang",
+          "tipDe": "Das ie lang und hell: 'Schpiiiel-verlauf', dann das au sauber gleiten lassen."
+        },
+        {
+          "word": "abgerutscht",
+          "ipa": "[ˈapˌɡəʁʊʃt]",
+          "focusArea": "schlussverhärtetes b [p]",
+          "tipDe": "Das b am Silbenende wie ein p sprechen: 'ap-geruscht'."
+        }
+      ],
+      "audioPromptSpeed": 1.0
+    },
+    {
+      "id": "sp_x_01",
+      "title": "Gehalt ansprechen",
+      "targetSentence": "Ich würde gern mit Ihnen über meine Gehaltsentwicklung sprechen, sofern Ihnen der Zeitpunkt passt.",
+      "category": "REDEMITTEL_EROEFFNUNG",
+      "contextBrief": "Gespräch mit der Vorgesetzten beginnen.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Gehaltsentwicklung",
+          "ipa": "ɡəˈhaltsʔɛntvɪklʊŋ",
+          "focusArea": "Glottisschlag",
+          "tipDe": "Vor dem e in -entwicklung steht ein leichter Knacklaut."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_02",
+      "title": "Zeitplan infrage stellen",
+      "targetSentence": "Der vorgesehene Zeitplan erscheint mir angesichts der Lieferketten nicht belastbar.",
+      "category": "PRAGMATIK_KRITIK",
+      "contextBrief": "Sachlich Kritik im Projektmeeting.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Lieferketten",
+          "ipa": "ˈliːfɐˌkɛtn̩",
+          "focusArea": "Langes ie",
+          "tipDe": "ie ist lang, die Endung -ketten wird verschluckt."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_03",
+      "title": "Versehen einräumen",
+      "targetSentence": "Mir ist dabei ein Versehen unterlaufen, das ich selbstverständlich umgehend korrigieren werde.",
+      "category": "REDEMITTEL_EINGESTAENDNIS",
+      "contextBrief": "Fehler im Job zugeben.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "unterlaufen",
+          "ipa": "ˌʊntɐˈlaʊ̯fn̩",
+          "focusArea": "Betonung",
+          "tipDe": "Betont ist die dritte Silbe -lau-."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_04",
+      "title": "Zwischenstand geben",
+      "targetSentence": "Zum jetzigen Zeitpunkt lässt sich bereits absehen, dass wir den Termin knapp einhalten werden.",
+      "category": "BERUF_PROJEKT",
+      "contextBrief": "Statusbericht.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "absehen",
+          "ipa": "ˈapˌzeːən",
+          "focusArea": "Vokalanlaut",
+          "tipDe": "Zwischen b und s kein Einschub, a-b-s-e-hen klar trennen."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_05",
+      "title": "Ablehnung höflich formulieren",
+      "targetSentence": "Leider müssen wir Ihre Anfrage in dieser Form ablehnen, bieten Ihnen jedoch eine Alternative an.",
+      "category": "PRAGMATIK_NEGATIVE_BOTSCHAFT",
+      "contextBrief": "Absage mit Angebot.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Alternative",
+          "ipa": "altɛʁnaˈtiːvə",
+          "focusArea": "Wortakzent",
+          "tipDe": "Betont wird -ti-, lang."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_06",
+      "title": "Ursache vorsichtig benennen",
+      "targetSentence": "Als Ursache kommt am ehesten ein Bedienfehler in Betracht, auch wenn sich das nicht ausschließen lässt.",
+      "category": "DISKURS_HYPOTHESE",
+      "contextBrief": "Vermutung äußern.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Bedienfehler",
+          "ipa": "bəˈdiːnˌfeːlɐ",
+          "focusArea": "Vokales r",
+          "tipDe": "Das r am Silbenende klingt wie ein kurzes a."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_07",
+      "title": "Wortbeitrag einleiten",
+      "targetSentence": "Dazu möchte ich einen Gedanken beisteuern, der in der bisherigen Debatte zu kurz gekommen ist.",
+      "category": "RHETORIK_UEBERGANG",
+      "contextBrief": "In Diskussion einsteigen.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "beisteuern",
+          "ipa": "ˈbaɪ̯ˌʃtɔɪ̯ɐn",
+          "focusArea": "sch-Laut vor t",
+          "tipDe": "st am Silbenanfang wird scht gesprochen."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_08",
+      "title": "Zustimmung mit Vorbehalt",
+      "targetSentence": "Im Grundsatz stimme ich Ihnen zu, nur halte ich den zweiten Punkt für zu optimistisch.",
+      "category": "REDEMITTEL_ZUGESTAENDNIS",
+      "contextBrief": "Teilzustimmung.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Grundsatz",
+          "ipa": "ˈɡʁʊntzats",
+          "focusArea": "ts-Laut",
+          "tipDe": "Das tz in -satz klingt wie ts, ohne Vokal davor."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_09",
+      "title": "Verantwortung abgrenzen",
+      "targetSentence": "Dieser Bereich liegt nicht in meinem Zuständigkeitsbereich, ich leite Ihr Anliegen aber gern weiter.",
+      "category": "PRAGMATIK_ABGRENZUNG",
+      "contextBrief": "Zuständigkeit klären.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Zuständigkeitsbereich",
+          "ipa": "ˈtsuːʃtɛndɪçkaɪ̯tsbəˌʁaɪ̯ç",
+          "focusArea": "Langes Wort",
+          "tipDe": "In Teile sprechen: Zu-stän-dig-keits-be-reich, Ich-Laut in -dig-."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_10",
+      "title": "Einwand vorwegnehmen",
+      "targetSentence": "Man könnte einwenden, dass die Kosten zu hoch seien, doch dem lässt sich mehreres entgegenhalten.",
+      "category": "DISKURS_EINWAND",
+      "contextBrief": "Einwand antizipieren.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "entgegenhalten",
+          "ipa": "ɛntˈɡeːɡn̩ˌhaltn̩",
+          "focusArea": "Vorsilbe ent-",
+          "tipDe": "ent- ist unbetont, g am Silbenanfang bleibt stimmhaft."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_11",
+      "title": "Rückfrage zur Datenlage",
+      "targetSentence": "Könnten Sie kurz erläutern, auf welcher Datengrundlage diese Prognose beruht?",
+      "category": "REDEMITTEL_RUECKFRAGE",
+      "contextBrief": "Fachliche Rückfrage.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Datengrundlage",
+          "ipa": "ˈdaːtn̩ˌɡʁʊntˌlaːɡə",
+          "focusArea": "Kompositum",
+          "tipDe": "Hauptakzent auf Da-, lange a-Laute in Daten und Lage."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_12",
+      "title": "Hintergrund erläutern",
+      "targetSentence": "Um die Entscheidung nachvollziehen zu können, muss man den historischen Hintergrund berücksichtigen.",
+      "category": "REDEMITTEL_EINORDNUNG",
+      "contextBrief": "Kontext liefern.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "berücksichtigen",
+          "ipa": "bəˈʁʏkzɪçtɪɡn̩",
+          "focusArea": "Ich-Laut",
+          "tipDe": "Das -ig- vor -en klingt wie ich."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_13",
+      "title": "Entscheidung begründen",
+      "targetSentence": "Wir haben uns bewusst gegen die günstigere Variante entschieden, weil sie langfristig mehr kostet.",
+      "category": "REDEMITTEL_ENTSCHEIDUNG",
+      "contextBrief": "Begründete Entscheidung.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "günstigere",
+          "ipa": "ˈɡʏnstɪɡəʁə",
+          "focusArea": "Kurzes ü",
+          "tipDe": "Das ü ist kurz und gerundet, nicht i."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_14",
+      "title": "Missverständnis klären",
+      "targetSentence": "Ich glaube, hier liegt ein Missverständnis vor, das sich mit einem kurzen Blick in die Unterlagen klären lässt.",
+      "category": "GESPRAECH_KLAERUNG",
+      "contextBrief": "Klarstellung.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Missverständnis",
+          "ipa": "ˈmɪsfɛɐ̯ˌʃtɛntnɪs",
+          "focusArea": "Vorsilbe ver-",
+          "tipDe": "ver- klingt wie fea, das r wird vokalisiert."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_15",
+      "title": "Frist verlängern lassen",
+      "targetSentence": "Wäre es möglich, die Abgabefrist um eine Woche zu verlängern, da sich die Datenerhebung verzögert hat?",
+      "category": "VERHANDLUNG_KOMPROMISS",
+      "contextBrief": "Fristverlängerung erbitten.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Datenerhebung",
+          "ipa": "ˈdaːtn̩ʔɛɐ̯ˌheːbʊŋ",
+          "focusArea": "Glottisschlag",
+          "tipDe": "Vor -er- in -erhebung kurzer Knacklaut."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_16",
+      "title": "Beobachtung beschreiben",
+      "targetSentence": "Auffällig ist, dass der Wert bei niedrigen Temperaturen deutlich stärker schwankt.",
+      "category": "REDEMITTEL_BEOBACHTUNG",
+      "contextBrief": "Daten beschreiben.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "schwankt",
+          "ipa": "ʃvaŋkt",
+          "focusArea": "Konsonantenverbindung",
+          "tipDe": "sch + w, dann ng + k ohne Vokal."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_17",
+      "title": "Folgerung ziehen",
+      "targetSentence": "Daraus ergibt sich zwangsläufig, dass wir die Planung grundlegend überarbeiten müssen.",
+      "category": "REDEMITTEL_FOLGERUNG",
+      "contextBrief": "Schlussfolgerung.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "zwangsläufig",
+          "ipa": "ˈtsvaŋsˌlɔɪ̯fɪç",
+          "focusArea": "eu-Laut",
+          "tipDe": "äu klingt wie oi, Endung -ig als ich."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_18",
+      "title": "Lob und Kritik verbinden",
+      "targetSentence": "Die Argumentation ist stringent aufgebaut, lediglich die Quellenlage wirkt noch etwas dünn.",
+      "category": "REDEMITTEL_FEEDBACK",
+      "contextBrief": "Feedback geben.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "stringent",
+          "ipa": "ʃtʁɪŋˈɡɛnt",
+          "focusArea": "sch vor tr",
+          "tipDe": "st am Wortanfang: scht, dann uvulares r."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_19",
+      "title": "Ansprache an die Gruppe",
+      "targetSentence": "Liebe Kolleginnen und Kollegen, ich danke Ihnen herzlich, dass Sie sich die Zeit genommen haben.",
+      "category": "REDEMITTEL_ANSPRACHE",
+      "contextBrief": "Begrüßung.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Kolleginnen",
+          "ipa": "kɔˈleːɡɪnən",
+          "focusArea": "Langes e",
+          "tipDe": "Betont ist -le-, lang."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_20",
+      "title": "Priorität setzen",
+      "targetSentence": "Ich schlage vor, zunächst die sicherheitsrelevanten Mängel zu beheben und alles Übrige zurückzustellen.",
+      "category": "REDEMITTEL_PRIORISIERUNG",
+      "contextBrief": "Reihenfolge festlegen.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "sicherheitsrelevanten",
+          "ipa": "ˈzɪçɐhaɪ̯tsʁeleˌvantn̩",
+          "focusArea": "Ich-Laut",
+          "tipDe": "Sicher mit ich-Laut, dann -heit- mit h."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_21",
+      "title": "Unsicherheit signalisieren",
+      "targetSentence": "Ich bin mir an dieser Stelle nicht ganz sicher, würde das aber gern bis morgen prüfen.",
+      "category": "PRAGMATIK_UNSICHERHEIT",
+      "contextBrief": "Unwissen höflich zugeben.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "prüfen",
+          "ipa": "ˈpʁyːfn̩",
+          "focusArea": "Langes ü",
+          "tipDe": "ü lang, Endung -en fast ohne e."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_22",
+      "title": "Erwartung formulieren",
+      "targetSentence": "Ich gehe davon aus, dass wir bis Freitag eine verbindliche Rückmeldung von Ihnen erhalten.",
+      "category": "REDEMITTEL_ERWARTUNG",
+      "contextBrief": "Erwartung äußern.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "verbindliche",
+          "ipa": "fɛɐ̯ˈbɪntlɪçə",
+          "focusArea": "Vorsilbe ver-",
+          "tipDe": "Betont wird -bind-, Endung mit ich-Laut."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_23",
+      "title": "Entschuldigung mit Lösung",
+      "targetSentence": "Es tut mir leid, dass es zu der Verzögerung gekommen ist, und ich kümmere mich sofort darum.",
+      "category": "PRAGMATIK_ENTSCHULDIGUNG",
+      "contextBrief": "Entschuldigung.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Verzögerung",
+          "ipa": "fɛɐ̯ˈtsøːɡəʁʊŋ",
+          "focusArea": "Langes ö",
+          "tipDe": "ö lang und gerundet, wie e mit runden Lippen."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_24",
+      "title": "Standpunkt zuspitzen",
+      "targetSentence": "Wer ernsthaft behauptet, die Digitalisierung sei abgeschlossen, verkennt die Realität in den Behörden.",
+      "category": "RHETORIK_ZUSPITZUNG",
+      "contextBrief": "Pointiert argumentieren.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Digitalisierung",
+          "ipa": "dɪɡitaliˈziːʁʊŋ",
+          "focusArea": "Wortakzent",
+          "tipDe": "Betont ist -sie-, lang."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_25",
+      "title": "Statistik einordnen",
+      "targetSentence": "Die Zahl allein sagt wenig aus, erst im Verhältnis zur Gesamtmenge lässt sie sich einordnen.",
+      "category": "BEURTEILUNG_GEWICHTUNG",
+      "contextBrief": "Zahlen relativieren.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Verhältnis",
+          "ipa": "fɛɐ̯ˈhɛltnɪs",
+          "focusArea": "Konsonantenfolge",
+          "tipDe": "ltn schnell verbinden, Endung -nis kurz."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_26",
+      "title": "Ratschlag formulieren",
+      "targetSentence": "An Ihrer Stelle würde ich zunächst das Gespräch mit dem Vermieter suchen, bevor Sie rechtliche Schritte einleiten.",
+      "category": "REDEMITTEL_EMPFEHLUNG",
+      "contextBrief": "Rat geben.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Vermieter",
+          "ipa": "fɛɐ̯ˈmiːtɐ",
+          "focusArea": "Langes ie",
+          "tipDe": "ie lang, Endung -er als a-Laut."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_27",
+      "title": "Zusammenfassung am Ende",
+      "targetSentence": "Zusammenfassend lässt sich festhalten, dass die Maßnahme wirksam ist, aber noch nachgebessert werden muss.",
+      "category": "REDEMITTEL_ZUSAMMENFASSUNG",
+      "contextBrief": "Abschluss eines Vortrags.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Zusammenfassend",
+          "ipa": "tsuˈzamənˌfasənt",
+          "focusArea": "Wortakzent",
+          "tipDe": "Betont wird -sam-, kurz, dann Endung -end mit d als t."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_28",
+      "title": "Gegenposition würdigen",
+      "targetSentence": "Dieses Argument verdient durchaus Beachtung, trägt aber nur dann, wenn man die Prämisse teilt.",
+      "category": "REDEMITTEL_ZUGESTAENDNIS",
+      "contextBrief": "Gegenargument würdigen.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Prämisse",
+          "ipa": "pʁɛˈmɪsə",
+          "focusArea": "Betonung",
+          "tipDe": "Betont wird die zweite Silbe, kurzes i."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_29",
+      "title": "Gruppenarbeit koordinieren",
+      "targetSentence": "Lassen Sie uns kurz klären, wer welche Aufgabe übernimmt, damit wir uns nicht doppelt abstimmen.",
+      "category": "REDEMITTEL_MODERATION",
+      "contextBrief": "Moderieren.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "abstimmen",
+          "ipa": "ˈapˌʃtɪmən",
+          "focusArea": "sch vor t",
+          "tipDe": "st am Silbenanfang wird scht gesprochen."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_30",
+      "title": "Risiko benennen",
+      "targetSentence": "Das größte Risiko besteht darin, dass sich die Abhängigkeit von einem einzigen Zulieferer weiter verschärft.",
+      "category": "PRAGMATIK_TRANSPARENZ",
+      "contextBrief": "Risiken offenlegen.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Zulieferer",
+          "ipa": "ˈtsuːˌliːfəʁɐ",
+          "focusArea": "Langes ie",
+          "tipDe": "Hauptakzent auf Zu-, ie lang."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_31",
+      "title": "Auf Kritik reagieren",
+      "targetSentence": "Vielen Dank für den Hinweis, den nehme ich gern auf und passe den Entwurf entsprechend an.",
+      "category": "PRAGMATIK_KRITIKANNAHME",
+      "contextBrief": "Kritik annehmen.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Hinweis",
+          "ipa": "ˈhɪnvaɪ̯s",
+          "focusArea": "Konsonantenverbindung",
+          "tipDe": "h, dann nv als nv, nicht mw."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_32",
+      "title": "Beschwerde im Restaurant",
+      "targetSentence": "Entschuldigung, die Bestellung ist leider nicht korrekt, könnten Sie das bitte überprüfen?",
+      "category": "PRAGMATIK_ABSCHWAECHUNG",
+      "contextBrief": "Höflich reklamieren.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Bestellung",
+          "ipa": "bəˈʃtɛlʊŋ",
+          "focusArea": "sch vor t",
+          "tipDe": "Bestellung mit scht."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_33",
+      "title": "Smalltalk mit Kollegen",
+      "targetSentence": "Ich habe gehört, ihr habt am Wochenende die Alpen überquert, das muss ja ein ordentliches Erlebnis gewesen sein.",
+      "category": "PRAGMATIK_ZUSPRUCH",
+      "contextBrief": "Lockerer Austausch.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "überquert",
+          "ipa": "ˌyːbɐˈkveːɐ̯t",
+          "focusArea": "Betonung",
+          "tipDe": "Betont wird -quert-, langes e."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_34",
+      "title": "Fachbegriff erklären",
+      "targetSentence": "Unter Nachhaltigkeit versteht man, Ressourcen so zu nutzen, dass kommende Generationen nicht eingeschränkt werden.",
+      "category": "TRANSFER_LAIEN",
+      "contextBrief": "Für Laien erklären.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Nachhaltigkeit",
+          "ipa": "ˈnaːxˌhaltɪçkaɪ̯t",
+          "focusArea": "Ach-Laut",
+          "tipDe": "ach mit Ach-Laut, -ig- als ich."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_35",
+      "title": "Terminvorschlag",
+      "targetSentence": "Passt es Ihnen, wenn wir den Termin auf Donnerstagvormittag legen, oder wäre Ihnen Mittwoch lieber?",
+      "category": "VERHANDLUNG_KOMPROMISS",
+      "contextBrief": "Termin vereinbaren.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Donnerstagvormittag",
+          "ipa": "ˈdɔnɐstaːkˌfoːɐ̯mɪtaːk",
+          "focusArea": "Langes Wort",
+          "tipDe": "Donners-tag-vor-mit-tag, tag mit k."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_36",
+      "title": "Eigene Rolle beschreiben",
+      "targetSentence": "In meiner aktuellen Position verantworte ich die Koordination zwischen Entwicklung und Qualitätssicherung.",
+      "category": "BERUF_PROJEKT",
+      "contextBrief": "Selbstvorstellung.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Qualitätssicherung",
+          "ipa": "kvaliˈtɛːtsˌzɪçəʁʊŋ",
+          "focusArea": "Langes ä",
+          "tipDe": "ä lang, -tät mit t, dann sicherung mit ich."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_37",
+      "title": "Konsequenz androhen, höflich",
+      "targetSentence": "Sollte die Angelegenheit nicht bis Monatsende geklärt sein, sähe ich mich leider gezwungen, rechtliche Schritte zu prüfen.",
+      "category": "KONJUNKTIV_IRREALIS",
+      "contextBrief": "Höflich Druck machen.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "gezwungen",
+          "ipa": "ɡəˈtsvʊŋən",
+          "focusArea": "Konsonantenverbindung",
+          "tipDe": "tsv am Silbenanfang, ng ohne zusätzliches g."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_38",
+      "title": "Meinung zu Neuerung",
+      "targetSentence": "Ich bin gegenüber der Neuerung grundsätzlich aufgeschlossen, möchte aber erst die Probephase abwarten.",
+      "category": "REDEMITTEL_ABWAEGUNG",
+      "contextBrief": "Abwägend sprechen.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "aufgeschlossen",
+          "ipa": "ˈaʊ̯fɡəˌʃlɔsn̩",
+          "focusArea": "Doppeltes sch",
+          "tipDe": "sch und lang ausgesprochenes Partizip."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_39",
+      "title": "Termin verschieben",
+      "targetSentence": "Wäre es möglich, unseren Termin um einen Tag zu verschieben, da mir leider etwas dazwischengekommen ist?",
+      "category": "REDEMITTEL_ANFRAGE",
+      "contextBrief": "Höfliche Bitte an eine Geschäftspartnerin.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "dazwischengekommen",
+          "ipa": "daˈtsvɪʃn̩ɡəˌkɔmən",
+          "focusArea": "Wortbetonung",
+          "tipDe": "Betonung auf -tsvi-, das ge- bleibt unbetont."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_40",
+      "title": "Verantwortung übernehmen",
+      "targetSentence": "Ich übernehme die Verantwortung für den Fehler und schlage vor, die Unterlagen noch heute zu korrigieren.",
+      "category": "PRAGMATIK_ENTSCHULDIGUNG",
+      "contextBrief": "Fehler im Team zugeben.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Verantwortung",
+          "ipa": "fɛɐ̯ˈʔantvɔʁtʊŋ",
+          "focusArea": "Glottisschlag",
+          "tipDe": "Vor dem a in -antwortung steht ein kurzer Knacklaut."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_41",
+      "title": "Vorschlag relativieren",
+      "targetSentence": "Mein Vorschlag ist nur eine Möglichkeit unter mehreren, und ich bin offen für Alternativen.",
+      "category": "PRAGMATIK_ABSCHWAECHUNG",
+      "contextBrief": "Eigenen Vorschlag abschwächen.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Möglichkeit",
+          "ipa": "ˈmøːklɪçkaɪ̯t",
+          "focusArea": "Ö-Laut und ich-Laut",
+          "tipDe": "Der Umlaut ö ist lang, das ch nach i ist der ich-Laut."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_42",
+      "title": "Datenlage einordnen",
+      "targetSentence": "Die Datenlage ist noch dünn, weshalb sich daraus keine belastbaren Schlüsse ziehen lassen.",
+      "category": "REDEMITTEL_EINORDNUNG",
+      "contextBrief": "Studienergebnis vorsichtig bewerten.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "belastbaren",
+          "ipa": "bəˈlastbaːʁən",
+          "focusArea": "Konsonantenhäufung",
+          "tipDe": "Das st am Silbenende wird klar gesprochen, nicht verschluckt."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_43",
+      "title": "Gegenargument aufnehmen",
+      "targetSentence": "Dieses Argument überzeugt mich nur teilweise, denn es berücksichtigt die langfristigen Kosten nicht.",
+      "category": "DISKURS_EINWAND",
+      "contextBrief": "In einer Diskussion widersprechen.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "überzeugt",
+          "ipa": "ˌyːbɐˈtsɔɪ̯kt",
+          "focusArea": "Wortbetonung",
+          "tipDe": "Das Präfix über- ist hier unbetont, die Betonung liegt auf -zeugt."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_44",
+      "title": "Kompromiss anbieten",
+      "targetSentence": "Wir könnten uns darauf einigen, dass beide Seiten ein Stück nachgeben und die Kosten teilen.",
+      "category": "VERHANDLUNG_KOMPROMISS",
+      "contextBrief": "Verhandlung mit einem Lieferanten.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "nachgeben",
+          "ipa": "ˈnaːxˌɡeːbn̩",
+          "focusArea": "Ach-Laut",
+          "tipDe": "Das ch nach a ist der ach-Laut, weit hinten im Rachen."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_45",
+      "title": "Prioritäten setzen",
+      "targetSentence": "Zunächst sollten wir klären, welche Aufgaben tatsächlich dringend sind und welche warten können.",
+      "category": "REDEMITTEL_PRIORISIERUNG",
+      "contextBrief": "Team-Besprechung leiten.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "tatsächlich",
+          "ipa": "ˈtaːtˌzɛçlɪç",
+          "focusArea": "Ich-Laut",
+          "tipDe": "Beide ch in -sächlich sind der ich-Laut."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_46",
+      "title": "Rückfrage stellen",
+      "targetSentence": "Habe ich Sie richtig verstanden, dass die Lieferung erst im nächsten Quartal erfolgen soll?",
+      "category": "REDEMITTEL_RUECKFRAGE",
+      "contextBrief": "Unklare Aussage klären.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Quartal",
+          "ipa": "kvaɐ̯ˈtaːl",
+          "focusArea": "Wortbetonung",
+          "tipDe": "Die Betonung liegt auf der zweiten Silbe, das qu klingt wie kv."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_47",
+      "title": "Zusammenfassen",
+      "targetSentence": "Zusammenfassend lässt sich sagen, dass die Maßnahme wirksam war, aber noch Schwächen aufweist.",
+      "category": "REDEMITTEL_ZUSAMMENFASSUNG",
+      "contextBrief": "Ergebnis eines Vortrags bündeln.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Zusammenfassend",
+          "ipa": "tsuˈzamənˌfasn̩t",
+          "focusArea": "Wortbetonung",
+          "tipDe": "Betonung auf der zweiten Silbe, -fassend wird kurz."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_48",
+      "title": "Skepsis ausdrücken",
+      "targetSentence": "Ich bin da eher skeptisch, weil ähnliche Programme in der Vergangenheit kaum Wirkung gezeigt haben.",
+      "category": "PRAGMATIK_UNSICHERHEIT",
+      "contextBrief": "Zurückhaltung im Gespräch zeigen.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "skeptisch",
+          "ipa": "ˈskɛptɪʃ",
+          "focusArea": "Anlaut sk",
+          "tipDe": "Das sk am Anfang wird als zwei Laute gesprochen, nicht als sch."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_49",
+      "title": "Lob aussprechen",
+      "targetSentence": "Ihre Analyse war besonders gründlich, und die Schlussfolgerungen sind klar nachvollziehbar.",
+      "category": "REDEMITTEL_FEEDBACK",
+      "contextBrief": "Kollegin loben.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "gründlich",
+          "ipa": "ˈɡʁʏntlɪç",
+          "focusArea": "Ü-Laut",
+          "tipDe": "Das ü ist kurz und gerundet, am Ende steht der ich-Laut."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_50",
+      "title": "Kritik annehmen",
+      "targetSentence": "Danke für den Hinweis, ich werde den Abschnitt überarbeiten und Ihnen die neue Fassung zusenden.",
+      "category": "PRAGMATIK_KRITIKANNAHME",
+      "contextBrief": "Rückmeldung der Chefin annehmen.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "überarbeiten",
+          "ipa": "ˌyːbɐˈʔaʁbaɪ̯tn̩",
+          "focusArea": "Glottisschlag",
+          "tipDe": "Vor dem a in -arbeiten steht ein kurzer Knacklaut."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_51",
+      "title": "Hypothese formulieren",
+      "targetSentence": "Wenn wir die Preise senken würden, könnte der Absatz kurzfristig steigen, die Marge aber sinken.",
+      "category": "DISKURS_HYPOTHESE",
+      "contextBrief": "Eine Strategieoption durchspielen.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "kurzfristig",
+          "ipa": "ˈkʊʁtsˌfʁɪstɪç",
+          "focusArea": "Konsonantenhäufung",
+          "tipDe": "Das tsfr in kurz-fristig wird in einem Atem gesprochen."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_52",
+      "title": "Entscheidung begründen",
+      "targetSentence": "Wir haben uns für die kleinere Lösung entschieden, weil sie schneller umsetzbar und weniger riskant ist.",
+      "category": "REDEMITTEL_ENTSCHEIDUNG",
+      "contextBrief": "Entscheidung vor dem Team erklären.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "umsetzbar",
+          "ipa": "ˈʊmˌzɛtsbaːɐ̯",
+          "focusArea": "Wortbetonung",
+          "tipDe": "Betonung auf um-, das z klingt wie ts."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_53",
+      "title": "Empfehlung geben",
+      "targetSentence": "Ich würde Ihnen empfehlen, den Vertrag vor der Unterschrift noch einmal rechtlich prüfen zu lassen.",
+      "category": "REDEMITTEL_EMPFEHLUNG",
+      "contextBrief": "Beratung für eine Kundin.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "rechtlich",
+          "ipa": "ˈʁɛçtlɪç",
+          "focusArea": "Ich-Laut",
+          "tipDe": "Das erste ch nach ä ist ein ich-Laut, ebenso das zweite."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_54",
+      "title": "Bedenken äußern",
+      "targetSentence": "Mir bereitet Sorge, dass die Frist knapp bemessen ist und kaum Raum für Rückfragen lässt.",
+      "category": "PRAGMATIK_BEDENKEN",
+      "contextBrief": "Vorbehalte in einer Sitzung äußern.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Rückfragen",
+          "ipa": "ˈʁʏkˌfʁaːɡn̩",
+          "focusArea": "Ü-Laut",
+          "tipDe": "Das ü in Rück- ist kurz, das ck klingt wie k."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_55",
+      "title": "Beobachtung schildern",
+      "targetSentence": "Auffällig ist, dass die Nutzerzahlen vor allem in ländlichen Regionen deutlich gestiegen sind.",
+      "category": "REDEMITTEL_BEOBACHTUNG",
+      "contextBrief": "Grafik im Vortrag beschreiben.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "ländlichen",
+          "ipa": "ˈlɛntlɪçn̩",
+          "focusArea": "Ich-Laut",
+          "tipDe": "Das ch steht hier nach l und wird als ich-Laut gesprochen."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_56",
+      "title": "Folgerung ziehen",
+      "targetSentence": "Daraus folgt, dass wir die Planung grundsätzlich überdenken müssen, bevor wir weitere Mittel binden.",
+      "category": "REDEMITTEL_FOLGERUNG",
+      "contextBrief": "Schlussfolgerung im Projektgespräch.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "grundsätzlich",
+          "ipa": "ˈɡʁʊntˌzɛtslɪç",
+          "focusArea": "Konsonantenhäufung",
+          "tipDe": "Nach dem nt folgt ein deutliches z (ts) und dann l."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_57",
+      "title": "Zugeständnis machen",
+      "targetSentence": "Zwar teile ich Ihre Einschätzung nicht vollständig, räume aber ein, dass die Zahlen dafür sprechen.",
+      "category": "REDEMITTEL_ZUGESTAENDNIS",
+      "contextBrief": "Teilweise zustimmen.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Einschätzung",
+          "ipa": "ˈaɪ̯nˌʃɛtsʊŋ",
+          "focusArea": "Wortbetonung",
+          "tipDe": "Betonung auf Ein-, das sch klingt wie ʃ."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_58",
+      "title": "Ablehnung höflich",
+      "targetSentence": "Leider kann ich Ihnen diesen Wunsch nicht erfüllen, biete Ihnen aber gern eine Alternative an.",
+      "category": "PRAGMATIK_NEGATIVE_BOTSCHAFT",
+      "contextBrief": "Kundenwunsch ablehnen.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Alternative",
+          "ipa": "altɛʁnaˈtiːvə",
+          "focusArea": "Wortbetonung",
+          "tipDe": "Die Betonung liegt auf -ti-, das e am Ende ist ein Schwa."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_59",
+      "title": "Zuspruch geben",
+      "targetSentence": "Ich verstehe, dass Sie enttäuscht sind, und ich finde, Sie haben die Situation sehr souverän gemeistert.",
+      "category": "PRAGMATIK_ZUSPRUCH",
+      "contextBrief": "Kollegen nach einem Rückschlag stärken.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "souverän",
+          "ipa": "zuvəˈʁɛːn",
+          "focusArea": "Fremdwortbetonung",
+          "tipDe": "Betonung auf -rän, das ou klingt wie u."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_60",
+      "title": "Transparenz herstellen",
+      "targetSentence": "Ich möchte offen sagen, dass wir bei diesem Punkt noch keine endgültige Lösung gefunden haben.",
+      "category": "PRAGMATIK_TRANSPARENZ",
+      "contextBrief": "Offenheit gegenüber Kunden.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "endgültige",
+          "ipa": "ˈɛntɡʏltɪɡə",
+          "focusArea": "Auslautverhärtung",
+          "tipDe": "Das g vor -ige wird weich gesprochen, nur am Wortende hart."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_61",
+      "title": "Abgrenzung formulieren",
+      "targetSentence": "Das fällt nicht in meinen Zuständigkeitsbereich, aber ich leite Ihr Anliegen gern an die zuständige Stelle weiter.",
+      "category": "PRAGMATIK_ABGRENZUNG",
+      "contextBrief": "Zuständigkeit klären.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Zuständigkeitsbereich",
+          "ipa": "ˈtsuːˌʃtɛndɪçkaɪ̯tsbəˌʁaɪ̯ç",
+          "focusArea": "Langes Wort",
+          "tipDe": "In Zuständigkeitsbereich zuerst die Wortteile einzeln üben."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_62",
+      "title": "Ansprache halten",
+      "targetSentence": "Liebe Kolleginnen und Kollegen, ich freue mich, Ihnen heute die Ergebnisse unseres gemeinsamen Projekts vorzustellen.",
+      "category": "REDEMITTEL_ANSPRACHE",
+      "contextBrief": "Kurze Begrüßung vor dem Team.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Kolleginnen",
+          "ipa": "kɔˈlɛɡɪnən",
+          "focusArea": "Wortbetonung",
+          "tipDe": "Betonung auf -le-, das g klingt wie harter g-Laut."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_63",
+      "title": "Moderation",
+      "targetSentence": "Bevor wir fortfahren, würde ich gern alle Beiträge kurz bündeln und dann die nächste Frage aufrufen.",
+      "category": "REDEMITTEL_MODERATION",
+      "contextBrief": "Diskussion leiten.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Beiträge",
+          "ipa": "ˈbaɪ̯tʁɛːɡə",
+          "focusArea": "Langes ä",
+          "tipDe": "Das ä in -träge ist lang und offen."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_64",
+      "title": "Eingeständnis",
+      "targetSentence": "Ehrlich gesagt hatte ich diesen Aspekt unterschätzt und muss meine Planung entsprechend anpassen.",
+      "category": "REDEMITTEL_EINGESTAENDNIS",
+      "contextBrief": "Fehleinschätzung zugeben.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "unterschätzt",
+          "ipa": "ˌʊntɐˈʃɛtst",
+          "focusArea": "Wortbetonung",
+          "tipDe": "Betonung auf -schätzt, das Präfix unter- ist unbetont."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_65",
+      "title": "Erwartung formulieren",
+      "targetSentence": "Ich erwarte, dass die Ergebnisse bis Freitag vorliegen, damit wir am Montag darüber entscheiden können.",
+      "category": "REDEMITTEL_ERWARTUNG",
+      "contextBrief": "Klare Erwartung an das Team.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Ergebnisse",
+          "ipa": "ɛɐ̯ˈɡeːpnɪsə",
+          "focusArea": "Auslautverhärtung",
+          "tipDe": "Das b in -geb- klingt wie p vor -nis."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_66",
+      "title": "Übergang schaffen",
+      "targetSentence": "Damit komme ich zu einem Punkt, der in der bisherigen Debatte kaum eine Rolle gespielt hat.",
+      "category": "RHETORIK_UEBERGANG",
+      "contextBrief": "Überleitung im Vortrag.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Debatte",
+          "ipa": "dəˈbatə",
+          "focusArea": "Wortbetonung",
+          "tipDe": "Betonung auf -bat-, kurzes a."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_67",
+      "title": "Zuspitzung",
+      "targetSentence": "Es geht hier nicht um Details, sondern um die Frage, ob wir uns diese Entwicklung leisten wollen.",
+      "category": "RHETORIK_ZUSPITZUNG",
+      "contextBrief": "Pointe in einer Rede.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Entwicklung",
+          "ipa": "ɛntˈvɪklʊŋ",
+          "focusArea": "Wortbetonung",
+          "tipDe": "Betonung auf -wick-, das w klingt wie v."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_68",
+      "title": "Laien erklären",
+      "targetSentence": "Stellen Sie sich das wie einen Wasserkreislauf vor, bei dem nichts verloren geht, sondern alles weiterfließt.",
+      "category": "TRANSFER_LAIEN",
+      "contextBrief": "Fachinhalt einfach erklären.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Wasserkreislauf",
+          "ipa": "ˈvasɐˌkʁaɪ̯slaʊ̯f",
+          "focusArea": "Langes Wort",
+          "tipDe": "Wasser und Kreislauf getrennt üben, das s in Wasser ist stimmlos."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_69",
+      "title": "Irrealis",
+      "targetSentence": "Hätten wir die Daten früher gehabt, wäre die Entscheidung anders ausgefallen.",
+      "category": "KONJUNKTIV_IRREALIS",
+      "contextBrief": "Rückblick auf eine Entscheidung.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "ausgefallen",
+          "ipa": "ˈaʊ̯sɡəˌfalən",
+          "focusArea": "Wortbetonung",
+          "tipDe": "Betonung auf aus-, kurzes a in -fallen."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_70",
+      "title": "Beurteilung",
+      "targetSentence": "Insgesamt überwiegen die Vorteile, auch wenn einzelne Risiken nicht ganz ausgeschlossen werden können.",
+      "category": "BEURTEILUNG_GEWICHTUNG",
+      "contextBrief": "Pro und Contra abwägen.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "überwiegen",
+          "ipa": "ˌyːbɐˈviːɡn̩",
+          "focusArea": "Wortbetonung",
+          "tipDe": "Betonung auf -wie-, das Präfix über- ist unbetont."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_71",
+      "title": "Beruf und Projekt",
+      "targetSentence": "In meiner letzten Position habe ich ein Team von acht Personen geleitet und mehrere Projekte abgeschlossen.",
+      "category": "BERUF_PROJEKT",
+      "contextBrief": "Im Bewerbungsgespräch berichten.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "abgeschlossen",
+          "ipa": "ˈapɡəˌʃlɔsn̩",
+          "focusArea": "Auslautverhärtung",
+          "tipDe": "Das b in ab- klingt wie p, das sch-l-o in -schlossen wird flüssig gesprochen."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_72",
+      "title": "Klärung im Gespräch",
+      "targetSentence": "Um Missverständnisse zu vermeiden, möchte ich kurz klarstellen, was ich mit diesem Begriff meine.",
+      "category": "GESPRAECH_KLAERUNG",
+      "contextBrief": "Begriff klären.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "Missverständnisse",
+          "ipa": "ˈmɪsfɛɐ̯ˌʃtɛntnɪsə",
+          "focusArea": "Langes Wort",
+          "tipDe": "Miss- ist betont, die Wortteile einzeln üben."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_73",
+      "title": "Abwägung",
+      "targetSentence": "Einerseits spricht vieles für die Lösung, andererseits dürfen wir die Folgekosten nicht aus dem Blick verlieren.",
+      "category": "REDEMITTEL_ABWAEGUNG",
+      "contextBrief": "Argumente gegeneinander wägen.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "Folgekosten",
+          "ipa": "ˈfɔlɡəˌkɔstn̩",
+          "focusArea": "Konsonantenhäufung",
+          "tipDe": "Das st in -kosten wird deutlich gesprochen."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_74",
+      "title": "Diskurs Einwand",
+      "targetSentence": "Dem würde ich entgegenhalten, dass die Erfahrungen aus anderen Ländern ein anderes Bild zeichnen.",
+      "category": "DISKURS_EINWAND",
+      "contextBrief": "Sachlicher Einwand.",
+      "difficultyLevel": "C1.2",
+      "phoneticFocusWords": [
+        {
+          "word": "entgegenhalten",
+          "ipa": "ɛntˈɡeːɡn̩ˌhaltn̩",
+          "focusArea": "Wortbetonung",
+          "tipDe": "Betonung auf -ge-, das Präfix ent- ist unbetont."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_75",
+      "title": "Unsicherheit",
+      "targetSentence": "Ich bin mir da nicht ganz sicher, würde aber vermuten, dass sich der Trend fortsetzt.",
+      "category": "PRAGMATIK_UNSICHERHEIT",
+      "contextBrief": "Vorsichtige Einschätzung.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "vermuten",
+          "ipa": "fɛɐ̯ˈmuːtn̩",
+          "focusArea": "Wortbetonung",
+          "tipDe": "Betonung auf -mu-, das ver- bleibt unbetont."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
+    },
+    {
+      "id": "sp_x_76",
+      "title": "Kritik üben",
+      "targetSentence": "Ich möchte anmerken, dass die Gliederung an manchen Stellen unübersichtlich wirkt, obwohl der Inhalt überzeugt.",
+      "category": "PRAGMATIK_KRITIK",
+      "contextBrief": "Rückmeldung zu einem Text.",
+      "difficultyLevel": "C1.1",
+      "phoneticFocusWords": [
+        {
+          "word": "unübersichtlich",
+          "ipa": "ˈʊnˌʔyːbɐˈzɪçtlɪç",
+          "focusArea": "Glottisschlag",
+          "tipDe": "Vor ü in -übersichtlich steht ein kurzer Knacklaut."
+        }
+      ],
+      "audioPromptSpeed": 0.95,
+      "practiceInstructionDe": "Satz langsam nachsprechen, dann frei auf die Situation reagieren. Die eigene Aufnahme mit dem Zielsatz vergleichen."
     }
-   ],
-   "audioPromptSpeed": 1.0
-  }
- ],
- "provenance": "Eigene, fiktive Lernbeispiele; keine authentischen Aufnahmen."
+  ],
+  "provenance": "Eigene, fiktive Lernbeispiele; keine authentischen Aufnahmen."
 }

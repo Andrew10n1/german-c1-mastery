@@ -1,25 +1,30 @@
 package com.example.ui.screens
 
 import android.content.Intent
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.Box
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.ui.graphics.Color
+import com.example.ui.ds.DialogText
+import com.example.ui.ds.Immersive
+import com.example.ui.ds.ImmersiveDialog
+import com.example.ui.ds.pressScale
+import androidx.compose.foundation.background
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -27,8 +32,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -41,8 +44,6 @@ import com.example.data.settings.contentDataStore
 import com.example.domain.engine.AiContentReport
 import com.example.domain.engine.AiReportKind
 import com.example.domain.engine.AiReportReason
-import com.example.ui.theme.LocalVibePalette
-import com.example.ui.theme.VibePalette
 import kotlinx.coroutines.launch
 
 /**
@@ -62,159 +63,124 @@ import kotlinx.coroutines.launch
 fun AiContentReportDialog(onDismiss: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val palette = LocalVibePalette.current
     var kind by remember { mutableStateOf(AiReportKind.IMAGE) }
     var reason by remember { mutableStateOf(AiReportReason.INAPPROPRIATE) }
     var note by remember { mutableStateOf("") }
     var submitted by remember { mutableStateOf<AiContentReport?>(null) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
-    // Busy guard (N-A-01): the save is an async DataStore transaction, so a
-    // double tap used to append the same report twice. Disable "Melden" while
-    // the write is in flight.
+    // Busy guard (N-A-01): the save is an async DataStore transaction; ignore taps while it runs.
     var saving by remember { mutableStateOf(false) }
 
-    AlertDialog(
-        modifier = Modifier.testTag("ai_report_dialog"),
-        onDismissRequest = onDismiss,
-        title = { Text("KI-Inhalte melden") },
-        text = {
-            Column {
-                if (submitted == null) {
-                    Text(
-                        text = "Unpassender KI-Inhalt? Melde ihn hier. Die Meldung bleibt auf deinem Gerät, du kannst sie teilen."
-                    )
-                    Spacer(Modifier.height(12.dp))
-                    Text(
-                        text = "Art des Inhalts",
-                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-                        color = palette.textPrimary
-                    )
-                    Spacer(Modifier.height(6.dp))
-                    FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        AiReportKind.entries.forEach { option ->
-                            ReportChip(
-                                label = option.labelDe,
-                                selected = kind == option,
-                                palette = palette,
-                                onClick = { kind = option }
-                            )
+    // Restyled 4 Dec 2026 (worker 4, UNCOMPILED): Immersive dialog, glass chips, filled glass field,
+    // white pill confirm, glass pill dismiss. Texts, tags and the save/share logic are unchanged.
+    ImmersiveDialog(
+        title = "KI-Inhalte melden",
+        onDismiss = onDismiss,
+        tag = "ai_report_dialog",
+        confirmText = if (submitted == null) (if (saving) "Speichert…" else "Melden") else "Teilen",
+        onConfirm = {
+            val done = submitted
+            if (done == null) {
+                if (!saving) {
+                    saving = true
+                    val report = AiContentReport.create(kind, reason, note.trim())
+                    scope.launch {
+                        try {
+                            context.applicationContext.contentDataStore.edit { prefs ->
+                                val current = AiContentReport.decodeAll(prefs[ContentPrefs.AI_CONTENT_REPORTS])
+                                prefs[ContentPrefs.AI_CONTENT_REPORTS] = AiContentReport.encodeAll(current + report)
+                            }
+                            submitted = report
+                            errorMessage = null
+                        } catch (e: Exception) {
+                            errorMessage = "Das hat gerade nicht geklappt. Versuch es gleich nochmal."
+                        } finally {
+                            saving = false
                         }
                     }
-                    Spacer(Modifier.height(12.dp))
-                    Text(
-                        text = "Grund",
-                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-                        color = palette.textPrimary
-                    )
-                    Spacer(Modifier.height(6.dp))
-                    FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        AiReportReason.entries.forEach { option ->
-                            ReportChip(
-                                label = option.labelDe,
-                                selected = reason == option,
-                                palette = palette,
-                                onClick = { reason = option }
-                            )
-                        }
-                    }
-                    Spacer(Modifier.height(12.dp))
-                    OutlinedTextField(
-                        value = note,
-                        onValueChange = { note = it },
-                        label = { Text("Hinweis (optional)") },
-                        maxLines = 3,
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                    errorMessage?.let {
-                        Spacer(Modifier.height(8.dp))
-                        Text(text = it, color = MaterialTheme.colorScheme.error)
-                    }
-                } else {
-                    Text(text = "Danke — deine Meldung ist gespeichert.")
-                    Spacer(Modifier.height(8.dp))
-                    Text(text = "Teile sie, damit sie uns erreicht — zum Beispiel per E-Mail.")
                 }
-            }
-        },
-        confirmButton = {
-            if (submitted == null) {
-                TextButton(
-                    enabled = !saving,
-                    onClick = {
-                        if (saving) return@TextButton
-                        saving = true
-                        val report = AiContentReport.create(kind, reason, note.trim())
-                        scope.launch {
-                            try {
-                                context.applicationContext.contentDataStore.edit { prefs ->
-                                    val current = AiContentReport.decodeAll(prefs[ContentPrefs.AI_CONTENT_REPORTS])
-                                    prefs[ContentPrefs.AI_CONTENT_REPORTS] = AiContentReport.encodeAll(current + report)
-                                }
-                                submitted = report
-                                errorMessage = null
-                            } catch (e: Exception) {
-                                errorMessage = "Das hat gerade nicht geklappt. Versuch es gleich nochmal."
-                            } finally {
-                                saving = false
-                            }
-                        }
-                    }
-                ) { Text(if (saving) "Speichert…" else "Melden") }
             } else {
-                val report = submitted
-                TextButton(
-                    enabled = report != null,
-                    onClick = {
-                        report?.let {
-                            val share = Intent(Intent.ACTION_SEND).apply {
-                                type = "text/plain"
-                                putExtra(Intent.EXTRA_SUBJECT, "Meldung: KI-Inhalte (Sonare)")
-                                putExtra(Intent.EXTRA_TEXT, AiContentReport.toShareText(it))
-                            }
-                            context.startActivity(Intent.createChooser(share, "Meldung teilen"))
-                        }
-                    }
-                ) { Text("Teilen") }
+                val share = Intent(Intent.ACTION_SEND).apply {
+                    type = "text/plain"
+                    putExtra(Intent.EXTRA_SUBJECT, "Meldung: KI-Inhalte (Sonare)")
+                    putExtra(Intent.EXTRA_TEXT, AiContentReport.toShareText(done))
+                }
+                context.startActivity(Intent.createChooser(share, "Meldung teilen"))
             }
         },
-        dismissButton = {
-            TextButton(onClick = onDismiss) { Text(if (submitted == null) "Abbrechen" else "Fertig") }
+        dismissText = if (submitted == null) "Abbrechen" else "Fertig"
+    ) {
+        Column {
+            if (submitted == null) {
+                DialogText("Unpassender KI-Inhalt? Melde ihn hier. Die Meldung bleibt auf deinem Gerät, du kannst sie teilen.")
+                Spacer(Modifier.height(16.dp))
+                ReportLabel("Art des Inhalts")
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    AiReportKind.entries.forEach { option ->
+                        ReportChip(option.labelDe, kind == option) { kind = option }
+                    }
+                }
+                Spacer(Modifier.height(16.dp))
+                ReportLabel("Grund")
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    AiReportReason.entries.forEach { option ->
+                        ReportChip(option.labelDe, reason == option) { reason = option }
+                    }
+                }
+                Spacer(Modifier.height(16.dp))
+                TextField(
+                    value = note,
+                    onValueChange = { note = it },
+                    label = { Text("Hinweis (optional)") },
+                    maxLines = 3,
+                    shape = RoundedCornerShape(20.dp),
+                    colors = TextFieldDefaults.colors(
+                        focusedContainerColor = Immersive.Glass,
+                        unfocusedContainerColor = Immersive.Glass,
+                        focusedTextColor = Color.White,
+                        unfocusedTextColor = Color.White,
+                        focusedLabelColor = Color.White.copy(alpha = 0.85f),
+                        unfocusedLabelColor = Color.White.copy(alpha = 0.75f),
+                        cursorColor = Color.White,
+                        focusedIndicatorColor = Color.Transparent,
+                        unfocusedIndicatorColor = Color.Transparent
+                    ),
+                    modifier = Modifier.fillMaxWidth()
+                )
+                errorMessage?.let {
+                    Spacer(Modifier.height(8.dp))
+                    Text(text = it, color = Color(0xFFFF8FAA))
+                }
+            } else {
+                DialogText("Danke — deine Meldung ist gespeichert.")
+                Spacer(Modifier.height(8.dp))
+                DialogText("Teile sie, damit sie uns erreicht — zum Beispiel per E-Mail.")
+            }
         }
-    )
+    }
 }
 
-/** Same pill idiom as ProfileScreen's private SelectablePill (not shared). */
 @Composable
-private fun ReportChip(label: String, selected: Boolean, palette: VibePalette, onClick: () -> Unit) {
-    Surface(
-        modifier = Modifier
-            .clip(RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp))
-            .clickable(role = Role.Button, onClick = onClick)
-            .defaultMinSize(minHeight = 48.dp),
-        shape = RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp),
-        color = if (selected) palette.primaryAccent else palette.elevatedSurface,
-        border = BorderStroke(1.dp, if (selected) palette.primaryAccent else palette.borderStroke)
+private fun ReportLabel(text: String) {
+    Text(text, style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold, fontSize = 15.sp), color = Color.White)
+    Spacer(Modifier.height(8.dp))
+}
+
+/** Glass chip; selected = white pill with ink text. 48dp touch target, no outline. */
+@Composable
+private fun ReportChip(label: String, selected: Boolean, onClick: () -> Unit) {
+    Box(
+        Modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(24.dp))
+            .background(if (selected) Color.White else Immersive.Glass)
+            .pressScale(onClick).padding(horizontal = 16.dp),
+        contentAlignment = Alignment.CenterStart
     ) {
-        Box(
-            // N-A-09: the chip was ~36 dp tall, below the 48 dp touch target.
-            modifier = Modifier
-                .defaultMinSize(minHeight = 48.dp)
-                .padding(horizontal = 13.dp),
-            contentAlignment = Alignment.CenterStart
-        ) {
-            Text(
-                text = label,
-                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-                color = if (selected) palette.onPrimaryAccent else palette.textPrimary,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-        }
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold, fontSize = 15.sp),
+            color = if (selected) Immersive.Ink else Color.White,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
     }
 }

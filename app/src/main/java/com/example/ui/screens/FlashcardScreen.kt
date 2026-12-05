@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -88,9 +90,9 @@ import kotlinx.coroutines.withContext
  */
 private val StageBg = PaletteB.BgBase
 private val OnDark = PaletteB.TextPrimary
-private val Ember = PaletteB.AccentVioletLight
+private val Ember = com.example.ui.ds.HubAccent.Wortschatz.glow
 private val OnEmber = PaletteB.TextPrimary
-private val Soft = PaletteB.TextSecondary.copy(alpha = 0.65f)
+private val Soft = Color.White.copy(alpha = 0.84f)
 
 private class FlashData(val deck: List<Flashcard>, val ranker: VocabularyFrequencyRanker?, val corpusTokens: List<String>, val byId: Map<String, com.example.domain.model.C1VocabCard>)
 
@@ -128,14 +130,16 @@ fun FlashcardScreen(onBack: () -> Unit, modifier: Modifier = Modifier, onRateCar
     var running by remember { mutableStateOf(false) }
     var colloquialOnly by remember { mutableStateOf(false) }
     var round by remember { mutableStateOf(0) }
-    Box(modifier.fillMaxSize().background(Brush.verticalGradient(listOf(PaletteB.BgTop, PaletteB.BgMid, StageBg))).statusBarsPadding()) {
+    Box(modifier.fillMaxSize().background(com.example.ui.ds.Immersive.Base).statusBarsPadding()) {
+        // 4 Dec 2026 redesign worker 2: green Wortschatz backdrop for the whole flashcard flow.
+        com.example.ui.ds.ImmersiveBackdrop(accent = com.example.ui.ds.HubAccent.Wortschatz, decor = com.example.ui.ds.HeroDecor.Dots) {}
         val d = data
         when {
             d == null -> Text("Karten werden vorbereitet", style = DaylightLabel, color = Soft, modifier = Modifier.align(Alignment.Center))
             d.deck.isEmpty() -> Column(Modifier.align(Alignment.Center).padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 Text("Noch keine Karten", style = daylightSerif(28.sp), color = OnDark)
                 Spacer(Modifier.height(16.dp))
-                DsButton("Zurück", onBack, tag = "flashcards_back")
+                com.example.ui.ds.ImmersiveButton("Zurück", onBack, "flashcards_back", accent = com.example.ui.ds.HubAccent.Wortschatz)
             }
             running -> androidx.compose.runtime.key(round) { FlashcardSession(if (colloquialOnly) FlashData(d.deck.filter { it.slice != null }, d.ranker, d.corpusTokens, d.byId) else d, store, today, onFinished = { running = false; round++ }, onBack = onBack, onRateCard = onRateCard) }
             else -> androidx.compose.runtime.key(round) { Overview(d, store, today, onStart = { onlyColloquial -> colloquialOnly = onlyColloquial; running = true }, onBack = onBack) }
@@ -162,10 +166,12 @@ private fun Overview(d: FlashData, store: FlashcardStore, today: Long, onStart: 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 26.dp, vertical = 14.dp).testTag("flashcards_overview")) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text("WORTSCHATZ", style = DaylightLabel, color = Soft, modifier = Modifier.weight(1f))
-            DsButton("Zurück", onBack, tone = DsButtonTone.Secondary, tag = "flashcards_back")
+            com.example.ui.ds.ImmersiveButton("Zurück", onBack, "flashcards_back", Modifier.width(120.dp).height(46.dp), primary = false, accent = com.example.ui.ds.HubAccent.Wortschatz)
         }
         Spacer(Modifier.height(8.dp))
-        Box(Modifier.fillMaxWidth().height(96.dp)) {
+        Box(Modifier.fillMaxWidth().height(150.dp)) {
+            // 4 Dec 2026 redesign worker 2: Wortschatz scene (card fan + drifting words) behind the numeral.
+            com.example.ui.ds.HubScene(com.example.ui.ds.HubSceneKind.Wortschatz, com.example.ui.ds.HubAccent.Wortschatz, Modifier.align(Alignment.CenterEnd).size(170.dp))
             // Faint ember aura behind the numeral (reference-style atmosphere, drawn, 3 Dec 2026).
             Box(Modifier.size(300.dp).align(Alignment.CenterStart).offset(x = (-90).dp).background(Brush.radialGradient(listOf(PaletteB.GlowLavender.copy(alpha = 0.16f), PaletteB.AccentViolet.copy(alpha = 0.06f), Color.Transparent))))
             Text("$inTraining", style = daylightSerif(72.sp), color = OnDark, modifier = Modifier.align(Alignment.CenterStart).testTag("flashcards_count"))
@@ -202,13 +208,13 @@ private fun Overview(d: FlashData, store: FlashcardStore, today: Long, onStart: 
             Spacer(Modifier.height(28.dp))
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
-            DsButton(if (due > 0) "Üben · $due fällig" else "Üben", { onStart(false) }, tag = "flashcards_start")
+            com.example.ui.ds.ImmersiveButton(if (due > 0) "Üben · $due fällig" else "Üben", { onStart(false) }, "flashcards_start", accent = com.example.ui.ds.HubAccent.Wortschatz)
         }
         val colloquial = d.deck.count { it.slice != null }
         if (colloquial > 0) {
             Spacer(Modifier.height(8.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
-                DsButton("Nur Umgangssprache · $colloquial", { onStart(true) }, tone = DsButtonTone.Chip, tag = "flashcards_start_colloquial")
+                com.example.ui.ds.ImmersiveButton("Nur Umgangssprache · $colloquial", { onStart(true) }, "flashcards_start_colloquial", primary = false, accent = com.example.ui.ds.HubAccent.Wortschatz)
             }
         }
         Spacer(Modifier.height(48.dp))
@@ -284,7 +290,7 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, o
             if (queue.isNotEmpty()) Text("$knew von ${queue.size} gewusst", style = DaylightLabel, color = Soft)
             Text("Abdeckung ${pct(before)} → ${pct(after)}", style = DaylightLabel, color = OnDark, modifier = Modifier.testTag("flashcards_bump"))
             Spacer(Modifier.height(26.dp))
-            DsButton("Weiter", onFinished, tag = "flashcards_finish", leadingIcon = { ArrowIcon(OnEmber) })
+            com.example.ui.ds.ImmersiveButton("Weiter", onFinished, "flashcards_finish", accent = com.example.ui.ds.HubAccent.Wortschatz, icon = Icons.AutoMirrored.Rounded.ArrowForward)
         }
         return
     }
@@ -353,7 +359,7 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, o
                 }
                 }
             }
-            Spacer(Modifier.weight(1f))
+            Spacer(Modifier.weight(if (revealed && result == null) 0.12f else 1f))
             if (result == null) {
                 if (!revealed) {
                     // Persistent input label (audit, 3 Dec 2026): a placeholder is not a
@@ -390,7 +396,7 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, o
                     }
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
                         IconAction("flashcards_hint", { hint = true }) { BulbIcon(OnDark.copy(alpha = 0.75f)) }
-                        DsButton("Prüfen", { if (typed.isNotBlank()) check() }, tag = "flashcards_check", modifier = Modifier.padding(horizontal = 16.dp))
+                        Box(Modifier.weight(1f).padding(horizontal = 16.dp)) { com.example.ui.ds.ImmersiveButton("Prüfen", { if (typed.isNotBlank()) check() }, "flashcards_check", Modifier.height(52.dp), accent = com.example.ui.ds.HubAccent.Wortschatz) }
                         IconAction("flashcards_reveal", { revealed = true }) { EyeIcon(OnDark.copy(alpha = 0.75f)) }
                     }
                 } else {
@@ -398,9 +404,9 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, o
                         Text(answer, style = daylightSerif(40.sp), color = OnDark, textAlign = TextAlign.Center, modifier = Modifier.testTag("flashcards_answer"))
                         Spacer(Modifier.height(8.dp))
                         Spacer(Modifier.height(18.dp))
-                        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                            DsButton("Nochmal", { finish(CardGrade.MISSED) }, tone = DsButtonTone.Chip, tag = "flashcards_again")
-                            DsButton("Gewusst", { finish(CardGrade.KNEW) }, tag = "flashcards_knew")
+                        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            com.example.ui.ds.ImmersiveButton("Nochmal", { finish(CardGrade.MISSED) }, "flashcards_again", Modifier.weight(1f), primary = false, accent = com.example.ui.ds.HubAccent.Wortschatz)
+                            com.example.ui.ds.ImmersiveButton("Gewusst", { finish(CardGrade.KNEW) }, "flashcards_knew", Modifier.weight(1f), accent = com.example.ui.ds.HubAccent.Wortschatz)
                         }
                     }
                 }
@@ -420,11 +426,11 @@ private fun ResultWash(grade: CardGrade, answer: String, onContinue: () -> Unit)
     val glow = when (grade) {
         CardGrade.KNEW -> Brush.radialGradient(listOf(Ember.copy(alpha = 0.32f), Color.Transparent), radius = 1100f)
         CardGrade.ALMOST -> Brush.radialGradient(listOf(Ember.copy(alpha = 0.14f), Color.Transparent), radius = 1100f)
-        CardGrade.MISSED -> Brush.radialGradient(listOf(Color.Black.copy(alpha = 0.55f), Color.Black.copy(alpha = 0.3f)), radius = 1400f)
+        CardGrade.MISSED -> Brush.radialGradient(listOf(com.example.ui.ds.HubAccent.Wortschatz.bright.copy(alpha = 0.30f), Color.Transparent), radius = 1300f)
     }
     Box(
         Modifier.fillMaxSize()
-            .background(StageBg.copy(alpha = 0.95f))
+            .background(com.example.ui.ds.HubAccent.Wortschatz.deep.copy(alpha = 0.97f))
             .background(glow)
             .clickable(onClick = onContinue)
             .testTag("flashcards_next"),
@@ -435,12 +441,12 @@ private fun ResultWash(grade: CardGrade, answer: String, onContinue: () -> Unit)
             Spacer(Modifier.height(18.dp))
             Text(
                 when (grade) { CardGrade.KNEW -> "Richtig"; CardGrade.ALMOST -> "Fast, achte auf die Schreibung"; CardGrade.MISSED -> "Kommt gleich nochmal" },
-                style = daylightSerif(28.sp), color = OnDark, textAlign = TextAlign.Center, modifier = Modifier.testTag("flashcards_result")
+                style = daylightSerif(34.sp), color = Color.White, textAlign = TextAlign.Center, modifier = Modifier.testTag("flashcards_result")
             )
             Spacer(Modifier.height(10.dp))
-            Text(answer, style = daylightSerif(44.sp), color = Ember, textAlign = TextAlign.Center, modifier = Modifier.testTag("flashcards_answer"))
+            Text(answer, style = daylightSerif(48.sp), color = if (grade == CardGrade.MISSED) Color.White else Ember, textAlign = TextAlign.Center, modifier = Modifier.testTag("flashcards_answer"))
             Spacer(Modifier.height(26.dp))
-            Text("TIPPEN ZUM WEITERMACHEN", style = DaylightLabel, color = Soft)
+            Text("TIPPEN ZUM WEITERMACHEN", style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 15.sp), color = Color.White.copy(alpha = 0.85f))
         }
     }
 }

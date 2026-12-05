@@ -126,12 +126,25 @@ internal fun ExploreFeedCard(
                 )
             )
         )
+        // Worker 3 (4 Dec 2026, UNCOMPILED): a 4dp format-hued light along the bottom edge
+        // (Podcast teal, Video rose, Magazin violet, Artikel green), so formats read apart at a glance.
+        val formatAccent = when (resource.format) {
+            GermanResourceFormat.PODCAST -> com.example.ui.ds.SkillAccent.Hoeren
+            GermanResourceFormat.VIDEO -> com.example.ui.ds.SkillAccent.Sprechen
+            GermanResourceFormat.VISUAL_MAGAZINE -> com.example.ui.ds.SkillAccent.Schreiben
+            else -> com.example.ui.ds.SkillAccent.Lesen
+        }
+        Box(
+            Modifier.align(Alignment.BottomStart).fillMaxWidth().height(4.dp).background(
+                Brush.horizontalGradient(listOf(formatAccent.bright, formatAccent.glow, Color.Transparent))
+            )
+        )
         Box(modifier = Modifier.align(Alignment.TopStart).padding(start = 13.dp, top = 13.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                 FeedCardBadge(resource.format)
                 // State marks (not buttons): saved and done stay visible.
-                if (saved) Text("★", color = DaylightColors.Ivory.copy(alpha = 0.85f), style = DaylightLabel, modifier = Modifier.semantics { contentDescription = "Gemerkt" })
-                if (completed) Text("✓", color = DaylightColors.Ivory.copy(alpha = 0.85f), style = DaylightLabel, modifier = Modifier.semantics { contentDescription = "Erledigt" })
+                if (saved) Text("★", color = Color.White, style = DaylightLabel, modifier = Modifier.clip(RoundedCornerShape(14.dp)).background(com.example.ui.ds.Immersive.Glass).padding(horizontal = 10.dp, vertical = 5.dp).semantics { contentDescription = "Gemerkt" })
+                if (completed) Text("✓", color = Color.White, style = DaylightLabel, modifier = Modifier.clip(RoundedCornerShape(14.dp)).background(com.example.ui.ds.Immersive.Good.copy(alpha = 0.75f)).padding(horizontal = 10.dp, vertical = 5.dp).semantics { contentDescription = "Erledigt" })
             }
         }
         Column(
@@ -158,28 +171,35 @@ internal fun ExploreFeedCard(
         }
         DaylightGrain(modifier = Modifier.matchParentSize(), alpha = 0.10f)
         // Save / complete live behind a long-press (no buttons on the card, per mockup).
-        androidx.compose.material3.DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
-            androidx.compose.material3.DropdownMenuItem(
-                text = { Text(if (saved) "Nicht mehr merken" else "Für später merken") },
-                onClick = { menuOpen = false; onToggleSave() },
-                modifier = Modifier.testTag("explore_card_save_${resource.id}")
-            )
-            if (onToggleCompleted != null) {
-                androidx.compose.material3.DropdownMenuItem(
-                    text = { Text(if (completed) "Erledigt-Markierung entfernen" else "Als abgeschlossen markieren") },
-                    onClick = { menuOpen = false; onToggleCompleted() },
-                    modifier = Modifier.testTag("explore_card_complete_${resource.id}")
-                )
-            }
-            val credit = resource.imageCreditDe
-            // 3 Dec 2026 (Instinct, lane I): the menu credits the photo actually on show.
-            // While the publisher photo is not displayed, the fallback hero's credit is
-            // already on the card (badge), so no stale publisher credit is offered here.
-            if (!credit.isNullOrBlank()) {
-                androidx.compose.material3.DropdownMenuItem(
-                    text = { Text("Bild: $credit") },
-                    onClick = { menuOpen = false }
-                )
+        if (menuOpen) {
+            com.example.ui.ds.ImmersiveModalSheet(
+                title = resource.title,
+                onDismiss = { menuOpen = false },
+                tag = "explore_card_menu_${resource.id}"
+            ) {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    com.example.ui.ds.ImmersiveMenuRow(
+                        label = if (saved) "Nicht mehr merken" else "Für später merken",
+                        onClick = { menuOpen = false; onToggleSave() },
+                        tag = "explore_card_save_${resource.id}"
+                    )
+                    if (onToggleCompleted != null) {
+                        com.example.ui.ds.ImmersiveMenuRow(
+                            label = if (completed) "Erledigt-Markierung entfernen" else "Als abgeschlossen markieren",
+                            onClick = { menuOpen = false; onToggleCompleted() },
+                            tag = "explore_card_complete_${resource.id}"
+                        )
+                    }
+                    val credit = resource.imageCreditDe
+                    // 3 Dec 2026 (Instinct, lane I): the menu credits the photo actually on show.
+                    if (!credit.isNullOrBlank()) {
+                        com.example.ui.ds.ImmersiveMenuRow(
+                            label = "Bild: $credit",
+                            onClick = { menuOpen = false },
+                            tag = "explore_card_credit_${resource.id}"
+                        )
+                    }
+                }
             }
         }
     }

@@ -8,10 +8,10 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.material3.AlertDialog
+import com.example.ui.ds.DialogText
+import com.example.ui.ds.ImmersiveDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -334,34 +334,29 @@ fun NativeShadowingCard(
     }
 
     if (showModelDownloadConfirmation) {
-        AlertDialog(
-            onDismissRequest = { showModelDownloadConfirmation = false },
-            title = { Text("Lokales Whisper-Modell herunterladen?") },
-            text = {
-                Text(
-                    "${PodcastLocalAsrRepository.MODEL_LABEL_DE}. Der Download startet nur nach deiner Bestätigung " +
-                        "und bleibt auf diesem Gerät."
-                )
+        ImmersiveDialog(
+            title = "Lokales Whisper-Modell herunterladen?",
+            onDismiss = { showModelDownloadConfirmation = false },
+            tag = "shadowing_model_download_dialog",
+            confirmText = "Herunterladen",
+            onConfirm = {
+                showModelDownloadConfirmation = false
+                scope.launch {
+                    modelDownloading = true
+                    modelDownloadError = null
+                    val result = asr.downloadModelExplicitly()
+                    localModelReady = asr.modelReady
+                    modelDownloadError = result.exceptionOrNull()?.userFacingGerman("Das hat gerade nicht geklappt. Versuch es gleich nochmal.")
+                    modelDownloading = false
+                }
             },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        showModelDownloadConfirmation = false
-                        scope.launch {
-                            modelDownloading = true
-                            modelDownloadError = null
-                            val result = asr.downloadModelExplicitly()
-                            localModelReady = asr.modelReady
-                            modelDownloadError = result.exceptionOrNull()?.userFacingGerman("Das hat gerade nicht geklappt. Versuch es gleich nochmal.")
-                            modelDownloading = false
-                        }
-                    }
-                ) { Text("Herunterladen") }
-            },
-            dismissButton = {
-                TextButton(onClick = { showModelDownloadConfirmation = false }) { Text("Abbrechen") }
-            }
-        )
+            dismissText = "Abbrechen"
+        ) {
+            DialogText(
+                "${PodcastLocalAsrRepository.MODEL_LABEL_DE}. Der Download startet nur nach deiner Bestätigung " +
+                    "und bleibt auf diesem Gerät."
+            )
+        }
     }
 }
 

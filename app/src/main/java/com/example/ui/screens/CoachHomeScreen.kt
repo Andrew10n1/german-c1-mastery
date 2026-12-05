@@ -272,9 +272,11 @@ fun CoachHomeScreen(
         if (showWhy) {
             var whyExpanded by remember { mutableStateOf(false) }
             Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
-                DsGhostAction(
+                com.example.ui.ds.ImmersiveButton(
                     text = if (whyExpanded) "Warum? ausblenden" else "Warum heute dieser Fokus?",
-                    onClick = { whyExpanded = !whyExpanded }
+                    onClick = { whyExpanded = !whyExpanded },
+                    tag = "heute_why_toggle",
+                    primary = false
                 )
                 if (whyExpanded) {
                     if (evidenceReport != null && evidenceReport.todayFocusDe.isNotBlank() && evidenceReport.todayWhyDe.isNotBlank()) {
