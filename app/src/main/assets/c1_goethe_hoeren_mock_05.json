@@ -1,0 +1,326 @@
+{
+ "id": "c1_hoeren_mock_05",
+ "structure_note": "Goethe C1 Modellsatz Vs13_241014: Hören 2 Aufgaben, 25 Items",
+ "texts_human": "Alle Hörtexte: echte gesprochene Wikipedia-Artikel (Text CC BY-SA 4.0, Audio CC BY-SA 3.0 laut Commons; Batch 2)",
+ "tasks": [
+  {
+   "task": "Hören Aufgabe 1",
+   "format": "Notizen machen, 10 Items, je 1 Punkt, Text wird einmal gehört",
+   "time_min": 15,
+   "instruction": "Du hörst einen Text einmal. Notiere zu den Aufgaben 1 bis 10 Stichworte (ein bis zwei Wörter oder eine Zahl).",
+   "passage": {
+    "passage_id": "Liz_Mohn_p015",
+    "article": "Liz_Mohn",
+    "source": "https://de.wikipedia.org/wiki/Liz_Mohn",
+    "revid": 267017487,
+    "audio_source": "https://commons.wikimedia.org/wiki/File:De-Liz_Mohn-article.ogg",
+    "audio_file_in_lane_S_bundle": "pas/Liz_Mohn_p015.mp3",
+    "start_sec": 134.9,
+    "end_sec": 357.9,
+    "duration_sec": 223.0,
+    "asr_match": 0.8,
+    "text_licence": "CC BY-SA 4.0",
+    "audio_licence": "CC BY-SA 3.0 (Commons)",
+    "audio_check": "Audio geprüft per Spracherkennungs-Abgleich (Vosk), nicht von Menschen angehört",
+    "transcript_de": "In den folgenden Jahren nahm Liz Mohn sukzessive eine wichtigere Rolle im Unternehmen und in der Stiftung ein: Ab 1986 war sie im Beirat der Bertelsmann Stiftung tätig. 1999 wurde sie in die Gesellschafterversammlung der Bertelsmann Verwaltungsgesellschaft berufen, welche die Stimmrechte in der Hauptversammlung des Konzerns kontrolliert. Außerdem zog sie im Jahr 2000 in das Präsidium der Bertelsmann Stiftung ein, die mittelbar mehrheitlich am Kapital des Unternehmens beteiligt ist. 2002 rückte Liz Mohn an die Spitze der Bertelsmann Verwaltungsgesellschaft, übernahm dort das Amt der Familiensprecherin und wurde Mitglied des Aufsichtsrats von Bertelsmann. Dadurch erhielt sie maßgeblichen Einfluss auf den Konzern. Nach dem Tod von Reinhard Mohn im Jahr 2009 trat Liz Mohn seine Nachfolge an. So übertrug er ihr unter anderem ein Vetorecht in der Bertelsmann Verwaltungsgesellschaft. Außerdem erhielt Liz Mohn weitgehend die Stifterrechte in der Bertelsmann Stiftung. Dazu zählt beispielsweise ein Vorschlagsrecht für die Berufung von Mitgliedern des Kuratoriums. Liz Mohn stand aufgrund ihrer Doppelrolle in Unternehmen und Stiftung unter besonderer medialer Beobachtung. Mit Erreichen der Altersgrenze von 80 Jahren im Jahr 2021 übergab sie den Vorsitz im Lenkungsausschuss der Bertelsmann Verwaltungsgesellschaft an Christoph Mohn. Zudem schied sie aus dem Vorstand der Bertelsmann Stiftung aus. Liz Mohn ist weiterhin Präsidentin des Patronats der Fundación Bertelsmann und Präsidentin des Direktoriums der Bertelsmann Foundation North America. Beides sind Tochterstiftungen der Bertelsmann Stiftung, die aber rechtlich selbstständig wirken. 1987 rief Liz Mohn den internationalen Gesangswettbewerb Neue Stimmen ins Leben. Dazu hatte sie Herbert von Karajan bewogen, der die fehlende Förderung auf dem Gebiet des Operngesangs beklagte. Der Wettbewerb entwickelte sich zu einer international anerkannten „Talentschmiede“. Er wird unter dem Dach der Bertelsmann Stiftung durchgeführt. Zusätzlich startete Liz Mohn 1999 ein Projekt für eine bessere Förderung der Musikkultur bei Kindern, insbesondere in Grundschulen. 1992 gründete Liz Mohn die gemeinnützige Stiftung Deutsche Schlaganfall-Hilfe, die sich für die Prävention und Früherkennung von Schlaganfällen einsetzt. Anlass waren gesundheitliche Probleme eines ihrer Söhne, die ähnliche Symptome wie ein Schlaganfall hervorriefen. Liz Mohn ist Präsidentin der Stiftung, ihre Tochter Brigitte Vorsitzende des Kuratoriums. Ein wichtiges Element ihres Engagements zu diesem Thema ist der „Rosenball“, auf dem Liz Mohn Spenden für den Kampf gegen die Krankheit sammelt. 2005 setzte Liz Mohn ihren Einsatz für die Musikkultur durch Gründung der gemeinnützigen Liz Mohn Kultur- und Musikstiftung fort. Mohn fungiert als Vorsitzende des Vorstands.",
+    "note": "Transkript ist der aktuelle Wikipedia-Text; die Aufnahme stammt von einer älteren Version, daher können einzelne Wörter abweichen.",
+    "audio_bundle_zip": "hoeren_passages_batch2_audio-2cca8aaa.zip",
+    "audio_checked_label": "per Spracherkennung geprüft, nicht von Menschen angehört"
+   },
+   "items": [
+    {
+     "n": 1,
+     "note_prompt": "Jahr des Eintritts in den Beirat der Stiftung",
+     "answer": "1986",
+     "evidence": "1986"
+    },
+    {
+     "n": 2,
+     "note_prompt": "1999 berufen in die …",
+     "answer": "Gesellschafterversammlung",
+     "evidence": "Gesellschafterversammlung"
+    },
+    {
+     "n": 3,
+     "note_prompt": "Jahr des Einzugs ins Präsidium",
+     "answer": "2000",
+     "evidence": "2000"
+    },
+    {
+     "n": 4,
+     "note_prompt": "Amt ab 2002",
+     "answer": "Familiensprecherin",
+     "evidence": "Familiensprecherin"
+    },
+    {
+     "n": 5,
+     "note_prompt": "Verstorbener Vorgänger (2009)",
+     "answer": "Reinhard Mohn",
+     "evidence": "Reinhard Mohn"
+    },
+    {
+     "n": 6,
+     "note_prompt": "Recht in der Verwaltungsgesellschaft",
+     "answer": "Vetorecht",
+     "evidence": "Vetorecht"
+    },
+    {
+     "n": 7,
+     "note_prompt": "Altersgrenze in Jahren",
+     "answer": "80",
+     "evidence": "80"
+    },
+    {
+     "n": 8,
+     "note_prompt": "Nachfolger im Lenkungsausschuss",
+     "answer": "Christoph Mohn",
+     "evidence": "Christoph Mohn"
+    },
+    {
+     "n": 9,
+     "note_prompt": "Name des Gesangswettbewerbs",
+     "answer": "Neue Stimmen",
+     "evidence": "Neue Stimmen"
+    },
+    {
+     "n": 10,
+     "note_prompt": "Stiftung von 1992",
+     "answer": "Deutsche Schlaganfall-Hilfe",
+     "evidence": "Deutsche Schlaganfall-Hilfe"
+    }
+   ],
+   "deviation_from_exam": "Prüfung: Gespräch; hier: Monolog aus gesprochenem Wikipedia-Artikel",
+   "authorship": "Fragen geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "task": "Hören Aufgabe 2",
+   "format": "Multiple Choice a/b/c, 15 Items, je 1 Punkt, Texte werden zweimal gehört",
+   "time_min": 25,
+   "instruction": "Du hörst zwei Texte, jeweils zweimal. Kreuze die richtige Antwort (a, b oder c) an.",
+   "passages": [
+    {
+     "passage_id": "Hauptzollamt_(München)_p046",
+     "article": "Hauptzollamt_(München)",
+     "source": "https://de.wikipedia.org/wiki/Hauptzollamt (München)",
+     "revid": 271432784,
+     "audio_source": "https://commons.wikimedia.org/wiki/File:De-Hauptzollamt (München)-article.ogg",
+     "audio_file_in_lane_S_bundle": "pas/Hauptzollamt_(München)_p046.mp3",
+     "start_sec": 626.7,
+     "end_sec": 758.5,
+     "duration_sec": 131.9,
+     "asr_match": 0.86,
+     "text_licence": "CC BY-SA 4.0",
+     "audio_licence": "CC BY-SA 3.0 (Commons)",
+     "audio_check": "Audio geprüft per Spracherkennungs-Abgleich (Vosk), nicht von Menschen angehört",
+     "transcript_de": "Zwischen 1994 und 2002 wurden die ehemals drei Hauptzollämter in München (West, Mitte und Flughafen) fusioniert, bis zum Jahr 2007 zogen die Dienststellenleitung und die meisten Abteilungen nach und nach in den Dienstsitz Sophienstraße am Alten Botanischen Garten um. Auch die Zollabfertigung in der Landsberger Straße endete, nachdem zuletzt nur noch Postsendungen bearbeitet worden waren. Die freigewordenen Räume wurden von der Zollfahndung, der Kontrolleinheit Verkehrswege sowie 2004 von der Finanzkontrolle Schwarzarbeit übernommen, weshalb aus Sicherheitsgründen kein öffentlicher Zugang zum Gebäude mehr besteht. Das Hauptzollamt war auch Drehort für Fernsehproduktionen und Veranstaltungsort: Christian Dior stellte seine Herbst-/Winter-Kollektion 1999 in der Schalterhalle vor, das Tanzstudio der ZDF-Weihnachtsserie Anna wurde im Revisionssaal eingerichtet, zwei Folgen von Die Verbrechen des Professor Capellari und eine von Siska wurden maßgeblich im Gebäude gedreht. Auch für die Miniserie Der Wunschbaum wurde das Hauptzollamt genutzt. Im Hauptzollamt wurden bis 1998 sowohl der Bestand an so genannter Deutscher Kunst aus der Zeit des Nationalsozialismus als auch Raubkunst verwahrt. Der Oberfinanzdirektion München unterstanden Kunstwerke unter der Verwaltung des Bundes, die von staatlichen Sammlungen während des Dritten Reichs angekauft oder rechtswidrig aus ganz Europa zusammengeführt worden waren und nach dem Krieg von den Amerikanern im Central Collecting Point erfasst wurden. Der fünfte Stock des Lagerhauses ist heute an das Deutsche Museum vermietet, das dort Teile seines Depots ausgelagert hat.",
+     "note": "Transkript ist der aktuelle Wikipedia-Text; die Aufnahme stammt von einer älteren Version, daher können einzelne Wörter abweichen.",
+     "audio_bundle_zip": "hoeren_passages_batch2_audio-2cca8aaa.zip",
+     "audio_checked_label": "per Spracherkennung geprüft, nicht von Menschen angehört"
+    },
+    {
+     "passage_id": "Der_Hörverlag_p021",
+     "article": "Der_Hörverlag",
+     "source": "https://de.wikipedia.org/wiki/Der Hörverlag",
+     "revid": 270031596,
+     "audio_source": "https://commons.wikimedia.org/wiki/File:De-Der Hörverlag-article.ogg",
+     "audio_file_in_lane_S_bundle": "pas/Der_Hörverlag_p021.mp3",
+     "start_sec": 237.7,
+     "end_sec": 366.8,
+     "duration_sec": 129.1,
+     "asr_match": 0.78,
+     "text_licence": "CC BY-SA 4.0",
+     "audio_licence": "CC BY-SA 3.0 (Commons)",
+     "audio_check": "Audio geprüft per Spracherkennungs-Abgleich (Vosk), nicht von Menschen angehört",
+     "transcript_de": "Gründe für den Zusammenschluss waren in erster Linie der bessere Zugriff auf Lizenzen sowie die Herausforderungen digitaler Märkte. Nach der Übernahme löschte man den Hörverlag aus dem Handelsregister, er blieb aber auch unter dem Dach der Verlagsgruppe eine selbstständige Organisation mit eigenem Programm. Das Angebot des Hörverlags setzte sich zu Beginn etwa zur Hälfte aus Belletristik und zu jeweils einem Viertel aus Kinder- und Sachliteratur zusammen. Sein erstes Programm umfasste rund 50 Titel. Größere Beachtung erhielt die fünfzehnteilige Produktion von Sofies Welt des Südwestfunks und Mitteldeutschen Rundfunks, die in den folgenden Jahren zum Bestseller und über 100.000 Mal verkauft wurde. Mitte der 1990er Jahre übernahm der Hörverlag mit Cotta’s Hörbühne ein rund 80 Titel umfassendes Programm von Klett-Cotta. Zu den ersten Werken, die der Hörverlag 1996 auf Compact Disc statt auf Kassette veröffentlichte, zählten Rainer Werner Fassbinders Ganz in weiß und Keiner ist böse und keiner ist gut. 1998 startete der Hörverlag mit Suhrkamp und Terzio die LiteraMedia-Reihe: Zeitgleich zum Buch von Suhrkamp veröffentlichte man ein passendes Hörbuch sowie eine multimedial aufbereitete Fassung auf CD. 2000 erschien im Hörverlag mit „The Spoken Arts Treasury“ eine bedeutende Sammlung US-amerikanischer Poesie im O-Ton. Zu einem der kommerziell erfolgreichsten Stoffe entwickelte sich Harry Potter, von dem bis 2008 über 3,2 Millionen Exemplare verkauft wurden. 2013 brachte der Hörverlag den Hobbit auch auf Schallplatte heraus.",
+     "note": "Transkript ist der aktuelle Wikipedia-Text; die Aufnahme stammt von einer älteren Version, daher können einzelne Wörter abweichen.",
+     "audio_bundle_zip": "hoeren_passages_batch2_audio-2cca8aaa.zip",
+     "audio_checked_label": "per Spracherkennung geprüft, nicht von Menschen angehört"
+    }
+   ],
+   "items": [
+    {
+     "n": 11,
+     "question": "Was geschah zwischen 1994 und 2002 mit den Hauptzollämtern in München?",
+     "options": {
+      "a": "Drei Ämter wurden fusioniert.",
+      "b": "Ein Amt wurde geschlossen.",
+      "c": "Sie zogen nach Berlin."
+     },
+     "answer": "a",
+     "evidence": "ehemals drei Hauptzollämter in München (West, Mitte und Flughafen) fusioniert",
+     "passage_id": "Hauptzollamt_(München)_p046"
+    },
+    {
+     "n": 12,
+     "question": "Wohin zogen die Dienststellenleitung und die meisten Abteilungen?",
+     "options": {
+      "a": "in die Landsberger Straße",
+      "b": "in die Sophienstraße am Alten Botanischen Garten",
+      "c": "zum Flughafen"
+     },
+     "answer": "b",
+     "evidence": "Dienstsitz Sophienstraße am Alten Botanischen Garten",
+     "passage_id": "Hauptzollamt_(München)_p046"
+    },
+    {
+     "n": 13,
+     "question": "Was wurde zuletzt in der Landsberger Straße abgefertigt?",
+     "options": {
+      "a": "nur noch Autos",
+      "b": "nur noch Lebensmittel",
+      "c": "nur noch Postsendungen"
+     },
+     "answer": "c",
+     "evidence": "nur noch Postsendungen bearbeitet worden waren",
+     "passage_id": "Hauptzollamt_(München)_p046"
+    },
+    {
+     "n": 14,
+     "question": "Warum gibt es keinen öffentlichen Zugang mehr?",
+     "options": {
+      "a": "aus Sicherheitsgründen",
+      "b": "wegen eines Umbaus",
+      "c": "wegen Denkmalschutz"
+     },
+     "answer": "a",
+     "evidence": "aus Sicherheitsgründen kein öffentlicher Zugang",
+     "passage_id": "Hauptzollamt_(München)_p046"
+    },
+    {
+     "n": 15,
+     "question": "Wo stellte Christian Dior 1999 seine Kollektion vor?",
+     "options": {
+      "a": "im Revisionssaal",
+      "b": "in der Schalterhalle",
+      "c": "im Lichthof"
+     },
+     "answer": "b",
+     "evidence": "in der Schalterhalle vor",
+     "passage_id": "Hauptzollamt_(München)_p046"
+    },
+    {
+     "n": 16,
+     "question": "Was wurde im Revisionssaal eingerichtet?",
+     "options": {
+      "a": "ein Kinosaal",
+      "b": "ein Labor",
+      "c": "das Tanzstudio der Serie Anna"
+     },
+     "answer": "c",
+     "evidence": "im Revisionssaal eingerichtet",
+     "passage_id": "Hauptzollamt_(München)_p046"
+    },
+    {
+     "n": 17,
+     "question": "Was wurde bis 1998 im Hauptzollamt verwahrt?",
+     "options": {
+      "a": "NS-Kunst und Raubkunst",
+      "b": "Zollgut aus Italien",
+      "c": "Akten der Stadt"
+     },
+     "answer": "a",
+     "evidence": "als auch Raubkunst verwahrt",
+     "passage_id": "Hauptzollamt_(München)_p046"
+    },
+    {
+     "n": 18,
+     "question": "Wer nutzt heute den fünften Stock?",
+     "options": {
+      "a": "die Zollfahndung",
+      "b": "das Deutsche Museum",
+      "c": "die Polizei"
+     },
+     "answer": "b",
+     "evidence": "an das Deutsche Museum vermietet",
+     "passage_id": "Hauptzollamt_(München)_p046"
+    },
+    {
+     "n": 19,
+     "question": "Was war in erster Linie ein Grund für den Zusammenschluss?",
+     "options": {
+      "a": "der bessere Zugriff auf Lizenzen",
+      "b": "niedrigere Steuern",
+      "c": "ein neuer Standort"
+     },
+     "answer": "a",
+     "evidence": "der bessere Zugriff auf Lizenzen",
+     "passage_id": "Der_Hörverlag_p021"
+    },
+    {
+     "n": 20,
+     "question": "Welchen Status hatte der Hörverlag nach der Übernahme?",
+     "options": {
+      "a": "Er wurde aufgelöst.",
+      "b": "Er blieb eine selbstständige Organisation.",
+      "c": "Er wurde umbenannt."
+     },
+     "answer": "b",
+     "evidence": "eine selbstständige Organisation mit eigenem Programm",
+     "passage_id": "Der_Hörverlag_p021"
+    },
+    {
+     "n": 21,
+     "question": "Woraus bestand das Angebot zu Beginn etwa zur Hälfte?",
+     "options": {
+      "a": "aus Sachliteratur",
+      "b": "aus Kinderliteratur",
+      "c": "aus Belletristik"
+     },
+     "answer": "c",
+     "evidence": "etwa zur Hälfte aus Belletristik",
+     "passage_id": "Der_Hörverlag_p021"
+    },
+    {
+     "n": 22,
+     "question": "Wie oft wurde „Sofies Welt“ verkauft?",
+     "options": {
+      "a": "über 100.000 Mal",
+      "b": "etwa 1.000 Mal",
+      "c": "über eine Million Mal"
+     },
+     "answer": "a",
+     "evidence": "über 100.000 Mal verkauft",
+     "passage_id": "Der_Hörverlag_p021"
+    },
+    {
+     "n": 23,
+     "question": "Was war 1996 neu bei den ersten Veröffentlichungen?",
+     "options": {
+      "a": "Sie erschienen als Download.",
+      "b": "Sie erschienen auf CD statt auf Kassette.",
+      "c": "Sie erschienen auf Schallplatte."
+     },
+     "answer": "b",
+     "evidence": "auf Compact Disc statt auf Kassette",
+     "passage_id": "Der_Hörverlag_p021"
+    },
+    {
+     "n": 24,
+     "question": "Was bot die LiteraMedia-Reihe zeitgleich zum Buch?",
+     "options": {
+      "a": "einen Film",
+      "b": "ein Theaterstück",
+      "c": "ein passendes Hörbuch"
+     },
+     "answer": "c",
+     "evidence": "Zeitgleich zum Buch von Suhrkamp veröffentlichte man ein passendes Hörbuch",
+     "passage_id": "Der_Hörverlag_p021"
+    },
+    {
+     "n": 25,
+     "question": "Wie viele Exemplare von Harry Potter wurden bis 2008 verkauft?",
+     "options": {
+      "a": "über 3,2 Millionen",
+      "b": "etwa 32.000",
+      "c": "über 320 Millionen"
+     },
+     "answer": "a",
+     "evidence": "über 3,2 Millionen Exemplare",
+     "passage_id": "Der_Hörverlag_p021"
+    }
+   ],
+   "deviation_from_exam": "Prüfung: Radiosendung/Reportage; hier: Monologe aus gesprochenen Wikipedia-Artikeln",
+   "authorship": "Fragen und Antworten geschrieben von Instinct, nicht von Menschen geprüft"
+  }
+ ]
+}
