@@ -98,6 +98,8 @@ object ContentPrefs {
     /** Dial tick sound; default off. */
     val DIAL_TICK_SOUND = booleanPreferencesKey("dial_tick_sound")
     val FACHGEBIET_WEIGHTS = stringSetPreferencesKey("fachgebiet_weights")
+    /** Learner's target memory retention for review timing (0.72-0.97, default 0.90). 3 Dec 2026, Instinct. */
+    val TARGET_RETENTION = floatPreferencesKey("target_retention")
     val LEARNER_PROFILE = stringPreferencesKey("learner_profile")
     val FEEDBACK_INTENSITY = stringPreferencesKey("feedback_intensity")
     val SPEAKING_INTENSITY = stringPreferencesKey("speaking_intensity")

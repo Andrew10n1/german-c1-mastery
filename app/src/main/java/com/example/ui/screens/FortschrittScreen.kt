@@ -720,7 +720,6 @@ private fun FortschrittHero(
     androidx.compose.foundation.layout.Box(
         modifier = Modifier
             .bleedWidth(18.dp)
-            .height(734.dp)
     ) {
         // Drawn navy field with one violet glow, no stock photo (3 Dec 2026, Instinct, lane I).
         DrawnGlowField(
@@ -729,147 +728,152 @@ private fun FortschrittHero(
             glowY = 0.22f,
             transparentTop = true
         )
-        Text(
-            text = streakDays.toString(),
-            style = com.example.ui.ds.daylightHero(heroSize),
-            color = ivory,
-            maxLines = 1,
-            softWrap = false,
-            modifier = Modifier.padding(start = 20.dp, top = 24.dp)
-        )
-        Text(
-            text = if (streakDays == 1) "Tag in Folge." else "Tage in Folge.",
-            style = com.example.ui.ds.daylightSerif(30.sp, italic = true),
-            color = ivory,
-            modifier = Modifier.padding(start = 26.dp, top = 192.dp)
-        )
-        // 3 Dec 2026 (lane I): 7 x 38dp + gaps overflowed a 320dp phone by 6dp
-        // and clipped the last day; shrink the dots on narrow screens.
-        val dayDot = minOf(
-            38.dp,
-            ((androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp - 60) / 7).dp
-        )
-        androidx.compose.foundation.layout.Row(
-            modifier = Modifier.padding(start = 24.dp, top = 250.dp),
-            horizontalArrangement = Arrangement.spacedBy(6.dp)
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            for (offset in 6 downTo 0) {
-                val day = today.minusDays(offset.toLong())
-                val done = day.toEpochDay() in active
-                val letter = day.dayOfWeek.getDisplayName(
-                    java.time.format.TextStyle.NARROW, java.util.Locale.GERMAN
-                ).uppercase()
-                androidx.compose.foundation.layout.Box(
-                    modifier = Modifier
-                        .size(dayDot)
-                        .semantics(mergeDescendants = true) {
-                            contentDescription = day.dayOfWeek.getDisplayName(
-                                java.time.format.TextStyle.FULL, java.util.Locale.GERMAN
-                            ) + if (done) ": gelernt" else ": noch offen"
-                        }
-                        .clip(androidx.compose.foundation.shape.CircleShape)
-                        // Audit 2 #25: filled circles, no dashed ghosts. Open = charcoal, done = ivory,
-                        // today = ember.
-                        .background(
-                            when {
-                                offset == 0 -> com.example.ui.ds.DaylightColors.Ember
-                                done -> com.example.ui.ds.DaylightColors.Ivory
-                                else -> com.example.ui.ds.PaletteB.ElevatedSurface
-                            }
-                        ),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = letter,
-                        style = com.example.ui.ds.DaylightLabel.copy(letterSpacing = 0.sp),
-                        color = if (done || offset == 0) com.example.ui.ds.PaletteB.BgBase else ivory
-                    )
-                }
-            }
-        }
-        GlassPanel(
-            modifier = Modifier.padding(start = 18.dp, end = 18.dp, top = 305.dp).fillMaxWidth(),
-            contentPadding = 0.dp,
-            surfaceColors = listOf(com.example.ui.ds.PaletteB.CardSurface, com.example.ui.ds.PaletteB.CardSurface)
-        ) {
-            Column(
-                modifier = Modifier.padding(horizontal = 22.dp, vertical = 18.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
+            Text(
+                text = streakDays.toString(),
+                style = com.example.ui.ds.daylightHero(heroSize),
+                color = ivory,
+                maxLines = 1,
+                softWrap = false,
+                modifier = Modifier.padding(start = 20.dp, top = 24.dp)
+            )
+            Text(
+                text = if (streakDays == 1) "Tag in Folge." else "Tage in Folge.",
+                style = com.example.ui.ds.daylightSerif(30.sp, italic = true),
+                color = ivory,
+                modifier = Modifier.padding(start = 26.dp)
+            )
+            // 3 Dec 2026 (lane I): 7 x 38dp + gaps overflowed a 320dp phone by 6dp
+            // and clipped the last day; shrink the dots on narrow screens.
+            val dayDot = minOf(
+                38.dp,
+                ((androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp - 60) / 7).dp
+            )
+            androidx.compose.foundation.layout.Row(
+                modifier = Modifier.padding(start = 24.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    Text(
-                        text = "HEUTIGE SESSION",
-                        style = com.example.ui.ds.DaylightLabel,
-                        color = ivory.copy(alpha = 0.75f)
-                    )
-                    Text(
-                        text = "${doneToday.size} von 4",
-                        style = com.example.ui.ds.DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 14.sp, lineHeight = 18.sp),
-                        color = ivory
-                    )
-                }
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    com.example.ui.ds.DaylightSkill.entries.forEach { skill ->
-                        androidx.compose.foundation.layout.Box(
-                            modifier = Modifier
-                                .weight(1f)
-                                .height(5.dp)
-                                .clip(androidx.compose.foundation.shape.RoundedCornerShape(3.dp))
-                                .background(if (skill in doneToday) skill.color else com.example.ui.ds.PaletteB.BorderStroke)
+                for (offset in 6 downTo 0) {
+                    val day = today.minusDays(offset.toLong())
+                    val done = day.toEpochDay() in active
+                    val letter = day.dayOfWeek.getDisplayName(
+                        java.time.format.TextStyle.NARROW, java.util.Locale.GERMAN
+                    ).uppercase()
+                    androidx.compose.foundation.layout.Box(
+                        modifier = Modifier
+                            .size(dayDot)
+                            .semantics(mergeDescendants = true) {
+                                contentDescription = day.dayOfWeek.getDisplayName(
+                                    java.time.format.TextStyle.FULL, java.util.Locale.GERMAN
+                                ) + if (done) ": gelernt" else ": noch offen"
+                            }
+                            .clip(androidx.compose.foundation.shape.CircleShape)
+                            // Audit 2 #25: filled circles, no dashed ghosts. Open = charcoal, done = ivory,
+                            // today = ember.
+                            .background(
+                                when {
+                                    offset == 0 -> com.example.ui.ds.PaletteB.AccentVioletLight
+                                    done -> com.example.ui.ds.DaylightColors.Ivory
+                                    else -> com.example.ui.ds.PaletteB.ElevatedSurface
+                                }
+                            ),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = letter,
+                            style = com.example.ui.ds.DaylightLabel.copy(letterSpacing = 0.sp),
+                            color = if (done || offset == 0) com.example.ui.ds.PaletteB.BgBase else ivory
                         )
                     }
                 }
-                Text(
-                    text = DaylightProgress.sessionLine(doneToday),
-                    style = com.example.ui.ds.daylightSerif(22.sp, italic = true),
-                    color = ivory
-                )
             }
-        }
-        GlassPanel(
-            modifier = Modifier.padding(start = 18.dp, end = 18.dp, top = 457.dp).fillMaxWidth(),
-            contentPadding = 0.dp,
-            surfaceColors = listOf(com.example.ui.ds.PaletteB.CardSurface, com.example.ui.ds.PaletteB.CardSurface)
-        ) {
-            Column(
-                modifier = Modifier.padding(horizontal = 22.dp, vertical = 20.dp),
-                verticalArrangement = Arrangement.spacedBy(11.dp)
+            GlassPanel(
+                modifier = Modifier.padding(start = 18.dp, end = 18.dp).fillMaxWidth(),
+                contentPadding = 0.dp,
+                surfaceColors = listOf(com.example.ui.ds.PaletteB.CardSurface, com.example.ui.ds.PaletteB.CardSurface)
             ) {
-                Text(
-                    text = "ABDECKUNG DER FERTIGKEITEN \u00b7 LETZTE 30 TAGE",
-                    style = com.example.ui.ds.DaylightLabel,
-                    color = ivory.copy(alpha = 0.75f)
-                )
-                com.example.ui.ds.DaylightSkill.entries.forEach { skill ->
-                    val share = coverage[skill] ?: 0f
-                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                            Text(
-                                text = skill.labelDe,
-                                style = com.example.ui.ds.DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 17.sp, lineHeight = 22.sp),
-                                color = ivory
-                            )
-                            Text(
-                                text = "${(share * 100).toInt()}%",
-                                style = com.example.ui.ds.DaylightLabel.copy(
-                                    letterSpacing = 0.sp, fontSize = 13.sp, lineHeight = 22.sp, fontWeight = FontWeight.Medium
-                                ),
-                                color = ivory.copy(alpha = 0.75f)
-                            )
-                        }
-                        androidx.compose.foundation.layout.Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(5.dp)
-                                .clip(androidx.compose.foundation.shape.RoundedCornerShape(3.dp))
-                                .background(com.example.ui.ds.PaletteB.BorderStroke)
-                        ) {
+                Column(
+                    modifier = Modifier.padding(horizontal = 22.dp, vertical = 18.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                        Text(
+                            text = "HEUTIGE SESSION",
+                            style = com.example.ui.ds.DaylightLabel,
+                            color = ivory.copy(alpha = 0.75f)
+                        )
+                        Text(
+                            text = "${doneToday.size} von 4",
+                            style = com.example.ui.ds.DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 14.sp, lineHeight = 18.sp),
+                            color = ivory
+                        )
+                    }
+                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        com.example.ui.ds.DaylightSkill.entries.forEach { skill ->
                             androidx.compose.foundation.layout.Box(
                                 modifier = Modifier
-                                    .fillMaxWidth(share.coerceIn(0f, 1f))
+                                    .weight(1f)
                                     .height(5.dp)
-                                    .background(skill.color)
+                                    .clip(androidx.compose.foundation.shape.RoundedCornerShape(3.dp))
+                                    .background(if (skill in doneToday) skill.color else com.example.ui.ds.PaletteB.BorderStroke)
                             )
+                        }
+                    }
+                    Text(
+                        text = DaylightProgress.sessionLine(doneToday),
+                        style = com.example.ui.ds.daylightSerif(22.sp, italic = true),
+                        color = ivory
+                    )
+                }
+            }
+            GlassPanel(
+                modifier = Modifier.padding(start = 18.dp, end = 18.dp, bottom = 12.dp).fillMaxWidth(),
+                contentPadding = 0.dp,
+                surfaceColors = listOf(com.example.ui.ds.PaletteB.CardSurface, com.example.ui.ds.PaletteB.CardSurface)
+            ) {
+                Column(
+                    modifier = Modifier.padding(horizontal = 22.dp, vertical = 20.dp),
+                    verticalArrangement = Arrangement.spacedBy(11.dp)
+                ) {
+                    Text(
+                        text = "ABDECKUNG DER FERTIGKEITEN \u00b7 LETZTE 30 TAGE",
+                        style = com.example.ui.ds.DaylightLabel,
+                        color = ivory.copy(alpha = 0.75f)
+                    )
+                    com.example.ui.ds.DaylightSkill.entries.forEach { skill ->
+                        val share = coverage[skill] ?: 0f
+                        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                                Text(
+                                    text = skill.labelDe,
+                                    style = com.example.ui.ds.DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 17.sp, lineHeight = 22.sp),
+                                    color = ivory
+                                )
+                                Text(
+                                    text = "${(share * 100).toInt()}%",
+                                    style = com.example.ui.ds.DaylightLabel.copy(
+                                        letterSpacing = 0.sp, fontSize = 13.sp, lineHeight = 22.sp, fontWeight = FontWeight.Medium
+                                    ),
+                                    color = ivory.copy(alpha = 0.75f)
+                                )
+                            }
+                            androidx.compose.foundation.layout.Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(5.dp)
+                                    .clip(androidx.compose.foundation.shape.RoundedCornerShape(3.dp))
+                                    .background(com.example.ui.ds.PaletteB.BorderStroke)
+                            ) {
+                                androidx.compose.foundation.layout.Box(
+                                    modifier = Modifier
+                                        .fillMaxWidth(share.coerceIn(0f, 1f))
+                                        .height(5.dp)
+                                        .background(skill.color)
+                                )
+                            }
                         }
                     }
                 }

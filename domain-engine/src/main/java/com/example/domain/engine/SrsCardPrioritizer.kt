@@ -7,6 +7,9 @@ import com.example.domain.model.C1VocabCard
 import com.example.domain.vocabulary.VocabularyFrequencyRanker
 import kotlin.math.roundToInt
 
+/** Historic short-session threshold (minutes). No longer gates the floor (applies at every length since 4 Dec 2026). 25 per the SHSVL floor sweep (4 Dec 2026, release spec v1 item 3; 28 also tested safe; model-only). */
+const val SHORT_SESSION_MINUTES = 25
+
 data class SrsCardProjection(
     val orderedSrs: List<PrioritizedSrsCard>,
     val dueCount: Int,
@@ -21,8 +24,31 @@ fun prioritizeSrsCards(
     now: Long,
     vocabularyRanker: VocabularyFrequencyRanker?,
     learningObservations: List<LearningObservationEntity>,
-    unresolvedMistakes: List<MistakeLedgerEntity>
+    unresolvedMistakes: List<MistakeLedgerEntity>,
+    // 3 Dec 2026, Instinct: the due-cliff follows the learner's target retention
+    // (was hardcoded 0.90 — a learner targeting 0.85 saw no change in due cards).
+    targetRetention: Float = 0.90f,
+    // Short-session mode (SHSVL release spec v1 items 3+4, 4 Dec 2026, Instinct;
+    // model-only, OFF unless shortSessionRecallFloor is set): when the planned
+    // session is under [SHORT_SESSION_MINUTES], scheduled cards rank by recall
+    // ASCENDING (nearly-lost first - the card closest to the floor has the
+    // highest marginal value; matches VocabSrsSlice NEARLY_LOST_FIRST, the only
+    // winning arm in the model) and cards below the floor defer to the end.
+    // New-card introductions keep their middle tier.
+    plannedSessionMinutes: Int? = null,
+    shortSessionRecallFloor: Float? = null
 ): SrsCardProjection {
+        val retentionCliff = targetRetention.coerceIn(0.72f, 0.97f)
+        // Short-session mode (SHSVL release spec v1 items 3+4, 4 Dec 2026,
+        // Instinct; model-only, OFF unless the floor parameter is set): sessions
+        // under SHORT_SESSION_MINUTES rank scheduled cards nearly-lost-first and
+        // defer below-floor cards to the end. This OVERRIDES the reviewPriorityTier
+        // sort on purpose - the spec's ordering replaces it for short sessions.
+        val shortSessionFloorPct = shortSessionRecallFloor
+            // 4 Dec 2026, Instinct: the floor applies at EVERY session length (sim: the
+            // 25-minute gate lost to today's scheduler at 25-30 min). plannedSessionMinutes is
+            // kept for callers but no longer gates anything.
+            ?.let { (it * 100f).roundToInt().coerceIn(0, 100) }
         val srsMap = srsStates.associateBy { it.cardId }
         val pillarSnapMap = snapshots.associateBy { it.pillar }
 
@@ -32,7 +58,7 @@ fun prioritizeSrsCards(
             val retrievability = PsychometricMathEngine.computeCustomSrsRetrievability(st, now)
             val retrievabilityPct = (retrievability * 100f).roundToInt().coerceIn(5, 100)
             val srsUrgency = PsychometricMathEngine.computeCustomSrsUrgency(st, retrievability)
-            val isDue = st == null || st.nextReviewAt <= now || retrievability <= 0.90f
+            val isDue = st == null || st.nextReviewAt <= now || retrievability <= retentionCliff
 
             val pillarRoi = snap?.roiScore ?: 20f
             val aiBoost = if (card.isAiGenerated) 24f else 0f
@@ -56,7 +82,7 @@ fun prioritizeSrsCards(
             // to new cards let high-ROI-pillar introductions leapfrog due reviews of
             // a lower-ROI pillar (caught by SavedWordSessionInjectionTest), and an
             // exact-48 tie would have kept a new card ahead by list order.
-            val scheduledAndDue = st != null && (st.nextReviewAt <= now || retrievability <= 0.90f)
+            val scheduledAndDue = st != null && (st.nextReviewAt <= now || retrievability <= retentionCliff)
             val priority = when {
                 scheduledAndDue -> 1000f + srsUrgency + pillarRoi * 0.78f + aiBoost + vitalBoost
                 st == null -> 38f + freqBoost + collocationBoost
@@ -68,7 +94,7 @@ fun prioritizeSrsCards(
                 (st?.lapses ?: 0) >= 2 || (st != null && retrievabilityPct < 75) -> "Retention Rescue ($retrievabilityPct% R)"
                 snap?.isParetoVital20 == true -> "80/20 Vital ($retrievabilityPct% R)"
                 st == null -> "High-Yield C1"
-                isDue -> "90%-Cliff Due ($retrievabilityPct% R)"
+                isDue -> "${(retentionCliff * 100f).roundToInt()}%-Cliff Due ($retrievabilityPct% R)"
                 else -> "Stabil ($retrievabilityPct% R)"
             }
             val masteryStage = com.example.domain.vocabulary.VocabularyMasteryPolicy.stage(card.id, learningObservations, now)
@@ -89,7 +115,22 @@ fun prioritizeSrsCards(
                     masteryStage
                 )
             )
-        }.sortedWith(compareBy<PrioritizedSrsCard> { it.reviewPriorityTier }.thenByDescending { it.priorityScore })
+        }.sortedWith(
+            if (shortSessionFloorPct == null) {
+                compareBy<PrioritizedSrsCard> { it.reviewPriorityTier }.thenByDescending { it.priorityScore }
+            } else {
+                // Nearly-lost-first (VocabSrsSlice NEARLY_LOST_FIRST): scheduled
+                // cards ascending by recall, then new introductions, then the
+                // deferred below-floor tail, ascending there too.
+                compareBy<PrioritizedSrsCard> {
+                    when {
+                        it.state != null && it.retrievabilityPercent < shortSessionFloorPct -> 2
+                        it.state != null -> 0
+                        else -> 1
+                    }
+                }.thenBy { it.retrievabilityPercent }
+            }
+        )
 
         val dueCount = orderedSrs.count { it.isDue }
         // Display split (26 Nov 2026): genuinely due reviews (SRS row exists) vs
