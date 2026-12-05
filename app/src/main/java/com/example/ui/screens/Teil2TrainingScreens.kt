@@ -87,13 +87,14 @@ private fun T2Input(value: String, placeholder: String, tag: String, minHeight: 
 
 @Composable
 private fun T2Page(backTag: String, onBack: () -> Unit, content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) {
-    ImmersiveBackdrop(accent = SkillAccent.Schreiben) {
+    // Dots draws nothing: the Waves bars must not show through between panels.
+    ImmersiveBackdrop(accent = SkillAccent.Schreiben, decor = com.example.ui.ds.HeroDecor.Dots) {
         Column(
             Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().imePadding()
-                .verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(top = 8.dp, bottom = 32.dp),
+                .verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(top = 16.dp, bottom = 32.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            AppButton("Zurück", onBack, Modifier, AppButtonStyle.Secondary, tag = backTag)
+            com.example.ui.ds.DsBackAction(text = "Zurück", onClick = onBack, testTag = backTag)
             content()
         }
     }
