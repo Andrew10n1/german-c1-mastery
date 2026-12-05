@@ -561,36 +561,18 @@ private fun ArticleReaderBody(
                                     lineHeight = bodyStyle.lineHeight * 1.15f * textScale,
                                     fontWeight = FontWeight.Medium
                                 )
-                                Row(
+                                // 5 Dec 2026 (worker 3, audit D17): the separate drop-cap letter sat off the
+                                // baseline of the lines beside it, so the lede is one continuous tappable text.
+                                TappableGermanText(
+                                    text = lede,
+                                    onWordTapped = tap,
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .onGloballyPositioned { recordParagraphBounds(0, it) },
-                                    verticalAlignment = Alignment.Top
-                                ) {
-                                    Text(
-                                        text = lede.first().uppercase(),
-                                        style = ledeStyle.copy(
-                                            fontSize = bodyStyle.fontSize * 3.2f * textScale,
-                                            fontWeight = FontWeight.Bold,
-                                            lineHeight = bodyStyle.fontSize * 3.2f * textScale
-                                        ),
-                                        color = accent,
-                                        modifier = Modifier
-                                            .padding(end = DsSpace.sm)
-                                            .clickable { tap(firstWord, lede) }
-                                            .semantics { contentDescription = "Wort erklären: $firstWord" }
-                                            .testTag("article_drop_cap")
-                                    )
-                                    TappableGermanText(
-                                        text = ledeBody,
-                                        onWordTapped = tap,
-                                        modifier = Modifier
-                                            .weight(1f)
-                                            .testTag("article_lede"),
-                                        style = ledeStyle,
-                                        color = palette.textPrimary
-                                    )
-                                }
+                                        .onGloballyPositioned { recordParagraphBounds(0, it) }
+                                        .testTag("article_lede"),
+                                    style = ledeStyle,
+                                    color = palette.textPrimary
+                                )
                             }
                             // Annotated-reader flow: continuous prose, no card chrome.
                             // Each paragraph carries a thin margin rail (the annotation

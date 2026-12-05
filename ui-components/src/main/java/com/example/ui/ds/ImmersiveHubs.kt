@@ -66,7 +66,7 @@ import kotlin.math.sin
  */
 object HubAccent {
     /** Coach: calm indigo, guidance. */
-    val Coach = SkillAccent(Color(0xFF1F2F9E), Color(0xFF4F6BFF), Color(0xFFAFC0FF))
+    val Coach = SkillAccent(Color(0xFF3B2FB8), Color(0xFF8B5CF6), Color(0xFFC4B5FD))
     /** Üben: steel teal, focus. */
     val Ueben = SkillAccent(Color(0xFF0A5A66), Color(0xFF14A3B8), Color(0xFF8FE6F2))
     /** Wortschatz: green, growth. */
@@ -76,9 +76,9 @@ object HubAccent {
     /** Sprechen: rose, voice. */
     val Sprechen = SkillAccent.Sprechen
     /** Werkzeuge: slate blue, instruments. */
-    val Werkzeuge = SkillAccent(Color(0xFF243B6B), Color(0xFF4A78D6), Color(0xFFB3CCFF))
+    val Werkzeuge = SkillAccent(Color(0xFF0B5E70), Color(0xFF1AA6C4), Color(0xFF7DE3F4))
     /** Fehler-Journal: crimson-rose, patterns. */
-    val Journal = SkillAccent(Color(0xFF7A1D44), Color(0xFFD0406F), Color(0xFFF7A8C4))
+    val Journal = SkillAccent(Color(0xFFA11C5A), Color(0xFFE0488F), Color(0xFFF9A8D4))
 }
 
 enum class HubSceneKind { Coach, Ueben, Wortschatz, Grammatik, Sprechen, Werkzeuge, Journal, Ladder, Forecast, Brief, Diktat, Progress, Roadmap }
@@ -101,7 +101,7 @@ fun HubScene(kind: HubSceneKind, accent: SkillAccent, modifier: Modifier = Modif
         val w = size.width; val h = size.height
         val c = Offset(w / 2f, h / 2f)
         val u = minOf(w, h)
-        drawCircle(Brush.radialGradient(listOf(accent.bright.copy(alpha = 0.20f), Color.Transparent), center = c, radius = u * 0.9f), radius = u * 0.9f, center = c)
+        drawCircle(Brush.radialGradient(listOf(accent.bright.copy(alpha = 0.08f), Color.Transparent), center = c, radius = u * 0.9f), radius = u * 0.9f, center = c)
         when (kind) {
             HubSceneKind.Coach -> coachScene(accent, clock, w, h)
             HubSceneKind.Ueben -> uebenScene(accent, clock, c, u)
@@ -372,8 +372,8 @@ fun ImmersiveHubHeader(
 @Composable
 private fun HubBackdrop(accent: SkillAccent, modifier: Modifier = Modifier) {
     Canvas(modifier.fillMaxSize().background(Immersive.Base)) {
-        drawRect(Brush.verticalGradient(listOf(accent.deep.copy(alpha = 0.95f), Immersive.Base), startY = 0f, endY = size.height * 0.85f))
+        drawRect(Brush.verticalGradient(listOf(accent.deep.copy(alpha = 0.55f), Immersive.Base), startY = 0f, endY = size.height * 0.45f))
         val c1 = Offset(size.width * 0.85f, size.height * 0.10f)
-        drawCircle(Brush.radialGradient(listOf(accent.bright.copy(alpha = 0.50f), Color.Transparent), center = c1, radius = size.width * 0.9f), radius = size.width * 0.9f, center = c1)
+        drawCircle(Brush.radialGradient(listOf(accent.bright.copy(alpha = 0.16f), Color.Transparent), center = c1, radius = size.width * 0.9f), radius = size.width * 0.9f, center = c1)
     }
 }

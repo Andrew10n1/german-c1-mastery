@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -65,6 +66,7 @@ fun RegisterLeiterScreen(
             // Render ladders in pages: a short first screen keeps the tree small.
             var visibleCount by remember { mutableIntStateOf(REGISTER_PAGE_SIZE) }
             RegisterLadder.entries.take(visibleCount).forEach { entry ->
+                var showDetails by remember(entry.concept) { mutableStateOf(false) }
                 GlassPanel {
                     Text(
                         text = entry.concept.uppercase(),
@@ -79,8 +81,8 @@ fun RegisterLeiterScreen(
                         ) {
                             Text(
                                 text = registerLevelLabel(level),
-                                style = MaterialTheme.typography.labelSmall,
-                                color = DaylightColors.Ivory.copy(alpha = 0.86f),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = DaylightColors.Ivory.copy(alpha = 0.78f),
                                 modifier = Modifier.weight(0.38f),
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
@@ -96,12 +98,22 @@ fun RegisterLeiterScreen(
                         }
                     }
                     Text(
-                        text = entry.note,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = DaylightColors.Ivory.copy(alpha = 0.92f),
-                        maxLines = 4,
-                        overflow = TextOverflow.Ellipsis,
+                        text = if (showDetails) "Details ausblenden" else "Details",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = DaylightColors.Cream,
+                        modifier = Modifier
+                            .heightIn(min = 48.dp)
+                            .clickable { showDetails = !showDetails }
+                            .wrapContentHeight(Alignment.CenterVertically)
+                            .testTag("register-details-toggle"),
                     )
+                    if (showDetails) {
+                        Text(
+                            text = entry.note,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = DaylightColors.Ivory.copy(alpha = 0.92f),
+                        )
+                    }
                 }
             }
             if (visibleCount < RegisterLadder.entries.size) {
@@ -122,7 +134,7 @@ fun RegisterLeiterScreen(
         Text(
             text = RegisterLadder.CONTENT_REVIEW_NOTE,
             style = MaterialTheme.typography.bodySmall,
-            color = DaylightColors.Ivory.copy(alpha = 0.55f),
+            color = DaylightColors.Ivory.copy(alpha = 0.72f),
             modifier = Modifier.testTag("register-review-note"),
         )
     }

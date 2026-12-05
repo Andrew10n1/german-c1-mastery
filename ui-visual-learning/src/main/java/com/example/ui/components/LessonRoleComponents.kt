@@ -1,5 +1,8 @@
 package com.example.ui.components
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -11,6 +14,8 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -286,13 +291,23 @@ fun InteractiveExercise(
                         picked -> " · DEINE ANTWORT"
                         else -> ""
                     }
-                    Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text(
-                            "${('A'.code + index).toChar()}$status",
-                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                            color = palette.textPrimary
-                        )
-                        Text(option, style = MaterialTheme.typography.bodyLarge, color = palette.textPrimary)
+                    Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text(
+                                "${('A'.code + index).toChar()}$status",
+                                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                                color = palette.textPrimary
+                            )
+                            Text(option, style = MaterialTheme.typography.bodyLarge, color = palette.textPrimary)
+                        }
+                        if (answered && (isCorrect || picked)) {
+                            androidx.compose.material3.Icon(
+                                if (isCorrect) Icons.Rounded.Check else Icons.Rounded.Close,
+                                contentDescription = if (isCorrect) "Richtig" else "Nicht richtig",
+                                tint = palette.textPrimary,
+                                modifier = Modifier.padding(start = 10.dp).size(22.dp)
+                            )
+                        }
                     }
                 } else {
                     val displayOption = when {
@@ -300,8 +315,23 @@ fun InteractiveExercise(
                         showOutcomeIcons && answered && picked -> "✗ $option"
                         else -> option
                     }
-                    Box(Modifier.padding(horizontal = 14.dp, vertical = 12.dp), contentAlignment = Alignment.CenterStart) {
-                        Text(displayOption, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                    Row(Modifier.padding(horizontal = 14.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text(displayOption, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary, modifier = Modifier.weight(1f))
+                        // State is never colour alone: icon plus a short word on the answered rows.
+                        if (answered && (isCorrect || picked)) {
+                            androidx.compose.material3.Icon(
+                                if (isCorrect) Icons.Rounded.Check else Icons.Rounded.Close,
+                                contentDescription = null,
+                                tint = palette.textPrimary,
+                                modifier = Modifier.padding(start = 10.dp).size(18.dp)
+                            )
+                            Text(
+                                if (isCorrect) "Richtig" else "Nicht richtig",
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                color = palette.textPrimary,
+                                modifier = Modifier.padding(start = 4.dp)
+                            )
+                        }
                     }
                 }
             }
@@ -315,12 +345,10 @@ fun InteractiveExercise(
             )
         }
         if (answered && selectedIndex != correctIndex && onRetry != null) {
-            OutlinedButton(
-                onClick = onRetry,
-                modifier = Modifier.heightIn(min = 48.dp)
-            ) {
-                Text("Noch einmal versuchen", maxLines = 1, overflow = TextOverflow.Ellipsis)
-            }
+            com.example.ui.ds.AppButton(
+                "Noch einmal versuchen", onRetry, Modifier.heightIn(min = 48.dp),
+                com.example.ui.ds.AppButtonStyle.Secondary, fullWidth = false
+            )
         }
         if (footer != null) {
             footer()

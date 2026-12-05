@@ -158,7 +158,7 @@ internal fun AdaptiveProductionPracticeCard(
                 color = pillarColor
             )
             // No type token (28 Nov 2026): 22.sp/28.sp matches headlineMedium except letterSpacing (-0.1 vs -0.25sp); left as an override rather than silently changing spacing.
-            Text(prompt.titleDe, style = DsArticleTitle.copy(fontSize = 22.sp, lineHeight = 28.sp), color = palette.imprintStageText)
+            Text(prompt.titleDe, style = DsArticleTitle.copy(fontSize = 22.sp, lineHeight = 28.sp, hyphens = androidx.compose.ui.text.style.Hyphens.Auto, lineBreak = androidx.compose.ui.text.style.LineBreak.Heading), color = palette.imprintStageText)
             Text(prompt.instructionDe, style = DsReadingBodyCompact, color = palette.textPrimary)
             if (prompt.contextDe.isNotBlank()) {
                 Row(

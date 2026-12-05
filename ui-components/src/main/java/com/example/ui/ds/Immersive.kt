@@ -81,7 +81,7 @@ fun Modifier.pressScale(onClick: () -> Unit): Modifier = composed {
 fun ImmersiveBackdrop(accent: SkillAccent, modifier: Modifier = Modifier, decor: HeroDecor = HeroDecor.Waves, content: @Composable () -> Unit) {
     Box(modifier.fillMaxSize().background(Immersive.Base)) {
         Canvas(Modifier.fillMaxSize()) {
-            drawRect(Brush.verticalGradient(listOf(accent.deep.copy(alpha = 0.95f), Immersive.Base), startY = 0f, endY = size.height * 0.85f))
+            drawRect(Brush.verticalGradient(listOf(accent.deep.copy(alpha = 0.55f), Immersive.Base), startY = 0f, endY = size.height * 0.5f))
             drawCircle(Brush.radialGradient(listOf(accent.bright.copy(alpha = 0.26f), Color.Transparent), center = Offset(size.width * 0.85f, size.height * 0.10f), radius = size.width * 0.9f), radius = size.width * 0.9f, center = Offset(size.width * 0.85f, size.height * 0.10f))
             drawCircle(Brush.radialGradient(listOf(accent.glow.copy(alpha = 0.08f), Color.Transparent), center = Offset(size.width * 0.05f, size.height * 0.62f), radius = size.width * 0.8f), radius = size.width * 0.8f, center = Offset(size.width * 0.05f, size.height * 0.62f))
             when (decor) {

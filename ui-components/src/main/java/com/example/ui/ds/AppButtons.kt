@@ -44,7 +44,7 @@ import androidx.compose.ui.unit.sp
  *
  * Primary: 56dp, 18dp radius, white to lavender gradient, sheen, 1dp gradient border, trailing icon.
  * Secondary: 52dp, 16dp radius, translucent fill with a hairline edge, white label.
- * Tertiary: 44dp, no fill, quiet label that gets a faint wash while pressed.
+ * Tertiary: 48dp, no fill, quiet label that gets a faint wash while pressed.
  * All: pressed state (scale 0.98 plus a tone shift), optional leading icon, disabled at 40%.
  * ImmersiveButton, BeatPrimary, BeatGhost and DsButton delegate here, so the whole app follows.
  */
@@ -72,7 +72,7 @@ fun AppButton(
     val scale by animateFloatAsState(if (pressed && enabled) 0.98f else 1f, label = "app_button_press")
     val radius = when (style) { AppButtonStyle.Primary -> 18.dp; AppButtonStyle.Secondary -> 16.dp; AppButtonStyle.Tertiary -> 14.dp }
     val shape = RoundedCornerShape(radius)
-    val minHeight = when (style) { AppButtonStyle.Primary -> 56.dp; AppButtonStyle.Secondary -> 52.dp; AppButtonStyle.Tertiary -> 44.dp }
+    val minHeight = when (style) { AppButtonStyle.Primary -> 56.dp; AppButtonStyle.Secondary -> 52.dp; AppButtonStyle.Tertiary -> 48.dp }
     val labelColor = when (style) { AppButtonStyle.Primary -> Color(0xFF14183A); AppButtonStyle.Secondary -> Color.White; AppButtonStyle.Tertiary -> Color.White.copy(alpha = 0.78f) }
     val fill: Brush = when (style) {
         AppButtonStyle.Primary -> if (pressed) Brush.verticalGradient(listOf(Color(0xFFDCD8F7), Color(0xFFC9C4EE)))

@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -387,47 +388,45 @@ fun DsStateView(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(DsSpace.lg),
+            .padding(horizontal = DsSpace.xl, vertical = DsSpace.xxl),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
     ) {
-        if (visual != null) visual() else Text(
-            text = when (kind) {
-                DsStateKind.EMPTY -> "· · ·"
-                DsStateKind.OFFLINE -> "— ⟶"
-                DsStateKind.ERROR -> "!"
-                DsStateKind.SUCCESS -> "✓"
-                DsStateKind.ACHIEVEMENT -> "★"
-            },
-            style = MaterialTheme.typography.titleLarge,
-            color = palette.accentFor(
-                when (kind) {
-                    DsStateKind.ERROR -> DsMood.DANGER
-                    DsStateKind.SUCCESS -> DsMood.SUCCESS
-                    DsStateKind.ACHIEVEMENT -> DsMood.GOLD
-                    else -> DsMood.NEUTRAL
-                }
-            ),
-            textAlign = TextAlign.Center,
-            // Decorative glyph (P2-8): hidden from TalkBack so it does not
-            // announce punctuation ("Ausrufezeichen", "Stern").
-            modifier = Modifier.clearAndSetSemantics { }
+        // Restraint pass (5 Dec 2026, worker 4, UNCOMPILED): the typographic glyph
+        // ("· · ·", "!", "✓", "★") is replaced by one short hairline rule in the kind's hue.
+        if (visual != null) visual() else androidx.compose.foundation.layout.Box(
+            modifier = Modifier
+                .padding(bottom = DsSpace.sm)
+                .width(28.dp)
+                .height(2.dp)
+                .background(
+                    palette.accentFor(
+                        when (kind) {
+                            DsStateKind.ERROR -> DsMood.DANGER
+                            DsStateKind.SUCCESS -> DsMood.SUCCESS
+                            DsStateKind.ACHIEVEMENT -> DsMood.PRIMARY
+                            else -> DsMood.NEUTRAL
+                        }
+                    ),
+                    androidx.compose.foundation.shape.RoundedCornerShape(1.dp)
+                )
+                .clearAndSetSemantics { }
         )
         Text(
             text = title,
-            style = MaterialTheme.typography.titleMedium,
+            style = MaterialTheme.typography.titleLarge.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold),
             color = palette.textPrimary,
             textAlign = TextAlign.Center,
             modifier = Modifier.semantics { heading() }
         )
         if (body.isNotBlank()) Text(
             text = body,
-            style = MaterialTheme.typography.bodySmall,
+            style = MaterialTheme.typography.bodyMedium,
             color = palette.textSecondary,
             textAlign = TextAlign.Center
         )
         if (actionLabel != null && onAction != null) {
-            DsGhostAction(text = actionLabel, onClick = onAction)
+            DsButton(text = actionLabel, onClick = onAction, tone = DsButtonTone.Chip, modifier = Modifier.padding(top = DsSpace.sm))
         }
     }
 }

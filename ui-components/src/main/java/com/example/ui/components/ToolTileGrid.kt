@@ -1,6 +1,7 @@
 package com.example.ui.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.shape.CircleShape
@@ -47,39 +48,34 @@ fun ToolTileGrid(
     modifier: Modifier = Modifier,
     columns: Int = 2,
 ) {
-    val accents = listOf(SkillAccent.Hoeren, SkillAccent.Schreiben, SkillAccent.Lesen, SkillAccent.Sprechen)
-    var index = 0
+    // 5 Dec 2026 (worker 3, audit D2): one accent for every tile (violet), neutral surface, hairline border.
+    val accent = SkillAccent.Schreiben
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         tiles.chunked(columns).forEach { rowTiles ->
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 rowTiles.forEach { tile ->
-                    val accent = accents[index % accents.size]
-                    index += 1
-                    val shape = RoundedCornerShape(26.dp)
+                    val shape = RoundedCornerShape(18.dp)
                     Box(
                         modifier = Modifier
                             .weight(1f)
-                            .heightIn(min = 132.dp)
+                            .heightIn(min = 104.dp)
                             .clip(shape)
-                            .background(Brush.linearGradient(listOf(accent.bright.copy(alpha = 0.55f), accent.deep.copy(alpha = 0.92f))))
+                            .background(Color.White.copy(alpha = 0.06f))
+                            .border(1.dp, Color.White.copy(alpha = 0.12f), shape)
                             .pressScale { onClick(tile) }
                             .testTag(tile.tag),
                     ) {
-                        Canvas(Modifier.matchParentSize()) {
-                            drawCircle(accent.glow.copy(alpha = 0.22f), radius = size.width * 0.55f, center = Offset(size.width * 0.95f, -size.height * 0.05f))
-                            drawCircle(Color.White.copy(alpha = 0.07f), radius = size.width * 0.30f, center = Offset(size.width * 0.1f, size.height * 1.05f))
-                        }
-                        Column(Modifier.padding(horizontal = 12.dp, vertical = 16.dp), verticalArrangement = Arrangement.SpaceBetween) {
+                        Column(Modifier.padding(horizontal = 16.dp, vertical = 16.dp), verticalArrangement = Arrangement.SpaceBetween) {
                             Box(
-                                Modifier.size(40.dp),
-                                contentAlignment = Alignment.Center,
+                                Modifier.size(28.dp),
+                                contentAlignment = Alignment.CenterStart,
                             ) {
-                                Icon(tile.icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(26.dp))
+                                Icon(tile.icon, contentDescription = null, tint = accent.glow, modifier = Modifier.size(22.dp))
                             }
                             Spacer(Modifier.size(14.dp))
                             Text(
                                 text = tile.label,
-                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.ExtraBold, fontSize = 13.sp, lineHeight = 17.sp),
+                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold, fontSize = 14.sp, lineHeight = 17.sp),
                                 color = Color.White,
                                 maxLines = 2,
                                 softWrap = true,

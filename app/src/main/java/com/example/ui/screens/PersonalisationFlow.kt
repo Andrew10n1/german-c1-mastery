@@ -272,129 +272,67 @@ private fun MixLight(
     onWeight: (String, Int) -> Unit,
     onNext: () -> Unit
 ) {
+    // 5 Dec 2026 (worker 3, audit D1; UNCOMPILED): the floating light orbs are gone. Each chosen field is one
+    // editorial row: serif name, the weight word, and a three-step control (Leise, Mittel, Stark).
     val b = PaletteB
-    val t = rememberInfiniteTransition(label = "mix_sweep")
-    val sweep by t.animateFloat(
-        initialValue = -0.2f, targetValue = 1.2f,
-        animationSpec = infiniteRepeatable(tween(9_000, easing = LinearEasing), RepeatMode.Restart),
-        label = "sweep"
-    )
-    val n = chosen.size.coerceAtLeast(1)
-    Box(Modifier.fillMaxSize().testTag("flow_mix")) {
-        BoxWithConstraints(Modifier.fillMaxSize()) {
-            val wPx = with(LocalDensity.current) { maxWidth.toPx() }
-            val hPx = with(LocalDensity.current) { maxHeight.toPx() }
-            chosen.forEachIndexed { i, o ->
-                val w = (weights[o.id] ?: 50).coerceIn(0, 100) / 100f
-                val cx = if (i % 2 == 0) 0.3f else 0.7f
-                val cy = 0.3f + 0.5f * (i + 0.5f) / n
-                Box(
-                    Modifier
-                        .fillMaxSize()
-                        .alpha(0.4f + 0.6f * w)
-                        .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
-                        .drawWithContent {
-                            drawContent()
-                            drawRect(
-                                brush = Brush.radialGradient(
-                                    0f to Color.Black, 1f to Color.Transparent,
-                                    center = Offset(size.width * cx, size.height * cy),
-                                    radius = size.height * (0.5f + 0.2f * w)
-                                ),
-                                blendMode = BlendMode.DstIn
-                            )
-                        }
-                ) {
-                    DaylightPhoto(
-                        imageRes = o.photo,
-                        focusY = if (i % 2 == 0) 0.35f else 0.65f,
-                        wash = listOf(0f to b.BgMid, 1f to b.BgTop),
-                        scrim = listOf(0f to b.BgBase.copy(alpha = 0.1f), 1f to b.BgBase.copy(alpha = 0.45f)),
-                        modifier = Modifier.fillMaxSize()
-                    )
-                }
+    val steps = listOf("Leise" to 25, "Mittel" to 55, "Stark" to 85)
+    Box(Modifier.fillMaxSize().background(b.BgBase).testTag("flow_mix")) {
+        Column(
+            Modifier.align(Alignment.TopStart).fillMaxWidth().padding(start = 24.dp, top = 72.dp, end = 24.dp, bottom = 96.dp),
+            verticalArrangement = Arrangement.spacedBy(20.dp)
+        ) {
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text("THEMEN GEWICHTEN", style = DaylightLabel, color = b.TextSecondary)
+                Text("Wie viel davon in deinem Tag?", style = daylightSerif(34.sp), color = b.TextPrimary)
             }
-            // Slow light sweep over the merged picture.
-            Box(
-                Modifier.fillMaxSize().drawBehind {
-                    drawRect(
-                        Brush.radialGradient(
-                            listOf(b.TextPrimary.copy(alpha = 0.10f), Color.Transparent),
-                            center = Offset(size.width * sweep, size.height * 0.5f),
-                            radius = size.width * 0.6f
-                        )
-                    )
-                }
-            )
-            Box(
-                Modifier.fillMaxSize().background(
-                    Brush.verticalGradient(0f to b.BgBase.copy(alpha = 0.7f), 0.28f to Color.Transparent, 0.72f to Color.Transparent, 1f to b.BgBase)
-                )
-            )
-            chosen.forEachIndexed { i, o ->
+            chosen.forEach { o ->
                 val w = (weights[o.id] ?: 50).coerceIn(0, 100)
-                val cx = if (i % 2 == 0) 0.3f else 0.7f
-                val cy = 0.3f + 0.5f * (i + 0.5f) / n
-                val nodeDp = 20 + (w * 28 / 100)
-                val boxPx = with(LocalDensity.current) { 96.dp.toPx() }
-                Box(
+                val current = steps.minByOrNull { kotlin.math.abs(it.second - w) }?.first
+                Column(
                     Modifier
-                        .offset { IntOffset((wPx * cx - boxPx / 2).roundToInt(), (hPx * cy - boxPx / 2).roundToInt()) }
-                        .size(96.dp)
-                        .pointerInput(o.id) {
-                            detectVerticalDragGestures { change, dy ->
-                                change.consume()
-                                val cur = (weights[o.id] ?: 50)
-                                onWeight(o.id, (cur - dy / hPx * 220f).roundToInt().coerceIn(0, 100))
-                            }
-                        }
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(20.dp))
+                        .background(Color.White.copy(alpha = 0.06f))
+                        .padding(horizontal = 18.dp, vertical = 16.dp)
                         .semantics {
-                            role = Role.Button
                             contentDescription = "${o.label}, ${weightWord(w)}"
                             stateDescription = weightWord(w)
-                            customActions = listOf(
-                                CustomAccessibilityAction("Heller") { onWeight(o.id, (w + 20).coerceAtMost(100)); true },
-                                CustomAccessibilityAction("Leiser") { onWeight(o.id, (w - 20).coerceAtLeast(0)); true }
-                            )
                         }
                         .testTag("mix_node_${o.id}"),
-                    contentAlignment = Alignment.Center
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    Box(
-                        Modifier
-                            .size(nodeDp.dp)
-                            .drawBehind {
-                                drawCircle(
-                                    Brush.radialGradient(
-                                        listOf(b.GlowLavender.copy(alpha = 0.35f + 0.5f * w / 100f), Color.Transparent),
-                                        radius = size.minDimension * 1.8f
-                                    ),
-                                    radius = size.minDimension * 1.8f
+                    Text(o.label, style = daylightSerif(24.sp), color = b.TextPrimary)
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                        steps.forEach { (name, value) ->
+                            val on = name == current
+                            Box(
+                                Modifier
+                                    .weight(1f)
+                                    .heightIn(min = 44.dp)
+                                    .clip(RoundedCornerShape(12.dp))
+                                    .background(if (on) b.AccentVioletLight else Color.White.copy(alpha = 0.08f))
+                                    .clickable(role = Role.RadioButton) { onWeight(o.id, value) }
+                                    .testTag("mix_${o.id}_$name"),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    name,
+                                    style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 14.sp, fontWeight = FontWeight.SemiBold),
+                                    color = if (on) b.BgBase else b.TextPrimary
                                 )
                             }
-                            .clip(CircleShape)
-                            .background(b.TextPrimary)
-                    )
-                }
-                Column(
-                    Modifier.offset { IntOffset(((wPx * cx) - (if (i % 2 == 0) 0f else wPx * 0.28f)).roundToInt().coerceAtLeast(0), (hPx * cy + boxPx * 0.5f).roundToInt()) }
-                ) {
-                    Text(o.label, style = daylightSerif((22 + w * 10 / 100).sp), color = b.TextPrimary)
-                    Text(weightWord(w).uppercase(), style = DaylightLabel, color = b.TextSecondary.copy(alpha = 0.8f))
+                        }
+                    }
                 }
             }
-        }
-        Column(Modifier.align(Alignment.TopStart).padding(start = 24.dp, top = 72.dp, end = 24.dp)) {
-            Text("Zieh das", style = daylightSerif(40.sp), color = b.TextPrimary)
-            Text("Licht.", style = daylightSerif(40.sp, italic = true), color = b.AccentVioletLight)
         }
         Row(
             Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(horizontal = 24.dp, vertical = 28.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                "HELLER = HÄUFIGER IN DEINEM TAG", style = DaylightLabel,
-                color = b.TextSecondary.copy(alpha = 0.7f), modifier = Modifier.weight(1f).padding(end = 16.dp)
+                "STARK = HÄUFIGER IN DEINEM TAG", style = DaylightLabel,
+                color = b.TextSecondary, modifier = Modifier.weight(1f).padding(end = 16.dp)
             )
             FlowButton("Weiter", onNext, "mix_next", Modifier.width(150.dp))
         }
