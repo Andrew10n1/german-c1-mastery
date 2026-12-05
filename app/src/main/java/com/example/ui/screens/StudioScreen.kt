@@ -153,24 +153,27 @@ fun StudioScreen(
                     modifier = Modifier.align(Alignment.TopEnd).offset(x = (-12).dp, y = 38.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    com.example.ui.ds.AppButton(
-                        text = "Coach",
-                        onClick = onOpenCoach,
-                        style = com.example.ui.ds.AppButtonStyle.Tertiary,
-                        fullWidth = false,
-                        tag = "studio_tool_coach"
-                    )
-                    com.example.ui.ds.AppButton(
-                        text = "Profil",
-                        onClick = onOpenProfile,
-                        style = com.example.ui.ds.AppButtonStyle.Tertiary,
-                        fullWidth = false,
-                        tag = "studio_tool_profile"
-                    )
+                    Box(Modifier.padding(start = 8.dp).clip(RoundedCornerShape(16.dp)).background(Color(0xFF0B1020).copy(alpha = 0.82f))) {
+                        com.example.ui.ds.AppButton(
+                            text = "Coach",
+                            onClick = onOpenCoach,
+                            style = com.example.ui.ds.AppButtonStyle.Secondary,
+                            fullWidth = false,
+                            tag = "studio_tool_coach"
+                        )
+                    }
+                    Box(Modifier.padding(start = 8.dp).clip(RoundedCornerShape(16.dp)).background(Color(0xFF0B1020).copy(alpha = 0.82f))) {
+                        com.example.ui.ds.AppButton(
+                            text = "Profil",
+                            onClick = onOpenProfile,
+                            style = com.example.ui.ds.AppButtonStyle.Secondary,
+                            fullWidth = false,
+                            tag = "studio_tool_profile"
+                        )
+                    }
                 }
             }
             Column(modifier = Modifier.padding(horizontal = 18.dp)) {
-                StudioOrbitScene(modifier = Modifier.fillMaxWidth().height(150.dp), backdrop = false)
                 Text(
                     text = "DEIN LERNWERKZEUG",
                     style = DaylightLabel,
