@@ -152,7 +152,7 @@ fun AppButton(
             IconChip(icon, labelColor)
             Spacer(Modifier.width(10.dp))
         }
-        Text(text, style = label, color = labelColor, maxLines = if (text.contains(' ')) 2 else 1, softWrap = text.contains(' '), textAlign = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.weight(1f, fill = false))
+        Text(text, style = label, color = labelColor, maxLines = if (text.contains(' ')) 2 else 1, softWrap = text.contains(' '), textAlign = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.weight(1f, fill = fullWidth))
         if (trailingIcon != null) {
             Spacer(Modifier.width(12.dp))
             IconChip(trailingIcon, labelColor)
