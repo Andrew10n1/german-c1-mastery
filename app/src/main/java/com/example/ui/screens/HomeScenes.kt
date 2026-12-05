@@ -123,8 +123,17 @@ fun StudioOrbitScene(modifier: Modifier = Modifier, backdrop: Boolean = true, ph
             val ink = acc.deep
             when (i) {
                 0 -> { // Lesen: open page
-                    drawRoundRect(ink, Offset(p.x - d * 0.6f, p.y - d * 0.45f), Size(d * 0.55f, d * 0.9f), CornerRadius(d * 0.1f))
-                    drawRoundRect(ink, Offset(p.x + d * 0.05f, p.y - d * 0.45f), Size(d * 0.55f, d * 0.9f), CornerRadius(d * 0.1f))
+                    // Two angled pages meeting at a spine, so the glyph reads as a book, not a pause icon.
+                    val left = androidx.compose.ui.graphics.Path().apply {
+                        moveTo(p.x - d * 0.64f, p.y - d * 0.30f); lineTo(p.x - d * 0.04f, p.y - d * 0.46f)
+                        lineTo(p.x - d * 0.04f, p.y + d * 0.50f); lineTo(p.x - d * 0.64f, p.y + d * 0.34f); close()
+                    }
+                    val right = androidx.compose.ui.graphics.Path().apply {
+                        moveTo(p.x + d * 0.64f, p.y - d * 0.30f); lineTo(p.x + d * 0.04f, p.y - d * 0.46f)
+                        lineTo(p.x + d * 0.04f, p.y + d * 0.50f); lineTo(p.x + d * 0.64f, p.y + d * 0.34f); close()
+                    }
+                    drawPath(left, ink)
+                    drawPath(right, ink)
                 }
                 1 -> { // Hören: headphone band
                     drawArc(ink, 180f, 180f, false, Offset(p.x - d * 0.55f, p.y - d * 0.6f), Size(d * 1.1f, d * 1.1f), style = Stroke(d * 0.16f, cap = StrokeCap.Round))
