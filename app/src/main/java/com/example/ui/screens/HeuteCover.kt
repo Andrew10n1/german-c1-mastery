@@ -229,6 +229,24 @@ internal fun HeuteCover(
             softWrap = false,
             modifier = Modifier.offset(x = 16.dp, y = 78.dp)
         )
+        if (coverHeight >= 700.dp) {
+            // Editorial index (5 Dec 2026, worker 3): the four skills as a quiet typographic line under
+            // the masthead. Done ones are bright, the rest dim. Real state only (skillsDoneToday).
+            Column(modifier = Modifier.offset(x = 24.dp, y = 252.dp)) {
+                Box(Modifier.width(40.dp).height(1.dp).background(Color.White.copy(alpha = 0.45f)))
+                Spacer(Modifier.height(12.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(16.dp), modifier = Modifier.clearAndSetSemantics { }) {
+                    DaylightSkill.entries.forEach { sk ->
+                        Text(
+                            text = sk.labelDe.uppercase(),
+                            style = DaylightLabel,
+                            color = if (sk in skillsDoneToday) Color.White else Color.White.copy(alpha = 0.45f),
+                            maxLines = 1
+                        )
+                    }
+                }
+            }
+        }
         DawnArcScene(
             modifier = Modifier.offset(y = 190.dp).fillMaxWidth().height(if (coverHeight < 700.dp) 200.dp else 280.dp),
             litSteps = if (nextIndex < 0) 4 else nextIndex + 1,
