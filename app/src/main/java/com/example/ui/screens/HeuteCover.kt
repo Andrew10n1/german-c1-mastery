@@ -232,17 +232,33 @@ internal fun HeuteCover(
         if (coverHeight >= 700.dp) {
             // Editorial index (5 Dec 2026, worker 3): the four skills as a quiet typographic line under
             // the masthead. Done ones are bright, the rest dim. Real state only (skillsDoneToday).
-            Column(modifier = Modifier.offset(x = 24.dp, y = 252.dp)) {
-                Box(Modifier.width(40.dp).height(1.dp).background(Color.White.copy(alpha = 0.45f)))
-                Spacer(Modifier.height(12.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(16.dp), modifier = Modifier.clearAndSetSemantics { }) {
-                    DaylightSkill.entries.forEach { sk ->
-                        Text(
-                            text = sk.labelDe.uppercase(),
-                            style = DaylightLabel,
-                            color = if (sk in skillsDoneToday) Color.White else Color.White.copy(alpha = 0.45f),
-                            maxLines = 1
-                        )
+            Column(modifier = Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp).offset(y = 248.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth().clearAndSetSemantics { }) {
+                    DaylightSkill.entries.forEachIndexed { i, sk ->
+                        val done = sk in skillsDoneToday
+                        val next = i == nextIndex
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .heightIn(min = 36.dp)
+                                .clip(RoundedCornerShape(18.dp))
+                                .background(
+                                    when {
+                                        done -> Color.White
+                                        next -> com.example.ui.ds.PaletteB.AccentVioletLight
+                                        else -> Color(0xFF0B1020).copy(alpha = 0.78f)
+                                    }
+                                ),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = sk.labelDe.uppercase(),
+                                style = DaylightLabel.copy(fontSize = 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.8.sp),
+                                color = if (done || next) com.example.ui.ds.PaletteB.InkOnLight else Color.White,
+                                maxLines = 1,
+                                softWrap = false
+                            )
+                        }
                     }
                 }
             }
@@ -266,14 +282,14 @@ internal fun HeuteCover(
             Text(
                 text = "HAMBURG · SPEICHERSTADT",
                 style = DaylightLabel,
-                color = ivory.copy(alpha = 0.8f),
+                color = ivory,
                 maxLines = 1
             )
             Spacer(Modifier.height(8.dp))
             Text(
                 text = headline,
                 style = daylightSerif(17.sp, italic = true),
-                color = ivory.copy(alpha = 0.85f),
+                color = ivory,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
@@ -299,7 +315,7 @@ internal fun HeuteCover(
                 Text(
                     text = stepLabel.uppercase(),
                     style = DaylightLabel,
-                    color = ivory.copy(alpha = 0.75f),
+                    color = ivory.copy(alpha = 0.95f),
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
