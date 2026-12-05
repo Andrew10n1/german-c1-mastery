@@ -538,5 +538,25 @@
   "processing": "consecutive sentences cut from spoken article by script; timing from Vosk small-de (Apache 2.0) matched to Wikipedia text; text unchanged",
   "modified": true,
   "audioChecked": "per Spracherkennung geprüft, nicht von Menschen angehört"
+ },
+ {
+  "id": "Apollo_1_p104",
+  "article": "Apollo_1",
+  "revid": 271096553,
+  "sentenceCount": 9,
+  "durationSec": 107.3,
+  "start": 1052.1,
+  "end": 1159.4,
+  "transcriptDe": "Für die künftigen Bordbücher entwickelte die Papierfabrik Scheufelen ein schwer entflammbares Papier. Pro Bordbuch wurden 500 Gramm Papier benötigt. Die Saturn-IB-Rakete blieb beim Brand unbeschädigt und wurde ein Jahr später für den Start von Apollo 5 verwendet. Im Vorgängerprogramm Gemini waren sämtliche Starts, ob unbemannt oder bemannt, gemeinsam durchnummeriert worden: Nach zwei unbemannten Starts erfolgte der erste bemannte Flug als Gemini 3, ebenfalls mit Grissom als Kommandant des Jungfernflugs. Für das Apollo-Programm war noch kein Nummerierungsschema festgelegt. Einerseits hatten sowohl Raumschiffe als auch Raketen Seriennummern, andererseits wurden intern meist die Raketenseriennummern (hier: SA-204; für SAturn) modifiziert (hier: AS-204 für Apollo–Saturn) als Missionsbezeichnung verwendet. Grissom, White und Chaffee reichten ein Missionsabzeichen ein, das die Bezeichnung „Apollo 1“ trug, wobei sie befürworteten, dass nur die bemannten Apollo-Missionen nummeriert werden sollten. Im Juni 1966 wurde das Abzeichen genehmigt, wobei das noch nichts darüber aussagte, unter welcher Nummer der Flug dann schließlich starten würde. Nach dem Unfall baten die drei Witwen darum, die Bezeichnung „Apollo 1“ im Andenken an die Toten keinem anderen Flug zu verleihen.",
+  "wordCount": 172,
+  "reAsrMatch": 0.79,
+  "audioFile": "pas/Apollo_1_p104.mp3",
+  "source": "https://de.wikipedia.org/wiki/Apollo 1",
+  "audioSource": "https://commons.wikimedia.org/wiki/File:De-Apollo 1-article.ogg",
+  "textLicense": "CC BY-SA 4.0",
+  "audioLicense": "CC BY-SA 3.0 (Commons)",
+  "processing": "consecutive sentences cut from spoken article by script; timing from Vosk small-de (Apache 2.0) matched to Wikipedia text; text unchanged",
+  "modified": true,
+  "audioChecked": "per Spracherkennung geprüft, nicht von Menschen angehört"
  }
 ]
