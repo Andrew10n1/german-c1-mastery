@@ -8,6 +8,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -21,7 +22,6 @@ import androidx.compose.ui.test.printToString
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.semantics.SemanticsActions
-import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.test.core.app.ApplicationProvider
 import com.example.data.curriculum.C1CurriculumRepository
@@ -65,16 +65,67 @@ class ReusableLessonRolesTest {
      * to be delivered by hand. A fixed number of frames is load dependent (it
      * passes alone and fails inside the full suite), so pump until the node is
      * there, bounded.
+     *
+     * The press goes through the node's OnClick semantics action rather than an
+     * injected tap: a tap is hit-tested against the last laid-out frame, so one
+     * that lands while the deck is still settling - or on a control the tall test
+     * window leaves past the fold - is dropped and the stage never advances.
      */
     private fun clickWhenReady(tag: String) {
         advanceUntil(tag) { compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty() }
-        compose.onNodeWithTag(tag).performClick()
+        click(tag)
         repeat(3) {
             compose.mainClock.advanceTimeByFrame()
             compose.waitForIdle()
         }
         compose.mainClock.advanceTimeBy(300)
         compose.waitForIdle()
+    }
+
+    /**
+     * Invokes the control's own click action instead of injecting a pointer
+     * event, so the press cannot miss: hit-testing happens against coordinates
+     * from the previous frame, and a settling deck can move the control out from
+     * under them.
+     */
+    private fun click(tag: String) {
+        compose.onNodeWithTag(tag).performSemanticsAction(SemanticsActions.OnClick)
+        // With mainClock frozen, nothing dispatches frames, so the recomposer's
+        // snapshot observer is never notified: the write lands but the screen
+        // never recomposes (seen as 60 clicks with a rendered counter still at 0
+        // in the full suite). Flush the notification, then let frames run.
+        Snapshot.sendApplyNotifications()
+        compose.waitForIdle()
+    }
+
+    /**
+     * Clicks [tag] until [ready] holds, pumping frames between attempts.
+     *
+     * A click issued straight after a stage change is dropped because the
+     * composition is only settled once a frame has been delivered and its
+     * semantics read. So: settle, click, pump, and stop as soon as the wanted
+     * state is on screen. Bounded, so a regression still fails with the node
+     * dump instead of looping.
+     */
+    private fun clickUntil(tag: String, what: String, ready: () -> Boolean, maxAttempts: Int = 60) {
+        var attempts = 0
+        while (!ready() && attempts < maxAttempts) {
+            compose.mainClock.advanceTimeByFrame()
+            compose.waitForIdle()
+            if (compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()) click(tag)
+            attempts++
+            repeat(10) {
+                compose.mainClock.advanceTimeByFrame()
+                compose.waitForIdle()
+            }
+            compose.mainClock.advanceTimeBy(120)
+            compose.waitForIdle()
+        }
+        if (ready()) return
+        throw AssertionError(
+            "$what never appeared after $attempts clicks on $tag\n" +
+                compose.onRoot(useUnmergedTree = true).printToString(maxDepth = 20).take(4000)
+        )
     }
 
     private fun advanceUntil(stage: String, exists: () -> Boolean) {
@@ -103,12 +154,12 @@ class ReusableLessonRolesTest {
         var solvedCount = 0
 
         // ConceptVisual's NominalTransformDiagram runs an infinite 1300 ms pulse
-        // (VisualInfographics.kt) whenever reduced motion is off, which it is in
-        // Robolectric tests (LocalReducedMotion defaults to false) - so provide
-        // reduced motion and let the clock AUTO-ADVANCE. The old frozen-clock
-        // pattern deadlocked every performScrollTo below (scroll animations are
-        // clock-driven and never finish on a frozen clock): waitForIdle spun and
-        // ShadowTrace spans OOM'd the fork after 32 min of GC thrash (2 Dec CI).
+        // (VisualInfographics.kt), so an auto-advancing clock never idles and
+        // waitForIdle would spin. Reduced motion was removed app-wide on 2 Dec, so
+        // the ambient animation cannot be switched off from a test: the clock is
+        // frozen instead (see freezeClock) and frames are pumped by hand. Scroll
+        // animations are therefore never awaited here - nodes are driven by their
+        // semantics actions.
         compose.setContent {
             GermanC1Theme {
                 
@@ -216,7 +267,7 @@ class ReusableLessonRolesTest {
         compose.onNodeWithText("Glossar-Anker").assertExists()
 
         // Interact with InteractiveExercise
-        compose.onNodeWithTag("role_exercise_opt_0").performSemanticsAction(SemanticsActions.OnClick)
+        click("role_exercise_opt_0")
         compose.mainClock.advanceTimeBy(300)
         compose.waitForIdle()
         assertEquals(0, selectedOption)
@@ -227,7 +278,6 @@ class ReusableLessonRolesTest {
     @Test
     fun unitVisualAndSummaryTogglesRenderSentenceBuilderAndSentenceTransformation() {
         val deck = funinoDeck()
-        // Same reduced-motion + auto-advancing clock as above.
         compose.setContent {
             GermanC1Theme {
                 
@@ -256,65 +306,39 @@ class ReusableLessonRolesTest {
             compose.mainClock.advanceTimeBy(200)
             compose.waitForIdle()
         }
-        // Navigate Stage 0 (3 steps) -> Stage 1 -> Stage 2 inside UnitVisualLearningExperience
-        // Each click must be followed by a real frame: with the clock frozen the
-        // step index only changes on recomposition, and a second click issued
-        // before that re-runs the handler with the stale index.
-        // Click while the "next idea" control is still on screen and the
-        // comparison has not appeared yet: a click issued while the deck is
-        // still settling is swallowed, so a fixed click count can land a stage
-        // short (this only showed up in the full suite).
-        val hasNext = { compose.onAllNodesWithTag("visual_next_idea").fetchSemanticsNodes().isNotEmpty() }
+        // Navigate Stage 0 (one click per concept step) -> Stage 1 -> Stage 2
+        // inside UnitVisualLearningExperience.
+        //
+        // Every step is a click-then-recompose: with the clock frozen the new
+        // stage only exists after frames are pumped, and a click issued before
+        // that lands on the stale composition. Under full-suite load a click is
+        // also dropped outright, so a fixed click budget lands a stage short.
+        // Converge instead: click while the control is there, pump frames, and
+        // stop as soon as the wanted state is on screen (bounded, so a real
+        // regression still fails with the node dump).
         val hasComparison = { compose.onAllNodesWithTag("visual_comparison_0").fetchSemanticsNodes().isNotEmpty() }
-        var clicks = 0
-        while (!hasComparison() && hasNext() && clicks < deck.steps.size + 3) {
-            compose.onNodeWithTag("visual_next_idea").performClick()
-            clicks++
-            repeat(30) {
-                if (hasComparison()) return@repeat
-                compose.mainClock.advanceTimeByFrame()
-                compose.waitForIdle()
-            }
-            compose.mainClock.advanceTimeBy(300)
-            compose.waitForIdle()
-        }
-        advanceUntil("visual_comparison_0", hasComparison)
-        // Each stage change needs the previous click to land and frames to be
-        // delivered before the next control exists, so wait for it, click, pump.
-        // "Zur Abruf" stays disabled until a comparison is chosen, and a tap
-        // that lands while the stage is still settling is dropped, so retry the
-        // choice until the button is actually enabled.
         val recallEnabled = {
             compose.onAllNodesWithTag("visual_to_recall").fetchSemanticsNodes().any {
                 it.config.getOrNull(SemanticsProperties.Disabled) == null
             }
         }
-        var choiceAttempts = 0
-        while (!recallEnabled() && choiceAttempts < 5) {
-            clickWhenReady("visual_comparison_0")
-            choiceAttempts++
+        val hasPuzzle = { compose.onAllNodesWithText("SATZKLAMMER SNAP-PUZZLE").fetchSemanticsNodes().isNotEmpty() }
+        val diagnosisFragment = deck.surgery.diagnosis.split(" ").first()
+        val hasDiagnosis = {
+            compose.onAllNodesWithText(diagnosisFragment, substring = true).fetchSemanticsNodes().isNotEmpty()
         }
-        advanceUntil(
-            "enabled visual_to_recall (attempts=$choiceAttempts, options=" +
-                compose.onAllNodesWithTag("visual_comparison_0").fetchSemanticsNodes().size + ")",
-            recallEnabled
-        )
+
+        clickUntil("visual_next_idea", "comparison stage", hasComparison)
+        // "Zum Abruf" stays disabled until a comparison is chosen.
+        clickUntil("visual_comparison_0", "enabled visual_to_recall", recallEnabled)
         clickWhenReady("visual_to_recall")
 
         // Second production call site for SentenceBuilder
-        clickWhenReady("visual_toggle_inline_puzzle")
-        advanceUntil("SATZKLAMMER SNAP-PUZZLE") {
-            compose.onAllNodesWithText("SATZKLAMMER SNAP-PUZZLE").fetchSemanticsNodes().isNotEmpty()
-        }
+        clickUntil("visual_toggle_inline_puzzle", "SATZKLAMMER SNAP-PUZZLE", hasPuzzle)
         compose.onNodeWithText("SATZKLAMMER SNAP-PUZZLE").assertExists()
 
         // Second production call path for SentenceTransformation inside LessonSummaryVisual
-        clickWhenReady("summary_toggle_surgery")
-        val diagnosisFragment = deck.surgery.diagnosis.split(" ").first()
-        advanceUntil("surgery diagnosis ($diagnosisFragment)") {
-            compose.onAllNodesWithText(diagnosisFragment, substring = true)
-                .fetchSemanticsNodes().isNotEmpty()
-        }
+        clickUntil("summary_toggle_surgery", "surgery diagnosis ($diagnosisFragment)", hasDiagnosis)
         compose.onNodeWithText(diagnosisFragment, substring = true).assertExists()
     }
 }
