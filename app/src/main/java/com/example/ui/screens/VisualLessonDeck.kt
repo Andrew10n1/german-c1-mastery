@@ -408,9 +408,12 @@ private fun ExampleStage(slide: VisualSlide) {
         shape = RoundedCornerShape(palette.visualStyle.optionRadiusDp.dp),
         color = com.example.ui.ds.Immersive.Glass,
         border = null,
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier.fillMaxWidth().heightIn(min = 300.dp)
     ) {
-        Column(Modifier.padding(22.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        Column(
+            Modifier.fillMaxWidth().heightIn(min = 300.dp).padding(24.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically)
+        ) {
             GrammarHighlight(
                 text = slide.microExampleDe,
                 highlightPhrase = key,

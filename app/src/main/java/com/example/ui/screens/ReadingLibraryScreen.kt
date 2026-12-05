@@ -173,7 +173,23 @@ fun ReadingLibraryScreen(
     // progress hairline needs this screen's own scroll state, which DsScreen
     // does not expose.
     DaylightNightScope {
-    Box(modifier = modifier.fillMaxSize().background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(com.example.ui.ds.HubAccent.Wortschatz.deep, DaylightColors.Night)))) {
+    Box(
+        modifier = modifier.fillMaxSize().background(
+            androidx.compose.ui.graphics.Brush.verticalGradient(
+                0f to DaylightColors.Night,
+                0.4f to com.example.ui.ds.HubAccent.Wortschatz.deep,
+                1f to DaylightColors.Night
+            )
+        )
+    ) {
+        // Fixed to the bottom of the frame, behind the scrolling list: the visible frame is never an empty half.
+        if (openPassageId == null) {
+            com.example.ui.ds.HubScene(
+                com.example.ui.ds.HubSceneKind.Journal,
+                com.example.ui.ds.HubAccent.Wortschatz,
+                Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(340.dp)
+            )
+        }
         Column(
             modifier = Modifier
                 .fillMaxSize()
