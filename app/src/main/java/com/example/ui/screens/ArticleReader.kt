@@ -1761,11 +1761,8 @@ internal fun ArticleContextDrawer(
                     .background(com.example.ui.ds.DaylightColors.Night.copy(alpha = 0.94f))
                     .testTag("article_context_drawer")
             ) {
-                MastheadPhoto(
-                    com.example.ui.ds.DaylightPlaces.stuttgartSchillerplatz,
-                    0.5f,
-                    Modifier.fillMaxWidth().height(180.dp)
-                )
+                // Settings sit on the plain night panel; the decorative masthead photo is gone
+                // (5 Dec 2026, worker 4, UNCOMPILED).
                 Column(
                     modifier = Modifier
                         .fillMaxSize()

@@ -63,16 +63,12 @@ fun StoryPlayerScreen(
     BackHandler { onClose() }
 
     if (scenes.isEmpty()) {
-        Box(
-            modifier = modifier.fillMaxSize().background(palette.canvasBg),
-            contentAlignment = Alignment.Center
-        ) {
-            androidx.compose.material3.Text(
-                text = "Diese Geschichte wird gerade vorbereitet.",
-                style = androidx.compose.material3.MaterialTheme.typography.bodyMedium,
-                color = palette.textSecondary
-            )
-        }
+        com.example.ui.ds.ImmersiveLoading(
+            accent = com.example.ui.ds.SkillAccent.Lesen,
+            tag = "story_empty",
+            modifier = modifier,
+            label = "Diese Geschichte wird gerade vorbereitet."
+        )
         return
     }
 
@@ -200,7 +196,7 @@ fun StoryPlayerScreen(
                     Surface(
                         shape = RoundedCornerShape(palette.visualStyle.trackRadiusDp.dp),
                         color = when {
-                            index < pagerState.currentPage -> palette.primaryAccent
+                            index < pagerState.currentPage -> palette.primaryAccent.copy(alpha = 0.55f)
                             index == pagerState.currentPage -> palette.primaryAccent
                             else -> palette.textSecondary.copy(alpha = 0.3f)
                         },
