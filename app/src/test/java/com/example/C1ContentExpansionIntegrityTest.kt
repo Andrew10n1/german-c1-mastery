@@ -281,7 +281,7 @@ class C1ContentExpansionIntegrityTest {
                 content.options[content.correctOption])
             assertTrue(content.explanation.isNotBlank())
             assertTrue(content.speaking.isNotBlank() && content.interaction.isNotBlank() && content.transfer.isNotBlank())
-            assertEquals(3, deck.steps.size)
+            assertTrue("deck $id steps", deck.steps.size in 3..4)
             assertChoices("new deck $id", deck.microCheck.options, deck.microCheck.correctIndex)
             assertEquals(deck.clausePuzzle.tiles.sorted(), deck.clausePuzzle.targetOrder.sorted())
             val quiz = requireNotNull(quizzes["uquiz_$id"]) { "Unit check not in adaptive pool: $id" }

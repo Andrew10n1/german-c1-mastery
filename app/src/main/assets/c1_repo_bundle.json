@@ -5882,7 +5882,7 @@
   },
   "s4-argument": {
    "unitId": "s4-argument",
-   "modelTitle": "Argumentationsarchitektur in drei Schritten",
+   "modelTitle": "4-Säulen-Argumentationsarchitektur",
    "diagramType": "SCALE",
    "visualHook": "C1-Argumentation hat vier feste Stockwerke: These → Belege (mit Quelle) → Konzessiver Einwand + Antwort → Revisionsbedingung.",
    "steps": [
@@ -5918,6 +5918,17 @@
       "Testtermin"
      ],
      "highlightIndex": 2
+    },
+    {
+     "tag": "4 · REVISION",
+     "title": "Sagen, was dein Urteil ändern würde",
+     "caption": "„Ich würde meine Einschätzung revidieren, wenn …“ nennt eine prüfbare Bedingung und macht das Urteil offen für neue Belege.",
+     "nodes": [
+      "Prüfbare Bedingung",
+      "Messgröße oder Quelle",
+      "Revisionssatz"
+     ],
+     "highlightIndex": 1
     }
    ],
    "contextTransforms": {
@@ -6120,12 +6131,14 @@
     "revealOrder": [
      0,
      1,
-     2
+     2,
+     3
     ],
     "highlightSequence": [
      0,
      1,
-     2
+     2,
+     3
     ]
    },
    "recallPoints": [
