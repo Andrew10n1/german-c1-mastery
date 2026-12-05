@@ -183,7 +183,9 @@ object ExamSimulationEngine {
         }
 
         val hoerenTasks = buildList {
-            input.listeningMissions.forEach { mission ->
+            // Official Goethe C1 Hören is two tasks in 40 minutes; assembling every
+            // mission in the corpus produced an unbounded section (5 Dec 2026 audit).
+            input.listeningMissions.take(2).forEach { mission ->
                 val turns = parseTranscript(mission.transcriptDe)
                 val gaps = ListeningReconstructionEngine.buildGaps(turns, perTurn = 1)
                 if (gaps.isNotEmpty()) {
@@ -208,7 +210,10 @@ object ExamSimulationEngine {
             }
         }
 
-        val schreibenTasks = input.writingPrompts.distinctBy { it.id }.take(1).map { prompt ->
+        // Official Goethe C1 Schreiben is two texts in the 75-minute budget
+        // (Teil 1 Stellungnahme + Teil 2); the simulation used to assemble one
+        // (5 Dec 2026 audit).
+        val schreibenTasks = input.writingPrompts.distinctBy { it.id }.take(2).map { prompt ->
             ExamTask.WritingTask(id = "schreiben-${prompt.id}", prompt = prompt)
         }
 
@@ -367,7 +372,10 @@ object ExamSimulationEngine {
                     }
                     val percent = scored.map { it.first }.takeIf { it.isNotEmpty() }
                         ?.average()?.roundToInt() ?: 0
-                    val weakest = scored.mapNotNull { it.second }.minOrNull()
+                    // Weakest = the dimension of the lowest-scoring task, not the
+                    // alphabetically first dimension name (minOrNull over the
+                    // strings returned "coherence" whenever it was present).
+                    val weakest = scored.minByOrNull { it.first }?.second
                     SectionResult(
                         kind = section.kind,
                         scorePercent = percent,
@@ -438,9 +446,12 @@ object ExamSimulationEngine {
     fun scoreSpeaking(scenario: GoetheSpeakingScenario, spokenTranscript: String): Pair<Int, String?> {
         val coverage = ShadowingCoverageScorer.score(scenario.modelResponse, spokenTranscript)
         val collocations = scenario.keyCollocations
+        // Whole-token membership, not substring containment: a collocation word
+        // like "Rat" used to match inside "Demokratie", inflating the hit rate.
+        // Reuse the coverage scorer's tokenizer so both signals see the same words.
+        val tokens = ShadowingCoverageScorer.tokenize(spokenTranscript).toSet()
         val hits = collocations.count { key ->
-            val tokens = spokenTranscript.lowercase()
-            key.lowercase().split(Regex("\\s+")).all { it in tokens }
+            ShadowingCoverageScorer.tokenize(key).all { it in tokens }
         }
         val collocationPercent = if (collocations.isEmpty()) coverage.coveragePercent
         else (hits * 100) / collocations.size

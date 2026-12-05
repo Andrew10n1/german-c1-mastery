@@ -138,6 +138,104 @@ class ExamSimulationEngineTest {
         assertEquals("t1-gap-3", ExamSimulationEngine.gapKey("t1", 3))
     }
 
+    @Test
+    fun `schreiben section assembles up to two official texts`() {
+        // Regression (5 Dec 2026, lane G audit): the official Goethe C1 Schreiben
+        // is two texts in 75 minutes; the simulation used to assemble one.
+        val input = ExamSimulationEngine.AssemblyInput.FromSessionState(
+            readingPassages = emptyList(), quizProbes = emptyList(), listeningMissions = emptyList(),
+            writingPrompts = listOf(
+                WritingPromptSpec(
+                    id = "w1", goethePart = "Schreiben Teil 1", topic = "Digitale Bildung",
+                    promptDe = "Erörtern Sie Vor- und Nachteile digitaler Bildung.",
+                    requiredRegister = "formell", minWords = 220,
+                    targetCollocations = listOf(), trapCollocations = listOf(),
+                    modelResponse = "", rubricVersion = "test", contextTrack = ContextTrack.GENERAL,
+                    difficulty = "C1"
+                ),
+                WritingPromptSpec(
+                    id = "w2", goethePart = "Schreiben Teil 2", topic = "Beschwerdebrief",
+                    promptDe = "Schreiben Sie einen Beschwerdebrief.",
+                    requiredRegister = "formell", minWords = 150,
+                    targetCollocations = listOf(), trapCollocations = listOf(),
+                    modelResponse = "", rubricVersion = "test", contextTrack = ContextTrack.GENERAL,
+                    difficulty = "C1"
+                )
+            ),
+            speakingScenarios = emptyList()
+        )
+        val paper = ExamSimulationEngine.assemble(input, nowMs = 9_000L)
+        val schreiben = paper.section(ExamSimulationEngine.SectionKind.SCHREIBEN)!!
+        assertEquals(2, schreiben.taskCount)
+        assertEquals(listOf("schreiben-w1", "schreiben-w2"), schreiben.tasks.map { it.id })
+    }
+
+    @Test
+    fun `hoeren section is capped at the official two tasks`() {
+        // Regression (5 Dec 2026, lane G audit): every listening mission in the
+        // corpus used to land in the 40-minute Hören section, unbounded. The
+        // official Goethe C1 Hören has two tasks.
+        val input = ExamSimulationEngine.AssemblyInput.FromSessionState(
+            readingPassages = emptyList(), quizProbes = emptyList(),
+            listeningMissions = listOf(mission("m1"), mission("m2"), mission("m3")),
+            writingPrompts = emptyList(), speakingScenarios = emptyList()
+        )
+        val paper = ExamSimulationEngine.assemble(input, nowMs = 8_000L)
+        val hoeren = paper.section(ExamSimulationEngine.SectionKind.HOEREN)!!
+        assertTrue("only the first two missions may contribute tasks",
+            hoeren.tasks.all { it.id.contains("m1") || it.id.contains("m2") })
+        assertEquals(4, hoeren.taskCount) // 2 missions x (gaps + probes)
+    }
+
+    @Test
+    fun `collocation hits require whole words not substrings`() {
+        // Regression (5 Dec 2026, lane G audit): the hit check used to be a
+        // substring search, so "Rat" matched inside "Demokratie" and every
+        // collocation containing it counted as hit.
+        val scenario = speaking("s4",
+            collocations = listOf("Rat geben"),
+            model = "In der Demokratie geben Abgeordnete Interviews.")
+        val (score, weakest) = ExamSimulationEngine.scoreSpeaking(
+            scenario, "In der Demokratie geben Abgeordnete Interviews.")
+        // Full coverage of the model response (100) but no real collocation hit:
+        // 0.6 * 100 + 0.4 * 0 = 60.
+        assertEquals(60, score)
+        assertEquals("lexical_range", weakest)
+    }
+
+    @Test
+    fun `speaking weakest dimension comes from the lowest score not the alphabet`() {
+        // Regression (5 Dec 2026, lane G audit): weakestDimension used to be the
+        // alphabetically smallest dimension name ("coherence" < "lexical_range"),
+        // not the dimension of the lowest-scoring task.
+        val input = ExamSimulationEngine.AssemblyInput.FromSessionState(
+            readingPassages = emptyList(), quizProbes = emptyList(), listeningMissions = emptyList(),
+            writingPrompts = emptyList(),
+            speakingScenarios = listOf(
+                // Lower score (80): one of two collocations missed -> lexical_range.
+                speaking("s1",
+                    collocations = listOf("CO2 einsparen", "Ressourcen schonen"),
+                    model = "Ich versuche CO2 einzusparen und Ressourcen zu schonen, indem ich Recycling konsequent Beachtung schenke."),
+                // Higher score (100): full coverage, heavy insertions -> coherence.
+                speaking("s3",
+                    collocations = emptyList(),
+                    model = "Ich übe täglich Deutsch.")
+            )
+        )
+        val paper = ExamSimulationEngine.assemble(input, nowMs = 7_000L)
+        val report = ExamSimulationEngine.buildReport(
+            paper = paper,
+            answers = ExamSimulationEngine.ExamAnswers(
+                spokenTranscripts = mapOf(
+                    "sprechen-s1" to "Ich versuche CO2 einzusparen und Ressourcen zu schonen, indem ich Recycling konsequent Beachtung schenke.",
+                    "sprechen-s3" to "Ich übe täglich Deutsch und noch viele weitere Wörter dazu heute."
+                )
+            )
+        )
+        val sprechen = report.sectionResults.first { it.kind == ExamSimulationEngine.SectionKind.SPRECHEN }
+        assertEquals("lexical_range", sprechen.weakestDimension)
+    }
+
     // ---- fixtures -----------------------------------------------------
 
     internal fun feedbackWith(percent: Int): WritingFeedbackEngine.WritingFeedback =
@@ -149,6 +247,34 @@ class ExamSimulationEngineTest {
             errorLabels = listOf(),
             improvedVersion = "",
             source = "test"
+        )
+
+    internal fun mission(id: String) =
+        com.example.domain.model.AuthenticListeningMission(
+            id = id, title = "Beitrag $id", sourceName = "DLF", sourceType = "radio",
+            podcastFeedId = "feed", externalUrl = "https://example.org/$id", audioUrl = "https://example.org/$id.mp3",
+            segmentStartSec = 0, segmentEndSec = 60, contextTrack = ContextTrack.GENERAL,
+            mappedPillar = C1Pillar.NOMINALISIERUNG, difficulty = "C1", goetheExamPartTag = "Hoeren-1",
+            listeningMissionDe = "Hören Sie zu.",
+            keyCollocationsToCatch = listOf(),
+            spokenFeaturesNoteDe = "Normales Tempo.",
+            comprehensionProbes = listOf(quiz("$id-probe", 0)),
+            speakingReactionPromptDe = "Reagieren Sie.",
+            writingTransferPromptDe = "Fassen Sie zusammen.",
+            transcriptDe = "Moderator: Willkommen zum Beitrag.\nGast: Danke, ich erkläre die Ergebnisse.",
+            transcriptEn = "", transcriptOrigin = "PUBLISHER", publishedAt = 0L
+        )
+
+    internal fun speaking(id: String, collocations: List<String>, model: String) =
+        GoetheSpeakingScenario(
+            id = id, format = ScenarioFormat.GOETHE_SPEAKEN_T1, topic = "Thema $id",
+            promptDe = "Sprechen Sie über das Thema.",
+            expectedStructure = listOf("Einleitung", "Fazit"),
+            keyCollocations = collocations,
+            followUpQuestions = emptyList(),
+            rubricWeights = mapOf("range" to 1f),
+            modelResponse = model,
+            contextTrack = ContextTrack.GENERAL, difficulty = "C1"
         )
 
     internal fun fullInput() = ExamSimulationEngine.AssemblyInput.FromSessionState(
