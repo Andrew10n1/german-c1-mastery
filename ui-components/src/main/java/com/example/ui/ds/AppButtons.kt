@@ -2,6 +2,7 @@ package com.example.ui.ds
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
@@ -41,7 +42,7 @@ import androidx.compose.ui.unit.sp
 /**
  * The one shared button set (5 Dec 2026, redesign worker 1, UNCOMPILED).
  *
- * Primary: 56dp, 18dp radius (not a pill), soft white gradient with a 1px top highlight, ink label.
+ * Primary: 56dp, 18dp radius, white to lavender gradient, sheen, 1dp gradient border, trailing icon.
  * Secondary: 52dp, 16dp radius, translucent fill with a hairline edge, white label.
  * Tertiary: 44dp, no fill, quiet label that gets a faint wash while pressed.
  * All: pressed state (scale 0.98 plus a tone shift), optional leading icon, disabled at 40%.
@@ -61,6 +62,7 @@ fun AppButton(
     style: AppButtonStyle = AppButtonStyle.Primary,
     icon: ImageVector? = null,
     leading: (@Composable () -> Unit)? = null,
+    trailingIcon: ImageVector? = null,
     enabled: Boolean = true,
     tag: String? = null,
     fullWidth: Boolean = true,
@@ -71,13 +73,13 @@ fun AppButton(
     val radius = when (style) { AppButtonStyle.Primary -> 18.dp; AppButtonStyle.Secondary -> 16.dp; AppButtonStyle.Tertiary -> 14.dp }
     val shape = RoundedCornerShape(radius)
     val minHeight = when (style) { AppButtonStyle.Primary -> 56.dp; AppButtonStyle.Secondary -> 52.dp; AppButtonStyle.Tertiary -> 44.dp }
-    val labelColor = when (style) { AppButtonStyle.Primary -> Immersive.Ink; AppButtonStyle.Secondary -> Color.White; AppButtonStyle.Tertiary -> Color.White.copy(alpha = 0.78f) }
+    val labelColor = when (style) { AppButtonStyle.Primary -> Color(0xFF14183A); AppButtonStyle.Secondary -> Color.White; AppButtonStyle.Tertiary -> Color.White.copy(alpha = 0.78f) }
     val fill: Brush = when (style) {
-        AppButtonStyle.Primary -> if (pressed) Brush.verticalGradient(listOf(Color(0xFFE4E8F4), Color(0xFFD6DBEA)))
-            else Brush.verticalGradient(listOf(Color.White, Color(0xFFE9EDF8)))
+        AppButtonStyle.Primary -> if (pressed) Brush.verticalGradient(listOf(Color(0xFFDCD8F7), Color(0xFFC9C4EE)))
+            else Brush.verticalGradient(listOf(Color(0xFFFFFFFF), Color(0xFFE2DFF8)))
         AppButtonStyle.Secondary -> Brush.verticalGradient(
-            if (pressed) listOf(Color.White.copy(alpha = 0.20f), Color.White.copy(alpha = 0.15f))
-            else listOf(Color.White.copy(alpha = 0.14f), Color.White.copy(alpha = 0.09f))
+            if (pressed) listOf(Color.White.copy(alpha = 0.22f), Color.White.copy(alpha = 0.14f))
+            else listOf(Color.White.copy(alpha = 0.13f), Color.White.copy(alpha = 0.06f))
         )
         AppButtonStyle.Tertiary -> SolidBrushOf(if (pressed) Color.White.copy(alpha = 0.08f) else Color.Transparent)
     }
@@ -89,14 +91,24 @@ fun AppButton(
             .clip(shape)
             .background(fill)
             .drawBehind {
-                // 1px top highlight (primary) or hairline edge light (secondary): depth without an outline.
-                val h = 1.dp.toPx()
-                when (style) {
-                    AppButtonStyle.Primary -> drawLine(Color.White, Offset(radius.toPx() * 0.6f, h / 2), Offset(size.width - radius.toPx() * 0.6f, h / 2), strokeWidth = h)
-                    AppButtonStyle.Secondary -> drawLine(Color.White.copy(alpha = 0.22f), Offset(radius.toPx() * 0.6f, h / 2), Offset(size.width - radius.toPx() * 0.6f, h / 2), strokeWidth = h)
-                    AppButtonStyle.Tertiary -> Unit
+                // Inner highlight: a soft sheen over the top half, so the surface reads as lit from above.
+                if (style != AppButtonStyle.Tertiary) {
+                    drawRect(
+                        Brush.verticalGradient(
+                            listOf(Color.White.copy(alpha = if (style == AppButtonStyle.Primary) 0.55f else 0.16f), Color.Transparent),
+                            endY = size.height * 0.55f
+                        )
+                    )
                 }
             }
+            .then(
+                when (style) {
+                    // Visible 1dp edge: light on top, a deeper tone at the bottom.
+                    AppButtonStyle.Primary -> Modifier.border(1.dp, Brush.verticalGradient(listOf(Color.White, Color(0xFF9C98D6))), shape)
+                    AppButtonStyle.Secondary -> Modifier.border(1.dp, Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.40f), Color.White.copy(alpha = 0.14f))), shape)
+                    AppButtonStyle.Tertiary -> Modifier
+                }
+            )
             .semantics(mergeDescendants = true) { role = Role.Button; if (!enabled) disabled() }
             .clickable(interactionSource = src, indication = null, enabled = enabled, role = Role.Button, onClick = onClick)
             .heightIn(min = minHeight)
@@ -116,6 +128,10 @@ fun AppButton(
             style = when (style) { AppButtonStyle.Primary -> PrimaryLabel; AppButtonStyle.Secondary -> SecondaryLabel; AppButtonStyle.Tertiary -> TertiaryLabel },
             color = labelColor
         )
+        if (trailingIcon != null) {
+            Spacer(Modifier.width(10.dp))
+            Icon(trailingIcon, contentDescription = null, tint = labelColor, modifier = Modifier.size(20.dp))
+        }
     }
 }
 

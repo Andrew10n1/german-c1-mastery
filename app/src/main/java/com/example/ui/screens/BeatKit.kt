@@ -54,7 +54,11 @@ internal fun BeatPrimary(
     enabled: Boolean = true,
     testTag: String? = null,
 ) {
-    com.example.ui.ds.AppButton(text, onClick, modifier, com.example.ui.ds.AppButtonStyle.Primary, enabled = enabled, tag = testTag)
+    com.example.ui.ds.AppButton(
+        text, onClick, modifier, com.example.ui.ds.AppButtonStyle.Primary,
+        trailingIcon = androidx.compose.material.icons.Icons.AutoMirrored.Rounded.ArrowForward,
+        enabled = enabled, tag = testTag
+    )
 }
 
 @Composable
@@ -65,7 +69,15 @@ internal fun BeatGhost(
     testTag: String? = null,
     background: Color? = null,
 ) {
-    com.example.ui.ds.AppButton(text.trim(), onClick, modifier, com.example.ui.ds.AppButtonStyle.Secondary, tag = testTag)
+    val label = text.trim()
+    when {
+        label.contains("Überspringen") -> com.example.ui.ds.AppButton(label, onClick, modifier, com.example.ui.ds.AppButtonStyle.Tertiary, tag = testTag)
+        label.startsWith("Zurück") -> com.example.ui.ds.AppButton(
+            label, onClick, modifier, com.example.ui.ds.AppButtonStyle.Secondary,
+            icon = androidx.compose.material.icons.Icons.AutoMirrored.Rounded.ArrowBack, tag = testTag
+        )
+        else -> com.example.ui.ds.AppButton(label, onClick, modifier, com.example.ui.ds.AppButtonStyle.Secondary, tag = testTag)
+    }
 }
 
 /** Flat glass panel. One level only. */
