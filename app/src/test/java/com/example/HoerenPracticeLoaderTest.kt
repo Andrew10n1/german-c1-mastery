@@ -35,10 +35,10 @@ class HoerenPracticeLoaderTest {
         assertEquals(listOf("p1"), r.map { it.passageId })
     }
 
-    @Test fun realAssetHas97ItemsOver14PassagesWithAudioAndTranscript() {
+    @Test fun realAssetHas124ItemsOver23PassagesWithAudioAndTranscript() {
         val r = HoerenPracticeLoader.parse(JSONObject(File(dir, HoerenPracticeLoader.FILE).readText()))
-        assertEquals(14, r.size)
-        assertEquals(97, r.sumOf { it.items.size })
+        assertEquals(23, r.size)
+        assertEquals(124, r.sumOf { it.items.size })
         val transcripts = HoerenPassageLoader.parse(JSONArray(File(dir, HoerenPassageLoader.FILE).readText())).map { it.id }.toSet()
         r.forEach {
             assertTrue(it.passageId, File(dir, "${HoerenPassageLoader.AUDIO_DIR}/${it.audioFile}").isFile)

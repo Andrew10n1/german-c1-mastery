@@ -1255,7 +1255,421 @@
      "evidence": "reine „Frauenvereine“, die sich YWCA nennen"
     }
    ]
+  },
+  {
+   "passage_id": "Über_Sinn_und_Bedeutung_p043",
+   "article": "Über Sinn und Bedeutung",
+   "source": "https://de.wikipedia.org/wiki/Über Sinn und Bedeutung",
+   "revid": 267507063,
+   "audio_file_in_lane_S_bundle": "pas/Über_Sinn_und_Bedeutung_p043.mp3",
+   "audio_source": "https://commons.wikimedia.org/wiki/File:De-Über Sinn und Bedeutung-article.ogg",
+   "text_licence": "CC BY-SA 4.0",
+   "audio_licence": "CC BY-SA 3.0 (Commons)",
+   "asr_match": 0.84,
+   "items": [
+    {
+     "n": 1,
+     "question": "Wann liegt nach dem Text gerade Rede vor?",
+     "options": {
+      "a": "Wenn der Satz einen Wahrheitswert hat.",
+      "b": "Wenn ein Nebensatz mit „weil“ beginnt.",
+      "c": "Wenn eine Äußerung wörtlich wiedergegeben wird."
+     },
+     "answer": "c",
+     "evidence": "wenn eine Äußerung wörtlich wiedergegeben wird"
+    },
+    {
+     "n": 2,
+     "question": "Welches Beispiel nennt der Text, um zu zeigen, dass man in ungerader Rede Ausdrücke nicht einfach ersetzen kann?",
+     "options": {
+      "a": "Kepler und der Morgenstern, der nicht einfach durch Abendstern ersetzt werden kann.",
+      "b": "Einstein und die Relativitätstheorie.",
+      "c": "Goethe und der Faust."
+     },
+     "answer": "a",
+     "evidence": "nicht einfach „Morgenstern“ durch „Abendstern“ ersetzen"
+    },
+    {
+     "n": 3,
+     "question": "Was drückt ein Nebensatz in ungerader Rede nach Frege aus?",
+     "options": {
+      "a": "Einen vollständigen Wahrheitswert.",
+      "b": "Den Gedanken eines Gedankens.",
+      "c": "Gar keinen Sinn."
+     },
+     "answer": "b",
+     "evidence": "den Gedanken eines Gedankens"
+    }
+   ]
+  },
+  {
+   "passage_id": "Hauptzollamt_(München)_p078",
+   "article": "Hauptzollamt (München)",
+   "source": "https://de.wikipedia.org/wiki/Hauptzollamt (München)",
+   "revid": 271432784,
+   "audio_file_in_lane_S_bundle": "pas/Hauptzollamt_(München)_p078.mp3",
+   "audio_source": "https://commons.wikimedia.org/wiki/File:De-Hauptzollamt (München)-article.ogg",
+   "text_licence": "CC BY-SA 4.0",
+   "audio_licence": "CC BY-SA 3.0 (Commons)",
+   "asr_match": 0.86,
+   "items": [
+    {
+     "n": 1,
+     "question": "Wofür wurden die Obergeschosse des Lagergebäudes verwendet?",
+     "options": {
+      "a": "Als Labore.",
+      "b": "Als Zollfreilager.",
+      "c": "Als Wohnungen für Zollbeamte."
+     },
+     "answer": "b",
+     "evidence": "die Obergeschosse wurden als Zollfreilager verwendet"
+    },
+    {
+     "n": 2,
+     "question": "Was war das Besondere an der Kuppel über dem Lichtschacht?",
+     "options": {
+      "a": "Sie wurde erst nach dem Krieg angebaut.",
+      "b": "Sie war mit Kupfer verkleidet und gilt als Prototyp des Eisenbetonfachwerks.",
+      "c": "Sie war aus Glas und öffnete sich bei Regen."
+     },
+     "answer": "b",
+     "evidence": "Prototyp des Eisenbetonfachwerks"
+    },
+    {
+     "n": 3,
+     "question": "Wie viele Wohnungen für Mitarbeiter enthielten die Wohntrakte an der Landsberger Straße?",
+     "options": {
+      "a": "47",
+      "b": "12",
+      "c": "120"
+     },
+     "answer": "a",
+     "evidence": "47 Wohnungen für Mitarbeiter"
+    }
+   ]
+  },
+  {
+   "passage_id": "Hauptzollamt_(München)_p046",
+   "article": "Hauptzollamt (München)",
+   "source": "https://de.wikipedia.org/wiki/Hauptzollamt (München)",
+   "revid": 271432784,
+   "audio_file_in_lane_S_bundle": "pas/Hauptzollamt_(München)_p046.mp3",
+   "audio_source": "https://commons.wikimedia.org/wiki/File:De-Hauptzollamt (München)-article.ogg",
+   "text_licence": "CC BY-SA 4.0",
+   "audio_licence": "CC BY-SA 3.0 (Commons)",
+   "asr_match": 0.86,
+   "items": [
+    {
+     "n": 1,
+     "question": "Was geschah zwischen 1994 und 2002 mit den Hauptzollämtern in München?",
+     "options": {
+      "a": "Sie wurden geschlossen.",
+      "b": "Sie zogen an den Flughafen.",
+      "c": "Sie wurden fusioniert."
+     },
+     "answer": "c",
+     "evidence": "wurden die ehemals drei Hauptzollämter in München (West, Mitte und Flughafen) fusioniert"
+    },
+    {
+     "n": 2,
+     "question": "Warum gibt es aus Sicherheitsgründen keinen öffentlichen Zugang mehr zum Gebäude?",
+     "options": {
+      "a": "Weil dort jetzt Zollfahndung, Kontrolleinheit und Finanzkontrolle Schwarzarbeit untergebracht sind.",
+      "b": "Weil es an ein Museum verkauft wurde.",
+      "c": "Weil das Gebäude einsturzgefährdet ist."
+     },
+     "answer": "a",
+     "evidence": "von der Zollfahndung, der Kontrolleinheit Verkehrswege sowie 2004 von der Finanzkontrolle Schwarzarbeit übernommen"
+    },
+    {
+     "n": 3,
+     "question": "Wer nutzt heute den fünften Stock des Lagerhauses?",
+     "options": {
+      "a": "Das ZDF als Studio.",
+      "b": "Die Oberfinanzdirektion als Archiv.",
+      "c": "Das Deutsche Museum für sein Depot."
+     },
+     "answer": "c",
+     "evidence": "an das Deutsche Museum vermietet"
+    }
+   ]
+  },
+  {
+   "passage_id": "Mathäser_p035",
+   "article": "Mathäser",
+   "source": "https://de.wikipedia.org/wiki/Mathäser",
+   "revid": 272498532,
+   "audio_file_in_lane_S_bundle": "pas/Mathäser_p035.mp3",
+   "audio_source": "https://commons.wikimedia.org/wiki/File:De-Mathäser-article.ogg",
+   "text_licence": "CC BY-SA 4.0",
+   "audio_licence": "CC BY-SA 3.0 (Commons)",
+   "asr_match": 0.75,
+   "items": [
+    {
+     "n": 1,
+     "question": "Wann konnte die neue Mathäser-Bierstadt eröffnet werden?",
+     "options": {
+      "a": "Im Jahr 1927",
+      "b": "Im Jahr 1989",
+      "c": "Im Dezember 1957"
+     },
+     "answer": "c",
+     "evidence": "Erst im Dezember 1957"
+    },
+    {
+     "n": 2,
+     "question": "Wie viele Plätze hatte der Große Festsaal?",
+     "options": {
+      "a": "1450",
+      "b": "335",
+      "c": "450"
+     },
+     "answer": "a",
+     "evidence": "der Große Festsaal 1450 Plätze"
+    },
+    {
+     "n": 3,
+     "question": "Worauf war man bei der Eröffnung besonders stolz?",
+     "options": {
+      "a": "Auf die erste und modernste vollautomatische Geschirrspülmaschine Deutschlands.",
+      "b": "Auf eine eigene Brauerei im Keller.",
+      "c": "Auf den höchsten Turm Münchens."
+     },
+     "answer": "a",
+     "evidence": "vollautomatische Geschirrspülmaschine in Deutschland"
+    }
+   ]
+  },
+  {
+   "passage_id": "Der_Hörverlag_p008",
+   "article": "Der Hörverlag",
+   "source": "https://de.wikipedia.org/wiki/Der Hörverlag",
+   "revid": 270031596,
+   "audio_file_in_lane_S_bundle": "pas/Der_Hörverlag_p008.mp3",
+   "audio_source": "https://commons.wikimedia.org/wiki/File:De-Der Hörverlag-article.ogg",
+   "text_licence": "CC BY-SA 4.0",
+   "audio_licence": "CC BY-SA 3.0 (Commons)",
+   "asr_match": 0.87,
+   "items": [
+    {
+     "n": 1,
+     "question": "Was diente als Vorbild für den Zusammenschluss der Verlage?",
+     "options": {
+      "a": "Der Deutsche Taschenbuch Verlag.",
+      "b": "Die BBC.",
+      "c": "Das Radio."
+     },
+     "answer": "a",
+     "evidence": "Als Vorbild für den Zusammenschluss diente der Deutsche Taschenbuch Verlag"
+    },
+    {
+     "n": 2,
+     "question": "Wer leitete den Hörverlag und wurde 2007 ausgezeichnet?",
+     "options": {
+      "a": "Rosa Reiss",
+      "b": "Liz Mohn",
+      "c": "Claudia Baumhöver"
+     },
+     "answer": "c",
+     "evidence": "Leiterin des Hörverlags wurde Claudia Baumhöver"
+    },
+    {
+     "n": 3,
+     "question": "Was kündigte die Verlagsgruppe Random House im Oktober 2010 an?",
+     "options": {
+      "a": "Den Hörverlag zu übernehmen, vorbehaltlich der Zustimmung der Wettbewerbsbehörden.",
+      "b": "Den Hörverlag zu schließen.",
+      "c": "Eine neue Preisbindung für Hörbücher."
+     },
+     "answer": "a",
+     "evidence": "den Hörverlag vorbehaltlich der Zustimmung der Wettbewerbsbehörden zu übernehmen"
+    }
+   ]
+  },
+  {
+   "passage_id": "Der_Hörverlag_p021",
+   "article": "Der Hörverlag",
+   "source": "https://de.wikipedia.org/wiki/Der Hörverlag",
+   "revid": 270031596,
+   "audio_file_in_lane_S_bundle": "pas/Der_Hörverlag_p021.mp3",
+   "audio_source": "https://commons.wikimedia.org/wiki/File:De-Der Hörverlag-article.ogg",
+   "text_licence": "CC BY-SA 4.0",
+   "audio_licence": "CC BY-SA 3.0 (Commons)",
+   "asr_match": 0.78,
+   "items": [
+    {
+     "n": 1,
+     "question": "Was waren die Gründe für den Zusammenschluss?",
+     "options": {
+      "a": "Die Kündigung aller Mitarbeiter.",
+      "b": "Der bessere Zugriff auf Lizenzen und die Herausforderungen digitaler Märkte.",
+      "c": "Der Umzug nach Stuttgart."
+     },
+     "answer": "b",
+     "evidence": "der bessere Zugriff auf Lizenzen sowie die Herausforderungen digitaler Märkte"
+    },
+    {
+     "n": 2,
+     "question": "Welche Produktion wurde zum Bestseller und über 100.000 Mal verkauft?",
+     "options": {
+      "a": "Sofies Welt",
+      "b": "Der Hobbit",
+      "c": "Harry Potter"
+     },
+     "answer": "a",
+     "evidence": "Sofies Welt des Südwestfunks"
+    },
+    {
+     "n": 3,
+     "question": "Was erschien 2013 auf Schallplatte?",
+     "options": {
+      "a": "Harry Potter",
+      "b": "Ganz in weiß",
+      "c": "Der Hobbit"
+     },
+     "answer": "c",
+     "evidence": "2013 brachte der Hörverlag den Hobbit auch auf Schallplatte heraus"
+    }
+   ]
+  },
+  {
+   "passage_id": "Liz_Mohn_p015",
+   "article": "Liz Mohn",
+   "source": "https://de.wikipedia.org/wiki/Liz_Mohn",
+   "revid": 267017487,
+   "audio_file_in_lane_S_bundle": "pas/Liz_Mohn_p015.mp3",
+   "audio_source": "https://commons.wikimedia.org/wiki/File:De-Liz_Mohn-article.ogg",
+   "text_licence": "CC BY-SA 4.0",
+   "audio_licence": "CC BY-SA 3.0 (Commons)",
+   "asr_match": 0.8,
+   "items": [
+    {
+     "n": 1,
+     "question": "Was geschah nach dem Tod von Reinhard Mohn im Jahr 2009?",
+     "options": {
+      "a": "Die Stiftung wurde aufgelöst.",
+      "b": "Liz Mohn trat seine Nachfolge an.",
+      "c": "Christoph Mohn übernahm sofort den Vorsitz."
+     },
+     "answer": "b",
+     "evidence": "trat Liz Mohn seine Nachfolge an"
+    },
+    {
+     "n": 2,
+     "question": "Wann übergab Liz Mohn den Vorsitz im Lenkungsausschuss an Christoph Mohn?",
+     "options": {
+      "a": "1999",
+      "b": "2009",
+      "c": "2021, mit Erreichen der Altersgrenze von 80 Jahren"
+     },
+     "answer": "c",
+     "evidence": "Mit Erreichen der Altersgrenze von 80 Jahren im Jahr 2021"
+    },
+    {
+     "n": 3,
+     "question": "Wofür setzt sich die Stiftung Deutsche Schlaganfall-Hilfe ein?",
+     "options": {
+      "a": "Für Musikunterricht an Grundschulen.",
+      "b": "Für Prävention und Früherkennung von Schlaganfällen.",
+      "c": "Für die Förderung des Opernsingens."
+     },
+     "answer": "b",
+     "evidence": "Prävention und Früherkennung von Schlaganfällen"
+    }
+   ]
+  },
+  {
+   "passage_id": "Kaffee_2_p428",
+   "article": "Kaffee 2",
+   "source": "https://de.wikipedia.org/wiki/Kaffee",
+   "revid": 272651883,
+   "audio_file_in_lane_S_bundle": "pas/Kaffee_2_p428.mp3",
+   "audio_source": "https://commons.wikimedia.org/wiki/File:De-Kaffee_2-article.ogg",
+   "text_licence": "CC BY-SA 4.0",
+   "audio_licence": "CC BY-SA 3.0 (Commons)",
+   "asr_match": 0.84,
+   "items": [
+    {
+     "n": 1,
+     "question": "Wie wirkt Kaffee nach dem Text auf Calcium und Magnesium?",
+     "options": {
+      "a": "Er kann die Aufnahme verringern und die Ausscheidung erhöhen.",
+      "b": "Er erhöht die Aufnahme beider Stoffe.",
+      "c": "Er hat keinen Einfluss."
+     },
+     "answer": "a",
+     "evidence": "die Aufnahme der essentiellen Mineralstoffe Calcium und Magnesium reduzieren"
+    },
+    {
+     "n": 2,
+     "question": "Welches Risiko haben Kinder von Frauen, die in der Schwangerschaft viel Kaffee tranken?",
+     "options": {
+      "a": "Ein erhöhtes Risiko für akute lymphatische Leukämie.",
+      "b": "Ein erhöhtes Risiko für Blasenkrebs.",
+      "c": "Ein geringeres Risiko für Hautkrebs."
+     },
+     "answer": "a",
+     "evidence": "akuter lymphatischer Leukämie"
+    },
+    {
+     "n": 3,
+     "question": "Wie viel geringer war das Hautkrebsrisiko bei Frauen mit sechs oder mehr Tassen pro Tag?",
+     "options": {
+      "a": "Um 1 Prozent",
+      "b": "Um 60 Prozent",
+      "c": "Um 30 Prozent"
+     },
+     "answer": "c",
+     "evidence": "ein um 30 % geringeres Risiko"
+    }
+   ]
+  },
+  {
+   "passage_id": "Kaffee_2_p484",
+   "article": "Kaffee 2",
+   "source": "https://de.wikipedia.org/wiki/Kaffee",
+   "revid": 272651883,
+   "audio_file_in_lane_S_bundle": "pas/Kaffee_2_p484.mp3",
+   "audio_source": "https://commons.wikimedia.org/wiki/File:De-Kaffee_2-article.ogg",
+   "text_licence": "CC BY-SA 4.0",
+   "audio_licence": "CC BY-SA 3.0 (Commons)",
+   "asr_match": 0.84,
+   "items": [
+    {
+     "n": 1,
+     "question": "Was ist die am häufigsten berichtete Störwirkung von Kaffee?",
+     "options": {
+      "a": "Kopfschmerz",
+      "b": "Sodbrennen",
+      "c": "Schlaflosigkeit"
+     },
+     "answer": "b",
+     "evidence": "die am häufigsten berichtete Störwirkung das Sodbrennen"
+    },
+    {
+     "n": 2,
+     "question": "Wodurch wird die Magensäureproduktion beim Kaffeetrinken laut Forschern reguliert?",
+     "options": {
+      "a": "Durch Milch und Zucker.",
+      "b": "Durch die im Kaffee enthaltenen Bitterstoffe.",
+      "c": "Durch die Temperatur des Kaffees."
+     },
+     "answer": "b",
+     "evidence": "durch die im Kaffee enthaltenen Bitterstoffe reguliert"
+    },
+    {
+     "n": 3,
+     "question": "Was bewirkt die Aktivierung der Rezeptoren in der Mundhöhle?",
+     "options": {
+      "a": "Eine vermehrte Magensäureproduktion.",
+      "b": "Eine Kontraktion der Gallenblase.",
+      "c": "Eine Verminderung der Magensäureproduktion."
+     },
+     "answer": "c",
+     "evidence": "führt dagegen zu einer Verminderung der Magensäureproduktion"
+    }
+   ]
   }
  ],
- "total_items": 97
+ "total_items": 124
 }
