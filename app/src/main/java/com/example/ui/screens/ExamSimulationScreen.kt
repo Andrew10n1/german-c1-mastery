@@ -55,6 +55,7 @@ import com.example.ui.ds.ImmersiveButton
 import com.example.ui.ds.SceneKind
 import com.example.ui.ds.SkillAccent
 import com.example.ui.ds.SkillScene
+import com.example.ui.ds.daylightReading
 import com.example.ui.ds.daylightSerif
 import kotlinx.coroutines.delay
 import org.json.JSONArray
@@ -360,7 +361,7 @@ internal fun ExamIntro(
 }
 
 @Composable
-private fun ExamSectionRunner(
+internal fun ExamSectionRunner(
     paper: ExamSimulationEngine.ExamPaper,
     sectionIndex: Int,
     section: ExamSimulationEngine.ExamSectionPlan,
@@ -399,7 +400,8 @@ private fun ExamSectionRunner(
     // for an empty list, so "Weiter" hands to the next section).
     val task = section.tasks.getOrNull(taskIndex) ?: section.tasks.firstOrNull()
 
-    Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = 22.dp, vertical = 16.dp)) {
+    Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 22.dp)) {
+    Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(top = 16.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text(
                 text = "TEIL ${sectionIndex + 1}/${paper.sections.size} · ${section.kind.labelDe.uppercase()}",
@@ -420,7 +422,7 @@ private fun ExamSectionRunner(
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
             for (i in 0 until 4) {
                 Box(Modifier.weight(1f).height(6.dp).clip(RoundedCornerShape(3.dp)).background(Color.White.copy(alpha = 0.14f))) {
-                    if (i <= sectionIndex) Box(Modifier.fillMaxWidth().fillMaxHeight().background(Brush.horizontalGradient(listOf(ac.glow, Color.White))))
+                    if (i <= sectionIndex) Box(Modifier.fillMaxWidth().fillMaxHeight().background(ac.glow))
                 }
             }
         }
@@ -494,7 +496,9 @@ private fun ExamSectionRunner(
             }
         }
 
-        Spacer(Modifier.height(20.dp))
+        Spacer(Modifier.height(16.dp))
+    }
+    Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(top = 8.dp, bottom = 12.dp)) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
             if (taskIndex > 0) {
                 ImmersiveButton("Zurück", { taskIndex -= 1 }, "exam_prev", Modifier.weight(1f), primary = false, accent = ac)
@@ -509,7 +513,7 @@ private fun ExamSectionRunner(
         }
         Spacer(Modifier.height(10.dp))
         ImmersiveButton("Prüfung abgeben", onHandInEarly, "exam_hand_in", primary = false, accent = ac)
-        Spacer(Modifier.height(24.dp))
+    }
     }
 }
 
@@ -540,7 +544,7 @@ private fun ReadingProbesTask(
         task.items.forEachIndexed { itemIndex, item ->
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text("Aufgabe ${itemIndex + 1}", style = DaylightLabel, color = ac.glow)
-                Text(item.promptDe, style = daylightSerif(20.sp, lineHeightEm = 1.25f), color = Color.White)
+                Text(item.promptDe, style = daylightReading(17.sp, 1.5f), color = Color.White)
                 item.options.forEachIndexed { optionIndex, option ->
                     val selected = choices[item.id] == optionIndex
                     GlassTile(
@@ -576,7 +580,7 @@ private fun ListeningGapsTask(
             Spacer(Modifier.height(8.dp))
             Text(
                 text = "Hör dir den Beitrag an (KI-generiertes Hörbeispiel) und setze die Lücken ein. Falls keine Stimme verfügbar ist, lies den Beitrag einmal laut mit, dann schreib die fehlenden Wörter aus dem Gedächtnis.",
-                style = daylightSerif(18.sp, lineHeightEm = 1.4f),
+                style = daylightReading(17.sp, 1.5f),
                 color = Color.White.copy(alpha = 0.85f)
             )
             if (transcript.isNotEmpty()) {
@@ -610,7 +614,7 @@ private fun ListeningGapsTask(
                 }
                 if (showTranscript) {
                     Spacer(Modifier.height(10.dp))
-                    Text(transcript, style = daylightSerif(20.sp, lineHeightEm = 1.4f), color = Color.White.copy(alpha = 0.9f))
+                    Text(transcript, style = daylightReading(17.sp, 1.5f), color = Color.White.copy(alpha = 0.9f))
                 }
             }
         }
@@ -618,7 +622,7 @@ private fun ListeningGapsTask(
             Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(Immersive.Glass).padding(20.dp)) {
                 Text("Lücke ${gap.turnIndex + 1}", style = DaylightLabel, color = ac.glow)
                 Spacer(Modifier.height(6.dp))
-                Text(gap.maskedLine, style = daylightSerif(20.sp, lineHeightEm = 1.35f), color = Color.White)
+                Text(gap.maskedLine, style = daylightReading(17.sp, 1.5f), color = Color.White)
                 Spacer(Modifier.height(10.dp))
                 SimInput(
                     value = gapAnswers[ExamSimulationEngine.gapKey(task.id, gap.turnIndex)].orEmpty(),
@@ -638,25 +642,39 @@ private fun ExamHoerenPlayer(passage: ExamSimulationEngine.ExamHoerenPassage, ta
     val context = androidx.compose.ui.platform.LocalContext.current
     val player = remember(passage.id) { arrayOfNulls<android.media.MediaPlayer>(1) }
     DisposableEffect(passage.id) { onDispose { player[0]?.release(); player[0] = null } }
-    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(Immersive.Glass).padding(20.dp)) {
+    // Exam rule: the recording plays once. After the first start the button stays off.
+    var played by rememberSaveable(passage.id) { mutableStateOf(false) }
+    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Immersive.Glass).padding(20.dp)) {
         Text(passage.titleDe, style = SimBody.copy(fontWeight = FontWeight.SemiBold), color = Color.White)
-        Spacer(Modifier.height(10.dp))
+        Spacer(Modifier.height(4.dp))
+        Text(
+            "Du hörst die Aufnahme nur einmal. Starte sie erst, wenn du bereit bist.",
+            style = SimBody, color = Color.White.copy(alpha = 0.78f)
+        )
+        Spacer(Modifier.height(12.dp))
         ImmersiveButton(
-            text = "Aufnahme anhören (${"%.1f".format(passage.durationSec / 60)} Min.)",
+            text = if (played) "Aufnahme gespielt" else "Aufnahme anhören (${"%.1f".format(passage.durationSec / 60)} Min.)",
             onClick = {
-                player[0]?.release()
-                player[0] = playAssetAudio(context, "hoeren_passages/${passage.audioFile}")
+                if (!played) {
+                    player[0]?.release()
+                    val p = playAssetAudio(context, "hoeren_passages/${passage.audioFile}")
+                    player[0] = p
+                    if (p != null) {
+                        played = true
+                    }
+                }
             },
             tag = tag,
             primary = false,
-            accent = ac
+            accent = ac,
+            enabled = !played
         )
-        Spacer(Modifier.height(8.dp))
-        Text(
-            "${passage.attributionDe} ${passage.audioCheckDe}",
-            style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 12.sp),
-            color = Color.White.copy(alpha = 0.6f)
-        )
+        Spacer(Modifier.height(10.dp))
+        val labelSmall = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 12.sp)
+        Text(passage.attributionDe, style = labelSmall, color = Color.White.copy(alpha = 0.6f))
+        if (passage.audioCheckDe.isNotBlank()) {
+            Text(passage.audioCheckDe, style = labelSmall, color = Color.White.copy(alpha = 0.6f))
+        }
     }
 }
 
@@ -668,11 +686,11 @@ private fun ListeningNotesTask(
     ac: SkillAccent
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
-        Text(task.instructionDe, style = daylightSerif(18.sp, lineHeightEm = 1.4f), color = Color.White.copy(alpha = 0.85f))
+        Text(task.instructionDe, style = daylightReading(17.sp, 1.5f), color = Color.White.copy(alpha = 0.85f))
         ExamHoerenPlayer(task.passage, "exam_hoeren_notes_play", ac)
         task.items.forEach { item ->
             Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(Immersive.Glass).padding(20.dp)) {
-                Text("${item.n}. ${item.promptDe}", style = daylightSerif(20.sp, lineHeightEm = 1.35f), color = Color.White)
+                Text("${item.n}. ${item.promptDe}", style = daylightReading(17.sp, 1.5f), color = Color.White)
                 Spacer(Modifier.height(10.dp))
                 val key = ExamSimulationEngine.gapKey(task.id, item.n)
                 SimInput(
@@ -696,12 +714,12 @@ private fun ListeningMcTask(
     ac: SkillAccent
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
-        Text(task.instructionDe, style = daylightSerif(18.sp, lineHeightEm = 1.4f), color = Color.White.copy(alpha = 0.85f))
+        Text(task.instructionDe, style = daylightReading(17.sp, 1.5f), color = Color.White.copy(alpha = 0.85f))
         task.passages.forEachIndexed { pi, passage ->
             ExamHoerenPlayer(passage, "exam_hoeren_mc_play_$pi", ac)
             task.items.filter { it.passageId == passage.id }.forEach { item ->
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text(item.questionDe, style = daylightSerif(20.sp, lineHeightEm = 1.25f), color = Color.White)
+                    Text(item.questionDe, style = daylightReading(17.sp, 1.5f), color = Color.White)
                     item.options.forEachIndexed { optionIndex, option ->
                         GlassTile(
                             "${'A' + optionIndex}", option,
@@ -732,7 +750,7 @@ private fun WritingExamTask(
             Spacer(Modifier.height(6.dp))
             Text(task.prompt.topic, style = SimBody.copy(fontWeight = FontWeight.SemiBold), color = Color.White)
             Spacer(Modifier.height(8.dp))
-            Text(task.prompt.promptDe, style = daylightSerif(20.sp, lineHeightEm = 1.4f), color = Color.White.copy(alpha = 0.85f))
+            Text(task.prompt.promptDe, style = daylightReading(17.sp, 1.5f), color = Color.White.copy(alpha = 0.85f))
         }
         val words = draft.split(Regex("\\s+")).count { it.isNotBlank() }
         SimInput(
@@ -790,14 +808,14 @@ private fun SpeakingExamTask(
             Spacer(Modifier.height(6.dp))
             Text(task.scenario.topic, style = SimBody.copy(fontWeight = FontWeight.SemiBold), color = Color.White)
             Spacer(Modifier.height(8.dp))
-            Text(task.scenario.promptDe, style = daylightSerif(20.sp, lineHeightEm = 1.4f), color = Color.White.copy(alpha = 0.85f))
+            Text(task.scenario.promptDe, style = daylightReading(17.sp, 1.5f), color = Color.White.copy(alpha = 0.85f))
         }
         Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(Immersive.Glass).padding(20.dp)) {
             Text("Dein Beitrag (Transkript)", style = SimBody.copy(fontWeight = FontWeight.SemiBold), color = Color.White)
             Spacer(Modifier.height(6.dp))
             Text(
                 "Sprich laut, notiere dann deine Kernaussagen. Bewertet werden Wortabdeckung und Wendungen.",
-                style = daylightSerif(18.sp, lineHeightEm = 1.4f),
+                style = daylightReading(17.sp, 1.5f),
                 color = Color.White.copy(alpha = 0.85f)
             )
             Spacer(Modifier.height(10.dp))
@@ -869,7 +887,7 @@ private fun ExamReportScreen(
                         Text("Schwachdimension: ${result.weakestDimension}", style = SimBody, color = Immersive.Bad)
                     }
                     Spacer(Modifier.height(6.dp))
-                    Text(result.detailDe, style = daylightSerif(18.sp, lineHeightEm = 1.4f), color = Color.White.copy(alpha = 0.85f))
+                    Text(result.detailDe, style = daylightReading(17.sp, 1.5f), color = Color.White.copy(alpha = 0.85f))
                 }
             }
         }
@@ -906,7 +924,7 @@ private fun ExamReportScreen(
             Spacer(Modifier.height(10.dp))
             Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Immersive.Glass).padding(18.dp)) {
                 report.recommendationsDe.forEach { rec ->
-                    Text("· $rec", style = daylightSerif(20.sp, lineHeightEm = 1.4f), color = Color.White)
+                    Text("· $rec", style = daylightReading(17.sp, 1.5f), color = Color.White)
                     Spacer(Modifier.height(6.dp))
                 }
             }

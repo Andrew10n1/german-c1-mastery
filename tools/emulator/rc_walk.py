@@ -124,14 +124,20 @@ def walk_exams(prefix):
                 xml = dump('%s_exam_start' % prefix)
                 if tap(xml, ['Prüfung starten'], ymin=300):
                     time.sleep(7)
-                    for step_i in range(8):
+                    for step_i in range(24):
                         shot('%s_exam_run_%d' % (prefix, step_i))
                         xml2 = dump('%s_exam_run_%d' % (prefix, step_i))
-                        L('exam run %d labels: ' % step_i + ' | '.join(l[:40] for l in labels(xml2))[:700])
+                        L('exam run %d labels: ' % step_i + ' | '.join(l[:40] for l in labels(xml2))[:500])
                         check('%s exam run %d' % (prefix, step_i))
-                        if not tap(xml2, ['Weiter', 'Nächste', 'Überspringen', 'Starten', 'Los', 'Abgeben', 'Fertig', 'Beginnen'], ymin=300):
-                            sh('adb shell input swipe 540 1900 540 700 400', 20)
-                        time.sleep(5)
+                        # Edge swipe (x=30) scrolls the outer page; a swipe on the passage panel is swallowed by its own scroll.
+                        if not tap(xml2, ['Weiter'], ymin=300):
+                            for _s in range(3):
+                                sh('adb shell input swipe 30 1900 30 600 400', 20); time.sleep(1)
+                            xml3 = dump('%s_exam_run_%d_b' % (prefix, step_i))
+                            if not tap(xml3, ['Weiter', 'Prüfung abgeben'], ymin=300):
+                                L('exam run %d: no Weiter found' % step_i)
+                                break
+                        time.sleep(4)
                 else:
                     notes.append('%s: exam hub Prüfung starten not found' % prefix)
             else:
