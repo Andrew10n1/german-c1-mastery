@@ -1840,7 +1840,64 @@
      "evidence": "Meine ganzen Halbwahrheiten"
     }
    ]
+  },
+  {
+   "passage_id": "Ammersee_p057",
+   "article": "Ammersee",
+   "source": "https://de.wikipedia.org/wiki/Ammersee",
+   "revid": 268200340,
+   "audio_file_in_lane_S_bundle": "pas/Ammersee_p057.mp3",
+   "audio_source": "https://commons.wikimedia.org/wiki/File:De-Ammersee-article.ogg",
+   "text_licence": "CC BY-SA 4.0",
+   "audio_licence": "CC BY-SA 3.0 (Commons)",
+   "asr_match": 0.78,
+   "items": [
+    {
+     "n": 1,
+     "question": "Für wie lange erteilt die Schlösser- und Seenverwaltung die Bojengenehmigung?",
+     "options": {
+      "a": "Für zwanzig Jahre",
+      "b": "Für sieben Jahre",
+      "c": "Für ein Jahr"
+     },
+     "answer": "b",
+     "evidence": "für die Dauer von sieben Jahren erteilt"
+    },
+    {
+     "n": 2,
+     "question": "Wie lange beträgt die Wartezeit auf der Motorbootvormerkliste ungefähr?",
+     "options": {
+      "a": "Etwa drei Monate",
+      "b": "Etwa drei Jahre",
+      "c": "Etwa zehn Jahre"
+     },
+     "answer": "b",
+     "evidence": "Wartezeit von ungefähr drei Jahren"
+    },
+    {
+     "n": 3,
+     "question": "Wer darf trotz strenger Reglementierung Motorboote nutzen?",
+     "options": {
+      "a": "Zum Beispiel die Wasserwacht, die Wasserschutzpolizei und die Fischer",
+      "b": "Nur private Wassersportler am Ostufer",
+      "c": "Alle Urlauber ohne Genehmigung"
+     },
+     "answer": "a",
+     "evidence": "Ausnahmegenehmigungen haben die Wasserwacht"
+    },
+    {
+     "n": 4,
+     "question": "Wie lange gilt die Urlaubergenehmigung für Segel- und Elektroboote höchstens?",
+     "options": {
+      "a": "Sechs Monate",
+      "b": "Vier Wochen",
+      "c": "Zwei Tage"
+     },
+     "answer": "b",
+     "evidence": "für maximal vier Wochen erhalten"
+    }
+   ]
   }
  ],
- "total_items": 136
+ "total_items": 140
 }
