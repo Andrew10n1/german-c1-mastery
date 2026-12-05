@@ -1,0 +1,1254 @@
+{
+ "id": "c1_schreiben_teil2_training",
+ "structure_note": "Aufbau nach Goethe-Zertifikat C1 Schreiben Aufgabe 2 (formelle Mitteilung mit 10 Lücken), eigene Übungstexte. Kein Original-Prüfungsmaterial.",
+ "tasks": [
+  {
+   "task": "Schreiben Aufgabe 2",
+   "id": "s2_train_01",
+   "topicDe": "Zugverspätung und Fahrgastrechte",
+   "format": "formelle E-Mail/Brief mit 10 Lücken, 10 x 0,5 Punkte, ein oder zwei Wörter pro Lücke",
+   "time_min": 15,
+   "instruction": "Lena Hoffmann schreibt zwei Briefe über denselben Vorfall: einen privaten an eine Freundin und einen formellen an die Bahn. Fülle die Lücken im zweiten Brief. Nutze dazu eventuell die Informationen aus dem ersten Brief. Gewertet werden nur völlig korrekte Antworten.",
+   "letter_1": "Liebe Svenja,\n\ndu glaubst nicht, was mir am Freitag passiert ist! Mein ICE nach Hamburg hatte mehr als zwei Stunden Verspätung, weil ein anderer Zug vor uns auf der Strecke liegen geblieben war. Deshalb habe ich in Hannover meinen Anschlusszug verpasst und bin erst um 23:40 Uhr angekommen. Ein Taxi zum Hotel hat mich 35 Euro gekostet, weil nachts nichts mehr fuhr.\n\nIch habe gelesen, dass man bei mehr als 120 Minuten Verspätung die Hälfte des Fahrpreises zurückbekommt. Mein Ticket hat 98 Euro gekostet, also schreibe ich der Bahn heute und verlange das Geld.\n\nLiebe Grüße\nLena",
+   "letter_2": "An die Deutsche Bahn, Fahrgastrechte-Service\n\nSehr __(0)__ Damen und Herren,\n\nam vergangenen Freitag bin ich mit dem ICE 585 von München nach Hamburg gereist. Der Zug hatte eine Verspätung von mehr als zwei Stunden, weil ein anderer Zug auf der Strecke liegen __(01)__ war. __(02)__ der Verspätung habe ich in Hannover meinen Anschlusszug verpasst und konnte erst um 23:40 Uhr in Hamburg ankommen.\n\nBei einer Verspätung von mehr als 120 Minuten steht mir eine Erstattung von 50 Prozent des Fahrpreises __(03)__. Mein Ticket hat 98 Euro gekostet. Ich bitte Sie daher, mir 49 Euro auf mein Konto zu __(04)__. Außerdem möchte ich Sie __(05)__, mir die Taxikosten von 35 Euro zu erstatten, __(06)__ um diese Uhrzeit keine öffentlichen Verkehrsmittel mehr fuhren. Die Quittung füge ich diesem Schreiben __(07)__.\n\n__(08)__ Sie weitere Unterlagen benötigen, melden Sie sich bitte. Teilen Sie mir außerdem mit, bis wann ich mit der Zahlung rechnen __(09)__.\n\nMit freundlichen __(10)__\nLena Hoffmann",
+   "example": {
+    "gap": 0,
+    "answer": "geehrte"
+   },
+   "items": [
+    {
+     "n": 1,
+     "answer": [
+      "geblieben"
+     ],
+     "why": "liegen bleiben, Partizip II: liegen geblieben"
+    },
+    {
+     "n": 2,
+     "answer": [
+      "Wegen",
+      "Aufgrund",
+      "Infolge"
+     ],
+     "why": "Präposition mit Genitiv: wegen der Verspätung"
+    },
+    {
+     "n": 3,
+     "answer": [
+      "zu"
+     ],
+     "why": "eine Erstattung steht jemandem zu (zustehen)"
+    },
+    {
+     "n": 4,
+     "answer": [
+      "überweisen",
+      "zahlen",
+      "erstatten"
+     ],
+     "why": "Geld auf ein Konto überweisen"
+    },
+    {
+     "n": 5,
+     "answer": [
+      "bitten"
+     ],
+     "why": "jemanden bitten, etwas zu tun"
+    },
+    {
+     "n": 6,
+     "answer": [
+      "da",
+      "weil"
+     ],
+     "why": "Nebensatz mit Verb am Ende: da/weil"
+    },
+    {
+     "n": 7,
+     "answer": [
+      "bei"
+     ],
+     "why": "einem Schreiben etwas beifügen oder beilegen"
+    },
+    {
+     "n": 8,
+     "answer": [
+      "Falls",
+      "Wenn",
+      "Sofern",
+      "Sollten"
+     ],
+     "why": "Konditionalsatz am Satzanfang"
+    },
+    {
+     "n": 9,
+     "answer": [
+      "kann",
+      "darf"
+     ],
+     "why": "mit etwas rechnen können, Nebensatz mit Verb am Ende"
+    },
+    {
+     "n": 10,
+     "answer": [
+      "Grüßen"
+     ],
+     "why": "feste Grußformel"
+    }
+   ],
+   "scoring_note": "Rechtschreibfehler im Lösungswort = falsch. Alle Alternativen in 'answer' sind akzeptiert.",
+   "authorship": "Briefe und Lösungen geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "task": "Schreiben Aufgabe 2",
+   "id": "s2_train_02",
+   "topicDe": "Falsche Handyrechnung",
+   "format": "formelle E-Mail/Brief mit 10 Lücken, 10 x 0,5 Punkte, ein oder zwei Wörter pro Lücke",
+   "time_min": 15,
+   "instruction": "Tobias Wendt schreibt zwei Briefe über denselben Vorfall: einen privaten an einen Freund und einen formellen an den Mobilfunkanbieter. Fülle die Lücken im zweiten Brief. Nutze dazu eventuell die Informationen aus dem ersten Brief. Gewertet werden nur völlig korrekte Antworten.",
+   "letter_1": "Hallo Jan,\n\nich ärgere mich total: Auf meiner Handyrechnung für Mai stehen 44,90 Euro, dabei hat man mir beim Vertragsabschluss einen Tarif für 29,90 Euro im Monat zugesagt. Der Unterschied sind 15 Euro Roaming-Pauschale, obwohl ich im Mai gar nicht im Ausland war.\n\nIch habe schon zweimal bei der Hotline angerufen, aber niemand konnte mir helfen. Jetzt schreibe ich einen Brief und verlange eine korrigierte Rechnung.\n\nViele Grüße\nTobias",
+   "letter_2": "An MobilCom24 GmbH, Kundenservice\n\nSehr __(0)__ Damen und Herren,\n\nich beziehe mich auf Ihre Rechnung vom 2. Juni über 44,90 Euro. Bei Vertragsabschluss wurde mir ein Tarif für 29,90 Euro im Monat __(01)__. Die Differenz ergibt sich aus einer Roaming-Pauschale von 15 Euro, die Sie mir berechnet haben, obwohl ich mich im Mai nicht im Ausland __(02)__.\n\nIch habe bereits zweimal Ihre Hotline __(03)__, ohne dass mir geholfen werden konnte. Ich fordere Sie daher __(04)__, die Rechnung zu korrigieren und mir eine neue zuzusenden. Bis zur Klärung werde ich den strittigen Betrag nicht __(05)__.\n\nBitte senden Sie mir die korrigierte Rechnung innerhalb __(06)__ zehn Tagen zu. __(07)__ ich bis zum 20. Juni keine Antwort von Ihnen __(08)__, werde ich die Verbraucherzentrale einschalten. Ich hoffe auf eine schnelle __(09)__ des Problems.\n\nMit freundlichen __(10)__\nTobias Wendt",
+   "example": {
+    "gap": 0,
+    "answer": "geehrte"
+   },
+   "items": [
+    {
+     "n": 1,
+     "answer": [
+      "zugesagt",
+      "zugesichert",
+      "angeboten",
+      "versprochen"
+     ],
+     "why": "einen Tarif zusagen, Partizip II"
+    },
+    {
+     "n": 2,
+     "answer": [
+      "aufgehalten habe",
+      "befunden habe"
+     ],
+     "why": "sich aufhalten, Perfekt im Nebensatz"
+    },
+    {
+     "n": 3,
+     "answer": [
+      "angerufen",
+      "kontaktiert"
+     ],
+     "why": "die Hotline anrufen, Partizip II"
+    },
+    {
+     "n": 4,
+     "answer": [
+      "auf"
+     ],
+     "why": "jemanden zu etwas auffordern: Ich fordere Sie auf"
+    },
+    {
+     "n": 5,
+     "answer": [
+      "zahlen",
+      "bezahlen",
+      "überweisen"
+     ],
+     "why": "einen Betrag bezahlen"
+    },
+    {
+     "n": 6,
+     "answer": [
+      "von"
+     ],
+     "why": "innerhalb von + Dativ"
+    },
+    {
+     "n": 7,
+     "answer": [
+      "Sollte",
+      "Falls",
+      "Wenn"
+     ],
+     "why": "Konditionalsatz am Satzanfang"
+    },
+    {
+     "n": 8,
+     "answer": [
+      "erhalten",
+      "bekommen"
+     ],
+     "why": "Antwort erhalten, Infinitiv im Nebensatz"
+    },
+    {
+     "n": 9,
+     "answer": [
+      "Klärung",
+      "Lösung",
+      "Behebung"
+     ],
+     "why": "Nomen: Klärung des Problems"
+    },
+    {
+     "n": 10,
+     "answer": [
+      "Grüßen"
+     ],
+     "why": "feste Grußformel"
+    }
+   ],
+   "scoring_note": "Rechtschreibfehler im Lösungswort = falsch. Alle Alternativen in 'answer' sind akzeptiert.",
+   "authorship": "Briefe und Lösungen geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "task": "Schreiben Aufgabe 2",
+   "id": "s2_train_03",
+   "topicDe": "Abgesagter Volkshochschulkurs",
+   "format": "formelle E-Mail/Brief mit 10 Lücken, 10 x 0,5 Punkte, ein oder zwei Wörter pro Lücke",
+   "time_min": 15,
+   "instruction": "Sabine Roth schreibt zwei Briefe über denselben Vorfall: einen privaten an eine Freundin und einen formellen an die Volkshochschule. Fülle die Lücken im zweiten Brief. Nutze dazu eventuell die Informationen aus dem ersten Brief. Gewertet werden nur völlig korrekte Antworten.",
+   "letter_1": "Liebe Mara,\n\ndu erinnerst dich an meinen Spanischkurs an der Volkshochschule? Er sollte am 8. Oktober beginnen, und ich habe die Kursgebühr von 180 Euro schon bezahlt. Gestern habe ich per E-Mail erfahren, dass der Kurs wegen zu weniger Anmeldungen abgesagt wurde. Einen Ersatztermin bieten sie nicht an.\n\nIch möchte mein Geld zurück und schreibe deshalb heute an die Volkshochschule.\n\nLiebe Grüße\nSabine",
+   "letter_2": "An die Volkshochschule Neustadt, Anmeldung\n\nSehr __(0)__ Damen und Herren,\n\nich habe mich im September für den Kurs „Spanisch B1“ (Kursnummer 4471) __(01)__, der am 8. Oktober beginnen sollte, und die Gebühr von 180 Euro bereits überwiesen. Gestern habe ich per E-Mail erfahren, dass der Kurs __(02)__ zu geringer Teilnehmerzahl abgesagt wurde. Ein Ersatztermin ist mir nicht angeboten __(03)__.\n\nDa ich die Leistung nicht in Anspruch nehmen __(04)__, bitte ich Sie, die Kursgebühr vollständig __(05)__. Bitte teilen Sie mir __(06)__, bis wann ich mit der Rückzahlung rechnen kann.\n\nSollte der Kurs zu einem __(07)__ Zeitpunkt doch noch stattfinden, würde ich mich gern vormerken __(08)__. Für Rückfragen stehe ich Ihnen gern __(09)__ Verfügung.\n\nMit freundlichen __(10)__\nSabine Roth",
+   "example": {
+    "gap": 0,
+    "answer": "geehrte"
+   },
+   "items": [
+    {
+     "n": 1,
+     "answer": [
+      "angemeldet"
+     ],
+     "why": "sich anmelden, Perfekt"
+    },
+    {
+     "n": 2,
+     "answer": [
+      "wegen",
+      "aufgrund"
+     ],
+     "why": "Präposition mit Genitiv: wegen zu geringer Teilnehmerzahl"
+    },
+    {
+     "n": 3,
+     "answer": [
+      "worden"
+     ],
+     "why": "Perfekt Passiv: angeboten worden"
+    },
+    {
+     "n": 4,
+     "answer": [
+      "konnte"
+     ],
+     "why": "Präteritum von können im Nebensatz"
+    },
+    {
+     "n": 5,
+     "answer": [
+      "zu erstatten",
+      "zurückzuzahlen",
+      "zu überweisen",
+      "zurückzuerstatten"
+     ],
+     "why": "die Gebühr erstatten, Infinitiv mit zu"
+    },
+    {
+     "n": 6,
+     "answer": [
+      "mit"
+     ],
+     "why": "mitteilen, trennbar: Bitte teilen Sie mir mit"
+    },
+    {
+     "n": 7,
+     "answer": [
+      "späteren",
+      "anderen",
+      "neuen"
+     ],
+     "why": "Adjektiv im Dativ: zu einem späteren Zeitpunkt"
+    },
+    {
+     "n": 8,
+     "answer": [
+      "lassen"
+     ],
+     "why": "sich vormerken lassen"
+    },
+    {
+     "n": 9,
+     "answer": [
+      "zur"
+     ],
+     "why": "zur Verfügung stehen"
+    },
+    {
+     "n": 10,
+     "answer": [
+      "Grüßen"
+     ],
+     "why": "feste Grußformel"
+    }
+   ],
+   "scoring_note": "Rechtschreibfehler im Lösungswort = falsch. Alle Alternativen in 'answer' sind akzeptiert.",
+   "authorship": "Briefe und Lösungen geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "task": "Schreiben Aufgabe 2",
+   "id": "s2_train_04",
+   "topicDe": "Abgesagtes Konzert",
+   "format": "formelle E-Mail/Brief mit 10 Lücken, 10 x 0,5 Punkte, ein oder zwei Wörter pro Lücke",
+   "time_min": 15,
+   "instruction": "Felix Hartmann schreibt zwei Briefe über denselben Vorfall: einen privaten an einen Freund und einen formellen an den Ticketanbieter. Fülle die Lücken im zweiten Brief. Nutze dazu eventuell die Informationen aus dem ersten Brief. Gewertet werden nur völlig korrekte Antworten.",
+   "letter_1": "Hi Nico,\n\nunser Konzert am 14. November fällt aus! Die Band hat die ganze Tour wegen einer Krankheit des Sängers abgesagt. Ich habe die zwei Karten für 156 Euro im Internet bei Eventwelt gekauft, dazu kamen 12 Euro Servicegebühr. Auf der Webseite steht, dass man die Karten nicht umtauschen, aber zurückgeben kann und das Geld in 30 Tagen zurückbekommt.\n\nIch schreibe der Firma heute und verlange alles zurück, auch die Servicegebühr.\n\nBis bald\nFelix",
+   "letter_2": "An die Eventwelt GmbH, Ticketservice\n\nSehr __(0)__ Damen und Herren,\n\nich habe am 2. September über Ihr Portal zwei Eintrittskarten für das Konzert der Band „Nordlicht“ am 14. November in Köln für 156 Euro __(01)__. Hinzu kam eine Servicegebühr von 12 Euro.\n\nWie ich Ihrer E-Mail vom 20. Oktober entnehmen __(02)__, wurde die gesamte Tournee wegen der Erkrankung des Sängers abgesagt. __(03)__ Ihren Geschäftsbedingungen kann ich die Karten zurückgeben und erhalte den Kaufpreis binnen 30 Tagen zurück.\n\nIch bitte Sie daher, mir den Gesamtbetrag von 168 Euro zurückzuzahlen. Die Servicegebühr wurde mir __(04)__ eine Leistung berechnet, die ich nicht erhalten habe. Ich gehe davon __(05)__, dass die Rückzahlung ohne weitere Aufforderung erfolgt. Bitte bestätigen Sie mir den Eingang dieses Schreibens __(06)__ E-Mail.\n\n__(07)__ der Betrag nicht bis zum 30. November auf meinem Konto eingegangen ist, werde ich mich an die Verbraucherzentrale __(08)__. Ich hoffe, dass sich die Angelegenheit schnell klären __(09)__.\n\nMit freundlichen __(10)__\nFelix Hartmann",
+   "example": {
+    "gap": 0,
+    "answer": "geehrte"
+   },
+   "items": [
+    {
+     "n": 1,
+     "answer": [
+      "gekauft",
+      "erworben",
+      "bestellt",
+      "gebucht"
+     ],
+     "why": "Karten kaufen, Partizip II"
+    },
+    {
+     "n": 2,
+     "answer": [
+      "konnte"
+     ],
+     "why": "Wie ich entnehmen konnte, Präteritum"
+    },
+    {
+     "n": 3,
+     "answer": [
+      "Gemäß",
+      "Laut",
+      "Nach",
+      "Entsprechend"
+     ],
+     "why": "Präposition mit Dativ: gemäß Ihren Geschäftsbedingungen"
+    },
+    {
+     "n": 4,
+     "answer": [
+      "für"
+     ],
+     "why": "für eine Leistung berechnen"
+    },
+    {
+     "n": 5,
+     "answer": [
+      "aus"
+     ],
+     "why": "davon ausgehen, dass"
+    },
+    {
+     "n": 6,
+     "answer": [
+      "per",
+      "via"
+     ],
+     "why": "per E-Mail"
+    },
+    {
+     "n": 7,
+     "answer": [
+      "Falls",
+      "Wenn",
+      "Sofern"
+     ],
+     "why": "Konditionalsatz am Satzanfang, Verb am Ende"
+    },
+    {
+     "n": 8,
+     "answer": [
+      "wenden"
+     ],
+     "why": "sich an jemanden wenden, Infinitiv nach werde ich"
+    },
+    {
+     "n": 9,
+     "answer": [
+      "lässt"
+     ],
+     "why": "sich klären lassen: Die Angelegenheit lässt sich klären"
+    },
+    {
+     "n": 10,
+     "answer": [
+      "Grüßen"
+     ],
+     "why": "feste Grußformel"
+    }
+   ],
+   "scoring_note": "Rechtschreibfehler im Lösungswort = falsch. Alle Alternativen in 'answer' sind akzeptiert.",
+   "authorship": "Briefe und Lösungen geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "task": "Schreiben Aufgabe 2",
+   "id": "s2_train_05",
+   "topicDe": "Nicht zurückgezahlte Mietkaution",
+   "format": "formelle E-Mail/Brief mit 10 Lücken, 10 x 0,5 Punkte, ein oder zwei Wörter pro Lücke",
+   "time_min": 15,
+   "instruction": "Claudia Berg schreibt zwei Briefe über denselben Vorfall: einen privaten an eine Freundin und einen formellen an den ehemaligen Vermieter. Fülle die Lücken im zweiten Brief. Nutze dazu eventuell die Informationen aus dem ersten Brief. Gewertet werden nur völlig korrekte Antworten.",
+   "letter_1": "Liebe Anna,\n\nich bin im Juli aus der Wohnung in der Lindenstraße ausgezogen und habe sie ordentlich übergeben. Im Protokoll steht kein einziger Mangel. Meine Kaution von 1.350 Euro hätte ich nach spätestens drei Monaten zurückbekommen sollen, aber auf meinem Konto ist bis heute nichts. Der Vermieter geht auch nicht ans Telefon.\n\nJetzt schreibe ich ihm einen formellen Brief und setze ihm eine Frist bis zum 15. November.\n\nLiebe Grüße\nClaudia",
+   "letter_2": "An Herrn Dr. Wolf, Domstraße 12, 50667 Köln\n\nSehr __(0)__ Herr Dr. Wolf,\n\nich bin am 31. Juli aus der Wohnung in der Lindenstraße 14 __(01)__. Die Übergabe fand am selben Tag statt, und im Übergabeprotokoll sind keine Mängel __(02)__. Bei Mietbeginn habe ich eine Kaution von 1.350 Euro hinterlegt, die Sie bisher nicht zurückgezahlt haben.\n\nIch habe Sie bereits zweimal telefonisch zu erreichen __(03)__, leider ohne Erfolg. Ich setze Ihnen hiermit eine Frist __(04)__ zum 15. November. Sollte die Zahlung bis dahin nicht erfolgt __(05)__, werde ich rechtliche Schritte einleiten. Ich weise Sie darauf __(06)__, dass dann zusätzlich Zinsen und Anwaltskosten anfallen könnten.\n\nIch möchte ein gerichtliches Verfahren gern __(07)__ und bitte Sie deshalb um eine kurze schriftliche Rückmeldung. Bestätigen Sie mir bitte, __(08)__ Sie meine Forderung anerkennen. Für Rückfragen bin ich unter 0221 555 0192 jederzeit __(09)__.\n\nMit freundlichen __(10)__\nClaudia Berg",
+   "example": {
+    "gap": 0,
+    "answer": "geehrter"
+   },
+   "items": [
+    {
+     "n": 1,
+     "answer": [
+      "ausgezogen"
+     ],
+     "why": "ausziehen, Perfekt mit sein"
+    },
+    {
+     "n": 2,
+     "answer": [
+      "vermerkt",
+      "festgehalten",
+      "eingetragen",
+      "notiert",
+      "dokumentiert"
+     ],
+     "why": "im Protokoll vermerkt"
+    },
+    {
+     "n": 3,
+     "answer": [
+      "versucht"
+     ],
+     "why": "versuchen, Perfekt"
+    },
+    {
+     "n": 4,
+     "answer": [
+      "bis"
+     ],
+     "why": "eine Frist bis zum + Datum"
+    },
+    {
+     "n": 5,
+     "answer": [
+      "sein"
+     ],
+     "why": "Nebensatz im Konjunktiv: Sollte die Zahlung erfolgt sein"
+    },
+    {
+     "n": 6,
+     "answer": [
+      "hin"
+     ],
+     "why": "auf etwas hinweisen, trennbar"
+    },
+    {
+     "n": 7,
+     "answer": [
+      "vermeiden"
+     ],
+     "why": "ein Verfahren vermeiden"
+    },
+    {
+     "n": 8,
+     "answer": [
+      "dass"
+     ],
+     "why": "Nebensatz mit dass"
+    },
+    {
+     "n": 9,
+     "answer": [
+      "erreichbar"
+     ],
+     "why": "jemand ist erreichbar"
+    },
+    {
+     "n": 10,
+     "answer": [
+      "Grüßen"
+     ],
+     "why": "feste Grußformel"
+    }
+   ],
+   "scoring_note": "Rechtschreibfehler im Lösungswort = falsch. Alle Alternativen in 'answer' sind akzeptiert.",
+   "authorship": "Briefe und Lösungen geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "task": "Schreiben Aufgabe 2",
+   "id": "s2_train_06",
+   "topicDe": "Beschädigter Esstisch",
+   "format": "formelle E-Mail/Brief mit 10 Lücken, 10 x 0,5 Punkte, ein oder zwei Wörter pro Lücke",
+   "time_min": 15,
+   "instruction": "Daniel Kraft schreibt zwei Briefe über denselben Vorfall: einen privaten an einen Freund und einen formellen an das Möbelhaus. Fülle die Lücken im zweiten Brief. Nutze dazu eventuell die Informationen aus dem ersten Brief. Gewertet werden nur völlig korrekte Antworten.",
+   "letter_1": "Hi Paul,\n\nmein neuer Esstisch ist endlich angekommen, aber die Tischplatte hat einen tiefen Kratzer! Die Lieferanten haben den Tisch einfach vor die Haustür gestellt und sind gleich wieder gefahren, ich konnte vorher nichts prüfen. Der Tisch hat 649 Euro gekostet. Ich möchte entweder eine neue Platte oder einen Preisnachlass.\n\nIch schreibe heute an das Möbelhaus und schicke Fotos mit.\n\nGruß\nDaniel",
+   "letter_2": "An das Möbelhaus Wohnwelt GmbH, Kundendienst\n\nSehr __(0)__ Damen und Herren,\n\nam 9. Mai wurde mir der Esstisch „Nordic“ (Auftragsnummer 88213) zum Preis von 649 Euro __(01)__. Beim Auspacken habe ich festgestellt, dass die Tischplatte einen tiefen Kratzer __(02)__. Die Lieferanten haben den Tisch vor der Haustür abgestellt und sind sofort wieder abgefahren, sodass ich die Ware nicht __(03)__ der Übergabe prüfen konnte. Fotos des Schadens sind diesem Schreiben __(04)__.\n\nIch bitte Sie, mir innerhalb von 14 Tagen eine neue Tischplatte zu liefern __(05)__ einen Preisnachlass von 150 Euro zu gewähren. Sollte ich bis dahin nichts von Ihnen __(06)__, werde ich vom Kaufvertrag zurücktreten. Ich weise __(07)__ darauf hin, dass mir gesetzliche Gewährleistungsrechte zustehen.\n\nBitte vereinbaren Sie mit mir einen Termin, __(08)__ dem die Platte ausgetauscht werden kann. Ich erwarte Ihre Antwort in den __(09)__ Tagen.\n\nMit freundlichen __(10)__\nDaniel Kraft",
+   "example": {
+    "gap": 0,
+    "answer": "geehrte"
+   },
+   "items": [
+    {
+     "n": 1,
+     "answer": [
+      "geliefert",
+      "zugestellt"
+     ],
+     "why": "Ware liefern, Passiv Präteritum: wurde geliefert"
+    },
+    {
+     "n": 2,
+     "answer": [
+      "aufweist",
+      "hat"
+     ],
+     "why": "einen Kratzer aufweisen"
+    },
+    {
+     "n": 3,
+     "answer": [
+      "bei",
+      "während"
+     ],
+     "why": "bei der Übergabe"
+    },
+    {
+     "n": 4,
+     "answer": [
+      "beigefügt",
+      "beigelegt",
+      "angehängt",
+      "angefügt"
+     ],
+     "why": "Fotos sind beigefügt"
+    },
+    {
+     "n": 5,
+     "answer": [
+      "oder"
+     ],
+     "why": "entweder ... oder"
+    },
+    {
+     "n": 6,
+     "answer": [
+      "hören",
+      "gehört haben"
+     ],
+     "why": "von jemandem hören"
+    },
+    {
+     "n": 7,
+     "answer": [
+      "Sie"
+     ],
+     "why": "jemanden auf etwas hinweisen: Ich weise Sie darauf hin"
+    },
+    {
+     "n": 8,
+     "answer": [
+      "an",
+      "zu",
+      "bei"
+     ],
+     "why": "Relativsatz mit Präposition: an dem, zu dem"
+    },
+    {
+     "n": 9,
+     "answer": [
+      "nächsten",
+      "kommenden"
+     ],
+     "why": "Adjektiv im Dativ Plural: in den nächsten Tagen"
+    },
+    {
+     "n": 10,
+     "answer": [
+      "Grüßen"
+     ],
+     "why": "feste Grußformel"
+    }
+   ],
+   "scoring_note": "Rechtschreibfehler im Lösungswort = falsch. Alle Alternativen in 'answer' sind akzeptiert.",
+   "authorship": "Briefe und Lösungen geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "task": "Schreiben Aufgabe 2",
+   "id": "s2_train_07",
+   "topicDe": "Verzögerte Fahrradreparatur",
+   "format": "formelle E-Mail/Brief mit 10 Lücken, 10 x 0,5 Punkte, ein oder zwei Wörter pro Lücke",
+   "time_min": 15,
+   "instruction": "Elena Pohl schreibt zwei Briefe über denselben Vorfall: einen privaten an einen Freund und einen formellen an die Fahrradwerkstatt. Fülle die Lücken im zweiten Brief. Nutze dazu eventuell die Informationen aus dem ersten Brief. Gewertet werden nur völlig korrekte Antworten.",
+   "letter_1": "Hallo Ben,\n\nmein Fahrrad steht seit drei Wochen in der Werkstatt Schmitt. Am Anfang hieß es, die Reparatur der Gangschaltung dauere zwei Tage und koste etwa 80 Euro. Jetzt sagen sie, dass ein Ersatzteil fehlt und sie nicht wissen, wann es kommt. Ich brauche das Rad aber jeden Tag für den Weg zur Arbeit.\n\nIch will es bis Freitag zurück. Sonst hole ich es so ab, wie es ist, und zahle nur die 80 Euro. Ich schreibe der Werkstatt heute.\n\nElena",
+   "letter_2": "An Fahrrad Schmitt, Werkstattleitung\n\nSehr __(0)__ Damen und Herren,\n\nam 4. Mai habe ich mein Fahrrad zur Reparatur der Gangschaltung in Ihrer Werkstatt __(01)__. Man hat mir damals zugesagt, dass die Arbeiten zwei Tage dauern und etwa 80 Euro kosten würden. Inzwischen sind drei Wochen vergangen, ohne dass das Fahrrad repariert __(02)__ ist. Auf meine telefonische Nachfrage hieß __(03)__, ein Ersatzteil sei nicht lieferbar.\n\nIch bin auf mein Fahrrad angewiesen, da ich es täglich für den __(04)__ zur Arbeit benötige. Ich fordere Sie daher __(05)__, das Fahrrad bis spätestens Freitag zurückzugeben. Wenn die Reparatur bis dahin nicht fertig __(06)__, hole ich das Fahrrad in seinem jetzigen Zustand ab.\n\nFür die Verzögerung bin ich nicht verantwortlich, __(07)__ werde ich keine zusätzlichen Kosten übernehmen. Bitte __(08)__ Sie mir bis Mittwoch mit, ob das Fahrrad rechtzeitig fertig wird. Ich hoffe auf eine schnelle __(09)__.\n\nMit freundlichen __(10)__\nElena Pohl",
+   "example": {
+    "gap": 0,
+    "answer": "geehrte"
+   },
+   "items": [
+    {
+     "n": 1,
+     "answer": [
+      "abgegeben"
+     ],
+     "why": "ein Fahrrad abgeben, Perfekt"
+    },
+    {
+     "n": 2,
+     "answer": [
+      "worden"
+     ],
+     "why": "Perfekt Passiv im Nebensatz: repariert worden ist"
+    },
+    {
+     "n": 3,
+     "answer": [
+      "es"
+     ],
+     "why": "es hieß: unpersönliches Subjekt"
+    },
+    {
+     "n": 4,
+     "answer": [
+      "Weg",
+      "Arbeitsweg"
+     ],
+     "why": "der Weg zur Arbeit"
+    },
+    {
+     "n": 5,
+     "answer": [
+      "auf"
+     ],
+     "why": "jemanden auffordern: Ich fordere Sie auf"
+    },
+    {
+     "n": 6,
+     "answer": [
+      "ist",
+      "wird"
+     ],
+     "why": "Nebensatz mit Verb am Ende: fertig ist"
+    },
+    {
+     "n": 7,
+     "answer": [
+      "deshalb",
+      "daher",
+      "deswegen",
+      "darum"
+     ],
+     "why": "Folge, danach Verb an Position 2"
+    },
+    {
+     "n": 8,
+     "answer": [
+      "teilen"
+     ],
+     "why": "mitteilen, trennbar: Bitte teilen Sie mir mit"
+    },
+    {
+     "n": 9,
+     "answer": [
+      "Lösung",
+      "Rückmeldung",
+      "Antwort",
+      "Klärung"
+     ],
+     "why": "Nomen: auf eine schnelle Lösung hoffen"
+    },
+    {
+     "n": 10,
+     "answer": [
+      "Grüßen"
+     ],
+     "why": "feste Grußformel"
+    }
+   ],
+   "scoring_note": "Rechtschreibfehler im Lösungswort = falsch. Alle Alternativen in 'answer' sind akzeptiert.",
+   "authorship": "Briefe und Lösungen geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "task": "Schreiben Aufgabe 2",
+   "id": "s2_train_08",
+   "topicDe": "Einspruch gegen eine Prüfungsnote",
+   "format": "formelle E-Mail/Brief mit 10 Lücken, 10 x 0,5 Punkte, ein oder zwei Wörter pro Lücke",
+   "time_min": 15,
+   "instruction": "Amir Yilmaz schreibt zwei Briefe über denselben Vorfall: einen privaten an eine Freundin und einen formellen an das Prüfungsamt. Fülle die Lücken im zweiten Brief. Nutze dazu eventuell die Informationen aus dem ersten Brief. Gewertet werden nur völlig korrekte Antworten.",
+   "letter_1": "Liebe Lea,\n\nich habe heute das Ergebnis meiner Statistikklausur bekommen: 4,3, also durchgefallen! Dabei war ich mir sicher, dass ich genug Punkte hatte. Ich habe mir die Musterlösung angeschaut und glaube, dass bei der Korrektur von Aufgabe 3 ein Rechenfehler passiert ist.\n\nMan kann innerhalb von vier Wochen Widerspruch einlegen und die Klausur einsehen. Ich schreibe jetzt ans Prüfungsamt. Drück mir die Daumen!\n\nAmir",
+   "letter_2": "An das Prüfungsamt der Universität Münster\n\nSehr __(0)__ Damen und Herren,\n\nich habe an der Klausur „Statistik II“ am 12. Februar __(01)__ und mit der Note 4,3 nicht bestanden. Nach __(02)__ der Musterlösung gehe ich davon aus, dass bei der Bewertung von Aufgabe 3 ein Rechenfehler unterlaufen ist. Ich lege daher __(03)__ die Bewertung Widerspruch ein.\n\nAußerdem beantrage ich Einsicht __(04)__ meine Klausur und die Bewertungsunterlagen. Ich bitte Sie, mir hierfür innerhalb der Widerspruchsfrist von vier Wochen einen Termin zu __(05)__. Sollte sich der Fehler bestätigen, bitte ich Sie um eine Neubewertung. Eine Wiederholung der Klausur wäre für mich mit einem Semesterverlust __(06)__.\n\nDa ich im nächsten Semester mein Studium abschließen __(07)__, ist die Angelegenheit für mich besonders dringend. Ich bitte um eine schriftliche Bestätigung, __(08)__ mein Widerspruch fristgerecht eingegangen ist. Für Rückfragen __(09)__ ich Ihnen gern zur Verfügung.\n\nMit freundlichen __(10)__\nAmir Yilmaz",
+   "example": {
+    "gap": 0,
+    "answer": "geehrte"
+   },
+   "items": [
+    {
+     "n": 1,
+     "answer": [
+      "teilgenommen"
+     ],
+     "why": "an etwas teilnehmen, Perfekt"
+    },
+    {
+     "n": 2,
+     "answer": [
+      "Durchsicht",
+      "Einsicht",
+      "Prüfung",
+      "Auswertung"
+     ],
+     "why": "Nach Durchsicht der Musterlösung"
+    },
+    {
+     "n": 3,
+     "answer": [
+      "gegen"
+     ],
+     "why": "Widerspruch gegen etwas einlegen"
+    },
+    {
+     "n": 4,
+     "answer": [
+      "in"
+     ],
+     "why": "Einsicht in Unterlagen"
+    },
+    {
+     "n": 5,
+     "answer": [
+      "nennen",
+      "geben",
+      "vereinbaren",
+      "mitteilen",
+      "vorschlagen",
+      "anbieten"
+     ],
+     "why": "einen Termin nennen oder anbieten"
+    },
+    {
+     "n": 6,
+     "answer": [
+      "verbunden"
+     ],
+     "why": "mit etwas verbunden sein"
+    },
+    {
+     "n": 7,
+     "answer": [
+      "möchte",
+      "will",
+      "muss"
+     ],
+     "why": "Modalverb im Nebensatz"
+    },
+    {
+     "n": 8,
+     "answer": [
+      "dass"
+     ],
+     "why": "Nebensatz mit dass"
+    },
+    {
+     "n": 9,
+     "answer": [
+      "stehe"
+     ],
+     "why": "zur Verfügung stehen"
+    },
+    {
+     "n": 10,
+     "answer": [
+      "Grüßen"
+     ],
+     "why": "feste Grußformel"
+    }
+   ],
+   "scoring_note": "Rechtschreibfehler im Lösungswort = falsch. Alle Alternativen in 'answer' sind akzeptiert.",
+   "authorship": "Briefe und Lösungen geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "task": "Schreiben Aufgabe 2",
+   "id": "s2_train_09",
+   "topicDe": "Wasserschaden und Hausratversicherung",
+   "format": "formelle E-Mail/Brief mit 10 Lücken, 10 x 0,5 Punkte, ein oder zwei Wörter pro Lücke",
+   "time_min": 15,
+   "instruction": "Katrin Vogel schreibt zwei Briefe über denselben Vorfall: einen privaten an eine Freundin und einen formellen an die Versicherung. Fülle die Lücken im zweiten Brief. Nutze dazu eventuell die Informationen aus dem ersten Brief. Gewertet werden nur völlig korrekte Antworten.",
+   "letter_1": "Hallo Jule,\n\nbei mir gab es letzte Woche einen Rohrbruch in der Küche, alles stand unter Wasser. Die neue Küche und der Parkettboden sind hinüber. Ich habe den Schaden sofort der Versicherung gemeldet und Fotos per E-Mail geschickt, aber seit zwei Wochen kommt keine Antwort. Der Handwerker schätzt den Schaden auf etwa 6.000 Euro.\n\nJetzt schreibe ich einen Brief und verlange eine schnelle Bearbeitung.\n\nKatrin",
+   "letter_2": "An die Nordstern Versicherung AG, Schadenabteilung\n\nSehr __(0)__ Damen und Herren,\n\nam 3. März kam es in meiner Küche zu einem Rohrbruch, __(01)__ dem erhebliche Schäden an der Einbauküche und am Parkettboden entstanden sind. Ich habe den Schaden noch am selben Tag telefonisch gemeldet und Ihnen Fotos __(02)__ E-Mail geschickt. Ein Handwerker hat die Kosten der Instandsetzung auf rund 6.000 Euro __(03)__.\n\nSeit zwei Wochen habe ich keine Rückmeldung von Ihnen __(04)__. Nach Ihren Versicherungsbedingungen sind Sie __(05)__, den Schaden innerhalb einer angemessenen Frist zu regulieren. Ich bitte Sie daher, mir den Eingang meiner Schadensmeldung schriftlich zu __(06)__. Außerdem möchte ich wissen, __(07)__ wann ich mit einer Auszahlung rechnen kann.\n\nDa die Küche derzeit nicht nutzbar ist, entstehen mir täglich zusätzliche Kosten, __(08)__ ich gezwungen bin, auswärts zu essen. Ich erwarte Ihre Antwort bis spätestens zum 25. März. Andernfalls werde ich mich genötigt __(09)__, einen Rechtsanwalt einzuschalten.\n\nMit freundlichen __(10)__\nKatrin Vogel",
+   "example": {
+    "gap": 0,
+    "answer": "geehrte"
+   },
+   "items": [
+    {
+     "n": 1,
+     "answer": [
+      "bei"
+     ],
+     "why": "Relativsatz mit Präposition: bei dem"
+    },
+    {
+     "n": 2,
+     "answer": [
+      "per",
+      "via"
+     ],
+     "why": "per E-Mail"
+    },
+    {
+     "n": 3,
+     "answer": [
+      "geschätzt",
+      "beziffert",
+      "veranschlagt"
+     ],
+     "why": "Kosten schätzen, Partizip II"
+    },
+    {
+     "n": 4,
+     "answer": [
+      "erhalten",
+      "bekommen"
+     ],
+     "why": "Rückmeldung erhalten, Perfekt"
+    },
+    {
+     "n": 5,
+     "answer": [
+      "verpflichtet"
+     ],
+     "why": "zu etwas verpflichtet sein"
+    },
+    {
+     "n": 6,
+     "answer": [
+      "bestätigen"
+     ],
+     "why": "den Eingang bestätigen"
+    },
+    {
+     "n": 7,
+     "answer": [
+      "bis"
+     ],
+     "why": "bis wann"
+    },
+    {
+     "n": 8,
+     "answer": [
+      "da",
+      "weil"
+     ],
+     "why": "Begründung, Nebensatz mit Verb am Ende"
+    },
+    {
+     "n": 9,
+     "answer": [
+      "sehen"
+     ],
+     "why": "sich genötigt sehen, etwas zu tun"
+    },
+    {
+     "n": 10,
+     "answer": [
+      "Grüßen"
+     ],
+     "why": "feste Grußformel"
+    }
+   ],
+   "scoring_note": "Rechtschreibfehler im Lösungswort = falsch. Alle Alternativen in 'answer' sind akzeptiert.",
+   "authorship": "Briefe und Lösungen geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "task": "Schreiben Aufgabe 2",
+   "id": "s2_train_10",
+   "topicDe": "Mängel in der Ferienwohnung",
+   "format": "formelle E-Mail/Brief mit 10 Lücken, 10 x 0,5 Punkte, ein oder zwei Wörter pro Lücke",
+   "time_min": 15,
+   "instruction": "Markus Engel schreibt zwei Briefe über denselben Vorfall: einen privaten an einen Freund und einen formellen an die Ferienvermittlung. Fülle die Lücken im zweiten Brief. Nutze dazu eventuell die Informationen aus dem ersten Brief. Gewertet werden nur völlig korrekte Antworten.",
+   "letter_1": "Hi Tim,\n\ndie Ferienwohnung am Gardasee war eine Katastrophe! Im Prospekt standen ein Balkon mit Seeblick, eine Klimaanlage und fünf Minuten bis zum Strand. In Wirklichkeit hatten wir Blick auf eine Baustelle, die Klimaanlage hat nie funktioniert, und zum Strand ging man 25 Minuten. Wir haben 1.120 Euro für eine Woche bezahlt. Ich will mindestens 400 Euro zurück.\n\nFotos habe ich gemacht und schreibe heute an die Vermittlung.\n\nMarkus",
+   "letter_2": "An die Ferienvermittlung SeeBlick GmbH, Kundenservice\n\nSehr __(0)__ Damen und Herren,\n\nvom 5. bis 12. Juli habe ich über Ihr Unternehmen die Ferienwohnung „Casa Lago“ in Malcesine gebucht und dafür 1.120 Euro __(01)__. In der Beschreibung wurden ein Balkon mit Seeblick, eine Klimaanlage und ein Strand in fünf Gehminuten __(02)__.\n\nBei der Ankunft musste ich jedoch feststellen, dass diese Angaben nicht der Wirklichkeit __(03)__. Vom Balkon sah man auf eine Baustelle, die Klimaanlage funktionierte __(04)__, und der Strand war erst nach 25 Minuten zu Fuß zu erreichen. Ich habe die Mängel noch am Anreisetag Ihrer Vertreterin vor Ort gemeldet, aber es wurde keine Abhilfe __(05)__.\n\nAufgrund dieser Mängel halte ich eine Minderung des Reisepreises für __(06)__. Ich verlange daher eine Erstattung in Höhe __(07)__ 400 Euro. Fotos der Mängel __(08)__ ich diesem Schreiben bei.\n\nBitte überweisen Sie den Betrag innerhalb von 14 Tagen. __(09)__ Sie dies nicht tun, werde ich rechtliche Schritte prüfen.\n\nMit freundlichen __(10)__\nMarkus Engel",
+   "example": {
+    "gap": 0,
+    "answer": "geehrte"
+   },
+   "items": [
+    {
+     "n": 1,
+     "answer": [
+      "bezahlt",
+      "gezahlt",
+      "überwiesen"
+     ],
+     "why": "Preis bezahlen, Partizip II"
+    },
+    {
+     "n": 2,
+     "answer": [
+      "versprochen",
+      "zugesichert",
+      "angegeben",
+      "beschrieben"
+     ],
+     "why": "Angaben wurden zugesichert, Passiv"
+    },
+    {
+     "n": 3,
+     "answer": [
+      "entsprachen"
+     ],
+     "why": "entsprechen mit Dativ, Präteritum im Nebensatz"
+    },
+    {
+     "n": 4,
+     "answer": [
+      "nicht",
+      "gar nicht"
+     ],
+     "why": "Verneinung des Verbs"
+    },
+    {
+     "n": 5,
+     "answer": [
+      "geschaffen",
+      "angeboten"
+     ],
+     "why": "Abhilfe schaffen, Partizip II"
+    },
+    {
+     "n": 6,
+     "answer": [
+      "angemessen",
+      "gerechtfertigt",
+      "berechtigt",
+      "angebracht"
+     ],
+     "why": "für angemessen halten"
+    },
+    {
+     "n": 7,
+     "answer": [
+      "von"
+     ],
+     "why": "in Höhe von + Betrag"
+    },
+    {
+     "n": 8,
+     "answer": [
+      "füge",
+      "lege"
+     ],
+     "why": "beifügen oder beilegen, trennbar"
+    },
+    {
+     "n": 9,
+     "answer": [
+      "Falls",
+      "Wenn",
+      "Sofern",
+      "Sollten"
+     ],
+     "why": "Konditionalsatz am Satzanfang"
+    },
+    {
+     "n": 10,
+     "answer": [
+      "Grüßen"
+     ],
+     "why": "feste Grußformel"
+    }
+   ],
+   "scoring_note": "Rechtschreibfehler im Lösungswort = falsch. Alle Alternativen in 'answer' sind akzeptiert.",
+   "authorship": "Briefe und Lösungen geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "task": "Schreiben Aufgabe 2",
+   "id": "s2_train_11",
+   "topicDe": "Zeitungsabo trotz Kündigung",
+   "format": "formelle E-Mail/Brief mit 10 Lücken, 10 x 0,5 Punkte, ein oder zwei Wörter pro Lücke",
+   "time_min": 15,
+   "instruction": "Petra Lindner schreibt zwei Briefe über denselben Vorfall: einen privaten an eine Freundin und einen formellen an den Zeitungsverlag. Fülle die Lücken im zweiten Brief. Nutze dazu eventuell die Informationen aus dem ersten Brief. Gewertet werden nur völlig korrekte Antworten.",
+   "letter_1": "Liebe Ulla,\n\nich habe mein Abo der Rheinischen Zeitung zum Jahresende gekündigt, per Brief und rechtzeitig im Oktober. Sogar eine Bestätigung habe ich bekommen. Trotzdem haben sie mir im Januar wieder 38,90 Euro abgebucht, und die Zeitung kommt immer noch! Ich habe schon dreimal angerufen, aber es hat sich nichts geändert.\n\nJetzt schreibe ich an den Verlag und verlange mein Geld zurück.\n\nPetra",
+   "letter_2": "An den Verlag der Rheinischen Zeitung, Abo-Service\n\nSehr __(0)__ Damen und Herren,\n\nich habe mein Abonnement (Kundennummer 204118) am 14. Oktober schriftlich zum 31. Dezember __(01)__. Mit Schreiben vom 20. Oktober haben Sie mir die Kündigung __(02)__. Trotzdem wurde mir die Zeitung im Januar weiter zugestellt, und Sie haben 38,90 Euro von meinem Konto __(03)__.\n\nDa das Abonnement beendet ist, besteht dafür keine rechtliche __(04)__. Ich bitte Sie, den Betrag umgehend zu erstatten und die Belieferung sofort __(05)__. Bitte teilen Sie mir schriftlich __(06)__, dass die Kündigung wirksam ist.\n\nIch habe Ihre Hotline bereits dreimal angerufen, ohne dass sich etwas __(07)__ hat. Sollte ich bis zum 10. Februar keine Rückzahlung erhalten haben, werde ich die Lastschrift bei meiner Bank __(08)__ lassen. Ich bedauere, dass es überhaupt zu dieser Situation __(09)__ ist.\n\nMit freundlichen __(10)__\nPetra Lindner",
+   "example": {
+    "gap": 0,
+    "answer": "geehrte"
+   },
+   "items": [
+    {
+     "n": 1,
+     "answer": [
+      "gekündigt"
+     ],
+     "why": "kündigen, Perfekt"
+    },
+    {
+     "n": 2,
+     "answer": [
+      "bestätigt"
+     ],
+     "why": "die Kündigung bestätigen, Perfekt"
+    },
+    {
+     "n": 3,
+     "answer": [
+      "abgebucht",
+      "eingezogen"
+     ],
+     "why": "Betrag abbuchen, Perfekt"
+    },
+    {
+     "n": 4,
+     "answer": [
+      "Grundlage",
+      "Verpflichtung",
+      "Berechtigung"
+     ],
+     "why": "keine rechtliche Grundlage"
+    },
+    {
+     "n": 5,
+     "answer": [
+      "einzustellen"
+     ],
+     "why": "die Belieferung einstellen, Infinitiv mit zu"
+    },
+    {
+     "n": 6,
+     "answer": [
+      "mit"
+     ],
+     "why": "mitteilen, trennbar"
+    },
+    {
+     "n": 7,
+     "answer": [
+      "geändert"
+     ],
+     "why": "sich ändern, Perfekt im Nebensatz"
+    },
+    {
+     "n": 8,
+     "answer": [
+      "zurückbuchen",
+      "rückbuchen",
+      "stornieren"
+     ],
+     "why": "eine Lastschrift zurückbuchen lassen"
+    },
+    {
+     "n": 9,
+     "answer": [
+      "gekommen"
+     ],
+     "why": "es ist zu etwas gekommen"
+    },
+    {
+     "n": 10,
+     "answer": [
+      "Grüßen"
+     ],
+     "why": "feste Grußformel"
+    }
+   ],
+   "scoring_note": "Rechtschreibfehler im Lösungswort = falsch. Alle Alternativen in 'answer' sind akzeptiert.",
+   "authorship": "Briefe und Lösungen geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "task": "Schreiben Aufgabe 2",
+   "id": "s2_train_12",
+   "topicDe": "Einspruch gegen ein Verwarnungsgeld",
+   "format": "formelle E-Mail/Brief mit 10 Lücken, 10 x 0,5 Punkte, ein oder zwei Wörter pro Lücke",
+   "time_min": 15,
+   "instruction": "Joachim Neumann schreibt zwei Briefe über denselben Vorfall: einen privaten an einen Freund und einen formellen an das Ordnungsamt. Fülle die Lücken im zweiten Brief. Nutze dazu eventuell die Informationen aus dem ersten Brief. Gewertet werden nur völlig korrekte Antworten.",
+   "letter_1": "Hi Sven,\n\nich habe ein Knöllchen über 55 Euro bekommen, weil ich angeblich am 8. April in der Wallstraße im Halteverbot geparkt habe. Aber wegen der Baustelle war das Schild komplett verdeckt, und ich habe ein Foto gemacht, auf dem man kein Schild sieht. Außerdem war ich nur ein paar Minuten dort, um meine gehbehinderte Mutter abzuholen.\n\nIch lege Widerspruch ein.\n\nJo",
+   "letter_2": "An die Stadt Freiburg, Ordnungsamt, Bußgeldstelle\n\nSehr __(0)__ Damen und Herren,\n\ngegen den Bescheid vom 22. April (Aktenzeichen 77-4410) über ein Verwarnungsgeld von 55 Euro __(01)__ ich hiermit Widerspruch ein.\n\nMir wird vorgeworfen, am 8. April in der Wallstraße im Halteverbot geparkt __(02)__ haben. Das Verkehrsschild war jedoch wegen einer Baustelle nicht zu __(03)__, da es von einem Bauzaun verdeckt __(04)__. Das Foto, __(05)__ den Zustand zeigt, liegt diesem Schreiben bei.\n\nIch habe nur wenige Minuten dort gehalten, __(06)__ meine gehbehinderte Mutter abzuholen. Ein Verschulden liegt daher meinerseits nicht __(07)__. Ich bitte Sie, das Verfahren einzustellen und den Bescheid __(08)__. Sollten Sie dem Widerspruch nicht abhelfen, bitte ich __(09)__ eine rechtsmittelfähige Entscheidung.\n\nMit freundlichen __(10)__\nJoachim Neumann",
+   "example": {
+    "gap": 0,
+    "answer": "geehrte"
+   },
+   "items": [
+    {
+     "n": 1,
+     "answer": [
+      "lege"
+     ],
+     "why": "Widerspruch einlegen, 1. Person Singular, Verb an Position 2"
+    },
+    {
+     "n": 2,
+     "answer": [
+      "zu"
+     ],
+     "why": "Infinitiv mit zu nach haben: geparkt zu haben"
+    },
+    {
+     "n": 3,
+     "answer": [
+      "sehen",
+      "erkennen"
+     ],
+     "why": "nicht zu sehen sein"
+    },
+    {
+     "n": 4,
+     "answer": [
+      "wurde",
+      "war"
+     ],
+     "why": "verdeckt werden oder verdeckt sein"
+    },
+    {
+     "n": 5,
+     "answer": [
+      "das",
+      "welches"
+     ],
+     "why": "Relativpronomen, Neutrum: das Foto, das"
+    },
+    {
+     "n": 6,
+     "answer": [
+      "um"
+     ],
+     "why": "um ... zu + Infinitiv"
+    },
+    {
+     "n": 7,
+     "answer": [
+      "vor"
+     ],
+     "why": "ein Verschulden liegt vor"
+    },
+    {
+     "n": 8,
+     "answer": [
+      "aufzuheben",
+      "zurückzunehmen"
+     ],
+     "why": "einen Bescheid aufheben, Infinitiv mit zu"
+    },
+    {
+     "n": 9,
+     "answer": [
+      "um"
+     ],
+     "why": "um etwas bitten + Akkusativ"
+    },
+    {
+     "n": 10,
+     "answer": [
+      "Grüßen"
+     ],
+     "why": "feste Grußformel"
+    }
+   ],
+   "scoring_note": "Rechtschreibfehler im Lösungswort = falsch. Alle Alternativen in 'answer' sind akzeptiert.",
+   "authorship": "Briefe und Lösungen geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "task": "Schreiben Aufgabe 2",
+   "id": "s2_train_13",
+   "topicDe": "Preiserhöhung beim Stromanbieter",
+   "format": "formelle E-Mail/Brief mit 10 Lücken, 10 x 0,5 Punkte, ein oder zwei Wörter pro Lücke",
+   "time_min": 15,
+   "instruction": "Lisa Maurer schreibt zwei Briefe über denselben Vorfall: einen privaten an eine Freundin und einen formellen an den Stromanbieter. Fülle die Lücken im zweiten Brief. Nutze dazu eventuell die Informationen aus dem ersten Brief. Gewertet werden nur völlig korrekte Antworten.",
+   "letter_1": "Hallo Eva,\n\nmein Stromanbieter hat den Preis ab 1. März um 20 Prozent erhöht, und zwar ohne mich vorher zu informieren! Ich habe es nur gemerkt, weil sich mein Abschlag geändert hat. Ich weiß, dass man bei einer Preiserhöhung ein Sonderkündigungsrecht hat. Also kündige ich sofort und suche mir einen günstigeren Anbieter.\n\nLisa",
+   "letter_2": "An die StadtEnergie Süd GmbH, Kundenservice\n\nSehr __(0)__ Damen und Herren,\n\nmit Schreiben vom 3. Februar haben Sie mir mitgeteilt, dass sich der Strompreis zum 1. März um 20 Prozent __(01)__. Eine Ankündigung dieser Erhöhung habe ich zuvor nicht __(02)__. Die Information ist mir erst mit der Änderung des Abschlags bekannt __(03)__.\n\n__(04)__ der Preiserhöhung steht mir ein Sonderkündigungsrecht zu. Ich kündige den Liefervertrag (Kundennummer 5530917) daher fristlos, hilfsweise __(05)__ zum nächstmöglichen Zeitpunkt. Bitte bestätigen Sie mir die Kündigung und das Datum des Vertragsendes __(06)__.\n\nIch bitte Sie außerdem, mir die Zählerstände __(07)__ Vertragsende mitzuteilen. Zukünftig möchte ich keine Werbung von Ihnen mehr __(08)__. Ich gehe davon aus, dass die Belieferung bis zum Vertragsende ohne Unterbrechung __(09)__.\n\nMit freundlichen __(10)__\nLisa Maurer",
+   "example": {
+    "gap": 0,
+    "answer": "geehrte"
+   },
+   "items": [
+    {
+     "n": 1,
+     "answer": [
+      "erhöht"
+     ],
+     "why": "sich erhöhen, Präsens im Nebensatz"
+    },
+    {
+     "n": 2,
+     "answer": [
+      "erhalten",
+      "bekommen"
+     ],
+     "why": "Ankündigung erhalten, Perfekt"
+    },
+    {
+     "n": 3,
+     "answer": [
+      "geworden"
+     ],
+     "why": "bekannt werden, Perfekt"
+    },
+    {
+     "n": 4,
+     "answer": [
+      "Wegen",
+      "Aufgrund",
+      "Infolge",
+      "Bei"
+     ],
+     "why": "Präposition mit Genitiv oder Dativ am Satzanfang"
+    },
+    {
+     "n": 5,
+     "answer": [
+      "ordentlich"
+     ],
+     "why": "ordentliche Kündigung, hilfsweise ordentlich"
+    },
+    {
+     "n": 6,
+     "answer": [
+      "schriftlich"
+     ],
+     "why": "schriftlich bestätigen"
+    },
+    {
+     "n": 7,
+     "answer": [
+      "zum",
+      "bei"
+     ],
+     "why": "zum oder bei Vertragsende"
+    },
+    {
+     "n": 8,
+     "answer": [
+      "erhalten",
+      "bekommen"
+     ],
+     "why": "Werbung erhalten, Infinitiv nach möchte"
+    },
+    {
+     "n": 9,
+     "answer": [
+      "erfolgt",
+      "weiterläuft",
+      "fortgesetzt wird"
+     ],
+     "why": "Nebensatz mit Verb am Ende"
+    },
+    {
+     "n": 10,
+     "answer": [
+      "Grüßen"
+     ],
+     "why": "feste Grußformel"
+    }
+   ],
+   "scoring_note": "Rechtschreibfehler im Lösungswort = falsch. Alle Alternativen in 'answer' sind akzeptiert.",
+   "authorship": "Briefe und Lösungen geschrieben von Instinct, nicht von Menschen geprüft"
+  }
+ ]
+}

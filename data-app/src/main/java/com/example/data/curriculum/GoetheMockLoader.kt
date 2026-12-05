@@ -52,6 +52,8 @@ data class GoetheSchreiben2(
     val minutes: Int, val instructionDe: String, val letter1De: String, val letter2De: String,
     val exampleAnswer: String, val items: List<GoetheLetterGap>, val scoringNoteDe: String, val authorship: String
 )
+/** Standalone Schreiben Teil 2 (formelle Mitteilung mit 10 Lücken) for training outside a full mock (5 Dec 2026, Instinct). */
+data class GoetheSchreiben2Training(val id: String, val topicDe: String, val task: GoetheSchreiben2)
 data class GoetheSprechen1(
     val prepMinutes: Int, val formatDe: String, val prompts: List<GoetheSpeakingPrompt>, val authorship: String
 )
@@ -267,6 +269,29 @@ object GoetheMockLoader {
             (0 until items.length()).map { items.getJSONObject(it) }.map { GoetheLetterGap(it.getInt("n"), strings(it.getJSONArray("answer"))) },
             o.optString("scoring_note"), o.optString("authorship")
         )
+    }
+
+    const val SCHREIBEN2_TRAINING_FILE = "c1_schreiben_teil2_training.json"
+
+    /** Standalone Teil-2 gap-fill tasks; a malformed task is skipped, not the whole file. */
+    fun parseSchreiben2Training(json: String?): List<GoetheSchreiben2Training> {
+        val arr = json?.let { runCatching { JSONObject(it).optJSONArray("tasks") }.getOrNull() } ?: return emptyList()
+        val seen = mutableSetOf<String>()
+        return (0 until arr.length()).mapNotNull { i ->
+            runCatching {
+                val o = arr.getJSONObject(i)
+                val id = o.getString("id")
+                if (!seen.add(id)) return@runCatching null
+                GoetheSchreiben2Training(id, o.optString("topicDe"), schreiben2(o))
+            }.onFailure { Log.w(TAG, "Skipping Schreiben-2 training task $i: ${it.message}") }.getOrNull()
+        }
+    }
+
+    fun loadSchreiben2Training(context: Context?): List<GoetheSchreiben2Training> {
+        if (context == null) return emptyList()
+        val text = runCatching { context.assets.open(SCHREIBEN2_TRAINING_FILE).bufferedReader().use { it.readText() } }
+            .onFailure { Log.w(TAG, "$SCHREIBEN2_TRAINING_FILE unreadable: ${it.message}") }.getOrNull()
+        return parseSchreiben2Training(text)
     }
 
     private fun sprechen1(o: JSONObject): GoetheSprechen1 {
