@@ -1,5 +1,8 @@
 # Content map (source-read; existence vs connection vs pedagogical integration)
 
+> **Update (5 Dec 2026 (Berlin), Instinct):** current counts are in the content table of [APP-GUIDE-2026-12-05](APP-GUIDE-2026-12-05.md). The 750-entry collocation bank was removed on 4 Dec 2026, so mentions of it below are historical.
+
+
 
 ## Update — 1 Dec 2026 (authentic-content-first migration, HEAD `addedf83`, UNCOMPILED)
 

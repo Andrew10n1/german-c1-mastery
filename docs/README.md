@@ -2,7 +2,11 @@
 
 - **[Phase 2 DataStore public API correction](changes/2026-12-02-phase2-preserve-datastore-public-api.md)**: restored DataStore as an API dependency of `:ui-components` because `FocusStageSoundManager.dataStore` is a public `DataStore<Preferences>` property; also removed a duplicate `map` import. This supersedes the earlier dependency-removal note for `:ui-components`.
 
-## Current authoritative status (3 Dec 2026)
+## Current authoritative status (5 Dec 2026)
+
+- **[App guide, 5 Dec 2026](APP-GUIDE-2026-12-05.md)**, **[current state](CURRENT-STATE-2026-12-05.md)** and **[open items](OPEN-ITEMS-2026-12-05.md)** (5 Dec 2026 (Berlin), Instinct) replace the 3 Dec pages below. Statements below that CI is not running, that a self-hosted runner is used, or that the app is only "dark editorial with a warm paper reading surface" are historical. The 750-entry collocation bank was removed on 4 Dec 2026.
+
+### Status of 3 Dec 2026 (superseded)
 
 - **[Current state, 3 Dec 2026](CURRENT-STATE-2026-12-03.md)**: what is on `main`, what is only on lane branches, how it was verified. Supersedes the 1 Dec snapshot below (3 Dec 2026, Instinct).
 - **[Open items, 3 Dec 2026](OPEN-ITEMS-2026-12-03.md)** and **[session log, 3 Dec 2026](changes/2026-12-03-session-log.md)**; [integration log](changes/2026-12-03-integration-log.md), [Lane L bug scan](changes/2026-12-03-lane-l-bug-scan.md), [foreign-key deferral](changes/2026-12-03-foreign-keys-deferred.md).
