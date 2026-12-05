@@ -61,8 +61,8 @@ private val PrimaryLabel = TextStyle(fontSize = 17.sp, lineHeight = 22.sp, fontW
 private val SecondaryLabel = TextStyle(fontSize = 16.sp, lineHeight = 21.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.1.sp)
 private val TertiaryLabel = TextStyle(fontSize = 15.sp, lineHeight = 20.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.1.sp)
 
-private val ViolTop = Color(0xFF9B87FF)
-private val ViolBottom = Color(0xFF5A3FE0)
+private val ViolTop = Color(0xFFB4A3FF)
+private val ViolBottom = Color(0xFF4B2FD0)
 
 @Composable
 fun AppButton(
@@ -94,10 +94,10 @@ fun AppButton(
     val bottom = accent?.deep ?: ViolBottom
     val glow = accent?.glow ?: Color(0xFF7C5CFF)
     val fill: Brush = when {
-        style == AppButtonStyle.Primary && enabled -> Brush.verticalGradient(listOf(top, bottom))
+        style == AppButtonStyle.Primary && enabled -> Brush.verticalGradient(listOf(androidx.compose.ui.graphics.lerp(top, bottom, 0.15f), bottom))
         style == AppButtonStyle.Primary -> Brush.verticalGradient(listOf(Color(0xFF4A4670), Color(0xFF383559)))
         style == AppButtonStyle.Secondary && onLight -> Brush.verticalGradient(listOf(Color(0xFF5A3FE0).copy(alpha = 0.14f), Color(0xFF5A3FE0).copy(alpha = 0.08f)))
-        style == AppButtonStyle.Secondary -> Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.20f), Color.White.copy(alpha = 0.08f)))
+        style == AppButtonStyle.Secondary -> Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.30f), Color.White.copy(alpha = 0.10f)))
         onLight -> Brush.verticalGradient(listOf(Color(0xFF5A3FE0).copy(alpha = 0.10f), Color(0xFF5A3FE0).copy(alpha = 0.06f)))
         else -> Brush.verticalGradient(listOf(top.copy(alpha = 0.20f), bottom.copy(alpha = 0.16f)))
     }
@@ -114,7 +114,7 @@ fun AppButton(
             .graphicsLayer { scaleX = scale; scaleY = scale; alpha = if (enabled || style == AppButtonStyle.Primary) 1f else 0.45f }
             .then(
                 if (style == AppButtonStyle.Primary && enabled) {
-                    Modifier.shadow(if (pressed) 4.dp else 14.dp, shape, clip = false, ambientColor = glow, spotColor = glow)
+                    Modifier.shadow(if (pressed) 6.dp else 22.dp, shape, clip = false, ambientColor = glow, spotColor = glow)
                 } else {
                     Modifier
                 }
@@ -126,12 +126,16 @@ fun AppButton(
                 if (style != AppButtonStyle.Tertiary && !onLight || style == AppButtonStyle.Primary) {
                     drawRect(
                         Brush.verticalGradient(
-                            listOf(Color.White.copy(alpha = if (style == AppButtonStyle.Primary && enabled) 0.38f else 0.14f), Color.Transparent),
+                            listOf(Color.White.copy(alpha = if (style == AppButtonStyle.Primary && enabled) 0.22f else 0.10f), Color.Transparent),
                             endY = size.height * 0.5f
                         )
                     )
                 }
-                if (pressed && enabled) drawRect(Color.Black.copy(alpha = 0.16f))
+                if (style != AppButtonStyle.Tertiary && !onLight) {
+                    val hl = if (style == AppButtonStyle.Primary && enabled) 0.4f else 0.22f
+                    drawLine(Color.White.copy(alpha = hl), Offset(size.height * 0.45f, 1.5f), Offset(size.width - size.height * 0.45f, 1.5f), strokeWidth = 1.5f)
+                }
+                if (pressed && enabled) drawRect(Color.Black.copy(alpha = 0.2f))
             }
             .semantics(mergeDescendants = true) { role = Role.Button; if (!enabled) disabled() }
             .clickable(interactionSource = src, indication = null, enabled = enabled, role = Role.Button, onClick = {
@@ -162,7 +166,7 @@ fun AppButton(
 
 @Composable
 private fun IconChip(icon: ImageVector, tint: Color) {
-    Box(Modifier.size(32.dp).clip(CircleShape).background(tint.copy(alpha = 0.14f).takeIf { tint != Color.White } ?: Color.White.copy(alpha = 0.22f)), contentAlignment = Alignment.Center) {
-        Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(18.dp))
+    Box(Modifier.size(34.dp).clip(CircleShape).background(tint.copy(alpha = 0.14f).takeIf { tint != Color.White } ?: Color.White.copy(alpha = 0.20f)), contentAlignment = Alignment.Center) {
+        Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(20.dp))
     }
 }
