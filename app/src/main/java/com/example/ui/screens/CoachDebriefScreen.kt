@@ -18,6 +18,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -144,13 +145,7 @@ fun CoachDebriefScreen(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
             ) {
-                Box(
-                    modifier = Modifier
-                        .size(20.dp)
-                        .clip(CircleShape)
-                        .background(PaletteB.PrimaryFill),
-                    contentAlignment = Alignment.Center
-                ) { Text("✓", style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = PaletteB.TextPrimary) }
+                Text("✓", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Medium), color = PaletteB.AccentVioletLight)
                 Text(
                     "Session geschafft",
                     style = com.example.ui.ds.daylightSerif(20.sp, italic = true),
@@ -494,8 +489,8 @@ private fun PlanTimeline(plan: List<CoachPlanItem>) {
                 ) {
                     Box(
                         modifier = Modifier
-                            .size(13.dp)
-                            .clip(CircleShape)
+                            .width(18.dp)
+                            .height(2.dp)
                             .background(PaletteB.PrimaryFill)
                     )
                     Spacer(Modifier.height(DsSpace.xs))

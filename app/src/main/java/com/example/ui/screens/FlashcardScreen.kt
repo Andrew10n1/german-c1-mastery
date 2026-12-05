@@ -424,9 +424,9 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, o
 @Composable
 private fun ResultWash(grade: CardGrade, answer: String, onContinue: () -> Unit) {
     val glow = when (grade) {
-        CardGrade.KNEW -> Brush.radialGradient(listOf(Ember.copy(alpha = 0.32f), Color.Transparent), radius = 1100f)
-        CardGrade.ALMOST -> Brush.radialGradient(listOf(Ember.copy(alpha = 0.14f), Color.Transparent), radius = 1100f)
-        CardGrade.MISSED -> Brush.radialGradient(listOf(com.example.ui.ds.HubAccent.Wortschatz.bright.copy(alpha = 0.30f), Color.Transparent), radius = 1300f)
+        CardGrade.KNEW -> Brush.radialGradient(listOf(Ember.copy(alpha = 0.12f), Color.Transparent), radius = 1100f)
+        CardGrade.ALMOST -> Brush.radialGradient(listOf(Ember.copy(alpha = 0.06f), Color.Transparent), radius = 1100f)
+        CardGrade.MISSED -> Brush.radialGradient(listOf(com.example.ui.ds.HubAccent.Wortschatz.bright.copy(alpha = 0.10f), Color.Transparent), radius = 1300f)
     }
     Box(
         Modifier.fillMaxSize()
@@ -475,15 +475,13 @@ private fun EmberRule() {
 private fun ResultMark(grade: CardGrade, size: Dp = 30.dp) {
     Canvas(Modifier.size(size)) {
         val r = this.size.minDimension / 2
-        val ring = if (grade == CardGrade.MISSED) OnDark.copy(alpha = 0.45f) else Ember
-        drawCircle(ring, r, style = Stroke(width = 2.dp.toPx()))
         if (grade == CardGrade.KNEW) {
             val check = Path().apply {
                 moveTo(r * 0.55f, r * 1.02f); lineTo(r * 0.9f, r * 1.38f); lineTo(r * 1.5f, r * 0.62f)
             }
             drawPath(check, Ember, style = Stroke(width = 2.5.dp.toPx(), cap = StrokeCap.Round))
         } else {
-            drawCircle(Ember, this.size.minDimension * 0.09f, Offset(r, r))
+            drawCircle(if (grade == CardGrade.MISSED) OnDark.copy(alpha = 0.6f) else Ember, this.size.minDimension * 0.07f, Offset(r, r))
         }
     }
 }
