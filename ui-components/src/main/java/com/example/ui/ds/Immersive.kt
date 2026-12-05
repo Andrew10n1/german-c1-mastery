@@ -19,8 +19,10 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Check
@@ -203,7 +205,7 @@ fun ImmersiveSheet(visible: Boolean, title: String, onClose: () -> Unit, tag: St
         Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.60f)).clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClose))
         Column(
             Modifier.align(Alignment.BottomCenter).fillMaxWidth().testTag(tag).clip(RoundedCornerShape(topStart = 34.dp, topEnd = 34.dp))
-                .background(Immersive.Sheet).padding(horizontal = 24.dp).padding(top = 12.dp, bottom = 28.dp)
+                .background(Immersive.Sheet).verticalScroll(rememberScrollState()).padding(horizontal = 24.dp).padding(top = 12.dp, bottom = 28.dp)
         ) {
             Box(Modifier.align(Alignment.CenterHorizontally).width(44.dp).height(5.dp).clip(RoundedCornerShape(3.dp)).background(Color.White.copy(alpha = 0.25f)))
             Spacer(Modifier.height(18.dp))
