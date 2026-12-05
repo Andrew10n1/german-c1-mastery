@@ -357,7 +357,7 @@ private fun GSchreiben(mock: GoetheMock, initialSub: String? = null) {
                     Fold("Checkliste für dich", "goethe_s1_fold_checklist") {
                         t.checklist.forEach { Text(it, style = Body, color = PaletteB.TextSecondary) }
                         Spacer(Modifier.height(6.dp))
-                        Text(t.checklistNoteDe, style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp), color = PaletteB.TextSecondary.copy(alpha = 0.65f))
+                        Text(t.checklistNoteDe, style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp), color = PaletteB.TextSecondary.copy(alpha = 0.8f))
                     }
                     Spacer(Modifier.height(12.dp))
                 }

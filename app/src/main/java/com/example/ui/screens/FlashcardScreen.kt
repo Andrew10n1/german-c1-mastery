@@ -335,7 +335,7 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, o
                     Box(Modifier.fillMaxWidth(position.toFloat() / queue.size).height(2.dp).background(Ember))
                 }
                 Text("${position + 1}/${queue.size}", style = DaylightLabel, color = Soft, modifier = Modifier.padding(start = 12.dp).testTag("flashcards_progress"))
-                Box(Modifier.padding(start = 8.dp).size(44.dp).clickable(role = Role.Button, onClick = onBack).testTag("flashcards_back"), contentAlignment = Alignment.Center) { CloseIcon(OnDark.copy(alpha = 0.7f)) }
+                Box(Modifier.padding(start = 8.dp).size(48.dp).clickable(role = Role.Button, onClick = onBack).testTag("flashcards_back"), contentAlignment = Alignment.Center) { CloseIcon(OnDark.copy(alpha = 0.7f)) }
             }
             Spacer(Modifier.weight(1f))
             Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
@@ -389,7 +389,7 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, o
                                     keyboardActions = KeyboardActions(onDone = { if (typed.isNotBlank()) check() }),
                                     modifier = Modifier.fillMaxWidth().testTag("flashcards_input")
                                 )
-                                if (typed.isEmpty()) Text("hier tippen", style = daylightSerif(20.sp, italic = true), color = Soft.copy(alpha = 0.55f))
+                                if (typed.isEmpty()) Text("hier tippen", style = daylightSerif(20.sp, italic = true), color = Soft.copy(alpha = 0.7f))
                             }
                             Box(Modifier.width(220.dp).height(2.dp).background(if (typed.isEmpty()) OnDark.copy(alpha = 0.3f) else Ember))
                         }
@@ -455,7 +455,7 @@ private fun ResultWash(grade: CardGrade, answer: String, onContinue: () -> Unit)
 @Composable
 private fun IconAction(tag: String, onClick: () -> Unit, icon: @Composable () -> Unit) {
     Box(
-        Modifier.size(46.dp).clip(RoundedCornerShape(23.dp)).background(Color.White.copy(alpha = 0.06f))
+        Modifier.size(48.dp).clip(RoundedCornerShape(24.dp)).background(Color.White.copy(alpha = 0.06f))
             .clickable(role = Role.Button, onClick = onClick).testTag(tag),
         contentAlignment = Alignment.Center
     ) { icon() }

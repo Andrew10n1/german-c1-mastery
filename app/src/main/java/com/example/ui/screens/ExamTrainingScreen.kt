@@ -215,13 +215,13 @@ internal fun ExamTaskPlayer(
             Spacer(Modifier.height(6.dp))
             Text(
                 "Prüfungsmodus: Du hörst den Text ${if (maxPlays == 1) "einmal" else "zweimal"}.",
-                style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp), color = PaletteB.TextSecondary.copy(alpha = 0.6f),
+                style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp), color = PaletteB.TextSecondary.copy(alpha = 0.8f),
                 modifier = Modifier.testTag("exam_play_rule")
             )
         } else if (onSpeak != null) {
             DsButton("Anhören oder pausieren", { onSpeak(script, task.id) }, tone = DsButtonTone.Secondary, tag = "exam_play")
             Spacer(Modifier.height(6.dp))
-            Text("KI-Stimme, braucht Internet. Du kannst den Text beliebig oft anhören.", style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp), color = PaletteB.TextSecondary.copy(alpha = 0.6f))
+            Text("KI-Stimme, braucht Internet. Du kannst den Text beliebig oft anhören.", style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp), color = PaletteB.TextSecondary.copy(alpha = 0.8f))
         } else if (!checked) {
             Text("Die Sprachausgabe ist gerade nicht verfügbar. Den Text siehst du nach dem Prüfen.", style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp), color = PaletteB.TextSecondary.copy(alpha = 0.7f), modifier = Modifier.testTag("exam_no_tts"))
         }
@@ -260,7 +260,7 @@ internal fun ExamTaskPlayer(
     if (result == null) {
         com.example.ui.ds.AccentButton("Prüfen", ac, { checked = true }, "exam_check")
         if (answers.size < task.questions.size) {
-            Text("Noch ${task.questions.size - answers.size} offen. Unbeantwortete zählen als falsch.", style = DaylightLabel.copy(letterSpacing = 0.sp), color = PaletteB.TextSecondary.copy(alpha = 0.6f), modifier = Modifier.padding(top = 8.dp))
+            Text("Noch ${task.questions.size - answers.size} offen. Unbeantwortete zählen als falsch.", style = DaylightLabel.copy(letterSpacing = 0.sp), color = PaletteB.TextSecondary.copy(alpha = 0.8f), modifier = Modifier.padding(top = 8.dp))
         }
     } else {
         // Flat result band: accent wash, big score, no nested card.
@@ -291,7 +291,7 @@ internal fun ExamTaskPlayer(
     }
     task.attributionDe?.let {
         Spacer(Modifier.height(12.dp))
-        Text("Quelle: $it", style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 16.sp), color = PaletteB.TextSecondary.copy(alpha = 0.55f), modifier = Modifier.testTag("exam_attribution"))
+        Text("Quelle: $it", style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 16.sp), color = PaletteB.TextSecondary.copy(alpha = 0.8f), modifier = Modifier.testTag("exam_attribution"))
     }
     if (result == null) {
         Spacer(Modifier.height(8.dp))

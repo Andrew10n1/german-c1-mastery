@@ -97,7 +97,7 @@ fun GlassSegmentedMenu(options: List<String>, selectedIndex: Int, onSelect: (Int
 @Composable
 fun GlassTextField(value: String, onValueChange: (String) -> Unit, placeholder: String, modifier: Modifier = Modifier, maxLines: Int = 3, tag: String? = null) {
     Box(modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Immersive.Glass).padding(horizontal = 16.dp, vertical = 14.dp)) {
-        if (value.isEmpty()) Text(placeholder, style = TextStyle(fontSize = 16.sp), color = Color.White.copy(alpha = 0.65f))
+        if (value.isEmpty()) Text(placeholder, style = TextStyle(fontSize = 16.sp), color = Color.White.copy(alpha = 0.7f))
         BasicTextField(
             value = value, onValueChange = onValueChange, maxLines = maxLines,
             textStyle = TextStyle(fontSize = 16.sp, lineHeight = 22.sp, color = Color.White),

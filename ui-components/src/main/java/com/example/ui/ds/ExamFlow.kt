@@ -68,7 +68,7 @@ fun ExamTopBar(title: String, fraction: Float, onBack: () -> Unit, tag: String, 
     Column(modifier.fillMaxWidth()) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Box(
-                Modifier.size(46.dp).clip(CircleShape).background(Immersive.Glass)
+                Modifier.size(48.dp).clip(CircleShape).background(Immersive.Glass)
                     .clickable(role = Role.Button, onClick = onBack).testTag("${tag}_back"),
                 contentAlignment = Alignment.Center
             ) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Zurück", tint = PaletteB.TextPrimary, modifier = Modifier.size(22.dp)) }
