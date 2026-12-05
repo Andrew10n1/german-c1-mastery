@@ -22,6 +22,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.MenuBook
 import androidx.compose.material.icons.rounded.Quiz
+import androidx.compose.material.icons.rounded.RecordVoiceOver
 import androidx.compose.material.icons.rounded.Repeat
 import androidx.compose.material.icons.rounded.Style
 import androidx.compose.material.icons.rounded.TrendingUp
@@ -87,6 +88,7 @@ fun StudioScreen(
     onOpenCoach: () -> Unit = {},
     onOpenProfile: () -> Unit = {},
     onOpenFortschritt: () -> Unit = {},
+    onOpenAussprache: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val ivory = DaylightColors.Ivory
@@ -189,6 +191,7 @@ fun StudioScreen(
                         ToolTile("studio_tool_exam", "Prüfung", Icons.Rounded.Quiz, "C1-Modelltest"),
                         ToolTile("studio_tool_curriculum", "Lehrwerk", Icons.Rounded.MenuBook, "Module und Aufgaben"),
                         ToolTile("studio_tool_fortschritt", "Fortschritt", Icons.Rounded.TrendingUp, "Serie und Abdeckung"),
+                        ToolTile("studio_tool_aussprache", "Aussprache", Icons.Rounded.RecordVoiceOver, "Nachsprechen und vergleichen"),
                     ),
                     onClick = { tile ->
                         when (tile.tag) {
@@ -196,6 +199,7 @@ fun StudioScreen(
                             "studio_tool_review" -> onReviewDue()
                             "studio_tool_exam" -> onOpenExam()
                             "studio_tool_curriculum" -> onOpenCurriculum()
+                            "studio_tool_aussprache" -> onOpenAussprache()
                             else -> onOpenFortschritt()
                         }
                     },

@@ -616,7 +616,8 @@ fun GermanC1AppRoot(
                             onOpenCurriculum = { openSubScreen(ROUTE_UBEN) },
                             onOpenCoach = { openSubScreen(ROUTE_COACH) },
                             onOpenProfile = { openSubScreen(ROUTE_PROFILE) },
-                            onOpenFortschritt = { openSubScreen(ROUTE_FORTSCHRITT) }
+                            onOpenFortschritt = { openSubScreen(ROUTE_FORTSCHRITT) },
+                            onOpenAussprache = { openSubScreen(ROUTE_AUSSPRACHE) }
                         )
                     }
 
@@ -929,6 +930,21 @@ fun GermanC1AppRoot(
                             com.example.ui.screens.FehlerJournalScreen(
                                 digest = com.example.domain.errorjournal.ErrorJournalEngine.digest(records, nowSec),
                                 stats = com.example.domain.errorjournal.ErrorJournalEngine.stats(records),
+                                onBack = { popOrGoHome() },
+                            )
+                        }
+                    }
+
+                    composable(ROUTE_AUSSPRACHE) {
+                        val context = LocalContext.current
+                        val auss by produceState<List<com.example.data.curriculum.AussprachePracticeItem>?>(null) {
+                            value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                                com.example.data.curriculum.AussprachePracticeLoader.load(context.applicationContext)
+                            }
+                        }
+                        auss?.let { list ->
+                            com.example.ui.screens.AussprachePracticeScreen(
+                                items = list,
                                 onBack = { popOrGoHome() },
                             )
                         }
