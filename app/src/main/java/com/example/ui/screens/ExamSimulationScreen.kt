@@ -642,25 +642,39 @@ private fun ExamHoerenPlayer(passage: ExamSimulationEngine.ExamHoerenPassage, ta
     val context = androidx.compose.ui.platform.LocalContext.current
     val player = remember(passage.id) { arrayOfNulls<android.media.MediaPlayer>(1) }
     DisposableEffect(passage.id) { onDispose { player[0]?.release(); player[0] = null } }
-    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(Immersive.Glass).padding(20.dp)) {
+    // Exam rule: the recording plays once. After the first start the button stays off.
+    var played by rememberSaveable(passage.id) { mutableStateOf(false) }
+    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Immersive.Glass).padding(20.dp)) {
         Text(passage.titleDe, style = SimBody.copy(fontWeight = FontWeight.SemiBold), color = Color.White)
-        Spacer(Modifier.height(10.dp))
+        Spacer(Modifier.height(4.dp))
+        Text(
+            "Du hörst die Aufnahme nur einmal. Starte sie erst, wenn du bereit bist.",
+            style = SimBody, color = Color.White.copy(alpha = 0.78f)
+        )
+        Spacer(Modifier.height(12.dp))
         ImmersiveButton(
-            text = "Aufnahme anhören (${"%.1f".format(passage.durationSec / 60)} Min.)",
+            text = if (played) "Aufnahme gespielt" else "Aufnahme anhören (${"%.1f".format(passage.durationSec / 60)} Min.)",
             onClick = {
-                player[0]?.release()
-                player[0] = playAssetAudio(context, "hoeren_passages/${passage.audioFile}")
+                if (!played) {
+                    player[0]?.release()
+                    val p = playAssetAudio(context, "hoeren_passages/${passage.audioFile}")
+                    player[0] = p
+                    if (p != null) {
+                        played = true
+                    }
+                }
             },
             tag = tag,
             primary = false,
-            accent = ac
+            accent = ac,
+            enabled = !played
         )
-        Spacer(Modifier.height(8.dp))
-        Text(
-            "${passage.attributionDe} ${passage.audioCheckDe}",
-            style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 12.sp),
-            color = Color.White.copy(alpha = 0.6f)
-        )
+        Spacer(Modifier.height(10.dp))
+        val labelSmall = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 12.sp)
+        Text(passage.attributionDe, style = labelSmall, color = Color.White.copy(alpha = 0.6f))
+        if (passage.audioCheckDe.isNotBlank()) {
+            Text(passage.audioCheckDe, style = labelSmall, color = Color.White.copy(alpha = 0.6f))
+        }
     }
 }
 
