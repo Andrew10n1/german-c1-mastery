@@ -18,6 +18,9 @@ on:
     branches:
       - main
       - feat/editorial-local
+      - 'feat/**'
+      - 'fix/**'
+      - 'integ/**'
     paths-ignore:
       - '**/*.md'
 concurrency:
