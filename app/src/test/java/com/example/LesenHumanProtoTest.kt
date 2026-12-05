@@ -11,8 +11,8 @@ class LesenHumanProtoTest {
     private val wp = ExamTaskBankLoader.loadLesen(null, null).filter { it.id.contains("_wp") }
 
     @Test fun wikipediaTasksLoad() {
-        assertEquals(69, wp.count { it.format == ExamTaskFormat.SATZERGAENZUNG })
-        assertEquals(173, wp.count { it.format == ExamTaskFormat.ZUORDNUNG })
+        assertEquals(78, wp.count { it.format == ExamTaskFormat.SATZERGAENZUNG })
+        assertEquals(191, wp.count { it.format == ExamTaskFormat.ZUORDNUNG })
     }
 
     @Test fun everyTaskCarriesAttributionAndLicence() {

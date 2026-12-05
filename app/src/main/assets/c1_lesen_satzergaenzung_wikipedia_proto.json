@@ -3659,6 +3659,483 @@
    },
    "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
    "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp70",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "LEGAL_ADMINISTRATIVE",
+   "titleDe": "Elektromagnetische Umweltverträglichkeit: Herkunft der Grenzwerte",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Bevor Grenzwerte definiert und in Verordnungen erlassen werden, gibt es Empfehlungen, beispielsweise von der ICNIRP. Die aktuelle Empfehlung der ICNIRP gilt für elektromagnetische Felder von 0 Hz bis 300 GHz. In der Empfehlung wird generell auf das ohmsche Gesetz in vektorieller Form verwiesen, das die Umsetzung elektromagnetischer Felder in Gewebe an deren skalarer Leitfähigkeit orientiert. Die technischen Grenzwerte für Feldstärken sind daher rechnerisch von Basisgrenzwerten abgeleitet. [1] Die Erregung elektrischer Ströme im Körper, ein nichtthermischer Effekt, tritt bei Frequenzen von 0 Hz bis 10 MHz auf. Bei höheren Frequenzen ist der menschliche Körper durch den hohen Wassergehalt ein schlechter Leiter. Die Wärmewirkung ist bedeutsam bei Frequenzen oberhalb von 100 kHz. Dissoziative (trennende) Strahlung, die Gewebe durch Zersetzung der Strukturen und Zerlegung von Molekülen unmittelbar zerstört, wird bei höheren Frequenzen wirksam. [2] Bei Einhaltung der abgeleiteten Grenzwerte ist sichergestellt, dass auch die Basisgrenzwerte eingehalten werden. Abhängig von der Frequenz führt ein äußeres Feld einer bestimmten Stärke zu unterschiedlich starken Effekten im Körper. Deshalb sind auch die abgeleiteten Grenzwerte frequenzabhängig. [3] Für einen UKW-Rundfunksender (zwischen 87,5 MHz und 108 MHz) gilt ein Grenzwert von 28 V/m.",
+   "pool": [
+    "Beispielsweise muss die Feldstärke von Mobilfunk-Sendeanlagen der Frequenz 935 MHz  unter 42,0 V/m (bzw. 0,11 A/m oder 4,76 W/m²) bleiben.",
+    "Auch Hochspannungs-Freileitungen, die zwangsläufig weit voneinander entfernte Leiterseile haben, verursachen in ihrer Nähe elektrische und magnetische Felder.",
+    "Diese gelten für alle Bereiche, in denen sich Menschen dauerhaft aufhalten.",
+    "Während Ströme und Temperaturerhöhung im lebenden Körper nicht direkt messbar sind, handelt es sich bei den abgeleiteten Grenzwerten um direkt messbare Feldgrößen.",
+    "Diese Basisgrenzwerte beziehen sich auf die Erregung von elektrischen Strömen im Körper (Beeinflussung der Nerventätigkeit) und auf die maximal zulässige Erwärmung einzelner Körperregionen."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp70_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 4,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Diese Basisgrenzwerte beziehen sich auf die Erregung von elektrischen Strömen im Körper (Beeinflussung der Nerventätigkeit) und auf die maximal zulässige Erwärmung einzelner Körperregionen.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp70_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 3,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Während Ströme und Temperaturerhöhung im lebenden Körper nicht direkt messbar sind, handelt es sich bei den abgeleiteten Grenzwerten um direkt messbare Feldgrößen.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp70_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 0,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Beispielsweise muss die Feldstärke von Mobilfunk-Sendeanlagen der Frequenz 935 MHz  unter 42,0 V/m (bzw. 0,11 A/m oder 4,76 W/m²) bleiben.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Elektromagnetische Umweltverträglichkeit",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Elektromagnetische_Umweltverträglichkeit&oldid=271959994",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Elektromagnetische_Umweltverträglichkeit&action=history",
+    "revisionId": 271959994,
+    "revisionTimestamp": "2026-11-07T13:37:54Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Elektromagnetische Umweltverträglichkeit“, Wikipedia (de), Version 271959994 vom 2026-11-07, https://de.wikipedia.org/w/index.php?title=Elektromagnetische_Umweltverträglichkeit&oldid=271959994 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp71",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "PSYCHOLOGY_SOCIETY",
+   "titleDe": "Health Impact Assessment: Definition und Ziele von HIA",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Indirekt, indem eine Maßnahme die Determinanten von Gesundheit beeinflusst und diese sich wiederum auf die Gesundheit der betroffenen Bevölkerung auswirken. So kann die Entscheidung Biokraftstoffe zu subventionieren dazu führen, dass Anbauflächen nicht mehr für Lebensmittel genutzt werden können und so die Gesundheit der Menschen durch Unterernährung negativ beeinflusst wird. [1] Die Gesundheitsfolgen verschiedener Handlungsoptionen voraussagen, bevor sie implementiert werden. [2] Es wird untersucht, ob es sich um direkte oder indirekte Auswirkungen handelt und wie sich diese verteilen (z. B. innerhalb von Bevölkerungsgruppen und/oder Regionen). [3] Entscheidungsträger sollen über diese Ergebnisse zeitnah und verständlich informiert werden, so dass sie die Informationen bei der Entscheidungsfindung berücksichtigen können. Neben diesem vorausschauenden (prospektiven) Vorgehen, kann HIA auch begleitend zu einem Vorhaben oder rückblickend (retrospektiv) erfolgen. HIA soll auf diese Weise die Entscheidungsfindung bei Strategien, Programmen, oder Projekten in allen Bereichen so beeinflussen, dass die Gesundheit der Bevölkerung verbessert oder zumindest nicht geschädigt wird. Dadurch soll Zusammenarbeit zwischen unterschiedlichen Politikbereichen mit dem Ziel der Gesundheitsförderung verbessert und Entscheidungsträger für das Thema Gesundheit sensibilisiert werden.",
+   "pool": [
+    "Damit die relevanten Gesundheitsdeterminanten berücksichtigt werden, wird ein HIA von einer interdisziplinären Gruppe entwickelt und durchgeführt.",
+    "Dabei werden Schwere und Wahrscheinlichkeit von positiven und negativen Gesundheitsfolgen abgeschätzt.",
+    "Auch in den weniger entwickelten Ländern wird HIA zur Risikofolgenabschätzung immer häufiger eingesetzt, vor allem zur Verringerung von Infektionskrankheiten wie z.",
+    "Es werden außerdem Maßnahmen zur Schadensminderung oder Maßnahmen zur Verstärkung positiver Auswirkungen empfohlen.",
+    "Deshalb muss die Variabilität der Ergebnisse und die Methode, die hinter der Berechnung steht aufgezeigt und den Entscheidungsträgern angemessen vermittelt werden."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp71_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 0,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Damit die relevanten Gesundheitsdeterminanten berücksichtigt werden, wird ein HIA von einer interdisziplinären Gruppe entwickelt und durchgeführt.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp71_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 1,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Dabei werden Schwere und Wahrscheinlichkeit von positiven und negativen Gesundheitsfolgen abgeschätzt.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp71_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 3,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Es werden außerdem Maßnahmen zur Schadensminderung oder Maßnahmen zur Verstärkung positiver Auswirkungen empfohlen.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Health Impact Assessment",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Health_Impact_Assessment&oldid=271041588",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Health_Impact_Assessment&action=history",
+    "revisionId": 271041588,
+    "revisionTimestamp": "2026-10-05T00:01:08Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Health Impact Assessment“, Wikipedia (de), Version 271041588 vom 2026-10-05, https://de.wikipedia.org/w/index.php?title=Health_Impact_Assessment&oldid=271041588 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp72",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "PSYCHOLOGY_SOCIETY",
+   "titleDe": "Health Impact Assessment: Modellierung und Kennzahlen in einem HIA",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Derzeit bedient sich HIA aufgrund der mangelnden Evidenzbasis eher qualitativer Methoden. Jedoch werden auch zunehmend quantitative Methoden und in diesen Zusammenhang auch Kennzahlen verwendet. Quantitative Analysen können bei HIA beschreibenden oder voraussagenden Charakter haben. Zur Voraussage von Gesundheitsfolgen auf unterschiedliche Bevölkerungsgruppen lassen sich Modelle entwickeln. Grundlage für die Modelle sind Annahmen, über kausale Wirkungsketten zwischen Intervention und resultierenden Gesundheitsfolgen. Als Ergebnis eines Modells können verschiedene Maßzahlen berechnet werden. [1] Im Rahmen derartiger Modelle können Kennzahlen (wie QALY oder DALY)berechnet werden. Kennzahlen eignen sich, da durch Maßnahmen oft viele Gesundheitsdeterminanten betroffen sind und die daraus resultierenden Gesundheitseffekte verglichen werden müssen. Kennzahlen fassen Gesundheitsgewinne- und Verluste als eine Maßzahl zusammen. [2] Kennzahlen ermöglichen so die direkte Vergleichbarkeit der Auswirkungen verschiedener Risikofaktoren. Sie lassen sich außerdem mit ökonomischen Werten verknüpfen. Wodurch monetären Kosten und Gewinne sich ebenfalls direkt vergleichen lassen. Aufgrund dieser einfachen Vergleichbarkeit sind derartige Kennzahlen bei Entscheidungsträgern, sehr beliebt. [3] Zudem lassen sich nicht alle Auswirkungen auf Gesundheitsdeterminanten quantifizieren, da es an wissenschaftlichen Erkenntnissen mangelt. Deshalb muss die Variabilität der Ergebnisse und die Methode, die hinter der Berechnung steht aufgezeigt und den Entscheidungsträgern angemessen vermittelt werden.",
+   "pool": [
+    "Es können dabei Morbiditäts- und Mortalitätsoutcomes berücksichtigt werden.",
+    "Auch in den weniger entwickelten Ländern wird HIA zur Risikofolgenabschätzung immer häufiger eingesetzt, vor allem zur Verringerung von Infektionskrankheiten wie z.",
+    "Diese können Umfang und Wahrscheinlichkeit positiver und negativer Gesundheitsfolgen abschätzen.",
+    "Jedoch besteht bei Kennzahlen sowie bei Ergebnissen von Modellen, die Gefahr, dass die komplexen Zusammenhänge, die sich hinter den Berechnungen verbergen, vernachlässigt werden.",
+    "Demnach haben nahezu alle politischen Entscheidungen Einfluss auf die Gesundheit."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp72_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 2,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Diese können Umfang und Wahrscheinlichkeit positiver und negativer Gesundheitsfolgen abschätzen.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp72_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 0,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Es können dabei Morbiditäts- und Mortalitätsoutcomes berücksichtigt werden.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp72_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 3,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Jedoch besteht bei Kennzahlen sowie bei Ergebnissen von Modellen, die Gefahr, dass die komplexen Zusammenhänge, die sich hinter den Berechnungen verbergen, vernachlässigt werden.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Health Impact Assessment",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Health_Impact_Assessment&oldid=271041588",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Health_Impact_Assessment&action=history",
+    "revisionId": 271041588,
+    "revisionTimestamp": "2026-10-05T00:01:08Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Health Impact Assessment“, Wikipedia (de), Version 271041588 vom 2026-10-05, https://de.wikipedia.org/w/index.php?title=Health_Impact_Assessment&oldid=271041588 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp73",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "SCIENCE_TECHNOLOGY",
+   "titleDe": "Health Technology Assessment: Vorgehensweise beim IQWiG",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Die jährliche Auswahl der Themen für die HTA-Berichte erfolgt in zwei Stufen. Zunächst benennt ein Auswahlbeirat, in dem sowohl die Bürger- und Patientensicht als auch die wissenschaftliche Perspektive vertreten sind, aus allen bis zu einem Stichtag vorgeschlagenen Themen maximal 15, die aus seiner Sicht für die Erstellung eines HTA-Berichts geeignet sind. Anschließend diskutiert der sogenannte erweiterte Fachbeirat, in dem neben dem BMG die Organisationen vertreten sind, die den Stiftungsrat der Stiftung für Qualität und Wirtschaftlichkeit bilden, diese Vorauswahl. Das IQWiG wählt schließlich bis zu fünf der Themen aus. Anders als die Bewertungen des IQWiG werden die Berichte nicht im Institut verfasst. [1] Um die methodische Qualität sicherzustellen, orientieren sich die Autoren an der Methodik des IQWiG Die HTA-Berichte des ThemenCheck Medizin behandeln neben einer Bewertung des Nutzens auch gesundheitsökonomische, ethische, soziale, rechtliche und organisatorische Aspekte der zu untersuchenden Technologie. [2] Anschließend wird nach relevanten Informationen gesucht, und die vorläufigen Ergebnisse werden in einem sogenannten vorläufigen Basisbericht festgehalten, der in ein öffentliches Stellungnahmeverfahren geht. Unter Berücksichtigung der dabei vorgebrachten Argumente schreiben die Autoren den finalen Basisbericht. [3] Darüber hinaus wird eine allgemein verständliche Version („HTA kompakt“) erstellt.",
+   "pool": [
+    "Dieser soll primär als Entscheidungshilfe bei gesundheitspolitischen Fragestellungen dienen.",
+    "Außerdem wurde geprüft, ob die Fragestellung detailliert genug gefasst wurde.",
+    "Dieser bildet zusammen mit einem Herausgeberkommentar, in dem das IQWiG die Arbeitsergebnisse aus seiner Sicht einordnet, den HTA-Bericht.",
+    "Es beauftragt vielmehr nach einer öffentlichen Ausschreibung externe Wissenschaftlerteams als Autoren, organisiert ein Stellungnahmeverfahren, tritt als Herausgeber auf und verfasst einen Kommentar zum fertigen sogenannten Basisbericht.",
+    "Zunächst legen die Autoren in einem Berichtsprotokoll die methodische Vorgehensweise fest."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp73_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 3,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Es beauftragt vielmehr nach einer öffentlichen Ausschreibung externe Wissenschaftlerteams als Autoren, organisiert ein Stellungnahmeverfahren, tritt als Herausgeber auf und verfasst einen Kommentar zum fertigen sogenannten Basisbericht.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp73_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 4,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Zunächst legen die Autoren in einem Berichtsprotokoll die methodische Vorgehensweise fest.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp73_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 2,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Dieser bildet zusammen mit einem Herausgeberkommentar, in dem das IQWiG die Arbeitsergebnisse aus seiner Sicht einordnet, den HTA-Bericht.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Health Technology Assessment",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Health_Technology_Assessment&oldid=271690400",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Health_Technology_Assessment&action=history",
+    "revisionId": 271690400,
+    "revisionTimestamp": "2026-10-28T09:52:12Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Health Technology Assessment“, Wikipedia (de), Version 271690400 vom 2026-10-28, https://de.wikipedia.org/w/index.php?title=Health_Technology_Assessment&oldid=271690400 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp74",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "BUSINESS_CORPORATE",
+   "titleDe": "Innovation: Wirtschafts- und sozialwissenschaftliche Verwendung",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Nach Joseph Schumpeter (Theorie der wirtschaftlichen Entwicklung, 1911) ist Innovation die Durchsetzung einer technischen oder organisatorischen Neuerung im Produktionsprozess, nicht schon die entsprechende Erfindung. Innovator ist für Schumpeter der „schöpferische Unternehmer“ (im Gegensatz zum Arbitrageunternehmer, der lediglich vorhandene Preisunterschiede zur Gewinnerzielung ausnutzt), der auf der Suche nach neuen Aktionsfeldern den Prozess der schöpferischen Zerstörung antreibt. [1] Das sind geldwerte Vorteile (auch Innovationspreise), die durch die innovativen Verbesserungen entstehen, zum Beispiel durch die höhere Produktivität einer Prozessinnovation oder durch höhere Monopolpreise einer Produktinnovation. Laut Jürgen Hauschildt geht es bei einer Innovation grundsätzlich um etwas „Neues“: neue Produkte, neue Märkte, neue Verfahren, neue Vorgehensweisen, neue Prozesse, neue Vertriebswege, neue Werbeaussagen und vieles mehr. Innovationen sind in ihrem Ergebnis etwas „Neuartiges“, die sich gegenüber dem vorangegangenen Zustand merklich unterscheiden. [2] Die Neuartigkeit besteht darin, dass Zwecke und Mittel in einer bisher nicht bekannten Form miteinander verknüpft werden. [3] So kann ein gegebener Zweck (zum Beispiel Antrieb eines PKW) mit neuen Mitteln (Wasserstoff, Autogas, Erdgas usw.) erreicht werden oder mit gegebenen Mitteln (beispielsweise bestehender Telefonleitung) ein neuer Zweck geschaffen werden (Nutzung auch zur Datenübertragung für das Internet). Die reine Hervorbringung einer Idee genügt nicht – erst Verkauf oder Nutzung unterscheidet eine Innovation von der Invention (Erfindung).",
+   "pool": [
+    "Dabei betrachtet man die Kombination aus Zweck des Gegenstandes oder Produktes und die Mittel, mit denen der Zweck erreicht wird.",
+    "Diese Neuartigkeit muss wahrnehmbar sein; nur wer die Innovation wahrnimmt, für den kann es eine Innovation sein.",
+    "Dies führt zu dem Schluss, dass dem Monopolisten sehr wohl daran gelegen ist, sich um Innovationen zu bemühen bzw. darum, dass der potenzielle Konkurrent keine Innovation hervorbringt.",
+    "Seine Triebfeder sind auf der Innovation basierende kurzfristige Monopolstellungen, die dem innovativen Unternehmer Pionierrenten verschaffen.",
+    "Diese Verknüpfung muss sich auf dem Markt oder innerbetrieblich (wirtschaftlich) bewähren."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp74_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 3,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Seine Triebfeder sind auf der Innovation basierende kurzfristige Monopolstellungen, die dem innovativen Unternehmer Pionierrenten verschaffen.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp74_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 1,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Diese Neuartigkeit muss wahrnehmbar sein; nur wer die Innovation wahrnimmt, für den kann es eine Innovation sein.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp74_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 4,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Diese Verknüpfung muss sich auf dem Markt oder innerbetrieblich (wirtschaftlich) bewähren.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Innovation",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Innovation&oldid=271934205",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Innovation&action=history",
+    "revisionId": 271934205,
+    "revisionTimestamp": "2026-11-06T14:06:36Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Innovation“, Wikipedia (de), Version 271934205 vom 2026-11-06, https://de.wikipedia.org/w/index.php?title=Innovation&oldid=271934205 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp75",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "BUSINESS_CORPORATE",
+   "titleDe": "Innovation: Innovationswettbewerb",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Unter Innovationswettbewerb wird der Wettbewerb um Monopolrenten, welche durch das Entwickeln von Prozess- und Produktinnovationen entstehen, verstanden. Dieser existiert immer dann, wenn Unternehmen eine Aussicht auf Monopolgewinne haben und darum mit anderen Unternehmen um diese Gewinne konkurrieren. Um den Innovationswettbewerb besser zu verstehen, ist es sinnvoll, die Ebenen näher zu betrachten, auf denen wirtschaftliche Aktivität stattfindet: Auf der ersten Ebene ist es notwendig, das Eigentumsrecht an einem Gut, z. B. ein Smartphone oder ein Brötchen, zu haben, um es zu konsumieren. Dadurch wird der Konsum von anderen Personen eingeschränkt und zugleich die Möglichkeit eines Marktes eröffnet. Der Besitz von Gütern, das Eigentumsrecht an einer Sache, kann zwischen Individuen getauscht bzw. gekauft und verkauft werden. Die Produktionsebene dient dazu, die Ebene des Konsums zu erweitern, da die Güter nur in begrenzter Anzahl vorhanden sind. Wiederum das Eigentumsrecht an den produzierten Gütern, nun zum Verkauf bestimmt, ermöglicht die Erweiterung des Konsums auf der ersten Ebene. Der potenzielle Gewinn des Herstellers setzt die Anreize überhaupt zu produzieren und zu verkaufen. Die dritte Ebene hat den Zweck den Wettbewerb auf der zweiten Ebene zu beschränken. [1] So muss man sich vorstellen, dass ein Innovator, der kein Vorrecht auf seine Innovation erhält und deshalb keine Gewinne daraus realisieren kann, keinen Anreiz hat nach einer solchen Innovation zu streben. Angenommen ein Unternehmer investiert viel Geld um ein neues Produkt zu entwerfen und zu entwickeln. [2] Jedoch ohne Eigentumsrecht an diesem Produkt bzw. das Recht zur Herstellung, könnten alle anderen Unternehmen dieses Produkt ebenfalls herstellen und verkaufen. Die entstandenen Kosten der Entwicklung kann der Erfinder des Produktes nicht wieder erwirtschaften, da er nun in einem starken Wettbewerb steht. Ohne diesen Wettbewerb (Beschränkung auf der zweiten Ebene) könnte er einen höheren Preis für das Produkt verlangen und damit die Investitionskosten erwirtschaften. [3] B. in Form eines Patentes, über Produkt- und Prozessinnovationen eine Voraussetzung.",
+   "pool": [
+    "Deshalb sind für einen funktionierenden Innovationswettbewerb die Erteilung von Eigentumsrechten, z.",
+    "Dieses würde von vielen Kunden gerne gekauft und entsprechend hoch wären die Gewinne des Unternehmers.",
+    "Dies geschieht durch das Vorrecht an der Innovation für den Erfinder bzw. des Innovators.",
+    "Es beschreibt das verstärkt auftretende Phänomen, dass Innovation nicht mehr nur von Industrienationen ausgehend in den weniger entwickelten Rest der Welt exportiert wird, sondern dass auch Entwicklungs- und Schwellenländer beginnen ihre Innovationskraft zu entfalten und vermehrt in entwickelte Märkte vorstoßen.",
+    "Dies natürlich nur unter der Annahme, dass sein Monopolpreis sich unterhalb des Preisniveaus der Wettbewerber befindet."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp75_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 2,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Dies geschieht durch das Vorrecht an der Innovation für den Erfinder bzw. des Innovators.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp75_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 1,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Dieses würde von vielen Kunden gerne gekauft und entsprechend hoch wären die Gewinne des Unternehmers.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp75_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 0,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Deshalb sind für einen funktionierenden Innovationswettbewerb die Erteilung von Eigentumsrechten, z.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Innovation",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Innovation&oldid=271934205",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Innovation&action=history",
+    "revisionId": 271934205,
+    "revisionTimestamp": "2026-11-06T14:06:36Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Innovation“, Wikipedia (de), Version 271934205 vom 2026-11-06, https://de.wikipedia.org/w/index.php?title=Innovation&oldid=271934205 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp76",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "BUSINESS_CORPORATE",
+   "titleDe": "Innovation: Patente aus wohlfahrtstheoretischer Sicht",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Wie oben schon erwähnt ist das Gewähren von Eigentumsrechten an bestimmten Verfahren und Produkten als eine Notwendigkeit für den Innovationswettbewerb anzusehen. Dies kann in Form eines Patentes geschehen. Folgend einige Überlegungen zu den Auswirkungen auf die Wohlfahrt: [1] Dies resultiert aus dem Wohlfahrtsgewinn der Entwicklung eines neuen Produktes an sich (Produktvielfalt/Neuheit) und nach Ablauf des Patentes durch die höhere Konsumentenrente. Die höhere Konsumentenrente folgt aus der Preissenkung des Produktes infolge des dann herrschenden Wettbewerbs. Hinzu kommt die Produzentenrente die auch ein Teil der Wohlfahrt darstellt. Ohne die Patentvergabe würden keine Investitionen in Forschung und Entwicklung getätigt werden bzw. nicht in dem Maße wie es aus gesamtgesellschaftlicher Sicht wünschenswert wäre. [2] Je länger die Laufzeit eines Patentes ist, desto größer sind die Anreize für Unternehmen und desto schneller haben die Kunden Zugang zu neuen Produkten oder Technologien, dies jedoch nur unter der Annahme, dass höhere F&E-Ausgaben den Innovationsprozess erhöhen bzw. beschleunigen. Dem entgegen stehen die hohen Monopolpreise, ein höherer Ressourcenaufwand für F&E und langsamere Diffusion der Innovationen. [3] Eine Begrenzung der Patentlaufzeit sollte auf jeden Fall erfolgen, da sonst zu starke Anreizverzerrungen entstehen und damit die Wohlfahrt geschädigt würde.",
+   "pool": [
+    "Während Innovationsverhalten überwiegend mit positiven Auswirkungen auf den Innovationserfolg assoziiert wird, können dadurch aber auch Konflikte und nachlassende Leistung hervorgerufen werden.",
+    "Es kann sogar so weit kommen, dass die gesamten Forschungsinvestitionen aller Unternehmen höher ausfallen als der damit verbundene Nutzen für die Wohlfahrt.",
+    "Dadurch unterscheidet sich das Innovationsverhalten von kreativem Verhalten bzw.",
+    "Es besteht immer ein Trade-off zwischen den Vor- und Nachteilen bei Gewährung eines Patentes auf Zeit.",
+    "Es zeigt sich, dass die Vergabe von (zeitlich begrenzten) Patenten einen Wohlfahrtsgewinn für die Gesellschaft zur Folge hat."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp76_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 4,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Es zeigt sich, dass die Vergabe von (zeitlich begrenzten) Patenten einen Wohlfahrtsgewinn für die Gesellschaft zur Folge hat.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp76_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 3,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Es besteht immer ein Trade-off zwischen den Vor- und Nachteilen bei Gewährung eines Patentes auf Zeit.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp76_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 1,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Es kann sogar so weit kommen, dass die gesamten Forschungsinvestitionen aller Unternehmen höher ausfallen als der damit verbundene Nutzen für die Wohlfahrt.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Innovation",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Innovation&oldid=271934205",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Innovation&action=history",
+    "revisionId": 271934205,
+    "revisionTimestamp": "2026-11-06T14:06:36Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Innovation“, Wikipedia (de), Version 271934205 vom 2026-11-06, https://de.wikipedia.org/w/index.php?title=Innovation&oldid=271934205 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp77",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "BUSINESS_CORPORATE",
+   "titleDe": "Kommunikation (Handlungstheorie): Kommunikation als Problemlösung",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Ein wichtiges Element des Handelns ist Problemstellung und Problemlösung. Im handlungstheoretischen Zugang kann entsprechend gesagt werden, dass Kommunikation der gemeinschaftlichen Problemlösung dient. [1] Lösung einer Problemstellung, die momentan allein nicht möglich erscheint oder allein nicht bewerkstelligt werden soll. Verständigung als Problemlösung: Alle Teilnehmenden müssen eine Situation zunächst als eine problematische Situation erkennen (sie müssen ein gemeinschaftliches Problem stellen). Dazu müssen sie sich verständigen. [2] Diese Verständigung kann seinerseits als ein Prozess der Problemlösung angesehen werden. Ein einfaches Beispiel: Jemand wird gebeten, ein offenes Fenster zu schließen. Im Rahmen psychologisierender Darstellungen wird für derartige Beispiele auch ein hinweisender Satz wie: „Es ist kalt“ verwendet. [3] In beiden Fällen, bei der direkt oder indirekt ausgesprochenen Bitte, muss zunächst erst einmal verstanden werden, dass es um ein geöffnetes Fenster geht, dass dieses offene Fenster ein Problem darstellt, und dass dieses Problem durch Schließen des Fensters gelöst werden soll. Erst dann ist die Lösung des übergeordneten Problems möglich. - Dass auch eine Verständigung über ein offenes Fenster problematisch werden kann, wird deutlich, wenn diese Verständigung zwischen Menschen geschehen soll, die die Sprache des jeweils anderen nicht sprechen, oder die Kulturen angehören, in denen Befindlichkeiten oder Bitten auf sehr unterschiedliche Weisen dargestellt werden.",
+   "pool": [
+    "Dabei wird die Bitte, das Fenster zu schließen, nach einem Schritt der Schlussfolgerung vermutet: Aus dem Gesprochenen und der Kenntnis des Anderen oder kultureller Gepflogenheiten wird die Bitte erschlossen; diese Schlussfolgerung hat den Status einer Vermutung oder Unterstellung.",
+    "Dabei lassen sich zwei Ebenen (Perspektiven) unterscheiden, auf denen diese Problemlösung beschrieben werden kann.",
+    "Auch über mögliche Lösungen müssen sie sich verständigen.",
+    "Diese Merkmale unterscheiden den Begriff des Handelns von dem des Verhaltens.",
+    "Dabei wird unterstellt, dass der Beobachtete eigene Kommunikationszwecke verfolgt."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp77_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 1,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Dabei lassen sich zwei Ebenen (Perspektiven) unterscheiden, auf denen diese Problemlösung beschrieben werden kann.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp77_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 2,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Auch über mögliche Lösungen müssen sie sich verständigen.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp77_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 0,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Dabei wird die Bitte, das Fenster zu schließen, nach einem Schritt der Schlussfolgerung vermutet: Aus dem Gesprochenen und der Kenntnis des Anderen oder kultureller Gepflogenheiten wird die Bitte erschlossen; diese Schlussfolgerung hat den Status einer Vermutung oder Unterstellung.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Kommunikation (Handlungstheorie)",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Kommunikation_(Handlungstheorie)&oldid=259259108",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Kommunikation_(Handlungstheorie)&action=history",
+    "revisionId": 259259108,
+    "revisionTimestamp": "2025-08-28T11:53:33Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Kommunikation (Handlungstheorie)“, Wikipedia (de), Version 259259108 vom 2025-08-28, https://de.wikipedia.org/w/index.php?title=Kommunikation_(Handlungstheorie)&oldid=259259108 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp78",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "POLITICS_SOCIETY",
+   "titleDe": "Roma-Politik der Europäischen Union: Aktivitäten des Europarats",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Der Europarat unterstützte die Gründung des Europäischen Forums für Roma und Fahrende (EFRT). Gemeinsam mit der Europäischen Kommission führt der Europarat die Kampagne Dosta zur Überwindung von Stereotypen und Vorurteilen. Der Menschenrechtskommissar des Europarats, Thomas Hammarberg, befasste sich mit Roma-Lagern im Kosovo und kritisierte mehrfach die Ausweisung von Roma nach Kosovo. In einer am 22. Februar 2010 veröffentlichten Stellungnahme prangerte er die Diskriminierung der Roma durch die europäische Migrationspolitik an. [1] Er erklärte zugleich, dass europäische Regierungen offenbar insgesamt nicht anerkannten, dass Roma schutzbedürftig sein könnten. [2] Europäische Regierungen knüpften die Gewährung von Visa-Erleichterungen und anderen Privilegien daran, dass Rückführungsabkommen getroffen werden, auf deren Basis Abschiebungen erfolgen können. [3] Er wies zugleich auf den „andauernden Antiziganismus in weiten Teilen Europas“ hin. Roma seien die am stärksten diskriminierte Gruppe in Europa. Roma-EU-Bürgern werde häufig das Recht auf Freizügigkeit verwehrt, Roma-Flüchtlinge aus Drittstaaten hätten eine weit geringere Chancen auf Anerkennung als die vergleichbare Nicht-Roma. Die gegenwärtige Praxis, Roma zwischen Staaten hin und her zu schieben, bezeichnete er als unmenschlich. Viele betroffene Roma-Kinder seien in denjenigen Ländern geboren worden und aufgewachsen, aus denen sie jetzt abgeschoben würden. Er betonte, europäische Staaten sollten die erheblichen Geldsummen, die derzeit für die Rückführung von Roma ausgegebenen würden, besser für die Integration der Roma in ihre eigenen Gesellschaften einsetzen.",
+   "pool": [
+    "Dies zeige sich auch daran, dass Roma aus Ungarn oder Tschechien in Kanada als Flüchtlinge anerkannt wurden, während dies innerhalb der EU grundsätzlich nicht möglich ist.",
+    "Diese Maßnahmen wurden alsbald von Vertretern von Kirchen und Nichtregierungsorganisationen, später auch von Institutionen der Europäischen Union, scharf kritisiert.",
+    "Dadurch rückten individuelle Schicksale der Flüchtlinge in den Hintergrund.",
+    "Sie bezeichnete dies als den wichtigsten Beitrag zum Schutz von Minderheiten, den die Europäische Gemeinschaft im Rahmen ihrer bestehenden Möglichkeiten leisten könne.",
+    "Er wies dabei insbesondere auf die Lebenssituation von Hunderten von Roma-Flüchtlingen in den bleiverseuchten Lagern „Cesmin Lug“ und „Osterode“ in Nord-Mitrovica im Kosovo an."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp78_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 4,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Er wies dabei insbesondere auf die Lebenssituation von Hunderten von Roma-Flüchtlingen in den bleiverseuchten Lagern „Cesmin Lug“ und „Osterode“ in Nord-Mitrovica im Kosovo an.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp78_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 0,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Dies zeige sich auch daran, dass Roma aus Ungarn oder Tschechien in Kanada als Flüchtlinge anerkannt wurden, während dies innerhalb der EU grundsätzlich nicht möglich ist.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp78_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 2,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Dadurch rückten individuelle Schicksale der Flüchtlinge in den Hintergrund.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Roma-Politik der Europäischen Union",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Roma-Politik_der_Europäischen_Union&oldid=267444743",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Roma-Politik_der_Europäischen_Union&action=history",
+    "revisionId": 267444743,
+    "revisionTimestamp": "2026-05-28T07:57:15Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Roma-Politik der Europäischen Union“, Wikipedia (de), Version 267444743 vom 2026-05-28, https://de.wikipedia.org/w/index.php?title=Roma-Politik_der_Europäischen_Union&oldid=267444743 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
   }
  ]
 }

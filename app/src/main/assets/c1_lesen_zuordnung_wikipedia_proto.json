@@ -10209,6 +10209,1068 @@
    },
    "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
    "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp174",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "LEGAL_ADMINISTRATIVE",
+   "titleDe": "Alpha-Reform (Luxemburg)",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Sprachliche und soziale Integration: Kritiker befürchten, dass die Aufteilung nach Alphabetisierungssprachen den sprachlichen Austausch innerhalb der Klassen verringern und unterschiedliche Lernmilieus entstehen lassen könnte. Der Soziologe Fernand Fehlen verwies zudem auf den späteren Wechsel der Unterrichtssprache im Sekundarunterricht und äußerte Zweifel, ob die Reform die grundlegenden Probleme des mehrsprachigen Schulsystems löst.\n\nText B: Im letzten Vorschuljahr (Cycle 1.2) beobachten die pädagogischen Teams die sprachliche Entwicklung der Kinder. Bei den regulären Entwicklungs- und Lernbilanzgesprächen besprechen die Lehrkräfte mit den Eltern, welcher Alphabetisierungspfad für das jeweilige Kind infrage kommt. Zur Wahl stehen ALPHA DE (Deutsch) und ALPHA FR (Französisch).\n\nText C: Nach Angaben des Bildungsministeriums verbringen die Schülerinnen und Schüler während ihrer Grundschulzeit einen großen Teil der Unterrichtszeit (rund 70 Prozent über die Grundschule hinweg) gemeinsam. Fächer wie Luxemburgisch, Naturwissenschaften, Leben und Gesellschaft, Kunst und Sport bleiben gemeinsamer Unterricht, in dem Luxemburgisch eine zentrale Rolle als gemeinsame Unterrichts- und Alltagssprache einnimmt.\n\nText D: Das öffentliche Schulsystem Luxemburgs ist mehrsprachig organisiert. In der Vorschule (Cycle 1) verständigen sich die Kinder überwiegend auf Luxemburgisch. Mit dem Eintritt in die Grundschule begann der Unterricht im Lesen und Schreiben bislang hauptsächlich auf Deutsch. Französisch wurde zunächst mündlich vermittelt und später auch als schriftliche Unterrichtssprache eingesetzt. Im Sekundarunterricht findet Französisch in zahlreichen Fächern Verwendung.",
+   "pool": [
+    "Sprachwahl und Orientierung",
+    "Kritik und politische Debatte",
+    "Wissenschaftliche Evaluierung",
+    "Hintergrund und Ausgangslage",
+    "Unterrichtsorganisation in den Zyklen"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp174_q1",
+     "stemDe": "Text A",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Kritik und politische Debatte“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp174_q2",
+     "stemDe": "Text B",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Sprachwahl und Orientierung“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp174_q3",
+     "stemDe": "Text C",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Unterrichtsorganisation in den Zyklen“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp174_q4",
+     "stemDe": "Text D",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Hintergrund und Ausgangslage“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Alpha-Reform (Luxemburg)",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Alpha-Reform_(Luxemburg)&oldid=272405337",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Alpha-Reform_(Luxemburg)&action=history",
+    "revisionId": 272405337,
+    "revisionTimestamp": "2026-11-23T11:39:13Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Alpha-Reform (Luxemburg)“, Wikipedia (de), Version 272405337 vom 2026-11-23, https://de.wikipedia.org/w/index.php?title=Alpha-Reform_(Luxemburg)&oldid=272405337 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp175",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "ENVIRONMENT_URBAN",
+   "titleDe": "Animal-Aided Design",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Auf eine exakte Umsetzung der geplanten Maßnahmen wird im Rahmen der Ausführungsplanung und Bauphase geachtet. Neben einer ökologischen Baubegleitung kann ein gezieltes Training der Mitarbeiter der ausführenden Baufirma dazu beitragen. In der Umsetzungsphase wird zudem auf vorhandene Tierbestände Rücksicht genommen. Vermeidungs- und Verminderungsmaßnahmen tragen zu einer schonenden Umsetzung der Maßnahmen während der Bauphase bei.\n\nText B: Das können beispielsweise Nisthilfen für Mauersegler und andere Gebäudebrüter in den Fassaden von Gebäuden sein oder blühende und nektarreiche Pflanzungen für Schmetterlinge und schützende Gehölze für Sperlinge und andere Vogelarten. Die grüne Infrastruktur der Stadt wird durch diesen artbezogenen Planungsansatz biodiverser.\n\nText C: Um den Erfolg der Planung zu überprüfen, wird ein Monitoring ökologischer, sozialer und ökonomischer Aspekte nach Abschluss der Umsetzung durchgeführt. Die Erfolgskontrolle kann zu Anpassungen und Optimierung der Maßnahmen und der Pflege führen. Die Evaluierung umfasst mehrere Fragestellungen: Zum einen ist abzuklären, ob die getroffenen Maßnahmen von den Zielarten tatsächlich angenommen wurden, und zum anderen werden die Nutzer der Freiräume befragt, wie sie zu den Maßnahmen stehen. Die Aufwendungen und der Erfolg der Unterhaltspflege werden gesondert bewertet und die Ergebnisse mit den Stakeholdern besprochen, um gegebenenfalls Anpassungen und Optimierungen vorzunehmen.\n\nText D: Viele europäische Städte sind in einer Wachstumsphase. Die Einwohnerzahlen nehmen zu, die Industrie befindet sich aufgrund des digitalen Wandels in einem Transformationsprozess. Neue Wohn- und Gewerbegebiete werden benötigt. Im Zuge dieser Entwicklung werden zunehmend Grünflächen oder Brachen bebaut und der Lebensraum für Tiere schwindet allmählich.",
+   "pool": [
+    "Ausführungs- und Bauphase",
+    "Stadtwachstum",
+    "Maßnahmen",
+    "Methode",
+    "Monitoring"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp175_q1",
+     "stemDe": "Text A",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Ausführungs- und Bauphase“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp175_q2",
+     "stemDe": "Text B",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Maßnahmen“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp175_q3",
+     "stemDe": "Text C",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Monitoring“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp175_q4",
+     "stemDe": "Text D",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Stadtwachstum“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Animal-Aided Design",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Animal-Aided_Design&oldid=255533965",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Animal-Aided_Design&action=history",
+    "revisionId": 255533965,
+    "revisionTimestamp": "2025-04-28T08:41:22Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Animal-Aided Design“, Wikipedia (de), Version 255533965 vom 2025-04-28, https://de.wikipedia.org/w/index.php?title=Animal-Aided_Design&oldid=255533965 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp176",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "BUSINESS_CORPORATE",
+   "titleDe": "Beratung",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Schuldnerberatung: Gespräch mit dem Ziel, einen tragfähigen Weg zur Entschuldung, ggf. durch entsprechend formalisierte Pläne, zu erarbeiten. Dazu sind Informationen nach dem Muster von Sachberatung von Bedeutung. Bei der Schuldnerberatung existieren aber diverse Übergänge zur psychosozialen Beratung, dann nämlich, wenn es darum geht, die psychischen und psychosozialen Hintergründe für die eingetretene Überschuldung zu thematisieren.\n\nText B: Beteiligte an einer Beratung sind der Berater und der Beratene, die jeweils natürliche Personen oder Organisationen sein können oder Beteiligte sind alle Gemeinsamberatende. Die Berufsbezeichnung Berater ist nicht gesetzlich geschützt und wird oft auch in ehrenamtlichen Prozessbegleitungen verwendet. Insbesondere in der Wirtschaft und im Management wird der Begriff oft mit dem annähernden englischen Äquivalent Consulting umschrieben, das ebenfalls nicht geschützt ist. In diesen Sektor gehören insbesondere Unternehmensberatung, Management Consulting und IT-Beratung.\n\nText C: Das Wort Beratung stammt aus dem althochdeutschen râtan, was „beraten“, „helfen“, „ratschlagen“ oder „einen Rat erteilen“ bedeutet. Es beinhaltet den Rat als das aus einer Überlegung hervorgehende, an jemand gerichtete Urteil. Bereits im Althochdeutschen wurde Rat auch im Sinne von Beratung oder „beratende Versammlung“ gebraucht, woraus sich die Komposita Familienrat, Stadtrat oder Rathaus entwickelten. Der Ratschlag wiederum ist die „unmittelbar an eine Person gerichtete Sprechhandlung“. Das Wort stammt aus dem althochdeutschen Verb râtslagôn, was so viel bedeutet wie „einen Kreis für die Beratung ziehen“.\n\nText D: Anlageberatung, Ärztliche Beratung, Arbeitsmarkt-, Aufsuchende Familienberatung, Bauberatung, Berufsberatung, Bewerbungsservice, Bildungsberatung, Drogenberatung, Partnerschafts- und Eheberatung, Ehevorbereitung, Energieberatung, Ernährungsberatung, Erziehungsberatung, Fallberatung, Familienberatung, Farbberatung, Feng-Shui-Beratung, Findungsprozesse, Finanzberatung, Genetische Beratung, Honorarberatung, Individualpsychologische Beratung, Jugendberatung, Personenzentrierte bzw. Komplementärberatung, Konfliktklärung, Lebensberatung, Migrantenberatung, MPU-Beratung, Organisationsberatung, Philosophische Praxis, Politikberatung, Psychologische Beratung, Psychosoziale Beratung, Rechtsberatung, Rehabilitationsberatung, Rentenberatung, Schuldnerberatung, Schulberatung und Schullaufbahnberatung, Schwangerschaftskonfliktberatung, Seelsorge, Sicherheitsberatung, Sozialberatung, Sozialarbeiterische Beratung, Soziologische Beratung, Steuerberatung, Strategieberatung, Stilberatung, Studienberatung, Verbraucherberatung, Verkehrspsychologische Beratung, Vermögensberatung, Versicherungsberatung und Weiterbildungsberatung.",
+   "pool": [
+    "Beispiele für verschiedenartige Beratungstypen",
+    "Arten",
+    "Allgemeines",
+    "Abgrenzung der Beratungsinteraktion von Tauschinteraktion",
+    "Herkunft"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp176_q1",
+     "stemDe": "Text A",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Beispiele für verschiedenartige Beratungstypen“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp176_q2",
+     "stemDe": "Text B",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Allgemeines“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp176_q3",
+     "stemDe": "Text C",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Herkunft“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp176_q4",
+     "stemDe": "Text D",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Arten“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Beratung",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Beratung&oldid=271967815",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Beratung&action=history",
+    "revisionId": 271967815,
+    "revisionTimestamp": "2026-11-07T18:51:20Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Beratung“, Wikipedia (de), Version 271967815 vom 2026-11-07, https://de.wikipedia.org/w/index.php?title=Beratung&oldid=271967815 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp177",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "ACADEMIC_RESEARCH",
+   "titleDe": "Bildungsbenachteiligung",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: In einer neuseeländischen Längsschnittstudie mit 940 Teilnehmern zeigte sich, dass es bei Personen, die gemischte Schulen besucht hatten, einen signifikanten Vorsprung von Frauen hinsichtlich fünf Maßen von Bildungserfolg (Zahl der bestandenen Schulprüfungen, erzielte Stipendien, Universitätsbesuch, Universitätsabschluss, höchste berufliche Qualifikation) gab. Im Vergleich dazu gab es bei Teilnehmern, die getrenntgeschlechtliche Schulen besucht hatten, einen Leistungsvorsprung der Männer hinsichtlich zwei der fünf Maßen von Bildungserfolg (Universitätsbesuch und -abschluss). Für Deutschland konnte eine Benachteiligung aufgrund einer vermeintlichen Feminisierung der Bildung nicht gezeigt werden.\n\nText B: Die durchschnittliche Anzahl von Schuljahren, die ein Mensch laut aktuellen Zahlen der UNESCO in seinem Leben erhält, liegt bei 12 Jahren (nicht gewichtet nach Bevölkerungsgröße). Es besteht dabei kein Unterschied zwischen Frauen und Männern. In der Mehrheit der Länder ist die durchschnittliche Zahl von Schuljahren für Frauen höher als für Männer.\n\nText C: Außerdem gibt es in den USA schon seit einiger Zeit Career Academies. Unter einer Career Academy versteht man eine spezielle Klasse innerhalb einer staatlichen High-School, die besonders stark auf das College vorbereitet. Die akademischen Fähigkeiten werden hier besonders gefördert. Career Academies haben oft spezielle „Themen“ wie zum Beispiel Gesundheitswissenschaften oder Betriebswirtschaftslehre. Es konnte nachgewiesen werden, dass Schüler der Career Academies bessere Chancen im Leben haben.\n\nText D: Im Vereinigten Königreich gibt es eine scharfe Trennung zwischen privaten Schulen („independent schools“ genannt) und öffentlichen Schulen. Es gibt über 2.500 private Schulen mit 615.000 Schülern. Die privaten Schulen sind von verschiedener Qualität. Als die besten gelten die Rugby School, Winchester, Eton, Roedean und Harrow.",
+   "pool": [
+    "Vereinigtes Königreich",
+    "Soziale Herkunft",
+    "Geschlecht",
+    "Vereinigte Staaten",
+    "Weltweit"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp177_q1",
+     "stemDe": "Text A",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Geschlecht“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp177_q2",
+     "stemDe": "Text B",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Weltweit“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp177_q3",
+     "stemDe": "Text C",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Vereinigte Staaten“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp177_q4",
+     "stemDe": "Text D",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Vereinigtes Königreich“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Bildungsbenachteiligung",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Bildungsbenachteiligung&oldid=269401461",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Bildungsbenachteiligung&action=history",
+    "revisionId": 269401461,
+    "revisionTimestamp": "2026-08-05T18:14:37Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Bildungsbenachteiligung“, Wikipedia (de), Version 269401461 vom 2026-08-05, https://de.wikipedia.org/w/index.php?title=Bildungsbenachteiligung&oldid=269401461 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp178",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "SCIENCE_TECHNOLOGY",
+   "titleDe": "Computervermittelte Kommunikation",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Grundlegend kann festgestellt werden, dass sich die CVK sowohl positiv als auch negativ auf den Benutzer auswirken kann. Durch den Wegfall von zum Beispiel Raum- und Zeitgrenzen ergibt sich für die Benutzer ein neues Umfeld, in dem sie miteinander kommunizieren. Nach Ansicht mancher Autoren ergibt sich dadurch geradezu eine neue Gesellschaft (Cybergesellschaft), die in Bezug auf Wissens- und Gruppenkommunikation ein neues Forschungsfeld darstellt.\n\nText B: Ein Blog kann unterschiedliche Funktionen haben. Es kann zur Weitergabe von Neuigkeiten und Informationen, in regelmäßiger Zeitfolge, dienen. Das Wissen kann ausgetauscht werden. Außerdem dient es zur Pflege privater und persönlicher Kontakte. Präsentationen und eigene Arbeiten können so veröffentlicht und kommentiert werden.\n\nText C: Gruppenzugehörigkeit: Basis hierfür stellt die Theorie der sozialen Identität dar. Diese unterscheidet zwischen der personalen Identität, bei der bestimmte Handlungen auf eigene Einstellungen zurückzuführen sind, und der der sozialen Identität, bei der die Handlungen von der jeweiligen Gruppe abhängig sind, der man angehört. Wichtige Phänomene hierbei sind\n\nText D: Zuerst vor allem von Forschern und Studenten verwendet, wuchs das Datenaufkommen in den folgenden Jahren stark, und es wurden Diskussionsgruppen für alle möglichen Themen gegründet, da der Zugang auch für Personen offen war, welche nicht an einem ARPA-Projekt beschäftigt waren.",
+   "pool": [
+    "Sozialpsychologische Aspekte",
+    "Blog",
+    "Social Model of De-Individuation (SIDE)",
+    "Usenet",
+    "Auswirkungen der Anonymität"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp178_q1",
+     "stemDe": "Text A",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Sozialpsychologische Aspekte“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp178_q2",
+     "stemDe": "Text B",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Blog“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp178_q3",
+     "stemDe": "Text C",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Social Model of De-Individuation (SIDE)“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp178_q4",
+     "stemDe": "Text D",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Usenet“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Computervermittelte Kommunikation",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Computervermittelte_Kommunikation&oldid=268257158",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Computervermittelte_Kommunikation&action=history",
+    "revisionId": 268257158,
+    "revisionTimestamp": "2026-06-27T02:28:53Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Computervermittelte Kommunikation“, Wikipedia (de), Version 268257158 vom 2026-06-27, https://de.wikipedia.org/w/index.php?title=Computervermittelte_Kommunikation&oldid=268257158 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp179",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "LEGAL_ADMINISTRATIVE",
+   "titleDe": "Datenschutz-Grundverordnung",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Die Umsetzung der Grundsätze erfolgt durch „geeignete technische und organisatorische Maßnahmen“ (Art. 25 Abs. 1). Unter technischen Maßnahmen sind alle Schutzversuche zu verstehen, die im weitesten Sinne physisch umsetzbar sind oder die in Soft- und Hardware umgesetzt werden, unter organisatorischen Maßnahmen solche Schutzversuche, die durch Handlungsanweisung, Verfahrens- und Vorgehensweisen umgesetzt werden. Hierzu können beispielsweise das physikalische Löschen von Daten, die kryptographische Verschlüsselung oder interne IT- und Datenschutz-Regelungen gehören.\n\nText B: Für die effektive Durchsetzung des Datenschutzrechts sind nun weitaus höhere Bußgelder als bisher möglich. Zudem können die Datenschutzaufsichtsbehörden künftig durchsetzbare Anordnungen und Bußgelder nicht nur gegen private Datenverarbeiter, sondern auch gegenüber Behörden erlassen, wenn das im nationalen Recht vorgesehen ist.\n\nText C: Der Verantwortliche muss die Einhaltung all dieser Grundsätze nachweisen. Die Nichteinhaltung dieser Grundsätze und der Rechenschaftspflicht kann mit einem angemessenen Bußgeld in Höhe von bis zu 20 Millionen EUR oder im Fall eines Unternehmens von bis zu 4 % seines gesamten weltweit erzielten Jahresumsatzes geahndet werden (Art. 83 Abs. 5 lit. a).\n\nText D: Nach Art. 13 und 14 muss jeder betroffenen Person bei einer Datenerhebung in einer Datenschutzerklärung umfangreich Auskunft unter anderem über Zweck, Empfänger und Verantwortliche der Datenverarbeitung, Dauer der Datenspeicherung, Rechte zur Berichtigung, Sperren und Löschen und Verwendung der Daten für Profiling-Zwecke gegeben werden. Wenn sich der Zweck ändert, ist die betroffene Person aktiv zu informieren.",
+   "pool": [
+    "Sanktionen",
+    "Öffnungsklauseln",
+    "Transparenz",
+    "Grundsätze der Verarbeitung personenbezogener Daten",
+    "Privacy by Design, Privacy by Default"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp179_q1",
+     "stemDe": "Text A",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Privacy by Design, Privacy by Default“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp179_q2",
+     "stemDe": "Text B",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Sanktionen“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp179_q3",
+     "stemDe": "Text C",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Grundsätze der Verarbeitung personenbezogener Daten“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp179_q4",
+     "stemDe": "Text D",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Transparenz“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Datenschutz-Grundverordnung",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Datenschutz-Grundverordnung&oldid=272663040",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Datenschutz-Grundverordnung&action=history",
+    "revisionId": 272663040,
+    "revisionTimestamp": "2026-12-01T14:39:14Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Datenschutz-Grundverordnung“, Wikipedia (de), Version 272663040 vom 2026-12-01, https://de.wikipedia.org/w/index.php?title=Datenschutz-Grundverordnung&oldid=272663040 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp180",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "LEGAL_ADMINISTRATIVE",
+   "titleDe": "Elektromagnetische Umweltverträglichkeit",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Magnetische Gleich- und Wechselfelder werden durch Stromfluss in elektrischen Leitern verursacht (Elektrodynamik), die umso stärker sind, je weiter Leiter und Rückleiter voneinander entfernt sind und je höher die Ströme sind. Ein typisches Beispiel sind Ströme im Oberleitungsdraht und Rückströme in den Gleisen elektrischer Bahnen, wobei die Magnetfeldstärke bei Bahnen umso höher ist, je mehr Fahrzeuge im Streckenabschnitt fahren oder beschleunigen (höhere Stromaufnahme) und Strom verbrauchen. Auch Hochspannungs-Freileitungen, die zwangsläufig weit voneinander entfernte Leiterseile haben, verursachen in ihrer Nähe elektrische und magnetische Felder.\n\nText B: Bei nichtthermischen Wirkungen wird unterschieden zwischen athermischen (also nicht thermischen) Wirkungen, die bei größeren Strahlungsintensitäten auftreten, obwohl eine relevante Erwärmung durch Kühlung verhindert wurde, und solchen, die bei geringen Strahlungsstärken auftreten, die an sich keine relevanten Temperaturerhöhungen verursachen. Nichtthermische Wirkungen treten nicht im gesamten Hochfrequenzbereich auf, sondern nur bei spezifischen Resonanzfrequenzen, Strahlenstärken und zeitlichem Verlauf der Strahlung.\n\nText C: Die Einhaltung der gesetzlichen Grenzwerte wird von den zuständigen Behörden, in Deutschland von den Immissionsschutzbehörden der Länder und von der Bundesnetzagentur für Elektrizität, Gas, Telekommunikation, Post und Eisenbahnen, überwacht. Die Einhaltung der technischen Grenzwerte muss durch die Hersteller und Betreiber der technischen Einrichtungen eigenverantwortlich sichergestellt werden. Für alle technischen Geräte, auch für Haushaltsgeräte wie z. B. Mikrowellenöfen und Mobiltelefone gelten dazu in Produktnormen festgelegte Grenzwerte bezüglich der abgestrahlten Feldstärken oder Leistungsdichten.\n\nText D: Ausgehend von der Definition der elektrischen Feldstärke (sie beschreibt die Fähigkeit des elektrischen Feldes, Kraft auf Ladungen auszuüben) werden überall, wo ein elektrisches Feld nachweisbar ist, Kräfte auf Ladungen ausgeübt. Wesentlich dabei ist, ob es auch zu Wirkungen auf lebendes Gewebe kommt.",
+   "pool": [
+    "Thermische Wirkung",
+    "Wirkungen",
+    "Ursachen",
+    "Nichtthermische Wirkungen",
+    "Herkunft der Grenzwerte"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp180_q1",
+     "stemDe": "Text A",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Ursachen“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp180_q2",
+     "stemDe": "Text B",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Nichtthermische Wirkungen“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp180_q3",
+     "stemDe": "Text C",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Herkunft der Grenzwerte“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp180_q4",
+     "stemDe": "Text D",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Wirkungen“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Elektromagnetische Umweltverträglichkeit",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Elektromagnetische_Umweltverträglichkeit&oldid=271959994",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Elektromagnetische_Umweltverträglichkeit&action=history",
+    "revisionId": 271959994,
+    "revisionTimestamp": "2026-11-07T13:37:54Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Elektromagnetische Umweltverträglichkeit“, Wikipedia (de), Version 271959994 vom 2026-11-07, https://de.wikipedia.org/w/index.php?title=Elektromagnetische_Umweltverträglichkeit&oldid=271959994 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp181",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "SCIENCE_TECHNOLOGY",
+   "titleDe": "Fraunhofer-Institut für System- und Innovationsforschung",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Die Abteilung forscht daran, wie sich durch Innovationskraft, Wettbewerbsfähigkeit und nachhaltige Wertschöpfung der Wissens- und Technologietransfer zwischen Wissenschaft, Wirtschaft und Gesellschaft verbessern lässt. Dazu werden für Kunden Transferobjekte hinsichtlich Technologie, Markt und Finanzierungsoptionen bewertet, das Angebot und die Nachfrage nach Wissen, Technologien und Kapital passgenau zusammengeführt, Kooperationen mit öffentlichen Forschungs- und Entwicklungspartnern optimiert und die Zukunftskompetenz bei strategischen Entscheidungen verbessert. Die Abteilung verfügt über ein wissenschaftlich fundiertes Leistungsangebot mit wirksamen digitalen Werkzeugen. Sie setzt sich aus den Gruppen Innovationsakzeptanz, Crowd Innovation sowie Innovationspolitik und Transferdesign zusammen.\n\nText B: Die Abteilung Energietechnologien und Energiesystem untersucht neue Technologien, die für ein nachhaltiges Energiesystem eingesetzt werden können. Der effiziente und sinnvolle Umgang mit Energie sowie die Analyse der Auswirkungen auf Wirtschaft und Gesellschaft sind zentrale Themen der fünf Geschäftsfelder Energieeffizienz, Energiewirtschaft, Nachfragenanalysen und -projektionen sowie Energiemanagement und Intelligente Netze.\n\nText C: Das Fraunhofer ISI erforscht in neun Abteilungen – früher als Competence Center bezeichnet – die Entstehungsbedingungen, Anwendungsmöglichkeiten, Chancen und Risiken sowie die Märkte für innovative technische Entwicklungen. Ein besonderes Augenmerk liegt darauf, deren Auswirkungen auf Wirtschaft, Staat und Gesellschaft zu untersuchen sowie Entscheidungsgrundlagen für Wissenschaft, Unternehmen und Politik zu liefern.\n\nText D: Forschung und Innovation sind zunehmend gefordert, Beiträge zur Bewältigung gesellschaftlicher Herausforderungen zu leisten. Die Abteilung Politik und Gesellschaft untersucht die Anforderungen, die sich hieraus für Forschungs- und Innovationssysteme sowie für die Ausgestaltung einer auf Nachhaltigkeit und gesellschaftliches Wohlergehen verpflichteten Forschungs-, Technologie- und Innovationspolitik und deren Koordination mit anderen Politikfeldern ergeben. Dies geschieht in den Geschäftsfeldern Politik für Innovation und Transformation, Gesellschaftlicher Wandel und Innovation, Regionale Innovationsdynamik und Wissensaustausch sowie Innovation und Regulierung.",
+   "pool": [
+    "Forschungsschwerpunkte",
+    "Nachhaltigkeit und Infrastruktursysteme",
+    "Wissens- und Technologietransfer",
+    "Politik und Gesellschaft",
+    "Energietechnologien und Energiesysteme"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp181_q1",
+     "stemDe": "Text A",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Wissens- und Technologietransfer“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp181_q2",
+     "stemDe": "Text B",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Energietechnologien und Energiesysteme“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp181_q3",
+     "stemDe": "Text C",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Forschungsschwerpunkte“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp181_q4",
+     "stemDe": "Text D",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Politik und Gesellschaft“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Fraunhofer-Institut für System- und Innovationsforschung",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Fraunhofer-Institut_für_System-_und_Innovationsforschung&oldid=267481402",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Fraunhofer-Institut_für_System-_und_Innovationsforschung&action=history",
+    "revisionId": 267481402,
+    "revisionTimestamp": "2026-05-29T15:17:48Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Fraunhofer-Institut für System- und Innovationsforschung“, Wikipedia (de), Version 267481402 vom 2026-05-29, https://de.wikipedia.org/w/index.php?title=Fraunhofer-Institut_für_System-_und_Innovationsforschung&oldid=267481402 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp182",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "PSYCHOLOGY_SOCIETY",
+   "titleDe": "Gedächtnis",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Es besteht die Annahme, dass der Schock die Art beeinflusst, wie Neurone in spezifischen Regionen des Gehirns auf den vorher neutralen Stimulus reagieren. Aus Ergebnissen verschiedener Läsionsstudien an Ratten konnten Joseph LeDoux u. a. ableiten, dass sensorische Signale nicht vom Cortex verarbeitet werden müssen, damit eine Konditionierung möglich ist. Es wurde vielmehr festgestellt, dass hier das maßgebliche Areal die Amygdala ist, die sowohl direkte Verbindungen zum Thalamus (sensorische Bahnen) wie zum Hirnstamm (lebenswichtige Grundprogramme) aufweist.\n\nText B: Beteiligt, insbesondere beim Vorgang der Speicherung, sind jedoch auch subkortikale Regionen, wie das limbische System, vor allem das mediale Temporallappensystem, der Hippocampus und angrenzende Gebiete. Diese sind im sogenannten Papez-Neuronenkreis zusammengefasst. Oft zitiert wird der Fall des Patienten HM, dem zur Therapie schwerer Epilepsie beide Hippocampi entfernt wurden. Zwar wurde die Epilepsie geheilt, der Patient zeigte jedoch nach der Operation eine schwere anterograde Amnesie: Er konnte sich nichts Neues mehr merken. Der Zugriff auf vor der Operation erworbene Gedächtnisinhalte war hingegen nicht beeinträchtigt.\n\nText C: Gedächtnistraining ist in vieler Hinsicht möglich. Es gibt zahlreiche Gedächtnistrainer und zahllose Bücher. Meist bauen diese auf Mnemotechniken auf. Die berühmteste ist die Loci-Methode. Heutzutage gibt es auch Gedächtnissportler, Gedächtnissportmeisterschaften und eine Weltrangliste. Der Weltrekord im Memorieren, also Auswendiglernen, möglichst vieler Ziffern in 5 Minuten liegt beispielsweise bei 520.\n\nText D: Für die Überführung von neuen Gedächtnisinhalten in das Langzeitgedächtnis und das Bewahren von Information ist Üben oft förderlich, zum Beispiel durch das bewusste Abrufen und Überdenken von Information im Arbeitsgedächtnis. Die Verankerung im Gedächtnis nimmt zu mit der Bedeutung, dem emotionalen Gewicht und der Anzahl der Assoziationen (Verknüpfung mit anderen Inhalten).",
+   "pool": [
+    "Langzeitgedächtnis",
+    "Anatomie und Physiologie des Gedächtnisses",
+    "Deklaratives Gedächtnis",
+    "Neuronale Grundlagen der Furchtkonditionierung",
+    "Gedächtnistraining und Sport"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp182_q1",
+     "stemDe": "Text A",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Neuronale Grundlagen der Furchtkonditionierung“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp182_q2",
+     "stemDe": "Text B",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Deklaratives Gedächtnis“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp182_q3",
+     "stemDe": "Text C",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Gedächtnistraining und Sport“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp182_q4",
+     "stemDe": "Text D",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Langzeitgedächtnis“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Gedächtnis",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Gedächtnis&oldid=265063370",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Gedächtnis&action=history",
+    "revisionId": 265063370,
+    "revisionTimestamp": "2026-03-09T06:23:37Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Gedächtnis“, Wikipedia (de), Version 265063370 vom 2026-03-09, https://de.wikipedia.org/w/index.php?title=Gedächtnis&oldid=265063370 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp183",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "PSYCHOLOGY_SOCIETY",
+   "titleDe": "Health Impact Assessment",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Partizipation ist jedoch nicht einfach umzusetzen. Transparenz ist vor allem zu Planungsbeginn nicht immer gewünscht und schwer zu realisieren, da zuerst Handlungsmöglichkeiten unabhängig diskutiert werden müssen, bevor Planungen an die Öffentlichkeit gelangen. Zudem ist eine vollständige Beteiligung aller Interessengruppen bei begrenzten zeitlichen, personellen und finanziellen Ressourcen kaum möglich.\n\nText B: Sammeln von qualitativen und quantitativen Daten. Hierbei werden bereits vorhandene Daten genutzt oder neue Daten, zumeist qualitativ, erhoben. Es können auch vorhandene quantitative Daten zur mathematischen Modellierung genutzt werden. Eine eigene Erhebung von quantitativen Daten ist nicht praktikabel, da sie sehr ressourcenintensiv ist.\n\nText C: Unter Nachhaltigkeit versteht das Göteborg-Konsenspapier der WHO, dass kurzfristige und langfristige Effekts sowie direkte und indirekte Effekte von Maßnahme in einem HIA untersucht werden sollen. Derart umfangreiche Berichte sind selten. Die Ursache ist einerseits das mangelnde Wissen über langfristige und indirekte Effekte verschiedener Faktoren auf die Gesundheit und Gesundheitsdeterminanten. Andererseits sind HIA-Berichte, die viele Effekte langfristig untersuchen extrem ressourcenintensiv (zeitlich, personell und finanziell).\n\nText D: Die Voraussagen, die in einem HIA getroffen werden basieren auf kausalen Modellen. Dabei werden für jede Handlungsoption die in einem HIA untersucht wird, Voraussagen getroffen, wie stark und in welche Richtung (gesundheitsfördernd vs. gesundheitsschädlich) und über welche Zwischenschritte Gesundheit beeinflusst wird. Basis für diese Voraussagen ist die verfügbare Evidenz, die für einen HIA-Bericht in der Bilanzierungsphase zusammengetragen und ausgewertet werden muss.",
+   "pool": [
+    "Screening",
+    "Nachhaltigkeit",
+    "Bilanzierung der Gesundheitsfolgen",
+    "Partizipation",
+    "Ethischer Nutzen von Evidenz"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp183_q1",
+     "stemDe": "Text A",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Partizipation“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp183_q2",
+     "stemDe": "Text B",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Bilanzierung der Gesundheitsfolgen“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp183_q3",
+     "stemDe": "Text C",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Nachhaltigkeit“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp183_q4",
+     "stemDe": "Text D",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Ethischer Nutzen von Evidenz“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Health Impact Assessment",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Health_Impact_Assessment&oldid=271041588",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Health_Impact_Assessment&action=history",
+    "revisionId": 271041588,
+    "revisionTimestamp": "2026-10-05T00:01:08Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Health Impact Assessment“, Wikipedia (de), Version 271041588 vom 2026-10-05, https://de.wikipedia.org/w/index.php?title=Health_Impact_Assessment&oldid=271041588 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp184",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "SCIENCE_TECHNOLOGY",
+   "titleDe": "Health Technology Assessment",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Aufgrund der Kritik an der Praxisferne bzw. geringen Wirkmächtigkeit früherer HTA-Prozesse wurde das Verfahren so gestaltet, dass nicht nur Fachleute in der Lage sind, Themenvorschläge einzureichen. Der ThemenCheck Medizin richtet sich ausdrücklich an alle Bürger. Sie können über ein Vorschlagsformular im Internet Fragen zu verschiedenen Aspekten der Gesundheitsversorgung formulieren – etwa zu Vorsorge- oder Rehabilitationsmaßnahmen, Früherkennung, Diagnostik oder medizinische Behandlungen. Das Institut konkretisiert die Frage anschließend in Rücksprache mit dem Vorschlagenden so weit, dass sie mit einem HTA-Bericht zu beantworten ist.\n\nText B: In der Praxis dominiert oft die medizinische und ökonomische Bewertung von Arzneimitteln und nicht-medikamentösen Diagnose- und Therapiemethoden. Soziale und ethische Aspekte, aber auch die Wirksamkeit unter Alltagsbedingungen werden häufig außer Acht gelassen. Das liegt allerdings auch daran, dass vielfach zum Zeitpunkt der Zulassung bzw. Einführung einer Technologie eine Bewertung durch Health Technology Assessment aufgrund der Datenlage schwierig ist. Zu diesem Zeitpunkt liegen häufig nur Daten zur Efficacy, also zur Wirksamkeit unter Studienbedingungen, vor.\n\nText C: Jeder Interessierte konnte Themen für potenzielle HTA-Berichte bei DAHTA@DIMDI vorschlagen, die in einer dafür vorgesehenen Datenbank abgelegt wurden. Die Themen wurden von verschiedenen Personengruppen wie zum Beispiel Ärzten, Apothekern, Pflegepersonal, Verwaltungspersonal oder auch Patienten eingereicht. Sie stammten aus Bereichen, die die ärztliche Behandlung, Therapie, Rehabilitation, Pflege und weitere Disziplinen aus dem Gesundheitswesen betrafen.\n\nText D: Das Ziel der Politik war es beim Aufbau einer HTA-Berichtsdatenbank eine wissenschaftliche Grundlage für politische und gesetzliche Entscheidungen zu liefern. Abhängig vom zeitlichen Rahmen können bestimmte HTA Berichte zunächst in Auftrag gegeben werden, um dann als Entscheidungsgrundlage zu dienen. Aufgrund des langwierigen Erstellungsprozesses wird es schwierig HTA-Berichte zur Verfügung zu stellen, wenn die politische Entscheidung in einem engen zeitlichen Rahmen getroffen werden muss. Es sei denn, ein entsprechender Bericht ist bereits in der Datenbank verfügbar.",
+   "pool": [
+    "Sozialer und ethischer Aspekt von HTA",
+    "Vorgehensweise beim IQWiG",
+    "International",
+    "Gesundheitspolitik",
+    "Vorgehensweise bei der DAHTA@DIMDI"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp184_q1",
+     "stemDe": "Text A",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Vorgehensweise beim IQWiG“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp184_q2",
+     "stemDe": "Text B",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Sozialer und ethischer Aspekt von HTA“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp184_q3",
+     "stemDe": "Text C",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Vorgehensweise bei der DAHTA@DIMDI“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp184_q4",
+     "stemDe": "Text D",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Gesundheitspolitik“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Health Technology Assessment",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Health_Technology_Assessment&oldid=271690400",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Health_Technology_Assessment&action=history",
+    "revisionId": 271690400,
+    "revisionTimestamp": "2026-10-28T09:52:12Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Health Technology Assessment“, Wikipedia (de), Version 271690400 vom 2026-10-28, https://de.wikipedia.org/w/index.php?title=Health_Technology_Assessment&oldid=271690400 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp185",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "BUSINESS_CORPORATE",
+   "titleDe": "Innovation",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Auf der ersten Ebene ist es notwendig, das Eigentumsrecht an einem Gut, z. B. ein Smartphone oder ein Brötchen, zu haben, um es zu konsumieren. Dadurch wird der Konsum von anderen Personen eingeschränkt und zugleich die Möglichkeit eines Marktes eröffnet. Der Besitz von Gütern, das Eigentumsrecht an einer Sache, kann zwischen Individuen getauscht bzw. gekauft und verkauft werden.\n\nText B: Neu kann in diesem Sinne eine echte Weltneuheit oder aus Sicht eines einzelnen Unternehmens, Mitarbeiters etc. eine subjektive Neuheit bedeuten. Zu einer Innovation gehört nicht nur die Neuartigkeit; vielmehr muss sie auch einen Bedarf decken, d. h., sie muss aus der Sicht von Anwendern nützlich erscheinen.\n\nText C: Innovator ist für Schumpeter der „schöpferische Unternehmer“ (im Gegensatz zum Arbitrageunternehmer, der lediglich vorhandene Preisunterschiede zur Gewinnerzielung ausnutzt), der auf der Suche nach neuen Aktionsfeldern den Prozess der schöpferischen Zerstörung antreibt. Seine Triebfeder sind auf der Innovation basierende kurzfristige Monopolstellungen, die dem innovativen Unternehmer Pionierrenten verschaffen. Das sind geldwerte Vorteile (auch Innovationspreise), die durch die innovativen Verbesserungen entstehen, zum Beispiel durch die höhere Produktivität einer Prozessinnovation oder durch höhere Monopolpreise einer Produktinnovation.\n\nText D: Neuerdings gilt das Forschungsinteresse zunehmend der Pfadabhängigkeit (englisch: „path dependence“) von Innovationsprozessen und deren Ergebnissen. Im Mittelpunkt steht die Annahme, dass die Entwicklungsvergangenheit einer Organisation, eines Produktes, einer Technologie usw. künftige Entwicklungsmöglichkeiten und -vorgehensweisen beeinflusst und begrenzt („history matters“). Unter Berücksichtigung der jeweiligen Historie wäre damit nicht jedes beliebig gewünschte Innovationsziel erreichbar.",
+   "pool": [
+    "Innovationsforschung",
+    "Patente aus wohlfahrtstheoretischer Sicht",
+    "Wirtschafts- und sozialwissenschaftliche Verwendung",
+    "Innovationswettbewerb",
+    "Klassifizierung"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp185_q1",
+     "stemDe": "Text A",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Innovationswettbewerb“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp185_q2",
+     "stemDe": "Text B",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Klassifizierung“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp185_q3",
+     "stemDe": "Text C",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Wirtschafts- und sozialwissenschaftliche Verwendung“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp185_q4",
+     "stemDe": "Text D",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Innovationsforschung“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Innovation",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Innovation&oldid=271934205",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Innovation&action=history",
+    "revisionId": 271934205,
+    "revisionTimestamp": "2026-11-06T14:06:36Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Innovation“, Wikipedia (de), Version 271934205 vom 2026-11-06, https://de.wikipedia.org/w/index.php?title=Innovation&oldid=271934205 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp186",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "LEGAL_ADMINISTRATIVE",
+   "titleDe": "Jules-Ferry-Gesetze",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Die Reformen waren Teil der politischen Konsolidierung der Dritten Französischen Republik. In der Geschichtswissenschaft werden sie häufig in den Kontext einer breiteren antiklerikalen Strömung eingeordnet, die darauf abzielte, den Einfluss der katholischen Kirche auf die Gesellschaft zu verringern und die ideologische Bindung der Jugend an die Republik zu stärken.\n\nText B: Fehlzeiten: Eltern mussten Abwesenheiten begründen. Bei unentschuldigtem Fehlen (viermal pro Monat für mindestens einen halben Tag) wurden abgestufte Sanktionen vorgesehen, die von der Vorladung vor die Schulkommission über den öffentlichen Aushang des Namens der Erziehungsberechtigten am Rathaus bis hin zu Geldstrafen reichten.\n\nText C: Das Gesetz gilt als Meilenstein der demokratischen Entwicklung in Frankreich. Es entzog die Presse weitgehend der administrativen Willkür und unterstellte Pressevergehen der ordentlichen Gerichtsbarkeit (häufig unter Einbeziehung von Geschworenen). Obwohl es seither vielfach geändert wurde (insbesondere im Bereich des Jugendschutzes, der Bekämpfung von Rassismus und Hassrede), bildet es bis heute das fundamentale Rechtsgerüst für die französische Medienlandschaft.\n\nText D: Das französische Bildungswesen des 19. Jahrhunderts war durch eine strikte Trennung zwischen dem Primär- und Sekundarschulsystem geprägt. In beiden Bereichen existierten staatliche Schulen und Bildungseinrichtungen der katholischen Kirche nebeneinander. Insbesondere in wirtschaftlich schwächeren Regionen stellte das kirchliche Angebot oft die einzige Bildungsmöglichkeit dar.",
+   "pool": [
+    "Kontrolle und Sanktionen (Art. 10–15)",
+    "Sicherung der Lehrergehälter",
+    "Bildungsgeschichte Frankreichs im 19. Jahrhundert",
+    "Bedeutung",
+    "Historische Einordnung"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp186_q1",
+     "stemDe": "Text A",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Historische Einordnung“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp186_q2",
+     "stemDe": "Text B",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Kontrolle und Sanktionen (Art. 10–15)“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp186_q3",
+     "stemDe": "Text C",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Bedeutung“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp186_q4",
+     "stemDe": "Text D",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Bildungsgeschichte Frankreichs im 19. Jahrhundert“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Jules-Ferry-Gesetze",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Jules-Ferry-Gesetze&oldid=270738374",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Jules-Ferry-Gesetze&action=history",
+    "revisionId": 270738374,
+    "revisionTimestamp": "2026-09-23T13:20:24Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Jules-Ferry-Gesetze“, Wikipedia (de), Version 270738374 vom 2026-09-23, https://de.wikipedia.org/w/index.php?title=Jules-Ferry-Gesetze&oldid=270738374 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp187",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "ACADEMIC_RESEARCH",
+   "titleDe": "Kommunikation",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Verhaltenstheoretische Grundannahmen beruhen auf einer ‚äußerlichen‘ Beobachtung von Lebewesen, bei der die Begriffe Wirkung, Reiz und Reaktion im Vordergrund stehen. In dieser Zugangsweise wird Kommunikation als Prozess gegenseitigen Aufeinandereinwirkens angesehen. Von handlungstheoretischen Grundannahmen, denen zufolge Lebewesen planen, Vorstellungen entwickeln, Ziele bilden und Probleme stellen, wird dabei abgesehen. Der Fokus liegt auf der Beobachtung von Lebewesen als Körpern, die äußerlichen Einwirkungen unterliegen und auf diese reagieren.\n\nText B: Als eine der wichtigsten Problemlösungen, die kommunikativ erreicht wird, kann die Entwicklung (Emergenz) und Stabilisierung der eigenen Identität angesehen werden, die immer in Bezugnahme auf Andere verläuft. Dies geschieht beispielsweise durch das Erzählen eigener und das Hören der Erzählung fremder Erlebnisse (Erlebniskommunikation). „Klatsch“ und „Tratsch“ spielen dabei eine wesentliche Rolle.\n\nText C: Herausragendes Beispiel ist die mathematische Theorie der Kommunikation von Claude Shannon und Warren Weaver. Mathematische Modelle, mit denen die Wahrscheinlichkeit des Auftretens von Signalen und Signalkombinationen behandelt werden, und die unter anderem der Berechnung von Leitungskapazitäten dienen, werden dabei als Theorie der Kommunikation bezeichnet. Die Rezeption der Theorie führte dazu, dass bis heute die signaltheoretische und die handlungstheoretische Zugangsweise nicht immer genau voneinander getrennt werden.\n\nText D: Weite Verbreitung gefunden hat auch das Sender-Empfänger-Modell, in dem auch die zwischenmenschliche Kommunikation mit den Begriffen aus der Signalübertragung beschrieben wird. Aus diesem Modell lassen sich deshalb keine Handlungen und Strategien für Kommunikation im Alltag und im Berufsleben ableiten (siehe den Abschnitt Nachrichtenübertragungsmodelle im Artikel über Kommunikationsmodelle).",
+   "pool": [
+    "Zugang über problemtheoretische Grundannahmen",
+    "Zugang über signaltheoretische Grundannahmen",
+    "Verschiedene Kommunikationsmodelle",
+    "Zugang über verhaltenstheoretische Grundannahmen",
+    "Ebene der Verständigung (Kommunikationsziel)"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp187_q1",
+     "stemDe": "Text A",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Zugang über verhaltenstheoretische Grundannahmen“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp187_q2",
+     "stemDe": "Text B",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Zugang über problemtheoretische Grundannahmen“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp187_q3",
+     "stemDe": "Text C",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Zugang über signaltheoretische Grundannahmen“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp187_q4",
+     "stemDe": "Text D",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Verschiedene Kommunikationsmodelle“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Kommunikation",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Kommunikation&oldid=271731201",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Kommunikation&action=history",
+    "revisionId": 271731201,
+    "revisionTimestamp": "2026-10-29T16:42:51Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Kommunikation“, Wikipedia (de), Version 271731201 vom 2026-10-29, https://de.wikipedia.org/w/index.php?title=Kommunikation&oldid=271731201 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp188",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "ACADEMIC_RESEARCH",
+   "titleDe": "Kommunikation",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: In der Kommunikationspsychologie werden die Kommunizierenden in Bezug auf „innere“, „seelische“ Vorgänge und unter Verwendung der diese Vorgänge erklärenden Theorien betrachtet. Dabei werden Kommunizierende primär als Individuen angesehen (lateinisch: individuus „unteilbar“). Von der psychologischen Beschreibung des Individuums ausgehend wird auf soziale Prozesse Bezug genommen. In dieser Zugangsweise entstehen Kommunikationsmodelle und Kommunikationstheorien, die zum Beispiel für therapeutische Zwecke verwendet werden. Aber auch in Fortbildungen zum Thema Kommunikation wird häufig auf diese Theorien Bezug genommen.\n\nText B: Probleme der Kommunikation können im alltäglichen Leben, insbesondere aber in der Arbeitswelt schwerwiegende wirtschaftliche Auswirkungen haben. Dies wird auch bei Verständigungsschwierigkeiten im Zusammenhang mit der Globalisierung deutlich. Genauere Angaben über den wirtschaftlichen Schaden, der durch Probleme in der Kommunikation mitverursacht wird, lassen sich schwer machen. Die Berufsfelder, die sich mit Problemen der Kommunikation aus unterschiedlichen Themenzugängen auseinandersetzen, wie Coaching, Kommunikationstraining, Organisationsplanung, Qualitätsmanagement, Beratung (Consulting), Mediation, Psychologie u. a. m. und deren inhaltliche Zuständigkeit zu konkreten Problemstellungen zu erkennen, ist für „Hilfesuchende“ häufig eine Herausforderung.\n\nText C: Die interdisziplinäre Sichtweise berücksichtigt u. a. Erkenntnisse aus Disziplinen wie Biologie, Neurobiologie, Kybernetik, Systemtheorie, Semiotik u. Kinesik. Die Grundlagen wurden insbesondere von Humberto Maturana und Ernst von Glasersfeld gelegt. Bei Maturana ergibt sich das Verständnis von Sprache als koordinierte Verhaltenskoordination fast zwangsläufig aus seinem Autopoiese-Konzept. Neben der natürlichen Sprache werden sämtliche Zeichenprozesse (also auch nicht sprachlicher Art), wie sie in ihrer Gesamtheit insbesondere durch die Semiotik beschrieben werden, betrachtet. Von Glasersfelds Perspektive ist mit Maturanas Sichtweise kompatibel, er stellt bei seinen Ausführungen jedoch die natürliche Sprache in den Vordergrund.\n\nText D: In Bezug auf die Beschreibung von Kommunikation lassen sich mehrere unterschiedliche Zugangsweisen unterscheiden, die durch spezifische Grundannahmen charakterisiert sind. Die hauptsächlichen Unterschiede in den Zugangsweisen bestehen erstens darin, als was die Kommunizierenden begrifflich aufgefasst werden: als Menschen, als Lebewesen (Menschen und Tiere umfassend), als Maschinen, als sich verhaltende Körper, als handelnde Wesen. Zweitens bestehen unterschiedliche Zugangsweisen darin, ob Kommunikation als etwas grundsätzlich Soziales oder als Summe aus Einzelnem (Einzelereignissen, Individualhandlungen) angesehen wird. Drittens entstehen Unterschiede dadurch, welche Teile besonders hervorgehoben werden (die Seite der Produktion oder der Rezeption).",
+   "pool": [
+    "Zugang über psychologische Grundannahmen",
+    "Verschiedene Zugangsweisen",
+    "Gründe und Auswirkungen",
+    "Zugang über handlungstheoretische Grundannahmen",
+    "Zugang über die interdisziplinäre Perspektive"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp188_q1",
+     "stemDe": "Text A",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Zugang über psychologische Grundannahmen“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp188_q2",
+     "stemDe": "Text B",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Gründe und Auswirkungen“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp188_q3",
+     "stemDe": "Text C",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Zugang über die interdisziplinäre Perspektive“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp188_q4",
+     "stemDe": "Text D",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Verschiedene Zugangsweisen“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Kommunikation",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Kommunikation&oldid=271731201",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Kommunikation&action=history",
+    "revisionId": 271731201,
+    "revisionTimestamp": "2026-10-29T16:42:51Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Kommunikation“, Wikipedia (de), Version 271731201 vom 2026-10-29, https://de.wikipedia.org/w/index.php?title=Kommunikation&oldid=271731201 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp189",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "POLITICS_SOCIETY",
+   "titleDe": "Frieden",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Als sozialer Frieden werden heute überwiegend Verhältnisse bezeichnet, die verhindern, dass es in einem Staat zu einem „Aufstand der Unterschicht“ kommt, weil deren Angehörige mehrheitlich das Ausmaß der Verteilungsungerechtigkeit in dem betreffenden Staat für unerträglich halten. Die Wahrung des „sozialen Friedens“ ist eine Hauptaufgabe des Sozialstaats. Stefan Dietrich bezweifelt allerdings, dass eine dauerhafte „Alimentierung der Ausgemusterten“ durch den Sozialstaat dem sozialen Frieden diene.\n\nText B: In Hamburg ist allerdings der Versuch der den schwarz-grünen Senat tragenden Parteien, einen Schulfrieden durch Einbezug der SPD und der Linken zu stiften, durch ein erfolgreiches Referendum gescheitert, in dem die Mehrheit der Abstimmenden gegen die Einführung einer sechsjährigen Grundschule in Hamburg stimmte. Ob Politiker einen Schulfrieden ohne Einbezug der betroffenen Bürger stiften können, ist daher strittig.\n\nText C: Im Judentum hat der hebräische Begriff Schalom in der Bibel (dem Tanach) die Bedeutungen „Unversehrtheit“, „wohlbehalten sein“, „sicher sein“, „Glück“, „freundlich miteinander“, „im Frieden“. Schalom ist die Frucht der Gerechtigkeit (Jes 32,17 ). Schalom wurde zu einem zentralen Wort im Judentum und ist der gängigste Gruß unter Juden und im heutigen Israel. Das Wort ist mit dem arabischen „Salam“ auf das engste verwandt.\n\nText D: Eng mit dem häuslichen Frieden, dem Frieden im Haushalt bzw. in der Wohn- und Lebensgemeinschaft, verwandt ist der Familienfrieden, der Frieden zwischen Eheleuten bzw. Lebensgefährten und zwischen Verwandten. Der Familienfrieden kann von innen, d. h. von Mitgliedern der betreffenden Familie, aber auch von außen gestört werden. Insbesondere eine Inanspruchnahme von Unterhaltspflichtigen durch Personen, die nicht ihrem Haushalt angehören, oder durch den Staat wird oftmals von Beklagten und deren Anwälten als „Störung des Familienfriedens“, d. h. hier konkret als finanzielle Untergrabung der aktuellen Lebensgemeinschaft bewertet.",
+   "pool": [
+    "Sozialer Frieden",
+    "Konsens zur Schulentwicklung im Staat",
+    "Neuzeit",
+    "Familienfrieden",
+    "Judentum"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp189_q1",
+     "stemDe": "Text A",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Sozialer Frieden“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp189_q2",
+     "stemDe": "Text B",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Konsens zur Schulentwicklung im Staat“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp189_q3",
+     "stemDe": "Text C",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Judentum“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp189_q4",
+     "stemDe": "Text D",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Familienfrieden“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Frieden",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Frieden&oldid=272603889",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Frieden&action=history",
+    "revisionId": 272603889,
+    "revisionTimestamp": "2026-11-29T17:53:10Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Frieden“, Wikipedia (de), Version 272603889 vom 2026-11-29, https://de.wikipedia.org/w/index.php?title=Frieden&oldid=272603889 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp190",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "POLITICS_SOCIETY",
+   "titleDe": "Frieden",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Die Römer benutzten als Friedensbegriff die lateinische Bezeichnung pax (aus pangere einen Vertrag schließen). Man unterschied dabei den häuslichen, familiären Frieden, den zwischenstaatlichen Frieden, sowie den religiösen Frieden mit den Göttern. Nur der Friede auf allen drei Ebenen konnte ein ausgewogenes Leben garantieren. Zum Leitbild eines ausgreifenden Friedens wurde die Pax Romana bzw. Pax Augusta der römischen Kaiserzeit.\n\nText B: Der Frieden im Inneren eines Staates soll nach herrschender Lehre durch das Gewaltmonopol des Staates geschützt werden. Dieser ist demnach berechtigt, jeden durch Strafandrohung und Bestrafung an der Androhung und Anwendung von Gewalt zu hindern. Nur in Fällen der Notwehr und der Nothilfe darf Gewalt von jedem rechtmäßig ausgeübt werden.\n\nText C: Im Neuen Testament nutzt Jesus Christus den Gruß Schalom, um seine Jünger zu begrüßen (Joh 20,19 ), und gibt ihnen diesen Gruß auf die Reise mit (Mt 10,12 ). Die Tugend der „Friedfertigkeit“ im Sinne der Fähigkeit und Bereitschaft, Frieden zu stiften, ist schon in den Seligpreisungen der Bergpredigt zu finden. Ein Friedensgruß oder -kuss ist Bestandteil aller klassischen christlichen Liturgien. Frieden hat für Christen die Bedeutung des „Schaloms“ aus der Bibel, das Wohlergehen an Leib, Seele und Geist.\n\nText D: Frieden als Zustand des Nicht-Verwickelt-Seins in kriegerische Auseinandersetzungen ist in der Geschichte der Staaten und Völker eher die Ausnahme als die Regel. Die Idee des Weltfriedens gilt als Utopie. Dennoch gibt es Staaten, die seit dem 19. Jahrhundert nicht mehr an Kriegen teilgenommen haben.",
+   "pool": [
+    "Christentum",
+    "Gewaltmonopol des Staates",
+    "Europäische Antike",
+    "Gemeindefrieden",
+    "Abwesenheit von Krieg zwischen Staaten"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp190_q1",
+     "stemDe": "Text A",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Europäische Antike“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp190_q2",
+     "stemDe": "Text B",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Gewaltmonopol des Staates“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp190_q3",
+     "stemDe": "Text C",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Christentum“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp190_q4",
+     "stemDe": "Text D",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Abwesenheit von Krieg zwischen Staaten“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Frieden",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Frieden&oldid=272603889",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Frieden&action=history",
+    "revisionId": 272603889,
+    "revisionTimestamp": "2026-11-29T17:53:10Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Frieden“, Wikipedia (de), Version 272603889 vom 2026-11-29, https://de.wikipedia.org/w/index.php?title=Frieden&oldid=272603889 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp191",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "ENVIRONMENT_URBAN",
+   "titleDe": "Stadtplanung",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Technologische Innovationen und neue digitale Werkzeuge und Angebote durchdringen immer stärker Städte und ihre Planung. Vielfach wird hiervon ein Gewinn an Effizienz und Lebensqualität in Städten erwartet. Gesamtheitliche Entwicklungskonzepte, die auf die Entfaltung dieser Gewinne abzielen, nutzen häufig das Schlagwort „Smart City“. Kritiker befürchten eine Zunahme der Überwachung und eine zu starke Rolle großer Technologiekonzerne gegenüber den demokratisch legitimierten Institutionen.\n\nText B: Das Prinzip der Stadtplanung wird in Österreich ähnlich umgesetzt, wie es in Deutschland der Fall ist. Selbst die Planungsinstrumente, wie etwa der Flächenwidmungsplan oder der Bebauungsplan, werden auf vergleichbare Weise angewendet. In Österreich wird das Verfahren unter dem Begriff Gemeindeplanung geführt, wobei der Wortteil „Gemeinde-“ auch städtische Siedlungsstrukturen mit einbezieht.\n\nText C: Die Ausbildung gliedert sich in informatorische Tätigkeiten und praktische Mitarbeit bei unterschiedlichen Dienststellen der öffentlichen Verwaltung, wobei der Schwerpunkt in der Planungs- und Bauverwaltung liegt. Daneben bestehen üblicherweise regelmäßige wöchentliche Arbeitsgemeinschaften der Referendare, bei denen in Form von Vorträgen, Referaten und Fachexkursionen umfangreiches Fachwissen vermittelt wird. Ergänzt wird die Ausbildung durch verschiedene längere Fachlehrgänge. Zum Abschluss des zweijährigen Referendariats sind mündliche und schriftliche Prüfungen abzulegen. Danach sind die Absolventen berechtigt, den Titel „Bauassessor“ zu tragen.\n\nText D: Gesetzliche Grundlage für stadtplanerisches Handeln in Deutschland bildet das Baugesetzbuch (BauGB). Im BauGB werden förmliche Verfahren zur Aufstellung verschiedener Pläne geregelt. Das Baugesetzbuch unterscheidet zwischen dem „Allgemeinen Städtebaurecht“ und dem „Besonderen Städtebaurecht“. Die Begriffe Städtebaurecht und Bauplanungsrecht werden dabei synonym verwendet.",
+   "pool": [
+    "Stadtplanung in Österreich",
+    "Stadtplanung in Deutschland",
+    "Besonderes Städtebaurecht",
+    "Weiterbildungsmöglichkeiten in Deutschland",
+    "Aktuelle Themen der Stadtplanung"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp191_q1",
+     "stemDe": "Text A",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Aktuelle Themen der Stadtplanung“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp191_q2",
+     "stemDe": "Text B",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Stadtplanung in Österreich“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp191_q3",
+     "stemDe": "Text C",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Weiterbildungsmöglichkeiten in Deutschland“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp191_q4",
+     "stemDe": "Text D",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Stadtplanung in Deutschland“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Stadtplanung",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Stadtplanung&oldid=272209750",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Stadtplanung&action=history",
+    "revisionId": 272209750,
+    "revisionTimestamp": "2026-11-16T11:49:19Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Stadtplanung“, Wikipedia (de), Version 272209750 vom 2026-11-16, https://de.wikipedia.org/w/index.php?title=Stadtplanung&oldid=272209750 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
   }
  ]
 }
