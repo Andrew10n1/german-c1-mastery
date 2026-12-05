@@ -400,7 +400,8 @@ internal fun ExamSectionRunner(
     // for an empty list, so "Weiter" hands to the next section).
     val task = section.tasks.getOrNull(taskIndex) ?: section.tasks.firstOrNull()
 
-    Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = 22.dp, vertical = 16.dp)) {
+    Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 22.dp)) {
+    Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(top = 16.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text(
                 text = "TEIL ${sectionIndex + 1}/${paper.sections.size} · ${section.kind.labelDe.uppercase()}",
@@ -495,7 +496,9 @@ internal fun ExamSectionRunner(
             }
         }
 
-        Spacer(Modifier.height(20.dp))
+        Spacer(Modifier.height(16.dp))
+    }
+    Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(top = 8.dp, bottom = 12.dp)) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
             if (taskIndex > 0) {
                 ImmersiveButton("Zurück", { taskIndex -= 1 }, "exam_prev", Modifier.weight(1f), primary = false, accent = ac)
@@ -510,7 +513,7 @@ internal fun ExamSectionRunner(
         }
         Spacer(Modifier.height(10.dp))
         ImmersiveButton("Prüfung abgeben", onHandInEarly, "exam_hand_in", primary = false, accent = ac)
-        Spacer(Modifier.height(24.dp))
+    }
     }
 }
 
