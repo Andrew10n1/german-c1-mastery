@@ -85,7 +85,9 @@ internal fun HeuteCover(
     }
     // 3 Dec 2026 (lane I): viewport-capped height; 775dp on phones from ~840dp up.
     val coverHeight = with(androidx.compose.ui.platform.LocalConfiguration.current) {
-        minOf(775.dp, (screenHeightDp.dp * 0.96f))
+        // 5 Dec 2026: the floating dock (about 96dp) covers the bottom of the viewport, so the
+        // bottom-anchored CTA sat under it on first open (emulator). Reserve the dock height.
+        minOf(775.dp, maxOf(screenHeightDp.dp * 0.96f - 96.dp, 560.dp))
     }
     val clock = remember {
         java.time.LocalTime.now().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm"))
