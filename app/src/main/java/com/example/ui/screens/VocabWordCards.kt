@@ -58,7 +58,7 @@ fun VocabWordCards(
     var index by rememberSaveable(words.size) { mutableIntStateOf(0) }
     val i = index.coerceIn(0, words.lastIndex)
     val word = words[i]
-    val shape = RoundedCornerShape(22.dp)
+    val shape = RoundedCornerShape(16.dp)
     Column(modifier.fillMaxWidth().testTag("vocab_word_cards"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Column(
             Modifier

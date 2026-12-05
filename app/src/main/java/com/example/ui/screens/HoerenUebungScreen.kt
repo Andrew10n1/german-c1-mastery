@@ -174,7 +174,7 @@ fun HoerenUebungScreen(
                             Spacer(Modifier.height(16.dp))
                             if (showText && transcript != null) {
                                 Text(transcript, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 16.sp, lineHeight = 24.sp), color = Color.White.copy(alpha = 0.92f),
-                                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(Color(0xFF0B1020).copy(alpha = 0.74f)).padding(18.dp).testTag("hoeren_uebung_text"))
+                                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Color(0xFF0B1020).copy(alpha = 0.74f)).padding(18.dp).testTag("hoeren_uebung_text"))
                             }
                         }
                     }

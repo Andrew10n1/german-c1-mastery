@@ -316,7 +316,7 @@ private fun RoadmapNodeCircle(
     }
     Box(contentAlignment = Alignment.Center) {
         Surface(
-            shape = androidx.compose.foundation.shape.RoundedCornerShape(18.dp),
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp),
             color = bg,
             border = borderColor?.let { androidx.compose.foundation.BorderStroke(1.5.dp, it) },
             modifier = Modifier
@@ -336,13 +336,13 @@ private fun RoadmapNodeCircle(
                         // run, worker A — kept null deliberately, not a gap.)
                         contentDescription = null,
                         contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxWidth().clip(androidx.compose.foundation.shape.RoundedCornerShape(18.dp))
+                        modifier = Modifier.fillMaxWidth().clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
                     )
                     if (state == RoadmapNodeState.LOCKED) {
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clip(androidx.compose.foundation.shape.RoundedCornerShape(18.dp))
+                                .clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
                                 .background(palette.canvasBg.copy(alpha = 0.55f))
                         )
                     }

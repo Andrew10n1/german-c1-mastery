@@ -172,9 +172,7 @@ private fun Overview(d: FlashData, store: FlashcardStore, today: Long, onStart: 
         Box(Modifier.fillMaxWidth().height(150.dp)) {
             // 4 Dec 2026 redesign worker 2: Wortschatz scene (card fan + drifting words) behind the numeral.
             com.example.ui.ds.HubScene(com.example.ui.ds.HubSceneKind.Wortschatz, com.example.ui.ds.HubAccent.Wortschatz, Modifier.align(Alignment.CenterEnd).size(170.dp))
-            // Faint ember aura behind the numeral (reference-style atmosphere, drawn, 3 Dec 2026).
-            Box(Modifier.size(300.dp).align(Alignment.CenterStart).offset(x = (-90).dp).background(Brush.radialGradient(listOf(PaletteB.GlowLavender.copy(alpha = 0.16f), PaletteB.AccentViolet.copy(alpha = 0.06f), Color.Transparent))))
-            Text("$inTraining", style = daylightSerif(72.sp), color = OnDark, modifier = Modifier.align(Alignment.CenterStart).testTag("flashcards_count"))
+            Text("$inTraining", style = daylightSerif(56.sp), color = OnDark, modifier = Modifier.align(Alignment.CenterStart).testTag("flashcards_count"))
         }
         Text(if (inTraining == 1) "Wort im Training · $sure sicher" else "Wörter und Wendungen im Training · $sure sicher", style = DaylightLabel.copy(letterSpacing = 0.sp), color = Soft)
         val mineCount = d.deck.count { it.mine }
@@ -339,8 +337,6 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, o
             }
             Spacer(Modifier.weight(1f))
             Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                // Faint ember aura behind the sentence hero (reference-style atmosphere, drawn, 3 Dec 2026).
-                Box(Modifier.size(460.dp).background(Brush.radialGradient(listOf(PaletteB.GlowLavender.copy(alpha = 0.16f), PaletteB.AccentViolet.copy(alpha = 0.06f), Color.Transparent))))
                 Column(Modifier.fillMaxWidth().testTag("flashcards_card"), horizontalAlignment = Alignment.CenterHorizontally) {
                 val prompt = if (hasCloze) card.clozeSentence!! else card.meaningEn
                 val shown = if ((result != null || revealed) && hasCloze) card.exampleDe else prompt
@@ -455,7 +451,7 @@ private fun ResultWash(grade: CardGrade, answer: String, onContinue: () -> Unit)
 @Composable
 private fun IconAction(tag: String, onClick: () -> Unit, icon: @Composable () -> Unit) {
     Box(
-        Modifier.size(48.dp).clip(RoundedCornerShape(24.dp)).background(Color.White.copy(alpha = 0.06f))
+        Modifier.size(48.dp).clip(RoundedCornerShape(12.dp)).background(Color.White.copy(alpha = 0.06f))
             .clickable(role = Role.Button, onClick = onClick).testTag(tag),
         contentAlignment = Alignment.Center
     ) { icon() }

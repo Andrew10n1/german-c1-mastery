@@ -148,7 +148,7 @@ fun BibliothekScreen(
                     modifier = Modifier
                         .padding(top = DsSpace.md)
                         .heightIn(min = 52.dp)
-                        .clip(androidx.compose.foundation.shape.RoundedCornerShape(26.dp))
+                        .clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
                         .background(androidx.compose.ui.graphics.Color.White)
                         .pressScale(onRetry)
                         .padding(horizontal = 28.dp),

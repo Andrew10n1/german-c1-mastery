@@ -165,7 +165,7 @@ fun SchreibenAufgabenScreen(
                         BasicTextField(
                             value = text, onValueChange = { text = it },
                             textStyle = body.copy(color = Color.White, fontSize = 17.sp, lineHeight = 26.sp), cursorBrush = SolidColor(ac.glow),
-                            modifier = Modifier.fillMaxWidth().heightIn(min = 300.dp).clip(RoundedCornerShape(26.dp)).background(Color(0xFF0B1020).copy(alpha = 0.74f)).padding(18.dp).testTag("schreiben_input")
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 300.dp).clip(RoundedCornerShape(16.dp)).background(Color(0xFF0B1020).copy(alpha = 0.74f)).padding(18.dp).testTag("schreiben_input")
                         )
                         Spacer(Modifier.height(12.dp))
                     }
@@ -230,9 +230,9 @@ fun SchreibenAufgabenScreen(
 internal fun FormatTile(label: String, icon: ImageVector, tag: String, onClick: () -> Unit) {
     val ac = SkillAccent.Schreiben
     Row(
-        Modifier.fillMaxWidth().testTag(tag).clip(RoundedCornerShape(18.dp))
+        Modifier.fillMaxWidth().testTag(tag).clip(RoundedCornerShape(16.dp))
             .background(Color.White.copy(alpha = 0.06f))
-            .border(1.dp, Color.White.copy(alpha = 0.12f), RoundedCornerShape(18.dp))
+            .border(1.dp, Color.White.copy(alpha = 0.12f), RoundedCornerShape(16.dp))
             .pressScale(onClick).heightIn(min = 76.dp).padding(horizontal = 18.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -255,7 +255,7 @@ internal fun PointRow(n: Int, text: String) {
 @Composable
 internal fun Fold(title: String, tag: String, content: @Composable () -> Unit) {
     var open by remember { mutableStateOf(false) }
-    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(PaletteB.CardSurface).testTag(tag)) {
+    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(PaletteB.CardSurface).testTag(tag)) {
         Row(Modifier.fillMaxWidth().clickable { open = !open }.heightIn(min = 52.dp).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(title, style = DaylightLabel.copy(letterSpacing = 0.sp), color = PaletteB.TextPrimary, modifier = Modifier.weight(1f))
             Icon(Icons.Rounded.ExpandMore, contentDescription = null, tint = PaletteB.TextSecondary.copy(alpha = 0.7f))

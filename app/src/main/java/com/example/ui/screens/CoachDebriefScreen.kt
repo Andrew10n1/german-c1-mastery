@@ -342,7 +342,7 @@ private fun ScoreRing(fraction: Float, centerText: String, caption: String) {
     val sweep = PaletteB.PrimaryFill  // 3 Dec 2026, Instinct (lane A): ember banned, PaletteB violet
     Box(contentAlignment = Alignment.Center) {
         Canvas(modifier = Modifier.size(184.dp)) {
-            val stroke = 13.dp.toPx()
+            val stroke = 5.dp.toPx()
             val diameter = size.minDimension - stroke
             val topLeft = Offset((size.width - diameter) / 2f, (size.height - diameter) / 2f)
             val arcSize = Size(diameter, diameter)
@@ -351,11 +351,11 @@ private fun ScoreRing(fraction: Float, centerText: String, caption: String) {
             drawArc(sweep, -90f, 360f * fraction, false, topLeft, arcSize, style = style)
         }
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(centerText, style = com.example.ui.ds.daylightSerif(38.sp), color = DaylightColors.Ivory)
+            Text(centerText, style = com.example.ui.ds.daylightSerif(34.sp), color = DaylightColors.Ivory)
             Text(
                 caption.uppercase(),
                 style = com.example.ui.ds.DaylightLabel,
-                color = DaylightColors.Ivory.copy(alpha = 0.55f),
+                color = DaylightColors.Ivory.copy(alpha = 0.72f),
                 maxLines = 1
             )
         }

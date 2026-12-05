@@ -83,8 +83,8 @@ val DsReadingBodyCompact = TextStyle(
 val MonoTelemetryStyle = TextStyle(
     fontFamily = JetBrainsMonoFamily,
     fontWeight = FontWeight.SemiBold,
-    fontSize = 11.sp,
-    lineHeight = 15.sp,
+    fontSize = 12.sp,
+    lineHeight = 16.sp,
     letterSpacing = 0.4.sp,
     fontFeatureSettings = "tnum"
 )
@@ -180,15 +180,15 @@ val Typography = Typography(
     labelMedium = TextStyle(
         fontFamily = PlusJakartaSansFamily,
         fontWeight = FontWeight.SemiBold,
-        fontSize = 11.5.sp,
-        lineHeight = 15.sp,
+        fontSize = 12.sp,
+        lineHeight = 16.sp,
         letterSpacing = 0.35.sp
     ),
     labelSmall = TextStyle(
         fontFamily = PlusJakartaSansFamily,
         fontWeight = FontWeight.SemiBold,
-        fontSize = 11.sp,
-        lineHeight = 14.sp,
+        fontSize = 12.sp,
+        lineHeight = 16.sp,
         letterSpacing = 0.45.sp
     )
 )

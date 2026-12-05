@@ -413,7 +413,7 @@ private fun PassageCard(passage: C1ReadingPassage, onOpen: () -> Unit) {
             }
         }
         Column(
-            Modifier.fillMaxWidth().padding(horizontal = 18.dp).padding(bottom = 18.dp),
+            Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(top = 16.dp, bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Text(

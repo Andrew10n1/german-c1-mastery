@@ -143,7 +143,7 @@ fun SessionCover(
                 Spacer(Modifier.height(12.dp))
                 Text(
                     text = heroSentence,
-                    style = com.example.ui.ds.daylightSerif(40.sp, lineHeightEm = 1.1f).copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Black),
+                    style = com.example.ui.ds.daylightSerif(34.sp, lineHeightEm = 1.12f),
                     color = ivory,
                     modifier = Modifier.testTag("session_cover_hero")
                 )

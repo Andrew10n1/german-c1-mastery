@@ -362,7 +362,7 @@ fun DaylightSunArc(modifier: Modifier = Modifier, litSteps: Int = 1) {
                 Text(
                     text = label,
                     style = DaylightLabel.copy(
-                        fontSize = 11.sp,
+                        fontSize = 12.sp,
                         letterSpacing = 1.6.sp,
                         textAlign = TextAlign.Center
                     ),

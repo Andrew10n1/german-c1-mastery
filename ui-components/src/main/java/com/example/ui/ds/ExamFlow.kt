@@ -147,21 +147,22 @@ fun ExamInfoRow(title: String, lines: List<String>, tag: String, modifier: Modif
     }
 }
 
-/** Word-count ring: fills toward [target], turns solid once [min] is reached. */
+/**
+ * Word counter, restyled 5 Dec 2026 (redesign worker 1, UNCOMPILED): no ring any more. The count in
+ * serif, "von [target]" beneath and a 3dp progress rule that turns brighter once [min] is reached.
+ * Same signature and tag as the old ring; [diameter] now only sets the width.
+ */
 @Composable
 fun ExamWordRing(words: Int, min: Int, target: Int, tag: String, modifier: Modifier = Modifier, diameter: Int = 72, accent: SkillAccent? = null) {
     val f by animateFloatAsState((words.toFloat() / target.coerceAtLeast(1)).coerceIn(0f, 1f), label = "exam_ring")
     val reached = words >= min
-    Box(modifier.size(diameter.dp).testTag(tag), contentAlignment = Alignment.Center) {
-        Canvas(Modifier.size(diameter.dp)) {
-            val w = 8.dp.toPx()
-            val tl = Offset(w / 2, w / 2)
-            val sz = Size(size.width - w, size.height - w)
-            drawArc(PaletteB.ElevatedSurface, -90f, 360f, false, tl, sz, style = Stroke(w))
-            if (f > 0f) drawArc(if (accent != null) (if (reached) accent.glow else accent.bright) else if (reached) PaletteB.PrimaryFill else PaletteB.AccentVioletLight, -90f, 360f * f, false, tl, sz, style = Stroke(w, cap = StrokeCap.Round))
-        }
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text("$words", style = daylightSerif(22.sp), color = PaletteB.TextPrimary)
+    val fill = if (accent != null) (if (reached) accent.glow else accent.bright) else if (reached) PaletteB.PrimaryFill else PaletteB.AccentVioletLight
+    Column(modifier.width((diameter + 16).dp).testTag(tag), horizontalAlignment = Alignment.End) {
+        Text("$words", style = daylightSerif(30.sp), color = PaletteB.TextPrimary)
+        Text("von $target", style = ExamSmall, color = PaletteB.TextSecondary)
+        Spacer(Modifier.height(8.dp))
+        Box(Modifier.fillMaxWidth().height(3.dp).clip(RoundedCornerShape(2.dp)).background(PaletteB.ElevatedSurface)) {
+            Box(Modifier.fillMaxWidth(f).height(3.dp).background(fill))
         }
     }
 }
@@ -187,8 +188,6 @@ enum class HeroDecor { Waves, Pages, Dots }
 fun ExamHero(accent: SkillAccent, icon: ImageVector, title: String, subtitle: String?, decor: HeroDecor, tag: String, modifier: Modifier = Modifier, height: Int = 250, content: (@Composable () -> Unit)? = null) {
     Box(modifier.fillMaxWidth().height(height.dp).clip(RoundedCornerShape(34.dp)).background(Brush.linearGradient(listOf(accent.deep, accent.deep.copy(alpha = 0.78f).compositeOver(Color(0xFF080B18))))).testTag(tag)) {
         Canvas(Modifier.fillMaxWidth().height(height.dp)) {
-            drawCircle(Color.White.copy(alpha = 0.04f), radius = size.height * 0.85f, center = Offset(size.width * 0.95f, -size.height * 0.1f))
-            drawCircle(Color.White.copy(alpha = 0.03f), radius = size.height * 0.5f, center = Offset(size.width * 0.05f, size.height * 1.05f))
             when (decor) {
                 HeroDecor.Waves -> {
                     val n = 22; val gap = size.width / (n + 1)
@@ -201,9 +200,7 @@ fun ExamHero(accent: SkillAccent, icon: ImageVector, title: String, subtitle: St
             }
         }
         Column(Modifier.fillMaxSize().padding(24.dp), verticalArrangement = Arrangement.Bottom) {
-            Box(Modifier.size(36.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.10f)), contentAlignment = Alignment.Center) {
-                Icon(icon, contentDescription = null, tint = Color.White.copy(alpha = 0.9f), modifier = Modifier.size(20.dp))
-            }
+            Icon(icon, contentDescription = null, tint = Color.White.copy(alpha = 0.9f), modifier = Modifier.size(24.dp))
             Spacer(Modifier.height(14.dp))
             Text(title, style = daylightSerif(36.sp).copy(fontWeight = FontWeight.Bold, lineHeight = 40.sp), color = Color.White, maxLines = 2)
             if (subtitle != null) {

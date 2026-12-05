@@ -68,6 +68,12 @@ object Immersive {
     val GoodDeep = Color(0xFF0E8F68)
     val Bad = Color(0xFFE5446D)
     val Glass = Color.White.copy(alpha = 0.10f)
+    // Sonare reference spec 5 Dec 2026 (worker 4, UNCOMPILED): one violet accent, flat navy surfaces.
+    val Violet = Color(0xFF8B7CF6)
+    val OnViolet = Color(0xFF0B0F1E)
+    val Surface1 = Color(0xFF0F1426)
+    val Surface2 = Color(0xFF161C33)
+    val Hairline = Color.White.copy(alpha = 0.08f)
 }
 
 /** Tap target that shrinks a little while pressed. */
@@ -83,9 +89,8 @@ fun Modifier.pressScale(onClick: () -> Unit): Modifier = composed {
 fun ImmersiveBackdrop(accent: SkillAccent, modifier: Modifier = Modifier, decor: HeroDecor = HeroDecor.Waves, content: @Composable () -> Unit) {
     Box(modifier.fillMaxSize().background(Immersive.Base)) {
         Canvas(Modifier.fillMaxSize()) {
-            drawRect(Brush.verticalGradient(listOf(accent.deep.copy(alpha = 0.55f), Immersive.Base), startY = 0f, endY = size.height * 0.5f))
-            drawCircle(Brush.radialGradient(listOf(accent.bright.copy(alpha = 0.26f), Color.Transparent), center = Offset(size.width * 0.85f, size.height * 0.10f), radius = size.width * 0.9f), radius = size.width * 0.9f, center = Offset(size.width * 0.85f, size.height * 0.10f))
-            drawCircle(Brush.radialGradient(listOf(accent.glow.copy(alpha = 0.08f), Color.Transparent), center = Offset(size.width * 0.05f, size.height * 0.62f), radius = size.width * 0.8f), radius = size.width * 0.8f, center = Offset(size.width * 0.05f, size.height * 0.62f))
+            // Spec 1 + 9.6: flat navy, the skill hue only as a 2dp rule at the top edge (no wash, no glows).
+            drawRect(accent.bright.copy(alpha = 0.75f), Offset.Zero, Size(size.width, 2.dp.toPx()))
             when (decor) {
                 HeroDecor.Waves -> {
                     val n = 28; val gap = size.width / (n + 1)
@@ -111,16 +116,15 @@ fun SoundRings(accent: SkillAccent, modifier: Modifier = Modifier) {
     }
 }
 
-/** Big glowing play disc. */
+/** Play control: 56 dp flat violet button, radius 12, dark glyph (spec 4 and 9.9). No disc, no glow. */
 @Composable
 fun GlowDisc(icon: ImageVector, accent: SkillAccent, onClick: () -> Unit, tag: String, size: Int = 132, description: String = "Abspielen") {
-    val d = minOf(size, 76)
     Box(
-        Modifier.size(d.dp).graphicsLayer { shadowElevation = 0f }.clip(CircleShape)
-            .background(Color.White)
+        Modifier.size(56.dp).clip(RoundedCornerShape(12.dp))
+            .background(Immersive.Violet)
             .pressScale(onClick).testTag(tag),
         contentAlignment = Alignment.Center
-    ) { Icon(icon, contentDescription = description, tint = accent.deep, modifier = Modifier.size((d * 0.46f).dp)) }
+    ) { Icon(icon, contentDescription = description, tint = Immersive.OnViolet, modifier = Modifier.size(24.dp)) }
 }
 
 /** Top row: glass back button, step label, glass info button, and a segmented progress bar. */
@@ -128,23 +132,23 @@ fun GlowDisc(icon: ImageVector, accent: SkillAccent, onClick: () -> Unit, tag: S
 fun ImmersiveTopBar(label: String, current: Int, total: Int, onBack: () -> Unit, tag: String, onInfo: (() -> Unit)? = null, infoTag: String? = null, accent: SkillAccent = SkillAccent.Hoeren) {
     Column(Modifier.fillMaxWidth()) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(48.dp).clip(CircleShape).background(Immersive.Glass).pressScale(onBack).testTag("${tag}_back"), contentAlignment = Alignment.Center) {
+            Box(Modifier.size(48.dp).clip(RoundedCornerShape(12.dp)).background(Immersive.Surface2).pressScale(onBack).testTag("${tag}_back"), contentAlignment = Alignment.Center) {
                 Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Zurück", tint = Color.White, modifier = Modifier.size(24.dp))
             }
             Spacer(Modifier.width(14.dp))
             Text(label, style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 15.sp), color = Color.White.copy(alpha = 0.85f), modifier = Modifier.weight(1f).testTag("${tag}_step"))
             if (onInfo != null) {
-                Box(Modifier.size(48.dp).clip(CircleShape).background(Immersive.Glass).pressScale(onInfo).testTag(infoTag ?: "${tag}_info_btn"), contentAlignment = Alignment.Center) {
+                Box(Modifier.size(48.dp).clip(RoundedCornerShape(12.dp)).background(Immersive.Surface2).pressScale(onInfo).testTag(infoTag ?: "${tag}_info_btn"), contentAlignment = Alignment.Center) {
                     Icon(Icons.Rounded.Info, contentDescription = "Info", tint = Color.White, modifier = Modifier.size(22.dp))
                 }
             }
         }
         Spacer(Modifier.height(16.dp))
-        Row(Modifier.fillMaxWidth().testTag("${tag}_progress"), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+        Row(Modifier.fillMaxWidth().testTag("${tag}_progress"), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             for (i in 0 until total.coerceAtLeast(1)) {
                 val on by animateFloatAsState(if (i < current) 1f else 0f, label = "seg")
-                Box(Modifier.weight(1f).height(7.dp).clip(RoundedCornerShape(4.dp)).background(Color.White.copy(alpha = 0.14f))) {
-                    Box(Modifier.fillMaxWidth(on).fillMaxHeight().background(Brush.horizontalGradient(listOf(accent.glow, Color.White))))
+                Box(Modifier.weight(1f).height(3.dp).clip(RoundedCornerShape(2.dp)).background(Color.White.copy(alpha = 0.10f))) {
+                    Box(Modifier.fillMaxWidth(on).fillMaxHeight().background(Immersive.Violet))
                 }
             }
         }
@@ -156,21 +160,22 @@ enum class GlassState { Idle, Selected, Right, Wrong, Dim }
 /** Big glass answer tile with a letter chip. Selected = white, right = green, wrong = rose. */
 @Composable
 fun GlassTile(letter: String, text: String, state: GlassState, accent: SkillAccent, onClick: () -> Unit, tag: String, modifier: Modifier = Modifier) {
-    val bg: Brush = when (state) {
-        GlassState.Selected -> Brush.horizontalGradient(listOf(Color.White, Color(0xFFE8ECFF)))
-        GlassState.Right -> Brush.horizontalGradient(listOf(Immersive.GoodDeep, Immersive.Good))
-        GlassState.Wrong -> Brush.horizontalGradient(listOf(Immersive.Bad.copy(alpha = 0.55f), Immersive.Bad.copy(alpha = 0.35f)))
-        else -> Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.15f), Color.White.copy(alpha = 0.07f)))
+    // Spec 1, 3, 6: flat rows, radius 12, selected = violet 16% wash; right/wrong stay semantic and flat.
+    val bg: Color = when (state) {
+        GlassState.Selected -> Immersive.Violet.copy(alpha = 0.16f)
+        GlassState.Right -> Immersive.GoodDeep
+        GlassState.Wrong -> Immersive.Bad.copy(alpha = 0.45f)
+        else -> Immersive.Surface1
     }
-    val ink = if (state == GlassState.Selected) Immersive.Ink else Color.White
+    val ink = Color.White
     val a = if (state == GlassState.Dim) 0.5f else 1f
     Row(
-        modifier.fillMaxWidth().testTag(tag).clip(RoundedCornerShape(26.dp)).background(bg).pressScale(onClick)
-            .heightIn(min = 72.dp).padding(horizontal = 16.dp, vertical = 14.dp),
+        modifier.fillMaxWidth().testTag(tag).clip(RoundedCornerShape(12.dp)).background(bg).pressScale(onClick)
+            .heightIn(min = 64.dp).padding(horizontal = 16.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Box(Modifier.size(40.dp).clip(CircleShape).background(if (state == GlassState.Selected) accent.deep else Color.White.copy(alpha = 0.16f)), contentAlignment = Alignment.Center) {
-            Text(letter.uppercase(), style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 16.sp, fontWeight = FontWeight.Bold), color = if (state == GlassState.Selected) Color.White else ink.copy(alpha = a))
+        Box(Modifier.size(32.dp).clip(RoundedCornerShape(8.dp)).background(if (state == GlassState.Selected) Immersive.Violet else Immersive.Surface2), contentAlignment = Alignment.Center) {
+            Text(letter.uppercase(), style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 14.sp, fontWeight = FontWeight.Bold), color = if (state == GlassState.Selected) Immersive.OnViolet else ink.copy(alpha = a))
         }
         Spacer(Modifier.width(14.dp))
         Text(text, style = ExamBodyStyle, color = ink.copy(alpha = a), modifier = Modifier.weight(1f))
@@ -194,7 +199,7 @@ fun ImmersiveButton(text: String, onClick: () -> Unit, tag: String, modifier: Mo
 @Composable
 fun GlassChip(text: String, modifier: Modifier = Modifier) {
     Text(text, style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 14.sp), color = Color.White.copy(alpha = 0.92f),
-        modifier = modifier.clip(RoundedCornerShape(16.dp)).background(Immersive.Glass).padding(horizontal = 14.dp, vertical = 8.dp))
+        modifier = modifier.clip(RoundedCornerShape(50)).background(Immersive.Surface2).padding(horizontal = 12.dp, vertical = 6.dp))
 }
 
 /** Bottom sheet over a scrim. Shown while [visible]; tap the scrim or the close button to dismiss. */
@@ -204,14 +209,14 @@ fun ImmersiveSheet(visible: Boolean, title: String, onClose: () -> Unit, tag: St
     Box(Modifier.fillMaxSize()) {
         Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.60f)).clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClose))
         Column(
-            Modifier.align(Alignment.BottomCenter).fillMaxWidth().testTag(tag).clip(RoundedCornerShape(topStart = 34.dp, topEnd = 34.dp))
-                .background(Immersive.Sheet).verticalScroll(rememberScrollState()).padding(horizontal = 24.dp).padding(top = 12.dp, bottom = 28.dp)
+            Modifier.align(Alignment.BottomCenter).fillMaxWidth().testTag(tag).clip(RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp))
+                .background(Immersive.Surface2).verticalScroll(rememberScrollState()).padding(horizontal = 24.dp).padding(top = 12.dp, bottom = 28.dp)
         ) {
             Box(Modifier.align(Alignment.CenterHorizontally).width(44.dp).height(5.dp).clip(RoundedCornerShape(3.dp)).background(Color.White.copy(alpha = 0.25f)))
             Spacer(Modifier.height(18.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(title, style = daylightSerif(26.sp).copy(fontWeight = FontWeight.Bold), color = Color.White, modifier = Modifier.weight(1f))
-                Box(Modifier.size(40.dp).clip(CircleShape).background(Immersive.Glass).pressScale(onClose).testTag("${tag}_close"), contentAlignment = Alignment.Center) {
+                Text(title, style = daylightSerif(22.sp, lineHeightEm = 1.27f), color = Color.White, modifier = Modifier.weight(1f))
+                Box(Modifier.size(48.dp).clip(RoundedCornerShape(12.dp)).background(Immersive.Hairline).pressScale(onClose).testTag("${tag}_close"), contentAlignment = Alignment.Center) {
                     Icon(Icons.Rounded.Close, contentDescription = "Schließen", tint = Color.White, modifier = Modifier.size(20.dp))
                 }
             }
