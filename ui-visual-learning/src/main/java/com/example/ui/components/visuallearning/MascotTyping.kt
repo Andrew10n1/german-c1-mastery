@@ -63,7 +63,7 @@ fun MascotTyping(
 
     val shownCode = codeSnippet.take(typedCount)
     val lit = (typedCount / 3) % 3
-    val dot = if (compact) 6.dp else 9.dp
+    val dot = if (compact) 4.dp else 5.dp
 
     Row(
         modifier = modifier

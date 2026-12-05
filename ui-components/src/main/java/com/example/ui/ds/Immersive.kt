@@ -82,24 +82,18 @@ fun ImmersiveBackdrop(accent: SkillAccent, modifier: Modifier = Modifier, decor:
     Box(modifier.fillMaxSize().background(Immersive.Base)) {
         Canvas(Modifier.fillMaxSize()) {
             drawRect(Brush.verticalGradient(listOf(accent.deep.copy(alpha = 0.95f), Immersive.Base), startY = 0f, endY = size.height * 0.85f))
-            drawCircle(Brush.radialGradient(listOf(accent.bright.copy(alpha = 0.60f), Color.Transparent), center = Offset(size.width * 0.85f, size.height * 0.10f), radius = size.width * 0.9f), radius = size.width * 0.9f, center = Offset(size.width * 0.85f, size.height * 0.10f))
-            drawCircle(Brush.radialGradient(listOf(accent.glow.copy(alpha = 0.22f), Color.Transparent), center = Offset(size.width * 0.05f, size.height * 0.62f), radius = size.width * 0.8f), radius = size.width * 0.8f, center = Offset(size.width * 0.05f, size.height * 0.62f))
+            drawCircle(Brush.radialGradient(listOf(accent.bright.copy(alpha = 0.26f), Color.Transparent), center = Offset(size.width * 0.85f, size.height * 0.10f), radius = size.width * 0.9f), radius = size.width * 0.9f, center = Offset(size.width * 0.85f, size.height * 0.10f))
+            drawCircle(Brush.radialGradient(listOf(accent.glow.copy(alpha = 0.08f), Color.Transparent), center = Offset(size.width * 0.05f, size.height * 0.62f), radius = size.width * 0.8f), radius = size.width * 0.8f, center = Offset(size.width * 0.05f, size.height * 0.62f))
             when (decor) {
                 HeroDecor.Waves -> {
                     val n = 28; val gap = size.width / (n + 1)
                     for (i in 1..n) {
                         val h = size.height * (0.03f + 0.10f * kotlin.math.abs(kotlin.math.sin(i * 0.7f)) * (0.55f + 0.45f * kotlin.math.cos(i * 0.23f)))
-                        drawRoundRect(Color.White.copy(alpha = 0.07f), Offset(gap * i, size.height * 0.93f - h), Size(gap * 0.42f, h), CornerRadius(gap * 0.2f))
+                        drawRoundRect(Color.White.copy(alpha = 0.04f), Offset(gap * i, size.height * 0.93f - h), Size(gap * 0.42f, h), CornerRadius(gap * 0.2f))
                     }
                 }
-                HeroDecor.Pages -> {
-                    for (k in 0..2) rotate(-14f + k * 9f, Offset(size.width * 0.8f, size.height * 0.88f)) {
-                        drawRoundRect(Color.White.copy(alpha = 0.05f + 0.025f * k), Offset(size.width * 0.52f, size.height * 0.80f), Size(size.width * 0.42f, size.height * 0.24f), CornerRadius(24.dp.toPx()))
-                    }
-                }
-                HeroDecor.Dots -> {
-                    for (r in 0..6) for (c in 0..9) drawCircle(Color.White.copy(alpha = 0.07f), 2.5.dp.toPx(), Offset(size.width * 0.45f + c * 20.dp.toPx(), size.height * 0.86f + r * 20.dp.toPx()))
-                }
+                // Pages and Dots decor retired (5 Dec 2026, restraint pass): they draw nothing.
+                HeroDecor.Pages, HeroDecor.Dots -> Unit
             }
         }
         content()
@@ -111,20 +105,20 @@ fun ImmersiveBackdrop(accent: SkillAccent, modifier: Modifier = Modifier, decor:
 fun SoundRings(accent: SkillAccent, modifier: Modifier = Modifier) {
     Canvas(modifier) {
         val c = Offset(size.width / 2, size.height / 2)
-        for (i in 1..5) drawCircle(accent.glow.copy(alpha = 0.34f - i * 0.055f), radius = size.minDimension * (0.22f + i * 0.085f), center = c, style = Stroke(width = (3.5f - i * 0.4f).dp.toPx()))
-        drawCircle(Brush.radialGradient(listOf(accent.bright.copy(alpha = 0.5f), Color.Transparent), center = c, radius = size.minDimension * 0.5f), radius = size.minDimension * 0.5f, center = c)
+        drawCircle(Color.White.copy(alpha = 0.16f), radius = size.minDimension * 0.30f, center = c, style = Stroke(width = 1.dp.toPx()))
     }
 }
 
 /** Big glowing play disc. */
 @Composable
 fun GlowDisc(icon: ImageVector, accent: SkillAccent, onClick: () -> Unit, tag: String, size: Int = 132, description: String = "Abspielen") {
+    val d = minOf(size, 76)
     Box(
-        Modifier.size(size.dp).graphicsLayer { shadowElevation = 0f }.clip(CircleShape)
-            .background(Brush.linearGradient(listOf(Color.White, accent.glow)))
+        Modifier.size(d.dp).graphicsLayer { shadowElevation = 0f }.clip(CircleShape)
+            .background(Color.White)
             .pressScale(onClick).testTag(tag),
         contentAlignment = Alignment.Center
-    ) { Icon(icon, contentDescription = description, tint = accent.deep, modifier = Modifier.size((size * 0.5f).dp)) }
+    ) { Icon(icon, contentDescription = description, tint = accent.deep, modifier = Modifier.size((d * 0.46f).dp)) }
 }
 
 /** Top row: glass back button, step label, glass info button, and a segmented progress bar. */

@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
@@ -101,28 +100,21 @@ internal fun ProfileHubRow(
             .fillMaxWidth()
             .heightIn(min = 84.dp)
             .clip(RoundedCornerShape(26.dp))
-            .background(Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.10f), Color.White.copy(alpha = 0.05f))))
+            .background(Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.07f), Color.White.copy(alpha = 0.04f))))
             .pressScale(onClick)
             .testTag(tag)
             .padding(horizontal = 16.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(14.dp)
+        horizontalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Box(
-            modifier = Modifier.size(52.dp).clip(CircleShape)
-                .background(Brush.linearGradient(listOf(accent.glow, accent.bright, accent.deep))),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                title.take(1),
-                style = daylightSerif(26.sp).copy(fontWeight = FontWeight.Bold),
-                color = Color.White
-            )
-        }
+            modifier = Modifier.width(3.dp).height(36.dp).clip(RoundedCornerShape(2.dp))
+                .background(Brush.verticalGradient(listOf(accent.glow, accent.deep)))
+        )
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(
                 title,
-                style = daylightSerif(22.sp).copy(fontWeight = FontWeight.Bold),
+                style = daylightSerif(22.sp),
                 color = Color.White,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
