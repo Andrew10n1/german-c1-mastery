@@ -70,6 +70,8 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
+import com.example.ui.ds.AppButton
+import com.example.ui.ds.AppButtonStyle
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -796,15 +798,16 @@ fun PodcastPlayerCard(
                             color = palette.textSecondary
                         )
                     }
-                    TextButton(
+                    AppButton(
+                        text = "Erneut versuchen",
                         onClick = {
                             isOnline = ConnectivityMonitor.isOnline(context)
                             feedRetryTick++
                         },
-                        modifier = Modifier
-                            .heightIn(min = 48.dp)
-                            .testTag("podcast_feed_retry")
-                    ) { Text("Erneut versuchen") }
+                        style = AppButtonStyle.Tertiary,
+                        tag = "podcast_feed_retry",
+                        fullWidth = false
+                    )
                 }
                 episode != null -> {
                     val shownMs = if (isSeeking) seekPositionMs.toInt() else positionMs
@@ -1054,10 +1057,13 @@ fun PodcastPlayerCard(
                                 color = palette.accentFor(DsMood.PRIMARY),
                                 modifier = Modifier.testTag("podcast_sleep_remaining")
                             )
-                            TextButton(
+                            AppButton(
+                                text = "Timer abbrechen",
                                 onClick = { sleepTimer = null; sleepNoticeDe = null },
-                                modifier = Modifier.heightIn(min = 48.dp).testTag("podcast_sleep_cancel")
-                            ) { Text("Timer abbrechen") }
+                                style = AppButtonStyle.Tertiary,
+                                tag = "podcast_sleep_cancel",
+                                fullWidth = false
+                            )
                         }
                     }
                     sleepNoticeDe?.let { notice ->
@@ -1122,12 +1128,13 @@ fun PodcastPlayerCard(
                                 mood = DsMood.GOLD,
                                 modifier = Modifier.testTag("podcast_saved_moment")
                             )
-                            TextButton(
+                            AppButton(
+                                text = "Zum Moment",
                                 onClick = { commitSeek(moment.positionMs.toInt()) },
-                                modifier = Modifier
-                                    .heightIn(min = 48.dp)
-                                    .testTag("podcast_saved_moment_seek")
-                            ) { Text("Zum Moment") }
+                                style = AppButtonStyle.Tertiary,
+                                tag = "podcast_saved_moment_seek",
+                                fullWidth = false
+                            )
                         }
                     }
                     if (isActive && audioController.isLoading && !isPlaying) {
@@ -1170,10 +1177,12 @@ fun PodcastPlayerCard(
                                 style = MaterialTheme.typography.bodySmall,
                                 color = palette.accentFor(DsMood.DANGER)
                             )
-                            TextButton(
+                            AppButton(
+                                text = "Erneut versuchen",
                                 onClick = { audioController.togglePodcastStream(episode) },
-                                modifier = Modifier.heightIn(min = 48.dp)
-                            ) { Text("Erneut versuchen") }
+                                style = AppButtonStyle.Tertiary,
+                                fullWidth = false
+                            )
                         }
                     }
                 }
@@ -1326,9 +1335,12 @@ fun PodcastPlayerCard(
                                                 modifier = Modifier.weight(1f)
                                             )
                                             if (asrJob?.isActive == true) {
-                                                TextButton(onClick = { asrJob?.cancel() }) {
-                                                    Text("Abbrechen")
-                                                }
+                                                AppButton(
+                                                    text = "Abbrechen",
+                                                    onClick = { asrJob?.cancel() },
+                                                    style = AppButtonStyle.Tertiary,
+                                                    fullWidth = false
+                                                )
                                             }
                                         }
                                         asrStatus.progress?.let {
@@ -1877,12 +1889,13 @@ private fun PodcastTranscriptReadyContent(
                 mood = DsMood.GOLD,
                 modifier = Modifier.testTag("podcast_word_context")
             )
-            TextButton(
+            AppButton(
+                text = "Zur Stelle",
                 onClick = { onWordContextSeek(wordContextMs) },
-                modifier = Modifier
-                    .heightIn(min = 48.dp)
-                    .testTag("podcast_word_context_seek")
-            ) { Text("Zur Stelle") }
+                style = AppButtonStyle.Tertiary,
+                tag = "podcast_word_context_seek",
+                fullWidth = false
+            )
         }
     }
     if (expanded) LazyColumn(
@@ -2075,12 +2088,13 @@ private fun ListeningExpressionsMode(
                         style = MaterialTheme.typography.labelSmall.copy(fontFeatureSettings = "tnum"),
                         color = palette.textSecondary
                     )
-                    TextButton(
+                    AppButton(
+                        text = "Zur Stelle",
                         onClick = { onSeekToCue(cueStartMs) },
-                        modifier = Modifier
-                            .heightIn(min = 48.dp)
-                            .testTag("podcast_expression_seek")
-                    ) { Text("Zur Stelle") }
+                        style = AppButtonStyle.Tertiary,
+                        tag = "podcast_expression_seek",
+                        fullWidth = false
+                    )
                 }
             }
         }
