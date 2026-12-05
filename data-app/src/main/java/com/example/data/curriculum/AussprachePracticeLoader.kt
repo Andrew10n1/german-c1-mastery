@@ -10,6 +10,7 @@ import org.json.JSONObject
  * Wiktionary IPA and Wikimedia Commons recordings, never written by Instinct:
  * - c1_aussprache_wiktionary_proto.json: single words with their own recording (assets/aussprache/)
  * - c1_aussprache_wortschnitte_proto.json: words cut from Spoken Wikipedia readings (assets/aussprache_wm/)
+ * - c1_aussprache_wortschnitte2_proto.json: 80 more cut words (ei/ie, ß/s, Auslautverhärtung, r), same assets folder
  * The audio was checked by speech recognition only, no human has listened to it. The loader keeps
  * the per-item credit (author, licence, source) so the screen can show it.
  *
@@ -37,7 +38,8 @@ object AussprachePracticeLoader {
     private const val TAG = "AussprachePracticeLoader"
     private val FILES = listOf(
         "c1_aussprache_wiktionary_proto.json" to "aussprache/",
-        "c1_aussprache_wortschnitte_proto.json" to "aussprache_wm/"
+        "c1_aussprache_wortschnitte_proto.json" to "aussprache_wm/",
+        "c1_aussprache_wortschnitte2_proto.json" to "aussprache_wm/"
     )
 
     fun load(context: Context?): List<AussprachePracticeItem> {

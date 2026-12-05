@@ -47,12 +47,24 @@ class AussprachePracticeLoaderTest {
         val dir = assetsDir()
         val cases = listOf(
             Triple("c1_aussprache_wiktionary_proto.json", "aussprache/", 21),
-            Triple("c1_aussprache_wortschnitte_proto.json", "aussprache_wm/", 100)
+            Triple("c1_aussprache_wortschnitte_proto.json", "aussprache_wm/", 100),
+            Triple("c1_aussprache_wortschnitte2_proto.json", "aussprache_wm/", 80)
         )
         for ((name, sub, expected) in cases) {
             val items = AussprachePracticeLoader.parse(JSONArray(File(dir, name).readText()), sub, sub == "aussprache_wm/")
             assertEquals(name, expected, items.size)
             items.forEach { assertTrue("missing ${it.assetPath}", File(dir, it.assetPath).isFile) }
+        }
+    }
+
+    @Test
+    fun secondCutFileCoversFourNewFocusesWithTwentyItemsEach() {
+        val items = AussprachePracticeLoader.parse(JSONArray(File(assetsDir(), "c1_aussprache_wortschnitte2_proto.json").readText()), "aussprache_wm/", true)
+        val counts = items.groupingBy { it.focus }.eachCount()
+        assertEquals(mapOf("ei_ie" to 20, "ss_s" to 20, "auslautverhaertung" to 20, "r" to 20), counts)
+        items.forEach {
+            assertTrue(it.id, it.audioChecked.contains("nicht von Menschen"))
+            assertTrue(it.id, it.audioLicense.startsWith("CC BY-SA"))
         }
     }
 }
