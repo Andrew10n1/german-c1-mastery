@@ -171,6 +171,11 @@ object ExamSimulationEngine {
             section.kind.name + ":" + section.tasks.joinToString(",") { it.id }
         }
 
+    /** True when [mission] can stand in a timed exam: it has audio and is not practice-only. */
+    internal fun isExamListeningMission(mission: AuthenticListeningMission): Boolean =
+        mission.audioUrl.isNotBlank() &&
+            !mission.goetheExamPartTag.contains("keine Prüfungssimulation", ignoreCase = true)
+
     fun assemble(input: AssemblyInput, nowMs: Long = System.currentTimeMillis()): ExamPaper {
         val lesenTasks = buildList {
             input.readingPassages.take(2).forEach { passage ->
@@ -209,7 +214,13 @@ object ExamSimulationEngine {
         val hoerenTasks = buildList {
             // Official Goethe C1 Hören is two tasks in 40 minutes; assembling every
             // mission in the corpus produced an unbounded section (5 Dec 2026 audit).
-            input.listeningMissions.take(2).forEach { mission ->
+            // Only missions that are real exam material count: bundled audio and
+            // not tagged as free listening practice. The "aktuelle Folge" podcast
+            // missions have no audio file and their probes are not tied to any
+            // recording, so they would score nothing the learner heard. With no
+            // eligible mission the paper has no Hören section and the report says
+            // so (5 Dec 2026 audit, rc-smoke).
+            input.listeningMissions.filter { isExamListeningMission(it) }.take(2).forEach { mission ->
                 val turns = parseTranscript(mission.transcriptDe)
                 val gaps = ListeningReconstructionEngine.buildGaps(turns, perTurn = 1)
                 if (gaps.isNotEmpty()) {
@@ -433,6 +444,9 @@ object ExamSimulationEngine {
             .minByOrNull { it.scorePercent }?.kind
 
         val recommendations = buildList {
+            if (paper.section(SectionKind.HOEREN) == null) {
+                add("Hören wurde in dieser Simulation nicht geprüft (kein Prüfungsaudio vorhanden). Das Gesamtergebnis gilt ohne Hören.")
+            }
             weakestSection?.let {
                 add(when (it) {
                     SectionKind.LESEN -> "Lesen: arbeiten Sie an globaler Texterfassung - erst Frage, dann gezielt lesen."

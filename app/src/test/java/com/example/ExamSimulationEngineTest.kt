@@ -247,6 +247,25 @@ class ExamSimulationEngineTest {
     }
 
     @Test
+    fun `practice-only listening missions without audio are not assembled into the exam`() {
+        val base = fullInput()
+        val practice = base.listeningMissions.first().copy(
+            id = "podcast-live", audioUrl = "", goetheExamPartTag = "Freies C1-Hörtraining, keine Prüfungssimulation"
+        )
+        val paper = ExamSimulationEngine.assemble(base.copy(listeningMissions = listOf(practice)), nowMs = 6_000L)
+        assertEquals(null, paper.section(ExamSimulationEngine.SectionKind.HOEREN))
+        val report = ExamSimulationEngine.buildReport(paper, ExamSimulationEngine.ExamAnswers())
+        assertTrue(report.sectionResults.none { it.kind == ExamSimulationEngine.SectionKind.HOEREN })
+        assertTrue(report.recommendationsDe.any { it.contains("Hören wurde in dieser Simulation nicht geprüft") })
+    }
+
+    @Test
+    fun `a mission with audio and exam tag still yields a Hoeren section`() {
+        val paper = ExamSimulationEngine.assemble(fullInput(), nowMs = 6_100L)
+        assertTrue(paper.section(ExamSimulationEngine.SectionKind.HOEREN) != null)
+    }
+
+    @Test
     fun `speaking weakest dimension comes from the lowest score not the alphabet`() {
         // Regression (5 Dec 2026, lane G audit): weakestDimension used to be the
         // alphabetically smallest dimension name ("coherence" < "lexical_range"),

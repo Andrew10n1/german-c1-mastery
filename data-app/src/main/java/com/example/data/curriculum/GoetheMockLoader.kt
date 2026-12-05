@@ -8,7 +8,7 @@ import org.json.JSONObject
 /**
  * Goethe-Struktur Modelltest loader (4 Dec 2026, Instinct; UNCOMPILED until CI). Lane G mock 01 in
  * the real Goethe C1 layout: Lesen 3 Aufgaben (Lückentext 10, Zuordnung, MC-Lückentext 5), Schreiben
- * 2 Aufgaben, Sprechen 2 Teile. Hören has no file yet. Source texts are human Wikipedia excerpts
+ * 2 Aufgaben, Sprechen 2 Teile, Hören 2 Aufgaben (c1_goethe_hoeren_mock_NN.json, loaded by [load]). Source texts are human Wikipedia excerpts
  * (CC BY-SA 4.0) and keep [GoetheSource] attribution; items, distractors, topics and letters are
  * written by Instinct and labelled "nicht von Menschen geprüft" ([authorship]). The old 4-part
  * ExamMockLoader stays as it is. A missing or broken file gives null for that part (logged).
@@ -99,7 +99,7 @@ object GoetheMockLoader {
     const val LESEN_FILE = "c1_goethe_lesen_mock_01.json"
     const val LESEN_FILE_2 = "c1_goethe_lesen_mock_02.json"
     const val LESEN_FILE_3 = "c1_goethe_lesen_mock_03.json"
-    /** Mocks 04 to 06: Lesen plus Schreiben/Sprechen, no Hören file yet. */
+    /** Mocks 04 to 06: Lesen, Schreiben/Sprechen and Hören files. */
     val LESEN_FILES_456 = listOf("c1_goethe_lesen_mock_04.json", "c1_goethe_lesen_mock_05.json", "c1_goethe_lesen_mock_06.json")
     val SCHREIBEN_SPRECHEN_FILES_456 = listOf("c1_goethe_schreiben_sprechen_mock_04.json", "c1_goethe_schreiben_sprechen_mock_05.json", "c1_goethe_schreiben_sprechen_mock_06.json")
     val HOEREN_FILES_456 = listOf("c1_goethe_hoeren_mock_04.json", "c1_goethe_hoeren_mock_05.json", "c1_goethe_hoeren_mock_06.json")
