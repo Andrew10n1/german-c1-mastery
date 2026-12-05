@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import androidx.compose.ui.unit.dp
 import com.example.domain.model.userFacingGerman
 import android.Manifest
 import android.content.pm.PackageManager
