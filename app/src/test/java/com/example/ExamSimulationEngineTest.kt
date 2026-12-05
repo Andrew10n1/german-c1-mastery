@@ -101,7 +101,7 @@ class ExamSimulationEngineTest {
             paper = paper,
             answers = ExamSimulationEngine.ExamAnswers(
                 readingChoices = mapOf(
-                    "lesen-p1-t0" to 0,
+                    "lesen-p1-0" to 0,
                     "hoeren-p0-0" to 0
                 ),
                 gapAnswers = mapOf(),
@@ -115,8 +115,11 @@ class ExamSimulationEngineTest {
         )
         assertEquals(4, report.sectionResults.size)
         assertTrue(report.sectionResults.all { it.evaluated })
-        // Lesen 0, Hören 33, Schreiben 80, Sprechen 80 -> equal weights, mean 48.
-        assertEquals(48, report.totalScorePercent)
+        // Lesen 33 (1 of 3 items answered right; the key is the real generated
+        // id "lesen-p1-0"), Hören 33, Schreiben 80, Sprechen 80 -> equal weights,
+        // mean 56.5 -> 57.
+        assertEquals(33, report.sectionResults.first { it.kind == ExamSimulationEngine.SectionKind.LESEN }.scorePercent)
+        assertEquals(57, report.totalScorePercent)
         assertEquals("40-59", report.band)
         assertEquals(ExamSimulationEngine.SectionKind.LESEN, report.weakestSection)
         assertTrue(report.disclaimerDe.contains("kein offizielles"))
