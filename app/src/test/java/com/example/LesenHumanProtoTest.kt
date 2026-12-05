@@ -12,7 +12,7 @@ class LesenHumanProtoTest {
 
     @Test fun wikipediaTasksLoad() {
         assertEquals(69, wp.count { it.format == ExamTaskFormat.SATZERGAENZUNG })
-        assertEquals(160, wp.count { it.format == ExamTaskFormat.ZUORDNUNG })
+        assertEquals(173, wp.count { it.format == ExamTaskFormat.ZUORDNUNG })
     }
 
     @Test fun everyTaskCarriesAttributionAndLicence() {

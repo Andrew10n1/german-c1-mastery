@@ -9442,6 +9442,773 @@
    },
    "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
    "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp161",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "POLITICS_SOCIETY",
+   "titleDe": "Armut",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Das mexikanische Oportunidades-Programm beruht auf dem Konzept der „Kultur der Armut“ und ist zum Teil sehr erfolgreich. So werden zum Beispiel arme Eltern dafür bezahlt, dass sie ihren Nachwuchs in die Schule schicken, statt ihn auf den Feldern arbeiten zu lassen. Durch das Programm ist die Quote der armen Kinder, die eine Schule erfolgreich abschließen, stark angestiegen. Neuere Studien stellen aber klar, dass dieser Effekt zu einem beträchtlichen Anteil durch die Geldzahlung, also die finanzielle Ermöglichung des Schulbesuchs, und nicht durch die Bedingung entsteht.\n\nText B: Neben dem Klima jedoch ist unter anderem der Anschluss ans Weltmeer eine Grundvoraussetzung, um aktiv am Welthandel teilzunehmen. Länder wie Tschad in Zentralafrika haben keinen Zugang zum Meer, was als einer der Gründe angesehen wird, weshalb es dort eine hohe Armut gibt. Diese Länder werden als Landlocked Developing Countries bzw. Entwicklungsländer ohne Meereszugang bezeichnet. Zugleich gibt es rohstoffarme, aber hoch entwickelte Binnenländer wie die Schweiz, wobei die Lage der Schweiz durch ihre Geschichte erklärt werden kann.\n\nText C: Von Kritikern wird jedoch eingewandt, dass die Industrieländer die wirklich überbevölkerten seien. Menschen in den Industrieländern würden weit mehr zum Verbrauch nicht erneuerbarer Ressourcen und zum weltweiten CO2-Ausstoß beitragen. Die Menschen in den Entwicklungsländern hingegen müssten die Konsequenzen für den Lebensstil im Westen tragen, da sie sich schlechter gegen die Auswirkungen des Klimawandels wehren könnten.\n\nText D: Die Herkunft des zugrundeliegenden Adjektivs arm ist zwar umstritten, wird aber mehrheitlich auf die germanische Wurzel *arҍma- zurückgeführt, das „vereinsamt, verwaist, verlassen“ bedeutet und mit griech. erḗmos (ἐρῆμος) „einsam“ in Verbindung gebracht wird. Eine veraltete Bezeichnung für „sehr große Armut“ ist Mendizität (von lat. mendīcitās).",
+   "pool": [
+    "Stufen- bzw. Modernisierungstheorien",
+    "Demographische Theorien",
+    "Etymologie",
+    "Geodeterminismustheorie",
+    "Teufelskreis der Armut"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp161_q1",
+     "stemDe": "Text A",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Teufelskreis der Armut“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp161_q2",
+     "stemDe": "Text B",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Geodeterminismustheorie“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp161_q3",
+     "stemDe": "Text C",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Demographische Theorien“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp161_q4",
+     "stemDe": "Text D",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Etymologie“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Armut",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Armut&oldid=272059132",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Armut&action=history",
+    "revisionId": 272059132,
+    "revisionTimestamp": "2026-11-10T23:10:19Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Armut“, Wikipedia (de), Version 272059132 vom 2026-11-10, https://de.wikipedia.org/w/index.php?title=Armut&oldid=272059132 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp162",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "ENVIRONMENT_URBAN",
+   "titleDe": "Biodiversität",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Der Rückgang der Artenvielfalt kann die Prävalenz von Infektionskrankheiten in einem Ökosystem erhöhen. Gefördert wird die Verbreitung von Krankheitserregern wie Viren, Bakterien und auch pathogenen Pilzen. Die Gesundheit von Menschen, aber auch von verbleibenden Tieren und Pflanzen, kann dadurch gefährdet werden.\n\nText B: Während sich interessierte Wissenschaftler und Firmen-Vertreter in der Vergangenheit frei an der Biodiversität fremder Länder bedienen konnten (Biopiraterie), führte die Biodiversitätskonvention Eigentumsrechte eines Staates an seinen genetischen Ressourcen ein. Über einen Access and Benefit Sharing (ABS) genannten Mechanismus wird versucht, die Nutzung der genetischen Ressourcen zu erleichtern, gleichzeitig die Quellen-Länder der Biodiversität an deren wirtschaftlicher Nutzung teilhaben zu lassen.\n\nText C: In allen Regionen mit hoher biologischer Vielfalt leben zudem viele indigene und lokale Gemeinschaften. Die International Society for Ethnobiology geht davon aus, dass sich 99 Prozent der weltweit nutzbaren genetischen Ressourcen in deren Obhut befinden. Ob ein direkter Zusammenhang zwischen biologischer und kultureller Vielfalt besteht, ist nicht nachweisbar. Die große Vielfalt indigener Kulturen und die mit Abstand größte Zahl verschiedener Sprachen ist jedoch auffallend.\n\nText D: Nach der ökologischen Versicherungshypothese (Ecological Insurance Hypothesis) kann erwartet werden, dass eine Erhöhung der Artenzahl (und/oder der genetischen Variabilität innerhalb der Populationen einer Art) eine stabilisierende Wirkung auf verschiedene Prozessparameter ökologischer Systeme hat. Mit Erhöhung der Artenzahl steigt die Wahrscheinlichkeit, dass mehrere Arten vorkommen, die eine sehr ähnliche ökologische Funktion ausüben können (funktionale Redundanz), sich jedoch in ihren Umwelttoleranzen unterscheiden. Damit sinkt die Wahrscheinlichkeit, dass bei Veränderungen der Umweltbedingungen alle Arten lokal aussterben, die die fragliche Funktion erfüllen können.",
+   "pool": [
+    "Biologische und kulturelle Vielfalt",
+    "Biodiversität und Funktionalität von Ökosystemen",
+    "Wert für Pharmazie und Welternährung",
+    "Versicherungshypothese und Versicherungswert",
+    "Erhaltung der Gesundheit"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp162_q1",
+     "stemDe": "Text A",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Erhaltung der Gesundheit“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp162_q2",
+     "stemDe": "Text B",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Wert für Pharmazie und Welternährung“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp162_q3",
+     "stemDe": "Text C",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Biologische und kulturelle Vielfalt“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp162_q4",
+     "stemDe": "Text D",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Versicherungshypothese und Versicherungswert“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Biodiversität",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Biodiversität&oldid=270842972",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Biodiversität&action=history",
+    "revisionId": 270842972,
+    "revisionTimestamp": "2026-09-28T06:24:15Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Biodiversität“, Wikipedia (de), Version 270842972 vom 2026-09-28, https://de.wikipedia.org/w/index.php?title=Biodiversität&oldid=270842972 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp163",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "SCIENCE_TECHNOLOGY",
+   "titleDe": "Digitalisierung",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Dazu zählen auch die bekannten Methoden des Scannens von Dokumenten (Dokumentenscanner) und der Weiterverarbeitung der Informationen mittels (Texterkennung) uvm. Prinzipiell geht es bei der klassischen Digitalisierung darum, analoge Größen in digitale Daten zu überführen. Es geht nicht darum, bereits existierende digitale Daten für andere Zwecke zu verwenden. Gleiches gilt für Aktivitäten oder Geschäftsabläufe in Organisationen oder Unternehmen, die zuvor ohne übergeordnete Datenerhebung und -verwaltung abliefen. Zunächst liegt der Fokus jedoch auf den technischen Grundlagen.\n\nText B: Mit Blick auf die Digitalisierungsprozess sind Schnittstellen zwischen der digitalen Welt und der Außenwelt von entscheidender Bedeutung. Digitale Information wird auf analogen Geräten ausgegeben oder an physischen Gütern angebracht, um von Menschen oder von der gleichen Maschine zeitversetzt oder von anderen Maschinen erneut gelesen werden zu können.\n\nText C: In den Ingenieurwissenschaften wird das Konzept des digitalen Zwillings als Teil der CAx-Technologien verfolgt: Ein reales Objekt wird mit einem virtuellen Gegenstück so baugleich wie möglich modelliert und für Simulationszwecke verwendet. Dabei wird die Rückkopplung von digital zu real und umgekehrt untersucht.\n\nText D: Ein weiterer Grund für die Digitalisierung analoger Inhalte ist die Langzeitarchivierung. Geht man davon aus, dass es keinen ewig haltbaren Datenträger gibt, ist ständige Migration ein Faktum. Fakt ist auch, dass analoge Inhalte mit jedem Kopiervorgang an Qualität verlieren. Digitale Inhalte bestehen hingegen aus diskreten Werten, die entweder lesbar und damit dem digitalen Original gleichwertig sind, oder nicht mehr lesbar sind, was durch redundante Abspeicherung der Inhalte beziehungsweise Fehlerkorrekturalgorithmen verhindert wird.",
+   "pool": [
+    "Ingenieurwissenschaften",
+    "Schnittstellen",
+    "Ausgangsinformationen",
+    "Produkte",
+    "Zwecke"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp163_q1",
+     "stemDe": "Text A",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Ausgangsinformationen“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp163_q2",
+     "stemDe": "Text B",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Schnittstellen“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp163_q3",
+     "stemDe": "Text C",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Ingenieurwissenschaften“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp163_q4",
+     "stemDe": "Text D",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Zwecke“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Digitalisierung",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Digitalisierung&oldid=271818935",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Digitalisierung&action=history",
+    "revisionId": 271818935,
+    "revisionTimestamp": "2026-11-02T00:07:47Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Digitalisierung“, Wikipedia (de), Version 271818935 vom 2026-11-02, https://de.wikipedia.org/w/index.php?title=Digitalisierung&oldid=271818935 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp164",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "SCIENCE_TECHNOLOGY",
+   "titleDe": "Digitalisierung",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Das Grundprinzip, festgelegte Codes (Universalcodes) zur Informationsübermittlung zu benutzen, funktionierte auch bei technisch ungünstigen Bedingungen per Licht- und Tonsignal (Funktechnik, Telefon, Telegrafie). Später folgten Fernschreiber (unter anderem unter Verwendung des Baudot-Codes), Telefax und E-Mail. Die heutigen Computer verarbeiten Informationen ausschließlich in digitaler Form.\n\nText B: Die Digitalisierung bzw. der Umstieg auf eine vollständige computerbasierte Datennutzung wird zunehmend auch auf politische Bereiche angewendet, wie etwa auf das Steuerverfahren bis hin zur „digitalen Regierung“ (E-Government). In Deutschland hat man das Bundesministerium für Digitales und Staatsmodernisierung zur Koordination der Aktivitäten gegründet. Ähnliche Initiativen existieren in einer Vielzahl von Ländern.\n\nText C: Zusammenfassend kann gesagt werden, dass „Digitalisierung“ ein seit Jahrzehnten stattfindendes Ereignis einer laufenden Umstellung und Nutzung von computerbasierten Technologien für organisatorische oder geschäftliche Zwecke ist. Der Begriff wird häufig als Bezeichnung für die „digitale Transformation“ genutzt, meint aber in seiner ursprünglichen Form die Methoden und Techniken zur Erfassung und Erzeugung von Daten in digitaler Form.\n\nText D: Auf der anderen Seite wird auch Kritik geäußert, von der Kritik automatisierter Schülerbewertung aufgrund technischer Mängel bis hin zur Forderung zum Verbot digitaler Medien wegen möglicher gesundheitlichen Nebenwirkungen, wie sie z. B. der Psychiater Manfred Spitzer darstellt. Zwar muss der kompetente Umgang mit digitalen Medien zuerst erlernt werden, aber – dies vorausgesetzt – sind seine Haltungen laut Appel, Markus & Schreiner, Constanze wissenschaftlich nicht uneingeschränkt haltbar. Es zeigt sich beispielsweise, dass das Lernen unterstützt durch Computer, Internet und digitale Lernspiele Vorteile bringt.",
+   "pool": [
+    "Politik",
+    "Begriff",
+    "Bildung",
+    "Postzustellung",
+    "Geschichte"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp164_q1",
+     "stemDe": "Text A",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Geschichte“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp164_q2",
+     "stemDe": "Text B",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Politik“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp164_q3",
+     "stemDe": "Text C",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Begriff“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp164_q4",
+     "stemDe": "Text D",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Bildung“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Digitalisierung",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Digitalisierung&oldid=271818935",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Digitalisierung&action=history",
+    "revisionId": 271818935,
+    "revisionTimestamp": "2026-11-02T00:07:47Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Digitalisierung“, Wikipedia (de), Version 271818935 vom 2026-11-02, https://de.wikipedia.org/w/index.php?title=Digitalisierung&oldid=271818935 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp165",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "PSYCHOLOGY_SOCIETY",
+   "titleDe": "Entscheidung",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Eine Entscheidung ist das Ergebnis eines Preisvergleiches von Vor- und Nachteilen der jeweiligen Möglichkeit gegenüber deren Alternativen. Eine Unentschiedenheit resultiert aus erkanntem Unwissen bzw. Unklarheit über die Konsequenzen der favorisierten Möglichkeit (ein nicht bestimmbarer Preis). Entscheidungsschwäche resultiert aus der unbewussten Ablehnung der mit der Lösung verbundenen Nachteile. Vermeidung einer Entscheidung bedeutet, andere entscheiden zu lassen, wie beispielsweise nicht an einer Wahl teilzunehmen. Nichtentscheiden ist damit bereits die Entscheidung, die Entscheidung an andere zu übertragen.\n\nText B: Entscheidung bei vollkommener Information: Entscheidung unter Sicherheit („deterministischer Fall“). Das Ergebnis einer Entscheidung ist im Voraus vollständig bekannt. Der Informationsgrad ist exakt 100 %, die Eintrittswahrscheinlichkeit ist bekannt und beträgt entweder 0 (unmöglich) oder 1 (sicher). Eine Entscheidung mit vollkommener Information kommt selten vor. Ein Beispiel ist die Arbitrage, bei der alle entscheidungsrelevanten Daten bekannt sind, so dass bei der Umsetzungskontrolle keine Abweichung festgestellt werden kann.\n\nText C: Diese Phase ist der Beginn des Entscheidungsprozesses und steht vor dem eigentlichen Entscheiden, denn in der präselektionalen Phase werden die unterschiedlichen Optionen generiert und es wird nach entscheidungsrelevanten Informationen gesucht. Zudem findet die grundlegende Identifikation der Entscheidungssituation in dieser Phase statt.\n\nText D: Bei dem letzten Ansatz handelt es sich um den direkten Einfluss, den die Gefühle als Entscheidungskriterium tragen können. Dieser Ausgangspunkt ist in der Entscheidungsforschung erst seit wenigen Jahren relevant. Er besagt, dass Gefühle die zentralen Determinanten der Entscheidungen darstellen. Somit haben Gefühle einen direkten Einfluss auf unsere Entscheidungen.",
+   "pool": [
+    "Arten",
+    "= Präselektionale Phase =",
+    "Management",
+    "Direkter Einfluss",
+    "Entscheidungskriterien"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp165_q1",
+     "stemDe": "Text A",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Management“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp165_q2",
+     "stemDe": "Text B",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Arten“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp165_q3",
+     "stemDe": "Text C",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „= Präselektionale Phase =“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp165_q4",
+     "stemDe": "Text D",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Direkter Einfluss“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Entscheidung",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Entscheidung&oldid=272171688",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Entscheidung&action=history",
+    "revisionId": 272171688,
+    "revisionTimestamp": "2026-11-15T03:51:28Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Entscheidung“, Wikipedia (de), Version 272171688 vom 2026-11-15, https://de.wikipedia.org/w/index.php?title=Entscheidung&oldid=272171688 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp166",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "PSYCHOLOGY_SOCIETY",
+   "titleDe": "Entscheidung",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Um richtige Entscheidungen treffen zu können, benötigt der Entscheidungsträger Informationen und Daten, die für die Entscheidung relevant sind. Ihre Beschaffung kann Informationskosten auslösen, die die Gesamtkosten eines Unternehmens erhöhen. Der Entscheidungsträger muss nun abwägen, welche und wie viele Informationen er benötigt und ob im Hinblick auf den Informationsnutzen die Kosten angemessen sind. Unter Informationsnutzen versteht man die Veränderung des Zielerreichungsgrades, die durch die Berücksichtigung einer zusätzlichen Information bei der Entscheidungsfindung herbeigeführt werden kann.\n\nText B: Entscheidungen werden im Alltag von natürlichen Personen getroffen, die man Entscheidungsträger nennt. Entscheidungsträger können Entscheidungen für sich (etwa jemand kauft sich ein Buch) oder für Organisationen (Unternehmen, Behörden) treffen. Im letzteren Falle treffen Führungskräfte im Rahmen ihrer Führungskompetenz und andere Mitarbeiter im Rahmen ihrer Durchführungskompetenz Entscheidungen, die für oder gegen ihre Organisation wirken. Diese Entscheidungskompetenz wurde den Entscheidungsträgern durch Delegation ausdrücklich übertragen. Computer entscheiden nicht selbst, sondern nur aufgrund von Computerprogrammen, die von Menschen geschaffen wurden.\n\nText C: Der dritte Ansatz beinhaltet das Entscheidungskriterium als kognitiv vermittelnden Einfluss. Hier ist nicht das Gefühl von Bedeutung, sondern die kognitive Repräsentation des Gefühls in der spezifischen Situation. Durch ein bestimmtes Erfahrungsrepertoire lernt der Mensch, dass Konsequenzen zu bestimmten Emotionen führen können. Gefühle lehren uns die Erfahrung aus bestimmten Situationen. Emotionen können antizipiert werden und als Entscheidungskriterium für zukünftige Entscheidungen gelten. Die Stärke der Emotionen wird oft über- oder unterschätzt.\n\nText D: Im weiten Sinn setzt ein Entscheid nicht notwendig ein Bewusstsein voraus, so wie die entscheidende Entität nicht notwendig ein Mensch sein muss. So kann ein Lebewesen oder auch eine Maschine, ein technisches Gerät bzw. eine Anlage Entscheidungen treffen. Software ist hier auch als programmierter Automat und virtuelle Maschine zu verstehen, die in hoher Frequenz Entscheidungen trifft.",
+   "pool": [
+    "Allgemeines",
+    "Kybernetische Betrachtung",
+    "= Selektionale Phase =",
+    "Informationskosten und Informationswert",
+    "Kognitiv vermittelnder Einfluss"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp166_q1",
+     "stemDe": "Text A",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Informationskosten und Informationswert“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp166_q2",
+     "stemDe": "Text B",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Allgemeines“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp166_q3",
+     "stemDe": "Text C",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Kognitiv vermittelnder Einfluss“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp166_q4",
+     "stemDe": "Text D",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Kybernetische Betrachtung“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Entscheidung",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Entscheidung&oldid=272171688",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Entscheidung&action=history",
+    "revisionId": 272171688,
+    "revisionTimestamp": "2026-11-15T03:51:28Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Entscheidung“, Wikipedia (de), Version 272171688 vom 2026-11-15, https://de.wikipedia.org/w/index.php?title=Entscheidung&oldid=272171688 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp167",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "POLITICS_SOCIETY",
+   "titleDe": "Europäische Union",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Diese reichten von den EU-Symbolen über den Europäischen Führerschein, das Studentenaustauschprogramm Erasmus, die Unionsbürgerschaft, die Schaffung eines Europäischen Bürgerbeauftragten und das individuelle Petitionsrecht beim Europäischen Parlament bis zum EU-weiten Kommunalwahlrecht am jeweiligen Wohnort. Eine größere Rolle spielen außerdem das Schengener Abkommen, durch das in der EU auf Kontrollen des grenzüberschreitenden Personenverkehrs verzichtet wird, und der Euro als gemeinsame Währung.\n\nText B: Der Vorsitz im Rat rotiert halbjährlich zwischen den Mitgliedstaaten, wobei jeweils drei aufeinander folgende Staaten in einer sogenannten Dreier-Präsidentschaft zusammenarbeiten. Eine Ausnahme bildet der Rat für Auswärtige Angelegenheiten, in dem der Hohe Vertreter der EU für Außen- und Sicherheitspolitik den Vorsitz innehat. Unterstützt wird die jeweilige Ratspräsidentschaft vom Generalsekretariat des Rates der Europäischen Union.\n\nText C: Der Europäische Rechnungshof hat zurzeit 27 Mitglieder, eins aus jedem Mitgliedstaat, die vom Rat der Europäischen Union für sechs Jahre ernannt werden. Die derzeit rund 800 Mitarbeiter des EuRH bilden Prüfungsgruppen für spezifische Prüfvorhaben. Sie können jederzeit Prüfbesuche bei anderen Organen, in den Mitgliedstaaten sowie in weiteren Ländern abstatten, die EU-Hilfen erhalten. Rechtliche Sanktionen kann der EuRH jedoch nicht verhängen. Verstöße werden den anderen Organen mitgeteilt, damit entsprechende Maßnahmen ergriffen werden können.\n\nText D: Mit der gemeinsamen Kulturpolitik will die EU „einen Beitrag zur Entfaltung der Kulturen der Mitgliedstaaten unter Wahrung ihrer nationalen und regionalen Vielfalt sowie gleichzeitiger Hervorhebung des gemeinsamen kulturellen Erbes“ (Art. 167 AEUV) leisten. Das Ziel der kulturellen Zusammenarbeit zwischen den Mitgliedstaaten der EU wird oft unter dem Schlagwort des europäischen Kulturraums gefasst.",
+   "pool": [
+    "Kultur",
+    "Rat der Europäischen Union",
+    "Identität",
+    "Wirtschaftspolitik",
+    "Europäischer Rechnungshof"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp167_q1",
+     "stemDe": "Text A",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Identität“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp167_q2",
+     "stemDe": "Text B",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Rat der Europäischen Union“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp167_q3",
+     "stemDe": "Text C",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Europäischer Rechnungshof“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp167_q4",
+     "stemDe": "Text D",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Kultur“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Europäische Union",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Europäische_Union&oldid=272491772",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Europäische_Union&action=history",
+    "revisionId": 272491772,
+    "revisionTimestamp": "2026-11-26T09:21:18Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Europäische Union“, Wikipedia (de), Version 272491772 vom 2026-11-26, https://de.wikipedia.org/w/index.php?title=Europäische_Union&oldid=272491772 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp168",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "BUSINESS_CORPORATE",
+   "titleDe": "Inflation",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Eine Änderung des Angebots oder der Nachfrage nach einem Gut führt normalerweise zu einer Änderung seines relativen Preises. Dies signalisiert den Käufern und Verkäufern, dass sie als Reaktion auf die neuen Preise Ressourcen neu zuteilen sollten. Aber wenn sich Preise aufgrund von hoher Inflation ständig ändern, sind Preisänderungen aufgrund echter relativer Preissignale schwer von Preisänderungen aufgrund allgemeiner Inflation zu unterscheiden. Dadurch können die Agenten nur langsam darauf reagieren. Die Folge ist ein Verlust an allokativer Effizienz.\n\nText B: Besonders schwere Inflationen mit monatlichen Wertverlusten von über 50 % werden auch als Hyperinflationen bezeichnet. Hyperinflationen kamen in der Geschichte schon mehrmals auch deshalb zum Stillstand, weil selbst der Realwert des Papiers zum Drucken der Banknoten höher war als der Wert einer Banknote. Häufig gibt es nach einer Hyperinflation eine Währungsreform.\n\nText C: Darüber hinaus beeinflussen die Erwartungen die Inflationsrate auch direkt. Dabei kann es zu selbsterfüllenden Prophezeiungen kommen. Gehen Gewerkschaften und Unternehmen etwa von dauerhaft steigenden Preisen aus, werden sie Tarifabschlüsse erzielen, um die erwartete Inflation auszugleichen. Eine Grundlage der Abschlüsse ist somit die erwartete Inflation. Gehen Gewerkschaften und Unternehmen dabei von einer zu hohen Inflationsentwicklung aus, erzeugen sie die zusätzliche Inflation durch ihr eigenes Handeln. Falsche Inflationserwartungen können somit Ausgangspunkt für Lohn-Preis-Spiralen sein.\n\nText D: Die Nominallöhne passen sich nur langsam nach unten an. Dies kann zu anhaltenden Ungleichgewichten und hoher Arbeitslosigkeit auf dem Arbeitsmarkt führen. Da die Inflation die Reallöhne auch bei konstanten Nominallöhnen sinken lässt, ermöglicht eine moderate Inflation ein schnelleres Gleichgewicht auf den Arbeitsmärkten. Dies gilt, insofern die Löhne nicht in Lohnverhandlungen an die Inflation angepasst werden können.",
+   "pool": [
+    "Allokative Ineffizienz",
+    "Formen",
+    "Arten",
+    "Arbeitsmarkt",
+    "Erwartungen"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp168_q1",
+     "stemDe": "Text A",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Allokative Ineffizienz“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp168_q2",
+     "stemDe": "Text B",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Formen“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp168_q3",
+     "stemDe": "Text C",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Erwartungen“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp168_q4",
+     "stemDe": "Text D",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Arbeitsmarkt“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Inflation",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Inflation&oldid=271861334",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Inflation&action=history",
+    "revisionId": 271861334,
+    "revisionTimestamp": "2026-11-03T16:26:26Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Inflation“, Wikipedia (de), Version 271861334 vom 2026-11-03, https://de.wikipedia.org/w/index.php?title=Inflation&oldid=271861334 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp169",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "SCIENCE_TECHNOLOGY",
+   "titleDe": "Künstliche Intelligenz",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Schmidhuber bezieht sich bei „Bewusstsein“ im Kontext autonomer Roboter auf ein digitales Weltmodell inklusive des Systems selbst, nicht jedoch auf subjektive Erlebnisqualitäten von Zuständen. Ein Weltmodell könnte im Kontext von Reinforcement Learning dadurch erlernt werden, dass Aktionen belohnt werden, die das Weltmodell erweitern.\n\nText B: Beteiligt waren daran unter anderem Forscher der Universitäten von Oxford, Yale und Stanford, sowie Entwickler von Microsoft und Google. Der Bericht nahm Bezug auf schon existierende Technologien und demonstrierte anhand von diversen Szenarien, wie diese von Terroristen, Kriminellen und despotischen Regierungen missbraucht werden könnten. Die Autoren des Berichts forderten daher eine engere Zusammenarbeit von Forschern, Entwicklern und Gesetzgebern im Bereich KI und schlugen konkrete Maßnahmen vor, wie die Gefahren des Missbrauchs verringert werden könnten.\n\nText C: Starke KI wären kognitive Systeme, die auf Augenhöhe mit Menschen die Arbeit zur Erledigung schwieriger Aufgaben übernehmen können. Demgegenüber geht es bei schwacher KI darum, konkrete Anwendungsprobleme zu meistern. Das menschliche Denken und technische Anwendungen sollen hier in Einzelbereichen unterstützt werden.\n\nText D: Wissensbasierte Systeme modellieren eine Form rationaler Intelligenz für sogenannte Expertensysteme. Diese sind in der Lage, auf eine Frage des Anwenders auf Grundlage formalisierten Fachwissens und daraus gezogener logischer Schlüsse Antworten zu liefern. Beispielhafte Anwendungen finden sich in der Diagnose von Krankheiten oder der Suche und Beseitigung von Fehlern in technischen Systemen.",
+   "pool": [
+    "Bewusstsein bei künstlicher Intelligenz",
+    "Approximationsmethoden",
+    "Wissensbasierte Systeme",
+    "Starke und schwache KI",
+    "Bösartige Nutzung künstlicher Intelligenz"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp169_q1",
+     "stemDe": "Text A",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Bewusstsein bei künstlicher Intelligenz“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp169_q2",
+     "stemDe": "Text B",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Bösartige Nutzung künstlicher Intelligenz“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp169_q3",
+     "stemDe": "Text C",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Starke und schwache KI“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp169_q4",
+     "stemDe": "Text D",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Wissensbasierte Systeme“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Künstliche Intelligenz",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Künstliche_Intelligenz&oldid=272705588",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Künstliche_Intelligenz&action=history",
+    "revisionId": 272705588,
+    "revisionTimestamp": "2026-12-02T22:58:38Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Künstliche Intelligenz“, Wikipedia (de), Version 272705588 vom 2026-12-02, https://de.wikipedia.org/w/index.php?title=Künstliche_Intelligenz&oldid=272705588 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp170",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "SCIENCE_TECHNOLOGY",
+   "titleDe": "Künstliche Intelligenz",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Eine weitere gängige Metapher ist die Black Box, die die Intransparenz vieler KI-Systeme beschreibt. Im wissenschaftlichen Diskurs werden große Sprachmodelle auch als stochastische Papageien bezeichnet, um darauf hinzuweisen, dass sie Texte erzeugen, ohne den Inhalt wirklich zu verstehen. Der Autor Ted Chiang vergleicht große Sprachmodelle mit einem unscharfen JPEG aus dem Netz, um Kompressionsmechanismen zu veranschaulichen.\n\nText B: Formuliert man Sätze in den natürlicher Sprache nahen, relativ bequemen Beschreibungssprachen, werden die entstehenden Suchprobleme allzu aufwändig. In der Praxis mussten Kompromisse geschlossen werden, bei denen die Beschreibungssprache für den Benutzer etwas umständlicher, die zugehörigen Optimierungsprobleme für den Rechner dafür jedoch einfacher zu handhaben waren (Prolog, Expertensysteme).\n\nText C: Die KI beschäftigt sich häufig mit Problemen, bei denen nach bestimmten Lösungen gesucht wird. Verschiedene Suchalgorithmen werden dabei eingesetzt. Ein Paradebeispiel für die Suche ist der Vorgang der Wegfindung, der in vielen Computerspielen eine zentrale Rolle einnimmt und auf Suchalgorithmen wie dem A*-Algorithmus basiert.\n\nText D: Noch komme sie „recht primitiv daher“, doch schreite die Entwicklung zu schnell voran, ohne dass gegenwärtig die damit verbundenen Risiken eingeschätzt werden könnten. Es sei zu befürchten, die KI könnte eines Tages „Waffensysteme selbständig kontrollieren“ und „allein entscheiden, welche Person sie töten“. Die Risiken für die Demokratie bringt Harari mit der potentiellen Fähigkeit der KI in Verbindung, „das erste totale Überwachungssystem der Geschichte zu errichten“.",
+   "pool": [
+    "Weitere Aspekte",
+    "Logisches Schließen",
+    "Definitionskategorien nach Russell und Norvig",
+    "Metaphorik",
+    "Suchen"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp170_q1",
+     "stemDe": "Text A",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Metaphorik“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp170_q2",
+     "stemDe": "Text B",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Logisches Schließen“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp170_q3",
+     "stemDe": "Text C",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Suchen“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp170_q4",
+     "stemDe": "Text D",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Weitere Aspekte“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Künstliche Intelligenz",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Künstliche_Intelligenz&oldid=272705588",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Künstliche_Intelligenz&action=history",
+    "revisionId": 272705588,
+    "revisionTimestamp": "2026-12-02T22:58:38Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Künstliche Intelligenz“, Wikipedia (de), Version 272705588 vom 2026-12-02, https://de.wikipedia.org/w/index.php?title=Künstliche_Intelligenz&oldid=272705588 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp171",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "POLITICS_SOCIETY",
+   "titleDe": "Deutschland",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Während in der DDR eine staatlich gelenkte Planwirtschaft aufgebaut wurde, entschied sich die Bundesrepublik für die sogenannte soziale Marktwirtschaft mit geringem staatlichen Einfluss. Die sowjetische Besatzungsmacht sorgte mit hohen Reparationsforderungen (vor allem Demontagen) für schwierige Startbedingungen auf dem Gebiet der DDR, während in der Bundesrepublik mit ausländischer Hilfe (Marshallplan) ein „Wirtschaftswunder“ einsetzte, das zu anhaltend hohen Wachstumsraten, Vollbeschäftigung und Wohlstand führte.\n\nText B: Das Grundgesetz (GG) ist die Verfassung der Bundesrepublik Deutschland. Staatsoberhaupt ist der Bundespräsident mit vor allem repräsentativen Aufgaben. Er wird von der Bundesversammlung gewählt. Im protokollarischen Rang folgen ihm der Präsident des Deutschen Bundestages, der Bundeskanzler, der jeweils amtierende Präsident des Bundesrates, der den Bundespräsidenten vertritt, und der Präsident des Bundesverfassungsgerichts. Sitz des Verfassungsorgans Bundesregierung ist die Bundeshauptstadt Berlin (§ 3 Abs. 3 Berlin/Bonn-Gesetz).\n\nText C: In die weitgehend entvölkerten Gebiete des heutigen Ostdeutschlands wanderten im 7. Jahrhundert slawische Stämme ein. Erst im Zuge der hochmittelalterlichen Ostsiedlung wurden sie assimiliert. West- und Mitteleuropa wurden von dem am Ende des 5. Jahrhunderts entstandenen Frankenreich dominiert, das heutige Norddeutschland von den Sachsen und Slawen. Alle heute zu Deutschland gehörigen Gebiete des Frankenreichs lagen im östlichen Teilreich Austrasien. Unter den Merowingern kam es allerdings wiederholt zu dynastischen Konflikten.\n\nText D: Immer wieder brachten Zuwanderer ihre Sprachen mit, zum Beispiel die Ruhrpolen im 19. Jahrhundert. Während die Nachkommen der älteren Zuwanderungswellen sich inzwischen sprachlich weitgehend angepasst haben, verwenden Zuwanderer der vergangenen Jahrzehnte (etwa Gastarbeiter) untereinander neben dem Deutschen noch häufig ihre Muttersprache.",
+   "pool": [
+    "Politisches System",
+    "Völkerwanderung und Frühmittelalter (375–962)",
+    "Humangeographie",
+    "Sprachen",
+    "Bundesrepublik Deutschland und DDR (1949–1990)"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp171_q1",
+     "stemDe": "Text A",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Bundesrepublik Deutschland und DDR (1949–1990)“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp171_q2",
+     "stemDe": "Text B",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Politisches System“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp171_q3",
+     "stemDe": "Text C",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Völkerwanderung und Frühmittelalter (375–962)“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp171_q4",
+     "stemDe": "Text D",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Sprachen“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Deutschland",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Deutschland&oldid=272758916",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Deutschland&action=history",
+    "revisionId": 272758916,
+    "revisionTimestamp": "2026-12-04T17:28:29Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Deutschland“, Wikipedia (de), Version 272758916 vom 2026-12-04, https://de.wikipedia.org/w/index.php?title=Deutschland&oldid=272758916 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp172",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "POLITICS_SOCIETY",
+   "titleDe": "Deutschland",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Das Humanpotenzial mit guter Bildung und die Innovationskultur gelten als Voraussetzungen für den Erfolg der deutschen Wirtschaft und Wissensgesellschaft. Als weltweit konkurrenzfähigste Branchen der deutschen Industrie gelten die Automobil-, Nutzfahrzeug-, elektrotechnische, Maschinenbau- und Chemieindustrie. Global bedeutend sind auch die Luft- und Raumfahrttechnik, die Finanzbranche – etwa mit dem Finanzplatz Frankfurt am Main – und die Versicherungswirtschaft, insbesondere die Rückversicherungen. Der Stellenwert der Kultur- und Kreativwirtschaft nimmt zu.\n\nText B: Alle genannten Parteien sind in den Fraktionen des Europäischen Parlaments vertreten. Nahezu allen einflussreichen Parteien stehen Jugendorganisationen zur Seite; weitere politische Vorfeldorganisationen umfassen etwa Schülervertreter, Studentenverbände, Frauen- und Seniorenorganisationen, Wirtschaftsvereine, Kommunalorganisationen und internationale Verbände. Parteinahe Stiftungen bestimmen den politischen Diskurs – rechtlich unabhängig von den Parteien – mit.\n\nText C: Zu den innerstaatlichen Transferleistungen zählt der Länderfinanzausgleich, der Bundesländer mit hohem Steueraufkommen dazu verpflichtet, einen Teil ihrer Einnahmen an schlechter gestellte Länder abzugeben, damit die Lebensverhältnisse in Deutschland nicht zu weit auseinandergehen. Der auf die Einkommensteuer erhobene Solidaritätszuschlag soll teilungsbedingte Lasten in den neuen Ländern mildern.\n\nText D: Der Naturraum Deutschland liegt in der kühlgemäßigten Klimazone; von West nach Ost kennzeichnet seine natürliche Vegetation den Übergang vom Westseitenseeklima zum Kontinentalklima. Die Flora wäre ohne menschlichen Einfluss hauptsächlich von Laub- und Mischwäldern geprägt, ausgenommen nährstoffarme oder trockene Standorte wie Felskuppen, Heideniederungen und Moorlandschaften sowie die alpinen und subalpinen Hochlagen, die äußerst vegetationsarm sind und in ihrem Klima der kaltgemäßigten Klimazone ähneln.",
+   "pool": [
+    "Soziales",
+    "Grundlagen",
+    "Parteienlandschaft",
+    "Flora",
+    "Tourismus"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp172_q1",
+     "stemDe": "Text A",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Grundlagen“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp172_q2",
+     "stemDe": "Text B",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Parteienlandschaft“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp172_q3",
+     "stemDe": "Text C",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Soziales“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp172_q4",
+     "stemDe": "Text D",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Flora“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Deutschland",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Deutschland&oldid=272758916",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Deutschland&action=history",
+    "revisionId": 272758916,
+    "revisionTimestamp": "2026-12-04T17:28:29Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Deutschland“, Wikipedia (de), Version 272758916 vom 2026-12-04, https://de.wikipedia.org/w/index.php?title=Deutschland&oldid=272758916 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp173",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "SCIENCE_TECHNOLOGY",
+   "titleDe": "Wasserstoff",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Wasserstoff ist in Form verschiedenster Verbindungen essentiell für alle bekannten Lebewesen. An vorderster Stelle zu nennen ist hier Wasser, welches als Medium für alle zellulären Prozesse und für alle Stofftransporte dient. Zusammen mit Kohlenstoff, Sauerstoff, Stickstoff (und seltener auch anderen Elementen) ist er Bestandteil derjenigen Moleküle aus der organischen Chemie, ohne die jegliche uns bekannte Form von Leben schlicht unmöglich ist.\n\nText B: Es existieren drei natürlich vorkommende Isotope des Wasserstoffs. Von allen Elementen unterscheiden sich beim Wasserstoff die Isotope in ihren chemischen Reaktionsfähigkeiten am deutlichsten voneinander. Das liegt an dem vergleichsweise großen Unterschied der Atommasse (Deuterium 2H doppelt, Tritium 3H dreimal so schwer wie Wasserstoff 1H).\n\nText C: Kurz nach der Entstehung des Universums waren nach der mutmaßlichen Vernichtung der Antimaterie durch ein geringes Übermaß der Materie und der Kondensation eines Quark-Gluon-Plasmas zu Baryonen nur mehr Protonen und Neutronen (nebst Elektronen) vorhanden. Bei den vorherrschenden hohen Temperaturen vereinigten sich diese zu leichten Atomkernen, wie 2H und 4He. Die meisten Protonen blieben unverändert und stellten die zukünftigen 1H-Kerne dar.\n\nText D: Ein einzelnes Wasserstoffatom besteht aus einem positiv geladenen Kern und einem negativ geladenen Elektron, das über die Coulomb-Wechselwirkung an den Kern gebunden ist. Dieser besteht stets aus einem einzelnen Proton (Hauptisotop 1H) und seltener je nach Isotop einem oder zwei zusätzlichen Neutronen (2H bzw. 3H-Isotop). Das Wasserstoffatom 1H spielte aufgrund seines einfachen Aufbaus in der Entwicklung der Atomphysik als „Modellatom“ eine herausragende Rolle.",
+   "pool": [
+    "Atom- und kernphysikalische Eigenschaften",
+    "Vorkommen im Universum",
+    "Bildung im Universum",
+    "Isotope",
+    "Biologische Bedeutung"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp173_q1",
+     "stemDe": "Text A",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Biologische Bedeutung“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp173_q2",
+     "stemDe": "Text B",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Isotope“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp173_q3",
+     "stemDe": "Text C",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Bildung im Universum“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp173_q4",
+     "stemDe": "Text D",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Atom- und kernphysikalische Eigenschaften“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Wasserstoff",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Wasserstoff&oldid=272385289",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Wasserstoff&action=history",
+    "revisionId": 272385289,
+    "revisionTimestamp": "2026-11-22T18:22:53Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Wasserstoff“, Wikipedia (de), Version 272385289 vom 2026-11-22, https://de.wikipedia.org/w/index.php?title=Wasserstoff&oldid=272385289 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
   }
  ]
 }
