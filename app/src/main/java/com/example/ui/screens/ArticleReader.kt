@@ -1270,24 +1270,7 @@ private fun DsGhostAction(
     modifier: Modifier = Modifier,
     testTag: String? = null
 ) {
-    val palette = LocalVibePalette.current
-    Box(
-        modifier = modifier
-            .then(if (testTag != null) Modifier.testTag(testTag) else Modifier)
-            .heightIn(min = 48.dp)
-            .clip(RoundedCornerShape(24.dp))
-            .background(palette.textPrimary.copy(alpha = 0.10f))
-            .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
-            .padding(horizontal = 20.dp, vertical = 12.dp),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(
-            text = text,
-            style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-            color = palette.textPrimary,
-            textAlign = androidx.compose.ui.text.style.TextAlign.Center
-        )
-    }
+    com.example.ui.ds.AppButton(text, onClick, modifier, com.example.ui.ds.AppButtonStyle.Secondary, tag = testTag, fullWidth = false)
 }
 
 /** Designed error scene for blocked sources: a calm ringed page glyph, no red "!". */

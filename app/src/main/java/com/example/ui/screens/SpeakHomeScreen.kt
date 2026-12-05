@@ -1420,16 +1420,7 @@ private fun SpeakPrimary(
     enabled: Boolean = true,
     testTag: String? = null
 ) {
-    Box(
-        modifier.fillMaxWidth().heightIn(min = 58.dp)
-            .then(if (testTag != null) Modifier.testTag(testTag) else Modifier)
-            .clip(RoundedCornerShape(29.dp))
-            .background(androidx.compose.ui.graphics.Color.White.copy(alpha = if (enabled) 1f else 0.38f))
-            .pressScale { if (enabled) onClick() },
-        contentAlignment = Alignment.Center
-    ) {
-        Text(text, style = androidx.compose.ui.text.TextStyle(fontSize = 17.sp, fontWeight = FontWeight.Bold), color = SpeakAccent.deep, modifier = Modifier.padding(horizontal = 20.dp))
-    }
+    com.example.ui.ds.AppButton(text, onClick, modifier, com.example.ui.ds.AppButtonStyle.Primary, enabled = enabled, tag = testTag, accent = SpeakAccent)
 }
 
 /** Glass pill for secondary actions. No outline. */
@@ -1440,16 +1431,7 @@ private fun SpeakSecondary(
     modifier: Modifier = Modifier,
     testTag: String? = null
 ) {
-    Box(
-        modifier.fillMaxWidth().heightIn(min = 52.dp)
-            .then(if (testTag != null) Modifier.testTag(testTag) else Modifier)
-            .clip(RoundedCornerShape(26.dp))
-            .background(com.example.ui.ds.Immersive.Glass)
-            .pressScale(onClick),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(text.trim(), style = androidx.compose.ui.text.TextStyle(fontSize = 16.sp, fontWeight = FontWeight.SemiBold), color = androidx.compose.ui.graphics.Color.White, modifier = Modifier.padding(horizontal = 20.dp))
-    }
+    com.example.ui.ds.AppButton(text.trim(), onClick, modifier, com.example.ui.ds.AppButtonStyle.Secondary, tag = testTag)
 }
 
 /** Small status chip, replaces the old gold pill. */
