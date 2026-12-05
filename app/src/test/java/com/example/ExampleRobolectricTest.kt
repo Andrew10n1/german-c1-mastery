@@ -3,6 +3,7 @@ package com.example
 import android.app.Application
 import android.content.Context
 import android.os.Looper
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.viewModelScope
@@ -911,11 +912,17 @@ class ExampleRobolectricTest {
     @Test
     fun `german prosody analyzer computes wpm filler count and C1 speech flow score correctly`() {
         val context = ApplicationProvider.getApplicationContext<Context>()
-        val controller = GermanSpeechRecognizerController(context)
+        // 5 Dec 2026: GermanSpeechRecognizerController holds Compose
+        // mutableStateOf fields, so constructing and driving it in the global
+        // snapshot leaves later compose tests in the same fork never idle
+        // (AppNotIdleException at setContent in DaylightLearningTest and
+        // DiktatScreenTest; same mechanism as the 2 Dec SpeechPipelineE2eTest
+        // fix). Controller use runs inside Snapshot.withMutableSnapshot.
+        val controller = Snapshot.withMutableSnapshot { GermanSpeechRecognizerController(context) }
 
         // 1. Fluent C1 Nominalstil sentence without fillers in ~5 seconds (13 words -> ~156 WPM)
         val fluentC1Speech = "Infolge thermischer Belastungsspitzen am Wechselrichter empfiehlt das Ingenieursteam eine temporäre Spitzenleistungsbegrenzung zwecks Gewährleistung."
-        controller.analyzeProsody(fluentC1Speech, customDurationSec = 6.0f)
+        Snapshot.withMutableSnapshot { controller.analyzeProsody(fluentC1Speech, customDurationSec = 6.0f) }
 
         val metricsFluent = controller.prosodyMetrics
         assertNotNull(metricsFluent)
@@ -927,7 +934,7 @@ class ExampleRobolectricTest {
 
         // 2. Hesitation markers are counted; legitimate discourse particles are not.
         val fillerSpeech = "Also, wir müssen ähm halt eigentlich das Auto drosseln, weil ähm der Motor kocht."
-        controller.analyzeProsody(fillerSpeech, customDurationSec = 7.0f)
+        Snapshot.withMutableSnapshot { controller.analyzeProsody(fillerSpeech, customDurationSec = 7.0f) }
 
         val metricsFiller = controller.prosodyMetrics
         assertNotNull(metricsFiller)
@@ -941,13 +948,17 @@ class ExampleRobolectricTest {
             metricsFiller.flowScorePercent!! < metricsFluent.flowScorePercent!!
         )
 
-        controller.analyzeProsody("Das war sehr, sehr präzise. Also, wir setzen den Vorschlag um.", customDurationSec = 5f)
+        Snapshot.withMutableSnapshot {
+            controller.analyzeProsody("Das war sehr, sehr präzise. Also, wir setzen den Vorschlag um.", customDurationSec = 5f)
+        }
         assertTrue(
             "Legitimate intensification and discourse markers are not hesitation fillers",
             requireNotNull(controller.prosodyMetrics).detectedFillers.isEmpty()
         )
 
-        controller.analyzeProsody("Also, also, wir sollten den Ablauf prüfen.", customDurationSec = 4f)
+        Snapshot.withMutableSnapshot {
+            controller.analyzeProsody("Also, also, wir sollten den Ablauf prüfen.", customDurationSec = 4f)
+        }
         assertEquals(listOf("also"), requireNotNull(controller.prosodyMetrics).detectedFillers)
     }
 
@@ -979,8 +990,10 @@ class ExampleRobolectricTest {
     @Test
     fun `prosody estimates duration without presenting estimated speed as measured`() {
         val context = ApplicationProvider.getApplicationContext<Context>()
-        val controller = GermanSpeechRecognizerController(context)
-        controller.analyzeProsody("Eine kurze spontane Antwort ohne Sprachgrenzen.")
+        val controller = Snapshot.withMutableSnapshot { GermanSpeechRecognizerController(context) }
+        Snapshot.withMutableSnapshot {
+            controller.analyzeProsody("Eine kurze spontane Antwort ohne Sprachgrenzen.")
+        }
 
         val metrics = requireNotNull(controller.prosodyMetrics)
         assertEquals(SpeechDurationSource.ESTIMATED_FROM_TRANSCRIPT, metrics.durationSource)
