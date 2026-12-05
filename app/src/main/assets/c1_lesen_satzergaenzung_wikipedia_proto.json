@@ -2281,6 +2281,1384 @@
    },
    "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
    "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp44",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "CULTURE_ARTS",
+   "titleDe": "Alterität: Anwendungsbereiche des Begriffs",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Das Andere oder Fremde ist immanenter Gegenstand der Kulturanthropologie. Der Begriff der Alterität wird häufig eingesetzt bei der Analyse von bestehenden Hegemonien und hierarchischen Machtverhältnissen etwa in Bezug auf Teilhabe und Distanz in multi-ethnischen Gesellschaften oder für kulturelle und sprachliche Fremdbilder. [1] Die in dem Begriff der Alterität enthaltene Differenz von Ich und Du, von Wir und Ihnen, des Eigenen und des Fremden, des Selbst und des Anderen, der Selbst- und Fremdwahrnehmung, der Nähe und Entferntheit findet im Feminismus (seit Simone de Beauvoirs „Das andere Geschlecht“), im Poststrukturalismus, im Postkolonialismus (Edward Said), in der interkulturellen Philosophie oder den Subaltern Studies (Gayatri Spivak) und anderen modernen Gesellschaftstheorien ihre Anwendung, um Differenzen sichtbar zu machen und in Frage zu stellen (Dekonstruktion von Identitäten). Inhaltlich geht es in der Sozialphilosophie und der Sozialpsychologie um Vorstellungswelten und Mentalitäten, um Bilder und Symbolwelten in ihrem jeweiligen sozialen und politischen Zusammenhang. Arbeitsfelder sind Sprache, Literatur und Kunst, religiöse Vorstellungen und Praktiken und Geschichtsbilder, aber auch Sitten und Bräuche, Konventionen und normierte Verhaltensweisen. In der Geschichtswissenschaft dient der Begriff der Alterität zur Charakterisierung der Fremdartigkeit des Historischen. [2] Alterität zur Kennzeichnung von kulturellen Unterschieden spielt auch bei Übersetzungen eine wichtige Rolle. [3] Alterität beschreibt hier im Vergleich zur Fremdheit eher objektive Differenzen.",
+   "pool": [
+    "Dabei geht es um soziale Wahrnehmung und die Konstruktion von Differenzen.",
+    "Dabei kann eine intensive Beschäftigung mit der Materie zu einem Übergang von der Fremdheit in eine größere Vertrautheit bewirken, die sogar eine bessere Charakterisierung der Unterschiede zur Folge haben kann.",
+    "Auch in der Germanistischen Mediävistik wird der Begriff der Alterität als Kategorie verwendet, um die Distanz im Denken heutiger Interpreten zu den Autoren der mittelalterlichen Welt zu kennzeichnen.",
+    "Es ist ein Gegenstand ohne Bewusstsein und Intentionalität.",
+    "Sie wird infolge individueller Erfahrungen und Selbstverortungen eines Menschen konstruiert."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp44_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 0,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Dabei geht es um soziale Wahrnehmung und die Konstruktion von Differenzen.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp44_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 2,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Auch in der Germanistischen Mediävistik wird der Begriff der Alterität als Kategorie verwendet, um die Distanz im Denken heutiger Interpreten zu den Autoren der mittelalterlichen Welt zu kennzeichnen.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp44_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 1,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Dabei kann eine intensive Beschäftigung mit der Materie zu einem Übergang von der Fremdheit in eine größere Vertrautheit bewirken, die sogar eine bessere Charakterisierung der Unterschiede zur Folge haben kann.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Alterität",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Alterität&oldid=272557675",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Alterität&action=history",
+    "revisionId": 272557675,
+    "revisionTimestamp": "2026-11-28T07:24:37Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Alterität“, Wikipedia (de), Version 272557675 vom 2026-11-28, https://de.wikipedia.org/w/index.php?title=Alterität&oldid=272557675 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp45",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "PSYCHOLOGY_SOCIETY",
+   "titleDe": "Altruismus: Unterscheidung zweier soziologisch relevanter Typen altruistischen Handelns",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Soweit es um diesen moralischen Altruismus geht, spricht man in der Soziologie von moralischem Handeln, eine besondere Form des normenorientierten Handelns, das sich an den Erwartungen der Mitmenschen orientiert und das ein Hauptgegenstand der soziologischen Untersuchungen ist. Ein normenorientiertes Handeln ist jedoch nicht mit altruistischem Handeln gleichzusetzen, denn es gibt auch die Norm, egoistisch zu handeln, vornehmlich im Wirtschaftsleben. In neuerer Zeit hat das Wort Altruismus in der Soziologie jedoch eine Wiederbelebung erfahren, und zwar durch den Einfluss der RC-Theorien. [1] Nicht mehr wie Comte versteht man darunter moralisches Handeln noch Handeln nach einer Norm, sondern Handlungen, die auf das Wohl anderer gerichtet sind, ohne dabei gesollt zu sein, also freiwilligen Charakter haben und aus Sympathie erfolgen. [2] Sen in seinem berühmten Aufsatz „Rational Fools“ zur Unterscheidung zweier, an anderen Menschen orientierten Typen des Handelns (other-regard) durchzuführen vorgeschlagen hat, zurück: Ego hat zwei Äpfel in der Hand: Einen großen und einen kleinen. [3] Nimmt jetzt Alter den großen Apfel und empört sich Ego darüber („Das tut man nicht“), so wurde eine Norm verletzt. Alter hat die Norm missachtet, indem er den großen Apfel nahm, und wird von Ego dafür mit einer beleidigten Miene abgestraft. Wenn jedoch Ego den großen Apfel freudig hingibt und gerne sich mit dem kleinen zufriedengibt, dann handelt es sich um eine Handlung, die aus sympathischem Altruismus erfolgt ist.",
+   "pool": [
+    "Sie können offen (jeder kann als Leistungsempfänger teilnehmen) oder geschlossen sein (Teilnehmer, die nicht selbst auch Leistungen erbringen, werden nicht akzeptiert).",
+    "Er bietet Alter an, einen der Äpfel zu wählen.",
+    "Allerdings erfolgt dabei die erhöhte Klarheit des Begriffs auf Kosten des Begriffsumfangs.",
+    "Diese Unterscheidung zwischen altruistischem und moralischem Handeln geht auf den „Apfel-Test“, den der Ökonom und RC-Theoretiker Amartya K.",
+    "Dabei hat sich jedoch die Bedeutung des Begriffs gewandelt."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp45_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 4,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Dabei hat sich jedoch die Bedeutung des Begriffs gewandelt.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp45_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 3,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Diese Unterscheidung zwischen altruistischem und moralischem Handeln geht auf den „Apfel-Test“, den der Ökonom und RC-Theoretiker Amartya K.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp45_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 1,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Er bietet Alter an, einen der Äpfel zu wählen.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Altruismus",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Altruismus&oldid=272420382",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Altruismus&action=history",
+    "revisionId": 272420382,
+    "revisionTimestamp": "2026-11-24T00:08:03Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Altruismus“, Wikipedia (de), Version 272420382 vom 2026-11-24, https://de.wikipedia.org/w/index.php?title=Altruismus&oldid=272420382 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp46",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "PSYCHOLOGY_SOCIETY",
+   "titleDe": "Ambiguitätstoleranz: Psychologie und Rollentheorie",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Laut Budner sowie MacDonald reagieren ambiguitätsintolerante Personen auf ambiguitive Reize mit psychischem Unwohlsein. Ambiguitätstolerante Personen hingegen tolerieren diese Reize nicht nur passiv, sondern haben sogar ein Bedürfnis danach. Das Inventar zur Messung der Ambiguitätstoleranz (IMA-40) unterscheidet faktorenanalytisch fünf Dimensionen der Ambiguitätstoleranz bzw. -intoleranz gegenüber unlösbar erscheinenden Problemen, sozialen Konflikten und Rollenstereotypien sowie des Elternbildes und der Offenheit für neue Erfahrungen (Erfahrungswissen). Ist bei einem Menschen die Ambiguitätstoleranz deutlich geschwächt bis nicht vorhanden, spricht man vom so genannten Ambiguitätstoleranz-Defizit-Syndrom (ATDS). [1] In der Kognitionspsychologie wird das Konstrukt der Ambiguitätstoleranz nicht als ein generelles Persönlichkeitsmerkmal, sondern mehr als ein inhaltliches oder bereichsspezifisches Konstrukt gesehen. [2] Aus der Toleranz gegenüber einer Ambivalenz kann nicht generell auf eine Toleranz gegenüber allen Gegensätzlichkeiten geschlossen werden. Das heißt, dass aus einer Toleranz von ambivalenten Gefühlen gegenüber Personen nicht unbedingt auch darauf geschlossen werden darf, dass ein Individuum auch tolerant gegenüber ambivalenten Logiken von Organisationsprinzipien ist. [3] Es wird jedoch vermutet, dass eine Übertragung der Toleranzen von verschiedenen Ambivalenzebenen erlernbar ist.",
+   "pool": [
+    "Dies werde beispielsweise daran deutlich, dass ältere Korankommentare mehrere Interpretationen nebeneinanderstellen, ohne eine davon als die „richtige“ darzustellen.",
+    "Sie tendieren in der Folge dazu, mit einfachen und unreflektierten Ideen oder Regelsystemen sowie einer lineareren Denkweise wieder Ordnung und Struktur in ihrem Umfeld herzustellen.",
+    "Dies betrifft zum Beispiel die Personalentwicklung von Führungskräften.",
+    "Dies betrifft beispielsweise Menschen, die, wenn Reize (Sinne und Empfindungen) nicht richtig gedeutet und durch adäquate Reaktionen beantwortet werden können, unreflektierte Ideen ohne Umsicht und geordnete Planung vorschnell in die Tat umsetzen.",
+    "Es ist hier mehr ein steuerndes Regulativ der Aufnahme-, Verarbeitungs- und Speicherungsprozesse von Informationen in widersprüchlichen Situationen, um logische Bewältigungsformen von Widersprüchen situationsadäquat einzusetzen."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp46_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 3,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Dies betrifft beispielsweise Menschen, die, wenn Reize (Sinne und Empfindungen) nicht richtig gedeutet und durch adäquate Reaktionen beantwortet werden können, unreflektierte Ideen ohne Umsicht und geordnete Planung vorschnell in die Tat umsetzen.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp46_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 4,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Es ist hier mehr ein steuerndes Regulativ der Aufnahme-, Verarbeitungs- und Speicherungsprozesse von Informationen in widersprüchlichen Situationen, um logische Bewältigungsformen von Widersprüchen situationsadäquat einzusetzen.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp46_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 2,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Dies betrifft zum Beispiel die Personalentwicklung von Führungskräften.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Ambiguitätstoleranz",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Ambiguitätstoleranz&oldid=268167789",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Ambiguitätstoleranz&action=history",
+    "revisionId": 268167789,
+    "revisionTimestamp": "2026-06-23T13:19:10Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Ambiguitätstoleranz“, Wikipedia (de), Version 268167789 vom 2026-06-23, https://de.wikipedia.org/w/index.php?title=Ambiguitätstoleranz&oldid=268167789 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp47",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "PSYCHOLOGY_SOCIETY",
+   "titleDe": "Anatomie der menschlichen Destruktivität: Adolf Hitler",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Das wohl bekannteste Kapitel von Fromms Werk ist die Studie Adolf Hitler, ein klinischer Fall von Nekrophilie. Fromm stützte sich dabei auf folgende Werke über Hitlers Kindheit und Jugend (schwerpunktmäßig auf das erste): [1] Allerdings gibt es zahlreiche Hinweise darauf, dass Hitler als Kind und Jugendlicher nie seinen kindlichen Narzissmus überwunden hat und lieber in einer Fantasiewelt lebte, als sich z. B. für die Realschule anzustrengen. Er scheiterte in der Realschule und interessierte sich noch mit 15 Jahren ausschließlich für Kriegsspiele mit anderen, meist jüngeren Jungen, bei denen er den Anführer spielen konnte; er entwickelte keine produktiven persönlichen Interessen. Seiner Leidenschaft für Karl-May-Romane hat er noch als Reichskanzler gefrönt. [2] Es war ihm unmöglich, seinen eigenen Anteil daran, vor allem seine Faulheit, zu erkennen. [3] Erst jetzt, in äußerster Not, bequemte er sich zu einer Arbeit, malte und verkaufte Kunstpostkarten. Im Obdachlosenheim entdeckte er sein einziges wirkliches Talent, die Demagogie.",
+   "pool": [
+    "Sein Scheitern in der Realschule wie auch später bei der Aufnahmeprüfung der Wiener Kunstakademie lastete Hitler ausschließlich einer ihm angeblich feindlich gesinnten Mitwelt an, der er dafür die unversöhnlichste Rache schwor.",
+    "So werden verschiedenste Phänomene, welche seitens ihrer zugrunde liegenden Ursachen nichts miteinander zu tun haben, mit demselben Begriff in Zusammenhang gebracht.",
+    "Er fand aber in den Berichten über Hitlers Kindheit letztlich keine Belege für das, was er in seiner theoretischen Hypothese eine inzestuöse Bindung an Tod und Zerstörung genannt hatte.",
+    "Er ließ sich weiterhin von seiner Mutter finanzieren und lebte als Dandy in den Tag hinein, bis das Geld alle war und er in die Obdachlosigkeit abrutschte.",
+    "Er postuliert einen neuen Charaktertyp, der kybernetische Charakter bzw. monozerebrale Mensch."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp47_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 2,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Er fand aber in den Berichten über Hitlers Kindheit letztlich keine Belege für das, was er in seiner theoretischen Hypothese eine inzestuöse Bindung an Tod und Zerstörung genannt hatte.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp47_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 0,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Sein Scheitern in der Realschule wie auch später bei der Aufnahmeprüfung der Wiener Kunstakademie lastete Hitler ausschließlich einer ihm angeblich feindlich gesinnten Mitwelt an, der er dafür die unversöhnlichste Rache schwor.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp47_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 3,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Er ließ sich weiterhin von seiner Mutter finanzieren und lebte als Dandy in den Tag hinein, bis das Geld alle war und er in die Obdachlosigkeit abrutschte.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Anatomie der menschlichen Destruktivität",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Anatomie_der_menschlichen_Destruktivität&oldid=271682029",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Anatomie_der_menschlichen_Destruktivität&action=history",
+    "revisionId": 271682029,
+    "revisionTimestamp": "2026-10-27T22:33:49Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Anatomie der menschlichen Destruktivität“, Wikipedia (de), Version 271682029 vom 2026-10-27, https://de.wikipedia.org/w/index.php?title=Anatomie_der_menschlichen_Destruktivität&oldid=271682029 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp48",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "BUSINESS_CORPORATE",
+   "titleDe": "Angebotspolitik: Grundlagen",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Die angebotsorientierte Wirtschaftspolitik geht wie in der klassischen Nationalökonomie davon aus, dass Produktion bzw. Angebot der Schlüssel zum wirtschaftlichen Wohlstand und dass Konsum bzw. Nachfrage daraus nur eine sekundäre Konsequenz sind. [1] Jean-Baptiste Say ist daher auch als „Vater der Angebotstheorie“ (im weiten Sinne) zu sehen. Das Ziel jeder Wirtschaftspolitik müsse ferner eine Verbesserung der Rahmenbedingungen (geringere Steuern, Abbau von Regulationen …) für Unternehmer sein. Denn dadurch würden sich die Renditeerwartungen der Unternehmen verbessern, was zu höheren Investitionen und mehr Arbeitsplätzen führe. Was moderne Angebotspolitik vom klassischen Liberalismus unterscheidet, ist, dass niedrige Steuern nicht mehr ideologisch, sondern ökonomisch begründet werden. [2] Das liberale Argument war, dass jeder Mensch ein Recht auf sich und sein Eigentum habe und eine Besteuerung daher unmoralisch und von fragwürdiger rechtlicher Grundlage sei. [3] So können, wenn Steuern gesenkt werden, Steuerpflichtige bei gleicher Arbeit mehr von ihrem Gehalt einbehalten („Mehr Netto vom Brutto“). Dadurch seien die Leistungsanreize höher und es würde daher härter gearbeitet und mehr gespart.",
+   "pool": [
+    "Diese Idee war schon früh im Say’schen Theorem formuliert worden: Jedes Angebot schafft sich seine Nachfrage selbst.",
+    "So lehnten klassische Liberale Steuern ab, weil sie den Staat kritisierten, wobei die Besteuerung die offensichtlichste Form des staatlichen Einflusses auf die Gesellschaft war.",
+    "Demgegenüber argumentierten Ökonomen der Angebotspolitik dafür, Steuern zu senken, weil dies über mehrere Zwischenschritte zu höherem Wirtschaftswachstum und somit zu mehr Wohlstand und Effizienz führen würde.",
+    "Sie würden vielmehr gespart, für Kapitalanlagen genutzt oder in Steuerparadiese überführt.",
+    "Es kam daraufhin zum Bruch der sozialliberalen Koalition."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp48_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 0,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Diese Idee war schon früh im Say’schen Theorem formuliert worden: Jedes Angebot schafft sich seine Nachfrage selbst.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp48_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 1,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „So lehnten klassische Liberale Steuern ab, weil sie den Staat kritisierten, wobei die Besteuerung die offensichtlichste Form des staatlichen Einflusses auf die Gesellschaft war.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp48_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 2,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Demgegenüber argumentierten Ökonomen der Angebotspolitik dafür, Steuern zu senken, weil dies über mehrere Zwischenschritte zu höherem Wirtschaftswachstum und somit zu mehr Wohlstand und Effizienz führen würde.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Angebotspolitik",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Angebotspolitik&oldid=270599727",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Angebotspolitik&action=history",
+    "revisionId": 270599727,
+    "revisionTimestamp": "2026-09-18T19:18:29Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Angebotspolitik“, Wikipedia (de), Version 270599727 vom 2026-09-18, https://de.wikipedia.org/w/index.php?title=Angebotspolitik&oldid=270599727 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp49",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "POLITICS_SOCIETY",
+   "titleDe": "Antisemitismus",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Als Antisemitismus werden heute alle pauschalen Formen von Judenhass, Judenfeindlichkeit oder Judenfeindschaft bezeichnet. Der Ausdruck entstand 1879 als Eigenbezeichnung deutscher Judenfeinde um den Journalisten Wilhelm Marr. [1] Vertreter und Anhänger des Antisemitismus werden „Antisemiten“ genannt. Etymologisch ist der Begriff eine Fehlprägung, da er sich vom Wort Semiten ableitet, das eine Sprachfamilie bezeichnet, zu der unter anderem Araber, Äthiopier und Malteser gerechnet werden. Gegen diese richtet sich der Antisemitismus aber nicht, sondern ausschließlich gegen Juden. Pauschale Judenfeindschaft hat eine rund 2500 Jahre lange Tradition, in der sich eine Vielzahl Bilder, Gerüchte, Klischees, Vorurteile, Ressentiments und Stereotypen von „dem“ oder „den“ Juden bildeten, überlagern und durchdringen. Anders als bei Fremdenfeindlichkeit werden sie mit angeblich unveränderlichen Eigenschaften von Juden begründet, oft auch ähnlich bezeichnet und dargestellt. [2] Jahrhundert als „Christus-“ oder „Gottesmörder“, ab dem Hochmittelalter als „Brunnenvergifter“, „Ritualmörder“ und heimliche „Verschwörer“, ab der frühen Neuzeit als „Wucherer“ oder „Parasiten“, „Ausbeuter“ und „Weltherrscher“. [3] Diese irrealen, fiktiven Trugbilder (Chimären), die das Judentum ideologisch für verschiedene Zwecke verzerren, haben sich bis heute als sehr stabil und anpassungsfähig erwiesen.",
+   "pool": [
+    "Er wurde nach dem Holocaust zum Sammelbegriff für alle Einstellungen und Verhaltensweisen, die Einzelpersonen oder Gruppen „den Juden“ zuordnen und ihnen negative Eigenschaften unterstellen, um die Abwertung, Ausgrenzung, Diskriminierung, Unterdrückung, Verfolgung, Vertreibung bis hin zur Vernichtung jüdischer Minderheiten (Völkermord) zu rechtfertigen.",
+    "Sie beinhaltet: (1.) Sensibilisierung zu Antisemitismus und der daraus entstehenden Gefahr für Amerika sowie größere Anerkennung des jüdisch-amerikanischen Erbes, (2.) Verbesserung der Sicherheit für jüdische Gemeinden, (3.) Bekämpfung antisemitischer Diskriminierung, (4.) Aufbau gemeinschaftsübergreifender Solidarität und gemeinsamer Aktionen gegen Hass.",
+    "So werden Juden immer wieder als besonders mächtige Verursacher aller möglichen negativen Fehlentwicklungen und menschengemachten Katastrophen dargestellt.",
+    "Auch danach wurden im Begriff „semitische Völker“ mitgehört.",
+    "So galten Juden ab der Antike als „Feinde der Menschheit“, ab dem 2."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp49_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 0,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Er wurde nach dem Holocaust zum Sammelbegriff für alle Einstellungen und Verhaltensweisen, die Einzelpersonen oder Gruppen „den Juden“ zuordnen und ihnen negative Eigenschaften unterstellen, um die Abwertung, Ausgrenzung, Diskriminierung, Unterdrückung, Verfolgung, Vertreibung bis hin zur Vernichtung jüdischer Minderheiten (Völkermord) zu rechtfertigen.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp49_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 4,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „So galten Juden ab der Antike als „Feinde der Menschheit“, ab dem 2.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp49_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 2,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „So werden Juden immer wieder als besonders mächtige Verursacher aller möglichen negativen Fehlentwicklungen und menschengemachten Katastrophen dargestellt.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Antisemitismus",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Antisemitismus&oldid=272606246",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Antisemitismus&action=history",
+    "revisionId": 272606246,
+    "revisionTimestamp": "2026-11-29T19:45:26Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Antisemitismus“, Wikipedia (de), Version 272606246 vom 2026-11-29, https://de.wikipedia.org/w/index.php?title=Antisemitismus&oldid=272606246 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp50",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "ACADEMIC_RESEARCH",
+   "titleDe": "Antisemitismusforschung: Negative Leitidee der Moderne",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Der Antisemitismusforscher Samuel Salzborn versteht den Antisemitismus nicht aus den Krisen der Moderne, sondern als deren „negative Leitidee“. Demnach habe die Aufklärung nicht nur das Versprechen gebracht, jedes Individuum könne zu einem freien, gleichen und sich selbst bestimmenden Subjekt werden, sondern gleichzeitig durch die Entzauberung der Welt (Max Weber) eine narzisstische Wunde gerissen: Mit der Überwindung eines allgemeinverbindlichen Glaubens an Gott sei der Mensch unmittelbar mit seiner eigenen Sterblichkeit konfrontiert, über die er sich durch keine von außen kommenden Sinnangebote mehr hinwegtrösten könne. Als neuer Gott sei die Natur bzw. die Naturwissenschaft inthronisiert worden, die es ermöglichte, die Wut über den eigenen Sinnverlust projektiv gegen die zu richten, die von der versprochenen Emanzipation am meisten zu profitieren schienen: die als Abstammungsgemeinschaft verstandenen Juden. [1] Antisemiten würden somit immer auch gegen die Gleichheit und Freiheit aller Menschen kämpfen. Der souveräne Rechtsstaat bedürfe zu deren Aufrechterhalten zudem stets der Geheimhaltung – ein Sicherheitsapparat, der all seine Informationen transparent offenlegt, kann nicht funktionieren. [2] Antisemiten würden sich weigern oder seien unfähig, abstrakt zu denken und konkret zu fühlen: Die Ursachen von Ungerechtigkeiten und Defiziten im unabgeschlossenen Projekt der Moderne würden sie nicht in abstrakten gesellschaftlichen Strukturen suchen, sondern in konkreten Personen, die „dahinter stecken“ würden und somit zu bekämpfen wären. [3] Davon ausgehend vertritt Salzborn die These, dass moderner Antisemitismus die „Unfähigkeit und Unwilligkeit ist, abstrakt zu denken und konkret zu fühlen“. Der Antisemitismus vertausche beides; das Denken solle konkret, das Fühlen jedoch abstrakt sein, wobei die „nicht ertragene Ambivalenz der Moderne auf das projiziert“ werde, was der Antisemit für jüdisch halte.",
+   "pool": [
+    "Sie behaupteten also einen unaufhebbaren, durch keine Geistesbildung oder soziale Veränderung überwindbaren Gegensatz zwischen Juden und allen übrigen Völkern bzw. konstruierten Rassen.",
+    "Sie würden mit dem gesamten Projekt der Moderne identifiziert und mit ihm zugleich verdammt.",
+    "Dabei wurde Antisemitismus zwar erstmals als Ausdruck gesellschaftlicher Interessen analysiert, dessen Entstehung jedoch fast ausschließlich als interessengebundene Manipulation des Bewusstseins erklärt.",
+    "Dieses notwendige Geheimnis des modernen Staates werde von den Antisemiten verschwörungstheoretisch gedeutet als Ansatzpunkt vermeintlich jüdischer Machenschaften, die sie hinter der Demokratie und ihren institutionellen Strukturen stets vermuteten.",
+    "Ihre eigenen Enttäuschungen, ihre Wut und Traurigkeit würden sie nicht konkret bei sich selbst in ihrer unvollständigen Auseinandersetzung mit den Ambivalenzen der modernen Welt verorten, sondern in Abstrakta wie dem Judentum, das an allem die Schuld trage."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp50_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 1,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Sie würden mit dem gesamten Projekt der Moderne identifiziert und mit ihm zugleich verdammt.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp50_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 3,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Dieses notwendige Geheimnis des modernen Staates werde von den Antisemiten verschwörungstheoretisch gedeutet als Ansatzpunkt vermeintlich jüdischer Machenschaften, die sie hinter der Demokratie und ihren institutionellen Strukturen stets vermuteten.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp50_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 4,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Ihre eigenen Enttäuschungen, ihre Wut und Traurigkeit würden sie nicht konkret bei sich selbst in ihrer unvollständigen Auseinandersetzung mit den Ambivalenzen der modernen Welt verorten, sondern in Abstrakta wie dem Judentum, das an allem die Schuld trage.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Antisemitismusforschung",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Antisemitismusforschung&oldid=272279873",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Antisemitismusforschung&action=history",
+    "revisionId": 272279873,
+    "revisionTimestamp": "2026-11-18T22:21:42Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Antisemitismusforschung“, Wikipedia (de), Version 272279873 vom 2026-11-18, https://de.wikipedia.org/w/index.php?title=Antisemitismusforschung&oldid=272279873 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp51",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "POLITICS_SOCIETY",
+   "titleDe": "Armut: Politische Strategien",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Die Einführung eines Aktivitätseinkommens («revenu universel d’activité» im Unterschied zum «Revenu d'inactivité» – französisch für Arbeitslosengeld – oder dem Revenu de solidarité active) soll mehr Bürgerschaftliches Engagement ermöglichen, den sozialen Zusammenhalt stärken und die Ideale von Gleichheit und Brüderlichkeit – (Liberté), égalité, fraternité – einlösen. In der Zivilgesellschaft wird auch ein Basiseinkommen für alle Bürger diskutiert, nachdem im September 2018 unter der Präsidentschaft von Emmanuel Macron ein umfangreicherer Plan zur Überwindung der Armut mit Bündelung der bisherigen Sozialleistungen in Frankreich vorgestellt worden war. Stark kritisiert werden jedoch Sanktionen für Arbeitslose, die Verpflichtung zur Arbeitssuche und wenn durch die Geldzahlung „miese Arbeit“ akzeptiert werden muss. In Frankreich leben rund 8,8 Millionen Menschen unterhalb der Armutsgrenze. Das in Frankreich geplante „Aktivitätseinkommen“ steht zwar allen Bürgern zu, ist jedoch kein bedingungslos an alle ausgezahltes Grundeinkommen (BGE). Der Sozialist Benoît Hamon hatte bei seiner Kandidatur ein Grundeinkommen für Geringverdiener geplant. Zu solchen umfassenden Strategien gehören unter anderem „kompensatorische“ Maßnahmen. [1] In armen Familien ist „die tägliche Auseinandersetzung mit wirtschaftlichen Problemen entwürdigend und Kräfte raubend“, und deshalb versäumen es Mütter und Väter, ihren Kindern eine Zukunftsperspektive zu erschließen. Durch Familienschulungen, Beratungen und so weiter wird versucht, die Defizite auszugleichen. Hauptziel der kompensatorischen Erziehung ist es, kognitive Fähigkeiten und schulische Leistungen der in Armut aufwachsenden Kinder zu fördern. [2] Kritiker der kompensatorischen Erziehung erheben den Vorwurf, dass das Kind der Mittelschicht hier als Vorbild genommen werde. [3] Das Arbeiterkind werde seiner Lebenswelt entfremdet.",
+   "pool": [
+    "Sie gehen von der Erkenntnis aus, dass Kinder in armen Familien wenige Bildungsanregungen erhalten.",
+    "Es werde versucht arme Kinder zu Mittelschichtskindern umzuerziehen.",
+    "Zudem widerspricht den Theorien die Tatsache, dass die Spanne zwischen Arm und Reich in marktwirtschaftlichen Gesellschaften größer ist als bei vielen traditionellen Wirtschaftsweisen.",
+    "So will man erreichen, dass die nächste Generation nicht arm bleibt.",
+    "Diese sehen als Grund für Armut und Unterentwicklung endogene Faktoren traditioneller Gesellschaften wie z."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp51_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 0,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Sie gehen von der Erkenntnis aus, dass Kinder in armen Familien wenige Bildungsanregungen erhalten.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp51_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 3,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „So will man erreichen, dass die nächste Generation nicht arm bleibt.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp51_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 1,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Es werde versucht arme Kinder zu Mittelschichtskindern umzuerziehen.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Armut",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Armut&oldid=272059132",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Armut&action=history",
+    "revisionId": 272059132,
+    "revisionTimestamp": "2026-11-10T23:10:19Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Armut“, Wikipedia (de), Version 272059132 vom 2026-11-10, https://de.wikipedia.org/w/index.php?title=Armut&oldid=272059132 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp52",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "POLITICS_SOCIETY",
+   "titleDe": "Arrow-Theorem: Beispiele",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Die Alternative B wird von allen fünf Personen strikt gegenüber C präferiert, erhält am Ende jedoch dieselbe Stimmenzahl (0) wie C. Condorcet-Methode: Jede Person legt ihre vollständige Präferenzordnung vor. Von zwei bewerteten Alternativen gilt diejenige als gesellschaftlich präferiert, die gegenüber der jeweils anderen von einer größeren Zahl an Individuen vorgezogen wird. Wir unterstellen folgende Präferenzstruktur: Beim Vergleich von A und B zeigt sich, dass A gesellschaftlich B überlegen ist (wird von Person 1 und 3 bevorzugt). [1] C ist wiederum besser als A (wird von Person 2 und 3 bevorzugt). Erneut handelt es sich offensichtlich nicht um eine Diktatur, sodass D erfüllt ist. Aus dem Verfahren, das auf einem paarweisen Vergleich basiert, wird auch deutlich, dass I erfüllt ist. Dasselbe gilt für P. Wenn jeder eine Alternative A strikt gegenüber B vorzöge, dann stellt der paarweise Vergleich auch sicher, dass A ceteris paribus gewiss B vorgezogen wird. [2] Im oben gewählten Beispiel ist bereits A besser als B, B besser als C, woraus nach der Transitivitätsvoraussetzung folgen müsste, dass A auch besser als C ist. [3] Damit ist die Relation intransitiv, was der Universalitätsannahme widerspricht.",
+   "pool": [
+    "Dies lässt die Position von xb unverändert, denn es steht in jeder individuellen Präferenzordnung ja entweder an erster Stelle oder an letzter.",
+    "Dies ist aber gerade nicht der Fall (Condorcet-Paradoxon).",
+    "Zugleich induziere R die Relationen P („ist strikt besser als“; Präferenz-Relation), wobei xjPxk genau dann, wenn xjRxk, aber nicht xkRxj, sowie I („ist gleich gut wie“; Indifferenzrelation), wobei xjIxk genau dann, wenn xjRxk und zugleich xkRxj.",
+    "Allerdings verletzt die beschriebene Methode die Universalitätsannahme U.",
+    "Zugleich ist B besser als C (wird von Person 1 und 2 bevorzugt)."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp52_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 4,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Zugleich ist B besser als C (wird von Person 1 und 2 bevorzugt).“"
+    },
+    {
+     "id": "lesen_t2_satz_wp52_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 3,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Allerdings verletzt die beschriebene Methode die Universalitätsannahme U.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp52_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 1,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Dies ist aber gerade nicht der Fall (Condorcet-Paradoxon).“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Arrow-Theorem",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Arrow-Theorem&oldid=257256192",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Arrow-Theorem&action=history",
+    "revisionId": 257256192,
+    "revisionTimestamp": "2025-06-22T11:00:57Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Arrow-Theorem“, Wikipedia (de), Version 257256192 vom 2025-06-22, https://de.wikipedia.org/w/index.php?title=Arrow-Theorem&oldid=257256192 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp53",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "ACADEMIC_RESEARCH",
+   "titleDe": "Attraktivitätsforschung: Bewertung von Schönheit",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Männer und Frauen weisen in ihren Schönheitsurteilen zwar gewisse Unterschiede auf (Frauen beispielsweise sind mit guten Noten etwas zurückhaltender als Männer, insbesondere, wenn es um Männergesichter geht), im großen Ganzen stimmen beide Geschlechter aber recht gut überein (genauso wie das auch unterschiedliche Altersgruppen oder auch soziale Schichten tun). Karl Grammer et al. identifizierten acht „Säulen“ der Schönheit: Jugendlichkeit, Symmetrie, Durchschnittlichkeit, Geschlechtshormonmarker, Körpergeruch, Bewegung, Hautfarbe und Haartextur. Alters- und geschlechtsspezifische Stereotype beeinflussen die Bewertung der Attraktivität. Für Frauen gilt, dass ihnen nach traditioneller, stereotyper Geschlechterrolle körperliche (sexuelle) Attraktivität zugeschrieben und das Weiblichkeits- sowie Schönheitsideal mit Jugendlichkeit gleichgesetzt wird. [1] Dieses verordnete und idealisierte Bild von Schönheit und Weiblichkeit, das viele Frauen schon in jüngeren Jahren als mangelhaft erfahren, wird mit zunehmendem Alter immer unausweichlicher für alle, wie Christina Schachtner belegt. „Je mehr sich die Geschichte einer Frau mit den Jahren in ihrem Gesicht und in ihrer Gestalt eingräbt, je unverwechselbarer sie wird, desto weniger entspricht sie dem propagierten Weiblichkeitsentwurf“, so Schachtner. [2] So werden beispielsweise Falten beim Mann nicht als unattraktiv bewertet. Mehr als die Hälfte der von der Gesellschaft für Marktforschung (GfK) befragten Männer meinen sogar, mit Falten attraktiver zu sein. [3] Das sagen von sich nur vier von zehn Frauen. Jede vierte weibliche Befragte bekundet ausdrücklich ihre Angst, älter und damit unattraktiv zu werden.",
+   "pool": [
+    "Auch die Tatsache, dass sich die Vermengung des Schönen mit dem Guten in allen Kulturen, Sprachen und Mythen nachweisen lässt, spricht gegen eine rein kulturelle Tradierung des Attraktivitätsstereotyps im Sinne von Sozialisation.",
+    "Demnach ist mehr als jeder zweite Mann der Ansicht, dass er mit zunehmendem Alter interessanter und besser aussehe.",
+    "Dies hat eine Benachteiligung älterer Frauen zur Folge, wie Ursula Lehr (Altersforscherin) aufzeigt.",
+    "Auch bei der Partnerwahl dominiert jugendliche, sexuelle Attraktivität als Bewertungskriterium der Frau, wie Ursula Richter in Studien festgestellt hat.",
+    "So gut die Wirkung des Attraktivitätsstereotyps dokumentiert ist, so wenig sind die Gründe erforscht, die zu der Gleichsetzung des Schönen mit dem Guten führen."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp53_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 3,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Auch bei der Partnerwahl dominiert jugendliche, sexuelle Attraktivität als Bewertungskriterium der Frau, wie Ursula Richter in Studien festgestellt hat.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp53_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 2,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Dies hat eine Benachteiligung älterer Frauen zur Folge, wie Ursula Lehr (Altersforscherin) aufzeigt.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp53_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 1,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Demnach ist mehr als jeder zweite Mann der Ansicht, dass er mit zunehmendem Alter interessanter und besser aussehe.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Attraktivitätsforschung",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Attraktivitätsforschung&oldid=263877469",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Attraktivitätsforschung&action=history",
+    "revisionId": 263877469,
+    "revisionTimestamp": "2026-02-01T10:08:11Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Attraktivitätsforschung“, Wikipedia (de), Version 263877469 vom 2026-02-01, https://de.wikipedia.org/w/index.php?title=Attraktivitätsforschung&oldid=263877469 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp54",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "ACADEMIC_RESEARCH",
+   "titleDe": "Attraktivitätsforschung: Wie wirkt sich Attraktivität im sozialen Kontext aus?",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Attraktiven Menschen werden in weitaus höherem Maß positive Eigenschaften wie zum Beispiel Gesundheit, Intelligenz oder gute Charaktereigenschaften zugeschrieben als weniger attraktiven. Offenbar neigen Menschen dazu, ästhetische („schön“) mit ethischen Kategorien („gut“) zu vermischen. Dieses sog. Attraktivitätsstereotyp führt dazu, dass schöne Menschen in praktisch allen Bereichen des gesellschaftlichen Lebens positiver behandelt werden. Hübsche Babys etwa werden schon in der Neugeborenenperiode anders behandelt als weniger hübsche Babys und hübsche Kinder bekommen in der Schule bessere Noten. Attraktive Erwachsene können vor Gericht mit milderen Strafen rechnen, treffen in Notlagen auf mehr Hilfsbereitschaft, und erhalten – wenn man das attraktivste mit dem am wenigsten attraktiven Drittel der Arbeitnehmer vergleicht – um ca. 10 Prozent höhere Gehälter. [1] Männer, die eine attraktive Lebenspartnerin haben, werden von Dritten günstiger eingeschätzt, als Männer mit einer weniger attraktiven Lebenspartnerin. [2] Eine entsprechende Sozialisation – wie sie von vielen Sozialwissenschaftlern als Erklärung angeführt wird – ist eher unwahrscheinlich, da sich das Attraktivitätsstereotyp bereits im Alter von sechs Monaten nachweisen lässt. [3] Die Suche nach den biologischen Wurzeln steckt jedoch noch in den Kinderschuhen.",
+   "pool": [
+    "Ihre eigene Attraktivität beurteilen Frauen ungünstiger als Männer, und junge Frauen werden bevorzugt sowie am sexuell attraktivsten bewertet, wie Studien belegen.",
+    "Auch die Tatsache, dass sich die Vermengung des Schönen mit dem Guten in allen Kulturen, Sprachen und Mythen nachweisen lässt, spricht gegen eine rein kulturelle Tradierung des Attraktivitätsstereotyps im Sinne von Sozialisation.",
+    "Auch ein Zusammenhang zwischen physischer Attraktivität und Wahlerfolg wird mittlerweile empirisch erforscht.",
+    "So gut die Wirkung des Attraktivitätsstereotyps dokumentiert ist, so wenig sind die Gründe erforscht, die zu der Gleichsetzung des Schönen mit dem Guten führen.",
+    "Sie wird von vielen Forschern als Zeichen von sog."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp54_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 2,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Auch ein Zusammenhang zwischen physischer Attraktivität und Wahlerfolg wird mittlerweile empirisch erforscht.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp54_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 3,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „So gut die Wirkung des Attraktivitätsstereotyps dokumentiert ist, so wenig sind die Gründe erforscht, die zu der Gleichsetzung des Schönen mit dem Guten führen.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp54_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 1,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Auch die Tatsache, dass sich die Vermengung des Schönen mit dem Guten in allen Kulturen, Sprachen und Mythen nachweisen lässt, spricht gegen eine rein kulturelle Tradierung des Attraktivitätsstereotyps im Sinne von Sozialisation.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Attraktivitätsforschung",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Attraktivitätsforschung&oldid=263877469",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Attraktivitätsforschung&action=history",
+    "revisionId": 263877469,
+    "revisionTimestamp": "2026-02-01T10:08:11Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Attraktivitätsforschung“, Wikipedia (de), Version 263877469 vom 2026-02-01, https://de.wikipedia.org/w/index.php?title=Attraktivitätsforschung&oldid=263877469 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp55",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "BUSINESS_CORPORATE",
+   "titleDe": "Ballastwasser: Ökologische Folgen",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Im Ballastwasser sind stets und unvermeidlich Organismen enthalten, die mit dem Wasser in die Ballasttanks gelangen. Viele sterben dort während der Fahrt (zum Beispiel aus Nahrungsmangel, wegen Änderungen der Wassertemperatur, unpassendem Salzgehalt, Dunkelheit in den Tanks oder Ähnlichem). Einige überleben und werden mit dem Ballastwasser aus dem Schiff abgelassen bzw. abgepumpt. So geraten sie in ein fremdes Ökosystem. Manche Organismen überleben dort; einigen von ihnen gelingt es auch, sich dort fortzupflanzen und auch ganzjährig zu überleben. [1] So verbreitete sich die asiatische Muschel Limnotherma protonei in großer Zahl an der süd- und nordamerikanischen Westküste. [2] Durch ihre massenhafte Vermehrung können Muscheln dieser Art auch Durchflüsse und Kraftwerksanlagen verstopfen. Zu den invasiven Arten gehören auch die Rippenquallen, die ins Kaspische Meer eingeschleppt wurden. Dort geht der Fischfang signifikant zurück, weil sie durch ihren hohen Planktonbedarf mit anderen dort ansässigen Meerestieren in Nahrungskonkurrenz lebt. [3] Auch einzellige Lebewesen wie die Rote Tide, die Giftstoffe produzieren, können zum Fischsterben und selbst zu Vergiftungen von Menschen durch Muscheln, in denen sich das Gift der Einzeller ansammelt, beitragen, wenn sie in fremde Küstengewässer verschleppt werden.",
+   "pool": [
+    "So können Mikroorganismen bis zu einer Größe von typischerweise 0,2 µm abgeschieden werden.",
+    "Sie hat dort keine natürlichen Feinde und wandert die Flüsse stromaufwärts.",
+    "Es legt fest, dass in Häfen (die oft an der Mündung von Flüssen ins Meer liegen), nur dann Ballastwasser abgegeben werden darf, wenn bestimmte Grenzwerte eingehalten werden.",
+    "Dies betrifft neben der Fischerei auch die gesamte Nahrungskette bis zum Stör, dem Produzenten des Kaviars.",
+    "Sie sind damit als Neozoen in das Ökosystem eingewandert."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp55_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 4,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Sie sind damit als Neozoen in das Ökosystem eingewandert.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp55_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 1,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Sie hat dort keine natürlichen Feinde und wandert die Flüsse stromaufwärts.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp55_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 3,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Dies betrifft neben der Fischerei auch die gesamte Nahrungskette bis zum Stör, dem Produzenten des Kaviars.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Ballastwasser",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Ballastwasser&oldid=269838280",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Ballastwasser&action=history",
+    "revisionId": 269838280,
+    "revisionTimestamp": "2026-08-20T19:21:26Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Ballastwasser“, Wikipedia (de), Version 269838280 vom 2026-08-20, https://de.wikipedia.org/w/index.php?title=Ballastwasser&oldid=269838280 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp56",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "BUSINESS_CORPORATE",
+   "titleDe": "Betriebssicherheitsmanagement: Krisenmanagement",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Ein Unternehmen kann über einen längeren Zeitraum erfolgreich operieren und gute Ergebnisse erzielen. Trotzdem kann es innerhalb eines Tages durch ein Ereignis in eine Krise stürzen. [1] Der Aufbau eines einfachen Krisenmanagementsystems fällt vielen Unternehmen schwer. Zunächst muss ein Unternehmen ein umfassendes Bewusstsein für mögliche Risiken und Krisen entwickeln. Vor allem müssen die Führungskräfte sensibilisiert und hinreichend ausgebildet werden. Schließlich wird eine schlagkräftige Aufbau- und Ablauforganisation sowie die Bereitstellung von Ressourcen benötigt. Gerade Betriebe, die der Störfall-Verordnung unterliegen, sind auf eine gerichtsfest dokumentierte Vorbereitung angewiesen. Primäres Ziel einer Krisenorganisation ist eine schnelle Krisenbewältigung beim eintretenden Ernstfall. [2] Dabei spielt die Personalauswahl eine wichtige Rolle. Wie sich ein Krisenstab zusammensetzt, hängt vor allem von der Struktur und Größe eines Unternehmens ab. Ein Krisenstab sollte so klein wie möglich und so ausbaufähig wie nötig sein. Für jedes Mitglied sollte außerdem ein Stellvertreter vorgesehen werden. Ein Krisenstab muss ad hoc handlungsfähig sein, sobald ein krisenhaftes Ereignis eintritt. Der Betriebssicherheitsmanager muss Geschäftsführer des Krisenstabs sein. [3] Ferner hat er die Mitglieder zu beraten und regelmäßig zu informieren. Seine Aufgabe ist auch die Ausstattung der Krisenstabsräume.",
+   "pool": [
+    "Deshalb ist es sinnvoll, in guten Zeiten einen geeigneten Krisenstab (KS) aufzustellen.",
+    "Er hat alles zu organisieren und einzuleiten, was für eine effektive Arbeit erforderlich ist.",
+    "Es besteht die Gefahr, dass die Krise außer Kontrolle gerät und der vitale Nerv des Unternehmens kritisch getroffen wird.",
+    "Daher ist eine der wichtigsten Aufgaben der Unternehmensleitung, Risiken zu erfassen, zu beurteilen und in der Folge durch geeignete Maßnahmen zu beeinflussen.",
+    "Es schafft Rechtssicherheit und ist ein nicht zu unterschätzender Wirtschaftsfaktor."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp56_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 2,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Es besteht die Gefahr, dass die Krise außer Kontrolle gerät und der vitale Nerv des Unternehmens kritisch getroffen wird.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp56_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 0,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Deshalb ist es sinnvoll, in guten Zeiten einen geeigneten Krisenstab (KS) aufzustellen.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp56_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 1,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Er hat alles zu organisieren und einzuleiten, was für eine effektive Arbeit erforderlich ist.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Betriebssicherheitsmanagement",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Betriebssicherheitsmanagement&oldid=256538262",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Betriebssicherheitsmanagement&action=history",
+    "revisionId": 256538262,
+    "revisionTimestamp": "2025-05-31T20:54:14Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Betriebssicherheitsmanagement“, Wikipedia (de), Version 256538262 vom 2025-05-31, https://de.wikipedia.org/w/index.php?title=Betriebssicherheitsmanagement&oldid=256538262 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp57",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "CULTURE_ARTS",
+   "titleDe": "Bio-basierter Kunststoff: Stärke und Stärkeblends",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Mit einem Marktanteil von etwa 80 Prozent bildet thermoplastische Stärke den derzeit wichtigsten und gebräuchlichsten Vertreter der biobasierten Kunststoffe. Die wichtigsten Pflanzen, die zur Gewinnung von Stärke genutzt werden, sind aktuell Mais, Weizen und Kartoffeln in Europa, Afrika und Nordamerika sowie Tapioka in Asien. Die Rohmasse wird von Beiprodukten wie Proteinen, Pflanzenölen und Pflanzenfasern gereinigt und entsprechend für die Nutzung vorbereitet. Reine Stärke besitzt die Eigenschaft Feuchtigkeit zu absorbieren und wird deshalb vor allem im Pharmabereich zur Erzeugung von Medikamentenkapselhüllen eingesetzt. [1] Um die leicht verfügbare Stärke auch thermoplastisch verarbeitbar zu machen, werden ihr natürliche Weichmacher und Plastifizierungsmittel wie Sorbit und Glycerin hinzugefügt. [2] Thermoplastische Stärke ist aufgrund ihrer für die Nutzung negativen Eigenschaft, Wasser aufzunehmen, im Regelfall nur eine der Komponenten, aus der moderne Produkte auf Stärkebasis hergestellt werden. Der zweite Grundbestandteil dieser Kunststoffblends besteht aus wasserabweisenden, biologisch abbaubaren Polymeren wie Polyester, Polyesteramiden, Polyurethanen oder Polyvinylalkohol. Ein Kunststoffblend setzt sich demnach aus der hydrophoben Polymerphase sowie der dispersen und hydrophilen Stärkephase zusammen. [3] Diese Erkenntnisse bildeten die Basis für die Weiterentwicklung und den schließlichen Durchbruch der Stärkekunststoffe (EP 0596437, EP 0799335).",
+   "pool": [
+    "Diese Zusatzstoffe ermöglichen durch variierbare Dosierung eine spezifische, dem Verwendungszweck entsprechend angepasste Veränderung der Materialeigenschaften der sogenannten thermoplastischen Stärke.",
+    "Dabei waren knapp 40 % der bio-basierten New Economy-Kunststoffe zudem biologisch abbaubar.",
+    "Damit ist die Industrie in der Lage, das Material kostengünstig und mittelfristig wettbewerbsfähig gegenüber Massenkunststoffen herzustellen.",
+    "Hier wurde sie allerdings von der Hartgelatine weitgehend verdrängt.",
+    "Während des Schmelzvorgangs im Extruder verbinden sich die wasserlösliche, disperse Stärkephase und die wasserunlösliche, kontinuierliche Kunststoffphase zu einem wasserfesten Stärkekunststoff."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp57_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 3,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Hier wurde sie allerdings von der Hartgelatine weitgehend verdrängt.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp57_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 0,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Diese Zusatzstoffe ermöglichen durch variierbare Dosierung eine spezifische, dem Verwendungszweck entsprechend angepasste Veränderung der Materialeigenschaften der sogenannten thermoplastischen Stärke.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp57_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 4,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Während des Schmelzvorgangs im Extruder verbinden sich die wasserlösliche, disperse Stärkephase und die wasserunlösliche, kontinuierliche Kunststoffphase zu einem wasserfesten Stärkekunststoff.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Bio-basierter Kunststoff",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Bio-basierter_Kunststoff&oldid=270831710",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Bio-basierter_Kunststoff&action=history",
+    "revisionId": 270831710,
+    "revisionTimestamp": "2026-09-27T17:22:56Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Bio-basierter Kunststoff“, Wikipedia (de), Version 270831710 vom 2026-09-27, https://de.wikipedia.org/w/index.php?title=Bio-basierter_Kunststoff&oldid=270831710 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp58",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "ENVIRONMENT_URBAN",
+   "titleDe": "Biotonne: Sammelsysteme",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "„Zur Bioabfallsammlung soll ein möglichst dicht schließender Behälter und keine unkontrolliert belüftete Biotonne verwendet werden. Damit wird die Anlockung wie auch die Zutrittsmöglichkeit von Fliegen verringert. Eine offene Belüftung verstärkt den Fliegenanflug, während sich die damit angestrebte Geruchsminimierung nicht nachweisen ließ. Daher sollten die Behälterdeckel ständig geschlossen und der Behälterrand möglichst sauber gehalten werden.“ Bei dem antibakteriell beschichteten Behälter wird der Wirkstoff Triclosan direkt bei der Behälterproduktion dem Kunststoffgranulat beigemischt und wandert während der gesamten Lebensdauer des Behälters an die Kunststoffoberfläche. Dort soll er die Anhaftung von Bakterien und Pilzen verhindern. [1] Außerdem sollte nach Ansicht des Bundesinstituts für Risikobewertung (BfR) die Substanz aufgrund der offenen Fragen hinsichtlich der Resistenzentwicklung ausschließlich als Desinfektionsmittel im medizinischen/tiermedizinischen Bereich eingesetzt und nicht als Additiv für Gebrauchsgegenstände zugelassen werden. Der Behälter mit dichtschließendem Bio-Filterdeckel hat sich in der Praxis bewährt. Mit seiner umlaufenden Gummidichtung schließt er den Behälter ab und hält Fliegen und Maden fern. Im Kernstück des Filterdeckels, dem Biofilter, bauen Mikroorganismen im Filtermaterial Geruchsstoffe ab. [2] Das Filtermaterial auf Basis von Kokosfasern muss nur alle zwei Jahre gewechselt werden. [3] Mit dieser Behältertechnologie soll ermöglicht werden, das Abfuhrintervall ohne Hygiene- und Akzeptanzeinbußen auf einen mindestens 14-täglichen Rhythmus zu strecken oder ein modernes Behältersystem mit Transponder einzusetzen, um nach Anzahl der Behälterleerungen abzurechnen.",
+   "pool": [
+    "Es wird nach dem Austausch über die Biotonne entsorgt.",
+    "Hier kommt man zu dem Schluss, dass die getrennte Sammlung von Bioabfällen ein Garant für hochwertige Komposte ist, die als Produkte vermarktet werden.",
+    "Er wirkt jedoch nur dort, wo der Bioabfall an den Innenwandungen Kontakt zum Behälter hat.",
+    "Gleichzeitig werden durch die Feuchtigkeit in der Biotonne Schimmelpilzsporen im Wasserfilm gebunden, damit wird die Ausbreitung gesundheitsgefährdender Sporen gebremst.",
+    "Damit waren ca. 47 % der Bevölkerung in der Bundesrepublik Deutschland an eine Bioabfallerfassung mit Biotonnen angeschlossen."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp58_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 2,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Er wirkt jedoch nur dort, wo der Bioabfall an den Innenwandungen Kontakt zum Behälter hat.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp58_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 3,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Gleichzeitig werden durch die Feuchtigkeit in der Biotonne Schimmelpilzsporen im Wasserfilm gebunden, damit wird die Ausbreitung gesundheitsgefährdender Sporen gebremst.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp58_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 0,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Es wird nach dem Austausch über die Biotonne entsorgt.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Biotonne",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Biotonne&oldid=269408597",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Biotonne&action=history",
+    "revisionId": 269408597,
+    "revisionTimestamp": "2026-08-06T02:09:55Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Biotonne“, Wikipedia (de), Version 269408597 vom 2026-08-06, https://de.wikipedia.org/w/index.php?title=Biotonne&oldid=269408597 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp59",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "SCIENCE_TECHNOLOGY",
+   "titleDe": "Computervermittelte Kommunikation: Ersatz für nonverbale Kommunikation",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Die direkte Kommunikation besteht nicht nur aus den ausgetauschten verbalen Nachrichten, sondern auch aus einer Fülle verschiedener nonverbaler Übermittlungen, die den Kommunikationspartnern wichtige Informationen über die Befindlichkeit, die momentane Situation oder das Auszudrückende liefern. Auf Basis dieser Zusatzinformationen können dann weitere Entscheidungen getroffen werden, die auf den Verlauf der Unterhaltung Einfluss nehmen. Durch den Wegfall dieses nonverbalen Teils der Kommunikation, wie etwa das Aussehen, Alter, Geschlecht und so weiter, fehlt dem Benutzer ein wichtiger Teil der direkten Kommunikation. Da jedoch dieser nonverbale Teil der Kommunikation oft sehr entscheidend für den Verlauf eines Gesprächs ist, haben sich verschiedene Ersatzmechanismen gebildet. Ein weit verbreiteter Ersatz für den verbalen Ausdruck der eigenen Befindlichkeit sind die sogenannten Emoticons. Ein weiteres, verbreitetes und auf Text basierendes Ausdrucksmittel ist die ASCII-Art (englisch: American Standard Code for Information Interchange). [1] ASCII-Art ist generell aufwendiger als Emoticons. [2] Um das Fehlen von paraverbalen Botschaften, wie es sie bei der Face-to-Face-Kommunikation gibt, zu kompensieren und um ihre Botschaften zu unterstreichen, bedienen sich die Internetnutzer Sound- und Aktionswörter. [3] Typische Soundwörter sind „*argh*“ oder „*hmpf*“ für Ärger, „hihihi“ für Kichern oder auch „BOOM!“ für Erschrecken (aus dem englischen Sprachraum).",
+   "pool": [
+    "Deshalb ist sie auch nicht so geläufig oder wird nur als Signatur genommen.",
+    "Dies können in Anlehnung an die Comic-Sprache lautmalerische Ausdrücke sein oder sogenannte Inflektive, die ohne notwendig lautmalerischen Charakter Gestik, Mimik oder andere (Ausdrucks-)Handlungen in sprachlicher Kurzform verbalisieren.",
+    "Insbesondere die Zuschreibung sozialer Präsenz wird durch die Bedienungskompetenz beeinflusst: Personen mit mehr Medienerfahrung stufen die computervermittelte Kommunikation als lebendiger und reichhaltiger ein und nutzen diese auch in stärkerem Maße.",
+    "Es zeigt sich hier schon ein großer Unterschied zur direkten Kommunikation, nämlich die theoretisch unbegrenzte Anzahl von Benutzern.",
+    "Dabei wird aus einer bestimmten Anordnung alphanumerischer Zeichen ein Symbol oder ein Bild dargestellt."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp59_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 4,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Dabei wird aus einer bestimmten Anordnung alphanumerischer Zeichen ein Symbol oder ein Bild dargestellt.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp59_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 0,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Deshalb ist sie auch nicht so geläufig oder wird nur als Signatur genommen.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp59_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 1,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Dies können in Anlehnung an die Comic-Sprache lautmalerische Ausdrücke sein oder sogenannte Inflektive, die ohne notwendig lautmalerischen Charakter Gestik, Mimik oder andere (Ausdrucks-)Handlungen in sprachlicher Kurzform verbalisieren.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Computervermittelte Kommunikation",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Computervermittelte_Kommunikation&oldid=268257158",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Computervermittelte_Kommunikation&action=history",
+    "revisionId": 268257158,
+    "revisionTimestamp": "2026-06-27T02:28:53Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Computervermittelte Kommunikation“, Wikipedia (de), Version 268257158 vom 2026-06-27, https://de.wikipedia.org/w/index.php?title=Computervermittelte_Kommunikation&oldid=268257158 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp60",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "SCIENCE_TECHNOLOGY",
+   "titleDe": "Computervermittelte Kommunikation: Auswirkungen der Anonymität",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Auch Angriffe auf die eigene Person werden als nicht so verletzend empfunden (vergleiche Döring, 1994). Die größere Offenheit bedeutet für Mantovani (1994) jedoch nicht, dass die Anonymität zu einer Abschwächung der sozialen Normen und zu einer Deindividualisierung führen muss. Das Soziale besteht nämlich nicht nur außerhalb eines Menschen, sondern auch im Menschen und ist auch dann aktiv, wenn die Person vor einem Computer sitzt. Eine Verhaltensweise, die durch den Abstand und die Anonymität entsteht, ist das sogenannte „gender switching“. In der computervermittelten Kommunikation ist es häufig einfach, in die Rolle des anderen Geschlechts zu schlüpfen, die Reaktionen zu erfahren und darauf zu reagieren. Auch anderweitig kann die Identität leicht gewechselt werden. Sehr oft kann dieses Verhalten bei MUD-Spielern gefunden werden. Die große Distanz und die damit verbundene verstärkte Kontrolle über die Kommunikation ermöglicht auch schüchternen und unsicheren Benutzern ein gewünschtes Gespräch aufzubauen beziehungsweise ernstgemeinte Antworten auf gestellte Fragen zu erhalten. Das Verhalten kann aber durchaus auch negativ beeinflusst werden. [1] Aus der eigenen Sicherheit heraus steigt das Aggressivitätspotential, das sich zum Beispiel in heftigen Wortgefechten widerspiegelt, besser bekannt als Flaming. [2] Momentane Meinungen und Standpunkte werden viel schneller verfasst und versendet. Durch die asynchrone Form der Kommunikation entstehen auch große Mengen an unnötigen Informationen und Nachrichten, da zum Beispiel Fragen gestellt werden, die sich mit der kurz darauf folgenden Nachricht von selbst geklärt hätten. [3] Durch das Fehlen der nonverbalen Kommunikation ist es dem Gegenüber oft gar nicht möglich, eine Aussage richtig zu deuten. Sarkastische oder ironische Nachrichten können eventuell nur mit Hilfe der vorher erwähnten Emoticons als solche identifiziert werden.",
+   "pool": [
+    "Auch Missverständnisse treten durch nicht so wortgewandte Ausdrucksweise der Benutzer häufiger auf.",
+    "Es wird dabei das Internet zur Tarnung verwendet, um andere gezielt anzugreifen.",
+    "Dies führt zu Reaktionen, die bei einer direkten Kommunikation gar nicht oder nur selten auftreten.",
+    "Es wird hier versucht, den Begriff anhand der häufig zugrunde liegenden Eigenschaften und Merkmale zu definieren.",
+    "Somit kann man mit wenig Aufwand eine Vielzahl von Menschen erreichen und erspart sich das Drucken und Versenden von Werbesendungen über die Post."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp60_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 2,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Dies führt zu Reaktionen, die bei einer direkten Kommunikation gar nicht oder nur selten auftreten.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp60_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 1,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Es wird dabei das Internet zur Tarnung verwendet, um andere gezielt anzugreifen.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp60_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 0,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Auch Missverständnisse treten durch nicht so wortgewandte Ausdrucksweise der Benutzer häufiger auf.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Computervermittelte Kommunikation",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Computervermittelte_Kommunikation&oldid=268257158",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Computervermittelte_Kommunikation&action=history",
+    "revisionId": 268257158,
+    "revisionTimestamp": "2026-06-27T02:28:53Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Computervermittelte Kommunikation“, Wikipedia (de), Version 268257158 vom 2026-06-27, https://de.wikipedia.org/w/index.php?title=Computervermittelte_Kommunikation&oldid=268257158 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp61",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "SCIENCE_TECHNOLOGY",
+   "titleDe": "Computervermittelte Kommunikation: Persönlichkeitsmerkmale",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Das Ergebnis zeigt also, dass nicht von einer Vereinsamung der Benutzer gesprochen werden kann, sondern eine Ausweitung der Kontakte durch die CVK stattfindet. Eine Studie von Döring sollte detailliertere Aufschlüsse geben. Die 332 Probanden bestanden aus 96 % Männern im Alter zwischen 20 und 30 Jahren. Fast zwei Drittel verfügten über eine höhere Bildung und arbeiteten im Bereich der Informationstechnik. Beantwortet wurde eine standardisierte Befragung, die sowohl in gedruckter Form als auch in 15 verschiedenen Newsgroups verteilt wurde. Die Hypothese, dass Netznutzer besonders isoliert und einsam wären konnte nicht bestätigt werden. Die Benutzer waren gut sozial integriert, 43 % von ihnen führte eine feste Beziehung. [1] Die oft behauptete Aussage, dass die persönlichen Kontakte durch die Netzkontakte abnehmen würden, konnte nicht belegt werden. Vielmehr zeigte sich, dass es eher zu einer Erweiterung der Kontakte kam. [2] In der Frage, ob Netznutzung zu immer mehr Netznutzung führt, hat sich herausgestellt, dass nach einer anfänglichen Euphorie, hervorgerufen durch zum Beispiel den Erstzugang zum Internet oder Verbesserung der Verbindung, die Nutzungsdauer wieder abnimmt. [3] Da die CVK als eine Erweiterung der alltäglichen Aktivitäten zu sehen ist und zum Beispiel auch für geschäftliche Tätigkeiten benutzt wird, kann in diesem Zusammenhang auch nicht von einer Flucht aus der Realität gesprochen werden.",
+   "pool": [
+    "Außerdem wurde die Kommunikation über das Netz hauptsächlich mit Personen geführt, mit denen auch direkt kommuniziert wurde.",
+    "Es gibt unterschiedliche Formen von Blogs, wie beispielsweise den Wahlblog (bei Wahlen), den Fotoblog (Fotografien), den Corporate Blog (offizieller Blog eines Unternehmens) und den Videoblog (enthält Videosequenzen).",
+    "Es gibt jedoch auch andere Ansätze der Unterscheidung, z.",
+    "Auch bei MUD-Spielern und langjährigen Netznutzern konnte keine Reduktion der Kontakte festgestellt werden.",
+    "Es stellt sich dann eine relativ konstante Nutzungsdauer ein."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp61_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 3,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Auch bei MUD-Spielern und langjährigen Netznutzern konnte keine Reduktion der Kontakte festgestellt werden.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp61_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 0,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Außerdem wurde die Kommunikation über das Netz hauptsächlich mit Personen geführt, mit denen auch direkt kommuniziert wurde.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp61_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 4,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Es stellt sich dann eine relativ konstante Nutzungsdauer ein.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Computervermittelte Kommunikation",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Computervermittelte_Kommunikation&oldid=268257158",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Computervermittelte_Kommunikation&action=history",
+    "revisionId": 268257158,
+    "revisionTimestamp": "2026-06-27T02:28:53Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Computervermittelte Kommunikation“, Wikipedia (de), Version 268257158 vom 2026-06-27, https://de.wikipedia.org/w/index.php?title=Computervermittelte_Kommunikation&oldid=268257158 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp62",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "LEGAL_ADMINISTRATIVE",
+   "titleDe": "Daseinsvorsorge: Daseinsvorsorge als Rechtsbegriff",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Der in der öffentlichen Verwaltungspraxis häufig verwendete Begriff der Daseinsvorsorge ist juristisch ein unbestimmter Rechtsbegriff. Er wird in Gesetzen häufig verwendet, ohne dass dort sein Inhalt näher definiert wird. Im Vertrag zur Gründung der Europäischen Gemeinschaft wird in Anlehnung an den französischen Begriff der services publics in Art. 86 Abs. 2 EGV von „Dienstleistungen von allgemeinem wirtschaftlichen Interesse“ gesprochen. [1] Allerdings sind die Begriffe inhaltlich nicht vollkommen deckungsgleich. [2] Vertraglich verankert wurde die Daseinsvorsorge auf europäischer Ebene mit dem Vertrag von Lissabon in den in § 14 AEUV geregelten „Diensten von allgemeinem wirtschaftlichen Interesse“. Rechtliche Grundlage der Daseinsvorsorge ist in Deutschland die Garantie der kommunalen Selbstverwaltung nach Art. 28 Abs. 2 GG. Das GG vermeidet den Begriff Daseinsvorsorge, sondern umschreibt ihn als „alle Angelegenheiten der örtlichen Gemeinschaft.“ Darunter versteht das BVerfG diejenigen „Bedürfnisse und Interessen, die in der örtlichen Gemeinschaft wurzeln oder auf sie einen spezifischen Bezug haben“. Das Grundgesetz gibt keine umfassende staatliche Verpflichtung zur Sicherstellung der Daseinsvorsorge vor, sondern lediglich Mindeststandards und Rahmenbedingungen, darunter das Sozialstaatsprinzip; die Daseinsvorsorge ist weitgehend durch einfachgesetzliche Regelungen normiert. Was letztlich zum Inhalt der Daseinsvorsorge wird, muss jede Kommune im Rahmen der Selbstverwaltung für sich entscheiden. [3] Bei der einen Kommune gehört das Messe- und Ausstellungswesen somit zur Daseinsvorsorge, bei den anderen nicht. Daseinsvorsorge ist also keineswegs bundeseinheitlich regelbar. In § 2 Abs. 2 Nr. 1 Raumordnungsgesetz wird bestimmt, dass in Deutschland ausgeglichene soziale, infrastrukturelle, wirtschaftliche, ökologische und kulturelle Verhältnisse anzustreben sind. Hierbei ist die „nachhaltige Daseinsvorsorge zu sichern“.",
+   "pool": [
+    "Auch im Zuge der fortschreitenden Europäisierung des Wirtschaftsrechts, die zunehmend die öffentliche Ausschreibung bisheriger kommunaler Aufgaben vorsieht, sehen selbst die Kommunen und Vertreter der Kommunalwirtschaft die Aufgabe der Kommunalwirtschaft schrumpfen.",
+    "Auch die EU-Kommission hat den unbestimmten Rechtsbegriff in ihr Vokabular übernommen und definiert ihn als „marktbezogene oder nichtmarktbezogene Tätigkeiten, die im Interesse der Allgemeinheit erbracht und daher von den Behörden mit spezifischen Gemeinwohlverpflichtungen verknüpft werden“.",
+    "Dazu zählt als Teil der Leistungsverwaltung die Bereitstellung von öffentlichen Einrichtungen für die Allgemeinheit, also Verkehrs- und Beförderungswesen, Gas-, Wasser- und Elektrizitätsversorgung, Müllabfuhr, Abwasserbeseitigung, Bildungs- und Kultureinrichtungen, Krankenhäuser, Friedhöfe, Schwimmbäder, Feuerwehr usw. (Infrastruktur).",
+    "Diese werden vage definiert als „marktbezogene Tätigkeiten, die im Interesse der Allgemeinheit erbracht und daher von den Mitgliedstaaten mit besonderen Gemeinwohlverpflichtungen verbunden werden.“ Darunter werden überwiegend die Bereiche der Daseinsvorsorge verstanden.",
+    "Während eine Kommune Messestandort ist, sind viele andere Kommunen hingegen kein Messestandort."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp62_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 3,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Diese werden vage definiert als „marktbezogene Tätigkeiten, die im Interesse der Allgemeinheit erbracht und daher von den Mitgliedstaaten mit besonderen Gemeinwohlverpflichtungen verbunden werden.“ Darunter werden überwiegend die Bereiche der Daseinsvorsorge verstanden.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp62_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 1,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Auch die EU-Kommission hat den unbestimmten Rechtsbegriff in ihr Vokabular übernommen und definiert ihn als „marktbezogene oder nichtmarktbezogene Tätigkeiten, die im Interesse der Allgemeinheit erbracht und daher von den Behörden mit spezifischen Gemeinwohlverpflichtungen verknüpft werden“.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp62_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 4,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Während eine Kommune Messestandort ist, sind viele andere Kommunen hingegen kein Messestandort.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Daseinsvorsorge",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Daseinsvorsorge&oldid=266612939",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Daseinsvorsorge&action=history",
+    "revisionId": 266612939,
+    "revisionTimestamp": "2026-04-30T08:56:04Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Daseinsvorsorge“, Wikipedia (de), Version 266612939 vom 2026-04-30, https://de.wikipedia.org/w/index.php?title=Daseinsvorsorge&oldid=266612939 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp63",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "LEGAL_ADMINISTRATIVE",
+   "titleDe": "Daseinsvorsorge: Daseinsvorsorge und Kommunalwirtschaft heute",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Im Rahmen einer Debatte über Privatisierungen wird der Begriff teilweise polarisierend aufgefasst. Wer eher etatistisch denkend den Staat in erster Linie als „Gewährleistungsstaat“ ansieht, neigt dazu, dem Begriff eine besondere und wichtige Rolle einzuräumen. Liberale Politiker halten das Ende der Daseinsvorsorge für gekommen. Jedenfalls ist zu beobachten, dass viele ehemals von Staats- bzw. Gemeindemonopolen wahrgenommene Betätigungen der Daseinsvorsorge heute mit privaten Anbietern konkurrieren müssen bzw., dass die traditionellen Leistungen der Daseinsvorsorge heute auch von Privaten wahrgenommen werden. [1] Staatliche Daseinsvorsorge kann jedoch auch privatwirtschaftlich organisiert werden. In großer Analogie zum „starken Staat“ im Ordnungssystem der Sozialen Marktwirtschaft beschränkt sich der Gewährleistungsstaat in diesem Fall auf die Setzung von Rahmenbedingungen, hier Vertragszielen, und überlässt die Umsetzung der privaten Initiative. Eine solche gemischtwirtschaftliche Zusammenarbeit wird auch als Öffentlich-Private Partnerschaft bezeichnet. [2] Kommunen können vom Fachwissen, der Finanzkraft und der Effizienz des privaten Partners profitieren. Auf der anderen Seite birgt eine ÖPP auch Risiken. [3] Außerdem können bestimmte Fördermittel wegfallen, die Kommunen zur Erfüllung von Aufgaben innerhalb der Daseinsvorsorge benötigen.",
+   "pool": [
+    "Auch im Zuge der fortschreitenden Europäisierung des Wirtschaftsrechts, die zunehmend die öffentliche Ausschreibung bisheriger kommunaler Aufgaben vorsieht, sehen selbst die Kommunen und Vertreter der Kommunalwirtschaft die Aufgabe der Kommunalwirtschaft schrumpfen.",
+    "Diese ist zumeist auf langfristige Dauer angelegt und verspricht eine bessere Nutzung von Ressourcen.",
+    "So können sich die Rahmenbedingungen während der Laufzeit eines ÖPP-Vertrags zum Ungunsten der Kommune verändern oder die Finanzierungskosten erhöhen.",
+    "Auch die EU-Kommission hat den unbestimmten Rechtsbegriff in ihr Vokabular übernommen und definiert ihn als „marktbezogene oder nichtmarktbezogene Tätigkeiten, die im Interesse der Allgemeinheit erbracht und daher von den Behörden mit spezifischen Gemeinwohlverpflichtungen verknüpft werden“.",
+    "Diese werden vage definiert als „marktbezogene Tätigkeiten, die im Interesse der Allgemeinheit erbracht und daher von den Mitgliedstaaten mit besonderen Gemeinwohlverpflichtungen verbunden werden.“ Darunter werden überwiegend die Bereiche der Daseinsvorsorge verstanden."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp63_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 0,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Auch im Zuge der fortschreitenden Europäisierung des Wirtschaftsrechts, die zunehmend die öffentliche Ausschreibung bisheriger kommunaler Aufgaben vorsieht, sehen selbst die Kommunen und Vertreter der Kommunalwirtschaft die Aufgabe der Kommunalwirtschaft schrumpfen.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp63_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 1,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Diese ist zumeist auf langfristige Dauer angelegt und verspricht eine bessere Nutzung von Ressourcen.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp63_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 2,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „So können sich die Rahmenbedingungen während der Laufzeit eines ÖPP-Vertrags zum Ungunsten der Kommune verändern oder die Finanzierungskosten erhöhen.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Daseinsvorsorge",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Daseinsvorsorge&oldid=266612939",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Daseinsvorsorge&action=history",
+    "revisionId": 266612939,
+    "revisionTimestamp": "2026-04-30T08:56:04Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Daseinsvorsorge“, Wikipedia (de), Version 266612939 vom 2026-04-30, https://de.wikipedia.org/w/index.php?title=Daseinsvorsorge&oldid=266612939 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp64",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "LEGAL_ADMINISTRATIVE",
+   "titleDe": "Erklärung: Arten",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Die Erklärung setzt sich zusammen aus dem Explanandum (das zu Erklärende), also einem Sachverhalt, der bzw. einem Phänomen, das zu erklären ist, und seinem Explanans (der Erklärung), also dem, was der Erklärung dient. Die eigentliche Erklärung ist also das Explanans. Eine Erklärung geht immer von einem konkret beschriebenen Phänomen aus, dem Explanandum. [1] Erklärungen durch einen Verweis auf die Ursache des Explanandums, also Kausalerklärungen, entsprechen dem normalen und zumeist gebrauchten Begriff der Erklärung. Funktionale Erklärungen sind dagegen Erklärungen, die ihr Explanandum nicht dadurch verständlich machen, dass sie irgendwelche Ursachen zur Sprache bringen, die zu dem betreffenden Explanandum führen. Vielmehr bringen funktionale Erklärungen die Notwendigkeit einer Eigenschaft für das Auftreten eines funktionalen Zusammenhangs zum Ausdruck. [2] Bei den unvollkommenen Erklärungen können mehrere Arten unterschieden werden. [3] Von einer rudimentären Erklärung spricht man, wenn die Antecedensbedingungen (Randbedingungen) nur unvollständig bekannt sind und die notwendigen Gesetze nicht explizit erwähnt, sondern stillschweigend vorausgesetzt werden. Bei einer partiellen Erklärung reicht das Explanans nicht aus, um das Explanandum in all seinen Aspekten zu erklären. Bei einer Erklärungsskizze ist das Explanans nur in einem vagen Umriss sowie mehr oder weniger undeutlichen Hinweisen darauf, wie die Skizze zu einer Erklärung vervollständigt werden könnte, vorhanden.",
+   "pool": [
+    "Diese beruht auf der Annahme, dass die seelischen Vorgänge in anderen Personen hinreichend ähnlich zu den eigenen sind.",
+    "So gibt es die ungenauen Erklärungen, wenn die in einer Erklärung verwendeten Begriffe vage oder mehrdeutig sind.",
+    "Während die funktionale Erklärung von einem Zusammenhang auf die Bedeutung eines einwirkenden Phänomens schließt (Deduktion), klärt die Kausalerklärung über die von einer Ursache ausgehenden Wirkung (Induktion) auf.",
+    "Hier wird argumentiert, dass auch in den Naturwissenschaften singuläre nicht-wiederholbare Ereignisse betrachtet und erklärt werden, etwa bestimmte einzigartige Ereignisse innerhalb unseres Sonnensystems.",
+    "Hierfür sucht man eine Erklärung, die gefundenen Kausalitäten bilden das Explanans; dabei handelt es sich um Kausalerklärungen."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp64_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 4,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Hierfür sucht man eine Erklärung, die gefundenen Kausalitäten bilden das Explanans; dabei handelt es sich um Kausalerklärungen.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp64_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 2,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Während die funktionale Erklärung von einem Zusammenhang auf die Bedeutung eines einwirkenden Phänomens schließt (Deduktion), klärt die Kausalerklärung über die von einer Ursache ausgehenden Wirkung (Induktion) auf.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp64_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 1,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „So gibt es die ungenauen Erklärungen, wenn die in einer Erklärung verwendeten Begriffe vage oder mehrdeutig sind.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Erklärung",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Erklärung&oldid=256712752",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Erklärung&action=history",
+    "revisionId": 256712752,
+    "revisionTimestamp": "2025-06-05T10:36:22Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Erklärung“, Wikipedia (de), Version 256712752 vom 2025-06-05, https://de.wikipedia.org/w/index.php?title=Erklärung&oldid=256712752 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp65",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "LEGAL_ADMINISTRATIVE",
+   "titleDe": "Erklärung: Intentionale Erklärung",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Die Sonderstellung der Humanwissenschaften wird auch mit dem Argument begründet, dass in diesem Bereich eine besondere Methode zur Verfügung stehen würde: die Methode des Verstehens. Diese beruht auf der Annahme, dass die seelischen Vorgänge in anderen Personen hinreichend ähnlich zu den eigenen sind. Im Gegensatz zu den Naturwissenschaften, wo die Ereignisse nur „von außen“ zugänglich sind, könne man deswegen in den Humanwissenschaften durch den inneren Zugang zur eigenen Seelenwelt Analogieschlüsse ziehen, welche erklärende Motive zu Handlungen anderer Personen liefern. Vertreten wurde diese Ansicht von einer Anzahl bedeutender Persönlichkeiten wie beispielsweise Max Weber. Kritisiert wird hier, dass uns im Alltag selbst bei Personen, welche im gleichen kulturellen und sozialen Umfeld leben, oft Irrtümer bei der Beurteilung der Motive unterlaufen. [1] Ein solcherart gewonnene Hypothese müsse wie in den Naturwissenschaften durch empirische Daten überprüft werden. Neben diesen Auseinandersetzungen gibt es aber auch Annäherungsversuche. Georg Henrik von Wright hat ein formal präzisiertes intentionalistisches Erklärungsschema (IE) entwickelt, welches eine Modifizierung des praktischen Syllogismus darstellt und in dem er ein Gegenmodell zum kausalen HO-Modell im Bereich der Humanwissenschaften sieht. [2] Jedoch kann Georg Henrik von Wrights Schema auch als nicht-argumentative Erklärung interpretiert werden. D. h. man erweitert den Begriff „Erklärung“ dergestalt, dass man neben erklärenden Argumenten in Form einer logischen Ableitung des zu erklärenden Ereignisses aus den Prämissen auch intentionalistische Tiefenanalysen zulässt. [3] Beispielsweise wäre in den Geschichtswissenschaften dann ein und dasselbe Ereignis parallel auf zwei Weisen zu erklären; nach dem kausalen HO-Modell und nach dem intentionalistischen Erklärungsschema.",
+   "pool": [
+    "Diese fragen etwa nach dem Motiv der handelnden Personen, aber haben nicht zum Ziel, das aus der Handlung resultierende Ereignis logisch herzuleiten.",
+    "So gibt es die ungenauen Erklärungen, wenn die in einer Erklärung verwendeten Begriffe vage oder mehrdeutig sind.",
+    "Diese veraltete Ansicht wird heute einerseits wegen ihrer Subjektivität (was „vertraut“ ist, unterscheidet sich von Individuum zu Individuum) nicht mehr vertreten, andererseits ist es das Selbstverständnis heutiger Wissenschaft, gerade auch das scheinbar Bekannte und Vertraute infrage zu stellen.",
+    "Deswegen ist diese Methode bestenfalls eine heuristische Methode zur Auffindung von Hypothesen, deren Richtigkeit dadurch keinesfalls bewiesen sei, so dass auch diese Methode keine argumentative Erklärung für einen Sachverhalt liefere.",
+    "Zwar wurde von Raimo Tuomela gezeigt, dass dieses IE-Schema nur dann zu einer argumentativen Erklärung führt, wenn unter die Prämissen ein empirisches Gesetz bestimmter Art (Ducasse-Satz) aufgenommen wird, womit es unter dem kausalen HO-Modell subsumierbar ist."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp65_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 3,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Deswegen ist diese Methode bestenfalls eine heuristische Methode zur Auffindung von Hypothesen, deren Richtigkeit dadurch keinesfalls bewiesen sei, so dass auch diese Methode keine argumentative Erklärung für einen Sachverhalt liefere.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp65_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 4,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Zwar wurde von Raimo Tuomela gezeigt, dass dieses IE-Schema nur dann zu einer argumentativen Erklärung führt, wenn unter die Prämissen ein empirisches Gesetz bestimmter Art (Ducasse-Satz) aufgenommen wird, womit es unter dem kausalen HO-Modell subsumierbar ist.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp65_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 0,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Diese fragen etwa nach dem Motiv der handelnden Personen, aber haben nicht zum Ziel, das aus der Handlung resultierende Ereignis logisch herzuleiten.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Erklärung",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Erklärung&oldid=256712752",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Erklärung&action=history",
+    "revisionId": 256712752,
+    "revisionTimestamp": "2025-06-05T10:36:22Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Erklärung“, Wikipedia (de), Version 256712752 vom 2025-06-05, https://de.wikipedia.org/w/index.php?title=Erklärung&oldid=256712752 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp66",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "ACADEMIC_RESEARCH",
+   "titleDe": "Gestützte Kommunikation: Methode",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Bei der gestützten Kommunikation werden Buchstaben von der kommunikationsbeeinträchtigten Person (von den Befürwortern als Schreiber oder Nutzer bezeichnet) unter Hilfestellung einer zweiten Person, des sogenannten Stützers, angesteuert. Der Stützer soll dem Schreiber das Zeigen auf die Buchstaben bzw. das Tippen auf der Tastatur erleichtern, indem er die Hand oder einen anderen Körperteil des Schreibers berührt und leichten Gegendruck ausübt. [1] Mit diesen Interventionen steuert der „Stützer“ die Buchstabenauswahl unbewusst, sodass keine echte  Kommunikation stattfindet. Befürworter betonen das Prinzip der Minimalstützung: Um eine unabhängige Kommunikation zu ermöglichen, sei die physische Stütze von Hand bis Schulter immer weiter zurückzunehmen. [2] Weiterhin beeinflusst nicht nur der Körperkontakt das Verhalten der Nutzer, auch Blickkontakt und verbaler Zuspruch haben erheblichen Einfluss. Nachdem das traditionelle FC aufgrund der eindeutigen Testergebnisse rasch in Misskredit geraten war, wurden neue Varianten entwickelt, die auf direkte körperliche Berührung verzichten, so die von Soma Mukhopadhyay ursprünglich für ihren Sohn Tito entwickelte Rapid Prompting Method, bei der der „Stützer“ eine Buchstabentafel in der Luft hält und der „Nutzer“ buchstabiert, indem er auf diese mit einem Stift oder dem Finger zeigt. Zusätzlich wird auch hier verbale Unterstützung gegeben. [3] Da Mukhopadhyay Tests zur Überprüfung der Echtheit der Kommunikation entschieden ablehnt, ist diese Methode im Gegensatz zum traditionellen FC kaum untersucht. Portia Iversen nennt solche Tests gar ein „Verbrechen“. Auch wenn Anhänger dieser und anderer Varianten argumentieren, dass durch das Fehlen direkter körperlicher Berührung eine Steuerung durch den „Stützer“ ausgeschlossen sei, wirkt auch hier wahrscheinlich der \"Kluger Hans\"-Effekt, also eine Steuerung über audiovisuelle Reize, deren sich die „Stützer“ meist nicht bewusst sind.",
+   "pool": [
+    "So wurde die nicht sprechende und durch eine FC-Variante „kommunizierende“ Autistin Elisabeth Bonkers, des impfkritischen US-Gesundheitsministers Robert F.",
+    "So sind die Betroffenen etwa meist nicht in der Lage, abstrakte Konzepte oder Symbole zu verstehen, was sich auch jenseits von Sprache bestätigt, wenn etwa die Aufgabe darin besteht, Bildkärtchen so anzuordnen, dass sie eine Geschichte ergeben.",
+    "Allerdings zeigen wissenschaftliche Studien übereinstimmend, dass die „Stützer“ durch ihre Anwesenheit weiterhin unbewusst Einfluss ausüben und so die eigentlichen Autoren der Botschaften sind.",
+    "Weiterhin soll er „die Auswahl offensichtlich falscher Tasten verhindern“ und emotionalen Zuspruch und Ermutigung geben.",
+    "Auch hier ist die ständige Anwesenheit des „Stützers“ erforderlich, auch hier scheint der „Stützer“ durch das Halten der Buchstabentafel und durch häufige verbale Äußerungen die Buchstabenauswahl zu steuern, und korrekte Antworten scheinen auch hier nur dann gegeben zu werden, wenn der „Stützer“ die Antwort kennt."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp66_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 3,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Weiterhin soll er „die Auswahl offensichtlich falscher Tasten verhindern“ und emotionalen Zuspruch und Ermutigung geben.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp66_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 2,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Allerdings zeigen wissenschaftliche Studien übereinstimmend, dass die „Stützer“ durch ihre Anwesenheit weiterhin unbewusst Einfluss ausüben und so die eigentlichen Autoren der Botschaften sind.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp66_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 4,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Auch hier ist die ständige Anwesenheit des „Stützers“ erforderlich, auch hier scheint der „Stützer“ durch das Halten der Buchstabentafel und durch häufige verbale Äußerungen die Buchstabenauswahl zu steuern, und korrekte Antworten scheinen auch hier nur dann gegeben zu werden, wenn der „Stützer“ die Antwort kennt.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Gestützte Kommunikation",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Gestützte_Kommunikation&oldid=272545602",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Gestützte_Kommunikation&action=history",
+    "revisionId": 272545602,
+    "revisionTimestamp": "2026-11-27T18:38:28Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Gestützte Kommunikation“, Wikipedia (de), Version 272545602 vom 2026-11-27, https://de.wikipedia.org/w/index.php?title=Gestützte_Kommunikation&oldid=272545602 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp67",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "LEGAL_ADMINISTRATIVE",
+   "titleDe": "Nichtraucherschutzgesetze in Deutschland: Arbeitsplatz",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Sind feuergefährliche oder explosive Stoffe vorhanden, ist ein Rauchverbot anzuordnen, um die Gefahr eines Brandes oder einer Explosion zu verringern. Arbeitgeber sind daneben durch die Arbeitsstättenverordnung verpflichtet, den Nichtraucherschutz am Arbeitsplatz zu gewährleisten. Der Arbeitgeber hat danach die erforderlichen Maßnahmen zu treffen, damit die nicht rauchenden Beschäftigten in Arbeitsstätten wirksam vor den Gesundheitsgefahren durch Tabakrauch geschützt sind (§ 5 ArbStättV). [1] Arbeitnehmer haben demnach grundsätzlich Anspruch auf einen rauchfreien Arbeitsplatz. [2] Ausnahmen davon gelten jedoch in Arbeitsstätten mit Publikumsverkehr. [3] Arbeitnehmer, die in einer Gaststätte arbeiten, in der das Rauchen gesetzlich verboten ist, haben Anspruch auf einen rauchfreien Arbeitsplatz. Die Anordnung eines Rauchverbots gegenüber den Arbeitnehmern betrifft das Ordnungsverhalten im Betrieb und ist deshalb nach § 87 Abs. 1 Nr. 1 Betriebsverfassungsgesetz mitbestimmungspflichtig. Der Arbeitgeber muss also die von ihm zu treffenden Maßnahmen des Nichtraucherschutzes mit dem Betriebsrat verabreden. Die konkrete Ausgestaltung des Nichtraucherschutzes kann in einer Betriebsvereinbarung geregelt werden. Es kann dabei jedoch nicht um das Ob des Nichtraucherschutzes gehen, sondern nur darum, wie dieser Schutz im Einzelnen gewährleisten wird. Der Betriebsrat kann auf diesem Wege versuchen, auch die Belange der rauchenden Arbeitnehmer einzubringen, etwa dadurch, dass die Einrichtung von Raucherräumen vereinbart wird. Ist dem Arbeitgeber durch Gesetz zwingend vorgeschrieben, ein Rauchverbot zu erlassen, ohne dass er Raucherräume einrichten darf, so entfällt das Mitbestimmungsrecht des Betriebsrates, da dem Arbeitgeber ohnehin kein Entscheidungsspielraum mehr bleibt.",
+   "pool": [
+    "Dagegen hat der Bundesgerichtshof ausdrücklich offen gelassen, ob ausnahmsweise eine vom vertragsgemäßen Gebrauch nicht mehr umfasste Nutzung der Wohnung anzunehmen ist, wenn „exzessives“ Rauchen vorliege.",
+    "Hier braucht der Arbeitgeber Schutzmaßnahmen nur insoweit zu treffen, als die Natur des Betriebes und die Art der Beschäftigung es zulassen (§ 5 Abs. 2 ArbStättV).",
+    "Dagegen haben Raucher keinen Anspruch, dass ihnen das Rauchen während der Arbeit oder der Pause ermöglicht wird.",
+    "Es werden jedoch spezielle Zonen zum Rauchen eingerichtet, in denen Tabak konsumiert werden kann, ohne die Nichtraucher zu gefährden.",
+    "Er hat ein allgemeines oder auf einzelne Bereiche des Betriebes beschränktes Rauchverbot zu erlassen, falls der Nichtraucherschutz nicht anders erreicht werden kann."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp67_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 4,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Er hat ein allgemeines oder auf einzelne Bereiche des Betriebes beschränktes Rauchverbot zu erlassen, falls der Nichtraucherschutz nicht anders erreicht werden kann.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp67_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 2,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Dagegen haben Raucher keinen Anspruch, dass ihnen das Rauchen während der Arbeit oder der Pause ermöglicht wird.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp67_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 1,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Hier braucht der Arbeitgeber Schutzmaßnahmen nur insoweit zu treffen, als die Natur des Betriebes und die Art der Beschäftigung es zulassen (§ 5 Abs. 2 ArbStättV).“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Nichtraucherschutzgesetze in Deutschland",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Nichtraucherschutzgesetze_in_Deutschland&oldid=271133738",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Nichtraucherschutzgesetze_in_Deutschland&action=history",
+    "revisionId": 271133738,
+    "revisionTimestamp": "2026-10-08T00:28:05Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Nichtraucherschutzgesetze in Deutschland“, Wikipedia (de), Version 271133738 vom 2026-10-08, https://de.wikipedia.org/w/index.php?title=Nichtraucherschutzgesetze_in_Deutschland&oldid=271133738 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp68",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "POLITICS_SOCIETY",
+   "titleDe": "Deutschland: Gewässer",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Von den sechs Strömen mit den größten Einzugsgebieten entwässern Rhein, Elbe, Weser und Ems über die Nordsee und die Oder über die Ostsee in den Atlantik, während die Donau ins Schwarze Meer fließt und somit hydrographisch dem Mittelmeer zuzurechnen ist. Die Einzugsgebiete dieser beiden Systeme werden durch die europäische Hauptwasserscheide voneinander getrennt. Der in der Schweiz entspringende Rhein dominiert den Südwesten und Westen. Auf 865 Kilometern fließt er durch bzw. an der Grenze zu Deutschland, bevor er über die Niederlande in die Nordsee mündet. [1] Der Rhein hat eine große wirtschaftliche Bedeutung und ist eine der am stärksten befahrenen Wasserstraßen Europas. Die Donau entwässert im Süden auf 647 Kilometern fast das gesamte deutsche Alpenvorland und fließt weiter nach Österreich und Südosteuropa. Ihre wichtigsten deutschen Zuflüsse sind Iller, Lech, Isar und Inn. Den Osten Deutschlands durchfließt auf 725 Kilometern die in Tschechien entspringende Elbe. [2] Auf 179 Kilometern ist die Oder, wie im weiteren Verlauf auch ihr wichtigster Zufluss, die Neiße, der Grenzfluss zu Polen. Einzig das Einzugsgebiet der 452 Kilometer langen Weser liegt vollständig in Deutschland. [3] Die Ems durchfließt auf 371 Kilometern den äußersten Nordwesten des Landes. Ihr Einzugsgebiet erstreckt sich auch auf Teile der Niederlande.",
+   "pool": [
+    "Während sich der Staat aus dem operativen Betrieb zurückgezogen hat, finanziert er den Großteil des Netzunterhalts und -ausbaus sowie (über Regionalisierungsmittel) weitgehend den Regionalverkehr.",
+    "Ihre wichtigsten deutschen Nebenflüsse sind Saale und Havel.",
+    "Sie speist sich aus den Flüssen Werra und Fulda und entwässert den mittleren Norden.",
+    "Seine wichtigsten deutschen Zuflüsse sind Neckar, Main, Mosel und Ruhr.",
+    "Darüber hinaus gehören zusätzlich mehrere Millionen fördernde Mitglieder den örtlichen Feuerwehrvereinen an."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp68_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 3,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Seine wichtigsten deutschen Zuflüsse sind Neckar, Main, Mosel und Ruhr.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp68_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 1,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Ihre wichtigsten deutschen Nebenflüsse sind Saale und Havel.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp68_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 2,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Sie speist sich aus den Flüssen Werra und Fulda und entwässert den mittleren Norden.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Deutschland",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Deutschland&oldid=272758916",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Deutschland&action=history",
+    "revisionId": 272758916,
+    "revisionTimestamp": "2026-12-04T17:28:29Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Deutschland“, Wikipedia (de), Version 272758916 vom 2026-12-04, https://de.wikipedia.org/w/index.php?title=Deutschland&oldid=272758916 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t2_satz_wp69",
+   "skill": "LESEN",
+   "teil": 2,
+   "format": "SATZERGAENZUNG",
+   "domain": "POLITICS_SOCIETY",
+   "titleDe": "Deutschland: Wissenschaft",
+   "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+   "passageDe": "Deutschland ist ein international bedeutender Technologie- und Wissenschaftsstandort. Seit der industriellen Revolution waren deutschsprachige Forscher bei der Gründung empirischer Wissenschaften maßgeblich beteiligt. Insbesondere die wirtschaftliche Leistungsfähigkeit verschiedenster Industrien und der Wissenstransfer in die Praxis wurden durch die kreative Arbeit von Ingenieuren vorangetrieben. Rund 8 Prozent aller weltweit gemäß PCT angemeldeten Patente im Jahr 2016 kamen aus Deutschland; damit rangierte Deutschland auf Platz 4 hinter den USA, Japan und China. In Deutschland sind Universitäten, Technische Universitäten und Fachhochschulen Einrichtungen der Forschung und wissenschaftlichen Lehre. Die (Technischen) Universitäten sind zu Promotions- und Habilitationsverfahren berechtigt. Beide Verfahren sollen Bildung nachweisen und wissenschaftliche Erkenntnisse enthalten. Mit der Einführung internationaler Abschlussbezeichnungen im Zuge des Bologna-Prozesses wird im akademischen Bildungsbereich die bisherige Trennung der Abschlüsse zwischen Fachhochschulen und Universitäten aufgeweicht. Einzelne Hochschuleinrichtungen bilden überhaupt nicht im tertiären Bildungsbereich aus, sondern sind zur postgradualen Bildung oder ausschließlich zur Promotion und Habilitation eingerichtet. Die meisten deutschen Hochschulen sind in öffentlicher Trägerschaft, werden aber in ihrer Forschung über Drittmittel finanziert (Deutsche Forschungsgemeinschaft, Stiftungen, Unternehmen und andere). Neben den Universitäten gibt es eine größere Anzahl von Forschungsorganisationen, die deutschlandweit und darüber hinaus tätig sind. Dabei wurde in Deutschland zum einen ein System der Arbeitsteilung der Universitäten untereinander und zum anderen eines zwischen den Universitäten und den außeruniversitären Forschungseinrichtungen geschaffen. Die Max-Planck-Gesellschaft verpflichtet sich der Grundlagenforschung. [1] Die Helmholtz-Gemeinschaft ist die größte wissenschaftliche Gesellschaft in Deutschland und betreibt 15 sogenannte Großforschungszentren, die fächerübergreifend an wissenschaftlichen Komplexen arbeiten. Die Fraunhofer-Gesellschaft ist die größte Organisation der angewandten Forschung. [2] Sie stellt der Wirtschaft die Dienstleistung der Auftragsforschung bereit. Weltweite Bekanntheit erlangte sie durch die Entwicklung des MP3-Audioformats. [3] Die Leibniz-Gemeinschaft ist ein Verbund eigenständiger Forschungseinrichtungen, die sowohl in der Grundlagenforschung als auch in der angewandten Forschung arbeiten.",
+   "pool": [
+    "Seine bevölkerungsreichste Stadt ist Berlin; weitere Metropolen mit über einer Million Einwohnern sind Hamburg, München und Köln.",
+    "Er gab im deutschen Reichsteil viele Regalien auf.",
+    "Sie gehört zu den wichtigsten Patentanmeldern und -besitzern in Deutschland.",
+    "Sie greift in ihren 56 Instituten Ergebnisse der Grundlagenforschung auf und versucht sie wirtschaftlich zu erschließen.",
+    "Sie führt 79 Institute in Deutschland und besitzt ein Jahresbudget von 1,8 Milliarden Euro."
+   ],
+   "questions": [
+    {
+     "id": "lesen_t2_satz_wp69_q1",
+     "stemDe": "Lücke 1",
+     "correctIndex": 4,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Sie führt 79 Institute in Deutschland und besitzt ein Jahresbudget von 1,8 Milliarden Euro.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp69_q2",
+     "stemDe": "Lücke 2",
+     "correctIndex": 3,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Sie greift in ihren 56 Instituten Ergebnisse der Grundlagenforschung auf und versucht sie wirtschaftlich zu erschließen.“"
+    },
+    {
+     "id": "lesen_t2_satz_wp69_q3",
+     "stemDe": "Lücke 3",
+     "correctIndex": 2,
+     "explanationDe": "Im Originaltext steht an dieser Stelle: „Sie gehört zu den wichtigsten Patentanmeldern und -besitzern in Deutschland.“"
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Deutschland",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Deutschland&oldid=272758916",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Deutschland&action=history",
+    "revisionId": 272758916,
+    "revisionTimestamp": "2026-12-04T17:28:29Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Deutschland“, Wikipedia (de), Version 272758916 vom 2026-12-04, https://de.wikipedia.org/w/index.php?title=Deutschland&oldid=272758916 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Kein Satz neu geschrieben.",
+   "modified": true
   }
  ]
 }

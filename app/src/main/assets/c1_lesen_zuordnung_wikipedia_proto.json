@@ -7082,6 +7082,2366 @@
    },
    "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
    "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp121",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "PSYCHOLOGY_SOCIETY",
+   "titleDe": "Aggression",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Aversive – also unangenehme – Reize führen zu einer verstärkten Gereiztheit und können Ärgerempfindungen hervorrufen. In einer Untersuchung tauchten Versuchspersonen ihre Hände bei einem Scheinexperiment in Wasserbecken. War das Wasser sehr kalt oder heiß, gaben die Probanden verstärkte Ärgergefühle an und zeigten aggressive Verhaltenstendenzen (reagieren gereizt auf Versuchsleiter etc.). In einer anderen Untersuchung sollten Personen einen Fragebogen ausfüllen, der ihre Aggressivität erfasste. Füllten sie diesen in einem stark überheizten Raum aus, wiesen sie eine erhöhte Aggressivität auf.\n\nText B: Aus dem Wissen über die Entstehung von zwischenmenschlicher Aggression wurden einige Ansätze zu deren Vermeidung entwickelt. Zu den erfolgreichen Strategien gehören: Förderung der Empathie­fähigkeit, Förderung sozialer Fähigkeiten, gute Vorbilder, Mediation und gewaltfreie Kommunikation. Zum Umgang mit Aggression im Rahmen der gesundheitlichen Behandlung von Patienten existiert eine Leitlinie.\n\nText C: Ob aggressive Verhaltensweisen oder positive Verhaltensweisen eingesetzt werden, um soziale Kontrolle zu erhalten, hängt z. B. davon ab, wie wichtig der angestrebte Einflussbereich ist, welche früheren Erfahrungen man mit aggressiven und nicht-aggressiven Verhaltensweisen gemacht hat und welche Alternativen zur Verfügung stehen. Alternativen zur Ausübung sozialer Macht durch körperlicher Überlegenheit sind z. B. Intelligenz, Argumente und Redegewandtheit.\n\nText D: Lorenz plädiert wie Freud für ein „Umleiten“ des Aggressions-Instinkts hin zu einem gesellschaftlich akzeptierten Handeln: Sport, Wissenschaft und Kunst werden als Ersatzbeschäftigung zum „Ausleben“ der „aufgestauten“ Aggressionen nahegelegt. Im Wettstreit mit anderen Vertretern dieser Lebensbereiche könne man seine Aggressionen in gesellschaftlich akzeptierbarer Form reduzieren.",
+   "pool": [
+    "Konrad Lorenz und der „Aggressions-Instinkt“",
+    "Motive",
+    "Mutmaßliche Auslöser von Aggression",
+    "Einfluss von Frustration und Angst",
+    "Gewaltprävention durch Aggressionskontrolle"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp121_q1",
+     "stemDe": "Text A",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Mutmaßliche Auslöser von Aggression“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp121_q2",
+     "stemDe": "Text B",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Gewaltprävention durch Aggressionskontrolle“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp121_q3",
+     "stemDe": "Text C",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Motive“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp121_q4",
+     "stemDe": "Text D",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Konrad Lorenz und der „Aggressions-Instinkt““."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Aggression",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Aggression&oldid=272100481",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Aggression&action=history",
+    "revisionId": 272100481,
+    "revisionTimestamp": "2026-11-12T13:52:39Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Aggression“, Wikipedia (de), Version 272100481 vom 2026-11-12, https://de.wikipedia.org/w/index.php?title=Aggression&oldid=272100481 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp122",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "PSYCHOLOGY_SOCIETY",
+   "titleDe": "Aggression",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Aggression bezeichnet eine Vielfalt von Verhaltensweisen, denen gemeinsam ist, dass ein Konflikt zwischen Individuen oder Gruppen, der durch unvereinbare Verhaltensziele verursacht wurde, nicht durch einseitige oder beidseitige Änderung dieser Verhaltensziele gelöst wird, sondern dadurch, dass die eine Konfliktpartei zumindest versucht, der anderen eine Änderung aufzuzwingen.\n\nText B: Erich Fromm versucht in seiner Charaktertheorie eine Kombination der bisherigen Überlegungen. Als Anlage-Faktor geht er von menschlichen Grundbedürfnissen (Sicherheit, Stimulation, Erfolg, Freiheit) aus, die bei der Sozialisation eines Menschen mehr oder minder gut erfüllt werden, wodurch sein individueller Charakter geprägt wird. Dieser individuelle Charakter muss sich mit der ihn umgebenden Gesellschaft (dem sozialen Charakter) auseinandersetzen. Ist der individuelle Charakter genügend stark ausgeprägt, kann er Frustrationen besser verkraften oder in positive Aktionen umsetzen. Aggressive Vorbilder werden nicht als solche akzeptiert und Erfolge anders erreicht.\n\nText C: Aus Sicht der Evolutionsbiologie sind die Freud’schen Annahmen zum Todestrieb insofern problematisch, als kein natürlicher Selektionsmechanismus denkbar ist, um im Verlauf der Stammesgeschichte einen Trieb hervorzubringen, der die Individuen dem Tode näherbringt, also ihre Vermehrungsfähigkeit reduziert. Dagegen wurde eingewandt, dass der Mensch vielfach kulturell erlernte Verhaltensweisen anstatt artgebundener, erbgenetisch erworbener zeige (Beispiel „extrauterines Frühjahr“), so dass die Hypothese vom Todestrieb trotz seines antibiologischen Potentials zumindest als Denkmöglichkeit nicht von der Hand gewiesen werden dürfe.\n\nText D: Empirisch konnte gezeigt werden, dass Kinder, die von Mitschülern und Lehrern als überdurchschnittlich aggressiv bewertet werden, besonders dazu neigen, eine erlebte Frustration als das Ergebnis einer feindseligen Absicht zu interpretieren. Dieser so genannte hostile attribution bias führt also zu einer Verzerrung in den ersten beiden Prozessen, wie sie Dodge beschreibt, also einer Verzerrung der Enkodierung und Interpretation der sozialen Situation.",
+   "pool": [
+    "Aggression beim Menschen",
+    "Gemeinsamer Einfluss von Genen und Umwelt",
+    "Erklärungsansätze für aggressives Verhalten",
+    "Sigmund Freud und der „Todestrieb“",
+    "Aggression und Informationsverarbeitung"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp122_q1",
+     "stemDe": "Text A",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Erklärungsansätze für aggressives Verhalten“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp122_q2",
+     "stemDe": "Text B",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Gemeinsamer Einfluss von Genen und Umwelt“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp122_q3",
+     "stemDe": "Text C",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Sigmund Freud und der „Todestrieb““."
+    },
+    {
+     "id": "lesen_t4_zuord_wp122_q4",
+     "stemDe": "Text D",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Aggression und Informationsverarbeitung“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Aggression",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Aggression&oldid=272100481",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Aggression&action=history",
+    "revisionId": 272100481,
+    "revisionTimestamp": "2026-11-12T13:52:39Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Aggression“, Wikipedia (de), Version 272100481 vom 2026-11-12, https://de.wikipedia.org/w/index.php?title=Aggression&oldid=272100481 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp123",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "PSYCHOLOGY_SOCIETY",
+   "titleDe": "Altruismus",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Generalisierte Tauschsysteme sind dadurch charakterisiert, dass sie auf einseitigen Leistungen ohne direkte Gegenleistung beruhen. Sie können offen (jeder kann als Leistungsempfänger teilnehmen) oder geschlossen sein (Teilnehmer, die nicht selbst auch Leistungen erbringen, werden nicht akzeptiert). Ein Beispiel für einen offenen generalisierten Tausch sind die Hilfsleistungen im Straßenverkehr. Jeder kann z. B. einen Passanten um Auskunft nach einem Weg bitten. Die Auskunft wird als einseitige Leistung erbracht. Die Rationalität des generalisierten Tausches besteht darin, dass jeder, der der Hilfe bedarf, sie erhält und darauf vertrauen kann.\n\nText B: Will man nicht von vornherein Altruismus als rational nicht fassbare Liebe ansehen, fragt sich, wie es um die Rationalität des Altruismus bestellt ist. Diesbezügliche Untersuchungen beziehen Rationalität meist auf die Konsequenzen, die das altruistische Verhalten oder Handeln für den Handelnden selbst, oder für das Gemeinwohl hat. Rationalität kann sich auch auf das Verhältnis der Beteiligten beziehen, auf einen Ausgleich zwischen Eigeninteressen und denen anderer.\n\nText C: Individualismus und Selbstverwirklichung schließen Altruismus nicht aus. Die altruistische Einstellung und entsprechendes Handeln kann wesentlicher Bestandteil des Selbstverwirklichungsstrebens sein. Altruismus ist dann Ausdruck des Selbst, das sich mit anderen Menschen verbunden weiß. Individualistischer Altruismus ist freiwillig, als Ausdruck, Bestätigung oder Gestaltung des Selbst gewollt, ohne Nötigung durch soziale und moralische Normen.\n\nText D: Ein Experiment von Amato zeigte einen Zusammenhang zwischen Altruismus und der Bevölkerungsdichte: In Kleinstädten halfen 50 % der Passanten einem Verletzten, in Großstädten nur 15 %. Milgram erklärt diesen oft replizierten und interkulturell gültigen Befund mit der Urban-Overload-Hypothese: Ständige Reizüberflutung führt zu einem inneren Rückzug; in reizarmer Umgebung helfen Großstädter genau so oft wie Kleinstädter.",
+   "pool": [
+    "Reziproker Tausch",
+    "Selbstverwirklichungs-Altruismus",
+    "Sozialpsychologie",
+    "Rationaler Altruismus",
+    "Generalisierter Tausch"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp123_q1",
+     "stemDe": "Text A",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Generalisierter Tausch“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp123_q2",
+     "stemDe": "Text B",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Rationaler Altruismus“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp123_q3",
+     "stemDe": "Text C",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Selbstverwirklichungs-Altruismus“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp123_q4",
+     "stemDe": "Text D",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Sozialpsychologie“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Altruismus",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Altruismus&oldid=272420382",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Altruismus&action=history",
+    "revisionId": 272420382,
+    "revisionTimestamp": "2026-11-24T00:08:03Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Altruismus“, Wikipedia (de), Version 272420382 vom 2026-11-24, https://de.wikipedia.org/w/index.php?title=Altruismus&oldid=272420382 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp124",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "PSYCHOLOGY_SOCIETY",
+   "titleDe": "Altruismus",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: In der Evolutionsbiologie wird der Begriff Altruismus gegenüber dem allgemeinen Sprachgebrauch abweichend definiert. Altruistisches Verhalten ist in diesem Zusammenhang jedes, das ein anderes Individuum begünstigt und das mit irgendwelchen Nachteilen oder Kosten für den Handelnden verbunden ist. Im modernen Sinn ist es in die biologische Theorie durch den Zoologen und Genetiker William D. Hamilton im Jahr 1964 eingeführt worden. Altruismus im evolutionsbiologischen Sinn ist vollkommen unabhängig von den Motiven des Handelnden. Insbesondere wird mit dem Begriff Altruismus auch kein absichtliches Handeln verbunden.\n\nText B: Ein moralischer Altruist handelt prinzipiengeleitet altruistisch. Ein Beispiel für solch ein Prinzip ist der Kategorische Imperativ Kants. Verinnerlichte Moral kommt in der Gewissensstimme zum Ausdruck, der zu folgen zu altruistischem Handeln führen kann. Der moralische Altruist ist nicht mit dem „Moralapostel“ zu verwechseln: der predigt mehr, als dass er selbst ein Vorbild eines richtig oder gut Handelnden abgeben würde.\n\nText C: Die evolutionsbiologische Grundlage liege in dem Zusammentreffen von angeborenem Fürsorgeverhalten und fehlender oder mangelnder Information über seine möglicherweise schädlichen Folgen. Ein klassisches Beispiel sei die Brutpflege von Nestparasiten (Kuckucksvögeln). Ein anderes klassisches Beispiel seien die negativen Folgen gut gemeinter „Entwicklungshilfe“, insbesondere in Afrika.\n\nText D: Das Pareto-Kriterium führte Vilfredo Pareto in die Ökonomie ein. Es besagt: Ein Zustand ist einem anderen vorzuziehen, wenn durch eine Veränderung der Verteilung der Güter oder der Produktionsfaktoren mindestens ein Konsument besser gestellt und kein anderer Konsument schlechter gestellt wird.",
+   "pool": [
+    "Pareto-Altruismus",
+    "Evolutionsbiologie",
+    "Spieltheoretische Untersuchungen",
+    "Pathologischer Altruismus",
+    "Moralischer und normativer Altruismus"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp124_q1",
+     "stemDe": "Text A",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Evolutionsbiologie“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp124_q2",
+     "stemDe": "Text B",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Moralischer und normativer Altruismus“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp124_q3",
+     "stemDe": "Text C",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Pathologischer Altruismus“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp124_q4",
+     "stemDe": "Text D",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Pareto-Altruismus“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Altruismus",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Altruismus&oldid=272420382",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Altruismus&action=history",
+    "revisionId": 272420382,
+    "revisionTimestamp": "2026-11-24T00:08:03Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Altruismus“, Wikipedia (de), Version 272420382 vom 2026-11-24, https://de.wikipedia.org/w/index.php?title=Altruismus&oldid=272420382 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp125",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "PSYCHOLOGY_SOCIETY",
+   "titleDe": "Anatomie der menschlichen Destruktivität",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Fromm grenzt spontane Ausbrüche von Destruktivität, also spontane Massaker, wie sie in vielen modernen Kriegen vorgekommen sind, vom destruktiven Charakter ab. Erstere sind schlummernde destruktive Impulse, die durch plötzliche traumatische Ereignisse mobilisiert werden; der destruktive Charakter dagegen ist eine ständig strömende Energiequelle.\n\nText B: Hier liegt das Hauptaugenmerk auf den wissenschaftlichen Untersuchungen anderer Völker und Kulturen. Die Menschheit habe nach S. L. Washburn bisher 99 % ihrer Zeit als Jäger und Sammler verbracht. Gestützt durch die Untersuchungen anderer Forscher werden primitive Jäger und Sammler näher untersucht.\n\nText C: Fromm diskutiert den offenkundigen Widerspruch zwischen Hitlers Kult der Willenskraft und seiner tatsächlichen Willensschwäche sowie seinen mangelhaften Wirklichkeitssinn. Fromm zieht das Resümee: Hitler war ein Spieler; er hat mit dem Leben aller Deutschen ebenso wie mit seinem eigenen Leben gespielt. Er habe zwar vermutlich psychotische, vielleicht schizophrene Züge gehabt, sei aber wahrscheinlich kein „Wahnsinniger“ gewesen, habe also nicht an einer Psychose oder Paranoia gelitten.\n\nText D: Der ausgeprägt interdisziplinäre Ansatz in Fromms Werk erschwerte seine Rezeption in der wissenschaftlichen Fachliteratur. Anders war es bei den ebenfalls interdisziplinär arbeitenden feministischen Forscherinnen: Amerikanische Feministinnen wie Mary Daly griffen z. B. Fromms Konzept der Nekrophilie auf, vor allem den behaupteten Zusammenhang zwischen Vergötterung der Technik und Frauenverachtung, den Fromm am Beispiel von Marinettis Futuristischem Manifest aufgezeigt hatte.",
+   "pool": [
+    "Tierforschung",
+    "Anthropologie",
+    "Spontane Destruktivität",
+    "Adolf Hitler",
+    "Rezeption"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp125_q1",
+     "stemDe": "Text A",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Spontane Destruktivität“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp125_q2",
+     "stemDe": "Text B",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Anthropologie“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp125_q3",
+     "stemDe": "Text C",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Adolf Hitler“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp125_q4",
+     "stemDe": "Text D",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Rezeption“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Anatomie der menschlichen Destruktivität",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Anatomie_der_menschlichen_Destruktivität&oldid=271682029",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Anatomie_der_menschlichen_Destruktivität&action=history",
+    "revisionId": 271682029,
+    "revisionTimestamp": "2026-10-27T22:33:49Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Anatomie der menschlichen Destruktivität“, Wikipedia (de), Version 271682029 vom 2026-10-27, https://de.wikipedia.org/w/index.php?title=Anatomie_der_menschlichen_Destruktivität&oldid=271682029 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp126",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "BUSINESS_CORPORATE",
+   "titleDe": "Angebotspolitik",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Die Wirtschaftspolitik der britischen Premierministerin Margaret Thatcher wird ebenfalls als angebotsorientierte Wirtschaftspolitik bezeichnet. Die Bestandteile des Thatcherismus waren Privatisierungen, Deregulierungen, eine Verringerung des Einflusses der Gewerkschaften, Steuerreformen und eine monetaristische Geldpolitik. Anders als unter Ronald Reagan standen allerdings Privatisierungen und Deregulierungen und nicht Steuersenkungen im Zentrum von Thatchers Politik.\n\nText B: Befürworter der Angebotspolitik argumentieren, dass Steuersenkungen aufgrund der positiven Auswirkungen auf das Wirtschaftswachstum zu einem Anstieg der gesamten Steuereinnahmen führen können. Dieser Zusammenhang wird von Modellen der neoklassischen Wachstumstheorie gestützt. Allerdings wird argumentiert, dass bei gegenwärtigen Steuersätzen in den Industrieländern Steuersenkungen nicht zu höheren Einnahmen führen würden.\n\nText C: Vertreter des linksliberalen und der Demokratischen Partei nahestehenden Center for American Progress gehen von einer kontraproduktiven Wirkung der politischen Maßnahmen aus, die sich auf die Trickle-Down-Theorie berufen. Demnach werden die finanziellen Mittel, die durch Steuersenkungen für Reiche frei werden, von diesen nicht für Konsum genutzt oder in Produktionsmittel investiert. Sie würden vielmehr gespart, für Kapitalanlagen genutzt oder in Steuerparadiese überführt. Dies sorge für eine höhere Ungleichheit und einen Mangel an finanziellen Mitteln in mittleren und unteren Einkommensschichten. Dieser finanzielle Mangel senkt die Nachfrage und damit letztlich auch das Wirtschaftswachstum.\n\nText D: Die angebotsorientierte Wirtschaftspolitik geht wie in der klassischen Nationalökonomie davon aus, dass Produktion bzw. Angebot der Schlüssel zum wirtschaftlichen Wohlstand und dass Konsum bzw. Nachfrage daraus nur eine sekundäre Konsequenz sind. Diese Idee war schon früh im Say’schen Theorem formuliert worden: Jedes Angebot schafft sich seine Nachfrage selbst. Jean-Baptiste Say ist daher auch als „Vater der Angebotstheorie“ (im weiten Sinne) zu sehen.",
+   "pool": [
+    "Steuereinnahmen",
+    "Reaganomics",
+    "Thatcherismus",
+    "Kritik",
+    "Grundlagen"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp126_q1",
+     "stemDe": "Text A",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Thatcherismus“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp126_q2",
+     "stemDe": "Text B",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Steuereinnahmen“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp126_q3",
+     "stemDe": "Text C",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Kritik“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp126_q4",
+     "stemDe": "Text D",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Grundlagen“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Angebotspolitik",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Angebotspolitik&oldid=270599727",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Angebotspolitik&action=history",
+    "revisionId": 270599727,
+    "revisionTimestamp": "2026-09-18T19:18:29Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Angebotspolitik“, Wikipedia (de), Version 270599727 vom 2026-09-18, https://de.wikipedia.org/w/index.php?title=Angebotspolitik&oldid=270599727 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp127",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "BUSINESS_CORPORATE",
+   "titleDe": "Angebotspolitik",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Mit Steuersenkungen sollen sich laut Angebotspolitik die Leistungsanreize für Arbeit erhöhen. Bei gegenteiligen Maßnahmen, Steuererhöhungen, reagieren Steuerpflichtige mit höheren Einkommen jedoch kaum mit ihrem realwirtschaftlichen Leistungsverhalten auf die Besteuerung, also etwa bei Arbeitszeit und -umfang oder Bildungs- und Karriereentscheidungen. Dafür reagieren sie mit Steuervermeidung. Berechnungen mit „Optimalsteuermodellen“ zeigen, dass die Spitzensteuersätze bedeutend höher ausfallen könnten, wenn die Steuervermeidung stärker eingeschränkt würde.\n\nText B: Um den theoretisch beschriebenen Effekt der Verbesserungen der Angebotsseite zu erzielen, beinhaltet das Konzept der Angebotspolitik eine Reihe von Instrumenten. Die angebotsseitige Politik zielt darauf ab, das Gesamtangebot im Gegensatz zur Gesamtnachfrage zu erhöhen, wodurch Produktion und Beschäftigung gesteigert und gleichzeitig die Preise für Konsumenten gesenkt werden sollen.\n\nText C: Unter Humankapital versteht man die Summe aller menschlichen Gewohnheiten, Wissen, sozialen Verhaltensweisen und Persönlichkeitsmerkmale (einschließlich Kreativität), die wirtschaftlichen Wert erzeugen können. Zu Investitionen in Humankapital zählen damit z. B. die Ausgaben für Erziehung, sowie berufliche Aus- und Weiterbildung. Es besteht ein breiter wissenschaftlicher Konsens, dass Investitionen in Humankapital die Produktivität, das Wirtschaftswachstum und das Beschäftigungswachstum erhöhen und Investitionen in sekundäre Bildung die Einkommensungleichheit senken.\n\nText D: Im Extremfall argumentierten die Vertreter der Angebotspolitik, dass die Anreizeffekte der Angebotspolitik wahrscheinlich so groß seien, dass eine erhebliche Senkung der Steuersätze die Steuereinnahmen tatsächlich erhöhen würde. Bei gesenkten Steuersätzen würden mehr Menschen arbeiten und Einkommen verdienen, und Unternehmen würden mehr Gewinne erzielen, so dass die nun erhöhte Bemessungsgrundlage einer Steuer (Gewinne, Verkäufe und Einkommen) die Senkungen der Steuersätze aufwiegen würden, was zu einem Anstieg der Staatseinnahmen führen würde.",
+   "pool": [
+    "Leistungsverhalten",
+    "Instrumente der Angebotspolitik",
+    "Einkommensverteilung",
+    "Humankapital",
+    "Laffer-Kurve"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp127_q1",
+     "stemDe": "Text A",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Leistungsverhalten“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp127_q2",
+     "stemDe": "Text B",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Instrumente der Angebotspolitik“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp127_q3",
+     "stemDe": "Text C",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Humankapital“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp127_q4",
+     "stemDe": "Text D",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Laffer-Kurve“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Angebotspolitik",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Angebotspolitik&oldid=270599727",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Angebotspolitik&action=history",
+    "revisionId": 270599727,
+    "revisionTimestamp": "2026-09-18T19:18:29Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Angebotspolitik“, Wikipedia (de), Version 270599727 vom 2026-09-18, https://de.wikipedia.org/w/index.php?title=Angebotspolitik&oldid=270599727 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp128",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "LEGAL_ADMINISTRATIVE",
+   "titleDe": "Anstandsrest",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Ähnlich wie Sydow bezeichnet der schwedische Ethnologe Nils-Arvid Bringéus die Bräuche als „pädagogische Fiktionen“. Bringéus verweist darauf, dass der deutsche Anstandsrest und der schwedische „Kraftbissen“ dasselbe Phänomen bezeichnen, jedoch entgegengesetzte Vorstellungen darüber ausdrücken, ob das letzte Stück gegessen werden soll. Da Tischsitten einem historischen Wandel unterliegen, könne der horror vacui für die moderne Gesellschaft keine Erklärung mehr liefern. Eine bessere Erklärung sei die wissenschaftliche Orientierung der Gesellschaft, in der es als vernünftig gelte, besser ein Stück zu wenig als ein Stück zu viel zu essen.\n\nText B: Für die Neige ist seit dem 17. Jahrhundert der positive Begriff „Kannenglück“ verzeichnet, der einen Rest in einer Trinkrunde bezeichnet, der gerade ausreicht, um den Durst jener Person zu löschen, der die Neige zuteilwird. Im Französischen ist die Bezeichnung „les amours du pot“ („Kannenliebe“) verzeichnet.\n\nText C: Mindestens seit dem 18. Jahrhundert sind Fälle dokumentiert, in denen der Verkauf von Bierresten aus Fässern als neues Bier bestraft wurde. Beim Zapfen übergelaufenes Bier wird als Leckbier, Abfallbier, Tropfbier oder Abtropfbier bezeichnet. Das aus fast leeren Fässern ausgekippte Bier wird als Kippbier, das über Nacht im Fass verbliebene Bier als Nachtwächter bezeichnet. Aus Gläsern zusammengeschüttetes Bier wird als Neigebier, Neigbier, Bierneigen oder Ständerlingsbier bezeichnet. Die Bezeichnungen wurden uneinheitlich verwendet.\n\nText D: In Zeiten wirtschaftlichen Mangels oder verstärkten ökologischen Bewusstseins riefen Regierungen seit dem 20. Jahrhundert sogenannte „Leere-Teller-Kampagnen“ ins Leben. Dabei wurde die Bevölkerung symbolisch dazu aufgerufen, den Teller leer zu essen, jedoch auch allgemein dazu, keine Speisereste zu hinterlassen und wegzuwerfen.",
+   "pool": [
+    "Leere-Teller-Kampagnen",
+    "Anstandsrest und Kraftbissen als „pädagogische Fiktionen“",
+    "Japan",
+    "Kannenglück",
+    "Weitere Bezeichnungen für Bierreste"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp128_q1",
+     "stemDe": "Text A",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Anstandsrest und Kraftbissen als „pädagogische Fiktionen““."
+    },
+    {
+     "id": "lesen_t4_zuord_wp128_q2",
+     "stemDe": "Text B",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Kannenglück“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp128_q3",
+     "stemDe": "Text C",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Weitere Bezeichnungen für Bierreste“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp128_q4",
+     "stemDe": "Text D",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Leere-Teller-Kampagnen“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Anstandsrest",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Anstandsrest&oldid=272410449",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Anstandsrest&action=history",
+    "revisionId": 272410449,
+    "revisionTimestamp": "2026-11-23T15:33:35Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Anstandsrest“, Wikipedia (de), Version 272410449 vom 2026-11-23, https://de.wikipedia.org/w/index.php?title=Anstandsrest&oldid=272410449 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp129",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "LEGAL_ADMINISTRATIVE",
+   "titleDe": "Anstandsrest",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Der freiwillig gelassene Rest erscheine wie das folkloristische Motiv einer (scheinbar) freiwilligen Zugabe, wie sie auch bei der musikalischen Zugabe, beim Trinkgeld oder dem 101. Salutschuss zu beobachten sei. Er gehe jedoch weniger auf ein folkloristisches als auf ein mythologisches Schema des Überschüssigen zurück, in dem die Hauptsache aufgespart werde.\n\nText B: Als Grund dafür, keinen Anstandsrest übrigzulassen, wird häufig genannt, dass ein leerer Teller Lob für den Gastgeber und das Essen ausdrücke. Umgekehrt kann das Übriglassen von Resten als Signal gedeutet werden, dass die Mahlzeit nicht zufriedenstellend gewesen sei. Häufig werden nachhaltiger Konsum und die Vermeidung von Lebensmittelverschwendung als Gründe angegeben, nichts übrigzulassen. Über ältere Menschen, die Hunger erlitten haben, insbesondere in der Nachkriegszeit, wird berichtet, sie könnten den Anblick eines nicht leergegessenen Tellers bis zum Lebensende nicht ertragen.\n\nText C: Während des Ersten Weltkriegs prägte der spätere amerikanische Präsident Herbert Hoover mit der ihm unterstellten United States Food Administration das „Prinzip des leeren Tellers“ („Gospel of the Clean Plate“). Während des Zweiten Weltkriegs gehörten Leere-Teller-Kampagnen („clean plate campaigns“) oder „Leere-Teller-Clubs“ („clean plate clubs“) zu Maßnahmen der amerikanischen Heimatfront. Die Kampagnen richteten sich dabei häufig an Kinder und Schulen und appellierten daran, den Teller leerzuessen, um mehr Essen an die Soldaten an der Front schicken zu können.\n\nText D: Als Gründe für einen Anstandsrest werden das Signalisieren von Großzügigkeit, Bescheidenheit oder Wohlstand genannt. Verschiedene abergläubische Bräuche gehen davon aus, dass es Unglück bringt, den Teller leer zu essen (siehe Bezeichnungen). In der Adipositastherapie wird der Anstandsrest als Instrument der Diätetik erwähnt. Einen Anstandsrest übrigzulassen, kann als Signal der Selbstkontrolle gesehen werden. Insbesondere in Asien gilt ein Rest auf dem Teller als Zeichen dafür, dass der Gastgeber seinen Anspruch, gut für den Gast zu sorgen, erfüllt hat (siehe Bräuche in Asien).",
+   "pool": [
+    "Überschüssiges als mythologisches Schema",
+    "Anstandsreste bei Getränken",
+    "Ablehnung des Anstandsrestes",
+    "USA (20. Jahrhundert)",
+    "Entstehungsgeschichte"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp129_q1",
+     "stemDe": "Text A",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Überschüssiges als mythologisches Schema“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp129_q2",
+     "stemDe": "Text B",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Ablehnung des Anstandsrestes“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp129_q3",
+     "stemDe": "Text C",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „USA (20. Jahrhundert)“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp129_q4",
+     "stemDe": "Text D",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Entstehungsgeschichte“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Anstandsrest",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Anstandsrest&oldid=272410449",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Anstandsrest&action=history",
+    "revisionId": 272410449,
+    "revisionTimestamp": "2026-11-23T15:33:35Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Anstandsrest“, Wikipedia (de), Version 272410449 vom 2026-11-23, https://de.wikipedia.org/w/index.php?title=Anstandsrest&oldid=272410449 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp130",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "POLITICS_SOCIETY",
+   "titleDe": "Antisemitismus",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Der europäische, besonders der deutsche Nationalismus sah in den Juden eine nicht zur eigenen Nation gehörende Minderheit, einen Fremdkörper. Er betonte angebliche ethnische Unterschiede, kulturelle Gegensätze und mangelnde Loyalität der Juden gegenüber der eigenen Nation. Doch ließ er ihnen die Perspektive von Assimilation und Religionsübertritt offen, um ihre Diskriminierung zu überwinden.\n\nText B: Der Ausdruck „Antisemitismus“ entstand als Neuschöpfung im 19. Jahrhundert. Er setzte den bereits älteren Begriff des Semitismus voraus, mit dem zunächst in der Vergleichende Sprachwissenschaft und später in der Völkerkunde Sprecher der „semitischen Sprachen“ (wie Akkadisch, Arabisch, Hebräisch) als eigene „Völkergruppe“ von der Völkergruppe der „Arier“ oder „Indogermanen“ unterschieden wurden. Schon bevor das Wort Antisemitismus geprägt wurde, wurden unter diesem völkerkundlichen Paradigma den „semitischen Völkern“ negative Charaktereigenschaften zugeschrieben; die Wortschöpfung selbst war nur eine bildungsbürgerliche Versprachlichung dieses Topos.\n\nText C: Heidenchristen bestritten den biblischen Anspruch des Judentums auf die Erwählung zum „Volk Gottes“ und entwickelten bis 130 die Substitutionstheologie, die zur Lehre der ganzen Alten Kirche wurde. Zwar lehnte diese Marcions Lehre (~150) ab, der Erlöser Jesus Christus sei der Gegengott zum bösen Weltschöpfer JHWH, und bewahrten die jüdische Bibel als Altes Testament (AT). Sie legten dieses aber durchweg antijüdisch aus und bildeten mit Predigten und Adversus-Judaeos-Texten eine Fülle judenfeindlicher Stereotype aus.\n\nText D: Der Politikwissenschaftler und Soziologe Armin Pfahl-Traughber bemängelt an der Arbeitsdefinition fehlende Klarheit, Trennschärfe und Vollständigkeit und plädiert für deren grundlegende Überarbeitung. Es werde nicht deutlich, worin genau die „bestimmte Wahrnehmung“ bestehe. Antisemitismus sei keine Kritik, sondern Feindschaft „gegen Juden als Juden“. Zwar sei an der Definition begrüßenswert, dass artikuliert wird, dass sich die Judenfeindschaft der Gegenwart häufig genug über den Umweg der Israelfeindschaft ausdrücke, diese werde jedoch überbetont, die anderen Ideologievarianten des Antisemitismus kämen nur am Rande vor.",
+   "pool": [
+    "Abwertung von „Semiten“",
+    "Antijudaismus",
+    "Antike Judenfeindschaft",
+    "Kritik an der IHRA-Arbeitsdefinition",
+    "Neuzeitlicher Antisemitismus"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp130_q1",
+     "stemDe": "Text A",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Neuzeitlicher Antisemitismus“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp130_q2",
+     "stemDe": "Text B",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Abwertung von „Semiten““."
+    },
+    {
+     "id": "lesen_t4_zuord_wp130_q3",
+     "stemDe": "Text C",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Antijudaismus“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp130_q4",
+     "stemDe": "Text D",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Kritik an der IHRA-Arbeitsdefinition“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Antisemitismus",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Antisemitismus&oldid=272606246",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Antisemitismus&action=history",
+    "revisionId": 272606246,
+    "revisionTimestamp": "2026-11-29T19:45:26Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Antisemitismus“, Wikipedia (de), Version 272606246 vom 2026-11-29, https://de.wikipedia.org/w/index.php?title=Antisemitismus&oldid=272606246 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp131",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "ACADEMIC_RESEARCH",
+   "titleDe": "Antisemitismusforschung",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Nach Ackerman und Jahoda weisen antisemitisch eingestellte Personen zwar signifikant gehäuft besondere Charakter- und Persönlichkeitsstrukturen auf, die jedoch nicht mit bestimmten Arten von Störungen korrelieren. Angststörungen seien gehäuft anzutreffen, was die Rolle der Angstabwehr bei antisemitischen Äußerungen interessant werden lasse.\n\nText B: Diese Thesen ließen sich empirisch bisher nicht verifizieren. Ob und wieweit ihre Methodik wissenschaftlich ist, ist umstritten. Denn autoritäre, gewaltbereite und sadistische Tendenzen sind unter Männern wie Frauen auch im Verbund mit anderen antidemokratischen Ideologien und in anderen totalitären Systemen anzutreffen. Nur wenige Vertreter wie Moishe Postone und Detlev Claussen versuchen heute, die Kritische Theorie zu aktualisieren und zu erweitern.\n\nText C: Als strukturell antisemitisch werden Ideologien bezeichnet, die sich nicht ausdrücklich gegen Juden richten, aber dem „klassischen“ Antisemitismus von ihrer Begrifflichkeit und Argumentationsstruktur her ähneln. Gemeint ist beispielsweise die aus dem Frühsozialismus stammende Unterscheidung von Finanzkapital und Produktivkapital, wobei Ersteres mit seinen Repräsentanten identifiziert wird. Diese werden für die Armut und das Leiden des „kleinen Mannes“ verantwortlich gemacht. Oft kommt der Vorwurf dazu, die „reichen Bonzen“ würden nur von der Arbeit der ehrlichen Arbeiter leben, während sie selbst nicht arbeiteten.\n\nText D: Die Denker der Aufklärung begannen diese Deutungsmuster zu durchbrechen und als irrationalen Aberglauben zu kritisieren. Die soziale Sonderrolle der Juden wurde nun nicht länger als Naturgesetz, sondern als Ergebnis zweck- und interessenbestimmter Vorurteile betrachtet, die es durch Menschenbildung und sozialen Fortschritt aufzuheben galt. Dabei wurden Juden nicht mehr als heilsgeschichtlicher Gegenpol zur jenseitigen Erlösung im Christentum, sondern als gleichberechtigte und daher zu emanzipierende Staatsbürger eingeordnet. Ihre religiösen, sozialen und ökonomischen Besonderheiten, die auch viele Aufklärer zum Teil negativ bewerteten, führte man fortan auf die Jahrhunderte dauernde Diskriminierung und Verfolgung zurück.",
+   "pool": [
+    "Überblick",
+    "Aufklärerische Vorurteilskritik",
+    "Kritische Theorie",
+    "Struktureller Antisemitismus",
+    "Psychoanalyse"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp131_q1",
+     "stemDe": "Text A",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Psychoanalyse“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp131_q2",
+     "stemDe": "Text B",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Kritische Theorie“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp131_q3",
+     "stemDe": "Text C",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Struktureller Antisemitismus“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp131_q4",
+     "stemDe": "Text D",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Aufklärerische Vorurteilskritik“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Antisemitismusforschung",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Antisemitismusforschung&oldid=272279873",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Antisemitismusforschung&action=history",
+    "revisionId": 272279873,
+    "revisionTimestamp": "2026-11-18T22:21:42Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Antisemitismusforschung“, Wikipedia (de), Version 272279873 vom 2026-11-18, https://de.wikipedia.org/w/index.php?title=Antisemitismusforschung&oldid=272279873 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp132",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "ACADEMIC_RESEARCH",
+   "titleDe": "Antisemitismusforschung",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Unter dem Einfluss des Zionismus hat erstmals Peretz Bernstein den Versuch einer Erklärung von Antisemitismus auf der Basis der Gruppensoziologie unternommen: Antisemitismus diene der Herstellung von Identitätsstiftung und Binnenhomogenität einer ingroup durch Abgrenzung von der jüdischen outgroup. Die Juden ständen wegen ihrer Minderheitenexistenz in europäischen Gesellschaften stets als outgroup zur Verfügung, auf deren Kosten ingroups der Mehrheitsgesellschaft ihre Selbstdefinition betreiben können. Es habe sich gezeigt, dass dieser Ausgrenzungsmechanismus nicht durch Assimilation hintergehbar sei.\n\nText B: Frühes und Hohes Mittelalter: Die Kirche errang das Religionsmonopol und bestimmte über die Juden, die bald zu den „Ketzern“ gerechnet wurden. Die „wahre“ Religion gebot die Gewaltmission. Da Zwangstaufen kaum erfolgreich waren, griff die Kirche zu „Schutz“-Maßnahmen, indem sie die Juden ghettoisierte. – Diese Periode folgte dem Motto: Ihr habt kein Recht, als Juden unter uns zu leben!\n\nText C: Der sekundäre Antisemitismus verzichtet auf unmittelbar judenfeindliche Äußerungen und bestreitet jede antisemitische Motivation. Stattdessen bedient er sich Argumentationsstrategien, die über eine Verschiebung des Opfer-Täter-Koordinatensystems Vorbehalte und Feindseligkeit gegen Juden transportieren. Das erschwert für die Forschung seine Definition und seine Feststellung, zumal die zu untersuchenden Äußerungen oft nicht direkt – etwa als Holocaustleugnung – strafbar und ihre Motive nicht genau von älteren Stereotypen unterscheidbar sind.\n\nText D: Der traditionelle und im 19. Jahrhundert keineswegs überwundene, sondern vielfältig weiterwirkende Antijudaismus spielt für die Erklärung des modernen Antisemitismus in den sozialgeschichtlich orientierten Forschungen allerdings nach wie vor kaum eine Rolle. Umgekehrt überschätzen kirchengeschichtliche Studien wiederum oft die rein geistesgeschichtliche Kontinuität zwischen beiden Formen der Judenfeindlichkeit. Dass bereits der mittelalterliche Judenhass oft ökonomische Hintergründe hatte und nachaufklärerische „Erlösungsutopien“ religiöse Feindmotive beerbten und transformierten, wurde lange Zeit in beiden Forschungsrichtungen unterbelichtet.",
+   "pool": [
+    "Kulturgeschichtliche Studien",
+    "Studien zu Antijudaismus und Antisemitismus",
+    "Sekundärer Antisemitismus oder Post-Holocaust-Antisemitismus",
+    "Gruppensoziologie",
+    "Krisentheorie der Moderne"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp132_q1",
+     "stemDe": "Text A",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Gruppensoziologie“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp132_q2",
+     "stemDe": "Text B",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Studien zu Antijudaismus und Antisemitismus“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp132_q3",
+     "stemDe": "Text C",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Sekundärer Antisemitismus oder Post-Holocaust-Antisemitismus“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp132_q4",
+     "stemDe": "Text D",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Krisentheorie der Moderne“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Antisemitismusforschung",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Antisemitismusforschung&oldid=272279873",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Antisemitismusforschung&action=history",
+    "revisionId": 272279873,
+    "revisionTimestamp": "2026-11-18T22:21:42Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Antisemitismusforschung“, Wikipedia (de), Version 272279873 vom 2026-11-18, https://de.wikipedia.org/w/index.php?title=Antisemitismusforschung&oldid=272279873 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp133",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "PSYCHOLOGY_SOCIETY",
+   "titleDe": "Antworttendenz",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Viele der zuvor genannten Effekte auf der Seite der Befragten (Untersuchten) haben Entsprechungen auf der Seite der Untersucher (Interviewer), z. B. Beobachtungs- und Beurteilungsfehler als Halo-Effekt, bzw. Horn-Effekt oder bestimmte Merkmale des Interviewers (Ergebnisverzerrung durch die Interviewer). Wenn der Untersucher selbst bestimmte Erwartungen erkennen lässt, entsteht ein Versuchsleitereffekt (auch: Rosenthal-Effekt, Pygmalion-Effekt, Rosenhan-Experiment oder Versuchsleiter-Artefakt). Der Hawthorne-Effekt beschreibt, dass bereits die Teilnahme an einer Untersuchung besondere Erwartungen auslösen kann, die zur Verzerrung der Ergebnisse führen.\n\nText B: Akquieszenz: Die Ja-Sage-Tendenz (Inhaltsunabhängige Zustimmungstendenz, acquiescence tendency) ist die Neigung von Menschen, Fragen eher mit \"ja\", \"stimmt\" oder \"richtig\" zu beantworten, und zwar unabhängig vom Inhalt der Fragen. Die Ja-Sage-Tendenz findet man häufiger bei autoritären Persönlichkeiten und ängstlichen und konservativen Menschen als angepasstes Verhalten.\n\nText C: Begrifflich werden verschiedene Antworttendenzen unterschieden, doch sind diese empirisch-methodisch kaum voneinander abzugrenzen. Sie sind häufig untereinander verknüpft und werden von dem individuellen kognitiven Stil, semantischen und sprachlichen Schwierigkeiten, den Reihenfolgeeffekten usw. beeinflusst. Außerdem sind viele dieser Tendenzen wie die Ja-Sage-Tendenz, die Neigung zu sozialer Erwünschtheit oder die Neigung zu extremen oder zu mittleren Antwortkategorien typische Merkmale bestimmter Persönlichkeitseigenschaften.\n\nText D: Retrospektionseffekt (engl. recall bias, retrospection effect) bedeutet, dass Erlebnisse und Ereignisse im Rückblick, am nächsten Tag oder nach einigen Wochen positiver oder negativer bewertet werden, z. B. die erlebten Schmerzen in der Erinnerung intensiver als in den aktuell erhobenen Einschätzungen (negativer Retrospektionseffekt).",
+   "pool": [
+    "Einflüsse der Untersucher und der Untersuchungssituation",
+    "Formale Antworttendenzen",
+    "Inhaltliche Antworttendenzen",
+    "Kritik",
+    "Antwortverhalten"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp133_q1",
+     "stemDe": "Text A",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Einflüsse der Untersucher und der Untersuchungssituation“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp133_q2",
+     "stemDe": "Text B",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Formale Antworttendenzen“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp133_q3",
+     "stemDe": "Text C",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Kritik“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp133_q4",
+     "stemDe": "Text D",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Inhaltliche Antworttendenzen“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Antworttendenz",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Antworttendenz&oldid=267892889",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Antworttendenz&action=history",
+    "revisionId": 267892889,
+    "revisionTimestamp": "2026-06-12T20:06:49Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Antworttendenz“, Wikipedia (de), Version 267892889 vom 2026-06-12, https://de.wikipedia.org/w/index.php?title=Antworttendenz&oldid=267892889 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp134",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "POLITICS_SOCIETY",
+   "titleDe": "Armut",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Strukturfunktionalisten wie Herbert Gans sind der Meinung, dass Armut eine gesellschaftliche Funktion erfüllt. Aus diesem Grund trachtet jede Gesellschaft danach, ihre Armen zu haben. Laut Gans dienen die Armen als abschreckendes Beispiel und als Sündenböcke. So helfen sie, die dominante Kultur und Ideologie einer Gesellschaft zu erhalten.\n\nText B: Mit dem Übergang von vormodernen zu neuzeitlichen Gesellschaften änderte sich die Einstellung zur Armut. „Arme Gottes“ galten durchaus als natürlich und deren Unterstützung, Almosengabe gilt in vielen Religionen als religiöse Pflicht. Im Bereich des Islams wird die Zakāt bis heute als ein wichtiges Mittel zur Linderung von Armut betrachtet, weil durch sie angehäufter Reichtum eingesammelt und umverteilt wird. In Europa wird Armut seit der Renaissance zunehmend als Last aufgefasst, schon früher vorhandene Einrichtungen der Armenfürsorge blieben zwar erhalten, zunehmend wurden aber Zwangsmaßnahmen zur Armutsbekämpfung eingesetzt.\n\nText C: Relative und vereinzelt sogar absolute Armut muss nicht immer unfreiwillig erlitten werden. Sie kann sogar als Tugend aufgefasst werden, etwa im Kontext der Askese. Die Gründe können religiöser oder philosophischer Art sein. Manche vertreten und praktizieren auch aus Gründen der Gesundheit oder der ökologischen bzw. sozialen Nachhaltigkeit Konzepte eines einfachen Lebens bzw. eines Lebens in Bescheidenheit. Armut kann auch zelebriert und als eine Art Imponierverhalten offen gezeigt werden.\n\nText D: Das Konzept Base (oder Bottom) of the Pyramid (BoP) beschreibt in der Managementliteratur Geschäftsmodelle und Ansätze zur erfolgreichen Einbindung bisher weitgehend vernachlässigter Bevölkerungsschichten in unternehmerische Wertschöpfungsketten. Als „Base of the Pyramid“ wird dabei zunächst der unterste Teil der Welteinkommenspyramide beschrieben. Diese „Ärmsten der Welt“ sollen im Rahmen der handlungsleitenden Elemente des BoP-Konzeptes in die unternehmerische Wertschöpfung als Kunden, Lieferanten, Distributeure o. Ä. integriert werden. Grundgedanke ist, dass sich auf diese Weise die Verfolgung unternehmerischer Chancen zielgerecht mit dem Bemühen langfristiger Armutsbekämpfung verbinden lässt.",
+   "pool": [
+    "= Theorie der erlernten Hilflosigkeit =",
+    "Unternehmerische Armutsbekämpfung",
+    "= Strukturfunktionalismus und individualistische Theorien =",
+    "Freiwillig gewählte Armut",
+    "Politische Strategien"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp134_q1",
+     "stemDe": "Text A",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „= Strukturfunktionalismus und individualistische Theorien =“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp134_q2",
+     "stemDe": "Text B",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Politische Strategien“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp134_q3",
+     "stemDe": "Text C",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Freiwillig gewählte Armut“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp134_q4",
+     "stemDe": "Text D",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Unternehmerische Armutsbekämpfung“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Armut",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Armut&oldid=272059132",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Armut&action=history",
+    "revisionId": 272059132,
+    "revisionTimestamp": "2026-11-10T23:10:19Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Armut“, Wikipedia (de), Version 272059132 vom 2026-11-10, https://de.wikipedia.org/w/index.php?title=Armut&oldid=272059132 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp135",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "POLITICS_SOCIETY",
+   "titleDe": "Armut",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Es gibt in der Wissenschaft verschiedene Theorien darüber, was die Ursache der (wirtschaftlichen) Armut sei. Generell wird zwischen der Soziologie der Armut, die vor allem die Ursachen der Armut ergründen will, und der Armutsforschung unterschieden, die den Armen helfen will, ihr Leben zu verbessern.\n\nText B: Zudem hat sowohl die Entwicklungspolitik der zweiten Hälfte des 20. Jahrhunderts als auch die aktuelle wirtschaftliche Globalisierung das ökonomische Tun traditioneller Subsistenzwirtschaften prinzipiell als „Armut“ deklariert. Damit wird das Produzieren, Verarbeiten und Vermarkten für die unmittelbare Versorgung mit einem Zustand gleichgesetzt, der aus Arbeitslosigkeit, Obdachlosigkeit oder Unterdrückung folgt.\n\nText C: Helmut Klages war vor deutschem Hintergrund der Meinung, dass in Armut aufgewachsene Generationen eher zu Pflicht- und Akzeptanzwerten neigten. Zu den Pflicht- und Akzeptanzwerten zählen zum Beispiel Pflichterfüllung, Fleiß, Selbstlosigkeit und Hinnahmebereitschaft. In Reichtum aufgewachsene Generationen neigten eher zu Selbstverwirklichungswerten. Dazu zählen z. B. Spontaneität und Selbstverwirklichung.\n\nText D: Armut ist in vielen Teilen der Welt auch eine der wichtigsten Ursachen für Gefährdung und Zerstörung der Natur. Denn gerade die in der Armut begründeten schwerwiegenden Nöte und Probleme lassen den Umweltschutz in den Hintergrund treten. Die für den Schutz mitunter notwendigen finanziellen Mittel können in Regionen mit großer Armut nicht aufgebracht werden. Klaus Töpfer, der Leiter der UNO-Umweltbehörde UNEP, bezeichnete Armut als „das größte Gift für die Umwelt“; Erfolge im Umweltschutz setzten eine Bekämpfung der Armut voraus.",
+   "pool": [
+    "Einschränkung der kindlichen Entwicklung",
+    "Armut, Reichtum und Wertewandel",
+    "Globalisierter Eurozentrismus",
+    "Ursachen",
+    "Armut und Umweltzerstörung"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp135_q1",
+     "stemDe": "Text A",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Ursachen“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp135_q2",
+     "stemDe": "Text B",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Globalisierter Eurozentrismus“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp135_q3",
+     "stemDe": "Text C",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Armut, Reichtum und Wertewandel“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp135_q4",
+     "stemDe": "Text D",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Armut und Umweltzerstörung“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Armut",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Armut&oldid=272059132",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Armut&action=history",
+    "revisionId": 272059132,
+    "revisionTimestamp": "2026-11-10T23:10:19Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Armut“, Wikipedia (de), Version 272059132 vom 2026-11-10, https://de.wikipedia.org/w/index.php?title=Armut&oldid=272059132 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp136",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "ACADEMIC_RESEARCH",
+   "titleDe": "Attraktivitätsforschung",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Gleichwohl die Frage des Aussehens auch für alternde Männer nicht irrelevant zu sein scheint, möglicherweise als Beleg für männliche Identität ausmachende physische Stärke, sind Frauen attraktivitätsmäßig in viel stärkerem Maße auf ihr Äußeres reduziert. Alternde Frauen fürchten daher das Nachlassen oder den Verlust ihrer sexuellen Reize im Alter und fühlen sich durch die als Hässlichkeit angedeuteten Alterserscheinungen gehemmt, blockiert, ausgesperrt, in ihrem Frausein verneint. Ihre eigene Attraktivität beurteilen Frauen ungünstiger als Männer, und junge Frauen werden bevorzugt sowie am sexuell attraktivsten bewertet, wie Studien belegen.\n\nText B: funktionellen Magnetresonanztomographie werden die am Attraktivitätsurteil beteiligten Hirnstrukturen und die zugrundeliegenden neuronalen Prozesse erforscht. Die Suche nach den physiologischen Grundlagen des ästhetischen Empfindens geht dabei zum Teil über die menschliche Schönheit hinaus und bezieht – unter der Flagge der „Neuroesthetics“ – alle Arten von ästhetischen Objekten und Erfahrungen wie etwa Kunstwerke oder Musik mit ein.\n\nText C: Diese Hypothese kann sich auf verhaltensbiologische Erkenntnisse aus dem Tierreich stützen: In vielen Arten haben die am reichsten ornamentierten Individuen nicht nur eine höhere phänotypische Qualität, sondern auch eine reichlichere und gesündere Nachkommenschaft. In diesem Zusammenhang wird insbesondere der Symmetrie des Körperbaus eine besondere Bedeutung zugeschrieben. Sie wird von vielen Forschern als Zeichen von sog. „Entwicklungsstabilität“ und damit als Hinweis auf eine gute genetische Ausstattung aufgefasst.\n\nText D: Bei den heutzutage häufigeren Partnerschaften zwischen Partnern ähnlicher Herkunft und Bildung ähneln sich die Partner dagegen auch in ihrer Attraktivität: Schöne Menschen haben schöne Partner, weniger schöne Menschen dagegen auch weniger schöne Partner. Die Mechanismen, die zu dieser attraktivitätsmäßigen Schichtung des Partnermarktes führen, werden derzeit anhand des Speed-Dating intensiv erforscht.",
+   "pool": [
+    "Welchen biologischen „Sinn“ hat Schönheit?",
+    "Attraktivität und Partnerwahl",
+    "Bewertung von Schönheit",
+    "Aktuelle Entwicklungen",
+    "Welche Merkmale werden als attraktiv empfunden?"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp136_q1",
+     "stemDe": "Text A",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Bewertung von Schönheit“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp136_q2",
+     "stemDe": "Text B",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Aktuelle Entwicklungen“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp136_q3",
+     "stemDe": "Text C",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Welchen biologischen „Sinn“ hat Schönheit?“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp136_q4",
+     "stemDe": "Text D",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Attraktivität und Partnerwahl“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Attraktivitätsforschung",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Attraktivitätsforschung&oldid=263877469",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Attraktivitätsforschung&action=history",
+    "revisionId": 263877469,
+    "revisionTimestamp": "2026-02-01T10:08:11Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Attraktivitätsforschung“, Wikipedia (de), Version 263877469 vom 2026-02-01, https://de.wikipedia.org/w/index.php?title=Attraktivitätsforschung&oldid=263877469 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp137",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "POLITICS_SOCIETY",
+   "titleDe": "Austerität",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Für Ökonomen wie Hans-Werner Sinn war klar, dass Griechenland in eine scharfe Depression würde gehen müssen. Ökonomen wie Krugman, Thomas Piketty und Joseph Stiglitz zufolge zeige das Beispiel Griechenland, dass endlose Austeritätspolitik zu endloser Depression führe. Ökonomen wie Paul Krugman und Hans-Werner Sinn halten eine neue private Verschuldungskrise für vermeidbar, wenn sich Griechenland für einen Grexit entscheidet, da die Währungsabwertung zu einer schnellen Wiederherstellung der internationalen Wettbewerbsfähigkeit führe.\n\nText B: Laut Befürwortern soll durch eine Austeritätspolitik in Form von Steuererhöhungen bzw. Ausgabensenkungen die Nettoneuverschuldung des Staates begrenzt oder die Schuldenlast abgebaut werden. Das diene den Zielen, einen Staatsbankrott zu verhindern, Risikoaufschläge auf Staatsanleihen zu senken und internationale Vereinbarungen wie den Stabilitäts- und Wachstumspakt einzuhalten. Würden diese Ziele erreicht, wachse der finanzielle Handlungsspielraum des Staates und in der Regel auch das Vertrauen in die Wirtschaftspolitik des betreffenden Staates.\n\nText C: Die Wirkungen einer staatlichen Sparpolitik hängen insbesondere von der konjunkturellen Situation ab. Während das Betreiben einer antizyklischen Finanzpolitik (also das Sparen während des Aufschwungs und eine lockere Finanzpolitik während des Abschwungs) zumindest theoretisch breite Zustimmung findet, wird eine Austeritätspolitik in Krisenzeiten weitaus kritischer bewertet. In der Praxis wird Austeritätspolitik allerdings meist in Reaktion auf Überschuldung des Staatshaushalts zur Verhinderung eines Staatsbankrotts durchgeführt. Die Alternative der Weiterführung der Schuldenpolitik scheitert oft daran, dass die Kreditgeber nicht bereit sind, weitere Kredite bereitzustellen, da sie nicht mehr an eine Rückzahlung glauben.\n\nText D: In älterer Zeit war Austerität als Fremdwort der gehobenen deutschen Literatur- und Wissenschaftssprache auch noch in anderen Bedeutungen geläufig, so als ethisch-philosophischer Begriff für „Strenge, unbiegsame Hartnäckigkeit (der Tugend und Moral)“, für die in der lateinischen Tradition besonders die Unbeugsamkeit Catos d. J. als virtus austera Catonis sprichwörtlich war, oder als ästhetisch-kunstwissenschaftlicher Begriff für eine prunklos sparsame, auf das Nötigste beschränkte Gestaltungs- oder Ausstattungsweise, wie sie zum Beispiel dem mittelalterlichen Baustil der Zisterzienser zugeschrieben wird (zisterziensische Austerität).",
+   "pool": [
+    "Wirkung der Austeritätspolitik",
+    "Kritik an der Austeritätspolitik",
+    "Austerität in Griechenland",
+    "Ziele der Austeritätspolitik",
+    "Andere Bedeutung des Begriffs „Austerität“"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp137_q1",
+     "stemDe": "Text A",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Austerität in Griechenland“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp137_q2",
+     "stemDe": "Text B",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Ziele der Austeritätspolitik“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp137_q3",
+     "stemDe": "Text C",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Kritik an der Austeritätspolitik“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp137_q4",
+     "stemDe": "Text D",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Andere Bedeutung des Begriffs „Austerität““."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Austerität",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Austerität&oldid=270844223",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Austerität&action=history",
+    "revisionId": 270844223,
+    "revisionTimestamp": "2026-09-28T07:17:48Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Austerität“, Wikipedia (de), Version 270844223 vom 2026-09-28, https://de.wikipedia.org/w/index.php?title=Austerität&oldid=270844223 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp138",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "BUSINESS_CORPORATE",
+   "titleDe": "Betriebssicherheitsmanagement",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Die Haftungsrisiken für Geschäftsführer und deren Führungskräfte wurden durch das „Gesetz zur Kontrolle und Transparenz im Unternehmensbereich“ (KonTraG) erheblich erweitert (siehe auch „Aktiengesetz“). Das Risiko, im Unternehmen gegen Unternehmenspflichten zu verstoßen, dadurch Schäden zu verursachen und für diese Schäden zu haften, muss durch besondere organisatorische Maßnahmen vermieden werden. Durch eine wirkungsvolle Vernetzung der Managementsysteme lassen sich auch die Risiken von Verstößen gegen Unternehmenspflichten und die dadurch ausgelösten Haftungsrisiken systematisch erfassen und vermeiden.\n\nText B: Der Unternehmer bzw. der Datenschutzbeauftragte hat die Zulässigkeit, Erforderlichkeit, Zweckbindung aller erhobenen und gespeicherten Daten zu prüfen. Hierbei handelt es sich um die Sicherstellung der Rechte des Betroffenen und entsprechende, technische und organisatorische Datenverarbeitungsmaßnahmen (Anlage zu §9 BDSG). Die erhobenen Daten müssen für die Erfüllung der Arbeitsaufgabe tatsächlich notwendig sein. Bei der Gestaltung und Auswahl von Datenverarbeitungssystemen ist der Grundsatz der Datenvermeidung zu beachten.\n\nText C: Innerhalb des Betriebssicherheitsmanagement-Systems werden die verschiedenen betrieblichen Managementsysteme miteinander verknüpft. Die im Folgenden angesprochenen Managementsysteme sollen nur eine Auswahl darstellen. So kann natürlich auch z. B. ein Security-Managementsystem hervorragend in das Betriebssicherheitsmanagement-System integriert werden. Gerade die Flexibilität des Systems ist eine seiner zahlreichen Stärken.\n\nText D: Der Ablauf des Risikomanagementprozesses vollzieht sich – wie in allen modernen Managementsystemen in Form eines Regelkreises. Ausgehend von einer Risikostrategie sind die Risiken zu identifizieren, zu analysieren, zu bewerten, zu steuern und zu überwachen. Zur erfolgreichen Umsetzung kommt es darauf an, das Risikomanagement als einen kontinuierlichen Prozess im Unternehmen zu etablieren und in die wesentlichen Unternehmensprozesse zu integrieren. Seine Konzeption muss dabei gewährleisten, dass auf Veränderungen der risikobestimmenden Faktoren in angemessener Zeit reagiert werden kann.",
+   "pool": [
+    "Integrierte Managementsysteme",
+    "Datenschutzmanagement",
+    "Haftungsrisiken",
+    "Risikomanagement",
+    "Krisenmanagement"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp138_q1",
+     "stemDe": "Text A",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Haftungsrisiken“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp138_q2",
+     "stemDe": "Text B",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Datenschutzmanagement“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp138_q3",
+     "stemDe": "Text C",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Integrierte Managementsysteme“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp138_q4",
+     "stemDe": "Text D",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Risikomanagement“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Betriebssicherheitsmanagement",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Betriebssicherheitsmanagement&oldid=256538262",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Betriebssicherheitsmanagement&action=history",
+    "revisionId": 256538262,
+    "revisionTimestamp": "2025-05-31T20:54:14Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Betriebssicherheitsmanagement“, Wikipedia (de), Version 256538262 vom 2025-05-31, https://de.wikipedia.org/w/index.php?title=Betriebssicherheitsmanagement&oldid=256538262 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp139",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "BUSINESS_CORPORATE",
+   "titleDe": "Binnenmarkt",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Für einen Binnenmarkt, der durch die wirtschaftliche Integration verschiedener Staaten entstanden ist, wird – mitunter synonym – die Bezeichnung Gemeinsamer Markt verwendet, wobei Gemeinsamer Markt auch einen noch nicht voll verwirklichten Binnenmarkt bezeichnen kann. Das aktuell fortgeschrittenste Beispiel für die wirtschaftliche Integration vormals nationaler Volkswirtschaften ist der Europäische Binnenmarkt, der durch die Europäische Wirtschaftsgemeinschaft geschaffen wurde und eine der Grundlagen der Europäischen Union bildet. Diese ist zugleich nach den USA der weltweit zweitgrößte Binnenmarkt, gefolgt von der Volksrepublik China,  Japan und Indien.\n\nText B: Zunächst sollen zur Errichtung des Binnenmarktes die Rechts- und Verwaltungsvorschriften der Mitgliedstaaten angeglichen werden. Angleichung bedeutet Harmonisierung von nationalen Vorschriften. Die Angleichung bzw. Harmonisierung stellt keine Vereinheitlichung des nationalen Rechts dar. Der Grundsatz der Verhältnismäßigkeit ist zu beachten. Nur im Ausnahmefall ist es denkbar, dass eine Totalharmonisierung erforderlich ist. Dies könnten Richtlinien, Verordnungen oder Entscheidungen sein. Am geeignetsten dürften Richtlinien sein, welche das Ziel verbindlich vorgeben, die Ausgestaltung aber den einzelnen Mitgliedstaaten überlassen.\n\nText C: Die Marktpreise gehören zu den wichtigsten Marktdaten. Stimmen Weltmarktpreis und Binnenmarktpreis (zufällig) überein, so liegt ein Marktgleichgewicht vor. Liegt der Weltmarktpreis über dem Gleichgewichtspreis auf dem Binnenmarkt, so wird die inländische Produktion ihr Güterangebot im Rahmen der Angebotskurve ausdehnen, umgekehrt wird die inländische Güterproduktion sinken oder eingestellt, weil der Weltmarktpreis niedriger ist als der Binnenmarktpreis.\n\nText D: Ein Binnenmarkt ist ein Gebiet ohne Grenzen für alles, was sich im wirtschaftlichen Geschehen von einem Ort zu einem anderen bewegen soll, seien es verkaufte Waren und angebotene Dienstleistungen (Binnenhandel), arbeitsuchende Arbeitskräfte (Freizügigkeit auf dem Arbeitsmarkt) oder das notwendige Kapital (gemeinsamer Finanzmarkt).",
+   "pool": [
+    "Wirtschaftliche Aspekte",
+    "Methoden",
+    "Allgemeines",
+    "Binnenmarkt als Wirtschafts- und Rechtsbegriff",
+    "Begriffsinhalt"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp139_q1",
+     "stemDe": "Text A",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Allgemeines“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp139_q2",
+     "stemDe": "Text B",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Methoden“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp139_q3",
+     "stemDe": "Text C",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Wirtschaftliche Aspekte“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp139_q4",
+     "stemDe": "Text D",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Begriffsinhalt“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Binnenmarkt",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Binnenmarkt&oldid=264764776",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Binnenmarkt&action=history",
+    "revisionId": 264764776,
+    "revisionTimestamp": "2026-02-26T11:06:36Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Binnenmarkt“, Wikipedia (de), Version 264764776 vom 2026-02-26, https://de.wikipedia.org/w/index.php?title=Binnenmarkt&oldid=264764776 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp140",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "CULTURE_ARTS",
+   "titleDe": "Bio-basierter Kunststoff",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Als Ausgangsstoffe für biobasierte Kunststoffe dienen aktuell vor allem Stärke und Cellulose als Biopolymere von Zuckern, mögliche Ausgangspflanzen sind stärkehaltige Pflanzen wie Mais oder Zuckerrüben sowie Hölzer, aus denen Cellulose gewonnen werden kann. Weitere potenzielle Rohstoffe wie Chitin und Chitosan, Lignin, Casein, Gelatine, Getreideproteine und Pflanzenöl kommen ebenfalls für die Herstellung von biobasierten Kunststoffen in Frage. Abhängig von ihrer Zusammensetzung, dem Herstellungsverfahren und Beimischung von Additiven ändern sich Formbarkeit, Härte, Elastizität, Bruchfestigkeit, Temperatur-, Wärmeformbeständigkeit und chemische Beständigkeit.\n\nText B: Aus Pflanzen gewonnene biobasierte Kunststoffe setzen beim Abbau oder bei einer energetischen Nutzung nur so viel CO2 frei, wie sie während der Wachstumsphase aufgenommen haben. Damit haben sie bezüglich der rohstoffbasierten CO2-Emission einen Vorteil gegenüber Kunststoffen petrochemischer Basis. Dennoch sind biobasierte Kunststoffe nicht CO2-neutral, da der Transport und die Herstellung Emissionen verursachen.\n\nText C: Die Polymilchsäure (Polylactid, PLA) entsteht durch Polymerisation von Milchsäure, die wiederum ein Produkt der Fermentation aus Zucker und Stärke durch Milchsäurebakterien ist. Die Polymere werden nachfolgend bei der Polymerisation aus den unterschiedlichen Isomeren der Milchsäure, der D- und der L-Form, entsprechend den gewünschten Eigenschaften des resultierenden Kunststoffs gemischt. Weitere Eigenschaften können durch Copolymer wie Glykolsäure erreicht werden.\n\nText D: Das Biopolymer Polyhydroxybuttersäure (PHB) ist ein fermentativ herstellbarer Polyester mit Eigenschaften ähnlich denen des petrochemisch erzeugten Kunststoffs Polypropylen. Es kann auf Basis von Zucker und Stärke hergestellt werden, die Synthese ist jedoch auch aus anderen Nährstoffen wie Glycerin und Palmöl möglich.",
+   "pool": [
+    "Polyhydroxyalkanoate, speziell Polyhydroxybuttersäure (PHB)",
+    "Polymilchsäure (PLA)",
+    "Weitere Biopolymere",
+    "Rohstoffe und Typen von biobasierten Kunststoffen",
+    "Ökologische Aspekte"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp140_q1",
+     "stemDe": "Text A",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Rohstoffe und Typen von biobasierten Kunststoffen“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp140_q2",
+     "stemDe": "Text B",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Ökologische Aspekte“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp140_q3",
+     "stemDe": "Text C",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Polymilchsäure (PLA)“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp140_q4",
+     "stemDe": "Text D",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Polyhydroxyalkanoate, speziell Polyhydroxybuttersäure (PHB)“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Bio-basierter Kunststoff",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Bio-basierter_Kunststoff&oldid=270831710",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Bio-basierter_Kunststoff&action=history",
+    "revisionId": 270831710,
+    "revisionTimestamp": "2026-09-27T17:22:56Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Bio-basierter Kunststoff“, Wikipedia (de), Version 270831710 vom 2026-09-27, https://de.wikipedia.org/w/index.php?title=Bio-basierter_Kunststoff&oldid=270831710 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp141",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "ENVIRONMENT_URBAN",
+   "titleDe": "Biosphärenreservat",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Pflegezonen (buffer zones): Diese Bereiche sollen die Kernzonen umschließen bzw. an sie so angrenzen, dass kein harter Übergang von Wildnis zu Bereichen üblicher Nutzung besteht. Hier sollen Aktivitäten schonender, naturnaher Landnutzung stattfinden, die mit den Schutzzielen vereinbar sind z. B. schonender Tourismus oder ökologischer Landbau.\n\nText B: Viele Staaten haben zur Mitwirkung im MAB-Programm Nationalkomitees gegründet, andere Staaten haben nur einen nationalen Kontaktpunkt (focal point). Oft sind die Nationalkomitees an UNESCO-Nationalkommissionen angegliedert. In Deutschland ist das MAB-Nationalkomitee ein unabhängiges Gremium von derzeit 13 Experten aus allen für MAB einschlägigen Fachbereichen, das vom Bundesumweltminister berufen wird und dem ein Vertreter des Ministeriums vorsitzt.\n\nText C: Das deutsche MAB-Nationalkomitee begutachtet und berät Vorschläge für neue Biosphärenreservate, begleitet bestehende bei der Weiterentwicklung als Modellregionen für nachhaltige Entwicklung und evaluiert sie alle 10 Jahre in einem aufwändigen Prozess. Die Geschäftsstelle des deutschen MAB-Nationalkomitees ist beim Bundesamt für Naturschutz angesiedelt.\n\nText D: Damit liegt die Hauptaufgabe der Biosphärenreservate heute in Bereitstellung von Ökosystemleistungen aller Art, was der Einsicht folgt, dass die Schutzziele des MAB-Programms nur finanzierbar und umsetzbar sind, wenn die Schutzgüter tatsächlich vor Ort als wertvolle Ressource zur Lösung aktueller Probleme und sozioökonomischer Bedürfnisse erkannt werden.",
+   "pool": [
+    "Aktionsplan von Madrid",
+    "Ziele, Funktionen und Zonierung der Reservate",
+    "Organe des MAB-Programms",
+    "Kriterien der Biosphärenreservate",
+    "Deutschland"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp141_q1",
+     "stemDe": "Text A",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Ziele, Funktionen und Zonierung der Reservate“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp141_q2",
+     "stemDe": "Text B",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Organe des MAB-Programms“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp141_q3",
+     "stemDe": "Text C",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Deutschland“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp141_q4",
+     "stemDe": "Text D",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Aktionsplan von Madrid“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Biosphärenreservat",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Biosphärenreservat&oldid=266651203",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Biosphärenreservat&action=history",
+    "revisionId": 266651203,
+    "revisionTimestamp": "2026-05-01T15:25:52Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Biosphärenreservat“, Wikipedia (de), Version 266651203 vom 2026-05-01, https://de.wikipedia.org/w/index.php?title=Biosphärenreservat&oldid=266651203 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp142",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "ENVIRONMENT_URBAN",
+   "titleDe": "Biotonne",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Das Bundesgesundheitsamt in Berlin weist darauf hin, dass es für abwehrgeschwächte Menschen eine gesundheitliche Gefährdung durch die Bioabfalltonne gibt. Als gefährdete Risikogruppen gelten: Leukämiekranke, Patienten, bei denen infolge einer Organtransplantation das Abwehrsystem medikamentös unterdrückt ist, chronisch Lungen-, Leber- und Nierenkranke, Patienten, die unter Kortikosteroidbehandlung stehen. Dass sich besonders gefährdete Personen in allen Lebenslagen vorsichtiger verhalten als ihre Mitmenschen, ist Gegenstand gesundheitlicher Aufklärung und ein wichtiges Ziel des Bundesgesundheitsamtes.\n\nText B: Die Auswertung der Absatz- und Vermarktungswege von 3 Mio. Tonnen Kompost zeigen, dass die Landwirtschaft mit mehr als 50 % der wichtigste Abnehmer ist. Kompost wird hier als Mehrnährstoff- und Humusdünger eingesetzt. Dieser Bereich hat nicht zuletzt durch die gestiegenen Düngemittelpreise einen deutlichen Zuwachs erfahren. Des Weiteren wird Kompost u. a. auch als Substratkomponente in den Bereichen Hobbygartenbau, Rekultivierung und Landschaftsbau eingesetzt.\n\nText C: Ähnlich entschied das Verwaltungsgericht Köln; hier wurde dem Satzungsgeber die Möglichkeit verschafft, zur Aufrechterhaltung der Funktionsfähigkeit der Bioabfallerfassung und -verwertung auch diejenigen mit Kosten der Biotonne zu belasten, die diese nicht nutzen. Einen Gebührenabschlag für die praktizierte Eigenkompostierung schließe dies entsprechend dem Regierungsentwurf zum LAbfG NW nicht aus.\n\nText D: Bioabfälle sind leicht zersetzbar und können unter ungünstigen Bedingungen in Fäulnis übergehen mit der Folge, dass Geruchsemissionen entstehen. Fäulnisprozesse entstehen unter Luftabschluss. Dies ist beispielsweise der Fall, wenn Bioabfälle in der Tonne zu einer „nassen Pampe“ verbacken. Es sollte daher darauf geachtet werden, dass eher nasse und eher trockene Bioabfälle gemischt in die Biotonne kommen.",
+   "pool": [
+    "Umgang mit der Biotonne",
+    "Sammelsysteme",
+    "Gebühr und Anschlusszwang",
+    "Vermarktung",
+    "Gesundheitliche Aspekte"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp142_q1",
+     "stemDe": "Text A",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Gesundheitliche Aspekte“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp142_q2",
+     "stemDe": "Text B",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Vermarktung“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp142_q3",
+     "stemDe": "Text C",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Gebühr und Anschlusszwang“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp142_q4",
+     "stemDe": "Text D",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Umgang mit der Biotonne“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Biotonne",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Biotonne&oldid=269408597",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Biotonne&action=history",
+    "revisionId": 269408597,
+    "revisionTimestamp": "2026-08-06T02:09:55Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Biotonne“, Wikipedia (de), Version 269408597 vom 2026-08-06, https://de.wikipedia.org/w/index.php?title=Biotonne&oldid=269408597 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp143",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "ENVIRONMENT_URBAN",
+   "titleDe": "Bodenschutz",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Es existieren Maßnahmen, um Böden im Allgemeinen zu schützen. Böden mit hoher Funktionserfüllung sind in Deutschland im Besonderen geschützt. Da Boden zahlreiche Funktionen gleichzeitig erfüllen kann, sind auch die möglichen Schutzmaßnahmen äußerst vielfältig. Stehen mehrere Funktionen in Konkurrenz zueinander, muss oft eine Gewichtung getroffen werden, z. B. bei der Ausweisung von Bauland.\n\nText B: In der Forstwirtschaft wird der Boden über die Wahl der angepflanzten Bäume beeinflusst. Diese nehmen z. B. Einfluss auf die im Boden entstehenden Humusformen oder die Nährstoffauswaschung. Der (meist dauerhafte) Bewuchs des Bodens verhindert in der Regel wirkungsvoll Erosion und Auswaschung. Insgesamt sind Wälder in Mitteleuropa die naturnaheste Nutzung eines Bodens mit dem damit verbundenen geringsten Schadpotential. Monokulturen nicht ortsüblicher Arten (Fichten, Kiefern) können aber durchaus negative Folgen haben wie Bodenversauerung oder Artenausdünnung.\n\nText C: Der Landwirtschaft kommt eine besondere Bedeutung zu. Zum einen wegen ihrer Wichtigkeit für die Ernährung der Bevölkerung, zum anderen wegen ihrer direkten Abhängigkeit vom Boden (außer in der Hydrokultur), und ihrem großen Einfluss auf diesen (47,5 % der Fläche Deutschlands ist landwirtschaftlich genutzt).\n\nText D: Neben den allgemeinen Maßnahmen bei der Bebauung ist die Industrie in erster Linie für Kontaminationen verantwortlich. Selbstverständliche Bereiche des Umweltschutzes wie der Immissions- und Gewässerschutz sind damit gleichbedeutend mit Bodenschutz. Ein Austritt von Kontaminanten sollte so gering als möglich gehalten werden.",
+   "pool": [
+    "Landwirtschaft",
+    "Industrie",
+    "Maßnahmen des Bodenschutzes",
+    "Schutzwürdigkeit von Böden",
+    "Forstwirtschaft"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp143_q1",
+     "stemDe": "Text A",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Maßnahmen des Bodenschutzes“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp143_q2",
+     "stemDe": "Text B",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Forstwirtschaft“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp143_q3",
+     "stemDe": "Text C",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Landwirtschaft“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp143_q4",
+     "stemDe": "Text D",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Industrie“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Bodenschutz",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Bodenschutz&oldid=262387553",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Bodenschutz&action=history",
+    "revisionId": 262387553,
+    "revisionTimestamp": "2025-12-13T15:21:19Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Bodenschutz“, Wikipedia (de), Version 262387553 vom 2025-12-13, https://de.wikipedia.org/w/index.php?title=Bodenschutz&oldid=262387553 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp144",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "LEGAL_ADMINISTRATIVE",
+   "titleDe": "Bürokratieabbau",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: In Reaktion auf die nach den Terroranschlägen vom 11. September eilig und relativ zahlreich erlassenen Gesetze und Gesetzesänderungen stellten die Datenschutzbeauftragten fest, dass gerade bei Gesetzen, deren Zweckmäßigkeit nicht vorher abgeschätzt werden könne eine zeitliche Befristung oder zumindest eine Evaluationspflicht bestehen müsste. Dem kam der Gesetzgeber zum Teil nach.\n\nText B: Bürokratieabbau wird synonym mit Entbürokratisierung verwendet. Bürokratieabbau wird in der Regel allgemeiner als Deregulierung gebraucht, die sich lediglich auf den Abbau von Regeln bezieht. In der Schweiz ist meist von Bürokratiebefreiung die Rede. Die englische Entsprechung zu Bürokratieabbau lautet cutting red tape.\n\nText C: Mit Hilfe der verschiedenen Omnibus-Pakete sollen die Verwaltungskosten der europäischen Unternehmen jährlich um 6,3 Milliarden Euro sinken, während gleichzeitig private und öffentliche Investitionsgelder in Höhe von 50 Milliarden Euro mobilisiert werden könnten. Allerdings dürften unternehmerische Nachhaltigkeitsbestrebungen und damit die Ziele des Green-Deal abgeschwächt werden.\n\nText D: Die Kosten für die Bürokratie kommen den Menschen nicht unmittelbar zugute, auch steigt mit der Bürokratie unter Umständen die Besitzstandswahrung, die Korruptionsanfälligkeit und die Bereicherung innerhalb des Systems. Dadurch werde die private und wirtschaftliche Entwicklung behindert. Der Begriff schließt aber auch Kritik an der Umsetzung dieser Vorschriften durch Beamte und Angestellte in den Verwaltungen ein.",
+   "pool": [
+    "Wirtschaftlicher und politischer Aspekt",
+    "Europäische Union",
+    "Problematik",
+    "Bund-Deutschland",
+    "Abgrenzung des Begriffs"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp144_q1",
+     "stemDe": "Text A",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Bund-Deutschland“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp144_q2",
+     "stemDe": "Text B",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Abgrenzung des Begriffs“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp144_q3",
+     "stemDe": "Text C",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Europäische Union“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp144_q4",
+     "stemDe": "Text D",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Wirtschaftlicher und politischer Aspekt“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Bürokratieabbau",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Bürokratieabbau&oldid=272020042",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Bürokratieabbau&action=history",
+    "revisionId": 272020042,
+    "revisionTimestamp": "2026-11-09T16:20:34Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Bürokratieabbau“, Wikipedia (de), Version 272020042 vom 2026-11-09, https://de.wikipedia.org/w/index.php?title=Bürokratieabbau&oldid=272020042 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp145",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "ENVIRONMENT_URBAN",
+   "titleDe": "CO2-Bilanz",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Alle relevanten Emissionen, einschließlich relevanter negativer Emissionen, sollen in die Bilanz einfließen. Bei Produkten kann sich die Relevanz nach Obergrenzen richten. Nur unter Einbeziehung aller relavanten Emissionen entlang der Wertschöpfungskette bzw. des Lebenszyklus entsteht ein Gesamtbild der Klimawirkung. Soweit Informationen ausgelassen werden, muss dies nachvollziehbar begründet werden.\n\nText B: Für den Betrieb von IT-Systemen stellt sich im Zusammenhang mit dem sich ergebenden CO2-Fußabdruck die Frage, ab wann sich der Austausch von Altgeräten durch modernerer Prozessoren auf Grund des Effizienzgewinns auch ökologisch rechtfertigen lässt. Im Rahmen einer Modellrechnung des Hasso-Plattner-Instituts (HPI) konnten in Abhängigkeit der Effizienz der Energieerzeugung im Bezug auf den CO2-Ausstoß, Schätzungen für die Betriebsdauer ermittelt werden nach denen ein Ersatz der Altgeräte für Datenbankserver gerechtfertigt ist. Je nach CO2-Ausstoß schwanken die ermittelten Werte zwischen 1,4 und 17 Jahren.\n\nText C: Für Staaten erfolgt die Bilanzierung der Treibhausgasemissionen im Rahmen internationaler Abkommen meist nach dem Territorialprinzip, d. h. produktionsbasiert: Es werden die direkten Emissionen erfasst, die im Inland auf dem Territorium des Staates entstehen. Mitgliedsstaaten der Klimarahmenkonvention (UNFCCC) und des Übereinkommens von Paris müssen jährlich solche nationale Treibhausgasbilanzen, meist Nationales Treibhausgasinventar genannt, erstellen und einen nationalen Inventarbericht beim Sekretariat der UNFCCC einreichen.\n\nText D: Bei einem Projekt im Traisental wurde die Prozesskette analysiert und auf Grund der Ergebnisse jene Bereiche identifiziert, die den größten Einfluss auf den Carbon Footprint hatten. Als funktionelle Einheit wurde 1 Liter Wein festgelegt. Die Untersuchung umfasste die Prozessschritte Weingarten, Weinerzeugung, Verpackung, Abfälle und Vertrieb. Im Laufe der Traubenproduktion im Weingarten, der Weinherstellung im Keller inklusive Entsorgung der Abfälle und der Abfüllung eines durchschnittlichen Weines werden bis zum Verlassen des Weinkellers rund 1,7 kg CO2e emittiert. Für den Transport zum Verbraucher kommen noch rund 0,2 kg CO2e pro Liter dazu.",
+   "pool": [
+    "Weinbau",
+    "Prinzipien",
+    "Verantwortungsverschiebung",
+    "Nationale Treibhausgasbilanzen",
+    "Informationstechnologie und Elektronik"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp145_q1",
+     "stemDe": "Text A",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Prinzipien“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp145_q2",
+     "stemDe": "Text B",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Informationstechnologie und Elektronik“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp145_q3",
+     "stemDe": "Text C",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Nationale Treibhausgasbilanzen“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp145_q4",
+     "stemDe": "Text D",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Weinbau“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "CO2-Bilanz",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=CO2-Bilanz&oldid=270362911",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=CO2-Bilanz&action=history",
+    "revisionId": 270362911,
+    "revisionTimestamp": "2026-09-10T06:39:48Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„CO2-Bilanz“, Wikipedia (de), Version 270362911 vom 2026-09-10, https://de.wikipedia.org/w/index.php?title=CO2-Bilanz&oldid=270362911 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp146",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "ENVIRONMENT_URBAN",
+   "titleDe": "CO2-Bilanz",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Die Bilanzierung der CO2-Emissionen soll die gezielte und effektive Verminderung von Treibhausgasemissionen innerhalb des betrachteten Bereichs ermöglichen. Wer die CO2-Fußabdrücke mehrerer Handlungsalternativen kennt, kann diese Zahlen mit anderen Faktoren abwägen und bei Entscheidungen berücksichtigen. Der Blick auf eine möglichst breite Basis an Emissionsquellen hilft dabei, kosteneffektiv vorzugehen. Für größere Aktivitätszusammenhänge, ganze Unternehmen oder Systeme ermöglicht erst eine ausreichend detaillierte Bilanzierung, Ansatzpunkte für Emissionsminderungen zu finden.\n\nText B: Ein CO2-Fußabdruck von Personen soll eine Hilfestellung bei der Verringerung des eigenen CO2-Ausstoßes bieten. Zunächst wird der aktuelle CO2-Fußabdruck errechnet, damit man eine grobe Vorstellung seines eigenen Ausstoßes bekommt. Der nächste Schritt ist, den Ausstoß zu verringern durch z. B. das Umstellen auf energiesparende Geräte, auf Strom aus erneuerbaren Energien, die effektivere Nutzung von Energie bei der Heizung und das Verändern von Alltagshandlungen, um Energie zu sparen. Man sollte „stromfressende“ Altgeräte unbrauchbar machen oder verschrotten (oder jemandem geben, dessen Altgerät noch stromfressender ist).\n\nText C: Die Lebenszyklusanalyse (Life Cycle Assessment, LCA) kann als Ökobilanz neben der CO2-Bilanz auch den Verbrauch von Ressourcen wie Landverbrauch oder Wasserverbrauch mit einschließen. Auch das Produktdesign selbst kann dabei unter Kriterien des Ökodesigns beurteilt werden. Beispielsweise gibt es Vorschläge, für Solarmodule einen maximal zulässigen Schwellwert des CO2-Fußabdrucks und eine Kennzeichnung des CO2-Fußabdrucks auf Solarmodulen verbindlich festzulegen, wodurch die Klimaschutzwirkung transparenter würde und Marktanreize entstünden.\n\nText D: Indirekte Kohlenstoffemissionen sind Emissionen aus Quellen, die dem untersuchten Prozess vor- oder nachgelagert sind und auch als Scope 2 oder Scope 3 Emissionen bezeichnet werden. Scope 2 Emissionen sind die indirekten Emissionen, die mit eingekaufter Elektrizität, Wärme und/oder Dampf verbunden sind, die am Standort verwendet werden. Scope 3 Emissionen sind alle anderen indirekten Emissionen, die aus den Aktivitäten einer Organisation stammen, aber aus Quellen, die sie nicht besitzt oder kontrolliert. Emissionen aus vorgelagerten Prozessen werden auch als Upstream-Emissionen bezeichnet, solche aus nachgelagerten Downstream-Emissionen.",
+   "pool": [
+    "Direkte Kohlenstoffemissionen",
+    "Nutzen",
+    "Der CO2-Fußabdruck einer Person",
+    "Indirekte Kohlenstoffemissionen",
+    "Definition und Normen"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp146_q1",
+     "stemDe": "Text A",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Nutzen“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp146_q2",
+     "stemDe": "Text B",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Der CO2-Fußabdruck einer Person“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp146_q3",
+     "stemDe": "Text C",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Definition und Normen“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp146_q4",
+     "stemDe": "Text D",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Indirekte Kohlenstoffemissionen“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "CO2-Bilanz",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=CO2-Bilanz&oldid=270362911",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=CO2-Bilanz&action=history",
+    "revisionId": 270362911,
+    "revisionTimestamp": "2026-09-10T06:39:48Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„CO2-Bilanz“, Wikipedia (de), Version 270362911 vom 2026-09-10, https://de.wikipedia.org/w/index.php?title=CO2-Bilanz&oldid=270362911 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp147",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "SCIENCE_TECHNOLOGY",
+   "titleDe": "Computervermittelte Kommunikation",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: In sozialen Netzwerken wie Facebook bilden die Teilnehmer eine Online-Community, die untereinander neben privaten Nachrichten in Form von Chats und E-Mails auch über öffentliche Gruppendiskussionen und im Besonderen über persönliche Pinnwände kommunizieren können. Diese Pinnwände agieren als asynchrones Kommunikationsmittel, sind einer Person zugeordnet, aber häufig von jedermann lesbar und mit Nachrichten befüllbar.\n\nText B: Sender und Selbstdarstellung: In der computervermittelten Kommunikation ist es den Kommunizierenden nicht möglich, einander zu hören oder zu sehen. Weiterhin findet der Austausch zeitversetzt und textbasiert statt. Dies hat zur Folge, dass der Sender die von ihm preisgegebenen Informationen über sich selbst in selektiver Weise darstellen und weiterleiten kann. So eröffnet sich für den Sender die Möglichkeit, ein positives Selbstbild von sich zu schaffen, in dem beispielsweise die Aufmerksamkeit des Kommunikationspartners auf bestimmte Persönlichkeitsaspekte gelenkt wird.\n\nText C: Ein solches pro- und antisoziales Verhalten kann durch jene Anonymität sichergestellt werden und diesbezügliche Handlungsspielräume eröffnen. Dieses antisoziale und deviante Verhalten wird als Flaming bezeichnet. Zusammenfassend kann man die Effekte der Filtertheorie als thematisierte Effekte der Egalisierung und Anomie bezeichnen.\n\nText D: Bei der asynchronen Kommunikation wird Raum und Zeit überwunden. Somit ist keine zeitgleiche Anwesenheit von Sender und Empfänger notwendig, wie es bei der synchronen Kommunikation der Fall ist. Dies bringt den Nachteil mit sich, dass die Aufmerksamkeit des Empfängers nicht kontrolliert werden kann. Im Gegenzug bleibt asynchrone Kommunikation häufig auch im Nachhinein noch nachvollziehbar.",
+   "pool": [
+    "Filtertheorie",
+    "Weiteres",
+    "Hyperpersonal Model (HPM)",
+    "Asynchrone CVK",
+    "Videokonferenzen"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp147_q1",
+     "stemDe": "Text A",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Weiteres“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp147_q2",
+     "stemDe": "Text B",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Hyperpersonal Model (HPM)“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp147_q3",
+     "stemDe": "Text C",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Filtertheorie“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp147_q4",
+     "stemDe": "Text D",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Asynchrone CVK“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Computervermittelte Kommunikation",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Computervermittelte_Kommunikation&oldid=268257158",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Computervermittelte_Kommunikation&action=history",
+    "revisionId": 268257158,
+    "revisionTimestamp": "2026-06-27T02:28:53Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Computervermittelte Kommunikation“, Wikipedia (de), Version 268257158 vom 2026-06-27, https://de.wikipedia.org/w/index.php?title=Computervermittelte_Kommunikation&oldid=268257158 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp148",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "SCIENCE_TECHNOLOGY",
+   "titleDe": "Computervermittelte Kommunikation",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Über Screen-Sharing können Bildschirminhalte geteilt werden, was beispielsweise zur Fernwartung oder dem verteilten Halten von Präsentationen genutzt wird. Groupware, Software zur Unterstützung der Zusammenarbeit in einer Gruppe über zeitliche oder räumliche Distanz hinweg, nutzt Screen-Sharing als einen möglichen Kommunikationsweg neben E-Mail, Chats, Wikis und Videokonferenzen.\n\nText B: IRC funktioniert nach dem Client/Server-Prinzip. Das IRC besteht aus einem weltweiten Netzwerk mit sehr vielen Servern. Hierbei handelt es sich in der Regel um Unix-Workstations. In diesem Netzwerk werden die gesamten Benutzerdaten und Nachrichten verwaltet. Am anderen Ende ist der sogenannte Client, das Programm, mit dem der Anwender Zugang zum weltweiten Netzwerk erhält.\n\nText C: Die gebräuchlichste Art der Kategorisierung der computervermittelten Kommunikation ist die Unterscheidung zwischen synchroner und asynchroner Kommunikation. Es gibt jedoch auch andere Ansätze der Unterscheidung, z. B. nach der Anzahl der beteiligten Personen (one-to-one, one-to-many, many-to-one und many-to-many CVK), nach der Zusammensetzung der Gruppe und ihren Kommunikationszielen oder danach, ob die Kommunikation moderiert oder unmoderiert stattfindet.\n\nText D: Diese Form der Kommunikation findet direkt und unmittelbar statt. Der bzw. die Kommunikationspartner sind physisch anwesend. Eine solche Kommunikation kann z. B. in einem Kaffee mit Freunden stattfinden. Diese Kommunikation erfolgt mit sprachlichen, prosodischen, nonverbalen, haptischen und sozialen Informationen und ist kaum formalisiert.",
+   "pool": [
+    "Formen",
+    "Auswirkungen der Anonymität",
+    "Abgrenzung als Kommunikationstyp",
+    "Chat",
+    "Weiteres"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp148_q1",
+     "stemDe": "Text A",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Weiteres“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp148_q2",
+     "stemDe": "Text B",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Chat“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp148_q3",
+     "stemDe": "Text C",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Formen“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp148_q4",
+     "stemDe": "Text D",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Abgrenzung als Kommunikationstyp“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Computervermittelte Kommunikation",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Computervermittelte_Kommunikation&oldid=268257158",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Computervermittelte_Kommunikation&action=history",
+    "revisionId": 268257158,
+    "revisionTimestamp": "2026-06-27T02:28:53Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Computervermittelte Kommunikation“, Wikipedia (de), Version 268257158 vom 2026-06-27, https://de.wikipedia.org/w/index.php?title=Computervermittelte_Kommunikation&oldid=268257158 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp149",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "BUSINESS_CORPORATE",
+   "titleDe": "Corporate Governance",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Corporate Governance und Management werden oft mit demselben Begriff „Unternehmensführung“ übersetzt. Diese Übersetzung trifft für Corporate Governance nicht zu. Management ist die Unternehmensleitung, die auch ohne Berücksichtigung von Corporate-Governance-Regeln möglich ist. Corporate Governance dagegen ist die „verantwortungsvolle Unternehmensführung und -kontrolle“.\n\nText B: Mit der Verknüpfung von Aufgabentypologie und Leitsätzen schafft der Corporate-Governance-Bericht ein Modell, das die Erfüllung von Bundesaufgaben im öffentlichen Interesse auch nach ihrer Auslagerung gewährleistet und die kohärente Steuerung der Unternehmungen des Bundes sicherstellt. Vertiefende Ausführungen zu den 28 Leitsätzen finden sich in einem Erläuternden Bericht der Eidgenössischen Finanzverwaltung.\n\nText C: Bisher existiert weltweit noch kein einheitliches Verständnis oder eine einheitliche Definition, was Corporate Governance genau bedeutet oder umfasst. Ganz allgemein kann Corporate Governance aber als die Gesamtheit aller internationalen und nationalen Regeln, Vorschriften, Werte und Grundsätze verstanden werden, die für Unternehmen gelten und bestimmen, wie diese geführt und überwacht werden.\n\nText D: Die Frage nach der inhaltlichen Ausgestaltung der Handlungs- und Leitungsmaxime ist insbesondere nach der Rechtsprechung des Bundesgerichtshofs im Mannesmann-Prozess unter Verweis auf das Unternehmensinteresse zu beantworten. Dabei bilden die Interessen der Anteilseigner und Arbeitnehmer die Mindestinteressen, die zur Definition des Unternehmensinteresses heranzuziehen sind. Das Unternehmensinteresse begrenzt nach geltender höchstrichterlicher Rechtsprechung die Ermessensausübung des Vorstandes nach § 76 Abs. 1 AktG.",
+   "pool": [
+    "Abgrenzung vom Begriff Management",
+    "Sozialer Bereich",
+    "Deutschland",
+    "Schweiz",
+    "Allgemein"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp149_q1",
+     "stemDe": "Text A",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Abgrenzung vom Begriff Management“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp149_q2",
+     "stemDe": "Text B",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Schweiz“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp149_q3",
+     "stemDe": "Text C",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Allgemein“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp149_q4",
+     "stemDe": "Text D",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Deutschland“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Corporate Governance",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Corporate_Governance&oldid=268134398",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Corporate_Governance&action=history",
+    "revisionId": 268134398,
+    "revisionTimestamp": "2026-06-22T11:00:56Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Corporate Governance“, Wikipedia (de), Version 268134398 vom 2026-06-22, https://de.wikipedia.org/w/index.php?title=Corporate_Governance&oldid=268134398 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp150",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "BUSINESS_CORPORATE",
+   "titleDe": "Corporate Governance",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Die theoretischen Grundlagen der Corporate Governance betrachten die Herausforderungen und Problemstellungen der Steuerung und Kontrolle von Unternehmen aus unterschiedlichen Blickwinkeln und entwickeln dabei Lösungen, die das Verhalten von Individuen in Organisationen bei der Lösung der organisatorischen Probleme besser erklären sollen.\n\nText B: Ähnlich wie in der Schweiz ist die Situation auch in Österreich. Der österreichische „Arbeitskreis für Corporate Governance“ hat den österreichischen Corporate-Governance-Kodex erstellt. Will ein Unternehmen an der Wiener Börse notiert sein, muss es zustimmen, diesen Kodex einzuhalten. Der Kodex enthält:\n\nText C: Die Vorschläge der Kommission werden in Fachkreisen kontrovers diskutiert. Insbesondere die Aufnahme einer Diversitäts-Klausel in den Kodex stellt nach der Ansicht vieler Experten einen Verstoß gegen das Subsidiaritätsprinzip der Europäischen Union dar, weil die Kommission damit tief in mitgliedsstaatliche Strukturen eindringe, wofür keine Ermächtigungsgrundlage besteht. Daneben wird vor allem das Bedürfnis eines europaweiten Corporate Governance-Rahmens in Frage gestellt.\n\nText D: In diesem Modell tritt der Auftraggeber als sogenannter Prinzipal und der Beauftragte als sogenannter Agent auf. Das Prinzipal-Agenten Verhältnis, in dem der Agent durch den Prinzipal beauftragt handelt, ergibt sich aus der Tatsache, dass das Eigentum auf Seiten des Prinzipals und die Handlungsgewalt auf Seiten des Agenten, voneinander getrennt sind. Ein sogenannter Agenturkonflikt entsteht, da der Agent naturgemäß nach der Annahme des Homo oeconomicus die Maximierung des eigenen Nutzens verfolgt und somit einen Interessenskonflikt zwischen Prinzipal und Agent entstehen lässt.",
+   "pool": [
+    "Prinzipal-Agent-Theorie",
+    "Theoretische Grundlagen",
+    "Sprach- und Begriffsgeschichte",
+    "Europäische Union",
+    "Österreich"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp150_q1",
+     "stemDe": "Text A",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Theoretische Grundlagen“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp150_q2",
+     "stemDe": "Text B",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Österreich“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp150_q3",
+     "stemDe": "Text C",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Europäische Union“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp150_q4",
+     "stemDe": "Text D",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Prinzipal-Agent-Theorie“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Corporate Governance",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Corporate_Governance&oldid=268134398",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Corporate_Governance&action=history",
+    "revisionId": 268134398,
+    "revisionTimestamp": "2026-06-22T11:00:56Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Corporate Governance“, Wikipedia (de), Version 268134398 vom 2026-06-22, https://de.wikipedia.org/w/index.php?title=Corporate_Governance&oldid=268134398 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp151",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "POLITICS_SOCIETY",
+   "titleDe": "Crowding-out",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Stellt der Staat selbst Güter bereit, macht er private Angebote unrentabel und verdrängt sie. Dies gilt etwa für öffentliche Schwimmbäder, öffentlichen Personennahverkehr und öffentliche Krankenhäuser. Spiegelbildlich hierzu absorbiert der Staat durch seine Produktionstätigkeit Produktionsfaktoren wie Arbeit, Grundstücke und Kapital, die hierdurch nicht mehr für die Herstellung im Privatsektor verfügbar sind.\n\nText B: Die Durchführung einer expansiven Fiskalpolitik geht mit einer Erhöhung der Staatsausgaben beziehungsweise einer Steuersenkung einher. Dies führt zu einer Steigerung des Konsums und der Investitionstätigkeiten (I0 zu I1), was eine Erhöhung der Güternachfrage nach sich zieht. Aufgrund der Nachfrageerhöhung steigt das Realeinkommen (y0 zu y1).\n\nText C: Die klassische Kapitalmarkttheorie sieht Investition und Ersparnis als reale Größen, die in einem Kapitalmarktgleichgewicht übereinstimmen. Während diese beiden Größen ex post identisch sind, zumindest in einer geschlossenen Volkswirtschaft, können sie ex ante verschieden sein. Ihre Angleichung wird durch den Zinssatz bewirkt: Übersteigen die geplanten Investitionen die geplante Ersparnis, steigt der Zinssatz, was die Investitionen dämpft und möglicherweise die Ersparnis anregt.\n\nText D: In modernen DSGE-Modellen führen schuldenfinanzierte Staatsausgaben zu einem totalen Crowding-out, und zwar sowohl nach Ansicht der New Classics als auch nach Ansicht der New Keynesians. Grund hierfür ist die Ricardianische Äquivalenzannahme, die diesen Modellen zugrunde liegt: Ultrarationale Individuen sehen Staatsschulden als künftige Steuern und reagieren auf jedes Konjunkturprogramm mit einer Einschränkung des Konsums. Der zusätzlichen Staatsverschuldung steht damit eine zusätzliche Ersparnis gegenüber, so dass der Zinssatz unverändert bleibt. Carl-Ludwig Holtfrerich geht der Frage nach, ob zukünftige Generationen durch zusätzliche Staatsverschuldung überhaupt bzw. inwiefern belastet werden und differenziert hinsichtlich staatlicher Ausgabenverwendung.",
+   "pool": [
+    "Klassischer Kapitalmarkt",
+    "Dynamische Makrotheorie",
+    "Realwirtschaftliche Verdrängung",
+    "Verdrängungseffekte auf dem Arbeitsmarkt",
+    "IS-LM-Modell / Neoklassische Synthese"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp151_q1",
+     "stemDe": "Text A",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Realwirtschaftliche Verdrängung“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp151_q2",
+     "stemDe": "Text B",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „IS-LM-Modell / Neoklassische Synthese“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp151_q3",
+     "stemDe": "Text C",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Klassischer Kapitalmarkt“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp151_q4",
+     "stemDe": "Text D",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Dynamische Makrotheorie“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Crowding-out",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Crowding-out&oldid=268133777",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Crowding-out&action=history",
+    "revisionId": 268133777,
+    "revisionTimestamp": "2026-06-22T10:26:21Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Crowding-out“, Wikipedia (de), Version 268133777 vom 2026-06-22, https://de.wikipedia.org/w/index.php?title=Crowding-out&oldid=268133777 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp152",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "ENVIRONMENT_URBAN",
+   "titleDe": "Earth for all",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Thematisch geht es um globale Probleme und um globale Lösungen: Hunger und Armut abschaffen, Ungerechtigkeit zwischen den Staaten verringern, Ungleichheit innerhalb der Staaten reduzieren, Geschlechtergerechtigkeit weltweit herstellen und gleichzeitig Klimaschutz, nachhaltige Landwirtschaft, Schutz der Umwelt, langfristige Nachhaltigkeit in allen Sektoren umsetzen. Alle diese Themen werden systemdynamisch betrachtet, da sie sich gegenseitig dynamisch beeinflussen.\n\nText B: Hier geht es um Ungerechtigkeiten innerhalb der Staaten. In den meisten Regionen der Welt ist die Ungleichheit von Jahrzehnt zu Jahrzehnt größer geworden. Vielerorts verfügen die 10 % der Reichsten über 50 % des nationalen Einkommens. Dies ist ein Rezept für zutiefst dysfunktionale, polarisierte Gesellschaften.\n\nText C: Mit den earth for all Modellen sind verschiedene Szenarien modellierbar, zwei davon werden genauer analysiert: Szenario 1 ist quasi weiter wie bisher, genannt „too little too late“. Szenario 2 ist der Vorschlag der Expertenkommission, genannt „giant leap“ oder deutsch „der große Sprung“.\n\nText D: Earth for all konzentriert sich auf die Wirtschaft, die Gesellschaft und die Umwelt. Die Analyse besteht aus zwei sich ergänzenden Methoden: Die Transformational Economics Commission (TEC) hat wirtschaftliche Konzepte entwickelt und die systemdynamischen Computersimulationsmodelle Earth4All haben diese Konzepte in ihren Auswirkungen langfristig getestet. Die Modelle ermöglichten dem Team, die verschiedenen wirtschaftlichen Konzepte und alle Maßnahmen zu überprüfen. Es gibt ein globales Modell und ein komplexeres Modell, das die Entwicklungen in 10 unterschiedlichen Weltregionen und deren Wechselwirkungen erfasst.",
+   "pool": [
+    "Kehrtwende 2: Ungleichheit abbauen",
+    "Inhalt",
+    "Methodik",
+    "Notwendige Änderungen im Wirtschaftssystem",
+    "Thematik"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp152_q1",
+     "stemDe": "Text A",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Thematik“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp152_q2",
+     "stemDe": "Text B",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Kehrtwende 2: Ungleichheit abbauen“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp152_q3",
+     "stemDe": "Text C",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Inhalt“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp152_q4",
+     "stemDe": "Text D",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Methodik“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Earth for all",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Earth_for_all&oldid=270980806",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Earth_for_all&action=history",
+    "revisionId": 270980806,
+    "revisionTimestamp": "2026-10-02T22:02:46Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Earth for all“, Wikipedia (de), Version 270980806 vom 2026-10-02, https://de.wikipedia.org/w/index.php?title=Earth_for_all&oldid=270980806 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp153",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "LEGAL_ADMINISTRATIVE",
+   "titleDe": "Einheitlicher Ansprechpartner",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Die Dienstleistungsrichtlinie sieht vor, dass Dienstleister alle für die Aufnahme und Ausübung ihrer Dienstleistungstätigkeit erforderlichen Verfahren und Formalitäten problemlos aus der Ferne und elektronisch abwickeln können. Dies macht es erforderlich, dass sowohl Einheitliche Ansprechpartner als auch zuständige Behörden eine IT-Infrastruktur zur Verfügung stellen. Die technische Umsetzung der Richtlinie variiert zwischen den Bundesländern.\n\nText B: Dienstleistern und Dienstleistungsempfängern stehen über das Internetportal des EAPBbg umfangreiche Informationen rund um die Aufnahme und Ausübung von Dienstleistungstätigkeiten zur Verfügung. Potentielle oder bereits existierende Dienstleistungsunternehmer können sich hier eine persönliche Checkliste für ihr konkretes Vorhaben automatisiert erstellen lassen. Die dabei im Land Brandenburg zuständigen Behörden können einschließlich elektronischer, telefonischer und örtlicher Kontaktinformationen über einen Zuständigkeitsfinder gefunden werden. Des Weiteren stehen auf dem E-Government-Portal Informationen zu dienstleistungsrelevanten Genehmigungsprozessen (Verfahrensbeschreibungen) und Informationen zum Verbraucherschutz zur Verfügung. Bürger können Informationsanfragen aber auch postalisch, telefonisch oder persönlich an den EAPBbg herantragen.\n\nText C: In Ausnahmefällen, bei sehr umfangreichen Verfahren mit großem Verwaltungsaufwand, richtet sich die Gebühr nach dem Zeitaufwand des EAH. Dies ist der Fall, wenn bspw. mehrmalige Rückfragen erfolgen mussten, in jedem Fall wird aber höchstens die Hälfte der für die Sachentscheidung vorgesehenen Gebühr erhoben.\n\nText D: Elektronisch ist der Einheitliche Ansprechpartner über ein eigenes Internetportal zu erreichen. Auf der Webseite Einheitlicher Ansprechpartner können dienstleistungsrelevante Informationen eingeholt und Verfahren abgewickelt werden. Dort bereitgestellte Formulare können online ausgefüllt, elektronisch signiert und an den EA übergeben werden. Der aktuelle Verfahrensstand kann vom Dienstleister selbst online verfolgt werden.",
+   "pool": [
+    "Elektronisches Verfahren",
+    "Gebühr",
+    "Ausgestaltung in Deutschland",
+    "Elektronische Verfahrensabwicklung",
+    "Informationsbereitstellung"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp153_q1",
+     "stemDe": "Text A",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Elektronische Verfahrensabwicklung“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp153_q2",
+     "stemDe": "Text B",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Informationsbereitstellung“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp153_q3",
+     "stemDe": "Text C",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Gebühr“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp153_q4",
+     "stemDe": "Text D",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Elektronisches Verfahren“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Einheitlicher Ansprechpartner",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Einheitlicher_Ansprechpartner&oldid=267560213",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Einheitlicher_Ansprechpartner&action=history",
+    "revisionId": 267560213,
+    "revisionTimestamp": "2026-05-31T21:02:02Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Einheitlicher Ansprechpartner“, Wikipedia (de), Version 267560213 vom 2026-05-31, https://de.wikipedia.org/w/index.php?title=Einheitlicher_Ansprechpartner&oldid=267560213 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp154",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "LEGAL_ADMINISTRATIVE",
+   "titleDe": "Erklärung",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Gefundene Erklärungen, welche dem HO-Modell entsprechen, können im Prinzip immer auch zu Prognosen von zukünftigen Ereignissen verwendet werden. Man spricht daher in diesem Sinne auch von der Äquivalenz der logischen Struktur von Erklärungen gemäß dem HO-Modell und wissenschaftlichen Prognosen. Allerdings kann man zu Prognosezwecken auch von empirischen Verallgemeinerungen oder Korrelationen ausgehen, ohne dass man über präzise Kenntnis der wirklichen kausalgesetzlichen Zusammenhänge verfügt.\n\nText B: Von einer dispositionellen oder dispositionalen Erklärung spricht man, wenn das Verhalten eines Objektes unter Zuhilfenahme einer Disposition erklärt wird, welche diesem Objekt zugeschrieben wird. Während in der kausalen Erklärung allgemeine Gesetze Verwendung finden, in denen kein individuelles Objekt vorkommt, werden in der dispositionellen Erklärung gesetzesartige Aussagen verwendet, in denen ein bestimmtes individuelles Objekt erwähnt wird. Die dispositionelle Erklärung spielt auch eine wichtige Rolle in der Erklärung menschlichen Handelns, wenn dieses beispielsweise durch den Charakter der handelnden Person erklärt werden soll.\n\nText C: Nach Auffassung der Hermeneutiker kommt in den Wissenschaften, welche menschliches Handeln erklären wollen (etwa Soziologie, Geschichtswissenschaften), grundsätzlich eine andere Erklärungsweise in Betracht als in den Naturwissenschaften. Begründet wird diese Ansicht damit, dass man es hier mit singulären unwiederholbaren Ereignissen zu tun habe, demnach anders als in den Naturwissenschaften, wo das „Allgemeine“ erklärt werden solle. Des Weiteren sei in diesen Bereichen anstatt einer Erklärung mit kausalen Gesetzen auch eine Erklärung mit Motiven, Intentionen, Zielen, Wollen usw. möglich, welche einen teleologischen Charakter aufweise.\n\nText D: Gemäß § 129a ZPO können im Zivilprozess Anträge und Erklärungen vor der Geschäftsstelle eines jeden Amtsgerichts zu Protokoll abgegeben werden. Die Parteien haben ihre Erklärungen über tatsächliche Umstände vollständig und der Wahrheit gemäß abzugeben (§ 138 ZPO), wobei sich jede Partei über die von dem Gegner behaupteten Tatsachen zu erklären hat.",
+   "pool": [
+    "Dispositionelle Erklärung",
+    "Zivilprozessrecht",
+    "Wissenschaftliche Erklärung",
+    "Kausale Erklärung",
+    "Intentionale Erklärung"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp154_q1",
+     "stemDe": "Text A",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Wissenschaftliche Erklärung“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp154_q2",
+     "stemDe": "Text B",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Dispositionelle Erklärung“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp154_q3",
+     "stemDe": "Text C",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Intentionale Erklärung“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp154_q4",
+     "stemDe": "Text D",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Zivilprozessrecht“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Erklärung",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Erklärung&oldid=256712752",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Erklärung&action=history",
+    "revisionId": 256712752,
+    "revisionTimestamp": "2025-06-05T10:36:22Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Erklärung“, Wikipedia (de), Version 256712752 vom 2025-06-05, https://de.wikipedia.org/w/index.php?title=Erklärung&oldid=256712752 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp155",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "PSYCHOLOGY_SOCIETY",
+   "titleDe": "Gewaltfreie Kommunikation",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Das Konzept der GFK kann in vielen Bereichen verwendet werden, so etwa in Bildungseinrichtungen, Organisationen, Institutionen, privaten Beziehungen, Therapie, Beratung, Verhandlungen, Diplomatie und überall, wo Konflikte auftreten. Viele Coaching- und Mediations-Agenturen bieten Fortbildungen und Seminare zur GFK an und nutzen sie zur Bearbeitung von Konflikten.\n\nText B: Die GFK steht in der Tradition der klientenzentrierten Psychotherapie, die Rosenbergs Lehrer Carl Rogers entwickelte. Das aktive Zuhören steht bei Rogers im Mittelpunkt, die GFK geht jedoch über den gesprächstherapeutischen Rahmen hinaus. Beeinflusst ist die GFK auch von Mahatma Gandhi und seinen Überlegungen zur Gewaltfreiheit, Ahimsa genannt, die auf den Upanishaden, einer Sammlung philosophischer Schriften des Hinduismus, basieren. Viele Elemente der GFK finden sich auch in anderen Konfliktlösungstechniken, wie im Gütekraft-Konzept von Martin Arnold, der Mediation und den Win-Win-Strategien.\n\nText C: Verknüpfung von objektiver Beobachtung mit subjektiver Bewertung: Er trete nicht dafür ein, objektiv zu bleiben, sondern objektiv prüfbare Beobachtungen und subjektive Bewertungen zu trennen. (S. 37–40) Er schließe sich damit J. Krishnamurti an, nach dem die Fähigkeit, ohne Bewertung zu beobachten, die höchste Form menschlicher Intelligenz sei. (S. 40) (Siehe auch: Beobachtungssatz).\n\nText D: Beobachtung bedeutet, eine konkrete Handlung (oder Unterlassung) zu beschreiben, ohne sie mit einer Bewertung oder Interpretation zu vermischen. Es geht hierbei darum, die Bewertung von der Beobachtung zu trennen, so dass das Gegenüber Klarheit darüber erhält, worauf man sich bezieht. Diese Unterscheidung ist zentraler Bestandteil der GFK, da sie Missverständnisse und Konflikte reduziert. Studien haben gezeigt, dass bewertende Aussagen oft als Vorwürfe interpretiert werden, was zu defensivem Verhalten führt.",
+   "pool": [
+    "Alternative Begriffe",
+    "Annahmen zur Konfliktentstehung",
+    "Grundmodell der GFK",
+    "Theoretischer Hintergrund",
+    "Geschichte und Verbreitung"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp155_q1",
+     "stemDe": "Text A",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Geschichte und Verbreitung“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp155_q2",
+     "stemDe": "Text B",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Theoretischer Hintergrund“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp155_q3",
+     "stemDe": "Text C",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Annahmen zur Konfliktentstehung“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp155_q4",
+     "stemDe": "Text D",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Grundmodell der GFK“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Gewaltfreie Kommunikation",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Gewaltfreie_Kommunikation&oldid=270210104",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Gewaltfreie_Kommunikation&action=history",
+    "revisionId": 270210104,
+    "revisionTimestamp": "2026-09-03T21:31:41Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Gewaltfreie Kommunikation“, Wikipedia (de), Version 270210104 vom 2026-09-03, https://de.wikipedia.org/w/index.php?title=Gewaltfreie_Kommunikation&oldid=270210104 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp156",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "LEGAL_ADMINISTRATIVE",
+   "titleDe": "Liste der infolge der COVID-19-Pandemie erlassenen deutschen Gesetze und Verordnungen",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Richtlinie über die Gewährung von Zuschüssen zur Existenzsicherung von Sportvereinen und Darlehen zur Sicherung der Liquidität für Trägervereine von Sport- und Sportleiterschulen sowie Sportvereinen und deren als juristische Personen des Privatrechts ausgegliederte Spielbetriebsabteilungen vom 21. April 2020 (SächsABl. S. 498)\n\nText B: Allgemeinverfügung zur Durchführung des Arbeitszeitgesetzes – ArbZG: Ausnahmebewilligung zur Beschäftigung von Arbeitnehmerinnen und Arbeitnehmern in Krankenhäusern und anderen Einrichtungen zur Behandlung, Pflege und Betreuung von Personen über die gesetzliche Höchstarbeitszeit hinaus aufgrund der Ausbreitung des Corona-Virus gemäß § 15 Abs. 2 ArbZG Vom 20. März 2020\n\nText C: Bußgeldkatalog zur Ahndung von Verstößen im Bereich des Infektionsschutzgesetzes (lfSG) in Verbindung mit der Fünften Thüringer Verordnung zu Quarantänemaßnahmen für Ein- und Rückreisende zur Bekämpfung des CoronaVirus (Fünfte Thüringer Quarantäneverordnung) in der Fassung vom 9. Januar 2021 Vom 13. Januar 2021\n\nText D: Vierte Verordnung des Sächsischen Staatsministeriums für Soziales und Gesellschaftlichen Zusammenhalt zur Änderung der Verordnung zu Quarantänemaßnahmen für Ein- und Rückreisende zur Bekämpfung des Coronavirus (Sächsische Corona-Quarantäne-Verordnung – SächsCoronaQuarVO) vom 8. Januar 2021 (SächsGVBl. S. 24) mit Begründung (SächsGVBl. S. 25)",
+   "pool": [
+    "Verordnungen",
+    "Allgemeinverfügungen",
+    "Weitere Normen inklusive Bußgeldkataloge",
+    "Weitere Erlasse und Bekanntmachungen",
+    "Weitere Veröffentlichungen"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp156_q1",
+     "stemDe": "Text A",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Weitere Erlasse und Bekanntmachungen“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp156_q2",
+     "stemDe": "Text B",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Weitere Veröffentlichungen“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp156_q3",
+     "stemDe": "Text C",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Weitere Normen inklusive Bußgeldkataloge“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp156_q4",
+     "stemDe": "Text D",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Verordnungen“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Liste der infolge der COVID-19-Pandemie erlassenen deutschen Gesetze und Verordnungen",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Liste_der_infolge_der_COVID-19-Pandemie_erlassenen_deutschen_Gesetze_und_Verordnungen&oldid=272623069",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Liste_der_infolge_der_COVID-19-Pandemie_erlassenen_deutschen_Gesetze_und_Verordnungen&action=history",
+    "revisionId": 272623069,
+    "revisionTimestamp": "2026-11-30T10:15:57Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Liste der infolge der COVID-19-Pandemie erlassenen deutschen Gesetze und Verordnungen“, Wikipedia (de), Version 272623069 vom 2026-11-30, https://de.wikipedia.org/w/index.php?title=Liste_der_infolge_der_COVID-19-Pandemie_erlassenen_deutschen_Gesetze_und_Verordnungen&oldid=272623069 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp157",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "LEGAL_ADMINISTRATIVE",
+   "titleDe": "Nichtraucherschutzgesetze in Deutschland",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Erste Vorschriften zum Nichtraucherschutz bauten darauf, Raucher und Nichtraucher im öffentlichen Bereich räumlich zu trennen. So gab es seit der zweiten Hälfte des 19. Jahrhunderts in Zügen getrennte Wagen, Wagenteile oder Abteile, die für Nichtraucher reserviert waren. Da Rauchen in der Öffentlichkeit aber auch als bürgerlicher Emanzipationsakt gegenüber der Obrigkeit gewertet wurde und damit positiv besetzt war, fiel es lange Zeit schwer, das Nicht-Rauchen in den Nichtraucherbereichen durchzusetzen.\n\nText B: Rauchen in einer Mietwohnung ist grundsätzlich erlaubt. Übermäßiges Rauchen in der Mieterwohnung kann zu Schadenersatzansprüchen wegen übermäßiger Nutzung der Mietsache führen. Raucher sind beim Auszug zum Ersatz der Kosten für Dekorationsarbeiten verpflichtet, wenn durch starkes Rauchen Verfärbungen und Ablösungen von Tapeten sowie ein in der Wohnung festsitzender Tabakgeruch verursacht wurde. Schadenersatzanspruch besteht ebenfalls, wenn die durch das Rauchen verursachte Geruchsbelästigung beim Auszug nicht durch einfaches Lüften beseitigt werden kann.\n\nText C: Es gilt ein grundsätzliches Rauchverbot in Tageseinrichtungen für Kinder innerhalb aller Bundesländer. Einzig in Rheinland-Pfalz kann das Rauchen von der Leitung der Einrichtung für Nutzer der Einrichtung erlaubt werden, „wenn aufgrund der Aufgabenstellung der Einrichtung ein Rauchverbot konzeptionell nicht vertretbar ist“.\n\nText D: Grundsätzlich gilt ein allgemeines Rauchverbot für alle Gesundheitseinrichtungen. Jedoch gestatten alle Bundesländer Ausnahmen, indem Raucherräume oder Raucherzonen in psychiatrischen Kliniken, in der Palliativmedizin oder in geschlossenen Abteilungen eines Krankenhauses eingerichtet werden dürfen. Einige Bundesländer gestatten es den Patienten nach Absprache mit der Klinikleitung in ihrem Patientenzimmer zu rauchen, sofern dies der Erfüllung eines Therapiezieles dienlich ist.",
+   "pool": [
+    "Tageseinrichtungen für Kinder",
+    "Geschichte",
+    "Krankenhäuser und Pflegeeinrichtungen",
+    "Diskotheken",
+    "Mietwohnung"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp157_q1",
+     "stemDe": "Text A",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Geschichte“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp157_q2",
+     "stemDe": "Text B",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Mietwohnung“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp157_q3",
+     "stemDe": "Text C",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Tageseinrichtungen für Kinder“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp157_q4",
+     "stemDe": "Text D",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Krankenhäuser und Pflegeeinrichtungen“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Nichtraucherschutzgesetze in Deutschland",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Nichtraucherschutzgesetze_in_Deutschland&oldid=271133738",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Nichtraucherschutzgesetze_in_Deutschland&action=history",
+    "revisionId": 271133738,
+    "revisionTimestamp": "2026-10-08T00:28:05Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Nichtraucherschutzgesetze in Deutschland“, Wikipedia (de), Version 271133738 vom 2026-10-08, https://de.wikipedia.org/w/index.php?title=Nichtraucherschutzgesetze_in_Deutschland&oldid=271133738 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp158",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "POLITICS_SOCIETY",
+   "titleDe": "Deutschland",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Etwa 4.000 der 11.116 Gemeinden Deutschlands sind in Tourismusverbänden organisiert, 310 davon sind als Heilbäder, Seebäder und Kurorte anerkannt. Es stehen 6.135 Museen, 366 Theater, 34 Freizeit- und Erlebnisparks, 45.000 Tennisplätze, 648 Golfplätze, 190.000 km Wanderwegnetz, 40.000 Kilometer Radfernwege sowie Ferien- und Themenstraßen zur Verfügung.\n\nText B: Im Wattenmeer, der niederländischen, deutschen und dänischen Nordseeküste unmittelbar vorgelagert, liegen die Friesischen Inseln. Während die Nordfriesischen Inseln Festlandsreste sind, die durch Landsenkung und nachfolgende Überflutung von der Küste getrennt wurden, handelt es sich bei den Ostfriesischen Inseln um Barriereinseln, die aus durch küstenparallele Strömungen sowie Wellen- und Gezeitendynamik angespülten Sedimenten entstanden. Das inmitten der Deutschen Bucht gelegene Helgoland ist die am weitesten vom Festland entfernt liegende bewohnte deutsche Insel. Sie geht auf den Aufstieg eines Salzstockes im Untergrund der Nordsee zurück.\n\nText C: Aufgrund des hohen Außenhandelsanteils ist Deutschland besonders auf den Seehandel angewiesen. Es verfügt über eine Anzahl moderner Seehäfen, wickelt aber auch große Anteile seines Handels nach Übersee über die Häfen von Nachbarländern, vor allem in den Niederlanden, ab. Die drei umschlagsstärksten Seehäfen in Deutschland sind Hamburg, Wilhelmshaven und die Bremer Häfen. Der JadeWeserPort in Wilhelmshaven ist der einzige Tiefwasserhafen in Deutschland. Die wichtigsten Ostseehäfen sind Rostock, Lübeck und Kiel. Rostock-Warnemünde ist der meistfrequentierte Kreuzfahrthafen Deutschlands.\n\nText D: In Deutschland sind etwa 48.000 Tierarten nachgewiesen, darunter 104 Säugetier-, 328 Vogel-, 13 Reptilien-, 22 Lurch- und 197 Fischarten sowie über 33.000 Insektenarten, womit das Land „aufgrund der erdgeschichtlichen Entwicklung und der geographischen Lage zu den eher artenärmeren Gebieten“ zählt. Zu diesen Arten kommen über 1.000 Krebs-, fast 3.800 Spinnen-, 635 Weichtiere sowie über 5.300 andere Wirbellose.",
+   "pool": [
+    "Fauna",
+    "Verkehr",
+    "Inseln",
+    "Schiffsverkehr",
+    "Tourismus"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp158_q1",
+     "stemDe": "Text A",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Tourismus“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp158_q2",
+     "stemDe": "Text B",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Inseln“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp158_q3",
+     "stemDe": "Text C",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Schiffsverkehr“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp158_q4",
+     "stemDe": "Text D",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Fauna“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Deutschland",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Deutschland&oldid=272758916",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Deutschland&action=history",
+    "revisionId": 272758916,
+    "revisionTimestamp": "2026-12-04T17:28:29Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Deutschland“, Wikipedia (de), Version 272758916 vom 2026-12-04, https://de.wikipedia.org/w/index.php?title=Deutschland&oldid=272758916 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp159",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "POLITICS_SOCIETY",
+   "titleDe": "Deutschland",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Das Gesundheitssystem umfasst die Leistungserbringer wie Ärzte, Apotheker und Pflegepersonal, den Staat (Bund, Länder und Gemeinden), die Kranken-, Unfall-, Pflege- und Rentenversicherungen, die Kassenärztlichen Vereinigungen, die Arbeitgeber- und Arbeitnehmerverbände, weitere Interessenverbände sowie die Patienten, zum Teil vertreten durch Verbände und Selbsthilfeorganisationen. Krankenhäuser werden häufig in gemeinnütziger Trägerschaft geführt, zunehmend jedoch privatisiert. Weitere Versorgungsleistungen werden weitgehend privat von Freiberuflern erbracht (niedergelassene Ärzte und Apotheker und Unternehmen, beispielsweise der pharmazeutischen und medizintechnischen Industrie). Der Staat beteiligt sich als Leistungserbringer nur nachrangig mit Gesundheitsämtern, kommunalen Krankenhäusern und Hochschulkliniken.\n\nText B: Fortdauernd umstritten ist die Deutsch-Niederländische Grenzfrage im Bereich des Ems-Dollart-Gebiets (→ Ems Dollart Region), weil beide Nachbarstaaten ihre unvereinbaren Rechtsstandpunkte zum Grenzverlauf aufrechterhalten. Innerhalb Deutschlands ist der Verlauf der Ländergrenzen zwischen Schleswig-Holstein, Niedersachsen und eventuell Hamburg im Bereich der Unterelbe nicht abschließend geklärt worden. Für diesen Bereich haben die Länder durch Verwaltungsabkommen und Staatsverträge Verwaltungs- und Gerichtszuständigkeiten geregelt, die Gebietshoheit ist damit aber nicht geklärt. Nicht restlos geklärt ist auch die Auseinandersetzung der Länder Baden-Württemberg und Hessen um die staatsrechtliche Zugehörigkeit der in Baden-Württemberg eingegliederten Gemeinde Bad Wimpfen.\n\nText C: Zuständig für die innere Sicherheit der Bundesrepublik sind aufgrund des Föderalismus in Deutschland grundsätzlich die Bundesländer und damit insbesondere die Landespolizeien und Landeskriminalämter. Innerhalb der Polizei wird häufig weiter unterschieden zwischen Schutzpolizei, Bereitschaftspolizei, Kriminalpolizei, Spezialeinheiten (wie dem Spezialeinsatzkommando (SEK) oder dem Mobilen Einsatzkommando (MEK)) sowie den Ordnungsbehörden. Zur Wahrung der öffentlichen Ordnung werden diese zusätzlich in einigen Kommunen durch Ordnungsämter unterstützt.\n\nText D: Relativ neu in der deutschen Rechtsgeschichte ist die Existenz unabänderlichen Rechts. In der deutschen Verfassung schützt die Ewigkeitsklausel (Art. 79 Abs. 3 GG) ihren Wesenskern. Diese Klausel kann auch durch eine verfassungsändernde Mehrheit in Bundestag und Bundesrat nicht geändert oder abgeschafft werden, da sie sonst sinnlos wäre. Änderungen des Grundgesetzes, die gegen die durch die Klausel geschützten Normen verstoßen, dürfen nach Artikel 100 Absatz 1 des Grundgesetzes (nur) durch das Bundesverfassungsgericht für nichtig erklärt werden. In diesem Fall war das Gesetz bereits ab seiner Verkündung nichtig.",
+   "pool": [
+    "Unabänderliches Recht",
+    "Polizei und Nachrichtendienste",
+    "Gesundheit",
+    "Staatsgebiet",
+    "Gewässer"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp159_q1",
+     "stemDe": "Text A",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Gesundheit“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp159_q2",
+     "stemDe": "Text B",
+     "correctIndex": 3,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Staatsgebiet“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp159_q3",
+     "stemDe": "Text C",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Polizei und Nachrichtendienste“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp159_q4",
+     "stemDe": "Text D",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Unabänderliches Recht“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Deutschland",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Deutschland&oldid=272758916",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Deutschland&action=history",
+    "revisionId": 272758916,
+    "revisionTimestamp": "2026-12-04T17:28:29Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Deutschland“, Wikipedia (de), Version 272758916 vom 2026-12-04, https://de.wikipedia.org/w/index.php?title=Deutschland&oldid=272758916 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
+  },
+  {
+   "id": "lesen_t4_zuord_wp160",
+   "skill": "LESEN",
+   "teil": 4,
+   "format": "ZUORDNUNG",
+   "domain": "LEGAL_ADMINISTRATIVE",
+   "titleDe": "Rechtsmittel",
+   "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+   "passageDe": "Text A: Zum einen wird unter der Annahme argumentiert, dass der Kläger (Geschädigte) mit Sicherheit weiß, dass er im Recht ist. Nur das Gericht weiß dies nicht und trifft falsche Entscheidungen. Die Rechtsmittel und der Instanzenweg haben dann lediglich die Aufgabe einer Korrektur falscher Entscheidungen der Vorinstanzen.\n\nText B: Ein Rechtsmittelverzicht ist möglich (§ 302 StPO), es sei denn, dem Urteil ist eine Verständigung gemäß § 257c StPO vorausgegangen. Dann ist ein Rechtsmittelverzicht unzulässig (§ 302 Abs. 1 Satz 2 StPO). Ein Widerruf (Rücknahme) oder eine Anfechtung eines Rechtsmittelverzichts ist unzulässig (Ausnahme: Irreführung). Bei allseitigem Rechtsmittelverzicht wird ein Urteil sofort rechtskräftig. Zu einem Rechtsmittelverzicht sollte der Angeklagte nicht im Anschluss an die Urteilsverkündung durch den Vorsitzenden veranlasst werden (Nr. 142 Abs. 2 Satz 1 RiStBV).\n\nText C: Auf eine Berufung, Revision, Sprungrevision oder der Nachholung des rechtlichen Gehörs folgt eine erneute oder fortgesetzte mündliche Verhandlung. Auf eine Beschwerde, sofortige Beschwerde, weitere Beschwerde oder Ablehnung entscheidet das Gericht (ggf. das nächsthöhere Gericht) während der mündlichen Verhandlung (unzulässig oder verfahrensverschleppend) oder außerhalb der Hauptverhandlung im Beschlusswege.\n\nText D: Rechtsbehelfe sind alle sonstigen im Zivilverfahren gestellten Anträge auf Abänderung oder Aufhebung einer Rechtsfolge einer Entscheidung (Urteil oder Beschluss) durch eine weitere Entscheidung. Rechtsbehelfe sind zum Beispiel: Einspruch gegen einen bedingten Zahlungsbefehl, Rechtsmittelklagen, Widerspruch gegen ein Versäumungsurteil, Antrag auf Wiedereinsetzung in den vorherigen Stand, Antrag im Bestandsverfahren, Antrag im Wechselverfahren (Wechselzahlungsauftrag).",
+   "pool": [
+    "Auswirkung der Rechtsmittel im Strafprozess",
+    "Ökonomische Analyse der Rechtsmittel",
+    "Rechtsmittel im Strafprozess",
+    "Rechtsmittelfrist",
+    "Vergleich mit der Österreichischen Zivilprozessordnung"
+   ],
+   "questions": [
+    {
+     "id": "lesen_t4_zuord_wp160_q1",
+     "stemDe": "Text A",
+     "correctIndex": 1,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Ökonomische Analyse der Rechtsmittel“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp160_q2",
+     "stemDe": "Text B",
+     "correctIndex": 2,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Rechtsmittel im Strafprozess“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp160_q3",
+     "stemDe": "Text C",
+     "correctIndex": 0,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Auswirkung der Rechtsmittel im Strafprozess“."
+    },
+    {
+     "id": "lesen_t4_zuord_wp160_q4",
+     "stemDe": "Text D",
+     "correctIndex": 4,
+     "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Vergleich mit der Österreichischen Zivilprozessordnung“."
+    }
+   ],
+   "source": {
+    "sourceName": "Wikipedia (de)",
+    "sourceTitle": "Rechtsmittel",
+    "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Rechtsmittel&oldid=267995419",
+    "historyUrl": "https://de.wikipedia.org/w/index.php?title=Rechtsmittel&action=history",
+    "revisionId": 267995419,
+    "revisionTimestamp": "2026-06-17T04:51:25Z",
+    "textLicense": "CC-BY-SA-4.0",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+    "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+    "retrievedAt": "2026-12-05",
+    "shareAlike": true,
+    "attribution": "„Rechtsmittel“, Wikipedia (de), Version 267995419 vom 2026-06-17, https://de.wikipedia.org/w/index.php?title=Rechtsmittel&oldid=267995419 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+   },
+   "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+   "modified": true
   }
  ]
 }

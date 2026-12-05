@@ -39,7 +39,7 @@ class DiktatBankLoaderTest {
     @Test fun realAssetLoadsTwentyItemsWithAudioFiles() {
         val ctx: Context = ApplicationProvider.getApplicationContext()
         val items = DiktatBankLoader.load(ctx)
-        assertEquals(20, items.size)
+        assertEquals(33, items.size)
         items.forEach {
             assertTrue("audio ${it.audioFile}", ctx.assets.open("${DiktatBankLoader.AUDIO_DIR}/${it.audioFile}").use { s -> s.available() > 1000 })
             assertTrue(it.referenceTextDe.split(" ").size >= 9)
