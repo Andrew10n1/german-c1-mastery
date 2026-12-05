@@ -33,7 +33,7 @@ jobs:
       matrix:
         include:
           - shard: pilot-a
-            tests: "com.example.ui.screens.ExamStageShotTest com.example.ui.screens.ExamRunnerShotTest com.example.ui.screens.BeatPilotStageShotTest com.example.ui.screens.BeatCardScreenshotTest.pilotUnitSessionS4Argument com.example.ui.screens.SourceGenreVisualShotTest com.example.ui.screens.ExploreTabsShotTest com.example.ui.screens.HomeAndDockShotTest com.example.ui.screens.RedesignShotTest com.example.ui.screens.ArticleReaderVisualShotTest"
+            tests: "com.example.ui.screens.ExamStageShotTest com.example.ui.screens.ExamRunnerShotTest com.example.ui.screens.Teil2ShotTest com.example.ui.screens.BeatPilotStageShotTest com.example.ui.screens.BeatCardScreenshotTest.pilotUnitSessionS4Argument com.example.ui.screens.SourceGenreVisualShotTest com.example.ui.screens.ExploreTabsShotTest com.example.ui.screens.HomeAndDockShotTest com.example.ui.screens.RedesignShotTest com.example.ui.screens.ArticleReaderVisualShotTest"
           - shard: pilot-b
             tests: "com.example.ui.screens.PodcastPlayerVisualShotTest com.example.ui.screens.RealContentShotTest com.example.ui.screens.RealContentNarrowShotTest com.example.ui.screens.RealContentWideShotTest com.example.ui.screens.HomeToSessionNavigationTest com.example.ui.screens.SessionPlayerIndexLabelTest com.example.ui.screens.ScreenCoverageShotTest com.example.ui.screens.ScreenCoverageNarrowShotTest com.example.ui.screens.ScreenCoverageVoiceExploreTest"
           - shard: lane-a
