@@ -40,15 +40,23 @@ def tap(xml, needles, exact=False, ymin=0):
             if ok and y >= ymin:
                 sh('adb shell input tap %d %d' % (x, y), 20); L('tap "%s" at %d,%d' % (lab[:50], x, y)); return True
     return False
+def tap_btn(xml, prefixes, ymin=0):
+    # Buttons only: short labels that START with the word, so passage text containing it never matches.
+    for pre in prefixes:
+        for lab, x, y in nodes(xml):
+            l = lab.strip()
+            if len(l) <= 32 and l.lower().startswith(pre.lower()) and y >= ymin:
+                sh('adb shell input tap %d %d' % (x, y), 20); L('tap btn "%s" at %d,%d' % (l, x, y)); return True
+    return False
 def alive():
     r = sh('adb shell pidof %s' % PKG, 20)
     return bool(r and r.stdout.strip())
 def fatal_since_clear():
     r = sh('adb logcat -d -b crash', 40)
     txt = (r.stdout if r else '') or ''
-    r2 = sh('adb logcat -d -b main -s ActivityManager:E AndroidRuntime:E', 40)
+    r2 = sh('adb logcat -d -b all -s ActivityManager:E AndroidRuntime:E WindowManager:I', 40)
     txt2 = (r2.stdout if r2 else '') or ''
-    bad = [l for l in (txt + '\n' + txt2).splitlines() if PKG in l and ('FATAL' in l or 'ANR in' in l)]
+    bad = [l for l in (txt + '\n' + txt2).splitlines() if (PKG in l or 'am_anr' in l) and ('FATAL' in l or 'ANR in' in l)]
     return bad
 def check(step):
     ok = alive(); bad = fatal_since_clear()
@@ -128,13 +136,15 @@ def walk_exams(prefix):
                         shot('%s_exam_run_%d' % (prefix, step_i))
                         xml2 = dump('%s_exam_run_%d' % (prefix, step_i))
                         L('exam run %d labels: ' % step_i + ' | '.join(l[:40] for l in labels(xml2))[:500])
+                        if any("isn't responding" in l or 'not responding' in l for l in labels(xml2)):
+                            fails.append('%s exam run %d: ANR dialog on screen' % (prefix, step_i)); break
                         check('%s exam run %d' % (prefix, step_i))
                         # Edge swipe (x=30) scrolls the outer page; a swipe on the passage panel is swallowed by its own scroll.
-                        if not tap(xml2, ['Weiter'], ymin=300):
+                        if not tap_btn(xml2, ['Weiter'], ymin=300):
                             for _s in range(3):
                                 sh('adb shell input swipe 30 1900 30 600 400', 20); time.sleep(1)
                             xml3 = dump('%s_exam_run_%d_b' % (prefix, step_i))
-                            if not tap(xml3, ['Weiter', 'Prüfung abgeben'], ymin=300):
+                            if not tap_btn(xml3, ['Weiter', 'Prüfung abgeben'], ymin=300):
                                 L('exam run %d: no Weiter found' % step_i)
                                 break
                         time.sleep(4)
