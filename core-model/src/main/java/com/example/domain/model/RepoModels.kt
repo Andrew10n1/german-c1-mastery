@@ -170,7 +170,7 @@ data class UnitVisualMotionSpec(
         require(revealDurationMs in 100..2_000)
         require(staggerDelayMs in 0..300)
         require(revealOrder.isNotEmpty() && revealOrder.distinct().size == revealOrder.size)
-        require(highlightSequence.all { it in 0..2 })
+        require(highlightSequence.all { it in 0..3 })
     }
 }
 
