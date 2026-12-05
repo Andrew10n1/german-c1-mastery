@@ -1,5 +1,8 @@
 # German C1 Mastery App – Architecture Update: Closing the Gaps
 
+> **Update (5 Dec 2026 (Berlin), Instinct):** CI claims below about an unavailable or self-hosted runner are historical (GitHub-hosted CI is green on `40e2a3b`), the 750-entry collocation bank was removed on 4 Dec 2026, and Room is database version 26 (`AppDatabase.kt`), not 25. See [CURRENT-STATE-2026-12-05](docs/CURRENT-STATE-2026-12-05.md).
+
+
 > **Historical snapshot (23 Nov 2026 baseline; counts reflect that date, e.g. 20 writing
 > prompts — now 53, 500 collocations — now 750, 46 units).** Kept as the design rationale
 > for the gap-closing work. For current status read `docs/README.md` (Current state) and

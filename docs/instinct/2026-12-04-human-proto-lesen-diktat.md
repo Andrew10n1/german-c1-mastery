@@ -1,4 +1,7 @@
 # Human-sourced prototype set: Lesen and Diktat (4 Dec 2026, Instinct)
+
+> **Update (5 Dec 2026 (Berlin), Instinct):** correction: `diktat_bank` now has a visible entry, the tile "Diktat mit Aufnahmen" in Fortschritt > Werkzeuge. Current counts on `main`: Lesen Satzergänzung 43 tasks, Zuordnung 120, Diktat 20. Earlier counts in this note are the prototype state.
+
 - Lane S files: Lesen Satzergänzung (20) and Zuordnung (20) from de.wikipedia (CC BY-SA 4.0), Diktat (20) from Tatoeba sentences with the contributors' recordings (text CC BY 2.0 FR, audio CC BY 4.0). Assets: c1_lesen_satzergaenzung_wikipedia_proto.json, c1_lesen_zuordnung_wikipedia_proto.json, c1_hoeren_diktat_tatoeba_proto.json, assets/dictation_audio/ (20 mp3, about 350 KB, committed).
 - ExamTaskBankLoader.loadLesen now reads the main bank plus LESEN_EXTRA_FILES (first id wins). ExamTask got attributionDe; licence and sourceUrl fall back to the item's source object (textLicense, sourceUrl). ExamTaskPlayer shows "Quelle: ..." under each task that has one. ExamTaskBankIntegrityTest now expects main + extra file counts.
 - DiktatBankLoader (data-app), DiktatBankScreen (app, route diktat_bank, dock parent Heute): plays the recording with MediaPlayer, scores with the existing DictationScorer via DiktatScreen (new optional attributionDe and onNext), shows the credit line after checking. No visible entry yet: opening it needs a tile, held until the owner says where.

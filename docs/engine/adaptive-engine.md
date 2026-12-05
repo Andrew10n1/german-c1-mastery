@@ -1,5 +1,8 @@
 # Adaptive learning engine and controller
 
+> **Update (5 Dec 2026 (Berlin), Instinct):** correction: FSRS rollout is 100 percent (`VocabularySrsRollout.FSRS_ROLLOUT_PERCENT = 100`, owner decision 3 Dec 2026), not 0 percent. Target retention defaults to 0.90 and sessions under 25 minutes use a recall floor of 0.7. The engine is still not recalibrated. The `DiagnosticController` legacy-curve note below was not re-checked.
+
+
 
 ## Update — 29 Nov 2026 (docs sweep W8, HEAD `373cb4f5`)
 
