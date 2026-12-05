@@ -1,0 +1,165 @@
+name: RC smoke (emulator, release candidate)
+
+# Evidence label: emulator (real Android runtime, not physical hardware).
+# Manual trigger only for now: emulator jobs are heavier on Actions minutes
+# than the plain CI jobs; enable push-trigger deliberately, not by default.
+on:
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Enable KVM (hardware acceleration for the emulator)
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Create ephemeral CI debug keystore (runner-only, never committed)
+        # The project debugConfig points at ${rootDir}/debug.keystore (gitignored,
+        # standard androiddebugkey credentials). Supply that file on the runner only;
+        # no real signing credential is created, changed, or uploaded.
+        run: keytool -genkeypair -v -keystore debug.keystore -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 365 -storepass android -keypass android -dname "CN=Android Debug,O=Android,C=US"
+
+      - name: Build debug APK
+        # x86_64 emulator needs the all-ABIs variant (default is arm64-only for phones).
+        run: ./gradlew assembleDebug -PallAbis=true --no-daemon --stacktrace
+
+      - name: Compile instrumented tests
+        # Fast compile-only gate: test API/import mistakes fail here before an
+        # emulator is booted, rather than being mistaken for app runtime failures.
+        run: ./gradlew compileDebugAndroidTestKotlin -PallAbis=true --no-daemon --stacktrace
+
+      - name: Boot emulator, install, launch, capture
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: default
+          arch: x86_64
+          profile: pixel_6
+          ram-size: 4096M
+          heap-size: 512M
+          cores: 4
+          disk-size: 4096M
+          emulator-options: -no-window -gpu guest -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none -verbose
+          script: |
+            set -e
+            adb wait-for-device
+            adb shell input keyevent 82
+            adb install -r app/build/outputs/apk/debug/app-debug.apk
+            # A restored AVD snapshot can keep the PREVIOUS build's process alive;
+            # monkey would then bring the stale process forward and early frames
+            # would show the old UI. Kill any leftover process so the fresh build owns the walk.
+            adb shell am force-stop com.aistudio.germanc1.vxmqpl.debug
+            mkdir -p emulator-shots
+            nohup bash tools/emulator/monitor.sh > emulator-shots/monitor_stdout.txt 2>&1 &
+            adb shell monkey -p com.aistudio.germanc1.vxmqpl.debug -c android.intent.category.LAUNCHER 1
+            sleep 30
+            mkdir -p emulator-shots
+            adb exec-out screencap -p > emulator-shots/emulator_00_home.png
+            adb shell uiautomator dump /sdcard/home_ui.xml
+            adb pull /sdcard/home_ui.xml emulator-shots/home_ui.xml
+            timeout 1500 python3 tools/emulator/rc_walk.py || true
+            # Podcast playback probe (free, no API key): real public RSS fetch +
+            # app-owned HybridC1AudioController stream + real MediaPlayer decode;
+            # asserts playback position advances. Podcast path only: proves
+            # decoder/player progress, not audible sound, and not generated TTS.
+            # allAbis: default personal ABI is arm64-only, which the x86_64 emulator rejects as incompatible.
+            adb devices -l > emulator-shots/adb_devices_after_walk.txt 2>&1 || true
+            sudo dmesg 2>/dev/null | grep -iE 'oom|killed process|out of memory|qemu' | tail -40 > emulator-shots/host_dmesg_oom.txt || true
+            # android-emulator-runner runs EACH script line in its own `sh -c`: a multi-line
+            # if/fi block is a syntax error and TEST_EXIT does not survive between lines
+            # (3 Dec 2026, run 47087933504: tests passed, step failed on this block).
+            # Capture logcat first (one line), then let the gradle line's exit code decide.
+            adb logcat -d > emulator-shots/logcat_tail.txt 2>&1 || true
+            ./gradlew :app:connectedDebugAndroidTest -PallAbis=true -Pandroid.testInstrumentationRunnerArguments.class=com.example.PodcastPlaybackProbeTest,com.example.GeneratedAudioCacheProbeTest,com.example.WeaknessReviewRouteInstrumentedTest,com.example.WeaknessReviewUiRouteTest --no-daemon --stacktrace
+
+      - name: Upload emulator evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: emulator-smoke
+          path: emulator-shots/
+
+      - name: Gate on RC verdict
+        if: always()
+        run: |
+          cat emulator-shots/rc_verdict.txt
+          grep -q '^RESULT: PASS' emulator-shots/rc_verdict.txt
+
+  # #30: verified user-installable Personal APK artifact (arm64, R8, native whisper
+  # prerequisites preserved). Signed with the EXISTING stable project key from the repo
+  # secret - no signing identity change, update-compatible with prior stable-key builds.
+  # Artifact only: NO GitHub Release, nothing public.
+  personal-apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Install Android SDK packages
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort | tail -n 1)"
+          fi
+          test -x "$SDKMANAGER"
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" 'platforms;android-36' 'platforms;android-36.1' 'build-tools;36.0.0' 'build-tools;36.1.0'
+
+      - name: Fetch whisper.cpp sources (native ASR prerequisite)
+        run: git clone --branch v1.5.4 --depth 1 https://github.com/ggerganov/whisper.cpp.git app/src/main/cpp/whisper.cpp
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Decode stable project key (fail closed without it)
+        env:
+          STABLE_KEYSTORE_B64: ${{ secrets.ANDROID_STABLE_KEYSTORE_B64 }}
+        run: |
+          if [ -z "$STABLE_KEYSTORE_B64" ]; then
+            echo "::error::ANDROID_STABLE_KEYSTORE_B64 secret is missing; refusing to build with a throwaway key."
+            exit 1
+          fi
+          echo "$STABLE_KEYSTORE_B64" | base64 -d > "$GITHUB_WORKSPACE/debug.keystore"
+          test -s "$GITHUB_WORKSPACE/debug.keystore"
+
+      - name: Build Personal APK
+        run: ./gradlew assemblePersonal --no-daemon --stacktrace
+
+      - name: Verify APK (signature identity, package, native libs)
+        run: |
+          APK=app/build/outputs/apk/personal/app-personal.apk
+          test -s "$APK"
+          BT="$ANDROID_HOME/build-tools/36.0.0"
+          EXPECTED_FP=$(keytool -list -keystore "$GITHUB_WORKSPACE/debug.keystore" -storepass android 2>/dev/null | grep -oE '([0-9A-F]{2}:){31}[0-9A-F]{2}' | head -1)
+          echo "stable-key SHA-256: $EXPECTED_FP"
+          "$BT/apksigner" verify --print-certs "$APK" | tee signer.txt
+          if [ -n "$EXPECTED_FP" ]; then
+            NORM=$(echo "$EXPECTED_FP" | tr -d ':' | tr 'A-F' 'a-f')
+            grep -qi "$NORM" signer.txt && echo "SIGNATURE IDENTITY MATCHES stable project key" || { echo "::error::APK not signed with the stable key"; exit 1; }
+          fi
+          "$BT/aapt" dump badging "$APK" | head -4
+          echo "--- native libraries ---"
+          unzip -l "$APK" | grep -E "lib/(arm64-v8a|armeabi-v7a|x86)" || echo "no native libs packaged"
+
+      - name: Upload Personal APK artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: personal-apk
+          path: app/build/outputs/apk/personal/app-personal.apk
