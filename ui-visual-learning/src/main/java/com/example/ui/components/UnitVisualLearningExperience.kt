@@ -331,7 +331,7 @@ private fun ConceptStage(
 ) {
     val focus = step.nodes.getOrNull(highlightIndex.coerceIn(0, (step.nodes.size - 1).coerceAtLeast(0))).orEmpty()
     Box(Modifier.fillMaxWidth().testTag("concept_stage")) {
-        Column(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(18.dp), horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
+        Column(Modifier.fillMaxWidth().heightIn(min = 560.dp).padding(vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(18.dp, androidx.compose.ui.Alignment.CenterVertically), horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 repeat(total) { i ->
                     androidx.compose.foundation.layout.Box(
@@ -341,6 +341,7 @@ private fun ConceptStage(
                     )
                 }
             }
+            Text("${position + 1} / $total", style = MaterialTheme.typography.labelMedium, color = ivory.textSecondary)
             ConceptDrawing(
                 diagramType = deck.diagramType,
                 nodeCount = step.nodes.size.coerceAtLeast(2),
