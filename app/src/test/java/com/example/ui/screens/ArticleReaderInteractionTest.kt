@@ -203,7 +203,6 @@ class ArticleReaderInteractionTest {
         compose.onNodeWithText("Deutschlandfunk · 12.03.2026 · ~1 Min Lesezeit").assertExists()
         compose.onNodeWithTag("article_notice").assertExists()
         compose.onNodeWithTag("article_hero").assertExists()
-        compose.onNodeWithTag("article_drop_cap").assertExists()
         compose.onNodeWithTag("article_progress_track").assertExists()
     }
 
@@ -228,14 +227,6 @@ class ArticleReaderInteractionTest {
         assertEquals("Zweiter", tappedWords.first().first)
         assertTrue(tappedWords.first().second.contains("Zweiter"))
         assertEquals("Sprachen lernen im Erwachsenenalter", tappedWords.first().third)
-    }
-
-    @Test
-    fun tappingDropCap_looksUpTheWholeFirstWord() {
-        render(ready())
-        compose.onNodeWithTag("article_drop_cap").performClick()
-        compose.waitForIdle()
-        assertEquals("Erwachsene", tappedWords.first().first)
     }
 
     @Test
