@@ -5,7 +5,6 @@ import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -55,7 +54,6 @@ import com.example.data.settings.contentDataStore
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
@@ -97,6 +95,8 @@ fun LiveMicrophoneWaveformCanvas(
         ),
         label = "micPhase"
     ).value
+    // Spec section 7 (5 Dec 2026): no ambient looping. Idle bars hold still; only live input moves them.
+    val drawPhase = if (isListening) phase else 0f
 
     Canvas(modifier = modifier.fillMaxWidth().height(56.dp)) {
         val barCount = 22
@@ -107,12 +107,12 @@ fun LiveMicrophoneWaveformCanvas(
         for (i in 0 until barCount) {
             // Per-bar envelope keeps the silhouette organic, not a straight sine.
             val envelope = 0.55f + 0.45f * sin(i * 1.7f)
-            val wave = sin(phase + i * 0.45f)
+            val wave = sin(drawPhase + i * 0.45f)
             val baseAmp = if (isListening) {
                 0.22f + (rmsLevel * 0.70f) * abs(wave) * envelope
             } else {
                 // Idle: a slow breathing line, clearly "ready", not "recording".
-                0.10f + 0.05f * (sin(phase * 0.6f + i * 0.8f) + 1f) / 2f
+                0.10f + 0.05f * (sin(drawPhase * 0.6f + i * 0.8f) + 1f) / 2f
             }
             val barHeight = (size.height * baseAmp.coerceIn(0.06f, 0.95f))
             val x = i * spacing + spacing / 2f
@@ -176,7 +176,6 @@ private fun VoiceInputPhonemeSection(
 private fun VoiceInputControlsRow(
     speechController: GermanSpeechRecognizerController,
     palette: VibePalette,
-    pulseScale: Float,
     onTranscriptionAccepted: (String) -> Unit,
     onMicToggle: () -> Unit
 ) {
@@ -190,23 +189,13 @@ private fun VoiceInputControlsRow(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier.size(56.dp)
                 ) {
-                    if (speechController.isListening) {
-                        Box(
-                            modifier = Modifier
-                                .size(50.dp)
-                                .scale(pulseScale)
-                                .clip(CircleShape)
-                                .background(palette.primaryAccent.copy(alpha = 0.28f))
-                        )
-                    }
-
                     Surface(
                         modifier = Modifier
-                            .size(50.dp)
-                            .clip(CircleShape)
+                            .size(52.dp)
+                            .clip(RoundedCornerShape(12.dp))
                             .clickable { onMicToggle() }
                             .testTag("mic_record_toggle_btn"),
-                        shape = CircleShape,
+                        shape = RoundedCornerShape(12.dp),
                         color = if (speechController.isListening) palette.warningRed else palette.primaryAccent
                     ) {
                         Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
@@ -270,16 +259,6 @@ fun GermanVoiceInputDeck(
             speechController.startListening()
         }
     }
-
-    // 2 Dec 2026 (Instinct): reduced-motion feature removed — the recording
-    // pulse ring always runs its 800 ms scale loop.
-    val inf2 = rememberInfiniteTransition(label = "pulseRing")
-    val pulseScale = inf2.animateFloat(
-        initialValue = 1f,
-        targetValue = 1.28f,
-        animationSpec = infiniteRepeatable(tween(800, easing = FastOutSlowInEasing), RepeatMode.Reverse),
-        label = "micScale"
-    ).value
 
     Surface(
         modifier = modifier
@@ -483,7 +462,6 @@ fun GermanVoiceInputDeck(
             VoiceInputControlsRow(
                 speechController = speechController,
                 palette = palette,
-                pulseScale = pulseScale,
                 onTranscriptionAccepted = onTranscriptionAccepted,
                 onMicToggle = {
                     if (speechController.isListening) {

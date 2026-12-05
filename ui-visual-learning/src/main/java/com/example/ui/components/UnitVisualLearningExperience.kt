@@ -264,11 +264,11 @@ private fun ContextComparison(
                 val picked = choice != -1 && i == choice
                 val ember = com.example.ui.ds.PaletteB.AccentVioletLight
                 val ivoryC = com.example.ui.ds.DaylightColors.Ivory
-                val tileShape = RoundedCornerShape(22.dp)
+                val tileShape = RoundedCornerShape(16.dp)
                 Column(
                     Modifier
                         .weight(1f)
-                        .heightIn(min = 190.dp)
+                        .heightIn(min = 140.dp)
                         .clip(tileShape)
                         .background(if (lit) ember.copy(alpha = 0.14f) else androidx.compose.ui.graphics.Color.Transparent)
                         .border(if (picked) 2.dp else 1.dp, if (picked) ember else ivoryC.copy(alpha = 0.14f), tileShape)
@@ -278,13 +278,7 @@ private fun ContextComparison(
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                     horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally
                 ) {
-                    androidx.compose.foundation.Canvas(Modifier.fillMaxWidth().height(96.dp)) {
-                        val y = size.height / 2
-                        val stroke = 3.dp.toPx()
-                        drawLine(ivoryC.copy(alpha = 0.35f), androidx.compose.ui.geometry.Offset(0f, y), androidx.compose.ui.geometry.Offset(size.width, y), strokeWidth = stroke, cap = androidx.compose.ui.graphics.StrokeCap.Round)
-                        val x = if (i == 0) size.width * 0.28f else size.width * 0.72f
-                        drawCircle(if (lit) ember else ivoryC.copy(alpha = 0.85f), radius = 24.dp.toPx(), center = androidx.compose.ui.geometry.Offset(x, y), style = if (lit || choice == -1) androidx.compose.ui.graphics.drawscope.Fill else androidx.compose.ui.graphics.drawscope.Stroke(stroke))
-                    }
+                    Text("0${i + 1}", style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = if (lit || picked) ember else ivoryC.copy(alpha = 0.6f))
                     Text(
                         phrase,
                         style = MaterialTheme.typography.bodyLarge.copy(fontFamily = com.example.ui.ds.InstrumentSerifFamily),
@@ -330,7 +324,7 @@ private fun ConceptStage(
     ivory: com.example.ui.theme.VibePalette
 ) {
     Box(Modifier.fillMaxWidth().testTag("concept_stage")) {
-        Column(Modifier.fillMaxWidth().heightIn(min = 560.dp).padding(vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(18.dp, androidx.compose.ui.Alignment.CenterVertically), horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
+        Column(Modifier.fillMaxWidth().heightIn(min = 440.dp).padding(vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(18.dp, androidx.compose.ui.Alignment.CenterVertically), horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 repeat(total) { i ->
                     androidx.compose.foundation.layout.Box(

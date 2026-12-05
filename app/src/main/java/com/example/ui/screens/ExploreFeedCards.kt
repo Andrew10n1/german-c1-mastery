@@ -338,7 +338,7 @@ private fun androidx.compose.foundation.layout.BoxScope.FeedCardFallbackCredit(c
 }
 
 /**
- * The podcast card's designed field when no photograph exists (mockup: ember gradient
+ * The podcast card's designed field when no photograph exists (mockup: navy-violet gradient
  * with a white waveform). Bar heights derive deterministically from the resource id,
  * same rule as the old WaveformHint — a hint, never the episode's real waveform.
  */
@@ -348,9 +348,9 @@ private fun PodcastField(resource: GermanLearningResource, modifier: Modifier = 
     Box(
         modifier = modifier.background(
             Brush.verticalGradient(
-                0f to Color(0xFF6A1E1A),
-                0.5f to Color(0xFFE0602A),
-                1f to Color(0xFF5A2A18)
+                0f to Color(0xFF0F1426),
+                0.5f to Color(0xFF2A2468),
+                1f to Color(0xFF0B1020)
             )
         )
     ) {
@@ -376,7 +376,7 @@ private fun PodcastField(resource: GermanLearningResource, modifier: Modifier = 
                 val fraction = 0.2f + 0.8f * abs(sin(index * 0.9f + seed * 0.013f))
                 val h = maxH * fraction
                 drawRoundRect(
-                    color = Color(0xFFFFD9A8).copy(alpha = 0.9f),
+                    color = Color(0xFFC9C2FF).copy(alpha = 0.9f),
                     topLeft = androidx.compose.ui.geometry.Offset(startX + index * pitch, cy - h / 2f),
                     size = androidx.compose.ui.geometry.Size(barW, h),
                     cornerRadius = androidx.compose.ui.geometry.CornerRadius(barW / 2f)
