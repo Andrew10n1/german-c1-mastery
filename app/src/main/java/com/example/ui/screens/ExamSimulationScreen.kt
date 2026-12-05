@@ -421,7 +421,7 @@ private fun ExamSectionRunner(
                     id = task.id,
                     passageTitleDe = task.sourceTitleDe,
                     passageTextDe = null,
-                    items = task.items
+                    items = task.items.map { ExamSimulationEngine.ExamReadingItem.from(it) }
                 ),
                 choices = readingChoices,
                 onChoice = onReadingChoice,

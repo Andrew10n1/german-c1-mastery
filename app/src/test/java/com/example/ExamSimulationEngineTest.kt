@@ -18,6 +18,14 @@ import org.junit.Test
 
 class ExamSimulationEngineTest {
 
+    private fun readingItem(id: String, correct: Int = 1) = ExamSimulationEngine.ExamReadingItem(
+        id = id,
+        promptDe = "Frage $id",
+        options = listOf("A", "B", "C"),
+        correctIndex = correct,
+        explanationDe = "Erklärung"
+    )
+
     private fun quiz(id: String, correct: Int = 1) = C1QuizItem(
         id = id,
         pillar = C1Pillar.NOMINALISIERUNG,
@@ -56,7 +64,7 @@ class ExamSimulationEngineTest {
 
     @Test
     fun `reading scoring is per item and honest about totals`() {
-        val items = listOf(quiz("a"), quiz("b", 0), quiz("c", 2))
+        val items = listOf(readingItem("a"), readingItem("b", 0), readingItem("c", 2))
         val s = ExamSimulationEngine.scoreReading(items, mapOf("a" to 1, "b" to 0, "c" to 1))
         assertEquals(2, s.correct)
         assertEquals(3, s.total)
@@ -65,10 +73,25 @@ class ExamSimulationEngineTest {
 
     @Test
     fun `unanswered items count as wrong, not as skipped-exempt`() {
-        val items = listOf(quiz("a"), quiz("b", 0))
+        val items = listOf(readingItem("a"), readingItem("b", 0))
         val s = ExamSimulationEngine.scoreReading(items, mapOf("a" to 1))
         assertEquals(1, s.correct)
         assertEquals(2, s.total)
+    }
+
+    @Test
+    fun `assembled lesen items carry no fabricated metadata`() {
+        // Regression (5 Dec 2026, lane G audit): passage-derived items used to
+        // be assembled as C1QuizItem with hardcoded pillar=NOMINALISIERUNG,
+        // archetype=CASE_GOVERNMENT, difficulty=3 - a false-attribution trap.
+        // They now carry only the fields the exam flow scores and shows.
+        val paper = ExamSimulationEngine.assemble(fullInput(), nowMs = 5_500L)
+        val lesen = paper.section(ExamSimulationEngine.SectionKind.LESEN)!!
+        val items = lesen.tasks.flatMap { (it as? ExamSimulationEngine.ExamTask.ReadingProbes)?.items ?: emptyList() }
+        assertTrue(items.isNotEmpty())
+        assertTrue(items.all { it is ExamSimulationEngine.ExamReadingItem })
+        assertEquals("lesen-p1-0", items.first().id)
+        assertEquals(0, items.first().correctIndex)
     }
 
     @Test
@@ -136,6 +159,23 @@ class ExamSimulationEngineTest {
     @Test
     fun `listening gap keys are stable per task and turn`() {
         assertEquals("t1-gap-3", ExamSimulationEngine.gapKey("t1", 3))
+    }
+
+    @Test
+    fun `skipped sections score zero at their full weight`() {
+        // Regression (5 Dec 2026, lane G audit): the total used to renormalize
+        // over evaluated sections, so skipping Sprechen dropped its 25% weight
+        // instead of scoring 0.
+        val paper = ExamSimulationEngine.assemble(fullInput(), nowMs = 6_000L)
+        val report = ExamSimulationEngine.buildReport(
+            paper = paper,
+            answers = ExamSimulationEngine.ExamAnswers(
+                writingFeedback = mapOf("schreiben-w1" to feedbackWith(100))
+            )
+        )
+        // Lesen 0, Hören 0, Schreiben 100, Sprechen skipped = 0 -> 100/4 = 25.
+        assertEquals(25, report.totalScorePercent)
+        assertEquals("0-39", report.band)
     }
 
     @Test

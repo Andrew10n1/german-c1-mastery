@@ -117,4 +117,41 @@ class PlacementEngineTest {
         assertEquals(a.overallGrammarMastery, b.overallGrammarMastery, 0.0001f)
         assertEquals(a.calibrated, b.calibrated)
     }
+
+    @Test
+    fun `answer order does not change the placement`() {
+        // Regression (5 Dec 2026, lane G audit): sequential updates made the same
+        // answer set score differently depending on item order.
+        val answers = listOf(
+            ans(C1Pillar.KONJUNKTIV, 4, true),
+            ans(C1Pillar.KONJUNKTIV, 1, false),
+            ans(C1Pillar.KONJUNKTIV, 3, true),
+            ans(C1Pillar.KONJUNKTIV, 2, false)
+        )
+        val a = PlacementEngine.score(answers)
+        val b = PlacementEngine.score(answers.reversed())
+        assertEquals(a, b)
+    }
+
+    @Test
+    fun `a miss costs the same fixed floor at every tier when the estimate is below the tier`() {
+        // Regression (5 Dec 2026, lane G audit): the additive penalty used to grow
+        // with the item tier, so failing a hard item cost ~4x an easy one. With the
+        // estimate (KONJUNKTIV prior 54) below tier 3/4 bands (60/80) the distance
+        // term is 0, so only the fixed floor applies and must match across tiers.
+        val easyMiss = PlacementEngine.score(listOf(ans(C1Pillar.KONJUNKTIV, 3, false)))
+            .placedPillars.first { it.pillar == C1Pillar.KONJUNKTIV }.masteryScore
+        val hardMiss = PlacementEngine.score(listOf(ans(C1Pillar.KONJUNKTIV, 4, false)))
+            .placedPillars.first { it.pillar == C1Pillar.KONJUNKTIV }.masteryScore
+        assertEquals(easyMiss, hardMiss, 1e-4f)
+    }
+
+    @Test
+    fun `missing an item well below the estimate pulls harder than missing one above it`() {
+        val belowEstimate = PlacementEngine.score(listOf(ans(C1Pillar.KONJUNKTIV, 1, false)))
+            .placedPillars.first { it.pillar == C1Pillar.KONJUNKTIV }.masteryScore
+        val aboveEstimate = PlacementEngine.score(listOf(ans(C1Pillar.KONJUNKTIV, 4, false)))
+            .placedPillars.first { it.pillar == C1Pillar.KONJUNKTIV }.masteryScore
+        assertTrue(belowEstimate < aboveEstimate)
+    }
 }

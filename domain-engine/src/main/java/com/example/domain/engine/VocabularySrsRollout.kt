@@ -2,6 +2,7 @@ package com.example.domain.engine
 
 import android.content.Context
 import com.example.data.local.SrsCardStateEntity
+import java.security.MessageDigest
 import java.util.UUID
 
 /**
@@ -47,6 +48,17 @@ object VocabularySrsRollout {
 
     /** String.hashCode is specified by the JVM, so the bucket is stable across launches. */
     fun bucket(cohortKey: String): Int = (cohortKey.hashCode() and Int.MAX_VALUE) % 100
+
+    /**
+     * Stable, collision-resistant card id for content-addressed SRS cards
+     * (e.g. pronunciation lines). String.hashCode is stable but NOT injective:
+     * two different lines could share one card and corrupt each other's
+     * schedule (5 Dec 2026 audit). Pure JVM, unit-testable.
+     */
+    fun contentAddressedCardId(prefix: String, content: String): String {
+        val digest = MessageDigest.getInstance("SHA-256").digest(content.toByteArray(Charsets.UTF_8))
+        return prefix + digest.joinToString("") { "%02x".format(it) }.take(24)
+    }
 
     /** Returns this install's cohort key, creating and persisting one on first use. */
     fun cohortKey(context: Context): String {
