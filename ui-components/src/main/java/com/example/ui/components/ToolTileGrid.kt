@@ -71,7 +71,7 @@ fun ToolTileGrid(
                         }
                         Column(Modifier.padding(horizontal = 12.dp, vertical = 16.dp), verticalArrangement = Arrangement.SpaceBetween) {
                             Box(
-                                Modifier.size(46.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.20f)),
+                                Modifier.size(40.dp),
                                 contentAlignment = Alignment.Center,
                             ) {
                                 Icon(tile.icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(26.dp))

@@ -101,8 +101,7 @@ fun HubScene(kind: HubSceneKind, accent: SkillAccent, modifier: Modifier = Modif
         val w = size.width; val h = size.height
         val c = Offset(w / 2f, h / 2f)
         val u = minOf(w, h)
-        drawCircle(Brush.radialGradient(listOf(accent.bright.copy(alpha = 0.50f), Color.Transparent), center = c, radius = u * 0.8f), radius = u * 0.8f, center = c)
-        drawCircle(Color.White.copy(alpha = 0.07f), radius = u * 0.44f, center = c)
+        drawCircle(Brush.radialGradient(listOf(accent.bright.copy(alpha = 0.20f), Color.Transparent), center = c, radius = u * 0.9f), radius = u * 0.9f, center = c)
         when (kind) {
             HubSceneKind.Coach -> coachScene(accent, clock, w, h)
             HubSceneKind.Ueben -> uebenScene(accent, clock, c, u)
@@ -121,7 +120,7 @@ fun HubScene(kind: HubSceneKind, accent: SkillAccent, modifier: Modifier = Modif
     }
 }
 
-private val Soft = Color.White.copy(alpha = 0.55f)
+private val Soft = Color.White.copy(alpha = 0.32f)
 
 /** Coach: a winding path with three waypoints; a light travels it and the last stop pulses as a four-point star. */
 private fun DrawScope.coachScene(a: SkillAccent, p: Float, w: Float, h: Float) {
@@ -130,42 +129,28 @@ private fun DrawScope.coachScene(a: SkillAccent, p: Float, w: Float, h: Float) {
         cubicTo(w * 0.40f, h * 0.90f, w * 0.20f, h * 0.52f, w * 0.52f, h * 0.55f)
         cubicTo(w * 0.80f, h * 0.58f, w * 0.60f, h * 0.24f, w * 0.88f, h * 0.20f)
     }
-    drawPath(path, Soft, style = Stroke(h * 0.022f, cap = StrokeCap.Round, pathEffect = PathEffect.dashPathEffect(floatArrayOf(h * 0.05f, h * 0.045f), p * h * 0.19f)))
-    val stops = listOf(Offset(w * 0.08f, h * 0.84f), Offset(w * 0.52f, h * 0.55f))
-    stops.forEach { s -> drawCircle(Color.White, h * 0.032f, s); drawCircle(a.deep, h * 0.014f, s) }
-    val e = Offset(w * 0.88f, h * 0.20f)
-    val pulse = 0.85f + 0.25f * tri(p * 2f)
-    drawCircle(Brush.radialGradient(listOf(a.glow.copy(alpha = 0.7f), Color.Transparent), center = e, radius = h * 0.26f * pulse), radius = h * 0.26f * pulse, center = e)
-    val r = h * 0.12f * pulse; val k = r * 0.22f
-    val star = Path().apply {
-        moveTo(e.x, e.y - r); lineTo(e.x + k, e.y - k); lineTo(e.x + r, e.y); lineTo(e.x + k, e.y + k)
-        lineTo(e.x, e.y + r); lineTo(e.x - k, e.y + k); lineTo(e.x - r, e.y); lineTo(e.x - k, e.y - k); close()
-    }
-    drawPath(star, Color.White)
+    drawPath(path, Soft, style = Stroke(h * 0.010f, cap = StrokeCap.Round, pathEffect = PathEffect.dashPathEffect(floatArrayOf(h * 0.05f, h * 0.045f), p * h * 0.19f)))
+    val stops = listOf(Offset(w * 0.08f, h * 0.84f), Offset(w * 0.52f, h * 0.55f), Offset(w * 0.88f, h * 0.20f))
+    stops.forEach { st -> drawCircle(Color.White.copy(alpha = 0.85f), h * 0.014f, st) }
     val pm = android.graphics.PathMeasure(path.asAndroidPath(), false)
     val pos = FloatArray(2)
-    if (pm.getPosTan(pm.length * p, pos, null)) drawCircle(a.glow, h * 0.028f, Offset(pos[0], pos[1]))
+    if (pm.getPosTan(pm.length * p, pos, null)) drawCircle(Color.White, h * 0.016f, Offset(pos[0], pos[1]))
 }
 
 /** Üben: a target; the rings breathe and a dart sits in the middle. Three rising bars beside it. */
 private fun DrawScope.uebenScene(a: SkillAccent, p: Float, c: Offset, u: Float) {
-    val breathe = 1f + 0.03f * sin(p * 2f * PI.toFloat())
-    for (i in 0..3) drawCircle(if (i % 2 == 0) Color.White.copy(alpha = 0.92f) else a.deep.copy(alpha = 0.85f), u * (0.34f - i * 0.075f) * breathe, c)
-    drawCircle(a.glow, u * 0.04f, c)
+    val breathe = 1f + 0.015f * sin(p * 2f * PI.toFloat())
+    for (i in 0..3) drawCircle(Color.White.copy(alpha = 0.16f + 0.06f * (3 - i)), u * (0.36f - i * 0.085f) * breathe, c, style = Stroke(u * 0.006f))
+    drawCircle(Color.White, u * 0.012f, c)
     rotate(-38f, c) {
-        drawRoundRect(Color.White, Offset(c.x, c.y - u * 0.012f), Size(u * 0.42f, u * 0.024f), CornerRadius(u * 0.012f))
-        drawRoundRect(a.glow, Offset(c.x + u * 0.34f, c.y - u * 0.05f), Size(u * 0.08f, u * 0.10f), CornerRadius(u * 0.02f))
-    }
-    for (i in 0..2) {
-        val bh = u * (0.10f + 0.07f * i + 0.03f * tri(p + i * 0.2f))
-        drawRoundRect(Color.White.copy(alpha = 0.35f + 0.15f * i), Offset(c.x - u * 0.62f + i * u * 0.075f, c.y + u * 0.30f - bh), Size(u * 0.05f, bh), CornerRadius(u * 0.02f))
+        drawRoundRect(Color.White.copy(alpha = 0.8f), Offset(c.x, c.y - u * 0.004f), Size(u * 0.40f, u * 0.008f), CornerRadius(u * 0.004f))
     }
 }
 
 /** Wortschatz: a fan of three word cards with drifting word chips around it. */
 private fun DrawScope.wortschatzScene(a: SkillAccent, p: Float, c: Offset, u: Float) {
     val cw = u * 0.40f; val ch = u * 0.54f
-    listOf(-16f to 0.55f, 0f to 0.75f, 14f to 1f).forEach { (deg, alpha) ->
+    listOf(-12f to 0.14f, 0f to 0.24f, 10f to 0.92f).forEach { (deg, alpha) ->
         rotate(deg, Offset(c.x, c.y + ch * 0.4f)) {
             drawRoundRect(Color.White.copy(alpha = alpha), Offset(c.x - cw / 2, c.y - ch / 2), Size(cw, ch), CornerRadius(u * 0.05f))
         }
@@ -173,11 +158,6 @@ private fun DrawScope.wortschatzScene(a: SkillAccent, p: Float, c: Offset, u: Fl
     rotate(14f, Offset(c.x, c.y + ch * 0.4f)) {
         drawRoundRect(a.deep, Offset(c.x - cw * 0.34f, c.y - ch * 0.30f), Size(cw * 0.5f, u * 0.05f), CornerRadius(u * 0.02f))
         for (i in 0..2) drawRoundRect(a.deep.copy(alpha = 0.28f), Offset(c.x - cw * 0.34f, c.y - ch * 0.08f + i * u * 0.075f), Size(cw * (0.68f - i * 0.12f), u * 0.022f), CornerRadius(u * 0.01f))
-    }
-    for (i in 0..4) {
-        val ang = (p + i / 5f) * 2f * PI.toFloat()
-        val o = Offset(c.x + cos(ang) * u * 0.46f, c.y + sin(ang) * u * 0.30f)
-        drawRoundRect(if (i % 2 == 0) a.glow else Color.White.copy(alpha = 0.7f), Offset(o.x - u * 0.06f, o.y - u * 0.03f), Size(u * (0.09f + 0.02f * (i % 3)), u * 0.055f), CornerRadius(u * 0.027f))
     }
 }
 
@@ -203,14 +183,12 @@ private fun DrawScope.grammatikScene(a: SkillAccent, p: Float, c: Offset, u: Flo
 
 /** Sprechen: a breathing voice orb ringed by a live waveform. */
 private fun DrawScope.sprechenScene(a: SkillAccent, p: Float, c: Offset, u: Float) {
-    val breathe = 1f + 0.06f * sin(p * 2f * PI.toFloat())
-    drawCircle(Brush.radialGradient(listOf(Color.White, a.glow, a.bright), center = Offset(c.x - u * 0.06f, c.y - u * 0.08f), radius = u * 0.26f * breathe), radius = u * 0.22f * breathe, center = c)
-    val n = 36
+    val n = 48
     for (i in 0 until n) {
         val ang = i / n.toFloat() * 2f * PI.toFloat()
-        val amp = 0.03f + 0.075f * abs(sin(ang * 3f + p * 2f * PI.toFloat()))
-        val r0 = u * 0.30f
-        drawLine(Color.White.copy(alpha = 0.75f), Offset(c.x + cos(ang) * r0, c.y + sin(ang) * r0), Offset(c.x + cos(ang) * (r0 + u * amp), c.y + sin(ang) * (r0 + u * amp)), strokeWidth = u * 0.016f, cap = StrokeCap.Round)
+        val amp = 0.02f + 0.06f * abs(sin(ang * 3f + p * 2f * PI.toFloat()))
+        val r0 = u * 0.28f
+        drawLine(Color.White.copy(alpha = 0.55f), Offset(c.x + cos(ang) * r0, c.y + sin(ang) * r0), Offset(c.x + cos(ang) * (r0 + u * amp), c.y + sin(ang) * (r0 + u * amp)), strokeWidth = u * 0.006f, cap = StrokeCap.Round)
     }
 }
 
@@ -222,24 +200,23 @@ private fun DrawScope.werkzeugeScene(a: SkillAccent, p: Float, c: Offset, u: Flo
         val col = i % 3; val row = i / 3
         val lift = if (i == lit) -u * 0.02f * tri(p * 6f) else 0f
         val o = Offset(c.x - (t * 1.5f + g) + col * (t + g), c.y - (t + g / 2) + row * (t + g) + lift)
-        drawRoundRect(if (i == lit) Color.White else Color.White.copy(alpha = 0.20f + 0.08f * ((col + row) % 3)), o, Size(t, t), CornerRadius(u * 0.06f))
-        drawCircle(if (i == lit) a.deep else Color.White.copy(alpha = 0.7f), t * 0.16f, Offset(o.x + t / 2, o.y + t / 2))
+        drawRoundRect(if (i == lit) Color.White.copy(alpha = 0.85f) else Color.White.copy(alpha = 0.12f), o, Size(t, t), CornerRadius(u * 0.03f))
     }
 }
 
 /** Fehler-Journal: scattered dots that gather into a ring around the recurring ones. */
 private fun DrawScope.journalScene(a: SkillAccent, p: Float, c: Offset, u: Float) {
     val rnd = java.util.Random(5L)
-    for (i in 0 until 26) {
+    for (i in 0 until 12) {
         val x = c.x + (rnd.nextFloat() - 0.5f) * u * 0.95f
         val y = c.y + (rnd.nextFloat() - 0.5f) * u * 0.80f
-        drawCircle(Color.White.copy(alpha = 0.35f), u * (0.012f + 0.01f * rnd.nextFloat()), Offset(x, y))
+        drawCircle(Color.White.copy(alpha = 0.28f), u * (0.006f + 0.004f * rnd.nextFloat()), Offset(x, y))
     }
     val ring = 0.9f + 0.1f * tri(p * 2f)
     for (i in 0..2) {
         val o = Offset(c.x - u * 0.12f + i * u * 0.12f, c.y + (if (i == 1) -u * 0.08f else u * 0.05f))
-        drawCircle(Color.White, u * 0.035f, o)
-        drawCircle(a.glow.copy(alpha = 0.8f), u * 0.075f * ring, o, style = Stroke(u * 0.012f))
+        drawCircle(Color.White, u * 0.012f, o)
+        drawCircle(Color.White.copy(alpha = 0.45f), u * 0.06f * ring, o, style = Stroke(u * 0.005f))
     }
 }
 
@@ -248,11 +225,11 @@ private fun DrawScope.ladderScene(a: SkillAccent, p: Float, c: Offset, u: Float)
     val sw = u * 0.2f
     for (i in 0..2) {
         val h = u * (0.20f + 0.16f * i)
-        drawRoundRect(Color.White.copy(alpha = 0.45f + 0.25f * i), Offset(c.x - u * 0.32f + i * (sw + u * 0.03f), c.y + u * 0.30f - h), Size(sw, h), CornerRadius(u * 0.035f))
+        drawRoundRect(Color.White.copy(alpha = 0.14f + 0.12f * i), Offset(c.x - u * 0.32f + i * (sw + u * 0.03f), c.y + u * 0.30f - h), Size(sw, h), CornerRadius(u * 0.02f))
     }
     val step = (p * 3f).toInt().coerceIn(0, 2)
     val h = u * (0.20f + 0.16f * step)
-    drawCircle(a.glow, u * 0.04f, Offset(c.x - u * 0.32f + step * (sw + u * 0.03f) + sw / 2, c.y + u * 0.30f - h - u * 0.06f))
+    drawCircle(Color.White, u * 0.014f, Offset(c.x - u * 0.32f + step * (sw + u * 0.03f) + sw / 2, c.y + u * 0.30f - h - u * 0.06f))
 }
 
 /** Wiederhol-Prognose: a forgetting curve that drops and is lifted by each review. */
@@ -265,15 +242,15 @@ private fun DrawScope.forecastScene(a: SkillAccent, p: Float, w: Float, h: Float
             lineTo(x0 + w * 0.28f, h * (0.30f - k * 0.08f))
         }
     }
-    drawPath(path, Color.White, style = Stroke(h * 0.025f, cap = StrokeCap.Round))
-    for (k in 1..3) drawCircle(a.glow.copy(alpha = if (p * 3f >= k - 0.5f) 1f else 0.35f), h * 0.034f, Offset(w * (0.08f + k * 0.28f) + w * 0.0f, h * (0.30f - (k - 1) * 0.08f)))
+    drawPath(path, Color.White.copy(alpha = 0.85f), style = Stroke(h * 0.010f, cap = StrokeCap.Round))
+    for (k in 1..3) drawCircle(Color.White.copy(alpha = if (p * 3f >= k - 0.5f) 0.95f else 0.35f), h * 0.016f, Offset(w * (0.08f + k * 0.28f) + w * 0.0f, h * (0.30f - (k - 1) * 0.08f)))
 }
 
 /** Wochenbrief: a letter with a sparkline rising across it. */
 private fun DrawScope.briefScene(a: SkillAccent, p: Float, c: Offset, u: Float) {
     val pw = u * 0.62f; val ph = u * 0.74f
     rotate(-6f, c) {
-        drawRoundRect(Color.White, Offset(c.x - pw / 2, c.y - ph / 2), Size(pw, ph), CornerRadius(u * 0.05f))
+        drawRoundRect(Color.White.copy(alpha = 0.92f), Offset(c.x - pw / 2, c.y - ph / 2), Size(pw, ph), CornerRadius(u * 0.03f))
         drawRoundRect(a.deep.copy(alpha = 0.85f), Offset(c.x - pw * 0.38f, c.y - ph * 0.38f), Size(pw * 0.34f, u * 0.04f), CornerRadius(u * 0.02f))
         for (i in 0..1) drawRoundRect(a.deep.copy(alpha = 0.25f), Offset(c.x - pw * 0.38f, c.y - ph * 0.26f + i * u * 0.06f), Size(pw * (0.74f - i * 0.2f), u * 0.02f), CornerRadius(u * 0.01f))
         val line = Path().apply {
@@ -282,7 +259,7 @@ private fun DrawScope.briefScene(a: SkillAccent, p: Float, c: Offset, u: Float) 
             lineTo(c.x + pw * 0.2f, c.y + ph * 0.02f); lineTo(c.x + pw * 0.38f, c.y - ph * 0.08f)
         }
         drawPath(line, a.bright, style = Stroke(u * 0.022f, cap = StrokeCap.Round))
-        drawCircle(a.glow, u * 0.03f * (0.9f + 0.3f * tri(p * 2f)), Offset(c.x + pw * 0.38f, c.y - ph * 0.08f))
+        drawCircle(a.bright, u * 0.014f, Offset(c.x + pw * 0.38f, c.y - ph * 0.08f))
     }
 }
 
@@ -290,41 +267,37 @@ private fun DrawScope.briefScene(a: SkillAccent, p: Float, c: Offset, u: Float) 
 private fun DrawScope.diktatScene(a: SkillAccent, p: Float, c: Offset, u: Float) {
     for (i in 0..8) {
         val bh = u * (0.08f + 0.20f * tri(p + i * 0.11f))
-        drawRoundRect(Color.White.copy(alpha = 0.85f), Offset(c.x - u * 0.46f + i * u * 0.045f, c.y - bh / 2), Size(u * 0.026f, bh), CornerRadius(u * 0.013f))
+        drawRoundRect(Color.White.copy(alpha = 0.6f), Offset(c.x - u * 0.46f + i * u * 0.045f, c.y - bh / 2), Size(u * 0.01f, bh), CornerRadius(u * 0.005f))
     }
     val shown = (p * 4f).coerceAtMost(3f)
     for (i in 0..2) {
         val frac = (shown - i + 1f).coerceIn(0f, 1f)
-        drawRoundRect(a.glow, Offset(c.x + u * 0.04f, c.y - u * 0.16f + i * u * 0.12f), Size(u * 0.40f * frac * (1f - 0.18f * i), u * 0.03f), CornerRadius(u * 0.015f))
+        drawRoundRect(Color.White.copy(alpha = 0.85f), Offset(c.x + u * 0.04f, c.y - u * 0.16f + i * u * 0.12f), Size(u * 0.40f * frac * (1f - 0.18f * i), u * 0.012f), CornerRadius(u * 0.006f))
     }
 }
 
 /** Fortschritt: a score ring that fills, with rising columns beside it. */
 private fun DrawScope.progressScene(a: SkillAccent, p: Float, c: Offset, u: Float) {
     val r = u * 0.26f; val ringC = Offset(c.x + u * 0.12f, c.y - u * 0.04f)
-    drawCircle(Color.White.copy(alpha = 0.16f), r, ringC, style = Stroke(u * 0.07f))
+    drawCircle(Color.White.copy(alpha = 0.12f), r, ringC, style = Stroke(u * 0.016f))
     val sweep = 360f * (0.55f + 0.30f * tri(p))
-    drawArc(Brush.sweepGradient(listOf(a.glow, Color.White, a.glow), ringC), -90f, sweep, false, Offset(ringC.x - r, ringC.y - r), Size(r * 2, r * 2), style = Stroke(u * 0.07f, cap = StrokeCap.Round))
-    for (i in 0..3) {
-        val bh = u * (0.12f + 0.09f * i)
-        drawRoundRect(Color.White.copy(alpha = 0.30f + 0.15f * i), Offset(c.x - u * 0.62f + i * u * 0.07f, c.y + u * 0.30f - bh), Size(u * 0.045f, bh), CornerRadius(u * 0.02f))
-    }
+    drawArc(Brush.sweepGradient(listOf(a.glow, Color.White, a.glow), ringC), -90f, sweep, false, Offset(ringC.x - r, ringC.y - r), Size(r * 2, r * 2), style = Stroke(u * 0.016f, cap = StrokeCap.Round))
 }
 
 /** Roadmap: a road climbing through four chapter nodes to a summit marker; the current node pulses. */
 private fun DrawScope.roadmapScene(a: SkillAccent, p: Float, w: Float, h: Float) {
     val pts = listOf(Offset(w * 0.12f, h * 0.86f), Offset(w * 0.42f, h * 0.66f), Offset(w * 0.30f, h * 0.42f), Offset(w * 0.70f, h * 0.30f), Offset(w * 0.86f, h * 0.10f))
     val road = Path().apply { moveTo(pts[0].x, pts[0].y); for (i in 1 until pts.size) quadraticBezierTo((pts[i - 1].x + pts[i].x) / 2f + (if (i % 2 == 0) -w * 0.12f else w * 0.12f), (pts[i - 1].y + pts[i].y) / 2f, pts[i].x, pts[i].y) }
-    drawPath(road, Color.White.copy(alpha = 0.22f), style = Stroke(h * 0.07f, cap = StrokeCap.Round))
+    drawPath(road, Color.White.copy(alpha = 0.10f), style = Stroke(h * 0.03f, cap = StrokeCap.Round))
     drawPath(road, Soft, style = Stroke(h * 0.012f, cap = StrokeCap.Round, pathEffect = PathEffect.dashPathEffect(floatArrayOf(h * 0.04f, h * 0.04f))))
     pts.forEachIndexed { i, o ->
         val cur = i == 2
-        if (cur) drawCircle(a.glow.copy(alpha = 0.55f), h * (0.07f + 0.03f * tri(p * 2f)), o)
-        drawCircle(if (i <= 2) Color.White else Color.White.copy(alpha = 0.45f), h * 0.034f, o)
+        if (cur) drawCircle(Color.White.copy(alpha = 0.35f), h * (0.045f + 0.01f * tri(p * 2f)), o, style = Stroke(h * 0.008f))
+        drawCircle(if (i <= 2) Color.White else Color.White.copy(alpha = 0.45f), h * 0.016f, o)
     }
     val t = pts.last()
     val flag = Path().apply { moveTo(t.x, t.y - h * 0.02f); lineTo(t.x, t.y - h * 0.16f); lineTo(t.x + h * 0.11f, t.y - h * 0.12f); lineTo(t.x, t.y - h * 0.08f) }
-    drawPath(flag, a.glow)
+    drawPath(flag, Color.White.copy(alpha = 0.9f))
 }
 
 /**
