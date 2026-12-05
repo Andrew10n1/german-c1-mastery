@@ -96,9 +96,9 @@ fun ReviewForecastScreen(
                     )
                     Box(
                         modifier = Modifier
-                            .height(14.dp)
+                            .height(8.dp)
                             .weight((day.dueCount.toFloat() / maxCount).coerceAtLeast(0.02f))
-                            .clip(RoundedCornerShape(7.dp))
+                            .clip(RoundedCornerShape(4.dp))
                             .background(
                                 if (day.overloaded) DaylightColors.Sprechen else DaylightColors.Hoeren
                             ),

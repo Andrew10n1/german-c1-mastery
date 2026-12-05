@@ -694,7 +694,9 @@ private fun FortschrittHero(
     }
     val today = java.time.LocalDate.now()
     val active = dailyActivity.filter { it.activityCount > 0 }.map { it.epochDay }.toSet()
-    val heroSize = with(androidx.compose.ui.platform.LocalDensity.current) { 150.dp.toSp() }
+    val heroSize = with(androidx.compose.ui.platform.LocalDensity.current) {
+        (if (androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp < 360) 96 else 120).dp.toSp()
+    }
     Column {
     // 3 Dec 2026 (Instinct, lane I): the title block leads the screen. It used to sit
     // UNDER the fixed 790dp photo hero, so on small phones (320x640dp) the screen opened

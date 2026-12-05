@@ -117,13 +117,13 @@ fun DiktatScreen(
                     focusedContainerColor = androidx.compose.ui.graphics.Color.Transparent,
                     unfocusedContainerColor = androidx.compose.ui.graphics.Color.Transparent,
                     focusedIndicatorColor = com.example.ui.ds.PaletteB.AccentVioletLight,
-                    unfocusedIndicatorColor = com.example.ui.ds.PaletteB.AccentBlue.copy(alpha = 0.6f),
+                    unfocusedIndicatorColor = com.example.ui.ds.PaletteB.AccentBlue.copy(alpha = 0.9f),
                     cursorColor = com.example.ui.ds.PaletteB.GlowLavender,
                 ),
                 placeholder = {
                     Text(
                         "Hier tippen …",
-                        color = DaylightColors.Ivory.copy(alpha = 0.45f),
+                        color = DaylightColors.Ivory.copy(alpha = 0.7f),
                     )
                 },
             )
