@@ -177,23 +177,17 @@ fun PaywallScreen(
                         }
                     }
                     val ctaEnabled = selectedOffer != null && !pending
-                    Box(
-                        Modifier.fillMaxWidth().height(60.dp).testTag("paywall_cta")
-                            .clip(RoundedCornerShape(30.dp))
-                            .background(Color.White.copy(alpha = if (ctaEnabled) 1f else 0.4f))
-                            .pressScale { if (ctaEnabled) selectedOffer?.let(onPurchase) },
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            when {
-                                pending -> "Google Play wird geöffnet …"
-                                selectedOffer == null -> "Angebot auswählen"
-                                else -> "Mit Google Play fortfahren"
-                            },
-                            style = TextStyle(fontWeight = FontWeight.Bold, fontSize = 17.sp),
-                            color = accent.deep
-                        )
-                    }
+                    com.example.ui.ds.AppButton(
+                        text = when {
+                            pending -> "Google Play wird geöffnet …"
+                            selectedOffer == null -> "Angebot auswählen"
+                            else -> "Mit Google Play fortfahren"
+                        },
+                        onClick = { selectedOffer?.let(onPurchase) },
+                        enabled = ctaEnabled,
+                        tag = "paywall_cta",
+                        accent = accent
+                    )
                     if (pending) {
                         Text(
                             "Der Kauf wird verarbeitet. Bitte schließe Google Play nicht.",

@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
@@ -215,7 +214,7 @@ private fun scoreText(results: Map<String, ExamTaskResult>, tasks: List<ExamTask
     return "${done.sumOf { it.correctCount }} von $total richtig"
 }
 
-/** Big glass row: icon disc in the accent hue, serif title, quiet subtitle. */
+/** Big glass row: bare icon in the accent hue, serif title, quiet subtitle. */
 @Composable
 private fun MockRow(title: String, sub: String, icon: ImageVector, tag: String, accent: SkillAccent, onClick: () -> Unit) {
     Row(
@@ -224,9 +223,7 @@ private fun MockRow(title: String, sub: String, icon: ImageVector, tag: String, 
             .pressScale(onClick).heightIn(min = 88.dp).padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Box(Modifier.size(54.dp).clip(CircleShape).background(Brush.linearGradient(listOf(accent.deep, accent.bright))), contentAlignment = Alignment.Center) {
-            Icon(icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(28.dp))
-        }
+        Icon(icon, contentDescription = null, tint = accent.glow, modifier = Modifier.size(28.dp))
         Spacer(Modifier.width(16.dp))
         Column {
             Text(title, style = daylightSerif(24.sp).copy(fontWeight = FontWeight.Bold), color = Color.White)
