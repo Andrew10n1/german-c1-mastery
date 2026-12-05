@@ -56,7 +56,7 @@ object ExamTaskBankLoader {
     const val LESEN_FILE = "c1_lesen_teile_bank.json"
     const val HOEREN_FILE = "c1_hoeren_clips_bank.json"
     /** Human-sourced Lesen prototype sets (Wikipedia, CC BY-SA 4.0), loaded after the main bank. */
-    val LESEN_EXTRA_FILES = listOf("c1_lesen_satzergaenzung_wikipedia_proto.json", "c1_lesen_zuordnung_wikipedia_proto.json")
+    val LESEN_EXTRA_FILES = listOf("c1_lesen_satzergaenzung_wikipedia_proto.json", "c1_lesen_zuordnung_wikipedia_proto.json", "c1_lesen_mc_wikipedia_proto.json")
 
     /** Options (MC) and pools (Satzergänzung, Zuordnung) are shuffled on load when [random] is given; richtig/falsch keeps its order. */
     fun loadLesen(context: Context? = null, random: Random? = Random.Default): List<ExamTask> =
