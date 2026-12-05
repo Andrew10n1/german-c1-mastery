@@ -97,15 +97,12 @@ fun RegisterLeiterScreen(
                             )
                         }
                     }
-                    Text(
+                    com.example.ui.ds.AppButton(
                         text = if (showDetails) "Details ausblenden" else "Details",
-                        style = MaterialTheme.typography.labelMedium,
-                        color = DaylightColors.Cream,
-                        modifier = Modifier
-                            .heightIn(min = 48.dp)
-                            .clickable { showDetails = !showDetails }
-                            .wrapContentHeight(Alignment.CenterVertically)
-                            .testTag("register-details-toggle"),
+                        onClick = { showDetails = !showDetails },
+                        style = com.example.ui.ds.AppButtonStyle.Tertiary,
+                        tag = "register-details-toggle",
+                        fullWidth = false,
                     )
                     if (showDetails) {
                         Text(
