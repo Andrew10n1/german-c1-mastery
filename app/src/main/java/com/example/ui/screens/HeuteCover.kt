@@ -268,7 +268,8 @@ internal fun HeuteCover(
             litSteps = if (nextIndex < 0) 4 else nextIndex + 1,
             backdrop = false,
             // Compact phones: the sun disc sat on the HAMBURG label (render 320dp), so it is hidden there.
-            showSun = coverHeight >= 700.dp
+            showSun = coverHeight >= 700.dp,
+            quiet = true
         )
         // 3 Dec 2026 (lane I): bottom-anchored cluster — location, headline and the glass
         // CTA card flow upward from the bottom edge, so the start button stays visible when
@@ -279,13 +280,8 @@ internal fun HeuteCover(
                 .fillMaxWidth()
                 .padding(start = 24.dp, end = 18.dp, bottom = 24.dp)
         ) {
-            Text(
-                text = "HAMBURG · SPEICHERSTADT",
-                style = DaylightLabel,
-                color = ivory,
-                maxLines = 1
-            )
-            Spacer(Modifier.height(8.dp))
+            // 5 Dec 2026 (worker 3): the fixed "HAMBURG · SPEICHERSTADT" kicker is removed. It was a fixture
+            // that sat over unrelated topics (e.g. Berlin rents); the drawn skyline stays as pure backdrop.
             Text(
                 text = headline,
                 style = daylightSerif(17.sp, italic = true),

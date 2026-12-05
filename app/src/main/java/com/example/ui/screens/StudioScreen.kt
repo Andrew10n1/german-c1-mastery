@@ -310,13 +310,13 @@ private fun SkillBand(
             modifier = Modifier
                 .align(Alignment.TopEnd)
                 .offset(x = (-18).dp, y = titleY)
-                .heightIn(min = 32.dp)
-                .clip(RoundedCornerShape(18.dp))
-                .background(com.example.ui.ds.PaletteB.ElevatedSurface) // filled, no outline ghost (Lane O pass 3)
-                .padding(horizontal = 13.dp, vertical = 7.dp),
+                .heightIn(min = 40.dp)
+                .clip(RoundedCornerShape(20.dp))
+                .background(Color(0xFF0B1020).copy(alpha = 0.88f)) // solid scrim over the photo
+                .padding(horizontal = 16.dp, vertical = 9.dp),
             contentAlignment = Alignment.Center
         ) {
-            Text(text = tag, style = DaylightLabel.copy(letterSpacing = 0.sp), color = ivory)
+            Text(text = tag, style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 13.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold), color = Color.White)
         }
     }
 }
