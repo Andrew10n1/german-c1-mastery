@@ -360,7 +360,7 @@ internal fun ExamIntro(
 }
 
 @Composable
-private fun ExamSectionRunner(
+internal fun ExamSectionRunner(
     paper: ExamSimulationEngine.ExamPaper,
     sectionIndex: Int,
     section: ExamSimulationEngine.ExamSectionPlan,
