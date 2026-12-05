@@ -54,17 +54,7 @@ internal fun BeatPrimary(
     enabled: Boolean = true,
     testTag: String? = null,
 ) {
-    Box(
-        modifier.fillMaxWidth().heightIn(min = 58.dp)
-            .then(if (testTag != null) Modifier.testTag(testTag) else Modifier)
-            .clip(RoundedCornerShape(29.dp))
-            .background(Color.White.copy(alpha = if (enabled) 1f else 0.38f))
-            .semantics(mergeDescendants = true) { role = Role.Button; if (!enabled) disabled() }
-            .pressScale { if (enabled) onClick() },
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(text, style = TextStyle(fontSize = 17.sp, fontWeight = FontWeight.Bold), color = BeatAccent.deep, modifier = Modifier.padding(horizontal = 20.dp))
-    }
+    com.example.ui.ds.AppButton(text, onClick, modifier, com.example.ui.ds.AppButtonStyle.Primary, enabled = enabled, tag = testTag)
 }
 
 @Composable
@@ -75,16 +65,7 @@ internal fun BeatGhost(
     testTag: String? = null,
     background: Color? = null,
 ) {
-    Box(
-        modifier.fillMaxWidth().heightIn(min = 52.dp)
-            .then(if (testTag != null) Modifier.testTag(testTag) else Modifier)
-            .clip(RoundedCornerShape(26.dp))
-            .background(background ?: Immersive.Glass)
-            .pressScale(onClick),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(text.trim(), style = TextStyle(fontSize = 16.sp, fontWeight = FontWeight.SemiBold), color = Color.White, modifier = Modifier.padding(horizontal = 20.dp))
-    }
+    com.example.ui.ds.AppButton(text.trim(), onClick, modifier, com.example.ui.ds.AppButtonStyle.Secondary, tag = testTag)
 }
 
 /** Flat glass panel. One level only. */
@@ -105,12 +86,12 @@ internal fun BeatPanel(
 }
 
 
-/** Self-contained immersive stage for a beat step: accent gradient, corner glow, two faint rings. Draws its own ground, so it also holds when no backdrop is behind it. */
+/** Self-contained quiet stage for a beat step: muted accent gradient and one soft top wash. Draws its own ground, so it also holds when no backdrop is behind it. */
 internal fun Modifier.beatStage(accent: SkillAccent): Modifier = this
-    .clip(RoundedCornerShape(30.dp))
-    .background(Brush.verticalGradient(listOf(accent.deep.copy(alpha = 0.92f), Immersive.Ink)))
+    .clip(RoundedCornerShape(24.dp))
+    .background(Brush.verticalGradient(listOf(accent.deep.copy(alpha = 0.50f), Immersive.Ink)))
     .drawBehind {
-        val c = Offset(size.width * 0.92f, size.height * 0.03f)
-        drawCircle(Brush.radialGradient(listOf(accent.bright.copy(alpha = 0.40f), Color.Transparent), center = c, radius = size.width * 0.8f), radius = size.width * 0.8f, center = c)
-        for (i in 1..2) drawCircle(Color.White.copy(alpha = 0.06f), radius = size.width * (0.22f + i * 0.14f), center = c, style = androidx.compose.ui.graphics.drawscope.Stroke(1.5.dp.toPx()))
+        // Restrained: one soft top wash, no rings or orbs.
+        val c = Offset(size.width * 0.5f, 0f)
+        drawCircle(Brush.radialGradient(listOf(accent.bright.copy(alpha = 0.14f), Color.Transparent), center = c, radius = size.width * 0.9f), radius = size.width * 0.9f, center = c)
     }

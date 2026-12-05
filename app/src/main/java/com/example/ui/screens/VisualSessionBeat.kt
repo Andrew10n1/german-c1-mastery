@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import androidx.compose.ui.draw.alpha
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -477,7 +478,7 @@ private fun BeatHeader(beat: DailySessionBeat, accent: com.example.ui.ds.SkillAc
                 overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
             )
         }
-        com.example.ui.ds.SkillScene(scene, accent, Modifier.size(84.dp))
+        com.example.ui.ds.SkillScene(scene, accent, Modifier.size(52.dp).alpha(0.75f))
     }
 }
 
@@ -1503,16 +1504,6 @@ internal fun renderVisualMediaBeat(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        Box(
-                            modifier = Modifier.size(40.dp).clip(androidx.compose.foundation.shape.CircleShape),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            androidx.compose.foundation.Canvas(modifier = Modifier.fillMaxSize()) {
-                                val cx = size.width / 2f
-                                drawCircle(color = pillarColor, radius = cx, center = Offset(cx, cx))
-                                drawCircle(color = com.example.ui.theme.contentColorOnAccent(pillarColor), radius = cx * 0.4f, center = Offset(cx, cx))
-                            }
-                        }
                         Column {
                             Text("NATIVE MEDIA", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
                             Text(mission.title, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageText)

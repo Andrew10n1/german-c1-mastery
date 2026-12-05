@@ -529,16 +529,6 @@ internal fun renderVisualProductionBeat(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        Box(
-                            modifier = Modifier.size(40.dp).clip(androidx.compose.foundation.shape.CircleShape),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            androidx.compose.foundation.Canvas(modifier = Modifier.fillMaxSize()) {
-                                val cx = size.width / 2f
-                                drawCircle(color = pillarColor, radius = cx, center = Offset(cx, cx))
-                                drawCircle(color = com.example.ui.theme.contentColorOnAccent(pillarColor), radius = cx * 0.4f, center = Offset(cx, cx))
-                            }
-                        }
                         Column {
                             Text("FREIE PRODUKTION", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
                             Text(exercise.situationDe ?: "Sprich frei über...", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageText)
