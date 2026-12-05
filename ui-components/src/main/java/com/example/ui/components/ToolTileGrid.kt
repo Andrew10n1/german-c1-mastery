@@ -57,7 +57,7 @@ fun ToolTileGrid(
         tiles.chunked(columns).forEach { rowTiles ->
             Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 rowTiles.forEach { tile ->
-                    val shape = RoundedCornerShape(18.dp)
+                    val shape = RoundedCornerShape(16.dp)
                     Box(
                         modifier = Modifier
                             .weight(1f)
@@ -65,7 +65,7 @@ fun ToolTileGrid(
                             .heightIn(min = 104.dp)
                             .clip(shape)
                             .background(Color.White.copy(alpha = 0.06f))
-                            .border(1.dp, Color.White.copy(alpha = 0.12f), shape)
+                            .border(1.dp, Color.White.copy(alpha = 0.08f), shape)
                             .pressScale { onClick(tile) }
                             .testTag(tile.tag),
                     ) {

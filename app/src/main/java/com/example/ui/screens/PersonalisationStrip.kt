@@ -18,6 +18,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -47,8 +48,8 @@ fun PersonalisationStrip(mixLabel: String, modifier: Modifier = Modifier) {
     }
     Column(
         modifier = modifier.fillMaxWidth().padding(vertical = 8.dp)
-            .clip(RoundedCornerShape(26.dp))
-            .background(Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.10f), Color.White.copy(alpha = 0.05f))))
+            .clip(RoundedCornerShape(16.dp))
+            .background(SolidColor(Color.White.copy(alpha = 0.06f)))
             .padding(horizontal = 22.dp, vertical = 26.dp)
             .testTag("heute_personalisation_strip"),
         verticalArrangement = Arrangement.spacedBy(18.dp)

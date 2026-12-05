@@ -25,6 +25,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -51,12 +52,12 @@ internal fun SettingsGroup(
     ) {
         Box(
             Modifier.width(5.dp).fillMaxHeight().clip(RoundedCornerShape(3.dp))
-                .background(Brush.verticalGradient(listOf(accent.glow, accent.deep)))
+                .background(SolidColor(accent.glow))
         )
         Column(
             modifier = Modifier.weight(1f)
-                .clip(RoundedCornerShape(26.dp))
-                .background(Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.10f), Color.White.copy(alpha = 0.05f))))
+                .clip(RoundedCornerShape(16.dp))
+                .background(SolidColor(Color.White.copy(alpha = 0.06f)))
                 .padding(horizontal = 18.dp, vertical = 18.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
@@ -99,8 +100,8 @@ internal fun ProfileHubRow(
         modifier = modifier
             .fillMaxWidth()
             .heightIn(min = 84.dp)
-            .clip(RoundedCornerShape(26.dp))
-            .background(Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.07f), Color.White.copy(alpha = 0.04f))))
+            .clip(RoundedCornerShape(16.dp))
+            .background(SolidColor(Color.White.copy(alpha = 0.06f)))
             .pressScale(onClick)
             .testTag(tag)
             .padding(horizontal = 16.dp, vertical = 14.dp),
@@ -109,7 +110,7 @@ internal fun ProfileHubRow(
     ) {
         Box(
             modifier = Modifier.width(3.dp).height(36.dp).clip(RoundedCornerShape(2.dp))
-                .background(Brush.verticalGradient(listOf(accent.glow, accent.deep)))
+                .background(SolidColor(accent.glow))
         )
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(

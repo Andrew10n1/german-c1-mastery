@@ -245,7 +245,7 @@ internal fun HeuteCover(
                             modifier = Modifier
                                 .weight(1f)
                                 .heightIn(min = 36.dp)
-                                .clip(RoundedCornerShape(18.dp))
+                                .clip(RoundedCornerShape(16.dp))
                                 .background(
                                     when {
                                         done -> Color.White

@@ -388,7 +388,7 @@ fun ExploreScreen(
                             style = MaterialTheme.typography.labelLarge,
                             color = com.example.ui.ds.DaylightColors.Ivory,
                             modifier = Modifier
-                                .clip(androidx.compose.foundation.shape.RoundedCornerShape(20.dp))
+                                .clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
                                 .background(com.example.ui.ds.PaletteB.ElevatedSurface)
                                 .padding(horizontal = 14.dp, vertical = 8.dp)
                         )
@@ -866,7 +866,7 @@ private fun ExploreSectionIndexItem(
 ) {
     // "Tageslicht" tab chip (2 Dec 2026, Instinct; UNCOMPILED): selected = cream pill, others
     // a hairline glass pill. 48dp minimum height. Labels, order and selection are unchanged.
-    val shape = androidx.compose.foundation.shape.RoundedCornerShape(24.dp)
+    val shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp)
     Box(
         modifier = Modifier
             .heightIn(min = 48.dp)
