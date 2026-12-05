@@ -2,7 +2,11 @@ package com.example.ui.ds
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.shadow
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
@@ -42,17 +46,21 @@ import androidx.compose.ui.unit.sp
 /**
  * The one shared button set (5 Dec 2026, redesign worker 1, UNCOMPILED).
  *
- * Primary: 56dp, 18dp radius, white to lavender gradient, sheen, 1dp gradient border, trailing icon.
- * Secondary: 52dp, 16dp radius, translucent fill with a hairline edge, white label.
- * Tertiary: 48dp, no fill, quiet label that gets a faint wash while pressed.
- * All: pressed state (scale 0.98 plus a tone shift), optional leading icon, disabled at 40%.
- * ImmersiveButton, BeatPrimary, BeatGhost and DsButton delegate here, so the whole app follows.
+ * Primary: 56dp pill, filled vertical gradient (violet to deeper violet, or the given [accent]),
+ * bright inner top highlight, soft coloured glow shadow, white label, icon in a small glass chip.
+ * Secondary: 52dp pill, frosted glass fill (no outline), top sheen, white label, optional icon chip.
+ * Tertiary: 48dp pill, quiet violet-tinted fill, light label.
+ * All: springy press (scale 0.96 with a darkening veil), disabled = desaturated, no glow, not clickable.
+ * Final API: text, onClick, modifier, style, icon, leading, trailingIcon, enabled, tag, fullWidth, accent.
  */
 enum class AppButtonStyle { Primary, Secondary, Tertiary }
 
-private val PrimaryLabel = TextStyle(fontSize = 16.sp, lineHeight = 20.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.1.sp)
-private val SecondaryLabel = TextStyle(fontSize = 15.sp, lineHeight = 20.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.1.sp)
-private val TertiaryLabel = TextStyle(fontSize = 14.sp, lineHeight = 18.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.1.sp)
+private val PrimaryLabel = TextStyle(fontSize = 17.sp, lineHeight = 22.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.1.sp)
+private val SecondaryLabel = TextStyle(fontSize = 16.sp, lineHeight = 21.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.1.sp)
+private val TertiaryLabel = TextStyle(fontSize = 15.sp, lineHeight = 20.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.1.sp)
+
+private val ViolTop = Color(0xFF9B87FF)
+private val ViolBottom = Color(0xFF5A3FE0)
 
 @Composable
 fun AppButton(
@@ -66,53 +74,62 @@ fun AppButton(
     enabled: Boolean = true,
     tag: String? = null,
     fullWidth: Boolean = true,
+    accent: SkillAccent? = null,
 ) {
     val src = remember { MutableInteractionSource() }
     val pressed by src.collectIsPressedAsState()
-    val scale by animateFloatAsState(if (pressed && enabled) 0.98f else 1f, label = "app_button_press")
-    val radius = when (style) { AppButtonStyle.Primary -> 18.dp; AppButtonStyle.Secondary -> 16.dp; AppButtonStyle.Tertiary -> 14.dp }
-    val shape = RoundedCornerShape(radius)
+    val scale by animateFloatAsState(
+        if (pressed && enabled) 0.96f else 1f,
+        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium),
+        label = "app_button_press"
+    )
+    val shape = CircleShape
     val minHeight = when (style) { AppButtonStyle.Primary -> 56.dp; AppButtonStyle.Secondary -> 52.dp; AppButtonStyle.Tertiary -> 48.dp }
-    val labelColor = when (style) { AppButtonStyle.Primary -> Color(0xFF14183A); AppButtonStyle.Secondary -> Color.White; AppButtonStyle.Tertiary -> Color.White.copy(alpha = 0.78f) }
-    val fill: Brush = when (style) {
-        AppButtonStyle.Primary -> if (pressed) Brush.verticalGradient(listOf(Color(0xFFDCD8F7), Color(0xFFC9C4EE)))
-            else Brush.verticalGradient(listOf(Color(0xFFFFFFFF), Color(0xFFE2DFF8)))
-        AppButtonStyle.Secondary -> Brush.verticalGradient(
-            if (pressed) listOf(Color.White.copy(alpha = 0.22f), Color.White.copy(alpha = 0.14f))
-            else listOf(Color.White.copy(alpha = 0.13f), Color.White.copy(alpha = 0.06f))
-        )
-        AppButtonStyle.Tertiary -> SolidBrushOf(if (pressed) Color.White.copy(alpha = 0.08f) else Color.Transparent)
+    val top = accent?.bright ?: ViolTop
+    val bottom = accent?.deep ?: ViolBottom
+    val glow = accent?.glow ?: Color(0xFF7C5CFF)
+    val fill: Brush = when {
+        style == AppButtonStyle.Primary && enabled -> Brush.verticalGradient(listOf(top, bottom))
+        style == AppButtonStyle.Primary -> Brush.verticalGradient(listOf(Color(0xFF4A4670), Color(0xFF383559)))
+        style == AppButtonStyle.Secondary -> Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.20f), Color.White.copy(alpha = 0.08f)))
+        else -> Brush.verticalGradient(listOf(top.copy(alpha = 0.20f), bottom.copy(alpha = 0.16f)))
     }
+    val labelColor = when (style) {
+        AppButtonStyle.Primary -> if (enabled) Color.White else Color.White.copy(alpha = 0.55f)
+        AppButtonStyle.Secondary -> Color.White
+        AppButtonStyle.Tertiary -> Color.White.copy(alpha = 0.9f)
+    }
+    val label = when (style) { AppButtonStyle.Primary -> PrimaryLabel; AppButtonStyle.Secondary -> SecondaryLabel; AppButtonStyle.Tertiary -> TertiaryLabel }
     Row(
         modifier
             .then(if (fullWidth) Modifier.fillMaxWidth() else Modifier)
             .then(if (tag != null) Modifier.testTag(tag) else Modifier)
-            .graphicsLayer { scaleX = scale; scaleY = scale; alpha = if (enabled) 1f else 0.40f }
+            .graphicsLayer { scaleX = scale; scaleY = scale; alpha = if (enabled || style == AppButtonStyle.Primary) 1f else 0.45f }
+            .then(
+                if (style == AppButtonStyle.Primary && enabled) {
+                    Modifier.shadow(if (pressed) 4.dp else 14.dp, shape, clip = false, ambientColor = glow, spotColor = glow)
+                } else {
+                    Modifier
+                }
+            )
             .clip(shape)
             .background(fill)
             .drawBehind {
-                // Inner highlight: a soft sheen over the top half, so the surface reads as lit from above.
+                // Bright inner highlight over the top half, then a darkening veil while pressed.
                 if (style != AppButtonStyle.Tertiary) {
                     drawRect(
                         Brush.verticalGradient(
-                            listOf(Color.White.copy(alpha = if (style == AppButtonStyle.Primary) 0.55f else 0.16f), Color.Transparent),
-                            endY = size.height * 0.55f
+                            listOf(Color.White.copy(alpha = if (style == AppButtonStyle.Primary && enabled) 0.38f else 0.14f), Color.Transparent),
+                            endY = size.height * 0.5f
                         )
                     )
                 }
+                if (pressed && enabled) drawRect(Color.Black.copy(alpha = 0.16f))
             }
-            .then(
-                when (style) {
-                    // Visible 1dp edge: light on top, a deeper tone at the bottom.
-                    AppButtonStyle.Primary -> Modifier.border(1.dp, Brush.verticalGradient(listOf(Color.White, Color(0xFF9C98D6))), shape)
-                    AppButtonStyle.Secondary -> Modifier.border(1.dp, Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.40f), Color.White.copy(alpha = 0.14f))), shape)
-                    AppButtonStyle.Tertiary -> Modifier
-                }
-            )
             .semantics(mergeDescendants = true) { role = Role.Button; if (!enabled) disabled() }
             .clickable(interactionSource = src, indication = null, enabled = enabled, role = Role.Button, onClick = onClick)
             .heightIn(min = minHeight)
-            .padding(horizontal = if (style == AppButtonStyle.Tertiary) 14.dp else 22.dp, vertical = 12.dp),
+            .padding(start = if (icon != null || leading != null) 10.dp else 24.dp, end = if (trailingIcon != null) 10.dp else 24.dp, top = 8.dp, bottom = 8.dp),
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -120,19 +137,20 @@ fun AppButton(
             leading()
             Spacer(Modifier.width(10.dp))
         } else if (icon != null) {
-            Icon(icon, contentDescription = null, tint = labelColor, modifier = Modifier.size(20.dp))
+            IconChip(icon, labelColor)
             Spacer(Modifier.width(10.dp))
         }
-        Text(
-            text,
-            style = when (style) { AppButtonStyle.Primary -> PrimaryLabel; AppButtonStyle.Secondary -> SecondaryLabel; AppButtonStyle.Tertiary -> TertiaryLabel },
-            color = labelColor
-        )
+        Text(text, style = label, color = labelColor)
         if (trailingIcon != null) {
-            Spacer(Modifier.width(10.dp))
-            Icon(trailingIcon, contentDescription = null, tint = labelColor, modifier = Modifier.size(20.dp))
+            Spacer(Modifier.width(12.dp))
+            IconChip(trailingIcon, labelColor)
         }
     }
 }
 
-private fun SolidBrushOf(c: Color): Brush = Brush.verticalGradient(listOf(c, c))
+@Composable
+private fun IconChip(icon: ImageVector, tint: Color) {
+    Box(Modifier.size(32.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.22f)), contentAlignment = Alignment.Center) {
+        Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(18.dp))
+    }
+}
