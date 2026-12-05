@@ -354,12 +354,13 @@ private fun WordEntry(
         ) {
             val wordSourceUrl = word.sourceUrl
             if (!wordSourceUrl.isNullOrBlank()) {
-                TextButton(
+                com.example.ui.ds.AppButton(
+                    text = "Im Text öffnen",
                     onClick = { onOpenSource(word.contextSentence, word.sourceTitle, wordSourceUrl) },
-                    modifier = Modifier.heightIn(min = 48.dp).testTag("library_word_${word.id}_source")
-                ) {
-                    Text("Im Text öffnen", style = DaylightLabel, color = DaylightColors.Ivory.copy(alpha = 0.85f))
-                }
+                    style = com.example.ui.ds.AppButtonStyle.Tertiary,
+                    fullWidth = false,
+                    tag = "library_word_${word.id}_source"
+                )
             }
         }
     }
@@ -449,14 +450,12 @@ private fun SourcesIndex(
                     .padding(top = DsSpace.md)
             )
         }
-        Text(
+        com.example.ui.ds.AppButton(
             text = "Mehr entdecken",
-            style = DaylightLabel,
-            color = DaylightColors.Ivory.copy(alpha = 0.85f),
-            modifier = Modifier
-                .heightIn(min = 48.dp)
-                .clickable(role = Role.Button, onClick = onExploreMore)
-                .padding(top = DsSpace.md)
+            onClick = onExploreMore,
+            style = com.example.ui.ds.AppButtonStyle.Tertiary,
+            fullWidth = false,
+            modifier = Modifier.padding(top = DsSpace.md)
         )
     }
 }
@@ -558,18 +557,12 @@ private fun BibliothekHero(summary: String, onOpenReadingRoom: () -> Unit) {
                 color = ivory.copy(alpha = 0.92f),
                 maxLines = 1
             )
-            Text(
-                text = "LESEN",
-                style = DaylightLabel,
-                color = Color.White,
-                maxLines = 1,
-                modifier = Modifier
-                    .heightIn(min = 48.dp)
-                    .clip(androidx.compose.foundation.shape.RoundedCornerShape(24.dp))
-                    .background(Color.White.copy(alpha = 0.16f))
-                    .clickable(role = Role.Button, onClick = onOpenReadingRoom)
-                    .testTag("library_reading_room")
-                    .padding(horizontal = 18.dp, vertical = 14.dp)
+            com.example.ui.ds.AppButton(
+                text = "Lesen",
+                onClick = onOpenReadingRoom,
+                style = com.example.ui.ds.AppButtonStyle.Secondary,
+                fullWidth = false,
+                tag = "library_reading_room"
             )
         }
         Text(
