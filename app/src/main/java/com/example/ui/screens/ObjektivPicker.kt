@@ -42,6 +42,7 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -120,7 +121,8 @@ fun ObjektivPicker(
     val b = PaletteB
     val haptic = LocalHapticFeedback.current
     var focus by rememberSaveable { mutableIntStateOf(0) }
-    var listMode by rememberSaveable { mutableStateOf(false) }
+    // 5 Dec 2026 (worker 3, audit D3): the list is the default, the dial is the optional alternative.
+    var listMode by rememberSaveable { mutableStateOf(true) }
     val n = options.size
     val current = options[Math.floorMod(focus, n)]
     val isOn = current.id in selected
@@ -155,14 +157,18 @@ fun ObjektivPicker(
                     val on = o.id in selected
                     Row(
                         modifier = Modifier
+                            .padding(vertical = 4.dp)
                             .fillMaxWidth()
-                            .heightIn(min = 56.dp)
+                            .heightIn(min = 64.dp)
+                            .clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
+                            .background(if (on) b.AccentVioletLight.copy(alpha = 0.16f) else Color.White.copy(alpha = 0.06f))
                             .clickable(role = Role.Checkbox) { onToggle(o.id) }
+                            .padding(horizontal = 16.dp, vertical = 10.dp)
                             .semantics { semSelected = on; stateDescription = if (on) "Gewählt" else "Nicht gewählt" },
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Column(Modifier.weight(1f)) {
-                            Text(o.label, style = daylightSerif(28.sp), color = if (on) b.AccentVioletLight else b.TextPrimary)
+                            Text(o.label, style = daylightSerif(26.sp), color = if (on) b.AccentVioletLight else b.TextPrimary)
                             if (o.sub.isNotBlank()) {
                                 Text(o.sub, fontFamily = InterDaylightFamily, fontSize = 13.sp, color = b.TextSecondary.copy(alpha = 0.7f))
                             }
