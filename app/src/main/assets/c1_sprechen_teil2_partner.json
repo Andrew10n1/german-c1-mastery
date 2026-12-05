@@ -1,0 +1,586 @@
+{
+ "id": "c1_sprechen_teil2_partner",
+ "structure_note": "Sprechen Teil 2: 6 Partnerzüge je Szenario in fester Reihenfolge (Position, Widerspruch, Vergleich, Rückfrage, Teilzustimmung, Entscheidung). 'partner' ist die Rolle des Gegenübers, 'model' eine mögliche Antwort auf C1-Niveau.",
+ "tasks": [
+  {
+   "id": "s2_sp_01",
+   "topicDe": "Teamausflug",
+   "task": "Sprechen Aufgabe 2",
+   "format": "Gespräch zu zweit, ca. 6 Minuten: Vorschläge vergleichen, widersprechen, gemeinsame Entscheidung",
+   "prep_min": 0,
+   "situation": "Ihre Firma organisiert im Herbst einen Teamtag. Sie und ein Kollege / eine Kollegin sollen einen Vorschlag auswählen.",
+   "instruction": "Vergleichen Sie die verschiedenen Vorschläge und begründen Sie Ihren Standpunkt. Widersprechen Sie Ihrem Gesprächspartner / Ihrer Gesprächspartnerin, wenn Sie nicht einverstanden sind. Kommen Sie am Ende zu einer gemeinsamen Lösung.",
+   "options": [
+    "Ein Kochkurs in einer Kochschule",
+    "Eine Wanderung mit einem Picknick in den Bergen",
+    "Ein Besuch im Technikmuseum mit Führung"
+   ],
+   "content_points": [
+    "Kosten",
+    "Stimmung im Team",
+    "Wetter und Organisation"
+   ],
+   "turns": [
+    {
+     "n": 1,
+     "move": "Eigene Position nennen und begründen",
+     "partner": "Ich würde den Kochkurs vorschlagen. Da arbeitet man automatisch zusammen und kommt ins Gespräch.",
+     "model": "Der Gedanke gefällt mir, weil gemeinsames Kochen wirklich Kontakt schafft. Mir ist aber wichtig, dass auch Kolleginnen und Kollegen mitmachen können, die nicht gern kochen."
+    },
+    {
+     "n": 2,
+     "move": "Einem Einwand widersprechen",
+     "partner": "Aber wer nicht kocht, kann ja zuschauen. Und das Essen schmeckt am Ende allen.",
+     "model": "Da muss ich Ihnen widersprechen. Wer nur zuschaut, fühlt sich schnell ausgeschlossen, und genau das wollen wir bei einem Teamtag vermeiden."
+    },
+    {
+     "n": 3,
+     "move": "Zwei Vorschläge vergleichen",
+     "partner": "Die Wanderung wäre dagegen fast kostenlos, aber bei Regen fällt sie aus.",
+     "model": "Das stimmt, im Vergleich zum Kochkurs ist die Wanderung deutlich günstiger. Dafür ist das Wetter im Herbst ein echtes Risiko, während der Kurs immer stattfindet."
+    },
+    {
+     "n": 4,
+     "move": "Eine Rückfrage beantworten",
+     "partner": "Wie viel darf der Tag denn pro Person kosten? Ich habe keine Zahl gehört.",
+     "model": "Soweit ich weiß, stehen etwa fünfzig Euro pro Person zur Verfügung. Das reicht für den Museumsbesuch locker, für den Kochkurs wäre es eher knapp."
+    },
+    {
+     "n": 5,
+     "move": "Teilweise zustimmen und eine Bedingung nennen",
+     "partner": "Wie wäre es mit dem Museum und danach gemeinsam essen gehen?",
+     "model": "Damit wäre ich einverstanden, vorausgesetzt, das Essen bleibt im Budget und die Führung dauert nicht länger als zwei Stunden."
+    },
+    {
+     "n": 6,
+     "move": "Die gemeinsame Entscheidung festhalten",
+     "partner": "Dann machen wir also das Technikmuseum mit Führung und einem gemeinsamen Mittagessen?",
+     "model": "Genau, so machen wir es. Ich frage das Museum nach einem Gruppentermin an und Sie sammeln die Zusagen im Team."
+    }
+   ],
+   "authorship": "Aufgabe, Partnerrolle und Musterantworten geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "id": "s2_sp_02",
+   "topicDe": "Umzug in ein anderes Büro",
+   "task": "Sprechen Aufgabe 2",
+   "format": "Gespräch zu zweit, ca. 6 Minuten: Vorschläge vergleichen, widersprechen, gemeinsame Entscheidung",
+   "prep_min": 0,
+   "situation": "Ihre Abteilung muss umziehen. Die Leitung lässt Sie beide einen Vorschlag für die Raumaufteilung machen.",
+   "instruction": "Vergleichen Sie die verschiedenen Vorschläge und begründen Sie Ihren Standpunkt. Widersprechen Sie Ihrem Gesprächspartner / Ihrer Gesprächspartnerin, wenn Sie nicht einverstanden sind. Kommen Sie am Ende zu einer gemeinsamen Lösung.",
+   "options": [
+    "Ein großes Gemeinschaftsbüro für alle",
+    "Kleine Büros für je zwei bis drei Personen",
+    "Feste Schreibtische im Büro und zwei Tage Homeoffice pro Woche"
+   ],
+   "content_points": [
+    "Ruhe zum Arbeiten",
+    "Austausch im Team",
+    "Platzbedarf und Kosten"
+   ],
+   "turns": [
+    {
+     "n": 1,
+     "move": "Eigene Position nennen und begründen",
+     "partner": "Ich bin für das Gemeinschaftsbüro. Man bekommt viel mit und kann schnell Fragen stellen.",
+     "model": "Das ist ein Vorteil, ja. Ich frage mich nur, ob man dort auch konzentriert arbeiten kann, wenn zehn Leute telefonieren."
+    },
+    {
+     "n": 2,
+     "move": "Einem Einwand widersprechen",
+     "partner": "Mit Kopfhörern geht das doch gut. Und wir brauchen weniger Fläche.",
+     "model": "Da bin ich anderer Meinung. Kopfhörer lösen das Problem nicht, wenn man den ganzen Tag Kundengespräche führt. Die Fläche allein ist kein Argument gegen die Ruhe."
+    },
+    {
+     "n": 3,
+     "move": "Zwei Vorschläge vergleichen",
+     "partner": "Die kleinen Büros wären ruhiger, kosten aber mehr Miete.",
+     "model": "Das sehe ich auch so. Verglichen mit dem Großraum sind sie ruhiger, dafür brauchen wir mehr Wände, mehr Technik und mehr Platz."
+    },
+    {
+     "n": 4,
+     "move": "Eine Rückfrage beantworten",
+     "partner": "Wie viele Leute sind wir eigentlich, wenn alle im Büro sind?",
+     "model": "Wir sind derzeit vierzehn Personen. Wenn zwei Tage Homeoffice möglich sind, sitzen aber selten mehr als neun gleichzeitig im Büro."
+    },
+    {
+     "n": 5,
+     "move": "Teilweise zustimmen und eine Bedingung nennen",
+     "partner": "Dann bräuchten wir vielleicht nur ein mittelgroßes Büro und einen Besprechungsraum.",
+     "model": "Das könnte funktionieren, solange es mindestens einen abgetrennten Raum für Telefonate gibt."
+    },
+    {
+     "n": 6,
+     "move": "Die gemeinsame Entscheidung festhalten",
+     "partner": "Also: Homeoffice an zwei Tagen, ein mittelgroßes Büro und ein Telefonraum. Einverstanden?",
+     "model": "Einverstanden. Ich schreibe den Vorschlag heute noch zusammen und schicke ihn Ihnen zur Kontrolle."
+    }
+   ],
+   "authorship": "Aufgabe, Partnerrolle und Musterantworten geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "id": "s2_sp_03",
+   "topicDe": "Geschenk für eine Kollegin",
+   "task": "Sprechen Aufgabe 2",
+   "format": "Gespräch zu zweit, ca. 6 Minuten: Vorschläge vergleichen, widersprechen, gemeinsame Entscheidung",
+   "prep_min": 0,
+   "situation": "Eine langjährige Kollegin geht in Rente. Sie beide sollen das Abschiedsgeschenk auswählen.",
+   "instruction": "Vergleichen Sie die verschiedenen Vorschläge und begründen Sie Ihren Standpunkt. Widersprechen Sie Ihrem Gesprächspartner / Ihrer Gesprächspartnerin, wenn Sie nicht einverstanden sind. Kommen Sie am Ende zu einer gemeinsamen Lösung.",
+   "options": [
+    "Ein Gutschein für ein Wellness-Wochenende",
+    "Ein Fotobuch mit Erinnerungen aus dem Team",
+    "Ein hochwertiges Gartenwerkzeug-Set"
+   ],
+   "content_points": [
+    "Persönlicher Wert",
+    "Preis",
+    "Wie viele Personen sich beteiligen"
+   ],
+   "turns": [
+    {
+     "n": 1,
+     "move": "Eigene Position nennen und begründen",
+     "partner": "Ich fände den Wellness-Gutschein gut. Das ist etwas, das jeder gern bekommt.",
+     "model": "Ich verstehe den Gedanken, aber ich zweifle, ob ein Gutschein zu einer Kollegin passt, die wir über zwanzig Jahre kennen. Es wirkt etwas unpersönlich."
+    },
+    {
+     "n": 2,
+     "move": "Einem Einwand widersprechen",
+     "partner": "Ein Fotobuch ist doch viel Arbeit. Wer soll das machen?",
+     "model": "Dem muss ich teilweise widersprechen. Die Arbeit ist überschaubar, wenn jede Person nur ein Foto und einen Satz beisteuert."
+    },
+    {
+     "n": 3,
+     "move": "Zwei Vorschläge vergleichen",
+     "partner": "Das Gartenset würde sie sicher nutzen, sie spricht ständig von ihrem Garten.",
+     "model": "Das ist ein guter Punkt. Im Vergleich zum Gutschein ist das Set persönlicher, aber ein Fotobuch zeigt mehr, was sie dem Team bedeutet."
+    },
+    {
+     "n": 4,
+     "move": "Eine Rückfrage beantworten",
+     "partner": "Und was darf das Ganze kosten? Nicht alle wollen viel zahlen.",
+     "model": "Wir haben bisher etwa dreißig Beiträge zu je fünf Euro in Aussicht. Das wären hundertfünfzig Euro, genug für ein gutes Fotobuch und einen kleinen Gutschein."
+    },
+    {
+     "n": 5,
+     "move": "Teilweise zustimmen und eine Bedingung nennen",
+     "partner": "Dann könnten wir das Fotobuch mit einem Gartengutschein kombinieren.",
+     "model": "Die Kombination finde ich gut, wenn der Gutschein nur ein kleiner Zusatz bleibt und das Buch im Mittelpunkt steht."
+    },
+    {
+     "n": 6,
+     "move": "Die gemeinsame Entscheidung festhalten",
+     "partner": "Dann bestellen wir also das Fotobuch und dazu einen Gutschein vom Gartencenter?",
+     "model": "Ja, genau. Ich bitte alle bis Freitag um ihre Fotos, und Sie kümmern sich um den Gutschein."
+    }
+   ],
+   "authorship": "Aufgabe, Partnerrolle und Musterantworten geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "id": "s2_sp_04",
+   "topicDe": "Fortbildung im Team",
+   "task": "Sprechen Aufgabe 2",
+   "format": "Gespräch zu zweit, ca. 6 Minuten: Vorschläge vergleichen, widersprechen, gemeinsame Entscheidung",
+   "prep_min": 0,
+   "situation": "Ihre Abteilung bekommt ein Budget für eine Weiterbildung. Sie müssen sich auf einen Vorschlag einigen.",
+   "instruction": "Vergleichen Sie die verschiedenen Vorschläge und begründen Sie Ihren Standpunkt. Widersprechen Sie Ihrem Gesprächspartner / Ihrer Gesprächspartnerin, wenn Sie nicht einverstanden sind. Kommen Sie am Ende zu einer gemeinsamen Lösung.",
+   "options": [
+    "Ein zweitägiges Seminar zu Kommunikation im Team",
+    "Ein Online-Kurs, den jede Person selbst einteilt",
+    "Ein gemeinsamer Besuch einer Fachmesse"
+   ],
+   "content_points": [
+    "Kosten und Aufwand",
+    "Nutzen für die tägliche Arbeit",
+    "Zeit und Organisation"
+   ],
+   "turns": [
+    {
+     "n": 1,
+     "move": "Eigene Position nennen und begründen",
+     "partner": "Ich schlage das Seminar vor. Zwei Tage zusammen stärken das Team.",
+     "model": "Das Seminar hat sicher Vorteile für den Zusammenhalt. Mir ist aber wichtig, dass die Inhalte auch zu unserer täglichen Arbeit passen."
+    },
+    {
+     "n": 2,
+     "move": "Einem Einwand widersprechen",
+     "partner": "Aber im Online-Kurs lernt jeder nur für sich, das bringt dem Team nichts.",
+     "model": "Da widerspreche ich Ihnen nur zum Teil. Der Online-Kurs ist flexibler, und jeder kann sich auf sein eigenes Thema konzentrieren."
+    },
+    {
+     "n": 3,
+     "move": "Zwei Vorschläge vergleichen",
+     "partner": "Die Messe wäre dagegen sehr abwechslungsreich, aber auch anstrengend.",
+     "model": "Verglichen mit dem Seminar bietet die Messe mehr Neues, allerdings weniger Zeit, um ein einzelnes Thema zu vertiefen."
+    },
+    {
+     "n": 4,
+     "move": "Eine Rückfrage beantworten",
+     "partner": "Ist das Budget überhaupt für alle Optionen groß genug?",
+     "model": "Nach meinem Stand reicht es für das Seminar oder die Messe, aber nicht für beides. Der Online-Kurs wäre mit Abstand am günstigsten."
+    },
+    {
+     "n": 5,
+     "move": "Teilweise zustimmen und eine Bedingung nennen",
+     "partner": "Wie wäre es mit einem kürzeren Seminar von einem Tag und dem Online-Kurs danach?",
+     "model": "Damit könnte ich leben, vorausgesetzt, das Seminar liegt nicht in der Woche vor dem Quartalsabschluss."
+    },
+    {
+     "n": 6,
+     "move": "Die gemeinsame Entscheidung festhalten",
+     "partner": "Dann legen wir einen Seminartag fest und buchen ergänzend den Online-Kurs?",
+     "model": "Einverstanden. Ich suche drei mögliche Termine heraus, und wir stimmen sie morgen mit dem Team ab."
+    }
+   ],
+   "authorship": "Aufgabe, Partnerrolle und Musterantworten geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "id": "s2_sp_05",
+   "topicDe": "Gemeinsame Wohnung in der WG",
+   "task": "Sprechen Aufgabe 2",
+   "format": "Gespräch zu zweit, ca. 6 Minuten: Vorschläge vergleichen, widersprechen, gemeinsame Entscheidung",
+   "prep_min": 0,
+   "situation": "In Ihrer WG ist ein Zimmer frei geworden. Sie beide entscheiden, wen oder was Sie suchen.",
+   "instruction": "Vergleichen Sie die verschiedenen Vorschläge und begründen Sie Ihren Standpunkt. Widersprechen Sie Ihrem Gesprächspartner / Ihrer Gesprächspartnerin, wenn Sie nicht einverstanden sind. Kommen Sie am Ende zu einer gemeinsamen Lösung.",
+   "options": [
+    "Eine Studentin, die nur ein Semester bleibt",
+    "Einen Berufstätigen, der unbefristet einzieht",
+    "Eine Untermiete für drei Monate an eine Gastforscherin"
+   ],
+   "content_points": [
+    "Zuverlässigkeit bei der Miete",
+    "Zusammenleben im Alltag",
+    "Aufwand bei der Suche"
+   ],
+   "turns": [
+    {
+     "n": 1,
+     "move": "Eigene Position nennen und begründen",
+     "partner": "Ich würde einen Berufstätigen nehmen. Der zahlt die Miete sicher und ist meist ruhig.",
+     "model": "Ich finde Zuverlässigkeit auch wichtig. Aber ich möchte jemanden, der wirklich zu uns passt, und nicht nur jemanden, der pünktlich zahlt."
+    },
+    {
+     "n": 2,
+     "move": "Einem Einwand widersprechen",
+     "partner": "Studierende sind oft laut und ziehen nach einem Semester wieder aus.",
+     "model": "Das sehe ich anders. Viele sind sehr rücksichtsvoll, und ein häufiger Wechsel hält die WG lebendig, auch wenn er mehr Arbeit macht."
+    },
+    {
+     "n": 3,
+     "move": "Zwei Vorschläge vergleichen",
+     "partner": "Die Gastforscherin wäre unkompliziert, aber nur für drei Monate.",
+     "model": "Im Vergleich zu den anderen ist das die kürzeste Lösung. Sie spart uns die Suche, aber danach stehen wir wieder am Anfang."
+    },
+    {
+     "n": 4,
+     "move": "Eine Rückfrage beantworten",
+     "partner": "Wie lange hat denn die Suche beim letzten Mal gedauert?",
+     "model": "Beim letzten Mal ungefähr sechs Wochen, mit vielen Besichtigungen. Das war ziemlich anstrengend."
+    },
+    {
+     "n": 5,
+     "move": "Teilweise zustimmen und eine Bedingung nennen",
+     "partner": "Dann nehmen wir doch erst die Untermieterin und suchen in Ruhe weiter.",
+     "model": "Das ist ein vernünftiger Kompromiss, wenn wir die Anzeige für das dauerhafte Zimmer sofort schalten."
+    },
+    {
+     "n": 6,
+     "move": "Die gemeinsame Entscheidung festhalten",
+     "partner": "Also zuerst die Gastforscherin für drei Monate, parallel die normale Suche?",
+     "model": "Genau. Ich schreibe die Anzeige heute Abend, und Sie klären die Untermiete mit dem Vermieter."
+    }
+   ],
+   "authorship": "Aufgabe, Partnerrolle und Musterantworten geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "id": "s2_sp_06",
+   "topicDe": "Stadtfest im Viertel",
+   "task": "Sprechen Aufgabe 2",
+   "format": "Gespräch zu zweit, ca. 6 Minuten: Vorschläge vergleichen, widersprechen, gemeinsame Entscheidung",
+   "prep_min": 0,
+   "situation": "Ihr Nachbarschaftsverein plant ein Fest. Sie beide wählen das Hauptprogramm.",
+   "instruction": "Vergleichen Sie die verschiedenen Vorschläge und begründen Sie Ihren Standpunkt. Widersprechen Sie Ihrem Gesprächspartner / Ihrer Gesprächspartnerin, wenn Sie nicht einverstanden sind. Kommen Sie am Ende zu einer gemeinsamen Lösung.",
+   "options": [
+    "Ein Flohmarkt auf dem Marktplatz",
+    "Ein Konzert mit Bands aus dem Viertel",
+    "Ein Kinderfest mit Spielen und Basteln"
+   ],
+   "content_points": [
+    "Zielgruppe",
+    "Genehmigung und Aufwand",
+    "Einnahmen für den Verein"
+   ],
+   "turns": [
+    {
+     "n": 1,
+     "move": "Eigene Position nennen und begründen",
+     "partner": "Ich bin für das Konzert. Das zieht Leute aus der ganzen Stadt an.",
+     "model": "Das stimmt, ein Konzert hat viel Strahlkraft. Mich beschäftigt aber, ob wir dafür die nötigen Genehmigungen und die Technik bekommen."
+    },
+    {
+     "n": 2,
+     "move": "Einem Einwand widersprechen",
+     "partner": "Die Genehmigung ist kein großes Problem, die Stadt kennt uns doch.",
+     "model": "Da bin ich nicht so sicher. Lärmschutz ist in Wohngebieten oft streng, und wir sollten nicht darauf vertrauen."
+    },
+    {
+     "n": 3,
+     "move": "Zwei Vorschläge vergleichen",
+     "partner": "Der Flohmarkt wäre einfacher, bringt aber kaum Einnahmen für den Verein.",
+     "model": "Verglichen mit dem Konzert ist er weniger Aufwand. Wir würden allerdings nur Standgebühren bekommen und keine Getränkeeinnahmen."
+    },
+    {
+     "n": 4,
+     "move": "Eine Rückfrage beantworten",
+     "partner": "Wie viele Helfer haben wir denn überhaupt?",
+     "model": "Zurzeit haben sich etwa zwölf Freiwillige gemeldet. Für ein Konzert wäre das knapp, für ein Kinderfest ausreichend."
+    },
+    {
+     "n": 5,
+     "move": "Teilweise zustimmen und eine Bedingung nennen",
+     "partner": "Dann machen wir tagsüber das Kinderfest und abends ein kleines Konzert?",
+     "model": "Das gefällt mir, solange das Konzert klein bleibt und um zweiundzwanzig Uhr endet."
+    },
+    {
+     "n": 6,
+     "move": "Die gemeinsame Entscheidung festhalten",
+     "partner": "Also Kinderfest am Nachmittag und ein kurzes Konzert am Abend. Passt das?",
+     "model": "Ja, das passt. Ich stelle den Antrag bei der Stadt, und Sie sprechen die Bands an."
+    }
+   ],
+   "authorship": "Aufgabe, Partnerrolle und Musterantworten geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "id": "s2_sp_07",
+   "topicDe": "Neue Software im Betrieb",
+   "task": "Sprechen Aufgabe 2",
+   "format": "Gespräch zu zweit, ca. 6 Minuten: Vorschläge vergleichen, widersprechen, gemeinsame Entscheidung",
+   "prep_min": 0,
+   "situation": "Ihre Firma will eine neue Software einführen. Sie beide empfehlen der Leitung eine Lösung.",
+   "instruction": "Vergleichen Sie die verschiedenen Vorschläge und begründen Sie Ihren Standpunkt. Widersprechen Sie Ihrem Gesprächspartner / Ihrer Gesprächspartnerin, wenn Sie nicht einverstanden sind. Kommen Sie am Ende zu einer gemeinsamen Lösung.",
+   "options": [
+    "Ein teures Komplettpaket mit Schulung",
+    "Eine günstige Standardlösung ohne Anpassung",
+    "Eine Lösung, die ein externes Büro für uns programmiert"
+   ],
+   "content_points": [
+    "Kosten",
+    "Einarbeitungszeit",
+    "Zukunftssicherheit"
+   ],
+   "turns": [
+    {
+     "n": 1,
+     "move": "Eigene Position nennen und begründen",
+     "partner": "Ich empfehle das Komplettpaket. Die Schulung spart uns später viel Ärger.",
+     "model": "Eine gute Schulung ist wichtig, das sehe ich auch so. Die Frage ist, ob der Preis in einem vernünftigen Verhältnis zum Nutzen steht."
+    },
+    {
+     "n": 2,
+     "move": "Einem Einwand widersprechen",
+     "partner": "Billige Software kostet am Ende immer mehr, weil sie nicht passt.",
+     "model": "Das stimmt nicht immer. Wenn unsere Abläufe einfach sind, reicht eine Standardlösung vollkommen, und wir sparen deutlich Geld."
+    },
+    {
+     "n": 3,
+     "move": "Zwei Vorschläge vergleichen",
+     "partner": "Die Eigenentwicklung würde exakt passen, dauert aber lange.",
+     "model": "Verglichen mit den beiden anderen Lösungen ist sie am besten angepasst, aber auch am riskantesten, weil niemand die Dauer genau kennt."
+    },
+    {
+     "n": 4,
+     "move": "Eine Rückfrage beantworten",
+     "partner": "Wie viel Zeit hat das Team überhaupt für die Einarbeitung?",
+     "model": "Nach meiner Einschätzung höchstens zwei Wochen, weil danach der Jahresabschluss ansteht."
+    },
+    {
+     "n": 5,
+     "move": "Teilweise zustimmen und eine Bedingung nennen",
+     "partner": "Dann vielleicht die Standardlösung, aber mit einer kurzen Schulung dazu?",
+     "model": "Dem stimme ich zu, wenn die Schulung maximal einen Tag dauert und beim ersten Start schon dabei ist."
+    },
+    {
+     "n": 6,
+     "move": "Die gemeinsame Entscheidung festhalten",
+     "partner": "Also die Standardlösung mit einem Schulungstag. Soll ich das so der Leitung vorschlagen?",
+     "model": "Ja, bitte. Ich ergänze eine kleine Kostenübersicht, damit die Entscheidung leichter fällt."
+    }
+   ],
+   "authorship": "Aufgabe, Partnerrolle und Musterantworten geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "id": "s2_sp_08",
+   "topicDe": "Urlaub mit Freunden",
+   "task": "Sprechen Aufgabe 2",
+   "format": "Gespräch zu zweit, ca. 6 Minuten: Vorschläge vergleichen, widersprechen, gemeinsame Entscheidung",
+   "prep_min": 0,
+   "situation": "Sie und ein Freund / eine Freundin planen eine gemeinsame Reise für eine Woche.",
+   "instruction": "Vergleichen Sie die verschiedenen Vorschläge und begründen Sie Ihren Standpunkt. Widersprechen Sie Ihrem Gesprächspartner / Ihrer Gesprächspartnerin, wenn Sie nicht einverstanden sind. Kommen Sie am Ende zu einer gemeinsamen Lösung.",
+   "options": [
+    "Eine Städtereise nach Lissabon",
+    "Ein Aktivurlaub mit Radfahren am Bodensee",
+    "Eine Woche in einem Ferienhaus am Meer"
+   ],
+   "content_points": [
+    "Budget",
+    "Jahreszeit und Wetter",
+    "Erholung oder Programm"
+   ],
+   "turns": [
+    {
+     "n": 1,
+     "move": "Eigene Position nennen und begründen",
+     "partner": "Ich möchte nach Lissabon. Da gibt es Kultur, Essen und ein warmes Klima.",
+     "model": "Lissabon ist eine tolle Stadt. Ich möchte aber nach einem anstrengenden Jahr vor allem Ruhe und nicht jeden Tag ein Besichtigungsprogramm."
+    },
+    {
+     "n": 2,
+     "move": "Einem Einwand widersprechen",
+     "partner": "Ruhe kann man zu Hause auch haben. Ich will etwas erleben.",
+     "model": "Da muss ich Ihnen widersprechen. Zu Hause denke ich an die Arbeit, am Meer dagegen kann ich wirklich abschalten."
+    },
+    {
+     "n": 3,
+     "move": "Zwei Vorschläge vergleichen",
+     "partner": "Der Bodensee wäre günstig, aber im Herbst kann es regnerisch sein.",
+     "model": "Im Vergleich zu Lissabon spart man dort Flug und Hotel. Das Wetter ist allerdings unsicherer."
+    },
+    {
+     "n": 4,
+     "move": "Eine Rückfrage beantworten",
+     "partner": "Wie viel wollen wir denn jeder ausgeben?",
+     "model": "Ich dachte an höchstens achthundert Euro pro Person. Damit ist ein Ferienhaus möglich, wenn wir die Kosten teilen."
+    },
+    {
+     "n": 5,
+     "move": "Teilweise zustimmen und eine Bedingung nennen",
+     "partner": "Wie wäre es mit einem Ferienhaus in Portugal, mit zwei Tagen in Lissabon?",
+     "model": "Das gefällt mir, solange wir nicht jeden Tag fahren müssen und das Haus in der Nähe vom Strand liegt."
+    },
+    {
+     "n": 6,
+     "move": "Die gemeinsame Entscheidung festhalten",
+     "partner": "Dann suchen wir also ein Ferienhaus an der portugiesischen Küste mit Ausflug nach Lissabon?",
+     "model": "Genau. Ich schaue heute Abend nach Unterkünften, und Sie prüfen die Flüge."
+    }
+   ],
+   "authorship": "Aufgabe, Partnerrolle und Musterantworten geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "id": "s2_sp_09",
+   "topicDe": "Neue Regeln im Lesesaal der Uni",
+   "task": "Sprechen Aufgabe 2",
+   "format": "Gespräch zu zweit, ca. 6 Minuten: Vorschläge vergleichen, widersprechen, gemeinsame Entscheidung",
+   "prep_min": 0,
+   "situation": "Die Studierendenvertretung will den Lesesaal verbessern. Sie beide wählen eine Maßnahme.",
+   "instruction": "Vergleichen Sie die verschiedenen Vorschläge und begründen Sie Ihren Standpunkt. Widersprechen Sie Ihrem Gesprächspartner / Ihrer Gesprächspartnerin, wenn Sie nicht einverstanden sind. Kommen Sie am Ende zu einer gemeinsamen Lösung.",
+   "options": [
+    "Längere Öffnungszeiten bis Mitternacht",
+    "Strikte Ruhezonen mit Kontrolle",
+    "Mehr Gruppenräume zum Buchen"
+   ],
+   "content_points": [
+    "Nutzen für Studierende",
+    "Personal und Kosten",
+    "Umsetzung vor der Prüfungszeit"
+   ],
+   "turns": [
+    {
+     "n": 1,
+     "move": "Eigene Position nennen und begründen",
+     "partner": "Ich würde die Öffnungszeiten verlängern. Viele lernen abends am besten.",
+     "model": "Das hilft vielen sicher. Allerdings fragt sich, wer nachts das Gebäude beaufsichtigt und was das kostet."
+    },
+    {
+     "n": 2,
+     "move": "Einem Einwand widersprechen",
+     "partner": "Die Uni hat doch Sicherheitsdienste. Das lässt sich lösen.",
+     "model": "Das sehe ich nicht so einfach. Der Sicherheitsdienst deckt nachts schon andere Gebäude ab, und zusätzliche Stunden werden teuer."
+    },
+    {
+     "n": 3,
+     "move": "Zwei Vorschläge vergleichen",
+     "partner": "Mehr Gruppenräume wären günstiger, aber es gibt dafür nicht genug Platz.",
+     "model": "Verglichen mit längeren Öffnungszeiten ist das eher eine Frage des Raums als des Personals. Es hilft aber nur den Gruppen, nicht den Einzellernenden."
+    },
+    {
+     "n": 4,
+     "move": "Eine Rückfrage beantworten",
+     "partner": "Bis wann müssten wir die Maßnahme umsetzen, damit sie noch hilft?",
+     "model": "Am besten bis Ende des Monats, weil dann die Prüfungsphase beginnt. Neue Räume schaffen wir bis dahin kaum."
+    },
+    {
+     "n": 5,
+     "move": "Teilweise zustimmen und eine Bedingung nennen",
+     "partner": "Dann testen wir die längeren Öffnungszeiten erst einmal bis dreiundzwanzig Uhr.",
+     "model": "Das ist ein fairer Kompromiss, wenn wir nach der Prüfungszeit auswerten und dann neu entscheiden."
+    },
+    {
+     "n": 6,
+     "move": "Die gemeinsame Entscheidung festhalten",
+     "partner": "Also Öffnung bis dreiundzwanzig Uhr als Test, danach Auswertung. Einverstanden?",
+     "model": "Einverstanden. Ich formuliere den Antrag, und wir geben ihn gemeinsam bei der Studierendenvertretung ab."
+    }
+   ],
+   "authorship": "Aufgabe, Partnerrolle und Musterantworten geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "id": "s2_sp_10",
+   "topicDe": "Neuer Standort für das Sportstudio",
+   "task": "Sprechen Aufgabe 2",
+   "format": "Gespräch zu zweit, ca. 6 Minuten: Vorschläge vergleichen, widersprechen, gemeinsame Entscheidung",
+   "prep_min": 0,
+   "situation": "Sie beide führen ein kleines Sportstudio und wählen einen neuen Standort.",
+   "instruction": "Vergleichen Sie die verschiedenen Vorschläge und begründen Sie Ihren Standpunkt. Widersprechen Sie Ihrem Gesprächspartner / Ihrer Gesprächspartnerin, wenn Sie nicht einverstanden sind. Kommen Sie am Ende zu einer gemeinsamen Lösung.",
+   "options": [
+    "Ein Ladenlokal in der Innenstadt",
+    "Eine Halle am Stadtrand mit Parkplätzen",
+    "Räume in einem Gewerbepark neben einem Café"
+   ],
+   "content_points": [
+    "Miete",
+    "Erreichbarkeit",
+    "Kundengewinnung"
+   ],
+   "turns": [
+    {
+     "n": 1,
+     "move": "Eigene Position nennen und begründen",
+     "partner": "Ich bin für die Innenstadt. Dort laufen jeden Tag tausende Menschen vorbei.",
+     "model": "Die Laufkundschaft ist ein starkes Argument. Ich frage mich nur, ob unsere Kunden die hohe Miete mittragen."
+    },
+    {
+     "n": 2,
+     "move": "Einem Einwand widersprechen",
+     "partner": "Die Miete bekommen wir mit mehr Mitgliedern wieder herein.",
+     "model": "Da bin ich skeptisch. Mehr Mitglieder brauchen auch mehr Platz, und der ist in der Innenstadt knapp und teuer."
+    },
+    {
+     "n": 3,
+     "move": "Zwei Vorschläge vergleichen",
+     "partner": "Die Halle am Stadtrand ist billig, aber ohne Auto kaum zu erreichen.",
+     "model": "Im Vergleich zur Innenstadt spart man viel Miete. Dafür verlieren wir die Leute, die nach der Arbeit zu Fuß kommen."
+    },
+    {
+     "n": 4,
+     "move": "Eine Rückfrage beantworten",
+     "partner": "Wie viele unserer Mitglieder kommen mit dem Auto?",
+     "model": "Nach der letzten Umfrage ungefähr ein Drittel. Die meisten nutzen Bus, Bahn oder das Fahrrad."
+    },
+    {
+     "n": 5,
+     "move": "Teilweise zustimmen und eine Bedingung nennen",
+     "partner": "Dann wäre der Gewerbepark vielleicht ein Mittelweg, mit Bushaltestelle und Café.",
+     "model": "Das könnte passen, vorausgesetzt, die Haltestelle liegt höchstens fünf Minuten entfernt und die Miete bleibt unter unserem Limit."
+    },
+    {
+     "n": 6,
+     "move": "Die gemeinsame Entscheidung festhalten",
+     "partner": "Dann sehen wir uns den Gewerbepark diese Woche an und entscheiden danach?",
+     "model": "Ja, das ist vernünftig. Ich vereinbare einen Besichtigungstermin und bringe die Mietangebote zum Vergleich mit."
+    }
+   ],
+   "authorship": "Aufgabe, Partnerrolle und Musterantworten geschrieben von Instinct, nicht von Menschen geprüft"
+  }
+ ]
+}

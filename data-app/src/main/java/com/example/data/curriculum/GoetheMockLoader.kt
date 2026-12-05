@@ -57,6 +57,9 @@ data class GoetheSchreiben2Training(val id: String, val topicDe: String, val tas
 data class GoetheSprechen1(
     val prepMinutes: Int, val formatDe: String, val prompts: List<GoetheSpeakingPrompt>, val authorship: String
 )
+/** One scripted partner turn for Sprechen Teil 2 (written by Instinct, not human-reviewed). */
+data class GoetheSpeakingTurn(val n: Int, val moveDe: String, val partnerDe: String, val modelDe: String)
+data class GoetheSprechen2Partner(val id: String, val topicDe: String, val task: GoetheSprechen2, val turns: List<GoetheSpeakingTurn>)
 data class GoetheSprechen2(
     val formatDe: String, val situationDe: String, val instructionDe: String, val options: List<String>,
     val contentPoints: List<String>, val authorship: String
@@ -292,6 +295,34 @@ object GoetheMockLoader {
         val text = runCatching { context.assets.open(SCHREIBEN2_TRAINING_FILE).bufferedReader().use { it.readText() } }
             .onFailure { Log.w(TAG, "$SCHREIBEN2_TRAINING_FILE unreadable: ${it.message}") }.getOrNull()
         return parseSchreiben2Training(text)
+    }
+
+    const val SPRECHEN2_PARTNER_FILE = "c1_sprechen_teil2_partner.json"
+
+    fun parseSprechen2Partner(json: String?): List<GoetheSprechen2Partner> {
+        val arr = json?.let { runCatching { JSONObject(it).optJSONArray("tasks") }.getOrNull() } ?: return emptyList()
+        val seen = mutableSetOf<String>()
+        return (0 until arr.length()).mapNotNull { i ->
+            runCatching {
+                val o = arr.getJSONObject(i)
+                val id = o.getString("id")
+                if (!seen.add(id)) return@runCatching null
+                val ta = o.getJSONArray("turns")
+                val turns = (0 until ta.length()).map { j ->
+                    val t = ta.getJSONObject(j)
+                    GoetheSpeakingTurn(t.getInt("n"), t.getString("move"), t.getString("partner"), t.getString("model"))
+                }
+                require(turns.isNotEmpty()) { "no turns" }
+                GoetheSprechen2Partner(id, o.optString("topicDe"), sprechen2(o), turns)
+            }.onFailure { Log.w(TAG, "Skipping Sprechen-2 partner task $i: ${it.message}") }.getOrNull()
+        }
+    }
+
+    fun loadSprechen2Partner(context: Context?): List<GoetheSprechen2Partner> {
+        if (context == null) return emptyList()
+        val text = runCatching { context.assets.open(SPRECHEN2_PARTNER_FILE).bufferedReader().use { it.readText() } }
+            .onFailure { Log.w(TAG, "$SPRECHEN2_PARTNER_FILE unreadable: ${it.message}") }.getOrNull()
+        return parseSprechen2Partner(text)
     }
 
     private fun sprechen1(o: JSONObject): GoetheSprechen1 {
