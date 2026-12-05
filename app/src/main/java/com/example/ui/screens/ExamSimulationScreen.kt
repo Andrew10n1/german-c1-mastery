@@ -341,7 +341,17 @@ internal fun ExamIntro(
             color = Color.White.copy(alpha = 0.7f)
         )
         Spacer(Modifier.height(22.dp))
-        ImmersiveButton("Prüfung starten", onStart, "exam_start", accent = ac)
+        // 5 Dec 2026 audit: with no task pool the start button opened an empty report.
+        if (paper.sections.isEmpty()) {
+            Text(
+                "Noch keine Prüfungsaufgaben verfügbar.",
+                style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 16.sp),
+                color = Color.White,
+                modifier = Modifier.testTag("exam_empty")
+            )
+        } else {
+            ImmersiveButton("Prüfung starten", onStart, "exam_start", accent = ac)
+        }
         Spacer(Modifier.height(10.dp))
         ImmersiveButton("Zurück", onBack, "exam_intro_back", primary = false, accent = ac)
         Spacer(Modifier.height(24.dp))

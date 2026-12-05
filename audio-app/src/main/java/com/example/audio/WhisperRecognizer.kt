@@ -81,6 +81,10 @@ class WhisperRecognizer(context: Context, private val installedModel: File? = nu
             } catch (error: Exception) {
                 Log.e(TAG, "Whisper initialization failed", error)
                 false
+            } catch (error: LinkageError) {
+                // A missing JNI symbol is an Error, not an Exception; it ended the process.
+                Log.e(TAG, "Whisper native method unavailable", error)
+                false
             }
         }
     }

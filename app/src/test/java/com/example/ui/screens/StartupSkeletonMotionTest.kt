@@ -5,9 +5,11 @@ import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
 import com.example.ui.theme.GermanC1Theme
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -78,5 +80,18 @@ class StartupSkeletonMotionTest {
             first.contentEquals(second)
         )
     }
-}
 
+    @Test
+    fun retryAppearsOnlyAfterTheSlowStartDelay() {
+        compose.mainClock.autoAdvance = false
+        var retried = false
+        compose.setContent {
+            GermanC1Theme { AppStartupSkeleton(onRetry = { retried = true }) }
+        }
+        compose.mainClock.advanceTimeBy(1_000)
+        compose.onNodeWithTag("startup_retry").assertDoesNotExist()
+        compose.mainClock.advanceTimeBy(SLOW_START_MS)
+        compose.onNodeWithTag("startup_retry").assertExists().performClick()
+        assertTrue(retried)
+    }
+}

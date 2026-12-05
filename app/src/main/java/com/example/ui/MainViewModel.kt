@@ -1270,6 +1270,11 @@ class MainViewModel internal constructor(
         }
     }
 
+    /** Startup retry from the loading screen: seed the learner state again (idempotent). */
+    fun retryStartup() {
+        launchGuarded(Dispatchers.IO) { diagnosticController.ensureInitialized() }
+    }
+
     private fun launchStartupJobs() {
         // Warm the live publisher pool BEFORE choosing today's source. These
         // jobs are deliberately sequenced: otherwise the audio lesson could
