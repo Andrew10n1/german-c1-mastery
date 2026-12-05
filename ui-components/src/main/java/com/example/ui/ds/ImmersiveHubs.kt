@@ -313,7 +313,10 @@ fun ImmersiveHubFrame(
 ) {
     Box(modifier.fillMaxSize()) {
         HubBackdrop(accent)
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).statusBarsPadding()) {
+        Column(
+            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).statusBarsPadding(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
             Column(
                 Modifier.widthIn(max = 620.dp).fillMaxWidth().padding(horizontal = 22.dp).padding(top = 12.dp, bottom = 120.dp),
                 verticalArrangement = Arrangement.spacedBy(18.dp),
