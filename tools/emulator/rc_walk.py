@@ -112,6 +112,9 @@ def walk_exams(prefix):
             xml = dump('%s_exam_hub' % prefix)
             L('exam hub labels: ' + ' | '.join(l[:40] for l in labels(xml))[:900])
             for inner in ('Lesen', 'Hören', 'Schreiben', 'Sprechen', 'Prüfung starten'):
+                if inner == 'Prüfung starten':
+                    for _k in range(3):
+                        sh('adb shell input swipe 540 1900 540 700 400', 20); time.sleep(2)
                 xml = dump('%s_exam_%s' % (prefix, inner))
                 if tap(xml, [inner], ymin=300):
                     time.sleep(6); shot('%s_exam_in_%s' % (prefix, inner))
