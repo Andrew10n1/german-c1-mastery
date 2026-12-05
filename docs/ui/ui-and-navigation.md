@@ -1,5 +1,8 @@
 # UI and navigation
 
+> **Update (5 Dec 2026 (Berlin), Instinct):** `werkstatt` was removed from code (lane P). Coach and Profil open from the Studio header and from Heute. Statements below about CI not running or a self-hosted runner are historical: CI is on GitHub-hosted runners and green on `40e2a3b`. Current guide: [APP-GUIDE-2026-12-05](../APP-GUIDE-2026-12-05.md).
+
+
 
 ## Update — 30 Nov 2026 (Sonare first-run introduction)
 

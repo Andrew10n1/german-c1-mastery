@@ -1,5 +1,8 @@
 # Testing Strategy
 
+> **Update (5 Dec 2026 (Berlin), Instinct):** historical notes below about CI being unavailable or a self-hosted runner are out of date; CI runs on GitHub-hosted runners and is green on `40e2a3b` (see [CURRENT-STATE-2026-12-05](../CURRENT-STATE-2026-12-05.md)). The 750-entry collocation bank was removed on 4 Dec 2026. Room database version is 26.
+
+
 ## Test the user-visible outcome
 Prefer behavior tests that trace real flow: entry point → state/action → domain logic → callback/navigation → persistence or final outcome. A test that only instantiates a class, renders a screen, checks metadata, or verifies a mocked call may be useful but is not end-to-end proof.
 
