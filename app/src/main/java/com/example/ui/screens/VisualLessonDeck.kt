@@ -166,12 +166,11 @@ fun VisualLessonDeck(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(24.dp))
-            .background(Brush.verticalGradient(listOf(deckAccent.deep.copy(alpha = 0.50f), com.example.ui.ds.Immersive.Ink)))
+            .clip(RoundedCornerShape(16.dp))
+            .background(com.example.ui.ds.Immersive.Surface1)
             .drawBehind {
-                // Restrained: one soft top wash, no rings.
-                val c = androidx.compose.ui.geometry.Offset(size.width * 0.5f, 0f)
-                drawCircle(Brush.radialGradient(listOf(deckAccent.bright.copy(alpha = 0.14f), Color.Transparent), center = c, radius = size.width * 0.9f), radius = size.width * 0.9f, center = c)
+                // Spec 1 and 6: flat Surface 1, one 2dp skill rule on top. No wash, no glow.
+                drawRect(deckAccent.bright.copy(alpha = 0.75f), androidx.compose.ui.geometry.Offset.Zero, androidx.compose.ui.geometry.Size(size.width, 2.dp.toPx()))
             }
             .padding(18.dp)
             .testTag("visual_lesson_deck")

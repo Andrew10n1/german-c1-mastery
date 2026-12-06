@@ -126,15 +126,15 @@ private fun accentFor(tag: String): SkillAccent = when {
 @Composable private fun GRow(title: String, sub: String, icon: androidx.compose.ui.graphics.vector.ImageVector, tag: String, onClick: () -> Unit) {
     val ac = accentFor(tag)
     androidx.compose.foundation.layout.Row(
-        Modifier.fillMaxWidth().testTag(tag).clip(RoundedCornerShape(24.dp))
-            .background(androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(ac.deep.copy(alpha = 0.55f), PaletteB.ElevatedSurface)))
+        Modifier.fillMaxWidth().testTag(tag).clip(RoundedCornerShape(16.dp))
+            .background(com.example.ui.ds.Immersive.Surface1)
             .clickable(onClick = onClick).heightIn(min = 88.dp).padding(horizontal = 18.dp),
         verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
     ) {
         androidx.compose.material3.Icon(icon, contentDescription = null, tint = ac.glow, modifier = Modifier.size(28.dp))
         androidx.compose.foundation.layout.Spacer(Modifier.width(16.dp))
         Column {
-            Text(title, style = daylightSerif(24.sp).copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold), color = PaletteB.TextPrimary)
+            Text(title, style = daylightSerif(24.sp).copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Normal), color = PaletteB.TextPrimary)
             Text(sub, style = DaylightLabel.copy(letterSpacing = 0.sp), color = PaletteB.TextSecondary.copy(alpha = 0.8f))
         }
     }
@@ -150,7 +150,7 @@ private fun accentFor(tag: String): SkillAccent = when {
     Spacer(Modifier.height(10.dp))
 }
 @Composable private fun GPanel(content: @Composable () -> Unit) {
-    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(com.example.ui.ds.Immersive.Glass).padding(18.dp)) { content() }
+    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(com.example.ui.ds.Immersive.Surface1).padding(18.dp)) { content() }
     Spacer(Modifier.height(12.dp))
 }
 @Composable private fun GCredit(attribution: String, authorship: String, tag: String) {
@@ -161,8 +161,8 @@ private fun accentFor(tag: String): SkillAccent = when {
     BasicTextField(
         value = value, onValueChange = onChange, singleLine = minHeight <= 44,
         textStyle = Body.copy(color = androidx.compose.ui.graphics.Color.White, fontSize = 17.sp, lineHeight = 26.sp), cursorBrush = SolidColor(androidx.compose.ui.graphics.Color.White),
-        modifier = Modifier.fillMaxWidth().heightIn(min = minHeight.dp).clip(RoundedCornerShape(20.dp))
-            .background(com.example.ui.ds.Immersive.Glass).padding(16.dp).testTag(tag)
+        modifier = Modifier.fillMaxWidth().heightIn(min = minHeight.dp).clip(RoundedCornerShape(12.dp))
+            .background(com.example.ui.ds.Immersive.Surface2).padding(16.dp).testTag(tag)
     )
     Spacer(Modifier.height(8.dp))
 }
