@@ -56,6 +56,7 @@ import androidx.compose.ui.unit.dp
 import com.example.data.local.DailyActivityEntity
 import com.example.data.local.LearningObservationEntity
 import com.example.domain.engine.CurriculumCoverageAnalyzer
+import com.example.domain.engine.LearnerEvidenceEngine
 import com.example.domain.engine.LearningInsightEngine
 import com.example.domain.engine.ProficiencyProfileSnapshot
 import com.example.domain.engine.WeeklyProgressReport
@@ -106,6 +107,9 @@ fun FortschrittScreen(
     weeklyProgressReport: WeeklyProgressReport? = null,
     learningInsights: LearningInsightEngine.WeeklyReport? = null,
     progressionReport: com.example.domain.engine.ProgressionReportEngine.Report? = null,
+    // The same report that feeds Coach. When null the screen builds it from [learningObservations]
+    // (without the mistake ledger, so recurring mistakes stay hidden).
+    learnerEvidenceReport: LearnerEvidenceEngine.LearnerEvidenceReport? = null,
     accentStyle: AccentStyle = AccentStyle.DEFAULT,
     onOpenRoadmap: () -> Unit = {},
     onOpenTool: (String) -> Unit = {},
@@ -140,6 +144,17 @@ fun FortschrittScreen(
             subtitle = if (proficiencyProfile.validScoredSkillCount == 0)
                 "Noch keine bewerteten Antworten. Die Werte sind Startannahmen, kein Nachweis."
             else "Dein echtes Niveau aus bewerteten Antworten."
+        )
+
+        // Insights from real evidence: what improved, where it still hurts, one concrete next step.
+        val evidence = learnerEvidenceReport ?: remember(learningObservations) {
+            LearnerEvidenceEngine.build(learningObservations, emptyList())
+        }
+        val otherEmptyShown = learningInsights?.insights.orEmpty().isEmpty() && learningInsights?.insufficientData == true
+        EvidenceInsightsSection(
+            report = evidence,
+            showEmpty = !otherEmptyShown,
+            onOpenRoadmap = onOpenRoadmap
         )
 
         // One canonical multi-week progression report. Profile links here
@@ -458,6 +473,71 @@ fun FortschrittScreen(
 }
 
 /** Werkzeuge section as icon tiles (4 Dec 2026, Instinct): one icon and a one-line label per tool. */
+/**
+ * Progress insights (6 Dec 2026, worker 1, UNCOMPILED). Flat panel, three blocks from the real evidence
+ * report: Verbessert, Hakt noch, Nächster Schritt. Nothing is invented: every line is the report's own text.
+ * Without evidence the panel says so in words and offers one action.
+ */
+@Composable
+private fun EvidenceInsightsSection(
+    report: LearnerEvidenceEngine.LearnerEvidenceReport,
+    showEmpty: Boolean,
+    onOpenRoadmap: () -> Unit
+) {
+    val palette = LocalVibePalette.current
+    val improved = report.improvements.take(2)
+    val struggles = report.struggles.take(2)
+    val focus = report.todayFocusDe.ifBlank { report.tomorrowRationaleDe }
+    val hasContent = improved.isNotEmpty() || struggles.isNotEmpty() || report.todayFocusDe.isNotBlank()
+    if (!hasContent) {
+        if (showEmpty) {
+            GlassPanel(modifier = Modifier.testTag("fortschritt_evidence_empty")) {
+                DsSectionHeader(title = "Deine Auswertung")
+                Text(
+                    "Noch zu wenig bewertete Antworten. Schließe eine Einheit ab, dann siehst du hier, was besser wird und was noch hakt.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = palette.textSecondary
+                )
+                Spacer(Modifier.height(DsSpace.sm))
+                com.example.ui.ds.AppButton(
+                    "Zur Roadmap", onOpenRoadmap, Modifier.fillMaxWidth(),
+                    com.example.ui.ds.AppButtonStyle.Primary, tag = "fortschritt_evidence_action"
+                )
+            }
+        }
+        return
+    }
+    GlassPanel(modifier = Modifier.testTag("fortschritt_evidence")) {
+        DsSectionHeader(title = "Deine Auswertung")
+        @Composable
+        fun block(label: String, items: List<LearnerEvidenceEngine.Insight>) {
+            if (items.isEmpty()) return
+            Text(label.uppercase(), style = MaterialTheme.typography.labelMedium, color = palette.textSecondary)
+            items.forEach { insight ->
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(insight.answerDe, style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold), color = palette.textPrimary)
+                    Text(insight.basisDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                }
+            }
+            Spacer(Modifier.height(DsSpace.xs))
+        }
+        block("Verbessert", improved)
+        block("Hakt noch", struggles)
+        if (focus.isNotBlank()) {
+            Text("NÄCHSTER SCHRITT", style = MaterialTheme.typography.labelMedium, color = palette.textSecondary)
+            Text(focus, style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold), color = palette.textPrimary)
+            if (report.todayFocusDe.isNotBlank() && report.todayWhyDe.isNotBlank()) {
+                Text(report.todayWhyDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+            }
+            Spacer(Modifier.height(DsSpace.sm))
+            com.example.ui.ds.AppButton(
+                "Zur Roadmap", onOpenRoadmap, Modifier.fillMaxWidth(),
+                com.example.ui.ds.AppButtonStyle.Primary, tag = "fortschritt_next_step"
+            )
+        }
+    }
+}
+
 @Composable
 internal fun FortschrittWerkzeugeCard(onOpenTool: (String) -> Unit) {
     val tiles = listOf(

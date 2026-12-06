@@ -913,6 +913,9 @@ fun GermanC1AppRoot(
                             weeklyProgressReport = weeklyProgressReport,
                             learningInsights = learningInsights,
                             progressionReport = progressionReport,
+                            // Lane A (6 Dec 2026, worker 1, rc-7 item 1): pass the shared evidence
+                            // report so recurring mistakes surface on Fortschritt too.
+                            learnerEvidenceReport = controlState?.learnerEvidenceReport,
                             accentStyle = accentStyle,
                             onOpenRoadmap = { openSubScreen(ROUTE_ROADMAP) },
                             onOpenTool = { route -> openSubScreen(route) },
