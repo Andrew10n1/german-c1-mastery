@@ -65,6 +65,7 @@ import com.example.data.local.SavedWordReviewItem
 import com.example.data.resource.GermanLearningResource
 import com.example.data.resource.GermanResourceFormat
 import com.example.ui.ds.DsSpace
+import com.example.ui.ds.PaletteB
 import androidx.compose.runtime.saveable.rememberSaveable
 
 /** Short German label for a saved source's format, e.g. "Podcast". */
