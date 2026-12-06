@@ -34,7 +34,6 @@ import com.example.ui.ds.DaylightGrain
 import com.example.ui.ds.DaylightLabel
 import com.example.ui.ds.DaylightPhoto
 import com.example.ui.ds.daylightHero
-import com.example.ui.ds.pressScale
 import com.example.ui.ds.daylightSerif
 
 /**

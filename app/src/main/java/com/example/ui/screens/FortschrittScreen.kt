@@ -773,7 +773,7 @@ private fun FortschrittHero(
                             }
                             .clip(androidx.compose.foundation.shape.CircleShape)
                             // Audit 2 #25: filled circles, no dashed ghosts. Open = charcoal, done = ivory,
-                            // today = ember.
+                            // today = violet.
                             .background(
                                 when {
                                     offset == 0 -> com.example.ui.ds.PaletteB.AccentVioletLight

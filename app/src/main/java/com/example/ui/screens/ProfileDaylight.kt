@@ -35,7 +35,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
@@ -184,12 +183,10 @@ internal fun DaylightProfileHeader(
                 val linear = Brush.verticalGradient(
                     0f to com.example.ui.ds.PaletteB.BgTop, 0.6f to com.example.ui.ds.PaletteB.BgMid, 1f to com.example.ui.ds.PaletteB.BgBase
                 )
-                val glow = Brush.radialGradient(
-                    colors = listOf(com.example.ui.ds.PaletteB.AccentViolet.copy(alpha = 0.28f), Color.Transparent),
-                    center = Offset(size.width, 0f),
-                    radius = 900f
-                )
-                onDrawBehind { drawRect(linear); drawRect(glow) }
+                // 6 Dec 2026 (worker 3): the radial violet corner glow is removed (reference spec:
+                // no glows, flat fields). The quiet vertical grade stays. glowColor is kept on the
+                // signature so callers compile unchanged.
+                onDrawBehind { drawRect(linear) }
             }
     ) {
         if (photo != null) MastheadPhoto(photo, photoFocusY, Modifier.matchParentSize())
