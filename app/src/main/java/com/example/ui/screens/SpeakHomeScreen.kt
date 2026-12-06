@@ -132,7 +132,7 @@ fun SpeakHomeScreen(
     val task = controlState.remediationPlan
     val objective = task?.takeIf {
         it.skill.id == "SPEAKING" || it.skill.id == "TRANSFER"
-    }?.objectiveDe ?: "Sprich frei, reagiere auf Rückfragen und bringe deine Gedanken präzise auf den Punkt."
+    }?.objectiveDe ?: "Sprich frei und bringe deine Gedanken auf den Punkt."
     val baseHint = task?.takeIf {
         it.skill.id == "SPEAKING" || it.skill.id == "TRANSFER"
     }?.let { "${it.objectiveDe} ${it.taskConstraintDe}" }
@@ -741,7 +741,9 @@ private fun NaturalnessCoachCard(
         // 2 Dec 2026, Instinct (lane E): no mascot beside the feedback header.
         DsSectionHeader(title = "Natürlichkeits-Coach")
         Text(
-            "KI-Einschätzung, kein Muttersprachler-Urteil. Vier Blickwinkel statt einer Note." +
+            // 6 Dec 2026 (worker 3, text cut): one honesty sentence plus the method; the old
+            // concatenation also joined "Note." and "Du" without a space.
+            "KI-Einschätzung, kein Muttersprachler-Urteil. " +
                 "Du formulierst selbst neu und überträgst die Lösung auf eine neue Situation (§16).",
             style = MaterialTheme.typography.bodySmall,
             color = palette.textSecondary

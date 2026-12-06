@@ -911,7 +911,7 @@ private fun FortschrittHero(
                                     .weight(1f)
                                     .height(5.dp)
                                     .clip(androidx.compose.foundation.shape.RoundedCornerShape(3.dp))
-                                    .background(if (skill in doneToday) skill.color else com.example.ui.ds.PaletteB.BorderStroke)
+                                    .background(if (skill in doneToday) skill.color else ivory.copy(alpha = 0.08f))
                             )
                         }
                     }
@@ -933,6 +933,9 @@ private fun FortschrittHero(
                 ) {
                     Text(
                         text = "ABDECKUNG DER FERTIGKEITEN \u00b7 LETZTE 30 TAGE",
+                        // 6 Dec 2026 (worker 2, owner audit): the empty track was BorderStroke
+                        // (#2E3366), which read as a FILLED bar at 0%; tracks are now the spec's
+                        // 8% hairline, so the bar only reads where real coverage exists.
                         style = com.example.ui.ds.DaylightLabel,
                         color = ivory.copy(alpha = 0.75f)
                     )
@@ -958,7 +961,7 @@ private fun FortschrittHero(
                                     .fillMaxWidth()
                                     .height(5.dp)
                                     .clip(androidx.compose.foundation.shape.RoundedCornerShape(3.dp))
-                                    .background(com.example.ui.ds.PaletteB.BorderStroke)
+                                    .background(ivory.copy(alpha = 0.08f))
                             ) {
                                 androidx.compose.foundation.layout.Box(
                                     modifier = Modifier

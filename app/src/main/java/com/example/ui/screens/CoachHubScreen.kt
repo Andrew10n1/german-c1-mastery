@@ -404,7 +404,7 @@ fun CoachHubScreen(
                 GlassPanel(modifier = Modifier.testTag("themenpfade_card")) {
                     DaylightSectionHeader(title = "THEMENPFADE")
                     Text(
-                        "Fünf-Tage-Pfade zu einem Thema. Sie laufen neben deinem Plan und ändern seine Prioritäten nicht.",
+                        "Fünf-Tage-Pfade zu einem Thema, neben deinem Plan.",
                         style = MaterialTheme.typography.bodySmall,
                         color = palette.textSecondary
                     )

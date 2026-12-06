@@ -14,7 +14,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
@@ -33,6 +32,8 @@ import androidx.compose.ui.unit.sp
  * charcoal pill for quiet secondary actions. Text: a quiet label action. Every tone
  * keeps a >=46dp touch target without rendering as a full-width slab: width wraps its
  * content.
+ * 6 Dec 2026 (worker 3): the unused violet PrimaryFill gradient is removed (reference spec:
+ * no gradients); every tone delegates to the flat AppButton below.
  */
 enum class DsButtonTone { Primary, Secondary, Chip, Text }
 
@@ -42,9 +43,6 @@ private val DsButtonLabel = TextStyle(
     fontSize = 14.sp,
     lineHeight = 18.sp
 )
-
-/** Subtle primary (PaletteB.PrimaryFill) gradient: lighter at the top, deeper at the bottom - not a flat fill. */
-private val DsPrimaryGradient = Brush.verticalGradient(listOf(androidx.compose.ui.graphics.lerp(PaletteB.PrimaryFill, PaletteB.GlowLavender, 0.18f), PaletteB.PrimaryFill))
 
 @Composable
 fun DsButton(

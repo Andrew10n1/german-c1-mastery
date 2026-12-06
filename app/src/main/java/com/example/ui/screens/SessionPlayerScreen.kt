@@ -626,7 +626,10 @@ fun SessionPlayerScreen(
                                             onAdvanceStintCycle = onAdvanceStintCycle,
                                             onOpenEngineSettings = onOpenEngineSettings,
                                             onExitToHome = onExitToHome,
-                                            onOpenLessonArticle = onOpenLessonArticle
+                                            onOpenLessonArticle = onOpenLessonArticle,
+                                            // Owner bug (6 Dec 2026): a payload-less step was a dead
+                                            // card; its primary action runs the session's own skip.
+                                            onSkipStep = { skipBeat() }
                                         )
                                         }
                                         }

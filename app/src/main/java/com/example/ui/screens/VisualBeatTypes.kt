@@ -88,7 +88,7 @@ internal fun iconForEmptyBeat(beat: DailySessionBeat): AppIcon = when (resolveVi
 }
 
 @Composable
-internal fun VisualBeatEmptyCard(beat: DailySessionBeat, pillarColor: Color) {
+internal fun VisualBeatEmptyCard(beat: DailySessionBeat, pillarColor: Color, onSkipStep: (() -> Unit)? = null) {
     val palette = LocalVibePalette.current
     Surface(
         modifier = Modifier
@@ -114,12 +114,25 @@ internal fun VisualBeatEmptyCard(beat: DailySessionBeat, pillarColor: Color) {
                 color = palette.imprintStageText,
                 textAlign = TextAlign.Center
             )
+            // 6 Dec 2026 (worker 3, text cut): one sentence; the primary action below says the rest.
             Text(
-                text = "Die Inhalte laden noch oder sind gerade nicht verfügbar. Tippe auf Weiter — deine Session läuft normal weiter.",
+                text = "Die Inhalte laden noch oder sind gerade nicht verfügbar.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = palette.textSecondary,
                 textAlign = TextAlign.Center
             )
+            // 6 Dec 2026 (worker 3, owner bug "daily sessions have no action, I just skip"):
+            // the dead step gets one real primary action. It runs the session's own skip path
+            // (SessionController.skipBeat), so it records no evidence and lands on the next
+            // step - or on the completion state when this was the last one.
+            if (onSkipStep != null) {
+                com.example.ui.ds.AppButton(
+                    text = "Weiter zum nächsten Schritt",
+                    onClick = onSkipStep,
+                    fullWidth = false,
+                    tag = "beat_empty_advance"
+                )
+            }
         }
     }
 }

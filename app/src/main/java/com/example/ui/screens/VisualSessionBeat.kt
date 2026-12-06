@@ -198,6 +198,10 @@ fun VisualSessionBeat(
     onOpenEngineSettings: () -> Unit,
     onExitToHome: () -> Unit,
     onOpenLessonArticle: (String) -> Unit = {},
+    // 6 Dec 2026 (worker 3, owner bug "daily sessions have no action"): wired by the session
+    // player with its own skip path; a beat without payload offers one primary advance action
+    // instead of a dead card. Null keeps the card action-free for direct renders (tests).
+    onSkipStep: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
@@ -299,7 +303,7 @@ fun VisualSessionBeat(
                 } else if (!gatePass) {
                     // Fresh install / cold start: the queue holds beats whose
                     // payloads are not loaded yet. Honest state, never blank.
-                    VisualBeatEmptyCard(beat = beat, pillarColor = pillarColor)
+                    VisualBeatEmptyCard(beat = beat, pillarColor = pillarColor, onSkipStep = onSkipStep)
                 } else when (visualBeatType) {
                     VisualBeatType.VISUAL_LESSON -> {
                         // Saved-word-only slices carry placeholder pillar taxonomy; they
@@ -667,7 +671,7 @@ internal fun renderVisualLessonBeat(
                         color = palette.textSecondary
                     )
                 } else {
-                    Text("Für diese Einheit ist noch kein passender Hörbeitrag kuratiert. Es wird bewusst kein beliebiger Podcast eingesetzt.", style = MaterialTheme.typography.bodyMedium, color = palette.textSecondary)
+                    Text("Für diese Einheit ist noch kein Hörbeitrag kuratiert.", style = MaterialTheme.typography.bodyMedium, color = palette.textSecondary)
                 }
             }
         }
@@ -792,7 +796,7 @@ internal fun renderVisualLessonBeat(
                         modifier = Modifier.testTag("unit_speaking_task")
                     )
                     Text(
-                        "Sprich die Aufgabe laut aus, bevor du weiterliest. Deine Stimme, dein Tempo.",
+                        "Sprich die Aufgabe laut aus, bevor du weiterliest.",
                         style = MaterialTheme.typography.bodySmall,
                         color = palette.textSecondary
                     )
@@ -821,7 +825,7 @@ internal fun renderVisualLessonBeat(
                         modifier = Modifier.testTag("unit_interaction_task")
                     )
                     Text(
-                        "Spiele die Situation mit einer Partnerin, einem Partner oder allein in beiden Rollen.",
+                        "Spiele die Situation zu zweit oder allein in beiden Rollen.",
                         style = MaterialTheme.typography.bodySmall,
                         color = palette.textSecondary
                     )
@@ -878,9 +882,10 @@ internal fun renderVisualLessonBeat(
             if (episode != null && playableEpisode == null) {
                 Text(
                     if (episode.audioUrl.isNullOrBlank()) {
-                        "Die geprüfte Publisher-Seite ist eingebettet. Eine direkte Audiodatei ist für diese Folge nicht bestätigt; lokale Whisper-Transkription ist daher nicht verfügbar."
+                        // 6 Dec 2026 (worker 3): no verification claim ("geprüft") without a real check.
+                        "Die Publisher-Seite ist eingebettet; ohne Audiodatei ist keine Transkription verfügbar."
                     } else {
-                        "Die Publisher-Seite ist eingebettet; für direkte In-App-Audiowiedergabe fehlt hier der Player."
+                        "Die Publisher-Seite ist eingebettet; In-App-Audio ist hier nicht verfügbar."
                     },
                     style = MaterialTheme.typography.bodySmall,
                     color = palette.textSecondary
@@ -959,7 +964,7 @@ internal fun renderVisualLessonBeat(
                     )
                     BeatGhost(text = "Video öffnen", onClick = { uriHandler.openUri(video.url) })
                 } else {
-                    Text("Für diese Einheit ist noch kein passendes Video kuratiert. Es wird bewusst kein beliebiger Kanal verlinkt.", style = MaterialTheme.typography.bodyMedium, color = palette.textSecondary)
+                    Text("Für diese Einheit ist noch kein Video kuratiert.", style = MaterialTheme.typography.bodyMedium, color = palette.textSecondary)
                 }
             }
             video?.let {
@@ -1002,7 +1007,7 @@ internal fun renderVisualLessonBeat(
             // Lane J (3 Dec 2026 Berlin, Instinct): flat, no card around the recall prompt.
             Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
                 Text("SCHRITT 6/6 · RÜCKBLICK OHNE HILFE", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.textSecondary)
-                Text("Schreib die Kernideen und die Redemittel jetzt aus dem Gedächtnis auf, ohne nachzusehen. Erst danach deckst du die Musterlösung zum Abgleich auf.", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                Text("Schreib Kernideen und Redemittel aus dem Gedächtnis auf. Danach deckst du die Musterlösung auf.", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
                 androidx.compose.material3.TextField(
                     value = retrievalText,
                     onValueChange = { retrievalText = it },
@@ -1154,7 +1159,7 @@ internal fun renderVisualLessonBeat(
             } else {
                 Column(modifier = Modifier.fillMaxWidth()) {
                     Text(
-                        "Der Text ist versteckt. Antworte erst aus dem Gedächtnis — öffne ihn nur zum Nachprüfen.",
+                        "Der Text ist versteckt. Antworte aus dem Gedächtnis.",
                         style = MaterialTheme.typography.bodySmall,
                         color = palette.textSecondary
                     )
