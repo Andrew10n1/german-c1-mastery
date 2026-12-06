@@ -851,44 +851,11 @@ private fun ResourceStudyCard(
 }
 
 /**
- * Quiet section navigation (experience direction §02, 29 Nov 2026): a
- * category tab / filter is a plain text label with a short accent rule
- * under the selected one — never a pill. Replaces ExploreFilterPill,
- * which rendered every tab and filter as a bordered pill (a wall of
- * filter pills). Labels, order and selection behaviour are unchanged.
+ * Quiet section navigation (experience direction §02, 29 Nov 2026) now lives in
+ * ExploreFilterChip (ExploreDiscovery.kt), one chip system for both Entdecken rows.
+ * 6 Dec 2026 (worker 3): ExploreSectionIndexItem deleted - it had no callers left; the
+ * live tab row (explore_section_index) renders ExploreFilterChip.
  */
-@Composable
-private fun ExploreSectionIndexItem(
-    label: String,
-    selected: Boolean,
-    palette: VibePalette,
-    onClick: () -> Unit
-) {
-    // 6 Dec 2026 (worker 3, rc-2 critique): the selected tab was a cream/ink pill - off-spec,
-    // same defect as the Bibliothek chip. Spec s3/s7: radius 12, selected = 16% violet fill with
-    // violet text, unselected = quiet ElevatedSurface. Labels, order and selection are unchanged.
-    val shape = androidx.compose.foundation.shape.RoundedCornerShape(12.dp)
-    Box(
-        modifier = Modifier
-            .heightIn(min = 48.dp)
-            .clip(shape)
-            .background(
-                if (selected) com.example.ui.ds.PaletteB.AccentViolet.copy(alpha = 0.16f)
-                else com.example.ui.ds.PaletteB.ElevatedSurface
-            )
-            .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = 18.dp),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(
-            text = label,
-            style = com.example.ui.ds.DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 14.sp),
-            color = if (selected) com.example.ui.ds.PaletteB.AccentVioletLight else com.example.ui.ds.PaletteB.TextPrimary,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
-    }
-}
 
 /** One expression from the content (directive §3.2): a real German sentence
  *  from the resource's own authored text, shown with its source — evidence
