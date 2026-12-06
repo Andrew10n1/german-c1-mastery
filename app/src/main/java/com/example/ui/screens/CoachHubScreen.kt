@@ -234,8 +234,9 @@ fun CoachHubScreen(
                         DsStateView(
                             kind = DsStateKind.EMPTY,
                             title = "Dein Profil entsteht",
-                            body = "Sobald du Antworten bewertest, zeigt der Coach hier Stärken, Belege und Sicherheit je Fertigkeit.",
-                            visual = { com.example.ui.ds.DaylightRadar(values = List(6) { 0.3f }) }
+                            body = "Sobald du Antworten bewertest, zeigt der Coach hier Stärken, Belege und Sicherheit je Fertigkeit."
+                            // 6 Dec 2026 (worker 3): the placeholder radar (six fake 0.3 values) is
+                            // removed. An empty state draws no invented chart; the default glyph leads.
                         )
                     } else {
                         // §47.7: what the coach knows → evidence → confidence → what is being trained.

@@ -236,8 +236,9 @@ fun ProfileScreen(
             subtitle = "Ziele, Stil und Einstellungen.",
             trailing = { StyleCrest(style = accentStyle) },
             photo = com.example.ui.ds.DaylightPlaces.heidelberg,
-            photoFocusY = 0.55f,
-            scene = { HaloScene(Modifier.fillMaxSize()) }
+            photoFocusY = 0.55f
+            // 6 Dec 2026 (worker 3): the HaloScene overlay (dashed rings + violet/teal glow) is
+            // removed; the reference spec allows no rings or glows. The photo leads alone.
         )
 
         // 3 Dec 2026 (Instinct, lane I): the one action Profil offers up front is the
