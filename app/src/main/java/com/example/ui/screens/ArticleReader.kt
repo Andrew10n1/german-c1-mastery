@@ -435,41 +435,55 @@ private fun ArticleReaderBody(
                             )
                         }
                         is ArticleReaderUiState.Failed -> {
+                            // 6 Dec 2026 (worker 2, owner audit): the Failed state buried
+                            // the way out under the web view and two ghost buttons. It now
+                            // states plainly what is available — the source's own summary,
+                            // never copied article text (licensing) — and leads with one
+                            // full-width primary action; retry is a quiet tertiary under it.
                             Column(
                                 modifier = Modifier.testTag("article_failed_state"),
                                 verticalArrangement = Arrangement.spacedBy(DsSpace.md)
                             ) {
-                                ReaderUnavailableScene(
-                                    title = "Nicht als Volltext verfügbar",
-                                    body = state.resource.summaryDe.ifBlank {
-                                        "Die Quelle erlaubt keinen Abruf in der App."
-                                    }.take(220)
+                                Text(
+                                    text = "Nicht als Volltext verfügbar",
+                                    style = titleStyle,
+                                    color = palette.textPrimary
                                 )
+                                if (state.resource.summaryDe.isNotBlank()) {
+                                    Text(
+                                        text = "ZUSAMMENFASSUNG",
+                                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                        color = com.example.ui.ds.PaletteB.AccentVioletLight
+                                    )
+                                    Text(
+                                        text = state.resource.summaryDe,
+                                        style = bodyStyle,
+                                        color = palette.textPrimary
+                                    )
+                                } else {
+                                    Text(
+                                        text = "Die Quelle erlaubt keinen Abruf in der App.",
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = palette.textSecondary
+                                    )
+                                }
+                                com.example.ui.ds.AppButton(
+                                    text = "Original öffnen",
+                                    onClick = { onOpenOriginal(state.resource.url) },
+                                    style = com.example.ui.ds.AppButtonStyle.Primary,
+                                    tag = "article_failed_open_original_btn"
+                                )
+                                if (onRetry != null) {
+                                    com.example.ui.ds.AppButton(
+                                        text = "Erneut versuchen",
+                                        onClick = onRetry,
+                                        style = com.example.ui.ds.AppButtonStyle.Tertiary,
+                                        tag = "article_retry_btn",
+                                        fullWidth = false
+                                    )
+                                }
                                 // 30 Nov 2026: blocked sources still open inside the app.
                                 com.example.ui.components.InAppWebArticle(url = state.resource.url)
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
-                                ) {
-                                    DsGhostAction(
-                                        text = "Original im Browser öffnen",
-                                        onClick = { onOpenOriginal(state.resource.url) },
-                                        modifier = Modifier
-                                            .weight(1f)
-                                            .heightIn(min = 48.dp),
-                                        testTag = "article_failed_open_original_btn"
-                                    )
-                                    if (onRetry != null) {
-                                        DsGhostAction(
-                                            text = "Erneut versuchen",
-                                            onClick = onRetry,
-                                            modifier = Modifier
-                                                .weight(1f)
-                                                .heightIn(min = 48.dp),
-                                            testTag = "article_retry_btn",
-                                        )
-                                    }
-                                }
                             }
                         }
                         is ArticleReaderUiState.Ready -> {
@@ -1314,28 +1328,6 @@ private fun DsGhostAction(
 
 /** Designed error scene for blocked sources: a calm ringed page glyph, no red "!". */
 @Composable
-private fun ReaderUnavailableScene(title: String, body: String) {
-    val palette = LocalVibePalette.current
-    Column(
-        modifier = Modifier.fillMaxWidth().padding(vertical = DsSpace.xl),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(DsSpace.md)
-    ) {
-        Text(
-            text = title,
-            style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
-            color = palette.textPrimary,
-            textAlign = androidx.compose.ui.text.style.TextAlign.Center
-        )
-        Text(
-            text = body,
-            style = MaterialTheme.typography.bodyMedium,
-            color = palette.textSecondary,
-            textAlign = androidx.compose.ui.text.style.TextAlign.Center
-        )
-    }
-}
-
 internal fun isMarkedHeading(paragraph: String): Boolean = paragraph.startsWith("## ")
 
 internal fun looksLikeHeading(paragraph: String): Boolean {

@@ -338,23 +338,7 @@ fun ExploreScreen(
                     if (searchOpen) {
                         ExploreSearchField(query = searchQuery, onQuery = { searchQuery = it })
                     }
-                    ExploreTopicStrip(
-                        topics = allResources.flatMap { it.sourceTags }.distinct().sorted()
-                            .map { it to sourceTagLabelDe(it) },
-                        selected = selectedTopic,
-                        onPick = { tag -> selectedTopic = if (selectedTopic == tag) null else tag }
-                    )
-                    ExploreFilterBlock(
-                        topicLabel = selectedTopic?.let { sourceTagLabelDe(it) },
-                        onClearTopic = { selectedTopic = null },
-                        sources = allResources.map { it.sourceName }.filter { it.isNotBlank() }.distinct().sorted(),
-                        selectedSource = selectedSource,
-                        onPickSource = { selectedSource = it },
-                        difficulty = selectedDifficulty,
-                        onPickDifficulty = { selectedDifficulty = it },
-                        duration = selectedDuration,
-                        onPickDuration = { selectedDuration = it }
-                    )
+                    // Primary level: the format tabs lead; topic and the secondary filters sit under them.
                     LazyRow(
                         modifier = Modifier.fillMaxWidth().fadeEndEdge().testTag("explore_section_index"),
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -380,6 +364,24 @@ fun ExploreScreen(
                             .fillMaxWidth()
                             .height(1.dp)
                             .background(palette.textPrimary.copy(alpha = 0.08f))
+                    )
+                    Spacer(Modifier.height(4.dp))
+                    ExploreTopicStrip(
+                        topics = allResources.flatMap { it.sourceTags }.distinct().sorted()
+                            .map { it to sourceTagLabelDe(it) },
+                        selected = selectedTopic,
+                        onPick = { tag -> selectedTopic = if (selectedTopic == tag) null else tag }
+                    )
+                    ExploreFilterBlock(
+                        topicLabel = selectedTopic?.let { sourceTagLabelDe(it) },
+                        onClearTopic = { selectedTopic = null },
+                        sources = allResources.map { it.sourceName }.filter { it.isNotBlank() }.distinct().sorted(),
+                        selectedSource = selectedSource,
+                        onPickSource = { selectedSource = it },
+                        difficulty = selectedDifficulty,
+                        onPickDifficulty = { selectedDifficulty = it },
+                        duration = selectedDuration,
+                        onPickDuration = { selectedDuration = it }
                     )
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
@@ -542,7 +544,7 @@ fun ExploreScreen(
                 if (forYou.isEmpty() && !state.isLoading) {
                     item(key = "for_you_empty") {
                         Text(
-                            "Zu deinen Themen gibt es gerade nichts Neues. Wähle im Profil weitere Themen oder lade neu.",
+                            "Zu deinen Themen gibt es gerade nichts Neues.",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.testTag("explore_for_you_empty")
@@ -568,31 +570,45 @@ fun ExploreScreen(
                     selectedDifficulty != null || selectedDuration != null
                 val isError = state.error != null
                 item {
-                    DsCard {
-                        DsStateView(
-                            // No error wording on screen (3 Dec 2026, Instinct, lane C): a failed
-                            // load reads as a calm offline note, never as a fault.
-                            kind = DsStateKind.EMPTY,
-                            title = when {
+                    Column(
+                        modifier = Modifier.fillMaxWidth().padding(vertical = DsSpace.xl).testTag("explore_empty_state"),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        // 6 Dec 2026 (worker 2): words plus one action, no card around it.
+                        Text(
+                            text = when {
                                 isError -> exploreOfflineTitle()
                                 hasActiveFilters -> "Keine Treffer"
                                 else -> "Noch keine Inhalte"
                             },
-                            body = when {
+                            style = com.example.ui.ds.daylightSerif(22.sp),
+                            color = palette.textPrimary
+                        )
+                        Text(
+                            text = when {
                                 isError -> exploreOfflineBody()
-                                hasActiveFilters -> "Für diese Auswahl gibt es keine passenden Beiträge. Entferne die Filter, um mehr zu entdecken."
-                                else -> "In dieser Kategorie ist gerade nichts verfügbar. Lade die Inhalte erneut."
+                                hasActiveFilters -> "Keine Beiträge für diese Auswahl."
+                                else -> "In dieser Kategorie ist gerade nichts verfügbar."
                             },
-                            actionLabel = if (hasActiveFilters && !isError) "Filter zurücksetzen" else "Erneut laden",
-                            onAction = {
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = palette.textSecondary
+                        )
+                        Spacer(Modifier.height(4.dp))
+                        com.example.ui.ds.AppButton(
+                            text = if (hasActiveFilters && !isError) "Filter zurücksetzen" else "Erneut laden",
+                            onClick = {
                                 if (hasActiveFilters && !isError) {
                                     selectedTopic = null
                                     selectedSource = null
                                     selectedDifficulty = null
                                     selectedDuration = null
                                     selectedTab = defaultExploreTab(allResources, completedUrls)
-                                } else onRefresh()
-                            }
+                                } else {
+                                    onRefresh()
+                                }
+                            },
+                            style = com.example.ui.ds.AppButtonStyle.Primary,
+                            tag = "explore_empty_action"
                         )
                     }
                 }
@@ -764,7 +780,7 @@ private fun ResourceStudyCard(
             // Real RSS audio for news/science feeds: play the live episode here,
             // with the publisher transcript when available and tappable words.
             resource.podcastFeedId?.takeIf { it.isNotBlank() }?.let { feedId ->
-                Text("ECHTES HÖRVERSTEHEN · LIVE-FEED", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
+                Text("ECHTES HÖRVERSTEHEN · LIVE-FEED", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = com.example.ui.ds.PaletteB.AccentVioletLight)
                 Spacer(Modifier.height(DsSpace.sm))
                 PodcastPlayerCard(
                     scrollableContent = false,
@@ -812,12 +828,12 @@ private fun ResourceStudyCard(
             }
 
             if (videoOutcome !is VideoTranscriptIngestion.StudyOutcome.Served) {
-            Text("LERNKARTE", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
+            Text("LERNKARTE", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = com.example.ui.ds.PaletteB.AccentVioletLight)
             Text(
                 if (resource.format == GermanResourceFormat.VIDEO)
-                    "Kein Transkript, nur eine Beschreibung. Tippe ein Wort an zum Übersetzen und Speichern."
+                    "Kein Transkript. Wörter der Beschreibung sind antippbar."
                 else
-                    "Kein Volltext, nur eine Beschreibung. Tippe ein Wort an zum Übersetzen und Speichern.",
+                    "Kein Volltext. Wörter der Beschreibung sind antippbar.",
                 style = MaterialTheme.typography.bodySmall,
                 color = palette.textSecondary
             )
@@ -827,19 +843,19 @@ private fun ResourceStudyCard(
                 TappableGermanText(text = resource.summaryDe, onWordTapped = tap)
                 resource.roleDe?.takeIf { it.isNotBlank() }?.let {
                     Spacer(Modifier.height(DsSpace.sm))
-                    Text("ROLLE", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
+                    Text("ROLLE", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = com.example.ui.ds.PaletteB.AccentVioletLight)
                     TappableGermanText(text = it, onWordTapped = tap)
                 }
                 resource.sessionUseDe?.takeIf { it.isNotBlank() }?.let {
                     Spacer(Modifier.height(DsSpace.sm))
-                    Text("IM SESSION EINSATZ", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.primaryAccent)
+                    Text("IM SESSION EINSATZ", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = com.example.ui.ds.PaletteB.AccentVioletLight)
                     TappableGermanText(text = it, onWordTapped = tap)
                 }
                 Spacer(Modifier.height(DsSpace.sm))
                 Text("ZUGANG: ${resource.accessNoteDe}", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
             }
             Spacer(Modifier.height(DsSpace.lg))
-            DsGlowButton(text = "Original öffnen (extern)", onClick = onOpenOriginal, mood = DsMood.PRIMARY)
+            com.example.ui.ds.AppButton(text = "Original öffnen (extern)", onClick = onOpenOriginal, style = com.example.ui.ds.AppButtonStyle.Primary, tag = "explore_open_original")
             Spacer(Modifier.height(DsSpace.lg))
         }
     }
@@ -879,9 +895,9 @@ private fun ExpressionEntry(
     ) {
         Box(
             modifier = Modifier
-                .width(4.dp)
+                .width(2.dp)
                 .fillMaxHeight()
-                .background(palette.primaryAccent, RoundedCornerShape(palette.visualStyle.trackRadiusDp.dp))
+                .background(com.example.ui.ds.PaletteB.AccentViolet)
         )
         Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
             Text(
