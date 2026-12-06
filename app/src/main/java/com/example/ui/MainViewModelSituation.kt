@@ -1,11 +1,16 @@
 package com.example.ui
 
-import com.example.domain.model.userFacingGerman
 import androidx.lifecycle.viewModelScope
+import com.example.ai.AiCallState
+import com.example.ai.AiFailure
 import com.example.domain.model.C1Pillar
 import com.example.domain.model.ContextTrack
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
+
+/** Situation-speaking evaluation; outcome comes from the shared [AiCallState] wrapper (Track F). */
+private const val SITUATION_UNAVAILABLE_DE =
+    "Das hat gerade nicht geklappt. Versuch es gleich nochmal."
 
 internal fun MainViewModel.evaluateSituationReplyImpl(
         scenarioTitle: String,
@@ -15,7 +20,8 @@ internal fun MainViewModel.evaluateSituationReplyImpl(
         pillar: C1Pillar
     ) {
         if (userReply.isBlank()) {
-            _situationEvalState.value = SituationEvalUiState.Error("Bitte gib zuerst eine Antwort ein.")
+            _situationEvalState.value =
+                SituationEvalUiState.Error(AiFailure.inputRejected("Bitte gib zuerst eine Antwort ein."))
             return
         }
         val requestId = ++situationEvalRequestId
@@ -24,49 +30,49 @@ internal fun MainViewModel.evaluateSituationReplyImpl(
         launchGuarded {
             _situationEvalState.value = SituationEvalUiState.Loading
             try {
-                val result = geminiService.evaluateSituationTurn(
-                    scenarioTitle = scenarioTitle,
-                    partnerPrompt = partnerPrompt,
-                    objective = objective,
-                    userReply = normalizedReply,
-                    contextTrackLabel = trackLabel
-                )
-                result.fold(
-                    onSuccess = { feedback ->
+                when (val outcome = geminiService.runCall(SITUATION_UNAVAILABLE_DE) {
+                    geminiService.evaluateSituationTurn(
+                        scenarioTitle = scenarioTitle,
+                        partnerPrompt = partnerPrompt,
+                        objective = objective,
+                        userReply = normalizedReply,
+                        contextTrackLabel = trackLabel
+                    )
+                }) {
+                    is AiCallState.Success -> {
                         diagnosticController.recordSituationEvaluation(
                             scenarioTitle = scenarioTitle,
                             userReply = normalizedReply,
-                            feedback = feedback,
+                            feedback = outcome.value,
                             pillar = pillar
                         )
                         if (requestId == situationEvalRequestId) {
-                            _situationEvalState.value = SituationEvalUiState.Success(feedback)
+                            _situationEvalState.value = SituationEvalUiState.Success(outcome.value)
                         }
-                    },
-                    onFailure = { error ->
-                        if (error is CancellationException) throw error
+                    }
+
+                    is AiCallState.Error -> {
                         diagnosticController.recordInvalidEvaluation(
                             observationId = "situation_failure_${scenarioTitle.hashCode()}_${System.currentTimeMillis()}",
                             taskType = "SITUATION_SPEAKING",
                             itemVersion = scenarioTitle,
                             pillar = pillar,
                             promptId = scenarioTitle,
-                            rawFailure = error.localizedMessage ?: "AI assessment failed"
+                            rawFailure = outcome.failure.technicalDetail ?: "AI assessment failed"
                         )
                         if (requestId == situationEvalRequestId) {
-                            _situationEvalState.value = SituationEvalUiState.Error(
-                                error.userFacingGerman("Das hat gerade nicht geklappt. Versuch es gleich nochmal.")
-                            )
+                            _situationEvalState.value = SituationEvalUiState.Error(outcome.failure)
                         }
                     }
-                )
+
+                    AiCallState.Loading -> Unit
+                }
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (error: Exception) {
                 if (requestId == situationEvalRequestId) {
-                    _situationEvalState.value = SituationEvalUiState.Error(
-                        error.userFacingGerman("Das hat gerade nicht geklappt. Versuch es gleich nochmal.")
-                    )
+                    _situationEvalState.value =
+                        SituationEvalUiState.Error(AiFailure.from(error, SITUATION_UNAVAILABLE_DE))
                 }
             }
         }

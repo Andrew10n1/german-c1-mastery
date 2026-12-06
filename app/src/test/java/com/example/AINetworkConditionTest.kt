@@ -1,12 +1,21 @@
 package com.example
 
 import com.example.ai.AIRequest
+import com.example.ai.AdaptiveGeminiJsonClient
+import com.example.ai.AiCallState
+import com.example.ai.AiFailureKind
 import com.example.ai.GeminiAIProvider
+import com.example.ai.GeminiC1Service
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 import java.io.IOException
 
 /**
@@ -16,6 +25,8 @@ import java.io.IOException
  * real network is touched. Live-call sanity checks against the real endpoint
  * are a separate manual pass, not part of the unit suite.
  */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
 class AINetworkConditionTest {
 
     @Test
@@ -147,5 +158,136 @@ class AINetworkConditionTest {
             exception.message.orEmpty().contains("2 attempts") &&
                 exception.message.orEmpty().contains("100 ms")
         )
+    }
+
+    // ---------------------------------------------------------------
+    // Track F (6 Dec 2026): every Gemini-backed surface takes its outcome
+    // from the shared AiCallState wrapper. A failed call must surface as an
+    // honest error state with real German text — never as fabricated
+    // guidance, a stuck spinner or silently swallowed content.
+    // ---------------------------------------------------------------
+
+    private fun serviceWith(client: AdaptiveGeminiJsonClient) = GeminiC1Service(client)
+
+    private val coachUnavailableDe =
+        "Der KI-Coach ist gerade nicht erreichbar. Versuch es gleich nochmal."
+    private val speakingUnavailableDe =
+        "Das hat gerade nicht geklappt. Versuch es gleich nochmal."
+
+    @Test
+    fun `coach naturalness failure surfaces an honest error state instead of guidance`() = runTest {
+        val service = serviceWith(AdaptiveGeminiJsonClient { throw IOException("connection reset") })
+
+        val state = service.runCall(coachUnavailableDe) {
+            service.coachNaturalness(
+                utterance = "Ich würde sagen, dass der Prozess optimiert werden muss.",
+                contextDe = "Bewerbungsgespräch",
+                diagnosticBriefing = ""
+            )
+        }
+
+        assertTrue("coach failure must not become a success: $state", state is AiCallState.Error)
+        val failure = (state as AiCallState.Error).failure
+        assertEquals(AiFailureKind.UNAVAILABLE, failure.kind)
+        assertEquals(coachUnavailableDe, failure.messageDe)
+        assertTrue("a failed coach call stays retryable", failure.retryable)
+        assertTrue(
+            "technical exception text must not leak to the learner, was: ${failure.messageDe}",
+            !failure.messageDe.contains("connection reset") && !failure.messageDe.contains("Exception")
+        )
+        assertTrue(
+            "the raw cause stays available for the diagnostics journal",
+            failure.technicalDetail.orEmpty().contains("connection reset")
+        )
+    }
+
+    @Test
+    fun `situation speaking failure surfaces an honest error state instead of feedback`() = runTest {
+        val service = serviceWith(AdaptiveGeminiJsonClient { throw IOException("timeout talking to provider") })
+
+        val state = service.runCall(speakingUnavailableDe) {
+            service.evaluateSituationTurn(
+                scenarioTitle = "Gehaltsverhandlung",
+                partnerPrompt = "Was stellen Sie sich vor?",
+                objective = "Eine begründete Forderung nennen",
+                userReply = "Ich stelle mir ein Gehalt im oberen Bereich der Bandbreite vor.",
+                contextTrackLabel = "Arbeit"
+            )
+        }
+
+        assertTrue("situation failure must not become a success: $state", state is AiCallState.Error)
+        val failure = (state as AiCallState.Error).failure
+        assertEquals(speakingUnavailableDe, failure.messageDe)
+        assertTrue(failure.retryable)
+    }
+
+    @Test
+    fun `spontaneous speaking failure surfaces an honest error state instead of an evaluation`() = runTest {
+        val service = serviceWith(AdaptiveGeminiJsonClient { throw IOException("no route to host") })
+
+        val state = service.runCall(speakingUnavailableDe) {
+            service.evaluateSpontaneousCounterpart(
+                exerciseTitle = "Widerspruch formulieren",
+                subRegister = "formell",
+                speakingPrompt = "Widersprechen Sie höflich.",
+                interactionTwist = "Die Gegenseite bleibt hartnäckig.",
+                userReply = "Ich sehe das anders, und zwar aus folgendem Grund."
+            )
+        }
+
+        assertTrue("spontaneous failure must not become a success: $state", state is AiCallState.Error)
+        val failure = (state as AiCallState.Error).failure
+        assertEquals(speakingUnavailableDe, failure.messageDe)
+        assertFalse("an error state carries no evaluation payload", failure.messageDe.isBlank())
+    }
+
+    @Test
+    fun `unusable model output is rejected honestly instead of scored`() = runTest {
+        // The provider answers, but the payload has none of the required
+        // fields: this must end as OUTPUT_REJECTED, not as a zero score.
+        val service = serviceWith(AdaptiveGeminiJsonClient { "{}" })
+
+        val state = service.runCall(speakingUnavailableDe) {
+            service.evaluateSituationTurn(
+                scenarioTitle = "Gehaltsverhandlung",
+                partnerPrompt = "Was stellen Sie sich vor?",
+                objective = "Eine begründete Forderung nennen",
+                userReply = "Ich stelle mir ein Gehalt im oberen Bereich der Bandbreite vor.",
+                contextTrackLabel = "Arbeit"
+            )
+        }
+
+        assertTrue("malformed output must not be scored: $state", state is AiCallState.Error)
+        assertEquals(AiFailureKind.OUTPUT_REJECTED, (state as AiCallState.Error).failure.kind)
+        assertEquals(
+            com.example.ai.AiFailure.REJECTED_MESSAGE_DE,
+            state.failure.messageDe
+        )
+    }
+
+    @Test
+    fun `a timed out call maps to the timeout state, not to unavailable`() = runTest {
+        val service = serviceWith(AdaptiveGeminiJsonClient { throw IOException("irrelevant") })
+
+        // A real timeout: virtual time jumps past the budget inside runTest.
+        val state = service.runCall<Unit>(speakingUnavailableDe) {
+            kotlinx.coroutines.withTimeout(1) { kotlinx.coroutines.delay(1_000) }
+            Result.success(Unit)
+        }
+
+        assertTrue("timeout must be an error state: $state", state is AiCallState.Error)
+        assertEquals(AiFailureKind.TIMEOUT, (state as AiCallState.Error).failure.kind)
+        assertEquals(com.example.ai.AiFailure.TIMEOUT_MESSAGE_DE, state.failure.messageDe)
+    }
+
+    @Test
+    fun `cancellation is rethrown so a superseded request never renders as an error`() {
+        val service = serviceWith(AdaptiveGeminiJsonClient { throw IOException("irrelevant") })
+
+        assertThrows(CancellationException::class.java) {
+            kotlinx.coroutines.runBlocking {
+                service.runCall<Unit>(speakingUnavailableDe) { throw CancellationException("superseded") }
+            }
+        }
     }
 }

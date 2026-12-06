@@ -50,11 +50,11 @@ class VocabWordCardsTest {
         render(ratings)
         // Recall phase: the prompt shows, the answer and the rating row do not.
         compose.onNodeWithText("eine Untersuchung durchführen").assertIsDisplayed()
-        compose.onNodeWithTag("vocab_gloss").assertDoesNotExist()
+        compose.onNodeWithTag("vocab_gloss", useUnmergedTree = true).assertDoesNotExist()
         compose.onNodeWithTag("vocab_rate_known").assertDoesNotExist()
         // Reveal: the gloss appears with the self-rating row.
         compose.onNodeWithTag("vocab_reveal").performClick()
-        compose.onNodeWithTag("vocab_gloss").assertIsDisplayed()
+        compose.onNodeWithTag("vocab_gloss", useUnmergedTree = true).assertIsDisplayed()
         // Rating "Gewusst": the host callback gets (word, 3) and the deck advances.
         compose.onNodeWithTag("vocab_rate_known").performClick()
         compose.runOnIdle { assertEquals(listOf("eine Untersuchung durchführen" to 3), ratings) }
