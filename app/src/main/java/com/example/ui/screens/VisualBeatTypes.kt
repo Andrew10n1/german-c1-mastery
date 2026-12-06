@@ -13,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -41,10 +42,15 @@ enum class VisualBeatType {
     VISUAL_PRODUCTION,  // Speaking/writing production
     VISUAL_SITUATION,   // Mediation/transfer situations
     VISUAL_MEDIA,       // Native media immersion
-    VISUAL_TRANSFER     // Delayed transfer recall
+    VISUAL_TRANSFER,    // Delayed transfer recall
+    UNKNOWN             // Beat type this build does not recognize: honest card, Viewed only
 }
 
-fun resolveVisualBeatType(beat: DailySessionBeat): VisualBeatType = when (beat.beatType) {
+// TRACK B (6 Dec 2026, worker 3): every current DailyBeatType is mapped explicitly.
+// The else is the honest fallback for a FUTURE value this build does not know yet —
+// never a silent lesson renderer (the old else -> VISUAL_LESSON showed the wrong card
+// and let the step count as practised reading).
+private fun visualBeatTypeFor(type: DailyBeatType): VisualBeatType = when (type) {
     DailyBeatType.TEXTBOOK_VISUAL_BLUEPRINT -> VisualBeatType.VISUAL_LESSON
     DailyBeatType.BLIND_LISTENING_SCENE -> VisualBeatType.VISUAL_STORY
     DailyBeatType.SRS_VOCAB_BURST -> VisualBeatType.VISUAL_MEMORY
@@ -54,8 +60,19 @@ fun resolveVisualBeatType(beat: DailySessionBeat): VisualBeatType = when (beat.b
     DailyBeatType.NATIVE_MEDIA_IMMERSION -> VisualBeatType.VISUAL_MEDIA
     DailyBeatType.ADAPTIVE_PROBE_BURST -> VisualBeatType.VISUAL_LESSON
     DailyBeatType.SPONTANEOUS_SPEAKING -> VisualBeatType.VISUAL_PRODUCTION
-    else -> VisualBeatType.VISUAL_LESSON
+    else -> VisualBeatType.UNKNOWN
 }
+
+fun resolveVisualBeatType(beat: DailySessionBeat): VisualBeatType = visualBeatTypeFor(beat.beatType)
+
+/**
+ * TRACK B: resolve a raw beat-type name (payload strings, stored values). Exact enum
+ * names only — a legacy marker, a typo or a future type is UNKNOWN, never a guessed
+ * renderer.
+ */
+fun visualBeatTypeForRawName(raw: String): VisualBeatType =
+    DailyBeatType.entries.firstOrNull { it.name == raw }?.let { visualBeatTypeFor(it) }
+        ?: VisualBeatType.UNKNOWN
 
 /**
  * Content gate: does this beat have anything renderable? Fresh installs and
@@ -74,7 +91,15 @@ internal fun beatHasRenderableContent(beat: DailySessionBeat, moduleAvailable: B
         VisualBeatType.VISUAL_SITUATION ->
             beat.personalizedExercise != null || beat.mediationScenario != null || beat.adaptiveProductionPrompts.isNotEmpty()
         VisualBeatType.VISUAL_MEDIA -> beat.authenticListeningMission != null || beat.mediaMission != null
-        VisualBeatType.VISUAL_TRANSFER -> true
+        // TRACK B (6 Dec 2026, worker 3): the recall card needs a real scenario/question.
+        // A repo unit feeds the pilot flow; an authored promptDe feeds the recall card.
+        // Neither = nothing to recall against, so the step is honestly unavailable
+        // instead of a generic placeholder prompt.
+        VisualBeatType.VISUAL_TRANSFER ->
+            beat.repoUnit != null || !beat.personalizedExercise?.promptDe.isNullOrBlank()
+        // The dispatch owns the honest unknown-type card; routing UNKNOWN through the
+        // "contents are still loading" empty card would lie about why the step is blank.
+        VisualBeatType.UNKNOWN -> true
     }
 
 /**
@@ -107,6 +132,8 @@ internal fun beatHasPracticeInteraction(beat: DailySessionBeat): Boolean =
         // Worker 1's recall card (6 Dec 2026): typed response plus self-check is the
         // Practised interaction every TRANSFER beat now carries.
         VisualBeatType.VISUAL_TRANSFER -> true
+        // TRACK B: an unrecognized beat type has no interaction to practise.
+        VisualBeatType.UNKNOWN -> false
     }
 
 /**
@@ -129,6 +156,55 @@ internal fun iconForEmptyBeat(beat: DailySessionBeat): AppIcon = when (resolveVi
     VisualBeatType.VISUAL_SITUATION -> AppIcon.CONVERSATION
     VisualBeatType.VISUAL_MEDIA -> AppIcon.LISTENING
     VisualBeatType.VISUAL_TRANSFER -> AppIcon.TRANSFER
+    VisualBeatType.UNKNOWN -> AppIcon.TRANSFER
+}
+
+/**
+ * TRACK B (6 Dec 2026, worker 3): honest state for a beat whose type this build does
+ * not recognize (a future or unparsable beat type). Never the wrong renderer, never a
+ * silent lesson. The primary action runs the session's own skip path: the step counts
+ * as Viewed and records no practice evidence (DiagnosticController ignores beat-type
+ * names it cannot recognize).
+ */
+@Composable
+internal fun VisualBeatUnknownCard(beat: DailySessionBeat, pillarColor: Color, onSkipStep: (() -> Unit)? = null) {
+    val palette = LocalVibePalette.current
+    Surface(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = DsSpace.lg, vertical = DsSpace.md),
+        shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
+        color = palette.imprintStageBg,
+        border = null
+    ) {
+        Column(
+            modifier = Modifier.padding(DsSpace.xxl),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(DsSpace.md)
+        ) {
+            Text(
+                text = "Diesen Schritttyp kennt diese App-Version nicht",
+                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                color = palette.imprintStageText,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.testTag("beat_unknown_title")
+            )
+            Text(
+                text = "Überspringen zählt als angesehen, nicht als geübt.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = palette.textSecondary,
+                textAlign = TextAlign.Center
+            )
+            if (onSkipStep != null) {
+                com.example.ui.ds.AppButton(
+                    text = "Weiter zum nächsten Schritt",
+                    onClick = onSkipStep,
+                    fullWidth = false,
+                    tag = "beat_unknown_advance"
+                )
+            }
+        }
+    }
 }
 
 @Composable

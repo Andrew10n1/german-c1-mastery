@@ -2495,6 +2495,16 @@ class DiagnosticController(
         if (beatType == "VISUAL_COMPLETE") {
             return
         }
+        // TRACK B (6 Dec 2026, worker 3): practice evidence only for a beat type this
+        // build recognizes — a current DailyBeatType name or one of the three legacy
+        // flag markers below. Anything else (a future type, a typo, an unparsable
+        // payload name) describes a step we cannot identify: it is Viewed and must
+        // write no progress, mastery or daily-activity evidence.
+        val recognizedBeatType = DailyBeatType.entries.any { it.name == beatType } ||
+            beatType == "BLIND_LISTEN" || beatType == "SPONTANEOUS_SPEAK" || beatType == "TRANSFER"
+        if (!recognizedBeatType) {
+            return
+        }
         val now = System.currentTimeMillis()
         val ex = curriculum.getPersonalizedExerciseById(exerciseId) ?: return
         val existing = dao.getRepoUnitProgressById(exerciseId)
