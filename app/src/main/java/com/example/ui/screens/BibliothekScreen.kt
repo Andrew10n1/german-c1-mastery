@@ -568,18 +568,18 @@ private fun BibliothekEmptyPanel(
     }
 }
 
-/** Short German date for library rows (6 Dec 2026, worker 3, item 3), e.g. "6.12.2026". */
+/** Short German date for library rows (6 Dec 2026, worker 3, item 3), e.g. "6.12.2026".
+ *  API-24-safe (NewApi lint): java.util.Date + SimpleDateFormat, not java.time (needs 26). */
 internal fun libraryShortDate(epochMillis: Long): String =
-    java.time.Instant.ofEpochMilli(epochMillis)
-        .atZone(java.time.ZoneId.systemDefault())
-        .toLocalDate()
-        .format(java.time.format.DateTimeFormatter.ofPattern("d.M.yyyy"))
+    java.text.SimpleDateFormat("d.M.yyyy", java.util.Locale.GERMANY)
+        .format(java.util.Date(epochMillis))
 
-/** "28.11.2026" from an ISO date or datetime string; the raw string when it is not ISO. */
+/** "28.11.2026" from an ISO date or datetime string; the raw string when it is not ISO.
+ *  API-24-safe: parses the leading yyyy-MM-dd segment textually instead of java.time. */
 internal fun libraryPublishedLabel(publishedAt: String): String {
-    val date = runCatching { java.time.OffsetDateTime.parse(publishedAt).toLocalDate() }.getOrNull()
-        ?: runCatching { java.time.LocalDate.parse(publishedAt) }.getOrNull()
-    return date?.format(java.time.format.DateTimeFormatter.ofPattern("d.M.yyyy")) ?: publishedAt
+    val m = Regex("^(\\d{4})-(\\d{2})-(\\d{2})").find(publishedAt) ?: return publishedAt
+    val (y, mo, d) = m.destructured
+    return "${d.toInt()}.${mo.toInt()}.$y"
 }
 
 @Composable
