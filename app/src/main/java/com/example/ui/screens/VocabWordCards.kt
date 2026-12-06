@@ -76,7 +76,6 @@ fun VocabWordCards(
         Column(
             Modifier
                 .fillMaxWidth()
-                .clickable { onSpeak(word.phrase) }
                 .padding(vertical = 8.dp)
                 .testTag("vocab_word_card"),
             verticalArrangement = Arrangement.spacedBy(14.dp),
@@ -84,8 +83,12 @@ fun VocabWordCards(
         ) {
             // 6 Dec 2026 (worker 2, owner direction): the drawn sun-and-hills scene is
             // retired (no discs, no decorative scenes) — the word itself is the visual.
+            // rc-7 fix (worker 3): the speak-tap target is the phrase alone. When the
+            // whole card Column was clickable, its merged semantics swallowed the gloss
+            // node (exists but never displayed) and a tap on the gloss fired TTS.
             Text(
                 word.phrase,
+                modifier = Modifier.clickable { onSpeak(word.phrase) },
                 style = TextStyle(fontFamily = InstrumentSerifFamily, fontSize = 34.sp, lineHeight = 40.sp, color = DaylightColors.Ivory, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
             )
             if (!revealed && word.gloss != null) {
