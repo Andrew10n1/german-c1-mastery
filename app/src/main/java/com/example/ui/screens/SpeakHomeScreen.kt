@@ -1351,8 +1351,11 @@ private fun ListeningCard(
                 // invented proficiency score, and the count behind it lives
                 // inside NativeShadowingCard (not this lane's file). The
                 // move-1 numbers lane owns converting it to a count.
+                // 6 Dec 2026 (Instinct, H3 UI): the "keine Aussprachebewertung"
+                // suffix was stale since H2 — the card shows a labelled,
+                // model-estimated pronunciation check when alignment exists.
                 Text(
-                    "Textabdeckung $coverage% · keine Aussprachebewertung",
+                    "Textabdeckung $coverage%",
                     style = MaterialTheme.typography.labelSmall,
                     color = com.example.ui.ds.SkillAccent.Sprechen.glow
                 )
