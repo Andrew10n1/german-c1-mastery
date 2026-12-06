@@ -23,7 +23,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.border
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -85,15 +84,7 @@ internal fun ExploreHero(
                 )
             )
         )
-        Box(
-            modifier = Modifier.matchParentSize().background(
-                Brush.radialGradient(
-                    colors = listOf(com.example.ui.ds.PaletteB.BgTop.copy(alpha = 0.55f), Color.Transparent),
-                    center = androidx.compose.ui.geometry.Offset(Float.POSITIVE_INFINITY, 0f),
-                    radius = 900f
-                )
-            )
-        )
+        // 6 Dec 2026 (worker 3): the radial corner wash is removed (reference spec: flat fields).
         Text(
             text = "ENTDECKEN",
             style = DaylightLabel,

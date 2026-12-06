@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.widthIn
@@ -24,11 +25,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.testTag
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
@@ -128,7 +125,7 @@ fun CoachDebriefScreen(
         val ivory = DaylightColors.Ivory
         val best = current.skillScores.maxByOrNull { it.value }
 
-        // The reward moment: one big drawn ring, the best score inside.
+        // The reward moment: the best score large in serif over one flat bar (no ring, spec).
         Column(
             modifier = Modifier.fillMaxWidth().testTag("debrief_hero"),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -195,7 +192,7 @@ fun CoachDebriefScreen(
             )
         }
 
-        // Skill coverage as three drawn arcs - no bars, no header.
+        // Skill coverage as flat bars - one per skill, no header.
         if (current.skillScores.isNotEmpty()) {
             val entries = current.skillScores.entries.sortedByDescending { it.value }
             val top = entries.maxOf { it.value }
@@ -334,35 +331,34 @@ fun CoachDebriefScreen(
     }
 }
 
-/** The reward ring: violet sweep on a quiet ivory track, the score in serif inside.
- *  [fraction] is a plain float so a motion pass can animate the sweep in place. */
+/** The reward figure: the best score in large serif over one flat progress bar.
+ *  6 Dec 2026 (worker 3): the drawn ring is gone (reference spec: no rings or arcs;
+ *  Fortschritt deleted MiniRing under the same rule). [fraction] stays a plain float. */
 @Composable
 private fun ScoreRing(fraction: Float, centerText: String, caption: String) {
     val track = DaylightColors.Ivory.copy(alpha = 0.10f)
     val sweep = PaletteB.PrimaryFill  // 3 Dec 2026, Instinct (lane A): ember banned, PaletteB violet
-    Box(contentAlignment = Alignment.Center) {
-        Canvas(modifier = Modifier.size(184.dp)) {
-            val stroke = 5.dp.toPx()
-            val diameter = size.minDimension - stroke
-            val topLeft = Offset((size.width - diameter) / 2f, (size.height - diameter) / 2f)
-            val arcSize = Size(diameter, diameter)
-            val style = Stroke(width = stroke, cap = StrokeCap.Round)
-            drawArc(track, -90f, 360f, false, topLeft, arcSize, style = style)
-            drawArc(sweep, -90f, 360f * fraction, false, topLeft, arcSize, style = style)
-        }
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(centerText, style = com.example.ui.ds.daylightSerif(34.sp), color = DaylightColors.Ivory)
-            Text(
-                caption.uppercase(),
-                style = com.example.ui.ds.DaylightLabel,
-                color = DaylightColors.Ivory.copy(alpha = 0.72f),
-                maxLines = 1
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(centerText, style = com.example.ui.ds.daylightSerif(56.sp), color = DaylightColors.Ivory)
+        Text(
+            caption.uppercase(),
+            style = com.example.ui.ds.DaylightLabel,
+            color = DaylightColors.Ivory.copy(alpha = 0.72f),
+            maxLines = 1
+        )
+        Spacer(Modifier.height(DsSpace.sm))
+        Box(
+            Modifier.width(184.dp).height(4.dp).clip(RoundedCornerShape(2.dp)).background(track)
+        ) {
+            Box(
+                Modifier.fillMaxWidth(fraction.coerceIn(0f, 1f)).fillMaxHeight().background(sweep)
             )
         }
     }
 }
 
-/** One skill as a small drawn arc with its score inside and the skill name under. */
+/** One skill as a flat bar: score above, bar in the middle, skill name under.
+ *  6 Dec 2026 (worker 3): the drawn arc is gone (reference spec: no rings or arcs). */
 @Composable
 private fun SkillArc(
     fraction: Float,
@@ -374,21 +370,18 @@ private fun SkillArc(
     val track = DaylightColors.Ivory.copy(alpha = 0.10f)
     val fill = if (highlight) PaletteB.PrimaryFill else DaylightColors.Ivory.copy(alpha = 0.55f)
     Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
-        Box(contentAlignment = Alignment.Center) {
-            Canvas(modifier = Modifier.size(72.dp)) {
-                val stroke = 6.dp.toPx()
-                val diameter = size.minDimension - stroke
-                val topLeft = Offset((size.width - diameter) / 2f, (size.height - diameter) / 2f)
-                val arcSize = Size(diameter, diameter)
-                val style = Stroke(width = stroke, cap = StrokeCap.Round)
-                drawArc(track, -90f, 360f, false, topLeft, arcSize, style = style)
-                drawArc(fill, -90f, 360f * fraction, false, topLeft, arcSize, style = style)
-            }
-            Text(
-                label,
-                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                color = DaylightColors.Ivory,
-                maxLines = 1
+        Text(
+            label,
+            style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
+            color = DaylightColors.Ivory,
+            maxLines = 1
+        )
+        Spacer(Modifier.height(DsSpace.xs))
+        Box(
+            Modifier.fillMaxWidth().height(4.dp).clip(RoundedCornerShape(2.dp)).background(track)
+        ) {
+            Box(
+                Modifier.fillMaxWidth(fraction.coerceIn(0f, 1f)).fillMaxHeight().background(fill)
             )
         }
         Spacer(Modifier.height(DsSpace.xs))

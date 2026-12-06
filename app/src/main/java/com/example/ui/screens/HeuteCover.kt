@@ -233,14 +233,9 @@ internal fun HeuteCover(
         // 6 Dec 2026 (worker 3): the skill pill row under the masthead is removed. It repeated the
         // segmented progress + step label in the card below (the same four lights twice), clipped
         // SCHREIBEN at 390dp and left a dead band over the photo (render redesign_home_real_fresh_390).
-        DawnArcScene(
-            modifier = Modifier.offset(y = 190.dp).fillMaxWidth().height(if (coverHeight < 700.dp) 200.dp else 280.dp),
-            litSteps = if (nextIndex < 0) 4 else nextIndex + 1,
-            backdrop = false,
-            // Compact phones: the sun disc sat on the HAMBURG label (render 320dp), so it is hidden there.
-            showSun = false, // the hairline horizon floated mid-photo without purpose (5 Dec 2026 render)
-            quiet = true
-        )
+        // 6 Dec 2026 (worker 3): the DawnArcScene overlay is removed. Even in quiet mode it drew a
+        // radial violet/teal glow over the photo (reference spec: no glows); the photo and its scrim
+        // carry the cover on their own.
         // 3 Dec 2026 (lane I): bottom-anchored cluster — location, headline and the glass
         // CTA card flow upward from the bottom edge, so the start button stays visible when
         // the cover is viewport-capped on small phones.
