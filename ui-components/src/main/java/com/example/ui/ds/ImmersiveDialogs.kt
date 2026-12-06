@@ -53,9 +53,9 @@ fun ImmersiveDialog(
 ) {
     Dialog(onDismissRequest = onDismiss) {
         Column(
-            Modifier.fillMaxWidth().testTag(tag).clip(RoundedCornerShape(32.dp)).background(Immersive.Sheet).padding(24.dp)
+            Modifier.fillMaxWidth().testTag(tag).clip(RoundedCornerShape(16.dp)).background(Immersive.Surface2).padding(24.dp)
         ) {
-            Text(title, style = daylightSerif(28.sp).copy(fontWeight = FontWeight.Black, lineHeight = 32.sp), color = Color.White)
+            Text(title, style = daylightSerif(22.sp, lineHeightEm = 1.27f), color = Color.White)
             Spacer(Modifier.height(14.dp))
             Column(Modifier) { content() }
             if (confirmText != null && onConfirm != null) {
@@ -82,16 +82,16 @@ fun DialogText(text: String, modifier: Modifier = Modifier) {
 fun ImmersiveModalSheet(title: String?, onDismiss: () -> Unit, tag: String, content: @Composable () -> Unit) {
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        containerColor = Immersive.Sheet,
+        containerColor = Immersive.Surface2,
         contentColor = Color.White,
-        shape = RoundedCornerShape(topStart = 34.dp, topEnd = 34.dp),
+        shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp),
         dragHandle = {
             Box(Modifier.padding(top = 12.dp, bottom = 6.dp).width(44.dp).height(5.dp).clip(RoundedCornerShape(3.dp)).background(Color.White.copy(alpha = 0.25f)))
         }
     ) {
         Column(Modifier.fillMaxWidth().testTag(tag).padding(horizontal = 24.dp).padding(bottom = 28.dp)) {
             if (title != null) {
-                Text(title, style = daylightSerif(26.sp).copy(fontWeight = FontWeight.Bold), color = Color.White)
+                Text(title, style = daylightSerif(22.sp, lineHeightEm = 1.27f), color = Color.White)
                 Spacer(Modifier.height(14.dp))
             }
             content()
@@ -103,15 +103,14 @@ fun ImmersiveModalSheet(title: String?, onDismiss: () -> Unit, tag: String, cont
 @Composable
 fun ImmersiveMenuRow(label: String, onClick: () -> Unit, tag: String, icon: ImageVector? = null, detail: String? = null, accent: SkillAccent = SkillAccent.Lesen) {
     Row(
-        Modifier.fillMaxWidth().testTag(tag).clip(RoundedCornerShape(22.dp)).background(Immersive.Glass)
+        Modifier.fillMaxWidth().testTag(tag).clip(RoundedCornerShape(12.dp)).background(Immersive.Surface1)
             .pressScale(onClick).heightIn(min = 64.dp).padding(horizontal = 16.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (icon != null) {
-            Box(Modifier.size(40.dp).clip(CircleShape).background(accent.bright.copy(alpha = 0.35f)), contentAlignment = Alignment.Center) {
-                Icon(icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(22.dp))
-            }
-            Spacer(Modifier.width(14.dp))
+            // Spec 6: leading 20dp monochrome icon, no circle, no tile.
+            Icon(icon, contentDescription = null, tint = Color.White.copy(alpha = 0.64f), modifier = Modifier.size(20.dp))
+            Spacer(Modifier.width(16.dp))
         }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(label, style = DlgBody.copy(fontWeight = FontWeight.SemiBold, fontSize = 17.sp), color = Color.White)

@@ -255,8 +255,8 @@ private fun ArticleOpeningStage(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .fillMaxWidth()
-                .height(3.dp)
-                .background(androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(palette.primaryAccent, palette.heroSecondaryAccent)))
+                .height(2.dp)
+                .background(palette.primaryAccent.copy(alpha = 0.8f))
         )
     }
 }

@@ -133,7 +133,7 @@ fun AiContentReportDialog(onDismiss: () -> Unit) {
                     onValueChange = { note = it },
                     label = { Text("Hinweis (optional)") },
                     maxLines = 3,
-                    shape = RoundedCornerShape(20.dp),
+                    shape = RoundedCornerShape(12.dp),
                     colors = TextFieldDefaults.colors(
                         focusedContainerColor = Immersive.Glass,
                         unfocusedContainerColor = Immersive.Glass,
@@ -166,19 +166,19 @@ private fun ReportLabel(text: String) {
     Spacer(Modifier.height(8.dp))
 }
 
-/** Glass chip; selected = white pill with ink text. 48dp touch target, no outline. */
+/** Chip; selected = violet 16% fill with violet text (spec 5). 48dp touch target, no outline. */
 @Composable
 private fun ReportChip(label: String, selected: Boolean, onClick: () -> Unit) {
     Box(
         Modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(24.dp))
-            .background(if (selected) Color.White else Immersive.Glass)
+            .background(if (selected) Immersive.Violet.copy(alpha = 0.16f) else Immersive.Surface2)
             .pressScale(onClick).padding(horizontal = 16.dp),
         contentAlignment = Alignment.CenterStart
     ) {
         Text(
             text = label,
             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold, fontSize = 15.sp),
-            color = if (selected) Immersive.Ink else Color.White,
+            color = if (selected) Color(0xFFB4A9FA) else Color.White,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )

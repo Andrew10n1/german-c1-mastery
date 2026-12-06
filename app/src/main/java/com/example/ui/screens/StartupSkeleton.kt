@@ -64,12 +64,12 @@ fun AppStartupSkeleton(modifier: Modifier = Modifier, onRetry: (() -> Unit)? = n
     Column(
         verticalArrangement = Arrangement.spacedBy(16.dp),
         modifier = modifier.fillMaxSize()
-            .background(Brush.verticalGradient(listOf(accent.deep.copy(alpha = 0.9f), Immersive.Base), endY = 1400f))
+            .background(Immersive.Base)
             .padding(22.dp).testTag("startup_skeleton")
     ) {
         Bar(0.4f, 14.dp)
         Bar(0.75f, 32.dp)
-        Bar(1f, 180.dp, radius = 28.dp)
+        Bar(1f, 180.dp, radius = 16.dp)
         repeat(3) { Bar(1f, 64.dp, radius = 24.dp) }
         if (slow && onRetry != null) {
             Text(
