@@ -29,7 +29,11 @@ data class SrsSchedulingConfig(
      * probability and defer cards below this recall floor to the end.
      * NULL = off; the sweep's 0.7 is the default, still a config parameter.
      */
-    val shortSessionRecallFloor: Float? = 0.7f
+    val shortSessionRecallFloor: Float? = 0.7f,
+    /** FSRS weights (7 Dec 2026): defaults, or fitted by [FsrsPersonalizer] from the learner's own log. */
+    val weights: FsrsWeights = FsrsWeights.DEFAULT,
+    /** Called after each vocabulary review so the personalisation log can grow (null = off). */
+    val reviewObserver: ((cardId: String, timeMs: Long, grade: Int) -> Unit)? = null
 )
 
 object VocabularySrsRollout {
@@ -77,7 +81,8 @@ object VocabularySrsRollout {
         prev: SrsCardStateEntity?,
         quality: Int,
         nowMs: Long,
-        targetRetention: Float
+        targetRetention: Float,
+        weights: FsrsWeights = FsrsWeights.DEFAULT
     ): CustomSrsNextSchedule {
         val grade = quality.coerceIn(1, 4)
         // Rows without lastReviewedAt (written before that column existed) are treated as
@@ -93,7 +98,8 @@ object VocabularySrsRollout {
             previousDifficulty = prev?.difficulty,
             grade = grade,
             elapsedDays = elapsedDays,
-            targetRetention = targetRetention
+            targetRetention = targetRetention,
+            weights = weights
         )
         return CustomSrsNextSchedule(
             stabilityDays = schedule.stabilityDays,

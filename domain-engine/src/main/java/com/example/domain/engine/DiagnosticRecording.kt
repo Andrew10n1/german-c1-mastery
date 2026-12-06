@@ -314,7 +314,7 @@ suspend fun DiagnosticController.recordSrsReviewImpl(card: C1VocabCard, quality:
         // Both return the same schedule shape, so the stored row needs no migration.
         val srsConfig = srsSchedulingConfigProvider()
         val schedule = if (srsConfig.useFsrs) {
-            VocabularySrsRollout.nextState(prev, rating, now, srsConfig.targetRetention)
+            VocabularySrsRollout.nextState(prev, rating, now, srsConfig.targetRetention, srsConfig.weights)
         } else {
             PsychometricMathEngine.computeCustomSrsNextState(prev, rating, now)
         }
@@ -339,6 +339,8 @@ suspend fun DiagnosticController.recordSrsReviewImpl(card: C1VocabCard, quality:
                 lastReviewedAt = now
             )
         )
+        // 7 Dec 2026: feed the personalisation log (never lets a logging failure break a review).
+        try { srsConfig.reviewObserver?.invoke(card.id, now, rating) } catch (_: Exception) {}
 
         // Cross-modality coupling: if a C1 collocation lapses (q == 1), log it for active structural repair!
         val vocabMistakeKey = "vocab_${card.id}"

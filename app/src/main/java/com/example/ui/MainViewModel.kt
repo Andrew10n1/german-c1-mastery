@@ -115,6 +115,10 @@ class MainViewModel internal constructor(
         learnerProfileProvider = { promptLearnerContext() },
         feedbackInstructionProvider = { practicePreferences().feedbackInstruction() }
     )
+    /** 7 Dec 2026: on-device FSRS personalisation store (review log + current/previous weights). */
+    private val fsrsStore by lazy {
+        com.example.domain.engine.FsrsPersonalizationStore(java.io.File(application.filesDir, "fsrs"))
+    }
     val diagnosticController = createDiagnosticController(
         context = application,
         geminiService = geminiService,
@@ -124,7 +128,9 @@ class MainViewModel internal constructor(
         srsSchedulingConfigProvider = {
             com.example.domain.engine.SrsSchedulingConfig(
                 useFsrs = com.example.domain.engine.VocabularySrsRollout.usesFsrs(cohortKeyLazy.value),
-                targetRetention = _targetRetention.value
+                targetRetention = _targetRetention.value,
+                weights = try { fsrsStore.currentWeights() } catch (_: Exception) { com.example.domain.engine.FsrsWeights.DEFAULT },
+                reviewObserver = { id, t, g -> fsrsStore.appendReview(id, t, g) }
             )
         }
     )
@@ -709,6 +715,7 @@ class MainViewModel internal constructor(
         try {
             com.example.notification.LearningReminderScheduler.scheduleOrUpdate(getApplication(), config)
             com.example.work.WhisperPrefetchWorker.enqueue(getApplication())
+            com.example.work.FsrsPersonalizationWorker.enqueue(getApplication())
         } catch (_: Exception) {
             // WorkManager may be uninitialized in some test harnesses
         }

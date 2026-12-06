@@ -21,3 +21,13 @@ FsrsPersonalizerTest (simulated learners: under-threshold keeps defaults; 30 sma
 simulations, never worse than defaults on held-out; mismatched learner improves at full stage).
 NOT yet wired: review-log table (Room 26->27), weight storage + rollback, charging-idle
 worker, scheduler call sites. Those are slice 2 (UNCOMPILED/UNVERIFIED until CI + emulator).
+
+## Slice 2 (7 Dec 2026): wiring
+No Room migration: the review log and weights are file-backed (filesDir/fsrs/) via
+FsrsPersonalizationStore (pure JVM, unit-tested): fsrs_review_log.tsv (cardId, time, grade,
+capped at 4000 recent reviews), current + previous weights (rollback = store.rollback()).
+SrsSchedulingConfig carries weights + reviewObserver; vocabulary reviews log after each
+review and schedule with the stored weights (defaults until a fit is accepted).
+FsrsPersonalizationWorker: 24h periodic, requires charging + device idle, Dispatchers.Default,
+no network, never retries in a storm. Not yet emulator-verified; no learner-visible UI.
+Pronunciation cards use the same weights but are not logged (vocabulary only).

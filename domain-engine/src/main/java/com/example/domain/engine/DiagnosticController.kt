@@ -1942,7 +1942,7 @@ class DiagnosticController(
         // 100), not always the legacy fallback.
         val srsConfig = srsSchedulingConfigProvider()
         val schedule = if (srsConfig.useFsrs) {
-            VocabularySrsRollout.nextState(prev, rating, now, srsConfig.targetRetention)
+            VocabularySrsRollout.nextState(prev, rating, now, srsConfig.targetRetention, srsConfig.weights)
         } else {
             PsychometricMathEngine.computeCustomSrsNextState(prev, rating, now)
         }
