@@ -183,7 +183,7 @@ fun CoachDebriefScreen(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
             ) {
-                Text("✦", style = MaterialTheme.typography.titleSmall, color = PaletteB.PrimaryFill)
+                Text("✦", style = MaterialTheme.typography.titleSmall, color = PaletteB.AccentVioletLight)
                 Text("Dein Coach", style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), color = ivory)
             }
             Text(
