@@ -24,10 +24,12 @@ class RealReadingReplacementStoreTest {
     @Test
     fun pilotUnitsStayHiddenUntilItemsPassQaBar() {
         // 6 Dec 2026 (owner via Main): no flips until a stronger generation +
-        // rubric review lifts the items. The current pilot entries fail the
-        // repo's own QA bars (texts at 889-932 words exceed the 600..900 band,
-        // option-length spread up to 4.7x, longest option correct in 8 of 9
-        // items), so the store's fail-closed gate must hold every one back.
+        // rubric review lifts the items. The word band was widened to
+        // 600..1250 the same day (owner decision), so the pilot texts at
+        // 889-932 words now pass it; the current pilot entries still fail the
+        // item bars (option-length spread up to 4.7x, longest option correct
+        // in 8 of 9 items), so the store's fail-closed gate must hold every
+        // one back.
         for (unitId in listOf("s0-diagnose", "s4-challenge", "s4-ethics")) {
             assertNull("$unitId must stay on its labelled AI text until its items pass the QA bar",
                 store.replacementFor(unitId))
