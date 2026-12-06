@@ -32,6 +32,28 @@ def nodes(xml):
         if lab and b:
             out.append((lab, (int(b.group(1)) + int(b.group(3))) // 2, (int(b.group(2)) + int(b.group(4))) // 2))
     return out
+# rc-7 (6 Dec 2026): clickable nodes with size, for card taps without knowing labels.
+def clickables(xml, ymin=0, min_h=150):
+    out = []
+    for tag in re.findall(r'<node[^>]*/?>', xml):
+        if 'clickable="true"' not in tag:
+            continue
+        b = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', tag)
+        if not b:
+            continue
+        x1, y1, x2, y2 = (int(b.group(i)) for i in range(1, 5))
+        if (y1 + y2) // 2 >= ymin and (y2 - y1) >= min_h:
+            out.append(((x1 + x2) // 2, (y1 + y2) // 2, (y2 - y1)))
+    return out
+# rc-7 owner gate: placeholder fixture strings must never be visible in the shipped UI.
+FORBIDDEN = ['Testquelle', 'Kurzbeschreibung zum Inhalt']
+def no_placeholders(step, xml):
+    for bad in FORBIDDEN:
+        if bad in xml:
+            fails.append('%s: placeholder label visible: %s' % (step, bad))
+def blank_check(step, xml):
+    if len(labels(xml)) <= 2:
+        fails.append('%s: blank screen (<=2 labels)' % step)
 def tap(xml, needles, exact=False, ymin=0):
     ns = nodes(xml)
     for needle in needles:
@@ -91,6 +113,9 @@ def walk_tabs(prefix):
         if not tap(xml, [t], exact=True, ymin=1800):
             notes.append('%s: tab %s not found' % (prefix, t)); continue
         time.sleep(6); shot('%s_%s_0' % (prefix, t))
+        xml_a = dump('%s_%s_0' % (prefix, t))
+        blank_check('%s tab %s' % (prefix, t), xml_a)
+        no_placeholders('%s tab %s' % (prefix, t), xml_a)
         for k in (1, 2):
             sh('adb shell input swipe 540 1900 540 700 400', 20); time.sleep(3)
         shot('%s_%s_2' % (prefix, t))
@@ -179,6 +204,80 @@ def walk_exams(prefix):
         sh('adb shell input keyevent 4', 20); time.sleep(3)
         if not alive():
             launch(); time.sleep(10)
+
+# --- rc-7 owner flow walks (6 Dec 2026): fresh-install session start + resource open ---
+def back_to_dock():
+    for _ in range(4):
+        xml = dump('tmp_btd')
+        if dock_present(xml):
+            return
+        sh('adb shell input keyevent 4', 20); time.sleep(3)
+    if not alive():
+        launch(); time.sleep(12)
+
+def walk_session_start(prefix):
+    # Heute -> session CTA -> player: the first beats must offer a real action, not only skip.
+    xml = dump(prefix + '_sess_dock')
+    if not tap(xml, ['Heute'], exact=True, ymin=1800):
+        notes.append(prefix + ': Heute tab not found for session walk'); return
+    time.sleep(8)
+    xml = dump(prefix + '_sess_heute')
+    shot(prefix + '_sess_heute')
+    no_placeholders(prefix + ' heute', xml)
+    if tap(xml, ['Jetzt eintauchen'], ymin=300):
+        L(prefix + ': session CTA "Jetzt eintauchen" tapped')
+    elif tap(xml, ['weiter üben', 'Geschichte entdecken'], ymin=300):
+        notes.append(prefix + ': fresh install Heute CTA is not a session start (no session lead)')
+    else:
+        fails.append(prefix + ': no session CTA on Heute')
+        return
+    time.sleep(12)
+    for i in range(3):
+        xml = dump('%s_sess_beat_%d' % (prefix, i))
+        shot('%s_sess_beat_%d' % (prefix, i))
+        no_placeholders('%s session beat %d' % (prefix, i), xml)
+        labs = labels(xml)
+        L('session beat %d labels: ' % i + ' | '.join(l[:40] for l in labs)[:500])
+        has_continue = any('Weiter zum nächsten Schritt' in l for l in labs)
+        empty = any('noch nicht bereit' in l for l in labs)
+        if empty and not has_continue:
+            fails.append('%s session beat %d: empty beat with no action (only skip)' % (prefix, i))
+        blank_check('%s session beat %d' % (prefix, i), xml)
+        check('%s session beat %d' % (prefix, i))
+        if not tap(xml, ['Weiter zum nächsten Schritt'], ymin=300):
+            break
+        time.sleep(8)
+    back_to_dock()
+
+def walk_resource_open(prefix):
+    # Entdecken -> open the first content card -> the reader must offer a real action or body.
+    xml = dump(prefix + '_res_dock')
+    if not tap(xml, ['Entdecken'], exact=True, ymin=1800):
+        notes.append(prefix + ': Entdecken tab not found for resource walk'); return
+    time.sleep(10)
+    xml = dump(prefix + '_res_feed')
+    shot(prefix + '_res_feed')
+    no_placeholders(prefix + ' entdecken feed', xml)
+    cands = clickables(xml, ymin=520, min_h=200)
+    if not cands:
+        notes.append(prefix + ': no content card found on Entdecken'); back_to_dock(); return
+    x, y, h = cands[0]
+    sh('adb shell input tap %d %d' % (x, y), 20)
+    L(prefix + ': tapped first feed card at %d,%d (h=%d)' % (x, y, h))
+    time.sleep(12)
+    xml = dump(prefix + '_res_reader')
+    shot(prefix + '_res_reader')
+    no_placeholders(prefix + ' reader', xml)
+    labs = labels(xml)
+    L('reader labels: ' + ' | '.join(l[:40] for l in labs)[:600])
+    has_action = any(('Original' in l) or ('Erneut versuchen' in l) for l in labs)
+    has_body = any(len(l) > 200 for l in labs)
+    if not has_action and not has_body:
+        fails.append(prefix + ': resource open shows neither article body nor an open-original action')
+    blank_check(prefix + ' reader', xml)
+    check(prefix + ' resource open')
+    back_to_dock()
+
 sh('adb logcat -c', 20)
 # 1. cold starts x3
 for i in range(3):
@@ -190,6 +289,8 @@ reached = pass_onboarding()
 (passes if reached else fails).append('dock reached after onboarding')
 # 3. tabs, exam types
 walk_tabs('rc_a')
+walk_session_start('rc_a')
+walk_resource_open('rc_a')
 walk_exams('rc_a')
 # 4. rotate on each tab
 sh('adb shell settings put system accelerometer_rotation 0', 20)
