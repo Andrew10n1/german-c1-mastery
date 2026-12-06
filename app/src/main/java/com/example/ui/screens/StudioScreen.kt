@@ -182,7 +182,9 @@ fun StudioScreen(
                     text = "DEIN LERNWERKZEUG",
                     style = DaylightLabel,
                     color = ivory.copy(alpha = 0.75f),
-                    modifier = Modifier.padding(start = 6.dp, bottom = 12.dp)
+                    // 6 Dec 2026 (worker 3, rc-2 critique): the column already sits on the 18dp
+                    // margin; the extra 6dp pushed the kicker off the shared left edge.
+                    modifier = Modifier.padding(bottom = 12.dp)
                 )
                 val reviewDetail = if (dueReviews > 0) {
                     "$dueReviews Karten fällig · $savedWords gesammelt"
@@ -296,7 +298,9 @@ private fun SkillBand(
             color = ivory,
             maxLines = 1,
             softWrap = false,
-            modifier = Modifier.offset(x = 22.dp, y = titleY)
+            // 6 Dec 2026 (worker 3, rc-2 critique): the band title and its clock line share the
+            // screen's 18dp left margin (was 22 and 24 - two edges, both off the margin).
+            modifier = Modifier.offset(x = 18.dp, y = titleY)
         )
         Text(
             text = "${bandClock(skill)} \u00b7 ${skill.timeDe.uppercase()}",
@@ -310,7 +314,7 @@ private fun SkillBand(
                 )
             ),
             color = ivory,
-            modifier = Modifier.offset(x = 24.dp, y = titleY + 76.dp)
+            modifier = Modifier.offset(x = 18.dp, y = titleY + 76.dp)
         )
         Box(
             modifier = Modifier

@@ -29,6 +29,7 @@ import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsKickerStyle
 import com.example.ui.ds.EditorialStoryCard
+import androidx.compose.foundation.shape.RoundedCornerShape
 import com.example.ui.ds.DsShape
 import com.example.ui.ds.DsSpace
 import com.example.ui.icons.AppIcon
@@ -305,8 +306,11 @@ internal fun DurationSegments(
                     // (Bug scan A-04, 29 Nov 2026.) 44 dp was 4 dp under
                     // the 48 dp touch-target directive.
                     .heightIn(min = 48.dp)
-                    .clip(DsShape.pill)
-                    .background(if (on) com.example.ui.ds.DaylightColors.Ivory else com.example.ui.ds.Immersive.Glass)
+                    // 6 Dec 2026 (worker 3, rc-2 critique): the selected segment was a white
+                    // pill - off-spec. Same recipe as the Bibliothek/Entdecken chips: radius 12,
+                    // selected = 16% violet fill + violet text, unselected = ElevatedSurface.
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(if (on) com.example.ui.ds.PaletteB.AccentViolet.copy(alpha = 0.16f) else com.example.ui.ds.PaletteB.ElevatedSurface)
                     .clickable { onSelect(minutes) }
                     .semantics { contentDescription = "$minutes Minuten" }
                     .testTag("duration_$minutes"),
@@ -315,7 +319,7 @@ internal fun DurationSegments(
                 Text(
                     text = "$minutes′",
                     style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                    color = if (on) androidx.compose.ui.graphics.Color(0xFF0B0C0E) else com.example.ui.ds.DaylightColors.Ivory
+                    color = if (on) com.example.ui.ds.PaletteB.AccentVioletLight else com.example.ui.ds.PaletteB.TextPrimary
                 )
             }
         }

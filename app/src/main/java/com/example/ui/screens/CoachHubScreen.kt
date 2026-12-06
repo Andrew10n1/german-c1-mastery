@@ -121,12 +121,9 @@ fun CoachHubScreen(
                 val improvements = learnerEvidenceReport?.improvements.orEmpty()
                 if (debrief == null && improvements.isEmpty()) {
                     com.example.ui.ds.GlassPanel(modifier = Modifier.testTag("coach_empty_rueckblick"), contentPadding = 0.dp) {
-                        com.example.ui.ds.HubScene(
-                            com.example.ui.ds.HubSceneKind.Coach,
-                            com.example.ui.ds.HubAccent.Coach,
-                            Modifier.fillMaxWidth().height(150.dp)
-                        )
-                        Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        // 6 Dec 2026 (worker 3, main's call): the drawn dashed-path scene is out;
+                        // the empty state is words and one action (audit D8), nothing decorative.
+                        Column(Modifier.padding(horizontal = 20.dp).padding(top = 20.dp, bottom = 20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                             Text(
                                 "Noch kein Rückblick",
                                 style = com.example.ui.ds.daylightSerif(28.sp).copy(fontWeight = FontWeight.SemiBold),
