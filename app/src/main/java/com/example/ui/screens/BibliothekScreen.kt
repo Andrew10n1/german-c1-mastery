@@ -59,6 +59,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.example.data.local.SavedWordReviewItem
 import com.example.data.resource.GermanLearningResource
@@ -517,15 +518,31 @@ private fun BibliothekPage(
 @Composable
 private fun BibliothekFilterChips(selected: Int, onSelect: (Int) -> Unit) {
     val labels = listOf("Wörter", "Texte")
+    // 6 Dec 2026 (worker 3, rc-2 critique): a local chip, not the shared DsChip. Spec s3/s7:
+    // radius 12, selected = 16% violet fill with violet text, unselected = quiet ElevatedSurface.
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
         labels.forEachIndexed { index, label ->
             val on = index == selected
-            com.example.ui.ds.DsChip(
-                text = label,
-                selected = on,
-                onClick = { onSelect(index) },
-                modifier = Modifier.semantics { this.selected = on }.testTag("library_filter_$index")
-            )
+            val fill = if (on) PaletteB.AccentViolet.copy(alpha = 0.16f) else PaletteB.ElevatedSurface
+            val ink = if (on) PaletteB.AccentVioletLight else PaletteB.TextPrimary
+            Box(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(fill)
+                    .heightIn(min = 46.dp)
+                    .clickable(role = Role.Button) { onSelect(index) }
+                    .padding(horizontal = 18.dp, vertical = 10.dp)
+                    .semantics { this.selected = on }
+                    .testTag("library_filter_$index"),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = label,
+                    style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 14.sp, fontWeight = FontWeight.Medium),
+                    color = ink,
+                    maxLines = 1
+                )
+            }
         }
     }
 }
@@ -548,7 +565,7 @@ private fun BibliothekHero(summary: String, onOpenReadingRoom: () -> Unit) {
             MastheadPhoto(com.example.ui.ds.DaylightPlaces.hamburg, 0.6f, Modifier.matchParentSize(), scrimTop = 0.0f, scrimMid = 0.12f, washAlpha = 0.35f, brightness = 1.25f)
         }
         Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 22.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp) /* 6 Dec 2026 (worker 3, rc-2 critique): hero text lands on the shared 18dp content margin */,
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
@@ -574,7 +591,7 @@ private fun BibliothekHero(summary: String, onOpenReadingRoom: () -> Unit) {
             color = ivory,
             maxLines = 1,
             softWrap = false,
-            modifier = Modifier.padding(horizontal = 22.dp).semantics { heading() }
+            modifier = Modifier.padding(horizontal = 18.dp) /* 6 Dec 2026 (worker 3, rc-2 critique): hero text lands on the shared 18dp content margin */.semantics { heading() }
         )
         Text(
             text = summary.uppercase(),
@@ -582,7 +599,7 @@ private fun BibliothekHero(summary: String, onOpenReadingRoom: () -> Unit) {
             color = ivory.copy(alpha = 0.9f),
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.padding(horizontal = 22.dp)
+            modifier = Modifier.padding(horizontal = 18.dp) /* 6 Dec 2026 (worker 3, rc-2 critique): hero text lands on the shared 18dp content margin */
         )
     }
 }

@@ -416,7 +416,9 @@ private fun FlowButton(text: String, onClick: () -> Unit, tag: String, modifier:
 fun MeinMixChip(label: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val b0 = PaletteB
     // Spec s4: one primary per screen; "Mein Mix" is a quiet tertiary text action, no box.
-    Box(modifier.fillMaxWidth(), contentAlignment = Alignment.CenterStart) {
+    // 6 Dec 2026 (worker 3, rc-2 critique): pulled left by the tertiary button's internal 12dp
+    // padding, so the label lands on the screen's shared left margin like plain text.
+    Box(modifier.fillMaxWidth().offset(x = (-12).dp), contentAlignment = Alignment.CenterStart) {
         com.example.ui.ds.AppButton(
             text = label,
             onClick = onClick,

@@ -318,7 +318,9 @@ fun ImmersiveHubFrame(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Column(
-                Modifier.widthIn(max = 620.dp).fillMaxWidth().padding(horizontal = 22.dp).padding(top = 12.dp, bottom = 120.dp),
+                // 6 Dec 2026 (worker 3, rc-2 critique): 20dp content margin, one shared left edge
+                // (was 22dp; every hub screen shifts 2dp left, uniformly).
+                Modifier.widthIn(max = 620.dp).fillMaxWidth().padding(horizontal = 20.dp).padding(top = 12.dp, bottom = 120.dp),
                 verticalArrangement = Arrangement.spacedBy(18.dp),
                 content = content,
             )

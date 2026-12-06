@@ -204,7 +204,7 @@ internal fun HeuteCover(
             color = ivory,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.offset(x = 24.dp, y = 54.dp).width(220.dp)
+            modifier = Modifier.offset(x = 18.dp, y = 54.dp).width(220.dp)
         )
         Text(
             text = clock,
@@ -226,7 +226,7 @@ internal fun HeuteCover(
             color = ivory,
             maxLines = 1,
             softWrap = false,
-            modifier = Modifier.offset(x = 16.dp, y = 78.dp)
+            modifier = Modifier.offset(x = 18.dp, y = 78.dp)
         )
         // 6 Dec 2026 (worker 3): the skill pill row under the masthead is removed. It repeated the
         // segmented progress + step label in the card below (the same four lights twice), clipped
@@ -241,7 +241,9 @@ internal fun HeuteCover(
             modifier = Modifier
                 .align(Alignment.BottomStart)
                 .fillMaxWidth()
-                .padding(start = 24.dp, end = 18.dp, bottom = 24.dp)
+                // 6 Dec 2026 (worker 3, rc-2 critique): one 18dp left margin for the whole Heute
+                // screen - the cover cluster, the Mein Mix action and the sections below agree.
+                .padding(start = 18.dp, end = 18.dp, bottom = 24.dp)
         ) {
             // 5 Dec 2026 (worker 3): the fixed "HAMBURG · SPEICHERSTADT" kicker is removed. It was a fixture
             // that sat over unrelated topics (e.g. Berlin rents); the drawn skyline stays as pure backdrop.

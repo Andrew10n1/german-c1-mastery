@@ -94,6 +94,36 @@ fun StudioScreen(
     val ivory = DaylightColors.Ivory
     Box(modifier = modifier.fillMaxSize().background(DaylightColors.Night)) {
         Column(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+            // 6 Dec 2026 (worker 3, rc-2 critique): the header row gets its own space above the
+            // first band - STUDIO left, Coach/Profil right on the flat night background. No more
+            // pills floating over the band photo, no dark scrim boxes clipping near the label,
+            // no overlap with the top band's chip.
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(start = 24.dp, end = 16.dp, top = 54.dp, bottom = 14.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "STUDIO",
+                    style = DaylightLabel,
+                    color = ivory,
+                    modifier = Modifier.weight(1f)
+                )
+                com.example.ui.ds.AppButton(
+                    text = "Coach",
+                    onClick = onOpenCoach,
+                    style = com.example.ui.ds.AppButtonStyle.Secondary,
+                    fullWidth = false,
+                    tag = "studio_tool_coach"
+                )
+                Spacer(Modifier.width(8.dp))
+                com.example.ui.ds.AppButton(
+                    text = "Profil",
+                    onClick = onOpenProfile,
+                    style = com.example.ui.ds.AppButtonStyle.Secondary,
+                    fullWidth = false,
+                    tag = "studio_tool_profile"
+                )
+            }
             // Bands overlap by 34dp through the diagonal cut: 3 x 190 + 270 total.
             Box(modifier = Modifier.fillMaxWidth().height(840.dp)) {
                 SkillBand(
@@ -146,36 +176,6 @@ fun StudioScreen(
                     onClick = onStartReading,
                     testTag = "studio_start_reading"
                 )
-                Text(
-                    text = "STUDIO",
-                    style = DaylightLabel,
-                    color = ivory,
-                    modifier = Modifier.offset(x = 24.dp, y = 54.dp)
-                )
-                // Coach and Profil moved out of the tool list into the header (2 Dec 2026).
-                Row(
-                    modifier = Modifier.align(Alignment.TopEnd).offset(x = (-16).dp, y = 44.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Box(Modifier.padding(start = 8.dp).clip(RoundedCornerShape(14.dp)).background(Color(0xFF0B1020).copy(alpha = 0.88f))) {
-                        com.example.ui.ds.AppButton(
-                            text = "Coach",
-                            onClick = onOpenCoach,
-                            style = com.example.ui.ds.AppButtonStyle.Secondary,
-                            fullWidth = false,
-                            tag = "studio_tool_coach"
-                        )
-                    }
-                    Box(Modifier.padding(start = 8.dp).clip(RoundedCornerShape(14.dp)).background(Color(0xFF0B1020).copy(alpha = 0.88f))) {
-                        com.example.ui.ds.AppButton(
-                            text = "Profil",
-                            onClick = onOpenProfile,
-                            style = com.example.ui.ds.AppButtonStyle.Secondary,
-                            fullWidth = false,
-                            tag = "studio_tool_profile"
-                        )
-                    }
-                }
             }
             Column(modifier = Modifier.padding(horizontal = 18.dp)) {
                 Text(

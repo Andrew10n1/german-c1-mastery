@@ -124,7 +124,10 @@ fun FortschrittScreen(
             accent = com.example.ui.ds.HubAccent.Coach,
             onBack = onBack,
             backTag = "fortschritt_back_btn",
-            height = 210
+            height = 210,
+            // 6 Dec 2026 (worker 3, rc-2 critique): the Progress scene is a spinner-like ring -
+            // off-spec (no rings). The header leads plain.
+            showScene = false
         )
         // 29 Nov 2026 (lane W6b): the decorative auroraWash behind the header
         // is deleted (§4.2) — a wash that carries no information is not a
@@ -709,7 +712,7 @@ private fun FortschrittHero(
         modifier = Modifier
             .bleedWidth(18.dp)
             .fillMaxWidth()
-            .padding(horizontal = 24.dp, vertical = 20.dp),
+            .padding(horizontal = 18.dp, vertical = 20.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
         Text(
@@ -733,20 +736,26 @@ private fun FortschrittHero(
             modifier = Modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            Text(
-                text = streakDays.toString(),
-                style = com.example.ui.ds.daylightHero(heroSize),
-                color = ivory,
-                maxLines = 1,
-                softWrap = false,
-                modifier = Modifier.padding(start = 20.dp, top = 24.dp)
-            )
-            Text(
-                text = if (streakDays == 1) "Tag in Folge." else "Tage in Folge.",
-                style = com.example.ui.ds.daylightSerif(22.sp, italic = true),
-                color = ivory,
-                modifier = Modifier.padding(start = 26.dp)
-            )
+            // 6 Dec 2026 (worker 3, rc-2 critique): the streak figure and its line are one tight
+            // block; every left edge on this screen lands on the shared 20dp margin (18 here,
+            // plus the 2dp the frame leaves after this hero's full-bleed).
+            Column(
+                modifier = Modifier.padding(start = 18.dp, top = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
+                Text(
+                    text = streakDays.toString(),
+                    style = com.example.ui.ds.daylightHero(heroSize),
+                    color = ivory,
+                    maxLines = 1,
+                    softWrap = false
+                )
+                Text(
+                    text = if (streakDays == 1) "Tag in Folge." else "Tage in Folge.",
+                    style = com.example.ui.ds.daylightSerif(22.sp, italic = true),
+                    color = ivory
+                )
+            }
             // 3 Dec 2026 (lane I): 7 x 38dp + gaps overflowed a 320dp phone by 6dp
             // and clipped the last day; shrink the dots on narrow screens.
             val dayDot = minOf(
@@ -754,7 +763,7 @@ private fun FortschrittHero(
                 ((androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp - 60) / 7).dp
             )
             androidx.compose.foundation.layout.Row(
-                modifier = Modifier.padding(start = 24.dp),
+                modifier = Modifier.padding(start = 18.dp),
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 for (offset in 6 downTo 0) {
