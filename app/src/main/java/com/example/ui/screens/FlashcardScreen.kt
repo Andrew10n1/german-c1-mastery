@@ -163,15 +163,15 @@ private fun Overview(d: FlashData, store: FlashcardStore, today: Long, onStart: 
     val curve = remember(d) { d.ranker?.let { r -> VocabCoverage.curve(d.corpusTokens, r::rankOf, CURVE_POINTS) } }
     var slider by remember { mutableStateOf(2000f) }
 
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 26.dp, vertical = 14.dp).testTag("flashcards_overview")) {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 16.dp).testTag("flashcards_overview")) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text("WORTSCHATZ", style = DaylightLabel, color = Soft, modifier = Modifier.weight(1f))
             com.example.ui.ds.ImmersiveButton("Zurück", onBack, "flashcards_back", Modifier.width(120.dp).height(46.dp), primary = false, accent = com.example.ui.ds.HubAccent.Wortschatz)
         }
         Spacer(Modifier.height(8.dp))
-        Box(Modifier.fillMaxWidth().height(150.dp)) {
+        Box(Modifier.fillMaxWidth().height(104.dp)) {
             // 4 Dec 2026 redesign worker 2: Wortschatz scene (card fan + drifting words) behind the numeral.
-            com.example.ui.ds.HubScene(com.example.ui.ds.HubSceneKind.Wortschatz, com.example.ui.ds.HubAccent.Wortschatz, Modifier.align(Alignment.CenterEnd).size(170.dp))
+            com.example.ui.ds.HubScene(com.example.ui.ds.HubSceneKind.Wortschatz, com.example.ui.ds.HubAccent.Wortschatz, Modifier.align(Alignment.CenterEnd).size(96.dp))
             Text("$inTraining", style = daylightSerif(56.sp), color = OnDark, modifier = Modifier.align(Alignment.CenterStart).testTag("flashcards_count"))
         }
         Text(if (inTraining == 1) "Wort im Training · $sure sicher" else "Wörter und Wendungen im Training · $sure sicher", style = DaylightLabel.copy(letterSpacing = 0.sp), color = Soft)
@@ -192,7 +192,7 @@ private fun Overview(d: FlashData, store: FlashcardStore, today: Long, onStart: 
             Spacer(Modifier.height(20.dp))
             Column(Modifier.fillMaxWidth().testTag("flashcards_curve")) {
                 val y = VocabCoverage.interpolate(curve, slider.toInt())
-                Text("${pct(y)}", style = daylightSerif(44.sp), color = OnDark)
+                Text("${pct(y)}", style = daylightSerif(34.sp), color = OnDark)
                 Text("der Wörter in C1-Sätzen verstehst du mit den ${slider.toInt()} häufigsten Wörtern", style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp), color = Soft)
                 Spacer(Modifier.height(10.dp))
                 CoverageChart(curve, slider.toInt())
@@ -460,7 +460,7 @@ private fun IconAction(tag: String, onClick: () -> Unit, icon: @Composable () ->
 /** Drawn editorial accent: a short ember rule with a dimmer tick. */
 @Composable
 private fun EmberRule() {
-    Canvas(Modifier.width(34.dp).height(3.dp)) {
+    Canvas(Modifier.width(34.dp).height(2.dp)) {
         drawRect(Ember, size = androidx.compose.ui.geometry.Size(24.dp.toPx(), size.height))
         drawRect(Ember.copy(alpha = 0.45f), topLeft = Offset(28.dp.toPx(), 0f), size = androidx.compose.ui.geometry.Size(6.dp.toPx(), size.height))
     }

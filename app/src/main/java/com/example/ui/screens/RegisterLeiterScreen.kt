@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import com.example.ui.ds.GlassPanel
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -17,6 +18,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -183,8 +186,17 @@ private fun RegisterQuiz(onExitQuiz: () -> Unit) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .heightIn(min = 48.dp)
+                    .heightIn(min = 56.dp)
+                    .clip(androidx.compose.foundation.shape.RoundedCornerShape(12.dp))
+                    .background(
+                        when {
+                            showState && isCorrect -> DaylightColors.Hoeren.copy(alpha = 0.16f)
+                            showState && option == picked -> DaylightColors.Sprechen.copy(alpha = 0.16f)
+                            else -> androidx.compose.ui.graphics.Color.White.copy(alpha = 0.06f)
+                        }
+                    )
                     .clickable(enabled = picked == null, role = Role.Button) { picked = option }
+                    .padding(horizontal = 16.dp)
                     .testTag("register-option-$option"),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
