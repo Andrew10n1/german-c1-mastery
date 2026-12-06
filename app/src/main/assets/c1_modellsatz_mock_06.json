@@ -11,7 +11,7 @@
     "task": "Lesen Aufgabe 1",
     "format": "Lückentext (Summary Cloze), 10 Items, je 1 Punkt",
     "time_min": 25,
-    "instruction": "Ergänze im Text die fehlenden Informationen. Lies dazu den Artikel. Schreibe nur das Wort bzw. die Zahl aus dem Text.",
+    "instruction": "Ergänzen Sie im Text die fehlenden Informationen. Lesen Sie dazu den Artikel. Schreiben Sie nur das Wort bzw. die Zahl aus dem Text.",
     "source_text": {
      "title": "Ehrenamt (Abschnitt „Motive ehrenamtlich Engagierter“, Anfang)",
      "source": "de.wikipedia.org",
@@ -100,7 +100,7 @@
     "task": "Lesen Aufgabe 2",
     "format": "Zuordnung, 8 Themen, 9 richtige Zuordnungen, je 1 Punkt",
     "time_min": 30,
-    "instruction": "Lies die vier Texte. In welchen Texten (A–D) gibt es Aussagen zu den Themen 1–8? Bei jedem Thema sind ein oder zwei Texte möglich. Schreibe die Buchstaben.",
+    "instruction": "Lesen Sie die vier Texte. In welchen Texten (A–D) gibt es Aussagen zu den Themen 1–8? Bei jedem Thema sind ein oder zwei Texte möglich. Schreiben Sie die Buchstaben.",
     "source_text": {
      "title": "Mehrsprachigkeit (Abschnitte „Chancen der Mehrsprachigkeit“: Kognitive Vorteile, Kreativität, Verständnis, Gesellschaft)",
      "source": "de.wikipedia.org",
@@ -206,7 +206,7 @@
     "task": "Lesen Aufgabe 3",
     "format": "Lückentext mit Multiple Choice (a–d), 5 Items, je 1 Punkt",
     "time_min": 15,
-    "instruction": "Lies den Text und wähle bei den Aufgaben 21–25 das Wort (a, b, c oder d), das in den Satz passt. Es gibt nur eine richtige Antwort.",
+    "instruction": "Lesen Sie den Text und wählen Sie bei den Aufgaben 21–25 das Wort (a, b, c oder d), das in den Satz passt. Es gibt nur eine richtige Antwort.",
     "source_text": {
      "title": "Bedingungsloses Grundeinkommen (Abschnitt „Konzept“, erste sieben Absätze)",
      "source": "de.wikipedia.org",
@@ -297,7 +297,7 @@
     "task": "Hören Aufgabe 1",
     "format": "Notizen machen, 10 Items, je 1 Punkt, Text wird einmal gehört",
     "time_min": 15,
-    "instruction": "Du hörst einen Text einmal. Notiere zu den Aufgaben 1 bis 10 Stichworte (ein bis zwei Wörter oder eine Zahl).",
+    "instruction": "Sie hören einen Text einmal. Notieren Sie zu den Aufgaben 1 bis 10 Stichworte (ein bis zwei Wörter oder eine Zahl).",
     "passage": {
      "passage_id": "Kaffee_2_p428",
      "article": "Kaffee_2",
@@ -386,7 +386,7 @@
     "task": "Hören Aufgabe 2",
     "format": "Multiple Choice a/b/c, 15 Items, je 1 Punkt, Texte werden zweimal gehört",
     "time_min": 25,
-    "instruction": "Du hörst zwei Texte, jeweils zweimal. Kreuze die richtige Antwort (a, b oder c) an.",
+    "instruction": "Sie hören zwei Texte, jeweils zweimal. Kreuzen Sie die richtige Antwort (a, b oder c) an.",
     "passages": [
      {
       "passage_id": "Hauptzollamt_(München)_p078",
@@ -622,7 +622,7 @@
     "task": "Schreiben Aufgabe 1",
     "format": "Text schreiben nach Vorgabe von 5 Leitpunkten (mindestens 200 Wörter), 20 Punkte",
     "time_min": 65,
-    "instruction": "Wähle eines der beiden Themen und schreibe eine Stellungnahme zu allen fünf Punkten.",
+    "instruction": "Wählen Sie eines der beiden Themen und schreiben Sie eine Stellungnahme zu allen fünf Punkten.",
     "min_words": 200,
     "topics": [
      {
@@ -666,7 +666,7 @@
     "task": "Schreiben Aufgabe 2",
     "format": "formelle E-Mail/Brief mit 10 Lücken, 10 x 0,5 Punkte, ein oder zwei Wörter pro Lücke",
     "time_min": 15,
-    "instruction": "Der Autor/die Autorin schreibt zwei Briefe über denselben Vorfall: einen privaten und einen formellen. Fülle die Lücken im zweiten Brief. Nutze dazu eventuell die Informationen aus dem ersten Brief. Gewertet werden nur völlig korrekte Antworten.",
+    "instruction": "Der Autor/die Autorin schreibt zwei Briefe über denselben Vorfall: einen privaten und einen formellen. Füllen Sie die Lücken im zweiten Brief. Nutzen Sie dazu eventuell die Informationen aus dem ersten Brief. Gewertet werden nur völlig korrekte Antworten.",
     "letter_1": "Hi Paul,\n\nich muss das Fitnessstudio loswerden. Seit dem 1. Juli wohne ich in Hamburg, das Studio ist knapp 60 Kilometer von meiner neuen Wohnung entfernt, ich kann gar nicht mehr hin. Der Vertrag läuft noch bis November, 39 Euro im Monat.\n\nIn den Bedingungen steht, dass man bei einem Umzug sonderkündigen darf. Ich kündige also heute, schicke eine Kopie der Meldebescheinigung mit und bitte um eine schriftliche Bestätigung.\n\nBis dann\nAlex",
     "letter_2": "An FitLine Studio GmbH, Mitgliederverwaltung\n\nSehr __(0)__ Damen und Herren,\n\nhiermit __(01)__ ich meinen Vertrag, Mitgliedsnummer 48213, außerordentlich zum nächstmöglichen Termin.\n\nDer Grund: Ich bin am 1. Juli berufsbedingt nach Hamburg __(02)__. Das Studio ist von meiner neuen Wohnung etwa 60 Kilometer __(03)__. Eine regelmäßige Nutzung ist daher nicht mehr __(04)__. Nach Ihren Allgemeinen Geschäftsbedingungen besteht in solchen Fällen ein Recht __(05)__ Sonderkündigung.\n\nEine Kopie der Meldebescheinigung füge ich diesem Schreiben __(06)__. Ich bitte Sie, mir den Eingang der Kündigung schriftlich zu __(07)__. Bitte ziehen Sie ab dem Vertragsende keine Beiträge mehr von meinem Konto __(08)__. Sollten Sie die Sonderkündigung nicht akzeptieren, bitte ich um eine schriftliche __(09)__.\n\nMit freundlichen __(10)__\nAlexander Frey",
     "example": {

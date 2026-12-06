@@ -11,7 +11,7 @@
     "task": "Lesen Aufgabe 1",
     "format": "Lückentext (Summary Cloze), 10 Items, je 1 Punkt",
     "time_min": 25,
-    "instruction": "Ergänze im Text die fehlenden Informationen. Lies dazu den Artikel. Schreibe nur das Wort bzw. die Zahl aus dem Text.",
+    "instruction": "Ergänzen Sie im Text die fehlenden Informationen. Lesen Sie dazu den Artikel. Schreiben Sie nur das Wort bzw. die Zahl aus dem Text.",
     "source_text": {
      "title": "Bedingungsloses Grundeinkommen (Abschnitt „Humanitärer Ansatz“, Anfang)",
      "source": "de.wikipedia.org",
@@ -100,7 +100,7 @@
     "task": "Lesen Aufgabe 2",
     "format": "Zuordnung, 7 Themen, 8 richtige Zuordnungen, je 1 Punkt",
     "time_min": 30,
-    "instruction": "Lies die vier Texte. In welchen Texten (A–D) gibt es Aussagen zu den Themen 1–7? Bei jedem Thema sind ein oder zwei Texte möglich. Schreibe die Buchstaben.",
+    "instruction": "Lesen Sie die vier Texte. In welchen Texten (A–D) gibt es Aussagen zu den Themen 1–7? Bei jedem Thema sind ein oder zwei Texte möglich. Schreiben Sie die Buchstaben.",
     "source_text": {
      "title": "Gentrifizierung (vier Absätze aus „Berlin“, „München“, „Supergentrifizierung“, „soziale Netzwerke“)",
      "source": "de.wikipedia.org",
@@ -196,7 +196,7 @@
     "task": "Lesen Aufgabe 3",
     "format": "Lückentext mit Multiple Choice (a–d), 5 Items, je 1 Punkt",
     "time_min": 15,
-    "instruction": "Lies den Text und wähle bei den Aufgaben 21–25 das Wort (a, b, c oder d), das in den Satz passt. Es gibt nur eine richtige Antwort.",
+    "instruction": "Lesen Sie den Text und wählen Sie bei den Aufgaben 21–25 das Wort (a, b, c oder d), das in den Satz passt. Es gibt nur eine richtige Antwort.",
     "source_text": {
      "title": "Fachkräftemangel (Abschnitt „Folgen eines Fachkräftemangels“, erste drei Absätze)",
      "source": "de.wikipedia.org",
@@ -287,7 +287,7 @@
     "task": "Hören Aufgabe 1",
     "format": "Notizen machen, 10 Items, je 1 Punkt, Text wird einmal gehört",
     "time_min": 15,
-    "instruction": "Du hörst einen Text einmal. Notiere zu den Aufgaben 1 bis 10 Stichworte (ein bis zwei Wörter oder eine Zahl).",
+    "instruction": "Sie hören einen Text einmal. Notieren Sie zu den Aufgaben 1 bis 10 Stichworte (ein bis zwei Wörter oder eine Zahl).",
     "passage": {
      "passage_id": "Liz_Mohn_p015",
      "article": "Liz_Mohn",
@@ -376,7 +376,7 @@
     "task": "Hören Aufgabe 2",
     "format": "Multiple Choice a/b/c, 15 Items, je 1 Punkt, Texte werden zweimal gehört",
     "time_min": 25,
-    "instruction": "Du hörst zwei Texte, jeweils zweimal. Kreuze die richtige Antwort (a, b oder c) an.",
+    "instruction": "Sie hören zwei Texte, jeweils zweimal. Kreuzen Sie die richtige Antwort (a, b oder c) an.",
     "passages": [
      {
       "passage_id": "Hauptzollamt_(München)_p046",
@@ -612,7 +612,7 @@
     "task": "Schreiben Aufgabe 1",
     "format": "Text schreiben nach Vorgabe von 5 Leitpunkten (mindestens 200 Wörter), 20 Punkte",
     "time_min": 65,
-    "instruction": "Wähle eines der beiden Themen und schreibe eine Stellungnahme zu allen fünf Punkten.",
+    "instruction": "Wählen Sie eines der beiden Themen und schreiben Sie eine Stellungnahme zu allen fünf Punkten.",
     "min_words": 200,
     "topics": [
      {
@@ -656,7 +656,7 @@
     "task": "Schreiben Aufgabe 2",
     "format": "formelle E-Mail/Brief mit 10 Lücken, 10 x 0,5 Punkte, ein oder zwei Wörter pro Lücke",
     "time_min": 15,
-    "instruction": "Der Autor/die Autorin schreibt zwei Briefe über denselben Vorfall: einen privaten und einen formellen. Fülle die Lücken im zweiten Brief. Nutze dazu eventuell die Informationen aus dem ersten Brief. Gewertet werden nur völlig korrekte Antworten.",
+    "instruction": "Der Autor/die Autorin schreibt zwei Briefe über denselben Vorfall: einen privaten und einen formellen. Füllen Sie die Lücken im zweiten Brief. Nutzen Sie dazu eventuell die Informationen aus dem ersten Brief. Gewertet werden nur völlig korrekte Antworten.",
     "letter_1": "Hallo Daniel,\n\nbei uns ist seit dem 3. Februar die Heizung ausgefallen, und es ist eiskalt, nur noch 13 Grad im Wohnzimmer. Ich habe die Vermieterin am 4. Februar angerufen und sie hat gesagt, am selben Tag komme noch ein Handwerker. Bis heute ist niemand gekommen.\n\nIch zahle 780 Euro Miete und will die Miete um 20 Prozent mindern, also auf 624 Euro. Ich schreibe ihr heute und verlange eine schriftliche Antwort bis Freitag.\n\nBis bald\nMia",
     "letter_2": "An Frau Keller, Hausverwaltung Keller\n\nSehr __(0)__ Frau Keller,\n\nseit dem 3. Februar ist die Heizung in meiner Wohnung außer Betrieb. Ich habe Sie am 4. Februar telefonisch darüber __(01)__. Sie haben mir zugesagt, dass noch am selben Tag ein Handwerker __(02)__ werde. Bis heute ist jedoch niemand __(03)__.\n\nDie Temperatur im Wohnzimmer beträgt nur noch 13 Grad, __(04)__ ich mich dort kaum aufhalten kann. Ich bin daher gezwungen, die Miete um 20 Prozent zu __(05)__. Die Miete von 780 Euro __(06)__ sich damit auf 624 Euro.\n\nAußerdem fordere ich Sie auf, die Heizung umgehend reparieren zu __(07)__. Bis Freitag erwarte ich eine schriftliche __(08)__. Sollte die Heizung weiterhin ausfallen, behalte ich mir weitere Schritte __(09)__.\n\nMit freundlichen __(10)__\nMia Brandt",
     "example": {

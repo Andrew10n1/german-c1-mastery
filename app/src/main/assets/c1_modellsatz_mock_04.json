@@ -11,7 +11,7 @@
     "task": "Lesen Aufgabe 1",
     "format": "Lückentext (Summary Cloze), 10 Items, je 1 Punkt",
     "time_min": 25,
-    "instruction": "Ergänze im Text die fehlenden Informationen. Lies dazu den Artikel. Schreibe nur das Wort bzw. die Zahl aus dem Text.",
+    "instruction": "Ergänzen Sie im Text die fehlenden Informationen. Lesen Sie dazu den Artikel. Schreiben Sie nur das Wort bzw. die Zahl aus dem Text.",
     "source_text": {
      "title": "Kreislaufwirtschaft (Abschnitt „Wirtschaftliche Bedeutung“, vollständig)",
      "source": "de.wikipedia.org",
@@ -100,7 +100,7 @@
     "task": "Lesen Aufgabe 2",
     "format": "Zuordnung, 7 Themen, 8 richtige Zuordnungen, je 1 Punkt",
     "time_min": 30,
-    "instruction": "Lies die vier Texte. In welchen Texten (A–D) gibt es Aussagen zu den Themen 1–7? Bei jedem Thema sind ein oder zwei Texte möglich. Schreibe die Buchstaben.",
+    "instruction": "Lesen Sie die vier Texte. In welchen Texten (A–D) gibt es Aussagen zu den Themen 1–7? Bei jedem Thema sind ein oder zwei Texte möglich. Schreiben Sie die Buchstaben.",
     "source_text": {
      "title": "Ehrenamt (Abschnitt „Kritik“, vier Absätze)",
      "source": "de.wikipedia.org",
@@ -196,7 +196,7 @@
     "task": "Lesen Aufgabe 3",
     "format": "Lückentext mit Multiple Choice (a–d), 5 Items, je 1 Punkt",
     "time_min": 15,
-    "instruction": "Lies den Text und wähle bei den Aufgaben 21–25 das Wort (a, b, c oder d), das in den Satz passt. Es gibt nur eine richtige Antwort.",
+    "instruction": "Lesen Sie den Text und wählen Sie bei den Aufgaben 21–25 das Wort (a, b, c oder d), das in den Satz passt. Es gibt nur eine richtige Antwort.",
     "source_text": {
      "title": "Kunststoff (Abschnitt „Biologischer Abbau herkömmlicher Kunststoffe“, erste vier Absätze)",
      "source": "de.wikipedia.org",
@@ -287,7 +287,7 @@
     "task": "Hören Aufgabe 1",
     "format": "Notizen machen, 10 Items, je 1 Punkt, Text wird einmal gehört",
     "time_min": 15,
-    "instruction": "Du hörst einen Text einmal. Notiere zu den Aufgaben 1 bis 10 Stichworte (ein bis zwei Wörter oder eine Zahl).",
+    "instruction": "Sie hören einen Text einmal. Notieren Sie zu den Aufgaben 1 bis 10 Stichworte (ein bis zwei Wörter oder eine Zahl).",
     "passage": {
      "passage_id": "Der_Hörverlag_p008",
      "article": "Der_Hörverlag",
@@ -376,7 +376,7 @@
     "task": "Hören Aufgabe 2",
     "format": "Multiple Choice a/b/c, 15 Items, je 1 Punkt, Texte werden zweimal gehört",
     "time_min": 25,
-    "instruction": "Du hörst zwei Texte, jeweils zweimal. Kreuze die richtige Antwort (a, b oder c) an.",
+    "instruction": "Sie hören zwei Texte, jeweils zweimal. Kreuzen Sie die richtige Antwort (a, b oder c) an.",
     "passages": [
      {
       "passage_id": "Über_Sinn_und_Bedeutung_p043",
@@ -612,7 +612,7 @@
     "task": "Schreiben Aufgabe 1",
     "format": "Text schreiben nach Vorgabe von 5 Leitpunkten (mindestens 200 Wörter), 20 Punkte",
     "time_min": 65,
-    "instruction": "Wähle eines der beiden Themen und schreibe eine Stellungnahme zu allen fünf Punkten.",
+    "instruction": "Wählen Sie eines der beiden Themen und schreiben Sie eine Stellungnahme zu allen fünf Punkten.",
     "min_words": 200,
     "topics": [
      {
@@ -656,7 +656,7 @@
     "task": "Schreiben Aufgabe 2",
     "format": "formelle E-Mail/Brief mit 10 Lücken, 10 x 0,5 Punkte, ein oder zwei Wörter pro Lücke",
     "time_min": 15,
-    "instruction": "Der Autor/die Autorin schreibt zwei Briefe über denselben Vorfall: einen privaten und einen formellen. Fülle die Lücken im zweiten Brief. Nutze dazu eventuell die Informationen aus dem ersten Brief. Gewertet werden nur völlig korrekte Antworten.",
+    "instruction": "Der Autor/die Autorin schreibt zwei Briefe über denselben Vorfall: einen privaten und einen formellen. Füllen Sie die Lücken im zweiten Brief. Nutzen Sie dazu eventuell die Informationen aus dem ersten Brief. Gewertet werden nur völlig korrekte Antworten.",
     "letter_1": "Liebe Sophie,\n\nstell dir vor, meine neue Waschmaschine ist nach drei Wochen angekommen, obwohl der Händler fünf Werktage versprochen hatte. Und jetzt dreht sich die Trommel nicht mehr! Beim Kundendienst habe ich mehrmals angerufen, aber man hat mich jedes Mal auf später vertröstet.\n\nIch habe 489 Euro bezahlt und will das Geld zurück. Heute schreibe ich dem Händler, dass ich vom Kauf zurücktrete.\n\nLiebe Grüße\nJana",
     "letter_2": "An den Online-Shop HausTechnik24, Kundenservice\n\nSehr __(0)__ Damen und Herren,\n\nam 12. März habe ich bei Ihnen eine Waschmaschine __(01)__. Laut Bestellbestätigung sollte sie innerhalb von fünf Werktagen __(02)__ werden. Geliefert wurde sie jedoch erst nach drei Wochen, und die Trommel dreht sich __(03)__ mehr.\n\nIch habe Ihren Kundendienst mehrfach angerufen, aber jedes Mal __(04)__ man mich auf später. __(05)__ diesen Umständen bin ich nicht bereit, das Gerät zu behalten.\n\nDeshalb trete ich vom Kaufvertrag __(06)__. Bitte überweisen Sie den Kaufpreis von 489 Euro bis spätestens 20. April auf mein Konto. Das Gerät steht zur Abholung __(07)__. Ich bitte Sie, mir den Eingang dieses Schreibens schriftlich zu __(08)__. Sollte der Betrag nicht rechtzeitig eingehen, werde ich rechtliche Schritte __(09)__.\n\nMit freundlichen __(10)__\nJana Schubert",
     "example": {
