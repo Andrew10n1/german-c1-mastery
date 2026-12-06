@@ -208,21 +208,22 @@ internal fun DaylightProfileHeader(
         val fittedSize = fitted ?: 56.dp
         val heroSize = with(density) { fittedSize.toSp() }
         if (trailing != null) {
-            Box(modifier = Modifier.align(Alignment.TopEnd).padding(end = 24.dp, top = 54.dp)) { trailing() }
+            Box(modifier = Modifier.align(Alignment.TopEnd).padding(end = 18.dp, top = 54.dp)) { trailing() }
         }
         Column(
             modifier = Modifier
                 .align(Alignment.TopStart)
                 .fillMaxWidth()
-                .padding(start = 22.dp, end = 22.dp, top = contentTopPadding, bottom = 18.dp),
+                // 6 Dec 2026 (worker 3, rc-2 critique): header content lands on the shared 18dp
+                // margin like the list below it (was 22dp, a 4dp disagreement).
+                .padding(start = 18.dp, end = 18.dp, top = contentTopPadding, bottom = 18.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Text(
                 text = kicker.uppercase(),
                 style = DaylightLabel,
                 color = ivory.copy(alpha = 0.85f),
-                maxLines = 1,
-                modifier = Modifier.padding(start = 2.dp)
+                maxLines = 1
             )
             Text(
                 text = title,

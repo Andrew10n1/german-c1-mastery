@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyRow
@@ -19,11 +20,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.data.resource.GermanLearningResource
 import com.example.data.resource.GermanResourceFormat
 import com.example.data.resource.ResourceVerificationState
@@ -125,14 +128,28 @@ internal fun ExploreFilterChip(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    // 3 Dec 2026 (lane I, audit 2 #6): ghost outline chips are gone; the shared DsChip is
-    // charcoal fill + ivory text, selected = ivory fill.
-    com.example.ui.ds.DsChip(
-        text = label,
-        selected = selected,
-        onClick = onClick,
-        modifier = modifier.semantics { this.selected = selected }
-    )
+    // 6 Dec 2026 (worker 3, rc-2 critique): DsChip's selected state is a white pill - off-spec.
+    // Same local recipe as the Bibliothek chip: radius 12, selected = 16% violet fill + violet
+    // text, unselected = ElevatedSurface. Labels, order and selection behaviour are unchanged.
+    val fill = if (selected) com.example.ui.ds.PaletteB.AccentViolet.copy(alpha = 0.16f) else com.example.ui.ds.PaletteB.ElevatedSurface
+    val ink = if (selected) com.example.ui.ds.PaletteB.AccentVioletLight else com.example.ui.ds.PaletteB.TextPrimary
+    Box(
+        modifier = modifier
+            .clip(RoundedCornerShape(12.dp))
+            .background(fill)
+            .heightIn(min = 48.dp)
+            .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
+            .padding(horizontal = 18.dp, vertical = 10.dp)
+            .semantics { this.selected = selected },
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = label,
+            style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 14.sp, fontWeight = FontWeight.Medium),
+            color = ink,
+            maxLines = 1
+        )
+    }
 }
 
 /** Thema (active topic, tap to clear), Quelle, Schwierigkeit and Dauer, in one quiet block. */
