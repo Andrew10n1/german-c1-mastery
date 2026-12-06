@@ -3,98 +3,98 @@
     "items": [
       {
         "correctIndex": 0,
-        "explanation": "Im Text heißt es: „Er lebt von der Achtung der gegnerischen Positionen und gehört zum Wesen der Demokratie.“ Passend ist „Achtung“.",
-        "keySentence": "Er lebt von der Achtung der gegnerischen Positionen und gehört zum Wesen der Demokratie.",
+        "explanation": "Der Text besagt explizit, dass 'compromissum' bedeutete, dass die streitenden Parteien «gemeinsam versprechen (...), sich dem Schiedsspruch eines zuvor als Schiedsrichter angerufenen Dritten zu unterwerfen.» Option A gibt dies präzise wieder.",
+        "keySentence": "Der schon bei Cicero belegte Ausdruck compromissum stammt aus der lateinischen Rechtssprache und bedeutete dort, dass die streitenden Parteien „gemeinsam versprechen“ (com-promittunt), sich dem Schiedsspruch eines zuvor als Schiedsrichter angerufenen Dritten zu unterwerfen.",
         "options": [
-          "Achtung",
-          "Beispiel",
-          "Seite",
-          "Konflikt"
+          "Parteien verpflichteten sich gemeinsam dazu, sich dem Schiedsspruch eines Dritten zu unterwerfen.",
+          "Streitende Parteien mussten eine finanzielle Pfandsumme hinterlegen, die im Erfolgsfall verdoppelt wurde.",
+          "Zwei Kontrahenten einigten sich in einem gerichtlichen Verfahren eigenständig auf einen Vergleich.",
+          "Konfliktparteien versprachen, ihre Forderungen im Sinne einer gütlichen Mutsühne zu halbieren."
         ],
         "provenance": {
-          "authorship": "machine-draft-from-real-text",
+          "authorship": "machine-lifted-from-real-text",
           "derivedFrom": "c1_real_readings.json:c1x-argument-concession (https://de.wikipedia.org/wiki/Kompromiss)",
-          "distractorSource": "text",
-          "review": "pending"
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
         },
-        "question": "Welches Wort passt laut Text in die Lücke? «Er lebt von der ____ der gegnerischen Positionen und gehört zum Wesen der Demokratie.»",
-        "type": "DETAIL"
-      },
-      {
-        "correctIndex": 1,
-        "explanation": "Im Text heißt es: „Und oft steht hinter einem Wunsch oder einem Interesse ein verborgenes und viel wesentlicheres Bedürfnis.“ Passend ist „Interesse“.",
-        "keySentence": "Und oft steht hinter einem Wunsch oder einem Interesse ein verborgenes und viel wesentlicheres Bedürfnis.",
-        "options": [
-          "Kontrahenten",
-          "Interesse",
-          "Rechtsstreit",
-          "Kompromiss"
-        ],
-        "provenance": {
-          "authorship": "machine-draft-from-real-text",
-          "derivedFrom": "c1_real_readings.json:c1x-argument-concession (https://de.wikipedia.org/wiki/Kompromiss)",
-          "distractorSource": "text",
-          "review": "pending"
-        },
-        "question": "Welches Wort passt laut Text in die Lücke? «Und oft steht hinter einem Wunsch oder einem ____ ein verborgenes und viel wesentlicheres Bedürfnis.»",
+        "question": "Was besagte der aus der lateinischen Rechtssprache stammende Ausdruck 'compromissum' laut Text ursprünglich?",
         "type": "DETAIL"
       },
       {
         "correctIndex": 0,
-        "explanation": "Im Text heißt es: „Ein Kompromiss kann auch das Ergebnis einer Situation sein, in der zwar eine Seite sich vollständig durchsetzen und dieses Ergebnis auch aufrechterhalten könnte, jedoch neben dem Ziel, auf das sich der Kompromiss bezieht, weitere konfliktträchtige Ziele bestehen.“ Passend ist „bestehen“.",
+        "explanation": "Der Text nennt das Beispiel, dass Land A Land B zwar vollständig beherrschen könnte, dies aber zu geringerer Produktivität und verminderten Steuereinnahmen führt («Abwägen der Opportunitätskosten»), weshalb ein Kompromiss vorteilhafter sein kann.",
         "keySentence": "Ein Kompromiss kann auch das Ergebnis einer Situation sein, in der zwar eine Seite sich vollständig durchsetzen und dieses Ergebnis auch aufrechterhalten könnte, jedoch neben dem Ziel, auf das sich der Kompromiss bezieht, weitere konfliktträchtige Ziele bestehen.",
         "options": [
-          "bestehen",
-          "solchen",
-          "machen",
-          "möglichen"
+          "Die Furcht vor den Opportunitätskosten und negativen Folgeeffekten der totalen Herrschaft.",
+          "Das gesetzliche Verbot von militärischen Auseinandersetzungen in staatlichen Verbünden.",
+          "Die Tatsache, dass der Gegner andernfalls rechtliche Schritte vor einem Gericht einleiten würde.",
+          "Der absolute Ausschluss von Win-Win-Lösungen in zwischenstaatlichen Konflikten."
         ],
         "provenance": {
-          "authorship": "machine-draft-from-real-text",
+          "authorship": "machine-lifted-from-real-text",
           "derivedFrom": "c1_real_readings.json:c1x-argument-concession (https://de.wikipedia.org/wiki/Kompromiss)",
-          "distractorSource": "text",
-          "review": "pending"
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
         },
-        "question": "Welches Wort passt in diesem Zusammenhang in die Lücke? «Ein Kompromiss kann auch das Ergebnis einer Situation sein, in der zwar eine Seite sich vollständig durchsetzen und dieses Ergebnis auch aufrechterhalten könnte, jedoch neben dem Ziel, auf das sich der Kompromiss bezieht, weitere konfliktträchtige Ziele ____.»",
-        "type": "VOCABULARY"
-      },
-      {
-        "correctIndex": 2,
-        "explanation": "Der Satz „Beispielsweise wenn absehbar ist, dass einer verliert, aber damit das Problem nicht gelöst ist, oder wenn unklar ist, wer verliert, aber klar ist, dass das Problem so oder so nicht gelöst ist.“ beginnt mit „Beispielsweise“. Er nennt ein Beispiel für das vorher Gesagte.",
-        "keySentence": "Beispielsweise wenn absehbar ist, dass einer verliert, aber damit das Problem nicht gelöst ist, oder wenn unklar ist, wer verliert, aber klar ist, dass das Problem so oder so nicht gelöst ist.",
-        "options": [
-          "Er setzt dem vorher Gesagten einen Einwand oder Gegensatz entgegen.",
-          "Er nennt eine Folge des vorher Gesagten.",
-          "Er nennt ein Beispiel für das vorher Gesagte.",
-          "Er nennt die Ursache des vorher Gesagten."
-        ],
-        "provenance": {
-          "authorship": "machine-draft-from-real-text",
-          "derivedFrom": "c1_real_readings.json:c1x-argument-concession (https://de.wikipedia.org/wiki/Kompromiss)",
-          "distractorSource": "fixed-relation-set",
-          "review": "pending"
-        },
-        "question": "Wie verhält sich der zweite Satz zum ersten? «Dieser kann aus direkten Verhandlungen der Kontrahenten hervorgehen oder vom Gericht vorgeschlagen werden.» «Beispielsweise wenn absehbar ist, dass einer verliert, aber damit das Problem nicht gelöst ist, oder wenn unklar ist, wer verliert, aber klar ist, dass das Problem so oder so nicht gelöst ist.»",
+        "question": "Welcher Umstand kann laut Text dazu führen, dass ein Kompromiss gewählt wird, obwohl eine Partei in der Lage wäre, sich komplett durchzusetzen?",
         "type": "INFERENCE"
       },
       {
-        "correctIndex": 2,
-        "explanation": "Im Text heißt es: „Wenn beide in gleicher Situation sind, bietet es sich an, die Ersparnis hälftig zu teilen.“ Passend ist „gleicher“.",
-        "keySentence": "Wenn beide in gleicher Situation sind, bietet es sich an, die Ersparnis hälftig zu teilen.",
+        "correctIndex": 0,
+        "explanation": "Im Originaltext heißt es: «... Nachteile, die durch den Kompromiss entstehen.» Der Passivbezug erfordert ein Verb, das den Ursprung der Nachteile beschreibt; 'entstehen' passt hier perfekt.",
+        "keySentence": "Der Kompromiss soll also die Eskalation des Konflikts verhindern, da die möglichen Kosten einer Niederlage höher bewertet werden als die Nachteile, die durch den Kompromiss entstehen.",
         "options": [
-          "möglicher",
-          "vorher",
-          "gleicher",
-          "nachher"
+          "entstehen",
+          "abwenden",
+          "verursachen",
+          "einfordern"
         ],
         "provenance": {
-          "authorship": "machine-draft-from-real-text",
+          "authorship": "machine-lifted-from-real-text",
           "derivedFrom": "c1_real_readings.json:c1x-argument-concession (https://de.wikipedia.org/wiki/Kompromiss)",
-          "distractorSource": "text",
-          "review": "pending"
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
         },
-        "question": "Welches Wort passt in diesem Zusammenhang in die Lücke? «Wenn beide in ____ Situation sind, bietet es sich an, die Ersparnis hälftig zu teilen.»",
+        "question": "Welches Wort ergänzt die Lücke im folgenden Belegsatz grammatisch und semantisch korrekt?\n\n«Der Kompromiss soll also die Eskalation des Konflikts verhindern, da die möglichen Kosten einer Niederlage höher bewertet werden als die Nachteile, die durch den Kompromiss ____ werden.»",
         "type": "VOCABULARY"
+      },
+      {
+        "correctIndex": 1,
+        "explanation": "Bereits im ersten Absatz wird definiert, dass ein Kompromiss die Lösung durch gegenseitige freiwillige Übereinkunft unter beiderseitigem Verzicht auf Teile der Forderungen ist.",
+        "keySentence": "Ein Kompromiss ist die Lösung eines Konfliktes durch gegenseitige freiwillige Übereinkunft, unter beiderseitigem Verzicht auf Teile der jeweils gestellten Forderungen.",
+        "options": [
+          "Er löst tief verwurzelte Konflikte stets restlos auf, indem er die verborgenen Bedürfnisse beider Seiten vollständig befriedigt.",
+          "Er stellt eine Übereinkunft dar, bei der Beteiligte unter gegenseitigem Verzicht auf Forderungen aufeinander zugehen.",
+          "Er dient primär dazu, die eigene Position kompromisslos durchzusetzen und den Kontrahenten zu besiegen.",
+          "Er basiert im Gegensatz zur Mediation immer auf einer rein zufälligen Aufteilung von strittigen Ressourcen."
+        ],
+        "provenance": {
+          "authorship": "machine-lifted-from-real-text",
+          "derivedFrom": "c1_real_readings.json:c1x-argument-concession (https://de.wikipedia.org/wiki/Kompromiss)",
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
+        },
+        "question": "Welche zentrale Aussage lässt sich über das Wesen und Ziel eines Kompromisses ableiten?",
+        "type": "KERNAUSSAGE"
+      },
+      {
+        "correctIndex": 2,
+        "explanation": "Der Text beschreibt den Formelkompromiss als Übereinkunft, in der jede Partei ihre Sicht der Dinge in der Formel untergebracht hat, «[o]hne dass eine der Parteien oder beide als Verlierer gelten können» und wobei der Konflikt ungelöst bleibt.",
+        "keySentence": "Ein Formelkompromiss ist eine Übereinkunft darüber, dass jede der streitenden Parteien in der Vereinbarung (der situationsbeschreibenden Formel) ihre Sicht der Dinge beziehungsweise ihre Interessen untergebracht hat.",
+        "options": [
+          "Er führt stets zu einer endgültigen, rechtlich bindenden Regelung im Parlament ohne spätere Nachverhandlungen.",
+          "Er sorgt dafür, dass sich beide Parteien auf den kleinsten gemeinsamen Nenner einigen und dabei faktisch verlieren.",
+          "Er bringt die jeweiligen Sichtweisen der Konfliktparteien in einer Formel unter, während der Konflikt selbst ungelöst bleibt.",
+          "Er zwingt die Beteiligten dazu, ihre ursprünglichen Forderungen vollständig aufzugeben und eine Win-Win-Lösung zu suchen."
+        ],
+        "provenance": {
+          "authorship": "machine-lifted-from-real-text",
+          "derivedFrom": "c1_real_readings.json:c1x-argument-concession (https://de.wikipedia.org/wiki/Kompromiss)",
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
+        },
+        "question": "Was zeichnet einen sogenannten «Formelkompromiss» nach den Ausführungen des Textes aus?",
+        "type": "DETAIL"
       }
     ],
     "unitId": "c1x-argument-concession"
@@ -102,98 +102,98 @@
   {
     "items": [
       {
-        "correctIndex": 3,
-        "explanation": "Im Text heißt es: „Im 19. Jahrhundert hatte der Schotte John Sinclair das Wort erstmals in seiner heutigen Bedeutung des allgemeinen Sammelns und Auswertens von Daten benutzt.“ Passend ist „19“.",
-        "keySentence": "Im 19. Jahrhundert hatte der Schotte John Sinclair das Wort erstmals in seiner heutigen Bedeutung des allgemeinen Sammelns und Auswertens von Daten benutzt.",
-        "options": [
-          "2700",
-          "38",
-          "20",
-          "19"
-        ],
-        "provenance": {
-          "authorship": "machine-draft-from-real-text",
-          "derivedFrom": "c1_real_readings.json:c1x-data-evidence (https://de.wikipedia.org/wiki/Statistik)",
-          "distractorSource": "text+perturbed",
-          "review": "pending"
-        },
-        "question": "Welche Angabe passt laut Text in die Lücke? «Im ____. Jahrhundert hatte der Schotte John Sinclair das Wort erstmals in seiner heutigen Bedeutung des allgemeinen Sammelns und Auswertens von Daten benutzt.»",
-        "type": "DETAIL"
-      },
-      {
-        "correctIndex": 3,
-        "explanation": "Im Text heißt es: „Die Wahrscheinlichkeitstheorie liefert die Grundlagen für die erforderlichen Schätz- und Testverfahren.“ Passend ist „erforderlichen“.",
-        "keySentence": "Die Wahrscheinlichkeitstheorie liefert die Grundlagen für die erforderlichen Schätz- und Testverfahren.",
-        "options": [
-          "mathematischen",
-          "historischen",
-          "umfangreichen",
-          "erforderlichen"
-        ],
-        "provenance": {
-          "authorship": "machine-draft-from-real-text",
-          "derivedFrom": "c1_real_readings.json:c1x-data-evidence (https://de.wikipedia.org/wiki/Statistik)",
-          "distractorSource": "text",
-          "review": "pending"
-        },
-        "question": "Welches Wort passt in diesem Zusammenhang in die Lücke? «Die Wahrscheinlichkeitstheorie liefert die Grundlagen für die ____ Schätz- und Testverfahren.»",
-        "type": "VOCABULARY"
-      },
-      {
         "correctIndex": 2,
-        "explanation": "Im Text heißt es: „In Deutschland fand die erste Volkszählung 1449 in Nürnberg statt.“ Passend ist „1449“.",
-        "keySentence": "In Deutschland fand die erste Volkszählung 1449 in Nürnberg statt.",
+        "explanation": "Der Text besagt, dass die explorative Statistik methodisch eine Zwischenform der beiden vorgenannten Teilbereiche (deskriptiv und induktiv) ist und systematisch mögliche Zusammenhänge sucht.",
+        "keySentence": "Dies ist methodisch eine Zwischenform der beiden vorgenannten Teilbereiche, bekommt als Anwendungsform jedoch zunehmend eine eigenständige Bedeutung.",
         "options": [
-          "1665",
-          "1616",
-          "1449",
-          "1562"
+          "Sie ersetzt langfristig sowohl die deskriptive als auch die induktive Statistik vollständig.",
+          "Sie konzentriert sich ausschließlich auf die grafische Verdichtung von Daten in Tabellen.",
+          "Sie agiert als methodische Zwischenform und sucht systematisch nach Zusammenhängen.",
+          "Sie liefert endgültig gesicherte Ergebnisse ohne vorherige induktive Testverfahren."
         ],
         "provenance": {
-          "authorship": "machine-draft-from-real-text",
+          "authorship": "machine-lifted-from-real-text",
           "derivedFrom": "c1_real_readings.json:c1x-data-evidence (https://de.wikipedia.org/wiki/Statistik)",
-          "distractorSource": "text",
-          "review": "pending"
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
         },
-        "question": "Welche Angabe passt laut Text in die Lücke? «In Deutschland fand die erste Volkszählung ____ in Nürnberg statt.»",
+        "question": "Welche Funktion hat die explorative Statistik im Vergleich zu den anderen Teilbereichen?",
         "type": "DETAIL"
       },
       {
-        "correctIndex": 0,
-        "explanation": "Der Satz „Die Universitätsstatistiker haben jedoch selbst keine Erhebungen durchgeführt, sondern durch den Zugang zu den amtlichen Statistiken diese bearbeitet und veröffentlicht.“ beginnt mit „jedoch“. Er setzt dem vorher Gesagten einen Einwand oder Gegensatz entgegen.",
-        "keySentence": "Die Universitätsstatistiker haben jedoch selbst keine Erhebungen durchgeführt, sondern durch den Zugang zu den amtlichen Statistiken diese bearbeitet und veröffentlicht.",
+        "correctIndex": 1,
+        "explanation": "Der Text erwähnt, dass historische Ergebnisse der amtlichen Statistik im Gegensatz zu heute nicht veröffentlicht wurden und als Staatsgeheimnisse galten, was auf eine Nutzung als vertrauliches Herrschaftswissen schließen lässt.",
+        "keySentence": "Im Gegensatz zu heutigen Ergebnissen der amtlichen Statistik wurden die erstellten Statistiken nicht veröffentlicht und galten als Staatsgeheimnisse.",
         "options": [
-          "Er setzt dem vorher Gesagten einen Einwand oder Gegensatz entgegen.",
-          "Er nennt eine Folge des vorher Gesagten.",
-          "Er fügt eine weitere, gleichrangige Information hinzu.",
-          "Er nennt ein Beispiel für das vorher Gesagte."
+          "Ihre Ergebnisse waren anfangs ausschließlich für die breite Öffentlichkeit bestimmt.",
+          "Frühe amtliche Statistiken wurden primär als vertrauliche Herrschaftswissen genutzt.",
+          "Die erste deutsche Volkszählung wurde von Colbert im Jahre 1665 in Paris durchgeführt.",
+          "Staatliche Behörden in Europa erfassten Daten ab dem Mittelalter vollkommen einheitlich."
         ],
         "provenance": {
-          "authorship": "machine-draft-from-real-text",
+          "authorship": "machine-lifted-from-real-text",
           "derivedFrom": "c1_real_readings.json:c1x-data-evidence (https://de.wikipedia.org/wiki/Statistik)",
-          "distractorSource": "fixed-relation-set",
-          "review": "pending"
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
         },
-        "question": "Wie verhält sich der zweite Satz zum ersten? «Erst später kamen tabellarische Aufstellungen hinzu, wie bei Büsching.» «Die Universitätsstatistiker haben jedoch selbst keine Erhebungen durchgeführt, sondern durch den Zugang zu den amtlichen Statistiken diese bearbeitet und veröffentlicht.»",
+        "question": "Was lässt sich aus den historischen Fakten zur amtlichen Statistik ableiten?",
         "type": "INFERENCE"
       },
       {
         "correctIndex": 1,
-        "explanation": "Im Text heißt es: „Am Ende des 19. Jahrhunderts fand der Begriff der „Population“ vermehrt Anwendung.“ Passend ist „Jahrhunderts“.",
-        "keySentence": "Am Ende des 19. Jahrhunderts fand der Begriff der „Population“ vermehrt Anwendung.",
+        "explanation": "Im Text steht im entsprechenden Kontext: «gewinnt auch die Statistik und die aus ihr abgeleitete Analyse dieser Daten an Bedeutung.»",
+        "keySentence": "Da die Menge an Daten in allen Disziplinen rasant zunimmt, gewinnt auch die Statistik und die aus ihr abgeleitete Analyse dieser Daten an Bedeutung.",
         "options": [
-          "Italieners",
-          "Jahrhunderts",
-          "Kurfürsten",
-          "Deutschen"
+          "verliert",
+          "gewinnt",
+          "schwindet",
+          "erscheint"
         ],
         "provenance": {
-          "authorship": "machine-draft-from-real-text",
+          "authorship": "machine-lifted-from-real-text",
           "derivedFrom": "c1_real_readings.json:c1x-data-evidence (https://de.wikipedia.org/wiki/Statistik)",
-          "distractorSource": "text",
-          "review": "pending"
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
         },
-        "question": "Welches Wort passt laut Text in die Lücke? «Am Ende des 19. ____ fand der Begriff der „Population“ vermehrt Anwendung.»",
+        "question": "Welches Wort ergänzt die Lücke im folgenden Satz aus dem Text grammatisch und semantisch korrekt?\n\n«Die Statistik stellt somit die theoretische Grundlage aller quantitativen Forschung dar. Da die Menge an Daten in allen Disziplinen rasant zunimmt, ____ auch die Statistik und die aus ihr abgeleitete Analyse dieser Daten an Bedeutung.»",
+        "type": "VOCABULARY"
+      },
+      {
+        "correctIndex": 1,
+        "explanation": "Der erste Abschnitt beschreibt Statistik umfassend als Lehre zum Umgang mit quantitativen Informationen, die als Hilfswissenschaft in zahlreichen empirischen und Naturwissenschaften verwendet wird.",
+        "keySentence": "Die Statistik wird als Hilfswissenschaft von allen empirischen Disziplinen und Naturwissenschaften verwendet, wie zum Beispiel der Medizin [...] und der Physik.",
+        "options": [
+          "Statistik beschränkt sich ausschließlich auf mathematische Beweisführungen in der reinen Analysis.",
+          "Statistik ist eine fundamentale Methode zur Datenanalyse, die als Hilfswissenschaft in diversen Disziplinen dient.",
+          "Die moderne Statistik hat sich vollständig von ihren historischen Wurzeln im Bereich der reinen Mathematik gelöst.",
+          "Statistik wird vor allem in der Medizin eingesetzt, während andere Naturwissenschaften sie kaum nutzen."
+        ],
+        "provenance": {
+          "authorship": "machine-lifted-from-real-text",
+          "derivedFrom": "c1_real_readings.json:c1x-data-evidence (https://de.wikipedia.org/wiki/Statistik)",
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
+        },
+        "question": "Welche Aussage gibt den Hauptgedanken des ersten Textabschnitts am treffendsten wieder?",
+        "type": "KERNAUSSAGE"
+      },
+      {
+        "correctIndex": 1,
+        "explanation": "Der Text erklärt, dass die Universitätsstatistik anfangs nur textuelle Beschreibungen wie Regierungsformen und Gesetzesbestimmungen enthielt und keine eigenen Erhebungen durchführte.",
+        "keySentence": "Die Universitätsstatistik sollte mehr eine allgemeine Informationsquelle für Staatsmänner sein und enthielt anfangs nur textuelle Beschreibungen.",
+        "options": [
+          "Sie führte eigene umfangreiche Feldforschungen und Befragungen in der Bevölkerung durch.",
+          "Sie bestand primär aus textuellen Beschreibungen von Regierungsformen und Gesetzen.",
+          "Sie wurde von Staatsmännern im 17. Jahrhundert als geheimes Instrument der Verwaltung erfunden.",
+          "Sie konzentrierte sich von Beginn an ausschließlich auf exakte quantitative Berechnungen."
+        ],
+        "provenance": {
+          "authorship": "machine-lifted-from-real-text",
+          "derivedFrom": "c1_real_readings.json:c1x-data-evidence (https://de.wikipedia.org/wiki/Statistik)",
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
+        },
+        "question": "Wodurch zeichnete sich die sogenannte Universitätsstatistik im Vergleich zur amtlichen Statistik aus?",
         "type": "DETAIL"
       }
     ],
@@ -303,97 +303,97 @@
     "items": [
       {
         "correctIndex": 1,
-        "explanation": "Im Text heißt es: „Typische Branchen sind der Elektronische Handel, Anwendungssoftware, Finanztechnologie, Biotechnologie, Nanotechnologie, neue Fertigungsverfahren, Industrie 4.0 oder Luft- und Raumfahrttechnik.“ Passend ist „4.0“.",
-        "keySentence": "Typische Branchen sind der Elektronische Handel, Anwendungssoftware, Finanztechnologie, Biotechnologie, Nanotechnologie, neue Fertigungsverfahren, Industrie 4.0 oder Luft- und Raumfahrttechnik.",
+        "explanation": "Der Text definiert Start-ups direkt als Unternehmensgründungen mit einer Geschäftsidee und hohem Wachstumspotenzial, die oft in jungen Märkten operieren und innovative Ansätze verfolgen.",
+        "keySentence": "Ein Start-up-Unternehmen (von englisch to start up ‚gründen, in Gang setzen‘), auch Startup-Unternehmen oder kurz Start-up, ist eine Unternehmensgründung mit einer Geschäftsidee und hohem Wachstumspotenzial.",
         "options": [
-          "5.0",
-          "4.0",
-          "8.0",
-          "2.0"
+          "Sie bleiben dauerhaft als eigenständige Start-ups bestehen, sobald sie erfolgreich sind.",
+          "Sie zeichnen sich durch ein hohes Wachstumspotenzial und innovative Ansätze in jungen Märkten aus.",
+          "Sie konzentrieren sich ausschließlich auf traditionelle Branchen mit bereits etablierten Marktstrukturen.",
+          "Sie nutzen im Gegensatz zu etablierten Firmen grundsätzlich ausschließlich klassische Finanzierungsquellen."
         ],
         "provenance": {
-          "authorship": "machine-draft-from-real-text",
+          "authorship": "machine-lifted-from-real-text",
           "derivedFrom": "c1_real_readings.json:c1x-exp-01 (https://de.wikipedia.org/wiki/Start-up-Unternehmen)",
-          "distractorSource": "perturbed",
-          "review": "pending"
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
         },
-        "question": "Welche Angabe passt laut Text in die Lücke? «Typische Branchen sind der Elektronische Handel, Anwendungssoftware, Finanztechnologie, Biotechnologie, Nanotechnologie, neue Fertigungsverfahren, Industrie ____ oder Luft- und Raumfahrttechnik.»",
+        "question": "Welche zentrale Aussage lässt sich über die Definition und Entwicklung von Start-ups treffen?",
+        "type": "KERNAUSSAGE"
+      },
+      {
+        "correctIndex": 2,
+        "explanation": "Im Text wird ausdrücklich erwähnt, dass das Silicon Valley einen extremen Kult der Nähe pflegt, in dem persönliche Anwesenheit Pflicht ist und virtuelle Kommunikation als verpönt gilt.",
+        "keySentence": "So prägt zum Beispiel Silicon Valley auch einen extremen Kult der Nähe – persönliche Anwesenheit ist Pflicht, virtuelle Kommunikation ist verpönt; wer wegfährt, verliert den Anschluss und wer dort ist, bekommt Kontakte.",
+        "options": [
+          "Virtuelle Meetings werden bevorzugt, um Reisezeiten zu minimieren.",
+          "Schriftlicher Austausch per E-Mail ersetzt oft persönliche Treffen.",
+          "Persönliche Begegnungen vor Ort sind zwingend erforderlich.",
+          "Weite Wege zu Geschäftspartnern gelten als förderlich für Innovationen."
+        ],
+        "provenance": {
+          "authorship": "machine-lifted-from-real-text",
+          "derivedFrom": "c1_real_readings.json:c1x-exp-01 (https://de.wikipedia.org/wiki/Start-up-Unternehmen)",
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
+        },
+        "question": "Welche Besonderheit bezüglich der Kommunikation zeichnet die Startup-Szene im Silicon Valley laut dem Text aus?",
         "type": "DETAIL"
       },
       {
-        "correctIndex": 3,
-        "explanation": "Der Satz „So waren beispielsweise Page und Brin beide 25 Jahre alt, als sie ihre Firma gründeten und Mark Zuckerberg erst 20, als er zusammen mit drei Mitstudenten Facebook gründete.“ beginnt mit „beispielsweise“. Er nennt ein Beispiel für das vorher Gesagte.",
-        "keySentence": "So waren beispielsweise Page und Brin beide 25 Jahre alt, als sie ihre Firma gründeten und Mark Zuckerberg erst 20, als er zusammen mit drei Mitstudenten Facebook gründete.",
+        "correctIndex": 2,
+        "explanation": "Der Text besagt, dass bei Gründungen von weiblichen Teams der Frauenanteil der Belegschaft fast doppelt so groß ist wie bei Männerteams, woraus man im Umkehrschluss folgert, dass von Männern gegründete Teams weniger Frauen in der Belegschaft haben.",
+        "keySentence": "Wurden die Unternehmen von weiblichen Teams gegründet, sei der Frauenanteil der Belegschaft fast doppelt so groß wie bei Gründungen von Männerteams.",
         "options": [
-          "Er fügt eine weitere, gleichrangige Information hinzu.",
-          "Er nennt die Ursache des vorher Gesagten.",
-          "Er setzt dem vorher Gesagten einen Einwand oder Gegensatz entgegen.",
-          "Er nennt ein Beispiel für das vorher Gesagte."
+          "Frauen sind vor allem im Technologiesektor stark vertreten.",
+          "Von Frauen gegründete Teams erzielen grundsätzlich höhere Unternehmensbewertungen.",
+          "Männliche Gründerteams weisen in der Regel einen geringeren Frauenanteil in der Belegschaft auf.",
+          "Die Mehrheit aller Gründer hat einen Abschluss in den Ingenieurwissenschaften."
         ],
         "provenance": {
-          "authorship": "machine-draft-from-real-text",
+          "authorship": "machine-lifted-from-real-text",
           "derivedFrom": "c1_real_readings.json:c1x-exp-01 (https://de.wikipedia.org/wiki/Start-up-Unternehmen)",
-          "distractorSource": "fixed-relation-set",
-          "review": "pending"
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
         },
-        "question": "Wie verhält sich der zweite Satz zum ersten? «Die Gründer von Startups sind oft verhältnismäßig jung.» «So waren beispielsweise Page und Brin beide 25 Jahre alt, als sie ihre Firma gründeten und Mark Zuckerberg erst 20, als er zusammen mit drei Mitstudenten Facebook gründete.»",
+        "question": "Welcher Rückschluss lässt sich aus den Ausführungen zur Gründerstruktur und zu Frauen in Start-ups ziehen?",
         "type": "INFERENCE"
       },
       {
-        "correctIndex": 1,
-        "explanation": "Im Text heißt es: „Wurden die Unternehmen von weiblichen Teams gegründet, sei der Frauenanteil der Belegschaft fast doppelt so groß wie bei Gründungen von Männerteams.“ Passend ist „Unternehmen“.",
-        "keySentence": "Wurden die Unternehmen von weiblichen Teams gegründet, sei der Frauenanteil der Belegschaft fast doppelt so groß wie bei Gründungen von Männerteams.",
-        "options": [
-          "Startup-Szene",
-          "Unternehmen",
-          "Verbindung",
-          "Geschäftsideen"
-        ],
-        "provenance": {
-          "authorship": "machine-draft-from-real-text",
-          "derivedFrom": "c1_real_readings.json:c1x-exp-01 (https://de.wikipedia.org/wiki/Start-up-Unternehmen)",
-          "distractorSource": "text",
-          "review": "pending"
-        },
-        "question": "Welches Wort passt laut Text in die Lücke? «Wurden die ____ von weiblichen Teams gegründet, sei der Frauenanteil der Belegschaft fast doppelt so groß wie bei Gründungen von Männerteams.»",
-        "type": "DETAIL"
-      },
-      {
         "correctIndex": 0,
-        "explanation": "Im Text heißt es: „Pre-Seed Stage Seed Stage Early Stage Growth Stage Later Stage Am Anfang finanzieren die Gründer ihre Idee aus der eigenen Tasche.“ Passend ist „finanzieren“.",
-        "keySentence": "Pre-Seed Stage Seed Stage Early Stage Growth Stage Later Stage Am Anfang finanzieren die Gründer ihre Idee aus der eigenen Tasche.",
+        "explanation": "Im Text wird beschrieben, dass Start-ups mitunter ganze Geschäftszweige verändern und dieser Prozess als Disruption bezeichnet wird.",
+        "keySentence": "Mitunter verändern Startups ganze Geschäftszweige und -modelle, was auch als Disruption bezeichnet wird.",
         "options": [
-          "finanzieren",
-          "besonderen",
-          "investieren",
-          "durchzuführen"
+          "Disruption",
+          "Diversifikation",
+          "Digitalisierung",
+          "Dezentralisierung"
         ],
         "provenance": {
-          "authorship": "machine-draft-from-real-text",
+          "authorship": "machine-lifted-from-real-text",
           "derivedFrom": "c1_real_readings.json:c1x-exp-01 (https://de.wikipedia.org/wiki/Start-up-Unternehmen)",
-          "distractorSource": "text",
-          "review": "pending"
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
         },
-        "question": "Welches Wort passt in diesem Zusammenhang in die Lücke? «Pre-Seed Stage Seed Stage Early Stage Growth Stage Later Stage Am Anfang ____ die Gründer ihre Idee aus der eigenen Tasche.»",
+        "question": "Ergänzen Sie das fehlende Wort im folgenden Belegsatz: «Mitunter verändern Startups ganze Geschäftszweige und -modelle, was auch als ________ bezeichnet wird.»",
         "type": "VOCABULARY"
       },
       {
-        "correctIndex": 1,
-        "explanation": "Im Text heißt es: „Seed-Investitionen gehen bis in den sechsstelligen Euro-Bereich, bei ein bis drei Mitarbeitern benötigen sie im Schnitt rund 700.000 Euro.“ Passend ist „700.000“.",
-        "keySentence": "Seed-Investitionen gehen bis in den sechsstelligen Euro-Bereich, bei ein bis drei Mitarbeitern benötigen sie im Schnitt rund 700.000 Euro.",
+        "correctIndex": 0,
+        "explanation": "Der Text führt aus, dass die erste formale Finanzierungsphase Seed-Runde genannt wird, in der private Geldgeber (meistens Business Angels) investieren.",
+        "keySentence": "Die erste formale Finanzierungsphase wird Seed-Runde genannt. Hier investieren private Geldgeber (meistens Business Angels) in das Startup.",
         "options": [
-          "350.000",
-          "700.000",
-          "875.000",
-          "800.000"
+          "Seed-Runde; private Geldgeber wie Business Angels investieren.",
+          "Early Stage; staatliche Förderbanken vergeben zinsfreie Darlehen.",
+          "Growth Stage; Venture-Capital-Gesellschaften kaufen Anteile.",
+          "Pre-Seed Stage; Familienmitglieder finanzieren Lebenshaltungskosten."
         ],
         "provenance": {
-          "authorship": "machine-draft-from-real-text",
+          "authorship": "machine-lifted-from-real-text",
           "derivedFrom": "c1_real_readings.json:c1x-exp-01 (https://de.wikipedia.org/wiki/Start-up-Unternehmen)",
-          "distractorSource": "perturbed",
-          "review": "pending"
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
         },
-        "question": "Welche Angabe passt laut Text in die Lücke? «Seed-Investitionen gehen bis in den sechsstelligen Euro-Bereich, bei ein bis drei Mitarbeitern benötigen sie im Schnitt rund ____ Euro.»",
+        "question": "Wie wird die erste formale Finanzierungsphase eines Start-ups im Text bezeichnet und wer investiert dort typischerweise?",
         "type": "DETAIL"
       }
     ],
@@ -402,99 +402,99 @@
   {
     "items": [
       {
-        "correctIndex": 0,
-        "explanation": "Im Text heißt es: „Stadtklima kann gesundheitliche Schäden (erhöhte Sterblichkeit und Krankheiten) und Veränderungen der Flora und Fauna verursachen.“ Passend ist „Flora“.",
-        "keySentence": "Stadtklima kann gesundheitliche Schäden (erhöhte Sterblichkeit und Krankheiten) und Veränderungen der Flora und Fauna verursachen.",
+        "correctIndex": 1,
+        "explanation": "Der Text beschreibt das Stadtklima als ein gegenüber dem Umland verändertes Lokalklima, das durch natürliche und anthropogene Faktoren geprägt wird.",
+        "keySentence": "Das Stadtklima wird von verschiedenen Klimafaktoren geprägt, die sich in zwei Kategorien einteilen lassen: natürliche Faktoren anthropogene Faktoren",
         "options": [
-          "Flora",
-          "Schatten",
-          "Boden",
-          "Zustrom"
+          "Das Stadtklima ist in allen Regionen der Welt durch exakt dieselben Temperaturwerte gekennzeichnet.",
+          "Das Stadtklima unterscheidet sich durch natürliche und anthropogene Einflüsse vom Umland.",
+          "Das Stadtklima wird ausschließlich durch die globale Erwärmung und Industrieabfälle geprägt.",
+          "Das Stadtklima besitzt dank starker Vegetation stets eine höhere Luftfeuchtigkeit als das Umland."
         ],
         "provenance": {
-          "authorship": "machine-draft-from-real-text",
+          "authorship": "machine-lifted-from-real-text",
           "derivedFrom": "c1_real_readings.json:c1x-exp-02 (https://de.wikipedia.org/wiki/Stadtklima)",
-          "distractorSource": "text",
-          "review": "pending"
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
         },
-        "question": "Welches Wort passt laut Text in die Lücke? «Stadtklima kann gesundheitliche Schäden (erhöhte Sterblichkeit und Krankheiten) und Veränderungen der ____ und Fauna verursachen.»",
+        "question": "Welche übergreifende Aussage lässt sich aus dem Text über das Stadtklima ableiten?",
+        "type": "KERNAUSSAGE"
+      },
+      {
+        "correctIndex": 1,
+        "explanation": "Im Text heißt es explizit, dass Starkregen und Gewitter länger anhalten und mehr Niederschlag abgeben, was auf eine deutlich höhere Konzentration an Kondensationskernen zurückzuführen ist.",
+        "keySentence": "Ursache hierfür ist eine deutlich höhere Konzentration an Kondensationskernen.",
+        "options": [
+          "Eine verringerte Windgeschwindigkeit in Straßenschluchten",
+          "Eine deutlich höhere Konzentration an Kondensationskernen",
+          "Ein stark erhöhter Infrarot-Ausstoß von Industrieanlagen",
+          "Eine durchgehend höhere relative Luftfeuchtigkeit im Stadtgebiet"
+        ],
+        "provenance": {
+          "authorship": "machine-lifted-from-real-text",
+          "derivedFrom": "c1_real_readings.json:c1x-exp-02 (https://de.wikipedia.org/wiki/Stadtklima)",
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
+        },
+        "question": "Welche Ursache wird im Text für das deutlich längere Anhalten von Starkregen und Gewittern in Städten genannt?",
         "type": "DETAIL"
       },
       {
         "correctIndex": 1,
-        "explanation": "Im Text heißt es: „Der Temperaturunterschied kann in großen Städten bis zu 10 °C betragen.“ Passend ist „10“.",
-        "keySentence": "Der Temperaturunterschied kann in großen Städten bis zu 10 °C betragen.",
+        "explanation": "Der Text hebt überraschend hervor, dass eine dichte und hohe Oberflächenbebauung zwar Wärme speichert, aber 'gleichzeitig ein Schatten­spender' ist.",
+        "keySentence": "Zwar speichert und gibt sie die Wärme länger ab, ist dafür aber gleichzeitig ein Schatten­spender.",
         "options": [
-          "35",
-          "10",
-          "78",
-          "1"
+          "Sie verhindert jegliche Entstehung von Kaltluftschneisen im Umland.",
+          "Sie wirkt trotz ihrer Wärmespeicherung gleichzeitig als Schattenspender.",
+          "Sie sorgt dafür, dass sich die Luft in Straßenschluchten nachts schneller abkühlt.",
+          "Sie verstärkt die UV-Strahlung im Sommer drastisch durch direkte Reflexion."
         ],
         "provenance": {
-          "authorship": "machine-draft-from-real-text",
+          "authorship": "machine-lifted-from-real-text",
           "derivedFrom": "c1_real_readings.json:c1x-exp-02 (https://de.wikipedia.org/wiki/Stadtklima)",
-          "distractorSource": "text",
-          "review": "pending"
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
         },
-        "question": "Welche Angabe passt laut Text in die Lücke? «Der Temperaturunterschied kann in großen Städten bis zu ____ °C betragen.»",
-        "type": "DETAIL"
-      },
-      {
-        "correctIndex": 1,
-        "explanation": "Der Satz „Somit kann man auch erklären, warum in der Stadt die Strahlungsbilanz geringer ist als die vom Umland.“ beginnt mit „Somit“. Er nennt eine Folge des vorher Gesagten.",
-        "keySentence": "Somit kann man auch erklären, warum in der Stadt die Strahlungsbilanz geringer ist als die vom Umland.",
-        "options": [
-          "Er fügt eine weitere, gleichrangige Information hinzu.",
-          "Er nennt eine Folge des vorher Gesagten.",
-          "Er setzt dem vorher Gesagten einen Einwand oder Gegensatz entgegen.",
-          "Er nennt ein Beispiel für das vorher Gesagte."
-        ],
-        "provenance": {
-          "authorship": "machine-draft-from-real-text",
-          "derivedFrom": "c1_real_readings.json:c1x-exp-02 (https://de.wikipedia.org/wiki/Stadtklima)",
-          "distractorSource": "fixed-relation-set",
-          "review": "pending"
-        },
-        "question": "Wie verhält sich der zweite Satz zum ersten? «Die Strahlungsbilanz hängt immer vom Zenitstand der Sonne und der Trübung der Atmosphäre ab.» «Somit kann man auch erklären, warum in der Stadt die Strahlungsbilanz geringer ist als die vom Umland.»",
+        "question": "Welchen Effekt hat die geschlossene und hohe Oberflächenbebauung auf das Mikroklima in ihrer unmittelbaren Umgebung?",
         "type": "INFERENCE"
       },
       {
-        "correctIndex": 1,
-        "explanation": "Im Text heißt es: „Je nach Jahreszeit und nach Wetterbedingungen ist die UV-Strahlung in der Stadt bis zu 35 % geringer als im Umland.“ Passend ist „35“.",
-        "keySentence": "Je nach Jahreszeit und nach Wetterbedingungen ist die UV-Strahlung in der Stadt bis zu 35 % geringer als im Umland.",
+        "correctIndex": 0,
+        "explanation": "Im Originaltext heißt es, dass die Verringerung der Globalstrahlung bis zu 20 % betragen kann.",
+        "keySentence": "Durch die Dunstglocke über der Stadt kann die Verringerung der Globalstrahlung gegenüber dem unbebauten Umland bis zu 20 % betragen.",
         "options": [
-          "100",
-          "35",
-          "2",
-          "78"
+          "betragen",
+          "erreichen",
+          "ausmachen",
+          "verursachen"
         ],
         "provenance": {
-          "authorship": "machine-draft-from-real-text",
+          "authorship": "machine-lifted-from-real-text",
           "derivedFrom": "c1_real_readings.json:c1x-exp-02 (https://de.wikipedia.org/wiki/Stadtklima)",
-          "distractorSource": "text",
-          "review": "pending"
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
         },
-        "question": "Welche Angabe passt laut Text in die Lücke? «Je nach Jahreszeit und nach Wetterbedingungen ist die UV-Strahlung in der Stadt bis zu ____ % geringer als im Umland.»",
-        "type": "DETAIL"
+        "question": "Welcher Begriff ergänzt die Lücke im folgenden Satz grammatisch und semantisch korrekt gemäß dem Text?\n\n«Durch die Dunstglocke über der Stadt kann die Verringerung der Globalstrahlung gegenüber dem unbebauten Umland bis zu 20 % ____.»",
+        "type": "VOCABULARY"
       },
       {
-        "correctIndex": 1,
-        "explanation": "Im Text heißt es: „Zuweilen kann die UV-Strahlung in der Stadt höher sein als im Umland, da sich Ozon erst nach mehreren Reduktionsschritten aus verschiedenen Vorläufergasen bildet.“ Passend ist „mehreren“.",
-        "keySentence": "Zuweilen kann die UV-Strahlung in der Stadt höher sein als im Umland, da sich Ozon erst nach mehreren Reduktionsschritten aus verschiedenen Vorläufergasen bildet.",
+        "correctIndex": 3,
+        "explanation": "Laut der erwähnten Studie wird für das Jahr 2060 ein Anstieg von 78 % vorhergesagt.",
+        "keySentence": "Eine Studie in Bezug auf die zukünftige Sterblichkeit in China sagt für das Jahr 2060 einen Anstieg von 78 % bei der die Ursache auf Hitzewellen und Klimafolgen zurückzuführen sind voraus.",
         "options": [
-          "mittleren",
-          "mehreren",
-          "gehören",
-          "erklären"
+          "Um die 20 %",
+          "Genau 35 %",
+          "Etwa 50 %",
+          "78 Prozent"
         ],
         "provenance": {
-          "authorship": "machine-draft-from-real-text",
+          "authorship": "machine-lifted-from-real-text",
           "derivedFrom": "c1_real_readings.json:c1x-exp-02 (https://de.wikipedia.org/wiki/Stadtklima)",
-          "distractorSource": "text",
-          "review": "pending"
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
         },
-        "question": "Welches Wort passt in diesem Zusammenhang in die Lücke? «Zuweilen kann die UV-Strahlung in der Stadt höher sein als im Umland, da sich Ozon erst nach ____ Reduktionsschritten aus verschiedenen Vorläufergasen bildet.»",
-        "type": "VOCABULARY"
+        "question": "Welcher Prozentwert wird für den prognostizierten Anstieg der Sterblichkeit in China im Jahr 2060 aufgrund von Hitzewellen genannt?",
+        "type": "DETAIL"
       }
     ],
     "unitId": "c1x-exp-02"
@@ -502,99 +502,99 @@
   {
     "items": [
       {
-        "correctIndex": 3,
-        "explanation": "Im Text heißt es: „Der Technik stellte er die Kunst gegenüber und erarbeitete ab Ende der 1930er Jahre unter anderem anhand von Friedrich Hölderlins Dichtungen Alternativen zu einem rein technischen Weltbezug.“ Passend ist „Technik“.",
-        "keySentence": "Der Technik stellte er die Kunst gegenüber und erarbeitete ab Ende der 1930er Jahre unter anderem anhand von Friedrich Hölderlins Dichtungen Alternativen zu einem rein technischen Weltbezug.",
+        "correctIndex": 1,
+        "explanation": "Der Text besagt, dass der Hausarzt nervöse Herzbeschwerden konstatierte und riet, 'ganz auf das Theologiestudium zu verzichten', woraufhin Heidegger diesem Rat folgte.",
+        "keySentence": "Der Hausarzt des Collegium Borromaeum, Heinrich Gassert, konstatierte am 16. Februar 1911 bei dem Theologystudenten Martin Heidegger nervöse Herzbeschwerden asthmatischer Natur, welche Gassert zu dem Vorschlag an den Konviktsdirektor veranlassten, Heidegger solle nach seiner Heimat entlassen werden, um einige Wochen „vollständige Ruhe zu haben“.",
         "options": [
-          "Werke",
-          "Tradition",
-          "Heimat",
-          "Technik"
+          "Er erhielt von der Universität Freiburg keinen Studienplatz mehr für Philosophie.",
+          "Sein Hausarzt empfahl ihm aufgrund gesundheitlicher Beschwerden den Verzicht.",
+          "Der Ortspfarrer entzog ihm das finanzielle Stipendium für das Konradihaus.",
+          "Er trat stattdessen dauerhaft als Novize in den Jesuitenorden in Feldkirch ein."
         ],
         "provenance": {
-          "authorship": "machine-draft-from-real-text",
+          "authorship": "machine-lifted-from-real-text",
           "derivedFrom": "c1_real_readings.json:c1x-exp-03 (https://de.wikipedia.org/wiki/Martin_Heidegger)",
-          "distractorSource": "text",
-          "review": "pending"
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
         },
-        "question": "Welches Wort passt laut Text in die Lücke? «Der ____ stellte er die Kunst gegenüber und erarbeitete ab Ende der 1930er Jahre unter anderem anhand von Friedrich Hölderlins Dichtungen Alternativen zu einem rein technischen Weltbezug.»",
-        "type": "DETAIL"
-      },
-      {
-        "correctIndex": 3,
-        "explanation": "Im Text heißt es: „Zwei Texte prägten Heidegger in dieser Zeit: Franz Brentanos Schrift Von der mannigfachen Bedeutung des Seienden nach Aristoteles und Vom Sein.“ Passend ist „Seienden“.",
-        "keySentence": "Zwei Texte prägten Heidegger in dieser Zeit: Franz Brentanos Schrift Von der mannigfachen Bedeutung des Seienden nach Aristoteles und Vom Sein.",
-        "options": [
-          "Nachlasses",
-          "Mesners",
-          "Denkens",
-          "Seienden"
-        ],
-        "provenance": {
-          "authorship": "machine-draft-from-real-text",
-          "derivedFrom": "c1_real_readings.json:c1x-exp-03 (https://de.wikipedia.org/wiki/Martin_Heidegger)",
-          "distractorSource": "text",
-          "review": "pending"
-        },
-        "question": "Welches Wort passt laut Text in die Lücke? «Zwei Texte prägten Heidegger in dieser Zeit: Franz Brentanos Schrift Von der mannigfachen Bedeutung des ____ nach Aristoteles und Vom Sein.»",
-        "type": "DETAIL"
-      },
-      {
-        "correctIndex": 3,
-        "explanation": "Im Text heißt es: „Dessen leiblicher Vater war der Arzt Friedrich Caesar, ein Jugendfreund Elfrides, worüber Heidegger in Kenntnis gesetzt war, was jedoch erst 2005 mit der Veröffentlichung der Briefe Heideggers an seine Frau ans Tageslicht kam.“ Passend ist „2005“.",
-        "keySentence": "Dessen leiblicher Vater war der Arzt Friedrich Caesar, ein Jugendfreund Elfrides, worüber Heidegger in Kenntnis gesetzt war, was jedoch erst 2005 mit der Veröffentlichung der Briefe Heideggers an seine Frau ans Tageslicht kam.",
-        "options": [
-          "1858",
-          "1927",
-          "2015",
-          "2005"
-        ],
-        "provenance": {
-          "authorship": "machine-draft-from-real-text",
-          "derivedFrom": "c1_real_readings.json:c1x-exp-03 (https://de.wikipedia.org/wiki/Martin_Heidegger)",
-          "distractorSource": "text",
-          "review": "pending"
-        },
-        "question": "Welche Angabe passt laut Text in die Lücke? «Dessen leiblicher Vater war der Arzt Friedrich Caesar, ein Jugendfreund Elfrides, worüber Heidegger in Kenntnis gesetzt war, was jedoch erst ____ mit der Veröffentlichung der Briefe Heideggers an seine Frau ans Tageslicht kam.»",
-        "type": "DETAIL"
-      },
-      {
-        "correctIndex": 3,
-        "explanation": "Im Text heißt es: „Ab Februar 1925 verband Heidegger eine Liebesbeziehung mit seiner achtzehnjährigen, ebenfalls jüdischen Studentin Hannah Arendt.“ Passend ist „1925“.",
-        "keySentence": "Ab Februar 1925 verband Heidegger eine Liebesbeziehung mit seiner achtzehnjährigen, ebenfalls jüdischen Studentin Hannah Arendt.",
-        "options": [
-          "1903",
-          "1930",
-          "1906",
-          "1925"
-        ],
-        "provenance": {
-          "authorship": "machine-draft-from-real-text",
-          "derivedFrom": "c1_real_readings.json:c1x-exp-03 (https://de.wikipedia.org/wiki/Martin_Heidegger)",
-          "distractorSource": "text",
-          "review": "pending"
-        },
-        "question": "Welche Angabe passt laut Text in die Lücke? «Ab Februar ____ verband Heidegger eine Liebesbeziehung mit seiner achtzehnjährigen, ebenfalls jüdischen Studentin Hannah Arendt.»",
+        "question": "Welcher Umstand führte dazu, dass Martin Heidegger im Jahr 1911 das Theologiestudium endgültig aufgab?",
         "type": "DETAIL"
       },
       {
         "correctIndex": 2,
-        "explanation": "Im Text heißt es: „Am 24. April desselben Jahres schrieb er: „Zerrissenheit und Verzweiflung vermag nie so etwas zu zeitigen wie Deine dienende Liebe in meiner Arbeit.“ Passend ist „zeitigen“.",
-        "keySentence": "Am 24. April desselben Jahres schrieb er: „Zerrissenheit und Verzweiflung vermag nie so etwas zu zeitigen wie Deine dienende Liebe in meiner Arbeit.",
+        "explanation": "Laut Text hat er in keinem seiner Werke Bezug auf ihre Veröffentlichungen genommen und ist auch im privaten Briefwechsel mit keinem Wort auf ihre zugesandten Arbeiten eingegangen.",
+        "keySentence": "Jedoch hat er in keinem seiner Werke Bezug auf die Veröffentlichungen Hannah Arendts genommen und ist auch im privaten Briefwechsel mit keinem Wort auf ihre Arbeiten eingegangen, die sie ihm jeweils zugesandt hatte.",
         "options": [
-          "zeigen",
-          "heutigen",
-          "zeitigen",
-          "gelegen"
+          "Er distanzierte sich in seinen späten philosophischen Schriften öffentlich von ihren Thesen.",
+          "Er unterstützte sie maßgeblich dabei, ihre Veröffentlichungen an deutschen Universitäten zu platzieren.",
+          "Er ignorierte ihre publizistische Arbeit in seinen eigenen Texten und Korrespondenzen komplett.",
+          "Er kritisierte in privaten Briefen scharf, dass sie sich als Studentin von ihm abgewandt hatte."
         ],
         "provenance": {
-          "authorship": "machine-draft-from-real-text",
+          "authorship": "machine-lifted-from-real-text",
           "derivedFrom": "c1_real_readings.json:c1x-exp-03 (https://de.wikipedia.org/wiki/Martin_Heidegger)",
-          "distractorSource": "text",
-          "review": "pending"
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
         },
-        "question": "Welches Wort passt in diesem Zusammenhang in die Lücke? «Am 24. April desselben Jahres schrieb er: „Zerrissenheit und Verzweiflung vermag nie so etwas zu ____ wie Deine dienende Liebe in meiner Arbeit.»",
+        "question": "Welche Schlussfolgerung lässt sich über Heideggers Rezeption und den Umgang mit Hannah Arendts akademischer Arbeit ziehen?",
+        "type": "INFERENCE"
+      },
+      {
+        "correctIndex": 0,
+        "explanation": "Im originalen Text heißt es 'Gleichwohl ist sein Werk inhaltlich umstritten.' Da dieses Item das Wort ersetzt, lautet der korrekte Belegsatz 'Gleichwohl ____ sein Werk inhaltlich umstritten.' Das Verb 'bleibt' drückt hier den anhaltenden Zustand aus, der im Kontext gefordert ist.",
+        "keySentence": "Gleichwohl ist sein Werk inhaltlich umstritten.",
+        "options": [
+          "bleibt",
+          "gilt",
+          "scheint",
+          "wird"
+        ],
+        "provenance": {
+          "authorship": "machine-lifted-from-real-text",
+          "derivedFrom": "c1_real_readings.json:c1x-exp-03 (https://de.wikipedia.org/wiki/Martin_Heidegger)",
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
+        },
+        "question": "Welches Wort ergänzt die Lücke im folgenden Satz aus dem Text grammatisch und semantisch korrekt? «Sein Werk inhaltlich umstritten. Vornehmlich ist sein nationalsozialistisches Engagement bis heute Gegenstand kontroverser Debatten.»",
         "type": "VOCABULARY"
+      },
+      {
+        "correctIndex": 1,
+        "explanation": "Heidegger sah in der Metaphysik eine Einseitigkeit, die in der modernen Technik gipfelt, welche die Erde vornehmlich zur Nutzbarmachung und Vernutzung bringt.",
+        "keySentence": "Alle bisherigen philosophischen Entwürfe vertraten laut Heidegger eine einseitige Auffassung der Welt – eine Einseitigkeit, die er als Merkmal jeder Metaphysik ansah.",
+        "options": [
+          "Sie vernachlässigt die traditionelle scholastische Theologie und theologische Dogmatik.",
+          "Sie betrachtet die Welt rein einseitig unter dem Gesichtspunkt der Nutzbarmachung.",
+          "Sie verhindert durch bürokratische Strukturen die Entstehung humanistischer Gymnasien.",
+          "Sie fördert die globale Verbreitung der Kunst und der Dichtungen von Hölderlin."
+        ],
+        "provenance": {
+          "authorship": "machine-lifted-from-real-text",
+          "derivedFrom": "c1_real_readings.json:c1x-exp-03 (https://de.wikipedia.org/wiki/Martin_Heidegger)",
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
+        },
+        "question": "Was war Heideggers Hauptkritik an der herkömmlichen Metaphysik und der modernen Technik?",
+        "type": "KERNAUSSAGE"
+      },
+      {
+        "correctIndex": 2,
+        "explanation": "Der Text führt aus, dass durch die Publikation der Schwarzen Hefte 2014/2015 bisher unbekannte antisemitische Äußerungen öffentlich wurden.",
+        "keySentence": "Durch die Publikation der Schwarzen Hefte 2014/2015 als Teil seines Gesamtwerks wurden unter anderem bisher unbekannte antisemitische Äußerungen öffentlich.",
+        "options": [
+          "Die Übergabe des restlichen Privatnachlasses an das Deutsche Literaturarchiv in Marbach",
+          "Die Veröffentlichung von Hannah Arendts studentischen Notizen aus den 1920er Jahren",
+          "Die Publikation der Schwarzen Hefte als Teil seines umfassenden Gesamtwerks",
+          "Die Entdeckung von 572 unveröffentlichten Briefen in dem Nachlass seines Bruders Fritz"
+        ],
+        "provenance": {
+          "authorship": "machine-lifted-from-real-text",
+          "derivedFrom": "c1_real_readings.json:c1x-exp-03 (https://de.wikipedia.org/wiki/Martin_Heidegger)",
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
+        },
+        "question": "Welches Ereignis trug im Jahr 2014 zur Entdeckung und Veröffentlichung neuer antisemitischer Äußerungen Heideggers bei?",
+        "type": "DETAIL"
       }
     ],
     "unitId": "c1x-exp-03"
@@ -702,98 +702,98 @@
   {
     "items": [
       {
-        "correctIndex": 0,
-        "explanation": "Im Text heißt es: „Parallel gab es auch innerhalb der Psychoanalyse ein Interesse an musikpsychologischen Fragestellungen, die sich seit 1910 zunächst in einzelnen Aufsätzen niederschlug.“ Passend ist „1910“.",
-        "keySentence": "Parallel gab es auch innerhalb der Psychoanalyse ein Interesse an musikpsychologischen Fragestellungen, die sich seit 1910 zunächst in einzelnen Aufsätzen niederschlug.",
+        "correctIndex": 1,
+        "explanation": "Der Text beschreibt zu Beginn, dass sich die Musikpsychologie von einem Teilgebiet der Systematischen Musikwissenschaft zu einer eigenständigen Fachdisziplin entwickelt hat, und erwähnt im Verlauf die interdisziplinäre Verknüpfung unter anderem zur Musikpädagogik und Musikmedizin.",
+        "keySentence": "Sie hat sich von einem Teilgebiet der Systematischen Musikwissenschaft zu einer eigenständigen Fachdisziplin entwickelt.",
         "options": [
-          "1910",
-          "2004",
-          "1965",
-          "1938"
+          "Sie hat sich von einem rein theoretischen Teilgebiet der Musiksoziologie zu einer ausschließlich wirtschaftlich orientierten Disziplin entwickelt.",
+          "Sie ist als eigenständige Fachdisziplin aus der Systematischen Musikwissenschaft hervorgegangen und verbindet sich heute interdisziplinär mit verschiedenen Bereichen.",
+          "Sie konzentriert sich seit ihrer Gründung ausschließlich auf die physiologischen und neurowissenschaftlichen Voraussetzungen des professionellen Musizierens.",
+          "Sie wurde im 20. Jahrhundert von der Psychoanalyse abgelöst und ist heute kein eigenständiger Bestandteil der Musikwissenschaft mehr."
         ],
         "provenance": {
-          "authorship": "machine-draft-from-real-text",
+          "authorship": "machine-lifted-from-real-text",
           "derivedFrom": "c1_real_readings.json:c1x-exp-05 (https://de.wikipedia.org/wiki/Musikpsychologie)",
-          "distractorSource": "text",
-          "review": "pending"
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
         },
-        "question": "Welche Angabe passt laut Text in die Lücke? «Parallel gab es auch innerhalb der Psychoanalyse ein Interesse an musikpsychologischen Fragestellungen, die sich seit ____ zunächst in einzelnen Aufsätzen niederschlug.»",
-        "type": "DETAIL"
+        "question": "Welche Hauptaussage lässt sich über die historische und inhaltliche Entwicklung der Musikpsychologie ableiten?",
+        "type": "KERNAUSSAGE"
       },
       {
         "correctIndex": 1,
-        "explanation": "Im Text heißt es: „Um durch Musik Emotionen zu vermitteln, ist auch die Aktivierung der limbischen Hirnregion erforderlich.“ Passend ist „limbischen“.",
-        "keySentence": "Um durch Musik Emotionen zu vermitteln, ist auch die Aktivierung der limbischen Hirnregion erforderlich.",
+        "explanation": "Im Abschnitt über das Musizieren und das Gehirn steht explizit: „Bei professionellen Musikern konnte eine nachhaltige Beeinflussung der Gehirnstruktur festgestellt werden. Die Verbindung beider Gehirnhälften ist stärker ausgeprägt, als bei nicht musizierenden Menschen.“",
+        "keySentence": "Die Verbindung beider Gehirnhälften ist stärker ausgeprägt, als bei nicht musizierenden Menschen.",
         "options": [
-          "griechischen",
-          "limbischen",
-          "semantischen",
-          "untersuchen"
+          "Die Gehirnhälften arbeiten komplett unabhängig voneinander.",
+          "Die Verbindung beider Gehirnhälften ist stärker ausgeprägt.",
+          "Es wurde ein völlig neues, eigenständiges Areal identifiziert.",
+          "Das semantische Gedächtnis ist im Vergleich zu Laien stark verkleinert."
         ],
         "provenance": {
-          "authorship": "machine-draft-from-real-text",
+          "authorship": "machine-lifted-from-real-text",
           "derivedFrom": "c1_real_readings.json:c1x-exp-05 (https://de.wikipedia.org/wiki/Musikpsychologie)",
-          "distractorSource": "text",
-          "review": "pending"
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
         },
-        "question": "Welches Wort passt in diesem Zusammenhang in die Lücke? «Um durch Musik Emotionen zu vermitteln, ist auch die Aktivierung der ____ Hirnregion erforderlich.»",
-        "type": "VOCABULARY"
+        "question": "Welche Besonderheit bezüglich der Gehirnstruktur konnte laut Text bei professionellen Musikern festgestellt werden?",
+        "type": "DETAIL"
       },
       {
         "correctIndex": 2,
-        "explanation": "Der Satz „Belegt ist jedoch ein Unterschied des Hörens zwischen professionellen Musikern und Laien.“ beginnt mit „jedoch“. Er setzt dem vorher Gesagten einen Einwand oder Gegensatz entgegen.",
-        "keySentence": "Belegt ist jedoch ein Unterschied des Hörens zwischen professionellen Musikern und Laien.",
+        "explanation": "Der Text führt zu den musikalischen Präferenzen aus, dass ihre Anwendungsgebiete unter anderem in der Auswahl der Musikprogramme der Rundfunkanstalten sowie im Bereich der Musikpädagogik und Musikgeragogik liegen.",
+        "keySentence": "Ihre Anwendungsgebiete liegen u. a. in der Auswahl der Musikprogramme der Rundfunkanstalten und in den Bereich der Musikpädagogik und Musikgeragogik.",
         "options": [
-          "Er nennt eine Folge des vorher Gesagten.",
-          "Er fügt eine weitere, gleichrangige Information hinzu.",
-          "Er setzt dem vorher Gesagten einen Einwand oder Gegensatz entgegen.",
-          "Er nennt ein Beispiel für das vorher Gesagte."
+          "Die Forschung beschränkt sich ausschließlich auf die Rezeptionsgewohnheiten von Kleinkindern.",
+          "Sie dient primär dazu, die musikalische Begabung im Alter wissenschaftlich zu messen.",
+          "Die Ergebnisse finden unter anderem in Rundfunkanstalten und der Musikpädagogik Anwendung.",
+          "Es werden dafür ausschließlich computerbasierte Tests ohne Beteiligung von Menschen eingesetzt."
         ],
         "provenance": {
-          "authorship": "machine-draft-from-real-text",
+          "authorship": "machine-lifted-from-real-text",
           "derivedFrom": "c1_real_readings.json:c1x-exp-05 (https://de.wikipedia.org/wiki/Musikpsychologie)",
-          "distractorSource": "fixed-relation-set",
-          "review": "pending"
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
         },
-        "question": "Wie verhält sich der zweite Satz zum ersten? «Ein eigenständiges Areal der Musikverarbeitung im Gehirn konnte bis jetzt nicht identifiziert werden.» «Belegt ist jedoch ein Unterschied des Hörens zwischen professionellen Musikern und Laien.»",
+        "question": "Was lässt sich aus dem Text bezüglich der Erforschung musikalischer Präferenzen und des Musikgeschmacks ableiten?",
         "type": "INFERENCE"
       },
       {
-        "correctIndex": 2,
-        "explanation": "Im Text heißt es: „Ein weiterer bekannter Test für die musikalische Begabung bei Kindern wurde von Arnold Bentley 1966 veröffentlicht.“ Passend ist „1966“.",
-        "keySentence": "Ein weiterer bekannter Test für die musikalische Begabung bei Kindern wurde von Arnold Bentley 1966 veröffentlicht.",
+        "correctIndex": 1,
+        "explanation": "Im Text heißt es im historischen Kontext über die griechische Musiktheorie: „In der griechischen Musiktheorie wurden den verschiedenen Tonarten bestimmte Emotionen zugeschrieben, was die Art zu komponieren bestimmte.“ Das Verb 'komponieren' passt hier perfekt.",
+        "keySentence": "In der griechischen Musiktheorie wurden den verschiedenen Tonarten bestimmte Emotionen zugeschrieben, was die Art zu komponieren bestimmte.",
         "options": [
-          "2004",
-          "1910",
-          "1966",
-          "1983"
+          "formulieren",
+          "komponieren",
+          "produzieren",
+          "strukturieren"
         ],
         "provenance": {
-          "authorship": "machine-draft-from-real-text",
+          "authorship": "machine-lifted-from-real-text",
           "derivedFrom": "c1_real_readings.json:c1x-exp-05 (https://de.wikipedia.org/wiki/Musikpsychologie)",
-          "distractorSource": "text",
-          "review": "pending"
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
         },
-        "question": "Welche Angabe passt laut Text in die Lücke? «Ein weiterer bekannter Test für die musikalische Begabung bei Kindern wurde von Arnold Bentley ____ veröffentlicht.»",
-        "type": "DETAIL"
+        "question": "Welches Wort ergänzt die Lücke im folgenden Satz aus dem Text grammatisch und semantisch korrekt? «In der griechischen Musiktheorie wurden den verschiedenen Tonarten bestimmte Emotionen zugeschrieben, was die Art zu ____ bestimmte.»",
+        "type": "VOCABULARY"
       },
       {
-        "correctIndex": 1,
-        "explanation": "Im Text heißt es: „In Anlehnung an die Persönlichkeitspsychologie oder Charakterkunde untersuchen Forschungen zur Musikerpersönlichkeit überdauernde, differenzierende Merkmale von Musikern, individuell oder vergleichend im Sinne einer Typisierung.“ Passend ist „Typisierung“.",
-        "keySentence": "In Anlehnung an die Persönlichkeitspsychologie oder Charakterkunde untersuchen Forschungen zur Musikerpersönlichkeit überdauernde, differenzierende Merkmale von Musikern, individuell oder vergleichend im Sinne einer Typisierung.",
+        "correctIndex": 0,
+        "explanation": "Über den Wiener Test für Musikalität wird im Text konkret ausgeführt, dass er nach Angaben der Herausgeber der erste computerbasierte Musikbegabungstest für Kinder im Vor- und Volksschulalter ist.",
+        "keySentence": "Der „Wiener Test für Musikalität“ aus dem Jahr 2004 von Vanecek/Preusche/Längle ist nach Angaben der Herausgeber der erste computerbasierten Musikbegabungstest für Kinder im Vor- und Volksschulalter.",
         "options": [
-          "Herausgeber",
-          "Typisierung",
-          "Erforschung",
-          "Synästhesien"
+          "Er ist der erste computerbasierte Musikbegabungstest für Kinder im Vor- und Volksschulalter.",
+          "Er wurde speziell von Edwin E. Gordon für erwachsene professionelle Musiker entwickelt.",
+          "Er wird von Lehrern in der Schularbeit als reiner Gruppentest bei Jugendlichen eingesetzt.",
+          "Er misst ausschließlich das tonale Vorstellungsvermögen und die musikalische Urteilsfähigkeit."
         ],
         "provenance": {
-          "authorship": "machine-draft-from-real-text",
+          "authorship": "machine-lifted-from-real-text",
           "derivedFrom": "c1_real_readings.json:c1x-exp-05 (https://de.wikipedia.org/wiki/Musikpsychologie)",
-          "distractorSource": "text",
-          "review": "pending"
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
         },
-        "question": "Welches Wort passt laut Text in die Lücke? «In Anlehnung an die Persönlichkeitspsychologie oder Charakterkunde untersuchen Forschungen zur Musikerpersönlichkeit überdauernde, differenzierende Merkmale von Musikern, individuell oder vergleichend im Sinne einer ____.»",
+        "question": "Welche Eigenschaft zeichnet den im Jahr 2004 veröffentlichten „Wiener Test für Musikalität“ nach Angaben der Herausgeber aus?",
         "type": "DETAIL"
       }
     ],
