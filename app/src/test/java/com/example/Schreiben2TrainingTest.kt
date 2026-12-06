@@ -6,14 +6,14 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
 
-/** Standalone Schreiben Teil 2 training tasks (5 Dec 2026, Instinct): 13 gap-fill letters, written by Instinct, not human-reviewed. */
+/** Standalone Schreiben Teil 2 training tasks (5 Dec 2026, Instinct): 18 gap-fill letters, written by Instinct, not human-reviewed. */
 class Schreiben2TrainingTest {
     private val dir = listOf("src/main/assets", "app/src/main/assets").map { File(it) }.first { it.isDirectory }
     private val tasks by lazy { GoetheMockLoader.parseSchreiben2Training(File(dir, GoetheMockLoader.SCHREIBEN2_TRAINING_FILE).readText()) }
 
     @Test fun thirteenTasksLoadWithTenGapsEach() {
-        assertEquals(13, tasks.size)
-        assertEquals(13, tasks.map { it.id }.toSet().size)
+        assertEquals(18, tasks.size)
+        assertEquals(18, tasks.map { it.id }.toSet().size)
         tasks.forEach { assertEquals(it.id, 10, it.task.items.size) }
     }
 
