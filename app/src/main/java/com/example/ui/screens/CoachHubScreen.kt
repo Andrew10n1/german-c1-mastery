@@ -27,8 +27,6 @@ import com.example.domain.engine.LearnerEvidenceEngine
 import com.example.domain.engine.SessionPriorityPlanner
 import com.example.domain.model.SkillEvidenceSnapshot
 import com.example.domain.model.PostSessionAdaptationSummary
-import com.example.ui.ds.DsGhostAction
-import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsIconAction
 import com.example.ui.ds.DsIconChip
 import com.example.ui.ds.DsMood
@@ -283,7 +281,8 @@ fun CoachHubScreen(
                             }
                         }
                     }
-                    DsGhostAction(background = com.example.ui.ds.PaletteB.ElevatedSurface, text = "Fortschritt im Detail öffnen", onClick = onOpenProgress)
+                    // 6 Dec 2026 (worker 2): quiet tertiary instead of a ghost outline (reference spec).
+                    com.example.ui.ds.AppButton(text = "Fortschritt im Detail öffnen", onClick = onOpenProgress, style = com.example.ui.ds.AppButtonStyle.Tertiary, fullWidth = false)
                 }
                 // Longitudinal evidence answers (spec 25 Nov 2026): the coach's
                 // seven questions, each with the evidence behind the claim.

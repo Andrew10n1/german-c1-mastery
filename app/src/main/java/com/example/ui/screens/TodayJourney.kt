@@ -24,9 +24,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.domain.engine.DailySessionBeat
-import com.example.ui.components.visuallearning.MascotTyping
-import com.example.ui.ds.DsGlowButton
-import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsKickerStyle
 import com.example.ui.ds.EditorialStoryCard
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -137,22 +134,21 @@ internal fun TodayRoute(
                     color = com.example.ui.ds.HubAccent.Coach.glow
                 )
             }
-            // Fux keeps the empty queue company — he adds no new copy;
-            // the headline + Entdecken are the one honest next step.
-            // (Mascot lane, merged 29 Nov 2026, experience direction §01.)
-            MascotTyping(showTerminal = false, compact = true)
+            // 6 Dec 2026 (worker 2, owner direction): the mascot is retired;
+            // headline + one honest next step carry the empty queue.
             Text(
                 text = emptyHeadline.ifBlank { HEUTE_HEADLINE },
                 style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
                 color = palette.textPrimary
             )
-            DsGhostAction(
+            com.example.ui.ds.AppButton(
                 text = "Entdecken",
                 onClick = onExplore,
-                testTag = "empty_explore_btn"
+                style = com.example.ui.ds.AppButtonStyle.Primary,
+                tag = "empty_explore_btn"
             )
         } else if (lead != null) {
-            val indexHeader = if (leadInHero) "DANACH" else "TODAY'S ROUTE · $routeMinutes MIN"
+            val indexHeader = if (leadInHero) "DANACH" else "HEUTE · $routeMinutes MIN"
             // A one-beat queue has nothing to index after the stage, so the
             // "DANACH" header would head an empty list.
             if (!leadInHero || shown.size > 1 || hidden > 0) {
@@ -187,11 +183,12 @@ internal fun TodayRoute(
                 )
             }
             if (onStart != null && startLabel != null) {
-                DsGlowButton(
+                // 6 Dec 2026 (worker 2): flat violet primary per the reference spec.
+                com.example.ui.ds.AppButton(
                     text = startLabel,
                     onClick = onStart,
-                    icon = AppIcon.PLAY,
-                    testTag = "start_session_btn"
+                    style = com.example.ui.ds.AppButtonStyle.Primary,
+                    tag = "start_session_btn"
                 )
             }
             shown.drop(1).forEachIndexed { i, beat -> RouteRow(index = i + 1, beat = beat) }

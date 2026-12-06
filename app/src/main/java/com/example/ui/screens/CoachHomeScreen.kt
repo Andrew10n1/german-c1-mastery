@@ -15,8 +15,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import com.example.data.local.LearningObservationEntity
 import com.example.domain.engine.MasterControlState
 import com.example.domain.engine.toProficiencyProfile
-import com.example.ui.ds.DsGhostAction
-import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsKickerStyle
 import com.example.ui.ds.DsScreen
 import com.example.ui.ds.DsSkeletonLines
@@ -337,7 +335,7 @@ fun CoachHomeScreen(
                 )
                 if (selectedMinutes != totalMinutes) {
                     Text(
-                        text = "Aktueller Pfad ≈ $totalMinutes Min. Gewählte Sessionlänge: $selectedMinutes Min.",
+                        text = "Pfad ≈ $totalMinutes Min, gewählt: $selectedMinutes Min.",
                         style = MaterialTheme.typography.bodySmall,
                         color = palette.textSecondary,
                         modifier = Modifier.testTag("duration_plan_note")
@@ -348,11 +346,13 @@ fun CoachHomeScreen(
 
         // §6.2 recommendation order: an interrupted session resumes first.
         if (resumeAvailable) {
-            DsGlowButton(
+            // 6 Dec 2026 (worker 2): flat violet primary per the reference spec,
+            // the glow button is retired.
+            com.example.ui.ds.AppButton(
                 text = "Unterbrochene Session fortsetzen",
                 onClick = onResumeSession,
-                icon = AppIcon.PLAY,
-                testTag = "resume_session_btn"
+                style = com.example.ui.ds.AppButtonStyle.Primary,
+                tag = "resume_session_btn"
             )
         }
 
