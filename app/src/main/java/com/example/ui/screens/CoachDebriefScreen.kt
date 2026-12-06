@@ -119,7 +119,10 @@ fun CoachDebriefScreen(
             accent = com.example.ui.ds.HubAccent.Coach,
             onBack = onClose,
             backTag = "debrief_back",
-            height = 220
+            height = 220,
+            // 6 Dec 2026 (worker 3, rc-2 critique): plain header like the Coach hub - no drawn
+            // scene behind the title.
+            showScene = false
         )
 
         val ivory = DaylightColors.Ivory

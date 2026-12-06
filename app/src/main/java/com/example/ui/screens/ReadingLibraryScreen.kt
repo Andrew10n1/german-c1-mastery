@@ -182,14 +182,8 @@ fun ReadingLibraryScreen(
             )
         )
     ) {
-        // Fixed to the bottom of the frame, behind the scrolling list: the visible frame is never an empty half.
-        if (openPassageId == null) {
-            com.example.ui.ds.HubScene(
-                com.example.ui.ds.HubSceneKind.Journal,
-                com.example.ui.ds.HubAccent.Wortschatz,
-                Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(340.dp)
-            )
-        }
+        // 6 Dec 2026 (worker 3, rc-2 critique): the Journal hub scene (dots gathering into rings)
+        // is off-spec - no rings. The flat night-to-Wortschatz gradient above carries the frame.
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -405,10 +399,15 @@ private fun PassageCard(passage: C1ReadingPassage, onOpen: () -> Unit) {
                     modifier = Modifier.matchParentSize()
                 )
             } else {
-                com.example.ui.ds.HubScene(
-                    com.example.ui.ds.HubSceneKind.Journal,
-                    com.example.ui.ds.HubAccent.Wortschatz,
-                    Modifier.matchParentSize()
+                // 6 Dec 2026 (worker 3, rc-2 critique): no photo - a flat typographic field in the
+                // library's violet, not the ring-drawing Journal scene (reference spec: no rings).
+                Box(
+                    Modifier.matchParentSize().background(
+                        androidx.compose.ui.graphics.Brush.verticalGradient(
+                            0f to com.example.ui.ds.PaletteB.ElevatedSurface,
+                            1f to com.example.ui.ds.HubAccent.Wortschatz.deep.copy(alpha = 0.55f)
+                        )
+                    )
                 )
             }
         }
