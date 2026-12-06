@@ -77,6 +77,40 @@ internal fun beatHasRenderableContent(beat: DailySessionBeat, moduleAvailable: B
         VisualBeatType.VISUAL_TRANSFER -> true
     }
 
+/**
+ * 6 Dec 2026 (worker 3, owner directive P0.1 interaction-first): whether this beat
+ * carries a learner interaction whose answer is Practised or Assessed evidence
+ * (comprehension question, SRS rating, evaluated response, assessed stage). A beat
+ * without one is passive: opening it and tapping the generic continue is Viewed
+ * only (P0.1a records no practice evidence for it), and the continue shows the
+ * honest "angesehen, nicht geübt" state. Conservative on purpose: only payloads
+ * this file can see count, so a beat is never labelled passive while a real
+ * interaction waits inside it.
+ */
+internal fun beatHasPracticeInteraction(beat: DailySessionBeat): Boolean =
+    when (resolveVisualBeatType(beat)) {
+        VisualBeatType.VISUAL_LESSON ->
+            beat.authenticLessonStageId != null || beat.readingPassage != null ||
+                beat.repoUnit != null || beat.quizProbes.isNotEmpty()
+        VisualBeatType.VISUAL_STORY ->
+            !beat.personalizedExercise?.comprehensionTasks.isNullOrEmpty()
+        VisualBeatType.VISUAL_MEMORY -> beat.srsCards.isNotEmpty()
+        VisualBeatType.VISUAL_PRODUCTION ->
+            beat.writingPrompt != null || beat.adaptiveTask != null ||
+                beat.adaptiveProductionPrompts.isNotEmpty()
+        VisualBeatType.VISUAL_SITUATION ->
+            beat.personalizedExercise != null || beat.footballScenario != null ||
+                beat.mediationScenario != null
+        VisualBeatType.VISUAL_MEDIA ->
+            beat.mediaMission != null || beat.repoUnit != null ||
+                beat.authenticListeningMission != null
+        // Worker 1's TRANSFER recall adds the response entry; until it lands the
+        // recall card is read-only and only a repo unit or quiz probes make it
+        // interactive.
+        VisualBeatType.VISUAL_TRANSFER ->
+            beat.repoUnit != null || beat.quizProbes.isNotEmpty()
+    }
+
 internal fun iconForEmptyBeat(beat: DailySessionBeat): AppIcon = when (resolveVisualBeatType(beat)) {
     VisualBeatType.VISUAL_LESSON -> AppIcon.READING
     VisualBeatType.VISUAL_STORY -> AppIcon.CONVERSATION

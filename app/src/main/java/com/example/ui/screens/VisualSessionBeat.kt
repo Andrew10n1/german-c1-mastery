@@ -63,6 +63,7 @@ import com.example.domain.model.AuthenticListeningMission
 import com.example.domain.engine.DailySessionBeat
 import com.example.domain.engine.MasterControlState
 import com.example.domain.model.C1Pillar
+import com.example.domain.model.ComprehensionProbe
 import com.example.domain.model.asReadingPassage
 import com.example.domain.model.C1VocabCard
 import com.example.domain.model.ListeningEpisodeInfo
@@ -103,7 +104,6 @@ import com.example.ui.components.visuallearning.DiscussionMapCard
 import com.example.ui.components.visuallearning.GrammarVisualChoice
 import com.example.ui.components.visuallearning.KonnektorenArgumentMap
 import com.example.ui.components.visuallearning.ListeningSupportCard
-import com.example.ui.components.visuallearning.MascotTyping
 import com.example.ui.components.visuallearning.SpeakingScaffoldCard
 import com.example.ui.components.visuallearning.TextStructure
 import com.example.ui.components.visuallearning.WritingAnnotatedDraft
@@ -326,7 +326,7 @@ fun VisualSessionBeat(
                         }
                     }
                     VisualBeatType.VISUAL_STORY -> {
-                        renderVisualStoryBeat(beat, pillarColor) {
+                        renderVisualStoryBeat(beat, pillarColor, onRecordReadingResult) {
                             onBeatCompleted(beat.id, beat.beatType.name)
                         }
                     }
@@ -430,7 +430,7 @@ fun VisualSessionBeat(
 // ============================================================
 
 @Composable
-private fun VisualBeatBottomAction(
+internal fun VisualBeatBottomAction(
     beat: DailySessionBeat,
     pillarColor: Color,
     onContinue: () -> Unit
@@ -443,7 +443,21 @@ private fun VisualBeatBottomAction(
             .background(Brush.verticalGradient(listOf(Color.Transparent, com.example.ui.ds.Immersive.Base.copy(alpha = 0.85f))))
             .padding(horizontal = DsSpace.screenX, vertical = DsSpace.md)
     ) {
-        BeatPrimary(text = "Weiter zum nächsten Schritt", onClick = onContinue, testTag = "beat_continue_btn")
+        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+            BeatPrimary(text = "Weiter zum nächsten Schritt", onClick = onContinue, testTag = "beat_continue_btn")
+            // 6 Dec 2026 (worker 3, owner directive P0.1): the generic continue is
+            // Viewed-only (P0.1a: it records no practice evidence). A passive beat
+            // says so under the button; an interactive beat earns Practised/
+            // Assessed through its own interaction, which carries its own state.
+            if (!beatHasPracticeInteraction(beat)) {
+                Text(
+                    "Zählt als angesehen, nicht als geübt.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.textSecondary,
+                    modifier = Modifier.testTag("beat_continue_viewed_note")
+                )
+            }
+        }
     }
 }
 
@@ -1295,6 +1309,7 @@ internal fun renderVisualLessonBeat(
 private fun renderVisualStoryBeat(
     beat: DailySessionBeat,
     pillarColor: Color,
+    onRecordReadingResult: (String, C1Pillar, Map<Int, Boolean>, Int) -> Unit,
     onComplete: () -> Unit
 ) {
     val exercise = beat.personalizedExercise
@@ -1336,13 +1351,87 @@ private fun renderVisualStoryBeat(
         }
     )
 
-    VisualStoryModule(
-        sceneType = sceneType,
-        title = exercise.situationDe ?: "Situation",
-        visualMetaphor = metaphor,
-        keyInsight = exercise.learningObjective,
-        pillarColor = pillarColor,
-        onSceneComplete = onComplete
+    // 6 Dec 2026 (worker 3, owner directive interaction-first): watching the scenes is
+    // Viewed. The module's close button no longer completes the beat; it reveals one
+    // comprehension question whose FIRST answer is the Practised evidence
+    // (recordReadingCardResult, first-choice-only). A story without an authored probe
+    // stays passive and advances via the generic continue as Viewed.
+    val probe = exercise.comprehensionTasks.firstOrNull()
+    var scenesDone by rememberSaveable(beat.id) { mutableStateOf(false) }
+    Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
+        VisualStoryModule(
+            sceneType = sceneType,
+            title = exercise.situationDe ?: "Situation",
+            visualMetaphor = metaphor,
+            keyInsight = exercise.learningObjective,
+            pillarColor = pillarColor,
+            onSceneComplete = { scenesDone = true }
+        )
+        if (scenesDone && probe != null) {
+            StoryComprehensionQuestion(
+                probe = probe,
+                exerciseId = exercise.id,
+                pillar = beat.targetPillar,
+                pillarColor = pillarColor,
+                onRecordReadingResult = onRecordReadingResult,
+                onComplete = onComplete
+            )
+        }
+    }
+}
+
+/**
+ * The one comprehension question that turns a story beat from Viewed into Practised
+ * (6 Dec 2026, worker 3). Only the first tap is evidence; later taps re-pick locally
+ * without rewriting it. Internal for the behavioural test.
+ */
+@Composable
+internal fun StoryComprehensionQuestion(
+    probe: ComprehensionProbe,
+    exerciseId: String,
+    pillar: C1Pillar,
+    pillarColor: Color,
+    onRecordReadingResult: (String, C1Pillar, Map<Int, Boolean>, Int) -> Unit,
+    onComplete: () -> Unit
+) {
+    val palette = LocalVibePalette.current
+    var selected by rememberSaveable(exerciseId) { mutableStateOf<Int?>(null) }
+    var practisedRecorded by rememberSaveable(exerciseId) { mutableStateOf(false) }
+    InteractiveExercise(
+        kicker = "VERSTÄNDNIS-FRAGE · ZÄHLT ALS GEÜBT",
+        kickerColor = palette.textSecondary,
+        prompt = probe.question,
+        options = probe.options,
+        correctIndex = probe.correctIndex,
+        selectedIndex = selected,
+        explanation = probe.acceptableInterpretations.firstOrNull()?.takeIf { it.isNotBlank() },
+        subtitle = if (selected != null && selected != probe.correctIndex) {
+            probe.options.getOrNull(probe.correctIndex)?.firstOrNull()?.let { first ->
+                "Tipp: Die richtige Antwort beginnt mit „$first“."
+            }
+        } else null,
+        lockAfterSelection = false,
+        showLetterPrefixes = true,
+        correctMessagePrefix = "Warum das stimmt · ",
+        wrongMessagePrefix = "Nicht ganz · Richtig ist: „${probe.options.getOrNull(probe.correctIndex) ?: ""}“ · ",
+        optionTestTagPrefix = "story_quiz_",
+        onSelect = { index ->
+            if (!practisedRecorded) {
+                practisedRecorded = true
+                onRecordReadingResult(exerciseId, pillar, mapOf(0 to (index == probe.correctIndex)), 1)
+            }
+            selected = index
+        },
+        footer = {
+            if (selected != null) {
+                BeatPrimary(
+                    text = "Schritt abschließen",
+                    onClick = onComplete,
+                    mood = pillarMood(pillar),
+                    testTag = "story_quiz_complete"
+                )
+            }
+        }
     )
 }
 
