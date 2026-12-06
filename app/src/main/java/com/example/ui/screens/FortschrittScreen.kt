@@ -699,7 +699,7 @@ private fun FortschrittHero(
     val today = java.time.LocalDate.now()
     val active = dailyActivity.filter { it.activityCount > 0 }.map { it.epochDay }.toSet()
     val heroSize = with(androidx.compose.ui.platform.LocalDensity.current) {
-        (if (androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp < 360) 96 else 120).dp.toSp()
+        (if (androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp < 360) 64 else 72).dp.toSp()
     }
     Column {
     // 3 Dec 2026 (Instinct, lane I): the title block leads the screen. It used to sit
@@ -727,13 +727,8 @@ private fun FortschrittHero(
         modifier = Modifier
             .bleedWidth(18.dp)
     ) {
-        // Drawn navy field with one violet glow, no stock photo (3 Dec 2026, Instinct, lane I).
-        DrawnGlowField(
-            modifier = Modifier.matchParentSize().haze(hazeState),
-            glowX = 0.78f,
-            glowY = 0.22f,
-            transparentTop = true
-        )
+        // Haze source kept (glass panels below sample it); the violet glow field is gone (spec 8).
+        androidx.compose.foundation.layout.Box(Modifier.matchParentSize().haze(hazeState))
         Column(
             modifier = Modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(14.dp)
@@ -748,7 +743,7 @@ private fun FortschrittHero(
             )
             Text(
                 text = if (streakDays == 1) "Tag in Folge." else "Tage in Folge.",
-                style = com.example.ui.ds.daylightSerif(30.sp, italic = true),
+                style = com.example.ui.ds.daylightSerif(22.sp, italic = true),
                 color = ivory,
                 modifier = Modifier.padding(start = 26.dp)
             )
