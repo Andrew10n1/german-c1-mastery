@@ -160,7 +160,7 @@ class VisualBeatContractTest {
         assertEquals(completionsBefore, dao.getAllPillarMasteryOnce().associate { it.pillarId to it.activityCompletionCount })
 
         // A recognized enum name still records practice evidence.
-        controller.recordPersonalizedBeat(sampleEx.id, sampleEx.beatType.name)
+        controller.recordPersonalizedBeat(sampleEx.id, "VISUAL_LESSON")
         assertNotNull(dao.getRepoUnitProgressById(sampleEx.id))
 
         freshDb.close()
