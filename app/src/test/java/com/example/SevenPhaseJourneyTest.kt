@@ -27,7 +27,7 @@ class SevenPhaseJourneyTest {
 
     private fun passage(id: String, title: String, domain: String) = C1ReadingPassage(
         id = id, domain = domain, textType = "Kommentar", cefrLevel = "C1", wordCount = 420,
-        source = "Testquelle $domain", title = title,
+        source = "Fachmagazin $domain", title = title,
         text = "Ausführlicher C1-Text zu $title mit These, Belegen und Implikaturen für den Lernzweck.",
         comprehensionTasks = listOf(
             ReadingComprehensionTask("MC", "Was ist die Hauptaussage?", listOf("A", "B", "C", "D"), 0, "Erklärung"),

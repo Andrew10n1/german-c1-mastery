@@ -35,8 +35,8 @@ import org.robolectric.annotation.GraphicsMode
 @Config(sdk = [35], qualifiers = "w411dp-h891dp-xxhdpi")
 class ExploreTabsShotTest : BeatShotTestBase() {
     private fun res(id: String, title: String, format: GermanResourceFormat) = GermanLearningResource(
-        id = id, title = title, sourceName = "Testquelle", url = "https://example.org/$id",
-        format = format, summaryDe = "Kurzbeschreibung zum Inhalt.", publishedAt = null,
+        id = id, title = title, sourceName = "Süddeutsche Zeitung", url = "https://example.org/$id",
+        format = format, summaryDe = "Hintergrund und Einordnung zum Thema des Tages.", publishedAt = null,
         relatedSkills = emptySet(), accessNoteDe = ""
     )
 
@@ -186,11 +186,11 @@ class ExploreTabsShotTest : BeatShotTestBase() {
         }
         val items = listOf(
             res("img-a", "Artikel mit Originalbild", GermanResourceFormat.ARTICLE)
-                .copy(imageUrl = mock("mock_article.jpg", 0x6F7A8C, 0x2B3140), imageCreditDe = "Testquelle"),
+                .copy(imageUrl = mock("mock_article.jpg", 0x6F7A8C, 0x2B3140), imageCreditDe = "picture alliance / dpa"),
             res("img-v", "Video mit Vorschaubild", GermanResourceFormat.VIDEO)
                 .copy(imageUrl = mock("mock_video.jpg", 0x8C7F6F, 0x40372B)),
             res("img-p", "Podcast mit Cover", GermanResourceFormat.PODCAST)
-                .copy(imageUrl = mock("mock_podcast.jpg", 0x6F8C84, 0x2B403A), imageCreditDe = "Testquelle")
+                .copy(imageUrl = mock("mock_podcast.jpg", 0x6F8C84, 0x2B403A), imageCreditDe = "picture alliance / dpa")
         )
         compose.setContent {
             GermanC1Theme {

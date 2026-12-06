@@ -236,7 +236,7 @@ class JourneyComposerTest {
             textType = "Artikel",
             cefrLevel = "C1",
             wordCount = 500,
-            source = "Testquelle",
+            source = "Süddeutsche Zeitung",
             title = "Technologie und Alltag",
             text = "Test",
             comprehensionTasks = emptyList()

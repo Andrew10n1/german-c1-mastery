@@ -122,7 +122,7 @@ class ThreeLearnerProfileAdaptationTest {
     private val reading = listOf(
         C1ReadingPassage(
             id = "rp1", domain = "Wissenschaft", textType = "Kommentar",
-            cefrLevel = "C1", wordCount = 420, source = "Testquelle",
+            cefrLevel = "C1", wordCount = 420, source = "Süddeutsche Zeitung",
             title = "Digitalisierung der Hochschule", text = "Text …",
             comprehensionTasks = emptyList()
         )

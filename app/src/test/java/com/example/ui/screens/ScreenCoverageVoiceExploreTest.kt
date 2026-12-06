@@ -104,9 +104,9 @@ class ScreenCoverageVoiceExploreTest : RealContentBase() {
             report = ResourceDiscoveryReport(
                 resources = listOf(
                     GermanLearningResource(
-                        id = "a1", title = "Offener Artikel", sourceName = "Testquelle",
+                        id = "a1", title = "Offener Artikel", sourceName = "Süddeutsche Zeitung",
                         url = "https://example.org/a1", format = GermanResourceFormat.ARTICLE,
-                        summaryDe = "Kurzbeschreibung zum Inhalt.", publishedAt = null,
+                        summaryDe = "Hintergrund und Einordnung zum Thema des Tages.", publishedAt = null,
                         relatedSkills = emptySet(), accessNoteDe = ""
                     )
                 ),

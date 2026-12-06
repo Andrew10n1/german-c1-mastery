@@ -109,7 +109,7 @@ class AuthenticContentSessionLoopTest {
     @Test
     fun `content pipeline maps a discovered resource into reusable objectives without inventing text`() {
         val resource = com.example.data.resource.GermanLearningResource(
-            id = "r1", title = "KI in der Medizin", sourceName = "Testquelle",
+            id = "r1", title = "KI in der Medizin", sourceName = "Süddeutsche Zeitung",
             url = "https://example.org/article",
             format = com.example.data.resource.GermanResourceFormat.ARTICLE,
             summaryDe = "Ein Artikel über KI.",

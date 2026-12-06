@@ -27,8 +27,8 @@ import org.robolectric.annotation.GraphicsMode
 @Config(sdk = [35], qualifiers = "w390dp-h844dp-xxhdpi")
 class PersonalisationShotTest : BeatShotTestBase() {
     private fun res(id: String, title: String, topics: Set<String>) = GermanLearningResource(
-        id = id, title = title, sourceName = "Testquelle", url = "https://example.org/$id",
-        format = GermanResourceFormat.ARTICLE, summaryDe = "Kurzbeschreibung zum Inhalt.", publishedAt = null,
+        id = id, title = title, sourceName = "Süddeutsche Zeitung", url = "https://example.org/$id",
+        format = GermanResourceFormat.ARTICLE, summaryDe = "Hintergrund und Einordnung zum Thema des Tages.", publishedAt = null,
         relatedSkills = emptySet(), accessNoteDe = "", topics = topics
     )
 
