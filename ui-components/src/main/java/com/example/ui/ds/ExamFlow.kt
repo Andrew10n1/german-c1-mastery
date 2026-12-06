@@ -2,6 +2,8 @@ package com.example.ui.ds
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Canvas
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.foundation.border
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -68,7 +70,7 @@ fun ExamTopBar(title: String, fraction: Float, onBack: () -> Unit, tag: String, 
     Column(modifier.fillMaxWidth()) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Box(
-                Modifier.size(48.dp).clip(CircleShape).background(Immersive.Glass)
+                Modifier.size(48.dp).clip(RoundedCornerShape(12.dp)).background(Immersive.Surface2)
                     .clickable(role = Role.Button, onClick = onBack).testTag("${tag}_back"),
                 contentAlignment = Alignment.Center
             ) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Zurück", tint = PaletteB.TextPrimary, modifier = Modifier.size(22.dp)) }
@@ -77,7 +79,7 @@ fun ExamTopBar(title: String, fraction: Float, onBack: () -> Unit, tag: String, 
         }
         Spacer(Modifier.height(14.dp))
         Box(Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)).background(PaletteB.ElevatedSurface).testTag("${tag}_progress")) {
-            Box(Modifier.fillMaxWidth(f).fillMaxHeight().clip(RoundedCornerShape(3.dp)).background(if (accent != null) Brush.horizontalGradient(listOf(accent.deep, accent.bright)) else Brush.horizontalGradient(listOf(PaletteB.PrimaryFill, PaletteB.PrimaryFill))))
+            Box(Modifier.fillMaxWidth(f).fillMaxHeight().clip(RoundedCornerShape(3.dp)).background(Immersive.Violet))
         }
     }
 }
@@ -87,23 +89,31 @@ enum class ExamTileState { Idle, Selected, Right, Wrong, Dim }
 /** Big answer tile: letter badge, text, state icon. Right/Wrong never rely on red or outlines. */
 @Composable
 fun ExamOptionTile(letter: String, text: String, state: ExamTileState, onClick: () -> Unit, tag: String, modifier: Modifier = Modifier, accent: SkillAccent? = null) {
-    val fill: Brush = when (state) {
-        ExamTileState.Selected -> Brush.horizontalGradient(listOf(Color.White, Color(0xFFE8ECFF)))
-        ExamTileState.Right -> Brush.horizontalGradient(listOf(Immersive.GoodDeep, Immersive.Good))
-        ExamTileState.Wrong -> Brush.horizontalGradient(listOf(Immersive.Bad.copy(alpha = 0.55f), Immersive.Bad.copy(alpha = 0.35f)))
-        else -> Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.15f), Color.White.copy(alpha = 0.07f)))
+    // Spec 6 (flat rows, radius 12, hairline): no gradients, no letter disc. One violet accent.
+    val fill: Color = when (state) {
+        ExamTileState.Selected -> Immersive.Violet.copy(alpha = 0.16f)
+        ExamTileState.Right -> Immersive.Good.copy(alpha = 0.16f)
+        ExamTileState.Wrong -> Immersive.Bad.copy(alpha = 0.14f)
+        else -> Immersive.Surface1
     }
-    val ink = if (state == ExamTileState.Selected) Immersive.Ink else Color.White
-    val alpha = if (state == ExamTileState.Dim || state == ExamTileState.Wrong) 0.55f else 1f
+    val edge: Color = when (state) {
+        ExamTileState.Selected -> Immersive.Violet
+        ExamTileState.Right -> Immersive.Good
+        ExamTileState.Wrong -> Immersive.Bad.copy(alpha = 0.7f)
+        else -> Color.White.copy(alpha = 0.14f)
+    }
+    val ink = Color.White
+    val alpha = if (state == ExamTileState.Dim || state == ExamTileState.Wrong) 0.6f else 1f
     Row(
-        modifier.fillMaxWidth().testTag(tag).clip(RoundedCornerShape(24.dp)).background(fill)
+        modifier.fillMaxWidth().testTag(tag).clip(RoundedCornerShape(12.dp)).background(fill)
+            .border(1.dp, edge, RoundedCornerShape(12.dp))
             .pressScale(onClick).heightIn(min = 64.dp).padding(horizontal = 16.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Box(Modifier.size(34.dp).clip(CircleShape).background(if (state == ExamTileState.Selected) (accent?.deep ?: Immersive.Ink) else Color.White.copy(alpha = 0.16f)), contentAlignment = Alignment.Center) {
-            Text(letter.uppercase(), style = DaylightLabel.copy(letterSpacing = 0.sp), color = if (state == ExamTileState.Selected) Color.White else ink.copy(alpha = alpha))
+        Box(Modifier.width(28.dp), contentAlignment = Alignment.CenterStart) {
+            Text(letter.uppercase(), style = DaylightLabel.copy(letterSpacing = 0.sp), color = if (state == ExamTileState.Selected) Immersive.Violet else ink.copy(alpha = 0.7f * alpha))
         }
-        Spacer(Modifier.width(14.dp))
+        Spacer(Modifier.width(8.dp))
         Text(text, style = ExamBody, color = ink.copy(alpha = alpha), modifier = Modifier.weight(1f))
         when (state) {
             ExamTileState.Right -> Icon(Icons.Rounded.Check, contentDescription = "Richtig", tint = ink, modifier = Modifier.size(22.dp))
@@ -113,14 +123,14 @@ fun ExamOptionTile(letter: String, text: String, state: ExamTileState, onClick: 
     }
 }
 
-/** Round icon badge used as the visual anchor of a screen. */
+/** Icon anchor for a screen: bare icon on a flat Surface 2 rounded square (radius 16), no circle disc (spec 6). Signature unchanged. */
 @Composable
 fun ExamBadge(icon: ImageVector, modifier: Modifier = Modifier, size: Int = 84, onClick: (() -> Unit)? = null, tag: String? = null) {
-    val base = modifier.size(size.dp).clip(CircleShape).background(PaletteB.ElevatedSurface)
+    val base = modifier.size(size.dp).clip(RoundedCornerShape(16.dp)).background(Immersive.Surface2)
         .then(if (tag != null) Modifier.testTag(tag) else Modifier)
         .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier)
     Box(base, contentAlignment = Alignment.Center) {
-        Icon(icon, contentDescription = null, tint = PaletteB.AccentVioletLight, modifier = Modifier.size((size * 0.46f).dp))
+        Icon(icon, contentDescription = null, tint = Immersive.Violet, modifier = Modifier.size((size * 0.46f).dp))
     }
 }
 
@@ -129,7 +139,7 @@ fun ExamBadge(icon: ImageVector, modifier: Modifier = Modifier, size: Int = 84, 
 fun ExamInfoRow(title: String, lines: List<String>, tag: String, modifier: Modifier = Modifier, initiallyOpen: Boolean = false) {
     var open by remember { mutableStateOf(initiallyOpen) }
     val turn by animateFloatAsState(if (open) 180f else 0f, label = "exam_info_turn")
-    Column(modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Brush.horizontalGradient(listOf(PaletteB.AccentVioletLight.copy(alpha = if (open) 0.20f else 0.12f), Color.Transparent))).testTag(tag)) {
+    Column(modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(if (open) Immersive.Surface2 else Immersive.Surface1).testTag(tag)) {
         Row(
             Modifier.fillMaxWidth().clickable(role = Role.Button) { open = !open }.heightIn(min = 52.dp).padding(horizontal = 16.dp),
             verticalAlignment = Alignment.CenterVertically
@@ -183,29 +193,22 @@ class SkillAccent(val deep: Color, val bright: Color, val glow: Color) {
 
 enum class HeroDecor { Waves, Pages, Dots }
 
-/** Gradient header with layered shapes, a frosted icon disc and a big title. Pure canvas, no images. */
+/** Flat hero panel (spec 6): Surface 1, radius 16, a 2dp skill rule on top, serif title, no decor, no gradient. [decor] is kept for source compatibility and draws nothing. */
 @Composable
 fun ExamHero(accent: SkillAccent, icon: ImageVector, title: String, subtitle: String?, decor: HeroDecor, tag: String, modifier: Modifier = Modifier, height: Int = 250, content: (@Composable () -> Unit)? = null) {
-    Box(modifier.fillMaxWidth().height(height.dp).clip(RoundedCornerShape(34.dp)).background(Brush.linearGradient(listOf(accent.deep, accent.deep.copy(alpha = 0.78f).compositeOver(Color(0xFF080B18))))).testTag(tag)) {
-        Canvas(Modifier.fillMaxWidth().height(height.dp)) {
-            when (decor) {
-                HeroDecor.Waves -> {
-                    val n = 22; val gap = size.width / (n + 1)
-                    for (i in 1..n) {
-                        val h = size.height * (0.10f + 0.34f * kotlin.math.abs(kotlin.math.sin(i * 0.62f)) * (0.5f + 0.5f * kotlin.math.cos(i * 0.21f)))
-                        drawRoundRect(Color.White.copy(alpha = 0.07f), topLeft = Offset(gap * i, size.height * 0.78f - h / 2), size = Size(gap * 0.45f, h), cornerRadius = CornerRadius(gap * 0.22f))
-                    }
-                }
-                HeroDecor.Pages, HeroDecor.Dots -> Unit
-            }
-        }
+    val rule = accent.bright.copy(alpha = 0.75f)
+    Box(
+        modifier.fillMaxWidth().height(height.dp).clip(RoundedCornerShape(16.dp)).background(Immersive.Surface1)
+            .drawBehind { drawRect(rule, Offset.Zero, Size(size.width, 2.dp.toPx())) }
+            .testTag(tag)
+    ) {
         Column(Modifier.fillMaxSize().padding(24.dp), verticalArrangement = Arrangement.Bottom) {
             Icon(icon, contentDescription = null, tint = Color.White.copy(alpha = 0.9f), modifier = Modifier.size(24.dp))
             Spacer(Modifier.height(14.dp))
-            Text(title, style = daylightSerif(36.sp).copy(fontWeight = FontWeight.Bold, lineHeight = 40.sp), color = Color.White, maxLines = 2)
+            Text(title, style = daylightSerif(34.sp).copy(fontWeight = FontWeight.Normal, lineHeight = 38.sp), color = Color.White, maxLines = 2)
             if (subtitle != null) {
                 Spacer(Modifier.height(4.dp))
-                Text(subtitle, style = ExamBody.copy(fontWeight = FontWeight.Normal), color = Color.White.copy(alpha = 0.88f))
+                Text(subtitle, style = ExamBody.copy(fontWeight = FontWeight.Normal), color = Color.White.copy(alpha = 0.78f))
             }
             content?.invoke()
         }
@@ -216,18 +219,4 @@ fun ExamHero(accent: SkillAccent, icon: ImageVector, title: String, subtitle: St
 @Composable
 fun AccentButton(text: String, accent: SkillAccent, onClick: () -> Unit, tag: String, modifier: Modifier = Modifier, icon: ImageVector? = null) {
     AppButton(text, onClick, modifier, AppButtonStyle.Primary, icon = icon, tag = tag, accent = accent)
-}
-
-/** Big round gradient play/action disc with a soft halo. */
-@Composable
-fun AccentDisc(icon: ImageVector, accent: SkillAccent, onClick: () -> Unit, tag: String, size: Int = 112) {
-    Box(Modifier.size((size + 36).dp), contentAlignment = Alignment.Center) {
-        Box(Modifier.size((size + 36).dp).clip(CircleShape).background(accent.bright.copy(alpha = 0.16f)))
-        Box(Modifier.size((size + 14).dp).clip(CircleShape).background(accent.bright.copy(alpha = 0.22f)))
-        Box(
-            Modifier.size(size.dp).clip(CircleShape).background(Brush.linearGradient(listOf(accent.deep, accent.bright)))
-                .clickable(role = Role.Button, onClick = onClick).testTag(tag),
-            contentAlignment = Alignment.Center
-        ) { Icon(icon, contentDescription = "Abspielen", tint = Color.White, modifier = Modifier.size((size * 0.5f).dp)) }
-    }
 }

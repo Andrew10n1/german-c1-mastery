@@ -285,7 +285,7 @@ private fun SimInput(value: String, placeholder: String, tag: String, minHeight:
         onValueChange = onChange,
         textStyle = SimBody.copy(color = Color.White),
         cursorBrush = SolidColor(accent.glow),
-        modifier = Modifier.fillMaxWidth().heightIn(min = minHeight.dp).clip(RoundedCornerShape(22.dp)).background(Immersive.Glass).padding(16.dp).testTag(tag),
+        modifier = Modifier.fillMaxWidth().heightIn(min = minHeight.dp).clip(RoundedCornerShape(12.dp)).background(Immersive.Surface2).padding(16.dp).testTag(tag),
         decorationBox = { inner ->
             Box {
                 if (value.isEmpty()) Text(placeholder, style = SimBody, color = Color.White.copy(alpha = 0.65f))
@@ -579,7 +579,7 @@ private fun ListeningGapsTask(
     }
 
     Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
-        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(Immersive.Glass).padding(20.dp)) {
+        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Immersive.Surface1).padding(20.dp)) {
             Text(task.sourceTitleDe, style = SimBody.copy(fontWeight = FontWeight.SemiBold), color = Color.White)
             Spacer(Modifier.height(8.dp))
             Text(
@@ -623,7 +623,7 @@ private fun ListeningGapsTask(
             }
         }
         task.gaps.forEach { gap ->
-            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(Immersive.Glass).padding(20.dp)) {
+            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Immersive.Surface1).padding(20.dp)) {
                 Text("Lücke ${gap.turnIndex + 1}", style = DaylightLabel, color = ac.glow)
                 Spacer(Modifier.height(6.dp))
                 Text(gap.maskedLine, style = daylightReading(17.sp, 1.5f), color = Color.White)
@@ -693,7 +693,7 @@ private fun ListeningNotesTask(
         Text(task.instructionDe, style = daylightReading(17.sp, 1.5f), color = Color.White.copy(alpha = 0.85f))
         ExamHoerenPlayer(task.passage, "exam_hoeren_notes_play", ac)
         task.items.forEach { item ->
-            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(Immersive.Glass).padding(20.dp)) {
+            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Immersive.Surface1).padding(20.dp)) {
                 Text("${item.n}. ${item.promptDe}", style = daylightReading(17.sp, 1.5f), color = Color.White)
                 Spacer(Modifier.height(10.dp))
                 val key = ExamSimulationEngine.gapKey(task.id, item.n)
@@ -749,7 +749,7 @@ private fun WritingExamTask(
     ac: SkillAccent
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
-        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(Immersive.Glass).padding(20.dp)) {
+        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Immersive.Surface1).padding(20.dp)) {
             Text("Schreiben · ${task.prompt.goethePart}", style = DaylightLabel, color = ac.glow)
             Spacer(Modifier.height(6.dp))
             Text(task.prompt.topic, style = SimBody.copy(fontWeight = FontWeight.SemiBold), color = Color.White)
@@ -776,7 +776,7 @@ private fun WritingExamTask(
             )
         }
         feedback?.let { fb ->
-            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(Immersive.Glass).padding(20.dp)) {
+            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Immersive.Surface1).padding(20.dp)) {
                 // §3.5 (29 Nov 2026, W6a, P6): the % is no longer the headline.
                 // The rubric dimensions below ARE the split the data supports;
                 // the total is a quiet orientation line, not a grade.
@@ -807,14 +807,14 @@ private fun SpeakingExamTask(
     ac: SkillAccent
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
-        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(Immersive.Glass).padding(20.dp)) {
+        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Immersive.Surface1).padding(20.dp)) {
             Text("Sprechen · ${task.scenario.format}", style = DaylightLabel, color = ac.glow)
             Spacer(Modifier.height(6.dp))
             Text(task.scenario.topic, style = SimBody.copy(fontWeight = FontWeight.SemiBold), color = Color.White)
             Spacer(Modifier.height(8.dp))
             Text(task.scenario.promptDe, style = daylightReading(17.sp, 1.5f), color = Color.White.copy(alpha = 0.85f))
         }
-        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(Immersive.Glass).padding(20.dp)) {
+        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Immersive.Surface1).padding(20.dp)) {
             Text("Ihr Beitrag (Transkript)", style = SimBody.copy(fontWeight = FontWeight.SemiBold), color = Color.White)
             Spacer(Modifier.height(6.dp))
             Text(
@@ -876,7 +876,7 @@ private fun ExamReportScreen(
         Spacer(Modifier.height(10.dp))
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             report.sectionResults.forEach { result ->
-                Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Immersive.Glass).padding(18.dp)) {
+                Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Immersive.Surface1).padding(18.dp)) {
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                         Text(result.kind.labelDe, style = SimBody.copy(fontWeight = FontWeight.SemiBold), color = Color.White, modifier = Modifier.weight(1f))
                         Text(
@@ -902,7 +902,7 @@ private fun ExamReportScreen(
             Spacer(Modifier.height(10.dp))
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 answers.writingFeedback.forEach { (_, fb) ->
-                    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Immersive.Glass).padding(18.dp)) {
+                    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Immersive.Surface1).padding(18.dp)) {
                         Text("Rubrikdimensionen", style = SimBody.copy(fontWeight = FontWeight.SemiBold), color = Color.White)
                         Spacer(Modifier.height(4.dp))
                         Text(
@@ -926,7 +926,7 @@ private fun ExamReportScreen(
             Spacer(Modifier.height(22.dp))
             Text("NÄCHSTE SCHRITTE", style = DaylightLabel, color = Color.White.copy(alpha = 0.7f))
             Spacer(Modifier.height(10.dp))
-            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Immersive.Glass).padding(18.dp)) {
+            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Immersive.Surface1).padding(18.dp)) {
                 report.recommendationsDe.forEach { rec ->
                     Text("· $rec", style = daylightReading(17.sp, 1.5f), color = Color.White)
                     Spacer(Modifier.height(6.dp))

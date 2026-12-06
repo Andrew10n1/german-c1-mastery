@@ -431,7 +431,7 @@ internal fun ImmersivePicker(
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Box(
-                Modifier.size(48.dp).clip(CircleShape).background(Immersive.Glass).pressScale(onBack).testTag(backTag),
+                Modifier.size(48.dp).clip(RoundedCornerShape(12.dp)).background(Immersive.Surface2).pressScale(onBack).testTag(backTag),
                 contentAlignment = Alignment.Center
             ) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Zurück", tint = Color.White, modifier = Modifier.size(24.dp)) }
             SkillScene(scene, accent, Modifier.fillMaxWidth().height(168.dp))
