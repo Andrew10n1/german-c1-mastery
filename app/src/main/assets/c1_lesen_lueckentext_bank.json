@@ -1,488 +1,488 @@
 {
-  "format": "Goethe C1 Lesen Teil 1 (Lückentext, Multiple Choice) – Trainingssimulation",
-  "noticeDe": "Übungsbank im Format von Goethe C1 Lesen Teil 1 (Lückentext-MC): Je ein Satz aus den kuratierten Lesetexten der App, eine geprüfte Lücke (Konnektoren, Korrelate, Genitiv-Idiome, Konjunktiv I, Infinitivgefüge), vier Optionen. Simulation des Prüfungsformats, kein Original-Prüfungsmaterial. Die Quelltexte sind KI-generierte, fiktive Lerntexte.",
-  "reviewStatus": "machine-reviewed 3 Dec 2026 (Instinct, lane K); human German review pending",
-  "itemCount": 32,
-  "items": [
-    {
-      "id": "lt_academic_01_1",
-      "passageId": "rp_academic_01",
-      "domain": "ACADEMIC_RESEARCH",
-      "testedFeature": "Korrelat weder … noch",
-      "sentence": "Eine höhere Systemspannung allein legt ___ die Ladezeit noch die Zahl der Kühlkreisläufe fest.",
-      "options": [
-        "weder",
-        "nicht",
-        "sowohl",
-        "keineswegs"
-      ],
-      "correctIndex": 0,
-      "explanationDe": "Das Korrelat „noch“ verlangt „weder“. „nicht“ und „keineswegs“ verneinen einzeln und lassen das „noch“ unverbunden; „sowohl“ korreliert mit „als auch“."
-    },
-    {
-      "id": "lt_academic_01_2",
-      "passageId": "rp_academic_01",
-      "domain": "ACADEMIC_RESEARCH",
-      "testedFeature": "Kontrastive Konjunktion während",
-      "sentence": "Bei aktiviertem hierarchischem Regelkonzept ließ sich die maximale Junction-Temperatur unter identischen Randbedingungen um 12 Kelvin senken, ___ der Energiebedarf für die Kühlung um 15 % reduziert wurde.",
-      "options": [
-        "während",
-        "weil",
-        "sobald",
-        "indem"
-      ],
-      "correctIndex": 0,
-      "explanationDe": "„während“ stellt die beiden gleichzeitigen Messergebnisse gegenüber. „weil“ und „indem“ behaupteten eine Kausalität, „sobald“ eine Zeitfolge, die der Befund nicht hergibt."
-    },
-    {
-      "id": "lt_legal_02_1",
-      "passageId": "rp_legal_02",
-      "domain": "LEGAL_ADMINISTRATIVE",
-      "testedFeature": "Einschub-Konnektor allerdings",
-      "sentence": "Bei der Anmeldung ist ___ eine ältere Kursbezeichnung hinterlegt.",
-      "options": [
-        "allerdings",
-        "deshalb",
-        "folglich",
-        "sowohl"
-      ],
-      "correctIndex": 0,
-      "explanationDe": "„allerdings“ räumt als Einschub im Mittelfeld einen Einwand ein. „deshalb“ und „folglich“ wären kausal, „sowohl“ korrelativ und hier ohne Partner."
-    },
-    {
-      "id": "lt_legal_02_2",
-      "passageId": "rp_legal_02",
-      "domain": "LEGAL_ADMINISTRATIVE",
-      "testedFeature": "Doppelkonnektor sowohl … als auch",
-      "sentence": "Bitte geben Sie bei weiteren Nachrichten ___ die Vorgangsnummer als auch die neue Kursbezeichnung an.",
-      "options": [
-        "sowohl",
-        "entweder",
-        "weder",
-        "je"
-      ],
-      "correctIndex": 0,
-      "explanationDe": "„sowohl … als auch“ verbindet zwei gleichrangige Angaben. „entweder“ verlangt „oder“, „weder“ verlangt „noch“, „je“ passt grammatisch nicht."
-    },
-    {
-      "id": "lt_business_03_1",
-      "passageId": "rp_business_03",
-      "domain": "BUSINESS_CORPORATE",
-      "testedFeature": "Konzessiv-Konnektor jedoch",
-      "sentence": "Die Auswertung der Rohdaten zeigt ___ eine signifikante Abweichung gegenüber den Simulationsvorhersagen des thermischen 1D-Modells.",
-      "options": [
-        "jedoch",
-        "infolge",
-        "mithin",
-        "sodass"
-      ],
-      "correctIndex": 0,
-      "explanationDe": "„jedoch“ markiert den Widerspruch zur Erwartung. „infolge“ ist eine Präposition mit Genitiv, kein Satzkonnektor; „mithin“ und „sodass“ wären konsekutiv."
-    },
-    {
-      "id": "lt_business_03_2",
-      "passageId": "rp_business_03",
-      "domain": "BUSINESS_CORPORATE",
-      "testedFeature": "Konsekutivsatz mit sodass",
-      "sentence": "Die Temperaturerfassung selbst wurde durch eine redundante Sensorik abgesichert, ___ ein Messfehler als Ursache der Abweichung weitgehend ausgeschlossen werden kann.",
-      "options": [
-        "sodass",
-        "damit",
-        "obwohl",
-        "während"
-      ],
-      "correctIndex": 0,
-      "explanationDe": "„sodass“ leitet die tatsächliche Folge ein. „damit“ wäre eine beabsichtigte Wirkung (Finalsatz), „obwohl“ ein Einwand, „während“ ein Kontrast – keine davon beschreibt das Messergebnis."
-    },
-    {
-      "id": "lt_policy_04_1",
-      "passageId": "rp_policy_04",
-      "domain": "POLITICS_SOCIETY",
-      "testedFeature": "Konjunktiv I in der indirekten Rede",
-      "sentence": "In weiteren 41 Prozent der Gebäude ___ nach Ansicht der Planungsfirma die Umstellung auf Wärmepumpen wahrscheinlich.",
-      "options": [
-        "sei",
-        "ist",
-        "wäre",
-        "seien"
-      ],
-      "correctIndex": 0,
-      "explanationDe": "Die Planungsfirma wird referiert: Konjunktiv I „sei“. Das Subjekt ist die „Umstellung“ (Singular); „wäre“ wäre Konjunktiv II und klänge irreal."
-    },
-    {
-      "id": "lt_policy_04_2",
-      "passageId": "rp_policy_04",
-      "domain": "POLITICS_SOCIETY",
-      "testedFeature": "Kontrastive Konjunktion während",
-      "sentence": "In weiteren 41 Prozent der Gebäude sei die Umstellung auf Wärmepumpen wahrscheinlich, ___ dezentralen Lösungen für die übrigen 21 Prozent eine Übergangsrolle zugewiesen werde.",
-      "options": [
-        "während",
-        "obwohl",
-        "sodass",
-        "sofern"
-      ],
-      "correctIndex": 0,
-      "explanationDe": "„während“ stellt die beiden Einschätzungen nebeneinander. „obwohl“ räumte einen Einwand ein, „sodass“ eine Folge, „sofern“ eine Bedingung – das Gefüge trägt keines davon."
-    },
-    {
-      "id": "lt_culture_05_1",
-      "passageId": "rp_culture_05",
-      "domain": "CULTURE_ARTS",
-      "testedFeature": "Konzessiv-Adverb dennoch",
-      "sentence": "Applaus gab es ___ – aus Erschöpfung, wie es schien, mehr denn aus Überzeugung.",
-      "options": [
-        "dennoch",
-        "deshalb",
-        "mithin",
-        "sofern"
-      ],
-      "correctIndex": 0,
-      "explanationDe": "„dennoch“ hält die Kritik des Abends und den Applaus gegeneinander. „deshalb“ und „mithin“ wären kausal, „sofern“ konditional."
-    },
-    {
-      "id": "lt_culture_05_2",
-      "passageId": "rp_culture_05",
-      "domain": "CULTURE_ARTS",
-      "testedFeature": "Genitiv im Idiom eines Besseren belehren",
-      "sentence": "Wer seine Eintrittskarte für ein ruhiges Klassikerabonnement gelöst hat, wird spätestens am Eingang ___ Besseren belehrt.",
-      "options": [
-        "eines",
-        "einem",
-        "einen",
-        "mit einem"
-      ],
-      "correctIndex": 0,
-      "explanationDe": "Das Idiom lautet „eines Besseren belehren“ – fester Genitiv. Dativ oder Akkusativ sind hier unidiomatisch."
-    },
-    {
-      "id": "lt_science_06_1",
-      "passageId": "rp_science_06",
-      "domain": "SCIENCE_TECHNOLOGY",
-      "testedFeature": "Abwägung weniger … als",
-      "sentence": "Das Problem für die Anwendung ist ___ der Irrtum selbst als seine Unsichtbarkeit.",
-      "options": [
-        "weniger",
-        "mehr",
-        "nicht",
-        "eher"
-      ],
-      "correctIndex": 0,
-      "explanationDe": "„weniger X als Y“ wiegt zwei Größen gegeneinander ab. „nicht“ verlangte den Anschluss „sondern“, „mehr“ kehrt die Aussage um, „eher“ passt nicht zu „als“."
-    },
-    {
-      "id": "lt_science_06_2",
-      "passageId": "rp_science_06",
-      "domain": "SCIENCE_TECHNOLOGY",
-      "testedFeature": "statt + zu-Infinitiv",
-      "sentence": "Systeme, die zu jeder Aussage anzeigen, wie dünn oder widersprüchlich ihre Datenlage ist, ___ jedes Ergebnis im selben Ton auszugeben.",
-      "options": [
-        "statt",
-        "ohne",
-        "um",
-        "damit"
-      ],
-      "correctIndex": 0,
-      "explanationDe": "„statt … auszugeben“ schließt die Alternative aus. „ohne … zu“ ließe beides unverbunden, „um … zu“ wäre eine Absicht, „damit“ bräuchte einen Nebensatz."
-    },
-    {
-      "id": "lt_psychology_07_1",
-      "passageId": "rp_psychology_07",
-      "domain": "PSYCHOLOGY_SOCIETY",
-      "testedFeature": "Konzessivsatz mit obwohl",
-      "sentence": "Die Ökonomie der Aufmerksamkeit ist keine Metapher mehr, ___ sie lange als eine solche behandelt wurde.",
-      "options": [
-        "obwohl",
-        "weil",
-        "sodass",
-        "während"
-      ],
-      "correctIndex": 0,
-      "explanationDe": "„obwohl“ räumt die frühere Behandlung ein und widerruft sie. „weil“ begründete das Gegenteil, „sodass“ eine Folge, „während“ bliebe offen."
-    },
-    {
-      "id": "lt_psychology_07_2",
-      "passageId": "rp_psychology_07",
-      "domain": "PSYCHOLOGY_SOCIETY",
-      "testedFeature": "Korrektur nicht … sondern",
-      "sentence": "Der Mensch erscheint hier nicht als Bürger, ___ als Kurvenobjekt mit vorhersagbarem Erregungsmuster.",
-      "options": [
-        "sondern",
-        "aber",
-        "jedoch",
-        "als auch"
-      ],
-      "correctIndex": 0,
-      "explanationDe": "Nach der Verneinung „nicht als“ folgt die Korrektur mit „sondern“. „aber“ und „jedoch“ können die Verneinung nicht auflösen, „als auch“ ist ohne „sowohl“ falsch."
-    },
-    {
-      "id": "lt_environment_08_1",
-      "passageId": "rp_environment_08",
-      "domain": "ENVIRONMENT_URBAN",
-      "testedFeature": "Einschub-Konnektor allerdings",
-      "sentence": "Die Verwaltung hat auf den Bericht reagiert, ___ auf ihre Art.",
-      "options": [
-        "allerdings",
-        "deshalb",
-        "mithin",
-        "wobei"
-      ],
-      "correctIndex": 0,
-      "explanationDe": "„allerdings“ schränkt die Reaktion ein, ohne sie zu bestreiten. „deshalb“ und „mithin“ wären kausal, „wobei“ leitete einen erläuternden Nebensatz ein."
-    },
-    {
-      "id": "lt_environment_08_2",
-      "passageId": "rp_environment_08",
-      "domain": "ENVIRONMENT_URBAN",
-      "testedFeature": "Konzessiv-Adverb indes",
-      "sentence": "Der Bericht, auf den sich der Eifer der Verwaltung stützt, ist ___ weniger glänzend als das Pflaster.",
-      "options": [
-        "indes",
-        "deshalb",
-        "folglich",
-        "mithin"
-      ],
-      "correctIndex": 0,
-      "explanationDe": "„indes“ stellt den nüchternen Bericht dem glänzenden Pflaster gegenüber. „deshalb“, „folglich“ und „mithin“ behaupteten eine Folge, die der Text gerade nicht meint."
-    },
-    {
-      "id": "lt_medien_01_1",
-      "passageId": "rp_medien_01",
-      "domain": "MEDIA_DIGITAL",
-      "testedFeature": "Konzessiv-Adverb indes",
-      "sentence": "Bemerkenswert ist ___, dass sich dieses Bewusstsein kaum im Verhalten niederschlägt.",
-      "options": [
-        "indes",
-        "deshalb",
-        "folglich",
-        "mithin"
-      ],
-      "correctIndex": 0,
-      "explanationDe": "„indes“ markiert den Gegensatz zwischen Bewusstsein und Verhalten. Die kausalen Alternativen kehren die Logik des Satzes um."
-    },
-    {
-      "id": "lt_medien_01_2",
-      "passageId": "rp_medien_01",
-      "domain": "MEDIA_DIGITAL",
-      "testedFeature": "statt + zu-Infinitiv",
-      "sentence": "Wer die Logik der Systeme versteht, kann sie als Werkzeug begreifen, ___ von ihr geleitet zu werden.",
-      "options": [
-        "statt",
-        "ohne",
-        "um",
-        "indem"
-      ],
-      "correctIndex": 0,
-      "explanationDe": "„statt … zu werden“ setzt das aktive Begreifen gegen das passive Geleitetwerden. „ohne … zu“ fehlte der Gegensatz, „um … zu“ wäre eine Absicht, „indem“ eine Art und Weise."
-    },
-    {
-      "id": "lt_gesundheit_01_1",
-      "passageId": "rp_gesundheit_01",
-      "domain": "HEALTH_SCIENCE",
-      "testedFeature": "Konzessiv-Adverb gleichwohl",
-      "sentence": "___ warnt die Forschung vor simplen Umkehrschlüssen.",
-      "options": [
-        "Gleichwohl",
-        "Deshalb",
-        "Infolgedessen",
-        "Mithin"
-      ],
-      "correctIndex": 0,
-      "explanationDe": "„Gleichwohl“ hält die Warnung trotz aller Entwarnung aufrecht. „Deshalb“, „infolgedessen“ und „mithin“ wären Folgerungen, die der Text nicht zieht."
-    },
-    {
-      "id": "lt_gesundheit_01_2",
-      "passageId": "rp_gesundheit_01",
-      "domain": "HEALTH_SCIENCE",
-      "testedFeature": "Konzessiv-Konnektor jedoch",
-      "sentence": "Schlaf nach Bedarf klingt verlockend, erweist sich in der Praxis ___ als tückisch.",
-      "options": [
-        "jedoch",
-        "daher",
-        "somit",
-        "wobei"
-      ],
-      "correctIndex": 0,
-      "explanationDe": "„jedoch“ bricht die verlockende Erwartung. „daher“ und „somit“ wären Folgerungen, „wobei“ leitete einen erläuternden Nebensatz ein."
-    },
-    {
-      "id": "lt_wirtschaft_01_1",
-      "passageId": "rp_wirtschaft_01",
-      "domain": "ECONOMY_FINANCE",
-      "testedFeature": "Konzessiv-Adverb gleichwohl",
-      "sentence": "Unter Ökonomen gilt ___ ein ungeschriebener Konsens: Nicht der Punktewert der Vorhersage zählt, sondern die Spanne.",
-      "options": [
-        "gleichwohl",
-        "deshalb",
-        "folglich",
-        "sofern"
-      ],
-      "correctIndex": 0,
-      "explanationDe": "„gleichwohl“ stellt den Konsens gegen die vorher beschriebenen Zweifel. „deshalb“ und „folglich“ wären Folgerungen, „sofern“ eine Bedingung."
-    },
-    {
-      "id": "lt_wirtschaft_01_2",
-      "passageId": "rp_wirtschaft_01",
-      "domain": "ECONOMY_FINANCE",
-      "testedFeature": "Konzessivkonstruktion sei es … oder",
-      "sentence": "Eine Prognose ohne Vertrauensintervall ist nahezu wertlos – ___ es 0,3 oder 2,5 Prozent, folgt daraus eine völlig andere Politik.",
-      "options": [
-        "Sei",
-        "Ist",
-        "Wäre",
-        "Seien"
-      ],
-      "correctIndex": 0,
-      "explanationDe": "„Sei es … oder …“ ist ein uneingeleiteter Konzessivsatz mit Konjunktiv I. „wäre“ wäre irreal; „ist“ und „seien“ bilden die Konstruktion nicht."
-    },
-    {
-      "id": "lt_bildung_01_1",
-      "passageId": "rp_bildung_01",
-      "domain": "EDUCATION_SOCIETY",
-      "testedFeature": "Konzessiv-Konnektor jedoch",
-      "sentence": "Was sich ___ ändern muss, ist ihre Erreichbarkeit.",
-      "options": [
-        "jedoch",
-        "deshalb",
-        "folglich",
-        "wobei"
-      ],
-      "correctIndex": 0,
-      "explanationDe": "„jedoch“ wendet den Satz gegen den vorherigen Bestand. „deshalb“ und „folglich“ wären kausal, „wobei“ erläuternd."
-    },
-    {
-      "id": "lt_bildung_01_2",
-      "passageId": "rp_bildung_01",
-      "domain": "EDUCATION_SOCIETY",
-      "testedFeature": "Komparativanschluss weniger … als",
-      "sentence": "Wie die Schulpraxis zeigt, scheitert eine Reform oft weniger an ihrem Inhalt ___ an den Randstunden, die für ihre Koordination fehlen.",
-      "options": [
-        "als",
-        "wie",
-        "denn",
-        "sondern"
-      ],
-      "correctIndex": 0,
-      "explanationDe": "Nach dem Komparativ „weniger“ folgt „als“. „sondern“ verlangte ein vorangehendes „nicht“, „wie“ wäre umgangssprachlich, „denn“ kausal."
-    },
-    {
-      "id": "lt_long_work_01_1",
-      "passageId": "rp_long_work_01",
-      "domain": "WORK_CAREER",
-      "testedFeature": "Konzessiv-Konnektor jedoch",
-      "sentence": "Die Zufriedenheit stieg insgesamt, verteilte sich ___ alles andere als gleichmäßig.",
-      "options": [
-        "jedoch",
-        "deshalb",
-        "folglich",
-        "wobei"
-      ],
-      "correctIndex": 0,
-      "explanationDe": "„jedoch“ hält Anstieg und Ungleichverteilung gegeneinander. „deshalb“ und „folglich“ wären kausal, „wobei“ erläuternd."
-    },
-    {
-      "id": "lt_long_work_01_2",
-      "passageId": "rp_long_work_01",
-      "domain": "WORK_CAREER",
-      "testedFeature": "Relativpronomen im Genitiv: anhand dessen",
-      "sentence": "Im Gesamtgremium wurde ein Katalog von Kriterien verabschiedet, ___ jede Abteilung ihr Profil selbst einschätzen sollte.",
-      "options": [
-        "anhand dessen",
-        "anhand deren",
-        "anhand dem",
-        "womit"
-      ],
-      "correctIndex": 0,
-      "explanationDe": "„anhand“ verlangt den Genitiv; das Relativpronomen bezieht sich auf den „Katalog“ (maskulin): „anhand dessen“. „deren“ wäre feminin/pluralisch, „dem“ Dativ."
-    },
-    {
-      "id": "lt_long_law_01_1",
-      "passageId": "rp_long_law_01",
-      "domain": "LAW_ETHICS",
-      "testedFeature": "Korrelat weder … noch",
-      "sentence": "Derartige Mitbetroffenheit lässt sich ___ durch Vermerk noch durch Fristregel zuverlässig adressieren.",
-      "options": [
-        "weder",
-        "nicht",
-        "sowohl",
-        "keineswegs"
-      ],
-      "correctIndex": 0,
-      "explanationDe": "Das Korrelat „noch“ verlangt „weder“. „nicht“ und „keineswegs“ ließen das „noch“ unverbunden, „sowohl“ korrelierte mit „als auch“."
-    },
-    {
-      "id": "lt_long_law_01_2",
-      "passageId": "rp_long_law_01",
-      "domain": "LAW_ETHICS",
-      "testedFeature": "Vorfeld mit weder … noch",
-      "sentence": "___ radikale Löschung noch kompromisslose Dauerpublikation tragen dem Rechnung.",
-      "options": [
-        "Weder",
-        "Entweder",
-        "Nicht nur",
-        "Sowohl"
-      ],
-      "correctIndex": 0,
-      "explanationDe": "Im Vorfeld steht „weder“, das Verb folgt an Position 2 im Plural (zwei Subjektteile). „Entweder“ verlangt „oder“, „sowohl“ „als auch“, „nicht nur“ „sondern auch“."
-    },
-    {
-      "id": "lt_long_mobility_01_1",
-      "passageId": "rp_long_mobility_01",
-      "domain": "MOBILITY_INFRASTRUCTURE",
-      "testedFeature": "Konzessivsatz mit obwohl",
-      "sentence": "Die Reisezeiten im Berufsverkehr auf den betroffenen Achsen waren leicht gesunken, ___ kein Meter neuer Fahrbahn entstand.",
-      "options": [
-        "obwohl",
-        "weil",
-        "indem",
-        "sodass"
-      ],
-      "correctIndex": 0,
-      "explanationDe": "„obwohl“ hält das überraschende Ergebnis gegen den fehlenden Ausbau. „weil“ und „indem“ begründeten das Erwartbare, „sodass“ eine Folge."
-    },
-    {
-      "id": "lt_long_mobility_01_2",
-      "passageId": "rp_long_mobility_01",
-      "domain": "MOBILITY_INFRASTRUCTURE",
-      "testedFeature": "Temporal-konditionales solange",
-      "sentence": "___ Verkehrspolitik fragt, wie viele Fahrzeuge auf eine Fläche passen, wird sie Flächen für Fahrzeuge finden.",
-      "options": [
-        "Solange",
-        "Sobald",
-        "Obwohl",
-        "Indem"
-      ],
-      "correctIndex": 0,
-      "explanationDe": "„Solange“ koppelt das Ergebnis an die Dauer der Fragestellung. „Sobald“ wäre ein Eintrittszeitpunkt, „obwohl“ ein Einwand, „indem“ eine Art und Weise."
-    },
-    {
-      "id": "lt_long_lang_01_1",
-      "passageId": "rp_long_lang_01",
-      "domain": "LANGUAGE_SCIENCE",
-      "testedFeature": "Modalsatz mit indem",
-      "sentence": "Ein fiktives Forschungsvorhaben hat diese Selbstverständlichkeit kürzlich ins Wanken gebracht, ___ es fragte, wie genau dieses Gefühl eigentlich arbeitet.",
-      "options": [
-        "indem",
-        "obwohl",
-        "während",
-        "sodass"
-      ],
-      "correctIndex": 0,
-      "explanationDe": "„indem“ benennt die Art und Weise des Erschütterns. „obwohl“ und „während“ wären einräumend oder kontrastiv, „sodass“ eine Folge."
-    },
-    {
-      "id": "lt_long_lang_01_2",
-      "passageId": "rp_long_lang_01",
-      "domain": "LANGUAGE_SCIENCE",
-      "testedFeature": "Uneingeleiteter Bedingungssatz (Konjunktiv I)",
-      "sentence": "Diese Umkehrung der Intuition lässt sich, ___ man dem fiktiven Erklärungsangebot, gut mit dem unterscheiden, was Lerntheorien als explizites und implizites Wissen beschreiben.",
-      "options": [
-        "folgt",
-        "folgen",
-        "folgte",
-        "gefolgt"
-      ],
-      "correctIndex": 0,
-      "explanationDe": "„folgt man …“ ist ein uneingeleiteter Bedingungssatz (= wenn man folgt) mit Konjunktiv I; das finite Verb steht am Anfang. „folgen“, „folgte“ und „gefolgt“ bilden diese Konstruktion nicht."
-    }
-  ]
+ "format": "Goethe C1 Lesen Teil 1 (Lückentext, Multiple Choice) – Trainingssimulation",
+ "noticeDe": "Übungsbank im Format von Goethe C1 Lesen Teil 1 (Lückentext-MC): Je ein Satz aus den kuratierten Lesetexten der App, eine geprüfte Lücke (Konnektoren, Korrelate, Genitiv-Idiome, Konjunktiv I, Infinitivgefüge), vier Optionen. Simulation des Prüfungsformats, kein Original-Prüfungsmaterial. Die Quelltexte sind KI-generierte, fiktive Lerntexte.",
+ "reviewStatus": "machine-reviewed 3 Dec 2026 (Instinct, lane K); human German review pending",
+ "itemCount": 32,
+ "items": [
+  {
+   "id": "lt_academic_01_1",
+   "passageId": "rp_academic_01",
+   "domain": "ACADEMIC_RESEARCH",
+   "testedFeature": "Korrelat weder … noch",
+   "sentence": "Eine höhere Systemspannung allein legt ___ die Ladezeit noch die Zahl der Kühlkreisläufe fest.",
+   "options": [
+    "sowohl",
+    "keineswegs",
+    "weder",
+    "nicht"
+   ],
+   "correctIndex": 2,
+   "explanationDe": "Das Korrelat „noch“ verlangt „weder“. „nicht“ und „keineswegs“ verneinen einzeln und lassen das „noch“ unverbunden; „sowohl“ korreliert mit „als auch“."
+  },
+  {
+   "id": "lt_academic_01_2",
+   "passageId": "rp_academic_01",
+   "domain": "ACADEMIC_RESEARCH",
+   "testedFeature": "Kontrastive Konjunktion während",
+   "sentence": "Bei aktiviertem hierarchischem Regelkonzept ließ sich die maximale Junction-Temperatur unter identischen Randbedingungen um 12 Kelvin senken, ___ der Energiebedarf für die Kühlung um 15 % reduziert wurde.",
+   "options": [
+    "sobald",
+    "indem",
+    "während",
+    "weil"
+   ],
+   "correctIndex": 2,
+   "explanationDe": "„während“ stellt die beiden gleichzeitigen Messergebnisse gegenüber. „weil“ und „indem“ behaupteten eine Kausalität, „sobald“ eine Zeitfolge, die der Befund nicht hergibt."
+  },
+  {
+   "id": "lt_legal_02_1",
+   "passageId": "rp_legal_02",
+   "domain": "LEGAL_ADMINISTRATIVE",
+   "testedFeature": "Einschub-Konnektor allerdings",
+   "sentence": "Bei der Anmeldung ist ___ eine ältere Kursbezeichnung hinterlegt.",
+   "options": [
+    "sowohl",
+    "allerdings",
+    "deshalb",
+    "folglich"
+   ],
+   "correctIndex": 1,
+   "explanationDe": "„allerdings“ räumt als Einschub im Mittelfeld einen Einwand ein. „deshalb“ und „folglich“ wären kausal, „sowohl“ korrelativ und hier ohne Partner."
+  },
+  {
+   "id": "lt_legal_02_2",
+   "passageId": "rp_legal_02",
+   "domain": "LEGAL_ADMINISTRATIVE",
+   "testedFeature": "Doppelkonnektor sowohl … als auch",
+   "sentence": "Bitte geben Sie bei weiteren Nachrichten ___ die Vorgangsnummer als auch die neue Kursbezeichnung an.",
+   "options": [
+    "je",
+    "sowohl",
+    "entweder",
+    "weder"
+   ],
+   "correctIndex": 1,
+   "explanationDe": "„sowohl … als auch“ verbindet zwei gleichrangige Angaben. „entweder“ verlangt „oder“, „weder“ verlangt „noch“, „je“ passt grammatisch nicht."
+  },
+  {
+   "id": "lt_business_03_1",
+   "passageId": "rp_business_03",
+   "domain": "BUSINESS_CORPORATE",
+   "testedFeature": "Konzessiv-Konnektor jedoch",
+   "sentence": "Die Auswertung der Rohdaten zeigt ___ eine signifikante Abweichung gegenüber den Simulationsvorhersagen des thermischen 1D-Modells.",
+   "options": [
+    "mithin",
+    "sodass",
+    "jedoch",
+    "infolge"
+   ],
+   "correctIndex": 2,
+   "explanationDe": "„jedoch“ markiert den Widerspruch zur Erwartung. „infolge“ ist eine Präposition mit Genitiv, kein Satzkonnektor; „mithin“ und „sodass“ wären konsekutiv."
+  },
+  {
+   "id": "lt_business_03_2",
+   "passageId": "rp_business_03",
+   "domain": "BUSINESS_CORPORATE",
+   "testedFeature": "Konsekutivsatz mit sodass",
+   "sentence": "Die Temperaturerfassung selbst wurde durch eine redundante Sensorik abgesichert, ___ ein Messfehler als Ursache der Abweichung weitgehend ausgeschlossen werden kann.",
+   "options": [
+    "obwohl",
+    "während",
+    "sodass",
+    "damit"
+   ],
+   "correctIndex": 2,
+   "explanationDe": "„sodass“ leitet die tatsächliche Folge ein. „damit“ wäre eine beabsichtigte Wirkung (Finalsatz), „obwohl“ ein Einwand, „während“ ein Kontrast – keine davon beschreibt das Messergebnis."
+  },
+  {
+   "id": "lt_policy_04_1",
+   "passageId": "rp_policy_04",
+   "domain": "POLITICS_SOCIETY",
+   "testedFeature": "Konjunktiv I in der indirekten Rede",
+   "sentence": "In weiteren 41 Prozent der Gebäude ___ nach Ansicht der Planungsfirma die Umstellung auf Wärmepumpen wahrscheinlich.",
+   "options": [
+    "seien",
+    "sei",
+    "ist",
+    "wäre"
+   ],
+   "correctIndex": 1,
+   "explanationDe": "Die Planungsfirma wird referiert: Konjunktiv I „sei“. Das Subjekt ist die „Umstellung“ (Singular); „wäre“ wäre Konjunktiv II und klänge irreal."
+  },
+  {
+   "id": "lt_policy_04_2",
+   "passageId": "rp_policy_04",
+   "domain": "POLITICS_SOCIETY",
+   "testedFeature": "Kontrastive Konjunktion während",
+   "sentence": "In weiteren 41 Prozent der Gebäude sei die Umstellung auf Wärmepumpen wahrscheinlich, ___ dezentralen Lösungen für die übrigen 21 Prozent eine Übergangsrolle zugewiesen werde.",
+   "options": [
+    "obwohl",
+    "sodass",
+    "sofern",
+    "während"
+   ],
+   "correctIndex": 3,
+   "explanationDe": "„während“ stellt die beiden Einschätzungen nebeneinander. „obwohl“ räumte einen Einwand ein, „sodass“ eine Folge, „sofern“ eine Bedingung – das Gefüge trägt keines davon."
+  },
+  {
+   "id": "lt_culture_05_1",
+   "passageId": "rp_culture_05",
+   "domain": "CULTURE_ARTS",
+   "testedFeature": "Konzessiv-Adverb dennoch",
+   "sentence": "Applaus gab es ___ – aus Erschöpfung, wie es schien, mehr denn aus Überzeugung.",
+   "options": [
+    "deshalb",
+    "mithin",
+    "sofern",
+    "dennoch"
+   ],
+   "correctIndex": 3,
+   "explanationDe": "„dennoch“ hält die Kritik des Abends und den Applaus gegeneinander. „deshalb“ und „mithin“ wären kausal, „sofern“ konditional."
+  },
+  {
+   "id": "lt_culture_05_2",
+   "passageId": "rp_culture_05",
+   "domain": "CULTURE_ARTS",
+   "testedFeature": "Genitiv im Idiom eines Besseren belehren",
+   "sentence": "Wer seine Eintrittskarte für ein ruhiges Klassikerabonnement gelöst hat, wird spätestens am Eingang ___ Besseren belehrt.",
+   "options": [
+    "einem",
+    "einen",
+    "mit einem",
+    "eines"
+   ],
+   "correctIndex": 3,
+   "explanationDe": "Das Idiom lautet „eines Besseren belehren“ – fester Genitiv. Dativ oder Akkusativ sind hier unidiomatisch."
+  },
+  {
+   "id": "lt_science_06_1",
+   "passageId": "rp_science_06",
+   "domain": "SCIENCE_TECHNOLOGY",
+   "testedFeature": "Abwägung weniger … als",
+   "sentence": "Das Problem für die Anwendung ist ___ der Irrtum selbst als seine Unsichtbarkeit.",
+   "options": [
+    "nicht",
+    "eher",
+    "weniger",
+    "mehr"
+   ],
+   "correctIndex": 2,
+   "explanationDe": "„weniger X als Y“ wiegt zwei Größen gegeneinander ab. „nicht“ verlangte den Anschluss „sondern“, „mehr“ kehrt die Aussage um, „eher“ passt nicht zu „als“."
+  },
+  {
+   "id": "lt_science_06_2",
+   "passageId": "rp_science_06",
+   "domain": "SCIENCE_TECHNOLOGY",
+   "testedFeature": "statt + zu-Infinitiv",
+   "sentence": "Systeme, die zu jeder Aussage anzeigen, wie dünn oder widersprüchlich ihre Datenlage ist, ___ jedes Ergebnis im selben Ton auszugeben.",
+   "options": [
+    "um",
+    "damit",
+    "statt",
+    "ohne"
+   ],
+   "correctIndex": 2,
+   "explanationDe": "„statt … auszugeben“ schließt die Alternative aus. „ohne … zu“ ließe beides unverbunden, „um … zu“ wäre eine Absicht, „damit“ bräuchte einen Nebensatz."
+  },
+  {
+   "id": "lt_psychology_07_1",
+   "passageId": "rp_psychology_07",
+   "domain": "PSYCHOLOGY_SOCIETY",
+   "testedFeature": "Konzessivsatz mit obwohl",
+   "sentence": "Die Ökonomie der Aufmerksamkeit ist keine Metapher mehr, ___ sie lange als eine solche behandelt wurde.",
+   "options": [
+    "sodass",
+    "während",
+    "obwohl",
+    "weil"
+   ],
+   "correctIndex": 2,
+   "explanationDe": "„obwohl“ räumt die frühere Behandlung ein und widerruft sie. „weil“ begründete das Gegenteil, „sodass“ eine Folge, „während“ bliebe offen."
+  },
+  {
+   "id": "lt_psychology_07_2",
+   "passageId": "rp_psychology_07",
+   "domain": "PSYCHOLOGY_SOCIETY",
+   "testedFeature": "Korrektur nicht … sondern",
+   "sentence": "Der Mensch erscheint hier nicht als Bürger, ___ als Kurvenobjekt mit vorhersagbarem Erregungsmuster.",
+   "options": [
+    "jedoch",
+    "als auch",
+    "sondern",
+    "aber"
+   ],
+   "correctIndex": 2,
+   "explanationDe": "Nach der Verneinung „nicht als“ folgt die Korrektur mit „sondern“. „aber“ und „jedoch“ können die Verneinung nicht auflösen, „als auch“ ist ohne „sowohl“ falsch."
+  },
+  {
+   "id": "lt_environment_08_1",
+   "passageId": "rp_environment_08",
+   "domain": "ENVIRONMENT_URBAN",
+   "testedFeature": "Einschub-Konnektor allerdings",
+   "sentence": "Die Verwaltung hat auf den Bericht reagiert, ___ auf ihre Art.",
+   "options": [
+    "mithin",
+    "wobei",
+    "allerdings",
+    "deshalb"
+   ],
+   "correctIndex": 2,
+   "explanationDe": "„allerdings“ schränkt die Reaktion ein, ohne sie zu bestreiten. „deshalb“ und „mithin“ wären kausal, „wobei“ leitete einen erläuternden Nebensatz ein."
+  },
+  {
+   "id": "lt_environment_08_2",
+   "passageId": "rp_environment_08",
+   "domain": "ENVIRONMENT_URBAN",
+   "testedFeature": "Konzessiv-Adverb indes",
+   "sentence": "Der Bericht, auf den sich der Eifer der Verwaltung stützt, ist ___ weniger glänzend als das Pflaster.",
+   "options": [
+    "folglich",
+    "mithin",
+    "indes",
+    "deshalb"
+   ],
+   "correctIndex": 2,
+   "explanationDe": "„indes“ stellt den nüchternen Bericht dem glänzenden Pflaster gegenüber. „deshalb“, „folglich“ und „mithin“ behaupteten eine Folge, die der Text gerade nicht meint."
+  },
+  {
+   "id": "lt_medien_01_1",
+   "passageId": "rp_medien_01",
+   "domain": "MEDIA_DIGITAL",
+   "testedFeature": "Konzessiv-Adverb indes",
+   "sentence": "Bemerkenswert ist ___, dass sich dieses Bewusstsein kaum im Verhalten niederschlägt.",
+   "options": [
+    "mithin",
+    "indes",
+    "deshalb",
+    "folglich"
+   ],
+   "correctIndex": 1,
+   "explanationDe": "„indes“ markiert den Gegensatz zwischen Bewusstsein und Verhalten. Die kausalen Alternativen kehren die Logik des Satzes um."
+  },
+  {
+   "id": "lt_medien_01_2",
+   "passageId": "rp_medien_01",
+   "domain": "MEDIA_DIGITAL",
+   "testedFeature": "statt + zu-Infinitiv",
+   "sentence": "Wer die Logik der Systeme versteht, kann sie als Werkzeug begreifen, ___ von ihr geleitet zu werden.",
+   "options": [
+    "indem",
+    "statt",
+    "ohne",
+    "um"
+   ],
+   "correctIndex": 1,
+   "explanationDe": "„statt … zu werden“ setzt das aktive Begreifen gegen das passive Geleitetwerden. „ohne … zu“ fehlte der Gegensatz, „um … zu“ wäre eine Absicht, „indem“ eine Art und Weise."
+  },
+  {
+   "id": "lt_gesundheit_01_1",
+   "passageId": "rp_gesundheit_01",
+   "domain": "HEALTH_SCIENCE",
+   "testedFeature": "Konzessiv-Adverb gleichwohl",
+   "sentence": "___ warnt die Forschung vor simplen Umkehrschlüssen.",
+   "options": [
+    "Mithin",
+    "Gleichwohl",
+    "Deshalb",
+    "Infolgedessen"
+   ],
+   "correctIndex": 1,
+   "explanationDe": "„Gleichwohl“ hält die Warnung trotz aller Entwarnung aufrecht. „Deshalb“, „infolgedessen“ und „mithin“ wären Folgerungen, die der Text nicht zieht."
+  },
+  {
+   "id": "lt_gesundheit_01_2",
+   "passageId": "rp_gesundheit_01",
+   "domain": "HEALTH_SCIENCE",
+   "testedFeature": "Konzessiv-Konnektor jedoch",
+   "sentence": "Schlaf nach Bedarf klingt verlockend, erweist sich in der Praxis ___ als tückisch.",
+   "options": [
+    "somit",
+    "wobei",
+    "jedoch",
+    "daher"
+   ],
+   "correctIndex": 2,
+   "explanationDe": "„jedoch“ bricht die verlockende Erwartung. „daher“ und „somit“ wären Folgerungen, „wobei“ leitete einen erläuternden Nebensatz ein."
+  },
+  {
+   "id": "lt_wirtschaft_01_1",
+   "passageId": "rp_wirtschaft_01",
+   "domain": "ECONOMY_FINANCE",
+   "testedFeature": "Konzessiv-Adverb gleichwohl",
+   "sentence": "Unter Ökonomen gilt ___ ein ungeschriebener Konsens: Nicht der Punktewert der Vorhersage zählt, sondern die Spanne.",
+   "options": [
+    "sofern",
+    "gleichwohl",
+    "deshalb",
+    "folglich"
+   ],
+   "correctIndex": 1,
+   "explanationDe": "„gleichwohl“ stellt den Konsens gegen die vorher beschriebenen Zweifel. „deshalb“ und „folglich“ wären Folgerungen, „sofern“ eine Bedingung."
+  },
+  {
+   "id": "lt_wirtschaft_01_2",
+   "passageId": "rp_wirtschaft_01",
+   "domain": "ECONOMY_FINANCE",
+   "testedFeature": "Konzessivkonstruktion sei es … oder",
+   "sentence": "Eine Prognose ohne Vertrauensintervall ist nahezu wertlos – ___ es 0,3 oder 2,5 Prozent, folgt daraus eine völlig andere Politik.",
+   "options": [
+    "Ist",
+    "Wäre",
+    "Seien",
+    "Sei"
+   ],
+   "correctIndex": 3,
+   "explanationDe": "„Sei es … oder …“ ist ein uneingeleiteter Konzessivsatz mit Konjunktiv I. „wäre“ wäre irreal; „ist“ und „seien“ bilden die Konstruktion nicht."
+  },
+  {
+   "id": "lt_bildung_01_1",
+   "passageId": "rp_bildung_01",
+   "domain": "EDUCATION_SOCIETY",
+   "testedFeature": "Konzessiv-Konnektor jedoch",
+   "sentence": "Was sich ___ ändern muss, ist ihre Erreichbarkeit.",
+   "options": [
+    "wobei",
+    "jedoch",
+    "deshalb",
+    "folglich"
+   ],
+   "correctIndex": 1,
+   "explanationDe": "„jedoch“ wendet den Satz gegen den vorherigen Bestand. „deshalb“ und „folglich“ wären kausal, „wobei“ erläuternd."
+  },
+  {
+   "id": "lt_bildung_01_2",
+   "passageId": "rp_bildung_01",
+   "domain": "EDUCATION_SOCIETY",
+   "testedFeature": "Komparativanschluss weniger … als",
+   "sentence": "Wie die Schulpraxis zeigt, scheitert eine Reform oft weniger an ihrem Inhalt ___ an den Randstunden, die für ihre Koordination fehlen.",
+   "options": [
+    "wie",
+    "denn",
+    "sondern",
+    "als"
+   ],
+   "correctIndex": 3,
+   "explanationDe": "Nach dem Komparativ „weniger“ folgt „als“. „sondern“ verlangte ein vorangehendes „nicht“, „wie“ wäre umgangssprachlich, „denn“ kausal."
+  },
+  {
+   "id": "lt_long_work_01_1",
+   "passageId": "rp_long_work_01",
+   "domain": "WORK_CAREER",
+   "testedFeature": "Konzessiv-Konnektor jedoch",
+   "sentence": "Die Zufriedenheit stieg insgesamt, verteilte sich ___ alles andere als gleichmäßig.",
+   "options": [
+    "deshalb",
+    "folglich",
+    "wobei",
+    "jedoch"
+   ],
+   "correctIndex": 3,
+   "explanationDe": "„jedoch“ hält Anstieg und Ungleichverteilung gegeneinander. „deshalb“ und „folglich“ wären kausal, „wobei“ erläuternd."
+  },
+  {
+   "id": "lt_long_work_01_2",
+   "passageId": "rp_long_work_01",
+   "domain": "WORK_CAREER",
+   "testedFeature": "Relativpronomen im Genitiv: anhand dessen",
+   "sentence": "Im Gesamtgremium wurde ein Katalog von Kriterien verabschiedet, ___ jede Abteilung ihr Profil selbst einschätzen sollte.",
+   "options": [
+    "anhand dem",
+    "womit",
+    "anhand dessen",
+    "anhand deren"
+   ],
+   "correctIndex": 2,
+   "explanationDe": "„anhand“ verlangt den Genitiv; das Relativpronomen bezieht sich auf den „Katalog“ (maskulin): „anhand dessen“. „deren“ wäre feminin/pluralisch, „dem“ Dativ."
+  },
+  {
+   "id": "lt_long_law_01_1",
+   "passageId": "rp_long_law_01",
+   "domain": "LAW_ETHICS",
+   "testedFeature": "Korrelat weder … noch",
+   "sentence": "Derartige Mitbetroffenheit lässt sich ___ durch Vermerk noch durch Fristregel zuverlässig adressieren.",
+   "options": [
+    "keineswegs",
+    "weder",
+    "nicht",
+    "sowohl"
+   ],
+   "correctIndex": 1,
+   "explanationDe": "Das Korrelat „noch“ verlangt „weder“. „nicht“ und „keineswegs“ ließen das „noch“ unverbunden, „sowohl“ korrelierte mit „als auch“."
+  },
+  {
+   "id": "lt_long_law_01_2",
+   "passageId": "rp_long_law_01",
+   "domain": "LAW_ETHICS",
+   "testedFeature": "Vorfeld mit weder … noch",
+   "sentence": "___ radikale Löschung noch kompromisslose Dauerpublikation tragen dem Rechnung.",
+   "options": [
+    "Entweder",
+    "Nicht nur",
+    "Sowohl",
+    "Weder"
+   ],
+   "correctIndex": 3,
+   "explanationDe": "Im Vorfeld steht „weder“, das Verb folgt an Position 2 im Plural (zwei Subjektteile). „Entweder“ verlangt „oder“, „sowohl“ „als auch“, „nicht nur“ „sondern auch“."
+  },
+  {
+   "id": "lt_long_mobility_01_1",
+   "passageId": "rp_long_mobility_01",
+   "domain": "MOBILITY_INFRASTRUCTURE",
+   "testedFeature": "Konzessivsatz mit obwohl",
+   "sentence": "Die Reisezeiten im Berufsverkehr auf den betroffenen Achsen waren leicht gesunken, ___ kein Meter neuer Fahrbahn entstand.",
+   "options": [
+    "indem",
+    "sodass",
+    "obwohl",
+    "weil"
+   ],
+   "correctIndex": 2,
+   "explanationDe": "„obwohl“ hält das überraschende Ergebnis gegen den fehlenden Ausbau. „weil“ und „indem“ begründeten das Erwartbare, „sodass“ eine Folge."
+  },
+  {
+   "id": "lt_long_mobility_01_2",
+   "passageId": "rp_long_mobility_01",
+   "domain": "MOBILITY_INFRASTRUCTURE",
+   "testedFeature": "Temporal-konditionales solange",
+   "sentence": "___ Verkehrspolitik fragt, wie viele Fahrzeuge auf eine Fläche passen, wird sie Flächen für Fahrzeuge finden.",
+   "options": [
+    "Obwohl",
+    "Indem",
+    "Solange",
+    "Sobald"
+   ],
+   "correctIndex": 2,
+   "explanationDe": "„Solange“ koppelt das Ergebnis an die Dauer der Fragestellung. „Sobald“ wäre ein Eintrittszeitpunkt, „obwohl“ ein Einwand, „indem“ eine Art und Weise."
+  },
+  {
+   "id": "lt_long_lang_01_1",
+   "passageId": "rp_long_lang_01",
+   "domain": "LANGUAGE_SCIENCE",
+   "testedFeature": "Modalsatz mit indem",
+   "sentence": "Ein fiktives Forschungsvorhaben hat diese Selbstverständlichkeit kürzlich ins Wanken gebracht, ___ es fragte, wie genau dieses Gefühl eigentlich arbeitet.",
+   "options": [
+    "während",
+    "sodass",
+    "indem",
+    "obwohl"
+   ],
+   "correctIndex": 2,
+   "explanationDe": "„indem“ benennt die Art und Weise des Erschütterns. „obwohl“ und „während“ wären einräumend oder kontrastiv, „sodass“ eine Folge."
+  },
+  {
+   "id": "lt_long_lang_01_2",
+   "passageId": "rp_long_lang_01",
+   "domain": "LANGUAGE_SCIENCE",
+   "testedFeature": "Uneingeleiteter Bedingungssatz (Konjunktiv I)",
+   "sentence": "Diese Umkehrung der Intuition lässt sich, ___ man dem fiktiven Erklärungsangebot, gut mit dem unterscheiden, was Lerntheorien als explizites und implizites Wissen beschreiben.",
+   "options": [
+    "gefolgt",
+    "folgt",
+    "folgen",
+    "folgte"
+   ],
+   "correctIndex": 1,
+   "explanationDe": "„folgt man …“ ist ein uneingeleiteter Bedingungssatz (= wenn man folgt) mit Konjunktiv I; das finite Verb steht am Anfang. „folgen“, „folgte“ und „gefolgt“ bilden diese Konstruktion nicht."
+  }
+ ]
 }
