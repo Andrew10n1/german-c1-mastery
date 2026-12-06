@@ -370,6 +370,12 @@ fun VisualSessionBeat(
                             onBeatCompleted(beat.id, beat.beatType.name)
                         }
                     }
+                    VisualBeatType.UNKNOWN -> {
+                        // TRACK B (6 Dec 2026, worker 3): a beat type this build does not
+                        // recognize gets the honest unknown card — never a guessed
+                        // renderer. Its advance is the session's skip path = Viewed only.
+                        VisualBeatUnknownCard(beat = beat, pillarColor = pillarColor, onSkipStep = onSkipStep)
+                    }
                 }
 
                 // Authentic lesson stage: response + assessed advancement.
@@ -470,6 +476,7 @@ private fun beatLook(type: VisualBeatType): Pair<com.example.ui.ds.SkillAccent, 
     VisualBeatType.VISUAL_SITUATION -> com.example.ui.ds.SkillAccent.Sprechen to com.example.ui.ds.SceneKind.Sprechen
     VisualBeatType.VISUAL_MEDIA -> com.example.ui.ds.SkillAccent.Hoeren to com.example.ui.ds.SceneKind.Hoeren
     VisualBeatType.VISUAL_TRANSFER -> com.example.ui.ds.SkillAccent.Pruefung to com.example.ui.ds.SceneKind.Kompass
+    VisualBeatType.UNKNOWN -> com.example.ui.ds.SkillAccent.Pruefung to com.example.ui.ds.SceneKind.Kompass
 }
 
 /**

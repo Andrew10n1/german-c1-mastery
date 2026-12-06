@@ -68,6 +68,7 @@ import com.example.domain.vocabulary.CardGrade
 import com.example.domain.vocabulary.CardState
 import com.example.domain.vocabulary.Flashcard
 import com.example.domain.vocabulary.FlashcardEngine
+import com.example.domain.vocabulary.FlashcardReviewRepository
 import com.example.domain.vocabulary.FlashcardStore
 import com.example.domain.vocabulary.VocabCoverage
 import com.example.domain.vocabulary.VocabularyFrequencyRanker
@@ -269,7 +270,10 @@ private fun CoverageChart(curve: List<Pair<Int, Double>>, marker: Int) {
 @Composable
 private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, onFinished: () -> Unit, onBack: () -> Unit, onRateCard: (com.example.domain.model.C1VocabCard, Int) -> Unit) {
     val deck = d.deck
-    val states = remember { store.load().toMutableMap() }
+    // TRACK C (6 Dec 2026): both review writes (Leitner + shared SRS/FSRS) go through
+    // the one repository; the session keeps the returned Leitner state for its queue.
+    val reviewRepository = remember { FlashcardReviewRepository(store, onRateCard) }
+    val states = remember { reviewRepository.load().toMutableMap() }
     val before = remember { VocabCoverage.knownCoverage(d.corpusTokens, VocabCoverage.knownTokens(knownExpressions(deck, states, 0))) }
     val trainedBefore = remember { states.size }
     val queue = remember { mutableStateListOf<Flashcard>().also { it.addAll(FlashcardEngine.buildSession(deck, states, today, rankOf = d.ranker?.let { r -> { c: Flashcard -> r.rankOfExpression(c.expression) } })) } }
@@ -304,12 +308,11 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, o
 
     fun finish(grade: CardGrade) {
         result = grade
-        val ns = FlashcardEngine.nextState(states[card.id], grade, today)
+        // One repository call writes both models (TRACK C): the Leitner state and the
+        // shared SRS/FSRS mirror, so Fortschritt, the Heute due badge and the
+        // SRS-Prognose keep counting flashcard work.
+        val ns = reviewRepository.recordReview(card, grade, today, states, d.byId)
         states[card.id] = ns
-        store.save(card.id, ns)
-        // Lane P audit: grades also flow into the shared SRS/mastery path, so
-        // Fortschritt, the Heute due badge and the SRS-Prognose count flashcard work.
-        onRateCard(FlashcardEngine.srsCardFor(card, d.byId), FlashcardEngine.srsQuality(grade))
         if (grade == CardGrade.KNEW) knew++
         if (grade == CardGrade.MISSED && card.id !in requeued) {
             requeued = requeued + card.id
