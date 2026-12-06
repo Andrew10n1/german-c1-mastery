@@ -52,10 +52,21 @@ public:
     bool isInitialized() const { return ctx_ != nullptr; }
 
 private:
+    // Track H2 (6 Dec 2026, Instinct): word-level alignment from token
+    // timestamps. start/end use the same centisecond units as Segment;
+    // confidence is the mean token probability of the word's tokens.
+    struct Word {
+        int64_t start;
+        int64_t end;
+        std::string text;
+        float confidence;
+    };
+
     struct Segment {
         int64_t start;
         int64_t end;
         std::string text;
+        std::vector<Word> words;
     };
 
     struct whisper_context* ctx_ = nullptr;
