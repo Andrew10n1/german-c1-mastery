@@ -37,6 +37,10 @@ import com.example.audio.rememberHybridC1AudioController
 import com.example.data.settings.ContentPrefs
 import com.example.data.settings.contentDataStore
 import com.example.domain.engine.ShadowingCoverageScorer
+import com.example.domain.engine.ShadowingCue
+import com.example.domain.engine.ShadowingCueAttempt
+import com.example.domain.engine.ShadowingCueResult
+import com.example.domain.engine.ShadowingSessionEngine
 import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.AppButton
@@ -124,6 +128,10 @@ fun NativeShadowingCard(
     // WITHOUT the transcript first, then reveal, then record and compare.
     var transcriptRevealed by remember { mutableStateOf(false) }
     var attempt by remember { mutableIntStateOf(0) }
+    // Track H3 UI (6 Dec 2026, Instinct): the card runs as a guided multi-cue SESSION.
+    // Every scored attempt lands in cueResults (keyed by cue index); the engine's
+    // verdict, progress and end-of-session summary come from ShadowingSessionEngine.
+    var cueResults by remember { mutableStateOf(mapOf<Int, ShadowingCueResult>()) }
 
     LaunchedEffect(feedId) {
         PodcastRssClient.fetchEpisodes(context.applicationContext, feedId).fold(
@@ -162,6 +170,31 @@ fun NativeShadowingCard(
     }
     LaunchedEffect(coverage) {
         coverage?.let { onCoverageResult(it.coveragePercent) }
+    }
+    val cueResult = remember(speech.finalTranscription, localAsrState.transcript, localAsrState.hasAttempted, localAsrState.alignedWords, cueIndex, attempt) {
+        val c = cues.getOrNull(cueIndex.coerceIn(0, (cues.size - 1).coerceAtLeast(0)))
+        val spoken = if (localAsrState.hasAttempted) localAsrState.transcript else speech.finalTranscription
+        if (c != null && spoken.isNotBlank()) {
+            val feedback = if (localAsrState.alignedWords.isNotEmpty()) {
+                com.example.audio.GermanPhonemeAnalyzer.analyzeWithAlignedAudio(
+                    transcript = localAsrState.transcript,
+                    alignedWords = localAsrState.alignedWords,
+                    targetReference = c.text
+                ).wordBreakdown
+            } else emptyList()
+            ShadowingSessionEngine.scoreCue(
+                ShadowingCue(
+                    id = "cue-$cueIndex",
+                    referenceText = c.text,
+                    audioRef = episode?.audioUrl ?: "",
+                    sourceLabel = episode?.sourceName ?: "Feed"
+                ),
+                ShadowingCueAttempt(cueId = "cue-$cueIndex", hypothesis = spoken, wordFeedback = feedback)
+            )
+        } else null
+    }
+    LaunchedEffect(cueResult) {
+        cueResult?.let { cueResults = cueResults + (cueIndex to it) }
     }
 
     DsCard(modifier = modifier.testTag("native_shadowing_card")) {
@@ -318,6 +351,20 @@ fun NativeShadowingCard(
                         style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                         color = palette.primaryAccent
                     )
+                    cueResult?.let {
+                        Text(
+                            text = it.verdictDe,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = palette.textPrimary
+                        )
+                    }
+                    if (cues.size > 1) {
+                        Text(
+                            text = "Abschnitt ${cueIndex + 1} von ${cues.size} · ${cueResults.size} bewertet",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = palette.textSecondary
+                        )
+                    }
                     if (report.missedWords.isNotEmpty()) {
                         Text("Ausgelassen: ${report.missedWords.take(6).joinToString(", ")}", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
                     }
@@ -375,6 +422,28 @@ fun NativeShadowingCard(
                         }
                     Text(
                         text = "Modellschätzung aus der lokalen Spracherkennung — kein menschliches Urteil.",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = palette.textSecondary
+                    )
+                }
+                if (cues.isNotEmpty() && cueResults.size == cues.size) {
+                    val summary = ShadowingSessionEngine.summarize(
+                        cueResults.entries.sortedBy { it.key }.map { it.value }, cues.size
+                    )
+                    Text(
+                        text = "Session: ${summary.completedCues}/${summary.totalCues} Abschnitte · mittlere Abdeckung ${summary.overallCoveragePercent}%",
+                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                        color = palette.primaryAccent
+                    )
+                    if (summary.topFocusWords.isNotEmpty()) {
+                        Text(
+                            text = "Übungsfokus: " + summary.topFocusWords.joinToString(", "),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = palette.textPrimary
+                        )
+                    }
+                    Text(
+                        text = summary.noteDe,
                         style = MaterialTheme.typography.labelSmall,
                         color = palette.textSecondary
                     )
