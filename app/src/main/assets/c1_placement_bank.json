@@ -137,13 +137,13 @@
       "difficultyTier": 2,
       "promptDe": "„Die Personalleitung sagte, die Beschäftigten ___ weniger krank.“ — Indirekte Rede:",
       "options": [
-        "sei",
+        "seien",
         "sind",
         "wären gewesen",
         "haben gewesen"
       ],
       "correctIndex": 0,
-      "explanationDe": "Konjunktiv I (sei) ist die Standardform der indirekten Rede in Nachrichten."
+      "explanationDe": "Konjunktiv I (seien, Plural) ist die Standardform der indirekten Rede in Nachrichten."
     },
     {
       "id": "plc-konj-2",
@@ -227,7 +227,7 @@
         "gründlicher"
       ],
       "correctIndex": 0,
-      "explanationDe": "Nach dem unbestimmten Artikel im Dativ steht die schwache Adjektivendung -en: einer gründlichen Untersuchung. Die Kollokation ist im Kollokationsbank-Eintrag col_ges_095 belegt."
+      "explanationDe": "Nach dem unbestimmten Artikel im Dativ steht die schwache Adjektivendung -en: einer gründlichen Untersuchung."
     },
     {
       "id": "plc-adjn-2",
@@ -241,7 +241,7 @@
         "repräsentatives"
       ],
       "correctIndex": 0,
-      "explanationDe": "Nach dem unbestimmten Artikel im Akkusativ (Femininum) steht die Endung -e: eine repräsentative Umfrage. Die Kollokation ist im Kollokationsbank-Eintrag col_bild_091 belegt."
+      "explanationDe": "Nach dem unbestimmten Artikel im Akkusativ (Femininum) steht die Endung -e: eine repräsentative Umfrage."
     },
     {
       "id": "plc-va-1",
@@ -255,7 +255,7 @@
         "deutliches"
       ],
       "correctIndex": 0,
-      "explanationDe": "Das Adverb bleibt unflektiert: Kosten deutlich senken. Die flektierten Formen gehören zum Adjektiv, nicht zum Adverb. Die Kollokation ist im Kollokationsbank-Eintrag col_arb_100 belegt."
+      "explanationDe": "Das Adverb bleibt unflektiert: Kosten deutlich senken. Die flektierten Formen gehören zum Adjektiv, nicht zum Adverb."
     },
     {
       "id": "plc-va-2",
