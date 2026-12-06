@@ -203,97 +203,97 @@
     "items": [
       {
         "correctIndex": 1,
-        "explanation": "Im Text heißt es: „Die Befragung kann entweder persönlich, telefonisch, schriftlich oder durch einen Online-Fragebogen erfolgen.“ Passend ist „Befragung“.",
-        "keySentence": "Die Befragung kann entweder persönlich, telefonisch, schriftlich oder durch einen Online-Fragebogen erfolgen.",
+        "explanation": "Laut Text sind Panel-Untersuchungen eine Form der Längsschnittstudie, „bei denen über einen Zeitraum von oft mehreren Jahren dieselben Personen wiederholt befragt werden“.",
+        "keySentence": "Langzeituntersuchungen können entweder in Form wiederholter Befragungen unterschiedlicher Stichproben (Trendstudie) oder in Form von Panel-Untersuchungen (personenidentische Mehrfachbefragung) angelegt sein, bei denen über einen Zeitraum von oft mehreren Jahren dieselben Personen wiederholt befragt werden.",
         "options": [
-          "Gültigkeit",
-          "Befragung",
-          "Methoden",
-          "Demoskopen"
+          "Sie greift ausschließlich auf Daten aus sozialen Netzwerken und Big Data zurück.",
+          "Sie befragt über einen längeren Zeitraum hinweg immer dieselben Personen.",
+          "Sie wertet stets nur einmalige Erhebungen mittels Online-Fragebögen aus.",
+          "Sie nutzt veränderte Stichproben bei jeder wiederholten Befragung."
         ],
         "provenance": {
-          "authorship": "machine-draft-from-real-text",
+          "authorship": "machine-lifted-from-real-text",
           "derivedFrom": "c1_real_readings.json:c1x-data-percent (https://de.wikipedia.org/wiki/Meinungsforschung)",
-          "distractorSource": "text",
-          "review": "pending"
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
         },
-        "question": "Welches Wort passt laut Text in die Lücke? «Die ____ kann entweder persönlich, telefonisch, schriftlich oder durch einen Online-Fragebogen erfolgen.»",
+        "question": "Was zeichnet eine sogenannte Panel-Untersuchung im Rahmen von Langzeituntersuchungen aus?",
         "type": "DETAIL"
-      },
-      {
-        "correctIndex": 3,
-        "explanation": "Im Text heißt es: „Die Studie Die Arbeitslosen von Marienthal aus dem Jahr 1933 gilt als Meilenstein der Demoskopie durch die Kombination qualitativer mit quantitativen Methoden der Sozialforschung (Beobachtung, Strukturierte Beobachtungsprotokolle, Haushaltserhebungen, Fragebögen, Zeitverwendungsbögen, Interviews, Gespräche und gleichzeitige Hilfestellungen).“ Passend ist „1933“.",
-        "keySentence": "Die Studie Die Arbeitslosen von Marienthal aus dem Jahr 1933 gilt als Meilenstein der Demoskopie durch die Kombination qualitativer mit quantitativen Methoden der Sozialforschung (Beobachtung, Strukturierte Beobachtungsprotokolle, Haushaltserhebungen, Fragebögen, Zeitverwendungsbögen, Interviews, Gespräche und gleichzeitige Hilfestellungen).",
-        "options": [
-          "1944",
-          "1939",
-          "1955",
-          "1933"
-        ],
-        "provenance": {
-          "authorship": "machine-draft-from-real-text",
-          "derivedFrom": "c1_real_readings.json:c1x-data-percent (https://de.wikipedia.org/wiki/Meinungsforschung)",
-          "distractorSource": "text",
-          "review": "pending"
-        },
-        "question": "Welche Angabe passt laut Text in die Lücke? «Die Studie Die Arbeitslosen von Marienthal aus dem Jahr ____ gilt als Meilenstein der Demoskopie durch die Kombination qualitativer mit quantitativen Methoden der Sozialforschung (Beobachtung, Strukturierte Beobachtungsprotokolle, Haushaltserhebungen, Fragebögen, Zeitverwendungsbögen, Interviews, Gespräche und gleichzeitige Hilfestellungen).»",
-        "type": "DETAIL"
-      },
-      {
-        "correctIndex": 1,
-        "explanation": "Im Text heißt es: „Es entstanden bald weitere Meinungsforschungsinstitute, die 1955 den Arbeitskreis für betriebswirtschaftliche Markt- und Absatzforschung e. V. gründeten.“ Passend ist „1955“.",
-        "keySentence": "Es entstanden bald weitere Meinungsforschungsinstitute, die 1955 den Arbeitskreis für betriebswirtschaftliche Markt- und Absatzforschung e. V. gründeten.",
-        "options": [
-          "1933",
-          "1955",
-          "1939",
-          "1947"
-        ],
-        "provenance": {
-          "authorship": "machine-draft-from-real-text",
-          "derivedFrom": "c1_real_readings.json:c1x-data-percent (https://de.wikipedia.org/wiki/Meinungsforschung)",
-          "distractorSource": "text",
-          "review": "pending"
-        },
-        "question": "Welche Angabe passt laut Text in die Lücke? «Es entstanden bald weitere Meinungsforschungsinstitute, die ____ den Arbeitskreis für betriebswirtschaftliche Markt- und Absatzforschung e. V. gründeten.»",
-        "type": "DETAIL"
-      },
-      {
-        "correctIndex": 0,
-        "explanation": "Im Text heißt es: „Im Übrigen werden nur die gestellten Fragen beantwortet – „Assoziationen, Unbewusstes oder Vorbewusstes von Probanden bleibt unentdeckt“.“ Passend ist „gestellten“.",
-        "keySentence": "Im Übrigen werden nur die gestellten Fragen beantwortet – „Assoziationen, Unbewusstes oder Vorbewusstes von Probanden bleibt unentdeckt“.",
-        "options": [
-          "gestellten",
-          "gründeten",
-          "konkreten",
-          "bekanntesten"
-        ],
-        "provenance": {
-          "authorship": "machine-draft-from-real-text",
-          "derivedFrom": "c1_real_readings.json:c1x-data-percent (https://de.wikipedia.org/wiki/Meinungsforschung)",
-          "distractorSource": "text",
-          "review": "pending"
-        },
-        "question": "Welches Wort passt in diesem Zusammenhang in die Lücke? «Im Übrigen werden nur die ____ Fragen beantwortet – „Assoziationen, Unbewusstes oder Vorbewusstes von Probanden bleibt unentdeckt“.»",
-        "type": "VOCABULARY"
       },
       {
         "correctIndex": 2,
-        "explanation": "Im Text heißt es: „Die Orientierung der Politik an der durch unsichere Konzepte erhobenen wankelmütigen Meinung werde populistische an Stelle inhaltlich richtigerer Lösungen bevorzugen.“ Passend ist „Orientierung“.",
-        "keySentence": "Die Orientierung der Politik an der durch unsichere Konzepte erhobenen wankelmütigen Meinung werde populistische an Stelle inhaltlich richtigerer Lösungen bevorzugen.",
+        "explanation": "Im Text steht explizit: „Insbesondere bei Telefonbefragungen sind Zweifel an der Repräsentativität angebracht. Darüber hinaus fallen alle diejenigen aus der Stichprobe heraus, die derartigen Telefonumfragen negativ gegenüberstehen und daher gar nicht erst darauf eingehen.“",
+        "keySentence": "Insbesondere bei Telefonbefragungen sind Zweifel an der Repräsentativität angebracht.",
         "options": [
-          "Ergebnisse",
-          "Ja-sage-Tendenz",
-          "Orientierung",
-          "Wirtschaft"
+          "Sie erreichen verlässlich die Gesamtheit aller Bevölkerungsgruppen gleichermaßen.",
+          "Sie garantieren stets absolute Validität durch eine sehr hohe Beteiligungsquote.",
+          "Sie schließen Personen aus, die solchen Formaten skeptisch gegenüberstehen.",
+          "Sie basieren immer auf extrem großen Stichproben zur Vermeidung von Fehlern."
         ],
         "provenance": {
-          "authorship": "machine-draft-from-real-text",
+          "authorship": "machine-lifted-from-real-text",
           "derivedFrom": "c1_real_readings.json:c1x-data-percent (https://de.wikipedia.org/wiki/Meinungsforschung)",
-          "distractorSource": "text",
-          "review": "pending"
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
         },
-        "question": "Welches Wort passt laut Text in die Lücke? «Die ____ der Politik an der durch unsichere Konzepte erhobenen wankelmütigen Meinung werde populistische an Stelle inhaltlich richtigerer Lösungen bevorzugen.»",
+        "question": "Welcher Schluss lässt sich hinsichtlich der Repräsentativität von Telefonumfragen aus dem Text ableiten?",
+        "type": "INFERENCE"
+      },
+      {
+        "correctIndex": 3,
+        "explanation": "Der Text beschreibt, dass die Parteibindung allmählich auf bestimmte Werte sinkt. Korrekt ist das Partizip II „abgesunken“, das mit dem Hilfsverb „ist“ das Perfekt bildet: „... allmählich abgesunken ist ...“",
+        "keySentence": "... dass die traditionell sehr hohe Parteibindung in der Bundesrepublik Deutschland allmählich auf die Werte ______, wie sie in den USA schon länger beobachtet werden ...",
+        "options": [
+          "hinterfragt",
+          "abgesenkt",
+          "verändert",
+          "abgesunken"
+        ],
+        "provenance": {
+          "authorship": "machine-lifted-from-real-text",
+          "derivedFrom": "c1_real_readings.json:c1x-data-percent (https://de.wikipedia.org/wiki/Meinungsforschung)",
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
+        },
+        "question": "Welches Wort passt in die Lücke des folgenden Belegsatzes grammatisch und semantisch?",
+        "type": "VOCABULARY"
+      },
+      {
+        "correctIndex": 1,
+        "explanation": "Der Text betont zentral, dass die Qualität und Validität der Ergebnisse direkt von der methodischen Anlage bestimmt wird: „Die Qualität und Validität der empirisch ermittelten (auch rechnerisch richtigen) Befragungsergebnisse hängt jedoch von der Qualität und Objektivität ihrer methodischen Anlage ab.“",
+        "keySentence": "Die Qualität und Validität der empirisch ermittelten (auch rechnerisch richtigen) Befragungsergebnisse hängt jedoch von der Qualität und Objektivität ihrer methodischen Anlage ab.",
+        "options": [
+          "Sie sind unabhängig vom methodischen Vorgehen stets verlässlich.",
+          "Sie hängen maßgeblich von der Qualität und Objektivität der Methode ab.",
+          "Sie werden durch automatisierte Big-Data-Analysen vollständig ersetzt.",
+          "Sie basieren ausschließlich auf unbewussten Assoziationen der Probanden."
+        ],
+        "provenance": {
+          "authorship": "machine-lifted-from-real-text",
+          "derivedFrom": "c1_real_readings.json:c1x-data-percent (https://de.wikipedia.org/wiki/Meinungsforschung)",
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
+        },
+        "question": "Welche zentrale Aussage trifft der Text über die Qualität und Validität von Befragungsergebnissen in der Meinungsforschung?",
+        "type": "KERNAUSSAGE"
+      },
+      {
+        "correctIndex": 0,
+        "explanation": "Der Text führt als Kritikpunkt an: „Die Ausrichtung der Politik an der Meinungsforschung höhle traditionellere und bewährte Formen der politischen Willensbildung aus.“",
+        "keySentence": "Die Ausrichtung der Politik an der Meinungsforschung höhle traditionellere und bewährte Formen der politischen Willensbildung aus.",
+        "options": [
+          "Sie führt dazu, dass bewährte Formen der politischen Willensbildung ausgehöhlt werden.",
+          "Sie zwingt Politiker dazu, ausschließlich langfristige und unpopuläre Entscheidungen zu treffen.",
+          "Sie ersetzt die traditionellen ökoskopischen Marktforschungen fast vollständig.",
+          "Sie verringert die Anzahl der verfügbaren Meinungsforschungsinstitute drastisch."
+        ],
+        "provenance": {
+          "authorship": "machine-lifted-from-real-text",
+          "derivedFrom": "c1_real_readings.json:c1x-data-percent (https://de.wikipedia.org/wiki/Meinungsforschung)",
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
+        },
+        "question": "Welche demokratietheoretische Kritik wird im Text an der Nutzung von Meinungsforschung in der Politik geäußert?",
         "type": "DETAIL"
       }
     ],

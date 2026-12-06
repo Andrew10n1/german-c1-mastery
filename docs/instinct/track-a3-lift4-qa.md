@@ -1,0 +1,29 @@
+- **s6-specialist**: HELD BACK - Generation lieferte kein valides Array von 5 Items
+- **c1x-argument-concession**: HELD BACK - Generation lieferte kein valides Array von 5 Items
+- **c1x-data-evidence**: HELD BACK - Generation lieferte kein valides Array von 5 Items
+- **c1x-data-percent**: HELD BACK - Generation lieferte kein valides Array von 5 Items
+- **c1x-argument-concession**: HELD BACK - Generation lieferte kein valides Array von 5 Items
+- **c1x-argument-concession**: HELD BACK - Generation lieferte kein valides Array von 5 Items
+- **c1x-argument-concession**: HELD BACK - Generation lieferte kein valides Array von 5 Items
+- **c1x-argument-concession**: HELD BACK - Generation lieferte kein valides Array von 5 Items
+- **c1x-data-evidence**: HELD BACK - Generation lieferte kein valides Array von 5 Items
+- **c1x-data-percent**: HELD BACK - Generation lieferte kein valides Array von 5 Items
+- **c1x-argument-concession**: HELD BACK - Generation lieferte kein valides Array von 5 Items
+- **c1x-data-evidence**: HELD BACK - Generation lieferte kein valides Array von 5 Items
+- **c1x-data-percent**: HELD BACK - Generation lieferte kein valides Array von 5 Items
+- **c1x-argument-concession**: HELD BACK - Einheit: richtige Option ist 4/5 mal die längste (> 1/3)
+- **c1x-data-evidence**: HELD BACK - Generation lieferte kein valides Array von 5 Items
+- **c1x-data-percent**: HELD BACK - Generation lieferte kein valides Array von 5 Items
+- **c1x-argument-concession**: HELD BACK - item 3: Optionen nicht alle verschieden; Einheit: richtige Option ist 4/5 mal die längste (> 1/3)
+- **c1x-data-percent**: HELD BACK - Einheit: richtige Option ist 3/5 mal die längste (> 1/3)
+- **c1x-argument-concession**: HELD BACK - Einheit: richtige Option ist 3/5 mal die längste (> 1/3)
+- **c1x-data-evidence**: HELD BACK - Einheit: richtige Option ist 5/5 mal die längste (> 1/3)
+- **c1x-exp-03**: HELD BACK - item 2: Optionslängen-Spread 2.3x > 1.8x
+- **c1x-argument-concession**: HELD BACK - Einheit: richtige Option ist 2/5 mal die längste (> 1/3)
+- **c1x-data-evidence**: HELD BACK - Einheit: richtige Option ist 2/5 mal die längste (> 1/3)
+- **c1x-exp-01**: HELD BACK - Einheit: richtige Option ist 2/5 mal die längste (> 1/3)
+- **c1x-exp-02**: HELD BACK - Einheit: richtige Option ist 2/5 mal die längste (> 1/3)
+- **c1x-argument-concession**: HELD BACK - Einheit: richtige Option ist 5/5 mal die längste (> 1/3)
+- **c1x-data-evidence**: HELD BACK - Einheit: richtige Option ist 2/5 mal die längste (> 1/3)
+- **c1x-data-percent**: 5 items lifted, local rubric PASS, review=lifted-lane
+- **c1x-exp-01**: HELD BACK - item 2: Optionslängen-Spread 2.6x > 1.8x; Einheit: richtige Option ist 5/5 mal die längste (> 1/3)
