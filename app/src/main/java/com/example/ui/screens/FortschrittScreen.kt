@@ -712,7 +712,9 @@ private fun FortschrittHero(
         modifier = Modifier
             .bleedWidth(18.dp)
             .fillMaxWidth()
-            .padding(horizontal = 18.dp, vertical = 20.dp),
+            // 6 Dec 2026 (worker 3, rc-5 pass): the rc-2 "dead band" between the subtitle and the
+            // streak numeral was still ~50dp; drop the title block's bottom padding to 8dp.
+            .padding(start = 18.dp, end = 18.dp, top = 20.dp, bottom = 8.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
         Text(
@@ -734,20 +736,20 @@ private fun FortschrittHero(
         androidx.compose.foundation.layout.Box(Modifier.matchParentSize().haze(hazeState))
         Column(
             modifier = Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
+            verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             // 6 Dec 2026 (worker 3, rc-2 critique): the streak figure and its line are one tight
             // block; every left edge on this screen lands on the shared 20dp margin (18 here,
             // plus the 2dp the frame leaves after this hero's full-bleed).
             Column(
-                modifier = Modifier.padding(start = 18.dp, top = 10.dp),
+                modifier = Modifier.padding(start = 18.dp, top = 4.dp),
                 verticalArrangement = Arrangement.spacedBy(2.dp)
             ) {
                 Text(
                     text = streakDays.toString(),
                     // 6 Dec 2026 (worker 3, rc-3 critique): the Bodoni numeral's own leading left a
-                    // ~30dp gap before "Tage in Folge."; 0.8em line height pulls the block tight.
-                    style = com.example.ui.ds.daylightHero(heroSize).copy(lineHeight = (heroSize.value * 0.8f).sp),
+                    // ~30dp gap before "Tage in Folge."; rc-5 pass: 0.72em line height pulls it tight.
+                    style = com.example.ui.ds.daylightHero(heroSize).copy(lineHeight = (heroSize.value * 0.72f).sp),
                     color = ivory,
                     maxLines = 1,
                     softWrap = false
