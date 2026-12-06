@@ -303,14 +303,17 @@ internal fun ExamIntro(
     onBack: () -> Unit
 ) {
     val ac = SkillAccent.Pruefung
-    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(start = 22.dp, end = 22.dp, top = 16.dp, bottom = 32.dp)) {
-        Spacer(Modifier.height(8.dp))
+    // Hub layout: the content scrolls, "Prüfung starten" is pinned in a bottom bar and never leaves the screen.
+    Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 22.dp)) {
+    Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(top = 16.dp)) {
+        ImmersiveButton("Zurück", onBack, "exam_intro_back", primary = false, accent = ac)
+        Spacer(Modifier.height(16.dp))
         Text("SONARE · PRÜFUNG", style = DaylightLabel, color = ac.glow)
         Spacer(Modifier.height(14.dp))
-        SkillScene(SceneKind.Pruefung, ac, Modifier.fillMaxWidth().height(170.dp))
-        Spacer(Modifier.height(14.dp))
+        SkillScene(SceneKind.Pruefung, ac, Modifier.fillMaxWidth().height(110.dp))
+        Spacer(Modifier.height(10.dp))
         Text("Prüfung", style = daylightSerif(34.sp).copy(fontWeight = FontWeight.Normal, lineHeight = 38.sp), color = Color.White)
-        Spacer(Modifier.height(20.dp))
+        Spacer(Modifier.height(16.dp))
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             paper.sections.forEachIndexed { index, section ->
                 Row(
@@ -342,7 +345,7 @@ internal fun ExamIntro(
             style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 14.sp),
             color = Color.White.copy(alpha = 0.7f)
         )
-        Spacer(Modifier.height(22.dp))
+        Spacer(Modifier.height(16.dp))
         // 5 Dec 2026 audit: with no task pool the start button opened an empty report.
         if (paper.sections.isEmpty()) {
             Text(
@@ -351,12 +354,13 @@ internal fun ExamIntro(
                 color = Color.White,
                 modifier = Modifier.testTag("exam_empty")
             )
-        } else {
-            ImmersiveButton("Prüfung starten", onStart, "exam_start", accent = ac)
         }
-        Spacer(Modifier.height(12.dp))
-        ImmersiveButton("Zurück", onBack, "exam_intro_back", primary = false, accent = ac)
-        Spacer(Modifier.height(16.dp))
+    }
+    if (paper.sections.isNotEmpty()) {
+        Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(top = 8.dp, bottom = 12.dp)) {
+            ImmersiveButton("Prüfung starten", onStart, "exam_start", Modifier.fillMaxWidth(), accent = ac)
+        }
+    }
     }
 }
 
