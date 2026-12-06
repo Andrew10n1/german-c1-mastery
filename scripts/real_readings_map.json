@@ -1,48 +1,186 @@
 {
-  "s0-diagnose": {"kind": "wikipedia", "title": "Dunning-Kruger-Effekt"},
-  "s0-profile": {"kind": "wikipedia", "title": "Deutsch als Fremdsprache"},
-  "s0-repair": {"kind": "wikipedia", "title": "Aktives Zuhören"},
-  "s0-retrieve": {"kind": "wikipedia", "title": "Lernen"},
-  "c1x-explain-passive": {"kind": "wikipedia", "title": "Recht auf Reparatur"},
-  "s1-explain": {"kind": "wikipedia", "title": "Kernfusion"},
-  "s1-feedback": {"kind": "wikipedia", "title": "Feedback"},
-  "s1-justify": {"kind": "wikipedia", "title": "Entscheidung"},
-  "s1-uncertainty": {"kind": "wikipedia", "title": "Risikokommunikation"},
-  "c1x-data-evidence": {"kind": "wikipedia", "title": "Statistik"},
-  "c1x-data-percent": {"kind": "wikipedia", "title": "Wahlumfrage"},
-  "c1x-explain-participles": {"kind": "wikipedia", "title": "Partizip"},
-  "c1x-summarise-attribution": {"kind": "wikipedia", "title": "Zitat"},
-  "s2-psy-attention": {"kind": "wikipedia", "title": "Aufmerksamkeit"},
-  "s2-register": {"kind": "wikipedia", "title": "Standarddeutsch"},
-  "s2-mediate": {"kind": "wikipedia", "title": "Mediation"},
-  "s2-summarise": {"kind": "wikipedia", "title": "Wirtschaftspolitik"},
-  "s3-agree": {"kind": "wikipedia", "title": "Tarifvertrag"},
-  "s3-deescalate": {"kind": "wikipedia", "title": "Konflikt"},
-  "s3-disagree": {"kind": "wikipedia", "title": "Kritik"},
-  "s3-negotiate": {"kind": "wikipedia", "title": "Verhandlung"},
-  "s4-challenge": {"kind": "wikipedia", "title": "Bestätigungsfehler"},
-  "s4-argument": {"kind": "wikipedia", "title": "Argumentation"},
-  "s4-ethics": {"kind": "wikipedia", "title": "Triage"},
-  "s4-present": {"kind": "wikipedia", "title": "Wissenschaftskommunikation"},
-  "s5-nuance": {"kind": "wikipedia", "title": "Deutsche Sprache"},
-  "s5-revise": {"kind": "wikipedia", "title": "Bürokratie"},
-  "s5-facilitate": {"kind": "wikipedia", "title": "Bürgerrat"},
-  "s5-spontaneous": {"kind": "wikipedia", "title": "Schlagfertigkeit"},
-  "c1x-argument-concession": {"kind": "wikipedia", "title": "Kompromiss"},
-  "c1x-mediate-health": {"kind": "wikipedia", "title": "Gesundheitskompetenz"},
-  "c1x-revise-cohesion": {"kind": "wikipedia", "title": "Kohäsion (Sprachwissenschaft)"},
-  "s6-checkpoint": {"kind": "wikipedia", "title": "Schulnote"},
-  "s6-general": {"kind": "wikipedia", "title": "New Work"},
-  "s6-retention": {"kind": "wikipedia", "title": "Schlaf"},
-  "s6-specialist": {"kind": "wikipedia", "title": "Globale Erwärmung"},
-  "c1x-exp-01": {"kind": "wikipedia", "title": "Startup"},
-  "c1x-exp-02": {"kind": "wikipedia", "title": "Stadtklima"},
-  "c1x-exp-03": {"kind": "wikipedia", "title": "Martin Heidegger"},
-  "c1x-exp-04": {"kind": "wikipedia", "title": "Riemannsche Vermutung"},
-  "c1x-exp-05": {"kind": "wikipedia", "title": "Musikpsychologie"},
-  "c1x-exp-06": {"kind": "wikipedia", "title": "Kooperation"},
-  "c1x-exp-07": {"kind": "wikipedia", "title": "Sportpsychologie"},
-  "c1x-exp-08": {"kind": "wikipedia", "title": "Freizeit"},
-  "c1x-exp-09": {"kind": "wikipedia", "title": "Telearbeit"},
-  "c1x-exp-10": {"kind": "wikipedia", "title": "Fachkräftemangel"}
+  "s0-diagnose": {
+    "kind": "wikipedia",
+    "title": "Dunning-Kruger-Effekt"
+  },
+  "s0-profile": {
+    "kind": "wikipedia",
+    "title": "Deutsch als Fremdsprache"
+  },
+  "s0-repair": {
+    "kind": "wikipedia",
+    "title": "Aktives Zuhören"
+  },
+  "s0-retrieve": {
+    "kind": "wikipedia",
+    "title": "Lernen"
+  },
+  "c1x-explain-passive": {
+    "kind": "wikipedia",
+    "title": "Recht auf Reparatur"
+  },
+  "s1-explain": {
+    "kind": "wikipedia",
+    "title": "Kernfusion"
+  },
+  "s1-feedback": {
+    "kind": "wikipedia",
+    "title": "Feedback (Kommunikation)"
+  },
+  "s1-justify": {
+    "kind": "wikipedia",
+    "title": "Entscheidung"
+  },
+  "s1-uncertainty": {
+    "kind": "wikipedia",
+    "title": "Risikokommunikation"
+  },
+  "c1x-data-evidence": {
+    "kind": "wikipedia",
+    "title": "Statistik"
+  },
+  "c1x-data-percent": {
+    "kind": "wikipedia",
+    "title": "Wahlumfrage"
+  },
+  "c1x-explain-participles": {
+    "kind": "wikipedia",
+    "title": "Partizip"
+  },
+  "c1x-summarise-attribution": {
+    "kind": "wikipedia",
+    "title": "Zitat"
+  },
+  "s2-psy-attention": {
+    "kind": "wikipedia",
+    "title": "Aufmerksamkeit"
+  },
+  "s2-register": {
+    "kind": "wikipedia",
+    "title": "Standarddeutsch"
+  },
+  "s2-mediate": {
+    "kind": "wikipedia",
+    "title": "Mediation"
+  },
+  "s2-summarise": {
+    "kind": "wikipedia",
+    "title": "Wirtschaftspolitik"
+  },
+  "s3-agree": {
+    "kind": "wikipedia",
+    "title": "Tarifvertrag"
+  },
+  "s3-deescalate": {
+    "kind": "wikipedia",
+    "title": "Konflikt"
+  },
+  "s3-disagree": {
+    "kind": "wikipedia",
+    "title": "Kritik"
+  },
+  "s3-negotiate": {
+    "kind": "wikipedia",
+    "title": "Verhandlung"
+  },
+  "s4-challenge": {
+    "kind": "wikipedia",
+    "title": "Bestätigungsfehler"
+  },
+  "s4-argument": {
+    "kind": "wikipedia",
+    "title": "Argumentation"
+  },
+  "s4-ethics": {
+    "kind": "wikipedia",
+    "title": "Triage"
+  },
+  "s4-present": {
+    "kind": "wikipedia",
+    "title": "Wissenschaftskommunikation"
+  },
+  "s5-nuance": {
+    "kind": "wikipedia",
+    "title": "Deutsche Sprache"
+  },
+  "s5-revise": {
+    "kind": "wikipedia",
+    "title": "Bürokratie"
+  },
+  "s5-facilitate": {
+    "kind": "wikipedia",
+    "title": "Bürgerrat"
+  },
+  "s5-spontaneous": {
+    "kind": "wikipedia",
+    "title": "Rhetorik"
+  },
+  "c1x-argument-concession": {
+    "kind": "wikipedia",
+    "title": "Kompromiss"
+  },
+  "c1x-mediate-health": {
+    "kind": "wikipedia",
+    "title": "Gesundheitskompetenz"
+  },
+  "c1x-revise-cohesion": {
+    "kind": "wikipedia",
+    "title": "Kohäsion (Sprachwissenschaft)"
+  },
+  "s6-checkpoint": {
+    "kind": "wikipedia",
+    "title": "Schulnote"
+  },
+  "s6-general": {
+    "kind": "wikipedia",
+    "title": "Unternehmenskultur"
+  },
+  "s6-retention": {
+    "kind": "wikipedia",
+    "title": "Schlaf"
+  },
+  "s6-specialist": {
+    "kind": "wikipedia",
+    "title": "Globale Erwärmung"
+  },
+  "c1x-exp-01": {
+    "kind": "wikipedia",
+    "title": "Startup"
+  },
+  "c1x-exp-02": {
+    "kind": "wikipedia",
+    "title": "Stadtklima"
+  },
+  "c1x-exp-03": {
+    "kind": "wikipedia",
+    "title": "Martin Heidegger"
+  },
+  "c1x-exp-04": {
+    "kind": "wikipedia",
+    "title": "Riemannsche Vermutung"
+  },
+  "c1x-exp-05": {
+    "kind": "wikipedia",
+    "title": "Musikpsychologie"
+  },
+  "c1x-exp-06": {
+    "kind": "wikipedia",
+    "title": "Kooperation"
+  },
+  "c1x-exp-07": {
+    "kind": "wikipedia",
+    "title": "Sportpsychologie"
+  },
+  "c1x-exp-08": {
+    "kind": "wikipedia",
+    "title": "Freizeit"
+  },
+  "c1x-exp-09": {
+    "kind": "wikipedia",
+    "title": "Telearbeit"
+  },
+  "c1x-exp-10": {
+    "kind": "wikipedia",
+    "title": "Fachkräftemangel"
+  }
 }
