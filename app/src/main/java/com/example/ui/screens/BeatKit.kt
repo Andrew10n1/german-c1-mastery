@@ -92,7 +92,7 @@ internal fun BeatPanel(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Column(
-        modifier = modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(Immersive.Glass)
+        modifier = modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Immersive.Surface1)
             .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier)
             .padding(contentPadding),
         verticalArrangement = Arrangement.spacedBy(DsSpace.sm),
@@ -103,10 +103,9 @@ internal fun BeatPanel(
 
 /** Self-contained quiet stage for a beat step: muted accent gradient and one soft top wash. Draws its own ground, so it also holds when no backdrop is behind it. */
 internal fun Modifier.beatStage(accent: SkillAccent): Modifier = this
-    .clip(RoundedCornerShape(24.dp))
-    .background(Brush.verticalGradient(listOf(accent.deep.copy(alpha = 0.50f), Immersive.Ink)))
+    .clip(RoundedCornerShape(16.dp))
+    .background(Immersive.Surface1)
     .drawBehind {
-        // Restrained: one soft top wash, no rings or orbs.
-        val c = Offset(size.width * 0.5f, 0f)
-        drawCircle(Brush.radialGradient(listOf(accent.bright.copy(alpha = 0.14f), Color.Transparent), center = c, radius = size.width * 0.9f), radius = size.width * 0.9f, center = c)
+        // Spec 1 and 6: flat Surface 1 with a 2dp skill rule on top. No wash.
+        drawRect(accent.bright.copy(alpha = 0.75f), Offset.Zero, androidx.compose.ui.geometry.Size(size.width, 2.dp.toPx()))
     }
