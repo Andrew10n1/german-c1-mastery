@@ -12,6 +12,24 @@ import kotlin.math.pow
  * [PsychometricMathEngine] law remains as the cohort fallback and for
  * non-vocabulary SRS rows (e.g. pronunciation cards).
  */
+/**
+ * Tunable FSRS-4 weights (7 Dec 2026, Instinct; owner lifted the no-fitting stop
+ * 6 Dec 22:42). DEFAULT reproduces the previous fixed constants exactly.
+ * [FsrsPersonalizer] may replace it with weights fitted on the learner's own log.
+ */
+data class FsrsWeights(
+    val initS1: Float = 0.4f,
+    val initS2: Float = 0.8f,
+    val initS3: Float = 2.4f,
+    val initS4: Float = 5.8f,
+    val growth: Float = 1.6487213f, // exp(0.5)
+    val lapseFactor: Float = 0.35f,
+    val hardPenalty: Float = 0.6f,
+    val easyBonus: Float = 1.5f
+) {
+    companion object { val DEFAULT = FsrsWeights() }
+}
+
 object FsrsScheduler {
     private const val FACTOR = 19f / 81f
     private const val DECAY = -0.5f
@@ -21,11 +39,11 @@ object FsrsScheduler {
         return (1f + FACTOR * (elapsedDays.coerceAtLeast(0f) / s)).pow(DECAY).coerceIn(0.01f, 1f)
     }
 
-    fun initialStability(grade: Int): Float = when (grade.coerceIn(1, 4)) {
-        1 -> 0.4f
-        2 -> 0.8f
-        3 -> 2.4f
-        else -> 5.8f
+    fun initialStability(grade: Int, w: FsrsWeights = FsrsWeights.DEFAULT): Float = when (grade.coerceIn(1, 4)) {
+        1 -> w.initS1
+        2 -> w.initS2
+        3 -> w.initS3
+        else -> w.initS4
     }
 
     fun initialDifficulty(grade: Int): Float = when (grade.coerceIn(1, 4)) {
@@ -47,7 +65,8 @@ object FsrsScheduler {
         previousDifficulty: Float?,
         grade: Int,
         elapsedDays: Float,
-        targetRetention: Float
+        targetRetention: Float,
+        weights: FsrsWeights = FsrsWeights.DEFAULT
     ): Schedule {
         val g = grade.coerceIn(1, 4)
         val retention = targetRetention.coerceIn(0.72f, 0.97f)
@@ -57,7 +76,7 @@ object FsrsScheduler {
         // from 0.4d to 0.14d, and the difficulty shift re-adjusted
         // initialDifficulty(g) (grade 1: 9 -> 10).
         if (previousStability == null) {
-            val s0 = initialStability(g)
+            val s0 = initialStability(g, weights)
             val d0 = initialDifficulty(g)
             val interval0 = s0 * (retention.pow(1f / DECAY) - 1f) / FACTOR
             return Schedule(s0, d0, interval0.coerceIn(0.1f, 365f), 1f)
@@ -67,11 +86,11 @@ object FsrsScheduler {
         val dPrev = (previousDifficulty ?: initialDifficulty(g)).coerceIn(1f, 10f)
         val dNext = (dPrev - 0.5f * (g - 3)).coerceIn(1f, 10f)
         val sNext = if (g == 1) {
-            (sPrev * 0.35f).coerceIn(0.1f, 120f)
+            (sPrev * weights.lapseFactor).coerceIn(0.1f, 120f)
         } else {
-            val hard = if (g == 2) 0.6f else 1f
-            val easy = if (g == 4) 1.5f else 1f
-            val inc = 1f + exp(0.5f) * (11f - dNext) * sPrev.pow(-0.5f) *
+            val hard = if (g == 2) weights.hardPenalty else 1f
+            val easy = if (g == 4) weights.easyBonus else 1f
+            val inc = 1f + weights.growth * (11f - dNext) * sPrev.pow(-0.5f) *
                 (exp(0.8f * (1f - r)) - 1f) * hard * easy
             (sPrev * inc.coerceAtLeast(1f)).coerceIn(0.1f, 120f)
         }
