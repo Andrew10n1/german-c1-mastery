@@ -89,7 +89,7 @@ internal fun ExploreHero(
             text = "ENTDECKEN",
             style = DaylightLabel,
             color = ivory,
-            modifier = Modifier.align(Alignment.TopStart).padding(start = 24.dp, top = 54.dp)
+            modifier = Modifier.align(Alignment.TopStart).padding(start = 18.dp, top = 54.dp)
         )
         Text(
             text = if (searchOpen) "SCHLIESSEN" else "SUCHE",
@@ -109,7 +109,7 @@ internal fun ExploreHero(
             color = ivory,
             maxLines = 1,
             softWrap = false,
-            modifier = Modifier.align(Alignment.TopStart).padding(start = 22.dp, top = 70.dp)
+            modifier = Modifier.align(Alignment.TopStart).padding(start = 18.dp, top = 70.dp)
         )
     }
 }
@@ -177,9 +177,11 @@ internal fun ExploreTopicStrip(
                         )
                     )
                     if (on) {
+                        // 6 Dec 2026 (worker 3, rc-2 critique): the selection ring was cream (a
+                        // second accent). One accent, violet, per the reference spec.
                         Box(
                             modifier = Modifier.fillMaxSize()
-                                .border(2.dp, DaylightColors.Cream, RoundedCornerShape(24.dp))
+                                .border(2.dp, com.example.ui.ds.PaletteB.AccentViolet, RoundedCornerShape(24.dp))
                         )
                     }
                     Column(modifier = Modifier.align(Alignment.BottomStart).padding(14.dp)) {

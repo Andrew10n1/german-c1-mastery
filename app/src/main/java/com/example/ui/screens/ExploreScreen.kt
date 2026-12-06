@@ -864,16 +864,17 @@ private fun ExploreSectionIndexItem(
     palette: VibePalette,
     onClick: () -> Unit
 ) {
-    // "Tageslicht" tab chip (2 Dec 2026, Instinct; UNCOMPILED): selected = cream pill, others
-    // a hairline glass pill. 48dp minimum height. Labels, order and selection are unchanged.
-    val shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp)
+    // 6 Dec 2026 (worker 3, rc-2 critique): the selected tab was a cream/ink pill - off-spec,
+    // same defect as the Bibliothek chip. Spec s3/s7: radius 12, selected = 16% violet fill with
+    // violet text, unselected = quiet ElevatedSurface. Labels, order and selection are unchanged.
+    val shape = androidx.compose.foundation.shape.RoundedCornerShape(12.dp)
     Box(
         modifier = Modifier
             .heightIn(min = 48.dp)
             .clip(shape)
-            .background(if (selected) com.example.ui.ds.DaylightColors.Cream else Color.White.copy(alpha = 0.10f))
-            .then(
-                if (selected) Modifier else Modifier.border(1.dp, Color.White.copy(alpha = 0.3f), shape)
+            .background(
+                if (selected) com.example.ui.ds.PaletteB.AccentViolet.copy(alpha = 0.16f)
+                else com.example.ui.ds.PaletteB.ElevatedSurface
             )
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 18.dp),
@@ -882,7 +883,7 @@ private fun ExploreSectionIndexItem(
         Text(
             text = label,
             style = com.example.ui.ds.DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 14.sp),
-            color = if (selected) com.example.ui.ds.DaylightColors.Ink else com.example.ui.ds.DaylightColors.Ivory,
+            color = if (selected) com.example.ui.ds.PaletteB.AccentVioletLight else com.example.ui.ds.PaletteB.TextPrimary,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
