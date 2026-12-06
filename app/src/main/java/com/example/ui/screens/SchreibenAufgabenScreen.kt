@@ -112,10 +112,10 @@ fun SchreibenAufgabenScreen(
             var text by remember(task?.id) { mutableStateOf(initialText) }
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
                 if (step == 0 || task == null) {
-                    com.example.ui.ds.SkillScene(com.example.ui.ds.SceneKind.Schreiben, ac, Modifier.fillMaxWidth().height(200.dp))
-                    Text("Was schreibst du heute?", style = daylightSerif(44.sp).copy(fontWeight = FontWeight.SemiBold, lineHeight = 46.sp), color = Color.White, modifier = Modifier.testTag("schreiben_title"))
+                    com.example.ui.ds.SkillScene(com.example.ui.ds.SceneKind.Schreiben, ac, Modifier.fillMaxWidth().height(96.dp))
+                    Text("Was schreibst du heute?", style = daylightSerif(34.sp).copy(fontWeight = FontWeight.Normal, lineHeight = 38.sp), color = Color.White, modifier = Modifier.testTag("schreiben_title"))
                     Spacer(Modifier.height(8.dp))
-                    Text("Wähle eine Textsorte.", style = body.copy(fontSize = 17.sp), color = Color.White.copy(alpha = 0.8f))
+                    Text("Wähle eine Textsorte.", style = body.copy(fontSize = 15.sp), color = Color.White.copy(alpha = 0.78f))
                     Spacer(Modifier.height(24.dp))
                     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
                         listOf(
@@ -140,9 +140,9 @@ fun SchreibenAufgabenScreen(
                     if (step == 1) {
                         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.testTag("schreiben_head")) { GlassChip(task.formatDe); GlassChip(task.register) }
                         Spacer(Modifier.height(16.dp))
-                        Text(task.topicDe, style = daylightSerif(44.sp).copy(fontWeight = FontWeight.SemiBold, lineHeight = 46.sp), color = Color.White)
+                        Text(task.topicDe, style = daylightSerif(34.sp).copy(fontWeight = FontWeight.Normal, lineHeight = 38.sp), color = Color.White)
                         Spacer(Modifier.height(14.dp))
-                        Text(task.situationDe, style = body.copy(fontSize = 17.sp, lineHeight = 25.sp), color = Color.White.copy(alpha = 0.85f), modifier = Modifier.testTag("schreiben_situation"))
+                        Text(task.situationDe, style = body.copy(fontSize = 15.sp, lineHeight = 22.sp), color = Color.White.copy(alpha = 0.85f), modifier = Modifier.testTag("schreiben_situation"))
                         task.inputDe?.let {
                             Spacer(Modifier.height(12.dp))
                             Text("Beginne so: $it", style = body.copy(fontSize = 17.sp), color = ac.glow, modifier = Modifier.testTag("schreiben_input_sentence"))
@@ -155,7 +155,7 @@ fun SchreibenAufgabenScreen(
                     } else {
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                             Column(Modifier.weight(1f)) {
-                                Text(task.topicDe, style = daylightSerif(30.sp).copy(fontWeight = FontWeight.SemiBold, lineHeight = 32.sp), color = Color.White, maxLines = 2)
+                                Text(task.topicDe, style = daylightSerif(22.sp).copy(fontWeight = FontWeight.Normal, lineHeight = 28.sp), color = Color.White, maxLines = 2)
                                 Spacer(Modifier.height(4.dp))
                                 Text("mindestens ${task.minWords} Wörter", style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 14.sp), color = Color.White.copy(alpha = 0.75f), modifier = Modifier.testTag("schreiben_count"))
                             }

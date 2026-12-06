@@ -251,7 +251,7 @@ fun UebenHubScreen(
                         com.example.ui.ds.HubScene(
                             com.example.ui.ds.HubSceneKind.Grammatik,
                             com.example.ui.ds.HubAccent.Grammatik,
-                            Modifier.weight(1f).height(140.dp)
+                            Modifier.weight(1f).height(96.dp)
                         )
                     }
                 }
