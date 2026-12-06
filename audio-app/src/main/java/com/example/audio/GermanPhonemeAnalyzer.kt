@@ -318,6 +318,139 @@ object GermanPhonemeAnalyzer {
         return null
     }
 
+    /**
+     * Track H2 (6 Dec 2026, Instinct): on-device pronunciation scoring from
+     * whisper word-level alignment. Each classified word is matched against an
+     * aligned word; its score comes from the model's mean token probability,
+     * refined by acoustic evidence over the word's own time span when PCM is
+     * present. Words without alignment stay UNASSESSED - no invented scores.
+     * Same status thresholds as the cloud merge path (84/70).
+     */
+    fun analyzeWithAlignedAudio(
+        transcript: String,
+        alignedWords: List<AlignedWord>,
+        targetReference: String? = null,
+        pcm16Mono: ByteArray? = null
+    ): GermanPhonemeReport {
+        if (alignedWords.isEmpty()) {
+            return analyzeTranscriptAndAudio(transcript, targetReference, pcm16Mono)
+        }
+
+        fun normalize(token: String): String = token
+            .lowercase(Locale.GERMANY)
+            .trim(',', '.', '!', '?', ';', ':', '„', '“', '"', '(', ')')
+
+        val alignedByWord = alignedWords.mapNotNull { word ->
+            val key = normalize(word.text)
+            if (key.isBlank()) null else key to word
+        }.toMap()
+
+        val cueTokens = (targetReference?.takeIf { it.isNotBlank() } ?: transcript)
+            .trim()
+            .split(Regex("\\s+"))
+            .map { it.trim(',', '.', '!', '?', ';', ':', '„', '“', '"', '(', ')') }
+            .filter { it.isNotBlank() }
+
+        val totalDurationSec = alignedWords.maxOf { it.end }.toFloat().coerceAtLeast(0.001f)
+        val scored = mutableListOf<Pair<PhonemeWordFeedback, Float>>()
+        val wordFeedbackList = cueTokens.mapNotNull { rawWord ->
+            val target = classifyWordPhonemeTarget(rawWord.lowercase(Locale.GERMANY)) ?: return@mapNotNull null
+            val aligned = alignedByWord[rawWord.lowercase(Locale.GERMANY)]
+            if (aligned == null) {
+                return@mapNotNull PhonemeWordFeedback(
+                    word = rawWord,
+                    targetPhonemeSpan = target.span,
+                    ipaSymbol = target.ipa,
+                    category = target.category,
+                    status = PhonemeStatus.UNASSESSED,
+                    tipDe = target.tip,
+                    scorePercent = null
+                )
+            }
+            var score = (aligned.confidence * 100f).roundToInt().coerceIn(0, 100)
+            // Acoustic sanity caps, applied only inside the word's own span:
+            // a near-zero ZCR under an fricative target, or a span too short
+            // for the word, keeps the score out of the CLEAR band.
+            if (pcm16Mono != null && pcm16Mono.size >= 320) {
+                val startFraction = (aligned.start.toFloat() / totalDurationSec)
+                val endFraction = (aligned.end.toFloat() / totalDurationSec)
+                val evidence = computePhonemeAcousticEvidence(pcm16Mono, startFraction, endFraction)
+                if (target.category == GermanPhonemeCategory.ICH_ACH_CH && evidence.zeroCrossingRate < 0.05f) {
+                    score = minOf(score, 55)
+                }
+                if (evidence.durationSec in 0.001f..0.059f) {
+                    score = minOf(score, 69)
+                }
+            }
+            val status = when {
+                score >= 84 -> PhonemeStatus.CLEAR
+                score >= 70 -> PhonemeStatus.BORDERLINE
+                else -> PhonemeStatus.FOCUS
+            }
+            val feedback = PhonemeWordFeedback(
+                word = rawWord,
+                targetPhonemeSpan = target.span,
+                ipaSymbol = target.ipa,
+                category = target.category,
+                status = status,
+                tipDe = target.tip,
+                scorePercent = score,
+                startMs = (aligned.start * 1000).roundToInt(),
+                endMs = (aligned.end * 1000).roundToInt()
+            )
+            scored += feedback to aligned.confidence
+            feedback
+        }
+
+        val categoryScores = GermanPhonemeCategory.entries.map { category ->
+            val inCategory = scored.filter { it.first.category == category }
+            PhonemeCategoryScore(
+                category = category,
+                scorePercent = inCategory.map { it.first.scorePercent ?: 0 }.takeIf { it.isNotEmpty() }?.average()?.roundToInt(),
+                sampleCount = inCategory.size
+            )
+        }
+
+        val assessed = scored.map { it.first }
+        val overall = assessed.mapNotNull { it.scorePercent }.takeIf { it.isNotEmpty() }?.average()?.roundToInt()
+        val weakest = assessed.filter { it.status != PhonemeStatus.CLEAR }.minByOrNull { it.scorePercent ?: 100 }
+        val primaryTip = when {
+            assessed.isEmpty() -> "Transkript erkannt, aber kein Zielwort konnte im Audio zeitlich verortet werden."
+            weakest != null -> "On-Device-Analyse (modellgeschätzt): ${weakest.tipDe}"
+            else -> "On-Device-Analyse (modellgeschätzt): alle Ziellaute wirken klar – weiter so."
+        }
+
+        val events = scored.filter { it.first.status != PhonemeStatus.CLEAR }.map { (feedback, confidence) ->
+            PhonemeAlignmentEvent(
+                word = feedback.word,
+                phoneme = feedback.targetPhonemeSpan,
+                expectedIpa = feedback.ipaSymbol,
+                observedSound = "modellgeschätzt",
+                observation = "Whisper-Konfidenz ${feedback.scorePercent ?: 0} % (On-Device, modellgeschätzt)",
+                startMs = feedback.startMs ?: 0,
+                endMs = feedback.endMs ?: 0,
+                scorePercent = feedback.scorePercent ?: 0,
+                confidence = confidence,
+                errorLabel = null
+            )
+        }
+
+        return GermanPhonemeReport(
+            overallAccuracyPercent = overall,
+            transcriptAnalyzed = transcript.trim(),
+            wordBreakdown = wordFeedbackList.take(14),
+            categoryScores = categoryScores,
+            acousticSummary = if (pcm16Mono != null && pcm16Mono.size >= 320) {
+                computeAcousticTelemetry(pcm16Mono, 16_000, cueTokens.size)
+            } else {
+                AcousticTelemetrySummary(null, null, null, null, null)
+            },
+            primaryCoachingTipDe = primaryTip,
+            alignmentEvents = events,
+            hasModelEstimatedPhonemeAlignment = assessed.isNotEmpty()
+        )
+    }
+
     fun mergeWithCloudEvaluation(
         local: GermanPhonemeReport,
         cloud: CloudPhonemeResult

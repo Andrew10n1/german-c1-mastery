@@ -239,7 +239,8 @@ class WhisperRecognizer(context: Context, private val installedModel: File? = nu
                         TranscriptionSegment(
                             start = start,
                             end = end,
-                            text = segment.optString("text")
+                            text = segment.optString("text"),
+                            words = parseAlignedWords(segment, start, end)
                         )
                     )
                     previousEnd = end
@@ -252,6 +253,41 @@ class WhisperRecognizer(context: Context, private val installedModel: File? = nu
             segments = segments
         )
     }
+
+    /**
+     * Track H2 (6 Dec 2026, Instinct): word-level alignment emitted by the
+     * native side (token timestamps + mean token probability). Same NaN
+     * handling as segments: a word with neither timestamp is dropped, a
+     * missing start defaults to the segment start, a missing end to the
+     * start; end never precedes start. Confidence is coerced to 0..1.
+     */
+    private fun parseAlignedWords(
+        segment: JSONObject,
+        segmentStart: Double,
+        segmentEnd: Double
+    ): List<AlignedWord> {
+        val wordsJson = segment.optJSONArray("words") ?: return emptyList()
+        return buildList {
+            for (index in 0 until wordsJson.length()) {
+                val word = wordsJson.optJSONObject(index) ?: continue
+                val text = word.optString("text").trim()
+                if (text.isEmpty()) continue
+                val startValue = word.optDouble("start")
+                val endValue = word.optDouble("end")
+                if (!startValue.isFinite() && !endValue.isFinite()) continue
+                val start = if (startValue.isFinite()) startValue else segmentStart
+                val end = maxOf(if (endValue.isFinite()) endValue else start, start)
+                add(
+                    AlignedWord(
+                        start = start,
+                        end = minOf(end, segmentEnd).coerceAtLeast(start),
+                        text = text,
+                        confidence = word.optDouble("confidence", 0.0).toFloat().coerceIn(0f, 1f)
+                    )
+                )
+            }
+        }
+    }
 }
 
 data class TranscriptionResult(
@@ -262,10 +298,22 @@ data class TranscriptionResult(
 ) {
     val isSuccess: Boolean get() = error == null
     val isPartial: Boolean get() = text.isEmpty() && error == null
+
+    /** All word-level alignments across segments (empty when the native build emits none). */
+    val words: List<AlignedWord> get() = segments.flatMap { it.words }
 }
 
 data class TranscriptionSegment(
     val start: Double,
     val end: Double,
-    val text: String
+    val text: String,
+    val words: List<AlignedWord> = emptyList()
+)
+
+/** One word with its audio span (seconds) and model confidence (0..1). */
+data class AlignedWord(
+    val start: Double,
+    val end: Double,
+    val text: String,
+    val confidence: Float
 )

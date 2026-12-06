@@ -66,6 +66,9 @@ void WhisperContext::setupDefaultParams() {
     wparams_.translate = false;
     wparams_.language = "de";
     wparams_.no_timestamps = false;
+    // Track H2 (6 Dec 2026, Instinct): word-level alignment for on-device
+    // pronunciation feedback needs per-token timestamps and probabilities.
+    wparams_.token_timestamps = true;
     wparams_.max_tokens = 0;
     wparams_.temperature = 0.0f;
     wparams_.temperature_inc = 0.2f;
@@ -177,13 +180,56 @@ std::string WhisperContext::transcribeSamples(
 
     std::vector<Segment> segments;
     const int segmentCount = whisper_full_n_segments(ctx_);
+    const whisper_token eot = whisper_token_eot(ctx_);
     segments.reserve(static_cast<size_t>(segmentCount));
     for (int index = 0; index < segmentCount; ++index) {
-        segments.push_back({
-            whisper_full_get_segment_t0(ctx_, index),
-            whisper_full_get_segment_t1(ctx_, index),
-            whisper_full_get_segment_text(ctx_, index)
-        });
+        const int64_t segStart = whisper_full_get_segment_t0(ctx_, index);
+        const int64_t segEnd = whisper_full_get_segment_t1(ctx_, index);
+        Segment segment{segStart, segEnd, whisper_full_get_segment_text(ctx_, index), {}};
+
+        // Group BPE tokens into words: a token whose text starts with a space
+        // (or the first token) opens a new word. Confidence is the mean token
+        // probability; tokens with no timestamp fall back to the segment span.
+        const int tokenCount = whisper_full_n_tokens(ctx_, index);
+        std::vector<int> wordTokenCounts;
+        for (int tokenIndex = 0; tokenIndex < tokenCount; ++tokenIndex) {
+            const whisper_token_data data = whisper_full_get_token_data(ctx_, index, tokenIndex);
+            if (data.id >= eot) {
+                continue;
+            }
+            const char* tokenText = whisper_full_get_token_text(ctx_, index, tokenIndex);
+            if (tokenText == nullptr) {
+                continue;
+            }
+            const std::string text(tokenText);
+            const bool startsNewWord = segment.words.empty() ||
+                (!text.empty() && text.front() == ' ');
+            const int64_t tokenStart = data.t0 >= 0 ? data.t0 : segStart;
+            const int64_t tokenEnd = data.t1 >= 0 ? std::max(data.t1, tokenStart) : std::max(tokenStart, segEnd);
+            if (startsNewWord) {
+                segment.words.push_back({tokenStart, tokenEnd, text, data.p});
+                wordTokenCounts.push_back(1);
+            } else {
+                Word& word = segment.words.back();
+                int& count = wordTokenCounts.back();
+                word.text += text;
+                word.end = tokenEnd;
+                // Running mean of token probabilities.
+                word.confidence = (word.confidence * count + data.p) / (count + 1);
+                count += 1;
+            }
+        }
+        for (Word& word : segment.words) {
+            const size_t firstSpace = word.text.find_first_not_of(' ');
+            if (firstSpace != std::string::npos && firstSpace > 0) {
+                word.text = word.text.substr(firstSpace);
+            }
+        }
+        segment.words.erase(
+            std::remove_if(segment.words.begin(), segment.words.end(),
+                [](const Word& word) { return word.text.empty(); }),
+            segment.words.end());
+        segments.push_back(std::move(segment));
     }
 
     const char* language = whisper_lang_str(whisper_full_lang_id(ctx_));
@@ -244,7 +290,22 @@ std::string WhisperContext::resultToJson(
         }
         result << "{\"start\":" << offsetSeconds + static_cast<double>(segment.start) / 100.0
                << ",\"end\":" << offsetSeconds + static_cast<double>(segment.end) / 100.0
-               << ",\"text\":\"" << escapeJson(segment.text) << "\"}";
+               << ",\"text\":\"" << escapeJson(segment.text) << "\"";
+        if (!segment.words.empty()) {
+            result << ",\"words\":[";
+            for (size_t wordIndex = 0; wordIndex < segment.words.size(); ++wordIndex) {
+                const Word& word = segment.words[wordIndex];
+                if (wordIndex > 0) {
+                    result << ',';
+                }
+                result << "{\"start\":" << offsetSeconds + static_cast<double>(word.start) / 100.0
+                       << ",\"end\":" << offsetSeconds + static_cast<double>(word.end) / 100.0
+                       << ",\"text\":\"" << escapeJson(word.text) << "\""
+                       << ",\"confidence\":" << word.confidence << '}';
+            }
+            result << ']';
+        }
+        result << '}';
         if (!fullText.empty()) {
             fullText += ' ';
         }
