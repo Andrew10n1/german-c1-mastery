@@ -57,6 +57,12 @@ import kotlinx.coroutines.launch
  * and its native MP3 — not Gemini TTS. The comparison is honest text coverage via
  * [ShadowingCoverageScorer]; it explicitly is NOT a pronunciation/acoustic score.
  * No fake waveform similarity is claimed.
+ *
+ * Track H2 (6 Dec 2026, Instinct): when the local whisper build emits word-level
+ * alignment, an additional, clearly labelled model-estimated pronunciation check
+ * (GermanPhonemeAnalyzer.analyzeWithAlignedAudio) appears below the coverage block.
+ * It is an On-Device model estimate, never a human judgement, and absent when no
+ * alignment exists.
  */
 @Composable
 fun NativeShadowingCard(
@@ -327,6 +333,49 @@ fun NativeShadowingCard(
                     Text(
                         text = "Vergleiche selbst: Tempo, Betonung, Pausen. Vergiss nicht, den Ausdruck in einem eigenen Satz zu verwenden.",
                         style = MaterialTheme.typography.bodySmall,
+                        color = palette.textSecondary
+                    )
+                }
+                // Track H2: labelled, model-estimated pronunciation check from the
+                // local whisper word alignment. Only shown when alignment exists;
+                // never presented as a human or acoustic-truth judgement.
+                val phonemeReport = remember(localAsrState.transcript, localAsrState.alignedWords, cue?.text, attempt) {
+                    if (localAsrState.alignedWords.isNotEmpty() && localAsrState.transcript.isNotBlank()) {
+                        com.example.audio.GermanPhonemeAnalyzer.analyzeWithAlignedAudio(
+                            transcript = localAsrState.transcript,
+                            alignedWords = localAsrState.alignedWords,
+                            targetReference = cue?.text
+                        )
+                    } else null
+                }
+                phonemeReport?.takeIf { report ->
+                    report.wordBreakdown.any { it.status != com.example.audio.PhonemeStatus.UNASSESSED }
+                }?.let { report ->
+                    Text(
+                        text = "Aussprache-Check (On-Device, modellgeschätzt)",
+                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                        color = palette.primaryAccent
+                    )
+                    report.overallAccuracyPercent?.let { overall ->
+                        Text(
+                            text = "Ziellaute insgesamt: ca. $overall % wirken klar.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = palette.textPrimary
+                        )
+                    }
+                    report.wordBreakdown
+                        .filter { it.status == com.example.audio.PhonemeStatus.FOCUS || it.status == com.example.audio.PhonemeStatus.BORDERLINE }
+                        .take(4)
+                        .forEach { wordFeedback ->
+                            Text(
+                                text = "• ${wordFeedback.word}: ${wordFeedback.tipDe}",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = palette.textSecondary
+                            )
+                        }
+                    Text(
+                        text = "Modellschätzung aus der lokalen Spracherkennung — kein menschliches Urteil.",
+                        style = MaterialTheme.typography.labelSmall,
                         color = palette.textSecondary
                     )
                 }

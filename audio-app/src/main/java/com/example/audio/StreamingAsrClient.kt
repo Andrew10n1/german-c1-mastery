@@ -17,7 +17,11 @@ data class StreamingAsrState(
     val isRecording: Boolean = false,
     val hasAttempted: Boolean = false,
     val transcript: String = "",
-    val error: String? = null
+    val error: String? = null,
+    // Track H2 (6 Dec 2026, Instinct): word-level alignment accumulated across
+    // the recording's streaming windows; timestamps are recording-global (the
+    // native side adds its window offset). Empty when the build emits none.
+    val alignedWords: List<AlignedWord> = emptyList()
 )
 
 class StreamingAsrClient(context: Context) {
@@ -34,6 +38,7 @@ class StreamingAsrClient(context: Context) {
     // a plain list is not safe across those threads.
     private val transcriptPartsLock = Any()
     private val transcriptParts = mutableListOf<String>()
+    private val alignedWordParts = mutableListOf<AlignedWord>()
     private val serviceIntent = Intent(appContext, StreamingAsrService::class.java)
 
     private val connection = object : ServiceConnection {
@@ -76,7 +81,10 @@ class StreamingAsrClient(context: Context) {
         }
 
         closed = false
-        synchronized(transcriptPartsLock) { transcriptParts.clear() }
+        synchronized(transcriptPartsLock) {
+            transcriptParts.clear()
+            alignedWordParts.clear()
+        }
         pendingModel = modelFile
         mutableState.value = StreamingAsrState(isRecording = true, hasAttempted = true)
         try {
@@ -112,7 +120,10 @@ class StreamingAsrClient(context: Context) {
     }
 
     fun clearTranscript() {
-        synchronized(transcriptPartsLock) { transcriptParts.clear() }
+        synchronized(transcriptPartsLock) {
+            transcriptParts.clear()
+            alignedWordParts.clear()
+        }
         mutableState.value = StreamingAsrState()
     }
 
@@ -142,13 +153,15 @@ class StreamingAsrClient(context: Context) {
         boundService.startRecording(
             modelFile = model,
             onResult = { result ->
-                if (result.text.isNotBlank()) {
+                if (result.text.isNotBlank() || result.words.isNotEmpty()) {
                     // D-54: the append and the join run under the same lock —
                     // a concurrent clear between them used to lose or duplicate text.
                     synchronized(transcriptPartsLock) {
-                        transcriptParts += result.text.trim()
+                        if (result.text.isNotBlank()) transcriptParts += result.text.trim()
+                        alignedWordParts += result.words
                         mutableState.value = mutableState.value.copy(
-                            transcript = transcriptParts.joinToString(" ")
+                            transcript = transcriptParts.joinToString(" "),
+                            alignedWords = alignedWordParts.toList()
                         )
                     }
                 }
