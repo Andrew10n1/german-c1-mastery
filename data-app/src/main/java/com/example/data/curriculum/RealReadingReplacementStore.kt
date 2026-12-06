@@ -13,7 +13,7 @@ import org.json.JSONObject
  * A unit's AI reading is replaced exactly when a REAL human-authored text WITH
  * comprehension items exists in c1_real_readings_pilot.json (later the full
  * track-A2 item files) AND the entry passes the same QA bars
- * C1ContentExpansionIntegrityTest enforces on the pool: 600..900 words, at least
+ * C1ContentExpansionIntegrityTest enforces on the pool: 600..1250 words (widened 6 Dec 2026, owner decision via Main, so real texts up to 1200 words can flip), at least
  * three four-option items, option-length spread within 1.8x, and the longest
  * option correct in at most a third of the items. Text-only entries and
  * below-bar entries do NOT flip a unit (owner directive via Main, 6 Dec 2026:
@@ -77,7 +77,7 @@ class RealReadingReplacementStore(private val context: Context?) {
      */
     private fun passesQualityBar(text: String, tasks: List<ReadingComprehensionTask>): Boolean {
         val words = text.split(Regex("\\s+")).count { it.isNotBlank() }
-        if (words !in 600..900) return false
+        if (words !in 600..1250) return false
         if (tasks.size < 3) return false
         var correctIsLongest = 0
         for (t in tasks) {
