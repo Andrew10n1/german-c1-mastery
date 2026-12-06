@@ -2486,6 +2486,15 @@ class DiagnosticController(
         beatType: String
     ) {
         ensureInitialized()
+        // 6 Dec 2026 (owner directive P0.1a, Instinct): the generic bottom
+        // continue passes "VISUAL_COMPLETE" with no learner response behind
+        // it. That is Viewed, not practice: record NO progress, mastery or
+        // daily-activity evidence for it. Renderer completions (real beat
+        // type names) keep the full practice path below; assessed evidence
+        // keeps flowing through the dedicated assessment callbacks.
+        if (beatType == "VISUAL_COMPLETE") {
+            return
+        }
         val now = System.currentTimeMillis()
         val ex = curriculum.getPersonalizedExerciseById(exerciseId) ?: return
         val existing = dao.getRepoUnitProgressById(exerciseId)

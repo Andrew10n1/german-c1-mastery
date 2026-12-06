@@ -433,6 +433,27 @@ class ExampleRobolectricTest {
     }
 
     @Test
+    fun `viewed beat via generic continue records no practice evidence`() = runTest {
+        // Owner directive P0.1a (6 Dec 2026): the bottom "Weiter" continue passes
+        // VISUAL_COMPLETE with no learner response; it must stay Viewed and write
+        // nothing to progress, mastery or daily-activity stores.
+        controller.ensureInitialized()
+        val dao = db.diagnosticDao()
+        val sampleEx = curriculum.getPersonalizedLibrary().exercises.first()
+
+        val completionsBefore = dao.getAllPillarMasteryOnce().associate { it.pillarId to it.activityCompletionCount }
+
+        controller.recordPersonalizedBeat(sampleEx.id, "VISUAL_COMPLETE")
+
+        assertNull(dao.getRepoUnitProgressById(sampleEx.id))
+        assertEquals(completionsBefore, dao.getAllPillarMasteryOnce().associate { it.pillarId to it.activityCompletionCount })
+
+        // A real renderer completion still records practice evidence.
+        controller.recordPersonalizedBeat(sampleEx.id, sampleEx.beatType.name)
+        assertNotNull(dao.getRepoUnitProgressById(sampleEx.id))
+    }
+
+    @Test
     fun `personalized visual library loads exercises and scenario families without duplicates and tracks dual readiness`() = runTest {
         controller.ensureInitialized()
         val dao = db.diagnosticDao()
