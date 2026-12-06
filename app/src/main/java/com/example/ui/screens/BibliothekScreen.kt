@@ -249,7 +249,9 @@ private fun WordsWall(
     val narrowed = wordQuery.isNotBlank()
     Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
         // One primary action (3 Dec 2026, Instinct, Andrew): flashcards, not the Üben hub.
-        com.example.ui.ds.DsButton(
+        // 6 Dec 2026 (worker 3, rc-3 critique): full-width Primary like the Heute CTA, not a
+        // left-floating compact button.
+        com.example.ui.ds.AppButton(
             text = "Karten üben",
             onClick = onReviewWords,
             tag = "library_words_review"

@@ -128,15 +128,19 @@ internal fun ExploreFilterChip(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    // 6 Dec 2026 (worker 3, rc-2 critique): DsChip's selected state is a white pill - off-spec.
-    // Same local recipe as the Bibliothek chip: radius 12, selected = 16% violet fill + violet
-    // text, unselected = ElevatedSurface. Labels, order and selection behaviour are unchanged.
-    val fill = if (selected) com.example.ui.ds.PaletteB.AccentViolet.copy(alpha = 0.16f) else com.example.ui.ds.PaletteB.ElevatedSurface
+    // 6 Dec 2026 (worker 3, rc-3 critique): DsChip's selected state is a white pill - off-spec.
+    // Same local recipe as the Bibliothek chip: radius 12, selected = violet fill + violet text
+    // (24% plus a 1dp violet hairline so the selection reads at a glance), unselected =
+    // ElevatedSurface. Labels, order and selection behaviour are unchanged.
+    val fill = if (selected) com.example.ui.ds.PaletteB.AccentViolet.copy(alpha = 0.24f) else com.example.ui.ds.PaletteB.ElevatedSurface
     val ink = if (selected) com.example.ui.ds.PaletteB.AccentVioletLight else com.example.ui.ds.PaletteB.TextPrimary
     Box(
         modifier = modifier
             .clip(RoundedCornerShape(12.dp))
             .background(fill)
+            .then(
+                if (selected) Modifier.border(1.dp, com.example.ui.ds.PaletteB.AccentViolet, RoundedCornerShape(12.dp)) else Modifier
+            )
             .heightIn(min = 48.dp)
             .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
             .padding(horizontal = 18.dp, vertical = 10.dp)

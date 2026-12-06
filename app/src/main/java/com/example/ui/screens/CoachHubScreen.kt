@@ -123,7 +123,8 @@ fun CoachHubScreen(
                     com.example.ui.ds.GlassPanel(modifier = Modifier.testTag("coach_empty_rueckblick"), contentPadding = 0.dp) {
                         // 6 Dec 2026 (worker 3, main's call): the drawn dashed-path scene is out;
                         // the empty state is words and one action (audit D8), nothing decorative.
-                        Column(Modifier.padding(horizontal = 20.dp).padding(top = 20.dp, bottom = 20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        // rc-3: 16dp rhythm so the action never touches the sentence above it.
+                        Column(Modifier.padding(horizontal = 20.dp).padding(top = 20.dp, bottom = 20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                             Text(
                                 "Noch kein Rückblick",
                                 style = com.example.ui.ds.daylightSerif(28.sp).copy(fontWeight = FontWeight.SemiBold),

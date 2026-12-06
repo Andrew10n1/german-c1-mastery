@@ -740,12 +740,14 @@ private fun FortschrittHero(
             // block; every left edge on this screen lands on the shared 20dp margin (18 here,
             // plus the 2dp the frame leaves after this hero's full-bleed).
             Column(
-                modifier = Modifier.padding(start = 18.dp, top = 24.dp),
+                modifier = Modifier.padding(start = 18.dp, top = 10.dp),
                 verticalArrangement = Arrangement.spacedBy(2.dp)
             ) {
                 Text(
                     text = streakDays.toString(),
-                    style = com.example.ui.ds.daylightHero(heroSize),
+                    // 6 Dec 2026 (worker 3, rc-3 critique): the Bodoni numeral's own leading left a
+                    // ~30dp gap before "Tage in Folge."; 0.8em line height pulls the block tight.
+                    style = com.example.ui.ds.daylightHero(heroSize).copy(lineHeight = (heroSize.value * 0.8f).sp),
                     color = ivory,
                     maxLines = 1,
                     softWrap = false
@@ -759,7 +761,7 @@ private fun FortschrittHero(
             // 3 Dec 2026 (lane I): 7 x 38dp + gaps overflowed a 320dp phone by 6dp
             // and clipped the last day; shrink the dots on narrow screens.
             val dayDot = minOf(
-                38.dp,
+                36.dp,
                 ((androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp - 60) / 7).dp
             )
             androidx.compose.foundation.layout.Row(

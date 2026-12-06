@@ -332,6 +332,9 @@ fun ExploreScreen(
                         },
                         onSearchQuery = { searchQuery = it }
                     )
+                    // 6 Dec 2026 (worker 3, rc-3 critique): the filter row touched the title band's
+                    // edge; one 12dp breath under the band.
+                    Spacer(Modifier.height(12.dp))
                     if (searchOpen) {
                         ExploreSearchField(query = searchQuery, onQuery = { searchQuery = it })
                     }
@@ -388,7 +391,7 @@ fun ExploreScreen(
                             style = MaterialTheme.typography.labelLarge,
                             color = com.example.ui.ds.DaylightColors.Ivory,
                             modifier = Modifier
-                                .clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
+                                .clip(androidx.compose.foundation.shape.RoundedCornerShape(12.dp))
                                 .background(com.example.ui.ds.PaletteB.ElevatedSurface)
                                 .padding(horizontal = 14.dp, vertical = 8.dp)
                         )

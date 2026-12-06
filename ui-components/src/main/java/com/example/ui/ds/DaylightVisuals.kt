@@ -213,7 +213,9 @@ fun DsActionTile(
     modifier: Modifier = Modifier,
     testTag: String? = null,
 ) {
-    val shape = RoundedCornerShape(20.dp)
+    // 6 Dec 2026 (worker 3, rc-3 critique): radius 20 -> 16, the spec's tile radius (s3).
+    // Only caller is the Coach hub (CoachHubScreen), so this changes no other lane.
+    val shape = RoundedCornerShape(16.dp)
     Row(
         modifier = modifier
             .fillMaxWidth()

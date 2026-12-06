@@ -243,7 +243,7 @@ internal fun HeuteCover(
                 .fillMaxWidth()
                 // 6 Dec 2026 (worker 3, rc-2 critique): one 18dp left margin for the whole Heute
                 // screen - the cover cluster, the Mein Mix action and the sections below agree.
-                .padding(start = 18.dp, end = 18.dp, bottom = 24.dp)
+                .padding(start = 18.dp, end = 18.dp, bottom = 12.dp)
         ) {
             // 5 Dec 2026 (worker 3): the fixed "HAMBURG · SPEICHERSTADT" kicker is removed. It was a fixture
             // that sat over unrelated topics (e.g. Berlin rents); the drawn skyline stays as pure backdrop.
@@ -288,7 +288,7 @@ internal fun HeuteCover(
                     maxLines = 3,
                     overflow = TextOverflow.Ellipsis
                 )
-                Spacer(Modifier.height(18.dp))
+                Spacer(Modifier.height(12.dp))
                 // 320dp (3 Dec 2026, Instinct, lane I): the label may wrap to two lines instead of
                 // overflowing (RealContentNarrowShotTest.homeFreshNarrowCtaLabelFits); PaletteB tokens only.
                 com.example.ui.ds.AppButton(

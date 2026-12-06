@@ -241,8 +241,9 @@ fun ReadingLibraryScreen(
                             subtitle = "Lies, was Menschen schreiben.",
                             bleed = DsSpace.screenX,
                             subtitleCaps = false,
-                            height = 236.dp,
-                            scene = { ShelfScene(Modifier.fillMaxSize(), backdrop = false) }
+                            height = 236.dp
+                            // 6 Dec 2026 (worker 3, rc-3 critique): the drawn scene behind the title
+                            // is removed; the header leads plain like every other screen.
                         )
                         // 30 Nov 2026: the domain chip rail is gone (flat navigation).
                         if (false && domains.size > 1) {
@@ -292,12 +293,8 @@ fun ReadingLibraryScreen(
                             }
                         }
                         }
-                        // Closing scene so a short list does not end in an empty half screen.
-                        com.example.ui.ds.HubScene(
-                            com.example.ui.ds.HubSceneKind.Journal,
-                            com.example.ui.ds.HubAccent.Wortschatz,
-                            Modifier.fillMaxWidth().height(220.dp)
-                        )
+                        // 6 Dec 2026 (worker 3, rc-3 critique): the closing drawn scene is removed.
+                        // A short list simply ends; no filler rings.
                     } else {
                         PassageReader(
                             passage = targetPassage,

@@ -99,7 +99,7 @@ fun StudioScreen(
             // pills floating over the band photo, no dark scrim boxes clipping near the label,
             // no overlap with the top band's chip.
             Row(
-                modifier = Modifier.fillMaxWidth().padding(start = 24.dp, end = 16.dp, top = 54.dp, bottom = 14.dp),
+                modifier = Modifier.fillMaxWidth().padding(start = 18.dp, end = 16.dp, top = 54.dp, bottom = 14.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
