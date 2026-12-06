@@ -375,7 +375,7 @@
         "items": [
           {
             "term": "Selbstüberwachung",
-            "statement": "Erwachsene höhen ständig auf, wie sie klingen; das hält sie vom freien Sprechen in der neuen Sprache ab."
+            "statement": "Erwachsene hören ständig auf, wie sie klingen; das hält sie vom freien Sprechen in der neuen Sprache ab."
           },
           {
             "term": "kritische Periode",
@@ -383,7 +383,7 @@
           },
           {
             "term": "Hilfssysteme",
-            "statement": "Erwachsene nutzen beim Sprachlernen Aufmerksamkeit, Gedächtnis und Motivation - das_kindliche Gehirn braucht sie nicht."
+            "statement": "Erwachsene nutzen beim Sprachlernen Aufmerksamkeit, Gedächtnis und Motivation - das kindliche Gehirn braucht sie nicht."
           },
           {
             "term": "Volkshochschule",
@@ -397,7 +397,7 @@
       },
       "statements": [
         {
-          "text": "Erwachsene höhen ständig auf, wie sie klingen; das hält sie vom freien Sprechen in der neuen Sprache ab.",
+          "text": "Erwachsene hören ständig auf, wie sie klingen; das hält sie vom freien Sprechen in der neuen Sprache ab.",
           "isTrue": true
         },
         {
