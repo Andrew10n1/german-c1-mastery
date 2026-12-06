@@ -108,15 +108,30 @@ def to_dock_studio():
             break
         sh('adb shell input keyevent 4', 20); time.sleep(2)
     time.sleep(3)
-    for _ in range(4):
+    for _ in range(6):
         sh('adb shell input swipe 540 800 540 1900 300', 20); time.sleep(1)
+# Test tags are not exposed in uiautomator dumps, so match the tile label or its subtitle.
+TILE_NEEDLES = {
+    'Prüfung': ['Prüfung', 'C1-Modelltest'],
+    'Fortschritt': ['Fortschritt'],
+    'Aussprache': ['Aussprache'],
+    'Lehrwerk': ['Lehrwerk'],
+    'Wiederholung': ['Wiederholung'],
+    'Vokabelkarten': ['Vokabelkarten'],
+}
 def open_tile(prefix, tile):
-    to_dock_studio()
-    for k in range(5):
-        xml = dump('%s_ot_%s_%d' % (prefix, tile, k))
-        if tap(xml, [tile], exact=False, ymin=300):
-            time.sleep(6); return True
-        sh('adb shell input swipe 540 1900 540 700 400', 20); time.sleep(2)
+    needles = TILE_NEEDLES.get(tile, [tile])
+    # Robust scan (6 Dec 2026, main's call): the old 5-swipe single pass sat exactly at the
+    # scroll margin and missed bottom tiles on slow emulators. Now up to 3 rounds from the
+    # top, 10 longer swipes each, with a final dump after the last swipe.
+    for attempt in range(3):
+        to_dock_studio()
+        for k in range(11):
+            xml = dump('%s_ot_%s_%d_%d' % (prefix, tile, attempt, k))
+            if tap(xml, needles, exact=False, ymin=300):
+                time.sleep(6); return True
+            if k < 10:
+                sh('adb shell input swipe 540 2050 540 450 400', 20); time.sleep(2)
     return False
 def walk_exams(prefix):
     for tile in TILES:
