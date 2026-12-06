@@ -1,6 +1,7 @@
 package com.example.domain.vocabulary
 
 import android.content.Context
+import com.example.domain.model.C1VocabCard
 
 /** Leitner state per card in SharedPreferences (no DB migration). Format: id -> "box,dueDay". */
 class FlashcardStore(context: Context) {
@@ -17,5 +18,41 @@ class FlashcardStore(context: Context) {
 
     fun save(id: String, state: CardState) {
         prefs.edit().putString(id, "${state.box},${state.dueDay}").apply()
+    }
+}
+
+/**
+ * One write path for a reviewed flashcard (TRACK C, 6 Dec 2026): the Leitner write
+ * (box/dueDay in [FlashcardStore]) and the FSRS write (the shared SRS/mastery state via
+ * [srsWriter]) behind a single call, replacing the two separate writes every session
+ * used to do itself. During the migration BOTH models stay readable: [load] still
+ * returns the Leitner map for the session queue and due counts, and the shared SRS
+ * keeps its own per-card state — nothing is moved or deleted, only unified behind
+ * this repository.
+ */
+class FlashcardReviewRepository(
+    private val store: FlashcardStore,
+    /** The shared SRS/FSRS write: (card, quality 1-4) — the app's onRateCard bridge. */
+    private val srsWriter: (C1VocabCard, Int) -> Unit
+) {
+    /** Leitner states, unchanged — the session queue and due badges keep reading them. */
+    fun load(): Map<String, CardState> = store.load()
+
+    /**
+     * Records one review in both models and returns the new Leitner state.
+     * Library cards keep their original card id/pillar on the FSRS side
+     * (FlashcardEngine.srsCardFor), so one card stays one schedule across surfaces.
+     */
+    fun recordReview(
+        card: Flashcard,
+        grade: CardGrade,
+        today: Long,
+        currentStates: Map<String, CardState>,
+        libraryById: Map<String, C1VocabCard>
+    ): CardState {
+        val next = FlashcardEngine.nextState(currentStates[card.id], grade, today)
+        store.save(card.id, next)
+        srsWriter(FlashcardEngine.srsCardFor(card, libraryById), FlashcardEngine.srsQuality(grade))
+        return next
     }
 }
