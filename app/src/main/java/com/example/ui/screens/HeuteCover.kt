@@ -39,8 +39,6 @@ import com.example.ui.ds.DaylightButtonText
 import com.example.ui.ds.DaylightColors
 import com.example.ui.ds.DaylightGlass
 import com.example.ui.ds.DaylightSkill
-import dev.chrisbanes.haze.HazeState
-import dev.chrisbanes.haze.haze
 import com.example.ui.ds.DaylightGrain
 import com.example.ui.ds.DaylightLabel
 import com.example.ui.ds.DaylightPhoto
@@ -52,10 +50,11 @@ import com.example.ui.ds.daylightSerif
 /**
  * Heute cover, "Tageslicht" redesign (2 Dec 2026, Instinct; UNCOMPILED, not emulator-verified).
  * Built from the approved p4 Heute mockup: graded place photograph (Hamburg Speicherstadt, no
- * people), giant Bodoni "Heute", the day's sun arc, a glass card with the day's phrase and the
- * start button, film grain. Presentation only: every string and callback comes from
+ * people), giant Bodoni "Heute", the day's phrase and the start button anchored to the
+ * bottom, film grain. Presentation only: every string and callback comes from
  * CoachHomeScreen. Test tags (start_session_btn, heute_action_*) are unchanged.
- * The glass card blurs the photo behind it with Haze (RenderEffect on API 31+, scrim below).
+ * 6 Dec 2026 (worker 3): the glass CTA card, the sun arc and the Haze blur are gone; the
+ * cover is photo, scrim and type only (reference spec: flat, no glass).
  * 3 Dec 2026 (Instinct, lane I): the cover was a fixed 775dp box, so on small phones
  * (320x640dp) the start button sat below the fold (RealContentNarrowShotTest). The cover
  * height now caps at the viewport and the location/headline/glass-card cluster anchors to
@@ -77,7 +76,6 @@ internal fun HeuteCover(
     modifier: Modifier = Modifier
 ) {
     val ivory = DaylightColors.Ivory
-    val hazeState = remember { HazeState() }
     val density = LocalDensity.current
     // 3 Dec 2026 (lane I): the masthead scales with the viewport; at 320dp a fixed
     // 148sp "Heute" clipped its final letter off the right edge.
@@ -198,7 +196,7 @@ internal fun HeuteCover(
                 0.85f to com.example.ui.ds.PaletteB.BgBase,
                 1f to com.example.ui.ds.PaletteB.BgBase
             ),
-            modifier = Modifier.matchParentSize().haze(hazeState)
+            modifier = Modifier.matchParentSize()
         )
         Text(
             text = dateline.uppercase(),

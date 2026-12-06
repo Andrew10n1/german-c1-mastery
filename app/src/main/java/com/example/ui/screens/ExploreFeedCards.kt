@@ -61,7 +61,7 @@ import kotlin.math.sin
 /**
  * Entdecken feed cards, "Tageslicht" redesign (2 Dec 2026, Instinct; UNCOMPILED, not
  * emulator-verified), from the approved p4 Entdecken mockup: one photographic card per
- * story — 28dp rounding, glass type badge top-left (Artikel / Video / Podcast / Magazin),
+ * story — 16dp rounding, glass type badge top-left (Artikel / Video / Podcast / Magazin),
  * Bodoni italic title and a caps meta line set over the photo's bottom scrim, film grain.
  * No difficulty levels anywhere (the product is C1-only); the meta line is
  * FORMAT · QUELLE · (Lesezeit/Datum/Herkunft). Save and complete survive as glass circle
