@@ -444,8 +444,15 @@ internal fun ImmersivePicker(
             )
             Spacer(Modifier.height(4.dp))
             when {
-                loading -> Text(loadingText, style = MaterialTheme.typography.bodyLarge, color = Color.White.copy(alpha = 0.82f), modifier = Modifier.testTag(loadingTag))
-                rows.isEmpty() -> Text(emptyText, style = MaterialTheme.typography.bodyLarge, color = Color.White.copy(alpha = 0.82f))
+                // Quiet flat state panels (spec 6): Surface 1, radius 16, one line of text, no spinner glow.
+                loading -> Text(
+                    loadingText, style = MaterialTheme.typography.bodyLarge, color = Color.White.copy(alpha = 0.72f),
+                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Immersive.Surface1).padding(18.dp).testTag(loadingTag)
+                )
+                rows.isEmpty() -> Text(
+                    emptyText, style = MaterialTheme.typography.bodyLarge, color = Color.White.copy(alpha = 0.72f),
+                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Immersive.Surface1).padding(18.dp)
+                )
                 else -> Column(Modifier.testTag(listTag), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     rows.forEach { (t, m, click) -> SkillPickerRow(t, m, accent, click) }
                 }
