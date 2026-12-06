@@ -35,7 +35,22 @@ class C1CurriculumRepository(context: Context? = null) : com.example.domain.engi
                 instance ?: C1CurriculumRepository(context).also { instance = it }
             }
     }
-    private val bundle: LoadedRepoBundle by lazy { RepoBundleLoader.load(context) }
+    private val realReadingReplacements: RealReadingReplacementStore by lazy { RealReadingReplacementStore(context) }
+    private val bundle: LoadedRepoBundle by lazy {
+        val loaded = RepoBundleLoader.load(context)
+        // Per-unit hide-AI switch (Track A2): a unit whose reading has a real
+        // human-authored replacement (text + QA'd items) serves it everywhere -
+        // session beats, quiz pool and long-reading player all read content.reading.
+        loaded.copy(units = loaded.units.map { unit ->
+            val r = realReadingReplacements.replacementFor(unit.id) ?: return@map unit
+            unit.copy(content = unit.content.copy(
+                reading = r.text,
+                readingTitle = r.title,
+                readingProvenance = r.provenance,
+                readingQuestions = r.questions
+            ))
+        })
+    }
     private val yearExpansion: LoadedYearExpansion by lazy { YearExpansionLoader.load(context) }
     private val personalizedBundle: PersonalizedLibraryBundle by lazy { PersonalizedLibraryLoader.load(context) }
 
