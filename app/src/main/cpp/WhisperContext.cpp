@@ -227,7 +227,7 @@ std::string WhisperContext::transcribeSamples(
         }
         segment.words.erase(
             std::remove_if(segment.words.begin(), segment.words.end(),
-                [](const Word& word) { return word.empty(); }),
+                [](const Word& word) { return word.text.empty(); }),
             segment.words.end());
         segments.push_back(std::move(segment));
     }
