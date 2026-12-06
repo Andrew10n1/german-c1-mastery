@@ -135,9 +135,8 @@ internal fun ExploreFeedCard(
             else -> com.example.ui.ds.SkillAccent.Lesen
         }
         Box(
-            Modifier.align(Alignment.BottomStart).fillMaxWidth().height(4.dp).background(
-                Brush.horizontalGradient(listOf(formatAccent.bright, formatAccent.glow, Color.Transparent))
-            )
+            // 6 Dec 2026 (worker 3): flat 4dp bar, no gradient smear (reference spec: flat).
+            Modifier.align(Alignment.BottomStart).fillMaxWidth().height(4.dp).background(formatAccent.bright)
         )
         Box(modifier = Modifier.align(Alignment.TopStart).padding(start = 13.dp, top = 13.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {

@@ -28,7 +28,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
-import com.example.ui.ds.pressScale
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -143,19 +142,14 @@ fun BibliothekScreen(
                     style = daylightSerif(16.sp),
                     color = DaylightColors.Ivory.copy(alpha = 0.7f)
                 )
-                // Worker 3 (4 Dec 2026, UNCOMPILED): retry is a white pill with press scale.
-                Box(
-                    modifier = Modifier
-                        .padding(top = DsSpace.md)
-                        .heightIn(min = 52.dp)
-                        .clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
-                        .background(androidx.compose.ui.graphics.Color.White)
-                        .pressScale(onRetry)
-                        .padding(horizontal = 28.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(text = "Neu laden", style = DaylightLabel, color = com.example.ui.ds.Immersive.Ink)
-                }
+                // 6 Dec 2026 (worker 3): the hand-rolled white pill is now an AppButton Primary
+                // (reference spec: AppButton Primary/Secondary/Tertiary only, one primary per view).
+                com.example.ui.ds.AppButton(
+                    text = "Neu laden",
+                    onClick = onRetry,
+                    fullWidth = false,
+                    modifier = Modifier.padding(top = DsSpace.md)
+                )
             }
             return@BibliothekPage
         }
@@ -193,6 +187,14 @@ fun BibliothekScreen(
                 text = "Noch keine gemerkten Texte.",
                 color = DaylightColors.Ivory.copy(alpha = 0.7f),
                 style = daylightSerif(16.sp)
+            )
+            // 6 Dec 2026 (worker 3, audit D8): an empty view offers its next step, never a dead end.
+            Spacer(Modifier.height(8.dp))
+            com.example.ui.ds.AppButton(
+                text = "Zum Lesesaal",
+                onClick = onOpenReadingRoom,
+                style = com.example.ui.ds.AppButtonStyle.Tertiary,
+                fullWidth = false
             )
         }
         if (savedWords.isNotEmpty() && filter == 0) {
