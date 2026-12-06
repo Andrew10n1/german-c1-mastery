@@ -232,9 +232,15 @@ fun CoachHubScreen(
                         DsStateView(
                             kind = DsStateKind.EMPTY,
                             title = "Dein Profil entsteht",
-                            body = "Sobald du Antworten bewertest, zeigt der Coach hier Stärken, Belege und Sicherheit je Fertigkeit."
+                            body = "Sobald du Antworten bewertest, zeigt der Coach hier Stärken, Belege und Sicherheit je Fertigkeit.",
                             // 6 Dec 2026 (worker 3): the placeholder radar (six fake 0.3 values) is
                             // removed. An empty state draws no invented chart; the default glyph leads.
+                            // Item 5: words plus one action - the placement test produces the first
+                            // assessed skills, so it is this empty state's next step (audit D8).
+                            // Distinct from coach_placement_btn ("Einstufungstest starten") below
+                            // (worker 3 flag, 6 Dec 2026): same target, different words.
+                            actionLabel = "Niveau jetzt einschätzen",
+                            onAction = onOpenPlacement
                         )
                     } else {
                         // §47.7: what the coach knows → evidence → confidence → what is being trained.
@@ -426,6 +432,14 @@ fun CoachHubScreen(
                         Text(priority.titleDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
                         Text("WARUM DAS WICHTIG IST", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = com.example.ui.ds.HubAccent.Coach.glow)
                         Text(priority.whyDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                    } else {
+                        // 6 Dec 2026 (worker 3, item 5): no priority yet - say so in words; the
+                        // conversation action below stays the next step (audit D8).
+                        Text(
+                            "Sobald der Coach genug über dich weiß, steht hier deine aktuelle Priorität.",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = palette.textSecondary
+                        )
                     }
                     com.example.ui.ds.ImmersiveButton(text = "Mit meinem Coach sprechen", onClick = onTalkToCoach, tag = "coach_talk_lernplan", accent = com.example.ui.ds.HubAccent.Coach)
                 }

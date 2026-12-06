@@ -612,7 +612,16 @@ fun GermanC1AppRoot(
                             readingPassageWordCount = passage?.wordCount,
                             onStartSpeaking = { openSubScreen(ROUTE_SPEAK) },
                             onStartListening = { openSubScreen(ROUTE_LISTENING) },
-                            onStartReading = { openSubScreen(ROUTE_LESESAAL) },
+                            // rc-7 item 4 (6 Dec 2026, owner feedback): the Lesen band lands
+                            // straight in the activity - first authentic article opens in the
+                            // native reader over the Lesesaal list; closing it lands in the list.
+                            onStartReading = {
+                                openSubScreen(ROUTE_LESESAAL)
+                                com.example.data.resource.GermanLearningResourceDiscovery
+                                    .curatedForExplore(context)
+                                    .firstOrNull()
+                                    ?.let { viewModel.openLessonArticle(it.id) }
+                            },
                             onStartWriting = { openSubScreen(ROUTE_WRITING) },
                             onStartFlashcards = { openSubScreen(ROUTE_FLASHCARDS) },
                             onReviewDue = { openSubScreen(ROUTE_UBEN) },

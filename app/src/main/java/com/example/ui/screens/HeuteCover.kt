@@ -281,13 +281,19 @@ internal fun HeuteCover(
                     overflow = TextOverflow.Ellipsis
                 )
                 Spacer(Modifier.height(8.dp))
-                Text(
-                    text = phrase?.german ?: standfirst ?: headline,
-                    style = daylightSerif(28.sp, lineHeightEm = 1.1f),
-                    color = ivory,
-                    maxLines = 3,
-                    overflow = TextOverflow.Ellipsis
-                )
+                // 6 Dec 2026 (worker 3, item 5): with no phrase or standfirst the cover used to
+                // print the headline a second time as the stage line. The empty cover is the
+                // headline itself (above) plus the one action (below), never a duplicate.
+                val stageLine = phrase?.german ?: standfirst
+                if (stageLine != null) {
+                    Text(
+                        text = stageLine,
+                        style = daylightSerif(28.sp, lineHeightEm = 1.1f),
+                        color = ivory,
+                        maxLines = 3,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
                 Spacer(Modifier.height(12.dp))
                 // 320dp (3 Dec 2026, Instinct, lane I): the label may wrap to two lines instead of
                 // overflowing (RealContentNarrowShotTest.homeFreshNarrowCtaLabelFits); PaletteB tokens only.

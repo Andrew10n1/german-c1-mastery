@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -39,8 +38,6 @@ import androidx.compose.ui.platform.LocalContext
 import com.example.data.library.LibraryCollection
 import com.example.data.library.LibraryCollectionOps
 import com.example.data.library.LibraryCollectionsStore
-import com.example.domain.vocabulary.LibraryWordOrdering
-import com.example.domain.vocabulary.LibraryWordSort
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -178,25 +175,23 @@ fun BibliothekScreen(
         }
 
         if (savedWords.isEmpty() && filter == 0) {
-            Text(
-                text = "Noch keine Wörter. Tippe beim Lesen oder Hören ein Wort an.",
-                color = DaylightColors.Ivory.copy(alpha = 0.7f),
-                style = daylightSerif(16.sp)
+            // 6 Dec 2026 (worker 3, item 5): a designed state - title, one sentence, one action.
+            BibliothekEmptyPanel(
+                title = "Noch keine Wörter",
+                body = "Tippe beim Lesen oder Hören ein Wort an, um es hier zu sammeln.",
+                actionLabel = "Zum Lesesaal",
+                onAction = onOpenReadingRoom,
+                tag = "library_empty_words"
             )
         }
         if (savedResources.isEmpty() && starterResources.isEmpty() && filter == 1) {
-            Text(
-                text = "Noch keine gemerkten Texte.",
-                color = DaylightColors.Ivory.copy(alpha = 0.7f),
-                style = daylightSerif(16.sp)
-            )
-            // 6 Dec 2026 (worker 3, audit D8): an empty view offers its next step, never a dead end.
-            Spacer(Modifier.height(8.dp))
-            com.example.ui.ds.AppButton(
-                text = "Zum Lesesaal",
-                onClick = onOpenReadingRoom,
-                style = com.example.ui.ds.AppButtonStyle.Tertiary,
-                fullWidth = false
+            // 6 Dec 2026 (worker 3, item 5): a designed state - title, one sentence, one action.
+            BibliothekEmptyPanel(
+                title = "Noch keine gemerkten Texte",
+                body = "Merke dir Artikel und Podcasts in Entdecken oder im Lesesaal, dann bleiben sie hier.",
+                actionLabel = "Zum Lesesaal",
+                onAction = onOpenReadingRoom,
+                tag = "library_empty_texts"
             )
         }
         if (savedWords.isNotEmpty() && filter == 0) {
@@ -244,7 +239,13 @@ private fun WordsWall(
             listOf(word.lemma, word.word, word.meaningDe, word.translation, word.contextSentence, word.sourceTitle)
                 .any { it.orEmpty().lowercase().contains(query) }
         }
-        LibraryWordOrdering.sorted(searched, LibraryWordSort.NEWEST)
+        // 6 Dec 2026 (worker 3, item 3): the wall doubles as the review queue - scheduled words
+        // first (earliest review first), the unscheduled rest newest-first. Both keys are real
+        // stored fields (srs_card_state.nextReviewAt, saved_word_senses.createdAt).
+        searched.sortedWith(
+            compareBy<SavedWordReviewItem> { it.nextReviewAt ?: Long.MAX_VALUE }
+                .thenByDescending { it.word.createdAt }
+        )
     }
     val narrowed = wordQuery.isNotBlank()
     Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
@@ -354,6 +355,30 @@ private fun WordEntry(
                 overflow = TextOverflow.Ellipsis
             )
         }
+        // 6 Dec 2026 (worker 3, item 3): real review context on every row - the register when it
+        // says more than "neutral", the collected date and the SRS standing, all stored fields.
+        val wordMeta = buildList {
+            val register = word.registerDe.trim()
+            if (register.isNotEmpty() && !register.equals("neutral", ignoreCase = true)) add(register)
+            if (word.createdAt > 0L) add("Gesammelt am ${libraryShortDate(word.createdAt)}")
+            val reviewAt = item.nextReviewAt
+            if (reviewAt != null) {
+                if (reviewAt <= System.currentTimeMillis()) {
+                    add("Fällig")
+                } else {
+                    add("Wiederholung am ${libraryShortDate(reviewAt)}")
+                }
+            }
+        }
+        if (wordMeta.isNotEmpty()) {
+            Text(
+                text = wordMeta.joinToString(" · ").uppercase(),
+                style = DaylightLabel.copy(letterSpacing = 1.2.sp),
+                color = DaylightColors.Ivory.copy(alpha = 0.6f),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
         Row(
             horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
             verticalAlignment = Alignment.CenterVertically
@@ -382,12 +407,19 @@ private fun SourcesIndex(
     var expanded by rememberSaveable { mutableStateOf(false) }
     var sourceQuery by rememberSaveable { mutableStateOf("") }
     val filteredResources = remember(resources, sourceQuery) {
-        val inCollection = resources
         val query = sourceQuery.trim().lowercase()
-        if (query.isBlank()) inCollection else inCollection.filter { resource ->
+        val searched = if (query.isBlank()) resources else resources.filter { resource ->
             listOf(resource.title, resource.sourceName, libraryFormatLabel(resource.format))
                 .any { it.lowercase().contains(query) }
         }
+        // 6 Dec 2026 (worker 3, item 3): grouped by format when the shelf holds more than one
+        // (stable sort keeps each group's inner order), newest publication first inside -
+        // publishedAt is an ISO date or datetime string and sorts lexicographically; undated
+        // entries sink to the end of their group.
+        val byDate = searched.sortedByDescending { resource ->
+            resource.publishedAt?.takeIf { date -> date.isNotBlank() }
+        }
+        if (byDate.map { it.format }.distinct().size > 1) byDate.sortedBy { it.format.ordinal } else byDate
     }
     Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
         Text(
@@ -408,7 +440,21 @@ private fun SourcesIndex(
                 supportingText = { Text("${filteredResources.size} von ${resources.size}") }
             )
         }
-        (if (expanded || sourceQuery.isNotBlank()) filteredResources else filteredResources.take(10)).forEachIndexed { index, resource ->
+        val visibleResources = if (expanded || sourceQuery.isNotBlank()) filteredResources else filteredResources.take(10)
+        // 6 Dec 2026 (worker 3, item 3): a small caps header per format group when the shelf
+        // mixes formats; a single-format shelf stays one flat numbered index.
+        val showFormatGroups = visibleResources.map { it.format }.distinct().size > 1
+        var lastGroupFormat: GermanResourceFormat? = null
+        visibleResources.forEachIndexed { index, resource ->
+            if (showFormatGroups && resource.format != lastGroupFormat) {
+                lastGroupFormat = resource.format
+                Text(
+                    text = libraryFormatLabel(resource.format).uppercase(),
+                    style = DaylightLabel,
+                    color = DaylightColors.Ivory.copy(alpha = 0.8f),
+                    modifier = Modifier.padding(top = DsSpace.sm)
+                )
+            }
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -433,11 +479,29 @@ private fun SourcesIndex(
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis
                     )
+                    // 6 Dec 2026 (worker 3, item 3): format (when not already the group header),
+                    // source and the real publish date on the meta line; the stored summary
+                    // carries the row's context.
+                    val sourceMeta = buildList {
+                        if (!showFormatGroups) add(libraryFormatLabel(resource.format))
+                        if (resource.sourceName.isNotBlank()) add(resource.sourceName)
+                        resource.publishedAt?.takeIf { it.isNotBlank() }?.let { add(libraryPublishedLabel(it)) }
+                    }
                     Text(
-                        text = "${libraryFormatLabel(resource.format)} · ${resource.sourceName}".uppercase(),
+                        text = sourceMeta.joinToString(" · ").uppercase(),
                         style = DaylightLabel,
                         color = DaylightColors.Ivory.copy(alpha = 0.7f)
                     )
+                    if (resource.summaryDe.isNotBlank()) {
+                        Text(
+                            text = resource.summaryDe,
+                            style = daylightSerif(16.sp),
+                            color = DaylightColors.Ivory.copy(alpha = 0.7f),
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.padding(top = 4.dp)
+                        )
+                    }
                 }
             }
         }
@@ -464,6 +528,58 @@ private fun SourcesIndex(
             modifier = Modifier.padding(top = DsSpace.md)
         )
     }
+}
+
+/** Designed partial empty state (6 Dec 2026, worker 3, item 5): title, one sentence, one action. */
+@Composable
+private fun BibliothekEmptyPanel(
+    title: String,
+    body: String,
+    actionLabel: String,
+    onAction: () -> Unit,
+    tag: String
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
+            .background(com.example.ui.ds.Immersive.Glass)
+            .padding(DsSpace.xl)
+            .testTag(tag),
+        verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
+    ) {
+        Text(
+            text = title,
+            style = daylightSerif(22.sp),
+            color = DaylightColors.Ivory
+        )
+        Text(
+            text = body,
+            style = daylightSerif(16.sp),
+            color = DaylightColors.Ivory.copy(alpha = 0.7f)
+        )
+        com.example.ui.ds.AppButton(
+            text = actionLabel,
+            onClick = onAction,
+            style = com.example.ui.ds.AppButtonStyle.Tertiary,
+            fullWidth = false,
+            modifier = Modifier.padding(top = DsSpace.xs)
+        )
+    }
+}
+
+/** Short German date for library rows (6 Dec 2026, worker 3, item 3), e.g. "6.12.2026". */
+internal fun libraryShortDate(epochMillis: Long): String =
+    java.time.Instant.ofEpochMilli(epochMillis)
+        .atZone(java.time.ZoneId.systemDefault())
+        .toLocalDate()
+        .format(java.time.format.DateTimeFormatter.ofPattern("d.M.yyyy"))
+
+/** "28.11.2026" from an ISO date or datetime string; the raw string when it is not ISO. */
+internal fun libraryPublishedLabel(publishedAt: String): String {
+    val date = runCatching { java.time.OffsetDateTime.parse(publishedAt).toLocalDate() }.getOrNull()
+        ?: runCatching { java.time.LocalDate.parse(publishedAt) }.getOrNull()
+    return date?.format(java.time.format.DateTimeFormatter.ofPattern("d.M.yyyy")) ?: publishedAt
 }
 
 @Composable
@@ -530,6 +646,9 @@ private fun BibliothekFilterChips(selected: Int, onSelect: (Int) -> Unit) {
             val ink = if (on) PaletteB.AccentVioletLight else PaletteB.TextPrimary
             Box(
                 modifier = Modifier
+                    // 6 Dec 2026 (worker 3, item 6): equal-width segments - the filter reads as one
+                    // control and cannot overflow its row at any width (320dp included).
+                    .weight(1f)
                     .clip(RoundedCornerShape(12.dp))
                     .background(fill)
                     .heightIn(min = 46.dp)
@@ -559,7 +678,11 @@ private fun BibliothekFilterChips(selected: Int, onSelect: (Int) -> Unit) {
 private fun BibliothekHero(summary: String, onOpenReadingRoom: () -> Unit) {
     // Scene band on top, text below it: the shelf scene never sits under the headline.
     val ivory = DaylightColors.Ivory
-    val heroSize = with(androidx.compose.ui.platform.LocalDensity.current) { 46.dp.toSp() }
+    // 6 Dec 2026 (worker 3, item 6): "Fundstücke" is ten glyphs; like the Heute masthead the
+    // word scales down on narrow phones instead of clipping its last letter at 320dp.
+    val heroSize = with(androidx.compose.ui.platform.LocalDensity.current) {
+        minOf(46.dp, (androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp * 0.14f).dp).toSp()
+    }
     Column(
         modifier = Modifier.fillMaxWidth().padding(bottom = 6.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
