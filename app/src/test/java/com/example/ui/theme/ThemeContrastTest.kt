@@ -59,6 +59,12 @@ class ThemeContrastTest {
         assertContrast("goldAccent on cardSurface", palette.goldAccent, base, 4.5)
         assertContrast("tertiaryAccent on cardSurface", palette.tertiaryAccent, base, 4.5)
         assertContrast("warningRed on cardSurface", palette.warningRed, base, 4.5)
+        // 6 Dec 2026 (Berlin, Instinct): Antique Gold is pinned as the fixed semantic
+        // highlight (streaks, mastery, achievements — Main ruling; not a selectable accent,
+        // the 2 Dec accent retirement stands). These assertions keep its allowed uses AA-safe.
+        assertContrast("achievementGold on cardSurface", com.example.ui.ds.PaletteB.AchievementGold, base, 4.5)
+        assertContrast("achievementGold on canvasBg", com.example.ui.ds.PaletteB.AchievementGold, palette.canvasBg, 4.5)
+        assertContrast("ink on achievementGold", com.example.ui.ds.PaletteB.BgBase, com.example.ui.ds.PaletteB.AchievementGold, 4.5)
         assertContrast("imprintStageText on stage", palette.imprintStageText, palette.imprintStageBg, 4.5)
         assertContrast("imprintStageSubtext on stage", palette.imprintStageSubtext, palette.imprintStageBg, 4.5)
     }

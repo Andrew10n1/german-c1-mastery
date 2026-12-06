@@ -105,7 +105,9 @@ class TodayWidgetProvider : AppWidgetProvider() {
                 ((done.toFloat() / total) * segments.size).toInt().coerceIn(0, segments.size)
             } else 0
             segments.forEachIndexed { index, segId ->
-                setInt(segId, "setBackgroundColor", if (index < filled) 0xFFE8A33D.toInt() else 0x33E8A33D.toInt())
+                // 6 Dec 2026 (Berlin, Instinct): session progress renders violet (palette B, the governing
+                // accent) — the stale amber #E8A33D predates the 3 Dec violet direction.
+                setInt(segId, "setBackgroundColor", if (index < filled) 0xFF8B5CF6.toInt() else 0x338B5CF6.toInt())
             }
         }
     }

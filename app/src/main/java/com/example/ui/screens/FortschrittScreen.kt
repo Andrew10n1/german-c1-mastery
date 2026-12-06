@@ -864,12 +864,14 @@ private fun FortschrittHero(
                                 ) + if (done) ": gelernt" else ": noch offen"
                             }
                             .clip(androidx.compose.foundation.shape.CircleShape)
-                            // Audit 2 #25: filled circles, no dashed ghosts. Open = charcoal, done = ivory,
-                            // today = violet.
+                            // Audit 2 #25: filled circles, no dashed ghosts. Open = charcoal, today = violet.
+                            // 6 Dec 2026 (Berlin, Instinct, Main ruling): done = Antique Gold
+                            // (PaletteB.AchievementGold) — learned days are the achievement moment
+                            // gold is reserved for; not a selectable accent, violet still governs.
                             .background(
                                 when {
                                     offset == 0 -> com.example.ui.ds.PaletteB.AccentVioletLight
-                                    done -> com.example.ui.ds.DaylightColors.Ivory
+                                    done -> com.example.ui.ds.PaletteB.AchievementGold
                                     else -> com.example.ui.ds.PaletteB.ElevatedSurface
                                 }
                             ),
