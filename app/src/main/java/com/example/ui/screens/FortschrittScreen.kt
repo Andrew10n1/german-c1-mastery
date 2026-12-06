@@ -142,8 +142,8 @@ fun FortschrittScreen(
             learningObservations = learningObservations,
             title = "Wo du gerade stehst.",
             subtitle = if (proficiencyProfile.validScoredSkillCount == 0)
-                "Noch keine bewerteten Antworten. Die Werte sind Startannahmen, kein Nachweis."
-            else "Dein echtes Niveau aus bewerteten Antworten."
+                "Noch keine bewerteten Antworten."
+            else "Aus deinen bewerteten Antworten."
         )
 
         // Insights from real evidence: what improved, where it still hurts, one concrete next step.
@@ -205,7 +205,7 @@ fun FortschrittScreen(
             learningInsights?.insufficientData == true -> com.example.ui.ds.DsStateView(
                 kind = com.example.ui.ds.DsStateKind.EMPTY,
                 title = "Noch kein Lernmuster",
-                body = "Noch nicht genug bewertete Aufgaben für ein ehrliches Muster — bitte weitere Sitzungen abschließen.",
+                body = "Schließe weitere Einheiten ab.",
                 modifier = Modifier.testTag("fortschritt_insights_empty")
             )
             else -> {}
@@ -244,8 +244,7 @@ fun FortschrittScreen(
                 CurriculumCoverageMeter(coverage = coverage)
                 Spacer(modifier = Modifier.height(DsSpace.sm))
                 Text(
-                    text = "${coverage.grammarCoverage.size} Grammatikthemen und ${coverage.functionCoverage.size} " +
-                        "Jede Sprachhandlung zeigt, was du konkret kannst.",
+                    text = "${coverage.grammarCoverage.size} Grammatikthemen, ${coverage.functionCoverage.size} Sprachhandlungen",
                     style = MaterialTheme.typography.bodySmall,
                     color = palette.textSecondary
                 )
@@ -294,7 +293,7 @@ fun FortschrittScreen(
                     )
                 } else {
                     Text(
-                        text = "Alle ${coverage.mappings.size} Einheiten mit ihren Kann-Beschreibungen stehen im Lehrplan.",
+                        text = "${coverage.mappings.size} Einheiten im Lehrplan",
                         style = MaterialTheme.typography.bodySmall,
                         color = palette.textSecondary
                     )
@@ -306,7 +305,7 @@ fun FortschrittScreen(
             GlassPanel {
                 DsSectionHeader(title = "Lehrplan-Abdeckung")
                 Text(
-                    text = "Die Lehrplan-Abdeckung erscheint, sobald sie bereit ist.",
+                    text = "Noch nicht geladen.",
                     style = MaterialTheme.typography.bodySmall,
                     color = palette.textSecondary
                 )
@@ -332,7 +331,7 @@ fun FortschrittScreen(
             GlassPanel {
                 DsSectionHeader(title = "Dein Niveau")
                 Text(
-                    text = "Sobald dein Coach erste Antworten bewertet hat, erscheint hier dein echtes C1-Profil.",
+                    text = "Erscheint nach den ersten bewerteten Antworten.",
                     style = MaterialTheme.typography.bodySmall,
                     color = palette.textSecondary
                 )
@@ -463,7 +462,7 @@ fun FortschrittScreen(
         GlassPanel(onClick = onOpenRoadmap) {
             DsSectionHeader(title = "Lernpfad")
             Text(
-                text = "Deine Roadmap: alle Stufen und Units im Überblick.",
+                text = "Alle Stufen im Überblick",
                 style = MaterialTheme.typography.bodySmall,
                 color = palette.textSecondary
             )
@@ -494,7 +493,7 @@ private fun EvidenceInsightsSection(
             GlassPanel(modifier = Modifier.testTag("fortschritt_evidence_empty")) {
                 DsSectionHeader(title = "Deine Auswertung")
                 Text(
-                    "Noch zu wenig bewertete Antworten. Schließe eine Einheit ab, dann siehst du hier, was besser wird und was noch hakt.",
+                    "Schließe eine Einheit ab, dann siehst du hier deine Auswertung.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = palette.textSecondary
                 )
