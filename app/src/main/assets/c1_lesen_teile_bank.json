@@ -960,7 +960,7 @@
     "Wegfallende Parkplätze könnten durch Ersatz in Nebenstraßen ausgeglichen werden.",
     "Getrennte Radwege senken schwere Unfälle, lösen aber nicht alle Probleme an Kreuzungen.",
     "Sichere Radwege sind für den Sprecher die Voraussetzung, aufs Auto zu verzichten.",
-    "Radwege sollten aus dem Straßenverkehr ganz herausgenommen werden."
+    "Mehr Radwege lösen das Parkplatzproblem in den Innenstädten von selbst."
    ],
    "questions": [
     {
@@ -1003,7 +1003,7 @@
     "Der Sprecher fordert eine durchgehende Finanzierung, um sich auf die Forschung zu konzentrieren.",
     "Regelmäßiger Austausch und früh verfügbare Betreuer sollen Isolation verringern.",
     "Qualität geht vor Dauer, aber Betreuung soll verbindlich sein.",
-    "Promotionen sollten nur noch in Unternehmen stattfinden."
+    "Eine Promotion lohnt sich vor allem wegen des späteren Gehalts."
    ],
    "questions": [
     {
@@ -1160,9 +1160,9 @@
    "passageDe": "In vielen Regionen gibt es nur noch eine Tageszeitung, und manche Landkreise haben gar keine eigene Redaktion mehr. Das hat Folgen für die Demokratie, denn wer über Gemeinderat und Schulbau berichtet, macht Entscheidungen überhaupt erst sichtbar. [1] Studien aus anderen Ländern zeigen, dass die Wahlbeteiligung dort sinkt, wo lokale Berichte wegfallen. [2] Als Antwort probieren Verlage neue Modelle aus, zum Beispiel Bezahlschranken für Online-Artikel und Newsletter für einzelne Stadtteile. Leser sind aber nur begrenzt bereit, für Nachrichten zu zahlen, die sie anderswo kostenlos finden. [3] Stiftungen und öffentliche Fördermittel gelten als Möglichkeit, doch sie bergen die Gefahr, dass Medien von ihren Geldgebern abhängig werden. Journalistenverbände fordern deshalb klare Regeln, die Unabhängigkeit sichern und zugleich Vielfalt fördern. Einige Fachleute raten außerdem, lokale Berichte stärker mit anderen Angeboten wie Bürgerportalen oder Bibliotheken zu verbinden, um mehr Menschen zu erreichen. Bis solche Regeln beschlossen sind, bleibt die Lage in vielen Regionen angespannt, und es hängt stark vom Engagement einzelner Redaktionen ab, ob lokale Themen überhaupt noch aufgegriffen werden.",
    "pool": [
     "Wirtschaftlich tragen sich solche Angebote bislang nur in wenigen Fällen.",
-    "Die meisten Leser wollen nur noch Fernsehen.",
+    "Viele Leser informieren sich inzwischen vor allem über soziale Netzwerke.",
     "Auch das Vertrauen in Institutionen scheint darunter zu leiden.",
-    "Große Zeitungen haben ihre Auflage verdoppelt.",
+    "Regionale Abonnements gelten als stabilstes Erlösmodell der Verlage.",
     "Fehlt diese Beobachtung, bleiben viele Vorgänge im Rathaus unbemerkt."
    ],
    "questions": [
@@ -1438,7 +1438,7 @@
    "pool": [
     "Kinos haben schon immer Popcorn verkauft.",
     "Dieser Effekt lässt sich im Wohnzimmer nicht nachbilden.",
-    "Netflix wurde in Deutschland gegründet.",
+    "Streamingdienste produzieren inzwischen auch eigene Filme in Deutschland.",
     "Dadurch sinken die Besucherzahlen vor allem bei Blockbustern.",
     "Diese Mischung zieht ein Publikum an, das gezielt nach Besonderem sucht."
    ],
@@ -1477,7 +1477,7 @@
     "Dadurch sollen Doppeluntersuchungen und gefährliche Wechselwirkungen vermieden werden.",
     "Solche technischen Probleme verzögern den Start in der Breite.",
     "Zwang zur Nutzung besteht allerdings nicht.",
-    "Die Akte wurde schon vor dreißig Jahren eingeführt."
+    "Nur wenige Krankenhäuser sind bislang an die Akte angeschlossen."
    ],
    "questions": [
     {
@@ -1753,7 +1753,7 @@
     "Der Sprecher verlangt vor allem klare Kennzeichnung.",
     "Der Sprecher sieht Chancen, fürchtet aber Abhängigkeit von einem Konzern.",
     "Der Sprecher fordert Produktprüfung statt pauschaler Verbote.",
-    "Der Sprecher will alle Kontrollen abschaffen.",
+    "Der Sprecher hält Gentechnik in der Landwirtschaft grundsätzlich für überflüssig.",
     "Der Sprecher verlangt Vorsorge und langfristige Studien."
    ],
    "questions": [
@@ -1793,7 +1793,7 @@
    "instructionDe": "Lesen Sie die Texte A bis D. Welche Aussage passt zu welchem Text? Eine Aussage bleibt übrig.",
    "passageDe": "Text A: Ich bin zweiundsechzig und arbeite gern, doch mein Rücken macht mir zu schaffen. Ich würde mir ein Modell wünschen, bei dem ich schrittweise weniger arbeite, ohne dass meine Rente viel niedriger ausfällt. Ein abrupter Wechsel wäre für mich zu hart. Mit meinen Kollegen verstehe ich mich bestens.\n\nText B: Ich bin Personalleiterin und sehe, wie viel Erfahrung uns verloren geht, wenn Ältere früh gehen. Viele würden länger bleiben, wenn die Arbeitszeit flexibler wäre und sie jüngere Kollegen anleiten könnten. Das nützt dem Wissenstransfer im Betrieb und gibt den Älteren eine Aufgabe.\n\nText C: Ich bin Ökonom und halte die Debatte für verkürzt. Wenn die Bevölkerung altert, müssen Menschen im Schnitt länger arbeiten, sonst ist die Rente nicht zu finanzieren. Das gilt allerdings nicht für körperlich schwere Berufe, für die es Ausnahmen geben muss.\n\nText D: Ich bin Gewerkschafter und lehne eine pauschale Anhebung des Rentenalters ab. Wer jahrzehntelang auf dem Bau gearbeitet hat, kann nicht mit siebzig noch Dachziegel tragen. Statt Zwang brauchen wir bessere Arbeitsbedingungen und echte Wahlmöglichkeiten. Mit den Arbeitgebern verhandeln wir darüber seit Monaten.",
    "pool": [
-    "Der Sprecher will das Rentenalter auf fünfzig senken.",
+    "Der Sprecher fordert, dass ältere Beschäftigte bei Neueinstellungen bevorzugt werden.",
     "Der Sprecher wünscht sich einen gleitenden Übergang in den Ruhestand.",
     "Der Sprecher hält längere Arbeit für notwendig, aber mit Ausnahmen.",
     "Der Sprecher lehnt eine pauschale Anhebung des Rentenalters ab.",
@@ -1837,7 +1837,7 @@
    "passageDe": "Text A: Ich leite ein kleines Unternehmen und habe die Vier-Tage-Woche testweise eingeführt. Die Produktivität blieb gleich, und die Krankheitstage gingen zurück. Allerdings müssen Kunden weiterhin an allen Werktagen erreichbar sein, was die Planung kompliziert macht. Ich empfehle anderen Betrieben, zuerst klein zu beginnen.\n\nText B: Ich arbeite im Pflegedienst und kann mir eine Vier-Tage-Woche kaum vorstellen. Unsere Patienten brauchen uns jeden Tag, und wir sind ohnehin zu wenige. Eine kürzere Arbeitszeit ohne mehr Personal würde die Last für die Kollegen nur erhöhen.\n\nText C: Ich bin Arbeitsmarktforscherin und sehe in der Debatte vor allem eine Frage der Branche. In Büros mit digitalen Abläufen lässt sich die Zeit leichter verdichten als in der Produktion. Entscheidend ist, ob Arbeit tatsächlich effizienter wird oder nur an weniger Tagen mehr Stunden anfallen.\n\nText D: Ich bin Arbeitgebervertreter und halte eine gesetzliche Vorgabe für falsch. Jede Branche hat andere Bedingungen, und Betriebe sollten selbst entscheiden. Eine pauschale Regel würde vor allem kleine Unternehmen belasten, die Ausfälle nicht ausgleichen können.",
    "pool": [
     "Der Sprecher macht den Erfolg von Branche und Effizienz abhängig.",
-    "Der Sprecher will die Wochenarbeitszeit auf sechzig Stunden erhöhen.",
+    "Der Sprecher hält eine Vier-Tage-Woche nur bei vollem Lohnausgleich für vertretbar.",
     "Der Sprecher sieht die Umsetzung wegen Personalmangels als schwierig.",
     "Der Sprecher lehnt eine gesetzliche Vorgabe ab.",
     "Der Sprecher hat gute Erfahrungen gemacht und rät zu kleinen Anfängen."
@@ -1882,7 +1882,7 @@
     "Diese Frage ist bislang rechtlich kaum geregelt.",
     "Das spart nicht nur Ressourcen, sondern schont auch das Grundwasser.",
     "Die Anschaffung rechnet sich oft erst nach mehreren Jahren.",
-    "Die meisten Landwirte lehnen jede Technik ab.",
+    "Viele Betriebe warten zunächst Erfahrungen aus anderen Regionen ab.",
     "Sensoren wurden zuerst im Weinbau eingesetzt."
    ],
    "questions": [
@@ -1916,10 +1916,10 @@
    "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
    "passageDe": "Immer mehr Menschen versuchen, ihre Zeit am Bildschirm bewusst zu begrenzen. Manche legen das Telefon abends in eine Schublade, andere nutzen Apps, die den Zugriff auf bestimmte Seiten sperren. [1] Eine Studie zeigt, dass schon eine Woche mit weniger Bildschirmzeit Schlaf und Stimmung verbessern kann. Allerdings fällt der Verzicht vielen schwer, weil Arbeit und Privatleben oft über dieselben Geräte laufen. [2] Psychologen empfehlen daher, feste Zeiten zu vereinbaren und diese auch gegenüber Kollegen und Familie klar anzukündigen. Wichtig sei, den Verzicht nicht als Strafe zu erleben, sondern als Gewinn an freier Zeit. [3] Manche Teilnehmer berichten, dass sie in den ersten Tagen unruhig waren und erst danach die Vorteile gespürt haben. Experten betonen, dass es nicht um einen vollständigen Verzicht geht, sondern darum, bewusster zu entscheiden, wann ein Gerät nützlich ist und wann es nur ablenkt. Einige Unternehmen bieten ihren Beschäftigten inzwischen sogar Kurse an, in denen der bewusste Umgang mit digitalen Geräten geübt wird, und berichten von weniger Stress im Arbeitsalltag.",
    "pool": [
-    "Schlaf ist für die Gesundheit unwichtig.",
+    "Viele Teilnehmende greifen nach einigen Wochen wieder zu alten Gewohnheiten.",
     "Das Ergebnis überrascht viele Teilnehmende.",
     "Dieser Effekt zeigte sich allerdings nicht bei allen gleichermaßen.",
-    "Bildschirme wurden in Deutschland verboten.",
+    "Die Gerätehersteller werben inzwischen mit besonders ruhigen Bildschirmen.",
     "Hier hilft es, Regeln für sich selbst zu entwickeln."
    ],
    "questions": [
@@ -1954,9 +1954,9 @@
    "passageDe": "Genossenschaften erleben eine Renaissance: In Städten entstehen Wohnprojekte, auf dem Land übernehmen Bürger gemeinsam Dorfläden. Jedes Mitglied hat unabhängig vom eingezahlten Betrag eine Stimme, was Entscheidungen demokratischer macht. [1] Befürworter sehen darin ein Gegenmodell zu Unternehmen, die vor allem auf kurzfristigen Gewinn ausgerichtet sind. Skeptiker verweisen darauf, dass Entscheidungen oft lange dauern und dass die Mitglieder nicht immer das nötige Fachwissen mitbringen. [2] Erfolgreiche Genossenschaften setzen deshalb auf angestellte Fachleute für das Tagesgeschäft und lassen die Mitglieder über Grundsatzfragen abstimmen. Auch bei der Finanzierung gibt es Hürden, denn Banken verlangen häufig höhere Sicherheiten. [3] Förderprogramme der Länder sollen helfen, diese Lücke zu schließen, indem sie Bürgschaften übernehmen. Ob das Modell auch in großen Branchen eine Chance hat, bleibt offen, doch die Zahl der Neugründungen steigt seit Jahren. Gleichzeitig wächst das Interesse junger Gründer, die nach Alternativen zu klassischen Unternehmensformen suchen und dabei bewusst auf Mitbestimmung setzen. Politiker aller Parteien loben das Engagement, streiten aber noch darüber, wie viel öffentliche Unterstützung dafür angemessen ist.",
    "pool": [
     "Gerade neue Projekte haben es daher schwer, Kredite zu bekommen.",
-    "Alle Mitglieder erhalten den gleichen Lohn.",
+    "Die Mitgliederversammlung wählt jedes Jahr einen neuen Vorstand.",
     "Dieses Problem lässt sich teilweise lösen, wenn Aufgaben klar verteilt werden.",
-    "Genossenschaften sind in Deutschland verboten.",
+    "Auch kleine Genossenschaften müssen sich regelmäßig prüfen lassen.",
     "Auch die Gewinne bleiben in der Regel vor Ort und stärken so die lokale Wirtschaft."
    ],
    "questions": [
@@ -1964,7 +1964,7 @@
      "id": "lesen_t2_satz_13_q1",
      "stemDe": "Lücke 1",
      "correctIndex": 4,
-     "explanationDe": "Der Satz ergänzt einen weiteren Vorteil des Modells (Gewinne bleiben vor Ort) und leitet zur Einschätzung der Befürworter über. Der Satz über das Verbot widerspricht dem Text."
+     "explanationDe": "Der Satz ergänzt einen weiteren Vorteil des Modells (Gewinne bleiben vor Ort) und leitet zur Einschätzung der Befürworter über. Die übrigen Sätze passen in keine Lücke."
     },
     {
      "id": "lesen_t2_satz_13_q2",
