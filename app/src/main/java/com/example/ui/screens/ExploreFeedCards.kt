@@ -152,13 +152,28 @@ internal fun ExploreFeedCard(
                 .fillMaxWidth()
                 .padding(start = 16.dp, end = 16.dp, bottom = 12.dp)
         ) {
+            val summary = resource.summaryDe.trim()
             Text(
                 text = resource.title,
                 style = daylightSerif(titleSize, italic = true),
                 color = ivory,
-                maxLines = 3,
+                // 6 Dec 2026 (worker 2): room for the real preview below — the
+                // title yields its third line only while a summary exists.
+                maxLines = if (summary.isEmpty()) 3 else 2,
                 overflow = TextOverflow.Ellipsis
             )
+            // 6 Dec 2026 (worker 2, owner audit): the card's preview is the
+            // source's own summaryDe — real resource metadata, never invented.
+            if (summary.isNotEmpty()) {
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    text = summary,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = ivory.copy(alpha = 0.9f),
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
             Spacer(Modifier.height(6.dp))
             Text(
                 text = feedCardMeta(resource),
@@ -211,8 +226,9 @@ private fun feedCardFormatLabel(format: GermanResourceFormat): String = when (fo
     else -> "Artikel"
 }
 
-/** FORMAT · real length: "ARTIKEL · 6 MIN LESEN", "VIDEO · 4:20", "PODCAST · 18 MIN". A length is shown only
- *  when the resource carries one (durationSeconds / wordCount); never estimated from the summary. */
+/** QUELLE · FORMAT · real length: "DW · ARTIKEL · 6 MIN LESEN", "ZDF · VIDEO · 4:20". The publisher is the
+ *  resource's own sourceName; a length is shown only when the resource carries one (durationSeconds /
+ *  wordCount); never estimated from the summary. */
 private fun feedCardMeta(resource: GermanLearningResource): String {
     val label = feedCardFormatLabel(resource.format)
     val seconds = resource.durationSeconds?.takeIf { it > 0 }
@@ -222,7 +238,10 @@ private fun feedCardMeta(resource: GermanLearningResource): String {
         GermanResourceFormat.PODCAST -> seconds?.let { "${maxOf(1, (it + 30) / 60)} Min" }
         else -> words?.let { "${maxOf(1, (it + 199) / 200)} Min Lesen" }
     }
-    return (listOf(listOfNotNull(label, length).joinToString(" · ").uppercase(), exploreTrustLine(resource).uppercase()))
+    // 6 Dec 2026 (worker 2, owner audit): the publisher leads — "DW · ARTIKEL · 6 MIN
+    // LESEN". The trust line keeps its own pinned shape (ExploreDiscoveryTest).
+    val source = resource.sourceName.takeIf { it.isNotBlank() }
+    return (listOf(listOfNotNull(source, label, length).joinToString(" · ").uppercase(), exploreTrustLine(resource).uppercase()))
         .filter { it.isNotBlank() }.joinToString("\n")
 }
 
