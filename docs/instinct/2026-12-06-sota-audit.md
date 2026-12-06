@@ -38,12 +38,14 @@ P0-2 SPRACHBAUSTEINE: no telc-style grammar/lexis cloze bank (22-gap MC on a
 compact C1 text) exists anywhere in the banks. High exam value, fits the real-text
 rule (cloze on real texts, model-drafted gaps labelled). Slice: new bank +
 Ueben tile, provenance like the lift.
-P0-3 FSRS SCHEDULING DORMANT: SrsSchedulingConfig(useFsrs=false) default and
-AppModule never overrides -> production still schedules on the legacy model while
-the repo carries FSRS code and the public benchmark advantage. Interacts with the
-standing stop "no on-device FSRS fitting": enabling FSRS *scheduling* with fixed
-default weights is not fitting. Decision recorded below; slice: enable scheduling
-with default weights behind the existing config, document honestly.
+P0-3 STRUCK (6 Dec 2026, Instinct, verified against main @ 58c04887): initial
+draft claimed FSRS scheduling was dormant. Live code disproves it:
+VocabularySrsRollout.FSRS_ROLLOUT_PERCENT = 100 since 3 Dec 2026 (owner
+decision), MainViewModel wires useFsrs from the cohort key, so all installs
+already schedule vocabulary/pronunciation reviews with FSRS at targetRetention
+0.90 with fixed default weights (no on-device fitting - standing stop
+respected); the legacy custom curve survives only as the useFsrs=false fallback
+and migration tests cover the switch. Not a gap; no slice.
 P0-4 LIFT COMPLETION: 46-unit item lift in flight (6/46 at writing) - the single
 largest content-quality gap (template items -> real-text items, repo QA bars).
 P1-5 WRITING FEEDBACK DEPTH: 40 Schreiben tasks exist; feedback is rubric-based
@@ -66,10 +68,8 @@ the hidden-bug list; rc_walk + RC smoke now gate the basics (emulator PASS on
 c4d8859b, 6 Dec).
 
 ## Decisions taken (owner-delegated, 6 Dec 2026, Berlin, Instinct)
-D1: FSRS scheduling ON with fixed published default weights, no on-device fitting
-(standing stop kept). Reason: legacy scheduling is measurably worse in public
-benchmarks; the no-fitting stop protects compute/privacy, not the algorithm swap.
-Implemented as config default change + docs; revert = one-line config.
+D1: WITHDRAWN (same check): the proposed FSRS enablement was already shipped
+3 Dec 2026 per owner decision (rollout 100%). Record kept for audit trail.
 D2: Exam fidelity targets the 2024 modular Goethe format (4 Teile Lesen/Hoeren),
 labelled "Goethe-Aufbau, modular ab 2024"; telc Sprachbausteine added as a
 separate labelled bank. No fake "official" claims anywhere - mocks stay
