@@ -130,6 +130,11 @@ def walk_exams(prefix):
             # Section rows are info only (not clickable); only "Prüfung starten" navigates.
             if open_tile(prefix, 'Prüfung'):
                 xml = dump('%s_exam_start' % prefix)
+                for _sw in range(5):
+                    if any(l.strip().startswith('Prüfung starten') for l in labels(xml)):
+                        break
+                    sh('adb shell input swipe 540 1800 540 700 400', 20); time.sleep(1.5)
+                    xml = dump('%s_exam_start_%d' % (prefix, _sw))
                 if tap(xml, ['Prüfung starten'], ymin=300):
                     time.sleep(7)
                     for step_i in range(24):
