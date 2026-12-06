@@ -12,9 +12,13 @@ import org.json.JSONObject
  *
  * A unit's AI reading is replaced exactly when a REAL human-authored text WITH
  * comprehension items exists in c1_real_readings_pilot.json (later the full
- * track-A2 item files). Text-only entries do NOT flip a unit: a real text without
- * exam-style questions is not a replacement yet (owner's quality bar). Loaders fail
- * closed: a missing/broken file flips nothing.
+ * track-A2 item files) AND the entry passes the same QA bars
+ * C1ContentExpansionIntegrityTest enforces on the pool: 600..900 words, at least
+ * three four-option items, option-length spread within 1.8x, and the longest
+ * option correct in at most a third of the items. Text-only entries and
+ * below-bar entries do NOT flip a unit (owner directive via Main, 6 Dec 2026:
+ * no flips until a stronger generation + rubric review lifts the items).
+ * Loaders fail closed: a missing/broken file flips nothing.
  */
 class RealReadingReplacementStore(private val context: Context?) {
 
@@ -46,10 +50,15 @@ class RealReadingReplacementStore(private val context: Context?) {
                 prov?.optString("retrievedAt")?.takeIf { it.isNotBlank() }?.let { append(" · abgerufen $it") }
             }
             val unitId = u.optString("unitId")
-            if (unitId.isNotBlank() && p.getString("text").isNotBlank()) {
+            val text = p.getString("text")
+            if (unitId.isNotBlank() && text.isNotBlank()) {
+                if (!passesQualityBar(text, tasks)) {
+                    Log.w(TAG, "real reading for $unitId held back: below QA bar")
+                    continue
+                }
                 out[unitId] = Replacement(
                     title = p.optString("title"),
-                    text = p.getString("text"),
+                    text = text,
                     provenance = provenance,
                     questions = tasks
                 )
@@ -59,6 +68,25 @@ class RealReadingReplacementStore(private val context: Context?) {
     }.getOrElse {
         Log.w(TAG, "real reading replacements unavailable, flipping nothing: ${it.message}")
         emptyMap()
+    }
+
+    /**
+     * The per-unit mirror of the pool-wide bars in C1ContentExpansionIntegrityTest.
+     * A flipped unit must satisfy them alone so the global invariants (answer-position
+     * balance, longest-option leakage) cannot be broken by a single replacement.
+     */
+    private fun passesQualityBar(text: String, tasks: List<ReadingComprehensionTask>): Boolean {
+        val words = text.split(Regex("\\s+")).count { it.isNotBlank() }
+        if (words !in 600..900) return false
+        if (tasks.size < 3) return false
+        var correctIsLongest = 0
+        for (t in tasks) {
+            if (t.options.size != 4) return false
+            val lengths = t.options.map { it.length }
+            if (lengths.max() > 1.8 * lengths.min()) return false
+            if (t.options[t.correctIndex].length == lengths.max()) correctIsLongest++
+        }
+        return correctIsLongest * 3 <= tasks.size
     }
 
     private fun parseTasks(arr: JSONArray?): List<ReadingComprehensionTask> {
