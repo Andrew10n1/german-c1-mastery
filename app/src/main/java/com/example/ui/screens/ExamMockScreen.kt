@@ -183,7 +183,7 @@ private val MockBody = androidx.compose.ui.text.TextStyle(
 @Composable
 private fun ExamModeSwitch(examMode: Boolean, onChange: (Boolean) -> Unit, ac: SkillAccent) {
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Immersive.Glass).padding(horizontal = 16.dp, vertical = 12.dp),
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Immersive.Surface1).padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(Modifier.weight(1f)) {
@@ -218,15 +218,15 @@ private fun scoreText(results: Map<String, ExamTaskResult>, tasks: List<ExamTask
 @Composable
 private fun MockRow(title: String, sub: String, icon: ImageVector, tag: String, accent: SkillAccent, onClick: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().testTag(tag).clip(RoundedCornerShape(24.dp))
-            .background(Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.15f), Color.White.copy(alpha = 0.07f))))
+        Modifier.fillMaxWidth().testTag(tag).clip(RoundedCornerShape(16.dp))
+            .background(Immersive.Surface1)
             .pressScale(onClick).heightIn(min = 88.dp).padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(icon, contentDescription = null, tint = accent.glow, modifier = Modifier.size(28.dp))
         Spacer(Modifier.width(16.dp))
         Column {
-            Text(title, style = daylightSerif(24.sp).copy(fontWeight = FontWeight.Bold), color = Color.White)
+            Text(title, style = daylightSerif(24.sp).copy(fontWeight = FontWeight.Normal), color = Color.White)
             Spacer(Modifier.height(2.dp))
             Text(sub, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 14.sp), color = Color.White.copy(alpha = 0.75f))
         }
@@ -359,7 +359,7 @@ private fun WritingSection(tasks: List<ExamWritingTask>, onBack: () -> Unit, ac:
         BasicTextField(
             value = text, onValueChange = { text = it },
             textStyle = MockBody.copy(color = Color.White), cursorBrush = SolidColor(ac.glow),
-            modifier = Modifier.fillMaxWidth().height(180.dp).clip(RoundedCornerShape(22.dp)).background(Immersive.Glass).padding(16.dp)
+            modifier = Modifier.fillMaxWidth().height(180.dp).clip(RoundedCornerShape(16.dp)).background(Immersive.Surface1).padding(16.dp)
                 .testTag("mock_write_input_${t.teil}")
         )
         Spacer(Modifier.height(6.dp))
@@ -368,7 +368,7 @@ private fun WritingSection(tasks: List<ExamWritingTask>, onBack: () -> Unit, ac:
         if (!showModel) {
             ImmersiveButton("Mustertext zeigen", { showModel = true }, "mock_write_model_${t.teil}", primary = false, accent = ac)
         } else {
-            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Immersive.Glass).padding(18.dp).testTag("mock_write_model_text_${t.teil}")) {
+            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Immersive.Surface1).padding(18.dp).testTag("mock_write_model_text_${t.teil}")) {
                 Text("Mustertext", style = DaylightLabel, color = ac.glow)
                 Spacer(Modifier.height(6.dp))
                 Text(t.modelDe ?: "Für diese Aufgabe gibt es noch keinen Mustertext.", style = MockBody, color = Color.White.copy(alpha = 0.9f))
@@ -406,7 +406,7 @@ private fun SpeakingSection(tasks: List<ExamSpeakingTask>, examMode: Boolean, on
         if (!showModel) {
             ImmersiveButton("Musterskizze zeigen", { showModel = true }, "mock_speak_model_${t.teil}", primary = false, accent = ac)
         } else {
-            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Immersive.Glass).padding(18.dp).testTag("mock_speak_model_text_${t.teil}")) {
+            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Immersive.Surface1).padding(18.dp).testTag("mock_speak_model_text_${t.teil}")) {
                 Text("Musterskizze", style = DaylightLabel, color = ac.glow)
                 Spacer(Modifier.height(6.dp))
                 Text(t.modelDe ?: "Für diesen Teil gibt es noch keine Musterskizze.", style = MockBody, color = Color.White.copy(alpha = 0.9f))

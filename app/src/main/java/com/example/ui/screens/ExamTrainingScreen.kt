@@ -135,11 +135,11 @@ fun ExamTrainingScreen(
 @Composable
 private fun TaskRow(t: ExamTask, onClick: () -> Unit) {
     Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(com.example.ui.ds.Immersive.Glass)
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(com.example.ui.ds.Immersive.Surface1)
             .clickable(onClick = onClick).semantics { role = Role.Button }
             .padding(horizontal = 16.dp, vertical = 14.dp).testTag("exam_task_${t.id}")
     ) {
-        Text(t.titleDe, style = daylightSerif(22.sp).copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold), color = androidx.compose.ui.graphics.Color.White)
+        Text(t.titleDe, style = daylightSerif(22.sp).copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Normal), color = androidx.compose.ui.graphics.Color.White)
         Spacer(Modifier.height(4.dp))
         Text(
             "Teil ${t.teil} · ${ExamTaskScoring.formatLabelDe(t.format)} · ${t.questions.size} ${if (t.questions.size == 1) "Aufgabe" else "Aufgaben"}",
@@ -152,11 +152,11 @@ private fun TaskRow(t: ExamTask, onClick: () -> Unit) {
 private fun SkillChip(label: String, selected: Boolean, tag: String, onClick: () -> Unit) {
     Box(
         Modifier.clip(RoundedCornerShape(20.dp))
-            .background(if (selected) androidx.compose.ui.graphics.Color.White else com.example.ui.ds.Immersive.Glass)
+            .background(if (selected) com.example.ui.ds.Immersive.Violet else com.example.ui.ds.Immersive.Surface2)
             .clickable(onClick = onClick).semantics { role = Role.Tab }
             .padding(horizontal = 18.dp, vertical = 10.dp).testTag(tag)
     ) {
-        Text(label, style = DaylightLabel.copy(letterSpacing = 0.sp), color = if (selected) com.example.ui.ds.Immersive.Ink else androidx.compose.ui.graphics.Color.White)
+        Text(label, style = DaylightLabel.copy(letterSpacing = 0.sp), color = if (selected) com.example.ui.ds.Immersive.OnViolet else androidx.compose.ui.graphics.Color.White)
     }
 }
 
@@ -265,11 +265,11 @@ internal fun ExamTaskPlayer(
     } else {
         // Flat result band: accent wash, big score, no nested card.
         Column(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp))
-                .background(androidx.compose.ui.graphics.Brush.linearGradient(listOf(ac.bright.copy(alpha = 0.55f), ac.deep.copy(alpha = 0.25f))))
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp))
+                .background(com.example.ui.ds.Immersive.Surface2)
                 .padding(horizontal = 20.dp, vertical = 22.dp).testTag("exam_result")
         ) {
-            Text("${result.correctCount} von ${result.total} richtig", style = daylightSerif(32.sp).copy(fontWeight = androidx.compose.ui.text.font.FontWeight.ExtraBold), color = androidx.compose.ui.graphics.Color.White, modifier = Modifier.testTag("exam_score"))
+            Text("${result.correctCount} von ${result.total} richtig", style = daylightSerif(32.sp).copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Normal), color = androidx.compose.ui.graphics.Color.White, modifier = Modifier.testTag("exam_score"))
             Spacer(Modifier.height(6.dp))
             Text(
                 if (result.allCorrect) "Alles richtig. Weiter so." else "Lies die Erklärungen und probier die Aufgabe noch einmal.",

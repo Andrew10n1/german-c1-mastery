@@ -112,7 +112,8 @@ fun ImmersiveBackdrop(accent: SkillAccent, modifier: Modifier = Modifier, decor:
 fun SoundRings(accent: SkillAccent, modifier: Modifier = Modifier) {
     Canvas(modifier) {
         val c = Offset(size.width / 2, size.height / 2)
-        drawCircle(Color.White.copy(alpha = 0.16f), radius = size.minDimension * 0.30f, center = c, style = Stroke(width = 1.dp.toPx()))
+        val r = size.minDimension * 0.30f
+        drawRoundRect(Color.White.copy(alpha = 0.16f), Offset(c.x - r, c.y - r), Size(r * 2, r * 2), CornerRadius(r * 0.3f), style = Stroke(width = 1.dp.toPx()))
     }
 }
 
@@ -331,7 +332,7 @@ fun SkillScene(kind: SceneKind, accent: SkillAccent, modifier: Modifier = Modifi
             }
             SceneKind.Kompass -> {
                 // Compass: the placement shows where you start, not a grade.
-                drawCircle(white, radius = h * 0.36f, center = c, style = Stroke(h * 0.032f))
+                drawRoundRect(white, Offset(c.x - h * 0.34f, c.y - h * 0.34f), Size(h * 0.68f, h * 0.68f), CornerRadius(h * 0.10f), style = Stroke(h * 0.028f))
                 for (k in 0..3) rotate(k * 90f, c) {
                     drawRoundRect(soft, Offset(c.x - h * 0.012f, c.y - h * 0.42f), Size(h * 0.024f, h * 0.075f), CornerRadius(h * 0.012f))
                 }
@@ -339,7 +340,7 @@ fun SkillScene(kind: SceneKind, accent: SkillAccent, modifier: Modifier = Modifi
                     moveTo(c.x, c.y - h * 0.26f); lineTo(c.x + h * 0.065f, c.y + h * 0.02f); lineTo(c.x, c.y + h * 0.10f); lineTo(c.x - h * 0.065f, c.y + h * 0.02f); close()
                 }
                 rotate(38f, c) { drawPath(needle, accent.glow) }
-                drawCircle(white, h * 0.04f, c)
+                drawRoundRect(white, Offset(c.x - h * 0.03f, c.y - h * 0.03f), Size(h * 0.06f, h * 0.06f), CornerRadius(h * 0.012f))
             }
             SceneKind.Ki -> {
                 // Spark network: the coach connects your errors.
@@ -349,9 +350,9 @@ fun SkillScene(kind: SceneKind, accent: SkillAccent, modifier: Modifier = Modifi
                     Offset(c.x + (rr * kotlin.math.cos(a)).toFloat(), c.y + (rr * kotlin.math.sin(a)).toFloat())
                 }
                 pts.forEach { p -> drawLine(soft.copy(alpha = 0.4f), c, p, h * 0.016f) }
-                drawCircle(accent.glow.copy(alpha = 0.45f), radius = h * 0.17f, center = c)
-                drawCircle(white, radius = h * 0.095f, center = c)
-                pts.forEachIndexed { i, p -> drawCircle(if (i % 2 == 0) accent.glow else white.copy(alpha = 0.85f), radius = h * 0.042f, center = p) }
+                drawRoundRect(accent.glow.copy(alpha = 0.45f), Offset(c.x - h * 0.15f, c.y - h * 0.15f), Size(h * 0.30f, h * 0.30f), CornerRadius(h * 0.04f))
+                drawRoundRect(white, Offset(c.x - h * 0.08f, c.y - h * 0.08f), Size(h * 0.16f, h * 0.16f), CornerRadius(h * 0.025f))
+                pts.forEachIndexed { i, p -> drawRoundRect(if (i % 2 == 0) accent.glow else white.copy(alpha = 0.85f), Offset(p.x - h * 0.035f, p.y - h * 0.035f), Size(h * 0.07f, h * 0.07f), CornerRadius(h * 0.012f)) }
             }
         }
     }
