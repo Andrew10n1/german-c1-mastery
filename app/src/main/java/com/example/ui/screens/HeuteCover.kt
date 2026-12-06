@@ -30,7 +30,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -91,8 +90,6 @@ internal fun HeuteCover(
         // bottom-anchored CTA sat under it on first open (emulator). Reserve the dock height.
         minOf(775.dp, maxOf(screenHeightDp.dp * 0.96f - 96.dp, 560.dp))
     }
-    // 5 Dec 2026 (worker 2): the pills sit at least 16dp below the descender of the "Heute" word block.
-    val pillTop = 78.dp + (minOf(148.dp, (androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp * 0.375f).dp) * 1.2f) + 28.dp
     val clock = remember {
         java.time.LocalTime.now().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm"))
     }
@@ -233,40 +230,9 @@ internal fun HeuteCover(
             softWrap = false,
             modifier = Modifier.offset(x = 16.dp, y = 78.dp)
         )
-        if (coverHeight >= 700.dp) {
-            // Editorial index (5 Dec 2026, worker 3): the four skills as a quiet typographic line under
-            // the masthead. Done ones are bright, the rest dim. Real state only (skillsDoneToday).
-            Column(modifier = Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp).offset(y = pillTop)) {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth().clearAndSetSemantics { }) {
-                    DaylightSkill.entries.forEachIndexed { i, sk ->
-                        val done = sk in skillsDoneToday
-                        val next = i == nextIndex
-                        Box(
-                            modifier = Modifier
-                                .weight(1f)
-                                .heightIn(min = 36.dp)
-                                .clip(RoundedCornerShape(16.dp))
-                                .background(
-                                    when {
-                                        done -> Color.White
-                                        next -> com.example.ui.ds.PaletteB.AccentVioletLight
-                                        else -> Color(0xFF0B1020).copy(alpha = 0.78f)
-                                    }
-                                ),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text(
-                                text = sk.labelDe.uppercase(),
-                                style = DaylightLabel.copy(fontSize = 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.sp),
-                                color = if (done || next) com.example.ui.ds.PaletteB.InkOnLight else Color.White,
-                                maxLines = 1,
-                                softWrap = false
-                            )
-                        }
-                    }
-                }
-            }
-        }
+        // 6 Dec 2026 (worker 3): the skill pill row under the masthead is removed. It repeated the
+        // segmented progress + step label in the card below (the same four lights twice), clipped
+        // SCHREIBEN at 390dp and left a dead band over the photo (render redesign_home_real_fresh_390).
         DawnArcScene(
             modifier = Modifier.offset(y = 190.dp).fillMaxWidth().height(if (coverHeight < 700.dp) 200.dp else 280.dp),
             litSteps = if (nextIndex < 0) 4 else nextIndex + 1,

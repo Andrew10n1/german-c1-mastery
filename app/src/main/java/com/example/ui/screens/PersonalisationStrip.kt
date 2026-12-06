@@ -17,7 +17,6 @@ import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
@@ -57,11 +56,6 @@ fun PersonalisationStrip(mixLabel: String, modifier: Modifier = Modifier) {
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text("DEIN MIX", style = DaylightLabel, color = Color.White.copy(alpha = 0.85f))
             Text("Deine Felder", style = daylightSerif(26.sp).copy(fontWeight = FontWeight.Bold), color = Color.White)
-            Text(
-                "Gewichtung deiner Felder",
-                style = daylightSerif(15.sp, italic = true),
-                color = Color.White.copy(alpha = 0.78f)
-            )
         }
         parts.forEachIndexed { i, (name, weight) ->
             val acc = accents[i % accents.size]
@@ -83,7 +77,8 @@ fun PersonalisationStrip(mixLabel: String, modifier: Modifier = Modifier) {
                     Box(Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(4.dp)).background(Color.White.copy(alpha = 0.12f))) {
                         Box(
                             Modifier.fillMaxWidth(weight.coerceIn(0, 100) / 100f).fillMaxHeight()
-                                .background(Brush.horizontalGradient(listOf(acc.bright, acc.glow)))
+                                // 6 Dec 2026 (worker 3): flat fill, no gradient (reference spec).
+                                .background(acc.bright)
                         )
                     }
                 }

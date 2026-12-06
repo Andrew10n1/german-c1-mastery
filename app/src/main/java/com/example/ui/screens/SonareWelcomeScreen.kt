@@ -22,7 +22,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -54,7 +53,8 @@ fun SonareWelcomeScreen(
     Box(modifier = modifier.fillMaxSize().background(DaylightColors.Night)) {
         DaylightPhoto(
             imageRes = R.drawable.photo_heute_stuttgart,
-            wash = listOf(0f to com.example.ui.ds.PaletteB.BgTop, 1f to com.example.ui.ds.PaletteB.AccentBlue),
+            // 6 Dec 2026 (worker 3): the blue wash is gone; one accent (violet), never a blue tint.
+            wash = listOf(0f to com.example.ui.ds.PaletteB.BgTop, 0.5f to Color.Transparent, 1f to Color.Transparent),
             scrim = listOf(
                 0f to Color.Black.copy(alpha = 0.55f),
                 0.45f to com.example.ui.ds.PaletteB.BgMid.copy(alpha = 0.40f),
@@ -62,12 +62,8 @@ fun SonareWelcomeScreen(
             ),
             modifier = Modifier.fillMaxSize()
         )
-        // Redesign worker 3 (4 Dec 2026, UNCOMPILED): signature scene, first light over a horizon with
-        // four skill nodes; it sits over the photo (82%) so the photo credit below stays true.
-        DawnArcScene(
-            modifier = Modifier.fillMaxSize().graphicsLayer { alpha = 0.82f },
-            litSteps = 1
-        )
+        // 6 Dec 2026 (worker 3): the DawnArcScene overlay is removed. The reference spec allows no
+        // rings, arcs or glows; the graded photo and the serif typography carry the first screen alone.
         Box(
             modifier = Modifier.fillMaxSize().background(
                 androidx.compose.ui.graphics.Brush.verticalGradient(

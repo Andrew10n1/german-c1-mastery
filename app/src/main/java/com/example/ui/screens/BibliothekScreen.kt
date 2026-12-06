@@ -556,10 +556,12 @@ private fun BibliothekHero(summary: String, onOpenReadingRoom: () -> Unit) {
                 color = ivory.copy(alpha = 0.92f),
                 maxLines = 1
             )
+            // 6 Dec 2026 (worker 3): Lesen demoted to a Tertiary text action. As a filled Secondary it
+            // outweighed the BIBLIOTHEK label and competed with the solid Karten üben action below.
             com.example.ui.ds.AppButton(
                 text = "Lesen",
                 onClick = onOpenReadingRoom,
-                style = com.example.ui.ds.AppButtonStyle.Secondary,
+                style = com.example.ui.ds.AppButtonStyle.Tertiary,
                 fullWidth = false,
                 tag = "library_reading_room"
             )
