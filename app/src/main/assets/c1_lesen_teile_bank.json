@@ -11,7 +11,7 @@
    "domain": "BUSINESS_CORPORATE",
    "titleDe": "Die Vier-Tage-Woche im Mittelstand",
    "instructionDe": "Lesen Sie den Text. Wählen Sie für jede Aufgabe die richtige Lösung.",
-   "passageDe": "Die Maschinenbaufirma Hartmann & Söhne beschäftigt rund dreihundert Mitarbeitende an zwei Standorten. Die Umstellung erfolgte schrittweise, zunächst in der Verwaltung und dann in der Konstruktion. Als das Unternehmen im vergangenen Jahr die Vier-Tage-Woche einführte, rechnete die Geschäftsführung mit Widerstand aus der Produktion. Tatsächlich kam die Skepsis zunächst aus einer anderen Richtung: Mehrere Abteilungsleiter befürchteten, die Kunden würden den freien Freitag als mangelnde Erreichbarkeit auslegen. Um dem vorzubeugen, wurde ein rotierender Bereitschaftsdienst eingerichtet, der nach Angaben der Personalleiterin kaum in Anspruch genommen wird. Die Fehlzeiten sind seither um ein Fünftel gesunken, die Zahl der Bewerbungen hat sich verdoppelt. Gleichwohl räumt die Geschäftsführung ein, dass sich die Bilanz erst nach einigen Jahren abschließend beurteilen lasse, zumal die Auftragslage im Berichtszeitraum ungewöhnlich günstig gewesen sei. Offen bleibe auch, ob das Modell in der Fertigung mit ihren starren Schichtplänen ebenso gut funktioniere wie in der Verwaltung. Die Beschäftigten selbst bewerten das Modell überwiegend positiv, wünschen sich aber klarere Absprachen für Urlaubszeiten.",
+   "passageDe": "Die Maschinenbaufirma Hartmann & Söhne beschäftigt rund dreihundert Mitarbeitende an zwei Standorten. Die Umstellung auf die Vier-Tage-Woche erfolgte schrittweise, zunächst in der Verwaltung und dann in der Konstruktion. Als das Unternehmen sie im vergangenen Jahr einführte, rechnete die Geschäftsführung mit Widerstand aus der Produktion. Tatsächlich kam die Skepsis zunächst aus einer anderen Richtung: Mehrere Abteilungsleiter befürchteten, die Kunden würden den freien Freitag als mangelnde Erreichbarkeit auslegen. Um dem vorzubeugen, wurde ein rotierender Bereitschaftsdienst eingerichtet, der nach Angaben der Personalleiterin kaum in Anspruch genommen wird. Die Fehlzeiten sind seither um ein Fünftel gesunken, die Zahl der Bewerbungen hat sich verdoppelt. Gleichwohl räumt die Geschäftsführung ein, dass sich die Bilanz erst nach einigen Jahren abschließend beurteilen lasse, zumal die Auftragslage im Berichtszeitraum ungewöhnlich günstig gewesen sei. Offen bleibe auch, ob das Modell in der Fertigung mit ihren starren Schichtplänen ebenso gut funktioniere wie in der Verwaltung. Die Beschäftigten selbst bewerten das Modell überwiegend positiv, wünschen sich aber klarere Absprachen für Urlaubszeiten.",
    "questions": [
     {
      "id": "lesen_t3_mc_01_q1",
@@ -1957,14 +1957,14 @@
     "Alle Mitglieder erhalten den gleichen Lohn.",
     "Dieses Problem lässt sich teilweise lösen, wenn Aufgaben klar verteilt werden.",
     "Genossenschaften sind in Deutschland verboten.",
-    "Dadurch bleibt das Kapital in der Region und stärkt die lokale Wirtschaft."
+    "Auch die Gewinne bleiben in der Regel vor Ort und stärken so die lokale Wirtschaft."
    ],
    "questions": [
     {
      "id": "lesen_t2_satz_13_q1",
      "stemDe": "Lücke 1",
      "correctIndex": 4,
-     "explanationDe": "Der Satz erklärt den Vorteil des Modells und führt zur Kritik der Befürworter. Der Satz über das Verbot widerspricht dem Text."
+     "explanationDe": "Der Satz ergänzt einen weiteren Vorteil des Modells (Gewinne bleiben vor Ort) und leitet zur Einschätzung der Befürworter über. Der Satz über das Verbot widerspricht dem Text."
     },
     {
      "id": "lesen_t2_satz_13_q2",
