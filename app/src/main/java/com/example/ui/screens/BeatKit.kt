@@ -29,6 +29,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.domain.model.C1VocabCard
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsSpace
 import com.example.ui.ds.Immersive
@@ -100,6 +101,30 @@ internal fun BeatPanel(
     )
 }
 
+
+/**
+ * 6 Dec 2026 (worker 3, owner directive interaction-first): exact normalized phrase →
+ * curriculum card id. Deliberately exact only: a fuzzy near-match would feed the SRS
+ * evidence for the wrong card, and a fake rating is worse than none.
+ */
+internal fun matchVocabCardId(phrase: String, cards: List<C1VocabCard>): String? {
+    fun normalize(s: String): String = s.trim().lowercase().replace(Regex("\\s+"), " ")
+    val wanted = normalize(phrase)
+    if (wanted.isEmpty()) return null
+    return cards.firstOrNull { normalize(it.expression) == wanted }?.id
+}
+
+/**
+ * Forward a vocab self-rating (1 = Nochmal, 3 = Gewusst, the VisualMemoryCard scale) to
+ * the SRS only when the word carries a real card id from [matchVocabCardId]. Words
+ * without one stay self-check; nothing is recorded for them.
+ */
+internal fun forwardSrsRating(
+    cardsById: Map<String, C1VocabCard>,
+    onRateSrsCard: (C1VocabCard, Int) -> Unit
+): (VocabWord, Int) -> Unit = { word, rating ->
+    word.cardId?.let(cardsById::get)?.let { card -> onRateSrsCard(card, rating) }
+}
 
 /** Self-contained quiet stage for a beat step: muted accent gradient and one soft top wash. Draws its own ground, so it also holds when no backdrop is behind it. */
 internal fun Modifier.beatStage(accent: SkillAccent): Modifier = this

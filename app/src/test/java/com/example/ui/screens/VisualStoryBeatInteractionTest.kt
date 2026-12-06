@@ -12,9 +12,11 @@ import com.example.domain.engine.DailyBeatType
 import com.example.domain.engine.DailySessionBeat
 import com.example.domain.model.AudioDeliverySpec
 import com.example.domain.model.C1Pillar
+import com.example.domain.model.C1VocabCard
 import com.example.domain.model.ComprehensionProbe
 import com.example.domain.model.PersonalizedExercise
 import com.example.domain.model.UnderstandableBaseline
+import com.example.domain.model.VisualDiagramType
 import com.example.domain.model.VisualSceneType
 import com.example.ui.theme.GermanC1Theme
 import org.junit.Assert.assertEquals
@@ -128,10 +130,10 @@ class VisualStoryBeatInteractionTest {
     }
 
     @Test
-    fun `transfer recall card is passive until the response entry lands`() {
-        // Worker 1's TRANSFER recall adds the response entry; the read-only recall
-        // card must not promise practice.
-        assertTrue(!beatHasPracticeInteraction(beat(DailyBeatType.DELAYED_TRANSFER)))
+    fun `transfer recall is interactive through the self-check entry`() {
+        // Worker 1's recall card (typed response plus self-check) is the beat's own
+        // completion path; the beat is no longer a passive read.
+        assertTrue(beatHasPracticeInteraction(beat(DailyBeatType.DELAYED_TRANSFER)))
     }
 
     @Test
@@ -141,6 +143,69 @@ class VisualStoryBeatInteractionTest {
                 beat(DailyBeatType.TEXTBOOK_VISUAL_BLUEPRINT, authenticStageId = "stage_1")
             )
         )
+    }
+
+    // --- generic continue visibility ---
+
+    @Test
+    fun `transfer beat hides the generic continue until the recall self-check completes it`() {
+        // The recall card owns completion ("Fertig" after a non-blank response, or
+        // reveal plus self-check), so the Viewed escape never renders for TRANSFER.
+        assertTrue(!showGenericContinue(beat(DailyBeatType.DELAYED_TRANSFER), authenticStagePassed = false))
+        assertTrue(!showGenericContinue(beat(DailyBeatType.DELAYED_TRANSFER), authenticStagePassed = true))
+    }
+
+    @Test
+    fun `passive story beat keeps the generic continue`() {
+        assertTrue(showGenericContinue(beat(DailyBeatType.BLIND_LISTENING_SCENE), authenticStagePassed = false))
+    }
+
+    @Test
+    fun `authentic lesson stage keeps the continue hidden until passed`() {
+        val stageBeat = beat(DailyBeatType.TEXTBOOK_VISUAL_BLUEPRINT, authenticStageId = "stage_1")
+        assertTrue(!showGenericContinue(stageBeat, authenticStagePassed = false))
+        assertTrue(showGenericContinue(stageBeat, authenticStagePassed = true))
+    }
+
+    // --- vocab SRS wiring (no fake ratings) ---
+
+    private fun card(id: String, expression: String) = C1VocabCard(
+        id = id,
+        pillar = C1Pillar.NOMEN_VERB,
+        expression = expression,
+        grammarTag = "",
+        register = "Standard",
+        meaningEn = "",
+        exampleDe = "",
+        trapWarning = "",
+        visualHint = "",
+        diagramType = VisualDiagramType.NOMINAL_TRANSFORM_FLOW
+    )
+
+    @Test
+    fun `exact normalized phrase matches the real card id`() {
+        val cards = listOf(card("c1", "etwas in Betracht ziehen"))
+        assertEquals("c1", matchVocabCardId("  Etwas in Betracht   ziehen ", cards))
+    }
+
+    @Test
+    fun `near-miss phrase matches nothing`() {
+        val cards = listOf(card("c1", "etwas in Betracht ziehen"))
+        // Same words, different phrase: no fuzzy match, no evidence for the wrong card.
+        assertEquals(null, matchVocabCardId("etwas in Betracht ziehen lassen", cards))
+        assertEquals(null, matchVocabCardId("", cards))
+    }
+
+    @Test
+    fun `rating forwards only for a word with a real card id`() {
+        val rated = mutableListOf<Pair<String, Int>>()
+        val forward = forwardSrsRating(listOf(card("c1", "etwas in Betracht ziehen")).associateBy { it.id }) { c, r ->
+            rated.add(c.id to r)
+        }
+        forward(VocabWord("etwas in Betracht ziehen", "erwägen", "Wortschatz", cardId = "c1"), 3)
+        forward(VocabWord("ohne Karte", null, "Wortschatz", cardId = null), 1)
+        forward(VocabWord("fremde Karte", null, "Wortschatz", cardId = "unknown"), 3)
+        assertEquals(listOf("c1" to 3), rated)
     }
 
     // --- bottom continue: visible honest state ---

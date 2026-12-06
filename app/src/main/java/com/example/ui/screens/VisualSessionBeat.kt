@@ -401,12 +401,12 @@ fun VisualSessionBeat(
                 onDismiss = onDismissWordSheet
             )
 
-            // Bottom continue button — hidden for authentic lesson stages;
-            // their completion belongs to the assessed response only.
+            // Bottom continue button — only for beats that do not own their
+            // completion (assessed stages and the TRANSFER recall do).
             val authenticStagePassed =
                 (authenticAssessmentState as? AuthenticAssessmentUiState.Success)
                     ?.takeIf { it.stageId == beat.authenticLessonStageId } != null
-            if (beat.authenticLessonStageId == null || authenticStagePassed) {
+            if (showGenericContinue(beat, authenticStagePassed)) {
                 VisualBeatBottomAction(
                     beat = beat,
                     pillarColor = pillarColor,
@@ -658,8 +658,25 @@ internal fun renderVisualLessonBeat(
                     unit.listeningEpisode?.keyTerms.orEmpty().map { vocabWordFrom(it, "Podcast") } +
                     unit.video?.keyTerms.orEmpty().map { vocabWordFrom(it, "Video") }
             }
+            // 6 Dec 2026 (worker 3, owner directive interaction-first): self-ratings feed
+            // the SRS through the same path VisualMemoryBeat uses — but only for words that
+            // ARE real curriculum cards (exact normalized phrase match). Unit frames without
+            // a card stay self-check; no rating is invented for them.
+            val vocabCards = remember(unit) {
+                C1CurriculumRepository.getInstance(
+                    androidx.compose.ui.platform.LocalContext.current.applicationContext
+                ).getAllVocabCards()
+            }
+            val vocabWordsWithIds = remember(unit, vocabCards) {
+                vocabWords.map { it.copy(cardId = matchVocabCardId(it.phrase, vocabCards)) }
+            }
+            val vocabCardsById = remember(vocabCards) { vocabCards.associateBy { it.id } }
             Text("Wörter zu „${unit.title}“", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
-            VocabWordCards(words = vocabWords, onSpeak = { audioController?.speakPhrase(it) })
+            VocabWordCards(
+                words = vocabWordsWithIds,
+                onSpeak = { audioController?.speakPhrase(it) },
+                onRate = forwardSrsRating(vocabCardsById, onRateSrsCard)
+            )
             BeatPrimary(text = "Weiter zum Hören", onClick = { advanceTo(2) })
         }
         }

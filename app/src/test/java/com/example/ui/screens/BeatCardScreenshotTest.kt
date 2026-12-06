@@ -1231,7 +1231,10 @@ class BeatPilotStageShotTest : BeatShotTestBase() {
                 }
                 assertTrue("$label body content composed but never placed (zero bounds, ${candidates.size} candidates, last matches=$probed)", placed)
                 // Pinned control: Weiter must stay displayed under the bounded host.
-                if (beat.authenticLessonStageId == null) {
+                // 6 Dec 2026 (worker 3): TRANSFER beats are exempt — worker 1's recall
+                // self-check owns their completion, so the generic continue never
+                // renders for them (showGenericContinue).
+                if (beat.authenticLessonStageId == null && resolveVisualBeatType(beat) != VisualBeatType.VISUAL_TRANSFER) {
                     val weiter = compose.onAllNodesWithText("Weiter zum nächsten Schritt", substring = true)
                     weiter.fetchSemanticsNodes().isNotEmpty().also { found ->
                         assertTrue("$label missing pinned continue action", found)

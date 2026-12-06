@@ -30,8 +30,10 @@ import com.example.ui.ds.DaylightColors
 import com.example.ui.ds.InstrumentSerifFamily
 import com.example.ui.ds.InterDaylightFamily
 
-/** One word or phrase for the vocabulary stage. [gloss] is the short meaning, [source] where it came from. */
-data class VocabWord(val phrase: String, val gloss: String?, val source: String)
+/** One word or phrase for the vocabulary stage. [gloss] is the short meaning, [source] where it came from.
+ * [cardId] is the real curriculum SRS card id when the phrase IS a card (6 Dec 2026, worker 3):
+ * null keeps the word browse/self-check only — the host forwards no rating it cannot ground. */
+data class VocabWord(val phrase: String, val gloss: String?, val source: String, val cardId: String? = null)
 
 /** Splits an engine expression "phrase – meaning" into a card. */
 fun vocabWordFrom(expression: String, source: String): VocabWord {

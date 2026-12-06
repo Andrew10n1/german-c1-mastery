@@ -104,12 +104,22 @@ internal fun beatHasPracticeInteraction(beat: DailySessionBeat): Boolean =
         VisualBeatType.VISUAL_MEDIA ->
             beat.mediaMission != null || beat.repoUnit != null ||
                 beat.authenticListeningMission != null
-        // Worker 1's TRANSFER recall adds the response entry; until it lands the
-        // recall card is read-only and only a repo unit or quiz probes make it
-        // interactive.
-        VisualBeatType.VISUAL_TRANSFER ->
-            beat.repoUnit != null || beat.quizProbes.isNotEmpty()
+        // Worker 1's recall card (6 Dec 2026): typed response plus self-check is the
+        // Practised interaction every TRANSFER beat now carries.
+        VisualBeatType.VISUAL_TRANSFER -> true
     }
+
+/**
+ * 6 Dec 2026 (worker 3): the generic continue renders only when the beat does not own
+ * its completion. Authentic lesson stages complete through the assessed response only;
+ * TRANSFER beats complete through worker 1's recall self-check only — a Viewed escape
+ * would skip the one interaction the beat exists for. The recall card always offers a
+ * completion path ("Fertig" after a non-blank response, or reveal plus self-check), so
+ * hiding the generic continue cannot dead-end the step.
+ */
+internal fun showGenericContinue(beat: DailySessionBeat, authenticStagePassed: Boolean): Boolean =
+    (beat.authenticLessonStageId == null || authenticStagePassed) &&
+        resolveVisualBeatType(beat) != VisualBeatType.VISUAL_TRANSFER
 
 internal fun iconForEmptyBeat(beat: DailySessionBeat): AppIcon = when (resolveVisualBeatType(beat)) {
     VisualBeatType.VISUAL_LESSON -> AppIcon.READING
