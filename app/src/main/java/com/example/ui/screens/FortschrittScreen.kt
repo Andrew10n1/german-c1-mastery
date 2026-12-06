@@ -539,12 +539,29 @@ private fun EvidenceInsightsSection(
 
 @Composable
 internal fun FortschrittWerkzeugeCard(onOpenTool: (String) -> Unit) {
+    // 6 Dec 2026 (Berlin, Instinct; OPEN-ITEMS-2026-12-05): the tile counts are
+    // computed from the real banks - the hard-coded "77 Fragen"/"40 Aufgaben"
+    // were stale (Hoeren pool now carries 156 items) and would silently lie again
+    // on the next bank change. While a bank loads, the tile shows no count.
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val hoerenCount by androidx.compose.runtime.produceState<Int?>(null) {
+        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            runCatching {
+                com.example.data.curriculum.HoerenPracticeLoader.load(context).sumOf { it.items.size }
+            }.getOrNull()
+        }
+    }
+    val schreibenCount by androidx.compose.runtime.produceState<Int?>(null) {
+        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            runCatching { com.example.data.curriculum.SchreibenTaskLoader.load(context).size }.getOrNull()
+        }
+    }
     val tiles = listOf(
         com.example.ui.components.ToolTile("fortschritt_tool_Fehler-Journal", "Fehler-Journal", Icons.Rounded.EditNote) to com.example.ROUTE_FEHLER_JOURNAL,
         com.example.ui.components.ToolTile("fortschritt_tool_Wort-Sichtungen", "Wort-Sichtungen", Icons.Rounded.Newspaper) to com.example.ROUTE_WORT_SICHTUNGEN,
         com.example.ui.components.ToolTile("fortschritt_tool_Prüfungstraining", "Prüfungstraining", Icons.Rounded.Quiz) to com.example.ROUTE_EXAM_TRAINING,
-        com.example.ui.components.ToolTile("fortschritt_tool_Hoeren-ueben", "Hören üben", Icons.Rounded.Headphones, "77 Fragen") to com.example.ROUTE_HOEREN_UEBUNG,
-        com.example.ui.components.ToolTile("fortschritt_tool_Schreibaufgaben", "Schreibaufgaben", Icons.Rounded.Edit, "40 Aufgaben") to com.example.ROUTE_SCHREIBEN_AUFGABEN,
+        com.example.ui.components.ToolTile("fortschritt_tool_Hoeren-ueben", "Hören üben", Icons.Rounded.Headphones, hoerenCount?.let { "$it Fragen" }) to com.example.ROUTE_HOEREN_UEBUNG,
+        com.example.ui.components.ToolTile("fortschritt_tool_Schreibaufgaben", "Schreibaufgaben", Icons.Rounded.Edit, schreibenCount?.let { "$it Aufgaben" }) to com.example.ROUTE_SCHREIBEN_AUFGABEN,
         com.example.ui.components.ToolTile("fortschritt_tool_Diktat", "Diktat", Icons.Rounded.Keyboard) to com.example.ROUTE_DIKTAT,
         com.example.ui.components.ToolTile("fortschritt_tool_Diktat-Aufnahmen", "Diktat mit Aufnahmen", Icons.Rounded.RecordVoiceOver, "Echte Sätze, echte Stimmen") to com.example.ROUTE_DIKTAT_BANK,
         com.example.ui.components.ToolTile("fortschritt_tool_Satzordnung", "Satzordnung", Icons.Rounded.Reorder, "Hören und Wörter ordnen") to com.example.ROUTE_SATZORDNUNG,
