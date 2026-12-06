@@ -112,6 +112,32 @@ internal fun verificationLabel(resource: GermanLearningResource): String = when 
     ResourceVerificationState.UNAVAILABLE -> "Gerade nicht erreichbar"
 }
 
+/**
+ * Render-time class of a resource (6 Dec 2026, worker 2; owner directive: interaction-first).
+ * Derived only from fields the catalogue already carries: verification state, format and
+ * media availability (podcastFeedId), via the same routing the open action uses — no new
+ * persisted field, nothing invented. The article reader's own extraction outcome can still
+ * drop a READER-route article to PREVIEW_ONLY at read time (its Failed state), so the card
+ * class is the honest promise and the reader keeps it.
+ */
+internal enum class ExploreResourceClass { FULL_IN_APP, EXTERNAL_WITH_SUPPORT, PREVIEW_ONLY }
+
+internal fun exploreResourceClass(resource: GermanLearningResource): ExploreResourceClass =
+    if (resource.verificationState == ResourceVerificationState.UNAVAILABLE) {
+        ExploreResourceClass.PREVIEW_ONLY
+    } else when (exploreOpenRoute(resource)) {
+        ExploreOpenRoute.READER, ExploreOpenRoute.AUDIO_SHEET -> ExploreResourceClass.FULL_IN_APP
+        ExploreOpenRoute.STUDY_CARD -> ExploreResourceClass.EXTERNAL_WITH_SUPPORT
+        ExploreOpenRoute.EXTERNAL -> ExploreResourceClass.PREVIEW_ONLY
+    }
+
+/** Short class label for the card meta line. */
+internal fun exploreClassLabelDe(klass: ExploreResourceClass): String = when (klass) {
+    ExploreResourceClass.FULL_IN_APP -> "In der App"
+    ExploreResourceClass.EXTERNAL_WITH_SUPPORT -> "Mit Lernkarte"
+    ExploreResourceClass.PREVIEW_ONLY -> "Nur Vorschau"
+}
+
 /** One quiet line for cards: credibility and verification, e.g. "Öffentlich-rechtlich · Geprüft". */
 internal fun exploreTrustLine(resource: GermanLearningResource): String =
     listOfNotNull(sourceCredibilityLabel(resource.sourceName), verificationLabel(resource)).joinToString(" · ")

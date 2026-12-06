@@ -451,7 +451,7 @@ private fun ArticleReaderBody(
                                 )
                                 if (state.resource.summaryDe.isNotBlank()) {
                                     Text(
-                                        text = "ZUSAMMENFASSUNG",
+                                        text = "NUR VORSCHAU",
                                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                         color = com.example.ui.ds.PaletteB.AccentVioletLight
                                     )

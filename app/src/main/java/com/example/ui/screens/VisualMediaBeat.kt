@@ -15,6 +15,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -25,6 +27,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -139,12 +142,40 @@ internal fun MediaBeatAudioSection(
 internal fun renderVisualTransferBeat(
     beat: DailySessionBeat,
     pillarColor: Color,
+    onSelfCheck: (Boolean) -> Unit = {},
+    onComplete: () -> Unit
+) {
+    val exercise = beat.personalizedExercise
+    // Real authored data only: the retrieval target, else the expected-response notes.
+    val model = exercise?.delayedRetrievalTarget?.takeIf { it.isNotBlank() }
+        ?: exercise?.expectedResponseCharacteristics?.filter { it.isNotBlank() }
+            ?.takeIf { it.isNotEmpty() }?.joinToString("\n") { "\u2022 $it" }
+    VisualTransferRecall(
+        key = beat.id,
+        promptDe = exercise?.promptDe?.takeIf { it.isNotBlank() } ?: "Wende das Gelernte in einem neuen Kontext an.",
+        modelAnswerDe = model,
+        onSelfCheck = onSelfCheck,
+        onComplete = onComplete
+    )
+}
+
+/**
+ * Recall input (Practised, not Assessed): the learner types from memory, optionally reveals the
+ * authored model answer, then marks "Sitzt" or "Noch unsicher". [onComplete] fires only after a
+ * non-blank response; the self-check is the learner's own mark, never an evaluation.
+ */
+@Composable
+internal fun VisualTransferRecall(
+    key: String,
+    promptDe: String,
+    modelAnswerDe: String?,
+    onSelfCheck: (Boolean) -> Unit,
     onComplete: () -> Unit
 ) {
     val palette = LocalVibePalette.current
-
-    // Lane J (3 Dec 2026 Berlin, Instinct): flat recall screen. One kicker, one serif
-    // question, nothing boxed: no stage card, no gold disc, no outlined target card.
+    var response by rememberSaveable(key) { mutableStateOf("") }
+    var revealed by rememberSaveable(key) { mutableStateOf(false) }
+    val answered = response.isNotBlank()
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -152,20 +183,73 @@ internal fun renderVisualTransferBeat(
         verticalArrangement = Arrangement.spacedBy(DsSpace.lg)
     ) {
         Text(
-            "VERZÖGERTER TRANSFER",
+            "ABRUFEN",
             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, letterSpacing = 2.sp),
             color = palette.primaryAccent
         )
-        Text(
-            beat.personalizedExercise?.promptDe ?: "Wende das Gelernte in einem neuen Kontext an.",
-            style = DsArticleTitle,
-            color = palette.textPrimary
+        Text(promptDe, style = DsArticleTitle, color = palette.textPrimary)
+        OutlinedTextField(
+            value = response,
+            onValueChange = { response = it },
+            modifier = Modifier.fillMaxWidth().height(140.dp).testTag("transfer_input"),
+            enabled = !revealed,
+            placeholder = { Text("Aus dem Gedächtnis …", color = palette.textSecondary) },
+            shape = RoundedCornerShape(12.dp),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedContainerColor = com.example.ui.ds.Immersive.Surface1,
+                unfocusedContainerColor = com.example.ui.ds.Immersive.Surface1,
+                disabledContainerColor = com.example.ui.ds.Immersive.Surface1,
+                focusedBorderColor = com.example.ui.ds.Immersive.Violet,
+                unfocusedBorderColor = Color.White.copy(alpha = 0.14f),
+                disabledBorderColor = Color.White.copy(alpha = 0.08f),
+                focusedTextColor = palette.textPrimary,
+                unfocusedTextColor = palette.textPrimary,
+                disabledTextColor = palette.textPrimary,
+                cursorColor = com.example.ui.ds.Immersive.Violet
+            )
         )
-        Text(
-            "Ruf die Struktur aus der letzten Sitzung ab, ohne Vorlage.",
-            style = MaterialTheme.typography.bodyMedium,
-            color = palette.textSecondary
-        )
+        if (!revealed) {
+            BeatPrimary(
+                text = if (modelAnswerDe != null) "Musterantwort zeigen" else "Fertig",
+                onClick = {
+                    if (modelAnswerDe != null) {
+                        revealed = true
+                    } else {
+                        onComplete()
+                    }
+                },
+                enabled = answered,
+                testTag = "transfer_reveal_btn"
+            )
+        } else if (modelAnswerDe != null) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(com.example.ui.ds.Immersive.Surface1)
+                    .padding(DsSpace.md)
+                    .testTag("transfer_model_answer"),
+                verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
+            ) {
+                Text("MUSTERANTWORT", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.textSecondary)
+                Text(modelAnswerDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+            }
+            Text("Wie nah warst du?", style = MaterialTheme.typography.bodyMedium, color = palette.textSecondary)
+            Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+                BeatGhost(
+                    text = "Noch unsicher",
+                    onClick = { onSelfCheck(false); onComplete() },
+                    modifier = Modifier.weight(1f),
+                    testTag = "transfer_check_unsure"
+                )
+                BeatPrimary(
+                    text = "Sitzt",
+                    onClick = { onSelfCheck(true); onComplete() },
+                    modifier = Modifier.weight(1f),
+                    testTag = "transfer_check_ok"
+                )
+            }
+        }
     }
 }
 

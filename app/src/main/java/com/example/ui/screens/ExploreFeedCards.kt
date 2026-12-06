@@ -241,8 +241,14 @@ private fun feedCardMeta(resource: GermanLearningResource): String {
     // 6 Dec 2026 (worker 2, owner audit): the publisher leads — "DW · ARTIKEL · 6 MIN
     // LESEN". The trust line keeps its own pinned shape (ExploreDiscoveryTest).
     val source = resource.sourceName.takeIf { it.isNotBlank() }
-    return (listOf(listOfNotNull(source, label, length).joinToString(" · ").uppercase(), exploreTrustLine(resource).uppercase()))
-        .filter { it.isNotBlank() }.joinToString("\n")
+    // 6 Dec 2026 (worker 2, owner directive): the render-time class leads line 2
+    // ("IN DER APP · …", "MIT LERNKARTE · …", "NUR VORSCHAU") ahead of the trust line.
+    val classLabel = exploreClassLabelDe(exploreResourceClass(resource)).uppercase()
+    val trust = exploreTrustLine(resource).uppercase()
+    return (listOf(
+        listOfNotNull(source, label, length).joinToString(" · ").uppercase(),
+        listOf(classLabel, trust).filter { it.isNotBlank() }.joinToString(" · ")
+    )).filter { it.isNotBlank() }.joinToString("\n")
 }
 
 /** Glass type badge, top-left of every feed card (mockup: icon + word on dark glass). */

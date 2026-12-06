@@ -60,7 +60,7 @@ class VisualBeatContentGateTest {
     }
 
     @Test
-    fun `delayed transfer always renders its recall scaffold`() {
+    fun `delayed transfer always renders its recall input`() {
         // DELAYED_TRANSFER resolves to VISUAL_TRANSFER, whose renderer needs
         // no payload (aligned with the 2.0 lane's mapping fix).
         assertTrue(beatHasRenderableContent(emptyBeat(DailyBeatType.DELAYED_TRANSFER), moduleAvailable = false))
