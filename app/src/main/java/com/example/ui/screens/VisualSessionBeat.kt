@@ -321,7 +321,7 @@ fun VisualSessionBeat(
                         } else {
                             null
                         }
-                        renderVisualLessonBeat(beat, module, pillarColor, onWordTapped, onRecordReadingResult, audioController, onRecordRepoStep, pilotInitialStage, pilotResumeStage, onPilotStageAdvanced, onPilotMediaQuizResult, onListeningFreeResponse, onPilotPuzzleFirstWrong, onPilotPuzzleSolved, onPilotRecallFirstChoice, onPilotContextFirstChoice, onSlideCheckpoint, onOpenLessonArticle) {
+                        renderVisualLessonBeat(beat, module, pillarColor, onWordTapped, onRecordReadingResult, audioController, onRecordRepoStep, pilotInitialStage, pilotResumeStage, onPilotStageAdvanced, onPilotMediaQuizResult, onListeningFreeResponse, onPilotPuzzleFirstWrong, onPilotPuzzleSolved, onPilotRecallFirstChoice, onPilotContextFirstChoice, onSlideCheckpoint, onOpenLessonArticle, onRateSrsCard) {
                             onBeatCompleted(beat.id, beat.beatType.name)
                         }
                     }
@@ -545,6 +545,7 @@ internal fun renderVisualLessonBeat(
     onPilotContextFirstChoice: (String, String, String, String, String, String, String, Boolean) -> Unit = { _, _, _, _, _, _, _, _ -> },
     onSlideCheckpoint: (C1Pillar, Int, Boolean) -> Unit = { _, _, _ -> },
     onOpenLessonArticle: (String) -> Unit = {},
+    onRateSrsCard: (C1VocabCard, Int) -> Unit = { _, _ -> },
     onComplete: () -> Unit
 ) {
     val palette = LocalVibePalette.current
@@ -662,9 +663,10 @@ internal fun renderVisualLessonBeat(
             // the SRS through the same path VisualMemoryBeat uses — but only for words that
             // ARE real curriculum cards (exact normalized phrase match). Unit frames without
             // a card stay self-check; no rating is invented for them.
+            val vocabContext = androidx.compose.ui.platform.LocalContext.current
             val vocabCards = remember(unit) {
                 C1CurriculumRepository.getInstance(
-                    androidx.compose.ui.platform.LocalContext.current.applicationContext
+                    vocabContext.applicationContext
                 ).getAllVocabCards()
             }
             val vocabWordsWithIds = remember(unit, vocabCards) {

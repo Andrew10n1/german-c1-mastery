@@ -1326,8 +1326,6 @@ private fun DsGhostAction(
     }
 }
 
-/** Designed error scene for blocked sources: a calm ringed page glyph, no red "!". */
-@Composable
 internal fun isMarkedHeading(paragraph: String): Boolean = paragraph.startsWith("## ")
 
 internal fun looksLikeHeading(paragraph: String): Boolean {

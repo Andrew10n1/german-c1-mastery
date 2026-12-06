@@ -130,6 +130,12 @@ internal fun MediaBeatAudioSection(
                     style = DsReadingBody,
                     color = palette.textPrimary
                 )
+                // 6 Dec 2026 (Instinct, owner audit): 16 bundled media missions ship with
+                // empty comprehensionProbes. Without a label they masquerade as complete
+                // listening missions; the caption keeps them honest discovery-only listens.
+                emptyProbesMediaLabel(mission.comprehensionProbes.size)?.let { label ->
+                    Text(label, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                }
                 mission.comprehensionProbes.forEach { probe ->
                     MediaProbeCard(probe = probe, pillarColor = pillarColor)
                 }
@@ -252,6 +258,12 @@ internal fun VisualTransferRecall(
         }
     }
 }
+
+
+/** Honest caption for missions without comprehension questions; null when probes exist. */
+internal fun emptyProbesMediaLabel(probeCount: Int): String? =
+    if (probeCount > 0) null
+    else "Hören ohne Quiz: Für diese Folge liegen noch keine Verständnisfragen vor."
 
 @Composable
 private fun MediaProbeCard(probe: com.example.domain.model.C1QuizItem, pillarColor: Color) {
