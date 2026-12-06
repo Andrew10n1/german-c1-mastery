@@ -65,7 +65,10 @@ sealed interface NaturalnessCoachUiState {
         val saving: Boolean = false,
         val saveError: String? = null
     ) : NaturalnessCoachUiState
-    data class Error(val message: String) : NaturalnessCoachUiState
+    /** [message] is [failure]'s honest German text; see [com.example.ai.AiCallState]. */
+    data class Error(val failure: com.example.ai.AiFailure) : NaturalnessCoachUiState {
+        val message: String get() = failure.messageDe
+    }
 }
 
 sealed interface TutorStreamUiState {
@@ -145,12 +148,18 @@ sealed interface SituationEvalUiState {
     data object Idle : SituationEvalUiState
     data object Loading : SituationEvalUiState
     data class Success(val feedback: SituationAiFeedback) : SituationEvalUiState
-    data class Error(val message: String) : SituationEvalUiState
+    /** [message] is [failure]'s honest German text; see [com.example.ai.AiCallState]. */
+    data class Error(val failure: com.example.ai.AiFailure) : SituationEvalUiState {
+        val message: String get() = failure.messageDe
+    }
 }
 
 sealed interface SpontaneousEvalUiState {
     data object Idle : SpontaneousEvalUiState
     data object Loading : SpontaneousEvalUiState
     data class Success(val evaluation: SpontaneousCoachingEvaluation) : SpontaneousEvalUiState
-    data class Error(val message: String) : SpontaneousEvalUiState
+    /** [message] is [failure]'s honest German text; see [com.example.ai.AiCallState]. */
+    data class Error(val failure: com.example.ai.AiFailure) : SpontaneousEvalUiState {
+        val message: String get() = failure.messageDe
+    }
 }

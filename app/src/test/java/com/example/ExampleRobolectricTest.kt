@@ -448,8 +448,9 @@ class ExampleRobolectricTest {
         assertNull(dao.getRepoUnitProgressById(sampleEx.id))
         assertEquals(completionsBefore, dao.getAllPillarMasteryOnce().associate { it.pillarId to it.activityCompletionCount })
 
-        // A real renderer completion still records practice evidence.
-        controller.recordPersonalizedBeat(sampleEx.id, "VISUAL_LESSON")
+        // A real renderer completion (a current DailyBeatType name, as passed by
+        // VisualSessionBeat via beat.beatType.name) still records practice evidence.
+        controller.recordPersonalizedBeat(sampleEx.id, "TEXTBOOK_VISUAL_BLUEPRINT")
         assertNotNull(dao.getRepoUnitProgressById(sampleEx.id))
     }
 

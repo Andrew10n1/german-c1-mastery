@@ -63,6 +63,75 @@ fun interface AdaptiveGeminiJsonClient {
     suspend fun generate(prompt: String): String
 }
 
+/**
+ * Track F (6 Dec 2026): the ONE outcome wrapper for every Gemini-backed
+ * feature surface — coach, spontaneous speaking, situation speaking. A caller
+ * renders [Loading] while the call runs, [Success] only for real model output,
+ * and [Error] with honest German text about what failed. A failure is never
+ * turned into fabricated success or silent fallback content.
+ */
+sealed interface AiCallState<out T> {
+    data object Loading : AiCallState<Nothing>
+    data class Success<T>(val value: T) : AiCallState<T>
+    data class Error(val failure: AiFailure) : AiCallState<Nothing>
+}
+
+/** Why a Gemini call produced no usable content. Never rendered on its own. */
+enum class AiFailureKind {
+    /** The learner input was empty or structurally unusable; nothing was scored. */
+    INPUT_REJECTED,
+
+    /** The provider did not answer inside its budget. */
+    TIMEOUT,
+
+    /** The model answered, but the output guard/schema rejected it. */
+    OUTPUT_REJECTED,
+
+    /** The provider could not be reached or returned no response at all. */
+    UNAVAILABLE,
+}
+
+/**
+ * Honest description of one failed AI call. [messageDe] is user-readable and
+ * states what actually happened; [technicalDetail] is for the diagnostics
+ * journal only and must never be shown to the learner.
+ */
+data class AiFailure(
+    val kind: AiFailureKind,
+    val messageDe: String,
+    val retryable: Boolean = true,
+    val technicalDetail: String? = null,
+) {
+    companion object {
+        const val TIMEOUT_MESSAGE_DE =
+            "Die KI-Antwort hat zu lange gedauert. Versuch es gleich nochmal."
+        const val REJECTED_MESSAGE_DE =
+            "Die KI-Antwort war unbrauchbar und wurde verworfen. Davon wurde nichts übernommen. Versuch es gleich nochmal."
+
+        fun inputRejected(messageDe: String) =
+            AiFailure(AiFailureKind.INPUT_REJECTED, messageDe, retryable = true)
+
+        /**
+         * Classifies [error] by what is actually known. Output-guard and
+         * parsing failures keep their own honest text; anything unrecognised
+         * falls back to [unavailableMessageDe] instead of inventing a cause.
+         */
+        fun from(error: Throwable?, unavailableMessageDe: String): AiFailure {
+            val detail = error?.message
+            val timeout = error is TimeoutCancellationException ||
+                detail.orEmpty().contains("timed out", ignoreCase = true) ||
+                detail.orEmpty().contains("zeitlimit", ignoreCase = true)
+            return when {
+                timeout -> AiFailure(AiFailureKind.TIMEOUT, TIMEOUT_MESSAGE_DE, technicalDetail = detail)
+                error is IllegalStateException || error is IllegalArgumentException ||
+                    error is org.json.JSONException ->
+                    AiFailure(AiFailureKind.OUTPUT_REJECTED, REJECTED_MESSAGE_DE, technicalDetail = detail)
+                else -> AiFailure(AiFailureKind.UNAVAILABLE, unavailableMessageDe, technicalDetail = detail)
+            }
+        }
+    }
+}
+
 /** Routes JSON generation through the §36 provider (timeout/retry/cost policies). */
 /**
  * Orchestrated client: every GeminiC1Service evaluation (speaking, writing,
@@ -146,7 +215,17 @@ class GeminiC1Service(
      */
     private val orchestrator = AiOrchestrator()
 
-    /** An injected client predates per-task routing and bypasses it unchanged. */
+    /**
+     * Optional test/integration seam. It deliberately stays outside the
+     * orchestrator (Track F, 6 Dec 2026): a client passed here is the complete
+     * transport for the call, so routing it "through" [orchestrator] would
+     * mean calling a provider again on top of it — double usage accounting,
+     * double cache entries and real network in tests that inject a fixed or
+     * failing lambda. The orchestrator is the factory for provider-backed
+     * clients, not a wrapper around an already-built one; therefore the
+     * injection is kept as-is and every user-facing consequence of a failed
+     * call is handled uniformly by [runCall] instead.
+     */
     private val injectedJsonClient: AdaptiveGeminiJsonClient? = adaptiveJsonClient
 
     /**
@@ -176,6 +255,37 @@ class GeminiC1Service(
             feedbackInstructionProvider = feedbackInstructionProvider,
             schema = schema
         )
+
+    /**
+     * Track F: the single funnel every Gemini-backed surface call goes
+     * through. It returns [AiCallState.Success] only for output that really
+     * came back from the model; a failed call becomes [AiCallState.Error] with
+     * honest German text ([AiFailure.messageDe]) and the raw message kept in
+     * [AiFailure.technicalDetail] for the diagnostics journal. Cancellation is
+     * rethrown unchanged, so a superseded request never renders as an error.
+     */
+    suspend fun <T> runCall(
+        unavailableMessageDe: String,
+        block: suspend () -> Result<T>,
+    ): AiCallState<T> = try {
+        block().fold(
+            onSuccess = { AiCallState.Success(it) },
+            onFailure = { error ->
+                if (error is TimeoutCancellationException) {
+                    AiCallState.Error(AiFailure.from(error, unavailableMessageDe))
+                } else {
+                    if (error is CancellationException) throw error
+                    AiCallState.Error(AiFailure.from(error, unavailableMessageDe))
+                }
+            },
+        )
+    } catch (timeout: TimeoutCancellationException) {
+        AiCallState.Error(AiFailure.from(timeout, unavailableMessageDe))
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (error: Exception) {
+        AiCallState.Error(AiFailure.from(error, unavailableMessageDe))
+    }
 
     // D-03 response schemas (29 Nov 2026): each lists exactly the fields its
     // prompt names and its parser requires, so a response missing one is

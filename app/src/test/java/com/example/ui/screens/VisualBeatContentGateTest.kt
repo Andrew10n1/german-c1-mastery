@@ -60,9 +60,10 @@ class VisualBeatContentGateTest {
     }
 
     @Test
-    fun `delayed transfer always renders its recall input`() {
-        // DELAYED_TRANSFER resolves to VISUAL_TRANSFER, whose renderer needs
-        // no payload (aligned with the 2.0 lane's mapping fix).
-        assertTrue(beatHasRenderableContent(emptyBeat(DailyBeatType.DELAYED_TRANSFER), moduleAvailable = false))
+    fun `delayed transfer without a real scenario is not renderable`() {
+        // TRACK B (6 Dec 2026, worker 3): the recall card needs a real scenario or
+        // question; without one the step is honestly unavailable, never a generic
+        // placeholder prompt.
+        assertFalse(beatHasRenderableContent(emptyBeat(DailyBeatType.DELAYED_TRANSFER), moduleAvailable = false))
     }
 }
