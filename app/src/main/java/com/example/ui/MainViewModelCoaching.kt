@@ -1,16 +1,29 @@
 package com.example.ui
 
-import com.example.domain.model.userFacingGerman
 import androidx.lifecycle.viewModelScope
+import com.example.ai.AiCallState
+import com.example.ai.AiFailure
 import com.example.domain.model.PersonalizedExercise
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
 /** Spontaneous-speaking and naturalness coaching flows cut out of MainViewModel (behavior-preserving). */
 
+/*
+ * Track F (6 Dec 2026): both flows below take their outcome from the one
+ * shared [AiCallState] wrapper, so a failed Gemini call always reaches the
+ * learner as honest error text instead of a spinner, a silent idle state or
+ * invented feedback.
+ */
+private const val SPONTANEOUS_UNAVAILABLE_DE =
+    "Das hat gerade nicht geklappt. Versuch es gleich nochmal."
+private const val COACH_UNAVAILABLE_DE =
+    "Der KI-Coach ist gerade nicht erreichbar. Versuch es gleich nochmal."
+
 internal fun MainViewModel.evaluateSpontaneousExerciseImpl(exercise: PersonalizedExercise, userReply: String) {
     if (userReply.isBlank()) {
-        _spontaneousEvalState.value = SpontaneousEvalUiState.Error("Bitte gib zuerst eine Antwort ein.")
+        _spontaneousEvalState.value =
+            SpontaneousEvalUiState.Error(AiFailure.inputRejected("Bitte gib zuerst eine Antwort ein."))
         return
     }
     val requestId = ++spontaneousEvalRequestId
@@ -18,48 +31,48 @@ internal fun MainViewModel.evaluateSpontaneousExerciseImpl(exercise: Personalize
     launchGuarded {
         _spontaneousEvalState.value = SpontaneousEvalUiState.Loading
         try {
-            val result = geminiService.evaluateSpontaneousCounterpart(
-                exerciseTitle = exercise.title,
-                subRegister = exercise.subRegister,
-                speakingPrompt = exercise.speakingTask,
-                interactionTwist = exercise.interactionTask,
-                userReply = normalizedReply
-            )
-            result.fold(
-                onSuccess = { evaluation ->
+            when (val outcome = geminiService.runCall(SPONTANEOUS_UNAVAILABLE_DE) {
+                geminiService.evaluateSpontaneousCounterpart(
+                    exerciseTitle = exercise.title,
+                    subRegister = exercise.subRegister,
+                    speakingPrompt = exercise.speakingTask,
+                    interactionTwist = exercise.interactionTask,
+                    userReply = normalizedReply
+                )
+            }) {
+                is AiCallState.Success -> {
                     diagnosticController.recordSpontaneousCoachingEval(
                         exercise = exercise,
                         userReply = normalizedReply,
-                        eval = evaluation
+                        eval = outcome.value
                     )
                     if (requestId == spontaneousEvalRequestId) {
-                        _spontaneousEvalState.value = SpontaneousEvalUiState.Success(evaluation)
+                        _spontaneousEvalState.value = SpontaneousEvalUiState.Success(outcome.value)
                     }
-                },
-                onFailure = { error ->
-                    if (error is CancellationException) throw error
+                }
+
+                is AiCallState.Error -> {
                     diagnosticController.recordInvalidEvaluation(
                         observationId = "spontaneous_failure_${exercise.id}_${System.currentTimeMillis()}",
                         taskType = "SPONTANEOUS_SPEAKING",
                         itemVersion = exercise.id,
                         pillar = exercise.mappedPillar,
                         promptId = exercise.id,
-                        rawFailure = error.localizedMessage ?: "AI assessment failed"
+                        rawFailure = outcome.failure.technicalDetail ?: "AI assessment failed"
                     )
                     if (requestId == spontaneousEvalRequestId) {
-                        _spontaneousEvalState.value = SpontaneousEvalUiState.Error(
-                            error.userFacingGerman("Das hat gerade nicht geklappt. Versuch es gleich nochmal.")
-                        )
+                        _spontaneousEvalState.value = SpontaneousEvalUiState.Error(outcome.failure)
                     }
                 }
-            )
+
+                AiCallState.Loading -> Unit
+            }
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (error: Exception) {
             if (requestId == spontaneousEvalRequestId) {
-                _spontaneousEvalState.value = SpontaneousEvalUiState.Error(
-                    error.userFacingGerman("Das hat gerade nicht geklappt. Versuch es gleich nochmal.")
-                )
+                _spontaneousEvalState.value =
+                    SpontaneousEvalUiState.Error(AiFailure.from(error, SPONTANEOUS_UNAVAILABLE_DE))
             }
         }
     }
@@ -74,7 +87,8 @@ internal fun MainViewModel.coachNaturalnessImpl(utterance: String, contextDe: St
     if (utterance.isBlank()) {
         naturalnessCoachRequestId++
         naturalnessSaveRequestId++
-        _naturalnessCoachState.value = NaturalnessCoachUiState.Error("Schreib oder sprich zuerst einen deutschen Satz.")
+        _naturalnessCoachState.value =
+            NaturalnessCoachUiState.Error(AiFailure.inputRejected("Schreib oder sprich zuerst einen deutschen Satz."))
         return
     }
     val requestId = ++naturalnessCoachRequestId
@@ -85,37 +99,37 @@ internal fun MainViewModel.coachNaturalnessImpl(utterance: String, contextDe: St
     launchGuarded {
         _naturalnessCoachState.value = NaturalnessCoachUiState.Loading
         try {
-            val result = geminiService.coachNaturalness(
-                utterance = normalizedUtterance,
-                contextDe = normalizedContext,
-                diagnosticBriefing = state.aiDiagnosticBriefing
-            )
-            result.fold(
-                onSuccess = { guidance ->
+            when (val outcome = geminiService.runCall(COACH_UNAVAILABLE_DE) {
+                geminiService.coachNaturalness(
+                    utterance = normalizedUtterance,
+                    contextDe = normalizedContext,
+                    diagnosticBriefing = state.aiDiagnosticBriefing
+                )
+            }) {
+                is AiCallState.Success -> {
                     if (requestId == naturalnessCoachRequestId) {
                         _naturalnessCoachState.value = NaturalnessCoachUiState.Success(
-                            guidance = guidance,
+                            guidance = outcome.value,
                             utterance = normalizedUtterance,
                             contextDe = normalizedContext
                         )
                     }
-                },
-                onFailure = { error ->
-                    if (error is CancellationException) throw error
+                }
+
+                is AiCallState.Error -> {
                     if (requestId == naturalnessCoachRequestId) {
-                        _naturalnessCoachState.value = NaturalnessCoachUiState.Error(
-                            error.userFacingGerman("Der KI-Coach ist gerade nicht erreichbar. Versuch es gleich nochmal.")
-                        )
+                        _naturalnessCoachState.value = NaturalnessCoachUiState.Error(outcome.failure)
                     }
                 }
-            )
+
+                AiCallState.Loading -> Unit
+            }
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (error: Exception) {
             if (requestId == naturalnessCoachRequestId) {
-                _naturalnessCoachState.value = NaturalnessCoachUiState.Error(
-                    error.userFacingGerman("Der KI-Coach ist gerade nicht erreichbar. Versuch es gleich nochmal.")
-                )
+                _naturalnessCoachState.value =
+                    NaturalnessCoachUiState.Error(AiFailure.from(error, COACH_UNAVAILABLE_DE))
             }
         }
     }
