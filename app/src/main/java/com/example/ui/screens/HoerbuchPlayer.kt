@@ -1,0 +1,107 @@
+package com.example.ui.screens
+
+import android.content.Context
+import android.media.MediaPlayer
+import android.widget.Toast
+
+/**
+ * Small wrapper around one MediaPlayer for the Hörbuch clips (7 Dec 2026). Plays a bundled asset,
+ * pauses, seeks, repeats one sentence ([playSegment]) and changes speed. Every call is guarded: a
+ * broken clip or a player in the wrong state never crashes the screen, it reports through [onError]
+ * once and the screen shows the failed state. Speed is applied only while playing, because on
+ * API 23-25 setting playback params on a stopped player starts playback.
+ */
+internal class HoerbuchPlayer(
+    private val context: Context,
+    private val onCompleted: () -> Unit = {},
+    private val onError: () -> Unit = {}
+) {
+    private var mp: MediaPlayer? = null
+    var speed: Float = 1f
+        private set
+
+    /** End of the sentence being repeated, in ms, or -1 while the whole clip plays. */
+    var segmentEndMs: Long = -1L
+        private set
+
+    val loaded: Boolean get() = mp != null
+
+    fun load(assetPath: String): Boolean {
+        release()
+        var created: MediaPlayer? = null
+        return try {
+            context.assets.openFd(assetPath).use { fd ->
+                created = MediaPlayer().apply {
+                    setDataSource(fd.fileDescriptor, fd.startOffset, fd.length)
+                    setOnCompletionListener { segmentEndMs = -1L; onCompleted() }
+                    setOnErrorListener { player, _, _ ->
+                        runCatching { player.release() }
+                        if (mp === player) mp = null
+                        onError()
+                        true
+                    }
+                    prepare()
+                }
+            }
+            mp = created
+            true
+        } catch (_: Throwable) {
+            runCatching { created?.release() }
+            runCatching { Toast.makeText(context, "Die Aufnahme lässt sich gerade nicht abspielen.", Toast.LENGTH_SHORT).show() }
+            false
+        }
+    }
+
+    fun durationMs(): Long = runCatching { mp?.duration?.toLong() ?: 0L }.getOrDefault(0L).coerceAtLeast(0L)
+
+    fun positionMs(): Long = runCatching { mp?.currentPosition?.toLong() ?: 0L }.getOrDefault(0L).coerceAtLeast(0L)
+
+    fun isPlaying(): Boolean = runCatching { mp?.isPlaying == true }.getOrDefault(false)
+
+    fun play(): Boolean {
+        val p = mp ?: return false
+        return runCatching { p.start(); applySpeed(); true }.getOrDefault(false)
+    }
+
+    fun pause() {
+        runCatching { mp?.takeIf { it.isPlaying }?.pause() }
+    }
+
+    fun seekTo(ms: Long) {
+        val d = durationMs()
+        runCatching { mp?.seekTo(ms.coerceIn(0L, if (d > 0) d else ms).toInt()) }
+    }
+
+    /** Play only [startMs]..[endMs]; the screen stops it when [segmentEndMs] is reached. */
+    fun playSegment(startMs: Long, endMs: Long): Boolean {
+        segmentEndMs = endMs
+        seekTo(startMs)
+        return play()
+    }
+
+    fun clearSegment() {
+        segmentEndMs = -1L
+    }
+
+    fun setSpeed(value: Float) {
+        speed = value
+        applySpeed()
+    }
+
+    private fun applySpeed() {
+        val p = mp ?: return
+        runCatching { if (p.isPlaying) p.playbackParams = p.playbackParams.setSpeed(speed) }
+    }
+
+    fun release() {
+        runCatching { mp?.release() }
+        mp = null
+        segmentEndMs = -1L
+    }
+}
+
+/** mm:ss for the progress line. */
+internal fun formatClock(ms: Long): String {
+    val total = (ms.coerceAtLeast(0L) / 1000).toInt()
+    return "%d:%02d".format(total / 60, total % 60)
+}
