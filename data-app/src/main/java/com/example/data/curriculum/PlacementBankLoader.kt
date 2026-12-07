@@ -41,6 +41,13 @@ object PlacementBankLoader {
         }
     }
 
+    /** Deterministic per-item shuffle that carries the correct answer to its new position. */
+    fun shuffleOptions(itemId: String, options: List<String>, correctIndex: Int): Pair<List<String>, Int> {
+        val order = options.indices.toMutableList()
+        order.shuffle(java.util.Random(itemId.hashCode().toLong()))
+        return order.map { options[it] } to order.indexOf(correctIndex)
+    }
+
     private fun parse(arr: JSONArray?): List<PlacementEngine.PlacementItem> =
         (0 until (arr?.length() ?: 0)).mapNotNull { i ->
             val p = arr!!.optJSONObject(i) ?: return@mapNotNull null
@@ -55,13 +62,17 @@ object PlacementBankLoader {
                 require(options.isNotEmpty()) { "Placement item ${p.optString("id")} has no options." }
                 require(options.distinct().size == options.size) { "Placement item ${p.optString("id")} has duplicate options." }
                 require(correctIndex in options.indices) { "Placement item ${p.optString("id")} correctIndex $correctIndex out of range." }
+                val id = p.getString("id")
+                // 7 Dec 2026: the shipped key was option A for 16 of 19 items, so "always A" scored
+                // as well as guessing. Order is shuffled per item, deterministically (same order every run).
+                val (shuffled, shuffledCorrect) = shuffleOptions(id, options, correctIndex)
                 PlacementEngine.PlacementItem(
-                    id = p.getString("id"),
+                    id = id,
                     pillar = C1Pillar.valueOf(p.getString("pillar")),
                     difficultyTier = p.getInt("difficultyTier").coerceIn(1, 4),
                     promptDe = p.getString("promptDe"),
-                    options = options,
-                    correctIndex = correctIndex,
+                    options = shuffled,
+                    correctIndex = shuffledCorrect,
                     explanationDe = p.getString("explanationDe")
                 )
             }.onFailure {
