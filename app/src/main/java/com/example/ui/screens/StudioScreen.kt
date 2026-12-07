@@ -20,6 +20,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.Headphones
 import androidx.compose.material.icons.rounded.MenuBook
 import androidx.compose.material.icons.rounded.Quiz
@@ -91,6 +92,8 @@ fun StudioScreen(
     onOpenFortschritt: () -> Unit = {},
     onOpenAussprache: () -> Unit = {},
     onOpenHoerbuch: () -> Unit = {},
+    onOpenLesetexte: () -> Unit = {},
+    onOpenSchreiben: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val ivory = DaylightColors.Ivory
@@ -205,6 +208,8 @@ fun StudioScreen(
                         ToolTile("studio_tool_fortschritt", "Fortschritt", Icons.Rounded.TrendingUp, "Serie und Abdeckung"),
                         ToolTile("studio_tool_aussprache", "Aussprache", Icons.Rounded.RecordVoiceOver, "Nachsprechen und vergleichen"),
                         ToolTile("studio_tool_hoerbuch", "Hörbuch", Icons.Rounded.Headphones, "Echte Stimmen, echter Text"),
+                        ToolTile("studio_tool_lesetexte", "Originaltexte", Icons.Rounded.MenuBook, "Echte Autoren, kein Lehrbuch"),
+                        ToolTile("studio_tool_schreiben", "Schreibaufgaben", Icons.Rounded.Edit, "Textsorten üben"),
                     ),
                     onClick = { tile ->
                         when (tile.tag) {
@@ -214,6 +219,8 @@ fun StudioScreen(
                             "studio_tool_curriculum" -> onOpenCurriculum()
                             "studio_tool_aussprache" -> onOpenAussprache()
                             "studio_tool_hoerbuch" -> onOpenHoerbuch()
+                            "studio_tool_lesetexte" -> onOpenLesetexte()
+                            "studio_tool_schreiben" -> onOpenSchreiben()
                             else -> onOpenFortschritt()
                         }
                     },

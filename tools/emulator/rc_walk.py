@@ -123,7 +123,7 @@ def walk_tabs(prefix):
 # Studio tool tiles sit below the fold: scroll Studio, tap the tile, look, come back.
 # Exams are hidden behind ExamFeature.enabled=false (7 Dec 2026, Instinct; owner order):
 # the Studio 'Prüfung' tile is not shown, so the walk must not look for it.
-TILES = ['Fortschritt', 'Aussprache', 'Hörbuch', 'Lehrwerk', 'Wiederholung', 'Vokabelkarten']
+TILES = ['Fortschritt', 'Aussprache', 'Hörbuch', 'Originaltexte', 'Schreibaufgaben', 'Lehrwerk', 'Wiederholung', 'Vokabelkarten']
 def open_studio():
     xml = dump('tmp_dock')
     return tap(xml, ['Studio'], exact=True, ymin=1800)
@@ -146,6 +146,8 @@ TILE_NEEDLES = {
     'Wiederholung': ['Wiederholung'],
     'Vokabelkarten': ['Vokabelkarten'],
     'Hörbuch': ['Echte Stimmen, echter Text'],
+    'Originaltexte': ['Echte Autoren, kein Lehrbuch'],
+    'Schreibaufgaben': ['Textsorten üben'],
 }
 def open_tile(prefix, tile):
     needles = TILE_NEEDLES.get(tile, [tile])
@@ -196,6 +198,22 @@ def walk_hoerbuch(prefix):
             fails.append('%s hoerbuch: no transcript sentence visible' % prefix)
     check('%s hoerbuch flow' % prefix)
 
+# Originaltexte (7 Dec 2026): open a real text, check that whole paragraphs and the source line render.
+def walk_lesetexte(prefix):
+    xml = dump('%s_lt_list' % prefix)
+    L('lesetexte list labels: ' + ' | '.join(l[:40] for l in labels(xml))[:700])
+    if not any('kein Lehrbuch' in l for l in labels(xml)):
+        fails.append('%s lesetexte: library header not shown' % prefix); return
+    # Any row: the first one whose label has a minutes marker ("Min.")
+    if not tap(xml, ['Min.'], ymin=300):
+        fails.append('%s lesetexte: no text row found' % prefix); return
+    time.sleep(3)
+    xml = dump('%s_lt_reader' % prefix)
+    shot('%s_lt_reader' % prefix)
+    if not any(len(l) > 120 for l in labels(xml)):
+        fails.append('%s lesetexte: no long paragraph visible' % prefix)
+    check('%s lesetexte flow' % prefix)
+
 def walk_exams(prefix):
     for tile in TILES:
         if not open_tile(prefix, tile):
@@ -204,6 +222,8 @@ def walk_exams(prefix):
         check('%s tile %s' % (prefix, tile))
         if tile == 'Hörbuch':
             walk_hoerbuch(prefix)
+        if tile == 'Originaltexte':
+            walk_lesetexte(prefix)
         if tile == 'Prüfung':
             xml = dump('%s_exam_hub' % prefix)
             L('exam hub labels: ' + ' | '.join(l[:40] for l in labels(xml))[:900])

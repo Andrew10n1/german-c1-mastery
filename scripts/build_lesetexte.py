@@ -161,6 +161,7 @@ def gutenberg_paragraphs(text):
         t = re.sub(r"=([^=]+)=", r"\1", t)      # =bold=
         t = re.sub(r"\+([^+]+)\+", r"\1", t)    # +gesperrt+
         t = re.sub(r"_([^_]+)_", r"\1", t)      # _italic_
+        t = re.sub(r"(?<![\w/:])/([^/\s][^/]{0,60}?)/(?![\w/])", r"\1", t)  # /italic/ (older Gutenberg markup)
         t = t.replace("[", "").replace("]", "") if re.fullmatch(r"\[[^\]]*\]", t) else t
         out.append(clean_paragraph(t))
     return out
@@ -180,9 +181,17 @@ def cut_at_sentence(paragraph, limit):
     return " ".join(acc)
 
 
-def select_excerpt(paragraphs, skip_words=0, min_words=MIN_WORDS, max_words=MAX_WORDS):
-    """Whole prose paragraphs, starting after skip_words of body text; stops once >= min_words."""
+def select_excerpt(paragraphs, skip_words=0, min_words=MIN_WORDS, max_words=MAX_WORDS, start_with=""):
+    """Whole prose paragraphs, starting at the paragraph that begins with start_with (else after
+    skip_words of body text); stops once >= min_words."""
     prose = [p for p in (clean_paragraph(x) for x in paragraphs) if looks_like_prose(p)]
+    if start_with:
+        for k, p in enumerate(prose):
+            if p.startswith(start_with):
+                prose = prose[k:]
+                break
+        else:
+            return [], 0
     skipped, i = 0, 0
     while i < len(prose) and skipped < skip_words:
         skipped += words(prose[i])
@@ -267,7 +276,7 @@ def fetch_gutenberg(spec, retrieved_at, local_dir=None):
 
 def build_one(spec, retrieved_at, local_dir):
     src = fetch_wikisource(spec, retrieved_at) if spec["kind"] == "wikisource" else fetch_gutenberg(spec, retrieved_at, local_dir)
-    chosen, total = select_excerpt(src["paragraphs"], spec.get("skipWords", 0))
+    chosen, total = select_excerpt(src["paragraphs"], spec.get("skipWords", 0), start_with=spec.get("startWith", ""))
     if not chosen:
         raise FetchError("only %d usable words" % total)
     return {

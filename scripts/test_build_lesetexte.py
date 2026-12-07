@@ -48,6 +48,17 @@ class T(unittest.TestCase):
         chosen, _ = b.select_excerpt(paras, skip_words=5)
         self.assertFalse(chosen[0].startswith("Vorwort"))
 
+    def test_start_with_begins_at_the_named_paragraph_and_refuses_if_absent(self):
+        paras = ["Vorwort " + SENT] + [("Anfang hier. " + SENT) * 1] + [SENT * 3] * 20
+        chosen, _ = b.select_excerpt(paras, start_with="Anfang hier")
+        self.assertTrue(chosen[0].startswith("Anfang hier"))
+        self.assertEqual(b.select_excerpt(paras, start_with="Gibt es nicht"), ([], 0))
+
+    def test_slash_italics_removed_but_urls_kept(self):
+        out = b.gutenberg_paragraphs("%s Herren /Andree/ und /Tams/ sowie http://www.pgdp.net/x/y ok." % SENT)[0]
+        self.assertIn("Herren Andree und Tams", out)
+        self.assertIn("http://www.pgdp.net/x/y", out)
+
     def test_cut_at_sentence_never_cuts_mid_sentence(self):
         p = "Eins zwei drei vier. Fünf sechs sieben acht. Neun zehn elf zwölf."
         self.assertEqual(b.cut_at_sentence(p, 8), "Eins zwei drei vier. Fünf sechs sieben acht.")

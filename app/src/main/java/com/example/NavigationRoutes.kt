@@ -63,6 +63,7 @@ const val ROUTE_SCHREIBEN_AUFGABEN = "schreiben_aufgaben"
 const val ROUTE_HOEREN_UEBUNG = "hoeren_uebung"
 // Hörbuch (7 Dec 2026): real LibriVox voices with the real Project Gutenberg text; opened from Studio.
 const val ROUTE_HOERBUCH = "hoerbuch"
+const val ROUTE_LESETEXTE = "lesetexte"
 // Diktat bank (4 Dec 2026, Instinct): human Tatoeba sentences with recordings; no visible entry yet.
 const val ROUTE_DIKTAT_BANK = "diktat_bank"
 const val ROUTE_SATZORDNUNG = "satzordnung"
@@ -120,7 +121,7 @@ internal fun dockRouteFor(route: String?): String? = when (route) {
     ROUTE_SRS_PROGNOSE, ROUTE_WOCHEN_BRIEF, ROUTE_EXAM_TRAINING, ROUTE_EXAM_MOCK, ROUTE_EXAM_MOCK_GOETHE, ROUTE_SCHREIBEN_AUFGABEN, ROUTE_HOEREN_UEBUNG,
     ROUTE_DIKTAT_BANK, ROUTE_SATZORDNUNG, ROUTE_BUNDESTAG_SPRECHEN -> ROUTE_HUB
     ROUTE_LESESAAL -> ROUTE_BIBLIOTHEK
-    ROUTE_SPEAK, ROUTE_LISTENING, ROUTE_WRITING, ROUTE_FLASHCARDS, ROUTE_UBEN, ROUTE_EXAM, ROUTE_AUSSPRACHE, ROUTE_HOERBUCH -> ROUTE_STUDIO
+    ROUTE_SPEAK, ROUTE_LISTENING, ROUTE_WRITING, ROUTE_FLASHCARDS, ROUTE_UBEN, ROUTE_EXAM, ROUTE_AUSSPRACHE, ROUTE_HOERBUCH, ROUTE_LESETEXTE -> ROUTE_STUDIO
     else -> route
 }
 

@@ -631,7 +631,9 @@ fun GermanC1AppRoot(
                             onOpenProfile = { openSubScreen(ROUTE_PROFILE) },
                             onOpenFortschritt = { openSubScreen(ROUTE_FORTSCHRITT) },
                             onOpenAussprache = { openSubScreen(ROUTE_AUSSPRACHE) },
-                            onOpenHoerbuch = { openSubScreen(ROUTE_HOERBUCH) }
+                            onOpenHoerbuch = { openSubScreen(ROUTE_HOERBUCH) },
+                            onOpenLesetexte = { openSubScreen(ROUTE_LESETEXTE) },
+                            onOpenSchreiben = { openSubScreen(ROUTE_SCHREIBEN_AUFGABEN) }
                         )
                     }
 
@@ -1057,6 +1059,21 @@ fun GermanC1AppRoot(
                                     "Hörbuch-Diktat",
                                 )
                             }
+                        )
+                    }
+
+                    composable(ROUTE_LESETEXTE) {
+                        val wordLookupState by viewModel.wordLookupState.collectAsStateWithLifecycle()
+                        val sentenceTranslationState by viewModel.sentenceTranslationState.collectAsStateWithLifecycle()
+                        com.example.ui.screens.LesetexteScreen(
+                            onBack = { popOrGoHome() },
+                            wordLookupState = wordLookupState,
+                            sentenceTranslationState = sentenceTranslationState,
+                            onWordTapped = { word, sentence, sourceTitle -> viewModel.lookupTappedWord(word, sentence, sourceTitle) },
+                            onSaveTappedWord = viewModel::saveTappedWord,
+                            onDismissWordSheet = viewModel::dismissWordLookup,
+                            onTranslateSentence = viewModel::translateActiveSentence,
+                            onSpeakWord = viewModel::speakGermanWord
                         )
                     }
 
