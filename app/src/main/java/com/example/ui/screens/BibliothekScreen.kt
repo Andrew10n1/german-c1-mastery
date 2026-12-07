@@ -9,7 +9,8 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.ui.draw.drawWithCache
-import androidx.compose.ui.semantics.selected
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import com.example.ui.ds.DaylightGrain
 import com.example.ui.ds.DaylightColors
 import com.example.ui.ds.DaylightLabel
@@ -639,7 +640,7 @@ private fun BibliothekFilterChips(selected: Int, onSelect: (Int) -> Unit) {
     val labels = listOf("Wörter", "Texte")
     // 6 Dec 2026 (worker 3, rc-2 critique): a local chip, not the shared DsChip. Spec s3/s7:
     // radius 12, selected = 16% violet fill with violet text, unselected = quiet ElevatedSurface.
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth().selectableGroup()) {
         labels.forEachIndexed { index, label ->
             val on = index == selected
             val fill = if (on) PaletteB.AccentViolet.copy(alpha = 0.16f) else PaletteB.ElevatedSurface
@@ -651,10 +652,9 @@ private fun BibliothekFilterChips(selected: Int, onSelect: (Int) -> Unit) {
                     .weight(1f)
                     .clip(RoundedCornerShape(12.dp))
                     .background(fill)
-                    .heightIn(min = 46.dp)
-                    .clickable(role = Role.Button) { onSelect(index) }
+                    .heightIn(min = 48.dp)
+                    .selectable(selected = on, role = Role.RadioButton, onClick = { onSelect(index) })
                     .padding(horizontal = 18.dp, vertical = 10.dp)
-                    .semantics { this.selected = on }
                     .testTag("library_filter_$index"),
                 contentAlignment = Alignment.Center
             ) {

@@ -109,7 +109,7 @@ fun HoerenUebungScreen(
       ImmersiveBackdrop(ac, decor = HeroDecor.Waves) {
         if (set == null) {
             Column(Modifier.fillMaxSize().statusBarsPadding().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                ImmersiveTopBar("Hören", 0, 1, onBack, "hoeren_uebung", accent = ac)
+                ImmersiveTopBar("Hören", 0, 1, onBack, "hoeren_uebung", accent = ac, showProgress = false)
                 Spacer(Modifier.height(48.dp))
                 com.example.ui.ds.SkillScene(com.example.ui.ds.SceneKind.Hoeren, ac, Modifier.fillMaxWidth().height(96.dp))
                 Spacer(Modifier.height(18.dp))

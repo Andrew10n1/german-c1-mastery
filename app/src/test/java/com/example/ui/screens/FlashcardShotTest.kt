@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import androidx.compose.ui.test.assertContentDescriptionEquals
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
@@ -34,6 +35,10 @@ class FlashcardShotTest : BeatShotTestBase() {
         shot("lane_m_overview")
         compose.onNodeWithTag("flashcards_start").performScrollTo().performClick()
         settle()
+        // Icon-only controls carry spoken names (UX audit P0-1, 7 Dec 2026).
+        compose.onNodeWithTag("flashcards_hint", useUnmergedTree = true).assertContentDescriptionEquals("Hinweis zeigen")
+        compose.onNodeWithTag("flashcards_reveal", useUnmergedTree = true).assertContentDescriptionEquals("Lösung zeigen")
+        compose.onNodeWithTag("flashcards_back", useUnmergedTree = true).assertContentDescriptionEquals("Sitzung beenden")
         shot("lane_m_flashcard_front")
         compose.onNodeWithTag("flashcards_reveal").performClick()
         settle()
