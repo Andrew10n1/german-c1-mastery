@@ -138,7 +138,7 @@ private fun PlacementLoadingScreen() {
         Spacer(Modifier.height(24.dp))
         Text("SONARE · EINSTUFUNG", style = DaylightLabel, color = SkillAccent.Pruefung.glow)
         Spacer(Modifier.height(10.dp))
-        Text("Dein Ausgangspunkt.", style = daylightSerif(30.sp).copy(fontWeight = FontWeight.Bold), color = Color.White)
+        Text("Dein Ausgangspunkt.", style = daylightSerif(30.sp), color = Color.White)
         Spacer(Modifier.height(20.dp))
         DsSkeletonLines(Modifier.fillMaxWidth(0.7f), lineCount = 4)
     }
@@ -151,7 +151,7 @@ private fun PlacementStaleScreen(onRestart: () -> Unit) {
         Spacer(Modifier.height(24.dp))
         Text("EINSTUFUNG", style = DaylightLabel, color = ac.glow)
         Spacer(Modifier.height(10.dp))
-        Text("Die Aufgaben haben sich geändert.", style = daylightSerif(30.sp).copy(fontWeight = FontWeight.Bold), color = Color.White)
+        Text("Die Aufgaben haben sich geändert.", style = daylightSerif(30.sp), color = Color.White)
         Spacer(Modifier.height(10.dp))
         Text(
             "Die Aufgabenfolge hat sich geändert. Starte die Einstufung neu.",
@@ -200,7 +200,7 @@ private fun PlacementQuestionContent(
             }
             Text(
                 "${(progress * 100).toInt()} %",
-                style = daylightSerif(24.sp).copy(fontWeight = FontWeight.Bold),
+                style = daylightSerif(24.sp),
                 color = Color.White
             )
         }
@@ -220,7 +220,7 @@ private fun PlacementQuestionContent(
         Text(
             item.promptDe,
             modifier = Modifier.testTag("placement_prompt"),
-            style = daylightSerif(28.sp).copy(fontWeight = FontWeight.Bold, lineHeight = 34.sp),
+            style = daylightSerif(28.sp).copy(lineHeight = 34.sp),
             color = Color.White
         )
         Spacer(Modifier.height(22.dp))

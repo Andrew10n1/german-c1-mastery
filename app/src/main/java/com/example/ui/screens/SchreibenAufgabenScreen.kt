@@ -300,7 +300,7 @@ internal fun FormatTile(label: String, icon: ImageVector, tag: String, onClick: 
     ) {
         Icon(icon, contentDescription = null, tint = ac.glow, modifier = Modifier.size(26.dp))
         Spacer(Modifier.width(16.dp))
-        Text(label, style = daylightSerif(22.sp).copy(fontWeight = FontWeight.SemiBold), color = Color.White)
+        Text(label, style = daylightSerif(22.sp), color = Color.White)
     }
 }
 
