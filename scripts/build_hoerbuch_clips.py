@@ -115,7 +115,11 @@ def main() -> int:
         if only and work["id"] not in only:
             continue
         print(f"== {work['id']}", flush=True)
-        raw = fetch(f"https://www.gutenberg.org/cache/epub/{work['gutenbergId']}/pg{work['gutenbergId']}.txt").decode("utf-8")
+        local = os.path.join(os.path.dirname(__file__), "hoerbuch_texts", f"pg{work['gutenbergId']}.txt")
+        if os.path.isfile(local):   # pinned copy of the exact public-domain text (provenance)
+            raw = open(local, encoding="utf-8").read()
+        else:
+            raw = fetch(f"https://www.gutenberg.org/cache/epub/{work['gutenbergId']}/pg{work['gutenbergId']}.txt").decode("utf-8")
         sentences, flat = h.book_sentences(h.strip_gutenberg(raw))
         lv = librivox_sections(work["librivoxBookId"])
         by_no = {int(s["section_number"]): s for s in lv["sections"]}
