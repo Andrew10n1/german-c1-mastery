@@ -1,0 +1,34 @@
+{
+  "works": [
+    {
+      "id": "zweig_brennendes_geheimnis",
+      "title": "Brennendes Geheimnis",
+      "author": "Stefan Zweig",
+      "year": 1911,
+      "register": "Erzählprosa",
+      "librivoxBookId": "8359",
+      "librivoxUrl": "https://librivox.org/brennendes-geheimnis-by-stefan-zweig/",
+      "archiveId": "brennendes_geheimnis_jn_librivox",
+      "gutenbergId": 24173,
+      "textSource": "https://www.gutenberg.org/ebooks/24173",
+      "note": "Erzählung; literarisches Hochdeutsch, lange Sätze.",
+      "sections": [1, 2, 3],
+      "maxClipsPerSection": 5
+    },
+    {
+      "id": "freud_ueber_psychoanalyse",
+      "title": "Über Psychoanalyse (fünf Vorlesungen)",
+      "author": "Sigmund Freud",
+      "year": 1910,
+      "register": "Vortrag / Sachprosa",
+      "librivoxBookId": "4772",
+      "librivoxUrl": "https://librivox.org/uber-psychoanalyse-by-sigmund-freud/",
+      "archiveId": "ueber_psychoanalyse_1109_librivox",
+      "gutenbergId": 20613,
+      "textSource": "https://www.gutenberg.org/ebooks/20613",
+      "note": "Wissenschaftlicher Vortrag; Argumentationsstruktur, Fachwortschatz.",
+      "sections": [1, 2, 3, 4],
+      "maxClipsPerSection": 4
+    }
+  ]
+}

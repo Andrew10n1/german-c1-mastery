@@ -1,0 +1,48 @@
+name: Hörbuch clips (LibriVox + Gutenberg, manual)
+
+# 7 Dec 2026. Builds the real-listening clip set on a networked runner (the authoring sandbox
+# cannot reach archive.org download hosts). Downloads LibriVox section MP3s + the Project Gutenberg
+# text, runs Vosk ASR, aligns to the BOOK text, cuts clips, then commits the result to the SAME
+# branch it was dispatched on. Commits made with GITHUB_TOKEN do not trigger other workflows.
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'Comma-separated work ids from scripts/hoerbuch_works.json (empty = all)'
+        default: ''
+      model:
+        description: 'Vosk German model name'
+        default: 'vosk-model-small-de-0.15'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Install vosk
+        run: pip install vosk
+      - name: Offline unit tests of the alignment logic
+        run: python3 -m pytest scripts/test_hoerbuch_align.py -q
+      - name: Download Vosk model
+        run: |
+          curl -fsSL -o model.zip "https://alphacephei.com/vosk/models/${{ inputs.model }}.zip"
+          unzip -q model.zip
+      - name: Build clips
+        run: |
+          python3 scripts/build_hoerbuch_clips.py --model "${{ inputs.model }}" --out app/src/main/assets/hoerbuch --only "${{ inputs.only }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hoerbuch-clips
+          path: app/src/main/assets/hoerbuch
+      - name: Commit clips to the dispatched branch
+        run: |
+          git config user.name "hoerbuch-clips[bot]"
+          git config user.email "actions@users.noreply.github.com"
+          git add app/src/main/assets/hoerbuch
+          git commit -m "Hörbuch clips: LibriVox + Gutenberg build (script-aligned, not checked by ear)" || exit 0
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
