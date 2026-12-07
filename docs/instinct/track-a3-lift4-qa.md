@@ -161,3 +161,7 @@
 - **c1x-mediate-health**: HELD BACK - Einheit: richtige Option ist 3/5 mal die längste (> 1/3)
 - **c1x-revise-cohesion**: HELD BACK - Einheit: richtige Option ist 5/5 mal die längste (> 1/3)
 - **s0-repair**: HELD BACK - Einheit: richtige Option ist 4/5 mal die längste (> 1/3)
+- **c1x-explain-passive**: HELD BACK - Einheit: richtige Option ist 3/5 mal die längste (> 1/3)
+- **c1x-mediate-health**: HELD BACK - Einheit: richtige Option ist 3/5 mal die längste (> 1/3)
+- **c1x-revise-cohesion**: HELD BACK - Einheit: richtige Option ist 3/5 mal die längste (> 1/3)
+- **s0-repair**: HELD BACK - Einheit: richtige Option ist 3/5 mal die längste (> 1/3)
