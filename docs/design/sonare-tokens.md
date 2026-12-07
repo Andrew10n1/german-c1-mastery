@@ -162,3 +162,11 @@ geklappt"), body ("Prüfe deine Verbindung und versuche es noch einmal.") and a 
 `onRetry` is set. Rule: Error for a failed load (always offer retry), Empty for a load that succeeded with
 nothing in it; never show one as the other. Tags: `tag`, `${tag}_title|_body|_label|_retry|_action|_progress|_skeleton`.
 `ImmersiveStateScreen` and `ImmersiveLoading` stay as they are for the story screens.
+
+## 8. Feedback: `SonareFeedback`
+
+`val feedback = rememberSonareFeedback()` then `feedback.correct()`, `feedback.wrong()`, `feedback.goal()`
+(each returns whether a haptic was requested; none throws). API 30+: `CONFIRM` / `REJECT`; below 30 correct and
+wrong are silent; goal is one `LONG_PRESS` on every level. Taps keep the light `TextHandleMove` tick. Haptics
+only, no sound. Pair the haptic with a visible state (icon plus word); never let the haptic carry the result.
+Gold is for the goal moment only.
