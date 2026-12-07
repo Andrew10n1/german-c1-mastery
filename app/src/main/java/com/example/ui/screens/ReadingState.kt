@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import android.content.Context
+import androidx.core.content.edit
 
 /**
  * Small on-device state for the real-text reader (7 Dec 2026): which Originaltexte were read to the end
@@ -22,14 +23,14 @@ internal object ReadingState {
     fun setRead(context: Context, id: String, read: Boolean) {
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val next = readIds(context).let { if (read) it + id else it - id }
-        prefs.edit().putStringSet(KEY_READ, next).apply()
+        prefs.edit { putStringSet(KEY_READ, next) }
     }
 
     fun sizeIndex(context: Context): Int =
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getInt(KEY_SIZE, DEFAULT_SIZE_INDEX).coerceIn(0, SIZES_SP.lastIndex)
 
     fun setSizeIndex(context: Context, index: Int) {
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putInt(KEY_SIZE, index.coerceIn(0, SIZES_SP.lastIndex)).apply()
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit { putInt(KEY_SIZE, index.coerceIn(0, SIZES_SP.lastIndex)) }
     }
 }
 
