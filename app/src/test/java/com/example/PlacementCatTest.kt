@@ -317,4 +317,14 @@ class PlacementCatTest {
             rhet.theta < est.theta + 1.0)
         assertNotEquals(0, rhet.answered)
     }
+
+    @Test fun `summary counts real and model drafted answers and carries a band distribution`() {
+        val run = simulate(0.3, 8)
+        val cat = PlacementCat.result(bank, run.state).cat!!
+        assertEquals(run.asked.size, cat.realItems + cat.modelDraftedItems)
+        assertEquals(run.asked.count { !it.modelDrafted }, cat.realItems)
+        assertEquals(PlacementCat.Band.entries.size, cat.bandProbabilities.size)
+        assertEquals(1.0, cat.bandProbabilities.sumOf { it.toDouble() }, 1e-4)
+        if (cat.bandProbability >= 0.6f) assertNull(cat.neighbourBand) else assertNotNull(cat.neighbourBand)
+    }
 }
