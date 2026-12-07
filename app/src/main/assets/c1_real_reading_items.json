@@ -1102,98 +1102,98 @@
   {
     "items": [
       {
-        "correctIndex": 3,
-        "explanation": "Im Text heißt es: „Der Begriff der Telearbeit tauchte erstmals 1976 in den USA als „Telependeln“ (englisch telecommuting) auf, womit der Weg der Arbeitsmittel vom Arbeitsplatz zur Wohnung gemeint war.“ Passend ist „1976“.",
-        "keySentence": "Der Begriff der Telearbeit tauchte erstmals 1976 in den USA als „Telependeln“ (englisch telecommuting) auf, womit der Weg der Arbeitsmittel vom Arbeitsplatz zur Wohnung gemeint war.",
+        "correctIndex": 1,
+        "explanation": "Der Text beschreibt umfassend die verschiedenen Formen der ortsungebundenen Arbeit mittels Telekommunikation (von den Anfängen 1976 über verschiedene Varianten wie Heimarbeit und Hybridarbeit bis hin zur aktuellen Gesetzgebung ab 2025), womit Option 1 die zentrale Essenz korrekt wiedergibt. Die anderen Optionen enthalten falsche Einschränkungen oder sachliche Irrtümer im Widerspruch zum Text.",
+        "keySentence": "Die Telearbeit (...) ist eine Arbeitsorganisation, bei der Arbeitnehmer ihre Arbeitsaufgaben ganz oder teilweise außerhalb der Geschäftsräume oder Betriebsstätten des Arbeitgebers überwiegend durch Telekommunikation ausüben.",
         "options": [
-          "2020",
-          "2016",
-          "2025",
-          "1976"
+          "Telearbeit bezeichnet ausschließlich die Arbeit im privaten Homeoffice und hat erst während der COVID-19-Pandemie weltweit ihren Ursprung gefunden.",
+          "Telearbeit umfasst diverse Arbeitsformen außerhalb des Betriebssitzes mittels Informations- und Kommunikationstechnik, deren rechtlicher und praktischer Rahmen sich seit den Anfängen stetig weiterentwickelt hat.",
+          "Telearbeit ist ein rein juristischer Begriff, der in Deutschland seit 1976 exklusiv durch das Heimarbeitsgesetz in Kombination mit dem Arbeitsstättenrecht streng definiert wird.",
+          "Telearbeit beschreibt primär die Verlagerung von Arbeitsplätzen in sogenannte Telecenter, während die Tätigkeit in der eigenen Wohnung seit 2025 gesetzlich verboten ist."
         ],
         "provenance": {
-          "authorship": "machine-draft-from-real-text",
+          "authorship": "machine-lifted-from-real-text",
           "derivedFrom": "c1_real_readings.json:c1x-exp-09 (https://de.wikipedia.org/wiki/Telearbeit)",
-          "distractorSource": "text",
-          "review": "pending"
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
         },
-        "question": "Welche Angabe passt laut Text in die Lücke? «Der Begriff der Telearbeit tauchte erstmals ____ in den USA als „Telependeln“ (englisch telecommuting) auf, womit der Weg der Arbeitsmittel vom Arbeitsplatz zur Wohnung gemeint war.»",
-        "type": "DETAIL"
+        "question": "Welche zentrale Aussage lässt sich über den Begriff und die Entwicklung der Telearbeit aus dem Text ableiten?",
+        "type": "KERNAUSSAGE"
       },
       {
         "correctIndex": 1,
-        "explanation": "Im Text heißt es: „Zu den frühen Experimenten mit Telearbeit zählten die Aktivitäten der damaligen Schweizerischen Kreditanstalt.“ Passend ist „damaligen“.",
+        "explanation": "Der Text besagt explizit, dass die Schweizerische Kreditanstalt 1989 rund 65 Mitarbeiter in sechs Workcenters beschäftigte und die Bilanz des Versuchs nach vier Jahren in Bezug auf Produktivität positiv ausfiel.",
         "keySentence": "Zu den frühen Experimenten mit Telearbeit zählten die Aktivitäten der damaligen Schweizerischen Kreditanstalt.",
         "options": [
-          "getragen",
-          "damaligen",
-          "jeweiligen",
-          "festlegen"
+          "Sie wurden nach kurzer Zeit wegen sinkender Produktivität und technischer Mängel wieder eingestellt.",
+          "Sie fanden in sechs sogenannten Workcenters statt und ergaben nach vier Jahren eine positive Produktivitätsbilanz.",
+          "Sie wurden von der Schweizerischen Kreditanstalt initiiert, um ausschließlich mobile Arbeitsplätze in Kundenwohnungen zu testen.",
+          "Sie konzentrierten sich auf die Errichtung von Televillages in Lausanne und Lugano für externe Handelsvertreter."
         ],
         "provenance": {
-          "authorship": "machine-draft-from-real-text",
+          "authorship": "machine-lifted-from-real-text",
           "derivedFrom": "c1_real_readings.json:c1x-exp-09 (https://de.wikipedia.org/wiki/Telearbeit)",
-          "distractorSource": "text",
-          "review": "pending"
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
         },
-        "question": "Welches Wort passt in diesem Zusammenhang in die Lücke? «Zu den frühen Experimenten mit Telearbeit zählten die Aktivitäten der ____ Schweizerischen Kreditanstalt.»",
+        "question": "Was wird über frühe Experimente mit Telearbeit in der Schweiz im Jahr 1989 im Text berichtet?",
+        "type": "DETAIL"
+      },
+      {
+        "correctIndex": 0,
+        "explanation": "Der Text führt aus, dass Telearbeit einen arbeitsrechtlichen Regulationsbedarf nach sich zieht und darüber hinaus Eigentums-, datenschutz-, haftungsrechtliche Fragen berührt, die im Rahmen des Arbeitsvertrages, der Betriebsverfassung oder durch die Tarifparteien nicht immer vollständig zu lösen sind.",
+        "keySentence": "Mehr als andere Arbeitsformen zieht Telearbeit nicht nur einen arbeitsrechtlichen Regulationsbedarf nach sich, sondern berührt darüber hinaus eigentums-, datenschutz-, haftungsrechtliche usw. Fragen, die im Rahmen des Arbeitsvertrages, der Betriebsverfassung oder durch die Tarifparteien nicht immer vollständig zu lösen sind.",
+        "options": [
+          "Telearbeit erfordert aufgrund ihrer Natur über klassische Arbeitsverträge hinausgehende Regelungen, die beispielsweise auch Eigentums- und Datenschutzfragen berühren.",
+          "Sämtliche rechtlichen Unklarheiten bezüglich der Telearbeit im Ausland wurden durch das Telearbeitsgesetz zum 1. Januar 2025 vollständig und international einheitlich gelöst.",
+          "Für sämtliche Formen mobiler Arbeit existieren detaillierte staatliche Konkretisierungen durch den Arbeitsschutzausschuss.",
+          "Arbeitgeber sind verpflichtet, jedem Arbeitnehmer im Ausland uneingeschränkt ein kostenloses Touristenvisum für Remote-Arbeit bereitzustellen."
+        ],
+        "provenance": {
+          "authorship": "machine-lifted-from-real-text",
+          "derivedFrom": "c1_real_readings.json:c1x-exp-09 (https://de.wikipedia.org/wiki/Telearbeit)",
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
+        },
+        "question": "Welcher Schluss lässt sich bezüglich der arbeitsrechtlichen und organisatorischen Regelung von Telearbeit im Text ziehen?",
+        "type": "INFERENCE"
+      },
+      {
+        "correctIndex": 0,
+        "explanation": "Im Text steht im entsprechenden historischen Kontext exakt das Wort «Arbeitsmittel». Die anderen Optionen (Arbeitskräfte, Arbeitszeiten, Arbeitsverträge) ergeben an dieser Stelle im Text keinen Sinn.",
+        "keySentence": "Der Begriff der Telearbeit tauchte erstmals 1976 in den USA als „Telependeln“ (englisch telecommuting) auf, womit der Weg der Arbeitsmittel vom Arbeitsplatz zur Wohnung gemeint war.",
+        "options": [
+          "Arbeitsmittel",
+          "Arbeitskräfte",
+          "Arbeitszeiten",
+          "Arbeitsverträge"
+        ],
+        "provenance": {
+          "authorship": "machine-lifted-from-real-text",
+          "derivedFrom": "c1_real_readings.json:c1x-exp-09 (https://de.wikipedia.org/wiki/Telearbeit)",
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
+        },
+        "question": "Welches Wort ergänzt die Lücke im folgenden Satz aus dem Text grammatisch und semantisch korrekt?\n\n«Der Begriff der Telearbeit tauchte erstmals 1976 in den USA als „Telependeln“ (englisch telecommuting) auf, womit der Weg der ____ vom Arbeitsplatz zur Wohnung gemeint war.»",
         "type": "VOCABULARY"
       },
       {
-        "correctIndex": 0,
-        "explanation": "Im Text heißt es: „Die Telearbeit hat durch die Corona-Pandemie seit Januar 2020 in den Industriestaaten einen Schub bekommen, weil sie soziale Kontakte erheblich minimiert.“ Passend ist „2020“.",
-        "keySentence": "Die Telearbeit hat durch die Corona-Pandemie seit Januar 2020 in den Industriestaaten einen Schub bekommen, weil sie soziale Kontakte erheblich minimiert.",
-        "options": [
-          "2020",
-          "1995",
-          "1994",
-          "2025"
-        ],
-        "provenance": {
-          "authorship": "machine-draft-from-real-text",
-          "derivedFrom": "c1_real_readings.json:c1x-exp-09 (https://de.wikipedia.org/wiki/Telearbeit)",
-          "distractorSource": "text",
-          "review": "pending"
-        },
-        "question": "Welche Angabe passt laut Text in die Lücke? «Die Telearbeit hat durch die Corona-Pandemie seit Januar ____ in den Industriestaaten einen Schub bekommen, weil sie soziale Kontakte erheblich minimiert.»",
-        "type": "DETAIL"
-      },
-      {
         "correctIndex": 1,
-        "explanation": "Im Text heißt es: „Gemäß § 5 Abs. 1 BetrVG gelten Arbeitskräfte in Telearbeit als Arbeitnehmer, können also unter anderem in den Betriebsrat gewählt werden.“ Passend ist „Betriebsrat“.",
-        "keySentence": "Gemäß § 5 Abs. 1 BetrVG gelten Arbeitskräfte in Telearbeit als Arbeitnehmer, können also unter anderem in den Betriebsrat gewählt werden.",
+        "explanation": "Der Text legt fest: „Steuerrechtlich kann laut dem Telearbeitsgesetz unter bestimmten Bedingungen eine „Telearbeitspauschale“ geltend gemacht werden, allerdings nur, wenn der Arbeitgeber die Telearbeitstage und Pauschale im Lohnzettel oder der Lohnbescheinigung ausweist.“",
+        "keySentence": "Steuerrechtlich kann laut dem Telearbeitsgesetz unter bestimmten Bedingungen eine „Telearbeitspauschale“ geltend gemacht werden, allerdings nur, wenn der Arbeitgeber die Telearbeitstage und Pauschale im Lohnzettel oder der Lohnbescheinigung ausweist.",
         "options": [
-          "Rechtsanspruch",
-          "Betriebsrat",
-          "Beschäftigten",
-          "Arbeitgeber"
+          "Der Arbeitnehmer muss ausschließlich im Ausland arbeiten und ein spezielles Remote-Visum besitzen.",
+          "Der Arbeitgeber muss die Telearbeitstage und die Pauschale im Lohnzettel oder in der Lohnbescheinigung ausweisen.",
+          "Die Tätigkeit darf nur in einem Co-Working-Space oder Internet-Café und nicht in einer Privatwohnung ausgeübt werden.",
+          "Es muss zwingend ein dauerhafter Arbeitsplatz in den zentralen Geschäftsräumen des Unternehmens nachgewiesen werden."
         ],
         "provenance": {
-          "authorship": "machine-draft-from-real-text",
+          "authorship": "machine-lifted-from-real-text",
           "derivedFrom": "c1_real_readings.json:c1x-exp-09 (https://de.wikipedia.org/wiki/Telearbeit)",
-          "distractorSource": "text",
-          "review": "pending"
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
         },
-        "question": "Welches Wort passt laut Text in die Lücke? «Gemäß § 5 Abs. 1 BetrVG gelten Arbeitskräfte in Telearbeit als Arbeitnehmer, können also unter anderem in den ____ gewählt werden.»",
-        "type": "DETAIL"
-      },
-      {
-        "correctIndex": 0,
-        "explanation": "Im Text heißt es: „Seit dem 1. Januar 2016 haben Arbeitnehmer in den Niederlanden unter bestimmten Bedingungen einen Rechtsanspruch auf Teleheimarbeit.“ Passend ist „Januar“.",
-        "keySentence": "Seit dem 1. Januar 2016 haben Arbeitnehmer in den Niederlanden unter bestimmten Bedingungen einen Rechtsanspruch auf Teleheimarbeit.",
-        "options": [
-          "Januar",
-          "Titel",
-          "Büro",
-          "Jahuar"
-        ],
-        "provenance": {
-          "authorship": "machine-draft-from-real-text",
-          "derivedFrom": "c1_real_readings.json:c1x-exp-09 (https://de.wikipedia.org/wiki/Telearbeit)",
-          "distractorSource": "text",
-          "review": "pending"
-        },
-        "question": "Welches Wort passt laut Text in die Lücke? «Seit dem 1. ____ 2016 haben Arbeitnehmer in den Niederlanden unter bestimmten Bedingungen einen Rechtsanspruch auf Teleheimarbeit.»",
+        "question": "Welche Bedingung muss gemäß dem Text erfüllt sein, damit steuerlich eine „Telearbeitspauschale“ geltend gemacht werden kann?",
         "type": "DETAIL"
       }
     ],
