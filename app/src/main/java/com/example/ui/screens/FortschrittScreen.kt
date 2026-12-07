@@ -849,7 +849,8 @@ private fun FortschrittHero(
                     // 6 Dec 2026 (worker 3, rc-3 critique): the Bodoni numeral's own leading left a
                     // ~30dp gap before "Tage in Folge."; rc-5 pass: 0.72em line height pulls it tight.
                     style = com.example.ui.ds.daylightHero(heroSize).copy(lineHeight = (heroSize.value * 0.72f).sp),
-                    color = ivory,
+                    // Gold = the achievement highlight (art direction): a streak of three days or more.
+                    color = if (streakDays >= 3) com.example.ui.ds.PaletteB.AchievementGold else ivory,
                     maxLines = 1,
                     softWrap = false
                 )
