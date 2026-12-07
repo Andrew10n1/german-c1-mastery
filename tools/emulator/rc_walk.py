@@ -261,7 +261,11 @@ def walk_resource_open(prefix):
     cands = clickables(xml, ymin=520, min_h=200)
     if not cands:
         notes.append(prefix + ': no content card found on Entdecken'); back_to_dock(); return
-    x, y, h = cands[0]
+    # 7 Dec 2026, Instinct: the feed now opens with a themed-world tile row (narrow tiles
+    # that only apply a filter). A real resource card is a full-width tile centred on
+    # the screen (x ~ 540 at 1080 px), so prefer that and fall back to the first candidate.
+    centred = [c for c in cands if 480 <= c[0] <= 600 and c[2] >= 400]
+    x, y, h = centred[0] if centred else cands[0]
     sh('adb shell input tap %d %d' % (x, y), 20)
     L(prefix + ': tapped first feed card at %d,%d (h=%d)' % (x, y, h))
     time.sleep(12)
