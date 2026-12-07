@@ -40,24 +40,6 @@
    "maxClipsPerSection": 4
   },
   {
-   "id": "wegener_kontinente",
-   "title": "Die Entstehung der Kontinente und Ozeane",
-   "author": "Alfred Wegener",
-   "year": 1915,
-   "register": "Wissenschaft / Sachprosa",
-   "librivoxBookId": "6635",
-   "librivoxUrl": "https://librivox.org/entstehung-kontinente-ozeane-by-alfred-wegener/",
-   "archiveId": "entstehung_kontinente_ozeane_ava_librivox",
-   "gutenbergId": 45460,
-   "textSource": "https://www.gutenberg.org/ebooks/45460",
-   "note": "Naturwissenschaftliche Argumentation; Fachwortschatz der Geologie.",
-   "sections": [
-    1,
-    2
-   ],
-   "maxClipsPerSection": 4
-  },
-  {
    "id": "kant_ewiger_frieden",
    "title": "Zum ewigen Frieden",
    "author": "Immanuel Kant",
