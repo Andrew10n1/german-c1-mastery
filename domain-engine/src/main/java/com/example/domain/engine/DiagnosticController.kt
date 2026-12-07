@@ -1958,6 +1958,12 @@ class DiagnosticController(
                 lastReviewedAt = now
             )
         )
+        // 7 Dec 2026 (M3 follow-up): the same observation stream as vocabulary reviews
+        // (recordSrsReviewImpl). One entry per scheduled pronunciation review, written exactly
+        // where the card state is written, so it cannot double-log; strong attempts return
+        // above and schedule nothing, so they log nothing either. A logging failure must
+        // never break a review.
+        try { srsConfig.reviewObserver?.invoke(cardId, now, rating) } catch (_: Exception) {}
     }
 
     /**
