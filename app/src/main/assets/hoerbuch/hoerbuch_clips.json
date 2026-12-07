@@ -88,34 +88,6 @@
    ]
   },
   {
-   "id": "wegener_kontinente",
-   "title": "Die Entstehung der Kontinente und Ozeane",
-   "author": "Alfred Wegener",
-   "year": 1915,
-   "register": "Wissenschaft / Sachprosa",
-   "librivoxUrl": "https://librivox.org/entstehung-kontinente-ozeane-by-alfred-wegener/",
-   "archiveId": "entstehung_kontinente_ozeane_ava_librivox",
-   "gutenbergId": 45460,
-   "textSource": "https://www.gutenberg.org/ebooks/45460",
-   "note": "Naturwissenschaftliche Argumentation; Fachwortschatz der Geologie.",
-   "sections": [
-    {
-     "no": 1,
-     "title": "Die Verschiebungstheorie als Vermittelung zwischen den Lehren von versunkenen Landbrücken und von permanenten Ozeanen",
-     "playtimeSec": 1286,
-     "sourceUrl": "https://www.archive.org/download/entstehung_kontinente_ozeane_ava_librivox/entstehungkontinenteozeane_01_wegener_64kb.mp3",
-     "reader": "Availle"
-    },
-    {
-     "no": 2,
-     "title": "Die Isostasie der Erdrinde",
-     "playtimeSec": 1032,
-     "sourceUrl": "https://www.archive.org/download/entstehung_kontinente_ozeane_ava_librivox/entstehungkontinenteozeane_02_wegener_64kb.mp3",
-     "reader": "Availle"
-    }
-   ]
-  },
-  {
    "id": "kant_ewiger_frieden",
    "title": "Zum ewigen Frieden",
    "author": "Immanuel Kant",

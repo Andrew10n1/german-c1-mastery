@@ -180,7 +180,8 @@ def main() -> int:
         "processing": "ASR (vosk-model-small-de) -> difflib alignment to book text -> sentence-boundary cuts (ffmpeg, mono 22.05 kHz, mp3 40 kbit/s)",
         "audioChecked": "script only, not by ear",
         "builtAt": time.strftime("%Y-%m-%d", time.gmtime()),
-        "works": out_works,
+        # A work without a single usable clip is not shipped (the app and its tests expect every work to have clips).
+        "works": [w for w in out_works if any(c["workId"] == w["id"] for c in out_clips)],
         "clips": out_clips,
     }
     with open(os.path.join(args.out, "hoerbuch_clips.json"), "w", encoding="utf-8") as f:
