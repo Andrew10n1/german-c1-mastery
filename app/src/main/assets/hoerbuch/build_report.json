@@ -61,5 +61,41 @@
   "goodSentences": 100,
   "sentences": 135,
   "clips": 4
+ },
+ {
+  "work": "wegener_kontinente",
+  "section": 1,
+  "status": "ok",
+  "asrWords": 2526,
+  "goodSentences": 1,
+  "sentences": 88,
+  "clips": 0
+ },
+ {
+  "work": "wegener_kontinente",
+  "section": 2,
+  "status": "ok",
+  "asrWords": 2145,
+  "goodSentences": 3,
+  "sentences": 539,
+  "clips": 0
+ },
+ {
+  "work": "kant_ewiger_frieden",
+  "section": 1,
+  "status": "ok",
+  "asrWords": 1771,
+  "goodSentences": 38,
+  "sentences": 55,
+  "clips": 1
+ },
+ {
+  "work": "kant_ewiger_frieden",
+  "section": 2,
+  "status": "ok",
+  "asrWords": 3004,
+  "goodSentences": 35,
+  "sentences": 62,
+  "clips": 2
  }
 ]

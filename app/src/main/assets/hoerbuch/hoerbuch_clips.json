@@ -86,6 +86,62 @@
      "reader": "Knubbel"
     }
    ]
+  },
+  {
+   "id": "wegener_kontinente",
+   "title": "Die Entstehung der Kontinente und Ozeane",
+   "author": "Alfred Wegener",
+   "year": 1915,
+   "register": "Wissenschaft / Sachprosa",
+   "librivoxUrl": "https://librivox.org/entstehung-kontinente-ozeane-by-alfred-wegener/",
+   "archiveId": "entstehung_kontinente_ozeane_ava_librivox",
+   "gutenbergId": 45460,
+   "textSource": "https://www.gutenberg.org/ebooks/45460",
+   "note": "Naturwissenschaftliche Argumentation; Fachwortschatz der Geologie.",
+   "sections": [
+    {
+     "no": 1,
+     "title": "Die Verschiebungstheorie als Vermittelung zwischen den Lehren von versunkenen Landbrücken und von permanenten Ozeanen",
+     "playtimeSec": 1286,
+     "sourceUrl": "https://www.archive.org/download/entstehung_kontinente_ozeane_ava_librivox/entstehungkontinenteozeane_01_wegener_64kb.mp3",
+     "reader": "Availle"
+    },
+    {
+     "no": 2,
+     "title": "Die Isostasie der Erdrinde",
+     "playtimeSec": 1032,
+     "sourceUrl": "https://www.archive.org/download/entstehung_kontinente_ozeane_ava_librivox/entstehungkontinenteozeane_02_wegener_64kb.mp3",
+     "reader": "Availle"
+    }
+   ]
+  },
+  {
+   "id": "kant_ewiger_frieden",
+   "title": "Zum ewigen Frieden",
+   "author": "Immanuel Kant",
+   "year": 1795,
+   "register": "Philosophie / Abhandlung",
+   "librivoxUrl": "https://librivox.org/zum-ewigen-frieden-ein-philosophischer-entwurf-by-immanuel-kant/",
+   "archiveId": "zum_ewigen_frieden_ak_librivox",
+   "gutenbergId": 46873,
+   "textSource": "https://www.gutenberg.org/ebooks/46873",
+   "note": "Philosophischer Entwurf; historisches Deutsch (Rechtschreibung und Satzbau des 18. Jahrhunderts).",
+   "sections": [
+    {
+     "no": 1,
+     "title": "Erster Abschnitt, Präliminarartikel",
+     "playtimeSec": 925,
+     "sourceUrl": "https://www.archive.org/download/zum_ewigen_frieden_ak_librivox/zumewigenfrieden_1_kant_64kb.mp3",
+     "reader": "Christian Al-Kadi"
+    },
+    {
+     "no": 2,
+     "title": "Zweyter Abschnitt, Definitivartikel",
+     "playtimeSec": 1571,
+     "sourceUrl": "https://www.archive.org/download/zum_ewigen_frieden_ak_librivox/zumewigenfrieden_2_kant_64kb.mp3",
+     "reader": "Christian Al-Kadi"
+    }
+   ]
   }
  ],
  "clips": [
@@ -1738,6 +1794,129 @@
      "start": 74.88,
      "end": 84.43,
      "par": 127
+    }
+   ]
+  },
+  {
+   "id": "kant_ewiger_frieden_s01_01",
+   "workId": "kant_ewiger_frieden",
+   "sectionNo": 1,
+   "sectionTitle": "Erster Abschnitt, Präliminarartikel",
+   "reader": "Christian Al-Kadi",
+   "startInSection": 571.71,
+   "endInSection": 634.18,
+   "durationSec": 62.5,
+   "audioFile": "clips/kant_ewiger_frieden_s01_01.mp3",
+   "matchCoverage": 0.938,
+   "words": 130,
+   "avgSentenceWords": 26.0,
+   "rareShare": 0.413,
+   "sentences": [
+    {
+     "text": "5. »Kein Staat soll sich in die Verfassung und Regierung eines andern Staats gewaltthätig einmischen.«",
+     "start": 0.0,
+     "end": 6.94,
+     "par": 21
+    },
+    {
+     "text": "Denn was kann ihn dazu berechtigen?",
+     "start": 8.19,
+     "end": 10.45,
+     "par": 22
+    },
+    {
+     "text": "Etwa das Skandal, was er den Unterthanen eines andern Staats giebt?",
+     "start": 10.92,
+     "end": 15.73,
+     "par": 22
+    },
+    {
+     "text": "Es kann dieser vielmehr, durch das Beyspiel der großen Uebel, die sich ein Volk durch seine Gesetzlosigkeit zugezogen hat, zur Warnung dienen; und überhaupt ist das böse Beyspiel, was eine freye Person der andern giebt, (als scandalum acceptum) keine Läsion derselben.",
+     "start": 16.62,
+     "end": 35.89,
+     "par": 22
+    },
+    {
+     "text": "-- Dahin würde zwar nicht zu ziehen seyn, wenn ein Staat sich durch innere Veruneinigung in zwey Theile spaltete, deren jeder für sich einen besondern Staat vorstellt, der auf das Ganze Anspruch macht; wo einem derselben Beystand zu leisten einem äußern Staat nicht für Einmischung in die Verfassung des andern (denn es ist alsdann Anarchie) angerechnet werden könnte.",
+     "start": 37.17,
+     "end": 62.47,
+     "par": 22
+    }
+   ]
+  },
+  {
+   "id": "kant_ewiger_frieden_s02_01",
+   "workId": "kant_ewiger_frieden",
+   "sectionNo": 2,
+   "sectionTitle": "Zweyter Abschnitt, Definitivartikel",
+   "reader": "Christian Al-Kadi",
+   "startInSection": 473.1,
+   "endInSection": 541.72,
+   "durationSec": 68.6,
+   "audioFile": "clips/kant_ewiger_frieden_s02_01.mp3",
+   "matchCoverage": 0.917,
+   "words": 132,
+   "avgSentenceWords": 33.0,
+   "rareShare": 0.36,
+   "sentences": [
+    {
+     "text": "Aus diesem Grunde ist es in der Aristokratie schon schwerer, als in der Monarchie, in der Demokratie aber unmöglich anders, als durch gewaltsame Revolution zu dieser einzigen vollkommen rechtlichen Verfassung zu gelangen.",
+     "start": 0.0,
+     "end": 15.88,
+     "par": 45
+    },
+    {
+     "text": "Es ist aber an der Regierungsart[6] dem Volk ohne alle Vergleichung mehr gelegen, als an der Staatsform (wiewohl auch auf dieser ihre mehrere oder mindere Angemessenheit zu jenem Zwecke sehr viel ankommt).",
+     "start": 17.4,
+     "end": 32.38,
+     "par": 45
+    },
+    {
+     "text": "Zu jener aber, wenn sie dem Rechtsbegriffe gemäß seyn soll, gehört das repräsentative System, in welchem allein eine republikanische Regierungsart möglich, ohne welches sie (die Verfassung mag seyn welche sie wolle) despotisch und gewaltthätig ist.",
+     "start": 33.33,
+     "end": 52.03,
+     "par": 45
+    },
+    {
+     "text": "-- Keine der alten so genannten Republiken hat dieses gekannt, und sie mußten sich darüber auch schlechterdings in den Despotism auflösen, der unter der Obergewalt eines Einzigen noch der erträglichste unter allen ist.",
+     "start": 53.52,
+     "end": 68.62,
+     "par": 45
+    }
+   ]
+  },
+  {
+   "id": "kant_ewiger_frieden_s02_02",
+   "workId": "kant_ewiger_frieden",
+   "sectionNo": 2,
+   "sectionTitle": "Zweyter Abschnitt, Definitivartikel",
+   "reader": "Christian Al-Kadi",
+   "startInSection": 1360.36,
+   "endInSection": 1414.22,
+   "durationSec": 53.9,
+   "audioFile": "clips/kant_ewiger_frieden_s02_02.mp3",
+   "matchCoverage": 0.874,
+   "words": 95,
+   "avgSentenceWords": 31.7,
+   "rareShare": 0.45,
+   "sentences": [
+    {
+     "text": "-- Auf diese Art können entfernte Welttheile mit einander friedlich in Verhältnisse kommen, die zuletzt öffentlich gesetzlich werden, und so das menschliche Geschlecht endlich einer weltbürgerlichen Verfassung immer näher bringen können.",
+     "start": 0.0,
+     "end": 15.94,
+     "par": 59
+    },
+    {
+     "text": "Vergleicht man hiemit das =inhospitale= Betragen der gesitteten, vornehmlich handeltreibenden Staaten unseres Welttheils, so geht die Ungerechtigkeit, die sie in dem =Besuche= fremder Länder und Völker (welches ihnen mit dem =Erobern= derselben für einerley gilt) beweisen, bis zum Erschrecken weit.",
+     "start": 17.43,
+     "end": 38.2,
+     "par": 60
+    },
+    {
+     "text": "Amerika, die Negerländer, die Gewürzinseln, das Kap &c. waren, bey ihrer Entdeckung, für sie Länder, die keinem angehörten; denn die Einwohner rechneten sie für nichts.",
+     "start": 39.36,
+     "end": 53.86,
+     "par": 60
     }
    ]
   }
