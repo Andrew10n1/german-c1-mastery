@@ -42,8 +42,10 @@ jobs:
         env:
           IN_ONLY: ${{ inputs.only }}
           IN_MODEL: ${{ inputs.model }}
-      - name: Install vosk
-        run: pip install vosk
+      - name: Install vosk and ffmpeg
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install vosk
       - name: Offline unit tests of the alignment logic
         run: python3 scripts/test_hoerbuch_align.py
       - name: Download Vosk model
