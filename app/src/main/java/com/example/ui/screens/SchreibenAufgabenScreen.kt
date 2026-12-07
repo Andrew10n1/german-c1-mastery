@@ -17,8 +17,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CheckCircle
@@ -31,10 +33,14 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.runtime.snapshots.SnapshotStateList
+import androidx.compose.runtime.toMutableStateList
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -43,18 +49,26 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.curriculum.SchreibenTask
 import com.example.data.curriculum.SchreibenTaskLoader
+import com.example.ui.ds.AppButton
+import com.example.ui.ds.AppButtonStyle
 import com.example.ui.ds.DaylightLabel
 import com.example.ui.ds.DsButton
 import com.example.ui.ds.DsButtonTone
 import com.example.ui.ds.GlassChip
 import com.example.ui.ds.Immersive
 import com.example.ui.ds.ImmersiveBackdrop
+import com.example.ui.ds.DialogText
 import com.example.ui.ds.ImmersiveButton
+import com.example.ui.ds.ImmersiveDialog
 import com.example.ui.ds.ImmersiveSheet
 import com.example.ui.ds.ImmersiveTopBar
 import com.example.ui.ds.SheetLine
@@ -103,7 +117,13 @@ fun SchreibenAufgabenScreen(
 
     val ac = SkillAccent.Schreiben
     var sheetKind by remember { mutableStateOf(if (infoOpen) "info" else "") }
-    val ticked = remember { mutableStateMapOf<String, Boolean>() }
+    // Ticked criteria (keys) per task; saveable so the self-check survives process death.
+    val ticked = rememberSaveable(
+        task?.id,
+        saver = listSaver<SnapshotStateList<String>, String>(save = { it.toList() }, restore = { it.toMutableStateList() })
+    ) { mutableStateListOf<String>() }
+    // Leaving a written draft for the next task asks first (UX audit P0-4).
+    var confirmNext by remember { mutableStateOf(false) }
     Box(modifier.fillMaxSize().testTag("schreiben_aufgaben")) {
       ImmersiveBackdrop(ac, decor = HeroDecor.Dots) {
         Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 22.dp, vertical = 14.dp)) {
@@ -165,7 +185,18 @@ fun SchreibenAufgabenScreen(
                         BasicTextField(
                             value = text, onValueChange = { text = it },
                             textStyle = body.copy(color = Color.White, fontSize = 17.sp, lineHeight = 26.sp), cursorBrush = SolidColor(ac.glow),
-                            modifier = Modifier.fillMaxWidth().heightIn(min = 300.dp).clip(RoundedCornerShape(16.dp)).background(Color(0xFF0B1020).copy(alpha = 0.74f)).padding(18.dp).testTag("schreiben_input")
+                            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 300.dp).clip(RoundedCornerShape(16.dp)).background(Color(0xFF0B1020).copy(alpha = 0.74f)).padding(18.dp)
+                                .semantics { contentDescription = "Dein Text zur Aufgabe" }
+                                .testTag("schreiben_input"),
+                            decorationBox = { innerTextField ->
+                                Box {
+                                    if (text.isEmpty()) {
+                                        Text("Schreibe hier deinen Text …", style = body.copy(fontSize = 17.sp, lineHeight = 26.sp), color = Color.White.copy(alpha = 0.55f), modifier = Modifier.testTag("schreiben_placeholder"))
+                                    }
+                                    innerTextField()
+                                }
+                            }
                         )
                         Spacer(Modifier.height(12.dp))
                     }
@@ -177,7 +208,8 @@ fun SchreibenAufgabenScreen(
             } else if (step == 2 && task != null) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     ImmersiveButton("Aufgabe", { sheetKind = "task" }, "schreiben_fold_task", Modifier.weight(1f), primary = false, accent = ac)
-                    ImmersiveButton("Kriterien ${ticked.values.count { it }}/${task.criteria.size}", { sheetKind = "crit" }, "schreiben_fold_criteria", Modifier.weight(1f), primary = false, accent = ac)
+                    // The self-check is the finishing action while writing, so it is the one primary button.
+                    ImmersiveButton("Kriterien ${task.criteria.count { it.key in ticked }}/${task.criteria.size}", { sheetKind = "crit" }, "schreiben_fold_criteria", Modifier.weight(1f), accent = ac)
                 }
                 if (task.modelAnswer != null) {
                     Spacer(Modifier.height(10.dp))
@@ -185,7 +217,18 @@ fun SchreibenAufgabenScreen(
                 }
                 if (pool.size > 1) {
                     Spacer(Modifier.height(10.dp))
-                    ImmersiveButton("Nächste Aufgabe", { index = (index + 1) % pool.size; step = 1 }, "schreiben_next", accent = ac)
+                    // Tertiary: skipping must never look like the way to finish, and a written draft is confirmed away.
+                    AppButton(
+                        "Nächste Aufgabe",
+                        {
+                            if (text.isNotBlank()) {
+                                confirmNext = true
+                            } else {
+                                index = (index + 1) % pool.size; step = 1
+                            }
+                        },
+                        style = AppButtonStyle.Tertiary, tag = "schreiben_next"
+                    )
                 }
             }
         }
@@ -202,9 +245,17 @@ fun SchreibenAufgabenScreen(
             }
             ImmersiveSheet(sheetKind == "crit", "Kriterien", { sheetKind = "" }, "schreiben_sheet_criteria") {
                 task.criteria.forEach { c ->
-                    val on = ticked[c.key] == true
+                    val on = c.key in ticked
                     Row(
-                        Modifier.fillMaxWidth().testTag("schreiben_crit_${c.key}").pressScale { ticked[c.key] = !on }.heightIn(min = 52.dp).padding(vertical = 6.dp),
+                        Modifier.fillMaxWidth().testTag("schreiben_crit_${c.key}")
+                            .toggleable(value = on, role = Role.Checkbox, onValueChange = { checked ->
+                                if (checked) {
+                                    if (c.key !in ticked) ticked.add(c.key)
+                                } else {
+                                    ticked.remove(c.key)
+                                }
+                            })
+                            .heightIn(min = 52.dp).padding(vertical = 6.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(if (on) Icons.Rounded.CheckCircle else Icons.Rounded.RadioButtonUnchecked, contentDescription = null,
@@ -219,8 +270,19 @@ fun SchreibenAufgabenScreen(
             }
         }
         ImmersiveSheet(sheetKind == "info", "Wer hat die Aufgaben geschrieben?", { sheetKind = "" }, "schreiben_info") {
-            SheetLine(task?.labelDe ?: "Die Aufgaben schreibt Instinct, sie sind nicht von Menschen geprüft.", "schreiben_info_line_0")
+            SheetLine(task?.labelDe ?: SchreibenTaskLoader.LABEL_DE, "schreiben_info_line_0")
             SheetLine("Du prüfst dich selbst. Es gibt keine Bewertung und nichts wird gespeichert.", "schreiben_info_line_1")
+        }
+        if (confirmNext && step == 2 && pool.size > 1) {
+            ImmersiveDialog(title = "Zur nächsten Aufgabe?", onDismiss = { confirmNext = false }, tag = "schreiben_next_dialog", accent = ac) {
+                Column {
+                    DialogText("Dein Text zu dieser Aufgabe wird nicht gespeichert und geht verloren.")
+                    Spacer(Modifier.height(20.dp))
+                    ImmersiveButton("Weiterschreiben", { confirmNext = false }, "schreiben_next_stay", accent = ac)
+                    Spacer(Modifier.height(10.dp))
+                    ImmersiveButton("Text verwerfen, weiter", { confirmNext = false; index = (index + 1) % pool.size; step = 1 }, "schreiben_next_discard", primary = false, accent = ac)
+                }
+            }
         }
       }
     }

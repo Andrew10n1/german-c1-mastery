@@ -49,6 +49,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -176,8 +177,9 @@ fun ProfileScreen(
     // The draft is seeded once and only re-seeded when the upstream value
     // changes while the draft still holds the previous upstream value
     // (i.e. the user has not edited it); an edited draft is never clobbered.
-    var learnerProfileDraft by remember { mutableStateOf(learnerProfile) }
-    var lastSeenLearnerProfile by remember { mutableStateOf(learnerProfile) }
+    // rememberSaveable (7 Dec 2026): a typed draft survives process death, not only recomposition.
+    var learnerProfileDraft by rememberSaveable { mutableStateOf(learnerProfile) }
+    var lastSeenLearnerProfile by rememberSaveable { mutableStateOf(learnerProfile) }
     if (learnerProfile != lastSeenLearnerProfile) {
         if (learnerProfileDraft == lastSeenLearnerProfile) learnerProfileDraft = learnerProfile
         lastSeenLearnerProfile = learnerProfile
@@ -202,7 +204,7 @@ fun ProfileScreen(
         if (granted) onToggleRemindersEnabled(true)
     }
     val coroutineScope = rememberCoroutineScope()
-    var geminiApiKeyDraft by remember { mutableStateOf("") }
+    var geminiApiKeyDraft by rememberSaveable { mutableStateOf("") }
     var hasGeminiApiKey by remember { mutableStateOf(false) }
     var geminiKeyBusy by remember { mutableStateOf(false) }
     var geminiKeyMessage by remember { mutableStateOf<String?>(null) }

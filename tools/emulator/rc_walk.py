@@ -123,7 +123,10 @@ def walk_tabs(prefix):
 # Studio tool tiles sit below the fold: scroll Studio, tap the tile, look, come back.
 # Exams are hidden behind ExamFeature.enabled=false (7 Dec 2026, Instinct; owner order):
 # the Studio 'Prüfung' tile is not shown, so the walk must not look for it.
-TILES = ['Fortschritt', 'Aussprache', 'Hörbuch', 'Originaltexte', 'Schreibaufgaben', 'Lehrwerk', 'Wiederholung', 'Vokabelkarten']
+# 7 Dec 2026 (UX audit slice A5): 'Wiederholung' and 'Vokabelkarten' opened the same route, so Studio now has
+# ONE tile 'Vokabelkarten' (detail: "N Karten fällig · M gesammelt") and the new tile 'Nachsprechen'
+# (opens the real-voice shadowing round). 'Aussprache' now reads "Wörter anhören, IPA lesen".
+TILES = ['Fortschritt', 'Aussprache', 'Nachsprechen', 'Hörbuch', 'Originaltexte', 'Schreibaufgaben', 'Lehrwerk', 'Vokabelkarten']
 def open_studio():
     xml = dump('tmp_dock')
     return tap(xml, ['Studio'], exact=True, ymin=1800)
@@ -142,8 +145,8 @@ TILE_NEEDLES = {
     'Prüfung': ['Prüfung', 'C1-Modelltest'],
     'Fortschritt': ['Fortschritt'],
     'Aussprache': ['Aussprache'],
+    'Nachsprechen': ['Nachsprechen'],
     'Lehrwerk': ['Lehrwerk'],
-    'Wiederholung': ['Wiederholung'],
     'Vokabelkarten': ['Vokabelkarten'],
     'Hörbuch': ['Echte Stimmen, echter Text'],
     'Originaltexte': ['Echte Autoren, kein Lehrbuch'],
@@ -220,6 +223,15 @@ def walk_exams(prefix):
             notes.append('%s: Studio tile %s not found' % (prefix, tile)); continue
         shot('%s_tile_%s' % (prefix, tile))
         check('%s tile %s' % (prefix, tile))
+        if tile == 'Aussprache':
+            # Used to render nothing while loading (or on failure): never a blank screen now.
+            xml_a = dump('%s_aussprache' % prefix)
+            blank_check('%s aussprache' % prefix, xml_a)
+        if tile == 'Nachsprechen':
+            xml_n = dump('%s_nachsprechen' % prefix)
+            L('nachsprechen labels: ' + ' | '.join(l[:40] for l in labels(xml_n))[:600])
+            if not any(('Vorbild anhören' in l) or ('Noch keine Sätze' in l) or ('Wird geladen' in l) for l in labels(xml_n)):
+                notes.append('%s: Nachsprechen screen shows neither a sentence nor the empty/loading state' % prefix)
         if tile == 'Hörbuch':
             walk_hoerbuch(prefix)
         if tile == 'Originaltexte':
@@ -267,10 +279,15 @@ def walk_exams(prefix):
 
 # --- rc-7 owner flow walks (6 Dec 2026): fresh-install session start + resource open ---
 def back_to_dock():
-    for _ in range(4):
+    # 7 Dec 2026: Back inside an active session now opens the "Session verlassen?" dialog
+    # (buttons "Weitermachen" / "Verlassen") instead of leaving at once; confirm it here.
+    for _ in range(6):
         xml = dump('tmp_btd')
         if dock_present(xml):
             return
+        if any('Session verlassen' in l for l in labels(xml)):
+            tap(xml, ['Verlassen'], exact=True); time.sleep(3)
+            continue
         sh('adb shell input keyevent 4', 20); time.sleep(3)
     if not alive():
         launch(); time.sleep(12)
@@ -307,6 +324,14 @@ def walk_session_start(prefix):
         if not tap(xml, ['Weiter zum nächsten Schritt'], ymin=300):
             break
         time.sleep(8)
+    # Hardware Back mid-session must ask first (A4e). On the cover or a finished stint it leaves at once,
+    # so a missing dialog is only a note. back_to_dock() confirms the dialog if it is up.
+    sh('adb shell input keyevent 4', 20); time.sleep(3)
+    xml = dump(prefix + '_sess_back')
+    if any('Session verlassen' in l for l in labels(xml)):
+        passes.append(prefix + ' session back shows confirm')
+    else:
+        notes.append(prefix + ': session Back showed no confirm dialog (cover or finished stint?)')
     back_to_dock()
 
 def walk_resource_open(prefix):

@@ -318,7 +318,7 @@ fun WritingRouteScreen(
             backTag = "writing_back_btn", onBack = onBack,
             loading = lp == null, loadingText = "Schreibaufgaben werden geladen …", loadingTag = "writing_loading",
             emptyText = "Keine Schreibaufgaben verfügbar.", listTag = "writing_prompt_list",
-            rows = (if (lp.isNullOrEmpty()) emptyList() else listOf(Triple("Teil 2 Übung: formelle E-Mail", "Lückentext-Aufgaben · von Instinct geschrieben", { teil2Open = true }))) +
+            rows = (if (lp.isNullOrEmpty()) emptyList() else listOf(Triple("Teil 2 Übung: formelle E-Mail", "Lückentext-Aufgaben · KI-entworfen (modellgeschätzt)", { teil2Open = true }))) +
                 lp.orEmpty().map { w -> Triple(w.topic, "${w.requiredRegister} · mindestens ${w.minWords} Wörter", { selectedPromptId = w.id }) },
         )
         return

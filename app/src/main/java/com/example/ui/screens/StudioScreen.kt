@@ -23,9 +23,9 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.Headphones
 import androidx.compose.material.icons.rounded.MenuBook
+import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.material.icons.rounded.Quiz
 import androidx.compose.material.icons.rounded.RecordVoiceOver
-import androidx.compose.material.icons.rounded.Repeat
 import androidx.compose.material.icons.rounded.Style
 import androidx.compose.material.icons.rounded.TrendingUp
 import com.example.ui.components.ToolTile
@@ -83,6 +83,7 @@ fun StudioScreen(
     onStartListening: () -> Unit,
     onStartReading: () -> Unit,
     onStartWriting: () -> Unit,
+    /** Kept for existing callers; the Vokabelkarten tile now fires [onReviewDue] (same route). */
     onStartFlashcards: () -> Unit = {},
     onReviewDue: () -> Unit,
     onOpenExam: () -> Unit,
@@ -92,6 +93,7 @@ fun StudioScreen(
     onOpenFortschritt: () -> Unit = {},
     onOpenAussprache: () -> Unit = {},
     onOpenHoerbuch: () -> Unit = {},
+    onOpenNachsprechen: () -> Unit = {},
     onOpenLesetexte: () -> Unit = {},
     onOpenSchreiben: () -> Unit = {},
     modifier: Modifier = Modifier
@@ -196,29 +198,34 @@ fun StudioScreen(
                 } else {
                     "Nichts fällig · $savedWords Wörter gesammelt"
                 }
+                // 7 Dec 2026 (UX audit P1-5): "Wiederholung" (due cards) now opens the Vokabelkarten route,
+                // the same destination as the old separate "Vokabelkarten" tile, so the two are one tile.
+                // It keeps the review tag/callback (studio_tool_review, onReviewDue) and the due-count detail.
+                // That frees the slot for "Nachsprechen" and keeps the grid at an even number of tiles.
                 ToolTileGrid(
                     tiles = listOf(
-                        ToolTile("studio_start_flashcards", "Vokabelkarten", Icons.Rounded.Style, "Tippen und wiederholen"),
-                        ToolTile("studio_tool_review", "Wiederholung", Icons.Rounded.Repeat, reviewDetail),
+                        ToolTile("studio_tool_review", "Vokabelkarten", Icons.Rounded.Style, reviewDetail),
                     ) + listOfNotNull(
                         ToolTile("studio_tool_exam", "Prüfung", Icons.Rounded.Quiz, "C1-Modelltest")
                             .takeIf { com.example.ExamFeature.enabled }
                     ) + listOf(
                         ToolTile("studio_tool_curriculum", "Lehrwerk", Icons.Rounded.MenuBook, "Module und Aufgaben"),
                         ToolTile("studio_tool_fortschritt", "Fortschritt", Icons.Rounded.TrendingUp, "Serie und Abdeckung"),
-                        ToolTile("studio_tool_aussprache", "Aussprache", Icons.Rounded.RecordVoiceOver, "Nachsprechen und vergleichen"),
+                        // The Aussprache screen plays words and shows IPA; it has no recording or scoring (that is Nachsprechen).
+                        ToolTile("studio_tool_aussprache", "Aussprache", Icons.Rounded.RecordVoiceOver, "Wörter anhören, IPA lesen"),
+                        ToolTile("studio_tool_nachsprechen", "Nachsprechen", Icons.Rounded.Mic, "Echte Stimme, dein Satz"),
                         ToolTile("studio_tool_hoerbuch", "Hörbuch", Icons.Rounded.Headphones, "Echte Stimmen, echter Text"),
                         ToolTile("studio_tool_lesetexte", "Originaltexte", Icons.Rounded.MenuBook, "Echte Autoren, kein Lehrbuch"),
                         ToolTile("studio_tool_schreiben", "Schreibaufgaben", Icons.Rounded.Edit, "Textsorten üben"),
                     ),
                     onClick = { tile ->
                         when (tile.tag) {
-                            "studio_start_flashcards" -> onStartFlashcards()
                             "studio_tool_review" -> onReviewDue()
                             "studio_tool_exam" -> onOpenExam()
                             "studio_tool_curriculum" -> onOpenCurriculum()
                             "studio_tool_aussprache" -> onOpenAussprache()
                             "studio_tool_hoerbuch" -> onOpenHoerbuch()
+                            "studio_tool_nachsprechen" -> onOpenNachsprechen()
                             "studio_tool_lesetexte" -> onOpenLesetexte()
                             "studio_tool_schreiben" -> onOpenSchreiben()
                             else -> onOpenFortschritt()

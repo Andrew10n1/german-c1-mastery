@@ -55,7 +55,7 @@ import kotlinx.coroutines.withContext
 
 private val T2Body = TextStyle(fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.Normal)
 private val T2Small = TextStyle(fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.Normal)
-private const val T2_SOURCE_NOTE = "Aufgaben und Lösungen sind von Instinct geschrieben und nicht von Menschen geprüft."
+private const val T2_SOURCE_NOTE = "Aufgaben und Lösungen sind KI-entworfen (modellgeschätzt), nicht von Menschen geprüft."
 
 @Composable
 private fun T2Panel(content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) {
@@ -118,7 +118,7 @@ fun Schreiben2TrainingRoute(onBack: () -> Unit) {
             loading = loaded == null, loadingText = "Aufgaben werden geladen …", loadingTag = "s2t_loading",
             emptyText = "Keine Aufgaben verfügbar.", listTag = "s2t_list",
             rows = loaded.orEmpty().mapIndexed { i, t ->
-                Triple(t.topicDe.ifBlank { "Aufgabe ${i + 1}" }, "${t.task.items.size} Lücken · ${t.task.minutes} Min. · von Instinct geschrieben", { selectedId = t.id })
+                Triple(t.topicDe.ifBlank { "Aufgabe ${i + 1}" }, "${t.task.items.size} Lücken · ${t.task.minutes} Min. · KI-entworfen (modellgeschätzt)", { selectedId = t.id })
             },
         )
         return
@@ -177,7 +177,7 @@ fun Sprechen2PartnerRoute(onBack: () -> Unit) {
             loading = loaded == null, loadingText = "Szenarien werden geladen …", loadingTag = "s2p_loading",
             emptyText = "Keine Szenarien verfügbar.", listTag = "s2p_list",
             rows = loaded.orEmpty().mapIndexed { i, s ->
-                Triple(s.topicDe.ifBlank { "Szenario ${i + 1}" }, "${s.turns.size} Gesprächszüge · von Instinct geschrieben", { selectedId = s.id })
+                Triple(s.topicDe.ifBlank { "Szenario ${i + 1}" }, "${s.turns.size} Gesprächszüge · KI-entworfen (modellgeschätzt)", { selectedId = s.id })
             },
         )
         return

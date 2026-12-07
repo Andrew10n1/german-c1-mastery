@@ -71,9 +71,9 @@ class MainActivityNavigationTest {
                 assertEquals(ROUTE_STUDIO, dockRouteFor(route))
                 assertEquals(true, shouldReturnToDockRoot(route, ROUTE_STUDIO))
             }
-        // Audit M4 (3 Dec 2026, Instinct, lane I): Profil's dock parent is Heute now.
-        assertEquals(true, shouldReturnToDockRoot(ROUTE_PROFILE, ROUTE_HUB))
-        assertEquals(false, shouldReturnToDockRoot(ROUTE_PROFILE, ROUTE_STUDIO))
+        // 7 Dec 2026 (UX audit P1-5): Profil is opened from Studio; Studio is its dock parent.
+        assertEquals(true, shouldReturnToDockRoot(ROUTE_PROFILE, ROUTE_STUDIO))
+        assertEquals(false, shouldReturnToDockRoot(ROUTE_PROFILE, ROUTE_HUB))
         assertEquals(false, shouldReturnToDockRoot(ROUTE_STUDIO, ROUTE_STUDIO))
         assertEquals(false, shouldReturnToDockRoot(ROUTE_EXPLORE, ROUTE_STUDIO))
     }
@@ -90,13 +90,11 @@ class MainActivityNavigationTest {
         assertEquals(4, routes.size)
         assertEquals(false, routes.contains(ROUTE_PROFILE))
         assertEquals(false, routes.contains(ROUTE_COACH))
-        // Profile and Coach are contextual branches of Heute, not dock roots.
-        // The global dock remains available on Profile and keeps Heute selected;
-        // Coach also belongs to the Heute branch when opened from its masthead.
-        // Audit M4 (3 Dec 2026, Instinct, lane I): the assertions now match that
-        // comment — the code mapped both to Studio until today.
-        assertEquals(ROUTE_HUB, dockRouteFor(ROUTE_PROFILE))
-        assertEquals(ROUTE_HUB, dockRouteFor(ROUTE_COACH))
+        // Profile and Coach are contextual branches, not dock roots. They are opened from
+        // Studio's header buttons, so the dock keeps Studio selected (7 Dec 2026, UX audit
+        // P1-5; this reverses the 3 Dec 2026 M4 mapping to Heute).
+        assertEquals(ROUTE_STUDIO, dockRouteFor(ROUTE_PROFILE))
+        assertEquals(ROUTE_STUDIO, dockRouteFor(ROUTE_COACH))
         assertEquals(ROUTE_HUB, dockRouteFor(ROUTE_ROADMAP))
     }
     @Test
@@ -111,6 +109,8 @@ class MainActivityNavigationTest {
             ROUTE_WRITING,
             ROUTE_SPEAK,
             ROUTE_UBEN,
+            ROUTE_NACHSPRECHEN,
+            ROUTE_SCHREIBEN_AUFGABEN,
             "session/active",
             "story/active"
         ).forEach { route ->

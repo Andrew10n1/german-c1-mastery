@@ -33,9 +33,12 @@ class NavigationRouteArgsTest {
 
     @Test
     fun dockParentMapping() {
-        // Audit M4 (3 Dec 2026, Instinct, lane I): Coach and Profil light Heute, their single parent.
-        assertEquals(ROUTE_HUB, dockRouteFor(ROUTE_COACH))
-        assertEquals(ROUTE_HUB, dockRouteFor(ROUTE_PROFILE))
+        // 7 Dec 2026 (UX audit P1-5): Coach and Profil are opened from Studio, so Studio stays lit.
+        assertEquals(ROUTE_STUDIO, dockRouteFor(ROUTE_COACH))
+        assertEquals(ROUTE_STUDIO, dockRouteFor(ROUTE_PROFILE))
+        // Everything Studio's tiles open keeps Studio lit.
+        listOf(ROUTE_SCHREIBEN_AUFGABEN, ROUTE_HOERBUCH, ROUTE_LESETEXTE, ROUTE_AUSSPRACHE, ROUTE_NACHSPRECHEN, ROUTE_FLASHCARDS)
+            .forEach { assertEquals(it, ROUTE_STUDIO, dockRouteFor(it)) }
         assertEquals(ROUTE_HUB, dockRouteFor(ROUTE_ROADMAP))
         assertEquals(ROUTE_HUB, dockRouteFor(ROUTE_FORTSCHRITT))
         assertEquals(ROUTE_BIBLIOTHEK, dockRouteFor(ROUTE_LESESAAL))

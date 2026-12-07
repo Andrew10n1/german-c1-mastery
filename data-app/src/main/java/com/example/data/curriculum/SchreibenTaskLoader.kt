@@ -42,8 +42,8 @@ data class SchreibenTask(
 object SchreibenTaskLoader {
     private const val TAG = "SchreibenTaskLoader"
     const val FILE = "c1_schreiben_tasks_instinct.json"
-    const val MODEL_LABEL_DE = "Musterantwort, geschrieben von Instinct, nicht von Menschen geprüft."
-    const val LABEL_DE = "Von Instinct geschrieben, nicht von Menschen geprüft."
+    const val MODEL_LABEL_DE = "Musterantwort, KI-entworfen (modellgeschätzt), nicht von Menschen geprüft."
+    const val LABEL_DE = "KI-entworfen (modellgeschätzt), nicht von Menschen geprüft."
 
     fun load(context: Context?): List<SchreibenTask> {
         if (context == null) return emptyList()

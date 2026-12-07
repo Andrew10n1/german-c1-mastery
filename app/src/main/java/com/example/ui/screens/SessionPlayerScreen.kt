@@ -230,9 +230,42 @@ fun SessionPlayerScreen(
         }
     }
 
+    // Hardware Back mid-session asks first (7 Dec 2026, UX audit P1-6): it used to leave at once.
+    // The cover (nothing started) and a finished stint still leave immediately. Progress is
+    // persisted per beat, so leaving does not lose it.
+    var confirmExit by remember { mutableStateOf(false) }
     BackHandler {
-        stopAudio()
-        onExitToHome()
+        if (showCover || session.isStintCompleted) {
+            stopAudio()
+            onExitToHome()
+        } else {
+            confirmExit = true
+        }
+    }
+    if (confirmExit) {
+        com.example.ui.ds.ImmersiveDialog(
+            title = "Session verlassen?",
+            onDismiss = { confirmExit = false },
+            tag = "session_exit_dialog"
+        ) {
+            Column {
+                com.example.ui.ds.DialogText("Schon erledigte Schritte bleiben gespeichert. Auf Heute kannst du die Session fortsetzen.")
+                androidx.compose.foundation.layout.Spacer(Modifier.height(20.dp))
+                com.example.ui.ds.ImmersiveButton("Weitermachen", { confirmExit = false }, "session_exit_stay")
+                androidx.compose.foundation.layout.Spacer(Modifier.height(10.dp))
+                com.example.ui.ds.ImmersiveButton(
+                    "Verlassen",
+                    {
+                        confirmExit = false
+                        stopAudio()
+                        com.example.ui.sound.FocusStageSoundManager.stopAmbience()
+                        onExitToHome()
+                    },
+                    "session_exit_leave",
+                    primary = false
+                )
+            }
+        }
     }
 
     // Authentic lesson stage begins when its beat becomes active (freeze +

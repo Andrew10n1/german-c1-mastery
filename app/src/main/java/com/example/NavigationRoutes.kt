@@ -64,6 +64,8 @@ const val ROUTE_HOEREN_UEBUNG = "hoeren_uebung"
 // Hörbuch (7 Dec 2026): real LibriVox voices with the real Project Gutenberg text; opened from Studio.
 const val ROUTE_HOERBUCH = "hoerbuch"
 const val ROUTE_LESETEXTE = "lesetexte"
+// Nachsprechen (7 Dec 2026): real-voice shadowing round, its own Studio tile (was only inside Hörbuch).
+const val ROUTE_NACHSPRECHEN = "nachsprechen"
 // Diktat bank (4 Dec 2026, Instinct): human Tatoeba sentences with recordings; no visible entry yet.
 const val ROUTE_DIKTAT_BANK = "diktat_bank"
 const val ROUTE_SATZORDNUNG = "satzordnung"
@@ -111,17 +113,21 @@ internal fun dockRouteFor(route: String?): String? = when (route) {
     // Coach, progress and roadmap are branches of Heute (30 Nov 2026): the
     // coach answers "what should I do next", so Heute stays lit under it.
     ROUTE_ROADMAP, ROUTE_FORTSCHRITT, ROUTE_AI_TRAINING -> ROUTE_HUB
-    // Audit M4 (3 Dec 2026, Instinct, lane I): Heute is the single parent for Coach and
-    // Profil (30 Nov 2026 owner note: both open from Heute's masthead); the 2 Dec
-    // Studio mapping lit the wrong dock item on the Heute entry path.
-    ROUTE_COACH, ROUTE_PROFILE -> ROUTE_HUB
+    // 7 Dec 2026 (UX audit P1-5): Coach and Profil are opened from the Studio header buttons
+    // (the Heute cover ignores its profile/coach callbacks), so Studio stays lit under them.
+    // This supersedes the 3 Dec 2026 M4 mapping that lit Heute. Known limit: Coach is also
+    // reachable from Heute's coach card; the dock then shows Studio (mapping is by route only).
+    ROUTE_COACH, ROUTE_PROFILE -> ROUTE_STUDIO
     // Audit M5 (3 Dec 2026, Instinct, lane I): the Fortschritt > Werkzeuge tools lit no
     // dock item; their parent Fortschritt belongs to Heute.
     ROUTE_FEHLER_JOURNAL, ROUTE_WORT_SICHTUNGEN, ROUTE_DIKTAT, ROUTE_REGISTER_LEITER,
-    ROUTE_SRS_PROGNOSE, ROUTE_WOCHEN_BRIEF, ROUTE_EXAM_TRAINING, ROUTE_EXAM_MOCK, ROUTE_EXAM_MOCK_GOETHE, ROUTE_SCHREIBEN_AUFGABEN, ROUTE_HOEREN_UEBUNG,
+    ROUTE_SRS_PROGNOSE, ROUTE_WOCHEN_BRIEF, ROUTE_EXAM_TRAINING, ROUTE_EXAM_MOCK, ROUTE_EXAM_MOCK_GOETHE, ROUTE_HOEREN_UEBUNG,
     ROUTE_DIKTAT_BANK, ROUTE_SATZORDNUNG, ROUTE_BUNDESTAG_SPRECHEN -> ROUTE_HUB
     ROUTE_LESESAAL -> ROUTE_BIBLIOTHEK
-    ROUTE_SPEAK, ROUTE_LISTENING, ROUTE_WRITING, ROUTE_FLASHCARDS, ROUTE_UBEN, ROUTE_EXAM, ROUTE_AUSSPRACHE, ROUTE_HOERBUCH, ROUTE_LESETEXTE -> ROUTE_STUDIO
+    // Everything Studio's bands and tool tiles open keeps Studio lit (Schreibaufgaben, Hörbuch,
+    // Originaltexte, Nachsprechen included).
+    ROUTE_SPEAK, ROUTE_LISTENING, ROUTE_WRITING, ROUTE_FLASHCARDS, ROUTE_UBEN, ROUTE_EXAM, ROUTE_AUSSPRACHE,
+    ROUTE_HOERBUCH, ROUTE_LESETEXTE, ROUTE_NACHSPRECHEN, ROUTE_SCHREIBEN_AUFGABEN -> ROUTE_STUDIO
     else -> route
 }
 
