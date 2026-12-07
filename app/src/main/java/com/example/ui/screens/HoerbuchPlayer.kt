@@ -79,6 +79,17 @@ internal class HoerbuchPlayer(
         return play()
     }
 
+    /** Call every ~60 ms while a sentence repeats: pauses at the sentence end. True when it stopped. */
+    fun tickSegment(): Boolean {
+        val end = segmentEndMs
+        if (end > 0 && isPlaying() && positionMs() >= end) {
+            pause()
+            segmentEndMs = -1L
+            return true
+        }
+        return false
+    }
+
     fun clearSegment() {
         segmentEndMs = -1L
     }

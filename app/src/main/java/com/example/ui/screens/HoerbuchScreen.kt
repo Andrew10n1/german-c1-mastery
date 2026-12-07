@@ -94,6 +94,7 @@ fun HoerbuchScreen(
     onDismissWordSheet: () -> Unit = {},
     onTranslateSentence: (() -> Unit)? = null,
     onSpeakWord: ((String) -> Unit)? = null,
+    onMiss: (wrong: String, correct: String) -> Unit = { _, _ -> },
     library: HoerbuchLibrary? = null,
     initialClipId: String? = null,
     modifier: Modifier = Modifier
@@ -104,6 +105,7 @@ fun HoerbuchScreen(
     }
     val lib = loaded
     var selectedId by rememberSaveable { mutableStateOf(initialClipId) }
+    var dictation by rememberSaveable { mutableStateOf(false) }
     val selected = lib?.clips?.firstOrNull { it.id == selectedId }
     val ac = SkillAccent.Hoeren
 
@@ -124,7 +126,8 @@ fun HoerbuchScreen(
                     Spacer(Modifier.height(24.dp))
                     ImmersiveButton("Zurück", onBack, "hoerbuch_empty_back", accent = ac)
                 }
-                selected == null -> HoerbuchLibraryView(lib, onBack, { selectedId = it.id })
+                selected == null && dictation -> HoerbuchDiktatScreen(onBack = { dictation = false }, library = lib, onMiss = onMiss)
+                selected == null -> HoerbuchLibraryView(lib, onBack, { selectedId = it.id }, { dictation = true })
                 else -> androidx.compose.runtime.key(selected.id) {
                     HoerbuchPlayerView(
                         lib = lib,
@@ -147,7 +150,7 @@ fun HoerbuchScreen(
 }
 
 @Composable
-private fun HoerbuchLibraryView(lib: HoerbuchLibrary, onBack: () -> Unit, onOpen: (HoerbuchClip) -> Unit) {
+private fun HoerbuchLibraryView(lib: HoerbuchLibrary, onBack: () -> Unit, onOpen: (HoerbuchClip) -> Unit, onDictation: () -> Unit) {
     val ac = SkillAccent.Hoeren
     var info by rememberSaveable { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 22.dp, vertical = 14.dp)) {
@@ -162,6 +165,8 @@ private fun HoerbuchLibraryView(lib: HoerbuchLibrary, onBack: () -> Unit, onOpen
                     style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 15.sp, lineHeight = 22.sp),
                     color = Color.White.copy(alpha = 0.72f)
                 )
+                Spacer(Modifier.height(14.dp))
+                ImmersiveButton("Diktat mit diesen Stimmen", onDictation, "hoerbuch_diktat", primary = false, accent = ac)
                 Spacer(Modifier.height(6.dp))
             }
             lib.works.forEach { work ->

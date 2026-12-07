@@ -1043,7 +1043,16 @@ fun GermanC1AppRoot(
                             onSaveTappedWord = viewModel::saveTappedWord,
                             onDismissWordSheet = viewModel::dismissWordLookup,
                             onTranslateSentence = viewModel::translateActiveSentence,
-                            onSpeakWord = viewModel::speakGermanWord
+                            onSpeakWord = viewModel::speakGermanWord,
+                            onMiss = { wrong, correct ->
+                                viewModel.journalMistake(
+                                    com.example.domain.errorjournal.MistakeCategory.SPELLING,
+                                    com.example.domain.errorjournal.MistakeSkill.LISTENING,
+                                    wrong,
+                                    correct,
+                                    "Hörbuch-Diktat",
+                                )
+                            }
                         )
                     }
 
@@ -1069,7 +1078,19 @@ fun GermanC1AppRoot(
                     }
 
                     composable(ROUTE_DIKTAT_BANK) {
-                        com.example.ui.screens.DiktatBankScreen(onBack = { popOrGoHome() })
+                        // 7 Dec 2026: misses used to be dropped here (onMiss defaulted to a no-op); they now reach the Fehler-Journal like Diktat.
+                        com.example.ui.screens.DiktatBankScreen(
+                            onBack = { popOrGoHome() },
+                            onMiss = { wrong, correct ->
+                                viewModel.journalMistake(
+                                    com.example.domain.errorjournal.MistakeCategory.SPELLING,
+                                    com.example.domain.errorjournal.MistakeSkill.LISTENING,
+                                    wrong,
+                                    correct,
+                                    "Diktat mit Aufnahmen",
+                                )
+                            }
+                        )
                     }
 
                     composable(ROUTE_SATZORDNUNG) {

@@ -85,4 +85,15 @@ class HoerbuchScreenTest {
     @Test fun libraryClipIdsAreUnique() {
         assertEquals(lib.clips.map { it.id }.toSet().size, lib.clips.size)
     }
+
+    @Test fun dictationItemsKeepOnlyShortEnoughSentencesInAFixedOrder() {
+        fun sent(words: Int, ms: Long) = HoerbuchSentence((1..words).joinToString(" ") { "wort$it" } + ".", 0, ms, 0)
+        val c = HoerbuchClip(
+            "c2", "w1", "K", "R", 60.0, "clips/x.mp3", 0.9, 80, 20.0, 0.1,
+            listOf(sent(3, 2000), sent(8, 5000), sent(30, 9000), sent(12, 16000), sent(24, 14000))
+        )
+        val items = hoerbuchDiktatItems(HoerbuchLibrary(listOf(work), listOf(c), labels))
+        assertEquals(2, items.size) // 8 words and 24 words fit; 3 too short, 30 too long, 12 words but 16 s
+        assertEquals(items.map { it.sentence.text }, hoerbuchDiktatItems(HoerbuchLibrary(listOf(work), listOf(c), labels)).map { it.sentence.text })
+    }
 }
