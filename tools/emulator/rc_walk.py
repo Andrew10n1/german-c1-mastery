@@ -123,7 +123,7 @@ def walk_tabs(prefix):
 # Studio tool tiles sit below the fold: scroll Studio, tap the tile, look, come back.
 # Exams are hidden behind ExamFeature.enabled=false (7 Dec 2026, Instinct; owner order):
 # the Studio 'Prüfung' tile is not shown, so the walk must not look for it.
-TILES = ['Fortschritt', 'Aussprache', 'Lehrwerk', 'Wiederholung', 'Vokabelkarten']
+TILES = ['Fortschritt', 'Aussprache', 'Hörbuch', 'Lehrwerk', 'Wiederholung', 'Vokabelkarten']
 def open_studio():
     xml = dump('tmp_dock')
     return tap(xml, ['Studio'], exact=True, ymin=1800)
@@ -145,6 +145,7 @@ TILE_NEEDLES = {
     'Lehrwerk': ['Lehrwerk'],
     'Wiederholung': ['Wiederholung'],
     'Vokabelkarten': ['Vokabelkarten'],
+    'Hörbuch': ['Echte Stimmen, echter Text'],
 }
 def open_tile(prefix, tile):
     needles = TILE_NEEDLES.get(tile, [tile])
@@ -160,12 +161,49 @@ def open_tile(prefix, tile):
             if k < 10:
                 sh('adb shell input swipe 540 2050 540 450 400', 20); time.sleep(2)
     return False
+# Hörbuch (7 Dec 2026): open a clip, play it for real, reveal the text. Evidence = the clock moves
+# off 0:00 (MediaPlayer really decoded the bundled mp3) and the transcript toggle flips its label.
+def walk_hoerbuch(prefix):
+    xml = dump('%s_hb_list' % prefix)
+    L('hoerbuch list labels: ' + ' | '.join(l[:40] for l in labels(xml))[:700])
+    if not any('Echte Stimmen' in l for l in labels(xml)):
+        fails.append('%s hoerbuch: library header not shown' % prefix); return
+    if not tap(xml, ['Niedermaier'], ymin=300):
+        fails.append('%s hoerbuch: no clip row found' % prefix); return
+    time.sleep(3)
+    xml = dump('%s_hb_player' % prefix)
+    shot('%s_hb_player' % prefix)
+    if not any('Text einblenden' in l for l in labels(xml)):
+        fails.append('%s hoerbuch: player controls missing' % prefix); return
+    if not tap(xml, ['Abspielen'], exact=True, ymin=300):
+        fails.append('%s hoerbuch: play button not found' % prefix); return
+    time.sleep(5)
+    xml = dump('%s_hb_playing' % prefix)
+    shot('%s_hb_playing' % prefix)
+    clock = [l for l in labels(xml) if re.fullmatch(r'\d+:\d\d', l.strip())]
+    L('hoerbuch clock labels: %s' % clock[:4])
+    if clock and clock[0].strip() == '0:00':
+        fails.append('%s hoerbuch: clock did not advance after play (audio not decoding?)' % prefix)
+    if not any(l.strip() == 'Pause' for l in labels(xml)):
+        fails.append('%s hoerbuch: no Pause control while playing' % prefix)
+    if tap(xml, ['Text einblenden'], ymin=300):
+        time.sleep(2)
+        xml = dump('%s_hb_text' % prefix)
+        shot('%s_hb_text' % prefix)
+        if not any('Text ausblenden' in l for l in labels(xml)):
+            fails.append('%s hoerbuch: text toggle did not flip' % prefix)
+        if not any(len(l) > 60 for l in labels(xml)):
+            fails.append('%s hoerbuch: no transcript sentence visible' % prefix)
+    check('%s hoerbuch flow' % prefix)
+
 def walk_exams(prefix):
     for tile in TILES:
         if not open_tile(prefix, tile):
             notes.append('%s: Studio tile %s not found' % (prefix, tile)); continue
         shot('%s_tile_%s' % (prefix, tile))
         check('%s tile %s' % (prefix, tile))
+        if tile == 'Hörbuch':
+            walk_hoerbuch(prefix)
         if tile == 'Prüfung':
             xml = dump('%s_exam_hub' % prefix)
             L('exam hub labels: ' + ' | '.join(l[:40] for l in labels(xml))[:900])

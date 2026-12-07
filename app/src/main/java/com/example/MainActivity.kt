@@ -630,7 +630,8 @@ fun GermanC1AppRoot(
                             onOpenCoach = { openSubScreen(ROUTE_COACH) },
                             onOpenProfile = { openSubScreen(ROUTE_PROFILE) },
                             onOpenFortschritt = { openSubScreen(ROUTE_FORTSCHRITT) },
-                            onOpenAussprache = { openSubScreen(ROUTE_AUSSPRACHE) }
+                            onOpenAussprache = { openSubScreen(ROUTE_AUSSPRACHE) },
+                            onOpenHoerbuch = { openSubScreen(ROUTE_HOERBUCH) }
                         )
                     }
 
@@ -1028,6 +1029,21 @@ fun GermanC1AppRoot(
                             onSpeak = { script, taskId -> audioController.speakMissionTranscript(script, "exam_$taskId") },
                             onOpenModelltest = { openSubScreen(ROUTE_EXAM_MOCK) },
                             onOpenModelltestGoethe = { openSubScreen(ROUTE_EXAM_MOCK_GOETHE) },
+                        )
+                    }
+
+                    composable(ROUTE_HOERBUCH) {
+                        val wordLookupState by viewModel.wordLookupState.collectAsStateWithLifecycle()
+                        val sentenceTranslationState by viewModel.sentenceTranslationState.collectAsStateWithLifecycle()
+                        com.example.ui.screens.HoerbuchScreen(
+                            onBack = { popOrGoHome() },
+                            wordLookupState = wordLookupState,
+                            sentenceTranslationState = sentenceTranslationState,
+                            onWordTapped = { word, sentence, sourceTitle -> viewModel.lookupTappedWord(word, sentence, sourceTitle) },
+                            onSaveTappedWord = viewModel::saveTappedWord,
+                            onDismissWordSheet = viewModel::dismissWordLookup,
+                            onTranslateSentence = viewModel::translateActiveSentence,
+                            onSpeakWord = viewModel::speakGermanWord
                         )
                     }
 
