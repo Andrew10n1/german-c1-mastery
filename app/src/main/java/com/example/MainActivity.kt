@@ -442,7 +442,7 @@ fun GermanC1AppRoot(
                                     Box {
                                         Icon(
                                             imageVector = if (selected) dest.selectedIcon else dest.unselectedIcon,
-                                            contentDescription = dest.label
+                                            contentDescription = null // the visible label below already names the item
                                         )
                                         if (dest.badge) {
                                             Box(

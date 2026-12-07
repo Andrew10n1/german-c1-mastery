@@ -17,6 +17,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -58,31 +60,35 @@ fun ImmersiveStateScreen(
     decor: HeroDecor = HeroDecor.Waves
 ) {
     ImmersiveBackdrop(accent, modifier.testTag(tag), decor) {
-        Column(
-            Modifier.fillMaxSize().padding(horizontal = 22.dp, vertical = 32.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
-        ) {
-            SkillScene(scene, accent, Modifier.size(128.dp).testTag("${tag}_scene"))
-            Spacer(Modifier.height(28.dp))
-            Text(
-                title,
-                style = daylightSerif(36.sp).copy(fontWeight = FontWeight.Black, lineHeight = 40.sp),
-                color = Color.White, textAlign = TextAlign.Center, modifier = Modifier.testTag("${tag}_title")
-            )
-            Spacer(Modifier.height(12.dp))
-            Text(body, style = StateBody, color = Color.White.copy(alpha = 0.86f), textAlign = TextAlign.Center, modifier = Modifier.testTag("${tag}_body"))
-            if (actionText != null && onAction != null) {
-                Spacer(Modifier.height(32.dp))
-                ImmersiveButton(actionText, onAction, actionTag, accent = accent)
+        // Scrollable (7 Dec 2026): a 128 dp scene plus a 36 sp title overflowed in landscape and at large font
+        // scales. The Box centres short content; long content fills the screen and scrolls.
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            Column(
+                Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 22.dp, vertical = 32.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
+            ) {
+                SkillScene(scene, accent, Modifier.size(128.dp).testTag("${tag}_scene"))
+                Spacer(Modifier.height(28.dp))
+                Text(
+                    title,
+                    style = daylightSerif(36.sp).copy(fontWeight = FontWeight.Black, lineHeight = 40.sp),
+                    color = Color.White, textAlign = TextAlign.Center, modifier = Modifier.screenHeading().testTag("${tag}_title")
+                )
+                Spacer(Modifier.height(12.dp))
+                Text(body, style = StateBody, color = Color.White.copy(alpha = 0.86f), textAlign = TextAlign.Center, modifier = Modifier.testTag("${tag}_body"))
+                if (actionText != null && onAction != null) {
+                    Spacer(Modifier.height(32.dp))
+                    ImmersiveButton(actionText, onAction, actionTag, accent = accent)
+                }
             }
         }
     }
 }
 
-/** Loading scene: breathing sound rings and a shimmer bar. [label] is optional (default no copy). */
+/** Loading scene: breathing sound rings and a shimmer bar. [label] defaults to "Lädt …"; pass null to show the bar alone. */
 @Composable
-fun ImmersiveLoading(accent: SkillAccent, tag: String, modifier: Modifier = Modifier, label: String? = null) {
+fun ImmersiveLoading(accent: SkillAccent, tag: String, modifier: Modifier = Modifier, label: String? = "Lädt …") {
     val t = rememberInfiniteTransition(label = "immersive_loading")
     val breathe by t.animateFloat(0.55f, 1f, infiniteRepeatable(tween(1100), RepeatMode.Reverse), label = "breathe")
     val sweep by t.animateFloat(-0.4f, 1.4f, infiniteRepeatable(tween(1500, easing = LinearEasing)), label = "sweep")

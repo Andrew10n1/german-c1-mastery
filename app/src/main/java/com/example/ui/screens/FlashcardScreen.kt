@@ -55,6 +55,8 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.input.ImeAction
@@ -167,7 +169,7 @@ private fun Overview(d: FlashData, store: FlashcardStore, today: Long, onStart: 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 16.dp).testTag("flashcards_overview")) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text("WORTSCHATZ", style = DaylightLabel, color = Soft, modifier = Modifier.weight(1f))
-            com.example.ui.ds.ImmersiveButton("Zurück", onBack, "flashcards_back", Modifier.width(120.dp).height(46.dp), primary = false, accent = com.example.ui.ds.HubAccent.Wortschatz)
+            com.example.ui.ds.ImmersiveButton("Zurück", onBack, "flashcards_back", Modifier.width(120.dp).height(48.dp), primary = false, accent = com.example.ui.ds.HubAccent.Wortschatz)
         }
         Spacer(Modifier.height(8.dp))
         Box(Modifier.fillMaxWidth().height(104.dp)) {
@@ -336,7 +338,7 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, o
                     Box(Modifier.fillMaxWidth(position.toFloat() / queue.size).height(2.dp).background(Ember))
                 }
                 Text("${position + 1}/${queue.size}", style = DaylightLabel, color = Soft, modifier = Modifier.padding(start = 12.dp).testTag("flashcards_progress"))
-                Box(Modifier.padding(start = 8.dp).size(48.dp).clickable(role = Role.Button, onClick = onBack).testTag("flashcards_back"), contentAlignment = Alignment.Center) { CloseIcon(OnDark.copy(alpha = 0.7f)) }
+                Box(Modifier.padding(start = 8.dp).size(48.dp).clickable(role = Role.Button, onClick = onBack).semantics { contentDescription = "Sitzung beenden" }.testTag("flashcards_back"), contentAlignment = Alignment.Center) { CloseIcon(OnDark.copy(alpha = 0.7f)) }
             }
             Spacer(Modifier.weight(1f))
             Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
@@ -348,7 +350,7 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, o
                     style = daylightSerif(30.sp),
                     color = OnDark,
                     textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth().clickable { runCatching { focusRequester.requestFocus() } }.testTag("flashcards_prompt")
+                    modifier = Modifier.fillMaxWidth().clickable(onClickLabel = if (hasCloze) "Fehlendes Wort eintippen" else null) { runCatching { focusRequester.requestFocus() } }.testTag("flashcards_prompt")
                 )
                 Spacer(Modifier.height(16.dp))
                 if (hasCloze) Text(card.meaningEn, style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp), color = Soft, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
@@ -375,7 +377,7 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, o
                             value = typed, onValueChange = { typed = it }, singleLine = true,
                             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                             keyboardActions = KeyboardActions(onDone = { if (typed.isNotBlank()) check() }),
-                            modifier = Modifier.size(1.dp).alpha(0f).focusRequester(focusRequester).testTag("flashcards_input")
+                            modifier = Modifier.size(1.dp).alpha(0f).focusRequester(focusRequester).semantics { contentDescription = "Fehlendes Wort eintippen" }.testTag("flashcards_input")
                         )
                     } else {
                         Column(Modifier.fillMaxWidth().padding(bottom = 14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -394,9 +396,9 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, o
                         }
                     }
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
-                        IconAction("flashcards_hint", { hint = true }) { BulbIcon(OnDark.copy(alpha = 0.75f)) }
+                        IconAction("flashcards_hint", "Hinweis zeigen", { hint = true }) { BulbIcon(OnDark.copy(alpha = 0.75f)) }
                         Box(Modifier.weight(1f).padding(horizontal = 16.dp)) { com.example.ui.ds.ImmersiveButton("Prüfen", { if (typed.isNotBlank()) check() }, "flashcards_check", Modifier.height(52.dp), accent = com.example.ui.ds.HubAccent.Wortschatz) }
-                        IconAction("flashcards_reveal", { revealed = true }) { EyeIcon(OnDark.copy(alpha = 0.75f)) }
+                        IconAction("flashcards_reveal", "Lösung zeigen", { revealed = true }) { EyeIcon(OnDark.copy(alpha = 0.75f)) }
                     }
                 } else {
                     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -452,10 +454,10 @@ private fun ResultWash(grade: CardGrade, answer: String, onContinue: () -> Unit)
 
 /** Small circular icon action - the only secondary controls in a session. */
 @Composable
-private fun IconAction(tag: String, onClick: () -> Unit, icon: @Composable () -> Unit) {
+private fun IconAction(tag: String, description: String, onClick: () -> Unit, icon: @Composable () -> Unit) {
     Box(
         Modifier.size(48.dp).clip(RoundedCornerShape(12.dp)).background(Color.White.copy(alpha = 0.06f))
-            .clickable(role = Role.Button, onClick = onClick).testTag(tag),
+            .clickable(role = Role.Button, onClick = onClick).semantics { contentDescription = description }.testTag(tag),
         contentAlignment = Alignment.Center
     ) { icon() }
 }

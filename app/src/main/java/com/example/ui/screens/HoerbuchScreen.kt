@@ -66,6 +66,7 @@ import com.example.ui.ds.HeroDecor
 import com.example.ui.ds.Immersive
 import com.example.ui.ds.ImmersiveBackdrop
 import com.example.ui.ds.ImmersiveButton
+import com.example.ui.ds.ImmersiveLoading
 import com.example.ui.ds.ImmersiveSheet
 import com.example.ui.ds.ImmersiveTopBar
 import com.example.ui.ds.SheetLine
@@ -118,13 +119,14 @@ fun HoerbuchScreen(
     Box(modifier.fillMaxSize().testTag("hoerbuch")) {
         ImmersiveBackdrop(ac, decor = HeroDecor.Waves) {
             when {
-                lib == null -> Column(Modifier.fillMaxSize().statusBarsPadding().padding(24.dp)) {
-                    ImmersiveTopBar("Hörbuch", 0, 1, onBack, "hoerbuch", accent = ac)
-                    Spacer(Modifier.height(48.dp))
-                    Text("Wird geladen …", style = daylightSerif(26.sp), color = Color.White, modifier = Modifier.testTag("hoerbuch_loading"))
+                lib == null -> Box(Modifier.fillMaxSize()) {
+                    ImmersiveLoading(ac, "hoerbuch_loading", Modifier.fillMaxSize(), label = "Hörbuch wird geladen …")
+                    Column(Modifier.fillMaxWidth().statusBarsPadding().padding(24.dp)) {
+                        ImmersiveTopBar("Hörbuch", 0, 1, onBack, "hoerbuch", accent = ac, showProgress = false)
+                    }
                 }
                 lib.clips.isEmpty() -> Column(Modifier.fillMaxSize().statusBarsPadding().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                    ImmersiveTopBar("Hörbuch", 0, 1, onBack, "hoerbuch", accent = ac)
+                    ImmersiveTopBar("Hörbuch", 0, 1, onBack, "hoerbuch", accent = ac, showProgress = false)
                     Spacer(Modifier.height(64.dp))
                     Text("Noch keine Aufnahmen", style = daylightSerif(30.sp), color = Color.White, textAlign = TextAlign.Center, modifier = Modifier.testTag("hoerbuch_empty"))
                     Spacer(Modifier.height(10.dp))
@@ -161,7 +163,7 @@ private fun HoerbuchLibraryView(lib: HoerbuchLibrary, onBack: () -> Unit, onOpen
     val ac = SkillAccent.Hoeren
     var info by rememberSaveable { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 22.dp, vertical = 14.dp)) {
-        ImmersiveTopBar("Hörbuch", 0, 1, onBack, "hoerbuch", onInfo = { info = true }, infoTag = "hoerbuch_info_btn", accent = ac)
+        ImmersiveTopBar("Hörbuch", 0, 1, onBack, "hoerbuch", onInfo = { info = true }, infoTag = "hoerbuch_info_btn", accent = ac, showProgress = false)
         LazyColumn(Modifier.weight(1f).testTag("hoerbuch_list"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             item {
                 Spacer(Modifier.height(20.dp))
@@ -300,7 +302,7 @@ private fun HoerbuchPlayerView(
     }
 
     Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 22.dp, vertical = 14.dp)) {
-        ImmersiveTopBar("Hörbuch", 0, 1, onBack, "hoerbuch_player", onInfo = { info = true }, infoTag = "hoerbuch_info_btn", accent = ac)
+        ImmersiveTopBar("Hörbuch", 0, 1, onBack, "hoerbuch_player", onInfo = { info = true }, infoTag = "hoerbuch_info_btn", accent = ac, showProgress = false)
         Spacer(Modifier.height(14.dp))
         Text(
             "${work?.author.orEmpty()} · ${work?.title.orEmpty()}".uppercase(),

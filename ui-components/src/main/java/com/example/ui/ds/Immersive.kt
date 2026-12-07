@@ -1,5 +1,6 @@
 package com.example.ui.ds
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -49,6 +50,11 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.isTraversalGroup
+import androidx.compose.ui.semantics.paneTitle
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -83,6 +89,12 @@ fun Modifier.pressScale(onClick: () -> Unit): Modifier = composed {
     val sc by animateFloatAsState(if (pressed) 0.96f else 1f, label = "press")
     this.graphicsLayer { scaleX = sc; scaleY = sc }.clickable(interactionSource = src, indication = null, role = Role.Button, onClick = onClick)
 }
+
+/**
+ * Marks a title as a heading so TalkBack heading navigation can jump between screen and section titles.
+ * Apply to the `Text` that names a screen or a sheet; it adds no visual change.
+ */
+fun Modifier.screenHeading(): Modifier = this.semantics { heading() }
 
 /** Full-bleed skill backdrop: deep gradient, two big glows, soft bottom decor. Content goes inside. */
 @Composable
@@ -130,26 +142,28 @@ fun GlowDisc(icon: ImageVector, accent: SkillAccent, onClick: () -> Unit, tag: S
 
 /** Top row: glass back button, step label, glass info button, and a segmented progress bar. */
 @Composable
-fun ImmersiveTopBar(label: String, current: Int, total: Int, onBack: () -> Unit, tag: String, onInfo: (() -> Unit)? = null, infoTag: String? = null, accent: SkillAccent = SkillAccent.Hoeren) {
+fun ImmersiveTopBar(label: String, current: Int, total: Int, onBack: () -> Unit, tag: String, onInfo: (() -> Unit)? = null, infoTag: String? = null, accent: SkillAccent = SkillAccent.Hoeren, showProgress: Boolean = true) {
     Column(Modifier.fillMaxWidth()) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(48.dp).clip(RoundedCornerShape(12.dp)).background(Immersive.Surface2).pressScale(onBack).testTag("${tag}_back"), contentAlignment = Alignment.Center) {
                 Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Zurück", tint = Color.White, modifier = Modifier.size(24.dp))
             }
             Spacer(Modifier.width(14.dp))
-            Text(label, style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 15.sp), color = Color.White.copy(alpha = 0.85f), modifier = Modifier.weight(1f).testTag("${tag}_step"))
+            Text(label, style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 15.sp), color = Color.White.copy(alpha = 0.85f), modifier = Modifier.weight(1f).screenHeading().testTag("${tag}_step"))
             if (onInfo != null) {
                 Box(Modifier.size(48.dp).clip(RoundedCornerShape(12.dp)).background(Immersive.Surface2).pressScale(onInfo).testTag(infoTag ?: "${tag}_info_btn"), contentAlignment = Alignment.Center) {
                     Icon(Icons.Rounded.Info, contentDescription = "Info", tint = Color.White, modifier = Modifier.size(22.dp))
                 }
             }
         }
-        Spacer(Modifier.height(16.dp))
-        Row(Modifier.fillMaxWidth().testTag("${tag}_progress"), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            for (i in 0 until total.coerceAtLeast(1)) {
-                val on by animateFloatAsState(if (i < current) 1f else 0f, label = "seg")
-                Box(Modifier.weight(1f).height(3.dp).clip(RoundedCornerShape(2.dp)).background(Color.White.copy(alpha = 0.10f))) {
-                    Box(Modifier.fillMaxWidth(on).fillMaxHeight().background(Immersive.Violet))
+        if (showProgress) {
+            Spacer(Modifier.height(16.dp))
+            Row(Modifier.fillMaxWidth().testTag("${tag}_progress"), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                for (i in 0 until total.coerceAtLeast(1)) {
+                    val on by animateFloatAsState(if (i < current) 1f else 0f, label = "seg")
+                    Box(Modifier.weight(1f).height(3.dp).clip(RoundedCornerShape(2.dp)).background(Color.White.copy(alpha = 0.10f))) {
+                        Box(Modifier.fillMaxWidth(on).fillMaxHeight().background(Immersive.Violet))
+                    }
                 }
             }
         }
@@ -203,12 +217,22 @@ fun GlassChip(text: String, modifier: Modifier = Modifier) {
         modifier = modifier.clip(RoundedCornerShape(50)).background(Immersive.Surface2).padding(horizontal = 12.dp, vertical = 6.dp))
 }
 
-/** Bottom sheet over a scrim. Shown while [visible]; tap the scrim or the close button to dismiss. */
+/**
+ * Bottom sheet over a scrim. Shown while [visible]; tap the scrim, the close button or press system Back to dismiss.
+ * Accessibility (7 Dec 2026): Back closes the sheet instead of popping the screen behind it, the sheet is a
+ * named pane (TalkBack announces its title), its title is a heading and the scrim is a labelled "Schließen" button.
+ */
 @Composable
 fun ImmersiveSheet(visible: Boolean, title: String, onClose: () -> Unit, tag: String, content: @Composable () -> Unit) {
     if (!visible) return
-    Box(Modifier.fillMaxSize()) {
-        Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.60f)).clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClose))
+    BackHandler(enabled = true) { onClose() }
+    Box(Modifier.fillMaxSize().semantics { paneTitle = title; isTraversalGroup = true }) {
+        Box(
+            Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.60f))
+                .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClickLabel = "Schließen", role = Role.Button, onClick = onClose)
+                .semantics { contentDescription = "Schließen" }
+                .testTag("${tag}_scrim")
+        )
         Column(
             Modifier.align(Alignment.BottomCenter).fillMaxWidth().testTag(tag).clip(RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp))
                 .background(Immersive.Surface2).verticalScroll(rememberScrollState()).padding(horizontal = 24.dp).padding(top = 12.dp, bottom = 28.dp)
@@ -216,7 +240,7 @@ fun ImmersiveSheet(visible: Boolean, title: String, onClose: () -> Unit, tag: St
             Box(Modifier.align(Alignment.CenterHorizontally).width(44.dp).height(5.dp).clip(RoundedCornerShape(3.dp)).background(Color.White.copy(alpha = 0.25f)))
             Spacer(Modifier.height(18.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(title, style = daylightSerif(22.sp, lineHeightEm = 1.27f), color = Color.White, modifier = Modifier.weight(1f))
+                Text(title, style = daylightSerif(22.sp, lineHeightEm = 1.27f), color = Color.White, modifier = Modifier.weight(1f).screenHeading().testTag("${tag}_title"))
                 Box(Modifier.size(48.dp).clip(RoundedCornerShape(12.dp)).background(Immersive.Hairline).pressScale(onClose).testTag("${tag}_close"), contentAlignment = Alignment.Center) {
                     Icon(Icons.Rounded.Close, contentDescription = "Schließen", tint = Color.White, modifier = Modifier.size(20.dp))
                 }

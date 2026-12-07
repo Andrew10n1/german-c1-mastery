@@ -4,6 +4,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -31,6 +33,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -48,6 +53,7 @@ import com.example.ui.ds.HeroDecor
 import com.example.ui.ds.Immersive
 import com.example.ui.ds.ImmersiveBackdrop
 import com.example.ui.ds.ImmersiveButton
+import com.example.ui.ds.ImmersiveLoading
 import com.example.ui.ds.ImmersiveSheet
 import com.example.ui.ds.ImmersiveTopBar
 import com.example.ui.ds.SheetLine
@@ -91,13 +97,14 @@ fun LesetexteScreen(
     Box(modifier.fillMaxSize().testTag("lesetexte")) {
         ImmersiveBackdrop(ac, decor = HeroDecor.Dots) {
             when {
-                lib == null -> Column(Modifier.fillMaxSize().statusBarsPadding().padding(24.dp)) {
-                    ImmersiveTopBar("Originaltexte", 0, 1, onBack, "lesetexte", accent = ac)
-                    Spacer(Modifier.height(48.dp))
-                    Text("Wird geladen …", style = daylightSerif(26.sp), color = Color.White, modifier = Modifier.testTag("lesetexte_loading"))
+                lib == null -> Box(Modifier.fillMaxSize()) {
+                    ImmersiveLoading(ac, "lesetexte_loading", Modifier.fillMaxSize(), label = "Texte werden geladen …")
+                    Column(Modifier.fillMaxWidth().statusBarsPadding().padding(24.dp)) {
+                        ImmersiveTopBar("Originaltexte", 0, 1, onBack, "lesetexte", accent = ac, showProgress = false)
+                    }
                 }
                 lib.texts.isEmpty() -> Column(Modifier.fillMaxSize().statusBarsPadding().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                    ImmersiveTopBar("Originaltexte", 0, 1, onBack, "lesetexte", accent = ac)
+                    ImmersiveTopBar("Originaltexte", 0, 1, onBack, "lesetexte", accent = ac, showProgress = false)
                     Spacer(Modifier.height(64.dp))
                     Text("Noch keine Texte", style = daylightSerif(30.sp), color = Color.White, textAlign = TextAlign.Center, modifier = Modifier.testTag("lesetexte_empty"))
                     Spacer(Modifier.height(10.dp))
@@ -128,7 +135,7 @@ private fun LesetexteListView(lib: LesetexteLibrary, genre: String?, onGenre: (S
     var info by rememberSaveable { mutableStateOf(false) }
     val shown = lib.texts.filter { genre == null || it.genre == genre }
     Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 22.dp, vertical = 14.dp)) {
-        ImmersiveTopBar("Originaltexte", 0, 1, onBack, "lesetexte", onInfo = { info = true }, infoTag = "lesetexte_info_btn", accent = ac)
+        ImmersiveTopBar("Originaltexte", 0, 1, onBack, "lesetexte", onInfo = { info = true }, infoTag = "lesetexte_info_btn", accent = ac, showProgress = false)
         LazyColumn(Modifier.weight(1f).testTag("lesetexte_list"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             item {
                 Spacer(Modifier.height(20.dp))
@@ -142,13 +149,16 @@ private fun LesetexteListView(lib: LesetexteLibrary, genre: String?, onGenre: (S
                 Spacer(Modifier.height(14.dp))
                 if (lib.genres.size > 1) {
                     Row(
-                        Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                        Modifier.fillMaxWidth().selectableGroup().horizontalScroll(rememberScrollState()),
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         listOf<String?>(null).plus(lib.genres).forEach { g ->
                             val label = g ?: "Alle"
                             Box(
-                                Modifier.heightIn(min = 48.dp).clickable(onClickLabel = "Filter $label") { onGenre(g) }.testTag("lesetexte_genre_$label"),
+                                Modifier.heightIn(min = 48.dp)
+                                    .selectable(selected = genre == g, role = Role.RadioButton, onClick = { onGenre(g) })
+                                    .semantics { contentDescription = "Filter $label" }
+                                    .testTag("lesetexte_genre_$label"),
                                 contentAlignment = Alignment.Center
                             ) { GlassChip(if (genre == g) "● $label" else label) }
                         }
@@ -187,7 +197,7 @@ private fun LesetexteReaderView(lib: LesetexteLibrary, text: LeseText, onBack: (
     val ac = SkillAccent.Lesen
     var info by rememberSaveable { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 22.dp, vertical = 14.dp)) {
-        ImmersiveTopBar("Lesen", 0, 1, onBack, "lesetexte_reader", onInfo = { info = true }, infoTag = "lesetexte_reader_info_btn", accent = ac)
+        ImmersiveTopBar("Lesen", 0, 1, onBack, "lesetexte_reader", onInfo = { info = true }, infoTag = "lesetexte_reader_info_btn", accent = ac, showProgress = false)
         LazyColumn(Modifier.weight(1f).testTag("lesetexte_reader"), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             item {
                 Spacer(Modifier.height(16.dp))

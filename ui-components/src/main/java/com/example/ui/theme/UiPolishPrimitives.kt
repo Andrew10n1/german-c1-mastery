@@ -514,7 +514,7 @@ private fun RowScope.DockItem(
             )
             Icon(
                 imageVector = if (selected) dest.selectedIcon else dest.unselectedIcon,
-                contentDescription = dest.label,
+                contentDescription = null, // the visible label below names the item; avoids "Heute, Heute"
                 tint = itemTint,
                 modifier = Modifier.size(22.dp)
             )

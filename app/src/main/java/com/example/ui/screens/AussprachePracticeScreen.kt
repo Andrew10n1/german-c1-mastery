@@ -16,6 +16,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material3.Icon
@@ -105,7 +107,7 @@ fun AussprachePracticeScreen(
             }
             return@LaneHDaylightScreen
         }
-        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        LazyRow(modifier = Modifier.selectableGroup(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             item {
                 FocusChip("Alle", focusFilter == null, "aussprache_filter_all") {
                     focusFilter = null; visibleCount = 15
@@ -188,7 +190,7 @@ fun AussprachePracticeScreen(
 }
 
 @Composable
-private fun FocusChip(label: String, selected: Boolean, tag: String, onClick: () -> Unit) {
+internal fun FocusChip(label: String, selected: Boolean, tag: String, onClick: () -> Unit) {
     Text(
         text = label,
         style = MaterialTheme.typography.labelLarge,
@@ -200,7 +202,7 @@ private fun FocusChip(label: String, selected: Boolean, tag: String, onClick: ()
             .heightIn(min = 48.dp)
             .clip(RoundedCornerShape(24.dp))
             .background(if (selected) Color(0xFF8B7CF6).copy(alpha = 0.16f) else Color(0xFF161C33))
-            .clickable(role = Role.Button, onClick = onClick)
+            .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 13.dp)
             .testTag(tag)
     )
