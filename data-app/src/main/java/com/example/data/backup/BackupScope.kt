@@ -1,0 +1,115 @@
+package com.example.data.backup
+
+/**
+ * What a Sonare backup file contains: exactly the learner data that
+ * "Alle Lerndaten löschen" (MainViewModel.deleteAllLearnerData) removes, minus the
+ * device-local items listed in [DEVICE_LOCAL_NOT_BACKED_UP]. See docs/design/backup-format.md.
+ *
+ * Pure Kotlin on purpose: every list here is checked against the real wipe by
+ * BackupScopeDriftTest, so the two cannot drift apart unnoticed.
+ */
+object BackupScope {
+
+    /** Bump when the envelope or payload layout changes. Older numbers stay readable via migration. */
+    const val SCHEMA_VERSION = 1
+
+    const val FORMAT = "sonare-backup"
+
+    /**
+     * Room tables in the backup, parents before children (authentic_lessons before
+     * authentic_lesson_stages, which has a foreign key). Import deletes in reverse order.
+     */
+    val ROOM_TABLES: List<String> = listOf(
+        "pillar_mastery",
+        "error_patterns",
+        "controller_config",
+        "daily_activity",
+        "diagnostic_session_logs",
+        "srs_card_state",
+        "mistake_ledger",
+        "pruned_content",
+        "ai_generated_slides",
+        "ai_generated_vocab",
+        "ai_generated_quiz",
+        "repo_unit_progress",
+        "assessment_results",
+        "speaking_benchmark_ratings",
+        "generated_content_versions",
+        "adaptive_task_prompts",
+        "adaptive_task_evidence",
+        "adaptive_learning_tasks",
+        "learning_observations",
+        "mastery_events",
+        "content_gate_results",
+        "controller_decision_records",
+        "reading_mission_steps",
+        "offline_assessment_queue",
+        "writing_submissions",
+        "saved_word_senses",
+        "authentic_lessons",
+        "authentic_lesson_stages",
+        "content_assets",
+        "content_asset_usages",
+        "story_arc_progress",
+        "discussion_turns"
+    )
+
+    /**
+     * Tables the wipe clears but the backup deliberately leaves out:
+     * speaking_recordings rows point at WAV files that are never backed up (and are excluded from
+     * Android's own backup too), and cached_article_bodies is a re-fetchable offline cache.
+     */
+    val ROOM_TABLES_NOT_BACKED_UP: List<String> = listOf("speaking_recordings", "cached_article_bodies")
+
+    /** Every table the wipe clears. Equals [ROOM_TABLES] + [ROOM_TABLES_NOT_BACKED_UP]. */
+    val ROOM_TABLES_WIPED: Set<String> = (ROOM_TABLES + ROOM_TABLES_NOT_BACKED_UP).toSet()
+
+    /** DataStore file names (AppPreferenceStores), all cleared by the wipe or, for the journal, added to it. */
+    val DATA_STORES: List<String> = listOf(
+        "german_c1_content",
+        "german_c1_commander",
+        "german_c1_session_progress",
+        "german_c1_reader",
+        "german_c1_video_playback",
+        "german_c1_podcast",
+        "vocabulary_production_drafts",
+        "german_c1_error_journal"
+    )
+
+    /** SharedPreferences files cleared by the wipe. */
+    val SHARED_PREFS: List<String> = listOf("flashcards_v1", "sonare_library", "vocab_srs_rollout")
+
+    /** Directories under filesDir, flat (no sub-folders). */
+    val FILE_DIRS: List<String> = listOf("fsrs")
+
+    /** Wiped but not backed up: audio, caches, installed packs, telemetry. */
+    val DEVICE_LOCAL_NOT_BACKED_UP: List<String> = listOf(
+        "filesDir/speaking-recordings",
+        "cacheDir/gemini_studio_wav",
+        "cacheDir/rss_feeds",
+        "cacheDir/learning_resource_feeds",
+        "filesDir/content-drops",
+        "cacheDir/content-drops",
+        "filesDir/diagnostics"
+    )
+
+    /** Never in a backup, wherever it appears: keys, tokens and similar. */
+    private val SENSITIVE_KEY = Regex("(api[_-]?key|secret|token|password|passwort|credential|bearer|private[_-]?key)", RegexOption.IGNORE_CASE)
+
+    fun isSensitiveKey(name: String): Boolean = SENSITIVE_KEY.containsMatchIn(name)
+
+    private val IDENTIFIER = Regex("^[A-Za-z_][A-Za-z0-9_]{0,63}$")
+    private val FILE_NAME = Regex("^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$")
+
+    fun isSafeIdentifier(name: String): Boolean = IDENTIFIER.matches(name)
+
+    /** Flat file name inside a backed-up directory: no separators, no dot-dot, no leading dot. */
+    fun isSafeFileName(name: String): Boolean = FILE_NAME.matches(name) && !name.contains("..")
+
+    /** Temp files from atomic writers are never part of a backup. */
+    fun isTransientFile(name: String): Boolean = name.endsWith(".tmp") || name.endsWith(".import-tmp")
+
+    const val MAX_FILE_BYTES = 16 * 1024 * 1024
+    const val MAX_BACKUP_FILE_BYTES = 128 * 1024 * 1024
+    const val MAX_UNCOMPRESSED_BYTES = 256L * 1024 * 1024
+}

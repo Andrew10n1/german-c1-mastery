@@ -76,6 +76,7 @@ import com.example.data.settings.clearPodcastData
 import com.example.data.settings.clearReaderData
 import com.example.data.settings.contentDataStore
 import com.example.data.settings.draftsDataStore
+import com.example.data.settings.errorJournalDataStore
 import com.example.data.settings.onboardingDataStore
 import com.example.data.settings.sessionProgressDataStore
 import com.example.data.settings.videoPlaybackDataStore
@@ -1690,6 +1691,9 @@ class MainViewModel internal constructor(
                 // is part of "delete all learner data" (data-flow doc, §38).
                 getApplication<Application>().clearReaderData()
                 getApplication<Application>().clearPodcastData()
+                // 7 Dec 2026 (backup inventory): the Fehler-Journal (recurring mistakes) is learner
+                // data too and used to survive this wipe; the backup now covers it, so the wipe must as well.
+                getApplication<Application>().errorJournalDataStore.edit { it.clear() }
                 _contentInterests.value = emptySet()
                 _learnerProfile.value = LearnerProfileDefaults.NEUTRAL
                 sessionQueueOrder.value = null
