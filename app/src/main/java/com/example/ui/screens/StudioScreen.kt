@@ -195,7 +195,10 @@ fun StudioScreen(
                     tiles = listOf(
                         ToolTile("studio_start_flashcards", "Vokabelkarten", Icons.Rounded.Style, "Tippen und wiederholen"),
                         ToolTile("studio_tool_review", "Wiederholung", Icons.Rounded.Repeat, reviewDetail),
-                        ToolTile("studio_tool_exam", "Prüfung", Icons.Rounded.Quiz, "C1-Modelltest"),
+                    ) + listOfNotNull(
+                        ToolTile("studio_tool_exam", "Prüfung", Icons.Rounded.Quiz, "C1-Modelltest")
+                            .takeIf { com.example.ExamFeature.enabled }
+                    ) + listOf(
                         ToolTile("studio_tool_curriculum", "Lehrwerk", Icons.Rounded.MenuBook, "Module und Aufgaben"),
                         ToolTile("studio_tool_fortschritt", "Fortschritt", Icons.Rounded.TrendingUp, "Serie und Abdeckung"),
                         ToolTile("studio_tool_aussprache", "Aussprache", Icons.Rounded.RecordVoiceOver, "Nachsprechen und vergleichen"),

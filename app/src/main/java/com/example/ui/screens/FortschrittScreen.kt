@@ -556,10 +556,11 @@ internal fun FortschrittWerkzeugeCard(onOpenTool: (String) -> Unit) {
             runCatching { com.example.data.curriculum.SchreibenTaskLoader.load(context).size }.getOrNull()
         }
     }
-    val tiles = listOf(
+    val tiles = listOfNotNull(
         com.example.ui.components.ToolTile("fortschritt_tool_Fehler-Journal", "Fehler-Journal", Icons.Rounded.EditNote) to com.example.ROUTE_FEHLER_JOURNAL,
         com.example.ui.components.ToolTile("fortschritt_tool_Wort-Sichtungen", "Wort-Sichtungen", Icons.Rounded.Newspaper) to com.example.ROUTE_WORT_SICHTUNGEN,
-        com.example.ui.components.ToolTile("fortschritt_tool_Prüfungstraining", "Prüfungstraining", Icons.Rounded.Quiz) to com.example.ROUTE_EXAM_TRAINING,
+        (com.example.ui.components.ToolTile("fortschritt_tool_Prüfungstraining", "Prüfungstraining", Icons.Rounded.Quiz) to com.example.ROUTE_EXAM_TRAINING)
+            .takeIf { com.example.ExamFeature.enabled },
         com.example.ui.components.ToolTile("fortschritt_tool_Hoeren-ueben", "Hören üben", Icons.Rounded.Headphones, hoerenCount?.let { "$it Fragen" }) to com.example.ROUTE_HOEREN_UEBUNG,
         com.example.ui.components.ToolTile("fortschritt_tool_Schreibaufgaben", "Schreibaufgaben", Icons.Rounded.Edit, schreibenCount?.let { "$it Aufgaben" }) to com.example.ROUTE_SCHREIBEN_AUFGABEN,
         com.example.ui.components.ToolTile("fortschritt_tool_Diktat", "Diktat", Icons.Rounded.Keyboard) to com.example.ROUTE_DIKTAT,

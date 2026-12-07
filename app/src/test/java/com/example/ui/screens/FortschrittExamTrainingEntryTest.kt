@@ -23,10 +23,24 @@ class FortschrittExamTrainingEntryTest {
 
     @Test
     fun pruefungstrainingRowReportsTheExamTrainingRoute() {
-        val opened = mutableListOf<String>()
-        compose.setContent { GermanC1Theme { FortschrittWerkzeugeCard(onOpenTool = { opened += it }) } }
+        // Exams are hidden by default (7 Dec 2026, Instinct; ExamFeature.kt): this test
+        // proves the entry still works when the flag is flipped back on.
+        com.example.ExamFeature.enabled = true
+        try {
+            val opened = mutableListOf<String>()
+            compose.setContent { GermanC1Theme { FortschrittWerkzeugeCard(onOpenTool = { opened += it }) } }
+            compose.waitForIdle()
+            compose.onNodeWithTag("fortschritt_tool_Prüfungstraining").assertIsDisplayed().performClick()
+            assertEquals(listOf(ROUTE_EXAM_TRAINING), opened)
+        } finally {
+            com.example.ExamFeature.enabled = false
+        }
+    }
+
+    @Test
+    fun examsHiddenByDefaultLeavesNoPruefungstrainingRow() {
+        compose.setContent { GermanC1Theme { FortschrittWerkzeugeCard(onOpenTool = {}) } }
         compose.waitForIdle()
-        compose.onNodeWithTag("fortschritt_tool_Prüfungstraining").assertIsDisplayed().performClick()
-        assertEquals(listOf(ROUTE_EXAM_TRAINING), opened)
+        compose.onNodeWithTag("fortschritt_tool_Prüfungstraining").assertDoesNotExist()
     }
 }

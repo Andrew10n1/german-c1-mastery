@@ -90,11 +90,18 @@ class ExamTrainingShotTest : BeatShotTestBase() {
 
     @Test
     fun hubShowsThePruefungstrainingEntry() {
-        compose.setContent {
-            GermanC1Theme { androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.padding(16.dp)) { FortschrittWerkzeugeCard(onOpenTool = {}) } }
+        // Exams are hidden by default (7 Dec 2026, Instinct; ExamFeature.kt): this test
+        // renders the hub entry with the flag on so its proof shot survives the pause.
+        com.example.ExamFeature.enabled = true
+        try {
+            compose.setContent {
+                GermanC1Theme { androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.padding(16.dp)) { FortschrittWerkzeugeCard(onOpenTool = {}) } }
+            }
+            settle()
+            compose.onNodeWithTag("fortschritt_tool_Prüfungstraining").assertIsDisplayed()
+            shot("exam_training_hub_entry")
+        } finally {
+            com.example.ExamFeature.enabled = false
         }
-        settle()
-        compose.onNodeWithTag("fortschritt_tool_Prüfungstraining").assertIsDisplayed()
-        shot("exam_training_hub_entry")
     }
 }

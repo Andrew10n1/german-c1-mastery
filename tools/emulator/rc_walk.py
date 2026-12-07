@@ -121,7 +121,9 @@ def walk_tabs(prefix):
         shot('%s_%s_2' % (prefix, t))
         check('%s tab %s' % (prefix, t))
 # Studio tool tiles sit below the fold: scroll Studio, tap the tile, look, come back.
-TILES = ['Prüfung', 'Fortschritt', 'Aussprache', 'Lehrwerk', 'Wiederholung', 'Vokabelkarten']
+# Exams are hidden behind ExamFeature.enabled=false (7 Dec 2026, Instinct; owner order):
+# the Studio 'Prüfung' tile is not shown, so the walk must not look for it.
+TILES = ['Fortschritt', 'Aussprache', 'Lehrwerk', 'Wiederholung', 'Vokabelkarten']
 def open_studio():
     xml = dump('tmp_dock')
     return tap(xml, ['Studio'], exact=True, ymin=1800)
