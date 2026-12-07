@@ -11,16 +11,14 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import com.example.ui.ds.DaylightGrain
-import com.example.ui.ds.DaylightColors
 import com.example.ui.ds.DaylightLabel
-import com.example.ui.ds.daylightHero
 import com.example.ui.ds.daylightSerif
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -63,7 +61,6 @@ import com.example.data.local.SavedWordReviewItem
 import com.example.data.resource.GermanLearningResource
 import com.example.data.resource.GermanResourceFormat
 import com.example.ui.ds.DsSpace
-import com.example.ui.ds.PaletteB
 import androidx.compose.runtime.saveable.rememberSaveable
 
 /** Short German label for a saved source's format, e.g. "Podcast". */
@@ -128,19 +125,20 @@ fun BibliothekScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
-                    .background(com.example.ui.ds.Immersive.Glass)
+                    .background(SbeColors.Surface1)
+                    .border(1.dp, SbeColors.Hairline, androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
                     .padding(DsSpace.xl),
                 verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
             ) {
                 Text(
                     text = libraryUnavailableTitle(),
-                    style = daylightSerif(22.sp),
-                    color = DaylightColors.Ivory
+                    style = daylightSerif(24.sp),
+                    color = SbeColors.TextPrimary
                 )
                 Text(
                     text = errorMessage,
-                    style = daylightSerif(16.sp),
-                    color = DaylightColors.Ivory.copy(alpha = 0.7f)
+                    style = DaylightLabel.copy(fontSize = 15.sp, lineHeight = 22.sp, letterSpacing = 0.sp, fontWeight = FontWeight.Normal),
+                    color = SbeColors.TextSecondary
                 )
                 // 6 Dec 2026 (worker 3): the hand-rolled white pill is now an AppButton Primary
                 // (reference spec: AppButton Primary/Secondary/Tertiary only, one primary per view).
@@ -157,14 +155,14 @@ fun BibliothekScreen(
         if (isLoading) {
             // Worker 3: skeleton rows pulse softly (glass, alpha 0.06 to 0.14).
             val pulse = rememberScenePhase(3)
-            val a = 0.10f + 0.04f * kotlin.math.sin(pulse * 2f * Math.PI.toFloat())
+            val a = 0.75f + 0.25f * kotlin.math.sin(pulse * 2f * Math.PI.toFloat())
             repeat(3) {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(72.dp)
+                        .height(88.dp)
                         .clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
-                        .background(androidx.compose.ui.graphics.Color.White.copy(alpha = a))
+                        .background(SbeColors.Surface2.copy(alpha = a))
                 )
             }
             return@BibliothekPage
@@ -270,21 +268,22 @@ private fun WordsWall(
                 supportingText = { Text("${filteredWords.size} von ${words.size}") }
             )
         }
-        (if (expanded || narrowed) filteredWords else filteredWords.take(12)).forEach { item ->
-            WordEntry(item = item, onClick = onOpenWord, onOpenSource = onOpenWordSource)
+        (if (expanded || narrowed) filteredWords else filteredWords.take(12)).forEachIndexed { index, item ->
+            // Entrance stagger for the first rows only; later rows (and rows after a search) appear at once.
+            WordEntry(item = item, onClick = onOpenWord, onOpenSource = onOpenWordSource, enterIndex = if (index < 6 && !narrowed) index else null)
         }
         if (filteredWords.isEmpty() && narrowed) {
             Text(
                 text = "Keine passenden Wörter gefunden.",
-                color = DaylightColors.Ivory.copy(alpha = 0.7f),
-                style = daylightSerif(16.sp)
+                color = SbeColors.TextSecondary,
+                style = daylightSerif(18.sp)
             )
         }
         if (words.size > 12 && !narrowed) {
             Text(
                 text = if (expanded) "Weniger anzeigen ↑" else "${words.size - 12} weitere Wörter anzeigen ↓",
                 style = DaylightLabel,
-                color = DaylightColors.Ivory.copy(alpha = 0.85f),
+                color = SbeColors.AccentText,
                 modifier = Modifier
                     .heightIn(min = 48.dp)
                     .clickable(role = Role.Button) { expanded = !expanded }
@@ -301,99 +300,126 @@ private fun WordEntry(
     item: SavedWordReviewItem,
     onClick: (String, String?, String?, String?) -> Unit,
     onOpenSource: (String, String, String) -> Unit,
-    retrieval: Boolean = false
+    retrieval: Boolean = false,
+    /** Stagger index for the entrance; null = appear instantly. */
+    enterIndex: Int? = null
 ) {
     val word = item.word
     var revealed by remember(retrieval, word.id) { mutableStateOf(false) }
     val meaningHidden = libraryMeaningHidden(retrieval, revealed)
+    val shape = RoundedCornerShape(16.dp)
+    val due = item.nextReviewAt?.let { it <= System.currentTimeMillis() } == true
+    // Solid Surface 1 row with a hairline: nothing of the page behind shows through (the old
+    // translucent glass gradient let the backdrop pattern bleed into the rows).
     Column(
         modifier = Modifier
             .fillMaxWidth()
+            .sbeEnter(enterIndex ?: 0, enabled = enterIndex != null)
+            .sbePress(
+                onClick = {
+                    if (meaningHidden) revealed = true
+                    else onClick(word.word, word.contextSentence, word.sourceTitle, word.sourceUrl)
+                },
+                onClickLabel = if (meaningHidden) "Bedeutung zeigen" else "Wort öffnen"
+            )
             .testTag("library_word_${word.id}")
-            .clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
-            .background(androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(com.example.ui.ds.Immersive.Glass, androidx.compose.ui.graphics.Color.White.copy(alpha = 0.04f))))
-            .clickable(role = Role.Button) {
-                if (meaningHidden) revealed = true
-                else onClick(word.word, word.contextSentence, word.sourceTitle, word.sourceUrl)
-            }
-            .padding(horizontal = 18.dp, vertical = DsSpace.md),
-        verticalArrangement = Arrangement.spacedBy(2.dp)
+            .clip(shape)
+            .background(SbeColors.Surface1)
+            .border(1.dp, SbeColors.Hairline, shape)
+            .padding(horizontal = 18.dp, vertical = DsSpace.lg),
+        verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {
-        // Lemma over meaning (3 Dec 2026, Instinct): side by side the long lemma ellipsized ("der Mietend…").
-        Column {
+        // Lemma over meaning: side by side the long lemma ellipsized ("der Mietend…").
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.Top,
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
             Text(
                 text = word.lemma.ifBlank { word.word },
-                style = daylightSerif(30.sp, italic = true),
-                color = DaylightColors.Ivory,
+                style = daylightSerif(28.sp),
+                color = SbeColors.TextPrimary,
                 maxLines = 2,
-                overflow = TextOverflow.Ellipsis
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f)
             )
-            Text(
-                text = if (meaningHidden) "Bedeutung antippen" else word.meaningDe.ifBlank { word.translation },
-                style = daylightSerif(16.sp),
-                color = DaylightColors.Ivory.copy(alpha = 0.7f),
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis
-            )
+            if (due) {
+                // Violet, not gold: gold is reserved for achievements.
+                Box(
+                    modifier = Modifier
+                        .testTag("library_word_due_${word.id}")
+                        .heightIn(min = 24.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(SbeColors.Accent)
+                        .padding(horizontal = 10.dp, vertical = 3.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = "Fällig",
+                        style = DaylightLabel.copy(letterSpacing = 0.sp),
+                        color = SbeColors.OnAccent,
+                        maxLines = 1
+                    )
+                }
+            }
         }
+        Text(
+            text = if (meaningHidden) "Bedeutung antippen" else word.meaningDe.ifBlank { word.translation },
+            style = DaylightLabel.copy(fontSize = 15.sp, lineHeight = 22.sp, letterSpacing = 0.sp, fontWeight = FontWeight.Normal),
+            color = SbeColors.TextSecondary,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis
+        )
         val sentence = word.contextSentence.trim()
         if (sentence.isNotEmpty()) {
             Text(
                 text = "„$sentence“",
                 style = daylightSerif(18.sp, italic = true),
-                fontStyle = FontStyle.Italic,
-                color = DaylightColors.Ivory.copy(alpha = 0.7f),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
+                color = SbeColors.TextSecondary,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(top = 4.dp)
             )
         }
         if (word.sourceTitle.isNotBlank()) {
             Text(
                 text = word.sourceTitle.uppercase(),
                 style = DaylightLabel,
-                color = DaylightColors.Ivory.copy(alpha = 0.7f).copy(alpha = 0.75f),
+                color = SbeColors.AccentText,
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(top = 6.dp)
             )
         }
-        // 6 Dec 2026 (worker 3, item 3): real review context on every row - the register when it
-        // says more than "neutral", the collected date and the SRS standing, all stored fields.
+        // Real review context on every row: the register when it says more than "neutral", the
+        // collected date and the SRS standing (all stored fields). "Fällig" is the badge above.
         val wordMeta = buildList {
             val register = word.registerDe.trim()
             if (register.isNotEmpty() && !register.equals("neutral", ignoreCase = true)) add(register)
             if (word.createdAt > 0L) add("Gesammelt am ${libraryShortDate(word.createdAt)}")
             val reviewAt = item.nextReviewAt
-            if (reviewAt != null) {
-                if (reviewAt <= System.currentTimeMillis()) {
-                    add("Fällig")
-                } else {
-                    add("Wiederholung am ${libraryShortDate(reviewAt)}")
-                }
+            if (reviewAt != null && reviewAt > System.currentTimeMillis()) {
+                add("Wiederholung am ${libraryShortDate(reviewAt)}")
             }
         }
         if (wordMeta.isNotEmpty()) {
             Text(
-                text = wordMeta.joinToString(" · ").uppercase(),
-                style = DaylightLabel.copy(letterSpacing = 1.2.sp),
-                color = DaylightColors.Ivory.copy(alpha = 0.6f),
-                maxLines = 1,
+                text = wordMeta.joinToString(" · "),
+                style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal),
+                color = SbeColors.TextTertiary,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
         }
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            val wordSourceUrl = word.sourceUrl
-            if (!wordSourceUrl.isNullOrBlank()) {
-                com.example.ui.ds.AppButton(
-                    text = "Im Text öffnen",
-                    onClick = { onOpenSource(word.contextSentence, word.sourceTitle, wordSourceUrl) },
-                    style = com.example.ui.ds.AppButtonStyle.Tertiary,
-                    fullWidth = false,
-                    tag = "library_word_${word.id}_source"
-                )
-            }
+        val wordSourceUrl = word.sourceUrl
+        if (!wordSourceUrl.isNullOrBlank()) {
+            com.example.ui.ds.AppButton(
+                text = "Im Text öffnen",
+                onClick = { onOpenSource(word.contextSentence, word.sourceTitle, wordSourceUrl) },
+                style = com.example.ui.ds.AppButtonStyle.Tertiary,
+                fullWidth = false,
+                tag = "library_word_${word.id}_source"
+            )
         }
     }
 }
@@ -426,7 +452,7 @@ private fun SourcesIndex(
         Text(
             text = heading,
             style = DaylightLabel,
-            color = DaylightColors.Ivory.copy(alpha = 0.8f),
+            color = SbeColors.TextTertiary,
             modifier = Modifier.padding(top = DsSpace.md)
         )
         if (resources.size > 5) {
@@ -452,32 +478,37 @@ private fun SourcesIndex(
                 Text(
                     text = libraryFormatLabel(resource.format).uppercase(),
                     style = DaylightLabel,
-                    color = DaylightColors.Ivory.copy(alpha = 0.8f),
+                    color = SbeColors.AccentText,
                     modifier = Modifier.padding(top = DsSpace.sm)
                 )
             }
+            val rowShape = RoundedCornerShape(16.dp)
+            // Flat Surface 1 row (no shadow, no translucent glass): the page behind never shows through.
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .sbeEnter(index, enabled = index < 6 && sourceQuery.isBlank())
+                    .sbePress(onClick = { onOpenResource(resource) }, onClickLabel = "Quelle öffnen")
                     .testTag("library_source_${resource.id}")
-                    .daylightGlassSurface(28.dp, shadowElevation = 8.dp)
+                    .clip(rowShape)
+                    .background(SbeColors.Surface1)
+                    .border(1.dp, SbeColors.Hairline, rowShape)
                     .heightIn(min = 64.dp)
-                    .clickable(role = Role.Button) { onOpenResource(resource) }
                     .padding(DsSpace.lg),
                 verticalAlignment = Alignment.Top
             ) {
                 Text(
                     text = (index + 1).toString().padStart(2, '0'),
                     style = DaylightLabel,
-                    color = DaylightColors.Ivory.copy(alpha = 0.8f),
-                    modifier = Modifier.width(30.dp).padding(top = 3.dp)
+                    color = SbeColors.TextTertiary,
+                    modifier = Modifier.width(30.dp).padding(top = 6.dp)
                 )
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = resource.title,
-                        style = daylightSerif(22.sp),
-                        color = DaylightColors.Ivory,
-                        maxLines = 2,
+                        style = daylightSerif(24.sp),
+                        color = SbeColors.TextPrimary,
+                        maxLines = 3,
                         overflow = TextOverflow.Ellipsis
                     )
                     // 6 Dec 2026 (worker 3, item 3): format (when not already the group header),
@@ -491,29 +522,32 @@ private fun SourcesIndex(
                     Text(
                         text = sourceMeta.joinToString(" · ").uppercase(),
                         style = DaylightLabel,
-                        color = DaylightColors.Ivory.copy(alpha = 0.7f)
+                        color = SbeColors.AccentText,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.padding(top = 2.dp)
                     )
                     if (resource.summaryDe.isNotBlank()) {
                         Text(
                             text = resource.summaryDe,
-                            style = daylightSerif(16.sp),
-                            color = DaylightColors.Ivory.copy(alpha = 0.7f),
+                            style = DaylightLabel.copy(fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.sp, fontWeight = FontWeight.Normal),
+                            color = SbeColors.TextSecondary,
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.padding(top = 4.dp)
+                            modifier = Modifier.padding(top = 6.dp)
                         )
                     }
                 }
             }
         }
         if (filteredResources.isEmpty() && sourceQuery.isNotBlank()) {
-            Text("Keine passenden Quellen gefunden.", color = DaylightColors.Ivory.copy(alpha = 0.7f), style = daylightSerif(16.sp))
+            Text("Keine passenden Quellen gefunden.", color = SbeColors.TextSecondary, style = daylightSerif(18.sp))
         }
         if (resources.size > 10 && sourceQuery.isBlank()) {
             Text(
                 text = if (expanded) "Weniger" else "+${resources.size - 10}",
                 style = DaylightLabel,
-                color = DaylightColors.Ivory.copy(alpha = 0.85f),
+                color = SbeColors.AccentText,
                 modifier = Modifier.heightIn(min = 48.dp)
                     .clickable(role = Role.Button) { expanded = !expanded }
                     .testTag("library_sources_expand")
@@ -531,7 +565,7 @@ private fun SourcesIndex(
     }
 }
 
-/** Designed partial empty state (6 Dec 2026, worker 3, item 5): title, one sentence, one action. */
+/** Designed partial empty state: kicker-free panel with a serif title, one sentence and one action. */
 @Composable
 private fun BibliothekEmptyPanel(
     title: String,
@@ -540,29 +574,27 @@ private fun BibliothekEmptyPanel(
     onAction: () -> Unit,
     tag: String
 ) {
+    val shape = RoundedCornerShape(16.dp)
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
-            .background(com.example.ui.ds.Immersive.Glass)
+            .clip(shape)
+            .background(SbeColors.Surface1)
+            .border(1.dp, SbeColors.Hairline, shape)
             .padding(DsSpace.xl)
             .testTag(tag),
         verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
     ) {
-        Text(
-            text = title,
-            style = daylightSerif(22.sp),
-            color = DaylightColors.Ivory
-        )
+        SbeTitle(text = title, size = 26.sp, maxLines = 3)
         Text(
             text = body,
-            style = daylightSerif(16.sp),
-            color = DaylightColors.Ivory.copy(alpha = 0.7f)
+            style = DaylightLabel.copy(fontSize = 15.sp, lineHeight = 22.sp, letterSpacing = 0.sp, fontWeight = FontWeight.Normal),
+            color = SbeColors.TextSecondary
         )
         com.example.ui.ds.AppButton(
             text = actionLabel,
             onClick = onAction,
-            style = com.example.ui.ds.AppButtonStyle.Tertiary,
+            style = com.example.ui.ds.AppButtonStyle.Secondary,
             fullWidth = false,
             modifier = Modifier.padding(top = DsSpace.xs)
         )
@@ -585,28 +617,35 @@ internal fun libraryPublishedLabel(publishedAt: String): String {
 
 @Composable
 private fun EmptyBibliothek(onExploreMore: () -> Unit) {
+    val shape = RoundedCornerShape(16.dp)
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(MaterialTheme.shapes.large)
-            .background(androidx.compose.ui.graphics.Color(0xFF0B1020).copy(alpha = 0.74f))
-            .padding(DsSpace.xxl),
+            .clip(shape)
+            .background(SbeColors.Surface1)
+            .border(1.dp, SbeColors.Hairline, shape)
+            .padding(DsSpace.xxl)
+            .testTag("library_empty_state"),
         verticalArrangement = Arrangement.spacedBy(DsSpace.md)
     ) {
-        com.example.ui.ds.HubScene(
-            com.example.ui.ds.HubSceneKind.Wortschatz,
-            com.example.ui.ds.HubAccent.Wortschatz,
-            Modifier.fillMaxWidth().height(140.dp)
-        )
+        SbeKicker("Noch leer")
+        SbeTitle(text = "Was bleibt, wenn du weiterliest.", size = 32.sp, maxLines = 4)
         Text(
-            text = "Was bleibt, wenn du weiterliest.",
-            style = daylightSerif(30.sp, italic = true),
-            color = DaylightColors.Ivory
+            text = "Tippe beim Lesen oder Hören ein Wort an oder merke dir eine Quelle in Entdecken. " +
+                "Alles, was du sammelst, bleibt hier, mit dem Satz, in dem du es getroffen hast.",
+            style = DaylightLabel.copy(fontSize = 15.sp, lineHeight = 23.sp, letterSpacing = 0.sp, fontWeight = FontWeight.Normal),
+            color = SbeColors.TextSecondary
         )
-        com.example.ui.ds.GlassListRow(title = "Entdecken öffnen", onClick = onExploreMore, tag = "library_empty_explore")
+        com.example.ui.ds.AppButton(
+            text = "Entdecken öffnen",
+            onClick = onExploreMore,
+            tag = "library_empty_explore",
+            modifier = Modifier.padding(top = DsSpace.xs)
+        )
     }
 }
 
+/** Flat navy page (no wash, no grain over the rows) with the hero on top and a capped content column. */
 @Composable
 private fun BibliothekPage(
     modifier: Modifier = Modifier,
@@ -614,45 +653,51 @@ private fun BibliothekPage(
     content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit
 ) {
     androidx.compose.runtime.CompositionLocalProvider(
-        androidx.compose.material3.LocalContentColor provides DaylightColors.Ivory
+        androidx.compose.material3.LocalContentColor provides SbeColors.TextPrimary
     ) {
-        Box(modifier = modifier.fillMaxSize().background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(com.example.ui.ds.HubAccent.Wortschatz.deep.copy(alpha = 0.22f), DaylightColors.Night)))) {
+        Box(modifier = modifier.fillMaxSize().background(SbeColors.Canvas)) {
             Column(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
                 hero()
                 Column(
                     modifier = Modifier
+                        .align(Alignment.CenterHorizontally)
                         .widthIn(max = 620.dp)
                         .fillMaxWidth()
-                        .padding(horizontal = 18.dp)
+                        .padding(horizontal = 20.dp)
                         .padding(top = DsSpace.lg, bottom = 120.dp),
                     verticalArrangement = Arrangement.spacedBy(DsSpace.sectionGap),
                     content = content
                 )
             }
-            DaylightGrain(modifier = Modifier.matchParentSize())
         }
     }
 }
 
-/** Alle / Wörter / Texte pills (Entdecken chip style): 34dp pill inside a 48dp target. */
+/** Wörter / Texte as one segmented control: two equal 48dp segments inside a Surface 1 track. */
 @Composable
 private fun BibliothekFilterChips(selected: Int, onSelect: (Int) -> Unit) {
     val labels = listOf("Wörter", "Texte")
-    // 6 Dec 2026 (worker 3, rc-2 critique): a local chip, not the shared DsChip. Spec s3/s7:
-    // radius 12, selected = 16% violet fill with violet text, unselected = quiet ElevatedSurface.
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth().selectableGroup()) {
+    val track = RoundedCornerShape(14.dp)
+    val segment = RoundedCornerShape(10.dp)
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(track)
+            .background(SbeColors.Surface1)
+            .border(1.dp, SbeColors.Hairline, track)
+            .padding(4.dp)
+            .selectableGroup()
+    ) {
         labels.forEachIndexed { index, label ->
             val on = index == selected
-            val fill = if (on) PaletteB.AccentViolet.copy(alpha = 0.16f) else PaletteB.ElevatedSurface
-            val ink = if (on) PaletteB.AccentVioletLight else PaletteB.TextPrimary
             Box(
                 modifier = Modifier
-                    // 6 Dec 2026 (worker 3, item 6): equal-width segments - the filter reads as one
-                    // control and cannot overflow its row at any width (320dp included).
                     .weight(1f)
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(fill)
                     .heightIn(min = 48.dp)
+                    .clip(segment)
+                    .background(if (on) SbeColors.AccentWash else Color.Transparent)
+                    .then(if (on) Modifier.border(1.dp, SbeColors.Accent.copy(alpha = 0.6f), segment) else Modifier)
                     .selectable(selected = on, role = Role.RadioButton, onClick = { onSelect(index) })
                     .padding(horizontal = 18.dp, vertical = 10.dp)
                     .testTag("library_filter_$index"),
@@ -660,8 +705,8 @@ private fun BibliothekFilterChips(selected: Int, onSelect: (Int) -> Unit) {
             ) {
                 Text(
                     text = label,
-                    style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 14.sp, fontWeight = FontWeight.Medium),
-                    color = ink,
+                    style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 15.sp, fontWeight = if (on) FontWeight.SemiBold else FontWeight.Medium),
+                    color = if (on) SbeColors.AccentText else SbeColors.TextSecondary,
                     maxLines = 1
                 )
             }
@@ -670,63 +715,62 @@ private fun BibliothekFilterChips(selected: Int, onSelect: (Int) -> Unit) {
 }
 
 /**
- * Bibliothek masthead ("Tageslicht", 2 Dec 2026, Instinct; UNCOMPILED, not emulator-verified):
- * compact (190dp) version of the Entdecken masthead: navy-to-plum gradient, caps label row,
- * giant Bodoni word, count line. No photo, so no credit and no people.
+ * Bibliothek masthead (editorial pass, 7 Dec 2026): a photograph that fades into the canvas,
+ * kicker row with the Lesen action, serif "Fundstücke" and a plain-sentence summary. No hard-coded
+ * status-bar offset, no caps wall: the count line reads as a sentence.
  */
 @Composable
 private fun BibliothekHero(summary: String, onOpenReadingRoom: () -> Unit) {
-    // Scene band on top, text below it: the shelf scene never sits under the headline.
-    val ivory = DaylightColors.Ivory
-    // 6 Dec 2026 (worker 3, item 6): "Fundstücke" is ten glyphs; like the Heute masthead the
-    // word scales down on narrow phones instead of clipping its last letter at 320dp.
-    val heroSize = with(androidx.compose.ui.platform.LocalDensity.current) {
-        minOf(46.dp, (androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp * 0.14f).dp).toSp()
-    }
-    Column(
-        modifier = Modifier.fillMaxWidth().padding(bottom = 6.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
-    ) {
-        Box(Modifier.fillMaxWidth().height(160.dp)) {
-            MastheadPhoto(com.example.ui.ds.DaylightPlaces.hamburg, 0.6f, Modifier.matchParentSize(), scrimTop = 0.0f, scrimMid = 0.12f, washAlpha = 0.35f, brightness = 1.25f)
-        }
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp) /* 6 Dec 2026 (worker 3, rc-2 critique): hero text lands on the shared 18dp content margin */,
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
+    Box(modifier = Modifier.fillMaxWidth()) {
+        androidx.compose.foundation.Image(
+            painter = androidx.compose.ui.res.painterResource(com.example.ui.ds.DaylightPlaces.hamburg),
+            contentDescription = null,
+            contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+            alignment = androidx.compose.ui.BiasAlignment(0f, -0.2f),
+            modifier = Modifier.matchParentSize()
+        )
+        Box(
+            modifier = Modifier.matchParentSize().background(
+                Brush.verticalGradient(
+                    0f to SbeColors.Canvas.copy(alpha = 0.45f),
+                    0.5f to SbeColors.Canvas.copy(alpha = 0.78f),
+                    1f to SbeColors.Canvas
+                )
+            )
+        )
+        Column(
+            modifier = Modifier
+                .align(Alignment.TopCenter)
+                .widthIn(max = 620.dp)
+                .fillMaxWidth()
+                .padding(horizontal = 20.dp)
+                .padding(top = 64.dp, bottom = 8.dp)
+                .sbeEnter(0)
         ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                SbeKicker("Bibliothek", modifier = Modifier.weight(1f))
+                // Lesen stays a Tertiary text action: the solid action below is "Karten üben".
+                com.example.ui.ds.AppButton(
+                    text = "Lesen",
+                    onClick = onOpenReadingRoom,
+                    style = com.example.ui.ds.AppButtonStyle.Tertiary,
+                    fullWidth = false,
+                    tag = "library_reading_room"
+                )
+            }
+            SbeTitle(text = "Fundstücke", size = 44.sp, maxLines = 2)
+            Spacer(Modifier.height(6.dp))
             Text(
-                text = "BIBLIOTHEK",
-                style = DaylightLabel,
-                color = ivory.copy(alpha = 0.92f),
-                maxLines = 1
-            )
-            // 6 Dec 2026 (worker 3): Lesen demoted to a Tertiary text action. As a filled Secondary it
-            // outweighed the BIBLIOTHEK label and competed with the solid Karten üben action below.
-            com.example.ui.ds.AppButton(
-                text = "Lesen",
-                onClick = onOpenReadingRoom,
-                style = com.example.ui.ds.AppButtonStyle.Tertiary,
-                fullWidth = false,
-                tag = "library_reading_room"
+                text = summary,
+                style = DaylightLabel.copy(fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.sp, fontWeight = FontWeight.Normal),
+                color = SbeColors.TextSecondary,
+                maxLines = 3,
+                overflow = TextOverflow.Ellipsis
             )
         }
-        Text(
-            text = "Fundstücke",
-            style = daylightHero(heroSize),
-            color = ivory,
-            maxLines = 1,
-            softWrap = false,
-            modifier = Modifier.padding(horizontal = 18.dp) /* 6 Dec 2026 (worker 3, rc-2 critique): hero text lands on the shared 18dp content margin */.semantics { heading() }
-        )
-        Text(
-            text = summary.uppercase(),
-            style = DaylightLabel,
-            color = ivory.copy(alpha = 0.9f),
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.padding(horizontal = 18.dp) /* 6 Dec 2026 (worker 3, rc-2 critique): hero text lands on the shared 18dp content margin */
-        )
     }
 }
 
