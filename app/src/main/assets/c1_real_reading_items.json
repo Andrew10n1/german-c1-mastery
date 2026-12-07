@@ -903,97 +903,97 @@
     "items": [
       {
         "correctIndex": 1,
-        "explanation": "Im Text heißt es: „Der Begriff der Sportpsychologie wurde von Pierre de Coubertin um 1900 zum ersten Mal verwendet.“ Passend ist „1900“.",
-        "keySentence": "Der Begriff der Sportpsychologie wurde von Pierre de Coubertin um 1900 zum ersten Mal verwendet.",
+        "explanation": "Der Text betont im dritten Absatz explizit, dass die Sportpsychologie evidenzbasiert ist und langfristige Interventionen anstrebt, um den Sportlern einen nachhaltigen Nutzen zu bieten.",
+        "keySentence": "Die Sportpsychologie ist in der Anwendung evidenz-basiert und versucht, auf der Grundlage von wissenschaftlichen Erkenntnissen passende und langfristige Interventionen für die Sportler zu bieten.",
         "options": [
-          "1965",
-          "1900",
-          "1920",
-          "1969"
+          "Sie konzentriert sich ausschließlich auf die Steigerung kurzfristiger sportlicher Höchstleistungen.",
+          "Sie basiert auf wissenschaftlichen Erkenntnissen und strebt langfristige Interventionen an.",
+          "Sie wird rein geisteswissenschaftlich betrieben und lehnt empirische Methoden ab.",
+          "Sie ersetzt bei psychischen Erkrankungen grundsätzlich den Psychotherapeuten."
         ],
         "provenance": {
-          "authorship": "machine-draft-from-real-text",
+          "authorship": "machine-lifted-from-real-text",
           "derivedFrom": "c1_real_readings.json:c1x-exp-07 (https://de.wikipedia.org/wiki/Sportpsychologie)",
-          "distractorSource": "text",
-          "review": "pending"
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
         },
-        "question": "Welche Angabe passt laut Text in die Lücke? «Der Begriff der Sportpsychologie wurde von Pierre de Coubertin um ____ zum ersten Mal verwendet.»",
+        "question": "Welche zentrale Aussage über das Wesen und die Arbeitsweise der Sportpsychologie lässt sich dem Text entnehmen?",
+        "type": "KERNAUSSAGE"
+      },
+      {
+        "correctIndex": 1,
+        "explanation": "Im vierten Absatz wird ausdrücklich geregelt, dass die Arbeit stets dokumentiert und dabei die Grundsätze des Datenschutzes eingehalten werden.",
+        "keySentence": "Die Arbeit wird stets dokumentiert, und dabei werden die Grundsätze des Datenschutzes eingehalten.",
+        "options": [
+          "Sie dürfen Informationen über Klienten ohne schriftliche Einwilligung an Dritte weitergeben.",
+          "Sie dokumentieren ihre Arbeit unter strikter Einhaltung der Datenschutzgrundsätze.",
+          "Sie sind verpflichtet, bei jedem Fall von Anorexie nervosa selbst die Therapie zu übernehmen.",
+          "Sie müssen ausschließlich mit professionellen Trainern und niemals mit Eltern arbeiten."
+        ],
+        "provenance": {
+          "authorship": "machine-lifted-from-real-text",
+          "derivedFrom": "c1_real_readings.json:c1x-exp-07 (https://de.wikipedia.org/wiki/Sportpsychologie)",
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
+        },
+        "question": "Was wird im Zusammenhang mit den ethischen Verpflichtungen von Sportpsychologen im Text genannt?",
         "type": "DETAIL"
       },
       {
         "correctIndex": 2,
-        "explanation": "Im Text heißt es: „Erstmals im Jahr 1920 wurde an der Deutsche Hochschule für Leibesübungen (DHfL) in Berlin das Fach Psychologie in der Sportlehrausbildung erwähnt.“ Passend ist „1920“.",
-        "keySentence": "Erstmals im Jahr 1920 wurde an der Deutsche Hochschule für Leibesübungen (DHfL) in Berlin das Fach Psychologie in der Sportlehrausbildung erwähnt.",
+        "explanation": "Da der Text beschreibt, dass Trainer stark unter Druck stehen (befristete Verträge, Stress) und die Sportpsychologie hier durch Beratung bei der Belastungs- und Entlastungssteuerung helfen kann, ist diese Schlussfolgerung logisch.",
+        "keySentence": "Am Ende stehen Trainer auch selber sehr stark unter Druck mit befristeten Arbeitsverträgen, Stress durch hohe Reisetätigkeit oder Druck Leistung mit den Sportlern zu erbringen.",
         "options": [
-          "1900",
-          "1965",
-          "1920",
-          "1969"
+          "Trainer sind immun gegen den Leistungsdruck im Sportbetrieb und benötigen daher keine Entlastung.",
+          "Trainer müssen keine Rücksicht auf die psychologische Verfassung ihrer Sportler nehmen.",
+          "Trainer können selbst unter hohem Druck stehen und von sportpsychologischer Beratung profitieren.",
+          "Trainer dürfen laut Reglement niemals als Führungskräfte verstanden werden."
         ],
         "provenance": {
-          "authorship": "machine-draft-from-real-text",
+          "authorship": "machine-lifted-from-real-text",
           "derivedFrom": "c1_real_readings.json:c1x-exp-07 (https://de.wikipedia.org/wiki/Sportpsychologie)",
-          "distractorSource": "text",
-          "review": "pending"
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
         },
-        "question": "Welche Angabe passt laut Text in die Lücke? «Erstmals im Jahr ____ wurde an der Deutsche Hochschule für Leibesübungen (DHfL) in Berlin das Fach Psychologie in der Sportlehrausbildung erwähnt.»",
-        "type": "DETAIL"
-      },
-      {
-        "correctIndex": 1,
-        "explanation": "Im Text heißt es: „Auf Grundlage von den Ergebnissen der Diagnostischen Verfahren können Sportpsychologen entscheiden, ob ihre Kompetenzen ausreichen um den Auftrag anzunehmen.“ Passend ist „Ergebnissen“.",
-        "keySentence": "Auf Grundlage von den Ergebnissen der Diagnostischen Verfahren können Sportpsychologen entscheiden, ob ihre Kompetenzen ausreichen um den Auftrag anzunehmen.",
-        "options": [
-          "Sportlern",
-          "Ergebnissen",
-          "Berufsstand",
-          "Sportler"
-        ],
-        "provenance": {
-          "authorship": "machine-draft-from-real-text",
-          "derivedFrom": "c1_real_readings.json:c1x-exp-07 (https://de.wikipedia.org/wiki/Sportpsychologie)",
-          "distractorSource": "text",
-          "review": "pending"
-        },
-        "question": "Welches Wort passt laut Text in die Lücke? «Auf Grundlage von den ____ der Diagnostischen Verfahren können Sportpsychologen entscheiden, ob ihre Kompetenzen ausreichen um den Auftrag anzunehmen.»",
-        "type": "DETAIL"
-      },
-      {
-        "correctIndex": 1,
-        "explanation": "Im Text heißt es: „Sportpsychologen unterliegen der Verschwiegenheit und dürfen ohne schriftliche Einwilligung keine Informationen an Dritte weitergeben.“ Passend ist „unterliegen“.",
-        "keySentence": "Sportpsychologen unterliegen der Verschwiegenheit und dürfen ohne schriftliche Einwilligung keine Informationen an Dritte weitergeben.",
-        "options": [
-          "festzulegen",
-          "unterliegen",
-          "erbringen",
-          "benötigen"
-        ],
-        "provenance": {
-          "authorship": "machine-draft-from-real-text",
-          "derivedFrom": "c1_real_readings.json:c1x-exp-07 (https://de.wikipedia.org/wiki/Sportpsychologie)",
-          "distractorSource": "text",
-          "review": "pending"
-        },
-        "question": "Welches Wort passt in diesem Zusammenhang in die Lücke? «Sportpsychologen ____ der Verschwiegenheit und dürfen ohne schriftliche Einwilligung keine Informationen an Dritte weitergeben.»",
-        "type": "VOCABULARY"
+        "question": "Welchen Schluss lässt der Text bezüglich der Rolle von Trainern zu?",
+        "type": "INFERENCE"
       },
       {
         "correctIndex": 0,
-        "explanation": "Im Text heißt es: „Sie haben eine Verpflichtung ihrem Berufsstand und der Öffentlichkeit gegenüber, andere vor unethischem Verhalten zu schützen.“ Passend ist „Verpflichtung“.",
-        "keySentence": "Sie haben eine Verpflichtung ihrem Berufsstand und der Öffentlichkeit gegenüber, andere vor unethischem Verhalten zu schützen.",
+        "explanation": "Im Text steht im dritten Absatz genau dieser Belegsatz, der die Fragebögen als diagnostisches Verfahren nennt.",
+        "keySentence": "Um die passende Intervention für den Sportler oder die Mannschaft zu ermitteln, stützt sich die Sportpsychologie auf wissenschaftlich anerkannte diagnostische Verfahren, wie Interviews oder Befragung mit Hilfe von Fragebögen.",
         "options": [
-          "Verpflichtung",
-          "Beratungen",
-          "Informationen",
-          "Fähigkeiten"
+          "Fragebögen",
+          "Protokollen",
+          "Gutachten",
+          "Statistiken"
         ],
         "provenance": {
-          "authorship": "machine-draft-from-real-text",
+          "authorship": "machine-lifted-from-real-text",
           "derivedFrom": "c1_real_readings.json:c1x-exp-07 (https://de.wikipedia.org/wiki/Sportpsychologie)",
-          "distractorSource": "text",
-          "review": "pending"
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
         },
-        "question": "Welches Wort passt laut Text in die Lücke? «Sie haben eine ____ ihrem Berufsstand und der Öffentlichkeit gegenüber, andere vor unethischem Verhalten zu schützen.»",
+        "question": "Welches Wort ergänzt die Lücke im folgenden Satz aus dem Text grammatisch und semantisch korrekt? «Um die passende Intervention für den Sportler oder die Mannschaft zu ermitteln, stützt sich die Sportpsychologie auf wissenschaftlich anerkannte diagnostische Verfahren, wie Interviews oder Befragung mit Hilfe von ____.»",
+        "type": "VOCABULARY"
+      },
+      {
+        "correctIndex": 1,
+        "explanation": "Der neunte Absatz hebt hervor, dass die Sportpsychologie Eltern unter anderem beibringen kann, durch ihre Vorbildfunktion ihren Kindern eine Orientierung geben zu können.",
+        "keySentence": "Hierbei kann die Sportpsychologie unterstützen, eigenes Verhalten zu reflektieren, Familienwerte und Lebensziele zu entwickeln, Handlungskompetenzen in Konfliktsituationen zu erweitern und Eltern beibringen durch ihre Vorbildfunktion ihren Kindern eine Orientierung geben zu können.",
+        "options": [
+          "Sie sind ausschließlich für die finanzielle Absicherung zuständig und sollten sich emotional heraushalten.",
+          "Sie können durch ihre Vorbildfunktion ihren Kindern Orientierung geben.",
+          "Sie ersetzen in jedem Fall den sportpsychologischen Betreuer bei Konflikten.",
+          "Sie müssen primär ihre eigenen Profilierungsgedanken in den Vordergrund stellen."
+        ],
+        "provenance": {
+          "authorship": "machine-lifted-from-real-text",
+          "derivedFrom": "c1_real_readings.json:c1x-exp-07 (https://de.wikipedia.org/wiki/Sportpsychologie)",
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
+        },
+        "question": "Welche Funktion können Eltern im Kontext des Sportlers laut Text einnehmen?",
         "type": "DETAIL"
       }
     ],
