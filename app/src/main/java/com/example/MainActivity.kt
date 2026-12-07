@@ -621,7 +621,8 @@ fun GermanC1AppRoot(
                             },
                             onStartWriting = { openSubScreen(ROUTE_WRITING) },
                             onStartFlashcards = { openSubScreen(ROUTE_FLASHCARDS) },
-                            onReviewDue = { openSubScreen(ROUTE_UBEN) },
+                            // Due cards open the Vokabelkarten route; Lehrwerk below keeps the Üben hub (UX audit P1-5).
+                            onReviewDue = { openSubScreen(ROUTE_FLASHCARDS) },
                             onOpenExam = { openSubScreen(ROUTE_EXAM) },
                             onOpenCurriculum = { openSubScreen(ROUTE_UBEN) },
                             onOpenCoach = { openSubScreen(ROUTE_COACH) },
@@ -629,6 +630,7 @@ fun GermanC1AppRoot(
                             onOpenFortschritt = { openSubScreen(ROUTE_FORTSCHRITT) },
                             onOpenAussprache = { openSubScreen(ROUTE_AUSSPRACHE) },
                             onOpenHoerbuch = { openSubScreen(ROUTE_HOERBUCH) },
+                            onOpenNachsprechen = { openSubScreen(ROUTE_NACHSPRECHEN) },
                             onOpenLesetexte = { openSubScreen(ROUTE_LESETEXTE) },
                             onOpenSchreiben = { openSubScreen(ROUTE_SCHREIBEN_AUFGABEN) }
                         )
@@ -955,18 +957,8 @@ fun GermanC1AppRoot(
                     }
 
                     composable(ROUTE_AUSSPRACHE) {
-                        val context = LocalContext.current
-                        val auss by produceState<List<com.example.data.curriculum.AussprachePracticeItem>?>(null) {
-                            value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-                                com.example.data.curriculum.AussprachePracticeLoader.load(context.applicationContext)
-                            }
-                        }
-                        auss?.let { list ->
-                            com.example.ui.screens.AussprachePracticeScreen(
-                                items = list,
-                                onBack = { popOrGoHome() },
-                            )
-                        }
+                        // Loading, empty/error with retry and back live in the route (7 Dec 2026).
+                        com.example.ui.screens.AussprachePracticeRoute(onBack = { popOrGoHome() })
                     }
 
                     composable(ROUTE_WORT_SICHTUNGEN) {
@@ -1061,6 +1053,15 @@ fun GermanC1AppRoot(
                                     "Hörbuch-Diktat",
                                 )
                             }
+                        )
+                    }
+
+                    // Nachsprechen (7 Dec 2026): the real-voice shadowing round, opened straight from Studio
+                    // (it used to be reachable only through Hörbuch). Same screen and same pronunciation hook.
+                    composable(ROUTE_NACHSPRECHEN) {
+                        com.example.ui.screens.HoerbuchShadowingScreen(
+                            onBack = { popOrGoHome() },
+                            onPronunciationResult = viewModel::recordPronunciationResult
                         )
                     }
 
@@ -1601,7 +1602,8 @@ fun GermanC1AppRoot(
                     composable(ROUTE_PLACEMENT) {
                         com.example.ui.screens.PlacementScreen(
                             viewModel = viewModel,
-                            onFinished = { navController.popBackStack(ROUTE_HUB, inclusive = false) }
+                            onFinished = { navController.popBackStack(ROUTE_HUB, inclusive = false) },
+                            onLater = { popOrGoHome() }
                         )
                     }
 
@@ -1742,5 +1744,7 @@ internal fun shouldHidePrimaryNavigation(route: String?, articleReaderActive: Bo
         route == ROUTE_LISTENING ||
         route == ROUTE_WRITING ||
         route == ROUTE_FLASHCARDS ||
+        route == ROUTE_NACHSPRECHEN ||
+        route == ROUTE_SCHREIBEN_AUFGABEN ||
         route == ROUTE_SPEAK ||
         route == ROUTE_UBEN

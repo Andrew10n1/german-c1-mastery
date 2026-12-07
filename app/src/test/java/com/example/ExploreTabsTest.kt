@@ -84,7 +84,8 @@ class ExploreTabsTest {
         // Heute; the skill rooms belong to Studio. Audit M4 (3 Dec 2026, Instinct,
         // lane I): the coach assertion now matches the comment (was Studio).
         assertEquals("hub", com.example.dockRouteFor("roadmap"))
-        assertEquals("hub", com.example.dockRouteFor("coach"))
+        // 7 Dec 2026 (UX audit P1-5): Coach is opened from Studio's header, Studio stays lit.
+        assertEquals(com.example.ROUTE_STUDIO, com.example.dockRouteFor("coach"))
         assertEquals("hub", com.example.dockRouteFor("fortschritt"))
         assertEquals(com.example.ROUTE_STUDIO, com.example.dockRouteFor("speak"))
         assertEquals("hub", com.example.dockRouteFor("hub"))

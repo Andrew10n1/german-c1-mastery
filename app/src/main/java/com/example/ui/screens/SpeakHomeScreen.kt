@@ -386,7 +386,7 @@ fun SpeakHomeScreen(
         ) {
             Column(Modifier.weight(1f)) {
                 Text("Teil 2 Gespräch: Partner", style = MaterialTheme.typography.titleMedium, color = androidx.compose.ui.graphics.Color.White)
-                Text("Gesprächsszenarien mit Partner · von Instinct geschrieben", style = MaterialTheme.typography.bodySmall, color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.65f))
+                Text("Gesprächsszenarien mit Partner · KI-entworfen (modellgeschätzt)", style = MaterialTheme.typography.bodySmall, color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.65f))
             }
         }
         Spacer(Modifier.height(DsSpace.xs))

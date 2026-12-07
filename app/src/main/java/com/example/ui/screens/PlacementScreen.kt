@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -37,6 +38,8 @@ import com.example.ui.MainViewModel
 import com.example.ui.ds.BigScore
 import com.example.ui.ds.DaylightLabel
 import com.example.ui.ds.DaylightRadar
+import com.example.ui.ds.DsButton
+import com.example.ui.ds.DsButtonTone
 import com.example.ui.ds.DsSkeletonLines
 import com.example.ui.ds.GlassState
 import com.example.ui.ds.GlassTile
@@ -166,10 +169,25 @@ private fun PlacementQuestionContent(
     itemCount: Int,
     index: Int,
     progress: Float,
+    chosenOption: Int?,
+    onPrevious: (() -> Unit)?,
+    onLater: () -> Unit,
     onOptionChosen: (Int) -> Unit
 ) {
     val ac = SkillAccent.Schreiben // violet: Pruefung indigo read as flat navy in renders
     Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = 22.dp, vertical = 20.dp)) {
+        // Exit and undo (7 Dec 2026, UX audit P1-9): one tap used to advance irreversibly and the
+        // screen had no way out. Zurück reopens the previous question (its answer can be changed),
+        // Später leaves without scoring; the answers given so far stay saved with the screen state.
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+            if (onPrevious != null) {
+                DsButton("Vorherige Frage", onPrevious, tone = DsButtonTone.Text, tag = "placement_previous")
+            } else {
+                Spacer(Modifier.height(1.dp))
+            }
+            DsButton("Später", onLater, tone = DsButtonTone.Text, tag = "placement_later")
+        }
+        Spacer(Modifier.height(6.dp))
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text("SONARE · EINSTUFUNG", style = DaylightLabel, color = ac.glow)
@@ -210,7 +228,8 @@ private fun PlacementQuestionContent(
             item.options.forEachIndexed { optionIndex, option ->
                 GlassTile(
                     ('A'.code + optionIndex).toChar().toString(), option,
-                    GlassState.Idle, ac, { onOptionChosen(optionIndex) }, "placement_option_$optionIndex"
+                    if (chosenOption == optionIndex) GlassState.Selected else GlassState.Idle,
+                    ac, { onOptionChosen(optionIndex) }, "placement_option_$optionIndex"
                 )
             }
         }
@@ -227,7 +246,9 @@ private fun PlacementQuestionContent(
 @Composable
 fun PlacementScreen(
     viewModel: MainViewModel,
-    onFinished: () -> Unit
+    onFinished: () -> Unit,
+    /** "Später": leave without finishing; defaults to [onFinished] (back to Heute). */
+    onLater: () -> Unit = onFinished
 ) {
     val items by viewModel.placementItems.collectAsStateWithLifecycle()
     val result by viewModel.placementResult.collectAsStateWithLifecycle()
@@ -253,12 +274,18 @@ fun PlacementScreen(
                             }
                         )
                     } else {
-                        val progress = ((index + 1f) / items.size).coerceIn(0f, 1f)
+                        // Progress is answered/total, so question 1 reads 0 % rather than ~7 %.
+                        val progress = placementProgress(items.count { chosenOptions.containsKey(it.id) }, items.size)
+                        // Hardware Back steps to the previous question first, then leaves.
+                        BackHandler { if (index > 0) index -= 1 else onLater() }
                         PlacementQuestionContent(
                             item = item,
                             itemCount = items.size,
                             index = index,
                             progress = progress,
+                            chosenOption = chosenOptions[item.id],
+                            onPrevious = if (index > 0) ({ index -= 1 }) else null,
+                            onLater = onLater,
                             onOptionChosen = { optionIndex ->
                                 val updated = chosenOptions + (item.id to optionIndex)
                                 chosenOptions = updated
@@ -286,3 +313,7 @@ fun PlacementScreen(
         }
     }
 }
+
+/** Share of questions answered (0..1). Scoring is unchanged; this only drives the progress bar. */
+internal fun placementProgress(answered: Int, total: Int): Float =
+    if (total <= 0) 0f else (answered.toFloat() / total).coerceIn(0f, 1f)

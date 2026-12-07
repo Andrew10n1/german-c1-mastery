@@ -40,7 +40,7 @@ class SonareWelcomeScreenTest {
 
         compose.onNodeWithText("sonare").assertExists()
         compose.onNodeWithText("Eine Sprache.\nEine neue Welt.").assertExists()
-        compose.onNodeWithText("LANGUAGES FOR REAL LIFE").assertExists()
+        compose.onNodeWithText("SPRACHEN FÜR DAS ECHTE LEBEN").assertExists()
         compose.onNodeWithTag("sonare_welcome_start").assertExists().performClick()
 
         assertEquals(1, starts)

@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -20,6 +21,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -28,6 +30,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -39,9 +42,72 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.curriculum.AussprachePracticeItem
+import com.example.data.curriculum.AussprachePracticeLoader
+import com.example.ui.ds.AppButton
+import com.example.ui.ds.AppButtonStyle
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import com.example.ui.ds.DaylightColors
 import com.example.ui.ds.GlassPanel
 import com.example.ui.ds.daylightSerif
+
+/** Load state of the Aussprache word list (route level). */
+internal sealed interface AusspracheLoadState {
+    object Loading : AusspracheLoadState
+    object Failed : AusspracheLoadState
+    class Ready(val items: List<AussprachePracticeItem>) : AusspracheLoadState
+}
+
+/**
+ * Aussprache route with loading and error states (7 Dec 2026, UX audit P0-3): the route used to
+ * draw nothing until the loader finished, and nothing at all when it failed. An empty or
+ * unreadable list now offers "Erneut versuchen" and the screen's back button.
+ */
+@Composable
+fun AussprachePracticeRoute(onBack: () -> Unit, modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    var attempt by remember { mutableIntStateOf(0) }
+    val state by produceState<AusspracheLoadState>(AusspracheLoadState.Loading, attempt) {
+        value = AusspracheLoadState.Loading
+        value = withContext<AusspracheLoadState>(Dispatchers.IO) {
+            val list = runCatching { AussprachePracticeLoader.load(context.applicationContext) }.getOrNull()
+            if (list.isNullOrEmpty()) AusspracheLoadState.Failed else AusspracheLoadState.Ready(list)
+        }
+    }
+    when (val st = state) {
+        is AusspracheLoadState.Ready -> AussprachePracticeScreen(items = st.items, onBack = onBack, modifier = modifier)
+        else -> LaneHDaylightScreen(
+            kicker = "Aussprache",
+            hero = LaneHHero.DIKTAT,
+            title = "Wörter hören, Laute lesen.",
+            onBack = onBack,
+            modifier = modifier,
+        ) {
+            GlassPanel {
+                if (st is AusspracheLoadState.Loading) {
+                    CircularProgressIndicator(color = DaylightColors.Ivory, modifier = Modifier.testTag("aussprache_loading"))
+                    Spacer(Modifier.height(12.dp))
+                    Text("Wird geladen …", style = MaterialTheme.typography.titleMedium, color = DaylightColors.Ivory)
+                } else {
+                    Text(
+                        text = "Die Aussprache-Wörter konnten nicht geladen werden.",
+                        style = MaterialTheme.typography.titleMedium,
+                        color = DaylightColors.Ivory,
+                        modifier = Modifier.testTag("aussprache_error")
+                    )
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        text = "Die Wortliste ist nicht lesbar oder in diesem Build nicht enthalten.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = DaylightColors.Ivory.copy(alpha = 0.85f),
+                    )
+                    Spacer(Modifier.height(14.dp))
+                    AppButton("Erneut versuchen", { attempt += 1 }, style = AppButtonStyle.Secondary, tag = "aussprache_retry")
+                }
+            }
+        }
+    }
+}
 
 /**
  * Aussprache: listen to a word, read its IPA, repeat it aloud. Data is script-derived from
@@ -86,14 +152,20 @@ fun AussprachePracticeScreen(
         }
     }
     val focuses = remember(items) { items.map { it.focus }.distinct().sorted() }
+    // Every shipped item carries the same prüfstatus; say it once for the screen instead of per row.
+    val commonQa = remember(items) {
+        items.map { it.audioChecked.ifEmpty { "nicht von Menschen angehört" } }.distinct().singleOrNull()
+    }
     val filtered = remember(items, focusFilter) {
         items.filter { focusFilter == null || it.focus == focusFilter }
     }
     LaneHDaylightScreen(
         kicker = "Aussprache",
         hero = LaneHHero.DIKTAT,
-        title = "Hören, lesen, nachsprechen.",
-        subtitle = "Tippe auf ein Wort, höre es und sprich es laut nach.",
+        // Honest copy (7 Dec 2026): this screen plays words and shows IPA. It records and scores
+        // nothing; the real shadowing round with scoring is "Nachsprechen" in Studio.
+        title = "Wörter hören, Laute lesen.",
+        subtitle = "Tippe auf ein Wort, höre es und lies die Lautschrift (IPA). Aufnehmen und Auswerten gibt es unter Nachsprechen.",
         onBack = onBack,
         modifier = modifier,
     ) {
@@ -118,6 +190,14 @@ fun AussprachePracticeScreen(
                     focusFilter = f; visibleCount = 15
                 }
             }
+        }
+        commonQa?.let {
+            Text(
+                text = "Aufnahmen: $it.",
+                style = MaterialTheme.typography.bodySmall,
+                color = DaylightColors.Ivory.copy(alpha = 0.8f),
+                modifier = Modifier.testTag("aussprache_qa_note")
+            )
         }
         error?.let {
             Text(it, style = MaterialTheme.typography.bodyMedium, color = DaylightColors.Ivory)
@@ -155,6 +235,8 @@ fun AussprachePracticeScreen(
                             .testTag("aussprache_play_${item.id}")
                     )
                 }
+                // Source and licence stay printed (attribution), but as one small tertiary line.
+                // The prüfstatus is in the screen-level note unless it differs between items.
                 Text(
                     text = buildString {
                         append("Audio: ")
@@ -162,14 +244,13 @@ fun AussprachePracticeScreen(
                         append(" · ")
                         append(item.audioLicense)
                         if (item.isCut) append(" · aus einer Lesung geschnitten, kann Satzmelodie tragen")
+                        if (commonQa == null) {
+                            append(" · ")
+                            append(item.audioChecked.ifEmpty { "nicht von Menschen angehört" })
+                        }
                     },
-                    style = MaterialTheme.typography.bodySmall,
-                    color = DaylightColors.Ivory.copy(alpha = 0.8f),
-                )
-                Text(
-                    text = item.audioChecked.ifEmpty { "nicht von Menschen angehört" },
-                    style = MaterialTheme.typography.bodySmall,
-                    color = DaylightColors.Ivory.copy(alpha = 0.8f),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = DaylightColors.Ivory.copy(alpha = 0.65f),
                 )
             }
         }

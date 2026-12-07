@@ -94,7 +94,7 @@ fun SonareWelcomeScreen(
                 )
             }
             Text(
-                text = "LANGUAGES FOR REAL LIFE",
+                text = "SPRACHEN FÜR DAS ECHTE LEBEN",
                 style = DaylightLabel,
                 color = ivory.copy(alpha = 0.85f)
             )

@@ -13,9 +13,10 @@ class NavigationDockTest {
         assertEquals(ROUTE_HUB, dockRouteFor(ROUTE_FORTSCHRITT))
         assertEquals(ROUTE_HUB, dockRouteFor(ROUTE_ROADMAP))
         assertEquals(ROUTE_HUB, dockRouteFor(ROUTE_AI_TRAINING))
-        // Audit M4 (3 Dec 2026, Instinct, lane I): Coach and Profil light Heute, their single parent.
-        assertEquals(ROUTE_HUB, dockRouteFor(ROUTE_COACH))
-        assertEquals(ROUTE_HUB, dockRouteFor(ROUTE_PROFILE))
+        // 7 Dec 2026 (UX audit P1-5): Coach and Profil are opened from Studio, so Studio stays lit.
+        assertEquals(ROUTE_STUDIO, dockRouteFor(ROUTE_COACH))
+        assertEquals(ROUTE_STUDIO, dockRouteFor(ROUTE_PROFILE))
+        assertEquals(ROUTE_STUDIO, dockRouteFor(ROUTE_SCHREIBEN_AUFGABEN))
         assertEquals(ROUTE_STUDIO, dockRouteFor(ROUTE_SPEAK))
         assertEquals(ROUTE_STUDIO, dockRouteFor(ROUTE_EXAM))
         assertEquals(ROUTE_BIBLIOTHEK, dockRouteFor(ROUTE_LESESAAL))
@@ -32,8 +33,9 @@ class NavigationDockTest {
 
     @Test
     fun tappingTheParentTabFromASubScreenReturnsToTheDockRoot() {
-        // Audit M4 (3 Dec 2026, Instinct, lane I): Coach reselects to its parent Heute.
-        assertTrue(shouldReturnToDockRoot(ROUTE_COACH, ROUTE_HUB))
+        // 7 Dec 2026: Coach reselects to its parent Studio (was Heute).
+        assertTrue(shouldReturnToDockRoot(ROUTE_COACH, ROUTE_STUDIO))
+        assertFalse(shouldReturnToDockRoot(ROUTE_COACH, ROUTE_HUB))
         assertTrue(shouldReturnToDockRoot(ROUTE_FORTSCHRITT, ROUTE_HUB))
         assertFalse(shouldReturnToDockRoot(ROUTE_STUDIO, ROUTE_STUDIO))
         assertFalse(shouldReturnToDockRoot(ROUTE_COACH, ROUTE_EXPLORE))
