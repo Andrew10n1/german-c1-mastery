@@ -181,10 +181,12 @@ fun ExamWordRing(words: Int, min: Int, target: Int, tag: String, modifier: Modif
 /** Per-skill colour set (4 Dec 2026, Instinct; UNCOMPILED until CI). Andrew allowed new hues here; no gold, amber or orange. */
 class SkillAccent(val deep: Color, val bright: Color, val glow: Color) {
     companion object {
-        val Hoeren = SkillAccent(Color(0xFF0B5E70), Color(0xFF1AA6C4), Color(0xFF7DE3F4))
+        // Violet family only (CLAUDE.md art direction): the four skills differ by a few degrees of hue,
+        // identity is carried by icon, scene and label.
+        val Hoeren = SkillAccent(Color(0xFF2B2A9C), Color(0xFF6F72F5), Color(0xFFB9BCFF))
         val Schreiben = SkillAccent(Color(0xFF3B2FB8), Color(0xFF8B5CF6), Color(0xFFC4B5FD))
-        val Lesen = SkillAccent(Color(0xFF0B6B52), Color(0xFF19B58A), Color(0xFF86EFCB))
-        val Sprechen = SkillAccent(Color(0xFFA11C5A), Color(0xFFE0488F), Color(0xFFF9A8D4))
+        val Lesen = SkillAccent(Color(0xFF5B2FA8), Color(0xFFA27BF5), Color(0xFFD6C4FF))
+        val Sprechen = SkillAccent(Color(0xFF7A2A9E), Color(0xFFB86BF0), Color(0xFFE3C2FF))
         // 4 Dec 2026 (redesign worker 1): exam-group accent for Placement, Modelltest and the
         // exam simulation. Deep indigo, no gold/amber/orange.
         val Pruefung = SkillAccent(Color(0xFF1B2F6E), Color(0xFF4C7DF0), Color(0xFF9DB9FF))

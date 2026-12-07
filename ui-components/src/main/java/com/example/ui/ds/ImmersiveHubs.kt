@@ -67,18 +67,18 @@ import kotlin.math.sin
 object HubAccent {
     /** Coach: calm indigo, guidance. */
     val Coach = SkillAccent(Color(0xFF3B2FB8), Color(0xFF8B5CF6), Color(0xFFC4B5FD))
-    /** Üben: steel teal, focus. */
-    val Ueben = SkillAccent(Color(0xFF0A5A66), Color(0xFF14A3B8), Color(0xFF8FE6F2))
-    /** Wortschatz: green, growth. */
+    /** Üben: indigo, focus. */
+    val Ueben = SkillAccent.Hoeren
+    /** Wortschatz: lilac, growth. */
     val Wortschatz = SkillAccent.Lesen
     /** Grammatik: violet, structure. */
     val Grammatik = SkillAccent.Schreiben
-    /** Sprechen: rose, voice. */
+    /** Sprechen: orchid, voice. */
     val Sprechen = SkillAccent.Sprechen
-    /** Werkzeuge: slate blue, instruments. */
-    val Werkzeuge = SkillAccent(Color(0xFF0B5E70), Color(0xFF1AA6C4), Color(0xFF7DE3F4))
-    /** Fehler-Journal: crimson-rose, patterns. */
-    val Journal = SkillAccent(Color(0xFFA11C5A), Color(0xFFE0488F), Color(0xFFF9A8D4))
+    /** Werkzeuge: indigo, instruments. */
+    val Werkzeuge = SkillAccent.Hoeren
+    /** Fehler-Journal: orchid, patterns. */
+    val Journal = SkillAccent.Sprechen
 }
 
 enum class HubSceneKind { Coach, Ueben, Wortschatz, Grammatik, Sprechen, Werkzeuge, Journal, Ladder, Forecast, Brief, Diktat, Progress, Roadmap }

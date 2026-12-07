@@ -1,9 +1,10 @@
 {
-  "run": 2,
+  "run": 3,
   "tests": [
-    "com.example.ui.screens.HomeAndDockShotTest",
-    "com.example.ui.screens.StudioBibliothekShotTest",
-    "com.example.ui.screens.FlashcardShotTest",
-    "com.example.ui.screens.ExploreTabsShotTest"
+    "com.example.ui.screens.ScreenCoverageShotTest",
+    "com.example.ui.screens.RedesignShotTest",
+    "com.example.ui.screens.RouteCoverageShotTest",
+    "com.example.ui.screens.LaneAShotTest",
+    "com.example.ui.screens.HomeAndDockShotTest"
   ]
 }
