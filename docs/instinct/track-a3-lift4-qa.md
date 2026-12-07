@@ -115,3 +115,11 @@
 - **c1x-exp-04**: HELD BACK - Einheit: richtige Option ist 4/5 mal die längste (> 1/3)
 - **c1x-exp-06**: HELD BACK - Einheit: richtige Option ist 3/5 mal die längste (> 1/3)
 - **c1x-exp-08**: HELD BACK - Einheit: richtige Option ist 3/5 mal die längste (> 1/3)
+- **c1x-exp-04**: HELD BACK - Einheit: richtige Option ist 5/5 mal die längste (> 1/3)
+- **c1x-exp-06**: HELD BACK - Einheit: richtige Option ist 5/5 mal die längste (> 1/3)
+- **c1x-exp-08**: HELD BACK - Einheit: richtige Option ist 3/5 mal die längste (> 1/3)
+- **c1x-exp-10**: 5 items lifted, local rubric PASS, review=lifted-lane
+- **c1x-exp-04**: HELD BACK - Einheit: richtige Option ist 3/5 mal die längste (> 1/3)
+- **c1x-exp-06**: HELD BACK - item 2: Optionslängen-Spread 2.0x > 1.8x; item 4: Optionslängen-Spread 1.9x > 1.8x; Einheit: richtige Option ist 4/5 mal die längste (> 1/3)
+- **c1x-exp-08**: HELD BACK - Einheit: richtige Option ist 3/5 mal die längste (> 1/3)
+- **c1x-explain-participles**: 4 items lifted, local rubric PASS, review=lifted-lane

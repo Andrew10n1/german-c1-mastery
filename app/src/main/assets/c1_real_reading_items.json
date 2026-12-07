@@ -1202,98 +1202,98 @@
   {
     "items": [
       {
-        "correctIndex": 2,
-        "explanation": "Der Satz „Um 1975 setzte in Deutschland jedoch ein starker Geburtenrückgang ein, dessen Folgen für den Arbeitsmarkt um 1995 spürbar wurden.“ beginnt mit „jedoch“. Er setzt dem vorher Gesagten einen Einwand oder Gegensatz entgegen.",
-        "keySentence": "Um 1975 setzte in Deutschland jedoch ein starker Geburtenrückgang ein, dessen Folgen für den Arbeitsmarkt um 1995 spürbar wurden.",
+        "correctIndex": 1,
+        "explanation": "Der Text beschreibt, dass sich der Mangel auf bestimmte Branchen und Regionen beschränkt (sektoraler Mangel) und negative Folgen wie Wachstumshemmungen oder Qualitätsminderungen nach sich zieht. Die anderen Aussagen widersprechen den Textdetails (z. B. gab es laut Bundesamt keinen generellen Mangel seit den 70ern, und staatliche Berufslenkung stößt an verfassungsrechtliche Grenzen).",
+        "keySentence": "Ein Fachkräftemangel schwächt das mögliche Wachstum einer Branche oder der Gesamtwirtschaft.",
         "options": [
-          "Er nennt die Ursache des vorher Gesagten.",
-          "Er nennt ein Beispiel für das vorher Gesagte.",
-          "Er setzt dem vorher Gesagten einen Einwand oder Gegensatz entgegen.",
-          "Er fügt eine weitere, gleichrangige Information hinzu."
+          "Ein allgemeiner, branchenübergreifender Mangel an Arbeitskräften prägt die Wirtschaft seit den 1970er Jahren permanent.",
+          "Fachkräfteengpässe treten branchen- und regional unterschiedlich auf und führen teilweise zu Qualitäts- oder Wachstumseinbußen.",
+          "Der Staat steuert das Arbeitskräfteangebot durch verbindliche Berufslenkung erfolgreich und verhindert so jegliche Engpässe.",
+          "Zuwanderung aus dem Ausland hat das Problem des Fachkräftemangels in Deutschland vollständig und dauerhaft gelöst."
         ],
         "provenance": {
-          "authorship": "machine-draft-from-real-text",
+          "authorship": "machine-lifted-from-real-text",
           "derivedFrom": "c1_real_readings.json:c1x-exp-10 (https://de.wikipedia.org/wiki/Fachkr%C3%A4ftemangel)",
-          "distractorSource": "fixed-relation-set",
-          "review": "pending"
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
         },
-        "question": "Wie verhält sich der zweite Satz zum ersten? «Damals konnte er durch Anwerbung von Arbeitskräften aus dem Ausland ausgeglichen werden, die in der Energiekrise 1973 teilweise gestoppt wurde.» «Um 1975 setzte in Deutschland jedoch ein starker Geburtenrückgang ein, dessen Folgen für den Arbeitsmarkt um 1995 spürbar wurden.»",
-        "type": "INFERENCE"
+        "question": "Welche zentrale Aussage lässt sich aus dem Text über den deutschen Arbeitsmarkt ableiten?",
+        "type": "KERNAUSSAGE"
       },
       {
         "correctIndex": 1,
-        "explanation": "Im Text heißt es: „Doch reichte die Qualifikation der Zuwanderer offensichtlich nicht mehr aus, so dass viele Unternehmen das „Risiko einer Qualitätsminderung seiner Produkte“ in Kauf nehmen mussten.“ Passend ist „Qualifikation“.",
-        "keySentence": "Doch reichte die Qualifikation der Zuwanderer offensichtlich nicht mehr aus, so dass viele Unternehmen das „Risiko einer Qualitätsminderung seiner Produkte“ in Kauf nehmen mussten.",
+        "explanation": "Reith führt aus, dass laut Bundesverfassungsgericht eine Quote von 100 Bewerbern zu 112,5 freien Lehrstellen nötig sei, damit das Grundrecht auf freie Berufs- und Ausbildungsplatzwahl in der Praxis Wirklichkeit werde und Bewerber eine ausreichende Auswahl hätten.",
+        "keySentence": "Damit das Bürgerrecht eines Bewerbers um eine Lehrstelle auf freie Wahl von „Beruf, Arbeitsstätte und Ausbildungsstätte“ (Art. 12 GG) in der Praxis Wirklichkeit werde, müsste es eine Quote von 100 Bewerbern zu 112,5 freien Lehrstellen geben.",
         "options": [
-          "Bundesregierung",
-          "Qualifikation",
-          "Möglichkeit",
-          "Mitglieder"
+          "Dass Auszubildende grundsätzlich ein Anrecht auf ein überdurchschnittlich hohes Ausbildungsgehalt besitzen.",
+          "Dass Bewerber erst ab einer bestimmten Relation von freien Lehrstellen zu Bewerbern eine echte Auswahl haben.",
+          "Dass der Staat gesetzlich verpflichtet ist, offene Lehrstellen direkt an arbeitslose Jugendliche zu vermitteln.",
+          "Dass Betriebe bei der Vergabe von Ausbildungsplätzen streng nach der schulischen Qualifikation filtern müssen."
         ],
         "provenance": {
-          "authorship": "machine-draft-from-real-text",
+          "authorship": "machine-lifted-from-real-text",
           "derivedFrom": "c1_real_readings.json:c1x-exp-10 (https://de.wikipedia.org/wiki/Fachkr%C3%A4ftemangel)",
-          "distractorSource": "text",
-          "review": "pending"
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
         },
-        "question": "Welches Wort passt laut Text in die Lücke? «Doch reichte die ____ der Zuwanderer offensichtlich nicht mehr aus, so dass viele Unternehmen das „Risiko einer Qualitätsminderung seiner Produkte“ in Kauf nehmen mussten.»",
+        "question": "Was ging laut Karl-Heinz Reith aus einer Entscheidung des Bundesverfassungsgerichts aus dem Jahr 1980 hervor?",
         "type": "DETAIL"
       },
       {
-        "correctIndex": 3,
-        "explanation": "Im Text heißt es: „Die größten Engpässe zeigten sich 2024 in Pflege- und Gesundheitsberufen, in Bau- und Handwerksberufen und bei Berufskraftfahrern und Erziehern.“ Passend ist „2024“.",
-        "keySentence": "Die größten Engpässe zeigten sich 2024 in Pflege- und Gesundheitsberufen, in Bau- und Handwerksberufen und bei Berufskraftfahrern und Erziehern.",
+        "correctIndex": 1,
+        "explanation": "Der Text besagt, dass sich die Bedeutung der Präferenzen mit der Verbesserung der Marktposition von Bewerbern ändert und dass der Zugang nach Marktregeln erfolgt. Daraus ergibt sich, dass Auswahlkriterien mit den Verhältnissen auf dem Ausbildungsstellenmarkt variieren.",
+        "keySentence": "Daraus ergebe sich, dass die Kriterien der Auswahl von Bewerbern wie von Betrieben mit den Verhältnissen auf dem Ausbildungsstellenmarkt variieren.",
         "options": [
-          "2025",
-          "2020",
-          "2014",
-          "2024"
+          "Ein möglichst hohes Einstiegsgehalt ist für die Mehrheit der Jugendlichen das absolut wichtigste Kriterium.",
+          "Die Kriterien für die Betriebsauswahl verändern sich dynamisch je nach der jeweiligen Marktlage der Bewerber.",
+          "Faktoren wie gesellschaftliche Vernetzung spielen für die Entscheidungsfindung Jugendlicher absolut keine Rolle.",
+          "J Jugendliche richten ihre Berufswahl ausschließlich nach den aktuellen Empfehlungen der Bundesagentur für Arbeit aus."
         ],
         "provenance": {
-          "authorship": "machine-draft-from-real-text",
+          "authorship": "machine-lifted-from-real-text",
           "derivedFrom": "c1_real_readings.json:c1x-exp-10 (https://de.wikipedia.org/wiki/Fachkr%C3%A4ftemangel)",
-          "distractorSource": "text",
-          "review": "pending"
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
         },
-        "question": "Welche Angabe passt laut Text in die Lücke? «Die größten Engpässe zeigten sich ____ in Pflege- und Gesundheitsberufen, in Bau- und Handwerksberufen und bei Berufskraftfahrern und Erziehern.»",
-        "type": "DETAIL"
-      },
-      {
-        "correctIndex": 3,
-        "explanation": "Im Text heißt es: „Der tatsächliche Zugang in eine betriebliche Ausbildungsstelle folge nach den Regeln des Marktes.“ Passend ist „tatsächliche“.",
-        "keySentence": "Der tatsächliche Zugang in eine betriebliche Ausbildungsstelle folge nach den Regeln des Marktes.",
-        "options": [
-          "öffentliche",
-          "politische",
-          "kaufmännische",
-          "tatsächliche"
-        ],
-        "provenance": {
-          "authorship": "machine-draft-from-real-text",
-          "derivedFrom": "c1_real_readings.json:c1x-exp-10 (https://de.wikipedia.org/wiki/Fachkr%C3%A4ftemangel)",
-          "distractorSource": "text",
-          "review": "pending"
-        },
-        "question": "Welches Wort passt in diesem Zusammenhang in die Lücke? «Der ____ Zugang in eine betriebliche Ausbildungsstelle folge nach den Regeln des Marktes.»",
-        "type": "VOCABULARY"
+        "question": "Welcher Schluss lässt sich bezüglich der Präferenzen von Jugendlichen bei der Berufswahl aus den Befragungen ziehen?",
+        "type": "INFERENCE"
       },
       {
         "correctIndex": 0,
-        "explanation": "Im Text heißt es: „Durch die Reform des Staatsangehörigkeitsrechts, die im Januar 2000 in Kraft trat, sowie die Einsetzung einer Kommission „Zuwanderung“ und ein Sofortprogramm zur Deckung des IT-Fachkräftebedarfs im gleichen Jahr versuchte die Bundesrepublik, dem Fachkräftemangel entgegenzuwirken.“ Passend ist „2000“.",
-        "keySentence": "Durch die Reform des Staatsangehörigkeitsrechts, die im Januar 2000 in Kraft trat, sowie die Einsetzung einer Kommission „Zuwanderung“ und ein Sofortprogramm zur Deckung des IT-Fachkräftebedarfs im gleichen Jahr versuchte die Bundesrepublik, dem Fachkräftemangel entgegenzuwirken.",
+        "explanation": "Im Text heißt es exakt: «Ein Fachkräftemangel schwächt das mögliche Wachstum einer Branche oder der Gesamtwirtschaft.» Daher passt nur 'Wachstum' semantisch und grammatisch in den Kontext.",
+        "keySentence": "Ein Fachkräftemangel schwächt das mögliche Wachstum einer Branche oder der Gesamtwirtschaft.",
         "options": [
-          "2000",
-          "2019",
-          "2023",
-          "2020"
+          "Wachstum",
+          "Ergebnis",
+          "Angebot",
+          "Potential"
         ],
         "provenance": {
-          "authorship": "machine-draft-from-real-text",
+          "authorship": "machine-lifted-from-real-text",
           "derivedFrom": "c1_real_readings.json:c1x-exp-10 (https://de.wikipedia.org/wiki/Fachkr%C3%A4ftemangel)",
-          "distractorSource": "text",
-          "review": "pending"
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
         },
-        "question": "Welche Angabe passt laut Text in die Lücke? «Durch die Reform des Staatsangehörigkeitsrechts, die im Januar ____ in Kraft trat, sowie die Einsetzung einer Kommission „Zuwanderung“ und ein Sofortprogramm zur Deckung des IT-Fachkräftebedarfs im gleichen Jahr versuchte die Bundesrepublik, dem Fachkräftemangel entgegenzuwirken.»",
+        "question": "Ergänzen Sie das fehlende Wort im folgenden Satz: «Ein Fachkräftemangel schwächt das mögliche ____ einer Branche oder der Gesamtwirtschaft.»",
+        "type": "VOCABULARY"
+      },
+      {
+        "correctIndex": 1,
+        "explanation": "Öffentliche Arbeitgeber können laut Text Fachkräfteengpässe dadurch mildern, dass sie in ihren Etats höhere Beträge für entsprechende öffentliche Aufgaben bereitstellen (die von den gewählten Vertretern beschlossen werden müssen).",
+        "keySentence": "Gebietskörperschaften, Stiftungen und Anstalten des öffentlichen Rechts und sonstige öffentlich betriebenen Unternehmen privater Rechtsform die Möglichkeit, Fachkräfteengpässe zu beheben bzw. abzumildern, indem sie in ihren Etats höhere Beträge für entsprechende öffentliche Aufgaben bereitstellen.",
+        "options": [
+          "Die Verpflichtung privater Unternehmen zur Abgabe von qualifizierten Arbeitskräften an Behörden",
+          "Die Bereitstellung höherer Haushaltsmittel für entsprechende öffentliche Aufgaben in den Etats",
+          "Die automatische Verlängerung von Ausbildungsverträgen ohne Zustimmung der Absolventen",
+          "Die vollständige Abschaffung des Numerus clausus an sämtlichen deutschen Universitäten"
+        ],
+        "provenance": {
+          "authorship": "machine-lifted-from-real-text",
+          "derivedFrom": "c1_real_readings.json:c1x-exp-10 (https://de.wikipedia.org/wiki/Fachkr%C3%A4ftemangel)",
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
+        },
+        "question": "Welche Maßnahme wird im Text als Möglichkeit für den öffentlichen Sektor genannt, Fachkräfteengpässe abzumildern?",
         "type": "DETAIL"
       }
     ],
@@ -1302,79 +1302,79 @@
   {
     "items": [
       {
-        "correctIndex": 0,
-        "explanation": "Im Text heißt es: „Verbale Eigenschaften von Partizipien können darin bestehen, dass sie teilweise mit den üblichen Ergänzungen des Verbs kombiniert werden und dass sie traditionell nach Zeitstufe und Aktiv/Passiv unterschieden werden.“ Passend ist „unterschieden“.",
-        "keySentence": "Verbale Eigenschaften von Partizipien können darin bestehen, dass sie teilweise mit den üblichen Ergänzungen des Verbs kombiniert werden und dass sie traditionell nach Zeitstufe und Aktiv/Passiv unterschieden werden.",
+        "correctIndex": 1,
+        "explanation": "Der Text besagt: „Einige andere Verben mit Stamm auf Vokal können optional im Infinitiv gekürzt werden, auch dies geschieht jedoch nie beim Partizip: schau-en oder umgangssprachlich: schaun, Partizip jedoch immer schau-end“.",
+        "keySentence": "Einige andere Verben mit Stamm auf Vokal können optional im Infinitiv gekürzt werden, auch dies geschieht jedoch nie beim Partizip: schau-en oder umgangssprachlich: schaun, Partizip jedoch immer schau-end, niemals: *schaund.",
         "options": [
-          "unterschieden",
-          "verschieden",
-          "wechselnden",
-          "bedürfenden"
+          "Sie besitzen im Partizip grundsätzlich eine unregelmäßige Form.",
+          "Einige Verben können im Infinitiv gekürzt sein, aber nie im Partizip.",
+          "Das Partizip wird bei diesen Verben stets ohne die Vorsilbe ge- gebildet.",
+          "Sie bilden das Partizip immer durch Anhängen eines zusätzlichen Vokals."
         ],
         "provenance": {
-          "authorship": "machine-draft-from-real-text",
+          "authorship": "machine-lifted-from-real-text",
           "derivedFrom": "c1_real_readings.json:c1x-explain-participles (https://de.wikipedia.org/wiki/Partizip)",
-          "distractorSource": "text",
-          "review": "pending"
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
         },
-        "question": "Welches Wort passt in diesem Zusammenhang in die Lücke? «Verbale Eigenschaften von Partizipien können darin bestehen, dass sie teilweise mit den üblichen Ergänzungen des Verbs kombiniert werden und dass sie traditionell nach Zeitstufe und Aktiv/Passiv ____ werden.»",
+        "question": "Welche Besonderheit bezüglich des Infinitivs und des Partizips wird im Text für Verben mit einem Stamm auf Vokal genannt?",
+        "type": "DETAIL"
+      },
+      {
+        "correctIndex": 1,
+        "explanation": "Laut Text wurden Partizipien in der traditionellen Grammatik oft als eigene Wortart aufgezählt, während die heutige Sprachwissenschaft diese Sicht nicht teilt und sie als Wörter oder Konstruktionen mit variierenden verbalen und adjektivischen Komponenten ansieht.",
+        "keySentence": "In der traditionellen Grammatik wurden Partizipien oft als eigene Wortart neben Verb, Adjektiv, Substantiv etc. aufgezählt; in der heutigen Sprachwissenschaft wird diese Sicht jedoch nicht geteilt, sondern Partizipien werden als Wörter oder sogar Konstruktionen angesehen, bei denen in wechselnden Anteilen verbale und adjektivische Komponenten enthalten sind.",
+        "options": [
+          "Partizipien werden heute als völlig eigenständige Wortart ohne Verbbezug betrachtet.",
+          "Partizipien gelten heute nicht mehr als eigene Wortart, sondern als Mischformen.",
+          "Die traditionelle Grammatik lehnte die Bezeichnung Mittelwort komplett ab.",
+          "Die heutige Sprachwissenschaft trennt strikt zwischen verbalen und adjektivischen Funktionen."
+        ],
+        "provenance": {
+          "authorship": "machine-lifted-from-real-text",
+          "derivedFrom": "c1_real_readings.json:c1x-explain-participles (https://de.wikipedia.org/wiki/Partizip)",
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
+        },
+        "question": "Was lässt sich aus den Ausführungen zur heutigen Sprachwissenschaft im Vergleich zur traditionellen Grammatik schlussfolgern?",
+        "type": "INFERENCE"
+      },
+      {
+        "correctIndex": 0,
+        "explanation": "Im Text heißt es exakt, dass das Partizip Präsens als Attribut, adverbiale Bestimmung sowie „mit Einschränkungen auch als Prädikativum“ verwendet wird.",
+        "keySentence": "Das Partizip Präsens hat im Deutschen immer die Eigenschaften eines Adjektivs, wird also als Attribut oder als Adverbiale Bestimmung verwendet sowie mit Einschränkungen auch als Prädikativum (siehe nächster Abschnitt).",
+        "options": [
+          "Einschränkungen",
+          "Ergänzungen",
+          "Veränderungen",
+          "Ausnahmen"
+        ],
+        "provenance": {
+          "authorship": "machine-lifted-from-real-text",
+          "derivedFrom": "c1_real_readings.json:c1x-explain-participles (https://de.wikipedia.org/wiki/Partizip)",
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
+        },
+        "question": "Welches Wort passt formal und semantisch in die Lücke des folgenden Belegsatzes? «Das Partizip Präsens hat im Deutschen immer die Eigenschaften eines Adjektivs, wird also als Attribut oder als Adverbiale Bestimmung verwendet sowie mit ____ auch als Prädikativum.»",
         "type": "VOCABULARY"
       },
       {
         "correctIndex": 2,
-        "explanation": "Im Text heißt es: „Das Partizip Präsens wird durch das Anhängen von „-end“ an den Wortstamm des Verbes gebildet.“ Passend ist „Partizip“.",
-        "keySentence": "Das Partizip Präsens wird durch das Anhängen von „-end“ an den Wortstamm des Verbes gebildet.",
+        "explanation": "Der Text nennt als eine der Gruppen, die ohne das Präfix ge- gebildet werden, „alle Verben, die nicht auf der ersten Silbe betont werden, insbesondere Verben auf -ieren“.",
+        "keySentence": "Es gibt jedoch Verben, die ohne das Präfix ge- gebildet werden, dazu zählen: alle Verben, die nicht auf der ersten Silbe betont werden, insbesondere Verben auf -ieren: reagieren → reagiert fixieren → fixiert trompeten → trompetet",
         "options": [
-          "Folgende",
-          "Beispiel",
-          "Partizip",
-          "Mittelwort"
+          "Alle Verben, die ein trennbares Präfix besitzen.",
+          "Ausschließlich Verben, deren Stamm auf einen Konsonanten endet.",
+          "Alle Verben, die nicht auf der ersten Silbe betont werden.",
+          "Starke Verben mit unregelmäßigen Vokalwechseln im Stamm."
         ],
         "provenance": {
-          "authorship": "machine-draft-from-real-text",
+          "authorship": "machine-lifted-from-real-text",
           "derivedFrom": "c1_real_readings.json:c1x-explain-participles (https://de.wikipedia.org/wiki/Partizip)",
-          "distractorSource": "text",
-          "review": "pending"
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
         },
-        "question": "Welches Wort passt laut Text in die Lücke? «Das ____ Präsens wird durch das Anhängen von „-end“ an den Wortstamm des Verbes gebildet.»",
-        "type": "DETAIL"
-      },
-      {
-        "correctIndex": 3,
-        "explanation": "Im Text heißt es: „In zwei, besonders häufigen, Verben ist der Infinitiv immer gekürzt, nämlich tun, sein; hier ergibt sich eine Partizipform, die vom Infinitiv abweicht, in Bezug auf die Partizipform aber regelmäßig ist: tu-end, sei-end.“ Passend ist „häufigen“.",
-        "keySentence": "In zwei, besonders häufigen, Verben ist der Infinitiv immer gekürzt, nämlich tun, sein; hier ergibt sich eine Partizipform, die vom Infinitiv abweicht, in Bezug auf die Partizipform aber regelmäßig ist: tu-end, sei-end.",
-        "options": [
-          "bringen",
-          "zeigen",
-          "gebogen",
-          "häufigen"
-        ],
-        "provenance": {
-          "authorship": "machine-draft-from-real-text",
-          "derivedFrom": "c1_real_readings.json:c1x-explain-participles (https://de.wikipedia.org/wiki/Partizip)",
-          "distractorSource": "text",
-          "review": "pending"
-        },
-        "question": "Welches Wort passt in diesem Zusammenhang in die Lücke? «In zwei, besonders ____, Verben ist der Infinitiv immer gekürzt, nämlich tun, sein; hier ergibt sich eine Partizipform, die vom Infinitiv abweicht, in Bezug auf die Partizipform aber regelmäßig ist: tu-end, sei-end.»",
-        "type": "VOCABULARY"
-      },
-      {
-        "correctIndex": 3,
-        "explanation": "Im Text heißt es: „Der Mann geht singend durch das Haus (Der Mann singt, während er geht.) Das Partizip kann auch als Grundwort eines Kompositums benutzt werden.“ Passend ist „Partizip“.",
-        "keySentence": "Der Mann geht singend durch das Haus (Der Mann singt, während er geht.) Das Partizip kann auch als Grundwort eines Kompositums benutzt werden.",
-        "options": [
-          "Mittelwort",
-          "Beispiel",
-          "Folgende",
-          "Partizip"
-        ],
-        "provenance": {
-          "authorship": "machine-draft-from-real-text",
-          "derivedFrom": "c1_real_readings.json:c1x-explain-participles (https://de.wikipedia.org/wiki/Partizip)",
-          "distractorSource": "text",
-          "review": "pending"
-        },
-        "question": "Welches Wort passt laut Text in die Lücke? «Der Mann geht singend durch das Haus (Der Mann singt, während er geht.) Das ____ kann auch als Grundwort eines Kompositums benutzt werden.»",
+        "question": "Welche Verben bilden das Partizip Perfekt grundsätzlich ohne die Vorsilbe ge-?",
         "type": "DETAIL"
       }
     ],
