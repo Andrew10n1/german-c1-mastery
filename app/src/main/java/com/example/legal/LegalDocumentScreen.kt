@@ -82,8 +82,8 @@ Stand: 24. November 2026
 1. Leistung
 Diese App bietet Lerninhalte für das Niveau C1 der deutschen Sprache. Der Funktionsumfang richtet sich nach der jeweils installierten Version.
 
-2. Premium-Käufe
-Einzelkäufe und Abonnements werden über Google Play abgerechnet. Abonnements laufen automatisch fort, bis sie in Google Play gekündigt werden. Bereits verstrichene Abrechnungszeiträume werden nicht erstattet; gesetzliche Widerrufs- und Mängelrechte bleiben unberührt. Käufe können über „Käufe wiederherstellen“ auf einem neuen Gerät wiederhergestellt werden.
+2. Kosten
+Die App ist kostenlos und enthält keine Käufe oder Abonnements.
 
 3. Keine Garantie für Prüfungsergebnisse
 Die App ist ein Lernmittel. Ein Erfolg bei einer staatlichen Prüfung (z. B. Goethe-Zertifikat C1) wird nicht garantiert.

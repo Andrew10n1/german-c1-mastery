@@ -166,8 +166,6 @@ fun ProfileScreen(
     onOpenLegal: (String) -> Unit = {},
     /** Opens Dein Deutsch (field dial, mix), 3 Dec 2026, lane I. */
     onOpenMix: () -> Unit = {},
-    premiumUnlocked: Boolean = false,
-    onOpenPaywall: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val palette = daylightNightPalette(LocalVibePalette.current)
@@ -783,18 +781,6 @@ fun ProfileScreen(
                     color = palette.textSecondary,
                     modifier = Modifier.padding(top = DsSpace.xs)
                 )
-            }
-
-            SettingsGroup(title = "Premium", accent = SkillAccent.Hoeren) {
-                Text(
-                    text = if (premiumUnlocked) "Premium ist aktiv — vielen Dank!" else
-                        "Alle Lektionen und Trainer freischalten.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = palette.textSecondary
-                )
-                if (!premiumUnlocked) {
-                    com.example.ui.ds.ImmersiveMenuRow(label = "Premium entdecken", tag = "settings_row_premium_entdecken", onClick = onOpenPaywall)
-                }
             }
 
             SettingsGroup(title = "Rechtliches", accent = SkillAccent.Sprechen) {

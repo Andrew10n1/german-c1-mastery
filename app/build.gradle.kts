@@ -298,7 +298,6 @@ dependencies {
   implementation(project(":ui-media"))
   implementation(project(":ui-visual-learning"))
   implementation(platform(libs.androidx.compose.bom))
-  implementation(libs.billing.ktx)
   implementation("androidx.profileinstaller:profileinstaller:1.4.1")
   // androidx.test's runner calls androidx.tracing.Trace when instrumentation
   // starts in the benchmark/personal processes; keep it through R8.

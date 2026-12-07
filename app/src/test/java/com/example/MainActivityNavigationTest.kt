@@ -104,7 +104,6 @@ class MainActivityNavigationTest {
         listOf(
             ROUTE_EXAM,
             ROUTE_PLACEMENT,
-            ROUTE_PAYWALL,
             ROUTE_DEBRIEF,
             ROUTE_LESESAAL,
             ROUTE_LISTENING,

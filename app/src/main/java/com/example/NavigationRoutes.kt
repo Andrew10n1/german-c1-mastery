@@ -43,7 +43,6 @@ const val ROUTE_STORY = "story/{scenarioId}"
 const val ROUTE_SOURCE_STORY = "story/source/{resourceId}"
 const val ROUTE_SESSION = "session?startIndex={startIndex}"
 const val ROUTE_DEBRIEF = "debrief"
-const val ROUTE_PAYWALL = "paywall"
 const val ROUTE_LEGAL = "legal/{document}"
 
 // Lane H feature screens (2 Dec 2026, Instinct). Reachable from Fortschritt > Werkzeuge.

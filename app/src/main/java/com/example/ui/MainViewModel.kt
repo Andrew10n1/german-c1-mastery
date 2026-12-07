@@ -705,17 +705,6 @@ class MainViewModel internal constructor(
         updateReminderSchedule()
     }
 
-    private val _premiumUnlocked =
-        kotlinx.coroutines.flow.MutableStateFlow(com.example.BuildConfig.OWNER_UNLOCKED)
-
-    /** Play-Billing entitlement; pushed by PremiumBillingManager on purchase/restore. */
-    fun setPremiumUnlocked(unlocked: Boolean) {
-        _premiumUnlocked.value =
-            com.example.billing.OwnerEntitlement.effectivePremium(unlocked, com.example.BuildConfig.OWNER_UNLOCKED)
-    }
-
-    val premiumUnlocked: kotlinx.coroutines.flow.StateFlow<Boolean> = _premiumUnlocked
-
     fun setQuietHours(start: Int, end: Int) {
         _quietHoursStart.value = start
         _quietHoursEnd.value = end

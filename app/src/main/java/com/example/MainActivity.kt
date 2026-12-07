@@ -5,7 +5,6 @@ import android.os.Bundle
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import androidx.activity.ComponentActivity
-import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import dagger.hilt.android.AndroidEntryPoint
@@ -92,8 +91,6 @@ import com.example.ui.screens.BibliothekScreen
 import com.example.ui.screens.exploreOpenRoute
 import com.example.ui.components.WordMeaningSheet
 import com.example.ui.screens.FortschrittScreen
-import com.example.billing.PaywallScreen
-import com.example.billing.rememberPremiumBilling
 import com.example.legal.LegalDocumentScreen
 import com.example.ui.screens.ProfileScreen
 import com.example.ui.ds.DsBackAction
@@ -1552,70 +1549,34 @@ fun GermanC1AppRoot(
                             androidx.compose.runtime.LaunchedEffect(Unit) { popOrGoHome() }
                             return@composable
                         }
-                        val billing = rememberPremiumBilling(viewModel)
-                        val billingUnlocked by billing.premiumUnlocked.collectAsStateWithLifecycle()
-                        val premiumUnlocked = com.example.billing.OwnerEntitlement.effectivePremium(
-                            billingUnlocked, com.example.BuildConfig.OWNER_UNLOCKED
-                        )
-                        if (premiumUnlocked) {
-                            val examRepo = remember {
-                                com.example.data.curriculum.C1CurriculumRepository.getInstance(appContext)
-                            }
-                            // Fachgebiet (3 Dec 2026, Instinct): the profile orders the
-                            // task pools, so the assembled paper prefers contexts in the
-                            // user's field. Scoring and rubrics are untouched.
-                            val examProfile by viewModel.personalisationProfile.collectAsStateWithLifecycle()
-                            val examAssemblyInput = remember(examProfile) {
-                                ExamSimulationEngine.AssemblyInput.FromSessionState(
-                                    readingPassages = examRepo.getReadingPassages(examProfile),
-                                    quizProbes = examRepo.getAllQuizItems(),
-                                    listeningMissions = examRepo.getAuthenticListeningMissions(examProfile),
-                                    writingPrompts = examRepo.getWritingPrompts(examProfile),
-                                    speakingScenarios = examRepo.getGoetheSpeakingScenarios(examProfile),
-                                    // Official-layout Hören (2 Aufgaben, 25 Items, bundled audio); the
-                                    // mock rotates by day so recordings do not repeat run to run.
-                                    hoerenPaper = com.example.data.curriculum.GoetheMockLoader.loadExamHoerenPaper(
-                                        appContext, (System.currentTimeMillis() / 86_400_000L).toInt()
-                                    )
+                        val examRepo = remember {
+                            com.example.data.curriculum.C1CurriculumRepository.getInstance(appContext)
+                        }
+                        // Fachgebiet (3 Dec 2026, Instinct): the profile orders the
+                        // task pools, so the assembled paper prefers contexts in the
+                        // user's field. Scoring and rubrics are untouched.
+                        val examProfile by viewModel.personalisationProfile.collectAsStateWithLifecycle()
+                        val examAssemblyInput = remember(examProfile) {
+                            ExamSimulationEngine.AssemblyInput.FromSessionState(
+                                readingPassages = examRepo.getReadingPassages(examProfile),
+                                quizProbes = examRepo.getAllQuizItems(),
+                                listeningMissions = examRepo.getAuthenticListeningMissions(examProfile),
+                                writingPrompts = examRepo.getWritingPrompts(examProfile),
+                                speakingScenarios = examRepo.getGoetheSpeakingScenarios(examProfile),
+                                // Official-layout Hören (2 Aufgaben, 25 Items, bundled audio); the
+                                // mock rotates by day so recordings do not repeat run to run.
+                                hoerenPaper = com.example.data.curriculum.GoetheMockLoader.loadExamHoerenPaper(
+                                    appContext, (System.currentTimeMillis() / 86_400_000L).toInt()
                                 )
-                            }
-                            ExamSimulationScreen(
-                                assemblyInput = examAssemblyInput,
-                                pillarReadiness = state.pillarReadiness,
-                                onRequestWritingFeedback = { promptId, essay, onFeedback ->
-                                    viewModel.evaluateExamWriting(promptId, essay, onFeedback)
-                                },
-                                onBack = { popOrGoHome() }
-                            )
-                        } else {
-                            // Exam simulation is the paid feature: free users see the paywall.
-                            val activity = LocalActivity.current
-                            PaywallScreen(
-                                billing = billing,
-                                onPurchase = { offer ->
-                                    if (activity != null) billing.launchPurchase(activity, offer)
-                                },
-                                onRestore = { billing.connect() },
-                                onDismiss = { popOrGoHome() }
                             )
                         }
-                    }
-
-                    composable(ROUTE_PAYWALL) {
-                        // Owner build: the paywall never shows.
-                        if (com.example.BuildConfig.OWNER_UNLOCKED) {
-                            androidx.compose.runtime.LaunchedEffect(Unit) { popOrGoHome() }
-                            return@composable
-                        }
-                        val billing = rememberPremiumBilling(viewModel)
-                        val activity = LocalActivity.current
-                        PaywallScreen(
-                            billing = billing,
-                            onPurchase = { offer ->
-                                if (activity != null) billing.launchPurchase(activity, offer)
+                        ExamSimulationScreen(
+                            assemblyInput = examAssemblyInput,
+                            pillarReadiness = state.pillarReadiness,
+                            onRequestWritingFeedback = { promptId, essay, onFeedback ->
+                                viewModel.evaluateExamWriting(promptId, essay, onFeedback)
                             },
-                            onRestore = { billing.connect() },
-                            onDismiss = { popOrGoHome() }
+                            onBack = { popOrGoHome() }
                         )
                     }
 
@@ -1662,7 +1623,6 @@ fun GermanC1AppRoot(
                         val preferredFormats by viewModel.preferredFormats.collectAsStateWithLifecycle()
                         val saveRecordingsLocally by viewModel.saveRecordingsLocally.collectAsStateWithLifecycle()
                         val voiceRecordingConsent by viewModel.voiceRecordingConsent.collectAsStateWithLifecycle()
-                        val premiumUnlocked by viewModel.premiumUnlocked.collectAsStateWithLifecycle()
                         val remindersEnabled by viewModel.remindersEnabled.collectAsStateWithLifecycle()
                         val reminderHour by viewModel.reminderHour.collectAsStateWithLifecycle()
                         val quietHoursStart by viewModel.quietHoursStart.collectAsStateWithLifecycle()
@@ -1759,8 +1719,6 @@ fun GermanC1AppRoot(
                                 onSetQuietHours = viewModel::setQuietHours,
                                 onOpenLegal = { doc -> openSubScreen(legalRoute(doc)) },
                                 onOpenMix = { openSubScreen(ROUTE_PERSONALISATION) },
-                                premiumUnlocked = premiumUnlocked,
-                                onOpenPaywall = { openSubScreen(ROUTE_PAYWALL) },
                                 modifier = Modifier.weight(1f)
                             )
                         }
@@ -1778,7 +1736,6 @@ internal fun shouldHidePrimaryNavigation(route: String?, articleReaderActive: Bo
         route == ROUTE_EXAM ||
         route == ROUTE_PLACEMENT ||
         route == ROUTE_PERSONALISATION ||
-        route == ROUTE_PAYWALL ||
         route == ROUTE_DEBRIEF ||
         route?.startsWith("story/") == true ||
         route == ROUTE_LESESAAL ||
