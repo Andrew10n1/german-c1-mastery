@@ -148,3 +148,12 @@
 - **c1x-exp-08**: 5 items lifted, local rubric PASS, review=lifted-lane
 - **c1x-explain-passive**: HELD BACK - item 3: Optionslängen-Spread 2.0x > 1.8x; Einheit: richtige Option ist 4/5 mal die längste (> 1/3)
 - **c1x-mediate-health**: HELD BACK - Einheit: richtige Option ist 2/5 mal die längste (> 1/3)
+- **c1x-explain-passive**: HELD BACK - Einheit: richtige Option ist 3/5 mal die längste (> 1/3)
+- **c1x-mediate-health**: HELD BACK - Einheit: richtige Option ist 3/5 mal die längste (> 1/3)
+- **c1x-revise-cohesion**: HELD BACK - Einheit: richtige Option ist 2/5 mal die längste (> 1/3)
+- **c1x-summarise-attribution**: 5 items lifted, local rubric PASS, review=lifted-lane
+- **s0-diagnose**: HELD BACK - item 4: Optionslängen-Spread 1.8x > 1.8x; Einheit: richtige Option ist 3/5 mal die längste (> 1/3)
+- **c1x-explain-passive**: HELD BACK - Einheit: richtige Option ist 3/5 mal die längste (> 1/3)
+- **c1x-mediate-health**: HELD BACK - Einheit: richtige Option ist 4/5 mal die längste (> 1/3)
+- **c1x-revise-cohesion**: HELD BACK - Einheit: richtige Option ist 5/5 mal die längste (> 1/3)
+- **s0-diagnose**: 5 items lifted, local rubric PASS, review=lifted-lane

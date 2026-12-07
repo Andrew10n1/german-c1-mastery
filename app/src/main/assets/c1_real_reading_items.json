@@ -1684,97 +1684,97 @@
     "items": [
       {
         "correctIndex": 1,
-        "explanation": "Im Text heißt es: „Ein Zitat (von lateinisch citatum „Angeführtes, Aufgerufenes“, zu lateinisch citare „in Bewegung setzen, vorladen“, vgl. „jemanden vor Gericht zitieren“) ist eine wörtlich oder inhaltlich übernommene Stelle aus einem Text oder ein Hinweis auf eine bestimmte Textstelle.“ Passend ist „vorladen“.",
-        "keySentence": "Ein Zitat (von lateinisch citatum „Angeführtes, Aufgerufenes“, zu lateinisch citare „in Bewegung setzen, vorladen“, vgl. „jemanden vor Gericht zitieren“) ist eine wörtlich oder inhaltlich übernommene Stelle aus einem Text oder ein Hinweis auf eine bestimmte Textstelle.",
+        "explanation": "Der Text besagt eindeutig: 'Großzitate sind nur in wissenschaftlichen Arbeiten zulässig. Voraussetzung für ein Großzitat ist die bereits erfolgte Veröffentlichung.' Daher ist Option 1 korrekt.",
+        "keySentence": "Voraussetzung für ein Großzitat ist die bereits erfolgte Veröffentlichung.",
         "options": [
-          "werden",
-          "vorladen",
-          "folgenden",
-          "wurden"
+          "Es muss sich zwingend um ein urheberrechtlich geschütztes Werk der bildenden Kunst handeln.",
+          "Das zitierte Werk muss bereits vor der Verwendung erfolgreich veröffentlicht worden sein.",
+          "Der Urheber des betroffenen Textes muss vorab seine persönliche Zustimmung erteilen.",
+          "Das Zitat darf ausschließlich in journalistischen Publikationen und Beiträgen auftauchen."
         ],
         "provenance": {
-          "authorship": "machine-draft-from-real-text",
+          "authorship": "machine-lifted-from-real-text",
           "derivedFrom": "c1_real_readings.json:c1x-summarise-attribution (https://de.wikipedia.org/wiki/Zitat)",
-          "distractorSource": "text",
-          "review": "pending"
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
         },
-        "question": "Welches Wort passt in diesem Zusammenhang in die Lücke? «Ein Zitat (von lateinisch citatum „Angeführtes, Aufgerufenes“, zu lateinisch citare „in Bewegung setzen, ____“, vgl. „jemanden vor Gericht zitieren“) ist eine wörtlich oder inhaltlich übernommene Stelle aus einem Text oder ein Hinweis auf eine bestimmte Textstelle.»",
-        "type": "VOCABULARY"
+        "question": "Welche Voraussetzung muss laut Text zwingend erfüllt sein, damit ein Großzitat verwendet werden darf?",
+        "type": "DETAIL"
       },
       {
         "correctIndex": 2,
-        "explanation": "Der Satz „Beispielsweise sind viele Textstellen aus der Bibel (als Bibelzitat, zum Beispiel als Psalmzitat) so stark im allgemeinen Sprachgebrauch verankert, dass sie kaum mehr als Zitat empfunden werden.“ beginnt mit „Beispielsweise“. Er nennt ein Beispiel für das vorher Gesagte.",
-        "keySentence": "Beispielsweise sind viele Textstellen aus der Bibel (als Bibelzitat, zum Beispiel als Psalmzitat) so stark im allgemeinen Sprachgebrauch verankert, dass sie kaum mehr als Zitat empfunden werden.",
+        "explanation": "Im Text steht, dass Zitate unter bestimmten Voraussetzungen gestattet sind, ohne Erlaubnis oder Vergütung, 'weil Zitate der kulturellen und wissenschaftlichen Weiterentwicklung einer Gesellschaft dienen'. Das stützt den Schluss, dass der gesellschaftliche Nutzen diese Schranke rechtfertigt.",
+        "keySentence": "Die allgemeine Begründung dafür ist, dass Zitate der kulturellen und wissenschaftlichen Weiterentwicklung einer Gesellschaft dienen (siehe auch Informationsfreiheit).",
         "options": [
-          "Er nennt die Ursache des vorher Gesagten.",
-          "Er fügt eine weitere, gleichrangige Information hinzu.",
-          "Er nennt ein Beispiel für das vorher Gesagte.",
-          "Er nennt eine Folge des vorher Gesagten."
+          "Zitierende Personen sind grundsätzlich verpflichtet, dem Urheber eine finanzielle Entschädigung zu zahlen.",
+          "Das Zitatrecht ist unbegrenzt und erlaubt die vollständige Nutzung fremder Werke ohne Quellennachweis.",
+          "Die Einschränkung von Urheberrechten durch Zitate wird durch den Nutzen für die Gesellschaft legitimiert.",
+          "Urheber können juristisch gegen jede Art von wörtlichem Großzitat in Fachliteratur vorgehen."
         ],
         "provenance": {
-          "authorship": "machine-draft-from-real-text",
+          "authorship": "machine-lifted-from-real-text",
           "derivedFrom": "c1_real_readings.json:c1x-summarise-attribution (https://de.wikipedia.org/wiki/Zitat)",
-          "distractorSource": "fixed-relation-set",
-          "review": "pending"
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
         },
-        "question": "Wie verhält sich der zweite Satz zum ersten? «Bekannte wörtliche Zitate werden häufig als geflügeltes Wort verwendet.» «Beispielsweise sind viele Textstellen aus der Bibel (als Bibelzitat, zum Beispiel als Psalmzitat) so stark im allgemeinen Sprachgebrauch verankert, dass sie kaum mehr als Zitat empfunden werden.»",
+        "question": "Welcher Rückschluss lässt sich aus den im Text genannten Ausführungen zum Urheberrecht und den Zitatschranken ziehen?",
         "type": "INFERENCE"
       },
       {
-        "correctIndex": 2,
-        "explanation": "Im Text heißt es: „Die Verwendung von Zitaten ist durch das Urheberrecht geregelt und unter bestimmten Voraussetzungen gestattet, ohne dass eine Erlaubnis des Urhebers eingeholt oder diesem eine Vergütung gezahlt werden muss (§ 51 UrhG in Deutschland, siehe unten).“ Passend ist „51“.",
-        "keySentence": "Die Verwendung von Zitaten ist durch das Urheberrecht geregelt und unter bestimmten Voraussetzungen gestattet, ohne dass eine Erlaubnis des Urhebers eingeholt oder diesem eine Vergütung gezahlt werden muss (§ 51 UrhG in Deutschland, siehe unten).",
+        "correctIndex": 0,
+        "explanation": "Im Text heißt es: '...sonst setzt man sich dem Vorwurf des Plagiats aus'. Das Substantiv im Genitiv Singular 'Plagiats' passt exakt in die Lücke des Belegsatzes.",
+        "keySentence": "Wenn man etwas von einem anderen Autor übernimmt, muss man die Quelle und gegebenenfalls die Art der Übernahme deutlich machen, sonst setzt man sich dem Vorwurf des ____ aus.",
         "options": [
-          "63",
-          "22",
-          "51",
-          "26"
+          "Plagiats",
+          "Betrugs",
+          "Diebstahls",
+          "Mangels"
         ],
         "provenance": {
-          "authorship": "machine-draft-from-real-text",
+          "authorship": "machine-lifted-from-real-text",
           "derivedFrom": "c1_real_readings.json:c1x-summarise-attribution (https://de.wikipedia.org/wiki/Zitat)",
-          "distractorSource": "text",
-          "review": "pending"
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
         },
-        "question": "Welche Angabe passt laut Text in die Lücke? «Die Verwendung von Zitaten ist durch das Urheberrecht geregelt und unter bestimmten Voraussetzungen gestattet, ohne dass eine Erlaubnis des Urhebers eingeholt oder diesem eine Vergütung gezahlt werden muss (§ ____ UrhG in Deutschland, siehe unten).»",
-        "type": "DETAIL"
+        "question": "Welches Wort passt sinngemäß und grammatikalisch in die Lücke des folgenden Belegsatzes aus dem Text?",
+        "type": "VOCABULARY"
+      },
+      {
+        "correctIndex": 0,
+        "explanation": "Der gesamte Abschnitt betont, dass wissenschaftliche Arbeiten nachprüfbar sein müssen, bereits getätigte Arbeit nicht unnötig wiederholt werden soll und fremde Ideen belegt werden müssen, um Plagiate zu vermeiden.",
+        "keySentence": "Wissenschaftliche Arbeit muss nachprüfbar sein, daher muss genau angegeben werden, worauf man sich beruft.",
+        "options": [
+          "Wissenschaftliches Arbeiten erfordert die lückenlose und transparente Belegbarkeit fremder Ideen, um Täuschungen zu verhindern und den Forschungsstand nachzuvollziehen.",
+          "Wissenschaftler dürfen grundsätzlich keine fremden Experimente wiederholen, sondern müssen ausschließlich neue Theorien erfinden.",
+          "Das Autopsieprinzip besagt, dass Forscher sämtliche wissenschaftlichen Arbeiten anderer Fachbereiche eigenhändig schreiben müssen.",
+          "Die korrekte Angabe von Quellen dient in der Wissenschaft primär dazu, finanzielle Fördergelder für Publikationen zu sichern."
+        ],
+        "provenance": {
+          "authorship": "machine-lifted-from-real-text",
+          "derivedFrom": "c1_real_readings.json:c1x-summarise-attribution (https://de.wikipedia.org/wiki/Zitat)",
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
+        },
+        "question": "Was ist die zentrale Kernaussage des Textabschnitts über das Zitieren im wissenschaftlichen Bereich?",
+        "type": "KERNAUSSAGE"
       },
       {
         "correctIndex": 1,
-        "explanation": "Im Text heißt es: „Zitate sind mit Literaturangabe zu versehen (Gebot der Quellenangabe in § 63 deutsches UrhG im Sinne einer genauen Angabe der Fundstelle).“ Passend ist „63“.",
-        "keySentence": "Zitate sind mit Literaturangabe zu versehen (Gebot der Quellenangabe in § 63 deutsches UrhG im Sinne einer genauen Angabe der Fundstelle).",
+        "explanation": "Der Text definiert diesen Sachverhalt direkt im ersten Absatz: 'Zitate, deren ursprünglicher Kontext verloren und nicht mehr rekonstruierbar ist, werden zu Fragmenten.'",
+        "keySentence": "Zitate, deren ursprünglicher Kontext verloren und nicht mehr rekonstruierbar ist, werden zu Fragmenten.",
         "options": [
-          "9",
-          "63",
-          "17",
-          "27"
+          "Als Kuckuckszit.",
+          "Als Fragment.",
+          "Als Originalton.",
+          "Als Kleinzitat."
         ],
         "provenance": {
-          "authorship": "machine-draft-from-real-text",
+          "authorship": "machine-lifted-from-real-text",
           "derivedFrom": "c1_real_readings.json:c1x-summarise-attribution (https://de.wikipedia.org/wiki/Zitat)",
-          "distractorSource": "text",
-          "review": "pending"
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
         },
-        "question": "Welche Angabe passt laut Text in die Lücke? «Zitate sind mit Literaturangabe zu versehen (Gebot der Quellenangabe in § ____ deutsches UrhG im Sinne einer genauen Angabe der Fundstelle).»",
-        "type": "DETAIL"
-      },
-      {
-        "correctIndex": 3,
-        "explanation": "Im Text heißt es: „Neben einem Kasten der Redaktion rechtfertige auch der Text von Stäuble, in dem Bezug auf den Artikel von Kreis genommen wird, kein Zitat des vollständigen Artikels.“ Passend ist „Kasten“.",
-        "keySentence": "Neben einem Kasten der Redaktion rechtfertige auch der Text von Stäuble, in dem Bezug auf den Artikel von Kreis genommen wird, kein Zitat des vollständigen Artikels.",
-        "options": [
-          "Vorwurf",
-          "Beitrag",
-          "Zweck",
-          "Kasten"
-        ],
-        "provenance": {
-          "authorship": "machine-draft-from-real-text",
-          "derivedFrom": "c1_real_readings.json:c1x-summarise-attribution (https://de.wikipedia.org/wiki/Zitat)",
-          "distractorSource": "text",
-          "review": "pending"
-        },
-        "question": "Welches Wort passt laut Text in die Lücke? «Neben einem ____ der Redaktion rechtfertige auch der Text von Stäuble, in dem Bezug auf den Artikel von Kreis genommen wird, kein Zitat des vollständigen Artikels.»",
+        "question": "Wie wird ein Zitat bezeichnet, dessen ursprünglicher Kontext komplett verloren gegangen ist und nicht rekonstruiert werden kann?",
         "type": "DETAIL"
       }
     ],
@@ -1783,98 +1783,98 @@
   {
     "items": [
       {
-        "correctIndex": 2,
-        "explanation": "Im Text heißt es: „Grundsätzliche Aussagen zu diesem Thema sind in der Literatur schon weitaus früher zu finden.“ Passend ist „Thema“.",
-        "keySentence": "Grundsätzliche Aussagen zu diesem Thema sind in der Literatur schon weitaus früher zu finden.",
+        "correctIndex": 0,
+        "explanation": "Der Text definiert den Effekt als kognitive Verzerrung, bei der inkompetente Menschen ihr Wissen und Können überschätzen, was auf die Unfähigkeit zur Selbsteinschätzung mittels Metakognition beruht.",
+        "keySentence": "Dunning-Kruger-Effekt bezeichnet die kognitive Verzerrung im Selbstverständnis inkompetenter Menschen, das eigene Wissen und Können bezüglich eines bestimmten Bereiches zu überschätzen.",
         "options": [
-          "Verlauf",
-          "Mount",
-          "Thema",
-          "Resultat"
+          "Inkompetente Menschen überschätzen ihr Wissen wegen fehlender Metakognition.",
+          "Experten neigen grundsätzlich dazu, ihre eigenen Fähigkeiten zu maximieren.",
+          "Geringes Selbstvertrauen führt ausnahmslos zu besseren praktischen Leistungen.",
+          "Wissenschaftliche Publikationen untersuchen diesen Effekt ausschließlich kritisch."
         ],
         "provenance": {
-          "authorship": "machine-draft-from-real-text",
+          "authorship": "machine-lifted-from-real-text",
           "derivedFrom": "c1_real_readings.json:s0-diagnose (https://de.wikipedia.org/wiki/Dunning-Kruger-Effekt)",
-          "distractorSource": "text",
-          "review": "pending"
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
         },
-        "question": "Welches Wort passt laut Text in die Lücke? «Grundsätzliche Aussagen zu diesem ____ sind in der Literatur schon weitaus früher zu finden.»",
+        "question": "Welche zentrale Aussage lässt sich über den Dunning-Kruger-Effekt aus dem Text ableiten?",
+        "type": "KERNAUSSAGE"
+      },
+      {
+        "correctIndex": 1,
+        "explanation": "Im Text heißt es, dass die Befragten für etwa 25 % der nicht existierenden Themen behaupteten, sie zu kennen.",
+        "keySentence": "Dasselbe behaupteten sie für etwa 25 % der nicht existierenden Themen.",
+        "options": [
+          "Befragte gaben an, erfundene Themen zu kennen, um Forscher zu täuschen.",
+          "Etwa ein Viertel der Teilnehmer behauptete fälschlicherweise, erfundene Themen zu kennen.",
+          "Menschen zeigten sich bei echten Themen deutlich unsicherer als bei erfundenen.",
+          "Die Tendenz zur Selbstaufwertung hing stark von der intellektuellen Kapazität ab."
+        ],
+        "provenance": {
+          "authorship": "machine-lifted-from-real-text",
+          "derivedFrom": "c1_real_readings.json:s0-diagnose (https://de.wikipedia.org/wiki/Dunning-Kruger-Effekt)",
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
+        },
+        "question": "Was ergab die Untersuchung bezüglich des sogenannten «over-claiming»?",
         "type": "DETAIL"
       },
       {
         "correctIndex": 1,
-        "explanation": "Im Text heißt es: „Bei einer Untersuchung wurden die Teilnehmer aufgefordert, ihr Wissen über 150 verschiedene Themen einzuschätzen.“ Passend ist „150“.",
-        "keySentence": "Bei einer Untersuchung wurden die Teilnehmer aufgefordert, ihr Wissen über 150 verschiedene Themen einzuschätzen.",
+        "explanation": "Nach Sanchez und Dunning wissen Personen am Anfang meist, dass sie noch lernen müssen (Schutz vor Selbstüberschätzung), werden aber nach einigen gesammelten Erfahrungen sehr anfällig dafür.",
+        "keySentence": "Nachdem sie einige Erfahrungen gesammelt haben, können sie aber sehr anfällig für den Dunning-Kruger-Effekt werden.",
         "options": [
-          "80",
-          "150",
-          "30",
-          "25"
+          "Lernende sind zu Beginn am anfälligsten für die kognitive Verzerrung.",
+          "Erste Erfahrungen im Lernprozess können die Anfälligkeit für den Effekt erhöhen.",
+          "Vollständige Unwissenheit schützt dauerhaft vor jeglicher Selbstüberschätzung.",
+          "Halbwissen verhindert im Gegensatz zu echtem Wissen jede Art von Fehleinschätzung."
         ],
         "provenance": {
-          "authorship": "machine-draft-from-real-text",
+          "authorship": "machine-lifted-from-real-text",
           "derivedFrom": "c1_real_readings.json:s0-diagnose (https://de.wikipedia.org/wiki/Dunning-Kruger-Effekt)",
-          "distractorSource": "text",
-          "review": "pending"
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
         },
-        "question": "Welche Angabe passt laut Text in die Lücke? «Bei einer Untersuchung wurden die Teilnehmer aufgefordert, ihr Wissen über ____ verschiedene Themen einzuschätzen.»",
-        "type": "DETAIL"
+        "question": "Welche Schlussfolgerung lässt sich über das Auftreten des Effekts im Verlauf eines Lernprozesses ziehen?",
+        "type": "INFERENCE"
       },
       {
-        "correctIndex": 3,
-        "explanation": "Im Text heißt es: „Für 44 % der echten Themen gaben die Befragten an, sie einigermaßen zu kennen.“ Passend ist „44“.",
-        "keySentence": "Für 44 % der echten Themen gaben die Befragten an, sie einigermaßen zu kennen.",
+        "correctIndex": 0,
+        "explanation": "Im Text wird over-claiming explizit als eine Form der Selbstaufwertung beschrieben.",
+        "keySentence": "Die Autoren bezeichnen diese Tendenz als over-claiming, eine Form der Selbstaufwertung, die unabhängig von den intellektuellen Fähigkeiten sei.",
         "options": [
-          "56",
-          "30",
-          "80",
-          "44"
+          "Selbstaufwertung",
+          "Selbstlosigkeit",
+          "Selbstregulierung",
+          "Selbstverständigung"
         ],
         "provenance": {
-          "authorship": "machine-draft-from-real-text",
+          "authorship": "machine-lifted-from-real-text",
           "derivedFrom": "c1_real_readings.json:s0-diagnose (https://de.wikipedia.org/wiki/Dunning-Kruger-Effekt)",
-          "distractorSource": "text",
-          "review": "pending"
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
         },
-        "question": "Welche Angabe passt laut Text in die Lücke? «Für ____ % der echten Themen gaben die Befragten an, sie einigermaßen zu kennen.»",
-        "type": "DETAIL"
-      },
-      {
-        "correctIndex": 2,
-        "explanation": "Im Text heißt es: „Im Jahr 2000 erhielten Dunning und Kruger für ihre Studie den satirischen Ig-Nobelpreis im Bereich Psychologie.“ Passend ist „erhielten“.",
-        "keySentence": "Im Jahr 2000 erhielten Dunning und Kruger für ihre Studie den satirischen Ig-Nobelpreis im Bereich Psychologie.",
-        "options": [
-          "äußerten",
-          "behaupteten",
-          "erhielten",
-          "kompetenten"
-        ],
-        "provenance": {
-          "authorship": "machine-draft-from-real-text",
-          "derivedFrom": "c1_real_readings.json:s0-diagnose (https://de.wikipedia.org/wiki/Dunning-Kruger-Effekt)",
-          "distractorSource": "text",
-          "review": "pending"
-        },
-        "question": "Welches Wort passt in diesem Zusammenhang in die Lücke? «Im Jahr 2000 ____ Dunning und Kruger für ihre Studie den satirischen Ig-Nobelpreis im Bereich Psychologie.»",
+        "question": "Welches Wort passt sinngemäß und grammatisch in die Lücke des folgenden Belegsatzes?\n\n«Die Autoren bezeichnen diese Tendenz als over-claiming, eine Form der ____, die unabhängig von den intellektuellen Fähigkeiten sei.»",
         "type": "VOCABULARY"
       },
       {
-        "correctIndex": 1,
-        "explanation": "Im Text heißt es: „Um nachzuweisen, dass der Dunning-Kruger-Effekt ein Artefakt des Forschungsdesigns und nicht des menschlichen Denkens ist, zeigten Gaze et al., dass er mit zufällig generierten Daten erzeugt werden kann.“ Passend ist „Artefakt“.",
+        "correctIndex": 2,
+        "explanation": "Gaze et al. zeigten, um nachzuweisen, dass es sich um ein Artefakt des Forschungsdesigns handelt, dass der Effekt mit zufällig generierten Daten erzeugt werden kann.",
         "keySentence": "Um nachzuweisen, dass der Dunning-Kruger-Effekt ein Artefakt des Forschungsdesigns und nicht des menschlichen Denkens ist, zeigten Gaze et al., dass er mit zufällig generierten Daten erzeugt werden kann.",
         "options": [
-          "Plateau",
-          "Artefakt",
-          "Unfähigkeit",
-          "Ausmaß"
+          "Die Studien wurden ausschließlich an japanischen Testpersonen durchgeführt.",
+          "Statistische Artefakte wie die Regression zur Mitte blieben unberücksichtigt.",
+          "Der Effekt lässt sich auch mit zufällig generierten Daten erzeugen.",
+          "Die Experimentatoren haben die untersuchten Themen absichtlich manipuliert."
         ],
         "provenance": {
-          "authorship": "machine-draft-from-real-text",
+          "authorship": "machine-lifted-from-real-text",
           "derivedFrom": "c1_real_readings.json:s0-diagnose (https://de.wikipedia.org/wiki/Dunning-Kruger-Effekt)",
-          "distractorSource": "text",
-          "review": "pending"
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
         },
-        "question": "Welches Wort passt laut Text in die Lücke? «Um nachzuweisen, dass der Dunning-Kruger-Effekt ein ____ des Forschungsdesigns und nicht des menschlichen Denkens ist, zeigten Gaze et al., dass er mit zufällig generierten Daten erzeugt werden kann.»",
+        "question": "Welche Kritik üben Gaze et al. an den ursprünglichen Untersuchungen zum Dunning-Kruger-Effekt?",
         "type": "DETAIL"
       }
     ],
