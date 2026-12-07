@@ -49,29 +49,6 @@ object EditorialTokens {
     }
 }
 
-/** Section header in the editorial voice: brass kicker over a serif title. */
-@Composable
-fun EditorialSectionHeader(
-    kicker: String,
-    title: String,
-    modifier: Modifier = Modifier
-) {
-    val palette = LocalVibePalette.current
-    Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Text(text = kicker, style = DsKickerStyle, color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.88f), maxLines = 1, overflow = TextOverflow.Ellipsis)
-        Text(
-            text = title,
-            style = MaterialTheme.typography.headlineSmall.copy(
-                fontFamily = SpectralReadingFamily,
-                fontWeight = FontWeight.Medium
-            ),
-            color = palette.textPrimary,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis
-        )
-    }
-}
-
 /**
  * Image-first story card (2 Dec 2026, Instinct; UNVERIFIED until CI): the photograph
  * carries the card, the kicker and serif headline sit on a bottom gradient. Static,

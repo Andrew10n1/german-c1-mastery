@@ -43,7 +43,7 @@ import androidx.compose.ui.unit.sp
  */
 
 // Reference spec 1/5 tokens (5 Dec 2026, worker 2).
-private val SpecViolet = Color(0xFF8B7CF6)
+private val SpecViolet = SonareColor.Accent // alias of Sonare tokens v1 (identical value)
 private val SpecSurface1 = Color(0xFF0F1426)
 private val SpecSurface2 = Color(0xFF161C33)
 

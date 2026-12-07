@@ -57,11 +57,12 @@ private val PrimaryLabel = TextStyle(fontSize = 16.sp, lineHeight = 22.sp, fontW
 private val SecondaryLabel = TextStyle(fontSize = 16.sp, lineHeight = 22.sp, fontWeight = FontWeight.SemiBold)
 private val TertiaryLabel = TextStyle(fontSize = 15.sp, lineHeight = 20.sp, fontWeight = FontWeight.Medium)
 
-private val Violet = Color(0xFF8B7CF6)
-private val VioletPressed = Color(0xFF7A6BE6)
-private val OnViolet = Color(0xFF0B0F1E)
-private val Surface2 = Color(0xFF161C33)
-private val TextPrimary = Color(0xFFF2F4FA)
+// Aliases of Sonare tokens v1 (7 Dec 2026): identical values, so no visual change.
+private val Violet = SonareColor.Accent
+private val VioletPressed = SonareColor.AccentPressed
+private val OnViolet = SonareColor.OnAccent
+private val Surface2 = SonareColor.Surface2
+private val TextPrimary = SonareColor.TextPrimary
 private val InkOnLight = Color(0xFF2A1F6B)
 private val VioletOnLight = Color(0xFF4A32C8)
 
@@ -86,8 +87,8 @@ fun AppButton(
     val src = remember { MutableInteractionSource() }
     val pressed by src.collectIsPressedAsState()
     val scale by animateFloatAsState(
-        if (pressed && enabled) 0.98f else 1f,
-        animationSpec = tween(durationMillis = 100),
+        if (pressed && enabled) SonareMotion.PRESS_SCALE else 1f,
+        animationSpec = tween(durationMillis = SonareMotion.PRESS_MS),
         label = "app_button_press"
     )
     val shape = RoundedCornerShape(12.dp)

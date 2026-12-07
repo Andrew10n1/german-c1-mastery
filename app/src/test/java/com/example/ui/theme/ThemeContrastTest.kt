@@ -204,4 +204,57 @@ class ThemeContrastTest {
         assertContrast("paper imprintStageSubtext on stage", paper.imprintStageSubtext, paper.imprintStageBg, 4.5)
         assertContrast("paper borderStroke visible on canvas", paper.borderStroke, paper.canvasBg, 1.2)
     }
+    /**
+     * Sonare tokens v1 (7 Dec 2026): the text tokens must pass AA (4.5:1) on every tonal surface, the
+     * accent must pass the 3:1 non-text bar, ink on the accent fill must pass AA in both states, and
+     * the semantic text colours and gold must pass AA on every surface. Documented in
+     * docs/design/sonare-tokens.md; a token edit that breaks a pair fails here.
+     */
+    @Test
+    fun sonareTokens_textAndAccentPassOnEveryTonalSurface() {
+        val surfaces = mapOf(
+            "canvas" to com.example.ui.ds.SonareColor.Canvas,
+            "surface1" to com.example.ui.ds.SonareColor.Surface1,
+            "surface2" to com.example.ui.ds.SonareColor.Surface2,
+            "surface3" to com.example.ui.ds.SonareColor.Surface3
+        )
+        val text = mapOf(
+            "textPrimary" to com.example.ui.ds.SonareColor.TextPrimary,
+            "textSecondary" to com.example.ui.ds.SonareColor.TextSecondary,
+            "textTertiary" to com.example.ui.ds.SonareColor.TextTertiary,
+            "accentText" to com.example.ui.ds.SonareColor.AccentText,
+            "successText" to com.example.ui.ds.SonareColor.SuccessText,
+            "errorText" to com.example.ui.ds.SonareColor.ErrorText,
+            "gold" to com.example.ui.ds.SonareColor.Gold
+        )
+        for ((surfaceName, surface) in surfaces) {
+            for ((textName, fg) in text) {
+                assertContrast("sonare $textName on $surfaceName", fg, surface, 4.5)
+            }
+            assertContrast("sonare accent fill on $surfaceName", com.example.ui.ds.SonareColor.Accent, surface, 3.0)
+        }
+        assertContrast(
+            "sonare onAccent on accent",
+            com.example.ui.ds.SonareColor.OnAccent, com.example.ui.ds.SonareColor.Accent, 4.5
+        )
+        assertContrast(
+            "sonare onAccent on accentPressed",
+            com.example.ui.ds.SonareColor.OnAccent, com.example.ui.ds.SonareColor.AccentPressed, 4.5
+        )
+        assertContrast(
+            "sonare ink on gold",
+            com.example.ui.ds.SonareColor.Canvas, com.example.ui.ds.SonareColor.Gold, 4.5
+        )
+    }
+
+    /** The text tokens must keep their documented ordering: primary > secondary > tertiary. */
+    @Test
+    fun sonareTokens_textHierarchyKeepsItsOrder() {
+        val s1 = com.example.ui.ds.SonareColor.Surface1
+        val primary = ratio(com.example.ui.ds.SonareColor.TextPrimary, s1)
+        val secondary = ratio(com.example.ui.ds.SonareColor.TextSecondary, s1)
+        val tertiary = ratio(com.example.ui.ds.SonareColor.TextTertiary, s1)
+        assertTrue("primary ($primary) must outrank secondary ($secondary)", primary > secondary)
+        assertTrue("secondary ($secondary) must outrank tertiary ($tertiary)", secondary > tertiary)
+    }
 }

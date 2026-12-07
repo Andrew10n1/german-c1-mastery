@@ -125,13 +125,15 @@ import com.example.ui.theme.tactilePressScale
 // ---------------------------------------------------------------------------
 
 object DsSpace {
-    val xs = 4.dp
-    val sm = 8.dp
-    val md = 12.dp
-    val lg = 16.dp
-    val xl = 20.dp
-    val xxl = 24.dp
-    val xxxl = 32.dp
+    // 7 Dec 2026: xs..xxxl alias Sonare tokens v1 (identical values). screenX/sectionGap/cardGap keep
+    // their historic values (18/22/10) until screens migrate to SonareSpace (20/24/12).
+    val xs = SonareSpace.xs
+    val sm = SonareSpace.sm
+    val md = SonareSpace.md
+    val lg = SonareSpace.lg
+    val xl = SonareSpace.xl
+    val xxl = SonareSpace.xxl
+    val xxxl = SonareSpace.xxxl
     /** Standard horizontal screen padding. */
     val screenX = 18.dp
     /** Standard vertical rhythm between sections. */
