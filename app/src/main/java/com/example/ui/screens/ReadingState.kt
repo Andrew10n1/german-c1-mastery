@@ -32,3 +32,36 @@ internal object ReadingState {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putInt(KEY_SIZE, index.coerceIn(0, SIZES_SP.lastIndex)).apply()
     }
 }
+
+/**
+ * Pure rules of the Originaltexte reader (7 Dec 2026): how far through the text the learner is, and
+ * the editorial sizing of the lead paragraph. No Android types so they are unit-testable.
+ */
+internal object ReaderTypography {
+    /** Comfortable measure for body text; longer lines are harder to track on tablets and landscape. */
+    const val MAX_MEASURE_DP = 640
+
+    /** The first paragraph is set a little larger as an editorial lead-in. */
+    const val LEAD_EXTRA_SP = 2
+
+    fun leadSizeSp(baseSp: Int): Int = baseSp + LEAD_EXTRA_SP
+
+    /** Size of paragraph [index]: the lead for the first one, the chosen reading size otherwise. */
+    fun paragraphSizeSp(index: Int, baseSp: Int): Int = if (index == 0) leadSizeSp(baseSp) else baseSp
+
+    /**
+     * Share of the text that has scrolled past, 0..1. [firstVisibleIndex] is the first visible list
+     * item, [visibleCount] how many items are on screen and [totalItems] the list size. When
+     * everything fits on screen the text counts as fully visible (1).
+     */
+    fun progress(firstVisibleIndex: Int, visibleCount: Int, totalItems: Int): Float {
+        val scrollable = totalItems - visibleCount
+        if (totalItems <= 0 || scrollable <= 0) return 1f
+        return (firstVisibleIndex.toFloat() / scrollable).coerceIn(0f, 1f)
+    }
+
+    fun percent(progress: Float): Int = (progress.coerceIn(0f, 1f) * 100f + 0.5f).toInt()
+
+    /** Spoken state of the progress bar, e.g. "42 Prozent gelesen". */
+    fun descriptionDe(progress: Float): String = "${percent(progress)} Prozent gelesen"
+}

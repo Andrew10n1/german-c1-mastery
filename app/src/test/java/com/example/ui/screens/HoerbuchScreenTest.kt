@@ -1,6 +1,12 @@
 package com.example.ui.screens
 
 import androidx.activity.ComponentActivity
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
@@ -19,7 +25,8 @@ import org.robolectric.annotation.Config
 
 /** Hörbuch screen (7 Dec 2026): states and callbacks. Audio itself is proven on the emulator (rc_walk). */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [35])
+// Phone-sized viewport: the player pins a transport bar under the transcript, the default 320x470 dp test window is too short for it.
+@Config(sdk = [35], qualifiers = "w360dp-h780dp-xxhdpi")
 class HoerbuchScreenTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
@@ -74,6 +81,40 @@ class HoerbuchScreenTest {
         // pressing play on a failed clip must be a no-op, not a crash
         compose.onNodeWithTag("hoerbuch_play").performClick()
         compose.onNodeWithTag("hoerbuch_failed").assertExists()
+    }
+
+    @Test fun playerPinsTheTransportBarWithSpeedChipsAndSpokenSeekState() {
+        show(lib, clipId = "c1")
+        compose.onNodeWithTag("hoerbuch_speed_0_75").assertExists()
+        compose.onNodeWithTag("hoerbuch_speed_1").assertIsSelected()
+        compose.onNodeWithTag("hoerbuch_back5").assertExists()
+        compose.onNodeWithTag("hoerbuch_next_sentence").assertExists()
+        compose.onNodeWithTag("hoerbuch_strip").assertExists()
+        compose.onNodeWithTag("hoerbuch_seek").assert(
+            SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "0 Sekunden von 1 Minute 1 Sekunde")
+        )
+    }
+
+    @Test fun transportOnAFailedClipIsDisabledAndLoopStaysOff() {
+        show(lib, clipId = "c1")
+        compose.waitForIdle()
+        compose.onNodeWithTag("hoerbuch_failed").assertExists()
+        compose.onNodeWithTag("hoerbuch_loop").assertIsNotEnabled()
+        compose.onNodeWithTag("hoerbuch_loop").assertIsOff()
+    }
+
+    @Test fun speedChoiceSurvivesTogglingTheText() {
+        show(lib, clipId = "c1")
+        compose.onNodeWithTag("hoerbuch_speed_0_9").performClick()
+        compose.onNodeWithTag("hoerbuch_text_toggle").performClick()
+        compose.onNodeWithTag("hoerbuch_speed_0_9").assertIsSelected()
+    }
+
+    @Test fun libraryRowsShowReaderAndLengthAndSummariseTheWork() {
+        show(lib)
+        compose.onNodeWithTag("hoerbuch_clip_c1").assertExists()
+        assertEquals("1 Ausschnitt · 1 Min.", workSummaryDe(1, 61.0))
+        assertEquals("3 Ausschnitte · 4 Min.", workSummaryDe(3, 215.0))
     }
 
     @Test fun backFromPlayerReturnsToLibrary() {

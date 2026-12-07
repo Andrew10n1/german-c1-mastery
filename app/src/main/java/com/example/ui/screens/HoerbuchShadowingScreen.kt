@@ -57,7 +57,6 @@ import com.example.domain.engine.ShadowingCueAttempt
 import com.example.domain.engine.ShadowingCueResult
 import com.example.domain.engine.ShadowingSessionEngine
 import com.example.ui.ds.DaylightLabel
-import com.example.ui.ds.GlassChip
 import com.example.ui.ds.HeroDecor
 import com.example.ui.ds.Immersive
 import com.example.ui.ds.ImmersiveBackdrop
@@ -131,7 +130,10 @@ fun HoerbuchShadowingScreen(
     val results = remember { mutableStateListOf<ShadowingCueResult>() }
     var current by remember { mutableStateOf<ShadowingCueResult?>(null) }
     var armedFor by remember { mutableIntStateOf(-1) }
-    var slow by rememberSaveable { mutableStateOf(false) }
+    var speedIndex by rememberSaveable { mutableIntStateOf(AudioTransportLogic.DEFAULT_SPEED_INDEX) }
+    // Per-word marks of the current attempt (what the recogniser heard, plus aligned word hints when they exist).
+    var currentMarks by remember { mutableStateOf<List<MarkedWord>>(emptyList()) }
+    val haptic = rememberResultHaptics()
     // null = still reading the setting; false = no consent yet (inline card); true = may record.
     var consent by remember { mutableStateOf<Boolean?>(null) }
     val scope = rememberCoroutineScope()
@@ -172,6 +174,8 @@ fun HoerbuchShadowingScreen(
             )
             armedFor = -1
             current = result
+            currentMarks = ShadowingResultLogic.markWords(it.sentence.text, spoken, report.wordBreakdown)
+            haptic(ShadowingResultLogic.hapticFor(result.coverage.coveragePercent))
             results.add(result)
             coverageLog = encodeCoverages(decodeCoverages(coverageLog) + result.coverage.coveragePercent)
             onPronunciationResult(it.sentence.text, report.overallAccuracyPercent ?: result.coverage.coveragePercent)
@@ -183,7 +187,7 @@ fun HoerbuchShadowingScreen(
             if (!player.load("${HoerbuchLoader.DIR}/${it.clip.audioFile}")) return
             loadedClipId = it.clip.id
         }
-        player.setSpeed(if (slow) 0.8f else 1f)
+        player.setSpeed(AudioTransportLogic.speedAt(speedIndex))
         player.playSegment(it.sentence.startMs, it.sentence.endMs)
     }
 
@@ -197,7 +201,7 @@ fun HoerbuchShadowingScreen(
     }
 
     val finished = coverages.size >= SHADOWING_SESSION_SIZE
-    ImmersiveBackdrop(ac, decor = HeroDecor.Waves) {
+    ImmersiveBackdrop(ac, decor = HeroDecor.Dots) {
         Column(modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 22.dp, vertical = 14.dp).testTag("hoerbuch_shadowing")) {
             ImmersiveTopBar("Nachsprechen", coverages.size.coerceAtMost(SHADOWING_SESSION_SIZE), SHADOWING_SESSION_SIZE, onBack, "hoerbuch_shadowing", accent = ac)
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(top = 18.dp)) {
@@ -210,22 +214,20 @@ fun HoerbuchShadowingScreen(
                     }
                     finished -> {
                         val summary = ShadowingSessionEngine.summarize(results.toList(), SHADOWING_SESSION_SIZE)
-                        Text("Geschafft", style = daylightSerif(36.sp), color = Color.White, modifier = Modifier.testTag("hoerbuch_shadowing_summary"))
-                        Spacer(Modifier.height(12.dp))
-                        Text("Textabdeckung im Schnitt: ${meanCoverage(coverages)} %", style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 18.sp), color = Color.White)
-                        if (summary.topFocusWords.isNotEmpty()) {
-                            Spacer(Modifier.height(12.dp))
-                            Text("Zum Nachüben", style = DaylightLabel, color = ac.glow)
-                            Spacer(Modifier.height(6.dp))
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { summary.topFocusWords.take(3).forEach { GlassChip(it) } }
-                        }
-                        Spacer(Modifier.height(14.dp))
-                        Text(summary.noteDe, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 13.sp, lineHeight = 19.sp), color = Color.White.copy(alpha = 0.6f))
+                        ShadowingSummaryCard(
+                            meanPercent = meanCoverage(coverages), completed = coverages.size.coerceAtMost(SHADOWING_SESSION_SIZE),
+                            total = SHADOWING_SESSION_SIZE, focusWords = summary.topFocusWords, noteDe = summary.noteDe
+                        )
                     }
                     else -> {
-                        Text("${item.clip.reader} · ${lib?.work(item.clip.workId)?.title.orEmpty()}".uppercase(), style = DaylightLabel, color = ac.glow, maxLines = 1)
+                        Text("${item.clip.reader} · ${lib?.work(item.clip.workId)?.title.orEmpty()}".uppercase(), style = DaylightLabel, color = AccentText, maxLines = 1)
                         Spacer(Modifier.height(10.dp))
-                        Text(item.sentence.text, style = daylightReading(24.sp, 1.45f), color = Color.White, modifier = Modifier.testTag("hoerbuch_shadowing_sentence"))
+                        if (current != null && currentMarks.isNotEmpty()) {
+                            // After an attempt the sentence itself shows what was heard, word by word.
+                            MarkedSentenceText(currentMarks, Modifier.testTag("hoerbuch_shadowing_sentence"))
+                        } else {
+                            Text(item.sentence.text, style = daylightReading(24.sp, 1.45f), color = Color.White, modifier = Modifier.testTag("hoerbuch_shadowing_sentence"))
+                        }
                         Spacer(Modifier.height(10.dp))
                         Text(
                             "Hör die echte Stimme, sprich den Satz nach – mit gleichem Rhythmus und gleicher Betonung.",
@@ -257,18 +259,7 @@ fun HoerbuchShadowingScreen(
                         }
                         current?.let { r ->
                             Spacer(Modifier.height(18.dp))
-                            Column(
-                                Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Immersive.Surface1).padding(16.dp).testTag("hoerbuch_shadowing_result"),
-                                verticalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                Text("Textabdeckung ${r.coverage.coveragePercent} %", style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 17.sp), color = Color.White)
-                                Text(r.verdictDe, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 15.sp, lineHeight = 22.sp), color = Color.White.copy(alpha = 0.85f))
-                                if (r.focusWords.isNotEmpty()) {
-                                    Text("Zum Nachüben", style = DaylightLabel, color = ac.glow)
-                                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { r.focusWords.take(3).forEach { GlassChip(it.word) } }
-                                }
-                                Text(r.acousticNoteDe, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 12.sp, lineHeight = 17.sp), color = Color.White.copy(alpha = 0.55f))
-                            }
+                            ShadowingResultCard(r, currentMarks)
                         }
                         // armedFor == index only while this sentence's attempt is unscored; a skip resets it, so an old error never leaks onto the next sentence.
                         speech.errorMessage?.takeIf { armedFor == index }?.let {
@@ -282,14 +273,14 @@ fun HoerbuchShadowingScreen(
             when {
                 lib == null || item == null -> ImmersiveButton("Zurück", onBack, "hoerbuch_shadowing_back2", accent = ac)
                 finished -> Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    ImmersiveButton("Noch eine Runde", { results.clear(); coverageLog = ""; current = null; index += 1 }, "hoerbuch_shadowing_again", Modifier.weight(1f), accent = ac)
+                    ImmersiveButton("Noch eine Runde", { results.clear(); coverageLog = ""; current = null; currentMarks = emptyList(); index += 1 }, "hoerbuch_shadowing_again", Modifier.weight(1f), accent = ac)
                     ImmersiveButton("Fertig", onBack, "hoerbuch_shadowing_done", Modifier.weight(1f), primary = false, accent = ac)
                 }
                 else -> Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        ImmersiveButton("Vorbild anhören", { playModel(item) }, "hoerbuch_shadowing_model", Modifier.weight(1f), primary = false, accent = ac, icon = Icons.Rounded.PlayArrow)
-                        ImmersiveButton(if (slow) "Tempo: langsam" else "Tempo: normal", { slow = !slow }, "hoerbuch_shadowing_speed", Modifier.weight(1f), primary = false, accent = ac)
-                    }
+                    // Live microphone level: fixed height so the layout does not jump when recording starts.
+                    MicLevelMeter(speech.rmsLevel, speech.isListening)
+                    ImmersiveButton("Vorbild anhören", { playModel(item) }, "hoerbuch_shadowing_model", primary = false, accent = ac, icon = Icons.Rounded.PlayArrow)
+                    SpeedChips(speedIndex, { speedIndex = it; player.setSpeed(AudioTransportLogic.speedAt(it)) }, "hoerbuch_shadowing")
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                         ImmersiveButton(
                             if (speech.isListening) "Aufnahme stoppen" else "Nachsprechen",
@@ -303,7 +294,7 @@ fun HoerbuchShadowingScreen(
                             if (current != null) "Nächster Satz" else "Überspringen",
                             {
                                 if (speech.isListening) speech.stopListening()
-                                index += 1; current = null; armedFor = -1
+                                index += 1; current = null; currentMarks = emptyList(); armedFor = -1
                             },
                             if (current != null) "hoerbuch_shadowing_next" else "hoerbuch_shadowing_skip",
                             Modifier.weight(1f), primary = false, accent = ac

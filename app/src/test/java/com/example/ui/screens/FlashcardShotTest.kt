@@ -4,7 +4,6 @@ import androidx.compose.ui.test.assertContentDescriptionEquals
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import com.example.ui.theme.GermanC1Theme
 import org.junit.Assert.assertTrue
@@ -33,7 +32,8 @@ class FlashcardShotTest : BeatShotTestBase() {
         }
         assertTrue("overview loaded", compose.onAllNodesWithTag("flashcards_overview").fetchSemanticsNodes().isNotEmpty())
         shot("lane_m_overview")
-        compose.onNodeWithTag("flashcards_start").performScrollTo().performClick()
+        // The start bar is sticky at the bottom of the overview (7 Dec 2026), not inside the scroll area.
+        compose.onNodeWithTag("flashcards_start").performClick()
         settle()
         // Icon-only controls carry spoken names (UX audit P0-1, 7 Dec 2026).
         compose.onNodeWithTag("flashcards_hint", useUnmergedTree = true).assertContentDescriptionEquals("Hinweis zeigen")
