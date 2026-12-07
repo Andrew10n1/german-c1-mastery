@@ -15,7 +15,9 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -73,6 +75,10 @@ internal fun HeuteCover(
     onOpenCoach: () -> Unit,
     onOpenFortschritt: () -> Unit = {},
     skillsDoneToday: Set<DaylightSkill> = emptySet(),
+    // Streak + minutes in the first viewport (7 Dec 2026): the one place gold is allowed, as a semantic
+    // highlight for the streak. Both null = nothing is drawn (no zero streak, no filler).
+    streakLine: String? = null,
+    minutesLine: String? = null,
     modifier: Modifier = Modifier
 ) {
     val ivory = DaylightColors.Ivory
@@ -247,6 +253,35 @@ internal fun HeuteCover(
         ) {
             // 5 Dec 2026 (worker 3): the fixed "HAMBURG · SPEICHERSTADT" kicker is removed. It was a fixture
             // that sat over unrelated topics (e.g. Berlin rents); the drawn skyline stays as pure backdrop.
+            if (streakLine != null || minutesLine != null) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.padding(bottom = 10.dp).testTag("heute_streak_row")
+                ) {
+                    if (streakLine != null) {
+                        Box(Modifier.size(8.dp).clip(CircleShape).background(com.example.ui.ds.PaletteB.AchievementGold))
+                        Text(
+                            text = streakLine,
+                            style = DaylightLabel.copy(letterSpacing = 0.4.sp),
+                            color = com.example.ui.ds.PaletteB.AchievementGold,
+                            maxLines = 1
+                        )
+                    }
+                    if (streakLine != null && minutesLine != null) {
+                        Text("·", style = DaylightLabel, color = ivory.copy(alpha = 0.6f))
+                    }
+                    if (minutesLine != null) {
+                        Text(
+                            text = minutesLine,
+                            style = DaylightLabel.copy(letterSpacing = 0.4.sp),
+                            color = ivory.copy(alpha = 0.85f),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                }
+            }
             Text(
                 text = headline,
                 style = daylightSerif(17.sp, italic = true),

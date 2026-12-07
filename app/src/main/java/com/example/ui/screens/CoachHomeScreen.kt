@@ -177,6 +177,8 @@ fun CoachHomeScreen(
         }
         HeuteCover(
             skillsDoneToday = skillsDoneToday,
+            streakLine = heuteStreakLine(controlState.streakDays),
+            minutesLine = heuteMinutesLine(controlState.minutesToday, controlState.dailyGoalMinutes),
             dateline = dateline,
             headline = stageLead?.title?.takeIf { it.isNotBlank() }
                 ?: directive.headline.takeIf { it.isNotBlank() }
@@ -222,8 +224,8 @@ fun CoachHomeScreen(
                 openMistakeCount = 0,
                 leadMinutes = stageLead?.estimatedMinutes ?: 0
             ),
-            streakLine = heuteStreakLine(controlState.streakDays),
-            minutesLine = heuteMinutesLine(controlState.minutesToday, controlState.dailyGoalMinutes)
+            streakLine = null,
+            minutesLine = null
         )
 
         // Coach card (3 Dec 2026, Instinct, lane C): the coach's own focus, one tap to the Coach.
