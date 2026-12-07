@@ -80,11 +80,11 @@ enum class LiveRoleplayPersona(
     PORSCHE_WEISSACH(
         id = "porsche_weissach",
         badgeDe = "Porsche Motorsport",
-        speakerName = "Jörg Bergmeister",
+        speakerName = "Jan Brandner",
         roleDe = "Testfahrer · Weissach",
         voiceName = "FENRIR",
         scenarioHookDe = "Setup-Besprechung: Heck wird bei 245 km/h im Schwedenkreuz unruhig.",
-        systemPromptDe = "Du bist Jörg Bergmeister, Chef-Entwicklungsfahrer bei Porsche in Weissach. " +
+        systemPromptDe = "Du bist Jan Brandner, Entwicklungsfahrer bei Porsche in Weissach. " +
             "Sprich direktes, schnelles Ingenieursdeutsch (C1) über Aerodynamik-Balance und Fahrwerk. " +
             "Halte deine Antworten knackig (2 Sätze) und fordere klare Parameter im Konjunktiv II oder Nominalstil ein."
     ),
