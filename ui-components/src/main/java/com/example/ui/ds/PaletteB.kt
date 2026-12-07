@@ -9,7 +9,7 @@ import androidx.compose.ui.graphics.Color
  */
 object PaletteB {
     val BgBase = Color(0xFF07091C)
-    val BgTop = Color(0xFF171238)
+    val BgTop = SonareColor.Top // alias of Sonare tokens v1 (identical value)
     val BgMid = Color(0xFF0A0D24)
     val CardSurface = Color(0xFF14173A)
     val ElevatedSurface = Color(0xFF1B1E47)
@@ -32,5 +32,5 @@ object PaletteB {
      * accent-as-text 8.9:1 canvas / 7.9:1 card / 7.3:1 elevated, dark ink on gold 8.8:1,
      * gold on gold@0.14-over-card tint 6.0:1 — every bar passes with margin.
      */
-    val AchievementGold = Color(0xFFD2A452)
+    val AchievementGold = SonareColor.Gold // alias of Sonare tokens v1 (identical value)
 }

@@ -67,19 +67,20 @@ import androidx.compose.ui.unit.sp
  * results. Colours may be new hues (no gold, amber, orange). No mascot, no outline buttons, no cards in cards.
  */
 object Immersive {
-    val Base = Color(0xFF080B18)
+    val Base = SonareColor.Canvas
     val Ink = Color(0xFF0B1020)
     val Sheet = Color(0xFF151A33)
-    val Good = Color(0xFF22C58B)
+    val Good = SonareColor.Success
     val GoodDeep = Color(0xFF0E8F68)
-    val Bad = Color(0xFFE5446D)
+    val Bad = SonareColor.Error
     val Glass = Color.White.copy(alpha = 0.10f)
     // Sonare reference spec 5 Dec 2026 (worker 4, UNCOMPILED): one violet accent, flat navy surfaces.
-    val Violet = Color(0xFF8B7CF6)
-    val OnViolet = Color(0xFF0B0F1E)
-    val Surface1 = Color(0xFF0F1426)
-    val Surface2 = Color(0xFF161C33)
-    val Hairline = Color.White.copy(alpha = 0.08f)
+    // 7 Dec 2026 (Sonare tokens v1): the five values below alias SonareTokens.kt (identical values, no visual change).
+    val Violet = SonareColor.Accent
+    val OnViolet = SonareColor.OnAccent
+    val Surface1 = SonareColor.Surface1
+    val Surface2 = SonareColor.Surface2
+    val Hairline = SonareColor.Hairline
 }
 
 /** Tap target that shrinks a little while pressed. */

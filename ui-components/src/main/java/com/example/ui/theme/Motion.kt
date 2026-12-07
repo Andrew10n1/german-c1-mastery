@@ -24,13 +24,13 @@ object Motion {
     const val FEEDBACK_MS = 180
 
     /** Enter transitions: content appearing on a screen. */
-    const val ENTER_MS = 240
+    const val ENTER_MS = com.example.ui.ds.SonareMotion.ENTER_MS
 
     /** Layout motion: cards, ribbons, moving blocks. */
     const val LAYOUT_MS = 340
 
     /** Dramatic, one-per-screen moments: scene stage reveals, celebration. */
-    const val DRAMATIC_MS = 400
+    const val DRAMATIC_MS = com.example.ui.ds.SonareMotion.REVEAL_MS
 
     /** Slow ambient drift of the scene stage artwork (parallax), not a state change. */
     const val SCENE_DRIFT_MS = 12_000

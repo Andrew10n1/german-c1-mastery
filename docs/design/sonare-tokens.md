@@ -1,0 +1,109 @@
+# Sonare tokens v1
+
+Status: foundation slice A1, 7 Dec 2026. This is the design spec behind
+`ui-components/src/main/java/com/example/ui/ds/SonareTokens.kt` and the one place the "reference spec"
+cited in code comments now lives. It was derived from the values that already ship (so adopting it
+changes no pixels), plus the corrections from the UX audit (section 4 of the audit). Binding rules
+come from `CLAUDE.md` and `AGENTS.md`; this file only adds the visual vocabulary.
+
+Principles
+
+1. One accent. Violet carries identity, selection and primary actions. Skills are told apart by icon,
+   scene shape and label, never by hue.
+2. Gold `#D2A452` is a semantic highlight only: streak, goal reached, mastery chip, level-up. Never a
+   theme, never a button, never body text colour.
+3. Elevation is tonal. Depth is a lighter surface plus a hairline, not a shadow.
+4. Honest labels stay. Nothing in this system changes copy that states provenance (for example
+   "modellgeschätzt").
+5. Motion is for orientation and reward. At most one ambient loop per screen; every entering element
+   animates once.
+
+## 1. Colour (`SonareColor`)
+
+| Token | Value | Use |
+|---|---|---|
+| `Canvas` | `#080B18` | App background |
+| `Top` | `#171238` | Wash at the top of a screen, behind photos and covers only |
+| `Surface1` | `#0F1426` | Tiles, rows, cards |
+| `Surface2` | `#161C33` | Inputs, secondary buttons, chips, dock |
+| `Surface3` | `#1D2440` | Sheets, dialogs, menus |
+| `Hairline` | white 8 % | Default 1 dp rule |
+| `HairlineStrong` | white 20 % | Rule on controls and inputs |
+| `Scrim` | `Canvas` 60 % | Dim behind sheets |
+| `ChipOnPhoto` | `Canvas` 88 % | Solid chip over a photo |
+| `TextPrimary` | `#F2F4FA` | Titles, body |
+| `TextSecondary` | `#B8BDD0` | Supporting text (solid, never alpha white) |
+| `TextTertiary` | `#8D94AD` | Captions, metadata. The floor: no text is dimmer |
+| `Accent` | `#8B7CF6` | Fill: primary button, active indicator |
+| `AccentPressed` | `#7A6BE6` | Pressed fill |
+| `OnAccent` | `#0B0F1E` | Ink on an accent fill |
+| `AccentText` | `#B4A9FA` | Accent used as text: kicker, link, selected label |
+| `AccentWash` | accent 16 % | Selected row or chip fill |
+| `Success` / `Error` | `#22C58B` / `#E5446D` | Semantic fills; always with icon and word |
+| `SuccessText` / `ErrorText` | `#5FE0B0` / `#FF8FAA` | Semantic text |
+| `Gold` | `#D2A452` | Highlight only (see principle 2) |
+
+### Contrast (WCAG 2.1, computed; asserted in `ThemeContrastTest`)
+
+| Foreground | Canvas | Surface1 | Surface2 | Surface3 |
+|---|---|---|---|---|
+| `TextPrimary` | 17.8 | 16.6 | 15.3 | 13.9 |
+| `TextSecondary` | 10.5 | 9.8 | 9.0 | 8.1 |
+| `TextTertiary` | 6.5 | 6.1 | 5.6 | 5.1 |
+| `AccentText` | 9.3 | 8.7 | 8.0 | 7.3 |
+| `SuccessText` | 11.9 | 11.1 | 10.2 | 9.3 |
+| `ErrorText` | 9.1 | 8.5 | 7.8 | 7.1 |
+| `Gold` | 8.6 | 8.0 | 7.4 | 6.7 |
+| `Accent` (fill, non-text, 3:1 bar) | 5.9 | 5.5 | 5.1 | 4.6 |
+
+`OnAccent` on `Accent` is 5.7, on `AccentPressed` 4.6. The unit test fails if an edit drops any text
+pair below 4.5:1 or the accent fill below 3:1. Contrast over photos cannot be computed from tokens;
+use `EditorialHeroCover`'s scrim, and check on a device.
+
+## 2. Type (`SonareType`)
+
+| Role | Face | Size / line |
+|---|---|---|
+| `title1` / `title2` / `title3` | Instrument Serif, Regular only | 34/38, 26/30, 22/28 |
+| `readingLg` / `Md` / `Sm` | Spectral, automatic German hyphenation | 19/30, 17/27, 15/23 |
+| `uiHeading` | Inter SemiBold | 17/24 |
+| `uiBody` | Inter Regular | 16/24 |
+| `uiLabel` | Inter SemiBold | 14/20 |
+| `kicker` | Inter SemiBold, uppercase, +0.8 sp (callers upper-case the string) | 12/16 |
+| `caption` | Inter Regular | 12/16 (never smaller) |
+
+Never apply a bold weight to Instrument Serif: the family ships Regular and Italic only. Bodoni
+italic (`daylightHero`) is reserved for the Heute cover and Welcome.
+
+## 3. Space, radius, size, elevation
+
+- Grid 4 dp: `SonareSpace.xs..huge` = 4, 8, 12, 16, 20, 24, 32, 48.
+- Screen margin 20 dp (24 dp from 600 dp width), section gap 24, card gap 12, card inner 16. Content
+  column caps at 560 dp, reading column at 640 dp.
+- Radii (`SonareRadius`): 8 segment, 12 control, 16 card, 24 sheet and hero, pill. Retired: 3, 13, 14,
+  20, 22, 26, 28.
+- Sizes (`SonareSize`): touch target 48, primary button 52, input 56, row 64, tile 104, dock 64; icons
+  20 inline, 24 controls, 28 tiles.
+- Elevation (`SonareElevationLevel`): `Canvas` -> `Raised` (Surface1) -> `Inset` (Surface2) ->
+  `Overlay` (Surface3). A higher level is a lighter surface, always with a hairline. No shadows.
+
+## 4. Motion (`SonareMotion`)
+
+| Token | Value |
+|---|---|
+| `PRESS_MS` / `PRESS_SCALE` | 100 ms, 0.98 (one value for buttons, tiles, rows, cards) |
+| `FEEDBACK_MS` | 160 ms, colour and state changes |
+| `ENTER_MS` | 240 ms, `EaseEnter` = cubic-bezier(0.05, 0.7, 0.1, 1) |
+| `LAYOUT_MS` | 320 ms, `EaseLayout` = FastOutSlowIn |
+| `REVEAL_MS` | 400 ms ceiling, once per screen |
+| `EXIT_MS` | 200 ms, `EaseExit` = cubic-bezier(0.3, 0, 0.8, 0.15) |
+| Page transitions | Top-level: crossfade 160 ms. Push: slide up 8 % + fade, 240 ms. Pop mirrors, 200 ms |
+| Ambient loops | At most one per screen, period 12 s or more, none on reading or writing screens |
+
+There is no reduced-motion switch (owner decision, 2 Dec 2026); Compose animators still follow the
+system animator scale. Never let an animation be the only carrier of state.
+
+Migration notes: `Immersive`, `PaletteB`, `DsSpace` (xs..xxxl), `AppButton`, `ImmersiveMenus` and
+`Motion.ENTER_MS` / `Motion.DRAMATIC_MS` now alias the tokens. Values that differ on purpose
+(`Motion.FEEDBACK_MS` 180, `Motion.LAYOUT_MS` 340, `DsSpace.screenX` 18, `PaletteB` base colours) keep
+their historic numbers until the screens that use them migrate; do that per screen, with a screenshot.
