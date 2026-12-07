@@ -129,4 +129,21 @@ class PlacementApplicationTest {
         assertTrue("weak placement must pull below the prior", weakMastery < 49f)
         assertTrue("strong placement must land above weak placement", strongMastery > weakMastery)
     }
+
+    @Test
+    fun `retaking placement keeps the practice history`() = runTest {
+        controller.ensureInitialized()
+        val dao = db.diagnosticDao()
+        val prior = dao.getAllPillarMasteryOnce().first { it.pillarId == C1Pillar.KONJUNKTIV.id }
+        dao.upsertPillarMastery(
+            prior.copy(attemptsCount = 40, correctCount = 31, recentStreak = 4, visualSlidesCompleted = 9, activityCompletionCount = 12)
+        )
+        controller.applyPlacementResult(PlacementEngine.score(answersFor(C1Pillar.entries.toSet(), tier = 3, correct = true)))
+        val after = dao.getAllPillarMasteryOnce().first { it.pillarId == C1Pillar.KONJUNKTIV.id }
+        assertEquals(40, after.attemptsCount)
+        assertEquals(31, after.correctCount)
+        assertEquals(4, after.recentStreak)
+        assertEquals(9, after.visualSlidesCompleted)
+        assertEquals(12, after.activityCompletionCount)
+    }
 }

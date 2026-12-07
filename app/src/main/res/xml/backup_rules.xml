@@ -12,4 +12,11 @@
     <exclude domain="file" path="datastore/" />
     <exclude domain="sharedpref" path="german_c1_content_preferences.xml" />
     <exclude domain="sharedpref" path="gemini_credentials.xml" />
+    <!-- 7 Dec 2026: the remaining learner state is excluded too, so a restore is a clean slate, never half-state. -->
+    <exclude domain="file" path="fsrs/" />
+    <exclude domain="file" path="diagnostics/" />
+    <exclude domain="sharedpref" path="flashcards_v1.xml" />
+    <exclude domain="sharedpref" path="sonare_library.xml" />
+    <exclude domain="sharedpref" path="sonare_first_run.xml" />
+    <exclude domain="sharedpref" path="vocab_srs_rollout.xml" />
 </full-backup-content>

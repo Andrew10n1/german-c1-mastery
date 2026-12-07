@@ -8,7 +8,9 @@ import java.io.File
  * learner-visible rollback is one call. All methods are safe to call from any thread.
  */
 class FsrsPersonalizationStore(private val dir: File) {
-    private val lock = Any()
+    // One lock per directory for the whole process: the ViewModel and the 24 h worker each build
+    // their own store over the same folder, so a per-instance lock did not protect anything.
+    private val lock: Any = lockFor(dir)
     private val log get() = File(dir, "fsrs_review_log.tsv")
     private val cur get() = File(dir, "fsrs_weights_current.txt")
     private val prev get() = File(dir, "fsrs_weights_previous.txt")
@@ -25,7 +27,7 @@ class FsrsPersonalizationStore(private val dir: File) {
         log.appendText("$id\t$timeMs\t${grade.coerceIn(1, 4)}\n")
         if (log.length() > MAX_BYTES) {
             val kept = log.readLines().takeLast(KEEP_LINES)
-            log.writeText(kept.joinToString("\n", postfix = "\n"))
+            writeAtomic(log, kept.joinToString("\n", postfix = "\n"))
         }
     } }
 
@@ -130,7 +132,14 @@ class FsrsPersonalizationStore(private val dir: File) {
     }
 
     private fun write(f: File, w: FsrsWeights) {
-        f.writeText(listOf(w.initS1, w.initS2, w.initS3, w.initS4, w.growth, w.lapseFactor, w.hardPenalty, w.easyBonus).joinToString(","))
+        writeAtomic(f, listOf(w.initS1, w.initS2, w.initS3, w.initS4, w.growth, w.lapseFactor, w.hardPenalty, w.easyBonus).joinToString(","))
+    }
+
+    /** Writes to a temp file and renames it over [f], so a kill mid-write never leaves half a file. */
+    private fun writeAtomic(f: File, text: String) {
+        val tmp = File(f.parentFile, f.name + ".tmp")
+        tmp.writeText(text)
+        if (!tmp.renameTo(f)) { f.writeText(text); tmp.delete() }
     }
 
     private fun read(f: File): FsrsWeights? = synchronized(lock) {
@@ -141,6 +150,10 @@ class FsrsPersonalizationStore(private val dir: File) {
     }
 
     private companion object {
+        private val locks = HashMap<String, Any>()
+        fun lockFor(dir: File): Any = synchronized(locks) {
+            locks.getOrPut(runCatching { dir.canonicalPath }.getOrDefault(dir.path)) { Any() }
+        }
         const val MAX_BYTES = 400_000L
         const val KEEP_LINES = 4000
     }

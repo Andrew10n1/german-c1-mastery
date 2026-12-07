@@ -622,18 +622,23 @@ class DiagnosticController(
      * after PlacementEngine.score.
      */
     suspend fun applyPlacementResult(result: PlacementEngine.PlacementResult) {
+        // 7 Dec 2026: a retake used to zero attempts/correct/streak/slides for every pillar (REPLACE
+        // upsert), wiping real practice history. Keep the history, only re-measure the mastery.
+        val existing = dao.getAllPillarMasteryOnce().associateBy { it.pillarId }
         for (placed in result.placedPillars) {
+            val prev = existing[placed.pillar.id]
             dao.upsertPillarMastery(
                 PillarMasteryEntity(
                     pillarId = placed.pillar.id,
                     masteryScore = placed.masteryScore,
                     confidenceSigma = placed.confidenceSigma,
                     targetDifficultyTier = placed.targetDifficultyTier,
-                    attemptsCount = 0,
-                    correctCount = 0,
-                    recentStreak = 0,
-                    visualSlidesCompleted = 0,
-                    lastPracticedAt = System.currentTimeMillis()
+                    attemptsCount = prev?.attemptsCount ?: 0,
+                    correctCount = prev?.correctCount ?: 0,
+                    recentStreak = prev?.recentStreak ?: 0,
+                    visualSlidesCompleted = prev?.visualSlidesCompleted ?: 0,
+                    lastPracticedAt = System.currentTimeMillis(),
+                    activityCompletionCount = prev?.activityCompletionCount ?: 0
                 )
             )
         }

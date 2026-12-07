@@ -310,7 +310,10 @@ internal fun renderVisualProductionBeat(
                     text = if (rewriteMode) "Überarbeitung bewerten" else "Entwurf bewerten",
                     onClick = {
                         val textToEval = if (rewriteMode) revisedDraft else originalDraft
-                        onEvaluateWriting(textToEval, prompt.topic, rewriteMode, if (rewriteMode) originalDraft else null)
+                        // 7 Dec 2026: the evaluator got only the bare topic; it now also sees the task, register and length.
+                        val taskForEvaluator = prompt.topic + "\nAufgabe: " + prompt.promptDe +
+                            "\nRegister: " + prompt.requiredRegister + "\nMindestens " + prompt.minWords + " Wörter."
+                        onEvaluateWriting(textToEval, taskForEvaluator, rewriteMode, if (rewriteMode) originalDraft else null)
                     },
                     modifier = Modifier.fillMaxWidth(),
                     mood = pillarMood(beat.targetPillar),
@@ -419,9 +422,9 @@ internal fun renderVisualProductionBeat(
                             // through the boolean) — Elvis keeps this safe.
                             val delta = result.c1Score - (scoreBeforeThisRound ?: result.c1Score)
                             val deltaPrefix = if (delta >= 0) "+$delta" else "$delta"
-                            "Bewertung: ${result.c1Score}/100 ($deltaPrefix Pkt.) · ${result.estimatedLevel}"
+                            "Bewertung (modellgeschätzt, kein Prüfungsurteil): ${result.c1Score}/100 ($deltaPrefix Pkt.)"
                         } else {
-                            "Bewertung: ${result.c1Score}/100 · ${result.estimatedLevel}"
+                            "Bewertung (modellgeschätzt, kein Prüfungsurteil): ${result.c1Score}/100"
                         }
 
                         Text(header, style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)

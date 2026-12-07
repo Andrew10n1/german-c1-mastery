@@ -137,7 +137,11 @@ fun HoerenUebungScreen(
                             Spacer(Modifier.height(24.dp))
                             Text(set.article, style = daylightSerif(34.sp).copy(fontWeight = FontWeight.Normal, lineHeight = 38.sp), color = Color.White, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().testTag("hoeren_uebung_head"), maxLines = 3)
                             Spacer(Modifier.height(14.dp))
-                            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { GlassChip("$n Fragen"); GlassChip("Tippe zum Anhören") }
+                            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { GlassChip("$n Fragen"); GlassChip("Tippe zum Anhören") }
+                                // 7 Dec 2026: owner rule, model-drafted items are always labelled on the screen itself.
+                                GlassChip("Fragen modellgeschätzt, Audio echt")
+                            }
                             Spacer(Modifier.height(24.dp))
                             ImmersiveButton("Anhören", { play(set) }, "hoeren_uebung_play", primary = false, accent = ac, icon = Icons.Rounded.PlayArrow)
                         }

@@ -93,9 +93,9 @@ fun SchreibenAufgabenScreen(
     val loaded by produceState(tasks ?: emptyList(), tasks) {
         if (tasks == null) value = withContext(Dispatchers.IO) { SchreibenTaskLoader.load(context) }
     }
-    var step by remember { mutableStateOf(initialStep) }
-    var format by remember { mutableStateOf(initialFormat) }
-    var index by remember { mutableStateOf(0) }
+    var step by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(initialStep) }
+    var format by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(initialFormat) }
+    var index by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(0) }
     val pool = loaded.filter { format == null || it.format == format }
     val task = pool.getOrNull(index % pool.size.coerceAtLeast(1))
     val body = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal, fontSize = 16.sp, lineHeight = 22.sp)
@@ -109,7 +109,7 @@ fun SchreibenAufgabenScreen(
         Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 22.dp, vertical = 14.dp)) {
             ImmersiveTopBar(stepLabel, step + 1, 3, { if (step == 0) onBack() else step -= 1 }, "schreiben", onInfo = { sheetKind = "info" }, infoTag = "schreiben_info_btn", accent = ac)
             Spacer(Modifier.height(18.dp))
-            var text by remember(task?.id) { mutableStateOf(initialText) }
+            var text by androidx.compose.runtime.saveable.rememberSaveable(task?.id) { mutableStateOf(initialText) }
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
                 if (step == 0 || task == null) {
                     com.example.ui.ds.SkillScene(com.example.ui.ds.SceneKind.Schreiben, ac, Modifier.fillMaxWidth().height(96.dp))

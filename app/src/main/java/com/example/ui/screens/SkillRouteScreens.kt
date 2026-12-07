@@ -96,7 +96,8 @@ fun ListeningRouteScreen(
     onBack: () -> Unit,
     onWordTapped: (String, String, String, String?) -> Unit,
     onRecordMediaMission: (String, Boolean) -> Unit,
-    savedVocabularyWords: List<String> = emptyList()
+    savedVocabularyWords: List<String> = emptyList(),
+    onListeningFreeResponse: (String, String, String) -> Unit = { _, _, _ -> }
 ) {
     val context = LocalContext.current
     val palette = LocalVibePalette.current
@@ -188,6 +189,7 @@ fun ListeningRouteScreen(
                     onWordTapped = onWordTapped,
                     audioController = audioController,
                     savedVocabularyWords = savedVocabularyWords,
+                    onListeningFreeResponse = onListeningFreeResponse,
                     onComplete = { selectedAuthenticId = null }
                 )
             }
@@ -217,6 +219,7 @@ fun ListeningRouteScreen(
                     onWordTapped = onWordTapped,
                     audioController = audioController,
                     savedVocabularyWords = savedVocabularyWords,
+                    onListeningFreeResponse = onListeningFreeResponse,
                     onComplete = { selectedMediaId = null }
                 )
             }

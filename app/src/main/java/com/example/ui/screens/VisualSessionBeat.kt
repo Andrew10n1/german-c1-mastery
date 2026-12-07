@@ -1538,10 +1538,13 @@ private fun MediaBeatSpeakingCard(
                     style = MaterialTheme.typography.bodySmall,
                     color = palette.textSecondary
                 )
-                BeatGhost(
-                    text = "Antwort als Sprachnachricht aufnehmen",
-                    onClick = { onRecordMission(mission.id, true) },
-                    testTag = "media_beat_speak_reply"
+                // 7 Dec 2026: this used to be a "record" button that recorded nothing yet wrote a 100 %
+                // listening observation. Honest version: speak aloud, nothing is stored or scored.
+                Text(
+                    "Sprich deine Antwort laut. Sie wird nicht aufgenommen und nicht bewertet.",
+                    modifier = Modifier.testTag("media_beat_speak_reply"),
+                    style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
+                    color = palette.textPrimary
                 )
             }
         }

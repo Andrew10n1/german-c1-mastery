@@ -771,7 +771,10 @@ fun GermanC1AppRoot(
                             onRecordMediaMission = { missionId, ok ->
                                 viewModel.recordMediaMissionCompleted(missionId, ok)
                             },
-                            savedVocabularyWords = controlState?.savedVocabularyWords.orEmpty()
+                            savedVocabularyWords = controlState?.savedVocabularyWords.orEmpty(),
+                            onListeningFreeResponse = { missionId, mode, text ->
+                                viewModel.recordListeningFreeResponse(missionId, mode, text)
+                            }
                         )
                     }
 
