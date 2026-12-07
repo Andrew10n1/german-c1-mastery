@@ -45,7 +45,7 @@ jobs:
       - name: Install vosk
         run: pip install vosk
       - name: Offline unit tests of the alignment logic
-        run: python3 -m pytest scripts/test_hoerbuch_align.py -q
+        run: python3 scripts/test_hoerbuch_align.py
       - name: Download Vosk model
         run: |
           curl -fsSL -o model.zip "https://alphacephei.com/vosk/models/${{ steps.cfg.outputs.model }}.zip"
