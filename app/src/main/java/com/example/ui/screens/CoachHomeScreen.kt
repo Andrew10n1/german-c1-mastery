@@ -12,6 +12,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
+import com.example.data.local.DailyActivityEntity
 import com.example.data.local.LearningObservationEntity
 import com.example.domain.engine.MasterControlState
 import com.example.domain.engine.toProficiencyProfile
@@ -105,6 +106,9 @@ fun CoachHomeScreen(
     resumeAvailable: Boolean = false,
     onResumeSession: () -> Unit = {},
     storyArcs: List<com.example.domain.engine.StoryArcState> = emptyList(),
+    // 7 Dec 2026 (UX slice B2): the daily-activity table feeds the week strip. Optional; without it the strip
+    // falls back to the valid learning observations.
+    dailyActivity: List<DailyActivityEntity> = emptyList(),
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
@@ -121,6 +125,8 @@ fun CoachHomeScreen(
     var selectedMinutes by remember {
         mutableStateOf(durationOptions.minByOrNull { kotlin.math.abs(it - totalMinutes) } ?: 35)
     }
+    // 7 Dec 2026 (UX slice B2): the chooser moved out of the page into a bottom sheet opened from the cover.
+    var durationSheetOpen by remember { mutableStateOf(false) }
     // (Bug scan A-11, 29 Nov 2026.) Dateline and greeting were frozen at
     // first composition — an app open across midnight or an hour boundary
     // kept showing yesterday's date and the wrong greeting. Both are cheap
@@ -172,13 +178,29 @@ fun CoachHomeScreen(
                 meaning = card.meaningEn.takeIf { it.isNotBlank() }
             )
         }
-        val skillsDoneToday = remember(learningObservations) {
-            DaylightProgress.doneToday(learningObservations, java.time.LocalDate.now())
+        // java.time-free (the app has no desugaring): local epoch-day maths, see HeuteEditorial.kt.
+        val todayEpoch = currentLocalEpochDay()
+        val skillsDoneToday = remember(learningObservations, todayEpoch) {
+            heuteSkillsDoneToday(learningObservations, todayEpoch)
+        }
+        val activeDays = remember(dailyActivity, learningObservations) {
+            heuteActiveEpochDays(dailyActivity, learningObservations)
+        }
+        val practisedToday = todayEpoch in activeDays || controlState.minutesToday > 0
+        val weekDays = remember(todayEpoch, activeDays, controlState.streakDays, practisedToday) {
+            heuteWeek(calendarWeekEpochDays(todayEpoch), todayEpoch, activeDays, controlState.streakDays, practisedToday)
         }
         HeuteCover(
             skillsDoneToday = skillsDoneToday,
             streakLine = heuteStreakLine(controlState.streakDays),
             minutesLine = heuteMinutesLine(controlState.minutesToday, controlState.dailyGoalMinutes),
+            minutesToday = controlState.minutesToday,
+            goalMinutes = controlState.dailyGoalMinutes,
+            weekDays = weekDays,
+            durationMinutes = if (queue.isNotEmpty()) selectedMinutes else null,
+            onChooseDuration = { durationSheetOpen = true },
+            resumeAvailable = resumeAvailable,
+            onResume = onResumeSession,
             dateline = dateline,
             headline = stageLead?.title?.takeIf { it.isNotBlank() }
                 ?: directive.headline.takeIf { it.isNotBlank() }
@@ -210,6 +232,30 @@ fun CoachHomeScreen(
             onOpenCoach = { openSubScreen(com.example.ROUTE_COACH) },
             onOpenFortschritt = { openSubScreen(com.example.ROUTE_FORTSCHRITT) }
         )
+        if (durationSheetOpen && queue.isNotEmpty()) {
+            HeuteDurationSheet(
+                options = durationOptions,
+                selected = selectedMinutes,
+                planMinutes = totalMinutes,
+                onSelect = { selectedMinutes = it },
+                onDismiss = { durationSheetOpen = false }
+            )
+        }
+        // The route: the lead now lives on the stage above, so this list is
+        // the index of what comes after it.
+        TodayRoute(
+            queue = queue,
+            onStart = null,
+            startLabel = null,
+            emptyHeadline = directive.headline,
+            emptyBadgeText = directive.badgeText,
+            onExplore = { openSubScreen("explore") },
+            leadInHero = true
+        )
+
+        // "Heute im Detail" (7 Dec 2026, UX slice B2): the secondary blocks live in one calm section
+        // below the fold instead of five competing blocks under the cover.
+        HeuteDetailHeader()
         PersonalisationStrip(mixLabel = personalisationMix)
         // 3 Dec 2026 (Instinct, lane I): opens Dein Deutsch (the field dial) again.
         MeinMixChip(label = "Mein Mix", onClick = { openSubScreen(com.example.ROUTE_PERSONALISATION) })
@@ -219,7 +265,8 @@ fun CoachHomeScreen(
         // renders when there is nothing real to say (no filler, no zero streak).
         HeuteNextStepBlock(
             step = heuteNextStep(
-                resumeAvailable = resumeAvailable,
+                // The cover carries the resume row now, so the next-step line never repeats it.
+                resumeAvailable = false,
                 dueReviewCount = dueReviewCards.size,
                 openMistakeCount = 0,
                 leadMinutes = stageLead?.estimatedMinutes ?: 0
@@ -308,54 +355,6 @@ fun CoachHomeScreen(
                     }
                 }
             }
-        }
-
-        // The route: the lead now lives on the stage above, so this list is
-        // the index of what comes after it.
-        TodayRoute(
-            queue = queue,
-            onStart = null,
-            startLabel = null,
-            emptyHeadline = directive.headline,
-            emptyBadgeText = directive.badgeText,
-            onExplore = { openSubScreen("explore") },
-            leadInHero = true
-        )
-
-        // Session length is the route's decision: how long today's issue runs.
-        if (queue.isNotEmpty()) {
-            Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
-                Text(
-                    text = "WIE LANGE HEUTE?",
-                    style = DsKickerStyle,
-                    color = palette.textSecondary
-                )
-                DurationSegments(
-                    options = durationOptions,
-                    selected = selectedMinutes,
-                    onSelect = { selectedMinutes = it }
-                )
-                if (selectedMinutes != totalMinutes) {
-                    Text(
-                        text = "Pfad ≈ $totalMinutes Min, gewählt: $selectedMinutes Min.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = palette.textSecondary,
-                        modifier = Modifier.testTag("duration_plan_note")
-                    )
-                }
-            }
-        }
-
-        // §6.2 recommendation order: an interrupted session resumes first.
-        if (resumeAvailable) {
-            // 6 Dec 2026 (worker 2): flat violet primary per the reference spec,
-            // the glow button is retired.
-            com.example.ui.ds.AppButton(
-                text = "Unterbrochene Session fortsetzen",
-                onClick = onResumeSession,
-                style = com.example.ui.ds.AppButtonStyle.Primary,
-                tag = "resume_session_btn"
-            )
         }
 
         // Adaptive task preparation states

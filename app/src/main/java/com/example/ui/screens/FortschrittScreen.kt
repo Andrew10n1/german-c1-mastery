@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import com.example.ui.ds.GlassPanel
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.foundation.Canvas
@@ -113,6 +114,9 @@ fun FortschrittScreen(
     accentStyle: AccentStyle = AccentStyle.DEFAULT,
     onOpenRoadmap: () -> Unit = {},
     onOpenTool: (String) -> Unit = {},
+    // 7 Dec 2026 (UX slice B2): today's minutes and the daily goal feed the goal ring in the hero. Optional.
+    minutesToday: Int = 0,
+    dailyGoalMinutes: Int = 0,
     // Audit M2 (3 Dec 2026, Instinct, lane I): back affordance, same DsBackAction
     // row Coach/Sprechen/Üben already use.
     onBack: () -> Unit = {},
@@ -140,6 +144,8 @@ fun FortschrittScreen(
             streakDays = streakDays,
             dailyActivity = dailyActivity,
             learningObservations = learningObservations,
+            minutesToday = minutesToday,
+            dailyGoalMinutes = dailyGoalMinutes,
             title = "Wo du gerade stehst.",
             subtitle = if (proficiencyProfile.validScoredSkillCount == 0)
                 "Noch keine bewerteten Antworten."
@@ -369,26 +375,18 @@ fun FortschrittScreen(
                     // stand behind this skill ("N Belege", the same wording
                     // the card below already used). Rows still sort by the
                     // average (an invisible ordering, not a shown score).
+                    // 7 Dec 2026 (UX slice B2): mastery in words. Each skill shows a label from its real evidence
+                    // (Erste Belege / Im Aufbau / Stabil / Gefestigt, thresholds in masteryLevel) and the evidence
+                    // count. No percentage. Gold marks "Gefestigt" only (semantic highlight).
                     proficiencyProfile.demonstratedCompetencies
                         .sortedByDescending { it.averageScorePercent }
                         .take(5)
                         .forEach { comp ->
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Text(
-                                    text = comp.skill.labelDe,
-                                    style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
-                                    color = palette.textPrimary
-                                )
-                                Text(
-                                    text = "${comp.assessmentCount} Belege",
-                                    style = MaterialTheme.typography.labelMedium,
-                                    color = palette.textSecondary
-                                )
-                            }
+                            MasteryRow(
+                                skillLabel = comp.skill.labelDe,
+                                level = masteryLevel(comp.assessmentCount, comp.averageScorePercent),
+                                evidenceCount = comp.assessmentCount
+                            )
                         }
                 }
             }
@@ -777,49 +775,57 @@ private fun CoverageRatio(label: String, covered: Int, total: Int) {
 
 
 /**
- * "Tageslicht" progress hero (2 Dec 2026, Instinct; UNCOMPILED, not emulator-verified), from the
- * approved p6 Fortschritt mockup: dusk Rothenburg photo (no people), giant streak number,
- * "Tage in Folge", and the last seven days (filled = practiced, from dailyActivity).
- * Today's session status and per-skill coverage are NOT shown yet: no data source feeds them.
+ * Fortschritt hero, editorial (7 Dec 2026, UX slice B2; UNCOMPILED, not emulator-verified). Title block, the
+ * streak numeral (gold from three days in a row, otherwise ivory) beside today's goal ring, the last seven days
+ * as a labelled dot strip (gold = streak day, violet = practised), today's four lights and the 30-day coverage.
+ * One accent: the skill bars are violet, not per-skill hues (owner, 7 Dec 2026). java.time-free: day maths is
+ * local epoch-day based (HeuteEditorial.kt), the app has no desugaring.
  */
 @Composable
 private fun FortschrittHero(
     streakDays: Int,
     dailyActivity: List<DailyActivityEntity>,
     learningObservations: List<LearningObservationEntity>,
+    minutesToday: Int,
+    dailyGoalMinutes: Int,
     title: String,
     subtitle: String
 ) {
     val ivory = com.example.ui.ds.DaylightColors.Ivory
     val hazeState = remember { dev.chrisbanes.haze.HazeState() }
-    val doneToday = remember(learningObservations) {
-        DaylightProgress.doneToday(learningObservations, java.time.LocalDate.now())
+    val todayEpoch = currentLocalEpochDay()
+    val doneToday = remember(learningObservations, todayEpoch) {
+        heuteSkillsDoneToday(learningObservations, todayEpoch)
     }
-    val coverage = remember(learningObservations) {
-        DaylightProgress.coverage30(learningObservations, java.time.LocalDate.now())
+    val coverage = remember(learningObservations, todayEpoch) {
+        heuteCoverage30(learningObservations, todayEpoch)
     }
-    val today = java.time.LocalDate.now()
-    val active = dailyActivity.filter { it.activityCount > 0 }.map { it.epochDay }.toSet()
+    val active = remember(dailyActivity, learningObservations) {
+        heuteActiveEpochDays(dailyActivity, learningObservations)
+    }
+    val practisedToday = todayEpoch in active || minutesToday > 0
+    val week = remember(todayEpoch, active, streakDays, practisedToday) {
+        heuteWeek(rollingWeekEpochDays(todayEpoch), todayEpoch, active, streakDays, practisedToday)
+    }
     val heroSize = with(androidx.compose.ui.platform.LocalDensity.current) {
         (if (androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp < 360) 64 else 72).dp.toSp()
     }
+    val numeralColor = if (fortschrittStreakIsGold(streakDays)) com.example.ui.ds.PaletteB.AchievementGold else ivory
     Column {
-    // 3 Dec 2026 (Instinct, lane I): the title block leads the screen. It used to sit
-    // UNDER the fixed 790dp photo hero, so on small phones (320x640dp) the screen opened
-    // with no heading at all and ScreenCoverageNarrowShotTest.fortschrittNarrow failed.
+    // 3 Dec 2026 (Instinct, lane I): the title block leads the screen so small phones open with a heading.
     Column(
         modifier = Modifier
             .bleedWidth(18.dp)
             .fillMaxWidth()
-            // 6 Dec 2026 (worker 3, rc-5 pass): the rc-2 "dead band" between the subtitle and the
-            // streak numeral was still ~50dp; drop the title block's bottom padding to 8dp.
-            .padding(start = 18.dp, end = 18.dp, top = 20.dp, bottom = 8.dp),
+            .padding(start = 18.dp, end = 18.dp, top = 20.dp, bottom = 8.dp)
+            .editorialEnter(0),
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
         Text(
             text = title,
             style = com.example.ui.ds.daylightSerif(32.sp),
-            color = ivory
+            color = ivory,
+            modifier = Modifier.semantics { heading() }
         )
         Text(
             text = subtitle,
@@ -831,83 +837,48 @@ private fun FortschrittHero(
         modifier = Modifier
             .bleedWidth(18.dp)
     ) {
-        // Haze source kept (glass panels below sample it); the violet glow field is gone (spec 8).
+        // Haze source kept (glass panels below sample it).
         androidx.compose.foundation.layout.Box(Modifier.matchParentSize().haze(hazeState))
         Column(
             modifier = Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(10.dp)
+            verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            // 6 Dec 2026 (worker 3, rc-2 critique): the streak figure and its line are one tight
-            // block; every left edge on this screen lands on the shared 20dp margin (18 here,
-            // plus the 2dp the frame leaves after this hero's full-bleed).
-            Column(
-                modifier = Modifier.padding(start = 18.dp, top = 4.dp),
-                verticalArrangement = Arrangement.spacedBy(2.dp)
-            ) {
-                Text(
-                    text = streakDays.toString(),
-                    // 6 Dec 2026 (worker 3, rc-3 critique): the Bodoni numeral's own leading left a
-                    // ~30dp gap before "Tage in Folge."; rc-5 pass: 0.72em line height pulls it tight.
-                    style = com.example.ui.ds.daylightHero(heroSize).copy(lineHeight = (heroSize.value * 0.72f).sp),
-                    // Gold = the achievement highlight (art direction): a streak of three days or more.
-                    color = if (streakDays >= 3) com.example.ui.ds.PaletteB.AchievementGold else ivory,
-                    maxLines = 1,
-                    softWrap = false
-                )
-                Text(
-                    text = if (streakDays == 1) "Tag in Folge." else "Tage in Folge.",
-                    style = com.example.ui.ds.daylightSerif(22.sp, italic = true),
-                    color = ivory
-                )
-            }
-            // 3 Dec 2026 (lane I): 7 x 38dp + gaps overflowed a 320dp phone by 6dp
-            // and clipped the last day; shrink the dots on narrow screens.
-            val dayDot = minOf(
-                36.dp,
-                ((androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp - 60) / 7).dp
-            )
+            // Streak numeral + goal ring on one line; the numeral and its line stay one tight block.
             androidx.compose.foundation.layout.Row(
-                modifier = Modifier.padding(start = 18.dp),
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                modifier = Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 4.dp).editorialEnter(1),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                for (offset in 6 downTo 0) {
-                    val day = today.minusDays(offset.toLong())
-                    val done = day.toEpochDay() in active
-                    val letter = day.dayOfWeek.getDisplayName(
-                        java.time.format.TextStyle.NARROW, java.util.Locale.GERMAN
-                    ).uppercase()
-                    androidx.compose.foundation.layout.Box(
-                        modifier = Modifier
-                            .size(dayDot)
-                            .semantics(mergeDescendants = true) {
-                                contentDescription = day.dayOfWeek.getDisplayName(
-                                    java.time.format.TextStyle.FULL, java.util.Locale.GERMAN
-                                ) + if (done) ": gelernt" else ": noch offen"
-                            }
-                            .clip(androidx.compose.foundation.shape.CircleShape)
-                            // Audit 2 #25: filled circles, no dashed ghosts. Open = charcoal, today = violet.
-                            // 6 Dec 2026 (Berlin, Instinct, Main ruling): done = Antique Gold
-                            // (PaletteB.AchievementGold) — learned days are the achievement moment
-                            // gold is reserved for; not a selectable accent, violet still governs.
-                            .background(
-                                when {
-                                    offset == 0 -> com.example.ui.ds.PaletteB.AccentVioletLight
-                                    done -> com.example.ui.ds.PaletteB.AchievementGold
-                                    else -> com.example.ui.ds.PaletteB.ElevatedSurface
-                                }
-                            ),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = letter,
-                            style = com.example.ui.ds.DaylightLabel.copy(letterSpacing = 0.sp),
-                            color = if (done || offset == 0) com.example.ui.ds.PaletteB.BgBase else ivory
-                        )
-                    }
+                Column(
+                    modifier = Modifier.weight(1f).testTag("fortschritt_streak_numeral"),
+                    verticalArrangement = Arrangement.spacedBy(2.dp)
+                ) {
+                    Text(
+                        text = streakDays.toString(),
+                        // The Bodoni numeral's own leading left a ~30dp gap before "Tage in Folge.";
+                        // 0.72em line height pulls it tight (rc-5 pass).
+                        style = com.example.ui.ds.daylightHero(heroSize).copy(lineHeight = (heroSize.value * 0.72f).sp),
+                        color = numeralColor,
+                        maxLines = 1,
+                        softWrap = false
+                    )
+                    Text(
+                        text = if (streakDays == 1) "Tag in Folge." else "Tage in Folge.",
+                        style = com.example.ui.ds.daylightSerif(22.sp, italic = true),
+                        color = numeralColor
+                    )
+                }
+                if (dailyGoalMinutes > 0) {
+                    HeuteGoalRing(minutesToday = minutesToday, goalMinutes = dailyGoalMinutes)
                 }
             }
+            HeuteWeekStrip(
+                days = week,
+                dot = 14.dp,
+                modifier = Modifier.padding(horizontal = 18.dp).editorialEnter(2)
+            )
             GlassPanel(
-                modifier = Modifier.padding(start = 18.dp, end = 18.dp).fillMaxWidth(),
+                modifier = Modifier.padding(start = 18.dp, end = 18.dp).fillMaxWidth().editorialEnter(3),
                 contentPadding = 0.dp,
                 surfaceColors = listOf(com.example.ui.ds.PaletteB.CardSurface, com.example.ui.ds.PaletteB.CardSurface)
             ) {
@@ -915,7 +886,7 @@ private fun FortschrittHero(
                     modifier = Modifier.padding(horizontal = 22.dp, vertical = 18.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    androidx.compose.foundation.layout.Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                         Text(
                             text = "HEUTIGE SESSION",
                             style = com.example.ui.ds.DaylightLabel,
@@ -927,14 +898,14 @@ private fun FortschrittHero(
                             color = ivory
                         )
                     }
-                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    androidx.compose.foundation.layout.Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         com.example.ui.ds.DaylightSkill.entries.forEach { skill ->
                             androidx.compose.foundation.layout.Box(
                                 modifier = Modifier
                                     .weight(1f)
                                     .height(5.dp)
                                     .clip(androidx.compose.foundation.shape.RoundedCornerShape(3.dp))
-                                    .background(if (skill in doneToday) skill.color else ivory.copy(alpha = 0.08f))
+                                    .background(if (skill in doneToday) com.example.ui.ds.PaletteB.AccentVioletLight else ivory.copy(alpha = 0.08f))
                             )
                         }
                     }
@@ -946,7 +917,7 @@ private fun FortschrittHero(
                 }
             }
             GlassPanel(
-                modifier = Modifier.padding(start = 18.dp, end = 18.dp, bottom = 12.dp).fillMaxWidth(),
+                modifier = Modifier.padding(start = 18.dp, end = 18.dp, bottom = 12.dp).fillMaxWidth().editorialEnter(4),
                 contentPadding = 0.dp,
                 surfaceColors = listOf(com.example.ui.ds.PaletteB.CardSurface, com.example.ui.ds.PaletteB.CardSurface)
             ) {
@@ -955,17 +926,16 @@ private fun FortschrittHero(
                     verticalArrangement = Arrangement.spacedBy(11.dp)
                 ) {
                     Text(
-                        text = "ABDECKUNG DER FERTIGKEITEN \u00b7 LETZTE 30 TAGE",
-                        // 6 Dec 2026 (worker 2, owner audit): the empty track was BorderStroke
-                        // (#2E3366), which read as a FILLED bar at 0%; tracks are now the spec's
-                        // 8% hairline, so the bar only reads where real coverage exists.
+                        text = "ABDECKUNG DER FERTIGKEITEN · LETZTE 30 TAGE",
+                        // 6 Dec 2026 (worker 2, owner audit): tracks are the spec's 8% hairline, so a bar only
+                        // reads where real coverage exists.
                         style = com.example.ui.ds.DaylightLabel,
                         color = ivory.copy(alpha = 0.75f)
                     )
                     com.example.ui.ds.DaylightSkill.entries.forEach { skill ->
                         val share = coverage[skill] ?: 0f
                         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                            androidx.compose.foundation.layout.Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                                 Text(
                                     text = skill.labelDe,
                                     style = com.example.ui.ds.DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 17.sp, lineHeight = 22.sp),
@@ -990,7 +960,7 @@ private fun FortschrittHero(
                                     modifier = Modifier
                                         .fillMaxWidth(share.coerceIn(0f, 1f))
                                         .height(5.dp)
-                                        .background(skill.color)
+                                        .background(com.example.ui.ds.PaletteB.AccentVioletLight)
                                 )
                             }
                         }
@@ -1002,3 +972,45 @@ private fun FortschrittHero(
     }
 }
 
+
+/** One mastery row: skill, evidence-based label, three pips (gold only when "Gefestigt"), evidence count. */
+@Composable
+private fun MasteryRow(skillLabel: String, level: MasteryLevel, evidenceCount: Int) {
+    val palette = LocalVibePalette.current
+    val secure = level == MasteryLevel.SECURE
+    val pipOn = if (secure) com.example.ui.ds.PaletteB.AchievementGold else com.example.ui.ds.PaletteB.AccentVioletLight
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 44.dp)
+            .semantics(mergeDescendants = true) {
+                contentDescription = "$skillLabel: ${level.labelDe}, $evidenceCount Belege"
+            }
+            .testTag("fortschritt_mastery_row"),
+        horizontalArrangement = Arrangement.spacedBy(DsSpace.md),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(
+                text = skillLabel,
+                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
+                color = palette.textPrimary
+            )
+            Text(
+                text = "${level.labelDe} \u00b7 $evidenceCount Belege",
+                style = MaterialTheme.typography.labelMedium,
+                color = if (secure) com.example.ui.ds.PaletteB.AchievementGold else palette.textSecondary
+            )
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+            for (i in 0 until 3) {
+                androidx.compose.foundation.layout.Box(
+                    modifier = Modifier
+                        .size(width = 18.dp, height = 5.dp)
+                        .clip(RoundedCornerShape(3.dp))
+                        .background(if (i < level.pips) pipOn else androidx.compose.ui.graphics.Color.White.copy(alpha = 0.14f))
+                )
+            }
+        }
+    }
+}

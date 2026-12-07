@@ -226,7 +226,9 @@ fun GermanC1AppRoot(
             onStart = {
                 welcomePreferences.edit().putBoolean("welcome_completed", true).apply()
                 hasCompletedWelcome = true
-            }
+            },
+            // 7 Dec 2026 (UX slice B8): the optional goal card persists through the same path the Profil goal knob uses.
+            onGoalChosen = viewModel::setDailyGoal
         )
         return
     }
@@ -504,6 +506,7 @@ fun GermanC1AppRoot(
                         val accentStyle by viewModel.accentStyle.collectAsStateWithLifecycle()
                         val learningObservations by viewModel.learningObservations.collectAsStateWithLifecycle()
                         val storyArcStates by viewModel.storyArcStates.collectAsStateWithLifecycle()
+                        val heuteDailyActivity by viewModel.dailyActivity.collectAsStateWithLifecycle()
                         // Master spec §41: no mandatory first-run wizard or placement
                         // barrier. Start at Heute; personalization progresses from learner
                         // evidence and remains available through the app.
@@ -524,7 +527,8 @@ fun GermanC1AppRoot(
                                 }
                             },
                             onOpenProfile = { openSubScreen(ROUTE_PROFILE) },
-                            storyArcs = storyArcStates
+                            storyArcs = storyArcStates,
+                            dailyActivity = heuteDailyActivity
                         )
                     }
 
@@ -928,6 +932,8 @@ fun GermanC1AppRoot(
                             accentStyle = accentStyle,
                             onOpenRoadmap = { openSubScreen(ROUTE_ROADMAP) },
                             onOpenTool = { route -> openSubScreen(route) },
+                            minutesToday = state.minutesToday,
+                            dailyGoalMinutes = state.dailyGoalMinutes,
                             onBack = { popOrGoHome() },
                         )
                     }

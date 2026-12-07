@@ -110,7 +110,8 @@ class RedesignShotTest : BeatShotTestBase() {
         // 2 Dec 2026 (redesign): the journey path (today_path_*) was removed
         // from home by design; the duration segments are the path decision now.
         compose.onNodeWithTag("start_session_btn").assertIsDisplayed()
-        compose.onNodeWithTag("duration_25").assertExists()
+        // 7 Dec 2026 (UX slice B2): the chooser lives in a bottom sheet now; the cover carries its trigger chip.
+        compose.onNodeWithTag("heute_duration_chip").assertExists()
         shot("redesign_home_path_in_progress")
     }
 
