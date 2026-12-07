@@ -1,0 +1,213 @@
+package com.example.ui.screens
+
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.assertContentDescriptionEquals
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performSemanticsAction
+import com.example.data.local.DailyActivityEntity
+import com.example.domain.engine.ProficiencyProfileSnapshot
+import com.example.ui.theme.GermanC1Theme
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+/**
+ * Semantics of the editorial Heute cover, the Fortschritt rhythm chart and the Welcome goal card
+ * (7 Dec 2026, UX slice B2/B8). Frozen clock: the entrance animations are stepped by hand. Clicks go through
+ * the semantics action so they do not depend on the node being inside the test window.
+ */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
+class HeuteCoverSemanticsTest {
+    @get:Rule
+    val compose = createAndroidComposeRule<ComponentActivity>()
+
+    @Before
+    fun freezeClock() {
+        // AmbientVibeBackdrop (inside DsScreen) pumps an infinite transition; step time by hand.
+        compose.mainClock.autoAdvance = false
+    }
+
+    private fun step(ms: Long = 1000) {
+        compose.mainClock.advanceTimeBy(ms)
+        compose.waitForIdle()
+    }
+
+    private fun click(tag: String) {
+        compose.onNodeWithTag(tag).performSemanticsAction(SemanticsActions.OnClick)
+        step(600)
+    }
+
+    private fun showHeute(
+        queueEmpty: Boolean = false,
+        resume: Boolean = false,
+        onStart: (Int) -> Unit = {},
+        onResume: () -> Unit = {},
+        onProfile: () -> Unit = {},
+        opened: MutableList<String> = mutableListOf()
+    ) {
+        val queue = if (queueEmpty) emptyList() else listOf(ExamStageTestState.leadBeat())
+        compose.setContent {
+            GermanC1Theme {
+                CoachHomeScreen(
+                    openSubScreen = { opened.add(it) },
+                    controlState = ExamStageTestState.controlState(queue, minutesToday = 10, goalMinutes = 25),
+                    learningObservations = emptyList(),
+                    onStartSession = onStart,
+                    onOpenProfile = onProfile,
+                    resumeAvailable = resume,
+                    onResumeSession = onResume
+                )
+            }
+        }
+        step()
+    }
+
+    @Test
+    fun durationSheetOpensFromTheChipChangesTheCtaAndCloses() {
+        val started = mutableListOf<Int>()
+        showHeute(onStart = { started.add(it) })
+
+        // First viewport is calm: the chooser is not on the page, only its trigger.
+        compose.onNodeWithTag("heute_duration_sheet").assertDoesNotExist()
+        compose.onNodeWithTag("duration_35").assertDoesNotExist()
+        compose.onNodeWithText("Jetzt eintauchen · 25 Min", substring = true).assertExists()
+
+        click("heute_duration_chip")
+        compose.onNodeWithTag("heute_duration_sheet").assertExists()
+        compose.onNodeWithTag("duration_35").assertExists()
+
+        click("duration_35")
+        // The plan says 25, the learner chose 35: the honest note appears in the sheet.
+        compose.onNodeWithTag("duration_plan_note").assertExists()
+        compose.onNodeWithText("Jetzt eintauchen · 35 Min", substring = true).assertExists()
+
+        click("heute_duration_done")
+        compose.onNodeWithTag("heute_duration_sheet").assertDoesNotExist()
+
+        compose.onNodeWithTag("start_session_btn").performSemanticsAction(SemanticsActions.OnClick)
+        compose.runOnIdle { assertEquals(listOf(35), started) }
+    }
+
+    @Test
+    fun emptyQueueHasNoDurationChip() {
+        showHeute(queueEmpty = true)
+        compose.onNodeWithTag("heute_duration_chip").assertDoesNotExist()
+        compose.onNodeWithText("Geschichte entdecken").assertExists()
+    }
+
+    @Test
+    fun profilAndFortschrittAreReachableFromTheCover() {
+        var profile = 0
+        val opened = mutableListOf<String>()
+        showHeute(onProfile = { profile++ }, opened = opened)
+
+        click("heute_action_profil")
+        click("heute_action_fortschritt")
+        compose.runOnIdle {
+            assertEquals(1, profile)
+            assertTrue(opened.toString(), opened.contains(com.example.ROUTE_FORTSCHRITT))
+        }
+    }
+
+    @Test
+    fun noResumeRowWithoutAnInterruptedSession() {
+        showHeute(resume = false)
+        compose.onNodeWithTag("resume_session_btn").assertDoesNotExist()
+    }
+
+    @Test
+    fun resumeRowAppearsForAnInterruptedSessionAndResumes() {
+        var resumed = 0
+        showHeute(resume = true, onResume = { resumed++ })
+        compose.onNodeWithTag("resume_session_btn").assertExists()
+        click("resume_session_btn")
+        compose.runOnIdle { assertEquals(1, resumed) }
+    }
+
+    @Test
+    fun goalRingAndWeekStripLiveOnTheCoverWithSpokenDescriptions() {
+        showHeute()
+        compose.onNodeWithTag("heute_goal_ring")
+            .assertContentDescriptionEquals("Tagesziel: 10 von 25 Minuten")
+        compose.onNodeWithTag("heute_week_strip").assertExists()
+        // 10 of 25 minutes is not "reached": no claim of success anywhere on the cover.
+        compose.onNodeWithText("geschafft", substring = true).assertDoesNotExist()
+    }
+
+    @Test
+    fun fortschrittShowsTheWeeklyRhythmChartWithRealDays() {
+        val today = currentLocalEpochDay()
+        compose.setContent {
+            GermanC1Theme {
+                FortschrittScreen(
+                    proficiencyProfile = ProficiencyProfileSnapshot(
+                        demonstratedCompetencies = emptyList(),
+                        retiredErrorPatterns = emptyList(),
+                        remainingWeaknesses = emptyList(),
+                        validScoredSkillCount = 0,
+                        generatedAt = 0L
+                    ),
+                    streakDays = 3,
+                    dailyActivity = listOf(
+                        DailyActivityEntity(today, activityCount = 4, lastActivityAt = 0L),
+                        DailyActivityEntity(today - 1, activityCount = 2, lastActivityAt = 0L),
+                        DailyActivityEntity(today - 2, activityCount = 1, lastActivityAt = 0L)
+                    ),
+                    minutesToday = 12,
+                    dailyGoalMinutes = 20
+                )
+            }
+        }
+        step()
+        compose.onNodeWithTag("fortschritt_streak_numeral").assertExists()
+        compose.onNodeWithTag("heute_goal_ring").assertContentDescriptionEquals("Tagesziel: 12 von 20 Minuten")
+        compose.onNodeWithTag("fortschritt_rhythm_chart").assertExists()
+        // Werkzeuge tiles keep their section header.
+        compose.onNodeWithText("Werkzeuge").assertExists()
+    }
+
+    @Test
+    fun welcomeGoalIsOptionalAndPersistsOnlyWhenChosen() {
+        val goals = mutableListOf<Int>()
+        var starts = 0
+        compose.setContent {
+            GermanC1Theme {
+                SonareWelcomeScreen(onStart = { starts++ }, onGoalChosen = { goals.add(it) })
+            }
+        }
+        step()
+        compose.onNodeWithText("SPRACHEN FÜR DAS ECHTE LEBEN").assertExists()
+        compose.onNodeWithTag("welcome_goal_card").assertExists()
+
+        // Nothing chosen: start without a goal call.
+        compose.onNodeWithTag("sonare_welcome_start").performSemanticsAction(SemanticsActions.OnClick)
+        compose.runOnIdle { assertEquals(1, starts); assertTrue(goals.isEmpty()) }
+
+        // Choose 20, then change to 30: only the last choice is reported, once, before onStart.
+        compose.onNodeWithTag("welcome_goal_20").performSemanticsAction(SemanticsActions.OnClick)
+        step(300)
+        compose.onNodeWithTag("welcome_goal_20").assertIsSelected()
+        compose.onNodeWithTag("welcome_goal_30").performSemanticsAction(SemanticsActions.OnClick)
+        step(300)
+        compose.onNodeWithTag("sonare_welcome_start").performSemanticsAction(SemanticsActions.OnClick)
+        compose.runOnIdle { assertEquals(2, starts); assertEquals(listOf(30), goals) }
+    }
+
+    @Test
+    fun welcomeWithoutAGoalCallbackShowsNoGoalCard() {
+        compose.setContent { GermanC1Theme { SonareWelcomeScreen(onStart = {}) } }
+        step()
+        compose.onNodeWithTag("welcome_goal_card").assertDoesNotExist()
+        compose.onNodeWithTag("sonare_welcome_start").assertExists()
+    }
+}

@@ -89,7 +89,8 @@ abstract class RealContentBase : BeatShotTestBase() {
         // ("goal progress lives in Fortschritt"). The redesign's home surface:
         // cover CTA + duration choice.
         compose.onNodeWithTag("start_session_btn").assertIsDisplayed()
-        compose.onNodeWithTag("duration_25").assertExists()
+        // 7 Dec 2026 (UX slice B2): the chooser lives in a bottom sheet now; the cover carries its trigger chip.
+        compose.onNodeWithTag("heute_duration_chip").assertExists()
         shot("redesign_home_real_$tag")
     }
 

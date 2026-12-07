@@ -22,6 +22,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -33,11 +37,11 @@ import com.example.ui.ds.DsCard
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsSectionHeader
 import com.example.ui.ds.DsSpace
+import com.example.ui.ds.PaletteB
 import com.example.ui.ds.accentFor
 import com.example.ui.theme.LocalVibePalette
 import kotlinx.coroutines.delay
 import java.text.SimpleDateFormat
-import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 
@@ -58,81 +62,122 @@ import java.util.Locale
  * change.
  */
 
-private fun zeroedLocalCalendar(): Calendar = Calendar.getInstance().apply {
-    set(Calendar.HOUR_OF_DAY, 0)
-    set(Calendar.MINUTE, 0)
-    set(Calendar.SECOND, 0)
-    set(Calendar.MILLISECOND, 0)
-}
-
 private val tnumLabel
     @Composable get() = MaterialTheme.typography.labelSmall.copy(fontFeatureSettings = "tnum")
 
+/**
+ * Weekly rhythm chart (7 Dec 2026, UX slice B2/Fortschritt; UNCOMPILED, not emulator-verified).
+ * Seven labelled columns, oldest left, today right. Bar height = recorded activities that day, relative to the
+ * busiest day of the week; gold = a day of the current streak (semantic highlight), violet = practised,
+ * a hairline stub = nothing recorded, an outlined stub = today, still open. Replaces the 14dp dot row, whose
+ * "today" anchor was also off by a day in zones east of UTC (local midnight divided by 24 h); the day maths now
+ * uses the controller's local epoch-day convention (HeuteEditorial.currentLocalEpochDay).
+ */
 @Composable
 fun StreakCalendarCard(
     streakDays: Int,
     dailyActivity: List<DailyActivityEntity>
 ) {
     val palette = LocalVibePalette.current
-    val accent = com.example.ui.ds.HubAccent.Coach.glow
-    val activeDays = remember(dailyActivity) {
-        dailyActivity.filter { it.activityCount > 0 }.map { it.epochDay }.toSet()
-    }
-    // API-24-safe date math (no java.time/desugaring): local-midnight
-    // "epoch days" are used consistently for today and activity keys.
-    // N-A-05: a keyless remember froze this value for the whole process, so a
-    // screen left open past midnight kept yesterday's "today" dot. The ticker
-    // wakes at the next local midnight and refreshes the anchor.
-    var todayMidnightMillis by remember { mutableLongStateOf(zeroedLocalCalendar().timeInMillis) }
+    // N-A-05: a keyless remember froze "today" for the whole process, so a screen left open past midnight kept
+    // yesterday's anchor. The ticker wakes shortly after the next local midnight and refreshes it.
+    var todayEpochDay by remember { mutableLongStateOf(currentLocalEpochDay()) }
     LaunchedEffect(Unit) {
         while (true) {
-            val nextMidnight = zeroedLocalCalendar()
-                .apply { add(Calendar.DAY_OF_YEAR, 1) }
-                .timeInMillis
-            delay((nextMidnight - System.currentTimeMillis()).coerceAtLeast(60_000L))
-            todayMidnightMillis = zeroedLocalCalendar().timeInMillis
+            val now = System.currentTimeMillis()
+            val local = now + java.util.TimeZone.getDefault().getOffset(now)
+            val untilMidnight = DAY_MILLIS - Math.floorMod(local, DAY_MILLIS)
+            delay((untilMidnight + 1_000L).coerceAtLeast(60_000L))
+            todayEpochDay = currentLocalEpochDay()
         }
     }
-    val todayEpochDay = remember(todayMidnightMillis) { todayMidnightMillis / DAY_MS }
-    // Last 7 days, oldest first; today is the last dot. A streak count is a
-    // subordinate fact here, never a headline number (29 Nov 2026, W1).
-    val activeLast7 = remember(activeDays, todayEpochDay) {
-        (6 downTo 0).map { back -> activeDays.contains(todayEpochDay - back) }
+    val counts = remember(dailyActivity) {
+        dailyActivity.filter { it.activityCount > 0 }.associate { it.epochDay to it.activityCount }
     }
-    val activeCount = activeLast7.count { it }
+    val days = remember(counts, todayEpochDay, streakDays) {
+        heuteWeek(
+            epochDays = rollingWeekEpochDays(todayEpochDay),
+            today = todayEpochDay,
+            activeEpochDays = counts.keys,
+            streakDays = streakDays,
+            practisedToday = todayEpochDay in counts.keys
+        )
+    }
+    val maxCount = days.maxOfOrNull { counts[it.epochDay] ?: 0 } ?: 0
+    val activeCount = days.count { (counts[it.epochDay] ?: 0) > 0 }
+    val barArea = 76.dp
 
     com.example.ui.ds.GlassPanel {
         DsSectionHeader(title = "Dein Rhythmus")
+        Text(
+            text = "$activeCount von 7 Tagen aktiv" +
+                if (streakDays > 0) " · ${if (streakDays == 1) "1 Tag" else "$streakDays Tage"} in Folge" else "",
+            style = tnumLabel.copy(fontSize = 14.sp, lineHeight = 20.sp),
+            color = palette.textSecondary
+        )
         Row(
-            horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
-            verticalAlignment = Alignment.CenterVertically
+            modifier = Modifier
+                .fillMaxWidth()
+                .clearAndSetSemantics { contentDescription = heuteWeekDescription(days) }
+                .testTag("fortschritt_rhythm_chart"),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.Bottom
         ) {
-            activeLast7.forEachIndexed { index, active ->
-                val isToday = index == activeLast7.lastIndex
-                val borderColor = when {
-                    active -> accent
-                    isToday -> accent
-                    else -> palette.textSecondary.copy(alpha = 0.4f)
+            days.forEach { day ->
+                val count = counts[day.epochDay] ?: 0
+                val fraction = rhythmBarFraction(count, maxCount)
+                Column(
+                    modifier = Modifier.weight(1f),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Box(
+                        modifier = Modifier.fillMaxWidth().height(barArea),
+                        contentAlignment = Alignment.BottomCenter
+                    ) {
+                        val barColor = when (day.state) {
+                            WeekDayState.STREAK -> PaletteB.AchievementGold
+                            WeekDayState.ACTIVE -> PaletteB.AccentVioletLight
+                            else -> Color.White.copy(alpha = 0.14f)
+                        }
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(if (count > 0) barArea * fraction else 4.dp)
+                                .clip(RoundedCornerShape(topStart = 6.dp, topEnd = 6.dp, bottomStart = 2.dp, bottomEnd = 2.dp))
+                                .background(barColor)
+                                .then(
+                                    if (day.state == WeekDayState.PENDING_TODAY) {
+                                        Modifier.border(
+                                            1.5.dp,
+                                            PaletteB.AccentVioletLight,
+                                            RoundedCornerShape(topStart = 6.dp, topEnd = 6.dp, bottomStart = 2.dp, bottomEnd = 2.dp)
+                                        )
+                                    } else {
+                                        Modifier
+                                    }
+                                )
+                        )
+                    }
+                    Text(
+                        text = day.label,
+                        style = tnumLabel.copy(
+                            fontSize = 12.sp,
+                            fontWeight = if (day.isToday) FontWeight.Bold else FontWeight.Medium
+                        ),
+                        color = if (day.isToday) palette.textPrimary else palette.textSecondary,
+                        maxLines = 1
+                    )
                 }
-                Box(
-                    modifier = Modifier
-                        .size(if (isToday) 18.dp else 14.dp)
-                        .clip(androidx.compose.foundation.shape.CircleShape)
-                        .background(if (active) accent else androidx.compose.ui.graphics.Color.White.copy(alpha = 0.14f))
-                        .border(if (isToday) 2.dp else 0.dp, borderColor, androidx.compose.foundation.shape.CircleShape)
-                )
             }
-            Text(
-                text = "$activeCount von 7 Tagen aktiv" +
-                    if (streakDays > 0) " · $streakDays Tage in Folge" else "",
-                style = tnumLabel,
-                color = palette.textSecondary
-            )
         }
+        Text(
+            text = "Höhe = Aktivitäten pro Tag. Gold: Tage deiner aktuellen Serie.",
+            style = tnumLabel.copy(fontSize = 12.sp),
+            color = palette.textSecondary
+        )
     }
 }
-
-private const val DAY_MS = 86_400_000L
 
 @Composable
 fun ProficiencyTrendCard(
