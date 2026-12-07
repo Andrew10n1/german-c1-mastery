@@ -150,3 +150,15 @@ All live in `ui-components/.../ds/` and take colours, radii and type from the to
 - `SonareDropCapText(text, modifier, style = SonareType.readingMd, color, initialColor)` and the pure
   `sonareDropCapText(text, SpanStyle)` / `dropCapIndex(text)`: a raised initial (2.1x, Instrument Serif),
   not a wrapped multi-line drop cap (that needs custom layout and a device to verify).
+
+## 7. Shared states: `StateBlock`
+
+`StateBlock(variant, modifier, title, body, icon, label = "Lädt …", skeleton = false, actionText, onAction,
+onRetry, retryText = "Erneut versuchen", tag = "state_block")` with `StateBlockVariant { Loading, Empty,
+Error }`. Fills its parent, centres, and scrolls (large fonts, landscape). Loading = spinner + label, or
+`skeleton = true` for three skeleton cards (the whole block is announced as `label`). Empty = icon, title
+("Noch nichts hier"), optional body and one secondary action. Error = icon, title ("Das hat nicht
+geklappt"), body ("Prüfe deine Verbindung und versuche es noch einmal.") and a primary retry button when
+`onRetry` is set. Rule: Error for a failed load (always offer retry), Empty for a load that succeeded with
+nothing in it; never show one as the other. Tags: `tag`, `${tag}_title|_body|_label|_retry|_action|_progress|_skeleton`.
+`ImmersiveStateScreen` and `ImmersiveLoading` stay as they are for the story screens.
