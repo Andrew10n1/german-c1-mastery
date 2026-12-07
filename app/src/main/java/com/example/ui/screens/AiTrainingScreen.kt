@@ -284,7 +284,7 @@ fun AiTrainingScreen(
                     Column(Modifier.weight(1f)) {
                         Text("KI-TRAINING", style = DaylightLabel, color = ac.glow)
                         Spacer(Modifier.height(4.dp))
-                        Text("Trainiere deine Fehler.", style = daylightSerif(30.sp).copy(fontWeight = FontWeight.Black, lineHeight = 33.sp), color = Color.White)
+                        Text("Trainiere deine Fehler.", style = daylightSerif(30.sp).copy(lineHeight = 33.sp), color = Color.White)
                     }
                     SkillScene(SceneKind.Ki, ac, Modifier.size(92.dp))
                 }

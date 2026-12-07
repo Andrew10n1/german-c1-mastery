@@ -790,12 +790,15 @@ fun ArticleReaderOverlay(
         "grotesk" -> SpaceGroteskFamily
         else -> SpectralReadingFamily
     }
+    // Jakarta/Grotesk ship a Regular cut only (A6): never synthesise faux bold for them.
     val readerTitleStyle = titleStyle.copy(
         fontFamily = readerFamily,
+        fontSynthesis = androidx.compose.ui.text.font.FontSynthesis.None,
         lineHeight = titleStyle.lineHeight * readerLineHeight
     )
     val readerBodyStyle = bodyStyle.copy(
         fontFamily = readerFamily,
+        fontSynthesis = androidx.compose.ui.text.font.FontSynthesis.None,
         lineHeight = bodyStyle.lineHeight * readerLineHeight
     )
     // Contextual drawer (§3.4): analysis beside the text, pulled out when

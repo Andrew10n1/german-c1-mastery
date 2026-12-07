@@ -3,7 +3,10 @@
 ## Fonts (SIL Open Font License 1.1, free to bundle)
 - Bodoni Moda (Italic, instance wght 600 opsz 14): https://fonts.google.com/specimen/Bodoni+Moda
 - Instrument Serif (Regular, Italic): https://fonts.google.com/specimen/Instrument+Serif
-- Inter (Medium, SemiBold, Bold, instance opsz 14): https://fonts.google.com/specimen/Inter
+- Inter 4.0 (Regular, Medium, SemiBold, Bold, instance opsz 14): https://fonts.google.com/specimen/Inter
+  `inter_regular.ttf` (A6, 7 Dec 2026) is Inter_400Regular.ttf from the npm package `@expo-google-fonts/inter` 0.4.2
+  (OFL 1.1, identical fc-query fontversion 262210 as the other three cuts as the other three cuts; Copyright 2020 The Inter Project Authors,
+  https://github.com/rsms/inter). Verified with `fc-query`: family Inter, style Regular, weight 80, not variable.
 
 ## Photographs (Pexels licence: free for commercial use, no attribution required)
 Licence text: https://www.pexels.com/license/
