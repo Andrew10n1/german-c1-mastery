@@ -21,11 +21,13 @@ import androidx.compose.ui.composed
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -161,4 +163,15 @@ internal fun Modifier.sbePress(
             role = role,
             onClick = onClick
         )
+}
+
+/** Lets a child ignore its parent's horizontal padding (full-bleed header photo). */
+internal fun Modifier.sbeBleed(pad: Dp): Modifier = this.layout { measurable, constraints ->
+    val extra = pad.roundToPx() * 2
+    val wide = constraints.copy(
+        minWidth = constraints.maxWidth + extra,
+        maxWidth = constraints.maxWidth + extra
+    )
+    val placeable = measurable.measure(wide)
+    layout(constraints.maxWidth, placeable.height) { placeable.place(-pad.roundToPx(), 0) }
 }

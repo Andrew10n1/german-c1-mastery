@@ -213,6 +213,14 @@ fun ExploreScreen(
     // SUCHE (2 Dec 2026): free-text filter over title, source and topic labels.
     var searchOpen by rememberSaveable { mutableStateOf(false) }
     var searchQuery by rememberSaveable { mutableStateOf("") }
+    // The Filter button opens one sheet (Thema, Quelle, Niveau, Dauer) instead of three chip rows.
+    var filterSheetOpen by rememberSaveable { mutableStateOf(false) }
+    // Entrance stagger plays once per visit; cards that scroll in later appear instantly.
+    var entered by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        kotlinx.coroutines.delay(900)
+        entered = true
+    }
     // In-app study card for video/podcast/reference sources: the curated German
     // description is tappable (translate + save word) without inventing a transcript.
     var studyResource by remember { mutableStateOf<GermanLearningResource?>(null) }
@@ -338,68 +346,25 @@ fun ExploreScreen(
                     if (searchOpen) {
                         ExploreSearchField(query = searchQuery, onQuery = { searchQuery = it })
                     }
-                    // Primary level: the format tabs lead; topic and the secondary filters sit under them.
-                    LazyRow(
-                        modifier = Modifier.fillMaxWidth().fadeEndEdge().testTag("explore_section_index"),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        items(
-                            count = ExploreTab.entries.size,
-                            key = { index -> "tab:${ExploreTab.entries[index].name}" }
-                        ) { index ->
-                            val tab = ExploreTab.entries[index]
-                            // One chip system for both Entdecken rows, no outline ghosts (3 Dec 2026, Instinct).
-                            ExploreFilterChip(
-                                label = tab.label,
-                                selected = selectedTab == tab,
-                                onClick = { selectedTab = tab }
-                            )
+                    // One primary control: the format tabs (a single scrolling row of text tabs).
+                    ExploreTabRow(selected = selectedTab, onSelect = { selectedTab = it })
+                    // Everything else (Thema, Quelle, Niveau, Dauer) sits behind one Filter button;
+                    // active filters show as removable chips under it.
+                    ExploreFilterBar(
+                        activeCount = exploreActiveFilterCount(
+                            selectedTopic, selectedSource, selectedDifficulty, selectedDuration
+                        ),
+                        resultCount = resources.size,
+                        onOpenFilters = { filterSheetOpen = true },
+                        activeChips = buildList<Pair<String, () -> Unit>> {
+                            selectedTopic?.let { add(sourceTagLabelDe(it) to { selectedTopic = null }) }
+                            selectedSource?.let { add(it to { selectedSource = null }) }
+                            selectedDifficulty?.let { add(it.label to { selectedDifficulty = null }) }
+                            selectedDuration?.let { add(it.label to { selectedDuration = null }) }
                         }
-                    }
-                    // Hairline under the section index: navigation ends here,
-                    // content begins below.
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(1.dp)
-                            .background(palette.textPrimary.copy(alpha = 0.08f))
                     )
-                    Spacer(Modifier.height(4.dp))
-                    ExploreTopicStrip(
-                        topics = allResources.flatMap { it.sourceTags }.distinct().sorted()
-                            .map { it to sourceTagLabelDe(it) },
-                        selected = selectedTopic,
-                        onPick = { tag -> selectedTopic = if (selectedTopic == tag) null else tag }
-                    )
-                    ExploreFilterBlock(
-                        topicLabel = selectedTopic?.let { sourceTagLabelDe(it) },
-                        onClearTopic = { selectedTopic = null },
-                        sources = allResources.map { it.sourceName }.filter { it.isNotBlank() }.distinct().sorted(),
-                        selectedSource = selectedSource,
-                        onPickSource = { selectedSource = it },
-                        difficulty = selectedDifficulty,
-                        onPickDifficulty = { selectedDifficulty = it },
-                        duration = selectedDuration,
-                        onPickDuration = { selectedDuration = it }
-                    )
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
-                    ) {
-                        // Audit 2 #7 (3 Dec 2026, lane I): charcoal chip, ivory text; no gold outline.
-                        Text(
-                            text = if (resources.size == 1) "1 Ressource" else "${resources.size} Ressourcen",
-                            style = MaterialTheme.typography.labelLarge,
-                            color = com.example.ui.ds.DaylightColors.Ivory,
-                            modifier = Modifier
-                                .clip(androidx.compose.foundation.shape.RoundedCornerShape(12.dp))
-                                .background(com.example.ui.ds.PaletteB.ElevatedSurface)
-                                .padding(horizontal = 14.dp, vertical = 8.dp)
-                        )
-                        // 2 Dec 2026: feed failures are never shown on the main screen. Curated
-                        // content simply stays; the global offline banner covers true offline.
-                    }
+                    // 2 Dec 2026: feed failures are never shown on the main screen. Curated
+                    // content simply stays; the global offline banner covers true offline.
                 }
             }
 
@@ -419,8 +384,10 @@ fun ExploreScreen(
                         onToggleSave = { onToggleSave(featuredResource) },
                         completed = featuredResource.url in completedUrls,
                         onToggleCompleted = { onToggleCompleted(featuredResource) },
-                        height = 206.dp,
-                        titleSize = 26.sp,
+                        height = 288.dp,
+                        titleSize = 32.sp,
+                        summaryLines = 2,
+                        enterIndex = if (entered) null else 1,
                         modifier = Modifier.fillMaxWidth()
                     )
                 }
@@ -452,8 +419,9 @@ fun ExploreScreen(
                                 saved = isSaved(videoStory),
                                 onOpen = { openResource(videoStory) },
                                 onToggleSave = { onToggleSave(videoStory) },
-                                height = 206.dp,
+                                height = 224.dp,
                                 titleSize = 22.sp,
+                                enterIndex = if (entered) null else 2,
                                 modifier = Modifier.weight(1f)
                             )
                         }
@@ -464,8 +432,9 @@ fun ExploreScreen(
                                 saved = isSaved(podcastStory),
                                 onOpen = { openResource(podcastStory) },
                                 onToggleSave = { onToggleSave(podcastStory) },
-                                height = 206.dp,
+                                height = 224.dp,
                                 titleSize = 22.sp,
+                                enterIndex = if (entered) null else 3,
                                 modifier = Modifier.weight(1f)
                             )
                         }
@@ -525,7 +494,7 @@ fun ExploreScreen(
                     onToggleSave = { onToggleSave(resource) },
                     completed = resource.url in completedUrls,
                     onToggleCompleted = { onToggleCompleted(resource) },
-                    height = 206.dp,
+                    height = 216.dp,
                     titleSize = 26.sp,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -687,6 +656,36 @@ fun ExploreScreen(
             },
             onDismiss = { audioSheetResource = null }
         )
+    }
+
+    // Filter sheet: Thema, Quelle, Niveau and Dauer in one place, applied live.
+    if (filterSheetOpen) {
+        com.example.ui.ds.ImmersiveModalSheet(
+            title = "Filter",
+            onDismiss = { filterSheetOpen = false },
+            tag = "explore_filter_sheet"
+        ) {
+            ExploreFilterSheetBody(
+                topics = allResources.flatMap { it.sourceTags }.distinct().sorted()
+                    .map { it to sourceTagLabelDe(it) },
+                selectedTopic = selectedTopic,
+                onPickTopic = { selectedTopic = it },
+                sources = allResources.map { it.sourceName }.filter { it.isNotBlank() }.distinct().sorted(),
+                selectedSource = selectedSource,
+                onPickSource = { selectedSource = it },
+                difficulty = selectedDifficulty,
+                onPickDifficulty = { selectedDifficulty = it },
+                duration = selectedDuration,
+                onPickDuration = { selectedDuration = it },
+                onReset = {
+                    selectedTopic = null
+                    selectedSource = null
+                    selectedDifficulty = null
+                    selectedDuration = null
+                },
+                onDone = { filterSheetOpen = false }
+            )
+        }
     }
 }
 

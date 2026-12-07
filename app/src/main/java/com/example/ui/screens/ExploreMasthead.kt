@@ -2,47 +2,39 @@ package com.example.ui.screens
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.foundation.border
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.R
-import com.example.ui.ds.DaylightColors
-import com.example.ui.ds.DaylightLabel
-import com.example.ui.ds.daylightHero
-import com.example.ui.theme.LocalVibePalette
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.selected
+import com.example.ui.components.ThemeIcon
+import com.example.ui.ds.DaylightPlaces
+import com.example.ui.ds.daylightSerif
+import com.example.ui.icons.AppIcon
 
 /**
- * Entdecken masthead (30 Nov 2026, Instinct; UNVERIFIED until a build
- * installs): a full-bleed photographic opening and a strip of photographic
- * topic worlds built from the real source tags of the current feed. Filtering
- * stays in ExploreScreen; this file only presents and reports taps.
+ * Entdecken masthead (7 Dec 2026, editorial pass): a photograph that fades into the canvas, a
+ * kicker, a serif headline and a 48dp search button. No hard-coded status-bar offset (the
+ * Scaffold already insets) and no photo grading layers (plain image plus one scrim).
+ * Filtering lives in ExploreScreen; this file only presents and reports taps.
  */
 @Composable
 internal fun ExploreHero(
@@ -54,165 +46,61 @@ internal fun ExploreHero(
     onToggleSearch: () -> Unit = {},
     onSearchQuery: (String) -> Unit = {}
 ) {
-    // "Tageslicht" masthead (2 Dec 2026, Instinct; UNCOMPILED, not emulator-verified), from the
-    // approved p4 Entdecken mockup: navy-to-plum gradient with a plum glow top right (no photo), giant Bodoni word.
-    val ivory = DaylightColors.Ivory
-    val heroSize = with(androidx.compose.ui.platform.LocalDensity.current) { 78.dp.toSp() }
     Box(
         modifier = modifier
-            .bleedWidth(18.dp)
-            .height(170.dp)
-            .background(DaylightColors.Night)
+            .sbeBleed(18.dp)
+            .height(176.dp)
+            .background(SbeColors.Canvas)
     ) {
-        com.example.ui.ds.DaylightPhoto(
-            imageRes = com.example.ui.ds.DaylightPlaces.berlin,
-            focusY = 0.45f,
-            wash = listOf(0f to com.example.ui.ds.PaletteB.BgMid, 1f to com.example.ui.ds.PaletteB.BgTop),
-            scrim = listOf(
-                0f to com.example.ui.ds.PaletteB.BgBase.copy(alpha = 0.55f),
-                0.6f to com.example.ui.ds.PaletteB.BgMid.copy(alpha = 0.55f),
-                1f to com.example.ui.ds.PaletteB.BgBase.copy(alpha = 0.95f)
-            ),
+        Image(
+            painter = painterResource(DaylightPlaces.berlin),
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            alignment = BiasAlignment(0f, -0.1f),
             modifier = Modifier.matchParentSize()
         )
+        // One scrim: lighter at the top so the photograph reads, solid canvas at the bottom so
+        // the headline and the tab row below it sit on a quiet field.
         Box(
             modifier = Modifier.matchParentSize().background(
                 Brush.verticalGradient(
-                    0f to com.example.ui.ds.PaletteB.BgBase,
-                    0.6f to com.example.ui.ds.PaletteB.BgMid,
-                    1f to com.example.ui.ds.PaletteB.BgBase
+                    0f to SbeColors.Canvas.copy(alpha = 0.50f),
+                    0.55f to SbeColors.Canvas.copy(alpha = 0.72f),
+                    1f to SbeColors.Canvas
                 )
             )
         )
-        // 6 Dec 2026 (worker 3): the radial corner wash is removed (reference spec: flat fields).
-        Text(
-            text = "ENTDECKEN",
-            style = DaylightLabel,
-            color = ivory,
-            modifier = Modifier.align(Alignment.TopStart).padding(start = 18.dp, top = 54.dp)
-        )
-        Text(
-            text = if (searchOpen) "SCHLIESSEN" else "SUCHE",
-            style = DaylightLabel,
-            color = ivory.copy(alpha = 0.85f),
+        Column(
+            modifier = Modifier
+                .align(Alignment.BottomStart)
+                .fillMaxWidth()
+                .padding(start = 18.dp, end = 18.dp, bottom = 8.dp)
+        ) {
+            SbeKicker("Entdecken")
+            Spacer(Modifier.height(2.dp))
+            SbeTitle(text = "Neu heute", size = 44.sp, maxLines = 1)
+        }
+        Box(
             modifier = Modifier
                 .align(Alignment.TopEnd)
-                .padding(end = 6.dp, top = 38.dp)
-                .heightIn(min = 48.dp)
-                .clickable(role = Role.Button, onClick = onToggleSearch)
+                .padding(end = 18.dp, top = 12.dp)
+                .size(48.dp)
+                .sbePress(
+                    onClick = onToggleSearch,
+                    onClickLabel = if (searchOpen) "Suche schließen" else "Suche öffnen"
+                )
                 .testTag("explore_search_toggle")
-                .padding(horizontal = 18.dp, vertical = 16.dp)
-        )
-        Text(
-            text = "Neu heute",
-            style = daylightHero(heroSize),
-            color = ivory,
-            maxLines = 1,
-            softWrap = false,
-            modifier = Modifier.align(Alignment.TopStart).padding(start = 18.dp, top = 70.dp)
-        )
-    }
-}
-
-// Only use a photograph where its subject has a defensible relation to the tag.
-// Other tags deliberately use a typographic tile rather than a random image/credit.
-private val TopicPhotos: Map<String, Pair<Int, String>> = mapOf(
-    "GENERAL_COLLOQUIAL" to (R.drawable.photo_speak_munich to "Bahnfrend · CC BY-SA 4.0 · bearbeitet"),
-    "NEWS" to (R.drawable.photo_disc_berlin to "Michielverbeek · CC BY 4.0"),
-    "NATIVE_GERMAN" to (R.drawable.photo_disc_blackforest to "Smilla Heckel · CC BY-SA 4.0")
-)
-
-private val TopicFallbackPhotos: List<Int> = listOf(
-    R.drawable.photo_disc_quedlinburg,
-    R.drawable.photo_listen_speicherstadt,
-    R.drawable.photo_write_hall
-)
-
-/** Photographic topic worlds. [topics] are (tag, German label) pairs from the feed. */
-@Composable
-internal fun ExploreTopicStrip(
-    topics: List<Pair<String, String>>,
-    selected: String?,
-    onPick: (String) -> Unit,
-    modifier: Modifier = Modifier
-) {
-    if (topics.isEmpty()) return
-    val palette = LocalVibePalette.current
-    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text("THEMENWELTEN", style = DaylightLabel, color = DaylightColors.Ivory.copy(alpha = 0.85f))
-        LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            items(topics) { (tag, label) ->
-                val i = topics.indexOf(tag to label).coerceAtLeast(0)
-                val photo = TopicPhotos[tag]
-                // Tags without a defensible subject photo still get a real photograph
-                // (no black tiles); the credit line is only shown for the mapped ones.
-                val fallbackRes = TopicFallbackPhotos[i % TopicFallbackPhotos.size]
-                val on = selected == tag
-                Box(
-                    modifier = Modifier
-                        .width(if (i % 2 == 0) 170.dp else 140.dp)
-                        .height(if (i % 2 == 0) 220.dp else 190.dp)
-                        .padding(top = if (i % 2 == 0) 0.dp else 30.dp)
-                        .clip(RoundedCornerShape(24.dp))
-                        .clickable(role = Role.Button) { onPick(tag) }
-                        .semantics { this.selected = on }
-                        .testTag("explore_topic_$tag")
-                        .background(DaylightColors.Night)
-                ) {
-                    run {
-                        Image(
-                            painter = painterResource(photo?.first ?: fallbackRes),
-                            contentDescription = null,
-                            contentScale = ContentScale.Crop,
-                            modifier = Modifier.fillMaxSize()
-                        )
-                    }
-                    Box(
-                        modifier = Modifier.fillMaxSize().background(
-                            Brush.verticalGradient(
-                                0f to DaylightColors.Night.copy(alpha = 0.10f),
-                                0.48f to DaylightColors.Night.copy(alpha = 0.25f),
-                                1f to DaylightColors.Night.copy(alpha = 0.92f)
-                            )
-                        )
-                    )
-                    if (on) {
-                        // 6 Dec 2026 (worker 3, rc-2 critique): the selection ring was cream (a
-                        // second accent). One accent, violet, per the reference spec.
-                        Box(
-                            modifier = Modifier.fillMaxSize()
-                                .border(2.dp, com.example.ui.ds.PaletteB.AccentViolet, RoundedCornerShape(24.dp))
-                        )
-                    }
-                    Column(modifier = Modifier.align(Alignment.BottomStart).padding(14.dp)) {
-                        Text(
-                            text = "THEMA  /  ${(i + 1).toString().padStart(2, '0')}",
-                            style = DaylightLabel,
-                            color = DaylightColors.Ivory.copy(alpha = 0.8f)
-                        )
-                        Text(
-                            text = label,
-                            style = com.example.ui.ds.daylightSerif(22.sp, italic = true),
-                            color = DaylightColors.Ivory,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                        if (photo != null) {
-                            Text(
-                                text = photo.second,
-                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp),
-                                color = DaylightColors.Ivory.copy(alpha = 0.7f),
-                                maxLines = 1
-                            )
-                        }
-                    }
-                }
-            }
+                .clip(CircleShape)
+                .background(SbeColors.Canvas.copy(alpha = 0.72f))
+                .semantics { contentDescription = if (searchOpen) "Suche schließen" else "Suche" },
+            contentAlignment = Alignment.Center
+        ) {
+            ThemeIcon(icon = if (searchOpen) AppIcon.CHEVRON_UP else AppIcon.SEARCH, size = 22.dp, tint = SbeColors.TextPrimary)
         }
     }
 }
 
-/** Search field shown under the masthead while SUCHE is open. Filters the feed live. */
+/** Search field shown under the masthead while the search button is open. Filters the feed live. */
 @Composable
 internal fun ExploreSearchField(
     query: String,
@@ -223,20 +111,20 @@ internal fun ExploreSearchField(
         value = query,
         onValueChange = onQuery,
         singleLine = true,
-        textStyle = com.example.ui.ds.daylightSerif(20.sp, italic = true).copy(color = DaylightColors.Ivory),
-        cursorBrush = androidx.compose.ui.graphics.SolidColor(DaylightColors.Ivory),
+        textStyle = daylightSerif(20.sp).copy(color = SbeColors.TextPrimary),
+        cursorBrush = androidx.compose.ui.graphics.SolidColor(SbeColors.AccentText),
         modifier = modifier
             .fillMaxWidth()
             .heightIn(min = 56.dp)
-            .background(com.example.ui.ds.Immersive.Glass, androidx.compose.foundation.shape.RoundedCornerShape(28.dp))
-            .padding(horizontal = 22.dp, vertical = 15.dp)
+            .background(SbeColors.Surface2, RoundedCornerShape(12.dp))
+            .padding(horizontal = 18.dp, vertical = 15.dp)
             .testTag("explore_search_field"),
         decorationBox = { inner ->
             if (query.isEmpty()) {
-                Text(
+                androidx.compose.material3.Text(
                     text = "Titel, Quelle oder Thema",
-                    style = com.example.ui.ds.daylightSerif(20.sp, italic = true),
-                    color = DaylightColors.Ivory.copy(alpha = 0.72f)
+                    style = daylightSerif(20.sp),
+                    color = SbeColors.TextTertiary
                 )
             }
             inner()
