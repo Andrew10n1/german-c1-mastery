@@ -170,6 +170,22 @@ def walk_hoerbuch(prefix):
     L('hoerbuch list labels: ' + ' | '.join(l[:40] for l in labels(xml))[:700])
     if not any('Echte Stimmen' in l for l in labels(xml)):
         fails.append('%s hoerbuch: library header not shown' % prefix); return
+    # Nachsprechen (7 Dec 2026): the real-voice shadowing entry must open with a model to play.
+    if tap(xml, ['Nachsprechen'], exact=True, ymin=300):
+        time.sleep(3)
+        xml_s = dump('%s_hb_shadow' % prefix)
+        shot('%s_hb_shadow' % prefix)
+        L('nachsprechen labels: ' + ' | '.join(l[:40] for l in labels(xml_s))[:500])
+        if not any('Vorbild anhören' in l for l in labels(xml_s)):
+            fails.append('%s nachsprechen: no model-voice control (Vorbild anhören)' % prefix)
+        check('%s nachsprechen' % prefix)
+        sh('adb shell input keyevent 4', 20); time.sleep(2)
+        xml = dump('%s_hb_list2' % prefix)
+        if not any('Echte Stimmen' in l for l in labels(xml)):
+            notes.append('%s: back from Nachsprechen did not return to the Hörbuch library' % prefix)
+            back_to_dock(); return
+    else:
+        fails.append('%s hoerbuch: Nachsprechen entry not found' % prefix)
     if not tap(xml, ['Niedermaier'], ymin=300):
         fails.append('%s hoerbuch: no clip row found' % prefix); return
     time.sleep(3)

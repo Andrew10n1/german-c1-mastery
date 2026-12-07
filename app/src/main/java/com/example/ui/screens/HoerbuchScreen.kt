@@ -110,6 +110,10 @@ fun HoerbuchScreen(
     var shadowing by rememberSaveable { mutableStateOf(false) }
     val selected = lib?.clips?.firstOrNull { it.id == selectedId }
     val ac = SkillAccent.Hoeren
+    // System back steps out of a clip / Diktat / Nachsprechen into the library before it leaves the screen.
+    androidx.activity.compose.BackHandler(enabled = selected != null || dictation || shadowing) {
+        if (selected != null) selectedId = null else { dictation = false; shadowing = false }
+    }
 
     Box(modifier.fillMaxSize().testTag("hoerbuch")) {
         ImmersiveBackdrop(ac, decor = HeroDecor.Waves) {

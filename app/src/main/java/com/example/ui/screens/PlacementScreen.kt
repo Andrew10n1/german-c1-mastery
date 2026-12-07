@@ -194,7 +194,7 @@ private fun PlacementQuestionContent(
         SkillScene(SceneKind.Kompass, ac, Modifier.fillMaxWidth().height(120.dp))
         Spacer(Modifier.height(18.dp))
         Text(
-            item.pillar.name.lowercase().replaceFirstChar { it.uppercase() },
+            item.pillar.titleDe,
             style = DaylightLabel,
             color = Color.White.copy(alpha = 0.7f)
         )
@@ -216,7 +216,7 @@ private fun PlacementQuestionContent(
         }
         Spacer(Modifier.height(18.dp))
         Text(
-            "Sechs Grammatikbereiche, keine produktiven Fertigkeiten.",
+            "Acht Grammatik- und Wortschatzbereiche, keine produktiven Fertigkeiten.",
             style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 14.sp),
             color = Color.White.copy(alpha = 0.7f)
         )

@@ -86,6 +86,7 @@ fun LesetexteScreen(
     var genre by rememberSaveable { mutableStateOf<String?>(null) }
     val selected = lib?.texts?.firstOrNull { it.id == selectedId }
     val ac = SkillAccent.Lesen
+    androidx.activity.compose.BackHandler(enabled = selected != null) { selectedId = null }
 
     Box(modifier.fillMaxSize().testTag("lesetexte")) {
         ImmersiveBackdrop(ac, decor = HeroDecor.Dots) {

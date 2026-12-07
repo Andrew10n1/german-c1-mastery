@@ -6,7 +6,15 @@ import android.net.Uri
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Text
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
@@ -52,6 +60,9 @@ fun InAppWebArticle(
         return x == host || x == root || x.endsWith(".$root")
     }
     var webView: WebView? = null
+    // 7 Dec 2026: offline, the WebView showed Chromium's raw "Webpage not available" page. A main-frame
+    // load error now covers it with a plain German message instead.
+    var failed by androidx.compose.runtime.remember(url) { androidx.compose.runtime.mutableStateOf(false) }
     DisposableEffect(url) { onDispose { webView?.destroy() } }
     Box(modifier = modifier.fillMaxWidth().height(height).clip(RoundedCornerShape(16.dp))) {
         AndroidView(
@@ -65,6 +76,10 @@ fun InAppWebArticle(
                     wv.settings.allowFileAccess = false
                     wv.settings.allowContentAccess = false
                     wv.webViewClient = object : WebViewClient() {
+                        override fun onReceivedError(view: WebView, request: WebResourceRequest, error: android.webkit.WebResourceError) {
+                            if (request.isForMainFrame) failed = true
+                        }
+
                         override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                             val target = request.url
                             return !(target.scheme == "https" && sameSite(target.host))
@@ -74,5 +89,18 @@ fun InAppWebArticle(
                 }
             }
         )
+        if (failed) {
+            Box(
+                modifier = Modifier.fillMaxWidth().height(height).background(androidx.compose.ui.graphics.Color(0xFF141210)),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    "Die Seite lässt sich gerade nicht laden. Prüfe deine Verbindung und versuche es später noch einmal.",
+                    color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.85f),
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.padding(24.dp).testTag("web_article_offline")
+                )
+            }
+        }
     }
 }
