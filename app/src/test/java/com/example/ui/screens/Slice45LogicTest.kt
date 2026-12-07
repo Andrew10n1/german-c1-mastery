@@ -3,7 +3,7 @@ package com.example.ui.screens
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-/** Pure logic added in UX slices A4/A5 (7 Dec 2026): shadowing round persistence and placement progress. */
+/** Pure logic added in UX slices A4/A5 (7 Dec 2026): shadowing round persistence and placement progress (placement: adaptive bar, 8 Dec 2026). */
 class Slice45LogicTest {
     @Test
     fun coveragesRoundTripThroughTheSavedString() {
@@ -27,11 +27,12 @@ class Slice45LogicTest {
     }
 
     @Test
-    fun placementProgressStartsAtZeroAndCountsAnsweredQuestions() {
-        assertEquals(0f, placementProgress(0, 14), 0.0001f)
-        assertEquals(0.5f, placementProgress(7, 14), 0.0001f)
-        assertEquals(1f, placementProgress(14, 14), 0.0001f)
-        assertEquals(1f, placementProgress(20, 14), 0.0001f)
-        assertEquals(0f, placementProgress(3, 0), 0.0001f)
+    fun placementProgressTracksPrecisionNotAFixedTotal() {
+        // 8 Dec 2026: placement is adaptive, so the bar shows how far the level is pinned down.
+        assertEquals(0f, placementPrecisionProgress(0.0), 0.0001f)
+        assertEquals(0.5f, placementPrecisionProgress(0.5), 0.0001f)
+        assertEquals(1f, placementPrecisionProgress(1.0), 0.0001f)
+        assertEquals(1f, placementPrecisionProgress(1.7), 0.0001f)
+        assertEquals(0f, placementPrecisionProgress(-0.2), 0.0001f)
     }
 }

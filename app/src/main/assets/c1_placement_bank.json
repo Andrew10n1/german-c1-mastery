@@ -1,275 +1,3442 @@
 {
-  "provenance": {
-    "created": "2026-11-26",
-    "purpose": "Pre-course placement (master-spec §1). Items are hand-authored for this bank; each targets one C1 pillar at a stated difficulty tier. Serves PlacementEngine; no external source claims.",
-    "scoring": "Initial calibration requires at least two answered items in each of the eight C1 pillars. The result is a grammar starting profile, not a general CEFR placement."
+ "provenance": {
+  "version": 2,
+  "created": "2026-12-08",
+  "purpose": "Adaptive placement bank (PlacementCat). Reuses items already in the repo; see the origin field.",
+  "origins": {
+   "seed": "19 original placement items, authored by the Instinct model, not human-reviewed.",
+   "draft": "VERB_ADVERB items drafted by a model because the pillar had no source; labelled modellgeschätzt.",
+   "grammar-bank": "c1_grammar_bank.json: KI-generiert, pending human German review; labelled modellgeschätzt.",
+   "year-probe": "c1_year_chunks_probes.json MODALPARTIKELN probes: model-drafted; labelled modellgeschätzt.",
+   "cloze": "Real sentences from Tatoeba / Wikipedia with a gap. Text not written by a model; per-item source and licence."
   },
-  "placementItems": [
-    {
-      "id": "plc-nom-1",
-      "pillar": "NOMINALISIERUNG",
-      "difficultyTier": 2,
-      "promptDe": "„Weil man in Lindenau die Arbeitszeit verkürzen wollte, …“ — Nominalisieren Sie den Nebensatz im Stil einer Verwaltungsmitteilung.",
-      "options": [
-        "… erfolgte die Verkürzung der Arbeitszeit.",
-        "… verkürzte man die Arbeitszeit.",
-        "… war es so, dass die Arbeitszeit kürzer wurde.",
-        "… die Arbeitszeit war verkürzt worden."
-      ],
-      "correctIndex": 0,
-      "explanationDe": "C1-typisch ist die Nominalisierung mit -ung plus Passiv/Nominalstil; die anderen Varianten bleiben verbal bzw. umgangssprachlich."
-    },
-    {
-      "id": "plc-nom-2",
-      "pillar": "NOMINALISIERUNG",
-      "difficultyTier": 3,
-      "promptDe": "„Da die Personalleitung entlastet war, …“ — Welche Nominalgruppe ist am wenigsten markiert?",
-      "options": [
-        "die Entlastung der Personalleitung",
-        "das Entlastetsein der Personalleitung",
-        "die entlastete Personalleitung",
-        "Personalleitung, die entlastet war"
-      ],
-      "correctIndex": 0,
-      "explanationDe": "Genitivattribut mit -ung-Nominalisierung ist der Standard in amtlichen Texten."
-    },
-    {
-      "id": "plc-nom-3",
-      "pillar": "NOMINALISIERUNG",
-      "difficultyTier": 4,
-      "promptDe": "In einem Gutachten: „Obwohl die Ergebnisse widersprüchlich sind, …“ — hochstilgerechte Nominalisierung?",
-      "options": [
-        "… bleiben die Ergebnisse trotz ihrer Widersprüchlichkeit bestehen.",
-        "… sind die Ergebnisse trotz, dass sie widersprüchlich sind, vorhanden.",
-        "… hat man widersprüchliche Ergebnisse, trotzdem.",
-        "… die Ergebnisse bleiben, obgleich widersprüchlich, erhalten."
-      ],
-      "correctIndex": 0,
-      "explanationDe": "trotz + Nominalisierung (Widersprüchlichkeit) ist die gutachterliche Konvention."
-    },
-    {
-      "id": "plc-satz-1",
-      "pillar": "SATZGEFUEGE",
-      "difficultyTier": 2,
-      "promptDe": "„Die Stadt testet ein Modell. Die Beschäftigten arbeiten vier Tage.“ — Zusammenziehen im konzessiven Nebensatz:",
-      "options": [
-        "Obwohl die Beschäftigten nur vier Tage arbeiten, testet die Stadt ein Modell.",
-        "Während die Stadt ein Modell testet, arbeiten Beschäftigte vier Tage, sondern.",
-        "Die Stadt testet ein Modell, dabei arbeiten vier Tage die Beschäftigten.",
-        "Damit die Stadt ein Modell testet, arbeiten vier Tage."
-      ],
-      "correctIndex": 0,
-      "explanationDe": "Konzessiver Nebensatz mit obwohl + korrekter Satzklammer; die anderen verletzen Wortstellung oder Konnektor."
-    },
-    {
-      "id": "plc-satz-2",
-      "pillar": "SATZGEFUEGE",
-      "difficultyTier": 3,
-      "promptDe": "„Die Bilanz fällt uneinheitlich aus. Die Personalleitung spricht von Entlastung.“ — welche partizipiale Verknüpfung:",
-      "options": [
-        "Die Bilanz fällt uneinheitlich aus, wobei die Personalleitung von Entlastung spricht.",
-        "Die Bilanz fällt uneinheitlich aus, sprechend die Personalleitung von Entlastung.",
-        "Die Bilanz, uneinheitlich ausfallend, spricht von Entlastung die Personalleitung.",
-        "Die Bilanz fällt aus, und zwar uneinheitlich, deshalb spricht die Personalleitung von Entlastung."
-      ],
-      "correctIndex": 0,
-      "explanationDe": "wobei leitet einen beiläufigen Nebensatz an — nur diese Variante ist korrekt verbunden."
-    },
-    {
-      "id": "plc-modal-1",
-      "pillar": "MODALPARTIKELN",
-      "difficultyTier": 2,
-      "promptDe": "„Die Einführung kommt ___ gut an.“ — Welche Modalpartikel drückt Überraschung aus?",
-      "options": [
-        "wohl",
-        "doch",
-        "ja",
-        "etwa"
-      ],
-      "correctIndex": 1,
-      "explanationDe": "doch signalisiert (positive) Überraschung; ja bestätigt Bekanntes, etwa stellt verneinende Fragen."
-    },
-    {
-      "id": "plc-modal-2",
-      "pillar": "MODALPARTIKELN",
-      "difficultyTier": 4,
-      "promptDe": "In einer Diskussion: „Das ist ___ keine Frage der Kosten, sondern der Haltung.“ — absichernde Modalpartikel:",
-      "options": [
-        "ja",
-        "doch mal",
-        "dennoch",
-        "allerdings"
-      ],
-      "correctIndex": 0,
-      "explanationDe": "ja markiert hier das Selbstverständliche/Gemeinsame als Diskussionsgrundlage."
-    },
-    {
-      "id": "plc-rhet-1",
-      "pillar": "RHETORIK",
-      "difficultyTier": 2,
-      "promptDe": "Ein Talkgast beginnt: „Man könnte ja meinen, vier Tage reichten. Weit gefehlt.“ — Welche Funktion hat das?",
-      "options": [
-        "Konzessive Gegenthese als Kontrastfolie",
-        "Reine Informationsfrage",
-        "Abschwächung der eigenen These",
-        "Zeitliche Einordnung"
-      ],
-      "correctIndex": 0,
-      "explanationDe": "Die vermeintliche Gegenthese wird aufgebaut, um sie zu widerlegen — klassisches konzessives Verfahren."
-    },
-    {
-      "id": "plc-rhet-2",
-      "pillar": "RHETORIK",
-      "difficultyTier": 3,
-      "promptDe": "„Je länger das Pilotprojekt läuft, desto deutlicher zeigt sich …“ — welcher stilistische Mechanismus?",
-      "options": [
-        "Korrelative Steigerung mit je … desto",
-        "Ironische Untertreibung",
-        "Metaphorischer Rückbezug",
-        "Epipher"
-      ],
-      "correctIndex": 0,
-      "explanationDe": "je … desto ist eine Korrelation mit gesteigerter Aussage, rhetorisch ein Steigerungsmuster."
-    },
-    {
-      "id": "plc-konj-1",
-      "pillar": "KONJUNKTIV",
-      "difficultyTier": 2,
-      "promptDe": "„Die Personalleitung sagte, die Beschäftigten ___ weniger krank.“ — Indirekte Rede:",
-      "options": [
-        "seien",
-        "sind",
-        "wären gewesen",
-        "haben gewesen"
-      ],
-      "correctIndex": 0,
-      "explanationDe": "Konjunktiv I (seien, Plural) ist die Standardform der indirekten Rede in Nachrichten."
-    },
-    {
-      "id": "plc-konj-2",
-      "pillar": "KONJUNKTIV",
-      "difficultyTier": 3,
-      "promptDe": "„Wenn die Verwaltung das Personal nicht umorganisierte, ___ das Bürgerbüro schließen müssen.“ — irreale Bedingung:",
-      "options": [
-        "müsste",
-        "muss",
-        "musste",
-        "würde müssen"
-      ],
-      "correctIndex": 0,
-      "explanationDe": "Irreale Bedingung in der Vergangenheitsform verlangt Konjunktiv II (müsste)."
-    },
-    {
-      "id": "plc-konj-3",
-      "pillar": "KONJUNKTIV",
-      "difficultyTier": 4,
-      "promptDe": "„Es ___ schon sein, dass Pilotprojekte scheitern.“ — Konzessiv-Konjunktiv II mit absichernder Absicherung:",
-      "options": [
-        "möchte",
-        "könnte",
-        "mag",
-        "wollte"
-      ],
-      "correctIndex": 1,
-      "explanationDe": "könnte sein, dass … gibt ein Zugeständnis ab, ohne die eigene Position aufzugeben."
-    },
-    {
-      "id": "plc-nv-1",
-      "pillar": "NOMEN_VERB",
-      "difficultyTier": 2,
-      "promptDe": "Welche Kollokation ist korrekt?",
-      "options": [
-        "eine Entscheidung treffen",
-        "eine Entscheidung machen",
-        "eine Entscheidung nehmen",
-        "eine Entscheidung geben"
-      ],
-      "correctIndex": 0,
-      "explanationDe": "Entscheidungen trifft man; make/geben/nehmen sind Interferenzfehler."
-    },
-    {
-      "id": "plc-nv-2",
-      "pillar": "NOMEN_VERB",
-      "difficultyTier": 3,
-      "promptDe": "In einer Besprechung: „Wir ___ die Ergebnisse in Betracht.“",
-      "options": [
-        "ziehen",
-        "nehmen",
-        "setzen",
-        "stellen"
-      ],
-      "correctIndex": 0,
-      "explanationDe": "etwas in Betracht ziehen ist die feste Verbindung."
-    },
-    {
-      "id": "plc-nv-3",
-      "pillar": "NOMEN_VERB",
-      "difficultyTier": 4,
-      "promptDe": "Amtsdeutsch: „Dem Antrag wird ___ entsprochen.“",
-      "options": [
-        "stattgebend",
-        "entsprechenden",
-        "stattgegeben",
-        "zugestimmt gebend"
-      ],
-      "correctIndex": 2,
-      "explanationDe": "Dem Antrag wird stattgegeben — festes Passiv der Verwaltungssprache."
-    },
-    {
-      "id": "plc-adjn-1",
-      "pillar": "ADJEKTIV_NOMEN",
-      "difficultyTier": 2,
-      "promptDe": "„Nach einer ___ Untersuchung war der Verdacht ausgeräumt.“ — Welche Form passt?",
-      "options": [
-        "gründlichen",
-        "gründliche",
-        "gründlichem",
-        "gründlicher"
-      ],
-      "correctIndex": 0,
-      "explanationDe": "Nach dem unbestimmten Artikel im Dativ steht die schwache Adjektivendung -en: einer gründlichen Untersuchung."
-    },
-    {
-      "id": "plc-adjn-2",
-      "pillar": "ADJEKTIV_NOMEN",
-      "difficultyTier": 3,
-      "promptDe": "„Die Aussage stützt sich auf eine ___ Umfrage unter 2.000 Studierenden.“ — Welche Form passt?",
-      "options": [
-        "repräsentative",
-        "repräsentativ",
-        "repräsentativen",
-        "repräsentatives"
-      ],
-      "correctIndex": 0,
-      "explanationDe": "Nach dem unbestimmten Artikel im Akkusativ (Femininum) steht die Endung -e: eine repräsentative Umfrage."
-    },
-    {
-      "id": "plc-va-1",
-      "pillar": "VERB_ADVERB",
-      "difficultyTier": 2,
-      "promptDe": "„Durch Automatisierung ließen sich die Stückkosten ___ senken.“ — Welche Form passt?",
-      "options": [
-        "deutlich",
-        "deutliche",
-        "deutlichen",
-        "deutliches"
-      ],
-      "correctIndex": 0,
-      "explanationDe": "Das Adverb bleibt unflektiert: Kosten deutlich senken. Die flektierten Formen gehören zum Adjektiv, nicht zum Adverb."
-    },
-    {
-      "id": "plc-va-2",
-      "pillar": "VERB_ADVERB",
-      "difficultyTier": 3,
-      "promptDe": "„In der Debatte nahm die Opposition ___ Stellung zu dem Vorschlag.“ — Welche Form passt?",
-      "options": [
-        "kritisch",
-        "kritische",
-        "kritischen",
-        "kritisches"
-      ],
-      "correctIndex": 0,
-      "explanationDe": "kritisch Stellung nehmen ist die feste Verb-Adverb-Verbindung; das Adverb bleibt unflektiert, die flektierten Formen sind Adjektivformen und hier falsch."
-    }
-  ]
+  "calibration": "No item is empirically calibrated. Tier items use the practice engine's tier defaults; cloze items carry a heuristic b (word rarity + sentence length) and a=0.9. Results are estimates, not a certificate.",
+  "buildScript": "scripts/build_placement_cat_bank.py"
+ },
+ "placementItems": [
+  {
+   "id": "wp-266060787-730",
+   "pillar": "NOMINALISIERUNG",
+   "difficultyTier": 1,
+   "b": -1.0,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Roeckles Beziehungen zu Liechtenstein waren ____ seiner 1913 erfolgten Ausbürgerung nie abgerissen.",
+   "options": [
+    "trotz",
+    "mittels",
+    "zwecks",
+    "hinsichtlich"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "Im Originalsatz steht „trotz“.",
+   "sourceLabel": "de.wikipedia.org, „Franz Roeckle (Architekt)“ (CC BY-SA 4.0, Wikipedia-Autoren (Versionsgeschichte unter source_url))",
+   "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=266060787"
+  },
+  {
+   "id": "wp-262898164-1703",
+   "pillar": "NOMINALISIERUNG",
+   "difficultyTier": 1,
+   "b": -0.77,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Die Steuerungsfähigkeit fehlt, wenn der Täter ____ vorliegenden Unrechtsbewusstseins unfähig ist, gemäß der Einsicht des Unrechts auch zu handeln.",
+   "options": [
+    "infolge",
+    "trotz",
+    "aufgrund",
+    "anlässlich"
+   ],
+   "correctIndex": 1,
+   "explanationDe": "Im Originalsatz steht „trotz“.",
+   "sourceLabel": "de.wikipedia.org, „Steuerungsfähigkeit“ (CC BY-SA 4.0, Wikipedia-Autoren (Versionsgeschichte unter source_url))",
+   "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=262898164"
+  },
+  {
+   "id": "wp-271542428-359",
+   "pillar": "NOMINALISIERUNG",
+   "difficultyTier": 2,
+   "b": -0.54,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Nach Genehmigung ____ des Bundeskartellamtes kam die Übernahme Anfang Juni 2017 zustande.",
+   "options": [
+    "abseits",
+    "infolge",
+    "angesichts",
+    "seitens"
+   ],
+   "correctIndex": 3,
+   "explanationDe": "Im Originalsatz steht „seitens“.",
+   "sourceLabel": "de.wikipedia.org, „Luftfahrtgesellschaft Walter“ (CC BY-SA 4.0, Wikipedia-Autoren (Versionsgeschichte unter source_url))",
+   "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=271542428"
+  },
+  {
+   "id": "wp-268323827-535",
+   "pillar": "NOMINALISIERUNG",
+   "difficultyTier": 2,
+   "b": -0.42,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Zudem gibt es Erweiterungen, die ebenfalls ____ der Berechenbarkeit äquivalent zu Turingmaschinen sind.",
+   "options": [
+    "aufgrund",
+    "infolge",
+    "anlässlich",
+    "hinsichtlich"
+   ],
+   "correctIndex": 3,
+   "explanationDe": "Im Originalsatz steht „hinsichtlich“.",
+   "sourceLabel": "de.wikipedia.org, „Turingmaschine“ (CC BY-SA 4.0, Wikipedia-Autoren (Versionsgeschichte unter source_url))",
+   "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=268323827"
+  },
+  {
+   "id": "gr_wortbildung-adjektiv_03",
+   "pillar": "NOMINALISIERUNG",
+   "difficultyTier": 2,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Seine Erklärung war ___ (voller Fehler).",
+   "options": [
+    "fehlerlich",
+    "fehlerbar",
+    "fehlerlos",
+    "fehlerhaft"
+   ],
+   "correctIndex": 3,
+   "explanationDe": "-haft bedeutet voller oder wie."
+  },
+  {
+   "id": "gr_wortbildung-adjektiv_05",
+   "pillar": "NOMINALISIERUNG",
+   "difficultyTier": 2,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Welches Suffix bedeutet ohne?",
+   "options": [
+    "-haft",
+    "-lich",
+    "-los",
+    "-bar"
+   ],
+   "correctIndex": 2,
+   "explanationDe": "-los: ohne."
+  },
+  {
+   "id": "gr_wortbildung-nomen_04",
+   "pillar": "NOMINALISIERUNG",
+   "difficultyTier": 2,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Das ___ der Verhandlung war überraschend (ergeben).",
+   "options": [
+    "Ergebheit",
+    "Ergebkeit",
+    "Ergebnis",
+    "Ergebung"
+   ],
+   "correctIndex": 2,
+   "explanationDe": "Ergeben + -nis."
+  },
+  {
+   "id": "gr_wortbildung-nomen_05",
+   "pillar": "NOMINALISIERUNG",
+   "difficultyTier": 2,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Das ___ ist im Saal verboten (essen).",
+   "options": [
+    "Essung",
+    "Essen",
+    "Esse",
+    "Essheit"
+   ],
+   "correctIndex": 1,
+   "explanationDe": "Der Infinitiv wird zum Nomen (Konversion)."
+  },
+  {
+   "id": "plc-nom-1",
+   "pillar": "NOMINALISIERUNG",
+   "difficultyTier": 2,
+   "origin": "seed",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "„Weil man in Lindenau die Arbeitszeit verkürzen wollte, …“ — Nominalisieren Sie den Nebensatz im Stil einer Verwaltungsmitteilung.",
+   "options": [
+    "… erfolgte die Verkürzung der Arbeitszeit.",
+    "… verkürzte man die Arbeitszeit.",
+    "… war es so, dass die Arbeitszeit kürzer wurde.",
+    "… die Arbeitszeit war verkürzt worden."
+   ],
+   "correctIndex": 0,
+   "explanationDe": "C1-typisch ist die Nominalisierung mit -ung plus Passiv/Nominalstil; die anderen Varianten bleiben verbal bzw. umgangssprachlich."
+  },
+  {
+   "id": "wp-270479510-653",
+   "pillar": "NOMINALISIERUNG",
+   "difficultyTier": 2,
+   "b": -0.19,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Das außerordentliche Vertrauen, das Hitler stets in Hausser gesetzt hatte, erlitt kurz vor Kriegsende ____ unterschiedlicher Einschätzungen militärstrategischer Details eine deutliche Trübung.",
+   "options": [
+    "seitens",
+    "angesichts",
+    "anlässlich",
+    "trotz"
+   ],
+   "correctIndex": 1,
+   "explanationDe": "Im Originalsatz steht „angesichts“.",
+   "sourceLabel": "de.wikipedia.org, „Paul Hausser“ (CC BY-SA 4.0, Wikipedia-Autoren (Versionsgeschichte unter source_url))",
+   "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=270479510"
+  },
+  {
+   "id": "wp-272533569-1354",
+   "pillar": "NOMINALISIERUNG",
+   "difficultyTier": 2,
+   "b": 0.04,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "So wurden etwa 2 km nördlich der bestehenden Gebäude auf etwa 6 Hektar ____ von dichter Wohnbesiedlung neue Betriebsanlagen errichtet.",
+   "options": [
+    "aufgrund",
+    "mittels",
+    "seitens",
+    "abseits"
+   ],
+   "correctIndex": 3,
+   "explanationDe": "Im Originalsatz steht „abseits“.",
+   "sourceLabel": "de.wikipedia.org, „Bahnhof Düsseldorf-Derendorf“ (CC BY-SA 4.0, Wikipedia-Autoren (Versionsgeschichte unter source_url))",
+   "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272533569"
+  },
+  {
+   "id": "wp-264464336-1535",
+   "pillar": "NOMINALISIERUNG",
+   "difficultyTier": 2,
+   "b": 0.16,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Die Ökologische Ökonomie oder auch Ökologische Ökonomik ist ein inter- bzw. transdisziplinäres Wissenschaftsfeld, das sich mit der Erforschung von Handlungsmöglichkeiten ____ ökologischer Grenzen der Tragfähigkeit natürlicher Systeme befasst.",
+   "options": [
+    "trotz",
+    "hinsichtlich",
+    "anlässlich",
+    "angesichts"
+   ],
+   "correctIndex": 3,
+   "explanationDe": "Im Originalsatz steht „angesichts“.",
+   "sourceLabel": "de.wikipedia.org, „Ökologische Ökonomie“ (CC BY-SA 4.0, Wikipedia-Autoren (Versionsgeschichte unter source_url))",
+   "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=264464336"
+  },
+  {
+   "id": "wp-265682777-1106",
+   "pillar": "NOMINALISIERUNG",
+   "difficultyTier": 3,
+   "b": 0.39,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Nachdem Riemann bereits beide Klassen des Eisernen Kreuzes erhalten hatte, wurde er ____ seiner Führung in der Winterschlacht in der Champagne am 16.",
+   "options": [
+    "infolge",
+    "mittels",
+    "hinsichtlich",
+    "trotz"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "Im Originalsatz steht „infolge“.",
+   "sourceLabel": "de.wikipedia.org, „Julius Riemann“ (CC BY-SA 4.0, Wikipedia-Autoren (Versionsgeschichte unter source_url))",
+   "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=265682777"
+  },
+  {
+   "id": "gr_nominal-style_03",
+   "pillar": "NOMINALISIERUNG",
+   "difficultyTier": 3,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Welche Variante sagt dasselbe wie: „Obwohl er krank war, arbeitete er.“?",
+   "options": [
+    "Wegen seiner Krankheit arbeitete er.",
+    "Dank seiner Krankheit arbeitete er.",
+    "Mit seiner Krankheit arbeitete er.",
+    "Trotz seiner Krankheit arbeitete er."
+   ],
+   "correctIndex": 3,
+   "explanationDe": "Konzessiv: trotz + Genitiv."
+  },
+  {
+   "id": "gr_nominal-style_11",
+   "pillar": "NOMINALISIERUNG",
+   "difficultyTier": 3,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "___ der Warnungen ging er in die Berge.",
+   "options": [
+    "Trotz",
+    "Infolge",
+    "Dank",
+    "Wegen"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "Konzessiv: trotz + Genitiv."
+  },
+  {
+   "id": "gr_wortbildung-adjektiv_09",
+   "pillar": "NOMINALISIERUNG",
+   "difficultyTier": 3,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Sie ist sehr ___ (hohe Arbeitsbereitschaft).",
+   "options": [
+    "arbeitlich",
+    "arbeitbar",
+    "arbeithaft",
+    "arbeitsam"
+   ],
+   "correctIndex": 3,
+   "explanationDe": "-sam bedeutet neigend zu, hier fleißig."
+  },
+  {
+   "id": "gr_wortbildung-nomen_08",
+   "pillar": "NOMINALISIERUNG",
+   "difficultyTier": 3,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Welche Nominalisierung passt: „Die Firma entwickelt neue Produkte“?",
+   "options": [
+    "Die Entwicklen neuer Produkte kostet viel.",
+    "Der Entwicklung neuer Produkte kostet viel.",
+    "Die Entwickelung neuer Produkte kostet viel.",
+    "Die Entwicklung neuer Produkte kostet viel."
+   ],
+   "correctIndex": 3,
+   "explanationDe": "Entwickeln wird zu die Entwicklung."
+  },
+  {
+   "id": "plc-nom-2",
+   "pillar": "NOMINALISIERUNG",
+   "difficultyTier": 3,
+   "origin": "seed",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "„Da die Personalleitung entlastet war, …“ — Welche Nominalgruppe ist am wenigsten markiert?",
+   "options": [
+    "die Entlastung der Personalleitung",
+    "das Entlastetsein der Personalleitung",
+    "die entlastete Personalleitung",
+    "Personalleitung, die entlastet war"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "Genitivattribut mit -ung-Nominalisierung ist der Standard in amtlichen Texten."
+  },
+  {
+   "id": "wp-267766478-1634",
+   "pillar": "NOMINALISIERUNG",
+   "difficultyTier": 3,
+   "b": 0.62,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Für komplexe Systeme müssen mehrere Teilkomponenten unabhängig voneinander entwickelt werden und es finden dazu auch noch Fremdkomponenten Verwendung, etwa ein Datenbanksystem ____ persistenter Datenhaltung.",
+   "options": [
+    "seitens",
+    "anlässlich",
+    "abseits",
+    "zwecks"
+   ],
+   "correctIndex": 3,
+   "explanationDe": "Im Originalsatz steht „zwecks“.",
+   "sourceLabel": "de.wikipedia.org, „Testgetriebene Entwicklung“ (CC BY-SA 4.0, Wikipedia-Autoren (Versionsgeschichte unter source_url))",
+   "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=267766478"
+  },
+  {
+   "id": "wp-271233012-1146",
+   "pillar": "NOMINALISIERUNG",
+   "difficultyTier": 3,
+   "b": 0.74,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Die Stichbahn wurde in einer Zeit der intensiven Erschließung von Regionen ____ der Hauptbahnen gebaut und hat die Kreisstadt Lüchow an das Eisenbahnnetz angeschlossen.",
+   "options": [
+    "mittels",
+    "infolge",
+    "abseits",
+    "anlässlich"
+   ],
+   "correctIndex": 2,
+   "explanationDe": "Im Originalsatz steht „abseits“.",
+   "sourceLabel": "de.wikipedia.org, „Bahnstrecke Salzwedel–Dannenberg“ (CC BY-SA 4.0, Wikipedia-Autoren (Versionsgeschichte unter source_url))",
+   "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=271233012"
+  },
+  {
+   "id": "wp-271533799-659",
+   "pillar": "NOMINALISIERUNG",
+   "difficultyTier": 3,
+   "b": 0.97,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Beispielsweise hat jedoch die Agentur für Arbeit bei den Leistungen zur Eingliederung in Arbeit ein Auswahlermessen ____ der in  Abs. 1 Satz 2 SGB II aufgeführten Leistungen.",
+   "options": [
+    "zwecks",
+    "hinsichtlich",
+    "anlässlich",
+    "angesichts"
+   ],
+   "correctIndex": 1,
+   "explanationDe": "Im Originalsatz steht „hinsichtlich“.",
+   "sourceLabel": "de.wikipedia.org, „Sozialleistung“ (CC BY-SA 4.0, Wikipedia-Autoren (Versionsgeschichte unter source_url))",
+   "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=271533799"
+  },
+  {
+   "id": "wp-267370631-322",
+   "pillar": "NOMINALISIERUNG",
+   "difficultyTier": 4,
+   "b": 1.2,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Der evangelische Pfarrer und Dichter Georg Weissel verfasst ____ der Einweihung der Altrossgärtner Kirche in Königsberg das Gedicht Macht hoch die Tür, heute eines der bekanntesten ökumenischen Adventlieder.",
+   "options": [
+    "abseits",
+    "infolge",
+    "hinsichtlich",
+    "anlässlich"
+   ],
+   "correctIndex": 3,
+   "explanationDe": "Im Originalsatz steht „anlässlich“.",
+   "sourceLabel": "de.wikipedia.org, „1632“ (CC BY-SA 4.0, Wikipedia-Autoren (Versionsgeschichte unter source_url))",
+   "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=267370631"
+  },
+  {
+   "id": "gr_nominal-style_07",
+   "pillar": "NOMINALISIERUNG",
+   "difficultyTier": 4,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Welcher Satz ist korrekt?",
+   "options": [
+    "Aufgrund des Stau kam er zu spät.",
+    "Aufgrund den Staus kam er zu spät.",
+    "Aufgrund des Staus kam er zu spät.",
+    "Aufgrund dem Stau kam er zu spät."
+   ],
+   "correctIndex": 2,
+   "explanationDe": "Aufgrund + Genitiv."
+  },
+  {
+   "id": "gr_nominal-style_09",
+   "pillar": "NOMINALISIERUNG",
+   "difficultyTier": 4,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Welcher Satz ist korrekt?",
+   "options": [
+    "Infolge der Krise sinken die Umsätze waren.",
+    "Infolge von die Krise sanken die Umsätze.",
+    "Infolge die Krise sanken die Umsätze.",
+    "Infolge der Krise sanken die Umsätze."
+   ],
+   "correctIndex": 3,
+   "explanationDe": "Infolge + Genitiv."
+  },
+  {
+   "id": "gr_nominal-style_13",
+   "pillar": "NOMINALISIERUNG",
+   "difficultyTier": 4,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Welche Aussage über Nominalstil stimmt?",
+   "options": [
+    "Er enthält keine Präpositionen.",
+    "Er verdichtet Information, kann aber schwer lesbar sein.",
+    "Er wird nur mündlich benutzt.",
+    "Er ist immer besser als Verbalstil."
+   ],
+   "correctIndex": 1,
+   "explanationDe": "Dichte vs. Verständlichkeit."
+  },
+  {
+   "id": "plc-nom-3",
+   "pillar": "NOMINALISIERUNG",
+   "difficultyTier": 4,
+   "origin": "seed",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "In einem Gutachten: „Obwohl die Ergebnisse widersprüchlich sind, …“ — hochstilgerechte Nominalisierung?",
+   "options": [
+    "… bleiben die Ergebnisse trotz ihrer Widersprüchlichkeit bestehen.",
+    "… sind die Ergebnisse trotz, dass sie widersprüchlich sind, vorhanden.",
+    "… hat man widersprüchliche Ergebnisse, trotzdem.",
+    "… die Ergebnisse bleiben, obgleich widersprüchlich, erhalten."
+   ],
+   "correctIndex": 0,
+   "explanationDe": "trotz + Nominalisierung (Widersprüchlichkeit) ist die gutachterliche Konvention."
+  },
+  {
+   "id": "tat-5256361",
+   "pillar": "KONJUNKTIV",
+   "difficultyTier": 1,
+   "b": -1.0,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Ich ____ heute Abend gerne mit dir lernen, aber ich kann nicht.",
+   "options": [
+    "wird",
+    "werden",
+    "würde",
+    "wurde"
+   ],
+   "correctIndex": 2,
+   "explanationDe": "Im Originalsatz steht „würde“.",
+   "sourceLabel": "Tatoeba (CC BY 2.0 FR, brauchinet)",
+   "sourceUrl": "https://tatoeba.org/en/sentences/show/5256361"
+  },
+  {
+   "id": "tat-414188",
+   "pillar": "KONJUNKTIV",
+   "difficultyTier": 1,
+   "b": -0.71,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Ein Faulpelz ist ein Mensch, der nicht so tut, als ____ er arbeiten.",
+   "options": [
+    "würde",
+    "wurde",
+    "wird",
+    "werden"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "Im Originalsatz steht „würde“.",
+   "sourceLabel": "Tatoeba (CC BY 2.0 FR, MUIRIEL)",
+   "sourceUrl": "https://tatoeba.org/en/sentences/show/414188"
+  },
+  {
+   "id": "tat-2718840",
+   "pillar": "KONJUNKTIV",
+   "difficultyTier": 2,
+   "b": -0.41,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Ich ____ vorher etwas sagen sollen, aber ich befürchtete, Sie würden sich ärgern.",
+   "options": [
+    "hätte",
+    "hat",
+    "hatte",
+    "haben"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "Im Originalsatz steht „hätte“.",
+   "sourceLabel": "Tatoeba (CC BY 2.0 FR, raggione)",
+   "sourceUrl": "https://tatoeba.org/en/sentences/show/2718840"
+  },
+  {
+   "id": "tat-4073046",
+   "pillar": "KONJUNKTIV",
+   "difficultyTier": 2,
+   "b": -0.27,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Ach, ich liebe diese Zimtschnecken, ich ____ gleich einen ganzen Haufen davon verdrücken!",
+   "options": [
+    "kann",
+    "konnte",
+    "können",
+    "könnte"
+   ],
+   "correctIndex": 3,
+   "explanationDe": "Im Originalsatz steht „könnte“.",
+   "sourceLabel": "Tatoeba (CC BY 2.0 FR, brunoalbinus)",
+   "sourceUrl": "https://tatoeba.org/en/sentences/show/4073046"
+  },
+  {
+   "id": "plc-konj-1",
+   "pillar": "KONJUNKTIV",
+   "difficultyTier": 2,
+   "origin": "seed",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "„Die Personalleitung sagte, die Beschäftigten ___ weniger krank.“ — Indirekte Rede:",
+   "options": [
+    "seien",
+    "sind",
+    "wären gewesen",
+    "haben gewesen"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "Konjunktiv I (seien, Plural) ist die Standardform der indirekten Rede in Nachrichten."
+  },
+  {
+   "id": "tat-817545",
+   "pillar": "KONJUNKTIV",
+   "difficultyTier": 2,
+   "b": 0.03,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Eigentlich ____ ich Englisch lernen, aber ich sehe mir lieber einen Film an.",
+   "options": [
+    "müsste",
+    "musste",
+    "müssen",
+    "muss"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "Im Originalsatz steht „müsste“.",
+   "sourceLabel": "Tatoeba (CC BY 2.0 FR, Manfredo)",
+   "sourceUrl": "https://tatoeba.org/en/sentences/show/817545"
+  },
+  {
+   "id": "tat-7154336",
+   "pillar": "KONJUNKTIV",
+   "difficultyTier": 2,
+   "b": 0.17,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Ich habe so getan, als ____ ich nicht, wie man den Tresor öffnet.",
+   "options": [
+    "wusste",
+    "weiß",
+    "wüsste",
+    "wissen"
+   ],
+   "correctIndex": 2,
+   "explanationDe": "Im Originalsatz steht „wüsste“.",
+   "sourceLabel": "Tatoeba (CC BY 2.0 FR, Luiaard)",
+   "sourceUrl": "https://tatoeba.org/en/sentences/show/7154336"
+  },
+  {
+   "id": "tat-406137",
+   "pillar": "KONJUNKTIV",
+   "difficultyTier": 3,
+   "b": 0.47,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Wenn es diesen Schwachpunkt nicht ____, sollte ich ihn auf der Stelle einstellen.",
+   "options": [
+    "gibt",
+    "geben",
+    "gäbe",
+    "gab"
+   ],
+   "correctIndex": 2,
+   "explanationDe": "Im Originalsatz steht „gäbe“.",
+   "sourceLabel": "Tatoeba (CC BY 2.0 FR, xtofu80)",
+   "sourceUrl": "https://tatoeba.org/en/sentences/show/406137"
+  },
+  {
+   "id": "gr_konjunktiv1-indirect_01",
+   "pillar": "KONJUNKTIV",
+   "difficultyTier": 3,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Welche Variante gibt „Sie sagt: Ich bin müde.“ als indirekte Rede wieder?",
+   "options": [
+    "Sie sagt, ich sei müde.",
+    "Sie sagt, sie sei müde.",
+    "Sie sagt, sie ist müde.",
+    "Sie sagt, sie wäre müde sein."
+   ],
+   "correctIndex": 1,
+   "explanationDe": "Sein: sei (Konjunktiv I), Pronomen wechselt."
+  },
+  {
+   "id": "gr_konjunktiv1-indirect_05",
+   "pillar": "KONJUNKTIV",
+   "difficultyTier": 3,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Welcher Satz ist korrekt?",
+   "options": [
+    "Der Sprecher erklärte, das Projekt werde verschoben.",
+    "Der Sprecher erklärte, das Projekt wird verschoben.",
+    "Der Sprecher erklärte, das Projekt wurde verschoben werden.",
+    "Der Sprecher erklärte, das Projekt werden verschoben."
+   ],
+   "correctIndex": 0,
+   "explanationDe": "Konjunktiv I Passiv: werde + Partizip II."
+  },
+  {
+   "id": "gr_konjunktiv1-indirect_10",
+   "pillar": "KONJUNKTIV",
+   "difficultyTier": 3,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Die Sprecherin erklärte, die Preise ___ im nächsten Jahr steigen.",
+   "options": [
+    "würden",
+    "wurden",
+    "werden",
+    "würde"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "Plural: Konjunktiv I = Indikativ (werden), daher Konjunktiv II würden."
+  },
+  {
+   "id": "gr_konjunktiv2-hypothetical_02",
+   "pillar": "KONJUNKTIV",
+   "difficultyTier": 3,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Er tut so, als ___ er alles wüsste.",
+   "options": [
+    "weil",
+    "dass",
+    "ob",
+    "wenn"
+   ],
+   "correctIndex": 2,
+   "explanationDe": "Als ob + Konjunktiv II."
+  },
+  {
+   "id": "gr_konjunktiv2-hypothetical_09",
+   "pillar": "KONJUNKTIV",
+   "difficultyTier": 3,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Welcher Satz ist korrekt?",
+   "options": [
+    "Wenn ich Geld hätte, würde ich ein Haus kaufte.",
+    "Wenn ich Geld hatte, würde ich ein Haus kaufen.",
+    "Wenn ich Geld hätte, würde ich ein Haus kaufen.",
+    "Wenn ich Geld würde haben, würde ich ein Haus kaufen."
+   ],
+   "correctIndex": 2,
+   "explanationDe": "Würde + Infinitiv; hätte im Nebensatz."
+  },
+  {
+   "id": "plc-konj-2",
+   "pillar": "KONJUNKTIV",
+   "difficultyTier": 3,
+   "origin": "seed",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "„Wenn die Verwaltung das Personal nicht umorganisierte, ___ das Bürgerbüro schließen müssen.“ — irreale Bedingung:",
+   "options": [
+    "müsste",
+    "muss",
+    "musste",
+    "würde müssen"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "Irreale Bedingung in der Vergangenheitsform verlangt Konjunktiv II (müsste)."
+  },
+  {
+   "id": "tat-5362438",
+   "pillar": "KONJUNKTIV",
+   "difficultyTier": 3,
+   "b": 0.76,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Ich wollte nicht blöde erscheinen, also tat ich, als ____ ich, was vor sich ging.",
+   "options": [
+    "weiß",
+    "wusste",
+    "wüsste",
+    "wissen"
+   ],
+   "correctIndex": 2,
+   "explanationDe": "Im Originalsatz steht „wüsste“.",
+   "sourceLabel": "Tatoeba (CC BY 2.0 FR, brauchinet)",
+   "sourceUrl": "https://tatoeba.org/en/sentences/show/5362438"
+  },
+  {
+   "id": "tat-10503945",
+   "pillar": "KONJUNKTIV",
+   "difficultyTier": 3,
+   "b": 0.91,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Dann ____ man mehr auf Überzeugung als auf Zwang setzen als es bis Dato getan wurde.",
+   "options": [
+    "musste",
+    "müssen",
+    "müsste",
+    "muss"
+   ],
+   "correctIndex": 2,
+   "explanationDe": "Im Originalsatz steht „müsste“.",
+   "sourceLabel": "Tatoeba (CC BY 2.0 FR, MisterTrouser)",
+   "sourceUrl": "https://tatoeba.org/en/sentences/show/10503945"
+  },
+  {
+   "id": "tat-5763673",
+   "pillar": "KONJUNKTIV",
+   "difficultyTier": 4,
+   "b": 1.2,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Tom traute kaum seinen Ohren, als er hörte, dass Maria nach Hause ____, um wieder dort zu wohnen.",
+   "options": [
+    "kommt",
+    "kam",
+    "käme",
+    "kommen"
+   ],
+   "correctIndex": 2,
+   "explanationDe": "Im Originalsatz steht „käme“.",
+   "sourceLabel": "Tatoeba (CC BY 2.0 FR, Pfirsichbaeumchen)",
+   "sourceUrl": "https://tatoeba.org/en/sentences/show/5763673"
+  },
+  {
+   "id": "gr_konjunktiv1-indirect_03",
+   "pillar": "KONJUNKTIV",
+   "difficultyTier": 4,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Welche Variante gibt „Er sagte: Ich habe das Auto verkauft.“ wieder?",
+   "options": [
+    "Er sagte, er hätte das Auto verkauft haben.",
+    "Er sagte, er hat das Auto verkauft.",
+    "Er sagte, ich habe das Auto verkauft.",
+    "Er sagte, er habe das Auto verkauft."
+   ],
+   "correctIndex": 3,
+   "explanationDe": "Vergangenheit: Konjunktiv I von haben + Partizip II."
+  },
+  {
+   "id": "gr_konjunktiv1-indirect_07",
+   "pillar": "KONJUNKTIV",
+   "difficultyTier": 4,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Welcher Satz ist korrekt?",
+   "options": [
+    "Sie fragte, ob er Zeit hat.",
+    "Sie fragte, dass er Zeit habe.",
+    "Sie fragte, ob er Zeit habe.",
+    "Sie fragte, wenn er Zeit habe."
+   ],
+   "correctIndex": 2,
+   "explanationDe": "Indirekte Ja/Nein-Frage mit ob."
+  },
+  {
+   "id": "gr_konjunktiv1-indirect_14",
+   "pillar": "KONJUNKTIV",
+   "difficultyTier": 4,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Welche Wirkung hat Konjunktiv I in einem Pressebericht?",
+   "options": [
+    "Der Autor drückt Zweifel an der Grammatik aus.",
+    "Der Autor bestätigt die Aussage.",
+    "Der Autor distanziert sich von der Aussage.",
+    "Der Autor widerspricht der Aussage."
+   ],
+   "correctIndex": 2,
+   "explanationDe": "Distanz, nicht Zustimmung."
+  },
+  {
+   "id": "gr_konjunktiv2-hypothetical_04",
+   "pillar": "KONJUNKTIV",
+   "difficultyTier": 4,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Ohne deine Hilfe ___ ich es nicht geschafft.",
+   "options": [
+    "hatte",
+    "hätte",
+    "habe",
+    "wäre"
+   ],
+   "correctIndex": 1,
+   "explanationDe": "Ohne + Nomen als irreale Bedingung: hätte + geschafft."
+  },
+  {
+   "id": "gr_konjunktiv2-hypothetical_13",
+   "pillar": "KONJUNKTIV",
+   "difficultyTier": 4,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Was drückt „Er benimmt sich, als wäre er der Chef“ aus?",
+   "options": [
+    "Er ist nicht der Chef, tut aber so.",
+    "Er wird Chef.",
+    "Er war Chef.",
+    "Er ist der Chef."
+   ],
+   "correctIndex": 0,
+   "explanationDe": "Als ob/als + Konjunktiv II = irrealer Vergleich."
+  },
+  {
+   "id": "plc-konj-3",
+   "pillar": "KONJUNKTIV",
+   "difficultyTier": 4,
+   "origin": "seed",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "„Es ___ schon sein, dass Pilotprojekte scheitern.“ — Konzessiv-Konjunktiv II mit absichernder Absicherung:",
+   "options": [
+    "möchte",
+    "könnte",
+    "mag",
+    "wollte"
+   ],
+   "correctIndex": 1,
+   "explanationDe": "könnte sein, dass … gibt ein Zugeständnis ab, ohne die eigene Position aufzugeben."
+  },
+  {
+   "id": "tat-404177",
+   "pillar": "SATZGEFUEGE",
+   "difficultyTier": 1,
+   "b": -1.0,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Du solltest einen Blick auf den Vertrag werfen, ____ du ihn unterschreibst.",
+   "options": [
+    "obwohl",
+    "indem",
+    "sodass",
+    "bevor"
+   ],
+   "correctIndex": 3,
+   "explanationDe": "Im Originalsatz steht „bevor“.",
+   "sourceLabel": "Tatoeba (CC BY 2.0 FR, xtofu80)",
+   "sourceUrl": "https://tatoeba.org/en/sentences/show/404177"
+  },
+  {
+   "id": "tat-1105652",
+   "pillar": "SATZGEFUEGE",
+   "difficultyTier": 1,
+   "b": -0.74,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Der Schmerz ließ nach, ____ die Salbe in seinen Fuß einmassiert wurde.",
+   "options": [
+    "obwohl",
+    "falls",
+    "indem",
+    "während"
+   ],
+   "correctIndex": 3,
+   "explanationDe": "Im Originalsatz steht „während“.",
+   "sourceLabel": "Tatoeba (CC BY 2.0 FR, jast)",
+   "sourceUrl": "https://tatoeba.org/en/sentences/show/1105652"
+  },
+  {
+   "id": "tat-2496787",
+   "pillar": "SATZGEFUEGE",
+   "difficultyTier": 2,
+   "b": -0.48,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Tom und Maria beabsichtigen, morgen wandern zu gehen, ____ das Wetter sich bessert.",
+   "options": [
+    "indem",
+    "falls",
+    "bevor",
+    "nachdem"
+   ],
+   "correctIndex": 1,
+   "explanationDe": "Im Originalsatz steht „falls“.",
+   "sourceLabel": "Tatoeba (CC BY 2.0 FR, raggione)",
+   "sourceUrl": "https://tatoeba.org/en/sentences/show/2496787"
+  },
+  {
+   "id": "gr_adjektivdeklination_02",
+   "pillar": "SATZGEFUEGE",
+   "difficultyTier": 2,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Trotz des schlecht___ Wetters fand das Fest statt.",
+   "options": [
+    "es",
+    "er",
+    "e",
+    "en"
+   ],
+   "correctIndex": 3,
+   "explanationDe": "Genitiv Singular Neutrum nach bestimmtem Artikel: -en."
+  },
+  {
+   "id": "gr_adversativ-konnektoren_01",
+   "pillar": "SATZGEFUEGE",
+   "difficultyTier": 2,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Die Stadt wächst, ___ das Dorf schrumpft.",
+   "options": [
+    "weil",
+    "falls",
+    "während",
+    "damit"
+   ],
+   "correctIndex": 2,
+   "explanationDe": "Während kann Gegensätze markieren."
+  },
+  {
+   "id": "gr_akkusativ-zeitangaben_06",
+   "pillar": "SATZGEFUEGE",
+   "difficultyTier": 2,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Diese ___ habe ich viel zu tun.",
+   "options": [
+    "Wochen",
+    "Woche",
+    "Wöche",
+    "Wochens"
+   ],
+   "correctIndex": 1,
+   "explanationDe": "Akkusativ Femininum."
+  },
+  {
+   "id": "gr_als-ob-vergleich_05",
+   "pillar": "SATZGEFUEGE",
+   "difficultyTier": 2,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Welcher Modus steht nach „als ob“ in der Standardsprache?",
+   "options": [
+    "Konjunktiv I",
+    "Imperativ",
+    "Indikativ",
+    "Konjunktiv II"
+   ],
+   "correctIndex": 3,
+   "explanationDe": "Irrealer Vergleich: Konjunktiv II."
+  },
+  {
+   "id": "plc-satz-1",
+   "pillar": "SATZGEFUEGE",
+   "difficultyTier": 2,
+   "origin": "seed",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "„Die Stadt testet ein Modell. Die Beschäftigten arbeiten vier Tage.“ — Zusammenziehen im konzessiven Nebensatz:",
+   "options": [
+    "Obwohl die Beschäftigten nur vier Tage arbeiten, testet die Stadt ein Modell.",
+    "Während die Stadt ein Modell testet, arbeiten Beschäftigte vier Tage, sondern.",
+    "Die Stadt testet ein Modell, dabei arbeiten vier Tage die Beschäftigten.",
+    "Damit die Stadt ein Modell testet, arbeiten vier Tage."
+   ],
+   "correctIndex": 0,
+   "explanationDe": "Konzessiver Nebensatz mit obwohl + korrekter Satzklammer; die anderen verletzen Wortstellung oder Konnektor."
+  },
+  {
+   "id": "tat-1191006",
+   "pillar": "SATZGEFUEGE",
+   "difficultyTier": 2,
+   "b": -0.22,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Sie rächten sich, ____ sie das Haus des Nachbarn in Brand setzten.",
+   "options": [
+    "falls",
+    "indem",
+    "sofern",
+    "bevor"
+   ],
+   "correctIndex": 1,
+   "explanationDe": "Im Originalsatz steht „indem“.",
+   "sourceLabel": "Tatoeba (CC BY 2.0 FR, Sudajaengi)",
+   "sourceUrl": "https://tatoeba.org/en/sentences/show/1191006"
+  },
+  {
+   "id": "tat-789492",
+   "pillar": "SATZGEFUEGE",
+   "difficultyTier": 2,
+   "b": 0.04,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Frau Brown warnte Beth, dass sie, ____ sie nicht ordentlich esse, dauerhaft übergewichtig sein werde.",
+   "options": [
+    "damit",
+    "während",
+    "falls",
+    "nachdem"
+   ],
+   "correctIndex": 2,
+   "explanationDe": "Im Originalsatz steht „falls“.",
+   "sourceLabel": "Tatoeba (CC BY 2.0 FR, Hans_Adler)",
+   "sourceUrl": "https://tatoeba.org/en/sentences/show/789492"
+  },
+  {
+   "id": "tat-2119953",
+   "pillar": "SATZGEFUEGE",
+   "difficultyTier": 2,
+   "b": 0.16,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Tom wollte noch nicht einmal mit Maria sprechen, ____ sie ihn um Verzeihung gebeten hatte.",
+   "options": [
+    "indem",
+    "damit",
+    "nachdem",
+    "sofern"
+   ],
+   "correctIndex": 2,
+   "explanationDe": "Im Originalsatz steht „nachdem“.",
+   "sourceLabel": "Tatoeba (CC BY 2.0 FR, madoromi)",
+   "sourceUrl": "https://tatoeba.org/en/sentences/show/2119953"
+  },
+  {
+   "id": "tat-9226956",
+   "pillar": "SATZGEFUEGE",
+   "difficultyTier": 3,
+   "b": 0.42,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Wir werden einen Sandkasten im Garten einrichten, ____ die Kinder dort spielen können.",
+   "options": [
+    "bevor",
+    "nachdem",
+    "sodass",
+    "sofern"
+   ],
+   "correctIndex": 2,
+   "explanationDe": "Im Originalsatz steht „sodass“.",
+   "sourceLabel": "Tatoeba (CC BY 2.0 FR, felix63)",
+   "sourceUrl": "https://tatoeba.org/en/sentences/show/9226956"
+  },
+  {
+   "id": "gr_adjektivdeklination_08",
+   "pillar": "SATZGEFUEGE",
+   "difficultyTier": 3,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Welcher Satz ist korrekt?",
+   "options": [
+    "Aufgrund starkem Regens wurde das Spiel abgesagt.",
+    "Aufgrund starker Regens wurde das Spiel abgesagt.",
+    "Aufgrund starken Regens wurde das Spiel abgesagt.",
+    "Aufgrund starke Regens wurde das Spiel abgesagt."
+   ],
+   "correctIndex": 2,
+   "explanationDe": "Genitiv Maskulinum ohne Artikel: -en."
+  },
+  {
+   "id": "gr_adversativ-konnektoren_11",
+   "pillar": "SATZGEFUEGE",
+   "difficultyTier": 3,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Der Plan ist gut, ___ fehlt das Geld.",
+   "options": [
+    "doch",
+    "damit",
+    "sodass",
+    "weil"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "Doch steht auf Position 0 und verbindet Hauptsätze."
+  },
+  {
+   "id": "gr_akkusativ-zeitangaben_08",
+   "pillar": "SATZGEFUEGE",
+   "difficultyTier": 3,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Was bedeutet „tags darauf“?",
+   "options": [
+    "jeden Tag",
+    "zwei Tage vorher",
+    "am nächsten Tag",
+    "am selben Tag"
+   ],
+   "correctIndex": 2,
+   "explanationDe": "Tags: Genitiv."
+  },
+  {
+   "id": "gr_als-ob-vergleich_11",
+   "pillar": "SATZGEFUEGE",
+   "difficultyTier": 3,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Welcher Satz drückt einen irrealen Vergleich aus?",
+   "options": [
+    "Er rennt, als ob er verfolgt würde.",
+    "Er rennt, weil er verfolgt wird.",
+    "Er rennt, obwohl er verfolgt wird.",
+    "Er rennt, damit er verfolgt wird."
+   ],
+   "correctIndex": 0,
+   "explanationDe": "Nur der erste vergleicht mit einer unwirklichen Situation."
+  },
+  {
+   "id": "gr_apposition-genitivattribut_02",
+   "pillar": "SATZGEFUEGE",
+   "difficultyTier": 3,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Frau Müller, ___ Leiterin der Abteilung, hat zugestimmt.",
+   "options": [
+    "der",
+    "dem",
+    "die",
+    "den"
+   ],
+   "correctIndex": 2,
+   "explanationDe": "Die Apposition steht im Nominativ wie Frau Müller."
+  },
+  {
+   "id": "gr_bekommen-passiv_08",
+   "pillar": "SATZGEFUEGE",
+   "difficultyTier": 3,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Welcher Satz zeigt Dativpassiv?",
+   "options": [
+    "Sie bekam einen Brief.",
+    "Sie bekam Angst.",
+    "Sie bekam das Zeugnis überreicht.",
+    "Sie bekam ein Kind."
+   ],
+   "correctIndex": 2,
+   "explanationDe": "Bekommen + Partizip II."
+  },
+  {
+   "id": "plc-satz-2",
+   "pillar": "SATZGEFUEGE",
+   "difficultyTier": 3,
+   "origin": "seed",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "„Die Bilanz fällt uneinheitlich aus. Die Personalleitung spricht von Entlastung.“ — welche partizipiale Verknüpfung:",
+   "options": [
+    "Die Bilanz fällt uneinheitlich aus, wobei die Personalleitung von Entlastung spricht.",
+    "Die Bilanz fällt uneinheitlich aus, sprechend die Personalleitung von Entlastung.",
+    "Die Bilanz, uneinheitlich ausfallend, spricht von Entlastung die Personalleitung.",
+    "Die Bilanz fällt aus, und zwar uneinheitlich, deshalb spricht die Personalleitung von Entlastung."
+   ],
+   "correctIndex": 0,
+   "explanationDe": "wobei leitet einen beiläufigen Nebensatz an — nur diese Variante ist korrekt verbunden."
+  },
+  {
+   "id": "tat-6728968",
+   "pillar": "SATZGEFUEGE",
+   "difficultyTier": 3,
+   "b": 0.68,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Wenn Menschen eine neue Sprache erlernen, sind die Strukturen ihrer Muttersprache noch immer in ihrem Unterbewusstsein aktiv, ____ sie die zweitgelernte anwenden.",
+   "options": [
+    "falls",
+    "damit",
+    "sodass",
+    "während"
+   ],
+   "correctIndex": 3,
+   "explanationDe": "Im Originalsatz steht „während“.",
+   "sourceLabel": "Tatoeba (CC BY 2.0 FR, Esperantostern)",
+   "sourceUrl": "https://tatoeba.org/en/sentences/show/6728968"
+  },
+  {
+   "id": "tat-1446349",
+   "pillar": "SATZGEFUEGE",
+   "difficultyTier": 3,
+   "b": 0.94,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Der Rücktritt des höchsten deutschen Mandatsträgers kam, ____ die Staatsanwaltschaft beim Bundestag, dem deutschen Parlament, die Aufhebung der Immunität des Präsidenten beantragte.",
+   "options": [
+    "falls",
+    "obgleich",
+    "damit",
+    "nachdem"
+   ],
+   "correctIndex": 3,
+   "explanationDe": "Im Originalsatz steht „nachdem“.",
+   "sourceLabel": "Tatoeba (CC BY 2.0 FR, Espi)",
+   "sourceUrl": "https://tatoeba.org/en/sentences/show/1446349"
+  },
+  {
+   "id": "tat-5385569",
+   "pillar": "SATZGEFUEGE",
+   "difficultyTier": 4,
+   "b": 1.2,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Ein Großteil neuer, zivilrechtlicher Normen beruht auf europäischen Richtlinien, ____ sich ihre Auslegung am europäischen Maßstab zu orientieren hat.",
+   "options": [
+    "während",
+    "nachdem",
+    "damit",
+    "sodass"
+   ],
+   "correctIndex": 3,
+   "explanationDe": "Im Originalsatz steht „sodass“.",
+   "sourceLabel": "Tatoeba (CC BY 2.0 FR, 7evenbananas)",
+   "sourceUrl": "https://tatoeba.org/en/sentences/show/5385569"
+  },
+  {
+   "id": "gr_als-ob-vergleich_10",
+   "pillar": "SATZGEFUEGE",
+   "difficultyTier": 4,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Welcher Satz ist korrekt?",
+   "options": [
+    "Es ist nicht so, als ob wir hätten keine Wahl.",
+    "Es ist nicht so, als ob hätten wir keine Wahl.",
+    "Es ist nicht so, als ob wir keine Wahl hätten.",
+    "Es ist nicht so, als wir keine Wahl hätten ob."
+   ],
+   "correctIndex": 2,
+   "explanationDe": "Als ob: Verb am Ende."
+  },
+  {
+   "id": "gr_bekommen-passiv_05",
+   "pillar": "SATZGEFUEGE",
+   "difficultyTier": 4,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Welche Variante sagt dasselbe wie: „Man hat ihr die Stelle angeboten“?",
+   "options": [
+    "Sie hat die Stelle angebotet bekommen.",
+    "Sie hat die Stelle anbieten bekommen.",
+    "Sie ist die Stelle angeboten worden.",
+    "Sie hat die Stelle angeboten bekommen."
+   ],
+   "correctIndex": 3,
+   "explanationDe": "Perfekt: hat … angeboten bekommen."
+  },
+  {
+   "id": "gr_concession_04",
+   "pillar": "SATZGEFUEGE",
+   "difficultyTier": 4,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Er schaffte die Prüfung, ___ er kaum gelernt hatte.",
+   "options": [
+    "obgleich zu",
+    "trotzdem",
+    "dennoch",
+    "obwohl"
+   ],
+   "correctIndex": 3,
+   "explanationDe": "Nebensatz mit Endstellung."
+  },
+  {
+   "id": "gr_conditional-connectors_06",
+   "pillar": "SATZGEFUEGE",
+   "difficultyTier": 4,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Welche Variante sagt dasselbe wie: „Falls es regnet, sagen wir ab.“?",
+   "options": [
+    "Soll es regnen, sagen wir ab.",
+    "Sollte regnet es, sagen wir ab.",
+    "Sollte es regnen, sagen wir ab.",
+    "Sollen es regnen, sagen wir ab."
+   ],
+   "correctIndex": 2,
+   "explanationDe": "Sollte + Infinitiv."
+  },
+  {
+   "id": "wp-266488664-930",
+   "pillar": "NOMEN_VERB",
+   "difficultyTier": 1,
+   "b": -1.0,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Die Begriffe „Abstand“ und „Winkelmaß“ ____ hier nicht vor, wohl aber Streckenverhältnisse und Parallelität.",
+   "options": [
+    "geben",
+    "setzen",
+    "kommen",
+    "treffen"
+   ],
+   "correctIndex": 2,
+   "explanationDe": "Im Originalsatz steht „kommen“.",
+   "sourceLabel": "de.wikipedia.org, „Euklidische Geometrie“ (CC BY-SA 4.0, Wikipedia-Autoren (Versionsgeschichte unter source_url))",
+   "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=266488664"
+  },
+  {
+   "id": "wp-268220975-1297",
+   "pillar": "NOMEN_VERB",
+   "difficultyTier": 1,
+   "b": -0.78,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Probeweises Abschatten von kleinen Messobjekten kann Hinweise auf den Einfluss von Fremdlicht ____.",
+   "options": [
+    "geben",
+    "stellen",
+    "leisten",
+    "erteilen"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "Im Originalsatz steht „geben“.",
+   "sourceLabel": "de.wikipedia.org, „Wärmebildkamera“ (CC BY-SA 4.0, Wikipedia-Autoren (Versionsgeschichte unter source_url))",
+   "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=268220975"
+  },
+  {
+   "id": "wp-269419938-837",
+   "pillar": "NOMEN_VERB",
+   "difficultyTier": 2,
+   "b": -0.56,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Es kommen auch Dritte in Betracht, die Einfluss auf das Wahlergebnis ____ könnten.",
+   "options": [
+    "nehmen",
+    "halten",
+    "gehen",
+    "setzen"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "Im Originalsatz steht „nehmen“.",
+   "sourceLabel": "de.wikipedia.org, „Wahlprüfung“ (CC BY-SA 4.0, Wikipedia-Autoren (Versionsgeschichte unter source_url))",
+   "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=269419938"
+  },
+  {
+   "id": "wp-264565848-2061",
+   "pillar": "NOMEN_VERB",
+   "difficultyTier": 2,
+   "b": -0.34,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Patienten, welche einer stationären Behandlung bedürfen, müssen die Krankenhäuser und Gesundheitszentren der umliegenden Städte und Gemeinden in Anspruch ____.",
+   "options": [
+    "ziehen",
+    "legen",
+    "gehen",
+    "nehmen"
+   ],
+   "correctIndex": 3,
+   "explanationDe": "Im Originalsatz steht „nehmen“.",
+   "sourceLabel": "de.wikipedia.org, „Nea Smyrni“ (CC BY-SA 4.0, Wikipedia-Autoren (Versionsgeschichte unter source_url))",
+   "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=264565848"
+  },
+  {
+   "id": "gr_adjektiv-praepositionen_11",
+   "pillar": "NOMEN_VERB",
+   "difficultyTier": 2,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Welche Präposition passt zu „interessiert“?",
+   "options": [
+    "für",
+    "an",
+    "auf",
+    "über"
+   ],
+   "correctIndex": 1,
+   "explanationDe": "Interessiert an + Dativ."
+  },
+  {
+   "id": "gr_funktionsverbgefuege_03",
+   "pillar": "NOMEN_VERB",
+   "difficultyTier": 2,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Das Gesetz tritt am 1. Januar in ___.",
+   "options": [
+    "Betracht",
+    "Kraft",
+    "Gang",
+    "Betrieb"
+   ],
+   "correctIndex": 1,
+   "explanationDe": "In Kraft treten."
+  },
+  {
+   "id": "gr_genus-plural-homonyme_01",
+   "pillar": "NOMEN_VERB",
+   "difficultyTier": 2,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "___ Datum steht oben auf dem Brief.",
+   "options": [
+    "Die",
+    "Den",
+    "Das",
+    "Der"
+   ],
+   "correctIndex": 2,
+   "explanationDe": "Das Datum, Plural: die Daten."
+  },
+  {
+   "id": "gr_lassen-brauchen_08",
+   "pillar": "NOMEN_VERB",
+   "difficultyTier": 2,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Du brauchst es nur ___ sagen.",
+   "options": [
+    "um",
+    "statt",
+    "ohne",
+    "zu"
+   ],
+   "correctIndex": 3,
+   "explanationDe": "Nur brauchen zu."
+  },
+  {
+   "id": "plc-nv-1",
+   "pillar": "NOMEN_VERB",
+   "difficultyTier": 2,
+   "origin": "seed",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Welche Kollokation ist korrekt?",
+   "options": [
+    "eine Entscheidung treffen",
+    "eine Entscheidung machen",
+    "eine Entscheidung nehmen",
+    "eine Entscheidung geben"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "Entscheidungen trifft man; make/geben/nehmen sind Interferenzfehler."
+  },
+  {
+   "id": "wp-272578215-575",
+   "pillar": "NOMEN_VERB",
+   "difficultyTier": 2,
+   "b": -0.23,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Als Beizeichen mit Bezug auf die Landschaft ____ sich häufig auch ein Mäanderband im Abschnitt oder ein Mäanderkreis als Umrandung auf der Münzrückseite.",
+   "options": [
+    "treffen",
+    "erteilen",
+    "finden",
+    "bringen"
+   ],
+   "correctIndex": 2,
+   "explanationDe": "Im Originalsatz steht „finden“.",
+   "sourceLabel": "de.wikipedia.org, „Magnesia am Mäander“ (CC BY-SA 4.0, Wikipedia-Autoren (Versionsgeschichte unter source_url))",
+   "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272578215"
+  },
+  {
+   "id": "wp-271990656-936",
+   "pillar": "NOMEN_VERB",
+   "difficultyTier": 2,
+   "b": -0.01,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Nach Kriegsende bemühte sich die sowjetische Militäradministration, die Erbgesundheitsrichter zur Verantwortung zu ____.",
+   "options": [
+    "bringen",
+    "ziehen",
+    "finden",
+    "erteilen"
+   ],
+   "correctIndex": 1,
+   "explanationDe": "Im Originalsatz steht „ziehen“.",
+   "sourceLabel": "de.wikipedia.org, „Zwangssterilisation“ (CC BY-SA 4.0, Wikipedia-Autoren (Versionsgeschichte unter source_url))",
+   "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=271990656"
+  },
+  {
+   "id": "wp-271188669-2102",
+   "pillar": "NOMEN_VERB",
+   "difficultyTier": 3,
+   "b": 0.21,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Des Weiteren wurden&nbsp;– wie bei der benachbarten Britischen Botschaft&nbsp;– versenkbare Betonpoller rund um das Gebäude errichtet, um Fahrzeuge auf Abstand zum Gebäude zu ____.",
+   "options": [
+    "leisten",
+    "treffen",
+    "halten",
+    "bringen"
+   ],
+   "correctIndex": 2,
+   "explanationDe": "Im Originalsatz steht „halten“.",
+   "sourceLabel": "de.wikipedia.org, „Botschaft der Vereinigten Staaten in Berlin“ (CC BY-SA 4.0, Wikipedia-Autoren (Versionsgeschichte unter source_url))",
+   "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=271188669"
+  },
+  {
+   "id": "wp-261130344-1875",
+   "pillar": "NOMEN_VERB",
+   "difficultyTier": 3,
+   "b": 0.43,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Auch das genaue Gegenteil kann der Fall sein, wenn der Bottom so gefesselt wird, dass er sich anstrengen oder selbst quälen muss, um die erwartete Stellung zu ____.",
+   "options": [
+    "stellen",
+    "halten",
+    "setzen",
+    "ziehen"
+   ],
+   "correctIndex": 1,
+   "explanationDe": "Im Originalsatz steht „halten“.",
+   "sourceLabel": "de.wikipedia.org, „Lebendmöbel“ (CC BY-SA 4.0, Wikipedia-Autoren (Versionsgeschichte unter source_url))",
+   "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=261130344"
+  },
+  {
+   "id": "wp-268064513-2071",
+   "pillar": "NOMEN_VERB",
+   "difficultyTier": 3,
+   "b": 0.54,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Die reifen Mikrogametozyten und Makrogametozyten können von Stechmücken bei einer Blutmahlzeit aufgenommen werden und im Darm des Insekts einen neuen Entwicklungszyklus in Gang ____.",
+   "options": [
+    "stellen",
+    "erteilen",
+    "halten",
+    "setzen"
+   ],
+   "correctIndex": 3,
+   "explanationDe": "Im Originalsatz steht „setzen“.",
+   "sourceLabel": "de.wikipedia.org, „Plasmodium falciparum“ (CC BY-SA 4.0, Wikipedia-Autoren (Versionsgeschichte unter source_url))",
+   "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=268064513"
+  },
+  {
+   "id": "gr_adjektiv-praepositionen_09",
+   "pillar": "NOMEN_VERB",
+   "difficultyTier": 3,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Welcher Satz ist korrekt?",
+   "options": [
+    "Er ist abhängig an seinen Eltern.",
+    "Er ist abhängig für seine Eltern.",
+    "Er ist abhängig auf seine Eltern.",
+    "Er ist abhängig von seinen Eltern."
+   ],
+   "correctIndex": 3,
+   "explanationDe": "Abhängig von + Dativ."
+  },
+  {
+   "id": "gr_funktionsverbgefuege_12",
+   "pillar": "NOMEN_VERB",
+   "difficultyTier": 3,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Welcher Satz ist korrekt?",
+   "options": [
+    "Das Gesetz tritt auf Kraft.",
+    "Das Gesetz tritt in Kraft.",
+    "Das Gesetz tritt an Kraft.",
+    "Das Gesetz tritt zu Kraft."
+   ],
+   "correctIndex": 1,
+   "explanationDe": "In Kraft treten."
+  },
+  {
+   "id": "gr_genus-plural-homonyme_12",
+   "pillar": "NOMEN_VERB",
+   "difficultyTier": 3,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Welche Form passt: „Das Wörterbuch enthält 50 000 ___“?",
+   "options": [
+    "Wörtern",
+    "Wortes",
+    "Worte",
+    "Wörter"
+   ],
+   "correctIndex": 3,
+   "explanationDe": "Einzelne Wörter: Wörter."
+  },
+  {
+   "id": "gr_lassen-brauchen_11",
+   "pillar": "NOMEN_VERB",
+   "difficultyTier": 3,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Die Daten lassen ___ auf zwei Arten deuten.",
+   "options": [
+    "uns",
+    "sich",
+    "dich",
+    "ihn"
+   ],
+   "correctIndex": 1,
+   "explanationDe": "Reflexiv in der 3. Person: sich."
+  },
+  {
+   "id": "gr_n-deklination_07",
+   "pillar": "NOMEN_VERB",
+   "difficultyTier": 3,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Welches Nomen folgt der n-Deklination?",
+   "options": [
+    "der Vater",
+    "der Mensch",
+    "der Stuhl",
+    "der Wagen"
+   ],
+   "correctIndex": 1,
+   "explanationDe": "Mensch: den Menschen."
+  },
+  {
+   "id": "plc-nv-2",
+   "pillar": "NOMEN_VERB",
+   "difficultyTier": 3,
+   "origin": "seed",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "In einer Besprechung: „Wir ___ die Ergebnisse in Betracht.“",
+   "options": [
+    "ziehen",
+    "nehmen",
+    "setzen",
+    "stellen"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "etwas in Betracht ziehen ist die feste Verbindung."
+  },
+  {
+   "id": "wp-230813116-1904",
+   "pillar": "NOMEN_VERB",
+   "difficultyTier": 3,
+   "b": 0.76,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Ardanos versucht danach, durch Zugriff auf Gawen seine Enkelin Eilan unter Druck zu ____, doch Caillean kann erreichen, dass Gawen in Vernemeton von einer Leihmutter erzogen wird.",
+   "options": [
+    "geben",
+    "leisten",
+    "setzen",
+    "erteilen"
+   ],
+   "correctIndex": 2,
+   "explanationDe": "Im Originalsatz steht „setzen“.",
+   "sourceLabel": "de.wikipedia.org, „Die Wälder von Albion“ (CC BY-SA 4.0, Wikipedia-Autoren (Versionsgeschichte unter source_url))",
+   "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=230813116"
+  },
+  {
+   "id": "wp-260959078-1887",
+   "pillar": "NOMEN_VERB",
+   "difficultyTier": 3,
+   "b": 0.98,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Er formuliert damit einen Nerd, einen Rechenknecht, welcher im Zweifelsfall für die Ergebnisse seines Handelns in geringerem Umfang zur Verantwortung zu ____ sei, als seine Tabelliermaschine.",
+   "options": [
+    "halten",
+    "leisten",
+    "geben",
+    "ziehen"
+   ],
+   "correctIndex": 3,
+   "explanationDe": "Im Originalsatz steht „ziehen“.",
+   "sourceLabel": "de.wikipedia.org, „Maschinelles Berichtswesen“ (CC BY-SA 4.0, Wikipedia-Autoren (Versionsgeschichte unter source_url))",
+   "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=260959078"
+  },
+  {
+   "id": "wp-266255529-757",
+   "pillar": "NOMEN_VERB",
+   "difficultyTier": 4,
+   "b": 1.2,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Danach müssen die Kreditinstitute insbesondere im Giroverhältnis Rechnung ____ und dem Bankkunden durch die Erteilung von Kontoauszügen eine Kontrolle über die getroffenen Verfügungen ermöglichen und ihm eine Übersicht über den Kontostand erleichtern.",
+   "options": [
+    "finden",
+    "setzen",
+    "ziehen",
+    "legen"
+   ],
+   "correctIndex": 3,
+   "explanationDe": "Im Originalsatz steht „legen“.",
+   "sourceLabel": "de.wikipedia.org, „Kontoauszug“ (CC BY-SA 4.0, Wikipedia-Autoren (Versionsgeschichte unter source_url))",
+   "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=266255529"
+  },
+  {
+   "id": "gr_funktionsverbgefuege_09",
+   "pillar": "NOMEN_VERB",
+   "difficultyTier": 4,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Welche Variante sagt dasselbe wie: „Wir untersuchen den Fall“?",
+   "options": [
+    "Wir halten eine Untersuchung des Falls.",
+    "Wir tun eine Untersuchung des Falls durch.",
+    "Wir führen eine Untersuchung des Falls durch.",
+    "Wir lassen eine Untersuchung des Falls ab."
+   ],
+   "correctIndex": 2,
+   "explanationDe": "Eine Untersuchung durchführen."
+  },
+  {
+   "id": "gr_genus-plural-homonyme_11",
+   "pillar": "NOMEN_VERB",
+   "difficultyTier": 4,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Welche Form passt: „Er sagte nur wenige ___“ (ein zusammenhängender Satz)?",
+   "options": [
+    "Worte",
+    "Wörter",
+    "Wörte",
+    "Worten"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "Worte: zusammenhängende Äußerungen; Wörter: einzelne Wörter."
+  },
+  {
+   "id": "gr_lassen-brauchen_03",
+   "pillar": "NOMEN_VERB",
+   "difficultyTier": 4,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Welcher Satz ist korrekt (Standardsprache)?",
+   "options": [
+    "Sie hat uns warten lassen.",
+    "Sie hat uns warten gelassen.",
+    "Sie hat uns warten gelassen hat.",
+    "Sie hat uns gewartet lassen."
+   ],
+   "correctIndex": 0,
+   "explanationDe": "Ersatzinfinitiv: warten lassen."
+  },
+  {
+   "id": "plc-nv-3",
+   "pillar": "NOMEN_VERB",
+   "difficultyTier": 4,
+   "origin": "seed",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Amtsdeutsch: „Dem Antrag wird ___ entsprochen.“",
+   "options": [
+    "stattgebend",
+    "entsprechenden",
+    "stattgegeben",
+    "zugestimmt gebend"
+   ],
+   "correctIndex": 2,
+   "explanationDe": "Dem Antrag wird stattgegeben — festes Passiv der Verwaltungssprache."
+  },
+  {
+   "id": "wp-244919819-1216",
+   "pillar": "ADJEKTIV_NOMEN",
+   "difficultyTier": 1,
+   "b": -0.94,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Trotz einer ____ Leistungen des russischen Torhüters, stand es am Ende 1:4.",
+   "options": [
+    "anrückenden",
+    "überzeugenden",
+    "rivalisierenden",
+    "leitenden"
+   ],
+   "correctIndex": 1,
+   "explanationDe": "Im Originalsatz steht „überzeugenden“.",
+   "sourceLabel": "de.wikipedia.org, „Super Series 2007“ (CC BY-SA 4.0, Wikipedia-Autoren (Versionsgeschichte unter source_url))",
+   "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=244919819"
+  },
+  {
+   "id": "wp-268556855-1435",
+   "pillar": "ADJEKTIV_NOMEN",
+   "difficultyTier": 1,
+   "b": -0.83,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Auch wurde die ____ Druckerei für eine weitere Druckmaschine um einen Anbau erweitert.",
+   "options": [
+    "bestehende",
+    "konkurrierende",
+    "vorübergehende",
+    "angehende"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "Im Originalsatz steht „bestehende“.",
+   "sourceLabel": "de.wikipedia.org, „Nussbaum Medien“ (CC BY-SA 4.0, Wikipedia-Autoren (Versionsgeschichte unter source_url))",
+   "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=268556855"
+  },
+  {
+   "id": "wp-252324894-1481",
+   "pillar": "ADJEKTIV_NOMEN",
+   "difficultyTier": 1,
+   "b": -0.72,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Die Schnauze ist leicht abgeflacht und deutet auf das ____ Verhalten dieser Schlange hin.",
+   "options": [
+    "umgebende",
+    "grabende",
+    "fortlaufende",
+    "funktionierende"
+   ],
+   "correctIndex": 1,
+   "explanationDe": "Im Originalsatz steht „grabende“.",
+   "sourceLabel": "de.wikipedia.org, „Maulwurfsnatter“ (CC BY-SA 4.0, Wikipedia-Autoren (Versionsgeschichte unter source_url))",
+   "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=252324894"
+  },
+  {
+   "id": "wp-249583442-1022",
+   "pillar": "ADJEKTIV_NOMEN",
+   "difficultyTier": 2,
+   "b": -0.61,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Ende der 1950er Jahre folgte zur Versorgung der ____ Siedlung das heutige Einkaufszentrum und Geschäftszentrum.",
+   "options": [
+    "gegenüberliegenden",
+    "drohenden",
+    "leerstehenden",
+    "wachsenden"
+   ],
+   "correctIndex": 3,
+   "explanationDe": "Im Originalsatz steht „wachsenden“.",
+   "sourceLabel": "de.wikipedia.org, „Heksenberg“ (CC BY-SA 4.0, Wikipedia-Autoren (Versionsgeschichte unter source_url))",
+   "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=249583442"
+  },
+  {
+   "id": "wp-253625454-202",
+   "pillar": "ADJEKTIV_NOMEN",
+   "difficultyTier": 2,
+   "b": -0.5,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Januar 2007 bis Ende 2009 bekleidete Birgit Fischer das Amt der ____ Vorstandsvorsitzenden der Barmer Ersatzkasse.",
+   "options": [
+    "auftretenden",
+    "stellvertretenden",
+    "entsprechenden",
+    "angehenden"
+   ],
+   "correctIndex": 1,
+   "explanationDe": "Im Originalsatz steht „stellvertretenden“.",
+   "sourceLabel": "de.wikipedia.org, „Birgit Fischer (Politikerin)“ (CC BY-SA 4.0, Wikipedia-Autoren (Versionsgeschichte unter source_url))",
+   "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=253625454"
+  },
+  {
+   "id": "wp-272280934-424",
+   "pillar": "ADJEKTIV_NOMEN",
+   "difficultyTier": 2,
+   "b": -0.39,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Zudem wurden Vorwürfe gegen John Laurinaitis publik, der ebenfalls eine ____ Position in der WWE innehatte.",
+   "options": [
+    "leitende",
+    "anschließende",
+    "bestimmende",
+    "vorübergehende"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "Im Originalsatz steht „leitende“.",
+   "sourceLabel": "de.wikipedia.org, „Vince McMahon“ (CC BY-SA 4.0, Wikipedia-Autoren (Versionsgeschichte unter source_url))",
+   "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272280934"
+  },
+  {
+   "id": "wp-270329933-180",
+   "pillar": "ADJEKTIV_NOMEN",
+   "difficultyTier": 2,
+   "b": -0.28,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Durch den ____ Katheter ist eine bedarfsgerechte Dosierung der Medikamente und auch eine effektive postoperative Schmerztherapie möglich.",
+   "options": [
+    "liegenden",
+    "wiederkehrenden",
+    "fliegenden",
+    "fortschreitenden"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "Im Originalsatz steht „liegenden“.",
+   "sourceLabel": "de.wikipedia.org, „Spinalanästhesie“ (CC BY-SA 4.0, Wikipedia-Autoren (Versionsgeschichte unter source_url))",
+   "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=270329933"
+  },
+  {
+   "id": "plc-adjn-1",
+   "pillar": "ADJEKTIV_NOMEN",
+   "difficultyTier": 2,
+   "origin": "seed",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "„Nach einer ___ Untersuchung war der Verdacht ausgeräumt.“ — Welche Form passt?",
+   "options": [
+    "gründlichen",
+    "gründliche",
+    "gründlichem",
+    "gründlicher"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "Nach dem unbestimmten Artikel im Dativ steht die schwache Adjektivendung -en: einer gründlichen Untersuchung."
+  },
+  {
+   "id": "wp-213132449-1092",
+   "pillar": "ADJEKTIV_NOMEN",
+   "difficultyTier": 2,
+   "b": -0.17,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "März 1913 war der ____ Gouverneur Joseph Taylor Robinson von seinem Amt zurückgetreten, um in den US-Senat zu wechseln.",
+   "options": [
+    "funktionierende",
+    "amtierende",
+    "verbleibende",
+    "ausführende"
+   ],
+   "correctIndex": 1,
+   "explanationDe": "Im Originalsatz steht „amtierende“.",
+   "sourceLabel": "de.wikipedia.org, „William Kavanaugh Oldham“ (CC BY-SA 4.0, Wikipedia-Autoren (Versionsgeschichte unter source_url))",
+   "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=213132449"
+  },
+  {
+   "id": "wp-263019770-277",
+   "pillar": "ADJEKTIV_NOMEN",
+   "difficultyTier": 2,
+   "b": -0.06,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Die Gemeinde ist ein ____ Industriestandort in der Region mit über 2000 Arbeits- und Ausbildungsplätzen, 1700 Einpendlern sowie 600 Auspendlern.",
+   "options": [
+    "geschäftsführender",
+    "ausziehender",
+    "bedeutender",
+    "frierender"
+   ],
+   "correctIndex": 2,
+   "explanationDe": "Im Originalsatz steht „bedeutender“.",
+   "sourceLabel": "de.wikipedia.org, „Rietheim-Weilheim“ (CC BY-SA 4.0, Wikipedia-Autoren (Versionsgeschichte unter source_url))",
+   "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=263019770"
+  },
+  {
+   "id": "wp-259580750-88",
+   "pillar": "ADJEKTIV_NOMEN",
+   "difficultyTier": 2,
+   "b": 0.05,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "An der Hautklinik des Universitätsklinikums Hamburg-Eppendorf versuchte der Assistenzarzt Karl-Heinz Schulz zunächst erfolglos, mit Hilfe des Kaninchenohrtests die ____ Substanz einzugrenzen.",
+   "options": [
+    "brennende",
+    "durchgreifende",
+    "verursachende",
+    "vorübergehende"
+   ],
+   "correctIndex": 2,
+   "explanationDe": "Im Originalsatz steht „verursachende“.",
+   "sourceLabel": "de.wikipedia.org, „Chlorakne“ (CC BY-SA 4.0, Wikipedia-Autoren (Versionsgeschichte unter source_url))",
+   "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=259580750"
+  },
+  {
+   "id": "wp-249986553-195",
+   "pillar": "ADJEKTIV_NOMEN",
+   "difficultyTier": 2,
+   "b": 0.16,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Schließlich wird der Hofnarr als heimlicher, unehelicher Sohn des Königs und leiblicher Bruder des ____ Thronfolgers entlarvt und zum neuen König gekrönt.",
+   "options": [
+    "vergleichenden",
+    "schauspielenden",
+    "durchgehenden",
+    "leuchtenden"
+   ],
+   "correctIndex": 1,
+   "explanationDe": "Im Originalsatz steht „schauspielenden“.",
+   "sourceLabel": "de.wikipedia.org, „MacBest“ (CC BY-SA 4.0, Wikipedia-Autoren (Versionsgeschichte unter source_url))",
+   "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=249986553"
+  },
+  {
+   "id": "wp-272446637-393",
+   "pillar": "ADJEKTIV_NOMEN",
+   "difficultyTier": 3,
+   "b": 0.28,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Juni 1972 wieder: Paris FC verblieb mit dem ____ Kader in der Division 1, wohingegen PSG in die drittklassige National versetzt wurde.",
+   "options": [
+    "gesetzgebenden",
+    "gegenüberliegenden",
+    "expandierenden",
+    "bestehenden"
+   ],
+   "correctIndex": 3,
+   "explanationDe": "Im Originalsatz steht „bestehenden“.",
+   "sourceLabel": "de.wikipedia.org, „Paris Saint-Germain“ (CC BY-SA 4.0, Wikipedia-Autoren (Versionsgeschichte unter source_url))",
+   "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272446637"
+  },
+  {
+   "id": "wp-268231457-58",
+   "pillar": "ADJEKTIV_NOMEN",
+   "difficultyTier": 3,
+   "b": 0.39,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Ähnlich wie in anderen Teilgebieten der Mathematik, sind die ____ Abbildungen, welche in der linearen Algebra die linearen Abbildungen sind, von besonderem Interesse.",
+   "options": [
+    "darunterliegenden",
+    "vorangehenden",
+    "strukturerhaltenden",
+    "zusammenhängenden"
+   ],
+   "correctIndex": 2,
+   "explanationDe": "Im Originalsatz steht „strukturerhaltenden“.",
+   "sourceLabel": "de.wikipedia.org, „Lineare Algebra“ (CC BY-SA 4.0, Wikipedia-Autoren (Versionsgeschichte unter source_url))",
+   "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=268231457"
+  },
+  {
+   "id": "wp-267655159-303",
+   "pillar": "ADJEKTIV_NOMEN",
+   "difficultyTier": 3,
+   "b": 0.5,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Diese dienen vor allem zur Ergänzung des regulären Linienverkehrs in weniger dicht besiedelten Gebieten oder außerhalb der Hauptverkehrszeiten und gewährleisten so eine ____ Mobilität.",
+   "options": [
+    "vorliegende",
+    "flächendeckende",
+    "irreführende",
+    "kommende"
+   ],
+   "correctIndex": 1,
+   "explanationDe": "Im Originalsatz steht „flächendeckende“.",
+   "sourceLabel": "de.wikipedia.org, „Heilbronner Hohenloher Haller Nahverkehr“ (CC BY-SA 4.0, Wikipedia-Autoren (Versionsgeschichte unter source_url))",
+   "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=267655159"
+  },
+  {
+   "id": "plc-adjn-2",
+   "pillar": "ADJEKTIV_NOMEN",
+   "difficultyTier": 3,
+   "origin": "seed",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "„Die Aussage stützt sich auf eine ___ Umfrage unter 2.000 Studierenden.“ — Welche Form passt?",
+   "options": [
+    "repräsentative",
+    "repräsentativ",
+    "repräsentativen",
+    "repräsentatives"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "Nach dem unbestimmten Artikel im Akkusativ (Femininum) steht die Endung -e: eine repräsentative Umfrage."
+  },
+  {
+   "id": "wp-249256726-1132",
+   "pillar": "ADJEKTIV_NOMEN",
+   "difficultyTier": 3,
+   "b": 0.61,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Da er – wie auch die meisten anderen Ärzte – die ____ Wirkung auf ihre Säure zurückführte, lag es nahe, auf billigere, saure Lebensmittel auszuweichen.",
+   "options": [
+    "beratende",
+    "weitergehende",
+    "heilende",
+    "aufstrebende"
+   ],
+   "correctIndex": 2,
+   "explanationDe": "Im Originalsatz steht „heilende“.",
+   "sourceLabel": "de.wikipedia.org, „James Lind“ (CC BY-SA 4.0, Wikipedia-Autoren (Versionsgeschichte unter source_url))",
+   "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=249256726"
+  },
+  {
+   "id": "wp-272158948-69",
+   "pillar": "ADJEKTIV_NOMEN",
+   "difficultyTier": 3,
+   "b": 0.72,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Im Verlauf der Gegenreformation schloss sich das Kloster Tepl dem Kloster Unser Lieben Frauen in Magdeburg an, um der Lehre der ____ Evangelisch-Lutherischen Kirche entgegenzuwirken.",
+   "options": [
+    "zurückweichenden",
+    "flächendeckenden",
+    "aufkommenden",
+    "wachsenden"
+   ],
+   "correctIndex": 2,
+   "explanationDe": "Im Originalsatz steht „aufkommenden“.",
+   "sourceLabel": "de.wikipedia.org, „Stift Tepl“ (CC BY-SA 4.0, Wikipedia-Autoren (Versionsgeschichte unter source_url))",
+   "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272158948"
+  },
+  {
+   "id": "wp-266594725-1282",
+   "pillar": "ADJEKTIV_NOMEN",
+   "difficultyTier": 3,
+   "b": 0.83,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Da die Bilder von acht Kameras alternierend auf nur vier Bildschirmen gezeigt werden, sieht der ____ Wachmann den Korridor zum Tresorraum immer nur mit kurzen Unterbrechungen.",
+   "options": [
+    "diensthabende",
+    "wiederkehrende",
+    "länderübergreifende",
+    "flächendeckende"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "Im Originalsatz steht „diensthabende“.",
+   "sourceLabel": "de.wikipedia.org, „Flawless (2007)“ (CC BY-SA 4.0, Wikipedia-Autoren (Versionsgeschichte unter source_url))",
+   "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=266594725"
+  },
+  {
+   "id": "wp-264736891-445",
+   "pillar": "ADJEKTIV_NOMEN",
+   "difficultyTier": 3,
+   "b": 0.94,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Obwohl er es ablehnte in den Adelsstand erhoben zu werden, erbat er die ____ Erhebung für seinen zu jener Zeit im Rang eines Secondeleutnants im Garde-Füsilier-Regiment stehenden Sohn.",
+   "options": [
+    "hinreichende",
+    "entsprechende",
+    "abweichende",
+    "vorherrschende"
+   ],
+   "correctIndex": 1,
+   "explanationDe": "Im Originalsatz steht „entsprechende“.",
+   "sourceLabel": "de.wikipedia.org, „Adalbert Falk“ (CC BY-SA 4.0, Wikipedia-Autoren (Versionsgeschichte unter source_url))",
+   "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=264736891"
+  },
+  {
+   "id": "wp-267132359-106",
+   "pillar": "ADJEKTIV_NOMEN",
+   "difficultyTier": 4,
+   "b": 1.05,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Hier unterrichtete er bis 1923 die ____ Pädagogen hauptsächlich in den Fächern Deutsch, Geschichte und Französisch; am 1.&nbsp;September 1918 wurde er Präfekt des Instituts, 1920 wurde er zum Studienprofessor ernannt.",
+   "options": [
+    "angehenden",
+    "einfallenden",
+    "resultierenden",
+    "drohenden"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "Im Originalsatz steht „angehenden“.",
+   "sourceLabel": "de.wikipedia.org, „Alban Haas“ (CC BY-SA 4.0, Wikipedia-Autoren (Versionsgeschichte unter source_url))",
+   "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=267132359"
+  },
+  {
+   "id": "wp-272601885-484",
+   "pillar": "ADJEKTIV_NOMEN",
+   "difficultyTier": 4,
+   "b": 1.16,
+   "a": 0.9,
+   "calibration": "heuristic",
+   "origin": "cloze",
+   "modelDrafted": false,
+   "instructionDe": "Welches Wort stand im Originalsatz?",
+   "promptDe": "Er war sich auch bewusst, dass die Büros der Bank in der City of London zu klein waren, vor allem im Hinblick auf die ____ Deregulierung der Finanzmärkte im Jahr 1986.",
+   "options": [
+    "ausreichende",
+    "bevorstehende",
+    "steigende",
+    "fortschreitende"
+   ],
+   "correctIndex": 1,
+   "explanationDe": "Im Originalsatz steht „bevorstehende“.",
+   "sourceLabel": "de.wikipedia.org, „Canary Wharf“ (CC BY-SA 4.0, Wikipedia-Autoren (Versionsgeschichte unter source_url))",
+   "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272601885"
+  },
+  {
+   "id": "plc-va-d01",
+   "pillar": "VERB_ADVERB",
+   "difficultyTier": 1,
+   "origin": "draft",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Bei dem Unfall wurden zwei Radfahrer ___ verletzt.",
+   "options": [
+    "schwer",
+    "fest",
+    "dick",
+    "lang"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "schwer verletzt ist die feste Verbindung für ernste Verletzungen."
+  },
+  {
+   "id": "plc-va-1",
+   "pillar": "VERB_ADVERB",
+   "difficultyTier": 2,
+   "origin": "seed",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "„Durch Automatisierung ließen sich die Stückkosten ___ senken.“ — Welche Form passt?",
+   "options": [
+    "deutlich",
+    "deutliche",
+    "deutlichen",
+    "deutliches"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "Das Adverb bleibt unflektiert: Kosten deutlich senken. Die flektierten Formen gehören zum Adjektiv, nicht zum Adverb."
+  },
+  {
+   "id": "plc-va-d02",
+   "pillar": "VERB_ADVERB",
+   "difficultyTier": 2,
+   "origin": "draft",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Wir haben uns ___ bei allen Helfern bedankt.",
+   "options": [
+    "herzlich",
+    "reichlich",
+    "kräftig",
+    "schwer"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "sich herzlich bedanken ist die gebräuchliche Verbindung."
+  },
+  {
+   "id": "plc-va-d03",
+   "pillar": "VERB_ADVERB",
+   "difficultyTier": 2,
+   "origin": "draft",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Die Klinik benötigt ___ neue Geräte.",
+   "options": [
+    "dringend",
+    "eilig",
+    "schnell",
+    "heftig"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "dringend benötigen: das Adverb dringend verstärkt das Verb."
+  },
+  {
+   "id": "plc-va-d04",
+   "pillar": "VERB_ADVERB",
+   "difficultyTier": 2,
+   "origin": "draft",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Diese Annahme ist in der Bevölkerung ___ verbreitet.",
+   "options": [
+    "weit",
+    "lang",
+    "hoch",
+    "tief"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "weit verbreitet ist die feste Verbindung."
+  },
+  {
+   "id": "plc-va-d05",
+   "pillar": "VERB_ADVERB",
+   "difficultyTier": 2,
+   "origin": "draft",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Die beiden Institute arbeiten seit Jahren ___ zusammen.",
+   "options": [
+    "eng",
+    "kurz",
+    "schmal",
+    "klein"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "eng zusammenarbeiten: intensive Kooperation."
+  },
+  {
+   "id": "plc-va-d06",
+   "pillar": "VERB_ADVERB",
+   "difficultyTier": 2,
+   "origin": "draft",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Sie hat sich ___ gegen den Umzug entschieden.",
+   "options": [
+    "bewusst",
+    "gewusst",
+    "bewusstlos",
+    "wissend"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "sich bewusst entscheiden: eine überlegte Entscheidung."
+  },
+  {
+   "id": "plc-va-2",
+   "pillar": "VERB_ADVERB",
+   "difficultyTier": 3,
+   "origin": "seed",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "„In der Debatte nahm die Opposition ___ Stellung zu dem Vorschlag.“ — Welche Form passt?",
+   "options": [
+    "kritisch",
+    "kritische",
+    "kritischen",
+    "kritisches"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "kritisch Stellung nehmen ist die feste Verb-Adverb-Verbindung; das Adverb bleibt unflektiert, die flektierten Formen sind Adjektivformen und hier falsch."
+  },
+  {
+   "id": "plc-va-d07",
+   "pillar": "VERB_ADVERB",
+   "difficultyTier": 3,
+   "origin": "draft",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Sie lehnte die Einladung ___ ab.",
+   "options": [
+    "dankend",
+    "dankbar",
+    "dankenswert",
+    "gedankt"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "dankend ablehnen ist eine feste höfliche Wendung."
+  },
+  {
+   "id": "plc-va-d08",
+   "pillar": "VERB_ADVERB",
+   "difficultyTier": 3,
+   "origin": "draft",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Die Anwohner haben den Lärm lange ___ hingenommen.",
+   "options": [
+    "stillschweigend",
+    "schweigsam",
+    "wortkarg",
+    "lautlos"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "stillschweigend hinnehmen: ohne Widerspruch akzeptieren."
+  },
+  {
+   "id": "plc-va-d09",
+   "pillar": "VERB_ADVERB",
+   "difficultyTier": 3,
+   "origin": "draft",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Bitte informieren Sie uns ___ über Änderungen.",
+   "options": [
+    "unverzüglich",
+    "unvergleichlich",
+    "unverzeihlich",
+    "unverhofft"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "unverzüglich informieren: ohne schuldhaftes Zögern."
+  },
+  {
+   "id": "plc-va-d10",
+   "pillar": "VERB_ADVERB",
+   "difficultyTier": 3,
+   "origin": "draft",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Die Mannschaft hat den Aufstieg nur ___ verfehlt.",
+   "options": [
+    "knapp",
+    "eng",
+    "kurz",
+    "schmal"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "knapp verfehlen: um Haaresbreite nicht erreichen."
+  },
+  {
+   "id": "plc-va-d11",
+   "pillar": "VERB_ADVERB",
+   "difficultyTier": 3,
+   "origin": "draft",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Die Behörde hat ___ auf die Frist hingewiesen.",
+   "options": [
+    "ausdrücklich",
+    "ausdruckslos",
+    "ausgedrückt",
+    "ausweichend"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "ausdrücklich hinweisen: deutlich und unmissverständlich."
+  },
+  {
+   "id": "plc-va-d12",
+   "pillar": "VERB_ADVERB",
+   "difficultyTier": 4,
+   "origin": "draft",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Die Gewerkschaft fordert ___ eine Erhöhung der Löhne.",
+   "options": [
+    "nachdrücklich",
+    "nachlässig",
+    "nachtragend",
+    "nachsichtig"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "nachdrücklich fordern: mit Nachdruck, entschieden."
+  },
+  {
+   "id": "plc-va-d13",
+   "pillar": "VERB_ADVERB",
+   "difficultyTier": 4,
+   "origin": "draft",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Den Fehler in der Bilanz hat der Prüfer ___ übersehen.",
+   "options": [
+    "geflissentlich",
+    "gewissenhaft",
+    "gebührend",
+    "gefällig"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "geflissentlich übersehen: absichtlich nicht beachten."
+  },
+  {
+   "id": "plc-va-d14",
+   "pillar": "VERB_ADVERB",
+   "difficultyTier": 4,
+   "origin": "draft",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Verspätungen sollte man ___ vermeiden.",
+   "options": [
+    "tunlichst",
+    "tüchtig",
+    "tätlich",
+    "tauglich"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "tunlichst vermeiden: unbedingt, nach Möglichkeit."
+  },
+  {
+   "id": "pack_modalpartikeln_q01",
+   "pillar": "MODALPARTIKELN",
+   "difficultyTier": 2,
+   "origin": "year-probe",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Zwei Studierende wissen beide, dass die Bibliothek um sechs schließt. Eine sagt: ‚Die Bibliothek schließt ___ um sechs; gehen wir deshalb gleich los.‘\n\nWelche Ergänzung stellt die Schließzeit am deutlichsten als bereits gemeinsamen Wissensstand dar?",
+   "options": [
+    "wohl",
+    "ja",
+    "sogar",
+    "erst"
+   ],
+   "correctIndex": 1,
+   "explanationDe": "Das unbetonte ‚ja‘ präsentiert die Schließzeit als bekannt oder leicht zugänglich und macht sie zur Begründung. ‚Wohl‘ würde dagegen eine Vermutung über die Schließzeit nahelegen; ‚sogar‘ hebt eher etwas als bemerkenswert hervor."
+  },
+  {
+   "id": "pack_modalpartikeln_q02",
+   "pillar": "MODALPARTIKELN",
+   "difficultyTier": 2,
+   "origin": "year-probe",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Eine Dozentin bietet einer Studentin ein freiwilliges Gespräch an: ‚Wenn Sie möchten, kommen Sie ___ nächste Woche in meine Sprechstunde.‘\n\nWelche Partikel passt am besten zu einer ermutigenden Einladung ohne vorausgehenden Streit?",
+   "options": [
+    "halt",
+    "bloß",
+    "eben",
+    "doch"
+   ],
+   "correctIndex": 3,
+   "explanationDe": "‚Kommen Sie doch‘ ist hier ein freundlicher, ermutigender Vorschlag; die Einleitung ‚Wenn Sie möchten‘ lässt die Entscheidung offen. ‚Halt‘ oder ‚eben‘ würden eher eine pragmatische Konsequenz beziehungsweise Hinnahme betonen und passen weniger gut zur Absicht."
+  },
+  {
+   "id": "plc-modal-1",
+   "pillar": "MODALPARTIKELN",
+   "difficultyTier": 2,
+   "origin": "seed",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "„Die Einführung kommt ___ gut an.“ — Welche Modalpartikel drückt Überraschung aus?",
+   "options": [
+    "wohl",
+    "doch",
+    "ja",
+    "etwa"
+   ],
+   "correctIndex": 1,
+   "explanationDe": "doch signalisiert (positive) Überraschung; ja bestätigt Bekanntes, etwa stellt verneinende Fragen."
+  },
+  {
+   "id": "pack_modalpartikeln_q03",
+   "pillar": "MODALPARTIKELN",
+   "difficultyTier": 3,
+   "origin": "year-probe",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Mira sieht einen Freund mit gepacktem Koffer und fragt mit freundlichem Ton: ‚Wo fährst du denn hin?‘\n\nWelche Lesart von ‚denn‘ ist in dieser Situation am naheliegendsten?",
+   "options": [
+    "Sie knüpft interessiert, möglicherweise leicht überrascht, an den Koffer an.",
+    "Sie begründet ihre eigene Reise mit dem gepackten Koffer.",
+    "Sie weiß bereits, wohin er fährt, und bestätigt nur sein Ziel.",
+    "Sie verlangt ausdrücklich eine Rechtfertigung für seine Abreise."
+   ],
+   "correctIndex": 0,
+   "explanationDe": "Das fragende ‚denn‘ knüpft die Nachfrage an die Situation an und kann Interesse oder leichte Überraschung ausdrücken. Anders als die begründende Konjunktion ‚denn‘ liefert es hier keinen Grund; ein Vorwurf ist bei dem beschriebenen freundlichen Ton nicht naheliegend."
+  },
+  {
+   "id": "pack_modalpartikeln_q04",
+   "pillar": "MODALPARTIKELN",
+   "difficultyTier": 3,
+   "origin": "year-probe",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Das Büro ist dunkel und abgeschlossen. Eine Kollegin sagt: ‚Frau Yilmaz ist wohl schon nach Hause gegangen.‘\n\nWas folgt aus der Äußerung am ehesten über den Wissensstand der Sprecherin?",
+   "options": [
+    "Sie hat Frau Yilmaz beim Verlassen des Gebäudes beobachtet.",
+    "Sie bestätigt eine ausdrücklich vereinbarte Abreisezeit.",
+    "Sie vermutet aufgrund der Situation, dass Frau Yilmaz gegangen ist.",
+    "Sie weiß sicher, dass Frau Yilmaz bereits zu Hause angekommen ist."
+   ],
+   "correctIndex": 2,
+   "explanationDe": "‚Wohl‘ kennzeichnet hier eine plausible, aber nicht sichere Schlussfolgerung aus dem dunklen, abgeschlossenen Büro. Anders als die letzte Antwort behauptet der Satz weder Gewissheit noch, dass Frau Yilmaz schon zu Hause angekommen ist."
+  },
+  {
+   "id": "pack_modalpartikeln_q05",
+   "pillar": "MODALPARTIKELN",
+   "difficultyTier": 3,
+   "origin": "year-probe",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Nach einer sachlichen Diskussion über die Ergebnisse eines Projekts wendet sich ein Teilnehmer freundlich an die Projektleiterin: ‚Wie bist du eigentlich auf das Thema gekommen?‘\n\nWelche Funktion hat ‚eigentlich‘ hier am ehesten?",
+   "options": [
+    "Er unterstellt, dass sie bei der Themenwahl etwas verschwiegen hat.",
+    "Er führt eine verwandte, persönlichere Hintergrundfrage ein.",
+    "Er verlangt, dass das Thema sofort geändert wird.",
+    "Er bestätigt, dass er ihre Beweggründe schon genau kennt."
+   ],
+   "correctIndex": 1,
+   "explanationDe": "Das gesprächssteuernde ‚eigentlich‘ leitet hier eine Hintergrundfrage ein, die vom Ergebnis zur Entstehung des Themas übergeht. Die erste Antwort liest einen Verdacht hinein, für den der freundliche Kontext keinen Anhaltspunkt gibt."
+  },
+  {
+   "id": "pack_modalpartikeln_q06",
+   "pillar": "MODALPARTIKELN",
+   "difficultyTier": 3,
+   "origin": "year-probe",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Zwei befreundete Kommilitoninnen tauschen Materialien aus. Eine fragt: ‚Könntest du mir ___ deine Notizen schicken?‘\n\nWelche Ergänzung formuliert die Bitte am ehesten locker und niedrigschwellig, ohne Zweifel an der Möglichkeit auszudrücken?",
+   "options": [
+    "schon",
+    "überhaupt",
+    "bloß",
+    "mal"
+   ],
+   "correctIndex": 3,
+   "explanationDe": "Das unbetonte ‚mal‘ lässt die Bitte in diesem informellen Verhältnis beiläufiger wirken. ‚Überhaupt‘ würde eher Zweifel daran aufwerfen, ob das Schicken möglich ist; ‚schon‘ kann sich auf einen frühen oder bereits erreichten Zeitpunkt beziehen."
+  },
+  {
+   "id": "pack_modalpartikeln_q07",
+   "pillar": "MODALPARTIKELN",
+   "difficultyTier": 3,
+   "origin": "year-probe",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Eine Forscherin blickt auf einen vollen Terminplan und sagt seufzend: ‚Wie soll ich bloß bis Freitag alle Gespräche auswerten?‘\n\nWelche zusätzliche Haltung vermittelt ‚bloß‘ in dieser Frage am ehesten?",
+   "options": [
+    "Sie ist ratlos oder besorgt und fragt, wie die Aufgabe zu bewältigen ist.",
+    "Sie stellt fest, dass die Auswertung bis Freitag bereits abgeschlossen ist.",
+    "Sie legt fest, dass ausschließlich Gespräche und keine anderen Daten ausgewertet werden dürfen.",
+    "Sie fragt neutral nach der Uhrzeit eines bereits vereinbarten Auswertungstermins."
+   ],
+   "correctIndex": 0,
+   "explanationDe": "‚Bloß‘ verstärkt in der offenen Frage die Ratlosigkeit oder Sorge; der volle Terminplan und das Seufzen stützen diese Lesart. Die Antwort mit ‚ausschließlich‘ verwechselt die Modalpartikel mit einer anderen Verwendung von ‚bloß‘ als einschränkendem Wort."
+  },
+  {
+   "id": "pack_modalpartikeln_q08",
+   "pillar": "MODALPARTIKELN",
+   "difficultyTier": 3,
+   "origin": "year-probe",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Ein späterer Zug fällt aus. Die Reisenden akzeptieren, dass sie früher fahren müssen. Eine sagt: ‚Dann nehmen wir ___ den Zug um 18 Uhr.‘\n\nWelche Ergänzung zeigt am besten, dass die Sprecherin die eingeschränkte Auswahl pragmatisch hinnimmt?",
+   "options": [
+    "ja",
+    "wohl",
+    "halt",
+    "doch"
+   ],
+   "correctIndex": 2,
+   "explanationDe": "‚Halt‘ passt zur pragmatischen, eventuell leicht resignierten Anpassung an die Situation. ‚Wohl‘ legt eher eine Vermutung nahe; ‚doch‘ könnte eine Korrektur oder einen Gegensatz zu einer anderen Planung markieren, was hier nicht die gefragte Haltung ist."
+  },
+  {
+   "id": "pack_modalpartikeln_q09",
+   "pillar": "MODALPARTIKELN",
+   "difficultyTier": 3,
+   "origin": "year-probe",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Ein neuer Mitarbeiter ist wegen seiner ersten Präsentation nervös. Seine Kollegin sagt aufmunternd: ‚Du schaffst das schon.‘\n\nWie ist das unbetonte ‚schon‘ in dieser Antwort am besten zu verstehen?",
+   "options": [
+    "Die Präsentation ist bereits erfolgreich beendet.",
+    "Die Kollegin hält den Misserfolg für unvermeidlich.",
+    "Der Mitarbeiter soll ausschließlich diese Präsentation übernehmen.",
+    "Die Kollegin spricht ihm zuversichtlich Mut zu."
+   ],
+   "correctIndex": 3,
+   "explanationDe": "‚Schon‘ drückt hier Zuversicht und Zuspruch für ein zukünftiges Ereignis aus. Es bedeutet in diesem Satz nicht, wie die erste Antwort nahelegt, dass die Leistung bereits abgeschlossen ist; ‚schon‘ kann in anderen Sätzen aber durchaus zeitlich ‚bereits‘ bedeuten."
+  },
+  {
+   "id": "vis_q_25",
+   "pillar": "MODALPARTIKELN",
+   "difficultyTier": 3,
+   "origin": "year-probe",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Im Gespräch fällt der Satz: 'Das Rathaus ist ________ seit Jahren eine Baustelle.' Alle Anwesenden kennen den Zustand längst.\n\nPartikel-Matrix: Welche Partikel markiert die Aussage als ohnehin bekannt?",
+   "options": [
+    "ja",
+    "wohl",
+    "etwa",
+    "nur"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "ja signalisiert: Das wisst ihr doch. wohl wäre Vermutung, etwa/nur passen nicht in die Aussage."
+  },
+  {
+   "id": "vis_q_26",
+   "pillar": "MODALPARTIKELN",
+   "difficultyTier": 3,
+   "origin": "year-probe",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Eine Projektleiterin will zugewandt nachfragen, ohne zu kontrollieren. Vier Varianten liegen auf dem Tisch.\n\nPartikel-Matrix: In welcher Frage steht denn funktional richtig?",
+   "options": [
+    "Kommt denn herein!",
+    "Wie weit seid ihr denn mit der Analyse?",
+    "Ihr seid denn fertig geworden.",
+    "Denn die Analyse ist fertig, oder?"
+   ],
+   "correctIndex": 1,
+   "explanationDe": "denn mildert W-Fragen und signalisiert Anteilnahme; in Aufforderungen und Aussagen ist es fehlplatziert."
+  },
+  {
+   "id": "pack_modalpartikeln_q10",
+   "pillar": "MODALPARTIKELN",
+   "difficultyTier": 4,
+   "origin": "year-probe",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Ein Besucher zögert vor einer offenen Bürotür. Die Empfangskraft lächelt und sagt: ‚Kommen Sie nur herein, Frau Albers erwartet Sie.‘\n\nWelche Absicht ist mit ‚nur‘ in dieser Einladung am ehesten verbunden?",
+   "options": [
+    "Sie ermuntert den Besucher einzutreten und nimmt ihm das Zögern.",
+    "Sie bestimmt, dass ausschließlich dieser Besucher eintreten darf.",
+    "Sie warnt ihn, er dürfe auf keinen Fall eintreten.",
+    "Sie erklärt, dass Frau Albers den Raum bereits verlassen hat."
+   ],
+   "correctIndex": 0,
+   "explanationDe": "Im freundlichen Imperativ wirkt ‚nur‘ hier ermutigend: Der Besucher soll ruhig eintreten. Die Einschränkung auf eine einzige Person wäre eher durch eine Formulierung wie ‚Nur Sie dürfen eintreten‘ ausgedrückt; im gegebenen Satz ist das nicht die naheliegende Lesart."
+  },
+  {
+   "id": "pack_modalpartikeln_q11",
+   "pillar": "MODALPARTIKELN",
+   "difficultyTier": 4,
+   "origin": "year-probe",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Aus einem internen Chat soll eine formelle Anfrage werden. Der ursprüngliche Wortlaut lautet: ‚Schicken Sie mir die Datei mal schnell bis morgen rüber!‘\n\nWelche Umformulierung bewahrt die Frist und eignet sich am besten für eine höfliche erste E-Mail an eine externe Geschäftspartnerin?",
+   "options": [
+    "Schicken Sie mir die Datei bloß bis morgen!",
+    "Könnten Sie mir die Datei bitte bis morgen zusenden?",
+    "Sie schicken mir die Datei ja bis morgen!",
+    "Die Datei brauche ich halt bis morgen – schicken Sie sie."
+   ],
+   "correctIndex": 1,
+   "explanationDe": "Die Frage mit Konjunktiv II und ‚bitte‘ formuliert die gewünschte Zusendung samt Frist ausdrücklich höflich und passt gut zu einem ersten formellen Kontakt. ‚Bloß‘ im Imperativ kann dagegen wie eine eindringliche Warnung klingen. Das informelle ‚mal‘ ist nicht grundsätzlich unhöflich, passt aber weniger gut zum vorgegebenen Anlass."
+  },
+  {
+   "id": "pack_modalpartikeln_q12",
+   "pillar": "MODALPARTIKELN",
+   "difficultyTier": 4,
+   "origin": "year-probe",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Ein Freund sieht eine kurze Nachricht auf dem Handy und fragt hörbar überrascht: ‚Hast du etwa unser Treffen abgesagt?‘\n\nWelche Schlussfolgerung über die Haltung des Fragenden ist am besten begründet?",
+   "options": [
+    "Er weiß sicher, dass das Treffen abgesagt wurde.",
+    "Er nennt eine ungefähre Anzahl abgesagter Treffen.",
+    "Er hält eine Absage für möglich und reagiert überrascht oder besorgt.",
+    "Er verspricht, das Treffen selbst abzusagen."
+   ],
+   "correctIndex": 2,
+   "explanationDe": "Das fragende ‚etwa‘ signalisiert hier eine überraschende oder unerwünschte Möglichkeit, nach der sich der Sprecher erkundigt; die Absage steht damit nicht fest. Anders als in einer Mengenangabe wie ‚etwa zehn Personen‘ bedeutet es hier nicht ‚ungefähr‘."
+  },
+  {
+   "id": "plc-modal-2",
+   "pillar": "MODALPARTIKELN",
+   "difficultyTier": 4,
+   "origin": "seed",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "In einer Diskussion: „Das ist ___ keine Frage der Kosten, sondern der Haltung.“ — absichernde Modalpartikel:",
+   "options": [
+    "ja",
+    "doch mal",
+    "dennoch",
+    "allerdings"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "ja markiert hier das Selbstverständliche/Gemeinsame als Diskussionsgrundlage."
+  },
+  {
+   "id": "vis_q_27",
+   "pillar": "MODALPARTIKELN",
+   "difficultyTier": 4,
+   "origin": "year-probe",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Im Teamchat soll der Imperativ 'Lies den Vermerk.' entschärft werden, ohne den Auftrag zu verwässern.\n\nPartikel-Matrix: Welche Aufforderung klingt kollegial statt befehlshaft?",
+   "options": [
+    "Lies den Vermerk gefälligst!",
+    "Lies den Vermerk eben!",
+    "Lies den Vermerk mal!",
+    "Lies den Vermerk wohl!"
+   ],
+   "correctIndex": 2,
+   "explanationDe": "mal dämpft den Imperativ zur Bitte; gefälligst drängt ungeduldig, wohl passt nicht in den Imperativ."
+  },
+  {
+   "id": "vis_q_28",
+   "pillar": "MODALPARTIKELN",
+   "difficultyTier": 4,
+   "origin": "year-probe",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Ein Kommentar spekuliert über das Schweigen des Ausschusses. Gesucht ist die Vermutungslesart, nicht die Feststellung.\n\nPartikel-Matrix: Welcher Satz drückt eine begründete Vermutung aus?",
+   "options": [
+    "Der Ausschuss hat ja beschlossen zu schweigen.",
+    "Der Ausschuss hat nur beschlossen zu schweigen!",
+    "Der Ausschuss hat etwa beschlossen zu schweigen?",
+    "Der Ausschuss wird wohl beschlossen haben zu schweigen."
+   ],
+   "correctIndex": 3,
+   "explanationDe": "werden + wohl + Infinitiv II bildet die Vermutung über Vergangenes; ja wäre die Behauptung gemeinsamen Wissens."
+  },
+  {
+   "id": "gr_fokuspartikeln_01",
+   "pillar": "RHETORIK",
+   "difficultyTier": 2,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Was bedeutet „nur“ in „Er hat nur zwei Fehler gemacht“?",
+   "options": [
+    "Zweifel",
+    "Verstärkung",
+    "Einschränkung",
+    "Verneinung"
+   ],
+   "correctIndex": 2,
+   "explanationDe": "Nur schränkt ein."
+  },
+  {
+   "id": "gr_fokuspartikeln_02",
+   "pillar": "RHETORIK",
+   "difficultyTier": 2,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Was drückt „sogar“ aus?",
+   "options": [
+    "Einschränkung",
+    "Zweifel",
+    "Steigerung, etwas Unerwartetes",
+    "Verneinung"
+   ],
+   "correctIndex": 2,
+   "explanationDe": "Sogar steigert."
+  },
+  {
+   "id": "gr_fokuspartikeln_08",
+   "pillar": "RHETORIK",
+   "difficultyTier": 2,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Ich habe ___ keine Zeit. (überhaupt)",
+   "options": [
+    "nur",
+    "gar",
+    "sehr",
+    "auch"
+   ],
+   "correctIndex": 1,
+   "explanationDe": "Gar keine = überhaupt keine."
+  },
+  {
+   "id": "gr_gliederungsadverbien_01",
+   "pillar": "RHETORIK",
+   "difficultyTier": 2,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "___ möchte ich die Ausgangslage beschreiben.",
+   "options": [
+    "Schließlich",
+    "Folglich",
+    "Zunächst",
+    "Dennoch"
+   ],
+   "correctIndex": 2,
+   "explanationDe": "Zunächst eröffnet die Gliederung."
+  },
+  {
+   "id": "gr_gliederungsadverbien_02",
+   "pillar": "RHETORIK",
+   "difficultyTier": 2,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "___ ist zu bedenken, dass die Kosten steigen.",
+   "options": [
+    "Zunächst",
+    "Abschließend",
+    "Kurzum",
+    "Außerdem"
+   ],
+   "correctIndex": 3,
+   "explanationDe": "Außerdem fügt ein Argument hinzu."
+  },
+  {
+   "id": "gr_gliederungsadverbien_05",
+   "pillar": "RHETORIK",
+   "difficultyTier": 2,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Es gibt zwei Gründe. ___ ist es zu teuer.",
+   "options": [
+    "Erstens",
+    "Dennoch",
+    "Folglich",
+    "Zuletzt"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "Erstens beginnt die Aufzählung."
+  },
+  {
+   "id": "gr_satzadverbien_06",
+   "pillar": "RHETORIK",
+   "difficultyTier": 2,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Was drückt „hoffentlich“ aus?",
+   "options": [
+    "Zweifel",
+    "Gewissheit",
+    "Wunsch des Sprechers",
+    "Ablehnung"
+   ],
+   "correctIndex": 2,
+   "explanationDe": "Hoffentlich nennt einen Wunsch."
+  },
+  {
+   "id": "gr_satzadverbien_07",
+   "pillar": "RHETORIK",
+   "difficultyTier": 2,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Was drückt „vermutlich“ aus?",
+   "options": [
+    "Wunsch",
+    "Gewissheit",
+    "Warnung",
+    "Annahme"
+   ],
+   "correctIndex": 3,
+   "explanationDe": "Vermutlich ist eine Annahme."
+  },
+  {
+   "id": "plc-rhet-1",
+   "pillar": "RHETORIK",
+   "difficultyTier": 2,
+   "origin": "seed",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Ein Talkgast beginnt: „Man könnte ja meinen, vier Tage reichten. Weit gefehlt.“ — Welche Funktion hat das?",
+   "options": [
+    "Konzessive Gegenthese als Kontrastfolie",
+    "Reine Informationsfrage",
+    "Abschwächung der eigenen These",
+    "Zeitliche Einordnung"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "Die vermeintliche Gegenthese wird aufgebaut, um sie zu widerlegen — klassisches konzessives Verfahren."
+  },
+  {
+   "id": "gr_fokuspartikeln_04",
+   "pillar": "RHETORIK",
+   "difficultyTier": 3,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Was drückt „schon“ in „Er ist schon um sechs gekommen“ aus?",
+   "options": [
+    "früher als erwartet",
+    "später als erwartet",
+    "gerade",
+    "nie"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "Schon = früher."
+  },
+  {
+   "id": "gr_fokuspartikeln_11",
+   "pillar": "RHETORIK",
+   "difficultyTier": 3,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Welcher Satz drückt Überraschung aus?",
+   "options": [
+    "Sogar der Chef hat angerufen.",
+    "Der Chef hat angerufen.",
+    "Der Chef hat auch angerufen.",
+    "Nur der Chef hat angerufen."
+   ],
+   "correctIndex": 0,
+   "explanationDe": "Sogar."
+  },
+  {
+   "id": "gr_fokuspartikeln_12",
+   "pillar": "RHETORIK",
+   "difficultyTier": 3,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Die Sitzung beginnt ___ um 20 Uhr. (später als gedacht)",
+   "options": [
+    "nur",
+    "schon",
+    "sogar",
+    "erst"
+   ],
+   "correctIndex": 3,
+   "explanationDe": "Erst."
+  },
+  {
+   "id": "gr_gliederungsadverbien_09",
+   "pillar": "RHETORIK",
+   "difficultyTier": 3,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Welches Wort verstärkt ein Argument?",
+   "options": [
+    "überdies",
+    "andernfalls",
+    "sonst",
+    "dennoch"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "Überdies fügt hinzu."
+  },
+  {
+   "id": "gr_gliederungsadverbien_11",
+   "pillar": "RHETORIK",
+   "difficultyTier": 3,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Welches Wort leitet eine Alternative ein?",
+   "options": [
+    "überdies",
+    "zunächst",
+    "folglich",
+    "andernfalls"
+   ],
+   "correctIndex": 3,
+   "explanationDe": "Andernfalls = sonst."
+  },
+  {
+   "id": "gr_gliederungsadverbien_12",
+   "pillar": "RHETORIK",
+   "difficultyTier": 3,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Welcher Satz ist korrekt?",
+   "options": [
+    "Zunächst prüfen die Daten.",
+    "Zunächst wir die Daten prüfen.",
+    "Zunächst prüfen wir die Daten.",
+    "Zunächst wir prüfen die Daten."
+   ],
+   "correctIndex": 2,
+   "explanationDe": "Nach dem Vorfeld folgt das Verb, dann das Subjekt."
+  },
+  {
+   "id": "gr_satzadverbien_02",
+   "pillar": "RHETORIK",
+   "difficultyTier": 3,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Das Wetter war schlecht. ___ hat es nicht geregnet.",
+   "options": [
+    "Immerhin",
+    "Übrigens",
+    "Leider",
+    "Folglich"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "Immerhin nennt einen Lichtblick."
+  },
+  {
+   "id": "gr_satzadverbien_03",
+   "pillar": "RHETORIK",
+   "difficultyTier": 3,
+   "origin": "grammar-bank",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Wir müssen ___ morgen früh aufstehen, also bleiben wir nicht lange.",
+   "options": [
+    "ohnehin",
+    "hoffentlich",
+    "übrigens",
+    "leider"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "Ohnehin: sowieso."
+  },
+  {
+   "id": "plc-rhet-2",
+   "pillar": "RHETORIK",
+   "difficultyTier": 3,
+   "origin": "seed",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "„Je länger das Pilotprojekt läuft, desto deutlicher zeigt sich …“ — welcher stilistische Mechanismus?",
+   "options": [
+    "Korrelative Steigerung mit je … desto",
+    "Ironische Untertreibung",
+    "Metaphorischer Rückbezug",
+    "Epipher"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "je … desto ist eine Korrelation mit gesteigerter Aussage, rhetorisch ein Steigerungsmuster."
+  }
+ ]
 }

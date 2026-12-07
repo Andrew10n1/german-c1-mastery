@@ -7,9 +7,12 @@ import com.example.ai.GeminiC1Service
 import com.example.data.curriculum.C1CurriculumRepository
 import com.example.data.local.AppDatabase
 import com.example.domain.engine.DiagnosticController
+import com.example.data.curriculum.PlacementBankLoader
+import com.example.domain.engine.PlacementCat
 import com.example.domain.engine.PlacementEngine
 import com.example.domain.model.C1Pillar
 import kotlinx.coroutines.test.runTest
+import org.json.JSONObject
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -146,4 +149,36 @@ class PlacementApplicationTest {
         assertEquals(9, after.visualSlidesCompleted)
         assertEquals(12, after.activityCompletionCount)
     }
+
+    @Test
+    fun `adaptive placement result lands in the pillar table like the fixed form did`() = runTest {
+        controller.ensureInitialized()
+        val bank = PlacementBankLoader.parse(
+            JSONObject(context().assets.open("c1_placement_bank.json").bufferedReader().use { it.readText() })
+                .getJSONArray("placementItems")
+        )
+        // A learner who answers every item at or below difficulty 0.3 correctly and the rest wrongly.
+        var state = PlacementCat.State(seed = 17)
+        while (true) {
+            val item = PlacementCat.nextItem(bank, state) ?: break
+            val right = PlacementCat.params(item).b <= 0.3
+            val pick = if (right) item.correctIndex else (item.correctIndex + 1) % item.options.size
+            state = state.with(PlacementCat.Response(item.id, pick))
+        }
+        val result = PlacementCat.result(bank, state)
+        assertTrue("adaptive run must give every pillar its minimum evidence", result.calibrated)
+
+        controller.applyPlacementResult(result)
+
+        assertFalse(controller.isPlacementPending())
+        val pillars = db.diagnosticDao().getAllPillarMasteryOnce().associateBy { it.pillarId }
+        for (placed in result.placedPillars) {
+            val row = pillars.getValue(placed.pillar.id)
+            assertEquals(placed.masteryScore, row.masteryScore, 0.001f)
+            assertEquals(placed.confidenceSigma, row.confidenceSigma, 0.001f)
+            assertEquals(placed.targetDifficultyTier, row.targetDifficultyTier)
+        }
+    }
+
+    private fun context(): Context = ApplicationProvider.getApplicationContext()
 }

@@ -11,6 +11,11 @@ import com.example.domain.model.C1Pillar
  * measurement. This engine turns a short measured placement into real starting
  * per-pillar mastery values and starting difficulty tiers.
  *
+ * Two scorers live here. [score] is the original fixed-form heuristic (kept: other code and its
+ * tests pin it). The adaptive path (8 Dec 2026, owner decision "CAT placement") is
+ * [PlacementCat]: IRT item selection and EAP ability estimates, which produces the same
+ * [PlacementResult] so every consumer keeps working.
+ *
  * Design constraints:
  *  - Pure and deterministic: same answers → same placement. No randomness, no time,
  *    no Android dependencies, so it is fully unit-testable.
@@ -31,7 +36,22 @@ object PlacementEngine {
         val promptDe: String,
         val options: List<String>,
         val correctIndex: Int,
-        val explanationDe: String
+        val explanationDe: String,
+        /** Short instruction shown above the prompt (cloze items: "Welches Wort stand im Originalsatz?"). */
+        val instructionDe: String? = null,
+        /**
+         * True when the item text was drafted by a model and not by a human or taken from a real
+         * source. The UI labels such items "modellgeschätzt" (owner rule 1). Defaults to true so an
+         * item without provenance is never presented as human-authored.
+         */
+        val modelDrafted: Boolean = true,
+        /** Provenance line for real-source items, e.g. "Wikipedia, Caligula (CC BY-SA 4.0)". */
+        val sourceLabel: String? = null,
+        val sourceUrl: String? = null,
+        /** Per-item overrides on the logit scale; null = derive from [difficultyTier] (see [PlacementCat]). */
+        val betaOverride: Float? = null,
+        val discriminationOverride: Float? = null,
+        val guessingOverride: Float? = null
     )
 
     /** The learner's answer to one placement item. */
@@ -47,7 +67,16 @@ object PlacementEngine {
         val pillar: C1Pillar,
         val masteryScore: Float,
         val confidenceSigma: Float,
-        val targetDifficultyTier: Int
+        val targetDifficultyTier: Int,
+        /** Adaptive placement only (null for the legacy fixed-form [score]): ability on the logit scale. */
+        val theta: Float? = null,
+        /** Standard error of [theta] (logits). */
+        val standardError: Float? = null,
+        val band: PlacementCat.Band? = null,
+        val answered: Int = 0,
+        val correct: Int = 0,
+        /** The learner is above the hardest item the bank has for this pillar: read the band as "mindestens". */
+        val limitedByBank: Boolean = false
     )
 
     data class PlacementResult(
@@ -55,7 +84,9 @@ object PlacementEngine {
         /** Average estimate across the eight assessed C1 pillars. */
         val overallGrammarMastery: Float,
         /** True when every assessed grammar pillar has the minimum evidence for a starting estimate. */
-        val calibrated: Boolean
+        val calibrated: Boolean,
+        /** Adaptive placement summary; null for the legacy fixed-form [score]. */
+        val cat: PlacementCat.Summary? = null
     )
 
     /** Floor/ceiling on the mastery scale per band, used to clamp estimates. */
