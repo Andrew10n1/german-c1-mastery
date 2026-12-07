@@ -1656,7 +1656,11 @@ class MainViewModel internal constructor(
                     // has no production caller, so no single on-disk base is
                     // established in code — clear both plausible bases.
                     File(getApplication<Application>().filesDir, "content-drops"),
-                    File(getApplication<Application>().cacheDir, "content-drops")
+                    File(getApplication<Application>().cacheDir, "content-drops"),
+                    // 7 Dec 2026: the FSRS review log + fitted weights and the funnel/diagnostics
+                    // files are learner data too and used to survive "Alle Lerndaten löschen".
+                    File(getApplication<Application>().filesDir, "fsrs"),
+                    File(getApplication<Application>().filesDir, "diagnostics")
                 ).forEach { directory ->
                     check(!directory.exists() || directory.deleteRecursively()) {
                         "Could not delete ${directory.name}."
@@ -1685,6 +1689,11 @@ class MainViewModel internal constructor(
                 // DataStores survived "delete all learner data" and
                 // repopulated the app on next launch (session progress, video
                 // positions, commander prefs).
+                // 7 Dec 2026: Leitner flashcard boxes, the saved-library prefs and the SRS rollout
+                // state sit in SharedPreferences, which the wipe never touched.
+                listOf("flashcards_v1", "sonare_library", "vocab_srs_rollout").forEach { name ->
+                    getApplication<Application>().getSharedPreferences(name, android.content.Context.MODE_PRIVATE).edit().clear().commit()
+                }
                 sessionProgressDataStore.edit { it.clear() }
                 videoPlaybackDataStore.edit { it.clear() }
                 commanderDataStore.edit { it.clear() }
