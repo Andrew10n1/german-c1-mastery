@@ -1,0 +1,45 @@
+name: Lesetexte (Wikisource + Gutenberg, manual)
+
+# 7 Dec 2026. Builds the non-Wikipedia reading texts on a runner (Wikimedia rate-limits the shared
+# authoring-sandbox IP), then commits them to the SAME branch. GITHUB_TOKEN commits do not trigger
+# other workflows. A push touching scripts/lesetexte_run.json starts it (feature-branch workflows
+# cannot be dispatched through the API).
+on:
+  push:
+    branches: ['claude/**', 'feat/**']
+    paths: ['scripts/lesetexte_run.json']
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'Comma-separated work ids from scripts/lesetexte_works.json (empty = all)'
+        default: ''
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Offline tests
+        run: python3 scripts/test_build_lesetexte.py
+      - name: Build
+        run: |
+          ONLY=$(python3 -c "import json;print(json.load(open('scripts/lesetexte_run.json')).get('only',''))")
+          python3 scripts/build_lesetexte.py --out app/src/main/assets/lesen --only "${IN_ONLY:-$ONLY}"
+        env:
+          IN_ONLY: ${{ inputs.only }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lesetexte
+          path: app/src/main/assets/lesen
+      - name: Commit texts to the branch
+        run: |
+          git config user.name "lesetexte[bot]"
+          git config user.email "actions@users.noreply.github.com"
+          git add app/src/main/assets/lesen
+          git commit -m "Lesetexte: Wikisource + Gutenberg build (original author text, gemeinfrei)" || exit 0
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

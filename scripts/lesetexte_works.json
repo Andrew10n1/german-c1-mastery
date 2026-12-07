@@ -1,0 +1,18 @@
+{
+  "labels": {
+    "textDe": "Echter Originaltext, vom Autor selbst geschrieben (gemeinfrei). Nichts davon wurde von uns oder einer KI verfasst.",
+    "excerptDe": "Ausschnitt aus ganzen Absätzen, unverändert; nur Fußnoten- und Seitenmarken sind entfernt.",
+    "noteDe": "Die Sprache ist die der Entstehungszeit; Rechtschreibung und Wortwahl können vom heutigen Gebrauch abweichen."
+  },
+  "works": [
+    {"id": "tucholsky_wendriner", "kind": "wikisource", "title": "Herr Wendriner kann nicht einschlafen", "author": "Kurt Tucholsky", "authorDied": 1935, "year": 1930, "genre": "Glosse", "register": "ironisch, Umgangssprache im Monolog", "skipWords": 0},
+    {"id": "gerlach_gefesselte_regierung", "kind": "wikisource", "title": "Gefesselte Regierung", "author": "Hellmut von Gerlach", "authorDied": 1935, "year": 1927, "genre": "Kommentar", "register": "politischer Kommentar, Nominalstil", "skipWords": 0},
+    {"id": "benjamin_kunstwerk", "kind": "wikisource", "search": "Das Kunstwerk im Zeitalter seiner technischen Reproduzierbarkeit", "titleContains": "Kunstwerk im Zeitalter", "author": "Walter Benjamin", "authorDied": 1940, "year": 1939, "genre": "Essay", "register": "akademisch, dicht", "skipWords": 250},
+    {"id": "weber_politik_als_beruf", "kind": "wikisource", "search": "Politik als Beruf Weber", "titleContains": "Politik als Beruf", "author": "Max Weber", "authorDied": 1920, "year": 1919, "genre": "Vortrag", "register": "akademischer Vortrag, lange Sätze", "skipWords": 300},
+    {"id": "kant_aufklaerung", "kind": "wikisource", "search": "Beantwortung der Frage: Was ist Aufklärung", "titleContains": "Aufklärung", "author": "Immanuel Kant", "authorDied": 1804, "year": 1784, "genre": "Essay", "register": "philosophisch, historisches Deutsch", "skipWords": 0},
+    {"id": "einstein_relativitaet", "kind": "gutenberg", "pgId": 77850, "title": "Über die spezielle und die allgemeine Relativitätstheorie", "author": "Albert Einstein", "authorDied": 1955, "year": 1916, "genre": "Wissenschaft", "register": "erklärend, sachlich", "skipWords": 600},
+    {"id": "freud_krieg_tod", "kind": "gutenberg", "pgId": 29941, "title": "Zeitgemäßes über Krieg und Tod", "author": "Sigmund Freud", "authorDied": 1939, "year": 1915, "genre": "Essay", "register": "essayistisch, argumentierend", "skipWords": 100},
+    {"id": "wegener_kontinente", "kind": "gutenberg", "pgId": 45460, "title": "Die Entstehung der Kontinente und Ozeane", "author": "Alfred Wegener", "authorDied": 1930, "year": 1915, "genre": "Wissenschaft", "register": "wissenschaftlich, anschaulich", "skipWords": 500},
+    {"id": "rathenau_reden", "kind": "gutenberg", "pgId": 23396, "title": "Reden und Aufsätze", "author": "Walther Rathenau", "authorDied": 1922, "year": 1919, "genre": "Rede", "register": "politisch-rhetorisch", "skipWords": 200}
+  ]
+}
