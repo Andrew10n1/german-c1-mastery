@@ -1002,98 +1002,98 @@
   {
     "items": [
       {
-        "correctIndex": 3,
-        "explanation": "Im Text heißt es: „Freizeit (englisch leisure, französisch loisir) ist der Zeitraum außerhalb der Schul- oder Arbeitszeit, über den eine Person selbstbestimmt verfügen kann.“ Passend ist „französisch“.",
-        "keySentence": "Freizeit (englisch leisure, französisch loisir) ist der Zeitraum außerhalb der Schul- oder Arbeitszeit, über den eine Person selbstbestimmt verfügen kann.",
+        "correctIndex": 1,
+        "explanation": "Der Text widerlegt eine direkte Verbindung zur Marktfriedenszeit und zeigt, dass der moderne Begriff und seine Bedeutung erst durch Schriften im 19. Jahrhundert sowie die Aufnahme in den Duden 1929 geprägt wurden.",
+        "keySentence": "Erst 1929 fand es als „Freizeit“ mit heutiger Bedeutung Eingang in den Duden, der sie wie folgt beschrieb: „Zeit, in der jemand nicht zu arbeiten braucht, keine besonderen Verpflichtungen hat; für Hobbys oder Erholung frei verfügbare Zeit“.",
         "options": [
-          "pädagogisch",
-          "etymologisch",
-          "lateinisch",
-          "französisch"
+          "Der moderne Freizeitbegriff entstand direkt aus dem mittelalterlichen Rechtskonzept der Marktfriedenszeit.",
+          "Die heutige Bedeutung von Freizeit entwickelte sich erst im Laufe des 19. und frühen 20. Jahrhunderts.",
+          "Freizeit wurde im antiken Griechenland primär zur individuellen Entfaltung und Erholung genutzt.",
+          "Notwendige Tätigkeiten wie Haushaltsführung und Schlafen wurden historisch immer zur Freizeit gezählt."
         ],
         "provenance": {
-          "authorship": "machine-draft-from-real-text",
+          "authorship": "machine-lifted-from-real-text",
           "derivedFrom": "c1_real_readings.json:c1x-exp-08 (https://de.wikipedia.org/wiki/Freizeit)",
-          "distractorSource": "text",
-          "review": "pending"
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
         },
-        "question": "Welches Wort passt in diesem Zusammenhang in die Lücke? «Freizeit (englisch leisure, ____ loisir) ist der Zeitraum außerhalb der Schul- oder Arbeitszeit, über den eine Person selbstbestimmt verfügen kann.»",
-        "type": "VOCABULARY"
+        "question": "Welche zentrale Aussage lässt sich über die historische Entwicklung und Definition des Begriffs „Freizeit“ ableiten?",
+        "type": "KERNAUSSAGE"
       },
       {
         "correctIndex": 2,
-        "explanation": "Im Text heißt es: „So dient Freizeit der Entspannung sowie der persönlichen Entfaltung und der Pflege sozialer Kontakte.“ Passend ist „Entspannung“.",
-        "keySentence": "So dient Freizeit der Entspannung sowie der persönlichen Entfaltung und der Pflege sozialer Kontakte.",
+        "explanation": "Der Text nennt explizit die zunehmende Automatisierung der Produktion als einen der Hauptgründe für die Verkürzung der Arbeitszeit ab ca. 1850.",
+        "keySentence": "Gründe für die ab etwa 1850 fortschreitende Verkürzung der Arbeitszeit waren der gesundheitlich bedenkliche Zustand der Erwerbstätigen, die teilweise bis zu 16 Stunden arbeiten mussten, sowie vor allem die zunehmende Automatisierung der Produktion, wodurch der Bedarf an menschlichen Arbeitskräften zusehends sank.",
         "options": [
-          "Pädagoge",
-          "Seeschifffahrt",
-          "Entspannung",
-          "Arbeitszeit"
+          "Die Einführung von computergestützten Steuerungssystemen in den Fabriken",
+          "Die gesetzliche Abschaffung jeglicher Nachtschichten in der verarbeitenden Industrie",
+          "Die zunehmende Automatisierung der Produktion, die den Bedarf an Arbeitskräften senkte",
+          "Die freiwillige Übernahme von Überstunden durch die herrschende gesellschaftliche Schicht"
         ],
         "provenance": {
-          "authorship": "machine-draft-from-real-text",
+          "authorship": "machine-lifted-from-real-text",
           "derivedFrom": "c1_real_readings.json:c1x-exp-08 (https://de.wikipedia.org/wiki/Freizeit)",
-          "distractorSource": "text",
-          "review": "pending"
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
         },
-        "question": "Welches Wort passt laut Text in die Lücke? «So dient Freizeit der ____ sowie der persönlichen Entfaltung und der Pflege sozialer Kontakte.»",
+        "question": "Welcher Umstand trug neben dem gesundheitlichen Zustand der Arbeiter und der Arbeiterbewegung maßgeblich zur Verkürzung der Arbeitszeit ab etwa 1850 bei?",
         "type": "DETAIL"
+      },
+      {
+        "correctIndex": 1,
+        "explanation": "Es wird beschrieben, dass die Forderung nach Arbeitszeitverkürzung im Widerspruch zu einem Diskurs stand, der Freizeit mit „Faulheit“ und „Arbeitsscheue“ gleichsetzte, was auf eine ablehnende Haltung hindeutet.",
+        "keySentence": "Diese Forderung widersprach dem damaligen Diskurs, der Freizeit mit „Faulheit“ und „Arbeitsscheue“ gleichsetzte.",
+        "options": [
+          "Die Forderungen wurden als legitimer Schritt zur Förderung der menschlichen Gesundheit begrüßt.",
+          "Die Vorschläge stießen auf heftigen Widerstand, da man Freizeit fälschlicherweise mit Faulheit gleichsetzte.",
+          "Arbeitgeber und Politik sahen darin sofort eine notwendige Maßnahme zur Steigerung der Produktivität.",
+          "Die Öffentlichkeit befürchtete, dass dadurch das Kulturerbe der Menschheit gefährdet werden könnte."
+        ],
+        "provenance": {
+          "authorship": "machine-lifted-from-real-text",
+          "derivedFrom": "c1_real_readings.json:c1x-exp-08 (https://de.wikipedia.org/wiki/Freizeit)",
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
+        },
+        "question": "Wie bewertete die Gesellschaft im 19. Jahrhundert zunächst die Forderungen der Arbeiterbewegung nach einer Verkürzung der Arbeitszeit?",
+        "type": "INFERENCE"
       },
       {
         "correctIndex": 0,
-        "explanation": "Im Text heißt es: „Es wurde als Rechtsbegriff erstmals um 1350 mittelhochdeutsch als „frey zeyt“ für die Marktfriedenszeit – ein Rechtsanspruch auf die sichere Passage auf Wegen von und zum Wochenmarkt – verwendet.“ Passend ist „1350“.",
-        "keySentence": "Es wurde als Rechtsbegriff erstmals um 1350 mittelhochdeutsch als „frey zeyt“ für die Marktfriedenszeit – ein Rechtsanspruch auf die sichere Passage auf Wegen von und zum Wochenmarkt – verwendet.",
+        "explanation": "Der Text listet die spezifischen Funktionen der Freizeit auf, wobei „Emanzipation“ als nominaler Begriff an dieser Stelle genannt wird.",
+        "keySentence": "Die Funktionen der Freizeit sind vor allem Regeneration, Rekreation, Kompensation, Kommunikation, Interaktion, Partizipation und Emanzipation.",
         "options": [
-          "1350",
-          "1767",
-          "1714",
-          "1990"
+          "Emanzipation",
+          "Konfrontation",
+          "Stagnation",
+          "Spekulation"
         ],
         "provenance": {
-          "authorship": "machine-draft-from-real-text",
+          "authorship": "machine-lifted-from-real-text",
           "derivedFrom": "c1_real_readings.json:c1x-exp-08 (https://de.wikipedia.org/wiki/Freizeit)",
-          "distractorSource": "text",
-          "review": "pending"
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
         },
-        "question": "Welche Angabe passt laut Text in die Lücke? «Es wurde als Rechtsbegriff erstmals um ____ mittelhochdeutsch als „frey zeyt“ für die Marktfriedenszeit – ein Rechtsanspruch auf die sichere Passage auf Wegen von und zum Wochenmarkt – verwendet.»",
-        "type": "DETAIL"
+        "question": "Welches Wort ergänzt die Lücke im folgenden Belegsatz semantisch und grammatisch korrekt im Kontext des Textes?\n«Die Funktionen der Freizeit sind vor allem Regeneration, Rekreation, Kompensation, Kommunikation, Interaktion, Partizipation und ____.»",
+        "type": "VOCABULARY"
       },
       {
         "correctIndex": 1,
-        "explanation": "Im Text heißt es: „Friedrich Fröbel bezeichnete 1823 damit die Zeit, die den Zöglingen seiner Erziehungsanstalt in Keilhau „zur Anwendung nach ihren persönlichen und individuellen Bedürfnissen freigegeben“ war.“ Passend ist „1823“.",
-        "keySentence": "Friedrich Fröbel bezeichnete 1823 damit die Zeit, die den Zöglingen seiner Erziehungsanstalt in Keilhau „zur Anwendung nach ihren persönlichen und individuellen Bedürfnissen freigegeben“ war.",
+        "explanation": "Der Text führt an, dass sich die Freizeit ab etwa 1950 durch die sich ausbreitende 40-Stunden-Woche zum Megatrend entwickelte.",
+        "keySentence": "Die Freizeit selbst entwickelte sich ab etwa 1950 durch die sich ausbreitende 40-Stunden-Woche zum Megatrend, es folgten typische Freizeitbeschäftigungen wie der Tourismus ab etwa 1960...",
         "options": [
-          "1954",
-          "1823",
-          "1767",
-          "1850"
+          "Die flächendeckende Durchsetzung der Fünf-Tage-Woche mit acht Stunden Arbeitszeit",
+          "Die Ausbreitung der 40-Stunden-Woche in den Betrieben",
+          "Die offizielle gesetzliche Verankerung des Mindesturlaubs",
+          "Die Gründung der ersten gewerkschaftlichen Volkshochschulen"
         ],
         "provenance": {
-          "authorship": "machine-draft-from-real-text",
+          "authorship": "machine-lifted-from-real-text",
           "derivedFrom": "c1_real_readings.json:c1x-exp-08 (https://de.wikipedia.org/wiki/Freizeit)",
-          "distractorSource": "text",
-          "review": "pending"
+          "distractorSource": "model-generated-rubric-reviewed",
+          "review": "lifted-lane"
         },
-        "question": "Welche Angabe passt laut Text in die Lücke? «Friedrich Fröbel bezeichnete ____ damit die Zeit, die den Zöglingen seiner Erziehungsanstalt in Keilhau „zur Anwendung nach ihren persönlichen und individuellen Bedürfnissen freigegeben“ war.»",
-        "type": "DETAIL"
-      },
-      {
-        "correctIndex": 1,
-        "explanation": "Im Text heißt es: „Erst Ende des 19. Jahrhunderts, mit dem Aufkommen der Arbeitsphysiologie, setzte sich die Ansicht durch, dass jede Tätigkeit früher oder später zu Ermüdung und damit zu abnehmender Produktivität führt.“ Passend ist „Aufkommen“.",
-        "keySentence": "Erst Ende des 19. Jahrhunderts, mit dem Aufkommen der Arbeitsphysiologie, setzte sich die Ansicht durch, dass jede Tätigkeit früher oder später zu Ermüdung und damit zu abnehmender Produktivität führt.",
-        "options": [
-          "Begriff",
-          "Aufkommen",
-          "Oktober",
-          "September"
-        ],
-        "provenance": {
-          "authorship": "machine-draft-from-real-text",
-          "derivedFrom": "c1_real_readings.json:c1x-exp-08 (https://de.wikipedia.org/wiki/Freizeit)",
-          "distractorSource": "text",
-          "review": "pending"
-        },
-        "question": "Welches Wort passt laut Text in die Lücke? «Erst Ende des 19. Jahrhunderts, mit dem ____ der Arbeitsphysiologie, setzte sich die Ansicht durch, dass jede Tätigkeit früher oder später zu Ermüdung und damit zu abnehmender Produktivität führt.»",
+        "question": "Welche konkrete gesellschaftliche Veränderung führte laut Text dazu, dass sich ab etwa 1950 das Bewusstsein und die Entwicklung der Freizeit als Megatrend verstärkten?",
         "type": "DETAIL"
       }
     ],
