@@ -72,7 +72,7 @@ fun ImmersiveStateScreen(
                 Spacer(Modifier.height(28.dp))
                 Text(
                     title,
-                    style = daylightSerif(36.sp).copy(fontWeight = FontWeight.Black, lineHeight = 40.sp),
+                    style = daylightSerif(36.sp).copy(lineHeight = 40.sp),
                     color = Color.White, textAlign = TextAlign.Center, modifier = Modifier.screenHeading().testTag("${tag}_title")
                 )
                 Spacer(Modifier.height(12.dp))

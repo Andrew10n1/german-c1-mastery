@@ -268,7 +268,7 @@ fun BigScore(right: Int, total: Int, accent: SkillAccent, tag: String, modifier:
             if (f > 0f) drawArc(Brush.sweepGradient(listOf(accent.glow, Color.White, accent.glow)), -90f, 360f * f, false, tl, sz, style = Stroke(w, cap = StrokeCap.Round))
         }
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text("$right", style = daylightSerif(88.sp).copy(fontWeight = FontWeight.Black, lineHeight = 90.sp), color = Color.White, modifier = Modifier.testTag(tag))
+            Text("$right", style = daylightSerif(88.sp).copy(lineHeight = 90.sp), color = Color.White, modifier = Modifier.testTag(tag))
             Text("von $total", style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 17.sp), color = Color.White.copy(alpha = 0.8f))
         }
     }

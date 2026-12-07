@@ -113,7 +113,7 @@ fun HoerenUebungScreen(
                 Spacer(Modifier.height(48.dp))
                 com.example.ui.ds.SkillScene(com.example.ui.ds.SceneKind.Hoeren, ac, Modifier.fillMaxWidth().height(96.dp))
                 Spacer(Modifier.height(18.dp))
-                Text("Noch keine Aufgaben", style = daylightSerif(30.sp).copy(fontWeight = FontWeight.Bold), color = Color.White, textAlign = TextAlign.Center, modifier = Modifier.testTag("hoeren_uebung_empty"))
+                Text("Noch keine Aufgaben", style = daylightSerif(30.sp), color = Color.White, textAlign = TextAlign.Center, modifier = Modifier.testTag("hoeren_uebung_empty"))
                 Spacer(Modifier.height(24.dp))
                 ImmersiveButton("Zurück", onBack, "hoeren_uebung_empty_back", accent = ac)
             }
