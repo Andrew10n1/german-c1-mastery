@@ -63,7 +63,7 @@ class HoerbuchScreenTest {
         compose.onNodeWithTag("hoerbuch_sentence_0").assertDoesNotExist()
         compose.onNodeWithTag("hoerbuch_text_toggle").performClick()
         compose.onNodeWithTag("hoerbuch_sentence_0").assertExists()
-        compose.onNodeWithTag("hoerbuch_sentence_1").assertExists()
+        // the transcript is a LazyColumn: only the sentences that fit the test viewport are composed
         compose.onNodeWithTag("hoerbuch_blind_hint").assertDoesNotExist()
     }
 

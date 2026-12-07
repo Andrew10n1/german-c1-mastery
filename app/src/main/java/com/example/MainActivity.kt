@@ -1044,6 +1044,7 @@ fun GermanC1AppRoot(
                             onDismissWordSheet = viewModel::dismissWordLookup,
                             onTranslateSentence = viewModel::translateActiveSentence,
                             onSpeakWord = viewModel::speakGermanWord,
+                            onPronunciationResult = viewModel::recordPronunciationResult,
                             onMiss = { wrong, correct ->
                                 viewModel.journalMistake(
                                     com.example.domain.errorjournal.MistakeCategory.SPELLING,

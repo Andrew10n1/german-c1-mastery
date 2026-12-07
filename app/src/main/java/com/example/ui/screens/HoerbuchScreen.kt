@@ -95,6 +95,7 @@ fun HoerbuchScreen(
     onTranslateSentence: (() -> Unit)? = null,
     onSpeakWord: ((String) -> Unit)? = null,
     onMiss: (wrong: String, correct: String) -> Unit = { _, _ -> },
+    onPronunciationResult: (line: String, accuracyPercent: Int) -> Unit = { _, _ -> },
     library: HoerbuchLibrary? = null,
     initialClipId: String? = null,
     modifier: Modifier = Modifier
@@ -106,6 +107,7 @@ fun HoerbuchScreen(
     val lib = loaded
     var selectedId by rememberSaveable { mutableStateOf(initialClipId) }
     var dictation by rememberSaveable { mutableStateOf(false) }
+    var shadowing by rememberSaveable { mutableStateOf(false) }
     val selected = lib?.clips?.firstOrNull { it.id == selectedId }
     val ac = SkillAccent.Hoeren
 
@@ -127,7 +129,8 @@ fun HoerbuchScreen(
                     ImmersiveButton("Zurück", onBack, "hoerbuch_empty_back", accent = ac)
                 }
                 selected == null && dictation -> HoerbuchDiktatScreen(onBack = { dictation = false }, library = lib, onMiss = onMiss)
-                selected == null -> HoerbuchLibraryView(lib, onBack, { selectedId = it.id }, { dictation = true })
+                selected == null && shadowing -> HoerbuchShadowingScreen(onBack = { shadowing = false }, library = lib, onPronunciationResult = onPronunciationResult)
+                selected == null -> HoerbuchLibraryView(lib, onBack, { selectedId = it.id }, { dictation = true }, { shadowing = true })
                 else -> androidx.compose.runtime.key(selected.id) {
                     HoerbuchPlayerView(
                         lib = lib,
@@ -150,7 +153,7 @@ fun HoerbuchScreen(
 }
 
 @Composable
-private fun HoerbuchLibraryView(lib: HoerbuchLibrary, onBack: () -> Unit, onOpen: (HoerbuchClip) -> Unit, onDictation: () -> Unit) {
+private fun HoerbuchLibraryView(lib: HoerbuchLibrary, onBack: () -> Unit, onOpen: (HoerbuchClip) -> Unit, onDictation: () -> Unit, onShadowing: () -> Unit) {
     val ac = SkillAccent.Hoeren
     var info by rememberSaveable { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 22.dp, vertical = 14.dp)) {
@@ -166,7 +169,10 @@ private fun HoerbuchLibraryView(lib: HoerbuchLibrary, onBack: () -> Unit, onOpen
                     color = Color.White.copy(alpha = 0.72f)
                 )
                 Spacer(Modifier.height(14.dp))
-                ImmersiveButton("Diktat mit diesen Stimmen", onDictation, "hoerbuch_diktat", primary = false, accent = ac)
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    ImmersiveButton("Nachsprechen", onShadowing, "hoerbuch_shadowing_open", Modifier.weight(1f), primary = false, accent = ac)
+                    ImmersiveButton("Diktat", onDictation, "hoerbuch_diktat", Modifier.weight(1f), primary = false, accent = ac)
+                }
                 Spacer(Modifier.height(6.dp))
             }
             lib.works.forEach { work ->
