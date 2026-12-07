@@ -1,0 +1,849 @@
+{
+ "format": "hoerbuch-v1",
+ "labels": {
+  "audioDe": "Echte Stimme: Freiwillige von LibriVox (gemeinfrei)",
+  "textDe": "Echter Text: Projekt Gutenberg (gemeinfrei) – nicht von uns geschrieben",
+  "alignDe": "Satzzeiten per Spracherkennung (Vosk, Apache 2.0) automatisch zugeordnet, nicht von Menschen angehört",
+  "textNoteDe": "Gelesen wurde evtl. eine andere Ausgabe: kleine Abweichungen zwischen Text und Stimme sind möglich."
+ },
+ "processing": "ASR (vosk-model-small-de) -> difflib alignment to book text -> sentence-boundary cuts (ffmpeg, mono 22.05 kHz, mp3 40 kbit/s)",
+ "audioChecked": "script only, not by ear",
+ "builtAt": "2026-12-07",
+ "works": [
+  {
+   "id": "zweig_brennendes_geheimnis",
+   "title": "Brennendes Geheimnis",
+   "author": "Stefan Zweig",
+   "year": 1911,
+   "register": "Erzählprosa",
+   "librivoxUrl": "https://librivox.org/brennendes-geheimnis-by-stefan-zweig/",
+   "archiveId": "brennendes_geheimnis_jn_librivox",
+   "gutenbergId": 24173,
+   "textSource": "https://www.gutenberg.org/ebooks/24173",
+   "note": "Erzählung; literarisches Hochdeutsch, lange Sätze.",
+   "sections": [
+    {
+     "no": 1,
+     "title": "Der Partner",
+     "playtimeSec": 683,
+     "sourceUrl": "https://www.archive.org/download/brennendes_geheimnis_jn_librivox/brennendesgeheimnis_01_zweig_64kb.mp3",
+     "reader": "Julia Niedermaier"
+    },
+    {
+     "no": 2,
+     "title": "Rasche Freundschaft",
+     "playtimeSec": 750,
+     "sourceUrl": "https://www.archive.org/download/brennendes_geheimnis_jn_librivox/brennendesgeheimnis_02_zweig_64kb.mp3",
+     "reader": "Julia Niedermaier"
+    },
+    {
+     "no": 3,
+     "title": "Terzett",
+     "playtimeSec": 541,
+     "sourceUrl": "https://www.archive.org/download/brennendes_geheimnis_jn_librivox/brennendesgeheimnis_03_zweig_64kb.mp3",
+     "reader": "Julia Niedermaier"
+    }
+   ]
+  }
+ ],
+ "clips": [
+  {
+   "id": "zweig_brennendes_geheimnis_s01_01",
+   "workId": "zweig_brennendes_geheimnis",
+   "sectionNo": 1,
+   "sectionTitle": "Der Partner",
+   "reader": "Julia Niedermaier",
+   "startInSection": 19.59,
+   "endInSection": 102.88,
+   "durationSec": 83.3,
+   "audioFile": "clips/zweig_brennendes_geheimnis_s01_01.mp3",
+   "matchCoverage": 0.875,
+   "words": 200,
+   "avgSentenceWords": 22.2,
+   "rareShare": 0.459,
+   "sentences": [
+    {
+     "text": "Der Partner",
+     "start": 0.0,
+     "end": 1.21,
+     "par": 7
+    },
+    {
+     "text": "Die Lokomotive schrie heiser auf: der Semmering war erreicht.",
+     "start": 2.64,
+     "end": 6.64,
+     "par": 8
+    },
+    {
+     "text": "Eine Minute rasteten die schwarzen Wagen im silbrigen Licht der Höhe, warfen paar bunte Menschen aus, schluckten andere ein, Stimmen gingen geärgert hin und her, dann schrie vorne wieder die heisere Maschine und riß die schwarze Kette rasselnd in die Höhle des Tunnels hinab.",
+     "start": 6.84,
+     "end": 22.75,
+     "par": 8
+    },
+    {
+     "text": "Rein ausgespannt, mit klaren, vom nassen Wind reingefegten Hintergründen lag wieder die hingebreitete Landschaft.",
+     "start": 23.37,
+     "end": 30.61,
+     "par": 8
+    },
+    {
+     "text": "Einer der Angekommenen, jung, durch gute Kleidung und eine natürliche Elastizität des Schrittes sympathisch auffallend, nahm den andern rasch voraus einen Fiaker zum Hotel.",
+     "start": 31.17,
+     "end": 41.41,
+     "par": 9
+    },
+    {
+     "text": "Ohne Hast trappten die Pferde den ansteigenden Weg.",
+     "start": 42.06,
+     "end": 45.22,
+     "par": 9
+    },
+    {
+     "text": "Es lag Frühling in der Luft.",
+     "start": 45.18,
+     "end": 46.87,
+     "par": 9
+    },
+    {
+     "text": "Jene weißen, unruhigen Wolken flatterten am Himmel, die nur der Mai und der Juni hat, jene weißen, selbst noch jungen und flattrigen Gesellen, die spielend über die blaue Bahn rennen, um sich plötzlich hinter hohen Bergen zu verstecken, die sich umarmen und fliehen, sich bald wie Taschentücher zerknüllen, bald in Streifen zerfasern und schließlich im Schabernack den Bergen weiße Mützen aufsetzen.",
+     "start": 46.95,
+     "end": 71.26,
+     "par": 9
+    },
+    {
+     "text": "Unruhe war auch oben im Wind, der die mageren, noch vom Regen feuchten Bäume so unbändig schüttelte, daß sie leise in den Gelenken krachten und tausend Tropfen wie Funken von sich wegsprühten.",
+     "start": 72.06,
+     "end": 83.29,
+     "par": 9
+    }
+   ]
+  },
+  {
+   "id": "zweig_brennendes_geheimnis_s01_02",
+   "workId": "zweig_brennendes_geheimnis",
+   "sectionNo": 1,
+   "sectionTitle": "Der Partner",
+   "reader": "Julia Niedermaier",
+   "startInSection": 133.08,
+   "endInSection": 214.72,
+   "durationSec": 81.6,
+   "audioFile": "clips/zweig_brennendes_geheimnis_s01_02.mp3",
+   "matchCoverage": 0.841,
+   "words": 208,
+   "avgSentenceWords": 20.8,
+   "rareShare": 0.261,
+   "sentences": [
+    {
+     "text": "»Wozu bin ich eigentlich hier«, begann es unruhig in ihm zu fragen.",
+     "start": 0.0,
+     "end": 4.03,
+     "par": 10
+    },
+    {
+     "text": "»Allein hier auf dem Berg zu sein, ohne Gesellschaft, ist ärger als das Bureau.",
+     "start": 4.32,
+     "end": 9.22,
+     "par": 10
+    },
+    {
+     "text": "Offenbar bin ich zu früh gekommen oder zu spät.",
+     "start": 9.93,
+     "end": 13.24,
+     "par": 10
+    },
+    {
+     "text": "Ich habe nie Glück mit meinem Urlaub.",
+     "start": 13.44,
+     "end": 15.49,
+     "par": 10
+    },
+    {
+     "text": "Keinen einzigen bekannten Namen finde ich unter all den Leuten.",
+     "start": 15.51,
+     "end": 18.82,
+     "par": 10
+    },
+    {
+     "text": "Wenn wenigstens ein paar Frauen da wären, irgendein kleiner, im Notfall sogar argloser Flirt, um diese Woche nicht gar zu trostlos zu verbringen.«",
+     "start": 19.11,
+     "end": 27.4,
+     "par": 10
+    },
+    {
+     "text": "Der junge Mann, ein Baron von nicht sehr klangvollem österreichischen Beamtenadel, in der Statthalterei angestellt, hatte sich diesen kleinen Urlaub ohne jegliches Bedürfnis genommen, eigentlich nur, weil sich alle seine Kollegen eine Frühjahrswoche durchgesetzt hatten und er die seine dem Dienst nicht schenken wollte.",
+     "start": 28.05,
+     "end": 46.12,
+     "par": 10
+    },
+    {
+     "text": "Er war, obwohl innerer Befähigung nicht entbehrend, eine durchaus gesellschaftliche Natur, als solche beliebt, in allen Kreisen gern gesehen und sich seiner Unfähigkeit zur Einsamkeit voll bewußt.",
+     "start": 47.07,
+     "end": 58.27,
+     "par": 10
+    },
+    {
+     "text": "In ihm war keine Neigung, sich selber allein gegenüberzustehen, und er vermied möglichst diese Begegnungen, weil er intimere Bekanntschaft mit sich selbst gar nicht wollte.",
+     "start": 58.74,
+     "end": 67.84,
+     "par": 10
+    },
+    {
+     "text": "Er wußte, daß er die Reibfläche von Menschen brauchte, um seine Talente, die Wärme und den Übermut seines Herzens aufflammen zu lassen, und er allein frostig und sich selber nutzlos war, wie ein Zündholz in der Schachtel.",
+     "start": 68.64,
+     "end": 81.64,
+     "par": 10
+    }
+   ]
+  },
+  {
+   "id": "zweig_brennendes_geheimnis_s01_03",
+   "workId": "zweig_brennendes_geheimnis",
+   "sectionNo": 1,
+   "sectionTitle": "Der Partner",
+   "reader": "Julia Niedermaier",
+   "startInSection": 294.93,
+   "endInSection": 382.78,
+   "durationSec": 87.8,
+   "audioFile": "clips/zweig_brennendes_geheimnis_s01_03.mp3",
+   "matchCoverage": 0.857,
+   "words": 223,
+   "avgSentenceWords": 27.9,
+   "rareShare": 0.372,
+   "sentences": [
+    {
+     "text": "Wenn man solche Menschen mit einer gewissen leichtfertigen Verächtlichkeit Frauenjäger nennt, so geschieht es, ohne zu wissen, wieviel beobachtende Wahrheit in dem Worte versteinert ist, denn tatsächlich, alle leidenschaftlichen Instinkte der Jagd, das Aufspüren, die Erregtheit und die seelische Grausamkeit flackern in dem rastlosen Wachsein solcher Menschen.",
+     "start": 0.0,
+     "end": 19.51,
+     "par": 12
+    },
+    {
+     "text": "Sie sind beständig auf dem Anstand, immer bereit und entschlossen, die Spur eines Abenteuers bis hart an den Abgrund zu verfolgen.",
+     "start": 19.89,
+     "end": 26.95,
+     "par": 12
+    },
+    {
+     "text": "Sie sind immer geladen mit Leidenschaft, aber nicht der des Liebenden, sondern der des Spielers, der kalten, berechnenden und gefährlichen.",
+     "start": 27.24,
+     "end": 35.74,
+     "par": 12
+    },
+    {
+     "text": "Es gibt unter ihnen Beharrliche, denen weit über die Jugend hinaus das ganze Leben durch diese Erwartung zum ewigen Abenteuer wird, denen sich der einzelne Tag in hundert kleine, sinnliche Erlebnisse auflöst -- ein Blick im Vorübergehen, ein weghuschendes Lächeln, ein im Gegenübersitzen gestreiftes Knie -- und das Jahr wieder in hundert solcher Tage, für die das sinnliche Erlebnis ewig fließende, nährende und anfeuernde Quelle des Lebens ist.",
+     "start": 36.24,
+     "end": 61.78,
+     "par": 12
+    },
+    {
+     "text": "Hier waren keine Partner zu einem Spiele, das übersah der Suchende sofort.",
+     "start": 63.06,
+     "end": 67.33,
+     "par": 13
+    },
+    {
+     "text": "Und keine Gereiztheit ist ärgerlicher als die des Spielers, der mit den Karten in der Hand im Bewußtsein seiner Überlegenheit vor dem grünen Tisch sitzt und vergeblich den Partner erwartet.",
+     "start": 67.56,
+     "end": 77.89,
+     "par": 13
+    },
+    {
+     "text": "Der Baron rief nach einer Zeitung.",
+     "start": 78.42,
+     "end": 80.68,
+     "par": 13
+    },
+    {
+     "text": "Mürrisch ließ er die Blicke über die Zeilen rinnen, aber seine Gedanken waren lahm und stolperten wie betrunken den Worten nach.",
+     "start": 80.67,
+     "end": 87.85,
+     "par": 13
+    }
+   ]
+  },
+  {
+   "id": "zweig_brennendes_geheimnis_s01_04",
+   "workId": "zweig_brennendes_geheimnis",
+   "sectionNo": 1,
+   "sectionTitle": "Der Partner",
+   "reader": "Julia Niedermaier",
+   "startInSection": 439.36,
+   "endInSection": 508.51,
+   "durationSec": 69.2,
+   "audioFile": "clips/zweig_brennendes_geheimnis_s01_04.mp3",
+   "matchCoverage": 0.873,
+   "words": 173,
+   "avgSentenceWords": 34.6,
+   "rareShare": 0.41,
+   "sentences": [
+    {
+     "text": "Er vermochte zunächst noch nicht in ihre Augen zu sehen und bewunderte nur die schön geschwungene Linie der Augenbrauen, rein über einer zarten Nase gerundet, die ihre Rasse zwar verriet, aber durch edle Form das Profil scharf und interessant machte.",
+     "start": 0.0,
+     "end": 14.55,
+     "par": 15
+    },
+    {
+     "text": "Die Haare waren, wie alles Weibliche an diesem vollen Körper, von einer auffallenden Üppigkeit, ihre Schönheit schien im sichern Selbstgefühl vieler Bewunderungen satt und prahlerisch geworden zu sein.",
+     "start": 15.62,
+     "end": 26.61,
+     "par": 15
+    },
+    {
+     "text": "Sie bestellte mit sehr leiser Stimme, wies den Buben, der mit der Gabel spielend klirrte, zurecht -- all dies mit anscheinender Gleichgültigkeit gegen den vorsichtig anschleichenden Blick des Barons, den sie nicht zu bemerken schien, während es doch in Wirklichkeit nur seine rege Wachsamkeit war, die ihr diese gebändigte Sorgfalt aufzwang.",
+     "start": 27.05,
+     "end": 46.35,
+     "par": 15
+    },
+    {
+     "text": "Das Dunkel im Gesichte des Barons war mit einem Male aufgehellt, unterirdisch belebend liefen die Nerven hin, strafften die Falten, rissen die Muskeln auf, daß seine Gestalt aufschnellte und Lichter in den Augen flackerten.",
+     "start": 47.63,
+     "end": 60.99,
+     "par": 16
+    },
+    {
+     "text": "Er war selber den Frauen nicht unähnlich, die erst die Gegenwart eines Mannes brauchen, um aus sich ihre ganze Gewalt herauszuholen.",
+     "start": 61.88,
+     "end": 69.15,
+     "par": 16
+    }
+   ]
+  },
+  {
+   "id": "zweig_brennendes_geheimnis_s02_01",
+   "workId": "zweig_brennendes_geheimnis",
+   "sectionNo": 2,
+   "sectionTitle": "Rasche Freundschaft",
+   "reader": "Julia Niedermaier",
+   "startInSection": 311.88,
+   "endInSection": 372.49,
+   "durationSec": 60.6,
+   "audioFile": "clips/zweig_brennendes_geheimnis_s02_01.mp3",
+   "matchCoverage": 0.868,
+   "words": 159,
+   "avgSentenceWords": 13.2,
+   "rareShare": 0.228,
+   "sentences": [
+    {
+     "text": "Es hätte gern etwas erwidert, aber all dies schien ihm zu frech, zu selbstbewußt vor diesem lieben fremden Herrn, der so freundlich mit ihm sprach.",
+     "start": 0.0,
+     "end": 8.17,
+     "par": 30
+    },
+    {
+     "text": "Vorlaut war er nie gewesen und immer leicht verlegen, und so kam er jetzt vor Glück und Scham in die ärgste Verwirrung.",
+     "start": 8.88,
+     "end": 16.24,
+     "par": 30
+    },
+    {
+     "text": "Er hätte so gern das Gespräch fortgesetzt, aber es fiel ihm nichts ein.",
+     "start": 16.8,
+     "end": 20.35,
+     "par": 30
+    },
+    {
+     "text": "Glücklicherweise kam gerade der große gelbe Bernhardiner des Hotels vorbei, schnüffelte sie beide an und ließ sich willig liebkosen.",
+     "start": 21.48,
+     "end": 29.26,
+     "par": 30
+    },
+    {
+     "text": "»Hast du Hunde gern?« fragte der Baron.",
+     "start": 30.66,
+     "end": 32.89,
+     "par": 31
+    },
+    {
+     "text": "»O sehr, meine Großmama hat einen in ihrer Villa in Baden, und wenn wir dort wohnen, ist er immer den ganzen Tag mit mir.",
+     "start": 33.75,
+     "end": 41.98,
+     "par": 32
+    },
+    {
+     "text": "Das ist aber nur im Sommer, wenn wir dort zu Besuch sind.«",
+     "start": 42.21,
+     "end": 45.31,
+     "par": 32
+    },
+    {
+     "text": "»Wir haben zu Hause, auf unserem Gut, ich glaube, zwei Dutzend.",
+     "start": 46.35,
+     "end": 49.99,
+     "par": 33
+    },
+    {
+     "text": "Wenn du hier brav bist, kriegst du einen von mir geschenkt.",
+     "start": 50.31,
+     "end": 53.44,
+     "par": 33
+    },
+    {
+     "text": "Einen braunen mit weißen Ohren, einen ganz jungen.",
+     "start": 53.58,
+     "end": 56.86,
+     "par": 33
+    },
+    {
+     "text": "Willst du?«",
+     "start": 56.82,
+     "end": 57.67,
+     "par": 33
+    },
+    {
+     "text": "Das Kind errötete vor Vergnügen.",
+     "start": 58.59,
+     "end": 60.61,
+     "par": 34
+    }
+   ]
+  },
+  {
+   "id": "zweig_brennendes_geheimnis_s02_02",
+   "workId": "zweig_brennendes_geheimnis",
+   "sectionNo": 2,
+   "sectionTitle": "Rasche Freundschaft",
+   "reader": "Julia Niedermaier",
+   "startInSection": 432.3,
+   "endInSection": 514.99,
+   "durationSec": 82.7,
+   "audioFile": "clips/zweig_brennendes_geheimnis_s02_02.mp3",
+   "matchCoverage": 0.868,
+   "words": 197,
+   "avgSentenceWords": 14.1,
+   "rareShare": 0.373,
+   "sentences": [
+    {
+     "text": "»Ja, er kann alles.«",
+     "start": 0.0,
+     "end": 1.81,
+     "par": 44
+    },
+    {
+     "text": "Der Baron mußte lächeln über die heißen Funken, die er so rasch aus den Augen des Kindes geschlagen hatte.",
+     "start": 2.19,
+     "end": 7.96,
+     "par": 44
+    },
+    {
+     "text": "Mit einem Male war die anfängliche Befangenheit gebrochen, und die von der Angst zurückgehaltene Leidenschaftlichkeit sprudelte über.",
+     "start": 8.34,
+     "end": 16.51,
+     "par": 44
+    },
+    {
+     "text": "In blitzschneller Verwandlung war das scheue verängstigte Kind von früher ein ausgelassener Bub.",
+     "start": 17.49,
+     "end": 22.9,
+     "par": 44
+    },
+    {
+     "text": "Wenn nur die Mutter auch so wäre, dachte unwillkürlich der Baron, so heiß hinter ihrer Angst!",
+     "start": 23.67,
+     "end": 29.26,
+     "par": 44
+    },
+    {
+     "text": "Aber schon sprang der Bub mit zwanzig Fragen an ihm hinauf:",
+     "start": 29.79,
+     "end": 33.19,
+     "par": 44
+    },
+    {
+     "text": "»Wie heißt der Hund?«",
+     "start": 34.23,
+     "end": 35.38,
+     "par": 45
+    },
+    {
+     "text": "»Karo.«",
+     "start": 35.58,
+     "end": 36.46,
+     "par": 46
+    },
+    {
+     "text": "»Karo«, jubelte das Kind.",
+     "start": 37.68,
+     "end": 39.04,
+     "par": 47
+    },
+    {
+     "text": "Es mußte irgendwie lachen und jubeln über jedes Wort, ganz trunken von dem unerwarteten Geschehen, daß sich jemand seiner in Freundlichkeit angenommen hatte.",
+     "start": 39.21,
+     "end": 48.73,
+     "par": 47
+    },
+    {
+     "text": "Der Baron staunte selbst über seinen raschen Erfolg und beschloß, das heiße Eisen zu schmieden.",
+     "start": 49.41,
+     "end": 55.12,
+     "par": 47
+    },
+    {
+     "text": "Er lud den Knaben ein, mit ihm ein wenig spazieren zu gehen, und der arme Bub, seit Wochen ausgehungert nach einem geselligen Beisammensein, war von diesem Vorschlag entzückt.",
+     "start": 55.95,
+     "end": 65.59,
+     "par": 47
+    },
+    {
+     "text": "Unbedacht plauderte er alles aus, was ihm sein neuer Freund mit kleinen, wie zufälligen Fragen entlocken wollte.",
+     "start": 65.85,
+     "end": 73.0,
+     "par": 47
+    },
+    {
+     "text": "Bald wußte der Baron alles über die Familie, vor allem, daß Edgar der einzige Sohn eines Wiener Advokaten sei, offenbar aus der vermögenden jüdischen Bourgeoisie.",
+     "start": 73.74,
+     "end": 82.69,
+     "par": 47
+    }
+   ]
+  },
+  {
+   "id": "zweig_brennendes_geheimnis_s02_03",
+   "workId": "zweig_brennendes_geheimnis",
+   "sectionNo": 2,
+   "sectionTitle": "Rasche Freundschaft",
+   "reader": "Julia Niedermaier",
+   "startInSection": 516.69,
+   "endInSection": 602.41,
+   "durationSec": 85.7,
+   "audioFile": "clips/zweig_brennendes_geheimnis_s02_03.mp3",
+   "matchCoverage": 0.78,
+   "words": 218,
+   "avgSentenceWords": 43.6,
+   "rareShare": 0.333,
+   "sentences": [
+    {
+     "text": "Und durch geschickte Umfragen erkundete er rasch, daß die Mutter sich über den Aufenthalt am Semmering durchaus nicht entzückt geäußert und den Mangel an sympathischer Gesellschaft beklagt habe, ja er glaubte sogar, aus der ausweichenden Art, mit der Edgar die Frage beantwortete, ob die Mama den Papa sehr gern habe, entnehmen zu können, daß hier nicht alles zum besten stünde.",
+     "start": 0.0,
+     "end": 20.71,
+     "par": 47
+    },
+    {
+     "text": "Beinahe schämte er sich, wie leicht es ihm wurde, dem arglosen Buben all diese kleinen Familiengeheimnisse zu entlocken, denn Edgar, ganz stolz, daß irgend etwas von dem, was er zu erzählen hatte, einen Erwachsenen interessieren konnte, drängte sein Vertrauen dem neuen Freunde geradezu auf.",
+     "start": 22.02,
+     "end": 38.74,
+     "par": 47
+    },
+    {
+     "text": "Sein kindisches Herz klopfte vor Stolz -- der Baron hatte im Spazierengehen ihm seinen Arm um die Schulter gelegt --, in solcher Intimität öffentlich mit einem Erwachsenen gesehen zu werden, und allmählich vergaß er seine eigene Kindheit, schnatterte frei und ungezwungen wie zu einem Gleichaltrigen.",
+     "start": 39.43,
+     "end": 56.74,
+     "par": 47
+    },
+    {
+     "text": "Edgar war, wie sein Gespräch zeigte, sehr klug, etwas frühreif wie die meisten kränklichen Kinder, die viel mit Erwachsenen beisammen waren, und von einer merkwürdig überreizten Leidenschaft der Zuneigung oder Feindlichkeit.",
+     "start": 57.51,
+     "end": 71.17,
+     "par": 47
+    },
+    {
+     "text": "Zu nichts schien er ein ruhiges Verhältnis zu haben, von jedem Menschen oder Ding sprach er entweder in Verzückung oder mit einem Hasse, der so heftig war, daß er sein Gesicht unangenehm verzerrte und es fast bösartig und häßlich machte.",
+     "start": 71.64,
+     "end": 85.72,
+     "par": 47
+    }
+   ]
+  },
+  {
+   "id": "zweig_brennendes_geheimnis_s02_04",
+   "workId": "zweig_brennendes_geheimnis",
+   "sectionNo": 2,
+   "sectionTitle": "Rasche Freundschaft",
+   "reader": "Julia Niedermaier",
+   "startInSection": 603.36,
+   "endInSection": 692.52,
+   "durationSec": 89.2,
+   "audioFile": "clips/zweig_brennendes_geheimnis_s02_04.mp3",
+   "matchCoverage": 0.808,
+   "words": 214,
+   "avgSentenceWords": 21.4,
+   "rareShare": 0.259,
+   "sentences": [
+    {
+     "text": "Etwas Wildes und Sprunghaftes, vielleicht noch bedingt durch die kürzlich überstandene Krankheit, gab seinen Reden fanatisches Feuer, und es schien, daß sein Linkischsein nur mühsam unterdrückte Angst vor der eigenen Leidenschaft war.",
+     "start": 0.0,
+     "end": 14.07,
+     "par": 47
+    },
+    {
+     "text": "Der Baron gewann mit Leichtigkeit sein Vertrauen.",
+     "start": 15.41,
+     "end": 18.21,
+     "par": 48
+    },
+    {
+     "text": "Eine halbe Stunde bloß, und er hatte dieses heiße und unruhig zuckende Herz in der Hand.",
+     "start": 18.23,
+     "end": 23.58,
+     "par": 48
+    },
+    {
+     "text": "Es ist ja so unsäglich leicht, Kinder zu betrügen, diese Arglosen, um deren Liebe so selten geworben wird.",
+     "start": 24.08,
+     "end": 30.6,
+     "par": 48
+    },
+    {
+     "text": "Er brauchte sich selbst nur in die Vergangenheit zu vergessen, und so natürlich, so ungezwungen wurde ihm das kindliche Gespräch, daß auch der Bub ihn ganz als seinesgleichen empfand und nach wenigen Minuten jedes Distanzgefühl verlor.",
+     "start": 31.04,
+     "end": 45.3,
+     "par": 48
+    },
+    {
+     "text": "Er war nur selig von Glück, hier in diesem einsamen Ort plötzlich einen Freund gefunden zu haben, und welch einen Freund!",
+     "start": 46.22,
+     "end": 53.58,
+     "par": 48
+    },
+    {
+     "text": "Vergessen waren sie alle in Wien, die kleinen Jungen mit ihren dünnen Stimmen, ihrem unerfahrenen Geschwätz, wie weggeschwemmt waren ihre Bilder von dieser einen neuen Stunde!",
+     "start": 53.9,
+     "end": 64.26,
+     "par": 48
+    },
+    {
+     "text": "Seine ganze schwärmerische Leidenschaft gehörte jetzt diesem neuen, seinem großen Freunde, und sein Herz dehnte sich vor Stolz, als dieser ihn jetzt zum Abschied nochmals einlud, morgen vormittags wiederzukommen, und der neue Freund ihm nun zuwinkte von der Ferne, ganz wie ein Bruder.",
+     "start": 65.78,
+     "end": 82.71,
+     "par": 48
+    },
+    {
+     "text": "Diese Minute war vielleicht die schönste seines Lebens.",
+     "start": 83.51,
+     "end": 86.1,
+     "par": 48
+    },
+    {
+     "text": "Es ist so leicht, Kinder zu betrügen.",
+     "start": 86.87,
+     "end": 89.16,
+     "par": 48
+    }
+   ]
+  },
+  {
+   "id": "zweig_brennendes_geheimnis_s02_05",
+   "workId": "zweig_brennendes_geheimnis",
+   "sectionNo": 2,
+   "sectionTitle": "Rasche Freundschaft",
+   "reader": "Julia Niedermaier",
+   "startInSection": 693.02,
+   "endInSection": 739.65,
+   "durationSec": 46.6,
+   "audioFile": "clips/zweig_brennendes_geheimnis_s02_05.mp3",
+   "matchCoverage": 0.832,
+   "words": 119,
+   "avgSentenceWords": 23.8,
+   "rareShare": 0.319,
+   "sentences": [
+    {
+     "text": "-- Der Baron lächelte dem Davonstürmenden nach.",
+     "start": 0.0,
+     "end": 3.07,
+     "par": 48
+    },
+    {
+     "text": "Der Vermittler war nun gewonnen.",
+     "start": 3.45,
+     "end": 5.29,
+     "par": 48
+    },
+    {
+     "text": "Der Bub würde jetzt, das wußte er, seine Mutter mit Erzählungen bis zur Erschöpfung quälen, jedes einzelne Wort wiederholen -- und dabei erinnerte er sich mit Vergnügen, wie geschickt er einige Komplimente an ihre Adresse eingeflochten, wie er immer nur von Edgars »schöner Mama« gesprochen hatte.",
+     "start": 5.4,
+     "end": 22.75,
+     "par": 48
+    },
+    {
+     "text": "Es war ausgemachte Sache für ihn, daß der mitteilsame Knabe nicht früher ruhen würde, ehe er seine Mama und ihn zusammengeführt hätte.",
+     "start": 23.4,
+     "end": 31.93,
+     "par": 48
+    },
+    {
+     "text": "Er selbst brauchte nun keinen Finger zu rühren, um die Distanz zwischen sich und der schönen Unbekannten zu verringern, konnte nun ruhig träumen und die Landschaft überschauen, denn er wußte, ein paar heiße Kinderhände bauten ihm die Brücke zu ihrem Herzen.",
+     "start": 32.63,
+     "end": 46.63,
+     "par": 48
+    }
+   ]
+  },
+  {
+   "id": "zweig_brennendes_geheimnis_s03_01",
+   "workId": "zweig_brennendes_geheimnis",
+   "sectionNo": 3,
+   "sectionTitle": "Terzett",
+   "reader": "Julia Niedermaier",
+   "startInSection": 9.3,
+   "endInSection": 62.76,
+   "durationSec": 53.5,
+   "audioFile": "clips/zweig_brennendes_geheimnis_s03_01.mp3",
+   "matchCoverage": 0.825,
+   "words": 126,
+   "avgSentenceWords": 21.0,
+   "rareShare": 0.438,
+   "sentences": [
+    {
+     "text": "Der Plan war, wie sich eine Stunde später erwies, vortrefflich und bis in die letzten Einzelheiten gelungen.",
+     "start": 0.0,
+     "end": 6.64,
+     "par": 50
+    },
+    {
+     "text": "Als der junge Baron, mit Absicht etwas verspätet, den Speisesaal betrat, zuckte Edgar vom Sessel auf, grüßte eifrig mit einem beglückten Lächeln und winkte ihm zu.",
+     "start": 7.05,
+     "end": 18.13,
+     "par": 50
+    },
+    {
+     "text": "Gleichzeitig zupfte er seine Mutter am Ärmel, sprach hastig und erregt auf sie ein, mit auffälligen Gesten gegen den Baron hindeutend.",
+     "start": 19.41,
+     "end": 27.61,
+     "par": 50
+    },
+    {
+     "text": "Sie verwies ihm geniert und errötend sein allzu reges Benehmen, konnte es aber doch nicht vermeiden, einmal hinüberzusehen, um dem Buben seinen Willen zu tun, was der Baron sofort zum Anlaß einer respektvollen Verbeugung nahm.",
+     "start": 28.71,
+     "end": 42.4,
+     "par": 50
+    },
+    {
+     "text": "Die Bekanntschaft war gemacht.",
+     "start": 42.99,
+     "end": 44.8,
+     "par": 50
+    },
+    {
+     "text": "Sie mußte danken, beugte aber von nun ab das Gesicht tiefer über den Teller und vermied sorgfältig während des ganzen Diners nochmals hinüberzublicken.",
+     "start": 45.15,
+     "end": 53.46,
+     "par": 50
+    }
+   ]
+  },
+  {
+   "id": "zweig_brennendes_geheimnis_s03_02",
+   "workId": "zweig_brennendes_geheimnis",
+   "sectionNo": 3,
+   "sectionTitle": "Terzett",
+   "reader": "Julia Niedermaier",
+   "startInSection": 64.92,
+   "endInSection": 150.55,
+   "durationSec": 85.6,
+   "audioFile": "clips/zweig_brennendes_geheimnis_s03_02.mp3",
+   "matchCoverage": 0.836,
+   "words": 213,
+   "avgSentenceWords": 30.4,
+   "rareShare": 0.399,
+   "sentences": [
+    {
+     "text": "Anders Edgar, der unablässig hinguckte, einmal sogar versuchte hinüberzusprechen, eine Unstatthaftigkeit, die ihm sofort von seiner Mutter energisch verwiesen wurde.",
+     "start": 0.0,
+     "end": 9.94,
+     "par": 50
+    },
+    {
+     "text": "Nach Tisch wurde ihm bedeutet, daß er schlafen zu gehen habe, und ein emsiges Wispern begann zwischen ihm und seiner Mama, dessen Endresultat war, daß es seinen heißen Bitten verstattet wurde, zum andern Tisch hinüberzugehen und sich bei seinem Freund zu empfehlen.",
+     "start": 10.92,
+     "end": 25.09,
+     "par": 50
+    },
+    {
+     "text": "Der Baron sagte ihm ein paar herzliche Worte, die wieder die Augen des Kindes zum Flackern brachten, plauderte mit ihm ein paar Minuten.",
+     "start": 25.38,
+     "end": 32.89,
+     "par": 50
+    },
+    {
+     "text": "Plötzlich aber, mit einer geschickten Wendung, drehte er sich, aufstehend, zum andern Tisch hinüber, beglückwünschte die etwas verwirrte Nachbarin zu ihrem klugen, aufgeweckten Sohn, rühmte den Vormittag, den er so vortrefflich mit ihm verbracht hatte -- Edgar stand dabei, rot vor Freude und Stolz --, und erkundigte sich schließlich nach seiner Gesundheit so ausführlich und mit so viel Einzelfragen, daß die Mutter zur Antwort gezwungen war.",
+     "start": 33.75,
+     "end": 59.29,
+     "par": 50
+    },
+    {
+     "text": "Und so gerieten sie unaufhaltsam in ein längeres Gespräch, dem der Bub beglückt und mit einer Art Ehrfurcht lauschte.",
+     "start": 60.04,
+     "end": 66.82,
+     "par": 50
+    },
+    {
+     "text": "Der Baron stellte sich vor und glaubte zu bemerken, daß sein klingender Name auf die Eitle einen gewissen Eindruck machte.",
+     "start": 67.71,
+     "end": 74.77,
+     "par": 50
+    },
+    {
+     "text": "Jedenfalls war sie von außerordentlicher Zuvorkommenheit gegen ihn, wiewohl sie sich nichts vergab und sogar frühen Abschied nahm, des Buben halber, wie sie entschuldigend beifügte.",
+     "start": 75.15,
+     "end": 85.63,
+     "par": 50
+    }
+   ]
+  },
+  {
+   "id": "zweig_brennendes_geheimnis_s03_03",
+   "workId": "zweig_brennendes_geheimnis",
+   "sectionNo": 3,
+   "sectionTitle": "Terzett",
+   "reader": "Julia Niedermaier",
+   "startInSection": 245.7,
+   "endInSection": 329.74,
+   "durationSec": 84.0,
+   "audioFile": "clips/zweig_brennendes_geheimnis_s03_03.mp3",
+   "matchCoverage": 0.863,
+   "words": 219,
+   "avgSentenceWords": 27.4,
+   "rareShare": 0.276,
+   "sentences": [
+    {
+     "text": "Aber er war doch klug genug, um durch das Unerwartete und Eigenartige dieser neuen Freundschaft nicht bedrängt zu sein.",
+     "start": 0.0,
+     "end": 6.88,
+     "par": 53
+    },
+    {
+     "text": "Was ihn so sehr verwirrte, war das Gefühl seiner Unwertigkeit, seiner Nichtigkeit.",
+     "start": 7.2,
+     "end": 12.25,
+     "par": 53
+    },
+    {
+     "text": "»Passe ich denn zu ihm, ich, ein kleiner Bub, zwölf Jahre alt, der noch die Schule vor sich hat, der abends vor allen andern ins Bett geschickt wird?« quälte er sich ab.",
+     "start": 12.75,
+     "end": 22.75,
+     "par": 53
+    },
+    {
+     "text": "»Was kann ich ihm sein, was kann ich ihm bieten?«",
+     "start": 23.22,
+     "end": 26.23,
+     "par": 53
+    },
+    {
+     "text": "Gerade dieses qualvoll empfundene Unvermögen, irgendwie sein Gefühl zeigen zu können, machte ihn unglücklich.",
+     "start": 26.7,
+     "end": 33.22,
+     "par": 53
+    },
+    {
+     "text": "Sonst, wenn er einen Kameraden liebgewonnen hatte, war es sein Erstes, die paar kleinen Kostbarkeiten seines Pultes, Briefmarken und Steine, den kindischen Besitz der Kindheit, mit ihm zu teilen, aber all diese Dinge, die ihm gestern noch von hoher Bedeutung und seltenem Reiz waren, schienen ihm mit einem Male entwertet, läppisch und verächtlich.",
+     "start": 33.96,
+     "end": 54.55,
+     "par": 53
+    },
+    {
+     "text": "Denn wie konnte er derlei diesem neuen Freunde bieten, dem er nicht einmal wagen durfte, das Du zu erwidern; wo war ein Weg, eine Möglichkeit, seine Gefühle zu verraten?",
+     "start": 55.14,
+     "end": 64.93,
+     "par": 53
+    },
+    {
+     "text": "Immer mehr und mehr empfand er die Qual, klein zu sein, etwas Halbes, Unreifes, ein Kind von zwölf Jahren, und noch nie hatte er so stürmisch das Kindsein verflucht, so herzlich sich gesehnt, anders aufzuwachen, so wie er sich träumte: groß und stark, ein Mann, ein Erwachsener wie die andern.",
+     "start": 65.01,
+     "end": 84.04,
+     "par": 53
+    }
+   ]
+  }
+ ]
+}

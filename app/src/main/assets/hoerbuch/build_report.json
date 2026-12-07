@@ -1,0 +1,29 @@
+[
+ {
+  "work": "zweig_brennendes_geheimnis",
+  "section": 1,
+  "status": "ok",
+  "asrWords": 1638,
+  "goodSentences": 60,
+  "sentences": 89,
+  "clips": 4
+ },
+ {
+  "work": "zweig_brennendes_geheimnis",
+  "section": 2,
+  "status": "ok",
+  "asrWords": 1746,
+  "goodSentences": 94,
+  "sentences": 135,
+  "clips": 5
+ },
+ {
+  "work": "zweig_brennendes_geheimnis",
+  "section": 3,
+  "status": "ok",
+  "asrWords": 1287,
+  "goodSentences": 52,
+  "sentences": 85,
+  "clips": 3
+ }
+]
