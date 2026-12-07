@@ -5,6 +5,11 @@ name: Hörbuch clips (LibriVox + Gutenberg, manual)
 # text, runs Vosk ASR, aligns to the BOOK text, cuts clips, then commits the result to the SAME
 # branch it was dispatched on. Commits made with GITHUB_TOKEN do not trigger other workflows.
 on:
+  # A workflow that only exists on a feature branch cannot be dispatched through the API, so a push
+  # that touches scripts/hoerbuch_run.json (inputs: only, model) also starts it.
+  push:
+    branches: ['claude/**', 'feat/**']
+    paths: ['scripts/hoerbuch_run.json']
   workflow_dispatch:
     inputs:
       only:
@@ -23,17 +28,31 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
+      - name: Read run inputs
+        id: cfg
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          cfg = json.load(open('scripts/hoerbuch_run.json', encoding='utf-8'))
+          only = os.environ.get('IN_ONLY') or cfg.get('only', '')
+          model = os.environ.get('IN_MODEL') or cfg.get('model', 'vosk-model-small-de-0.15')
+          print(f'only={only}')
+          print(f'model={model}')
+          PY
+        env:
+          IN_ONLY: ${{ inputs.only }}
+          IN_MODEL: ${{ inputs.model }}
       - name: Install vosk
         run: pip install vosk
       - name: Offline unit tests of the alignment logic
         run: python3 -m pytest scripts/test_hoerbuch_align.py -q
       - name: Download Vosk model
         run: |
-          curl -fsSL -o model.zip "https://alphacephei.com/vosk/models/${{ inputs.model }}.zip"
+          curl -fsSL -o model.zip "https://alphacephei.com/vosk/models/${{ steps.cfg.outputs.model }}.zip"
           unzip -q model.zip
       - name: Build clips
         run: |
-          python3 scripts/build_hoerbuch_clips.py --model "${{ inputs.model }}" --out app/src/main/assets/hoerbuch --only "${{ inputs.only }}"
+          python3 scripts/build_hoerbuch_clips.py --model "${{ steps.cfg.outputs.model }}" --out app/src/main/assets/hoerbuch --only "${{ steps.cfg.outputs.only }}"
       - uses: actions/upload-artifact@v4
         with:
           name: hoerbuch-clips
