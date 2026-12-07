@@ -70,7 +70,7 @@ jobs:
             adb exec-out screencap -p > emulator-shots/emulator_00_home.png
             adb shell uiautomator dump /sdcard/home_ui.xml
             adb pull /sdcard/home_ui.xml emulator-shots/home_ui.xml
-            timeout 1500 python3 tools/emulator/rc_walk.py || true
+            timeout 2100 python3 tools/emulator/rc_walk.py || true
             # Podcast playback probe (free, no API key): real public RSS fetch +
             # app-owned HybridC1AudioController stream + real MediaPlayer decode;
             # asserts playback position advances. Podcast path only: proves
