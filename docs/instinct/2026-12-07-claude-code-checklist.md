@@ -3,38 +3,46 @@
 Legend: DONE = merged to main with gate evidence · VERIFIED = compiled and tested in CI on the exact commit,
 not yet merged · WRITTEN = code exists, not yet compiled/verified · TODO.
 
-## M0 — handover on main
-- DONE: main fast-forwarded to `789387f1` (exams hidden, 4-tab dock, FSRS slices, rc_walk fix).
-  Evidence: RC smoke PASS 36 checks (run 47761261963); CI run 47761259160 green except lint at exact
-  baseline (41/69, 7/6, only the two allowed entries); shard 1 passed after rerun (Robolectric Maven fetch, known non-code red).
-- NOTE: pre-merge main was `b76115b4`. The authoring sandbox cannot push tags (git "remote end hung up", refs API 403), so
-  no remote `rollback-pre-*` tag exists; the pre-merge SHA is recorded here and in each report instead.
-  Owner decision needed on how rollback points should be made.
+Rollback note: the authoring sandbox cannot push tags (git "remote end hung up", refs API 403), so no remote
+`rollback-pre-*` tag exists for these merges. The pre-merge SHA is recorded instead; owner decision needed on how
+rollback points should be made. Pre-merge SHAs: `b76115b4` (before M0), `789387f1` (before M1).
 
-## M1 — real listening
-- VERIFIED (compile + unit tests green on e1ae0c01): Hörbuch loader, player wrapper, library/player screen, Studio + Fortschritt tile, route,
-  Diktat with real clips, Nachsprechen entry, Diktat-bank misses wired to the Fehler-Journal.
-- Content: Zweig (12 clips), Freud (16), Kant "Zum ewigen Frieden" (3): real LibriVox voices, Gutenberg text, ASR-aligned sentence times
-  (labelled "nicht von Menschen angehört"). Wegener dropped (0 usable clips).
-- WRITTEN, compiled (compile check 4c7c2322): Originaltexte — 9 non-Wikipedia reading texts (Tucholsky, Gerlach, Benjamin, Weber, Kant,
-  Einstein, Freud, Wegener, Rathenau) from Wikisource/Gutenberg, tap-a-word, source + licence per text; Studio tile, rc_walk leg.
-- Variety decisions pending the owner: ASR transcripts for podcasts without published text (Forschergeist, Uni Innsbruck, Logbuch),
-  share-alike sources, Bundestag Mediathek terms. See scratchpad reports podcast-sources.md and reading-sources.md (summarised in the report).
-- TODO: link/embed cards for Tier-2 sources; Spoken-Wikipedia-based Hören üben stays (real audio, model-drafted questions now labelled).
+## M0 — handover on main
+- DONE: main = `789387f1` (exams hidden, 4-tab dock, FSRS slices, rc_walk fix). RC smoke PASS 36 checks (run 47761261963);
+  lint at exact baseline (41/69, 7/6, only the two allowed entries).
+
+## M1 — real listening (merged: main = `8b0de0d1`)
+- DONE: Hörbuch (LibriVox voices + Gutenberg text, ASR-aligned sentence times, labelled "nicht von Menschen angehört"):
+  Zweig 12 clips, Freud 16, Kant "Zum ewigen Frieden" 3. Library/player, Diktat on real sentences, Studio + Fortschritt tile.
+  Wegener dropped (0 usable clips; stays as text in Originaltexte).
+- DONE: Originaltexte — 9 non-Wikipedia reading texts (Tucholsky, Gerlach, Benjamin, Weber, Kant, Einstein, Freud, Wegener,
+  Rathenau) from Wikisource/Gutenberg, tap-a-word, source + licence per text, genre filter.
+- Evidence for 8b0de0d1: Android CI #2711 (shards green after known-flake rerun, R8 gate green), lint at exact baseline,
+  compile check #403, RC smoke #52 PASS (46 checks, includes Hörbuch + Originaltexte + Schreibaufgaben tiles).
+- Open, owner decisions: ASR transcripts for podcasts without published text (Forschergeist, Uni Innsbruck, Logbuch),
+  share-alike sources, Bundestag Mediathek terms (see reports podcast-sources.md / reading-sources.md).
+- TODO: link/embed cards for Tier-2 sources. Hören üben (Spoken-Wikipedia audio, model-drafted questions labelled
+  "modellgeschätzt") awaits the owner's approval of the 156 questions.
 
 ## M2 — real speaking
-- WRITTEN, compiled: Hörbuch-Nachsprechen (real voice model, recording, ShadowingSessionEngine, "modellgeschätzt" acoustic note), result into the FSRS log.
-- TODO: emulator leg for the shadowing flow.
+- DONE (merged): Hörbuch-Nachsprechen (real voice model, recording, ShadowingSessionEngine, "modellgeschätzt" acoustic note),
+  result into the FSRS log.
+- Batch 2 on branch `claude/brave-albattani-hqmrnd`: emulator leg for Nachsprechen in rc_walk (WRITTEN until RC smoke is green on the tip).
 
 ## M3 — FSRS
-- VERIFIED in CI (e1ae0c01): learner-visible status + rollback in Profil, pronunciation reviews logged.
-- DONE in code: FSRS store process-wide lock + atomic writes; "Alle Lerndaten löschen" now removes fsrs/diagnostics/prefs.
+- DONE (merged): learner-visible status + rollback in Profil, pronunciation reviews logged, store lock + atomic writes,
+  "Alle Lerndaten löschen" removes fsrs/diagnostics/prefs.
+- TODO: visual acceptance of the Profil FSRS group; investigate `FsrsPersonalizerTest.mismatchedLearnerImprovesAtFullStage`.
 
 ## M4 — bug sweep / gap audit (report: audit-m4.md)
-- Fixed: fake "record" button, placement retake keeps history, backup rules, essay survives recreation, "modellgeschätzt" on writing feedback and Hören üben,
-  writing evaluator sees the full task, Hören free response wired, exam routes guarded, "Prüfungssprint" typo, placement option shuffle (key was A for 16/19).
-- TODO (owner decision or larger): paywall copy (private distribution), offline WebView state, resumable Whisper download, Story TTS label,
-  placement score range/CAT, exam-formatted practice policy, backup export/import.
+- DONE (merged): fake "record" button replaced, placement retake keeps history, backup rules, essay survives recreation,
+  "modellgeschätzt" on writing feedback and Hören üben, writing evaluator sees the full task, Hören free response wired,
+  exam routes guarded, "Prüfungssprint" typo, placement option shuffle (key was A for 16/19).
+- Batch 2 (branch, WRITTEN until CI is green on the tip): system back leaves Hörbuch/Originaltexte sub-views, offline state for the
+  in-app article WebView, placement copy (real pillar titles, count from data), Story player labelled "Synthetische Stimme (KI)",
+  Whisper model download no longer cut off by a fixed 5-minute deadline (size cap + stall timeout remain).
+- TODO / owner decisions: paywall still sells the exam (private distribution), exam-formatted practice policy, placement CAT /
+  score range, backup export/import, resumable (range) Whisper download.
 
 ## M5 — design polish
 - TODO.

@@ -54,7 +54,7 @@ import com.example.ui.theme.VibePalette
  * Sonare placement, rebuilt on the Immersive system (4 Dec 2026, Instinct, redesign worker 1;
  * UNCOMPILED until CI). Signature scene: the compass — the placement shows where you start, not a
  * grade. One question per screen on the Pruefung backdrop, big glass answer tiles, a score ring and
- * the six-pillar radar on the result. It remains an orientation signal for the six assessed grammar
+ * the per-pillar radar on the result. It remains an orientation signal for the assessed grammar
  * pillars only; answers still flow through PlacementEngine and the existing diagnostic model. All
  * previous test tags and texts are kept.
  */
@@ -85,7 +85,7 @@ internal fun PlacementResultScreen(
             textAlign = TextAlign.Center
         )
         Spacer(Modifier.height(28.dp))
-        Text("SECHS GRAMMATIKBEREICHE", style = DaylightLabel, color = Color.White.copy(alpha = 0.7f), modifier = Modifier.fillMaxWidth())
+        Text("${r.placedPillars.size} BEREICHE", style = DaylightLabel, color = Color.White.copy(alpha = 0.7f), modifier = Modifier.fillMaxWidth())
         Spacer(Modifier.height(8.dp))
         DaylightRadar(
             values = r.placedPillars.sortedBy { it.masteryScore }.map { it.masteryScore / 100f },

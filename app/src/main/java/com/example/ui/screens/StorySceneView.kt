@@ -396,11 +396,20 @@ fun FullBleedSceneView(
                             )
                         }
                     }
-                    Text(
-                        text = if (isAudioPlaying) "Höre zu und folge der Geschichte." else "Tippe auf Play und folge der Geschichte.",
-                        style = MaterialTheme.typography.labelMedium,
-                        color = palette.textSecondary
-                    )
+                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(
+                            text = if (isAudioPlaying) "Höre zu und folge der Geschichte." else "Tippe auf Play und folge der Geschichte.",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = palette.textSecondary
+                        )
+                        // Honest label: this narration is a synthetic (AI) voice, not a human recording.
+                        Text(
+                            text = "Synthetische Stimme (KI), keine Aufnahme eines Menschen",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = palette.textSecondary,
+                            modifier = Modifier.testTag("story_voice_label")
+                        )
+                    }
                 }
             }
         }

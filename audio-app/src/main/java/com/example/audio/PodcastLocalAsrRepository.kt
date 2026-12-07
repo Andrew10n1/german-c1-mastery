@@ -2,7 +2,6 @@ package com.example.audio
 
 import android.app.ActivityManager
 import android.content.Context
-import android.os.SystemClock
 import com.example.data.resource.PublicLearningSourceFetch
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -55,7 +54,10 @@ class PodcastLocalAsrRepository(context: Context) {
             require(root.usableSpace >= 450_000_000L) { "Mindestens 450 MB freier Speicher für die Modellinstallation nötig" }
             val temp = File(root, "model.download")
             try {
-                PublicLearningSourceFetch.download(MODEL_URL, temp, 210_000_000L, SystemClock.elapsedRealtime() + 300_000)
+                // No fixed wall-clock deadline: a ~190 MB file on a slow link used to hit the old
+                // 5-minute cap and fail halfway. The size cap (210 MB) and the client's 20 s read
+                // timeout (a stalled connection fails fast) still bound the download.
+                PublicLearningSourceFetch.download(MODEL_URL, temp, 210_000_000L, Long.MAX_VALUE)
                 val sha = MessageDigest.getInstance("SHA-256")
                 temp.inputStream().use { input -> val buffer = ByteArray(8192); while (true) { val n = input.read(buffer); if (n < 0) break; sha.update(buffer, 0, n) } }
                 val actual = sha.digest().joinToString("") { "%02x".format(it) }
