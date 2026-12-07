@@ -1027,6 +1027,11 @@ fun GermanC1AppRoot(
                     }
 
                     composable(ROUTE_EXAM_TRAINING) {
+                        // Exams are hidden (ExamFeature.enabled=false): a stray navigate() must not reach them.
+                        if (!com.example.ExamFeature.enabled) {
+                            androidx.compose.runtime.LaunchedEffect(Unit) { popOrGoHome() }
+                            return@composable
+                        }
                         val audioController = com.example.audio.rememberHybridC1AudioController()
                         androidx.compose.runtime.DisposableEffect(Unit) { onDispose { audioController.stop() } }
                         com.example.ui.screens.ExamTrainingScreen(
@@ -1086,10 +1091,20 @@ fun GermanC1AppRoot(
                     }
 
                     composable(ROUTE_EXAM_MOCK_GOETHE) {
+                        // Exams are hidden (ExamFeature.enabled=false): a stray navigate() must not reach them.
+                        if (!com.example.ExamFeature.enabled) {
+                            androidx.compose.runtime.LaunchedEffect(Unit) { popOrGoHome() }
+                            return@composable
+                        }
                         com.example.ui.screens.GoetheModelltestScreen(onBack = { popOrGoHome() })
                     }
 
                     composable(ROUTE_EXAM_MOCK) {
+                        // Exams are hidden (ExamFeature.enabled=false): a stray navigate() must not reach them.
+                        if (!com.example.ExamFeature.enabled) {
+                            androidx.compose.runtime.LaunchedEffect(Unit) { popOrGoHome() }
+                            return@composable
+                        }
                         val audioController = com.example.audio.rememberHybridC1AudioController()
                         androidx.compose.runtime.DisposableEffect(Unit) { onDispose { audioController.stop() } }
                         com.example.ui.screens.ExamMockScreen(
@@ -1532,6 +1547,11 @@ fun GermanC1AppRoot(
                     }
 
                     composable(ROUTE_EXAM) {
+                        // Exams are hidden (ExamFeature.enabled=false): a stray navigate() must not reach them.
+                        if (!com.example.ExamFeature.enabled) {
+                            androidx.compose.runtime.LaunchedEffect(Unit) { popOrGoHome() }
+                            return@composable
+                        }
                         val billing = rememberPremiumBilling(viewModel)
                         val billingUnlocked by billing.premiumUnlocked.collectAsStateWithLifecycle()
                         val premiumUnlocked = com.example.billing.OwnerEntitlement.effectivePremium(

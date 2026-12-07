@@ -126,7 +126,7 @@ enum class CognitiveLoadLevel {
 enum class ControllerStrategyMode(val id: String, val title: String, val remediationWeight: Float, val targetDifficultyBias: Float) {
     PARETO_80_20("PARETO_80_20", "Pareto 80/20", 1.00f, 0f),
     INTENSIVE_REPAIR("INTENSIVE_REPAIR", "Fehlerreparatur", 1.35f, -0.10f),
-    EXAM_SPRINT("EXAM_SPRINT", "Prüfungsspringt", 1.10f, 0.15f),
+    EXAM_SPRINT("EXAM_SPRINT", "Prüfungssprint", 1.10f, 0.15f),
     BALANCED_GROWTH("BALANCED_GROWTH", "Ausgewogen", 1.00f, 0.05f);
 
     companion object {
