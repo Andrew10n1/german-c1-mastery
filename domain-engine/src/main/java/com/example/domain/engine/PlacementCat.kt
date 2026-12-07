@@ -141,7 +141,12 @@ object PlacementCat {
         val bandProbability: Float,
         /** The neighbouring band when the main band holds under 60 % of the posterior, else null. */
         val neighbourBand: Band?,
+        /** Posterior probability per band, in [Band.entries] order. */
+        val bandProbabilities: List<Float>,
         val answered: Int,
+        /** Of the answered items: taken from real sources vs drafted by a model ("modellgeschätzt"). */
+        val realItems: Int,
+        val modelDraftedItems: Int,
         val stopReason: StopReason?
     )
 
@@ -331,6 +336,8 @@ object PlacementCat {
         config: Config = Config()
     ): PlacementEngine.PlacementResult {
         val est = estimate(bank, state, config)
+        val answeredIds = state.responses.map { it.itemId }.toSet()
+        val answeredItems = bank.filter { it.id in answeredIds }
         val placed = est.pillars.map { pe ->
             val mastery = PsychometricMathEngine.thetaToMastery(pe.theta.toFloat()).coerceIn(25f, 95f)
             val sigma = (pe.se * 22.0).toFloat().coerceIn(5f, 20f)
@@ -366,7 +373,10 @@ object PlacementCat {
                 band = est.band,
                 bandProbability = mainP.toFloat(),
                 neighbourBand = neighbour,
+                bandProbabilities = Band.entries.map { est.bandProbabilities.getValue(it).toFloat() },
                 answered = est.answered,
+                realItems = answeredItems.count { !it.modelDrafted },
+                modelDraftedItems = answeredItems.count { it.modelDrafted },
                 stopReason = est.stopReason
             )
         )

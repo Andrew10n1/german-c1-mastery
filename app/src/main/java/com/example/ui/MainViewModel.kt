@@ -35,6 +35,7 @@ import com.example.domain.engine.CoachDebriefCodec
 import com.example.domain.engine.CoachFeedbackRequest
 import com.example.domain.engine.LearningInsightEngine
 import com.example.domain.engine.MasterControlState
+import com.example.domain.engine.PlacementCat
 import com.example.domain.engine.PlacementEngine
 import com.example.domain.engine.ProgressionReportEngine
 import com.example.domain.engine.ProgressionReportMapper
@@ -327,15 +328,31 @@ class MainViewModel internal constructor(
     /** Whether a measured placement has been completed (null while loading). */
     fun isPlacementPending(): StateFlow<Boolean?> = placementPending
 
-    /** Submit the completed placement: score, persist starting mastery, set calibrated. */
-    fun submitPlacement(answers: List<PlacementEngine.PlacementAnswer>) {
+    /**
+     * Submit the finished adaptive placement: estimate, persist starting mastery per pillar, set
+     * calibrated. [state] is the replayable (seed + answers) state of [PlacementCat].
+     */
+    fun submitPlacement(state: PlacementCat.State) {
         launchGuarded {
-            val result = PlacementEngine.score(answers)
+            val result = PlacementCat.result(_placementItems.value, state)
             diagnosticController.applyPlacementResult(result)
             _placementResult.value = result
             _placementPending.value = !result.calibrated
+            placementDraft = null
         }
     }
+
+    /**
+     * Encoded [PlacementCat.State] of an unfinished placement. Kept here so "Später" and coming
+     * back resumes in the same process; the screen additionally saves it with rememberSaveable so
+     * it survives process death. Null once the placement is submitted.
+     */
+    private var placementDraft: String? = null
+    fun placementDraft(): String? = placementDraft
+    fun savePlacementDraft(encoded: String?) { placementDraft = encoded }
+
+    /** Forget the shown result so a retake starts at question 1 instead of on the old result. */
+    fun clearPlacementResult() { _placementResult.value = null }
 
     init {
         launchGuarded {

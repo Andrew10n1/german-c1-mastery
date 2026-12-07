@@ -18,6 +18,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.foundation.layout.width
+import com.example.domain.engine.PlacementCat
+import com.example.ui.ds.GlassChip
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -47,20 +52,23 @@ import com.example.ui.ds.HeroDecor
 import com.example.ui.ds.Immersive
 import com.example.ui.ds.ImmersiveBackdrop
 import com.example.ui.ds.ImmersiveButton
-import com.example.ui.ds.SceneKind
 import com.example.ui.ds.SkillAccent
-import com.example.ui.ds.SkillScene
 import com.example.ui.ds.daylightSerif
 import com.example.ui.theme.VibePalette
 
 /**
- * Sonare placement, rebuilt on the Immersive system (4 Dec 2026, Instinct, redesign worker 1;
- * UNCOMPILED until CI). Signature scene: the compass — the placement shows where you start, not a
- * grade. One question per screen on the Pruefung backdrop, big glass answer tiles, a score ring and
- * the per-pillar radar on the result. It remains an orientation signal for the assessed grammar
- * pillars only; answers still flow through PlacementEngine and the existing diagnostic model. All
- * previous test tags and texts are kept.
+ * Sonare placement, adaptive (8 Dec 2026; UNCOMPILED until CI). One calm question per screen on the
+ * Immersive backdrop. Which question comes next depends on the answers so far ([PlacementCat]), so the
+ * screen never shows a fixed total: it shows "Frage n" and a bar for how precisely the level is pinned
+ * down. After every answer the learner sees the explanation; earlier questions can be reopened (read
+ * only). The whole state is one string (seed + answers) kept with rememberSaveable and in the view
+ * model, so it survives process death and "Später". The result is an estimate of a band, never a
+ * certificate. Tags kept from the earlier screen: placement, placement_prompt, placement_option_N,
+ * placement_progress, placement_previous, placement_later, placement_restart, placement_continue.
  */
+
+private val LabelBody = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 15.sp, lineHeight = 22.sp)
+
 @Composable
 internal fun PlacementResultScreen(
     r: PlacementEngine.PlacementResult,
@@ -68,25 +76,60 @@ internal fun PlacementResultScreen(
     onFinished: () -> Unit
 ) {
     val ac = SkillAccent.Schreiben // violet: Pruefung indigo read as flat navy in renders
+    val cat = r.cat
     Column(
         Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = 22.dp, vertical = 20.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Spacer(Modifier.height(18.dp))
-        Text("GRAMMATIK · ORIENTIERUNGSINDEX", style = DaylightLabel, color = ac.glow)
-        Spacer(Modifier.height(20.dp))
-        BigScore(r.overallGrammarMastery.toInt(), 100, ac, "placement_score")
-        Spacer(Modifier.height(16.dp))
-        Text(
-            if (r.calibrated) {
-                "Orientierung, keine Note und keine GER-Einstufung."
-            } else {
-                "Vorläufig. Je Grammatikbereich fehlen noch mindestens zwei Antworten."
-            },
-            style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 15.sp, lineHeight = 21.sp),
-            color = Color.White.copy(alpha = 0.8f),
-            textAlign = TextAlign.Center
-        )
+        if (cat != null) {
+            Text("DEINE EINSTUFUNG · SCHÄTZUNG", style = DaylightLabel, color = ac.glow, modifier = Modifier.fillMaxWidth())
+            Spacer(Modifier.height(18.dp))
+            Text(
+                cat.band.labelDe,
+                modifier = Modifier.fillMaxWidth().testTag("placement_band"),
+                style = daylightSerif(72.sp),
+                color = Color.White
+            )
+            Text(cat.band.hintDe, modifier = Modifier.fillMaxWidth(), style = daylightSerif(22.sp), color = Color.White.copy(alpha = 0.85f))
+            Spacer(Modifier.height(14.dp))
+            Text(
+                placementBandSentence(cat),
+                modifier = Modifier.fillMaxWidth().testTag("placement_band_note"),
+                style = LabelBody,
+                color = Color.White.copy(alpha = 0.85f)
+            )
+            Spacer(Modifier.height(18.dp))
+            PlacementBandStrip(cat, ac)
+            Spacer(Modifier.height(14.dp))
+            Text(
+                "Eine Schätzung aus ${cat.answered} Fragen, keine GER-Prüfung und kein Zertifikat. " +
+                    "Ein zweiter Durchgang kann etwas anders ausfallen.",
+                modifier = Modifier.fillMaxWidth(),
+                style = LabelBody,
+                color = Color.White.copy(alpha = 0.75f)
+            )
+        } else {
+            Text("GRAMMATIK · ORIENTIERUNGSINDEX", style = DaylightLabel, color = ac.glow)
+            Spacer(Modifier.height(20.dp))
+            BigScore(r.overallGrammarMastery.toInt(), 100, ac, "placement_score")
+            Spacer(Modifier.height(16.dp))
+            Text(
+                "Orientierung, keine Note und keine GER-Einstufung.",
+                style = LabelBody,
+                color = Color.White.copy(alpha = 0.8f),
+                textAlign = TextAlign.Center
+            )
+        }
+        if (!r.calibrated) {
+            Spacer(Modifier.height(10.dp))
+            Text(
+                "Vorläufig. Je Bereich fehlen noch mindestens zwei Antworten.",
+                modifier = Modifier.fillMaxWidth(),
+                style = LabelBody,
+                color = Color.White.copy(alpha = 0.8f)
+            )
+        }
         Spacer(Modifier.height(28.dp))
         Text("${r.placedPillars.size} BEREICHE", style = DaylightLabel, color = Color.White.copy(alpha = 0.7f), modifier = Modifier.fillMaxWidth())
         Spacer(Modifier.height(8.dp))
@@ -101,11 +144,11 @@ internal fun PlacementResultScreen(
                     Text(
                         pillar.pillar.titleDe,
                         modifier = Modifier.weight(1f),
-                        style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 15.sp, lineHeight = 22.sp),
+                        style = LabelBody.copy(lineHeight = 22.sp),
                         color = Color.White
                     )
                     Text(
-                        "${pillar.masteryScore.toInt()} / 100",
+                        placementPillarLabel(pillar),
                         style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.SemiBold, fontSize = 14.sp),
                         color = Color.White.copy(alpha = 0.75f)
                     )
@@ -120,9 +163,18 @@ internal fun PlacementResultScreen(
             }
         }
         Spacer(Modifier.height(16.dp))
+        if (cat != null && (cat.realItems > 0 || cat.modelDraftedItems > 0)) {
+            Text(
+                placementProvenanceLine(cat),
+                modifier = Modifier.fillMaxWidth().testTag("placement_provenance_note"),
+                style = LabelBody.copy(fontSize = 14.sp),
+                color = Color.White.copy(alpha = 0.7f)
+            )
+            Spacer(Modifier.height(10.dp))
+        }
         Text(
             "Nicht bewertet: Hören, Lesen, Schreiben, Sprechen.",
-            style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 15.sp, lineHeight = 22.sp),
+            style = LabelBody,
             color = Color.White.copy(alpha = 0.75f),
             modifier = Modifier.fillMaxWidth()
         )
@@ -131,6 +183,66 @@ internal fun PlacementResultScreen(
         Spacer(Modifier.height(28.dp))
     }
 }
+
+/** Five band cells shaded by posterior probability; the estimated band is marked with a bar underneath. */
+@Composable
+private fun PlacementBandStrip(cat: PlacementCat.Summary, ac: SkillAccent) {
+    Column(Modifier.fillMaxWidth().testTag("placement_band_strip")) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            PlacementCat.Band.entries.forEachIndexed { i, band ->
+                val p = cat.bandProbabilities.getOrElse(i) { 0f }.coerceIn(0f, 1f)
+                Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Box(
+                        Modifier.fillMaxWidth().height(34.dp).clip(RoundedCornerShape(8.dp))
+                            .background(ac.glow.copy(alpha = 0.10f + 0.80f * p))
+                    )
+                    Spacer(Modifier.height(5.dp))
+                    Text(
+                        band.labelDe.substringBefore(' '),
+                        style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 12.sp, fontWeight = if (band == cat.band) FontWeight.Bold else FontWeight.Normal),
+                        color = Color.White.copy(alpha = if (band == cat.band) 1f else 0.65f)
+                    )
+                    Spacer(Modifier.height(4.dp))
+                    Box(
+                        Modifier.fillMaxWidth().height(3.dp).clip(RoundedCornerShape(2.dp))
+                            .background(if (band == cat.band) Color.White else Color.Transparent)
+                    )
+                }
+            }
+        }
+    }
+}
+
+/** One honest sentence about the band: how sure the estimate is, or which neighbour it leans to. */
+internal fun placementBandSentence(cat: PlacementCat.Summary): String {
+    val pct = (cat.bandProbability * 100f).toInt().coerceIn(0, 100)
+    val neighbour = cat.neighbourBand
+    return if (neighbour != null) {
+        "Du liegst zwischen ${cat.band.labelDe} und ${neighbour.labelDe}. Dein Band ist nur zu etwa $pct % sicher."
+    } else {
+        "Das Band ${cat.band.labelDe} ist die wahrscheinlichste Einordnung, mit etwa $pct % Sicherheit."
+    }
+}
+
+/** Right-hand label of a pillar row: band when measured adaptively, else the legacy "NN / 100". */
+internal fun placementPillarLabel(p: PlacementEngine.PlacedPillar): String {
+    val band = p.band ?: return "${p.masteryScore.toInt()} / 100"
+    return when {
+        p.answered < 2 -> "vorläufig"
+        p.limitedByBank -> "mind. ${band.labelDe}"
+        else -> band.labelDe
+    }
+}
+
+internal fun placementProvenanceLine(cat: PlacementCat.Summary): String = when {
+    cat.modelDraftedItems == 0 -> "Alle ${cat.realItems} Fragen stammen aus echten Texten (Wikipedia, Tatoeba)."
+    cat.realItems == 0 -> "Alle ${cat.modelDraftedItems} Fragen sind modellgeschätzt: von einem Modell entworfen und nicht von Menschen geprüft."
+    else -> "${cat.realItems} Fragen stammen aus echten Texten (Wikipedia, Tatoeba), ${cat.modelDraftedItems} sind modellgeschätzt: " +
+        "von einem Modell entworfen und nicht von Menschen geprüft."
+}
+
+/** How far the level estimate has been narrowed (0..1); drives the bar. */
+internal fun placementPrecisionProgress(precision: Double): Float = precision.toFloat().coerceIn(0f, 1f)
 
 @Composable
 private fun PlacementLoadingScreen() {
@@ -141,6 +253,21 @@ private fun PlacementLoadingScreen() {
         Text("Dein Ausgangspunkt.", style = daylightSerif(30.sp), color = Color.White)
         Spacer(Modifier.height(20.dp))
         DsSkeletonLines(Modifier.fillMaxWidth(0.7f), lineCount = 4)
+    }
+}
+
+/** Shown for the moment between the last answer and the result; "Später" stays available in case scoring fails. */
+@Composable
+private fun PlacementFinishingScreen(onLater: () -> Unit) {
+    Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 22.dp, vertical = 20.dp)) {
+        Spacer(Modifier.height(24.dp))
+        Text("SONARE · EINSTUFUNG", style = DaylightLabel, color = SkillAccent.Schreiben.glow)
+        Spacer(Modifier.height(10.dp))
+        Text("Ich werte aus …", style = daylightSerif(30.sp), color = Color.White, modifier = Modifier.testTag("placement_finishing"))
+        Spacer(Modifier.height(20.dp))
+        DsSkeletonLines(Modifier.fillMaxWidth(0.7f), lineCount = 4)
+        Spacer(Modifier.height(20.dp))
+        DsButton("Später", onLater, tone = DsButtonTone.Text, tag = "placement_later")
     }
 }
 
@@ -155,7 +282,7 @@ private fun PlacementStaleScreen(onRestart: () -> Unit) {
         Spacer(Modifier.height(10.dp))
         Text(
             "Die Aufgabenfolge hat sich geändert. Starte die Einstufung neu.",
-            style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 15.sp, lineHeight = 22.sp),
+            style = LabelBody,
             color = Color.White.copy(alpha = 0.8f)
         )
         Spacer(Modifier.height(22.dp))
@@ -163,22 +290,27 @@ private fun PlacementStaleScreen(onRestart: () -> Unit) {
     }
 }
 
+/**
+ * One question. [chosenOption] null = open question (tiles tappable); non-null = feedback or review:
+ * the keyed answer is marked, a wrong choice is marked, and the explanation plus [onNext] appear.
+ */
 @Composable
-private fun PlacementQuestionContent(
+internal fun PlacementQuestionContent(
     item: PlacementEngine.PlacementItem,
-    itemCount: Int,
-    index: Int,
+    number: Int,
     progress: Float,
     chosenOption: Int?,
+    nextLabel: String,
     onPrevious: (() -> Unit)?,
     onLater: () -> Unit,
-    onOptionChosen: (Int) -> Unit
+    onOptionChosen: (Int) -> Unit,
+    onNext: () -> Unit
 ) {
     val ac = SkillAccent.Schreiben // violet: Pruefung indigo read as flat navy in renders
     Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = 22.dp, vertical = 20.dp)) {
-        // Exit and undo (7 Dec 2026, UX audit P1-9): one tap used to advance irreversibly and the
-        // screen had no way out. Zurück reopens the previous question (its answer can be changed),
-        // Später leaves without scoring; the answers given so far stay saved with the screen state.
+        // Exit and undo (7 Dec 2026, UX audit P1-9): Zurück reopens the previous question read-only
+        // (an answered question is final once its explanation was shown), Später leaves without scoring;
+        // the answers given so far stay saved.
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
             if (onPrevious != null) {
                 DsButton("Vorherige Frage", onPrevious, tone = DsButtonTone.Text, tag = "placement_previous")
@@ -188,59 +320,158 @@ private fun PlacementQuestionContent(
             DsButton("Später", onLater, tone = DsButtonTone.Text, tag = "placement_later")
         }
         Spacer(Modifier.height(6.dp))
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
-                Text("SONARE · EINSTUFUNG", style = DaylightLabel, color = ac.glow)
-                Spacer(Modifier.height(4.dp))
-                Text(
-                    "Aufgabe ${index + 1} von $itemCount",
-                    style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 14.sp),
-                    color = Color.White.copy(alpha = 0.75f)
-                )
-            }
-            Text(
-                "${(progress * 100).toInt()} %",
-                style = daylightSerif(24.sp),
-                color = Color.White
-            )
-        }
-        Spacer(Modifier.height(14.dp))
-        Box(Modifier.fillMaxWidth().height(7.dp).clip(RoundedCornerShape(4.dp)).background(Color.White.copy(alpha = 0.14f)).testTag("placement_progress")) {
+        Text("SONARE · EINSTUFUNG", style = DaylightLabel, color = ac.glow)
+        Spacer(Modifier.height(6.dp))
+        Text("Frage $number", style = daylightSerif(34.sp), color = Color.White, modifier = Modifier.testTag("placement_number"))
+        Spacer(Modifier.height(4.dp))
+        Text(
+            "Jede Antwort grenzt dein Niveau genauer ein.",
+            style = LabelBody.copy(fontSize = 14.sp),
+            color = Color.White.copy(alpha = 0.75f)
+        )
+        Spacer(Modifier.height(12.dp))
+        Box(Modifier.fillMaxWidth().height(5.dp).clip(RoundedCornerShape(3.dp)).background(Color.White.copy(alpha = 0.14f)).testTag("placement_progress")) {
             Box(Modifier.fillMaxWidth(progress).fillMaxHeight().background(Brush.horizontalGradient(listOf(ac.glow, Color.White))))
         }
-        Spacer(Modifier.height(22.dp))
-        SkillScene(SceneKind.Kompass, ac, Modifier.fillMaxWidth().height(120.dp))
-        Spacer(Modifier.height(18.dp))
-        Text(
-            item.pillar.titleDe,
-            style = DaylightLabel,
-            color = Color.White.copy(alpha = 0.7f)
-        )
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(26.dp))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(item.pillar.titleDe.uppercase(), style = DaylightLabel, color = Color.White.copy(alpha = 0.7f), modifier = Modifier.weight(1f, fill = false))
+            Spacer(Modifier.width(10.dp))
+            GlassChip(if (item.modelDrafted) "modellgeschätzt" else "Originaltext", Modifier.testTag("placement_provenance"))
+        }
+        item.instructionDe?.let {
+            Spacer(Modifier.height(10.dp))
+            Text(it, style = LabelBody.copy(fontSize = 14.sp), color = Color.White.copy(alpha = 0.75f))
+        }
+        Spacer(Modifier.height(10.dp))
         Text(
             item.promptDe,
             modifier = Modifier.testTag("placement_prompt"),
-            style = daylightSerif(28.sp).copy(lineHeight = 34.sp),
+            style = daylightSerif(if (item.promptDe.length > 140) 21.sp else 27.sp).copy(lineHeight = if (item.promptDe.length > 140) 29.sp else 34.sp),
             color = Color.White
         )
         Spacer(Modifier.height(22.dp))
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item.options.forEachIndexed { optionIndex, option ->
+                val state = when {
+                    chosenOption == null -> GlassState.Idle
+                    optionIndex == item.correctIndex -> GlassState.Right
+                    optionIndex == chosenOption -> GlassState.Wrong
+                    else -> GlassState.Dim
+                }
                 GlassTile(
-                    ('A'.code + optionIndex).toChar().toString(), option,
-                    if (chosenOption == optionIndex) GlassState.Selected else GlassState.Idle,
-                    ac, { onOptionChosen(optionIndex) }, "placement_option_$optionIndex"
+                    ('A'.code + optionIndex).toChar().toString(), option, state, ac,
+                    { if (chosenOption == null) onOptionChosen(optionIndex) }, "placement_option_$optionIndex"
                 )
             }
         }
+        if (chosenOption != null) {
+            Spacer(Modifier.height(20.dp))
+            Text(
+                if (chosenOption == item.correctIndex) "Richtig." else "Nicht ganz.",
+                style = daylightSerif(24.sp),
+                color = Color.White,
+                modifier = Modifier.testTag("placement_verdict")
+            )
+            Spacer(Modifier.height(6.dp))
+            Text(
+                item.explanationDe,
+                style = LabelBody,
+                color = Color.White.copy(alpha = 0.85f),
+                modifier = Modifier.testTag("placement_explanation")
+            )
+            item.sourceLabel?.let {
+                Spacer(Modifier.height(6.dp))
+                Text("Quelle: $it", style = LabelBody.copy(fontSize = 13.sp, lineHeight = 18.sp), color = Color.White.copy(alpha = 0.6f))
+            }
+            Spacer(Modifier.height(18.dp))
+            ImmersiveButton(nextLabel, onNext, "placement_next", accent = ac)
+        }
         Spacer(Modifier.height(18.dp))
         Text(
-            "Acht Grammatik- und Wortschatzbereiche, keine produktiven Fertigkeiten.",
-            style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 14.sp),
-            color = Color.White.copy(alpha = 0.7f)
+            if (item.modelDrafted) "Diese Frage ist modellgeschätzt: von einem Modell entworfen, nicht von Menschen geprüft."
+            else "Ein echter Satz aus einer freien Quelle, nur die Lücke ist gesetzt.",
+            style = LabelBody.copy(fontSize = 13.sp, lineHeight = 18.sp),
+            color = Color.White.copy(alpha = 0.6f)
         )
         Spacer(Modifier.height(24.dp))
     }
+}
+
+/**
+ * The adaptive flow. `saved` is the encoded [PlacementCat.State]; `viewIndex` is -1 for the open
+ * question, or the index of the answered question being shown (feedback right after answering, or
+ * review through "Vorherige Frage"). Both are rememberSaveable, so a killed process resumes here.
+ */
+@Composable
+private fun PlacementAdaptiveFlow(
+    items: List<PlacementEngine.PlacementItem>,
+    viewModel: MainViewModel,
+    onLater: () -> Unit
+) {
+    var saved by rememberSaveable { mutableStateOf(viewModel.placementDraft() ?: PlacementCat.State(System.nanoTime()).encode()) }
+    var viewIndex by rememberSaveable { mutableStateOf(-1) }
+    val itemById = remember(items) { items.associateBy { it.id } }
+    val state = remember(saved) { PlacementCat.State.decode(saved) }
+    val usable = state != null && state.responses.all { r ->
+        itemById[r.itemId]?.let { r.chosenIndex in it.options.indices } == true
+    }
+    if (state == null || !usable) {
+        PlacementStaleScreen(
+            onRestart = {
+                saved = PlacementCat.State(System.nanoTime()).encode()
+                viewIndex = -1
+                viewModel.savePlacementDraft(null)
+            }
+        )
+        return
+    }
+    val answered = state.responses
+    val current = remember(saved, items) { PlacementCat.nextItem(items, state) }
+    val estimate = remember(saved, items) { PlacementCat.estimate(items, state) }
+    val reviewing = viewIndex in answered.indices
+    val finished = !reviewing && current == null && answered.isNotEmpty()
+
+    if (finished) {
+        // Idempotent: a restored process submits the same state again.
+        LaunchedEffect(saved) { viewModel.submitPlacement(state) }
+        PlacementFinishingScreen(onLater)
+        return
+    }
+
+    val shownItem: PlacementEngine.PlacementItem? =
+        if (reviewing) itemById[answered[viewIndex].itemId] else current
+    if (shownItem == null) {
+        PlacementLoadingScreen()
+        return
+    }
+    val chosen: Int? = if (reviewing) answered[viewIndex].chosenIndex else null
+    val number = if (reviewing) viewIndex + 1 else answered.size + 1
+    val lastAnswered = reviewing && viewIndex == answered.size - 1
+    val endsHere = lastAnswered && estimate.stopReason != null
+    val previous: (() -> Unit)? = when {
+        reviewing && viewIndex > 0 -> ({ viewIndex -= 1 })
+        !reviewing && answered.isNotEmpty() -> ({ viewIndex = answered.size - 1 })
+        else -> null
+    }
+    // Hardware Back steps back through the answered questions first, then leaves.
+    BackHandler { previous?.invoke() ?: onLater() }
+    PlacementQuestionContent(
+        item = shownItem,
+        number = number,
+        progress = placementPrecisionProgress(estimate.precision),
+        chosenOption = chosen,
+        nextLabel = if (endsHere) "Ergebnis ansehen" else "Weiter",
+        onPrevious = previous,
+        onLater = onLater,
+        onOptionChosen = { optionIndex ->
+            val next = state.with(PlacementCat.Response(shownItem.id, optionIndex))
+            saved = next.encode()
+            viewModel.savePlacementDraft(saved)
+            viewIndex = next.responses.size - 1
+        },
+        onNext = { viewIndex = if (viewIndex < answered.size - 1) viewIndex + 1 else -1 }
+    )
 }
 
 @Composable
@@ -253,67 +484,27 @@ fun PlacementScreen(
     val items by viewModel.placementItems.collectAsStateWithLifecycle()
     val result by viewModel.placementResult.collectAsStateWithLifecycle()
     val ac = SkillAccent.Schreiben // violet: Pruefung indigo read as flat navy in renders
+    // Keep showing the result while the screen is being left, so clearing it for a retake does not flash question 1.
+    var held by remember { mutableStateOf<PlacementEngine.PlacementResult?>(null) }
+    var leaving by remember { mutableStateOf(false) }
+    LaunchedEffect(result) { if (result != null) held = result }
 
     Box(Modifier.fillMaxSize().testTag("placement")) {
         ImmersiveBackdrop(ac, decor = HeroDecor.Dots) {
-            val r = result
+            val r = result ?: if (leaving) held else null
             when {
-                r != null -> PlacementResultScreen(r = r, palette = com.example.ui.theme.LocalVibePalette.current, onFinished = onFinished)
-                items.isEmpty() -> PlacementLoadingScreen()
-                else -> {
-                    // Index and answers survive process death. Answers are rebuilt from the
-                    // current item bank at submission time, preserving its pillar and tier data.
-                    var index by rememberSaveable { mutableStateOf(0) }
-                    var chosenOptions by rememberSaveable { mutableStateOf(mapOf<String, Int>()) }
-                    val item = items.getOrNull(index)
-                    if (item == null) {
-                        PlacementStaleScreen(
-                            onRestart = {
-                                chosenOptions = emptyMap()
-                                index = 0
-                            }
-                        )
-                    } else {
-                        // Progress is answered/total, so question 1 reads 0 % rather than ~7 %.
-                        val progress = placementProgress(items.count { chosenOptions.containsKey(it.id) }, items.size)
-                        // Hardware Back steps to the previous question first, then leaves.
-                        BackHandler { if (index > 0) index -= 1 else onLater() }
-                        PlacementQuestionContent(
-                            item = item,
-                            itemCount = items.size,
-                            index = index,
-                            progress = progress,
-                            chosenOption = chosenOptions[item.id],
-                            onPrevious = if (index > 0) ({ index -= 1 }) else null,
-                            onLater = onLater,
-                            onOptionChosen = { optionIndex ->
-                                val updated = chosenOptions + (item.id to optionIndex)
-                                chosenOptions = updated
-                                if (index + 1 < items.size) {
-                                    index += 1
-                                } else {
-                                    viewModel.submitPlacement(
-                                        items.mapNotNull { entry ->
-                                            updated[entry.id]?.let { chosen ->
-                                                PlacementEngine.PlacementAnswer(
-                                                    itemId = entry.id,
-                                                    pillar = entry.pillar,
-                                                    difficultyTier = entry.difficultyTier,
-                                                    correct = chosen == entry.correctIndex
-                                                )
-                                            }
-                                        }
-                                    )
-                                }
-                            }
-                        )
+                r != null -> PlacementResultScreen(
+                    r = r,
+                    palette = com.example.ui.theme.LocalVibePalette.current,
+                    onFinished = {
+                        leaving = true
+                        viewModel.clearPlacementResult()
+                        onFinished()
                     }
-                }
+                )
+                items.isEmpty() -> PlacementLoadingScreen()
+                else -> PlacementAdaptiveFlow(items, viewModel, onLater)
             }
         }
     }
 }
-
-/** Share of questions answered (0..1). Scoring is unchanged; this only drives the progress bar. */
-internal fun placementProgress(answered: Int, total: Int): Float =
-    if (total <= 0) 0f else (answered.toFloat() / total).coerceIn(0f, 1f)
