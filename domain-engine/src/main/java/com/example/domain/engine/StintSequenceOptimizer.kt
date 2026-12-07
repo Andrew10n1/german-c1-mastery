@@ -338,7 +338,7 @@ object StintSequenceOptimizer {
                         "Goethe & C1 Präzisions-Impuls: ${topVital.pillar.shortLabel} (L${topVital.targetDifficultyTier})"
                     },
                     controllerReason = if (unresolvedMistakes.isNotEmpty()) {
-                        "Höchster Grenz-ROI (${probeEvpm.roundToInt()} EV/m) · Eliminiert wiederkehrende Fehlermuster"
+                        "Wiederkehrende Fehler zuerst: dieser Schritt behebt sie am schnellsten"
                     } else if (remediationPlan != null) {
                         "${remediationPlan.evidenceSummaryDe} · ${remediationPlan.objectiveDe}"
                     } else {
@@ -492,7 +492,7 @@ object StintSequenceOptimizer {
                     sectorNumber = 2,
                     beatType = DailyBeatType.BLIND_LISTENING_SCENE,
                     title = ex.title,
-                    controllerReason = "Prio 1 Studio-Mehrsprecher (${listeningEvpm.roundToInt()} EV/m) · ${ex.connectedSpeechReductions.size} Verschleifungen",
+                    controllerReason = "Mehrere Sprecher im Studio · ${ex.connectedSpeechReductions.size} Verschleifungen zum Heraushören",
                     estimatedMinutes = 4,
                     targetPillar = ex.mappedPillar,
                     evPerMinute = listeningEvpm,
@@ -522,9 +522,9 @@ object StintSequenceOptimizer {
                     beatType = DailyBeatType.SPONTANEOUS_SPEAKING,
                     title = "Spontan-Reaktion: ${ex.subskill}",
                     controllerReason = if (translationRiskDetected) {
-                        "Übersetzungs-Latenz erkannt (${speakingEvpm.roundToInt()} EV/m) · Erzwingt Direkt-Abruf"
+                        "Du übersetzt noch im Kopf: heute direkt auf Deutsch antworten"
                     } else {
-                        "Prio 2 Spontanität (${speakingEvpm.roundToInt()} EV/m) · Frei reagieren + Register-Regler"
+                        "Spontan antworten, mit Register-Regler"
                     },
                     estimatedMinutes = 4,
                     targetPillar = ex.mappedPillar,
@@ -582,7 +582,7 @@ object StintSequenceOptimizer {
                     sectorNumber = 4,
                     beatType = DailyBeatType.NATIVE_MEDIA_IMMERSION,
                     title = pickedMission.title,
-                    controllerReason = "Echt-Audio & ${pickedMission.goetheExamPartTag} (${mediaEvpm.roundToInt()} EV/m)",
+                    controllerReason = "Echtes Muttersprachler-Audio",
                     estimatedMinutes = 4,
                     targetPillar = pickedMission.mappedPillar,
                     evPerMinute = mediaEvpm,
@@ -641,7 +641,7 @@ object StintSequenceOptimizer {
                     sectorNumber = 5,
                     beatType = DailyBeatType.SRS_VOCAB_BURST,
                     title = "Lokaler SRS-Satzrahmen-Anker (${srsSlice.size} Kollokationen)",
-                    controllerReason = "Abrufwahrscheinlichkeit Ø ${avgRet.roundToInt()}% (${srsEvpm.roundToInt()} EV/m) · Keine Wortlisten",
+                    controllerReason = "Deine Wörter sitzen im Schnitt zu ${avgRet.roundToInt()} % · kurze Wiederholung statt Wortlisten",
                     estimatedMinutes = 3,
                     targetPillar = srsSlice.first().card.pillar,
                     // Only a genuine curriculum or AI card of the target pillar justifies
@@ -697,7 +697,7 @@ object StintSequenceOptimizer {
                     sectorNumber = 6,
                     beatType = DailyBeatType.TEXTBOOK_VISUAL_BLUEPRINT,
                     title = pickedUnit.unit.title,
-                    controllerReason = "$bookBadge (${unitEvpm.roundToInt()} EV/m) · 80/20 Satzbau-Transformation",
+                    controllerReason = "$bookBadge · Satzbau umformen",
                     estimatedMinutes = 5,
                     targetPillar = pickedUnit.unit.mappedPillar,
                     evPerMinute = unitEvpm,
@@ -755,7 +755,7 @@ object StintSequenceOptimizer {
                         sectorNumber = 6,
                         beatType = DailyBeatType.ADAPTIVE_PRODUCTION,
                         title = "Präzisions-Check: ${pickedUnit.unit.title}",
-                        controllerReason = "$bookBadge (${precisionEvpm.roundToInt()} EV/m) · kontrollierte Reformulierung",
+                        controllerReason = "$bookBadge · gezielt umformulieren",
                         estimatedMinutes = 4,
                         targetPillar = pickedUnit.unit.mappedPillar,
                         evPerMinute = precisionEvpm,
@@ -793,7 +793,7 @@ object StintSequenceOptimizer {
                     sectorNumber = 7,
                     beatType = DailyBeatType.LIVE_TACTICAL_TRANSFER,
                     title = fb.title,
-                    controllerReason = "Doppel-Register Transfer (${tacEvpm.roundToInt()} EV/m) · F-Jugend Ruf vs. Trainer-Analyse",
+                    controllerReason = "Zwei Register im Vergleich: Zuruf und Analyse",
                     estimatedMinutes = 4,
                     targetPillar = C1Pillar.MODALPARTIKELN,
                     evPerMinute = tacEvpm,
@@ -821,7 +821,7 @@ object StintSequenceOptimizer {
                     sectorNumber = 7,
                     beatType = DailyBeatType.LIVE_TACTICAL_TRANSFER,
                     title = med.title,
-                    controllerReason = "Sprachmittlung (${medEvpm.roundToInt()} EV/m) · Kernaussagen adressatengerecht komprimieren",
+                    controllerReason = "Sprachmittlung: Kernaussagen für dein Gegenüber zusammenfassen",
                     estimatedMinutes = 4,
                     targetPillar = C1Pillar.KONJUNKTIV,
                     evPerMinute = medEvpm,
@@ -1116,23 +1116,23 @@ object StintSequenceOptimizer {
         val reasonDe = when {
             lessonUnit != null -> "Zusammenhängende Lektion · ${lessonUnit.size} geordnete Schritte · später fortsetzbar"
             commanderOverride.commanderEnabled && activePinnedPillar != null ->
-                "Commander Lock aktiv: ${activePinnedPillar.shortLabel} priorisiert (${topBeat?.evPerMinute?.roundToInt() ?: 25} EV/m)"
+                "Fokus gesetzt: ${activePinnedPillar.shortLabel} kommt zuerst"
             commanderOverride.commanderEnabled ->
-                "Commander-Mix aktiv (${ordered.size} Sektoren · Tempo ${commanderOverride.audioSpeedBias}×)"
+                "Eigener Mix aktiv (${ordered.size} Schritte · Tempo ${commanderOverride.audioSpeedBias}×)"
             unresolvedMistakes.isNotEmpty() ->
-                "Fehlerspeicher aktiv (${unresolvedMistakes.size}) → Reparatur auf Sektor 1 gezogen"
+                "${unresolvedMistakes.size} offene Fehler → Reparatur steht am Anfang"
             cognitiveLoad == CognitiveLoadLevel.FATIGUED ->
-                "Ermüdung erkannt → Akustik & Echt-Podcast vorgezogen, Schwierigkeit gedämpft"
+                "Du wirkst müde → Hören und Podcast zuerst, Schwierigkeit gesenkt"
             translationRiskDetected ->
-                "Übersetzungs-Latenz erkannt → Spontan-Direktabruf (<7s) scharfgeschaltet"
+                "Du übersetzt noch im Kopf → spontane Antworten in unter 7 Sekunden"
             topBeat != null && (skillGapBonuses[topBeat.primarySkill()] ?: 0f) >= 2.4f ->
-                "Skill-Lücke: ${topBeat.primarySkill().labelDe} ist aktuell dein schwächster Bereich → Sektor 1 · " +
+                "Skill-Lücke: ${topBeat.primarySkill().labelDe} ist aktuell dein schwächster Bereich → steht am Anfang · " +
                     if (isAutoRotateTrack) "Auto-Rotation (${selectedTrack.shortLabel})"
                     else "Kontext fixiert (${selectedTrack.shortLabel})"
             isAutoRotateTrack ->
-                "Auto-Rotation (${selectedTrack.shortLabel}) · EV/min-Optimum (${topBeat?.evPerMinute?.roundToInt() ?: 19} EV/m)"
+                "Auto-Rotation (${selectedTrack.shortLabel}) · die wirksamste Reihenfolge für heute"
             else ->
-                "Kontext fixiert (${selectedTrack.shortLabel}) · EV/min-Optimum (${topBeat?.evPerMinute?.roundToInt() ?: 19} EV/m)"
+                "Kontext fixiert (${selectedTrack.shortLabel}) · die wirksamste Reihenfolge für heute"
         }
 
         // --- STEP 4: Connected-session annotation (owner spec 24 Nov, §7.8–7.14) ---

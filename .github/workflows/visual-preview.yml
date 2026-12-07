@@ -1,0 +1,76 @@
+name: Visual preview (shot tests -> PNGs on the branch)
+
+# 7 Dec 2026. The authoring sandbox has no Android SDK and cannot download CI artifacts, so it cannot
+# SEE the UI. A push touching scripts/visual_preview_run.json renders the listed Robolectric shot tests on
+# a runner, downsizes the PNGs and commits them under docs/preview/ on the SAME branch, where the
+# authoring session can open them. GITHUB_TOKEN commits do not trigger other workflows. Not a gate.
+on:
+  push:
+    branches: ['claude/**', 'feat/**']
+    paths: ['scripts/visual_preview_run.json']
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: '17' }
+      - uses: android-actions/setup-android@v4
+        with: { packages: platform-tools }
+      - name: Install Android SDK packages
+        run: sdkmanager --install 'platforms;android-36' 'platforms;android-36.1' 'build-tools;36.0.0' 'build-tools;36.1.0' 'platform-tools'
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "9.3.1" }
+      - run: python3 -m pip install --disable-pip-version-check --user "Pillow>=12.1"
+      - run: chmod +x gradlew
+      - name: Restore Robolectric jar cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.m2/repository
+          key: robolectric-m2-${{ runner.os }}-4.16.1
+          restore-keys: robolectric-m2-${{ runner.os }}-
+      - name: Render shot tests
+        env:
+          BEAT_SCREENSHOTS: "1"
+        run: |
+          args=(:app:testDebugUnitTest)
+          for c in $(python3 -c "import json;print(' '.join(json.load(open('scripts/visual_preview_run.json'))['tests']))"); do args+=(--tests "$c"); done
+          ./gradlew --no-daemon -PskipWhisperClone "${args[@]}" || true
+      - name: Downsize and collect PNGs
+        run: |
+          rm -rf docs/preview && mkdir -p docs/preview
+          python3 - <<'PY'
+          import glob, os
+          from PIL import Image
+          n = 0
+          for p in sorted(glob.glob('app/build/screenshots/**/*.png', recursive=True)):
+              try:
+                  im = Image.open(p).convert('RGB')
+              except Exception:
+                  continue
+              w, h = im.size
+              s = min(1.0, 540 / w)
+              if s < 1.0:
+                  im = im.resize((int(w * s), int(h * s)), Image.LANCZOS)
+              out = os.path.join('docs/preview', os.path.relpath(p, 'app/build/screenshots').replace(os.sep, '__')[:-4] + '.jpg')
+              im.save(out, quality=82)
+              n += 1
+          print('collected', n)
+          PY
+          ls docs/preview | head -80
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: preview
+          path: docs/preview
+      - name: Commit previews to the branch
+        run: |
+          git config user.name "preview[bot]"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs/preview
+          git commit -m "Visual preview: shot-test renders" || exit 0
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

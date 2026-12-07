@@ -1,0 +1,9 @@
+{
+  "run": 1,
+  "tests": [
+    "com.example.ui.screens.HomeAndDockShotTest",
+    "com.example.ui.screens.StudioBibliothekShotTest",
+    "com.example.ui.screens.FlashcardShotTest",
+    "com.example.ui.screens.ExploreTabsShotTest"
+  ]
+}
