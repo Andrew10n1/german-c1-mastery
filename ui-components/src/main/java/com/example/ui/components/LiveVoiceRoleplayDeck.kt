@@ -99,7 +99,7 @@ private fun LiveVoiceConsentDialog(
 ) {
         // Immersive dialog (4 Dec 2026, worker 4, UNCOMPILED). Texts, buttons and callbacks unchanged.
         ImmersiveDialog(
-            title = "Sprachaufnahme (§38)",
+            title = "Sprachaufnahme",
             onDismiss = onDismiss,
             tag = "live_voice_consent_dialog",
             confirmText = "Zustimmen",

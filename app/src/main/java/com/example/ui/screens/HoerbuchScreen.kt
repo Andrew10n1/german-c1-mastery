@@ -165,7 +165,7 @@ private fun HoerbuchLibraryView(lib: HoerbuchLibrary, onBack: () -> Unit, onOpen
         LazyColumn(Modifier.weight(1f).testTag("hoerbuch_list"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             item {
                 Spacer(Modifier.height(20.dp))
-                Text("Echte Stimmen,\necher Text", style = daylightSerif(36.sp, lineHeightEm = 1.05f), color = Color.White, modifier = Modifier.testTag("hoerbuch_head"))
+                Text("Echte Stimmen,\nechter Text", style = daylightSerif(36.sp, lineHeightEm = 1.05f), color = Color.White, modifier = Modifier.testTag("hoerbuch_head"))
                 Spacer(Modifier.height(8.dp))
                 Text(
                     "Freiwillige lesen gemeinfreie Bücher vor. Du hörst zuerst ohne Text, liest dann mit und tippst Wörter an, die du behalten willst.",

@@ -616,7 +616,7 @@ private fun ParticipleUnpackDiagram(before: String, after: String) {
                 )
                 Icon(
                     imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
-                    contentDescription = "Transforms to",
+                    contentDescription = "wird zu",
                     tint = palette.secondaryAccent,
                     modifier = Modifier.padding(horizontal = 6.dp).size(16.dp)
                 )

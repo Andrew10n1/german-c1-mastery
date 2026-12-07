@@ -282,7 +282,7 @@ fun VisualSituationStoryboardBanner(
                             } else {
                                 Icon(
                                     if (isPlayingAudio) Icons.Rounded.Stop else Icons.AutoMirrored.Rounded.VolumeUp,
-                                    contentDescription = "Play Audio",
+                                    contentDescription = "Audio abspielen",
                                     tint = playFg,
                                     modifier = Modifier.size(18.dp)
                                 )

@@ -81,11 +81,11 @@ object ZdfVideoStreamResolver {
                 // refuse to read past the cap + 1 byte.
                 val body = response.body ?: throw IOException("Leere Antwort.")
                 if (body.contentLength() > MAX_PAGE_BYTES) {
-                    throw IOException("Quelle zu gross (über 2 MB).")
+                    throw IOException("Quelle zu groß (über 2 MB).")
                 }
                 val source = body.source()
                 if (source.request(MAX_PAGE_BYTES + 1)) {
-                    throw IOException("Quelle zu gross (über 2 MB).")
+                    throw IOException("Quelle zu groß (über 2 MB).")
                 }
                 val html = source.buffer.readUtf8()
                 extractContentUrl(html)

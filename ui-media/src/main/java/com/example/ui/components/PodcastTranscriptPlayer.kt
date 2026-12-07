@@ -501,9 +501,9 @@ fun PodcastPlayerCard(
                 val pausedHere = sleepTimerShouldPause(due, isActive, audioController.isPlaying)
                 if (pausedHere) audioController.pause()
                 sleepNoticeDe = if (pausedHere) {
-                    "Einschläfer-Timer: Wiedergabe pausiert."
+                    "Schlaf-Timer: Wiedergabe pausiert."
                 } else {
-                    "Einschläfer-Timer beendet."
+                    "Schlaf-Timer beendet."
                 }
                 sleepTimer = null
                 break
@@ -1028,7 +1028,7 @@ fun PodcastPlayerCard(
                             leadingIcon = { ThemeIcon(icon = com.example.ui.icons.AppIcon.PROGRESS, size = 18.dp, tint = com.example.ui.ds.DaylightColors.Ivory) }
                         )
                         com.example.ui.ds.DsButton(
-                            text = if (sleepTimer == null) "Einschläfer" else "Einschläfer · an",
+                            text = if (sleepTimer == null) "Schlaf-Timer" else "Schlaf-Timer · an",
                             onClick = { showSleepPicker = true },
                             tone = if (sleepTimer == null) com.example.ui.ds.DsButtonTone.Secondary else com.example.ui.ds.DsButtonTone.Primary,
                             tag = "podcast_sleep_button",
@@ -1534,7 +1534,7 @@ fun PodcastPlayerCard(
 
     if (showSleepPicker) {
         ImmersiveDialog(
-            title = "Einschläfer-Timer",
+            title = "Schlaf-Timer",
             onDismiss = { showSleepPicker = false },
             tag = "podcast_sleep_dialog",
             dismissText = "Abbrechen"

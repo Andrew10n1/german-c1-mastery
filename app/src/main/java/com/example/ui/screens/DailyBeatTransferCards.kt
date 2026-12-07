@@ -473,7 +473,7 @@ internal fun StintCompletedCard(
                 testTag = "start_next_stint_btn"
             )
             BeatGhost(
-                text = "Stint-Länge, Theme & Engine anpassen",
+                text = "Session-Länge und Planung anpassen",
                 onClick = onOpenEngine
             )
         }

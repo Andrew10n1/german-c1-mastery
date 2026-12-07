@@ -174,7 +174,7 @@ class HybridC1AudioController(
                 Log.e(TAG, "Dialogue audio generation failed", e)
                 if (token == activeJobToken) {
                     isPlaying = false
-                    errorMessage = "Studio-Audio nicht erreichbar (${e.userFacingGerman("Netzwerk oder Gemini API-Key prüfen")}). Öffnen Sie unten das Transkript oder streamen Sie einen Echt-Podcast."
+                    errorMessage = "Studio-Audio nicht erreichbar (${e.userFacingGerman("Netzwerk oder Gemini API-Key prüfen")}). Öffne unten das Transkript oder höre einen Original-Podcast."
                 }
             } finally {
                 if (token == activeJobToken) isLoading = false

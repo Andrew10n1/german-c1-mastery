@@ -121,7 +121,7 @@ fun DiscussionMapCard(
     }
     DsCard(modifier = modifier.testTag("discussion_map")) {
         Text(
-            text = "DISKUSSION · §19",
+            text = "DISKUSSION",
             style = DsKickerStyle,
             color = palette.primaryAccent
         )

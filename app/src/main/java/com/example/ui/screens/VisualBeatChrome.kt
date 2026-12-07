@@ -183,7 +183,7 @@ internal fun AdaptiveProductionPracticeCard(
                 }
             }
             if (onOpenArticle != null) {
-                BeatGhost(text = "Artikel in der Lesansicht öffnen", onClick = onOpenArticle)
+                BeatGhost(text = "Artikel in der Leseansicht öffnen", onClick = onOpenArticle)
             }
             }
         }

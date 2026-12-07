@@ -744,7 +744,7 @@ private fun NaturalnessCoachCard(
             // 6 Dec 2026 (worker 3, text cut): one honesty sentence plus the method; the old
             // concatenation also joined "Note." and "Du" without a space.
             "KI-Einschätzung, kein Muttersprachler-Urteil. " +
-                "Du formulierst selbst neu und überträgst die Lösung auf eine neue Situation (§16).",
+                "Du formulierst selbst neu und überträgst die Lösung auf eine neue Situation.",
             style = MaterialTheme.typography.bodySmall,
             color = palette.textSecondary
         )
@@ -1030,7 +1030,7 @@ private fun DiscussionCard(
     val curated = remember(selectedTopicId) { selectedTopicId?.let { DiscussionEngine.topic(it) } }
     val topic = aiTopic ?: curated
     SpeakCard(modifier = Modifier.testTag("speak_discussion_card")) {
-        DsSectionHeader(title = "Diskussion (§19)")
+        DsSectionHeader(title = "Diskussion")
         Text(
             "Mehrere Perspektiven. Vertritt auch mal die Gegenposition.",
             style = MaterialTheme.typography.bodySmall, color = palette.textSecondary
@@ -1216,7 +1216,7 @@ private fun SimulationCard(
     val scripted = remember(scenario) { scenario?.let { SimulationEngine.turns(it) }.orEmpty() }
     val turn = aiTurn ?: scripted.getOrNull(turnIndex)
     SpeakCard(modifier = Modifier.testTag("speak_simulation_card")) {
-        DsSectionHeader(title = "Szenario-Simulation (§20)")
+        DsSectionHeader(title = "Szenario-Rollenspiel")
         Row(modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
             SimulationEngine.scenarios.forEach { s ->
                 Surface(
@@ -1307,7 +1307,7 @@ private fun ListeningCard(
     val draft = spokenUtterance.takeIf { it.isNotBlank() && it != consumedSpoken }
     var result by remember { mutableStateOf<com.example.domain.engine.ReconstructionResult?>(null) }
     SpeakCard(modifier = Modifier.testTag("speak_listening_card")) {
-        DsSectionHeader(title = "Hören (§15)")
+        DsSectionHeader(title = "Hören")
         Text(
             "Schattenhören trainiert die Melodie, Rekonstruktion das Verstehen.",
             style = MaterialTheme.typography.bodySmall, color = palette.textSecondary

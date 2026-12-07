@@ -500,7 +500,7 @@ fun ProfileScreen(
 
             SettingsGroup(title = "Lerneinstellungen", accent = SkillAccent.Schreiben) {
                 Text(
-                    text = "Passe Intensität, Taktung und Medienformate an (§25.2).",
+                    text = "Passe Intensität, Rhythmus und Medienformate an.",
                     style = MaterialTheme.typography.bodySmall,
                     color = palette.textSecondary
                 )
@@ -601,7 +601,7 @@ fun ProfileScreen(
                 }
             }
 
-            SettingsGroup(title = "Lern-Erinnerungen (§31)", accent = SkillAccent.Hoeren) {
+            SettingsGroup(title = "Lern-Erinnerungen", accent = SkillAccent.Hoeren) {
                 Text(
                     text = "Tägliche Impulse ohne Druck, abgestimmt auf deine Ruhezeiten.",
                     style = MaterialTheme.typography.bodySmall,
@@ -785,13 +785,11 @@ fun ProfileScreen(
 
             SettingsGroup(title = "Rechtliches", accent = SkillAccent.Sprechen) {
                 Text(
-                    text = "Datenschutz, Impressum, Bedingungen, Bildnachweise, Inhalte melden.",
+                    text = "Datenschutz, Bildnachweise, Inhalte melden.",
                     style = MaterialTheme.typography.bodySmall,
                     color = palette.textSecondary
                 )
                 com.example.ui.ds.ImmersiveMenuRow(label = "Datenschutzerklärung", tag = "settings_row_datenschutzerklaerung", onClick = { onOpenLegal("privacy") })
-                com.example.ui.ds.ImmersiveMenuRow(label = "Impressum", tag = "settings_row_impressum", onClick = { onOpenLegal("imprint") })
-                com.example.ui.ds.ImmersiveMenuRow(label = "Nutzungsbedingungen", tag = "settings_row_nutzungsbedingungen", onClick = { onOpenLegal("terms") })
                 com.example.ui.ds.ImmersiveMenuRow(label = "Bildnachweise", tag = "settings_row_bildnachweise", onClick = { onOpenLegal("credits") })
                 com.example.ui.ds.ImmersiveMenuRow(label = "KI-Inhalte melden", tag = "settings_row_ki_inhalte_melden", onClick = { showAiReportDialog = true })
             }
@@ -838,7 +836,7 @@ fun ProfileScreen(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Sprachaufnahme erlauben (§38)",
+                            text = "Sprachaufnahme erlauben",
                             style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
                             color = palette.textPrimary
                         )

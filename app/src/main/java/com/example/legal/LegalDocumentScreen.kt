@@ -33,30 +33,25 @@ data class LegalDoc(val title: String, val body: String)
 private val privacyPolicy = LegalDoc(
     title = "Datenschutzerklärung",
     body = """
-Stand: 29. November 2026
+Stand: 7. Dezember 2026
 
-Diese App verarbeitet Ihre Daten ausschließlich lokal auf Ihrem Gerät, sofern unten nichts anderes steht.
+Diese App ist privat und wird nicht veröffentlicht. Sie verarbeitet deine Daten ausschließlich lokal auf deinem Gerät, sofern unten nichts anderes steht.
 
-1. Verantwortlicher
-[Anbieterangaben werden vor einer Veröffentlichung ergänzt]
-E-Mail: [E-Mail wird ergänzt]
+1. Welche Daten die App verarbeitet
+• Lernfortschritt, Notizen und gespeicherte Wörter: nur lokal in einer Datenbank auf deinem Gerät. Sie werden nicht an Dritte übertragen.
+• Sprachaufnahmen – lokale Erkennung (Nachsprechen, Podcast-Transkription): werden auf dem Gerät verarbeitet. Für die lokale Erkennung lädt die App – nur wenn du es ausdrücklich auslöst – ein Sprachmodell (Whisper Small, ca. 190 MB) von Hugging Face herunter; dabei wird deine IP-Adresse an Hugging Face übermittelt. Die Erkennung selbst läuft danach vollständig auf dem Gerät. Aufnahmen werden nur gespeichert, wenn du das unter Profil → „Sprachaufnahmen lokal speichern“ aktiviert hast.
+• Sprachaufnahmen – Live-Gespräch (Sprechtrainer): Wenn du ein Live-Gespräch startest, überträgt die App dein Mikrofon-Audio live an Google Gemini (Google LLC, USA) über die Gemini Live API – mit dem API-Schlüssel, den du selbst in den Profileinstellungen hinterlegt hast. Google transkribiert dabei deine Sprache und die Antworten des Gesprächspartners; die Gesprächsverläufe werden nur lokal auf deinem Gerät gespeichert. Ohne hinterlegten Schlüssel startet kein Live-Gespräch.
+• Aussprachebewertung: Nach einer Live-Sprechrunde sendet die App die Aufnahme (als Audiodatei) und ihr Transkript zusätzlich an Google Gemini, um die Aussprache zu bewerten (Phonem-Analyse). Auch das geschieht nur mit deinem hinterlegten API-Schlüssel.
+• KI-Textvorschläge: nur wenn du selbst einen API-Schlüssel (z. B. Google Gemini) hinterlegst, sendet die App Lern-Inhalte direkt an diesen Anbieter.
 
-2. Welche Daten die App verarbeitet
-• Lernfortschritt, Notizen und gespeicherte Wörter: nur lokal in einer Datenbank auf Ihrem Gerät. Sie werden nicht an uns oder Dritte übertragen.
-• Sprachaufnahmen – lokale Erkennung (Schattenlesen, Podcast-Transkription): werden auf dem Gerät verarbeitet. Für die lokale Erkennung lädt die App – nur wenn Sie es ausdrücklich auslösen – ein Sprachmodell (Whisper Small, ca. 190 MB) von Hugging Face herunter; dabei wird Ihre IP-Adresse an Hugging Face übermittelt. Die Erkennung selbst läuft danach vollständig auf dem Gerät. Aufnahmen werden nur gespeichert, wenn Sie das unter Profil → „Sprachaufnahmen lokal speichern“ aktiviert haben.
-• Sprachaufnahmen – Live-Gespräch (Sprechtrainer): Wenn Sie ein Live-Gespräch starten, überträgt die App Ihr Mikrofon-Audio live an Google Gemini (Google LLC, USA) über die Gemini Live API – mit dem API-Schlüssel, den Sie selbst in den Profileinstellungen hinterlegt haben. Google transkribiert dabei Ihre Sprache und die Antworten des Gesprächspartners; die Gesprächsverläufe werden nur lokal auf Ihrem Gerät gespeichert. Ohne hinterlegten Schlüssel startet kein Live-Gespräch.
-• Aussprachebewertung: Nach einer Live-Sprechrunde sendet die App die Aufnahme (als Audiodatei) und ihr Transkript zusätzlich an Google Gemini, um die Aussprache zu bewerten (Phonem-Analyse). Auch das geschieht nur mit Ihrem hinterlegten API-Schlüssel.
-• KI-Textvorschläge: nur wenn Sie selbst einen API-Schlüssel (z. B. Google Gemini) hinterlegen, sendet die App Lern-Inhalte direkt an diesen Anbieter. Wir haben keinen Zugriff auf diesen Schlüssel oder Ihre Anfragen.
-• Kaufdaten: Käufe werden von Google Play abgewickelt. Wir sehen nur, ob ein Kauf aktiv ist, nicht Ihre Zahlungsmittel.
-
-3. Keine Konten, keine Server
+2. Keine Konten, keine Server
 Die App betreibt keinen eigenen Server und erstellt kein Benutzerkonto. Es gibt keine Analyse- oder Werbe-Tracker.
 
-4. Ihre Rechte
-Da wir keine personenbezogenen Daten auf Servern speichern, können wir Ihre Daten nicht einsehen oder löschen. Alle Lern-Daten können Sie in der App unter Profil → „Alle Lern-Daten löschen“ jederzeit selbst löschen. Für Fragen: [E-Mail wird ergänzt]
+3. Deine Daten löschen
+Alle Lerndaten kannst du in der App unter Profil → „Alle Lerndaten löschen“ jederzeit selbst löschen.
 
-5. Rechte Dritter
-Die von der App genutzten Fotos stammen von Pixabay. Drei der 19 gebündelten Fotos sind in der App unter Profil → „Bildnachweise“ mit Quelle und Lizenz dokumentiert; die Lizenz der übrigen Fotos ist dort noch nicht dokumentiert. Das Sprachmodell whisper.cpp ist unter der MIT-Lizenz veröffentlicht.
+4. Fotos, Stimmen und Texte
+Die Quellen und Lizenzen der Fotos, Aufnahmen und Texte findest du unter Profil → „Bildnachweise“. Für einen Teil der Fotos ist die Lizenz dort noch nicht dokumentiert. Das Sprachmodell whisper.cpp ist unter der MIT-Lizenz veröffentlicht.
 """.trim()
 )
 

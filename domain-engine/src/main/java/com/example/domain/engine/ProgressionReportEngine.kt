@@ -310,7 +310,7 @@ object ProgressionReportEngine {
                 if (slope != null) append(" (${formatSlope(slope)} pro Woche)")
                 append(". Hier verlierst du gerade Boden – das ist dein Engpass.")
             }
-            Direction.UNORDERED -> "${best.skill.labelDe} schwankt stark ohne Richtung (Fit-Qualität zu gering). Du practicing es vermutlich unsystematisch – das ist dein Engpass."
+            Direction.UNORDERED -> "${best.skill.labelDe} schwankt stark ohne Richtung (Fit-Qualität zu gering). Du übst es vermutlich unsystematisch – das ist dein Engpass."
             Direction.STAGNANT -> buildString {
                 append("${best.skill.labelDe} bewegt sich seit Wochen nicht")
                 level?.let { append(" (Niveau ca. $it %)") }
@@ -375,11 +375,11 @@ object ProgressionReportEngine {
         }
         if (falling.isNotEmpty()) {
             val names = falling.joinToString(", ") { it.skill.labelDe }
-            lines.add("Rückläufig: $names – hier lohnt sich gezieltes Remediieren.")
+            lines.add("Rückläufig: $names – hier lohnt sich gezieltes Nacharbeiten.")
         }
         if (stagnant.isNotEmpty()) {
             val names = stagnant.joinToString(", ") { it.skill.labelDe }
-            lines.add("Stagnant: $names – dieselbe Übungsform führt hier nicht weiter.")
+            lines.add("Stillstand: $names – dieselbe Übungsform führt hier nicht weiter.")
         }
         if (busyNoMove.isNotEmpty()) {
             val names = busyNoMove.joinToString(", ") { it.skill.labelDe }

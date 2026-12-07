@@ -65,13 +65,13 @@ object DiscussionBeatProducer {
         sectorNumber = 0,
         beatType = DailyBeatType.SPONTANEOUS_SPEAKING,
         title = "Diskussion: ${topic.titleDe}",
-        controllerReason = "Diskussion (§19) · ${topic.perspectives.size} Perspektiven · " +
+        controllerReason = "Diskussion · ${topic.perspectives.size} Perspektiven · " +
             "Argumentations-Moves üben (Gegenargument / Zugeständnis)",
         estimatedMinutes = DISCUSSION_BEAT_MINUTES,
         targetPillar = targetPillar,
         evPerMinute = DISCUSSION_BEAT_EVPM,
         adaptation = BeatAdaptationSpec(
-            adaptationBadge = "DISKUSSION · §19",
+            adaptationBadge = "DISKUSSION",
             modifiedConstraintDe = "Vertrete bewusst auch eine Gegenposition: " +
                 "nutze mindestens einen Gegenargument- oder Zugeständnis-Move " +
                 "aus der Diskussions-Karte.",
@@ -91,7 +91,7 @@ object DiscussionBeatProducer {
                     "nutze die Moves aus der Diskussions-Karte.",
                 targetObjectiveDe = "Mindestens 3 Beiträge mit mindestens 2 verschiedenen " +
                     "Moves, darunter ein Gegenargument oder ein Zugeständnis.",
-                sourceResourceTitle = "Diskussion (§19)"
+                sourceResourceTitle = "Diskussion"
             )
         ),
         discussionTopic = topic

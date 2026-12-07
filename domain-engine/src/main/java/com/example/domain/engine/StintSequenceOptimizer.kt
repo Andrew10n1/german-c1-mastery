@@ -204,7 +204,7 @@ object StintSequenceOptimizer {
                     sectorNumber = 0,
                     beatType = DailyBeatType.SPONTANEOUS_SPEAKING,
                     title = "Entdecken: $discoverTitle",
-                    controllerReason = "Vorwissen aktivieren: eine Quelle, eine Provokation, eine Vorhersage (§7.8).",
+                    controllerReason = "Vorwissen aktivieren: eine Quelle, eine Provokation, eine Vorhersage.",
                     estimatedMinutes = discoverMinutes,
                     playableDurationSeconds = discoverMinutes * 60,
                     targetPillar = topVital.pillar,
@@ -342,7 +342,7 @@ object StintSequenceOptimizer {
                     } else if (remediationPlan != null) {
                         "${remediationPlan.evidenceSummaryDe} · ${remediationPlan.objectiveDe}"
                     } else {
-                        "80/20 Vital-Hebel · Deckt ${topVital.roiSharePercent}% Ihres nächsten C1-Sprungs ab"
+                        "Größter Hebel: deckt ${topVital.roiSharePercent} % deines nächsten Fortschritts ab"
                     },
                     estimatedMinutes = 3,
                     targetPillar = selectedProbes.firstOrNull()?.pillar ?: topVital.pillar,

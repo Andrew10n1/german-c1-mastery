@@ -251,7 +251,7 @@ fun NativeShadowingCard(
                 // Stage 2 — one identified pattern: an expression to own before recording.
                 if (focusExpression != null) {
                     DsPill(
-                        text = "ACHTET AUF: $focusExpression — Aussprache, Rhythmus, Betonung",
+                        text = "ACHTE AUF: $focusExpression — Aussprache, Rhythmus, Betonung",
                         mood = DsMood.SECONDARY,
                         icon = com.example.ui.icons.AppIcon.VOCABULARY
                     )

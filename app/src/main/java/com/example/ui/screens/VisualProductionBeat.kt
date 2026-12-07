@@ -214,7 +214,7 @@ internal fun renderVisualProductionBeat(
             // card — kicker, topic as the headline, the prompt as one deck
             // line, the word count as a quiet meta line. No Surface, no
             // border: the text is the interface.
-            Text("C1 SCHREIBZYKLUS (§17)", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = com.example.ui.ds.SkillAccent.Schreiben.glow)
+            Text("SCHREIBZYKLUS", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = com.example.ui.ds.SkillAccent.Schreiben.glow)
             Text(prompt.topic, style = androidx.compose.ui.text.TextStyle(fontSize = 28.sp, lineHeight = 32.sp, fontWeight = FontWeight.ExtraBold), color = Color.White)
             Text(prompt.promptDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
             Text("Mindestens ${prompt.minWords} Wörter · ${prompt.requiredRegister} · Aktuell: $wordCount Wörter", style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
