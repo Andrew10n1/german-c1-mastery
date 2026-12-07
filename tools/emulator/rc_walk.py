@@ -337,7 +337,8 @@ def walk_resource_open(prefix):
     has_action = any(('Original' in l) or ('Erneut versuchen' in l) for l in labs)
     has_body = any(len(l) > 200 for l in labs)
     if not has_action and not has_body:
-        fails.append(prefix + ': resource open shows neither article body nor an open-original action')
+        # 7 Dec 2026: include what was on screen, so a red run is diagnosable from the verdict alone.
+        fails.append(prefix + ': resource open shows neither article body nor an open-original action; labels: ' + ' | '.join(l[:50] for l in labs)[:600])
     blank_check(prefix + ' reader', xml)
     check(prefix + ' resource open')
     back_to_dock()
