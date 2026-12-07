@@ -1680,7 +1680,7 @@ class MainViewModel internal constructor(
                 // positions, commander prefs).
                 // 7 Dec 2026: Leitner flashcard boxes, the saved-library prefs and the SRS rollout
                 // state sit in SharedPreferences, which the wipe never touched.
-                listOf("flashcards_v1", "sonare_library", "vocab_srs_rollout").forEach { name ->
+                listOf("flashcards_v1", "sonare_library", "vocab_srs_rollout", "sonare_reading_state").forEach { name ->
                     getApplication<Application>().getSharedPreferences(name, android.content.Context.MODE_PRIVATE).edit().clear().commit()
                 }
                 sessionProgressDataStore.edit { it.clear() }

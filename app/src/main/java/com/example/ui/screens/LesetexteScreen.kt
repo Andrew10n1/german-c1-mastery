@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -24,6 +25,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -134,6 +136,8 @@ private fun LesetexteListView(lib: LesetexteLibrary, genre: String?, onGenre: (S
     val ac = SkillAccent.Lesen
     var info by rememberSaveable { mutableStateOf(false) }
     val shown = lib.texts.filter { genre == null || it.genre == genre }
+    val listContext = androidx.compose.ui.platform.LocalContext.current
+    val readIds = remember { ReadingState.readIds(listContext) }
     Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 22.dp, vertical = 14.dp)) {
         ImmersiveTopBar("Originaltexte", 0, 1, onBack, "lesetexte", onInfo = { info = true }, infoTag = "lesetexte_info_btn", accent = ac, showProgress = false)
         LazyColumn(Modifier.weight(1f).testTag("lesetexte_list"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -165,7 +169,7 @@ private fun LesetexteListView(lib: LesetexteLibrary, genre: String?, onGenre: (S
                     }
                 }
             }
-            items(shown, key = { it.id }) { t -> LesetexteRow(t, onOpen) }
+            items(shown, key = { it.id }) { t -> LesetexteRow(t, t.id in readIds, onOpen) }
             item { Spacer(Modifier.height(24.dp)) }
         }
     }
@@ -177,7 +181,7 @@ private fun LesetexteListView(lib: LesetexteLibrary, genre: String?, onGenre: (S
 }
 
 @Composable
-private fun LesetexteRow(t: LeseText, onOpen: (LeseText) -> Unit) {
+private fun LesetexteRow(t: LeseText, isRead: Boolean, onOpen: (LeseText) -> Unit) {
     val ac = SkillAccent.Lesen
     Column(
         Modifier.fillMaxWidth().testTag("lesetexte_text_${t.id}").clip(RoundedCornerShape(12.dp)).background(Immersive.Surface1)
@@ -186,7 +190,7 @@ private fun LesetexteRow(t: LeseText, onOpen: (LeseText) -> Unit) {
         Text("${t.genre.uppercase()} · ${t.author.uppercase()}", style = DaylightLabel, color = ac.glow)
         Text(t.title, style = daylightSerif(22.sp), color = Color.White)
         Text(
-            "${t.minutes} Min. · ${t.wordCount} Wörter" + if (t.register.isNotBlank()) " · ${t.register}" else "",
+            "${t.minutes} Min. · ${t.wordCount} Wörter" + (if (t.register.isNotBlank()) " · ${t.register}" else "") + (if (isRead) " · gelesen" else ""),
             style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 13.sp), color = Color.White.copy(alpha = 0.6f)
         )
     }
@@ -196,6 +200,9 @@ private fun LesetexteRow(t: LeseText, onOpen: (LeseText) -> Unit) {
 private fun LesetexteReaderView(lib: LesetexteLibrary, text: LeseText, onBack: () -> Unit, onWordTapped: (String, String, String) -> Unit) {
     val ac = SkillAccent.Lesen
     var info by rememberSaveable { mutableStateOf(false) }
+    val readerContext = androidx.compose.ui.platform.LocalContext.current
+    var sizeIndex by rememberSaveable { mutableStateOf(ReadingState.sizeIndex(readerContext)) }
+    var isRead by rememberSaveable(text.id) { mutableStateOf(text.id in ReadingState.readIds(readerContext)) }
     Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 22.dp, vertical = 14.dp)) {
         ImmersiveTopBar("Lesen", 0, 1, onBack, "lesetexte_reader", onInfo = { info = true }, infoTag = "lesetexte_reader_info_btn", accent = ac, showProgress = false)
         LazyColumn(Modifier.weight(1f).testTag("lesetexte_reader"), verticalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -205,9 +212,26 @@ private fun LesetexteReaderView(lib: LesetexteLibrary, text: LeseText, onBack: (
                 Spacer(Modifier.height(6.dp))
                 Text("${text.author}${if (text.year > 0) " · ${text.year}" else ""}", style = DaylightLabel, color = ac.glow)
                 Spacer(Modifier.height(10.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                     GlassChip(text.genre)
                     GlassChip("${text.minutes} Min.")
+                    Spacer(Modifier.weight(1f))
+                    Box(
+                        Modifier.heightIn(min = 48.dp).widthIn(min = 48.dp)
+                            .clickable(role = Role.Button, onClickLabel = "Schrift verkleinern") {
+                                sizeIndex = (sizeIndex - 1).coerceAtLeast(0); ReadingState.setSizeIndex(readerContext, sizeIndex)
+                            }
+                            .semantics { contentDescription = "Schrift verkleinern" }.testTag("lesetexte_size_down"),
+                        contentAlignment = Alignment.Center
+                    ) { Text("A−", style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 15.sp), color = Color.White) }
+                    Box(
+                        Modifier.heightIn(min = 48.dp).widthIn(min = 48.dp)
+                            .clickable(role = Role.Button, onClickLabel = "Schrift vergrößern") {
+                                sizeIndex = (sizeIndex + 1).coerceAtMost(ReadingState.SIZES_SP.lastIndex); ReadingState.setSizeIndex(readerContext, sizeIndex)
+                            }
+                            .semantics { contentDescription = "Schrift vergrößern" }.testTag("lesetexte_size_up"),
+                        contentAlignment = Alignment.Center
+                    ) { Text("A+", style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 19.sp), color = Color.White) }
                 }
             }
             items(text.paragraphs.size, key = { it }) { i ->
@@ -215,8 +239,16 @@ private fun LesetexteReaderView(lib: LesetexteLibrary, text: LeseText, onBack: (
                     text = text.paragraphs[i],
                     onWordTapped = { word, sentence -> onWordTapped(word, sentence, "${text.author}: ${text.title}") },
                     modifier = Modifier.fillMaxWidth().testTag("lesetexte_paragraph_$i"),
-                    style = daylightReading(19.sp),
+                    style = daylightReading(ReadingState.SIZES_SP[sizeIndex].sp),
                     color = Color.White.copy(alpha = 0.92f)
+                )
+            }
+            item {
+                Spacer(Modifier.height(8.dp))
+                ImmersiveButton(
+                    if (isRead) "Gelesen ✓" else "Als gelesen markieren",
+                    { isRead = !isRead; ReadingState.setRead(readerContext, text.id, isRead) },
+                    "lesetexte_mark_read", primary = !isRead, accent = ac
                 )
             }
             item {

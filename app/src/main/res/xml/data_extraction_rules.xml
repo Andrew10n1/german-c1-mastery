@@ -15,6 +15,7 @@
         <exclude domain="file" path="diagnostics/" />
         <exclude domain="sharedpref" path="flashcards_v1.xml" />
         <exclude domain="sharedpref" path="sonare_library.xml" />
+        <exclude domain="sharedpref" path="sonare_reading_state.xml" />
         <exclude domain="sharedpref" path="sonare_first_run.xml" />
         <exclude domain="sharedpref" path="vocab_srs_rollout.xml" />
     </cloud-backup>
@@ -31,6 +32,7 @@
         <exclude domain="file" path="diagnostics/" />
         <exclude domain="sharedpref" path="flashcards_v1.xml" />
         <exclude domain="sharedpref" path="sonare_library.xml" />
+        <exclude domain="sharedpref" path="sonare_reading_state.xml" />
         <exclude domain="sharedpref" path="sonare_first_run.xml" />
         <exclude domain="sharedpref" path="vocab_srs_rollout.xml" />
     </device-transfer>
