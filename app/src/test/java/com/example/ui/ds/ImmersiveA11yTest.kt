@@ -15,6 +15,7 @@ import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertContentDescriptionEquals
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import com.example.ui.theme.GermanC1Theme
 import org.junit.Assert.assertEquals
@@ -66,6 +67,15 @@ class ImmersiveA11yTest {
 
         compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
         settle()
+        // The sheet animates out; step the frozen clock until the exit has finished (bounded).
+        var steps = 0
+        while (steps < 20 &&
+            compose.onAllNodesWithTag("a11y_sheet", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+        ) {
+            compose.mainClock.advanceTimeBy(250)
+            compose.waitForIdle()
+            steps++
+        }
 
         assertEquals(1, closeCalls)
         compose.onNodeWithTag("a11y_sheet", useUnmergedTree = true).assertDoesNotExist()
