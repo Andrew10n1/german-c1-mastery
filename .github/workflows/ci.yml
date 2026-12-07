@@ -444,6 +444,24 @@ jobs:
       - name: Run Android lint
         run: scripts/ci-gradle-retry.sh -PskipWhisperClone -Dorg.gradle.parallel=true -Dorg.gradle.workers.max=4 "-Dorg.gradle.jvmargs=-Xmx14g -XX:+UseParallelGC -XX:MaxMetaspaceSize=768m -Dfile.encoding=UTF-8" --build-cache lintDebug --continue
 
+      - name: Print lint warnings (readable without downloading the artifact)
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import glob, xml.etree.ElementTree as ET
+          for f in sorted(glob.glob('**/build/reports/lint-results-debug.xml', recursive=True)):
+              root = ET.parse(f).getroot()
+              rows = []
+              for i in root.iter('issue'):
+                  loc = i.find('location')
+                  where = (loc.get('file', '?').split('/')[-1] + ':' + loc.get('line', '?')) if loc is not None else '?'
+                  rows.append((i.get('severity'), i.get('id'), where))
+              print('== ' + f + ': ' + str(sum(r[0] == 'Warning' for r in rows)) + ' warnings, ' + str(sum(r[0] == 'Error' for r in rows)) + ' errors')
+              for sev, iid, where in sorted(rows):
+                  if sev == 'Warning':
+                      print('LINTWARN ' + iid + ' ' + where)
+          PY
+
       - name: Generate failure diagnosis
         if: always()
         run: python3 scripts/ci_diagnose.py --output build/ci-diagnostics

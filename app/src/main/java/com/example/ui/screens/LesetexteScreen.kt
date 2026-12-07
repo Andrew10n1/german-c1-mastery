@@ -201,7 +201,7 @@ private fun LesetexteReaderView(lib: LesetexteLibrary, text: LeseText, onBack: (
     val ac = SkillAccent.Lesen
     var info by rememberSaveable { mutableStateOf(false) }
     val readerContext = androidx.compose.ui.platform.LocalContext.current
-    var sizeIndex by rememberSaveable { mutableStateOf(ReadingState.sizeIndex(readerContext)) }
+    var sizeIndex by rememberSaveable { androidx.compose.runtime.mutableIntStateOf(ReadingState.sizeIndex(readerContext)) }
     var isRead by rememberSaveable(text.id) { mutableStateOf(text.id in ReadingState.readIds(readerContext)) }
     Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 22.dp, vertical = 14.dp)) {
         ImmersiveTopBar("Lesen", 0, 1, onBack, "lesetexte_reader", onInfo = { info = true }, infoTag = "lesetexte_reader_info_btn", accent = ac, showProgress = false)
