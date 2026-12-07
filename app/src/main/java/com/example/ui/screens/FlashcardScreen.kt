@@ -179,7 +179,7 @@ private fun Overview(d: FlashData, store: FlashcardStore, today: Long, onStart: 
         }
         Text(if (inTraining == 1) "Wort im Training · $sure sicher" else "Wörter und Wendungen im Training · $sure sicher", style = DaylightLabel.copy(letterSpacing = 0.sp), color = Soft)
         val mineCount = d.deck.count { it.mine }
-        if (mineCount > 0) Text("$mineCount Karten aus deinen gespeicherten Wörtern, dazu die C1-Bibliothek", style = DaylightLabel.copy(letterSpacing = 0.sp), color = Ember, modifier = Modifier.testTag("flashcards_mine"))
+        if (mineCount > 0) Text("${if (mineCount == 1) "1 Karte" else "$mineCount Karten"} aus deinen gespeicherten Wörtern, dazu die C1-Bibliothek", style = DaylightLabel.copy(letterSpacing = 0.sp), color = Ember, modifier = Modifier.testTag("flashcards_mine"))
         else Text("Tippe in Artikeln, Videos und Podcasts auf ein Wort und speichere es: es kommt hier als Karte.", style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp), color = Soft, modifier = Modifier.testTag("flashcards_mine_hint"))
         Spacer(Modifier.height(28.dp))
 

@@ -124,7 +124,7 @@ fun StreakCalendarCard(
             }
             Text(
                 text = "$activeCount von 7 Tagen aktiv" +
-                    if (streakDays > 0) " · $streakDays Tage in Folge" else "",
+                    if (streakDays > 0) " · ${if (streakDays == 1) "1 Tag" else "$streakDays Tage"} in Folge" else "",
                 style = tnumLabel,
                 color = palette.textSecondary
             )

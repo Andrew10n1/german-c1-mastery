@@ -115,7 +115,7 @@ fun BibliothekScreen(
                     "Deine Startauswahl. Speichere Wörter und Quellen, damit sie hier bleiben."
                 savedWords.isEmpty() && savedResources.isEmpty() && starterResources.isEmpty() ->
                     "Noch nichts gesammelt. Jedes markierte Wort und jede gemerkte Quelle landet hier."
-                else -> "${savedWords.size} Wörter · ${savedResources.size} gemerkte Quellen"
+                else -> "${if (savedWords.size == 1) "1 Wort" else "${savedWords.size} Wörter"} · ${if (savedResources.size == 1) "1 gemerkte Quelle" else "${savedResources.size} gemerkte Quellen"}"
             },
             onOpenReadingRoom = onOpenReadingRoom
         )

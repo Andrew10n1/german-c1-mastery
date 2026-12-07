@@ -194,9 +194,9 @@ fun StudioScreen(
                     modifier = Modifier.padding(bottom = 12.dp)
                 )
                 val reviewDetail = if (dueReviews > 0) {
-                    "$dueReviews Karten fällig · $savedWords gesammelt"
+                    "${if (dueReviews == 1) "1 Karte" else "$dueReviews Karten"} fällig · $savedWords gesammelt"
                 } else {
-                    "Nichts fällig · $savedWords Wörter gesammelt"
+                    "Nichts fällig · ${if (savedWords == 1) "1 Wort" else "$savedWords Wörter"} gesammelt"
                 }
                 // 7 Dec 2026 (UX audit P1-5): "Wiederholung" (due cards) now opens the Vokabelkarten route,
                 // the same destination as the old separate "Vokabelkarten" tile, so the two are one tile.
