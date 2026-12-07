@@ -14,15 +14,18 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -35,8 +38,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.progressBarRangeInfo
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -187,7 +193,7 @@ private fun LesetexteRow(t: LeseText, isRead: Boolean, onOpen: (LeseText) -> Uni
         Modifier.fillMaxWidth().testTag("lesetexte_text_${t.id}").clip(RoundedCornerShape(12.dp)).background(Immersive.Surface1)
             .clickable { onOpen(t) }.heightIn(min = 72.dp).padding(horizontal = 16.dp, vertical = 12.dp)
     ) {
-        Text("${t.genre.uppercase()} · ${t.author.uppercase()}", style = DaylightLabel, color = ac.glow)
+        Text("${t.genre.uppercase()} · ${t.author.uppercase()}", style = DaylightLabel, color = AccentText)
         Text(t.title, style = daylightSerif(22.sp), color = Color.White)
         Text(
             "${t.minutes} Min. · ${t.wordCount} Wörter" + (if (t.register.isNotBlank()) " · ${t.register}" else "") + (if (isRead) " · gelesen" else ""),
@@ -203,15 +209,30 @@ private fun LesetexteReaderView(lib: LesetexteLibrary, text: LeseText, onBack: (
     val readerContext = androidx.compose.ui.platform.LocalContext.current
     var sizeIndex by rememberSaveable { androidx.compose.runtime.mutableIntStateOf(ReadingState.sizeIndex(readerContext)) }
     var isRead by rememberSaveable(text.id) { mutableStateOf(text.id in ReadingState.readIds(readerContext)) }
+    val listState = rememberLazyListState()
+    val progress by remember(listState) {
+        derivedStateOf {
+            val info = listState.layoutInfo
+            ReaderTypography.progress(listState.firstVisibleItemIndex, info.visibleItemsInfo.size, info.totalItemsCount)
+        }
+    }
     Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 22.dp, vertical = 14.dp)) {
         ImmersiveTopBar("Lesen", 0, 1, onBack, "lesetexte_reader", onInfo = { info = true }, infoTag = "lesetexte_reader_info_btn", accent = ac, showProgress = false)
-        LazyColumn(Modifier.weight(1f).testTag("lesetexte_reader"), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        ReadingProgressBar(progress, Modifier.padding(top = 6.dp))
+        LazyColumn(
+            Modifier.weight(1f).widthIn(max = ReaderTypography.MAX_MEASURE_DP.dp).fillMaxWidth().align(Alignment.CenterHorizontally).testTag("lesetexte_reader"),
+            state = listState,
+            verticalArrangement = Arrangement.spacedBy(18.dp)
+        ) {
             item {
-                Spacer(Modifier.height(16.dp))
-                Text(text.title, style = daylightSerif(30.sp, lineHeightEm = 1.1f), color = Color.White, modifier = Modifier.testTag("lesetexte_title"))
-                Spacer(Modifier.height(6.dp))
-                Text("${text.author}${if (text.year > 0) " · ${text.year}" else ""}", style = DaylightLabel, color = ac.glow)
-                Spacer(Modifier.height(10.dp))
+                Spacer(Modifier.height(20.dp))
+                Text(
+                    "${text.author}${if (text.year > 0) " · ${text.year}" else ""}".uppercase(),
+                    style = DaylightLabel, color = AccentText, modifier = Modifier.testTag("lesetexte_byline")
+                )
+                Spacer(Modifier.height(8.dp))
+                Text(text.title, style = daylightSerif(34.sp, lineHeightEm = 1.08f), color = Color.White, modifier = Modifier.testTag("lesetexte_title"))
+                Spacer(Modifier.height(14.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                     GlassChip(text.genre)
                     GlassChip("${text.minutes} Min.")
@@ -223,7 +244,7 @@ private fun LesetexteReaderView(lib: LesetexteLibrary, text: LeseText, onBack: (
                             }
                             .semantics { contentDescription = "Schrift verkleinern" }.testTag("lesetexte_size_down"),
                         contentAlignment = Alignment.Center
-                    ) { Text("A−", style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 15.sp), color = Color.White) }
+                    ) { Text("A\u2212", style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 15.sp), color = Color.White) }
                     Box(
                         Modifier.heightIn(min = 48.dp).widthIn(min = 48.dp)
                             .clickable(role = Role.Button, onClickLabel = "Schrift vergrößern") {
@@ -233,14 +254,16 @@ private fun LesetexteReaderView(lib: LesetexteLibrary, text: LeseText, onBack: (
                         contentAlignment = Alignment.Center
                     ) { Text("A+", style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 19.sp), color = Color.White) }
                 }
+                Spacer(Modifier.height(10.dp))
+                Box(Modifier.width(40.dp).height(2.dp).clip(RoundedCornerShape(1.dp)).background(Immersive.Violet).testTag("lesetexte_rule"))
             }
             items(text.paragraphs.size, key = { it }) { i ->
                 TappableGermanText(
                     text = text.paragraphs[i],
                     onWordTapped = { word, sentence -> onWordTapped(word, sentence, "${text.author}: ${text.title}") },
                     modifier = Modifier.fillMaxWidth().testTag("lesetexte_paragraph_$i"),
-                    style = daylightReading(ReadingState.SIZES_SP[sizeIndex].sp),
-                    color = Color.White.copy(alpha = 0.92f)
+                    style = daylightReading(ReaderTypography.paragraphSizeSp(i, ReadingState.SIZES_SP[sizeIndex]).sp),
+                    color = Color.White.copy(alpha = if (i == 0) 0.97f else 0.9f)
                 )
             }
             item {
@@ -267,5 +290,22 @@ private fun LesetexteReaderView(lib: LesetexteLibrary, text: LeseText, onBack: (
         SheetLine(text.source.attribution, "lesetexte_info_line_3")
         SheetLine("Lizenz: ${text.source.license}", "lesetexte_info_line_4")
         SheetLine(text.source.url, "lesetexte_info_line_5")
+    }
+}
+
+/** Hairline reading progress under the top bar; announces "42 Prozent gelesen" to screen readers. */
+@Composable
+internal fun ReadingProgressBar(progress: Float, modifier: Modifier = Modifier) {
+    val p = progress.coerceIn(0f, 1f)
+    Box(
+        modifier.fillMaxWidth().height(3.dp).clip(RoundedCornerShape(2.dp)).background(Color.White.copy(alpha = 0.12f))
+            .semantics(mergeDescendants = true) {
+                contentDescription = "Lesefortschritt"
+                stateDescription = ReaderTypography.descriptionDe(p)
+                progressBarRangeInfo = ProgressBarRangeInfo(p, 0f..1f)
+            }
+            .testTag("lesetexte_progress")
+    ) {
+        Box(Modifier.fillMaxWidth(p).height(3.dp).background(Immersive.Violet))
     }
 }
