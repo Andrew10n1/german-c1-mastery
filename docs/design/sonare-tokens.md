@@ -163,7 +163,15 @@ geklappt"), body ("Prüfe deine Verbindung und versuche es noch einmal.") and a 
 nothing in it; never show one as the other. Tags: `tag`, `${tag}_title|_body|_label|_retry|_action|_progress|_skeleton`.
 `ImmersiveStateScreen` and `ImmersiveLoading` stay as they are for the story screens.
 
-## 8. Feedback: `SonareFeedback`
+## 8. Page transitions: `SonareTransitions`
+
+The NavHost in `MainActivity` reads its four transitions from `SonareTransitions`: top-level to top-level
+crossfade 160 ms (`topLevelEnter` / `topLevelExit`); push = slide up 8 % + fade, 240 ms decelerate
+(`pushEnter`), the screen below fades out in 200 ms (`pushExit`); pop mirrors (`popEnter` fade 240 ms,
+`popExit` sinks 8 % + fades, 200 ms accelerate). The old scale-in on top-level and pop was removed. Routes
+and test tags are unchanged.
+
+## 9. Feedback: `SonareFeedback`
 
 `val feedback = rememberSonareFeedback()` then `feedback.correct()`, `feedback.wrong()`, `feedback.goal()`
 (each returns whether a haptic was requested; none throws). API 30+: `CONFIRM` / `REJECT`; below 30 correct and

@@ -42,6 +42,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.foundation.clickable
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.text.font.FontWeight
+import com.example.ui.ds.SonareTransitions
 import com.example.ui.ds.DsSpace
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -467,40 +468,34 @@ fun GermanC1AppRoot(
                     // Item 11: a reminder tap deep-links into the due reviews
                     // (Üben) instead of dropping the learner at the app root.
                     startDestination = if (openDestination == DEST_REVIEWS) ROUTE_UBEN else ROUTE_HUB,
+                    // Page transitions come from the Sonare tokens (SonareTransitions): top-level crossfade
+                    // 160 ms; push = slide up 8% + fade 240 ms; pop mirrors. Routes and tags are untouched.
                     enterTransition = {
-                        val targetRoute = targetState.destination.route
-                        if (targetRoute in TopLevelRouteSet && initialState.destination.route in TopLevelRouteSet) {
-                            fadeIn(tween(240, easing = FastOutSlowInEasing)) +
-                                scaleIn(initialScale = 0.985f, animationSpec = tween(240, easing = FastOutSlowInEasing))
+                        if (targetState.destination.route in TopLevelRouteSet && initialState.destination.route in TopLevelRouteSet) {
+                            SonareTransitions.topLevelEnter()
                         } else {
-                            slideInVertically(tween(340, easing = FastOutSlowInEasing)) { it / 10 } +
-                                fadeIn(tween(280, easing = FastOutSlowInEasing))
+                            SonareTransitions.pushEnter()
                         }
                     },
                     exitTransition = {
-                        val targetRoute = targetState.destination.route
-                        if (targetRoute in TopLevelRouteSet && initialState.destination.route in TopLevelRouteSet) {
-                            fadeOut(tween(150))
+                        if (targetState.destination.route in TopLevelRouteSet && initialState.destination.route in TopLevelRouteSet) {
+                            SonareTransitions.topLevelExit()
                         } else {
-                            fadeOut(tween(220))
+                            SonareTransitions.pushExit()
                         }
                     },
                     popEnterTransition = {
-                        val initialRoute = initialState.destination.route
-                        if (initialRoute in TopLevelRouteSet && targetState.destination.route in TopLevelRouteSet) {
-                            fadeIn(tween(220))
+                        if (initialState.destination.route in TopLevelRouteSet && targetState.destination.route in TopLevelRouteSet) {
+                            SonareTransitions.topLevelEnter()
                         } else {
-                            fadeIn(tween(280, easing = FastOutSlowInEasing)) +
-                                scaleIn(initialScale = 0.98f, animationSpec = tween(280))
+                            SonareTransitions.popEnter()
                         }
                     },
                     popExitTransition = {
-                        val initialRoute = initialState.destination.route
-                        if (initialRoute in TopLevelRouteSet && targetState.destination.route in TopLevelRouteSet) {
-                            fadeOut(tween(150))
+                        if (initialState.destination.route in TopLevelRouteSet && targetState.destination.route in TopLevelRouteSet) {
+                            SonareTransitions.topLevelExit()
                         } else {
-                            slideOutVertically(tween(260, easing = FastOutSlowInEasing)) { it / 10 } +
-                                fadeOut(tween(210))
+                            SonareTransitions.popExit()
                         }
                     },
                     modifier = Modifier.weight(1f)
