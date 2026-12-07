@@ -82,18 +82,23 @@ internal fun ExploreFeedCard(
     completed: Boolean = false,
     onToggleCompleted: (() -> Unit)? = null,
     height: Dp = 206.dp,
-    titleSize: TextUnit = 26.sp
+    titleSize: TextUnit = 26.sp,
+    /** Featured story shows the two-line standfirst; stream cards keep it to one line so the photo leads. */
+    summaryLines: Int = 1,
+    /** Index for the entrance stagger; null = appear instantly (lazy items re-entering the viewport). */
+    enterIndex: Int? = null
 ) {
-    val ivory = DaylightColors.Ivory
+    val ivory = SbeColors.TextPrimary
     val shape = RoundedCornerShape(16.dp)
     var menuOpen by remember { mutableStateOf(false) }
     val formatName = feedCardFormatLabel(resource.format)
     Box(
         modifier = modifier
             .height(height)
+            .sbeEnter(enterIndex ?: 0, enabled = enterIndex != null)
             .testTag("explore_card_${resource.id}")
             .clip(shape)
-            .background(DaylightColors.Night)
+            .background(SbeColors.Surface1)
             .combinedClickable(
                 role = Role.Button,
                 onClick = onOpen,
@@ -116,74 +121,72 @@ internal fun ExploreFeedCard(
                 else -> Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0xFF1B1840), Color(0xFF0F1426)))))
             }
         }
-        // Legibility scrim: clear down to ~50%, then darkening to 0.85 at the bottom.
+        // Legibility scrim: the photo stays clear in the upper third, then darkens to a solid
+        // navy under the text block (contrast of the 12sp meta line holds on any photograph).
         Box(
             modifier = Modifier.fillMaxSize().background(
                 Brush.verticalGradient(
                     0f to Color.Transparent,
-                    0.5f to Color.Transparent,
-                    1f to Color.Black.copy(alpha = 0.85f)
+                    0.30f to SbeColors.Canvas.copy(alpha = 0.30f),
+                    0.62f to SbeColors.Canvas.copy(alpha = 0.78f),
+                    1f to SbeColors.Canvas.copy(alpha = 0.96f)
                 )
             )
-        )
-        // Worker 3 (4 Dec 2026, UNCOMPILED): a 4dp format-hued light along the bottom edge
-        // (Podcast teal, Video rose, Magazin violet, Artikel green), so formats read apart at a glance.
-        val formatAccent = when (resource.format) {
-            GermanResourceFormat.PODCAST -> com.example.ui.ds.SkillAccent.Hoeren
-            GermanResourceFormat.VIDEO -> com.example.ui.ds.SkillAccent.Sprechen
-            GermanResourceFormat.VISUAL_MAGAZINE -> com.example.ui.ds.SkillAccent.Schreiben
-            else -> com.example.ui.ds.SkillAccent.Lesen
-        }
-        Box(
-            // 6 Dec 2026 (worker 3): flat 4dp bar, no gradient smear (reference spec: flat).
-            Modifier.align(Alignment.BottomStart).fillMaxWidth().height(4.dp).background(formatAccent.bright)
         )
         Box(modifier = Modifier.align(Alignment.TopStart).padding(start = 13.dp, top = 13.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                 FeedCardBadge(resource.format)
                 // State marks (not buttons): saved and done stay visible.
-                if (saved) Text("★", color = Color.White, style = DaylightLabel, modifier = Modifier.clip(RoundedCornerShape(14.dp)).background(com.example.ui.ds.Immersive.Glass).padding(horizontal = 10.dp, vertical = 5.dp).semantics { contentDescription = "Gemerkt" })
-                if (completed) Text("✓", color = Color.White, style = DaylightLabel, modifier = Modifier.clip(RoundedCornerShape(14.dp)).background(com.example.ui.ds.Immersive.Good.copy(alpha = 0.75f)).padding(horizontal = 10.dp, vertical = 5.dp).semantics { contentDescription = "Erledigt" })
+                if (saved) Text("★", color = Color.White, style = DaylightLabel, modifier = Modifier.clip(RoundedCornerShape(14.dp)).background(SbeColors.Canvas.copy(alpha = 0.78f)).padding(horizontal = 10.dp, vertical = 5.dp).semantics { contentDescription = "Gemerkt" })
+                if (completed) Text("✓", color = SbeColors.OnAccent, style = DaylightLabel, modifier = Modifier.clip(RoundedCornerShape(14.dp)).background(SbeColors.Accent).padding(horizontal = 10.dp, vertical = 5.dp).semantics { contentDescription = "Erledigt" })
             }
         }
+        // Editorial text block: kicker (publisher, format, real length), serif headline,
+        // standfirst (the source's own summaryDe), then one quiet trust/class line.
         Column(
             modifier = Modifier
                 .align(Alignment.BottomStart)
                 .fillMaxWidth()
-                .padding(start = 16.dp, end = 16.dp, bottom = 12.dp)
+                .padding(start = 16.dp, end = 16.dp, bottom = 14.dp)
         ) {
             val summary = resource.summaryDe.trim()
             Text(
+                text = feedCardKicker(resource),
+                style = DaylightLabel,
+                color = SbeColors.AccentText,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            Spacer(Modifier.height(4.dp))
+            Text(
                 text = resource.title,
-                style = daylightSerif(titleSize, italic = true),
+                style = daylightSerif(titleSize),
                 color = ivory,
-                // 6 Dec 2026 (worker 2): room for the real preview below — the
-                // title yields its third line only while a summary exists.
                 maxLines = if (summary.isEmpty()) 3 else 2,
                 overflow = TextOverflow.Ellipsis
             )
-            // 6 Dec 2026 (worker 2, owner audit): the card's preview is the
-            // source's own summaryDe — real resource metadata, never invented.
             if (summary.isNotEmpty()) {
                 Spacer(Modifier.height(4.dp))
                 Text(
                     text = summary,
                     style = MaterialTheme.typography.bodyMedium,
-                    color = ivory.copy(alpha = 0.9f),
-                    maxLines = 2,
+                    color = SbeColors.TextSecondary,
+                    maxLines = summaryLines,
                     overflow = TextOverflow.Ellipsis
                 )
             }
-            Spacer(Modifier.height(6.dp))
-            Text(
-                text = feedCardMeta(resource),
-                style = DaylightLabel,
-                color = ivory.copy(alpha = 0.85f),
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis
-            )
+            val trust = feedCardTrust(resource)
+            if (trust.isNotBlank()) {
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    text = trust,
+                    style = DaylightLabel,
+                    color = SbeColors.TextTertiary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
         }
-        DaylightGrain(modifier = Modifier.matchParentSize(), alpha = 0.10f)
         // Save / complete live behind a long-press (no buttons on the card, per mockup).
         if (menuOpen) {
             com.example.ui.ds.ImmersiveModalSheet(
@@ -229,7 +232,7 @@ private fun feedCardFormatLabel(format: GermanResourceFormat): String = when (fo
 /** QUELLE · FORMAT · real length: "DW · ARTIKEL · 6 MIN LESEN", "ZDF · VIDEO · 4:20". The publisher is the
  *  resource's own sourceName; a length is shown only when the resource carries one (durationSeconds /
  *  wordCount); never estimated from the summary. */
-private fun feedCardMeta(resource: GermanLearningResource): String {
+internal fun feedCardKicker(resource: GermanLearningResource): String {
     val label = feedCardFormatLabel(resource.format)
     val seconds = resource.durationSeconds?.takeIf { it > 0 }
     val words = resource.wordCount?.takeIf { it > 0 }
@@ -238,17 +241,15 @@ private fun feedCardMeta(resource: GermanLearningResource): String {
         GermanResourceFormat.PODCAST -> seconds?.let { "${maxOf(1, (it + 30) / 60)} Min" }
         else -> words?.let { "${maxOf(1, (it + 199) / 200)} Min Lesen" }
     }
-    // 6 Dec 2026 (worker 2, owner audit): the publisher leads — "DW · ARTIKEL · 6 MIN
-    // LESEN". The trust line keeps its own pinned shape (ExploreDiscoveryTest).
     val source = resource.sourceName.takeIf { it.isNotBlank() }
-    // 6 Dec 2026 (worker 2, owner directive): the render-time class leads line 2
-    // ("IN DER APP · …", "MIT LERNKARTE · …", "NUR VORSCHAU") ahead of the trust line.
+    return listOfNotNull(source, label, length).joinToString(" · ").uppercase()
+}
+
+/** "IN DER APP · ÖFFENTLICH-RECHTLICH · GEPRÜFT": render-time class leads, then the trust line. */
+internal fun feedCardTrust(resource: GermanLearningResource): String {
     val classLabel = exploreClassLabelDe(exploreResourceClass(resource)).uppercase()
     val trust = exploreTrustLine(resource).uppercase()
-    return (listOf(
-        listOfNotNull(source, label, length).joinToString(" · ").uppercase(),
-        listOf(classLabel, trust).filter { it.isNotBlank() }.joinToString(" · ")
-    )).filter { it.isNotBlank() }.joinToString("\n")
+    return listOf(classLabel, trust).filter { it.isNotBlank() }.joinToString(" · ")
 }
 
 /** Glass type badge, top-left of every feed card (mockup: icon + word on dark glass). */
@@ -264,7 +265,7 @@ private fun FeedCardBadge(format: GermanResourceFormat) {
         modifier = Modifier
             .height(26.dp)
             .clip(RoundedCornerShape(13.dp))
-            .background(com.example.ui.ds.PaletteB.ElevatedSurface.copy(alpha = 0.85f))
+            .background(SbeColors.Canvas.copy(alpha = 0.80f))
             .padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp)

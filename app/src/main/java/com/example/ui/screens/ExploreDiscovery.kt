@@ -10,6 +10,19 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.FilterAlt
+import androidx.compose.material3.Icon
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -147,40 +160,39 @@ internal fun exploreOfflineTitle(): String = "Gerade keine Verbindung"
 internal fun exploreOfflineBody(): String =
     "Offline: Gespeichertes bleibt verfügbar."
 
+
+/**
+ * One filter chip. Radius 12, 16% violet wash with violet text when selected. Selection is real
+ * semantics (selectable, RadioButton) so TalkBack announces it; [asButton] turns it into a plain
+ * button for "remove this filter" chips.
+ */
 @Composable
 internal fun ExploreFilterChip(
     label: String,
     selected: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    /** Secondary filters: a quieter 36dp chip inside the same 48dp touch target, no border. */
-    compact: Boolean = false
+    /** Quieter 36dp chip inside the same 48dp touch target. */
+    compact: Boolean = false,
+    asButton: Boolean = false
 ) {
-    // 6 Dec 2026 (worker 2, Entdecken filters): two levels. The format tabs are the primary row
-    // (radius 12, violet fill plus hairline when selected). Source, level and duration are
-    // secondary: compact chips, 13sp, violet 16% fill with violet text when selected.
-    val violet = com.example.ui.ds.PaletteB.AccentViolet
-    val fill = when {
-        selected && compact -> violet.copy(alpha = 0.16f)
-        selected -> violet.copy(alpha = 0.24f)
-        else -> com.example.ui.ds.PaletteB.ElevatedSurface
-    }
-    val ink = if (selected) com.example.ui.ds.PaletteB.AccentVioletLight else com.example.ui.ds.PaletteB.TextPrimary
     val shape = RoundedCornerShape(12.dp)
+    val fill = if (selected) SbeColors.AccentWash else SbeColors.Surface2
+    val ink = if (selected) SbeColors.AccentText else SbeColors.TextPrimary
+    val press = if (asButton) {
+        Modifier.clickable(role = Role.Button, onClick = onClick)
+    } else {
+        Modifier.selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
+    }
     Box(
-        modifier = modifier
-            .heightIn(min = 48.dp)
-            .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
-            .semantics { this.selected = selected },
+        modifier = modifier.heightIn(min = 48.dp).then(press),
         contentAlignment = Alignment.Center
     ) {
         Box(
             modifier = Modifier
                 .clip(shape)
                 .background(fill)
-                .then(
-                    if (selected && !compact) Modifier.border(1.dp, violet, shape) else Modifier
-                )
+                .then(if (selected) Modifier.border(1.dp, SbeColors.Accent.copy(alpha = 0.6f), shape) else Modifier)
                 .heightIn(min = if (compact) 36.dp else 44.dp)
                 .padding(horizontal = if (compact) 14.dp else 18.dp, vertical = if (compact) 6.dp else 10.dp),
             contentAlignment = Alignment.Center
@@ -195,26 +207,187 @@ internal fun ExploreFilterChip(
     }
 }
 
+/** Text tab (primary navigation of Entdecken): label with a 2dp violet underline when selected. */
 @Composable
-private fun ExploreFilterCaption(text: String) {
-    Text(
-        text = text,
-        style = DaylightLabel.copy(fontSize = 12.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.8.sp),
-        color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.64f),
-        maxLines = 1
-    )
+private fun ExploreTabItem(label: String, selected: Boolean, onClick: () -> Unit) {
+    Box(
+        modifier = Modifier
+            .heightIn(min = 48.dp)
+            .selectable(selected = selected, role = Role.Tab, onClick = onClick),
+        contentAlignment = Alignment.BottomCenter
+    ) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(
+                text = label,
+                style = DaylightLabel.copy(
+                    letterSpacing = 0.sp,
+                    fontSize = 15.sp,
+                    fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium
+                ),
+                color = if (selected) SbeColors.TextPrimary else SbeColors.TextTertiary,
+                maxLines = 1,
+                modifier = Modifier.padding(top = 13.dp, bottom = 11.dp)
+            )
+            Box(
+                Modifier
+                    .height(2.dp)
+                    .fillMaxWidth()
+                    .background(if (selected) SbeColors.Accent else androidx.compose.ui.graphics.Color.Transparent)
+            )
+        }
+    }
 }
 
 /**
- * Thema (active topic, tap to clear), then the secondary filters in captioned groups: Quelle
- * scrolls in one row (many sources), Niveau and Dauer wrap (five chips), so nothing is clipped
- * at 320dp.
+ * The one primary control of Entdecken: five text tabs in a single scrolling row (Magazin,
+ * Artikel, Videos, Podcasts, Abgeschlossen) over a hairline. Tag explore_section_index.
+ */
+@Composable
+internal fun ExploreTabRow(
+    selected: ExploreTab,
+    onSelect: (ExploreTab) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Column(modifier = modifier.fillMaxWidth()) {
+        LazyRow(
+            modifier = Modifier.fillMaxWidth().selectableGroup().testTag("explore_section_index"),
+            horizontalArrangement = Arrangement.spacedBy(22.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            items(
+                count = ExploreTab.entries.size,
+                key = { index -> "tab:${ExploreTab.entries[index].name}" }
+            ) { index ->
+                val tab = ExploreTab.entries[index]
+                ExploreTabItem(label = tab.label, selected = tab == selected, onClick = { onSelect(tab) })
+            }
+        }
+        Box(Modifier.fillMaxWidth().height(1.dp).background(SbeColors.Hairline))
+    }
+}
+
+/** How many of Thema, Quelle, Niveau, Dauer are set. */
+internal fun exploreActiveFilterCount(
+    topic: String?,
+    source: String?,
+    difficulty: ExploreDifficulty?,
+    duration: ExploreDuration?
+): Int = listOf(topic != null, source != null, difficulty != null, duration != null).count { it }
+
+/** "1 Ressource" / "12 Ressourcen". */
+internal fun exploreResultCountLabel(count: Int): String = if (count == 1) "1 Ressource" else "$count Ressourcen"
+
+/**
+ * Filter entry line: a "Filter" button (with the number of active filters) and the result count,
+ * then the active filters as removable chips. Everything else lives in the filter sheet.
+ */
+@Composable
+internal fun ExploreFilterBar(
+    activeCount: Int,
+    resultCount: Int,
+    onOpenFilters: () -> Unit,
+    activeChips: List<Pair<String, () -> Unit>>,
+    modifier: Modifier = Modifier
+) {
+    Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            val shape = RoundedCornerShape(12.dp)
+            Row(
+                modifier = Modifier
+                    .heightIn(min = 48.dp)
+                    .sbePress(onClick = onOpenFilters, onClickLabel = "Filter öffnen")
+                    .testTag("explore_filter_open")
+                    .clip(shape)
+                    .background(SbeColors.Surface2)
+                    .border(1.dp, SbeColors.Hairline, shape)
+                    .padding(horizontal = 14.dp)
+                    .semantics {
+                        contentDescription = if (activeCount > 0) "Filter, $activeCount aktiv" else "Filter"
+                    },
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.FilterAlt,
+                    contentDescription = null,
+                    tint = SbeColors.AccentText,
+                    modifier = Modifier.size(20.dp)
+                )
+                Spacer(Modifier.width(8.dp))
+                Text(
+                    text = "Filter",
+                    style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 14.sp, fontWeight = FontWeight.Medium),
+                    color = SbeColors.TextPrimary,
+                    maxLines = 1
+                )
+                if (activeCount > 0) {
+                    Spacer(Modifier.width(8.dp))
+                    Box(
+                        modifier = Modifier
+                            .size(22.dp)
+                            .clip(RoundedCornerShape(11.dp))
+                            .background(SbeColors.Accent),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = activeCount.toString(),
+                            style = DaylightLabel.copy(letterSpacing = 0.sp),
+                            color = SbeColors.OnAccent,
+                            maxLines = 1
+                        )
+                    }
+                }
+            }
+            Spacer(Modifier.weight(1f))
+            Text(
+                text = exploreResultCountLabel(resultCount),
+                style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 13.sp, fontWeight = FontWeight.Medium),
+                color = SbeColors.TextTertiary,
+                maxLines = 1,
+                modifier = Modifier.testTag("explore_result_count")
+            )
+        }
+        if (activeChips.isNotEmpty()) {
+            LazyRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.testTag("explore_filters")
+            ) {
+                items(activeChips) { chip ->
+                    ExploreFilterChip(
+                        label = chip.first + "  ✕",
+                        selected = true,
+                        onClick = chip.second,
+                        compact = true,
+                        asButton = true,
+                        modifier = Modifier
+                            .testTag("explore_filter_active")
+                            .semantics { contentDescription = "Filter ${chip.first} entfernen" }
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ExploreSheetSection(title: String, content: @Composable () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        SbeKicker(title, color = SbeColors.TextTertiary)
+        content()
+    }
+}
+
+/**
+ * Body of the filter sheet (wrap it in ImmersiveModalSheet): Thema, Quelle, Niveau and Dauer as
+ * wrapping chip groups, applied live, with Zurücksetzen (only while a filter is set) and Fertig.
+ * [topics] are (raw tag, German label) pairs; filtering still matches the raw tag.
  */
 @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
-internal fun ExploreFilterBlock(
-    topicLabel: String?,
-    onClearTopic: () -> Unit,
+internal fun ExploreFilterSheetBody(
+    topics: List<Pair<String, String>>,
+    selectedTopic: String?,
+    onPickTopic: (String?) -> Unit,
     sources: List<String>,
     selectedSource: String?,
     onPickSource: (String?) -> Unit,
@@ -222,63 +395,82 @@ internal fun ExploreFilterBlock(
     onPickDifficulty: (ExploreDifficulty?) -> Unit,
     duration: ExploreDuration?,
     onPickDuration: (ExploreDuration?) -> Unit,
+    onReset: () -> Unit,
+    onDone: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Column(
-        modifier = modifier.fillMaxWidth().testTag("explore_filters"),
-        verticalArrangement = Arrangement.spacedBy(4.dp)
-    ) {
-        if (topicLabel != null) {
-            ExploreFilterChip(
-                label = "Thema: $topicLabel  ✕",
-                selected = true,
-                onClick = onClearTopic,
-                compact = true,
-                modifier = Modifier.testTag("explore_filter_topic_active")
-            )
-        }
-        if (sources.size > 1) {
-            ExploreFilterCaption("QUELLE")
-            LazyRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                contentPadding = PaddingValues(end = 24.dp),
-                modifier = Modifier.fadeEndEdge()
-            ) {
-                items(sources) { name ->
-                    ExploreFilterChip(
-                        label = name,
-                        selected = selectedSource == name,
-                        onClick = { onPickSource(if (selectedSource == name) null else name) },
-                        compact = true,
-                        modifier = Modifier.testTag("explore_filter_source")
-                    )
+    val anyActive = exploreActiveFilterCount(selectedTopic, selectedSource, difficulty, duration) > 0
+    Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Column(
+            modifier = Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            if (topics.isNotEmpty()) {
+                ExploreSheetSection("Thema") {
+                    androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        topics.forEach { (tag, label) ->
+                            ExploreFilterChip(
+                                label = label,
+                                selected = selectedTopic == tag,
+                                onClick = { onPickTopic(if (selectedTopic == tag) null else tag) },
+                                compact = true,
+                                modifier = Modifier.testTag("explore_topic_$tag")
+                            )
+                        }
+                    }
+                }
+            }
+            if (sources.size > 1) {
+                ExploreSheetSection("Quelle") {
+                    androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        sources.forEach { name ->
+                            ExploreFilterChip(
+                                label = name,
+                                selected = selectedSource == name,
+                                onClick = { onPickSource(if (selectedSource == name) null else name) },
+                                compact = true,
+                                modifier = Modifier.testTag("explore_filter_source")
+                            )
+                        }
+                    }
+                }
+            }
+            ExploreSheetSection("Niveau") {
+                androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    ExploreDifficulty.entries.forEach { d ->
+                        ExploreFilterChip(
+                            label = d.label,
+                            selected = difficulty == d,
+                            onClick = { onPickDifficulty(if (difficulty == d) null else d) },
+                            compact = true,
+                            modifier = Modifier.testTag("explore_filter_difficulty_${d.name}")
+                        )
+                    }
+                }
+            }
+            ExploreSheetSection("Dauer") {
+                androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    ExploreDuration.entries.forEach { d ->
+                        ExploreFilterChip(
+                            label = d.label,
+                            selected = duration == d,
+                            onClick = { onPickDuration(if (duration == d) null else d) },
+                            compact = true,
+                            modifier = Modifier.testTag("explore_filter_duration_${d.name}")
+                        )
+                    }
                 }
             }
         }
-        ExploreFilterCaption("NIVEAU UND DAUER")
-        androidx.compose.foundation.layout.FlowRow(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            ExploreDifficulty.entries.forEach { d ->
-                ExploreFilterChip(
-                    label = d.label,
-                    selected = difficulty == d,
-                    onClick = { onPickDifficulty(if (difficulty == d) null else d) },
-                    compact = true,
-                    modifier = Modifier.testTag("explore_filter_difficulty_${d.name}")
-                )
-            }
-            ExploreDuration.entries.forEach { d ->
-                ExploreFilterChip(
-                    label = d.label,
-                    selected = duration == d,
-                    onClick = { onPickDuration(if (duration == d) null else d) },
-                    compact = true,
-                    modifier = Modifier.testTag("explore_filter_duration_${d.name}")
-                )
-            }
+        com.example.ui.ds.AppButton(text = "Fertig", onClick = onDone, tag = "explore_filter_done")
+        if (anyActive) {
+            com.example.ui.ds.AppButton(
+                text = "Zurücksetzen",
+                onClick = onReset,
+                style = com.example.ui.ds.AppButtonStyle.Tertiary,
+                fullWidth = false,
+                tag = "explore_filter_reset"
+            )
         }
     }
 }

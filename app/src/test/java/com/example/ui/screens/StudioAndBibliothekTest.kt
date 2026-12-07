@@ -109,10 +109,11 @@ class StudioAndBibliothekTest {
         compose.mainClock.advanceTimeBy(1000)
         compose.waitForIdle()
 
-        compose.onNodeWithText("Sprechen", substring = true).assertExists()
-        compose.onNodeWithText("Hören", substring = true).assertExists()
-        compose.onNodeWithText("Lesen", substring = true).assertExists()
-        compose.onNodeWithText("Schreiben", substring = true).assertExists()
+        // 7 Dec 2026 (Studio editorial hub): the four skill rooms are tiles inside the intent
+        // groups, so "Hören"/"Lesen"... also appear as group kickers. Assert the rooms by tag
+        // (unchanged contract); StudioHubTest covers groups, labels and the due badge.
+        listOf("studio_start_speaking", "studio_start_listening", "studio_start_reading", "studio_start_writing")
+            .forEach { compose.onNodeWithTag(it).assertExists() }
         // 2 Dec 2026 (Studio mockup p4): the four skill bands carry no passage title.
         // readingPassageTitle stays a parameter but is not printed.
         compose.onNodeWithText("7 Karten fällig · 24 gesammelt", substring = true).assertExists()
