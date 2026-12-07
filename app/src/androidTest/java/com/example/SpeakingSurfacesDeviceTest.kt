@@ -4,6 +4,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Rule
 import org.junit.Test
@@ -31,7 +32,8 @@ class SpeakingSurfacesDeviceTest {
         composeRule.waitUntil(timeoutMillis = 30_000) {
             composeRule.onAllNodesWithTag("studio_start_speaking").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("studio_start_speaking").performClick()
+        // Studio is an editorial hub now: the Sprechen room sits below the fold (7 Dec 2026).
+        composeRule.onNodeWithTag("studio_start_speaking").performScrollTo().performClick()
         composeRule.waitForIdle()
         // assertExists (not assertIsDisplayed): cards live in a scrollable column
         // and may be below the fold; existence proves the surface renders.

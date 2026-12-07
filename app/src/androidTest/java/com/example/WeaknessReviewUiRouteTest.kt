@@ -11,6 +11,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.printToLog
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -96,7 +97,8 @@ class WeaknessReviewUiRouteTest {
         composeRule.waitUntil(timeoutMillis = 30_000) {
             composeRule.onAllNodesWithTag("studio_start_speaking").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("studio_start_speaking").performClick()
+        // Studio is an editorial hub now: the Sprechen room sits below the fold (7 Dec 2026).
+        composeRule.onNodeWithTag("studio_start_speaking").performScrollTo().performClick()
         try {
             composeRule.waitUntil(timeoutMillis = 30_000) {
                 composeRule.onAllNodesWithText(objective).fetchSemanticsNodes().isNotEmpty()
