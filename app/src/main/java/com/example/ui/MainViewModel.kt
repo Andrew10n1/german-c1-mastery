@@ -119,6 +119,30 @@ class MainViewModel internal constructor(
     private val fsrsStore by lazy {
         com.example.domain.engine.FsrsPersonalizationStore(java.io.File(application.filesDir, "fsrs"))
     }
+    private val _fsrsStatus = MutableStateFlow<com.example.domain.engine.FsrsPersonalizationStatus?>(null)
+    /** Learner-visible FSRS personaliser status (M3, 7 Dec 2026); null until first read. */
+    val fsrsStatus: StateFlow<com.example.domain.engine.FsrsPersonalizationStatus?> = _fsrsStatus.asStateFlow()
+
+    fun refreshFsrsStatus() {
+        launchGuarded(Dispatchers.IO) { _fsrsStatus.value = fsrsStore.status() }
+    }
+
+    /** Learner reset to the standard weights; the review log is kept (see [FsrsPersonalizationStore.resetToDefaults]). */
+    fun resetFsrsWeights() {
+        launchGuarded(Dispatchers.IO) {
+            fsrsStore.resetToDefaults()
+            _fsrsStatus.value = fsrsStore.status()
+        }
+    }
+
+    /** Lets the daily pass fit again after a reset. */
+    fun allowFsrsFitting() {
+        launchGuarded(Dispatchers.IO) {
+            fsrsStore.setPaused(false)
+            _fsrsStatus.value = fsrsStore.status()
+        }
+    }
+
     val diagnosticController = createDiagnosticController(
         context = application,
         geminiService = geminiService,

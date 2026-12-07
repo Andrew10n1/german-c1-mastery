@@ -31,3 +31,23 @@ review and schedule with the stored weights (defaults until a fit is accepted).
 FsrsPersonalizationWorker: 24h periodic, requires charging + device idle, Dispatchers.Default,
 no network, never retries in a storm. Not yet emulator-verified; no learner-visible UI.
 Pronunciation cards use the same weights but are not logged (vocabulary only).
+
+## M3 follow-ups (7 Dec 2026, Claude Code) — correction to "not logged" above
+- Pronunciation (shadowing) reviews are now logged: `DiagnosticController.recordPronunciationReview`
+  calls `SrsSchedulingConfig.reviewObserver` right after it writes the card row, with the
+  content-addressed `pron_` id and the scheduled rating (2 below 60%, 3 for 60-79%). Strong attempts
+  (80%+) schedule nothing and therefore log nothing. Vocabulary reviews log from
+  `recordSrsReviewImpl`; the two paths are disjoint, so there is no double logging.
+  Caveat: only weak attempts are scheduled, so the pronunciation share of the log contains no
+  grade-1 entries; pronunciation accuracy is also not a recall measure. Judge from real logs
+  whether this helps or biases the fit before relying on it.
+- Learner-visible status: Profil > Einstellungen > "Lernmodell (FSRS)" shows logged reviews, the stage
+  the active weights come from, whether personalised or standard weights are active, the last pass
+  (time, outcome) and its held-out log-loss. Facts come from `FsrsPersonalizationStore.status()`
+  (new files `fsrs_fit_last.txt`, `fsrs_fit_active*.txt`, `fsrs_personalization_paused`).
+- "Auf Standardwerte zurücksetzen" calls `resetToDefaults()`, not `rollback()`: rollback goes to the
+  PREVIOUS weights, which can be an earlier fit rather than the defaults. Reset keeps the review log,
+  keeps the fitted weights as the rollback target (so `rollback()` undoes a reset) and pauses the
+  daily pass (otherwise it would re-fit from the same log within 24 h). "Anpassung wieder zulassen"
+  clears the pause.
+- Not covered: "Alle Lerndaten löschen" does not remove `filesDir/fsrs` (open item).
