@@ -87,7 +87,7 @@ fun ExamTrainingScreen(
       com.example.ui.ds.ImmersiveBackdrop(com.example.ui.ds.SkillAccent.Lesen) {
         Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 28.dp)) {
             if (open == null) {
-                Text("Prüfungstraining", style = daylightSerif(44.sp).copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Black, lineHeight = 46.sp), color = androidx.compose.ui.graphics.Color.White)
+                Text("Prüfungstraining", style = daylightSerif(44.sp).copy(lineHeight = 46.sp), color = androidx.compose.ui.graphics.Color.White)
                 Spacer(Modifier.height(6.dp))
                 Text(
                     "Übungen im Format von Goethe C1. Eigens verfasste Texte, keine Original-Prüfung.",
@@ -183,7 +183,7 @@ internal fun ExamTaskPlayer(
     val ac = if (task.skill == ExamTaskSkill.LESEN) com.example.ui.ds.SkillAccent.Lesen else com.example.ui.ds.SkillAccent.Hoeren
     Text("Teil ${task.teil} · ${ExamTaskScoring.formatLabelDe(task.format)}", style = DaylightLabel, color = ac.glow)
     Spacer(Modifier.height(8.dp))
-    Text(task.titleDe, style = daylightSerif(28.sp).copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold), color = PaletteB.TextPrimary, modifier = Modifier.testTag("exam_task_title"))
+    Text(task.titleDe, style = daylightSerif(28.sp), color = PaletteB.TextPrimary, modifier = Modifier.testTag("exam_task_title"))
     Spacer(Modifier.height(10.dp))
     com.example.ui.ds.ExamInfoRow("Aufgabe", listOf(task.instructionDe), "exam_instruction_info", initiallyOpen = true)
     Spacer(Modifier.height(10.dp))

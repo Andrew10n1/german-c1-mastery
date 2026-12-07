@@ -20,7 +20,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -55,7 +54,7 @@ fun PersonalisationStrip(mixLabel: String, modifier: Modifier = Modifier) {
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text("DEIN MIX", style = DaylightLabel, color = Color.White.copy(alpha = 0.85f))
-            Text("Deine Felder", style = daylightSerif(26.sp).copy(fontWeight = FontWeight.Bold), color = Color.White)
+            Text("Deine Felder", style = daylightSerif(26.sp), color = Color.White)
         }
         parts.forEachIndexed { i, (name, weight) ->
             val acc = accents[i % accents.size]
@@ -63,7 +62,7 @@ fun PersonalisationStrip(mixLabel: String, modifier: Modifier = Modifier) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         name,
-                        style = daylightSerif(22.sp).copy(fontWeight = FontWeight.Bold),
+                        style = daylightSerif(22.sp),
                         color = Color.White,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,

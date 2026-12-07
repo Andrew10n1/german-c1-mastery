@@ -187,7 +187,7 @@ private fun ExamModeSwitch(examMode: Boolean, onChange: (Boolean) -> Unit, ac: S
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(Modifier.weight(1f)) {
-            Text("Prüfungsmodus", style = daylightSerif(20.sp).copy(fontWeight = FontWeight.Bold), color = Color.White)
+            Text("Prüfungsmodus", style = daylightSerif(20.sp), color = Color.White)
             Spacer(Modifier.height(2.dp))
             Text(
                 if (examMode) "An: Hören einmal oder zweimal, die Zeit läuft." else "Aus: beliebig oft hören, ohne Zeitdruck.",
@@ -241,7 +241,7 @@ private fun MockList(
     val ac = SkillAccent.Pruefung
     SkillScene(SceneKind.Pruefung, ac, Modifier.fillMaxWidth().height(150.dp))
     Spacer(Modifier.height(10.dp))
-    Text("Modelltest", style = daylightSerif(40.sp).copy(fontWeight = FontWeight.Black, lineHeight = 42.sp), color = Color.White)
+    Text("Modelltest", style = daylightSerif(40.sp).copy(lineHeight = 42.sp), color = Color.White)
     Spacer(Modifier.height(8.dp))
     Text(
         "Vier Tests im Format von Goethe C1. Eigene Texte, keine Original-Prüfung, kürzer als in der echten Prüfung.",
@@ -268,7 +268,7 @@ private fun MockHub(
     mock: ExamMock, results: Map<String, ExamTaskResult>, examMode: Boolean,
     onExamMode: (Boolean) -> Unit, onSection: (String) -> Unit
 ) {
-    Text(mock.titleDe, style = daylightSerif(34.sp).copy(fontWeight = FontWeight.Black), color = Color.White, modifier = Modifier.testTag("mock_title"))
+    Text(mock.titleDe, style = daylightSerif(34.sp), color = Color.White, modifier = Modifier.testTag("mock_title"))
     Spacer(Modifier.height(18.dp))
     ExamModeSwitch(examMode, onExamMode, SkillAccent.Pruefung)
     Spacer(Modifier.height(18.dp))
@@ -304,7 +304,7 @@ private fun MockSection(
             val open = openPartId?.let { id -> tasks.firstOrNull { it.id == id } }
             ClockChip(secondsLeft, ac)
             if (open == null) {
-                Text(if (section == "lesen") "Lesen" else "Hören", style = daylightSerif(34.sp).copy(fontWeight = FontWeight.Black), color = Color.White)
+                Text(if (section == "lesen") "Lesen" else "Hören", style = daylightSerif(34.sp), color = Color.White)
                 Spacer(Modifier.height(16.dp))
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     tasks.forEach { t ->
@@ -319,7 +319,7 @@ private fun MockSection(
                 }
                 scoreText(results, tasks)?.let {
                     Spacer(Modifier.height(16.dp))
-                    Text(it, style = daylightSerif(24.sp).copy(fontWeight = FontWeight.Bold), color = Color.White, modifier = Modifier.testTag("mock_skill_score"))
+                    Text(it, style = daylightSerif(24.sp), color = Color.White, modifier = Modifier.testTag("mock_skill_score"))
                 }
                 Spacer(Modifier.height(18.dp))
                 ImmersiveButton("Zurück", onBack, "mock_section_back", primary = false, accent = ac)
@@ -346,7 +346,7 @@ private fun MockSection(
 
 @Composable
 private fun WritingSection(tasks: List<ExamWritingTask>, onBack: () -> Unit, ac: SkillAccent) {
-    Text("Schreiben", style = daylightSerif(34.sp).copy(fontWeight = FontWeight.Black), color = Color.White)
+    Text("Schreiben", style = daylightSerif(34.sp), color = Color.White)
     Spacer(Modifier.height(16.dp))
     tasks.forEach { t ->
         var text by remember(t.teil) { mutableStateOf("") }
@@ -383,7 +383,7 @@ private fun WritingSection(tasks: List<ExamWritingTask>, onBack: () -> Unit, ac:
 
 @Composable
 private fun SpeakingSection(tasks: List<ExamSpeakingTask>, examMode: Boolean, onBack: () -> Unit, ac: SkillAccent) {
-    Text("Sprechen", style = daylightSerif(34.sp).copy(fontWeight = FontWeight.Black), color = Color.White)
+    Text("Sprechen", style = daylightSerif(34.sp), color = Color.White)
     Spacer(Modifier.height(16.dp))
     tasks.forEach { t ->
         var showModel by remember(t.teil) { mutableStateOf(false) }

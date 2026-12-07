@@ -630,7 +630,7 @@ fun LiveOrbStage(
         }
         Text(
             text = bigLine,
-            style = com.example.ui.ds.daylightSerif(28.sp).copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, lineHeight = 34.sp),
+            style = com.example.ui.ds.daylightSerif(28.sp).copy(lineHeight = 34.sp),
             color = androidx.compose.ui.graphics.Color.White,
             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
             maxLines = 4,

@@ -125,7 +125,7 @@ fun CoachHubScreen(
                         Column(Modifier.padding(horizontal = 20.dp).padding(top = 20.dp, bottom = 20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                             Text(
                                 "Noch kein Rückblick",
-                                style = com.example.ui.ds.daylightSerif(28.sp).copy(fontWeight = FontWeight.SemiBold),
+                                style = com.example.ui.ds.daylightSerif(28.sp),
                                 color = androidx.compose.ui.graphics.Color.White
                             )
                             Text(

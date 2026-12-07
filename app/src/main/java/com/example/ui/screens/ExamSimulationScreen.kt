@@ -417,7 +417,7 @@ internal fun ExamSectionRunner(
             )
             Text(
                 text = formatClock(secondsLeftInExam),
-                style = daylightSerif(22.sp).copy(fontWeight = FontWeight.Bold),
+                style = daylightSerif(22.sp),
                 color = if (secondsLeftInExam < 300) Immersive.Bad else Color.White,
                 modifier = Modifier.testTag("exam_clock")
             )
@@ -885,7 +885,7 @@ private fun ExamReportScreen(
                         Text(result.kind.labelDe, style = SimBody.copy(fontWeight = FontWeight.SemiBold), color = Color.White, modifier = Modifier.weight(1f))
                         Text(
                             text = if (result.evaluated) "${result.scorePercent} %" else "—",
-                            style = daylightSerif(22.sp).copy(fontWeight = FontWeight.Bold),
+                            style = daylightSerif(22.sp),
                             color = if (result.evaluated) Immersive.Good else Color.White.copy(alpha = 0.6f),
                             modifier = Modifier.testTag("exam_score_${result.kind.name.lowercase()}")
                         )

@@ -44,7 +44,10 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontSynthesis
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.Hyphens
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import dev.chrisbanes.haze.HazeState
@@ -114,20 +117,25 @@ val InstrumentSerifFamily = FontFamily(
     Font(R.font.instrument_serif_italic, FontWeight.Normal, FontStyle.Italic)
 )
 
+/** Inter 4.0 (OFL): real Regular/Medium/SemiBold/Bold cuts. "Normal" body used to resolve to Medium (A6 fix). */
 val InterDaylightFamily = FontFamily(
+    Font(R.font.inter_regular, FontWeight.Normal),
     Font(R.font.inter_medium, FontWeight.Medium),
     Font(R.font.inter_semibold, FontWeight.SemiBold),
     Font(R.font.inter_bold, FontWeight.Bold)
 )
 
-/** 12sp uppercase label, 0.22em tracking (mockup ".lbl"). */
+/** 12sp uppercase kicker label (mockup ".lbl"); tracking 0.8sp per the type scale (A6, was 1.9sp = too airy). */
 val DaylightLabel = TextStyle(
     fontFamily = InterDaylightFamily,
     fontWeight = FontWeight.SemiBold,
     // 5 Dec 2026 (worker 3, audit D6): 11sp with 0.22em tracking read as micro-type; 12sp, 0.16em.
     fontSize = 12.sp,
     lineHeight = 16.sp,
-    letterSpacing = 1.9.sp
+    letterSpacing = 0.8.sp,
+    // Also the base of many body-sized call sites (.copy(letterSpacing = 0.sp, ...)): German hyphenation here, not per site.
+    hyphens = Hyphens.Auto,
+    lineBreak = LineBreak.Paragraph
 )
 
 /** Giant Bodoni italic word; line height 0.9, tracking -0.04em. */
@@ -140,13 +148,20 @@ fun daylightHero(size: TextUnit): TextStyle = TextStyle(
     letterSpacing = (size.value * -0.04f).sp
 )
 
-/** Instrument Serif body: line height 1.08 for display sentences. */
+/**
+ * Instrument Serif display text: line height 1.08 for display sentences. The family ships Regular and
+ * Italic cuts only, so the style is Normal weight with [FontSynthesis.None]: a later
+ * `.copy(fontWeight = FontWeight.Bold)` at a call site resolves to the Regular cut instead of a smeared
+ * faux bold (A6, 7 Dec 2026). Titles break with [LineBreak.Heading].
+ */
 fun daylightSerif(size: TextUnit, italic: Boolean = false, lineHeightEm: Float = 1.08f): TextStyle = TextStyle(
     fontFamily = InstrumentSerifFamily,
     fontWeight = FontWeight.Normal,
     fontStyle = if (italic) FontStyle.Italic else FontStyle.Normal,
+    fontSynthesis = FontSynthesis.None,
     fontSize = size,
-    lineHeight = (size.value * lineHeightEm).sp
+    lineHeight = (size.value * lineHeightEm).sp,
+    lineBreak = LineBreak.Heading
 )
 
 /**
@@ -159,7 +174,9 @@ fun daylightReading(size: TextUnit = 17.sp, lineHeightEm: Float = 1.5f): TextSty
     fontWeight = FontWeight.Normal,
     fontSize = size,
     lineHeight = (size.value * lineHeightEm).sp,
-    letterSpacing = 0.1.sp
+    letterSpacing = 0.1.sp,
+    hyphens = Hyphens.Auto,
+    lineBreak = LineBreak.Paragraph
 )
 
 val DaylightButtonText = TextStyle(
