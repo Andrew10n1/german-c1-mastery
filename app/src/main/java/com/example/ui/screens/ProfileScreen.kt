@@ -129,6 +129,10 @@ fun ProfileScreen(
     onSaveLearnerProfile: (String) -> Unit,
     onRetryOfflineAssessments: () -> Unit,
     onDeleteAllLearnerData: () -> Unit,
+    /** 7 Dec 2026 (M3): on-device FSRS personaliser status; null hides the group. */
+    fsrsStatus: com.example.domain.engine.FsrsPersonalizationStatus? = null,
+    onResetFsrs: () -> Unit = {},
+    onAllowFsrsFitting: () -> Unit = {},
     accentStyle: AccentStyle = AccentStyle.DEFAULT,
     onSelectAccentStyle: (AccentStyle) -> Unit = {},
     themeIconEnabled: Boolean = false,
@@ -866,6 +870,12 @@ fun ProfileScreen(
                     )
                 }
             }
+
+            FsrsPersonalizerStatusGroup(
+                status = fsrsStatus,
+                onReset = onResetFsrs,
+                onAllowFitting = onAllowFsrsFitting
+            )
 
             SettingsGroup(title = "Daten auf diesem Gerät", accent = SkillAccent.Schreiben) {
                 Text(

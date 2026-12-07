@@ -1627,6 +1627,9 @@ fun GermanC1AppRoot(
                         val reminderHour by viewModel.reminderHour.collectAsStateWithLifecycle()
                         val quietHoursStart by viewModel.quietHoursStart.collectAsStateWithLifecycle()
                         val quietHoursEnd by viewModel.quietHoursEnd.collectAsStateWithLifecycle()
+                        // 7 Dec 2026 (M3): honest FSRS personaliser status; re-read whenever Profil opens.
+                        val fsrsStatus by viewModel.fsrsStatus.collectAsStateWithLifecycle()
+                        LaunchedEffect(Unit) { viewModel.refreshFsrsStatus() }
                         val storyAppContext = LocalContext.current.applicationContext
                         val storyRepo = remember { com.example.data.curriculum.C1CurriculumRepository.getInstance(storyAppContext) }
                         Column(modifier = Modifier.fillMaxSize()) {
@@ -1682,6 +1685,9 @@ fun GermanC1AppRoot(
                                 onSaveLearnerProfile = viewModel::saveLearnerProfile,
                                 onRetryOfflineAssessments = viewModel::retryOfflineAssessments,
                                 onDeleteAllLearnerData = viewModel::deleteAllLearnerData,
+                                fsrsStatus = fsrsStatus,
+                                onResetFsrs = viewModel::resetFsrsWeights,
+                                onAllowFsrsFitting = viewModel::allowFsrsFitting,
                                 accentStyle = accentStyle,
                                 onSelectAccentStyle = viewModel::selectAccentStyle,
                                 themeIconEnabled = themeIconEnabled,
