@@ -3,7 +3,7 @@
   "work": "zweig_brennendes_geheimnis",
   "section": 1,
   "status": "ok",
-  "asrWords": 1638,
+  "asrWords": 1639,
   "goodSentences": 60,
   "sentences": 89,
   "clips": 4
@@ -25,5 +25,41 @@
   "goodSentences": 52,
   "sentences": 85,
   "clips": 3
+ },
+ {
+  "work": "freud_ueber_psychoanalyse",
+  "section": 1,
+  "status": "ok",
+  "asrWords": 3980,
+  "goodSentences": 139,
+  "sentences": 243,
+  "clips": 4
+ },
+ {
+  "work": "freud_ueber_psychoanalyse",
+  "section": 2,
+  "status": "ok",
+  "asrWords": 2709,
+  "goodSentences": 87,
+  "sentences": 111,
+  "clips": 4
+ },
+ {
+  "work": "freud_ueber_psychoanalyse",
+  "section": 3,
+  "status": "ok",
+  "asrWords": 3788,
+  "goodSentences": 119,
+  "sentences": 146,
+  "clips": 4
+ },
+ {
+  "work": "freud_ueber_psychoanalyse",
+  "section": 4,
+  "status": "ok",
+  "asrWords": 3106,
+  "goodSentences": 100,
+  "sentences": 135,
+  "clips": 4
  }
 ]

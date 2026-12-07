@@ -44,6 +44,48 @@
      "reader": "Julia Niedermaier"
     }
    ]
+  },
+  {
+   "id": "freud_ueber_psychoanalyse",
+   "title": "Über Psychoanalyse (fünf Vorlesungen)",
+   "author": "Sigmund Freud",
+   "year": 1910,
+   "register": "Vortrag / Sachprosa",
+   "librivoxUrl": "https://librivox.org/uber-psychoanalyse-by-sigmund-freud/",
+   "archiveId": "ueber_psychoanalyse_1109_librivox",
+   "gutenbergId": 20613,
+   "textSource": "https://www.gutenberg.org/ebooks/20613",
+   "note": "Wissenschaftlicher Vortrag; Argumentationsstruktur, Fachwortschatz.",
+   "sections": [
+    {
+     "no": 1,
+     "title": "Titelseite und I. Vorlesung",
+     "playtimeSec": 1894,
+     "sourceUrl": "https://www.archive.org/download/ueber_psychoanalyse_1109_librivox/ueberpsychoanalyse_1_freud_64kb.mp3",
+     "reader": "Karlsson"
+    },
+    {
+     "no": 2,
+     "title": "II. Vorlesung",
+     "playtimeSec": 1286,
+     "sourceUrl": "https://www.archive.org/download/ueber_psychoanalyse_1109_librivox/ueberpsychoanalyse_2_freud_64kb.mp3",
+     "reader": "Christina Lindgruen"
+    },
+    {
+     "no": 3,
+     "title": "III. Vorlesung",
+     "playtimeSec": 1909,
+     "sourceUrl": "https://www.archive.org/download/ueber_psychoanalyse_1109_librivox/ueberpsychoanalyse_3_freud_64kb.mp3",
+     "reader": "Hokuspokus"
+    },
+    {
+     "no": 4,
+     "title": "IV. Vorlesung",
+     "playtimeSec": 1230,
+     "sourceUrl": "https://www.archive.org/download/ueber_psychoanalyse_1109_librivox/ueberpsychoanalyse_4_freud_64kb.mp3",
+     "reader": "Knubbel"
+    }
+   ]
   }
  ],
  "clips": [
@@ -128,7 +170,7 @@
    "endInSection": 214.72,
    "durationSec": 81.6,
    "audioFile": "clips/zweig_brennendes_geheimnis_s01_02.mp3",
-   "matchCoverage": 0.841,
+   "matchCoverage": 0.846,
    "words": 208,
    "avgSentenceWords": 20.8,
    "rareShare": 0.261,
@@ -631,7 +673,7 @@
    "endInSection": 739.65,
    "durationSec": 46.6,
    "audioFile": "clips/zweig_brennendes_geheimnis_s02_05.mp3",
-   "matchCoverage": 0.832,
+   "matchCoverage": 0.824,
    "words": 119,
    "avgSentenceWords": 23.8,
    "rareShare": 0.319,
@@ -842,6 +884,860 @@
      "start": 65.01,
      "end": 84.04,
      "par": 53
+    }
+   ]
+  },
+  {
+   "id": "freud_ueber_psychoanalyse_s01_01",
+   "workId": "freud_ueber_psychoanalyse",
+   "sectionNo": 1,
+   "sectionTitle": "Titelseite und I. Vorlesung",
+   "reader": "Karlsson",
+   "startInSection": 77.34,
+   "endInSection": 123.04,
+   "durationSec": 45.7,
+   "audioFile": "clips/freud_ueber_psychoanalyse_s01_01.mp3",
+   "matchCoverage": 0.99,
+   "words": 100,
+   "avgSentenceWords": 16.7,
+   "rareShare": 0.31,
+   "sentences": [
+    {
+     "text": "Meine Damen und Herren!",
+     "start": 0.0,
+     "end": 1.57,
+     "par": 36
+    },
+    {
+     "text": "Es ist mir ein neuartiges und verwirrendes Gefühl, als Vortragender vor Wißbegierigen der Neuen Welt zu stehen.",
+     "start": 1.62,
+     "end": 9.52,
+     "par": 36
+    },
+    {
+     "text": "Ich nehme an, daß ich diese Ehre nur der Verknüpfung meines Namens mit dem Thema der Psychoanalyse verdanke, und beabsichtige daher, Ihnen von Psychoanalyse zu sprechen.",
+     "start": 9.78,
+     "end": 21.31,
+     "par": 36
+    },
+    {
+     "text": "Ich will es versuchen, Ihnen in gedrängtester Kürze einen Überblick über die Geschichte der Entstehung und weiteren Fortbildung dieser neuen Untersuchungs- und Heilmethode zu geben.",
+     "start": 21.72,
+     "end": 33.7,
+     "par": 36
+    },
+    {
+     "text": "Wenn es ein Verdienst ist, die Psychoanalyse ins Leben gerufen zu haben, so ist es nicht mein Verdienst.",
+     "start": 34.26,
+     "end": 41.41,
+     "par": 37
+    },
+    {
+     "text": "Ich bin an den ersten Anfängen derselben nicht beteiligt gewesen.",
+     "start": 41.52,
+     "end": 45.7,
+     "par": 37
+    }
+   ]
+  },
+  {
+   "id": "freud_ueber_psychoanalyse_s01_02",
+   "workId": "freud_ueber_psychoanalyse",
+   "sectionNo": 1,
+   "sectionTitle": "Titelseite und I. Vorlesung",
+   "reader": "Karlsson",
+   "startInSection": 529.38,
+   "endInSection": 613.46,
+   "durationSec": 84.1,
+   "audioFile": "clips/freud_ueber_psychoanalyse_s01_02.mp3",
+   "matchCoverage": 0.978,
+   "words": 181,
+   "avgSentenceWords": 30.2,
+   "rareShare": 0.449,
+   "sentences": [
+    {
+     "text": "Die Hysterischen gehen also seiner Sympathie verlustig; er betrachtet sie wie Personen, welche die Gesetze seiner Wissenschaft übertreten, wie die Rechtgläubigen die Ketzer ansehen; er traut ihnen alles mögliche Böse zu, beschuldigt sie der Übertreibung und der absichtlichen Täuschung, Simulation; und er bestraft sie durch die Entziehung seines Interesses.",
+     "start": 0.0,
+     "end": 24.16,
+     "par": 45
+    },
+    {
+     "text": "Diesen Vorwurf hat nun Dr. Breuer bei seiner Patientin nicht verdient; er schenkte ihr Sympathie und Interesse, obwohl er ihr anfangs nicht zu helfen verstand.",
+     "start": 24.57,
+     "end": 35.68,
+     "par": 46
+    },
+    {
+     "text": "Wahrscheinlich erleichterte sie es ihm auch durch die vorzüglichen Geistes- und Charaktereigenschaften, für die er in der von ihm abgefaßten Krankengeschichte Zeugnis ablegt.",
+     "start": 36.12,
+     "end": 46.96,
+     "par": 46
+    },
+    {
+     "text": "Seine liebevolle Beobachtung fand auch bald den Weg, der die erste Hilfeleistung ermöglichte.",
+     "start": 47.1,
+     "end": 53.41,
+     "par": 46
+    },
+    {
+     "text": "Es war bemerkt worden, daß die Kranke in ihren Zuständen von Absenz, psychischer Alteration mit Verworrenheit, einige Worte vor sich hin zu murmeln pflegte, welche den Eindruck machten, als stammten sie aus einem Zusammenhange, der ihr Denken beschäftige.",
+     "start": 53.73,
+     "end": 70.3,
+     "par": 47
+    },
+    {
+     "text": "Der Arzt, der sich diese Worte berichten ließ, versetzte sie nun in eine Art von Hypnose und sagte ihr jedesmal diese Worte wieder vor, um sie zu veranlassen, daß sie an dieselben anknüpfe.",
+     "start": 70.74,
+     "end": 84.08,
+     "par": 47
+    }
+   ]
+  },
+  {
+   "id": "freud_ueber_psychoanalyse_s01_03",
+   "workId": "freud_ueber_psychoanalyse",
+   "sectionNo": 1,
+   "sectionTitle": "Titelseite und I. Vorlesung",
+   "reader": "Karlsson",
+   "startInSection": 869.41,
+   "endInSection": 919.94,
+   "durationSec": 50.5,
+   "audioFile": "clips/freud_ueber_psychoanalyse_s01_03.mp3",
+   "matchCoverage": 0.982,
+   "words": 109,
+   "avgSentenceWords": 27.2,
+   "rareShare": 0.37,
+   "sentences": [
+    {
+     "text": "Es war nicht immer ein einziges Erlebnis, welches das Symptom zurückließ, sondern meist waren zahlreiche, oft sehr viele ähnliche, wiederholte Traumen zu dieser Wirkung zusammengetreten.",
+     "start": 0.0,
+     "end": 12.34,
+     "par": 50
+    },
+    {
+     "text": "Diese ganze Kette von pathogenen Erinnerungen mußte dann in chronologischer Reihenfolge reproduziert werden, und zwar umgekehrt, die letzte zuerst und die erste zuletzt, und es war ganz unmöglich, zum ersten und oft wirksamsten Trauma mit Überspringung der später erfolgten vorzudringen.",
+     "start": 12.69,
+     "end": 33.01,
+     "par": 50
+    },
+    {
+     "text": "Sie werden nun gewiß noch andere Beispiele von Verursachung hysterischer Symptome als das der Wasserscheu durch den Ekel vor dem aus dem Glas trinkenden Hund von mir hören wollen.",
+     "start": 33.93,
+     "end": 44.86,
+     "par": 51
+    },
+    {
+     "text": "Ich muß mich aber, wenn ich mein Programm einhalten will, auf sehr wenige Proben beschränken.",
+     "start": 45.09,
+     "end": 50.53,
+     "par": 51
+    }
+   ]
+  },
+  {
+   "id": "freud_ueber_psychoanalyse_s01_04",
+   "workId": "freud_ueber_psychoanalyse",
+   "sectionNo": 1,
+   "sectionTitle": "Titelseite und I. Vorlesung",
+   "reader": "Karlsson",
+   "startInSection": 1487.61,
+   "endInSection": 1573.45,
+   "durationSec": 85.8,
+   "audioFile": "clips/freud_ueber_psychoanalyse_s01_04.mp3",
+   "matchCoverage": 0.928,
+   "words": 166,
+   "avgSentenceWords": 27.7,
+   "rareShare": 0.514,
+   "sentences": [
+    {
+     "text": "Anderseits konnte man die Erfahrung machen, daß das Erinnern der Szene beim Arzte wirkungslos blieb, wenn es aus irgend einem Grunde einmal ohne Affektentwicklung ablief.",
+     "start": 0.0,
+     "end": 11.8,
+     "par": 60
+    },
+    {
+     "text": "Die Schicksale dieser Affekte, die man sich als verschiebbare Größen vorstellen konnte, waren also das Maßgebende für die Erkrankung wie für die Wiederherstellung.",
+     "start": 12.27,
+     "end": 23.71,
+     "par": 60
+    },
+    {
+     "text": "Man sah sich zur Annahme gedrängt, daß die Erkrankung darum zu stande kam, weil den in den pathogenen Situationen entwickelten Affekten ein normaler Ausweg versperrt war, und daß das Wesen der Erkrankung darin bestand, daß nun diese »eingeklemmten« Affekte einer abnormen Verwendung unterlagen.",
+     "start": 24.15,
+     "end": 45.55,
+     "par": 60
+    },
+    {
+     "text": "Zum Teil blieben sie als dauernde Belastungen des Seelenlebens und Quellen beständiger Erregung für dasselbe bestehen; zum Teil erfuhren sie eine Umsetzung in ungewöhnliche körperliche Innervationen und Hemmungen, die sich als die körperlichen Symptome des Falles darstellten.",
+     "start": 46.29,
+     "end": 65.23,
+     "par": 60
+    },
+    {
+     "text": "Wir haben für diesen letzteren Vorgang den Namen der »hysterischen Konversion« geprägt.",
+     "start": 65.64,
+     "end": 71.83,
+     "par": 60
+    },
+    {
+     "text": "Ein gewisser Anteil unserer seelischen Erregung wird ohnedies normalerweise auf die Wege der körperlichen Innervation geleitet und ergibt das, was wir als »Ausdruck der Gemütsbewegungen« kennen.",
+     "start": 72.24,
+     "end": 85.84,
+     "par": 60
+    }
+   ]
+  },
+  {
+   "id": "freud_ueber_psychoanalyse_s02_01",
+   "workId": "freud_ueber_psychoanalyse",
+   "sectionNo": 2,
+   "sectionTitle": "II. Vorlesung",
+   "reader": "Christina Lindgruen",
+   "startInSection": 27.78,
+   "endInSection": 100.24,
+   "durationSec": 72.5,
+   "audioFile": "clips/freud_ueber_psychoanalyse_s02_01.mp3",
+   "matchCoverage": 0.873,
+   "words": 134,
+   "avgSentenceWords": 26.8,
+   "rareShare": 0.51,
+   "sentences": [
+    {
+     "text": "Meine Damen und Herren!",
+     "start": 0.0,
+     "end": 1.66,
+     "par": 64
+    },
+    {
+     "text": "Etwa gleichzeitig, während Breuer mit seiner Patientin die Talking cure übte, hatte Meister Charcot in Paris jene Untersuchungen über die Hysterischen der Salpêtrière begonnen, von denen ein neues Verständnis der Krankheit ausgehen sollte.",
+     "start": 2.4,
+     "end": 18.73,
+     "par": 64
+    },
+    {
+     "text": "Diese Resultate konnten damals in Wien noch nicht bekannt sein.",
+     "start": 19.41,
+     "end": 23.92,
+     "par": 64
+    },
+    {
+     "text": "Als aber etwa ein Dezennium später Breuer und ich die vorläufige Mitteilung über den psychischen Mechanismus hysterischer Phänomene veröffentlichten, welche an die kathartische Behandlung bei Breuers erster Patientin anknüpfte, da befanden wir uns ganz im Banne der Charcotschen Forschungen.",
+     "start": 24.48,
+     "end": 44.68,
+     "par": 64
+    },
+    {
+     "text": "Wir stellten die pathogenen Erlebnisse unserer Kranken als psychische Traumen jenen körperlichen Traumen gleich, deren Einfluß auf hysterische Lähmungen Charcot festgestellt hatte, und Breuers Aufstellung der hypnoiden Zustände ist selbst nichts anderes als ein Reflex der Tatsache, daß Charcot jene traumatischen Lähmungen in der Hypnose künstlich reproduziert hatte.",
+     "start": 45.39,
+     "end": 72.46,
+     "par": 64
+    }
+   ]
+  },
+  {
+   "id": "freud_ueber_psychoanalyse_s02_02",
+   "workId": "freud_ueber_psychoanalyse",
+   "sectionNo": 2,
+   "sectionTitle": "II. Vorlesung",
+   "reader": "Christina Lindgruen",
+   "startInSection": 251.46,
+   "endInSection": 340.21,
+   "durationSec": 88.7,
+   "audioFile": "clips/freud_ueber_psychoanalyse_s02_02.mp3",
+   "matchCoverage": 0.952,
+   "words": 187,
+   "avgSentenceWords": 26.7,
+   "rareShare": 0.378,
+   "sentences": [
+    {
+     "text": "Eine solche, für alles weitere entscheidende, Divergenz mußte sich notwendigerweise ergeben, da ich nicht wie Janet von Laboratoriumsversuchen, sondern von therapeutischen Bemühungen ausging.",
+     "start": 0.0,
+     "end": 13.6,
+     "par": 66
+    },
+    {
+     "text": "Mich trieb vor allem das praktische Bedürfnis.",
+     "start": 14.34,
+     "end": 17.35,
+     "par": 67
+    },
+    {
+     "text": "Die kathartische Behandlung, wie sie Breuer geübt hatte, setzte voraus, daß man den Kranken in tiefe Hypnose bringe, denn nur im hypnotischen Zustand fand er die Kenntnis jener pathogenen Zusammenhänge, die ihm in seinem Normalzustand abging.",
+     "start": 18.03,
+     "end": 34.81,
+     "par": 67
+    },
+    {
+     "text": "Nun war mir die Hypnose als ein launenhaftes und sozusagen mystisches Hilfsmittel bald unliebsam geworden; als ich aber die Erfahrung machte, daß es mir trotz aller Bemühungen nicht gelingen wollte, mehr als einen Bruchteil meiner Kranken in den hypnotischen Zustand zu versetzen, beschloß ich, die Hypnose aufzugeben und die kathartische Behandlung von ihr unabhängig zu machen.",
+     "start": 35.4,
+     "end": 60.22,
+     "par": 67
+    },
+    {
+     "text": "Weil ich den psychischen Zustand meiner meisten Patienten nicht nach meinem Belieben verändern konnte, richtete ich mich darauf ein, mit ihrem Normalzustand zu arbeiten.",
+     "start": 60.87,
+     "end": 70.66,
+     "par": 67
+    },
+    {
+     "text": "Das schien allerdings vorerst ein sinn- und aussichtsloses Unternehmen zu sein.",
+     "start": 71.28,
+     "end": 76.15,
+     "par": 67
+    },
+    {
+     "text": "Es war die Aufgabe gestellt, etwas vom Kranken zu erfahren, was man nicht wußte und was er selbst nicht wußte; wie konnte man hoffen, dies doch in Erfahrung zu bringen?",
+     "start": 77.1,
+     "end": 88.75,
+     "par": 67
+    }
+   ]
+  },
+  {
+   "id": "freud_ueber_psychoanalyse_s02_03",
+   "workId": "freud_ueber_psychoanalyse",
+   "sectionNo": 2,
+   "sectionTitle": "II. Vorlesung",
+   "reader": "Christina Lindgruen",
+   "startInSection": 539.22,
+   "endInSection": 616.14,
+   "durationSec": 76.9,
+   "audioFile": "clips/freud_ueber_psychoanalyse_s02_03.mp3",
+   "matchCoverage": 0.962,
+   "words": 156,
+   "avgSentenceWords": 31.2,
+   "rareShare": 0.448,
+   "sentences": [
+    {
+     "text": "Man konnte sich aber auch die Frage vorlegen, welches diese Kräfte und welche die Bedingungen der Verdrängung seien, in der wir nun den pathogenen Mechanismus der Hysterie erkennen.",
+     "start": 0.0,
+     "end": 11.2,
+     "par": 71
+    },
+    {
+     "text": "Eine vergleichende Untersuchung der pathogenen Situationen, die man durch die kathartische Behandlung kennen gelernt hatte, gestattete hierauf Antwort zu geben.",
+     "start": 12.24,
+     "end": 22.72,
+     "par": 71
+    },
+    {
+     "text": "Bei all diesen Erlebnissen hatte es sich darum gehandelt, daß eine Wunschregung aufgetaucht war, welche in scharfem Gegensatze zu den sonstigen Wünschen des Individuums stand, sich als unverträglich mit den ethischen und ästhetischen Ansprüchen der Persönlichkeit erwies.",
+     "start": 23.67,
+     "end": 41.77,
+     "par": 71
+    },
+    {
+     "text": "Es hatte einen kurzen Konflikt gegeben, und das Ende dieses inneren Kampfes war, daß die Vorstellung, welche als der Träger jenes unvereinbaren Wunsches vor dem Bewußtsein auftrat, der Verdrängung anheimfiel und mit den zu ihr gehörigen Erinnerungen aus dem Bewußtsein gedrängt und vergessen wurde.",
+     "start": 41.82,
+     "end": 61.66,
+     "par": 71
+    },
+    {
+     "text": "Die Unverträglichkeit der betreffenden Vorstellung mit dem Ich des Kranken war also das Motiv der Verdrängung; die ethischen und anderen Anforderungen des Individuums waren die verdrängenden Kräfte.",
+     "start": 62.66,
+     "end": 76.92,
+     "par": 71
+    }
+   ]
+  },
+  {
+   "id": "freud_ueber_psychoanalyse_s02_04",
+   "workId": "freud_ueber_psychoanalyse",
+   "sectionNo": 2,
+   "sectionTitle": "II. Vorlesung",
+   "reader": "Christina Lindgruen",
+   "startInSection": 794.87,
+   "endInSection": 883.86,
+   "durationSec": 89.0,
+   "audioFile": "clips/freud_ueber_psychoanalyse_s02_04.mp3",
+   "matchCoverage": 0.973,
+   "words": 186,
+   "avgSentenceWords": 26.6,
+   "rareShare": 0.437,
+   "sentences": [
+    {
+     "text": "Damit aber die Störung sich nicht wiederhole, wenn der Herausgeworfene versucht, wieder in den Saal einzudringen, rücken die Herren, welche meinen Willen zur Ausführung gebracht haben, ihre Stühle an die Türe an und etablieren sich so als »Widerstand« nach vollzogener Verdrängung.",
+     "start": 0.0,
+     "end": 17.56,
+     "par": 73
+    },
+    {
+     "text": "Wenn Sie nun noch die beiden Lokalitäten hier als das »Bewußte« und das »Unbewußte« aufs Psychische übertragen, so haben Sie eine ziemlich gute Nachbildung des Vorgangs der Verdrängung vor sich.",
+     "start": 18.54,
+     "end": 30.46,
+     "par": 73
+    },
+    {
+     "text": "Sie sehen nun, worin der Unterschied unserer Auffassung von der Janetschen gelegen ist.",
+     "start": 30.72,
+     "end": 36.58,
+     "par": 74
+    },
+    {
+     "text": "Wir leiten die psychische Spaltung nicht von einer angeborenen Unzulänglichkeit zur Synthese des seelischen Apparats ab, sondern erklären sie dynamisch durch den Konflikt widerstreitender Seelenkräfte, erkennen in ihr das Ergebnis eines aktiven Sträubens der beiden psychischen Gruppierungen gegeneinander.",
+     "start": 37.68,
+     "end": 57.79,
+     "par": 74
+    },
+    {
+     "text": "Aus unserer Auffassung erheben sich nun neue Fragestellungen in großer Anzahl.",
+     "start": 58.5,
+     "end": 64.36,
+     "par": 74
+    },
+    {
+     "text": "Die Situation des psychischen Konflikts ist ja eine überaus häufige, ein Bestreben des Ichs, sich peinlicher Erinnerung zu erwehren, wird ganz regelmäßig beobachtet, ohne daß es zum Ergebnis einer seelischen Spaltung führt.",
+     "start": 64.95,
+     "end": 78.43,
+     "par": 74
+    },
+    {
+     "text": "Man kann den Gedanken nicht abweisen, daß es noch anderer Bedingungen bedarf, wenn der Konflikt die Dissoziation zur Folge haben soll.",
+     "start": 79.5,
+     "end": 88.99,
+     "par": 74
+    }
+   ]
+  },
+  {
+   "id": "freud_ueber_psychoanalyse_s03_01",
+   "workId": "freud_ueber_psychoanalyse",
+   "sectionNo": 3,
+   "sectionTitle": "III. Vorlesung",
+   "reader": "Hokuspokus",
+   "startInSection": 72.24,
+   "endInSection": 133.45,
+   "durationSec": 61.2,
+   "audioFile": "clips/freud_ueber_psychoanalyse_s03_01.mp3",
+   "matchCoverage": 0.984,
+   "words": 122,
+   "avgSentenceWords": 20.3,
+   "rareShare": 0.329,
+   "sentences": [
+    {
+     "text": "Nun, das ist nicht allgemein richtig; ich habe es nur der Abkürzung halber so einfach dargestellt.",
+     "start": 0.0,
+     "end": 8.08,
+     "par": 80
+    },
+    {
+     "text": "In Wirklichkeit traf es nur die ersten Male zu, daß sich das richtige Vergessene durch einfaches Drängen von meiner Seite einstellte.",
+     "start": 8.46,
+     "end": 17.83,
+     "par": 80
+    },
+    {
+     "text": "Setzte man das Verfahren fort, so kamen jedesmal Einfälle, die nicht die richtigen sein konnten, weil sie nicht passend waren, und die die Kranken selbst als unrichtig verwarfen.",
+     "start": 18.69,
+     "end": 31.93,
+     "par": 80
+    },
+    {
+     "text": "Das Drängen brachte hier keine weitere Hilfe, und man konnte wieder bedauern, die Hypnose aufgegeben zu haben.",
+     "start": 32.64,
+     "end": 40.51,
+     "par": 80
+    },
+    {
+     "text": "In diesem Stadium der Ratlosigkeit klammerte ich mich an ein Vorurteil, dessen wissenschaftliche Berechtigung Jahre später durch meinen Freund C. G. Jung in Zürich und seine Schüler erwiesen wurde.",
+     "start": 41.28,
+     "end": 55.27,
+     "par": 81
+    },
+    {
+     "text": "Ich muß behaupten, es ist manchmal recht nützlich, Vorurteile zu haben.",
+     "start": 55.98,
+     "end": 61.21,
+     "par": 81
+    }
+   ]
+  },
+  {
+   "id": "freud_ueber_psychoanalyse_s03_02",
+   "workId": "freud_ueber_psychoanalyse",
+   "sectionNo": 3,
+   "sectionTitle": "III. Vorlesung",
+   "reader": "Hokuspokus",
+   "startInSection": 477.87,
+   "endInSection": 564.97,
+   "durationSec": 87.1,
+   "audioFile": "clips/freud_ueber_psychoanalyse_s03_02.mp3",
+   "matchCoverage": 0.961,
+   "words": 179,
+   "avgSentenceWords": 25.6,
+   "rareShare": 0.339,
+   "sentences": [
+    {
+     "text": "Meine Damen und Herren!",
+     "start": 0.0,
+     "end": 1.69,
+     "par": 85
+    },
+    {
+     "text": "Es ist recht zweckmäßig, eine Gruppe von zusammengehörigen, mit Affekt besetzten Vorstellungselementen nach dem Vorgang der Züricher Schule (Bleuler, Jung u. a.) als einen »Komplex« zu bezeichnen.",
+     "start": 1.89,
+     "end": 17.26,
+     "par": 85
+    },
+    {
+     "text": "Wir sehen also, wenn wir bei einem Kranken, von dem letzten, was er noch erinnert, ausgehen, um einen verdrängten Komplex zu suchen, so haben wir alle Aussicht, diesen zu erraten, wenn uns der Kranke eine genügende Anzahl seiner freien Einfälle zur Verfügung stellt.",
+     "start": 18.09,
+     "end": 36.61,
+     "par": 85
+    },
+    {
+     "text": "Wir lassen also den Kranken reden, was er will, und halten an der Voraussetzung fest, daß ihm nichts anderes einfallen kann, als was in indirekter Weise von dem gesuchten Komplex abhängt.",
+     "start": 37.35,
+     "end": 50.32,
+     "par": 85
+    },
+    {
+     "text": "Erscheint Ihnen dieser Weg, das Verdrängte aufzufinden, allzu umständlich, so kann ich Ihnen wenigstens die Versicherung geben, daß er der einzig gangbare ist.",
+     "start": 50.97,
+     "end": 62.41,
+     "par": 85
+    },
+    {
+     "text": "Wenn wir diese Technik ausüben, so werden wir noch durch die Tatsache gestört, daß der Kranke häufig inne hält, in Stockungen gerät und behauptet, er wisse nichts zu sagen, es falle ihm überhaupt nichts ein.",
+     "start": 63.99,
+     "end": 79.0,
+     "par": 86
+    },
+    {
+     "text": "Träfe dies zu und hätte der Kranke recht, so wäre unser Verfahren wiederum als unzulänglich erwiesen.",
+     "start": 79.44,
+     "end": 87.1,
+     "par": 86
+    }
+   ]
+  },
+  {
+   "id": "freud_ueber_psychoanalyse_s03_03",
+   "workId": "freud_ueber_psychoanalyse",
+   "sectionNo": 3,
+   "sectionTitle": "III. Vorlesung",
+   "reader": "Hokuspokus",
+   "startInSection": 873.17,
+   "endInSection": 957.06,
+   "durationSec": 83.9,
+   "audioFile": "clips/freud_ueber_psychoanalyse_s03_03.mp3",
+   "matchCoverage": 0.971,
+   "words": 171,
+   "avgSentenceWords": 24.4,
+   "rareShare": 0.394,
+   "sentences": [
+    {
+     "text": "Wir pflegen, wenn wir erwacht sind, die Träume so verächtlich zu behandeln, wie der Patient die Einfälle, die der Psychoanalytiker von ihm fordert.",
+     "start": 0.0,
+     "end": 10.06,
+     "par": 93
+    },
+    {
+     "text": "Wir weisen sie aber auch von uns ab, indem wir sie in der Regel rasch und vollständig vergessen.",
+     "start": 10.65,
+     "end": 17.02,
+     "par": 93
+    },
+    {
+     "text": "Unsere Geringschätzung gründet sich auf den fremdartigen Charakter selbst jener Träume, die nicht verworren und unsinnig sind, und auf die evidente Absurdität und Sinnlosigkeit anderer Träume; unsere Abweisung beruft sich auf die ungehemmt schamlosen und unmoralischen Strebungen, die in manchen Träumen offen zu Tage treten.",
+     "start": 17.76,
+     "end": 42.52,
+     "par": 93
+    },
+    {
+     "text": "Das Altertum hat diese Geringschätzung der Träume bekanntlich nicht geteilt.",
+     "start": 43.26,
+     "end": 48.1,
+     "par": 93
+    },
+    {
+     "text": "Die niederen Schichten unseres Volkes lassen sich in der Wertschätzung der Träume auch heute nicht irre machen; sie erwarten von ihnen wie die Alten die Enthüllung der Zukunft.",
+     "start": 48.51,
+     "end": 60.64,
+     "par": 93
+    },
+    {
+     "text": "Ich bekenne, daß ich kein Bedürfnis nach mystischen Annahmen zur Ausfüllung der Lücken unserer gegenwärtigen Erkenntnis habe, und darum habe ich auch nie etwas finden können, was eine prophetische Natur der Träume bestätigte.",
+     "start": 61.62,
+     "end": 76.66,
+     "par": 94
+    },
+    {
+     "text": "Es läßt sich viel andersartiges, was auch wunderbar genug ist, über die Träume sagen.",
+     "start": 77.52,
+     "end": 83.89,
+     "par": 94
+    }
+   ]
+  },
+  {
+   "id": "freud_ueber_psychoanalyse_s03_04",
+   "workId": "freud_ueber_psychoanalyse",
+   "sectionNo": 3,
+   "sectionTitle": "III. Vorlesung",
+   "reader": "Hokuspokus",
+   "startInSection": 1285.76,
+   "endInSection": 1372.35,
+   "durationSec": 86.6,
+   "audioFile": "clips/freud_ueber_psychoanalyse_s03_04.mp3",
+   "matchCoverage": 0.964,
+   "words": 169,
+   "avgSentenceWords": 33.8,
+   "rareShare": 0.42,
+   "sentences": [
+    {
+     "text": "Sie werden ferner bei der Analyse der Träume, am überzeugendsten Ihrer eigenen, mit Verwunderung die ungeahnt große Rolle entdecken, welche Eindrücke und Erlebnisse früher Jahre der Kindheit auf die Entwicklung des Menschen nehmen.",
+     "start": 0.0,
+     "end": 15.7,
+     "par": 99
+    },
+    {
+     "text": "Im Traumleben setzt das Kind im Menschen gleichsam seine Existenz mit Erhaltung all seiner Eigentümlichkeiten und Wunschregungen, auch der im späteren Leben unbrauchbar gewordenen, fort.",
+     "start": 16.05,
+     "end": 28.72,
+     "par": 99
+    },
+    {
+     "text": "Mit unabweislicher Macht drängt sich Ihnen auf, durch welche Entwicklungen, Verdrängungen, Sublimierungen und Reaktionsbildungen aus dem ganz anders beanlagten Kind der sogenannt normale Mensch, der Träger und zum Teil das Opfer der mühsam errungenen Kultur, hervorgeht.",
+     "start": 29.67,
+     "end": 50.41,
+     "par": 99
+    },
+    {
+     "text": "Auch darauf will ich sie aufmerksam machen, daß wir bei der Analyse der Träume gefunden haben, das Unbewußte bediene sich, insbesondere für die Darstellung sexueller Komplexe, einer gewissen Symbolik, die zum Teil individuell variabel, zum anderen Teil aber typisch festgelegt ist, und die sich mit der Symbolik zu decken scheint, die wir hinter unseren Mythen und Märchen vermuten.",
+     "start": 51.75,
+     "end": 78.55,
+     "par": 100
+    },
+    {
+     "text": "Es wäre nicht unmöglich, daß die letzteren Schöpfungen der Völker ihre Aufklärung vom Traume her empfangen könnten.",
+     "start": 79.08,
+     "end": 86.59,
+     "par": 100
+    }
+   ]
+  },
+  {
+   "id": "freud_ueber_psychoanalyse_s04_01",
+   "workId": "freud_ueber_psychoanalyse",
+   "sectionNo": 4,
+   "sectionTitle": "IV. Vorlesung",
+   "reader": "Knubbel",
+   "startInSection": 24.12,
+   "endInSection": 98.65,
+   "durationSec": 74.5,
+   "audioFile": "clips/freud_ueber_psychoanalyse_s04_01.mp3",
+   "matchCoverage": 0.952,
+   "words": 189,
+   "avgSentenceWords": 31.5,
+   "rareShare": 0.362,
+   "sentences": [
+    {
+     "text": "Meine Damen und Herren!",
+     "start": 0.0,
+     "end": 1.54,
+     "par": 109
+    },
+    {
+     "text": "Sie werden nun zu wissen verlangen, was wir mit Hilfe der beschriebenen technischen Mittel über die pathogenen Komplexe und verdrängten Wunschregungen der Neurotiker in Erfahrung gebracht haben.",
+     "start": 1.59,
+     "end": 11.35,
+     "par": 109
+    },
+    {
+     "text": "Nun vor allem eines: Die psychoanalytische Forschung führt mit wirklich überraschender Regelmäßigkeit die Leidenssymptome der Kranken auf Eindrücke aus ihrem Liebesleben zurück, zeigt uns, daß die pathogenen Wunschregungen von der Natur erotischer Triebkomponenten sind, und nötigt uns anzunehmen, daß Störungen der Erotik die größte Bedeutung unter den zur Erkrankung führenden Einflüssen zugesprochen werden muß, und dies zwar bei beiden Geschlechtern.",
+     "start": 11.73,
+     "end": 37.27,
+     "par": 110
+    },
+    {
+     "text": "Ich weiß, diese Behauptung wird mir nicht gerne geglaubt.",
+     "start": 37.29,
+     "end": 40.75,
+     "par": 111
+    },
+    {
+     "text": "Selbst solche Forscher, die meinen psychologischen Arbeiten bereitwillig folgen, sind geneigt zu meinen, daß ich den ätiologischen Anteil der sexuellen Momente überschätze, und wenden sich an mich mit der Frage, warum denn nicht auch andere seelische Erregungen zu den beschriebenen Phänomenen der Verdrängung und Ersatzbildung Anlaß geben sollen.",
+     "start": 40.68,
+     "end": 59.32,
+     "par": 111
+    },
+    {
+     "text": "Nun ich kann antworten: Ich weiß nicht, warum sie es nicht sollten, habe auch nichts dagegen, aber die Erfahrung zeigt, daß sie solche Bedeutung nicht haben, daß sie höchstens die Wirkung der sexuellen Momente unterstützen, nie aber die letzteren ersetzen können.",
+     "start": 59.91,
+     "end": 74.53,
+     "par": 111
+    }
+   ]
+  },
+  {
+   "id": "freud_ueber_psychoanalyse_s04_02",
+   "workId": "freud_ueber_psychoanalyse",
+   "sectionNo": 4,
+   "sectionTitle": "IV. Vorlesung",
+   "reader": "Knubbel",
+   "startInSection": 294.84,
+   "endInSection": 340.99,
+   "durationSec": 46.1,
+   "audioFile": "clips/freud_ueber_psychoanalyse_s04_02.mp3",
+   "matchCoverage": 0.897,
+   "words": 126,
+   "avgSentenceWords": 25.2,
+   "rareShare": 0.364,
+   "sentences": [
+    {
+     "text": "Nein, meine Herren, es ist gewiß nicht so, daß der Sexualtrieb zur Pubertätszeit in die Kinder fährt, wie im Evangelium der Teufel in die Säue.",
+     "start": 0.0,
+     "end": 7.42,
+     "par": 114
+    },
+    {
+     "text": "Das Kind hat seine sexuellen Triebe und Betätigungen von Anfang an, es bringt sie mit auf die Welt, und aus ihnen geht durch eine bedeutungsvolle, an Etappen reiche Entwicklung die sogenannte normale Sexualität des Erwachsenen hervor.",
+     "start": 7.83,
+     "end": 20.65,
+     "par": 114
+    },
+    {
+     "text": "Es ist nicht einmal schwer, die Äußerungen dieser kindlichen Sexualbetätigung zu beobachten; es gehört vielmehr eine gewisse Kunst dazu, sie zu übersehen oder wegzudeuten.",
+     "start": 21.18,
+     "end": 30.13,
+     "par": 114
+    },
+    {
+     "text": "Durch die Gunst des Schicksals bin ich in die Lage versetzt, einen Zeugen für meine Behauptungen aus Ihrer Mitte selbst anzurufen.",
+     "start": 31.11,
+     "end": 37.75,
+     "par": 115
+    },
+    {
+     "text": "Ich zeige Ihnen hier die Arbeit eines Dr. Sanford Bell, die 1902 im »American Journal of Psychology« abgedruckt worden ist.",
+     "start": 37.98,
+     "end": 46.15,
+     "par": 115
+    }
+   ]
+  },
+  {
+   "id": "freud_ueber_psychoanalyse_s04_03",
+   "workId": "freud_ueber_psychoanalyse",
+   "sectionNo": 4,
+   "sectionTitle": "IV. Vorlesung",
+   "reader": "Knubbel",
+   "startInSection": 679.76,
+   "endInSection": 765.33,
+   "durationSec": 85.6,
+   "audioFile": "clips/freud_ueber_psychoanalyse_s04_03.mp3",
+   "matchCoverage": 0.901,
+   "words": 192,
+   "avgSentenceWords": 32.0,
+   "rareShare": 0.562,
+   "sentences": [
+    {
+     "text": "Dies zerfahrene, reichhaltige, aber dissoziierte Sexualleben des Kindes, in welchem der einzelne Trieb unabhängig von jedem anderen dem Lusterwerbe nachgeht, erfährt nun eine Zusammenfassung und Organisation nach zwei Hauptrichtungen, so daß mit Abschluß der Pubertätszeit der definitive Sexualcharakter des Individuums meist fertig ausgebildet ist.",
+     "start": 0.0,
+     "end": 20.14,
+     "par": 123
+    },
+    {
+     "text": "Einerseits unterordnen sich die einzelnen Triebe der Oberherrschaft der Genitalzone, wodurch das ganze Sexualleben in den Dienst der Fortpflanzung tritt, und ihre Befriedigung nur noch als Vorbereitung und Begünstigung des eigentlichen Sexualaktes von Bedeutung bleibt.",
+     "start": 20.16,
+     "end": 34.93,
+     "par": 123
+    },
+    {
+     "text": "Anderseits drängt die Objektwahl den Autoerotismus zurück, so daß nun im Liebesleben alle Komponenten des Sexualtriebes an der geliebten Person befriedigt werden wollen.",
+     "start": 35.28,
+     "end": 44.86,
+     "par": 123
+    },
+    {
+     "text": "Aber nicht alle ursprünglichen Triebkomponenten werden zu einem Anteil an dieser endgültigen Feststellung des Sexuallebens zugelassen.",
+     "start": 45.12,
+     "end": 52.42,
+     "par": 123
+    },
+    {
+     "text": "Noch vor der Pubertätszeit sind unter dem Einfluß der Erziehung äußerst energische Verdrängungen gewisser Triebe durchgesetzt und seelische Mächte wie Scham, Ekel, Moral hergestellt worden, welche diese Verdrängungen wie Wächter unterhalten.",
+     "start": 53.46,
+     "end": 67.33,
+     "par": 123
+    },
+    {
+     "text": "Kommt dann im Pubertätsalter die Hochflut der sexuellen Bedürftigkeit, so findet sie an den genannten seelischen Reaktions- oder Widerstandsbildungen Dämme, welche ihr den Ablauf in die sogenannten normalen Wege vorschreiben und es ihr unmöglich machen, die der Verdrängung unterlegenen Triebe neu zu beleben.",
+     "start": 68.25,
+     "end": 85.57,
+     "par": 123
+    }
+   ]
+  },
+  {
+   "id": "freud_ueber_psychoanalyse_s04_04",
+   "workId": "freud_ueber_psychoanalyse",
+   "sectionNo": 4,
+   "sectionTitle": "IV. Vorlesung",
+   "reader": "Knubbel",
+   "startInSection": 927.41,
+   "endInSection": 1011.84,
+   "durationSec": 84.4,
+   "audioFile": "clips/freud_ueber_psychoanalyse_s04_04.mp3",
+   "matchCoverage": 0.903,
+   "words": 195,
+   "avgSentenceWords": 21.7,
+   "rareShare": 0.441,
+   "sentences": [
+    {
+     "text": "Sie opfern dabei das Verständnis der Perversionen, den Zusammenhang zwischen Perversion, Neurose und normalem Sexualleben, und setzen sich außer stande, die leicht zu beobachtenden Anfänge des somatischen und seelischen Liebeslebens der Kinder nach ihrer wahren Bedeutung zu erkennen.",
+     "start": 0.0,
+     "end": 17.05,
+     "par": 126
+    },
+    {
+     "text": "Wie immer Sie aber über den Wortgebrauch entscheiden wollen, halten Sie daran fest, daß der Psychoanalytiker die Sexualität in jenem vollen Sinne erfaßt, zu dem man durch die Würdigung der infantilen Sexualität geleitet wird.",
+     "start": 17.07,
+     "end": 29.65,
+     "par": 126
+    },
+    {
+     "text": "Kehren wir nun nochmals zur Sexualentwicklung des Kindes zurück.",
+     "start": 30.72,
+     "end": 34.54,
+     "par": 127
+    },
+    {
+     "text": "Wir haben hier manches nachzuholen, weil wir unsere Aufmerksamkeit mehr den somatischen als den seelischen Äußerungen des Sexuallebens geschenkt haben.",
+     "start": 34.86,
+     "end": 42.73,
+     "par": 127
+    },
+    {
+     "text": "Die primitive Objektwahl des Kindes, die sich von seiner Hilfsbedürftigkeit ableitet, fordert unser weiteres Interesse heraus.",
+     "start": 43.41,
+     "end": 50.5,
+     "par": 127
+    },
+    {
+     "text": "Sie wendet sich zunächst allen Pflegepersonen zu, die aber bald hinter den Eltern zurücktreten.",
+     "start": 50.49,
+     "end": 55.3,
+     "par": 127
+    },
+    {
+     "text": "Die Beziehung der Kinder zu ihren Eltern ist, wie direkte Beobachtung des Kindes und spätere analytische Erforschung des Erwachsenen übereinstimmend dartun, keineswegs frei von Elementen sexueller Miterregung.",
+     "start": 56.85,
+     "end": 68.23,
+     "par": 127
+    },
+    {
+     "text": "Das Kind nimmt beide Elternteile und einen Teil besonders zum Objekt seiner erotischen Wünsche.",
+     "start": 68.97,
+     "end": 74.14,
+     "par": 127
+    },
+    {
+     "text": "Gewöhnlich folgt es dabei selbst einer Anregung der Eltern, deren Zärtlichkeit die deutlichsten Charaktere einer, wenn auch in ihren Zielen gehemmten, Sexualbetätigung hat.",
+     "start": 74.88,
+     "end": 84.43,
+     "par": 127
     }
    ]
   }
