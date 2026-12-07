@@ -63,7 +63,7 @@ Built by `scripts/build_placement_cat_bank.py` from content already in the repo 
 | Origin | Items | Authorship | Difficulty |
 |---|---|---|---|
 | cloze | 64 | real sentences, Tatoeba / Wikipedia, per-item source and licence, only the gap is set | heuristic `b` (answer-word rarity from de_frequency_ranks + sentence length), a = 0.9 |
-| grammar-bank | 54 | model-drafted ("KI-generiert, pending human German review") | authored tier 2..4 |
+| grammar-bank | 63 | model-drafted ("KI-generiert, pending human German review") | authored tier 2..4 |
 | year-probe | 16 | model-drafted MODALPARTIKELN probes | authored tier 2..4 |
 | seed | 19 | the original placement items, model-authored | authored tier 2..4 |
 | draft | 14 | VERB_ADVERB had no source anywhere; drafted for this bank | tier 1..4 |
