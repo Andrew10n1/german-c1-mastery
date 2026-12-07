@@ -60,6 +60,9 @@ object SonareColor {
     val Accent = Color(0xFF8B7CF6)
     val AccentPressed = Color(0xFF7A6BE6)
 
+    /** Accent deep: ink on light pills, washes behind hubs, gradient base. 8:1 on white. */
+    val AccentDeep = Color(0xFF4A32C8)
+
     /** Ink on an accent fill. */
     val OnAccent = Color(0xFF0B0F1E)
 

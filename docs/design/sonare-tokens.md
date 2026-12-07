@@ -107,3 +107,46 @@ Migration notes: `Immersive`, `PaletteB`, `DsSpace` (xs..xxxl), `AppButton`, `Im
 `Motion.ENTER_MS` / `Motion.DRAMATIC_MS` now alias the tokens. Values that differ on purpose
 (`Motion.FEEDBACK_MS` 180, `Motion.LAYOUT_MS` 340, `DsSpace.screenX` 18, `PaletteB` base colours) keep
 their historic numbers until the screens that use them migrate; do that per screen, with a screenshot.
+
+## 5. One accent, skill dots (owner decision, 7 Dec 2026)
+
+There is exactly one main accent app-wide. `SkillAccent` and `HubAccent` keep their names and fields so
+screens compile unchanged, but every instance now resolves to the same values:
+
+| Field | Value | Role |
+|---|---|---|
+| `deep` | `SonareColor.AccentDeep` `#4A32C8` | Ink on a light pill, wash behind a hub, gradient base |
+| `bright` | `SonareColor.Accent` `#8B7CF6` | Fills, rules |
+| `glow` | `SonareColor.AccentText` `#B4A9FA` | Accent used as text |
+| `dot` (new) | per skill | The only skill identity colour |
+
+Skill dots (violet family, non-text, 3:1 or better on `Canvas`): Hören `#6F72F5`, Schreiben `#8B5CF6`,
+Lesen `#A27BF5`, Sprechen `#B86BF0` (the hidden exam group `#4C7DF0`). `SkillDot(skill, size = 8.dp)` draws one;
+always put the skill name next to it, the dot has no accessibility node. Never use a dot for text or a large
+fill. `SkillAccent.flat(dot)` builds a set from a dot. Gold stays semantic only.
+
+## 6. Editorial primitives (additive; adopt screen by screen)
+
+All live in `ui-components/.../ds/` and take colours, radii and type from the tokens above.
+
+- `EditorialSectionHeader(kicker, title, modifier, action = null, showRule = true)`: violet uppercase
+  kicker over a serif `title2`, optional right-hand action, hairline rule below. Title is a heading. Pair
+  with `EditorialHeaderAction(text, onClick, onClickLabel = null)` (48 dp target). `SonareHairlineRule()`
+  is the bare rule.
+- `EditorialHeroCover(title, modifier, kicker, meta, imageRes, minHeight = 320.dp, shape, onClick,
+  onClickLabel, content)`: photo under `sonareHeroScrim()` or the violet wash (`sonareHeroWash()`) when
+  `imageRes` is null; kicker, `title1`, meta line, optional slot. Pass `shape = RectangleShape` for full
+  bleed. With `onClick` the whole cover is one pressable target. Legibility over a photo comes only from
+  the scrim; verify photos on a device.
+- `SonareCard(modifier, onClick, onClickLabel, level = Raised, contentPadding = 16.dp, isSelected, content)`:
+  tonal surface, 1 dp hairline, 16 dp radius, no shadow. Selected = accent wash + accent border +
+  `selected` semantics.
+- `Modifier.sonareReveal(index)`: staggered entrance, 12 dp rise + fade, 240 ms decelerate, 40 ms per index
+  (capped at 8), once per composition, no loop, layout never moves. Switch off for a subtree with
+  `CompositionLocalProvider(LocalSonareReveal provides false)` (tests, hand-stepped clocks).
+- `Modifier.sonarePressScale(interactionSource, enabled)` and `Modifier.sonarePressable(onClick, enabled,
+  onClickLabel, role, haptics)`: the one press feedback (0.98, 100 ms). Replaces `pressScale` (0.96) and
+  `tactilePressScale` (0.972) in new code.
+- `SonareDropCapText(text, modifier, style = SonareType.readingMd, color, initialColor)` and the pure
+  `sonareDropCapText(text, SpanStyle)` / `dropCapIndex(text)`: a raised initial (2.1x, Instrument Serif),
+  not a wrapped multi-line drop cap (that needs custom layout and a device to verify).

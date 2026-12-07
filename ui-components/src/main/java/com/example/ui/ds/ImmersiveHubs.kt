@@ -65,8 +65,8 @@ import kotlin.math.sin
  * mascot, no gold, amber, ember or orange. Scenes animate slowly (one shared 0..1 clock).
  */
 object HubAccent {
-    /** Coach: calm indigo, guidance. */
-    val Coach = SkillAccent(Color(0xFF3B2FB8), Color(0xFF8B5CF6), Color(0xFFC4B5FD))
+    /** Coach: guidance. Since 7 Dec 2026 every hub uses the single accent (see [SkillAccent]); only the dot differs. */
+    val Coach = SkillAccent.flat(Color(0xFF8B5CF6))
     /** Üben: indigo, focus. */
     val Ueben = SkillAccent.Hoeren
     /** Wortschatz: lilac, growth. */

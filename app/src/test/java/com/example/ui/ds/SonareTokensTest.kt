@@ -107,4 +107,28 @@ class SonareTokensTest {
         assertTrue("captions are never below 12sp", SonareType.caption.fontSize.value >= 12f)
         assertEquals(16.sp, SonareType.uiBody.fontSize)
     }
+
+    @Test
+    fun everySkillAndHubResolvesToTheSingleAccentAndOnlyTheDotDiffers() {
+        val skills = listOf(SkillAccent.Hoeren, SkillAccent.Lesen, SkillAccent.Sprechen, SkillAccent.Schreiben, SkillAccent.Pruefung)
+        val hubs = listOf(
+            HubAccent.Coach, HubAccent.Ueben, HubAccent.Wortschatz, HubAccent.Grammatik,
+            HubAccent.Sprechen, HubAccent.Werkzeuge, HubAccent.Journal
+        )
+        for (a in skills + hubs) {
+            assertEquals(SonareColor.AccentDeep, a.deep)
+            assertEquals(SonareColor.Accent, a.bright)
+            assertEquals(SonareColor.AccentText, a.glow)
+        }
+        val dots = listOf(SkillAccent.Hoeren, SkillAccent.Lesen, SkillAccent.Sprechen, SkillAccent.Schreiben).map { it.dot }
+        assertEquals("the four skill dots must be distinct", 4, dots.toSet().size)
+    }
+
+    @Test
+    fun accentDeepIsReadableAsInkOnAWhitePill() {
+        fun ch(c: Float): Double = if (c <= 0.03928f) c / 12.92 else Math.pow((c + 0.055) / 1.055, 2.4)
+        val c = SonareColor.AccentDeep
+        val l = 0.2126 * ch(c.red) + 0.7152 * ch(c.green) + 0.0722 * ch(c.blue)
+        assertTrue("AccentDeep on white is ${1.05 / (l + 0.05)}:1", 1.05 / (l + 0.05) >= 4.5)
+    }
 }
