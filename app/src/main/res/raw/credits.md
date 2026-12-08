@@ -204,9 +204,6 @@ is recorded in the code comment at that line, not as a licence claim.
 | `photo_speak_munich.jpg` | https://commons.wikimedia.org/wiki/File:Maximilianstra%C3%9Fe_(M%C3%BCnchen),_2006_(01).jpg | Bahnfrend (bearbeitet: Ausschnitt 1684x880 aus dem Original 3008x2000, keine Personen) | CC BY-SA 4.0 (Commons licence field read 30 Nov 2026) | `Foto: Bahnfrend · CC BY-SA 4.0` |
 | `photo_listen_speicherstadt.jpg` | https://commons.wikimedia.org/wiki/File:Hamburg%E2%80%99s_Speicherstadt_at_night.jpg | Frank Schulenburg | CC BY-SA 4.0 (Commons licence field read 30 Nov 2026) | `Foto: Frank Schulenburg · CC BY-SA 4.0` |
 | `photo_write_hall.jpg` | https://commons.wikimedia.org/wiki/File:Schw%C3%A4bisch_Hall_-_Gelbinger_Vorstadt_-_Gelbinger_Gasse_16_-_Fassade_steil.jpg | Roman Eisele | CC BY-SA 4.0 (Commons licence field read 30 Nov 2026) | `Foto: Roman Eisele · CC BY-SA 4.0` |
-| `photo_disc_blackforest.jpg` | https://commons.wikimedia.org/wiki/File:Black_Forest_landscape_national_Parc.jpg | Smilla Heckel | CC BY-SA 4.0 (Commons licence field read 30 Nov 2026) | `Foto: Smilla Heckel · CC BY-SA 4.0` |
-| `photo_disc_quedlinburg.jpg` | https://commons.wikimedia.org/wiki/File:19720423191NR_Quedlinburg_Altstadth%C3%A4user.jpg | Jörg Blobelt | CC BY-SA 4.0 (Commons licence field read 30 Nov 2026) | `Foto: Jörg Blobelt · CC BY-SA 4.0` |
-| `photo_disc_berlin.jpg` | https://commons.wikimedia.org/wiki/File:Berlin-Kreuzberg,_de_K%C3%B6thener_Br%C3%BCcke_IMG_5846_2024-09-08_11.16.jpg | Michielverbeek | CC BY 4.0 (Commons licence field read 30 Nov 2026) | `Foto: Michielverbeek · CC BY 4.0` |
 
 ### 1b. City-pool and hero photographs from Wikimedia Commons (3 Dec 2026, lane N)
 
