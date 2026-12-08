@@ -25,6 +25,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -248,18 +251,32 @@ internal fun ExploreTabRow(
     onSelect: (ExploreTab) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val listState = rememberLazyListState()
+    // Keep the selected tab fully visible, so "Abgeschlossen" never sits half cut off.
+    LaunchedEffect(selected) { listState.animateScrollToItem(selected.ordinal) }
     Column(modifier = modifier.fillMaxWidth()) {
-        LazyRow(
-            modifier = Modifier.fillMaxWidth().selectableGroup().testTag("explore_section_index"),
-            horizontalArrangement = Arrangement.spacedBy(22.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            items(
-                count = ExploreTab.entries.size,
-                key = { index -> "tab:${ExploreTab.entries[index].name}" }
-            ) { index ->
-                val tab = ExploreTab.entries[index]
-                ExploreTabItem(label = tab.label, selected = tab == selected, onClick = { onSelect(tab) })
+        Box(Modifier.fillMaxWidth()) {
+            LazyRow(
+                state = listState,
+                modifier = Modifier.fillMaxWidth().selectableGroup().testTag("explore_section_index"),
+                horizontalArrangement = Arrangement.spacedBy(22.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                items(
+                    count = ExploreTab.entries.size,
+                    key = { index -> "tab:${ExploreTab.entries[index].name}" }
+                ) { index ->
+                    val tab = ExploreTab.entries[index]
+                    ExploreTabItem(label = tab.label, selected = tab == selected, onClick = { onSelect(tab) })
+                }
+            }
+            // Edge fade: tells the reader that more tabs wait to the right.
+            if (listState.canScrollForward) {
+                Box(
+                    Modifier.align(Alignment.CenterEnd).width(36.dp).height(48.dp).background(
+                        Brush.horizontalGradient(listOf(SbeColors.Canvas.copy(alpha = 0f), SbeColors.Canvas))
+                    )
+                )
             }
         }
         Box(Modifier.fillMaxWidth().height(1.dp).background(SbeColors.Hairline))
