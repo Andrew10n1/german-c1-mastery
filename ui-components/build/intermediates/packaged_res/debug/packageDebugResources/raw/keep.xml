@@ -1,3 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools"
-    tools:keep="@drawable/chapter_stage*,@drawable/img_reader_hero_*,@drawable/topic_*,@drawable/img_vibe_eq_cyan,@drawable/img_visual_powertrain_lab,@drawable/img_visual_funino_pitch,@font/*" />

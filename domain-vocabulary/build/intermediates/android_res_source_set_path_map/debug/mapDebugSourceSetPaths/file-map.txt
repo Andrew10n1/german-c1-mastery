@@ -1,8 +1,0 @@
-com.example.domain.vocabulary.domain-vocabulary-pngs-0 /home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/domain-vocabulary/build/generated/res/pngs/debug
-com.example.domain.vocabulary.domain-vocabulary-updated_navigation_xml-1 /home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/domain-vocabulary/build/generated/updated_navigation_xml/debug
-com.example.domain.vocabulary.domain-vocabulary-mergeDebugResources-2 /home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/domain-vocabulary/build/intermediates/incremental/debug/mergeDebugResources/merged.dir
-com.example.domain.vocabulary.domain-vocabulary-mergeDebugResources-3 /home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/domain-vocabulary/build/intermediates/incremental/debug/mergeDebugResources/stripped.dir
-com.example.domain.vocabulary.domain-vocabulary-debug-4 /home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/domain-vocabulary/build/intermediates/merged_res/debug/mergeDebugResources
-com.example.domain.vocabulary.domain-vocabulary-debug-5 /home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/domain-vocabulary/build/intermediates/packaged_res/debug/packageDebugResources
-com.example.domain.vocabulary.domain-vocabulary-debug-6 /home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/domain-vocabulary/src/debug/res
-com.example.domain.vocabulary.domain-vocabulary-main-7 /home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/domain-vocabulary/src/main/res

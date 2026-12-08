@@ -1,8 +1,0 @@
-com.example.uivisuallearning.ui-visual-learning-pngs-0 /home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/ui-visual-learning/build/generated/res/pngs/debug
-com.example.uivisuallearning.ui-visual-learning-updated_navigation_xml-1 /home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/ui-visual-learning/build/generated/updated_navigation_xml/debug
-com.example.uivisuallearning.ui-visual-learning-mergeDebugResources-2 /home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/ui-visual-learning/build/intermediates/incremental/debug/mergeDebugResources/merged.dir
-com.example.uivisuallearning.ui-visual-learning-mergeDebugResources-3 /home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/ui-visual-learning/build/intermediates/incremental/debug/mergeDebugResources/stripped.dir
-com.example.uivisuallearning.ui-visual-learning-debug-4 /home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/ui-visual-learning/build/intermediates/merged_res/debug/mergeDebugResources
-com.example.uivisuallearning.ui-visual-learning-debug-5 /home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/ui-visual-learning/build/intermediates/packaged_res/debug/packageDebugResources
-com.example.uivisuallearning.ui-visual-learning-debug-6 /home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/ui-visual-learning/src/debug/res
-com.example.uivisuallearning.ui-visual-learning-main-7 /home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/ui-visual-learning/src/main/res

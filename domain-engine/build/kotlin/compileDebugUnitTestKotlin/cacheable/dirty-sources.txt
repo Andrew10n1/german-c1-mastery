@@ -1,6 +1,0 @@
-/home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/domain-engine/src/test/java/com/example/domain/engine/ExerciseTypeSelectorTest.kt
-/home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/domain-engine/src/test/java/com/example/domain/engine/FsrsPersonalizerTest.kt
-/home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/domain-engine/src/test/java/com/example/domain/engine/FsrsPersonalizationStatusTest.kt
-/home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/domain-engine/src/test/java/com/example/domain/engine/FsrsPersonalizationStoreTest.kt
-/home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/domain-engine/src/test/java/com/example/domain/engine/ArticleExerciseKindsTest.kt
-/home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/domain-engine/src/test/java/com/example/domain/engine/ShadowingSessionEngineTest.kt
