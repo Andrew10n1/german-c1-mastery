@@ -1195,6 +1195,11 @@ fun ArticleReaderOverlay(
                             seedKey = state.resource.id,
                             onAnswered = onExerciseAnswered
                         )
+                        ArticleWordsSection(
+                            paragraphs = articleParagraphs,
+                            seedKey = state.resource.id,
+                            onLookup = onReaderWordTapped
+                        )
                     }
                 }
             }
