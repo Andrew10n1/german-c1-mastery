@@ -24,6 +24,10 @@ internal object ExploreLevelEstimates {
 
     /** The only wording used on cards; always says "Schätzung". */
     fun labelDe(band: TextLevelEstimator.Band): String = "Niveau (Schätzung): ${band.labelDe}"
+
+    /** Same line plus the learner-relative hint once enough exercises were answered; the "Schätzung" part is always kept. */
+    fun labelDe(band: TextLevelEstimator.Band, hint: com.example.domain.engine.LevelCalibration.Hint?): String =
+        if (hint == null) labelDe(band) else "${labelDe(band)} · ${hint.labelDe}"
 }
 
 /** URL to estimated band for Entdecken cards; empty (the default) shows no level line. Provided by the host screen. */

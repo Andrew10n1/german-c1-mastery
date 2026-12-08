@@ -158,3 +158,8 @@ are under the 40-word minimum, so this needs the fetched article text).
 - On the branch, not merged yet: `70a4b01` video feeds + playback probe (gate running), `HoerbuchRetellScreen`
   (Nacherzählen: rule-based key-word count, no AI, no grade), rule-made exercises under a publisher podcast transcript
   (`PodcastPlayerCard.transcriptExtras`; never under a local KI transcript).
+
+### Level calibration (8 Dec 2026, branch `claude/level-calibration`) - UNVERIFIED, written not compiled
+- `LevelCalibration` (domain-engine) + `LevelCalibrationStore` (prefs file `sonare_level_calibration`, excluded from backup): per-band counters from the article gap exercises only (Fehler-Journal and vocabulary are not read). Hint "für dich: eher leicht / passend / eher schwer" on Entdecken cards only after 15 answered exercises; "Niveau (Schätzung)" always stays.
+- Unverified: compile of all touched files; `LevelCalibrationTest`, `ExploreFitSortTest`; chip `explore_sort_fit` ("Für mich passend") layout next to Filter on a 390dp screen; sort effect on device; counters written under Entdecken-opened and Lesetexte readers; rc_walk strings untouched but the walk has not been run.
+- Not done: podcasts list sort (no cached text there, so no band); hint in the reader header.

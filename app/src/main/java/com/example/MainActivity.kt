@@ -546,13 +546,16 @@ fun GermanC1AppRoot(
                         LaunchedEffect(exploreUiState.report?.resources?.size, exploreUiState.savedResources.size, articleReaderState is com.example.ui.ArticleReaderUiState.Ready) {
                             viewModel.refreshExploreLevels()
                         }
+                        // Own counters from the article exercises; re-read each time the Entdecken destination is entered.
+                        val levelCalibration = remember { com.example.ui.screens.LevelCalibrationStore.load(appContext) }
                         val fieldProfile by viewModel.personalisationProfile.collectAsStateWithLifecycle()
                         val fieldTrack = com.example.domain.model.ContextTrack.fromId(
                             fieldProfile.fieldFor(0)?.contextTrackIds?.firstOrNull()
                         )
                         androidx.compose.runtime.CompositionLocalProvider(
                             com.example.ui.screens.LocalFieldContextTrack provides fieldTrack,
-                            com.example.ui.screens.LocalExploreLevels provides exploreLevels
+                            com.example.ui.screens.LocalExploreLevels provides exploreLevels,
+                            com.example.ui.screens.LocalLevelCalibration provides levelCalibration
                         ) {
                         ExploreScreen(
                             state = exploreUiState,

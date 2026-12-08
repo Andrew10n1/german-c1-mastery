@@ -180,7 +180,10 @@ internal fun ExploreFeedCard(
             if (levelBand != null) {
                 Spacer(Modifier.height(4.dp))
                 Text(
-                    text = ExploreLevelEstimates.labelDe(levelBand),
+                    text = ExploreLevelEstimates.labelDe(
+                        levelBand,
+                        com.example.domain.engine.LevelCalibration.hint(LocalLevelCalibration.current, levelBand)
+                    ),
                     style = DaylightLabel,
                     color = SbeColors.TextSecondary,
                     maxLines = 1,
