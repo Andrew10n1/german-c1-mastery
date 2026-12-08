@@ -304,6 +304,13 @@ def walk_text_exercises(prefix):
     if not any(l.startswith('✓') for l in labs):
         fails.append('%s exercises: no ✓ solution mark after answering' % prefix)
     if not any(l.strip() in ('Weiter', 'Fertig') for l in labs):
+        # The next-step button sits below the solution sentence, often under the dock: scroll and look again.
+        for k in range(3):
+            sh('adb shell input swipe 540 1700 540 900 300', 20); time.sleep(1.5)
+            xml = dump('%s_ex_answered_sw%d' % (prefix, k)); labs = labels(xml)
+            if any(l.strip() in ('Weiter', 'Fertig') for l in labs):
+                break
+    if not any(l.strip() in ('Weiter', 'Fertig') for l in labs):
         fails.append('%s exercises: no Weiter/Fertig after answering' % prefix)
     else:
         passes.append('%s exercises answered' % prefix)
