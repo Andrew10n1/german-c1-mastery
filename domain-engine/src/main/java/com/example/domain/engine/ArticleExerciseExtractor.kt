@@ -36,7 +36,7 @@ object ArticleExerciseExtractor {
     private const val GAP_MAX_RANK = 8_000
     private const val RARE_MIN_RANK = 6_000
 
-    internal fun sentences(paragraphs: List<String>): List<String> =
+    fun sentences(paragraphs: List<String>): List<String> =
         paragraphs.filterNot { it.startsWith("## ") }
             .flatMap { SENTENCE_SPLIT.split(it.trim()) }
             .map { it.trim() }
