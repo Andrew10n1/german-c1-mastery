@@ -10,7 +10,9 @@ data class PodcastFeedSpec(
     val companionUrl: String? = null,
     val accessNoteDe: String? = null,
     /** Topic and format tags (WISSEN, POLITIK, FEATURE, ...), used by [PodcastFeedPicker]. Empty for the hand-picked base feeds. */
-    val tags: Set<String> = emptySet()
+    val tags: Set<String> = emptySet(),
+    /** Video feed (8 Dec 2026): episodes carry a direct video file ([PodcastEpisodeItem.videoUrl]) and may have no audio enclosure. */
+    val video: Boolean = false
 )
 
 /**

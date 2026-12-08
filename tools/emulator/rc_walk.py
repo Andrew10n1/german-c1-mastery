@@ -126,7 +126,7 @@ def walk_tabs(prefix):
 # 7 Dec 2026 (UX audit slice A5): 'Wiederholung' and 'Vokabelkarten' opened the same route, so Studio now has
 # ONE tile 'Vokabelkarten' (detail: "N Karten fällig · M gesammelt") and the new tile 'Nachsprechen'
 # (opens the real-voice shadowing round). 'Aussprache' now reads "Wörter anhören, IPA lesen".
-TILES = ['Fortschritt', 'Aussprache', 'Nachsprechen', 'Hörbuch', 'Originaltexte', 'Schreibaufgaben', 'Lehrwerk', 'Vokabelkarten']
+TILES = ['Fortschritt', 'Aussprache', 'Nachsprechen', 'Hörbuch', 'Originaltexte', 'Schreibaufgaben', 'Lehrwerk', 'Vokabelkarten', 'Podcasts']
 def open_studio():
     xml = dump('tmp_dock')
     return tap(xml, ['Studio'], exact=True, ymin=1800)
@@ -151,6 +151,7 @@ TILE_NEEDLES = {
     'Hörbuch': ['Echte Stimmen, echter Text'],
     'Originaltexte': ['Echte Autoren, kein Lehrbuch'],
     'Schreibaufgaben': ['Textsorten üben'],
+    'Podcasts': ['Nachrichtenvideos'],
 }
 def open_tile(prefix, tile):
     needles = TILE_NEEDLES.get(tile, [tile])
@@ -281,6 +282,88 @@ def walk_text_exercises(prefix):
         passes.append('%s exercises answered' % prefix)
     check('%s exercises' % prefix)
 
+# Playback probe (8 Dec 2026): real decode on the emulator for one publisher MP4 (video feed) and one Commons WebM
+# (catalogue video). Evidence = the player clock "m:ss / m:ss" moves off 0:00 after Abspielen. Online walk only;
+# offline the Podcasts screen must just open without a crash.
+CLOCK = re.compile(r'^(\d+):(\d\d) / (\d+):(\d\d)$')
+def video_clock_secs(prefix, name):
+    # Controls auto-hide while playing: tap the stage first so the clock is on screen.
+    xml = dump('%s_%s_pre' % (prefix, name))
+    tap(xml, ['Videoplayer:'], ymin=200); time.sleep(1)
+    xml = dump('%s_%s' % (prefix, name))
+    shot('%s_%s' % (prefix, name))
+    for l in labels(xml):
+        m = CLOCK.match(l.strip())
+        if m:
+            return int(m.group(1)) * 60 + int(m.group(2)), l.strip()
+    return None, ' | '.join(l[:40] for l in labels(xml))[:300]
+def play_and_check(prefix, what):
+    xml = dump('%s_%s_player' % (prefix, what))
+    if not tap(xml, ['Abspielen'], exact=True, ymin=200):
+        # Controls may be hidden behind the poster: tap the stage, then look again.
+        tap(xml, ['Videoplayer:'], ymin=200); time.sleep(1)
+        xml = dump('%s_%s_player2' % (prefix, what))
+        if not tap(xml, ['Abspielen'], exact=True, ymin=200):
+            fails.append('%s %s: no Abspielen control on the video player' % (prefix, what)); return
+    time.sleep(15)
+    secs, raw = video_clock_secs(prefix, what + '_playing')
+    L('%s clock: %s' % (what, raw))
+    if secs is None:
+        fails.append('%s %s: player clock not readable after play; labels: %s' % (prefix, what, raw))
+    elif secs == 0:
+        fails.append('%s %s: clock stayed at 0:00 after 15 s (video not decoding?): %s' % (prefix, what, raw))
+    else:
+        passes.append('%s %s plays (%s)' % (prefix, what, raw))
+    check('%s %s playback' % (prefix, what))
+
+def walk_podcasts(prefix):
+    xml = dump('%s_pod_list' % prefix)
+    L('podcasts list labels: ' + ' | '.join(l[:40] for l in labels(xml))[:700])
+    blank_check('%s podcasts' % prefix, xml)
+    if prefix != 'rc_a':
+        return
+    # 1. Feed MP4: the video feed card, then the newest episode.
+    found = False
+    for k in range(6):
+        if tap(xml, ['tagesschau in 100 Sekunden'], ymin=300):
+            found = True; break
+        sh('adb shell input swipe 540 1700 540 900 400', 20); time.sleep(2)
+        xml = dump('%s_pod_list_%d' % (prefix, k))
+    if not found:
+        fails.append('%s podcasts: video feed card "tagesschau in 100 Sekunden" not found' % prefix)
+    else:
+        time.sleep(12)
+        xml = dump('%s_vfeed' % prefix)
+        shot('%s_vfeed' % prefix)
+        labs = labels(xml)
+        L('video feed labels: ' + ' | '.join(l[:40] for l in labs)[:600])
+        if any('nicht laden' in l for l in labs):
+            fails.append('%s video feed: episode list failed to load (online)' % prefix)
+        else:
+            title_y = max([y for l, x, y in nodes(xml) if l.strip() == 'tagesschau in 100 Sekunden'] or [300])
+            cards = [c for c in clickables(xml, ymin=title_y + 40, min_h=120)]
+            if not cards:
+                fails.append('%s video feed: no episode card' % prefix)
+            else:
+                x, y, h = cards[0]
+                sh('adb shell input tap %d %d' % (x, y), 20); time.sleep(5)
+                sh('adb shell input swipe 540 1500 540 1000 300', 20); time.sleep(2)
+                play_and_check(prefix, 'feed_mp4')
+        sh('adb shell input keyevent 4', 20); time.sleep(3)
+    # 2. Commons WebM: a catalogue entry marked "Video in der App".
+    xml = dump('%s_pod_list_b' % prefix)
+    found = False
+    for k in range(12):
+        if tap(xml, ['Video in der App'], ymin=300):
+            found = True; break
+        sh('adb shell input swipe 540 1800 540 700 400', 20); time.sleep(2)
+        xml = dump('%s_pod_list_b%d' % (prefix, k))
+    if not found:
+        fails.append('%s podcasts: no catalogue entry "Video in der App" found' % prefix); return
+    time.sleep(6)
+    play_and_check(prefix, 'commons_webm')
+    sh('adb shell input keyevent 4', 20); time.sleep(3)
+
 def walk_exams(prefix):
     for tile in TILES:
         if not open_tile(prefix, tile):
@@ -300,6 +383,8 @@ def walk_exams(prefix):
             walk_hoerbuch(prefix)
         if tile == 'Originaltexte':
             walk_lesetexte(prefix)
+        if tile == 'Podcasts':
+            walk_podcasts(prefix)
         if tile == 'Prüfung':
             xml = dump('%s_exam_hub' % prefix)
             L('exam hub labels: ' + ' | '.join(l[:40] for l in labels(xml))[:900])

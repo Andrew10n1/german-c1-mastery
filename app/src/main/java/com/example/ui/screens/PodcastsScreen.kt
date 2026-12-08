@@ -112,6 +112,10 @@ fun PodcastsScreen(
     initialEntryId: String? = null,
     online: Boolean? = null,
     asrAvailable: Boolean? = null,
+    /** Live video feeds (direct MP4 from the publisher); tests pass an empty list or fixtures. */
+    videoFeeds: List<com.example.audio.PodcastFeedSpec> = emptyList(),
+    /** Test seam: episodes for a video feed instead of a network fetch. */
+    videoEpisodes: (suspend (com.example.audio.PodcastFeedSpec) -> Result<List<PodcastEpisodeItem>>)? = null,
     previewTranscript: PublishedTranscript? = null,
     player: (@Composable (PodcastCatalogueEntry, PodcastEpisodeItem, Boolean) -> Unit)? = null,
     modifier: Modifier = Modifier
@@ -138,20 +142,30 @@ fun PodcastsScreen(
         }
     }
     var selectedId by rememberSaveable { mutableStateOf(initialEntryId) }
+    var videoFeedId by rememberSaveable { mutableStateOf<String?>(null) }
     val ready = state as? PodcastsLoad.Ready
     val selected = ready?.catalogue?.entry(selectedId.orEmpty())
+    val videoFeed = videoFeeds.firstOrNull { it.id == videoFeedId }
 
     // System back steps from a detail view into the list before the screen is left.
-    BackHandler(enabled = selected != null) { selectedId = null }
+    BackHandler(enabled = selected != null || videoFeed != null) { selectedId = null; videoFeedId = null }
 
     Box(modifier.fillMaxSize().background(SbeColors.Canvas).testTag("podcasts")) {
         Column(Modifier.fillMaxSize().statusBarsPadding()) {
             PodcastsTopBar(
-                kicker = "Podcasts",
-                onBack = { if (selected != null) selectedId = null else onBack() },
-                backLabel = if (selected != null) "Zurück zur Liste" else "Zurück"
+                kicker = if (videoFeed != null) "Video" else "Podcasts",
+                onBack = {
+                    when {
+                        videoFeed != null -> videoFeedId = null
+                        selected != null -> selectedId = null
+                        else -> onBack()
+                    }
+                },
+                backLabel = if (selected != null || videoFeed != null) "Zurück zur Liste" else "Zurück"
             )
-            when (val s = state) {
+            if (videoFeed != null) {
+                VideoFeedDetail(videoFeed, online = liveOnline, episodesSource = videoEpisodes, modifier = Modifier.weight(1f))
+            } else when (val s = state) {
                 PodcastsLoad.Loading -> StateBlock(
                     StateBlockVariant.Loading, Modifier.weight(1f), label = "Podcasts werden geladen …",
                     skeleton = true, tag = "podcasts_loading"
@@ -176,7 +190,10 @@ fun PodcastsScreen(
                     )
                     else -> PodcastList(
                         catalogue = s.catalogue, online = liveOnline,
-                        onOpen = { selectedId = it.id }, modifier = Modifier.weight(1f)
+                        onOpen = { selectedId = it.id },
+                        videoFeeds = videoFeeds,
+                        onOpenVideoFeed = { videoFeedId = it.id },
+                        modifier = Modifier.weight(1f)
                     )
                 }
             }
@@ -295,6 +312,8 @@ private fun PodcastList(
     catalogue: PodcastCatalogue,
     online: Boolean,
     onOpen: (PodcastCatalogueEntry) -> Unit,
+    videoFeeds: List<com.example.audio.PodcastFeedSpec> = emptyList(),
+    onOpenVideoFeed: (com.example.audio.PodcastFeedSpec) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val rows = remember(catalogue) {
@@ -325,6 +344,21 @@ private fun PodcastList(
                         )
                     }
                 }
+            }
+            if (videoFeeds.isNotEmpty()) {
+                item(key = "video_feeds_head") {
+                    Column(Modifier.fillMaxWidth().padding(top = 20.dp).testTag("video_feeds_head")) {
+                        SbeKicker("Video")
+                        Spacer(Modifier.height(4.dp))
+                        SbeTitle(text = "Sendungen im Bild", size = 28.sp, maxLines = 2)
+                        Spacer(Modifier.height(6.dp))
+                        PodBody(
+                            "Aktuelle Folgen direkt vom Sender, als Videodatei in der App. Die Liste lädt beim Öffnen.",
+                            color = SbeColors.TextSecondary, size = 14.sp
+                        )
+                    }
+                }
+                items(videoFeeds, key = { "vf_${it.id}" }) { f -> VideoFeedCard(f, onClick = { onOpenVideoFeed(f) }) }
             }
             items(rows, key = { row ->
                 when (row) {
@@ -745,5 +779,134 @@ private fun OfflineNotice(text: String, tag: String) {
     ) {
         Icon(Icons.Rounded.Info, contentDescription = "Offline", tint = SbeColors.AccentText, modifier = Modifier.size(20.dp))
         PodBody(text, color = SbeColors.TextSecondary, size = 14.sp, modifier = Modifier.weight(1f))
+    }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Video feeds (8 Dec 2026): publisher RSS with direct MP4 files, played in the app's video player
+// ---------------------------------------------------------------------------------------------
+
+@Composable
+private fun VideoFeedCard(feed: com.example.audio.PodcastFeedSpec, onClick: () -> Unit) {
+    val shape = RoundedCornerShape(16.dp)
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 72.dp)
+            .sbePress(onClick = onClick, onClickLabel = "Folgen anzeigen")
+            .testTag("video_feed_${feed.id}")
+            .clip(shape)
+            .background(SbeColors.Surface1)
+            .border(1.dp, SbeColors.Hairline, shape)
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp)
+    ) {
+        Text(feed.name, style = com.example.ui.ds.daylightSerif(22.sp), color = SbeColors.TextPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        PodBody(feed.categoryDe, color = SbeColors.TextSecondary, size = 13.sp)
+    }
+}
+
+private sealed interface VideoFeedLoad {
+    data object Loading : VideoFeedLoad
+    data object Failed : VideoFeedLoad
+    data class Ready(val episodes: List<PodcastEpisodeItem>) : VideoFeedLoad
+}
+
+@Composable
+private fun VideoFeedDetail(
+    feed: com.example.audio.PodcastFeedSpec,
+    online: Boolean,
+    episodesSource: (suspend (com.example.audio.PodcastFeedSpec) -> Result<List<PodcastEpisodeItem>>)?,
+    modifier: Modifier = Modifier
+) {
+    val context = LocalContext.current
+    val uri = LocalUriHandler.current
+    var tick by rememberSaveable(feed.id) { mutableIntStateOf(0) }
+    val load by produceState<VideoFeedLoad>(VideoFeedLoad.Loading, feed.id, tick) {
+        value = VideoFeedLoad.Loading
+        val result = episodesSource?.invoke(feed) ?: com.example.audio.PodcastRssClient.fetchFeed(context, feed)
+        value = result.fold(
+            onSuccess = { list -> VideoFeedLoad.Ready(list.filter { it.videoUrl != null }) },
+            onFailure = { VideoFeedLoad.Failed }
+        )
+    }
+    var playing by rememberSaveable(feed.id) { mutableStateOf<String?>(null) }
+    // StateBlock scrolls on its own, so loading and error states sit outside the scrolling column.
+    when (val l = load) {
+        VideoFeedLoad.Loading -> {
+            StateBlock(StateBlockVariant.Loading, modifier, label = "Folgen werden geladen …", tag = "video_feed_loading")
+            return
+        }
+        VideoFeedLoad.Failed -> {
+            StateBlock(
+                StateBlockVariant.Error, modifier,
+                title = "Die Folgen lassen sich gerade nicht laden",
+                body = if (online) "Der Sender hat nicht geantwortet. Versuch es noch einmal." else "Du bist offline. Für die Folgen und das Video brauchst du eine Internetverbindung.",
+                onRetry = { tick++ }, tag = "video_feed_error"
+            )
+            return
+        }
+        is VideoFeedLoad.Ready -> VideoFeedEpisodes(feed, l.episodes, online, playing, { playing = it }, { uri.openSafely(feed.websiteUrl) }, modifier)
+    }
+}
+
+@Composable
+private fun VideoFeedEpisodes(
+    feed: com.example.audio.PodcastFeedSpec,
+    episodes: List<PodcastEpisodeItem>,
+    online: Boolean,
+    playing: String?,
+    onPlaying: (String?) -> Unit,
+    onOpenWebsite: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Box(modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+        Column(
+            modifier = Modifier
+                .widthIn(max = 620.dp)
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 20.dp)
+                .padding(top = 8.dp, bottom = 120.dp)
+                .testTag("video_feed_detail_${feed.id}"),
+            verticalArrangement = Arrangement.spacedBy(14.dp)
+        ) {
+            SbeKicker(feed.categoryDe)
+            SbeTitle(text = feed.name, size = 32.sp, maxLines = 3)
+            if (!online) {
+                OfflineNotice("Für das Video brauchst du eine Internetverbindung.", tag = "video_feed_offline")
+            }
+            if (episodes.isEmpty()) {
+                PodBody("In diesem Feed ist gerade keine Videodatei, die die App abspielen darf.", color = SbeColors.TextSecondary)
+            }
+            episodes.forEach { ep ->
+                val isPlaying = playing == ep.videoUrl
+                val shape = RoundedCornerShape(16.dp)
+                Column(
+                    Modifier.fillMaxWidth()
+                        .sbePress(onClick = { onPlaying(if (isPlaying) null else ep.videoUrl) }, onClickLabel = if (isPlaying) "Video schließen" else "Video abspielen")
+                        .testTag("video_episode_${ep.videoUrl.hashCode().toUInt()}")
+                        .clip(shape).background(SbeColors.Surface1).border(1.dp, SbeColors.Hairline, shape).padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Text(ep.title, style = com.example.ui.ds.daylightSerif(20.sp), color = SbeColors.TextPrimary, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                    val meta = listOf(ep.pubDate, ep.durationLabel.takeIf { it != "—" }.orEmpty()).filter { it.isNotBlank() }.joinToString(" · ")
+                    if (meta.isNotEmpty()) PodBody(meta, color = SbeColors.TextSecondary, size = 13.sp)
+                    if (ep.summaryDe.isNotBlank()) PodBody(ep.summaryDe, color = SbeColors.TextSecondary, size = 14.sp)
+                }
+                if (isPlaying) {
+                    com.example.ui.components.VideoLearningPlayer(
+                        resourceUrl = ep.sourceUrl ?: feed.websiteUrl,
+                        title = ep.title,
+                        directVideoUrl = ep.videoUrl,
+                        showSourcePill = false,
+                        showOpenLink = false,
+                        modifier = Modifier.fillMaxWidth().testTag("video_feed_player")
+                    )
+                }
+            }
+            PodBody("Die Videos kommen beim Abspielen direkt vom Sender; nichts davon ist in der App gespeichert.", color = SbeColors.TextTertiary, size = 13.sp)
+            AppButton(text = "Seite des Senders öffnen", onClick = onOpenWebsite, style = AppButtonStyle.Tertiary, tag = "video_feed_website")
+        }
     }
 }

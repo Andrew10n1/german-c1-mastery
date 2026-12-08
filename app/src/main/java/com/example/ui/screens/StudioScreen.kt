@@ -145,7 +145,7 @@ internal fun studioGroups(dueReviews: Int, savedWords: Int, examEnabled: Boolean
                 ),
                 // 8 Dec 2026: curated free podcasts. The detail line avoids every rc_walk.py tile needle.
                 StudioTileSpec(
-                    "studio_tool_podcasts", "Podcasts", "Gespräche, frei lizenziert", Icons.Rounded.GraphicEq,
+                    "studio_tool_podcasts", "Podcasts", "Gespräche und Nachrichtenvideos", Icons.Rounded.GraphicEq,
                     skill = SbeSkill.HOEREN
                 ),
                 StudioTileSpec(

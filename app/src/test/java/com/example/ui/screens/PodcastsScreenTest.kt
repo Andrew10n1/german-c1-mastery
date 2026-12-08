@@ -229,3 +229,53 @@ class PodcastsScreenTest {
         assertFalse(podcastCanOfferAsr(c.entry("p1")!!))
     }
 }
+
+/** Video feeds (8 Dec 2026): a card per feed, the episode list from the feed, a tap opens the in-app video player. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35], qualifiers = "w411dp-h891dp-xxhdpi")
+class PodcastsVideoFeedsTest {
+    @get:Rule
+    val compose = createAndroidComposeRule<ComponentActivity>()
+
+    private val feed = com.example.audio.PodcastFeedSpec(
+        id = "video_test", name = "Testnachrichten", categoryDe = "Nachrichten · Testsender",
+        rssUrl = "https://example.org/feed.xml", websiteUrl = "https://example.org", video = true
+    )
+    private val episode = PodcastEpisodeItem(
+        feedId = "video_test", sourceName = "Testnachrichten", title = "Sendung vom Montag", audioUrl = "",
+        pubDate = "Mon, 07 Dec 2026", durationLabel = "—", summaryDe = "Die Themen des Tages.",
+        videoUrl = "https://tagesschau-progressive.ard-mcdn.de/video/a.mp4"
+    )
+
+    private fun show(result: Result<List<PodcastEpisodeItem>>) {
+        compose.setContent {
+            GermanC1Theme {
+                PodcastsScreen(
+                    onBack = {}, catalogue = PodcastCatalogueLoader.parse(JSONObject("""{"shows":[{"id":"s1","title":"Testsendung","publisher":"Testverlag","websiteUrl":"https://example.org/","noteDe":""}],"entries":[{"id":"p1","showId":"s1","title":"x","publisher":"y","language":"de","verification":"needs_verification","verificationNoteDe":"n","attributionDe":"a","mediaKind":"page","pageUrl":"https://example.org/s","transcript":"keins"}]}""")),
+                    online = true, videoFeeds = listOf(feed), videoEpisodes = { result }
+                )
+            }
+        }
+        compose.waitForIdle()
+    }
+
+    @Test fun feedCardOpensEpisodesAndTheirPlayer() {
+        show(Result.success(listOf(episode)))
+        compose.onNodeWithTag("video_feeds_head").assertExists()
+        compose.onNodeWithTag("video_feed_video_test").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("video_feed_detail_video_test").assertExists()
+        compose.onNodeWithText("Sendung vom Montag").assertExists()
+        compose.onAllNodesWithTag("video_feed_player").assertCountEquals(0)
+        compose.onNodeWithText("Sendung vom Montag").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("video_feed_player").assertExists()
+    }
+
+    @Test fun failedFetchShowsRetry() {
+        show(Result.failure(IllegalStateException("offline")))
+        compose.onNodeWithTag("video_feed_video_test").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("video_feed_error").assertExists()
+    }
+}

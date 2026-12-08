@@ -75,8 +75,17 @@ object PodcastRssClient {
         context: Context,
         feedId: String,
         forceRefresh: Boolean = false
+    ): Result<List<PodcastEpisodeItem>> {
+        val feed = feedForId(feedId) ?: return Result.failure(IllegalArgumentException("Unbekannte Podcastquelle: $feedId. Es wird keine andere Sendung ersatzweise abgespielt."))
+        return fetchFeed(context, feed, forceRefresh)
+    }
+
+    /** Fetch a feed that is not in [PodcastFeedCatalog], e.g. a [VideoFeedLibrary] video feed. Same limits and cache as [fetchEpisodes]. */
+    suspend fun fetchFeed(
+        context: Context,
+        feed: PodcastFeedSpec,
+        forceRefresh: Boolean = false
     ): Result<List<PodcastEpisodeItem>> = withContext(Dispatchers.IO) {
-        val feed = feedForId(feedId) ?: return@withContext Result.failure(IllegalArgumentException("Unbekannte Podcastquelle: $feedId. Es wird keine andere Sendung ersatzweise abgespielt."))
         val cacheDir = File(context.cacheDir, "rss_feeds").apply { mkdirs() }
         val cacheFile = File(cacheDir, "${feed.id}.xml")
         val maxAgeMs = 6L * 3_600_000L
@@ -186,6 +195,7 @@ object PodcastRssClient {
         var transcriptMimeType: String? = null
         var feedArtworkUrl: String? = null
         var episodeArtworkUrl: String? = null
+        var videoUrl: String? = null
         var insideChannelImage = false
 
         var eventType = parser.eventType
@@ -205,6 +215,7 @@ object PodcastRssClient {
                         transcriptUrl = null
                         transcriptMimeType = null
                         episodeArtworkUrl = null
+                        videoUrl = null
                     } else if (tag == "itunes:image" || tag == "podcast:image") {
                         val image = validHttpsUrl(parser.getAttributeValue(null, "href").orEmpty())
                         if (insideItem) episodeArtworkUrl = image else feedArtworkUrl = image
@@ -234,6 +245,13 @@ object PodcastRssClient {
                         if (validHttpsUrl(encUrl) != null && (encType.contains("audio", true) || isAudioPath)) {
                             audioUrl = validHttpsUrl(encUrl).orEmpty()
                         }
+                        // Video feeds (8 Dec 2026): a video enclosure on a permitted media host is kept as the episode's video.
+                        val isVideoPath = encPath.endsWith(".mp4") || encPath.endsWith(".m4v")
+                        if (feed.video && videoUrl == null && (encType.startsWith("video/", true) || isVideoPath) &&
+                            com.example.domain.engine.VideoSourcePolicy.isPermittedDirectMedia(encUrl.trim()) && validHttpsUrl(encUrl) != null
+                        ) {
+                            videoUrl = validHttpsUrl(encUrl)
+                        }
                     }
                 }
                 XmlPullParser.TEXT, XmlPullParser.CDSECT -> {
@@ -256,7 +274,7 @@ object PodcastRssClient {
                     val tag = parser.name.lowercase()
                     if (tag == "item" && insideItem) {
                         insideItem = false
-                        if (title.isNotBlank() && audioUrl.isNotBlank()) {
+                        if (title.isNotBlank() && (audioUrl.isNotBlank() || (feed.video && videoUrl != null))) {
                             val cleanDesc = description
                                 .replace(Regex("<[^>]*>"), " ")
                                 .replace(Regex("\\s+"), " ")
@@ -275,7 +293,8 @@ object PodcastRssClient {
                                 sourceUrl = validHttpsUrl(sourceUrl),
                                 transcriptUrl = transcriptUrl,
                                 transcriptMimeType = transcriptMimeType,
-                                artworkUrl = episodeArtworkUrl ?: feedArtworkUrl
+                                artworkUrl = episodeArtworkUrl ?: feedArtworkUrl,
+                                videoUrl = videoUrl
                             )
                         }
                     } else if (tag == "image") {

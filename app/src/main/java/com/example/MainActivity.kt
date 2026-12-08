@@ -1080,7 +1080,8 @@ fun GermanC1AppRoot(
                             onSaveTappedWord = viewModel::saveTappedWord,
                             onDismissWordSheet = viewModel::dismissWordLookup,
                             onTranslateSentence = viewModel::translateActiveSentence,
-                            onSpeakWord = viewModel::speakGermanWord
+                            onSpeakWord = viewModel::speakGermanWord,
+                            videoFeeds = com.example.audio.VideoFeedLibrary.feeds
                         )
                     }
 

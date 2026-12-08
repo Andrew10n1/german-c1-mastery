@@ -12,5 +12,7 @@ data class PodcastEpisodeItem(
     val transcriptUrl: String? = null,
     val transcriptMimeType: String? = null,
     /** Publisher artwork from RSS/iTunes metadata, validated as public HTTPS. */
-    val artworkUrl: String? = null
+    val artworkUrl: String? = null,
+    /** Direct video file from a video feed's `<enclosure type="video/…">`, only on a host [com.example.domain.engine.VideoSourcePolicy] permits. */
+    val videoUrl: String? = null
 )
