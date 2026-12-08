@@ -158,3 +158,28 @@ are under the 40-word minimum, so this needs the fetched article text).
 - On the branch, not merged yet: `70a4b01` video feeds + playback probe (gate running), `HoerbuchRetellScreen`
   (Nacherzählen: rule-based key-word count, no AI, no grade), rule-made exercises under a publisher podcast transcript
   (`PodcastPlayerCard.transcriptExtras`; never under a local KI transcript).
+
+## 8 Dec 2026: real media in the daily session (branch `claude/session-real-media-wire`), UNVERIFIED list
+
+What was built (read from source, nothing compiled or run): the video route of `docs/instinct/2026-12-08-session-real-media-design.md`
+(branch `claude/session-real-media`). On listening-focus days (Tue, Sat; `WeeklyRhythm`) the existing "Authentisches Hören" beat can carry a
+collapsed "Originalvideo" card: a direct publisher MP4 from `VideoFeedLibrary`, kept only if `VideoSourcePolicy.isPermittedDirectMedia`.
+No new `DailyBeatType`, beat id, title or count changes; `DailySessionBeat.realVideo` is nullable (default null). Pool: `LiveVideoPool`
+(domain-engine), filled by `MainViewModel.warmLiveVideoPool()` (one video feed per day via `PodcastRssClient.fetchFeed`, 6 h disk cache);
+offline or on any error the pool stays empty and the session is exactly as before. Not done: Hörbuch and Originaltexte in the session
+(still blocked on the owner's probe-type decision in the design note, section C); they stay in Studio.
+
+Unverified, with what would verify each:
+1. Compiles: `./gradlew :app:compilePersonalDebugKotlin`. Risks: `RealVideoAttachment` import in `LiveVideoPool` (same module, other package),
+   `DsGhostAction` resolving to the ui-components one in `VisualSessionBeat.kt`, `PodcastRssClient.fetchFeed(getApplication(), feed)` types.
+2. Unit: `:app:testPersonalDebugUnitTest --tests 'com.example.data.resource.LiveVideoPoolTest' --tests 'com.example.ui.screens.RealVideoAttachmentCardTest'`.
+   No optimizer-level test was written (fixtures too heavy to write blind): that `buildOptimalStint(realVideo = X)` stamps X on the listening beat
+   and nothing else is unproven. Existing session tests should be unchanged because `realVideo` defaults to null; confirm
+   `SessionJourneyAuditTest`, `SevenPhaseJourneyTest`, `SourceConnectedSessionIntegrationTest`, `AuthenticContentSessionLoopTest`.
+3. Emulator, online, on a Tuesday/Saturday (or clock set): Heute > session reaches "Authentisches Hören", card "Originalvideo einblenden" shows with
+   "Quelle: ...", tap plays in `VideoLearningPlayer`, "Weiter zum nächsten Schritt" still works afterwards.
+4. Emulator, wifi off after a cold start with no feed cache: no card, beat unchanged, session completes.
+5. `rc_walk.py`: only a NOTE was added ("Originalvideo offered"); the walk never taps it, so Weiter/Prüfung starten flows are untouched.
+   Whether the first-launch race matters (session built before the warm-up finishes, so day-one has no video) is unobserved.
+6. Whether the video counts as listening evidence: it does not (no comprehension check); the audio mission's probes are unchanged.
+7. Wikimedia/Commons catalogue videos and ZDF embed pages are not in this pool (direct feed MP4s only).

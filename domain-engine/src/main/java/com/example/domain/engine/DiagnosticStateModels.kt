@@ -307,7 +307,21 @@ data class DailySessionBeat(
      * into StintSequenceOptimizer.buildOptimalStint) sets it on one
      * SPONTANEOUS_SPEAKING candidate per session.
      */
-    val discussionTopic: DiscussionTopic? = null
+    val discussionTopic: DiscussionTopic? = null,
+    /**
+     * Real publisher video attached to a listening beat (8 Dec 2026). Null = no video today (offline, empty
+     * pool, or not a listening day). Never changes beat count, order or id.
+     */
+    val realVideo: RealVideoAttachment? = null
+)
+
+/** A publisher video file (permitted direct media only) offered next to a listening beat; credit is always shown. */
+data class RealVideoAttachment(
+    val id: String,
+    val title: String,
+    val sourceName: String,
+    val pageUrl: String,
+    val videoUrl: String
 )
 
 data class MasterControlState(

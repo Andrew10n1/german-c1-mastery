@@ -1,0 +1,60 @@
+package com.example.data.resource
+
+import com.example.domain.engine.RealVideoAttachment
+import com.example.domain.engine.VideoSourcePolicy
+import com.example.domain.model.C1SkillDomain
+
+/**
+ * In-memory pool of publisher video episodes from the video feeds (8 Dec 2026).
+ *
+ * Filled by a startup warm-up after a successful feed fetch (same shape as [LiveResourcePool]); the daily plan only
+ * READS it, so building the Tagesplan never waits on the network. Empty offline / on first launch: then
+ * [attachmentFor] is null and the listening beat is exactly what it was before. Only direct files that
+ * [VideoSourcePolicy.isPermittedDirectMedia] allows are kept, so nothing here can bypass the source policy.
+ */
+object LiveVideoPool {
+
+    @Volatile
+    private var items: List<RealVideoAttachment> = emptyList()
+
+    /** Keeps permitted direct media only; an update with no usable item leaves the previous pool untouched. */
+    fun update(candidates: List<RealVideoAttachment>) {
+        val usable = candidates.filter {
+            it.title.isNotBlank() && it.sourceName.isNotBlank() && VideoSourcePolicy.isPermittedDirectMedia(it.videoUrl)
+        }.distinctBy { it.videoUrl }
+        if (usable.isNotEmpty()) items = usable
+    }
+
+    /** Newest [limit] episodes of a video feed that carry a direct file; [feedPageUrl] is the source link when an episode has none. */
+    fun updateFromEpisodes(episodes: List<com.example.audio.PodcastEpisodeItem>, feedPageUrl: String, limit: Int = 3) {
+        update(
+            episodes.filter { it.videoUrl != null }.take(limit).map {
+                RealVideoAttachment(
+                    id = "${it.feedId}:${it.videoUrl.hashCode().toUInt()}",
+                    title = it.title,
+                    sourceName = it.sourceName,
+                    pageUrl = it.sourceUrl ?: feedPageUrl,
+                    videoUrl = it.videoUrl.orEmpty()
+                )
+            }
+        )
+    }
+
+    fun snapshot(): List<RealVideoAttachment> = items.toList()
+
+    /** Test hook and offline reset. */
+    fun clear() {
+        items = emptyList()
+    }
+
+    /**
+     * The day's video, or null. Offered only on days whose weekly focus includes LISTENING (Tuesday, Saturday), so a
+     * session carries at most one real-media attachment and only where it serves the day's skill.
+     */
+    fun attachmentFor(focusSkills: Set<C1SkillDomain>, rotation: Int): RealVideoAttachment? {
+        if (C1SkillDomain.LISTENING !in focusSkills) return null
+        val pool = items
+        if (pool.isEmpty()) return null
+        return pool[Math.floorMod(rotation, pool.size)]
+    }
+}

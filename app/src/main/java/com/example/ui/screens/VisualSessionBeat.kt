@@ -1551,6 +1551,39 @@ private fun MediaBeatSpeakingCard(
 }
 
 @Composable
+internal fun RealVideoAttachmentCard(video: com.example.domain.engine.RealVideoAttachment) {
+    val palette = LocalVibePalette.current
+    var open by rememberSaveable(video.id) { mutableStateOf(false) }
+    Column(
+        modifier = Modifier.fillMaxWidth().testTag("session_real_video"),
+        verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
+    ) {
+        Text("ORIGINALVIDEO", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.textSecondary)
+        Text(video.title, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+        Text(
+            "Quelle: ${video.sourceName} · kommt beim Abspielen direkt vom Sender, nichts davon ist gespeichert",
+            style = MaterialTheme.typography.labelSmall,
+            color = palette.textSecondary
+        )
+        if (open) {
+            com.example.ui.components.VideoLearningPlayer(
+                resourceUrl = video.pageUrl,
+                title = video.title,
+                directVideoUrl = video.videoUrl,
+                showSourcePill = false,
+                showOpenLink = false,
+                modifier = Modifier.fillMaxWidth().testTag("session_real_video_player")
+            )
+        }
+        DsGhostAction(
+            text = if (open) "Video ausblenden" else "Originalvideo einblenden",
+            onClick = { open = !open },
+            testTag = "session_real_video_toggle"
+        )
+    }
+}
+
+@Composable
 internal fun renderVisualMediaBeat(
     beat: DailySessionBeat,
     pillarColor: Color,
@@ -1586,6 +1619,9 @@ internal fun renderVisualMediaBeat(
             sourceGenreFor(mission.sourceName, mission.title, mission.podcastFeedId)?.let { genre ->
                 SourceGenreVisualCard(genre)
             }
+            // Real media (8 Dec 2026): a publisher video next to the audio mission, only when the plan carried one
+            // (online, listening day). Collapsed until asked for, so nothing loads or plays on its own.
+            beat.realVideo?.let { video -> RealVideoAttachmentCard(video) }
             MediaBeatPhaseChips(phase = phase, onPhaseSelected = { phase = it })
             // Visual support stamped by the generator: speaker/context card,
             // focus cues, replay controls, selective transcript reveal and the
