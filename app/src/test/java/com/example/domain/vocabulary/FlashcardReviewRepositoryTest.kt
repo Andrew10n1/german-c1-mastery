@@ -119,6 +119,6 @@ class FlashcardReviewRepositoryTest {
         assertEquals(states, repository.load())
         // FSRS side: one mirrored write per review.
         assertEquals(3, srsWrites.size)
-        assertTrue(srsWrites.all { it.second == 4 })
+        assertTrue(srsWrites.all { it.second == 3 })
     }
 }
