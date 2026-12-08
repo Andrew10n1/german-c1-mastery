@@ -1012,7 +1012,6 @@
       "feedUrl": "https://www.deutschlandfunk.de/1001-nacht-100.xml",
       "allowedHosts": [
         "deutschlandfunk.de",
-        "podcast-mp3.dradio.de",
         "www.deutschlandfunk.de"
       ],
       "format": "PODCAST",
@@ -1036,8 +1035,9 @@
       "name": "Acht Milliarden: Der Auslands-Podcast des SPIEGEL",
       "feedUrl": "https://www.omnycontent.com/d/playlist/5ac1e950-45c7-4eb7-87c0-aa0f018441b8/454f27a0-f1b1-4d7a-99bd-abc000ffb02e/9edc8a83-e191-4bc7-8575-abc000ffb032/podcast.rss",
       "allowedHosts": [
+        "omny.fm",
         "omnycontent.com",
-        "traffic.omny.fm",
+        "www.omny.fm",
         "www.omnycontent.com"
       ],
       "format": "PODCAST",
@@ -1062,7 +1062,6 @@
       "feedUrl": "https://www.deutschlandfunknova.de/podcast/achtsam-mit-main-huong-und-diane",
       "allowedHosts": [
         "deutschlandfunknova.de",
-        "podcast-mp3.dradio.de",
         "www.deutschlandfunknova.de"
       ],
       "format": "PODCAST",
@@ -1086,8 +1085,9 @@
       "name": "Alles Geschichte - Der History-Podcast",
       "feedUrl": "https://feeds.br.de/alles-geschichte-history-von-radiowissen/feed.xml",
       "allowedHosts": [
+        "br.de",
         "feeds.br.de",
-        "media.neuland.br.de"
+        "www.br.de"
       ],
       "format": "PODCAST",
       "relatedSkills": [
@@ -1109,7 +1109,6 @@
       "name": "Amerika, wir müssen reden!",
       "feedUrl": "https://www.ndr.de/nachrichten/info/podcast4932.xml",
       "allowedHosts": [
-        "ndr-podcast.ard-mcdn.de",
         "ndr.de",
         "www.ndr.de"
       ],
@@ -1134,7 +1133,6 @@
       "name": "Archivradio – Geschichte im Original",
       "feedUrl": "https://www.swr.de/~podcast/swrkultur/wissen/archivradio/archivradio-podcast-106.xml",
       "allowedHosts": [
-        "swr-dl.ard-mcdn.de",
         "swr.de",
         "www.swr.de"
       ],
@@ -1158,7 +1156,6 @@
       "name": "ARD Hörspiel",
       "feedUrl": "https://www1.wdr.de/mediathek/audio/hoerspiel-speicher/wdr_hoerspielspeicher150.podcast",
       "allowedHosts": [
-        "wdrmedien-a.akamaihd.net",
         "www1.wdr.de"
       ],
       "format": "PODCAST",
@@ -1181,7 +1178,6 @@
       "name": "ARD Radiofeature",
       "feedUrl": "https://www1.wdr.de/mediathek/audio/wdr/ard-radiofeature/radiofeature-110.podcast",
       "allowedHosts": [
-        "wdrmedien-a.akamaihd.net",
         "www1.wdr.de"
       ],
       "format": "PODCAST",
@@ -1207,7 +1203,6 @@
       "feedUrl": "https://www.bpb.de/rss-feed/342466.rss",
       "allowedHosts": [
         "bpb.de",
-        "mediathek.bpb.de",
         "www.bpb.de"
       ],
       "format": "PODCAST",
@@ -1233,7 +1228,6 @@
       "feedUrl": "https://www.deutschlandfunk.de/buechermarkt-102.xml",
       "allowedHosts": [
         "deutschlandfunk.de",
-        "podcast-mp3.dradio.de",
         "www.deutschlandfunk.de"
       ],
       "format": "PODCAST",
@@ -1256,8 +1250,9 @@
       "name": "China und wir",
       "feedUrl": "https://china-und-wir.podigee.io/feed/mp3",
       "allowedHosts": [
-        "audio.podigee-cdn.net",
-        "china-und-wir.podigee.io"
+        "china-und-wir.podigee.io",
+        "sz.de",
+        "www.sz.de"
       ],
       "format": "PODCAST",
       "relatedSkills": [
@@ -1281,7 +1276,6 @@
       "feedUrl": "https://www.deutschlandfunk.de/crashkurs-100.xml",
       "allowedHosts": [
         "deutschlandfunk.de",
-        "podcast-mp3.dradio.de",
         "www.deutschlandfunk.de"
       ],
       "format": "PODCAST",
@@ -1305,7 +1299,6 @@
       "name": "Das Hörspiel zu Babylon Berlin",
       "feedUrl": "https://www1.wdr.de/mediathek/audio/wdr/babylon-berlin/babylon-berlin-hoerspiel-102.podcast",
       "allowedHosts": [
-        "wdrmedien-a.akamaihd.net",
         "www1.wdr.de"
       ],
       "format": "PODCAST",
@@ -1329,7 +1322,6 @@
       "feedUrl": "https://www.deutschlandfunknova.de/podcast/das-kleingedruckte-im-essen",
       "allowedHosts": [
         "deutschlandfunknova.de",
-        "podcast-mp3.dradio.de",
         "www.deutschlandfunknova.de"
       ],
       "format": "PODCAST",
@@ -1354,7 +1346,6 @@
       "feedUrl": "https://www.deutschlandfunknova.de/podcast/das-perfekte-buch-fuer-den-moment",
       "allowedHosts": [
         "deutschlandfunknova.de",
-        "podcast-mp3.dradio.de",
         "www.deutschlandfunknova.de"
       ],
       "format": "PODCAST",
@@ -1378,7 +1369,8 @@
       "feedUrl": "https://feeds.simplecast.com/yEFOt1A_",
       "allowedHosts": [
         "feeds.simplecast.com",
-        "zeitonline.simplecastaudio.com"
+        "www.zeit.de",
+        "zeit.de"
       ],
       "format": "PODCAST",
       "relatedSkills": [
@@ -1401,7 +1393,6 @@
       "name": "Das Thema",
       "feedUrl": "https://www.ndr.de/podcast/podcast2986.xml",
       "allowedHosts": [
-        "ndr-podcast.ard-mcdn.de",
         "ndr.de",
         "www.ndr.de"
       ],
@@ -1426,7 +1417,6 @@
       "name": "Das Wissen | SWR",
       "feedUrl": "https://www.swr.de/~podcast/swrkultur/programm/podcast-swr-das-wissen-102.xml",
       "allowedHosts": [
-        "swr-dl.ard-mcdn.de",
         "swr.de",
         "www.swr.de"
       ],
@@ -1450,7 +1440,6 @@
       "name": "DAS! - täglich ein Interview",
       "feedUrl": "https://www.ndr.de/podcast/podcast4532.xml",
       "allowedHosts": [
-        "ndr-podcast.ard-mcdn.de",
         "ndr.de",
         "www.ndr.de"
       ],
@@ -1477,7 +1466,6 @@
       "feedUrl": "https://www.deutschlandfunk.de/podcast-deep-science-100.xml",
       "allowedHosts": [
         "deutschlandfunk.de",
-        "podcast-mp3.dradio.de",
         "www.deutschlandfunk.de"
       ],
       "format": "PODCAST",
@@ -1501,7 +1489,6 @@
       "feedUrl": "https://www.deutschlandfunknova.de/podcast/deep-talk",
       "allowedHosts": [
         "deutschlandfunknova.de",
-        "podcast-mp3.dradio.de",
         "www.deutschlandfunknova.de"
       ],
       "format": "PODCAST",
@@ -1527,7 +1514,6 @@
       "feedUrl": "https://www.deutschlandfunk.de/podcast-106.xml",
       "allowedHosts": [
         "deutschlandfunk.de",
-        "podcast-mp3.dradio.de",
         "www.deutschlandfunk.de"
       ],
       "format": "PODCAST",
@@ -1552,7 +1538,6 @@
       "feedUrl": "https://www.deutschlandfunk.de/deutschlandfunk-der-rest-ist-geschichte-100.xml",
       "allowedHosts": [
         "deutschlandfunk.de",
-        "podcast-mp3.dradio.de",
         "www.deutschlandfunk.de"
       ],
       "format": "PODCAST",
@@ -1575,7 +1560,6 @@
       "name": "Der talentierte Mr. Vossen",
       "feedUrl": "https://www.ndr.de/nachrichten/info/podcast4322.xml",
       "allowedHosts": [
-        "ndr-podcast.ard-mcdn.de",
         "ndr.de",
         "www.ndr.de"
       ],
@@ -1601,7 +1585,6 @@
       "feedUrl": "https://www.deutschlandfunk.de/informationen-am-morgen-102.xml",
       "allowedHosts": [
         "deutschlandfunk.de",
-        "podcast-mp3.dradio.de",
         "www.deutschlandfunk.de"
       ],
       "format": "PODCAST",
@@ -1625,7 +1608,6 @@
       "name": "Die Justizreporter*innen",
       "feedUrl": "https://www.swr.de/~podcast/justizreporterinnen/justizreporterinnen-podcast-100.xml",
       "allowedHosts": [
-        "swr-dl.ard-mcdn.de",
         "swr.de",
         "www.swr.de"
       ],
@@ -1650,8 +1632,9 @@
       "name": "Die Lage",
       "feedUrl": "https://www.omnycontent.com/d/playlist/5ac1e950-45c7-4eb7-87c0-aa0f018441b8/bb17ca27-51f4-4349-bc1e-abc00102c975/4c18e072-24d2-4d60-9a42-abc00102c97e/podcast.rss",
       "allowedHosts": [
+        "omny.fm",
         "omnycontent.com",
-        "traffic.omny.fm",
+        "www.omny.fm",
         "www.omnycontent.com"
       ],
       "format": "PODCAST",
@@ -1699,8 +1682,9 @@
       "name": "Die Lösung - der Psychologie-Podcast",
       "feedUrl": "https://feeds.br.de/die-loesung-der-psychologie-podcast-von-puls/feed.xml",
       "allowedHosts": [
+        "br.de",
         "feeds.br.de",
-        "media.neuland.br.de"
+        "www.br.de"
       ],
       "format": "PODCAST",
       "relatedSkills": [
@@ -1725,7 +1709,6 @@
       "feedUrl": "https://www.deutschlandfunk.de/nachrichten-108.xml",
       "allowedHosts": [
         "deutschlandfunk.de",
-        "podcast-mp3.dradio.de",
         "www.deutschlandfunk.de"
       ],
       "format": "PODCAST",
@@ -1750,7 +1733,6 @@
       "feedUrl": "https://www.deutschlandfunk.de/die-peter-thiel-story-100.xml",
       "allowedHosts": [
         "deutschlandfunk.de",
-        "podcast-mp3.dradio.de",
         "www.deutschlandfunk.de"
       ],
       "format": "PODCAST",
@@ -1775,7 +1757,6 @@
       "feedUrl": "https://www.mdr.de/nachrichten/podcast/reportage/reportage-114.xml",
       "allowedHosts": [
         "mdr.de",
-        "ondemand.unified.mdr.de",
         "www.mdr.de"
       ],
       "format": "PODCAST",
@@ -1801,8 +1782,9 @@
       "feedUrl": "https://www.deutschlandfunk.de/doku-serie-100.xml",
       "allowedHosts": [
         "deutschlandfunk.de",
-        "podcast-mp3.dradio.de",
-        "www.deutschlandfunk.de"
+        "hoerspielundfeature.de",
+        "www.deutschlandfunk.de",
+        "www.hoerspielundfeature.de"
       ],
       "format": "PODCAST",
       "relatedSkills": [
@@ -1826,7 +1808,6 @@
       "feedUrl": "https://www.mdr.de/kultur/podcast/feature/audiogalerie-mdr-112.xml",
       "allowedHosts": [
         "mdr.de",
-        "ondemand.unified.mdr.de",
         "www.mdr.de"
       ],
       "format": "PODCAST",
@@ -1852,7 +1833,6 @@
       "feedUrl": "https://www.deutschlandfunkkultur.de/podcast-echtzeit-das-magazin-fuer-lebensart-100.xml",
       "allowedHosts": [
         "deutschlandfunkkultur.de",
-        "podcast-mp3.dradio.de",
         "www.deutschlandfunkkultur.de"
       ],
       "format": "PODCAST",
@@ -1876,7 +1856,6 @@
       "feedUrl": "https://www.deutschlandfunknova.de/podcast/eine-stunde-film",
       "allowedHosts": [
         "deutschlandfunknova.de",
-        "podcast-mp3.dradio.de",
         "www.deutschlandfunknova.de"
       ],
       "format": "PODCAST",
@@ -1900,7 +1879,6 @@
       "feedUrl": "https://www.deutschlandfunknova.de/podcast/eine-stunde-liebe",
       "allowedHosts": [
         "deutschlandfunknova.de",
-        "podcast-mp3.dradio.de",
         "www.deutschlandfunknova.de"
       ],
       "format": "PODCAST",
@@ -1925,7 +1903,6 @@
       "feedUrl": "https://www.deutschlandfunknova.de/podcast/einhundert",
       "allowedHosts": [
         "deutschlandfunknova.de",
-        "podcast-mp3.dradio.de",
         "www.deutschlandfunknova.de"
       ],
       "format": "PODCAST",
@@ -1950,7 +1927,6 @@
       "feedUrl": "https://www.deutschlandfunknova.de/podcast/ab-21",
       "allowedHosts": [
         "deutschlandfunknova.de",
-        "podcast-mp3.dradio.de",
         "www.deutschlandfunknova.de"
       ],
       "format": "PODCAST",
@@ -1975,7 +1951,6 @@
       "feedUrl": "https://www.deutschlandfunkkultur.de/podcast-fazit-kultur-vom-tage-100.xml",
       "allowedHosts": [
         "deutschlandfunkkultur.de",
-        "podcast-mp3.dradio.de",
         "www.deutschlandfunkkultur.de"
       ],
       "format": "PODCAST",
@@ -1998,8 +1973,10 @@
       "name": "Flurfunk Geschichte",
       "feedUrl": "https://letscast.fm/podcasts/flurfunk-geschichte-23088a2e/feed",
       "allowedHosts": [
+        "flurfunk-geschichte.de",
         "letscast.fm",
-        "op3.dev"
+        "www.flurfunk-geschichte.de",
+        "www.letscast.fm"
       ],
       "format": "PODCAST",
       "relatedSkills": [
@@ -2022,7 +1999,6 @@
       "feedUrl": "https://www.deutschlandfunk.de/kulturfragen-102.xml",
       "allowedHosts": [
         "deutschlandfunk.de",
-        "podcast-mp3.dradio.de",
         "www.deutschlandfunk.de"
       ],
       "format": "PODCAST",
@@ -2048,7 +2024,6 @@
       "feedUrl": "https://www.deutschlandfunk.de/mediasres-110.xml",
       "allowedHosts": [
         "deutschlandfunk.de",
-        "podcast-mp3.dradio.de",
         "www.deutschlandfunk.de"
       ],
       "format": "PODCAST",
@@ -2073,7 +2048,6 @@
       "feedUrl": "https://www.deutschlandfunk.de/hintergrund-102.xml",
       "allowedHosts": [
         "deutschlandfunk.de",
-        "podcast-mp3.dradio.de",
         "www.deutschlandfunk.de"
       ],
       "format": "PODCAST",
@@ -2098,7 +2072,6 @@
       "feedUrl": "https://www.deutschlandfunk.de/wirtschaft-und-gesellschaft-104.xml",
       "allowedHosts": [
         "deutschlandfunk.de",
-        "podcast-mp3.dradio.de",
         "www.deutschlandfunk.de"
       ],
       "format": "PODCAST",
@@ -2124,7 +2097,6 @@
       "feedUrl": "https://www.deutschlandfunk.de/forschung-aktuell-102.xml",
       "allowedHosts": [
         "deutschlandfunk.de",
-        "podcast-mp3.dradio.de",
         "www.deutschlandfunk.de"
       ],
       "format": "PODCAST",
@@ -2150,7 +2122,6 @@
       "feedUrl": "https://www.deutschlandfunknova.de/podcast/hoersaal-der-podcast",
       "allowedHosts": [
         "deutschlandfunknova.de",
-        "podcast-mp3.dradio.de",
         "www.deutschlandfunknova.de"
       ],
       "format": "PODCAST",
@@ -2170,36 +2141,11 @@
       ]
     },
     {
-      "id": "lib_hoerspiel",
-      "name": "Hörspiel",
-      "feedUrl": "https://www.srf.ch/feed/podcast/sd/553f3450-1697-4fc5-ad79-0dead1605c8f.xml",
-      "allowedHosts": [
-        "download-media.srf.ch",
-        "srf.ch",
-        "www.srf.ch"
-      ],
-      "format": "PODCAST",
-      "relatedSkills": [
-        "LISTENING",
-        "VOCABULARY"
-      ],
-      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 8.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
-      "roleDe": "Hörspiel · Schweizer Radio und Fernsehen (SRF)",
-      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
-      "sourceTags": [
-        "NATIVE_GERMAN"
-      ],
-      "topics": [
-        "Kultur"
-      ]
-    },
-    {
       "id": "lib_hoerspiele_und_lesungen_bei_mdr_kult",
       "name": "Hörspiele und Lesungen bei MDR KULTUR",
       "feedUrl": "https://www.mdr.de/kultur/podcast/hoerspiele/audiogalerie-106.xml",
       "allowedHosts": [
         "mdr.de",
-        "ondemand.unified.mdr.de",
         "www.mdr.de"
       ],
       "format": "PODCAST",
@@ -2223,7 +2169,6 @@
       "feedUrl": "https://www.deutschlandfunk.de/kontrovers-102.xml",
       "allowedHosts": [
         "deutschlandfunk.de",
-        "podcast-mp3.dradio.de",
         "www.deutschlandfunk.de"
       ],
       "format": "PODCAST",
@@ -2247,8 +2192,9 @@
       "name": "Im Verhör",
       "feedUrl": "https://www.omnycontent.com/d/playlist/5ac1e950-45c7-4eb7-87c0-aa0f018441b8/7108bec4-7c03-4d4a-8147-adfd00c882c4/795322c9-0bc1-4673-a37a-adfd00cbf476/podcast.rss",
       "allowedHosts": [
+        "omny.fm",
         "omnycontent.com",
-        "traffic.omny.fm",
+        "www.omny.fm",
         "www.omnycontent.com"
       ],
       "format": "PODCAST",
@@ -2272,7 +2218,6 @@
       "name": "Innenwelt – Der Psychologie-Podcast von WDR 5",
       "feedUrl": "https://www1.wdr.de/mediathek/audio/wdr5/innenwelt/innenwelt-das-psychologische-radio-102.podcast",
       "allowedHosts": [
-        "wdrmedien-a.akamaihd.net",
         "www1.wdr.de"
       ],
       "format": "PODCAST",
@@ -2297,8 +2242,9 @@
       "name": "Inside Austria",
       "feedUrl": "https://www.omnycontent.com/d/playlist/5ac1e950-45c7-4eb7-87c0-aa0f018441b8/0ea559a3-5648-4a90-becc-adbf00b8605e/22bdabd5-00a4-48a4-8622-adbf00ba4336/podcast.rss",
       "allowedHosts": [
+        "omny.fm",
         "omnycontent.com",
-        "traffic.omny.fm",
+        "www.omny.fm",
         "www.omnycontent.com"
       ],
       "format": "PODCAST",
@@ -2322,8 +2268,9 @@
       "name": "IQ - Wissenschaft und Forschung",
       "feedUrl": "https://feeds.br.de/iq-wissenschaft-und-forschung/feed.xml",
       "allowedHosts": [
+        "br.de",
         "feeds.br.de",
-        "media.neuland.br.de"
+        "www.br.de"
       ],
       "format": "PODCAST",
       "relatedSkills": [
@@ -2345,8 +2292,9 @@
       "name": "Karrierekiller: Inside Deutsche Bank",
       "feedUrl": "https://www.omnycontent.com/d/playlist/5ac1e950-45c7-4eb7-87c0-aa0f018441b8/2a316725-d935-437a-849a-afcd01080c0d/8e752661-e41c-4d9f-ba6f-afcd011068e3/podcast.rss",
       "allowedHosts": [
+        "omny.fm",
         "omnycontent.com",
-        "traffic.omny.fm",
+        "www.omny.fm",
         "www.omnycontent.com"
       ],
       "format": "PODCAST",
@@ -2371,7 +2319,6 @@
       "feedUrl": "https://www.deutschlandfunk.de/ki-verstehen-102.xml",
       "allowedHosts": [
         "deutschlandfunk.de",
-        "podcast-mp3.dradio.de",
         "www.deutschlandfunk.de"
       ],
       "format": "PODCAST",
@@ -2395,7 +2342,6 @@
       "name": "Knallhart - ARD Thriller-Hörspiele",
       "feedUrl": "https://www1.wdr.de/mediathek/audio/1live/1live-krimi/krimi-podcast-102.podcast",
       "allowedHosts": [
-        "wdrmedien-a.akamaihd.net",
         "www1.wdr.de"
       ],
       "format": "PODCAST",
@@ -2414,36 +2360,11 @@
       ]
     },
     {
-      "id": "lib_krimi",
-      "name": "Krimi",
-      "feedUrl": "https://www.srf.ch/feed/podcast/sd/5ba1cc91-64f2-4583-a72c-7d8194d7b163.xml",
-      "allowedHosts": [
-        "download-media.srf.ch",
-        "srf.ch",
-        "www.srf.ch"
-      ],
-      "format": "PODCAST",
-      "relatedSkills": [
-        "LISTENING",
-        "VOCABULARY"
-      ],
-      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 8.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
-      "roleDe": "Hörspiel · Schweizer Radio und Fernsehen (SRF)",
-      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
-      "sourceTags": [
-        "NATIVE_GERMAN"
-      ],
-      "topics": [
-        "Kultur"
-      ]
-    },
-    {
       "id": "lib_kultur",
       "name": "Kultur",
       "feedUrl": "https://www.inforadio.de/podcast/feeds/kultur/kultur.xml/feed=podcast.xml",
       "allowedHosts": [
         "inforadio.de",
-        "rbbmediapmdp-a.akamaihd.net",
         "www.inforadio.de"
       ],
       "format": "PODCAST",
@@ -2469,7 +2390,6 @@
       "feedUrl": "https://www.deutschlandfunk.de/kultur-heute-104.xml",
       "allowedHosts": [
         "deutschlandfunk.de",
-        "podcast-mp3.dradio.de",
         "www.deutschlandfunk.de"
       ],
       "format": "PODCAST",
@@ -2493,7 +2413,6 @@
       "feedUrl": "https://www.deutschlandfunk.de/kultur-heute-102.xml",
       "allowedHosts": [
         "deutschlandfunk.de",
-        "podcast-mp3.dradio.de",
         "www.deutschlandfunk.de"
       ],
       "format": "PODCAST",
@@ -2516,7 +2435,6 @@
       "name": "Kunstverbrechen - True Crime meets Kultur",
       "feedUrl": "https://www.ndr.de/kultur/podcast5560.xml",
       "allowedHosts": [
-        "ndr-podcast.ard-mcdn.de",
         "ndr.de",
         "www.ndr.de"
       ],
@@ -2541,7 +2459,6 @@
       "feedUrl": "https://www.deutschlandfunk.de/zeitzeugen-im-gespraech-102.xml",
       "allowedHosts": [
         "deutschlandfunk.de",
-        "podcast-mp3.dradio.de",
         "www.deutschlandfunk.de"
       ],
       "format": "PODCAST",
@@ -2566,7 +2483,6 @@
       "feedUrl": "https://www.deutschlandfunk.de/lebenszeit-podcast-100.xml",
       "allowedHosts": [
         "deutschlandfunk.de",
-        "podcast-mp3.dradio.de",
         "www.deutschlandfunk.de"
       ],
       "format": "PODCAST",
@@ -2590,7 +2506,6 @@
       "name": "Machtfragen - Das sicherheitspolitische Update",
       "feedUrl": "https://www.ndr.de/nachrichten/info/podcast5342.xml",
       "allowedHosts": [
-        "ndr-podcast.ard-mcdn.de",
         "ndr.de",
         "www.ndr.de"
       ],
@@ -2615,8 +2530,9 @@
       "name": "MAD KINGS: Machtprobe für Deutschland",
       "feedUrl": "https://www.omnycontent.com/d/playlist/5ac1e950-45c7-4eb7-87c0-aa0f018441b8/d041f8f0-cac9-4150-aabf-abc000ffb012/94a22b56-7c89-45bf-8e84-abc000ffb016/podcast.rss",
       "allowedHosts": [
+        "omny.fm",
         "omnycontent.com",
-        "traffic.omny.fm",
+        "www.omny.fm",
         "www.omnycontent.com"
       ],
       "format": "PODCAST",
@@ -2640,8 +2556,7 @@
       "name": "MausHörspiel lang",
       "feedUrl": "https://kinder.wdr.de/radio/diemaus/audio/maushoerspiel-lang/kinderhoerspiel-podcast-108.podcast",
       "allowedHosts": [
-        "kinder.wdr.de",
-        "wdrmedien-a.akamaihd.net"
+        "kinder.wdr.de"
       ],
       "format": "PODCAST",
       "relatedSkills": [
@@ -2663,7 +2578,6 @@
       "name": "Mikado - der Kinder-Podcast",
       "feedUrl": "https://www.ndr.de/nachrichten/info/podcast4223.xml",
       "allowedHosts": [
-        "ndr-podcast.ard-mcdn.de",
         "ndr.de",
         "www.ndr.de"
       ],
@@ -2688,7 +2602,6 @@
       "name": "NDR Feature Box",
       "feedUrl": "https://www.ndr.de/nachrichten/info/podcast4292.xml",
       "allowedHosts": [
-        "ndr-podcast.ard-mcdn.de",
         "ndr.de",
         "www.ndr.de"
       ],
@@ -2714,7 +2627,6 @@
       "name": "NDR Info - Kindernachrichten in Gebärdensprache",
       "feedUrl": "https://www.ndr.de/podcast/videopodcast101.xml",
       "allowedHosts": [
-        "ndr-progressive.ard-mcdn.de",
         "ndr.de",
         "www.ndr.de"
       ],
@@ -2739,7 +2651,6 @@
       "name": "NDR Kultur - Das Gespräch",
       "feedUrl": "https://www.ndr.de/podcast/podcast3020.xml",
       "allowedHosts": [
-        "ndr-podcast.ard-mcdn.de",
         "ndr.de",
         "www.ndr.de"
       ],
@@ -2765,7 +2676,6 @@
       "name": "NDR Kultur - Neue Bücher",
       "feedUrl": "https://www.ndr.de/podcast/podcast3036.xml",
       "allowedHosts": [
-        "ndr-podcast.ard-mcdn.de",
         "ndr.de",
         "www.ndr.de"
       ],
@@ -2789,7 +2699,6 @@
       "name": "Nico Lange – Das Geopolitik-Briefing der F.A.Z.",
       "feedUrl": "https://nico-lange-faz.podigee.io/feed/mp3",
       "allowedHosts": [
-        "audio.podigee-cdn.net",
         "nico-lange-faz.podigee.io"
       ],
       "format": "PODCAST",
@@ -2814,7 +2723,6 @@
       "feedUrl": "https://www.deutschlandfunknova.de/podcast/ohne-muell",
       "allowedHosts": [
         "deutschlandfunknova.de",
-        "podcast-mp3.dradio.de",
         "www.deutschlandfunknova.de"
       ],
       "format": "PODCAST",
@@ -2838,7 +2746,6 @@
       "name": "Organisiertes Verbrechen - Recherchen im Verborgenen",
       "feedUrl": "https://www.ndr.de/nachrichten/info/podcast4992.xml",
       "allowedHosts": [
-        "ndr-podcast.ard-mcdn.de",
         "ndr.de",
         "www.ndr.de"
       ],
@@ -2863,7 +2770,6 @@
       "name": "Plusminus. Der ARD Wirtschaftspodcast",
       "feedUrl": "https://www.swr.de/~podcast/plusminus/podcast-plusminus-100.xml",
       "allowedHosts": [
-        "swr-dl.ard-mcdn.de",
         "swr.de",
         "www.swr.de"
       ],
@@ -2883,35 +2789,10 @@
       ]
     },
     {
-      "id": "lib_politik_und_hintergrund",
-      "name": "Politik und Hintergrund",
-      "feedUrl": "https://feeds.br.de/politik-und-hintergrund/feed.xml",
-      "allowedHosts": [
-        "feeds.br.de",
-        "media.neuland.br.de"
-      ],
-      "format": "PODCAST",
-      "relatedSkills": [
-        "LISTENING",
-        "PRAGMATICS",
-        "VOCABULARY"
-      ],
-      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 8.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
-      "roleDe": "Sendung · Bayerischer Rundfunk",
-      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
-      "sourceTags": [
-        "NATIVE_GERMAN"
-      ],
-      "topics": [
-        "Gesellschaft"
-      ]
-    },
-    {
       "id": "lib_politikum_der_meinungspodcast_von_wd",
       "name": "Politikum – Der Meinungspodcast von WDR 5",
       "feedUrl": "https://www1.wdr.de/mediathek/audio/wdr5/wdr5-politikum/politikum116.podcast",
       "allowedHosts": [
-        "wdrmedien-a.akamaihd.net",
         "www1.wdr.de"
       ],
       "format": "PODCAST",
@@ -2931,36 +2812,11 @@
       ]
     },
     {
-      "id": "lib_prinz_weekly",
-      "name": "Prinz Weekly",
-      "feedUrl": "https://feeds.nexx.cloud/12603/JI4VQ7DPSJ592E5",
-      "allowedHosts": [
-        "feeds.nexx.cloud",
-        "podcast.nexx.cloud"
-      ],
-      "format": "PODCAST",
-      "relatedSkills": [
-        "LISTENING",
-        "PRAGMATICS",
-        "VOCABULARY"
-      ],
-      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 8.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
-      "roleDe": "Sendung · funk - von ARD und ZDF",
-      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
-      "sourceTags": [
-        "NATIVE_GERMAN"
-      ],
-      "topics": [
-        "Gesellschaft"
-      ]
-    },
-    {
       "id": "lib_reportage_international",
       "name": "Reportage International",
       "feedUrl": "https://www.deutschlandfunk.de/eine-welt-104.xml",
       "allowedHosts": [
         "deutschlandfunk.de",
-        "podcast-mp3.dradio.de",
         "www.deutschlandfunk.de"
       ],
       "format": "PODCAST",
@@ -2986,7 +2842,6 @@
       "feedUrl": "https://www.deutschlandfunk.de/interviews-108.xml",
       "allowedHosts": [
         "deutschlandfunk.de",
-        "podcast-mp3.dradio.de",
         "www.deutschlandfunk.de"
       ],
       "format": "PODCAST",
@@ -3010,7 +2865,6 @@
       "name": "Schabat Schalom - das Magazin",
       "feedUrl": "https://www.ndr.de/podcast/podcast4076.xml",
       "allowedHosts": [
-        "ndr-podcast.ard-mcdn.de",
         "ndr.de",
         "www.ndr.de"
       ],
@@ -3035,8 +2889,9 @@
       "name": "Shortcut – Schneller mehr verstehen",
       "feedUrl": "https://www.omnycontent.com/d/playlist/5ac1e950-45c7-4eb7-87c0-aa0f018441b8/e45f739c-c25c-47b9-9529-b17000933a5c/7ddf018d-a2f5-47f4-8216-b1700095e4fc/podcast.rss",
       "allowedHosts": [
+        "omny.fm",
         "omnycontent.com",
-        "traffic.omny.fm",
+        "www.omny.fm",
         "www.omnycontent.com"
       ],
       "format": "PODCAST",
@@ -3060,8 +2915,9 @@
       "name": "Smarter leben",
       "feedUrl": "https://www.omnycontent.com/d/playlist/5ac1e950-45c7-4eb7-87c0-aa0f018441b8/895a9f0b-6d87-4d20-aaba-abc000ffb087/913ea7fc-e0c6-4ba8-8360-abc000ffb08c/podcast.rss",
       "allowedHosts": [
+        "omny.fm",
         "omnycontent.com",
-        "traffic.omny.fm",
+        "www.omny.fm",
         "www.omnycontent.com"
       ],
       "format": "PODCAST",
@@ -3085,8 +2941,9 @@
       "name": "SPIEGEL Live – Das Gespräch",
       "feedUrl": "https://www.omnycontent.com/d/playlist/5ac1e950-45c7-4eb7-87c0-aa0f018441b8/317044c3-7b56-4d33-b4cf-abc000ffb07a/6eba838d-dcf9-4b8c-aa5b-abc000ffb07d/podcast.rss",
       "allowedHosts": [
+        "omny.fm",
         "omnycontent.com",
-        "traffic.omny.fm",
+        "www.omny.fm",
         "www.omnycontent.com"
       ],
       "format": "PODCAST",
@@ -3111,8 +2968,9 @@
       "name": "Spitzengespräch",
       "feedUrl": "https://www.omnycontent.com/d/playlist/5ac1e950-45c7-4eb7-87c0-aa0f018441b8/ffe26a7b-568b-4153-80ab-afaf00d2f7c4/8a2d23ea-031e-4348-a9db-afaf00d89637/podcast.rss",
       "allowedHosts": [
+        "omny.fm",
         "omnycontent.com",
-        "traffic.omny.fm",
+        "www.omny.fm",
         "www.omnycontent.com"
       ],
       "format": "PODCAST",
@@ -3137,7 +2995,6 @@
       "name": "Sprechen wir über Mord?! Der SWR Kultur True Crime Podcast",
       "feedUrl": "https://www.swr.de/~podcast/swrkultur/leben-und-gesellschaft/podcast-sprechen-wir-ueber-mord-100.xml",
       "allowedHosts": [
-        "swr-dl.ard-mcdn.de",
         "swr.de",
         "www.swr.de"
       ],
@@ -3162,7 +3019,6 @@
       "feedUrl": "https://www.deutschlandfunk.de/sprechstunde-102.xml",
       "allowedHosts": [
         "deutschlandfunk.de",
-        "podcast-mp3.dradio.de",
         "www.deutschlandfunk.de"
       ],
       "format": "PODCAST",
@@ -3186,7 +3042,6 @@
       "name": "Standpunkte",
       "feedUrl": "https://www.ndr.de/nachrichten/info/podcast4700.xml",
       "allowedHosts": [
-        "ndr-podcast.ard-mcdn.de",
         "ndr.de",
         "www.ndr.de"
       ],
@@ -3207,86 +3062,11 @@
       ]
     },
     {
-      "id": "lib_sternstunde_philosophie",
-      "name": "Sternstunde Philosophie",
-      "feedUrl": "https://www.srf.ch/feed/podcast/sd/28426f25-6beb-4264-8ca9-ddddf717d6ea.xml",
-      "allowedHosts": [
-        "download-media.srf.ch",
-        "srf.ch",
-        "www.srf.ch"
-      ],
-      "format": "PODCAST",
-      "relatedSkills": [
-        "LISTENING",
-        "PRAGMATICS",
-        "VOCABULARY"
-      ],
-      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 8.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
-      "roleDe": "Sendung · Schweizer Radio und Fernsehen (SRF)",
-      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
-      "sourceTags": [
-        "NATIVE_GERMAN"
-      ],
-      "topics": [
-        "Gesellschaft"
-      ]
-    },
-    {
-      "id": "lib_sternstunde_philosophie_zimmer_42_mi",
-      "name": "Sternstunde Philosophie: Zimmer 42 - mit Barbara Bleisch",
-      "feedUrl": "https://www.srf.ch/feed/podcast/sd/da404a73-a400-422b-b35d-0efc6c37c123.xml",
-      "allowedHosts": [
-        "download-media.srf.ch",
-        "srf.ch",
-        "www.srf.ch"
-      ],
-      "format": "PODCAST",
-      "relatedSkills": [
-        "LISTENING",
-        "PRAGMATICS",
-        "VOCABULARY"
-      ],
-      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 8.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
-      "roleDe": "Sendung · Schweizer Radio und Fernsehen (SRF)",
-      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
-      "sourceTags": [
-        "NATIVE_GERMAN"
-      ],
-      "topics": [
-        "Gesellschaft"
-      ]
-    },
-    {
-      "id": "lib_streit_auf_gut_mit_wyn",
-      "name": "Streit auf gut – mit Wyn",
-      "feedUrl": "https://feeds.nexx.cloud/12593/G2IZJ00EQMPNNC9",
-      "allowedHosts": [
-        "feeds.nexx.cloud",
-        "podcast.nexx.cloud"
-      ],
-      "format": "PODCAST",
-      "relatedSkills": [
-        "LISTENING",
-        "PRAGMATICS",
-        "VOCABULARY"
-      ],
-      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 8.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
-      "roleDe": "Sendung · funk - von ARD und ZDF",
-      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
-      "sourceTags": [
-        "NATIVE_GERMAN"
-      ],
-      "topics": [
-        "Gesellschaft"
-      ]
-    },
-    {
       "id": "lib_streitkultur",
       "name": "Streitkultur",
       "feedUrl": "https://www.deutschlandfunk.de/streitkultur-102.xml",
       "allowedHosts": [
         "deutschlandfunk.de",
-        "podcast-mp3.dradio.de",
         "www.deutschlandfunk.de"
       ],
       "format": "PODCAST",
@@ -3311,7 +3091,6 @@
       "name": "SWR Kultur Feature",
       "feedUrl": "https://www.swr.de/~podcast/swrkultur/programm/podcast-feature-100.xml",
       "allowedHosts": [
-        "swr-dl.ard-mcdn.de",
         "swr.de",
         "www.swr.de"
       ],
@@ -3336,7 +3115,6 @@
       "name": "SWR Kultur lesenswert - Literatur",
       "feedUrl": "https://www.swr.de/~podcast/swrkultur/programm/podcast-lesenswert-100.xml",
       "allowedHosts": [
-        "swr-dl.ard-mcdn.de",
         "swr.de",
         "www.swr.de"
       ],
@@ -3360,7 +3138,6 @@
       "name": "SWR Kultur Zeitwort",
       "feedUrl": "https://www.swr.de/~podcast/swrkultur/programm/podcast-zeitwort-100.xml",
       "allowedHosts": [
-        "swr-dl.ard-mcdn.de",
         "swr.de",
         "www.swr.de"
       ],
@@ -3384,7 +3161,6 @@
       "name": "Synapsen – ein Wissenschaftspodcast",
       "feedUrl": "https://www.ndr.de/nachrichten/info/podcast2994.xml",
       "allowedHosts": [
-        "ndr-podcast.ard-mcdn.de",
         "ndr.de",
         "www.ndr.de"
       ],
@@ -3411,7 +3187,6 @@
       "feedUrl": "https://www.deutschlandfunk.de/aus-kultur-und-sozialwissenschaften-102.xml",
       "allowedHosts": [
         "deutschlandfunk.de",
-        "podcast-mp3.dradio.de",
         "www.deutschlandfunk.de"
       ],
       "format": "PODCAST",
@@ -3435,7 +3210,6 @@
       "name": "Talk mit Thees",
       "feedUrl": "https://www.swr3.de/~podcast/podcasts/promi-talk-mit-thees-102.xml",
       "allowedHosts": [
-        "swr-dl.ard-mcdn.de",
         "swr3.de",
         "www.swr3.de"
       ],
@@ -3461,8 +3235,9 @@
       "name": "Tatort Geschichte - True Crime meets History",
       "feedUrl": "https://feeds.br.de/tatort-geschichte-true-crime-meets-history/feed.xml",
       "allowedHosts": [
+        "br.de",
         "feeds.br.de",
-        "media.neuland.br.de"
+        "www.br.de"
       ],
       "format": "PODCAST",
       "relatedSkills": [
@@ -3485,7 +3260,6 @@
       "feedUrl": "https://www.deutschlandfunk.de/tatort-kunst-102.xml",
       "allowedHosts": [
         "deutschlandfunk.de",
-        "podcast-mp3.dradio.de",
         "www.deutschlandfunk.de"
       ],
       "format": "PODCAST",
@@ -3509,7 +3283,6 @@
       "feedUrl": "https://www.deutschlandfunk.de/tech-bro-topia-104.xml",
       "allowedHosts": [
         "deutschlandfunk.de",
-        "podcast-mp3.dradio.de",
         "www.deutschlandfunk.de"
       ],
       "format": "PODCAST",
@@ -3534,7 +3307,6 @@
       "feedUrl": "https://www.deutschlandfunknova.de/podcast/tiergespraech",
       "allowedHosts": [
         "deutschlandfunknova.de",
-        "podcast-mp3.dradio.de",
         "www.deutschlandfunknova.de"
       ],
       "format": "PODCAST",
@@ -3559,8 +3331,9 @@
       "name": "Trumps Amerika: Der USA-Podcast des SPIEGEL ",
       "feedUrl": "https://www.omnycontent.com/d/playlist/5ac1e950-45c7-4eb7-87c0-aa0f018441b8/454f27a0-f1b1-4d7a-99bd-abc000ffb02e/842ae902-289e-4f5b-893f-b4e200c7bcd5/podcast.rss",
       "allowedHosts": [
+        "omny.fm",
         "omnycontent.com",
-        "traffic.omny.fm",
+        "www.omny.fm",
         "www.omnycontent.com"
       ],
       "format": "PODCAST",
@@ -3585,7 +3358,6 @@
       "feedUrl": "https://www.deutschlandfunknova.de/podcast/update",
       "allowedHosts": [
         "deutschlandfunknova.de",
-        "podcast-mp3.dradio.de",
         "www.deutschlandfunknova.de"
       ],
       "format": "PODCAST",
@@ -3609,7 +3381,6 @@
       "name": "UNENTDECKT – Der Deep Talk mit Sissy",
       "feedUrl": "https://www.swr.de/~podcast/nicht-witzig/podcast-nicht-witzig-100.xml",
       "allowedHosts": [
-        "swr-dl.ard-mcdn.de",
         "swr.de",
         "www.swr.de"
       ],
@@ -3631,36 +3402,10 @@
       ]
     },
     {
-      "id": "lib_update_erde_deutschlandfunk_nova",
-      "name": "Update Erde - Deutschlandfunk Nova",
-      "feedUrl": "https://www.deutschlandfunknova.de/podcast/update-erde",
-      "allowedHosts": [
-        "deutschlandfunknova.de",
-        "podcast-mp3.dradio.de",
-        "www.deutschlandfunknova.de"
-      ],
-      "format": "PODCAST",
-      "relatedSkills": [
-        "LISTENING",
-        "PRAGMATICS",
-        "VOCABULARY"
-      ],
-      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 8.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
-      "roleDe": "Sendung · Deutschlandfunk Nova",
-      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
-      "sourceTags": [
-        "NATIVE_GERMAN"
-      ],
-      "topics": [
-        "Gesellschaft"
-      ]
-    },
-    {
       "id": "lib_vertikal_horizontal_glaubens_und_gew",
       "name": "vertikal horizontal. Glaubens- und Gewissensfragen",
       "feedUrl": "https://www.ndr.de/podcast/podcast3014.xml",
       "allowedHosts": [
-        "ndr-podcast.ard-mcdn.de",
         "ndr.de",
         "www.ndr.de"
       ],
@@ -3687,7 +3432,7 @@
       "feedUrl": "https://feed.podbean.com/wasjetzt-diewoche/feed.xml",
       "allowedHosts": [
         "feed.podbean.com",
-        "mcdn.podbean.com"
+        "wasjetzt-diewoche.podbean.com"
       ],
       "format": "PODCAST",
       "relatedSkills": [
@@ -3710,7 +3455,6 @@
       "name": "WDR 3 Kulturfeature",
       "feedUrl": "https://www1.wdr.de/mediathek/audio/wdr3/wdr3-kulturfeature/kulturfeature-106.podcast",
       "allowedHosts": [
-        "wdrmedien-a.akamaihd.net",
         "www1.wdr.de"
       ],
       "format": "PODCAST",
@@ -3734,7 +3478,6 @@
       "name": "WDR 5 Das philosophische Radio",
       "feedUrl": "https://www1.wdr.de/mediathek/audio/wdr5/wdr5-das-philosophische-radio/dasphilosophischeradio100.podcast",
       "allowedHosts": [
-        "wdrmedien-a.akamaihd.net",
         "www1.wdr.de"
       ],
       "format": "PODCAST",
@@ -3758,7 +3501,6 @@
       "name": "WDR 5 Dok 5 - das Feature",
       "feedUrl": "https://www1.wdr.de/mediathek/audio/wdr5/wdr5-dok5-das-feature/dokfuenf140.podcast",
       "allowedHosts": [
-        "wdrmedien-a.akamaihd.net",
         "www1.wdr.de"
       ],
       "format": "PODCAST",
@@ -3783,7 +3525,6 @@
       "name": "WDR 5 Neugier genügt - Das Feature",
       "feedUrl": "https://www1.wdr.de/mediathek/audio/wdr5/wdr5-neugier-genuegt-das-feature/neugier_genuegt100.podcast",
       "allowedHosts": [
-        "wdrmedien-a.akamaihd.net",
         "www1.wdr.de"
       ],
       "format": "PODCAST",
@@ -3808,7 +3549,6 @@
       "name": "WDR 5 Satire Deluxe",
       "feedUrl": "https://www1.wdr.de/mediathek/audio/wdr5/wdr5-satire-deluxe/satiredeluxe100.podcast",
       "allowedHosts": [
-        "wdrmedien-a.akamaihd.net",
         "www1.wdr.de"
       ],
       "format": "PODCAST",
@@ -3832,7 +3572,6 @@
       "name": "WDR 5 Tiefenblick",
       "feedUrl": "https://www1.wdr.de/mediathek/audio/wdr5/wdr5-tiefenblick/tiefenblick-100.podcast",
       "allowedHosts": [
-        "wdrmedien-a.akamaihd.net",
         "www1.wdr.de"
       ],
       "format": "PODCAST",
@@ -3857,7 +3596,6 @@
       "feedUrl": "https://www.deutschlandfunknova.de/podcast/weltempfaenger",
       "allowedHosts": [
         "deutschlandfunknova.de",
-        "podcast-mp3.dradio.de",
         "www.deutschlandfunknova.de"
       ],
       "format": "PODCAST",
@@ -3881,7 +3619,6 @@
       "name": "Weltspiegel Podcast",
       "feedUrl": "https://www.swr.de/~podcast/weltspiegel-thema/weltspiegel-podcast-102.xml",
       "allowedHosts": [
-        "swr-dl.ard-mcdn.de",
         "swr.de",
         "www.swr.de"
       ],
@@ -3907,7 +3644,6 @@
       "feedUrl": "https://www.deutschlandfunknova.de/podcast/what-the-wirtschaft",
       "allowedHosts": [
         "deutschlandfunknova.de",
-        "podcast-mp3.dradio.de",
         "www.deutschlandfunknova.de"
       ],
       "format": "PODCAST",
@@ -3930,8 +3666,9 @@
       "name": "Wie wir ticken - Euer Psychologie Podcast",
       "feedUrl": "https://feeds.br.de/wie-wir-ticken-euer-psychologie-podcast/feed.xml",
       "allowedHosts": [
+        "br.de",
         "feeds.br.de",
-        "media.neuland.br.de"
+        "www.br.de"
       ],
       "format": "PODCAST",
       "relatedSkills": [
@@ -3956,7 +3693,6 @@
       "feedUrl": "https://www.deutschlandfunk.de/wirtschaft-am-mittag-104.xml",
       "allowedHosts": [
         "deutschlandfunk.de",
-        "podcast-mp3.dradio.de",
         "www.deutschlandfunk.de"
       ],
       "format": "PODCAST",
@@ -3980,7 +3716,6 @@
       "feedUrl": "https://www.deutschlandfunk.de/wissenschaft-im-brennpunkt-102.xml",
       "allowedHosts": [
         "deutschlandfunk.de",
-        "podcast-mp3.dradio.de",
         "www.deutschlandfunk.de"
       ],
       "format": "PODCAST",
@@ -3999,37 +3734,10 @@
       ]
     },
     {
-      "id": "lib_wissensnachrichten_deutschlandfunk_n",
-      "name": "Wissensnachrichten - Deutschlandfunk Nova",
-      "feedUrl": "https://www.deutschlandfunknova.de/podcast/wissensnachrichten",
-      "allowedHosts": [
-        "deutschlandfunknova.de",
-        "podcast-mp3.dradio.de",
-        "www.deutschlandfunknova.de"
-      ],
-      "format": "PODCAST",
-      "relatedSkills": [
-        "LISTENING",
-        "PRAGMATICS",
-        "VOCABULARY"
-      ],
-      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 8.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
-      "roleDe": "Sendung · Deutschlandfunk Nova",
-      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
-      "sourceTags": [
-        "NATIVE_GERMAN"
-      ],
-      "topics": [
-        "Gesellschaft",
-        "Wissenschaft"
-      ]
-    },
-    {
       "id": "lib_zehn_minuten_wirtschaft",
       "name": "Zehn Minuten Wirtschaft",
       "feedUrl": "https://www.ndr.de/nachrichten/info/podcasts/podcast5840.xml",
       "allowedHosts": [
-        "ndr-podcast.ard-mcdn.de",
         "ndr.de",
         "www.ndr.de"
       ],
@@ -4056,7 +3764,7 @@
       "feedUrl": "https://feeds.simplecast.com/NM3_bR51",
       "allowedHosts": [
         "feeds.simplecast.com",
-        "zeitonline.simplecastaudio.com"
+        "premium.zeit.de"
       ],
       "format": "PODCAST",
       "relatedSkills": [
@@ -4079,7 +3787,6 @@
       "feedUrl": "https://www.deutschlandfunk.de/zwischentoene-102.xml",
       "allowedHosts": [
         "deutschlandfunk.de",
-        "podcast-mp3.dradio.de",
         "www.deutschlandfunk.de"
       ],
       "format": "PODCAST",
@@ -4103,7 +3810,6 @@
       "name": "Zwischen Hamburg und Haiti",
       "feedUrl": "https://www.ndr.de/nachrichten/info/podcast3012.xml",
       "allowedHosts": [
-        "ndr-podcast.ard-mcdn.de",
         "ndr.de",
         "www.ndr.de"
       ],
@@ -4129,7 +3835,6 @@
       "feedUrl": "https://www.deutschlandfunknova.de/podcast/ueber-schlafen",
       "allowedHosts": [
         "deutschlandfunknova.de",
-        "podcast-mp3.dradio.de",
         "www.deutschlandfunknova.de"
       ],
       "format": "PODCAST",
