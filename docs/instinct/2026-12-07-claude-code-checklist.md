@@ -130,3 +130,22 @@ Not done, in this order (one slice per merge; nothing below is emulator-verified
 7. Playback probe on the emulator: one Commons WebM, one feed MP4.
 Daily-session wiring: reuse `VisualMediaBeat`/`VisualSessionBeat`; a new `DailyBeatType` breaks `SessionInterruptionTest` and the
 `rc_walk.py`/`session_walk.py` strings, so avoid one.
+
+## 8 Dec 2026, late: exercises verified on the emulator, level estimate wired, video feeds
+
+Branch `claude/stoic-archimedes-vfgym2` (on top of main `04bfc12`):
+- `e7665522` Originaltexte: the rule-made gap exercises (`ArticleExercisesSection`, same composable as under web articles)
+  now run under every bundled text; `TextLevelEstimator` is shown as "Niveau (Schätzung): …" in the Originaltexte reader and
+  the article reader. `rc_walk.py` opens a text, checks the level label, starts the exercises, answers one and requires the
+  ✓ solution mark and "Weiter"/"Fertig". All 9 bundled texts produce exercises (checked offline with a port of the extractor).
+- next commit: Podcasts screen "Sendungen im Bild": 3 live video feeds (tagesschau in 100 Sekunden, tagesschau 20 Uhr,
+  tagesthemen; MP4 on tagesschau-progressive.ard-mcdn.de, already permitted by `VideoSourcePolicy`), episode list fetched at
+  open time, tap plays in `VideoLearningPlayer`. `PodcastRssClient` keeps a video enclosure as `videoUrl` only for feeds marked
+  `video`; audio feeds unchanged. `rc_walk.py` playback probe: plays one feed MP4 and one Commons WebM and requires the clock
+  to move off 0:00. DW Video-Thema answered with no video enclosures; the NDR/SWR URLs from the earlier list return 404.
+- Transcript scan (8 Dec): 8 of 143 audio feeds publish `<podcast:transcript>` (VTT, some JSON): Lage der Nation, LNP,
+  bpb APuZ, China und wir, Moove, Nico Lange, Schlusskonferenz, Flurfunk Geschichte. The RSS parser already reads them.
+
+Still open: comprehension questions from transcripts (needs the free model path + "modellgeschätzt" label), speaking retell
+after a listening beat, on-device Whisper for feeds without transcripts, level estimate on Entdecken cards (feed summaries
+are under the 40-word minimum, so this needs the fetched article text).
