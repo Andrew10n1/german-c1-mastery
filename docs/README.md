@@ -133,6 +133,8 @@ unproven: nothing here was rendered on a device, so device rows stay open.
 - [Content overhaul audit](content/content-overhaul-audit.md) — Workstream 01: source-read audit of all 36 core units, domain skew, 16 grammar topics, speaking/writing/reading/listening, integration and prioritized remediation (23 Nov 2026). Historical: the bundle has since grown to 46 units; counts here describe the audit snapshot, not the current bundle.
 - [Adaptive engine and controller](engine/adaptive-engine.md) — how learner evidence, decisions, practice, and adaptation are coordinated.
 - [Visual + daily session spec](design/visual-and-daily-session-spec.md) — consolidated «Ä» visual-design and daily-session specification with a requirement-by-requirement traceability map to the code, genuine gaps and waived items (added 25 Nov 2026).
+- [Sicherung: backup format, scope and import rules](design/backup-format.md) — local profile plus one-file backup (SAF, optional passphrase): data inventory, file format, refusal rules, atomic import (added 7 Dec 2026).
+- [Local profile and one-file backup](changes/2026-12-07-backup-and-local-profile.md) — change note: what was added, the wipe gap it exposed (Fehler-Journal), tests, what is unverified (7 Dec 2026).
 - [UI and navigation](ui/ui-and-navigation.md) — top-level navigation and the purpose of the main screens.
 - [Themes, visuals, and motion](visuals/themes-and-visuals.md) — theme identities, design tokens, and visual-learning components.
 - [Learner data flow](data/data-flow.md) — local storage, external services, backup, and deletion behavior.
