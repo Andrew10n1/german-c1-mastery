@@ -95,7 +95,9 @@ object StintSequenceOptimizer {
         // Authentic-content-first (owner directive, 1 Dec 2026): unit writing
         // prompts grounded in the unit's verified authentic source, when the
         // curated anchor mapping provides one. Keyed by unit id.
-        anchorWritingPrompts: Map<String, String> = emptyMap()
+        anchorWritingPrompts: Map<String, String> = emptyMap(),
+        // Real media (8 Dec 2026): a publisher video offered next to the listening beat; null offline or off-day.
+        realVideo: RealVideoAttachment? = null
     ): OptimizedStintPlan {
         // Content trust gating: untrusted provenance never reaches the selection path.
         val trust = ContentTrustGate.gate(readingPassages, authenticListeningMissions)
@@ -430,7 +432,8 @@ object StintSequenceOptimizer {
                     estimatedMinutes = 8,
                     targetPillar = mission.mappedPillar,
                     evPerMinute = 21f,
-                    authenticListeningMission = mission
+                    authenticListeningMission = mission,
+                    realVideo = realVideo
                 )
             )
         }

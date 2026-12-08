@@ -519,6 +519,10 @@ def walk_session_start(prefix):
         labs = labels(xml)
         L('session beat %d labels: ' % i + ' | '.join(l[:40] for l in labs)[:500])
         has_continue = any('Weiter zum nächsten Schritt' in l for l in labs)
+        # 8 Dec 2026: online on a listening day the listening beat may carry a collapsed "Originalvideo" card. The walk
+        # never taps it (no network or decode in the session walk), so Weiter flows stay deterministic; only a note.
+        if any('Originalvideo einblenden' in l for l in labs):
+            notes.append('%s session beat %d: Originalvideo offered (collapsed, not played here)' % (prefix, i))
         empty = any('noch nicht bereit' in l for l in labs)
         if empty and not has_continue:
             fails.append('%s session beat %d: empty beat with no action (only skip)' % (prefix, i))

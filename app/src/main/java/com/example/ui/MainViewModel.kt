@@ -1354,6 +1354,7 @@ class MainViewModel internal constructor(
         // jobs are deliberately sequenced: otherwise the audio lesson could
         // claim the unique day row before a ready article is considered.
         launchGuarded(Dispatchers.IO) { warmLiveResourcesAndPrepareAuthenticLesson() }
+        launchGuarded(Dispatchers.IO) { warmLiveVideoPool() }
         launchGuarded(Dispatchers.IO) {
             diagnosticController.warmUpCurriculum()
         }
@@ -1361,6 +1362,21 @@ class MainViewModel internal constructor(
             diagnosticController.ensureInitialized()
         }
         launchGuarded { observeRemediationPlansForAdaptiveTasks() }
+    }
+
+    /**
+     * Real media (8 Dec 2026): one video feed per day, newest episodes with a direct, policy-permitted file. Offline or
+     * on any failure the pool stays empty and the listening beat simply has no video; never blocks the session.
+     */
+    private suspend fun warmLiveVideoPool() {
+        runCatching {
+            val feeds = com.example.audio.VideoFeedLibrary.feeds
+            val epochDay = Math.floorDiv(System.currentTimeMillis(), 86_400_000L).toInt()
+            val feed = feeds[Math.floorMod(epochDay, feeds.size)]
+            com.example.audio.PodcastRssClient.fetchFeed(getApplication(), feed).onSuccess { episodes ->
+                com.example.data.resource.LiveVideoPool.updateFromEpisodes(episodes, feed.websiteUrl)
+            }
+        }
     }
 
     private suspend fun warmLiveResourcesAndPrepareAuthenticLesson() {
