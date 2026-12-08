@@ -138,11 +138,11 @@ Branch `claude/stoic-archimedes-vfgym2` (on top of main `04bfc12`):
   now run under every bundled text; `TextLevelEstimator` is shown as "Niveau (Schätzung): …" in the Originaltexte reader and
   the article reader. `rc_walk.py` opens a text, checks the level label, starts the exercises, answers one and requires the
   ✓ solution mark and "Weiter"/"Fertig". All 9 bundled texts produce exercises (checked offline with a port of the extractor).
-- next commit: Podcasts screen "Sendungen im Bild": 3 live video feeds (tagesschau in 100 Sekunden, tagesschau 20 Uhr,
+- Podcasts screen "Sendungen im Bild": 8 live video feeds (tagesschau in 100 Sekunden, tagesschau 20 Uhr, tagesthemen, heute journal, SWR Aktuell BW, Panorama, Terra X Lesch & Co, DW Video-Thema; first three listed in detail:
   tagesthemen; MP4 on tagesschau-progressive.ard-mcdn.de, already permitted by `VideoSourcePolicy`), episode list fetched at
   open time, tap plays in `VideoLearningPlayer`. `PodcastRssClient` keeps a video enclosure as `videoUrl` only for feeds marked
   `video`; audio feeds unchanged. `rc_walk.py` playback probe: plays one feed MP4 and one Commons WebM and requires the clock
-  to move off 0:00. DW Video-Thema answered with no video enclosures; the NDR/SWR URLs from the earlier list return 404.
+  to move off 0:00. Added CDN hosts tvdownloaddw-a.akamaihd.net and podfileszdf-a.akamaihd.net to VideoSourcePolicy (exact hosts).
 - Transcript scan (8 Dec): 8 of 143 audio feeds publish `<podcast:transcript>` (VTT, some JSON): Lage der Nation, LNP,
   bpb APuZ, China und wir, Moove, Nico Lange, Schlusskonferenz, Flurfunk Geschichte. The RSS parser already reads them.
 

@@ -42,7 +42,9 @@ object VideoSourcePolicy {
         "zdfvod-rwrtr.akamaized.net", "ard-mcdn.de", "swr.de",
         "dw.com", "podigee-cdn.net", "deutschlandfunk.de",
         // Wikimedia Commons files (CC video catalogue entries, e.g. .webm); the extension rule still applies
-        "upload.wikimedia.org"
+        "upload.wikimedia.org",
+        // Video feeds (8 Dec 2026): DW and ZDF serve their feed MP4s from these exact CDN hosts (not all of akamaihd.net)
+        "tvdownloaddw-a.akamaihd.net", "podfileszdf-a.akamaihd.net"
     )
 
     /** Hosts that serve media, not web pages — D-43. */
