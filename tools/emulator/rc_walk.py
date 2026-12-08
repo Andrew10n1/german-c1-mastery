@@ -348,9 +348,9 @@ def play_and_check(prefix, what):
         r = sh('adb logcat -d -s SonareVideo:W', 40)
         why = ((r.stdout if r else '') or '').strip().splitlines()[-1:] or ['no SonareVideo error line']
         line = why[0][-220:]
-        if 'Response code: 429' in line:
+        if what == 'commons_webm' and 'ERROR_CODE_IO_BAD_HTTP_STATUS' in line:
             # Host rate-limits the CI runner's IP: not an app fault, but also not a pass.
-            notes.append('%s %s: host answered HTTP 429 (rate limit on the CI runner); playback NOT verified: %s' % (prefix, what, line))
+            notes.append('%s %s: host answered an HTTP error status to the CI runner (rate limit or range refusal); playback NOT verified: %s' % (prefix, what, line))
         else:
             fails.append('%s %s: clock stayed at 0:00 after 15 s (video not decoding?): %s | %s' % (prefix, what, raw, line))
     else:
