@@ -52,19 +52,23 @@ class PodcastLocalAsrRepository(context: Context) {
         requireCapacity()
         if (!modelReady) {
             require(root.usableSpace >= 450_000_000L) { "Mindestens 450 MB freier Speicher für die Modellinstallation nötig" }
+            // Resumable (8 Dec 2026): the partial file survives a dropped connection, a cancel or an app
+            // restart and the next tap continues with a Range request. It is deleted only when the
+            // finished file fails the checksum (corrupt) or after a successful install.
             val temp = File(root, "model.download")
-            try {
-                // No fixed wall-clock deadline: a ~190 MB file on a slow link used to hit the old
-                // 5-minute cap and fail halfway. The size cap (210 MB) and the client's 20 s read
-                // timeout (a stalled connection fails fast) still bound the download.
-                PublicLearningSourceFetch.download(MODEL_URL, temp, 210_000_000L, Long.MAX_VALUE)
-                val sha = MessageDigest.getInstance("SHA-256")
-                temp.inputStream().use { input -> val buffer = ByteArray(8192); while (true) { val n = input.read(buffer); if (n < 0) break; sha.update(buffer, 0, n) } }
-                val actual = sha.digest().joinToString("") { "%02x".format(it) }
-                require(actual == MODEL_SHA256) { "Modellprüfung fehlgeschlagen; Download verworfen" }
-                require(temp.renameTo(model)) { "Modell konnte nicht installiert werden" }
-                File(root, "model.sha256").writeText(MODEL_SHA256)
-            } finally { temp.delete() }
+            // No fixed wall-clock deadline: a ~190 MB file on a slow link used to hit the old
+            // 5-minute cap and fail halfway. The size cap (210 MB) and the client's 20 s read
+            // timeout (a stalled connection fails fast) still bound each attempt.
+            PublicLearningSourceFetch.downloadResumable(MODEL_URL, temp, 210_000_000L, Long.MAX_VALUE)
+            val sha = MessageDigest.getInstance("SHA-256")
+            temp.inputStream().use { input -> val buffer = ByteArray(8192); while (true) { val n = input.read(buffer); if (n < 0) break; sha.update(buffer, 0, n) } }
+            val actual = sha.digest().joinToString("") { "%02x".format(it) }
+            if (actual != MODEL_SHA256) {
+                temp.delete()
+                throw IllegalArgumentException("Modellprüfung fehlgeschlagen; Download verworfen")
+            }
+            require(temp.renameTo(model)) { "Modell konnte nicht installiert werden" }
+            File(root, "model.sha256").writeText(MODEL_SHA256)
         }
     }
 

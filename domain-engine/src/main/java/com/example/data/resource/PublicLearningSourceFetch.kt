@@ -3,6 +3,7 @@ package com.example.data.resource
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
@@ -12,6 +13,7 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.Response
 import java.io.File
+import java.io.FileOutputStream
 import java.io.IOException
 import java.net.InetAddress
 import java.net.URI
@@ -32,7 +34,7 @@ object PublicLearningSourceFetch {
         }).connectTimeout(12, TimeUnit.SECONDS).readTimeout(20, TimeUnit.SECONDS).build()
 
     suspend fun text(url: String, maxBytes: Int = 1_500_000): String = withContext(Dispatchers.IO) {
-        fetch(url, maxBytes.toLong(), android.os.SystemClock.elapsedRealtime() + 30_000L) { body ->
+        fetch(url, maxBytes.toLong(), android.os.SystemClock.elapsedRealtime() + 30_000L) { _, body ->
             val out = java.io.ByteArrayOutputStream()
             body.byteStream().use { input -> copyBounded(input, out, maxBytes.toLong(), Long.MAX_VALUE) }
             out.toByteArray().toString(body.contentType()?.charset(Charsets.UTF_8) ?: Charsets.UTF_8)
@@ -41,7 +43,7 @@ object PublicLearningSourceFetch {
 
     suspend fun download(url: String, file: File, maxBytes: Long, deadlineMs: Long) = withContext(Dispatchers.IO) {
         try {
-            fetch(url, maxBytes, deadlineMs) { body ->
+            fetch(url, maxBytes, deadlineMs) { _, body ->
                 file.outputStream().use { out ->
                     body.byteStream().use { copyBounded(it, out, maxBytes, deadlineMs) }
                 }
@@ -56,12 +58,59 @@ object PublicLearningSourceFetch {
     }
 
     /**
+     * Resumable download for big files (the ~190 MB Whisper model, 8 Dec 2026). The partial [file] is
+     * kept on failure and on cancellation, so a later call continues with `Range: bytes=<size>-`.
+     * A 206 answer is appended; a 200 answer (server ignored the range) restarts the file from zero;
+     * a 416 means the partial is unusable, so it is deleted and the download starts clean. Transient
+     * errors are retried up to [maxAttempts] times with a growing pause. The caller owns the file:
+     * it must verify the finished file (checksum) and delete it when that fails.
+     */
+    suspend fun downloadResumable(
+        url: String,
+        file: File,
+        maxBytes: Long,
+        deadlineMs: Long,
+        maxAttempts: Int = 4
+    ) = withContext(Dispatchers.IO) {
+        var attempt = 0
+        while (true) {
+            attempt++
+            val have = if (file.isFile) file.length() else 0L
+            if (have > maxBytes) file.delete()
+            val start = if (file.isFile) file.length() else 0L
+            try {
+                fetch(url, maxBytes, deadlineMs, rangeStart = start) { code, body ->
+                    val append = start > 0L && code == 206
+                    FileOutputStream(file, append).use { out ->
+                        body.byteStream().use {
+                            copyBounded(it, out, maxBytes - (if (append) start else 0L), deadlineMs)
+                        }
+                    }
+                }
+                return@withContext
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                if (error.message?.contains("HTTP 416") == true) file.delete()
+                if (attempt >= maxAttempts) throw error
+                delay(1_000L * attempt)
+            }
+        }
+    }
+
+    /**
      * Enqueue rather than execute synchronously so cancellation can close the
      * active OkHttp call immediately, including while a response body is read.
      */
     suspend fun <T> executeCancellable(
         call: Call,
         consume: (okhttp3.ResponseBody) -> T
+    ): T = executeCancellableCoded(call) { _, body -> consume(body) }
+
+    /** Same as [executeCancellable], but [consume] also gets the HTTP status code (200 or 206). */
+    private suspend fun <T> executeCancellableCoded(
+        call: Call,
+        consume: (Int, okhttp3.ResponseBody) -> T
     ): T = suspendCancellableCoroutine { continuation ->
         continuation.invokeOnCancellation { call.cancel() }
         try {
@@ -83,7 +132,7 @@ object PublicLearningSourceFetch {
                                 }
                                 require(it.isSuccessful) { "Source unavailable (HTTP ${it.code})" }
                                 val body = requireNotNull(it.body)
-                                consume(body)
+                                consume(it.code, body)
                             }
                             if (continuation.isActive) continuation.resumeWith(Result.success(value))
                         } catch (error: Throwable) {
@@ -105,7 +154,8 @@ object PublicLearningSourceFetch {
         url: String,
         maxBytes: Long,
         deadlineMs: Long = Long.MAX_VALUE,
-        consume: (okhttp3.ResponseBody) -> T
+        rangeStart: Long = 0L,
+        consume: (Int, okhttp3.ResponseBody) -> T
     ): T {
         var next = url
         repeat(4) {
@@ -129,15 +179,16 @@ object PublicLearningSourceFetch {
                 // fetcher (GermanLearningResourceDiscovery) and the ZDF
                 // resolver.
                 .header("User-Agent", "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36")
+                .apply { if (rangeStart > 0L) header("Range", "bytes=$rangeStart-") }
                 .build()
             val call = client.newBuilder()
                 .callTimeout(callTimeoutMs, TimeUnit.MILLISECONDS)
                 .build()
                 .newCall(request)
             try {
-                return executeCancellable(call) { body ->
+                return executeCancellableCoded(call) { code, body ->
                     require(body.contentLength() <= maxBytes) { "Source too large" }
-                    consume(body)
+                    consume(code, body)
                 }
             } catch (redirect: RedirectResponse) {
                 next = uri.resolve(requireNotNull(redirect.location)).toString()
