@@ -253,6 +253,10 @@ fun VisualSessionBeat(
                 verticalArrangement = Arrangement.spacedBy(0.dp)
             ) {
                 BeatHeader(beat = beat, accent = beatAccent, scene = beatScene)
+                // Text des Tages (8 Dec 2026): collapsed card on the one beat the plan attached it to; absent offline / empty pool.
+                beat.realText?.let { realText ->
+                    RealTextAttachmentCard(realText, modifier = Modifier.padding(horizontal = DsSpace.lg, vertical = DsSpace.md))
+                }
                 val isAuthenticStage = beat.authenticLessonStageId != null &&
                     beat.authenticListeningMission == null && beat.readingPassage == null
                 val gatePass = beatHasRenderableContent(

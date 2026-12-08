@@ -1355,6 +1355,7 @@ class MainViewModel internal constructor(
         // claim the unique day row before a ready article is considered.
         launchGuarded(Dispatchers.IO) { warmLiveResourcesAndPrepareAuthenticLesson() }
         launchGuarded(Dispatchers.IO) { warmLiveVideoPool() }
+        launchGuarded(Dispatchers.IO) { warmLiveTextPool() }
         launchGuarded(Dispatchers.IO) {
             diagnosticController.warmUpCurriculum()
         }
@@ -1377,6 +1378,56 @@ class MainViewModel internal constructor(
                 com.example.data.resource.LiveVideoPool.updateFromEpisodes(episodes, feed.websiteUrl)
             }
         }
+    }
+
+    /**
+     * Text des Tages (8 Dec 2026): fills [com.example.data.resource.LiveTextPool] from LOCAL data only (the offline article cache
+     * and the bundled Originaltexte), so it never needs the network and never blocks the session. Any failure leaves the pool as
+     * it was and the session without the card. Also loads the "Unklar" flags so extraction can skip those items.
+     */
+    private suspend fun warmLiveTextPool() {
+        runCatching {
+            val app = getApplication<Application>()
+            com.example.ui.screens.ExerciseFeedbackPrefs.warm(app)
+            val ranks = com.example.ui.screens.FrequencyRanks.load(app.applicationContext)
+            if (ranks.isEmpty()) return@runCatching
+            val candidates = ArrayList<com.example.domain.engine.RealTextAttachment>()
+            val dao = com.example.data.local.AppDatabase.getInstance(app).cachedArticleDao()
+            dao.cachedUrls().take(60).chunked(com.example.ui.screens.ExploreLevelEstimates.URL_CHUNK).forEach { chunk ->
+                dao.getMany(chunk).forEach { c ->
+                    val band = com.example.domain.engine.TextLevelEstimator.estimate(c.body, ranks)?.band
+                    candidates += com.example.domain.engine.RealTextAttachment(
+                        id = "artikel:" + c.url, title = c.title, sourceName = c.sourceName, sourceUrl = c.url,
+                        text = capAtParagraphs(c.body.lines()), band = band
+                    )
+                }
+            }
+            com.example.data.curriculum.LesetexteLoader.load(app).texts.forEach { t ->
+                val body = capAtParagraphs(t.paragraphs)
+                candidates += com.example.domain.engine.RealTextAttachment(
+                    id = "lesetext:" + t.id, title = "${t.author}: ${t.title}", sourceName = t.source.publisher,
+                    sourceUrl = t.source.url, text = body,
+                    band = com.example.domain.engine.TextLevelEstimator.estimate(body, ranks)?.band
+                )
+            }
+            val comfort = com.example.domain.engine.LevelCalibration.comfortBand(
+                com.example.ui.screens.LevelCalibrationStore.load(app)
+            )
+            com.example.data.resource.LiveTextPool.update(candidates, comfort)
+        }
+    }
+
+    /** Whole non-blank paragraphs up to about 6000 characters, joined by newlines. */
+    private fun capAtParagraphs(paragraphs: List<String>): String {
+        val out = StringBuilder()
+        for (p in paragraphs) {
+            val t = p.trim()
+            if (t.isEmpty()) continue
+            if (out.isNotEmpty() && out.length + t.length > 6000) break
+            if (out.isNotEmpty()) out.append('\n')
+            out.append(t)
+        }
+        return out.toString()
     }
 
     private suspend fun warmLiveResourcesAndPrepareAuthenticLesson() {
@@ -1750,7 +1801,10 @@ class MainViewModel internal constructor(
                 // positions, commander prefs).
                 // 7 Dec 2026: Leitner flashcard boxes, the saved-library prefs and the SRS rollout
                 // state sit in SharedPreferences, which the wipe never touched.
-                listOf("flashcards_v1", "sonare_library", "vocab_srs_rollout", "sonare_reading_state").forEach { name ->
+                // 8 Dec 2026: the level-calibration counters and the exercise feedback are cleared too (and the in-memory flags).
+                com.example.domain.engine.ExerciseFeedbackStore.clear()
+                com.example.data.resource.LiveTextPool.clear()
+                listOf("flashcards_v1", "sonare_library", "vocab_srs_rollout", "sonare_reading_state", "sonare_level_calibration", "sonare_exercise_feedback").forEach { name ->
                     getApplication<Application>().getSharedPreferences(name, android.content.Context.MODE_PRIVATE).edit().clear().commit()
                 }
                 sessionProgressDataStore.edit { it.clear() }
