@@ -1,0 +1,86 @@
+name: Feed health
+
+# Monthly content health check (8 Dec 2026). Fetches every podcast and video RSS
+# feed the app ships (PodcastFeedCatalog, PodcastFeedLibrary, VideoFeedLibrary),
+# writes a Markdown + JSON report, uploads it as an artifact and opens/updates ONE
+# GitHub issue titled "Feed health" listing dead and stale feeds. The report is
+# NOT committed. Feed lists are never changed by this workflow.
+on:
+  schedule:
+    - cron: '37 5 3 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: feed-health
+  cancel-in-progress: false
+
+jobs:
+  feed-health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Offline parser tests
+        run: python3 scripts/test_check_feed_health.py
+
+      - name: Check feeds
+        id: check
+        run: |
+          DATE=$(date -u +%Y-%m-%d)
+          echo "date=$DATE" >> "$GITHUB_OUTPUT"
+          python3 scripts/check_feed_health.py --out-dir docs/instinct/feed-health --date "$DATE"
+          cat "docs/instinct/feed-health/$DATE.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload report
+        uses: actions/upload-artifact@v4
+        with:
+          name: feed-health-${{ steps.check.outputs.date }}
+          path: docs/instinct/feed-health/
+          if-no-files-found: error
+
+      - name: Open or update the "Feed health" issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          DATE: ${{ steps.check.outputs.date }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          d = json.load(open(f"docs/instinct/feed-health/{os.environ['DATE']}.json"))
+          feeds = d["feeds"]
+          dead = [f for f in feeds if "dead" in f["flags"]]
+          stale = [f for f in feeds if "stale" in f["flags"]]
+          nohttps = [f for f in feeds if "http-only" in f["flags"] or not f["feed_https"]]
+          L = [f"Feed health run {os.environ['DATE']}: {len(feeds)} feeds, {len(dead)} dead, {len(stale)} stale (> {d['stale_days']} days), {len(nohttps)} http-only.", "",
+               f"Full report: artifact `feed-health-{os.environ['DATE']}` on {os.environ['RUN_URL']}", ""]
+          def sec(title, rows, cols):
+              L.append(f"### {title} ({len(rows)})")
+              L.append("")
+              if not rows:
+                  L.append("None.")
+              for r in rows:
+                  L.append("- " + cols(r))
+              L.append("")
+          sec("Dead", dead, lambda r: f"`{r['id']}` ({r['kind']}) status {r['status']} {r['error'] or 'not valid RSS'} - {r['url']}")
+          sec("Stale", stale, lambda r: f"`{r['id']}` ({r['kind']}) newest item {r['newest_age_days']} days old - {r['url']}")
+          sec("http-only", nohttps, lambda r: f"`{r['id']}` ({r['kind']}) - {r['url']}")
+          L.append("This issue is updated in place each month. Feed lists are not changed automatically.")
+          open("issue-body.md", "w").write("\n".join(L) + "\n")
+          open("issue-needed", "w").write("1" if (dead or stale or nohttps) else "0")
+          PY
+          NUM=$(gh api --paginate "repos/$REPO/issues?state=open&per_page=100" --jq '.[] | select(.pull_request == null and .title == "Feed health") | .number' | head -n1)
+          if [ -n "$NUM" ]; then
+            gh api -X PATCH "repos/$REPO/issues/$NUM" -F body=@issue-body.md > /dev/null
+            echo "Updated issue #$NUM"
+          elif [ "$(cat issue-needed)" = "1" ]; then
+            gh api -X POST "repos/$REPO/issues" -f title="Feed health" -F body=@issue-body.md --jq '.html_url'
+          else
+            echo "All feeds healthy and no open issue; nothing to file."
+          fi

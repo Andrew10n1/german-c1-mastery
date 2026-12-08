@@ -1,0 +1,11 @@
+{
+  "_comment": "Baselines for the 'APK size and dex gate' job in .github/workflows/ci.yml (full dispatch only). null = not yet measured: the job reports only and never fails. apk_bytes is enforced (fail on >10% growth over a non-null baseline); the rest are report-only. Fill apk_bytes and dex_method_count from the job summary of a green full run on main (assemblePersonal, arm64, R8).",
+  "schema": 1,
+  "variant": "personal",
+  "baselines": {
+    "apk_bytes": null,
+    "dex_method_count": null,
+    "startup_ms": null,
+    "memory_mb": null
+  }
+}
