@@ -252,8 +252,15 @@ internal fun ExploreTabRow(
     modifier: Modifier = Modifier
 ) {
     val listState = rememberLazyListState()
-    // Keep the selected tab fully visible, so "Abgeschlossen" never sits half cut off.
-    LaunchedEffect(selected) { listState.animateScrollToItem(selected.ordinal) }
+    // Keep the selected tab fully visible, so "Abgeschlossen" never sits half cut off. Scroll only when
+    // it is not already fully in view, so an early tab never pushes the first tab off the edge.
+    LaunchedEffect(selected) {
+        val info = listState.layoutInfo
+        if (info.visibleItemsInfo.isEmpty()) return@LaunchedEffect
+        val item = info.visibleItemsInfo.firstOrNull { it.index == selected.ordinal }
+        val fullyVisible = item != null && item.offset >= 0 && item.offset + item.size <= info.viewportEndOffset
+        if (!fullyVisible) listState.animateScrollToItem(selected.ordinal)
+    }
     Column(modifier = modifier.fillMaxWidth()) {
         Box(Modifier.fillMaxWidth()) {
             LazyRow(
