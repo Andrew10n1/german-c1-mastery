@@ -152,7 +152,14 @@ object PodcastRssClient {
                 }
                 val episodes = parseRssXml(xml, feed)
                 if (episodes.isNotEmpty()) {
-                    cacheFile.writeText(xml)
+                    // Bug sweep 8 Dec 2026: a failed cache write (disk full) must not turn a
+                    // successfully parsed feed into an error; temp+rename keeps a crash from
+                    // leaving a truncated cache file behind.
+                    runCatching {
+                        val tmp = File(cacheFile.parentFile, cacheFile.name + ".tmp")
+                        tmp.writeText(xml)
+                        if (!tmp.renameTo(cacheFile)) tmp.delete()
+                    }
                 }
                 episodes
             } finally {

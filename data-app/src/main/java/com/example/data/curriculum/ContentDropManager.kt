@@ -118,7 +118,10 @@ object ContentDropManager {
             installed += pack.id
         }
         if (installed.isNotEmpty()) {
-            if (!writeInstalledManifest(installedManifest, installedBefore, manifest.packs)) {
+            // Bug sweep 8 Dec 2026: only packs that actually landed are recorded. Recording every pack
+            // of the manifest marked a pack that failed its checksum or fetch as installed, so a
+            // stale copy on disk was never re-downloaded.
+            if (!writeInstalledManifest(installedManifest, installedBefore, manifest.packs.filter { it.id in installed })) {
                 // The manifest never landed: roll the directory back to the
                 // state the old manifest describes and say so.
                 freshlyInstalled.forEach { it.delete() }

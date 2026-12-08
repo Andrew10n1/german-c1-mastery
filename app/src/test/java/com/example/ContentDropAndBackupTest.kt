@@ -87,6 +87,29 @@ class ContentDropManagerTest {
     }
 
     @Test
+    fun sync_does_not_record_a_pack_that_failed_verification_as_installed() {
+        // Bug sweep 8 Dec 2026: the installed manifest used to list every pack of the remote
+        // manifest, so a pack whose body failed its checksum (while another pack installed)
+        // was never retried once the old copy sat on disk.
+        val dir = tmp.newFolder("drops5")
+        fun body(tag: String) = """{"module":"$tag","lessons":["Text mit genug Länge für $tag, damit die Mindestgröße sicher erreicht wird."],"version":1,"note":"padding so the body passes the realistic minimum pack size check of one hundred twenty eight bytes"}""".toByteArray()
+        val mV1 = body("m1"); val mV2 = body("m2"); val n = body("n")
+        fun manifest(mSha: String) =
+            """{"version":1,"packs":[{"id":"m","file":"m.json","sha256":"$mSha"},{"id":"n","file":"n.json","sha256":"${sha(n)}"}]}"""
+        val url = "https://cdn.example/manifest.json"
+        val first = mapOf(url to manifest(sha(mV1)).toByteArray(), "https://cdn.example/m.json" to mV1, "https://cdn.example/n.json" to n)
+        ContentDropManager.sync(url, dir) { first[it] }
+        // m is republished as v2, but the download is corrupt; n is unchanged.
+        val bad = mapOf(url to manifest(sha(mV2)).toByteArray(), "https://cdn.example/m.json" to "tampered".toByteArray(), "https://cdn.example/n.json" to n)
+        ContentDropManager.sync(url, dir) { bad[it] }
+        // Next sync delivers the good v2: it must be installed, not skipped as "unchanged".
+        val good = mapOf(url to manifest(sha(mV2)).toByteArray(), "https://cdn.example/m.json" to mV2, "https://cdn.example/n.json" to n)
+        val third = ContentDropManager.sync(url, dir) { good[it] } as ContentDropManager.InstallResult.Success
+        assertEquals(listOf("m"), third.installed)
+        assertEquals(String(mV2), File(dir, "m.json").readText())
+    }
+
+    @Test
     fun sync_rolls_back_replaced_pack_when_manifest_write_fails() {
         // D20 (29 Nov 2026): a pack that replaces the working pack must be
         // restorable when the installed-manifest write fails, and the failure
