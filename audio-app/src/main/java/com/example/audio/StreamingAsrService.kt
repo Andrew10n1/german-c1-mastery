@@ -1,5 +1,6 @@
 package com.example.audio
 
+import android.annotation.SuppressLint
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -418,6 +419,9 @@ class StreamingAsrService : Service() {
             )
             .build()
 
+    // POST_NOTIFICATIONS is checked below on API 33+ (not required earlier); lint cannot
+    // see through the combined SDK_INT/permission guard and reports MissingPermission.
+    @SuppressLint("MissingPermission")
     private fun updateNotificationLevel(level: Float) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
             ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) !=
