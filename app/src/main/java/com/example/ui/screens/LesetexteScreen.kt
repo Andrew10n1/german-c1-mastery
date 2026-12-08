@@ -290,6 +290,15 @@ private fun LesetexteReaderView(
                 )
             }
             item {
+                ArticleWordsSection(
+                    paragraphs = text.paragraphs,
+                    seedKey = "lesetext:" + text.id,
+                    onLookup = { word, sentence -> onWordTapped(word, sentence, "${text.author}: ${text.title}") },
+                    contentColor = Color.White,
+                    modifier = Modifier.padding(top = 12.dp)
+                )
+            }
+            item {
                 Spacer(Modifier.height(8.dp))
                 ImmersiveButton(
                     if (isRead) "Gelesen ✓" else "Als gelesen markieren",
