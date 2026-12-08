@@ -136,17 +136,22 @@ fun AussprachePracticeScreen(
         runCatching { player[0]?.release() }
         player[0] = null
         error = null
+        var created: MediaPlayer? = null
         try {
-            val afd = context.assets.openFd(item.assetPath)
+            // Bug sweep 8 Dec 2026: a failed prepare() used to leak the MediaPlayer and the
+            // asset descriptor; both are released on every path now.
             val mp = MediaPlayer()
-            mp.setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
-            afd.close()
+            created = mp
+            context.assets.openFd(item.assetPath).use { afd ->
+                mp.setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
+            }
             mp.setOnCompletionListener { playingId = null }
             mp.prepare()
             mp.start()
             player[0] = mp
             playingId = item.id
         } catch (e: Exception) {
+            runCatching { created?.release() }
             playingId = null
             error = "Wiedergabe nicht möglich."
         }

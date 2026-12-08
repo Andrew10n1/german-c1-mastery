@@ -771,14 +771,14 @@ fun ArticleReaderOverlay(
     }
     LaunchedEffect(textScale, textScaleLoaded) {
         if (textScaleLoaded) {
-            readerDataStore.edit {
+            readerDataStore.editQuietly {
                 it[ReaderPrefs.textScale] = textScale.coerceIn(0.8f, 1.6f)
             }
         }
     }
     LaunchedEffect(readerFontChoice, readerLineHeight, readerDim, textScaleLoaded) {
         if (textScaleLoaded) {
-            readerDataStore.edit {
+            readerDataStore.editQuietly {
                 it[ReaderPrefs.fontFamily] = readerFontChoice
                 it[ReaderPrefs.lineHeightScale] = readerLineHeight.coerceIn(0.9f, 1.4f)
                 it[ReaderPrefs.dimLevel] = readerDim.coerceIn(0f, 0.6f)
@@ -1001,7 +1001,7 @@ fun ArticleReaderOverlay(
     LaunchedEffect(paperMode, paperModeLoaded) {
         if (paperModeLoaded) {
             val value = paperMode
-            readerDataStore.edit { it[ReaderPrefs.paperMode] = value }
+            readerDataStore.editQuietly { it[ReaderPrefs.paperMode] = value }
         }
     }
     var bookmarked by remember(articleKey) { mutableStateOf(false) }
@@ -1041,7 +1041,7 @@ fun ArticleReaderOverlay(
     LaunchedEffect(immersive, immersiveLoaded) {
         if (immersiveLoaded) {
             val value = immersive
-            readerDataStore.edit { it[ReaderPrefs.immersive] = value }
+            readerDataStore.editQuietly { it[ReaderPrefs.immersive] = value }
         }
     }
     LaunchedEffect(notes, articleKey) {
@@ -1050,7 +1050,7 @@ fun ArticleReaderOverlay(
             // previous delay is cancelled, so only the settled text is saved.
             delay(500)
             val value = notes
-            readerDataStore.edit { it[ReaderPrefs.notes(articleKey)] = value }
+            readerDataStore.editQuietly { it[ReaderPrefs.notes(articleKey)] = value }
         }
     }
     // The rail is the same hairline, but its fill is now the honest
@@ -1236,7 +1236,7 @@ fun ArticleReaderOverlay(
                     bookmarked = !bookmarked
                     val value = bookmarked
                     scope.launch {
-                        readerDataStore.edit { it[ReaderPrefs.bookmark(articleKey)] = value }
+                        readerDataStore.editQuietly { it[ReaderPrefs.bookmark(articleKey)] = value }
                     }
                 },
                 showNotes = showNotes,
@@ -1898,4 +1898,19 @@ internal fun ArticleContextDrawer(
         }
     }
         }
+}
+
+/**
+ * Bug sweep 8 Dec 2026: reader preference writes (text size, paper mode, immersive, notes,
+ * bookmark) were unguarded, so an IOException from a full disk or corrupt store crashed the
+ * reader. A failed write now only logs; the in-memory state stays as the learner set it.
+ */
+private suspend fun androidx.datastore.core.DataStore<androidx.datastore.preferences.core.Preferences>.editQuietly(
+    block: (androidx.datastore.preferences.core.MutablePreferences) -> Unit
+) {
+    try {
+        edit { block(it) }
+    } catch (error: IOException) {
+        Log.w("ArticleReader", "Preference write failed: ${error.message}")
+    }
 }

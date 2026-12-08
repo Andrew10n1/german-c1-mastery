@@ -112,7 +112,12 @@ fun HoerbuchRetellScreen(
     var loadedClipId by remember { mutableStateOf<String?>(null) }
     DisposableEffect(Unit) { onDispose { player.release() } }
     LaunchedEffect(Unit) {
-        consent = context.applicationContext.contentDataStore.data.first()[ContentPrefs.VOICE_RECORDING_CONSENT] ?: false
+        // Bug sweep 8 Dec 2026: a corrupt DataStore must degrade to "no consent yet", not crash.
+        consent = try {
+            context.applicationContext.contentDataStore.data.first()[ContentPrefs.VOICE_RECORDING_CONSENT] ?: false
+        } catch (error: java.io.IOException) {
+            false
+        }
     }
     LaunchedEffect(playing) {
         while (playing) {

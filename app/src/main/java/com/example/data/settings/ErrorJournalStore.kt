@@ -29,7 +29,14 @@ object ErrorJournalStore {
     private const val MAX_RECORDS = 200
 
     suspend fun load(dataStore: DataStore<Preferences>): List<MistakeRecord> {
-        val raw = dataStore.data.first()[KEY_JOURNAL] ?: return emptyList()
+        // Bug sweep 8 Dec 2026: a corrupt preferences file made data.first() throw an IOException
+        // into the produceState of the journal screens (crash on open); degrade to an empty journal.
+        val prefs = try {
+            dataStore.data.first()
+        } catch (error: java.io.IOException) {
+            return emptyList()
+        }
+        val raw = prefs[KEY_JOURNAL] ?: return emptyList()
         return decode(raw)
     }
 

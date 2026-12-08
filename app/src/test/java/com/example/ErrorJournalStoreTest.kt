@@ -164,4 +164,17 @@ class ErrorJournalStoreTest {
         }
         assertEquals(20, ErrorJournalStore.load(store).size)
     }
+
+    // Bug sweep 8 Dec 2026: a corrupt preferences file makes data.first() throw an IOException;
+    // the journal screens must get an empty journal instead of a crash.
+    @Test
+    fun `load returns an empty journal when the DataStore read fails`() = runBlocking {
+        val broken = object : DataStore<Preferences> {
+            override val data: kotlinx.coroutines.flow.Flow<Preferences> =
+                kotlinx.coroutines.flow.flow { throw java.io.IOException("corrupt") }
+            override suspend fun updateData(transform: suspend (Preferences) -> Preferences): Preferences =
+                throw java.io.IOException("corrupt")
+        }
+        assertEquals(emptyList<Any>(), ErrorJournalStore.load(broken))
+    }
 }

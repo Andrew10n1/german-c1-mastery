@@ -688,7 +688,13 @@ object GermanLearningResourceDiscovery {
                 }
                 val parsed = parseFeed(body, feed)
                 if (parsed.isEmpty()) error("RSS-Feed von ${feed.name} enthält keine nutzbaren Einträge.")
-                cache.writeText(body)
+                // Bug sweep 8 Dec 2026: cache write failures (disk full) must not discard a
+                // successfully parsed feed; temp+rename avoids a truncated cache on a crash.
+                runCatching {
+                    val tmp = File(cache.parentFile, cache.name + ".tmp")
+                    tmp.writeText(body)
+                    if (!tmp.renameTo(cache)) tmp.delete()
+                }
                 parsed.map { it.copy(origin = ResourceOrigin.LIVE_FEED) }
             } finally {
                 connection.disconnect()

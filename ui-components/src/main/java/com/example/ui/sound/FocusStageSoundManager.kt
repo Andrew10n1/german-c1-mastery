@@ -132,7 +132,9 @@ object FocusStageSoundManager {
             val id = soundPool.load(appContext, soundRes.getValue(cue), 1)
             loadedIds[cue] = id
         }
-        appScope.launch { hydrateMute() }
+        // Bug sweep 8 Dec 2026: appScope has no exception handler, so a corrupt DataStore
+        // (IOException from data.first()) used to crash the process; default to unmuted.
+        appScope.launch { runCatching { hydrateMute() } }
     }
 
     private suspend fun hydrateMute() {
@@ -148,7 +150,12 @@ object FocusStageSoundManager {
     fun setMuted(context: Context, value: Boolean) {
         if (value) stopAmbience()
         appScope.launch {
-            dataStore.edit { it[MUTED_KEY] = value }
+            // A failed write still applies the choice for this process (same crash reason as above).
+            try {
+                dataStore.edit { it[MUTED_KEY] = value }
+            } catch (error: java.io.IOException) {
+                android.util.Log.w("FocusStageSound", "Could not persist mute: ${error.message}")
+            }
             mutedFlow.emit(value)
         }
     }
@@ -200,18 +207,26 @@ object FocusStageSoundManager {
                 .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
                 .build()
         )
-        player.setDataSource(appContext, android.net.Uri.parse("android.resource://${appContext.packageName}/${res}"))
-        player.isLooping = true
-        player.setVolume(0.22f, 0.22f)
-        player.prepareAsync()
-        player.setOnPreparedListener { it.start() }
+        try {
+            player.setDataSource(appContext, android.net.Uri.parse("android.resource://${appContext.packageName}/${res}"))
+            player.isLooping = true
+            player.setVolume(0.22f, 0.22f)
+            player.setOnPreparedListener { it.start() }
+            player.prepareAsync()
+        } catch (error: Exception) {
+            // Ambience is decoration: a failed player must neither crash the screen nor leak.
+            runCatching { player.release() }
+            if (ambiencePlayer === player) ambiencePlayer = null
+        }
     }
 
     /** Stop the world ambience; safe when nothing is playing. */
     fun stopAmbience() {
+        // Bug sweep 8 Dec 2026: stop() throws IllegalStateException on a player that is still
+        // preparing (leaving the screen right after startAmbience); release() must still run.
         ambiencePlayer?.let {
-            it.stop()
-            it.release()
+            runCatching { it.stop() }
+            runCatching { it.release() }
         }
         ambiencePlayer = null
     }
