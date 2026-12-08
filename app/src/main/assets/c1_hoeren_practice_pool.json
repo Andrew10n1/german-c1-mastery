@@ -394,15 +394,15 @@
     {
      "n": 12,
      "id": "Pressefreiheit_p016-n03",
-     "type": "wortschatz",
-     "question": "Was bedeutet „Zeugnisverweigerungsrecht“ für Journalisten nach dem Zusammenhang im Text?",
+     "type": "detail",
+     "question": "Worin konkretisiert sich die Pressefreiheit laut Aufnahme zum Beispiel?",
      "options": {
-      "a": "Sie dürfen ohne Genehmigung keine Zeugenaussagen veröffentlichen.",
-      "b": "Sie müssen vor Gericht stets als Zeugen aussagen und Quellen nennen.",
-      "c": "Sie dürfen vor Gericht bestimmte Aussagen, zum Beispiel über Informanten, verweigern."
+      "a": "in einem eigenen Zeugnisverweigerungsrecht für Journalisten",
+      "b": "in einer staatlichen Förderung jeder Redaktion",
+      "c": "in einem Anspruch auf kostenlosen Zugang zu allen Gerichtsakten"
      },
-     "answer": "c",
-     "evidence": "Zeugnisverweigerungsrecht",
+     "answer": "a",
+     "evidence": "Die Pressefreiheit konkretisiert sich zum Beispiel in einem eigenen Zeugnisverweigerungsrecht",
      "modelDrafted": true,
      "revision": "new"
     },
