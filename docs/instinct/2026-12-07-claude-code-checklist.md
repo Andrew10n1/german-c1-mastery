@@ -149,3 +149,12 @@ Branch `claude/stoic-archimedes-vfgym2` (on top of main `04bfc12`):
 Still open: comprehension questions from transcripts (needs the free model path + "modellgeschätzt" label), speaking retell
 after a listening beat, on-device Whisper for feeds without transcripts, level estimate on Entdecken cards (feed summaries
 are under the 40-word minimum, so this needs the fetched article text).
+
+### Merge 11 (8 Dec 2026) and what follows
+- merge 11 = `e7665522` (Originaltexte exercises + level estimate). Gate: CI #48076924846 unit shards, script checks, R8 green;
+  lint app 26/58, audio-app 7/6 (baseline); RC smoke #48076931244 PASS, 52 checks: the walk answered an exercise online and
+  offline ("Übung 1 von 5", gap sentence, option tapped, ✓ + Weiter). Rollback `rollback/pre-merge11` = `04bfc125`.
+  (`rollback/pre-merge10` = `b67012ed`; it was moved by mistake for a minute and restored.)
+- On the branch, not merged yet: `70a4b01` video feeds + playback probe (gate running), `HoerbuchRetellScreen`
+  (Nacherzählen: rule-based key-word count, no AI, no grade), rule-made exercises under a publisher podcast transcript
+  (`PodcastPlayerCard.transcriptExtras`; never under a local KI transcript).
