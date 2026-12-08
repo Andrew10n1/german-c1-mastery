@@ -8,7 +8,9 @@ data class PodcastFeedSpec(
     val websiteUrl: String,
     val allowFeedDiskCache: Boolean = true,
     val companionUrl: String? = null,
-    val accessNoteDe: String? = null
+    val accessNoteDe: String? = null,
+    /** Topic and format tags (WISSEN, POLITIK, FEATURE, ...), used by [PodcastFeedPicker]. Empty for the hand-picked base feeds. */
+    val tags: Set<String> = emptySet()
 )
 
 /**
@@ -17,7 +19,7 @@ data class PodcastFeedSpec(
  */
 object PodcastFeedCatalog {
 
-    val feeds: List<PodcastFeedSpec> = listOf(
+    private val baseFeeds: List<PodcastFeedSpec> = listOf(
         PodcastFeedSpec(
             id = "dlfnova_history",
             name = "Deutschlandfunk Nova · Eine Stunde History",
@@ -134,6 +136,12 @@ object PodcastFeedCatalog {
             accessNoteDe = "BR-RSS: unverändert, nichtkommerziell, mit Quellenlink; keine Feed-Archivierung/Weitergabe. Manuskripte nur beim Anbieter öffnen."
         )
     )
+
+    /**
+     * Hand-picked base feeds first (the first one stays dlfnova_history), then the generated library, then the BR feed that is
+     * kept last. Library ids start with `lib_` and never clash with a base id.
+     */
+    val feeds: List<PodcastFeedSpec> = baseFeeds.dropLast(1) + PodcastFeedLibrary.feeds.filter { lib -> baseFeeds.none { it.id == lib.id || it.rssUrl == lib.rssUrl } } + baseFeeds.last()
 
     /** Config ids in c1_content_sources.json that map to a playable RSS feed id. */
     private val CONFIG_FEED_ALIASES = mapOf(

@@ -13,6 +13,7 @@ import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
@@ -348,6 +349,42 @@ object GermanLearningResourceDiscovery {
             .mapNotNull { i -> runCatching { C1SkillDomain.valueOf(arr.getString(i)) }.getOrNull() }
             .toSet()
 
+    /** Library feeds (id prefix `lib_`) are chosen per refresh; the hand-picked core feeds are always fetched. */
+    private const val LIBRARY_FEED_PREFIX = "lib_"
+    private const val LIBRARY_FEEDS_PER_REFRESH = 24
+    private const val FEED_FETCH_PARALLELISM = 8
+
+    private fun daySeed(): Long = System.currentTimeMillis() / 86_400_000L
+
+    /**
+     * Adapts what the app fetches to the learner: every core feed, plus the [limit] library feeds that fit the weak skill
+     * ([skillFocus] in the feed's related skills) and the learner's interest topics best. A seeded tie-break rotates the
+     * rest with the day, so new shows keep appearing without fetching all of them each time. Pure and deterministic.
+     */
+    fun selectFeedsToFetch(
+        feeds: List<ResourceFeed>,
+        skillFocus: C1SkillDomain?,
+        interestTopics: Set<String>,
+        seed: Long,
+        limit: Int = LIBRARY_FEEDS_PER_REFRESH
+    ): List<ResourceFeed> {
+        val core = feeds.filterNot { it.id.startsWith(LIBRARY_FEED_PREFIX) }
+        val library = feeds.filter { it.id.startsWith(LIBRARY_FEED_PREFIX) }
+        if (library.isEmpty()) return core
+        val rnd = kotlin.random.Random(seed)
+        val topics = interestTopics.map { it.lowercase() }.toSet()
+        val picked = library
+            .map { f ->
+                val skill = if (skillFocus != null && skillFocus in f.relatedSkills) 3.0 else 0.0
+                val interest = f.topics.count { it.lowercase() in topics } * 2.0
+                f to (skill + interest + rnd.nextDouble() * 2.5)
+            }
+            .sortedByDescending { it.second }
+            .take(limit)
+            .map { it.first }
+        return core + picked
+    }
+
     suspend fun discoverForExplore(
         context: Context,
         skillFocus: C1SkillDomain? = null,
@@ -355,10 +392,12 @@ object GermanLearningResourceDiscovery {
         forceRefresh: Boolean = false,
         interestProfile: com.example.domain.engine.TopicInterestProfile? = null
     ): Result<ResourceDiscoveryReport> = withContext(Dispatchers.IO) {
-        val (feedDefs, curatedDefs) = sources(context)
+        val (allFeeds, curatedDefs) = sources(context)
+        val feedDefs = selectFeedsToFetch(allFeeds, skillFocus, interestTopics, daySeed())
+        val gate = kotlinx.coroutines.sync.Semaphore(FEED_FETCH_PARALLELISM)
         val results = coroutineScope {
             feedDefs.map { feed ->
-                async { feed to fetchFeed(context, feed, forceRefresh) }
+                async { feed to gate.withPermit { fetchFeed(context, feed, forceRefresh) } }
             }.awaitAll()
         }
         val failures = results.mapNotNull { (feed, result) ->
@@ -411,10 +450,12 @@ object GermanLearningResourceDiscovery {
         interestTopics: Set<String> = emptySet(),
         interestProfile: com.example.domain.engine.TopicInterestProfile? = null
     ): Result<ResourceDiscoveryReport> = withContext(Dispatchers.IO) {
-        val (feedDefs, curatedDefs) = sources(context)
+        val (allFeeds, curatedDefs) = sources(context)
+        val feedDefs = selectFeedsToFetch(allFeeds, plan.skill, interestTopics, daySeed())
+        val gate = kotlinx.coroutines.sync.Semaphore(FEED_FETCH_PARALLELISM)
         val results = coroutineScope {
             feedDefs.map { feed ->
-                async { feed to fetchFeed(context, feed) }
+                async { feed to gate.withPermit { fetchFeed(context, feed) } }
             }.awaitAll()
         }
         buildPlanReport(results, plan, interestTopics, curatedDefs, interestProfile)
