@@ -311,7 +311,10 @@ internal fun ExploreFilterBar(
     resultCount: Int,
     onOpenFilters: () -> Unit,
     activeChips: List<Pair<String, () -> Unit>>,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    /** Null hides the "Für mich passend" sort chip. */
+    onToggleFitSort: (() -> Unit)? = null,
+    fitSort: Boolean = false
 ) {
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -360,6 +363,17 @@ internal fun ExploreFilterBar(
                         )
                     }
                 }
+            }
+            // Optional sort (8 Dec 2026): only offered once the learner's own exercises calibrated a comfortable band.
+            if (onToggleFitSort != null) {
+                Spacer(Modifier.width(8.dp))
+                ExploreFilterChip(
+                    label = "Für mich passend",
+                    selected = fitSort,
+                    onClick = onToggleFitSort,
+                    compact = true,
+                    modifier = Modifier.testTag("explore_sort_fit")
+                )
             }
             Spacer(Modifier.weight(1f))
             Text(

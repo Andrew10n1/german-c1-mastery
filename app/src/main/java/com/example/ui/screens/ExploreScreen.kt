@@ -215,6 +215,11 @@ fun ExploreScreen(
     var searchQuery by rememberSaveable { mutableStateOf("") }
     // The Filter button opens one sheet (Thema, Quelle, Niveau, Dauer) instead of three chip rows.
     var filterSheetOpen by rememberSaveable { mutableStateOf(false) }
+    // "Für mich passend" (8 Dec 2026): optional, off by default, reversible. Needs calibration and cached-text level estimates.
+    var fitSort by rememberSaveable { mutableStateOf(false) }
+    val calibration = LocalLevelCalibration.current
+    val levelEstimates = LocalExploreLevels.current
+    val comfortBand = remember(calibration) { com.example.domain.engine.LevelCalibration.comfortBand(calibration) }
     // Entrance stagger plays once per visit; cards that scroll in later appear instantly.
     var entered by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) {
@@ -272,6 +277,11 @@ fun ExploreScreen(
         if (selectedTab == ExploreTab.ABGESCHLOSSEN) list else list.filter { r -> allResources.any { it.url == r.url } }
     }
         .sortedByDescending { resource -> exploreInterestScore(resource, interestTopics) }
+        .let { list ->
+            if (fitSort && comfortBand != null) {
+                com.example.domain.engine.LevelCalibration.orderByFit(list, comfortBand) { levelEstimates[it.url] }
+            } else list
+        }
 
     val featuredResource = resources.firstOrNull()
 
@@ -356,6 +366,8 @@ fun ExploreScreen(
                         ),
                         resultCount = resources.size,
                         onOpenFilters = { filterSheetOpen = true },
+                        onToggleFitSort = if (comfortBand != null && levelEstimates.isNotEmpty()) ({ fitSort = !fitSort }) else null,
+                        fitSort = fitSort,
                         activeChips = buildList<Pair<String, () -> Unit>> {
                             selectedTopic?.let { add(sourceTagLabelDe(it) to { selectedTopic = null }) }
                             selectedSource?.let { add(it to { selectedSource = null }) }

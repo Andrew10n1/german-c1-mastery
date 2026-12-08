@@ -75,6 +75,12 @@ fun ArticleExercisesSection(
         ArticleExerciseExtractor.gapExercises(paragraphs, ranks, max = 5, seed = seedKey.hashCode().toLong())
     }
     if (exercises.isEmpty()) return
+    // Learner-relative calibration (8 Dec 2026): count each exercise once per composition under the article's estimated band.
+    val appContext = LocalContext.current.applicationContext
+    val articleBand = remember(paragraphs, ranks) {
+        if (ranks.isEmpty()) null else TextLevelEstimator.estimate(paragraphs.joinToString("\n"), ranks)?.band
+    }
+    val countedExercises = remember(seedKey) { mutableSetOf<Int>() }
     var started by rememberSaveable(seedKey) { mutableStateOf(false) }
     var index by rememberSaveable(seedKey) { mutableIntStateOf(0) }
     var picked by rememberSaveable(seedKey, index) { mutableIntStateOf(-1) }
@@ -113,6 +119,7 @@ fun ArticleExercisesSection(
                         picked = i
                         val ok = i == e.answerIndex
                         if (ok) correctCount++
+                        if (articleBand != null && countedExercises.add(index)) LevelCalibrationStore.record(appContext, articleBand, ok)
                         onAnswered?.invoke(e, option, ok)
                     }
                 },
