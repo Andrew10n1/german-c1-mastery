@@ -175,6 +175,19 @@ internal fun ExploreFeedCard(
                     overflow = TextOverflow.Ellipsis
                 )
             }
+            // Only when this article's text is already cached locally (see ExploreLevelEstimates); never fetched for the label.
+            val levelBand = LocalExploreLevels.current[resource.url]
+            if (levelBand != null) {
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    text = ExploreLevelEstimates.labelDe(levelBand),
+                    style = DaylightLabel,
+                    color = SbeColors.TextSecondary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.testTag("explore_card_level_${resource.id}")
+                )
+            }
             val trust = feedCardTrust(resource)
             if (trust.isNotBlank()) {
                 Spacer(Modifier.height(6.dp))

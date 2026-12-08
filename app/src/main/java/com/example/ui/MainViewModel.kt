@@ -1250,6 +1250,35 @@ class MainViewModel internal constructor(
     )
     val exploreState: StateFlow<ExploreUiState> = _exploreState.asStateFlow()
 
+    private val _exploreLevels = MutableStateFlow<Map<String, com.example.domain.engine.TextLevelEstimator.Band>>(emptyMap())
+    /** Estimated text level (Schätzung) per article URL, only for articles whose text is already in the local cache. */
+    val exploreLevels: StateFlow<Map<String, com.example.domain.engine.TextLevelEstimator.Band>> = _exploreLevels.asStateFlow()
+
+    /**
+     * Reads cached article bodies for the Entdecken items (local Room read only; no network) and estimates their level.
+     * Called when the item set changes and after an article was opened (which caches its body).
+     */
+    fun refreshExploreLevels() {
+        val state = _exploreState.value
+        val urls = (state.report?.resources.orEmpty() + state.savedResources).map { it.url }.distinct()
+        if (urls.isEmpty()) return
+        launchGuarded(Dispatchers.IO) {
+            try {
+                val dao = com.example.data.local.AppDatabase.getInstance(getApplication()).cachedArticleDao()
+                val bodies = LinkedHashMap<String, String>()
+                urls.chunked(com.example.ui.screens.ExploreLevelEstimates.URL_CHUNK).forEach { chunk ->
+                    dao.getMany(chunk).forEach { bodies[it.url] = it.body }
+                }
+                val ranks = com.example.ui.screens.FrequencyRanks.load(getApplication<Application>().applicationContext)
+                _exploreLevels.value = com.example.ui.screens.ExploreLevelEstimates.compute(bodies, ranks)
+            } catch (error: CancellationException) {
+                throw error
+            } catch (_: Exception) {
+                // No cache or no ranks: cards simply show no level line.
+            }
+        }
+    }
+
     private val _aiOrchestrationState = MutableStateFlow<AiOrchestrationUiState>(AiOrchestrationUiState.Idle)
     val aiOrchestrationState: StateFlow<AiOrchestrationUiState> = _aiOrchestrationState.asStateFlow()
 

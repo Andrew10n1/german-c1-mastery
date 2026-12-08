@@ -73,4 +73,13 @@ class CachedArticleDaoTest {
         assertEquals(0, dao.pruneBeyondCap(200))
         assertEquals(1, dao.count())
     }
+
+    @Test
+    fun getMany_returns_only_the_cached_urls_asked_for() = runBlocking {
+        val now = System.currentTimeMillis()
+        dao.save(body("https://example.com/a", now))
+        dao.save(body("https://example.com/b", now))
+        val got = dao.getMany(listOf("https://example.com/a", "https://example.com/missing"))
+        assertEquals(listOf("https://example.com/a"), got.map { it.url })
+    }
 }
