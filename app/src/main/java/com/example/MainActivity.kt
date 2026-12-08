@@ -2,6 +2,7 @@ package com.example
 
 import android.content.Intent
 import android.os.Bundle
+import androidx.core.content.edit
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import androidx.activity.ComponentActivity
@@ -206,7 +207,7 @@ fun GermanC1AppRoot(
     }
     LaunchedEffect(openDestination) {
         if (openDestination != null && !welcomePreferences.getBoolean("welcome_completed", false)) {
-            welcomePreferences.edit().putBoolean("welcome_completed", true).apply()
+            welcomePreferences.edit { putBoolean("welcome_completed", true) }
         }
     }
 
@@ -224,7 +225,7 @@ fun GermanC1AppRoot(
     if (!hasCompletedWelcome) {
         SonareWelcomeScreen(
             onStart = {
-                welcomePreferences.edit().putBoolean("welcome_completed", true).apply()
+                welcomePreferences.edit { putBoolean("welcome_completed", true) }
                 hasCompletedWelcome = true
             },
             // 7 Dec 2026 (UX slice B8): the optional goal card persists through the same path the Profil goal knob uses.
@@ -235,7 +236,7 @@ fun GermanC1AppRoot(
 
     if (!personalisationDone) {
         val finishPersonalisation = {
-            welcomePreferences.edit().putBoolean("personalisation_done", true).apply()
+            welcomePreferences.edit { putBoolean("personalisation_done", true) }
             personalisationDone = true
         }
         com.example.ui.screens.PersonalisationRoute(
