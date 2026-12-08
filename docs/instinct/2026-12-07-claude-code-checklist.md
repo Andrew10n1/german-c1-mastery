@@ -3,10 +3,21 @@
 Legend: DONE = merged to main with gate evidence · VERIFIED = compiled and tested in CI on the exact commit,
 not yet merged · WRITTEN = code exists, not yet compiled/verified · TODO.
 
-Rollback note: the authoring sandbox cannot push tags (git "remote end hung up", refs API 403), so no remote
-`rollback-pre-*` tag exists for these merges. The pre-merge SHA is recorded instead; owner decision needed on how
-rollback points should be made. Pre-merge SHAs: `b76115b4` (M0), `789387f1` (M1), `8b0de0d1` (merge 2),
-`9493d32e` (merge 3), `15bee989` (merge 4).
+Rollback note: the authoring sandbox cannot push tags (git "remote end hung up", refs API 403). Owner decision
+(7 Dec): use branches per milestone, `rollback/pre-<name>`, at the pre-merge main SHA. Pre-merge SHAs: `b76115b4` (M0),
+`789387f1` (M1), `8b0de0d1` (merge 2), `9493d32e` (merge 3), `15bee989` (merge 4), `fea98dd1` (merge 6, branch
+`rollback/pre-merge6` to be created at merge time).
+
+## Status 8 Dec 2026 — merge 6 candidate (not yet merged)
+Branch `claude/brave-albattani-hqmrnd`, gated SHA `5945daae`. Contents: design system (tokens, editorial primitives,
+SkillDot), Heute/Fortschritt/Welcome/Studio/Bibliothek/Entdecken redesign, audio transport + Hörbuch player +
+Nachsprechen result UI + flashcard grades + reader typography, adaptive placement (CAT, 176 items), local profile +
+one-file backup, Hören üben pool 39 passages / 364 questions (labelled modellgeschätzt), Podcasts (22 catalogue entries),
+Jan Brandner persona, orphan photo removal (lint).
+Gate evidence so far: compile #427 green on `5945daae`; earlier head `6e71fa75`: CI #2729 all unit shards, script checks,
+R8 gate green; lint app 26 errors / 71 warnings (3 over baseline: orphaned `photo_disc_*` jpgs — removed in `5945daae`),
+audio-app 7 / 6; RC smoke #65 green. Still needed on `5945daae`: Android CI full dispatch (lint at <=68 app
+warnings, errors only StreamingAsrService.kt:432), RC smoke #66 verdict. Then: `rollback/pre-merge6`, fast-forward by exact SHA.
 
 ## M0 — handover on main
 - DONE: exams hidden, 4-tab dock, FSRS slices, rc_walk fix. RC smoke PASS 36 checks; lint at exact baseline.
