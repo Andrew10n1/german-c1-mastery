@@ -101,3 +101,32 @@ Exams stay hidden (`ExamFeature.enabled = false`). No exam content is built.
   open; they need a visual review pass (visual-preview.yml renders PNGs to docs/preview/), not a blind edit.
 - Podcast ASR for Forschergeist/LNP and the link cards already exist in the app (PodcastsScreen). The five
   unverified sources stay link-only (owner-decisions #11).
+
+## 8 Dec 2026, evening: merges 8 and 9, content expansion status
+
+Merged (gated on the exact SHA, rollback branches pushed):
+- merge 8 `d7be25ed` (batch 2b copy), rollback `rollback/pre-merge8`.
+- merge 9 `b67012ed`: Entdecken tab scroll, 25 verified Commons videos with in-app playback (`videoUrl`), 131-feed podcast library
+  with skill/interest based fetch selection, licence chips removed (owner decision 14). CI green except expected lint baseline
+  (26/58 and 7/6, entries identical to d7be25ed), RC smoke PASS 48 checks, screenshots red only on "Compare baselines".
+  Rollback `rollback/pre-merge9` = d7be25ed.
+
+Known defect shipped in merge 9, fixed on `work/library-hosts` (not merged): the 127 library feeds in `c1_content_sources.json` had
+`allowedHosts` built from the feed host and one enclosure host only. The app drops items whose `<link>` host is not listed, so most
+library items would not have shown in Entdecken. `scripts/fix_feed_hosts.py` recomputes hosts from live redirects and item links and
+removes feeds without item links (9 feeds stay in `PodcastFeedLibrary` only). Also on that branch: `TextLevelEstimator` (pure, tested,
+not wired). Next gate: CI + lint + RC smoke + screenshots on the exact tip, then merge 10.
+
+Not done, in this order (one slice per merge; nothing below is emulator-verified):
+1. Video feeds with direct MP4 (DW Video-Thema, SWR Aktuell, Panorama, extra 3; hosts tvdownloaddw-a.akamaihd.net,
+   ndr-progressive.ard-mcdn.de, swr-dl.ard-mcdn.de, wdrmedien-a.akamaihd.net). Discovery ignores `<enclosure>` for video items, so the
+   resource needs a direct-media field and `VideoSourcePolicy` needs the CDN hosts.
+2. Level estimate wired into Entdecken cards and `selectFeedsToFetch`.
+3. Transcripts: scan feeds for `<podcast:transcript>`; offer on-device Whisper for the rest.
+4. Comprehension questions from transcripts ("modellgeschätzt", wrong answers into `ErrorJournalEngine`); check how the existing AI
+   feedback calls the model and that it stays free.
+5. Rule-generated cloze/vocabulary tasks from live article text.
+6. Speaking retell after a listening beat (existing ASR + feedback).
+7. Playback probe on the emulator: one Commons WebM, one feed MP4.
+Daily-session wiring: reuse `VisualMediaBeat`/`VisualSessionBeat`; a new `DailyBeatType` breaks `SessionInterruptionTest` and the
+`rc_walk.py`/`session_walk.py` strings, so avoid one.
