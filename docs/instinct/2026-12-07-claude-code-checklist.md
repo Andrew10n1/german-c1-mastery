@@ -66,3 +66,16 @@ warnings, errors only StreamingAsrService.kt:432), RC smoke #66 verdict. Then: `
   onboarding goal card; German copy pass 2 (terminology, plurals, generic errors, curriculum data Sie→du).
 
 Exams stay hidden (`ExamFeature.enabled = false`). No exam content is built.
+
+## 8 Dec 2026 — after merge 6 (main = 5945daae, rollback/pre-merge6 = fea98dd1)
+- Gate evidence for merge 6: RC smoke #66 green on 5945daae; CI #2731 (b3810ab5, docs-only on top) unit shards,
+  script checks and R8 green; lint (attempt 3, after Maven 429 reruns) app 68 warnings / 26 errors, audio-app 6/7,
+  only StreamingAsrService.kt:432 as a file-level error.
+- Branch `work/batch1-studio-tidy`: (1) Studio odd last tile spans full width; (2) Vokabelkarten "Leicht" real
+  fourth grade (owner-decisions #10); (3) Whisper model download resumable with HTTP Range (kept partial, 206
+  append, 200/416 restart, 4 retries). Not device-tested: a dropped-connection resume needs a phone.
+- FSRS test investigation: `FsrsPersonalizerTest.mismatchedLearnerImprovesAtFullStage` is seeded (`Random(7)`),
+  the personalizer has no randomness or clock, so the test is deterministic. A pass in CI is a real pass. No change.
+- Podcast sources: see owner-decisions #11 (blocked network; stays link-only).
+- Not faked: empirical calibration of the 176 placement items needs real learner responses (none exist), so the
+  bands stay priors labelled "Schätzung". WebM/Ogg playback on API 24 needs a device or emulator run.
