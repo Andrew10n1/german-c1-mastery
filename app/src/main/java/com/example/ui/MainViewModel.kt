@@ -753,6 +753,7 @@ class MainViewModel internal constructor(
             com.example.notification.LearningReminderScheduler.scheduleOrUpdate(getApplication(), config)
             com.example.work.WhisperPrefetchWorker.enqueue(getApplication())
             com.example.work.FsrsPersonalizationWorker.enqueue(getApplication())
+            com.example.work.AutoBackupWorker.enqueue(getApplication())
         } catch (_: Exception) {
             // WorkManager may be uninitialized in some test harnesses
         }
