@@ -304,6 +304,13 @@ def walk_text_exercises(prefix):
     if not any(l.startswith('✓') for l in labs):
         fails.append('%s exercises: no ✓ solution mark after answering' % prefix)
     if not any(l.strip() in ('Weiter', 'Fertig') for l in labs):
+        # The next-step button sits below the solution sentence, often under the dock: scroll and look again.
+        for k in range(3):
+            sh('adb shell input swipe 540 1700 540 900 300', 20); time.sleep(1.5)
+            xml = dump('%s_ex_answered_sw%d' % (prefix, k)); labs = labels(xml)
+            if any(l.strip() in ('Weiter', 'Fertig') for l in labs):
+                break
+    if not any(l.strip() in ('Weiter', 'Fertig') for l in labs):
         fails.append('%s exercises: no Weiter/Fertig after answering' % prefix)
     else:
         passes.append('%s exercises answered' % prefix)
@@ -338,7 +345,14 @@ def play_and_check(prefix, what):
     if secs is None:
         fails.append('%s %s: player clock not readable after play; labels: %s' % (prefix, what, raw))
     elif secs == 0:
-        fails.append('%s %s: clock stayed at 0:00 after 15 s (video not decoding?): %s' % (prefix, what, raw))
+        r = sh('adb logcat -d -s SonareVideo:W', 40)
+        why = ((r.stdout if r else '') or '').strip().splitlines()[-1:] or ['no SonareVideo error line']
+        line = why[0][-220:]
+        if 'Response code: 429' in line:
+            # Host rate-limits the CI runner's IP: not an app fault, but also not a pass.
+            notes.append('%s %s: host answered HTTP 429 (rate limit on the CI runner); playback NOT verified: %s' % (prefix, what, line))
+        else:
+            fails.append('%s %s: clock stayed at 0:00 after 15 s (video not decoding?): %s | %s' % (prefix, what, raw, line))
     else:
         passes.append('%s %s plays (%s)' % (prefix, what, raw))
     check('%s %s playback' % (prefix, what))

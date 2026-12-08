@@ -249,6 +249,9 @@ fun VideoLearningPlayer(
                 }
 
                 override fun onPlayerError(error: PlaybackException) {
+                    // Diagnostics only (8 Dec 2026): the learner sees one friendly line; the code and host go to logcat so an
+                    // emulator or phone run can tell a rate limit (HTTP 429) from a codec or network error.
+                    android.util.Log.w("SonareVideo", "playback error ${error.errorCodeName} (${error.errorCode}) host=${android.net.Uri.parse(decision.playbackUrl ?: "").host} cause=${error.cause?.javaClass?.simpleName}: ${error.cause?.message?.take(120)}")
                     playerState = VideoPlayerState.onError(
                         playerState,
                         "Das hat gerade nicht geklappt. Versuch es nochmal oder öffne es beim Anbieter."
