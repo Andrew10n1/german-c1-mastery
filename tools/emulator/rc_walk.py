@@ -286,6 +286,15 @@ def walk_text_exercises(prefix):
     ns = nodes(xml)
     L('exercise labels: ' + ' | '.join(l[:40] for l, _, _ in ns)[:600])
     gap = [(l, x, y) for l, x, y in ns if '_____' in l]
+    # Content below the round (Wörter aus diesem Text, feedback row) can leave the "Übung 1 von" label scrolled
+    # off the top: nudge back up a little, twice at most, before calling it missing.
+    for back in range(2):
+        if any(l.startswith('Übung 1 von') for l, _, _ in ns) and gap:
+            break
+        sh('adb shell input swipe 540 900 540 1500 300', 20); time.sleep(1)
+        xml = dump('%s_ex_q1_back%d' % (prefix, back))
+        ns = nodes(xml)
+        gap = [(l, x, y) for l, x, y in ns if '_____' in l]
     if not any(l.startswith('Übung 1 von') for l, _, _ in ns) or not gap:
         fails.append('%s exercises: first exercise (gap sentence) not shown after start' % prefix); return
     gy = gap[0][2]
