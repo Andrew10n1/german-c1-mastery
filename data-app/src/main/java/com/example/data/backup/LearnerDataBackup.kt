@@ -123,7 +123,7 @@ class LearnerDataBackup(context: Context, private val db: AppDatabase) {
                 BackupOutcome.Fail(
                     BackupError(
                         BackupErrorCode.APPLY_FAILED,
-                        "Das Wiederherstellen hat nicht geklappt, und dein bisheriger Stand konnte nicht vollständig zurückgesetzt werden. Starte die App neu und prüfe deine Daten."
+                        "Das Wiederherstellen hat nicht geklappt, und dein bisheriger Stand ist womöglich nicht vollständig zurückgesetzt. Starte die App neu und prüfe deine Daten."
                     )
                 )
             }

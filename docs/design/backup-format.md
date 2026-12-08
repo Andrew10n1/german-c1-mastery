@@ -175,10 +175,12 @@ and keep reading every released `schemaVersion`.
    storage engines that cannot share one transaction; the Room part is truly transactional.
 6. **Refresh**: ViewModels, `FlashcardStore`, the FSRS store, WorkManager state and half of the screens read
    their stores once at start-up, and `StateFlow`s are not rebuilt from disk. A partial in-process refresh
-   would show half-old, half-new state, so the app **restarts**: the UI says
-   "Die App startet jetzt neu, damit alles aus der Sicherung geladen wird." and a button restarts the
-   process through `Intent.makeRestartActivityTask` followed by `Process.killProcess`. The restart happens
-   only after the apply finished, never during.
+   would show half-old, half-new state, so the app **restarts**. After a successful apply the UI shows a
+   dialog ("Die App startet jetzt neu, damit alles aus der Sicherung geladen wird.") with a
+   "Jetzt neu starten" button, and `BackupController` restarts on its own after 2.5 s: it starts the launcher
+   activity with `Intent.makeRestartActivityTask` and exits the process 200 ms later
+   (`Runtime.exit(0)`). The restart happens only after the apply finished, never during. A failed import
+   never restarts.
 
 ## 5. Export
 
@@ -191,7 +193,7 @@ dispatcher; the dialog shows "Wird gesichert ...".
 ## 6. Local profile
 
 Display name (max. 40 characters), optional initials (max. 2, otherwise derived from the name) and the
-creation date; shown at the top of Profil as an initials avatar (one accent colour, no photo, no upload).
+creation date ("Profil erstellt am 7. Dezember 2026"); shown at the top of Profil as an initials avatar (one accent colour, no photo, no upload).
 Stored as `profile_display_name`, `profile_avatar_initials`, `profile_created_at` in the content DataStore,
 so the backup carries it and "Alle Lerndaten löschen" removes it (that wipe clears the whole store, and the
 ViewModel also resets its in-memory profile). A profile exists once the learner has saved a name; before that
@@ -205,7 +207,8 @@ the card invites them to add one.
 | `LocalProfileAndPreviewTest` | `data-app/src/test` | name/initials rules, creation date, German date, file name, preview before/after, schema check |
 | `BackupScopeDriftTest` | `data-app/src/test` | backup scope equals the wipe in `DiagnosticDao` and `MainViewModel` |
 | `LearnerDataBackupTest` | `app/src/test` (Robolectric) | Room + DataStore + SharedPreferences + files round trip, replace semantics, rollback |
-| `BackupProfilePreviewShotTest` | `app/src/test` | preview renders of the profile card and Sicherung group |
+| `ProfileBackupSectionTest` | `app/src/test` (Robolectric Compose) | profile card, edit dialog, passphrase rules (empty / too short / mismatch / match), preview needs an explicit confirm, restart notice, error message dismiss |
+| `BackupProfilePreviewShotTest` | `app/src/test` | preview renders (profile card, Sicherung group states, preview body, Profil top); gated by `BEAT_SCREENSHOTS` like the other preview shots |
 
 ## 8. Verification status
 

@@ -116,6 +116,12 @@ class MainViewModel internal constructor(
         learnerProfileProvider = { promptLearnerContext() },
         feedbackInstructionProvider = { practicePreferences().feedbackInstruction() }
     )
+    /**
+     * 7 Dec 2026: local profile and file backup (no cloud, no account). State and SAF file I/O live in
+     * [BackupController]; the data work in com.example.data.backup. See docs/design/backup-format.md.
+     */
+    val backup = BackupController(application, database, viewModelScope)
+
     /** 7 Dec 2026: on-device FSRS personalisation store (review log + current/previous weights). */
     private val fsrsStore by lazy {
         com.example.domain.engine.FsrsPersonalizationStore(java.io.File(application.filesDir, "fsrs"))
@@ -1696,6 +1702,9 @@ class MainViewModel internal constructor(
                 getApplication<Application>().errorJournalDataStore.edit { it.clear() }
                 _contentInterests.value = emptySet()
                 _learnerProfile.value = LearnerProfileDefaults.NEUTRAL
+                // 7 Dec 2026: the local profile (name, initials, created date) sits in contentDataStore,
+                // cleared above; its flow is now empty. Also drop any half-finished backup import.
+                backup.onLearnerDataDeleted()
                 sessionQueueOrder.value = null
                 _exploreState.value = ExploreUiState(
                     report = ResourceDiscoveryReport(GermanLearningResourceDiscovery.curatedForExplore(getApplication()), emptyList())

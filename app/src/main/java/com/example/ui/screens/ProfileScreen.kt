@@ -73,6 +73,9 @@ import com.example.ui.ds.DsShape
 import com.example.ui.components.DsGoalKnob
 import com.example.ui.components.DsTopicInterestCard
 import com.example.diagnostics.CrashCapture
+import com.example.data.backup.LocalProfile
+import com.example.ui.BackupUiState
+import com.example.ui.ProfileBackupActions
 import com.example.diagnostics.FunnelLog
 import java.io.File
 import com.example.ui.ds.DsGhostAction
@@ -167,6 +170,12 @@ fun ProfileScreen(
     onOpenLegal: (String) -> Unit = {},
     /** Opens Dein Deutsch (field dial, mix), 3 Dec 2026, lane I. */
     onOpenMix: () -> Unit = {},
+    /** 7 Dec 2026: local profile (name, initials, created date); shown with the backup group. */
+    localProfile: LocalProfile = LocalProfile.EMPTY,
+    /** State of the "Sicherung" group. */
+    backupState: BackupUiState = BackupUiState.Idle,
+    /** Null hides the profile card and the Sicherung group (screens that do not wire the backup). */
+    backupActions: ProfileBackupActions? = null,
     modifier: Modifier = Modifier
 ) {
     val palette = daylightNightPalette(LocalVibePalette.current)
@@ -183,6 +192,7 @@ fun ProfileScreen(
         lastSeenLearnerProfile = learnerProfile
     }
     var confirmDeleteData by remember { mutableStateOf(false) }
+    var showProfileEdit by rememberSaveable { mutableStateOf(false) }
     // 29 Nov 2026 (AI-report): in-app report for AI-generated content (Play).
     var showAiReportDialog by remember { mutableStateOf(false) }
     // 30 Nov 2026: progression reporting now has one home in Fortschritt.
@@ -244,6 +254,18 @@ fun ProfileScreen(
             // 6 Dec 2026 (worker 3): the HaloScene overlay (dashed rings + violet/teal glow) is
             // removed; the reference spec allows no rings or glows. The photo leads alone.
         )
+
+        // 7 Dec 2026: the local profile. No account behind it; the name lives on this device and in the backup.
+        if (backupActions != null) {
+            ProfileIdentityCard(profile = localProfile, onEdit = { showProfileEdit = true })
+            if (showProfileEdit) {
+                ProfileEditDialog(
+                    profile = localProfile,
+                    onSave = backupActions.onSaveProfile,
+                    onDismiss = { showProfileEdit = false }
+                )
+            }
+        }
 
         // 3 Dec 2026 (Instinct, lane I): the one action Profil offers up front is the
         // link to the progress report — as a plain ghost line it read as stray text in
@@ -318,6 +340,12 @@ fun ProfileScreen(
                     )
                 }
             }
+        }
+
+        // 7 Dec 2026: Sicherung export/import (system file picker, optional passphrase). Outside the
+        // collapsed Einstellungen on purpose: restoring on a new phone must be findable in one look.
+        if (backupActions != null) {
+            ProfileBackupGroup(state = backupState, actions = backupActions)
         }
 
         // Einstellungen: everything below configures, nothing here is an insight.

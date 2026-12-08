@@ -40,7 +40,7 @@ class BackupError(val code: BackupErrorCode, val messageDe: String) {
             BackupErrorCode.APPLY_FAILED ->
                 "Das Wiederherstellen hat nicht geklappt. Dein bisheriger Stand wurde zurückgesetzt."
             BackupErrorCode.IO ->
-                "Die Datei konnte nicht gelesen oder geschrieben werden. Es wurde nichts verändert."
+                "Beim Lesen oder Speichern der Datei hat etwas nicht geklappt. Es wurde nichts verändert."
         }
     }
 }

@@ -1631,6 +1631,9 @@ fun GermanC1AppRoot(
                         val quietHoursEnd by viewModel.quietHoursEnd.collectAsStateWithLifecycle()
                         // 7 Dec 2026 (M3): honest FSRS personaliser status; re-read whenever Profil opens.
                         val fsrsStatus by viewModel.fsrsStatus.collectAsStateWithLifecycle()
+                        // 7 Dec 2026: local profile + Sicherung (docs/design/backup-format.md).
+                        val localProfile by viewModel.backup.profile.collectAsStateWithLifecycle()
+                        val backupState by viewModel.backup.state.collectAsStateWithLifecycle()
                         LaunchedEffect(Unit) { viewModel.refreshFsrsStatus() }
                         val storyAppContext = LocalContext.current.applicationContext
                         val storyRepo = remember { com.example.data.curriculum.C1CurriculumRepository.getInstance(storyAppContext) }
@@ -1721,6 +1724,9 @@ fun GermanC1AppRoot(
                                 onSetQuietHours = viewModel::setQuietHours,
                                 onOpenLegal = { doc -> openSubScreen(legalRoute(doc)) },
                                 onOpenMix = { openSubScreen(ROUTE_PERSONALISATION) },
+                                localProfile = localProfile,
+                                backupState = backupState,
+                                backupActions = viewModel.backup.actions,
                                 modifier = Modifier.weight(1f)
                             )
                         }
