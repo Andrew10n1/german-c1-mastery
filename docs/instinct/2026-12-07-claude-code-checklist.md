@@ -20,7 +20,8 @@ rollback points should be made. Pre-merge SHAs: `b76115b4` (M0), `789387f1` (M1)
 - Open, owner decisions: ASR transcripts for podcasts without published text (Forschergeist, Uni Innsbruck, Logbuch),
   share-alike sources, Bundestag Mediathek terms (reports podcast-sources.md / reading-sources.md).
 - TODO: link/embed cards for Tier-2 sources. Hören üben (Spoken-Wikipedia audio, model-drafted questions labelled
-  "modellgeschätzt") awaits the owner's approval of the 156 questions.
+  "modellgeschätzt"): owner approved on 7 Dec on condition that the label stays. Revised and extended to 364 questions over
+  39 passages, per-question label + "Frage melden" (see 2026-12-07-hoeren-uebung-questions-review.md). Unverified until CI + emulator.
 
 ## M2 — real speaking
 - DONE: Hörbuch-Nachsprechen (real voice model, recording, ShadowingSessionEngine, "modellgeschätzt" acoustic note),

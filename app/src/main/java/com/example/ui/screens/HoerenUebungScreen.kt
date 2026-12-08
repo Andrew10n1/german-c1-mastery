@@ -38,6 +38,12 @@ import com.example.data.curriculum.HoerenPassage
 import com.example.data.curriculum.HoerenPassageLoader
 import com.example.data.curriculum.HoerenPracticeLoader
 import com.example.data.curriculum.HoerenPracticeSet
+import com.example.data.curriculum.HoerenQuestionType
+import com.example.data.curriculum.HOEREN_MODEL_DRAFTED_CHIP_DE
+import com.example.domain.engine.AiReportKind
+import com.example.domain.engine.AiReportReason
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import com.example.ui.ds.DaylightLabel
 import com.example.ui.ds.DsButton
 import com.example.ui.ds.DsButtonTone
@@ -77,6 +83,7 @@ import kotlinx.coroutines.withContext
  * the credit sit behind an info row. Step 0 = listen, 1..n = questions, n+1 = result. [initialStep],
  * [previewPicks] and [infoOpen] let renders show a state. Nothing is saved.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun HoerenUebungScreen(
     onBack: () -> Unit,
@@ -121,6 +128,7 @@ fun HoerenUebungScreen(
             val picked = remember { mutableStateMapOf<Int, String>().apply { putAll(previewPicks) } }
             var step by remember { mutableStateOf(initialStep) }
             var showText by remember { mutableStateOf(false) }
+            var reportOpen by remember { mutableStateOf(false) }
             val n = set.items.size
             val transcript = loadedPassages.firstOrNull { it.id == set.passageId }?.transcriptDe
             val label = when {
@@ -128,7 +136,7 @@ fun HoerenUebungScreen(
                 step <= n -> "Frage $step von $n"
                 else -> "Ergebnis"
             }
-            val rightCount = set.items.count { picked[it.n] == it.answer }
+            val rightCount = set.rightCount(picked)
             Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 22.dp, vertical = 14.dp)) {
                 ImmersiveTopBar(label, step.coerceAtMost(n), n, onBack, "hoeren_uebung", onInfo = { sheet = true }, infoTag = "hoeren_uebung_info_btn", accent = ac)
                 Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(top = 18.dp), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -149,6 +157,11 @@ fun HoerenUebungScreen(
                             val item = set.items[step - 1]
                             val chosen = picked[item.n]
                             Text("%02d".format(step), style = daylightSerif(34.sp).copy(fontWeight = FontWeight.Normal, lineHeight = 38.sp), color = ac.glow, modifier = Modifier.fillMaxWidth())
+                            // 7 Dec 2026: question type and the per-question "modellgeschätzt" label (owner rule).
+                            FlowRow(Modifier.fillMaxWidth().padding(bottom = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                GlassChip(HoerenQuestionType.labelDe(item.type), Modifier.testTag("hoeren_uebung_q_type"))
+                                if (item.modelDrafted) GlassChip(HOEREN_MODEL_DRAFTED_CHIP_DE, Modifier.testTag("hoeren_uebung_q_drafted"))
+                            }
                             Text(item.questionDe, style = daylightSerif(26.sp).copy(fontWeight = FontWeight.Normal, lineHeight = 32.sp), color = Color.White, modifier = Modifier.fillMaxWidth().testTag("hoeren_uebung_question"))
                             Spacer(Modifier.height(22.dp))
                             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -162,6 +175,19 @@ fun HoerenUebungScreen(
                                     GlassTile(k, v, st, ac, { if (chosen == null) picked[item.n] = k }, "hoeren_uebung_opt_${item.n}_$k")
                                 }
                             }
+                            if (chosen != null && item.evidence.isNotBlank()) {
+                                Spacer(Modifier.height(14.dp))
+                                val evidenceLine = if (item.type == HoerenQuestionType.JNN && item.answer == "c") {
+                                    "Dazu sagt der Text nichts. Nächstliegende Stelle: \u201E${item.evidence}\u201C"
+                                } else {
+                                    "Beleg im Text: \u201E${item.evidence}\u201C"
+                                }
+                                Text(evidenceLine, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 15.sp, lineHeight = 22.sp), color = Color.White.copy(alpha = 0.8f),
+                                    modifier = Modifier.fillMaxWidth().testTag("hoeren_uebung_evidence"))
+                            }
+                            Spacer(Modifier.height(12.dp))
+                            // Reuses the in-app report path (Profil > KI-Inhalte melden); stored on the device, no backend.
+                            ImmersiveButton("Frage melden", { reportOpen = true }, "hoeren_uebung_report", primary = false, accent = ac)
                             Spacer(Modifier.height(16.dp))
                         }
                         else -> {
@@ -169,6 +195,8 @@ fun HoerenUebungScreen(
                             Spacer(Modifier.height(18.dp))
                             Text("$rightCount", style = daylightSerif(56.sp).copy(fontWeight = FontWeight.Normal), color = Color.White, modifier = Modifier.testTag("hoeren_uebung_score"))
                             Text("von $n", style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 15.sp), color = Color.White.copy(alpha = 0.64f))
+                            Spacer(Modifier.height(8.dp))
+                            Text("Die Fragen sind modellgeschätzt und nicht von Menschen geprüft.", style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 14.sp), color = Color.White.copy(alpha = 0.64f), textAlign = TextAlign.Center, modifier = Modifier.testTag("hoeren_uebung_result_note"))
                             Spacer(Modifier.height(16.dp))
                             if (showText && transcript != null) {
                                 Text(transcript, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 16.sp, lineHeight = 24.sp), color = Color.White.copy(alpha = 0.92f),
@@ -201,6 +229,16 @@ fun HoerenUebungScreen(
                 SheetLine("Fragen: ${set.itemsLabelDe}.", "hoeren_uebung_info_line_0")
                 SheetLine("Audio: ${set.audioLabelDe}.", "hoeren_uebung_info_line_1")
                 SheetLine("Quelle: ${set.attributionDe}", "hoeren_uebung_info_line_2")
+                SheetLine("Das sind Übungsfragen zu echten Aufnahmen, kein Prüfungsformat. Zu jeder Antwort zeigen wir die Stelle im Text.", "hoeren_uebung_info_line_3")
+            }
+            if (reportOpen) {
+                val reported = set.items.getOrNull(step - 1)
+                AiContentReportDialog(
+                    onDismiss = { reportOpen = false },
+                    initialKind = AiReportKind.OTHER,
+                    initialReason = AiReportReason.MISLEADING,
+                    initialNote = "Hören üben, Frage ${reported?.id.orEmpty()} (${set.passageId})"
+                )
             }
         }
       }

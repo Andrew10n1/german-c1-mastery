@@ -26,8 +26,11 @@ class HoerenPracticeLoaderTest {
     @Test fun validPassageParsesWithLabels() {
         val r = HoerenPracticeLoader.parse(JSONObject("""{"passages":[${passage("p1")}]}"""))
         assertEquals(1, r.size)
-        assertTrue(r[0].itemsLabelDe.contains("Instinct"))
+        // 7 Dec 2026: the default label now says "modellgeschätzt" (owner decision); it used to say "Instinct".
+        assertTrue(r[0].itemsLabelDe.contains("modellgeschätzt"))
+        assertTrue(r[0].itemsLabelDe.contains("nicht von Menschen geprüft"))
         assertTrue(r[0].audioLabelDe.contains("nicht von Menschen"))
+        assertTrue("an item without the flag is treated as model-drafted", r[0].items.all { it.modelDrafted })
     }
 
     @Test fun answerOutsideOptionsSkipsPassageAndDuplicateKeepsFirst() {
@@ -35,10 +38,11 @@ class HoerenPracticeLoaderTest {
         assertEquals(listOf("p1"), r.map { it.passageId })
     }
 
-    @Test fun realAssetHas156ItemsOver31PassagesWithAudioAndTranscript() {
+    // 7 Dec 2026: revised pool, 39 passages / 364 questions (was 31 / 156). Detailed checks: HoerenPracticeIntegrityTest.
+    @Test fun realAssetHas364ItemsOver39PassagesWithAudioAndTranscript() {
         val r = HoerenPracticeLoader.parse(JSONObject(File(dir, HoerenPracticeLoader.FILE).readText()))
-        assertEquals(31, r.size)
-        assertEquals(156, r.sumOf { it.items.size })
+        assertEquals(39, r.size)
+        assertEquals(364, r.sumOf { it.items.size })
         val transcripts = HoerenPassageLoader.parse(JSONArray(File(dir, HoerenPassageLoader.FILE).readText())).map { it.id }.toSet()
         r.forEach {
             assertTrue(it.passageId, File(dir, "${HoerenPassageLoader.AUDIO_DIR}/${it.audioFile}").isFile)
