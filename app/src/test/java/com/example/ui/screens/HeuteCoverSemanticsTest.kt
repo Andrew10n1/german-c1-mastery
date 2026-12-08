@@ -47,7 +47,9 @@ class HeuteCoverSemanticsTest {
     private fun assertRingDescription(prefix: String) {
         val nodes = compose.onAllNodes(hasTestTag("heute_goal_ring"), useUnmergedTree = true).fetchSemanticsNodes()
         assertTrue("heute_goal_ring nodes=${nodes.size}", nodes.isNotEmpty())
-        val desc = nodes.first().config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.ContentDescription)?.joinToString()
+        val cfg = nodes.first().config
+        val key = androidx.compose.ui.semantics.SemanticsProperties.ContentDescription
+        val desc: String? = if (cfg.contains(key)) cfg[key].joinToString() else null
         assertTrue("ring description=$desc config=${nodes.first().config}", desc != null && desc.startsWith(prefix))
     }
 
