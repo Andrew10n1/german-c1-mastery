@@ -72,7 +72,7 @@ class LearningReminderWorker(
                 "C1-Lernimpulse & Wiederholungen",
                 NotificationManager.IMPORTANCE_DEFAULT
             ).apply {
-                description = "Erinnerungen für die tägliche Session und fällige Wortschatz-Wiederholungen"
+                description = "Erinnerungen für die tägliche Sitzung und fällige Wortschatz-Wiederholungen"
             }
             notificationManager.createNotificationChannel(channel)
         }

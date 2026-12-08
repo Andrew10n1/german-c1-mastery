@@ -147,7 +147,7 @@ fun CoachDebriefScreen(
             ) {
                 Text("✓", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Medium), color = PaletteB.AccentVioletLight)
                 Text(
-                    "Session geschafft",
+                    "Sitzung geschafft",
                     style = com.example.ui.ds.daylightSerif(20.sp, italic = true),
                     color = ivory,
                     maxLines = 1,

@@ -194,7 +194,7 @@ fun UebenHubScreen(
                     }
                 }
                 com.example.ui.ds.ImmersiveButton(
-                    text = "Drill starten · $drillMinutes Min",
+                    text = "Übung starten · $drillMinutes Min",
                     onClick = onStartDrill,
                     tag = "uben_drill_start",
                     accent = com.example.ui.ds.HubAccent.Ueben

@@ -295,13 +295,13 @@ def walk_exams(prefix):
 
 # --- rc-7 owner flow walks (6 Dec 2026): fresh-install session start + resource open ---
 def back_to_dock():
-    # 7 Dec 2026: Back inside an active session now opens the "Session verlassen?" dialog
+    # 7 Dec 2026: Back inside an active session now opens the "Sitzung verlassen?" dialog
     # (buttons "Weitermachen" / "Verlassen") instead of leaving at once; confirm it here.
     for _ in range(6):
         xml = dump('tmp_btd')
         if dock_present(xml):
             return
-        if any('Session verlassen' in l for l in labels(xml)):
+        if any(('Sitzung verlassen' in l or 'Session verlassen' in l) for l in labels(xml)):
             tap(xml, ['Verlassen'], exact=True); time.sleep(3)
             continue
         sh('adb shell input keyevent 4', 20); time.sleep(3)
@@ -344,7 +344,7 @@ def walk_session_start(prefix):
     # so a missing dialog is only a note. back_to_dock() confirms the dialog if it is up.
     sh('adb shell input keyevent 4', 20); time.sleep(3)
     xml = dump(prefix + '_sess_back')
-    if any('Session verlassen' in l for l in labels(xml)):
+    if any(('Sitzung verlassen' in l or 'Session verlassen' in l) for l in labels(xml)):
         passes.append(prefix + ' session back shows confirm')
     else:
         notes.append(prefix + ': session Back showed no confirm dialog (cover or finished stint?)')

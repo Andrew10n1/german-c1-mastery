@@ -69,7 +69,7 @@ for i in range(1, 19):
         if m:
             tags.append(int(m.group(1))); log.write('TAGMIN step %s: %s\n' % (n, l)); break
     # Debrief/conclusion probe: on the completion screen wait for "Zeit wird berechnet" to go away.
-    if 'Session geschafft' in ' '.join(l for l, _, _ in nodes(xml)) or 'Zeit wird berechnet' in texts:
+    if any(k in ' '.join(l for l, _, _ in nodes(xml)) for k in ('Sitzung geschafft', 'Session geschafft')) or 'Zeit wird berechnet' in texts:
         d0 = time.time(); done = False
         while time.time() - d0 < 150:
             x3 = dump('sess_%s_debrief' % n)
@@ -81,7 +81,7 @@ for i in range(1, 19):
         shot('sess_%s_debrief' % n)
     # Lane P: the debrief's "Nächste Session direkt starten" sits below the fold; scroll to it
     # instead of substring-matching other labels ("Weiter", "...nächste Session angepasst...").
-    if 'Session geschafft' in ' '.join(labs) or 'SESSION DEBRIEF' in ' '.join(labs):
+    if any(k in ' '.join(labs) for k in ('Sitzung geschafft', 'Session geschafft')) or any(k in ' '.join(labs) for k in ('RÜCKBLICK', 'SESSION DEBRIEF')):
         for _ in range(4):
             if any('Nächste Session direkt' in l for l in [a for a, _, _ in nodes(xml)]):
                 break

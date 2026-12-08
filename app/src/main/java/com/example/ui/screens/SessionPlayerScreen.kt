@@ -244,12 +244,12 @@ fun SessionPlayerScreen(
     }
     if (confirmExit) {
         com.example.ui.ds.ImmersiveDialog(
-            title = "Session verlassen?",
+            title = "Sitzung verlassen?",
             onDismiss = { confirmExit = false },
             tag = "session_exit_dialog"
         ) {
             Column {
-                com.example.ui.ds.DialogText("Schon erledigte Schritte bleiben gespeichert. Auf Heute kannst du die Session fortsetzen.")
+                com.example.ui.ds.DialogText("Schon erledigte Schritte bleiben gespeichert. Auf Heute kannst du die Sitzung fortsetzen.")
                 androidx.compose.foundation.layout.Spacer(Modifier.height(20.dp))
                 com.example.ui.ds.ImmersiveButton("Weitermachen", { confirmExit = false }, "session_exit_stay")
                 androidx.compose.foundation.layout.Spacer(Modifier.height(10.dp))

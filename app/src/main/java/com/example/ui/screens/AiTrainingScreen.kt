@@ -96,7 +96,7 @@ private fun AiTrainingDrillSection(
             arena.mode == ArenaMode.AI_CUSTOM_DRILLS && !arena.sessionFinished -> {
                 val item = arena.currentItem
                 if (item == null) {
-                    ImmersiveButton("Neue Drills generieren", onGenerateDrills, "ai_training_regen_empty", primary = false, accent = ac)
+                    ImmersiveButton("Neue Übungen generieren", onGenerateDrills, "ai_training_regen_empty", primary = false, accent = ac)
                 } else {
                     Text(
                         "Aufgabe ${arena.questionNumber}/${arena.totalQuestions} · ${arena.correctInSession} richtig",
@@ -179,11 +179,11 @@ private fun AiTrainingDrillSection(
                 color = Color.White.copy(alpha = 0.75f)
             )
             drillGenState is DrillGenUiState.Idle -> {
-                ImmersiveButton("Drills generieren", onGenerateDrills, "ai_training_generate", accent = ac)
+                ImmersiveButton("Übungen generieren", onGenerateDrills, "ai_training_generate", accent = ac)
             }
             else -> {
-                Text("Drills abgeschlossen.", style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 16.sp), color = Color.White)
-                ImmersiveButton("Neue Drills generieren", onGenerateDrills, "ai_training_regen_done", primary = false, accent = ac)
+                Text("Übungen abgeschlossen.", style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 16.sp), color = Color.White)
+                ImmersiveButton("Neue Übungen generieren", onGenerateDrills, "ai_training_regen_done", primary = false, accent = ac)
             }
         }
     }

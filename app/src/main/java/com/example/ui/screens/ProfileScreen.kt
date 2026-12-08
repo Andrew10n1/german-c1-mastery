@@ -514,7 +514,7 @@ fun ProfileScreen(
 
             SettingsGroup(title = "Deine Zeit", accent = SkillAccent.Lesen) {
                 Text(
-                    text = "Wie viel Zeit soll eine adaptive Session ungefähr dauern?",
+                    text = "Wie viel Zeit soll eine adaptive Sitzung ungefähr dauern?",
                     style = MaterialTheme.typography.bodySmall,
                     color = palette.textSecondary
                 )

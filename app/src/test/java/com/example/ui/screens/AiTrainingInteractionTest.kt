@@ -89,7 +89,7 @@ class AiTrainingInteractionTest {
             }
         }
         compose.onNodeWithText("KI-TRAINING").assertIsDisplayed()
-        compose.onNodeWithText("Drills generieren").performClick()
+        compose.onNodeWithText("Übungen generieren").performClick()
         compose.runOnIdle { assertEquals(1, generateCalls) }
     }
 

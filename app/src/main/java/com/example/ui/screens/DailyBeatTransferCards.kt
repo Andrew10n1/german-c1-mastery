@@ -124,7 +124,7 @@ internal fun StintCompletedCard(
                 }
                 Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
                     Text(
-                        text = "Session geschafft",
+                        text = "Sitzung geschafft",
                         style = com.example.ui.ds.daylightSerif(30.sp, italic = true),
                         color = palette.textPrimary
                     )
@@ -152,7 +152,7 @@ internal fun StintCompletedCard(
         if (adaptationSummary?.coachDebrief != null) {
             BeatPanel(modifier = Modifier.testTag("open_coach_debrief_btn")) {
                 Text(
-                    text = "SESSION DEBRIEF",
+                    text = "RÜCKBLICK",
                     style = com.example.ui.ds.DaylightLabel,
                     color = palette.textSecondary
                 )
@@ -162,7 +162,7 @@ internal fun StintCompletedCard(
                     color = palette.textPrimary
                 )
                 Text(
-                    text = "Sieh, was heute gut lief, woran wir arbeiten und wie die nächste Session angepasst wird.",
+                    text = "Sieh, was heute gut lief, woran wir arbeiten und wie die nächste Sitzung angepasst wird.",
                     style = MaterialTheme.typography.bodySmall,
                     color = palette.textSecondary
                 )
@@ -172,7 +172,7 @@ internal fun StintCompletedCard(
         } else if (adaptationSummary == null) {
             BeatPanel(modifier = Modifier.testTag("open_coach_debrief_btn")) {
                 Text(
-                    text = "SESSION DEBRIEF",
+                    text = "RÜCKBLICK",
                     style = com.example.ui.ds.DaylightLabel,
                     color = palette.textSecondary
                 )
@@ -321,7 +321,7 @@ internal fun StintCompletedCard(
                 // spinner (directive §4.2 / §5.3, 29 Nov 2026, worker W5).
                 Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
                     Text(
-                        text = "Dein Coach wertet die Session aus...",
+                        text = "Dein Coach wertet die Sitzung aus...",
                         style = MaterialTheme.typography.bodySmall,
                         color = palette.textSecondary
                     )
@@ -466,14 +466,14 @@ internal fun StintCompletedCard(
                 testTag = "finish_session_to_home_btn"
             )
             BeatPrimary(
-                text = "Nächste Session direkt starten",
+                text = "Nächste Sitzung direkt starten",
                 onClick = onNextStint,
                 mood = DsMood.SECONDARY,
                 icon = AppIcon.PLAY,
                 testTag = "start_next_stint_btn"
             )
             BeatGhost(
-                text = "Session-Länge und Planung anpassen",
+                text = "Sitzungslänge und Planung anpassen",
                 onClick = onOpenEngine
             )
         }
