@@ -1912,5 +1912,6 @@ private suspend fun androidx.datastore.core.DataStore<androidx.datastore.prefere
         edit { block(it) }
     } catch (error: IOException) {
         Log.w("ArticleReader", "Preference write failed: ${error.message}")
+        com.example.diagnostics.ErrorLog.record("ArticleReader", "Preference write failed", error)
     }
 }

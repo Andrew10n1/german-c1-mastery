@@ -27,6 +27,7 @@ class GermanC1App : Application() {
             )
         }
         CrashCapture.install(this)
+        com.example.diagnostics.ErrorLog.install(java.io.File(filesDir, "error-log"))
         // Optional remote diagnostics: no-op unless an endpoint is configured
         // (see RemoteDiagnosticsConfig). Background thread; never blocks start.
         thread(name = "remote-diagnostics") { runCatching { RemoteDiagnostics.uploadPending(this@GermanC1App) } }

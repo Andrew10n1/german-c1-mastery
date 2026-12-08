@@ -239,3 +239,12 @@ Unverified:
 3. German quality of generated items is unreviewed: connector distractors (same syntax, other class) can still allow a second reading; preposition items test case government only (distractors are the other case); word-order accepts only the original order and uses 2-3 chunks (4 rejected on purpose).
 4. Journal mapping is an assumption: GRAMMAR -> CONNECTOR, CASE_ENDING/GENDER_ARTICLE -> PREPOSITION; wrong answers now journal under `exercise.mistakeCategory` (GRAMMAR / CASE_ENDING / WORD_ORDER / WORD_CHOICE) at the three MainActivity sites and in the session card.
 5. Kind selection is read once, asynchronously, before "Übungen starten"; whether it lands before a fast tap on a real device is unobserved.
+## Fehler melden (branch claude/fehler-melden), unverified
+1. Emulator: Profil > Diagnose > "Fehler melden" opens the full-screen preview; the shown text is exactly what "Teilen" (system share sheet via FileProvider `<applicationId>.fehlerbericht`, cache/fehlerbericht) and "Bericht speichern" (CreateDocument text/plain) write. Share sheet and document picker never exercised on a device.
+2. FileProvider authority/paths and the manifest merge (`:app:processDebugManifest` compiled, but no installed-APK run; `rc_walk.py` untouched and not run).
+3. Preview dialog layout on a 360 dp screen (three buttons in one Row may wrap/clip); uses plain Material3, not the Immersive design system.
+4. Only `ErrorReportTest` (pure, core-diagnostics) ran. No test covers `collectFehlerbericht` (needs Context/Room/Keystore) or the FileProvider path.
+5. Redaction is allowlist-by-shape: crash exception MESSAGES are dropped, frames and class names kept. A class or method name is assumed never to hold learner text. Funnel props are dropped, only event names stay.
+6. `ErrorLog` call sites: MainViewModel.reportFailure, beginAuthenticLessonStage, startup job, ArticleReader preference write. `reportFailure(what, ...)` callers must pass a fixed label, not learner text (not audited for every caller).
+7. `ErrorLog` file (filesDir/error-log/errors.log) is not removed by "Berichte löschen"; it is bounded to 50 lines.
+8. Schema version is read from the open Room DB (`openHelper.readableDatabase.version`); on a DB that is not yet open this opens it on the IO thread.

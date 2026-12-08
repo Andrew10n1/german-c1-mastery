@@ -952,6 +952,7 @@ fun ProfileScreen(
                     CrashCapture.clear(context)
                     FunnelLog.trim(File(context.filesDir, "diagnostics"))
                 })
+                FehlerMeldenEntry()
             }
         }
         if (confirmDeleteData) {
