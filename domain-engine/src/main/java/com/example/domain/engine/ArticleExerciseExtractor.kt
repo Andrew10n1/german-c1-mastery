@@ -2,7 +2,15 @@ package com.example.domain.engine
 
 import kotlin.random.Random
 
-/** One multiple-choice gap exercise taken from a real article sentence (8 Dec 2026). */
+/** The rule-made exercise types. GAP is the original content-word gap and the default everywhere. */
+enum class ArticleExerciseKind { GAP, CONNECTOR, WORD_ORDER, PREPOSITION }
+
+/**
+ * One exercise taken from a real article sentence (8 Dec 2026). GAP, CONNECTOR and PREPOSITION are multiple choice
+ * ([options], [answerIndex]). WORD_ORDER has [options] = the clause chunks in shuffled display order, [correctOrder] = indices into
+ * [options] that rebuild the sentence, [answerIndex] = -1 and [answer] = the unchanged sentence; [gapSentence] is then the sentence
+ * with its chunks hidden (not shown by the UI).
+ */
 data class ArticleExercise(
     val id: String,
     /** The article's own sentence with the gap shown as `_____`. */
@@ -12,7 +20,9 @@ data class ArticleExercise(
     val options: List<String>,
     val answerIndex: Int,
     val answer: String,
-    val provenanceDe: String = PROVENANCE
+    val provenanceDe: String = PROVENANCE,
+    val kind: ArticleExerciseKind = ArticleExerciseKind.GAP,
+    val correctOrder: List<Int> = emptyList()
 ) {
     companion object {
         const val PROVENANCE = "Originalsatz aus dem Artikel. Lücke und Antworten wurden regelbasiert aus dem Text gebildet, ohne KI."
@@ -73,6 +83,56 @@ object ArticleExerciseExtractor {
         }
         return out
     }
+
+    /**
+     * Mixed exercise set from the paragraphs of one real text. [kinds] is an ordered set (pass a LinkedHashSet / `setOf(...)`; the
+     * selector's order is kept): the result interleaves the kinds in that order, one sentence is used at most once, and a kind
+     * with no valid candidate is skipped. GAP needs [ranks]; the other kinds work with an empty map. Deterministic for text + seed.
+     * `extract(paragraphs, ranks, max = n, seed = s)` equals the old [gapExercises].
+     */
+    fun extract(
+        paragraphs: List<String>,
+        ranks: Map<String, Int>,
+        kinds: Set<ArticleExerciseKind> = setOf(ArticleExerciseKind.GAP),
+        max: Int = 5,
+        seed: Long = 0L
+    ): List<ArticleExercise> {
+        if (max <= 0 || kinds.isEmpty()) return emptyList()
+        val sents = sentences(paragraphs)
+        val perKind = kinds.map { kind ->
+            val kindSeed = seed + kind.ordinal * 7_919L
+            when (kind) {
+                ArticleExerciseKind.GAP -> gapExercises(paragraphs, ranks, max, seed)
+                ArticleExerciseKind.CONNECTOR -> ClauseExerciseGenerators.connector(sents, max, kindSeed)
+                ArticleExerciseKind.WORD_ORDER -> ClauseExerciseGenerators.wordOrder(sents, max, kindSeed)
+                ArticleExerciseKind.PREPOSITION -> ClauseExerciseGenerators.preposition(sents, max, kindSeed)
+            }
+        }
+        val out = mutableListOf<ArticleExercise>()
+        val usedSentences = mutableSetOf<String>()
+        val cursors = IntArray(perKind.size)
+        var progressed = true
+        while (out.size < max && progressed) {
+            progressed = false
+            for ((k, list) in perKind.withIndex()) {
+                if (out.size >= max) break
+                while (cursors[k] < list.size) {
+                    val e = list[cursors[k]++]
+                    if (usedSentences.add(e.sentence)) { out += e; progressed = true; break }
+                }
+            }
+        }
+        return out
+    }
+
+    /** Same as [extract] for a plain text: paragraphs are the non-blank lines. */
+    fun extract(
+        text: String,
+        ranks: Map<String, Int>,
+        kinds: Set<ArticleExerciseKind> = setOf(ArticleExerciseKind.GAP),
+        max: Int = 5,
+        seed: Long = 0L
+    ): List<ArticleExercise> = extract(text.lines().map { it.trim() }.filter { it.isNotEmpty() }, ranks, kinds, max, seed)
 
     fun rareWords(paragraphs: List<String>, ranks: Map<String, Int>, max: Int = 8): List<ArticleWord> {
         val seen = mutableSetOf<String>()

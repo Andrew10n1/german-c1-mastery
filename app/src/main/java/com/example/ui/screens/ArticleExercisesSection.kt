@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -18,6 +19,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.domain.engine.ArticleExercise
 import com.example.domain.engine.ArticleExerciseExtractor
+import com.example.domain.engine.ArticleExerciseKind
+import com.example.domain.engine.ExerciseTypeSelector
+import com.example.data.settings.ErrorJournalStore
+import com.example.data.settings.errorJournalDataStore
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import com.example.domain.engine.TextLevelEstimator
 import androidx.compose.ui.graphics.Color
 import com.example.ui.ds.AppButton
@@ -55,9 +62,13 @@ fun TextLevelLabel(text: String, modifier: Modifier = Modifier, color: Color = C
 }
 
 /**
- * "Übungen aus diesem Text" under a loaded article (8 Dec 2026): up to five gap exercises built by [ArticleExerciseExtractor] from the
- * article's own sentences. Collapsed until the learner asks for them. [onAnswered] gets the exercise, the picked word and whether it
- * was right, so the host can write wrong answers to the Fehler-Journal. Nothing here is AI-written; the label says so.
+ * "Übungen aus diesem Text" under a loaded article (8 Dec 2026): up to five exercises built by [ArticleExerciseExtractor] from the
+ * article's own sentences. Kinds: gap (content word), connector, preposition (all multiple choice) and word order (tap the clause
+ * chunks in order, with undo). [kinds] null = chosen by [ExerciseTypeSelector] from the Fehler-Journal and the learner's recent
+ * accuracy per kind (read once, only before the round starts; no data = gap only); pass a set to force kinds. The first exercise
+ * stays a gap exercise when one exists. Collapsed until the learner asks for them. [onAnswered] gets the exercise, the answer (the
+ * picked word, or the tapped chunks as a sentence) and whether it was right; the host journals wrong answers under
+ * `exercise.mistakeCategory`. Nothing here is AI-written; the label says so.
  */
 @Composable
 fun ArticleExercisesSection(
@@ -68,28 +79,53 @@ fun ArticleExercisesSection(
     contentColor: Color = Color.Unspecified,
     title: String = "Übungen aus diesem Text",
     sourceNote: String = "Originalsätze aus dem Artikel.",
+    kinds: Set<ArticleExerciseKind>? = null,
     onAnswered: ((ArticleExercise, String, Boolean) -> Unit)? = null
 ) {
     val ranks = rememberFrequencyRanks()
-    val exercises = remember(paragraphs, ranks, seedKey) {
-        ArticleExerciseExtractor.gapExercises(paragraphs, ranks, max = 5, seed = seedKey.hashCode().toLong())
+    val appContext = LocalContext.current.applicationContext
+    var started by rememberSaveable(seedKey) { mutableStateOf(false) }
+    var autoKinds by remember(seedKey) { mutableStateOf(setOf(ArticleExerciseKind.GAP)) }
+    LaunchedEffect(seedKey, kinds) {
+        if (kinds != null) return@LaunchedEffect
+        val picked = withContext(Dispatchers.IO) {
+            runCatching {
+                val records = ErrorJournalStore.load(appContext.errorJournalDataStore)
+                ExerciseTypeSelector.pick(ExerciseTypeSelector.categoryCounts(records), ExerciseKindStatsStore.accuracies(appContext))
+            }.getOrDefault(listOf(ArticleExerciseKind.GAP))
+        }
+        if (!started) autoKinds = picked.toCollection(LinkedHashSet())
+    }
+    val effectiveKinds = kinds ?: autoKinds
+    val exercises = remember(paragraphs, ranks, seedKey, effectiveKinds) {
+        val list = ArticleExerciseExtractor.extract(paragraphs, ranks, effectiveKinds, max = 5, seed = seedKey.hashCode().toLong())
+        val g = list.indexOfFirst { it.kind == ArticleExerciseKind.GAP }
+        if (g > 0) listOf(list[g]) + list.filterIndexed { i, _ -> i != g } else list
     }
     if (exercises.isEmpty()) return
-    // Learner-relative calibration (8 Dec 2026): count each exercise once per composition under the article's estimated band.
-    val appContext = LocalContext.current.applicationContext
+    // Learner-relative calibration (8 Dec 2026): count each gap exercise once per composition under the article's estimated band.
     val articleBand = remember(paragraphs, ranks) {
         if (ranks.isEmpty()) null else TextLevelEstimator.estimate(paragraphs.joinToString("\n"), ranks)?.band
     }
     val countedExercises = remember(seedKey) { mutableSetOf<Int>() }
-    var started by rememberSaveable(seedKey) { mutableStateOf(false) }
     var index by rememberSaveable(seedKey) { mutableIntStateOf(0) }
     var picked by rememberSaveable(seedKey, index) { mutableIntStateOf(-1) }
+    var tappedChunks by rememberSaveable(seedKey, index) { mutableStateOf("") }
     var correctCount by rememberSaveable(seedKey) { mutableIntStateOf(0) }
+
+    fun report(e: ArticleExercise, answer: String, ok: Boolean) {
+        if (ok) correctCount++
+        if (e.kind == ArticleExerciseKind.GAP && articleBand != null && countedExercises.add(index)) {
+            LevelCalibrationStore.record(appContext, articleBand, ok)
+        }
+        ExerciseKindStatsStore.record(appContext, e.kind, ok)
+        onAnswered?.invoke(e, answer, ok)
+    }
 
     Column(modifier = modifier.fillMaxWidth().testTag("article_exercises"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(title, fontSize = 20.sp, color = contentColor, modifier = Modifier.testTag("article_exercises_title"))
         Text(
-            "$sourceNote Lücke und Antworten sind regelbasiert gebildet, ohne KI; manchmal passt mehr als ein Wort.",
+            "$sourceNote Lücken, Satzteile und Antworten sind regelbasiert gebildet, ohne KI; manchmal passt mehr als ein Wort.",
             fontSize = 13.sp, color = contentColor, modifier = Modifier.testTag("article_exercises_note")
         )
         if (!started) {
@@ -98,39 +134,98 @@ fun ArticleExercisesSection(
         }
         if (index >= exercises.size) {
             Text("Geschafft: $correctCount von ${exercises.size} richtig.", fontSize = 16.sp, color = contentColor, modifier = Modifier.testTag("article_exercises_done"))
-            AppButton(text = "Nochmal", onClick = { index = 0; correctCount = 0; picked = -1 }, style = AppButtonStyle.Tertiary, tag = "article_exercises_again")
+            AppButton(
+                text = "Nochmal",
+                onClick = { index = 0; correctCount = 0; picked = -1; tappedChunks = "" },
+                style = AppButtonStyle.Tertiary, tag = "article_exercises_again"
+            )
             return@Column
         }
         val e = exercises[index]
+        val answered = picked >= 0
         Text("Übung ${index + 1} von ${exercises.size}", fontSize = 13.sp, color = contentColor)
-        Text(e.gapSentence, fontSize = 17.sp, color = contentColor, modifier = Modifier.testTag("article_exercise_sentence"))
-        e.options.forEachIndexed { i, option ->
-            val answered = picked >= 0
-            val label = when {
-                !answered -> option
-                i == e.answerIndex -> "✓ $option"
-                i == picked -> "✗ $option"
-                else -> option
+        when (e.kind) {
+            ArticleExerciseKind.WORD_ORDER -> {
+                val order = tappedChunks.split(",").filter { it.isNotEmpty() }.map { it.toInt() }
+                val built = order.joinToString(" ") { e.options[it] }
+                Text(
+                    "Bringe die Satzteile in die richtige Reihenfolge: tippe sie nacheinander an.",
+                    fontSize = 13.sp, color = contentColor, modifier = Modifier.testTag("article_exercise_kind_label")
+                )
+                Text(
+                    when {
+                        order.isEmpty() -> "…"
+                        answered -> (if (built == e.sentence) "✓ " else "✗ ") + built
+                        else -> built
+                    },
+                    fontSize = 17.sp, color = contentColor, modifier = Modifier.testTag("article_exercise_built")
+                )
+                e.options.forEachIndexed { i, chunk ->
+                    AppButton(
+                        text = chunk,
+                        onClick = {
+                            if (!answered && i !in order) {
+                                val next = order + i
+                                tappedChunks = next.joinToString(",")
+                                if (next.size == e.options.size) {
+                                    val sentence = next.joinToString(" ") { e.options[it] }
+                                    val ok = sentence == e.sentence
+                                    picked = if (ok) 1 else 0
+                                    report(e, sentence, ok)
+                                }
+                            }
+                        },
+                        style = AppButtonStyle.Secondary,
+                        enabled = !answered && i !in order,
+                        tag = "article_exercise_chunk_$i"
+                    )
+                }
+                if (!answered) {
+                    AppButton(
+                        text = "Rückgängig",
+                        onClick = { tappedChunks = order.dropLast(1).joinToString(",") },
+                        style = AppButtonStyle.Tertiary,
+                        enabled = order.isNotEmpty(),
+                        tag = "article_exercise_undo"
+                    )
+                }
             }
-            AppButton(
-                text = label,
-                onClick = {
-                    if (!answered) {
-                        picked = i
-                        val ok = i == e.answerIndex
-                        if (ok) correctCount++
-                        if (articleBand != null && countedExercises.add(index)) LevelCalibrationStore.record(appContext, articleBand, ok)
-                        onAnswered?.invoke(e, option, ok)
+            else -> {
+                if (e.kind == ArticleExerciseKind.CONNECTOR || e.kind == ArticleExerciseKind.PREPOSITION) {
+                    Text(
+                        if (e.kind == ArticleExerciseKind.CONNECTOR) "Welches Bindewort passt?" else "Welche Präposition passt?",
+                        fontSize = 13.sp, color = contentColor, modifier = Modifier.testTag("article_exercise_kind_label")
+                    )
+                }
+                Text(e.gapSentence, fontSize = 17.sp, color = contentColor, modifier = Modifier.testTag("article_exercise_sentence"))
+                e.options.forEachIndexed { i, option ->
+                    val label = when {
+                        !answered -> option
+                        i == e.answerIndex -> "✓ $option"
+                        i == picked -> "✗ $option"
+                        else -> option
                     }
-                },
-                style = AppButtonStyle.Secondary,
-                enabled = !answered,
-                tag = "article_exercise_option_$i"
-            )
+                    AppButton(
+                        text = label,
+                        onClick = {
+                            if (!answered) {
+                                picked = i
+                                report(e, option, i == e.answerIndex)
+                            }
+                        },
+                        style = AppButtonStyle.Secondary,
+                        enabled = !answered,
+                        tag = "article_exercise_option_$i"
+                    )
+                }
+            }
         }
-        if (picked >= 0) {
+        if (answered) {
             Text(e.sentence, fontSize = 15.sp, color = contentColor, modifier = Modifier.testTag("article_exercise_solution"))
-            AppButton(text = if (index + 1 < exercises.size) "Weiter" else "Fertig", onClick = { index++ }, tag = "article_exercise_next")
+            AppButton(
+                text = if (index + 1 < exercises.size) "Weiter" else "Fertig",
+                onClick = { index++ }, tag = "article_exercise_next"
+            )
         }
     }
 }
