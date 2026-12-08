@@ -29,10 +29,11 @@ class HoerenPassageLoaderTest {
         assertEquals(listOf("a"), r.map { it.id })
     }
 
-    @Test fun realAssetHas31PassagesWithAudio() {
+    // 7 Dec 2026: 31 original passages + 8 short clips from existing transcripts (Hören-üben extension).
+    @Test fun realAssetHas39PassagesWithAudio() {
         val dir = listOf("src/main/assets", "app/src/main/assets").map { File(it) }.first { it.isDirectory }
         val r = HoerenPassageLoader.parse(JSONArray(File(dir, HoerenPassageLoader.FILE).readText()))
-        assertEquals(31, r.size)
+        assertEquals(39, r.size)
         r.forEach { assertTrue(it.id, File(dir, "${HoerenPassageLoader.AUDIO_DIR}/${it.audioFile}").isFile) }
     }
 }

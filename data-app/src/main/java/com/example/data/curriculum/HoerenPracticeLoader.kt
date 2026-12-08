@@ -5,14 +5,52 @@ import android.util.Log
 import org.json.JSONObject
 
 /**
- * Hören practice pool (4 Dec 2026, Instinct). Lane G: 77 multiple-choice items over the 9 lane S
- * Spoken Wikipedia passages. Items and options are written by Instinct and not checked by humans;
- * the audio check is a speech-recognition match, not a listen by a person. Both labels travel with
+ * Hören practice pool (4 Dec 2026, Instinct; revised 7 Dec 2026). Multiple-choice practice questions
+ * over real Spoken Wikipedia passages. Every question is model-drafted ("modellgeschätzt") and not
+ * checked by humans; the owner approved using them on 7 Dec 2026 on the condition that the label stays.
+ * The audio check is a speech-recognition match, not a listen by a person. Both labels travel with
  * the data ([itemsLabelDe], [audioLabelDe]) and are shown. Transcripts are joined from
  * [HoerenPassageLoader] by passage id. One bad passage or item is skipped (logged); a missing file
- * is an empty list.
+ * is an empty list. These are practice questions, not Goethe/telc exam format.
+ *
+ * [modelDrafted] defaults to true: an item without the flag is treated as drafted and labelled.
+ * [type] is one of hauptaussage, detail, haltung, schluss, wortschatz, jnn (see [HoerenQuestionType]).
  */
-data class HoerenPracticeItem(val n: Int, val questionDe: String, val options: Map<String, String>, val answer: String, val evidence: String)
+data class HoerenPracticeItem(
+    val n: Int,
+    val questionDe: String,
+    val options: Map<String, String>,
+    val answer: String,
+    val evidence: String,
+    val id: String = "",
+    val type: String = HoerenQuestionType.DETAIL,
+    val modelDrafted: Boolean = true,
+    val revision: String = ""
+)
+
+/** Question types and their learner-facing labels. */
+object HoerenQuestionType {
+    const val HAUPTAUSSAGE = "hauptaussage"
+    const val DETAIL = "detail"
+    const val HALTUNG = "haltung"
+    const val SCHLUSS = "schluss"
+    const val WORTSCHATZ = "wortschatz"
+    const val JNN = "jnn"
+    val ALL = listOf(HAUPTAUSSAGE, DETAIL, HALTUNG, SCHLUSS, WORTSCHATZ, JNN)
+
+    /** Short German label shown above a question. Unknown types fall back to "Detail". */
+    fun labelDe(type: String): String = when (type) {
+        HAUPTAUSSAGE -> "Hauptaussage"
+        HALTUNG -> "Haltung und Absicht"
+        SCHLUSS -> "Schlussfolgerung"
+        WORTSCHATZ -> "Wortschatz im Kontext"
+        JNN -> "Ja, nein oder nicht im Text"
+        else -> "Detail"
+    }
+}
+
+/** The model-drafted label shown on every drafted question. */
+const val HOEREN_MODEL_DRAFTED_CHIP_DE = "modellgeschätzt"
 
 data class HoerenPracticeSet(
     val passageId: String,
@@ -29,6 +67,9 @@ data class HoerenPracticeSet(
 ) {
     val attributionDe: String
         get() = "Wikipedia-Artikel \u201E$article\u201C ($textLicence), gesprochen von Freiwilligen, Aufnahme $audioLicence. Text: $sourceUrl, Audio: $audioSourceUrl."
+
+    /** Number of questions answered correctly; [picks] maps [HoerenPracticeItem.n] to the chosen letter. Unanswered counts as wrong. */
+    fun rightCount(picks: Map<Int, String>): Int = items.count { picks[it.n] == it.answer }
 }
 
 object HoerenPracticeLoader {
@@ -66,7 +107,12 @@ object HoerenPracticeLoader {
                         val options = opts.keys().asSequence().sorted().associateWith { k -> opts.getString(k) }
                         val answer = it.getString("answer")
                         require(answer in options) { "answer not in options" }
-                        HoerenPracticeItem(it.getInt("n"), it.getString("question"), options, answer, it.optString("evidence"))
+                        require(options.size >= 2 && options.values.toSet().size == options.size) { "options must be distinct" }
+                        HoerenPracticeItem(
+                            it.getInt("n"), it.getString("question"), options, answer, it.optString("evidence"),
+                            id = it.optString("id"), type = it.optString("type", HoerenQuestionType.DETAIL).ifBlank { HoerenQuestionType.DETAIL },
+                            modelDrafted = it.optBoolean("modelDrafted", true), revision = it.optString("revision")
+                        )
                     }.onFailure { e -> Log.w(TAG, "Skipping item $j of $id: ${e.message}") }.getOrNull()
                 }
                 require(items.isNotEmpty()) { "no items" }

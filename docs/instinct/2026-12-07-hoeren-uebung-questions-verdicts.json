@@ -1,0 +1,4257 @@
+{
+ "id": "hoeren_uebung_question_verdicts",
+ "date": "2026-12-07",
+ "reviewer": "Modell (Claude), kein Mensch; Prüfkriterien a-g siehe docs/instinct/2026-12-07-hoeren-uebung-questions-review.md",
+ "criteria": {
+  "a": "nur aus dem Transkript beantwortbar",
+  "b": "genau eine vertretbare richtige Option",
+  "c": "Distraktoren plausibel aber falsch (kein Längen-/Absurditätshinweis)",
+  "d": "C1-Niveau der Formulierung",
+  "e": "keine Behauptung, die nicht im Text steht",
+  "f": "korrektes Deutsch",
+  "g": "keine inhaltliche Dopplung"
+ },
+ "note": "fails = Kriterien, die die Originalfrage nicht bestanden hat. verdict new = neue Frage ohne Vorlage.",
+ "counts": {
+  "new": 211,
+  "revise": 92,
+  "keep": 61,
+  "drop": 3
+ },
+ "items": [
+  {
+   "id": "Meinungsfreiheit_p063-n01",
+   "passage": "Meinungsfreiheit_p063",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Meinungsfreiheit_p063-n01",
+   "type": "hauptaussage"
+  },
+  {
+   "id": "Meinungsfreiheit_p063-q01",
+   "passage": "Meinungsfreiheit_p063",
+   "originalN": 1,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Distraktor „zehn“ unplausibel (Art. 5 nennt nur wenige Schranken).",
+   "questionBefore": "Wie viele Schranken nennt Art. 5 GG nach dem Text?",
+   "finalId": "Meinungsfreiheit_p063-q01",
+   "type": "detail"
+  },
+  {
+   "id": "Meinungsfreiheit_p063-q02",
+   "passage": "Meinungsfreiheit_p063",
+   "originalN": 2,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Richtige Option war die längste; paraphrasiert statt wörtlich übernommen.",
+   "questionBefore": "Was darf ein allgemeines Gesetz nach der Sonderrechtslehre nicht tun?",
+   "finalId": "Meinungsfreiheit_p063-q02",
+   "type": "detail"
+  },
+  {
+   "id": "Meinungsfreiheit_p063-q03",
+   "passage": "Meinungsfreiheit_p063",
+   "originalN": 3,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Längenhinweis auf die richtige Option; Distraktor „abgeschafft“ widerspricht ausdrücklich dem Text.",
+   "questionBefore": "Warum reicht meist der Rückgriff auf die „allgemeinen Gesetze“?",
+   "finalId": "Meinungsfreiheit_p063-q03",
+   "type": "detail"
+  },
+  {
+   "id": "Meinungsfreiheit_p063-q04",
+   "passage": "Meinungsfreiheit_p063",
+   "originalN": 4,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Distraktor „Wer das Grundgesetz geschrieben hat“ absurd; Längenhinweis.",
+   "questionBefore": "Was bleibt im Einzelfall offen?",
+   "finalId": "Meinungsfreiheit_p063-q04",
+   "type": "detail"
+  },
+  {
+   "id": "Meinungsfreiheit_p063-q05",
+   "passage": "Meinungsfreiheit_p063",
+   "originalN": 5,
+   "verdict": "revise",
+   "fails": [
+    "b",
+    "c"
+   ],
+   "note": "Stamm „Wie bewertet der Text“ ungenau (Aussage betrifft das Gericht); Längenhinweis.",
+   "questionBefore": "Wie bewertet der Text die Wechselwirkungslehre?",
+   "finalId": "Meinungsfreiheit_p063-q05",
+   "type": "detail"
+  },
+  {
+   "id": "Meinungsfreiheit_p063-q06",
+   "passage": "Meinungsfreiheit_p063",
+   "originalN": 6,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Distraktoren („Pflicht zur Zensur“, „Staatssicherheit“) offensichtlich falsch.",
+   "questionBefore": "Wofür muss nach dem Lüth-Urteil in der freiheitlichen Demokratie grundsätzlich eine Vermutung bestehen?",
+   "finalId": "Meinungsfreiheit_p063-q06",
+   "type": "detail"
+  },
+  {
+   "id": "Meinungsfreiheit_p063-q07",
+   "passage": "Meinungsfreiheit_p063",
+   "originalN": 7,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Woran sollen Gesetze, die die Meinungsfreiheit einschränken, gemessen werden?",
+   "finalId": "Meinungsfreiheit_p063-q07",
+   "type": "detail"
+  },
+  {
+   "id": "Meinungsfreiheit_p063-q08",
+   "passage": "Meinungsfreiheit_p063",
+   "originalN": 8,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Distraktor „ignoriere das Lüth-Urteil“ unsinnig (das Urteil stammt vom Gericht selbst).",
+   "questionBefore": "Was wirft die Literatur dem Gericht außerdem vor?",
+   "finalId": "Meinungsfreiheit_p063-q08",
+   "type": "detail"
+  },
+  {
+   "id": "Meinungsfreiheit_p063-n02",
+   "passage": "Meinungsfreiheit_p063",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Meinungsfreiheit_p063-n02",
+   "type": "wortschatz"
+  },
+  {
+   "id": "Meinungsfreiheit_p063-n03",
+   "passage": "Meinungsfreiheit_p063",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Meinungsfreiheit_p063-n03",
+   "type": "wortschatz"
+  },
+  {
+   "id": "Meinungsfreiheit_p063-n04",
+   "passage": "Meinungsfreiheit_p063",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Meinungsfreiheit_p063-n04",
+   "type": "haltung"
+  },
+  {
+   "id": "Meinungsfreiheit_p063-n05",
+   "passage": "Meinungsfreiheit_p063",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Meinungsfreiheit_p063-n05",
+   "type": "jnn"
+  },
+  {
+   "id": "Pressefreiheit_p016-n01",
+   "passage": "Pressefreiheit_p016",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Pressefreiheit_p016-n01",
+   "type": "hauptaussage"
+  },
+  {
+   "id": "Pressefreiheit_p016-q01",
+   "passage": "Pressefreiheit_p016",
+   "originalN": 1,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Distraktor „Strafgesetzbuch“ unpassend; Distraktoren auf Rechtsbereich angeglichen.",
+   "questionBefore": "Wo finden sich einfachrechtliche Regelungen des Presserechts insbesondere?",
+   "finalId": "Pressefreiheit_p016-q01",
+   "type": "detail"
+  },
+  {
+   "id": "Pressefreiheit_p016-q02",
+   "passage": "Pressefreiheit_p016",
+   "originalN": 2,
+   "verdict": "revise",
+   "fails": [
+    "b"
+   ],
+   "note": "Distraktoren überschneiden sich teilweise (Cicero, Lebach kommen im Text vor): jetzt eindeutig, weil Spiegel und Cicero beide gefordert sind.",
+   "questionBefore": "Welche Urteile werden für den Schutz des Presseerzeugnisses selbst genannt?",
+   "finalId": "Pressefreiheit_p016-q02",
+   "type": "detail"
+  },
+  {
+   "id": "Pressefreiheit_p016-q03",
+   "passage": "Pressefreiheit_p016",
+   "originalN": 3,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Distraktor „nur in Kriegszeiten“ absurd; Längenhinweis.",
+   "questionBefore": "Worin unterscheidet sich die Pressefreiheit von der Meinungsfreiheit?",
+   "finalId": "Pressefreiheit_p016-q03",
+   "type": "detail"
+  },
+  {
+   "id": "Pressefreiheit_p016-q04",
+   "passage": "Pressefreiheit_p016",
+   "originalN": 4,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Längenhinweis; Distraktoren „Vorzensur“ widerspricht deutlich.",
+   "questionBefore": "Wodurch muss der Staat laut Text die Rahmenbedingungen einer freien Presse sichern?",
+   "finalId": "Pressefreiheit_p016-q04",
+   "type": "detail"
+  },
+  {
+   "id": "Pressefreiheit_p016-q05",
+   "passage": "Pressefreiheit_p016",
+   "originalN": 5,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Längenhinweis; „ausschließlich“ markiert die Distraktoren als falsch.",
+   "questionBefore": "Wer bildet Journalisten in Deutschland aus?",
+   "finalId": "Pressefreiheit_p016-q05",
+   "type": "detail"
+  },
+  {
+   "id": "Pressefreiheit_p016-q06",
+   "passage": "Pressefreiheit_p016",
+   "originalN": 6,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Antwortoptionen in der Länge angeglichen (Längenhinweis auf die richtige Option).",
+   "questionBefore": "Was befürchten Journalisten durch die Vorratsdatenspeicherung?",
+   "finalId": "Pressefreiheit_p016-q06",
+   "type": "detail"
+  },
+  {
+   "id": "Pressefreiheit_p016-q07",
+   "passage": "Pressefreiheit_p016",
+   "originalN": 7,
+   "verdict": "drop",
+   "fails": [
+    "a",
+    "c"
+   ],
+   "note": "Stamm „Wie wäre eine solche Entwicklung … zu bewerten?“ hat ohne Frage 6 keinen Bezug (nicht für sich beantwortbar) und doppelt die neue Haltungsfrage.",
+   "questionBefore": "Wie wäre eine solche Entwicklung nach Ansicht der Journalisten zu bewerten?",
+   "finalId": null,
+   "type": null
+  },
+  {
+   "id": "Pressefreiheit_p016-q08",
+   "passage": "Pressefreiheit_p016",
+   "originalN": 8,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Distraktor „online erscheinen“ ist ein Rest aus Telemedien-Absatz; belassen, aber Optionen angeglichen.",
+   "questionBefore": "Wann fallen Unterhaltungsmedien in der Abwägung unter Umständen weniger ins Gewicht?",
+   "finalId": "Pressefreiheit_p016-q08",
+   "type": "detail"
+  },
+  {
+   "id": "Pressefreiheit_p016-q09",
+   "passage": "Pressefreiheit_p016",
+   "originalN": 9,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Längenhinweis.",
+   "questionBefore": "Was kann die Presse nach dem Text frei bestimmen?",
+   "finalId": "Pressefreiheit_p016-q09",
+   "type": "detail"
+  },
+  {
+   "id": "Pressefreiheit_p016-q10",
+   "passage": "Pressefreiheit_p016",
+   "originalN": 10,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Antwortoptionen in der Länge angeglichen (Längenhinweis auf die richtige Option).",
+   "questionBefore": "Unter welchen Bedingungen dürfen Journalisten abgehört werden?",
+   "finalId": "Pressefreiheit_p016-q10",
+   "type": "detail"
+  },
+  {
+   "id": "Pressefreiheit_p016-n02",
+   "passage": "Pressefreiheit_p016",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Pressefreiheit_p016-n02",
+   "type": "haltung"
+  },
+  {
+   "id": "Pressefreiheit_p016-n03",
+   "passage": "Pressefreiheit_p016",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Pressefreiheit_p016-n03",
+   "type": "wortschatz"
+  },
+  {
+   "id": "Pressefreiheit_p016-n04",
+   "passage": "Pressefreiheit_p016",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Pressefreiheit_p016-n04",
+   "type": "jnn"
+  },
+  {
+   "id": "Pressefreiheit_p016-n05",
+   "passage": "Pressefreiheit_p016",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Pressefreiheit_p016-n05",
+   "type": "jnn"
+  },
+  {
+   "id": "Pressefreiheit_p060-n01",
+   "passage": "Pressefreiheit_p060",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Pressefreiheit_p060-n01",
+   "type": "hauptaussage"
+  },
+  {
+   "id": "Pressefreiheit_p060-q01",
+   "passage": "Pressefreiheit_p060",
+   "originalN": 1,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Wessen Praxis diente 1774 als Vorbild für den Begriff Pressefreiheit?",
+   "finalId": "Pressefreiheit_p060-q01",
+   "type": "detail"
+  },
+  {
+   "id": "Pressefreiheit_p060-q02",
+   "passage": "Pressefreiheit_p060",
+   "originalN": 2,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Warum waren die finanziellen Einbußen der Verlage bei Zensur hoch?",
+   "finalId": "Pressefreiheit_p060-q02",
+   "type": "detail"
+  },
+  {
+   "id": "Pressefreiheit_p060-q03",
+   "passage": "Pressefreiheit_p060",
+   "originalN": 3,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Distraktoren auf Länge der richtigen Option gebracht; Distraktoren vorher unplausibel (Druck eingestellt / ins Ausland).",
+   "questionBefore": "Wie reagierten die Druckereien auf die Zensur?",
+   "finalId": "Pressefreiheit_p060-q03",
+   "type": "detail"
+  },
+  {
+   "id": "Pressefreiheit_p060-q04",
+   "passage": "Pressefreiheit_p060",
+   "originalN": 4,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Warum flüchteten sich Verlage in Bücher?",
+   "finalId": "Pressefreiheit_p060-q04",
+   "type": "detail"
+  },
+  {
+   "id": "Pressefreiheit_p060-q05",
+   "passage": "Pressefreiheit_p060",
+   "originalN": 5,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Was geschah 1832 mit dem badischen Preßgesetz?",
+   "finalId": "Pressefreiheit_p060-q05",
+   "type": "detail"
+  },
+  {
+   "id": "Pressefreiheit_p060-q06",
+   "passage": "Pressefreiheit_p060",
+   "originalN": 6,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Was gilt für die Paulskirchenverfassung?",
+   "finalId": "Pressefreiheit_p060-q06",
+   "type": "detail"
+  },
+  {
+   "id": "Pressefreiheit_p060-q07",
+   "passage": "Pressefreiheit_p060",
+   "originalN": 7,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Längenhinweis; Karlsbader Beschlüsse als Distraktor waren zeitlich offensichtlich falsch (1819).",
+   "questionBefore": "Was entstand 1854?",
+   "finalId": "Pressefreiheit_p060-q07",
+   "type": "detail"
+  },
+  {
+   "id": "Pressefreiheit_p060-q08",
+   "passage": "Pressefreiheit_p060",
+   "originalN": 8,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Wie ging die Verfassung des Kaiserreichs von 1871 mit der Pressefreiheit um?",
+   "finalId": "Pressefreiheit_p060-q08",
+   "type": "detail"
+  },
+  {
+   "id": "Pressefreiheit_p060-q09",
+   "passage": "Pressefreiheit_p060",
+   "originalN": 9,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Längenhinweis; Distraktor „Ende der Verlage“ übertrieben.",
+   "questionBefore": "Was brachte das Reichspressegesetz von 1874?",
+   "finalId": "Pressefreiheit_p060-q09",
+   "type": "detail"
+  },
+  {
+   "id": "Pressefreiheit_p060-q10",
+   "passage": "Pressefreiheit_p060",
+   "originalN": 10,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Längenhinweis; Distraktor „gegen die Kirche“ ohne Anker.",
+   "questionBefore": "Wogegen richtete sich das Gesetz von 1878?",
+   "finalId": "Pressefreiheit_p060-q10",
+   "type": "detail"
+  },
+  {
+   "id": "Pressefreiheit_p060-n02",
+   "passage": "Pressefreiheit_p060",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Pressefreiheit_p060-n02",
+   "type": "wortschatz"
+  },
+  {
+   "id": "Pressefreiheit_p060-n03",
+   "passage": "Pressefreiheit_p060",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Pressefreiheit_p060-n03",
+   "type": "schluss"
+  },
+  {
+   "id": "Pressefreiheit_p060-n04",
+   "passage": "Pressefreiheit_p060",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Pressefreiheit_p060-n04",
+   "type": "jnn"
+  },
+  {
+   "id": "Pressefreiheit_p060-n05",
+   "passage": "Pressefreiheit_p060",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Pressefreiheit_p060-n05",
+   "type": "jnn"
+  },
+  {
+   "id": "Pressefreiheit_p137-n01",
+   "passage": "Pressefreiheit_p137",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Pressefreiheit_p137-n01",
+   "type": "hauptaussage"
+  },
+  {
+   "id": "Pressefreiheit_p137-q01",
+   "passage": "Pressefreiheit_p137",
+   "originalN": 1,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Wie wurde die Funktion der Journalisten in Frankreich festgelegt?",
+   "finalId": "Pressefreiheit_p137-q01",
+   "type": "detail"
+  },
+  {
+   "id": "Pressefreiheit_p137-q02",
+   "passage": "Pressefreiheit_p137",
+   "originalN": 2,
+   "verdict": "drop",
+   "fails": [
+    "g"
+   ],
+   "note": "Doppelt Frage 1: „affirmativ“ und „zur Unterstützung der Regierungspolitik verpflichtet“ sind dieselbe Information.",
+   "questionBefore": "Wozu sind die Medien per Verfassungsdekret verpflichtet?",
+   "finalId": null,
+   "type": null
+  },
+  {
+   "id": "Pressefreiheit_p137-q03",
+   "passage": "Pressefreiheit_p137",
+   "originalN": 3,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Längenhinweis; Distraktor „Fremdsprachen“ ohne Bezug zum Text.",
+   "questionBefore": "Was ist in der Ausbildung der Journalisten nicht vorgesehen?",
+   "finalId": "Pressefreiheit_p137-q03",
+   "type": "detail"
+  },
+  {
+   "id": "Pressefreiheit_p137-q04",
+   "passage": "Pressefreiheit_p137",
+   "originalN": 4,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Wohin weichen zunehmend mehr Journalisten aus?",
+   "finalId": "Pressefreiheit_p137-q04",
+   "type": "detail"
+  },
+  {
+   "id": "Pressefreiheit_p137-q05",
+   "passage": "Pressefreiheit_p137",
+   "originalN": 5,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Wie werden die Minderheitenmedien heute behandelt?",
+   "finalId": "Pressefreiheit_p137-q05",
+   "type": "detail"
+  },
+  {
+   "id": "Pressefreiheit_p137-q06",
+   "passage": "Pressefreiheit_p137",
+   "originalN": 6,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Wie viele deutschsprachige Elsässer gibt es laut Text?",
+   "finalId": "Pressefreiheit_p137-q06",
+   "type": "detail"
+  },
+  {
+   "id": "Pressefreiheit_p137-q07",
+   "passage": "Pressefreiheit_p137",
+   "originalN": 7,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Längenhinweis.",
+   "questionBefore": "Warum hat Paris die Minderheitencharta bis heute nicht ratifiziert?",
+   "finalId": "Pressefreiheit_p137-q07",
+   "type": "detail"
+  },
+  {
+   "id": "Pressefreiheit_p137-q08",
+   "passage": "Pressefreiheit_p137",
+   "originalN": 8,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Distraktoren („Papiermangel“, „zu viele Verlage“) wenig plausibel.",
+   "questionBefore": "Was ist eine weitere Beeinträchtigung der Pressefreiheit?",
+   "finalId": "Pressefreiheit_p137-q08",
+   "type": "detail"
+  },
+  {
+   "id": "Pressefreiheit_p137-q09",
+   "passage": "Pressefreiheit_p137",
+   "originalN": 9,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Längenhinweis.",
+   "questionBefore": "Was wird Medienunternehmern wie Lagardère und Dassault vorgeworfen?",
+   "finalId": "Pressefreiheit_p137-q09",
+   "type": "detail"
+  },
+  {
+   "id": "Pressefreiheit_p137-q10",
+   "passage": "Pressefreiheit_p137",
+   "originalN": 10,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Wer wird zu Pressekonferenzen mit dem Präsidenten ausgewählt?",
+   "finalId": "Pressefreiheit_p137-q10",
+   "type": "detail"
+  },
+  {
+   "id": "Pressefreiheit_p137-n02",
+   "passage": "Pressefreiheit_p137",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Pressefreiheit_p137-n02",
+   "type": "wortschatz"
+  },
+  {
+   "id": "Pressefreiheit_p137-n03",
+   "passage": "Pressefreiheit_p137",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Pressefreiheit_p137-n03",
+   "type": "schluss"
+  },
+  {
+   "id": "Pressefreiheit_p137-n04",
+   "passage": "Pressefreiheit_p137",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Pressefreiheit_p137-n04",
+   "type": "jnn"
+  },
+  {
+   "id": "Pressefreiheit_p137-n05",
+   "passage": "Pressefreiheit_p137",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Pressefreiheit_p137-n05",
+   "type": "jnn"
+  },
+  {
+   "id": "Pressefreiheit_p137-n06",
+   "passage": "Pressefreiheit_p137",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Pressefreiheit_p137-n06",
+   "type": "jnn"
+  },
+  {
+   "id": "Enthusiasmus_p004-n01",
+   "passage": "Enthusiasmus_p004",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Enthusiasmus_p004-n01",
+   "type": "hauptaussage"
+  },
+  {
+   "id": "Enthusiasmus_p004-q01",
+   "passage": "Enthusiasmus_p004",
+   "originalN": 1,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Was bedeutet éntheos wörtlich?",
+   "finalId": "Enthusiasmus_p004-q01",
+   "type": "detail"
+  },
+  {
+   "id": "Enthusiasmus_p004-q02",
+   "passage": "Enthusiasmus_p004",
+   "originalN": 2,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Distraktoren („politische Rede“, „Opferfest“) nicht gleichwertig plausibel.",
+   "questionBefore": "Wofür war enthousiasmós im antiken Griechenland ein Ausdruck?",
+   "finalId": "Enthusiasmus_p004-q02",
+   "type": "detail"
+  },
+  {
+   "id": "Enthusiasmus_p004-q03",
+   "passage": "Enthusiasmus_p004",
+   "originalN": 3,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Von wem glaubten die Anhänger der syrischen Sekte, Inspiration erwirken zu können?",
+   "finalId": "Enthusiasmus_p004-q03",
+   "type": "detail"
+  },
+  {
+   "id": "Enthusiasmus_p004-q04",
+   "passage": "Enthusiasmus_p004",
+   "originalN": 4,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Längenhinweis; Distraktoren „Kriege“, „Dichtung“ unplausibel.",
+   "questionBefore": "Wofür sind die Euchiten bekannt?",
+   "finalId": "Enthusiasmus_p004-q04",
+   "type": "detail"
+  },
+  {
+   "id": "Enthusiasmus_p004-q05",
+   "passage": "Enthusiasmus_p004",
+   "originalN": 5,
+   "verdict": "revise",
+   "fails": [
+    "d"
+   ],
+   "note": "Antwortoptionen waren Satzfragmente („mehrere protestantische“).",
+   "questionBefore": "Welche Gruppierungen galten im 16. und 17. Jahrhundert als enthusiastisch?",
+   "finalId": "Enthusiasmus_p004-q05",
+   "type": "detail"
+  },
+  {
+   "id": "Enthusiasmus_p004-q06",
+   "passage": "Enthusiasmus_p004",
+   "originalN": 6,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Längenhinweis; Distraktoren auf Gruppen aus dem Text begrenzt.",
+   "questionBefore": "Gegen wen wendet sich Shaftesburys Brief unter anderem?",
+   "finalId": "Enthusiasmus_p004-q06",
+   "type": "detail"
+  },
+  {
+   "id": "Enthusiasmus_p004-q07",
+   "passage": "Enthusiasmus_p004",
+   "originalN": 7,
+   "verdict": "revise",
+   "fails": [
+    "c",
+    "d"
+   ],
+   "note": "Stamm unklar formuliert („Welche Natur nennt … in Zusammenhang“); Längenhinweis.",
+   "questionBefore": "Welche Natur nennt Shaftesbury in Zusammenhang mit der edleren Form?",
+   "finalId": "Enthusiasmus_p004-q07",
+   "type": "detail"
+  },
+  {
+   "id": "Enthusiasmus_p004-q08",
+   "passage": "Enthusiasmus_p004",
+   "originalN": 8,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Längenhinweis.",
+   "questionBefore": "Welchen Mächten war der Mensch nach Ansicht der Sekte seit dem Sündenfall unterworfen?",
+   "finalId": "Enthusiasmus_p004-q08",
+   "type": "detail"
+  },
+  {
+   "id": "Enthusiasmus_p004-q09",
+   "passage": "Enthusiasmus_p004",
+   "originalN": 9,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Distraktoren (Sokrates/Platon) waren keine Methodisten-Kandidaten; jetzt mit Namen aus dem Text gemischt.",
+   "questionBefore": "Welche Methodisten werden als Beispiele genannt?",
+   "finalId": "Enthusiasmus_p004-q09",
+   "type": "detail"
+  },
+  {
+   "id": "Enthusiasmus_p004-n02",
+   "passage": "Enthusiasmus_p004",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Enthusiasmus_p004-n02",
+   "type": "wortschatz"
+  },
+  {
+   "id": "Enthusiasmus_p004-n03",
+   "passage": "Enthusiasmus_p004",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Enthusiasmus_p004-n03",
+   "type": "haltung"
+  },
+  {
+   "id": "Enthusiasmus_p004-n04",
+   "passage": "Enthusiasmus_p004",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Enthusiasmus_p004-n04",
+   "type": "jnn"
+  },
+  {
+   "id": "Enthusiasmus_p004-n05",
+   "passage": "Enthusiasmus_p004",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Enthusiasmus_p004-n05",
+   "type": "jnn"
+  },
+  {
+   "id": "Frisbee_p006-n01",
+   "passage": "Frisbee_p006",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Frisbee_p006-n01",
+   "type": "hauptaussage"
+  },
+  {
+   "id": "Frisbee_p006-q01",
+   "passage": "Frisbee_p006",
+   "originalN": 1,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Woher stammt die Bezeichnung „Frisbee“ historisch?",
+   "finalId": "Frisbee_p006-q01",
+   "type": "detail"
+  },
+  {
+   "id": "Frisbee_p006-q02",
+   "passage": "Frisbee_p006",
+   "originalN": 2,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Längenhinweis (richtige Option mit Beruf, Distraktoren nur Namen).",
+   "questionBefore": "Wer gründete die Frisbie Pie Company?",
+   "finalId": "Frisbee_p006-q02",
+   "type": "detail"
+  },
+  {
+   "id": "Frisbee_p006-q03",
+   "passage": "Frisbee_p006",
+   "originalN": 3,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Längenhinweis.",
+   "questionBefore": "Was war das Problem der weggeworfenen Kuchenformen?",
+   "finalId": "Frisbee_p006-q03",
+   "type": "detail"
+  },
+  {
+   "id": "Frisbee_p006-q04",
+   "passage": "Frisbee_p006",
+   "originalN": 4,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Wie versuchte Morrison zuerst, die Formen zu verbessern?",
+   "finalId": "Frisbee_p006-q04",
+   "type": "detail"
+  },
+  {
+   "id": "Frisbee_p006-q05",
+   "passage": "Frisbee_p006",
+   "originalN": 5,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Distraktor „aus Metall“ ohne Bezug; jetzt mit dem im Text genannten Metallring-Versuch.",
+   "questionBefore": "Was hielt Morrison 1948 in den Händen?",
+   "finalId": "Frisbee_p006-q05",
+   "type": "detail"
+  },
+  {
+   "id": "Frisbee_p006-q06",
+   "passage": "Frisbee_p006",
+   "originalN": 6,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Wer vertrieb die Pluto-Platte kommerziell?",
+   "finalId": "Frisbee_p006-q06",
+   "type": "detail"
+  },
+  {
+   "id": "Frisbee_p006-q07",
+   "passage": "Frisbee_p006",
+   "originalN": 7,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Wozu dienen die Riefen im äußeren Drittel der Oberseite?",
+   "finalId": "Frisbee_p006-q07",
+   "type": "detail"
+  },
+  {
+   "id": "Frisbee_p006-q08",
+   "passage": "Frisbee_p006",
+   "originalN": 8,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Längenhinweis.",
+   "questionBefore": "Was wusste Rich Knerr über den Namen „Frisbee“?",
+   "finalId": "Frisbee_p006-q08",
+   "type": "detail"
+  },
+  {
+   "id": "Frisbee_p006-q09",
+   "passage": "Frisbee_p006",
+   "originalN": 9,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "An welcher Universität stellte Rainer Pawelke das Frisbee-Spiel 1980 vor?",
+   "finalId": "Frisbee_p006-q09",
+   "type": "detail"
+  },
+  {
+   "id": "Frisbee_p006-q10",
+   "passage": "Frisbee_p006",
+   "originalN": 10,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Längenhinweis.",
+   "questionBefore": "Wer gab das Forschungsprojekt von 1986 in Auftrag?",
+   "finalId": "Frisbee_p006-q10",
+   "type": "detail"
+  },
+  {
+   "id": "Frisbee_p006-n02",
+   "passage": "Frisbee_p006",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Frisbee_p006-n02",
+   "type": "wortschatz"
+  },
+  {
+   "id": "Frisbee_p006-n03",
+   "passage": "Frisbee_p006",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Frisbee_p006-n03",
+   "type": "schluss"
+  },
+  {
+   "id": "Frisbee_p006-n04",
+   "passage": "Frisbee_p006",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Frisbee_p006-n04",
+   "type": "jnn"
+  },
+  {
+   "id": "Frisbee_p006-n05",
+   "passage": "Frisbee_p006",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Frisbee_p006-n05",
+   "type": "jnn"
+  },
+  {
+   "id": "Osterhase_p008-n01",
+   "passage": "Osterhase_p008",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Osterhase_p008-n01",
+   "type": "hauptaussage"
+  },
+  {
+   "id": "Osterhase_p008-q01",
+   "passage": "Osterhase_p008",
+   "originalN": 1,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Distraktoren („genau 100 Jahre“, „20. Jahrhundert“) unplausibel.",
+   "questionBefore": "Wie alt könnte die Verbindung von Osterfest und Ei sein?",
+   "finalId": "Osterhase_p008-q01",
+   "type": "detail"
+  },
+  {
+   "id": "Osterhase_p008-q02",
+   "passage": "Osterhase_p008",
+   "originalN": 2,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Wo fand die christliche Hasensymbolik im Mittelalter Ausdruck?",
+   "finalId": "Osterhase_p008-q02",
+   "type": "detail"
+  },
+  {
+   "id": "Osterhase_p008-q03",
+   "passage": "Osterhase_p008",
+   "originalN": 3,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Was verbindet die Hasen mit dem Frühling?",
+   "finalId": "Osterhase_p008-q03",
+   "type": "detail"
+  },
+  {
+   "id": "Osterhase_p008-q04",
+   "passage": "Osterhase_p008",
+   "originalN": 4,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Wie hat beim Dreihasenbild jeder Hase zwei Ohren?",
+   "finalId": "Osterhase_p008-q04",
+   "type": "detail"
+  },
+  {
+   "id": "Osterhase_p008-q05",
+   "passage": "Osterhase_p008",
+   "originalN": 5,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Was ist über die ursprüngliche Bedeutung des Dreihasenbildes bekannt?",
+   "finalId": "Osterhase_p008-q05",
+   "type": "detail"
+  },
+  {
+   "id": "Osterhase_p008-q06",
+   "passage": "Osterhase_p008",
+   "originalN": 6,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Worauf könnte man von dieser Darstellung aus gekommen sein?",
+   "finalId": "Osterhase_p008-q06",
+   "type": "detail"
+  },
+  {
+   "id": "Osterhase_p008-q07",
+   "passage": "Osterhase_p008",
+   "originalN": 7,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Wer übersetzte „schafan“ mit „lepusculus“?",
+   "finalId": "Osterhase_p008-q07",
+   "type": "detail"
+  },
+  {
+   "id": "Osterhase_p008-q08",
+   "passage": "Osterhase_p008",
+   "originalN": 8,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Was ist ein „schafan“ eigentlich?",
+   "finalId": "Osterhase_p008-q08",
+   "type": "detail"
+  },
+  {
+   "id": "Osterhase_p008-q09",
+   "passage": "Osterhase_p008",
+   "originalN": 9,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Längenhinweis.",
+   "questionBefore": "Was begründete die Auslegung der Bibelstelle?",
+   "finalId": "Osterhase_p008-q09",
+   "type": "detail"
+  },
+  {
+   "id": "Osterhase_p008-q10",
+   "passage": "Osterhase_p008",
+   "originalN": 10,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Wofür steht der Fels in der Auslegung?",
+   "finalId": "Osterhase_p008-q10",
+   "type": "detail"
+  },
+  {
+   "id": "Osterhase_p008-n02",
+   "passage": "Osterhase_p008",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Osterhase_p008-n02",
+   "type": "wortschatz"
+  },
+  {
+   "id": "Osterhase_p008-n03",
+   "passage": "Osterhase_p008",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Osterhase_p008-n03",
+   "type": "haltung"
+  },
+  {
+   "id": "Osterhase_p008-n04",
+   "passage": "Osterhase_p008",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Osterhase_p008-n04",
+   "type": "jnn"
+  },
+  {
+   "id": "Meinungsfreiheit_p142-n01",
+   "passage": "Meinungsfreiheit_p142",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Meinungsfreiheit_p142-n01",
+   "type": "hauptaussage"
+  },
+  {
+   "id": "Meinungsfreiheit_p142-q01",
+   "passage": "Meinungsfreiheit_p142",
+   "originalN": 1,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Distraktoren („Medien im Allgemeinen“, „Recherche“) widersprechen offensichtlich dem Gesamtsinn; Längenhinweis.",
+   "questionBefore": "Was lehnen die Prinzipien ab?",
+   "finalId": "Meinungsfreiheit_p142-q01",
+   "type": "detail"
+  },
+  {
+   "id": "Meinungsfreiheit_p142-q02",
+   "passage": "Meinungsfreiheit_p142",
+   "originalN": 2,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Wie gehen die Prinzipien mit Tabus um?",
+   "finalId": "Meinungsfreiheit_p142-q02",
+   "type": "detail"
+  },
+  {
+   "id": "Meinungsfreiheit_p142-q03",
+   "passage": "Meinungsfreiheit_p142",
+   "originalN": 3,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Längenhinweis.",
+   "questionBefore": "Wozu brauchen die Menschen nach den Prinzipien vertrauenswürdige Medien?",
+   "finalId": "Meinungsfreiheit_p142-q03",
+   "type": "detail"
+  },
+  {
+   "id": "Meinungsfreiheit_p142-q04",
+   "passage": "Meinungsfreiheit_p142",
+   "originalN": 4,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Distraktoren waren kurze Textfragmente; jetzt gleichartige Titel.",
+   "questionBefore": "Wie heißt das Buch von Garton Ash auf Deutsch?",
+   "finalId": "Meinungsfreiheit_p142-q04",
+   "type": "detail"
+  },
+  {
+   "id": "Meinungsfreiheit_p142-q05",
+   "passage": "Meinungsfreiheit_p142",
+   "originalN": 5,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Längenhinweis; Distraktoren sind zu knapp („nur Nachrichten lesen“).",
+   "questionBefore": "Was sollen alle Menschen ohne Rücksicht auf Grenzen können?",
+   "finalId": "Meinungsfreiheit_p142-q05",
+   "type": "detail"
+  },
+  {
+   "id": "Meinungsfreiheit_p142-n02",
+   "passage": "Meinungsfreiheit_p142",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Meinungsfreiheit_p142-n02",
+   "type": "jnn"
+  },
+  {
+   "id": "Meinungsfreiheit_p142-n03",
+   "passage": "Meinungsfreiheit_p142",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Meinungsfreiheit_p142-n03",
+   "type": "jnn"
+  },
+  {
+   "id": "Pressefreiheit_p117-n01",
+   "passage": "Pressefreiheit_p117",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Pressefreiheit_p117-n01",
+   "type": "hauptaussage"
+  },
+  {
+   "id": "Pressefreiheit_p117-q01",
+   "passage": "Pressefreiheit_p117",
+   "originalN": 1,
+   "verdict": "revise",
+   "fails": [
+    "c",
+    "d"
+   ],
+   "note": "Option „destabilisiert“ war nur die halbe Aussage; Distraktoren („Blogger nicht bezahlt“) unplausibel.",
+   "questionBefore": "Was kritisierte Reporter ohne Grenzen seit den Anschlägen vom 11. September 2001?",
+   "finalId": "Pressefreiheit_p117-q01",
+   "type": "detail"
+  },
+  {
+   "id": "Pressefreiheit_p117-q02",
+   "passage": "Pressefreiheit_p117",
+   "originalN": 2,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Was hat nach dem Text einen wachsenden Einfluss?",
+   "finalId": "Pressefreiheit_p117-q02",
+   "type": "detail"
+  },
+  {
+   "id": "Pressefreiheit_p117-q03",
+   "passage": "Pressefreiheit_p117",
+   "originalN": 3,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Längenhinweis durch Reihenfolge/Format der Optionen.",
+   "questionBefore": "Welche Organisation erstellte den „prison census 2010“?",
+   "finalId": "Pressefreiheit_p117-q03",
+   "type": "detail"
+  },
+  {
+   "id": "Pressefreiheit_p117-q04",
+   "passage": "Pressefreiheit_p117",
+   "originalN": 4,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Längenhinweis.",
+   "questionBefore": "Was wurde in „Freedom of the Press 2009“ zum ersten Mal festgestellt?",
+   "finalId": "Pressefreiheit_p117-q04",
+   "type": "detail"
+  },
+  {
+   "id": "Pressefreiheit_p117-q05",
+   "passage": "Pressefreiheit_p117",
+   "originalN": 5,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Wofür ist OhmyNews im Text ein Beispiel?",
+   "finalId": "Pressefreiheit_p117-q05",
+   "type": "detail"
+  },
+  {
+   "id": "Pressefreiheit_p117-n02",
+   "passage": "Pressefreiheit_p117",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Pressefreiheit_p117-n02",
+   "type": "wortschatz"
+  },
+  {
+   "id": "Pressefreiheit_p117-n03",
+   "passage": "Pressefreiheit_p117",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Pressefreiheit_p117-n03",
+   "type": "jnn"
+  },
+  {
+   "id": "Pressefreiheit_p117-n04",
+   "passage": "Pressefreiheit_p117",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Pressefreiheit_p117-n04",
+   "type": "jnn"
+  },
+  {
+   "id": "Chruschtschowka_p004-n01",
+   "passage": "Chruschtschowka_p004",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Chruschtschowka_p004-n01",
+   "type": "hauptaussage"
+  },
+  {
+   "id": "Chruschtschowka_p004-q01",
+   "passage": "Chruschtschowka_p004",
+   "originalN": 1,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Distraktoren („Holz“, „Naturstein“) ohne Anker im Text; „Ziegel“ (manchmal) ist jetzt der plausible Distraktor, „meist“ im Stamm macht die Antwort eindeutig.",
+   "questionBefore": "Welches Baumaterial wird für Chruschtschowkas meist verwendet?",
+   "finalId": "Chruschtschowka_p004-q01",
+   "type": "detail"
+  },
+  {
+   "id": "Chruschtschowka_p004-q02",
+   "passage": "Chruschtschowka_p004",
+   "originalN": 2,
+   "verdict": "revise",
+   "fails": [
+    "a",
+    "c"
+   ],
+   "note": "Beleg stützte nur „kein Aufzug“, nicht „Kostengründe“; Längenhinweis; „Dörfer ohne Anschluss“ unplausibel.",
+   "questionBefore": "Warum waren die Häuser nach dem Text nicht besonders komfortabel?",
+   "finalId": "Chruschtschowka_p004-q02",
+   "type": "detail"
+  },
+  {
+   "id": "Chruschtschowka_p004-q03",
+   "passage": "Chruschtschowka_p004",
+   "originalN": 3,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Distraktor „1980er“ war missverständlich (gebaut wurde bis in die 1980er), Antwort jetzt eindeutig.",
+   "questionBefore": "Wann begann man mit dem Bau der ersten Chruschtschowkas?",
+   "finalId": "Chruschtschowka_p004-q03",
+   "type": "detail"
+  },
+  {
+   "id": "Chruschtschowka_p004-q04",
+   "passage": "Chruschtschowka_p004",
+   "originalN": 4,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Längenhinweis; Distraktor „zu viele Aufzüge“ unsinnig.",
+   "questionBefore": "Warum gelten viele heute noch genutzte Chruschtschowkas als problematisch?",
+   "finalId": "Chruschtschowka_p004-q04",
+   "type": "detail"
+  },
+  {
+   "id": "Chruschtschowka_p004-n02",
+   "passage": "Chruschtschowka_p004",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Chruschtschowka_p004-n02",
+   "type": "detail"
+  },
+  {
+   "id": "Chruschtschowka_p004-n03",
+   "passage": "Chruschtschowka_p004",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Chruschtschowka_p004-n03",
+   "type": "wortschatz"
+  },
+  {
+   "id": "Chruschtschowka_p004-n04",
+   "passage": "Chruschtschowka_p004",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Chruschtschowka_p004-n04",
+   "type": "schluss"
+  },
+  {
+   "id": "Chruschtschowka_p004-n05",
+   "passage": "Chruschtschowka_p004",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Chruschtschowka_p004-n05",
+   "type": "haltung"
+  },
+  {
+   "id": "Chruschtschowka_p004-n06",
+   "passage": "Chruschtschowka_p004",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Chruschtschowka_p004-n06",
+   "type": "jnn"
+  },
+  {
+   "id": "Chruschtschowka_p004-n07",
+   "passage": "Chruschtschowka_p004",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Chruschtschowka_p004-n07",
+   "type": "jnn"
+  },
+  {
+   "id": "Dialektische_Aufhebung_p006-n01",
+   "passage": "Dialektische_Aufhebung_p006",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Dialektische_Aufhebung_p006-n01",
+   "type": "hauptaussage"
+  },
+  {
+   "id": "Dialektische_Aufhebung_p006-q01",
+   "passage": "Dialektische_Aufhebung_p006",
+   "originalN": 1,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Was postulierte Friedrich Engels im Anschluss an Hegel?",
+   "finalId": "Dialektische_Aufhebung_p006-q01",
+   "type": "detail"
+  },
+  {
+   "id": "Dialektische_Aufhebung_p006-q02",
+   "passage": "Dialektische_Aufhebung_p006",
+   "originalN": 2,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Wovon wurde Das Kapital nach dem Text in seinem Aufbau inspiriert?",
+   "finalId": "Dialektische_Aufhebung_p006-q02",
+   "type": "detail"
+  },
+  {
+   "id": "Dialektische_Aufhebung_p006-q03",
+   "passage": "Dialektische_Aufhebung_p006",
+   "originalN": 3,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Was betont der Begriff Aufhebung bei Marx im Unterschied zu Hegel?",
+   "finalId": "Dialektische_Aufhebung_p006-q03",
+   "type": "detail"
+  },
+  {
+   "id": "Dialektische_Aufhebung_p006-q04",
+   "passage": "Dialektische_Aufhebung_p006",
+   "originalN": 4,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Was sagt Althusser über die Formulierung vom Kopf auf die Füße stellen?",
+   "finalId": "Dialektische_Aufhebung_p006-q04",
+   "type": "detail"
+  },
+  {
+   "id": "Dialektische_Aufhebung_p006-n02",
+   "passage": "Dialektische_Aufhebung_p006",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Dialektische_Aufhebung_p006-n02",
+   "type": "wortschatz"
+  },
+  {
+   "id": "Dialektische_Aufhebung_p006-n03",
+   "passage": "Dialektische_Aufhebung_p006",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Dialektische_Aufhebung_p006-n03",
+   "type": "haltung"
+  },
+  {
+   "id": "Dialektische_Aufhebung_p006-n04",
+   "passage": "Dialektische_Aufhebung_p006",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Dialektische_Aufhebung_p006-n04",
+   "type": "jnn"
+  },
+  {
+   "id": "Dialektische_Aufhebung_p006-n05",
+   "passage": "Dialektische_Aufhebung_p006",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Dialektische_Aufhebung_p006-n05",
+   "type": "jnn"
+  },
+  {
+   "id": "Genre-Theorie_p005-n01",
+   "passage": "Genre-Theorie_p005",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Genre-Theorie_p005-n01",
+   "type": "hauptaussage"
+  },
+  {
+   "id": "Genre-Theorie_p005-q01",
+   "passage": "Genre-Theorie_p005",
+   "originalN": 1,
+   "verdict": "revise",
+   "fails": [
+    "e"
+   ],
+   "note": "Stamm nannte „Genretheorie“, das Bezugswort steht im abgeschnittenen Satzanfang des Transkripts; neutralisiert.",
+   "questionBefore": "Seit wann hat sich die Genretheorie in der Filmwissenschaft etabliert?",
+   "finalId": "Genre-Theorie_p005-q01",
+   "type": "detail"
+  },
+  {
+   "id": "Genre-Theorie_p005-q02",
+   "passage": "Genre-Theorie_p005",
+   "originalN": 2,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Wie werden Gattung und Genre im Deutschen oft unterschieden?",
+   "finalId": "Genre-Theorie_p005-q02",
+   "type": "detail"
+  },
+  {
+   "id": "Genre-Theorie_p005-q03",
+   "passage": "Genre-Theorie_p005",
+   "originalN": 3,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Welches Beispiel nennt der Text für typische Genreliteratur?",
+   "finalId": "Genre-Theorie_p005-q03",
+   "type": "detail"
+  },
+  {
+   "id": "Genre-Theorie_p005-q04",
+   "passage": "Genre-Theorie_p005",
+   "originalN": 4,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Warum führt der Satz, der nonfiction film sei ein genre, im deutschen Kontext zu Diskussionen?",
+   "finalId": "Genre-Theorie_p005-q04",
+   "type": "detail"
+  },
+  {
+   "id": "Genre-Theorie_p005-n02",
+   "passage": "Genre-Theorie_p005",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Genre-Theorie_p005-n02",
+   "type": "detail"
+  },
+  {
+   "id": "Genre-Theorie_p005-n03",
+   "passage": "Genre-Theorie_p005",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Genre-Theorie_p005-n03",
+   "type": "wortschatz"
+  },
+  {
+   "id": "Genre-Theorie_p005-n04",
+   "passage": "Genre-Theorie_p005",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Genre-Theorie_p005-n04",
+   "type": "schluss"
+  },
+  {
+   "id": "Genre-Theorie_p005-n05",
+   "passage": "Genre-Theorie_p005",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Genre-Theorie_p005-n05",
+   "type": "jnn"
+  },
+  {
+   "id": "Genre-Theorie_p005-n06",
+   "passage": "Genre-Theorie_p005",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Genre-Theorie_p005-n06",
+   "type": "jnn"
+  },
+  {
+   "id": "Cupcake_p044-n01",
+   "passage": "Cupcake_p044",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Cupcake_p044-n01",
+   "type": "hauptaussage"
+  },
+  {
+   "id": "Cupcake_p044-q01",
+   "passage": "Cupcake_p044",
+   "originalN": 1,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Distraktoren („Kochbuch von 1796“) absurd.",
+   "questionBefore": "Was gilt nach dem Text als Auslöser des US-weiten Cupcake-Trends?",
+   "finalId": "Cupcake_p044-q01",
+   "type": "detail"
+  },
+  {
+   "id": "Cupcake_p044-q02",
+   "passage": "Cupcake_p044",
+   "originalN": 2,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Längenhinweis; Distraktor „kaum noch Stammkunden“ ohne Anker.",
+   "questionBefore": "Wie hat sich laut Jennifer Appel die Kundschaft der Magnolia Bakery verändert?",
+   "finalId": "Cupcake_p044-q02",
+   "type": "detail"
+  },
+  {
+   "id": "Cupcake_p044-q03",
+   "passage": "Cupcake_p044",
+   "originalN": 3,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Längenhinweis.",
+   "questionBefore": "Warum war es nach David Sax wesentlich, dass der Trend in New York entstand?",
+   "finalId": "Cupcake_p044-q03",
+   "type": "detail"
+  },
+  {
+   "id": "Cupcake_p044-q04",
+   "passage": "Cupcake_p044",
+   "originalN": 4,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Wie hat sich das Fernsehen zur selben Zeit verändert?",
+   "finalId": "Cupcake_p044-q04",
+   "type": "detail"
+  },
+  {
+   "id": "Cupcake_p044-n02",
+   "passage": "Cupcake_p044",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Cupcake_p044-n02",
+   "type": "detail"
+  },
+  {
+   "id": "Cupcake_p044-n03",
+   "passage": "Cupcake_p044",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Cupcake_p044-n03",
+   "type": "wortschatz"
+  },
+  {
+   "id": "Cupcake_p044-n04",
+   "passage": "Cupcake_p044",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Cupcake_p044-n04",
+   "type": "haltung"
+  },
+  {
+   "id": "Cupcake_p044-n05",
+   "passage": "Cupcake_p044",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Cupcake_p044-n05",
+   "type": "schluss"
+  },
+  {
+   "id": "Cupcake_p044-n06",
+   "passage": "Cupcake_p044",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Cupcake_p044-n06",
+   "type": "jnn"
+  },
+  {
+   "id": "Cupcake_p044-n07",
+   "passage": "Cupcake_p044",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Cupcake_p044-n07",
+   "type": "jnn"
+  },
+  {
+   "id": "Christlicher_Verein_Junger_Menschen_p077-n01",
+   "passage": "Christlicher_Verein_Junger_Menschen_p077",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Christlicher_Verein_Junger_Menschen_p077-n01",
+   "type": "hauptaussage"
+  },
+  {
+   "id": "Christlicher_Verein_Junger_Menschen_p077-q01",
+   "passage": "Christlicher_Verein_Junger_Menschen_p077",
+   "originalN": 1,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Längenhinweis; Distraktor „Gesetz über Mitgliedsbeiträge“ unplausibel.",
+   "questionBefore": "Wofür steht die Pariser Basis nach dem Text?",
+   "finalId": "Christlicher_Verein_Junger_Menschen_p077-q01",
+   "type": "detail"
+  },
+  {
+   "id": "Christlicher_Verein_Junger_Menschen_p077-q02",
+   "passage": "Christlicher_Verein_Junger_Menschen_p077",
+   "originalN": 2,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Was bleibt nach dem Text ausdrücklich den Mitgliedsbewegungen überlassen?",
+   "finalId": "Christlicher_Verein_Junger_Menschen_p077-q02",
+   "type": "detail"
+  },
+  {
+   "id": "Christlicher_Verein_Junger_Menschen_p077-q03",
+   "passage": "Christlicher_Verein_Junger_Menschen_p077",
+   "originalN": 3,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Wann wurde der CVJM in Deutschland von Männern auf Menschen umbenannt?",
+   "finalId": "Christlicher_Verein_Junger_Menschen_p077-q03",
+   "type": "detail"
+  },
+  {
+   "id": "Christlicher_Verein_Junger_Menschen_p077-q04",
+   "passage": "Christlicher_Verein_Junger_Menschen_p077",
+   "originalN": 4,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Was gab es weltweit neben den Männervereinen?",
+   "finalId": "Christlicher_Verein_Junger_Menschen_p077-q04",
+   "type": "detail"
+  },
+  {
+   "id": "Christlicher_Verein_Junger_Menschen_p077-n02",
+   "passage": "Christlicher_Verein_Junger_Menschen_p077",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Christlicher_Verein_Junger_Menschen_p077-n02",
+   "type": "detail"
+  },
+  {
+   "id": "Christlicher_Verein_Junger_Menschen_p077-n03",
+   "passage": "Christlicher_Verein_Junger_Menschen_p077",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Christlicher_Verein_Junger_Menschen_p077-n03",
+   "type": "wortschatz"
+  },
+  {
+   "id": "Christlicher_Verein_Junger_Menschen_p077-n04",
+   "passage": "Christlicher_Verein_Junger_Menschen_p077",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Christlicher_Verein_Junger_Menschen_p077-n04",
+   "type": "schluss"
+  },
+  {
+   "id": "Christlicher_Verein_Junger_Menschen_p077-n05",
+   "passage": "Christlicher_Verein_Junger_Menschen_p077",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Christlicher_Verein_Junger_Menschen_p077-n05",
+   "type": "jnn"
+  },
+  {
+   "id": "Christlicher_Verein_Junger_Menschen_p077-n06",
+   "passage": "Christlicher_Verein_Junger_Menschen_p077",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Christlicher_Verein_Junger_Menschen_p077-n06",
+   "type": "jnn"
+  },
+  {
+   "id": "Über_Sinn_und_Bedeutung_p043-n01",
+   "passage": "Über_Sinn_und_Bedeutung_p043",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Über_Sinn_und_Bedeutung_p043-n01",
+   "type": "hauptaussage"
+  },
+  {
+   "id": "Über_Sinn_und_Bedeutung_p043-q01",
+   "passage": "Über_Sinn_und_Bedeutung_p043",
+   "originalN": 1,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Wann liegt nach dem Text gerade Rede vor?",
+   "finalId": "Über_Sinn_und_Bedeutung_p043-q01",
+   "type": "detail"
+  },
+  {
+   "id": "Über_Sinn_und_Bedeutung_p043-q02",
+   "passage": "Über_Sinn_und_Bedeutung_p043",
+   "originalN": 2,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Distraktoren (Einstein, Goethe) ohne Bezug zum Text und Längenhinweis; jetzt Beispiele aus dem Text selbst.",
+   "questionBefore": "Welches Beispiel nennt der Text, um zu zeigen, dass man in ungerader Rede Ausdrücke nicht einfach ersetzen kann?",
+   "finalId": "Über_Sinn_und_Bedeutung_p043-q02",
+   "type": "detail"
+  },
+  {
+   "id": "Über_Sinn_und_Bedeutung_p043-q03",
+   "passage": "Über_Sinn_und_Bedeutung_p043",
+   "originalN": 3,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Was drückt ein Nebensatz in ungerader Rede nach Frege aus?",
+   "finalId": "Über_Sinn_und_Bedeutung_p043-q03",
+   "type": "detail"
+  },
+  {
+   "id": "Über_Sinn_und_Bedeutung_p043-n02",
+   "passage": "Über_Sinn_und_Bedeutung_p043",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Über_Sinn_und_Bedeutung_p043-n02",
+   "type": "detail"
+  },
+  {
+   "id": "Über_Sinn_und_Bedeutung_p043-n03",
+   "passage": "Über_Sinn_und_Bedeutung_p043",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Über_Sinn_und_Bedeutung_p043-n03",
+   "type": "wortschatz"
+  },
+  {
+   "id": "Über_Sinn_und_Bedeutung_p043-n04",
+   "passage": "Über_Sinn_und_Bedeutung_p043",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Über_Sinn_und_Bedeutung_p043-n04",
+   "type": "schluss"
+  },
+  {
+   "id": "Über_Sinn_und_Bedeutung_p043-n05",
+   "passage": "Über_Sinn_und_Bedeutung_p043",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Über_Sinn_und_Bedeutung_p043-n05",
+   "type": "jnn"
+  },
+  {
+   "id": "Hauptzollamt_(München)_p078-n01",
+   "passage": "Hauptzollamt_(München)_p078",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Hauptzollamt_(München)_p078-n01",
+   "type": "hauptaussage"
+  },
+  {
+   "id": "Hauptzollamt_(München)_p078-q01",
+   "passage": "Hauptzollamt_(München)_p078",
+   "originalN": 1,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Wofür wurden die Obergeschosse des Lagergebäudes verwendet?",
+   "finalId": "Hauptzollamt_(München)_p078-q01",
+   "type": "detail"
+  },
+  {
+   "id": "Hauptzollamt_(München)_p078-q02",
+   "passage": "Hauptzollamt_(München)_p078",
+   "originalN": 2,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Längenhinweis; Distraktor „aus Glas, öffnete sich bei Regen“ absurd.",
+   "questionBefore": "Was war das Besondere an der Kuppel über dem Lichtschacht?",
+   "finalId": "Hauptzollamt_(München)_p078-q02",
+   "type": "detail"
+  },
+  {
+   "id": "Hauptzollamt_(München)_p078-q03",
+   "passage": "Hauptzollamt_(München)_p078",
+   "originalN": 3,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Wie viele Wohnungen für Mitarbeiter enthielten die Wohntrakte an der Landsberger Straße?",
+   "finalId": "Hauptzollamt_(München)_p078-q03",
+   "type": "detail"
+  },
+  {
+   "id": "Hauptzollamt_(München)_p078-n02",
+   "passage": "Hauptzollamt_(München)_p078",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Hauptzollamt_(München)_p078-n02",
+   "type": "detail"
+  },
+  {
+   "id": "Hauptzollamt_(München)_p078-n03",
+   "passage": "Hauptzollamt_(München)_p078",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Hauptzollamt_(München)_p078-n03",
+   "type": "schluss"
+  },
+  {
+   "id": "Hauptzollamt_(München)_p078-n04",
+   "passage": "Hauptzollamt_(München)_p078",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Hauptzollamt_(München)_p078-n04",
+   "type": "wortschatz"
+  },
+  {
+   "id": "Hauptzollamt_(München)_p078-n05",
+   "passage": "Hauptzollamt_(München)_p078",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Hauptzollamt_(München)_p078-n05",
+   "type": "jnn"
+  },
+  {
+   "id": "Hauptzollamt_(München)_p078-n06",
+   "passage": "Hauptzollamt_(München)_p078",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Hauptzollamt_(München)_p078-n06",
+   "type": "jnn"
+  },
+  {
+   "id": "Hauptzollamt_(München)_p046-n01",
+   "passage": "Hauptzollamt_(München)_p046",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Hauptzollamt_(München)_p046-n01",
+   "type": "hauptaussage"
+  },
+  {
+   "id": "Hauptzollamt_(München)_p046-q01",
+   "passage": "Hauptzollamt_(München)_p046",
+   "originalN": 1,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Was geschah zwischen 1994 und 2002 mit den Hauptzollämtern in München?",
+   "finalId": "Hauptzollamt_(München)_p046-q01",
+   "type": "detail"
+  },
+  {
+   "id": "Hauptzollamt_(München)_p046-q02",
+   "passage": "Hauptzollamt_(München)_p046",
+   "originalN": 2,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Längenhinweis.",
+   "questionBefore": "Warum gibt es aus Sicherheitsgründen keinen öffentlichen Zugang mehr zum Gebäude?",
+   "finalId": "Hauptzollamt_(München)_p046-q02",
+   "type": "detail"
+  },
+  {
+   "id": "Hauptzollamt_(München)_p046-q03",
+   "passage": "Hauptzollamt_(München)_p046",
+   "originalN": 3,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Wer nutzt heute den fünften Stock des Lagerhauses?",
+   "finalId": "Hauptzollamt_(München)_p046-q03",
+   "type": "detail"
+  },
+  {
+   "id": "Hauptzollamt_(München)_p046-n02",
+   "passage": "Hauptzollamt_(München)_p046",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Hauptzollamt_(München)_p046-n02",
+   "type": "detail"
+  },
+  {
+   "id": "Hauptzollamt_(München)_p046-n03",
+   "passage": "Hauptzollamt_(München)_p046",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Hauptzollamt_(München)_p046-n03",
+   "type": "detail"
+  },
+  {
+   "id": "Hauptzollamt_(München)_p046-n04",
+   "passage": "Hauptzollamt_(München)_p046",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Hauptzollamt_(München)_p046-n04",
+   "type": "wortschatz"
+  },
+  {
+   "id": "Hauptzollamt_(München)_p046-n05",
+   "passage": "Hauptzollamt_(München)_p046",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Hauptzollamt_(München)_p046-n05",
+   "type": "jnn"
+  },
+  {
+   "id": "Hauptzollamt_(München)_p046-n06",
+   "passage": "Hauptzollamt_(München)_p046",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Hauptzollamt_(München)_p046-n06",
+   "type": "jnn"
+  },
+  {
+   "id": "Mathäser_p035-n01",
+   "passage": "Mathäser_p035",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Mathäser_p035-n01",
+   "type": "hauptaussage"
+  },
+  {
+   "id": "Mathäser_p035-q01",
+   "passage": "Mathäser_p035",
+   "originalN": 1,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Antwort war als einzige mit Monat angegeben (Spezifitätshinweis); Jahreszahlen 1927/1989 unplausibel.",
+   "questionBefore": "Wann konnte die neue Mathäser-Bierstadt eröffnet werden?",
+   "finalId": "Mathäser_p035-q01",
+   "type": "detail"
+  },
+  {
+   "id": "Mathäser_p035-q02",
+   "passage": "Mathäser_p035",
+   "originalN": 2,
+   "verdict": "drop",
+   "fails": [
+    "a"
+   ],
+   "note": "Zahl aus einer dichten Aufzählung von mehr als 15 Platzangaben; Abgleichwert Audio/Text nur 0,75, daher beim ersten Hören nicht verlässlich beantwortbar.",
+   "questionBefore": "Wie viele Plätze hatte der Große Festsaal?",
+   "finalId": null,
+   "type": null
+  },
+  {
+   "id": "Mathäser_p035-q03",
+   "passage": "Mathäser_p035",
+   "originalN": 3,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Längenhinweis; „höchster Turm Münchens“ unplausibel.",
+   "questionBefore": "Worauf war man bei der Eröffnung besonders stolz?",
+   "finalId": "Mathäser_p035-q03",
+   "type": "detail"
+  },
+  {
+   "id": "Mathäser_p035-n02",
+   "passage": "Mathäser_p035",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Mathäser_p035-n02",
+   "type": "detail"
+  },
+  {
+   "id": "Mathäser_p035-n03",
+   "passage": "Mathäser_p035",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Mathäser_p035-n03",
+   "type": "haltung"
+  },
+  {
+   "id": "Mathäser_p035-n04",
+   "passage": "Mathäser_p035",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Mathäser_p035-n04",
+   "type": "wortschatz"
+  },
+  {
+   "id": "Mathäser_p035-n05",
+   "passage": "Mathäser_p035",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Mathäser_p035-n05",
+   "type": "jnn"
+  },
+  {
+   "id": "Mathäser_p035-n06",
+   "passage": "Mathäser_p035",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Mathäser_p035-n06",
+   "type": "jnn"
+  },
+  {
+   "id": "Mathäser_p035-n07",
+   "passage": "Mathäser_p035",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Mathäser_p035-n07",
+   "type": "jnn"
+  },
+  {
+   "id": "Der_Hörverlag_p008-n01",
+   "passage": "Der_Hörverlag_p008",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Der_Hörverlag_p008-n01",
+   "type": "hauptaussage"
+  },
+  {
+   "id": "Der_Hörverlag_p008-q01",
+   "passage": "Der_Hörverlag_p008",
+   "originalN": 1,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Distraktoren („die BBC“, „das Radio“) unplausibel.",
+   "questionBefore": "Was diente als Vorbild für den Zusammenschluss der Verlage?",
+   "finalId": "Der_Hörverlag_p008-q01",
+   "type": "detail"
+  },
+  {
+   "id": "Der_Hörverlag_p008-q02",
+   "passage": "Der_Hörverlag_p008",
+   "originalN": 2,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Distraktoren (Rosa Reiss, Liz Mohn) stammen aus anderen Aufnahmen und haben im Text keinen Anker.",
+   "questionBefore": "Wer leitete den Hörverlag und wurde 2007 ausgezeichnet?",
+   "finalId": "Der_Hörverlag_p008-q02",
+   "type": "detail"
+  },
+  {
+   "id": "Der_Hörverlag_p008-q03",
+   "passage": "Der_Hörverlag_p008",
+   "originalN": 3,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Längenhinweis.",
+   "questionBefore": "Was kündigte die Verlagsgruppe Random House im Oktober 2010 an?",
+   "finalId": "Der_Hörverlag_p008-q03",
+   "type": "detail"
+  },
+  {
+   "id": "Der_Hörverlag_p008-n02",
+   "passage": "Der_Hörverlag_p008",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Der_Hörverlag_p008-n02",
+   "type": "detail"
+  },
+  {
+   "id": "Der_Hörverlag_p008-n03",
+   "passage": "Der_Hörverlag_p008",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Der_Hörverlag_p008-n03",
+   "type": "haltung"
+  },
+  {
+   "id": "Der_Hörverlag_p008-n04",
+   "passage": "Der_Hörverlag_p008",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Der_Hörverlag_p008-n04",
+   "type": "wortschatz"
+  },
+  {
+   "id": "Der_Hörverlag_p008-n05",
+   "passage": "Der_Hörverlag_p008",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Der_Hörverlag_p008-n05",
+   "type": "jnn"
+  },
+  {
+   "id": "Der_Hörverlag_p008-n06",
+   "passage": "Der_Hörverlag_p008",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Der_Hörverlag_p008-n06",
+   "type": "jnn"
+  },
+  {
+   "id": "Der_Hörverlag_p021-n01",
+   "passage": "Der_Hörverlag_p021",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Der_Hörverlag_p021-n01",
+   "type": "hauptaussage"
+  },
+  {
+   "id": "Der_Hörverlag_p021-q01",
+   "passage": "Der_Hörverlag_p021",
+   "originalN": 1,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Distraktor „Kündigung aller Mitarbeiter“ unplausibel.",
+   "questionBefore": "Was waren die Gründe für den Zusammenschluss?",
+   "finalId": "Der_Hörverlag_p021-q01",
+   "type": "detail"
+  },
+  {
+   "id": "Der_Hörverlag_p021-q02",
+   "passage": "Der_Hörverlag_p021",
+   "originalN": 2,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Welche Produktion wurde zum Bestseller und über 100.000 Mal verkauft?",
+   "finalId": "Der_Hörverlag_p021-q02",
+   "type": "detail"
+  },
+  {
+   "id": "Der_Hörverlag_p021-q03",
+   "passage": "Der_Hörverlag_p021",
+   "originalN": 3,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Was erschien 2013 auf Schallplatte?",
+   "finalId": "Der_Hörverlag_p021-q03",
+   "type": "detail"
+  },
+  {
+   "id": "Der_Hörverlag_p021-n02",
+   "passage": "Der_Hörverlag_p021",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Der_Hörverlag_p021-n02",
+   "type": "detail"
+  },
+  {
+   "id": "Der_Hörverlag_p021-n03",
+   "passage": "Der_Hörverlag_p021",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Der_Hörverlag_p021-n03",
+   "type": "wortschatz"
+  },
+  {
+   "id": "Der_Hörverlag_p021-n04",
+   "passage": "Der_Hörverlag_p021",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Der_Hörverlag_p021-n04",
+   "type": "schluss"
+  },
+  {
+   "id": "Der_Hörverlag_p021-n05",
+   "passage": "Der_Hörverlag_p021",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Der_Hörverlag_p021-n05",
+   "type": "jnn"
+  },
+  {
+   "id": "Der_Hörverlag_p021-n06",
+   "passage": "Der_Hörverlag_p021",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Der_Hörverlag_p021-n06",
+   "type": "jnn"
+  },
+  {
+   "id": "Liz_Mohn_p015-n01",
+   "passage": "Liz_Mohn_p015",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Liz_Mohn_p015-n01",
+   "type": "hauptaussage"
+  },
+  {
+   "id": "Liz_Mohn_p015-q01",
+   "passage": "Liz_Mohn_p015",
+   "originalN": 1,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Was geschah nach dem Tod von Reinhard Mohn im Jahr 2009?",
+   "finalId": "Liz_Mohn_p015-q01",
+   "type": "detail"
+  },
+  {
+   "id": "Liz_Mohn_p015-q02",
+   "passage": "Liz_Mohn_p015",
+   "originalN": 2,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Richtige Option enthielt zusätzlich eine Begründung (Längenhinweis).",
+   "questionBefore": "Wann übergab Liz Mohn den Vorsitz im Lenkungsausschuss an Christoph Mohn?",
+   "finalId": "Liz_Mohn_p015-q02",
+   "type": "detail"
+  },
+  {
+   "id": "Liz_Mohn_p015-q03",
+   "passage": "Liz_Mohn_p015",
+   "originalN": 3,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Längenhinweis.",
+   "questionBefore": "Wofür setzt sich die Stiftung Deutsche Schlaganfall-Hilfe ein?",
+   "finalId": "Liz_Mohn_p015-q03",
+   "type": "detail"
+  },
+  {
+   "id": "Liz_Mohn_p015-n02",
+   "passage": "Liz_Mohn_p015",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Liz_Mohn_p015-n02",
+   "type": "detail"
+  },
+  {
+   "id": "Liz_Mohn_p015-n03",
+   "passage": "Liz_Mohn_p015",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Liz_Mohn_p015-n03",
+   "type": "detail"
+  },
+  {
+   "id": "Liz_Mohn_p015-n04",
+   "passage": "Liz_Mohn_p015",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Liz_Mohn_p015-n04",
+   "type": "wortschatz"
+  },
+  {
+   "id": "Liz_Mohn_p015-n05",
+   "passage": "Liz_Mohn_p015",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Liz_Mohn_p015-n05",
+   "type": "haltung"
+  },
+  {
+   "id": "Liz_Mohn_p015-n06",
+   "passage": "Liz_Mohn_p015",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Liz_Mohn_p015-n06",
+   "type": "jnn"
+  },
+  {
+   "id": "Liz_Mohn_p015-n07",
+   "passage": "Liz_Mohn_p015",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Liz_Mohn_p015-n07",
+   "type": "jnn"
+  },
+  {
+   "id": "Kaffee_2_p428-n01",
+   "passage": "Kaffee_2_p428",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Kaffee_2_p428-n01",
+   "type": "hauptaussage"
+  },
+  {
+   "id": "Kaffee_2_p428-q01",
+   "passage": "Kaffee_2_p428",
+   "originalN": 1,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Längenhinweis.",
+   "questionBefore": "Wie wirkt Kaffee nach dem Text auf Calcium und Magnesium?",
+   "finalId": "Kaffee_2_p428-q01",
+   "type": "detail"
+  },
+  {
+   "id": "Kaffee_2_p428-q02",
+   "passage": "Kaffee_2_p428",
+   "originalN": 2,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Längenhinweis; Distraktoren aus anderen Textabschnitten (Kaffeetrinker selbst) vermischt jetzt bewusst.",
+   "questionBefore": "Welches Risiko haben Kinder von Frauen, die in der Schwangerschaft viel Kaffee tranken?",
+   "finalId": "Kaffee_2_p428-q02",
+   "type": "detail"
+  },
+  {
+   "id": "Kaffee_2_p428-q03",
+   "passage": "Kaffee_2_p428",
+   "originalN": 3,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Wie viel geringer war das Hautkrebsrisiko bei Frauen mit sechs oder mehr Tassen pro Tag?",
+   "finalId": "Kaffee_2_p428-q03",
+   "type": "detail"
+  },
+  {
+   "id": "Kaffee_2_p428-n02",
+   "passage": "Kaffee_2_p428",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Kaffee_2_p428-n02",
+   "type": "detail"
+  },
+  {
+   "id": "Kaffee_2_p428-n03",
+   "passage": "Kaffee_2_p428",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Kaffee_2_p428-n03",
+   "type": "haltung"
+  },
+  {
+   "id": "Kaffee_2_p428-n04",
+   "passage": "Kaffee_2_p428",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Kaffee_2_p428-n04",
+   "type": "wortschatz"
+  },
+  {
+   "id": "Kaffee_2_p428-n05",
+   "passage": "Kaffee_2_p428",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Kaffee_2_p428-n05",
+   "type": "schluss"
+  },
+  {
+   "id": "Kaffee_2_p428-n06",
+   "passage": "Kaffee_2_p428",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Kaffee_2_p428-n06",
+   "type": "jnn"
+  },
+  {
+   "id": "Kaffee_2_p428-n07",
+   "passage": "Kaffee_2_p428",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Kaffee_2_p428-n07",
+   "type": "jnn"
+  },
+  {
+   "id": "Kaffee_2_p484-n01",
+   "passage": "Kaffee_2_p484",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Kaffee_2_p484-n01",
+   "type": "hauptaussage"
+  },
+  {
+   "id": "Kaffee_2_p484-q01",
+   "passage": "Kaffee_2_p484",
+   "originalN": 1,
+   "verdict": "revise",
+   "fails": [
+    "e",
+    "f"
+   ],
+   "note": "Stamm behauptete „von Kaffee“, der Satzanfang („Deswegen …“) fehlt im Transkript; neutralisiert. Distraktor „Schlaflosigkeit“ ohne Anker.",
+   "questionBefore": "Was ist die am häufigsten berichtete Störwirkung von Kaffee?",
+   "finalId": "Kaffee_2_p484-q01",
+   "type": "detail"
+  },
+  {
+   "id": "Kaffee_2_p484-q02",
+   "passage": "Kaffee_2_p484",
+   "originalN": 2,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Längenhinweis.",
+   "questionBefore": "Wodurch wird die Magensäureproduktion beim Kaffeetrinken laut Forschern reguliert?",
+   "finalId": "Kaffee_2_p484-q02",
+   "type": "detail"
+  },
+  {
+   "id": "Kaffee_2_p484-q03",
+   "passage": "Kaffee_2_p484",
+   "originalN": 3,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Was bewirkt die Aktivierung der Rezeptoren in der Mundhöhle?",
+   "finalId": "Kaffee_2_p484-q03",
+   "type": "detail"
+  },
+  {
+   "id": "Kaffee_2_p484-n02",
+   "passage": "Kaffee_2_p484",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Kaffee_2_p484-n02",
+   "type": "detail"
+  },
+  {
+   "id": "Kaffee_2_p484-n03",
+   "passage": "Kaffee_2_p484",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Kaffee_2_p484-n03",
+   "type": "wortschatz"
+  },
+  {
+   "id": "Kaffee_2_p484-n04",
+   "passage": "Kaffee_2_p484",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Kaffee_2_p484-n04",
+   "type": "schluss"
+  },
+  {
+   "id": "Kaffee_2_p484-n05",
+   "passage": "Kaffee_2_p484",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Kaffee_2_p484-n05",
+   "type": "jnn"
+  },
+  {
+   "id": "Kaffee_2_p484-n06",
+   "passage": "Kaffee_2_p484",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Kaffee_2_p484-n06",
+   "type": "jnn"
+  },
+  {
+   "id": "FidoNet_p000-q01",
+   "passage": "FidoNet_p000",
+   "originalN": 1,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Distraktoren („Videospiel“, „staatliches Telefonnetz“) unplausibel; Typ jetzt Hauptaussage.",
+   "questionBefore": "Was ist das FidoNet?",
+   "finalId": "FidoNet_p000-q01",
+   "type": "hauptaussage"
+  },
+  {
+   "id": "FidoNet_p000-q02",
+   "passage": "FidoNet_p000",
+   "originalN": 2,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Längenhinweis; Distraktor „Netz nur nachts“ widerspricht dem Text zu wenig plausibel.",
+   "questionBefore": "Warum wurde viel Energie darauf verwandt, Verbindungen kurz zu halten?",
+   "finalId": "FidoNet_p000-q02",
+   "type": "detail"
+  },
+  {
+   "id": "FidoNet_p000-q03",
+   "passage": "FidoNet_p000",
+   "originalN": 3,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Distraktor „Es gibt keinen Unterschied“ ohne Wert; Längenhinweis.",
+   "questionBefore": "Worin unterscheiden sich Netmails und Echomails?",
+   "finalId": "FidoNet_p000-q03",
+   "type": "detail"
+  },
+  {
+   "id": "FidoNet_p000-q04",
+   "passage": "FidoNet_p000",
+   "originalN": 4,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Wie ist das Netz aufgebaut?",
+   "finalId": "FidoNet_p000-q04",
+   "type": "detail"
+  },
+  {
+   "id": "FidoNet_p000-n01",
+   "passage": "FidoNet_p000",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "FidoNet_p000-n01",
+   "type": "detail"
+  },
+  {
+   "id": "FidoNet_p000-n02",
+   "passage": "FidoNet_p000",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "FidoNet_p000-n02",
+   "type": "wortschatz"
+  },
+  {
+   "id": "FidoNet_p000-n03",
+   "passage": "FidoNet_p000",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "FidoNet_p000-n03",
+   "type": "schluss"
+  },
+  {
+   "id": "FidoNet_p000-n04",
+   "passage": "FidoNet_p000",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "FidoNet_p000-n04",
+   "type": "jnn"
+  },
+  {
+   "id": "FidoNet_p000-n05",
+   "passage": "FidoNet_p000",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "FidoNet_p000-n05",
+   "type": "jnn"
+  },
+  {
+   "id": "Chiptune_p014-n01",
+   "passage": "Chiptune_p014",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Chiptune_p014-n01",
+   "type": "hauptaussage"
+  },
+  {
+   "id": "Chiptune_p014-q01",
+   "passage": "Chiptune_p014",
+   "originalN": 1,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Längenhinweis.",
+   "questionBefore": "Was ist für Chiptunes charakteristisch?",
+   "finalId": "Chiptune_p014-q01",
+   "type": "detail"
+  },
+  {
+   "id": "Chiptune_p014-q02",
+   "passage": "Chiptune_p014",
+   "originalN": 2,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Distraktoren („weil der Komponist es so will“) ohne Gehalt.",
+   "questionBefore": "Warum werden Akkorde über Arpeggios gebildet?",
+   "finalId": "Chiptune_p014-q02",
+   "type": "detail"
+  },
+  {
+   "id": "Chiptune_p014-q03",
+   "passage": "Chiptune_p014",
+   "originalN": 3,
+   "verdict": "revise",
+   "fails": [
+    "c",
+    "f"
+   ],
+   "note": "Stamm „selten überschreiten“ missverständlich; Distraktoren „zwanzig/zehn“ unplausibel.",
+   "questionBefore": "Wie viele Tonkanäle konnten die ersten Soundchips selten überschreiten?",
+   "finalId": "Chiptune_p014-q03",
+   "type": "detail"
+  },
+  {
+   "id": "Chiptune_p014-q04",
+   "passage": "Chiptune_p014",
+   "originalN": 4,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Distraktoren („echtes Schlagzeug“) widersprechen offensichtlich dem Thema.",
+   "questionBefore": "Wie entsteht der Eindruck einer Hi-Hat?",
+   "finalId": "Chiptune_p014-q04",
+   "type": "detail"
+  },
+  {
+   "id": "Chiptune_p014-n02",
+   "passage": "Chiptune_p014",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Chiptune_p014-n02",
+   "type": "wortschatz"
+  },
+  {
+   "id": "Chiptune_p014-n03",
+   "passage": "Chiptune_p014",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Chiptune_p014-n03",
+   "type": "schluss"
+  },
+  {
+   "id": "Chiptune_p014-n04",
+   "passage": "Chiptune_p014",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Chiptune_p014-n04",
+   "type": "jnn"
+  },
+  {
+   "id": "Chiptune_p014-n05",
+   "passage": "Chiptune_p014",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Chiptune_p014-n05",
+   "type": "jnn"
+  },
+  {
+   "id": "Peter_Ensikat_p011-n01",
+   "passage": "Peter_Ensikat_p011",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Peter_Ensikat_p011-n01",
+   "type": "hauptaussage"
+  },
+  {
+   "id": "Peter_Ensikat_p011-q01",
+   "passage": "Peter_Ensikat_p011",
+   "originalN": 1,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Distraktoren waren deutlich kürzer und geographisch unpassend („Brüssel“, „München“).",
+   "questionBefore": "Wo wirkte Ensikat Anfang der 1970er Jahre als Schauspieler?",
+   "finalId": "Peter_Ensikat_p011-q01",
+   "type": "detail"
+  },
+  {
+   "id": "Peter_Ensikat_p011-q02",
+   "passage": "Peter_Ensikat_p011",
+   "originalN": 2,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Längenhinweis.",
+   "questionBefore": "Was war Ensikat in den 1970er und 1980er Jahren?",
+   "finalId": "Peter_Ensikat_p011-q02",
+   "type": "detail"
+  },
+  {
+   "id": "Peter_Ensikat_p011-q03",
+   "passage": "Peter_Ensikat_p011",
+   "originalN": 3,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Distraktoren „Gesellschafter ohne Aufgabe“ und „Kartenverkäufer“ unplausibel; „Gesellschafter“ (1991) jetzt als echter Distraktor.",
+   "questionBefore": "Welche Aufgabe hatte er von 1999 bis 2006 bei der Distel?",
+   "finalId": "Peter_Ensikat_p011-q03",
+   "type": "detail"
+  },
+  {
+   "id": "Peter_Ensikat_p011-q04",
+   "passage": "Peter_Ensikat_p011",
+   "originalN": 4,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Wie heißt seine Autobiografie?",
+   "finalId": "Peter_Ensikat_p011-q04",
+   "type": "detail"
+  },
+  {
+   "id": "Peter_Ensikat_p011-n02",
+   "passage": "Peter_Ensikat_p011",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Peter_Ensikat_p011-n02",
+   "type": "detail"
+  },
+  {
+   "id": "Peter_Ensikat_p011-n03",
+   "passage": "Peter_Ensikat_p011",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Peter_Ensikat_p011-n03",
+   "type": "detail"
+  },
+  {
+   "id": "Peter_Ensikat_p011-n04",
+   "passage": "Peter_Ensikat_p011",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Peter_Ensikat_p011-n04",
+   "type": "wortschatz"
+  },
+  {
+   "id": "Peter_Ensikat_p011-n05",
+   "passage": "Peter_Ensikat_p011",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Peter_Ensikat_p011-n05",
+   "type": "jnn"
+  },
+  {
+   "id": "Peter_Ensikat_p011-n06",
+   "passage": "Peter_Ensikat_p011",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Peter_Ensikat_p011-n06",
+   "type": "jnn"
+  },
+  {
+   "id": "Ammersee_p057-n01",
+   "passage": "Ammersee_p057",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Ammersee_p057-n01",
+   "type": "hauptaussage"
+  },
+  {
+   "id": "Ammersee_p057-q01",
+   "passage": "Ammersee_p057",
+   "originalN": 1,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Distraktoren („zwanzig Jahre“, „ein Jahr“) ohne Anker; „fünf Jahre“ ist die Dauer für Motorboote.",
+   "questionBefore": "Für wie lange erteilt die Schlösser- und Seenverwaltung die Bojengenehmigung?",
+   "finalId": "Ammersee_p057-q01",
+   "type": "detail"
+  },
+  {
+   "id": "Ammersee_p057-q02",
+   "passage": "Ammersee_p057",
+   "originalN": 2,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Distraktoren „drei Monate/zehn Jahre“ unplausibel; jetzt mit Zahlen aus dem Text vermischt.",
+   "questionBefore": "Wie lange beträgt die Wartezeit auf der Motorbootvormerkliste ungefähr?",
+   "finalId": "Ammersee_p057-q02",
+   "type": "detail"
+  },
+  {
+   "id": "Ammersee_p057-q03",
+   "passage": "Ammersee_p057",
+   "originalN": 3,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Distraktor „nur private Wassersportler am Ostufer“ unsinnig; Längenhinweis.",
+   "questionBefore": "Wer darf trotz strenger Reglementierung Motorboote nutzen?",
+   "finalId": "Ammersee_p057-q03",
+   "type": "detail"
+  },
+  {
+   "id": "Ammersee_p057-q04",
+   "passage": "Ammersee_p057",
+   "originalN": 4,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Wie lange gilt die Urlaubergenehmigung für Segel- und Elektroboote höchstens?",
+   "finalId": "Ammersee_p057-q04",
+   "type": "detail"
+  },
+  {
+   "id": "Ammersee_p057-n02",
+   "passage": "Ammersee_p057",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Ammersee_p057-n02",
+   "type": "detail"
+  },
+  {
+   "id": "Ammersee_p057-n03",
+   "passage": "Ammersee_p057",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Ammersee_p057-n03",
+   "type": "wortschatz"
+  },
+  {
+   "id": "Ammersee_p057-n04",
+   "passage": "Ammersee_p057",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Ammersee_p057-n04",
+   "type": "schluss"
+  },
+  {
+   "id": "Ammersee_p057-n05",
+   "passage": "Ammersee_p057",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Ammersee_p057-n05",
+   "type": "jnn"
+  },
+  {
+   "id": "Ammersee_p057-n06",
+   "passage": "Ammersee_p057",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Ammersee_p057-n06",
+   "type": "jnn"
+  },
+  {
+   "id": "Apollo_1_p104-n01",
+   "passage": "Apollo_1_p104",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Apollo_1_p104-n01",
+   "type": "hauptaussage"
+  },
+  {
+   "id": "Apollo_1_p104-q01",
+   "passage": "Apollo_1_p104",
+   "originalN": 1,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Distraktor „Die NASA selbst“ ist keine Firma; Längenhinweis.",
+   "questionBefore": "Welche Firma entwickelte ein schwer entflammbares Papier für die Bordbücher?",
+   "finalId": "Apollo_1_p104-q01",
+   "type": "detail"
+  },
+  {
+   "id": "Apollo_1_p104-q02",
+   "passage": "Apollo_1_p104",
+   "originalN": 2,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Wofür wurde die Saturn-IB-Rakete ein Jahr nach dem Brand verwendet?",
+   "finalId": "Apollo_1_p104-q02",
+   "type": "detail"
+  },
+  {
+   "id": "Apollo_1_p104-q03",
+   "passage": "Apollo_1_p104",
+   "originalN": 3,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Wie wurden im Gemini-Programm die Starts nummeriert?",
+   "finalId": "Apollo_1_p104-q03",
+   "type": "detail"
+  },
+  {
+   "id": "Apollo_1_p104-q04",
+   "passage": "Apollo_1_p104",
+   "originalN": 4,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Längenhinweis.",
+   "questionBefore": "Worum baten die drei Witwen nach dem Unfall?",
+   "finalId": "Apollo_1_p104-q04",
+   "type": "detail"
+  },
+  {
+   "id": "Apollo_1_p104-n02",
+   "passage": "Apollo_1_p104",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Apollo_1_p104-n02",
+   "type": "detail"
+  },
+  {
+   "id": "Apollo_1_p104-n03",
+   "passage": "Apollo_1_p104",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Apollo_1_p104-n03",
+   "type": "wortschatz"
+  },
+  {
+   "id": "Apollo_1_p104-n04",
+   "passage": "Apollo_1_p104",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Apollo_1_p104-n04",
+   "type": "schluss"
+  },
+  {
+   "id": "Apollo_1_p104-n05",
+   "passage": "Apollo_1_p104",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Apollo_1_p104-n05",
+   "type": "jnn"
+  },
+  {
+   "id": "Apollo_1_p104-n06",
+   "passage": "Apollo_1_p104",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Apollo_1_p104-n06",
+   "type": "jnn"
+  },
+  {
+   "id": "Aortendissektion_p000-n01",
+   "passage": "Aortendissektion_p000",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Aortendissektion_p000-n01",
+   "type": "hauptaussage"
+  },
+  {
+   "id": "Aortendissektion_p000-q01",
+   "passage": "Aortendissektion_p000",
+   "originalN": 1,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Distraktoren („Entzündung der Lunge“) fachlich zu weit entfernt; Längenhinweis.",
+   "questionBefore": "Was versteht man unter einer Aortendissektion?",
+   "finalId": "Aortendissektion_p000-q01",
+   "type": "detail"
+  },
+  {
+   "id": "Aortendissektion_p000-q02",
+   "passage": "Aortendissektion_p000",
+   "originalN": 2,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Distraktoren („Knochenbruch“, „Erblindung“) unplausibel.",
+   "questionBefore": "Welche Folge kann eine Aortendissektion unter anderem haben?",
+   "finalId": "Aortendissektion_p000-q02",
+   "type": "detail"
+  },
+  {
+   "id": "Aortendissektion_p000-q03",
+   "passage": "Aortendissektion_p000",
+   "originalN": 3,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Längenhinweis.",
+   "questionBefore": "Wie hat sich die Überlebenschance seit den 1960er Jahren verändert?",
+   "finalId": "Aortendissektion_p000-q03",
+   "type": "detail"
+  },
+  {
+   "id": "Aortendissektion_p000-q04",
+   "passage": "Aortendissektion_p000",
+   "originalN": 4,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Aus wie vielen Schichten besteht die Gefäßwand der Aorta?",
+   "finalId": "Aortendissektion_p000-q04",
+   "type": "detail"
+  },
+  {
+   "id": "Aortendissektion_p000-n02",
+   "passage": "Aortendissektion_p000",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Aortendissektion_p000-n02",
+   "type": "detail"
+  },
+  {
+   "id": "Aortendissektion_p000-n03",
+   "passage": "Aortendissektion_p000",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Aortendissektion_p000-n03",
+   "type": "wortschatz"
+  },
+  {
+   "id": "Aortendissektion_p000-n04",
+   "passage": "Aortendissektion_p000",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Aortendissektion_p000-n04",
+   "type": "schluss"
+  },
+  {
+   "id": "Aortendissektion_p000-n05",
+   "passage": "Aortendissektion_p000",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Aortendissektion_p000-n05",
+   "type": "jnn"
+  },
+  {
+   "id": "Aortendissektion_p000-n06",
+   "passage": "Aortendissektion_p000",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Aortendissektion_p000-n06",
+   "type": "jnn"
+  },
+  {
+   "id": "Aquarell_p071-n01",
+   "passage": "Aquarell_p071",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Aquarell_p071-n01",
+   "type": "hauptaussage"
+  },
+  {
+   "id": "Aquarell_p071-q01",
+   "passage": "Aquarell_p071",
+   "originalN": 1,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Distraktor „Granulieren“ im Text nicht vorkommend; jetzt Begriffe aus dem Text.",
+   "questionBefore": "Was ist die wichtigste Grundtechnik der Aquarellmalerei?",
+   "finalId": "Aquarell_p071-q01",
+   "type": "detail"
+  },
+  {
+   "id": "Aquarell_p071-q02",
+   "passage": "Aquarell_p071",
+   "originalN": 2,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Längenhinweis.",
+   "questionBefore": "Wie wird beim Lasieren die Farbe aufgetragen?",
+   "finalId": "Aquarell_p071-q02",
+   "type": "detail"
+  },
+  {
+   "id": "Aquarell_p071-q03",
+   "passage": "Aquarell_p071",
+   "originalN": 3,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Wodurch zeichnet sich die Lasurtechnik aus?",
+   "finalId": "Aquarell_p071-q03",
+   "type": "detail"
+  },
+  {
+   "id": "Aquarell_p071-q04",
+   "passage": "Aquarell_p071",
+   "originalN": 4,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Worüber ist man sich nicht einig?",
+   "finalId": "Aquarell_p071-q04",
+   "type": "detail"
+  },
+  {
+   "id": "Aquarell_p071-n02",
+   "passage": "Aquarell_p071",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Aquarell_p071-n02",
+   "type": "detail"
+  },
+  {
+   "id": "Aquarell_p071-n03",
+   "passage": "Aquarell_p071",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Aquarell_p071-n03",
+   "type": "wortschatz"
+  },
+  {
+   "id": "Aquarell_p071-n04",
+   "passage": "Aquarell_p071",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Aquarell_p071-n04",
+   "type": "schluss"
+  },
+  {
+   "id": "Aquarell_p071-n05",
+   "passage": "Aquarell_p071",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Aquarell_p071-n05",
+   "type": "jnn"
+  },
+  {
+   "id": "Aquarell_p071-n06",
+   "passage": "Aquarell_p071",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Aquarell_p071-n06",
+   "type": "jnn"
+  },
+  {
+   "id": "Aspisviper_p030-n01",
+   "passage": "Aspisviper_p030",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Aspisviper_p030-n01",
+   "type": "hauptaussage"
+  },
+  {
+   "id": "Aspisviper_p030-q01",
+   "passage": "Aspisviper_p030",
+   "originalN": 1,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Längenhinweis (Zusatz „an südexponierten Hängen“).",
+   "questionBefore": "Welche Lebensräume bevorzugt die Aspisviper?",
+   "finalId": "Aspisviper_p030-q01",
+   "type": "detail"
+  },
+  {
+   "id": "Aspisviper_p030-q02",
+   "passage": "Aspisviper_p030",
+   "originalN": 2,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Richtige Option war eine lange Aufzählung (Längenhinweis).",
+   "questionBefore": "Wie verhält sich die Aspisviper, wenn sie in die Enge getrieben wird?",
+   "finalId": "Aspisviper_p030-q02",
+   "type": "detail"
+  },
+  {
+   "id": "Aspisviper_p030-q03",
+   "passage": "Aspisviper_p030",
+   "originalN": 3,
+   "verdict": "keep",
+   "fails": [],
+   "note": "",
+   "questionBefore": "Wovon ernährt sich die Aspisviper hauptsächlich?",
+   "finalId": "Aspisviper_p030-q03",
+   "type": "detail"
+  },
+  {
+   "id": "Aspisviper_p030-q04",
+   "passage": "Aspisviper_p030",
+   "originalN": 4,
+   "verdict": "revise",
+   "fails": [
+    "c"
+   ],
+   "note": "Distraktoren („Dezember bis Januar“, „Mai bis August“) unplausibel.",
+   "questionBefore": "Wie lange halten die Tiere in Mitteleuropa Winterstarre?",
+   "finalId": "Aspisviper_p030-q04",
+   "type": "detail"
+  },
+  {
+   "id": "Aspisviper_p030-n02",
+   "passage": "Aspisviper_p030",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Aspisviper_p030-n02",
+   "type": "detail"
+  },
+  {
+   "id": "Aspisviper_p030-n03",
+   "passage": "Aspisviper_p030",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Aspisviper_p030-n03",
+   "type": "detail"
+  },
+  {
+   "id": "Aspisviper_p030-n04",
+   "passage": "Aspisviper_p030",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Aspisviper_p030-n04",
+   "type": "wortschatz"
+  },
+  {
+   "id": "Aspisviper_p030-n05",
+   "passage": "Aspisviper_p030",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Aspisviper_p030-n05",
+   "type": "schluss"
+  },
+  {
+   "id": "Aspisviper_p030-n06",
+   "passage": "Aspisviper_p030",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Aspisviper_p030-n06",
+   "type": "jnn"
+  },
+  {
+   "id": "Aspisviper_p030-n07",
+   "passage": "Aspisviper_p030",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Aspisviper_p030-n07",
+   "type": "jnn"
+  },
+  {
+   "id": "Billardkugel_c000-n01",
+   "passage": "Billardkugel_c000",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Billardkugel_c000-n01",
+   "type": "hauptaussage"
+  },
+  {
+   "id": "Billardkugel_c000-n02",
+   "passage": "Billardkugel_c000",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Billardkugel_c000-n02",
+   "type": "detail"
+  },
+  {
+   "id": "Billardkugel_c000-n03",
+   "passage": "Billardkugel_c000",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Billardkugel_c000-n03",
+   "type": "detail"
+  },
+  {
+   "id": "Billardkugel_c000-n04",
+   "passage": "Billardkugel_c000",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Billardkugel_c000-n04",
+   "type": "jnn"
+  },
+  {
+   "id": "Billardkugel_c006-n01",
+   "passage": "Billardkugel_c006",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Billardkugel_c006-n01",
+   "type": "hauptaussage"
+  },
+  {
+   "id": "Billardkugel_c006-n02",
+   "passage": "Billardkugel_c006",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Billardkugel_c006-n02",
+   "type": "detail"
+  },
+  {
+   "id": "Billardkugel_c006-n03",
+   "passage": "Billardkugel_c006",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Billardkugel_c006-n03",
+   "type": "detail"
+  },
+  {
+   "id": "Billardkugel_c006-n04",
+   "passage": "Billardkugel_c006",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Billardkugel_c006-n04",
+   "type": "wortschatz"
+  },
+  {
+   "id": "Flugangst_c020-n01",
+   "passage": "Flugangst_c020",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Flugangst_c020-n01",
+   "type": "hauptaussage"
+  },
+  {
+   "id": "Flugangst_c020-n02",
+   "passage": "Flugangst_c020",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Flugangst_c020-n02",
+   "type": "detail"
+  },
+  {
+   "id": "Flugangst_c020-n03",
+   "passage": "Flugangst_c020",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Flugangst_c020-n03",
+   "type": "detail"
+  },
+  {
+   "id": "Flugangst_c020-n04",
+   "passage": "Flugangst_c020",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Flugangst_c020-n04",
+   "type": "wortschatz"
+  },
+  {
+   "id": "Flugangst_c020-n05",
+   "passage": "Flugangst_c020",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Flugangst_c020-n05",
+   "type": "jnn"
+  },
+  {
+   "id": "Frisbee_c001-n01",
+   "passage": "Frisbee_c001",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Frisbee_c001-n01",
+   "type": "hauptaussage"
+  },
+  {
+   "id": "Frisbee_c001-n02",
+   "passage": "Frisbee_c001",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Frisbee_c001-n02",
+   "type": "detail"
+  },
+  {
+   "id": "Frisbee_c001-n03",
+   "passage": "Frisbee_c001",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Frisbee_c001-n03",
+   "type": "detail"
+  },
+  {
+   "id": "Frisbee_c001-n04",
+   "passage": "Frisbee_c001",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Frisbee_c001-n04",
+   "type": "jnn"
+  },
+  {
+   "id": "Osterhase_c023-n01",
+   "passage": "Osterhase_c023",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Osterhase_c023-n01",
+   "type": "hauptaussage"
+  },
+  {
+   "id": "Osterhase_c023-n02",
+   "passage": "Osterhase_c023",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Osterhase_c023-n02",
+   "type": "detail"
+  },
+  {
+   "id": "Osterhase_c023-n03",
+   "passage": "Osterhase_c023",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Osterhase_c023-n03",
+   "type": "schluss"
+  },
+  {
+   "id": "Osterhase_c023-n04",
+   "passage": "Osterhase_c023",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Osterhase_c023-n04",
+   "type": "jnn"
+  },
+  {
+   "id": "Osterhase_c033-n01",
+   "passage": "Osterhase_c033",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Osterhase_c033-n01",
+   "type": "hauptaussage"
+  },
+  {
+   "id": "Osterhase_c033-n02",
+   "passage": "Osterhase_c033",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Osterhase_c033-n02",
+   "type": "detail"
+  },
+  {
+   "id": "Osterhase_c033-n03",
+   "passage": "Osterhase_c033",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Osterhase_c033-n03",
+   "type": "schluss"
+  },
+  {
+   "id": "Enthusiasmus_c018-n01",
+   "passage": "Enthusiasmus_c018",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Enthusiasmus_c018-n01",
+   "type": "hauptaussage"
+  },
+  {
+   "id": "Enthusiasmus_c018-n02",
+   "passage": "Enthusiasmus_c018",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Enthusiasmus_c018-n02",
+   "type": "detail"
+  },
+  {
+   "id": "Enthusiasmus_c018-n03",
+   "passage": "Enthusiasmus_c018",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Enthusiasmus_c018-n03",
+   "type": "wortschatz"
+  },
+  {
+   "id": "Enthusiasmus_c021-n01",
+   "passage": "Enthusiasmus_c021",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Enthusiasmus_c021-n01",
+   "type": "detail"
+  },
+  {
+   "id": "Enthusiasmus_c021-n02",
+   "passage": "Enthusiasmus_c021",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Enthusiasmus_c021-n02",
+   "type": "detail"
+  },
+  {
+   "id": "Enthusiasmus_c021-n03",
+   "passage": "Enthusiasmus_c021",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Enthusiasmus_c021-n03",
+   "type": "wortschatz"
+  },
+  {
+   "id": "Pressefreiheit_p117-n05",
+   "passage": "Pressefreiheit_p117",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Pressefreiheit_p117-n05",
+   "type": "haltung"
+  },
+  {
+   "id": "Genre-Theorie_p005-n07",
+   "passage": "Genre-Theorie_p005",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Genre-Theorie_p005-n07",
+   "type": "haltung"
+  },
+  {
+   "id": "Aquarell_p071-n07",
+   "passage": "Aquarell_p071",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Aquarell_p071-n07",
+   "type": "haltung"
+  },
+  {
+   "id": "Apollo_1_p104-n07",
+   "passage": "Apollo_1_p104",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Apollo_1_p104-n07",
+   "type": "haltung"
+  },
+  {
+   "id": "Meinungsfreiheit_p142-n04",
+   "passage": "Meinungsfreiheit_p142",
+   "originalN": null,
+   "verdict": "new",
+   "fails": [],
+   "note": "",
+   "questionBefore": null,
+   "finalId": "Meinungsfreiheit_p142-n04",
+   "type": "haltung"
+  }
+ ]
+}

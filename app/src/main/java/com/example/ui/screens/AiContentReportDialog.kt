@@ -60,12 +60,19 @@ import kotlinx.coroutines.launch
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun AiContentReportDialog(onDismiss: () -> Unit) {
+fun AiContentReportDialog(
+    onDismiss: () -> Unit,
+    // 7 Dec 2026: optional presets so other screens can reuse this report path (e.g. "Frage melden" in Hören üben).
+    // Defaults keep the Profil entry unchanged.
+    initialKind: AiReportKind = AiReportKind.IMAGE,
+    initialReason: AiReportReason = AiReportReason.INAPPROPRIATE,
+    initialNote: String = ""
+) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    var kind by remember { mutableStateOf(AiReportKind.IMAGE) }
-    var reason by remember { mutableStateOf(AiReportReason.INAPPROPRIATE) }
-    var note by remember { mutableStateOf("") }
+    var kind by remember { mutableStateOf(initialKind) }
+    var reason by remember { mutableStateOf(initialReason) }
+    var note by remember { mutableStateOf(initialNote) }
     var submitted by remember { mutableStateOf<AiContentReport?>(null) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
     // Busy guard (N-A-01): the save is an async DataStore transaction; ignore taps while it runs.
