@@ -122,8 +122,8 @@ class PodcastsScreenTest {
         compose.onNodeWithTag("podcast_access_p1").assertExists()
         compose.onNodeWithTag("podcast_access_v1").assertExists()
         compose.onAllNodesWithTag("podcast_access_a1").assertCountEquals(0)
-        compose.onNodeWithTag("podcast_warning_a1").assertExists()
-        compose.onAllNodesWithTag("podcast_warning_v1").assertCountEquals(0)
+        compose.onNodeWithTag("podcast_warning_a1", useUnmergedTree = true).assertExists()
+        compose.onAllNodesWithTag("podcast_warning_v1", useUnmergedTree = true).assertCountEquals(0)
     }
 
     @Test fun footerCarriesSourcesAndLicences() {
