@@ -345,7 +345,9 @@ def play_and_check(prefix, what):
     if secs is None:
         fails.append('%s %s: player clock not readable after play; labels: %s' % (prefix, what, raw))
     elif secs == 0:
-        fails.append('%s %s: clock stayed at 0:00 after 15 s (video not decoding?): %s' % (prefix, what, raw))
+        r = sh('adb logcat -d -s SonareVideo:W', 40)
+        why = ((r.stdout if r else '') or '').strip().splitlines()[-1:] or ['no SonareVideo error line']
+        fails.append('%s %s: clock stayed at 0:00 after 15 s (video not decoding?): %s | %s' % (prefix, what, raw, why[0][-220:]))
     else:
         passes.append('%s %s plays (%s)' % (prefix, what, raw))
     check('%s %s playback' % (prefix, what))
