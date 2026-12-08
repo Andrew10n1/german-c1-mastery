@@ -115,15 +115,15 @@ internal fun studioGroups(dueReviews: Int, savedWords: Int, examEnabled: Boolean
     val ueben = buildList {
         add(
             StudioTileSpec(
-                "studio_tool_review", "Vokabelkarten", Icons.Rounded.Style,
-                studioReviewDetail(dueReviews, savedWords), badge = studioDueBadge(dueReviews)
+                "studio_tool_review", "Vokabelkarten", studioReviewDetail(dueReviews, savedWords),
+                Icons.Rounded.Style, badge = studioDueBadge(dueReviews)
             )
         )
         if (examEnabled) {
-            add(StudioTileSpec("studio_tool_exam", "Prüfung", Icons.Rounded.Quiz, "C1-Modelltest"))
+            add(StudioTileSpec("studio_tool_exam", "Prüfung", "C1-Modelltest", Icons.Rounded.Quiz))
         }
-        add(StudioTileSpec("studio_tool_curriculum", "Lehrwerk", Icons.Rounded.MenuBook, "Module und Aufgaben"))
-        add(StudioTileSpec("studio_tool_fortschritt", "Fortschritt", Icons.Rounded.TrendingUp, "Serie und Abdeckung"))
+        add(StudioTileSpec("studio_tool_curriculum", "Lehrwerk", "Module und Aufgaben", Icons.Rounded.MenuBook))
+        add(StudioTileSpec("studio_tool_fortschritt", "Fortschritt", "Serie und Abdeckung", Icons.Rounded.TrendingUp))
     }
     return listOf(
         StudioGroup("ueben", "Üben", "Wiederholen und Lernstand", ueben),
