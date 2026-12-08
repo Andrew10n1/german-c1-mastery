@@ -315,7 +315,7 @@ private fun PodcastList(
                     SbeTitle(text = "Echtes Deutsch im Gespräch", size = 40.sp, maxLines = 3)
                     Spacer(Modifier.height(10.dp))
                     PodBody(
-                        "Frei lizenzierte Gespräche, Vorträge und Dokus. Du hörst per Stream, zu jeder Folge siehst du Quelle und Lizenz."
+                        "Gespräche, Vorträge und Dokus. Du hörst per Stream, zu jeder Folge siehst du die Quelle."
                     )
                     if (!online) {
                         Spacer(Modifier.height(14.dp))
@@ -339,7 +339,7 @@ private fun PodcastList(
             }
             item(key = "footer") {
                 Column(Modifier.fillMaxWidth().padding(top = 20.dp).testTag("podcasts_footer")) {
-                    SbeKicker("Quellen und Lizenzen", color = SbeColors.TextTertiary)
+                    SbeKicker("Quellen", color = SbeColors.TextTertiary)
                     Spacer(Modifier.height(6.dp))
                     PodBody(catalogue.footerDe, color = SbeColors.TextTertiary, size = 13.sp)
                 }
@@ -389,7 +389,6 @@ private fun EpisodeCard(entry: PodcastCatalogueEntry, onClick: () -> Unit) {
         if (meta.isNotEmpty()) PodBody(meta, color = SbeColors.TextSecondary, size = 13.sp)
         entry.topicDe?.let { PodBody(it, color = SbeColors.TextSecondary, size = 14.sp) }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            PodChip(chips.licence, strong = entry.isVerified, tag = "podcast_licence_${entry.id}")
             PodChip(chips.transcript, strong = false, tag = "podcast_transcript_${entry.id}")
             chips.access?.let { PodChip(it, strong = false, tag = "podcast_access_${entry.id}") }
         }
@@ -446,7 +445,6 @@ private fun PodcastDetail(
                 }
                 Spacer(Modifier.height(12.dp))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    PodChip(chips.licence, strong = entry.isVerified, tag = "podcast_detail_licence")
                     PodChip(chips.transcript, strong = false, tag = "podcast_detail_transcript")
                     chips.access?.let { PodChip(it, strong = false, tag = "podcast_detail_access") }
                 }
@@ -489,7 +487,7 @@ private fun PodcastDetail(
                 LinkOnlyCard(entry, onOpenPage = { uri.openSafely(entry.pageUrl) })
             }
 
-            AttributionCard(entry, onOpenLicence = { entry.licenseUrl?.let { uri.openSafely(it) } }, onOpenPage = { uri.openSafely(entry.pageUrl) })
+            AttributionCard(entry, onOpenPage = { uri.openSafely(entry.pageUrl) })
         }
     }
 }
@@ -637,7 +635,7 @@ private fun LinkOnlyCard(entry: PodcastCatalogueEntry, onOpenPage: () -> Unit) {
 }
 
 @Composable
-private fun AttributionCard(entry: PodcastCatalogueEntry, onOpenLicence: () -> Unit, onOpenPage: () -> Unit) {
+private fun AttributionCard(entry: PodcastCatalogueEntry, onOpenPage: () -> Unit) {
     val shape = RoundedCornerShape(16.dp)
     Column(
         modifier = Modifier
@@ -648,18 +646,10 @@ private fun AttributionCard(entry: PodcastCatalogueEntry, onOpenLicence: () -> U
             .testTag("podcast_attribution"),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        SbeKicker("Quelle und Lizenz", color = SbeColors.TextTertiary)
+        SbeKicker("Quelle", color = SbeColors.TextTertiary)
         PodBody(entry.attributionDe, color = SbeColors.TextSecondary, size = 14.sp)
         if (entry.isVerified) {
             PodBody(entry.verificationNoteDe, color = SbeColors.TextTertiary, size = 13.sp, tag = "podcast_verification_note")
-        }
-        if (entry.licenseUrl != null) {
-            AppButton(
-                text = "Lizenz lesen (${entry.licenseName})",
-                onClick = onOpenLicence,
-                style = AppButtonStyle.Tertiary,
-                tag = "podcast_open_licence"
-            )
         }
         if (entry.isStreamable || entry.mediaKind == PodcastMediaKind.VIDEO_FILE) {
             AppButton(

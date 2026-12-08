@@ -115,10 +115,8 @@ class PodcastsScreenTest {
         compose.onNodeWithTag("podcasts").assertExists()
         compose.onNodeWithTag("podcast_show_s1").assertExists()
         listOf("a1", "v1", "p1").forEach { compose.onNodeWithTag("podcast_row_$it").assertExists() }
-        compose.onNodeWithTag("podcast_licence_a1").assertTextEquals("CC BY-SA 4.0")
+        compose.onAllNodesWithTag("podcast_licence_a1").assertCountEquals(0)
         compose.onNodeWithTag("podcast_transcript_a1").assertTextEquals(PodcastTranscriptStatus.ASR_POSSIBLE.chipDe)
-        // The unverified card must not claim a licence.
-        compose.onNodeWithTag("podcast_licence_p1").assertTextEquals("Lizenz nicht geprüft")
         compose.onNodeWithTag("podcast_access_p1").assertExists()
         compose.onNodeWithTag("podcast_access_v1").assertExists()
         compose.onAllNodesWithTag("podcast_access_a1").assertCountEquals(0)
@@ -161,10 +159,10 @@ class PodcastsScreenTest {
         compose.onNodeWithTag("podcast_transcript_cost").assertTextContains("ca. 66 MB", substring = true)
         compose.onNodeWithTag("podcast_transcript_create").assertIsEnabled()
         compose.onNodeWithText("Transkript erzeugen (KI, lokal)", useUnmergedTree = true).assertExists()
-        compose.onNodeWithTag("podcast_detail_licence").assertTextEquals("CC BY-SA 4.0")
+        compose.onAllNodesWithTag("podcast_detail_licence").assertCountEquals(0)
         compose.onNodeWithTag("podcast_detail_warning").assertExists()
         compose.onNodeWithTag("podcast_attribution").assertExists()
-        compose.onNodeWithTag("podcast_open_licence").assertExists()
+        compose.onAllNodesWithTag("podcast_open_licence").assertCountEquals(0)
     }
 
     @Test fun tappingCreateTurnsTheTranscriptSectionOnAndRemovesTheCard() {
@@ -194,12 +192,12 @@ class PodcastsScreenTest {
         compose.onNodeWithTag("podcast_open_page").assertExists()
         compose.onAllNodesWithTag("stub_player").assertCountEquals(0)
         compose.onAllNodesWithTag("podcast_transcript_create").assertCountEquals(0)
-        compose.onNodeWithTag("podcast_open_licence").assertExists()
+        compose.onAllNodesWithTag("podcast_open_licence").assertCountEquals(0)
     }
 
-    @Test fun unverifiedEntryClaimsNoLicenceAndOnlyOpensThePage() {
+    @Test fun pageOnlyEntryOpensThePageAndShowsNoLicenceLabel() {
         show(initialEntryId = "p1")
-        compose.onNodeWithTag("podcast_detail_licence").assertTextEquals("Lizenz nicht geprüft")
+        compose.onAllNodesWithTag("podcast_detail_licence").assertCountEquals(0)
         compose.onNodeWithTag("podcast_link_card").assertExists()
         compose.onNodeWithTag("podcast_verification_note").assertExists()
         compose.onAllNodesWithTag("podcast_open_licence").assertCountEquals(0)

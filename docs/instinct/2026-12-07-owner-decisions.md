@@ -23,3 +23,4 @@ Recorded verbatim in substance; these supersede the "owner decision needed" item
   `rollback/pre-merge3` = 9493d32e, `rollback/pre-merge4` = 15bee989.
 - `rollback/pre-merge6` = fea98dd1 (merge 6, fast-forward to 5945daae, 8 Dec 2026).
 - From now on: create `rollback/pre-<milestone>` at the pre-merge main SHA before every merge.
+| 14 | Licences | Dropped (8 Dec 2026, Andrew: personal-use app, "we can use whatever we want"). Podcast screens no longer show licence chips or a licence button; source credit stays. The catalogue loader's licence fields stay optional metadata for the shipped entries. | Free-only and the no-AI-written-content rule are unchanged. |

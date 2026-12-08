@@ -33,6 +33,10 @@ Sonare — a German C1 mastery app for Andrew (private distribution only).
    hidden in the app (see below). Real listening and real speaking content is the
    top priority; free, legitimately usable sources only (link/embed/stream over
    copying where terms are unclear).
+7. Licences (8 Dec 2026, Andrew): the app is personal use only, so licence gating is dropped. Any
+   freely reachable German audio/video/article source may be used; licence chips and licence
+   buttons are removed from the podcast screens (source credit stays). Free-only (rule 2) and
+   no unlabelled AI-written learner content (rule 1) still apply.
 
 ## Build / CI / gate (as it actually operates)
 - Workflows: `.github/workflows/ci.yml` ("Android CI", id 425561454) — dispatch
