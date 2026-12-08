@@ -1,0 +1,746 @@
+package com.example.ui.screens
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.GraphicEq
+import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.UriHandler
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.example.audio.HybridC1AudioController
+import com.example.audio.PodcastCatalogue
+import com.example.audio.PodcastCatalogueEntry
+import com.example.audio.PodcastCatalogueLoader
+import com.example.audio.PodcastEpisodeItem
+import com.example.audio.PodcastLocalAsrRepository
+import com.example.audio.PodcastMediaKind
+import com.example.audio.PodcastShow
+import com.example.audio.PodcastTranscriptStatus
+import com.example.audio.PublishedTranscript
+import com.example.audio.WhisperRecognizer
+import com.example.audio.rememberHybridC1AudioController
+import com.example.data.resource.ConnectivityMonitor
+import com.example.domain.model.C1Pillar
+import com.example.domain.model.ContextTrack
+import com.example.domain.model.MediaImmersionMission
+import com.example.ui.components.PodcastPlayerCard
+import com.example.ui.components.SentenceTranslationUiState
+import com.example.ui.components.WordLookupUiState
+import com.example.ui.components.WordMeaningSheet
+import com.example.ui.ds.AppButton
+import com.example.ui.ds.AppButtonStyle
+import com.example.ui.ds.DaylightLabel
+import com.example.ui.ds.StateBlock
+import com.example.ui.ds.StateBlockVariant
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+
+/**
+ * Podcasts (8 Dec 2026; UNCOMPILED against the Android SDK, JVM-checked logic only). Real-world German
+ * listening beyond audiobooks: a curated, bundled catalogue ([PodcastCatalogue], asset
+ * `podcasts/podcast_catalogue.json`) of recordings that are streamed from Wikimedia Commons / archive.org,
+ * never copied. Every card shows licence and transcript status as chips; cards whose licence is not
+ * verified say so and only open the publisher page in the browser.
+ *
+ * The player, the transcript view and the on-device "KI-generiertes Transkript" flow are the existing
+ * [PodcastPlayerCard] and [PodcastLocalAsrRepository]; nothing is rewritten here. Generating a transcript
+ * stays an explicit tap ("Transkript erzeugen (KI, lokal)") and the 190 MB Whisper model download keeps its
+ * own confirmation dialog inside the player card.
+ *
+ * Test seams: [catalogue] (skip the asset load), [online] (skip the connectivity monitor), [asrAvailable]
+ * (skip the native-library check), [previewTranscript] (render a fixture transcript; production passes null)
+ * and [player] (replace the heavy player card in behaviour tests).
+ */
+@Composable
+fun PodcastsScreen(
+    onBack: () -> Unit,
+    wordLookupState: WordLookupUiState = WordLookupUiState.Idle,
+    sentenceTranslationState: SentenceTranslationUiState? = null,
+    onWordTapped: (word: String, sentence: String, sourceTitle: String, sourceUrl: String?) -> Unit = { _, _, _, _ -> },
+    onSaveTappedWord: () -> Unit = {},
+    onDismissWordSheet: () -> Unit = {},
+    onTranslateSentence: (() -> Unit)? = null,
+    onSpeakWord: ((String) -> Unit)? = null,
+    catalogue: PodcastCatalogue? = null,
+    initialEntryId: String? = null,
+    online: Boolean? = null,
+    asrAvailable: Boolean? = null,
+    previewTranscript: PublishedTranscript? = null,
+    player: (@Composable (PodcastCatalogueEntry, PodcastEpisodeItem, Boolean) -> Unit)? = null,
+    modifier: Modifier = Modifier
+) {
+    val context = LocalContext.current
+    var loadTick by rememberSaveable { mutableIntStateOf(0) }
+    val state by produceState<PodcastsLoad>(
+        initialValue = if (catalogue != null) PodcastsLoad.Ready(catalogue) else PodcastsLoad.Loading,
+        catalogue, loadTick
+    ) {
+        if (catalogue != null) {
+            value = PodcastsLoad.Ready(catalogue)
+            return@produceState
+        }
+        value = PodcastsLoad.Loading
+        value = withContext(Dispatchers.IO) { PodcastCatalogueLoader.load(context) }
+            .fold(onSuccess = { PodcastsLoad.Ready(it) }, onFailure = { PodcastsLoad.Failed })
+    }
+    val liveOnline by produceState(initialValue = online ?: ConnectivityMonitor.isOnline(context), online) {
+        if (online != null) {
+            value = online
+        } else {
+            ConnectivityMonitor.onlineFlow(context).collect { value = it }
+        }
+    }
+    var selectedId by rememberSaveable { mutableStateOf(initialEntryId) }
+    val ready = state as? PodcastsLoad.Ready
+    val selected = ready?.catalogue?.entry(selectedId.orEmpty())
+
+    // System back steps from a detail view into the list before the screen is left.
+    BackHandler(enabled = selected != null) { selectedId = null }
+
+    Box(modifier.fillMaxSize().background(SbeColors.Canvas).testTag("podcasts")) {
+        Column(Modifier.fillMaxSize().statusBarsPadding()) {
+            PodcastsTopBar(
+                kicker = "Podcasts",
+                onBack = { if (selected != null) selectedId = null else onBack() },
+                backLabel = if (selected != null) "Zurück zur Liste" else "Zurück"
+            )
+            when (val s = state) {
+                PodcastsLoad.Loading -> StateBlock(
+                    StateBlockVariant.Loading, Modifier.weight(1f), label = "Podcasts werden geladen …",
+                    skeleton = true, tag = "podcasts_loading"
+                )
+                PodcastsLoad.Failed -> StateBlock(
+                    StateBlockVariant.Error, Modifier.weight(1f),
+                    title = "Die Podcast-Liste lässt sich nicht laden",
+                    body = "Die Liste gehört zur App und liegt nicht im Netz. Versuch es noch einmal; bleibt es so, fehlt sie in diesem Build.",
+                    onRetry = { loadTick++ }, tag = "podcasts_error"
+                )
+                is PodcastsLoad.Ready -> when {
+                    s.catalogue.entries.isEmpty() -> StateBlock(
+                        StateBlockVariant.Empty, Modifier.weight(1f),
+                        icon = Icons.Rounded.GraphicEq, title = "Noch keine Podcasts",
+                        body = "Der Katalog in diesem Build ist leer.", tag = "podcasts_empty"
+                    )
+                    selected != null -> PodcastDetail(
+                        catalogue = s.catalogue, entry = selected, online = liveOnline,
+                        asrAvailable = asrAvailable ?: WhisperRecognizer.isNativeAvailable,
+                        previewTranscript = previewTranscript, player = player,
+                        onWordTapped = onWordTapped, modifier = Modifier.weight(1f)
+                    )
+                    else -> PodcastList(
+                        catalogue = s.catalogue, online = liveOnline,
+                        onOpen = { selectedId = it.id }, modifier = Modifier.weight(1f)
+                    )
+                }
+            }
+        }
+        WordMeaningSheet(
+            state = wordLookupState,
+            onSave = onSaveTappedWord,
+            onDismiss = onDismissWordSheet,
+            sentenceTranslationState = sentenceTranslationState,
+            onTranslateSentence = onTranslateSentence,
+            onSpeakWord = onSpeakWord
+        )
+    }
+}
+
+private sealed interface PodcastsLoad {
+    data object Loading : PodcastsLoad
+    data object Failed : PodcastsLoad
+    data class Ready(val catalogue: PodcastCatalogue) : PodcastsLoad
+}
+
+// ---------------------------------------------------------------------------------------------
+// Pure helpers (unit-tested)
+// ---------------------------------------------------------------------------------------------
+
+/** "1 Std. 23 Min.", "9 Min.", "81 Sek."; empty when the length is unknown. */
+internal fun podcastDurationDe(durationSec: Int?): String {
+    val sec = durationSec ?: return ""
+    if (sec < 90) return "$sec Sek."
+    val minutes = (sec + 30) / 60
+    val h = minutes / 60
+    val m = minutes % 60
+    return when {
+        h == 0 -> "$m Min."
+        m == 0 -> "$h Std."
+        else -> "$h Std. $m Min."
+    }
+}
+
+/** "ca. 66 MB"; empty when unknown. */
+internal fun podcastSizeDe(bytes: Long?): String {
+    if (bytes == null || bytes <= 0) return ""
+    val mb = ((bytes + 500_000L) / 1_000_000L).coerceAtLeast(1L)
+    return "ca. $mb MB"
+}
+
+/** The chips of a card: licence first (honest when unverified), transcript status, then how it opens. */
+internal data class PodcastChips(val licence: String, val transcript: String, val access: String?)
+
+internal fun podcastChips(entry: PodcastCatalogueEntry): PodcastChips = PodcastChips(
+    licence = if (entry.isVerified) entry.licenseName.orEmpty() else "Lizenz nicht geprüft",
+    transcript = entry.transcript.chipDe,
+    access = when (entry.mediaKind) {
+        PodcastMediaKind.AUDIO -> null
+        PodcastMediaKind.VIDEO_FILE -> "Video, nur Link"
+        PodcastMediaKind.PAGE -> "Nur Link"
+    }
+)
+
+/** "9 Min. · ca. 81 MB · Deutsch · 2020-10-07"; unknown parts are left out. */
+internal fun podcastMetaLine(entry: PodcastCatalogueEntry): String = listOfNotNull(
+    podcastDurationDe(entry.durationSec).takeIf { it.isNotEmpty() },
+    podcastSizeDe(entry.audioBytes).takeIf { it.isNotEmpty() && entry.isStreamable },
+    if (entry.language.startsWith("de")) "Deutsch" else entry.language,
+    entry.publishedOn
+).joinToString(" · ")
+
+/** True when the learner may start a local (KI) transcript for this entry right now. */
+internal fun podcastCanOfferAsr(entry: PodcastCatalogueEntry): Boolean =
+    entry.isStreamable && entry.transcript == PodcastTranscriptStatus.ASR_POSSIBLE
+
+private fun UriHandler.openSafely(url: String) {
+    runCatching { openUri(url) }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Top bar, list
+// ---------------------------------------------------------------------------------------------
+
+@Composable
+private fun PodcastsTopBar(kicker: String, onBack: () -> Unit, backLabel: String) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(start = 12.dp, end = 20.dp, top = 8.dp, bottom = 4.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Box(
+            modifier = Modifier
+                .size(48.dp)
+                .sbePress(onClick = onBack, onClickLabel = backLabel)
+                .testTag("podcasts_back")
+                .clip(CircleShape)
+                .background(SbeColors.Surface2)
+                .border(1.dp, SbeColors.Hairline, CircleShape)
+                .semantics { contentDescription = backLabel },
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                contentDescription = null,
+                tint = SbeColors.AccentText,
+                modifier = Modifier.size(22.dp)
+            )
+        }
+        Spacer(Modifier.size(12.dp))
+        SbeKicker(kicker, modifier = Modifier.weight(1f))
+    }
+}
+
+private sealed interface PodcastRow {
+    data class Header(val show: PodcastShow) : PodcastRow
+    data class Episode(val entry: PodcastCatalogueEntry) : PodcastRow
+}
+
+@Composable
+private fun PodcastList(
+    catalogue: PodcastCatalogue,
+    online: Boolean,
+    onOpen: (PodcastCatalogueEntry) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val rows = remember(catalogue) {
+        catalogue.groupedByShow().flatMap { (show, entries) ->
+            listOf<PodcastRow>(PodcastRow.Header(show)) + entries.map { PodcastRow.Episode(it) }
+        }
+    }
+    Box(modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+        LazyColumn(
+            modifier = Modifier.widthIn(max = 620.dp).fillMaxSize().testTag("podcasts_list"),
+            contentPadding = androidx.compose.foundation.layout.PaddingValues(
+                start = 20.dp, end = 20.dp, top = 8.dp, bottom = 120.dp
+            ),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            item(key = "intro") {
+                Column(Modifier.fillMaxWidth().testTag("podcasts_intro")) {
+                    SbeTitle(text = "Echtes Deutsch im Gespräch", size = 40.sp, maxLines = 3)
+                    Spacer(Modifier.height(10.dp))
+                    PodBody(
+                        "Frei lizenzierte Gespräche, Vorträge und Dokus. Du hörst per Stream, zu jeder Folge siehst du Quelle und Lizenz."
+                    )
+                    if (!online) {
+                        Spacer(Modifier.height(14.dp))
+                        OfflineNotice(
+                            "Du bist offline. Die Liste kannst du lesen; Streams und Transkripte brauchen eine Verbindung.",
+                            tag = "podcasts_offline"
+                        )
+                    }
+                }
+            }
+            items(rows, key = { row ->
+                when (row) {
+                    is PodcastRow.Header -> "show_${row.show.id}"
+                    is PodcastRow.Episode -> "ep_${row.entry.id}"
+                }
+            }) { row ->
+                when (row) {
+                    is PodcastRow.Header -> ShowHeader(row.show)
+                    is PodcastRow.Episode -> EpisodeCard(row.entry, onClick = { onOpen(row.entry) })
+                }
+            }
+            item(key = "footer") {
+                Column(Modifier.fillMaxWidth().padding(top = 20.dp).testTag("podcasts_footer")) {
+                    SbeKicker("Quellen und Lizenzen", color = SbeColors.TextTertiary)
+                    Spacer(Modifier.height(6.dp))
+                    PodBody(catalogue.footerDe, color = SbeColors.TextTertiary, size = 13.sp)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ShowHeader(show: PodcastShow) {
+    Column(Modifier.fillMaxWidth().padding(top = 20.dp).testTag("podcast_show_${show.id}")) {
+        SbeKicker(show.publisher)
+        Spacer(Modifier.height(4.dp))
+        SbeTitle(text = show.title, size = 28.sp, maxLines = 2)
+        if (show.noteDe.isNotBlank()) {
+            Spacer(Modifier.height(6.dp))
+            PodBody(show.noteDe, color = SbeColors.TextSecondary, size = 14.sp)
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun EpisodeCard(entry: PodcastCatalogueEntry, onClick: () -> Unit) {
+    val shape = RoundedCornerShape(16.dp)
+    val chips = podcastChips(entry)
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 72.dp)
+            .sbePress(onClick = onClick, onClickLabel = if (entry.isStreamable) "Folge öffnen" else "Details öffnen")
+            .testTag("podcast_row_${entry.id}")
+            .clip(shape)
+            .background(SbeColors.Surface1)
+            .border(1.dp, SbeColors.Hairline, shape)
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Text(
+            text = entry.title,
+            style = com.example.ui.ds.daylightSerif(22.sp),
+            color = SbeColors.TextPrimary,
+            maxLines = 3,
+            overflow = TextOverflow.Ellipsis
+        )
+        val meta = podcastMetaLine(entry)
+        if (meta.isNotEmpty()) PodBody(meta, color = SbeColors.TextSecondary, size = 13.sp)
+        entry.topicDe?.let { PodBody(it, color = SbeColors.TextSecondary, size = 14.sp) }
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            PodChip(chips.licence, strong = entry.isVerified, tag = "podcast_licence_${entry.id}")
+            PodChip(chips.transcript, strong = false, tag = "podcast_transcript_${entry.id}")
+            chips.access?.let { PodChip(it, strong = false, tag = "podcast_access_${entry.id}") }
+        }
+        if (entry.levelNoteDe.isNotBlank()) {
+            PodBody("Schwierigkeit (modellgeschätzt): ${entry.levelNoteDe}", color = SbeColors.TextSecondary, size = 13.sp)
+        }
+        entry.warningDe?.let { WarningNote(it, tag = "podcast_warning_${entry.id}") }
+    }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Detail
+// ---------------------------------------------------------------------------------------------
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun PodcastDetail(
+    catalogue: PodcastCatalogue,
+    entry: PodcastCatalogueEntry,
+    online: Boolean,
+    asrAvailable: Boolean,
+    previewTranscript: PublishedTranscript?,
+    player: (@Composable (PodcastCatalogueEntry, PodcastEpisodeItem, Boolean) -> Unit)?,
+    onWordTapped: (String, String, String, String?) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val show = catalogue.show(entry.showId)
+    val uri = LocalUriHandler.current
+    val chips = podcastChips(entry)
+    val episode = remember(entry.id) { entry.toEpisodeItem(show?.title ?: entry.publisher) }
+    Box(modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+        Column(
+            modifier = Modifier
+                .widthIn(max = 620.dp)
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 20.dp)
+                .padding(top = 8.dp, bottom = 120.dp)
+                .testTag("podcast_detail_${entry.id}"),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            Column {
+                SbeKicker(show?.title ?: entry.publisher)
+                Spacer(Modifier.height(6.dp))
+                SbeTitle(text = entry.title, size = 32.sp, maxLines = 4)
+                val meta = podcastMetaLine(entry)
+                if (meta.isNotEmpty()) {
+                    Spacer(Modifier.height(8.dp))
+                    PodBody(meta, color = SbeColors.TextSecondary, size = 14.sp)
+                }
+                entry.topicDe?.let {
+                    Spacer(Modifier.height(4.dp))
+                    PodBody(it, color = SbeColors.TextSecondary)
+                }
+                Spacer(Modifier.height(12.dp))
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    PodChip(chips.licence, strong = entry.isVerified, tag = "podcast_detail_licence")
+                    PodChip(chips.transcript, strong = false, tag = "podcast_detail_transcript")
+                    chips.access?.let { PodChip(it, strong = false, tag = "podcast_detail_access") }
+                }
+            }
+
+            entry.warningDe?.let { WarningNote(it, tag = "podcast_detail_warning") }
+            if (entry.levelNoteDe.isNotBlank()) {
+                PodBody("Schwierigkeit (modellgeschätzt): ${entry.levelNoteDe}", color = SbeColors.TextSecondary)
+            }
+
+            if (episode != null) {
+                if (!online) {
+                    OfflineNotice(
+                        "Zum Abspielen brauchst du eine Internetverbindung. Ein Transkript, das du früher erzeugt hast, bleibt lesbar.",
+                        tag = "podcast_detail_offline"
+                    )
+                }
+                val showTranscript = rememberTranscriptVisibility(entry, episode, previewTranscript != null)
+                if (player != null) {
+                    player(entry, episode, showTranscript.value)
+                } else {
+                    DefaultPlayer(entry, episode, showTranscript.value, previewTranscript, onWordTapped)
+                }
+                if (podcastCanOfferAsr(entry) && !showTranscript.value) {
+                    TranscriptActionCard(entry, asrAvailable, online, onStart = { showTranscript.request() })
+                }
+            } else {
+                LinkOnlyCard(entry, onOpenPage = { uri.openSafely(entry.pageUrl) })
+            }
+
+            AttributionCard(entry, onOpenLicence = { entry.licenseUrl?.let { uri.openSafely(it) } }, onOpenPage = { uri.openSafely(entry.pageUrl) })
+        }
+    }
+}
+
+/** Whether the transcript section of the player is visible, and the explicit request that turns it on. */
+private class TranscriptVisibility(private val requested: androidx.compose.runtime.MutableState<Boolean>, private val auto: Boolean) {
+    val value: Boolean get() = requested.value || auto
+    fun request() { requested.value = true }
+}
+
+@Composable
+private fun rememberTranscriptVisibility(
+    entry: PodcastCatalogueEntry,
+    episode: PodcastEpisodeItem,
+    hasPreview: Boolean
+): TranscriptVisibility {
+    val context = LocalContext.current
+    val requested = rememberSaveable(entry.id) { mutableStateOf(false) }
+    // A transcript made earlier on this device is shown right away; creating one is never automatic.
+    val cached by produceState(false, episode.audioUrl) {
+        value = withContext(Dispatchers.IO) { PodcastLocalAsrRepository(context).cached(episode) != null }
+    }
+    val auto = when (entry.transcript) {
+        PodcastTranscriptStatus.PUBLISHED -> true
+        PodcastTranscriptStatus.ASR_POSSIBLE -> cached || hasPreview
+        PodcastTranscriptStatus.NONE -> false
+    }
+    return remember(requested.value, auto) { TranscriptVisibility(requested, auto) }
+}
+
+@Composable
+private fun DefaultPlayer(
+    entry: PodcastCatalogueEntry,
+    episode: PodcastEpisodeItem,
+    showTranscript: Boolean,
+    previewTranscript: PublishedTranscript?,
+    onWordTapped: (String, String, String, String?) -> Unit
+) {
+    val audio: HybridC1AudioController = rememberHybridC1AudioController()
+    DisposableEffect(Unit) { onDispose { audio.stop() } }
+    val mission = remember(entry.id) {
+        MediaImmersionMission(
+            id = "podcast_${entry.id}", title = entry.title, sourceName = entry.publisher,
+            sourceType = "PODCAST", podcastFeedId = "", externalUrl = entry.pageUrl,
+            contextTrack = ContextTrack.GENERAL, mappedPillar = C1Pillar.KONJUNKTIV,
+            difficulty = "", goetheExamPartTag = "", listeningMissionDe = "",
+            keyCollocationsToCatch = emptyList(), spokenFeaturesNoteDe = "",
+            checkQuestionDe = "", checkOptions = emptyList(), correctOptionIndex = -1,
+            checkExplanationDe = "", activeReactionPromptDe = "", sampleSovereignReactionDe = ""
+        )
+    }
+    PodcastPlayerCard(
+        mission = mission,
+        audioController = audio,
+        onWordTapped = onWordTapped,
+        modifier = Modifier.fillMaxWidth(),
+        showTranscript = showTranscript,
+        episodeOverride = episode,
+        // Player and transcript only: the card's guided workflow modes carry prompts we did not source.
+        showWorkflowControls = false,
+        // This screen sits in its own scroller; the card must not nest another one.
+        scrollableContent = false,
+        transcriptOverride = previewTranscript
+    )
+}
+
+/**
+ * The explicit "create a transcript" step for episodes without published text. It tells the learner what
+ * will happen and what it costs before anything is downloaded; the model download itself is confirmed in the
+ * player card's own dialog (existing consent flow).
+ */
+@Composable
+private fun TranscriptActionCard(
+    entry: PodcastCatalogueEntry,
+    asrAvailable: Boolean,
+    online: Boolean,
+    onStart: () -> Unit
+) {
+    val shape = RoundedCornerShape(16.dp)
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(SbeColors.Surface1)
+            .border(1.dp, SbeColors.Hairline, shape)
+            .padding(16.dp)
+            .testTag("podcast_transcript_card"),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        SbeKicker("Transkript")
+        PodBody("Zu dieser Folge gibt es kein veröffentlichtes Transkript.", color = SbeColors.TextPrimary)
+        PodBody(PodcastLocalAsrRepository.NOTICE_DE, color = SbeColors.TextSecondary, size = 14.sp)
+        val audioSize = podcastSizeDe(entry.audioBytes)
+        val length = podcastDurationDe(entry.durationSec)
+        PodBody(
+            "Das kostet: einmalig das Sprachmodell (Whisper Small, ca. ${PodcastLocalAsrRepository.MODEL_DOWNLOAD_BYTES / 1_000_000L} MB), " +
+                "nur im WLAN empfohlen. Dazu wird die Folge ${if (audioSize.isNotEmpty()) "($audioSize) " else ""}geladen und danach " +
+                "wieder gelöscht. ${if (length.isNotEmpty()) "Bei $length Länge dauert das lange; " else ""}lass das Gerät währenddessen laden.",
+            color = SbeColors.TextSecondary, size = 14.sp, tag = "podcast_transcript_cost"
+        )
+        if (!asrAvailable) {
+            PodBody("Lokale Transkription ist in diesem App-Build nicht enthalten.", color = SbeColors.TextSecondary, size = 14.sp, tag = "podcast_transcript_unavailable")
+        } else if (!online) {
+            PodBody("Offline: Zum Erzeugen brauchst du eine Verbindung.", color = SbeColors.TextSecondary, size = 14.sp, tag = "podcast_transcript_offline")
+        }
+        AppButton(
+            text = "Transkript erzeugen (KI, lokal)",
+            onClick = onStart,
+            enabled = asrAvailable && online,
+            style = AppButtonStyle.Secondary,
+            tag = "podcast_transcript_create"
+        )
+    }
+}
+
+@Composable
+private fun LinkOnlyCard(entry: PodcastCatalogueEntry, onOpenPage: () -> Unit) {
+    val shape = RoundedCornerShape(16.dp)
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(SbeColors.Surface1)
+            .border(1.dp, SbeColors.Hairline, shape)
+            .padding(16.dp)
+            .testTag("podcast_link_card"),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        SbeKicker(if (entry.mediaKind == PodcastMediaKind.VIDEO_FILE) "Videodatei" else "Seite des Anbieters")
+        PodBody(
+            if (entry.mediaKind == PodcastMediaKind.VIDEO_FILE) {
+                "Diese Folge liegt als Videodatei vor. Die App spielt sie nicht ab, du öffnest die Seite im Browser."
+            } else {
+                "Diese Karte öffnet nur die Seite des Anbieters im Browser. Die App streamt und kopiert hier nichts."
+            },
+            color = SbeColors.TextPrimary
+        )
+        PodBody(entry.verificationNoteDe, color = SbeColors.TextSecondary, size = 14.sp, tag = "podcast_verification_note")
+        AppButton(
+            text = "Seite im Browser öffnen",
+            onClick = onOpenPage,
+            tag = "podcast_open_page"
+        )
+    }
+}
+
+@Composable
+private fun AttributionCard(entry: PodcastCatalogueEntry, onOpenLicence: () -> Unit, onOpenPage: () -> Unit) {
+    val shape = RoundedCornerShape(16.dp)
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .border(1.dp, SbeColors.Hairline, shape)
+            .padding(16.dp)
+            .testTag("podcast_attribution"),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        SbeKicker("Quelle und Lizenz", color = SbeColors.TextTertiary)
+        PodBody(entry.attributionDe, color = SbeColors.TextSecondary, size = 14.sp)
+        if (entry.isVerified) {
+            PodBody(entry.verificationNoteDe, color = SbeColors.TextTertiary, size = 13.sp, tag = "podcast_verification_note")
+        }
+        if (entry.licenseUrl != null) {
+            AppButton(
+                text = "Lizenz lesen (${entry.licenseName})",
+                onClick = onOpenLicence,
+                style = AppButtonStyle.Tertiary,
+                tag = "podcast_open_licence"
+            )
+        }
+        if (entry.isStreamable || entry.mediaKind == PodcastMediaKind.VIDEO_FILE) {
+            AppButton(
+                text = "Quelle ansehen",
+                onClick = onOpenPage,
+                style = AppButtonStyle.Tertiary,
+                tag = "podcast_open_source"
+            )
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Small pieces
+// ---------------------------------------------------------------------------------------------
+
+@Composable
+private fun PodBody(
+    text: String,
+    modifier: Modifier = Modifier,
+    color: Color = SbeColors.TextSecondary,
+    size: androidx.compose.ui.unit.TextUnit = 15.sp,
+    tag: String? = null
+) {
+    Text(
+        text = text,
+        style = DaylightLabel.copy(
+            fontSize = size,
+            lineHeight = (size.value * 1.45f).sp,
+            letterSpacing = 0.sp,
+            fontWeight = FontWeight.Normal
+        ),
+        color = color,
+        modifier = if (tag != null) modifier.testTag(tag) else modifier
+    )
+}
+
+/** Small read-only label. [strong] is for the verified licence (accent text on the accent wash). */
+@Composable
+private fun PodChip(text: String, strong: Boolean, tag: String) {
+    val shape = RoundedCornerShape(10.dp)
+    Box(
+        modifier = Modifier
+            .heightIn(min = 28.dp)
+            .clip(shape)
+            .background(if (strong) SbeColors.AccentWash else SbeColors.Surface2)
+            .border(BorderStroke(1.dp, if (strong) SbeColors.Accent.copy(alpha = 0.5f) else SbeColors.Hairline), shape)
+            .padding(horizontal = 10.dp, vertical = 4.dp)
+            .testTag(tag),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = text,
+            style = DaylightLabel.copy(fontSize = 12.sp, letterSpacing = 0.sp, fontWeight = FontWeight.SemiBold),
+            color = if (strong) SbeColors.AccentText else SbeColors.TextSecondary,
+            maxLines = 2
+        )
+    }
+}
+
+/** Personality-rights / political-content note: quiet outlined box, no alarm colour, gold stays for achievements. */
+@Composable
+private fun WarningNote(text: String, tag: String) {
+    val shape = RoundedCornerShape(12.dp)
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .border(1.dp, SbeColors.HairlineStrong, shape)
+            .padding(12.dp)
+            .testTag(tag),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        verticalAlignment = Alignment.Top
+    ) {
+        Icon(Icons.Rounded.Info, contentDescription = "Hinweis", tint = SbeColors.AccentText, modifier = Modifier.size(20.dp))
+        PodBody(text, color = SbeColors.TextSecondary, size = 13.sp, modifier = Modifier.weight(1f))
+    }
+}
+
+@Composable
+private fun OfflineNotice(text: String, tag: String) {
+    val shape = RoundedCornerShape(12.dp)
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(SbeColors.Surface2)
+            .padding(12.dp)
+            .testTag(tag),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        verticalAlignment = Alignment.Top
+    ) {
+        Icon(Icons.Rounded.Info, contentDescription = "Offline", tint = SbeColors.AccentText, modifier = Modifier.size(20.dp))
+        PodBody(text, color = SbeColors.TextSecondary, size = 14.sp, modifier = Modifier.weight(1f))
+    }
+}
