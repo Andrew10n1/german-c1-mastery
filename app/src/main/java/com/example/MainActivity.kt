@@ -629,6 +629,7 @@ fun GermanC1AppRoot(
                             onOpenFortschritt = { openSubScreen(ROUTE_FORTSCHRITT) },
                             onOpenAussprache = { openSubScreen(ROUTE_AUSSPRACHE) },
                             onOpenHoerbuch = { openSubScreen(ROUTE_HOERBUCH) },
+                            onOpenPodcasts = { openSubScreen(ROUTE_PODCASTS) },
                             onOpenNachsprechen = { openSubScreen(ROUTE_NACHSPRECHEN) },
                             onOpenLesetexte = { openSubScreen(ROUTE_LESETEXTE) },
                             onOpenSchreiben = { openSubScreen(ROUTE_SCHREIBEN_AUFGABEN) }
@@ -1054,6 +1055,23 @@ fun GermanC1AppRoot(
                                     "Hörbuch-Diktat",
                                 )
                             }
+                        )
+                    }
+
+                    // Podcasts (8 Dec 2026): curated free German podcasts, streamed (never copied), with
+                    // licence and transcript status on every card. 4-arg word tap carries the source page.
+                    composable(ROUTE_PODCASTS) {
+                        val wordLookupState by viewModel.wordLookupState.collectAsStateWithLifecycle()
+                        val sentenceTranslationState by viewModel.sentenceTranslationState.collectAsStateWithLifecycle()
+                        com.example.ui.screens.PodcastsScreen(
+                            onBack = { popOrGoHome() },
+                            wordLookupState = wordLookupState,
+                            sentenceTranslationState = sentenceTranslationState,
+                            onWordTapped = viewModel::lookupTappedWord,
+                            onSaveTappedWord = viewModel::saveTappedWord,
+                            onDismissWordSheet = viewModel::dismissWordLookup,
+                            onTranslateSentence = viewModel::translateActiveSentence,
+                            onSpeakWord = viewModel::speakGermanWord
                         )
                     }
 

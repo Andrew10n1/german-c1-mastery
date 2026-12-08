@@ -26,6 +26,7 @@ import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.EditNote
 import androidx.compose.material.icons.rounded.Forum
+import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.Headphones
 import androidx.compose.material.icons.rounded.Hearing
 import androidx.compose.material.icons.rounded.MenuBook
@@ -142,6 +143,11 @@ internal fun studioGroups(dueReviews: Int, savedWords: Int, examEnabled: Boolean
                     "studio_tool_hoerbuch", "Hörbuch", "Echte Stimmen, echter Text", Icons.Rounded.Headphones,
                     skill = SbeSkill.HOEREN
                 ),
+                // 8 Dec 2026: curated free podcasts. The detail line avoids every rc_walk.py tile needle.
+                StudioTileSpec(
+                    "studio_tool_podcasts", "Podcasts", "Gespräche, frei lizenziert", Icons.Rounded.GraphicEq,
+                    skill = SbeSkill.HOEREN
+                ),
                 StudioTileSpec(
                     "studio_tool_nachsprechen", "Nachsprechen", "Echte Stimme, dein Satz", Icons.Rounded.Mic,
                     skill = SbeSkill.SPRECHEN
@@ -209,6 +215,7 @@ fun StudioScreen(
     onOpenFortschritt: () -> Unit = {},
     onOpenAussprache: () -> Unit = {},
     onOpenHoerbuch: () -> Unit = {},
+    onOpenPodcasts: () -> Unit = {},
     onOpenNachsprechen: () -> Unit = {},
     onOpenLesetexte: () -> Unit = {},
     onOpenSchreiben: () -> Unit = {},
@@ -229,6 +236,7 @@ fun StudioScreen(
             "studio_tool_curriculum" -> onOpenCurriculum()
             "studio_tool_aussprache" -> onOpenAussprache()
             "studio_tool_hoerbuch" -> onOpenHoerbuch()
+            "studio_tool_podcasts" -> onOpenPodcasts()
             "studio_tool_nachsprechen" -> onOpenNachsprechen()
             "studio_tool_lesetexte" -> onOpenLesetexte()
             "studio_tool_schreiben" -> onOpenSchreiben()

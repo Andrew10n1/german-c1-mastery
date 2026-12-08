@@ -37,7 +37,7 @@ class NavigationRouteArgsTest {
         assertEquals(ROUTE_STUDIO, dockRouteFor(ROUTE_COACH))
         assertEquals(ROUTE_STUDIO, dockRouteFor(ROUTE_PROFILE))
         // Everything Studio's tiles open keeps Studio lit.
-        listOf(ROUTE_SCHREIBEN_AUFGABEN, ROUTE_HOERBUCH, ROUTE_LESETEXTE, ROUTE_AUSSPRACHE, ROUTE_NACHSPRECHEN, ROUTE_FLASHCARDS)
+        listOf(ROUTE_SCHREIBEN_AUFGABEN, ROUTE_HOERBUCH, ROUTE_PODCASTS, ROUTE_LESETEXTE, ROUTE_AUSSPRACHE, ROUTE_NACHSPRECHEN, ROUTE_FLASHCARDS)
             .forEach { assertEquals(it, ROUTE_STUDIO, dockRouteFor(it)) }
         assertEquals(ROUTE_HUB, dockRouteFor(ROUTE_ROADMAP))
         assertEquals(ROUTE_HUB, dockRouteFor(ROUTE_FORTSCHRITT))

@@ -63,6 +63,8 @@ const val ROUTE_HOEREN_UEBUNG = "hoeren_uebung"
 // Hörbuch (7 Dec 2026): real LibriVox voices with the real Project Gutenberg text; opened from Studio.
 const val ROUTE_HOERBUCH = "hoerbuch"
 const val ROUTE_LESETEXTE = "lesetexte"
+// Podcasts (8 Dec 2026): curated, licence-verified German podcasts (stream/link); opened from Studio.
+const val ROUTE_PODCASTS = "podcasts"
 // Nachsprechen (7 Dec 2026): real-voice shadowing round, its own Studio tile (was only inside Hörbuch).
 const val ROUTE_NACHSPRECHEN = "nachsprechen"
 // Diktat bank (4 Dec 2026, Instinct): human Tatoeba sentences with recordings; no visible entry yet.
@@ -126,7 +128,7 @@ internal fun dockRouteFor(route: String?): String? = when (route) {
     // Everything Studio's bands and tool tiles open keeps Studio lit (Schreibaufgaben, Hörbuch,
     // Originaltexte, Nachsprechen included).
     ROUTE_SPEAK, ROUTE_LISTENING, ROUTE_WRITING, ROUTE_FLASHCARDS, ROUTE_UBEN, ROUTE_EXAM, ROUTE_AUSSPRACHE,
-    ROUTE_HOERBUCH, ROUTE_LESETEXTE, ROUTE_NACHSPRECHEN, ROUTE_SCHREIBEN_AUFGABEN -> ROUTE_STUDIO
+    ROUTE_HOERBUCH, ROUTE_LESETEXTE, ROUTE_NACHSPRECHEN, ROUTE_SCHREIBEN_AUFGABEN, ROUTE_PODCASTS -> ROUTE_STUDIO
     else -> route
 }
 
