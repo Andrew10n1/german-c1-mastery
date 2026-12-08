@@ -301,7 +301,9 @@ fun PodcastPlayerCard(
      */
     onFreeResponse: ((missionId: String, mode: String, text: String) -> Unit)? = null,
     /** Render-test seam (3 Dec 2026, Instinct): shows this transcript instead of loading one. Null in production. */
-    transcriptOverride: PublishedTranscript? = null
+    transcriptOverride: PublishedTranscript? = null,
+    /** Host slot under a loaded publisher transcript (never under a local KI transcript). */
+    transcriptExtras: (@Composable (PublishedTranscript) -> Unit)? = null
 ) {
     val palette = LocalVibePalette.current
     val context = LocalContext.current
@@ -1416,6 +1418,11 @@ fun PodcastPlayerCard(
                 }
             }
         }
+        // 8 Dec 2026: host content under a loaded publisher transcript (e.g. rule-made exercises from the episode's own text).
+        // Not for local KI transcripts: recognition errors must not become exercise answers.
+        (transcriptState as? TranscriptUi.Ready)?.transcript
+            ?.takeIf { showTranscript && it.provenance != "AI_GENERATED" }
+            ?.let { transcriptExtras?.invoke(it) }
 
         if (showWorkflowControls) {
             DsCard {

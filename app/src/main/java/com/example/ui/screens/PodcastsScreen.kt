@@ -584,7 +584,8 @@ private fun DefaultPlayer(
         showWorkflowControls = false,
         // This screen sits in its own scroller; the card must not nest another one.
         scrollableContent = false,
-        transcriptOverride = previewTranscript
+        transcriptOverride = previewTranscript,
+        transcriptExtras = podcastTranscriptExercises
     )
 }
 

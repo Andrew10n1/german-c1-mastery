@@ -127,3 +127,17 @@ fun ArticleExercisesSection(
         }
     }
 }
+
+/**
+ * Rule-made gap exercises from a podcast episode's publisher transcript (8 Dec 2026), for [com.example.ui.components.PodcastPlayerCard]'s
+ * transcript slot. The player never offers this slot for a local KI transcript.
+ */
+internal val podcastTranscriptExercises: @Composable (com.example.audio.PublishedTranscript) -> Unit = { t ->
+    ArticleExercisesSection(
+        paragraphs = listOf(t.cues.joinToString(" ") { it.text.trim() }),
+        seedKey = "transcript:" + t.sourceUrl,
+        modifier = Modifier.testTag("podcast_transcript_exercises"),
+        title = "Übungen aus dieser Folge",
+        sourceNote = "Originalsätze aus dem Transkript des Anbieters."
+    )
+}

@@ -783,6 +783,7 @@ private fun ResourceStudyCard(
                 Spacer(Modifier.height(DsSpace.sm))
                 PodcastPlayerCard(
                     scrollableContent = false,
+                    transcriptExtras = podcastTranscriptExercises,
                     mission = com.example.domain.model.MediaImmersionMission(
                         id = "study_${resource.id}",
                         title = resource.title,
@@ -980,6 +981,7 @@ private fun PodcastAudioSheet(
             // EpisodeMetaLine carries the publisher — the sheet used to repeat
             // both above the card.
             PodcastPlayerCard(
+                transcriptExtras = podcastTranscriptExercises,
                 mission = com.example.domain.model.MediaImmersionMission(
                     id = "study_${resource.id}",
                     title = resource.title,
