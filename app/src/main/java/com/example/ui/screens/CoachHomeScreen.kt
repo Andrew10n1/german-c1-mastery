@@ -287,7 +287,7 @@ fun CoachHomeScreen(
         if (controlState.unresolvedMistakes.isNotEmpty()) {
             Text(
                 text = "${controlState.unresolvedMistakes.size} offene Stolpersteine — " +
-                    "dein Coach priorisiert sie in der nächsten Session.",
+                    "dein Coach priorisiert sie in der nächsten Sitzung.",
                 style = MaterialTheme.typography.bodySmall,
                 color = palette.textSecondary
             )

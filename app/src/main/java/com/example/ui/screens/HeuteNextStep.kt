@@ -51,7 +51,7 @@ internal fun heuteNextStep(
 ): HeuteNextStep? = when {
     resumeAvailable -> HeuteNextStep(
         headline = "Mach dort weiter, wo du aufgehört hast.",
-        detail = "Deine unterbrochene Session wartet."
+        detail = "Deine unterbrochene Sitzung wartet."
     )
     dueReviewCount > 0 -> HeuteNextStep(
         headline = if (dueReviewCount == 1) {

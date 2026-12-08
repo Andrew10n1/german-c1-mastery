@@ -80,7 +80,7 @@ internal fun MainViewModel.startArenaSessionImpl(
                 )
                 if (firstItem == null && mode == ArenaMode.AI_CUSTOM_DRILLS) {
                     _drillGenState.value = DrillGenUiState.Error(
-                        "Es wurden keine verfügbaren Übungsfragen gefunden. Bitte erstelle neue Drills."
+                        "Es wurden keine verfügbaren Übungsfragen gefunden. Bitte erstelle neue Übungen."
                     )
                 }
             } catch (cancelled: CancellationException) {

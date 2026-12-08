@@ -496,7 +496,7 @@ internal fun HeuteResumeRow(onResume: () -> Unit, modifier: Modifier = Modifier)
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .editorialPress(onClick = onResume, onClickLabel = "Session fortsetzen")
+            .editorialPress(onClick = onResume, onClickLabel = "Sitzung fortsetzen")
             .clip(shape)
             .background(PaletteB.BgBase.copy(alpha = 0.78f))
             .border(1.dp, Color.White.copy(alpha = 0.16f), shape)
@@ -514,7 +514,7 @@ internal fun HeuteResumeRow(onResume: () -> Unit, modifier: Modifier = Modifier)
         Spacer(Modifier.width(12.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = "Unterbrochene Session fortsetzen",
+                text = "Unterbrochene Sitzung fortsetzen",
                 style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 15.sp, lineHeight = 20.sp),
                 color = PaletteB.TextPrimary
             )

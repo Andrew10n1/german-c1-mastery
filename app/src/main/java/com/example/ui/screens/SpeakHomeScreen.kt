@@ -692,7 +692,7 @@ private fun RepairDrillCard() {
     // One curated drill per day, deterministic rotation — no AI generation.
     val drill = remember { RepairDrillFactory.todaysDrill(System.currentTimeMillis() / 86_400_000L) }
     SpeakCard(modifier = Modifier.testTag("speak_repair_drill")) {
-        DsSectionHeader(title = "Reparatur-Drill des Tages")
+        DsSectionHeader(title = "Reparaturübung des Tages")
         Text(
             drill.titleDe,
             // 28 Nov 2026 (worker A): the ad-hoc 20/26 override is exactly

@@ -887,8 +887,8 @@ class MainViewModel internal constructor(
                     ),
                     decisionFeed = listOf(
                         ControllerDecisionEvent(
-                            titleDe = "Session manuell bearbeitet",
-                            detailDe = "Reihenfolge und Auswahl gelten für die nächste Session; verfügbare Inhalte bleiben dynamisch.",
+                            titleDe = "Sitzung manuell bearbeitet",
+                            detailDe = "Reihenfolge und Auswahl gelten für die nächste Sitzung; verfügbare Inhalte bleiben dynamisch.",
                             metricBadge = "${queue.size} Schritte",
                             isOverride = true
                         )
@@ -2614,7 +2614,7 @@ class MainViewModel internal constructor(
         if (pillar == null) {
             drillGenerationRequestId++
             _drillGenState.value = DrillGenUiState.Error(
-                "Noch kein Lernprofil vorhanden – starte zuerst eine Session."
+                "Noch kein Lernprofil vorhanden – starte zuerst eine Sitzung."
             )
             return
         }

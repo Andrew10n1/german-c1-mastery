@@ -129,7 +129,7 @@ fun CoachHubScreen(
                                 color = androidx.compose.ui.graphics.Color.White
                             )
                             Text(
-                                "Dein erster Rückblick kommt nach einer bewerteten Session.",
+                                "Dein erster Rückblick kommt nach einer bewerteten Sitzung.",
                                 style = MaterialTheme.typography.bodyLarge,
                                 color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.9f)
                             )
