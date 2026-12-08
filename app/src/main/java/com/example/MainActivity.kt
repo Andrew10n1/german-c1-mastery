@@ -232,6 +232,8 @@ fun GermanC1AppRoot(
             // 7 Dec 2026 (UX slice B8): the optional goal card persists through the same path the Profil goal knob uses.
             onGoalChosen = viewModel::setDailyGoal
         )
+        // 8 Dec 2026: reinstall with an auto snapshot restored by Android's backup: offer restore or fresh start.
+        com.example.ui.screens.AutoRestorePrompt(viewModel.backup)
         return
     }
 

@@ -281,6 +281,27 @@ class SonareBackupFormatTest {
         assertEquals(BackupErrorCode.INVALID_CONTENT, failCode(open(SonareBackupFormat.seal(foreignStore, meta, null))))
     }
 
+    @Test fun unsafeFileNamesAreRefusedOnOpen() {
+        val full = samplePayload()
+        for (bad in listOf("a/b", "/etc/passwd", "..", ".hidden", "a\\b", "x..y", "")) {
+            val p = BackupPayload(full.roomTables, full.dataStores, full.sharedPrefs, mapOf("fsrs" to mapOf(bad to byteArrayOf(1))))
+            assertEquals("name '$bad'", BackupErrorCode.INVALID_CONTENT, failCode(open(SonareBackupFormat.seal(p, meta, null))))
+        }
+    }
+
+    @Test fun oversizedFileIsRefusedBeforeParsing() {
+        // One byte over the file cap; the reader must refuse on size alone.
+        val big = ByteArray(BackupScope.MAX_BACKUP_FILE_BYTES + 1)
+        assertEquals(BackupErrorCode.TOO_LARGE, failCode(open(big)))
+    }
+
+    @Test fun geminiCredentialsAreNotInTheBackupScope() {
+        val all = BackupScope.SHARED_PREFS + BackupScope.DATA_STORES + BackupScope.FILE_DIRS
+        assertFalse(all.any { it.contains("gemini", ignoreCase = true) || it.contains("credential", ignoreCase = true) })
+        assertFalse(BackupScope.FILE_DIRS.any { it.contains("recording", ignoreCase = true) })
+        assertTrue(BackupScope.isSensitiveKey("gemini_api_key"))
+    }
+
     @Test fun secretLookingKeysNeverComeBackOut() {
         val full = samplePayload()
         val withSecret = BackupPayload(

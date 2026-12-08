@@ -6,6 +6,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import com.example.data.backup.AutoBackup
 import com.example.data.backup.BackupErrorCode
 import com.example.data.backup.BackupOutcome
 import com.example.data.backup.BackupPreviewBuilder
@@ -52,6 +53,11 @@ class BackupController(
 
     private val _state = MutableStateFlow<BackupUiState>(BackupUiState.Idle)
     val state: StateFlow<BackupUiState> = _state.asStateFlow()
+
+    private val _autoRestoreOffer = MutableStateFlow(false)
+
+    /** True on a fresh install that holds an auto snapshot (see [AutoBackup]); drives the first-launch dialog. */
+    val autoRestoreOffer: StateFlow<Boolean> = _autoRestoreOffer.asStateFlow()
 
     private var pendingBytes: ByteArray? = null
     private var pendingOpened: OpenedBackup? = null
@@ -142,18 +148,57 @@ class BackupController(
             try {
                 val bytes = withContext(Dispatchers.IO) { readLimited(uri) }
                     ?: return@launch fail(BackupErrorCode.TOO_LARGE)
-                val roomVersion = withContext(Dispatchers.IO) { bridge.currentRoomVersion() }
-                when (val header = SonareBackupFormat.inspect(bytes, roomVersion)) {
-                    is BackupOutcome.Fail -> _state.value = BackupUiState.Message(header.error.messageDe, true)
-                    is BackupOutcome.Ok -> {
-                        pendingBytes = bytes
-                        if (header.value.encrypted) {
-                            _state.value = BackupUiState.NeedsPassphrase()
-                        } else {
-                            openAndPreview(null)
-                        }
-                    }
+                inspectAndPreview(bytes, allowEncrypted = true)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                fail(BackupErrorCode.IO)
+            }
+        }
+    }
+
+    /** Reads the header of [bytes], then goes to the passphrase step or straight to the preview. */
+    private suspend fun inspectAndPreview(bytes: ByteArray, allowEncrypted: Boolean) {
+        val roomVersion = withContext(Dispatchers.IO) { bridge.currentRoomVersion() }
+        when (val header = SonareBackupFormat.inspect(bytes, roomVersion)) {
+            is BackupOutcome.Fail -> _state.value = BackupUiState.Message(header.error.messageDe, true)
+            is BackupOutcome.Ok -> {
+                if (header.value.encrypted && !allowEncrypted) return fail(BackupErrorCode.IO)
+                pendingBytes = bytes
+                if (header.value.encrypted) {
+                    _state.value = BackupUiState.NeedsPassphrase()
+                } else {
+                    openAndPreview(null)
                 }
+            }
+        }
+    }
+
+    // ---- auto snapshot restore (first launch after a reinstall) ---------------------------------
+
+    /** Sets [autoRestoreOffer]: an auto snapshot exists and the first-run flag says this install is new. */
+    fun checkAutoRestoreOffer() {
+        scope.launch {
+            _autoRestoreOffer.value = withContext(Dispatchers.IO) { AutoBackup.hasRestorableSnapshot(app) }
+        }
+    }
+
+    /** "Neu beginnen": hide the offer for this launch. The file is left alone. */
+    fun declineAutoRestore() {
+        _autoRestoreOffer.value = false
+    }
+
+    /** "Sicherung wiederherstellen": same preview and apply path as a picked file. */
+    fun acceptAutoRestore() {
+        if (_state.value is BackupUiState.Working) return
+        _autoRestoreOffer.value = false
+        clearPending()
+        _state.value = BackupUiState.Working("Datei wird gelesen …")
+        scope.launch {
+            try {
+                val bytes = withContext(Dispatchers.IO) { AutoBackup.file(app).takeIf { it.isFile }?.readBytes() }
+                    ?: return@launch fail(BackupErrorCode.IO)
+                inspectAndPreview(bytes, allowEncrypted = false)
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
@@ -242,6 +287,8 @@ class BackupController(
     /** Called after "Alle Lerndaten löschen": drop any half-finished import. The profile empties via its flow. */
     fun onLearnerDataDeleted() {
         clearPending()
+        // The learner asked for the data to be gone: the local snapshot must not resurrect it.
+        scope.launch(Dispatchers.IO) { AutoBackup.delete(app) }
         _state.value = BackupUiState.Idle
     }
 
