@@ -50,6 +50,18 @@ class HoerbuchScreenTest {
         }
     }
 
+    @Test fun retellOpensFromTheLibraryWithTheClipAndAnHonestStart() {
+        show(lib)
+        compose.onNodeWithTag("hoerbuch_retell_open").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("hoerbuch_retell").assertExists()
+        compose.onNodeWithTag("hoerbuch_retell_hint").assertExists()
+        compose.onNodeWithTag("hoerbuch_retell_play").assertExists()
+        // nothing said yet: no result, and the step can be skipped
+        compose.onNodeWithTag("hoerbuch_retell_result").assertDoesNotExist()
+        compose.onNodeWithTag("hoerbuch_retell_next").assertExists()
+    }
+
     @Test fun libraryListsTheClipUnderItsWork() {
         show(lib)
         compose.onNodeWithTag("hoerbuch_head").assertExists()

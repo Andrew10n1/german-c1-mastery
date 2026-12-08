@@ -190,6 +190,33 @@ def walk_hoerbuch(prefix):
             back_to_dock(); return
     else:
         fails.append('%s hoerbuch: Nachsprechen entry not found' % prefix)
+    # Nacherzählen (8 Dec 2026): opens with a clip to play; playing must work (recording needs a speech service the emulator lacks).
+    if tap(xml, ['Nacherzählen'], exact=True, ymin=300):
+        time.sleep(3)
+        xml_r = dump('%s_hb_retell' % prefix)
+        shot('%s_hb_retell' % prefix)
+        L('nacherzaehlen labels: ' + ' | '.join(l[:40] for l in labels(xml_r))[:500])
+        if not tap(xml_r, ['Ausschnitt anhören'], exact=True, ymin=300):
+            fails.append('%s nacherzaehlen: no "Ausschnitt anhören" control' % prefix)
+        else:
+            time.sleep(4)
+            xml_r = dump('%s_hb_retell_playing' % prefix)
+            if not any(l.strip() == 'Pause' for l in labels(xml_r)):
+                fails.append('%s nacherzaehlen: clip did not start (no Pause control)' % prefix)
+            else:
+                passes.append('%s nacherzaehlen clip plays' % prefix)
+        check('%s nacherzaehlen' % prefix)
+        sh('adb shell input keyevent 4', 20); time.sleep(2)
+        xml = dump('%s_hb_list3' % prefix)
+        if not any('Echte Stimmen' in l for l in labels(xml)):
+            notes.append('%s: back from Nacherzählen did not return to the Hörbuch library' % prefix)
+            back_to_dock(); return
+    else:
+        fails.append('%s hoerbuch: Nacherzählen entry not found' % prefix)
+    if not any('Niedermaier' in l for l in labels(xml)):
+        # The library header is taller since the Nacherzählen button: scroll once to reach the first clip row.
+        sh('adb shell input swipe 540 1700 540 1100 400', 20); time.sleep(2)
+        xml = dump('%s_hb_list4' % prefix)
     if not tap(xml, ['Niedermaier'], ymin=300):
         fails.append('%s hoerbuch: no clip row found' % prefix); return
     time.sleep(3)

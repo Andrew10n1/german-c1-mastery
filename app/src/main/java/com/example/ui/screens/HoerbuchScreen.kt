@@ -119,11 +119,12 @@ fun HoerbuchScreen(
     var selectedId by rememberSaveable { mutableStateOf(initialClipId) }
     var dictation by rememberSaveable { mutableStateOf(false) }
     var shadowing by rememberSaveable { mutableStateOf(false) }
+    var retelling by rememberSaveable { mutableStateOf(false) }
     val selected = lib?.clips?.firstOrNull { it.id == selectedId }
     val ac = SkillAccent.Hoeren
     // System back steps out of a clip / Diktat / Nachsprechen into the library before it leaves the screen.
-    androidx.activity.compose.BackHandler(enabled = selected != null || dictation || shadowing) {
-        if (selected != null) selectedId = null else { dictation = false; shadowing = false }
+    androidx.activity.compose.BackHandler(enabled = selected != null || dictation || shadowing || retelling) {
+        if (selected != null) selectedId = null else { dictation = false; shadowing = false; retelling = false }
     }
 
     Box(modifier.fillMaxSize().testTag("hoerbuch")) {
@@ -147,7 +148,8 @@ fun HoerbuchScreen(
                 }
                 selected == null && dictation -> HoerbuchDiktatScreen(onBack = { dictation = false }, library = lib, onMiss = onMiss)
                 selected == null && shadowing -> HoerbuchShadowingScreen(onBack = { shadowing = false }, library = lib, onPronunciationResult = onPronunciationResult)
-                selected == null -> HoerbuchLibraryView(lib, onBack, { selectedId = it.id }, { dictation = true }, { shadowing = true })
+                selected == null && retelling -> HoerbuchRetellScreen(onBack = { retelling = false }, library = lib)
+                selected == null -> HoerbuchLibraryView(lib, onBack, { selectedId = it.id }, { dictation = true }, { shadowing = true }, { retelling = true })
                 else -> androidx.compose.runtime.key(selected.id) {
                     HoerbuchPlayerView(
                         lib = lib,
@@ -177,7 +179,14 @@ internal fun workSummaryDe(clipCount: Int, totalSec: Double): String {
 }
 
 @Composable
-private fun HoerbuchLibraryView(lib: HoerbuchLibrary, onBack: () -> Unit, onOpen: (HoerbuchClip) -> Unit, onDictation: () -> Unit, onShadowing: () -> Unit) {
+private fun HoerbuchLibraryView(
+    lib: HoerbuchLibrary,
+    onBack: () -> Unit,
+    onOpen: (HoerbuchClip) -> Unit,
+    onDictation: () -> Unit,
+    onShadowing: () -> Unit,
+    onRetell: () -> Unit = {}
+) {
     val ac = SkillAccent.Hoeren
     var info by rememberSaveable { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 22.dp, vertical = 14.dp)) {
@@ -197,6 +206,8 @@ private fun HoerbuchLibraryView(lib: HoerbuchLibrary, onBack: () -> Unit, onOpen
                     ImmersiveButton("Nachsprechen", onShadowing, "hoerbuch_shadowing_open", Modifier.weight(1f), primary = false, accent = ac, icon = Icons.Rounded.Mic)
                     ImmersiveButton("Diktat", onDictation, "hoerbuch_diktat", Modifier.weight(1f), primary = false, accent = ac, icon = Icons.Rounded.EditNote)
                 }
+                Spacer(Modifier.height(10.dp))
+                ImmersiveButton("Nacherzählen", onRetell, "hoerbuch_retell_open", Modifier.fillMaxWidth(), primary = false, accent = ac, icon = Icons.Rounded.Mic)
                 Spacer(Modifier.height(6.dp))
             }
             lib.works.forEach { work ->
