@@ -118,8 +118,8 @@ fun StreakCalendarCard(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .clearAndSetSemantics { contentDescription = heuteWeekDescription(days) }
-                .testTag("fortschritt_rhythm_chart"),
+                .testTag("fortschritt_rhythm_chart")
+                .clearAndSetSemantics { contentDescription = heuteWeekDescription(days) },
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.Bottom
         ) {
