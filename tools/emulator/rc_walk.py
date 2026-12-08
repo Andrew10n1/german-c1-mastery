@@ -377,6 +377,17 @@ def walk_resource_open(prefix):
     L('reader labels: ' + ' | '.join(l[:40] for l in labs)[:600])
     has_action = any(('Original' in l) or ('Erneut versuchen' in l) for l in labs)
     has_body = any(len(l) > 200 for l in labs)
+    # 8 Dec 2026: a magazine/visual item embeds the web article first and keeps 'Original öffnen (extern)'
+    # below the fold. Scroll the reader (up to 3 swipes) before judging that it offers nothing.
+    for swipe in range(3):
+        if has_action or has_body:
+            break
+        sh('adb shell input swipe 540 1900 540 700 400', 20); time.sleep(3)
+        xml = dump(prefix + '_res_reader_s%d' % swipe)
+        labs = labels(xml)
+        L('reader labels after swipe %d: ' % (swipe + 1) + ' | '.join(l[:40] for l in labs)[:400])
+        has_action = any(('Original' in l) or ('Erneut versuchen' in l) for l in labs)
+        has_body = any(len(l) > 200 for l in labs)
     if not has_action and not has_body:
         # 7 Dec 2026: include what was on screen, so a red run is diagnosable from the verdict alone.
         fails.append(prefix + ': resource open shows neither article body nor an open-original action; labels: ' + ' | '.join(l[:50] for l in labs)[:600])
