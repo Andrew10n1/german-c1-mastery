@@ -97,7 +97,9 @@ object StintSequenceOptimizer {
         // curated anchor mapping provides one. Keyed by unit id.
         anchorWritingPrompts: Map<String, String> = emptyMap(),
         // Real media (8 Dec 2026): a publisher video offered next to the listening beat; null offline or off-day.
-        realVideo: RealVideoAttachment? = null
+        realVideo: RealVideoAttachment? = null,
+        // Text of the day (8 Dec 2026): attached to one existing beat as a nullable field; null leaves the plan untouched.
+        realText: RealTextAttachment? = null
     ): OptimizedStintPlan {
         // Content trust gating: untrusted provenance never reaches the selection path.
         val trust = ContentTrustGate.gate(readingPassages, authenticListeningMissions)
@@ -1206,7 +1208,10 @@ object StintSequenceOptimizer {
         // The ordered queue and the available-candidates list are stamped
         // alike, so a visual beat that loses the top-N cut is still
         // visible to the UI as an available activity.
-        val stampedBeats = withCoachSkill.map { it.copy(visualSupport = visualSupportFor(it)) }
+        val textBeatIndex = chooseTextBeatIndex(withCoachSkill, realText != null)
+        val stampedBeats = withCoachSkill.mapIndexed { i, beat ->
+            beat.copy(visualSupport = visualSupportFor(beat), realText = if (i == textBeatIndex) realText else beat.realText)
+        }
         val stampedAvailable = tunedCandidates.map { it.copy(visualSupport = visualSupportFor(it)) }
         return OptimizedStintPlan(
             orderedBeats = stampedBeats,
@@ -1218,6 +1223,18 @@ object StintSequenceOptimizer {
             anchorId = stampedBeats.firstNotNullOfOrNull { it.sessionAnchorId },
             sourceLinkedBeatIds = stampedBeats.filter { it.sourceLinkedAnchorId != null }.map { it.id }.toSet()
         )
+    }
+
+    /**
+     * Which beat carries the "Text des Tages" card (8 Dec 2026): the reading beat, else the first media beat, else the first
+     * beat; -1 when there is no text today or no beat. No beat is added, removed or reordered.
+     */
+    fun chooseTextBeatIndex(beats: List<DailySessionBeat>, hasText: Boolean): Int {
+        if (!hasText || beats.isEmpty()) return -1
+        val reading = beats.indexOfFirst { it.readingPassage != null }
+        if (reading >= 0) return reading
+        val media = beats.indexOfFirst { it.beatType == DailyBeatType.NATIVE_MEDIA_IMMERSION }
+        return if (media >= 0) media else 0
     }
 
     fun resolveGoalMinutes(requestedMinutes: Int, coachDeltaMinutes: Int): Int =

@@ -98,7 +98,11 @@ fun ArticleExercisesSection(
     }
     val effectiveKinds = kinds ?: autoKinds
     val exercises = remember(paragraphs, ranks, seedKey, effectiveKinds) {
-        val list = ArticleExerciseExtractor.extract(paragraphs, ranks, effectiveKinds, max = 5, seed = seedKey.hashCode().toLong())
+        // Items the learner flagged "Unklar" are not offered again (8 Dec 2026); ask for a few more so the round stays full.
+        val headroom = minOf(com.example.domain.engine.ExerciseFeedbackStore.flaggedCount(), 10)
+        val list = ArticleExerciseExtractor.extract(paragraphs, ranks, effectiveKinds, max = 5 + headroom, seed = seedKey.hashCode().toLong())
+            .filterNot { com.example.domain.engine.ExerciseFeedbackStore.isFlagged(it.id) }
+            .take(5)
         val g = list.indexOfFirst { it.kind == ArticleExerciseKind.GAP }
         if (g > 0) listOf(list[g]) + list.filterIndexed { i, _ -> i != g } else list
     }
@@ -222,6 +226,7 @@ fun ArticleExercisesSection(
         }
         if (answered) {
             Text(e.sentence, fontSize = 15.sp, color = contentColor, modifier = Modifier.testTag("article_exercise_solution"))
+            ExerciseFeedbackRow(itemId = e.id, band = articleBand, contentColor = contentColor)
             AppButton(
                 text = if (index + 1 < exercises.size) "Weiter" else "Fertig",
                 onClick = { index++ }, tag = "article_exercise_next"

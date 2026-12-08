@@ -1,0 +1,25 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.example.audio" >
+4
+5    <uses-sdk android:minSdkVersion="24" />
+5-->INJECTED
+5-->INJECTED
+6
+7    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+7-->/opt/batch4/audio-app/src/main/AndroidManifest.xml:2:5-71
+7-->/opt/batch4/audio-app/src/main/AndroidManifest.xml:2:22-68
+8    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+8-->/opt/batch4/audio-app/src/main/AndroidManifest.xml:3:5-80
+8-->/opt/batch4/audio-app/src/main/AndroidManifest.xml:3:22-77
+9    <uses-permission android:name="android.permission.INTERNET" />
+9-->/opt/batch4/audio-app/src/main/AndroidManifest.xml:4:5-67
+9-->/opt/batch4/audio-app/src/main/AndroidManifest.xml:4:22-64
+10    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+10-->/opt/batch4/audio-app/src/main/AndroidManifest.xml:5:5-79
+10-->/opt/batch4/audio-app/src/main/AndroidManifest.xml:5:22-76
+11    <uses-permission android:name="android.permission.VIBRATE" />
+11-->/opt/batch4/audio-app/src/main/AndroidManifest.xml:6:5-66
+11-->/opt/batch4/audio-app/src/main/AndroidManifest.xml:6:22-63
+12
+13</manifest>

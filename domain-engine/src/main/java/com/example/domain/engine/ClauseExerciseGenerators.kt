@@ -23,7 +23,7 @@ import kotlin.random.Random
  *   prepositions of the OTHER case, so exactly one option is grammatical with the article that follows. Two-way prepositions (in, an,
  *   auf, ...) are never used. This trains case government, not meaning.
  */
-internal object ClauseExerciseGenerators {
+object ClauseExerciseGenerators {
     private val WORD = Regex("[\\p{L}ÄÖÜäöüß]+")
     private const val GAP = "_____"
     private const val MIN_WORDS = 8
@@ -32,10 +32,10 @@ internal object ClauseExerciseGenerators {
     /** Raise to 4 only if interchangeable middle chunks are handled; see class comment. */
     const val MAX_CHUNKS = 3
 
-    internal enum class Syntax { SUBORDINATOR, ADVERB }
-    internal data class Connector(val word: String, val syntax: Syntax, val cls: String)
+    enum class Syntax { SUBORDINATOR, ADVERB }
+    data class Connector(val word: String, val syntax: Syntax, val cls: String)
 
-    internal val CONNECTORS: List<Connector> = listOf(
+    val CONNECTORS: List<Connector> = listOf(
         Connector("obwohl", Syntax.SUBORDINATOR, "concession"), Connector("obgleich", Syntax.SUBORDINATOR, "concession"),
         Connector("weil", Syntax.SUBORDINATOR, "reason"), Connector("sodass", Syntax.SUBORDINATOR, "reason"),
         Connector("damit", Syntax.SUBORDINATOR, "reason"),
@@ -141,7 +141,7 @@ internal object ClauseExerciseGenerators {
     }
 
     /** Splits [s] after each comma into chunks, or null when the sentence is not a safe word-order candidate. */
-    internal fun chunksOf(s: String): List<String>? {
+    fun chunksOf(s: String): List<String>? {
         if (!usable(s)) return null
         if (s.any { it in "\"“”„»«()[]:;–—-‚‘’'" }) return null
         val chunks = s.split(Regex("(?<=,)\\s+")).map { it.trim() }

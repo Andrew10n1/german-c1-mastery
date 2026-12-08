@@ -1,0 +1,7 @@
+R_DEF: Internal format may change without notice
+local
+drawable ctx_hero_studio
+drawable img_coaching_pitch
+drawable img_powertrain_cockpit
+drawable img_visual_kasse_alltag
+drawable img_visual_swabia_roundtable

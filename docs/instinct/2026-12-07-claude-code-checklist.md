@@ -28,7 +28,7 @@ warnings, errors only StreamingAsrService.kt:432), RC smoke #66 verdict. Then: `
 - DONE: Originaltexte — 9 non-Wikipedia reading texts with source + licence, tap-a-word, genre filter.
 - WRITTEN (branch, ungated): Originaltexte reading comfort (text size, "gelesen" state; cleared with all learner data,
   kept out of backup).
-- Open, owner decisions: ASR transcripts for podcasts without published text (Forschergeist, Uni Innsbruck, Logbuch),
+- Open, owner decisions: ASR transcripts for podcasts without published text (Forschergeist, Logbuch; Uni Innsbruck dropped 8 Dec),
   share-alike sources, Bundestag Mediathek terms (reports podcast-sources.md / reading-sources.md).
 - TODO: link/embed cards for Tier-2 sources. Hören üben (Spoken-Wikipedia audio, model-drafted questions labelled
   "modellgeschätzt"): owner approved on 7 Dec on condition that the label stays. Revised and extended to 364 questions over
@@ -187,3 +187,55 @@ Unverified, with what would verify each:
    Whether the first-launch race matters (session built before the warm-up finishes, so day-one has no video) is unobserved.
 6. Whether the video counts as listening evidence: it does not (no comprehension check); the audio mission's probes are unchanged.
 7. Wikimedia/Commons catalogue videos and ZDF embed pages are not in this pool (direct feed MP4s only).
+
+## 8 Dec 2026: Text des Tages + exercise feedback (branch `claude/daily-intake-feedback`), UNVERIFIED list
+
+What was built (written, nothing compiled or run): (a) `LiveTextPool` (domain-engine) holds real texts from LOCAL data only: the newest 60
+cached Entdecken articles (`cached_article_bodies`) and the bundled Originaltexte, filled by `MainViewModel.warmLiveTextPool()`; if the learner is
+calibrated (`LevelCalibration.comfortBand`) the nearest estimator bands come first, otherwise any text. `DiagnosticController` passes
+`LiveTextPool.attachmentFor(todayEpochDay)` to `buildOptimalStint(realText = ...)`, which stamps it on ONE existing beat (reading beat, else first
+media beat, else first beat; `StintSequenceOptimizer.chooseTextBeatIndex`). No new `DailyBeatType`, no beat added or reordered; `DailySessionBeat.realText`
+is nullable. `VisualSessionBeat` renders a collapsed "TEXT DES TAGES" card (`session_real_text*`, title + "Quelle: ..." + "Niveau (Schätzung)"); a tap
+opens 3 gap exercises. Empty pool / no ranks / all items flagged: no card, session unchanged.
+(b) The seam: `fun interface SessionExercisePicker { fun pick(text: String, max: Int): List<ArticleExercise> }` (domain-engine,
+`SessionExercisePicker.kt`); default = `DefaultSessionExercisePicker(ranks)` which calls `ArticleExerciseExtractor.gapExercises(paragraphs, ranks, max, seed)`
+(the base has no `extract(text)`; `gapExercises` is the existing entry point). The card takes an optional `picker` parameter; `LiveTextPool.exercisesFor(text, picker, max)`
+is the only caller and drops flagged ids.
+(c) Feedback: `ExerciseFeedbackRow` (tags `exercise_feedback`, `exercise_feedback_easy|fit|hard|unclear`, `_label`, `_done`) under the solution sentence in
+`ArticleExercisesSection` (articles, Originaltexte, podcast transcripts) and in the session card, above "Weiter". Stored by `ExerciseFeedbackPrefs`
+(file `sonare_exercise_feedback`: tallies per band + flagged ids, FIFO 500). EASY adds one correct and HARD one incorrect answer to `LevelCalibrationStore`
+for the text's band; FIT/UNCLEAR do not. UNCLEAR flags the item id; `ExerciseFeedbackStore.isFlagged(id)` (domain-engine, in-memory, pure) is loaded at startup.
+`ArticleExercisesSection` now asks the extractor for 5 + flagged headroom, filters flagged ids and takes 5.
+(d) Backup decision: the file is NOT in the snapshot scope (`BackupScope.SHARED_PREFS`): it is a derived calibration signal like `sonare_level_calibration`, and
+`BackupPayload` requires every SHARED_PREFS entry, so adding one would make existing snapshots unrestorable without a schema bump. It is excluded in
+`backup_rules.xml` and both `data_extraction_rules.xml` sections, and "Alle Lerndaten löschen" now clears it and `sonare_level_calibration` (the latter was not cleared before).
+
+Unverified, with what would verify each:
+1. Compiles: `./gradlew :app:compilePersonalDebugKotlin`. Risks: `return@runCatching` inside the suspend `warmLiveTextPool`; `text.band!!` smart cast in `SessionTextOfDay.kt`;
+   `AppButton(modifier = Modifier.weight(1f))` inside a `Row` with default `fullWidth`; `viewModel(viewModelStoreOwner = it)` in the beat renderer (same pattern as `TranscriptQuestionsSection`);
+   `StintSequenceOptimizer.chooseTextBeatIndex` placed inside the `object`; `LiveTextPool` using `LevelCalibration.orderByFit` generics.
+2. Unit: `:app:testPersonalDebugUnitTest --tests 'com.example.ExerciseFeedbackTest' --tests 'com.example.data.resource.LiveTextPoolTest' --tests 'com.example.ui.screens.ExerciseFeedbackPrefsTest'`
+   and the existing `LevelCalibrationTest`, `LearnerDataBackupTest`, `BackupScopeDriftTest`.
+3. No optimizer-level test that `buildOptimalStint(realText = X)` stamps X on exactly one beat (fixtures too heavy blind); only the index choice is tested.
+4. Emulator, online with at least one cached article (open one in Entdecken first) or any day (Originaltexte are bundled): Heute > session shows the collapsed card on the reading beat;
+   "N Übungen zum Text" opens it; answer, feedback row appears, one tap gives "Danke, gemerkt.", "Weiter" still works. First-launch race: the pool is filled after startup, so a plan built
+   before the warm-up has no card until it is rebuilt.
+5. `rc_walk.py` not run and not changed. Its exercise walk now sees the feedback row between the solution and "Weiter" (labels "Passend"/"Unklar" are single words but only appear after answering);
+   the walk already scrolls to find Weiter/Fertig. The card's own "Weiter" is only on screen after the toggle is opened, which the walk never does.
+6. Layout of four weighted tertiary buttons on a 360 dp screen ("Zu schwer" may wrap); feedback row on the dark Originaltexte surface (contentColor White).
+7. `ArticleExercisesSection.kt` is likely also edited by the `claude/exercise-types` branch: expect a small merge conflict at the `exercises` remember block and above the "Weiter" button.
+8. Whether the nudge is statistically sensible (one tap = one extra answer) is a prior, not fitted; the calibration needs 15 answers before any hint shows.
+
+## 8 Dec 2026: rule-made exercise kinds (branch `claude/exercise-types`), UNVERIFIED list
+
+Built: `ArticleExerciseKind` {GAP, CONNECTOR, WORD_ORDER, PREPOSITION}; `ArticleExerciseExtractor.extract(paragraphs|text, ranks, kinds, max, seed)` (gapExercises unchanged);
+`ClauseExerciseGenerators` (closed lists and ambiguity rules documented in its header); `ExerciseTypeSelector.pick(...)`; tap-the-chunks UI with undo in
+`ArticleExercisesSection`; `DefaultSessionExercisePicker(ranks, kinds)` so "Text des Tages" gets the picked choice kinds (WORD_ORDER is not rendered there);
+per-kind accuracy store `sonare_exercise_kind_stats` (not in the backup include list, so never backed up). No exam, no AI text, nothing generated.
+Ran: `:app:compileDebugKotlin`, `:app:compileDebugUnitTestKotlin` (green); `ArticleExerciseKindsTest`, `ExerciseTypeSelectorTest`, `ArticleExerciseExtractorTest` via JUnitCore (20 pass).
+Unverified:
+1. Robolectric tests (`ArticleExercisesSectionTest` incl. the new word-order test, `LesetexteReaderTest`, `LiveTextPoolTest`, `SessionTextOfDay` tests): Maven 429 on robolectric nativeruntime; run `:app:testDebugUnitTest --tests '*ArticleExercisesSectionTest'`.
+2. Emulator: exercise 1 is kept a gap exercise on purpose (rc_walk expects "_____" and "Übung 1 von"); a word-order item appears from item 2 only when the Fehler-Journal holds WORD_ORDER errors. rc_walk has not been run.
+3. German quality of generated items is unreviewed: connector distractors (same syntax, other class) can still allow a second reading; preposition items test case government only (distractors are the other case); word-order accepts only the original order and uses 2-3 chunks (4 rejected on purpose).
+4. Journal mapping is an assumption: GRAMMAR -> CONNECTOR, CASE_ENDING/GENDER_ARTICLE -> PREPOSITION; wrong answers now journal under `exercise.mistakeCategory` (GRAMMAR / CASE_ENDING / WORD_ORDER / WORD_CHOICE) at the three MainActivity sites and in the session card.
+5. Kind selection is read once, asynchronously, before "Übungen starten"; whether it lands before a fast tap on a real device is unobserved.

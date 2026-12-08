@@ -312,7 +312,22 @@ data class DailySessionBeat(
      * Real publisher video attached to a listening beat (8 Dec 2026). Null = no video today (offline, empty
      * pool, or not a listening day). Never changes beat count, order or id.
      */
-    val realVideo: RealVideoAttachment? = null
+    val realVideo: RealVideoAttachment? = null,
+    /**
+     * Real text of the day (8 Dec 2026), offered as a collapsed "Text des Tages" card with a few exercises. Null = none today
+     * (nothing cached, nothing fitting). Never changes beat count, order or id.
+     */
+    val realText: RealTextAttachment? = null
+)
+
+/** A real text (cached article or Originaltext) for the daily card; credit is always shown, [band] is the "Schätzung" or null. */
+data class RealTextAttachment(
+    val id: String,
+    val title: String,
+    val sourceName: String,
+    val sourceUrl: String,
+    val text: String,
+    val band: TextLevelEstimator.Band? = null
 )
 
 /** A publisher video file (permitted direct media only) offered next to a listening beat; credit is always shown. */

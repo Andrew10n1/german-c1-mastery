@@ -1,0 +1,16 @@
+-- Merging decision tree log ---
+manifest
+ADDED from /opt/batch4/ai-api/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest11787345997087587428.xml:2:13-83
+INJECTED from /opt/batch4/ai-api/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest11787345997087587428.xml:2:13-83
+	package
+		INJECTED from /opt/batch4/ai-api/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest11787345997087587428.xml
+	xmlns:android
+		ADDED from /opt/batch4/ai-api/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest11787345997087587428.xml:2:23-81
+uses-sdk
+INJECTED from /opt/batch4/ai-api/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest11787345997087587428.xml reason: use-sdk injection requested
+INJECTED from /opt/batch4/ai-api/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest11787345997087587428.xml
+INJECTED from /opt/batch4/ai-api/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest11787345997087587428.xml
+	android:targetSdkVersion
+		INJECTED from /opt/batch4/ai-api/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest11787345997087587428.xml
+	android:minSdkVersion
+		INJECTED from /opt/batch4/ai-api/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest11787345997087587428.xml

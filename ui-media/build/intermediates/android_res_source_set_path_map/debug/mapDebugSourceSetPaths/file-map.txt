@@ -1,0 +1,8 @@
+com.example.uimedia.ui-media-pngs-0 /home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/ui-media/build/generated/res/pngs/debug
+com.example.uimedia.ui-media-updated_navigation_xml-1 /home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/ui-media/build/generated/updated_navigation_xml/debug
+com.example.uimedia.ui-media-mergeDebugResources-2 /home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/ui-media/build/intermediates/incremental/debug/mergeDebugResources/merged.dir
+com.example.uimedia.ui-media-mergeDebugResources-3 /home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/ui-media/build/intermediates/incremental/debug/mergeDebugResources/stripped.dir
+com.example.uimedia.ui-media-debug-4 /home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/ui-media/build/intermediates/merged_res/debug/mergeDebugResources
+com.example.uimedia.ui-media-debug-5 /home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/ui-media/build/intermediates/packaged_res/debug/packageDebugResources
+com.example.uimedia.ui-media-debug-6 /home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/ui-media/src/debug/res
+com.example.uimedia.ui-media-main-7 /home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/ui-media/src/main/res

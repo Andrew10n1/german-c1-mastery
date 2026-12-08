@@ -1,0 +1,8 @@
+com.example.domain.engine.domain-engine-pngs-0 /home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/domain-engine/build/generated/res/pngs/debug
+com.example.domain.engine.domain-engine-updated_navigation_xml-1 /home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/domain-engine/build/generated/updated_navigation_xml/debug
+com.example.domain.engine.domain-engine-mergeDebugResources-2 /home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/domain-engine/build/intermediates/incremental/debug/mergeDebugResources/merged.dir
+com.example.domain.engine.domain-engine-mergeDebugResources-3 /home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/domain-engine/build/intermediates/incremental/debug/mergeDebugResources/stripped.dir
+com.example.domain.engine.domain-engine-debug-4 /home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/domain-engine/build/intermediates/merged_res/debug/mergeDebugResources
+com.example.domain.engine.domain-engine-debug-5 /home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/domain-engine/build/intermediates/packaged_res/debug/packageDebugResources
+com.example.domain.engine.domain-engine-debug-6 /home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/domain-engine/src/debug/res
+com.example.domain.engine.domain-engine-main-7 /home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/domain-engine/src/main/res

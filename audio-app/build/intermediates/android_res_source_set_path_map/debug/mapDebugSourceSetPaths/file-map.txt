@@ -1,0 +1,8 @@
+com.example.audio.audio-app-pngs-0 /home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/audio-app/build/generated/res/pngs/debug
+com.example.audio.audio-app-updated_navigation_xml-1 /home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/audio-app/build/generated/updated_navigation_xml/debug
+com.example.audio.audio-app-mergeDebugResources-2 /home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/audio-app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir
+com.example.audio.audio-app-mergeDebugResources-3 /home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/audio-app/build/intermediates/incremental/debug/mergeDebugResources/stripped.dir
+com.example.audio.audio-app-debug-4 /home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/audio-app/build/intermediates/merged_res/debug/mergeDebugResources
+com.example.audio.audio-app-debug-5 /home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/audio-app/build/intermediates/packaged_res/debug/packageDebugResources
+com.example.audio.audio-app-debug-6 /home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/audio-app/src/debug/res
+com.example.audio.audio-app-main-7 /home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/audio-app/src/main/res

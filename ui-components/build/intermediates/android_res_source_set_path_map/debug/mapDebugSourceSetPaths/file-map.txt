@@ -1,0 +1,8 @@
+com.example.uicomponents.ui-components-pngs-0 /home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/ui-components/build/generated/res/pngs/debug
+com.example.uicomponents.ui-components-updated_navigation_xml-1 /home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/ui-components/build/generated/updated_navigation_xml/debug
+com.example.uicomponents.ui-components-mergeDebugResources-2 /home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/ui-components/build/intermediates/incremental/debug/mergeDebugResources/merged.dir
+com.example.uicomponents.ui-components-mergeDebugResources-3 /home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/ui-components/build/intermediates/incremental/debug/mergeDebugResources/stripped.dir
+com.example.uicomponents.ui-components-debug-4 /home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/ui-components/build/intermediates/merged_res/debug/mergeDebugResources
+com.example.uicomponents.ui-components-debug-5 /home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/ui-components/build/intermediates/packaged_res/debug/packageDebugResources
+com.example.uicomponents.ui-components-debug-6 /home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/ui-components/src/debug/res
+com.example.uicomponents.ui-components-main-7 /home/user/german-c1-mastery/.claude/worktrees/agent-a3d12a6a14367da0a/ui-components/src/main/res

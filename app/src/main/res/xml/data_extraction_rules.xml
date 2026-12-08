@@ -1,46 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <data-extraction-rules>
-    <!-- 8 Dec 2026: only filesDir/backup/sonare-auto.json is included in cloud backup and device transfer (see backup_rules.xml). -->
-    <!-- Bug-scan fix E-P2-9 (29 Nov 2026): see backup_rules.xml — DataStore
-         prefs are excluded for a clean-slate restore (same decision). -->
+    <!-- 8 Dec 2026: only filesDir/backup/sonare-auto.json is carried by cloud backup and device transfer (see
+         backup_rules.xml). Everything else, including the Gemini key and recordings, is excluded by omission. -->
     <cloud-backup>
         <include domain="file" path="backup/sonare-auto.json" />
-        <exclude domain="database" path="." />
-        <exclude domain="file" path="speaking-recordings/" />
-        <exclude domain="file" path="crash-reports/" />
-        <exclude domain="file" path="funnel-events.jsonl" />
-        <exclude domain="file" path="podcast-local-asr/" />
-    <exclude domain="file" path="datastore/" />
-        <exclude domain="sharedpref" path="german_c1_content_preferences.xml" />
-        <exclude domain="sharedpref" path="gemini_credentials.xml" />
-        <exclude domain="file" path="fsrs/" />
-        <exclude domain="file" path="diagnostics/" />
-        <exclude domain="sharedpref" path="flashcards_v1.xml" />
-        <exclude domain="sharedpref" path="sonare_library.xml" />
-        <exclude domain="sharedpref" path="sonare_level_calibration.xml" />
-        <exclude domain="sharedpref" path="sonare_exercise_kind_stats.xml" />
-        <exclude domain="sharedpref" path="sonare_reading_state.xml" />
-        <exclude domain="sharedpref" path="sonare_first_run.xml" />
-        <exclude domain="sharedpref" path="vocab_srs_rollout.xml" />
     </cloud-backup>
     <device-transfer>
         <include domain="file" path="backup/sonare-auto.json" />
-        <exclude domain="database" path="." />
-        <exclude domain="file" path="speaking-recordings/" />
-        <exclude domain="file" path="crash-reports/" />
-        <exclude domain="file" path="funnel-events.jsonl" />
-        <exclude domain="file" path="podcast-local-asr/" />
-    <exclude domain="file" path="datastore/" />
-        <exclude domain="sharedpref" path="german_c1_content_preferences.xml" />
-        <exclude domain="sharedpref" path="gemini_credentials.xml" />
-        <exclude domain="file" path="fsrs/" />
-        <exclude domain="file" path="diagnostics/" />
-        <exclude domain="sharedpref" path="flashcards_v1.xml" />
-        <exclude domain="sharedpref" path="sonare_library.xml" />
-        <exclude domain="sharedpref" path="sonare_level_calibration.xml" />
-        <exclude domain="sharedpref" path="sonare_exercise_kind_stats.xml" />
-        <exclude domain="sharedpref" path="sonare_reading_state.xml" />
-        <exclude domain="sharedpref" path="sonare_first_run.xml" />
-        <exclude domain="sharedpref" path="vocab_srs_rollout.xml" />
     </device-transfer>
 </data-extraction-rules>
