@@ -696,6 +696,7 @@ private fun PodChip(text: String, strong: Boolean, tag: String) {
             .background(if (strong) SbeColors.AccentWash else SbeColors.Surface2)
             .border(BorderStroke(1.dp, if (strong) SbeColors.Accent.copy(alpha = 0.5f) else SbeColors.Hairline), shape)
             .padding(horizontal = 10.dp, vertical = 4.dp)
+            .semantics(mergeDescendants = true) {}
             .testTag(tag),
         contentAlignment = Alignment.Center
     ) {
