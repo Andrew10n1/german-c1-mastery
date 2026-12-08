@@ -120,13 +120,13 @@ class PodcastsPreviewShotTest : BeatShotTestBase() {
         shot("preview_podcasts_detail_video_link")
     }
 
-    /** Unverified publisher page: no licence claimed, chip says so. */
+    /** Playable Commons video (Planet Wissen): in-app player, licence chip and attribution. */
     @Test
-    fun podcastsNeedsVerificationDetail() {
+    fun podcastsPlayableVideoDetail() {
         compose.setContent {
             GermanC1Theme {
                 PodcastsScreen(
-                    onBack = {}, catalogue = shipped(), initialEntryId = "uibk_zeit_fuer_wissenschaft",
+                    onBack = {}, catalogue = shipped(), initialEntryId = "cv_der_kalte_krieg_planet_wissen",
                     online = true, asrAvailable = true
                 )
             }

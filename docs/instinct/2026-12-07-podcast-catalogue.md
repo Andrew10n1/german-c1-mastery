@@ -77,3 +77,15 @@ terms was read.
   memory-hungry. The screen says so before the learner starts.
 - The Commons `.opus` / `.oga` files (Ogg Opus/Vorbis) and archive.org Ogg Vorbis files need to play on API 24
   (Opus in Ogg is supported from API 21); not device-tested.
+
+## 8 Dec 2026 update: playable Commons videos, link-only cards replaced
+
+- The five unchecked link cards (uibk, bundestag, ccc, tagesschau, lnp_aktuell) are removed. Their hosts were not reachable from the
+  build sandbox, so no licence could be read; the owner asked for resources the app can play instead.
+- `scripts/add_commons_video_entries.py` adds 25 German videos from Wikimedia Commons (Planet Wissen x10 CC BY-SA 4.0, BR Faust and
+  drama analysis x3 CC BY 3.0, explainers x12 CC BY 3.0/4.0). Licence, size, duration and author come from the Commons API.
+  Not listened to; level notes are format-based estimates ("Einschätzung").
+- New optional field `videoUrl` (https://upload.wikimedia.org only, verified video entries only). With it the detail screen plays the
+  file in `VideoLearningPlayer`; `upload.wikimedia.org` joins `VideoSourcePolicy` direct-media hosts (the `.webm` extension rule still
+  applies). Without it the entry stays a link card. The six earlier Commons videos (Meine Wende x5, Terra X) now play too.
+- Unverified on a device: WebM decoding on API 24 and large-file seeking. Check with the emulator before calling it done.

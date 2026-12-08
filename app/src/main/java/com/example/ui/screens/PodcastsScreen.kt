@@ -231,7 +231,7 @@ internal fun podcastChips(entry: PodcastCatalogueEntry): PodcastChips = PodcastC
     transcript = entry.transcript.chipDe,
     access = when (entry.mediaKind) {
         PodcastMediaKind.AUDIO -> null
-        PodcastMediaKind.VIDEO_FILE -> "Video, nur Link"
+        PodcastMediaKind.VIDEO_FILE -> if (entry.isPlayableVideo) "Video in der App" else "Video, nur Link"
         PodcastMediaKind.PAGE -> "Nur Link"
     }
 )
@@ -473,6 +473,18 @@ private fun PodcastDetail(
                 if (podcastCanOfferAsr(entry) && !showTranscript.value) {
                     TranscriptActionCard(entry, asrAvailable, online, onStart = { showTranscript.request() })
                 }
+            } else if (entry.isPlayableVideo) {
+                if (!online) {
+                    OfflineNotice("Zum Abspielen brauchst du eine Internetverbindung.", tag = "podcast_detail_offline")
+                }
+                com.example.ui.components.VideoLearningPlayer(
+                    resourceUrl = entry.pageUrl,
+                    title = entry.title,
+                    directVideoUrl = entry.videoUrl,
+                    showSourcePill = false,
+                    showOpenLink = false,
+                    modifier = Modifier.fillMaxWidth().testTag("podcast_video_player")
+                )
             } else {
                 LinkOnlyCard(entry, onOpenPage = { uri.openSafely(entry.pageUrl) })
             }

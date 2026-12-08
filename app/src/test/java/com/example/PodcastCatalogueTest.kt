@@ -215,7 +215,7 @@ class PodcastCatalogueTest {
                     assertTrue("${e.id} licence url", e.licenseUrl!!.startsWith("https://creativecommons.org/"))
                     assertTrue("${e.id} attribution names the licence", e.attributionDe.contains(e.licenseName!!))
                     assertTrue("${e.id} attribution names a source", e.attributionDe.contains("Quelle"))
-                    assertTrue("${e.id} verification evidence", e.verificationNoteDe.isNotBlank() && e.verifiedOn == "2026-12-07")
+                    assertTrue("${e.id} verification evidence", e.verificationNoteDe.isNotBlank() && e.verifiedOn in setOf("2026-12-07", "2026-12-08"))
                     assertTrue("${e.id} difficulty note", e.levelNoteDe.contains("Einschätzung"))
                 }
                 PodcastVerification.NEEDS_VERIFICATION -> {
@@ -250,12 +250,19 @@ class PodcastCatalogueTest {
         }
     }
 
-    @Test fun carriesTheLinkOnlyCardsTheOwnerNamedAndTheVerifiedShows() {
+    @Test fun carriesTheVerifiedShowsAndPlayableCommonsVideos() {
         val c = asset()
-        val linkShows = c.entries.filter { !it.isVerified }.map { it.showId }.toSet()
-        assertTrue(linkShows.containsAll(setOf("uibk_zfw", "bundestag", "ccc", "tagesschau")))
+        assertTrue("no unchecked link card is left", c.entries.all { it.isVerified })
+        val playable = c.entries.filter { it.isPlayableVideo }
+        assertTrue("many playable videos", playable.size >= 25)
+        playable.forEach { e ->
+            assertTrue("${e.id} video host", java.net.URI(e.videoUrl!!).host == "upload.wikimedia.org")
+            assertTrue("${e.id} is a webm file", e.videoUrl!!.endsWith(".webm"))
+            assertTrue("${e.id} has a duration", (e.durationSec ?: 0) > 0)
+            assertTrue("${e.id} stays inside the playback policy", com.example.domain.engine.VideoSourcePolicy.isPermittedDirectMedia(e.videoUrl))
+        }
         val verifiedShows = c.entries.filter { it.isVerified }.map { it.showId }.toSet()
-        assertTrue(verifiedShows.containsAll(setOf("forschergeist", "lnp", "meine_wende", "terra_x")))
+        assertTrue(verifiedShows.containsAll(setOf("forschergeist", "lnp", "meine_wende", "terra_x", "planet_wissen", "br_lernen", "erklaer")))
         assertTrue(c.entries.count { it.showId == "forschergeist" && it.isStreamable } >= 6)
     }
 
@@ -267,7 +274,6 @@ class PodcastCatalogueTest {
         c.entries.filter { it.showId == "lnp" && it.isVerified }.forEach {
             assertTrue("${it.id} political warning", it.warningDe!!.contains("Politische"))
         }
-        assertTrue(c.entry("bundestag_mediathek")!!.warningDe!!.contains("Politische"))
     }
 
     @Test fun shippedTextHasNoMachineAuthoredLearnerContentMarkers() {

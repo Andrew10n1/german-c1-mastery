@@ -87,8 +87,11 @@ data class PodcastCatalogueEntry(
     /** Honest register note; the UI labels it "modellgeschätzt". */
     val levelNoteDe: String,
     /** Personality-rights / political-content warning, null when none applies. */
-    val warningDe: String?
+    val warningDe: String?,
+    /** Direct https file URL of a verified [PodcastMediaKind.VIDEO_FILE]; null keeps the entry link-only. */
+    val videoUrl: String? = null
 ) {
+    val isPlayableVideo: Boolean get() = mediaKind == PodcastMediaKind.VIDEO_FILE && videoUrl != null
     val isVerified: Boolean get() = verification == PodcastVerification.VERIFIED
     val isStreamable: Boolean get() = mediaKind == PodcastMediaKind.AUDIO && audioUrl != null
 
@@ -212,6 +215,7 @@ object PodcastCatalogueLoader {
         val attribution = o.optString("attributionDe").trim()
         val note = o.optString("verificationNoteDe").trim()
         val level = o.optString("levelNoteDe").trim()
+        val videoUrl = o.optNonBlank("videoUrl")
         val transcriptUrl = o.optNonBlank("transcriptUrl")
         val transcriptMime = o.optNonBlank("transcriptMimeType")
 
@@ -239,8 +243,11 @@ object PodcastCatalogueLoader {
                 require(audioUrl != null && audioUrl.startsWith("https://")) { "audio entry needs an https audioUrl" }
                 require(verification == PodcastVerification.VERIFIED) { "only verified entries may stream" }
             }
-            PodcastMediaKind.VIDEO_FILE, PodcastMediaKind.PAGE ->
+            PodcastMediaKind.VIDEO_FILE, PodcastMediaKind.PAGE -> {
                 require(audioUrl == null) { "only audio entries carry audioUrl" }
+                require(videoUrl == null || (kind == PodcastMediaKind.VIDEO_FILE && verification == PodcastVerification.VERIFIED &&
+                    videoUrl.startsWith("https://upload.wikimedia.org/"))) { "videoUrl only on a verified Commons video" }
+            }
         }
         when (transcript) {
             PodcastTranscriptStatus.PUBLISHED -> require(
@@ -262,7 +269,7 @@ object PodcastCatalogueLoader {
             mediaKind = kind, audioUrl = audioUrl, pageUrl = pageUrl,
             publishedOn = o.optNonBlank("publishedOn"), topicDe = o.optNonBlank("topicDe"),
             transcript = transcript, transcriptUrl = transcriptUrl, transcriptMimeType = transcriptMime,
-            levelNoteDe = level, warningDe = o.optNonBlank("warningDe")
+            levelNoteDe = level, warningDe = o.optNonBlank("warningDe"), videoUrl = videoUrl
         )
     }
 }

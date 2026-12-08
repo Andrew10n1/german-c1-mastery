@@ -40,7 +40,9 @@ object VideoSourcePolicy {
     private val APPROVED_DIRECT_MEDIA_HOSTS = setOf(
         "zdf.de", "zdfheute.de", "utstreaming.zdf.de", "zdfvod.akamaized.net",
         "zdfvod-rwrtr.akamaized.net", "ard-mcdn.de", "swr.de",
-        "dw.com", "podigee-cdn.net", "deutschlandfunk.de"
+        "dw.com", "podigee-cdn.net", "deutschlandfunk.de",
+        // Wikimedia Commons files (CC video catalogue entries, e.g. .webm); the extension rule still applies
+        "upload.wikimedia.org"
     )
 
     /** Hosts that serve media, not web pages — D-43. */
