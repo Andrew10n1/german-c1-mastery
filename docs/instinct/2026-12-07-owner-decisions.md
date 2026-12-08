@@ -4,7 +4,7 @@ Recorded verbatim in substance; these supersede the "owner decision needed" item
 
 | # | Topic | Decision | Consequence |
 |---|---|---|---|
-| 1 | ASR transcripts for podcasts without published text (Forschergeist, Uni Innsbruck, Logbuch) | Yes | Local Whisper transcript allowed, always labelled "KI-generiertes Transkript" (existing notice in `PodcastLocalAsrRepository`). |
+| 1 | ASR transcripts for podcasts without published text (Forschergeist, Uni Innsbruck [dropped 8 Dec], Logbuch) | Yes | Local Whisper transcript allowed, always labelled "KI-generiertes Transkript" (existing notice in `PodcastLocalAsrRepository`). |
 | 2 | Share-alike sources, Bundestag Mediathek terms | Yes | Usable with source + licence shown per item (link/embed/stream first). |
 | 3 | 156 model-drafted Hören-üben questions | Revise, improve, extend and use them | They stay labelled "modellgeschätzt". Revision/extension is allowed; the label stays on every drafted item. |
 | 4 | Exam-formatted practice | None for now | `ExamFeature.enabled = false` stays. |
@@ -14,7 +14,7 @@ Recorded verbatim in substance; these supersede the "owner decision needed" item
 | 8 | Placement | Improve massively; truly adaptive (CAT) for weak-B2 learners heading to C1 | Adaptive engine + calibrated bands, honest "Schätzung" wording. |
 | 9 | Backup export/import, sign-in | Yes; sign-in "or something easier" | No cloud/Firebase (free, private): local profile + one-file backup via the system file picker, optional passphrase. |
 | 10 | Flashcards "Leicht" (4th grade) | Add it as a real grade, chosen by Claude on owner delegation (8 Dec) | `CardGrade.EASY`: Leitner +2 boxes (Gut +1), shared SRS quality 4. Gut and typed exact recall now write quality 3 (the 1..4 scale Profil already uses), which is more conservative than the 4 they wrote before. |
-| 11 | Five unverified podcast sources (Uni Innsbruck, Bundestag Mediathek, media.ccc.de, tagesschau, LNP aktuell) | Stay link-only cards, "Lizenz nicht geprüft" (chosen by Claude on owner delegation, 8 Dec) | The session network refused all five hosts (CONNECT 403) and the environment edit that would allow them was rejected, so no licence could be read from a primary page. Nothing is marked verified without that evidence. Re-run from a machine that can reach them. |
+| 11 | Five unverified podcast sources (Uni Innsbruck, Bundestag Mediathek, media.ccc.de, tagesschau, LNP aktuell) | Stay link-only cards, "Lizenz nicht geprüft" (chosen by Claude on owner delegation, 8 Dec) | The session network refused all five hosts (CONNECT 403) and the environment edit that would allow them was rejected, so no licence could be read from a primary page. Nothing is marked verified without that evidence. Re-run from a machine that can reach them. **Update 8 Dec: Uni Innsbruck, Bundestag Mediathek and media.ccc.de are dropped by the owner (see `2026-12-08-premium-sources.md`).** |
 | 12 | Hören-üben 364 questions | Keep using them, label stays (decision 3 already covers it) | No new decision needed. |
 | 13 | Backup + sign-in | Local profile + one-file backup (decision 9) | Confirmed as already decided. |
 

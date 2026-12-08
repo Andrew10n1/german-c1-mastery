@@ -54,9 +54,9 @@ terms was read.
 
 | Card | Page | What is open |
 | --- | --- | --- |
-| Zeit für Wissenschaft (Universität Innsbruck) | https://www.uibk.ac.at/podcast/zeit/ | A search summary says the episodes are CC licensed (CC BY 4.0 claimed); not confirmed. Audio URLs not verified, so no stream and no ASR yet. Owner allows ASR for this show once the licence and stream URL are confirmed. |
-| Bundestag Mediathek | https://www.bundestag.de/mediathek | Terms known only from a search summary (attribution "Deutscher Bundestag", no alteration, non-commercial/educational). Owner allows the terms; confirm the live wording and whether audio/subtitle files can be linked per debate. Political-content warning is shown. |
-| media.ccc.de | https://media.ccc.de/ | Licence is set per talk (recent talks CC BY 4.0 per search summary, older ones BY-NC-ND). Needs per-talk verification via its API. |
+| Zeit für Wissenschaft (Universität Innsbruck) | https://www.uibk.ac.at/podcast/zeit/ | A search summary says the episodes are CC licensed (CC BY 4.0 claimed); not confirmed. Audio URLs not verified, so no stream and no ASR yet. Owner allows ASR for this show once the licence and stream URL are confirmed. **DROPPED 8 Dec 2026 (owner): replaced by the premium sources in `2026-12-08-premium-sources.md`.** |
+| Bundestag Mediathek | https://www.bundestag.de/mediathek | Terms known only from a search summary (attribution "Deutscher Bundestag", no alteration, non-commercial/educational). Owner allows the terms; confirm the live wording and whether audio/subtitle files can be linked per debate. Political-content warning is shown. **DROPPED 8 Dec 2026 (owner): replaced by the premium sources in `2026-12-08-premium-sources.md`.** (Bundestag speaking prompts are a different feature and stay.) |
+| media.ccc.de | https://media.ccc.de/ | Licence is set per talk (recent talks CC BY 4.0 per search summary, older ones BY-NC-ND). Needs per-talk verification via its API. **DROPPED 8 Dec 2026 (owner): replaced by the premium sources in `2026-12-08-premium-sources.md`.** |
 | tagesschau | https://www.tagesschau.de/ | Search summary says selected clips are CC BY-NC-ND; current status and subtitle availability unverified. |
 | Logbuch:Netzpolitik, current episodes | https://logbuch-netzpolitik.de/ | The four early episodes above are verified; the current feed is reported as CC BY-NC-SA 3.0 DE (search summary only) and has Podlove transcript pages said to be auto-generated. Unverified. |
 

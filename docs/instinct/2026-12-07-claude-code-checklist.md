@@ -28,7 +28,7 @@ warnings, errors only StreamingAsrService.kt:432), RC smoke #66 verdict. Then: `
 - DONE: Originaltexte — 9 non-Wikipedia reading texts with source + licence, tap-a-word, genre filter.
 - WRITTEN (branch, ungated): Originaltexte reading comfort (text size, "gelesen" state; cleared with all learner data,
   kept out of backup).
-- Open, owner decisions: ASR transcripts for podcasts without published text (Forschergeist, Uni Innsbruck, Logbuch),
+- Open, owner decisions: ASR transcripts for podcasts without published text (Forschergeist, Logbuch; Uni Innsbruck dropped 8 Dec),
   share-alike sources, Bundestag Mediathek terms (reports podcast-sources.md / reading-sources.md).
 - TODO: link/embed cards for Tier-2 sources. Hören üben (Spoken-Wikipedia audio, model-drafted questions labelled
   "modellgeschätzt"): owner approved on 7 Dec on condition that the label stays. Revised and extended to 364 questions over
