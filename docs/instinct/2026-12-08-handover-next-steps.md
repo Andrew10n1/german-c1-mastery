@@ -24,9 +24,9 @@ Branch `claude/brave-albattani-hqmrnd`, gated SHA `5945daae`.
 - Merge docs (this file + checklist) with the next slice.
 
 ## 3. Remaining work, in owner priority order
-1. Real listening / speaking: podcast ASR transcripts (owner said yes: Forschergeist, Uni Innsbruck, Logbuch); wire
-   Tier-2 link/embed cards; verify the 5 "needs verification" podcast sources (Uni Innsbruck, Bundestag Mediathek,
-   media.ccc.de, tagesschau, LNP aktuell) — licences must be checked from a connected machine, owner approves.
+1. Real listening / speaking: podcast ASR transcripts (owner said yes: Forschergeist, Logbuch; Uni Innsbruck dropped 8 Dec); wire
+   Tier-2 link/embed cards; verify the remaining "needs verification" podcast sources (tagesschau, LNP aktuell; Uni Innsbruck, Bundestag Mediathek and
+   media.ccc.de were dropped on 8 Dec, see 2026-12-08-premium-sources.md) — licences must be checked from a connected machine, owner approves.
 2. FSRS: Profil visual acceptance; investigate `FsrsPersonalizerTest.mismatchedLearnerImprovesAtFullStage`.
 3. Bug sweep follow-ups: resumable (range) Whisper download; offline/edge cases not yet covered by `audit-m4.md`.
 4. Placement: Lesen/Hören integration, empirical calibration of the 176 items (see `docs/design/placement-cat.md`).
