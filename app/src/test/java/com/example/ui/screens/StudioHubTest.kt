@@ -250,6 +250,19 @@ class StudioHubTest {
         compose.onNodeWithText("Was willst du heute üben?", useUnmergedTree = true).assertExists()
         compose.onNodeWithText("STUDIO", useUnmergedTree = true).assertExists()
     }
+
+    /** Üben has three tiles with exams hidden: the odd one spans the full width, no blank half cell. */
+    @Test fun oddLastTileSpansTheFullWidth() {
+        show()
+        fun w(tag: String) = compose.onNodeWithTag(tag).fetchSemanticsNode().boundsInRoot
+        val review = w("studio_tool_review")
+        val curriculum = w("studio_tool_curriculum")
+        val fortschritt = w("studio_tool_fortschritt")
+        assertTrue("first pair differs: $review vs $curriculum", Math.abs(review.width - curriculum.width) < 1f)
+        assertTrue("odd tile is not full width: $fortschritt vs $review", fortschritt.width > review.width * 1.8f)
+        assertTrue("odd tile left edge", Math.abs(fortschritt.left - review.left) < 1f)
+        assertTrue("odd tile right edge", Math.abs(fortschritt.right - curriculum.right) < 1f)
+    }
 }
 
 /** Narrow phone (320dp) at 1.3x font: one column, nothing clipped horizontally, targets intact. */

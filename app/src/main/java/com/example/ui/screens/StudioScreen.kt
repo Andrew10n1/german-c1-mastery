@@ -191,8 +191,9 @@ internal fun studioGroups(dueReviews: Int, savedWords: Int, examEnabled: Boolean
 /**
  * Studio, editorial hub (7 Dec 2026; replaces the 840dp absolute-offset band stack). A serif
  * header with kicker, then four sections by intent, each a grid of equal-size tiles with icon,
- * label, one-line detail and (for Vokabelkarten) the due badge. Two columns on phones, one
- * column on narrow screens or at large font scales so nothing clips. Signature, callbacks and
+ * label, one-line detail and (for Vokabelkarten) the due badge. Two columns on phones (an odd
+ * last tile spans the full width), one column on narrow screens or at large font scales so
+ * nothing clips. Signature, callbacks and
  * test tags (studio_start_*, studio_tool_*) are unchanged.
  */
 @Composable
@@ -329,20 +330,31 @@ private fun StudioGroupSection(group: StudioGroup, enterIndex: Int, onTile: (Str
                 val tileHeight = 148.dp * fontScale.coerceIn(1f, 1.15f)
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     group.tiles.chunked(2).forEach { pair ->
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(12.dp)
-                        ) {
-                            pair.forEach { spec ->
-                                StudioTile(
-                                    spec = spec,
-                                    horizontal = false,
-                                    minHeight = tileHeight,
-                                    onClick = { onTile(spec.tag) },
-                                    modifier = Modifier.weight(1f)
-                                )
+                        if (pair.size == 1) {
+                            // Odd tile out: full width (horizontal layout) instead of a blank half cell.
+                            val spec = pair.first()
+                            StudioTile(
+                                spec = spec,
+                                horizontal = true,
+                                minHeight = 92.dp * fontScale.coerceAtLeast(1f),
+                                onClick = { onTile(spec.tag) },
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                        } else {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                            ) {
+                                pair.forEach { spec ->
+                                    StudioTile(
+                                        spec = spec,
+                                        horizontal = false,
+                                        minHeight = tileHeight,
+                                        onClick = { onTile(spec.tag) },
+                                        modifier = Modifier.weight(1f)
+                                    )
+                                }
                             }
-                            if (pair.size == 1) Spacer(Modifier.weight(1f))
                         }
                     }
                 }
