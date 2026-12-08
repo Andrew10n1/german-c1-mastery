@@ -187,3 +187,41 @@ Unverified, with what would verify each:
    Whether the first-launch race matters (session built before the warm-up finishes, so day-one has no video) is unobserved.
 6. Whether the video counts as listening evidence: it does not (no comprehension check); the audio mission's probes are unchanged.
 7. Wikimedia/Commons catalogue videos and ZDF embed pages are not in this pool (direct feed MP4s only).
+
+## 8 Dec 2026: Text des Tages + exercise feedback (branch `claude/daily-intake-feedback`), UNVERIFIED list
+
+What was built (written, nothing compiled or run): (a) `LiveTextPool` (domain-engine) holds real texts from LOCAL data only: the newest 60
+cached Entdecken articles (`cached_article_bodies`) and the bundled Originaltexte, filled by `MainViewModel.warmLiveTextPool()`; if the learner is
+calibrated (`LevelCalibration.comfortBand`) the nearest estimator bands come first, otherwise any text. `DiagnosticController` passes
+`LiveTextPool.attachmentFor(todayEpochDay)` to `buildOptimalStint(realText = ...)`, which stamps it on ONE existing beat (reading beat, else first
+media beat, else first beat; `StintSequenceOptimizer.chooseTextBeatIndex`). No new `DailyBeatType`, no beat added or reordered; `DailySessionBeat.realText`
+is nullable. `VisualSessionBeat` renders a collapsed "TEXT DES TAGES" card (`session_real_text*`, title + "Quelle: ..." + "Niveau (Schätzung)"); a tap
+opens 3 gap exercises. Empty pool / no ranks / all items flagged: no card, session unchanged.
+(b) The seam: `fun interface SessionExercisePicker { fun pick(text: String, max: Int): List<ArticleExercise> }` (domain-engine,
+`SessionExercisePicker.kt`); default = `DefaultSessionExercisePicker(ranks)` which calls `ArticleExerciseExtractor.gapExercises(paragraphs, ranks, max, seed)`
+(the base has no `extract(text)`; `gapExercises` is the existing entry point). The card takes an optional `picker` parameter; `LiveTextPool.exercisesFor(text, picker, max)`
+is the only caller and drops flagged ids.
+(c) Feedback: `ExerciseFeedbackRow` (tags `exercise_feedback`, `exercise_feedback_easy|fit|hard|unclear`, `_label`, `_done`) under the solution sentence in
+`ArticleExercisesSection` (articles, Originaltexte, podcast transcripts) and in the session card, above "Weiter". Stored by `ExerciseFeedbackPrefs`
+(file `sonare_exercise_feedback`: tallies per band + flagged ids, FIFO 500). EASY adds one correct and HARD one incorrect answer to `LevelCalibrationStore`
+for the text's band; FIT/UNCLEAR do not. UNCLEAR flags the item id; `ExerciseFeedbackStore.isFlagged(id)` (domain-engine, in-memory, pure) is loaded at startup.
+`ArticleExercisesSection` now asks the extractor for 5 + flagged headroom, filters flagged ids and takes 5.
+(d) Backup decision: the file is NOT in the snapshot scope (`BackupScope.SHARED_PREFS`): it is a derived calibration signal like `sonare_level_calibration`, and
+`BackupPayload` requires every SHARED_PREFS entry, so adding one would make existing snapshots unrestorable without a schema bump. It is excluded in
+`backup_rules.xml` and both `data_extraction_rules.xml` sections, and "Alle Lerndaten löschen" now clears it and `sonare_level_calibration` (the latter was not cleared before).
+
+Unverified, with what would verify each:
+1. Compiles: `./gradlew :app:compilePersonalDebugKotlin`. Risks: `return@runCatching` inside the suspend `warmLiveTextPool`; `text.band!!` smart cast in `SessionTextOfDay.kt`;
+   `AppButton(modifier = Modifier.weight(1f))` inside a `Row` with default `fullWidth`; `viewModel(viewModelStoreOwner = it)` in the beat renderer (same pattern as `TranscriptQuestionsSection`);
+   `StintSequenceOptimizer.chooseTextBeatIndex` placed inside the `object`; `LiveTextPool` using `LevelCalibration.orderByFit` generics.
+2. Unit: `:app:testPersonalDebugUnitTest --tests 'com.example.ExerciseFeedbackTest' --tests 'com.example.data.resource.LiveTextPoolTest' --tests 'com.example.ui.screens.ExerciseFeedbackPrefsTest'`
+   and the existing `LevelCalibrationTest`, `LearnerDataBackupTest`, `BackupScopeDriftTest`.
+3. No optimizer-level test that `buildOptimalStint(realText = X)` stamps X on exactly one beat (fixtures too heavy blind); only the index choice is tested.
+4. Emulator, online with at least one cached article (open one in Entdecken first) or any day (Originaltexte are bundled): Heute > session shows the collapsed card on the reading beat;
+   "N Übungen zum Text" opens it; answer, feedback row appears, one tap gives "Danke, gemerkt.", "Weiter" still works. First-launch race: the pool is filled after startup, so a plan built
+   before the warm-up has no card until it is rebuilt.
+5. `rc_walk.py` not run and not changed. Its exercise walk now sees the feedback row between the solution and "Weiter" (labels "Passend"/"Unklar" are single words but only appear after answering);
+   the walk already scrolls to find Weiter/Fertig. The card's own "Weiter" is only on screen after the toggle is opened, which the walk never does.
+6. Layout of four weighted tertiary buttons on a 360 dp screen ("Zu schwer" may wrap); feedback row on the dark Originaltexte surface (contentColor White).
+7. `ArticleExercisesSection.kt` is likely also edited by the `claude/exercise-types` branch: expect a small merge conflict at the `exercises` remember block and above the "Weiter" button.
+8. Whether the nudge is statistically sensible (one tap = one extra answer) is a prior, not fitted; the calibration needs 15 answers before any hint shows.
