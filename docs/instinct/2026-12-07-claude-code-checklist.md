@@ -79,3 +79,25 @@ Exams stay hidden (`ExamFeature.enabled = false`). No exam content is built.
 - Podcast sources: see owner-decisions #11 (blocked network; stays link-only).
 - Not faked: empirical calibration of the 176 placement items needs real learner responses (none exist), so the
   bands stay priors labelled "Schätzung". WebM/Ogg playback on API 24 needs a device or emulator run.
+
+### Decisions and deferrals, 8 Dec 2026 (Claude, on owner delegation; nothing here is marked done that was not run)
+- German copy pass 2, DONE in code: Session -> Sitzung and Drill -> Uebung in 25 user-visible lines, English kicker
+  "SESSION DEBRIEF" -> "RUECKBLICK"; rc_walk.py / session_walk.py accept both spellings. Retry labels were already
+  consistent ("Erneut versuchen/bewerten/laden", context-specific), so unchanged.
+- Sie -> du in curriculum data: NOT converted. About 700 hits in c1_year_*, c1_assessment_bank, c1_field_*: exam-style
+  task instructions ("Schreiben Sie ...") and formal-register roleplay lines, which are legitimate C1 content; a blind
+  rewrite would damage the formal-register practice. Needs a per-file human decision, not a script.
+- DiagnosticDecisionNarrative jargon: the class named in the handover does not exist in the repository (progression
+  report strings are in ProgressionReportEngine and contain none of the technical terms searched for). Nothing changed.
+- SpeakHomeScreen "Kuratiertes Training, kein KI-Inhalt." is already an honest label; left as is.
+- Lint: removed 7 ContentDescription (decorative widget ribbon) and 3 UseKtx warnings. The other app warnings are
+  dependency-version and unused-launcher-resource entries; deleting resources is irreversible-adjacent and version
+  bumps can break the build, so they stay at the baseline.
+- Placement: the Lesen proto is Goethe Teil-4 style matching (exam format; exams are dropped) and the Hoeren proto
+  is audio dictation that cannot be verified without a device. Not wired. A response log for later calibration was
+  not added: a single private user will never produce the few hundred runs a Rasch/2PL fit needs, so the bands stay
+  priors labelled "Schaetzung".
+- Design: SkillDot adoption on remaining screens, true drop cap, B6 photo/perf and B7 tablet/large-font QA are
+  open; they need a visual review pass (visual-preview.yml renders PNGs to docs/preview/), not a blind edit.
+- Podcast ASR for Forschergeist/LNP and the link cards already exist in the app (PodcastsScreen). The five
+  unverified sources stay link-only (owner-decisions #11).
