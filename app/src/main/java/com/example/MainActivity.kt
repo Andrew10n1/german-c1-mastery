@@ -541,12 +541,18 @@ fun GermanC1AppRoot(
                         val exploreUiState by viewModel.exploreState.collectAsStateWithLifecycle()
                         val contentInterests by viewModel.effectiveInterests.collectAsStateWithLifecycle()
                         LaunchedEffect(Unit) { viewModel.ensureExploreImages() }
+                        val exploreLevels by viewModel.exploreLevels.collectAsStateWithLifecycle()
+                        // Re-read the local article cache when the item set changes or an article finished loading (which caches its body).
+                        LaunchedEffect(exploreUiState.report?.resources?.size, exploreUiState.savedResources.size, articleReaderState is com.example.ui.ArticleReaderUiState.Ready) {
+                            viewModel.refreshExploreLevels()
+                        }
                         val fieldProfile by viewModel.personalisationProfile.collectAsStateWithLifecycle()
                         val fieldTrack = com.example.domain.model.ContextTrack.fromId(
                             fieldProfile.fieldFor(0)?.contextTrackIds?.firstOrNull()
                         )
                         androidx.compose.runtime.CompositionLocalProvider(
-                            com.example.ui.screens.LocalFieldContextTrack provides fieldTrack
+                            com.example.ui.screens.LocalFieldContextTrack provides fieldTrack,
+                            com.example.ui.screens.LocalExploreLevels provides exploreLevels
                         ) {
                         ExploreScreen(
                             state = exploreUiState,

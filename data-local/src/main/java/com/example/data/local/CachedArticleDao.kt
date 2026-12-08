@@ -14,6 +14,10 @@ interface CachedArticleDao {
     @Query("SELECT * FROM cached_article_bodies WHERE url = :url")
     suspend fun get(url: String): CachedArticleBodyEntity?
 
+    /** Cached bodies for the given URLs only (callers chunk to stay under SQLite's variable limit). Never touches the network. */
+    @Query("SELECT * FROM cached_article_bodies WHERE url IN (:urls)")
+    suspend fun getMany(urls: List<String>): List<CachedArticleBodyEntity>
+
     @Query("SELECT url FROM cached_article_bodies ORDER BY fetchedAt DESC")
     suspend fun cachedUrls(): List<String>
 
