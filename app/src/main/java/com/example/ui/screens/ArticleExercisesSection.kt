@@ -133,6 +133,8 @@ fun ArticleExercisesSection(
  * transcript slot. The player never offers this slot for a local KI transcript.
  */
 internal val podcastTranscriptExercises: @Composable (com.example.audio.PublishedTranscript) -> Unit = { t ->
+    // 8 Dec 2026: model-drafted questions, explicit tap, labelled "modellgeschätzt" (owner rule 1).
+    TranscriptQuestionsSection(transcriptText = t.text, seedKey = "transcript:" + t.sourceUrl)
     ArticleExercisesSection(
         paragraphs = listOf(t.cues.joinToString(" ") { it.text.trim() }),
         seedKey = "transcript:" + t.sourceUrl,

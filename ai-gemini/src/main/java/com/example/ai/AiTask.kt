@@ -30,6 +30,9 @@ enum class AiTask(
     /** Coach conversation — strong conversational model. */
     COACH_CONVERSATION("coach_conversation", ModelTier.STRONG_CONVERSATIONAL),
 
+    /** Comprehension questions from a publisher transcript (8 Dec 2026): explicit tap only, always labelled modellgeschätzt. */
+    COMPREHENSION_QUESTIONS("comprehension_questions", ModelTier.RELIABLE_REASONING),
+
     /** Simple content tagging — cheap model, cacheable (same text, same tags). */
     CONTENT_TAGGING("content_tagging", ModelTier.FAST_CHEAP, cacheable = true),
 }
