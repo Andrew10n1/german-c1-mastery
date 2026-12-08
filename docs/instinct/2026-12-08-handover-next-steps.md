@@ -13,8 +13,7 @@ Branch `claude/brave-albattani-hqmrnd`, gated SHA `5945daae`.
    (dispatches cancel each other; #2730 was cancelled that way). Gate: unit shards + script checks + R8 green; lint log
    app warnings <= 68 (was 71, minus the 3 removed photos), errors only the allowed StreamingAsrService.kt:432
    (CoachHomeScreen.kt:176 is gone), audio-app 7/6; screenshot job red only on "Compare baselines".
-3. `git push origin 5945daae:refs/heads/rollback/pre-merge6` is wrong — the rollback branch must point at the PRE-merge
-   main: `git push origin fea98dd1:refs/heads/rollback/pre-merge6`.
+3. Create the rollback branch at the PRE-merge main: `git push origin fea98dd1:refs/heads/rollback/pre-merge6`.
 4. `git fetch origin main; git merge-base --is-ancestor origin/main 5945daae && git push origin 5945daae:refs/heads/main`.
    Merge the gated SHA exactly; never a head that moved (bot `preview[bot]` commits and docs commits move the head).
 5. Report to the owner: tests, pass/fail, commit, next step.
