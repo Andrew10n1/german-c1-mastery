@@ -1171,6 +1171,9 @@ fun ArticleReaderOverlay(
                         .onGloballyPositioned { measureColumnCoords = it },
                     verticalArrangement = Arrangement.spacedBy(DsSpace.xl)
                 ) {
+                    if (state is ArticleReaderUiState.Ready) {
+                        TextLevelLabel(articleParagraphs.joinToString("\n"), color = palette.textSecondary)
+                    }
                     ArticleReaderBody(
                         state = state,
                         textScale = textScale,

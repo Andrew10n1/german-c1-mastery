@@ -87,6 +87,8 @@ fun LesetexteScreen(
     onDismissWordSheet: () -> Unit = {},
     onTranslateSentence: (() -> Unit)? = null,
     onSpeakWord: ((String) -> Unit)? = null,
+    /** Result of a rule-made gap exercise under a text: exercise, picked word, correct. Lets the host journal mistakes. */
+    onExerciseAnswered: ((com.example.domain.engine.ArticleExercise, String, Boolean) -> Unit)? = null,
     library: LesetexteLibrary? = null,
     initialTextId: String? = null,
     modifier: Modifier = Modifier
@@ -122,7 +124,7 @@ fun LesetexteScreen(
                 }
                 selected == null -> LesetexteListView(lib, genre, { genre = it }, onBack) { selectedId = it.id }
                 else -> androidx.compose.runtime.key(selected.id) {
-                    LesetexteReaderView(lib, selected, { selectedId = null }, onWordTapped)
+                    LesetexteReaderView(lib, selected, { selectedId = null }, onWordTapped, onExerciseAnswered)
                 }
             }
         }
@@ -203,7 +205,13 @@ private fun LesetexteRow(t: LeseText, isRead: Boolean, onOpen: (LeseText) -> Uni
 }
 
 @Composable
-private fun LesetexteReaderView(lib: LesetexteLibrary, text: LeseText, onBack: () -> Unit, onWordTapped: (String, String, String) -> Unit) {
+private fun LesetexteReaderView(
+    lib: LesetexteLibrary,
+    text: LeseText,
+    onBack: () -> Unit,
+    onWordTapped: (String, String, String) -> Unit,
+    onExerciseAnswered: ((com.example.domain.engine.ArticleExercise, String, Boolean) -> Unit)? = null
+) {
     val ac = SkillAccent.Lesen
     var info by rememberSaveable { mutableStateOf(false) }
     val readerContext = androidx.compose.ui.platform.LocalContext.current
@@ -254,6 +262,11 @@ private fun LesetexteReaderView(lib: LesetexteLibrary, text: LeseText, onBack: (
                         contentAlignment = Alignment.Center
                     ) { Text("A+", style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 19.sp), color = Color.White) }
                 }
+                TextLevelLabel(
+                    text.paragraphs.joinToString("\n"),
+                    color = Color.White.copy(alpha = 0.6f),
+                    modifier = Modifier.padding(top = 6.dp)
+                )
                 Spacer(Modifier.height(10.dp))
                 Box(Modifier.width(40.dp).height(2.dp).clip(RoundedCornerShape(1.dp)).background(Immersive.Violet).testTag("lesetexte_rule"))
             }
@@ -264,6 +277,16 @@ private fun LesetexteReaderView(lib: LesetexteLibrary, text: LeseText, onBack: (
                     modifier = Modifier.fillMaxWidth().testTag("lesetexte_paragraph_$i"),
                     style = daylightReading(ReaderTypography.paragraphSizeSp(i, ReadingState.SIZES_SP[sizeIndex]).sp),
                     color = Color.White.copy(alpha = if (i == 0) 0.97f else 0.9f)
+                )
+            }
+            item {
+                ArticleExercisesSection(
+                    paragraphs = text.paragraphs,
+                    seedKey = "lesetext:" + text.id,
+                    contentColor = Color.White,
+                    sourceNote = "Originalsätze aus diesem Text.",
+                    modifier = Modifier.padding(top = 12.dp),
+                    onAnswered = onExerciseAnswered
                 )
             }
             item {

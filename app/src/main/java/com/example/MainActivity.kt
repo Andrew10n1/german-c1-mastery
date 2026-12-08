@@ -1104,7 +1104,14 @@ fun GermanC1AppRoot(
                             onSaveTappedWord = viewModel::saveTappedWord,
                             onDismissWordSheet = viewModel::dismissWordLookup,
                             onTranslateSentence = viewModel::translateActiveSentence,
-                            onSpeakWord = viewModel::speakGermanWord
+                            onSpeakWord = viewModel::speakGermanWord,
+                            onExerciseAnswered = { ex, picked, ok ->
+                                if (ok) viewModel.journalCorrectForm(ex.answer)
+                                else viewModel.journalMistake(
+                                    com.example.domain.errorjournal.MistakeCategory.WORD_CHOICE,
+                                    com.example.domain.errorjournal.MistakeSkill.READING, picked, ex.answer, ex.sentence
+                                )
+                            }
                         )
                     }
 

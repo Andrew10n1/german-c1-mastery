@@ -18,20 +18,40 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.domain.engine.ArticleExercise
 import com.example.domain.engine.ArticleExerciseExtractor
+import com.example.domain.engine.TextLevelEstimator
+import androidx.compose.ui.graphics.Color
 import com.example.ui.ds.AppButton
 import com.example.ui.ds.AppButtonStyle
 import org.json.JSONObject
 
-/** Word-frequency ranks from the bundled list, parsed once per composition host. */
+/** Word-frequency ranks from the bundled list, parsed once per process and cached. */
+internal object FrequencyRanks {
+    @Volatile private var cached: Map<String, Int>? = null
+    fun load(context: android.content.Context): Map<String, Int> = cached ?: runCatching {
+        val json = JSONObject(context.assets.open("de_frequency_ranks.json").bufferedReader().use { it.readText() }).getJSONObject("ranks")
+        buildMap { json.keys().forEach { k -> put(k, json.getInt(k)) } }
+    }.getOrDefault(emptyMap()).also { if (it.isNotEmpty()) cached = it }
+}
+
 @Composable
-private fun rememberFrequencyRanks(): Map<String, Int> {
+internal fun rememberFrequencyRanks(): Map<String, Int> {
     val context = LocalContext.current
-    return remember {
-        runCatching {
-            val json = JSONObject(context.assets.open("de_frequency_ranks.json").bufferedReader().use { it.readText() }).getJSONObject("ranks")
-            buildMap { json.keys().forEach { k -> put(k, json.getInt(k)) } }
-        }.getOrDefault(emptyMap())
-    }
+    return remember { FrequencyRanks.load(context.applicationContext) }
+}
+
+/**
+ * "Niveau (Schätzung): C1.2" from [TextLevelEstimator]: rare-word share, sentence length and long words. The cut points are
+ * priors, not fitted to learners, so the label always says "Schätzung". Renders nothing for texts under 40 words.
+ */
+@Composable
+fun TextLevelLabel(text: String, modifier: Modifier = Modifier, color: Color = Color.Unspecified) {
+    val ranks = rememberFrequencyRanks()
+    val estimate = remember(text, ranks) { if (ranks.isEmpty()) null else TextLevelEstimator.estimate(text, ranks) } ?: return
+    Text(
+        "Niveau (Schätzung): ${estimate.band.labelDe}",
+        fontSize = 13.sp, color = color,
+        modifier = modifier.testTag("text_level_estimate")
+    )
 }
 
 /**
@@ -44,6 +64,10 @@ fun ArticleExercisesSection(
     paragraphs: List<String>,
     seedKey: String,
     modifier: Modifier = Modifier,
+    /** Text colour for hosts on a dark surface (Originaltexte); Unspecified keeps the theme colour. */
+    contentColor: Color = Color.Unspecified,
+    title: String = "Übungen aus diesem Text",
+    sourceNote: String = "Originalsätze aus dem Artikel.",
     onAnswered: ((ArticleExercise, String, Boolean) -> Unit)? = null
 ) {
     val ranks = rememberFrequencyRanks()
@@ -57,23 +81,23 @@ fun ArticleExercisesSection(
     var correctCount by rememberSaveable(seedKey) { mutableIntStateOf(0) }
 
     Column(modifier = modifier.fillMaxWidth().testTag("article_exercises"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text("Übungen aus diesem Text", fontSize = 20.sp, modifier = Modifier.testTag("article_exercises_title"))
+        Text(title, fontSize = 20.sp, color = contentColor, modifier = Modifier.testTag("article_exercises_title"))
         Text(
-            "Originalsätze aus dem Artikel. Lücke und Antworten sind regelbasiert gebildet, ohne KI; manchmal passt mehr als ein Wort.",
-            fontSize = 13.sp, modifier = Modifier.testTag("article_exercises_note")
+            "$sourceNote Lücke und Antworten sind regelbasiert gebildet, ohne KI; manchmal passt mehr als ein Wort.",
+            fontSize = 13.sp, color = contentColor, modifier = Modifier.testTag("article_exercises_note")
         )
         if (!started) {
             AppButton(text = "${exercises.size} Übungen starten", onClick = { started = true }, tag = "article_exercises_start")
             return@Column
         }
         if (index >= exercises.size) {
-            Text("Geschafft: $correctCount von ${exercises.size} richtig.", fontSize = 16.sp, modifier = Modifier.testTag("article_exercises_done"))
+            Text("Geschafft: $correctCount von ${exercises.size} richtig.", fontSize = 16.sp, color = contentColor, modifier = Modifier.testTag("article_exercises_done"))
             AppButton(text = "Nochmal", onClick = { index = 0; correctCount = 0; picked = -1 }, style = AppButtonStyle.Tertiary, tag = "article_exercises_again")
             return@Column
         }
         val e = exercises[index]
-        Text("Übung ${index + 1} von ${exercises.size}", fontSize = 13.sp)
-        Text(e.gapSentence, fontSize = 17.sp, modifier = Modifier.testTag("article_exercise_sentence"))
+        Text("Übung ${index + 1} von ${exercises.size}", fontSize = 13.sp, color = contentColor)
+        Text(e.gapSentence, fontSize = 17.sp, color = contentColor, modifier = Modifier.testTag("article_exercise_sentence"))
         e.options.forEachIndexed { i, option ->
             val answered = picked >= 0
             val label = when {
@@ -98,7 +122,7 @@ fun ArticleExercisesSection(
             )
         }
         if (picked >= 0) {
-            Text(e.sentence, fontSize = 15.sp, modifier = Modifier.testTag("article_exercise_solution"))
+            Text(e.sentence, fontSize = 15.sp, color = contentColor, modifier = Modifier.testTag("article_exercise_solution"))
             AppButton(text = if (index + 1 < exercises.size) "Weiter" else "Fertig", onClick = { index++ }, tag = "article_exercise_next")
         }
     }
