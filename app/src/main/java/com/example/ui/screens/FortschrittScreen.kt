@@ -170,6 +170,16 @@ fun FortschrittScreen(
         // Lane H (2 Dec 2026, Instinct): entry points to the six new feature screens.
         FortschrittWerkzeugeCard(onOpenTool = onOpenTool)
 
+        // 8 Dec 2026 (Verlauf): weekly charts of retention, listening minutes and estimated level. One additive entry.
+        var showVerlauf by remember { mutableStateOf(false) }
+        DsSectionHeader(title = "Verlauf")
+        com.example.ui.ds.DsGhostAction(
+            text = if (showVerlauf) "Verlauf ausblenden" else "Verlauf ansehen",
+            onClick = { showVerlauf = !showVerlauf },
+            testTag = "fortschritt_verlauf_entry"
+        )
+        if (showVerlauf) VerlaufSection()
+
         // 7-day rolling report from valid evaluated evidence (spec §24, §4.10)
         weeklyProgressReport?.let { report ->
             WeeklyProgressCard(report = report)

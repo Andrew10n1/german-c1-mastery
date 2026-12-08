@@ -225,3 +225,22 @@ Unverified, with what would verify each:
 6. Layout of four weighted tertiary buttons on a 360 dp screen ("Zu schwer" may wrap); feedback row on the dark Originaltexte surface (contentColor White).
 7. `ArticleExercisesSection.kt` is likely also edited by the `claude/exercise-types` branch: expect a small merge conflict at the `exercises` remember block and above the "Weiter" button.
 8. Whether the nudge is statistically sensible (one tap = one extra answer) is a prior, not fitted; the calibration needs 15 answers before any hint shows.
+
+## Verlauf: progress charts (branch `claude/progress-charts`, 8 Dec 2026)
+
+Fortschritt gets a "Verlauf" header and one ghost button "Verlauf ansehen" (tag `fortschritt_verlauf_entry`) that expands three Canvas charts in place (no new route, no new dependency):
+"Wörter behalten" (Schätzung, FSRS review log, 30/90-day shares plus weekly line), "Hörzeit pro Woche" (Gemessen, bars), "Geschätztes Niveau" (Schätzung, placement theta line with band cut points).
+Aggregation is the pure `ProgressSeries` (domain-engine); files: `ProgressHistoryStores.kt` (stores + `ListeningRecorder` + `ListeningTime`), `ProgressCharts.kt` (UI).
+Minimum samples (below them: no chart, only "Noch zu wenig Daten" + the note): 20 recall reviews per 30/90-day share, 5 per weekly point and 2 weekly points; 2 listening days and 5 minutes; 2 calibrated placements in different weeks.
+Retention ignores each card's first logged review (learning, not recall); the log is capped, so for old cards "first logged" can be a later review, hence "Schätzung".
+Listening was recorded nowhere before. New append-only `filesDir/progress/listening_seconds.tsv` (day, seconds) fed from: `HoerbuchPlayer` (play/pause/complete/error/release), `VideoLearningPlayer` (`onIsPlayingChanged`, dispose), `HybridC1AudioController.isPlaying` (podcast and lesson audio, includes AI-voice lesson audio). Wall-clock between start and stop, capped at 3 h per stretch, attributed to the end day. Not counted: `AssetAudioPlayer`, Aussprache/Diktat clips, speaking recordings, TTS outside the controller.
+Level history is new: `filesDir/progress/level_history.tsv`, one line per finished adaptive placement (`MainViewModel.submitPlacement`, theta/SE/band/calibrated). Nothing is back-filled; the first point is the first placement after this ships. Only the `PlacementCat` scale is used (no mixing with the Lesen comfort band).
+Backup decision: NOT added to `BackupScope`. A new `FILE_DIRS` entry makes `BackupPayload.validateComplete` reject every existing snapshot ("Dateien fehlen"); it needs a schemaVersion bump and a tolerant read first. Listed in `DEVICE_LOCAL_NOT_BACKED_UP`, wiped by `deleteAllLearnerData` (drift test checks the literal "progress"). Consequence: a restore on a new phone keeps retention (fsrs is backed up) but starts listening minutes and level history empty. Owner decision if that matters.
+
+Unverified, with what would verify each:
+1. Compile of all touched modules: `./gradlew :app:compileDebugKotlin :app:compileDebugUnitTestKotlin` (audio-app and ui-media are compiled through app).
+2. Unit: `:domain-engine:test --tests 'com.example.domain.engine.ProgressSeriesTest'`; Robolectric: `:app:testDebugUnitTest --tests 'com.example.ui.screens.ProgressChartsTest' --tests 'com.example.ui.screens.FortschrittWerkzeugeWiringTest'`; `:data-app:testDebugUnitTest --tests '*BackupScopeDriftTest'`.
+3. Emulator: play a Hörbuch clip ~1 min, pause; play a news video; Fortschritt > "Verlauf ansehen": the listening panel shows "Noch zu wenig Daten" until 2 days and 5 minutes exist (then bars); retention and level panels show their empty states on a fresh install. rc_walk.py was not changed; it only sees one more header and button below Werkzeuge.
+4. Canvas look (axis labels via `drawText`, bar/line colours, 360 dp width, TalkBack description on each chart) was not inspected on a rendered screen.
+5. A killed process loses the running stretch (the stop event never fires); minutes can only be undercounted. A stretch across midnight is not split.
+6. The weekly buckets use the device time zone at read time; changing zone moves old points between weeks.

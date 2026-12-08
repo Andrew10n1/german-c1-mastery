@@ -44,8 +44,15 @@ class HybridC1AudioController(
     private val context: Context,
     private val scope: CoroutineScope
 ) {
-    var isPlaying by mutableStateOf(false)
-        private set
+    private var isPlayingState by mutableStateOf(false)
+
+    /** 8 Dec 2026 (Verlauf): every change also feeds the weekly listening minutes (podcast audio, lesson audio). */
+    var isPlaying: Boolean
+        get() = isPlayingState
+        private set(value) {
+            if (value != isPlayingState) com.example.domain.engine.ListeningTime.setPlaying("audio", value)
+            isPlayingState = value
+        }
     var isLoading by mutableStateOf(false)
         private set
     var isPodcastStream by mutableStateOf(false)
@@ -64,6 +71,10 @@ class HybridC1AudioController(
         private set
     var errorMessage by mutableStateOf<String?>(null)
         private set
+
+    init {
+        runCatching { com.example.domain.engine.ListeningTime.attach(context.applicationContext.filesDir) }
+    }
 
     /** Current audio session id for the platform Visualizer meter, 0 when idle. */
     var audioSessionId by mutableIntStateOf(0)

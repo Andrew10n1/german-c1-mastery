@@ -217,6 +217,7 @@ fun VideoLearningPlayer(
         // them changes nothing about playback and keeps the player constructible
         // where the media_metrics service does not exist (2 Dec 2026).
         else ExoPlayer.Builder(context).setUsePlatformDiagnostics(false).build().apply {
+            runCatching { com.example.domain.engine.ListeningTime.attach(context.applicationContext.filesDir) }
             setMediaItem(MediaItem.fromUri(streamUrl))
             addListener(object : Player.Listener {
                 override fun onPlaybackStateChanged(playbackState: Int) {
@@ -242,6 +243,8 @@ fun VideoLearningPlayer(
                 }
 
                 override fun onIsPlayingChanged(isPlaying: Boolean) {
+                    // 8 Dec 2026 (Verlauf): real playback time feeds the weekly listening minutes.
+                    com.example.domain.engine.ListeningTime.setPlaying("video:$streamUrl", isPlaying)
                     playerState = if (isPlaying) VideoPlayerState.onPlay(playerState)
                     else VideoPlayerState.onPause(playerState).copy(
                         positionMs = currentPosition.toInt().coerceAtLeast(0)
@@ -291,6 +294,7 @@ fun VideoLearningPlayer(
         onDispose {
             player?.let { active ->
                 persistVideoPosition(dataStore, resourceKey, resumePositionToPersist(active))
+                com.example.domain.engine.ListeningTime.setPlaying("video:${decision.playbackUrl}", false)
                 active.release()
             }
         }

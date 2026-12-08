@@ -343,6 +343,14 @@ class MainViewModel internal constructor(
         launchGuarded {
             val result = PlacementCat.result(_placementItems.value, state)
             diagnosticController.applyPlacementResult(result)
+            // 8 Dec 2026 (Verlauf): one append-only point per finished adaptive placement (never back-filled).
+            result.cat?.let { cat ->
+                kotlinx.coroutines.withContext(Dispatchers.IO) {
+                    com.example.domain.engine.LevelHistoryStore(
+                        com.example.domain.engine.ListeningTime.progressDir(getApplication<Application>().filesDir)
+                    ).append(System.currentTimeMillis(), cat.theta.toDouble(), cat.standardError.toDouble(), cat.band.labelDe, result.calibrated)
+                }
+            }
             _placementResult.value = result
             _placementPending.value = !result.calibrated
             placementDraft = null
@@ -1770,7 +1778,9 @@ class MainViewModel internal constructor(
                     // 7 Dec 2026: the FSRS review log + fitted weights and the funnel/diagnostics
                     // files are learner data too and used to survive "Alle Lerndaten löschen".
                     File(getApplication<Application>().filesDir, "fsrs"),
-                    File(getApplication<Application>().filesDir, "diagnostics")
+                    File(getApplication<Application>().filesDir, "diagnostics"),
+                    // 8 Dec 2026 (Verlauf): listening-minutes and level history. Wiped, not in the backup scope.
+                    File(getApplication<Application>().filesDir, "progress")
                 ).forEach { directory ->
                     check(!directory.exists() || directory.deleteRecursively()) {
                         "Could not delete ${directory.name}."
