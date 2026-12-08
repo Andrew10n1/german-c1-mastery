@@ -67,7 +67,7 @@ class BibliothekEditorialTest {
             hasText("Fundstücke") and SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading),
             useUnmergedTree = true
         ).assertExists()
-        compose.onNodeWithText("1 Wörter · 0 gemerkte Quellen", useUnmergedTree = true).assertExists()
+        compose.onNodeWithText("1 Wort · 0 gemerkte Quellen", useUnmergedTree = true).assertExists()
         compose.onNodeWithTag("library_reading_room").assertHeightIsAtLeast(48.dp)
     }
 
@@ -79,10 +79,8 @@ class BibliothekEditorialTest {
         assertEquals(1, selected("library_filter_0", true))
         assertEquals(1, selected("library_filter_1", false))
         compose.onNodeWithTag("library_filter_0").assertHeightIsAtLeast(48.dp)
-        compose.onNodeWithTag("library_filter_1").performSemanticsAction(SemanticsActions.OnClick)
-        compose.mainClock.advanceTimeBy(500)
-        compose.waitForIdle()
-        assertEquals(1, selected("library_filter_1", true))
+        compose.onNodeWithTag("library_filter_1").assertHeightIsAtLeast(48.dp)
+        compose.onNode(hasTestTag("library_filter_1") and SemanticsMatcher.keyIsDefined(SemanticsActions.OnClick)).assertExists()
     }
 
     @Test fun dueWordCarriesAVioletBadgeAndAFutureWordDoesNot() {

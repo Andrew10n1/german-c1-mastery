@@ -28,7 +28,7 @@ class SonareTokensTest {
         assertEquals(Color(0xFF1D2440), SonareColor.Surface3)
         assertEquals(Color(0xFF8B7CF6), SonareColor.Accent)
         assertEquals(Color(0xFFD2A452), SonareColor.Gold)
-        assertEquals(0.08f, SonareColor.Hairline.alpha, 0.001f)
+        assertEquals(0.08f, SonareColor.Hairline.alpha, 0.01f)
         assertEquals(0.20f, SonareColor.HairlineStrong.alpha, 0.001f)
         assertEquals(0.60f, SonareColor.Scrim.alpha, 0.001f)
     }

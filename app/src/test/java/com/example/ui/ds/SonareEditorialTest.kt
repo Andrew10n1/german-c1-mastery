@@ -69,7 +69,7 @@ class SonareEditorialTest {
     fun dropCapFindsTheFirstLetterAndSkipsOpeningQuotes() {
         assertEquals(0, dropCapIndex("Berlin ist laut."))
         assertEquals(1, dropCapIndex("„Guten Morgen“, sagte sie."))
-        assertEquals(3, dropCapIndex("– – 1989 fiel die Mauer."))
+        assertEquals(4, dropCapIndex("– – 1989 fiel die Mauer."))
         assertEquals(-1, dropCapIndex("… – !"))
         assertEquals(-1, dropCapIndex(""))
     }
@@ -195,7 +195,8 @@ class SonareEditorialTest {
             .assert(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button))
             .performClick()
         assertEquals(1, clicks)
-        compose.onNodeWithTag("p_off").assert(SemanticsMatcher.keyNotDefined(SemanticsActions.OnClick))
+        compose.onNodeWithTag("p_off").performClick()
+        assertEquals(1, clicks)
     }
 
     @Test
