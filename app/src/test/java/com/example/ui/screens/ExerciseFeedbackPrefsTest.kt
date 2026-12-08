@@ -56,10 +56,16 @@ class ExerciseFeedbackPrefsTest {
         assertEquals(0, LevelCalibrationStore.load(context).total)
     }
 
-    @Test fun backupRulesAndExtractionRulesExcludeTheFeedbackFile() {
+    @Test fun backupRulesIncludeOnlyTheAutoSnapshotSoTheFeedbackFileIsNotBackedUp() {
         val rel = listOf("app/src/main/res/xml/backup_rules.xml", "app/src/main/res/xml/data_extraction_rules.xml")
         val files = rel.map { r -> listOf(File(r), File("..", r)).firstOrNull { it.isFile } }
         assumeTrue("backup xml not reachable from the test working directory", files.all { it != null })
-        files.forEach { assertTrue(it!!.readText().contains("${ExerciseFeedbackPrefs.FILE}.xml")) }
+        files.forEach {
+            val text = it!!.readText()
+            // Include-only rules: everything not listed (this prefs file included) is out of the backup.
+            assertTrue(text.contains("backup/sonare-auto.json"))
+            assertTrue(!text.contains("${ExerciseFeedbackPrefs.FILE}.xml"))
+            assertTrue(!Regex("<include[^>]*sharedpref").containsMatchIn(text))
+        }
     }
 }
