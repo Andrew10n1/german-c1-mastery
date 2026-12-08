@@ -27,7 +27,7 @@ for attempt in 1 2 3; do
     echo "::error::Test failures detected; not a network/dependency flake. No retry." | tee -a "$log"
     exit "$status"
   fi
-  if grep -qE "MavenArtifactFetcher|Could not (resolve|download|GET)|Connection (reset|timed out)|SocketTimeoutException|UnknownHostException|Read timed out|HTTP/[0-9.]+ 429|status code: 429|Too Many Requests|Premature end of Content-Length|Could not resolve host|fatal: unable to access|TLS connection was non-properly terminated|Configuration cache state could not be cached" "$attempt_log"; then
+  if grep -qE "MavenArtifactFetcher|Could not (resolve|download|GET)|Connection (reset|timed out)|SocketTimeoutException|UnknownHostException|Read timed out|HTTP/[0-9.]+ 429|status code: 429|Too Many Requests|Premature end of Content-Length|Could not resolve host|fatal: unable to access|TLS connection was non-properly terminated|Configuration cache state could not be cached|Premature EOF|Failed to install the following SDK components" "$attempt_log"; then
     rm -f "$attempt_log"
     if [ "$attempt" -lt 3 ]; then
       delay=$((attempt * ${CI_RETRY_BASE_DELAY_SECONDS:-60}))
