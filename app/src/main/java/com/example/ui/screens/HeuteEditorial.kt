@@ -320,8 +320,8 @@ internal fun HeuteGoalRing(
     Box(
         modifier = modifier
             .size(ringSize)
-            .clearAndSetSemantics { contentDescription = heuteGoalRingDescription(minutesToday, goalMinutes) }
-            .testTag("heute_goal_ring"),
+            .testTag("heute_goal_ring")
+            .clearAndSetSemantics { contentDescription = heuteGoalRingDescription(minutesToday, goalMinutes) },
         contentAlignment = Alignment.Center
     ) {
         Canvas(modifier = Modifier.matchParentSize()) {
@@ -380,8 +380,8 @@ internal fun HeuteWeekStrip(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .clearAndSetSemantics { contentDescription = heuteWeekDescription(days) }
             .testTag("heute_week_strip")
+            .clearAndSetSemantics { contentDescription = heuteWeekDescription(days) }
     ) {
         days.forEach { d ->
             Column(

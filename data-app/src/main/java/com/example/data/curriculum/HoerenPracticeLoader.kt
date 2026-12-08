@@ -85,7 +85,7 @@ object HoerenPracticeLoader {
 
     fun parse(root: JSONObject): List<HoerenPracticeSet> {
         val labels = root.optJSONObject("labels")
-        val itemsLabel = labels?.optString("items").orEmpty().ifBlank { "Fragen und Optionen geschrieben von Instinct, nicht von Menschen geprüft" }
+        val itemsLabel = labels?.optString("items").orEmpty().ifBlank { "Fragen und Optionen modellgeschätzt (KI-entworfen), nicht von Menschen geprüft" }
         val audioLabel = labels?.optString("audio").orEmpty().ifBlank { "Audio per Spracherkennung geprüft, nicht von Menschen angehört" }
         val arr = root.optJSONArray("passages") ?: return emptyList()
         val seen = mutableSetOf<String>()
