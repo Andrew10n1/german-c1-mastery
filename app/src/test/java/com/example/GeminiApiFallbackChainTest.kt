@@ -74,4 +74,29 @@ class GeminiApiFallbackChainTest {
             }
         }
     }
+
+    @Test
+    fun `a rate limit on both flash models reaches the lite model`() = runBlocking {
+        val tried = mutableListOf<String>()
+        val result = GeminiApiClient.withTextFallback { model ->
+            tried.add(model)
+            if (model != GeminiApiClient.TEXT_MODEL_LITE) throw GeminiApiException(429, "rate limited")
+            "ok"
+        }
+        assertEquals(listOf(GeminiApiClient.TEXT_MODEL, GeminiApiClient.TEXT_MODEL_FALLBACK, GeminiApiClient.TEXT_MODEL_LITE), tried)
+        assertEquals("ok", result)
+    }
+
+    @Test
+    fun `an unknown lite model id keeps the earlier rate limit error`() {
+        val e = assertThrows(GeminiApiException::class.java) {
+            runBlocking {
+                GeminiApiClient.withTextFallback { model ->
+                    if (model == GeminiApiClient.TEXT_MODEL_LITE) throw GeminiApiException(404, "model not found")
+                    throw GeminiApiException(429, "rate limited")
+                }
+            }
+        }
+        assertEquals(429, e.statusCode)
+    }
 }

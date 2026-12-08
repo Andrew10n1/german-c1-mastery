@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -20,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.TranscriptQuestion
+import com.example.TranscriptQuestionCache
 import com.example.TranscriptQuestionGenerator
 import com.example.ai.AiOrchestrator
 import com.example.ai.AiTask
@@ -66,12 +68,20 @@ internal fun TranscriptQuestionsSection(transcriptText: String, seedKey: String,
     var failure by remember(seedKey) { mutableStateOf<TranscriptQuestionFailure?>(null) }
     var reportIndex by remember(seedKey) { mutableStateOf(-1) }
     val white = Color.White.copy(alpha = 0.9f)
+    val cache = remember { TranscriptQuestionCache(java.io.File(activity?.filesDir ?: java.io.File(System.getProperty("java.io.tmpdir") ?: "."), "transcript_questions")) }
+    // Saved questions need no key and no network: a transcript is asked about once, then served from the device.
+    LaunchedEffect(seedKey, transcriptText) {
+        if (questions.isEmpty()) {
+            val saved = withContext(Dispatchers.IO) { cache.load(transcriptText) }
+            if (saved != null && questions.isEmpty()) { questions.addAll(saved); picks.clear(); picks.addAll(saved.map { -1 }) }
+        }
+    }
 
     Column(modifier.fillMaxWidth().testTag("transcript_questions"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("Fragen zum Gespräch", fontSize = 20.sp, color = white, modifier = Modifier.testTag("transcript_questions_title"))
         Text(
             "Vom Modell aus dem Transkript des Anbieters formuliert, modellgeschätzt und nicht von Menschen geprüft. " +
-                "Nur auf Tipp, braucht Netz und deinen Gemini-Key.",
+                "Nur auf Tipp, braucht beim ersten Mal Netz und deinen Gemini-Key; danach bleiben die Fragen auf dem Gerät.",
             fontSize = 13.sp, color = white, modifier = Modifier.testTag("transcript_questions_note")
         )
         if (questions.isEmpty()) {
@@ -93,7 +103,7 @@ internal fun TranscriptQuestionsSection(transcriptText: String, seedKey: String,
                                     temperature = 0.3,
                                 ).text
                                 val parsed = TranscriptQuestionGenerator.parse(raw, transcriptText, seed = System.nanoTime())
-                                if (parsed.size >= TranscriptQuestionGenerator.MIN_ACCEPTED) null to parsed
+                                if (parsed.size >= TranscriptQuestionGenerator.MIN_ACCEPTED) { withContext(Dispatchers.IO) { cache.save(transcriptText, parsed) }; null to parsed }
                                 else TranscriptQuestionFailure.NOTHING_USABLE to emptyList()
                             }
                         } catch (c: CancellationException) {

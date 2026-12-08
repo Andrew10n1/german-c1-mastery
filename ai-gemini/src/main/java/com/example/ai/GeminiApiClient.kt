@@ -42,6 +42,12 @@ data class GeminiSpeechTurn(
 object GeminiApiClient {
     const val TEXT_MODEL = GEMINI_TEXT_MODEL
     const val TEXT_MODEL_FALLBACK = "gemini-3.5-flash"
+    /**
+     * Third hop (8 Dec 2026): a lighter model whose free-tier quota is separate from the two above. The id follows the
+     * family naming and could not be checked against Google's model list from the build sandbox: a 404 on this hop is
+     * skipped (the earlier rate-limit error is reported instead), so a wrong id cannot break text generation.
+     */
+    const val TEXT_MODEL_LITE = "gemini-3.5-flash-lite"
     const val LIVE_MODEL = "gemini-3.8-live"
     const val TTS_MODEL = "gemini-3.8-flash-tts"
     const val TTS_MODEL_FALLBACK = "gemini-3.5-flash-tts"
@@ -132,7 +138,7 @@ object GeminiApiClient {
         }
     }
 
-    private fun fallbackChain(): List<String> = listOf(TEXT_MODEL, TEXT_MODEL_FALLBACK)
+    private fun fallbackChain(): List<String> = listOf(TEXT_MODEL, TEXT_MODEL_FALLBACK, TEXT_MODEL_LITE)
 
     /**
      * D-20 (29 Nov 2026): statuses worth retrying on the fallback model —
@@ -161,6 +167,9 @@ object GeminiApiClient {
             try {
                 return call(model)
             } catch (e: GeminiApiException) {
+                // Unknown lite model id: keep the real earlier failure rather than a misleading 404.
+                val earlier = lastError
+                if (model == TEXT_MODEL_LITE && e.statusCode == 404 && earlier != null) throw earlier
                 if (!isFallbackEligible(e)) throw e
                 lastError = e
             } catch (e: IOException) {
