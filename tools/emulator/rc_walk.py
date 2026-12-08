@@ -349,6 +349,11 @@ def walk_podcasts(prefix):
     blank_check('%s podcasts' % prefix, xml)
     if prefix != 'rc_a':
         return
+    # 8 Dec 2026: the CI emulator often has no internet (the app shows its offline banner on every screen). Then a stream
+    # cannot be proven either way: record a NOTE, never a pass, and still require the screens to open without a crash.
+    offline = any('Du bist offline' in l or l.startswith('Offline –') for l in labels(xml))
+    if offline:
+        notes.append('%s: emulator offline at Podcasts: feed MP4 and Commons WebM playback NOT verified' % prefix)
     # 1. Feed MP4: the video feed card, then the newest episode.
     found = False
     for k in range(6):
@@ -365,7 +370,10 @@ def walk_podcasts(prefix):
         labs = labels(xml)
         L('video feed labels: ' + ' | '.join(l[:40] for l in labs)[:600])
         if any('nicht laden' in l for l in labs):
-            fails.append('%s video feed: episode list failed to load (online)' % prefix)
+            if offline:
+                passes.append('%s video feed shows its offline error state' % prefix)
+            else:
+                fails.append('%s video feed: episode list failed to load (online)' % prefix)
         else:
             title_y = max([y for l, x, y in nodes(xml) if l.strip() == 'tagesschau in 100 Sekunden'] or [300])
             cards = [c for c in clickables(xml, ymin=title_y + 40, min_h=120)]
@@ -380,15 +388,20 @@ def walk_podcasts(prefix):
     # 2. Commons WebM: a catalogue entry marked "Video in der App".
     xml = dump('%s_pod_list_b' % prefix)
     found = False
-    for k in range(12):
+    for k in range(16):
         if tap(xml, ['Video in der App'], ymin=300):
             found = True; break
         sh('adb shell input swipe 540 1800 540 700 400', 20); time.sleep(2)
         xml = dump('%s_pod_list_b%d' % (prefix, k))
     if not found:
+        found = tap(xml, ['Video in der App'], ymin=300)
+    if not found:
         fails.append('%s podcasts: no catalogue entry "Video in der App" found' % prefix); return
     time.sleep(6)
-    play_and_check(prefix, 'commons_webm')
+    if offline:
+        check('%s commons video detail (offline)' % prefix)
+    else:
+        play_and_check(prefix, 'commons_webm')
     sh('adb shell input keyevent 4', 20); time.sleep(3)
 
 def walk_exams(prefix):
