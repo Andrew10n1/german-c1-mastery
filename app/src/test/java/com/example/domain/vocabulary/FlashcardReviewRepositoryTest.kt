@@ -86,7 +86,8 @@ class FlashcardReviewRepositoryTest {
         repository.recordReview(card("k"), CardGrade.KNEW, today, emptyMap(), emptyMap())
         repository.recordReview(card("a"), CardGrade.ALMOST, today, emptyMap(), emptyMap())
         repository.recordReview(card("m"), CardGrade.MISSED, today, emptyMap(), emptyMap())
-        assertEquals(listOf("k" to 4, "a" to 2, "m" to 1), srsWrites.map { it.first.id to it.second })
+        repository.recordReview(card("e"), CardGrade.EASY, today, emptyMap(), emptyMap())
+        assertEquals(listOf("k" to 3, "a" to 2, "m" to 1, "e" to 4), srsWrites.map { it.first.id to it.second })
     }
 
     @Test

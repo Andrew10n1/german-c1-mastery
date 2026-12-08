@@ -12,15 +12,26 @@ import org.junit.Test
 class FlashcardSessionLogicTest {
     private val today = 20_000L
 
-    @Test fun threeSelfGradesMapToExistingSchedulerOutcomesInOrder() {
-        assertEquals(listOf("Nochmal", "Schwer", "Gut"), SelfGrade.entries.map { it.labelDe })
-        assertEquals(listOf(CardGrade.MISSED, CardGrade.ALMOST, CardGrade.KNEW), SelfGrade.entries.map { it.grade })
+    @Test fun fourSelfGradesMapToSchedulerOutcomesInOrder() {
+        assertEquals(listOf("Nochmal", "Schwer", "Gut", "Leicht"), SelfGrade.entries.map { it.labelDe })
+        assertEquals(listOf(CardGrade.MISSED, CardGrade.ALMOST, CardGrade.KNEW, CardGrade.EASY), SelfGrade.entries.map { it.grade })
+    }
+
+    @Test fun leichtSchedulesFurtherOutThanGut() {
+        // New card: Gut = box 1 (morgen), Leicht = box 2 (in 2 Tagen).
+        assertEquals("morgen", FlashcardSessionLogic.hintFor(CardGrade.KNEW, null, today))
+        assertEquals("in 2 Tagen", FlashcardSessionLogic.hintFor(CardGrade.EASY, null, today))
+        // Box 2: Gut = box 3 (4 days), Leicht = box 4 (8 days).
+        val box2 = CardState(2, today)
+        assertEquals("in 4 Tagen", FlashcardSessionLogic.hintFor(CardGrade.KNEW, box2, today))
+        assertEquals("in 8 Tagen", FlashcardSessionLogic.hintFor(CardGrade.EASY, box2, today))
     }
 
     @Test fun gradeTagsKeepTheExistingOnesForAgainAndKnew() {
         assertEquals("flashcards_again", SelfGrade.AGAIN.tag)
         assertEquals("flashcards_knew", SelfGrade.GOOD.tag)
         assertEquals("flashcards_hard", SelfGrade.HARD.tag)
+        assertEquals("flashcards_easy", SelfGrade.EASY.tag)
     }
 
     @Test fun everyGradeHasADistinctSchedulerOutcome() {

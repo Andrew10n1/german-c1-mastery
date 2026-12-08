@@ -39,9 +39,11 @@ class FlashcardUiTest {
         compose.onNodeWithTag("flashcards_again").assertContentDescriptionEquals("Nochmal. Nächste Wiederholung: morgen")
         compose.onNodeWithTag("flashcards_hard").assertContentDescriptionEquals("Schwer. Nächste Wiederholung: morgen")
         compose.onNodeWithTag("flashcards_knew").assertContentDescriptionEquals("Gut. Nächste Wiederholung: morgen")
+        compose.onNodeWithTag("flashcards_easy").assertContentDescriptionEquals("Leicht. Nächste Wiederholung: morgen")
         compose.onNodeWithTag("flashcards_hard").performClick()
         compose.onNodeWithTag("flashcards_knew").performClick()
-        assertEquals(listOf(SelfGrade.HARD, SelfGrade.GOOD), clicked)
+        compose.onNodeWithTag("flashcards_easy").performClick()
+        assertEquals(listOf(SelfGrade.HARD, SelfGrade.GOOD, SelfGrade.EASY), clicked)
     }
 
     @Test fun gradeButtonsAreTallEnoughToHit() {

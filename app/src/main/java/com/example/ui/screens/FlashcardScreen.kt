@@ -105,8 +105,8 @@ import kotlinx.coroutines.withContext
  * vocabulary only.
  *
  * Editorial pass (7 Dec 2026, UX audit B5): one accent (violet), Material icons with spoken names
- * instead of hand-drawn ones, self-rating buttons Nochmal / Schwer / Gut with the scheduler's next
- * interval ([SelfGrade], no scheduling change), a sticky "Üben" bar on the overview with the
+ * instead of hand-drawn ones, self-rating buttons Nochmal / Schwer / Gut / Leicht with the scheduler's next
+ * interval ([SelfGrade]), a sticky "Üben" bar on the overview with the
  * coverage chart collapsed, a quit confirmation once cards were answered, and a session summary
  * (cards, retention, time).
  */
@@ -379,7 +379,7 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, o
     LaunchedEffect(typed, position) {
         if (result == null && !revealed && typed.isNotBlank() && FlashcardEngine.checkAnswer(typed, answer) == CardGrade.KNEW) finish(CardGrade.KNEW)
     }
-    LaunchedEffect(result) { if (result == CardGrade.KNEW) { delay(550); position++ } }
+    LaunchedEffect(result) { if (result == CardGrade.KNEW || result == CardGrade.EASY) { delay(550); position++ } }
     LaunchedEffect(position) { if (hasCloze) runCatching { focusRequester.requestFocus() } }
 
     Box(Modifier.fillMaxSize()) {
@@ -467,7 +467,7 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, o
                         Text("Wie gut wusstest du es?", style = DaylightLabel.copy(letterSpacing = 0.sp), color = Soft, textAlign = TextAlign.Center)
                         Spacer(Modifier.height(14.dp))
                         // Self-rating with the scheduler's real next interval under each label.
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             SelfGrade.entries.forEach { sg ->
                                 GradeButton(
                                     sg, FlashcardSessionLogic.hintFor(sg.grade, states[card.id], today),
@@ -502,12 +502,12 @@ internal fun GradeButton(grade: SelfGrade, hint: String, onClick: () -> Unit, mo
             .then(if (primary) Modifier else Modifier.border(1.dp, Color.White.copy(alpha = 0.14f), shape))
             .clickable(role = Role.Button, onClick = onClick)
             .semantics { contentDescription = FlashcardSessionLogic.gradeDescriptionDe(grade, hint) }
-            .padding(horizontal = 8.dp, vertical = 10.dp)
+            .padding(horizontal = 4.dp, vertical = 10.dp)
             .testTag(grade.tag),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Text(grade.labelDe, style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 16.sp, lineHeight = 22.sp), color = label, textAlign = TextAlign.Center)
+        Text(grade.labelDe, style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 15.sp, lineHeight = 22.sp), color = label, textAlign = TextAlign.Center)
         Text(hint, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal, fontSize = 12.sp, lineHeight = 16.sp), color = label.copy(alpha = 0.78f), textAlign = TextAlign.Center)
     }
 }
@@ -571,11 +571,12 @@ internal fun QuitDialog(onContinue: () -> Unit, onQuit: () -> Unit) {
 @Composable
 private fun ResultWash(grade: CardGrade, selfRated: Boolean, answer: String, nextDue: String, onContinue: () -> Unit) {
     val glow = when (grade) {
-        CardGrade.KNEW -> Brush.radialGradient(listOf(Immersive.Violet.copy(alpha = 0.16f), Color.Transparent), radius = 1100f)
+        CardGrade.EASY, CardGrade.KNEW -> Brush.radialGradient(listOf(Immersive.Violet.copy(alpha = 0.16f), Color.Transparent), radius = 1100f)
         CardGrade.ALMOST -> Brush.radialGradient(listOf(Immersive.Violet.copy(alpha = 0.08f), Color.Transparent), radius = 1100f)
         CardGrade.MISSED -> Brush.radialGradient(listOf(Color.White.copy(alpha = 0.05f), Color.Transparent), radius = 1300f)
     }
     val headline = when (grade) {
+        CardGrade.EASY -> "Leicht gemerkt"
         CardGrade.KNEW -> if (selfRated) "Gut gemerkt" else "Richtig"
         CardGrade.ALMOST -> if (selfRated) "Schwer, kommt bald wieder" else "Fast, achte auf die Schreibung"
         CardGrade.MISSED -> "Kommt gleich nochmal"

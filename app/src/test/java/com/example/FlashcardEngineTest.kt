@@ -51,6 +51,14 @@ class FlashcardEngineTest {
         assertEquals(CardState(2, 106), FlashcardEngine.nextState(b, CardGrade.ALMOST, 105))
     }
 
+    @Test fun easySkipsOneBoxAheadOfKnewAndIsCapped() {
+        assertEquals(CardState(2, 102), FlashcardEngine.nextState(null, CardGrade.EASY, 100))
+        assertEquals(CardState(4, 108), FlashcardEngine.nextState(CardState(2, 100), CardGrade.EASY, 100))
+        val last = FlashcardEngine.intervals.lastIndex
+        assertEquals(CardState(last, 100 + FlashcardEngine.intervals[last]), FlashcardEngine.nextState(CardState(last - 1, 100), CardGrade.EASY, 100))
+        assertEquals(CardState(last, 100 + FlashcardEngine.intervals[last]), FlashcardEngine.nextState(CardState(last, 100), CardGrade.EASY, 100))
+    }
+
     @Test fun savedWordBecomesCardAndComesFirst() {
         val c = FlashcardEngine.fromSavedWord("saved-word:1", "Rückgrat", "backbone", "Das Rückgrat der Wirtschaft ist der Mittelstand.", "")
         assertNotNull(c)
@@ -114,7 +122,8 @@ class VocabCoverageTest {
     }
 
     @Test fun srsQualityMapping() {
-        assertEquals(4, FlashcardEngine.srsQuality(CardGrade.KNEW))
+        assertEquals(4, FlashcardEngine.srsQuality(CardGrade.EASY))
+        assertEquals(3, FlashcardEngine.srsQuality(CardGrade.KNEW))
         assertEquals(2, FlashcardEngine.srsQuality(CardGrade.ALMOST))
         assertEquals(1, FlashcardEngine.srsQuality(CardGrade.MISSED))
     }

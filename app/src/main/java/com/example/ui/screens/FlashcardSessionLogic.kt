@@ -7,17 +7,16 @@ import com.example.domain.vocabulary.FlashcardEngine
 /**
  * The self-rating buttons shown after "Lösung zeigen" (7 Dec 2026, UX audit B5).
  *
- * Today's scheduler has three outcomes ([CardGrade]: KNEW, ALMOST, MISSED; the shared SRS/FSRS
- * write maps them through [FlashcardEngine.srsQuality] to 4, 2 and 1). No fourth outcome exists,
- * so no "Leicht" button is offered: it would have to schedule exactly like "Gut", which would be
- * a button that promises something the scheduler does not do. Adding a real fourth grade is a
- * scheduling change and a decision for the owner; this enum is the single place to extend then.
- * Scheduling math is untouched: the interval hints are computed with [FlashcardEngine.nextState].
+ * Four outcomes, matching the shared 1..4 scale ([FlashcardEngine.srsQuality]): Nochmal (MISSED, 1),
+ * Schwer (ALMOST, 2), Gut (KNEW, 3) and Leicht (EASY, 4). Leicht is real: it skips one Leitner box
+ * further than Gut ([FlashcardEngine.nextState]), so its interval hint is longer. The interval hints
+ * are computed with the same function, so a button never promises more than the scheduler does.
  */
 internal enum class SelfGrade(val labelDe: String, val grade: CardGrade, val tag: String) {
     AGAIN("Nochmal", CardGrade.MISSED, "flashcards_again"),
     HARD("Schwer", CardGrade.ALMOST, "flashcards_hard"),
-    GOOD("Gut", CardGrade.KNEW, "flashcards_knew")
+    GOOD("Gut", CardGrade.KNEW, "flashcards_knew"),
+    EASY("Leicht", CardGrade.EASY, "flashcards_easy")
 }
 
 /** Pure rules of the Vokabelkarten session: interval hints, retention, elapsed time, plurals. */

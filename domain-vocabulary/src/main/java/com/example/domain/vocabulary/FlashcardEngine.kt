@@ -25,7 +25,11 @@ data class Flashcard(
     val derb: Boolean = false
 )
 
-enum class CardGrade { KNEW, ALMOST, MISSED }
+/**
+ * Review outcomes, best first. EASY ("Leicht", added 8 Dec 2026) is only ever chosen by the learner's
+ * self-rating; typed answers grade as KNEW, ALMOST or MISSED.
+ */
+enum class CardGrade { EASY, KNEW, ALMOST, MISSED }
 
 data class CardState(val box: Int, val dueDay: Long)
 
@@ -146,6 +150,11 @@ object FlashcardEngine {
     fun nextState(old: CardState?, grade: CardGrade, today: Long): CardState {
         val box = old?.box ?: 0
         return when (grade) {
+            // Leicht skips one Leitner box ahead of Gut.
+            CardGrade.EASY -> {
+                val nb = (box + 2).coerceAtMost(intervals.lastIndex)
+                CardState(nb, today + intervals[nb])
+            }
             CardGrade.KNEW -> {
                 val nb = (box + 1).coerceAtMost(intervals.lastIndex)
                 CardState(nb, today + intervals[nb])
@@ -181,10 +190,13 @@ object FlashcardEngine {
     /**
      * Engine SRS bridge (Lane P audit, 3 Dec 2026, Instinct): flashcard grades also feed the
      * shared srs_card_state / mastery path, so Fortschritt, the Heute due badge and the
-     * SRS-Prognose see flashcard work. Typed exact recall maps to 4, one typo to 2, a miss to 1.
+     * SRS-Prognose see flashcard work. The shared scale is 1..4 (Nochmal, Schwer, Gut, Leicht):
+     * Leicht maps to 4, Gut and typed exact recall to 3, one typo to 2, a miss to 1. Before 8 Dec 2026
+     * Gut/exact recall wrote 4; a 3 is the more conservative, honest value for it.
      */
     fun srsQuality(grade: CardGrade): Int = when (grade) {
-        CardGrade.KNEW -> 4
+        CardGrade.EASY -> 4
+        CardGrade.KNEW -> 3
         CardGrade.ALMOST -> 2
         CardGrade.MISSED -> 1
     }
