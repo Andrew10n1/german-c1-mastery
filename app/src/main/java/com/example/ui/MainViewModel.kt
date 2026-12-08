@@ -960,6 +960,7 @@ class MainViewModel internal constructor(
 
     internal fun reportFailure(what: String, userText: String, error: Throwable) {
         android.util.Log.w("MainViewModel", what + " failed", error)
+        com.example.diagnostics.ErrorLog.record("MainViewModel", what + " failed", error)
         _userMessages.tryEmit(userText)
     }
 
@@ -1184,6 +1185,7 @@ class MainViewModel internal constructor(
             } catch (error: Exception) {
                 // Best-effort; assessment still records evidence. Logged, not shown.
                 android.util.Log.w("MainViewModel", "beginAuthenticLessonStage failed", error)
+                com.example.diagnostics.ErrorLog.record("MainViewModel", "beginAuthenticLessonStage failed", error)
             }
         }
     }
@@ -1341,6 +1343,7 @@ class MainViewModel internal constructor(
             throw cancelled
         } catch (error: Exception) {
             runCatching { android.util.Log.w("MainViewModel", "startup job failed", error) }
+            com.example.diagnostics.ErrorLog.record("MainViewModel", "startup job failed", error)
         }
     }
 

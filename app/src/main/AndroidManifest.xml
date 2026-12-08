@@ -24,6 +24,16 @@
         android:networkSecurityConfig="@xml/network_security_config"
         android:theme="@style/Theme.MyApplication">
         <profileable android:shell="true" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fehlerbericht"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
         <!-- Optional remote diagnostics endpoint (funnel events + crash reports).
              Empty by default: with no endpoint configured the app stays local-only.
              Values are injected by CI from secrets at build time, never committed. -->

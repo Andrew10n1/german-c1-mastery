@@ -225,3 +225,13 @@ Unverified, with what would verify each:
 6. Layout of four weighted tertiary buttons on a 360 dp screen ("Zu schwer" may wrap); feedback row on the dark Originaltexte surface (contentColor White).
 7. `ArticleExercisesSection.kt` is likely also edited by the `claude/exercise-types` branch: expect a small merge conflict at the `exercises` remember block and above the "Weiter" button.
 8. Whether the nudge is statistically sensible (one tap = one extra answer) is a prior, not fitted; the calibration needs 15 answers before any hint shows.
+
+## Fehler melden (branch claude/fehler-melden), unverified
+1. Emulator: Profil > Diagnose > "Fehler melden" opens the full-screen preview; the shown text is exactly what "Teilen" (system share sheet via FileProvider `<applicationId>.fehlerbericht`, cache/fehlerbericht) and "Bericht speichern" (CreateDocument text/plain) write. Share sheet and document picker never exercised on a device.
+2. FileProvider authority/paths and the manifest merge (`:app:processDebugManifest` compiled, but no installed-APK run; `rc_walk.py` untouched and not run).
+3. Preview dialog layout on a 360 dp screen (three buttons in one Row may wrap/clip); uses plain Material3, not the Immersive design system.
+4. Only `ErrorReportTest` (pure, core-diagnostics) ran. No test covers `collectFehlerbericht` (needs Context/Room/Keystore) or the FileProvider path.
+5. Redaction is allowlist-by-shape: crash exception MESSAGES are dropped, frames and class names kept. A class or method name is assumed never to hold learner text. Funnel props are dropped, only event names stay.
+6. `ErrorLog` call sites: MainViewModel.reportFailure, beginAuthenticLessonStage, startup job, ArticleReader preference write. `reportFailure(what, ...)` callers must pass a fixed label, not learner text (not audited for every caller).
+7. `ErrorLog` file (filesDir/error-log/errors.log) is not removed by "Berichte löschen"; it is bounded to 50 lines.
+8. Schema version is read from the open Room DB (`openHelper.readableDatabase.version`); on a DB that is not yet open this opens it on the IO thread.
