@@ -28,6 +28,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -44,6 +45,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import androidx.datastore.preferences.core.edit
+import com.example.audio.SpeechDurationSource
 import com.example.audio.rememberGermanSpeechRecognizerController
 import com.example.data.curriculum.HoerbuchClip
 import com.example.data.curriculum.HoerbuchLibrary
@@ -51,6 +53,7 @@ import com.example.data.curriculum.HoerbuchLoader
 import com.example.data.settings.ContentPrefs
 import com.example.data.settings.contentDataStore
 import com.example.domain.engine.RetellCoverage
+import com.example.domain.engine.RetellDelivery
 import com.example.ui.ds.DaylightLabel
 import com.example.ui.ds.HeroDecor
 import com.example.ui.ds.Immersive
@@ -95,6 +98,7 @@ fun HoerbuchRetellScreen(
     var retell by rememberSaveable(index) { mutableStateOf("") }
     var evaluated by rememberSaveable(index) { mutableStateOf(false) }
     var showOriginal by rememberSaveable(index) { mutableStateOf(false) }
+    val takes = remember(index) { mutableStateListOf<RetellDelivery.Take>() }
     var playing by remember { mutableStateOf(false) }
     var consent by remember { mutableStateOf<Boolean?>(null) }
     var armed by remember { mutableStateOf(false) }
@@ -121,6 +125,14 @@ fun HoerbuchRetellScreen(
         val spoken = speech.finalTranscription
         if (armed && !speech.isListening && spoken.isNotBlank()) {
             retell = listOf(retell, spoken.trim()).filter { it.isNotBlank() }.joinToString(" ")
+            // Tempo and fillers come from the recogniser's own per-take measurement (existing analyzeProsody run in onResults);
+            // only a take with measured speech boundaries gets a duration.
+            val m = speech.prosodyMetrics
+            takes += RetellDelivery.Take(
+                spoken.trim(),
+                m?.let { if (it.durationSource == SpeechDurationSource.MEASURED_SPEECH_BOUNDARIES) it.durationSeconds else null },
+                m?.detectedFillers.orEmpty()
+            )
             armed = false
         }
     }
@@ -217,6 +229,8 @@ fun HoerbuchRetellScreen(
                                 RetellCoverage.score(clip.sentences.joinToString(" ") { it.text }, retell, ranks)
                             }
                             RetellResultCard(result)
+                            val delivery = remember(retell, takes.size) { RetellDelivery.analyze(takes.toList(), retell) }
+                            RetellDeliveryCard(delivery)
                             ImmersiveButton(
                                 if (showOriginal) "Original ausblenden" else "Original lesen", { showOriginal = !showOriginal },
                                 "hoerbuch_retell_original_toggle", primary = false, accent = ac
@@ -277,6 +291,45 @@ private fun RetellResultCard(result: RetellCoverage.Result) {
         Text(
             "Regelbasiert gezählt, ohne KI: welche Inhaltswörter des Originals in deiner Nacherzählung vorkommen. Das ist keine Note für dein Deutsch; eigene Worte für denselben Inhalt zählen hier nicht mit.",
             style = bodyStyle.copy(fontSize = 13.sp), color = Color.White.copy(alpha = 0.6f), modifier = Modifier.testTag("hoerbuch_retell_note")
+        )
+    }
+}
+
+@Composable
+private fun RetellDeliveryCard(d: RetellDelivery.Result) {
+    Column(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Immersive.Surface1).padding(16.dp).testTag("hoerbuch_retell_delivery"),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Text("TEMPO, ZÖGERUNGEN, LÄNGE", style = DaylightLabel, color = AccentText)
+        val sentenceText = d.sentences?.let { "$it Sätze" } ?: "Sätze nicht erkannt"
+        Text(
+            "$sentenceText, ${d.words} Wörter", style = daylightSerif(22.sp), color = Color.White,
+            modifier = Modifier.testTag("hoerbuch_retell_length")
+        )
+        Text(
+            when (d.lengthCheck) {
+                RetellDelivery.LengthCheck.BELOW -> "Gewünscht waren vier bis sechs Sätze; das waren weniger."
+                RetellDelivery.LengthCheck.IN_RANGE -> "Das liegt im gewünschten Rahmen von vier bis sechs Sätzen."
+                RetellDelivery.LengthCheck.ABOVE -> "Gewünscht waren vier bis sechs Sätze; das waren mehr."
+                RetellDelivery.LengthCheck.UNKNOWN ->
+                    "Die Spracherkennung hat keine Satzzeichen geliefert, deshalb lässt sich die Satzzahl (gewünscht: vier bis sechs) nicht zählen."
+            },
+            style = bodyStyle, color = Color.White.copy(alpha = 0.85f)
+        )
+        Text(
+            d.wordsPerMinute?.let { "$it Wörter pro Minute (WPM, Tempo)" }
+                ?: "Tempo nicht gemessen: Die Spracherkennung hat zu wenig Sprechzeit erfasst.",
+            style = bodyStyle, color = Color.White.copy(alpha = 0.9f), modifier = Modifier.testTag("hoerbuch_retell_tempo")
+        )
+        Text(
+            if (d.fillers.isEmpty()) "Keine Zögerungen erkannt (Zögerlaute wie „ähm“ lässt die Spracherkennung oft weg)."
+            else "${d.fillers.size} erkannte Zögerungen oder Wiederholungen: " + d.fillers.joinToString(", "),
+            style = bodyStyle, color = Color.White.copy(alpha = 0.9f), modifier = Modifier.testTag("hoerbuch_retell_fillers")
+        )
+        Text(
+            "Regelbasiert gezählt, ohne KI und ohne Bewertung deiner Grammatik oder Aussprache. Das Tempo gilt nur für die gemessene Sprechzeit; Pausen zwischen den Anläufen zählen nicht.",
+            style = bodyStyle.copy(fontSize = 13.sp), color = Color.White.copy(alpha = 0.6f), modifier = Modifier.testTag("hoerbuch_retell_delivery_note")
         )
     }
 }
