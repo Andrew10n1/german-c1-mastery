@@ -1,0 +1,44 @@
+package com.example.ui.screens
+
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
+import com.example.domain.engine.ArticleExercise
+import com.example.ui.theme.GermanC1Theme
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+/** Gap exercises under an article: collapsed first, rule-made label, answers reported to the host (8 Dec 2026). */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35], qualifiers = "w360dp-h780dp-xxhdpi")
+class ArticleExercisesSectionTest {
+    @get:Rule
+    val compose = createAndroidComposeRule<ComponentActivity>()
+
+    private val paragraphs = listOf(
+        "Die Regierung hat die Entscheidung gestern lange besprochen und am Abend beschlossen. Die Gesellschaft erwartet von der Wirtschaft mehr Verantwortung für die Entwicklung.",
+        "Nach Ansicht vieler Fachleute bleibt die Möglichkeit einer Einigung bestehen, wenn die Bedeutung der Forschung anerkannt wird. Die Gemeinde hat die Ergebnisse veröffentlicht und weiter beraten."
+    )
+
+    @Test fun startsCollapsedThenShowsASentenceAndReportsTheAnswer() {
+        val answers = mutableListOf<Triple<ArticleExercise, String, Boolean>>()
+        compose.setContent {
+            GermanC1Theme { ArticleExercisesSection(paragraphs, seedKey = "res1", onAnswered = { e, p, ok -> answers += Triple(e, p, ok) }) }
+        }
+        compose.onNodeWithTag("article_exercises_note").assertExists()
+        compose.onNodeWithTag("article_exercise_sentence").assertDoesNotExist()
+        compose.onNodeWithTag("article_exercises_start").performClick()
+        compose.onNodeWithTag("article_exercise_sentence").assertExists()
+        compose.onNodeWithTag("article_exercise_option_0").performClick()
+        compose.onNodeWithTag("article_exercise_solution").assertExists()
+        assertEquals(1, answers.size)
+        assertNotNull(answers.first().first.answer)
+        compose.onNodeWithTag("article_exercise_next").assertExists()
+    }
+}

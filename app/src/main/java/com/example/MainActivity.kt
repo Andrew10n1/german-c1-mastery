@@ -76,6 +76,7 @@ import androidx.navigation.navArgument
 import com.example.ai.GeminiApiKeyStore
 import com.example.ui.ArticleReaderUiState
 import com.example.ui.MainViewModel
+import com.example.ui.journalCorrectForm
 import com.example.ui.journalMistake
 import com.example.ui.AdaptiveProductionPreparationState
 import com.example.domain.engine.ExamSimulationEngine
@@ -742,6 +743,13 @@ fun GermanC1AppRoot(
                             onSpeakWord = viewModel::speakGermanWord,
                             onClose = viewModel::dismissArticleReader,
                             onOpenOriginal = { url -> uriHandler.openUri(url) },
+                            onExerciseAnswered = { ex, picked, ok ->
+                                if (ok) viewModel.journalCorrectForm(ex.answer)
+                                else viewModel.journalMistake(
+                                    com.example.domain.errorjournal.MistakeCategory.WORD_CHOICE,
+                                    com.example.domain.errorjournal.MistakeSkill.READING, picked, ex.answer, ex.sentence
+                                )
+                            },
                             onOpenSourceStory = { resourceId ->
                                 navController.navigate("story/source/${android.net.Uri.encode(resourceId)}")
                             }
@@ -1431,6 +1439,13 @@ fun GermanC1AppRoot(
                             onSpeakWord = viewModel::speakGermanWord,
                             onClose = viewModel::dismissArticleReader,
                             onOpenOriginal = { url -> uriHandler.openUri(url) },
+                            onExerciseAnswered = { ex, picked, ok ->
+                                if (ok) viewModel.journalCorrectForm(ex.answer)
+                                else viewModel.journalMistake(
+                                    com.example.domain.errorjournal.MistakeCategory.WORD_CHOICE,
+                                    com.example.domain.errorjournal.MistakeSkill.READING, picked, ex.answer, ex.sentence
+                                )
+                            },
                             onOpenSourceStory = { resourceId ->
                                 navController.navigate("story/source/${android.net.Uri.encode(resourceId)}")
                             }

@@ -682,7 +682,9 @@ fun ArticleReaderOverlay(
     onOpenOriginal: (String) -> Unit,
     /** Optional host-supplied article reload. Never rendered as a dead button. */
     onRetry: (() -> Unit)? = null,
-    onOpenSourceStory: ((String) -> Unit)? = null
+    onOpenSourceStory: ((String) -> Unit)? = null,
+    /** Result of a gap exercise under the article: exercise, picked word, correct. Lets the host journal mistakes. */
+    onExerciseAnswered: ((com.example.domain.engine.ArticleExercise, String, Boolean) -> Unit)? = null
 ) {
     if (state == ArticleReaderUiState.Idle) return
     // Paper mode (29 Nov 2026): light reading for the article only — the
@@ -1184,6 +1186,13 @@ fun ArticleReaderOverlay(
                         onOpenOriginal = onOpenOriginal,
                         onRetry = onRetry
                     )
+                    if (state is ArticleReaderUiState.Ready) {
+                        ArticleExercisesSection(
+                            paragraphs = articleParagraphs,
+                            seedKey = state.resource.id,
+                            onAnswered = onExerciseAnswered
+                        )
+                    }
                 }
             }
         }
