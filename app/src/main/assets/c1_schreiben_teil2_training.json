@@ -1767,6 +1767,509 @@
    ],
    "scoring_note": "Rechtschreibfehler im Lösungswort = falsch. Alle Alternativen in 'answer' sind akzeptiert.",
    "authorship": "Briefe und Lösungen geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "task": "Schreiben Aufgabe 2",
+   "id": "s2_train_19",
+   "topicDe": "Ausgebliebener Handwerkertermin bei Heizungsausfall",
+   "format": "formelle E-Mail/Brief mit 10 Lücken, 10 x 0,5 Punkte, ein oder zwei Wörter pro Lücke",
+   "time_min": 15,
+   "instruction": "Ulrich Berger schreibt zwei Briefe über denselben Vorfall: einen privaten an einen Freund und einen formellen an die Heizungsfirma. Füllen Sie die Lücken im zweiten Brief. Nutzen Sie dazu eventuell die Informationen aus dem ersten Brief. Gewertet werden nur völlig korrekte Antworten.",
+   "letter_1": "Hi Stefan,\n\nstell dir vor: Seit Montag ist unsere Heizung kaputt, und das mitten im Dezember. Ich habe sofort die Firma Roth Haustechnik angerufen, und die haben mir für Mittwoch einen Termin zugesagt. Ich habe den ganzen Tag gewartet, gekommen ist niemand. Auf Nachfrage hieß es nur, der Monteur sei krank. Einen neuen Termin wollte man mir erst in zwei Wochen geben.\n\nIch habe jetzt schriftlich gedroht, sonst eine andere Firma zu beauftragen und die Kosten weiterzureichen.\n\nUlrich",
+   "letter_2": "An die Firma Roth Haustechnik\n\nSehr __(0)__ Damen und Herren,\n\nseit Montag, dem 7. Dezember, ist die Heizung in meiner Wohnung außer Betrieb. Noch am selben Tag habe ich Ihren Kundendienst angerufen, und mir wurde ein Reparaturtermin für Mittwoch __(01)__. Ich habe den gesamten Tag zu Hause gewartet, jedoch ist niemand __(02)__. Auf meine Nachfrage teilte man mir lediglich mit, der Monteur sei erkrankt.\n\nEinen neuen Termin konnte man mir erst in zwei Wochen __(03)__. Bei einer Wohnung ohne Heizung im Winter ist das nicht zumutbar. Ich bitte Sie daher, mir einen Termin __(04)__ der nächsten drei Werktage schriftlich zu bestätigen. Sollten Sie dieser Bitte nicht nachkommen, __(05)__ ich eine andere Firma mit der Reparatur beauftragen und Ihnen die entstehenden Kosten in Rechnung __(06)__. Zusätzlich behalte ich mir vor, die Miete __(07)__ dieses Mangels zu mindern.\n\nIch hoffe, dass eine solche Maßnahme nicht __(08)__ wird, und erwarte Ihre Antwort bis Freitag. Um eine kurze Bestätigung, dass mein Schreiben bei Ihnen eingegangen ist, __(09)__ ich ebenfalls.\n\nMit freundlichen __(10)__\nUlrich Berger",
+   "example": {
+    "gap": 0,
+    "answer": "geehrte"
+   },
+   "items": [
+    {
+     "n": 1,
+     "answer": [
+      "zugesagt",
+      "bestätigt",
+      "genannt"
+     ],
+     "why": "einen Termin zusagen, Partizip II mit wurde"
+    },
+    {
+     "n": 2,
+     "answer": [
+      "gekommen",
+      "erschienen"
+     ],
+     "why": "niemand ist gekommen, Perfekt mit sein"
+    },
+    {
+     "n": 3,
+     "answer": [
+      "anbieten",
+      "geben",
+      "nennen"
+     ],
+     "why": "einen Termin anbieten, Infinitiv nach konnte"
+    },
+    {
+     "n": 4,
+     "answer": [
+      "innerhalb"
+     ],
+     "why": "innerhalb + Genitiv"
+    },
+    {
+     "n": 5,
+     "answer": [
+      "werde"
+     ],
+     "why": "Ankündigung mit Futur I: werde ... beauftragen"
+    },
+    {
+     "n": 6,
+     "answer": [
+      "stellen"
+     ],
+     "why": "in Rechnung stellen, Infinitiv nach werde"
+    },
+    {
+     "n": 7,
+     "answer": [
+      "wegen",
+      "aufgrund"
+     ],
+     "why": "wegen / aufgrund + Genitiv"
+    },
+    {
+     "n": 8,
+     "answer": [
+      "erforderlich",
+      "nötig",
+      "notwendig"
+     ],
+     "why": "nicht erforderlich wird"
+    },
+    {
+     "n": 9,
+     "answer": [
+      "bitte"
+     ],
+     "why": "um etwas bitten, finites Verb an Position 2"
+    },
+    {
+     "n": 10,
+     "answer": [
+      "Grüßen"
+     ],
+     "why": "feste Grußformel"
+    }
+   ],
+   "scoring_note": "Rechtschreibfehler im Lösungswort = falsch. Alle Alternativen in 'answer' sind akzeptiert.",
+   "authorship": "Briefe und Lösungen geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "task": "Schreiben Aufgabe 2",
+   "id": "s2_train_20",
+   "topicDe": "Defekte Waschmaschine in der Garantiezeit",
+   "format": "formelle E-Mail/Brief mit 10 Lücken, 10 x 0,5 Punkte, ein oder zwei Wörter pro Lücke",
+   "time_min": 15,
+   "instruction": "Vera Lindemann schreibt zwei Briefe über denselben Vorfall: einen privaten an eine Freundin und einen formellen an den Elektromarkt. Füllen Sie die Lücken im zweiten Brief. Nutzen Sie dazu eventuell die Informationen aus dem ersten Brief. Gewertet werden nur völlig korrekte Antworten.",
+   "letter_1": "Hallo Mama,\n\nmeine neue Waschmaschine ist nach nur vierzehn Monaten kaputt. Mitten im Waschgang ist sie stehen geblieben, und jetzt lässt sie sich nicht mehr starten. Gekauft habe ich sie im Oktober 2025 bei Elektro Markt Weber, und zum Glück habe ich die Rechnung noch. Der Kundendienst am Telefon meinte nur, ich solle das Gerät einschicken, mehr nicht.\n\nIch bestehe jetzt auf eine kostenlose Reparatur, denn die Garantie läuft zwei Jahre.\n\nVera",
+   "letter_2": "An den Kundendienst von Elektro Markt Weber\n\nSehr __(0)__ Damen und Herren,\n\nim Oktober 2025 habe ich bei Ihnen eine Waschmaschine des Modells Aqua 600 gekauft. Das Gerät blieb vor drei Tagen mitten im Waschgang stehen und lässt sich seitdem nicht mehr __(01)__. Ein Neustart ist ebenfalls nicht __(02)__.\n\nDa die Garantie zwei Jahre __(03)__, bitte ich Sie, das Gerät kostenlos zu reparieren oder mir ein gleichwertiges Ersatzgerät zu __(04)__. Die Rechnung mit dem Kaufdatum habe ich diesem Schreiben __(05)__. Sollte die Reparatur nicht möglich sein, erwarte ich eine Rückerstattung des vollen Kaufpreises __(06)__ 389 Euro.\n\nIch bitte Sie, mir __(07)__ einer Woche mitzuteilen, wie Sie den Fall zu lösen __(08)__. Andernfalls sehe ich mich gezwungen, die Verbraucherzentrale einzuschalten und weitere Schritte zu __(09)__.\n\nMit freundlichen __(10)__\nVera Lindemann",
+   "example": {
+    "gap": 0,
+    "answer": "geehrte"
+   },
+   "items": [
+    {
+     "n": 1,
+     "answer": [
+      "starten",
+      "einschalten"
+     ],
+     "why": "sich starten lassen, Infinitiv"
+    },
+    {
+     "n": 2,
+     "answer": [
+      "möglich",
+      "durchführbar",
+      "machbar"
+     ],
+     "why": "nicht möglich"
+    },
+    {
+     "n": 3,
+     "answer": [
+      "läuft",
+      "gilt",
+      "beträgt"
+     ],
+     "why": "die Garantie läuft zwei Jahre"
+    },
+    {
+     "n": 4,
+     "answer": [
+      "liefern",
+      "bereitstellen",
+      "zukommen lassen",
+      "schicken"
+     ],
+     "why": "ein Ersatzgerät liefern, Infinitiv nach zu"
+    },
+    {
+     "n": 5,
+     "answer": [
+      "beigelegt",
+      "beigefügt",
+      "angefügt"
+     ],
+     "why": "der Rechnung beilegen, Partizip II"
+    },
+    {
+     "n": 6,
+     "answer": [
+      "in Höhe von",
+      "von"
+     ],
+     "why": "Betrag angeben mit in Höhe von"
+    },
+    {
+     "n": 7,
+     "answer": [
+      "innerhalb",
+      "binnen"
+     ],
+     "why": "innerhalb einer Woche"
+    },
+    {
+     "n": 8,
+     "answer": [
+      "beabsichtigen",
+      "gedenken",
+      "planen"
+     ],
+     "why": "beabsichtigen + zu-Infinitiv im Nebensatz"
+    },
+    {
+     "n": 9,
+     "answer": [
+      "ergreifen",
+      "einleiten",
+      "unternehmen"
+     ],
+     "why": "Schritte ergreifen / einleiten, Nomen-Verb-Verbindung"
+    },
+    {
+     "n": 10,
+     "answer": [
+      "Grüßen"
+     ],
+     "why": "feste Grußformel"
+    }
+   ],
+   "scoring_note": "Rechtschreibfehler im Lösungswort = falsch. Alle Alternativen in 'answer' sind akzeptiert.",
+   "authorship": "Briefe und Lösungen geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "task": "Schreiben Aufgabe 2",
+   "id": "s2_train_21",
+   "topicDe": "Falsche Einstufung der Schadenfreiheitsklasse",
+   "format": "formelle E-Mail/Brief mit 10 Lücken, 10 x 0,5 Punkte, ein oder zwei Wörter pro Lücke",
+   "time_min": 15,
+   "instruction": "Wolfgang Stein schreibt zwei Briefe über denselben Vorfall: einen privaten an einen Freund und einen formellen an die Kfz-Versicherung. Füllen Sie die Lücken im zweiten Brief. Nutzen Sie dazu eventuell die Informationen aus dem ersten Brief. Gewertet werden nur völlig korrekte Antworten.",
+   "letter_1": "Hi Jens,\n\nmeine Kfz-Versicherung hat mich auf einmal in eine schlechtere Schadenfreiheitsklasse gestuft, und der Beitrag steigt von 412 auf 560 Euro im Jahr. Dabei hatte ich im ganzen letzten Jahr keinen einzigen Unfall. Am Telefon konnte mir niemand sagen, welcher Schaden da gemeldet worden sein soll.\n\nIch habe jetzt schriftlich widersprochen und verlange die alte Einstufung zurück.\n\nWolfgang",
+   "letter_2": "An die Kfz-Abteilung der Versicherung Merkur AG\n\nSehr __(0)__ Damen und Herren,\n\nmit Ihrem Schreiben vom 2. Dezember stufen Sie meinen Vertrag mit der Nummer KF-88412 in eine schlechtere Schadenfreiheitsklasse __(01)__. Dadurch steigt mein Jahresbeitrag von 412 auf 560 Euro. Im gesamten vergangenen Jahr habe ich jedoch keinen Schaden __(02)__, und auch mir ist kein Schaden bekannt, der aus meinem Vertrag reguliert worden __(03)__.\n\nIch bitte Sie daher, die Neueinstufung zu __(04)__ und mir mitzuteilen, auf welchen Vorgang sie sich __(05)__. Sollte kein Schaden vorliegen, erwarte ich die __(06)__ Einstufung sowie eine korrigierte Beitragsrechnung. Den zu viel gezahlten Betrag bitte ich auf mein Konto zu __(07)__.\n\nSollten Sie meiner Bitte nicht __(08)__, werde ich den Ombudsmann der Versicherungswirtschaft einschalten. Ich hoffe, dass es so weit nicht kommt, und erwarte Ihre Antwort __(09)__ von zwei Wochen.\n\nMit freundlichen __(10)__\nWolfgang Stein",
+   "example": {
+    "gap": 0,
+    "answer": "geehrte"
+   },
+   "items": [
+    {
+     "n": 1,
+     "answer": [
+      "ein"
+     ],
+     "why": "trennbares Verb einstufen"
+    },
+    {
+     "n": 2,
+     "answer": [
+      "gemeldet",
+      "verursacht",
+      "gehabt"
+     ],
+     "why": "einen Schaden melden, Partizip II"
+    },
+    {
+     "n": 3,
+     "answer": [
+      "wäre",
+      "sei"
+     ],
+     "why": "irrealer Nebensatz bzw. indirekte Rede: reguliert worden wäre / sei"
+    },
+    {
+     "n": 4,
+     "answer": [
+      "überprüfen",
+      "prüfen",
+      "revidieren",
+      "korrigieren"
+     ],
+     "why": "eine Einstufung überprüfen, Infinitiv nach zu"
+    },
+    {
+     "n": 5,
+     "answer": [
+      "bezieht",
+      "stützt",
+      "beruft"
+     ],
+     "why": "sich beziehen / berufen auf + Akkusativ"
+    },
+    {
+     "n": 6,
+     "answer": [
+      "alte",
+      "ursprüngliche",
+      "bisherige"
+     ],
+     "why": "Adjektiv im Akkusativ Femininum"
+    },
+    {
+     "n": 7,
+     "answer": [
+      "überweisen",
+      "erstatten",
+      "zurückzahlen"
+     ],
+     "why": "einen Betrag überweisen, Infinitiv nach zu"
+    },
+    {
+     "n": 8,
+     "answer": [
+      "nachkommen",
+      "entsprechen",
+      "folgen"
+     ],
+     "why": "einer Bitte nachkommen"
+    },
+    {
+     "n": 9,
+     "answer": [
+      "innerhalb"
+     ],
+     "why": "innerhalb von + Dativ"
+    },
+    {
+     "n": 10,
+     "answer": [
+      "Grüßen"
+     ],
+     "why": "feste Grußformel"
+    }
+   ],
+   "scoring_note": "Rechtschreibfehler im Lösungswort = falsch. Alle Alternativen in 'answer' sind akzeptiert.",
+   "authorship": "Briefe und Lösungen geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "task": "Schreiben Aufgabe 2",
+   "id": "s2_train_22",
+   "topicDe": "Verlorenes Paket",
+   "format": "formelle E-Mail/Brief mit 10 Lücken, 10 x 0,5 Punkte, ein oder zwei Wörter pro Lücke",
+   "time_min": 15,
+   "instruction": "Yasemin Demir schreibt zwei Briefe über denselben Vorfall: einen privaten an eine Freundin und einen formellen an den Paketdienst. Füllen Sie die Lücken im zweiten Brief. Nutzen Sie dazu eventuell die Informationen aus dem ersten Brief. Gewertet werden nur völlig korrekte Antworten.",
+   "letter_1": "Liebe Aylin,\n\nmein Paket mit den Büchern für die Uni ist spurlos verschwunden. Am 20. November hat der Shop es verschickt, und laut Sendungsverfolgung liegt es seit dem 24. im Verteilzentrum in Neuss. Seitdem tut sich nichts. Beim Paketdienst hängt man ewig in der Warteschleife, und am Ende heißt es nur, man ermittle.\n\nIch habe jetzt eine schriftliche Beschwerde geschickt, sonst sehe ich meine 120 Euro nie wieder.\n\nYasemin",
+   "letter_2": "An den Kundenservice der Paketzentrale Direkt GmbH\n\nSehr __(0)__ Damen und Herren,\n\nam 20. November 2026 wurde ein Paket mit Büchern im Wert von 120 Euro an mich versandt. Der Sendungsverfolgung zufolge __(01)__ es sich seit dem 24. November in Ihrem Verteilzentrum in Neuss. Seitdem hat sich der Status nicht __(02)__. Zwei Anrufe bei Ihrer Hotline blieben ohne __(03)__, man verwies mich lediglich auf die laufenden Ermittlungen.\n\nIch bitte Sie, den Verbleib des Pakets zu __(04)__ und es mir unverzüglich __(05)__. Sollte das Paket nicht auffindbar sein, erwarte ich eine vollständige Erstattung des Warenwerts sowie der Versandkosten. Hierzu setze ich Ihnen eine __(06)__ von vierzehn Tagen.\n\nDie Sendungsnummer lautet PZ-550213. Eine Kopie des Versandnachweises liegt diesem Schreiben __(07)__. Ich gehe davon aus, dass Sie den Fall mit der __(08)__ Sorgfalt behandeln. Sollten Sie nicht reagieren, behalte ich mir __(09)__ Schritte vor.\n\nMit freundlichen __(10)__\nYasemin Demir",
+   "example": {
+    "gap": 0,
+    "answer": "geehrte"
+   },
+   "items": [
+    {
+     "n": 1,
+     "answer": [
+      "befindet"
+     ],
+     "why": "sich befinden, Verb an Position 2 nach Angabe"
+    },
+    {
+     "n": 2,
+     "answer": [
+      "geändert",
+      "verändert",
+      "aktualisiert"
+     ],
+     "why": "sich ändern, Partizip II"
+    },
+    {
+     "n": 3,
+     "answer": [
+      "Ergebnis",
+      "Erfolg"
+     ],
+     "why": "ohne Ergebnis bleiben"
+    },
+    {
+     "n": 4,
+     "answer": [
+      "klären",
+      "ermitteln",
+      "prüfen",
+      "untersuchen"
+     ],
+     "why": "den Verbleib klären, Infinitiv nach zu"
+    },
+    {
+     "n": 5,
+     "answer": [
+      "zuzustellen",
+      "zu liefern",
+      "zuzusenden"
+     ],
+     "why": "zustellen, zu-Infinitiv"
+    },
+    {
+     "n": 6,
+     "answer": [
+      "Frist"
+     ],
+     "why": "eine Frist setzen"
+    },
+    {
+     "n": 7,
+     "answer": [
+      "bei"
+     ],
+     "why": "einem Schreiben beiliegen"
+    },
+    {
+     "n": 8,
+     "answer": [
+      "nötigen",
+      "erforderlichen",
+      "gebotenen"
+     ],
+     "why": "mit der nötigen Sorgfalt, Dativ Femininum"
+    },
+    {
+     "n": 9,
+     "answer": [
+      "weitere",
+      "rechtliche",
+      "juristische"
+     ],
+     "why": "sich Schritte vorbehalten"
+    },
+    {
+     "n": 10,
+     "answer": [
+      "Grüßen"
+     ],
+     "why": "feste Grußformel"
+    }
+   ],
+   "scoring_note": "Rechtschreibfehler im Lösungswort = falsch. Alle Alternativen in 'answer' sind akzeptiert.",
+   "authorship": "Briefe und Lösungen geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "task": "Schreiben Aufgabe 2",
+   "id": "s2_train_23",
+   "topicDe": "Überhöhte Rechnung der Kfz-Werkstatt",
+   "format": "formelle E-Mail/Brief mit 10 Lücken, 10 x 0,5 Punkte, ein oder zwei Wörter pro Lücke",
+   "time_min": 15,
+   "instruction": "Zehra Kaya schreibt zwei Briefe über denselben Vorfall: einen privaten an einen Freund und einen formellen an die Kfz-Werkstatt. Füllen Sie die Lücken im zweiten Brief. Nutzen Sie dazu eventuell die Informationen aus dem ersten Brief. Gewertet werden nur völlig korrekte Antworten.",
+   "letter_1": "Hi Sami,\n\ndu erinnerst dich an meinen Termin bei der Werkstatt Auto Fit letzte Woche. Abgemacht waren höchstens 350 Euro für die Inspektion. Auf der Rechnung stehen jetzt 590 Euro, mit Positionen, die nie besprochen wurden, zum Beispiel ein kompletter Ölwechsel mit Spezialöl. Am Telefon wollte mir der Meister nicht erklären, warum.\n\nIch zahle erst mal nur die abgesprochene Summe und widerspreche dem Rest schriftlich.\n\nZehra",
+   "letter_2": "An die Geschäftsführung der Werkstatt Auto Fit\n\nSehr __(0)__ Damen und Herren,\n\nam 3. Dezember habe ich meinen Wagen zur Inspektion in Ihre Werkstatt gebracht. Vorab war mit Ihrem Meister ein Höchstbetrag von 350 Euro __(01)__ worden. Ihre Rechnung vom selben Tag weist jedoch 590 Euro __(02)__, darunter Positionen wie ein Ölwechsel mit Spezialöl, die weder vereinbart noch mit mir besprochen wurden.\n\nIch habe daher heute den vereinbarten Betrag von 350 Euro überwiesen und widerspreche den __(03)__ Positionen. Ich bitte Sie, die Rechnung zu korrigieren und mir eine überarbeitete Version __(04)__. Sollten Sie auf der vollen Summe __(05)__, bitte ich um eine detaillierte Aufstellung der Arbeitszeiten und Materialkosten, aus der jede Position __(06)__ hervorgeht.\n\nDes Weiteren bitte ich um schriftliche Bestätigung, dass mein Widerspruch bei Ihnen eingegangen ist. Ich bin überzeugt, dass wir die Angelegenheit einvernehmlich __(07)__ können. Eine Antwort erwarte ich __(08)__ zum 20. Dezember. Sollte diese Frist __(09)__, sehe ich mich gezwungen, rechtlichen Rat einzuholen.\n\nMit freundlichen __(10)__\nZehra Kaya",
+   "example": {
+    "gap": 0,
+    "answer": "geehrte"
+   },
+   "items": [
+    {
+     "n": 1,
+     "answer": [
+      "vereinbart",
+      "abgesprochen",
+      "festgelegt"
+     ],
+     "why": "ein Betrag wurde vereinbart, Passiv Perfekt"
+    },
+    {
+     "n": 2,
+     "answer": [
+      "aus"
+     ],
+     "why": "trennbares Verb ausweisen"
+    },
+    {
+     "n": 3,
+     "answer": [
+      "übrigen",
+      "restlichen",
+      "weiteren"
+     ],
+     "why": "den übrigen Positionen, Dativ Plural"
+    },
+    {
+     "n": 4,
+     "answer": [
+      "zuzusenden",
+      "zu übersenden",
+      "zuzustellen"
+     ],
+     "why": "zusenden, zu-Infinitiv"
+    },
+    {
+     "n": 5,
+     "answer": [
+      "bestehen",
+      "beharren"
+     ],
+     "why": "auf etwas bestehen, Infinitiv nach Sollten"
+    },
+    {
+     "n": 6,
+     "answer": [
+      "eindeutig",
+      "klar",
+      "einzeln"
+     ],
+     "why": "eindeutig hervorgeht, Adverb"
+    },
+    {
+     "n": 7,
+     "answer": [
+      "regeln",
+      "klären",
+      "lösen",
+      "beilegen"
+     ],
+     "why": "eine Angelegenheit klären"
+    },
+    {
+     "n": 8,
+     "answer": [
+      "bis"
+     ],
+     "why": "bis zum + Datum"
+    },
+    {
+     "n": 9,
+     "answer": [
+      "verstreichen",
+      "ablaufen"
+     ],
+     "why": "Modalverb sollte + Infinitiv"
+    },
+    {
+     "n": 10,
+     "answer": [
+      "Grüßen"
+     ],
+     "why": "feste Grußformel"
+    }
+   ],
+   "scoring_note": "Rechtschreibfehler im Lösungswort = falsch. Alle Alternativen in 'answer' sind akzeptiert.",
+   "authorship": "Briefe und Lösungen geschrieben von Instinct, nicht von Menschen geprüft"
   }
  ]
 }
