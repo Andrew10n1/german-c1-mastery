@@ -3,6 +3,7 @@ package com.example.ui.screens
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
 import com.example.audio.HybridC1AudioController
@@ -67,6 +68,29 @@ class PodcastSentenceControlsTest {
         compose.waitForIdle()
         compose.onNodeWithTag("podcast_sentence_loop", useUnmergedTree = true).assertExists()
         compose.onNodeWithTag("podcast_speed", useUnmergedTree = true).assertExists()
+    }
+
+    @Test fun loopOnOffersRepeatCountThatCyclesAndShowsThePass() {
+        show(listOf(
+            PublishedTranscriptCue("Erster Satz.", 0L, 4_000L),
+            PublishedTranscriptCue("Zweiter Satz.", 4_000L, 9_000L)
+        ))
+        compose.onNodeWithTag("podcast_sentence_repeats", useUnmergedTree = true).assertDoesNotExist()
+        compose.onNodeWithTag("podcast_sentence_loop", useUnmergedTree = true).performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("podcast_sentence_repeats", useUnmergedTree = true).assertExists()
+        compose.onNodeWithText("Wiederholungen: ∞ · Durchgang 1", substring = true, useUnmergedTree = true).assertExists()
+        compose.onNodeWithTag("podcast_sentence_repeats", useUnmergedTree = true).performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("Wiederholungen: 2× · Durchgang 1 von 2", substring = true, useUnmergedTree = true).assertExists()
+        compose.onNodeWithTag("podcast_sentence_loop", useUnmergedTree = true).performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("podcast_sentence_repeats", useUnmergedTree = true).assertDoesNotExist()
+    }
+
+    @Test fun untimedTranscriptSaysWhyTheLoopIsMissing() {
+        show(listOf(PublishedTranscriptCue("Nur Text ohne Zeiten.")))
+        compose.onNodeWithTag("podcast_sentence_unavailable", useUnmergedTree = true).assertExists()
     }
 
     @Test fun untimedTranscriptHidesSentenceControls() {

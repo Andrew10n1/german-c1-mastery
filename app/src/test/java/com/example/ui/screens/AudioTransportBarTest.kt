@@ -47,10 +47,14 @@ class AudioTransportBarTest {
         playing: Boolean = false,
         positionMs: Long = 12_000,
         durationMs: Long = 65_000,
-        speedIndex: Int = 2,
+        speedIndex: Int = 1,
         looping: Boolean = false,
         enabled: Boolean = true,
-        onSpeed: (Int) -> Unit = {}
+        onSpeed: (Int) -> Unit = {},
+        sentencesAvailable: Boolean = true,
+        loopRepeats: Int = 0,
+        loopPass: Int = 0,
+        onRepeats: ((Int) -> Unit)? = null
     ) {
         compose.setContent {
             GermanC1Theme {
@@ -59,7 +63,8 @@ class AudioTransportBarTest {
                     looping = looping, enabled = enabled,
                     onTogglePlay = { calls.plays++ }, onSeek = { calls.seeks.add(it) }, onSkip = { calls.skips.add(it) },
                     onPreviousSentence = { calls.prev++ }, onNextSentence = { calls.next++ }, onToggleLoop = { calls.loops++ },
-                    onSpeedIndex = onSpeed
+                    onSpeedIndex = onSpeed,
+                    sentencesAvailable = sentencesAvailable, loopRepeats = loopRepeats, loopPass = loopPass, onLoopRepeats = onRepeats
                 )
             }
         }
@@ -108,13 +113,13 @@ class AudioTransportBarTest {
     }
 
     @Test fun speedChipsAreARadioGroupWithTheSelectedStepMarked() {
-        val index = mutableIntStateOf(2)
+        val index = mutableIntStateOf(1)
         show(speedIndex = index.intValue, onSpeed = { index.intValue = it })
         compose.onNodeWithTag("hoerbuch_speed_1").assertIsSelected()
         compose.onNodeWithTag("hoerbuch_speed_0_75").performClick()
         assertEquals(0, index.intValue)
         compose.onNodeWithTag("hoerbuch_speed_1_25").performClick()
-        assertEquals(3, index.intValue)
+        assertEquals(2, index.intValue)
         compose.onNodeWithTag("hoerbuch_speed_0_75").assertContentDescriptionEquals("Tempo 0,75-fach")
         compose.onNodeWithTag("hoerbuch_speed_1").assertContentDescriptionEquals("Normales Tempo")
     }
@@ -136,7 +141,7 @@ class AudioTransportBarTest {
         show()
         listOf(
             "hoerbuch_prev_sentence", "hoerbuch_back5", "hoerbuch_play", "hoerbuch_fwd5", "hoerbuch_next_sentence",
-            "hoerbuch_loop", "hoerbuch_speed_0_75", "hoerbuch_speed_0_9", "hoerbuch_speed_1", "hoerbuch_speed_1_25"
+            "hoerbuch_loop", "hoerbuch_speed_0_75", "hoerbuch_speed_1", "hoerbuch_speed_1_25", "hoerbuch_speed_1_5"
         ).forEach { tag ->
             compose.onNodeWithTag(tag).assertHeightIsAtLeast(48.dp).assertWidthIsAtLeast(48.dp)
         }
@@ -163,6 +168,40 @@ class AudioTransportBarTest {
                 SpeedChips(speedIndex = 1, onSpeedIndex = {}, tagPrefix = "hoerbuch_shadowing")
             }
         }
-        compose.onNodeWithTag("hoerbuch_shadowing_speed_0_9").assertIsSelected()
+        compose.onNodeWithTag("hoerbuch_shadowing_speed_1").assertIsSelected()
+    }
+
+    @Test fun repeatChipsAppearOnlyWhileLoopingAndReportTheChoice() {
+        val picked = mutableListOf<Int>()
+        show(looping = false, onRepeats = { picked.add(it) })
+        compose.onNodeWithTag("hoerbuch_loop_count", useUnmergedTree = true).assertDoesNotExist()
+    }
+
+    @Test fun repeatChipsWhileLoopingSelectAndAnnouncePass() {
+        val picked = mutableListOf<Int>()
+        show(looping = true, loopRepeats = 3, loopPass = 2, onRepeats = { picked.add(it) })
+        compose.onNodeWithTag("hoerbuch_loop_count_3", useUnmergedTree = true).assertIsSelected()
+        compose.onNodeWithTag("hoerbuch_loop_count_inf", useUnmergedTree = true)
+            .assertContentDescriptionEquals("Wiederholungen: unbegrenzt")
+        compose.onNodeWithTag("hoerbuch_loop_count_5", useUnmergedTree = true).performClick()
+        assertEquals(listOf(5), picked)
+        compose.onNodeWithTag("hoerbuch_loop_pass", useUnmergedTree = true).assertTextEquals("Durchgang 2 von 3")
+        compose.onNodeWithTag("hoerbuch_loop_count_2", useUnmergedTree = true).assertWidthIsAtLeast(40.dp).assertHeightIsAtLeast(48.dp)
+    }
+
+    @Test fun withoutSentenceTimingsLoopAndSentenceJumpsAreDisabledWithAReason() {
+        show(sentencesAvailable = false, looping = true, onRepeats = {})
+        compose.onNodeWithTag("hoerbuch_loop", useUnmergedTree = true).assertIsNotEnabled()
+        compose.onNodeWithTag("hoerbuch_prev_sentence", useUnmergedTree = true).assertIsNotEnabled()
+        compose.onNodeWithTag("hoerbuch_next_sentence", useUnmergedTree = true).assertIsNotEnabled()
+        compose.onNodeWithTag("hoerbuch_loop_unavailable", useUnmergedTree = true).assertExists()
+        compose.onNodeWithTag("hoerbuch_loop_count", useUnmergedTree = true).assertDoesNotExist()
+        compose.onNodeWithTag("hoerbuch_play", useUnmergedTree = true).assertExists() // playback itself stays usable
+    }
+
+    @Test fun withTimingsNoUnavailableNote() {
+        show()
+        compose.onNodeWithTag("hoerbuch_loop_unavailable", useUnmergedTree = true).assertDoesNotExist()
+        compose.onNodeWithTag("hoerbuch_loop", useUnmergedTree = true).assertIsEnabled()
     }
 }

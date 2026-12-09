@@ -16,6 +16,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.platform.LocalContext
+import com.example.data.settings.PodcastSpeedPrefs
+import com.example.data.settings.podcastDataStore
+import kotlinx.coroutines.launch
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.listSaver
@@ -324,9 +330,16 @@ fun ListeningReplayControls(
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                 color = palette.accentFor(DsMood.PRIMARY)
             )
+            // One speed for every audio player (shared persisted steps); applied once when the card appears.
+            val context = LocalContext.current.applicationContext
+            val scope = rememberCoroutineScope()
+            LaunchedEffect(audioController) {
+                audioController?.updateSpeed(PodcastSpeedPrefs.read(context.podcastDataStore))
+            }
             Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
-                listOf(0.75f to "0,75×", 1.0f to "1,00×", 1.25f to "1,25×").forEach { (speed, label) ->
-                    val selected = audioController?.playbackSpeed == speed
+                PodcastSpeedPrefs.STEPS.forEach { speed ->
+                    val label = PodcastSpeedPrefs.label(speed)
+                    val selected = audioController?.let { kotlin.math.abs(it.playbackSpeed - speed) < 0.01f } == true
                     Surface(
                         shape = DsShape.pill,
                         color = if (selected) palette.primaryAccent else palette.elevatedSurface,
@@ -335,7 +348,11 @@ fun ListeningReplayControls(
                             .weight(1f)
                             .heightIn(min = 48.dp)
                             .clip(DsShape.pill)
-                            .clickable { audioController?.updateSpeed(speed) }
+                            .testTag("listening_replay_speed_${label.removeSuffix("×").replace(',', '_')}")
+                            .clickable {
+                                audioController?.updateSpeed(speed)
+                                scope.launch { PodcastSpeedPrefs.write(context.podcastDataStore, speed) }
+                            }
                     ) {
                         Text(
                             text = label,
@@ -363,6 +380,13 @@ fun ListeningReplayControls(
                 DsGhostAction(text = "−15 s zurück", onClick = { audioController?.seekByMs(-15_000) }, modifier = Modifier.weight(1f))
                 DsGhostAction(text = "+15 s vor", onClick = { audioController?.seekByMs(15_000) }, modifier = Modifier.weight(1f))
             }
+            // Honest disabled state: the session audio is not cut into timed sentences, so no sentence loop.
+            Text(
+                text = "Satz-Schleife nicht verfügbar: für diese Wiedergabe gibt es keine Satzzeiten.",
+                style = MaterialTheme.typography.bodySmall,
+                color = palette.textSecondary,
+                modifier = Modifier.testTag("listening_replay_loop_unavailable")
+            )
             if (audioController != null && audioController.durationMs > 0) {
                 LinearProgressIndicator(
                     progress = (audioController.positionMs.toFloat() / audioController.durationMs).coerceIn(0f, 1f),
