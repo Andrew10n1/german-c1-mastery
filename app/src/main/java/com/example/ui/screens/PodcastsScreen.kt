@@ -503,7 +503,7 @@ private fun PodcastDetail(
                     DefaultPlayer(entry, episode, showTranscript.value, previewTranscript, onWordTapped)
                 }
                 if (podcastCanOfferAsr(entry) && !showTranscript.value) {
-                    TranscriptActionCard(entry, asrAvailable, online, onStart = { showTranscript.request() })
+                    TranscriptActionCard(entry, episode, asrAvailable, online, onStart = { showTranscript.request() })
                 }
             } else if (entry.isPlayableVideo) {
                 if (!online) {
@@ -597,6 +597,7 @@ private fun DefaultPlayer(
 @Composable
 private fun TranscriptActionCard(
     entry: PodcastCatalogueEntry,
+    episode: PodcastEpisodeItem,
     asrAvailable: Boolean,
     online: Boolean,
     onStart: () -> Unit
@@ -635,6 +636,8 @@ private fun TranscriptActionCard(
             style = AppButtonStyle.Secondary,
             tag = "podcast_transcript_create"
         )
+        // 8 Dec 2026: the durable alternative: background run (Wi-Fi/charging options, progress, cancel, resumable).
+        if (asrAvailable) TranscriptPrepareSection(episode, enabled = true, onFinished = onStart)
     }
 }
 
