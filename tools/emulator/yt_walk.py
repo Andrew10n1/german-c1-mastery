@@ -182,7 +182,7 @@ else:
                         sh('adb shell input tap %d %d' % ((wb[0] + wb[2]) // 2, (wb[1] + wb[3]) // 2), 20)
                         time.sleep(10); shot('yt_03_v%d_after_tap' % vi); time.sleep(20); shot('yt_03_v%d_after_30s' % vi)
                     states = [s for s in ytlog(r'SonareYT') if s[:14] >= t_mark[:14] or True]
-                    vid_lines = [s for s in states if 'SonareYT:' in s]
+                    vid_lines = [s for s in states if 'SonareYT(' in s]
                     # only lines of the latest player (last onReady onward)
                     idx = max([i for i, s in enumerate(vid_lines) if 'onReady' in s] or [0])
                     cur = vid_lines[idx:]
