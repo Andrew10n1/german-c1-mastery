@@ -252,3 +252,17 @@ Unverified, with what would verify each:
 6. A very short "5 Min" queue is ~8-10 min when the due-review beat is long (cap is soft: at least two beats are kept). The card shows the real planned minutes, not "5".
 7. Streak line on 360 dp: the card wraps, the cover line stays the short wording. The week strip still uses the controller's stored streak for the gold dots.
 8. German wording ("verziehen", "Pausentag") is mine and unreviewed.
+
+## 8 Dec 2026: rule-made exercise kinds (branch `claude/exercise-types`), UNVERIFIED list
+
+Built: `ArticleExerciseKind` {GAP, CONNECTOR, WORD_ORDER, PREPOSITION}; `ArticleExerciseExtractor.extract(paragraphs|text, ranks, kinds, max, seed)` (gapExercises unchanged);
+`ClauseExerciseGenerators` (closed lists and ambiguity rules documented in its header); `ExerciseTypeSelector.pick(...)`; tap-the-chunks UI with undo in
+`ArticleExercisesSection`; `DefaultSessionExercisePicker(ranks, kinds)` so "Text des Tages" gets the picked choice kinds (WORD_ORDER is not rendered there);
+per-kind accuracy store `sonare_exercise_kind_stats` (not in the backup include list, so never backed up). No exam, no AI text, nothing generated.
+Ran: `:app:compileDebugKotlin`, `:app:compileDebugUnitTestKotlin` (green); `ArticleExerciseKindsTest`, `ExerciseTypeSelectorTest`, `ArticleExerciseExtractorTest` via JUnitCore (20 pass).
+Unverified:
+1. Robolectric tests (`ArticleExercisesSectionTest` incl. the new word-order test, `LesetexteReaderTest`, `LiveTextPoolTest`, `SessionTextOfDay` tests): Maven 429 on robolectric nativeruntime; run `:app:testDebugUnitTest --tests '*ArticleExercisesSectionTest'`.
+2. Emulator: exercise 1 is kept a gap exercise on purpose (rc_walk expects "_____" and "Übung 1 von"); a word-order item appears from item 2 only when the Fehler-Journal holds WORD_ORDER errors. rc_walk has not been run.
+3. German quality of generated items is unreviewed: connector distractors (same syntax, other class) can still allow a second reading; preposition items test case government only (distractors are the other case); word-order accepts only the original order and uses 2-3 chunks (4 rejected on purpose).
+4. Journal mapping is an assumption: GRAMMAR -> CONNECTOR, CASE_ENDING/GENDER_ARTICLE -> PREPOSITION; wrong answers now journal under `exercise.mistakeCategory` (GRAMMAR / CASE_ENDING / WORD_ORDER / WORD_CHOICE) at the three MainActivity sites and in the session card.
+5. Kind selection is read once, asynchronously, before "Übungen starten"; whether it lands before a fast tap on a real device is unobserved.

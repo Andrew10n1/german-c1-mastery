@@ -81,6 +81,7 @@ import com.example.ui.journalMistake
 import com.example.ui.AdaptiveProductionPreparationState
 import com.example.domain.engine.ExamSimulationEngine
 import com.example.domain.engine.toProficiencyProfile
+import com.example.domain.engine.mistakeCategory
 import com.example.ui.screens.SpeakHomeScreen
 import com.example.ui.screens.ExamSimulationScreen
 import com.example.ui.screens.RoadmapPathScreen
@@ -763,7 +764,7 @@ fun GermanC1AppRoot(
                             onExerciseAnswered = { ex, picked, ok ->
                                 if (ok) viewModel.journalCorrectForm(ex.answer)
                                 else viewModel.journalMistake(
-                                    com.example.domain.errorjournal.MistakeCategory.WORD_CHOICE,
+                                    ex.mistakeCategory,
                                     com.example.domain.errorjournal.MistakeSkill.READING, picked, ex.answer, ex.sentence
                                 )
                             },
@@ -1126,7 +1127,7 @@ fun GermanC1AppRoot(
                             onExerciseAnswered = { ex, picked, ok ->
                                 if (ok) viewModel.journalCorrectForm(ex.answer)
                                 else viewModel.journalMistake(
-                                    com.example.domain.errorjournal.MistakeCategory.WORD_CHOICE,
+                                    ex.mistakeCategory,
                                     com.example.domain.errorjournal.MistakeSkill.READING, picked, ex.answer, ex.sentence
                                 )
                             }
@@ -1467,7 +1468,7 @@ fun GermanC1AppRoot(
                             onExerciseAnswered = { ex, picked, ok ->
                                 if (ok) viewModel.journalCorrectForm(ex.answer)
                                 else viewModel.journalMistake(
-                                    com.example.domain.errorjournal.MistakeCategory.WORD_CHOICE,
+                                    ex.mistakeCategory,
                                     com.example.domain.errorjournal.MistakeSkill.READING, picked, ex.answer, ex.sentence
                                 )
                             },
