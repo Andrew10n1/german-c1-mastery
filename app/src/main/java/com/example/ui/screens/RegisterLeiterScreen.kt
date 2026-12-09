@@ -7,7 +7,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -208,7 +213,17 @@ private fun RegisterQuiz(onExitQuiz: () -> Unit) {
                         showState && option == picked -> DaylightColors.Sprechen
                         else -> DaylightColors.Ivory
                     },
+                    modifier = Modifier.weight(1f),
                 )
+                // Colour is never the only signal: a mark plus a spoken state (WCAG 1.4.1).
+                if (showState && (isCorrect || option == picked)) {
+                    Icon(
+                        if (isCorrect) Icons.Rounded.Check else Icons.Rounded.Close,
+                        contentDescription = if (isCorrect) "Richtig" else "Nicht richtig",
+                        tint = if (isCorrect) DaylightColors.Hoeren else DaylightColors.Sprechen,
+                        modifier = Modifier.size(24.dp).testTag("register-mark-$option"),
+                    )
+                }
             }
         }
         if (picked != null) {
