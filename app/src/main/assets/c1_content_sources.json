@@ -4528,6 +4528,598 @@
         "Geschichte",
         "Gesellschaft"
       ]
+    },
+    {
+      "id": "lib_kicker_meets_dazn",
+      "name": "kicker meets DAZN – Der Fußball-Podcast",
+      "feedUrl": "https://kickermeetsdazn.podigee.io/feed/mp3",
+      "allowedHosts": [
+        "kickermeetsdazn.podigee.io"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Sport · kicker / DAZN",
+      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Sport"
+      ]
+    },
+    {
+      "id": "lib_sport1_doppelpass",
+      "name": "Der SPORT1 Doppelpass",
+      "feedUrl": "https://cdn.audiorella.com/podcasts/1799-der-sport1-doppelpass/feed.rss",
+      "allowedHosts": [
+        "cdn.audiorella.com"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Sport · SPORT1",
+      "sessionUseDe": "Zehn Minuten hören und auf Umgangssprache achten: Füllwörter, verkürzte Formen, Redewendungen notieren und mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Sport",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "lib_zeigler_und_koester",
+      "name": "Zeigler & Köster – Der Fußball-Podcast von 11FREUNDE",
+      "feedUrl": "https://cdn.audiorella.com/podcasts/1743-zeigler-koster-der-fussball-podcast-von-11freunde/feed.rss",
+      "allowedHosts": [
+        "cdn.audiorella.com"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Sport · 11FREUNDE",
+      "sessionUseDe": "Zehn Minuten hören und auf Umgangssprache achten: Füllwörter, verkürzte Formen, Redewendungen notieren und mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Sport",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "lib_spielmacher_hellmann",
+      "name": "SPIELMACHER – Der Fußball-Podcast mit Sebastian Hellmann",
+      "feedUrl": "https://spielmacher-360-media-podcast.podigee.io/feed/mp3",
+      "allowedHosts": [
+        "spielmacher-360-media-podcast.podigee.io"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Sport · 360Media",
+      "sessionUseDe": "Zehn Minuten hören und auf Umgangssprache achten: Füllwörter, verkürzte Formen, Redewendungen notieren und mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Sport"
+      ]
+    },
+    {
+      "id": "lib_schlaflos_im_kessel",
+      "name": "SCHLAFLOS IM KESSEL",
+      "feedUrl": "https://schlaflos-im-kessel.podigee.io/feed/mp3",
+      "allowedHosts": [
+        "schlaflos-im-kessel.podigee.io"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Sport · VfB-Podcast",
+      "sessionUseDe": "Zehn Minuten hören und auf Umgangssprache achten: Füllwörter, verkürzte Formen, Redewendungen notieren und mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Sport"
+      ]
+    },
+    {
+      "id": "lib_bvb_offiziell",
+      "name": "Der offizielle Borussia Dortmund Podcast",
+      "feedUrl": "https://bvb.podigee.io/feed/mp3",
+      "allowedHosts": [
+        "bvb.podigee.io"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Sport · Borussia Dortmund",
+      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Sport"
+      ]
+    },
+    {
+      "id": "lib_gebrabbel_rot_weiss",
+      "name": "Gebrabbel Rot Weiß – ein Fortuna Düsseldorf Podcast",
+      "feedUrl": "https://gebrabbelrotweiss.podigee.io/feed/mp3",
+      "allowedHosts": [
+        "gebrabbelrotweiss.podigee.io"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Sport · Fortuna Düsseldorf (unabhängig)",
+      "sessionUseDe": "Zehn Minuten hören und auf Umgangssprache achten: Füllwörter, verkürzte Formen, Redewendungen notieren und mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Sport"
+      ]
+    },
+    {
+      "id": "lib_millerntonn",
+      "name": "MillernTon – Podcast über den FC St. Pauli",
+      "feedUrl": "https://millernton.podigee.io/feed/aac",
+      "allowedHosts": [
+        "millernton.podigee.io"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Sport · FC St. Pauli (unabhängig)",
+      "sessionUseDe": "Zehn Minuten hören und auf Umgangssprache achten: Füllwörter, verkürzte Formen, Redewendungen notieren und mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Sport"
+      ]
+    },
+    {
+      "id": "lib_dasding_tntea",
+      "name": "TNTea – mit Livia & Romina",
+      "feedUrl": "https://www.dasding.de/~podcast/podcasts/tntea-podcast-100.xml",
+      "allowedHosts": [
+        "dasding.de",
+        "www.dasding.de"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Umgangssprache · DASDING",
+      "sessionUseDe": "Zehn Minuten hören und auf Umgangssprache achten: Füllwörter, verkürzte Formen, Redewendungen notieren und mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "lib_dasding_adoptivbrueder",
+      "name": "Adoptivbrüder – mit Hannes & Jeremy",
+      "feedUrl": "https://www.dasding.de/~podcast/podcasts/podcast-adoptivbrueder-100.xml",
+      "allowedHosts": [
+        "dasding.de",
+        "www.dasding.de"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Umgangssprache · DASDING",
+      "sessionUseDe": "Zehn Minuten hören und auf Umgangssprache achten: Füllwörter, verkürzte Formen, Redewendungen notieren und mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "lib_bayern3_samstagscrasher",
+      "name": "Die Bayern 3 Crasher – der Wahnsinn des Tages",
+      "feedUrl": "https://feeds.br.de/die-samstagscrasher/feed.xml",
+      "allowedHosts": [
+        "feeds.br.de"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Umgangssprache · Bayern 3",
+      "sessionUseDe": "Zehn Minuten hören und auf Umgangssprache achten: Füllwörter, verkürzte Formen, Redewendungen notieren und mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "lib_hotel_matze",
+      "name": "Hotel Matze",
+      "feedUrl": "https://hotelmatze.podigee.io/feed/mp3",
+      "allowedHosts": [
+        "hotelmatze.podigee.io"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Umgangssprache · Gespräch · Mit Vergnügen",
+      "sessionUseDe": "Zehn Minuten hören und auf Umgangssprache achten: Füllwörter, verkürzte Formen, Redewendungen notieren und mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Gesellschaft",
+        "Kultur"
+      ]
+    },
+    {
+      "id": "lib_jung_und_naiv",
+      "name": "Jung & Naiv",
+      "feedUrl": "https://jung-naiv.podigee.io/feed/mp3",
+      "allowedHosts": [
+        "jung-naiv.podigee.io"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Umgangssprache · Interview · Tilo Jung",
+      "sessionUseDe": "Zehn Minuten hören und auf Umgangssprache achten: Füllwörter, verkürzte Formen, Redewendungen notieren und mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Politik",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "lib_quarks_mal_angenommen",
+      "name": "Quarks – Mal angenommen",
+      "feedUrl": "https://feeds.ard.de/api/v4/audiorss/quarks/feed/urn:ard:show:09f1d0268d45a7d2",
+      "allowedHosts": [
+        "feeds.ard.de"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Umgangssprache · Wissen · ARD / WDR",
+      "sessionUseDe": "Zehn Minuten hören und auf Umgangssprache achten: Füllwörter, verkürzte Formen, Redewendungen notieren und mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Wissenschaft",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "lib_1live_0630",
+      "name": "0630 – der News-Podcast",
+      "feedUrl": "https://www1.wdr.de/mediathek/audio/wdr/0630bywdraktuell/0630bywdraktuell-100.podcast",
+      "allowedHosts": [
+        "www1.wdr.de"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Umgangssprache · Nachrichten · 1LIVE x funk",
+      "sessionUseDe": "Zehn Minuten hören und auf Umgangssprache achten: Füllwörter, verkürzte Formen, Redewendungen notieren und mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Politik",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "lib_t3n_arbeit_in_progress",
+      "name": "t3n Arbeit in Progress",
+      "feedUrl": "https://t3n-podcast.podigee.io/feed/mp3",
+      "allowedHosts": [
+        "t3n-podcast.podigee.io"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Technologie · t3n",
+      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Technologie",
+        "Wirtschaft"
+      ]
+    },
+    {
+      "id": "lib_t3n_meisterprompter",
+      "name": "t3n MeisterPrompter – KI und Prompting",
+      "feedUrl": "https://t3n-meisterprompter.podigee.io/feed/mp3",
+      "allowedHosts": [
+        "t3n-meisterprompter.podigee.io"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Technologie · t3n",
+      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Technologie"
+      ]
+    },
+    {
+      "id": "lib_kennzeichen_e",
+      "name": "Kennzeichen E – Der Podcast für elektrische Mobilität",
+      "feedUrl": "https://feeds.lagedernation.org/feeds/kze-mp3.xml",
+      "allowedHosts": [
+        "feeds.lagedernation.org"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Technologie · Lage der Nation",
+      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Technologie",
+        "Umwelt"
+      ]
+    },
+    {
+      "id": "lib_enpower_energiewende",
+      "name": "enPower – Der Energiewende Podcast",
+      "feedUrl": "https://www.enpower-podcast.de/podcast?format=rss",
+      "allowedHosts": [
+        "enpower-podcast.de",
+        "www.enpower-podcast.de"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Umwelt · Energiewende",
+      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Umwelt",
+        "Wirtschaft",
+        "Technologie"
+      ]
+    },
+    {
+      "id": "lib_wiwo_leben_mit_aktien",
+      "name": "Leben mit Aktien",
+      "feedUrl": "https://wiwo-lebenmitaktien.podigee.io/feed/mp3",
+      "allowedHosts": [
+        "wiwo-lebenmitaktien.podigee.io"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Wirtschaft · WirtschaftsWoche",
+      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Wirtschaft"
+      ]
+    },
+    {
+      "id": "lib_wiwo_bitcoin_beyond",
+      "name": "Bitcoin & Beyond – Der New-Finance-Podcast",
+      "feedUrl": "https://wiwo-boersenwoche.podigee.io/feed/mp3",
+      "allowedHosts": [
+        "wiwo-boersenwoche.podigee.io"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Wirtschaft · WirtschaftsWoche",
+      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Wirtschaft",
+        "Technologie"
+      ]
+    },
+    {
+      "id": "lib_inside_wirtschaft",
+      "name": "Inside Wirtschaft – Börse und Wirtschaft im Blick",
+      "feedUrl": "https://inside-wirtschaft.podigee.io/feed/mp3",
+      "allowedHosts": [
+        "inside-wirtschaft.podigee.io"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Wirtschaft · Manuel Koch",
+      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Wirtschaft"
+      ]
+    },
+    {
+      "id": "lib_kassenzone",
+      "name": "Kassenzone – CEO Interviews",
+      "feedUrl": "https://kassenzone.podigee.io/feed/mp3",
+      "allowedHosts": [
+        "kassenzone.podigee.io"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Wirtschaft · Handel und E-Commerce",
+      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Wirtschaft",
+        "Technologie"
+      ]
+    },
+    {
+      "id": "lib_handelsblatt_morning_briefing",
+      "name": "Handelsblatt Morning Briefing",
+      "feedUrl": "https://handelsblatt-morningbriefing.podigee.io/feed/mp3",
+      "allowedHosts": [
+        "handelsblatt-morningbriefing.podigee.io"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Wirtschaft · Handelsblatt",
+      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Wirtschaft",
+        "Politik"
+      ]
+    },
+    {
+      "id": "lib_auf_distanz",
+      "name": "Auf Distanz – Astronomie und Raumfahrt",
+      "feedUrl": "https://aufdistanz.de/feed/m4a/",
+      "allowedHosts": [
+        "aufdistanz.de"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Wissen · Lars Naber",
+      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Wissenschaft",
+        "Technologie"
+      ]
     }
   ],
   "curatedResources": [
