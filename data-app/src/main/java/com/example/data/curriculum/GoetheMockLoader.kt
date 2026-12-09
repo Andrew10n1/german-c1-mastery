@@ -327,6 +327,19 @@ object GoetheMockLoader {
         }
     }
 
+    /** Shared discussion Redemittel for Teil 2, keyed by move (position, widerspruch, vergleich, rueckfrage, teilzustimmung, entscheidung). */
+    fun parseSprechen2Redemittel(json: String?): Map<String, List<String>> {
+        val rm = json?.let { runCatching { JSONObject(it).optJSONObject("redemittel") }.getOrNull() } ?: return emptyMap()
+        return rm.keys().asSequence().associateWith { k -> strings(rm.optJSONArray(k)) }
+    }
+
+    fun loadSprechen2Redemittel(context: Context?): Map<String, List<String>> {
+        if (context == null) return emptyMap()
+        val text = runCatching { context.assets.open(SPRECHEN2_PARTNER_FILE).bufferedReader().use { it.readText() } }
+            .onFailure { Log.w(TAG, "$SPRECHEN2_PARTNER_FILE unreadable: ${it.message}") }.getOrNull()
+        return parseSprechen2Redemittel(text)
+    }
+
     fun loadSprechen2Partner(context: Context?): List<GoetheSprechen2Partner> {
         if (context == null) return emptyList()
         val text = runCatching { context.assets.open(SPRECHEN2_PARTNER_FILE).bufferedReader().use { it.readText() } }

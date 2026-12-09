@@ -6,7 +6,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
 
-/** Sprechen Teil 2 partner scripts (5 Dec 2026, Instinct; +10 on 9 Dec 2026): 20 scenarios, 6 turns each, written by Instinct, not human-reviewed. */
+/** Sprechen Teil 2 partner scripts (5 Dec 2026, Instinct; +10 scenarios and shared Redemittel on 9 Dec 2026): 20 scenarios, 6 turns each, written by Instinct, not human-reviewed. */
 class Sprechen2PartnerTest {
     private val dir = listOf("src/main/assets", "app/src/main/assets").map { File(it) }.first { it.isDirectory }
     private val tasks by lazy { GoetheMockLoader.parseSprechen2Partner(File(dir, GoetheMockLoader.SPRECHEN2_PARTNER_FILE).readText()) }
@@ -20,6 +20,16 @@ class Sprechen2PartnerTest {
             assertEquals(it.id, 3, it.task.options.size)
             assertEquals(it.id, 3, it.task.contentPoints.size)
             it.turns.forEach { t -> assertTrue(it.id, t.partnerDe.isNotBlank() && t.modelDe.isNotBlank() && t.moveDe.isNotBlank()) }
+        }
+    }
+
+    @Test fun redemittelCoverAllSixMoves() {
+        val redemittel = GoetheMockLoader.parseSprechen2Redemittel(File(dir, GoetheMockLoader.SPRECHEN2_PARTNER_FILE).readText())
+        listOf("position", "widerspruch", "vergleich", "rueckfrage", "teilzustimmung", "entscheidung").forEach { move ->
+            val phrases = redemittel[move]
+            assertTrue("move ${'$'}move missing", phrases != null && phrases.size >= 3)
+            assertTrue("move ${'$'}move has blank phrase", phrases!!.all { it.isNotBlank() })
+            assertTrue("move ${'$'}move has emdash", phrases.none { it.contains('\u2014') })
         }
     }
 

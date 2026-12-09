@@ -1,6 +1,6 @@
 {
  "id": "c1_sprechen_teil2_partner",
- "structure_note": "Sprechen Teil 2: 6 Partnerzüge je Szenario in fester Reihenfolge (Position, Widerspruch, Vergleich, Rückfrage, Teilzustimmung, Entscheidung). 'partner' ist die Rolle des Gegenübers, 'model' eine mögliche Antwort auf C1-Niveau.",
+ "structure_note": "Sprechen Teil 2: 6 Partnerzüge je Szenario in fester Reihenfolge (Position, Widerspruch, Vergleich, Rückfrage, Teilzustimmung, Entscheidung). 'partner' ist die Rolle des Gegenübers, 'model' eine mögliche Antwort auf C1-Niveau. Redemittel je Zug (position, widerspruch, vergleich, rueckfrage, teilzustimmung, entscheidung) gelten für alle Szenarien; Sie-Form wie die Szenarien.",
  "tasks": [
   {
    "id": "s2_sp_01",
@@ -1162,5 +1162,37 @@
    ],
    "authorship": "Aufgabe, Partnerrolle und Musterantworten geschrieben von Instinct, nicht von Menschen geprüft"
   }
- ]
+ ],
+ "redemittel": {
+  "position": [
+   "Ich bin dafür, dass wir ..., weil ...",
+   "Mir schwebt ... vor, und zwar aus dem Grund, dass ...",
+   "Mein Favorit wäre klar ..., denn ..."
+  ],
+  "widerspruch": [
+   "Da muss ich widersprechen: ...",
+   "Das sehe ich anders, und zwar deshalb, weil ...",
+   "Dagegen lässt sich einwenden, dass ..."
+  ],
+  "vergleich": [
+   "Wenn ich ... mit ... vergleiche, spricht für ersteres, dass ...",
+   "Beide Vorschläge haben etwas für sich, aber ... überzeugt mich mehr, weil ...",
+   "Im Vergleich zu ... hat ... den Vorteil, dass ..."
+  ],
+  "rueckfrage": [
+   "Auf Ihre Frage hin: Ich meine damit, dass ...",
+   "Gute Frage - damit ist gemeint, dass ...",
+   "Sie fragen zu Recht nach: Konkret stelle ich mir ... vor."
+  ],
+  "teilzustimmung": [
+   "Da gebe ich Ihnen recht, allerdings nur unter der Bedingung, dass ...",
+   "Bis zu einem gewissen Punkt stimme ich zu, aber ...",
+   "Das kann ich mittragen, sofern ..."
+  ],
+  "entscheidung": [
+   "Dann halten wir fest: Wir nehmen ..., und ich übernehme ...",
+   "Einigen wir uns auf ... - damit können wir beide leben.",
+   "Gut, das ist unser Kompromiss: ..., abgemacht?"
+  ]
+ }
 }
