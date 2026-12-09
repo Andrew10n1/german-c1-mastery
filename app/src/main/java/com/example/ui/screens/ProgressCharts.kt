@@ -33,6 +33,8 @@ import com.example.domain.engine.ListeningTime
 import com.example.domain.engine.ListeningTimeStore
 import com.example.domain.engine.PlacementCat
 import com.example.domain.engine.ProgressSeries
+import com.example.domain.engine.SpeakingAttemptStore
+import com.example.domain.engine.SpeakingProgress
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.DsPill
 import com.example.ui.ds.DsSectionHeader
@@ -57,7 +59,8 @@ internal data class VerlaufData(
     val retention: ProgressSeries.Retention,
     val listening: ProgressSeries.Series,
     val level: ProgressSeries.Series,
-    val latestLevel: ProgressSeries.LevelMeasurement?
+    val latestLevel: ProgressSeries.LevelMeasurement?,
+    val speaking: SpeakingProgress.Summary = SpeakingProgress.EMPTY
 ) {
     companion object {
         /** Reads the three history sources under [filesDir]. Blocking file IO: call off the main thread. */
@@ -69,7 +72,8 @@ internal data class VerlaufData(
                 retention = ProgressSeries.retention(reviews, nowMs, tz),
                 listening = ProgressSeries.listening(ListeningTimeStore(dir).load(), nowMs, tz),
                 level = ProgressSeries.level(level, nowMs, tz),
-                latestLevel = level.lastOrNull { it.calibrated }
+                latestLevel = level.lastOrNull { it.calibrated },
+                speaking = SpeakingProgress.summarize(SpeakingAttemptStore(dir).load(), nowMs, tz)
             )
         }
     }
@@ -111,6 +115,7 @@ internal fun VerlaufContent(data: VerlaufData, modifier: Modifier = Modifier) {
         RetentionPanel(data.retention)
         ListeningPanel(data.listening)
         LevelPanel(data.level, data.latestLevel)
+        SpeakingTrendCard(data.speaking)
     }
 }
 
