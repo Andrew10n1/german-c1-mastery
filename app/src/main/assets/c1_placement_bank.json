@@ -1724,7 +1724,7 @@
    "origin": "cloze",
    "modelDrafted": false,
    "instructionDe": "Welches Wort stand im Originalsatz?",
-   "promptDe": "Des Weiteren wurden&nbsp;– wie bei der benachbarten Britischen Botschaft&nbsp;– versenkbare Betonpoller rund um das Gebäude errichtet, um Fahrzeuge auf Abstand zum Gebäude zu ____.",
+   "promptDe": "Des Weiteren wurden – wie bei der benachbarten Britischen Botschaft – versenkbare Betonpoller rund um das Gebäude errichtet, um Fahrzeuge auf Abstand zum Gebäude zu ____.",
    "options": [
     "leisten",
     "treffen",
@@ -2468,7 +2468,7 @@
    "origin": "cloze",
    "modelDrafted": false,
    "instructionDe": "Welches Wort stand im Originalsatz?",
-   "promptDe": "Hier unterrichtete er bis 1923 die ____ Pädagogen hauptsächlich in den Fächern Deutsch, Geschichte und Französisch; am 1.&nbsp;September 1918 wurde er Präfekt des Instituts, 1920 wurde er zum Studienprofessor ernannt.",
+   "promptDe": "Hier unterrichtete er bis 1923 die ____ Pädagogen hauptsächlich in den Fächern Deutsch, Geschichte und Französisch; am 1. September 1918 wurde er Präfekt des Instituts, 1920 wurde er zum Studienprofessor ernannt.",
    "options": [
     "angehenden",
     "einfallenden",
