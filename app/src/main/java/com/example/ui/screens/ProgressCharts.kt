@@ -121,6 +121,7 @@ private fun ChartPanel(
     tag: String,
     series: ProgressSeries.Series,
     summary: String?,
+    extra: String? = null,
     chart: @Composable () -> Unit
 ) {
     val palette = LocalVibePalette.current
@@ -130,6 +131,10 @@ private fun ChartPanel(
         if (summary != null) {
             Text(summary, style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary,
                 modifier = Modifier.padding(top = 8.dp).testTag("verlauf_${tag}_summary"))
+        }
+        if (extra != null) {
+            Text(extra, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary,
+                modifier = Modifier.padding(top = 2.dp).testTag("verlauf_${tag}_range"))
         }
         if (series.state == ProgressSeries.State.OK) {
             Column(modifier = Modifier.padding(top = 8.dp)) {
@@ -202,7 +207,8 @@ private fun LevelPanel(s: ProgressSeries.Series, latest: ProgressSeries.LevelMea
         label = "Schätzung",
         tag = "level",
         series = s,
-        summary = latest?.let { "Letzte Einstufung: ${ProgressSeries.bandLabelFor(it.theta)} (Schätzung)" }
+        summary = latest?.let { "Letzte Einstufung: ${ProgressSeries.bandLabelFor(it.theta)} (Schätzung)" },
+        extra = latest?.let { com.example.domain.engine.CheckIn.rangeSentence(it.theta, it.standardError) }
     ) {
         WeeklyLineChart(
             points = s.points,

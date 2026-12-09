@@ -21,7 +21,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.foundation.layout.width
+import com.example.domain.engine.CheckIn
 import com.example.domain.engine.PlacementCat
+import androidx.compose.runtime.produceState
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import com.example.ui.ds.GlassChip
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -73,7 +77,9 @@ private val LabelBody = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = Fo
 internal fun PlacementResultScreen(
     r: PlacementEngine.PlacementResult,
     palette: VibePalette,
-    onFinished: () -> Unit
+    onFinished: () -> Unit,
+    /** True for the 4-week Check-in: other heading, an honest note that it only adds to the Verlauf line. */
+    checkIn: Boolean = false
 ) {
     val ac = SkillAccent.Schreiben // violet: Pruefung indigo read as flat navy in renders
     val cat = r.cat
@@ -83,7 +89,7 @@ internal fun PlacementResultScreen(
     ) {
         Spacer(Modifier.height(18.dp))
         if (cat != null) {
-            Text("DEINE EINSTUFUNG · SCHÄTZUNG", style = DaylightLabel, color = ac.glow, modifier = Modifier.fillMaxWidth())
+            Text(if (checkIn) "DEIN CHECK-IN · SCHÄTZUNG" else "DEINE EINSTUFUNG · SCHÄTZUNG", style = DaylightLabel, color = ac.glow, modifier = Modifier.fillMaxWidth())
             Spacer(Modifier.height(18.dp))
             Text(
                 cat.band.labelDe,
@@ -99,6 +105,16 @@ internal fun PlacementResultScreen(
                 style = LabelBody,
                 color = Color.White.copy(alpha = 0.85f)
             )
+            val range = CheckIn.rangeSentence(cat.theta.toDouble(), cat.standardError.toDouble())
+            if (range != null) {
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    range,
+                    modifier = Modifier.fillMaxWidth().testTag("placement_confidence_range"),
+                    style = LabelBody,
+                    color = Color.White.copy(alpha = 0.85f)
+                )
+            }
             Spacer(Modifier.height(18.dp))
             PlacementBandStrip(cat, ac)
             Spacer(Modifier.height(14.dp))
@@ -121,10 +137,21 @@ internal fun PlacementResultScreen(
                 textAlign = TextAlign.Center
             )
         }
+        if (checkIn) {
+            Spacer(Modifier.height(10.dp))
+            Text(
+                "Das Check-in ergänzt nur deine Verlaufslinie. Deine Übungsplanung ändert es nicht, und weil es kürzer ist als " +
+                    "die erste Einstufung, ist die Spanne größer.",
+                modifier = Modifier.fillMaxWidth().testTag("checkin_result_note"),
+                style = LabelBody,
+                color = Color.White.copy(alpha = 0.8f)
+            )
+        }
         if (!r.calibrated) {
             Spacer(Modifier.height(10.dp))
             Text(
-                "Vorläufig. Je Bereich fehlen noch mindestens zwei Antworten.",
+                if (checkIn) "Vorläufig. Für mindestens einen Bereich fehlt noch eine Antwort."
+                else "Vorläufig. Je Bereich fehlen noch mindestens zwei Antworten.",
                 modifier = Modifier.fillMaxWidth(),
                 style = LabelBody,
                 color = Color.White.copy(alpha = 0.8f)
@@ -179,7 +206,7 @@ internal fun PlacementResultScreen(
             modifier = Modifier.fillMaxWidth()
         )
         Spacer(Modifier.height(18.dp))
-        ImmersiveButton("Weiter zu Heute", onFinished, "placement_continue", accent = ac)
+        ImmersiveButton(if (checkIn) "Zurück zu Fortschritt" else "Weiter zu Heute", onFinished, "placement_continue", accent = ac)
         Spacer(Modifier.height(28.dp))
     }
 }
@@ -407,9 +434,11 @@ internal fun PlacementQuestionContent(
 private fun PlacementAdaptiveFlow(
     items: List<PlacementEngine.PlacementItem>,
     viewModel: MainViewModel,
-    onLater: () -> Unit
+    onLater: () -> Unit,
+    config: PlacementCat.Config = PlacementCat.Config(),
+    checkIn: Boolean = false
 ) {
-    var saved by rememberSaveable { mutableStateOf(viewModel.placementDraft() ?: PlacementCat.State(System.nanoTime()).encode()) }
+    var saved by rememberSaveable { mutableStateOf(viewModel.placementDraft(checkIn) ?: PlacementCat.State(System.nanoTime()).encode()) }
     var viewIndex by rememberSaveable { mutableStateOf(-1) }
     val itemById = remember(items) { items.associateBy { it.id } }
     val state = remember(saved) { PlacementCat.State.decode(saved) }
@@ -421,20 +450,20 @@ private fun PlacementAdaptiveFlow(
             onRestart = {
                 saved = PlacementCat.State(System.nanoTime()).encode()
                 viewIndex = -1
-                viewModel.savePlacementDraft(null)
+                viewModel.savePlacementDraft(null, checkIn)
             }
         )
         return
     }
     val answered = state.responses
-    val current = remember(saved, items) { PlacementCat.nextItem(items, state) }
-    val estimate = remember(saved, items) { PlacementCat.estimate(items, state) }
+    val current = remember(saved, items) { PlacementCat.nextItem(items, state, config) }
+    val estimate = remember(saved, items) { PlacementCat.estimate(items, state, config) }
     val reviewing = viewIndex in answered.indices
     val finished = !reviewing && current == null && answered.isNotEmpty()
 
     if (finished) {
         // Idempotent: a restored process submits the same state again.
-        LaunchedEffect(saved) { viewModel.submitPlacement(state) }
+        LaunchedEffect(saved) { viewModel.submitPlacement(state, config, checkIn) }
         PlacementFinishingScreen(onLater)
         return
     }
@@ -456,6 +485,8 @@ private fun PlacementAdaptiveFlow(
     }
     // Hardware Back steps back through the answered questions first, then leaves.
     BackHandler { previous?.invoke() ?: onLater() }
+    // Time from the question appearing to the answer, for the response log (reset after a process restart: logged as short).
+    val shownAt = remember(shownItem.id) { android.os.SystemClock.elapsedRealtime() }
     PlacementQuestionContent(
         item = shownItem,
         number = number,
@@ -467,7 +498,8 @@ private fun PlacementAdaptiveFlow(
         onOptionChosen = { optionIndex ->
             val next = state.with(PlacementCat.Response(shownItem.id, optionIndex))
             saved = next.encode()
-            viewModel.savePlacementDraft(saved)
+            viewModel.savePlacementDraft(saved, checkIn)
+            viewModel.logPlacementResponse(state, next, checkIn, android.os.SystemClock.elapsedRealtime() - shownAt, config)
             viewIndex = next.responses.size - 1
         },
         onNext = { viewIndex = if (viewIndex < answered.size - 1) viewIndex + 1 else -1 }
@@ -479,7 +511,9 @@ fun PlacementScreen(
     viewModel: MainViewModel,
     onFinished: () -> Unit,
     /** "Später": leave without finishing; defaults to [onFinished] (back to Heute). */
-    onLater: () -> Unit = onFinished
+    onLater: () -> Unit = onFinished,
+    /** The 4-week Check-in: same engine, shorter, seen items de-prioritised, result only adds a level-history point. */
+    checkIn: Boolean = false
 ) {
     val items by viewModel.placementItems.collectAsStateWithLifecycle()
     val result by viewModel.placementResult.collectAsStateWithLifecycle()
@@ -496,6 +530,7 @@ fun PlacementScreen(
                 r != null -> PlacementResultScreen(
                     r = r,
                     palette = com.example.ui.theme.LocalVibePalette.current,
+                    checkIn = checkIn,
                     onFinished = {
                         leaving = true
                         viewModel.clearPlacementResult()
@@ -503,6 +538,15 @@ fun PlacementScreen(
                     }
                 )
                 items.isEmpty() -> PlacementLoadingScreen()
+                checkIn -> {
+                    // Items from earlier runs come from the response log; wait for it so the order is stable for the whole run.
+                    val seen by produceState<Set<String>?>(null, viewModel) {
+                        value = withContext(Dispatchers.IO) { viewModel.seenPlacementItemIds() }
+                    }
+                    val loaded = seen
+                    if (loaded == null) PlacementLoadingScreen()
+                    else PlacementAdaptiveFlow(items, viewModel, onLater, CheckIn.config(loaded), checkIn = true)
+                }
                 else -> PlacementAdaptiveFlow(items, viewModel, onLater)
             }
         }
