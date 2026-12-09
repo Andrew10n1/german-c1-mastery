@@ -5,6 +5,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import com.example.HangWatchdogRule
 import com.example.domain.engine.WordAlignment
 import com.example.domain.errorjournal.MistakeCategory
 import com.example.ui.theme.GermanC1Theme
@@ -22,8 +23,8 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "w360dp-h780dp-xxhdpi")
 class SpeakingFeedbackTest {
-    @get:Rule
-    val compose = createAndroidComposeRule<ComponentActivity>()
+    @get:Rule(order = 0) val watchdog = HangWatchdogRule(60)
+    @get:Rule(order = 1) val compose = createAndroidComposeRule<ComponentActivity>()
 
     private val target = "Die Regierung hat gestern eine Entscheidung getroffen."
     private val report = WordAlignment.alignOrdered(target, "die regierung hat eine entscheidungen getroffen")
