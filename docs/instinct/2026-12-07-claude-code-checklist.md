@@ -239,7 +239,7 @@ Backup decision: NOT added to `BackupScope`. A new `FILE_DIRS` entry makes `Back
 
 Unverified, with what would verify each:
 1. Compile of all touched modules: `./gradlew :app:compileDebugKotlin :app:compileDebugUnitTestKotlin` (audio-app and ui-media are compiled through app).
-2. Unit: `:domain-engine:test --tests 'com.example.domain.engine.ProgressSeriesTest'`; Robolectric: `:app:testDebugUnitTest --tests 'com.example.ui.screens.ProgressChartsTest' --tests 'com.example.ui.screens.FortschrittWerkzeugeWiringTest'`; `:data-app:testDebugUnitTest --tests '*BackupScopeDriftTest'`.
+2. Unit: `:app:testDebugUnitTest --tests com.example.ProgressSeriesTest` (domain-engine unit tests do not compile in Gradle: junit is not on its test classpath); Robolectric: `:app:testDebugUnitTest --tests 'com.example.ui.screens.ProgressChartsTest' --tests 'com.example.ui.screens.FortschrittWerkzeugeWiringTest'`; `:data-app:testDebugUnitTest --tests '*BackupScopeDriftTest'`.
 3. Emulator: play a Hörbuch clip ~1 min, pause; play a news video; Fortschritt > "Verlauf ansehen": the listening panel shows "Noch zu wenig Daten" until 2 days and 5 minutes exist (then bars); retention and level panels show their empty states on a fresh install. rc_walk.py was not changed; it only sees one more header and button below Werkzeuge.
 4. Canvas look (axis labels via `drawText`, bar/line colours, 360 dp width, TalkBack description on each chart) was not inspected on a rendered screen.
 5. A killed process loses the running stretch (the stop event never fires); minutes can only be undercounted. A stretch across midnight is not split.

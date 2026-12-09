@@ -34,7 +34,7 @@ class ProgressChartsTest {
     private val day = ProgressSeries.DAY_MS
     private val now = 20_795L * day + 12 * 3_600_000L
 
-    private fun tmpDir() = File.createTempFile("v", "d").let { it.delete(); it.mkdirs(); it }
+    private fun tmpDir() = File.createTempFile("verlauf", "dir").let { it.delete(); it.mkdirs(); it }
 
     @Test fun emptyHistoryShowsHonestEmptyStatesAndNoCharts() {
         val data = VerlaufData.load(tmpDir(), now, utc)
