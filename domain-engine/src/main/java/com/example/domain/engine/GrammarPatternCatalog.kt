@@ -25,8 +25,11 @@ data class GrammarPattern(
 /**
  * Closed list of reviewable grammar patterns, with plain German names. Pure: no I/O, no state.
  *
- * Passiv and Präposition + Dativ are deliberately absent: no real-text source with a reliable rule exists on this
- * base, and the owner rule forbids filling the gap with written items. See docs/instinct/2026-12-07-claude-code-checklist.md.
+ * Passiv (Vorgangspassiv, with Modalverb) and Präposition + Dativ were added on 9 Dec 2026, once rule-selected real
+ * sentences existed (UD German-GSD + Tatoeba, see scripts/build_grammar_cloze_ud.py and
+ * docs/instinct/2026-12-09-grammar-sources.md). Zustandspassiv and Wechselpräpositionen stay out: no safe rule.
+ * Marker words are only listed when they identify the pattern on their own (dative-only articles, finite werden forms
+ * that cannot be Konjunktiv); the ambiguous ones (der, werden) are reached through the cloze `topic` tag.
  */
 object GrammarPatternCatalog {
     const val CARD_PREFIX = "gram_"
@@ -96,6 +99,26 @@ object GrammarPatternCatalog {
             nameDe = "Partizip als Attribut",
             hintDe = "der folgende Absatz, die führenden Firmen: Partizip I und II vor dem Nomen mit Adjektivendung.",
             topicTags = setOf("partizipialattribut")
+        ),
+        GrammarPattern(
+            id = "passiv",
+            nameDe = "Passiv mit werden",
+            hintDe = "wird, wurde, werden, wurden + Partizip II: die Handlung steht im Vordergrund, nicht, wer sie ausführt.",
+            answerWords = setOf("wird", "wurde", "wurden"),
+            topicTags = setOf("passiv_vorgang")
+        ),
+        GrammarPattern(
+            id = "passiv_modal",
+            nameDe = "Passiv mit Modalverb",
+            hintDe = "kann gemacht werden, muss geprüft werden: Modalverb + Partizip II + werden am Satzende.",
+            topicTags = setOf("passiv_modal")
+        ),
+        GrammarPattern(
+            id = "praep_dativ",
+            nameDe = "Präposition + Dativ",
+            hintDe = "mit, nach, bei, seit, von, zu, aus verlangen immer den Dativ: mit dem, von der, zu den, bei einem.",
+            answerWords = setOf("dem", "einem"),
+            topicTags = setOf("praep_dativ")
         )
     )
 
