@@ -246,6 +246,44 @@ Unverified, with what would verify each:
 5. `rc_walk.py` not run; it parses only Abspielen and the clock on the video player; no existing tag or string was changed, the new buttons are additive.
 6. `pod_playback_speed` is not in the backup snapshot scope (DataStore, like the resume position); a restore resets speed to 1.0x.
 7. Robolectric test `PodcastSentenceControlsTest` checks presence/absence only; the loop seek itself is covered purely by `SentenceLooperTest.decide`, not against a live MediaPlayer.
+## Grammar-pattern SRS, "Grammatik fällig" (8 Dec 2026, Claude Code, branch claude/grammar-srs)
+
+What it is: a grammar pattern (Konjunktiv II, "obwohl" + Nebensatz, Zeitkonnektoren, damit/indem/sodass, falls/sofern, Präposition + Genitiv,
+Funktionsverbgefüge, Partizip als Attribut) is one FSRS card. One review event = one round of 3 real sentences tagged with the pattern; the share right
+becomes the grade (all right 3, half or more 2, otherwise 1 = lapse). Scheduling is `GrammarPatternScheduler.review`, a thin call into the existing
+`FsrsScheduler.next` with the stored FSRS weights and the learner's target retention (no second scheduler). Each review is also passed to
+`FsrsPersonalizationStore.appendReview` with card id `gram_<patternId>`, so grammar joins the same observation stream as vocabulary and `pron_` cards.
+
+Files: `domain-engine/.../GrammarPatternCatalog.kt` (closed list, plain German names, mapping from cloze topic tag / answer word / MistakeCategory + forms),
+`GrammarDueQueue.kt` (state, scheduler, queue API for other screens: `GrammarDueQueue.due(states, seeds, nowMs, limit, available)` / `count`),
+`GrammarPatternStore.kt` (file-backed), `data-app/.../GrammarRoundBuilder.kt` (round from bundled cloze items; `GrammarClozeItem` gained a nullable `topic`),
+`app/.../GrammarFaelligScreen.kt`, route `ROUTE_GRAMMATIK_FAELLIG`, one tile "Grammatik fällig" (tag `fortschritt_tool_Grammatik-faellig`) in Fortschritt > Werkzeuge.
+
+Content rule: sentences are the bundled real-text cloze batches (Wikipedia/Wikinews/Tatoeba, gapped by rules, no AI text); source credit is shown after each answer.
+The base has no `ArticleExerciseKind`; `ArticleExerciseExtractor` only makes one kind (content-word gap), which is not grammar-specific, so it is not used for rounds.
+`GrammarPatternCatalog.forArticleExercise` maps an extractor gap to a pattern when its answer is a closed-class marker word, but nothing calls it yet.
+Passiv and Präposition + Dativ are NOT in the catalogue: no real-text source with a reliable rule exists, and the owner rule forbids written items. Owner decision needed
+(or a rule-based extractor on real text for participle II + werden / dative-only prepositions) before they are added.
+
+Due rule: a pattern is due when its card's FSRS due time passed, or it has no card yet but the unmastered Fehler-Journal points at it (GRAMMAR/WORD_CHOICE/CASE_ENDING entry
+whose correct form contains a marker word). New learners with an empty journal see nothing due plus a "Weitere Muster" list for free practice; first practice creates the card.
+Not due-listed on Heute: the other agent's Schwachstellen screen (claude/weak-spot-review) can call `GrammarDueQueue.due(...)` fed by `loadGrammarFaelligData` (internal, app module).
+
+Backup decision: the card states live in `filesDir/fsrs/grammar_patterns.tsv`, inside the directory already in `BackupScope.FILE_DIRS` ("fsrs", flat, file name passes `isSafeFileName`)
+and already deleted by "Alle Lerndaten löschen". So they are backed up and wiped with no change to `BackupScope`, `BackupScopeDriftTest` or `backup-format.md`. Reasoning: they are learner progress
+(not a derived calibration like `sonare_exercise_feedback`), and a new top-level store would have forced a schema bump because `BackupPayload` requires every scope entry. Older backups simply have no file.
+
+Unverified, with what would verify each:
+1. Compile + tests: `flock /tmp/gradle.lock ./gradlew --no-daemon :app:compileDebugKotlin :app:testDebugUnitTest --tests 'com.example.GrammarPatternSrsTest' --tests 'com.example.ui.screens.GrammarFaelligScreenTest' --tests 'com.example.ui.screens.FortschrittWerkzeugeWiringTest' --tests 'com.example.LaneHDockRouteTest'`.
+2. Backup round trip of `grammar_patterns.tsv` (export, wipe, import): `LearnerDataBackupTest` covers the directory generically, not this file; check on device.
+3. Emulator: Heute > Fortschritt > Werkzeuge > "Grammatik fällig"; with an empty journal it shows no due pattern and "Weitere Muster"; a round of 3 sentences, "Fertig", then the pattern is not due (interval
+   from FSRS) and `filesDir/fsrs/fsrs_review_log.tsv` has a `gram_*` line. `rc_walk.py` is untouched; it does not open this screen and does not count Werkzeuge tiles (checked by grep), but a tile-count test could exist outside what grep found.
+4. Mixing grammar into the vocabulary FSRS fit: the personalizer fits one global weight set over all card ids. Grammar rounds are coarser events (one per round) and the grade scale is share-correct, not recall; with few reviews
+   this is small, but judge from real logs whether it biases the fit; the `gram_` prefix makes it easy to filter out in `FsrsPersonalizer` if needed.
+5. German quality: pattern names and hints are written by Claude Code (UI text, not learner content); they need an editorial look. Hint for `konnektor_final_modal` lists "sodass" as Folge, `damit`/`indem` as Zweck/Art und Weise.
+6. Some cloze items accept two answers (rule-made distractors); the screen does not say so (the article card does). Tatoeba Konjunktiv items offer inflected forms of one verb, fine; Wikipedia Funktionsverbgefüge items are verb-only gaps.
+7. A round only records when the learner taps "Fertig" on the result card; leaving mid-round records nothing.
+
 ## 8 Dec 2026: rule-made exercise kinds (branch `claude/exercise-types`), UNVERIFIED list
 
 Built: `ArticleExerciseKind` {GAP, CONNECTOR, WORD_ORDER, PREPOSITION}; `ArticleExerciseExtractor.extract(paragraphs|text, ranks, kinds, max, seed)` (gapExercises unchanged);

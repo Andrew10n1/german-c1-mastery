@@ -1210,6 +1210,14 @@ fun GermanC1AppRoot(
                         )
                     }
 
+                    composable(ROUTE_GRAMMATIK_FAELLIG) {
+                        val retention by viewModel.targetRetention.collectAsStateWithLifecycle()
+                        com.example.ui.screens.GrammarFaelligRoute(
+                            targetRetention = retention,
+                            onBack = { popOrGoHome() },
+                        )
+                    }
+
                     composable(ROUTE_REGISTER_LEITER) {
                         com.example.ui.screens.RegisterLeiterScreen(
                             onBack = { popOrGoHome() },
