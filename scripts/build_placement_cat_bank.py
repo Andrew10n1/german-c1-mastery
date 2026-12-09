@@ -154,11 +154,39 @@ def seed_items(existing):
     return out
 
 
+# MODALPARTIKELN had no tier-1 item and RHETORIK only tiers 2 and 3, so both pillars could not
+# place very weak or very strong learners. Model-drafted (owner rule 1), same labelling as above.
+GENERAL_DRAFTS = [
+    ("MODALPARTIKELN", 1, "„Komm doch mit ins Kino!“ — Was drückt „doch“ in dieser Aufforderung aus?",
+     ["eine freundliche Aufforderung", "einen Zweifel an der Einladung", "eine Frage nach dem Film", "eine Absage"], 0,
+     "Unbetontes „doch“ im Imperativ macht die Aufforderung freundlich und unkompliziert."),
+    ("MODALPARTIKELN", 1, "„Das Geschenk ist ja wunderbar!“ — Was drückt „ja“ in diesem Ausruf aus?",
+     ["Überraschung und Freude", "eine Verneinung", "eine Frage", "Gleichgültigkeit"], 0,
+     "Unbetontes „ja“ im Ausrufsatz drückt hier positive Überraschung aus."),
+    ("RHETORIK", 1, "„Es regnet in Strömen.“ — Welches Stilmittel steckt in dieser Übertreibung?",
+     ["Hyperbel", "Litotes", "Ironie", "Euphemismus"], 0,
+     "Die Hyperbel ist eine starke Übertreibung; „in Strömen“ regnet es nicht wörtlich."),
+    ("RHETORIK", 4, "„Er redet viel und sagt wenig.“ — Welche stilistische Figur liegt vor?",
+     ["Tautologie", "Pleonasmus", "Antithese", "Anapher"], 2,
+     "Die Antithese stellt zwei gegensätzliche Gedanken (viel reden / wenig sagen) einander gegenüber."),
+    ("RHETORIK", 4, "„Das Ergebnis ist nicht schlecht.“ (gemeint: Es ist gut.) — Welche Figur ist das?",
+     ["Hyperbel", "Litotes", "Metapher", "Ironie"], 1,
+     "Die Litotes drückt eine Bejahung durch die Verneinung des Gegenteils aus."),
+]
+
+
 def draft_items():
     out = []
     for n, (tier, prompt, options, correct, expl) in enumerate(VERB_ADVERB_DRAFTS, 1):
         out.append({
             "id": f"plc-va-d{n:02d}", "pillar": "VERB_ADVERB", "difficultyTier": tier,
+            "origin": "draft", "modelDrafted": True, "provenance": MODEL_NOTE,
+            "calibration": "tier-prior",
+            "promptDe": prompt, "options": options, "correctIndex": correct, "explanationDe": expl,
+        })
+    for n, (pillar, tier, prompt, options, correct, expl) in enumerate(GENERAL_DRAFTS, 1):
+        out.append({
+            "id": f"plc-gen-d{n:02d}", "pillar": pillar, "difficultyTier": tier,
             "origin": "draft", "modelDrafted": True, "provenance": MODEL_NOTE,
             "calibration": "tier-prior",
             "promptDe": prompt, "options": options, "correctIndex": correct, "explanationDe": expl,
@@ -281,7 +309,7 @@ def main():
             "purpose": "Adaptive placement bank (PlacementCat). Reuses items already in the repo; see the origin field.",
             "origins": {
                 "seed": "19 original placement items, authored by the Instinct model, not human-reviewed.",
-                "draft": "VERB_ADVERB items drafted by a model because the pillar had no source; labelled modellgeschätzt.",
+                "draft": "Items drafted by a model where a pillar had no or thin source coverage (VERB_ADVERB, MODALPARTIKELN and RHETORIK tier edges); labelled modellgeschätzt.",
                 "grammar-bank": "c1_grammar_bank.json: KI-generiert, pending human German review; labelled modellgeschätzt.",
                 "year-probe": "c1_year_chunks_probes.json MODALPARTIKELN probes: model-drafted; labelled modellgeschätzt.",
                 "cloze": "Real sentences from Tatoeba / Wikipedia with a gap. Text not written by a model; per-item source and licence.",

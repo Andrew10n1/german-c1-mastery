@@ -5,7 +5,7 @@
   "purpose": "Adaptive placement bank (PlacementCat). Reuses items already in the repo; see the origin field.",
   "origins": {
    "seed": "19 original placement items, authored by the Instinct model, not human-reviewed.",
-   "draft": "VERB_ADVERB items drafted by a model because the pillar had no source; labelled modellgeschätzt.",
+   "draft": "Items drafted by a model where a pillar had no or thin source coverage (VERB_ADVERB, MODALPARTIKELN and RHETORIK tier edges); labelled modellgeschätzt.",
    "grammar-bank": "c1_grammar_bank.json: KI-generiert, pending human German review; labelled modellgeschätzt.",
    "year-probe": "c1_year_chunks_probes.json MODALPARTIKELN probes: model-drafted; labelled modellgeschätzt.",
    "cloze": "Real sentences from Tatoeba / Wikipedia with a gap. Text not written by a model; per-item source and licence."
@@ -2881,6 +2881,42 @@
    "explanationDe": "termingerecht liefern: zum vereinbarten Termin."
   },
   {
+   "id": "plc-gen-d01",
+   "pillar": "MODALPARTIKELN",
+   "difficultyTier": 1,
+   "origin": "draft",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "„Komm doch mit ins Kino!“ — Was drückt „doch“ in dieser Aufforderung aus?",
+   "options": [
+    "eine freundliche Aufforderung",
+    "einen Zweifel an der Einladung",
+    "eine Frage nach dem Film",
+    "eine Absage"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "Unbetontes „doch“ im Imperativ macht die Aufforderung freundlich und unkompliziert."
+  },
+  {
+   "id": "plc-gen-d02",
+   "pillar": "MODALPARTIKELN",
+   "difficultyTier": 1,
+   "origin": "draft",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "„Das Geschenk ist ja wunderbar!“ — Was drückt „ja“ in diesem Ausruf aus?",
+   "options": [
+    "Überraschung und Freude",
+    "eine Verneinung",
+    "eine Frage",
+    "Gleichgültigkeit"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "Unbetontes „ja“ im Ausrufsatz drückt hier positive Überraschung aus."
+  },
+  {
    "id": "pack_modalpartikeln_q01",
    "pillar": "MODALPARTIKELN",
    "difficultyTier": 2,
@@ -3205,6 +3241,24 @@
    "explanationDe": "werden + wohl + Infinitiv II bildet die Vermutung über Vergangenes; ja wäre die Behauptung gemeinsamen Wissens."
   },
   {
+   "id": "plc-gen-d03",
+   "pillar": "RHETORIK",
+   "difficultyTier": 1,
+   "origin": "draft",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "„Es regnet in Strömen.“ — Welches Stilmittel steckt in dieser Übertreibung?",
+   "options": [
+    "Hyperbel",
+    "Litotes",
+    "Ironie",
+    "Euphemismus"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "Die Hyperbel ist eine starke Übertreibung; „in Strömen“ regnet es nicht wörtlich."
+  },
+  {
    "id": "gr_fokuspartikeln_01",
    "pillar": "RHETORIK",
    "difficultyTier": 2,
@@ -3527,6 +3581,42 @@
    ],
    "correctIndex": 0,
    "explanationDe": "je … desto ist eine Korrelation mit gesteigerter Aussage, rhetorisch ein Steigerungsmuster."
+  },
+  {
+   "id": "plc-gen-d04",
+   "pillar": "RHETORIK",
+   "difficultyTier": 4,
+   "origin": "draft",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "„Er redet viel und sagt wenig.“ — Welche stilistische Figur liegt vor?",
+   "options": [
+    "Tautologie",
+    "Pleonasmus",
+    "Antithese",
+    "Anapher"
+   ],
+   "correctIndex": 2,
+   "explanationDe": "Die Antithese stellt zwei gegensätzliche Gedanken (viel reden / wenig sagen) einander gegenüber."
+  },
+  {
+   "id": "plc-gen-d05",
+   "pillar": "RHETORIK",
+   "difficultyTier": 4,
+   "origin": "draft",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "„Das Ergebnis ist nicht schlecht.“ (gemeint: Es ist gut.) — Welche Figur ist das?",
+   "options": [
+    "Hyperbel",
+    "Litotes",
+    "Metapher",
+    "Ironie"
+   ],
+   "correctIndex": 1,
+   "explanationDe": "Die Litotes drückt eine Bejahung durch die Verneinung des Gegenteils aus."
   }
  ]
 }
