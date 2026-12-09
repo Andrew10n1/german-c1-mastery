@@ -48,8 +48,8 @@ object LiveVideoPool {
      * YouTube channel videos (9 Dec 2026). Only valid 11-character ids are kept, Shorts are left out by the caller, and the
      * attachment carries the channel's interest topics so [attachmentFor] can prefer them. An update with nothing usable keeps the previous list.
      */
-    fun updateFromYouTube(videos: List<com.example.youtube.YouTubeVideoItem>, channel: com.example.youtube.YouTubeChannelSource, limit: Int = 4) {
-        val usable = videos.filter { !it.isShort && com.example.youtube.YouTubeEmbed.isValidId(it.videoId) && it.title.isNotBlank() }
+    fun updateFromYouTube(videos: List<com.example.youtube.YouTubeVideoItem>, channel: com.example.youtube.YouTubeChannelSource, limit: Int = 4, isBlocked: (String) -> Boolean = { false }) {
+        val usable = videos.filter { !it.isShort && com.example.youtube.YouTubeEmbed.isValidId(it.videoId) && it.title.isNotBlank() && !isBlocked(it.videoId) }
             .take(limit).map {
                 RealVideoAttachment(
                     id = "yt:${it.videoId}", title = it.title, sourceName = "${channel.name} (YouTube)",

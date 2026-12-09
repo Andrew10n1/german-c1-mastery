@@ -31,31 +31,34 @@ object YouTubeChannelRepository {
         val file = cacheFile(context, channel)
         val cached = runCatching { if (file.isFile) file.readText() else null }.getOrNull()
         if (!force && cached != null && System.currentTimeMillis() - file.lastModified() < FRESH_MS) {
-            parsed(cached, channel, includeShorts, stale = false)?.let { return it }
+            parsed(context, cached, channel, includeShorts, stale = false)?.let { return it }
         }
         return try {
             val xml = PublicLearningSourceFetch.text(channel.feedUrl, maxBytes = 600_000)
             android.util.Log.i("SonareYTFeed", "feed ${channel.id} chars=${xml.length}")
-            val result = parsed(xml, channel, includeShorts, stale = false)
-                ?: return fallback(cached, channel, includeShorts, "Der Kanal hat in dieser Antwort keine Videos geliefert.")
+            val result = parsed(context, xml, channel, includeShorts, stale = false)
+                ?: return fallback(context, cached, channel, includeShorts, "Der Kanal hat in dieser Antwort keine Videos geliefert.")
             runCatching { file.parentFile?.mkdirs(); file.writeText(xml) }
             result
         } catch (c: CancellationException) {
             throw c
         } catch (e: Exception) {
             android.util.Log.i("SonareYTFeed", "feed ${channel.id} failed: ${e.javaClass.simpleName}: ${e.message}")
-            fallback(cached, channel, includeShorts, "Die Videoliste von YouTube lässt sich gerade nicht laden.")
+            fallback(context, cached, channel, includeShorts, "Die Videoliste von YouTube lässt sich gerade nicht laden.")
         }
     }
 
-    private fun parsed(xml: String, channel: YouTubeChannelSource, includeShorts: Boolean, stale: Boolean): YouTubeFeedResult.Loaded? {
+    private fun parsed(context: Context, xml: String, channel: YouTubeChannelSource, includeShorts: Boolean, stale: Boolean): YouTubeFeedResult.Loaded? {
         val all = YouTubeFeedParser.parse(xml, channel.channelId)
-        val shown = if (includeShorts) all else all.filter { !it.isShort }
+        // Videos that already failed to embed (owner decision 9 Dec 2026: in-app playback
+        // only) never get a card again; see YouTubeEmbedBlocklist.
+        val shown = (if (includeShorts) all else all.filter { !it.isShort })
+            .filterNot { com.example.youtube.YouTubeEmbedBlocklist.isBlocked(context, it.videoId) }
         return if (shown.isEmpty()) null else YouTubeFeedResult.Loaded(shown, stale)
     }
 
-    private fun fallback(cached: String?, channel: YouTubeChannelSource, includeShorts: Boolean, reasonDe: String): YouTubeFeedResult =
-        cached?.let { parsed(it, channel, includeShorts, stale = true) } ?: YouTubeFeedResult.Failed(reasonDe)
+    private fun fallback(context: Context, cached: String?, channel: YouTubeChannelSource, includeShorts: Boolean, reasonDe: String): YouTubeFeedResult =
+        cached?.let { parsed(context, it, channel, includeShorts, stale = true) } ?: YouTubeFeedResult.Failed(reasonDe)
 }
 
 /**

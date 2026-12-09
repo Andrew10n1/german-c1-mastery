@@ -54,8 +54,11 @@ object YouTubeChannelRegistry {
             setOf("Umwelt", "Wissenschaft"), emptySet(), "https://www.youtube.com/@TerraX_Nature"
         ),
         YouTubeChannelSource(
-            "yt_holzkopf", "UCKvJtakYfTEn-JqqwKbiuOg", "Holzkopf", "Umgangssprache und Humor",
-            setOf("Gesellschaft", "Kultur"), setOf("UMGANGSSPRACHE"), "https://www.youtube.com/@holzkopf"
+            // 9 Dec 2026 (Instinct): the id first registered here belongs to a music channel
+            // named "Holzkopf". The owner means "ein Holzkopf" (animated everyday stories),
+            // channel id verified against its official Atom feed on 9 Dec 2026.
+            "yt_holzkopf", "UC5fXKHt71tdFS4u5hq997pA", "ein Holzkopf", "Animierte Alltagsgeschichten",
+            setOf("Gesellschaft", "Kultur"), setOf("UMGANGSSPRACHE"), "https://www.youtube.com/@einHolzkopf"
         ),
         YouTubeChannelSource(
             "yt_heute_show", "UCFqcNI0NaAA21NS9W3ExCRg", "ZDF heute-show", "Politsatire · ZDF",

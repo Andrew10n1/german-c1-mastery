@@ -1446,7 +1446,11 @@ class MainViewModel internal constructor(
             for (k in 0 until 3) {
                 val channel = channels[Math.floorMod(epochDay * 3 + k, channels.size)]
                 (com.example.data.resource.YouTubeChannelRepository.load(getApplication(), channel) as? com.example.data.resource.YouTubeFeedResult.Loaded)
-                    ?.let { com.example.data.resource.LiveVideoPool.updateFromYouTube(it.videos, channel) }
+                    ?.let { loaded ->
+                        com.example.data.resource.LiveVideoPool.updateFromYouTube(loaded.videos, channel) { id ->
+                            com.example.youtube.YouTubeEmbedBlocklist.isBlocked(getApplication(), id)
+                        }
+                    }
             }
         }
         runCatching {
