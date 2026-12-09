@@ -871,6 +871,296 @@
     }
    ],
    "authorship": "Aufgabe, Partnerrolle und Musterantworten geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "id": "s2_sp_16",
+   "topicDe": "Sprachcafé in der Stadtbibliothek",
+   "task": "Sprechen Aufgabe 2",
+   "format": "Gespräch zu zweit, ca. 6 Minuten: Vorschläge vergleichen, widersprechen, gemeinsame Entscheidung",
+   "prep_min": 0,
+   "situation": "Die Stadtbibliothek startet ein wöchentliches Sprachcafé. Sie beide gehören zum Organisationsteam und wählen das Konzept für den Start.",
+   "instruction": "Vergleichen Sie die verschiedenen Vorschläge und begründen Sie Ihren Standpunkt. Widersprechen Sie Ihrem Gesprächspartner / Ihrer Gesprächspartnerin, wenn Sie nicht einverstanden sind. Kommen Sie am Ende zu einer gemeinsamen Lösung.",
+   "options": [
+    "Ein offener Abend ohne feste Themen",
+    "Themenabende mit vorbereiteten Materialien",
+    "Getrennte Gruppen nach Sprachniveau"
+   ],
+   "content_points": [
+    "Teilnehmerzahl und Organisation",
+    "Einstieg für neue Teilnehmer",
+    "Aufwand für das Team"
+   ],
+   "turns": [
+    {
+     "n": 1,
+     "move": "Eigene Position nennen und begründen",
+     "partner": "Ich bin für den offenen Abend ohne feste Themen. Da kommt man einfach ins Gespräch, und niemand muss etwas vorbereiten.",
+     "model": "Dass niemand etwas vorbereiten muss, senkt die Hürde fürs Team, das stimmt. Ich frage mich nur, ob schüchterne Gäste ohne Thema überhaupt anfangen zu sprechen."
+    },
+    {
+     "n": 2,
+     "move": "Einem Einwand widersprechen",
+     "partner": "Aber gerade Schüchterne können doch zuhören, bis sie etwas sagen wollen. Ein vorbereitetes Thema schreckt sie eher ab.",
+     "model": "Da muss ich Ihnen widersprechen. Wer neu in einer Gruppe ist, braucht oft einen konkreten Anlass, um das Wort zu ergreifen, und ein Thema liefert genau das."
+    },
+    {
+     "n": 3,
+     "move": "Zwei Vorschläge vergleichen",
+     "partner": "Gut, dann vergleichen wir: offener Abend oder Themenabend mit Materialien?",
+     "model": "Beim offenen Abend haben wir kaum Aufwand, aber das Gespräch kann versanden. Themenabende kosten uns etwa eine Stunde Vorbereitung pro Woche, geben aber allen etwas in die Hand. Die getrennten Niveaugruppen halte ich für den Anfang für zu kompliziert."
+    },
+    {
+     "n": 4,
+     "move": "Eine Rückfrage beantworten",
+     "partner": "Woher wissen wir denn, ob die Themen bei den Gästen ankommen?",
+     "model": "Eine berechtigte Rückfrage. Ich würde bei der Anmeldung drei Themen zur Auswahl stellen und das beliebteste nehmen. So entscheiden die Teilnehmenden mit, ohne dass wir ins Blaue planen."
+    },
+    {
+     "n": 5,
+     "move": "Teilweise zustimmen und eine Bedingung nennen",
+     "partner": "Okay, Themenabende überzeugen mich fast. Aber jede Woche Materialien ist mir zu viel Arbeit.",
+     "model": "Da stimme ich Ihnen teilweise zu: Wir starten mit Themenabenden, aber nur alle zwei Wochen mit Materialien, dazwischen liegt ein offener Abend. Ist das für Sie machbar?"
+    },
+    {
+     "n": 6,
+     "move": "Die gemeinsame Entscheidung festhalten",
+     "partner": "Ja, so kommen wir beide auf unsere Kosten.",
+     "model": "Dann halten wir fest: Das Sprachcafé beginnt alle zwei Wochen als Themenabend mit Materialien, dazwischen gibt es offene Abende, und die Themen wählen die Gäste bei der Anmeldung mit."
+    }
+   ],
+   "authorship": "Aufgabe, Partnerrolle und Musterantworten geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "id": "s2_sp_17",
+   "topicDe": "Gesundheitskurs im Betrieb",
+   "task": "Sprechen Aufgabe 2",
+   "format": "Gespräch zu zweit, ca. 6 Minuten: Vorschläge vergleichen, widersprechen, gemeinsame Entscheidung",
+   "prep_min": 0,
+   "situation": "Ihre Firma fördert ab nächstem Quartal einen wöchentlichen Gesundheitskurs. Sie beide sollen für Ihre Abteilung ein Angebot auswählen.",
+   "instruction": "Vergleichen Sie die verschiedenen Vorschläge und begründen Sie Ihren Standpunkt. Widersprechen Sie Ihrem Gesprächspartner / Ihrer Gesprächspartnerin, wenn Sie nicht einverstanden sind. Kommen Sie am Ende zu einer gemeinsamen Lösung.",
+   "options": [
+    "Ein Rückentraining mit einem Physiotherapeuten",
+    "Eine Laufgruppe mit Trainer im nahen Park",
+    "Ein Yoga-Kurs im eigenen Besprechungsraum"
+   ],
+   "content_points": [
+    "Gesundheitlicher Nutzen",
+    "Zeitpunkt und Erreichbarkeit",
+    "Teilnahmebereitschaft in der Abteilung"
+   ],
+   "turns": [
+    {
+     "n": 1,
+     "move": "Eigene Position nennen und begründen",
+     "partner": "Mein Favorit ist die Laufgruppe. Frische Luft nach der Arbeit tut allen gut, und der Park ist fußläufig.",
+     "model": "Die Lage im Park ist wirklich praktisch. Allerdings sitzen viele in unserer Abteilung den ganzen Tag und bräuchten eher etwas für den Rücken als zusätzliche Ausdauer."
+    },
+    {
+     "n": 2,
+     "move": "Einem Einwand widersprechen",
+     "partner": "Aber gerade Ausdauer fehlt doch am meisten! Und wer nicht laufen kann, geht eben.",
+     "model": "Da sehe ich ein Problem: Eine gemischte Gruppe aus Läufern und Gehern frustriert auf Dauer beide Seiten, und solche Angebote verkleinern sich dann schnell."
+    },
+    {
+     "n": 3,
+     "move": "Zwei Vorschläge vergleichen",
+     "partner": "Dann lassen Sie uns Laufgruppe und Rückentraining vergleichen.",
+     "model": "Gerne. Die Laufgruppe braucht keinen Raum und kostet wenig, ist aber wetterabhängig. Das Rückentraining mit Physiotherapeut kostet mehr, bringt aber gezielte Übungen gegen unsere Alltagsbelastung. Yoga fällt bei uns eher durch, weil der Besprechungsraum abends oft belegt ist."
+    },
+    {
+     "n": 4,
+     "move": "Eine Rückfrage beantworten",
+     "partner": "Und wie steht es um die Bereitschaft, regelmäßig zu kommen?",
+     "model": "Eine interne Umfrage im letzten Jahr ergab, dass Rückenbeschwerden der häufigste Grund für Fehltage bei uns waren. Genau da setzt ein Kurs an, dessen Nutzen die Leute direkt spüren."
+    },
+    {
+     "n": 5,
+     "move": "Teilweise zustimmen und eine Bedingung nennen",
+     "partner": "Ein Punkt für das Rückentraining. Aber ein fester Termin pro Woche ist mit unseren Schichten schwierig.",
+     "model": "Da stimme ich Ihnen teilweise zu. Wir nehmen das Rückentraining und bitten den Therapeuten um zwei identische Termine, einen mittags und einen nach Feierabend. Dann kann jede Schicht dabei sein."
+    },
+    {
+     "n": 6,
+     "move": "Die gemeinsame Entscheidung festhalten",
+     "partner": "Gut, damit kann ich leben.",
+     "model": "Dann ist es beschlossen: Wir empfehlen das Rückentraining mit zwei wöchentlichen Terminen und informieren die Abteilung bis Ende des Monats über die Anmeldung."
+    }
+   ],
+   "authorship": "Aufgabe, Partnerrolle und Musterantworten geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "id": "s2_sp_18",
+   "topicDe": "Neuer Spielplatz im Stadtteil",
+   "task": "Sprechen Aufgabe 2",
+   "format": "Gespräch zu zweit, ca. 6 Minuten: Vorschläge vergleichen, widersprechen, gemeinsame Entscheidung",
+   "prep_min": 0,
+   "situation": "Die Stadt erneuert den Spielplatz an der Kastanienstraße. Sie beide vertreten die Elternschaft im Beirat und sollen ein Konzept auswählen.",
+   "instruction": "Vergleichen Sie die verschiedenen Vorschläge und begründen Sie Ihren Standpunkt. Widersprechen Sie Ihrem Gesprächspartner / Ihrer Gesprächspartnerin, wenn Sie nicht einverstanden sind. Kommen Sie am Ende zu einer gemeinsamen Lösung.",
+   "options": [
+    "Eine große Kletteranlage für Ältere",
+    "Ein Wasserspielbereich für die Sommermonate",
+    "Ein Kombi-Konzept mit kleiner Kletterecke und Matschbereich"
+   ],
+   "content_points": [
+    "Altersgruppen im Viertel",
+    "Sicherheit und Pflege",
+    "Nutzung über das ganze Jahr"
+   ],
+   "turns": [
+    {
+     "n": 1,
+     "move": "Eigene Position nennen und begründen",
+     "partner": "Ich plädiere für die große Kletteranlage. Die Kinder im Viertel sind überwiegend im Grundschulalter und brauchen eine Herausforderung.",
+     "model": "Eine Herausforderung für Grundschulkinder ist sicher sinnvoll. Trotzdem ziehen gerade viele Familien mit Kleinkindern nach, und für die wäre nur eine Kletteranlage zu gefährlich."
+    },
+    {
+     "n": 2,
+     "move": "Einem Einwand widersprechen",
+     "partner": "Aber Kleinkinder haben doch den Sandkasten, der bleibt. Die Kletteranlage wäre ein echtes Zeichen für das Viertel.",
+     "model": "Da muss ich Ihnen widersprechen: Ein Sandkasten allein trägt den Spielplatz nicht über Jahre, und ein Zeichen nützt nichts, wenn ein Drittel der Besucher nichts damit anfangen kann."
+    },
+    {
+     "n": 3,
+     "move": "Zwei Vorschläge vergleichen",
+     "partner": "Gut, dann vergleichen wir Kletteranlage und Wasserspielbereich.",
+     "model": "Der Wasserspielbereich ist im Sommer ein Magnet, steht aber gut sieben Monate still und braucht laufend Pflege, die der Bauhof nicht leisten kann. Die Kletteranlage funktioniert das ganze Jahr, schließt aber eben die Kleineren aus."
+    },
+    {
+     "n": 4,
+     "move": "Eine Rückfrage beantworten",
+     "partner": "Und was würde die Stadt das Kombi-Konzept kosten?",
+     "model": "Nach der Liste des Bauamts liegt es nur etwa zehn Prozent über der Kletteranlage, weil Matschbereich und kleine Kletterecke einfache Elemente sind. Die Pflege bleibt überschaubar, weil kein technisches Wassersystem dabei ist."
+    },
+    {
+     "n": 5,
+     "move": "Teilweise zustimmen und eine Bedingung nennen",
+     "partner": "Das klingt vernünftig. Ich würde aber nicht auf eine große Schaukel verzichten wollen.",
+     "model": "Da stimme ich Ihnen teilweise zu: Wir nehmen das Kombi-Konzept und setzen als drittes Element eine Nestschaukel dazu, die alle Altersgruppen nutzen können. Trägt das der Etat?"
+    },
+    {
+     "n": 6,
+     "move": "Die gemeinsame Entscheidung festhalten",
+     "partner": "Die Nestschaukel ist im Rahmen drin, ja.",
+     "model": "Dann ist unsere Empfehlung an den Beirat: Kombi-Konzept aus kleiner Kletterecke und Matschbereich, ergänzt um eine Nestschaukel, ganzjährig nutzbar und pflegearm."
+    }
+   ],
+   "authorship": "Aufgabe, Partnerrolle und Musterantworten geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "id": "s2_sp_19",
+   "topicDe": "Familienfest zum 70. Geburtstag",
+   "task": "Sprechen Aufgabe 2",
+   "format": "Gespräch zu zweit, ca. 6 Minuten: Vorschläge vergleichen, widersprechen, gemeinsame Entscheidung",
+   "prep_min": 0,
+   "situation": "Ihre Großmutter wird 70 und wünscht sich ein Fest mit der ganzen Familie. Sie beide organisieren es gemeinsam und wählen den Rahmen.",
+   "instruction": "Vergleichen Sie die verschiedenen Vorschläge und begründen Sie Ihren Standpunkt. Widersprechen Sie Ihrem Gesprächspartner / Ihrer Gesprächspartnerin, wenn Sie nicht einverstanden sind. Kommen Sie am Ende zu einer gemeinsamen Lösung.",
+   "options": [
+    "Ein Festessen im Restaurant",
+    "Ein Gartenfest bei den Großeltern",
+    "Ein Ausflug auf einem Ausflugsdampfer mit Kaffee und Kuchen"
+   ],
+   "content_points": [
+    "Kosten und Organisation",
+    "Bedürfnisse der Großmutter",
+    "Familie mit Kindern"
+   ],
+   "turns": [
+    {
+     "n": 1,
+     "move": "Eigene Position nennen und begründen",
+     "partner": "Ich wäre für das Restaurant. Da hat niemand von uns Arbeit, und Oma sitzt im Mittelpunkt.",
+     "model": "Dass niemand aufräumen muss, ist ein echter Vorteil. Aber Oma liebt eigentlich ihren Garten, und dort kann sie sich jederzeit zurückziehen, wenn es ihr zu viel wird."
+    },
+    {
+     "n": 2,
+     "move": "Einem Einwand widersprechen",
+     "partner": "Aber im Garten hängt alles am Wetter. Im Oktober kann das komplett danebengehen.",
+     "model": "Da haben Sie recht, das Risiko ist real. Trotzdem würde ich es nicht vorschnell verwerfen, denn mit einem Pavillon und Heizstrahlern ist das Wetter halbwegs abgesichert, und die Kinder hätten Platz zum Spielen."
+    },
+    {
+     "n": 3,
+     "move": "Zwei Vorschläge vergleichen",
+     "partner": "Und wie steht der Dampfer im Vergleich?",
+     "model": "Der Ausflugsdampfer ist wetterunabhängig und etwas Besonderes, aber feste Zeiten und kaum Rückzugsmöglichkeiten passen schlecht zu Oma, und für die kleinen Kinder wird es an Bord schnell langweilig. Das Restaurant bleibt die bequeme, aber etwas unpersönliche Lösung."
+    },
+    {
+     "n": 4,
+     "move": "Eine Rückfrage beantworten",
+     "partner": "Was genau würde uns das Gartenfest denn kosten?",
+     "model": "Die größten Posten sind Pavillon, Getränke und ein Catering für etwa 25 Personen. Nach meiner Überschlagung liegen wir unter dem Restaurant, und einen Teil des Essens bringt die Familie klassisch als Salate und Kuchen mit."
+    },
+    {
+     "n": 5,
+     "move": "Teilweise zustimmen und eine Bedingung nennen",
+     "partner": "Ich bleibe skeptisch bei der Arbeit, aber der Garten ist wirklich Omas Ort.",
+     "model": "Da stimme ich Ihnen teilweise zu und schlage einen Ausgleich vor: Gartenfest, aber mit Catering statt Selbstkochen, damit uns keine Küchenarbeit bleibt. Geht das für Sie in Ordnung?"
+    },
+    {
+     "n": 6,
+     "move": "Die gemeinsame Entscheidung festhalten",
+     "partner": "Ja, so unterschreibe ich das.",
+     "model": "Dann halten wir fest: Gartenfest bei den Großeltern mit Catering, Pavillon und Heizstrahlern, und wir schicken den Termin mit einer Regenvariante im Voraus an alle."
+    }
+   ],
+   "authorship": "Aufgabe, Partnerrolle und Musterantworten geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "id": "s2_sp_20",
+   "topicDe": "Öffentlicher Büchertauschschrank",
+   "task": "Sprechen Aufgabe 2",
+   "format": "Gespräch zu zweit, ca. 6 Minuten: Vorschläge vergleichen, widersprechen, gemeinsame Entscheidung",
+   "prep_min": 0,
+   "situation": "Der Stadtteilverein will einen öffentlichen Büchertauschschrank aufstellen. Sie beide sollen das Konzept ausarbeiten und einen Standort empfehlen.",
+   "instruction": "Vergleichen Sie die verschiedenen Vorschläge und begründen Sie Ihren Standpunkt. Widersprechen Sie Ihrem Gesprächspartner / Ihrer Gesprächspartnerin, wenn Sie nicht einverstanden sind. Kommen Sie am Ende zu einer gemeinsamen Lösung.",
+   "options": [
+    "Ein Standort am Wochenmarktplatz",
+    "Ein Standort vor dem Altenheim",
+    "Ein Standort an der Haltestelle am Park"
+   ],
+   "content_points": [
+    "Publikum und Laufwege",
+    "Wetterschutz und Pflege",
+    "Regeln für den Tausch"
+   ],
+   "turns": [
+    {
+     "n": 1,
+     "move": "Eigene Position nennen und begründen",
+     "partner": "Ich favorisiere den Wochenmarktplatz. Da kommen einmal pro Woche sehr viele Menschen vorbei, und der Schrank fällt sofort auf.",
+     "model": "Die Sichtbarkeit am Markttag ist ein starkes Argument. Allerdings steht der Platz an den anderen sechs Tagen ziemlich leer, und genau dann soll der Schrank ja genutzt werden."
+    },
+    {
+     "n": 2,
+     "move": "Einem Einwand widersprechen",
+     "partner": "Aber wer den Schrank einmal am Markt entdeckt, kommt doch unter der Woche wieder.",
+     "model": "Da muss ich widersprechen: Solche Schränke funktionieren dort, wo Menschen ohnehin täglich warten oder vorbeigehen, nicht an Orten, die nur einen Tag in der Woche leben."
+    },
+    {
+     "n": 3,
+     "move": "Zwei Vorschläge vergleichen",
+     "partner": "Dann vergleichen wir Altenheim und Haltestelle am Park.",
+     "model": "Vor dem Altenheim hätten wir dankbare Leser, aber das Publikum ist klein und einseitig. An der Haltestelle am Park kommen Pendler, Spaziergänger und Familien vorbei, also eine bunte Mischung, und das Vordach der Haltestelle schützt die Bücher gleich mit."
+    },
+    {
+     "n": 4,
+     "move": "Eine Rückfrage beantworten",
+     "partner": "Und wer kümmert sich um Pflege und Aussortieren?",
+     "model": "Eine gute Rückfrage. Ich würde eine Patenliste mit vier Ehrenamtlichen einrichten, die abwechselnd einmal pro Woche nach dem Schrank sehen, und der Verein stellt einen Karton für aussortierte Bücher bereit."
+    },
+    {
+     "n": 5,
+     "move": "Teilweise zustimmen und eine Bedingung nennen",
+     "partner": "Die Haltestelle überzeugt mich fast, nur die Regeln muss man klar machen, sonst landet da Müll.",
+     "model": "Da stimme ich Ihnen voll zu, mit einer Ergänzung: Wir drucken drei kurze Regeln direkt auf die Tür, zum Beispiel nur gut erhaltene Bücher und keine Magazine, die älter als ein Jahr sind. Passt das so?"
+    },
+    {
+     "n": 6,
+     "move": "Die gemeinsame Entscheidung festhalten",
+     "partner": "Ja, damit ist der Schrank gut aufgestellt, im wörtlichen wie im übertragenen Sinn.",
+     "model": "Dann fassen wir zusammen: Standort an der Haltestelle am Park, vier Ehrenamtliche als Paten, drei klare Regeln auf der Tür, und der Verein befragt nach drei Monaten die Nutzer kurz online."
+    }
+   ],
+   "authorship": "Aufgabe, Partnerrolle und Musterantworten geschrieben von Instinct, nicht von Menschen geprüft"
   }
  ]
 }
