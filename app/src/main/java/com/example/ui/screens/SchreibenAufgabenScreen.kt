@@ -107,6 +107,11 @@ fun SchreibenAufgabenScreen(
     val loaded by produceState(tasks ?: emptyList(), tasks) {
         if (tasks == null) value = withContext(Dispatchers.IO) { SchreibenTaskLoader.load(context) }
     }
+    // 9 Dec 2026 (Instinct): phrase bank per Schreiben format (Lane S content train);
+    // loaded on-device from assets, hidden when absent (previews pass tasks explicitly).
+    val redemittel by produceState<Map<String, Map<String, List<String>>>?>(null, tasks) {
+        if (tasks == null) value = withContext(Dispatchers.IO) { SchreibenTaskLoader.loadRedemittel(context.applicationContext) }
+    }
     var step by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(initialStep) }
     var format by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(initialFormat) }
     var index by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(0) }
@@ -175,6 +180,16 @@ fun SchreibenAufgabenScreen(
                         Spacer(Modifier.height(22.dp))
                         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                             task.leitpunkteDe.forEachIndexed { i, p -> PointRow(i + 1, p) }
+                        }
+                        redemittel?.get(task.format)?.takeIf { it.isNotEmpty() }?.let { phases ->
+                            Spacer(Modifier.height(14.dp))
+                            Fold("Redemittel für dieses Format", "schreiben_redemittel") {
+                                phases.forEach { (phase, phrases) ->
+                                    Text(phase.replaceFirstChar { c -> c.uppercase() }, style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 13.sp), color = PaletteB.TextSecondary)
+                                    phrases.forEach { Text("· $it", style = body.copy(fontSize = 14.sp), color = Color.White.copy(alpha = 0.85f), modifier = Modifier.testTag("schreiben_redemittel_$phase")) }
+                                    Spacer(Modifier.height(6.dp))
+                                }
+                            }
                         }
                         Spacer(Modifier.height(16.dp))
                     } else {
