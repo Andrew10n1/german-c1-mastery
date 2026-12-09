@@ -10,7 +10,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.io.File
 
-/** Schreiben task loader (4 Dec 2026, Instinct): inline fixtures plus the real 40-task asset. */
+/** Schreiben task loader (4 Dec 2026, Instinct): inline fixtures plus the real 45-task asset. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class SchreibenTaskLoaderTest {
@@ -40,10 +40,10 @@ class SchreibenTaskLoaderTest {
         assertEquals(listOf("a"), r.map { it.id })
     }
 
-    @Test fun realAssetHas40TasksWithFivePointsAndFourCriteria() {
+    @Test fun realAssetHas45TasksWithFivePointsAndFourCriteria() {
         val dir = listOf("src/main/assets", "app/src/main/assets").map { File(it) }.first { it.isDirectory }
         val r = SchreibenTaskLoader.parse(JSONArray(File(dir, SchreibenTaskLoader.FILE).readText()))
-        assertEquals(40, r.size)
+        assertEquals(45, r.size)
         r.forEach {
             assertEquals(it.id, 5, it.leitpunkteDe.size)
             assertTrue(it.id, it.minWords >= 200)

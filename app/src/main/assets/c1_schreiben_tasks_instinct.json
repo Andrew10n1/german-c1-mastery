@@ -2051,5 +2051,261 @@
   "inputDe": null,
   "inputNote": "situation text is the input for this format",
   "registerNote": "'halbformell' is an app-internal label, not an exam term"
+ },
+ {
+  "id": "schreiben_c1_41",
+  "format": "FORUMSBEITRAG",
+  "topicDe": "E-Scooter im Stadtverkehr",
+  "situationDe": "In einem Online-Forum einer Wochenzeitung läuft eine Diskussion über E-Scooter im Stadtverkehr.",
+  "leitpunkteDe": [
+   "Vorteile für die Mobilität",
+   "Probleme im Alltag",
+   "Ihre eigene Erfahrung oder Erwartung",
+   "Begründen Sie Ihre Meinung mit einem Beispiel",
+   "Schließen Sie mit einer Schlussfolgerung oder einem Appell"
+  ],
+  "minWords": 200,
+  "targetWords": "200-250",
+  "taskDe": "Schreiben Sie einen Beitrag für das Forum und gehen Sie auf die folgenden Punkte ein.",
+  "register": "halbformell",
+  "criteria": [
+   {
+    "key": "aufgabenerfuellung",
+    "labelDe": "Erfüllung der Aufgabe",
+    "maxPoints": 5,
+    "descriptorDe": "Alle fünf Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+   },
+   {
+    "key": "kohaerenz",
+    "labelDe": "Kohärenz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Text hat einen klaren Aufbau; Absätze und Konnektoren verbinden die Gedanken."
+   },
+   {
+    "key": "wortschatz",
+    "labelDe": "Wortschatz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Wortschatz ist breit, genau und dem Thema angemessen."
+   },
+   {
+    "key": "strukturen",
+    "labelDe": "Strukturen",
+    "maxPoints": 5,
+    "descriptorDe": "Komplexe Satzstrukturen werden überwiegend korrekt verwendet."
+   }
+  ],
+  "modelAnswer": "E-Scooter werden oft entweder gelobt oder verteufelt; aus meiner Sicht stimmt beides nur zur Hälfte.\n\nFür die Mobilität in der Stadt bringen sie echte Vorteile: Sie sind schnell verfügbar, brauchen wenig Platz und schließen die Lücke zwischen Haltestelle und Haustür. Gerade auf den letzten Kilometern ersetzen sie meiner Erfahrung nach durchaus das Auto.\n\nIm Alltag zeigen sich aber auch die Schattenseiten. In meinem Viertel stehen die Roller häufig mitten auf dem Gehweg, sodass Eltern mit Kinderwagen oder Menschen mit Rollstuhl ausweichen müssen. Hinzu kommen Fahrer, die zu zweit oder zu schnell unterwegs sind und Fußgänger gefährden. Ein konkretes Beispiel: Vor zwei Wochen musste ich einem Scooter ausweichen, der auf dem Bürgersteig mit hoher Geschwindigkeit um die Ecke kam.\n\nTrotzdem halte ich ein Verbot für den falschen Weg. Entscheidend ist, dass die Regeln durchgesetzt werden: feste Parkzonen, konsequente Kontrollen und Bußgelder bei Missachtung würden die meisten Probleme lösen, ohne das Angebot zu zerstören. Auch die Anbieter sind gefragt, etwa durch technische Sperren, die das Abstellen auf Gehwegen verhindern.\n\nMeine Schlussfolgerung lautet deshalb: E-Scooter sind eine sinnvolle Ergänzung des Nahverkehrs, aber nur mit klaren Regeln und deren Durchsetzung. Ich appelliere an die Stadt, nicht länger zuzuschauen, sondern die vorhandenen Möglichkeiten endlich zu nutzen.",
+  "label": "written by Instinct, not human-reviewed",
+  "level": "C1 (intended, uncalibrated)",
+  "license": "own work for the app, no third-party text",
+  "sourceNote": "Format follows the public Goethe-Zertifikat C1 Schreiben structure (Beitrag / formeller Brief); no exam text copied.",
+  "inputDe": "E-Scooter sind Fluch und Segen zugleich.",
+  "inputNote": "input sentence written by Instinct, not a quote, not human-reviewed",
+  "registerNote": "'halbformell' is an app-internal label, not an exam term"
+ },
+ {
+  "id": "schreiben_c1_42",
+  "format": "FORUMSBEITRAG",
+  "topicDe": "Streamingdienste und das Kino",
+  "situationDe": "In einem Online-Forum einer Wochenzeitung läuft eine Diskussion über die Zukunft des Kinos im Zeitalter der Streamingdienste.",
+  "leitpunkteDe": [
+   "Vorteile der Streamingdienste",
+   "Was dem Kino verloren gehen könnte",
+   "Ihre eigene Erfahrung oder Erwartung",
+   "Begründen Sie Ihre Meinung mit einem Beispiel",
+   "Schließen Sie mit einer Schlussfolgerung oder einem Appell"
+  ],
+  "minWords": 200,
+  "targetWords": "200-250",
+  "taskDe": "Schreiben Sie einen Beitrag für das Forum und gehen Sie auf die folgenden Punkte ein.",
+  "register": "halbformell",
+  "criteria": [
+   {
+    "key": "aufgabenerfuellung",
+    "labelDe": "Erfüllung der Aufgabe",
+    "maxPoints": 5,
+    "descriptorDe": "Alle fünf Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+   },
+   {
+    "key": "kohaerenz",
+    "labelDe": "Kohärenz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Text hat einen klaren Aufbau; Absätze und Konnektoren verbinden die Gedanken."
+   },
+   {
+    "key": "wortschatz",
+    "labelDe": "Wortschatz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Wortschatz ist breit, genau und dem Thema angemessen."
+   },
+   {
+    "key": "strukturen",
+    "labelDe": "Strukturen",
+    "maxPoints": 5,
+    "descriptorDe": "Komplexe Satzstrukturen werden überwiegend korrekt verwendet."
+   }
+  ],
+  "modelAnswer": "Früher war der Kinobesuch ein Ereignis, heute startet der Filmabend mit einem Klick auf der Couch. Ob das ein Verlust ist, hängt aus meiner Sicht davon ab, was man am Kino schätzt.\n\nFür die Streamingdienste spricht vor allem die Bequemlichkeit: Eine riesige Auswahl ist jederzeit verfügbar, man pausiert, wann man will, und der Preis pro Film liegt weit unter einer Kinokarte. Für Familien oder Menschen auf dem Land, wo das nächste Kino weit entfernt ist, ist das ein echter Gewinn.\n\nAuf der anderen Seite geht etwas verloren, das kein Wohnzimmer ersetzen kann: die große Leinwand, der volle Sound und das gemeinsame Erlebnis mit einem Publikum. Ein Beispiel aus meinem Umfeld: Bei einem überraschenden Filmende lacht oder schweigt ein ganzer Saal, und genau dieses geteilte Gefühl fehlt zu Hause. Zudem leiden kleine Programmkinos, die mutige Filme zeigen, unter den sinkenden Besucherzahlen.\n\nIch sehe deshalb beide Angebote nicht als Gegner, sondern als Ergänzung: Serien und Alltagsfilme schaue ich gern zu Hause, für besondere Filme gehe ich weiterhin ins Kino. Damit das möglich bleibt, sollten Städte ihre kleinen Kinos gezielt unterstützen.\n\nMein Appell an alle Filmfans: Wer das Kino als Kulturort erhalten will, sollte es nicht nur im Forum verteidigen, sondern auch regelmäßig eine Karte kaufen.",
+  "label": "written by Instinct, not human-reviewed",
+  "level": "C1 (intended, uncalibrated)",
+  "license": "own work for the app, no third-party text",
+  "sourceNote": "Format follows the public Goethe-Zertifikat C1 Schreiben structure (Beitrag / formeller Brief); no exam text copied.",
+  "inputDe": "Das Kino stirbt nicht, es verändert sich.",
+  "inputNote": "input sentence written by Instinct, not a quote, not human-reviewed",
+  "registerNote": "'halbformell' is an app-internal label, not an exam term"
+ },
+ {
+  "id": "schreiben_c1_43",
+  "format": "LESERBRIEF",
+  "topicDe": "Tempolimit auf Autobahnen",
+  "situationDe": "Sie haben in Ihrer Tageszeitung einen Kommentar gelesen, der ein allgemeines Tempolimit auf Autobahnen als überflüssig bezeichnet.",
+  "leitpunkteDe": [
+   "Zustimmung oder Widerspruch zum Artikel",
+   "eigene Beobachtungen",
+   "konkrete Lösungsvorschläge",
+   "Beziehen Sie sich auf einen Punkt des Artikels genau",
+   "Schließen Sie mit einer Aufforderung an die Redaktion oder die Leser"
+  ],
+  "minWords": 200,
+  "targetWords": "200-250",
+  "taskDe": "Schreiben Sie einen Leserbrief an die Redaktion und gehen Sie auf die folgenden Punkte ein.",
+  "register": "formell",
+  "criteria": [
+   {
+    "key": "aufgabenerfuellung",
+    "labelDe": "Erfüllung der Aufgabe",
+    "maxPoints": 5,
+    "descriptorDe": "Alle fünf Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+   },
+   {
+    "key": "kohaerenz",
+    "labelDe": "Kohärenz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Text hat einen klaren Aufbau; Absätze und Konnektoren verbinden die Gedanken."
+   },
+   {
+    "key": "wortschatz",
+    "labelDe": "Wortschatz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Wortschatz ist breit, genau und dem Thema angemessen."
+   },
+   {
+    "key": "strukturen",
+    "labelDe": "Strukturen",
+    "maxPoints": 5,
+    "descriptorDe": "Komplexe Satzstrukturen werden überwiegend korrekt verwendet."
+   }
+  ],
+  "modelAnswer": "Sehr geehrte Damen und Herren,\n\nin Ihrem Kommentar vom Wochenende bezeichnen Sie ein allgemeines Tempolimit auf Autobahnen als überflüssig. Dieser Einschätzung möchte ich entschieden widersprechen.\n\nSie schreiben, moderne Fahrzeuge seien so sicher, dass höhere Geschwindigkeiten kein Problem darstellten. Das mag für das einzelne Fahrzeug gelten, nicht jedoch für den Verkehr als Ganzes: Je größer die Unterschiede zwischen den Fahrspuren, desto riskanter werden Überholvorgänge und Auffahrunfälle. Aus eigener Beobachtung auf meinem täglichen Arbeitsweg kann ich bestätigen, dass abruptes Abbremsen vor allem dort entsteht, wo unbegrenzte und begrenzte Abschnitte wechseln.\n\nHinzu kommt der Klimaschutz, den Ihr Kommentar ausklammert: Ein Tempolimit von 130 senkt den Kraftstoffverbrauch messbar, ohne dass die Fahrzeiten spürbar steigen.\n\nIch schlage daher drei Schritte vor. Erstens sollte ein generelles Limit von 130 gelten. Zweitens braucht es konsequente Kontrollen, damit die Regel nicht nur auf dem Papier steht. Drittens wäre eine unabhängige Auswertung nach zwei Jahren sinnvoll, um die Wirkung auf Unfälle und Verbrauch zu prüfen.\n\nEs geht mir nicht um Fahrverbote oder Bevormundung, sondern um einen vernünftigen Ausgleich zwischen Freiheit und Sicherheit. Ich bitte die Redaktion, das Thema weiter zu verfolgen, und fordere die Leserinnen und Leser auf, ihre Erfahrungen aus dem Alltag auf der Autobahn zu schildern.\n\nMit freundlichen Grüßen\nJonas Berger",
+  "label": "written by Instinct, not human-reviewed",
+  "level": "C1 (intended, uncalibrated)",
+  "license": "own work for the app, no third-party text",
+  "sourceNote": "Format follows the public Goethe-Zertifikat C1 Schreiben structure (Beitrag / formeller Brief); no exam text copied.",
+  "inputDe": "Freie Fahrt ist kein Freibrief für Risiken.",
+  "inputNote": "input sentence written by Instinct, not a quote, not human-reviewed",
+  "registerNote": "'halbformell' is an app-internal label, not an exam term"
+ },
+ {
+  "id": "schreiben_c1_44",
+  "format": "LESERBRIEF",
+  "topicDe": "Elektroautos und Ladeinfrastruktur",
+  "situationDe": "Sie haben in Ihrer Tageszeitung einen Artikel gelesen, der Elektroautos als die Lösung für den Stadtverkehr der Zukunft lobt.",
+  "leitpunkteDe": [
+   "Zustimmung oder Widerspruch zum Artikel",
+   "eigene Beobachtungen",
+   "konkrete Lösungsvorschläge",
+   "Beziehen Sie sich auf einen Punkt des Artikels genau",
+   "Schließen Sie mit einer Aufforderung an die Redaktion oder die Leser"
+  ],
+  "minWords": 200,
+  "targetWords": "200-250",
+  "taskDe": "Schreiben Sie einen Leserbrief an die Redaktion und gehen Sie auf die folgenden Punkte ein.",
+  "register": "formell",
+  "criteria": [
+   {
+    "key": "aufgabenerfuellung",
+    "labelDe": "Erfüllung der Aufgabe",
+    "maxPoints": 5,
+    "descriptorDe": "Alle fünf Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+   },
+   {
+    "key": "kohaerenz",
+    "labelDe": "Kohärenz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Text hat einen klaren Aufbau; Absätze und Konnektoren verbinden die Gedanken."
+   },
+   {
+    "key": "wortschatz",
+    "labelDe": "Wortschatz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Wortschatz ist breit, genau und dem Thema angemessen."
+   },
+   {
+    "key": "strukturen",
+    "labelDe": "Strukturen",
+    "maxPoints": 5,
+    "descriptorDe": "Komplexe Satzstrukturen werden überwiegend korrekt verwendet."
+   }
+  ],
+  "modelAnswer": "Sehr geehrte Damen und Herren,\n\nIhr Artikel lobt Elektroautos als die Lösung für den Stadtverkehr der Zukunft. In dieser Pauschalität kann ich dem nicht zustimmen, auch wenn ich die Vorteile durchaus sehe.\n\nSie führen an, dass E-Autos lokal keine Abgase erzeugen. Das ist richtig, greift aber zu kurz: Entscheidend für die Umweltbilanz sind die Herstellung der Batterien und der Strommix. Zudem löst ein Elektroauto das Grundproblem der Städte nicht, nämlich Platzmangel und Stau. Aus eigener Beobachtung in unserem Viertel scheitert der Umstieg außerdem an profanen Dingen: Viele Anwohner haben keinen Stellplatz, und die wenigen öffentlichen Ladepunkte sind abends regelmäßig belegt oder defekt.\n\nKonkret schlage ich vor, erstens den Ausbau der Ladeinfrastruktur in Wohngebieten zu beschleunigen, zweitens verbindliche Wartung für öffentliche Ladepunkte vorzuschreiben und drittens den Ausbau von Nahverkehr und Radwegen ebenso ernst zu nehmen wie die Förderung von E-Autos. Nur so wird aus dem Elektroauto ein Baustein und keine Ersatzlösung.\n\nIch möchte die Technik nicht schlechtreden: Auf längeren Strecken und mit Ökostrom ist sie ein Fortschritt. Aber die Stadt der Zukunft braucht weniger Autos insgesamt, nicht nur leisere. Ich bitte die Redaktion, auch diese Seite zu beleuchten, und fordere die Leser auf, über ihre Erfahrungen mit der Ladeinfrastruktur zu berichten.\n\nMit freundlichen Grüßen\nMiriam Scholz",
+  "label": "written by Instinct, not human-reviewed",
+  "level": "C1 (intended, uncalibrated)",
+  "license": "own work for the app, no third-party text",
+  "sourceNote": "Format follows the public Goethe-Zertifikat C1 Schreiben structure (Beitrag / formeller Brief); no exam text copied.",
+  "inputDe": "Ein Elektroauto löst noch kein Verkehrsproblem.",
+  "inputNote": "input sentence written by Instinct, not a quote, not human-reviewed",
+  "registerNote": "'halbformell' is an app-internal label, not an exam term"
+ },
+ {
+  "id": "schreiben_c1_45",
+  "format": "UEBUNG_BRIEF_FREI",
+  "topicDe": "Beschwerde bei einer Fluggesellschaft",
+  "situationDe": "Ihr Flug hatte über vier Stunden Verspätung. Eine Entschädigung wurde trotz Ihrer schriftlichen Anfrage nicht gezahlt.",
+  "leitpunkteDe": [
+   "Schildern Sie das Problem",
+   "Nennen Sie Ihre Erwartungen",
+   "Fordern Sie eine Lösung",
+   "Geben Sie eine kurze Erklärung zu Ihrer Situation",
+   "Bitten Sie um eine schriftliche Antwort bis zu einem genannten Datum"
+  ],
+  "minWords": 200,
+  "targetWords": "200-250",
+  "taskDe": "Schreiben Sie einen formellen Brief oder eine E-Mail und gehen Sie auf die folgenden Punkte ein.",
+  "register": "formell",
+  "criteria": [
+   {
+    "key": "aufgabenerfuellung",
+    "labelDe": "Erfüllung der Aufgabe",
+    "maxPoints": 5,
+    "descriptorDe": "Alle fünf Leitpunkte sind behandelt, Register und Textsorte passen, die Länge stimmt."
+   },
+   {
+    "key": "kohaerenz",
+    "labelDe": "Kohärenz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Text hat einen klaren Aufbau; Absätze und Konnektoren verbinden die Gedanken."
+   },
+   {
+    "key": "wortschatz",
+    "labelDe": "Wortschatz",
+    "maxPoints": 5,
+    "descriptorDe": "Der Wortschatz ist breit, genau und dem Thema angemessen."
+   },
+   {
+    "key": "strukturen",
+    "labelDe": "Strukturen",
+    "maxPoints": 5,
+    "descriptorDe": "Komplexe Satzstrukturen werden überwiegend korrekt verwendet."
+   }
+  ],
+  "modelAnswer": "Betreff: Entschädigungszahlung für Flug LH 2145 am 14. Oktober, Buchungscode X7KQ2M\n\nSehr geehrte Damen und Herren,\n\nam 14. Oktober bin ich mit dem Flug LH 2145 von München nach Hamburg geflogen. Die Maschine startete mit einer Verspätung von vier Stunden und zwanzig Minuten, sodass ich meinen Termin am Nachmittag nicht mehr wahrnehmen konnte. Auf meine schriftliche Anfrage vom 20. Oktober habe ich bis heute keine Antwort erhalten.\n\nNach der europäischen Fluggastrechteverordnung steht mir bei einer Verspätung dieser Dauer eine Ausgleichszahlung zu. Ich fordere Sie daher auf, den entsprechenden Betrag auf das in der Buchung hinterlegte Konto zu überweisen.\n\nAls beruflich viel Reisender bin ich Verzögerungen durchaus gewohnt und zeige mich bei Wetter oder technischen Problemen verständnisvoll. Vom Bodenpersonal wurde uns jedoch mitgeteilt, dass die Verspätung auf eine interne Umplanung zurückging und damit in Ihrem Verantwortungsbereich lag.\n\nIch erwarte daher die vollständige Zahlung sowie eine kurze Stellungnahme zu den Gründen der Verzögerung. Sollten Sie Unterlagen benötigen, sende ich Ihnen gern Bordkarte und Buchungsbestätigung erneut zu.\n\nBitte bestätigen Sie den Eingang dieses Schreibens und teilen Sie mir Ihre Entscheidung schriftlich bis spätestens 15. Dezember mit. Andernfalls sehe ich mich gezwungen, die Schlichtungsstelle für den öffentlichen Personenverkehr einzuschalten.\n\nMit freundlichen Grüßen\nTobias Lennartz",
+  "label": "written by Instinct, not human-reviewed",
+  "level": "C1 (intended, uncalibrated)",
+  "license": "own work for the app, no third-party text",
+  "sourceNote": "Format follows the public Goethe-Zertifikat C1 Schreiben structure (Beitrag / formeller Brief); no exam text copied.",
+  "inputDe": "Beschwerde bei einer Fluggesellschaft",
+  "inputNote": "situation text is the input for this format",
+  "registerNote": "'halbformell' is an app-internal label, not an exam term",
+  "formatLabelDe": "Übung Brief frei"
  }
 ]
