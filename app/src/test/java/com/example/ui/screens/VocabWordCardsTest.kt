@@ -22,7 +22,7 @@ import org.robolectric.annotation.Config
  * advances, and plain browsing reports nothing — Viewed only, never Practised.
  */
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [34])
+@Config(sdk = [35])
 class VocabWordCardsTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()

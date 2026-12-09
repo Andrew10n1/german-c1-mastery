@@ -20,7 +20,7 @@ import org.robolectric.annotation.Config
  * migration both models stay readable; these tests pin that contract.
  */
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [34])
+@Config(sdk = [35])
 class FlashcardReviewRepositoryTest {
     private val today = 100L
     private lateinit var store: FlashcardStore

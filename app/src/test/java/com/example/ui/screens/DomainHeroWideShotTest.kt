@@ -18,7 +18,7 @@ import org.robolectric.annotation.GraphicsMode
 
 /** Wide-size render proof of the hero band (tablet / landscape). */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34], qualifiers = "w1280dp-h844dp")
+@Config(sdk = [35], qualifiers = "w1280dp-h844dp")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class DomainHeroWideShotTest : BeatShotTestBase() {
 

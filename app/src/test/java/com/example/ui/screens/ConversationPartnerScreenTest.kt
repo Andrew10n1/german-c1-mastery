@@ -108,6 +108,8 @@ class ConversationPartnerScreenTest {
             """{"reply":"Gerne, kommen Sie herein.","correction":{"corrected":"Ich habe die Wohnung gesehen.","changes":[{"original":"die Wohnung gesehe","corrected":"die Wohnung gesehen","category":"SPELLING"}]}}"""
         })
         startAndSend("Ich habe die Wohnung gesehe.")
+        // The backend answers asynchronously; wait for the reply instead of racing waitForIdle.
+        compose.waitUntil(5_000) { compose.onAllNodes(androidx.compose.ui.test.hasTestTag("kipartner_ai_label_1"), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithTag("kipartner_ai_label_1", useUnmergedTree = true).assertExists()
         compose.onNodeWithTag("kipartner_correction_0", useUnmergedTree = true).assertExists()
         compose.onNodeWithTag("kipartner_finish").performClick()

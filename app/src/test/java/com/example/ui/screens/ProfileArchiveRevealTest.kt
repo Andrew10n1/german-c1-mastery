@@ -30,7 +30,7 @@ import org.robolectric.annotation.Config
  * UNRUN — no JDK/SDK/device in this environment; run on desktop/CI.
  */
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [34])
+@Config(sdk = [35])
 class ProfileArchiveRevealTest {
 
     @get:Rule

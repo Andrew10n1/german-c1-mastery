@@ -21,7 +21,7 @@ import org.robolectric.annotation.Config
  * an empty proficiency profile is enough to render it.
  */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34], qualifiers = "w390dp-h840dp-normal-notlong-notround-420dpi")
+@Config(sdk = [35], qualifiers = "w390dp-h840dp-normal-notlong-notround-420dpi")
 class FortschrittCoverageTest {
 
     @get:Rule

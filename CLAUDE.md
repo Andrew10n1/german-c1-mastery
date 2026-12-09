@@ -1,4 +1,8 @@
-# CLAUDE.md — Sonare handover (7 Dec 2026, Instinct)
+# CLAUDE.md — Sonare handover (updated 9 Dec 2026)
+
+> 9 Dec 2026 update: main is at `dcbd9d92` (batches 5-8). The current-state section below is partly stale;
+> read `docs/instinct/2026-12-09-handover.md` first (open branches, batch 9 gate, CI shard-3 hang, phone tests,
+> owner decisions) and `docs/instinct/2026-12-09-app-audit-10-to-20.md` / `...-bug-audit.md`.
 
 Handover package for taking Sonare over in Claude Code. Read `AGENTS.md` and
 `docs/quality/AGENT-STANDARD.md` first; they are binding. This file is the

@@ -30,7 +30,7 @@ import org.robolectric.annotation.Config
  * silently.
  */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34], qualifiers = "w390dp-h840dp-normal-notlong-notround-420dpi")
+@Config(sdk = [35], qualifiers = "w390dp-h840dp-normal-notlong-notround-420dpi")
 class TouchTargetAuditTest {
 
     @get:Rule

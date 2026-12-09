@@ -29,7 +29,7 @@ import com.example.ui.components.WordLookupUiState
 
 /** Deep interaction tests for the reader: word lookup, marginale answering, close flow. */
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [34])
+@Config(sdk = [35])
 class ReadingFlowInteractionTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()

@@ -42,7 +42,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
  * inside a `LazyColumn` inside a vertically scrolling root.
  */
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [34])
+@Config(sdk = [35])
 class WordTapGestureTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()

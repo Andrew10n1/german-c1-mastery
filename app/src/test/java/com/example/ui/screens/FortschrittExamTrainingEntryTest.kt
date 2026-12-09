@@ -16,7 +16,7 @@ import org.robolectric.annotation.Config
 
 /** The Prüfungstraining row in Fortschritt > Werkzeuge opens the exam training route (4 Dec 2026, Instinct). */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34], qualifiers = "w390dp-h840dp-normal-notlong-notround-420dpi")
+@Config(sdk = [35], qualifiers = "w390dp-h840dp-normal-notlong-notround-420dpi")
 class FortschrittExamTrainingEntryTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()

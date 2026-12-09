@@ -25,7 +25,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34], qualifiers = "w390dp-h840dp-normal-notlong-notround-420dpi")
+@Config(sdk = [35], qualifiers = "w390dp-h840dp-normal-notlong-notround-420dpi")
 class ProgressChartsTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()

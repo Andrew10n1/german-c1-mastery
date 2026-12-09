@@ -17,7 +17,7 @@ import org.robolectric.annotation.Config
 
 /** Everyday-CI smoke proof: a fresh install reaches Heute without a wizard barrier. */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34], qualifiers = "w390dp-h840dp-normal-notlong-notround-420dpi")
+@Config(sdk = [35], qualifiers = "w390dp-h840dp-normal-notlong-notround-420dpi")
 class FirstInstallHomeSmokeTest {
     @get:Rule
     val compose = createAndroidComposeRule<androidx.activity.ComponentActivity>()

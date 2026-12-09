@@ -37,7 +37,7 @@ import androidx.compose.runtime.setValue
 
 /** Robolectric interaction tests for the AI training surface and coach debrief. */
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [34])
+@Config(sdk = [35])
 class AiTrainingInteractionTest {
 
     @get:Rule

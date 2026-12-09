@@ -55,7 +55,7 @@ import com.example.ui.components.SentenceTranslationUiState
  * progress, persistence-driven controls and honest states — not render-only.
  */
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [34])
+@Config(sdk = [35])
 class ArticleReaderInteractionTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()

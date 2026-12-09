@@ -16,7 +16,7 @@ import org.robolectric.annotation.Config
  * unit flips until the lifting pass lands (owner directive via Main, 6 Dec 2026).
  */
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [34])
+@Config(sdk = [35])
 class RealReadingReplacementStoreTest {
 
     private val store = RealReadingReplacementStore(ApplicationProvider.getApplicationContext<Context>())

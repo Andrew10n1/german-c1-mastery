@@ -27,7 +27,7 @@ import com.example.ui.components.WordLookupUiState
  * worst-case; the opaque cardSurface pill is 5.69:1).
  */
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [34])
+@Config(sdk = [35])
 class WorkerEVisualPassTest {
 
     @get:Rule

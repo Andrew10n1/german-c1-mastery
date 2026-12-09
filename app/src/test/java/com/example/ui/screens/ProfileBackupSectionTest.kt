@@ -30,7 +30,7 @@ import org.robolectric.annotation.Config
  * picker). UNRUN: written without an Android SDK; run on CI.
  */
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [34])
+@Config(sdk = [35])
 class ProfileBackupSectionTest {
 
     @get:Rule

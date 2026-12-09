@@ -15,7 +15,7 @@ import org.robolectric.annotation.Config
 
 /** First-launch restore offer. UNRUN: written without an Android SDK; run on CI. */
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [34])
+@Config(sdk = [35])
 class AutoRestorePromptTest {
 
     @get:Rule

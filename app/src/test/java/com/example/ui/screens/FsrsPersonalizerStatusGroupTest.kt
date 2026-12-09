@@ -27,7 +27,7 @@ import org.robolectric.annotation.Config
  * useUnmergedTree.
  */
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [34])
+@Config(sdk = [35])
 class FsrsPersonalizerStatusGroupTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()

@@ -23,7 +23,7 @@ import org.robolectric.annotation.GraphicsMode
  * BEAT_SCREENSHOTS=1; PNGs land in app/build/screenshots/.
  */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34], qualifiers = "w390dp-h844dp")
+@Config(sdk = [35], qualifiers = "w390dp-h844dp")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class DomainHeroShotTest : BeatShotTestBase() {
 
