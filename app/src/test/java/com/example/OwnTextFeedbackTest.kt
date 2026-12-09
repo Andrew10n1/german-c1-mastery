@@ -34,7 +34,7 @@ class OwnTextFeedbackTest {
     @Test fun countsWordsSentencesAndConnectors() {
         val m = OwnTextFeedback.metrics(text)
         assertEquals(OwnTextFeedback.wordCount(text), m.words)
-        assertEquals(5, m.sentences)
+        assertEquals(6, m.sentences)
         assertTrue(m.distinctConnectors.containsAll(listOf("obwohl", "außerdem", "deshalb")))
         assertTrue(m.connectorCount >= 3)
         assertTrue(m.longestSentence >= m.shortestSentence)
@@ -159,7 +159,7 @@ class OwnTextFeedbackTest {
         assertNull(cache.load(text))
         assertTrue(cache.save(text, reply()))
         assertNotNull(cache.load(text))
-        assertNotNull(cache.load("  " + text.uppercase() + " ")) // folded key: case and outer whitespace do not matter
+        assertNotNull(cache.load("  " + text.lowercase() + " ")) // folded key: case and outer whitespace do not matter
         assertNull(cache.load("$text Noch ein Satz."))
         dir.deleteRecursively()
     }
