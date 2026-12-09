@@ -52,6 +52,10 @@ class ConversationPartnerScreenTest {
     }
 
     private fun assertErrorShown(failure: PartnerFailure) {
+        // The backend runs asynchronously; wait for the error node instead of racing waitForIdle.
+        compose.waitUntil(5_000) {
+            compose.onAllNodes(androidx.compose.ui.test.hasTestTag("kipartner_error"), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+        }
         compose.onNodeWithTag("kipartner_error", useUnmergedTree = true).assertExists()
         compose.onNodeWithText(failure.messageDe, useUnmergedTree = true).assertExists()
     }
