@@ -56,10 +56,10 @@ object YouTubeEmbed {
     fun playerHtml(videoId: String): String {
         require(isValidId(videoId)) { "invalid video id" }
         return """<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
-<style>html,body{margin:0;height:100%;background:#000}#p{position:absolute;inset:0;width:100%;height:100%}</style></head>
-<body><div id="p"></div><script src="https://www.youtube.com/iframe_api"></script><script>
+<style>html,body{margin:0;background:#000}#w{position:relative;width:100%;padding-top:56.25%}#p{position:absolute;top:0;left:0;width:100%;height:100%;border:0}</style></head>
+<body><div id="w"><div id="p"></div></div><script src="https://www.youtube.com/iframe_api"></script><script>
 var player,timer;
-function onYouTubeIframeAPIReady(){player=new YT.Player('p',{host:'https://www.youtube-nocookie.com',videoId:'$videoId',
+function onYouTubeIframeAPIReady(){player=new YT.Player('p',{width:'100%',height:'100%',host:'https://www.youtube-nocookie.com',videoId:'$videoId',
 playerVars:{playsinline:1,rel:0,fs:0,modestbranding:1,cc_load_policy:0,origin:'$BASE_URL'},
 events:{onReady:function(){SonareYT.onReady();timer=setInterval(function(){try{SonareYT.onTime(player.getCurrentTime())}catch(e){}},250)},
 onStateChange:function(e){SonareYT.onState(e.data)},onError:function(e){SonareYT.onError(e.data)}}})}
