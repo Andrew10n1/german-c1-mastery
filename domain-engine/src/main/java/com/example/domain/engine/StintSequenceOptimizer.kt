@@ -34,7 +34,9 @@ data class OptimizedStintPlan(
     /** Thematic anchor/topic id shown to the learner, or null. */
     val anchorId: String? = null,
     /** Beats genuinely derived from the anchor source (not merely same-topic). */
-    val sourceLinkedBeatIds: Set<String> = emptySet()
+    val sourceLinkedBeatIds: Set<String> = emptySet(),
+    /** The planner blueprint (with structured reasons) behind today's queue; null for a pre-composed journey. */
+    val sessionPlan: DailySessionBlueprint? = null
 )
 
 /**
@@ -1144,7 +1146,9 @@ object StintSequenceOptimizer {
         // The EVPM-ranked beats above are re-framed as one connected learning loop:
         // Discover → Input → Language → Listen → Produce → Refine → Retain, around
         // one authentic anchor. Beats are ordered into the phase loop by content type.
+        val planSink = mutableListOf<DailySessionBlueprint>()
         val annotated = annotateConnectedSession(
+            planSink = planSink,
             ordered = ordered,
             dailyGoalMinutes = effectiveGoalMinutes,
             effectiveGoalMinutes = effectiveGoalMinutes,
@@ -1221,7 +1225,8 @@ object StintSequenceOptimizer {
             coveredPhases = coveredPhases,
             omittedPhases = omittedPhases,
             anchorId = stampedBeats.firstNotNullOfOrNull { it.sessionAnchorId },
-            sourceLinkedBeatIds = stampedBeats.filter { it.sourceLinkedAnchorId != null }.map { it.id }.toSet()
+            sourceLinkedBeatIds = stampedBeats.filter { it.sourceLinkedAnchorId != null }.map { it.id }.toSet(),
+            sessionPlan = planSink.firstOrNull()
         )
     }
 
@@ -1245,6 +1250,7 @@ object StintSequenceOptimizer {
      * phase loop, enforces the exact time limit, and stamps the shared objective/anchor.
      */
     private fun annotateConnectedSession(
+        planSink: MutableList<DailySessionBlueprint>,
         ordered: List<DailySessionBeat>,
         dailyGoalMinutes: Int,
         snapshots: List<PillarDiagnosticSnapshot>,
@@ -1343,6 +1349,7 @@ object StintSequenceOptimizer {
             weaknessEvidenceCounts = evidenceBySkill,
             recentPerformanceScores = recentBySkill,
             dueSrsRatio = dueRatio,
+            dueSrsCount = orderedSrs.count { it.isDue },
             interestScores = DailySessionPlanner.interestScoresFor(declaredInterestTopics)
         )
 
@@ -1383,6 +1390,7 @@ object StintSequenceOptimizer {
             topic = topic, anchorId = anchorId, anchorType = anchorType, input = input,
             reviewItemIds = orderedSrs.filter { it.isDue }.take(3).map { it.card.id }
         )
+        planSink += blueprint
 
         // Stamp phases, apply both per-phase and whole-session time limits, then
         // sequence the playable queue in the blueprint's actual learning-loop order.

@@ -80,6 +80,8 @@ data class PlannerInput(
     val weaknessEvidenceCounts: Map<C1SkillDomain, Int> = emptyMap(),
     val recentPerformanceScores: Map<C1SkillDomain, Float> = emptyMap(),
     val dueSrsRatio: Float = 0f,
+    /** Genuinely due review cards (count behind [dueSrsRatio]); only used to word the explanation. */
+    val dueSrsCount: Int = 0,
     val interestScores: Map<String, Float> = emptyMap()
 ) {
     init {
@@ -100,12 +102,134 @@ data class DailySessionBlueprint(
     val secondarySkill: C1SkillDomain,
     val phases: List<SessionPhasePlan>,
     val reviewItemIds: List<String>,
-    val objectiveDe: String
+    val objectiveDe: String,
+    /** Structured evidence behind this plan (pure data; the UI only renders [PlanReason.textDe]). */
+    val reasons: List<PlanReason> = emptyList()
 ) {
     val totalMinutes: Int get() = phases.sumOf { it.minutes }
 }
 
+/** Which piece of existing planner evidence a [PlanReason] reports. */
+enum class PlanReasonKind { WEAKNESS, RECENT_PERFORMANCE, DUE_REVIEWS, WEEKLY_RHYTHM, PHASE_BUDGET, HOERBUCH }
+
+/**
+ * One reason for today's plan. [textDe] is a templated German sentence filled only with numbers the
+ * planner really used (weakness score, observation count, due cards, phase minutes); nothing is invented.
+ * [phase] is the loop phase the reason belongs to, or null for a whole-session reason.
+ */
+data class PlanReason(
+    val kind: PlanReasonKind,
+    val phase: SessionPhase?,
+    val skill: C1SkillDomain?,
+    val textDe: String,
+    /** The concrete numbers inside [textDe], for tests and any future UI. */
+    val numbers: List<Int> = emptyList()
+)
+
+/** A Hörbuch clip stint offered on top of the session (reuses the existing Hörbuch route). */
+data class HoerbuchStint(val minutes: Int, val daysSinceLast: Int?, val textDe: String)
+
 object DailySessionPlanner {
+
+    /** Days without opening the Hörbuch after which a listening-focus day adds a Hörbuch stint. */
+    const val HOERBUCH_GAP_DAYS = 3
+    private const val HOERBUCH_MAX_MINUTES = 5
+    private const val HOERBUCH_MIN_MINUTES = 3
+
+    /** The loop phase that trains a skill most directly. */
+    fun phaseForSkill(skill: C1SkillDomain): SessionPhase = when (skill) {
+        C1SkillDomain.READING -> SessionPhase.INPUT
+        C1SkillDomain.LISTENING -> SessionPhase.LISTEN
+        C1SkillDomain.SPEAKING, C1SkillDomain.WRITING -> SessionPhase.PRODUCE
+        C1SkillDomain.GRAMMAR, C1SkillDomain.VOCABULARY -> SessionPhase.LANGUAGE
+        else -> SessionPhase.INPUT
+    }
+
+    private fun pct(v: Float): Int = (v.coerceIn(0f, 1f) * 100f).toInt()
+
+    /**
+     * Why this plan, per phase, from the SAME evidence [primarySkill] scored. Skills are listed by their actual
+     * score contribution to the primary skill; declared interests are deliberately absent (they pick content,
+     * not skill, see [interestScoresFor]). Pure and deterministic.
+     */
+    fun explain(
+        input: PlannerInput,
+        primary: C1SkillDomain,
+        profile: SessionProfile,
+        budgets: Map<SessionPhase, Int>
+    ): List<PlanReason> {
+        val out = mutableListOf<PlanReason>()
+        val weeklySkill = weeklySkillFor(input.weeklyProfile)
+        val phase = phaseForSkill(primary)
+        val rawWeakness = input.weaknessScores[primary] ?: 0f
+        val evidence = input.weaknessEvidenceCounts[primary] ?: 0
+        val recent = input.recentPerformanceScores[primary] ?: 0f
+        data class Part(val value: Float, val reason: PlanReason)
+        val parts = mutableListOf<Part>()
+        if (rawWeakness > 0f) {
+            val effective = if (evidence >= 2) rawWeakness else rawWeakness * 0.5f
+            val text = if (evidence >= 2) {
+                "${primary.labelDe} ist dein schwächster Bereich: Schwächewert ${pct(rawWeakness)} % aus $evidence Beobachtungen."
+            } else {
+                "${primary.labelDe}: Schwächewert ${pct(rawWeakness)} %, aber erst $evidence Beobachtung – zählt nur halb."
+            }
+            parts += Part(effective * W_WEAKNESS, PlanReason(PlanReasonKind.WEAKNESS, phase, primary, text, listOf(pct(rawWeakness), evidence)))
+        }
+        if (recent > 0f) {
+            parts += Part(
+                recent * W_RECENT,
+                PlanReason(PlanReasonKind.RECENT_PERFORMANCE, phase, primary,
+                    "${primary.labelDe}: jüngste Messung liegt ${pct(recent)} % unter dem Zielwert.", listOf(pct(recent)))
+            )
+        }
+        if (primary == weeklySkill) {
+            parts += Part(
+                W_WEEKLY,
+                PlanReason(PlanReasonKind.WEEKLY_RHYTHM, phase, primary, "Wochenrhythmus: heute ist ${input.weeklyProfile.labelDe}-Tag.")
+            )
+        }
+        out += parts.sortedByDescending { it.value }.map { it.reason }
+        if (input.dueSrsCount > 0) {
+            out += PlanReason(
+                PlanReasonKind.DUE_REVIEWS, SessionPhase.RETAIN, C1SkillDomain.VOCABULARY,
+                "${input.dueSrsCount} Karten sind fällig und kommen in „Behalten“ dran.", listOf(input.dueSrsCount)
+            )
+        }
+        val total = budgets.values.sum()
+        val minutes = budgets[phase] ?: 0
+        if (minutes > 0 && total > 0) {
+            out += PlanReason(
+                PlanReasonKind.PHASE_BUDGET, phase, primary,
+                "${phase.labelDe} bekommt $minutes von $total Min (${profile.labelDe}).", listOf(minutes, total)
+            )
+        }
+        return out
+    }
+
+    /**
+     * Hörbuch day variant: on a listening-focus day, when no Hörbuch clip was opened for [HOERBUCH_GAP_DAYS]+
+     * days (or never), offer a short Hörbuch clip stint sized from the Listen phase budget. [daysSinceLast] is
+     * null when the learner never opened the Hörbuch. Returns null otherwise (no filler).
+     */
+    fun hoerbuchStint(
+        profile: SessionProfile,
+        primary: C1SkillDomain,
+        listenMinutes: Int,
+        daysSinceLast: Int?,
+        available: Boolean = true
+    ): HoerbuchStint? {
+        if (!available) return null
+        if (profile != SessionProfile.LISTENING && primary != C1SkillDomain.LISTENING) return null
+        if (daysSinceLast != null && daysSinceLast < HOERBUCH_GAP_DAYS) return null
+        if (listenMinutes < HOERBUCH_MIN_MINUTES) return null
+        val minutes = listenMinutes.coerceAtMost(HOERBUCH_MAX_MINUTES)
+        val text = if (daysSinceLast == null) {
+            "Hörfokus und noch kein Hörbuch geöffnet: $minutes Min Hörbuch-Clip (echte Sprecherstimme)."
+        } else {
+            "Hörfokus und das Hörbuch war zuletzt vor $daysSinceLast Tagen offen: $minutes Min Hörbuch-Clip."
+        }
+        return HoerbuchStint(minutes, daysSinceLast, text)
+    }
 
     /** Weights from §7.11 (design defaults, tunable from outcomes). */
     private const val W_WEAKNESS = 0.30f
@@ -297,6 +421,7 @@ object DailySessionPlanner {
             secondarySkill = secondary,
             phases = phases,
             reviewItemIds = reviewItemIds,
+            reasons = explain(input, primary, profile, budgets),
             objectiveDe = if (hasAuthenticAnchor) {
                 "Verstehe „$topic“ aus einer authentischen Quelle und verwende die neuen Ausdrücke aktiv."
             } else {

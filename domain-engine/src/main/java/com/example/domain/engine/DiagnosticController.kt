@@ -1202,6 +1202,7 @@ class DiagnosticController(
             prunedItems = prunedItems,
             directive = directive,
             dailySessionQueue = stintPlan.orderedBeats,
+            sessionPlan = stintPlan.sessionPlan,
             availableSessionBeats = stintPlan.availableBeats,
             orderedModules = orderedModules,
             orderedSrsCards = orderedSrs,

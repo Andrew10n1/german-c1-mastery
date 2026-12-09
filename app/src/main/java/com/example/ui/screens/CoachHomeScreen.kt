@@ -115,6 +115,8 @@ fun CoachHomeScreen(
     sessionLength: com.example.domain.engine.SessionLength = com.example.domain.engine.SessionLength.STANDARD,
     sessionLengthNote: String? = null,
     onSelectSessionLength: (com.example.domain.engine.SessionLength) -> Unit = {},
+    // 9 Dec 2026 (why-today): days since the Hörbuch route was last opened (null = never) for the Hörbuch-day rule.
+    hoerbuchDaysSince: Int? = null,
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
@@ -320,6 +322,11 @@ fun CoachHomeScreen(
                 style = MaterialTheme.typography.bodySmall,
                 color = palette.textSecondary
             )
+        }
+
+        // "Warum heute" from the planner's own evidence (9 Dec 2026): templated sentences, real numbers only.
+        whyTodayModel(controlState.sessionPlan, hoerbuchDaysSince)?.let { model ->
+            HeuteWhyTodayLine(model = model, onOpenHoerbuch = { openSubScreen(com.example.ROUTE_HOERBUCH) })
         }
 
         // "Warum heute?": the evidence-based reason for today's focus (spec 25 Nov 2026 §4).
