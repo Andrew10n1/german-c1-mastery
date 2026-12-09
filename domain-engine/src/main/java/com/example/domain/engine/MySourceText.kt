@@ -108,7 +108,7 @@ object MySourceText {
         return cut.substring(0, cut.lastIndexOf(' ').takeIf { it > 20 } ?: MAX_TITLE_CHARS).trimEnd(',', ';', ':', '-') + " …"
     }
 
-    private val ZERO_WIDTH = setOf('​', '‌', '‍', '⁠', '﻿', '­')
+    private val ZERO_WIDTH = setOf('\u200B', '\u200C', '\u200D', '\u2060', '\uFEFF', '\u00AD')
 
     private fun tokens(text: String): List<String> =
         Regex("[\\p{L}]+(?:['’-][\\p{L}]+)*").findAll(text).map { it.value.lowercase(Locale.ROOT) }.toList()
