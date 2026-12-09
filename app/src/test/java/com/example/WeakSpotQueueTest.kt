@@ -1,4 +1,12 @@
-package com.example.domain.errorjournal
+package com.example
+
+import com.example.domain.errorjournal.ErrorJournalEngine
+import com.example.domain.errorjournal.FsrsDueItem
+import com.example.domain.errorjournal.MistakeCategory
+import com.example.domain.errorjournal.MistakeRecord
+import com.example.domain.errorjournal.MistakeSkill
+import com.example.domain.errorjournal.WeakSpotQueue
+import com.example.domain.errorjournal.WeakSpotRound
 
 import com.example.domain.engine.ArticleExercise
 import com.example.domain.engine.SessionExercisePicker
