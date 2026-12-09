@@ -75,4 +75,50 @@ class ClozeBatchIntegrityTest {
             assertTrue("source_title ${it.getString("id")}", it.getString("source_title").isNotBlank())
         }
     }
+
+    /** 9 Dec 2026: rule-selected real sentences for Passiv / Präposition + Dativ (UD German-GSD, Tatoeba). */
+    @Test
+    fun gramBatchesCarryProvenanceAndKnownTopics() {
+        val files = mapOf(
+            "c1_cloze_gram_010_passiv_vorgang.json" to "passiv_vorgang",
+            "c1_cloze_gram_011_passiv_modal.json" to "passiv_modal",
+            "c1_cloze_gram_012_praep_dativ.json" to "praep_dativ"
+        )
+        val all = mutableListOf<org.json.JSONObject>()
+        for ((file, topic) in files) {
+            val items = batch(file)
+            assertTrue("$file has real items", items.size >= 100)
+            assertWellFormed(items)
+            items.forEach {
+                val id = it.getString("id")
+                assertEquals("topic $id", topic, it.getString("topic"))
+                val src = it.getString("source")
+                assertTrue("source $id", src == "Tatoeba" || src == "Universal Dependencies German-GSD")
+                if (src == "Tatoeba") {
+                    assertEquals("CC BY 2.0 FR", it.getString("licence"))
+                    assertEquals("https://tatoeba.org/en/sentences/show/" + id.removePrefix("tat-"), it.getString("source_url"))
+                } else {
+                    assertEquals("CC BY-SA 4.0", it.getString("licence"))
+                    assertTrue("sent id $id", it.getString("source_title").startsWith("Satz-ID "))
+                }
+                assertTrue("licence_url $id", it.getString("licence_url").startsWith("https://"))
+                assertTrue("processing $id", it.getString("processing").contains("no text written"))
+            }
+            all += items
+        }
+        assertTrue("asset budget", files.keys.sumOf { context.assets.open(it).use { s -> s.readBytes().size } } < 1_500_000)
+    }
+
+    @Test
+    fun gramBatchesAreLoadedAndMapToTheNewPatterns() {
+        val loaded = GrammarClozeLoader.load(context)
+        val byPattern = com.example.data.curriculum.GrammarRoundBuilder.byPattern(loaded)
+        listOf("passiv", "passiv_modal", "praep_dativ").forEach { id ->
+            val items = byPattern[id].orEmpty()
+            assertTrue("$id has real items", items.size >= 100)
+            items.forEach {
+                assertTrue("source credit ${it.id}", it.source.isNotBlank() && it.author.isNotBlank() && it.licence.isNotBlank() && it.sourceUrl.startsWith("https://"))
+            }
+        }
+    }
 }

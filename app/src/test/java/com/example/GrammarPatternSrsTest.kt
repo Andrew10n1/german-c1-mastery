@@ -31,6 +31,17 @@ class GrammarPatternSrsTest {
         assertTrue(words.all { it == it.lowercase() })
     }
 
+    @Test fun newPatternsAreCatalogued() {
+        listOf("passiv", "passiv_modal", "praep_dativ").forEach { id ->
+            val p = GrammarPatternCatalog.byId(id)
+            assertNotNull(id, p)
+            assertEquals("gram_$id", p!!.cardId)
+            assertTrue(p.topicTags.isNotEmpty())
+        }
+        // Zustandspassiv and Wechselpräpositionen are intentionally not catalogued (no safe rule).
+        assertTrue(GrammarPatternCatalog.all.none { "zustand" in it.id || "wechsel" in it.id })
+    }
+
     @Test fun clozeItemMapsByTopicThenAnswerWord() {
         assertEquals("funktionsverbgefuege", GrammarPatternCatalog.forClozeItem("funktionsverbgefuege", "nehmen")?.id)
         assertEquals("praep_genitiv", GrammarPatternCatalog.forClozeItem("nominalstil_genitivpraeposition", "aufgrund")?.id)
@@ -38,6 +49,14 @@ class GrammarPatternSrsTest {
         assertEquals("konnektor_konzessiv", GrammarPatternCatalog.forClozeItem(null, "obwohl")?.id)
         assertEquals("konnektor_temporal", GrammarPatternCatalog.forClozeItem(null, "während")?.id)
         assertNull(GrammarPatternCatalog.forClozeItem(null, "Haus"))
+        // 9 Dec 2026: Passiv and Präposition + Dativ. The topic tag wins; ambiguous words (werden, der) have no marker entry.
+        assertEquals("passiv", GrammarPatternCatalog.forClozeItem("passiv_vorgang", "werden")?.id)
+        assertEquals("passiv", GrammarPatternCatalog.forClozeItem(null, "wurde")?.id)
+        assertEquals("passiv_modal", GrammarPatternCatalog.forClozeItem("passiv_modal", "werden")?.id)
+        assertNull(GrammarPatternCatalog.forClozeItem(null, "werden"))
+        assertEquals("praep_dativ", GrammarPatternCatalog.forClozeItem("praep_dativ", "der")?.id)
+        assertEquals("praep_dativ", GrammarPatternCatalog.forClozeItem(null, "dem")?.id)
+        assertNull(GrammarPatternCatalog.forClozeItem(null, "der"))
         assertNull(GrammarPatternCatalog.forClozeItem("unbekannt", "nehmen"))
     }
 

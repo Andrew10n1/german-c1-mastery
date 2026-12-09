@@ -346,3 +346,15 @@ Unverified:
 6. `ErrorLog` call sites: MainViewModel.reportFailure, beginAuthenticLessonStage, startup job, ArticleReader preference write. `reportFailure(what, ...)` callers must pass a fixed label, not learner text (not audited for every caller).
 7. `ErrorLog` file (filesDir/error-log/errors.log) is not removed by "Berichte löschen"; it is bounded to 50 lines.
 8. Schema version is read from the open Room DB (`openHelper.readableDatabase.version`); on a DB that is not yet open this opens it on the IO thread.
+
+## Passiv + Präposition + Dativ real-sentence batches (branch claude/grammar-passiv-dativ, 9 Dec 2026), unverified
+
+Built: `scripts/build_grammar_cloze_ud.py` (+ offline `scripts/test_build_grammar_cloze_ud.py`) and three assets `c1_cloze_gram_010_passiv_vorgang.json`, `_011_passiv_modal.json`, `_012_praep_dativ.json` (150 items each; UD German-GSD CC BY-SA 4.0 and Tatoeba CC BY 2.0 FR; nothing written, every sentence is an original with one token gapped). Catalogue entries `passiv`, `passiv_modal`, `praep_dativ`; pillars reuse SATZGEFUEGE (Passiv) and NOMINALISIERUNG (Dativ), no new `C1Pillar`.
+Unverified:
+1. No human spot check yet (the doc asks for 50 items per topic). German correctness of the selection is rule-based only; Tatoeba items rest on regex plus a UD-derived participle/noun lexicon, so wrong picks are possible.
+2. Vorgangspassiv options wird/wurde/werden/wurden: tense (wird vs wurde) is often not fixed by context, so two options can both be grammatical. The prompt is the existing "Welches Wort stand im Originalsatz?" (original wording), but a learner can read it as a grammar question. Passiv-mit-Modalverb distractor "sein" can be grammatical (Zustandspassiv reading). Editorial decision needed (e.g. restrict to cued tense, or drop wird/wurde pairs).
+3. UI hints (`hintDe`) and names ("Passiv mit werden", "Passiv mit Modalverb", "Präposition + Dativ") are my wording, not editorially reviewed.
+4. Pillar choice (NOMINALISIERUNG for Dativ) is a stop-gap; no pillar fits Präposition + Dativ.
+5. UD HDT: licence note is "text for academic use" (heise). With the no-text-modification rule HDT yields zero items (its text is tokenised with a space before punctuation), so nothing from HDT ships. Do not enable HDT without an owner decision on that note.
+6. Tatoeba per-sentence licence column was not re-checked (convention CC BY 2.0 FR, as in the existing batch); UD source URL points at the repository (master as fetched 9 Dec 2026), not a pinned commit.
+7. Emulator: Grammatik-fällig screen with the new rows, round flow and rc_walk.py not run; CI/lint baseline not run.

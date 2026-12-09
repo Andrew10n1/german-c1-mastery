@@ -9,7 +9,7 @@ import org.json.JSONObject
 /**
  * Human-sourced grammar cloze loader (4 Dec 2026, Instinct). Lane G batches: Tatoeba
  * (c1_cloze_tatoeba_*, CC BY 2.0 FR), Wikinews (c1_cloze_wikinews_*, CC BY 2.5, older articles
- * public domain) and Wikipedia (c1_cloze_wikipedia_*, CC BY-SA 4.0). Every item keeps its per-item attribution (source, source_url, author, licence,
+ * public domain) and Wikipedia (c1_cloze_wikipedia_*, CC BY-SA 4.0), UD German-GSD + Tatoeba (c1_cloze_gram_*, built by scripts/build_grammar_cloze_ud.py). Every item keeps its per-item attribution (source, source_url, author, licence,
  * licence_url; Wikinews adds source_title). The prompt is constant:
  * "Welches Wort stand im Originalsatz?".
  *
@@ -45,7 +45,10 @@ object GrammarClozeLoader {
         "c1_cloze_wikipedia_004_nomen_verb.json", "c1_cloze_wikipedia_005_nominalisierung.json",
         "c1_cloze_wikipedia_006_adjektiv_nomen.json",
         "c1_cloze_wikipedia_007_nomen_verb.json", "c1_cloze_wikipedia_008_nominalisierung.json",
-        "c1_cloze_wikipedia_009_adjektiv_nomen.json"
+        "c1_cloze_wikipedia_009_adjektiv_nomen.json",
+        // 9 Dec 2026: rule-selected real sentences (UD German-GSD CC BY-SA 4.0, Tatoeba CC BY 2.0 FR) for Passiv / Präposition + Dativ
+        "c1_cloze_gram_010_passiv_vorgang.json", "c1_cloze_gram_011_passiv_modal.json",
+        "c1_cloze_gram_012_praep_dativ.json"
     )
 
     fun load(context: Context?): List<GrammarClozeItem> {
