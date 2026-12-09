@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.curriculum.GoetheMockLoader
 import com.example.data.curriculum.GoetheSchreiben2Training
+import com.example.data.curriculum.GoetheSprechen1VortragBank
 import com.example.data.curriculum.GoetheSprechen2Partner
 import com.example.ui.ds.AppButton
 import com.example.ui.ds.AppButtonStyle
@@ -232,4 +233,74 @@ fun Sprechen2PartnerRoute(onBack: () -> Unit) {
         }
         Spacer(Modifier.height(4.dp))
     }
+}
+
+// 9 Dec 2026 (Instinct): Sprechen Teil 1 Vortrag training, wired to the
+// c1_sprechen_teil1_vortrag.json bank. Mirrors Sprechen2PartnerRoute: picker ->
+// prep page with stimulus, points, phase Redemittel and revealable idea bullets.
+@Composable
+fun Sprechen1VortragRoute(onBack: () -> Unit) {
+    val context = LocalContext.current
+    val bank by produceState<GoetheSprechen1VortragBank?>(null, context) {
+        value = withContext(Dispatchers.IO) { GoetheMockLoader.loadSprechen1Vortrag(context.applicationContext) }
+    }
+    var selectedId by rememberSaveable { mutableStateOf<String?>(null) }
+    val loaded = bank
+    val selected = loaded?.topics?.firstOrNull { it.id == selectedId }
+    if (selected == null) {
+        ImmersivePicker(
+            kicker = "SPRECHEN · TEIL 1", title = "Teil 1 Vortrag: Themen",
+            scene = SceneKind.Sprechen, accent = SkillAccent.Sprechen,
+            backTag = "s1v_back_btn", onBack = onBack,
+            loading = loaded == null, loadingText = "Themen werden geladen …", loadingTag = "s1v_loading",
+            emptyText = "Keine Vortragsthemen verfügbar.", listTag = "s1v_list",
+            rows = loaded?.topics.orEmpty().mapIndexed { i, t ->
+                Triple(t.topicDe.ifBlank { "Thema ${i + 1}" }, "${t.points.size} Inhaltspunkte · KI-entworfen (modellgeschätzt)", { selectedId = t.id })
+            },
+        )
+        return
+    }
+    T2Page(backTag = "s1v_back_btn", onBack = { selectedId = null }) {
+        var ideasShown by remember(selected.id) { mutableStateOf(false) }
+        var notes by remember(selected.id) { mutableStateOf("") }
+        Text("VORTRAG · CA. 3-4 MINUTEN", style = DaylightLabel, color = Immersive.Violet)
+        Text(
+            selected.topicDe,
+            style = daylightSerif(28.sp).copy(fontWeight = FontWeight.Normal, lineHeight = 32.sp),
+            color = Color.White
+        )
+        T2Panel {
+            Text(selected.stimulusDe, style = T2Body, color = Color.White, modifier = Modifier.testTag("s1v_stimulus"))
+            Text("Vorbereitung: ${selected.prepMinutes} Minuten", style = T2Small, color = Color.White.copy(alpha = 0.65f), modifier = Modifier.testTag("s1v_prep"))
+            selected.points.forEachIndexed { i, p -> Text("${i + 1}. $p", style = T2Body, color = Color.White) }
+        }
+        loaded?.redemittel.orEmpty().forEach { (phase, phrases) ->
+            if (phrases.isNotEmpty()) {
+                T2Panel {
+                    Text(phaseLabelDe(phase), style = DaylightLabel, color = Color.White.copy(alpha = 0.7f))
+                    phrases.forEach { Text("· $it", style = T2Small, color = Color.White, modifier = Modifier.testTag("s1v_redemittel_$phase")) }
+                }
+            }
+        }
+        Text("Notieren Sie Stichpunkte für Ihren Vortrag.", style = T2Small, color = Color.White.copy(alpha = 0.65f))
+        T2Input(notes, "Ihre Stichpunkte", "s1v_input", 96) { notes = it }
+        if (!ideasShown) {
+            AppButton("Ideen zu den Punkten zeigen", { ideasShown = true }, Modifier.fillMaxWidth(), AppButtonStyle.Secondary, tag = "s1v_reveal")
+        } else {
+            T2Panel {
+                Text("Ideen (modellgeschätzt)", style = DaylightLabel, color = Color.White.copy(alpha = 0.7f))
+                selected.ideas.forEach { Text("· $it", style = T2Body, color = Color.White, modifier = Modifier.testTag("s1v_ideas")) }
+            }
+        }
+        Text(T2_SOURCE_NOTE.replace("Aufgaben und Lösungen", "Themen, Punkte und Redemittel"), style = T2Small, color = Color.White.copy(alpha = 0.6f), modifier = Modifier.testTag("s1v_authorship"))
+        Spacer(Modifier.height(4.dp))
+    }
+}
+
+private fun phaseLabelDe(phase: String): String = when (phase) {
+    "einleitung" -> "REDEMITTEL · EINLEITUNG"
+    "ueberleitung" -> "REDEMITTEL · ÜBERLEITUNG"
+    "abwaegen" -> "REDEMITTEL · ABWÄGEN"
+    "schluss" -> "REDEMITTEL · SCHLUSS"
+    else -> "REDEMITTEL · ${phase.uppercase()}"
 }

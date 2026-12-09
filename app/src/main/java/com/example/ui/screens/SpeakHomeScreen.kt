@@ -165,6 +165,11 @@ fun SpeakHomeScreen(
         com.example.domain.engine.PronunciationDrillEngine.coachingSummary(pronunciationDrills)
     }
 
+    var vortragOpen by rememberSaveable { mutableStateOf(false) }
+    if (vortragOpen) {
+        Sprechen1VortragRoute(onBack = { vortragOpen = false })
+        return
+    }
     var partnerOpen by rememberSaveable { mutableStateOf(false) }
     if (partnerOpen) {
         Sprechen2PartnerRoute(onBack = { partnerOpen = false })
@@ -378,6 +383,23 @@ fun SpeakHomeScreen(
             Spacer(Modifier.height(DsSpace.xs))
         }
 
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .heightIn(min = 56.dp)
+                .clip(RoundedCornerShape(16.dp))
+                .background(com.example.ui.ds.Immersive.Surface1)
+                .pressScale { vortragOpen = true }
+                .testTag("speak_vortrag_btn")
+                .padding(horizontal = 18.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text("Teil 1 Vortrag: Themen", style = MaterialTheme.typography.titleMedium, color = androidx.compose.ui.graphics.Color.White)
+                Text("12 Vortragsthemen mit Redemitteln · KI-entworfen (modellgeschätzt)", style = MaterialTheme.typography.bodySmall, color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.65f))
+            }
+        }
+        Spacer(Modifier.height(DsSpace.xs))
         Row(
             Modifier
                 .fillMaxWidth()
