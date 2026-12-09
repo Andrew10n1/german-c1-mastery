@@ -170,6 +170,11 @@ fun SpeakHomeScreen(
         Sprechen2PartnerRoute(onBack = { partnerOpen = false })
         return
     }
+    var kiPartnerOpen by rememberSaveable { mutableStateOf(false) }
+    if (kiPartnerOpen) {
+        ConversationPartnerRoute(onBack = { kiPartnerOpen = false })
+        return
+    }
     com.example.ui.ds.ImmersiveBackdrop(
         accent = com.example.ui.ds.SkillAccent.Sprechen,
         modifier = modifier,
@@ -387,6 +392,23 @@ fun SpeakHomeScreen(
             Column(Modifier.weight(1f)) {
                 Text("Teil 2 Gespräch: Partner", style = MaterialTheme.typography.titleMedium, color = androidx.compose.ui.graphics.Color.White)
                 Text("Gesprächsszenarien mit Partner · KI-entworfen (modellgeschätzt)", style = MaterialTheme.typography.bodySmall, color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.65f))
+            }
+        }
+        Spacer(Modifier.height(DsSpace.xs))
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .heightIn(min = 56.dp)
+                .clip(RoundedCornerShape(16.dp))
+                .background(com.example.ui.ds.Immersive.Surface1)
+                .pressScale { kiPartnerOpen = true }
+                .testTag("speak_ki_partner_btn")
+                .padding(horizontal = 18.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text("Gesprächspartner (KI)", style = MaterialTheme.typography.titleMedium, color = androidx.compose.ui.graphics.Color.White)
+                Text("Schreib oder diktier, die KI antwortet · Korrektur als KI-Einschätzung", style = MaterialTheme.typography.bodySmall, color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.65f))
             }
         }
         Spacer(Modifier.height(DsSpace.xs))

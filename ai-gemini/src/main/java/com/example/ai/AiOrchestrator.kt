@@ -46,6 +46,7 @@ class AiOrchestrator(
         schema: AiJsonSchema? = null,
         audio: ByteArray? = null,
         temperature: Double = 0.35,
+        maxRetries: Int = 2,
     ): AIResponse {
         val cacheKey = if (task.cacheable && audio == null) {
             cache.key(task, promptId, prompt, schema, temperature)
@@ -71,7 +72,7 @@ class AiOrchestrator(
         }
 
         val lastError: Throwable = try {
-            return runChain(task, prompt, promptId, schema, audio, temperature, cacheKey)
+            return runChain(task, prompt, promptId, schema, audio, temperature, cacheKey, maxRetries)
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (failure: Exception) {
@@ -97,6 +98,7 @@ class AiOrchestrator(
         audio: ByteArray?,
         temperature: Double,
         cacheKey: String?,
+        maxRetries: Int,
     ): AIResponse {
         var lastError: Throwable = IOException("AI task ${task.id} had no provider configured.")
         for (descriptor in task.tier.chain) {
@@ -109,6 +111,7 @@ class AiOrchestrator(
                         model = descriptor.model,
                         temperature = temperature,
                         audio = audio,
+                        maxRetries = maxRetries,
                         validate = schema?.let { s -> { raw: String -> s.validate(raw) } },
                     )
                 )

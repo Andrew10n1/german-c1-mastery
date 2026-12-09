@@ -1,0 +1,116 @@
+package com.example.ui.screens
+
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
+import com.example.ConversationPartner
+import com.example.PartnerBackend
+import com.example.PartnerFailure
+import com.example.domain.errorjournal.MistakeCategory
+import com.example.ui.theme.GermanC1Theme
+import org.junit.Assert.assertEquals
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import java.io.IOException
+import java.net.UnknownHostException
+
+/** 8 Dec 2026: Gesprächspartner (KI) failure states are honest, keep the learner's text, and never retry on their own. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35], qualifiers = "w411dp-h891dp-xxhdpi")
+class ConversationPartnerScreenTest {
+    @get:Rule
+    val compose = createAndroidComposeRule<ComponentActivity>()
+
+    private var calls = 0
+    private val journal = mutableListOf<List<String>>()
+
+    private fun show(hasKey: Boolean = true, backend: PartnerBackend) {
+        compose.setContent {
+            GermanC1Theme {
+                ConversationPartnerScreen(
+                    onBack = {},
+                    backend = { calls++; backend.ask(it) },
+                    hasKey = { hasKey },
+                    onJournal = { cat, wrong, right, _ -> journal += listOf(cat.name, wrong, right) },
+                )
+            }
+        }
+    }
+
+    private fun startAndSend(text: String) {
+        compose.onNodeWithTag("kipartner_scenario_wohnung", useUnmergedTree = true).performClick()
+        compose.onNodeWithTag("kipartner_input").performTextInput(text)
+        compose.onNodeWithTag("kipartner_send").performClick()
+        compose.waitForIdle()
+    }
+
+    private fun assertErrorShown(failure: PartnerFailure) {
+        compose.onNodeWithTag("kipartner_error", useUnmergedTree = true).assertExists()
+        compose.onNodeWithText(failure.messageDe, useUnmergedTree = true).assertExists()
+    }
+
+    @Test
+    fun scenarioListShowsKiLabellingNoteAndAllCards() {
+        show(backend = { "" })
+        compose.onNodeWithTag("kipartner_note", useUnmergedTree = true).assertExists()
+        ConversationPartner.scenarios.forEach { compose.onNodeWithTag("kipartner_scenario_${it.id}", useUnmergedTree = true).assertExists() }
+    }
+
+    @Test
+    fun noKeySendsNothing() {
+        show(hasKey = false, backend = { "{}" })
+        startAndSend("Guten Tag")
+        assertErrorShown(PartnerFailure.NO_KEY)
+        assertEquals(0, calls)
+    }
+
+    @Test
+    fun offlineKeepsTextAndCallsOnce() {
+        show(backend = { throw IOException("AI unavailable", UnknownHostException("x")) })
+        startAndSend("Guten Tag")
+        assertErrorShown(PartnerFailure.OFFLINE)
+        compose.onNodeWithTag("kipartner_send").assertIsEnabled()
+        compose.onNodeWithTag("kipartner_turn_0", useUnmergedTree = true).assertDoesNotExist()
+        assertEquals(1, calls)
+    }
+
+    @Test
+    fun limitShowsItsOwnLineAndCallsOnce() {
+        show(backend = { throw IOException("HTTP 429 quota exceeded") })
+        startAndSend("Guten Tag")
+        assertErrorShown(PartnerFailure.LIMIT)
+        assertEquals(1, calls)
+    }
+
+    @Test
+    fun badReplyIsDiscarded() {
+        show(backend = { "das ist kein json" })
+        startAndSend("Guten Tag")
+        assertErrorShown(PartnerFailure.BAD_REPLY)
+        compose.onNodeWithTag("kipartner_turn_1", useUnmergedTree = true).assertDoesNotExist()
+        assertEquals(1, calls)
+    }
+
+    @Test
+    fun successShowsKiLabelCorrectionAndSummaryJournal() {
+        show(backend = {
+            """{"reply":"Gerne, kommen Sie herein.","correction":{"corrected":"Ich habe die Wohnung gesehen.","changes":[{"original":"die Wohnung gesehe","corrected":"die Wohnung gesehen","category":"SPELLING"}]}}"""
+        })
+        startAndSend("Ich habe die Wohnung gesehe.")
+        compose.onNodeWithTag("kipartner_ai_label_1", useUnmergedTree = true).assertExists()
+        compose.onNodeWithTag("kipartner_correction_0", useUnmergedTree = true).assertExists()
+        compose.onNodeWithTag("kipartner_finish").performClick()
+        compose.onNodeWithTag("kipartner_summary", useUnmergedTree = true).assertExists()
+        compose.onNodeWithTag("kipartner_journal_0").performClick()
+        compose.waitForIdle()
+        assertEquals(listOf(listOf(MistakeCategory.SPELLING.name, "die Wohnung gesehe", "die Wohnung gesehen")), journal)
+        assertEquals(1, calls)
+    }
+}
