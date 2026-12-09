@@ -117,8 +117,12 @@ object GrammarPatternCatalog {
         return byWord[answer.trim().lowercase()]
     }
 
-    /** Pattern of a rule-made article gap exercise, by its answer word (closed-class words only). */
-    fun forArticleExercise(exercise: ArticleExercise): GrammarPattern? = byWord[exercise.answer.trim().lowercase()]
+    /**
+     * Pattern of a rule-made article exercise: multiple-choice kinds (GAP, CONNECTOR, PREPOSITION) by their answer word
+     * (closed-class words only); WORD_ORDER exercises answer with a whole sentence and map to nothing.
+     */
+    fun forArticleExercise(exercise: ArticleExercise): GrammarPattern? =
+        if (exercise.kind == ArticleExerciseKind.WORD_ORDER) null else byWord[exercise.answer.trim().lowercase()]
 
     /**
      * Pattern a Fehler-Journal entry points at: its category must be a lexical-grammar one

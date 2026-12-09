@@ -1,5 +1,7 @@
 package com.example.data.curriculum
 
+import com.example.domain.engine.ArticleExercise
+import com.example.domain.engine.ArticleExerciseKind
 import com.example.domain.engine.GrammarPattern
 import com.example.domain.engine.GrammarPatternCatalog
 import kotlin.random.Random
@@ -66,4 +68,14 @@ object GrammarRoundBuilder {
                 )
             }
     }
+
+    /**
+     * Tags kind-aware extractor output (CONNECTOR / PREPOSITION / GAP exercises made from a real article) with catalogued
+     * patterns; exercises that match none, and WORD_ORDER ones, are dropped. [sourceLabel] names the article.
+     */
+    fun fromArticle(exercises: List<ArticleExercise>, sourceLabel: String, sourceUrl: String): List<GrammarRoundExercise> =
+        exercises.filter { it.kind != ArticleExerciseKind.WORD_ORDER && it.answerIndex in it.options.indices }.mapNotNull { e ->
+            val p = GrammarPatternCatalog.forArticleExercise(e) ?: return@mapNotNull null
+            GrammarRoundExercise(e.id, p.id, e.gapSentence.replace("_____", "____"), e.options, e.answerIndex, e.answer, sourceLabel, sourceUrl, "")
+        }
 }

@@ -10,15 +10,28 @@ fun interface SessionExercisePicker {
 
     companion object {
         /** The gap exercises the article screens already use. */
-        fun default(ranks: Map<String, Int>): SessionExercisePicker = DefaultSessionExercisePicker(ranks)
+        fun default(
+            ranks: Map<String, Int>,
+            kinds: Set<ArticleExerciseKind> = setOf(ArticleExerciseKind.GAP)
+        ): SessionExercisePicker = DefaultSessionExercisePicker(ranks, kinds)
     }
 }
 
-/** Default seam implementation: [ArticleExerciseExtractor.gapExercises] on the text's paragraphs, seeded by the text so it is stable. */
-class DefaultSessionExercisePicker(private val ranks: Map<String, Int>) : SessionExercisePicker {
+/**
+ * Default seam implementation: [ArticleExerciseExtractor.extract] on the text's paragraphs, seeded by the text so it is stable.
+ * [kinds] is the ordered, diagnostic-chosen set ([ExerciseTypeSelector.pick]); WORD_ORDER is dropped because the card only renders
+ * multiple-choice items. With the default `{GAP}` the result equals the old gap-only behaviour.
+ */
+class DefaultSessionExercisePicker(
+    private val ranks: Map<String, Int>,
+    private val kinds: Set<ArticleExerciseKind> = setOf(ArticleExerciseKind.GAP)
+) : SessionExercisePicker {
     override fun pick(text: String, max: Int): List<ArticleExercise> {
-        if (max <= 0 || ranks.isEmpty()) return emptyList()
+        val choiceKinds = kinds.filterTo(LinkedHashSet()) { it != ArticleExerciseKind.WORD_ORDER }
+        if (max <= 0 || choiceKinds.isEmpty()) return emptyList()
         val paragraphs = text.split('\n').map { it.trim() }.filter { it.isNotEmpty() }
-        return ArticleExerciseExtractor.gapExercises(paragraphs, ranks, max = max, seed = text.hashCode().toLong())
+        val out = ArticleExerciseExtractor.extract(paragraphs, ranks, choiceKinds, max = max, seed = text.hashCode().toLong())
+        // Gap-only needs the frequency list; the clause kinds do not, so an empty list still allows them.
+        return out
     }
 }

@@ -49,6 +49,15 @@ class GrammarPatternSrsTest {
         assertNull(GrammarPatternCatalog.forMistake(MistakeCategory.GRAMMAR, "der Tisch", "den Tisch"))
     }
 
+    @Test fun articleExercisesMapByKind() {
+        fun ex(kind: com.example.domain.engine.ArticleExerciseKind, answer: String) = com.example.domain.engine.ArticleExercise(
+            "x", "Es regnet, _____ wir gehen.", "Es regnet, $answer wir gehen.", listOf(answer, "und"), 0, answer, kind = kind
+        )
+        assertEquals("konnektor_konzessiv", GrammarPatternCatalog.forArticleExercise(ex(com.example.domain.engine.ArticleExerciseKind.CONNECTOR, "obwohl"))?.id)
+        assertNull(GrammarPatternCatalog.forArticleExercise(ex(com.example.domain.engine.ArticleExerciseKind.WORD_ORDER, "obwohl")))
+        assertNull(GrammarPatternCatalog.forArticleExercise(ex(com.example.domain.engine.ArticleExerciseKind.GAP, "Haus")))
+    }
+
     @Test fun cardIdRoundTrips() {
         GrammarPatternCatalog.all.forEach { assertEquals(it, GrammarPatternCatalog.byCardId(it.cardId)) }
         assertNull(GrammarPatternCatalog.byCardId("pron_abc"))
