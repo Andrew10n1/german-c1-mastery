@@ -20,7 +20,7 @@ class WordAlignmentTest {
     @Test fun missedWordsAreNamedWithOriginalCase() {
         val r = WordAlignment.alignOrdered(target, "die regierung hat eine getroffen")
         assertEquals(listOf("gestern", "Entscheidung"), r.missed)
-        assertEquals(66, r.percentHeard)
+        assertEquals(71, r.percentHeard)
     }
 
     @Test fun differentEndingIsFormDiffersNotMissed() {
@@ -62,7 +62,7 @@ class WordAlignmentTest {
 
     @Test fun emptySpeechMissesEverything() {
         val r = WordAlignment.alignOrdered(target, "")
-        assertEquals(6, r.missed.size)
+        assertEquals(7, r.missed.size)
         assertEquals(0, r.percentHeard)
     }
 

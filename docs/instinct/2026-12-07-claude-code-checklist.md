@@ -225,3 +225,14 @@ Unverified, with what would verify each:
 6. Layout of four weighted tertiary buttons on a 360 dp screen ("Zu schwer" may wrap); feedback row on the dark Originaltexte surface (contentColor White).
 7. `ArticleExercisesSection.kt` is likely also edited by the `claude/exercise-types` branch: expect a small merge conflict at the `exercises` remember block and above the "Weiter" button.
 8. Whether the nudge is statistically sensible (one tap = one extra answer) is a prior, not fitted; the calibration needs 15 answers before any hint shows.
+
+## Word-level speaking feedback (9 Dec 2026, branch `claude/speaking-feedback`, not merged)
+- WRITTEN + compiled + unit/Robolectric run locally: `WordAlignment` (domain-engine, stem-aware ordered diff and unordered key-word cover, one German next step),
+  `SpeakingFeedback.kt` card under Nachsprechen result and Nacherzählen result (tags `hoerbuch_shadowing_feedback_*`, `hoerbuch_retell_feedback_*`; no existing tag/string changed),
+  Fehler-Journal entries (Aussprache for missed/other-ending words in shadowing, Wortwahl for missed retell key words, max 3 per attempt),
+  optional "KI-Einschätzung · modellgeschätzt" on explicit tap (AiTask.SPEAKING_EVALUATION, learner's Gemini key, text only).
+- UNVERIFIED: emulator walk (rc_walk.py unchanged; recording needs a speech service the emulator lacks, so the card is never shown there); visual acceptance at phone widths;
+  real Gemini call and its failure messages on a device; CI lint counts (new file adds no known entries but not run); journal write on device.
+- Limits: the Android recogniser reports no word confidences, so "unklar" in Nachsprechen comes from the existing model-estimated acoustic words only; Nacherzählen shows no "unklar".
+  A word the recogniser did not catch is not proof of a wrong pronunciation (the card says so). Pronunciation FSRS: Nachsprechen already logs line-level results via onPronunciationResult; no per-word logging added (pronunciation accuracy is not a recall measure).
+  Journal may re-record the same attempt if a screen with a restored evaluated retelling is re-entered.
