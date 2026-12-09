@@ -105,8 +105,18 @@ fun YouTubeLearningPlayer(
                         settings.allowContentAccess = false
                         settings.mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
                         setBackgroundColor(android.graphics.Color.BLACK)
-                        webChromeClient = WebChromeClient()
+                        webChromeClient = object : WebChromeClient() {
+                            override fun onConsoleMessage(m: android.webkit.ConsoleMessage): Boolean {
+                                android.util.Log.i("SonareYT", "console: ${m.message().take(300)}"); return true
+                            }
+                        }
                         webViewClient = object : WebViewClient() {
+                            override fun onReceivedHttpError(view: WebView, request: WebResourceRequest, errorResponse: android.webkit.WebResourceResponse) {
+                                android.util.Log.i("SonareYT", "http ${errorResponse.statusCode} ${request.url.host}${request.url.path}")
+                            }
+                            override fun onReceivedError(view: WebView, request: WebResourceRequest, err: android.webkit.WebResourceError) {
+                                android.util.Log.i("SonareYT", "webview error ${err.errorCode} ${err.description} ${request.url.host}")
+                            }
                             // Stay inside YouTube's own hosts; anything else (ad links, channel links) is blocked.
                             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                                 val host = request.url.host?.lowercase().orEmpty()
@@ -116,10 +126,10 @@ fun YouTubeLearningPlayer(
                             }
                         }
                         addJavascriptInterface(object {
-                            @JavascriptInterface fun onReady() { main.post { ready = true } }
-                            @JavascriptInterface fun onTime(seconds: Double) { main.post { positionMs = (seconds * 1000).toLong() } }
-                            @JavascriptInterface fun onState(state: Int) = Unit
-                            @JavascriptInterface fun onError(code: Int) { main.post { error = YouTubeEmbed.errorFor(code) } }
+                            @JavascriptInterface fun onReady() { android.util.Log.i("SonareYT", "onReady v=$videoId"); main.post { ready = true } }
+                            @JavascriptInterface fun onTime(seconds: Double) { if (seconds > 0.0 && (seconds * 4).toLong() % 8L == 0L) android.util.Log.i("SonareYT", "onTime v=$videoId s=$seconds"); main.post { positionMs = (seconds * 1000).toLong() } }
+                            @JavascriptInterface fun onState(state: Int) { android.util.Log.i("SonareYT", "onState v=$videoId state=$state") }
+                            @JavascriptInterface fun onError(code: Int) { android.util.Log.i("SonareYT", "onError v=$videoId code=$code"); main.post { error = YouTubeEmbed.errorFor(code) } }
                         }, "SonareYT")
                         loadDataWithBaseURL(YouTubeEmbed.BASE_URL, YouTubeEmbed.playerHtml(videoId), "text/html", "utf-8", null)
                         webViewRef = this

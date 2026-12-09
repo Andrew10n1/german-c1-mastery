@@ -1,0 +1,97 @@
+name: YouTube channels smoke (emulator)
+
+# Evidence label: emulator (real Android runtime with real internet on the GitHub runner), not a physical phone; no audio is audible.
+# Branch-only trigger so it can run before the file exists on the default branch.
+on:
+  push:
+    branches: [claude/youtube-channels]
+  workflow_dispatch:
+
+jobs:
+  yt-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Runner-side YouTube diagnostics (curl, diagnostic only)
+        run: |
+          mkdir -p emulator-shots
+          D=emulator-shots/runner_curl.txt
+          CH=UCbxb2fqe9oNgglAoYqsYOtQ
+          curl -sS -m 30 -o feed.xml -w "feed http=%{http_code} size=%{size_download}\n" "https://www.youtube.com/feeds/videos.xml?channel_id=$CH" | tee -a $D || true
+          IDS=$(grep -oP '(?<=<yt:videoId>)[A-Za-z0-9_-]{11}' feed.xml | head -3)
+          echo "ids: $IDS" | tee -a $D
+          for V in $IDS; do
+            for U in "https://www.youtube.com/api/timedtext?type=list&v=$V" "https://www.youtube.com/api/timedtext?v=$V&lang=de&fmt=json3" "https://www.youtube.com/api/timedtext?v=$V&lang=de&fmt=json3&kind=asr" "https://www.youtube.com/watch?v=$V" "https://www.youtube-nocookie.com/embed/$V"; do
+              curl -sS -m 30 -L -A "Mozilla/5.0 (Linux; Android 14)" -o body.tmp -w "http=%{http_code} size=%{size_download} $U\n" "$U" | tee -a $D || true
+              case "$U" in *timedtext*) head -c 300 body.tmp | tr '\n' ' ' | tee -a $D; echo | tee -a $D;; esac
+              case "$U" in *watch*) echo "watch page has captionTracks: $(grep -c captionTracks body.tmp) playabilityStatus: $(grep -o '"playabilityStatus":{"status":"[A-Z_]*"' body.tmp | head -1)" | tee -a $D;; esac
+            done
+          done
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Enable KVM (hardware acceleration for the emulator)
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Create ephemeral CI debug keystore (runner-only, never committed)
+        # The project debugConfig points at ${rootDir}/debug.keystore (gitignored,
+        # standard androiddebugkey credentials). Supply that file on the runner only;
+        # no real signing credential is created, changed, or uploaded.
+        run: keytool -genkeypair -v -keystore debug.keystore -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 365 -storepass android -keypass android -dname "CN=Android Debug,O=Android,C=US"
+
+      - name: Build debug APK
+        # x86_64 emulator needs the all-ABIs variant (default is arm64-only for phones).
+        run: bash scripts/ci-gradle-retry.sh assembleDebug -PallAbis=true --no-daemon --stacktrace
+
+      - name: Boot emulator, install, launch, capture
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: default
+          arch: x86_64
+          profile: pixel_6
+          ram-size: 4096M
+          heap-size: 512M
+          cores: 4
+          disk-size: 4096M
+          emulator-options: -no-window -gpu guest -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none -verbose
+          script: |
+            set -e
+            adb wait-for-device
+            adb shell input keyevent 82
+            adb install -r app/build/outputs/apk/debug/app-debug.apk
+            adb shell am force-stop com.aistudio.germanc1.vxmqpl.debug
+            mkdir -p emulator-shots
+            nohup bash tools/emulator/monitor.sh > emulator-shots/monitor_stdout.txt 2>&1 &
+            adb shell monkey -p com.aistudio.germanc1.vxmqpl.debug -c android.intent.category.LAUNCHER 1
+            sleep 30
+            adb exec-out screencap -p > emulator-shots/emulator_00_home.png
+            adb shell ping -c 2 www.youtube.com > emulator-shots/emulator_ping.txt 2>&1 || true
+            timeout 1500 python3 tools/emulator/yt_walk.py || true
+            timeout 600 bash tools/emulator/yt_session_check.sh || true
+            adb logcat -d > emulator-shots/logcat_tail.txt 2>&1 || true
+
+      - name: Upload emulator evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: yt-smoke-evidence
+          path: emulator-shots/
+
+      - name: Gate on RC verdict
+        if: always()
+        run: |
+          cat emulator-shots/yt_verdict.txt emulator-shots/yt_session_verdict.txt || true
+          cat emulator-shots/runner_curl.txt || true
+          ! grep -q '^FAIL' emulator-shots/yt_verdict.txt
+

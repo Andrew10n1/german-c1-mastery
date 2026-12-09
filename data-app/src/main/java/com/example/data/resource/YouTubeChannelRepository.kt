@@ -35,6 +35,7 @@ object YouTubeChannelRepository {
         }
         return try {
             val xml = PublicLearningSourceFetch.text(channel.feedUrl, maxBytes = 600_000)
+            android.util.Log.i("SonareYTFeed", "feed ${channel.id} chars=${xml.length}")
             val result = parsed(xml, channel, includeShorts, stale = false)
                 ?: return fallback(cached, channel, includeShorts, "Der Kanal hat in dieser Antwort keine Videos geliefert.")
             runCatching { file.parentFile?.mkdirs(); file.writeText(xml) }
@@ -42,6 +43,7 @@ object YouTubeChannelRepository {
         } catch (c: CancellationException) {
             throw c
         } catch (e: Exception) {
+            android.util.Log.i("SonareYTFeed", "feed ${channel.id} failed: ${e.javaClass.simpleName}: ${e.message}")
             fallback(cached, channel, includeShorts, "Die Videoliste von YouTube lässt sich gerade nicht laden.")
         }
     }
@@ -66,16 +68,19 @@ object YouTubeCaptionRepository {
     suspend fun load(videoId: String): YouTubeCaptionResult {
         if (!YouTubeEmbed.isValidId(videoId)) return YouTubeCaptionResult.Unavailable("Ungültige Video-ID.")
         return try {
-            val list = YouTubeCaptionParser.parseTrackList(PublicLearningSourceFetch.text(YouTubeCaptionParser.listUrl(videoId), maxBytes = 100_000))
+            val listBody = PublicLearningSourceFetch.text(YouTubeCaptionParser.listUrl(videoId), maxBytes = 100_000)
+            android.util.Log.i("SonareYTCap", "list v=$videoId bodyChars=${listBody.length}")
+            val list = YouTubeCaptionParser.parseTrackList(listBody)
             val track = YouTubeCaptionParser.pickGerman(list)
                 ?: return YouTubeCaptionResult.Unavailable("YouTube liefert für dieses Video keine deutschen Untertitel, die die App abrufen darf.")
-            val cues = YouTubeCaptionParser.parseJson3(
-                PublicLearningSourceFetch.text(YouTubeCaptionParser.timedTextUrl(videoId, track.kind), maxBytes = 3_000_000)
-            )
+            val ttBody = PublicLearningSourceFetch.text(YouTubeCaptionParser.timedTextUrl(videoId, track.kind), maxBytes = 3_000_000)
+            android.util.Log.i("SonareYTCap", "timedtext v=$videoId kind=${track.kind} bodyChars=${ttBody.length}")
+            val cues = YouTubeCaptionParser.parseJson3(ttBody)
             YouTubeCaptionResult.Available(YouTubeTranscript(videoId, track.kind, cues))
         } catch (c: CancellationException) {
             throw c
         } catch (e: Exception) {
+            android.util.Log.i("SonareYTCap", "caption fetch failed v=$videoId: ${e.javaClass.simpleName}: ${e.message}")
             YouTubeCaptionResult.Unavailable("Für dieses Video ist kein Transkript abrufbar.")
         }
     }
