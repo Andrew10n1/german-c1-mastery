@@ -221,8 +221,26 @@ jobs:
       - name: Select changed modules
         id: changed
         run: |
+          # 9 Dec 2026 (Instinct): the diff base was HEAD~1, which only sees the tip
+          # commit; a multi-commit branch or a squash merge silently under-selected
+          # modules (batch 9 merged with the app suite never run). Now: full=true
+          # always forces the full gate, pushes diff the event's before-sha, and
+          # dispatches/PRs diff the merge-base with origin/main (fetched here, the
+          # job checks out with fetch-depth 2). Empty diff stays the safe direction:
+          # it selects the full module gate.
           files=""
-          if git rev-parse --verify HEAD~1 >/dev/null 2>&1; then files=$(git diff --name-only HEAD~1 HEAD); fi
+          if [ "${{ inputs.full }}" = "true" ]; then
+            echo "inputs.full=true: full module gate."
+          elif [ "${{ github.event_name }}" = "push" ] && [ "${{ github.event.before }}" != "0000000000000000000000000000000000000000" ]; then
+            if git fetch -q --depth=1 origin "${{ github.event.before }}"; then
+              files=$(git diff --name-only FETCH_HEAD HEAD)
+            fi
+          else
+            if git fetch -q --depth=50 origin main; then
+              base=$(git merge-base FETCH_HEAD HEAD 2>/dev/null || true)
+              if [ -n "$base" ]; then files=$(git diff --name-only "$base" HEAD); fi
+            fi
+          fi
           if [ -z "$files" ] || printf '%s\n' "$files" | grep -qE '(^|/)(build\.gradle|settings\.gradle)(\.kts)?$|(^|/)gradle\.properties$|^gradle/|^buildSrc/|^build-logic/|^gradlew(\.bat)?$|^scripts/ci-gradle-retry\.sh$|^tools/|^macrobenchmark/|^benchmark-evidence/'; then
             tasks="testDebugUnitTest compileDebugAndroidTestKotlin"
             scope="all modules (build logic, Gradle/tooling changes, or no diff base)"
