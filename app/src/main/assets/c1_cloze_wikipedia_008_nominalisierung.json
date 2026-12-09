@@ -753,7 +753,7 @@
   "topic": "nominalstil_genitivpraeposition",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Wurde der Begriff ____ der zweiten Umschreibung richtig erraten, gab es 20&nbsp;Punkte, bei einer dritten Umschreibung wurden nur noch zehn Punkte vergeben.",
+  "sentence_gap": "Wurde der Begriff ____ der zweiten Umschreibung richtig erraten, gab es 20 Punkte, bei einer dritten Umschreibung wurden nur noch zehn Punkte vergeben.",
   "answer": "aufgrund",
   "options": [
    "aufgrund",
@@ -1567,7 +1567,7 @@
   "topic": "nominalstil_genitivpraeposition",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Er galt als bahnbrechend und gewagt ____ seiner offenen und realistischen Darstellung homosexueller Liebe, u.&nbsp;a. wurde in dem Film einer der ersten Leinwandküsse eines gleichgeschlechtlichen Liebespaares präsentiert.",
+  "sentence_gap": "Er galt als bahnbrechend und gewagt ____ seiner offenen und realistischen Darstellung homosexueller Liebe, u. a. wurde in dem Film einer der ersten Leinwandküsse eines gleichgeschlechtlichen Liebespaares präsentiert.",
   "answer": "hinsichtlich",
   "options": [
    "anlässlich",
@@ -1928,7 +1928,7 @@
    "anlässlich"
   ],
   "source": "de.wikipedia.org",
-  "source_title": "Sight &amp; Sound",
+  "source_title": "Sight & Sound",
   "source_url": "https://de.wikipedia.org/w/index.php?oldid=260791880",
   "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
   "licence": "CC BY-SA 4.0",
@@ -3107,7 +3107,7 @@
   "topic": "nominalstil_genitivpraeposition",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Der Staatsgerichtshof wurde ____ von Art.&nbsp;108 der Weimarer Reichsverfassung (WRV) in Verbindung mit dem Gesetz über den Staatsgerichtshof vom 9.&nbsp;Juli 1921 (RGBl.",
+  "sentence_gap": "Der Staatsgerichtshof wurde ____ von Art. 108 der Weimarer Reichsverfassung (WRV) in Verbindung mit dem Gesetz über den Staatsgerichtshof vom 9. Juli 1921 (RGBl.",
   "answer": "aufgrund",
   "options": [
    "zwecks",
@@ -3789,7 +3789,7 @@
   "topic": "nominalstil_genitivpraeposition",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Busch starb im Mai 2026 im Alter von 41&nbsp;Jahren an einer Sepsis ____ einer Lungenentzündung.",
+  "sentence_gap": "Busch starb im Mai 2026 im Alter von 41 Jahren an einer Sepsis ____ einer Lungenentzündung.",
   "answer": "infolge",
   "options": [
    "abseits",
@@ -3855,7 +3855,7 @@
   "topic": "nominalstil_genitivpraeposition",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "In Anerkennung seiner Verdienste wurde ____ seines 70.&nbsp;Geburtstages in der Nähe von Chadera ein Obstgarten angelegt, der Gan Schmuel genannt wurde.",
+  "sentence_gap": "In Anerkennung seiner Verdienste wurde ____ seines 70. Geburtstages in der Nähe von Chadera ein Obstgarten angelegt, der Gan Schmuel genannt wurde.",
   "answer": "anlässlich",
   "options": [
    "trotz",
@@ -4229,7 +4229,7 @@
   "topic": "nominalstil_genitivpraeposition",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Nach dem Planungsstand von Ende 1974 sollte die Entwurfsgeschwindigkeit im Knotenbereich von Mannheim ____ von Bögen auf 170&nbsp;km/h begrenzt werden.",
+  "sentence_gap": "Nach dem Planungsstand von Ende 1974 sollte die Entwurfsgeschwindigkeit im Knotenbereich von Mannheim ____ von Bögen auf 170 km/h begrenzt werden.",
   "answer": "aufgrund",
   "options": [
    "aufgrund",
@@ -5835,7 +5835,7 @@
   "topic": "nominalstil_genitivpraeposition",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Entlehnungen aus der Hauptbibliothek können – da es sich bei dieser um keine Freihandbibliothek handelt – nur ____ Bestellung im Online-Katalog (Wartezeit ca. 1&nbsp;Stunde) vorgenommen werden.",
+  "sentence_gap": "Entlehnungen aus der Hauptbibliothek können – da es sich bei dieser um keine Freihandbibliothek handelt – nur ____ Bestellung im Online-Katalog (Wartezeit ca. 1 Stunde) vorgenommen werden.",
   "answer": "mittels",
   "options": [
    "anlässlich",
@@ -5967,7 +5967,7 @@
   "topic": "nominalstil_genitivpraeposition",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Die Benennung des Platzes erfolgte am 31.&nbsp;August 1957 ____ des 90.&nbsp;Geburtstags des&nbsp;– wenige hundert Meter entfernt in der Koenigsallee im Jahr 1922 ermordeten&nbsp;– damaligen deutschen Außenministers Walther Rathenau.",
+  "sentence_gap": "Die Benennung des Platzes erfolgte am 31. August 1957 ____ des 90. Geburtstags des – wenige hundert Meter entfernt in der Koenigsallee im Jahr 1922 ermordeten – damaligen deutschen Außenministers Walther Rathenau.",
   "answer": "anlässlich",
   "options": [
    "anlässlich",
@@ -6473,7 +6473,7 @@
   "topic": "nominalstil_genitivpraeposition",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Carl Andres Werk Cuts (1967), das ____ seiner Dimensionen (9,35 × 13&nbsp;m, ca. 18&nbsp;t schwer) nur selten ausgestellt war, fand in der Ausstellung seinen Platz.",
+  "sentence_gap": "Carl Andres Werk Cuts (1967), das ____ seiner Dimensionen (9,35 × 13 m, ca. 18 t schwer) nur selten ausgestellt war, fand in der Ausstellung seinen Platz.",
   "answer": "aufgrund",
   "options": [
    "zwecks",
@@ -6737,7 +6737,7 @@
   "topic": "nominalstil_genitivpraeposition",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Am 10.&nbsp;November 2025 bat der deutsche Bundespräsident Frank-Walter Steinmeier den algerischen Präsidenten Abdelmadjid Tebboune, Sansal ____ seines hohen Alters und seiner Erkrankung an Prostatakrebs zu begnadigen.",
+  "sentence_gap": "Am 10. November 2025 bat der deutsche Bundespräsident Frank-Walter Steinmeier den algerischen Präsidenten Abdelmadjid Tebboune, Sansal ____ seines hohen Alters und seiner Erkrankung an Prostatakrebs zu begnadigen.",
   "answer": "angesichts",
   "options": [
    "abseits",
@@ -6979,7 +6979,7 @@
   "topic": "nominalstil_genitivpraeposition",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Außerdem brachte er am 22.&nbsp;Januar 1974 Henzes Das Floß der Medusa zur DDR-Erstaufführung, was ihm Kritik ____ der ostdeutschen Kulturfunktionäre wegen der beinhalteten Che-Guevara-Darstellung und Henzes Kompositionsstil einbrachte.",
+  "sentence_gap": "Außerdem brachte er am 22. Januar 1974 Henzes Das Floß der Medusa zur DDR-Erstaufführung, was ihm Kritik ____ der ostdeutschen Kulturfunktionäre wegen der beinhalteten Che-Guevara-Darstellung und Henzes Kompositionsstil einbrachte.",
   "answer": "seitens",
   "options": [
    "trotz",
@@ -7155,7 +7155,7 @@
   "topic": "nominalstil_genitivpraeposition",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Die Mittelwellenfrequenzen, auf denen insbesondere die Sendung Test Match Special übertragen wurde, sind am 29.&nbsp;Februar 1992 aufgegeben worden, weil sie ____ des 1990 Broadcasting Act an private Hörfunkbetreiber versteigert werden mussten.",
+  "sentence_gap": "Die Mittelwellenfrequenzen, auf denen insbesondere die Sendung Test Match Special übertragen wurde, sind am 29. Februar 1992 aufgegeben worden, weil sie ____ des 1990 Broadcasting Act an private Hörfunkbetreiber versteigert werden mussten.",
   "answer": "infolge",
   "options": [
    "trotz",
@@ -7221,7 +7221,7 @@
   "topic": "nominalstil_genitivpraeposition",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Homosexuelle Männer wurden&nbsp;– zumeist nach Verbüßung einer Strafhaft ____ der 1935 verschärften §§&nbsp;175 und 175a RStGB – in Konzentrationslager verschleppt und nach Einführung der Winkel-Kennzeichnung mit dem Rosa Winkel markiert.",
+  "sentence_gap": "Homosexuelle Männer wurden – zumeist nach Verbüßung einer Strafhaft ____ der 1935 verschärften §§ 175 und 175a RStGB – in Konzentrationslager verschleppt und nach Einführung der Winkel-Kennzeichnung mit dem Rosa Winkel markiert.",
   "answer": "aufgrund",
   "options": [
    "trotz",
@@ -7287,7 +7287,7 @@
   "topic": "nominalstil_genitivpraeposition",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Doch auch sie mussten ihre Niederlassung 1650 aufgeben, u.&nbsp;a. ____ des Widerstandes der karibischen Einheimischen.",
+  "sentence_gap": "Doch auch sie mussten ihre Niederlassung 1650 aufgeben, u. a. ____ des Widerstandes der karibischen Einheimischen.",
   "answer": "infolge",
   "options": [
    "anlässlich",
@@ -7617,7 +7617,7 @@
   "topic": "nominalstil_genitivpraeposition",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "So kann z.&nbsp;B. das Verhalten eines Schulkindes ____ Sozialverhalten, Ordnung und Konzentrationsfähigkeit von den Eltern, von den Lehrern oder vom Kind selbst beurteilt werden (Fremd- und Selbstbeurteilungen).",
+  "sentence_gap": "So kann z. B. das Verhalten eines Schulkindes ____ Sozialverhalten, Ordnung und Konzentrationsfähigkeit von den Eltern, von den Lehrern oder vom Kind selbst beurteilt werden (Fremd- und Selbstbeurteilungen).",
   "answer": "hinsichtlich",
   "options": [
    "hinsichtlich",
@@ -7727,7 +7727,7 @@
   "topic": "nominalstil_genitivpraeposition",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Eine Verschiebung der Eröffnung kam jedoch ____ der Wahlen zum Berliner Abgeordnetenhaus am 10.&nbsp;März 1985 nicht in Frage, da die S-Bahn-Reaktivierung in der Öffentlichkeit auf großes Interesse stieß und zum Wahlkampfthema avancierte.",
+  "sentence_gap": "Eine Verschiebung der Eröffnung kam jedoch ____ der Wahlen zum Berliner Abgeordnetenhaus am 10. März 1985 nicht in Frage, da die S-Bahn-Reaktivierung in der Öffentlichkeit auf großes Interesse stieß und zum Wahlkampfthema avancierte.",
   "answer": "angesichts",
   "options": [
    "zwecks",
@@ -8189,7 +8189,7 @@
   "topic": "nominalstil_genitivpraeposition",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Für seine Wahl sprachen einerseits, dass sich Kaiser Rudolf&nbsp;II. für ihn einsetzte, sein hohes Ansehen, das er sich erworben hatte, und dass er der gemäßigten katholischen Richtung ____ der Reformation angehörte.",
+  "sentence_gap": "Für seine Wahl sprachen einerseits, dass sich Kaiser Rudolf II. für ihn einsetzte, sein hohes Ansehen, das er sich erworben hatte, und dass er der gemäßigten katholischen Richtung ____ der Reformation angehörte.",
   "answer": "hinsichtlich",
   "options": [
    "trotz",

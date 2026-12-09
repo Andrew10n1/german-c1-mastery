@@ -225,7 +225,7 @@
   "topic": "funktionsverbgefuege",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Allerdings werden von Demetrios von Skepsis und von Ptolemon für das beginnende 2.&nbsp;Jahrhundert feste Gebäude an der Hyakinthischen Straße nach Amyklai erwähnt, die ebenfalls für die Lokalisation der Syssitien in Frage ____.",
+  "sentence_gap": "Allerdings werden von Demetrios von Skepsis und von Ptolemon für das beginnende 2. Jahrhundert feste Gebäude an der Hyakinthischen Straße nach Amyklai erwähnt, die ebenfalls für die Lokalisation der Syssitien in Frage ____.",
   "answer": "kommen",
   "options": [
    "bringen",
@@ -379,7 +379,7 @@
   "topic": "funktionsverbgefuege",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Am 1.&nbsp;Oktober 1941 änderte die Gemeinde ihren Namen von Meienberg in Sins, um den Bedeutungszuwachs dieses Ortsteils zum Ausdruck zu ____.",
+  "sentence_gap": "Am 1. Oktober 1941 änderte die Gemeinde ihren Namen von Meienberg in Sins, um den Bedeutungszuwachs dieses Ortsteils zum Ausdruck zu ____.",
   "answer": "bringen",
   "options": [
    "bringen",
@@ -2469,7 +2469,7 @@
   "topic": "funktionsverbgefuege",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Ihre Massen sind weniger als 75&nbsp;Jupitermassen und reichen daher nicht aus, um wie in den leichtesten Sternen, den Roten Zwergen, eine Wasserstofffusion in ihrem Inneren in Gang zu ____.",
+  "sentence_gap": "Ihre Massen sind weniger als 75 Jupitermassen und reichen daher nicht aus, um wie in den leichtesten Sternen, den Roten Zwergen, eine Wasserstofffusion in ihrem Inneren in Gang zu ____.",
   "answer": "setzen",
   "options": [
    "setzen",
@@ -4295,7 +4295,7 @@
   "topic": "funktionsverbgefuege",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Die Abkürzung v.&nbsp;u.&nbsp;Z. (vor unserer Zeitrechnung) dient der Jahreszählung mit Bezug auf die Geburt Christi, ohne den christlichen Bezug zum Ausdruck zu ____.",
+  "sentence_gap": "Die Abkürzung v. u. Z. (vor unserer Zeitrechnung) dient der Jahreszählung mit Bezug auf die Geburt Christi, ohne den christlichen Bezug zum Ausdruck zu ____.",
   "answer": "bringen",
   "options": [
    "halten",
@@ -4779,7 +4779,7 @@
   "topic": "funktionsverbgefuege",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "In Bestrebungen dürfen V-Leute keinen steuernden Einfluss ____ ( Abs.&nbsp;2 Satz 1 i.&nbsp;V.&nbsp;m.",
+  "sentence_gap": "In Bestrebungen dürfen V-Leute keinen steuernden Einfluss ____ ( Abs. 2 Satz 1 i. V. m.",
   "answer": "nehmen",
   "options": [
    "nehmen",
@@ -5109,7 +5109,7 @@
   "topic": "funktionsverbgefuege",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Im Vertrag verpflichtete sich Frankreich, Bernhard für die Dauer des Krieges 4&nbsp;Millionen Livres jährliche Subsidiengelder zur Finanzierung eines Heeres zur Verfügung zu ____.",
+  "sentence_gap": "Im Vertrag verpflichtete sich Frankreich, Bernhard für die Dauer des Krieges 4 Millionen Livres jährliche Subsidiengelder zur Finanzierung eines Heeres zur Verfügung zu ____.",
   "answer": "stellen",
   "options": [
    "stellen",
@@ -5285,7 +5285,7 @@
   "topic": "funktionsverbgefuege",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Diese elektrische Leistung konnte das Kernkraftwerk für etwa 11&nbsp;Monate eines Kalenderjahres konstant zur Verfügung ____, wenn es störungs- und unfallfrei läuft.",
+  "sentence_gap": "Diese elektrische Leistung konnte das Kernkraftwerk für etwa 11 Monate eines Kalenderjahres konstant zur Verfügung ____, wenn es störungs- und unfallfrei läuft.",
   "answer": "stellen",
   "options": [
    "nehmen",
@@ -5505,7 +5505,7 @@
   "topic": "funktionsverbgefuege",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Im Bereich der sogenannten Analytischen Philosophie wurden einerseits Argumente vorgebracht, die theologische Grundannahmen und Vorgehensweisen in Frage ____, wie z.&nbsp;B. von John Leslie Mackie.",
+  "sentence_gap": "Im Bereich der sogenannten Analytischen Philosophie wurden einerseits Argumente vorgebracht, die theologische Grundannahmen und Vorgehensweisen in Frage ____, wie z. B. von John Leslie Mackie.",
   "answer": "stellen",
   "options": [
    "stellen",

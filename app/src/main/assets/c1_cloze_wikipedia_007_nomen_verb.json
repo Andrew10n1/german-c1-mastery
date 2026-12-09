@@ -401,7 +401,7 @@
   "topic": "funktionsverbgefuege",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Die Kombination mit einem Wohnhaus diente u.&nbsp;a. dem Zweck, dem Pastor eine Dienstwohnung zur Verfügung zu ____ und mit der Vermietung der anderen Wohnungen die Finanzierung und Unterhaltung des Gebäudes abzusichern.",
+  "sentence_gap": "Die Kombination mit einem Wohnhaus diente u. a. dem Zweck, dem Pastor eine Dienstwohnung zur Verfügung zu ____ und mit der Vermietung der anderen Wohnungen die Finanzierung und Unterhaltung des Gebäudes abzusichern.",
   "answer": "stellen",
   "options": [
    "treffen",
@@ -1677,7 +1677,7 @@
   "topic": "funktionsverbgefuege",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Dann ist der Dritte zwar nicht schutzwürdig in seinem Vertrauen auf die Vertretungsmacht, er handelt allerdings gerade nicht kollusiv, sodass Sittenwidrigkeit im Sinne von  Abs.&nbsp;1 und  BGB nicht in Betracht ____.",
+  "sentence_gap": "Dann ist der Dritte zwar nicht schutzwürdig in seinem Vertrauen auf die Vertretungsmacht, er handelt allerdings gerade nicht kollusiv, sodass Sittenwidrigkeit im Sinne von  Abs. 1 und  BGB nicht in Betracht ____.",
   "answer": "kommen",
   "options": [
    "setzen",
@@ -2997,7 +2997,7 @@
   "topic": "funktionsverbgefuege",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Eine Person konnte sich auf die Rüttelplatte stellen und durch Münzeinwurf von typisch 1&nbsp;Schilling die Vibrationsbewegung in Gang ____.",
+  "sentence_gap": "Eine Person konnte sich auf die Rüttelplatte stellen und durch Münzeinwurf von typisch 1 Schilling die Vibrationsbewegung in Gang ____.",
   "answer": "setzen",
   "options": [
    "setzen",
@@ -3767,7 +3767,7 @@
   "topic": "funktionsverbgefuege",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Nach seinem zweiten Feldzug gegen Wales bewegte Eduard&nbsp;I. die Mönche 1283, das Klostergelände für Bau der Burg Conwy Castle und der Stadt Conwy zur Verfügung zu ____.",
+  "sentence_gap": "Nach seinem zweiten Feldzug gegen Wales bewegte Eduard I. die Mönche 1283, das Klostergelände für Bau der Burg Conwy Castle und der Stadt Conwy zur Verfügung zu ____.",
   "answer": "stellen",
   "options": [
    "bringen",
@@ -4031,7 +4031,7 @@
   "topic": "funktionsverbgefuege",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Auf 386-Systemen kann DOS die freien Teile des für Systemzwecke reservierten oberen Speicherbereichs (384&nbsp;KiB UMA) in freie „“ (UMBs) aufteilen und Programmen zur Verfügung ____.",
+  "sentence_gap": "Auf 386-Systemen kann DOS die freien Teile des für Systemzwecke reservierten oberen Speicherbereichs (384 KiB UMA) in freie „“ (UMBs) aufteilen und Programmen zur Verfügung ____.",
   "answer": "stellen",
   "options": [
    "nehmen",
@@ -4713,7 +4713,7 @@
   "topic": "funktionsverbgefuege",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Während bei hohen Taupunkttemperaturen eine Messung typischerweise nur wenige Sekunden dauert, kann bei Spurenfeuchte (z.&nbsp;B. bei sehr niedriger Taupunkttemperatur) eine Messung länger als eine Stunde in Anspruch ____.",
+  "sentence_gap": "Während bei hohen Taupunkttemperaturen eine Messung typischerweise nur wenige Sekunden dauert, kann bei Spurenfeuchte (z. B. bei sehr niedriger Taupunkttemperatur) eine Messung länger als eine Stunde in Anspruch ____.",
   "answer": "nehmen",
   "options": [
    "ziehen",
@@ -4779,7 +4779,7 @@
   "topic": "funktionsverbgefuege",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Jahrhundert hinein wohnhaft gewesene Türmer tatsächlich städtischerseits u.&nbsp;a. die Aufgabe hatte, durch (Tuben-)Signale mahnend-warnend auf den von seiner Turmwohnung aus gut einsehbaren auf der Donau vonstattengehenden Schiffsverkehr Einfluss zu ____).",
+  "sentence_gap": "Jahrhundert hinein wohnhaft gewesene Türmer tatsächlich städtischerseits u. a. die Aufgabe hatte, durch (Tuben-)Signale mahnend-warnend auf den von seiner Turmwohnung aus gut einsehbaren auf der Donau vonstattengehenden Schiffsverkehr Einfluss zu ____).",
   "answer": "nehmen",
   "options": [
    "nehmen",
@@ -5307,7 +5307,7 @@
   "topic": "funktionsverbgefuege",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Im Streit über den Inhalt wünschte König Ludwig&nbsp;I. im April&nbsp;1831, dass Cotta als Verleger von Wirth Abstand ____ solle; Das Blatt habe in alter Ausrichtung zu erscheinen.",
+  "sentence_gap": "Im Streit über den Inhalt wünschte König Ludwig I. im April 1831, dass Cotta als Verleger von Wirth Abstand ____ solle; Das Blatt habe in alter Ausrichtung zu erscheinen.",
   "answer": "nehmen",
   "options": [
    "gehen",
@@ -6627,7 +6627,7 @@
   "topic": "funktionsverbgefuege",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "So war Lübeck an die Berlin-Hamburger Bahn angeschlossen, Züge nach Hamburg mussten aber den rund 32&nbsp;Kilometer längeren Weg über Büchen in Kauf ____.",
+  "sentence_gap": "So war Lübeck an die Berlin-Hamburger Bahn angeschlossen, Züge nach Hamburg mussten aber den rund 32 Kilometer längeren Weg über Büchen in Kauf ____.",
   "answer": "nehmen",
   "options": [
    "geben",
@@ -6649,7 +6649,7 @@
   "topic": "funktionsverbgefuege",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Des Weiteren wurden&nbsp;– wie bei der benachbarten Britischen Botschaft&nbsp;– versenkbare Betonpoller rund um das Gebäude errichtet, um Fahrzeuge auf Abstand zum Gebäude zu ____.",
+  "sentence_gap": "Des Weiteren wurden – wie bei der benachbarten Britischen Botschaft – versenkbare Betonpoller rund um das Gebäude errichtet, um Fahrzeuge auf Abstand zum Gebäude zu ____.",
   "answer": "halten",
   "options": [
    "leisten",
@@ -6891,7 +6891,7 @@
   "topic": "funktionsverbgefuege",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Juli 1914 beschloss das Kuratorium der Stiftung, die Nervenheilanstalt Rosenhügel (92&nbsp;Betten) und das ebenfalls in Besitz der Stiftung befindliche Maria-Theresien-Schlössel (66 Betten) dem Kriegsministerium der Donaumonarchie zur Verfügung zu ____.",
+  "sentence_gap": "Juli 1914 beschloss das Kuratorium der Stiftung, die Nervenheilanstalt Rosenhügel (92 Betten) und das ebenfalls in Besitz der Stiftung befindliche Maria-Theresien-Schlössel (66 Betten) dem Kriegsministerium der Donaumonarchie zur Verfügung zu ____.",
   "answer": "stellen",
   "options": [
    "stellen",
@@ -7463,7 +7463,7 @@
   "topic": "funktionsverbgefuege",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Nachdem Scott ihn trotz Wilsons Fürsprache zunächst abgelehnt hatte, erklärte sich Cherry-Garrard bereit, der Expedition auch ohne Gegenleistung £&nbsp;1000 (heute rund £&nbsp;) zur Verfügung zu ____.",
+  "sentence_gap": "Nachdem Scott ihn trotz Wilsons Fürsprache zunächst abgelehnt hatte, erklärte sich Cherry-Garrard bereit, der Expedition auch ohne Gegenleistung £ 1000 (heute rund £ ) zur Verfügung zu ____.",
   "answer": "stellen",
   "options": [
    "nehmen",

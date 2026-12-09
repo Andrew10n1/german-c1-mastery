@@ -1369,7 +1369,7 @@
   "topic": "partizipialattribut",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Da viele Lungenentzündungen und Entzündungen des Arteriensystems z.&nbsp;B. ohne heftige Symptome verlaufen, ist es meistens nur nach genaueren Sekretuntersuchungen möglich, eine ____ Therapie zu finden.",
+  "sentence_gap": "Da viele Lungenentzündungen und Entzündungen des Arteriensystems z. B. ohne heftige Symptome verlaufen, ist es meistens nur nach genaueren Sekretuntersuchungen möglich, eine ____ Therapie zu finden.",
   "answer": "passende",
   "options": [
    "passende",
@@ -1721,7 +1721,7 @@
   "topic": "partizipialattribut",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "In der ____ Schlacht von Bonsaso vernichteten am 21.&nbsp;Februar 1824 seine Truppen die Armee der Fanti und Briten, die sich ihnen entgegengestellt hatte.",
+  "sentence_gap": "In der ____ Schlacht von Bonsaso vernichteten am 21. Februar 1824 seine Truppen die Armee der Fanti und Briten, die sich ihnen entgegengestellt hatte.",
   "answer": "entscheidenden",
   "options": [
    "abnehmenden",
@@ -1941,7 +1941,7 @@
   "topic": "partizipialattribut",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Im weiteren Sinn handelt es sich um in etwa gleiche Krankheitszeichen, d.&nbsp;h. um ein ____ Muster an Auffälligkeiten, um eine Symptomatologie bestehend aus jeweils mehreren Symptomen wie etwa einer charakteristischen Symptomentrias.",
+  "sentence_gap": "Im weiteren Sinn handelt es sich um in etwa gleiche Krankheitszeichen, d. h. um ein ____ Muster an Auffälligkeiten, um eine Symptomatologie bestehend aus jeweils mehreren Symptomen wie etwa einer charakteristischen Symptomentrias.",
   "answer": "gleichbleibendes",
   "options": [
    "furchteinflößendes",
@@ -2029,7 +2029,7 @@
   "topic": "partizipialattribut",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Nach dem ____ Zeugnis der Chronisten, u.&nbsp;a. von Heinrich von Huntingdon, war Adelheid, über deren frühe Ausbildung nichts bekannt ist, eine außerordentlich schöne Frau.",
+  "sentence_gap": "Nach dem ____ Zeugnis der Chronisten, u. a. von Heinrich von Huntingdon, war Adelheid, über deren frühe Ausbildung nichts bekannt ist, eine außerordentlich schöne Frau.",
   "answer": "übereinstimmenden",
   "options": [
    "vorherrschenden",
@@ -2645,7 +2645,7 @@
   "topic": "partizipialattribut",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Wird zu einem Ausübungszeitpunkt nicht ausgeübt, d.&nbsp;h. nicht der Basiswert gewählt, so verbleibt ein Ausübungsrecht für die ____ Ausübungszeitpunkte.",
+  "sentence_gap": "Wird zu einem Ausübungszeitpunkt nicht ausgeübt, d. h. nicht der Basiswert gewählt, so verbleibt ein Ausübungsrecht für die ____ Ausübungszeitpunkte.",
   "answer": "folgenden",
   "options": [
    "angehenden",
@@ -2843,7 +2843,7 @@
   "topic": "partizipialattribut",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Eltern-Kind-Pass bezeichnet in Österreich eine Gesundheitsvorsorgemaßnahme, die ____ Eltern und ihr Kind bis in das Alter von etwa 5&nbsp;Jahren begleitet.",
+  "sentence_gap": "Eltern-Kind-Pass bezeichnet in Österreich eine Gesundheitsvorsorgemaßnahme, die ____ Eltern und ihr Kind bis in das Alter von etwa 5 Jahren begleitet.",
   "answer": "werdende",
   "options": [
    "verteidigende",
@@ -3107,7 +3107,7 @@
   "topic": "partizipialattribut",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Nach  Abs.&nbsp;2 ZPO sind (für beide Parteien) als Beweismittel bezüglich der Echtheit oder Unechtheit einer Urkunde (Urkundenbeweis) sowie bezüglich anderer als der ____ Tatsachen nur Urkunden und Parteivernehmung zulässig.",
+  "sentence_gap": "Nach  Abs. 2 ZPO sind (für beide Parteien) als Beweismittel bezüglich der Echtheit oder Unechtheit einer Urkunde (Urkundenbeweis) sowie bezüglich anderer als der ____ Tatsachen nur Urkunden und Parteivernehmung zulässig.",
   "answer": "anspruchsbegründenden",
   "options": [
    "anspruchsbegründenden",
@@ -3613,7 +3613,7 @@
   "topic": "partizipialattribut",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Im heutigen Sprachgebrauch der Branche wird allerdings –&nbsp;nicht ganz korrekt&nbsp;– mit Buchhandel nur der ____ Buchhandel bezeichnet (Zwischen- und Sortimentsbuchhandel), während der Verlagsbuchhandel nur als Verlag tituliert wird.",
+  "sentence_gap": "Im heutigen Sprachgebrauch der Branche wird allerdings – nicht ganz korrekt – mit Buchhandel nur der ____ Buchhandel bezeichnet (Zwischen- und Sortimentsbuchhandel), während der Verlagsbuchhandel nur als Verlag tituliert wird.",
   "answer": "verbreitende",
   "options": [
    "konkurrierende",
@@ -3767,7 +3767,7 @@
   "topic": "partizipialattribut",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Durch vertragliche Gestaltung lässt sich diese ____ Teilbarkeit aufbrechen, so z.&nbsp;B. durch den gemeinschaftlichen Erwerb einer Immobilie in Form einer Personengesellschaft oder als Gesamtschuldner oder die Aufteilung in Eigentumswohnungen.",
+  "sentence_gap": "Durch vertragliche Gestaltung lässt sich diese ____ Teilbarkeit aufbrechen, so z. B. durch den gemeinschaftlichen Erwerb einer Immobilie in Form einer Personengesellschaft oder als Gesamtschuldner oder die Aufteilung in Eigentumswohnungen.",
   "answer": "fehlende",
   "options": [
    "dringende",
@@ -3965,7 +3965,7 @@
   "topic": "partizipialattribut",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Ende des 18.&nbsp;Jahrhunderts gehörte dieses Gebiet zum ungarischen Komitat Máramaros und es gab im etwa 70&nbsp;km südlich gelegenen Solotvina eine ____ Salzgewinnung.",
+  "sentence_gap": "Ende des 18. Jahrhunderts gehörte dieses Gebiet zum ungarischen Komitat Máramaros und es gab im etwa 70 km südlich gelegenen Solotvina eine ____ Salzgewinnung.",
   "answer": "florierende",
   "options": [
    "florierende",
@@ -4581,7 +4581,7 @@
   "topic": "partizipialattribut",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Militärisch werden Schleppziele (ursprünglich Banner, die von Geschossen durchschlagen wurden, später z.&nbsp;B. auch Radargeräte zur Entfernungsmessung der ____ Geschosse) zur Zieldarstellung von Schleppflugzeugen gezogen.",
+  "sentence_gap": "Militärisch werden Schleppziele (ursprünglich Banner, die von Geschossen durchschlagen wurden, später z. B. auch Radargeräte zur Entfernungsmessung der ____ Geschosse) zur Zieldarstellung von Schleppflugzeugen gezogen.",
   "answer": "passierenden",
   "options": [
    "vergleichenden",
@@ -4889,7 +4889,7 @@
   "topic": "partizipialattribut",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Zu Beginn des 15.&nbsp;Jahrhunderts fanden noch gelegentlich Häresieprozesse statt, etwa 1467 in Wien gegen Stephan von Basel, ein ____ Mitglied der Böhmischen Brüder.",
+  "sentence_gap": "Zu Beginn des 15. Jahrhunderts fanden noch gelegentlich Häresieprozesse statt, etwa 1467 in Wien gegen Stephan von Basel, ein ____ Mitglied der Böhmischen Brüder.",
   "answer": "bedeutendes",
   "options": [
    "bedeutendes",
@@ -5571,7 +5571,7 @@
   "topic": "partizipialattribut",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Im 18.&nbsp;Jahrhundert trug das Dorf den Namen Clausdorf, dieser änderte sich aber in den ____ Jahrhunderten zu Klawsdorf vom pruzzischen Namen Clawke oder Klawke.",
+  "sentence_gap": "Im 18. Jahrhundert trug das Dorf den Namen Clausdorf, dieser änderte sich aber in den ____ Jahrhunderten zu Klawsdorf vom pruzzischen Namen Clawke oder Klawke.",
   "answer": "folgenden",
   "options": [
    "weitreichenden",
@@ -5637,7 +5637,7 @@
   "topic": "partizipialattribut",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Konkurrierende Welt-Spezialisten können die ____ Sinnwelt stützen und darauf sogar Monopole bilden, z.&nbsp;B. die Kirchen.",
+  "sentence_gap": "Konkurrierende Welt-Spezialisten können die ____ Sinnwelt stützen und darauf sogar Monopole bilden, z. B. die Kirchen.",
   "answer": "bestehende",
   "options": [
    "vorliegende",
@@ -5681,7 +5681,7 @@
   "topic": "partizipialattribut",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Michael geweiht. 1799&nbsp;kaufte die Hospital-Stiftung erneut einen ____ Acker zur Erweiterung des Friedhofs.",
+  "sentence_gap": "Michael geweiht. 1799 kaufte die Hospital-Stiftung erneut einen ____ Acker zur Erweiterung des Friedhofs.",
   "answer": "angrenzenden",
   "options": [
    "eingehenden",
@@ -6275,7 +6275,7 @@
   "topic": "partizipialattribut",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Folgende Einwohnerzahlen beziehen sich auf den 31.&nbsp;Dezember des ____ Jahres mit Gebietsstand Januar 2007:",
+  "sentence_gap": "Folgende Einwohnerzahlen beziehen sich auf den 31. Dezember des ____ Jahres mit Gebietsstand Januar 2007:",
   "answer": "voranstehenden",
   "options": [
    "verfassungsgebenden",
@@ -7089,7 +7089,7 @@
   "topic": "partizipialattribut",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Die SBB verlangten von der Industrie die Erfüllung des ____ Pflichtenheftes: Auf einer Steigung von 10&nbsp;‰ müssen bei 35&nbsp;km/h Güterzüge von 1’400&nbsp;t gezogen werden können.",
+  "sentence_gap": "Die SBB verlangten von der Industrie die Erfüllung des ____ Pflichtenheftes: Auf einer Steigung von 10 ‰ müssen bei 35 km/h Güterzüge von 1’400 t gezogen werden können.",
   "answer": "nachfolgenden",
   "options": [
    "darstellenden",
@@ -7441,7 +7441,7 @@
   "topic": "partizipialattribut",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Am 9.&nbsp;August 2005 erschien der Patch für die PC-Version, der unter anderem die Aufgabe hat, die „Hot Coffee“-Mod zu deaktivieren und den ____ Programm-Code komplett aus dem Spiel zu entfernen.",
+  "sentence_gap": "Am 9. August 2005 erschien der Patch für die PC-Version, der unter anderem die Aufgabe hat, die „Hot Coffee“-Mod zu deaktivieren und den ____ Programm-Code komplett aus dem Spiel zu entfernen.",
   "answer": "entsprechenden",
   "options": [
    "glänzenden",
@@ -8563,7 +8563,7 @@
   "topic": "partizipialattribut",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Duris (; * um 330 v.&nbsp;Chr. auf Sizilien) war ein antiker griechischer Geschichtsschreiber und Schriftsteller des ____ Hellenismus.",
+  "sentence_gap": "Duris (; * um 330 v. Chr. auf Sizilien) war ein antiker griechischer Geschichtsschreiber und Schriftsteller des ____ Hellenismus.",
   "answer": "beginnenden",
   "options": [
    "entstehenden",
@@ -8585,7 +8585,7 @@
   "topic": "partizipialattribut",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Wegen des ____ Dachs ist der Luftwiderstand höher, was die Höchstgeschwindigkeit um 10&nbsp;km/h verringert, die Beschleunigung auf 100&nbsp;km/h dauert 0,25&nbsp;Sekunden länger.",
+  "sentence_gap": "Wegen des ____ Dachs ist der Luftwiderstand höher, was die Höchstgeschwindigkeit um 10 km/h verringert, die Beschleunigung auf 100 km/h dauert 0,25 Sekunden länger.",
   "answer": "fehlenden",
   "options": [
    "herausragenden",

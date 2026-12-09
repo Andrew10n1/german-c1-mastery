@@ -5571,7 +5571,7 @@
   "topic": "umgangssprache_wort",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "____ oder Sterne&nbsp;– Wer möchte das wissen?",
+  "sentence_gap": "____ oder Sterne – Wer möchte das wissen?",
   "answer": "Glühwürmchen",
   "options": [
    "Glühwürmchen",
@@ -10999,7 +10999,7 @@
   "topic": "umgangssprache_wort",
   "type": "cloze_mc",
   "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Angebot: Kaffee ____ für 2,90&nbsp;€",
+  "sentence_gap": "Angebot: Kaffee ____ für 2,90 €",
   "answer": "satt",
   "options": [
    "witzig",
