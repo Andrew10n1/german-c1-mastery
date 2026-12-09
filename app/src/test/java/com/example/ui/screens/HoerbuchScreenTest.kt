@@ -117,9 +117,9 @@ class HoerbuchScreenTest {
 
     @Test fun speedChoiceSurvivesTogglingTheText() {
         show(lib, clipId = "c1")
-        compose.onNodeWithTag("hoerbuch_speed_0_9").performClick()
+        compose.onNodeWithTag("hoerbuch_speed_1_25").performClick()
         compose.onNodeWithTag("hoerbuch_text_toggle").performClick()
-        compose.onNodeWithTag("hoerbuch_speed_0_9").assertIsSelected()
+        compose.onNodeWithTag("hoerbuch_speed_1_25").assertIsSelected()
     }
 
     @Test fun libraryRowsShowReaderAndLengthAndSummariseTheWork() {

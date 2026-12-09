@@ -82,7 +82,13 @@ internal fun AudioTransportBar(
     onToggleLoop: () -> Unit,
     onSpeedIndex: (Int) -> Unit,
     modifier: Modifier = Modifier,
-    tagPrefix: String = "hoerbuch"
+    tagPrefix: String = "hoerbuch",
+    /** False when the recording has no real sentence timings: loop and sentence jumps show disabled plus a reason. */
+    sentencesAvailable: Boolean = true,
+    /** Total plays per looped sentence; 0 = until switched off. Shown (with [onLoopRepeats]) while [looping]. */
+    loopRepeats: Int = 0,
+    loopPass: Int = 0,
+    onLoopRepeats: ((Int) -> Unit)? = null
 ) {
     var dragging by remember { mutableStateOf(false) }
     var dragFraction by remember { mutableFloatStateOf(0f) }
@@ -117,7 +123,7 @@ internal fun AudioTransportBar(
         }
 
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-            TransportIconButton(Icons.Rounded.SkipPrevious, "Vorheriger Satz", "${tagPrefix}_prev_sentence", enabled, onPreviousSentence)
+            TransportIconButton(Icons.Rounded.SkipPrevious, "Vorheriger Satz", "${tagPrefix}_prev_sentence", enabled && sentencesAvailable, onPreviousSentence)
             TransportIconButton(Icons.Rounded.Replay5, "5 Sekunden zurück", "${tagPrefix}_back5", enabled) { onSkip(-AudioTransportLogic.SKIP_MS) }
             Box(Modifier.alpha(if (enabled) 1f else 0.45f)) {
                 GlowDisc(
@@ -126,13 +132,21 @@ internal fun AudioTransportBar(
                 )
             }
             TransportIconButton(Icons.Rounded.Forward5, "5 Sekunden vor", "${tagPrefix}_fwd5", enabled) { onSkip(AudioTransportLogic.SKIP_MS) }
-            TransportIconButton(Icons.Rounded.SkipNext, "Nächster Satz", "${tagPrefix}_next_sentence", enabled, onNextSentence)
+            TransportIconButton(Icons.Rounded.SkipNext, "Nächster Satz", "${tagPrefix}_next_sentence", enabled && sentencesAvailable, onNextSentence)
         }
 
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             SpeedChips(speedIndex, onSpeedIndex, tagPrefix, Modifier.weight(1f))
             Spacer(Modifier.width(8.dp))
-            LoopToggle(looping, enabled, onToggleLoop, tagPrefix)
+            LoopToggle(looping, enabled && sentencesAvailable, onToggleLoop, tagPrefix)
+        }
+        if (!sentencesAvailable) {
+            Text(
+                "Satz-Schleife und Satzsprung nicht verfügbar: für diese Aufnahme gibt es keine Satzzeiten.",
+                style = clockStyle, color = Color.White.copy(alpha = 0.7f), modifier = Modifier.testTag("${tagPrefix}_loop_unavailable")
+            )
+        } else if (looping && onLoopRepeats != null) {
+            LoopRepeatChips(loopRepeats, loopPass, onLoopRepeats, tagPrefix)
         }
     }
 }
@@ -199,6 +213,45 @@ private fun LoopToggle(looping: Boolean, enabled: Boolean, onToggle: () -> Unit,
             contentDescription = null,
             tint = if (looping) AccentText else Color.White.copy(alpha = if (enabled) 0.85f else 0.35f),
             modifier = Modifier.size(24.dp)
+        )
+    }
+}
+
+/** "Wiederholen: ∞ 2× 3× 5×" radio group plus the current pass; shown only while the sentence loop is on. */
+@Composable
+private fun LoopRepeatChips(repeats: Int, pass: Int, onRepeats: (Int) -> Unit, tagPrefix: String) {
+    val shape = RoundedCornerShape(12.dp)
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(
+            "Wiederholen", style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal, fontSize = 13.sp),
+            color = Color.White.copy(alpha = 0.7f)
+        )
+        Row(Modifier.weight(1f).selectableGroup().testTag("${tagPrefix}_loop_count"), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            com.example.ui.components.SentenceLoopController.ALLOWED_LIMITS.forEach { n ->
+                val selected = n == repeats
+                Box(
+                    Modifier.weight(1f).heightIn(min = 48.dp).clip(shape)
+                        .background(if (selected) Immersive.Violet.copy(alpha = 0.16f) else Immersive.Surface2)
+                        .border(1.dp, if (selected) Immersive.Violet else Color.White.copy(alpha = 0.14f), shape)
+                        .selectable(selected = selected, role = Role.RadioButton, onClick = { onRepeats(n) })
+                        .semantics { contentDescription = "Wiederholungen: ${com.example.ui.components.SentenceLoopController.limitSpoken(n)}" }
+                        .testTag("${tagPrefix}_loop_count_${if (n == 0) "inf" else n.toString()}"),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        com.example.ui.components.SentenceLoopController.limitLabel(n),
+                        style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 14.sp),
+                        color = if (selected) AccentText else Color.White.copy(alpha = 0.85f)
+                    )
+                }
+            }
+        }
+    }
+    if (pass > 0) {
+        Text(
+            com.example.ui.components.SentenceLoopController.passLabel(pass, repeats),
+            style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal, fontSize = 13.sp),
+            color = AccentText, modifier = Modifier.testTag("${tagPrefix}_loop_pass")
         )
     }
 }

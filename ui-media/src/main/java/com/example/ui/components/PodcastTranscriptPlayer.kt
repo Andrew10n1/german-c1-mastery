@@ -666,13 +666,17 @@ fun PodcastPlayerCard(
     val loopSegments = remember(readyTranscript?.transcript, durationMs) {
         readyTranscript?.let { SentenceLooper.segments(it.transcript.cues, durationMs.toLong()) } ?: emptyList()
     }
-    var sentenceLoopOn by rememberSaveable(episodeAudioUrl) { mutableStateOf(false) }
-    var loopLockedIndex by remember(episodeAudioUrl) { mutableIntStateOf(-1) }
+    // The shared controller owns lock, pass count and the N-times limit; these states mirror it for Compose.
+    val loopController = remember(episodeAudioUrl) { SentenceLoopController { ms -> audioController.seekToMs(ms.toInt()) } }
+    var sentenceLoopOn by remember(episodeAudioUrl) { mutableStateOf(false) }
+    var loopPass by remember(episodeAudioUrl) { mutableIntStateOf(0) }
+    var loopRepeats by remember(episodeAudioUrl) { mutableIntStateOf(SentenceLoopController.UNLIMITED) }
+    fun syncLoop() { sentenceLoopOn = loopController.enabled; loopPass = loopController.pass; loopRepeats = loopController.repeatLimit }
+    LaunchedEffect(loopSegments) { loopController.setSegments(loopSegments); syncLoop() }
     LaunchedEffect(sentenceLoopOn, isActive, isPlaying, positionMs, loopSegments) {
         if (!sentenceLoopOn || !isActive || !isPlaying || loopSegments.isEmpty()) return@LaunchedEffect
-        val decision = SentenceLooper.decide(loopSegments, loopLockedIndex, positionMs.toLong())
-        loopLockedIndex = decision.lockedIndex
-        decision.seekToMs?.let { audioController.seekToMs(it.toInt()) }
+        loopController.tick(positionMs.toLong())
+        syncLoop()
     }
 
     // The workflow section grows well past a phone viewport. In bounded
@@ -1059,12 +1063,10 @@ fun PodcastPlayerCard(
                                 text = "Vorheriger Satz",
                                 onClick = {
                                     if (seekEnabled) {
-                                        val i = SentenceLooper.previousIndex(loopSegments, positionMs.toLong())
-                                        loopSegments.getOrNull(i)?.let { seg ->
-                                            segmentLoopEndMs = -1
-                                            loopLockedIndex = i
-                                            audioController.seekToMs(seg.startMs.toInt())
-                                            onSeekRequested?.invoke(seg.startMs.toInt())
+                                        segmentLoopEndMs = -1
+                                        loopController.previous(positionMs.toLong())?.let { start ->
+                                            syncLoop()
+                                            onSeekRequested?.invoke(start.toInt())
                                         }
                                     }
                                 },
@@ -1075,12 +1077,10 @@ fun PodcastPlayerCard(
                                 text = "Nächster Satz",
                                 onClick = {
                                     if (seekEnabled) {
-                                        val i = SentenceLooper.nextIndex(loopSegments, positionMs.toLong())
-                                        loopSegments.getOrNull(i)?.let { seg ->
-                                            segmentLoopEndMs = -1
-                                            loopLockedIndex = i
-                                            audioController.seekToMs(seg.startMs.toInt())
-                                            onSeekRequested?.invoke(seg.startMs.toInt())
+                                        segmentLoopEndMs = -1
+                                        loopController.next(positionMs.toLong())?.let { start ->
+                                            syncLoop()
+                                            onSeekRequested?.invoke(start.toInt())
                                         }
                                     }
                                 },
@@ -1090,14 +1090,31 @@ fun PodcastPlayerCard(
                             com.example.ui.ds.DsButton(
                                 text = if (sentenceLoopOn) "Satz wiederholen · an" else "Satz wiederholen",
                                 onClick = {
-                                    sentenceLoopOn = !sentenceLoopOn
-                                    if (sentenceLoopOn) {
+                                    if (loopController.enabled) loopController.disable()
+                                    else {
                                         segmentLoopEndMs = -1
-                                        loopLockedIndex = SentenceLooper.lockAt(loopSegments, positionMs.toLong())
+                                        loopController.enableAt(positionMs.toLong())
                                     }
+                                    syncLoop()
                                 },
                                 tone = if (sentenceLoopOn) com.example.ui.ds.DsButtonTone.Primary else com.example.ui.ds.DsButtonTone.Secondary,
                                 tag = "podcast_sentence_loop"
+                            )
+                            if (sentenceLoopOn) {
+                                com.example.ui.ds.DsButton(
+                                    text = "Wiederholungen: ${SentenceLoopController.limitLabel(loopRepeats)} · ${SentenceLoopController.passLabel(loopPass, loopRepeats)}",
+                                    onClick = { loopController.cycleRepeatLimit(); syncLoop() },
+                                    tone = com.example.ui.ds.DsButtonTone.Secondary,
+                                    tag = "podcast_sentence_repeats"
+                                )
+                            }
+                        } else if (showTranscript && readyTranscript != null) {
+                            // Honest disabled state: plain-text transcripts carry no sentence timings.
+                            Text(
+                                text = "Satz-Schleife nicht verfügbar: dieses Transkript hat keine Satzzeiten.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.7f),
+                                modifier = Modifier.testTag("podcast_sentence_unavailable")
                             )
                         }
                         com.example.ui.ds.DsButton(

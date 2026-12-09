@@ -52,7 +52,9 @@ import com.example.audio.rememberGermanSpeechRecognizerController
 import com.example.data.curriculum.HoerbuchLibrary
 import com.example.data.curriculum.HoerbuchLoader
 import com.example.data.settings.ContentPrefs
+import com.example.data.settings.PodcastSpeedPrefs
 import com.example.data.settings.contentDataStore
+import com.example.data.settings.podcastDataStore
 import com.example.domain.engine.ShadowingCue
 import com.example.domain.engine.ShadowingCueAttempt
 import com.example.domain.engine.ShadowingCueResult
@@ -148,6 +150,15 @@ fun HoerbuchShadowingScreen(
     val player = remember { HoerbuchPlayer(context) }
     var loadedClipId by remember { mutableStateOf<String?>(null) }
     DisposableEffect(Unit) { onDispose { player.release() } }
+    // Same persisted speed as the other audio players; applied once, unless the learner already picked one.
+    var speedTouched by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        val saved = PodcastSpeedPrefs.read(context.applicationContext.podcastDataStore)
+        if (!speedTouched) {
+            speedIndex = AudioTransportLogic.indexOfSpeed(saved)
+            player.setSpeed(AudioTransportLogic.speedAt(speedIndex))
+        }
+    }
     LaunchedEffect(Unit) {
         // Bug sweep 8 Dec 2026: a corrupt DataStore must degrade to "no consent yet", not crash.
         consent = try {
@@ -304,7 +315,12 @@ fun HoerbuchShadowingScreen(
                     // Live microphone level: fixed height so the layout does not jump when recording starts.
                     MicLevelMeter(speech.rmsLevel, speech.isListening)
                     ImmersiveButton("Vorbild anhören", { playModel(item) }, "hoerbuch_shadowing_model", primary = false, accent = ac, icon = Icons.Rounded.PlayArrow)
-                    SpeedChips(speedIndex, { speedIndex = it; player.setSpeed(AudioTransportLogic.speedAt(it)) }, "hoerbuch_shadowing")
+                    SpeedChips(speedIndex, {
+                        speedTouched = true
+                        speedIndex = it
+                        player.setSpeed(AudioTransportLogic.speedAt(it))
+                        scope.launch { PodcastSpeedPrefs.write(context.applicationContext.podcastDataStore, AudioTransportLogic.speedAt(it)) }
+                    }, "hoerbuch_shadowing")
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                         ImmersiveButton(
                             if (speech.isListening) "Aufnahme stoppen" else "Nachsprechen",

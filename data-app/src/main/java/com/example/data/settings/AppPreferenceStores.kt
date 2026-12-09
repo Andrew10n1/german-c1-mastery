@@ -275,7 +275,10 @@ object PodcastPlaybackPrefs {
             .joinToString("") { byte -> "%02x".format(byte) }
 }
 
-/** Podcast playback speed, one value per user (8 Dec 2026): chosen once, applied to every episode. */
+/**
+ * Playback speed, one value per user (8 Dec 2026): chosen once, applied to every episode. Since 9 Dec 2026 the
+ * Hörbuch, Nachsprechen and session players share this same value and step list.
+ */
 object PodcastSpeedPrefs {
     const val MIN = 0.75f
     const val MAX = 1.5f
@@ -286,6 +289,12 @@ object PodcastSpeedPrefs {
     fun sanitize(value: Float?): Float = when {
         value == null || value.isNaN() -> 1.0f
         else -> value.coerceIn(MIN, MAX)
+    }
+
+    /** "0,75×", "1×", "1,25×", "1,5×" (German decimal comma); the one label every audio player shows. */
+    fun label(speed: Float): String {
+        val whole = speed.toInt()
+        return (if (speed == whole.toFloat()) "$whole" else speed.toString().replace('.', ',')) + "×"
     }
 
     /** Next step in [STEPS] after [current], wrapping to the slowest; unknown values go to 1.0. */

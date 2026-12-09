@@ -14,24 +14,24 @@ class AudioTransportLogicTest {
     )
 
     @Test fun speedStepsAreTheOnesTheOwnerAsked() {
-        assertEquals(listOf(0.75f, 0.9f, 1.0f, 1.25f), AudioTransportLogic.SPEEDS)
+        assertEquals(listOf(0.75f, 1.0f, 1.25f, 1.5f), AudioTransportLogic.SPEEDS)
         assertEquals(1.0f, AudioTransportLogic.speedAt(AudioTransportLogic.DEFAULT_SPEED_INDEX), 0f)
     }
 
     @Test fun speedAtClampsTheIndex() {
         assertEquals(0.75f, AudioTransportLogic.speedAt(-3), 0f)
-        assertEquals(1.25f, AudioTransportLogic.speedAt(99), 0f)
+        assertEquals(1.5f, AudioTransportLogic.speedAt(99), 0f)
     }
 
     @Test fun indexOfSpeedPicksTheNearestStep() {
         assertEquals(0, AudioTransportLogic.indexOfSpeed(0.8f)) // the old "langsam" 0.8x lands on 0.75x
-        assertEquals(2, AudioTransportLogic.indexOfSpeed(1.0f))
+        assertEquals(1, AudioTransportLogic.indexOfSpeed(1.0f))
         assertEquals(3, AudioTransportLogic.indexOfSpeed(1.5f))
     }
 
     @Test fun speedLabelsUseTheGermanDecimalComma() {
         assertEquals("0,75×", AudioTransportLogic.speedLabel(0.75f))
-        assertEquals("0,9×", AudioTransportLogic.speedLabel(0.9f))
+        assertEquals("1,5×", AudioTransportLogic.speedLabel(1.5f))
         assertEquals("1×", AudioTransportLogic.speedLabel(1.0f))
         assertEquals("1,25×", AudioTransportLogic.speedLabel(1.25f))
     }

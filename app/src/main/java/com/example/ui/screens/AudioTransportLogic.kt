@@ -2,6 +2,7 @@ package com.example.ui.screens
 
 import com.example.data.curriculum.HoerbuchLoader
 import com.example.data.curriculum.HoerbuchSentence
+import com.example.data.settings.PodcastSpeedPrefs
 import kotlin.math.abs
 
 /** What the follow loop does when a sentence segment is playing. */
@@ -18,11 +19,12 @@ internal data class SegmentFraction(val start: Float, val end: Float)
  */
 internal object AudioTransportLogic {
     /**
-     * Speed steps. 1.25x is offered because MediaPlayer PlaybackParams (API 23+, minSdk is 24)
-     * accept it; speed is applied while playing by [HoerbuchPlayer].
+     * Speed steps, one list for every audio player (9 Dec 2026): the persisted [PodcastSpeedPrefs] steps, so a
+     * speed chosen in the podcast player, Hörbuch, Nachsprechen or the session player carries to the others.
+     * MediaPlayer PlaybackParams (API 23+, minSdk is 24) accept all of them.
      */
-    val SPEEDS: List<Float> = listOf(0.75f, 0.9f, 1.0f, 1.25f)
-    const val DEFAULT_SPEED_INDEX = 2
+    val SPEEDS: List<Float> = PodcastSpeedPrefs.STEPS
+    val DEFAULT_SPEED_INDEX = SPEEDS.indexOf(1.0f)
     const val SKIP_MS = 5_000L
 
     /** Within this time of a sentence start, "previous sentence" goes to the sentence before. */
@@ -41,12 +43,8 @@ internal object AudioTransportLogic {
         return best
     }
 
-    /** "0,75×", "0,9×", "1×", "1,25×" (German decimal comma, no locale dependency). */
-    fun speedLabel(speed: Float): String {
-        val whole = speed.toInt()
-        val text = if (speed == whole.toFloat()) "$whole" else speed.toString().replace('.', ',')
-        return "$text×"
-    }
+    /** "0,75×", "1×", "1,25×", "1,5×" (German decimal comma, no locale dependency). */
+    fun speedLabel(speed: Float): String = PodcastSpeedPrefs.label(speed)
 
     /** Spoken form for TalkBack: "normales Tempo" or "0,75-fach". */
     fun speedSpoken(speed: Float): String =

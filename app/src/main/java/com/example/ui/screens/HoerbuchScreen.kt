@@ -35,6 +35,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -61,6 +62,10 @@ import com.example.data.curriculum.HoerbuchClip
 import com.example.data.curriculum.HoerbuchLibrary
 import com.example.data.curriculum.HoerbuchLoader
 import com.example.data.curriculum.HoerbuchWork
+import com.example.data.settings.PodcastSpeedPrefs
+import com.example.data.settings.podcastDataStore
+import com.example.ui.components.LoopSegment
+import com.example.ui.components.SentenceLoopController
 import com.example.ui.components.SentenceTranslationUiState
 import com.example.ui.components.TappableGermanText
 import com.example.ui.components.WordLookupUiState
@@ -80,6 +85,7 @@ import com.example.ui.ds.daylightReading
 import com.example.ui.ds.daylightSerif
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
@@ -295,12 +301,29 @@ private fun HoerbuchPlayerView(
     var showText by rememberSaveable { mutableStateOf(false) }
     var speedIndex by rememberSaveable { mutableIntStateOf(AudioTransportLogic.DEFAULT_SPEED_INDEX) }
     var info by rememberSaveable { mutableStateOf(false) }
-    // Loop-current-sentence: while on, the sentence starting at loopStartMs restarts when it ends.
+    // Loop-current-sentence: the shared SentenceLoopController owns the state machine; these mirror it for Compose.
     var loopOn by remember { mutableStateOf(false) }
-    var loopStartMs by remember { mutableLongStateOf(-1L) }
+    var loopPass by remember { mutableIntStateOf(0) }
+    var loopRepeats by remember { mutableIntStateOf(SentenceLoopController.UNLIMITED) }
+    val scope = rememberCoroutineScope()
 
     val player = remember(clip.id) {
         HoerbuchPlayer(context, onCompleted = { }, onError = { })
+    }
+    val loop = remember(clip.id) {
+        SentenceLoopController { ms -> player.seekTo(ms); positionMs = ms }.also { c ->
+            c.setSegments(clip.sentences.mapIndexed { i, s -> LoopSegment(i, s.startMs, s.endMs) })
+        }
+    }
+    fun syncLoop() { loopOn = loop.enabled; loopPass = loop.pass; loopRepeats = loop.repeatLimit }
+    // One speed for every audio player: read the saved value once, unless the learner already picked one.
+    var speedTouched by remember { mutableStateOf(false) }
+    LaunchedEffect(clip.id) {
+        val saved = PodcastSpeedPrefs.read(context.podcastDataStore)
+        if (!speedTouched) {
+            speedIndex = AudioTransportLogic.indexOfSpeed(saved)
+            player.setSpeed(AudioTransportLogic.speedAt(speedIndex))
+        }
     }
     DisposableEffect(clip.id) {
         val ok = player.load("${HoerbuchLoader.DIR}/${clip.audioFile}")
@@ -324,14 +347,15 @@ private fun HoerbuchPlayerView(
     LaunchedEffect(playing, clip.id) {
         while (playing) {
             positionMs = player.positionMs()
-            val action = AudioTransportLogic.segmentAction(positionMs, player.segmentEndMs, loopOn && loopStartMs >= 0L)
-            if (action == SegmentAction.STOP) {
+            if (loop.enabled) {
+                loop.tick(positionMs)
+                syncLoop()
+            }
+            val action = AudioTransportLogic.segmentAction(positionMs, player.segmentEndMs, false)
+            if (action == SegmentAction.STOP && !loop.enabled) {
                 player.pause()
                 player.clearSegment()
                 playing = false
-            } else if (action == SegmentAction.RESTART) {
-                player.seekTo(loopStartMs)
-                positionMs = loopStartMs
             } else if (!player.isPlaying()) {
                 playing = false
                 if (positionMs >= durationMs - 400) positionMs = durationMs
@@ -345,7 +369,7 @@ private fun HoerbuchPlayerView(
         if (player.isPlaying()) {
             player.pause(); playing = false
         } else {
-            if (positionMs >= durationMs - 300) { player.seekTo(0L); positionMs = 0L; loopOn = false }
+            if (positionMs >= durationMs - 300) { player.seekTo(0L); positionMs = 0L; loop.disable(); syncLoop() }
             if (!loopOn) player.clearSegment()
             playing = player.play()
         }
@@ -355,9 +379,16 @@ private fun HoerbuchPlayerView(
     fun playSentence(i: Int) {
         if (failed) return
         val s = clip.sentences.getOrNull(i) ?: return
-        if (loopOn) loopStartMs = s.startMs
         positionMs = s.startMs
-        playing = player.playSegment(s.startMs, s.endMs)
+        if (loop.enabled) {
+            loop.enableAt(s.startMs) // re-lock to this sentence, pass count starts again
+            syncLoop()
+            player.clearSegment()
+            player.seekTo(s.startMs)
+            playing = player.play()
+        } else {
+            playing = player.playSegment(s.startMs, s.endMs)
+        }
     }
 
     fun jumpToSentence(i: Int) {
@@ -375,7 +406,7 @@ private fun HoerbuchPlayerView(
 
     fun seekTo(ms: Long) {
         if (failed) return
-        loopOn = false
+        loop.disable(); syncLoop()
         player.clearSegment()
         player.seekTo(ms)
         positionMs = ms
@@ -383,16 +414,17 @@ private fun HoerbuchPlayerView(
 
     fun toggleLoop() {
         if (failed) return
-        if (loopOn) {
-            loopOn = false
+        if (loop.enabled) {
+            loop.disable(); syncLoop()
             player.clearSegment() // keep playing on from here
         } else {
-            val idx = HoerbuchLoader.activeSentenceIndex(clip.sentences, positionMs).coerceAtLeast(0)
-            val s = clip.sentences.getOrNull(idx) ?: return
-            loopOn = true
-            loopStartMs = s.startMs
+            if (!loop.enableAt(positionMs)) return
+            syncLoop()
+            val s = loop.segments.getOrNull(loop.lockedIndex) ?: return
             positionMs = s.startMs
-            playing = player.playSegment(s.startMs, s.endMs)
+            player.clearSegment() // the controller restarts the sentence, the player must not stop at its end
+            player.seekTo(s.startMs)
+            playing = player.play()
         }
     }
 
@@ -482,7 +514,16 @@ private fun HoerbuchPlayerView(
             onPreviousSentence = { jumpToSentence(AudioTransportLogic.previousSentence(clip.sentences, positionMs)) },
             onNextSentence = { jumpToSentence(AudioTransportLogic.nextSentence(clip.sentences, positionMs)) },
             onToggleLoop = { toggleLoop() },
-            onSpeedIndex = { speedIndex = it; player.setSpeed(AudioTransportLogic.speedAt(it)) }
+            onSpeedIndex = {
+                speedTouched = true
+                speedIndex = it
+                player.setSpeed(AudioTransportLogic.speedAt(it))
+                scope.launch { PodcastSpeedPrefs.write(context.podcastDataStore, AudioTransportLogic.speedAt(it)) }
+            },
+            sentencesAvailable = clip.sentences.isNotEmpty(),
+            loopRepeats = loopRepeats,
+            loopPass = loopPass,
+            onLoopRepeats = { loop.setRepeatLimit(it); syncLoop() }
         )
         Spacer(Modifier.height(4.dp))
     }
