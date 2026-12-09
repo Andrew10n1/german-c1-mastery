@@ -95,6 +95,16 @@ VERB_ADVERB_DRAFTS = [
      "geflissentlich übersehen: absichtlich nicht beachten."),
     (4, "Verspätungen sollte man ___ vermeiden.", ["tunlichst", "tüchtig", "tätlich", "tauglich"], 0,
      "tunlichst vermeiden: unbedingt, nach Möglichkeit."),
+    (1, "Nach der Niederlage war die Mannschaft ___ enttäuscht.", ["sauer", "bitter", "süß", "salzig"], 1,
+     "bitter enttäuscht ist die feste Verbindung für sehr große Enttäuschung."),
+    (1, "Am Sonntagmorgen schlenderte das Paar ___ durch den Park.", ["heftig", "stolz", "gemütlich", "bitter"], 2,
+     "gemütlich schlendern beschreibt ein ruhiges, behagliches Gehen."),
+    (3, "Der Verein hat das Turnier wegen des Sturms ___ abgesagt.", ["tief", "kurzfristig", "voll", "heftig"], 1,
+     "kurzfristig absagen: auf sehr kurze Frist, kurz vor dem Termin."),
+    (4, "Der Patient hat den langen Eingriff ___ überstanden.", ["unbedacht", "unbeirrt", "unbeschadet", "unbeschwert"], 2,
+     "unbeschadet überstehen: ohne bleibenden Schaden durchstehen."),
+    (4, "Die bestellten Geräte wurden ___ geliefert.", ["formlos", "zeitlos", "planlos", "termingerecht"], 3,
+     "termingerecht liefern: zum vereinbarten Termin."),
 ]
 
 

@@ -2521,6 +2521,42 @@
    "explanationDe": "schwer verletzt ist die feste Verbindung für ernste Verletzungen."
   },
   {
+   "id": "plc-va-d15",
+   "pillar": "VERB_ADVERB",
+   "difficultyTier": 1,
+   "origin": "draft",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Nach der Niederlage war die Mannschaft ___ enttäuscht.",
+   "options": [
+    "sauer",
+    "bitter",
+    "süß",
+    "salzig"
+   ],
+   "correctIndex": 1,
+   "explanationDe": "bitter enttäuscht ist die feste Verbindung für sehr große Enttäuschung."
+  },
+  {
+   "id": "plc-va-d16",
+   "pillar": "VERB_ADVERB",
+   "difficultyTier": 1,
+   "origin": "draft",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Am Sonntagmorgen schlenderte das Paar ___ durch den Park.",
+   "options": [
+    "heftig",
+    "stolz",
+    "gemütlich",
+    "bitter"
+   ],
+   "correctIndex": 2,
+   "explanationDe": "gemütlich schlendern beschreibt ein ruhiges, behagliches Gehen."
+  },
+  {
    "id": "plc-va-1",
    "pillar": "VERB_ADVERB",
    "difficultyTier": 2,
@@ -2737,6 +2773,24 @@
    "explanationDe": "ausdrücklich hinweisen: deutlich und unmissverständlich."
   },
   {
+   "id": "plc-va-d17",
+   "pillar": "VERB_ADVERB",
+   "difficultyTier": 3,
+   "origin": "draft",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Der Verein hat das Turnier wegen des Sturms ___ abgesagt.",
+   "options": [
+    "tief",
+    "kurzfristig",
+    "voll",
+    "heftig"
+   ],
+   "correctIndex": 1,
+   "explanationDe": "kurzfristig absagen: auf sehr kurze Frist, kurz vor dem Termin."
+  },
+  {
    "id": "plc-va-d12",
    "pillar": "VERB_ADVERB",
    "difficultyTier": 4,
@@ -2789,6 +2843,42 @@
    ],
    "correctIndex": 0,
    "explanationDe": "tunlichst vermeiden: unbedingt, nach Möglichkeit."
+  },
+  {
+   "id": "plc-va-d18",
+   "pillar": "VERB_ADVERB",
+   "difficultyTier": 4,
+   "origin": "draft",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Der Patient hat den langen Eingriff ___ überstanden.",
+   "options": [
+    "unbedacht",
+    "unbeirrt",
+    "unbeschadet",
+    "unbeschwert"
+   ],
+   "correctIndex": 2,
+   "explanationDe": "unbeschadet überstehen: ohne bleibenden Schaden durchstehen."
+  },
+  {
+   "id": "plc-va-d19",
+   "pillar": "VERB_ADVERB",
+   "difficultyTier": 4,
+   "origin": "draft",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Die bestellten Geräte wurden ___ geliefert.",
+   "options": [
+    "formlos",
+    "zeitlos",
+    "planlos",
+    "termingerecht"
+   ],
+   "correctIndex": 3,
+   "explanationDe": "termingerecht liefern: zum vereinbarten Termin."
   },
   {
    "id": "pack_modalpartikeln_q01",
