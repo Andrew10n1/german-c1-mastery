@@ -97,5 +97,221 @@
   "goodSentences": 35,
   "sentences": 62,
   "clips": 2
+ },
+ {
+  "work": "kafka_strafkolonie",
+  "section": 1,
+  "status": "ok",
+  "asrWords": 10378,
+  "goodSentences": 498,
+  "sentences": 531,
+  "clips": 5
+ },
+ {
+  "work": "kafka_verwandlung",
+  "section": 1,
+  "status": "ok",
+  "asrWords": 6220,
+  "goodSentences": 274,
+  "sentences": 300,
+  "clips": 1
+ },
+ {
+  "work": "kafka_verwandlung",
+  "section": 2,
+  "status": "ok",
+  "asrWords": 6764,
+  "goodSentences": 181,
+  "sentences": 201,
+  "clips": 1
+ },
+ {
+  "work": "kafka_verwandlung",
+  "section": 3,
+  "status": "ok",
+  "asrWords": 6552,
+  "goodSentences": 233,
+  "sentences": 248,
+  "clips": 1
+ },
+ {
+  "work": "wassermann_deutscher_jude",
+  "section": 1,
+  "status": "ok",
+  "asrWords": 5830,
+  "goodSentences": 226,
+  "sentences": 256,
+  "clips": 2
+ },
+ {
+  "work": "wassermann_deutscher_jude",
+  "section": 3,
+  "status": "ok",
+  "asrWords": 5682,
+  "goodSentences": 232,
+  "sentences": 269,
+  "clips": 2
+ },
+ {
+  "work": "boelsche_wundern_tieren",
+  "section": 1,
+  "status": "ok",
+  "asrWords": 2357,
+  "goodSentences": 76,
+  "sentences": 110,
+  "clips": 1
+ },
+ {
+  "work": "boelsche_wundern_tieren",
+  "section": 3,
+  "status": "ok",
+  "asrWords": 2004,
+  "goodSentences": 71,
+  "sentences": 108,
+  "clips": 1
+ },
+ {
+  "work": "boelsche_wundern_tieren",
+  "section": 5,
+  "status": "ok",
+  "asrWords": 1908,
+  "goodSentences": 70,
+  "sentences": 100,
+  "clips": 1
+ },
+ {
+  "work": "storm_schimmelreiter",
+  "section": 1,
+  "status": "ok",
+  "asrWords": 6315,
+  "goodSentences": 227,
+  "sentences": 257,
+  "clips": 2
+ },
+ {
+  "work": "storm_schimmelreiter",
+  "section": 4,
+  "status": "ok",
+  "asrWords": 5906,
+  "goodSentences": 249,
+  "sentences": 306,
+  "clips": 2
+ },
+ {
+  "work": "droste_judenbuche",
+  "section": 1,
+  "status": "ok",
+  "asrWords": 3475,
+  "goodSentences": 169,
+  "sentences": 217,
+  "clips": 2
+ },
+ {
+  "work": "droste_judenbuche",
+  "section": 3,
+  "status": "ok",
+  "asrWords": 3826,
+  "goodSentences": 230,
+  "sentences": 269,
+  "clips": 2
+ },
+ {
+  "work": "musil_toerless",
+  "section": 2,
+  "status": "ok",
+  "asrWords": 7226,
+  "goodSentences": 453,
+  "sentences": 511,
+  "clips": 2
+ },
+ {
+  "work": "musil_toerless",
+  "section": 6,
+  "status": "ok",
+  "asrWords": 7283,
+  "goodSentences": 365,
+  "sentences": 405,
+  "clips": 2
+ },
+ {
+  "work": "nietzsche_goetzendaemmerung",
+  "section": 3,
+  "status": "ok",
+  "asrWords": 1698,
+  "goodSentences": 85,
+  "sentences": 174,
+  "clips": 2
+ },
+ {
+  "work": "nietzsche_goetzendaemmerung",
+  "section": 6,
+  "status": "ok",
+  "asrWords": 1650,
+  "goodSentences": 67,
+  "sentences": 117,
+  "clips": 2
+ },
+ {
+  "work": "rilke_malte",
+  "section": 1,
+  "status": "ok",
+  "asrWords": 1667,
+  "goodSentences": 112,
+  "sentences": 138,
+  "clips": 2
+ },
+ {
+  "work": "rilke_malte",
+  "section": 4,
+  "status": "ok",
+  "asrWords": 3132,
+  "goodSentences": 112,
+  "sentences": 147,
+  "clips": 2
+ },
+ {
+  "work": "goethe_werther",
+  "section": 1,
+  "status": "ok",
+  "asrWords": 4116,
+  "goodSentences": 146,
+  "sentences": 181,
+  "clips": 2
+ },
+ {
+  "work": "goethe_werther",
+  "section": 3,
+  "status": "ok",
+  "asrWords": 4251,
+  "goodSentences": 152,
+  "sentences": 203,
+  "clips": 2
+ },
+ {
+  "work": "fontane_unterm_birnbaum",
+  "section": 1,
+  "status": "ok",
+  "asrWords": 1879,
+  "goodSentences": 109,
+  "sentences": 136,
+  "clips": 1
+ },
+ {
+  "work": "fontane_unterm_birnbaum",
+  "section": 2,
+  "status": "ok",
+  "asrWords": 1549,
+  "goodSentences": 91,
+  "sentences": 143,
+  "clips": 1
+ },
+ {
+  "work": "fontane_unterm_birnbaum",
+  "section": 3,
+  "status": "ok",
+  "asrWords": 1936,
+  "goodSentences": 144,
+  "sentences": 193,
+  "clips": 1
  }
 ]

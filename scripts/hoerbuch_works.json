@@ -56,6 +56,228 @@
     2
    ],
    "maxClipsPerSection": 4
+  },
+  {
+   "id": "kafka_strafkolonie",
+   "title": "In der Strafkolonie",
+   "author": "Franz Kafka",
+   "year": 1919,
+   "register": "Erzählprosa / Parabel",
+   "librivoxBookId": "2570",
+   "librivoxUrl": "https://librivox.org/in-der-strafkolonie-by-franz-kafka/",
+   "archiveId": "in_der_strafkolonie_0810_librivox",
+   "gutenbergId": 25791,
+   "textSource": "https://www.gutenberg.org/ebooks/25791",
+   "note": "Erzählung in sachlich-kühler Kanzleiprosa; Hypotaxe, Fachvokabular der Apparatur.",
+   "sections": [
+    1
+   ],
+   "maxClipsPerSection": 5,
+   "licence": "LibriVox-Aufnahme gemeinfrei (CC0 / Public Domain Mark); Text gemeinfrei (Projekt Gutenberg)",
+   "cleanMarkup": true
+  },
+  {
+   "id": "kafka_verwandlung",
+   "title": "Die Verwandlung",
+   "author": "Franz Kafka",
+   "year": 1915,
+   "register": "Erzählprosa",
+   "librivoxBookId": "2689",
+   "librivoxUrl": "https://librivox.org/die-verwandlung-von-franz-kafka/",
+   "archiveId": "verwandlung_mw_0811_librivox",
+   "gutenbergId": 22367,
+   "textSource": "https://www.gutenberg.org/ebooks/22367",
+   "note": "Novelle; klare, lange Perioden, Konjunktiv und indirekte Rede.",
+   "sections": [
+    1,
+    2,
+    3
+   ],
+   "maxClipsPerSection": 1,
+   "licence": "LibriVox-Aufnahme gemeinfrei (CC0 / Public Domain Mark); Text gemeinfrei (Projekt Gutenberg)",
+   "cleanMarkup": true
+  },
+  {
+   "id": "wassermann_deutscher_jude",
+   "title": "Mein Weg als Deutscher und Jude",
+   "author": "Jakob Wassermann",
+   "year": 1921,
+   "register": "Essay / Autobiografie",
+   "librivoxBookId": "8321",
+   "librivoxUrl": "https://librivox.org/mein-weg-als-deutscher-und-jude-by-jakob-wassermann/",
+   "archiveId": "mein_weg_als_deutscher_und_jude_1312_librivox",
+   "gutenbergId": 17413,
+   "textSource": "https://www.gutenberg.org/ebooks/17413",
+   "note": "Essayistische Selbstreflexion; abstrakter, argumentativer Stil.",
+   "sections": [
+    1,
+    3
+   ],
+   "maxClipsPerSection": 2,
+   "licence": "LibriVox-Aufnahme gemeinfrei (CC0 / Public Domain Mark); Text gemeinfrei (Projekt Gutenberg)",
+   "cleanMarkup": true
+  },
+  {
+   "id": "boelsche_wundern_tieren",
+   "title": "Von Wundern und Tieren",
+   "author": "Wilhelm Bölsche",
+   "year": 1920,
+   "register": "Populärwissenschaft",
+   "librivoxBookId": "20110",
+   "librivoxUrl": "https://librivox.org/von-wundern-und-tieren-by-wilhelm-boelsche/",
+   "archiveId": "vonwundernundtieren_2404_librivox",
+   "gutenbergId": 55559,
+   "textSource": "https://www.gutenberg.org/ebooks/55559",
+   "note": "Naturwissenschaftliche Plauderei; erklärender, bildhafter Ton.",
+   "sections": [
+    1,
+    3,
+    5
+   ],
+   "maxClipsPerSection": 1,
+   "licence": "LibriVox-Aufnahme gemeinfrei (CC0 / Public Domain Mark); Text gemeinfrei (Projekt Gutenberg)",
+   "cleanMarkup": true
+  },
+  {
+   "id": "storm_schimmelreiter",
+   "title": "Der Schimmelreiter",
+   "author": "Theodor Storm",
+   "year": 1888,
+   "register": "Novelle",
+   "librivoxBookId": "173",
+   "librivoxUrl": "https://librivox.org/der-schimmelreiter-by-theodor-storm/",
+   "archiveId": "schimmelreiter_storm_librivox",
+   "gutenbergId": 74008,
+   "textSource": "https://www.gutenberg.org/ebooks/74008",
+   "note": "Rahmennovelle; Erzählerstimmen, regionaler Wortschatz.",
+   "sections": [
+    1,
+    4
+   ],
+   "maxClipsPerSection": 2,
+   "licence": "LibriVox-Aufnahme gemeinfrei (CC0 / Public Domain Mark); Text gemeinfrei (Projekt Gutenberg)",
+   "cleanMarkup": true
+  },
+  {
+   "id": "droste_judenbuche",
+   "title": "Die Judenbuche",
+   "author": "Annette von Droste-Hülshoff",
+   "year": 1842,
+   "register": "Novelle",
+   "librivoxBookId": "4188",
+   "librivoxUrl": "https://librivox.org/die-judenbuche-by-annette-von-droste-hulshoff/",
+   "archiveId": "judenbuche_1004_librivox",
+   "gutenbergId": 45798,
+   "textSource": "https://www.gutenberg.org/ebooks/45798",
+   "note": "Kriminalnovelle des 19. Jahrhunderts; dichte, altertümliche Syntax.",
+   "sections": [
+    1,
+    3
+   ],
+   "maxClipsPerSection": 2,
+   "licence": "LibriVox-Aufnahme gemeinfrei (CC0 / Public Domain Mark); Text gemeinfrei (Projekt Gutenberg)",
+   "cleanMarkup": true
+  },
+  {
+   "id": "musil_toerless",
+   "title": "Die Verwirrungen des Zöglings Törleß",
+   "author": "Robert Musil",
+   "year": 1906,
+   "register": "Erzählprosa / Psychologie",
+   "librivoxBookId": "10972",
+   "librivoxUrl": "https://librivox.org/die-verwirrungen-des-zoeglings-toerless-by-robert-musil/",
+   "archiveId": "verwirrungen_des_zoglings_toerless_1708_librivox",
+   "gutenbergId": 34717,
+   "textSource": "https://www.gutenberg.org/ebooks/34717",
+   "note": "Psychologisierende, essayistische Erzählprosa; abstrakter Wortschatz.",
+   "sections": [
+    2,
+    6
+   ],
+   "maxClipsPerSection": 2,
+   "licence": "LibriVox-Aufnahme gemeinfrei (CC0 / Public Domain Mark); Text gemeinfrei (Projekt Gutenberg)",
+   "cleanMarkup": true
+  },
+  {
+   "id": "nietzsche_goetzendaemmerung",
+   "title": "Götzen-Dämmerung",
+   "author": "Friedrich Nietzsche",
+   "year": 1889,
+   "register": "Philosophie / Aphorismus",
+   "librivoxBookId": "739",
+   "librivoxUrl": "https://librivox.org/gotzendammerung-by-friedrich-nietzsche/",
+   "archiveId": "goetzendaemmerung_ry_librivox",
+   "gutenbergId": 7203,
+   "textSource": "https://www.gutenberg.org/ebooks/7203",
+   "note": "Polemische Philosophie; zugespitzte Thesen, rhetorische Fragen.",
+   "sections": [
+    3,
+    6
+   ],
+   "maxClipsPerSection": 2,
+   "licence": "LibriVox-Aufnahme gemeinfrei (CC0 / Public Domain Mark); Text gemeinfrei (Projekt Gutenberg)",
+   "cleanMarkup": true
+  },
+  {
+   "id": "rilke_malte",
+   "title": "Die Aufzeichnungen des Malte Laurids Brigge",
+   "author": "Rainer Maria Rilke",
+   "year": 1910,
+   "register": "Lyrische Prosa",
+   "librivoxBookId": "3649",
+   "librivoxUrl": "https://librivox.org/die-aufzeichnungen-des-malte-laurids-brigge-by-rainer-maria-rilke/",
+   "archiveId": "malte_laurids_brigge_1006_librivox",
+   "gutenbergId": 2188,
+   "textSource": "https://www.gutenberg.org/ebooks/2188",
+   "note": "Tagebuchartige, bildreiche Prosa; Registerwechsel zwischen Beobachtung und Reflexion.",
+   "sections": [
+    1,
+    4
+   ],
+   "maxClipsPerSection": 2,
+   "licence": "LibriVox-Aufnahme gemeinfrei (CC0 / Public Domain Mark); Text gemeinfrei (Projekt Gutenberg)",
+   "cleanMarkup": true
+  },
+  {
+   "id": "goethe_werther",
+   "title": "Die Leiden des jungen Werther (1. Buch)",
+   "author": "Johann Wolfgang von Goethe",
+   "year": 1774,
+   "register": "Briefroman",
+   "librivoxBookId": "182",
+   "librivoxUrl": "https://librivox.org/die-leiden-des-jungen-werthers-by-johann-wolfgang-von-goethe/",
+   "archiveId": "leiden_werther_librivox",
+   "gutenbergId": 2407,
+   "textSource": "https://www.gutenberg.org/ebooks/2407",
+   "note": "Briefroman; emphatisch-subjektiver Ton des 18. Jahrhunderts.",
+   "sections": [
+    1,
+    3
+   ],
+   "maxClipsPerSection": 2,
+   "licence": "LibriVox-Aufnahme gemeinfrei (CC0 / Public Domain Mark); Text gemeinfrei (Projekt Gutenberg)",
+   "cleanMarkup": true
+  },
+  {
+   "id": "fontane_unterm_birnbaum",
+   "title": "Unterm Birnbaum",
+   "author": "Theodor Fontane",
+   "year": 1885,
+   "register": "Kriminalnovelle",
+   "librivoxBookId": "5256",
+   "librivoxUrl": "https://librivox.org/unterm-birnbaum-by-theodor-fontane/",
+   "archiveId": "unterm_birnbaum_1104_librivox",
+   "gutenbergId": 26686,
+   "textSource": "https://www.gutenberg.org/ebooks/26686",
+   "note": "Realistische Erzählprosa mit Dialog und Milieuwortschatz.",
+   "sections": [
+    1,
+    2,
+    3
+   ],
+   "maxClipsPerSection": 1,
+   "licence": "LibriVox-Aufnahme gemeinfrei (CC0 / Public Domain Mark); Text gemeinfrei (Projekt Gutenberg)",
+   "cleanMarkup": true
   }
  ]
 }
