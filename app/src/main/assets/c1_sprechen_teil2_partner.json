@@ -581,6 +581,296 @@
     }
    ],
    "authorship": "Aufgabe, Partnerrolle und Musterantworten geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "id": "s2_sp_11",
+   "topicDe": "Gemeinschaftsgarten im Wohnhaus",
+   "task": "Sprechen Aufgabe 2",
+   "format": "Gespräch zu zweit, ca. 6 Minuten: Vorschläge vergleichen, widersprechen, gemeinsame Entscheidung",
+   "prep_min": 0,
+   "situation": "Ihr Wohnhaus hat einen ungenutzten Streifen im Hof. Die Eigentümergemeinschaft erlaubt ein Gartenprojekt. Sie und ein Nachbar / eine Nachbarin sollen einen Vorschlag auswählen.",
+   "instruction": "Vergleichen Sie die verschiedenen Vorschläge und begründen Sie Ihren Standpunkt. Widersprechen Sie Ihrem Gesprächspartner / Ihrer Gesprächspartnerin, wenn Sie nicht einverstanden sind. Kommen Sie am Ende zu einer gemeinsamen Lösung.",
+   "options": [
+    "Gemüsebeete, die gemeinsam gepflegt werden",
+    "Eine Sitzecke mit Blumen und einer Bank",
+    "Eine Kräuterspirale, um die sich jede Partei selbst kümmert"
+   ],
+   "content_points": [
+    "Pflegeaufwand",
+    "Kosten",
+    "Nutzen für die Nachbarschaft"
+   ],
+   "turns": [
+    {
+     "n": 1,
+     "move": "Eigene Position nennen und begründen",
+     "partner": "Ich bin für die Gemüsebeete. Da hat man am Ende etwas davon, das man wirklich essen kann.",
+     "model": "Der Gedanke liegt mir auch, weil gemeinsames Gärtnern die Nachbarn am ehesten zusammenbringt. Ich frage mich nur, wer im Urlaub die Beete gießt."
+    },
+    {
+     "n": 2,
+     "move": "Einem Einwand widersprechen",
+     "partner": "Das Gießen kann man doch einfach im Treppenhaus ausschreiben, dann findet sich immer jemand.",
+     "model": "Da widerspreche ich Ihnen. Ein Aushang funktioniert zwei Wochen lang, aber im Hochsommer gehen die Beete ein, wenn niemand sich wirklich verantwortlich fühlt."
+    },
+    {
+     "n": 3,
+     "move": "Zwei Vorschläge vergleichen",
+     "partner": "Die Sitzecke mit der Bank braucht dagegen fast keine Pflege.",
+     "model": "Das stimmt, verglichen mit den Beeten ist die Sitzecke deutlich pflegeleichter. Dafür nutzt sie vor allem den Parteien im Erdgeschoss, während von den Beeten alle etwas hätten."
+    },
+    {
+     "n": 4,
+     "move": "Eine Rückfrage beantworten",
+     "partner": "Und was würde das alles kosten? Ich habe keine Zahl von der Hausverwaltung gehört.",
+     "model": "Soweit ich weiß, stellt die Eigentümergemeinschaft etwa dreihundert Euro bereit. Damit wären die Beete mit Erde und Anzucht gut machbar, für die Sitzecke mit einer soliden Bank würde es knapp."
+    },
+    {
+     "n": 5,
+     "move": "Teilweise zustimmen und eine Bedingung nennen",
+     "partner": "Dann eben die Kräuterspirale, bei der sich jede Partei selbst kümmert, und dazu eine kleine Bank?",
+     "model": "Damit wäre ich einverstanden, vorausgesetzt, die Bank bleibt im Budget und wir legen schriftlich fest, wer für die Spirale insgesamt zuständig ist."
+    },
+    {
+     "n": 6,
+     "move": "Die gemeinsame Entscheidung festhalten",
+     "partner": "Also Kräuterspirale plus Bank, und ich formuliere den Antrag an die Verwaltung?",
+     "model": "Genau so. Ich ergänze eine kurze Kostenaufstellung und eine Regel für die Pflege, dann kann die Versammlung direkt abstimmen."
+    }
+   ],
+   "authorship": "Aufgabe, Partnerrolle und Musterantworten geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "id": "s2_sp_12",
+   "topicDe": "Projektpräsentation im Seminar",
+   "task": "Sprechen Aufgabe 2",
+   "format": "Gespräch zu zweit, ca. 6 Minuten: Vorschläge vergleichen, widersprechen, gemeinsame Entscheidung",
+   "prep_min": 0,
+   "situation": "Sie und ein Kommilitone / eine Kommilitonin schließen ein Seminar mit einer gemeinsamen Präsentation ab. Der Dozent lässt Ihnen die Wahl der Form.",
+   "instruction": "Vergleichen Sie die verschiedenen Vorschläge und begründen Sie Ihren Standpunkt. Widersprechen Sie Ihrem Gesprächspartner / Ihrer Gesprächspartnerin, wenn Sie nicht einverstanden sind. Kommen Sie am Ende zu einer gemeinsamen Lösung.",
+   "options": [
+    "Ein klassischer Vortrag mit Folien",
+    "Eine Posterpräsentation in der Seminarhalle",
+    "Ein kurzes Video mit anschließender Diskussion"
+   ],
+   "content_points": [
+    "Zeitaufwand",
+    "Wirkung beim Publikum",
+    "Anforderungen des Dozenten"
+   ],
+   "turns": [
+    {
+     "n": 1,
+     "move": "Eigene Position nennen und begründen",
+     "partner": "Ich würde den klassischen Vortrag nehmen. Der ist sicher, und wir wissen beide, wie man Folien baut.",
+     "model": "Das ist solide gedacht, weil wir damit kein Risiko eingehen. Mir ist aber wichtig, dass unsere Umfrageergebnisse wirklich hängen bleiben, und da ist ein Vortrag oft zu trocken."
+    },
+    {
+     "n": 2,
+     "move": "Einem Einwand widersprechen",
+     "partner": "Trocken wird er nur, wenn man ihn schlecht macht. Wir können ja Diskussionsfragen einbauen.",
+     "model": "Da widerspreche ich Ihnen. Eine Frage am Ende rettet einen Vortrag nicht, wenn das Publikum vorher zwanzig Minuten nur zugehört hat."
+    },
+    {
+     "n": 3,
+     "move": "Zwei Vorschläge vergleichen",
+     "partner": "Das Video wäre dagegen frisch, aber wir haben beide noch nie eines geschnitten.",
+     "model": "Verglichen mit dem Vortrag wirkt das Video sicher lebendiger, aber ehrlich gesagt unterschätzen wir beide den Aufwand, während ein Poster unsere Ergebnisse auf einen Blick zeigt."
+    },
+    {
+     "n": 4,
+     "move": "Eine Rückfrage beantworten",
+     "partner": "Hat der Dozent eigentlich Vorgaben zur Länge? Ich habe dazu nichts gelesen.",
+     "model": "Nach meinem Stand verlangt er höchstens fünfzehn Minuten plus Diskussion. Das passt für alle drei Formen, nur beim Video müssten wir die Diskussion strikt führen."
+    },
+    {
+     "n": 5,
+     "move": "Teilweise zustimmen und eine Bedingung nennen",
+     "partner": "Dann vielleicht das Poster mit einer kurzen mündlichen Einführung?",
+     "model": "Dem stimme ich zu, wenn wir die Einführung auf drei Minuten begrenzen und die restliche Zeit wirklich für Fragen offen halten."
+    },
+    {
+     "n": 6,
+     "move": "Die gemeinsame Entscheidung festhalten",
+     "partner": "Also das Poster mit einer kurzen Einführung. Soll ich das Layout entwerfen?",
+     "model": "Sehr gern. Ich übernehme die Datenauswertung und schreibe unsere Kernbotschaften, damit das Poster nicht überladen wird."
+    }
+   ],
+   "authorship": "Aufgabe, Partnerrolle und Musterantworten geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "id": "s2_sp_13",
+   "topicDe": "Umweltaktion im Betrieb",
+   "task": "Sprechen Aufgabe 2",
+   "format": "Gespräch zu zweit, ca. 6 Minuten: Vorschläge vergleichen, widersprechen, gemeinsame Entscheidung",
+   "prep_min": 0,
+   "situation": "Ihre Firma möchte im nächsten Quartal eine Umweltaktion starten. Sie und eine Kollegin / ein Kollege sollen der Leitung einen Vorschlag machen.",
+   "instruction": "Vergleichen Sie die verschiedenen Vorschläge und begründen Sie Ihren Standpunkt. Widersprechen Sie Ihrem Gesprächspartner / Ihrer Gesprächspartnerin, wenn Sie nicht einverstanden sind. Kommen Sie am Ende zu einer gemeinsamen Lösung.",
+   "options": [
+    "Papier im Büro weitgehend abschaffen",
+    "Einmal im Monat einen Radfahrtag zur Arbeit",
+    "Einen vegetarischen Tag pro Woche in der Kantine"
+   ],
+   "content_points": [
+    "Akzeptanz im Team",
+    "Wirkung für das Klima",
+    "Umsetzung im Alltag"
+   ],
+   "turns": [
+    {
+     "n": 1,
+     "move": "Eigene Position nennen und begründen",
+     "partner": "Ich wäre für den Radfahrtag. Der ist sichtbar, und Bewegung tut sowieso allen gut.",
+     "model": "Die Sichtbarkeit ist ein starkes Argument, weil eine Aktion nur wirkt, wenn man sie bemerkt. Ich sehe nur bei Kolleginnen und Kollegen mit weitem Arbeitsweg ein Problem."
+    },
+    {
+     "n": 2,
+     "move": "Einem Einwand widersprechen",
+     "partner": "Wer weit weg wohnt, kann ja mit dem E-Bike kommen oder ganz aussetzen, das ist freiwillig.",
+     "model": "Da muss ich widersprechen. Sobald ein Teil der Belegschaft ausgeschlossen ist, fühlt sich die Aktion wie eine Belohnung für die Falschen an, und genau das schadet der Akzeptanz."
+    },
+    {
+     "n": 3,
+     "move": "Zwei Vorschläge vergleichen",
+     "partner": "Der vegetarische Kantinentag wäre dagegen für alle erreichbar, aber viele essen nun einmal gern Fleisch.",
+     "model": "Verglichen mit dem Radfahrtag schließt er niemanden aus, das stimmt. Dafür greift er stärker in persönliche Gewohnheiten ein, während papierloses Arbeiten eine reine Organisationsfrage ist."
+    },
+    {
+     "n": 4,
+     "move": "Eine Rückfrage beantworten",
+     "partner": "Was kostet die Umstellung auf papierlos denn ungefähr? Ich kenne unsere Druckerverträge nicht.",
+     "model": "Soweit ich weiß, laufen die Verträge ohnehin zum Quartalsende aus, und die Software dafür nutzen wir bereits. Die Kosten lägen also fast nur bei der Einarbeitung."
+    },
+    {
+     "n": 5,
+     "move": "Teilweise zustimmen und eine Bedingung nennen",
+     "partner": "Dann papierlos, aber mit einer Übergangszeit für die Abteilungen mit vielen Papierprozessen?",
+     "model": "Damit wäre ich einverstanden, vorausgesetzt, die Übergangszeit ist auf zwei Monate begrenzt und es gibt eine feste Ansprechperson für Fragen."
+    },
+    {
+     "n": 6,
+     "move": "Die gemeinsame Entscheidung festhalten",
+     "partner": "Also die Papierabschaffung mit Übergangsfrist. Ich stelle das der Leitung so vor?",
+     "model": "Ja, bitte. Ich ergänze zwei Zahlen zum bisherigen Papierverbrauch, damit die Wirkung der Aktion messbar bleibt."
+    }
+   ],
+   "authorship": "Aufgabe, Partnerrolle und Musterantworten geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "id": "s2_sp_14",
+   "topicDe": "Weihnachtsmarktstand des Vereins",
+   "task": "Sprechen Aufgabe 2",
+   "format": "Gespräch zu zweit, ca. 6 Minuten: Vorschläge vergleichen, widersprechen, gemeinsame Entscheidung",
+   "prep_min": 0,
+   "situation": "Ihr Verein bekommt kostenlos einen Stand auf dem Weihnachtsmarkt. Sie und ein Mitglied des Vorstands sollen das Angebot des Stands festlegen.",
+   "instruction": "Vergleichen Sie die verschiedenen Vorschläge und begründen Sie Ihren Standpunkt. Widersprechen Sie Ihrem Gesprächspartner / Ihrer Gesprächspartnerin, wenn Sie nicht einverstanden sind. Kommen Sie am Ende zu einer gemeinsamen Lösung.",
+   "options": [
+    "Glühwein und Waffeln verkaufen",
+    "Einen Bastelstand für Kinder anbieten",
+    "Eine Tombola mit Preisen aus der Region veranstalten"
+   ],
+   "content_points": [
+    "Einnahmen für die Vereinskasse",
+    "Aufwand für die Helfer",
+    "Ansehen des Vereins"
+   ],
+   "turns": [
+    {
+     "n": 1,
+     "move": "Eigene Position nennen und begründen",
+     "partner": "Ich sage ganz klar Glühwein und Waffeln. Damit verdient man auf dem Markt am meisten.",
+     "model": "Das Einnahmeargument überzeugt mich fast, weil unsere Kasse das wirklich nötig hat. Ich mache mir nur Sorgen wegen der Hygienevorschriften bei Essen und Alkohol."
+    },
+    {
+     "n": 2,
+     "move": "Einem Einwand widersprechen",
+     "partner": "Die Vorschriften kennt der Marktverein doch, und andere Stände schaffen das ja auch.",
+     "model": "Da widerspreche ich Ihnen. Andere Stände haben dafür geschultes Personal, und wir sind Laien. Ein einziger Verstoß würde dem Verein mehr schaden als der Erlös nützt."
+    },
+    {
+     "n": 3,
+     "move": "Zwei Vorschläge vergleichen",
+     "partner": "Die Tombola wäre unkompliziert, aber sie hängt davon ab, ob Geschäfte Preise spenden.",
+     "model": "Verglichen mit dem Verkaufsstand ist die Tombola tatsächlich risikoärmer, aber auch ungewisser, während der Bastelstand den Verein als familienfreundlich zeigt, ohne etwas zu verkaufen."
+    },
+    {
+     "n": 4,
+     "move": "Eine Rückfrage beantworten",
+     "partner": "Wie viele Helfer haben wir überhaupt an den vier Adventswochenenden? Ich kenne die aktuelle Liste nicht.",
+     "model": "Nach meinem Stand haben sich zwölf Personen gemeldet, also etwa drei pro Wochenende. Für einen Bastelstand reicht das, für Verkauf und Ausschank wäre es sehr knapp."
+    },
+    {
+     "n": 5,
+     "move": "Teilweise zustimmen und eine Bedingung nennen",
+     "partner": "Dann der Bastelstand, aber mit einer kleinen Tombola daneben, falls die Geschäfte mitspielen?",
+     "model": "Dem stimme ich zu, wenn die Tombola nur Zusatz bleibt und wir vorher schriftlich klären, wer die Preise einsammelt."
+    },
+    {
+     "n": 6,
+     "move": "Die gemeinsame Entscheidung festhalten",
+     "partner": "Also Bastelstand mit optionaler Tombola. Ich melde das dem Marktverein so?",
+     "model": "Ja, bitte. Ich schreibe den Helferinnen und Helfern gleich einen ersten Dienstplan, damit alle wissen, was auf sie zukommt."
+    }
+   ],
+   "authorship": "Aufgabe, Partnerrolle und Musterantworten geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "id": "s2_sp_15",
+   "topicDe": "Geteiltes Auto in der Nachbarschaft",
+   "task": "Sprechen Aufgabe 2",
+   "format": "Gespräch zu zweit, ca. 6 Minuten: Vorschläge vergleichen, widersprechen, gemeinsame Entscheidung",
+   "prep_min": 0,
+   "situation": "In Ihrer Straße überlegen mehrere Haushalte, sich ein Auto zu teilen. Sie und ein Nachbar / eine Nachbarin sollen die Organisation klären.",
+   "instruction": "Vergleichen Sie die verschiedenen Vorschläge und begründen Sie Ihren Standpunkt. Widersprechen Sie Ihrem Gesprächspartner / Ihrer Gesprächspartnerin, wenn Sie nicht einverstanden sind. Kommen Sie am Ende zu einer gemeinsamen Lösung.",
+   "options": [
+    "Ein gemeinsames Auto kaufen und selbst verwalten",
+    "Einem Carsharing-Anbieter aus der Stadt beitreten",
+    "Ein privates Auto gegen Geld mitnutzen"
+   ],
+   "content_points": [
+    "Kosten pro Haushalt",
+    "Verfügbarkeit",
+    "Verantwortung bei Schäden"
+   ],
+   "turns": [
+    {
+     "n": 1,
+     "move": "Eigene Position nennen und begründen",
+     "partner": "Ich bin für das eigene Auto. Dann gehört es uns, und wir zahlen nicht ewig Beiträge.",
+     "model": "Das Eigentumsargument verstehe ich, weil die Raten irgendwann enden. Ich sehe nur ein Risiko, wenn Reparaturen anfallen und keiner sich zuständig fühlt."
+    },
+    {
+     "n": 2,
+     "move": "Einem Einwand widersprechen",
+     "partner": "Reparaturen teilt man einfach durch die Zahl der Haushalte, das ist doch kein Problem.",
+     "model": "Da muss ich widersprechen. Sobald ein Schaden teurer wird, beginnt die Diskussion, wer ihn verursacht hat, und genau daran scheitern solche Projekte."
+    },
+    {
+     "n": 3,
+     "move": "Zwei Vorschläge vergleichen",
+     "partner": "Der Carsharing-Anbieter nimmt uns das alles ab, kostet aber jeden Monat.",
+     "model": "Verglichen mit dem eigenen Auto ist der Anbieter auf Dauer deutlich teurer, aber eben auch sorgenfrei, während die private Mitnutzung am günstigsten und zugleich am heikelsten wäre."
+    },
+    {
+     "n": 4,
+     "move": "Eine Rückfrage beantworten",
+     "partner": "Wie oft brauchen die Haushalte das Auto denn überhaupt? Ich habe keine echten Zahlen.",
+     "model": "Soweit ich es bei der letzten Umfrage in der Straße gehört habe, sind es pro Haushalt etwa zwei Fahrten pro Woche, meist am Wochenende. Die Nachfrage ist also gering, aber gebündelt."
+    },
+    {
+     "n": 5,
+     "move": "Teilweise zustimmen und eine Bedingung nennen",
+     "partner": "Dann der Anbieter, aber nur mit einem Basistarif, und wir prüfen nach einem halben Jahr die Nutzung?",
+     "model": "Damit wäre ich einverstanden, vorausgesetzt, die Kündigungsfrist ist kurz und wir legen vorher fest, wer die Buchungen verwaltet."
+    },
+    {
+     "n": 6,
+     "move": "Die gemeinsame Entscheidung festhalten",
+     "partner": "Also Carsharing im Basistarif mit Prüfung nach sechs Monaten. Ich bringe das so in die nächste Runde?",
+     "model": "Genau. Ich erstelle dazu eine kleine Übersicht der Kosten pro Haushalt, damit die Entscheidung für alle nachvollziehbar ist."
+    }
+   ],
+   "authorship": "Aufgabe, Partnerrolle und Musterantworten geschrieben von Instinct, nicht von Menschen geprüft"
   }
  ]
 }
