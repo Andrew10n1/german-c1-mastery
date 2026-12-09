@@ -239,3 +239,17 @@ Unverified:
 3. German quality of generated items is unreviewed: connector distractors (same syntax, other class) can still allow a second reading; preposition items test case government only (distractors are the other case); word-order accepts only the original order and uses 2-3 chunks (4 rejected on purpose).
 4. Journal mapping is an assumption: GRAMMAR -> CONNECTOR, CASE_ENDING/GENDER_ARTICLE -> PREPOSITION; wrong answers now journal under `exercise.mistakeCategory` (GRAMMAR / CASE_ENDING / WORD_ORDER / WORD_CHOICE) at the three MainActivity sites and in the session card.
 5. Kind selection is read once, asynchronously, before "Übungen starten"; whether it lands before a fast tap on a real device is unobserved.
+
+## 9 Dec 2026: Schwachstellen review queue (branch `claude/weak-spot-review`), UNVERIFIED list
+
+Built: `WeakSpotQueue.build(records, fsrsDue, now)` (domain-engine, pure): active journal records with >= 2 sightings, last seen within 30 days; score = occurrences x recency (7-day half-life) x FSRS factor
+(1 + 0.25 per lapse of a matching card, capped at +1, + 0.25 if a matching card is due); grouped by category, plain German reason ("3× in 10 Tagen: Kasus", plus "Karte 2× vergessen").
+`WeakSpotRound.build` pairs a spot with a rule-made exercise (`SessionExercisePicker`, kinds PREPOSITION/CONNECTOR/GAP) only if the real sentence contains the spot's correct or wrong form; otherwise a plain repeat of the journal pair.
+`SchwachstellenScreen` + route `schwachstellen`, one additive tile `fortschritt_tool_Schwachstellen` in Fortschritt > Werkzeuge (no existing tile or string changed). "Gemeistert" calls the new `ErrorJournalStore.markMastered` (applies `ErrorJournalEngine.markCorrect` x MASTERY_STREAK).
+Unverified:
+1. Robolectric/unit runs may not have completed (see report); run `:domain-engine:testDebugUnitTest --tests '*WeakSpotQueueTest'` and `:app:testDebugUnitTest --tests '*SchwachstellenScreenTest' --tests '*ErrorJournalStoreTest' --tests '*FortschrittWerkzeugeWiringTest'`.
+2. Emulator: screen never rendered on a device; rc_walk not run (it does not touch the new tile). Visual acceptance (hierarchy, spacing, Daylight chrome reuse via LaneHDaylightScreen) not inspected.
+3. FSRS link is an assumption: a saved-word card counts for a mistake only when its word/lemma equals (case-insensitive) the wrong/correct form or a word inside it. Pronunciation and other opaque card ids never match. The signal is therefore often absent.
+4. Targeted exercises are rare by design (real texts in `LiveTextPool` must contain the form); most steps are plain pair repeats. The pool is only filled after the warm-up, so a cold start has none.
+5. A correct pair pick calls `journalCorrectForm` (existing path), so three correct rounds retire a record; "Gemeistert" is an immediate manual override. Recency window (30 days) and weights are priors, not fitted.
+6. WORD_ORDER exercises are not rendered in this round (multiple choice only).
