@@ -92,7 +92,7 @@ fun OwnTextFeedbackScreen(
     onJournal: ((OwnTextMistake) -> Unit)? = null,
     cacheDir: java.io.File? = null,
 ) {
-    val activity = LocalContext.current as? ComponentActivity
+    val activity = androidx.activity.compose.LocalActivity.current as? ComponentActivity
     val vm: MainViewModel? = if (onJournal == null) activity?.let { viewModel(viewModelStoreOwner = it) } else null
     val scope = rememberCoroutineScope()
     val ac = SkillAccent.Schreiben

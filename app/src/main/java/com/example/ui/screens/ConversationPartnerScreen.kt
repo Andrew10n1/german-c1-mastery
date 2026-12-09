@@ -97,7 +97,7 @@ private val orchestratedBackend = PartnerBackend { prompt ->
  */
 @Composable
 fun ConversationPartnerRoute(onBack: () -> Unit, modifier: Modifier = Modifier) {
-    val activity = LocalContext.current as? ComponentActivity
+    val activity = androidx.activity.compose.LocalActivity.current as? ComponentActivity
     val vm: MainViewModel? = activity?.let { viewModel(viewModelStoreOwner = it) }
     ConversationPartnerScreen(
         onBack = onBack,
