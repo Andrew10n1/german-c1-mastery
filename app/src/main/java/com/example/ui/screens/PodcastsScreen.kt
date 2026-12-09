@@ -505,6 +505,8 @@ private fun PodcastDetail(
                 if (podcastCanOfferAsr(entry) && !showTranscript.value) {
                     TranscriptActionCard(entry, episode, asrAvailable, online, onStart = { showTranscript.request() })
                 }
+                // 9 Dec 2026: practice clips cut from the on-device transcript (empty state says to create one first).
+                if (podcastCanOfferAsr(entry)) PodcastClipsSection(episode, modifier = Modifier.testTag("podcast_clips_slot"))
             } else if (entry.isPlayableVideo) {
                 if (!online) {
                     OfflineNotice("Zum Abspielen brauchst du eine Internetverbindung.", tag = "podcast_detail_offline")
