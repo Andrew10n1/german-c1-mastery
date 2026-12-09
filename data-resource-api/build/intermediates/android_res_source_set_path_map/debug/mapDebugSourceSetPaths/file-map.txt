@@ -1,0 +1,8 @@
+com.example.data.resource.data-resource-api-pngs-0 /opt/feeds/data-resource-api/build/generated/res/pngs/debug
+com.example.data.resource.data-resource-api-updated_navigation_xml-1 /opt/feeds/data-resource-api/build/generated/updated_navigation_xml/debug
+com.example.data.resource.data-resource-api-mergeDebugResources-2 /opt/feeds/data-resource-api/build/intermediates/incremental/debug/mergeDebugResources/merged.dir
+com.example.data.resource.data-resource-api-mergeDebugResources-3 /opt/feeds/data-resource-api/build/intermediates/incremental/debug/mergeDebugResources/stripped.dir
+com.example.data.resource.data-resource-api-debug-4 /opt/feeds/data-resource-api/build/intermediates/merged_res/debug/mergeDebugResources
+com.example.data.resource.data-resource-api-debug-5 /opt/feeds/data-resource-api/build/intermediates/packaged_res/debug/packageDebugResources
+com.example.data.resource.data-resource-api-debug-6 /opt/feeds/data-resource-api/src/debug/res
+com.example.data.resource.data-resource-api-main-7 /opt/feeds/data-resource-api/src/main/res

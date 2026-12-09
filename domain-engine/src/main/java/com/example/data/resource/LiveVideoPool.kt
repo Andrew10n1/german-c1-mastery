@@ -51,10 +51,11 @@ object LiveVideoPool {
      * The day's video, or null. Offered only on days whose weekly focus includes LISTENING (Tuesday, Saturday), so a
      * session carries at most one real-media attachment and only where it serves the day's skill.
      */
-    fun attachmentFor(focusSkills: Set<C1SkillDomain>, rotation: Int): RealVideoAttachment? {
+    fun attachmentFor(focusSkills: Set<C1SkillDomain>, rotation: Int, interests: Set<String> = emptySet()): RealVideoAttachment? {
         if (C1SkillDomain.LISTENING !in focusSkills) return null
         val pool = items
         if (pool.isEmpty()) return null
-        return pool[Math.floorMod(rotation, pool.size)]
+        val preferred = InterestTopics.preferMatching(pool, interests, rotation) { InterestTopics.topicsOfText(it.title, it.sourceName) }
+        return preferred[Math.floorMod(rotation, preferred.size)]
     }
 }

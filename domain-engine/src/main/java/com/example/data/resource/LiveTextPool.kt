@@ -43,11 +43,15 @@ object LiveTextPool {
     }
 
     /** The day's text, or null. Deterministic for a given [epochDay] and pool, so rebuilding the plan keeps the same card. */
-    fun attachmentFor(epochDay: Long): RealTextAttachment? {
+    fun attachmentFor(epochDay: Long, interests: Set<String> = emptySet()): RealTextAttachment? {
         val pool = items
         if (pool.isEmpty()) return null
-        val n = minOf(TOP_FIT, pool.size)
-        return pool[Math.floorMod(epochDay, n.toLong()).toInt()]
+        // Without interests this is the old behaviour (the top-fit window). With interests the window is wider and
+        // the learner's topics win, except on variety days; level fit still orders inside the preferred group.
+        val window = if (interests.isEmpty()) pool else pool.take(TOP_FIT * 3)
+        val preferred = InterestTopics.preferMatching(window, interests, epochDay.toInt()) { InterestTopics.topicsOfText(it.title, it.sourceName, it.text) }
+        val n = minOf(TOP_FIT, preferred.size)
+        return preferred[Math.floorMod(epochDay, n.toLong()).toInt()]
     }
 
     /** Exercises of [text] through the [picker] seam, without items the learner flagged "Unklar", at most [max]. */

@@ -140,7 +140,8 @@
       "sourceTags": [
         "GENERAL_COLLOQUIAL"
       ],
-      "practiceTier": "CORE"
+      "practiceTier": "CORE",
+      "topics": []
     },
     {
       "id": "bpb-online-feed",
@@ -429,7 +430,8 @@
       "roleDe": "Geschichte als erzählte Reportage",
       "sessionUseDe": "Zehn Minuten hören, Zeitangaben und Ursachen notieren, das Ereignis nacherzählen.",
       "topics": [
-        "Kultur"
+        "Kultur",
+        "Geschichte"
       ]
     },
     {
@@ -449,7 +451,8 @@
       ],
       "accessNoteDe": "Öffentlich-rechtlich, kostenfrei; Abruf in der App am 30.11.2026 geprüft.",
       "roleDe": "Gespräch, Meinung, Humor",
-      "sessionUseDe": "Argumente beider Seiten sammeln und die eigene Position mündlich begründen."
+      "sessionUseDe": "Argumente beider Seiten sammeln und die eigene Position mündlich begründen.",
+      "topics": []
     },
     {
       "id": "swr2_wissen",
@@ -745,7 +748,8 @@
       "sessionUseDe": "Zuerst langsam hören, dann gegen die Originalmeldung prüfen und Wortschatz sichern.",
       "sourceTags": [
         "NATIVE_GERMAN"
-      ]
+      ],
+      "topics": []
     },
     {
       "id": "ldn",
@@ -768,7 +772,8 @@
         "NATIVE_GERMAN"
       ],
       "topics": [
-        "Gesellschaft"
+        "Gesellschaft",
+        "Politik"
       ]
     },
     {
@@ -791,7 +796,8 @@
         "NATIVE_GERMAN"
       ],
       "topics": [
-        "Technologie"
+        "Technologie",
+        "Politik"
       ]
     },
     {
@@ -813,7 +819,8 @@
       "sessionUseDe": "Meldungen hören, Kernaussagen notieren und einzelne Meldungen nachsprechen.",
       "sourceTags": [
         "NATIVE_GERMAN"
-      ]
+      ],
+      "topics": []
     },
     {
       "id": "zeitzeichen",
@@ -835,7 +842,8 @@
         "NATIVE_GERMAN"
       ],
       "topics": [
-        "Kultur"
+        "Kultur",
+        "Geschichte"
       ]
     },
     {
@@ -1053,7 +1061,8 @@
         "NATIVE_GERMAN"
       ],
       "topics": [
-        "Gesellschaft"
+        "Gesellschaft",
+        "Gesundheit"
       ]
     },
     {
@@ -1077,7 +1086,8 @@
         "NATIVE_GERMAN"
       ],
       "topics": [
-        "Kultur"
+        "Kultur",
+        "Geschichte"
       ]
     },
     {
@@ -1101,7 +1111,8 @@
         "NATIVE_GERMAN"
       ],
       "topics": [
-        "Gesellschaft"
+        "Gesellschaft",
+        "Politik"
       ]
     },
     {
@@ -1124,7 +1135,8 @@
         "NATIVE_GERMAN"
       ],
       "topics": [
-        "Kultur"
+        "Kultur",
+        "Geschichte"
       ]
     },
     {
@@ -1195,7 +1207,9 @@
       ],
       "topics": [
         "Gesellschaft",
-        "Kultur"
+        "Kultur",
+        "Geschichte",
+        "Politik"
       ]
     },
     {
@@ -1267,7 +1281,8 @@
       ],
       "topics": [
         "Kultur",
-        "Wirtschaft"
+        "Wirtschaft",
+        "Geschichte"
       ]
     },
     {
@@ -1337,7 +1352,8 @@
         "NATIVE_GERMAN"
       ],
       "topics": [
-        "Gesellschaft"
+        "Gesellschaft",
+        "Politik"
       ]
     },
     {
@@ -1361,7 +1377,8 @@
         "NATIVE_GERMAN"
       ],
       "topics": [
-        "Gesellschaft"
+        "Gesellschaft",
+        "Politik"
       ]
     },
     {
@@ -1456,7 +1473,8 @@
         "NATIVE_GERMAN"
       ],
       "topics": [
-        "Gesellschaft"
+        "Gesellschaft",
+        "Politik"
       ]
     },
     {
@@ -1479,7 +1497,8 @@
         "NATIVE_GERMAN"
       ],
       "topics": [
-        "Kultur"
+        "Kultur",
+        "Geschichte"
       ]
     },
     {
@@ -1603,7 +1622,8 @@
       ],
       "topics": [
         "Gesellschaft",
-        "Wissenschaft"
+        "Wissenschaft",
+        "Gesundheit"
       ]
     },
     {
@@ -1627,7 +1647,8 @@
         "NATIVE_GERMAN"
       ],
       "topics": [
-        "Gesellschaft"
+        "Gesellschaft",
+        "Politik"
       ]
     },
     {
@@ -1846,7 +1867,8 @@
         "NATIVE_GERMAN"
       ],
       "topics": [
-        "Kultur"
+        "Kultur",
+        "Geschichte"
       ]
     },
     {
@@ -1871,7 +1893,8 @@
       ],
       "topics": [
         "Gesellschaft",
-        "Kultur"
+        "Kultur",
+        "Politik"
       ]
     },
     {
@@ -1895,7 +1918,8 @@
         "NATIVE_GERMAN"
       ],
       "topics": [
-        "Gesellschaft"
+        "Gesellschaft",
+        "Politik"
       ]
     },
     {
@@ -1919,7 +1943,8 @@
         "NATIVE_GERMAN"
       ],
       "topics": [
-        "Gesellschaft"
+        "Gesellschaft",
+        "Politik"
       ]
     },
     {
@@ -1944,7 +1969,8 @@
       ],
       "topics": [
         "Gesellschaft",
-        "Wirtschaft"
+        "Wirtschaft",
+        "Politik"
       ]
     },
     {
@@ -1969,7 +1995,8 @@
       ],
       "topics": [
         "Gesellschaft",
-        "Wissenschaft"
+        "Wissenschaft",
+        "Politik"
       ]
     },
     {
@@ -2090,7 +2117,9 @@
       ],
       "topics": [
         "Gesellschaft",
-        "Wissenschaft"
+        "Wissenschaft",
+        "Politik",
+        "Gesundheit"
       ]
     },
     {
@@ -2190,7 +2219,8 @@
         "NATIVE_GERMAN"
       ],
       "topics": [
-        "Gesellschaft"
+        "Gesellschaft",
+        "Technologie"
       ]
     },
     {
@@ -2237,7 +2267,8 @@
       ],
       "topics": [
         "Gesellschaft",
-        "Kultur"
+        "Kultur",
+        "Politik"
       ]
     },
     {
@@ -2378,7 +2409,8 @@
         "NATIVE_GERMAN"
       ],
       "topics": [
-        "Gesellschaft"
+        "Gesellschaft",
+        "Politik"
       ]
     },
     {
@@ -2450,7 +2482,8 @@
         "NATIVE_GERMAN"
       ],
       "topics": [
-        "Gesellschaft"
+        "Gesellschaft",
+        "Politik"
       ]
     },
     {
@@ -2499,7 +2532,8 @@
         "NATIVE_GERMAN"
       ],
       "topics": [
-        "Gesellschaft"
+        "Gesellschaft",
+        "Politik"
       ]
     },
     {
@@ -2570,7 +2604,8 @@
         "NATIVE_GERMAN"
       ],
       "topics": [
-        "Gesellschaft"
+        "Gesellschaft",
+        "Politik"
       ]
     },
     {
@@ -2594,7 +2629,8 @@
         "NATIVE_GERMAN"
       ],
       "topics": [
-        "Gesellschaft"
+        "Gesellschaft",
+        "Politik"
       ]
     },
     {
@@ -2640,7 +2676,8 @@
         "NATIVE_GERMAN"
       ],
       "topics": [
-        "Gesellschaft"
+        "Gesellschaft",
+        "Politik"
       ]
     },
     {
@@ -2665,7 +2702,8 @@
         "NATIVE_GERMAN"
       ],
       "topics": [
-        "Gesellschaft"
+        "Gesellschaft",
+        "Politik"
       ]
     },
     {
@@ -2713,7 +2751,8 @@
         "NATIVE_GERMAN"
       ],
       "topics": [
-        "Gesellschaft"
+        "Gesellschaft",
+        "Politik"
       ]
     },
     {
@@ -2866,7 +2905,8 @@
         "NATIVE_GERMAN"
       ],
       "topics": [
-        "Gesellschaft"
+        "Gesellschaft",
+        "Gesundheit"
       ]
     },
     {
@@ -2890,7 +2930,8 @@
         "NATIVE_GERMAN"
       ],
       "topics": [
-        "Gesellschaft"
+        "Gesellschaft",
+        "Politik"
       ]
     },
     {
@@ -2915,7 +2956,8 @@
       ],
       "topics": [
         "Gesellschaft",
-        "Kultur"
+        "Kultur",
+        "Politik"
       ]
     },
     {
@@ -2985,7 +3027,8 @@
         "NATIVE_GERMAN"
       ],
       "topics": [
-        "Kultur"
+        "Kultur",
+        "Geschichte"
       ]
     },
     {
@@ -3010,7 +3053,8 @@
       ],
       "topics": [
         "Gesellschaft",
-        "Wissenschaft"
+        "Wissenschaft",
+        "Politik"
       ]
     },
     {
@@ -3083,7 +3127,8 @@
         "NATIVE_GERMAN"
       ],
       "topics": [
-        "Kultur"
+        "Kultur",
+        "Geschichte"
       ]
     },
     {
@@ -3230,7 +3275,8 @@
       ],
       "topics": [
         "Gesellschaft",
-        "Wissenschaft"
+        "Wissenschaft",
+        "Politik"
       ]
     },
     {
@@ -3300,7 +3346,8 @@
         "NATIVE_GERMAN"
       ],
       "topics": [
-        "Gesellschaft"
+        "Gesellschaft",
+        "Philosophie"
       ]
     },
     {
@@ -3418,7 +3465,8 @@
         "NATIVE_GERMAN"
       ],
       "topics": [
-        "Gesellschaft"
+        "Gesellschaft",
+        "Politik"
       ]
     },
     {
@@ -3467,7 +3515,8 @@
       ],
       "topics": [
         "Gesellschaft",
-        "Wissenschaft"
+        "Wissenschaft",
+        "Gesundheit"
       ]
     },
     {
@@ -3538,7 +3587,8 @@
       ],
       "topics": [
         "Gesellschaft",
-        "Wirtschaft"
+        "Wirtschaft",
+        "Politik"
       ]
     },
     {
@@ -3609,7 +3659,8 @@
         "NATIVE_GERMAN"
       ],
       "topics": [
-        "Gesellschaft"
+        "Gesellschaft",
+        "Politik"
       ]
     },
     {
@@ -3633,7 +3684,8 @@
         "NATIVE_GERMAN"
       ],
       "topics": [
-        "Gesellschaft"
+        "Gesellschaft",
+        "Gesundheit"
       ]
     },
     {
@@ -3920,6 +3972,561 @@
       ],
       "topics": [
         "Kultur"
+      ]
+    },
+    {
+      "id": "lib_ct_uplink",
+      "name": "c’t uplink – der IT-Podcast",
+      "feedUrl": "https://ct-uplink.podigee.io/feed/mp3",
+      "allowedHosts": [
+        "ct-uplink.podigee.io"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Magazin · c’t / heise",
+      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Technologie"
+      ]
+    },
+    {
+      "id": "lib_ki_update",
+      "name": "KI-Update – ein heise-Podcast",
+      "feedUrl": "https://kiupdate.podigee.io/feed/mp3",
+      "allowedHosts": [
+        "kiupdate.podigee.io"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Nachrichten · heise online",
+      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Technologie"
+      ]
+    },
+    {
+      "id": "lib_netzpolitik_off_on",
+      "name": "Off/On – der Podcast von netzpolitik.org",
+      "feedUrl": "https://netzpolitik.org/feed/podcast/off-on/",
+      "allowedHosts": [
+        "netzpolitik.org"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Magazin · netzpolitik.org",
+      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Technologie",
+        "Politik",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "lib_quarks_daily",
+      "name": "Quarks Daily",
+      "feedUrl": "https://www1.wdr.de/mediathek/audio/daily-quarks/daily-quarks-podcast-104.podcast",
+      "allowedHosts": [
+        "www1.wdr.de"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Wissen · WDR",
+      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Wissenschaft",
+        "Gesundheit"
+      ]
+    },
+    {
+      "id": "lib_dlf_hintergrund_umwelt",
+      "name": "Hintergrund Umwelt",
+      "feedUrl": "https://www.deutschlandfunk.de/umwelt-und-verbraucher-102.xml",
+      "allowedHosts": [
+        "deutschlandfunk.de",
+        "www.deutschlandfunk.de"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Hintergrund · Deutschlandfunk",
+      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Umwelt",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "lib_ard_klima_update",
+      "name": "ARD Klima Update",
+      "feedUrl": "https://www.ndr.de/nachrichten/info/podcast4696.xml",
+      "allowedHosts": [
+        "ndr.de",
+        "www.ndr.de"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Magazin · ARD / NDR Info",
+      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Umwelt"
+      ]
+    },
+    {
+      "id": "lib_mission_energiewende",
+      "name": "Mission Energiewende – Der Klima-Podcast",
+      "feedUrl": "https://feedpress.me/detektorfm_mission-energiewende",
+      "allowedHosts": [
+        "feedpress.me"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Magazin · detektor.fm",
+      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Umwelt",
+        "Wirtschaft",
+        "Technologie"
+      ]
+    },
+    {
+      "id": "lib_das_klima",
+      "name": "Das Klima",
+      "feedUrl": "https://dasklima.podigee.io/feed/mp3",
+      "allowedHosts": [
+        "dasklima.podigee.io"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Wissen · Freistetter & Frick",
+      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Umwelt",
+        "Wissenschaft"
+      ]
+    },
+    {
+      "id": "lib_sportschau_bundesliga_update",
+      "name": "Das Bundesliga Update",
+      "feedUrl": "https://www.sportschau.de/podcasts/sportschau-fussball-podcast/index~podcast.xml",
+      "allowedHosts": [
+        "sportschau.de",
+        "www.sportschau.de"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Sport · Sportschau",
+      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Sport"
+      ]
+    },
+    {
+      "id": "lib_wdr5_sport_inside",
+      "name": "Sport inside – Dein Deep Dive in den Sport",
+      "feedUrl": "https://www1.wdr.de/mediathek/audio/wdr5/sport-inside/sport-inside-168.podcast",
+      "allowedHosts": [
+        "www1.wdr.de"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Sport · WDR 5",
+      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Sport",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "lib_dlf_hintergrund_sport",
+      "name": "Hintergrund Sport",
+      "feedUrl": "https://www.deutschlandfunk.de/players-der-sportpodcast-104.xml",
+      "allowedHosts": [
+        "deutschlandfunk.de",
+        "www.deutschlandfunk.de"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Sport · Deutschlandfunk",
+      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Sport"
+      ]
+    },
+    {
+      "id": "lib_dlk_nachspiel",
+      "name": "Nachspiel – Das Sportmagazin",
+      "feedUrl": "https://www.deutschlandfunkkultur.de/nachspiel-das-sportmagazin-100.xml",
+      "allowedHosts": [
+        "deutschlandfunkkultur.de",
+        "www.deutschlandfunkkultur.de"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Sport · Deutschlandfunk Kultur",
+      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Sport"
+      ]
+    },
+    {
+      "id": "lib_br_pizza_pommes",
+      "name": "Pizza & Pommes",
+      "feedUrl": "https://feeds.br.de/pizza-pommes-mit-felix-neureuther-und-philipp-nagel/feed.xml",
+      "allowedHosts": [
+        "feeds.br.de"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Gespräch · Bayerischer Rundfunk",
+      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Sport",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "lib_sportschau_tourfunk",
+      "name": "Sportschau Tourfunk",
+      "feedUrl": "https://www.sportschau.de/podcasts/tourfunk/index~podcast.xml",
+      "allowedHosts": [
+        "sportschau.de",
+        "www.sportschau.de"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Sport · Sportschau",
+      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Sport"
+      ]
+    },
+    {
+      "id": "lib_handelsblatt_today",
+      "name": "Handelsblatt Today",
+      "feedUrl": "https://handelsblatt-today.podigee.io/feed/mp3",
+      "allowedHosts": [
+        "handelsblatt-today.podigee.io"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Wirtschaft · Handelsblatt",
+      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Wirtschaft"
+      ]
+    },
+    {
+      "id": "lib_handelsblatt_disrupt",
+      "name": "Handelsblatt Disrupt",
+      "feedUrl": "https://handelsblatt-digitaldisrupt.podigee.io/feed/mp3",
+      "allowedHosts": [
+        "handelsblatt-digitaldisrupt.podigee.io"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Wirtschaft · Handelsblatt",
+      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Wirtschaft",
+        "Technologie"
+      ]
+    },
+    {
+      "id": "lib_wdr5_europamagazin",
+      "name": "WDR 5 Europamagazin",
+      "feedUrl": "https://www1.wdr.de/mediathek/audio/wdr5/wdr5-europamagazin/europamagazin124.podcast",
+      "allowedHosts": [
+        "www1.wdr.de"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Magazin · WDR 5",
+      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Politik",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "lib_tagesschau_11km",
+      "name": "11KM: der tagesschau-Podcast",
+      "feedUrl": "https://www.tagesschau.de/multimedia/podcasts/11km/index~podcast.xml",
+      "allowedHosts": [
+        "tagesschau.de",
+        "www.tagesschau.de"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Hintergrund · tagesschau",
+      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Politik",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "lib_faz_podcast_fuer_deutschland",
+      "name": "F.A.Z. Podcast für Deutschland",
+      "feedUrl": "https://podcastfuerdeutschland.podigee.io/feed/mp3",
+      "allowedHosts": [
+        "podcastfuerdeutschland.podigee.io"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Nachrichten · Frankfurter Allgemeine Zeitung",
+      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Politik",
+        "Wirtschaft"
+      ]
+    },
+    {
+      "id": "lib_ndr_visite",
+      "name": "Visite – Das Gesundheitsmagazin",
+      "feedUrl": "https://www.ndr.de/podcast/podcast3044.xml",
+      "allowedHosts": [
+        "ndr.de",
+        "www.ndr.de"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Gesundheit · NDR",
+      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Gesundheit",
+        "Wissenschaft"
+      ]
+    },
+    {
+      "id": "lib_ndr_ernaehrungs_docs",
+      "name": "Die Ernährungs-Docs – Essen als Medizin",
+      "feedUrl": "https://www.ndr.de/fernsehen/sendungen/die-ernaehrungsdocs/audio-podcast/podcast5666.xml",
+      "allowedHosts": [
+        "ndr.de",
+        "www.ndr.de"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Gesundheit · NDR",
+      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Gesundheit",
+        "Wissenschaft"
+      ]
+    },
+    {
+      "id": "lib_br_radioreisen",
+      "name": "Radioreisen",
+      "feedUrl": "https://feeds.br.de/radioreisen/feed.xml",
+      "allowedHosts": [
+        "feeds.br.de"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Reise · Bayerischer Rundfunk",
+      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Reisen",
+        "Kultur"
+      ]
+    },
+    {
+      "id": "lib_mauerecho",
+      "name": "Mauerecho – Ost trifft West",
+      "feedUrl": "https://mauerecho.podigee.io/feed/mp3",
+      "allowedHosts": [
+        "mauerecho.podigee.io"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Geschichte · taz Panter Stiftung",
+      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Geschichte",
+        "Gesellschaft"
       ]
     }
   ],

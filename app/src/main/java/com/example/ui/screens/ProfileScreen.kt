@@ -91,15 +91,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 private val goalOptions = listOf(10, 15, 20, 25, 30, 45)
-private val interestTopics = listOf(
-    "Technologie",
-    "Wissenschaft",
-    "Gesellschaft",
-    "Wirtschaft",
-    "Kultur",
-    "Umwelt",
-    "Sport"
-)
+private val interestTopics = com.example.data.resource.InterestTopics.ALL
 
 /**
  * Profil — settings rebuilt on the shared design system (com.example.ui.ds).

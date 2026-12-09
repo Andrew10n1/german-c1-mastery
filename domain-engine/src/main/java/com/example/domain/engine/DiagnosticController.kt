@@ -1083,9 +1083,9 @@ class DiagnosticController(
             ),
             speakingPrompts = curriculum.getSpeakingPrompts(),
             realVideo = com.example.data.resource.LiveVideoPool.attachmentFor(
-                WeeklyRhythm.focusSkillsForEpochDay(todayEpochDay), todayEpochDay.toInt()
+                WeeklyRhythm.focusSkillsForEpochDay(todayEpochDay), todayEpochDay.toInt(), declaredInterestTopics
             ),
-            realText = com.example.data.resource.LiveTextPool.attachmentFor(todayEpochDay),
+            realText = com.example.data.resource.LiveTextPool.attachmentFor(todayEpochDay, declaredInterestTopics),
             skillGapBonuses = SkillGapPlanner.bonuses(skillEvidence, now),
             authenticLessonBeats = projectAuthenticLesson(
                 authenticLessons.firstOrNull { it.epochDay == todayEpochDay }, authenticLessonStages,
