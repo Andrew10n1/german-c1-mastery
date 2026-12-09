@@ -118,6 +118,22 @@
             </intent-filter>
         </activity-alias>
 
+        <!-- Share target (8 Dec 2026): text or a link shared from a browser or news app lands in Meine Quellen.
+             Not a launcher entry: MainActivity (singleTop) receives ACTION_SEND via onCreate/onNewIntent and
+             pre-fills the add field; nothing is added without a tap. -->
+        <activity-alias
+            android:name=".ShareToMeineQuellen"
+            android:enabled="true"
+            android:exported="true"
+            android:label="@string/share_to_meine_quellen"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity-alias>
+
         <service
             android:name=".audio.StreamingAsrService"
             android:exported="false"

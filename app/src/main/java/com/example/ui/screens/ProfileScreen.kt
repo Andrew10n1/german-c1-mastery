@@ -1257,6 +1257,7 @@ private fun SavedWordsCard(
                     color = palette.textSecondary
                 )
             }
+            WortschatzExportRow(savedWords)
         }
     }
 }

@@ -88,6 +88,9 @@ private fun addedOnDe(ms: Long): String = SimpleDateFormat("d.M.yyyy", Locale.GE
 @Composable
 internal fun MeineQuellenScreen(
     onBack: () -> Unit,
+    /** Text or link shared from another app (8 Dec 2026): pre-fills the input once, then [onInitialInputConsumed]. */
+    initialInput: String? = null,
+    onInitialInputConsumed: () -> Unit = {},
     wordLookupState: WordLookupUiState = WordLookupUiState.Idle,
     sentenceTranslationState: SentenceTranslationUiState? = null,
     onWordTapped: (word: String, sentence: String, sourceTitle: String) -> Unit = { _, _, _ -> },
@@ -114,6 +117,14 @@ internal fun MeineQuellenScreen(
     val ac = SkillAccent.Lesen
 
     LaunchedEffect(sourceStore) { items = withContext(Dispatchers.IO) { sourceStore.list() } }
+    LaunchedEffect(initialInput) {
+        if (initialInput != null) {
+            input = initialInput
+            selectedId = null
+            message = "Aus einer anderen App geteilt. Prüfe den Eintrag und tippe auf Hinzufügen."
+            onInitialInputConsumed()
+        }
+    }
     val selected = items?.firstOrNull { it.id == selectedId }
     BackHandler(enabled = selected != null) { selectedId = null }
 
