@@ -512,6 +512,8 @@ fun GermanC1AppRoot(
                         val learningObservations by viewModel.learningObservations.collectAsStateWithLifecycle()
                         val storyArcStates by viewModel.storyArcStates.collectAsStateWithLifecycle()
                         val heuteDailyActivity by viewModel.dailyActivity.collectAsStateWithLifecycle()
+                        val heuteSessionLength by viewModel.sessionLength.collectAsStateWithLifecycle()
+                        val heuteSessionLengthNote by viewModel.sessionLengthNote.collectAsStateWithLifecycle()
                         // Master spec §41: no mandatory first-run wizard or placement
                         // barrier. Start at Heute; personalization progresses from learner
                         // evidence and remains available through the app.
@@ -533,7 +535,11 @@ fun GermanC1AppRoot(
                             },
                             onOpenProfile = { openSubScreen(ROUTE_PROFILE) },
                             storyArcs = storyArcStates,
-                            dailyActivity = heuteDailyActivity
+                            dailyActivity = heuteDailyActivity,
+                            completedBeatIds = viewModel.restorableSessionBeatIds(),
+                            sessionLength = heuteSessionLength,
+                            sessionLengthNote = heuteSessionLengthNote,
+                            onSelectSessionLength = viewModel::setSessionLength
                         )
                     }
 
