@@ -105,7 +105,8 @@ fun EditorialStoryCard(
                 ),
                 color = palette.imprintStageText,
                 maxLines = 3,
-                overflow = TextOverflow.Ellipsis
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.screenHeading()
             )
         }
     }

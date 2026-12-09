@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.ds.screenHeading
 import com.example.ui.ds.GlassPanel
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -189,7 +190,8 @@ private fun StageHeaderCard(stage: RoadmapStageGroup, imageUrl: String? = null, 
         Text(
             text = stage.stageTitle,
             style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-            color = palette.textPrimary
+            color = palette.textPrimary,
+            modifier = Modifier.screenHeading()
         )
         Row(
             horizontalArrangement = Arrangement.spacedBy(4.dp),

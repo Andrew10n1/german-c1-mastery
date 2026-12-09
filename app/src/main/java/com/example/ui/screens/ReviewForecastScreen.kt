@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.ds.screenHeading
 import com.example.ui.ds.GlassPanel
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -59,6 +60,7 @@ fun ReviewForecastScreen(
                 text = "${forecast.dueToday} fällig",
                 style = MaterialTheme.typography.headlineMedium,
                 color = DaylightColors.Ivory,
+                modifier = Modifier.screenHeading(),
             )
             Text(
                 text = "Diese Woche insgesamt ${forecast.weekTotal}. Ein ruhiges Tempo wären ${forecast.suggestedDailyPace} pro Tag.",

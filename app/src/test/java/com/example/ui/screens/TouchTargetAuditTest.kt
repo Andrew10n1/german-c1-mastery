@@ -3,11 +3,13 @@ package com.example.ui.screens
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.ComposeTimeoutException
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.room.Room
 import com.example.GermanC1AppRoot
 import com.example.data.local.AppDatabase
@@ -100,6 +102,58 @@ class TouchTargetAuditTest {
         }
     }
 
+    /**
+     * 10 Dec 2026 (slice a11y): the same 44 dp + accessible-name gate on every Studio sub-route
+     * (tile, audit, back to Studio). Tiles below the fold are scrolled into view first.
+     */
+    @Test
+    fun studioSubRoutesOfferFortyFourDpTargetsWithNames() {
+        val db = Room.inMemoryDatabaseBuilder(compose.activity.applicationContext, AppDatabase::class.java)
+            .allowMainThreadQueries()
+            .build()
+        val report = StringBuilder()
+        var viewModel: MainViewModel? = null
+        try {
+            viewModel = A11yAudit.bootToHeute(compose, db)
+            compose.onNodeWithTag("nav_studio").performClick()
+            compose.waitForIdle()
+            val violations = mutableListOf<String>()
+            for (tag in STUDIO_SUB_ROUTES) {
+                compose.onNodeWithTag(tag).performScrollTo().performClick()
+                compose.waitForIdle()
+                violations += A11yAudit.touchViolations(compose, tag, minDp, INLINE_TEXT_LINKS)
+                // Back to the Studio root through the dock (sub-routes resolve to their parent tab).
+                if (compose.onAllNodesWithTag("nav_studio").fetchSemanticsNodes().isNotEmpty()) {
+                    compose.onNodeWithTag("nav_studio").performClick()
+                } else {
+                    compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
+                }
+                // Some routes (Fortschritt) keep their own dock tab highlighted; fall back to system Back.
+                if (compose.onAllNodesWithTag("studio_header").fetchSemanticsNodes().isEmpty()) {
+                    compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
+                    compose.waitForIdle()
+                }
+                try {
+                    compose.waitUntil(timeoutMillis = 15_000) {
+                        compose.onAllNodesWithTag("studio_header").fetchSemanticsNodes().isNotEmpty()
+                    }
+                } catch (e: ComposeTimeoutException) {
+                    val tags = compose.onAllNodes(androidx.compose.ui.test.SemanticsMatcher("tagged") {
+                        it.config.getOrNull(SemanticsProperties.TestTag) != null
+                    }).fetchSemanticsNodes().mapNotNull { it.config.getOrNull(SemanticsProperties.TestTag) }
+                    throw AssertionError("Did not return to Studio after $tag; visible tags: $tags", e)
+                }
+            }
+            report.appendLine("audited Studio sub-routes: ${STUDIO_SUB_ROUTES.joinToString()}")
+            violations.forEach { report.appendLine(it) }
+            assertTrue("Studio touch-target violations:\n" + violations.joinToString("\n"), violations.isEmpty())
+        } finally {
+            File("build/reports/touch-target-audit-studio.txt").apply { parentFile?.mkdirs(); writeText(report.toString()) }
+            viewModel?.let { com.example.ui.shutdownMainViewModelForTest(it) }
+            db.close()
+        }
+    }
+
     private fun audit(screen: String): List<String> {
         // Let enter animations and content-size changes settle so bounds are final.
         compose.mainClock.advanceTimeBy(800)
@@ -153,6 +207,13 @@ class TouchTargetAuditTest {
     }
 
     private companion object {
+        val STUDIO_SUB_ROUTES = listOf(
+            "studio_tool_review", "studio_tool_curriculum", "studio_tool_fortschritt",
+            "studio_start_listening", "studio_start_speaking", "studio_tool_hoerbuch", "studio_tool_podcasts",
+            "studio_tool_nachsprechen", "studio_tool_aussprache", "studio_start_reading",
+            "studio_tool_lesetexte", "studio_tool_meine_quellen", "studio_start_writing", "studio_tool_schreiben"
+        )
+
         val DESTINATIONS = listOf(
             "nav_explore" to "Entdecken",
             "nav_studio" to "Studio",

@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.ds.screenHeading
 import com.example.domain.model.userFacingGerman
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -720,7 +721,7 @@ private fun LibraryEmptyFrame(
         // 6 Dec 2026 (worker 3): no drawn Journal ring-scene here either (patch J missed it);
         // the empty frame is words plus one next step.
         Column(Modifier.padding(horizontal = 20.dp).padding(top = 20.dp, bottom = 20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("Die Bibliothek ist leer", style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold), color = androidx.compose.ui.graphics.Color.White)
+            Text("Die Bibliothek ist leer", style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold), color = androidx.compose.ui.graphics.Color.White, modifier = Modifier.screenHeading())
             Text(hint, style = MaterialTheme.typography.bodyLarge, color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.9f))
             if (actionLabel != null && onAction != null) {
                 com.example.ui.ds.GlassListRow(title = actionLabel, onClick = onAction, tag = "library_empty_action")
@@ -734,7 +735,7 @@ private fun LibraryErrorFrame(message: String, onRetry: () -> Unit) {
     com.example.ui.ds.GlassPanel(modifier = Modifier.testTag("library_error"), contentPadding = 0.dp) {
         // 6 Dec 2026 (worker 3): no drawn Journal ring-scene here either (patch J missed it).
         Column(Modifier.padding(horizontal = 20.dp).padding(top = 20.dp, bottom = 20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("Bibliothek nicht geladen", style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold), color = androidx.compose.ui.graphics.Color.White)
+            Text("Bibliothek nicht geladen", style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold), color = androidx.compose.ui.graphics.Color.White, modifier = Modifier.screenHeading())
             Text(message, style = MaterialTheme.typography.bodyLarge, color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.9f))
             com.example.ui.ds.GlassListRow(title = "Erneut versuchen", onClick = onRetry, tag = "library_error_retry")
         }

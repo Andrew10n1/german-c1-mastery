@@ -67,7 +67,8 @@ fun PhotoHeader(
             Text(
                 text = title,
                 style = MaterialTheme.typography.headlineMedium,
-                color = Color(0xFFF2EDE3)
+                color = Color(0xFFF2EDE3),
+                modifier = Modifier.screenHeading()
             )
         }
     }

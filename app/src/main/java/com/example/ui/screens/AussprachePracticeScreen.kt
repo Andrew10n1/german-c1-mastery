@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
@@ -285,7 +286,7 @@ internal fun FocusChip(label: String, selected: Boolean, tag: String, onClick: (
         // Reference spec 5: selected = violet 16% fill + violet text, idle = Surface 2, no white pill.
         color = if (selected) Color(0xFFB4A9FA) else DaylightColors.Ivory,
         modifier = Modifier
-            .heightIn(min = 48.dp)
+            .widthIn(min = 48.dp).heightIn(min = 48.dp)
             .clip(RoundedCornerShape(24.dp))
             .background(if (selected) Color(0xFF8B7CF6).copy(alpha = 0.16f) else Color(0xFF161C33))
             .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)

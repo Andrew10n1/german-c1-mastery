@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.ds.screenHeading
 import android.content.Context
 import android.content.Intent
 import android.os.Build
@@ -135,7 +136,7 @@ fun FehlerMeldenEntry() {
         Dialog(onDismissRequest = { open = false }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
             Surface(modifier = Modifier.fillMaxSize().testTag("fehler_melden_preview"), color = MaterialTheme.colorScheme.surface) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text("Fehler melden", style = MaterialTheme.typography.titleLarge)
+                    Text("Fehler melden", style = MaterialTheme.typography.titleLarge, modifier = Modifier.screenHeading())
                     Text(
                         "Das wird gesendet, genau so. Nur auf diesem Gerät erstellt; du entscheidest, ob und wohin du es teilst. " +
                             "API-Key, Antworten, Texte und Aufnahmen sind nie enthalten.",
