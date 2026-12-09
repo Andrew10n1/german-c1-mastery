@@ -7,8 +7,8 @@ package com.example.data.resource
  * so a chosen topic selects content instead of nudging a score.
  */
 object InterestTopics {
-    /** Same seven names as the Profil interest chips. */
-    val ALL: List<String> = listOf("Technologie", "Wissenschaft", "Gesellschaft", "Wirtschaft", "Kultur", "Umwelt", "Sport")
+    /** Same names as the Profil interest chips (10 Dec 2026: Politik, Geschichte and Gesundheit added once each had at least nine feeds). */
+    val ALL: List<String> = listOf("Technologie", "Wissenschaft", "Gesellschaft", "Wirtschaft", "Kultur", "Umwelt", "Sport", "Politik", "Geschichte", "Gesundheit")
 
     private val keywords: Map<String, List<String>> = mapOf(
         "Technologie" to listOf("technik", "technolog", "digital", "software", "internet", "künstliche intelligenz", "ki-", "roboter", "elektroauto", "batterie", "cyber", "algorithm", "chip", "smartphone", "daten"),
@@ -17,7 +17,10 @@ object InterestTopics {
         "Wirtschaft" to listOf("wirtschaft", "konjunktur", "inflation", "unternehmen", "industrie", "börse", "dax", "export", "arbeitsmarkt", "zoll", "autobauer", "automobil", "haushalt", "steuer"),
         "Kultur" to listOf("kultur", "kunst", "film", "kino", "musik", "theater", "literatur", "buch", "museum", "ausstellung", "festival", "konzert"),
         "Umwelt" to listOf("umwelt", "klima", "energie", "co2", "nachhaltig", "erneuerbar", "artenschutz", "naturschutz", "emission", "windkraft", "solar"),
-        "Sport" to listOf("sport", "fußball", "fussball", "bundesliga", "trainer", "meisterschaft", "olympi", "turnier", "tennis", "handball", "formel 1", "spieltag", "wm-", "em-")
+        "Sport" to listOf("sport", "fußball", "fussball", "bundesliga", "trainer", "meisterschaft", "olympi", "turnier", "tennis", "handball", "formel 1", "spieltag", "wm-", "em-"),
+        "Politik" to listOf("politik", "bundestag", "bundesregierung", "kanzler", "wahl", "koalition", "partei", "eu-", "europäische union", "außenpolitik", "ministerium", "parlament"),
+        "Geschichte" to listOf("geschichte", "historisch", "weltkrieg", "mittelalter", "antike", "jahrhundert", "ddr", "kaiserreich", "nationalsozial", "revolution", "archiv"),
+        "Gesundheit" to listOf("gesundheit", "medizin", "krankheit", "therapie", "arzt", "klinik", "ernährung", "schlaf", "psycholog", "impf", "pflege", "krebs")
     )
 
     /** Topics of one item: feed-declared topics plus keyword matches in title and summary. */
@@ -25,6 +28,25 @@ object InterestTopics {
         val text = "${resource.title} ${resource.summaryDe}".lowercase()
         val hits = keywords.filter { (_, words) -> words.any { it in text } }.keys
         return resource.topics + hits
+    }
+
+    /** Topics found in free text (title, source name, text start); used for items that are not a [GermanLearningResource]. */
+    fun topicsOfText(vararg parts: String): Set<String> {
+        val text = parts.joinToString(" ").take(2000).lowercase()
+        return keywords.filter { (_, words) -> words.any { it in text } }.keys
+    }
+
+    /** Every [VARIETY_PERIOD]-th rotation ignores interests, so C1 breadth never narrows to the chosen chips only. */
+    const val VARIETY_PERIOD = 4
+
+    /**
+     * Candidates that fit one of [selected] when there are any and today is not a variety day; otherwise [items] unchanged.
+     * Order is kept, so the caller's own ranking (level fit, recency) still decides within the preferred group.
+     */
+    fun <T> preferMatching(items: List<T>, selected: Set<String>, rotation: Int, topicsOf: (T) -> Set<String>): List<T> {
+        if (selected.isEmpty() || Math.floorMod(rotation, VARIETY_PERIOD) == 0) return items
+        val matching = items.filter { item -> topicsOf(item).any { t -> selected.any { it.equals(t, ignoreCase = true) } } }
+        return if (matching.isEmpty()) items else matching
     }
 
     /** Number of the user's selected topics this item belongs to. */

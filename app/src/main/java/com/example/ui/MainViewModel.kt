@@ -440,7 +440,7 @@ class MainViewModel internal constructor(
                 _themeMode.value = com.example.ui.theme.ThemeMode.fromId(prefs[ContentPrefs.THEME_MODE])
                 _saveRecordingsLocally.value = prefs[ContentPrefs.SAVE_RECORDINGS_LOCALLY] ?: true
                 _voiceRecordingConsent.value = prefs[ContentPrefs.VOICE_RECORDING_CONSENT] ?: false
-                _remindersEnabled.value = prefs[ContentPrefs.REMINDERS_ENABLED] ?: true
+                _remindersEnabled.value = prefs[ContentPrefs.REMINDERS_ENABLED] ?: false
                 _reminderHour.value = prefs[ContentPrefs.REMINDER_HOUR] ?: 19
                 _quietHoursStart.value = prefs[ContentPrefs.QUIET_HOURS_START] ?: 22
                 _quietHoursEnd.value = prefs[ContentPrefs.QUIET_HOURS_END] ?: 7
@@ -725,7 +725,7 @@ class MainViewModel internal constructor(
         launchGuarded { contentDataStore.edit { it[ContentPrefs.VOICE_RECORDING_CONSENT] = granted } }
     }
 
-    private val _remindersEnabled = MutableStateFlow(true)
+    private val _remindersEnabled = MutableStateFlow(false)
     val remindersEnabled: StateFlow<Boolean> = _remindersEnabled.asStateFlow()
 
     private val _reminderHour = MutableStateFlow(19)

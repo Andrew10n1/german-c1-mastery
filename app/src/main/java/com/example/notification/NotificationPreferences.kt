@@ -3,7 +3,7 @@ package com.example.notification
 import java.util.Calendar
 
 data class NotificationPreferences(
-    val remindersEnabled: Boolean = true,
+    val remindersEnabled: Boolean = false,
     val reminderHour: Int = 19,
     val reminderMinute: Int = 0,
     val quietHoursStartHour: Int = 22,
