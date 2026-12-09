@@ -225,3 +225,26 @@ Unverified, with what would verify each:
 6. Layout of four weighted tertiary buttons on a 360 dp screen ("Zu schwer" may wrap); feedback row on the dark Originaltexte surface (contentColor White).
 7. `ArticleExercisesSection.kt` is likely also edited by the `claude/exercise-types` branch: expect a small merge conflict at the `exercises` remember block and above the "Weiter" button.
 8. Whether the nudge is statistically sensible (one tap = one extra answer) is a prior, not fitted; the calibration needs 15 answers before any hint shows.
+
+## Gesprächspartner (KI) (branch claude/conversation-partner, 8 Dec 2026)
+
+What it is: Sprechen > "Gesprächspartner (KI)" (`speak_ki_partner_btn`, SpeakHomeScreen, additive: one state + one button + early return, like the Teil-2 partner).
+Six fixed situation cards (`ConversationPartner.scenarios`, neutral task descriptions, no drafted dialogues). The learner writes (or dictates, consent from
+`ContentPrefs.VOICE_RECORDING_CONSENT` like Nachsprechen/Hörbuch retell) and the KI answers in role. Every KI turn carries the label "KI" (`kipartner_ai_label_<i>`);
+the optional correction ("Korrektur (KI-Einschätzung)" toggle, default on) is the learner's own sentence with at most 3 minimal changes, each `original` verified
+to occur in the learner's turn and each fix to occur in the corrected sentence (`ConversationPartner.parse`); otherwise the correction is dropped. End-of-session summary
+(`ConversationPartner.summarize`, no model call) groups identical errors and offers "Ins Fehler-Journal" per error (`MistakeSkill.SPEAKING`).
+Files: `app/.../ConversationPartner.kt` (pure), `ui/screens/ConversationPartnerScreen.kt`, tests `ConversationPartnerTest`, `ui/screens/ConversationPartnerScreenTest`.
+Shared edits: `SpeakHomeScreen.kt` (+22 lines), `AiOrchestrator.run(..., maxRetries: Int = 2)` (additive, default unchanged; the partner passes 0 so the provider-level retry loop does not run).
+Bounds: last 8 turns, 500 chars per learner turn, 600 per history turn and reply, 15 learner turns per session, one call per tap, no automatic retry (the learner's text stays in the field).
+The Gemini model fallback inside `GeminiApiClient` (429/5xx to the next text model) still runs inside that one call; that is the existing chain, not a new retry.
+
+Unverified, with what would verify each:
+1. Compile and the two new test classes: `./gradlew :app:compileDebugKotlin :app:testDebugUnitTest --tests 'com.example.ConversationPartnerTest' --tests 'com.example.ui.screens.ConversationPartnerScreenTest'` (see the report for what ran locally).
+2. Real model behaviour: no live Gemini call was made. Whether the model returns the requested JSON shape, stays in role, answers within 3 sentences and quotes `original` verbatim is unknown; the validator drops what does not fit, so the symptom would be "Die Antwort der KI war nicht brauchbar" lines. Needs one emulator run with a real key.
+3. Whether `AiTask.COACH_CONVERSATION` (STRONG_CONVERSATIONAL, one model in the tier) plus `temperature = 0.6` is a good fit; the German quality of KI replies and corrections is not editorially reviewed.
+4. Dictation on a device: permission prompt, consent card, `speech.finalTranscription` landing in the field; untested (Robolectric has no recogniser).
+5. Layout on 360 dp and with the keyboard open (input row is below a scroll area, `imePadding` is not applied); contrast of the dark cards; long KI replies.
+6. Prompt-injection safety is by sanitising and fencing plus an instruction; a model can still be talked out of role. Impact is limited to a wrong KI line (no tools, no data access, nothing executed).
+7. `rc_walk.py` does not touch the Sprechen area and was not changed or run; `speak_partner_btn` and `speak_bundestag_btn` are untouched.
+8. Privacy: learner text goes to Gemini via the learner's own key; the conversation is not stored. The screen says so (`kipartner_privacy`).
