@@ -89,6 +89,69 @@
   },
   {
    "placementOrder": 2,
+   "difficultyScore": 8.96,
+   "task": {
+    "id": "lesen_t4_zuord_wp2532426",
+    "skill": "LESEN",
+    "teil": 4,
+    "format": "ZUORDNUNG",
+    "domain": "BUSINESS_CORPORATE",
+    "titleDe": "Work-Life-Balance",
+    "instructionDe": "Lesen Sie die Texte A bis D. Welche Überschrift passt zu welchem Text? Eine Überschrift bleibt übrig.",
+    "passageDe": "Text A: Die Thematik der Work-Life-Balance hat für die Einzelperson je nach Lebensalter und Lebenssituation andere Schwerpunkte, auch in Abhängigkeit von der individuellen Antwort auf den Sinn des Lebens und der eigenen Auffassung von Glück. Ein großer Teil der Erwerbstätigen möchte Zeit mit den eigenen Kindern verbringen oder hat sich die Aufgabe gestellt, pflegebedürftige Angehörige zu betreuen. Für andere Personen steht etwa der Ausgleich zum Beruf durch Freizeit und Sport im Vordergrund, der Einsatz im sozialen, kulturellen oder politischen Bereich oder die Möglichkeit für ein Sabbatical als längere berufliche Auszeit, die Gewährleistung von Phasen der Erholung, eine Altersteilzeit oder Zeit für die Pflege der Gesundheit.\n\nText B: In einer Sichtweise, die auch als Segmentationsmodell bezeichnet wird, werden die verschiedenen Lebensbereiche als getrennte und voneinander weitgehend unabhängige Teile angesehen. Andere Modelle betrachten die positiven und negativen Wechselwirkungen zwischen den Lebensbereichen. Wenn beispielsweise am Arbeitsplatz und im Privatleben unterschiedliche Rollenerwartungen vorliegen und verschiedene soziale Rollen eingenommen werden, kann ein Inter-Rollenkonflikt entstehen oder Rollendistanz erforderlich sein. Andere Modelle stellen dar, dass Defizite in einem Bereich durch den anderen kompensiert werden können (Kompensationsmodell) oder Ressourcen von einem Lebensbereich abgezogen werden (Ressourcen-Abfluss-Modell). Wenn die Grenzen zwischen Erwerbstätigkeit und den weiteren Lebensbereichen verwischen, spricht man von Entgrenzung der Arbeit.\n\nText C: Für die Personalpolitik von Unternehmen und Organisationen kann eine Ausrichtung auf Work-Life-Balance und Diversity einen Wettbewerbsvorteil auf dem Arbeitsmarkt darstellen. So stellen die Ermöglichung einer Work-Life-Balance und die Positionierung als familienfreundliche Organisation Vorteile in Bezug auf Anwerbung und Motivation der Mitarbeiter dar und dienen zudem der Verringerung der Mitarbeiterfluktuation.\n\nText D: Einzelne Aspekte von Work-Life-Balance sind in Deutschland unter anderem durch das Arbeitszeitgesetz (ArbZG), das Arbeitsschutzgesetz, die Arbeitsstättenverordnung (ArbStättV), die Bildschirmarbeitsverordnung (BildscharbV), die Betriebssicherheitsverordnung, das Bundesurlaubsgesetz (BUrlG), das Gesetz zum Elterngeld und zur Elternzeit (BEEG), das Teilzeit- und Befristungsgesetz (TzBfG), das Kündigungsschutzgesetz (KSchG) und das Pflegezeitgesetz (PflegeZG) geregelt.",
+    "pool": [
+     "Wechselwirkungen zwischen Lebensbereichen",
+     "Work-Life-Balance-Maßnahmen in Unternehmen",
+     "Einflussfaktoren auf die Work-Life-Situation",
+     "Gesetzgebung (Deutschland)",
+     "Work-Life-Balance als individuelle Zielsetzung"
+    ],
+    "questions": [
+     {
+      "id": "lesen_t4_zuord_wp2532426_q1",
+      "stemDe": "Text A",
+      "correctIndex": 4,
+      "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Work-Life-Balance als individuelle Zielsetzung“."
+     },
+     {
+      "id": "lesen_t4_zuord_wp2532426_q2",
+      "stemDe": "Text B",
+      "correctIndex": 0,
+      "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Wechselwirkungen zwischen Lebensbereichen“."
+     },
+     {
+      "id": "lesen_t4_zuord_wp2532426_q3",
+      "stemDe": "Text C",
+      "correctIndex": 1,
+      "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Work-Life-Balance-Maßnahmen in Unternehmen“."
+     },
+     {
+      "id": "lesen_t4_zuord_wp2532426_q4",
+      "stemDe": "Text D",
+      "correctIndex": 3,
+      "explanationDe": "Im Originalartikel steht dieser Absatz im Abschnitt „Gesetzgebung (Deutschland)“."
+     }
+    ],
+    "source": {
+     "sourceName": "Wikipedia (de)",
+     "sourceTitle": "Work-Life-Balance",
+     "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Work-Life-Balance&oldid=267223128",
+     "historyUrl": "https://de.wikipedia.org/w/index.php?title=Work-Life-Balance&action=history",
+     "revisionId": 267223128,
+     "revisionTimestamp": "2026-05-20T09:44:27Z",
+     "textLicense": "CC-BY-SA-4.0",
+     "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+     "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+     "retrievedAt": "2026-12-09",
+     "shareAlike": true,
+     "attribution": "„Work-Life-Balance“, Wikipedia (de), Version 267223128 vom 2026-05-20, https://de.wikipedia.org/w/index.php?title=Work-Life-Balance&oldid=267223128 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+    },
+    "processing": "Automatisch: vier Absätze aus verschiedenen Abschnitten desselben Artikels; die Überschriften sind die Original-Abschnittsüberschriften, eine weitere Überschrift stammt aus einem anderen Abschnitt. Kein Satz neu geschrieben.",
+    "modified": true
+   }
+  },
+  {
+   "placementOrder": 3,
    "difficultyScore": 9.56,
    "task": {
     "id": "lesen_t2_satz_wp37",
@@ -145,7 +208,7 @@
    }
   },
   {
-   "placementOrder": 3,
+   "placementOrder": 4,
    "difficultyScore": 9.96,
    "task": {
     "id": "lesen_t4_zuord_wp24",
@@ -208,7 +271,7 @@
    }
   },
   {
-   "placementOrder": 4,
+   "placementOrder": 5,
    "difficultyScore": 10.19,
    "task": {
     "id": "lesen_t2_satz_wp26",
@@ -265,7 +328,7 @@
    }
   },
   {
-   "placementOrder": 5,
+   "placementOrder": 6,
    "difficultyScore": 10.47,
    "task": {
     "id": "lesen_t4_zuord_wp90",
@@ -328,7 +391,7 @@
    }
   },
   {
-   "placementOrder": 6,
+   "placementOrder": 7,
    "difficultyScore": 10.48,
    "task": {
     "id": "lesen_t2_satz_wp19",
@@ -385,7 +448,7 @@
    }
   },
   {
-   "placementOrder": 7,
+   "placementOrder": 8,
    "difficultyScore": 10.82,
    "task": {
     "id": "lesen_t2_satz_wp29",
@@ -442,7 +505,7 @@
    }
   },
   {
-   "placementOrder": 8,
+   "placementOrder": 9,
    "difficultyScore": 10.88,
    "task": {
     "id": "lesen_t4_zuord_wp109",
@@ -505,7 +568,7 @@
    }
   },
   {
-   "placementOrder": 9,
+   "placementOrder": 10,
    "difficultyScore": 11.23,
    "task": {
     "id": "lesen_t4_zuord_wp45",
@@ -568,7 +631,7 @@
    }
   },
   {
-   "placementOrder": 10,
+   "placementOrder": 11,
    "difficultyScore": 11.25,
    "task": {
     "id": "lesen_t2_satz_wp08",
@@ -625,7 +688,7 @@
    }
   },
   {
-   "placementOrder": 11,
+   "placementOrder": 12,
    "difficultyScore": 11.55,
    "task": {
     "id": "lesen_t4_zuord_wp91",
@@ -688,7 +751,7 @@
    }
   },
   {
-   "placementOrder": 12,
+   "placementOrder": 13,
    "difficultyScore": 11.61,
    "task": {
     "id": "lesen_t2_satz_wp30",
@@ -745,7 +808,7 @@
    }
   },
   {
-   "placementOrder": 13,
+   "placementOrder": 14,
    "difficultyScore": 11.85,
    "task": {
     "id": "lesen_t2_satz_wp02",
@@ -802,7 +865,7 @@
    }
   },
   {
-   "placementOrder": 14,
+   "placementOrder": 15,
    "difficultyScore": 11.91,
    "task": {
     "id": "lesen_t4_zuord_wp83",
@@ -865,7 +928,7 @@
    }
   },
   {
-   "placementOrder": 15,
+   "placementOrder": 16,
    "difficultyScore": 12.25,
    "task": {
     "id": "lesen_t4_zuord_wp19",
@@ -928,7 +991,7 @@
    }
   },
   {
-   "placementOrder": 16,
+   "placementOrder": 17,
    "difficultyScore": 12.37,
    "task": {
     "id": "lesen_t2_satz_wp13",
