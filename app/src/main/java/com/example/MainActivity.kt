@@ -980,6 +980,7 @@ fun GermanC1AppRoot(
                             accentStyle = accentStyle,
                             onOpenRoadmap = { openSubScreen(ROUTE_ROADMAP) },
                             onOpenTool = { route -> openSubScreen(route) },
+                            onOpenCheckIn = { openSubScreen(ROUTE_CHECKIN) },
                             minutesToday = state.minutesToday,
                             dailyGoalMinutes = state.dailyGoalMinutes,
                             onBack = { popOrGoHome() },
@@ -1767,6 +1768,15 @@ fun GermanC1AppRoot(
                         )
                     }
 
+                    composable(ROUTE_CHECKIN) {
+                        com.example.ui.screens.PlacementScreen(
+                            viewModel = viewModel,
+                            checkIn = true,
+                            onFinished = { popOrGoHome() },
+                            onLater = { popOrGoHome() }
+                        )
+                    }
+
                     composable(ROUTE_PROFILE) {
                         val accentStyle by viewModel.accentStyle.collectAsStateWithLifecycle()
                         val themeIconEnabled by viewModel.themeIconEnabled.collectAsStateWithLifecycle()
@@ -1903,6 +1913,7 @@ internal fun shouldHidePrimaryNavigation(route: String?, articleReaderActive: Bo
     articleReaderActive || route?.startsWith("session") == true ||
         route == ROUTE_EXAM ||
         route == ROUTE_PLACEMENT ||
+        route == ROUTE_CHECKIN ||
         route == ROUTE_PERSONALISATION ||
         route == ROUTE_DEBRIEF ||
         route?.startsWith("story/") == true ||

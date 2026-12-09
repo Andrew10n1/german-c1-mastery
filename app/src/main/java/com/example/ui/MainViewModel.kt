@@ -339,32 +339,69 @@ class MainViewModel internal constructor(
      * Submit the finished adaptive placement: estimate, persist starting mastery per pillar, set
      * calibrated. [state] is the replayable (seed + answers) state of [PlacementCat].
      */
-    fun submitPlacement(state: PlacementCat.State) {
+    fun submitPlacement(
+        state: PlacementCat.State,
+        config: PlacementCat.Config = PlacementCat.Config(),
+        checkIn: Boolean = false
+    ) {
         launchGuarded {
-            val result = PlacementCat.result(_placementItems.value, state)
-            diagnosticController.applyPlacementResult(result)
+            val result = PlacementCat.result(_placementItems.value, state, config)
+            // A Check-in only adds a point to the level history; it never rewrites the learner model or the placement flag.
+            if (!checkIn) diagnosticController.applyPlacementResult(result)
             // 8 Dec 2026 (Verlauf): one append-only point per finished adaptive placement (never back-filled).
             result.cat?.let { cat ->
                 kotlinx.coroutines.withContext(Dispatchers.IO) {
-                    com.example.domain.engine.LevelHistoryStore(
-                        com.example.domain.engine.ListeningTime.progressDir(getApplication<Application>().filesDir)
-                    ).append(System.currentTimeMillis(), cat.theta.toDouble(), cat.standardError.toDouble(), cat.band.labelDe, result.calibrated)
+                    com.example.domain.engine.LevelHistoryStore(progressDir()).append(
+                        System.currentTimeMillis(), cat.theta.toDouble(), cat.standardError.toDouble(), cat.band.labelDe, result.calibrated
+                    )
                 }
             }
             _placementResult.value = result
-            _placementPending.value = !result.calibrated
-            placementDraft = null
+            if (!checkIn) _placementPending.value = !result.calibrated
+            if (checkIn) checkInDraft = null else placementDraft = null
         }
     }
+
+    private fun progressDir() = com.example.domain.engine.ListeningTime.progressDir(getApplication<Application>().filesDir)
+
+    /**
+     * Appends one line per answer to the placement response log (item, answer, time, ability estimate before and after), so
+     * item difficulty can be calibrated against real answers later. Fire and forget; failures are swallowed by the store.
+     */
+    fun logPlacementResponse(
+        before: PlacementCat.State,
+        after: PlacementCat.State,
+        checkIn: Boolean,
+        responseMs: Long,
+        config: PlacementCat.Config = PlacementCat.Config()
+    ) {
+        val bank = _placementItems.value
+        val now = System.currentTimeMillis()
+        launchGuarded {
+            kotlinx.coroutines.withContext(Dispatchers.IO) {
+                val kind = if (checkIn) com.example.domain.engine.PlacementResponseLog.Kind.CHECK_IN
+                else com.example.domain.engine.PlacementResponseLog.Kind.PLACEMENT
+                com.example.domain.engine.PlacementResponseLog.entryFor(bank, before, after, kind, now, responseMs, config)
+                    ?.let { com.example.domain.engine.PlacementResponseLog(progressDir()).append(it) }
+            }
+        }
+    }
+
+    /** Items answered in any earlier placement or check-in, read off the response log (blocking file IO: call on IO). */
+    fun seenPlacementItemIds(): Set<String> =
+        runCatching { com.example.domain.engine.PlacementResponseLog(progressDir()).seenItemIds() }.getOrDefault(emptySet())
 
     /**
      * Encoded [PlacementCat.State] of an unfinished placement. Kept here so "Später" and coming
      * back resumes in the same process; the screen additionally saves it with rememberSaveable so
-     * it survives process death. Null once the placement is submitted.
+     * it survives process death. Null once the placement is submitted. The Check-in has its own draft.
      */
     private var placementDraft: String? = null
-    fun placementDraft(): String? = placementDraft
-    fun savePlacementDraft(encoded: String?) { placementDraft = encoded }
+    private var checkInDraft: String? = null
+    fun placementDraft(checkIn: Boolean = false): String? = if (checkIn) checkInDraft else placementDraft
+    fun savePlacementDraft(encoded: String?, checkIn: Boolean = false) {
+        if (checkIn) checkInDraft = encoded else placementDraft = encoded
+    }
 
     /** Forget the shown result so a retake starts at question 1 instead of on the old result. */
     fun clearPlacementResult() { _placementResult.value = null }

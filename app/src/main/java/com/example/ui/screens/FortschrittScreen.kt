@@ -114,6 +114,8 @@ fun FortschrittScreen(
     accentStyle: AccentStyle = AccentStyle.DEFAULT,
     onOpenRoadmap: () -> Unit = {},
     onOpenTool: (String) -> Unit = {},
+    // 9 Dec 2026 (placement-checkin): opens the 4-week Check-in; the card shows only once 28 days have passed.
+    onOpenCheckIn: () -> Unit = {},
     // 7 Dec 2026 (UX slice B2): today's minutes and the daily goal feed the goal ring in the hero. Optional.
     minutesToday: Int = 0,
     dailyGoalMinutes: Int = 0,
@@ -169,6 +171,8 @@ fun FortschrittScreen(
 
         // Lane H (2 Dec 2026, Instinct): entry points to the six new feature screens.
         FortschrittWerkzeugeCard(onOpenTool = onOpenTool)
+
+        CheckInCard(onStart = onOpenCheckIn)
 
         // 8 Dec 2026 (Verlauf): weekly charts of retention, listening minutes and estimated level. One additive entry.
         var showVerlauf by remember { mutableStateOf(false) }

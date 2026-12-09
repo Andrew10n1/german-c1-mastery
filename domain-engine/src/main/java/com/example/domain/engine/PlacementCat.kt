@@ -72,7 +72,13 @@ object PlacementCat {
         /** Randomesque exposure control: draw among this many near-best items. */
         val topK: Int = 3,
         /** An item must have at least this share of the best information to enter the draw. */
-        val topKTolerance: Double = 0.85
+        val topKTolerance: Double = 0.85,
+        /**
+         * Items the learner has seen in an earlier placement or check-in. They are de-prioritised, not banned: within
+         * the pillar chosen next, an unseen item is always preferred, and a seen one is asked only when that pillar has
+         * no unseen item left. Never affects scoring.
+         */
+        val avoidItemIds: Set<String> = emptySet()
     )
 
     /** One answer: which option (index into the bank item's [PlacementEngine.PlacementItem.options]) was chosen. */
@@ -317,8 +323,10 @@ object PlacementCat {
         val eligible = availablePillars.filter { countByPillar.getValue(it) == fewest }.toSet()
 
         val estimates = pillarEstimates(bank, scored, config).associateBy { it.pillar }
-        val ranked = open
-            .filter { it.pillar in eligible }
+        val inPillars = open.filter { it.pillar in eligible }
+        // Items from an earlier run are de-prioritised per pillar: unseen first, seen only when a pillar has nothing else.
+        val candidates = inPillars.filter { it.id !in config.avoidItemIds || inPillars.none { o -> o.pillar == it.pillar && o.id !in config.avoidItemIds } }
+        val ranked = candidates
             .map { item -> item to information(estimates.getValue(item.pillar).theta, params(item)) }
             .sortedWith(compareByDescending<Pair<PlacementEngine.PlacementItem, Double>> { it.second }.thenBy { it.first.id })
         val best = ranked.first().second
