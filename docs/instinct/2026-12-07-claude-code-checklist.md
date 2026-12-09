@@ -226,6 +226,26 @@ Unverified, with what would verify each:
 7. `ArticleExercisesSection.kt` is likely also edited by the `claude/exercise-types` branch: expect a small merge conflict at the `exercises` remember block and above the "Weiter" button.
 8. Whether the nudge is statistically sensible (one tap = one extra answer) is a prior, not fitted; the calibration needs 15 answers before any hint shows.
 
+## Podcast playback controls (8 Dec 2026, branch `claude/playback-controls`)
+
+Found at HEAD 3424ec28: the podcast player (`PodcastPlayerCard`, ui-media) already had a speed button (not persisted, 1.45x top) and tappable cue words wired to the host
+lookup (`lookupTappedWord`, word sheet, save-to-vocabulary) in every host (Podcasts, Entdecken, session beat). The Hörbuch screen already has speeds, sentence loop and prev/next
+(`AudioTransportLogic`); left untouched. Audio is `MediaPlayer` (HybridC1AudioController), not ExoPlayer; `PlaybackParams.setSpeed` leaves pitch at 1.0, so pitch is preserved.
+
+Changed: (1) speed steps 0.75/1/1.25/1.5 (was 1.45), bounds in the controller are now 0.75..1.5; chosen speed saved per user by `PodcastSpeedPrefs` (podcast DataStore key
+`pod_playback_speed`) and re-applied when playback starts (stream start resets the controller to 1.0). (2) `SentenceLooper` (pure, ui-media): segments only from cues with real start
+times (end = cue end, else next timed cue start, else episode duration); buttons `podcast_sentence_prev`, `podcast_sentence_next`, `podcast_sentence_loop` ("Satz wiederholen") appear
+only when at least one segment exists. (3) No code change for tap-a-word: already present; only verified by reading.
+`MediaControllerLifecycleTest` expectation 1.45 -> 1.5 (deliberate bound change).
+
+Unverified, with what would verify each:
+1. Device: loop restart is driven by the controller's 250 ms position tick, so the loop can overshoot a sentence end by up to ~250 ms and restarts with a short audible seek. A tighter loop needs a faster tick or ExoPlayer clipping.
+2. Device: pitch really stays natural at 0.75x and 1.5x on API 24 to 28 (PlaybackParams on MediaPlayer; vendor decoders differ).
+3. Speed re-apply races: after starting an episode the first moments may play at 1.0x until `isPlaying` flips (effect keyed on isActive/isPlaying/userSpeed).
+4. Layout: the control FlowRow now has up to 7 buttons (skip x2, Tempo, 3 sentence buttons, Schlaf-Timer); check wrapping on 360 dp and the visual acceptance.
+5. `rc_walk.py` not run; it parses only Abspielen and the clock on the video player; no existing tag or string was changed, the new buttons are additive.
+6. `pod_playback_speed` is not in the backup snapshot scope (DataStore, like the resume position); a restore resets speed to 1.0x.
+7. Robolectric test `PodcastSentenceControlsTest` checks presence/absence only; the loop seek itself is covered purely by `SentenceLooperTest.decide`, not against a live MediaPlayer.
 ## 8 Dec 2026: rule-made exercise kinds (branch `claude/exercise-types`), UNVERIFIED list
 
 Built: `ArticleExerciseKind` {GAP, CONNECTOR, WORD_ORDER, PREPOSITION}; `ArticleExerciseExtractor.extract(paragraphs|text, ranks, kinds, max, seed)` (gapExercises unchanged);

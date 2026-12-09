@@ -39,6 +39,10 @@ import java.security.MessageDigest
 
 private const val TAG = "HybridC1Audio"
 
+/** Speed bounds. PlaybackParams leave pitch at 1.0, so sped-up or slowed speech keeps its natural pitch. */
+private const val MIN_SPEED = 0.75f
+private const val MAX_SPEED = 1.5f
+
 @Stable
 class HybridC1AudioController(
     private val context: Context,
@@ -300,7 +304,7 @@ class HybridC1AudioController(
                         runCatching { mp.release() }
                         return@setOnPreparedListener
                     }
-                    runCatching { mp.playbackParams = PlaybackParams().setSpeed(speed.coerceIn(0.75f, 1.45f)) }
+                    runCatching { mp.playbackParams = PlaybackParams().setSpeed(speed.coerceIn(MIN_SPEED, MAX_SPEED)) }
                     this@HybridC1AudioController.durationMs = mp.duration.coerceAtLeast(0)
                     this@HybridC1AudioController.isLoading = false
                     this@HybridC1AudioController.isPlaying = true
@@ -404,7 +408,7 @@ class HybridC1AudioController(
         val mp = mediaPlayer ?: return
         runCatching {
             if (durationMs > 0 && positionMs == 0) mp.seekTo(0)
-            mp.playbackParams = PlaybackParams().setSpeed(playbackSpeed.coerceIn(0.75f, 1.45f))
+            mp.playbackParams = PlaybackParams().setSpeed(playbackSpeed.coerceIn(MIN_SPEED, MAX_SPEED))
             mp.start()
             isPlaying = true
             startProgressTicker()
@@ -415,7 +419,7 @@ class HybridC1AudioController(
     }
 
     fun updateSpeed(newSpeed: Float) {
-        val clamped = newSpeed.coerceIn(0.75f, 1.45f)
+        val clamped = newSpeed.coerceIn(MIN_SPEED, MAX_SPEED)
         playbackSpeed = clamped
         runCatching {
             val mp = mediaPlayer
@@ -596,7 +600,7 @@ class HybridC1AudioController(
                     runCatching { mp.release() }
                     return@setOnPreparedListener
                 }
-                runCatching { mp.playbackParams = PlaybackParams().setSpeed(speed.coerceIn(0.75f, 1.45f)) }
+                runCatching { mp.playbackParams = PlaybackParams().setSpeed(speed.coerceIn(MIN_SPEED, MAX_SPEED)) }
                 this@HybridC1AudioController.durationMs = mp.duration.coerceAtLeast(0)
                 this@HybridC1AudioController.isLoading = false
                 this@HybridC1AudioController.isPlaying = true
@@ -649,7 +653,7 @@ class HybridC1AudioController(
                     runCatching { mp.release() }
                     return@setOnPreparedListener
                 }
-                runCatching { mp.playbackParams = PlaybackParams().setSpeed(speed.coerceIn(0.75f, 1.45f)) }
+                runCatching { mp.playbackParams = PlaybackParams().setSpeed(speed.coerceIn(MIN_SPEED, MAX_SPEED)) }
                 this@HybridC1AudioController.durationMs = mp.duration.coerceAtLeast(0)
                 this@HybridC1AudioController.isLoading = false
                 this@HybridC1AudioController.isPlaying = true

@@ -36,7 +36,7 @@ class MediaControllerLifecycleTest {
         controller.updateSpeed(2f)
         assertFalse(controller.isPlaying)
         assertEquals(0, controller.positionMs)
-        assertEquals(1.45f, controller.playbackSpeed, 0.001f)
+        assertEquals(1.5f, controller.playbackSpeed, 0.001f)
         controller.stop()
         controller.release()
         assertFalse(controller.isPlaying)
@@ -48,7 +48,7 @@ class MediaControllerLifecycleTest {
         controller.updateSpeed(0.1f)
         assertEquals(0.75f, controller.playbackSpeed, 0.001f)
         controller.updateSpeed(9f)
-        assertEquals(1.45f, controller.playbackSpeed, 0.001f)
+        assertEquals(1.5f, controller.playbackSpeed, 0.001f)
         controller.release()
     }
 
