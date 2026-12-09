@@ -64,6 +64,8 @@ class PodcastsYouTubeChannelsTest {
 
     @Test fun failedFeedShowsRetryNotAnInventedList() {
         show(YouTubeFeedResult.Failed("Die Videoliste von YouTube lässt sich gerade nicht laden."), initial = "yt_easy_german")
+        // The feed loads on an IO dispatcher; wait for the error node instead of racing waitForIdle.
+        compose.waitUntil(5_000) { compose.onAllNodesWithTag("yt_error").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithTag("yt_error").assertExists()
         compose.onAllNodesWithTag("yt_detail_yt_easy_german").assertCountEquals(0)
     }
