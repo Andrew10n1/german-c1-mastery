@@ -292,6 +292,18 @@ fun Sprechen1VortragRoute(onBack: () -> Unit) {
                 selected.ideas.forEach { Text("· $it", style = T2Body, color = Color.White, modifier = Modifier.testTag("s1v_ideas")) }
             }
         }
+        val model = selected.modelVortragDe
+        if (!model.isNullOrBlank()) {
+            var modelShown by remember(selected.id) { mutableStateOf(false) }
+            if (!modelShown) {
+                AppButton("Muster-Vortrag zeigen", { modelShown = true }, Modifier.fillMaxWidth(), AppButtonStyle.Secondary, tag = "s1v_model_reveal")
+            } else {
+                T2Panel {
+                    Text("Muster-Vortrag (modellgeschätzt)", style = DaylightLabel, color = Color.White.copy(alpha = 0.7f))
+                    Text(model, style = T2Body, color = Color.White, modifier = Modifier.testTag("s1v_model"))
+                }
+            }
+        }
         Text(T2_SOURCE_NOTE.replace("Aufgaben und Lösungen", "Themen, Punkte und Redemittel"), style = T2Small, color = Color.White.copy(alpha = 0.6f), modifier = Modifier.testTag("s1v_authorship"))
         Spacer(Modifier.height(4.dp))
     }

@@ -54,6 +54,9 @@ class Sprechen1VortragDeviceTest {
         composeRule.onNodeWithTag("s1v_prep").assertExists()
         composeRule.onNodeWithTag("s1v_reveal").performScrollTo().performClick()
         composeRule.onNodeWithTag("s1v_ideas").assertExists()
+        // s1_vortrag_01 (Ehrenamtliche Arbeit) carries a full model Vortrag.
+        composeRule.onNodeWithTag("s1v_model_reveal").performScrollTo().performClick()
+        composeRule.onNodeWithTag("s1v_model").assertExists()
         composeRule.onNodeWithTag("s1v_authorship").assertExists()
     }
 }
