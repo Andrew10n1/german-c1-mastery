@@ -60,6 +60,13 @@ data class GoetheSprechen1(
 /** One scripted partner turn for Sprechen Teil 2 (written by Instinct, not human-reviewed). */
 data class GoetheSpeakingTurn(val n: Int, val moveDe: String, val partnerDe: String, val modelDe: String)
 data class GoetheSprechen2Partner(val id: String, val topicDe: String, val task: GoetheSprechen2, val turns: List<GoetheSpeakingTurn>)
+/** Standalone Sprechen Teil 1 (Vortrag) topic for training outside a full mock (9 Dec 2026, Instinct). */
+data class GoetheSprechen1Vortrag(
+    val id: String, val topicDe: String, val task: String, val formatDe: String, val prepMinutes: Int,
+    val stimulusDe: String, val points: List<String>, val ideas: List<String>, val authorship: String
+)
+/** Teil-1 Vortrag bank: shared Redemittel by phase plus the topic list. */
+data class GoetheSprechen1VortragBank(val redemittel: Map<String, List<String>>, val topics: List<GoetheSprechen1Vortrag>)
 data class GoetheSprechen2(
     val formatDe: String, val situationDe: String, val instructionDe: String, val options: List<String>,
     val contentPoints: List<String>, val authorship: String
@@ -323,6 +330,40 @@ object GoetheMockLoader {
         val text = runCatching { context.assets.open(SPRECHEN2_PARTNER_FILE).bufferedReader().use { it.readText() } }
             .onFailure { Log.w(TAG, "$SPRECHEN2_PARTNER_FILE unreadable: ${it.message}") }.getOrNull()
         return parseSprechen2Partner(text)
+    }
+
+    const val SPRECHEN1_VORTRAG_FILE = "c1_sprechen_teil1_vortrag.json"
+
+    /** Standalone Teil-1 Vortrag bank; a malformed topic is skipped, not the whole file. */
+    fun parseSprechen1Vortrag(json: String?): GoetheSprechen1VortragBank {
+        val root = json?.let { runCatching { JSONObject(it) }.getOrNull() } ?: return GoetheSprechen1VortragBank(emptyMap(), emptyList())
+        val redemittel = root.optJSONObject("redemittel")?.let { rm ->
+            rm.keys().asSequence().associateWith { k -> strings(rm.optJSONArray(k)) }
+        } ?: emptyMap()
+        val arr = root.optJSONArray("topics") ?: return GoetheSprechen1VortragBank(redemittel, emptyList())
+        val seen = mutableSetOf<String>()
+        val topics = (0 until arr.length()).mapNotNull { i ->
+            runCatching {
+                val o = arr.getJSONObject(i)
+                val id = o.getString("id")
+                if (!seen.add(id)) return@runCatching null
+                val points = strings(o.getJSONArray("points"))
+                val ideas = strings(o.getJSONArray("ideas"))
+                require(points.isNotEmpty() && ideas.isNotEmpty()) { "no points/ideas" }
+                GoetheSprechen1Vortrag(
+                    id, o.getString("topicDe"), o.optString("task"), o.optString("format"),
+                    o.optInt("prep_min", 15), o.getString("stimulus"), points, ideas, o.optString("authorship")
+                )
+            }.onFailure { runCatching { Log.w(TAG, "Skipping Sprechen-1 Vortrag topic $i: ${it.message}") } }.getOrNull()
+        }
+        return GoetheSprechen1VortragBank(redemittel, topics)
+    }
+
+    fun loadSprechen1Vortrag(context: Context?): GoetheSprechen1VortragBank {
+        if (context == null) return GoetheSprechen1VortragBank(emptyMap(), emptyList())
+        val text = runCatching { context.assets.open(SPRECHEN1_VORTRAG_FILE).bufferedReader().use { it.readText() } }
+            .onFailure { Log.w(TAG, "$SPRECHEN1_VORTRAG_FILE unreadable: ${it.message}") }.getOrNull()
+        return parseSprechen1Vortrag(text)
     }
 
     private fun sprechen1(o: JSONObject): GoetheSprechen1 {

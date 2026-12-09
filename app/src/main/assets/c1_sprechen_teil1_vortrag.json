@@ -1,0 +1,304 @@
+{
+ "id": "c1_sprechen_teil1_vortrag",
+ "structure_note": "Sprechen Teil 1 (Vortrag): 12 Themen nach Goethe-Schema mit 5 Inhaltspunkten (Beispiele, Situation im eigenen Land, dafür, dagegen, eigene Meinung), je 5 Stichpunkt-Ideen; Redemittel gelten für alle Themen.",
+ "redemittel": {
+  "einleitung": [
+   "Ich möchte heute über das Thema ... sprechen.",
+   "In meinem Vortrag geht es um die Frage, ob ...",
+   "Das Thema ... wird in der Öffentlichkeit viel diskutiert, und ich möchte es aus mehreren Blickwinkeln betrachten."
+  ],
+  "ueberleitung": [
+   "Ich möchte zunächst mit einem Beispiel aus meiner eigenen Erfahrung beginnen.",
+   "Kommen wir nun zur Situation in meinem Heimatland.",
+   "Nach diesen Argumenten stellt sich die Frage, was auf der anderen Seite steht."
+  ],
+  "abwaegen": [
+   "Auf der einen Seite spricht dafür, dass ..., auf der anderen Seite darf man nicht übersehen, dass ...",
+   "Diesem Argument lässt sich entgegenhalten, dass ...",
+   "So überzeugend das klingt, man sollte auch bedenken, dass ..."
+  ],
+  "schluss": [
+   "Zusammenfassend lässt sich sagen, dass für mich die Vorteile überwiegen, weil ...",
+   "Meiner persönlichen Ansicht nach sollte man ..., solange ...",
+   "Ich komme zu dem Schluss, dass ..., und danke Ihnen für Ihre Aufmerksamkeit."
+  ]
+ },
+ "topics": [
+  {
+   "id": "s1_vortrag_01",
+   "topicDe": "Ehrenamtliche Arbeit",
+   "task": "Sprechen Aufgabe 1",
+   "format": "Vortrag, ca. 3 bis 4 Minuten, 5 Inhaltspunkte",
+   "prep_min": 15,
+   "stimulus": "Viele Menschen engagieren sich ehrenamtlich, etwa in Vereinen oder in der Flüchtlingshilfe. Gleichzeitig wird es für viele Organisationen schwieriger, Freiwillige zu finden.",
+   "points": [
+    "Beispiele (eigene Erfahrung?)",
+    "Situation in Ihrem eigenen Land",
+    "Argumente, die dafür sprechen",
+    "Argumente, die dagegen sprechen",
+    "Ihre persönliche Meinung"
+   ],
+   "ideas": [
+    "eigene Erfahrung oder ein Beispiel aus dem Bekanntenkreis nennen",
+    "Rolle von Vereinen und Freiwilligenarbeit im eigenen Land beschreiben",
+    "dafür: Sinnstiftung, Kontakte, Berufserfahrung, etwas zurückgeben",
+    "dagegen: Zeitdruck durch Beruf und Familie, Gefahr der Überlastung, fehlende Anerkennung",
+    "eigene Meinung: Ehrenamt lohnt sich, wenn die Aufgabe zur eigenen Zeit passt"
+   ],
+   "authorship": "Thema, Inhaltspunkte, Ideen und Redemittel geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "id": "s1_vortrag_02",
+   "topicDe": "Lebenslanges Lernen",
+   "task": "Sprechen Aufgabe 1",
+   "format": "Vortrag, ca. 3 bis 4 Minuten, 5 Inhaltspunkte",
+   "prep_min": 15,
+   "stimulus": "Berufe verändern sich heute schneller als früher. Viele Menschen bilden sich deshalb neben der Arbeit weiter, manche bis ins hohe Alter.",
+   "points": [
+    "Beispiele (eigene Erfahrung?)",
+    "Situation in Ihrem eigenen Land",
+    "Argumente, die dafür sprechen",
+    "Argumente, die dagegen sprechen",
+    "Ihre persönliche Meinung"
+   ],
+   "ideas": [
+    "eine eigene Weiterbildung oder die eines Bekannten als Beispiel",
+    "Bedeutung von Weiterbildung und Volkshochschulen im eigenen Land",
+    "dafür: berufliche Chancen, geistige Beweglichkeit, Kontakt zu anderen",
+    "dagegen: Kosten, Doppelbelastung neben dem Beruf, Druck durch ständige Anforderungen",
+    "eigene Meinung: Lernen als festen Teil des Lebens sehen, aber ohne Zwang"
+   ],
+   "authorship": "Thema, Inhaltspunkte, Ideen und Redemittel geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "id": "s1_vortrag_03",
+   "topicDe": "Klimafreundliche Ernährung",
+   "task": "Sprechen Aufgabe 1",
+   "format": "Vortrag, ca. 3 bis 4 Minuten, 5 Inhaltspunkte",
+   "prep_min": 15,
+   "stimulus": "Immer mehr Menschen verzichten ganz oder teilweise auf Fleisch, um das Klima zu schonen. Andere halten das für eine private Entscheidung, die nichts bringt.",
+   "points": [
+    "Beispiele (eigene Erfahrung?)",
+    "Situation in Ihrem eigenen Land",
+    "Argumente, die dafür sprechen",
+    "Argumente, die dagegen sprechen",
+    "Ihre persönliche Meinung"
+   ],
+   "ideas": [
+    "eigene Essgewohnheiten oder ein Erlebnis als Beispiel",
+    "Rolle von vegetarischer Ernährung und Regionalität im eigenen Land",
+    "dafür: geringerer CO2-Ausstoß, Tierwohl, oft gesündere Ernährung",
+    "dagegen: höhere Preise, Gewohnheiten ändern sich schwer, regionale Unterschiede",
+    "eigene Meinung: weniger Fleisch statt Verzicht, Schritt für Schritt"
+   ],
+   "authorship": "Thema, Inhaltspunkte, Ideen und Redemittel geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "id": "s1_vortrag_04",
+   "topicDe": "Kostenloser öffentlicher Nahverkehr",
+   "task": "Sprechen Aufgabe 1",
+   "format": "Vortrag, ca. 3 bis 4 Minuten, 5 Inhaltspunkte",
+   "prep_min": 15,
+   "stimulus": "Einige Städte diskutieren, Busse und Bahnen für alle kostenlos anzubieten, um den Autoverkehr zu verringern.",
+   "points": [
+    "Beispiele (eigene Erfahrung?)",
+    "Situation in Ihrem eigenen Land",
+    "Argumente, die dafür sprechen",
+    "Argumente, die dagegen sprechen",
+    "Ihre persönliche Meinung"
+   ],
+   "ideas": [
+    "eigene Erfahrung mit Bus oder Bahn im Alltag",
+    "Zustand und Preis des Nahverkehrs im eigenen Land",
+    "dafür: weniger Autos, sozial gerecht, einfache Nutzung ohne Ticketkauf",
+    "dagegen: hohe Kosten für die Kommune, Überfüllung, wer zahlt den Ausbau",
+    "eigene Meinung: sinnvoll nur mit genug Geld für mehr Züge und Busse"
+   ],
+   "authorship": "Thema, Inhaltspunkte, Ideen und Redemittel geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "id": "s1_vortrag_05",
+   "topicDe": "Soziale Medien und Meinungsbildung",
+   "task": "Sprechen Aufgabe 1",
+   "format": "Vortrag, ca. 3 bis 4 Minuten, 5 Inhaltspunkte",
+   "prep_min": 15,
+   "stimulus": "Viele Menschen informieren sich vor allem über soziale Netzwerke. Kritiker warnen vor Filterblasen und gezielter Beeinflussung.",
+   "points": [
+    "Beispiele (eigene Erfahrung?)",
+    "Situation in Ihrem eigenen Land",
+    "Argumente, die dafür sprechen",
+    "Argumente, die dagegen sprechen",
+    "Ihre persönliche Meinung"
+   ],
+   "ideas": [
+    "eigene Nutzung oder ein konkretes Erlebnis mit Nachrichten im Netz",
+    "Bedeutung sozialer Medien gegenüber Zeitung und Fernsehen im eigenen Land",
+    "dafür: schnelle Information, viele Stimmen, niedrige Schwelle zur Beteiligung",
+    "dagegen: Filterblase, Falschnachrichten, Druck und Hetze",
+    "eigene Meinung: nützlich, aber nur mit Quellenkritik und bewusster Auswahl"
+   ],
+   "authorship": "Thema, Inhaltspunkte, Ideen und Redemittel geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "id": "s1_vortrag_06",
+   "topicDe": "Älter werden: Stadt oder Land",
+   "task": "Sprechen Aufgabe 1",
+   "format": "Vortrag, ca. 3 bis 4 Minuten, 5 Inhaltspunkte",
+   "prep_min": 15,
+   "stimulus": "Im Alter stellt sich vielen die Frage, ob sie in der Stadt bleiben oder aufs Land ziehen sollen. Beides hat Vorteile.",
+   "points": [
+    "Beispiele (eigene Erfahrung?)",
+    "Situation in Ihrem eigenen Land",
+    "Argumente, die dafür sprechen",
+    "Argumente, die dagegen sprechen",
+    "Ihre persönliche Meinung"
+   ],
+   "ideas": [
+    "Beispiel aus der eigenen Familie, etwa Großeltern",
+    "typische Wohnsituation älterer Menschen im eigenen Land",
+    "dafür Stadt: kurze Wege, Ärzte und Kultur in der Nähe, weniger Einsamkeit",
+    "dagegen Stadt: Lärm, hohe Mieten; dafür Land: Ruhe, Natur, günstiger Wohnen",
+    "eigene Meinung: entscheidend sind Ärzte und soziale Kontakte, nicht der Ort selbst"
+   ],
+   "authorship": "Thema, Inhaltspunkte, Ideen und Redemittel geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "id": "s1_vortrag_07",
+   "topicDe": "Sport im Alltag",
+   "task": "Sprechen Aufgabe 1",
+   "format": "Vortrag, ca. 3 bis 4 Minuten, 5 Inhaltspunkte",
+   "prep_min": 15,
+   "stimulus": "Viele Erwachsene bewegen sich zu wenig. Manche fordern deshalb mehr Sportangebote am Arbeitsplatz oder im Viertel.",
+   "points": [
+    "Beispiele (eigene Erfahrung?)",
+    "Situation in Ihrem eigenen Land",
+    "Argumente, die dafür sprechen",
+    "Argumente, die dagegen sprechen",
+    "Ihre persönliche Meinung"
+   ],
+   "ideas": [
+    "eigene Sportgewohnheiten oder ein Beispiel aus dem Alltag",
+    "Stellenwert von Sport und Bewegung im eigenen Land",
+    "dafür: Gesundheit, Ausgleich zum Sitzen, gemeinsame Aktivität",
+    "dagegen: Zeitmangel, Verletzungsrisiko, Druck kann abschrecken",
+    "eigene Meinung: kleine feste Einheiten sind realistischer als große Vorsätze"
+   ],
+   "authorship": "Thema, Inhaltspunkte, Ideen und Redemittel geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "id": "s1_vortrag_08",
+   "topicDe": "Fremdsprachenlernen mit Künstlicher Intelligenz",
+   "task": "Sprechen Aufgabe 1",
+   "format": "Vortrag, ca. 3 bis 4 Minuten, 5 Inhaltspunkte",
+   "prep_min": 15,
+   "stimulus": "Apps und Chatbots versprechen heute, Sprachen schneller beizubringen als Kurse. Manche Lehrer sehen darin eine Konkurrenz.",
+   "points": [
+    "Beispiele (eigene Erfahrung?)",
+    "Situation in Ihrem eigenen Land",
+    "Argumente, die dafür sprechen",
+    "Argumente, die dagegen sprechen",
+    "Ihre persönliche Meinung"
+   ],
+   "ideas": [
+    "eigene Erfahrung mit einer Sprach-App oder einem Kurs",
+    "wie Sprachen im eigenen Land meist gelernt werden",
+    "dafür: jederzeit verfügbar, individuelles Tempo, günstig, keine Scheu beim Sprechen",
+    "dagegen: keine echte Korrektur der Aussprache, fehlende Gruppe, Motivation fällt weg",
+    "eigene Meinung: gute Ergänzung, ersetzt aber keinen Unterricht mit Menschen"
+   ],
+   "authorship": "Thema, Inhaltspunkte, Ideen und Redemittel geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "id": "s1_vortrag_09",
+   "topicDe": "Teilen statt Besitzen",
+   "task": "Sprechen Aufgabe 1",
+   "format": "Vortrag, ca. 3 bis 4 Minuten, 5 Inhaltspunkte",
+   "prep_min": 15,
+   "stimulus": "Autos, Werkzeuge oder Kleidung muss man heute nicht mehr kaufen, man kann sie teilen oder leihen. Manche sehen darin die Zukunft des Konsums.",
+   "points": [
+    "Beispiele (eigene Erfahrung?)",
+    "Situation in Ihrem eigenen Land",
+    "Argumente, die dafür sprechen",
+    "Argumente, die dagegen sprechen",
+    "Ihre persönliche Meinung"
+   ],
+   "ideas": [
+    "eigenes Beispiel, etwa Carsharing oder geliehene Geräte",
+    "Verbreitung von Sharing-Angeboten im eigenen Land",
+    "dafür: spart Geld und Ressourcen, weniger Ballast zu Hause",
+    "dagegen: Verfügbarkeit nicht sicher, Verantwortung bei Schäden unklar",
+    "eigene Meinung: sinnvoll bei Dingen, die man selten braucht"
+   ],
+   "authorship": "Thema, Inhaltspunkte, Ideen und Redemittel geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "id": "s1_vortrag_10",
+   "topicDe": "Arbeiten im Ausland",
+   "task": "Sprechen Aufgabe 1",
+   "format": "Vortrag, ca. 3 bis 4 Minuten, 5 Inhaltspunkte",
+   "prep_min": 15,
+   "stimulus": "Immer mehr Fachkräfte gehen für einige Jahre ins Ausland, um zu arbeiten. Das bringt Chancen, aber auch Schwierigkeiten.",
+   "points": [
+    "Beispiele (eigene Erfahrung?)",
+    "Situation in Ihrem eigenen Land",
+    "Argumente, die dafür sprechen",
+    "Argumente, die dagegen sprechen",
+    "Ihre persönliche Meinung"
+   ],
+   "ideas": [
+    "eigenes Beispiel oder das eines Bekannten, der im Ausland war",
+    "wie üblich Auslandsaufenthalte bei jungen Menschen im eigenen Land sind",
+    "dafür: Sprache und Kultur lernen, Karrierechancen, Selbstständigkeit",
+    "dagegen: Heimweh, Bürokratie, soziale Netzwerke gehen verloren",
+    "eigene Meinung: eine gute Erfahrung, wenn der Rückweg offen bleibt"
+   ],
+   "authorship": "Thema, Inhaltspunkte, Ideen und Redemittel geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "id": "s1_vortrag_11",
+   "topicDe": "Bargeld oder Kartenzahlung",
+   "task": "Sprechen Aufgabe 1",
+   "format": "Vortrag, ca. 3 bis 4 Minuten, 5 Inhaltspunkte",
+   "prep_min": 15,
+   "stimulus": "In manchen Ländern zahlt fast niemand mehr bar, in anderen gilt Bargeld als verlässlich und datenschutzfreundlich.",
+   "points": [
+    "Beispiele (eigene Erfahrung?)",
+    "Situation in Ihrem eigenen Land",
+    "Argumente, die dafür sprechen",
+    "Argumente, die dagegen sprechen",
+    "Ihre persönliche Meinung"
+   ],
+   "ideas": [
+    "eigene Zahlungsgewohnheiten im Alltag",
+    "Rolle des Bargelds im eigenen Land",
+    "dafür Karte: schnell, hygienisch, gute Übersicht über Ausgaben",
+    "dagegen Karte: Datenweitergabe, technische Pannen, ältere Menschen haben Probleme",
+    "eigene Meinung: beides sollte möglich bleiben, niemand darf ausgeschlossen werden"
+   ],
+   "authorship": "Thema, Inhaltspunkte, Ideen und Redemittel geschrieben von Instinct, nicht von Menschen geprüft"
+  },
+  {
+   "id": "s1_vortrag_12",
+   "topicDe": "Schlaf und Leistung",
+   "task": "Sprechen Aufgabe 1",
+   "format": "Vortrag, ca. 3 bis 4 Minuten, 5 Inhaltspunkte",
+   "prep_min": 15,
+   "stimulus": "Schlafforscher warnen, dass viele Menschen dauerhaft zu wenig schlafen. Manche Firmen erlauben sogar ein Mittagsschläfchen im Büro.",
+   "points": [
+    "Beispiele (eigene Erfahrung?)",
+    "Situation in Ihrem eigenen Land",
+    "Argumente, die dafür sprechen",
+    "Argumente, die dagegen sprechen",
+    "Ihre persönliche Meinung"
+   ],
+   "ideas": [
+    "eigene Erfahrung mit zu wenig Schlaf, etwa in der Prüfungszeit",
+    "Umgang mit Schlaf und Arbeitszeiten im eigenen Land",
+    "dafür mehr Schlaf: Konzentration, Gesundheit, weniger Fehler und Unfälle",
+    "dagegen: volle Terminpläne, Druck, späte Verpflichtungen im Alltag",
+    "eigene Meinung: Schlaf ist keine Faulheit, sondern Grundlage von Leistung"
+   ],
+   "authorship": "Thema, Inhaltspunkte, Ideen und Redemittel geschrieben von Instinct, nicht von Menschen geprüft"
+  }
+ ]
+}
