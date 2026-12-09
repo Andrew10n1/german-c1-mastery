@@ -26,6 +26,63 @@
  "items": [
   {
    "placementOrder": 1,
+   "difficultyScore": 7.61,
+   "task": {
+    "id": "lesen_t2_satz_wp9508",
+    "skill": "LESEN",
+    "teil": 2,
+    "format": "SATZERGAENZUNG",
+    "domain": "CULTURE_ARTS",
+    "titleDe": "Oktoberfest: Oide Wiesn",
+    "instructionDe": "Lesen Sie den Text. Welcher Satz passt in welche Lücke? Zwei Sätze bleiben übrig.",
+    "passageDe": "Anlässlich des 200-jährigen Jubiläums wurde 2010 erstmals am Südende der Theresienwiese ein historisches Oktoberfest („Oide Wiesn“) auf dem Areal des Bayerischen Zentral-Landwirtschaftsfestes gestaltet. [1] Auf dem fünf Hektar umfassenden abgezäunten Gelände präsentierten sich historische Fahrgeschäfte, Festzelte und andere historische Attraktionen wie das Humoristische Velodrom, eine Steckerlfischbraterei, ein Kettenkarussell oder ein Zuckerwattestand. [2] Das Tierzelt beinhaltet unter anderem einen Streichelzoo und wird vom Tierpark Hellabrunn sowie dem Bayerischen Bauernverband betreut. Das Münchner Stadtmuseum übernahm die Gestaltung des Museumszeltes. Begleitet wurde die Jubiläumswiesn von einem künstlerischen und kulturellen Rahmenprogramm, in dem beispielsweise die Biermösl Blosn auftrat. [3] Die sechs Münchner Brauereien Augustiner, Hacker-Pschorr, Hofbräu, Löwenbräu, Paulaner und Spaten präsentierten ausschließlich hier ein gemeinsam gebrautes, dunkles Spezialbier, das nach einer historischen Rezeptur vom Beginn des 19. Jahrhunderts hergestellt wurde. Die Maßkrüge in den Festzelten trugen demgemäß die Aufschrift Münchner Bier und nicht das Unternehmenslogo einer einzelnen Brauerei. Im Gegensatz zum restlichen Oktoberfest schloss die „Oide Wiesn“ bereits um 20 Uhr. Statt der von der Stadtverwaltung erwarteten 300.000 Gäste kamen weit mehr als eine halbe Million Besucher. Das Gelände musste mehrfach, wie sonst nur Bierzelte, wegen Überfüllung vorübergehend geschlossen werden.",
+    "pool": [
+     "Anschließend werden auf der Treppe der Bavaria zwölf Böllerschüsse abgegeben.",
+     "Gegen Eintritt können neben dem Museums- ein Tierzelt sowie die Pferderennbahn besichtigt werden.",
+     "Namensgebend für das Festzelt war eine bekannte Bühnenfigur des 2009 verstorbenen Schauspielers Jörg Hube.",
+     "Es eröffnete einen Tag vor Beginn des eigentlichen Oktoberfestes gleichfalls mit dem Fassanstich durch den Oberbürgermeister.",
+     "Am ersten Wiesn-Sonntag ziehen 8.000 Teilnehmer in ihren historischen Festtagstrachten vom Maximilianeum aus auf einer sieben Kilometer langen Strecke bis zur Festwiese."
+    ],
+    "questions": [
+     {
+      "id": "lesen_t2_satz_wp9508_q1",
+      "stemDe": "Lücke 1",
+      "correctIndex": 3,
+      "explanationDe": "Im Originaltext steht an dieser Stelle: „Es eröffnete einen Tag vor Beginn des eigentlichen Oktoberfestes gleichfalls mit dem Fassanstich durch den Oberbürgermeister.“"
+     },
+     {
+      "id": "lesen_t2_satz_wp9508_q2",
+      "stemDe": "Lücke 2",
+      "correctIndex": 1,
+      "explanationDe": "Im Originaltext steht an dieser Stelle: „Gegen Eintritt können neben dem Museums- ein Tierzelt sowie die Pferderennbahn besichtigt werden.“"
+     },
+     {
+      "id": "lesen_t2_satz_wp9508_q3",
+      "stemDe": "Lücke 3",
+      "correctIndex": 2,
+      "explanationDe": "Im Originaltext steht an dieser Stelle: „Namensgebend für das Festzelt war eine bekannte Bühnenfigur des 2009 verstorbenen Schauspielers Jörg Hube.“"
+     }
+    ],
+    "source": {
+     "sourceName": "Wikipedia (de)",
+     "sourceTitle": "Oktoberfest",
+     "sourceUrl": "https://de.wikipedia.org/w/index.php?title=Oktoberfest&oldid=272148031",
+     "historyUrl": "https://de.wikipedia.org/w/index.php?title=Oktoberfest&action=history",
+     "revisionId": 272148031,
+     "revisionTimestamp": "2026-11-14T07:57:07Z",
+     "textLicense": "CC-BY-SA-4.0",
+     "textLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+     "authors": "Wikipedia-Autorinnen und -Autoren, siehe historyUrl",
+     "retrievedAt": "2026-12-09",
+     "shareAlike": true,
+     "attribution": "„Oktoberfest“, Wikipedia (de), Version 272148031 vom 2026-11-14, https://de.wikipedia.org/w/index.php?title=Oktoberfest&oldid=272148031 , Autoren siehe Versionsgeschichte, CC BY-SA 4.0"
+    },
+    "processing": "Automatisch: Sätze aus dem Originalabschnitt entfernt; zwei Störsätze stammen aus anderen Abschnitten desselben Artikels. Ein weiterer Originalsatz mit beschädigtem Quellenverweis wurde entfernt. Kein Satz neu geschrieben.",
+    "modified": true
+   }
+  },
+  {
+   "placementOrder": 2,
    "difficultyScore": 8.9,
    "task": {
     "id": "lesen_t4_zuord_wp115",
@@ -88,7 +145,7 @@
    }
   },
   {
-   "placementOrder": 2,
+   "placementOrder": 3,
    "difficultyScore": 8.96,
    "task": {
     "id": "lesen_t4_zuord_wp2532426",
@@ -151,7 +208,7 @@
    }
   },
   {
-   "placementOrder": 3,
+   "placementOrder": 4,
    "difficultyScore": 9.56,
    "task": {
     "id": "lesen_t2_satz_wp37",
@@ -208,7 +265,7 @@
    }
   },
   {
-   "placementOrder": 4,
+   "placementOrder": 5,
    "difficultyScore": 9.96,
    "task": {
     "id": "lesen_t4_zuord_wp24",
@@ -271,7 +328,7 @@
    }
   },
   {
-   "placementOrder": 5,
+   "placementOrder": 6,
    "difficultyScore": 10.19,
    "task": {
     "id": "lesen_t2_satz_wp26",
@@ -328,7 +385,7 @@
    }
   },
   {
-   "placementOrder": 6,
+   "placementOrder": 7,
    "difficultyScore": 10.47,
    "task": {
     "id": "lesen_t4_zuord_wp90",
@@ -391,7 +448,7 @@
    }
   },
   {
-   "placementOrder": 7,
+   "placementOrder": 8,
    "difficultyScore": 10.48,
    "task": {
     "id": "lesen_t2_satz_wp19",
@@ -448,7 +505,7 @@
    }
   },
   {
-   "placementOrder": 8,
+   "placementOrder": 9,
    "difficultyScore": 10.82,
    "task": {
     "id": "lesen_t2_satz_wp29",
@@ -505,7 +562,7 @@
    }
   },
   {
-   "placementOrder": 9,
+   "placementOrder": 10,
    "difficultyScore": 10.88,
    "task": {
     "id": "lesen_t4_zuord_wp109",
@@ -568,7 +625,7 @@
    }
   },
   {
-   "placementOrder": 10,
+   "placementOrder": 11,
    "difficultyScore": 11.23,
    "task": {
     "id": "lesen_t4_zuord_wp45",
@@ -631,7 +688,7 @@
    }
   },
   {
-   "placementOrder": 11,
+   "placementOrder": 12,
    "difficultyScore": 11.25,
    "task": {
     "id": "lesen_t2_satz_wp08",
@@ -688,7 +745,7 @@
    }
   },
   {
-   "placementOrder": 12,
+   "placementOrder": 13,
    "difficultyScore": 11.55,
    "task": {
     "id": "lesen_t4_zuord_wp91",
@@ -751,7 +808,7 @@
    }
   },
   {
-   "placementOrder": 13,
+   "placementOrder": 14,
    "difficultyScore": 11.61,
    "task": {
     "id": "lesen_t2_satz_wp30",
@@ -808,7 +865,7 @@
    }
   },
   {
-   "placementOrder": 14,
+   "placementOrder": 15,
    "difficultyScore": 11.85,
    "task": {
     "id": "lesen_t2_satz_wp02",
@@ -865,7 +922,7 @@
    }
   },
   {
-   "placementOrder": 15,
+   "placementOrder": 16,
    "difficultyScore": 11.91,
    "task": {
     "id": "lesen_t4_zuord_wp83",
@@ -928,7 +985,7 @@
    }
   },
   {
-   "placementOrder": 16,
+   "placementOrder": 17,
    "difficultyScore": 12.25,
    "task": {
     "id": "lesen_t4_zuord_wp19",
@@ -991,7 +1048,7 @@
    }
   },
   {
-   "placementOrder": 17,
+   "placementOrder": 18,
    "difficultyScore": 12.37,
    "task": {
     "id": "lesen_t2_satz_wp13",
