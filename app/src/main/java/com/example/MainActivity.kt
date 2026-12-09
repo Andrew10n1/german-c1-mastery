@@ -1006,7 +1006,15 @@ fun GermanC1AppRoot(
                             com.example.ui.screens.SchwachstellenScreen(
                                 groups = g,
                                 texts = com.example.data.resource.LiveTextPool.snapshot().map { it.text },
-                                picker = if (ranks.isEmpty()) null else com.example.domain.engine.SessionExercisePicker.default(ranks),
+                                // GAP, CONNECTOR and PREPOSITION are multiple choice; WORD_ORDER is not rendered in this round. Clause kinds work without ranks.
+                                picker = com.example.domain.engine.SessionExercisePicker.default(
+                                    ranks,
+                                    setOf(
+                                        com.example.domain.engine.ArticleExerciseKind.PREPOSITION,
+                                        com.example.domain.engine.ArticleExerciseKind.CONNECTOR,
+                                        com.example.domain.engine.ArticleExerciseKind.GAP,
+                                    ),
+                                ),
                                 onMastered = { key ->
                                     scope.launch(kotlinx.coroutines.Dispatchers.IO) {
                                         runCatching { com.example.data.settings.ErrorJournalStore.markMastered(context.errorJournalDataStore, key) }
