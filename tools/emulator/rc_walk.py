@@ -411,7 +411,7 @@ def walk_podcasts(prefix):
     # 2. Commons WebM: a catalogue entry marked "Video in der App".
     xml = dump('%s_pod_list_b' % prefix)
     found = False
-    for k in range(16):
+    for k in range(26):
         if tap(xml, ['Video in der App'], ymin=300):
             found = True; break
         sh('adb shell input swipe 540 1800 540 700 400', 20); time.sleep(2)
