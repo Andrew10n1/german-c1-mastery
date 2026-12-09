@@ -96,6 +96,25 @@ object GrammarPatternCatalog {
             nameDe = "Partizip als Attribut",
             hintDe = "der folgende Absatz, die führenden Firmen: Partizip I und II vor dem Nomen mit Adjektivendung.",
             topicTags = setOf("partizipialattribut")
+        ),
+        // 9 Dec 2026: colloquial patterns, real sentences from Wiktionary/Tatoeba. Names and hints are drafts: EDITORIAL REVIEW.
+        GrammarPattern(
+            id = "umgangssprache_kontraktion",
+            nameDe = "Umgangssprache: verschliffene Formen",
+            hintDe = "gehts, wenns, aufm, vorm, biste: gesprochene Kurzformen; im formellen Text schreibt man die volle Form.",
+            topicTags = setOf("umgangssprache_kontraktion")
+        ),
+        GrammarPattern(
+            id = "umgangssprache_partikel",
+            nameDe = "Umgangssprache: Modalpartikeln",
+            hintDe = "halt, eben, ja, doch, mal, schon: kleine Wörter, die im Gespräch Haltung und Ton färben.",
+            topicTags = setOf("umgangssprache_partikel")
+        ),
+        GrammarPattern(
+            id = "umgangssprache_wort",
+            nameDe = "Umgangssprache: Wörter",
+            hintDe = "Wörter, die das Wörterbuch als umgangssprachlich oder salopp markiert; im formellen Text meist unpassend.",
+            topicTags = setOf("umgangssprache_wort")
         )
     )
 

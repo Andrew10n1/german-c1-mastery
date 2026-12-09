@@ -45,7 +45,9 @@ object GrammarClozeLoader {
         "c1_cloze_wikipedia_004_nomen_verb.json", "c1_cloze_wikipedia_005_nominalisierung.json",
         "c1_cloze_wikipedia_006_adjektiv_nomen.json",
         "c1_cloze_wikipedia_007_nomen_verb.json", "c1_cloze_wikipedia_008_nominalisierung.json",
-        "c1_cloze_wikipedia_009_adjektiv_nomen.json"
+        "c1_cloze_wikipedia_009_adjektiv_nomen.json",
+        // 9 Dec 2026: colloquial German (Wiktionary CC BY-SA 4.0, Tatoeba CC BY 2.0 FR); built by scripts/build_colloquial_batches.py
+        "c1_cloze_umgangssprache_010_wiktionary.json", "c1_cloze_umgangssprache_011_tatoeba.json"
     )
 
     fun load(context: Context?): List<GrammarClozeItem> {

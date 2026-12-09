@@ -346,3 +346,12 @@ Unverified:
 6. `ErrorLog` call sites: MainViewModel.reportFailure, beginAuthenticLessonStage, startup job, ArticleReader preference write. `reportFailure(what, ...)` callers must pass a fixed label, not learner text (not audited for every caller).
 7. `ErrorLog` file (filesDir/error-log/errors.log) is not removed by "Berichte löschen"; it is bounded to 50 lines.
 8. Schema version is read from the open Room DB (`openHelper.readableDatabase.version`); on a DB that is not yet open this opens it on the IO thread.
+## 9 Dec 2026: Umgangssprache cloze batches (branch `claude/umgangssprache-content`), UNVERIFIED list
+Built: `scripts/build_colloquial_batches.py` (+ offline tests), 893 real-sentence cloze items (Wiktionary 633, Tatoeba 260), 6 unwired pairs, three new `GrammarPatternCatalog` patterns. Ran: python tests (11 OK); `ClozeBatchIntegrityTest`, `GrammarClozeLoaderTest`, `GrammarPatternSrsTest`, `GrammarFaelligScreenTest` (26 pass).
+Unverified:
+1. Emulator: the three new rows in Grammatik fällig / Weitere Muster were never seen on a device; `rc_walk.py` not run.
+2. Wiktionary licence (CC BY-SA 4.0) taken from general knowledge of Wikimedia; no live footer read. Whether unreferenced Wiktionary examples are original editor text cannot be verified.
+3. Tatoeba sentences may be CC0 or CC BY 2.0 FR individually; all are labelled CC BY 2.0 FR. Tatoeba audio not used (audio licences blank or NC).
+4. German quality: ambiguous particle distractors, regional/rare words and odd sense labels were not reviewed by a human; the pattern names and hints are drafts.
+5. Common Voice, Leipzig, Wikiquote, UD, FOLK, OpenSLR: not inspected.
+6. Full CI, lint baseline counts and the screenshot job not run.

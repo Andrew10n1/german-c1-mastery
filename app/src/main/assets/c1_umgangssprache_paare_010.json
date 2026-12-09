@@ -1,0 +1,80 @@
+[
+ {
+  "id": "ugs-paar-gehts-1",
+  "umgangssprachlich": "gehts",
+  "standard": "geht es",
+  "beispiel": "Gehts dir wieder besser oder hast du immer noch Zahnweh?",
+  "source": "de.wiktionary.org",
+  "source_title": "gehts",
+  "source_url": "https://de.wiktionary.org/wiki/gehts",
+  "author": "Wiktionary-Autoren (Versionsgeschichte: https://de.wiktionary.org/w/index.php?title=gehts&action=history)",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+  "processing": "pair = headword and the expansion written in the Wiktionary sense line itself; example = editor-written Wiktionary example; no text written"
+ },
+ {
+  "id": "ugs-paar-habs-1",
+  "umgangssprachlich": "habs",
+  "standard": "habe es",
+  "beispiel": "Eureka, ich habs!",
+  "source": "de.wiktionary.org",
+  "source_title": "habs",
+  "source_url": "https://de.wiktionary.org/wiki/habs",
+  "author": "Wiktionary-Autoren (Versionsgeschichte: https://de.wiktionary.org/w/index.php?title=habs&action=history)",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+  "processing": "pair = headword and the expansion written in the Wiktionary sense line itself; example = editor-written Wiktionary example; no text written"
+ },
+ {
+  "id": "ugs-paar-untern-1",
+  "umgangssprachlich": "untern",
+  "standard": "unter den",
+  "beispiel": "Guck mal untern Stuhl, vielleicht liegt dort deine Brille.",
+  "source": "de.wiktionary.org",
+  "source_title": "untern",
+  "source_url": "https://de.wiktionary.org/wiki/untern",
+  "author": "Wiktionary-Autoren (Versionsgeschichte: https://de.wiktionary.org/w/index.php?title=untern&action=history)",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+  "processing": "pair = headword and the expansion written in the Wiktionary sense line itself; example = editor-written Wiktionary example; no text written"
+ },
+ {
+  "id": "ugs-paar-vorm-1",
+  "umgangssprachlich": "vorm",
+  "standard": "vor dem",
+  "beispiel": "Das Kind sitzt wiedermal vorm Fernseher.",
+  "source": "de.wiktionary.org",
+  "source_title": "vorm",
+  "source_url": "https://de.wiktionary.org/wiki/vorm",
+  "author": "Wiktionary-Autoren (Versionsgeschichte: https://de.wiktionary.org/w/index.php?title=vorm&action=history)",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+  "processing": "pair = headword and the expansion written in the Wiktionary sense line itself; example = editor-written Wiktionary example; no text written"
+ },
+ {
+  "id": "ugs-paar-wenns-1",
+  "umgangssprachlich": "wenns",
+  "standard": "wenn es",
+  "beispiel": "Wenns brennt, ruft man die Feuerwehr und rennt am besten weg.",
+  "source": "de.wiktionary.org",
+  "source_title": "wenns",
+  "source_url": "https://de.wiktionary.org/wiki/wenns",
+  "author": "Wiktionary-Autoren (Versionsgeschichte: https://de.wiktionary.org/w/index.php?title=wenns&action=history)",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+  "processing": "pair = headword and the expansion written in the Wiktionary sense line itself; example = editor-written Wiktionary example; no text written"
+ },
+ {
+  "id": "ugs-paar-uebern-1",
+  "umgangssprachlich": "übern",
+  "standard": "über den",
+  "beispiel": "Schaffst du es übern Graben zu springen?",
+  "source": "de.wiktionary.org",
+  "source_title": "übern",
+  "source_url": "https://de.wiktionary.org/wiki/%C3%BCbern",
+  "author": "Wiktionary-Autoren (Versionsgeschichte: https://de.wiktionary.org/w/index.php?title=%C3%BCbern&action=history)",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+  "processing": "pair = headword and the expansion written in the Wiktionary sense line itself; example = editor-written Wiktionary example; no text written"
+ }
+]
