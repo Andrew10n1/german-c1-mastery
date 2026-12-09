@@ -18,7 +18,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -142,7 +141,7 @@ internal fun SpeakingFeedbackSection(
     unclearIsAcoustic: Boolean,
     modifier: Modifier = Modifier
 ) {
-    val activity = LocalContext.current as? ComponentActivity
+    val activity = androidx.activity.compose.LocalActivity.current as? ComponentActivity
     // Same activity-scoped instance MainActivity uses (as in TranscriptQuestionsSection); null in isolated previews.
     val vm: MainViewModel? = activity?.let { viewModel(viewModelStoreOwner = it) }
     val scope = rememberCoroutineScope()
