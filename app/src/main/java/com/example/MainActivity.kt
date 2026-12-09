@@ -112,10 +112,15 @@ class MainActivity : ComponentActivity() {
     // this the open_destination extra was read only in onCreate and dropped.
     private val pendingOpenDestination = MutableStateFlow<String?>(null)
 
+    // 8 Dec 2026: text or a link shared from another app (alias ShareToMeineQuellen). Held here until the
+    // Meine Quellen screen has pre-filled its input; nothing is added to the list without a tap.
+    private val pendingSharedText = MutableStateFlow<String?>(null)
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
         pendingOpenDestination.value = intent.getStringExtra(EXTRA_OPEN_DESTINATION)
+        ShareIntent.sharedInput(intent)?.let { pendingSharedText.value = it }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -129,6 +134,8 @@ class MainActivity : ComponentActivity() {
         // Item 11: read the reminder deep-link extra outside composition, once,
         // so the start destination is fixed from the launch intent.
         val openDestinationExtra = intent?.getStringExtra(EXTRA_OPEN_DESTINATION)
+        // A recreated activity (process death) must not replay the same share.
+        if (savedInstanceState == null) ShareIntent.sharedInput(intent)?.let { pendingSharedText.value = it }
 
         setContent {
             val rootViewModel: MainViewModel = viewModel()
@@ -168,7 +175,9 @@ class MainActivity : ComponentActivity() {
                         viewModel = rootViewModel,
                         openDestination = openDestinationExtra,
                         pendingOpenDestination = pendingOpenDestination,
-                        onPendingDestinationConsumed = { pendingOpenDestination.value = null }
+                        onPendingDestinationConsumed = { pendingOpenDestination.value = null },
+                        pendingSharedText = pendingSharedText,
+                        onSharedTextConsumed = { pendingSharedText.value = null }
                     )
                 }
             }
@@ -181,7 +190,9 @@ fun GermanC1AppRoot(
     viewModel: MainViewModel = viewModel(),
     openDestination: String? = null,
     pendingOpenDestination: StateFlow<String?> = MutableStateFlow(null),
-    onPendingDestinationConsumed: () -> Unit = {}
+    onPendingDestinationConsumed: () -> Unit = {},
+    pendingSharedText: StateFlow<String?> = MutableStateFlow(null),
+    onSharedTextConsumed: () -> Unit = {}
 ) {
     val controlState by viewModel.controlState.collectAsStateWithLifecycle()
     val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
@@ -326,6 +337,12 @@ fun GermanC1AppRoot(
             launchSingleTop = true
             restoreState = routeRestoresState(route)
         }
+    }
+
+    // Shared text from another app: open Meine Quellen; the screen takes the text and calls onSharedTextConsumed.
+    val sharedText by pendingSharedText.collectAsStateWithLifecycle()
+    LaunchedEffect(sharedText) {
+        if (sharedText != null) openSubScreen(ROUTE_MEINE_QUELLEN)
     }
 
     /**
@@ -1187,6 +1204,8 @@ fun GermanC1AppRoot(
                         val sentenceTranslationState by viewModel.sentenceTranslationState.collectAsStateWithLifecycle()
                         com.example.ui.screens.MeineQuellenScreen(
                             onBack = { popOrGoHome() },
+                            initialInput = sharedText,
+                            onInitialInputConsumed = onSharedTextConsumed,
                             wordLookupState = wordLookupState,
                             sentenceTranslationState = sentenceTranslationState,
                             onWordTapped = { word, sentence, sourceTitle -> viewModel.lookupTappedWord(word, sentence, sourceTitle) },

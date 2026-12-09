@@ -3,6 +3,7 @@ package com.example.ui.screens
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -37,6 +38,20 @@ class MeineQuellenScreenTest {
     private fun show(store: MySourceStore, importer: suspend (String) -> MySourceImporter.Prepared = { MySourceImporter.fromInput(it) }) {
         compose.setContent { GermanC1Theme { MeineQuellenScreen(onBack = {}, store = store, importer = importer) } }
         compose.waitForIdle()
+    }
+
+    @Test fun sharedTextPrefillsTheInputOnceAndWaitsForATap() {
+        val s = store()
+        var consumed = 0
+        compose.setContent {
+            GermanC1Theme { MeineQuellenScreen(onBack = {}, store = s, initialInput = "https://example.org/a", onInitialInputConsumed = { consumed++ }) }
+        }
+        compose.waitForIdle()
+        compose.onNodeWithTag("meine_quellen_input").assertTextContains("https://example.org/a")
+        compose.onNodeWithTag("meine_quellen_message").assertExists()
+        compose.onNodeWithTag("meine_quellen_add").assertIsEnabled()
+        assertEquals(1, consumed)
+        assertEquals(0, s.list().size)
     }
 
     @Test fun emptyListShowsTheHintAndAddIsDisabledUntilThereIsInput() {
