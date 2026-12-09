@@ -1,0 +1,73 @@
+{
+ "id": "c1_schreiben_redemittel",
+ "structure_note": "Redemittel fuer die drei Schreiben-Formate (12 Dec 2026 branch; 10 Dec 2026, Instinct): Forumsbeitrag in Ich-/wir-Form, Leserbrief und formeller Brief in Sie-Form. Je Format vier Phasen mit je drei Wendungen als Lernstuetze, keine Musterloesung.",
+ "label": "geschrieben von Instinct, nicht von Menschen geprüft",
+ "redemittel": {
+  "FORUMSBEITRAG": {
+   "einleitung": [
+    "Das Thema ... wird zurzeit viel diskutiert, und die Meinungen gehen weit auseinander.",
+    "In letzter Zeit lese ich immer wieder, dass ...",
+    "Ob ... wirklich sinnvoll ist, darüber lässt sich streiten."
+   ],
+   "position": [
+    "Aus meiner Sicht spricht vor allem dafür, dass ...",
+    "Ich sehe das deutlich kritischer: ...",
+    "Meiner Meinung nach überwiegen die Vorteile, denn ..."
+   ],
+   "beispiel": [
+    "Ein Beispiel aus meinem Alltag: ...",
+    "Ich selbst habe die Erfahrung gemacht, dass ...",
+    "Bei uns im Viertel zeigt sich das ganz konkret: ..."
+   ],
+   "appell": [
+    "Ich appelliere an alle: Wer ... erhalten will, muss auch selbst aktiv werden.",
+    "Mein Appell: Fangt klein an, aber fangt an.",
+    "Lasst uns gemeinsam ..., bevor es zu spät ist."
+   ]
+  },
+  "LESERBRIEF": {
+   "bezug": [
+    "Ihren Artikel zum Thema ... vom ... habe ich mit großem Interesse gelesen.",
+    "In Ihrem Kommentar vom ... vertreten Sie die These, dass ...",
+    "Ihr Beitrag über ... hat mich veranlasst, Ihnen zu schreiben."
+   ],
+   "standpunkt": [
+    "Dieser Einschätzung möchte ich entschieden widersprechen.",
+    "Ich stimme Ihnen in weiten Teilen zu, in einem Punkt sehe ich das jedoch anders.",
+    "Ihre Argumentation überzeugt mich nur zum Teil."
+   ],
+   "vorschlag": [
+    "Sinnvoll wäre aus meiner Sicht, ...",
+    "Ich schlage vor, dass ...",
+    "Ein erster Schritt könnte darin bestehen, ..."
+   ],
+   "schluss": [
+    "Ich bitte die Redaktion, das Thema weiter im Blick zu behalten.",
+    "Über eine Veröffentlichung meines Schreibens würde ich mich freuen.",
+    "Ich fordere die Verantwortlichen auf, ..."
+   ]
+  },
+  "FORMELLER_BRIEF": {
+   "bezug": [
+    "Ich beziehe mich auf Ihr Schreiben vom ...",
+    "Am ... habe ich bei Ihnen ...",
+    "Mit diesem Schreiben wende ich mich an Sie, weil ..."
+   ],
+   "anliegen": [
+    "Ich bitte Sie, den Vorgang zu prüfen und mir das Ergebnis schriftlich mitzuteilen.",
+    "Ich möchte Sie höflich um ... bitten.",
+    "Ich erlaube mir, folgendes Anliegen vorzutragen: ..."
+   ],
+   "forderung": [
+    "Ich fordere Sie daher auf, ...",
+    "Ich erwarte eine schriftliche Stellungnahme bis spätestens ...",
+    "Sollte ... nicht ..., sehe ich mich gezwungen, weitere Schritte zu prüfen."
+   ],
+   "gruss": [
+    "Ich danke Ihnen im Voraus für Ihre Mühe.",
+    "Für Rückfragen stehe ich Ihnen gern zur Verfügung.",
+    "Mit freundlichen Grüßen"
+   ]
+  }
+ }
+}

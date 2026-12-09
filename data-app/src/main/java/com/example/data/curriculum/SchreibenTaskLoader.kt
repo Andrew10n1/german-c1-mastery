@@ -3,6 +3,7 @@ package com.example.data.curriculum
 import android.content.Context
 import android.util.Log
 import org.json.JSONArray
+import org.json.JSONObject
 
 /**
  * Schreiben task bank (4 Dec 2026, Instinct). Lane S: 40 tasks (v2, 4 Dec 2026: Forumsbeitrag, Leserbrief,
@@ -44,6 +45,7 @@ object SchreibenTaskLoader {
     const val FILE = "c1_schreiben_tasks_instinct.json"
     const val MODEL_LABEL_DE = "Musterantwort, KI-entworfen (modellgeschätzt), nicht von Menschen geprüft."
     const val LABEL_DE = "KI-entworfen (modellgeschätzt), nicht von Menschen geprüft."
+    const val REDEMITTEL_FILE = "c1_schreiben_redemittel.json"
 
     fun load(context: Context?): List<SchreibenTask> {
         if (context == null) return emptyList()
@@ -77,5 +79,24 @@ object SchreibenTaskLoader {
                 )
             }.onFailure { Log.w(TAG, "Skipping task ${o.optString("id", "?")}: ${it.message}") }.getOrNull()
         }
+    }
+
+    /** Schreiben Redemittel bank: format (FORUMSBEITRAG, LESERBRIEF, FORMELLER_BRIEF) -> phase -> phrases. */
+    fun parseRedemittel(json: String?): Map<String, Map<String, List<String>>> {
+        val rm = json?.let { runCatching { JSONObject(it).optJSONObject("redemittel") }.getOrNull() } ?: return emptyMap()
+        return rm.keys().asSequence().associateWith { fmt ->
+            val phases = rm.optJSONObject(fmt)
+            phases?.keys()?.asSequence()?.associateWith { ph ->
+                val arr = phases.optJSONArray(ph)
+                if (arr == null) emptyList() else (0 until arr.length()).map { arr.getString(it) }
+            } ?: emptyMap()
+        }
+    }
+
+    fun loadRedemittel(context: Context?): Map<String, Map<String, List<String>>> {
+        if (context == null) return emptyMap()
+        val text = runCatching { context.assets.open(REDEMITTEL_FILE).bufferedReader().use { it.readText() } }
+            .onFailure { Log.w(TAG, "$REDEMITTEL_FILE unreadable: ${it.message}") }.getOrNull()
+        return parseRedemittel(text)
     }
 }
