@@ -160,7 +160,7 @@ fun ProfileScreen(
     onToggleSaveRecordingsLocally: (Boolean) -> Unit = {},
     voiceRecordingConsent: Boolean = false,
     onToggleVoiceRecordingConsent: (Boolean) -> Unit = {},
-    remindersEnabled: Boolean = true,
+    remindersEnabled: Boolean = false,
     onToggleRemindersEnabled: (Boolean) -> Unit = {},
     reminderHour: Int = 19,
     onSelectReminderHour: (Int) -> Unit = {},

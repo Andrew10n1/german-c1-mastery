@@ -35,7 +35,7 @@ class LearningReminderWorker(
             return Result.retry()
         }
         val config = NotificationPreferences(
-            remindersEnabled = prefs[com.example.data.settings.ContentPrefs.REMINDERS_ENABLED] ?: true,
+            remindersEnabled = prefs[com.example.data.settings.ContentPrefs.REMINDERS_ENABLED] ?: false,
             reminderHour = prefs[com.example.data.settings.ContentPrefs.REMINDER_HOUR] ?: 19,
             reminderMinute = prefs[com.example.data.settings.ContentPrefs.REMINDER_MINUTE] ?: 0,
             quietHoursStartHour = prefs[com.example.data.settings.ContentPrefs.QUIET_HOURS_START] ?: 22,

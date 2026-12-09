@@ -44,13 +44,6 @@ object PodcastFeedCatalog {
             websiteUrl = "https://www.swr.de/swr2/wissen/index.html"
         ),
         PodcastFeedSpec(
-            id = "br_hoerspiel",
-            name = "BR Hörspiel Pool",
-            categoryDe = "Hörspiele und Features",
-            rssUrl = "https://feeds.br.de/hoerspiel-pool/feed.xml",
-            websiteUrl = "https://feeds.br.de/"
-        ),
-        PodcastFeedSpec(
             id = "dw_langsam",
             name = "DW · Langsam gesprochene Nachrichten",
             categoryDe = "Nachrichten in verlangsamtem Tempo",
@@ -154,7 +147,6 @@ object PodcastFeedCatalog {
         "dlfnova_history" to "dlfnova_history",
         "dlfnova_hielscher" to "dlfnova_hielscher",
         "swr2_wissen" to "swr2_wissen",
-        "br_hoerspiel" to "br_hoerspiel",
         "dw_langsam" to "dw_langsam",
         "ldn" to "ldn",
         "lnp" to "lnp",
