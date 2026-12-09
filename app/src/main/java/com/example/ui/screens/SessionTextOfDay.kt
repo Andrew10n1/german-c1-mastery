@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -21,6 +22,13 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.data.resource.LiveTextPool
 import com.example.domain.engine.RealTextAttachment
 import com.example.domain.engine.SessionExercisePicker
+import com.example.domain.engine.ArticleExerciseKind
+import com.example.domain.engine.ExerciseTypeSelector
+import com.example.domain.engine.mistakeCategory
+import com.example.data.settings.ErrorJournalStore
+import com.example.data.settings.errorJournalDataStore
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import com.example.domain.errorjournal.MistakeCategory
 import com.example.domain.errorjournal.MistakeSkill
 import com.example.ui.MainViewModel
@@ -50,7 +58,21 @@ internal fun RealTextAttachmentCard(
 ) {
     val palette = LocalVibePalette.current
     val ranks = rememberFrequencyRanks()
-    val effectivePicker = picker ?: remember(ranks) { SessionExercisePicker.default(ranks) }
+    // Diagnostic-chosen kinds (Fehler-Journal + recent accuracy), read once and applied only while the card is still closed.
+    var pickedKinds by remember(text.id) { mutableStateOf(setOf(ArticleExerciseKind.GAP)) }
+    var open by rememberSaveable(text.id) { mutableStateOf(false) }
+    val kindsContext = LocalContext.current.applicationContext
+    LaunchedEffect(text.id, picker) {
+        if (picker != null) return@LaunchedEffect
+        val kinds = withContext(Dispatchers.IO) {
+            runCatching {
+                val records = ErrorJournalStore.load(kindsContext.errorJournalDataStore)
+                ExerciseTypeSelector.pick(ExerciseTypeSelector.categoryCounts(records), ExerciseKindStatsStore.accuracies(kindsContext))
+            }.getOrDefault(listOf(ArticleExerciseKind.GAP))
+        }
+        if (!open) pickedKinds = kinds.toCollection(LinkedHashSet())
+    }
+    val effectivePicker = picker ?: remember(ranks, pickedKinds) { SessionExercisePicker.default(ranks, pickedKinds) }
     val exercises = remember(text.id, effectivePicker) { LiveTextPool.exercisesFor(text.text, effectivePicker, SESSION_TEXT_EXERCISES) }
     if (exercises.isEmpty()) return
     val activity = LocalContext.current as? ComponentActivity
@@ -58,7 +80,6 @@ internal fun RealTextAttachmentCard(
     val vm: MainViewModel? = activity?.let { viewModel(viewModelStoreOwner = it) }
     val appContext = LocalContext.current.applicationContext
     val counted = remember(text.id) { mutableSetOf<Int>() }
-    var open by rememberSaveable(text.id) { mutableStateOf(false) }
     var index by rememberSaveable(text.id) { mutableIntStateOf(0) }
     var picked by rememberSaveable(text.id, index) { mutableIntStateOf(-1) }
     var correctCount by rememberSaveable(text.id) { mutableIntStateOf(0) }
@@ -106,9 +127,10 @@ internal fun RealTextAttachmentCard(
                                 picked = i
                                 val ok = i == e.answerIndex
                                 if (ok) correctCount++
-                                if (text.band != null && counted.add(index)) LevelCalibrationStore.record(appContext, text.band!!, ok)
+                                if (e.kind == ArticleExerciseKind.GAP && text.band != null && counted.add(index)) LevelCalibrationStore.record(appContext, text.band!!, ok)
+                                ExerciseKindStatsStore.record(appContext, e.kind, ok)
                                 if (ok) vm?.journalCorrectForm(e.answer)
-                                else vm?.journalMistake(MistakeCategory.WORD_CHOICE, MistakeSkill.READING, option, e.answer, e.sentence)
+                                else vm?.journalMistake(e.mistakeCategory, MistakeSkill.READING, option, e.answer, e.sentence)
                             }
                         },
                         style = AppButtonStyle.Secondary,
