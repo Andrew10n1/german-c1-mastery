@@ -556,6 +556,7 @@ internal fun FortschrittWerkzeugeCard(onOpenTool: (String) -> Unit) {
     }
     val tiles = listOfNotNull(
         com.example.ui.components.ToolTile("fortschritt_tool_Fehler-Journal", "Fehler-Journal", Icons.Rounded.EditNote) to com.example.ROUTE_FEHLER_JOURNAL,
+        com.example.ui.components.ToolTile("fortschritt_tool_Schwachstellen", "Schwachstellen", Icons.Rounded.Repeat, "Eigene Fehler wiederholen") to com.example.ROUTE_SCHWACHSTELLEN,
         com.example.ui.components.ToolTile("fortschritt_tool_Wort-Sichtungen", "Wort-Sichtungen", Icons.Rounded.Newspaper) to com.example.ROUTE_WORT_SICHTUNGEN,
         (com.example.ui.components.ToolTile("fortschritt_tool_Prüfungstraining", "Prüfungstraining", Icons.Rounded.Quiz) to com.example.ROUTE_EXAM_TRAINING)
             .takeIf { com.example.ExamFeature.enabled },
