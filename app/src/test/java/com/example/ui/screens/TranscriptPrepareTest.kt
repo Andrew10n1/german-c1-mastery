@@ -78,7 +78,7 @@ class TranscriptPrepareTest {
         compose.onNodeWithTag("podcast_transcript_prepare").assertIsDisplayed()
         compose.onNodeWithTag("podcast_transcript_wifi_only", useUnmergedTree = true).assertIsDisplayed()
         compose.onNodeWithTag("podcast_transcript_charging_only", useUnmergedTree = true).assertIsDisplayed()
-        compose.onNodeWithTag("podcast_transcript_prepare", useUnmergedTree = true).assertIsDisplayed()
+        compose.onNodeWithTag("podcast_transcript_prepare_start", useUnmergedTree = true).assertIsDisplayed()
         // Nothing was enqueued by merely composing: no progress, no cancel.
         compose.onNodeWithTag("podcast_transcript_prepare_cancel").assertDoesNotExist()
         compose.onNodeWithTag("podcast_transcript_prepare_progress").assertDoesNotExist()

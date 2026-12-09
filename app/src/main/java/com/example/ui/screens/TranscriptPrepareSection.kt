@@ -154,7 +154,7 @@ internal fun TranscriptPrepareSection(
                 onClick = { PodcastTranscriptWorker.enqueue(context, episode, wifiOnly, chargingOnly) },
                 enabled = enabled && manager != null,
                 style = AppButtonStyle.Secondary,
-                tag = "podcast_transcript_prepare"
+                tag = "podcast_transcript_prepare_start"
             )
         }
     }

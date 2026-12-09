@@ -2,6 +2,7 @@ package com.example.ui.screens
 
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import com.example.domain.engine.ArticleExercise
@@ -40,5 +41,29 @@ class ArticleExercisesSectionTest {
         assertEquals(1, answers.size)
         assertNotNull(answers.first().first.answer)
         compose.onNodeWithTag("article_exercise_next").assertExists()
+    }
+
+    @Test fun wordOrderTapsChunksInOrderWithUndoAndReportsTheKind() {
+        val answers = mutableListOf<Triple<ArticleExercise, String, Boolean>>()
+        compose.setContent {
+            GermanC1Theme {
+                ArticleExercisesSection(
+                    paragraphs, seedKey = "res1", kinds = setOf(com.example.domain.engine.ArticleExerciseKind.WORD_ORDER),
+                    onAnswered = { e, p, ok -> answers += Triple(e, p, ok) }
+                )
+            }
+        }
+        compose.onNodeWithTag("article_exercises_start").performClick()
+        val e = com.example.domain.engine.ArticleExerciseExtractor.extract(
+            paragraphs, emptyMap(), setOf(com.example.domain.engine.ArticleExerciseKind.WORD_ORDER), 5, "res1".hashCode().toLong()
+        ).first()
+        compose.onNodeWithTag("article_exercise_chunk_0").performClick()
+        compose.onNodeWithTag("article_exercise_undo").performClick()
+        compose.onNodeWithTag("article_exercise_chunk_0").assertIsEnabled()
+        e.correctOrder.forEach { compose.onNodeWithTag("article_exercise_chunk_$it").performClick() }
+        compose.onNodeWithTag("article_exercise_solution").assertExists()
+        assertEquals(1, answers.size)
+        assertEquals(true, answers.first().third)
+        assertEquals(com.example.domain.engine.ArticleExerciseKind.WORD_ORDER, answers.first().first.kind)
     }
 }
