@@ -46,6 +46,11 @@ object VideoFeedLibrary {
             id = "video_dw_video_thema", name = "Video-Thema (DW Deutsch lernen)", categoryDe = "Lernvideo mit Untertiteln · Deutsche Welle",
             rssUrl = "https://rss.dw.com/xml/DKpodcast_videothema_de",
             websiteUrl = "https://www.dw.com/videothema", tags = setOf("GESELLSCHAFT"), video = true
+        ),
+        PodcastFeedSpec(
+            id = "video_extra3", name = "extra 3", categoryDe = "Satire · NDR",
+            rssUrl = "https://www.ndr.de/podcast/extradrei196.xml",
+            websiteUrl = "https://www.ndr.de/fernsehen/sendungen/extra_3/", tags = setOf("POLITIK", "UNTERHALTUNG"), video = true
         )
     )
 

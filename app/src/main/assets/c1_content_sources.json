@@ -5120,6 +5120,339 @@
         "Wissenschaft",
         "Technologie"
       ]
+    },
+    {
+      "id": "lib_fest_und_flauschig",
+      "name": "Fest & Flauschig",
+      "feedUrl": "https://feeds.megaphone.fm/GLT4060321204",
+      "allowedHosts": [
+        "feeds.megaphone.fm"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Gesellschaft · Jan Böhmermann & Olli Schulz",
+      "sessionUseDe": "Zehn Minuten hören und auf Füllwörter, Verschleifungen und Redewendungen achten; danach drei Wendungen mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Gesellschaft",
+        "Kultur"
+      ]
+    },
+    {
+      "id": "lib_gemischtes_hack",
+      "name": "Gemischtes Hack",
+      "feedUrl": "https://feeds.megaphone.fm/GLT8390938385",
+      "allowedHosts": [
+        "feeds.megaphone.fm"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Comedy · Felix Lobrecht & Tommi Schmitt",
+      "sessionUseDe": "Zehn Minuten hören und auf Füllwörter, Verschleifungen und Redewendungen achten; danach drei Wendungen mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Gesellschaft",
+        "Kultur",
+        "Sport"
+      ]
+    },
+    {
+      "id": "lib_geschichten_aus_der_geschichte",
+      "name": "Geschichten aus der Geschichte",
+      "feedUrl": "https://geschichten-aus-der-geschichte.podigee.io/feed/mp3",
+      "allowedHosts": [
+        "geschichten-aus-der-geschichte.podigee.io"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Geschichte · Richard Hemmer & Daniel Meßner",
+      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Geschichte"
+      ]
+    },
+    {
+      "id": "lib_zeit_verbrechen",
+      "name": "Verbrechen – ZEIT True Crime",
+      "feedUrl": "https://feeds.simplecast.com/dnJhzmyN",
+      "allowedHosts": [
+        "feeds.simplecast.com"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "True Crime · DIE ZEIT",
+      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "lib_zeit_verbrechen_faelle",
+      "name": "Verbrechen – die großen Fälle",
+      "feedUrl": "https://feeds.simplecast.com/GyosGlXZ",
+      "allowedHosts": [
+        "feeds.simplecast.com"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "True Crime · DIE ZEIT",
+      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "lib_sz_auf_den_punkt",
+      "name": "Auf den Punkt – Süddeutsche Zeitung",
+      "feedUrl": "https://sz-auf-den-punkt.podigee.io/feed/mp3",
+      "allowedHosts": [
+        "sz-auf-den-punkt.podigee.io"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Nachrichten · Süddeutsche Zeitung",
+      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Politik",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "lib_zeit_alles_gesagt",
+      "name": "Alles gesagt?",
+      "feedUrl": "https://feeds.simplecast.com/Y_bRXaw2",
+      "allowedHosts": [
+        "feeds.simplecast.com"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Interview · DIE ZEIT",
+      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Gesellschaft",
+        "Kultur"
+      ]
+    },
+    {
+      "id": "lib_zeit_nur_eine_frage",
+      "name": "Nur eine Frage",
+      "feedUrl": "https://feed.podbean.com/n1f/feed.xml",
+      "allowedHosts": [
+        "feed.podbean.com"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Wissen · DIE ZEIT",
+      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Wissenschaft",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "lib_dw_topthema_vokabeln",
+      "name": "Top-Thema mit Vokabeln (DW)",
+      "feedUrl": "https://rss.dw.com/xml/DKpodcast_topthemamitvokabeln_de",
+      "allowedHosts": [
+        "rss.dw.com"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Lernmaterial · Deutsche Welle",
+      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Gesellschaft",
+        "Politik"
+      ]
+    },
+    {
+      "id": "lib_easy_german",
+      "name": "Easy German",
+      "feedUrl": "https://proxyfeed.svmaudio.com/feeds/easygerman/feed.xml",
+      "allowedHosts": [
+        "proxyfeed.svmaudio.com"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Alltag · Easy German (Straßeninterviews)",
+      "sessionUseDe": "Zehn Minuten hören und auf Füllwörter, Verschleifungen und Redewendungen achten; danach drei Wendungen mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Gesellschaft",
+        "Kultur"
+      ]
+    },
+    {
+      "id": "lib_geo_epoche",
+      "name": "GEO EPOCHE – Menschen, die Geschichte machten",
+      "feedUrl": "https://cdn.audiorella.com/podcasts/1683-geo-epoche-menschen-die-geschichte-machten/feed.rss",
+      "allowedHosts": [
+        "cdn.audiorella.com"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Geschichte · GEO EPOCHE",
+      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Geschichte"
+      ]
+    },
+    {
+      "id": "lib_tagesschau_15_minuten",
+      "name": "15 Minuten – der tagesschau-Podcast",
+      "feedUrl": "https://www.tagesschau.de/multimedia/podcast/15-minuten/index~podcast.xml",
+      "allowedHosts": [
+        "www.tagesschau.de"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Nachrichten · tagesschau",
+      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Politik",
+        "Gesellschaft"
+      ]
+    },
+    {
+      "id": "lib_terra_x_history",
+      "name": "Terra X History – Der Podcast",
+      "feedUrl": "https://cdn.julephosting.de/podcasts/1357-terra-x-history-der-podcast/feed.rss",
+      "allowedHosts": [
+        "cdn.julephosting.de"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Geschichte · ZDF Terra X",
+      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Geschichte",
+        "Wissenschaft"
+      ]
+    },
+    {
+      "id": "lib_heute_journal_podcast",
+      "name": "heute journal – der Podcast",
+      "feedUrl": "https://cdn.audiorella.com/podcasts/1477-heute-journal-der-podcast/feed.rss",
+      "allowedHosts": [
+        "cdn.audiorella.com"
+      ],
+      "format": "PODCAST",
+      "relatedSkills": [
+        "LISTENING",
+        "PRAGMATICS",
+        "VOCABULARY"
+      ],
+      "accessNoteDe": "Kostenfrei beim Anbieter; Feed am 9.12.2026 geprüft (RSS, Audio, deutsch, aktuelle Folge).",
+      "roleDe": "Nachrichten · ZDF",
+      "sessionUseDe": "Zehn Minuten hören, Kernaussagen und neue Wendungen notieren, danach mit eigenen Worten wiedergeben.",
+      "sourceTags": [
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Politik",
+        "Gesellschaft"
+      ]
     }
   ],
   "curatedResources": [
