@@ -275,6 +275,33 @@ object PodcastPlaybackPrefs {
             .joinToString("") { byte -> "%02x".format(byte) }
 }
 
+/** Podcast playback speed, one value per user (8 Dec 2026): chosen once, applied to every episode. */
+object PodcastSpeedPrefs {
+    const val MIN = 0.75f
+    const val MAX = 1.5f
+    val STEPS: List<Float> = listOf(0.75f, 1.0f, 1.25f, 1.5f)
+    private val key = floatPreferencesKey("pod_playback_speed")
+
+    /** Missing or NaN reads as normal speed (1.0); out-of-range values clamp to the nearest bound. */
+    fun sanitize(value: Float?): Float = when {
+        value == null || value.isNaN() -> 1.0f
+        else -> value.coerceIn(MIN, MAX)
+    }
+
+    /** Next step in [STEPS] after [current], wrapping to the slowest; unknown values go to 1.0. */
+    fun nextStep(current: Float): Float {
+        val i = STEPS.indexOfFirst { kotlin.math.abs(it - current) < 0.01f }
+        return if (i < 0) 1.0f else STEPS[(i + 1) % STEPS.size]
+    }
+
+    suspend fun read(dataStore: DataStore<Preferences>): Float =
+        sanitize(dataStore.data.catch { emit(emptyPreferences()) }.first()[key])
+
+    suspend fun write(dataStore: DataStore<Preferences>, speed: Float) {
+        dataStore.edit { it[key] = sanitize(speed) }
+    }
+}
+
 object DraftPrefs {
     fun seen(cardId: String) = longPreferencesKey("seen:$cardId")
 

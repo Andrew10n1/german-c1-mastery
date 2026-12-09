@@ -93,6 +93,7 @@ import com.example.audio.WhisperRecognizer
 import com.example.data.resource.ConnectivityMonitor
 import com.example.data.settings.PodcastMomentPrefs
 import com.example.data.settings.PodcastPlaybackPrefs
+import com.example.data.settings.PodcastSpeedPrefs
 import com.example.data.settings.PodcastSavedMoment
 import com.example.data.settings.podcastDataStore
 import com.example.domain.model.MediaImmersionMission
@@ -649,6 +650,30 @@ fun PodcastPlayerCard(
             isActive && positionMs >= cueStart && positionMs < cueEnd
     } ?: -1
 
+    // Speed is a per-user choice (8 Dec 2026): read once, applied to whichever episode plays, saved on change.
+    // Starting a stream resets the controller to 1.0x, so the saved value is re-applied once playback runs.
+    var userSpeed by remember { mutableFloatStateOf(1.0f) }
+    LaunchedEffect(Unit) { userSpeed = PodcastSpeedPrefs.read(context.podcastDataStore) }
+    LaunchedEffect(isActive, isPlaying, userSpeed) {
+        if (isActive && isPlaying && kotlin.math.abs(audioController.playbackSpeed - userSpeed) > 0.001f) {
+            audioController.updateSpeed(userSpeed)
+        }
+    }
+
+    // Sentence loop and previous/next sentence exist only where the transcript has real timings; the
+    // controls are hidden otherwise. The loop locks to one sentence and restarts it at its end.
+    val loopSegments = remember(readyTranscript?.transcript, durationMs) {
+        readyTranscript?.let { SentenceLooper.segments(it.transcript.cues, durationMs.toLong()) } ?: emptyList()
+    }
+    var sentenceLoopOn by rememberSaveable(episodeAudioUrl) { mutableStateOf(false) }
+    var loopLockedIndex by remember(episodeAudioUrl) { mutableIntStateOf(-1) }
+    LaunchedEffect(sentenceLoopOn, isActive, isPlaying, positionMs, loopSegments) {
+        if (!sentenceLoopOn || !isActive || !isPlaying || loopSegments.isEmpty()) return@LaunchedEffect
+        val decision = SentenceLooper.decide(loopSegments, loopLockedIndex, positionMs.toLong())
+        loopLockedIndex = decision.lockedIndex
+        decision.seekToMs?.let { audioController.seekToMs(it.toInt()) }
+    }
+
     // The workflow section grows well past a phone viewport. In bounded
     // standalone hosts a scrollable root keeps every control reachable; the
     // nested transcript LazyColumn has a bounded max height, so it remains
@@ -1016,19 +1041,64 @@ fun PodcastPlayerCard(
                                 )
                             }
                         )
-                        val speeds = listOf(0.75f, 1f, 1.25f, 1.45f)
                         com.example.ui.ds.DsButton(
                             text = "Tempo ${formatSpeedLabel(audioController.playbackSpeed)}",
                             onClick = {
-                                val currentIndex = speeds.indexOfFirst {
-                                    kotlin.math.abs(it - audioController.playbackSpeed) < 0.01f
-                                }.coerceAtLeast(0)
-                                audioController.updateSpeed(speeds[(currentIndex + 1) % speeds.size])
+                                val next = PodcastSpeedPrefs.nextStep(audioController.playbackSpeed)
+                                userSpeed = next
+                                audioController.updateSpeed(next)
+                                scope.launch { PodcastSpeedPrefs.write(context.podcastDataStore, next) }
                             },
                             tone = com.example.ui.ds.DsButtonTone.Secondary,
                             tag = "podcast_speed",
                             leadingIcon = { ThemeIcon(icon = com.example.ui.icons.AppIcon.PROGRESS, size = 18.dp, tint = com.example.ui.ds.DaylightColors.Ivory) }
                         )
+                        if (showTranscript && loopSegments.isNotEmpty()) {
+                            com.example.ui.ds.DsButton(
+                                text = "Vorheriger Satz",
+                                onClick = {
+                                    if (seekEnabled) {
+                                        val i = SentenceLooper.previousIndex(loopSegments, positionMs.toLong())
+                                        loopSegments.getOrNull(i)?.let { seg ->
+                                            segmentLoopEndMs = -1
+                                            loopLockedIndex = i
+                                            audioController.seekToMs(seg.startMs.toInt())
+                                            onSeekRequested?.invoke(seg.startMs.toInt())
+                                        }
+                                    }
+                                },
+                                tone = com.example.ui.ds.DsButtonTone.Secondary,
+                                tag = "podcast_sentence_prev"
+                            )
+                            com.example.ui.ds.DsButton(
+                                text = "Nächster Satz",
+                                onClick = {
+                                    if (seekEnabled) {
+                                        val i = SentenceLooper.nextIndex(loopSegments, positionMs.toLong())
+                                        loopSegments.getOrNull(i)?.let { seg ->
+                                            segmentLoopEndMs = -1
+                                            loopLockedIndex = i
+                                            audioController.seekToMs(seg.startMs.toInt())
+                                            onSeekRequested?.invoke(seg.startMs.toInt())
+                                        }
+                                    }
+                                },
+                                tone = com.example.ui.ds.DsButtonTone.Secondary,
+                                tag = "podcast_sentence_next"
+                            )
+                            com.example.ui.ds.DsButton(
+                                text = if (sentenceLoopOn) "Satz wiederholen · an" else "Satz wiederholen",
+                                onClick = {
+                                    sentenceLoopOn = !sentenceLoopOn
+                                    if (sentenceLoopOn) {
+                                        segmentLoopEndMs = -1
+                                        loopLockedIndex = SentenceLooper.lockAt(loopSegments, positionMs.toLong())
+                                    }
+                                },
+                                tone = if (sentenceLoopOn) com.example.ui.ds.DsButtonTone.Primary else com.example.ui.ds.DsButtonTone.Secondary,
+                                tag = "podcast_sentence_loop"
+                            )
+                        }
                         com.example.ui.ds.DsButton(
                             text = if (sleepTimer == null) "Schlaf-Timer" else "Schlaf-Timer · an",
                             onClick = { showSleepPicker = true },
