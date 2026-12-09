@@ -86,6 +86,16 @@ def cut_clip(src: str, start: float, end: float, dst: str) -> None:
     )
 
 
+def clean_markup(raw: str) -> str:
+    """Optional per-work clean-up of Gutenberg transcription markup (footnote markers [12],
+    /gesperrt/ and #fett# spans). Used only for works that set "cleanMarkup": true, so the sentence
+    text of already-built works stays byte-identical."""
+    import re
+    s = re.sub(r"\[\d+\]", "", raw)
+    s = re.sub(r"/([^/\n]{1,60})/", r"\1", s)
+    return s.replace("#", "")
+
+
 def rare_share(tokens: list[str], ranks: dict) -> float:
     toks = [t for t in tokens if len(t) > 3]
     if not toks:
@@ -100,6 +110,9 @@ def main() -> int:
     ap.add_argument("--out", default="app/src/main/assets/hoerbuch")
     ap.add_argument("--only", default="")
     ap.add_argument("--ranks", default="app/src/main/assets/de_frequency_ranks.json")
+    ap.add_argument("--cache", default="", help="directory for cached section MP3 + Vosk words (re-runs skip download+ASR)")
+    ap.add_argument("--merge", action="store_true",
+                    help="keep works/clips already in the output JSON that are not rebuilt now (use with --only)")
     args = ap.parse_args()
 
     from vosk import Model, SetLogLevel
@@ -120,10 +133,20 @@ def main() -> int:
             raw = open(local, encoding="utf-8").read()
         else:
             raw = fetch(f"https://www.gutenberg.org/cache/epub/{work['gutenbergId']}/pg{work['gutenbergId']}.txt").decode("utf-8")
-        sentences, flat = h.book_sentences(h.strip_gutenberg(raw))
+        body = h.strip_gutenberg(raw)
+        if work.get("cleanMarkup"):
+            body = clean_markup(body)
+        if work.get("textStartMarker"):          # skip front matter / table of contents (marker must occur after it)
+            k = body.rfind(work["textStartMarker"]) if work.get("textStartLast") else body.find(work["textStartMarker"])
+            if k >= 0:
+                body = body[k:]
+        sentences, flat = h.book_sentences(body)
         lv = librivox_sections(work["librivoxBookId"])
         by_no = {int(s["section_number"]): s for s in lv["sections"]}
         wk = {k: work[k] for k in ("id", "title", "author", "year", "register", "librivoxUrl", "archiveId", "gutenbergId", "textSource", "note")}
+        for k in ("licence", "textEdition", "pickNote"):   # extra provenance, present for works added 9 Dec 2026+
+            if work.get(k):
+                wk[k] = work[k]
         wk["sections"] = []
         for sec_no in work["sections"]:
             sec = by_no[sec_no]
@@ -131,9 +154,22 @@ def main() -> int:
             with tempfile.TemporaryDirectory() as td:
                 mp3 = os.path.join(td, "s.mp3")
                 wav = os.path.join(td, "s.wav")
-                fetch(url, mp3)
-                to_wav16k(mp3, wav)
-                words = asr_words(model, wav)
+                cpath = os.path.join(args.cache, f"{work['id']}_{sec_no}") if args.cache else ""
+                if cpath and os.path.isfile(cpath + ".mp3"):
+                    mp3 = cpath + ".mp3"
+                else:
+                    fetch(url, mp3)
+                    if cpath:
+                        os.makedirs(args.cache, exist_ok=True)
+                        with open(mp3, "rb") as a, open(cpath + ".mp3", "wb") as b:
+                            b.write(a.read())
+                if cpath and os.path.isfile(cpath + ".words.json"):
+                    words = [h.AsrWord(*w) for w in json.load(open(cpath + ".words.json", encoding="utf-8"))]
+                else:
+                    to_wav16k(mp3, wav)
+                    words = asr_words(model, wav)
+                    if cpath:
+                        json.dump([(w.word, w.start, w.end) for w in words], open(cpath + ".words.json", "w", encoding="utf-8"))
                 norm = [h.norm_token(w.word) for w in words]
                 keep = [i for i, t in enumerate(norm) if t]
                 words = [words[i] for i in keep]
@@ -169,6 +205,16 @@ def main() -> int:
                     })
         out_works.append(wk)
 
+    out_json = os.path.join(args.out, "hoerbuch_clips.json")
+    rep_json = os.path.join(args.out, "build_report.json")
+    if args.merge and os.path.isfile(out_json):
+        old = json.load(open(out_json, encoding="utf-8"))
+        rebuilt = {w["id"] for w in out_works}
+        out_works = [w for w in old["works"] if w["id"] not in rebuilt] + out_works
+        out_clips = [c for c in old["clips"] if c["workId"] not in rebuilt] + out_clips
+        if os.path.isfile(rep_json):
+            report = [r for r in json.load(open(rep_json, encoding="utf-8")) if r["work"] not in rebuilt] + report
+
     result = {
         "format": "hoerbuch-v1",
         "labels": {
@@ -184,9 +230,9 @@ def main() -> int:
         "works": [w for w in out_works if any(c["workId"] == w["id"] for c in out_clips)],
         "clips": out_clips,
     }
-    with open(os.path.join(args.out, "hoerbuch_clips.json"), "w", encoding="utf-8") as f:
+    with open(out_json, "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, indent=1)
-    with open(os.path.join(args.out, "build_report.json"), "w", encoding="utf-8") as f:
+    with open(rep_json, "w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=1)
     print(f"wrote {len(out_clips)} clips from {len(out_works)} works")
     return 0 if out_clips else 1

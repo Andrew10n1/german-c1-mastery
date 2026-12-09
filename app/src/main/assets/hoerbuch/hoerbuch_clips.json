@@ -8,7 +8,7 @@
  },
  "processing": "ASR (vosk-model-small-de) -> difflib alignment to book text -> sentence-boundary cuts (ffmpeg, mono 22.05 kHz, mp3 40 kbit/s)",
  "audioChecked": "script only, not by ear",
- "builtAt": "2026-12-07",
+ "builtAt": "2026-12-09",
  "works": [
   {
    "id": "zweig_brennendes_geheimnis",
@@ -112,6 +112,339 @@
      "playtimeSec": 1571,
      "sourceUrl": "https://www.archive.org/download/zum_ewigen_frieden_ak_librivox/zumewigenfrieden_2_kant_64kb.mp3",
      "reader": "Christian Al-Kadi"
+    }
+   ]
+  },
+  {
+   "id": "kafka_strafkolonie",
+   "title": "In der Strafkolonie",
+   "author": "Franz Kafka",
+   "year": 1919,
+   "register": "Erzählprosa / Parabel",
+   "librivoxUrl": "https://librivox.org/in-der-strafkolonie-by-franz-kafka/",
+   "archiveId": "in_der_strafkolonie_0810_librivox",
+   "gutenbergId": 25791,
+   "textSource": "https://www.gutenberg.org/ebooks/25791",
+   "note": "Erzählung in sachlich-kühler Kanzleiprosa; Hypotaxe, Fachvokabular der Apparatur.",
+   "licence": "LibriVox-Aufnahme gemeinfrei (CC0 / Public Domain Mark); Text gemeinfrei (Projekt Gutenberg)",
+   "sections": [
+    {
+     "no": 1,
+     "title": "In der Strafkolonie",
+     "playtimeSec": 4190,
+     "sourceUrl": "https://www.archive.org/download/in_der_strafkolonie_0810_librivox/inderstrafkolonie_kafka_64kb.mp3",
+     "reader": "Markus Wachenheim"
+    }
+   ]
+  },
+  {
+   "id": "kafka_verwandlung",
+   "title": "Die Verwandlung",
+   "author": "Franz Kafka",
+   "year": 1915,
+   "register": "Erzählprosa",
+   "librivoxUrl": "https://librivox.org/die-verwandlung-von-franz-kafka/",
+   "archiveId": "verwandlung_mw_0811_librivox",
+   "gutenbergId": 22367,
+   "textSource": "https://www.gutenberg.org/ebooks/22367",
+   "note": "Novelle; klare, lange Perioden, Konjunktiv und indirekte Rede.",
+   "licence": "LibriVox-Aufnahme gemeinfrei (CC0 / Public Domain Mark); Text gemeinfrei (Projekt Gutenberg)",
+   "sections": [
+    {
+     "no": 1,
+     "title": "Abschnitt 1",
+     "playtimeSec": 2465,
+     "sourceUrl": "https://www.archive.org/download/verwandlung_mw_0811_librivox/verwandlung_01_kafka_64kb.mp3",
+     "reader": "Markus Wachenheim"
+    },
+    {
+     "no": 2,
+     "title": "Abschnitt 2",
+     "playtimeSec": 2663,
+     "sourceUrl": "https://www.archive.org/download/verwandlung_mw_0811_librivox/verwandlung_02_kafka_64kb.mp3",
+     "reader": "Markus Wachenheim"
+    },
+    {
+     "no": 3,
+     "title": "Abschnitt 3",
+     "playtimeSec": 2554,
+     "sourceUrl": "https://www.archive.org/download/verwandlung_mw_0811_librivox/verwandlung_03_kafka_64kb.mp3",
+     "reader": "Markus Wachenheim"
+    }
+   ]
+  },
+  {
+   "id": "wassermann_deutscher_jude",
+   "title": "Mein Weg als Deutscher und Jude",
+   "author": "Jakob Wassermann",
+   "year": 1921,
+   "register": "Essay / Autobiografie",
+   "librivoxUrl": "https://librivox.org/mein-weg-als-deutscher-und-jude-by-jakob-wassermann/",
+   "archiveId": "mein_weg_als_deutscher_und_jude_1312_librivox",
+   "gutenbergId": 17413,
+   "textSource": "https://www.gutenberg.org/ebooks/17413",
+   "note": "Essayistische Selbstreflexion; abstrakter, argumentativer Stil.",
+   "licence": "LibriVox-Aufnahme gemeinfrei (CC0 / Public Domain Mark); Text gemeinfrei (Projekt Gutenberg)",
+   "sections": [
+    {
+     "no": 1,
+     "title": "1-4",
+     "playtimeSec": 2691,
+     "sourceUrl": "https://www.archive.org/download/mein_weg_als_deutscher_und_jude_1312_librivox/meinweg_01_wassermann_64kb.mp3",
+     "reader": "Rebecca Braunert-Plunkett"
+    },
+    {
+     "no": 3,
+     "title": "9-11",
+     "playtimeSec": 2443,
+     "sourceUrl": "https://www.archive.org/download/mein_weg_als_deutscher_und_jude_1312_librivox/meinweg_03_wassermann_64kb.mp3",
+     "reader": "Rebecca Braunert-Plunkett"
+    }
+   ]
+  },
+  {
+   "id": "boelsche_wundern_tieren",
+   "title": "Von Wundern und Tieren",
+   "author": "Wilhelm Bölsche",
+   "year": 1920,
+   "register": "Populärwissenschaft",
+   "librivoxUrl": "https://librivox.org/von-wundern-und-tieren-by-wilhelm-boelsche/",
+   "archiveId": "vonwundernundtieren_2404_librivox",
+   "gutenbergId": 55559,
+   "textSource": "https://www.gutenberg.org/ebooks/55559",
+   "note": "Naturwissenschaftliche Plauderei; erklärender, bildhafter Ton.",
+   "licence": "LibriVox-Aufnahme gemeinfrei (CC0 / Public Domain Mark); Text gemeinfrei (Projekt Gutenberg)",
+   "sections": [
+    {
+     "no": 1,
+     "title": "Eine Räubergeschichte aus dem Termitenbau",
+     "playtimeSec": 1267,
+     "sourceUrl": "https://www.archive.org/download/vonwundernundtieren_2404_librivox/vonwundernundtieren_01_bolsche_64kb.mp3",
+     "reader": "Claus Misfeldt"
+    },
+    {
+     "no": 3,
+     "title": "Die Vorfahren des Schmetterlings",
+     "playtimeSec": 1044,
+     "sourceUrl": "https://www.archive.org/download/vonwundernundtieren_2404_librivox/vonwundernundtieren_03_bolsche_64kb.mp3",
+     "reader": "Claus Misfeldt"
+    },
+    {
+     "no": 5,
+     "title": "Das unheimliche Gila-Tier",
+     "playtimeSec": 1050,
+     "sourceUrl": "https://www.archive.org/download/vonwundernundtieren_2404_librivox/vonwundernundtieren_05_bolsche_64kb.mp3",
+     "reader": "Claus Misfeldt"
+    }
+   ]
+  },
+  {
+   "id": "storm_schimmelreiter",
+   "title": "Der Schimmelreiter",
+   "author": "Theodor Storm",
+   "year": 1888,
+   "register": "Novelle",
+   "librivoxUrl": "https://librivox.org/der-schimmelreiter-by-theodor-storm/",
+   "archiveId": "schimmelreiter_storm_librivox",
+   "gutenbergId": 74008,
+   "textSource": "https://www.gutenberg.org/ebooks/74008",
+   "note": "Rahmennovelle; Erzählerstimmen, regionaler Wortschatz.",
+   "licence": "LibriVox-Aufnahme gemeinfrei (CC0 / Public Domain Mark); Text gemeinfrei (Projekt Gutenberg)",
+   "sections": [
+    {
+     "no": 1,
+     "title": "Teil 1",
+     "playtimeSec": 2367,
+     "sourceUrl": "https://www.archive.org/download/schimmelreiter_storm_librivox/storm_schimmelreiter_01_64kb.mp3",
+     "reader": "Felix"
+    },
+    {
+     "no": 4,
+     "title": "Teil 4",
+     "playtimeSec": 2492,
+     "sourceUrl": "https://www.archive.org/download/schimmelreiter_storm_librivox/storm_schimmelreiter_04_64kb.mp3",
+     "reader": "Felix"
+    }
+   ]
+  },
+  {
+   "id": "droste_judenbuche",
+   "title": "Die Judenbuche",
+   "author": "Annette von Droste-Hülshoff",
+   "year": 1842,
+   "register": "Novelle",
+   "librivoxUrl": "https://librivox.org/die-judenbuche-by-annette-von-droste-hulshoff/",
+   "archiveId": "judenbuche_1004_librivox",
+   "gutenbergId": 45798,
+   "textSource": "https://www.gutenberg.org/ebooks/45798",
+   "note": "Kriminalnovelle des 19. Jahrhunderts; dichte, altertümliche Syntax.",
+   "licence": "LibriVox-Aufnahme gemeinfrei (CC0 / Public Domain Mark); Text gemeinfrei (Projekt Gutenberg)",
+   "sections": [
+    {
+     "no": 1,
+     "title": "Abschnitt 1",
+     "playtimeSec": 1977,
+     "sourceUrl": "https://www.archive.org/download/judenbuche_1004_librivox/diejudenbuche_1_drostehuelshoff_64kb.mp3",
+     "reader": "Rolf Kaiser"
+    },
+    {
+     "no": 3,
+     "title": "Abschnitt 3",
+     "playtimeSec": 2175,
+     "sourceUrl": "https://www.archive.org/download/judenbuche_1004_librivox/diejudenbuche_3_drostehuelshoff_64kb.mp3",
+     "reader": "Rolf Kaiser"
+    }
+   ]
+  },
+  {
+   "id": "musil_toerless",
+   "title": "Die Verwirrungen des Zöglings Törleß",
+   "author": "Robert Musil",
+   "year": 1906,
+   "register": "Erzählprosa / Psychologie",
+   "librivoxUrl": "https://librivox.org/die-verwirrungen-des-zoeglings-toerless-by-robert-musil/",
+   "archiveId": "verwirrungen_des_zoglings_toerless_1708_librivox",
+   "gutenbergId": 34717,
+   "textSource": "https://www.gutenberg.org/ebooks/34717",
+   "note": "Psychologisierende, essayistische Erzählprosa; abstrakter Wortschatz.",
+   "licence": "LibriVox-Aufnahme gemeinfrei (CC0 / Public Domain Mark); Text gemeinfrei (Projekt Gutenberg)",
+   "sections": [
+    {
+     "no": 2,
+     "title": "Abschnitt 2",
+     "playtimeSec": 3150,
+     "sourceUrl": "https://www.archive.org/download/verwirrungen_des_zoglings_toerless_1708_librivox/toerless_02_musil_64kb.mp3",
+     "reader": "Boris"
+    },
+    {
+     "no": 6,
+     "title": "Abschnitt 6",
+     "playtimeSec": 3018,
+     "sourceUrl": "https://www.archive.org/download/verwirrungen_des_zoglings_toerless_1708_librivox/toerless_06_musil_64kb.mp3",
+     "reader": "Boris"
+    }
+   ]
+  },
+  {
+   "id": "nietzsche_goetzendaemmerung",
+   "title": "Götzen-Dämmerung",
+   "author": "Friedrich Nietzsche",
+   "year": 1889,
+   "register": "Philosophie / Aphorismus",
+   "librivoxUrl": "https://librivox.org/gotzendammerung-by-friedrich-nietzsche/",
+   "archiveId": "goetzendaemmerung_ry_librivox",
+   "gutenbergId": 7203,
+   "textSource": "https://www.gutenberg.org/ebooks/7203",
+   "note": "Polemische Philosophie; zugespitzte Thesen, rhetorische Fragen.",
+   "licence": "LibriVox-Aufnahme gemeinfrei (CC0 / Public Domain Mark); Text gemeinfrei (Projekt Gutenberg)",
+   "sections": [
+    {
+     "no": 3,
+     "title": "Das Problem des Sokrates",
+     "playtimeSec": 949,
+     "sourceUrl": "https://www.archive.org/download/goetzendaemmerung_ry_librivox/goetzendaemmerung_03_64kb.mp3",
+     "reader": "Rainer"
+    },
+    {
+     "no": 6,
+     "title": "Moral als Widernatur",
+     "playtimeSec": 885,
+     "sourceUrl": "https://www.archive.org/download/goetzendaemmerung_ry_librivox/goetzendaemmerung_06_64kb.mp3",
+     "reader": "Rainer"
+    }
+   ]
+  },
+  {
+   "id": "rilke_malte",
+   "title": "Die Aufzeichnungen des Malte Laurids Brigge",
+   "author": "Rainer Maria Rilke",
+   "year": 1910,
+   "register": "Lyrische Prosa",
+   "librivoxUrl": "https://librivox.org/die-aufzeichnungen-des-malte-laurids-brigge-by-rainer-maria-rilke/",
+   "archiveId": "malte_laurids_brigge_1006_librivox",
+   "gutenbergId": 2188,
+   "textSource": "https://www.gutenberg.org/ebooks/2188",
+   "note": "Tagebuchartige, bildreiche Prosa; Registerwechsel zwischen Beobachtung und Reflexion.",
+   "licence": "LibriVox-Aufnahme gemeinfrei (CC0 / Public Domain Mark); Text gemeinfrei (Projekt Gutenberg)",
+   "sections": [
+    {
+     "no": 1,
+     "title": "Vorwort, Kapitel 1 bis 7",
+     "playtimeSec": 723,
+     "sourceUrl": "https://www.archive.org/download/malte_laurids_brigge_1006_librivox/maltelauridsbrigge_01_rilke_64kb.mp3",
+     "reader": "Sonja"
+    },
+    {
+     "no": 4,
+     "title": "Kapitel 15",
+     "playtimeSec": 1262,
+     "sourceUrl": "https://www.archive.org/download/malte_laurids_brigge_1006_librivox/maltelauridsbrigge_04_rilke_64kb.mp3",
+     "reader": "Sonja"
+    }
+   ]
+  },
+  {
+   "id": "goethe_werther",
+   "title": "Die Leiden des jungen Werther (1. Buch)",
+   "author": "Johann Wolfgang von Goethe",
+   "year": 1774,
+   "register": "Briefroman",
+   "librivoxUrl": "https://librivox.org/die-leiden-des-jungen-werthers-by-johann-wolfgang-von-goethe/",
+   "archiveId": "leiden_werther_librivox",
+   "gutenbergId": 2407,
+   "textSource": "https://www.gutenberg.org/ebooks/2407",
+   "note": "Briefroman; emphatisch-subjektiver Ton des 18. Jahrhunderts.",
+   "licence": "LibriVox-Aufnahme gemeinfrei (CC0 / Public Domain Mark); Text gemeinfrei (Projekt Gutenberg)",
+   "sections": [
+    {
+     "no": 1,
+     "title": "Buch 1 - Briefe im Mai 1771",
+     "playtimeSec": 1856,
+     "sourceUrl": "https://www.archive.org/download/leiden_werther_librivox/01_goethe_werther_mai_1771_64kb.mp3",
+     "reader": "Rainer"
+    },
+    {
+     "no": 3,
+     "title": "Buch 1 -  Briefe im Juli 1771",
+     "playtimeSec": 1831,
+     "sourceUrl": "https://www.archive.org/download/leiden_werther_librivox/03_goethe_werther_juli_1771_64kb.mp3",
+     "reader": "Rainer"
+    }
+   ]
+  },
+  {
+   "id": "fontane_unterm_birnbaum",
+   "title": "Unterm Birnbaum",
+   "author": "Theodor Fontane",
+   "year": 1885,
+   "register": "Kriminalnovelle",
+   "librivoxUrl": "https://librivox.org/unterm-birnbaum-by-theodor-fontane/",
+   "archiveId": "unterm_birnbaum_1104_librivox",
+   "gutenbergId": 26686,
+   "textSource": "https://www.gutenberg.org/ebooks/26686",
+   "note": "Realistische Erzählprosa mit Dialog und Milieuwortschatz.",
+   "licence": "LibriVox-Aufnahme gemeinfrei (CC0 / Public Domain Mark); Text gemeinfrei (Projekt Gutenberg)",
+   "sections": [
+    {
+     "no": 1,
+     "title": "01 - Kapitel 1",
+     "playtimeSec": 786,
+     "sourceUrl": "https://www.archive.org/download/unterm_birnbaum_1104_librivox/untermbirnbaum_01_fontane_64kb.mp3",
+     "reader": "Karlsson"
+    },
+    {
+     "no": 2,
+     "title": "02 - Kapitel 2",
+     "playtimeSec": 630,
+     "sourceUrl": "https://www.archive.org/download/unterm_birnbaum_1104_librivox/untermbirnbaum_02_fontane_64kb.mp3",
+     "reader": "Karlsson"
+    },
+    {
+     "no": 3,
+     "title": "03 - Kapitel 3",
+     "playtimeSec": 713,
+     "sourceUrl": "https://www.archive.org/download/unterm_birnbaum_1104_librivox/untermbirnbaum_03_fontane_64kb.mp3",
+     "reader": "Karlsson"
     }
    ]
   }
@@ -1889,6 +2222,2760 @@
      "start": 39.36,
      "end": 53.86,
      "par": 60
+    }
+   ]
+  },
+  {
+   "id": "kafka_strafkolonie_s01_01",
+   "workId": "kafka_strafkolonie",
+   "sectionNo": 1,
+   "sectionTitle": "In der Strafkolonie",
+   "reader": "Markus Wachenheim",
+   "startInSection": 89.43,
+   "endInSection": 175.33,
+   "durationSec": 85.9,
+   "audioFile": "clips/kafka_strafkolonie_s01_01.mp3",
+   "matchCoverage": 0.948,
+   "words": 210,
+   "avgSentenceWords": 30.0,
+   "rareShare": 0.331,
+   "sentences": [
+    {
+     "text": "Übrigens sah der Verurteilte so hündisch ergeben aus, dass es den Anschein hatte, als könnte man ihn frei auf den Abhängen herumlaufen lassen und müsse bei Beginn der Exekution nur pfeifen, damit er käme.",
+     "start": 0.0,
+     "end": 13.42,
+     "par": 6
+    },
+    {
+     "text": "Der Reisende hatte wenig Sinn für den Apparat und ging hinter dem Verurteilten fast sichtbar unbeteiligt auf und ab, während der Offizier die letzten Vorbereitungen besorgte, bald unter den tief in die Erde eingebauten Apparat kroch, bald auf eine Leiter stieg, um die oberen Teile zu untersuchen.",
+     "start": 14.91,
+     "end": 33.16,
+     "par": 7
+    },
+    {
+     "text": "Das waren Arbeiten, die man eigentlich einem Maschinisten hätte überlassen können, aber der Offizier führte sie mit einem grossen Eifer aus, sei es, dass er ein besonderer Anhänger dieses Apparates war, sei es, dass man aus anderen Gründen die Arbeit sonst niemandem anvertrauen konnte.",
+     "start": 33.36,
+     "end": 50.5,
+     "par": 7
+    },
+    {
+     "text": "»Jetzt ist alles fertig!« rief er endlich und stieg von der Leiter hinunter.",
+     "start": 50.82,
+     "end": 54.82,
+     "par": 7
+    },
+    {
+     "text": "Er war ungemein ermattet, atmete mit weit offenem Mund und hatte zwei zarte Damentaschentücher hinter den Uniformkragen gezwängt.",
+     "start": 55.65,
+     "end": 64.6,
+     "par": 7
+    },
+    {
+     "text": "»Diese Uniformen sind doch für die Tropen zu schwer,« sagte der Reisende, statt sich, wie es der Offizier erwartet hatte, nach dem Apparat zu erkundigen.",
+     "start": 65.28,
+     "end": 73.84,
+     "par": 7
+    },
+    {
+     "text": "»Gewiss,« sagte der Offizier und wusch sich die von Öl und Fett beschmutzten Hände in einem bereitstehenden Wasserkübel, »aber sie bedeuten die Heimat; wir wollen nicht die Heimat verlieren.",
+     "start": 73.89,
+     "end": 85.9,
+     "par": 7
+    }
+   ]
+  },
+  {
+   "id": "kafka_strafkolonie_s01_02",
+   "workId": "kafka_strafkolonie",
+   "sectionNo": 1,
+   "sectionTitle": "In der Strafkolonie",
+   "reader": "Markus Wachenheim",
+   "startInSection": 747.81,
+   "endInSection": 831.07,
+   "durationSec": 83.3,
+   "audioFile": "clips/kafka_strafkolonie_s01_02.mp3",
+   "matchCoverage": 0.912,
+   "words": 204,
+   "avgSentenceWords": 22.7,
+   "rareShare": 0.241,
+   "sentences": [
+    {
+     "text": "»Nein,« sagte der Offizier und wollte gleich in seinen Erklärungen fortfahren, aber der Reisende unterbrach ihn: »Er kennt sein eigenes Urteil nicht?«",
+     "start": 0.0,
+     "end": 9.64,
+     "par": 16
+    },
+    {
+     "text": "»Nein,« sagte der Offizier wieder, stockte dann einen Augenblick, als verlange er vom Reisenden eine nähere Begründung seiner Frage, und sagte dann: »Es wäre nutzlos, es ihm zu verkünden.",
+     "start": 9.75,
+     "end": 21.82,
+     "par": 16
+    },
+    {
+     "text": "Er erfährt es ja auf seinem Leib.«",
+     "start": 21.81,
+     "end": 23.83,
+     "par": 16
+    },
+    {
+     "text": "Der Reisende wollte schon verstummen, da fühlte er, wie der Verurteilte seinen Blick auf ihn richtete; er schien zu fragen, ob er den geschilderten Vorgang billigen könne.",
+     "start": 24.15,
+     "end": 34.24,
+     "par": 16
+    },
+    {
+     "text": "Darum beugte sich der Reisende, der sich bereits zurückgelehnt hatte, wieder vor und fragte noch: »Aber dass er überhaupt verurteilt wurde, das weiss er doch?«",
+     "start": 34.68,
+     "end": 45.01,
+     "par": 16
+    },
+    {
+     "text": "»Auch nicht,« sagte der Offizier und lächelte den Reisenden an, als erwarte er nun von ihm noch einige sonderbare Eröffnungen.",
+     "start": 45.21,
+     "end": 53.68,
+     "par": 16
+    },
+    {
+     "text": "»Nein,« sagte der Reisende und strich sich über die Stirn hin, »dann weiss also der Mann auch jetzt noch nicht, wie seine Verteidigung aufgenommen wurde?«",
+     "start": 53.97,
+     "end": 63.91,
+     "par": 16
+    },
+    {
+     "text": "»Er hat keine Gelegenheit gehabt, sich zu verteidigen,« sagte der Offizier und sah abseits, als rede er zu sich selbst und wolle den Reisenden durch Erzählung dieser ihm selbstverständlichen Dinge nicht beschämen.",
+     "start": 64.44,
+     "end": 76.99,
+     "par": 16
+    },
+    {
+     "text": "»Er muss doch Gelegenheit gehabt haben, sich zu verteidigen,« sagte der Reisende und stand vom Sessel auf.",
+     "start": 77.22,
+     "end": 83.26,
+     "par": 16
+    }
+   ]
+  },
+  {
+   "id": "kafka_strafkolonie_s01_03",
+   "workId": "kafka_strafkolonie",
+   "sectionNo": 1,
+   "sectionTitle": "In der Strafkolonie",
+   "reader": "Markus Wachenheim",
+   "startInSection": 1575.86,
+   "endInSection": 1664.88,
+   "durationSec": 89.0,
+   "audioFile": "clips/kafka_strafkolonie_s01_03.mp3",
+   "matchCoverage": 0.868,
+   "words": 235,
+   "avgSentenceWords": 26.1,
+   "rareShare": 0.32,
+   "sentences": [
+    {
+     "text": "Dann ist das Gericht zu Ende, und wir, ich und der Soldat, scharren ihn ein.«",
+     "start": 0.0,
+     "end": 5.53,
+     "par": 20
+    },
+    {
+     "text": "Der Reisende hatte das Ohr zum Offizier geneigt und sah, die Hände in den Rocktaschen, der Arbeit der Maschine zu.",
+     "start": 5.61,
+     "end": 12.97,
+     "par": 21
+    },
+    {
+     "text": "Auch der Verurteilte sah ihr zu, aber ohne Verständnis.",
+     "start": 13.11,
+     "end": 16.9,
+     "par": 21
+    },
+    {
+     "text": "Er bückte sich ein wenig und verfolgte die schwankenden Nadeln, als ihm der Soldat, auf ein Zeichen des Offiziers, mit einem Messer hinten Hemd und Hose durchschnitt, so dass sie von dem Verurteilten abfielen; er wollte nach dem fallenden Zeug greifen, um seine Blösse zu bedecken, aber der Soldat hob ihn in die Höhe und schüttelte die letzten Fetzen von ihm ab.",
+     "start": 17.04,
+     "end": 38.86,
+     "par": 21
+    },
+    {
+     "text": "Der Offizier stellte die Maschine ein, und in der jetzt eintretenden Stille wurde der Verurteilte unter die Egge gelegt.",
+     "start": 39.48,
+     "end": 47.47,
+     "par": 21
+    },
+    {
+     "text": "Die Ketten wurden gelöst, und statt dessen die Riemen befestigt; es schien für den Verurteilten im ersten Augenblick fast eine Erleichterung zu bedeuten.",
+     "start": 47.67,
+     "end": 56.77,
+     "par": 21
+    },
+    {
+     "text": "Und nun senkte sich die Egge noch ein Stück tiefer, denn es war ein magerer Mann.",
+     "start": 56.82,
+     "end": 61.39,
+     "par": 21
+    },
+    {
+     "text": "Als ihn die Spitzen berührten, ging ein Schauer über seine Haut; er streckte, während der Soldat mit seiner rechten Hand beschäftigt war, die linke aus, ohne zu wissen wohin; es war aber die Richtung, wo der Reisende stand.",
+     "start": 61.92,
+     "end": 75.13,
+     "par": 21
+    },
+    {
+     "text": "Der Offizier sah ununterbrochen den Reisenden von der Seite an, als suche er von seinem Gesicht den Eindruck abzulesen, den die Exekution, die er ihm nun wenigstens oberflächlich erklärt hatte, auf ihn mache.",
+     "start": 75.33,
+     "end": 89.02,
+     "par": 21
+    }
+   ]
+  },
+  {
+   "id": "kafka_strafkolonie_s01_04",
+   "workId": "kafka_strafkolonie",
+   "sectionNo": 1,
+   "sectionTitle": "In der Strafkolonie",
+   "reader": "Markus Wachenheim",
+   "startInSection": 2494.74,
+   "endInSection": 2542.87,
+   "durationSec": 48.1,
+   "audioFile": "clips/kafka_strafkolonie_s01_04.mp3",
+   "matchCoverage": 0.991,
+   "words": 115,
+   "avgSentenceWords": 28.8,
+   "rareShare": 0.26,
+   "sentences": [
+    {
+     "text": "Der Reisende musste ein Lächeln unterdrücken; so leicht war also die Aufgabe, die er für so schwer gehalten hatte.",
+     "start": 0.0,
+     "end": 6.97,
+     "par": 30
+    },
+    {
+     "text": "Er sagte ausweichend: »Sie überschätzen meinen Einfluss; der Kommandant hat mein Empfehlungsschreiben gelesen, er weiss, dass ich kein Kenner der gerichtlichen Verfahren bin.",
+     "start": 7.17,
+     "end": 17.71,
+     "par": 30
+    },
+    {
+     "text": "Wenn ich eine Meinung aussprechen würde, so wäre es die Meinung eines Privatmannes, um nichts bedeutender als die Meinung eines beliebigen anderen, und jedenfalls viel bedeutungsloser als die Meinung des Kommandanten, der in dieser Strafkolonie, wie ich zu wissen glaube, sehr ausgedehnte Rechte hat.",
+     "start": 17.85,
+     "end": 35.47,
+     "par": 30
+    },
+    {
+     "text": "Ist seine Meinung über dieses Verfahren eine so bestimmte, wie Sie glauben, dann, fürchte ich, ist allerdings das Ende dieses Verfahrens gekommen, ohne dass es meiner bescheidenen Mithilfe bedürfte.«",
+     "start": 35.85,
+     "end": 48.13,
+     "par": 30
+    }
+   ]
+  },
+  {
+   "id": "kafka_strafkolonie_s01_05",
+   "workId": "kafka_strafkolonie",
+   "sectionNo": 1,
+   "sectionTitle": "In der Strafkolonie",
+   "reader": "Markus Wachenheim",
+   "startInSection": 3387.0,
+   "endInSection": 3456.93,
+   "durationSec": 69.9,
+   "audioFile": "clips/kafka_strafkolonie_s01_05.mp3",
+   "matchCoverage": 0.901,
+   "words": 172,
+   "avgSentenceWords": 19.1,
+   "rareShare": 0.386,
+   "sentences": [
+    {
+     "text": "»Hier hast du deine Taschentücher,« sagte er und warf sie dem Verurteilten zu.",
+     "start": 0.0,
+     "end": 4.83,
+     "par": 45
+    },
+    {
+     "text": "Und zum Reisenden sagte er erklärend: »Geschenke der Damen.«",
+     "start": 4.94,
+     "end": 8.85,
+     "par": 45
+    },
+    {
+     "text": "Trotz der offenbaren Eile, mit der er den Uniformrock auszog und sich dann vollständig entkleidete, behandelte er doch jedes Kleidungsstück sehr sorgfältig, über die Silberschnüre an seinem Waffenrock strich er sogar eigens mit den Fingern hin und schüttelte eine Troddel zurecht.",
+     "start": 9.38,
+     "end": 26.97,
+     "par": 46
+    },
+    {
+     "text": "Wenig passte es allerdings zu dieser Sorgfalt, dass er, sobald er mit der Behandlung eines Stückes fertig war, es dann sofort mit einem unwilligen Ruck in die Grube warf.",
+     "start": 27.53,
+     "end": 38.34,
+     "par": 46
+    },
+    {
+     "text": "Das letzte, was ihm übrig blieb, war sein kurzer Degen mit dem Tragriemen.",
+     "start": 38.48,
+     "end": 42.66,
+     "par": 46
+    },
+    {
+     "text": "Er zog den Degen aus der Scheide, zerbrach ihn, fasste dann alles zusammen, die Degenstücke, die Scheide und den Riemen und warf es so heftig weg, dass es unten in der Grube aneinander klang.",
+     "start": 43.82,
+     "end": 56.58,
+     "par": 46
+    },
+    {
+     "text": "Nun stand er nackt da.",
+     "start": 57.83,
+     "end": 59.64,
+     "par": 47
+    },
+    {
+     "text": "Der Reisende biss sich auf die Lippen und sagte nichts.",
+     "start": 59.9,
+     "end": 63.63,
+     "par": 47
+    },
+    {
+     "text": "Er wusste zwar, was geschehen würde, aber er hatte kein Recht, den Offizier an irgend etwas zu hindern.",
+     "start": 63.77,
+     "end": 69.93,
+     "par": 47
+    }
+   ]
+  },
+  {
+   "id": "kafka_verwandlung_s01_01",
+   "workId": "kafka_verwandlung",
+   "sectionNo": 1,
+   "sectionTitle": "Abschnitt 1",
+   "reader": "Markus Wachenheim",
+   "startInSection": 27.99,
+   "endInSection": 91.72,
+   "durationSec": 63.7,
+   "audioFile": "clips/kafka_verwandlung_s01_01.mp3",
+   "matchCoverage": 0.883,
+   "words": 137,
+   "avgSentenceWords": 19.6,
+   "rareShare": 0.416,
+   "sentences": [
+    {
+     "text": "Als Gregor Samsa eines Morgens aus unruhigen Träumen erwachte, fand er sich in seinem Bett zu einem ungeheueren Ungeziefer verwandelt.",
+     "start": 0.0,
+     "end": 9.4,
+     "par": 10
+    },
+    {
+     "text": "Er lag auf seinem panzerartig harten Rücken und sah, wenn er den Kopf ein wenig hob, seinen gewölbten, braunen, von bogenförmigen Versteifungen geteilten Bauch, auf dessen Höhe sich die Bettdecke, zum gänzlichen Niedergleiten bereit, kaum noch erhalten konnte.",
+     "start": 10.02,
+     "end": 27.19,
+     "par": 10
+    },
+    {
+     "text": "Seine vielen, im Vergleich zu seinem sonstigen Umfang kläglich dünnen Beine flimmerten ihm hilflos vor den Augen.",
+     "start": 27.42,
+     "end": 34.96,
+     "par": 10
+    },
+    {
+     "text": "»Was ist mit mir geschehen?« dachte er.",
+     "start": 35.34,
+     "end": 37.78,
+     "par": 11
+    },
+    {
+     "text": "Es war kein Traum.",
+     "start": 37.92,
+     "end": 39.46,
+     "par": 11
+    },
+    {
+     "text": "Sein Zimmer, ein richtiges, nur etwas zu kleines Menschenzimmer, lag ruhig zwischen den vier wohlbekannten Wänden.",
+     "start": 39.57,
+     "end": 46.96,
+     "par": 11
+    },
+    {
+     "text": "Über dem Tisch, auf dem eine auseinandergepackte Musterkollektion von Tuchwaren ausgebreitet war -- Samsa war Reisender --, hing das Bild, das er vor kurzem aus einer illustrierten Zeitschrift ausgeschnitten und in einem hübschen, vergoldeten Rahmen untergebracht hatte.",
+     "start": 47.22,
+     "end": 63.73,
+     "par": 11
+    }
+   ]
+  },
+  {
+   "id": "kafka_verwandlung_s02_01",
+   "workId": "kafka_verwandlung",
+   "sectionNo": 2,
+   "sectionTitle": "Abschnitt 2",
+   "reader": "Markus Wachenheim",
+   "startInSection": 31.92,
+   "endInSection": 111.16,
+   "durationSec": 79.2,
+   "audioFile": "clips/kafka_verwandlung_s02_01.mp3",
+   "matchCoverage": 0.95,
+   "words": 202,
+   "avgSentenceWords": 25.2,
+   "rareShare": 0.354,
+   "sentences": [
+    {
+     "text": "Er wäre gewiß nicht viel später auch ohne Störung erwacht, denn er fühlte sich genügend ausgeruht und ausgeschlafen, doch schien es ihm, als hätte ihn ein flüchtiger Schritt und ein vorsichtiges Schließen der zum Vorzimmer führenden Tür geweckt.",
+     "start": 0.0,
+     "end": 14.62,
+     "par": 41
+    },
+    {
+     "text": "Der Schein der elektrischen Straßenbahn lag bleich hier und da auf der Zimmerdecke und auf den höheren Teilen der Möbel, aber unten bei Gregor war es finster.",
+     "start": 14.82,
+     "end": 25.0,
+     "par": 41
+    },
+    {
+     "text": "Langsam schob er sich, noch ungeschickt mit seinen Fühlern tastend, die er jetzt erst schätzen lernte, zur Türe hin, um nachzusehen, was dort geschehen war.",
+     "start": 25.35,
+     "end": 35.68,
+     "par": 41
+    },
+    {
+     "text": "Seine linke Seite schien eine einzige lange, unangenehm spannende Narbe, und er mußte auf seinen zwei Beinreihen regelrecht hinken.",
+     "start": 36.06,
+     "end": 44.83,
+     "par": 41
+    },
+    {
+     "text": "Ein Beinchen war übrigens im Laufe der vormittägigen Vorfälle schwer verletzt worden -- es war fast ein Wunder, daß nur eines verletzt worden war -- und schleppte leblos nach.",
+     "start": 45.09,
+     "end": 55.75,
+     "par": 41
+    },
+    {
+     "text": "Erst bei der Tür merkte er, was ihn dorthin eigentlich gelockt hatte; es war der Geruch von etwas Eßbarem gewesen.",
+     "start": 56.28,
+     "end": 64.06,
+     "par": 42
+    },
+    {
+     "text": "Denn dort stand ein Napf mit süßer Milch gefüllt, in der kleine Schnitte von Weißbrot schwammen.",
+     "start": 64.05,
+     "end": 69.85,
+     "par": 42
+    },
+    {
+     "text": "Fast hätte er vor Freude gelacht, denn er hatte noch größeren Hunger als am Morgen, und gleich tauchte er seinen Kopf fast bis über die Augen in die Milch hinein.",
+     "start": 70.41,
+     "end": 79.24,
+     "par": 42
+    }
+   ]
+  },
+  {
+   "id": "kafka_verwandlung_s03_01",
+   "workId": "kafka_verwandlung",
+   "sectionNo": 3,
+   "sectionTitle": "Abschnitt 3",
+   "reader": "Markus Wachenheim",
+   "startInSection": 103.77,
+   "endInSection": 178.09,
+   "durationSec": 74.3,
+   "audioFile": "clips/kafka_verwandlung_s03_01.mp3",
+   "matchCoverage": 0.962,
+   "words": 184,
+   "avgSentenceWords": 36.8,
+   "rareShare": 0.273,
+   "sentences": [
+    {
+     "text": "Freilich waren es nicht mehr die lebhaften Unterhaltungen der früheren Zeiten, an die Gregor in den kleinen Hotelzimmern stets mit einigem Verlangen gedacht hatte, wenn er sich müde in das feuchte Bettzeug hatte werfen müssen.",
+     "start": 0.0,
+     "end": 13.12,
+     "par": 73
+    },
+    {
+     "text": "Es ging jetzt meist nur sehr still zu.",
+     "start": 13.2,
+     "end": 15.79,
+     "par": 73
+    },
+    {
+     "text": "Der Vater schlief bald nach dem Nachtessen in seinem Sessel ein; die Mutter und Schwester ermahnten einander zur Stille; die Mutter nähte, weit über das Licht vorgebeugt, feine Wäsche für ein Modengeschäft; die Schwester, die eine Stellung als Verkäuferin angenommen hatte, lernte am Abend Stenographie und Französisch, um vielleicht später einmal einen besseren Posten zu erreichen.",
+     "start": 15.9,
+     "end": 40.09,
+     "par": 73
+    },
+    {
+     "text": "Manchmal wachte der Vater auf, und als wisse er gar nicht, daß er geschlafen habe, sagte er zur Mutter: »Wie lange du heute schon wieder nähst!« und schlief sofort wieder ein, während Mutter und Schwester einander müde zulächelten.",
+     "start": 40.2,
+     "end": 53.68,
+     "par": 73
+    },
+    {
+     "text": "Mit einer Art Eigensinn weigerte sich der Vater, auch zu Hause seine Dieneruniform abzulegen; und während der Schlafrock nutzlos am Kleiderhaken hing, schlummerte der Vater vollständig angezogen auf seinem Platz, als sei er immer zu seinem Dienste bereit und warte auch hier auf die Stimme des Vorgesetzten.",
+     "start": 55.02,
+     "end": 74.32,
+     "par": 74
+    }
+   ]
+  },
+  {
+   "id": "wassermann_deutscher_jude_s01_01",
+   "workId": "wassermann_deutscher_jude",
+   "sectionNo": 1,
+   "sectionTitle": "1-4",
+   "reader": "Rebecca Braunert-Plunkett",
+   "startInSection": 80.67,
+   "endInSection": 156.58,
+   "durationSec": 75.9,
+   "audioFile": "clips/wassermann_deutscher_jude_s01_01.mp3",
+   "matchCoverage": 0.964,
+   "words": 169,
+   "avgSentenceWords": 18.8,
+   "rareShare": 0.35,
+   "sentences": [
+    {
+     "text": "Heikel war das Thema stets, ob es nun mit Scham, mit Freiheit oder Herausforderung behandelt wurde, schönfärbend von der einen, gehässig von der anderen Seite.",
+     "start": 0.0,
+     "end": 10.75,
+     "par": 12
+    },
+    {
+     "text": "Heute ist es ein Brandherd.",
+     "start": 10.95,
+     "end": 12.94,
+     "par": 12
+    },
+    {
+     "text": "Es verlangt mich, Anschauung zu geben.",
+     "start": 13.44,
+     "end": 16.15,
+     "par": 13
+    },
+    {
+     "text": "Da darf denn nichts mehr gelten, was mir schon einmal als bewiesen gegolten hat.",
+     "start": 16.35,
+     "end": 21.94,
+     "par": 13
+    },
+    {
+     "text": "Auf Beweis und Verteidigung verzichte ich somit überhaupt, auf Anklage und jede Art konstruktiver Beredsamkeit.",
+     "start": 22.35,
+     "end": 29.83,
+     "par": 13
+    },
+    {
+     "text": "Ich stütze mich auf das Erlebnis.",
+     "start": 30.39,
+     "end": 32.77,
+     "par": 13
+    },
+    {
+     "text": "Unabweisbar trieb es mich, Klarheit zu gewinnen über das Wesen jener Disharmonie, die durch mein ganzes Tun und Sein zieht und mir mit den Jahren immer schmerzlicher fühlbar und bewußt worden ist.",
+     "start": 33.03,
+     "end": 46.24,
+     "par": 14
+    },
+    {
+     "text": "Der unreife Mensch ist gewissen Verwirrungen viel weniger ausgesetzt als der reife.",
+     "start": 46.38,
+     "end": 51.58,
+     "par": 14
+    },
+    {
+     "text": "Dieser, sofern er an eine Sache hingegeben ist oder an eine Idee, was im Grunde dasselbe besagt, entringt sich nach und nach der Besessenheit, in der das Ich den Zauber des Unbedingten hat, und Welt und Menschheit kraft einer angenehmen und halbfreiwilligen Täuschung dem gebundenen Willen in den Transformationen der Leidenschaften zu dienen scheinen.",
+     "start": 51.81,
+     "end": 75.91,
+     "par": 14
+    }
+   ]
+  },
+  {
+   "id": "wassermann_deutscher_jude_s01_02",
+   "workId": "wassermann_deutscher_jude",
+   "sectionNo": 1,
+   "sectionTitle": "1-4",
+   "reader": "Rebecca Braunert-Plunkett",
+   "startInSection": 1338.82,
+   "endInSection": 1424.57,
+   "durationSec": 85.7,
+   "audioFile": "clips/wassermann_deutscher_jude_s01_02.mp3",
+   "matchCoverage": 0.921,
+   "words": 190,
+   "avgSentenceWords": 17.3,
+   "rareShare": 0.341,
+   "sentences": [
+    {
+     "text": "Als ich eines Tages die Frau bat, mir einen Band zu geben, sagte sie mit sibyllenhafter Düsterkeit, wer diese Bücher lese, werde wahnsinnig.",
+     "start": 0.0,
+     "end": 10.09,
+     "par": 37
+    },
+    {
+     "text": "Lange noch behielt der Name Spinoza in meinem Gedächtnis den Klang und Sinn dieser Worte.",
+     "start": 10.35,
+     "end": 15.94,
+     "par": 37
+    },
+    {
+     "text": "So ähnlich war es auch mit allem Frohen, Spielmäßigen, Festlichen, das zu mir wollte, zu dem ich wollte.",
+     "start": 16.5,
+     "end": 23.83,
+     "par": 37
+    },
+    {
+     "text": "Es wurde abgedrängt, verdächtigt, verfinstert.",
+     "start": 23.85,
+     "end": 27.04,
+     "par": 37
+    },
+    {
+     "text": "Lust durfte nicht sein.",
+     "start": 27.15,
+     "end": 29.08,
+     "par": 37
+    },
+    {
+     "text": "Wir hatten in der Zeit nach dem Tode der Mutter eine treue Magd, die mich gern hatte.",
+     "start": 29.49,
+     "end": 34.69,
+     "par": 38
+    },
+    {
+     "text": "Des Abends kauerte sie gewöhnlich vor der Herdstelle und erzählte uns Geschichten.",
+     "start": 34.98,
+     "end": 39.85,
+     "par": 38
+    },
+    {
+     "text": "Ich entsinne mich, daß sie einmal, als ich ihr besonders ergriffen gelauscht hatte, mich in den Arm nahm und sagte: »Aus dir könnt’ ein guter Christ werden, du hast ein christliches Herz!«",
+     "start": 40.35,
+     "end": 53.38,
+     "par": 38
+    },
+    {
+     "text": "Ich entsinne mich auch, daß mir dieses Wort Schrecken erregte.",
+     "start": 54.3,
+     "end": 58.03,
+     "par": 38
+    },
+    {
+     "text": "Erstens, weil es eine stumme Verurteilung des Judeseins enthielt und damit Nahrung für bereits vorhandene Grübeleien wurde, zweitens, weil der Begriff Christ damals noch ein unheimlicher für mich war, halb atavistisch, halb lebensbang Brennpunkt feindlicher Elemente.",
+     "start": 58.11,
+     "end": 75.73,
+     "par": 38
+    },
+    {
+     "text": "In demselben Gefühl befangen ging ich an Kirchen vorbei, an Bildern des Gekreuzigten, an Kirchhöfen und christlichen Priestern.",
+     "start": 76.77,
+     "end": 85.75,
+     "par": 39
+    }
+   ]
+  },
+  {
+   "id": "wassermann_deutscher_jude_s03_01",
+   "workId": "wassermann_deutscher_jude",
+   "sectionNo": 3,
+   "sectionTitle": "9-11",
+   "reader": "Rebecca Braunert-Plunkett",
+   "startInSection": 11.22,
+   "endInSection": 98.95,
+   "durationSec": 87.7,
+   "audioFile": "clips/wassermann_deutscher_jude_s03_01.mp3",
+   "matchCoverage": 0.955,
+   "words": 220,
+   "avgSentenceWords": 27.5,
+   "rareShare": 0.343,
+   "sentences": [
+    {
+     "text": "Es erwies sich, daß der Freund ebenfalls in bedrängter Lage war; mit seinem Stellungsgeber in Streit geraten, hatte er seinen Posten verlassen müssen und einen andern noch nicht gefunden.",
+     "start": 0.0,
+     "end": 10.69,
+     "par": 96
+    },
+    {
+     "text": "Wir lebten nun in folgender Art: Tagsüber schliefen wir in seinem Zimmer in Oberstraß, des Abends suchten wir ein Kaffee auf der Bahnhofstraße auf, wo der Freund einen Oberkellner kannte, der ihm Kredit gewährte.",
+     "start": 11.85,
+     "end": 23.71,
+     "par": 96
+    },
+    {
+     "text": "Dort tranken wir Milchkaffee und aßen eine Unmenge von Weißbroten, unsere ganze Mahlzeit für die Dauer von vierundzwanzig Stunden.",
+     "start": 24.24,
+     "end": 31.72,
+     "par": 96
+    },
+    {
+     "text": "Wir blieben bis spät in die Nacht sitzen, vertieft in Gespräche, dann gingen wir nach Haus, er legte sich in sein Bett, ich auf eine entliehene Matratze, und so sprachen wir weiter, bis der Morgen graute.",
+     "start": 32.07,
+     "end": 44.08,
+     "par": 96
+    },
+    {
+     "text": "Das Erlebnis in Freiburg hatte nicht aufgehört, mich innerlich zu quälen.",
+     "start": 44.64,
+     "end": 49.06,
+     "par": 96
+    },
+    {
+     "text": "Der Freund merkte, daß ich ihm etwas verbarg, denn bisher hatte ich es noch nicht über mich gewinnen können, ihm davon zu berichten, sondern als Ursache meiner Flucht einen gleichgültigen Zank angegeben.",
+     "start": 49.47,
+     "end": 61.99,
+     "par": 96
+    },
+    {
+     "text": "Mit Feinheit und Geschicklichkeit wußte er mir endlich das Verschwiegene zu entlocken, und nun drehten sich viele unserer nächtlichen Unterhaltungen um dieses eine Thema.",
+     "start": 62.46,
+     "end": 72.22,
+     "par": 96
+    },
+    {
+     "text": "Der an sich unbedeutende Vorfall führte uns ins Allgemeine und Schicksalhafte und wieder zurück ins begrenzt Persönliche meiner Existenz; nachdem wir solcher Art viele Wege miteinander gegangen waren, öffnete sich plötzlich ein Abgrund zwischen uns.",
+     "start": 72.72,
+     "end": 87.73,
+     "par": 97
+    }
+   ]
+  },
+  {
+   "id": "wassermann_deutscher_jude_s03_02",
+   "workId": "wassermann_deutscher_jude",
+   "sectionNo": 3,
+   "sectionTitle": "9-11",
+   "reader": "Rebecca Braunert-Plunkett",
+   "startInSection": 1343.43,
+   "endInSection": 1433.32,
+   "durationSec": 89.9,
+   "audioFile": "clips/wassermann_deutscher_jude_s03_02.mp3",
+   "matchCoverage": 0.986,
+   "words": 222,
+   "avgSentenceWords": 22.2,
+   "rareShare": 0.343,
+   "sentences": [
+    {
+     "text": "Die Gespräche mit dem Freund, ein unaufhörliches Duell der Meinungen in den Formen des gegenseitigen liebevollen Interesses, hatten weitreichende Bedeutung für mich und stellten meine Gedanken- und Empfindungswelt auf eine viel breitere Basis.",
+     "start": 0.0,
+     "end": 14.38,
+     "par": 128
+    },
+    {
+     "text": "Es kam mir bisweilen vor, als ob ich mit der ganzen Menschheit Frieden schlösse, wenn ich mit ihm Frieden schloß, doch es war schwer, die Bedingungen eines derartigen Friedens festzusetzen, ja sie nur unmißverständlich zu umschreiben.",
+     "start": 14.94,
+     "end": 29.11,
+     "par": 128
+    },
+    {
+     "text": "Die Entscheidung, vor die mich der Freund, weniger in Worten als durch seine Haltung stellte, war: bist du Jude oder bist du Deutscher?",
+     "start": 29.46,
+     "end": 38.11,
+     "par": 129
+    },
+    {
+     "text": "Willst du Jude oder willst du Deutscher sein?",
+     "start": 38.25,
+     "end": 41.2,
+     "par": 129
+    },
+    {
+     "text": "Und mir war es damals gerade um diese Entscheidung zu tun; ich fand es zwingend, mich nach der einen oder andern Richtung zu entscheiden, obwohl ich den Weg nicht sah, den ich dann nach der einen oder der andern Richtung gehen sollte.",
+     "start": 41.43,
+     "end": 55.0,
+     "par": 129
+    },
+    {
+     "text": "Was wurde für mich besser oder schlechter nach der Entscheidung?",
+     "start": 55.47,
+     "end": 58.6,
+     "par": 129
+    },
+    {
+     "text": "Und war das Wort allein, der Beschluß allein, die Richtungsänderung allein maßgebend?",
+     "start": 58.89,
+     "end": 64.75,
+     "par": 129
+    },
+    {
+     "text": "Ich suchte nach Vorbild und Beispiel, nach Ermunterung und Bestätigung bei denen, die mir vorangegangen waren, nach der einen oder andern Richtung, aber das Suchen war ergebnislos.",
+     "start": 65.49,
+     "end": 76.51,
+     "par": 129
+    },
+    {
+     "text": "In meiner Jugend war Heinrich Heine in den geistig interessierten Kreisen Deutschlands noch ein mächtiger Name.",
+     "start": 76.83,
+     "end": 82.87,
+     "par": 130
+    },
+    {
+     "text": "War von jüdischer Leistung, jüdischem Vollbringen, jüdischem Ruhm die Rede, so wurde auf Heine hingewiesen.",
+     "start": 83.22,
+     "end": 89.89,
+     "par": 130
+    }
+   ]
+  },
+  {
+   "id": "boelsche_wundern_tieren_s01_01",
+   "workId": "boelsche_wundern_tieren",
+   "sectionNo": 1,
+   "sectionTitle": "Eine Räubergeschichte aus dem Termitenbau",
+   "reader": "Claus Misfeldt",
+   "startInSection": 26.7,
+   "endInSection": 99.76,
+   "durationSec": 73.1,
+   "audioFile": "clips/boelsche_wundern_tieren_s01_01.mp3",
+   "matchCoverage": 0.935,
+   "words": 139,
+   "avgSentenceWords": 23.2,
+   "rareShare": 0.462,
+   "sentences": [
+    {
+     "text": "Dennoch hat ihn seine Kultur vielfältig genötigt, im Finstern zu hantieren, lange hat er in Höhlen hausen müssen, und nachher ersetzten die Höhle die düsteren Gänge und Verliese enger Burgen, die Korridore und Treppen finsterer Schlösser und Häuser.",
+     "start": 0.0,
+     "end": 18.43,
+     "par": 53
+    },
+    {
+     "text": "Selbst unsere höchste Technik von heute muß noch im Bergwerk graben, muß Tunnels bohren.",
+     "start": 19.59,
+     "end": 26.77,
+     "par": 53
+    },
+    {
+     "text": "Die Phantasie hat das aber immer mit einem gewissen Grauen empfunden.",
+     "start": 27.51,
+     "end": 32.77,
+     "par": 54
+    },
+    {
+     "text": "Aus den schwarzen Schlünden krochen ihr Drachen und Scheusale aller Art ungesehen auf den Eindringling los; in jedem Bergwerk läßt die Sage gespenstische Bergmönche und schwarze Männer umgehen, die den armen Grubenleuten den Hals umdrehen, und im alten Schloßkorridor spukt die weiße Frau.",
+     "start": 33.45,
+     "end": 55.9,
+     "par": 55
+    },
+    {
+     "text": "Wo die Dinge aber real bleiben, da bleibt mindestens doch die unheimliche Romantik der »Räuberhöhle« als fester Begriff.",
+     "start": 57.03,
+     "end": 65.68,
+     "par": 55
+    },
+    {
+     "text": "Und doch besaßen wir seit alters wenigstens die Gabe, künstliches Licht da unten mit hineinzuführen.",
+     "start": 66.75,
+     "end": 73.06,
+     "par": 56
+    }
+   ]
+  },
+  {
+   "id": "boelsche_wundern_tieren_s03_01",
+   "workId": "boelsche_wundern_tieren",
+   "sectionNo": 3,
+   "sectionTitle": "Die Vorfahren des Schmetterlings",
+   "reader": "Claus Misfeldt",
+   "startInSection": 18.84,
+   "endInSection": 88.72,
+   "durationSec": 69.9,
+   "audioFile": "clips/boelsche_wundern_tieren_s03_01.mp3",
+   "matchCoverage": 0.942,
+   "words": 138,
+   "avgSentenceWords": 19.7,
+   "rareShare": 0.391,
+   "sentences": [
+    {
+     "text": "In dem lieblichen Schöpfungsbilde der Bibel sehen wir, wie die junge Erde sich mit allerlei Getier belebt.",
+     "start": 0.0,
+     "end": 7.78,
+     "par": 116
+    },
+    {
+     "text": "Vögel schwingen sich in die Lüfte, Fisch und Walfisch tummeln sich im Meer, das Vieh geht zur Weide, und der Wurm wühlt sich durch den Grund.",
+     "start": 7.98,
+     "end": 19.12,
+     "par": 116
+    },
+    {
+     "text": "Aber einen hat der Chronist vergessen: den Schmetterling, der über die Blüten gaukelt.",
+     "start": 19.92,
+     "end": 26.14,
+     "par": 116
+    },
+    {
+     "text": "Wieviel fehlte der irdischen Landschaft, wenn er nicht wäre!",
+     "start": 26.64,
+     "end": 31.84,
+     "par": 116
+    },
+    {
+     "text": "Goethe hat bei Gelegenheit seiner Metamorphose der Pflanzen einmal gesagt, der Schmetterling sei selber eigentlich nur eine Blüte, die sich eines Tages vom Stengel gelöst habe und frei fortgeflattert sei.",
+     "start": 32.64,
+     "end": 49.09,
+     "par": 117
+    },
+    {
+     "text": "Er dachte dabei wohl an die wunderbare Wasserpflanze Vallisneria, bei der sich die männlichen Blüten in der Tat selbsttätig von den Stielen ablösen, um sich durch das Wasser zu den weiblichen tragen zu lassen.",
+     "start": 50.04,
+     "end": 64.6,
+     "par": 117
+    },
+    {
+     "text": "Aber noch in einem tieferen Sinn hatte er recht.",
+     "start": 65.88,
+     "end": 69.88,
+     "par": 117
+    }
+   ]
+  },
+  {
+   "id": "boelsche_wundern_tieren_s05_01",
+   "workId": "boelsche_wundern_tieren",
+   "sectionNo": 5,
+   "sectionTitle": "Das unheimliche Gila-Tier",
+   "reader": "Claus Misfeldt",
+   "startInSection": 61.11,
+   "endInSection": 117.34,
+   "durationSec": 56.2,
+   "audioFile": "clips/boelsche_wundern_tieren_s05_01.mp3",
+   "matchCoverage": 0.916,
+   "words": 95,
+   "avgSentenceWords": 13.6,
+   "rareShare": 0.459,
+   "sentences": [
+    {
+     "text": "Sie sind keine Stromläufe, keine künstlichen Kanäle.",
+     "start": 0.0,
+     "end": 4.42,
+     "par": 184
+    },
+    {
+     "text": "Ja, was sind sie?",
+     "start": 4.86,
+     "end": 6.97,
+     "par": 184
+    },
+    {
+     "text": "Niemand weiß es genau.",
+     "start": 7.53,
+     "end": 9.31,
+     "par": 184
+    },
+    {
+     "text": "Vielleicht ist die Mondrinde hier geplatzt in den letzten Zuckungen des Mondinnern.",
+     "start": 9.69,
+     "end": 14.47,
+     "par": 184
+    },
+    {
+     "text": "Vielleicht haben die furchtbaren Kontraste von nicht abgeblendeter Sonnenglut und eisiger Weltraumkälte das Gestein zerbersten lassen.",
+     "start": 15.57,
+     "end": 26.2,
+     "par": 184
+    },
+    {
+     "text": "Eine ungelöste Frage da oben, wie so viele.",
+     "start": 27.12,
+     "end": 31.51,
+     "par": 184
+    },
+    {
+     "text": "Gewiß aber ist, daß es nur eine einzige Landschaft auf unserer Erde gibt, die äußerlich eine gewisse Ähnlichkeit zeigt mit einer solchen Rillengegend des Mondes: das ist das Wunderland von Arizona in Nordamerika mit seinen berühmten Cañons, den »Röhren«, wie sie der Spanier nennt.",
+     "start": 32.88,
+     "end": 56.23,
+     "par": 185
+    }
+   ]
+  },
+  {
+   "id": "storm_schimmelreiter_s01_01",
+   "workId": "storm_schimmelreiter",
+   "sectionNo": 1,
+   "sectionTitle": "Teil 1",
+   "reader": "Felix",
+   "startInSection": 126.45,
+   "endInSection": 208.78,
+   "durationSec": 82.3,
+   "audioFile": "clips/storm_schimmelreiter_s01_01.mp3",
+   "matchCoverage": 0.873,
+   "words": 237,
+   "avgSentenceWords": 33.9,
+   "rareShare": 0.329,
+   "sentences": [
+    {
+     "text": "Es war eiskalt; meine verklommenen Hände konnten kaum den Zügel halten, und ich verdachte es nicht den Krähen und Möwen, die sich fortwährend krächzend und gackernd vom Sturm ins Land hineintreiben ließen.",
+     "start": 0.0,
+     "end": 11.32,
+     "par": 3
+    },
+    {
+     "text": "Die Nachtdämmerung hatte begonnen, und schon konnte ich nicht mehr mit Sicherheit die Hufe meines Pferdes erkennen; keine Menschenseele war mir begegnet, ich hörte nichts als das Geschrei der Vögel, wenn sie mich oder meine treue Stute fast mit den langen Flügeln streiften, und das Toben von Wind und Wasser.",
+     "start": 12.45,
+     "end": 29.32,
+     "par": 3
+    },
+    {
+     "text": "Ich leugne nicht, ich wünschte mich mitunter in sicheres Quartier.",
+     "start": 29.79,
+     "end": 32.92,
+     "par": 3
+    },
+    {
+     "text": "Das Wetter dauerte jetzt in den dritten Tag, und ich hatte mich schon über Gebühr von einem mir besonders lieben Verwandten auf seinem Hofe halten lassen, den er in einer der nördlicheren Harden besaß.",
+     "start": 33.69,
+     "end": 44.53,
+     "par": 4
+    },
+    {
+     "text": "Heute aber ging es nicht länger; ich hatte Geschäfte in der Stadt, die auch jetzt wohl noch ein paar Stunden weit nach Süden vor mir lag, und trotz aller Überredungskünste des Vetters und seiner lieben Frau, trotz der schönen selbstgezogenen Perinette- und Grand-Richard-Äpfel, die noch zu probieren waren, am Nachmittag war ich davongeritten.",
+     "start": 44.88,
+     "end": 61.42,
+     "par": 4
+    },
+    {
+     "text": "„Wart nur, bis du ans Meer kommst,“ hatte er noch an seiner Haustür mir nachgerufen; „du kehrst noch wieder um; dein Zimmer wird dir vorbehalten!“",
+     "start": 62.94,
+     "end": 69.79,
+     "par": 4
+    },
+    {
+     "text": "Und wirklich, einen Augenblick, als eine schwarze Wolkenschicht es pechfinster um mich machte und gleichzeitig die heulenden Böen mich samt meiner Stute vom Deich herabzudrängen suchten, fuhr es mir wohl durch den Kopf.",
+     "start": 70.53,
+     "end": 82.33,
+     "par": 5
+    }
+   ]
+  },
+  {
+   "id": "storm_schimmelreiter_s01_02",
+   "workId": "storm_schimmelreiter",
+   "sectionNo": 1,
+   "sectionTitle": "Teil 1",
+   "reader": "Felix",
+   "startInSection": 1339.52,
+   "endInSection": 1385.22,
+   "durationSec": 45.7,
+   "audioFile": "clips/storm_schimmelreiter_s01_02.mp3",
+   "matchCoverage": 0.863,
+   "words": 124,
+   "avgSentenceWords": 31.0,
+   "rareShare": 0.338,
+   "sentences": [
+    {
+     "text": "Erst als die Finsternis alles bedeckte, schritt er steifen, langsamen Schrittes heimwärts.",
+     "start": 0.0,
+     "end": 5.53,
+     "par": 65
+    },
+    {
+     "text": "Aber hinter ihm drein kam es wie Flügelrauschen und hallendes Geschrei.",
+     "start": 6.15,
+     "end": 9.97,
+     "par": 65
+    },
+    {
+     "text": "Er sah nicht um; aber er ging auch nicht schneller und kam erst spät nach Hause; doch niemals soll er seinem Vater oder einem andern davon erzählt haben.",
+     "start": 10.83,
+     "end": 20.2,
+     "par": 65
+    },
+    {
+     "text": "Erst viele Jahre später hat er sein blödes Mädchen, womit später der Herrgott ihn belastete, um dieselbe Tages- und Jahreszeit mit sich auf den Deich hinausgenommen, und dasselbe Wesen soll sich derzeit draußen auf den Watten gezeigt haben; aber er hat ihr gesagt, sie solle sich nicht fürchten, das seien nur die Fischreiher und die Krähen, die im Nebel so groß und fürchterlich erschienen; die holten sich die Fische aus den offenen Spalten.",
+     "start": 20.97,
+     "end": 45.7,
+     "par": 65
+    }
+   ]
+  },
+  {
+   "id": "storm_schimmelreiter_s04_01",
+   "workId": "storm_schimmelreiter",
+   "sectionNo": 4,
+   "sectionTitle": "Teil 4",
+   "reader": "Felix",
+   "startInSection": 193.68,
+   "endInSection": 275.32,
+   "durationSec": 81.6,
+   "audioFile": "clips/storm_schimmelreiter_s04_01.mp3",
+   "matchCoverage": 0.876,
+   "words": 194,
+   "avgSentenceWords": 19.4,
+   "rareShare": 0.297,
+   "sentences": [
+    {
+     "text": "„Ja, Marten Fedders, das ist nun so bei uns, und davon ist nichts abzukratzen; der alte wurde Deichgraf von seines Vaters, der neue von seines Weibes wegen.“",
+     "start": 0.0,
+     "end": 10.36,
+     "par": 339
+    },
+    {
+     "text": "Das Gelächter, das jetzt um den Tisch lief, zeigte, welchen Beifall das geprägte Wort gefunden hatte.",
+     "start": 11.4,
+     "end": 16.96,
+     "par": 339
+    },
+    {
+     "text": "Aber es war an öffentlicher Wirtstafel gesprochen worden, es blieb nicht da, es lief bald um im Geest- und unten in dem Marschdorf, so kam es auch an Hauke.",
+     "start": 18.39,
+     "end": 29.77,
+     "par": 340
+    },
+    {
+     "text": "Und wieder ging vor seinem inneren Auge die Reihe übelwollender Gesichter vorüber, und noch höhnischer, als es gewesen war, hörte er das Gelächter an dem Wirtshaustische.",
+     "start": 30.0,
+     "end": 40.0,
+     "par": 340
+    },
+    {
+     "text": "„Hunde!“ schrie er, und seine Augen sahen grimm zur Seite, als wolle er sie peitschen lassen.",
+     "start": 40.62,
+     "end": 46.84,
+     "par": 340
+    },
+    {
+     "text": "Da legte Elke ihre Hand auf seinen Arm: „Laß sie; die wären alle gern, was du bist!“",
+     "start": 48.15,
+     "end": 54.58,
+     "par": 341
+    },
+    {
+     "text": "—„Das ist es eben!“ entgegnete er grollend.",
+     "start": 54.75,
+     "end": 58.12,
+     "par": 342
+    },
+    {
+     "text": "„Und,“ fuhr sie fort, „hat denn Ole Peters sich nicht selber eingefreit?“",
+     "start": 58.65,
+     "end": 62.8,
+     "par": 343
+    },
+    {
+     "text": "„Das hat er, Elke; aber was er mit Vollina freite, das reichte nicht zum Deichgrafen!“",
+     "start": 64.11,
+     "end": 69.88,
+     "par": 344
+    },
+    {
+     "text": "—„Sag es lieber: er reichte nicht dazu!“ und Elke drehte ihren Mann, so daß er sich im Spiegel sehen mußte, denn sie standen zwischen den Fenstern in ihrem Zimmer.",
+     "start": 71.34,
+     "end": 81.64,
+     "par": 345
+    }
+   ]
+  },
+  {
+   "id": "storm_schimmelreiter_s04_02",
+   "workId": "storm_schimmelreiter",
+   "sectionNo": 4,
+   "sectionTitle": "Teil 4",
+   "reader": "Felix",
+   "startInSection": 1263.85,
+   "endInSection": 1340.81,
+   "durationSec": 77.0,
+   "audioFile": "clips/storm_schimmelreiter_s04_02.mp3",
+   "matchCoverage": 0.863,
+   "words": 182,
+   "avgSentenceWords": 16.5,
+   "rareShare": 0.396,
+   "sentences": [
+    {
+     "text": "Beide standen eine Weile schweigend, die Augen nur nach dem gerichtet, was sie drüben undeutlich vor sich gehen sahen.",
+     "start": 0.0,
+     "end": 6.61,
+     "par": 394
+    },
+    {
+     "text": "Der Mond stand hoch am Himmel und beschien das weite Wattenmeer, das eben in der steigenden Flut seine Wasser über die glitzernden Schlickflächen zu spülen begann; nur das leise Geräusch des Wassers, keine Tierstimme war in der ungeheueren Weite hier zu hören; auch in der Marsch, hinter dem Deiche, war es leer; Kühe und Rinder waren alle noch in den Ställen.",
+     "start": 7.56,
+     "end": 31.69,
+     "par": 394
+    },
+    {
+     "text": "Nichts regte sich; nur was sie für ein Pferd, einen Schimmel, hielten, schien dort auf Jevershallig noch beweglich.",
+     "start": 31.65,
+     "end": 39.4,
+     "par": 394
+    },
+    {
+     "text": "„Es wird heller,“ unterbrach der Knecht die Stille, „ich sehe deutlich die weißen Schafgerippe schimmern!“",
+     "start": 40.95,
+     "end": 47.71,
+     "par": 394
+    },
+    {
+     "text": "„Ich auch,“ sagte der Junge und reckte den Hals, dann aber, als komme es ihm plötzlich, zupfte er den Knecht am Ärmel.",
+     "start": 48.63,
+     "end": 57.31,
+     "par": 395
+    },
+    {
+     "text": "„Iven,“ raunte er, „das Pferdsgerippe, das sonst dabeilag, wo ist es?",
+     "start": 58.38,
+     "end": 63.28,
+     "par": 395
+    },
+    {
+     "text": "Ich kann’s nicht sehen!“",
+     "start": 62.94,
+     "end": 64.33,
+     "par": 395
+    },
+    {
+     "text": "„Ich seh’ es auch nicht!",
+     "start": 65.4,
+     "end": 66.61,
+     "par": 396
+    },
+    {
+     "text": "Seltsam!“ sagte der Knecht.",
+     "start": 66.78,
+     "end": 68.68,
+     "par": 396
+    },
+    {
+     "text": "—„Nicht so seltsam, Iven!",
+     "start": 69.54,
+     "end": 70.81,
+     "par": 397
+    },
+    {
+     "text": "Mitunter, ich weiß nicht, in welchen Nächten, sollen die Knochen sich erheben und tun, als ob sie lebig wären!“",
+     "start": 71.58,
+     "end": 76.96,
+     "par": 397
+    }
+   ]
+  },
+  {
+   "id": "droste_judenbuche_s01_01",
+   "workId": "droste_judenbuche",
+   "sectionNo": 1,
+   "sectionTitle": "Abschnitt 1",
+   "reader": "Rolf Kaiser",
+   "startInSection": 311.76,
+   "endInSection": 367.63,
+   "durationSec": 55.9,
+   "audioFile": "clips/droste_judenbuche_s01_01.mp3",
+   "matchCoverage": 0.929,
+   "words": 85,
+   "avgSentenceWords": 28.3,
+   "rareShare": 0.5,
+   "sentences": [
+    {
+     "text": "Ein Menschenschlag, unruhiger und unternehmender als alle seine Nachbarn, ließ in dem kleinen Staate, von dem wir reden, manches weit greller hervortreten als anderswo unter gleichen Umständen.",
+     "start": 0.0,
+     "end": 16.06,
+     "par": 15
+    },
+    {
+     "text": "Holz- und Jagdfrevel waren an der Tagesordnung, und bei den häufig vorfallenden Schlägereien hatte sich jeder selbst seines zerschlagenen Kopfes zu trösten.",
+     "start": 16.59,
+     "end": 31.27,
+     "par": 15
+    },
+    {
+     "text": "Da jedoch große und ergiebige Waldungen den Hauptreichtum des Landes ausmachten, ward allerdings scharf über die Forsten gewacht, aber weniger auf gesetzlichem Wege als in stets erneuten Versuchen, Gewalt und List mit gleichen Waffen zu überbieten.",
+     "start": 32.13,
+     "end": 55.87,
+     "par": 15
+    }
+   ]
+  },
+  {
+   "id": "droste_judenbuche_s01_02",
+   "workId": "droste_judenbuche",
+   "sectionNo": 1,
+   "sectionTitle": "Abschnitt 1",
+   "reader": "Rolf Kaiser",
+   "startInSection": 1128.35,
+   "endInSection": 1216.65,
+   "durationSec": 88.3,
+   "audioFile": "clips/droste_judenbuche_s01_02.mp3",
+   "matchCoverage": 0.958,
+   "words": 167,
+   "avgSentenceWords": 11.1,
+   "rareShare": 0.358,
+   "sentences": [
+    {
+     "text": "Friedrich dachte an den Teufel, wie der wohl aussehen möge.",
+     "start": 0.0,
+     "end": 4.57,
+     "par": 30
+    },
+    {
+     "text": "Das mannigfache Geräusch und Getöse im Hause kam ihm wunderlich vor.",
+     "start": 4.77,
+     "end": 10.18,
+     "par": 30
+    },
+    {
+     "text": "Er meinte, es müsse etwas Lebendiges drinnen sein und draußen auch.",
+     "start": 10.2,
+     "end": 15.85,
+     "par": 30
+    },
+    {
+     "text": "»Hör, Mutter, gewiß, da sind Leute, die pochen.«",
+     "start": 16.62,
+     "end": 19.78,
+     "par": 30
+    },
+    {
+     "text": "-- »Ach nein, Kind; aber es ist kein altes Brett im Hause, das nicht klappert.«",
+     "start": 20.76,
+     "end": 27.49,
+     "par": 30
+    },
+    {
+     "text": "-- »Hör! hörst du nicht? es ruft! hör doch!«",
+     "start": 29.07,
+     "end": 32.74,
+     "par": 30
+    },
+    {
+     "text": "Die Mutter richtete sich auf; das Toben des Sturms ließ einen Augenblick nach.",
+     "start": 33.57,
+     "end": 39.7,
+     "par": 31
+    },
+    {
+     "text": "Man hörte deutlich an den Fensterläden pochen und mehrere Stimmen: »Margret!",
+     "start": 39.78,
+     "end": 47.05,
+     "par": 31
+    },
+    {
+     "text": "Frau Margret, heda, aufgemacht!«",
+     "start": 46.71,
+     "end": 49.9,
+     "par": 31
+    },
+    {
+     "text": "-- Margret stieß einen heftigen Laut aus: »Da bringen sie mir das Schwein wieder!«",
+     "start": 49.98,
+     "end": 57.1,
+     "par": 31
+    },
+    {
+     "text": "Der Rosenkranz flog klappernd auf den Brettstuhl, die Kleider wurden herbeigerissen.",
+     "start": 57.57,
+     "end": 62.89,
+     "par": 32
+    },
+    {
+     "text": "Sie fuhr zum Herde, und bald darauf hörte Friedrich sie mit trotzigen Schritten über die Tenne gehen.",
+     "start": 64.11,
+     "end": 71.68,
+     "par": 32
+    },
+    {
+     "text": "Margret kam gar nicht wieder; aber in der Küche war viel Gemurmel und fremde Stimmen.",
+     "start": 71.91,
+     "end": 78.79,
+     "par": 32
+    },
+    {
+     "text": "Zweimal kam ein fremder Mann in die Kammer und schien ängstlich etwas zu suchen.",
+     "start": 79.05,
+     "end": 84.82,
+     "par": 32
+    },
+    {
+     "text": "Mit einem Male ward eine Lampe hereingebracht.",
+     "start": 85.05,
+     "end": 88.3,
+     "par": 32
+    }
+   ]
+  },
+  {
+   "id": "droste_judenbuche_s03_01",
+   "workId": "droste_judenbuche",
+   "sectionNo": 3,
+   "sectionTitle": "Abschnitt 3",
+   "reader": "Rolf Kaiser",
+   "startInSection": 33.51,
+   "endInSection": 119.2,
+   "durationSec": 85.7,
+   "audioFile": "clips/droste_judenbuche_s03_01.mp3",
+   "matchCoverage": 0.934,
+   "words": 137,
+   "avgSentenceWords": 34.2,
+   "rareShare": 0.478,
+   "sentences": [
+    {
+     "text": "Es war im Juli 1756 früh um drei; der Mond stand klar am Himmel, aber sein Glanz fing an zu ermatten, und im Osten zeigte sich bereits ein schmaler gelber Streif, der den Horizont besäumte und den Eingang einer engen Talschlucht wie mit einem Goldbande schloß.",
+     "start": 0.0,
+     "end": 25.48,
+     "par": 77
+    },
+    {
+     "text": "Friedrich lag im Grase, nach seiner gewohnten Weise, und schnitzelte an einem Weidenstabe, dessen knotigem Ende er die Gestalt eines ungeschlachten Tieres zu geben versuchte.",
+     "start": 26.16,
+     "end": 41.98,
+     "par": 77
+    },
+    {
+     "text": "Er sah übermüdet aus, gähnte, ließ mitunter seinen Kopf an einem verwitterten Stammknorren ruhen und Blicke, dämmeriger als der Horizont, über den mit Gestrüpp und Aufschlag fast verwachsenen Eingang des Grundes streifen.",
+     "start": 42.51,
+     "end": 66.16,
+     "par": 77
+    },
+    {
+     "text": "Ein paarmal belebten sich seine Augen und nahmen den ihnen eigentümlichen glasartigen Glanz an, aber gleich nachher schloß er sie wieder halb und gähnte und dehnte sich, wie es nur faulen Hirten erlaubt ist.",
+     "start": 66.69,
+     "end": 85.69,
+     "par": 77
+    }
+   ]
+  },
+  {
+   "id": "droste_judenbuche_s03_02",
+   "workId": "droste_judenbuche",
+   "sectionNo": 3,
+   "sectionTitle": "Abschnitt 3",
+   "reader": "Rolf Kaiser",
+   "startInSection": 1154.68,
+   "endInSection": 1230.09,
+   "durationSec": 75.4,
+   "audioFile": "clips/droste_judenbuche_s03_02.mp3",
+   "matchCoverage": 0.977,
+   "words": 131,
+   "avgSentenceWords": 21.8,
+   "rareShare": 0.352,
+   "sentences": [
+    {
+     "text": "Die gerichtliche Untersuchung hatte ihren Anfang genommen, die Tat lag klar am Tage; über den Täter aber waren die Anzeichen so schwach, daß, obschon alle Umstände die Blaukittel dringend verdächtigten, man doch nicht mehr als Mutmaßungen wagen konnte.",
+     "start": 0.0,
+     "end": 19.3,
+     "par": 104
+    },
+    {
+     "text": "Eine Spur schien Licht geben zu wollen: doch rechnete man aus Gründen wenig darauf.",
+     "start": 19.89,
+     "end": 27.58,
+     "par": 104
+    },
+    {
+     "text": "Die Abwesenheit des Gutsherrn hatte den Gerichtsschreiber genötigt, auf eigene Hand die Sache einzuleiten.",
+     "start": 27.81,
+     "end": 36.58,
+     "par": 104
+    },
+    {
+     "text": "Er saß am Tische; die Stube war gedrängt voll von Bauern, teils neugierigen, teils solchen, von denen man in Ermangelung eigentlicher Zeugen einigen Aufschluß zu erhalten hoffte.",
+     "start": 37.98,
+     "end": 52.57,
+     "par": 104
+    },
+    {
+     "text": "Hirten, die in derselben Nacht gehütet, Knechte, die den Acker in der Nähe bestellt, alle standen stramm und fest, die Hände in den Taschen, gleichsam als stillschweigende Erklärung, daß sie nicht einzuschreiten gesonnen seien.",
+     "start": 53.13,
+     "end": 71.0,
+     "par": 104
+    },
+    {
+     "text": "Acht Forstbeamte wurden vernommen.",
+     "start": 72.04,
+     "end": 75.41,
+     "par": 105
+    }
+   ]
+  },
+  {
+   "id": "musil_toerless_s02_01",
+   "workId": "musil_toerless",
+   "sectionNo": 2,
+   "sectionTitle": "Abschnitt 2",
+   "reader": "Boris",
+   "startInSection": 35.46,
+   "endInSection": 107.29,
+   "durationSec": 71.8,
+   "audioFile": "clips/musil_toerless_s02_01.mp3",
+   "matchCoverage": 0.944,
+   "words": 161,
+   "avgSentenceWords": 23.0,
+   "rareShare": 0.423,
+   "sentences": [
+    {
+     "text": "Aber sie waren mittlerweile auf den Kirchplatz des Städtchens gelangt, der die Form eines Quadrates hatte und mit Katzenköpfen gepflastert war, und trennten sich nun voneinander.",
+     "start": 0.0,
+     "end": 10.72,
+     "par": 98
+    },
+    {
+     "text": "Törleß und Beineberg wollten noch nicht ins Institut zurück, während die andern keine Erlaubnis zu längerem Ausbleiben hatten und nach Hause gingen.",
+     "start": 11.31,
+     "end": 20.14,
+     "par": 99
+    },
+    {
+     "text": "Die beiden waren in der Konditorei eingekehrt.",
+     "start": 20.61,
+     "end": 23.8,
+     "par": 101
+    },
+    {
+     "text": "Dort saßen sie an einem kleinen Tische mit runder Platte, neben einem Fenster, das auf den Garten hinausging, unter einer Gaskrone, deren Lichter hinter den milchigen Glaskugeln leise summten.",
+     "start": 24.21,
+     "end": 36.73,
+     "par": 102
+    },
+    {
+     "text": "Sie hatten es sich bequem gemacht, ließen sich die Gläschen mit wechselnden Schnäpsen füllen, rauchten Zigaretten, aßen dazwischen etwas Bäckerei und genossen das Behagen, die einzigen Gäste zu sein.",
+     "start": 37.11,
+     "end": 49.33,
+     "par": 103
+    },
+    {
+     "text": "Denn höchstens in den hinteren Räumen saß noch ein vereinzelter Besucher vor seinem Glase Wein; vorne war es still und selbst die feiste, angejährte Konditorin schien hinter ihrem Ladentische zu schlafen.",
+     "start": 49.65,
+     "end": 63.31,
+     "par": 103
+    },
+    {
+     "text": "Törleß sah -- nur so ganz unbestimmt -- durch das Fenster -- in den leeren Garten hinaus, der allgemach verdunkelte.",
+     "start": 63.9,
+     "end": 71.83,
+     "par": 104
+    }
+   ]
+  },
+  {
+   "id": "musil_toerless_s02_02",
+   "workId": "musil_toerless",
+   "sectionNo": 2,
+   "sectionTitle": "Abschnitt 2",
+   "reader": "Boris",
+   "startInSection": 1476.26,
+   "endInSection": 1560.27,
+   "durationSec": 84.0,
+   "audioFile": "clips/musil_toerless_s02_02.mp3",
+   "matchCoverage": 0.908,
+   "words": 185,
+   "avgSentenceWords": 15.4,
+   "rareShare": 0.418,
+   "sentences": [
+    {
+     "text": "Das jenseitige Ufer war mit dichten Bäumen bestanden, welche, da die Straße rechtwinkelig abbog und längs des Wassers weiter führte, wie eine schwarze, undurchdringliche Mauer drohten.",
+     "start": 0.0,
+     "end": 13.0,
+     "par": 172
+    },
+    {
+     "text": "Erst nach vorsichtigem Suchen fand sich ein schmaler, versteckter Weg, der geradeaus hineinführte.",
+     "start": 13.44,
+     "end": 20.08,
+     "par": 172
+    },
+    {
+     "text": "Von dem dichten, üppig wuchernden Unterholze, an das die Kleider streiften, ging jedesmal ein Schauer von Tropfen nieder.",
+     "start": 20.46,
+     "end": 28.39,
+     "par": 172
+    },
+    {
+     "text": "Nach einer Weile mußten sie wieder stehen bleiben und ein Streichholz anreiben.",
+     "start": 28.89,
+     "end": 32.86,
+     "par": 172
+    },
+    {
+     "text": "Es war ganz still, sogar das Gurgeln des Flusses war nicht mehr zu hören.",
+     "start": 33.81,
+     "end": 38.95,
+     "par": 172
+    },
+    {
+     "text": "Plötzlich kam von ferne ein unbestimmter, gebrochener Ton zu ihnen.",
+     "start": 39.18,
+     "end": 43.36,
+     "par": 172
+    },
+    {
+     "text": "Er hörte sich wie ein Schrei oder eine Warnung an.",
+     "start": 44.43,
+     "end": 47.11,
+     "par": 172
+    },
+    {
+     "text": "Oder auch wie der bloße Zuruf eines unverständlichen Geschöpfes, das irgendwo gleich ihnen durch die Büsche brach.",
+     "start": 47.37,
+     "end": 54.67,
+     "par": 172
+    },
+    {
+     "text": "Sie schritten auf den Ton zu, blieben stehen, schritten wieder weiter.",
+     "start": 55.29,
+     "end": 60.34,
+     "par": 172
+    },
+    {
+     "text": "Im ganzen mochte es wohl eine Viertelstunde gedauert haben, als sie aufatmend laute Stimmen und die Klänge einer Ziehharmonika unterschieden.",
+     "start": 60.75,
+     "end": 69.76,
+     "par": 172
+    },
+    {
+     "text": "Zwischen den Bäumen wurde es nun lichter, und nach wenigen Schritten standen sie am Rande einer Blöße, in deren Mitte ein quadratisches, zwei Stock hohes Gebäude massig aufgebaut war.",
+     "start": 70.62,
+     "end": 82.12,
+     "par": 173
+    },
+    {
+     "text": "Es war das alte Badhaus.",
+     "start": 82.71,
+     "end": 84.01,
+     "par": 174
+    }
+   ]
+  },
+  {
+   "id": "musil_toerless_s06_01",
+   "workId": "musil_toerless",
+   "sectionNo": 6,
+   "sectionTitle": "Abschnitt 6",
+   "reader": "Boris",
+   "startInSection": 13.65,
+   "endInSection": 86.86,
+   "durationSec": 73.2,
+   "audioFile": "clips/musil_toerless_s06_01.mp3",
+   "matchCoverage": 0.933,
+   "words": 179,
+   "avgSentenceWords": 25.6,
+   "rareShare": 0.303,
+   "sentences": [
+    {
+     "text": "Noch am selben Tage hatte Törleß den Lehrer der Mathematik gebeten, ihn besuchen zu dürfen, um sich über einige Stellen des letzten Vortrages Aufklärung zu holen.",
+     "start": 0.0,
+     "end": 10.39,
+     "par": 591
+    },
+    {
+     "text": "Den nächsten Tag, während der Mittagspause, stieg er nun die Treppe zu der kleinen Professorswohnung hinan.",
+     "start": 10.8,
+     "end": 17.26,
+     "par": 592
+    },
+    {
+     "text": "Er hatte jetzt einen ganz neuen Respekt vor der Mathematik, da sie ihm nun einmal aus einer toten Lernaufgabe unversehens etwas sehr Lebendiges geworden zu sein schien.",
+     "start": 17.49,
+     "end": 27.55,
+     "par": 593
+    },
+    {
+     "text": "Und von diesem Respekte aus empfand er eine Art Neid gegen den Professor, dem alle diese Beziehungen vertraut sein mußten und der ihre Kenntnis stets bei sich trug, wie den Schlüssel eines versperrten Gartens.",
+     "start": 27.72,
+     "end": 40.78,
+     "par": 593
+    },
+    {
+     "text": "Überdies wurde Törleß aber auch von einer, allerdings ein wenig zaghaften Neugierde angetrieben.",
+     "start": 41.28,
+     "end": 48.13,
+     "par": 593
+    },
+    {
+     "text": "Er war noch nie in dem Zimmer eines erwachsenen jungen Mannes gewesen und es kitzelte ihn zu erfahren, wie denn das Leben eines solchen anderen, wissenden und doch ruhigen Menschen aussehe, wenigstens so weit man aus den äußeren, umgebenden Dingen darauf schließen kann.",
+     "start": 48.3,
+     "end": 64.99,
+     "par": 593
+    },
+    {
+     "text": "Er war sonst seinen Lehrern gegenüber scheu und zurückhaltend und glaubte, daß er sich deswegen nicht ihrer besonderen Zuneigung erfreue.",
+     "start": 65.5,
+     "end": 73.21,
+     "par": 594
+    }
+   ]
+  },
+  {
+   "id": "musil_toerless_s06_02",
+   "workId": "musil_toerless",
+   "sectionNo": 6,
+   "sectionTitle": "Abschnitt 6",
+   "reader": "Boris",
+   "startInSection": 1423.95,
+   "endInSection": 1511.53,
+   "durationSec": 87.6,
+   "audioFile": "clips/musil_toerless_s06_02.mp3",
+   "matchCoverage": 0.904,
+   "words": 209,
+   "avgSentenceWords": 16.1,
+   "rareShare": 0.363,
+   "sentences": [
+    {
+     "text": "Und meinetwegen, so werde ich es halt sehen; aber es interessiert mich blutwenig, Beineberg!",
+     "start": 0.0,
+     "end": 4.09,
+     "par": 658
+    },
+    {
+     "text": "Du verstehst mich nicht.",
+     "start": 5.46,
+     "end": 7.09,
+     "par": 658
+    },
+    {
+     "text": "Du weißt gar nicht, was mich interessiert.",
+     "start": 6.96,
+     "end": 9.61,
+     "par": 658
+    },
+    {
+     "text": "Wenn mich die Mathematik quält und wenn mich --« doch er überlegte sich's noch schnell und sagte nichts von Basini, »wenn mich die Mathematik quält, so suche ich dahinter ganz etwas anderes als du, gar nichts Übernatürliches, gerade das Natürliche suche ich -- verstehst du? gar nichts außer mir -- in mir suche ich etwas: in mir! etwas Natürliches!",
+     "start": 9.6,
+     "end": 31.09,
+     "par": 658
+    },
+    {
+     "text": "Das ich aber trotzdem nicht verstehe!",
+     "start": 31.2,
+     "end": 33.31,
+     "par": 658
+    },
+    {
+     "text": "Das empfindest du aber gerade so wenig wie der von der Mathematik .... ach laß mich mit deiner Spekulation für jetzt in Ruhe!«",
+     "start": 33.36,
+     "end": 40.27,
+     "par": 658
+    },
+    {
+     "text": "Törleß zitterte vor Aufregung, als er aufstand.",
+     "start": 41.4,
+     "end": 43.93,
+     "par": 659
+    },
+    {
+     "text": "Und Beineberg wiederholte in einem fort: »nun wir werden ja sehen, werden ja sehen ...«",
+     "start": 44.28,
+     "end": 50.41,
+     "par": 660
+    },
+    {
+     "text": "Als Törleß abends im Bette lag, fand er keinen Schlaf.",
+     "start": 51.48,
+     "end": 55.24,
+     "par": 662
+    },
+    {
+     "text": "Die Viertelstunden schlichen wie Krankenschwestern von seinem Lager, seine Füße waren eiskalt, und die Decke drückte ihn anstatt ihn zu wärmen.",
+     "start": 55.2,
+     "end": 64.36,
+     "par": 662
+    },
+    {
+     "text": "In dem Schlafsaale hörte man nur das ruhige und gleichmäßige Atmen der Zöglinge, die nach der Arbeit des Unterrichtes, des Turnens und des Laufens im Freien ihren gesunden, tierischen Schlaf gefunden hatten.",
+     "start": 64.59,
+     "end": 77.74,
+     "par": 663
+    },
+    {
+     "text": "Törleß horchte auf die Atemzüge der Schlafenden.",
+     "start": 78.96,
+     "end": 81.67,
+     "par": 664
+    },
+    {
+     "text": "Das war Beinebergs, das Reitings, das Basinis Atem; welcher?",
+     "start": 81.81,
+     "end": 87.58,
+     "par": 664
+    }
+   ]
+  },
+  {
+   "id": "nietzsche_goetzendaemmerung_s03_01",
+   "workId": "nietzsche_goetzendaemmerung",
+   "sectionNo": 3,
+   "sectionTitle": "Das Problem des Sokrates",
+   "reader": "Rainer",
+   "startInSection": 405.42,
+   "endInSection": 471.76,
+   "durationSec": 66.3,
+   "audioFile": "clips/nietzsche_goetzendaemmerung_s03_01.mp3",
+   "matchCoverage": 0.875,
+   "words": 136,
+   "avgSentenceWords": 13.6,
+   "rareShare": 0.36,
+   "sentences": [
+    {
+     "text": "Mit Sokrates schlägt der griechische Geschmack zu Gunsten der Dialektik um: was geschieht da eigentlich?",
+     "start": 0.0,
+     "end": 7.06,
+     "par": 115
+    },
+    {
+     "text": "Vor Allem wird damit ein vornehmer Geschmack besiegt; der Pöbel kommt mit der Dialektik obenauf.",
+     "start": 7.59,
+     "end": 13.78,
+     "par": 115
+    },
+    {
+     "text": "Vor Sokrates lehnte man in der guten Gesellschaft die dialektischen Manieren ab: sie galten als schlechte Manieren, sie stellten bloss.",
+     "start": 14.85,
+     "end": 24.49,
+     "par": 115
+    },
+    {
+     "text": "Man warnte die Jugend vor ihnen.",
+     "start": 24.9,
+     "end": 27.01,
+     "par": 115
+    },
+    {
+     "text": "Auch misstraute man allein solchen Präsentiren seiner Gründe.",
+     "start": 27.24,
+     "end": 31.24,
+     "par": 115
+    },
+    {
+     "text": "Honnette Dinge tragen, wie honnette Menschen, ihre Gründe nicht so in der Hand.",
+     "start": 32.25,
+     "end": 37.63,
+     "par": 115
+    },
+    {
+     "text": "Es ist unanständig, alle fünf Finger zeigen.",
+     "start": 38.16,
+     "end": 41.17,
+     "par": 115
+    },
+    {
+     "text": "Was sich erst beweisen lassen muss, ist wenig werth.",
+     "start": 41.61,
+     "end": 45.31,
+     "par": 115
+    },
+    {
+     "text": "Überall, wo noch die Autorität zur guten Sitte gehört, wo man nicht \"begründet\", sondern befiehlt, ist der Dialektiker eine Art Hanswurst: man lacht über ihn, man nimmt ihn nicht ernst.",
+     "start": 45.54,
+     "end": 59.08,
+     "par": 115
+    },
+    {
+     "text": "- Sokrates war der Hanswurst, der sich ernst nehmen machte: was geschah da eigentlich?",
+     "start": 60.0,
+     "end": 66.34,
+     "par": 115
+    }
+   ]
+  },
+  {
+   "id": "nietzsche_goetzendaemmerung_s03_02",
+   "workId": "nietzsche_goetzendaemmerung",
+   "sectionNo": 3,
+   "sectionTitle": "Das Problem des Sokrates",
+   "reader": "Rainer",
+   "startInSection": 610.53,
+   "endInSection": 688.78,
+   "durationSec": 78.2,
+   "audioFile": "clips/nietzsche_goetzendaemmerung_s03_02.mp3",
+   "matchCoverage": 0.929,
+   "words": 140,
+   "avgSentenceWords": 15.6,
+   "rareShare": 0.379,
+   "sentences": [
+    {
+     "text": "Aber Sokrates errieth noch mehr.",
+     "start": 0.0,
+     "end": 2.02,
+     "par": 123
+    },
+    {
+     "text": "Er sah hinter seine vornehmen Athener; er begriff, dass sein Fall, seine Idiosynkrasie von Fall bereits kein Ausnahmefall war.",
+     "start": 2.04,
+     "end": 12.19,
+     "par": 123
+    },
+    {
+     "text": "Die gleiche Art von Degenerescenz bereitete sich überall im Stillen vor: das alte Athen gieng zu Ende.",
+     "start": 12.75,
+     "end": 21.19,
+     "par": 123
+    },
+    {
+     "text": "- Und Sokrates verstand, dass alle Welt ihn nöthig hatte, - sein Mittel, seine Kur, seinen Personal-Kunstgriff der Selbst-Erhaltung...",
+     "start": 21.57,
+     "end": 33.19,
+     "par": 123
+    },
+    {
+     "text": "Überall waren die Instinkte in Anarchie; überall war man fünf Schritt weit vom Excess: das monstrum in animo war die allgemeine Gefahr.",
+     "start": 33.75,
+     "end": 44.89,
+     "par": 123
+    },
+    {
+     "text": "\"Die Triebe wollen den Tyrannen machen; man muss einen Gegentyrannen erfinden, der stärker ist\"...",
+     "start": 45.36,
+     "end": 52.27,
+     "par": 123
+    },
+    {
+     "text": "Als jener Physiognomiker dem Sokrates enthüllt hatte, wer er war, eine Höhle aller schlimmen Begierden, liess der grosse Ironiker noch ein Wort verlauten, das den Schlüssel zu ihm giebt.",
+     "start": 53.04,
+     "end": 66.82,
+     "par": 123
+    },
+    {
+     "text": "\"Dies ist wahr, sagte er, aber ich wurde über alle Herr.\"",
+     "start": 68.04,
+     "end": 73.48,
+     "par": 123
+    },
+    {
+     "text": "Wie wurde Sokrates über sich Herr?",
+     "start": 74.55,
+     "end": 78.25,
+     "par": 123
+    }
+   ]
+  },
+  {
+   "id": "nietzsche_goetzendaemmerung_s06_01",
+   "workId": "nietzsche_goetzendaemmerung",
+   "sectionNo": 6,
+   "sectionTitle": "Moral als Widernatur",
+   "reader": "Rainer",
+   "startInSection": 66.57,
+   "endInSection": 150.13,
+   "durationSec": 83.6,
+   "audioFile": "clips/nietzsche_goetzendaemmerung_s06_01.mp3",
+   "matchCoverage": 0.915,
+   "words": 165,
+   "avgSentenceWords": 23.6,
+   "rareShare": 0.402,
+   "sentences": [
+    {
+     "text": "Die berühmteste Formel dafür steht im neuen Testament, in jener Bergpredigt, wo, anbei gesagt, die Dinge durchaus nicht aus der Höhe betrachtet werden.",
+     "start": 0.0,
+     "end": 10.99,
+     "par": 163
+    },
+    {
+     "text": "Es wird daselbst zum Beispiel mit Nutzanwendung auf die Geschlechtlichkeit gesagt \"wenn dich dein Auge ärgert, so reisse es aus\": zum Glück handelt kein Christ nach dieser Vorschrift.",
+     "start": 11.61,
+     "end": 24.04,
+     "par": 163
+    },
+    {
+     "text": "Die Leidenschaften und Begierden vernichten, bloss um ihrer Dummheit und den unangenehmen Folgen ihrer Dummheit vorzubeugen, erscheint uns heute selbst bloss als eine akute Form der Dummheit.",
+     "start": 24.21,
+     "end": 37.87,
+     "par": 163
+    },
+    {
+     "text": "Wir bewundern die Zahnärzte nicht mehr, welche die Zähne ausreissen, damit sie nicht mehr weh thun...",
+     "start": 38.4,
+     "end": 44.74,
+     "par": 163
+    },
+    {
+     "text": "Mit einiger Billigkeit werde andrerseits zugestanden, dass auf dem Boden, aus dem das Christenthum gewachsen ist, der Begriff \"Vergeistigung der Passion\" gar nicht concipirt werden konnte.",
+     "start": 46.11,
+     "end": 59.62,
+     "par": 163
+    },
+    {
+     "text": "Die erste Kirche kämpfte ja, wie bekannt, gegen die \"Intelligenten\" zu Gunsten der \"Armen des Geistes\": wie dürfte man von ihr einen intelligenten Krieg gegen die Passion erwarten?",
+     "start": 60.15,
+     "end": 74.32,
+     "par": 163
+    },
+    {
+     "text": "- Die Kirche bekämpft die Leidenschaft mit Ausschneidung in jedem Sinne: ihre Praktik, ihre \"Kur\" ist der Castratismus.",
+     "start": 75.06,
+     "end": 83.56,
+     "par": 163
+    }
+   ]
+  },
+  {
+   "id": "nietzsche_goetzendaemmerung_s06_02",
+   "workId": "nietzsche_goetzendaemmerung",
+   "sectionNo": 6,
+   "sectionTitle": "Moral als Widernatur",
+   "reader": "Rainer",
+   "startInSection": 510.15,
+   "endInSection": 582.43,
+   "durationSec": 72.3,
+   "audioFile": "clips/nietzsche_goetzendaemmerung_s06_02.mp3",
+   "matchCoverage": 0.928,
+   "words": 139,
+   "avgSentenceWords": 23.2,
+   "rareShare": 0.341,
+   "sentences": [
+    {
+     "text": "- Ich bringe ein Princip in Formel.",
+     "start": 0.0,
+     "end": 2.47,
+     "par": 169
+    },
+    {
+     "text": "Jeder Naturalismus in der Moral, das heisst jede gesunde Moral ist von einem Instinkte des Lebens beherrscht, - irgend ein Gebot des Lebens wird mit einem bestimmten Kanon von \"Soll\" und \"Soll nicht\" erfüllt, irgend eine Hemmung und Feindseligkeit auf dem Wege des Lebens wird damit bei Seite geschafft.",
+     "start": 2.82,
+     "end": 25.84,
+     "par": 169
+    },
+    {
+     "text": "Die widernatürliche Moral, das heisst fast jede Moral, die bisher gelehrt, verehrt und gepredigt worden ist, wendet sich umgekehrt gerade gegen die Instinkte des Lebens, - sie ist eine bald heimliche, bald laute und freche Verurtheilung dieser Instinkte.",
+     "start": 26.64,
+     "end": 46.6,
+     "par": 169
+    },
+    {
+     "text": "Indem sie sagt \"Gott sieht das Herz an\", sagt sie Nein zu den untersten und obersten Begehrungen des Lebens und nimmt Gott als Feind des Lebens...",
+     "start": 47.49,
+     "end": 61.09,
+     "par": 169
+    },
+    {
+     "text": "Der Heilige, an dem Gott sein Wohlgefallen hat, ist der ideale Castrat...",
+     "start": 62.64,
+     "end": 67.93,
+     "par": 169
+    },
+    {
+     "text": "Das Leben ist zu Ende, wo das \"Reich Gottes\" anfängt...",
+     "start": 68.4,
+     "end": 72.28,
+     "par": 169
+    }
+   ]
+  },
+  {
+   "id": "rilke_malte_s01_01",
+   "workId": "rilke_malte",
+   "sectionNo": 1,
+   "sectionTitle": "Vorwort, Kapitel 1 bis 7",
+   "reader": "Sonja",
+   "startInSection": 305.76,
+   "endInSection": 359.47,
+   "durationSec": 53.7,
+   "audioFile": "clips/rilke_malte_s01_01.mp3",
+   "matchCoverage": 0.964,
+   "words": 139,
+   "avgSentenceWords": 13.9,
+   "rareShare": 0.06,
+   "sentences": [
+    {
+     "text": "Ich lerne sehen.",
+     "start": 0.0,
+     "end": 1.36,
+     "par": 10
+    },
+    {
+     "text": "Ich weiß nicht, woran es liegt, es geht alles tiefer in mich ein und bleibt nicht an der Stelle stehen, wo es sonst immer zu Ende war.",
+     "start": 1.8,
+     "end": 9.25,
+     "par": 10
+    },
+    {
+     "text": "Ich habe ein Inneres, von dem ich nicht wußte.",
+     "start": 9.84,
+     "end": 12.37,
+     "par": 10
+    },
+    {
+     "text": "Alles geht jetzt dorthin.",
+     "start": 12.78,
+     "end": 14.5,
+     "par": 10
+    },
+    {
+     "text": "Ich weiß nicht, was dort geschieht.",
+     "start": 15.03,
+     "end": 16.93,
+     "par": 10
+    },
+    {
+     "text": "Ich habe heute einen Brief geschrieben, dabei ist es mir aufgefallen, daß ich erst drei Wochen hier bin.",
+     "start": 18.3,
+     "end": 24.22,
+     "par": 11
+    },
+    {
+     "text": "Drei Wochen anderswo, auf dem Lande zum Beispiel, das konnte sein wie ein Tag, hier sind es Jahre.",
+     "start": 24.87,
+     "end": 31.69,
+     "par": 11
+    },
+    {
+     "text": "Ich will auch keinen Brief mehr schreiben.",
+     "start": 32.64,
+     "end": 34.63,
+     "par": 11
+    },
+    {
+     "text": "Wozu soll ich jemandem sagen, daß ich mich verändere, bleibe ich ja doch nicht der, der ich war, und bin ich etwas anderes als bisher, so ist klar, daß ich keine Bekannten habe.",
+     "start": 34.95,
+     "end": 47.47,
+     "par": 11
+    },
+    {
+     "text": "Und an fremde Leute, an Leute, die mich nicht kennen, kann ich unmöglich schreiben.",
+     "start": 48.75,
+     "end": 53.71,
+     "par": 11
+    }
+   ]
+  },
+  {
+   "id": "rilke_malte_s01_02",
+   "workId": "rilke_malte",
+   "sectionNo": 1,
+   "sectionTitle": "Vorwort, Kapitel 1 bis 7",
+   "reader": "Sonja",
+   "startInSection": 463.74,
+   "endInSection": 511.3,
+   "durationSec": 47.6,
+   "audioFile": "clips/rilke_malte_s01_02.mp3",
+   "matchCoverage": 0.908,
+   "words": 130,
+   "avgSentenceWords": 16.2,
+   "rareShare": 0.179,
+   "sentences": [
+    {
+     "text": "Ich fing an, leise zu gehen, sowie ich sie gesehen hatte.",
+     "start": 0.0,
+     "end": 3.31,
+     "par": 15
+    },
+    {
+     "text": "Wenn arme Leute nachdenken, soll man sie nicht stören.",
+     "start": 3.66,
+     "end": 7.27,
+     "par": 15
+    },
+    {
+     "text": "Vielleicht fällt es ihnen doch ein.",
+     "start": 7.77,
+     "end": 9.85,
+     "par": 15
+    },
+    {
+     "text": "Die Straße war zu leer, ihre Leere langweilte sich und zog mir den Schritt unter den Füßen weg und klappte mit ihm herum, drüben und da, wie mit einem Holzschuh.",
+     "start": 10.38,
+     "end": 20.8,
+     "par": 16
+    },
+    {
+     "text": "Die Frau erschrak und hob sich aus sich ab, zu schnell, zu heftig, so daß das Gesicht in den zwei Händen blieb.",
+     "start": 21.6,
+     "end": 28.78,
+     "par": 16
+    },
+    {
+     "text": "Ich konnte es darin liegen sehen, seine hohle Form.",
+     "start": 29.16,
+     "end": 31.66,
+     "par": 16
+    },
+    {
+     "text": "Es kostete mich unbeschreibliche Anstrengung, bei diesen Händen zu bleiben und nicht zu schauen, was sich aus ihnen abgerissen hatte.",
+     "start": 32.58,
+     "end": 39.64,
+     "par": 16
+    },
+    {
+     "text": "Mir graute, ein Gesicht von innen zu sehen, aber ich fürchtete mich doch noch viel mehr vor dem bloßen wunden Kopf ohne Gesicht.",
+     "start": 40.38,
+     "end": 47.56,
+     "par": 16
+    }
+   ]
+  },
+  {
+   "id": "rilke_malte_s04_01",
+   "workId": "rilke_malte",
+   "sectionNo": 4,
+   "sectionTitle": "Kapitel 15",
+   "reader": "Sonja",
+   "startInSection": 30.3,
+   "endInSection": 114.46,
+   "durationSec": 84.2,
+   "audioFile": "clips/rilke_malte_s04_01.mp3",
+   "matchCoverage": 0.947,
+   "words": 208,
+   "avgSentenceWords": 26.0,
+   "rareShare": 0.291,
+   "sentences": [
+    {
+     "text": "Zwölf Jahre oder höchstens dreizehn muß ich damals gewesen sein.",
+     "start": 0.0,
+     "end": 4.24,
+     "par": 59
+    },
+    {
+     "text": "Mein Vater hatte mich nach Urnekloster mitgenommen.",
+     "start": 4.44,
+     "end": 7.57,
+     "par": 59
+    },
+    {
+     "text": "Ich weiß nicht, was ihn veranlaßte, seinen Schwiegervater aufzusuchen.",
+     "start": 7.92,
+     "end": 12.07,
+     "par": 59
+    },
+    {
+     "text": "Die beiden Männer hatten sich jahrelang, seit dem Tode meiner Mutter, nicht gesehen, und mein Vater selbst war noch nie in dem alten Schlosse gewesen, in welches der Graf Brahe sich erst spät zurückgezogen hatte.",
+     "start": 12.51,
+     "end": 24.52,
+     "par": 59
+    },
+    {
+     "text": "Ich habe das merkwürdige Haus später nie wiedergesehen, das, als mein Großvater starb, in fremde Hände kam.",
+     "start": 25.35,
+     "end": 31.75,
+     "par": 59
+    },
+    {
+     "text": "So wie ich es in meiner kindlich gearbeiteten Erinnerung wiederfinde, ist es kein Gebäude; es ist ganz aufgeteilt in mir; da ein Raum, dort ein Raum und hier ein Stück Gang, das diese beiden Räume nicht verbindet, sondern für sich, als Fragment, aufbewahrt ist.",
+     "start": 32.37,
+     "end": 49.87,
+     "par": 59
+    },
+    {
+     "text": "In dieser Weise ist alles in mir verstreut,--die Zimmer, die Treppen, die mit so großer Umständlichkeit sich niederließen, und andere enge, rundgebaute Stiegen, in deren Dunkel man ging wie das Blut in den Adern; die Turmzimmer, die hoch aufgehängten Balkone, die unerwarteten Altane, auf die man von einer kleinen Tür hinausgedrängt wurde:--alles das ist noch in mir und wird nie aufhören, in mir zu sein.",
+     "start": 50.34,
+     "end": 76.39,
+     "par": 59
+    },
+    {
+     "text": "Es ist, als wäre das Bild dieses Hauses aus unendlicher Höhe in mich hineingestürzt und auf meinem Grunde zerschlagen.",
+     "start": 76.8,
+     "end": 84.16,
+     "par": 59
+    }
+   ]
+  },
+  {
+   "id": "rilke_malte_s04_02",
+   "workId": "rilke_malte",
+   "sectionNo": 4,
+   "sectionTitle": "Kapitel 15",
+   "reader": "Sonja",
+   "startInSection": 586.14,
+   "endInSection": 664.14,
+   "durationSec": 78.0,
+   "audioFile": "clips/rilke_malte_s04_02.mp3",
+   "matchCoverage": 0.923,
+   "words": 194,
+   "avgSentenceWords": 27.7,
+   "rareShare": 0.302,
+   "sentences": [
+    {
+     "text": "Der Graf, oben am Tisch, lächelte beständig mit herabgezogenen Lippen, sein Gesicht erschien größer als sonst, es war, als trüge er eine Maske.",
+     "start": 0.0,
+     "end": 9.82,
+     "par": 66
+    },
+    {
+     "text": "Er ergriff übrigens selbst manchmal das Wort, wobei seine Stimme sich auf niemanden bezog, aber, obwohl sie sehr leise war, doch im ganzen Saal gehört werden konnte; sie hatte etwas von dem gleichmäßigen unbeteiligten Gang einer Uhr; die Stille um sie schien eine eigene leere Resonanz zu haben, für jede Silbe die gleiche.",
+     "start": 10.26,
+     "end": 30.48,
+     "par": 66
+    },
+    {
+     "text": "Graf Brahe hielt es für eine besondere Artigkeit meinem Vater gegenüber, von dessen verstorbener Gemahlin, meiner Mutter, zu sprechen.",
+     "start": 31.97,
+     "end": 39.81,
+     "par": 67
+    },
+    {
+     "text": "Er nannte sie Gräfin Sibylle, und alle seine Sätze schlossen, als fragte er nach ihr.",
+     "start": 40.79,
+     "end": 45.63,
+     "par": 67
+    },
+    {
+     "text": "Ja es kam mir, ich weiß nicht weshalb, vor, als handle es sich um ein ganz junges Mädchen in Weiß, das jeden Augenblick bei uns eintreten könne.",
+     "start": 46.31,
+     "end": 55.14,
+     "par": 67
+    },
+    {
+     "text": "In demselben Tone hörte ich ihn auch von 'unserer kleinen Anna Sophie' reden.",
+     "start": 55.64,
+     "end": 60.33,
+     "par": 67
+    },
+    {
+     "text": "Und als ich eines Tages nach diesem Fräulein fragte, das dem Großvater besonders lieb zu sein schien, erfuhr ich, daß er des Großkanzlers Conrad Reventlow Tochter meinte, weiland Friedrichs des Vierten Gemahlin zur linken Hand, die seit nahezu anderthalb hundert Jahren zu Roskilde ruhte.",
+     "start": 60.71,
+     "end": 78.0,
+     "par": 67
+    }
+   ]
+  },
+  {
+   "id": "goethe_werther_s01_01",
+   "workId": "goethe_werther",
+   "sectionNo": 1,
+   "sectionTitle": "Buch 1 - Briefe im Mai 1771",
+   "reader": "Rainer",
+   "startInSection": 28.92,
+   "endInSection": 107.83,
+   "durationSec": 78.9,
+   "audioFile": "clips/goethe_werther_s01_01.mp3",
+   "matchCoverage": 0.921,
+   "words": 177,
+   "avgSentenceWords": 14.8,
+   "rareShare": 0.252,
+   "sentences": [
+    {
+     "text": "Wie froh bin ich, daß ich weg bin!",
+     "start": 0.0,
+     "end": 2.32,
+     "par": 4
+    },
+    {
+     "text": "Bester Freund, was ist das Herz des Menschen!",
+     "start": 2.73,
+     "end": 5.98,
+     "par": 4
+    },
+    {
+     "text": "Dich zu verlassen, den ich so liebe, von dem ich unzertrennlich war, und froh zu sein!",
+     "start": 6.36,
+     "end": 12.49,
+     "par": 4
+    },
+    {
+     "text": "Ich weiß, du verzeihst mir's. Waren nicht meine übrigen Verbindungen recht ausgesucht vom Schicksal, um ein Herz wie das meine zu ängstigen?",
+     "start": 13.05,
+     "end": 22.96,
+     "par": 4
+    },
+    {
+     "text": "Die arme Leonore!",
+     "start": 24.03,
+     "end": 25.57,
+     "par": 4
+    },
+    {
+     "text": "Und doch war ich unschuldig.",
+     "start": 26.16,
+     "end": 27.82,
+     "par": 4
+    },
+    {
+     "text": "Konnt' ich dafür, daß, während die eigensinnigen Reize ihrer Schwester mir eine angenehme Unterhaltung verschafften, daß eine Leidenschaft in dem armen Herzen sich bildete?",
+     "start": 28.17,
+     "end": 38.83,
+     "par": 4
+    },
+    {
+     "text": "Und doch--bin ich ganz unschuldig?",
+     "start": 38.97,
+     "end": 41.98,
+     "par": 4
+    },
+    {
+     "text": "Hab' ich nicht ihre Empfindungen genährt?",
+     "start": 42.99,
+     "end": 45.19,
+     "par": 4
+    },
+    {
+     "text": "Hab' ich mich nicht an den ganz wahren Ausdrücken der Natur, die uns so oft zu lachen machten, so wenig lächerlich sie waren, selbst ergetzt?",
+     "start": 45.84,
+     "end": 55.39,
+     "par": 4
+    },
+    {
+     "text": "Hab' ich nicht--o was ist der Mensch, daß er über sich klagen darf!",
+     "start": 55.95,
+     "end": 61.21,
+     "par": 4
+    },
+    {
+     "text": "Ich will, lieber Freund, ich verspreche dir's, ich will mich bessern, will nicht mehr ein bißchen Übel, das uns das Schicksal vorlegt, wiederkäuen, wie ich's immer getan habe; ich will das Gegenwärtige genießen, und das Vergangene soll mir vergangen sein.",
+     "start": 61.62,
+     "end": 78.91,
+     "par": 4
+    }
+   ]
+  },
+  {
+   "id": "goethe_werther_s01_02",
+   "workId": "goethe_werther",
+   "sectionNo": 1,
+   "sectionTitle": "Buch 1 - Briefe im Mai 1771",
+   "reader": "Rainer",
+   "startInSection": 744.32,
+   "endInSection": 823.77,
+   "durationSec": 79.4,
+   "audioFile": "clips/goethe_werther_s01_02.mp3",
+   "matchCoverage": 0.939,
+   "words": 163,
+   "avgSentenceWords": 16.3,
+   "rareShare": 0.242,
+   "sentences": [
+    {
+     "text": "Ach, daß die Freundin meiner Jugend dahin ist, ach, daß ich sie je gekannt habe!--ich würde sagen: du bist ein Tor!",
+     "start": 0.0,
+     "end": 10.45,
+     "par": 21
+    },
+    {
+     "text": "Du suchst, was hienieden nicht zu finden ist!",
+     "start": 10.83,
+     "end": 14.2,
+     "par": 21
+    },
+    {
+     "text": "Aber ich habe sie gehabt, ich habe das Herz gefühlt, die große Seele, in deren Gegenwart ich mir schien mehr zu sein, als ich war, weil ich alles war, was ich sein konnte.",
+     "start": 14.76,
+     "end": 27.73,
+     "par": 21
+    },
+    {
+     "text": "Guter Gott!",
+     "start": 27.9,
+     "end": 29.02,
+     "par": 21
+    },
+    {
+     "text": "Blieb da eine einzige Kraft meiner Seele ungenutzt?",
+     "start": 29.28,
+     "end": 32.68,
+     "par": 21
+    },
+    {
+     "text": "Konnt' ich nicht vor ihr das ganze wunderbare Gefühl entwickeln, mit dem mein Herz die Natur umfaßt?",
+     "start": 33.12,
+     "end": 40.78,
+     "par": 21
+    },
+    {
+     "text": "War unser Umgang nicht ein ewiges Weben von der feinsten Empfindung, dem schärfsten Witze, dessen Modifikationen, bis zur Unart, alle mit dem Stempel des Genies bezeichnet waren?",
+     "start": 41.43,
+     "end": 55.9,
+     "par": 21
+    },
+    {
+     "text": "Und nun!--ach ihre Jahre, die sie voraus hatte, führten sie früher ans Grab als mich.",
+     "start": 56.28,
+     "end": 63.1,
+     "par": 21
+    },
+    {
+     "text": "Nie werde ich sie vergessen, nie ihren festen Sinn und ihre göttliche Duldung.",
+     "start": 63.45,
+     "end": 70.9,
+     "par": 21
+    },
+    {
+     "text": "Vor wenig Tagen traf ich einen jungen V. an, einen offnen Jungen, mit einer gar glücklichen Gesichtsbildung.",
+     "start": 71.7,
+     "end": 79.45,
+     "par": 22
+    }
+   ]
+  },
+  {
+   "id": "goethe_werther_s03_01",
+   "workId": "goethe_werther",
+   "sectionNo": 3,
+   "sectionTitle": "Buch 1 -  Briefe im Juli 1771",
+   "reader": "Rainer",
+   "startInSection": 199.62,
+   "endInSection": 269.92,
+   "durationSec": 70.3,
+   "audioFile": "clips/goethe_werther_s03_01.mp3",
+   "matchCoverage": 0.827,
+   "words": 168,
+   "avgSentenceWords": 42.0,
+   "rareShare": 0.411,
+   "sentences": [
+    {
+     "text": "Die Geschichte war nicht lange zu Ende, als die Jungfer Pfarrerin mit dem sogenannten Herrn Schmidt durch den Garten herkam: sie bewillkommte Lotten mit herzlicher Wärme, und ich muß sagen, sie gefiel mir nicht übel; eine rasche, wohlgewachsene Brünette, die einen die kurze Zeit über auf dem Lande wohl unterhalten hätte.",
+     "start": 0.0,
+     "end": 21.1,
+     "par": 87
+    },
+    {
+     "text": "Ihr Liebhaber (denn als solchen stellte sich Herr Schmidt gleich dar), ein feiner, doch stiller Mensch, der sich nicht in unsere Gespräche mischen wollte, ob ihn gleich Lotte immer hereinzog.",
+     "start": 21.72,
+     "end": 33.01,
+     "par": 87
+    },
+    {
+     "text": "Was mich am meisten betrübte, war, daß ich an seinen Gesichtszügen zu bemerken schien, es sei mehr Eigensinn und übler Humor als Eingeschränktheit des Verstandes, der ihn sich mitzuteilen hinderte.",
+     "start": 34.26,
+     "end": 46.78,
+     "par": 87
+    },
+    {
+     "text": "In der Folge ward dies leider nur zu deutlich; denn als Friederike beim Spazierengehen mit Lotten und gelegentlich auch mit mir ging, wurde des Herrn Angesicht, das ohnedies einer bräunlichen Farbe war, so sichtlich verdunkelt, daß es Zeit war, daß Lotte mich beim Ärmel zupfte und mir zu verstehn gab, daß ich mit Friederiken zu artig getan.",
+     "start": 47.49,
+     "end": 70.3,
+     "par": 87
+    }
+   ]
+  },
+  {
+   "id": "goethe_werther_s03_02",
+   "workId": "goethe_werther",
+   "sectionNo": 3,
+   "sectionTitle": "Buch 1 -  Briefe im Juli 1771",
+   "reader": "Rainer",
+   "startInSection": 991.82,
+   "endInSection": 1080.0,
+   "durationSec": 88.2,
+   "audioFile": "clips/goethe_werther_s03_02.mp3",
+   "matchCoverage": 0.895,
+   "words": 209,
+   "avgSentenceWords": 29.9,
+   "rareShare": 0.339,
+   "sentences": [
+    {
+     "text": "Frau M. ist sehr schlecht; ich bete für ihr Leben, weil ich mit Lotten dulde.",
+     "start": 0.0,
+     "end": 5.68,
+     "par": 100
+    },
+    {
+     "text": "Ich sehe sie selten bei einer Freundin, und heute hat sie mir einen wunderbaren Vorfall erzählt.--der alte M. ist ein geiziger, rangiger Filz, der seine Frau im Leben was Rechts geplagt und eingeschränkt hat; doch hat sich die Frau immer durchzuhelfen gewußt.",
+     "start": 5.76,
+     "end": 23.98,
+     "par": 100
+    },
+    {
+     "text": "Vor wenigen Tagen, als der Arzt ihr das Leben abgesprochen hatte, ließ sie ihren Mann kommen (Lotte war im Zimmer) und redete ihn also an: \"ich muß dir eine Sache gestehen, die nach meinem Tode Verwirrung und Verdruß machen könnte.",
+     "start": 24.48,
+     "end": 40.51,
+     "par": 100
+    },
+    {
+     "text": "Ich habe bisher die Haushaltung geführt, so ordentlich und sparsam als möglich; allein du wirst mir verzeihen, daß ich dich diese dreißig Jahre her hintergangen habe.",
+     "start": 40.83,
+     "end": 51.79,
+     "par": 100
+    },
+    {
+     "text": "Du bestimmtest im Anfange unserer Heirat ein Geringes für die Bestreitung der Küche und anderer häuslichen Ausgaben.",
+     "start": 52.08,
+     "end": 59.68,
+     "par": 100
+    },
+    {
+     "text": "Als unsere Haushaltung stärker wurde, unser Gewerbe größer, warst du nicht zu bewegen, mein Wochengeld nach dem Verhältnisse zu vermehren; kurz, du weißt, daß du in den Zeiten, da sie am größten war, verlangtest, ich solle mit sieben Gulden die Woche auskommen.",
+     "start": 60.18,
+     "end": 77.56,
+     "par": 100
+    },
+    {
+     "text": "Die habe ich denn ohne Widerrede genommen und mir den Überschuß wöchentlich aus der Losung geholt, da niemand vermutete, daß die Frau die Kasse bestehlen würde.",
+     "start": 77.97,
+     "end": 88.18,
+     "par": 101
+    }
+   ]
+  },
+  {
+   "id": "fontane_unterm_birnbaum_s01_01",
+   "workId": "fontane_unterm_birnbaum",
+   "sectionNo": 1,
+   "sectionTitle": "01 - Kapitel 1",
+   "reader": "Karlsson",
+   "startInSection": 24.96,
+   "endInSection": 102.67,
+   "durationSec": 77.7,
+   "audioFile": "clips/fontane_unterm_birnbaum_s01_01.mp3",
+   "matchCoverage": 0.904,
+   "words": 178,
+   "avgSentenceWords": 22.2,
+   "rareShare": 0.481,
+   "sentences": [
+    {
+     "text": "Vor dem in dem großen und reichen Oderbruchdorfe Tschechin um Michaeli 20 eröffneten Gasthaus und Materialwaarengeschäft von Abel Hradscheck (so stand auf einem über der Thür angebrachten Schilde) wurden Säcke, vom Hausflur her, auf einen mit zwei magern Schimmeln bespannten Bauerwagen geladen.",
+     "start": 0.0,
+     "end": 22.12,
+     "par": 8
+    },
+    {
+     "text": "Einige von den Säcken waren nicht gut gebunden oder hatten kleine Löcher und Ritzen, und so sah man denn an dem, was herausfiel, daß es Rapssäcke waren.",
+     "start": 22.5,
+     "end": 33.37,
+     "par": 8
+    },
+    {
+     "text": "Auf der Straße neben dem Wagen aber stand Abel Hradscheck selbst und sagte zu dem eben vom Rad her auf die Deichsel steigenden Knecht: »Und nun vorwärts, Jakob, und grüße mir Ölmüller Quaas.",
+     "start": 33.81,
+     "end": 47.5,
+     "par": 8
+    },
+    {
+     "text": "Und sag' ihm, bis Ende der Woche müßt' ich das Öl haben, Leist in Wrietzen warte schon.",
+     "start": 47.55,
+     "end": 52.81,
+     "par": 8
+    },
+    {
+     "text": "Und wenn Quaas nicht da ist, so bestelle der Frau meinen Gruß und sei hübsch manierlich.",
+     "start": 53.01,
+     "end": 58.51,
+     "par": 8
+    },
+    {
+     "text": "Du weißt ja Bescheid.",
+     "start": 58.26,
+     "end": 59.71,
+     "par": 8
+    },
+    {
+     "text": "Und weißt auch, Kätzchen hält auf Komplimente.«",
+     "start": 59.7,
+     "end": 62.83,
+     "par": 8
+    },
+    {
+     "text": "Der als Jakob Angeredete nickte nur statt aller Antwort, setzte sich auf den vordersten Rapssack und trieb beide Schimmel mit einem schläfrigen »Hüh« an, wenn überhaupt von Antreiben die Rede sein konnte.",
+     "start": 64.26,
+     "end": 77.71,
+     "par": 9
+    }
+   ]
+  },
+  {
+   "id": "fontane_unterm_birnbaum_s02_01",
+   "workId": "fontane_unterm_birnbaum",
+   "sectionNo": 2,
+   "sectionTitle": "02 - Kapitel 2",
+   "reader": "Karlsson",
+   "startInSection": 9.78,
+   "endInSection": 95.35,
+   "durationSec": 85.6,
+   "audioFile": "clips/fontane_unterm_birnbaum_s02_01.mp3",
+   "matchCoverage": 0.909,
+   "words": 219,
+   "avgSentenceWords": 21.9,
+   "rareShare": 0.338,
+   "sentences": [
+    {
+     "text": "Eine Woche war seit jenem Tage vergangen, aber das Spielglück, das sich bei Hradscheck einstellen sollte, blieb aus und das Lottoglück auch.",
+     "start": 0.0,
+     "end": 8.65,
+     "par": 46
+    },
+    {
+     "text": "Trotz alledem gab er das Warten nicht auf, und da gerade Lotterie-Ziehzeit war, kam das Viertelloos gar nicht mehr von seinem Pult.",
+     "start": 8.82,
+     "end": 17.11,
+     "par": 46
+    },
+    {
+     "text": "Es stand hier auf einem Ständerchen, ganz nach Art eines Fetisch, zu dem er nicht müde wurde, respektvoll und beinah mit Andacht aufzublicken.",
+     "start": 17.49,
+     "end": 26.29,
+     "par": 46
+    },
+    {
+     "text": "Alle Morgen sah er in der Zeitung die Gewinn-Nummern durch, aber die seine fand er nicht, trotzdem sie unter ihren fünf Zahlen drei Sieben hatte und mit sieben dividirt glatt aufging.",
+     "start": 26.49,
+     "end": 38.2,
+     "par": 46
+    },
+    {
+     "text": "Seine Frau, die wohl wahrnahm, daß er litt, sprach ihm nach ihrer Art zu, nüchtern aber nicht unfreundlich, und drang in ihn, »daß er den Lotteriezettel wenigstens vom Ständer herunternehmen möge, das verdrösse den Himmel nur und wer dergleichen thäte, kriege statt Rettung und Hilfe den Teufel und seine Sippschaft ins Haus.",
+     "start": 38.76,
+     "end": 59.29,
+     "par": 46
+    },
+    {
+     "text": "Das Loos müsse weg.",
+     "start": 59.55,
+     "end": 61.06,
+     "par": 46
+    },
+    {
+     "text": "Wenn er wirklich beten wolle, so habe sie was Besseres für ihn, ein Marienbild, das der Bischof von Hildesheim geweiht und ihr bei der Firmelung geschenkt habe.«",
+     "start": 61.23,
+     "end": 70.96,
+     "par": 46
+    },
+    {
+     "text": "Davon wollte nun aber der beständig zwischen Aber- und Unglauben hin und her schwankende Hradscheck nichts wissen.",
+     "start": 71.43,
+     "end": 78.49,
+     "par": 47
+    },
+    {
+     "text": "»Geh mir doch mit dem Bild, Ursel.",
+     "start": 78.6,
+     "end": 80.8,
+     "par": 47
+    },
+    {
+     "text": "Und wenn ich auch wollte, denke nur, welche Bescheerung ich hätte, wenn's Einer merkte.",
+     "start": 80.82,
+     "end": 85.57,
+     "par": 47
+    }
+   ]
+  },
+  {
+   "id": "fontane_unterm_birnbaum_s03_01",
+   "workId": "fontane_unterm_birnbaum",
+   "sectionNo": 3,
+   "sectionTitle": "03 - Kapitel 3",
+   "reader": "Karlsson",
+   "startInSection": 10.86,
+   "endInSection": 95.14,
+   "durationSec": 84.3,
+   "audioFile": "clips/fontane_unterm_birnbaum_s03_01.mp3",
+   "matchCoverage": 0.893,
+   "words": 197,
+   "avgSentenceWords": 21.9,
+   "rareShare": 0.467,
+   "sentences": [
+    {
+     "text": "Als Hradscheck bis an den Schwellstein gekommen war, nahm er das Grabscheit von der Schulter, lehnte die Krücke gegen das am Hause sich hinziehende Weinspalier und wusch sich die Hände, saubrer Mann der er war, in einem Kübel, drin die Dachtraufe mündete.",
+     "start": 0.0,
+     "end": 15.28,
+     "par": 73
+    },
+    {
+     "text": "Danach trat er in den Flur und ging auf sein Wohnzimmer zu.",
+     "start": 15.39,
+     "end": 19.66,
+     "par": 73
+    },
+    {
+     "text": "Hier traf er Ursel.",
+     "start": 20.46,
+     "end": 22.36,
+     "par": 74
+    },
+    {
+     "text": "Diese saß vor einem Nähtisch am Fenster und war, trotz der frühen Stunde, schon wieder in Toilette, ja noch sorglicher und geputzter als an dem Tage, wo sie die Kränze für die Kinder geflochten hatte.",
+     "start": 22.5,
+     "end": 34.81,
+     "par": 74
+    },
+    {
+     "text": "Das hochanschließende Kleid, das sie trug, war auch heute schlicht und dunkelfarbig (sie wußte, daß Schwarz sie kleidete), der blanke Ledergürtel aber wurde durch eine Bronzeschnalle von auffälliger Größe zusammengehalten, während in ihren Ohrringen lange birnenförmige Bummeln von venetianischer Perlenmasse hingen.",
+     "start": 35.1,
+     "end": 55.57,
+     "par": 74
+    },
+    {
+     "text": "Sie wirkten anspruchsvoll und störten mehr als sie schmückten.",
+     "start": 55.92,
+     "end": 60.07,
+     "par": 74
+    },
+    {
+     "text": "Aber für dergleichen gebrach es ihr an Wahrnehmung, wie denn auch der mit Schildpatt ausgelegte Nähtisch, trotz all seiner Eleganz, zu den beiden hellblauen Atlas-Sophas nicht recht passen wollte.",
+     "start": 59.94,
+     "end": 72.55,
+     "par": 74
+    },
+    {
+     "text": "Noch weniger zu dem weißen Trumeau.",
+     "start": 72.9,
+     "end": 75.01,
+     "par": 74
+    },
+    {
+     "text": "Links neben ihr, auf dem Fensterbrett, stand ein Arbeitskästchen, darin sie, gerade als Hradscheck eintrat, nach einem Faden suchte.",
+     "start": 75.81,
+     "end": 84.28,
+     "par": 74
     }
    ]
   }
