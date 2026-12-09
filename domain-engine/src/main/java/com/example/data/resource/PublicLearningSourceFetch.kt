@@ -61,7 +61,7 @@ object PublicLearningSourceFetch {
      * Resumable download for big files (the ~190 MB Whisper model, 8 Dec 2026). The partial [file] is
      * kept on failure and on cancellation, so a later call continues with `Range: bytes=<size>-`.
      * A 206 answer is appended; a 200 answer (server ignored the range) restarts the file from zero;
-     * a 416 means the partial is unusable, so it is deleted and the download starts clean. Transient
+     * a 416 whose Content-Range total equals the partial's size means the file is already complete and is kept for verification; any other 416 means the partial is unusable, so it is deleted and the download starts clean. Transient
      * errors are retried up to [maxAttempts] times with a growing pause. The caller owns the file:
      * it must verify the finished file (checksum) and delete it when that fails.
      */
@@ -91,6 +91,7 @@ object PublicLearningSourceFetch {
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (error: Exception) {
+                if (error is RangeNotSatisfiable && isAlreadyComplete(start, error.total)) return@withContext
                 if (error.message?.contains("HTTP 416") == true) file.delete()
                 if (attempt >= maxAttempts) throw error
                 delay(1_000L * attempt)
@@ -130,6 +131,7 @@ object PublicLearningSourceFetch {
                                 if (it.code in 300..399) {
                                     throw RedirectResponse(it.code, it.header("Location"))
                                 }
+                                if (it.code == 416) throw RangeNotSatisfiable(contentRangeTotal(it.header("Content-Range")))
                                 require(it.isSuccessful) { "Source unavailable (HTTP ${it.code})" }
                                 val body = requireNotNull(it.body)
                                 consume(it.code, body)
@@ -146,6 +148,16 @@ object PublicLearningSourceFetch {
             if (continuation.isActive) continuation.resumeWith(Result.failure(error))
         }
     }
+
+    /** HTTP 416; [total] is the full size from the Content-Range header when the server sent it. */
+    class RangeNotSatisfiable(val total: Long?) : IOException("Source unavailable (HTTP 416)")
+
+    /** Total from a "bytes star-slash N" Content-Range value (e.g. N = 190000000); anything else gives null. */
+    fun contentRangeTotal(header: String?): Long? =
+        header?.trim()?.let { Regex("""^bytes\s+\*/(\d+)$""").find(it)?.groupValues?.get(1)?.toLongOrNull() }
+
+    /** BA-06: a 416 for `Range: bytes=<size>-` where size equals the full length means the file is already complete. */
+    fun isAlreadyComplete(fileLength: Long, total: Long?): Boolean = total != null && total > 0 && fileLength == total
 
     private class RedirectResponse(val statusCode: Int, val location: String?) :
         IOException("Redirect $statusCode")

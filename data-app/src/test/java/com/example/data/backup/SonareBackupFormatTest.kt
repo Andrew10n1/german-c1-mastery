@@ -325,6 +325,20 @@ class SonareBackupFormatTest {
         assertTrue(BackupScope.isSensitiveKey("gemini_api_key"))
     }
 
+    @Test fun readerKeysWithSecretLookingUrlsAreNotDropped() {
+        val url = "https://example.org/artikel/passwort-token-secret"
+        assertFalse(BackupScope.isSensitiveKey("notes_$url"))
+        assertFalse(BackupScope.isSensitiveKey("bm_$url"))
+        assertFalse(BackupScope.isSensitiveKey("scrollpos_$url"))
+        assertTrue(BackupScope.isSensitiveKey("gemini_api_key"))
+        assertTrue(BackupScope.isSensitiveKey("my_token"))
+        assertTrue(BackupScope.isSensitiveKey("xnotes_secret"))
+    }
+
+    @Test fun ownTextFeedbackIsListedAsWipedDeviceLocal() {
+        assertTrue(BackupScope.DEVICE_LOCAL_NOT_BACKED_UP.contains("filesDir/own_text_feedback"))
+    }
+
     @Test fun secretLookingKeysNeverComeBackOut() {
         val full = samplePayload()
         val withSecret = BackupPayload(

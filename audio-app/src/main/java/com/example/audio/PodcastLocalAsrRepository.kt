@@ -12,6 +12,35 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import java.security.MessageDigest
 
+/**
+ * BA-05: a download counts as audio only when its first bytes are a known audio/container signature. An HTML consent
+ * or captcha page served as 200 must not be marked as a finished download.
+ */
+object AudioDownloadCheck {
+    fun looksLikeAudio(head: ByteArray): Boolean {
+        if (head.size < 4) return false
+        fun at(i: Int, text: String) = head.size >= i + text.length && text.indices.all { head[i + it] == text[it].code.toByte() }
+        val b0 = head[0].toInt() and 0xFF
+        val b1 = head[1].toInt() and 0xFF
+        return at(0, "ID3") || at(0, "OggS") || at(0, "RIFF") || at(0, "fLaC") || at(0, "#!AMR") ||
+            at(4, "ftyp") || at(0, "FORM") ||
+            (b0 == 0x1A && b1 == 0x45 && (head[2].toInt() and 0xFF) == 0xDF && (head[3].toInt() and 0xFF) == 0xA3) ||
+            (b0 == 0xFF && (b1 and 0xE0) == 0xE0) // MPEG audio / ADTS frame sync
+    }
+
+    fun looksLikeAudio(file: File): Boolean = runCatching {
+        file.inputStream().use { input ->
+            val head = ByteArray(16)
+            val n = input.read(head)
+            n >= 4 && looksLikeAudio(head.copyOf(n))
+        }
+    }.getOrDefault(false)
+
+    /** Decoder messages that mean "this file is not usable audio" (not an ASR or model problem). */
+    fun isUnusableAudioError(error: Throwable): Boolean =
+        error.message in setOf("Keine unterstützte Audiospur", "Audiodauer nicht überprüfbar")
+}
+
 /** Explicit foreground-only work. Never called by playback, discovery, or queue assembly. */
 class PodcastLocalAsrRepository(context: Context) {
     private val app = context.applicationContext
@@ -119,6 +148,11 @@ class PodcastLocalAsrRepository(context: Context) {
             if (!audioDoneMarker(url).isFile) {
                 current.value = LocalAsrStatus("AUDIO_DOWNLOAD", url)
                 PublicLearningSourceFetch.downloadResumable(url, audio, maxAudioBytes, Long.MAX_VALUE)
+                if (!AudioDownloadCheck.looksLikeAudio(audio)) {
+                    // BA-05: never mark a non-audio body (HTML consent page, error page) as downloaded.
+                    discardPartial(url)
+                    error("Der Download ist keine Audiodatei. Bitte später erneut versuchen.")
+                }
                 audioDoneMarker(url).writeText("1")
             }
             current.value = LocalAsrStatus("DECODING", url)
@@ -128,7 +162,7 @@ class PodcastLocalAsrRepository(context: Context) {
             val resumeSamples = resume?.doneSamples ?: 0L
             var recognizedText = cues.isNotEmpty()
             current.value = LocalAsrStatus("TRANSCRIBING", url, progress = resume?.fraction ?: 0f)
-            val decodedDurationMs = PodcastPcmDecoder.decodeChunks(audio) { chunk, totalDurationMs ->
+            val decodedDurationMs = try { PodcastPcmDecoder.decodeChunks(audio) { chunk, totalDurationMs ->
                 val chunkEndSample = chunk.startSample + chunk.samples.size
                 if (chunkEndSample <= resumeSamples) return@decodeChunks
                 val fraction = (chunkEndSample * 1_000.0 / 16_000.0 / totalDurationMs)
@@ -143,6 +177,10 @@ class PodcastLocalAsrRepository(context: Context) {
                 }
                 progress.save(url, TranscriptPartial(chunkEndSample, fraction, cues.toList()))
                 current.value = LocalAsrStatus("TRANSCRIBING", url, progress = fraction)
+            } } catch (error: Exception) {
+                // BA-05: an undecodable file must not stay marked as downloaded, or every retry fails the same way.
+                if (AudioDownloadCheck.isUnusableAudioError(error)) discardPartial(url)
+                throw error
             }
             require(recognizedText) { "Kein verständlicher Text erkannt" }
             val durationMs = decodedDurationMs + 1_000L

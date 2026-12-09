@@ -340,6 +340,7 @@ class HybridC1AudioController(
                         this@HybridC1AudioController.positionMs = 0
                         this@HybridC1AudioController.durationMs = 0
                         this@HybridC1AudioController.progressJob?.cancel()
+                        abandonAudioFocus() // BA-12
                     }
                 }
                 setOnErrorListener { failedPlayer, what, extra ->
@@ -372,7 +373,8 @@ class HybridC1AudioController(
             return
         }
         if (activeKey == key && mediaPlayer != null) {
-            resume()
+            // BA-11: a tap while the stream is still preparing must not call start() on an unprepared player.
+            if (!isLoading) resume()
             return
         }
         playbackSpeed = speed
@@ -392,11 +394,12 @@ class HybridC1AudioController(
                 Log.e(TAG, "Podcast MP3 stream failed", e)
                 if (token == activeJobToken) {
                     isPlaying = false
+                    isLoading = false
                     errorMessage = "Das hat gerade nicht geklappt. Versuch es gleich nochmal."
                 }
-            } finally {
-                if (token == activeJobToken) isLoading = false
             }
+            // BA-11: no `finally { isLoading = false }` here. streamRemoteMp3 returns right after prepareAsync();
+            // the prepared/error listeners (and stop()) clear isLoading when the stream is really ready or failed.
         }
     }
 
@@ -417,6 +420,8 @@ class HybridC1AudioController(
 
     fun resume() {
         val mp = mediaPlayer ?: return
+        // BA-12: focus is abandoned when a clip completes; take it again when the learner replays.
+        if (focusRequest == null) ensureAudioFocus()
         runCatching {
             if (durationMs > 0 && positionMs == 0) mp.seekTo(0)
             mp.playbackParams = PlaybackParams().setSpeed(playbackSpeed.coerceIn(MIN_SPEED, MAX_SPEED))
@@ -624,6 +629,7 @@ class HybridC1AudioController(
                     this@HybridC1AudioController.isPlaying = false
                     this@HybridC1AudioController.positionMs = 0
                     progressJob?.cancel()
+                    abandonAudioFocus() // BA-12: release the focus so other apps' audio resumes
                 }
             }
             setOnErrorListener { failedPlayer, what, extra ->
@@ -688,6 +694,7 @@ class HybridC1AudioController(
                     this@HybridC1AudioController.isPlaying = false
                     this@HybridC1AudioController.positionMs = 0
                     progressJob?.cancel()
+                    abandonAudioFocus() // BA-12: release the focus so other apps' audio resumes
                 }
             }
             setOnErrorListener { failedPlayer, what, extra ->
