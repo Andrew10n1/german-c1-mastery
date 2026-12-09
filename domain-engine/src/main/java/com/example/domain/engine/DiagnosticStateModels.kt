@@ -368,6 +368,8 @@ data class MasterControlState(
     val prunedItems: List<PrunedContentEntity>,
     val directive: ControllerDirective,
     val dailySessionQueue: List<DailySessionBeat> = emptyList(),
+    /** Planner blueprint with structured reasons ("Warum heute"); null when the day is a pre-composed journey. */
+    val sessionPlan: DailySessionBlueprint? = null,
     val orderedModules: List<PrioritizedModule>,
     val orderedSrsCards: List<PrioritizedSrsCard>,
     /** Cards available for recall practice, INCLUDING first-time introductions

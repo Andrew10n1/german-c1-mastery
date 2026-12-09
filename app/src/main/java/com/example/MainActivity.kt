@@ -557,7 +557,8 @@ fun GermanC1AppRoot(
                             completedBeatIds = viewModel.restorableSessionBeatIds(),
                             sessionLength = heuteSessionLength,
                             sessionLengthNote = heuteSessionLengthNote,
-                            onSelectSessionLength = viewModel::setSessionLength
+                            onSelectSessionLength = viewModel::setSessionLength,
+                            hoerbuchDaysSince = com.example.ui.screens.hoerbuchDaysSinceOpened(appContext)
                         )
                     }
 
@@ -1126,6 +1127,7 @@ fun GermanC1AppRoot(
                     }
 
                     composable(ROUTE_HOERBUCH) {
+                        LaunchedEffect(Unit) { com.example.ui.screens.stampHoerbuchOpened(appContext) }
                         val wordLookupState by viewModel.wordLookupState.collectAsStateWithLifecycle()
                         val sentenceTranslationState by viewModel.sentenceTranslationState.collectAsStateWithLifecycle()
                         com.example.ui.screens.HoerbuchScreen(
