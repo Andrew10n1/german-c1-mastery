@@ -5,6 +5,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
+import com.example.HangWatchdogRule
 import com.example.audio.HybridC1AudioController
 import com.example.ui.components.visuallearning.ListeningReplayControls
 import com.example.ui.theme.GermanC1Theme
@@ -22,8 +23,8 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "w411dp-h891dp-xxhdpi")
 class ListeningReplayControlsTest {
-    @get:Rule
-    val compose = createAndroidComposeRule<ComponentActivity>()
+    @get:Rule(order = 0) val watchdog = HangWatchdogRule(60)
+    @get:Rule(order = 1) val compose = createAndroidComposeRule<ComponentActivity>()
 
     @Test fun speedChipsUseSharedStepsAndApplyToTheController() {
         val controller = HybridC1AudioController(

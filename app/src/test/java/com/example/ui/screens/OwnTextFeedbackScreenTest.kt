@@ -6,6 +6,7 @@ import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performSemanticsAction
+import com.example.HangWatchdogRule
 import com.example.OwnTextMistake
 import com.example.WeakSpot
 import com.example.domain.errorjournal.MistakeCategory
@@ -22,8 +23,8 @@ import java.io.File
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class OwnTextFeedbackScreenTest {
-    @get:Rule
-    val compose = createAndroidComposeRule<ComponentActivity>()
+    @get:Rule(order = 0) val watchdog = HangWatchdogRule(60)
+    @get:Rule(order = 1) val compose = createAndroidComposeRule<ComponentActivity>()
 
     private val text = "Heute möchte ich über meine Reise nach Berlin schreiben. Die Stadt hat mir sehr gut gefallen, obwohl das Wetter schlecht war. " +
         "Außerdem habe ich viele nette Menschen kennengelernt. Ich bin mit dem Zug gefahren, deshalb war die Reise entspannt. " +
