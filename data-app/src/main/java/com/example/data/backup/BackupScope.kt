@@ -92,7 +92,9 @@ object BackupScope {
         "cacheDir/content-drops",
         "filesDir/diagnostics",
         // 8 Dec 2026 (Verlauf): listening-minutes and level history; adding a dir to FILE_DIRS would make older snapshots unrestorable.
-        "filesDir/progress"
+        "filesDir/progress",
+        // 8 Dec 2026: Meine Quellen (the learner's own pasted/fetched texts): wiped, deliberately not backed up.
+        "filesDir/my-sources"
     )
 
     /** Never in a backup, wherever it appears: keys, tokens and similar. */

@@ -29,6 +29,7 @@ import androidx.compose.material.icons.rounded.Forum
 import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.Headphones
 import androidx.compose.material.icons.rounded.Hearing
+import androidx.compose.material.icons.rounded.Link
 import androidx.compose.material.icons.rounded.MenuBook
 import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.material.icons.rounded.Newspaper
@@ -169,6 +170,11 @@ internal fun studioGroups(dueReviews: Int, savedWords: Int, examEnabled: Boolean
                 StudioTileSpec(
                     "studio_tool_lesetexte", "Originaltexte", "Echte Autoren, kein Lehrbuch", Icons.Rounded.TextSnippet,
                     skill = SbeSkill.LESEN
+                ),
+                // 8 Dec 2026: the learner's own link or text. The detail line avoids every rc_walk.py tile needle.
+                StudioTileSpec(
+                    "studio_tool_meine_quellen", "Meine Quellen", "Eigener Link oder Text", Icons.Rounded.Link,
+                    skill = SbeSkill.LESEN
                 )
             )
         ),
@@ -219,6 +225,7 @@ fun StudioScreen(
     onOpenPodcasts: () -> Unit = {},
     onOpenNachsprechen: () -> Unit = {},
     onOpenLesetexte: () -> Unit = {},
+    onOpenMeineQuellen: () -> Unit = {},
     onOpenSchreiben: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
@@ -240,6 +247,7 @@ fun StudioScreen(
             "studio_tool_podcasts" -> onOpenPodcasts()
             "studio_tool_nachsprechen" -> onOpenNachsprechen()
             "studio_tool_lesetexte" -> onOpenLesetexte()
+            "studio_tool_meine_quellen" -> onOpenMeineQuellen()
             "studio_tool_schreiben" -> onOpenSchreiben()
             else -> onOpenFortschritt()
         }

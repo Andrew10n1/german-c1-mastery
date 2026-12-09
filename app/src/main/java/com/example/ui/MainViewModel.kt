@@ -1803,7 +1803,9 @@ class MainViewModel internal constructor(
                     File(getApplication<Application>().filesDir, "fsrs"),
                     File(getApplication<Application>().filesDir, "diagnostics"),
                     // 8 Dec 2026 (Verlauf): listening-minutes and level history. Wiped, not in the backup scope.
-                    File(getApplication<Application>().filesDir, "progress")
+                    File(getApplication<Application>().filesDir, "progress"),
+                    // 8 Dec 2026: "Meine Quellen" holds text the learner pasted or fetched; it is personal, so it goes too.
+                    File(getApplication<Application>().filesDir, "my-sources")
                 ).forEach { directory ->
                     check(!directory.exists() || directory.deleteRecursively()) {
                         "Could not delete ${directory.name}."
