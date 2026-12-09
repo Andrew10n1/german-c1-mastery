@@ -1,0 +1,5 @@
+easy_german_feed.xml  - real response of https://www.youtube.com/feeds/videos.xml?channel_id=UCbxb2fqe9oNgglAoYqsYOtQ
+                        fetched 9 Dec 2026, trimmed to the header plus 3 original <entry> elements (1 Short, 2 regular videos). Unedited otherwise.
+oembed_easy_german.json - real response of https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=Hlc-edUW4Fc&format=json (9 Dec 2026).
+NO caption fixture: https://www.youtube.com/api/timedtext (type=list, fmt=json3, fmt=vtt, kind=asr) returned HTTP 200 with an empty body for every video
+tried on 9 Dec 2026, so no real caption response could be captured. Caption parser tests use inline format samples and say so.

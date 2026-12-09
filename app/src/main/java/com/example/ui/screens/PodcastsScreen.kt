@@ -79,6 +79,7 @@ import com.example.ui.ds.AppButtonStyle
 import com.example.ui.ds.DaylightLabel
 import com.example.ui.ds.StateBlock
 import com.example.ui.ds.StateBlockVariant
+import androidx.compose.runtime.LaunchedEffect
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -114,6 +115,12 @@ fun PodcastsScreen(
     asrAvailable: Boolean? = null,
     /** Live video feeds (direct MP4 from the publisher); tests pass an empty list or fixtures. */
     videoFeeds: List<com.example.audio.PodcastFeedSpec> = emptyList(),
+    /** YouTube channels (official feed + embed player + transcript when captions exist). */
+    youTubeChannels: List<com.example.youtube.YouTubeChannelSource> = emptyList(),
+    initialYouTubeChannelId: String? = null,
+    onYouTubeChannelConsumed: () -> Unit = {},
+    /** Test seam: videos of a channel instead of a network fetch. */
+    youTubeVideos: (suspend (com.example.youtube.YouTubeChannelSource) -> com.example.data.resource.YouTubeFeedResult)? = null,
     /** Test seam: episodes for a video feed instead of a network fetch. */
     videoEpisodes: (suspend (com.example.audio.PodcastFeedSpec) -> Result<List<PodcastEpisodeItem>>)? = null,
     previewTranscript: PublishedTranscript? = null,
@@ -143,27 +150,35 @@ fun PodcastsScreen(
     }
     var selectedId by rememberSaveable { mutableStateOf(initialEntryId) }
     var videoFeedId by rememberSaveable { mutableStateOf<String?>(null) }
+    var ytChannelId by rememberSaveable { mutableStateOf<String?>(null) }
+    LaunchedEffect(initialYouTubeChannelId) {
+        if (initialYouTubeChannelId != null) { ytChannelId = initialYouTubeChannelId; onYouTubeChannelConsumed() }
+    }
+    val ytChannel = youTubeChannels.firstOrNull { it.id == ytChannelId }
     val ready = state as? PodcastsLoad.Ready
     val selected = ready?.catalogue?.entry(selectedId.orEmpty())
     val videoFeed = videoFeeds.firstOrNull { it.id == videoFeedId }
 
     // System back steps from a detail view into the list before the screen is left.
-    BackHandler(enabled = selected != null || videoFeed != null) { selectedId = null; videoFeedId = null }
+    BackHandler(enabled = selected != null || videoFeed != null || ytChannel != null) { selectedId = null; videoFeedId = null; ytChannelId = null }
 
     Box(modifier.fillMaxSize().background(SbeColors.Canvas).testTag("podcasts")) {
         Column(Modifier.fillMaxSize().statusBarsPadding()) {
             PodcastsTopBar(
-                kicker = if (videoFeed != null) "Video" else "Podcasts",
+                kicker = if (videoFeed != null || ytChannel != null) "Video" else "Podcasts",
                 onBack = {
                     when {
+                        ytChannel != null -> ytChannelId = null
                         videoFeed != null -> videoFeedId = null
                         selected != null -> selectedId = null
                         else -> onBack()
                     }
                 },
-                backLabel = if (selected != null || videoFeed != null) "Zurück zur Liste" else "Zurück"
+                backLabel = if (selected != null || videoFeed != null || ytChannel != null) "Zurück zur Liste" else "Zurück"
             )
-            if (videoFeed != null) {
+            if (ytChannel != null) {
+                YouTubeChannelDetail(ytChannel, online = liveOnline, videosSource = youTubeVideos, onWordTapped = onWordTapped, modifier = Modifier.weight(1f))
+            } else if (videoFeed != null) {
                 VideoFeedDetail(videoFeed, online = liveOnline, episodesSource = videoEpisodes, modifier = Modifier.weight(1f))
             } else when (val s = state) {
                 PodcastsLoad.Loading -> StateBlock(
@@ -193,6 +208,8 @@ fun PodcastsScreen(
                         onOpen = { selectedId = it.id },
                         videoFeeds = videoFeeds,
                         onOpenVideoFeed = { videoFeedId = it.id },
+                        youTubeChannels = youTubeChannels,
+                        onOpenYouTubeChannel = { ytChannelId = it.id },
                         modifier = Modifier.weight(1f)
                     )
                 }
@@ -314,6 +331,8 @@ private fun PodcastList(
     onOpen: (PodcastCatalogueEntry) -> Unit,
     videoFeeds: List<com.example.audio.PodcastFeedSpec> = emptyList(),
     onOpenVideoFeed: (com.example.audio.PodcastFeedSpec) -> Unit = {},
+    youTubeChannels: List<com.example.youtube.YouTubeChannelSource> = emptyList(),
+    onOpenYouTubeChannel: (com.example.youtube.YouTubeChannelSource) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val rows = remember(catalogue) {
@@ -359,6 +378,21 @@ private fun PodcastList(
                     }
                 }
                 items(videoFeeds, key = { "vf_${it.id}" }) { f -> VideoFeedCard(f, onClick = { onOpenVideoFeed(f) }) }
+            }
+            if (youTubeChannels.isNotEmpty()) {
+                item(key = "yt_channels_head") {
+                    Column(Modifier.fillMaxWidth().padding(top = 20.dp).testTag("yt_channels_head")) {
+                        SbeKicker("YouTube")
+                        Spacer(Modifier.height(4.dp))
+                        SbeTitle(text = "Kanäle", size = 28.sp, maxLines = 2)
+                        Spacer(Modifier.height(6.dp))
+                        PodBody(
+                            "Aktuelle Videos der Kanäle, abgespielt im YouTube-Player. Transkripte erscheinen nur, wenn YouTube Untertitel herausgibt.",
+                            color = SbeColors.TextSecondary, size = 14.sp
+                        )
+                    }
+                }
+                items(youTubeChannels, key = { "yt_${it.id}" }) { c -> YouTubeChannelCard(c, onClick = { onOpenYouTubeChannel(c) }) }
             }
             items(rows, key = { row ->
                 when (row) {
@@ -908,6 +942,90 @@ private fun VideoFeedEpisodes(
             }
             PodBody("Die Videos kommen beim Abspielen direkt vom Sender; nichts davon ist in der App gespeichert.", color = SbeColors.TextTertiary, size = 13.sp)
             AppButton(text = "Seite des Senders öffnen", onClick = onOpenWebsite, style = AppButtonStyle.Tertiary, tag = "video_feed_website")
+        }
+    }
+}
+
+@Composable
+private fun YouTubeChannelCard(channel: com.example.youtube.YouTubeChannelSource, onClick: () -> Unit) {
+    val shape = RoundedCornerShape(16.dp)
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 72.dp)
+            .sbePress(onClick = onClick, onClickLabel = "Videos anzeigen")
+            .testTag("yt_channel_${channel.id}")
+            .clip(shape)
+            .background(SbeColors.Surface1)
+            .border(1.dp, SbeColors.Hairline, shape)
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp)
+    ) {
+        Text(channel.name, style = com.example.ui.ds.daylightSerif(22.sp), color = SbeColors.TextPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        PodBody(channel.categoryDe, color = SbeColors.TextSecondary, size = 13.sp)
+    }
+}
+
+@Composable
+private fun YouTubeChannelDetail(
+    channel: com.example.youtube.YouTubeChannelSource,
+    online: Boolean,
+    videosSource: (suspend (com.example.youtube.YouTubeChannelSource) -> com.example.data.resource.YouTubeFeedResult)?,
+    onWordTapped: (String, String, String, String?) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val context = LocalContext.current
+    val uri = LocalUriHandler.current
+    var tick by rememberSaveable(channel.id) { mutableIntStateOf(0) }
+    val load by produceState<com.example.data.resource.YouTubeFeedResult?>(null, channel.id, tick) {
+        value = null
+        value = withContext(Dispatchers.IO) {
+            videosSource?.invoke(channel) ?: com.example.data.resource.YouTubeChannelRepository.load(context, channel, force = tick > 0)
+        }
+    }
+    var playing by rememberSaveable(channel.id) { mutableStateOf<String?>(null) }
+    when (val l = load) {
+        null -> StateBlock(StateBlockVariant.Loading, modifier, label = "Videos werden geladen …", tag = "yt_loading")
+        is com.example.data.resource.YouTubeFeedResult.Failed -> StateBlock(
+            StateBlockVariant.Error, modifier,
+            title = "Die Videos lassen sich gerade nicht laden",
+            body = if (online) l.reasonDe else "Du bist offline und diese Liste war noch nie geladen.",
+            onRetry = { tick++ }, tag = "yt_error"
+        )
+        is com.example.data.resource.YouTubeFeedResult.Loaded -> Box(modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+            Column(
+                modifier = Modifier.widthIn(max = 620.dp).fillMaxSize().verticalScroll(rememberScrollState())
+                    .padding(horizontal = 20.dp).padding(top = 8.dp, bottom = 120.dp).testTag("yt_detail_${channel.id}"),
+                verticalArrangement = Arrangement.spacedBy(14.dp)
+            ) {
+                SbeKicker(channel.categoryDe)
+                SbeTitle(text = channel.name, size = 32.sp, maxLines = 3)
+                if (l.stale) OfflineNotice("Gespeicherte Liste; neue Videos erscheinen, sobald du online bist.", tag = "yt_stale")
+                if (!online) OfflineNotice("Für das Video brauchst du eine Internetverbindung.", tag = "yt_offline")
+                l.videos.forEach { v ->
+                    val isPlaying = playing == v.videoId
+                    val shape = RoundedCornerShape(16.dp)
+                    Column(
+                        Modifier.fillMaxWidth()
+                            .sbePress(onClick = { playing = if (isPlaying) null else v.videoId }, onClickLabel = if (isPlaying) "Video schließen" else "Video abspielen")
+                            .testTag("yt_video_${v.videoId}")
+                            .clip(shape).background(SbeColors.Surface1).border(1.dp, SbeColors.Hairline, shape).padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Text(v.title, style = com.example.ui.ds.daylightSerif(20.sp), color = SbeColors.TextPrimary, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                        if (v.published.isNotBlank()) PodBody(v.published.take(10), color = SbeColors.TextSecondary, size = 13.sp)
+                    }
+                    if (isPlaying) {
+                        com.example.ui.components.YouTubeLearningPlayer(
+                            videoId = v.videoId, title = v.title, sourceName = "${channel.name} (YouTube)",
+                            onWordTapped = onWordTapped,
+                            modifier = Modifier.fillMaxWidth().testTag("yt_player")
+                        )
+                    }
+                }
+                PodBody("Die Videos kommen beim Abspielen direkt von YouTube; nichts davon ist in der App gespeichert.", color = SbeColors.TextTertiary, size = 13.sp)
+                AppButton(text = "Kanal auf YouTube öffnen", onClick = { uri.openSafely(channel.channelUrl) }, style = AppButtonStyle.Tertiary, tag = "yt_channel_open")
+            }
         }
     }
 }

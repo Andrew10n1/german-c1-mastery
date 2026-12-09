@@ -1373,6 +1373,17 @@ class MainViewModel internal constructor(
      * on any failure the pool stays empty and the listening beat simply has no video; never blocks the session.
      */
     private suspend fun warmLiveVideoPool() {
+        // YouTube channels (9 Dec 2026): one channel per day from the official feed, cached, same offline-safe rule.
+        runCatching {
+            val channels = com.example.youtube.YouTubeChannelRegistry.channels
+            val epochDay = Math.floorDiv(System.currentTimeMillis(), 86_400_000L).toInt()
+            // Three channels a day so the interest picker has a real choice; the newest videos of each go into the pool.
+            for (k in 0 until 3) {
+                val channel = channels[Math.floorMod(epochDay * 3 + k, channels.size)]
+                (com.example.data.resource.YouTubeChannelRepository.load(getApplication(), channel) as? com.example.data.resource.YouTubeFeedResult.Loaded)
+                    ?.let { com.example.data.resource.LiveVideoPool.updateFromYouTube(it.videos, channel) }
+            }
+        }
         runCatching {
             val feeds = com.example.audio.VideoFeedLibrary.feeds
             val epochDay = Math.floorDiv(System.currentTimeMillis(), 86_400_000L).toInt()
