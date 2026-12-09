@@ -53,7 +53,7 @@ class StudioModelTest {
             ),
             groups[1].tiles.map { it.tag }
         )
-        assertEquals(listOf("studio_start_reading", "studio_tool_lesetexte"), groups[2].tiles.map { it.tag })
+        assertEquals(listOf("studio_start_reading", "studio_tool_lesetexte", "studio_tool_meine_quellen"), groups[2].tiles.map { it.tag })
         assertEquals(listOf("studio_start_writing", "studio_tool_schreiben"), groups[3].tiles.map { it.tag })
     }
 
@@ -148,7 +148,7 @@ class StudioHubTest {
         "studio_tool_review", "studio_tool_curriculum", "studio_tool_fortschritt",
         "studio_start_listening", "studio_start_speaking", "studio_tool_hoerbuch", "studio_tool_podcasts",
         "studio_tool_nachsprechen", "studio_tool_aussprache",
-        "studio_start_reading", "studio_tool_lesetexte",
+        "studio_start_reading", "studio_tool_lesetexte", "studio_tool_meine_quellen",
         "studio_start_writing", "studio_tool_schreiben"
     )
 
@@ -177,6 +177,7 @@ class StudioHubTest {
                         onOpenPodcasts = { clicks += "studio_tool_podcasts" },
                         onOpenNachsprechen = { clicks += "studio_tool_nachsprechen" },
                         onOpenLesetexte = { clicks += "studio_tool_lesetexte" },
+                        onOpenMeineQuellen = { clicks += "studio_tool_meine_quellen" },
                         onOpenSchreiben = { clicks += "studio_tool_schreiben" }
                     )
                 }
@@ -193,7 +194,7 @@ class StudioHubTest {
                 "studio_start_listening", "studio_start_speaking", "studio_tool_hoerbuch", "studio_tool_podcasts",
                 "studio_tool_nachsprechen", "studio_tool_aussprache"
             ),
-            "lesen" to listOf("studio_start_reading", "studio_tool_lesetexte"),
+            "lesen" to listOf("studio_start_reading", "studio_tool_lesetexte", "studio_tool_meine_quellen"),
             "schreiben" to listOf("studio_start_writing", "studio_tool_schreiben")
         )
         expected.forEach { (group, tags) ->

@@ -90,7 +90,9 @@ object BackupScope {
         "cacheDir/learning_resource_feeds",
         "filesDir/content-drops",
         "cacheDir/content-drops",
-        "filesDir/diagnostics"
+        "filesDir/diagnostics",
+        // 8 Dec 2026: Meine Quellen (the learner's own pasted/fetched texts): wiped, deliberately not backed up.
+        "filesDir/my-sources"
     )
 
     /** Never in a backup, wherever it appears: keys, tokens and similar. */

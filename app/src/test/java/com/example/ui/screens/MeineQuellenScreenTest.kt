@@ -1,0 +1,132 @@
+package com.example.ui.screens
+
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
+import com.example.domain.engine.MySourceStore
+import com.example.domain.engine.MySourceText
+import com.example.ui.theme.GermanC1Theme
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.TemporaryFolder
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import java.io.File
+
+/** Meine Quellen (8 Dec 2026): list, add, provenance, reader open, delete, honest rejections. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35], qualifiers = "w360dp-h780dp-xxhdpi")
+class MeineQuellenScreenTest {
+    @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
+    @get:Rule val tmp = TemporaryFolder()
+
+    private val german = "Die Regierung hat gestern beschlossen, dass die Städte mehr Geld für den Ausbau der Radwege bekommen. " +
+        "Nach Ansicht der Fachleute ist das nicht genug, weil der Verkehr in den Städten sehr stark zunimmt und die Menschen " +
+        "auch auf dem Land mit dem Rad zur Arbeit fahren wollen. Es wird noch lange darüber gesprochen werden, ob die Mittel reichen."
+
+    private fun store() = MySourceStore(File(tmp.root, "my-sources"))
+
+    private fun show(store: MySourceStore, importer: suspend (String) -> MySourceImporter.Prepared = { MySourceImporter.fromInput(it) }) {
+        compose.setContent { GermanC1Theme { MeineQuellenScreen(onBack = {}, store = store, importer = importer) } }
+        compose.waitForIdle()
+    }
+
+    @Test fun emptyListShowsTheHintAndAddIsDisabledUntilThereIsInput() {
+        show(store())
+        compose.onNodeWithTag("meine_quellen_empty").assertExists()
+        compose.onNodeWithTag("meine_quellen_add").assertIsNotEnabled()
+        compose.onNodeWithTag("meine_quellen_input").performTextInput("x")
+        compose.onNodeWithTag("meine_quellen_add").assertIsEnabled()
+    }
+
+    @Test fun pastedGermanTextIsStoredAndOpensInTheReaderWithProvenance() {
+        val s = store()
+        show(s)
+        compose.onNodeWithTag("meine_quellen_input").performTextInput(german)
+        compose.onNodeWithTag("meine_quellen_add").performClick()
+        compose.waitUntil(5_000) { compose.onAllNodes(androidx.compose.ui.test.hasTestTag("meine_quellen_reader")).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("meine_quellen_provenance").assertExists()
+        compose.onNodeWithText("QUELLE: EINGEFÜGTER TEXT · VOM LERNENDEN HINZUGEFÜGT").assertExists()
+        compose.onNodeWithTag("meine_quellen_paragraph_0").assertExists()
+        assertEquals(1, s.list().size)
+        assertTrue(s.list().single().isPasted)
+    }
+
+    @Test fun readerOffersLevelEstimateExercisesAndWordsFromTheLearnersOwnText() {
+        val s = store()
+        val long = (1..4).joinToString("\n\n") {
+            "Die Regierung hat die Entscheidung gestern lange besprochen und am Abend beschlossen, weil die Gesellschaft mehr Verantwortung von der Wirtschaft erwartet. " +
+                "Nach Ansicht vieler Fachleute bleibt die Möglichkeit einer Einigung bestehen, wenn die Bedeutung der Forschung anerkannt wird und die Gemeinde die Ergebnisse veröffentlicht."
+        }
+        val item = (s.add("Eigener Text", null, "eingefügter Text", long, false) as MySourceStore.AddResult.Added).source
+        show(s)
+        compose.onNodeWithTag("meine_quellen_item_${item.id}").performClick()
+        compose.onNodeWithTag("meine_quellen_reader").assertExists()
+        compose.onNodeWithTag("article_exercises_note").assertExists()
+        compose.onNodeWithText("regelbasiert gebildet, ohne KI", substring = true).assertExists()
+    }
+
+    @Test fun listShowsOriginAndAddedByLearnerAndDeleteNeedsASecondTap() {
+        val s = store()
+        val a = (s.add("Radwege", "https://www.zeit.de/a", "zeit.de", german, false) as MySourceStore.AddResult.Added).source
+        show(s)
+        compose.onNodeWithText("ZEIT.DE").assertExists()
+        compose.onNodeWithText("Vom Lernenden hinzugefügt", substring = true).assertExists()
+        compose.onNodeWithTag("meine_quellen_delete_${a.id}").performClick()
+        assertEquals(1, s.list().size)
+        compose.onNodeWithText("Wirklich?").assertExists()
+        compose.onNodeWithTag("meine_quellen_delete_${a.id}").performClick()
+        compose.waitUntil(5_000) { s.list().isEmpty() }
+        compose.onNodeWithTag("meine_quellen_empty").assertExists()
+    }
+
+    @Test fun rejectedInputShowsTheReasonAndStoresNothing() {
+        val s = store()
+        show(s)
+        compose.onNodeWithTag("meine_quellen_input").performTextInput("Zu kurz.")
+        compose.onNodeWithTag("meine_quellen_add").performClick()
+        compose.waitUntil(5_000) { compose.onAllNodes(androidx.compose.ui.test.hasTestTag("meine_quellen_message")).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText("zu kurz", substring = true).assertExists()
+        assertTrue(s.list().isEmpty())
+    }
+
+    @Test fun linkInputGoesThroughTheImporterAndKeepsTheHostAsOrigin() {
+        val s = store()
+        show(s, importer = { MySourceImporter.Prepared.Ready("Aus dem Netz", "https://example.de/a", "example.de", german, false) })
+        compose.onNodeWithTag("meine_quellen_input").performTextInput("https://example.de/a")
+        compose.onNodeWithTag("meine_quellen_add").performClick()
+        compose.waitUntil(5_000) { s.list().isNotEmpty() }
+        assertEquals("example.de", s.list().single().origin)
+        assertEquals("https://example.de/a", s.list().single().url)
+    }
+
+    @Test fun importerRejectsEnglishShortAndBadLinksWithGermanMessages() {
+        val english = "The government decided yesterday that the cities will receive more money for the expansion of cycle paths. " +
+            "According to the experts this is not enough, because the traffic in the cities is growing very fast and the people " +
+            "in the countryside also want to cycle to work. It will be discussed for a long time whether the funds are sufficient."
+        assertTrue((MySourceImporter.fromPasted(english) as MySourceImporter.Prepared.Rejected).messageDe.contains("nicht auf Deutsch"))
+        assertTrue((MySourceImporter.fromPasted("Kurz") as MySourceImporter.Prepared.Rejected).messageDe.contains("zu kurz"))
+        assertTrue((MySourceImporter.fromPasted("  ") as MySourceImporter.Prepared.Rejected).messageDe.contains("einfügen"))
+        val ready = MySourceImporter.fromPasted(german) as MySourceImporter.Prepared.Ready
+        assertEquals(MySourceImporter.PASTED_ORIGIN, ready.origin)
+        assertEquals(null, ready.url)
+    }
+
+    @Test fun importerReadsAnArticleFromHtmlAndRejectsAPageWithoutText() {
+        val html = "<html><body><article><h1>Radwege im Aufwind</h1><p>$german</p><p>$german</p></article></body></html>"
+        val ok = MySourceImporter.fromHtml(html, "https://www.example.de/a", "example.de") as MySourceImporter.Prepared.Ready
+        assertEquals("Radwege im Aufwind", ok.title)
+        assertEquals("example.de", ok.origin)
+        assertTrue(MySourceText.wordCount(ok.text) > 80)
+        val none = MySourceImporter.fromHtml("<html><body><div>nichts</div></body></html>", "https://www.example.de/a", "example.de")
+        assertTrue(none is MySourceImporter.Prepared.Rejected)
+    }
+}

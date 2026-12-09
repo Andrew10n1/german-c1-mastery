@@ -645,6 +645,7 @@ fun GermanC1AppRoot(
                             onOpenPodcasts = { openSubScreen(ROUTE_PODCASTS) },
                             onOpenNachsprechen = { openSubScreen(ROUTE_NACHSPRECHEN) },
                             onOpenLesetexte = { openSubScreen(ROUTE_LESETEXTE) },
+                            onOpenMeineQuellen = { openSubScreen(ROUTE_MEINE_QUELLEN) },
                             onOpenSchreiben = { openSubScreen(ROUTE_SCHREIBEN_AUFGABEN) }
                         )
                     }
@@ -1109,6 +1110,28 @@ fun GermanC1AppRoot(
                         val wordLookupState by viewModel.wordLookupState.collectAsStateWithLifecycle()
                         val sentenceTranslationState by viewModel.sentenceTranslationState.collectAsStateWithLifecycle()
                         com.example.ui.screens.LesetexteScreen(
+                            onBack = { popOrGoHome() },
+                            wordLookupState = wordLookupState,
+                            sentenceTranslationState = sentenceTranslationState,
+                            onWordTapped = { word, sentence, sourceTitle -> viewModel.lookupTappedWord(word, sentence, sourceTitle) },
+                            onSaveTappedWord = viewModel::saveTappedWord,
+                            onDismissWordSheet = viewModel::dismissWordLookup,
+                            onTranslateSentence = viewModel::translateActiveSentence,
+                            onSpeakWord = viewModel::speakGermanWord,
+                            onExerciseAnswered = { ex, picked, ok ->
+                                if (ok) viewModel.journalCorrectForm(ex.answer)
+                                else viewModel.journalMistake(
+                                    com.example.domain.errorjournal.MistakeCategory.WORD_CHOICE,
+                                    com.example.domain.errorjournal.MistakeSkill.READING, picked, ex.answer, ex.sentence
+                                )
+                            }
+                        )
+                    }
+
+                    composable(ROUTE_MEINE_QUELLEN) {
+                        val wordLookupState by viewModel.wordLookupState.collectAsStateWithLifecycle()
+                        val sentenceTranslationState by viewModel.sentenceTranslationState.collectAsStateWithLifecycle()
+                        com.example.ui.screens.MeineQuellenScreen(
                             onBack = { popOrGoHome() },
                             wordLookupState = wordLookupState,
                             sentenceTranslationState = sentenceTranslationState,

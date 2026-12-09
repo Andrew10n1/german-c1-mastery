@@ -225,3 +225,25 @@ Unverified, with what would verify each:
 6. Layout of four weighted tertiary buttons on a 360 dp screen ("Zu schwer" may wrap); feedback row on the dark Originaltexte surface (contentColor White).
 7. `ArticleExercisesSection.kt` is likely also edited by the `claude/exercise-types` branch: expect a small merge conflict at the `exercises` remember block and above the "Weiter" button.
 8. Whether the nudge is statistically sensible (one tap = one extra answer) is a prior, not fitted; the calibration needs 15 answers before any hint shows.
+
+## Meine Quellen (8 Dec 2026, branch `claude/my-sources`)
+
+What it is: Studio > Lesen > tile "Meine Quellen" (tag `studio_tool_meine_quellen`, detail "Eigener Link oder Text", route `meine_quellen`; one additive tile, no existing label or detail changed).
+The learner pastes an https link or German text; a single link line is fetched with `PublicLearningSourceFetch` (https, public hosts, size cap) and read with `NativeArticleRepository.parse`; pasted text is used directly.
+Both pass `MySourceText` (pure: cleaning, 40-word minimum, stopword-ratio German check vs English, 60 000-char cap with a "gekürzt" note). Items live in `filesDir/my-sources` (`MySourceStore`: one file per item, temp + rename, max 30, a full list refuses instead of evicting, delete per item with a second tap).
+The reader reuses `TextLevelLabel`, `TappableGermanText`, `ArticleExercisesSection` (with its feedback row) and `ArticleWordsSection`. Provenance: "Quelle: <host | eingefügter Text> · Vom Lernenden hinzugefügt" in list, reader header and footer; the full link is in the info sheet.
+
+Backup decision: NOT in the backup scope, but wiped by "Alle Lerndaten löschen" (added to `deleteAllLearnerData` and to `BackupScope.DEVICE_LOCAL_NOT_BACKED_UP`, which `BackupScopeDriftTest` checks against the wipe; documented in `docs/design/backup-format.md` 1.2).
+Reasons: the learner can paste it again, it may be copyrighted or private text, and a backup area needs a schema bump (`BackupPayload` requires every scope entry). It is outside the include-only Android backup rules already. Change this only on an owner decision.
+
+Share target: NOT added. `MainActivity` is `exported=false` (launcher lives on the aliases); an ACTION_SEND filter needs either exporting it (also exposes `EXTRA_OPEN_DESTINATION`) or a new exported forwarding activity plus intent plumbing in `MainActivity`. Not a small safe manifest addition, and not emulator-verifiable here.
+
+Unverified, with what would verify each:
+1. Compile and tests: `./gradlew :app:compileDebugKotlin :domain-engine:testDebugUnitTest --tests 'com.example.domain.engine.MySource*'` and `:app:testDebugUnitTest --tests 'com.example.ui.screens.MeineQuellenScreenTest' --tests 'com.example.ui.screens.StudioHubTest' --tests 'com.example.data.backup.BackupScopeDriftTest'` (see the report for what actually ran locally).
+2. Emulator: a real https article link (needs `<article>` or ld+json `articleBody`; pages without them get the existing "Kein vollständig lesbarer Artikeltext erkannt" message), a paste of German text, an English paste (rejected), delete, kill-and-reopen persistence, TalkBack on the delete control.
+3. `rc_walk.py` not changed and not run: TILES does not list "Meine Quellen"; the new detail "Eigener Link oder Text" contains no existing needle (Fortschritt, Aussprache, Nachsprechen, Lehrwerk, Vokabelkarten, "Echte Stimmen, echter Text", "Echte Autoren, kein Lehrbuch", "Textsorten üben", Nachrichtenvideos) and `StudioModelTest.rcWalkNeedlesAreUniquePerTile` still passes. The Lesen group now has three tiles; the odd-tile layout on a 360 dp screen is not inspected.
+4. Visual acceptance not done (no rendered screenshot): the input field, the "Wirklich?" delete state on a 360 dp screen, and long titles.
+5. Language check is a heuristic: short German with many nouns/names may be refused, mixed German/English text may pass. Thresholds (15 % German stopwords, 6 distinct, 1.5x English share) are priors, not fitted.
+6. Word taps use `viewModel.lookupTappedWord` with the item title as source; tapped words are saved to the learner's vocabulary like in Originaltexte. Wrong exercise answers go to the Fehler-Journal via the same callback as Originaltexte.
+7. The level estimate and exercises need `de_frequency_ranks.json` (bundled); the German "Niveau (Schätzung)" is hidden for texts under 40 words by `TextLevelEstimator`.
+

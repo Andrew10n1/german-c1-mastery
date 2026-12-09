@@ -1770,7 +1770,9 @@ class MainViewModel internal constructor(
                     // 7 Dec 2026: the FSRS review log + fitted weights and the funnel/diagnostics
                     // files are learner data too and used to survive "Alle Lerndaten löschen".
                     File(getApplication<Application>().filesDir, "fsrs"),
-                    File(getApplication<Application>().filesDir, "diagnostics")
+                    File(getApplication<Application>().filesDir, "diagnostics"),
+                    // 8 Dec 2026: "Meine Quellen" holds text the learner pasted or fetched; it is personal, so it goes too.
+                    File(getApplication<Application>().filesDir, "my-sources")
                 ).forEach { directory ->
                     check(!directory.exists() || directory.deleteRecursively()) {
                         "Could not delete ${directory.name}."

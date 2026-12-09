@@ -48,6 +48,7 @@ Source of truth: `MainViewModel.deleteAllLearnerData`, `DiagnosticDao.deleteAllL
 | `cacheDir/gemini_studio_wav`, `rss_feeds`, `learning_resource_feeds` | Caches. |
 | `filesDir/content-drops`, `cacheDir/content-drops` | Installed content packs, reproducible. |
 | `filesDir/diagnostics` | Funnel/diagnostic telemetry, not learning progress. |
+| `filesDir/my-sources` | Meine Quellen (8 Dec 2026): texts the learner pasted or fetched from their own link. Material they can paste again, possibly copyrighted or private, and a new backup area would need a schema change (`BackupPayload` requires every scope entry). Wiped, not backed up. |
 
 Import leaves all of these untouched. `learning_observations.recordingUri` can therefore point at audio
 that does not exist on the new phone; that field was already allowed to dangle after a recording is deleted.
