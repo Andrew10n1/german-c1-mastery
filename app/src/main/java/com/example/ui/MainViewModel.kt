@@ -1842,7 +1842,9 @@ class MainViewModel internal constructor(
                     // 8 Dec 2026 (Verlauf): listening-minutes and level history. Wiped, not in the backup scope.
                     File(getApplication<Application>().filesDir, "progress"),
                     // 8 Dec 2026: "Meine Quellen" holds text the learner pasted or fetched; it is personal, so it goes too.
-                    File(getApplication<Application>().filesDir, "my-sources")
+                    File(getApplication<Application>().filesDir, "my-sources"),
+                    // 9 Dec 2026 (BA-04): cached AI feedback on the learner's own texts quotes their sentences.
+                    File(getApplication<Application>().filesDir, "own_text_feedback")
                 ).forEach { directory ->
                     check(!directory.exists() || directory.deleteRecursively()) {
                         "Could not delete ${directory.name}."

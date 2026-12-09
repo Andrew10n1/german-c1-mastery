@@ -9,6 +9,29 @@ import java.io.File
 import java.io.FileOutputStream
 import kotlin.runCatching
 
+/**
+ * BA-01: remembers a release() that arrives while initialize() is still inside the blocking, uncancellable
+ * nativeInitialize(). release() cannot see the owner token yet at that point, so without this the token would be
+ * set after the release and never freed. Pure state, unit-tested.
+ */
+class WhisperInitGate {
+    @Volatile private var initializing = false
+    @Volatile private var releaseRequested = false
+
+    fun beginInit() { releaseRequested = false; initializing = true }
+    fun endInit() { initializing = false }
+
+    /** Called by release(). Returns true when it was recorded for an initialize() in progress. */
+    fun requestReleaseIfInitializing(): Boolean {
+        if (!initializing) return false
+        releaseRequested = true
+        return true
+    }
+
+    /** True when a release arrived since beginInit(); the finished native model must then be freed again. */
+    fun releaseWasRequested(): Boolean = releaseRequested
+}
+
 class WhisperRecognizer(context: Context, private val installedModel: File? = null) {
 
     private val context = context.applicationContext
@@ -16,6 +39,7 @@ class WhisperRecognizer(context: Context, private val installedModel: File? = nu
     @Volatile
     private var initialized = false
     private val modelName = "whisper-tiny.bin"
+    private val initGate = WhisperInitGate()
 
     companion object {
         private val nativeLock = Any()
@@ -59,6 +83,7 @@ class WhisperRecognizer(context: Context, private val installedModel: File? = nu
         if (activeNativeOwnerToken != null && activeNativeOwnerToken !== ownerToken) return false
         if (releasePending) return false
 
+        initGate.beginInit()
         return withContext(Dispatchers.IO) {
             try {
                 val modelFile = installedModel ?: copyModelFromAssets()
@@ -66,7 +91,13 @@ class WhisperRecognizer(context: Context, private val installedModel: File? = nu
                     if (releasePending) return@synchronized false
                     if (activeNativeOwnerToken != null && activeNativeOwnerToken !== this@WhisperRecognizer.ownerToken) return@synchronized false
                     if (initialized && activeNativeOwnerToken === this@WhisperRecognizer.ownerToken) return@synchronized true
+                    if (initGate.releaseWasRequested()) return@synchronized false
                     if (!nativeInitialize(modelFile.absolutePath, useGpu)) return@synchronized false
+                    if (initGate.releaseWasRequested()) {
+                        // BA-01: release() arrived while the model was loading; free it instead of leaking the owner token.
+                        runCatching { nativeRelease() }
+                        return@synchronized false
+                    }
                     activeNativeOwnerToken = this@WhisperRecognizer.ownerToken
                     initialized = true
                     nativeSetParams(
@@ -85,6 +116,8 @@ class WhisperRecognizer(context: Context, private val installedModel: File? = nu
                 // A missing JNI symbol is an Error, not an Exception; it ended the process.
                 Log.e(TAG, "Whisper native method unavailable", error)
                 false
+            } finally {
+                initGate.endInit()
             }
         }
     }
@@ -180,6 +213,7 @@ class WhisperRecognizer(context: Context, private val installedModel: File? = nu
         // at once only when nothing is in flight, otherwise the release is
         // deferred to the last in-flight call's finishNativeCall().
         initialized = false
+        initGate.requestReleaseIfInitializing()
         if (activeNativeOwnerToken !== ownerToken) return
         synchronized(nativeLock) {
             if (activeNativeOwnerToken === ownerToken) {

@@ -100,13 +100,25 @@ object BackupScope {
         "cacheDir/learning_resource_feeds",
         "filesDir/content-drops",
         "cacheDir/content-drops",
-        "filesDir/diagnostics"
+        "filesDir/diagnostics",
+        // 9 Dec 2026 (BA-04): raw AI feedback replies quote the learner's own text.
+        "filesDir/own_text_feedback"
     )
 
     /** Never in a backup, wherever it appears: keys, tokens and similar. */
     private val SENSITIVE_KEY = Regex("(api[_-]?key|secret|token|password|passwort|credential|bearer|private[_-]?key)", RegexOption.IGNORE_CASE)
 
-    fun isSensitiveKey(name: String): Boolean = SENSITIVE_KEY.containsMatchIn(name)
+    /**
+     * Reader keys end in the article URL (`ReaderPrefs`: bm_/notes_/scrollpos_ + URL). A URL that merely contains
+     * "token" or "passwort" must not make the learner's note, bookmark or scroll position vanish (BA-03).
+     * Only these exact prefixes are exempt; every other key is still screened by name.
+     */
+    private val URL_KEYED_PREFIXES = listOf("bm_", "notes_", "scrollpos_")
+
+    fun isSensitiveKey(name: String): Boolean {
+        if (URL_KEYED_PREFIXES.any { name.startsWith(it) }) return false
+        return SENSITIVE_KEY.containsMatchIn(name)
+    }
 
     private val IDENTIFIER = Regex("^[A-Za-z_][A-Za-z0-9_]{0,63}$")
     private val FILE_NAME = Regex("^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$")
