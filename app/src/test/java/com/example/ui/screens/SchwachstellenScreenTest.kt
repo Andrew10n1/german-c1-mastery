@@ -5,6 +5,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import com.example.domain.errorjournal.ErrorJournalEngine
 import com.example.domain.errorjournal.MistakeCategory
 import com.example.domain.errorjournal.MistakeObservation
@@ -57,7 +58,7 @@ class SchwachstellenScreenTest {
         // The correct option is whichever of the two buttons carries the right text; click both until answered.
         compose.onNodeWithText("mit der Freundin").performClick()
         assertEquals(listOf("mit der Freundin"), corrects)
-        compose.onNodeWithTag("weakspot_next").performClick()
+        compose.onNodeWithTag("weakspot_next").performScrollTo().performClick()
         compose.onNodeWithTag("weakspot_done").assertExists()
     }
 
@@ -67,7 +68,7 @@ class SchwachstellenScreenTest {
         compose.setContent {
             GermanC1Theme { SchwachstellenScreen(groups = groups(), onBack = {}, onMastered = { mastered += it }) }
         }
-        compose.onNodeWithTag("weakspot_mastered_0").performClick()
+        compose.onNodeWithTag("weakspot_mastered_0").performScrollTo().performClick()
         assertEquals(1, mastered.size)
         compose.onNodeWithTag("weakspot_empty").assertExists()
     }
