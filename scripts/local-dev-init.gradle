@@ -1,0 +1,15 @@
+// Local-dev only (never used by CI). Passed with `-I scripts/local-dev-init.gradle` by
+// scripts/local-test.sh. Puts ~/.m2/repository (filled by scripts/local-dev-prefetch.sh)
+// FIRST for the Robolectric group, so Maven Central's per-IP 429 on
+// nativeruntime-dist-compat never fails dependency resolution. Does not touch the
+// project's build files.
+settingsEvaluated { settings ->
+  def repos = settings.dependencyResolutionManagement.repositories
+  def local = repos.maven {
+    name = 'localDevM2'
+    url = uri("${System.getProperty('user.home')}/.m2/repository")
+    content { includeGroup 'org.robolectric' }
+  }
+  repos.remove(local)
+  repos.addFirst(local)
+}
