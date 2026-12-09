@@ -85,6 +85,8 @@ class MeineQuellenScreenTest {
         compose.onNodeWithText("Wirklich?").assertExists()
         compose.onNodeWithTag("meine_quellen_delete_${a.id}").performClick()
         compose.waitUntil(5_000) { s.list().isEmpty() }
+        // The store empties first; the screen recomposes a frame later, so wait for the node itself.
+        compose.waitUntil(5_000) { compose.onAllNodes(androidx.compose.ui.test.hasTestTag("meine_quellen_empty")).fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithTag("meine_quellen_empty").assertExists()
     }
 
