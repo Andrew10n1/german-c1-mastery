@@ -74,7 +74,7 @@ class LearnerDataBackup(context: Context, private val db: AppDatabase) {
             val shared = LinkedHashMap<String, Map<String, PrefValue>>()
             for (name in BackupScope.SHARED_PREFS) shared[name] = fromSharedPreferences(name)
             val files = LinkedHashMap<String, Map<String, ByteArray>>()
-            for (dir in BackupScope.FILE_DIRS) files[dir] = readDirectory(File(app.filesDir, dir))
+            for (dir in BackupScope.ALL_FILE_DIRS) files[dir] = readDirectory(File(app.filesDir, dir))
             BackupPayload(tables, stores, shared, files)
         }
     }
@@ -330,7 +330,9 @@ class LearnerDataBackup(context: Context, private val db: AppDatabase) {
     private fun stageFiles(files: Map<String, Map<String, ByteArray>>): Map<String, File> {
         val staged = LinkedHashMap<String, File>()
         try {
-            for (dir in BackupScope.FILE_DIRS) {
+            for (dir in BackupScope.ALL_FILE_DIRS) {
+                // Optional directories missing from an older snapshot are left exactly as they are on the device.
+                if (dir in BackupScope.OPTIONAL_FILE_DIRS && dir !in files) continue
                 val tmp = File(app.filesDir, "$dir.import-tmp")
                 tmp.deleteRecursively()
                 File(app.filesDir, "$dir.import-old").deleteRecursively()

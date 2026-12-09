@@ -59,7 +59,7 @@ class BackupScopeDriftTest {
         assertEquals(accessors.keys.toList(), BackupScope.DATA_STORES)
         accessors.forEach { (store, token) -> assertTrue("wipe does not clear $store ($token)", body.contains(token)) }
         BackupScope.SHARED_PREFS.forEach { assertTrue("wipe does not clear $it", body.contains("\"$it\"")) }
-        BackupScope.FILE_DIRS.forEach { assertTrue("wipe does not delete $it", body.contains("\"$it\"")) }
+        BackupScope.ALL_FILE_DIRS.forEach { assertTrue("wipe does not delete $it", body.contains("\"$it\"")) }
         BackupScope.DEVICE_LOCAL_NOT_BACKED_UP.forEach { path ->
             val leaf = path.substringAfter('/')
             assertTrue("wipe no longer deletes $leaf", body.contains("\"$leaf\""))

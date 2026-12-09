@@ -11,7 +11,7 @@ package com.example.data.backup
 object BackupScope {
 
     /** Bump when the envelope or payload layout changes. Older numbers stay readable via migration. */
-    const val SCHEMA_VERSION = 1
+    const val SCHEMA_VERSION = 2
 
     const val FORMAT = "sonare-backup"
 
@@ -82,6 +82,16 @@ object BackupScope {
     /** Directories under filesDir, flat (no sub-folders). */
     val FILE_DIRS: List<String> = listOf("fsrs")
 
+    /**
+     * Directories added in schema 2 (9 Dec 2026): listening minutes + level history (`progress`) and the learner's own
+     * texts (`my-sources`). OPTIONAL on restore: a schema-1 snapshot does not have them, and restoring it must leave
+     * whatever the device holds untouched instead of rejecting the file or wiping them.
+     */
+    val OPTIONAL_FILE_DIRS: List<String> = listOf("progress", "my-sources")
+
+    /** Everything a payload may carry. */
+    val ALL_FILE_DIRS: List<String> = FILE_DIRS + OPTIONAL_FILE_DIRS
+
     /** Wiped but not backed up: audio, caches, installed packs, telemetry. */
     val DEVICE_LOCAL_NOT_BACKED_UP: List<String> = listOf(
         "filesDir/speaking-recordings",
@@ -90,11 +100,7 @@ object BackupScope {
         "cacheDir/learning_resource_feeds",
         "filesDir/content-drops",
         "cacheDir/content-drops",
-        "filesDir/diagnostics",
-        // 8 Dec 2026 (Verlauf): listening-minutes and level history; adding a dir to FILE_DIRS would make older snapshots unrestorable.
-        "filesDir/progress",
-        // 8 Dec 2026: Meine Quellen (the learner's own pasted/fetched texts): wiped, deliberately not backed up.
-        "filesDir/my-sources"
+        "filesDir/diagnostics"
     )
 
     /** Never in a backup, wherever it appears: keys, tokens and similar. */

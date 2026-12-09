@@ -48,8 +48,6 @@ Source of truth: `MainViewModel.deleteAllLearnerData`, `DiagnosticDao.deleteAllL
 | `cacheDir/gemini_studio_wav`, `rss_feeds`, `learning_resource_feeds` | Caches. |
 | `filesDir/content-drops`, `cacheDir/content-drops` | Installed content packs, reproducible. |
 | `filesDir/diagnostics` | Funnel/diagnostic telemetry, not learning progress. |
-| `filesDir/progress` (8 Dec 2026, Verlauf) | Append-only listening seconds per day and the placement-estimate history behind the Fortschritt charts. Wiped by "Alle Lerndaten löschen". Not in the backup because a new `FILE_DIRS` entry makes `validateComplete` reject every existing snapshot ("Dateien fehlen") until a schemaVersion bump and a tolerant read exist; owner decision. Retention is computed from `fsrs/`, which is backed up. |
-| `filesDir/my-sources` | Meine Quellen (8 Dec 2026): texts the learner pasted or fetched from their own link. Material they can paste again, possibly copyrighted or private, and a new backup area would need a schema change (`BackupPayload` requires every scope entry). Wiped, not backed up. |
 
 Import leaves all of these untouched. `learning_observations.recordingUri` can therefore point at audio
 that does not exist on the new phone; that field was already allowed to dangle after a recording is deleted.
@@ -149,6 +147,12 @@ and share one message; a damaged file is caught earlier by the checksum.
 Every refusal says "Es wurde nichts verändert." Older `roomVersion` is accepted; tables that did not exist
 then may be absent (they are cleared), columns the live table has but the file lacks must be nullable or
 have a default (`BackupSchemaCheck`, checked before anything is deleted).
+
+Schema 2 (9 Dec 2026): `filesDir/progress` (listening seconds per day, level history) and `filesDir/my-sources`
+(Meine Quellen) are now backed up as OPTIONAL directories (`BackupScope.OPTIONAL_FILE_DIRS`). A schema-1 file
+lacks them; restoring it is accepted and leaves those two directories on the device untouched (it never wipes them).
+A schema-2 file that carries them replaces the local ones atomically like `fsrs`. A schema-1 app opening a
+schema-2 file refuses it as a newer schema. Own-text feedback (`own_text_feedback`) is a cache and stays out.
 
 Future schema bumps: add a `migrate(from -> to)` step on the decoded payload before `validateComplete`,
 and keep reading every released `schemaVersion`.

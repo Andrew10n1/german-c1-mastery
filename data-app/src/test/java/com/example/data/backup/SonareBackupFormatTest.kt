@@ -46,7 +46,9 @@ class SonareBackupFormatTest {
         BackupScope.SHARED_PREFS.forEach { shared[it] = emptyMap() }
         shared["flashcards_v1"] = mapOf("card-1" to PrefValue.Str("3,20000"))
         val files = linkedMapOf<String, Map<String, ByteArray>>()
-        BackupScope.FILE_DIRS.forEach { files[it] = emptyMap() }
+        BackupScope.ALL_FILE_DIRS.forEach { files[it] = emptyMap() }
+        files["progress"] = mapOf("listening_seconds.tsv" to "20261209\t600\n".toByteArray())
+        files["my-sources"] = mapOf("abc123.src" to "Titel\nText".toByteArray())
         files["fsrs"] = mapOf("fsrs_review_log.tsv" to "a\t1\t3\n".toByteArray())
         return BackupPayload(tables, prefs, shared, files)
     }
@@ -84,13 +86,34 @@ class SonareBackupFormatTest {
 
     // ---- round trips ------------------------------------------------------------------------
 
+    @Test fun schemaOneStylePayloadWithoutOptionalDirsIsStillComplete() {
+        val full = samplePayload()
+        val old = BackupPayload(full.roomTables, full.dataStores, full.sharedPrefs, full.files.filterKeys { it in BackupScope.FILE_DIRS })
+        val back = BackupPayload.fromJson(old.toJson())
+        back.validateComplete(roomVersion, roomVersion)
+        assertEquals(BackupScope.FILE_DIRS.toSet(), back.files.keys)
+    }
+
+    @Test fun missingRequiredDirStillRejected() {
+        val full = samplePayload()
+        val bad = BackupPayload(full.roomTables, full.dataStores, full.sharedPrefs, full.files.filterKeys { it != "fsrs" })
+        try { BackupPayload.fromJson(bad.toJson()).validateComplete(roomVersion, roomVersion); fail("expected rejection") }
+        catch (e: IllegalArgumentException) { assertTrue(e.message!!.contains("Dateien fehlen")) }
+    }
+
+    @Test fun roundTripCarriesProgressAndMeineQuellen() {
+        val back = BackupPayload.fromJson(samplePayload().toJson())
+        assertEquals("Titel\nText", String(back.files.getValue("my-sources").getValue("abc123.src")))
+        assertEquals(setOf("listening_seconds.tsv"), back.files.getValue("progress").keys)
+    }
+
     @Test fun plainRoundTripKeepsEveryValue() {
         val original = samplePayload()
         val file = SonareBackupFormat.seal(original, meta, passphrase = null)
         val back = opened(open(file))
         assertSame(original, back.payload)
         assertFalse(back.header.encrypted)
-        assertEquals(1, back.header.schemaVersion)
+        assertEquals(2, back.header.schemaVersion)
         assertEquals(meta.createdAtMs, back.header.createdAtMs)
         assertEquals("1.2.6", back.header.appVersion)
         assertEquals("Testgerät", back.header.deviceLabel)
@@ -100,7 +123,7 @@ class SonareBackupFormatTest {
     @Test fun fileIsValidJsonTextWithReadableHeader() {
         val s = text(SonareBackupFormat.seal(samplePayload(), meta, null))
         assertTrue(s.contains("\"format\": \"sonare-backup\""))
-        assertTrue(s.contains("\"schemaVersion\": 1"))
+        assertTrue(s.contains("\"schemaVersion\": 2"))
         assertFalse("learner text must not appear in clear", s.contains("Hausaufgabe"))
     }
 
@@ -195,7 +218,7 @@ class SonareBackupFormatTest {
 
     @Test fun newerSchemaIsRefused() {
         val file = SonareBackupFormat.seal(samplePayload(), meta, null)
-        val newer = text(file).replace("\"schemaVersion\": 1", "\"schemaVersion\": 2")
+        val newer = text(file).replace("\"schemaVersion\": 2", "\"schemaVersion\": 3")
         val result = open(newer.toByteArray())
         assertEquals(BackupErrorCode.NEWER_SCHEMA, failCode(result))
         assertTrue((result as BackupOutcome.Fail).error.messageDe.contains("neueren Version"))

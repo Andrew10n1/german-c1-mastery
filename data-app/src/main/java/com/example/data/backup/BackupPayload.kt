@@ -197,7 +197,7 @@ class BackupPayload(
         private fun filesFromJson(root: JSONObject): Map<String, Map<String, ByteArray>> {
             val out = linkedMapOf<String, Map<String, ByteArray>>()
             for (dir in root.keys().asSequence().toList()) {
-                require(dir in BackupScope.FILE_DIRS) { "Unbekannter Ordner: $dir" }
+                require(dir in BackupScope.ALL_FILE_DIRS) { "Unbekannter Ordner: $dir" }
                 val o = root.getJSONObject(dir)
                 val entries = linkedMapOf<String, ByteArray>()
                 for (name in o.keys().asSequence().toList()) {
