@@ -44,7 +44,12 @@ fun TappableGermanText(
     modifier: Modifier = Modifier,
     style: TextStyle = DsReadingBody,
     color: Color = LocalVibePalette.current.textPrimary,
-    highlightedWords: List<String> = emptyList()
+    highlightedWords: List<String> = emptyList(),
+    /**
+     * Known-word mode: UTF-16 (start, endExclusive) ranges of words the learner does not know yet. Drawn as underline plus a
+     * faint tint (never colour alone). Additive like [highlightedWords]; tap behaviour is unchanged.
+     */
+    unknownRanges: List<Pair<Int, Int>> = emptyList()
 ) {
     // Tap = single word; long-press = auto-extended collocation (governing
     // phrase around the tapped token, per GermanWordTapTargets.phraseAround).
@@ -54,9 +59,18 @@ fun TappableGermanText(
     // callback must always read the latest lambda (P2-17).
     val currentOnWordTapped by rememberUpdatedState(onWordTapped)
     var layoutResult by remember { mutableStateOf<TextLayoutResult?>(null) }
-    val body = remember(text, highlightedWords, highlightAccent) {
-        if (highlightedWords.isEmpty()) AnnotatedString(text) else buildAnnotatedString {
+    val body = remember(text, highlightedWords, highlightAccent, unknownRanges) {
+        if (highlightedWords.isEmpty() && unknownRanges.isEmpty()) AnnotatedString(text) else buildAnnotatedString {
             append(text)
+            unknownRanges.forEach { (s, e) ->
+                if (s in 0 until e && e <= text.length) addStyle(
+                    SpanStyle(
+                        background = highlightAccent.copy(alpha = 0.10f),
+                        textDecoration = TextDecoration.Underline
+                    ),
+                    s, e
+                )
+            }
             ReadingHighlights.spans(text, highlightedWords).forEach { span ->
                 addStyle(
                     SpanStyle(

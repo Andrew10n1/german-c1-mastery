@@ -218,6 +218,7 @@ private fun LesetexteReaderView(
     var sizeIndex by rememberSaveable { androidx.compose.runtime.mutableIntStateOf(ReadingState.sizeIndex(readerContext)) }
     var isRead by rememberSaveable(text.id) { mutableStateOf(text.id in ReadingState.readIds(readerContext)) }
     val listState = rememberLazyListState()
+    val known = rememberKnownWordsState(text.paragraphs)
     val progress by remember(listState) {
         derivedStateOf {
             val info = listState.layoutInfo
@@ -267,6 +268,7 @@ private fun LesetexteReaderView(
                     color = Color.White.copy(alpha = 0.6f),
                     modifier = Modifier.padding(top = 6.dp)
                 )
+                KnownWordsBar(known, "lesetexte")
                 Spacer(Modifier.height(10.dp))
                 Box(Modifier.width(40.dp).height(2.dp).clip(RoundedCornerShape(1.dp)).background(Immersive.Violet).testTag("lesetexte_rule"))
             }
@@ -274,6 +276,7 @@ private fun LesetexteReaderView(
                 TappableGermanText(
                     text = text.paragraphs[i],
                     onWordTapped = { word, sentence -> onWordTapped(word, sentence, "${text.author}: ${text.title}") },
+                    unknownRanges = known.unknownRanges(i),
                     modifier = Modifier.fillMaxWidth().testTag("lesetexte_paragraph_$i"),
                     style = daylightReading(ReaderTypography.paragraphSizeSp(i, ReadingState.SIZES_SP[sizeIndex]).sp),
                     color = Color.White.copy(alpha = if (i == 0) 0.97f else 0.9f)
