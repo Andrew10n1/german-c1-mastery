@@ -1569,7 +1569,14 @@ internal fun RealVideoAttachmentCard(video: com.example.domain.engine.RealVideoA
             style = MaterialTheme.typography.labelSmall,
             color = palette.textSecondary
         )
-        if (open) {
+        if (open && video.youTubeId != null) {
+            com.example.ui.components.YouTubeLearningPlayer(
+                videoId = video.youTubeId.orEmpty(),
+                title = video.title,
+                sourceName = video.sourceName,
+                modifier = Modifier.fillMaxWidth().testTag("session_real_video_player")
+            )
+        } else if (open) {
             com.example.ui.components.VideoLearningPlayer(
                 resourceUrl = video.pageUrl,
                 title = video.title,

@@ -196,6 +196,8 @@ fun ExploreScreen(
     /** Resource selected in Bibliothek; opened once after Entdecken is composed. */
     resourceToOpen: GermanLearningResource? = null,
     onResourceOpenConsumed: () -> Unit = {},
+    /** In-app YouTube channel (Easy German, ARTE, Terra X ...): opens the channel's video list with player and transcript. */
+    onOpenYouTubeChannel: (channelId: String) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
@@ -300,6 +302,9 @@ fun ExploreScreen(
             ExploreOpenRoute.STUDY_CARD -> studyResource = resource
             ExploreOpenRoute.READER -> onOpenArticle(resource)
             ExploreOpenRoute.EXTERNAL -> uriHandler.openUri(resource.url)
+            ExploreOpenRoute.YOUTUBE_CHANNEL ->
+                com.example.youtube.YouTubeChannelRegistry.forResourceUrl(resource.url)?.let { onOpenYouTubeChannel(it.id) }
+                    ?: uriHandler.openUri(resource.url)
         }
     }
 
