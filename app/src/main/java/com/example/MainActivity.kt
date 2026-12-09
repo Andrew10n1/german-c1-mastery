@@ -3,6 +3,7 @@ package com.example
 import android.content.Intent
 import android.os.Bundle
 import androidx.core.content.edit
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import androidx.activity.ComponentActivity
@@ -981,6 +982,52 @@ fun GermanC1AppRoot(
                             com.example.ui.screens.FehlerJournalScreen(
                                 digest = com.example.domain.errorjournal.ErrorJournalEngine.digest(records, nowSec),
                                 stats = com.example.domain.errorjournal.ErrorJournalEngine.stats(records),
+                                onBack = { popOrGoHome() },
+                            )
+                        }
+                    }
+
+                    composable(ROUTE_SCHWACHSTELLEN) {
+                        val context = LocalContext.current
+                        val scope = androidx.compose.runtime.rememberCoroutineScope()
+                        val groups by produceState<List<com.example.domain.errorjournal.WeakSpotGroup>?>(null) {
+                            value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                                val records = com.example.data.settings.ErrorJournalStore.load(context.errorJournalDataStore)
+                                // FSRS signal: scheduled vocabulary cards (lapses, due) keyed by their German word/lemma.
+                                val fsrs = runCatching {
+                                    val db = com.example.data.local.AppDatabase.getInstance(context)
+                                    val states = db.diagnosticDao().getAllSrsStatesOnce().associateBy { it.cardId }
+                                    val now = System.currentTimeMillis()
+                                    db.savedVocabularyDao().getAllOnce().flatMap { w ->
+                                        val st = states[w.id] ?: return@flatMap emptyList()
+                                        listOf(w.word, w.lemma).filter { it.isNotBlank() }.map {
+                                            com.example.domain.errorjournal.FsrsDueItem(it, st.lapses, st.nextReviewAt <= now)
+                                        }
+                                    }
+                                }.getOrDefault(emptyList())
+                                com.example.domain.errorjournal.WeakSpotQueue.build(records, fsrs, System.currentTimeMillis() / 1000)
+                            }
+                        }
+                        val ranks = com.example.ui.screens.rememberFrequencyRanks()
+                        groups?.let { g ->
+                            com.example.ui.screens.SchwachstellenScreen(
+                                groups = g,
+                                texts = com.example.data.resource.LiveTextPool.snapshot().map { it.text },
+                                // GAP, CONNECTOR and PREPOSITION are multiple choice; WORD_ORDER is not rendered in this round. Clause kinds work without ranks.
+                                picker = com.example.domain.engine.SessionExercisePicker.default(
+                                    ranks,
+                                    setOf(
+                                        com.example.domain.engine.ArticleExerciseKind.PREPOSITION,
+                                        com.example.domain.engine.ArticleExerciseKind.CONNECTOR,
+                                        com.example.domain.engine.ArticleExerciseKind.GAP,
+                                    ),
+                                ),
+                                onMastered = { key ->
+                                    scope.launch(kotlinx.coroutines.Dispatchers.IO) {
+                                        runCatching { com.example.data.settings.ErrorJournalStore.markMastered(context.errorJournalDataStore, key) }
+                                    }
+                                },
+                                onCorrectForm = { form -> viewModel.journalCorrectForm(form) },
                                 onBack = { popOrGoHome() },
                             )
                         }

@@ -48,6 +48,8 @@ const val ROUTE_LEGAL = "legal/{document}"
 // Lane H feature screens (2 Dec 2026, Instinct). Reachable from Fortschritt > Werkzeuge.
 const val ROUTE_FEHLER_JOURNAL = "fehler_journal"
 const val ROUTE_AUSSPRACHE = "aussprache"
+// Schwachstellen (8 Dec 2026): weak-spot review queue from the Fehler-Journal; opened from Fortschritt > Werkzeuge.
+const val ROUTE_SCHWACHSTELLEN = "schwachstellen"
 const val ROUTE_WORT_SICHTUNGEN = "wort_sichtungen"
 const val ROUTE_DIKTAT = "diktat"
 const val ROUTE_REGISTER_LEITER = "register_leiter"
@@ -125,7 +127,7 @@ internal fun dockRouteFor(route: String?): String? = when (route) {
     ROUTE_COACH, ROUTE_PROFILE -> ROUTE_STUDIO
     // Audit M5 (3 Dec 2026, Instinct, lane I): the Fortschritt > Werkzeuge tools lit no
     // dock item; their parent Fortschritt belongs to Heute.
-    ROUTE_FEHLER_JOURNAL, ROUTE_WORT_SICHTUNGEN, ROUTE_DIKTAT, ROUTE_REGISTER_LEITER,
+    ROUTE_FEHLER_JOURNAL, ROUTE_SCHWACHSTELLEN, ROUTE_WORT_SICHTUNGEN, ROUTE_DIKTAT, ROUTE_REGISTER_LEITER,
     ROUTE_SRS_PROGNOSE, ROUTE_WOCHEN_BRIEF, ROUTE_GRAMMATIK_FAELLIG, ROUTE_EXAM_TRAINING, ROUTE_EXAM_MOCK, ROUTE_EXAM_MOCK_GOETHE, ROUTE_HOEREN_UEBUNG,
     ROUTE_DIKTAT_BANK, ROUTE_SATZORDNUNG, ROUTE_BUNDESTAG_SPRECHEN -> ROUTE_HUB
     ROUTE_LESESAAL -> ROUTE_BIBLIOTHEK

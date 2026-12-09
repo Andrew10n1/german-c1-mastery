@@ -177,4 +177,12 @@ class ErrorJournalStoreTest {
         }
         assertEquals(emptyList<Any>(), ErrorJournalStore.load(broken))
     }
+
+    @Test
+    fun `markMastered retires a record through the streak rule`() = runBlocking {
+        val store = newStore("mastered.preferences_pb")
+        val key = ErrorJournalStore.record(store, obs()).first().key
+        val after = ErrorJournalStore.markMastered(store, key)
+        assertTrue(after.first { it.key == key }.mastered)
+    }
 }

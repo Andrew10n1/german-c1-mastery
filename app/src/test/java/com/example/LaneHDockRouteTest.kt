@@ -8,7 +8,7 @@ class LaneHDockRouteTest {
     @Test
     fun laneHToolRoutesMapToHub() {
         listOf(
-            ROUTE_FEHLER_JOURNAL, ROUTE_WORT_SICHTUNGEN, ROUTE_DIKTAT,
+            ROUTE_FEHLER_JOURNAL, ROUTE_SCHWACHSTELLEN, ROUTE_WORT_SICHTUNGEN, ROUTE_DIKTAT,
             ROUTE_REGISTER_LEITER, ROUTE_SRS_PROGNOSE, ROUTE_WOCHEN_BRIEF,
         ).forEach { assertEquals(it, ROUTE_HUB, dockRouteFor(it)) }
     }

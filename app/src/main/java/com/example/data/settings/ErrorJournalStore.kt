@@ -56,6 +56,14 @@ object ErrorJournalStore {
         key: String,
     ): List<MistakeRecord> = update(dataStore) { ErrorJournalEngine.markCorrect(it, key) }
 
+    /** The learner marks a weak spot "gemeistert": applies the engine's own streak rule until MASTERY_STREAK is reached. */
+    suspend fun markMastered(
+        dataStore: DataStore<Preferences>,
+        key: String,
+    ): List<MistakeRecord> = update(dataStore) { records ->
+        (1..com.example.domain.errorjournal.MASTERY_STREAK).fold(records) { acc, _ -> ErrorJournalEngine.markCorrect(acc, key) }
+    }
+
     /**
      * Mark a correct production of [correctForm] against every open record whose
      * correct form matches it (case-insensitive). Callers that only know the right
