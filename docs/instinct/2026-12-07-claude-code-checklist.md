@@ -401,6 +401,16 @@ Unverified, with what would verify each:
 8. `rc_walk.py` not run; no existing tag or string was changed. New tags: `podcast_transcript_prepare`, `_prepare_start`, `_prepare_status`, `_prepare_progress`, `_prepare_cancel`, `podcast_transcript_wifi_only`, `podcast_transcript_charging_only`.
 9. The prepare block is only on the Podcasts detail card (`TranscriptActionCard`), not in the Entdecken sheets.
 10. On finishing while the card is watched, the transcript opens from the cache; a stale SUCCEEDED from an earlier session never auto-opens (that would trigger the player's auto-start).
+## Word-level speaking feedback (9 Dec 2026, branch `claude/speaking-feedback`, not merged)
+- WRITTEN + compiled + unit/Robolectric run locally: `WordAlignment` (domain-engine, stem-aware ordered diff and unordered key-word cover, one German next step),
+  `SpeakingFeedback.kt` card under Nachsprechen result and Nacherzählen result (tags `hoerbuch_shadowing_feedback_*`, `hoerbuch_retell_feedback_*`; no existing tag/string changed),
+  Fehler-Journal entries (Aussprache for missed/other-ending words in shadowing, Wortwahl for missed retell key words, max 3 per attempt),
+  optional "KI-Einschätzung · modellgeschätzt" on explicit tap (AiTask.SPEAKING_EVALUATION, learner's Gemini key, text only).
+- UNVERIFIED: emulator walk (rc_walk.py unchanged; recording needs a speech service the emulator lacks, so the card is never shown there); visual acceptance at phone widths;
+  real Gemini call and its failure messages on a device; CI lint counts (new file adds no known entries but not run); journal write on device.
+- Limits: the Android recogniser reports no word confidences, so "unklar" in Nachsprechen comes from the existing model-estimated acoustic words only; Nacherzählen shows no "unklar".
+  A word the recogniser did not catch is not proof of a wrong pronunciation (the card says so). Pronunciation FSRS: Nachsprechen already logs line-level results via onPronunciationResult; no per-word logging added (pronunciation accuracy is not a recall measure).
+  Journal may re-record the same attempt if a screen with a restored evaluated retelling is re-entered.
 ## 8 Dec 2026: rule-made exercise kinds (branch `claude/exercise-types`), UNVERIFIED list
 
 Built: `ArticleExerciseKind` {GAP, CONNECTOR, WORD_ORDER, PREPOSITION}; `ArticleExerciseExtractor.extract(paragraphs|text, ranks, kinds, max, seed)` (gapExercises unchanged);
