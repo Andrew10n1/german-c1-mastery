@@ -458,3 +458,12 @@ Unverified:
 5. UD HDT: licence note is "text for academic use" (heise). With the no-text-modification rule HDT yields zero items (its text is tokenised with a space before punctuation), so nothing from HDT ships. Do not enable HDT without an owner decision on that note.
 6. Tatoeba per-sentence licence column was not re-checked (convention CC BY 2.0 FR, as in the existing batch); UD source URL points at the repository (master as fetched 9 Dec 2026), not a pinned commit.
 7. Emulator: Grammatik-fällig screen with the new rows, round flow and rc_walk.py not run; CI/lint baseline not run.
+## 9 Dec 2026: Umgangssprache cloze batches (branch `claude/umgangssprache-content`), UNVERIFIED list
+Built: `scripts/build_colloquial_batches.py` (+ offline tests), 893 real-sentence cloze items (Wiktionary 633, Tatoeba 260), 6 unwired pairs, three new `GrammarPatternCatalog` patterns. Ran: python tests (11 OK); `ClozeBatchIntegrityTest`, `GrammarClozeLoaderTest`, `GrammarPatternSrsTest`, `GrammarFaelligScreenTest` (26 pass).
+Unverified:
+1. Emulator: the three new rows in Grammatik fällig / Weitere Muster were never seen on a device; `rc_walk.py` not run.
+2. Wiktionary licence (CC BY-SA 4.0) taken from general knowledge of Wikimedia; no live footer read. Whether unreferenced Wiktionary examples are original editor text cannot be verified.
+3. Tatoeba sentences may be CC0 or CC BY 2.0 FR individually; all are labelled CC BY 2.0 FR. Tatoeba audio not used (audio licences blank or NC).
+4. German quality: ambiguous particle distractors, regional/rare words and odd sense labels were not reviewed by a human; the pattern names and hints are drafts.
+5. Common Voice, Leipzig, Wikiquote, UD, FOLK, OpenSLR: not inspected.
+6. Full CI, lint baseline counts and the screenshot job not run.

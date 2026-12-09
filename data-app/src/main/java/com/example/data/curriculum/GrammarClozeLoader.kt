@@ -48,7 +48,9 @@ object GrammarClozeLoader {
         "c1_cloze_wikipedia_009_adjektiv_nomen.json",
         // 9 Dec 2026: rule-selected real sentences (UD German-GSD CC BY-SA 4.0, Tatoeba CC BY 2.0 FR) for Passiv / Präposition + Dativ
         "c1_cloze_gram_010_passiv_vorgang.json", "c1_cloze_gram_011_passiv_modal.json",
-        "c1_cloze_gram_012_praep_dativ.json"
+        "c1_cloze_gram_012_praep_dativ.json",
+        // 9 Dec 2026: colloquial German (Wiktionary CC BY-SA 4.0, Tatoeba CC BY 2.0 FR); built by scripts/build_colloquial_batches.py
+        "c1_cloze_umgangssprache_010_wiktionary.json", "c1_cloze_umgangssprache_011_tatoeba.json"
     )
 
     fun load(context: Context?): List<GrammarClozeItem> {

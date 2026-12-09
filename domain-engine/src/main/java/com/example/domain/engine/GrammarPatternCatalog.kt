@@ -119,6 +119,25 @@ object GrammarPatternCatalog {
             hintDe = "mit, nach, bei, seit, von, zu, aus verlangen immer den Dativ: mit dem, von der, zu den, bei einem.",
             answerWords = setOf("dem", "einem"),
             topicTags = setOf("praep_dativ")
+        ),
+        // 9 Dec 2026: colloquial patterns, real sentences from Wiktionary/Tatoeba. Names and hints are drafts: EDITORIAL REVIEW.
+        GrammarPattern(
+            id = "umgangssprache_kontraktion",
+            nameDe = "Umgangssprache: verschliffene Formen",
+            hintDe = "gehts, wenns, aufm, vorm, biste: gesprochene Kurzformen; im formellen Text schreibt man die volle Form.",
+            topicTags = setOf("umgangssprache_kontraktion")
+        ),
+        GrammarPattern(
+            id = "umgangssprache_partikel",
+            nameDe = "Umgangssprache: Modalpartikeln",
+            hintDe = "halt, eben, ja, doch, mal, schon: kleine Wörter, die im Gespräch Haltung und Ton färben.",
+            topicTags = setOf("umgangssprache_partikel")
+        ),
+        GrammarPattern(
+            id = "umgangssprache_wort",
+            nameDe = "Umgangssprache: Wörter",
+            hintDe = "Wörter, die das Wörterbuch als umgangssprachlich oder salopp markiert; im formellen Text meist unpassend.",
+            topicTags = setOf("umgangssprache_wort")
         )
     )
 
