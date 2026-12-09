@@ -510,6 +510,18 @@ class MainViewModel internal constructor(
     val onboardingCompleted: StateFlow<Boolean> = _onboardingCompleted.asStateFlow()
 
     internal val sessionDurationOverride = MutableStateFlow<Int?>(null)
+    // 8 Dec 2026 (Heute as one daily path): "5 Min" / "Standard" / "Lang". Persisted in its own tiny prefs file
+    // (device-local, outside the backup; see SessionLengthPrefs). Applied to the optimizer's queue below.
+    private val _sessionLength = MutableStateFlow(com.example.ui.screens.SessionLengthPrefs.load(application))
+    val sessionLength: StateFlow<com.example.domain.engine.SessionLength> = _sessionLength.asStateFlow()
+    private val _sessionLengthNote = MutableStateFlow<String?>(null)
+    val sessionLengthNote: StateFlow<String?> = _sessionLengthNote.asStateFlow()
+
+    fun setSessionLength(length: com.example.domain.engine.SessionLength) {
+        if (_sessionLength.value == length) return
+        _sessionLength.value = length
+        com.example.ui.screens.SessionLengthPrefs.save(getApplication(), length)
+    }
     // One-session edit, held in memory as types, not persisted exercise or prompt snapshots.
     private val sessionQueueOrder = MutableStateFlow<List<DailyBeatType>?>(null)
     private val _contentInterests = MutableStateFlow(emptySet<String>())
@@ -825,7 +837,7 @@ class MainViewModel internal constructor(
         debouncedControlStateSources,
         sessionDurationOverride,
         sessionQueueOrder,
-        practicePreferencesRevision,
+        combine(practicePreferencesRevision, _sessionLength) { _, length -> length },
         combine(_contentInterests, _contentFields, _fieldWeights, _styleWeights) { i, f, w, sw ->
             com.example.data.resource.PersonalisationProfile(
                 fields = f.associateWith { w[it] ?: 50 },
@@ -833,7 +845,7 @@ class MainViewModel internal constructor(
                 styles = sw
             )
         }
-    ) { sources, durationOverride, manualOrder, _, profile ->
+    ) { sources, durationOverride, manualOrder, lengthChoice, profile ->
         val interests = profile.effectiveInterests()
         // Track rotation repeats each field's tracks by weight (one slot per 25 points), so a
         // 75/25 mix spends three of four stints on the heavier field.
@@ -875,9 +887,17 @@ class MainViewModel internal constructor(
             val withSavedGlow = state.copy(
                 savedVocabularyWords = sources.savedWords.map { it.word }.filter { it.isNotBlank() }.distinct()
             )
-            if (manualOrder == null) withSavedGlow.copy(
-                dailySessionQueue = practicePreferences().orderOptionalPractice(withSavedGlow.dailySessionQueue)
-            ) else {
+            if (manualOrder == null) {
+                val ordered = practicePreferences().orderOptionalPractice(withSavedGlow.dailySessionQueue)
+                // 8 Dec 2026: trim or extend with the optimizer's own candidates; never adds a beat type.
+                val lengthPlan = com.example.domain.engine.SessionLengthPlanner.plan(
+                    lengthChoice, ordered, withSavedGlow.availableSessionBeats
+                )
+                _sessionLengthNote.value = lengthPlan.noteDe
+                withSavedGlow.copy(dailySessionQueue = lengthPlan.beats)
+            } else {
+                // A hand-edited queue wins over the length choice.
+                _sessionLengthNote.value = null
                 val queue = SessionQueueEditor.resolve(manualOrder, withSavedGlow.availableSessionBeats, withSavedGlow.dailySessionQueue)
                 withSavedGlow.copy(
                     dailySessionQueue = queue,
@@ -1804,7 +1824,7 @@ class MainViewModel internal constructor(
                 // 8 Dec 2026: the level-calibration counters and the exercise feedback are cleared too (and the in-memory flags).
                 com.example.domain.engine.ExerciseFeedbackStore.clear()
                 com.example.data.resource.LiveTextPool.clear()
-                listOf("flashcards_v1", "sonare_library", "vocab_srs_rollout", "sonare_reading_state", "sonare_level_calibration", "sonare_exercise_feedback").forEach { name ->
+                listOf("flashcards_v1", "sonare_library", "vocab_srs_rollout", "sonare_reading_state", "sonare_level_calibration", "sonare_exercise_feedback", com.example.ui.screens.SessionLengthPrefs.FILE).forEach { name ->
                     getApplication<Application>().getSharedPreferences(name, android.content.Context.MODE_PRIVATE).edit().clear().commit()
                 }
                 sessionProgressDataStore.edit { it.clear() }

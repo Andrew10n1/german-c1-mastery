@@ -225,3 +225,30 @@ Unverified, with what would verify each:
 6. Layout of four weighted tertiary buttons on a 360 dp screen ("Zu schwer" may wrap); feedback row on the dark Originaltexte surface (contentColor White).
 7. `ArticleExercisesSection.kt` is likely also edited by the `claude/exercise-types` branch: expect a small merge conflict at the `exercises` remember block and above the "Weiter" button.
 8. Whether the nudge is statistically sensible (one tap = one extra answer) is a prior, not fitted; the calibration needs 15 answers before any hint shows.
+
+## Heute as one daily path (branch `claude/heute-paths`, 8 Dec 2026) — WRITTEN, see unverified list
+(a) `HeutePathCard` (`HeutePath.kt`, tag `heute_path_card`) sits under the cover and above the route: headline "Heute: Hören · Spontan · Satzrahmen, ca. 22 Min" (distinct beat kinds
+of the not-yet-done beats, minutes = their own estimates), one segment per beat (done/next/open) from the persisted session progress of today's exact queue, the honest streak line and the
+rules sentence, and the length chips `heute_length_quick|standard|long` ("5 Min" / "Standard" / "Lang"). The cover keeps every tag and the "Jetzt eintauchen · N Min" label; with 5 Min/Lang the
+label shows the planned minutes and the duration chip is hidden (it would contradict the plan).
+(b) `StreakPolicy` (domain-engine, pure): a day counts with at least one recorded answer/minute; one missed day per seven is forgiven (not counted); two in a row end it; today is never a miss.
+It is derived from the activity days (daily_activity + valid observations), so no stored flag. The cover's streak number now comes from it. The controller's stored `streakDays`
+(DiagnosticController.updateDailyActivity, +1 only on consecutive days, no grace, never decays while idle) is NOT changed: Fortschritt still shows that number, so the two can differ after a forgiven day.
+(c) `SessionLengthPlanner` (domain-engine, pure) is applied in `MainViewModel.controlState` after `orderOptionalPractice` (a manual queue edit wins). It never creates a beat or type:
+QUICK = at most 3 beats, one due-review beat first (also pulled from `availableSessionBeats`), then highest EV/min within 8 min; LONG = up to 3 extra `availableSessionBeats` of beat types not in the queue
+(max 15 extra min), Behalten beats stay last. Queues with a repoUnit, authentic lesson or adaptive task are returned unchanged (same guard as `orderOptionalPractice`); the card says so.
+(d) Persistence: `SessionLengthPrefs`, SharedPreferences `sonare_session_length`. Learner preference, device-local, NOT in `BackupScope` (BackupPayload requires every SHARED_PREFS entry, so adding it needs a schema
+bump for a one-tap setting) and not in backup_rules (include-only). "Alle Lerndaten löschen" clears it. Decision for the owner: back it up with the next schema bump if wanted.
+(e) Reminder: one already exists (Profil toggle + hour, `LearningReminderWorker`, quiet hours). Its default is ON when the key was never written (`REMINDERS_ENABLED ?: true`, also the worker); the request was "off by default".
+Not changed here (behaviour change for installed users; the wipe already writes false). Owner decision: flip both defaults and the `NotificationPreferences` default to false.
+
+Unverified, with what would verify each:
+1. Compile and the new tests: `./gradlew :app:testDebugUnitTest --tests 'com.example.domain.engine.StreakPolicyTest' --tests 'com.example.domain.engine.SessionLengthPlannerTest' --tests 'com.example.ui.screens.HeutePathTest'`;
+   regression: `HeuteCoverSemanticsTest`, `CoachHomeScreenTest`, `RealContentShotTest`, `RedesignShotTest`, `HeuteNextStepTest`, `BackupScopeDriftTest`, `ExerciseFeedbackPrefsTest`.
+2. Screenshot baselines: the new card shifts everything under the cover on Heute; shot tests that compare baselines will differ (CI "Compare baselines" job is red by design; refresh baselines deliberately).
+3. Emulator: `rc_walk.py` not run. It taps "Jetzt eintauchen" (unchanged, with ymin=300) and the dock labels; the new chips sit below the cover, so check that the walk still finds the CTA and that 5 Min / Lang start a session ending in "Weiter".
+4. Changing the length changes the queue signature, so partial progress of the same day is not restored under the other length (resume row disappears). By design, untested on device.
+5. `restorableSessionBeatIds()` is read in composition (existing pattern for the resume row); the card's progress updates when Heute recomposes after returning from the session, not live.
+6. A very short "5 Min" queue is ~8-10 min when the due-review beat is long (cap is soft: at least two beats are kept). The card shows the real planned minutes, not "5".
+7. Streak line on 360 dp: the card wraps, the cover line stays the short wording. The week strip still uses the controller's stored streak for the gold dots.
+8. German wording ("verziehen", "Pausentag") is mine and unreviewed.

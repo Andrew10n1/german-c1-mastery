@@ -109,6 +109,12 @@ fun CoachHomeScreen(
     // 7 Dec 2026 (UX slice B2): the daily-activity table feeds the week strip. Optional; without it the strip
     // falls back to the valid learning observations.
     dailyActivity: List<DailyActivityEntity> = emptyList(),
+    // 8 Dec 2026 (Heute as one daily path): beats already finished in today's exact queue, the chosen session length
+    // ("5 Min" / "Standard" / "Lang"), its one-line note and the callback. All optional; defaults keep older callers.
+    completedBeatIds: Set<String> = emptySet(),
+    sessionLength: com.example.domain.engine.SessionLength = com.example.domain.engine.SessionLength.STANDARD,
+    sessionLengthNote: String? = null,
+    onSelectSessionLength: (com.example.domain.engine.SessionLength) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
@@ -187,17 +193,26 @@ fun CoachHomeScreen(
             heuteActiveEpochDays(dailyActivity, learningObservations)
         }
         val practisedToday = todayEpoch in activeDays || controlState.minutesToday > 0
+        // 8 Dec 2026: the streak is derived from the days with recorded activity (StreakPolicy: one forgiven day per
+        // week), so a streak the learner has already lost is no longer shown from a stored counter.
+        val streakStatus = remember(activeDays, todayEpoch, practisedToday) {
+            com.example.domain.engine.StreakPolicy.evaluate(
+                if (practisedToday) activeDays + todayEpoch else activeDays,
+                todayEpoch
+            )
+        }
         val weekDays = remember(todayEpoch, activeDays, controlState.streakDays, practisedToday) {
             heuteWeek(calendarWeekEpochDays(todayEpoch), todayEpoch, activeDays, controlState.streakDays, practisedToday)
         }
         HeuteCover(
             skillsDoneToday = skillsDoneToday,
-            streakLine = heuteStreakLine(controlState.streakDays),
+            streakLine = heuteStreakLine(streakStatus.days),
             minutesLine = heuteMinutesLine(controlState.minutesToday, controlState.dailyGoalMinutes),
             minutesToday = controlState.minutesToday,
             goalMinutes = controlState.dailyGoalMinutes,
             weekDays = weekDays,
-            durationMinutes = if (queue.isNotEmpty()) selectedMinutes else null,
+            // With "5 Min" or "Lang" the plan itself is the length: the minutes chip would contradict it.
+            durationMinutes = if (queue.isNotEmpty() && sessionLength == com.example.domain.engine.SessionLength.STANDARD) selectedMinutes else null,
             onChooseDuration = { durationSheetOpen = true },
             resumeAvailable = resumeAvailable,
             onResume = onResumeSession,
@@ -219,7 +234,10 @@ fun CoachHomeScreen(
                 controlState.minutesToday >= controlState.dailyGoalMinutes) {
                 "Ziel erreicht · weiter üben?"
             } else {
-                "Jetzt eintauchen · $selectedMinutes Min"
+                "Jetzt eintauchen · ${
+                    if (sessionLength == com.example.domain.engine.SessionLength.STANDARD) selectedMinutes
+                    else totalMinutes.coerceAtLeast(1)
+                } Min"
             },
             onAction = {
                 if (stageLead == null) openSubScreen("explore") else onStartSession(selectedMinutes)
@@ -239,6 +257,17 @@ fun CoachHomeScreen(
                 planMinutes = totalMinutes,
                 onSelect = { selectedMinutes = it },
                 onDismiss = { durationSheetOpen = false }
+            )
+        }
+        // The one daily path (8 Dec 2026): what today is, how far along, the honest streak, the length choice.
+        heutePath(queue, completedBeatIds)?.let { path ->
+            HeutePathCard(
+                path = path,
+                streakLine = com.example.domain.engine.StreakPolicy.lineDe(streakStatus),
+                streakRules = com.example.domain.engine.StreakPolicy.rulesDe,
+                length = sessionLength,
+                lengthNote = sessionLengthNote,
+                onSelectLength = onSelectSessionLength
             )
         }
         // The route: the lead now lives on the stage above, so this list is
