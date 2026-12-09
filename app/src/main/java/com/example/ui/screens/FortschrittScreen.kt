@@ -554,8 +554,10 @@ internal fun FortschrittWerkzeugeCard(onOpenTool: (String) -> Unit) {
             runCatching { com.example.data.curriculum.SchreibenTaskLoader.load(context).size }.getOrNull()
         }
     }
+    val grammarDue by androidx.compose.runtime.produceState<Int?>(null) { value = grammarDueCount(context) }
     val tiles = listOfNotNull(
         com.example.ui.components.ToolTile("fortschritt_tool_Fehler-Journal", "Fehler-Journal", Icons.Rounded.EditNote) to com.example.ROUTE_FEHLER_JOURNAL,
+        com.example.ui.components.ToolTile("fortschritt_tool_Grammatik-faellig", "Grammatik fällig", Icons.Rounded.Repeat, grammarDue?.takeIf { it > 0 }?.let { "$it Muster" }) to com.example.ROUTE_GRAMMATIK_FAELLIG,
         com.example.ui.components.ToolTile("fortschritt_tool_Wort-Sichtungen", "Wort-Sichtungen", Icons.Rounded.Newspaper) to com.example.ROUTE_WORT_SICHTUNGEN,
         (com.example.ui.components.ToolTile("fortschritt_tool_Prüfungstraining", "Prüfungstraining", Icons.Rounded.Quiz) to com.example.ROUTE_EXAM_TRAINING)
             .takeIf { com.example.ExamFeature.enabled },

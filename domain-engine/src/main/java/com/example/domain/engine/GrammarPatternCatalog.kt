@@ -1,0 +1,136 @@
+package com.example.domain.engine
+
+import com.example.domain.errorjournal.MistakeCategory
+
+/**
+ * One grammar pattern the learner can review as a spaced-repetition card (8 Dec 2026, Claude Code).
+ *
+ * [answerWords] are the closed-class words that mark the pattern in an answer (lower case); [topicTags] are the
+ * `topic` tags used by the bundled real-text cloze files. A pattern is only listed when real text exists for it,
+ * so every pattern can be practised without invented German.
+ */
+data class GrammarPattern(
+    val id: String,
+    val nameDe: String,
+    val hintDe: String,
+    val answerWords: Set<String> = emptySet(),
+    val topicTags: Set<String> = emptySet(),
+    /** Journal categories whose entries can point at this pattern (see [GrammarPatternCatalog.forMistake]). */
+    val mistakeCategories: Set<MistakeCategory> = emptySet()
+) {
+    /** Card id in the shared FSRS observation stream; the prefix keeps it apart from vocabulary and `pron_` ids. */
+    val cardId: String get() = GrammarPatternCatalog.CARD_PREFIX + id
+}
+
+/**
+ * Closed list of reviewable grammar patterns, with plain German names. Pure: no I/O, no state.
+ *
+ * Passiv and Präposition + Dativ are deliberately absent: no real-text source with a reliable rule exists on this
+ * base, and the owner rule forbids filling the gap with written items. See docs/instinct/2026-12-07-claude-code-checklist.md.
+ */
+object GrammarPatternCatalog {
+    const val CARD_PREFIX = "gram_"
+
+    private val WORD = Regex("[\\p{L}ÄÖÜäöüß]+")
+    private val lexical = setOf(MistakeCategory.GRAMMAR, MistakeCategory.WORD_CHOICE, MistakeCategory.CASE_ENDING)
+
+    val all: List<GrammarPattern> = listOf(
+        GrammarPattern(
+            id = "konjunktiv2",
+            nameDe = "Konjunktiv II",
+            hintDe = "würde, hätte, wäre, könnte: Irreales, Wünsche und höfliche Bitten.",
+            answerWords = setOf(
+                "würde", "würden", "würdest", "würdet", "hätte", "hätten", "hättest", "wäre", "wären", "wärst",
+                "könnte", "könnten", "müsste", "müssten", "wüsste", "wüssten", "gäbe", "käme", "kämen", "dürfte",
+                "bräuchte", "ginge", "täte", "ließe"
+            ),
+            mistakeCategories = lexical
+        ),
+        GrammarPattern(
+            id = "konnektor_konzessiv",
+            nameDe = "Konnektor „obwohl“ + Nebensatz",
+            hintDe = "obwohl, obgleich, obschon: Einräumung; das Verb steht am Ende des Nebensatzes.",
+            answerWords = setOf("obwohl", "obgleich", "obschon", "wenngleich", "wiewohl"),
+            mistakeCategories = lexical
+        ),
+        GrammarPattern(
+            id = "konnektor_temporal",
+            nameDe = "Zeitkonnektoren (bevor, nachdem, während)",
+            hintDe = "bevor, nachdem, während, sobald: Reihenfolge der Zeiten und Verb am Ende.",
+            answerWords = setOf("bevor", "nachdem", "während", "sobald", "solange", "seitdem", "ehe", "sooft"),
+            mistakeCategories = lexical
+        ),
+        GrammarPattern(
+            id = "konnektor_final_modal",
+            nameDe = "damit, indem, sodass",
+            hintDe = "damit (Zweck), indem (Art und Weise), sodass (Folge): jeweils mit Verb am Ende.",
+            answerWords = setOf("damit", "indem", "sodass"),
+            mistakeCategories = lexical
+        ),
+        GrammarPattern(
+            id = "konnektor_konditional",
+            nameDe = "Bedingung: falls, sofern",
+            hintDe = "falls, sofern, soweit: Bedingungssätze mit Verb am Ende.",
+            answerWords = setOf("falls", "sofern", "soweit"),
+            mistakeCategories = lexical
+        ),
+        GrammarPattern(
+            id = "praep_genitiv",
+            nameDe = "Präposition + Genitiv",
+            hintDe = "aufgrund, infolge, trotz, mittels, hinsichtlich: schriftsprachliche Präpositionen mit Genitiv.",
+            answerWords = setOf(
+                "aufgrund", "infolge", "trotz", "mittels", "hinsichtlich", "anlässlich", "angesichts", "seitens",
+                "zwecks", "abseits", "wegen", "bezüglich", "mithilfe", "anhand", "innerhalb", "außerhalb"
+            ),
+            topicTags = setOf("nominalstil_genitivpraeposition"),
+            mistakeCategories = lexical
+        ),
+        GrammarPattern(
+            id = "funktionsverbgefuege",
+            nameDe = "Funktionsverbgefüge",
+            hintDe = "zum Ausdruck bringen, in Betracht ziehen, Stellung nehmen: feste Verbindung aus Nomen und Verb.",
+            topicTags = setOf("funktionsverbgefuege")
+        ),
+        GrammarPattern(
+            id = "partizipialattribut",
+            nameDe = "Partizip als Attribut",
+            hintDe = "der folgende Absatz, die führenden Firmen: Partizip I und II vor dem Nomen mit Adjektivendung.",
+            topicTags = setOf("partizipialattribut")
+        )
+    )
+
+    private val byId = all.associateBy { it.id }
+    private val byWord: Map<String, GrammarPattern> = buildMap {
+        for (p in all) for (w in p.answerWords) putIfAbsent(w, p)
+    }
+
+    fun byId(id: String): GrammarPattern? = byId[id]
+
+    /** The pattern a card id from [GrammarPattern.cardId] belongs to, or null for any other card. */
+    fun byCardId(cardId: String): GrammarPattern? =
+        if (cardId.startsWith(CARD_PREFIX)) byId[cardId.removePrefix(CARD_PREFIX)] else null
+
+    /** Pattern of a bundled cloze item: its topic tag wins, otherwise the answer word. Null = not a catalogued pattern. */
+    fun forClozeItem(topic: String?, answer: String): GrammarPattern? {
+        val t = topic?.trim()?.lowercase().orEmpty()
+        if (t.isNotEmpty()) all.firstOrNull { t in it.topicTags }?.let { return it }
+        return byWord[answer.trim().lowercase()]
+    }
+
+    /** Pattern of a rule-made article gap exercise, by its answer word (closed-class words only). */
+    fun forArticleExercise(exercise: ArticleExercise): GrammarPattern? = byWord[exercise.answer.trim().lowercase()]
+
+    /**
+     * Pattern a Fehler-Journal entry points at: its category must be a lexical-grammar one
+     * (GRAMMAR, WORD_CHOICE, CASE_ENDING) and a word of the correct form must be a marker word of the pattern.
+     * WORD_ORDER, SPELLING, REGISTER, PRONUNCIATION and GENDER_ARTICLE map to nothing on purpose: no catalogued
+     * pattern is about them.
+     */
+    fun forMistake(category: MistakeCategory, wrongForm: String, correctForm: String): GrammarPattern? {
+        if (category !in lexical) return null
+        for (m in WORD.findAll(correctForm)) {
+            byWord[m.value.lowercase()]?.takeIf { category in it.mistakeCategories }?.let { return it }
+        }
+        return null
+    }
+}

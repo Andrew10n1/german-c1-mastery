@@ -32,7 +32,9 @@ data class GrammarClozeItem(
     val licence: String,
     val licenceUrl: String?,
     /** Lane note on how the cloze was produced, e.g. "deterministic regex cloze". */
-    val processing: String?
+    val processing: String?,
+    /** Wikipedia batches tag the grammar topic (e.g. `funktionsverbgefuege`); Tatoeba and Wikinews do not. */
+    val topic: String? = null
 )
 
 object GrammarClozeLoader {
@@ -91,7 +93,8 @@ object GrammarClozeLoader {
             author = o.getString("author"),
             licence = o.getString("licence"),
             licenceUrl = o.optString("licence_url").ifBlank { null },
-            processing = o.optString("processing").ifBlank { null }
+            processing = o.optString("processing").ifBlank { null },
+            topic = o.optString("topic").ifBlank { null }
         )
     }
 }
