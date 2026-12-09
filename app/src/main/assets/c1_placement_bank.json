@@ -531,6 +531,24 @@
    "explanationDe": "trotz + Nominalisierung (Widersprüchlichkeit) ist die gutachterliche Konvention."
   },
   {
+   "id": "plc-gen-d07",
+   "pillar": "KONJUNKTIV",
+   "difficultyTier": 1,
+   "origin": "draft",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Welcher Satz steht im Konjunktiv II?",
+   "options": [
+    "„Ich hätte gern einen Kaffee.“",
+    "„Ich trinke gern Kaffee.“",
+    "„Trinkst du gern Kaffee?“",
+    "„Der Kaffee schmeckt gut.“"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "„hätte gern“ ist die höfliche Wunschform des Konjunktivs II."
+  },
+  {
    "id": "tat-5256361",
    "pillar": "KONJUNKTIV",
    "difficultyTier": 1,
@@ -1491,6 +1509,24 @@
    ],
    "correctIndex": 2,
    "explanationDe": "Sollte + Infinitiv."
+  },
+  {
+   "id": "plc-gen-d08",
+   "pillar": "NOMEN_VERB",
+   "difficultyTier": 1,
+   "origin": "draft",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Wir haben lange diskutiert und sind endlich zu einem Ergebnis ___.",
+   "options": [
+    "gekommen",
+    "gegangen",
+    "gelaufen",
+    "gefahren"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "zu einem Ergebnis kommen ist die feste Verbindung."
   },
   {
    "id": "wp-266488664-930",
@@ -2503,6 +2539,24 @@
    "sourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272601885"
   },
   {
+   "id": "plc-gen-d09",
+   "pillar": "ADJEKTIV_NOMEN",
+   "difficultyTier": 4,
+   "origin": "draft",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "Nach dem Streit herrschte ___ Stille im Saal.",
+   "options": [
+    "eisige",
+    "eiskalte",
+    "kalte",
+    "kühle"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "eisige Stille ist die feste Verbindung für angespanntes, unfreundliches Schweigen; eiskalt beschreibt Temperatur oder Berechnung."
+  },
+  {
    "id": "plc-va-d01",
    "pillar": "VERB_ADVERB",
    "difficultyTier": 1,
@@ -3259,6 +3313,24 @@
    "explanationDe": "Die Hyperbel ist eine starke Übertreibung; „in Strömen“ regnet es nicht wörtlich."
   },
   {
+   "id": "plc-gen-d06",
+   "pillar": "RHETORIK",
+   "difficultyTier": 1,
+   "origin": "draft",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "„Er kämpft wie ein Löwe.“ — Welches Stilmittel wird hier verwendet?",
+   "options": [
+    "Vergleich",
+    "Metapher",
+    "Personifikation",
+    "Oxymoron"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "Der Vergleich verknüpft zwei Bereiche mit dem Wort „wie“; eine Metapher käme ohne Vergleichswort aus."
+  },
+  {
    "id": "gr_fokuspartikeln_01",
    "pillar": "RHETORIK",
    "difficultyTier": 2,
@@ -3617,6 +3689,24 @@
    ],
    "correctIndex": 1,
    "explanationDe": "Die Litotes drückt eine Bejahung durch die Verneinung des Gegenteils aus."
+  },
+  {
+   "id": "plc-gen-d10",
+   "pillar": "RHETORIK",
+   "difficultyTier": 4,
+   "origin": "draft",
+   "modelDrafted": true,
+   "provenance": "Modellentwurf, nicht von Menschen geprüft",
+   "calibration": "tier-prior",
+   "promptDe": "„Das ist ein offenes Geheimnis.“ — Welche Figur liegt vor?",
+   "options": [
+    "Oxymoron",
+    "Hyperbel",
+    "Metonymie",
+    "Euphemismus"
+   ],
+   "correctIndex": 0,
+   "explanationDe": "Das Oxymoron verbindet zwei widersprüchliche Begriffe (offen und Geheimnis) in einer Wendung."
   }
  ]
 }

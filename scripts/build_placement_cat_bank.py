@@ -172,6 +172,21 @@ GENERAL_DRAFTS = [
     ("RHETORIK", 4, "„Das Ergebnis ist nicht schlecht.“ (gemeint: Es ist gut.) — Welche Figur ist das?",
      ["Hyperbel", "Litotes", "Metapher", "Ironie"], 1,
      "Die Litotes drückt eine Bejahung durch die Verneinung des Gegenteils aus."),
+    ("RHETORIK", 1, "„Er kämpft wie ein Löwe.“ — Welches Stilmittel wird hier verwendet?",
+     ["Vergleich", "Metapher", "Personifikation", "Oxymoron"], 0,
+     "Der Vergleich verknüpft zwei Bereiche mit dem Wort „wie“; eine Metapher käme ohne Vergleichswort aus."),
+    ("KONJUNKTIV", 1, "Welcher Satz steht im Konjunktiv II?",
+     ["„Ich hätte gern einen Kaffee.“", "„Ich trinke gern Kaffee.“", "„Trinkst du gern Kaffee?“", "„Der Kaffee schmeckt gut.“"], 0,
+     "„hätte gern“ ist die höfliche Wunschform des Konjunktivs II."),
+    ("NOMEN_VERB", 1, "Wir haben lange diskutiert und sind endlich zu einem Ergebnis ___.",
+     ["gekommen", "gegangen", "gelaufen", "gefahren"], 0,
+     "zu einem Ergebnis kommen ist die feste Verbindung."),
+    ("ADJEKTIV_NOMEN", 4, "Nach dem Streit herrschte ___ Stille im Saal.",
+     ["eisige", "eiskalte", "kalte", "kühle"], 0,
+     "eisige Stille ist die feste Verbindung für angespanntes, unfreundliches Schweigen; eiskalt beschreibt Temperatur oder Berechnung."),
+    ("RHETORIK", 4, "„Das ist ein offenes Geheimnis.“ — Welche Figur liegt vor?",
+     ["Oxymoron", "Hyperbel", "Metonymie", "Euphemismus"], 0,
+     "Das Oxymoron verbindet zwei widersprüchliche Begriffe (offen und Geheimnis) in einer Wendung."),
 ]
 
 
