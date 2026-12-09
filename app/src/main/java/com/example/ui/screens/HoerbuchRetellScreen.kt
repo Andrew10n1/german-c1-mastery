@@ -54,6 +54,7 @@ import com.example.data.settings.ContentPrefs
 import com.example.data.settings.contentDataStore
 import com.example.domain.engine.RetellCoverage
 import com.example.domain.engine.RetellDelivery
+import com.example.domain.engine.WordAlignment
 import com.example.ui.ds.DaylightLabel
 import com.example.ui.ds.HeroDecor
 import com.example.ui.ds.Immersive
@@ -236,6 +237,17 @@ fun HoerbuchRetellScreen(
                             RetellResultCard(result)
                             val delivery = remember(retell, takes.size) { RetellDelivery.analyze(takes.toList(), retell) }
                             RetellDeliveryCard(delivery)
+                            // Word-level feedback (8 Dec 2026): key words hit/missed/other form, one next step; KI-Einschätzung only on tap.
+                            val original = remember(clip.id) { clip.sentences.joinToString(" ") { it.text } }
+                            val align = remember(retell, clip.id, ranks) {
+                                WordAlignment.coverUnordered(RetellCoverage.keyWords(original, ranks), retell)
+                            }
+                            SpeakingFeedbackSection(
+                                kind = SpeakingFeedbackKind.RETELL, report = align,
+                                nextStepDe = WordAlignment.nextStepRetell(align, delivery.lengthCheck),
+                                target = original, spoken = retell, attemptKey = "retell-${clip.id}-${retell.hashCode()}",
+                                unclearIsAcoustic = false
+                            )
                             ImmersiveButton(
                                 if (showOriginal) "Original ausblenden" else "Original lesen", { showOriginal = !showOriginal },
                                 "hoerbuch_retell_original_toggle", primary = false, accent = ac

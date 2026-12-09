@@ -47,6 +47,7 @@ import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import androidx.datastore.preferences.core.edit
 import com.example.audio.GermanPhonemeAnalyzer
+import com.example.audio.PhonemeStatus
 import com.example.audio.rememberGermanSpeechRecognizerController
 import com.example.data.curriculum.HoerbuchLibrary
 import com.example.data.curriculum.HoerbuchLoader
@@ -56,6 +57,7 @@ import com.example.domain.engine.ShadowingCue
 import com.example.domain.engine.ShadowingCueAttempt
 import com.example.domain.engine.ShadowingCueResult
 import com.example.domain.engine.ShadowingSessionEngine
+import com.example.domain.engine.WordAlignment
 import com.example.ui.ds.DaylightLabel
 import com.example.ui.ds.HeroDecor
 import com.example.ui.ds.Immersive
@@ -133,6 +135,7 @@ fun HoerbuchShadowingScreen(
     var speedIndex by rememberSaveable { mutableIntStateOf(AudioTransportLogic.DEFAULT_SPEED_INDEX) }
     // Per-word marks of the current attempt (what the recogniser heard, plus aligned word hints when they exist).
     var currentMarks by remember { mutableStateOf<List<MarkedWord>>(emptyList()) }
+    var currentSpoken by remember { mutableStateOf("") }
     val haptic = rememberResultHaptics()
     // null = still reading the setting; false = no consent yet (inline card); true = may record.
     var consent by remember { mutableStateOf<Boolean?>(null) }
@@ -180,6 +183,7 @@ fun HoerbuchShadowingScreen(
             armedFor = -1
             current = result
             currentMarks = ShadowingResultLogic.markWords(it.sentence.text, spoken, report.wordBreakdown)
+            currentSpoken = spoken
             haptic(ShadowingResultLogic.hapticFor(result.coverage.coveragePercent))
             results.add(result)
             coverageLog = encodeCoverages(decodeCoverages(coverageLog) + result.coverage.coveragePercent)
@@ -265,6 +269,21 @@ fun HoerbuchShadowingScreen(
                         current?.let { r ->
                             Spacer(Modifier.height(18.dp))
                             ShadowingResultCard(r, currentMarks)
+                            // Word-level feedback (8 Dec 2026): rule-based, works without any key; KI-Einschätzung only on tap.
+                            val spokenText = currentSpoken
+                            val align = remember(item.sentence.text, spokenText, currentMarks) {
+                                WordAlignment.alignOrdered(
+                                    item.sentence.text, spokenText,
+                                    unclearTargets = currentMarks.filter { it.acoustic == PhonemeStatus.FOCUS || it.acoustic == PhonemeStatus.BORDERLINE }
+                                        .flatMap { WordAlignment.words(it.text) }.toSet()
+                                )
+                            }
+                            Spacer(Modifier.height(12.dp))
+                            SpeakingFeedbackSection(
+                                kind = SpeakingFeedbackKind.SHADOWING, report = align, nextStepDe = WordAlignment.nextStepShadowing(align),
+                                target = item.sentence.text, spoken = spokenText, attemptKey = "shadow-$index-${spokenText.hashCode()}",
+                                unclearIsAcoustic = true
+                            )
                         }
                         // armedFor == index only while this sentence's attempt is unscored; a skip resets it, so an old error never leaks onto the next sentence.
                         speech.errorMessage?.takeIf { armedFor == index }?.let {
