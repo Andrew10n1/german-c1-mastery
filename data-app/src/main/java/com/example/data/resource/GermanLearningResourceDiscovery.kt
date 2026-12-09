@@ -137,6 +137,8 @@ object GermanLearningResourceDiscovery {
 
     private val defaultCuratedResources = listOf(
         curated(
+            // The URL is the channel's own; exploreOpenRoute() maps it (YouTubeChannelRegistry.forResourceUrl) to the in-app
+            // channel with embed player and transcript instead of a link-out. Same for the ARTE and Terra X entries below.
             "easy-german", "Easy German", "https://www.youtube.com/@EasyGerman",
             GermanResourceFormat.VIDEO,
             "Authentische Gespräche, regionale Varianten und alltagsnahe Pragmatik.",
@@ -169,6 +171,25 @@ object GermanLearningResourceDiscovery {
             GermanResourceFormat.LEARNING_REFERENCE,
             "Kostenfreie strukturierte Deutschlernangebote und aktuelle Hör-/Lesetexte.",
             C1SkillDomain.READING, C1SkillDomain.LISTENING, C1SkillDomain.VOCABULARY,
+            heroDomain = "PSYCHOLOGY_SOCIETY"
+        ),
+        // Deutsch perfekt (ZEIT SPRACHEN), 9 Dec 2026: free reading and listening sections, robots.txt allows /deutsch-lesen/ and
+        // /deutsch-hoeren/, no RSS feed, sitemap lists ~234 reading pages. The terms grant no right to copy texts, so these are
+        // link-outs only (opened in the in-app study card), never copied or cached text.
+        curated(
+            "deutsch-perfekt-lesen", "Deutsch perfekt: Deutsch lesen", "https://www.deutsch-perfekt.com/deutsch-lesen",
+            GermanResourceFormat.LEARNING_REFERENCE,
+            "Kostenlose Lesetexte der Zeitschrift Deutsch perfekt mit Worterklärungen; Texte bleiben beim Verlag ZEIT SPRACHEN.",
+            C1SkillDomain.READING, C1SkillDomain.VOCABULARY,
+            access = "Kostenlos lesbar beim Anbieter (Deutsch perfekt, ZEIT SPRACHEN)",
+            heroDomain = "PSYCHOLOGY_SOCIETY"
+        ),
+        curated(
+            "deutsch-perfekt-hoeren", "Deutsch perfekt: Deutsch hören", "https://www.deutsch-perfekt.com/deutsch-hoeren",
+            GermanResourceFormat.LEARNING_REFERENCE,
+            "Kostenlose Audio-Texte und Hörübungen von Deutsch perfekt; Wiedergabe beim Anbieter.",
+            C1SkillDomain.LISTENING, C1SkillDomain.VOCABULARY,
+            access = "Kostenlos hörbar beim Anbieter (Deutsch perfekt, ZEIT SPRACHEN)",
             heroDomain = "PSYCHOLOGY_SOCIETY"
         ),
         curated(

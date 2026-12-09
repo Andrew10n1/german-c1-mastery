@@ -39,7 +39,7 @@ internal fun exploreMetaParts(resource: GermanLearningResource, includeReadingTi
 
 /** Where an Entdecken card opens its source. In-app surfaces come first; the
  *  browser is the last resort (§47.19). */
-internal enum class ExploreOpenRoute { AUDIO_SHEET, STUDY_CARD, READER, EXTERNAL }
+internal enum class ExploreOpenRoute { AUDIO_SHEET, STUDY_CARD, READER, EXTERNAL, YOUTUBE_CHANNEL }
 
 /**
  * Routing contract for every catalogued format (see
@@ -50,7 +50,8 @@ internal enum class ExploreOpenRoute { AUDIO_SHEET, STUDY_CARD, READER, EXTERNAL
  * could only ever produce its failure state.
  */
 internal fun exploreOpenRoute(resource: GermanLearningResource): ExploreOpenRoute =
-    when (resource.format) {
+    if (com.example.youtube.YouTubeChannelRegistry.forResourceUrl(resource.url) != null) ExploreOpenRoute.YOUTUBE_CHANNEL
+    else when (resource.format) {
         GermanResourceFormat.PODCAST ->
             if (resource.podcastFeedId.isNullOrBlank()) {
                 ExploreOpenRoute.STUDY_CARD

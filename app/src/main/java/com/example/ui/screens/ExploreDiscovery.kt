@@ -142,7 +142,7 @@ internal fun exploreResourceClass(resource: GermanLearningResource): ExploreReso
     if (resource.verificationState == ResourceVerificationState.UNAVAILABLE) {
         ExploreResourceClass.PREVIEW_ONLY
     } else when (exploreOpenRoute(resource)) {
-        ExploreOpenRoute.READER, ExploreOpenRoute.AUDIO_SHEET -> ExploreResourceClass.FULL_IN_APP
+        ExploreOpenRoute.READER, ExploreOpenRoute.AUDIO_SHEET, ExploreOpenRoute.YOUTUBE_CHANNEL -> ExploreResourceClass.FULL_IN_APP
         ExploreOpenRoute.STUDY_CARD -> ExploreResourceClass.EXTERNAL_WITH_SUPPORT
         ExploreOpenRoute.EXTERNAL -> ExploreResourceClass.PREVIEW_ONLY
     }

@@ -467,3 +467,44 @@ Unverified:
 4. German quality: ambiguous particle distractors, regional/rare words and odd sense labels were not reviewed by a human; the pattern names and hints are drafts.
 5. Common Voice, Leipzig, Wikiquote, UD, FOLK, OpenSLR: not inspected.
 6. Full CI, lint baseline counts and the screenshot job not run.
+
+## Unverified: YouTube channels in-app (9 Dec 2026, branch claude/youtube-channels, not merged)
+
+Nothing below ran on a device or emulator. Unit tests only (see Tests). `rc_walk.py` untouched and not run; no string it matches was changed (added only: "YouTube", "Kanäle" headers and `yt_*` tags on the Podcasts screen).
+
+What was built
+- `com.example.youtube` (domain-engine): channel registry (11 channels, Easy German first), Atom feed parser, official IFrame embed helper (youtube-nocookie.com/embed/ID + IFrame API JS bridge page), caption parser (json3 + track list), caption kind labels.
+- `YouTubeChannelRepository` / `YouTubeCaptionRepository` (data-app): channel feed fetch with filesDir cache (stale list offline, honest failure when nothing cached); caption fetch that returns `Unavailable` on any miss.
+- `YouTubeLearningPlayer` (ui-media): WebView + IFrame API, currentTime polling, seek by tapping a caption line, `onError` 100/101/150 -> "Auf YouTube öffnen", 20 s not-ready timeout -> same fallback, synced tap-a-word captions (TappableGermanText -> existing lookup/save sheet) only when captions were really fetched.
+- Podcasts screen: section "YouTube / Kanäle" with channel cards and a video list per channel. Entdecken: the Easy German, ARTE and Terra X link-out cards now open the in-app channel (`ExploreOpenRoute.YOUTUBE_CHANNEL`) instead of the browser.
+- Daily session: `LiveVideoPool.updateFromYouTube` (3 channels/day from MainViewModel warm-up, no Shorts); `attachmentFor` ranks by channel topics + title keywords through `InterestTopics.preferMatching` with the normal VARIETY_PERIOD; the session's "ORIGINALVIDEO" card plays a YouTube item with `YouTubeLearningPlayer`.
+- Deutsch perfekt: two curated link-outs (Deutsch lesen, Deutsch hören), no text copied.
+
+Findings from the sandbox (9 Dec 2026)
+- Channel Atom feeds: work (HTTP 200) for all 11 channels. The feed returns ~15 newest entries and many are Shorts for Easy German.
+- Captions: `https://www.youtube.com/api/timedtext` (type=list, lang=de, kind=asr, fmt=json3/vtt/srv3, video.google.com variant) returned HTTP 200 with an EMPTY body for every video tried, including a video that certainly has captions (jNQXAC9IVRw). The watch page returns playabilityStatus LOGIN_REQUIRED from this sandbox and contains no captionTracks. So no real caption response was captured; the caption code path is unproven against real YouTube. Expect "Kein Transkript" to be the NORMAL outcome until someone tests on a phone. I did not use stream extraction, innertube or any key.
+- oEmbed works (HTTP 200 for embeddable videos); not used in code.
+- Embedding: iframe page `youtube-nocookie.com/embed/ID` returns 200 from the sandbox. Whether it plays inside the app WebView (Referer/origin, error 153, consent) is untested.
+
+Needs a real-phone check
+1. Easy German: Podcasts > YouTube > Easy German > tap a video: does the player start, does audio play, do Shorts-free long videos load?
+2. A channel/video with embedding disabled: expect the message and "Auf YouTube öffnen".
+3. Does the transcript ever appear (see captions above)? If never, the next step is an owner decision (e.g. a different legitimate caption source), not more scraping.
+4. Daily session on a Tuesday/Saturday (LISTENING focus) online: ORIGINALVIDEO card with a YouTube item; offline: no card.
+5. WebView back/rotation behaviour, WebView memory when several players are opened in a list (each opened player is destroyed on close).
+6. "Holzkopf" (UCKvJtakYfTEn-JqqwKbiuOg) is the channel titled "Holzkopf"; confirm it is the "ein Holzkopf" the owner means. "Terra X" has no single main channel found by handle; Terra X History, Lesch & Co and Nature were registered instead.
+
+UI strings to review (German): "YouTube", "Kanäle", "Aktuelle Videos der Kanäle, abgespielt im YouTube-Player. Transkripte erscheinen nur, wenn YouTube Untertitel herausgibt.", "Videos werden geladen …", "Die Videos lassen sich gerade nicht laden", "Du bist offline und diese Liste war noch nie geladen.", "Gespeicherte Liste; neue Videos erscheinen, sobald du online bist.", "Kanal auf YouTube öffnen", "Quelle: <Kanal> (YouTube) · YouTube-Player, das Video wird nicht gespeichert", "Auf YouTube öffnen", "Kein Transkript: …", "Transkript wird gesucht …", labels "Untertitel des Kanals" / "automatische YouTube-Untertitel" with the notices in `YouTubeCaptionKind`, and the two Deutsch perfekt cards. Rule 4 (no AI-written content) is kept: transcripts, if ever shown, are YouTube's own tracks with a source label; the existing curated-bank rule "auto captions never served for study" in `VideoTranscriptIngestion` is NOT changed, YouTube auto captions are a separate, labelled path per the owner request: say if you want them gated off.
+
+Deutsch perfekt verdict (9 Dec 2026): `deutsch-perfekt.com/deutsch-lesen` is freely readable without login (page is described by the site as "kostenlose Lesetexte"), robots.txt allows /deutsch-lesen/ and /deutsch-hoeren/ for all agents, a sitemap exists (`/sitemap.xml`, 866 URLs, 234 under deutsch-lesen, 114 deutsch-hoeren, 37 audio-gratis), no RSS (`/feed`, `/rss` are 404). The publisher is ZEIT SPRACHEN; its online terms (unternehmen.zeit-sprachen.de/online-agb) give no right to copy texts. Verdict: link-out only (in-app study card with source credit), no copying or caching of article text. Deep-linking individual articles from the sitemap is possible later, but needs an owner decision on copying/cached reading.
+
+## Update 9 Dec 2026: YouTube channels on the CI emulator (branch claude/youtube-channels)
+
+Workflow `.github/workflows/yt-smoke.yml` + `tools/emulator/yt_walk.py` (API 34 x86_64 emulator on a GitHub runner, real internet, WebView 113). Runs: 48282669186 (f5fcddad), 48284936171 (1e52332f), 48286614736 (754725c2, emulator step hung after finishing; cancelled), 48296974726 (c51ba12c, artifact `yt-smoke-evidence`).
+- 1 Podcasts screen "YouTube / Kanäle" + Easy German card: PASS (screenshot yt_01_channels_section.png).
+- 2 Channel lists real videos from the official feed: PASS (8 rows, dates 2026-12-06 / 12-02 / 11-29; app log feed chars=32441; runner curl feed HTTP 200, 32718 bytes).
+- 3 Player reaches playing: FAIL / NOT VERIFIED. Bug found and fixed on this branch: the IFrame measured 372x0 (player never rendered; fixed in 754725c2 with a 16:9 wrapper, thumbnail + play button now render). After the tap the player reports state -1, 3, then error 150 (diag errorCode "auth") for all three tested videos (9ckIoiTFgAY, 0wMd6GlTlbE, EyZhg_o6V84). A tap that opened the watch page in the system WebView showed "Sign in to confirm you're not a bot": YouTube bot-checks the GitHub datacenter IP. So playback is NOT proven on any device; whether a phone on a home connection plays needs a real phone. No audio was ever audible-checked. The error text now says "... oder YouTube verlangt hier eine Anmeldung".
+- 4 Transcripts: none fetched. Runner curl: api/timedtext (type=list, lang=de json3, asr) answered HTTP 200 with 0 bytes for all 3 ids. App log: `list ... bodyChars=0` for every video, panel shows "Kein Transkript: ..." (honest state). Runner curl of the watch page showed captionTracks present for 2 of 3 ids (watch page 467-471 kB, playabilityStatus OK) and LOGIN_REQUIRED for the third; the app does not read the watch page, so the transcript feature currently yields nothing.
+- 5 Daily-session ORIGINALVIDEO card: NOT VERIFIED. session_walk ran without crash (no FATAL) but the card never appeared (0 dumps contain ORIGINALVIDEO); no YouTube attachment was surfaced to a fresh-install session.
+- Crash check: PASS in every run. Needs a real phone: playback + audio, residential-IP embed behaviour, transcript availability, session card.
+- Walk bug noted: yt_walk's per-video log parser matched "SonareYT:" instead of "SonareYT(" so its verdict lines say onReady=False; the evidence is in logcat_tail.txt (fixed in the last commit, unrun).

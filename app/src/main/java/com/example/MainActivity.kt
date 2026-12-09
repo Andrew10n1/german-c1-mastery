@@ -286,6 +286,8 @@ fun GermanC1AppRoot(
     // screens too — the dock must not stay visible (and navigable) mid-exam
     // or mid-purchase.
     // One-shot handoff when a saved source is opened from Bibliothek.
+    // One-shot: YouTube channel to open on the Podcasts/Video screen (Easy German etc.).
+    var pendingYouTubeChannel by remember { mutableStateOf<String?>(null) }
     var pendingExploreResource by remember {
         mutableStateOf<com.example.data.resource.GermanLearningResource?>(null)
     }
@@ -591,6 +593,7 @@ fun GermanC1AppRoot(
                             onRefresh = viewModel::refreshExploreResources,
                             resourceToOpen = pendingExploreResource,
                             onResourceOpenConsumed = { pendingExploreResource = null },
+                            onOpenYouTubeChannel = { id -> pendingYouTubeChannel = id; openSubScreen(ROUTE_PODCASTS) },
                             onToggleSave = viewModel::toggleSaveResource,
                             isSaved = viewModel::isResourceSaved,
                             onToggleCompleted = viewModel::toggleResourceCompleted,
@@ -1167,7 +1170,10 @@ fun GermanC1AppRoot(
                             onDismissWordSheet = viewModel::dismissWordLookup,
                             onTranslateSentence = viewModel::translateActiveSentence,
                             onSpeakWord = viewModel::speakGermanWord,
-                            videoFeeds = com.example.audio.VideoFeedLibrary.feeds
+                            videoFeeds = com.example.audio.VideoFeedLibrary.feeds,
+                            youTubeChannels = com.example.youtube.YouTubeChannelRegistry.channels,
+                            initialYouTubeChannelId = pendingYouTubeChannel,
+                            onYouTubeChannelConsumed = { pendingYouTubeChannel = null }
                         )
                     }
 

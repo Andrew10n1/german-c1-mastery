@@ -336,7 +336,11 @@ data class RealVideoAttachment(
     val title: String,
     val sourceName: String,
     val pageUrl: String,
-    val videoUrl: String
+    val videoUrl: String,
+    /** Set for a YouTube channel video (official IFrame embed only); [videoUrl] is then the embed URL, not a direct file. */
+    val youTubeId: String? = null,
+    /** Interest topics declared by the source (YouTube channel registry); added to the keyword topics of the title. */
+    val topics: Set<String> = emptySet()
 )
 
 data class MasterControlState(

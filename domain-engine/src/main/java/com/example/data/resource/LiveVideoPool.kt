@@ -17,6 +17,10 @@ object LiveVideoPool {
     @Volatile
     private var items: List<RealVideoAttachment> = emptyList()
 
+    /** YouTube channel videos (official embed); kept apart so a feed refresh of one kind never wipes the other. */
+    @Volatile
+    private var youTubeItems: List<RealVideoAttachment> = emptyList()
+
     /** Keeps permitted direct media only; an update with no usable item leaves the previous pool untouched. */
     fun update(candidates: List<RealVideoAttachment>) {
         val usable = candidates.filter {
@@ -40,11 +44,29 @@ object LiveVideoPool {
         )
     }
 
-    fun snapshot(): List<RealVideoAttachment> = items.toList()
+    /**
+     * YouTube channel videos (9 Dec 2026). Only valid 11-character ids are kept, Shorts are left out by the caller, and the
+     * attachment carries the channel's interest topics so [attachmentFor] can prefer them. An update with nothing usable keeps the previous list.
+     */
+    fun updateFromYouTube(videos: List<com.example.youtube.YouTubeVideoItem>, channel: com.example.youtube.YouTubeChannelSource, limit: Int = 4) {
+        val usable = videos.filter { !it.isShort && com.example.youtube.YouTubeEmbed.isValidId(it.videoId) && it.title.isNotBlank() }
+            .take(limit).map {
+                RealVideoAttachment(
+                    id = "yt:${it.videoId}", title = it.title, sourceName = "${channel.name} (YouTube)",
+                    pageUrl = com.example.youtube.YouTubeEmbed.watchUrl(it.videoId),
+                    videoUrl = com.example.youtube.YouTubeEmbed.embedUrl(it.videoId),
+                    youTubeId = it.videoId, topics = channel.topics
+                )
+            }
+        if (usable.isNotEmpty()) youTubeItems = (youTubeItems.filter { y -> y.sourceName != usable.first().sourceName } + usable).takeLast(24)
+    }
+
+    fun snapshot(): List<RealVideoAttachment> = (items + youTubeItems).toList()
 
     /** Test hook and offline reset. */
     fun clear() {
         items = emptyList()
+        youTubeItems = emptyList()
     }
 
     /**
@@ -53,9 +75,9 @@ object LiveVideoPool {
      */
     fun attachmentFor(focusSkills: Set<C1SkillDomain>, rotation: Int, interests: Set<String> = emptySet()): RealVideoAttachment? {
         if (C1SkillDomain.LISTENING !in focusSkills) return null
-        val pool = items
+        val pool = items + youTubeItems
         if (pool.isEmpty()) return null
-        val preferred = InterestTopics.preferMatching(pool, interests, rotation) { InterestTopics.topicsOfText(it.title, it.sourceName) }
+        val preferred = InterestTopics.preferMatching(pool, interests, rotation) { it.topics + InterestTopics.topicsOfText(it.title, it.sourceName) }
         return preferred[Math.floorMod(rotation, preferred.size)]
     }
 }
