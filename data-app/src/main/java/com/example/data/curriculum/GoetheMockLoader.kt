@@ -63,7 +63,9 @@ data class GoetheSprechen2Partner(val id: String, val topicDe: String, val task:
 /** Standalone Sprechen Teil 1 (Vortrag) topic for training outside a full mock (9 Dec 2026, Instinct). */
 data class GoetheSprechen1Vortrag(
     val id: String, val topicDe: String, val task: String, val formatDe: String, val prepMinutes: Int,
-    val stimulusDe: String, val points: List<String>, val ideas: List<String>, val authorship: String
+    val stimulusDe: String, val points: List<String>, val ideas: List<String>, val authorship: String,
+    /** Optional full sample Vortrag (~200 words), present on a subset of topics. */
+    val modelVortragDe: String? = null
 )
 /** Teil-1 Vortrag bank: shared Redemittel by phase plus the topic list. */
 data class GoetheSprechen1VortragBank(val redemittel: Map<String, List<String>>, val topics: List<GoetheSprechen1Vortrag>)
@@ -352,7 +354,8 @@ object GoetheMockLoader {
                 require(points.isNotEmpty() && ideas.isNotEmpty()) { "no points/ideas" }
                 GoetheSprechen1Vortrag(
                     id, o.getString("topicDe"), o.optString("task"), o.optString("format"),
-                    o.optInt("prep_min", 15), o.getString("stimulus"), points, ideas, o.optString("authorship")
+                    o.optInt("prep_min", 15), o.getString("stimulus"), points, ideas, o.optString("authorship"),
+                    o.optString("modelVortragDe").takeIf { it.isNotBlank() }
                 )
             }.onFailure { runCatching { Log.w(TAG, "Skipping Sprechen-1 Vortrag topic $i: ${it.message}") } }.getOrNull()
         }

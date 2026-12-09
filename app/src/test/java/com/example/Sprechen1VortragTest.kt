@@ -24,6 +24,16 @@ class Sprechen1VortragTest {
         }
     }
 
+    @Test fun threeTopicsCarryModelVortraege() {
+        val withModel = bank.topics.filter { !it.modelVortragDe.isNullOrBlank() }
+        assertEquals(3, withModel.size)
+        withModel.forEach { t ->
+            val words = t.modelVortragDe!!.split(Regex("\s+")).filter { w -> w.isNotBlank() }.size
+            assertTrue("model of ${'$'}{t.id} too short: ${'$'}words", words >= 150)
+            assertTrue("model of ${'$'}{t.id} has emdash", !t.modelVortragDe.contains('\u2014'))
+        }
+    }
+
     @Test fun redemittelCoverAllVortragPhases() {
         listOf("einleitung", "ueberleitung", "abwaegen", "schluss").forEach { phase ->
             assertTrue(phase, bank.redemittel[phase]?.isNotEmpty() == true)
