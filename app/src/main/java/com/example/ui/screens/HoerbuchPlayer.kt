@@ -17,6 +17,14 @@ internal class HoerbuchPlayer(
     private val onError: () -> Unit = {}
 ) {
     private var mp: MediaPlayer? = null
+
+    init {
+        // 8 Dec 2026 (Verlauf): playback time feeds the weekly listening minutes. Counts only while the clip really runs.
+        runCatching { com.example.domain.engine.ListeningTime.attach(context.applicationContext.filesDir) }
+    }
+
+    private fun counting(playing: Boolean) = com.example.domain.engine.ListeningTime.setPlaying("hoerbuch", playing)
+
     var speed: Float = 1f
         private set
 
@@ -33,10 +41,11 @@ internal class HoerbuchPlayer(
             context.assets.openFd(assetPath).use { fd ->
                 created = MediaPlayer().apply {
                     setDataSource(fd.fileDescriptor, fd.startOffset, fd.length)
-                    setOnCompletionListener { segmentEndMs = -1L; onCompleted() }
+                    setOnCompletionListener { segmentEndMs = -1L; counting(false); onCompleted() }
                     setOnErrorListener { player, _, _ ->
                         runCatching { player.release() }
                         if (mp === player) mp = null
+                        counting(false)
                         onError()
                         true
                     }
@@ -60,11 +69,12 @@ internal class HoerbuchPlayer(
 
     fun play(): Boolean {
         val p = mp ?: return false
-        return runCatching { p.start(); applySpeed(); true }.getOrDefault(false)
+        return runCatching { p.start(); applySpeed(); counting(true); true }.getOrDefault(false)
     }
 
     fun pause() {
         runCatching { mp?.takeIf { it.isPlaying }?.pause() }
+        counting(false)
     }
 
     fun seekTo(ms: Long) {
@@ -105,6 +115,7 @@ internal class HoerbuchPlayer(
     }
 
     fun release() {
+        counting(false)
         runCatching { mp?.release() }
         mp = null
         segmentEndMs = -1L

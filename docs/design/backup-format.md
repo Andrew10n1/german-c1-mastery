@@ -48,6 +48,7 @@ Source of truth: `MainViewModel.deleteAllLearnerData`, `DiagnosticDao.deleteAllL
 | `cacheDir/gemini_studio_wav`, `rss_feeds`, `learning_resource_feeds` | Caches. |
 | `filesDir/content-drops`, `cacheDir/content-drops` | Installed content packs, reproducible. |
 | `filesDir/diagnostics` | Funnel/diagnostic telemetry, not learning progress. |
+| `filesDir/progress` (8 Dec 2026, Verlauf) | Append-only listening seconds per day and the placement-estimate history behind the Fortschritt charts. Wiped by "Alle Lerndaten löschen". Not in the backup because a new `FILE_DIRS` entry makes `validateComplete` reject every existing snapshot ("Dateien fehlen") until a schemaVersion bump and a tolerant read exist; owner decision. Retention is computed from `fsrs/`, which is backed up. |
 
 Import leaves all of these untouched. `learning_observations.recordingUri` can therefore point at audio
 that does not exist on the new phone; that field was already allowed to dangle after a recording is deleted.
