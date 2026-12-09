@@ -10,6 +10,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import com.example.audio.feedsExercises
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
@@ -89,7 +90,8 @@ fun ArticleWordsSection(
 internal fun podcastTranscriptExtras(
     onLookup: (word: String, sentence: String) -> Unit
 ): @Composable (com.example.audio.PublishedTranscript) -> Unit = { t ->
-    Column(verticalArrangement = Arrangement.spacedBy(20.dp)) {
+    // Second guard (the player card already withholds this slot): machine transcripts never feed exercises/words.
+    if (t.feedsExercises()) Column(verticalArrangement = Arrangement.spacedBy(20.dp)) {
         podcastTranscriptExercises(t)
         ArticleWordsSection(
             paragraphs = listOf(t.cues.joinToString(" ") { it.text.trim() }),

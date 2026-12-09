@@ -90,6 +90,7 @@ import com.example.audio.PodcastRssClient
 import com.example.audio.PublishedTranscript
 import com.example.audio.PublishedTranscriptCue
 import com.example.audio.WhisperRecognizer
+import com.example.audio.feedsExercises
 import com.example.data.resource.ConnectivityMonitor
 import com.example.data.settings.PodcastMomentPrefs
 import com.example.data.settings.PodcastPlaybackPrefs
@@ -1421,7 +1422,7 @@ fun PodcastPlayerCard(
         // 8 Dec 2026: host content under a loaded publisher transcript (e.g. rule-made exercises from the episode's own text).
         // Not for local KI transcripts: recognition errors must not become exercise answers.
         (transcriptState as? TranscriptUi.Ready)?.transcript
-            ?.takeIf { showTranscript && it.provenance != "AI_GENERATED" }
+            ?.takeIf { showTranscript && it.feedsExercises() }
             ?.let { transcriptExtras?.invoke(it) }
 
         if (showWorkflowControls) {

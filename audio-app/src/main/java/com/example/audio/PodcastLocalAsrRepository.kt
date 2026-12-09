@@ -9,8 +9,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.withContext
-import org.json.JSONArray
-import org.json.JSONObject
 import java.io.File
 import java.security.MessageDigest
 
@@ -19,6 +17,8 @@ class PodcastLocalAsrRepository(context: Context) {
     private val app = context.applicationContext
     private val root = File(app.filesDir, "podcast-local-asr").apply { mkdirs() }
     private val model get() = File(root, "small-q5_1.bin")
+    private val cache = TranscriptCache(root, ENGINE_VERSION)
+    private val progress = TranscriptProgressStore(root, ENGINE_VERSION)
     private val maxAudioBytes get() = (root.usableSpace - 100_000_000L).coerceAtLeast(0)
     val status = current.asStateFlow()
     val modelReady: Boolean get() = model.isFile && File(root, "model.sha256").readTextOrNull() == MODEL_SHA256
@@ -38,13 +38,11 @@ class PodcastLocalAsrRepository(context: Context) {
         const val MODEL_DOWNLOAD_BYTES = 190_000_000L
         const val MODEL_LABEL_DE = "Whisper Small (mehrsprachig, Q5_1), ca. 190 MB Download"
         const val NOTICE_DE = "KI-generiertes Transkript (Whisper Small, lokal auf diesem Gerät). Kann Wörter, Namen oder Dialekt falsch verstehen. Nicht vom Anbieter geprüft."
-        private const val MAX_TRANSCRIPT_CACHE_BYTES = 10_000_000L
         private const val MODEL_URL = "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small-q5_1.bin"
         private const val MODEL_SHA256 = "ae85e4a935d7a567bd102fe55afc16bb595bdb618e11b2fc7591bc08120411bb"
         private val job = Mutex()
         private val current = MutableStateFlow(LocalAsrStatus("IDLE"))
-        fun cacheKey(audioUrl: String): String = digest("$ENGINE_VERSION\n$audioUrl".toByteArray())
-        private fun digest(bytes: ByteArray) = MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
+        fun cacheKey(audioUrl: String): String = TranscriptCache.keyFor(ENGINE_VERSION, audioUrl)
     }
 
     /** Only a separate user-confirmed model-download action should invoke this. No cellular auto-download. */
@@ -79,20 +77,29 @@ class PodcastLocalAsrRepository(context: Context) {
         return cached(episode)?.let { Result.success(it) } ?: publisher
     }
 
-    fun cached(episode: PodcastEpisodeItem): PublishedTranscript? = runCatching {
-        val file = File(root, "${cacheKey(episode.audioUrl)}.json")
-        require(file.length() in 1L..MAX_TRANSCRIPT_CACHE_BYTES)
-        val json = JSONObject(file.readText())
-        require(json.getString("engine") == ENGINE_VERSION && json.getString("audioUrl") == episode.audioUrl)
-        val values = json.getJSONArray("cues")
-        val cues = (0 until values.length()).map { i -> values.getJSONObject(i).let {
-            PublishedTranscriptCue(it.getString("text"), it.getLong("startMs"), it.getLong("endMs"))
-        } }
-        require(cues.isNotEmpty() && cues.all { it.text.isNotBlank() && requireNotNull(it.startMs) >= 0 && requireNotNull(it.endMs) > requireNotNull(it.startMs) })
-        PublishedTranscript(episode.sourceUrl ?: episode.audioUrl, cues, "AI_GENERATED", NOTICE_DE)
-    }.getOrNull()
+    /** A finished machine transcript from this device (LRU-touched), always labelled AI_GENERATED. */
+    fun cached(episode: PodcastEpisodeItem): PublishedTranscript? =
+        cache.get(episode.audioUrl)?.let { PublishedTranscript(episode.sourceUrl ?: episode.audioUrl, it, "AI_GENERATED", NOTICE_DE) }
 
-    /** Generate only after publisher transcript lookup fails; model installation requires separate user consent. */
+    /** Fraction (0..1) of an interrupted transcription that is already done and will be resumed, else null. */
+    fun resumableFraction(audioUrl: String): Float? = progress.load(audioUrl)?.fraction?.takeIf { it > 0f }
+
+    /** Throws away interrupted work (partial text and the downloaded audio) for [audioUrl]. */
+    fun discardPartial(audioUrl: String) {
+        progress.clear(audioUrl)
+        audioFile(audioUrl).delete(); audioDoneMarker(audioUrl).delete()
+    }
+
+    private fun audioFile(audioUrl: String) = File(root, "${cacheKey(audioUrl)}.audio")
+    private fun audioDoneMarker(audioUrl: String) = File(root, "${cacheKey(audioUrl)}.audio.done")
+
+    /**
+     * Generate only after publisher transcript lookup fails; model installation requires separate user consent.
+     * Resumable (8 Dec 2026): the audio download continues with Range requests, and the text produced so far is
+     * saved after every ~2 minute chunk, so a restart picks up at the next unfinished chunk. Interrupted work
+     * (audio + partial text) is kept until the transcript is finished or [discardPartial] is called; only
+     * one episode's leftovers are ever kept.
+     */
     suspend fun createLocalTranscript(episode: PodcastEpisodeItem): Result<PublishedTranscript> = exclusive("PUBLISHER_CHECK", episode.audioUrl) {
         val published = PodcastTranscriptRepository.load(episode)
         if (published.isSuccess) return@exclusive published.getOrThrow()
@@ -101,50 +108,53 @@ class PodcastLocalAsrRepository(context: Context) {
         require(modelReady) { "Bitte zuerst das ca. 190 MB große Whisper-Small-Modell ausdrücklich herunterladen" }
         require(root.usableSpace >= 100_000_000L) { "Mindestens 100 MB freier Speicher nötig" }
         require(maxAudioBytes > 0) { "Nicht genug freier Speicher für den Audio-Download" }
-        val audio = File(root, "foreground-audio.download")
+        val url = episode.audioUrl
+        progress.clearAllExcept(url)
+        root.listFiles { f -> (f.name.endsWith(".audio") || f.name.endsWith(".audio.done")) && !f.name.startsWith(cacheKey(url)) }
+            ?.forEach { it.delete() }
+        val audio = audioFile(url)
         val recognizer = WhisperRecognizer(app, model)
+        var finished = false
         try {
-            current.value = LocalAsrStatus("AUDIO_DOWNLOAD", episode.audioUrl)
-            PublicLearningSourceFetch.download(episode.audioUrl, audio, maxAudioBytes, Long.MAX_VALUE)
-            current.value = LocalAsrStatus("DECODING", episode.audioUrl)
+            if (!audioDoneMarker(url).isFile) {
+                current.value = LocalAsrStatus("AUDIO_DOWNLOAD", url)
+                PublicLearningSourceFetch.downloadResumable(url, audio, maxAudioBytes, Long.MAX_VALUE)
+                audioDoneMarker(url).writeText("1")
+            }
+            current.value = LocalAsrStatus("DECODING", url)
             require(recognizer.initialize()) { "Modell nicht ladbar oder Spracherkennung bereits belegt" }
-            val segments = mutableListOf<TranscriptionSegment>()
-            var recognizedText = false
-            current.value = LocalAsrStatus("TRANSCRIBING", episode.audioUrl, progress = 0f)
+            val resume = progress.load(url)
+            val cues = resume?.cues.orEmpty().toMutableList()
+            val resumeSamples = resume?.doneSamples ?: 0L
+            var recognizedText = cues.isNotEmpty()
+            current.value = LocalAsrStatus("TRANSCRIBING", url, progress = resume?.fraction ?: 0f)
             val decodedDurationMs = PodcastPcmDecoder.decodeChunks(audio) { chunk, totalDurationMs ->
                 val chunkEndSample = chunk.startSample + chunk.samples.size
-                val progress = (chunkEndSample * 1_000.0 / 16_000.0 / totalDurationMs)
+                if (chunkEndSample <= resumeSamples) return@decodeChunks
+                val fraction = (chunkEndSample * 1_000.0 / 16_000.0 / totalDurationMs)
                     .toFloat()
                     .coerceIn(0f, 1f)
                 val result = recognizer.transcribe(chunk.samples, timeoutMs = 300_000)
                 require(result.isSuccess) { result.error ?: "Whisper-Transkription fehlgeschlagen" }
                 recognizedText = recognizedText || result.text.isNotBlank()
-                segments += offsetTranscriptionSegments(result.segments, chunk.startSample)
-                current.value = LocalAsrStatus("TRANSCRIBING", episode.audioUrl, progress = progress)
+                offsetTranscriptionSegments(result.segments, chunk.startSample).forEach {
+                    require(it.start.isFinite() && it.end.isFinite() && it.start >= 0 && it.end > it.start)
+                    if (it.text.isNotBlank()) cues += PublishedTranscriptCue(it.text.trim(), (it.start * 1000).toLong(), (it.end * 1000).toLong())
+                }
+                progress.save(url, TranscriptPartial(chunkEndSample, fraction, cues.toList()))
+                current.value = LocalAsrStatus("TRANSCRIBING", url, progress = fraction)
             }
             require(recognizedText) { "Kein verständlicher Text erkannt" }
-            val durationSeconds = decodedDurationMs / 1_000.0
-            val cues = segments.map {
-                require(
-                    it.start.isFinite() && it.end.isFinite() &&
-                        it.start >= 0 && it.end > it.start && it.end <= durationSeconds + 1
-                )
-                PublishedTranscriptCue(it.text.trim(), (it.start * 1000).toLong(), (it.end * 1000).toLong())
-            }.filter { it.text.isNotBlank() }
-            require(cues.isNotEmpty()) { "Keine zeitlich zugeordneten Textabschnitte erkannt" }
-            val transcript = PublishedTranscript(episode.sourceUrl ?: episode.audioUrl, cues, "AI_GENERATED", NOTICE_DE)
-            val json = JSONObject().put("engine", ENGINE_VERSION).put("audioUrl", episode.audioUrl).put("cues", JSONArray().apply {
-                cues.forEach { put(JSONObject().put("text", it.text).put("startMs", it.startMs).put("endMs", it.endMs)) }
-            })
-            val temp = File(root, "transcript.tmp")
-            temp.writeText(json.toString())
-            require(
-                temp.length() <= MAX_TRANSCRIPT_CACHE_BYTES &&
-                    temp.renameTo(File(root, "${cacheKey(episode.audioUrl)}.json"))
-            ) { "Das hat gerade nicht geklappt. Versuch es gleich nochmal." }
-            root.listFiles()?.filter { it.extension == "json" }?.sortedByDescending { it.lastModified() }?.drop(20)?.forEach { it.delete() }
-            transcript
-        } finally { recognizer.release(); audio.delete(); File(root, "transcript.tmp").delete() }
+            val durationMs = decodedDurationMs + 1_000L
+            require(cues.isNotEmpty() && cues.all { requireNotNull(it.endMs) <= durationMs }) { "Keine zeitlich zugeordneten Textabschnitte erkannt" }
+            require(cache.put(url, cues)) { "Das hat gerade nicht geklappt. Versuch es gleich nochmal." }
+            finished = true
+            PublishedTranscript(episode.sourceUrl ?: url, cues, "AI_GENERATED", NOTICE_DE)
+        } finally {
+            recognizer.release()
+            // Interrupted (cancel, constraint loss, error): keep audio + partial text for the next try.
+            if (finished) discardPartial(url)
+        }
     }
 
     private fun requireCapacity() {

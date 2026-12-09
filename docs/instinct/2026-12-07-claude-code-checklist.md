@@ -225,3 +225,15 @@ Unverified, with what would verify each:
 6. Layout of four weighted tertiary buttons on a 360 dp screen ("Zu schwer" may wrap); feedback row on the dark Originaltexte surface (contentColor White).
 7. `ArticleExercisesSection.kt` is likely also edited by the `claude/exercise-types` branch: expect a small merge conflict at the `exercises` remember block and above the "Weiter" button.
 8. Whether the nudge is statistically sensible (one tap = one extra answer) is a prior, not fitted; the calibration needs 15 answers before any hint shows.
+
+## 8 Dec 2026: Whisper transcript cache + "Transkript vorbereiten" (branch `claude/whisper-transcript-cache`), UNVERIFIED list
+1. Nothing here was run on a device or emulator. On-device Whisper (native lib), a real 190 MB model download, a real episode download and a real resume after a killed worker are all unverified.
+2. `TranscriptCache` (audio-app) replaces the inline "newest 20 files" eviction: same file names and JSON format (existing caches stay valid), 20 MB total / 10 MB per entry, LRU by file timestamp (touched on read).
+3. Resume: audio is downloaded with the existing Range-resumable fetch to `<key>.audio` (+ `.audio.done` marker); text is saved to `<key>.partial` after every 120 s chunk; a restart skips finished chunks. Only one episode's leftovers are kept. Unverified: resume across a real process kill; a 416 on a finished-but-unmarked audio file restarts that download.
+4. `PodcastTranscriptWorker` (WorkManager, unique per episode, KEEP) is enqueued only from the "Transkript vorbereiten" tap. Constraints: UNMETERED (default on) or CONNECTED, optional charging, storage not low. It is NOT a foreground service: WorkManager's ~10 min job limit will stop long runs; they resume from the last chunk via retry. A foreground service/notification would make long episodes smoother (needs manifest permissions, not added).
+5. The worker also installs the Whisper model when missing. The card states the 190 MB cost before the tap, the tap is the consent; the player card's own confirm dialog (foreground path "Transkript erzeugen (KI, lokal)") is unchanged and still works.
+6. Foreground and background paths share one process-wide mutex; if both are started the second reports "läuft bereits" (worker retries later).
+7. Honest label unchanged: cached text is rebuilt as provenance AI_GENERATED with `NOTICE_DE`. Rule that machine transcripts never feed exercises/questions: gate in the player card (now `PublishedTranscript.feedsExercises()`), plus second guards in `podcastTranscriptExtras` and `podcastTranscriptExercises`.
+8. `rc_walk.py` not run; no existing tag or string was changed. New tags: `podcast_transcript_prepare`, `_prepare_status`, `_prepare_progress`, `_prepare_cancel`, `podcast_transcript_wifi_only`, `podcast_transcript_charging_only`.
+9. The prepare block is only on the Podcasts detail card (`TranscriptActionCard`), not in the Entdecken sheets.
+10. On finishing while the card is watched, the transcript opens from the cache; a stale SUCCEEDED from an earlier session never auto-opens (that would trigger the player's auto-start).

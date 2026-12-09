@@ -22,6 +22,7 @@ import com.example.domain.engine.TextLevelEstimator
 import androidx.compose.ui.graphics.Color
 import com.example.ui.ds.AppButton
 import com.example.ui.ds.AppButtonStyle
+import com.example.audio.feedsExercises
 import org.json.JSONObject
 
 /** Word-frequency ranks from the bundled list, parsed once per process and cached. */
@@ -145,6 +146,8 @@ fun ArticleExercisesSection(
  * transcript slot. The player never offers this slot for a local KI transcript.
  */
 internal val podcastTranscriptExercises: @Composable (com.example.audio.PublishedTranscript) -> Unit = { t ->
+  // Machine (Whisper) transcripts never feed the extractor or the question generator.
+  if (t.feedsExercises()) {
     // 8 Dec 2026: model-drafted questions, explicit tap, labelled "modellgeschätzt" (owner rule 1).
     TranscriptQuestionsSection(transcriptText = t.text, seedKey = "transcript:" + t.sourceUrl)
     ArticleExercisesSection(
@@ -154,4 +157,5 @@ internal val podcastTranscriptExercises: @Composable (com.example.audio.Publishe
         title = "Übungen aus dieser Folge",
         sourceNote = "Originalsätze aus dem Transkript des Anbieters."
     )
+  }
 }
