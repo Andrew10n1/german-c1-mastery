@@ -27,8 +27,20 @@ data class SavedWordReviewItem(
     val nextReviewAt: Long?
 )
 
+/** Saved word plus the FSRS facts the readers need for known-word highlighting (null when never scheduled). */
+data class SavedWordKnowledgeRow(
+    val word: String,
+    val lemma: String,
+    val stabilityDays: Float?,
+    val repetitions: Int?,
+    val lapses: Int?
+)
+
 @Dao
 interface SavedVocabularyDao {
+    @Query("SELECT w.word AS word, w.lemma AS lemma, s.stabilityDays AS stabilityDays, s.repetitions AS repetitions, s.lapses AS lapses FROM saved_word_senses w LEFT JOIN srs_card_state s ON s.cardId = w.id")
+    fun observeKnowledgeRows(): Flow<List<SavedWordKnowledgeRow>>
+
     @Query("SELECT w.*, s.nextReviewAt FROM saved_word_senses w LEFT JOIN srs_card_state s ON s.cardId = w.id ORDER BY COALESCE(s.nextReviewAt, 0), w.createdAt")
     fun observeWords(): Flow<List<SavedWordReviewItem>>
 

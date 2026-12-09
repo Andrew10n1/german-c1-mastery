@@ -280,6 +280,7 @@ private fun MeineQuelleReaderView(
     var sizeIndex by rememberSaveable { mutableIntStateOf(ReadingState.sizeIndex(ctx)) }
     val paragraphs = remember(source.id) { MySourceText.paragraphs(source.text) }
     val listState = rememberLazyListState()
+    val known = rememberKnownWordsState(paragraphs)
     val progress by remember(listState) {
         derivedStateOf {
             val li = listState.layoutInfo
@@ -323,6 +324,7 @@ private fun MeineQuelleReaderView(
                     ) { Text("A+", style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 19.sp), color = Color.White) }
                 }
                 TextLevelLabel(source.text, color = Color.White.copy(alpha = 0.6f), modifier = Modifier.padding(top = 6.dp))
+                KnownWordsBar(known, "meine_quellen")
                 if (source.truncated) {
                     Text(
                         "Der Text wurde nach ${MySourceText.MAX_CHARS} Zeichen gekürzt.",
@@ -337,6 +339,7 @@ private fun MeineQuelleReaderView(
                 TappableGermanText(
                     text = paragraphs[i],
                     onWordTapped = { word, sentence -> onWordTapped(word, sentence, source.title) },
+                    unknownRanges = known.unknownRanges(i),
                     modifier = Modifier.fillMaxWidth().testTag("meine_quellen_paragraph_$i"),
                     style = daylightReading(ReaderTypography.paragraphSizeSp(i, ReadingState.SIZES_SP[sizeIndex]).sp),
                     color = Color.White.copy(alpha = if (i == 0) 0.97f else 0.9f)
