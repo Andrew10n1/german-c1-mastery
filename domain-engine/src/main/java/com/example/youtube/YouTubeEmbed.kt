@@ -36,7 +36,7 @@ object YouTubeEmbed {
 
     /** What the IFrame API's onError code means for the learner. */
     enum class PlayerError(val reasonDe: String) {
-        EMBEDDING_DISABLED("Der Kanal erlaubt dieses Video nicht in fremden Apps."),
+        EMBEDDING_DISABLED("Der Kanal erlaubt dieses Video nicht in fremden Apps, oder YouTube verlangt hier eine Anmeldung."),
         UNAVAILABLE("Das Video ist nicht mehr verfügbar."),
         PLAYER_FAILED("Der YouTube-Player meldet einen Fehler.");
 

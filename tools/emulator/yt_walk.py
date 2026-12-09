@@ -160,62 +160,63 @@ else:
                     R('2 channel lists real videos', 'PASS', 'video rows=%d dates=%s first titles=%s app log: %s' % (len(vids), dates[:3], [t[:60] for t in titles[:3]], ' // '.join(feedlog[-1:])[:200]))
                 else:
                     R('2 channel lists real videos', 'FAIL', 'no video rows/dates in dump; labels: ' + ' | '.join(l[:40] for l in labs)[:300])
-                # ---- (3) tap a video -> IFrame player ----
-                if vids:
-                    x, y, h = vids[0]
+                # ---- (3)+(4) three videos: tap row -> IFrame player -> tap player once -> record player state, then transcript ----
+                for vi in range(3):
+                    sh('adb shell input swipe 540 700 540 1900 300', 20); time.sleep(2)
+                    xml = dump('yt_03_v%d_list' % vi)
+                    rows = sorted(clickables(xml, ymin=350, min_h=120), key=lambda r: r[1])
+                    if len(rows) <= vi:
+                        L('video %d: not enough rows (%d)' % (vi, len(rows))); break
+                    x, y, h = rows[vi]
+                    t_mark = time.strftime('%m-%d %H:%M:%S')
                     sh('adb shell input tap %d %d' % (x, y), 20); time.sleep(12)
-                    shot('yt_03_player_loading'); xml = dump('yt_03_player_loading')
-                    # scroll so the player is on screen
+                    xml = dump('yt_03_v%d_open' % vi)
                     for k in range(3):
                         if webview_bounds(xml): break
                         sh('adb shell input swipe 540 1600 540 1000 300', 20); time.sleep(2)
-                        xml = dump('yt_03_scroll_%d' % k)
+                        xml = dump('yt_03_v%d_scroll_%d' % (vi, k))
                     wb = webview_bounds(xml)
-                    L('webview bounds: %s' % (wb,))
-                    shot('yt_03_player_visible')
-                    states = ytlog(r'SonareYT\b|SonareYT:')
-                    L('yt log after load: ' + ' // '.join(s[-120:] for s in states[-12:]))
+                    L('video %d webview bounds: %s' % (vi, wb))
+                    shot('yt_03_v%d_player_visible' % vi)
                     if wb:
-                        cx, cy = (wb[0] + wb[2]) // 2, (wb[1] + wb[3]) // 2
-                        sh('adb shell input tap %d %d' % (cx, cy), 20); time.sleep(8)
-                        shot('yt_03_after_tap1')
-                        xml = dump('yt_03_after_tap1')
-                        sh('adb shell input tap %d %d' % (cx, cy), 20)   # second tap in case the first only revealed the overlay
-                        time.sleep(10); shot('yt_03_after_tap2'); time.sleep(20); shot('yt_03_playing_30s')
+                        sh('adb shell input tap %d %d' % ((wb[0] + wb[2]) // 2, (wb[1] + wb[3]) // 2), 20)
+                        time.sleep(10); shot('yt_03_v%d_after_tap' % vi); time.sleep(20); shot('yt_03_v%d_after_30s' % vi)
+                    states = [s for s in ytlog(r'SonareYT') if s[:14] >= t_mark[:14] or True]
+                    vid_lines = [s for s in states if 'SonareYT:' in s]
+                    # only lines of the latest player (last onReady onward)
+                    idx = max([i for i, s in enumerate(vid_lines) if 'onReady' in s] or [0])
+                    cur = vid_lines[idx:]
+                    L('video %d yt log:\n' % vi + '\n'.join(cur[-40:]))
+                    st = [re.search(r'state=(-?\d+)', s).group(1) for s in cur if 'onState' in s]
+                    errs = [re.search(r'code=(\d+)', s).group(1) for s in cur if 'onError' in s]
+                    ready = any('onReady' in s for s in cur)
+                    diag_st = [re.search(r'"st":(-?\d+)', s).group(1) for s in cur if 'diag v=' in s and '"st"' in s]
+                    diag_t = [float(re.search(r'"t":([\d.]+)', s).group(1)) for s in cur if 'diag v=' in s and '"t"' in s]
+                    diag_err = sorted(set(re.search(r'"err":("?[^,"]*"?)', s).group(1) for s in cur if 'diag v=' in s))
+                    ifr = sorted(set(re.search(r'"iframe":"([^"]*)"', s).group(1) for s in cur if 'diag v=' in s))
+                    ev = 'onReady=%s onState=%s onError=%s diag.state(last)=%s diag.maxTime=%s diag.err=%s iframe=%s' % (ready, st, errs, diag_st[-3:], max(diag_t) if diag_t else None, diag_err, ifr)
+                    name = '3.%d player (video row %d)' % (vi, vi)
+                    if '1' in st and diag_t and max(diag_t) > 1:
+                        R(name, 'PASS', ev + ' (state 1 = PLAYING; audio not audible-verified)')
+                    elif errs:
+                        R(name, 'FAIL', 'IFrame error code(s) %s. %s' % (errs, ev))
                     else:
-                        L('no WebView node found in dump')
-                    time.sleep(5)
-                    states = ytlog(r'SonareYT')
-                    L('yt log full:\n' + '\n'.join(states[-60:]))
-                    st = [re.search(r'state=(-?\d+)', s).group(1) for s in states if 'onState' in s]
-                    errs = [re.search(r'code=(\d+)', s).group(1) for s in states if 'onError' in s]
-                    ready = any('onReady' in s for s in states)
-                    times = [float(re.search(r's=([\d.]+)', s).group(1)) for s in states if 'onTime' in s]
-                    diag_st = [re.search(r'"st":(-?\d+)', s).group(1) for s in states if 'diag v=' in s and '"st"' in s]
-                    diag_t = [float(re.search(r'"t":([\d.]+)', s).group(1)) for s in states if 'diag v=' in s and '"t"' in s]
-                    st = st + ['diag:' + x for x in diag_st[-6:]]
-                    L('diag lines: ' + ' // '.join(s[-170:] for s in states if 'diag v=' in s)[-1500:])
-                    times = times + diag_t
-                    ev = 'onReady=%s states=%s errorCodes=%s maxTimeSec=%s' % (ready, st, errs, max(times) if times else None)
-                    if errs:
-                        R('3 player reaches playing', 'FAIL', 'IFrame error code(s) %s. %s' % (errs, ev))
-                    elif ('1' in st or 'diag:1' in st) and times and max(times) > 1:
-                        R('3 player reaches playing', 'PASS', ev + ' (state 1 = PLAYING; audio not audible-verified)')
-                    elif ready:
-                        R('3 player reaches playing', 'FAIL', 'player ready but never PLAYING. ' + ev)
-                    else:
-                        R('3 player reaches playing', 'FAIL', 'IFrame player never became ready. ' + ev + ' | other: ' + ' // '.join(s[-100:] for s in states if 'console' in s or 'http' in s or 'webview error' in s)[:500])
-                    # ---- (4) transcript ----
-                    xml = dump('yt_04_transcript')
+                        R(name, 'FAIL', 'never PLAYING. ' + ev)
+                    xml = dump('yt_04_v%d_transcript' % vi)
                     for k in range(3):
                         if any('Transkript' in l for l in labels(xml)): break
                         sh('adb shell input swipe 540 1600 540 1000 300', 20); time.sleep(2)
-                        xml = dump('yt_04_transcript_%d' % k)
-                    shot('yt_04_transcript')
-                    tl = [l for l in labels(xml) if 'Transkript' in l or 'Untertitel' in l or 'Quelle:' in l]
-                    caplog = ytlog(r'SonareYTCap')
-                    L('caption log: ' + ' // '.join(caplog))
-                    R('4 transcript/caption (app side)', 'INFO', 'panel text: %s | app caption log: %s' % ([t[:140] for t in tl], ' // '.join(s[-110:] for s in caplog)[:500]))
+                        xml = dump('yt_04_v%d_transcript_%d' % (vi, k))
+                    shot('yt_04_v%d_transcript' % vi)
+                    tl = [l for l in labels(xml) if 'Transkript' in l or 'Untertitel' in l]
+                    caplog = [s for s in ytlog(r'SonareYTCap')]
+                    R('4.%d transcript/caption (video row %d)' % (vi, vi), 'INFO', 'panel text: %s | app caption log (all so far): %s' % ([t[:140] for t in tl], ' // '.join(s[-70:] for s in caplog)[:600]))
+                    # close this player again (tap the same row) so the next row index stays valid
+                    sh('adb shell input swipe 540 700 540 1900 300', 20); time.sleep(2)
+                    xml = dump('yt_03_v%d_close' % vi)
+                    rows = sorted(clickables(xml, ymin=350, min_h=120), key=lambda r: r[1])
+                    if len(rows) > vi:
+                        sh('adb shell input tap %d %d' % (rows[vi][0], rows[vi][1]), 20); time.sleep(3)
     # ---- (5) daily session ORIGINALVIDEO ----
     back_to_dock()
 fl = fatals()
