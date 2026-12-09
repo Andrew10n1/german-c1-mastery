@@ -46,7 +46,8 @@ class Sprechen1VortragDeviceTest {
             composeRule.onAllNodesWithTag("s1v_list").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNode(
-            hasAnyDescendant(hasText("Ehrenamtliche Arbeit")) and hasClickAction()
+            hasAnyDescendant(hasText("Ehrenamtliche Arbeit")) and hasClickAction(),
+            useUnmergedTree = true
         ).performClick()
         composeRule.waitUntil(timeoutMillis = 30_000) {
             composeRule.onAllNodesWithTag("s1v_stimulus").fetchSemanticsNodes().isNotEmpty()
