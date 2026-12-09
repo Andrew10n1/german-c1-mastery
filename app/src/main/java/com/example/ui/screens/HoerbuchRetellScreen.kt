@@ -246,7 +246,7 @@ fun HoerbuchRetellScreen(
                                 kind = SpeakingFeedbackKind.RETELL, report = align,
                                 nextStepDe = WordAlignment.nextStepRetell(align, delivery.lengthCheck),
                                 target = original, spoken = retell, attemptKey = "retell-${clip.id}-${retell.hashCode()}",
-                                unclearIsAcoustic = false
+                                unclearIsAcoustic = false, delivery = delivery
                             )
                             ImmersiveButton(
                                 if (showOriginal) "Original ausblenden" else "Original lesen", { showOriginal = !showOriginal },

@@ -26,6 +26,10 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.ai.AiOrchestrator
 import com.example.ai.AiTask
 import com.example.ai.GeminiApiKeyStore
+import com.example.domain.engine.ListeningTime
+import com.example.domain.engine.RetellDelivery
+import com.example.domain.engine.SpeakingAttemptStore
+import com.example.domain.engine.SpeakingProgress
 import com.example.domain.engine.WordAlignment
 import com.example.domain.errorjournal.MistakeCategory
 import com.example.domain.errorjournal.MistakeSkill
@@ -139,8 +143,11 @@ internal fun SpeakingFeedbackSection(
     spoken: String,
     attemptKey: String,
     unclearIsAcoustic: Boolean,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    /** Retell only: measured delivery, so the attempt can enter "Sprechen im Verlauf". */
+    delivery: RetellDelivery.Result? = null
 ) {
+    val appContext = androidx.compose.ui.platform.LocalContext.current.applicationContext
     val activity = androidx.activity.compose.LocalActivity.current as? ComponentActivity
     // Same activity-scoped instance MainActivity uses (as in TranscriptQuestionsSection); null in isolated previews.
     val vm: MainViewModel? = activity?.let { viewModel(viewModelStoreOwner = it) }
@@ -149,6 +156,19 @@ internal fun SpeakingFeedbackSection(
     LaunchedEffect(attemptKey) {
         SpeakingFeedbackLogic.journalPlan(kind, report).forEach {
             vm?.journalMistake(it.category, MistakeSkill.SPEAKING, it.wrong, it.correct, "${kind.labelDe}: ${target.trim().take(160)}")
+        }
+    }
+    // 9 Dec 2026 (Sprechen im Verlauf): one append-only measured record per attempt; deduplicated by attemptKey.
+    LaunchedEffect(attemptKey) {
+        withContext(Dispatchers.IO) {
+            runCatching {
+                val now = System.currentTimeMillis()
+                val attempt = when (kind) {
+                    SpeakingFeedbackKind.SHADOWING -> SpeakingProgress.fromShadowing(now, attemptKey, report)
+                    SpeakingFeedbackKind.RETELL -> delivery?.let { SpeakingProgress.fromRetell(now, attemptKey, report, it, spoken) }
+                }
+                attempt?.let { SpeakingAttemptStore(ListeningTime.progressDir(appContext.filesDir)).append(it) }
+            }
         }
     }
     SpeakingFeedbackCard(
