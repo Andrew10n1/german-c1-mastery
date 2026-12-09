@@ -284,6 +284,24 @@ Unverified, with what would verify each:
 6. Some cloze items accept two answers (rule-made distractors); the screen does not say so (the article card does). Tatoeba Konjunktiv items offer inflected forms of one verb, fine; Wikipedia Funktionsverbgefüge items are verb-only gaps.
 7. A round only records when the learner taps "Fertig" on the result card; leaving mid-round records nothing.
 
+## 9 Dec 2026, branch claude/writing-feedback: "Eigenen Text prüfen" (free writing on the learner's own text)
+
+Entry: Studio > Schreibaufgaben > new tile "Eigenen Text prüfen" (tag `schreiben_own_text`) under the four Textsorten tiles; opens `OwnTextFeedbackScreen`.
+Offline part: `OwnTextFeedback.metrics/observations/weakSpotHints` (words, sentences, variety, repeated 5+ letter words at 4x, connectors from a closed list defined in
+`OwnTextFeedback.CONNECTORS` because `ClauseExerciseGenerators` is not on this base, unmastered Fehler-Journal wrong forms). Gate: 40 words minimum, 6000 chars maximum.
+AI part: on tap only, `AiTask.WRITING_EVALUATION` through `AiOrchestrator` (key and model fallback chain unchanged), prompt id `own_text_feedback-v1`.
+`parse` rejects the whole reply unless all four criteria occur once with a valid estimate and every quote is verbatim (folded) in the learner's text. Mistakes are optional and dropped
+individually (non-verbatim quote, identical correction, correction longer than 2x quote + 40 chars). Cache: `filesDir/own_text_feedback/<sha256>.json`, raw reply, re-validated on load.
+Journal: only after "In Journal übernehmen" (`MistakeSkill.WRITING`).
+
+Unverified, with what would verify each:
+1. Tests: `:app:testDebugUnitTest --tests 'com.example.OwnTextFeedbackTest' --tests 'com.example.ui.screens.OwnTextFeedbackScreenTest' --tests 'com.example.ui.screens.SchreibenAufgabenInteractionTest'` (see report for what actually ran).
+2. Emulator with a real Gemini key: paste a ~100 word German text, "Regeln prüfen", "KI-Einschätzung": does Gemini return quotes that survive the verbatim check, or does strictness produce "keine Einschätzung" too often? Tune prompt, not the validator.
+3. `filesDir/own_text_feedback` is not in the backup scope; it must be excluded in `backup_rules.xml` / `data_extraction_rules.xml` if those are include-only on main (the new directory is simply not included then; confirm).
+4. `rc_walk.py` not run and not changed: the first Schreiben step has one extra tile; the walk only checks the Studio tile subtitle "Textsorten üben".
+5. Early `return` in `SchreibenAufgabenScreen` when the own-text screen is open: state-slot behaviour on toggling back is untested on a device.
+6. German wording of the offline observations and the prompt is not editorially reviewed. Connector list is a hand-made closed list ("da", "doch", "denn" can be non-connectors).
+7. Whole text is sent to Gemini on tap (learner's own key); the note on screen says so only in general terms.
 ## 8 Dec 2026: rule-made exercise kinds (branch `claude/exercise-types`), UNVERIFIED list
 
 Built: `ArticleExerciseKind` {GAP, CONNECTOR, WORD_ORDER, PREPOSITION}; `ArticleExerciseExtractor.extract(paragraphs|text, ranks, kinds, max, seed)` (gapExercises unchanged);

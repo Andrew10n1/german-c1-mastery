@@ -124,6 +124,9 @@ fun SchreibenAufgabenScreen(
     ) { mutableStateListOf<String>() }
     // Leaving a written draft for the next task asks first (UX audit P0-4).
     var confirmNext by remember { mutableStateOf(false) }
+    // "Eigenen Text prüfen" (8 Dec 2026): free writing on the learner's own text, opened from the first step.
+    var ownText by rememberSaveable { mutableStateOf(false) }
+    if (ownText) { OwnTextFeedbackScreen(onBack = { ownText = false }, modifier = modifier); return }
     Box(modifier.fillMaxSize().testTag("schreiben_aufgaben")) {
       ImmersiveBackdrop(ac, decor = HeroDecor.Dots) {
         Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 22.dp, vertical = 14.dp)) {
@@ -150,6 +153,8 @@ fun SchreibenAufgabenScreen(
                             }
                         }
                     }
+                    Spacer(Modifier.height(14.dp))
+                    FormatTile("Eigenen Text prüfen", Icons.Rounded.Edit, "schreiben_own_text") { ownText = true }
                     if (loaded.isEmpty()) {
                         Spacer(Modifier.height(16.dp))
                         Text("Noch keine Aufgaben verfügbar.", style = body, color = Color.White.copy(alpha = 0.92f), modifier = Modifier.testTag("schreiben_empty"))
