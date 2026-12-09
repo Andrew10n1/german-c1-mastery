@@ -181,7 +181,7 @@ else:
                         shot('yt_03_after_tap1')
                         xml = dump('yt_03_after_tap1')
                         sh('adb shell input tap %d %d' % (cx, cy), 20)   # second tap in case the first only revealed the overlay
-                        time.sleep(10); shot('yt_03_after_tap2'); time.sleep(10); shot('yt_03_playing_20s')
+                        time.sleep(10); shot('yt_03_after_tap2'); time.sleep(20); shot('yt_03_playing_30s')
                     else:
                         L('no WebView node found in dump')
                     time.sleep(5)
@@ -191,10 +191,15 @@ else:
                     errs = [re.search(r'code=(\d+)', s).group(1) for s in states if 'onError' in s]
                     ready = any('onReady' in s for s in states)
                     times = [float(re.search(r's=([\d.]+)', s).group(1)) for s in states if 'onTime' in s]
+                    diag_st = [re.search(r'"st":(-?\d+)', s).group(1) for s in states if 'diag v=' in s and '"st"' in s]
+                    diag_t = [float(re.search(r'"t":([\d.]+)', s).group(1)) for s in states if 'diag v=' in s and '"t"' in s]
+                    st = st + ['diag:' + x for x in diag_st[-6:]]
+                    L('diag lines: ' + ' // '.join(s[-170:] for s in states if 'diag v=' in s)[-1500:])
+                    times = times + diag_t
                     ev = 'onReady=%s states=%s errorCodes=%s maxTimeSec=%s' % (ready, st, errs, max(times) if times else None)
                     if errs:
                         R('3 player reaches playing', 'FAIL', 'IFrame error code(s) %s. %s' % (errs, ev))
-                    elif '1' in st and times and max(times) > 1:
+                    elif ('1' in st or 'diag:1' in st) and times and max(times) > 1:
                         R('3 player reaches playing', 'PASS', ev + ' (state 1 = PLAYING; audio not audible-verified)')
                     elif ready:
                         R('3 player reaches playing', 'FAIL', 'player ready but never PLAYING. ' + ev)

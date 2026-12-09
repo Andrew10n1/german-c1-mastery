@@ -63,6 +63,8 @@ function onYouTubeIframeAPIReady(){player=new YT.Player('p',{host:'https://www.y
 playerVars:{playsinline:1,rel:0,fs:0,modestbranding:1,cc_load_policy:0,origin:'$BASE_URL'},
 events:{onReady:function(){SonareYT.onReady();timer=setInterval(function(){try{SonareYT.onTime(player.getCurrentTime())}catch(e){}},250)},
 onStateChange:function(e){SonareYT.onState(e.data)},onError:function(e){SonareYT.onError(e.data)}}})}
+function diag(){try{var f=document.querySelector('iframe');var r=f?f.getBoundingClientRect():null;var vd=player.getVideoData()||{};SonareYT.onDiag(JSON.stringify({st:player.getPlayerState(),dur:player.getDuration(),t:player.getCurrentTime(),buf:player.getVideoLoadedFraction(),vid:vd.video_id,err:vd.errorCode,iframe:f?(Math.round(r.width)+'x'+Math.round(r.height)):'none'}))}catch(e){try{SonareYT.onDiag('diag-exception '+e)}catch(e2){}}}
+setInterval(diag,3000);
 function seekTo(s){if(player)player.seekTo(s,true)}
 function setRate(r){if(player)player.setPlaybackRate(r)}
 </script></body></html>"""

@@ -129,6 +129,7 @@ fun YouTubeLearningPlayer(
                             @JavascriptInterface fun onReady() { android.util.Log.i("SonareYT", "onReady v=$videoId"); main.post { ready = true } }
                             @JavascriptInterface fun onTime(seconds: Double) { if (seconds > 0.0 && (seconds * 4).toLong() % 8L == 0L) android.util.Log.i("SonareYT", "onTime v=$videoId s=$seconds"); main.post { positionMs = (seconds * 1000).toLong() } }
                             @JavascriptInterface fun onState(state: Int) { android.util.Log.i("SonareYT", "onState v=$videoId state=$state") }
+                            @JavascriptInterface fun onDiag(json: String) { android.util.Log.i("SonareYT", "diag v=$videoId $json") }
                             @JavascriptInterface fun onError(code: Int) { android.util.Log.i("SonareYT", "onError v=$videoId code=$code"); main.post { error = YouTubeEmbed.errorFor(code) } }
                         }, "SonareYT")
                         loadDataWithBaseURL(YouTubeEmbed.BASE_URL, YouTubeEmbed.playerHtml(videoId), "text/html", "utf-8", null)
