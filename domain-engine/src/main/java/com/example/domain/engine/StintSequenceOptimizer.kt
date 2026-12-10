@@ -90,6 +90,8 @@ object StintSequenceOptimizer {
         speakingPrompts: List<C1SpeakingPromptSpec> = emptyList(),
         skillGapBonuses: Map<C1SkillDomain, Float> = emptyMap(),
         coachAdjustments: CoachAdjustments = CoachAdjustments(),
+        plannerWeights: PlannerWeights = PlannerWeights.DEFAULT,
+        planObserver: ((Long, Map<C1SkillDomain, SkillFeatures>) -> Unit)? = null,
         lastSessionPillars: Set<C1Pillar> = emptySet(),
         evpmMultipliers: Map<String, Float> = emptyMap(),
         completedDiscussionTopicIds: Set<String> = emptySet(),
@@ -1160,7 +1162,9 @@ object StintSequenceOptimizer {
             skillGapBonuses = skillGapBonuses,
             readingPassages = readingPassages,
             authenticListeningMissions = authenticListeningMissions,
-            stintOffset = stintOffset
+            stintOffset = stintOffset,
+            plannerWeights = plannerWeights,
+            planObserver = planObserver
         )
 
         // §7.19: the debrief request is explicit learner intent and must actually
@@ -1262,7 +1266,9 @@ object StintSequenceOptimizer {
         readingPassages: List<C1ReadingPassage>,
         authenticListeningMissions: List<AuthenticListeningMission>,
         stintOffset: Int,
-        effectiveGoalMinutes: Int
+        effectiveGoalMinutes: Int,
+        plannerWeights: PlannerWeights = PlannerWeights.DEFAULT,
+        planObserver: ((Long, Map<C1SkillDomain, SkillFeatures>) -> Unit)? = null
     ): List<DailySessionBeat> {
         if (ordered.isEmpty()) return ordered
 
@@ -1350,8 +1356,11 @@ object StintSequenceOptimizer {
             recentPerformanceScores = recentBySkill,
             dueSrsRatio = dueRatio,
             dueSrsCount = orderedSrs.count { it.isDue },
-            interestScores = DailySessionPlanner.interestScoresFor(declaredInterestTopics)
+            interestScores = DailySessionPlanner.interestScoresFor(declaredInterestTopics),
+            weights = plannerWeights
         )
+        // Closed loop (10 Dec 2026): log what this plan scored so the tuner can later join it with the learner's outcomes.
+        try { planObserver?.invoke(System.currentTimeMillis(), DailySessionPlanner.skillFeatures(input)) } catch (_: Exception) {}
 
         // Candidate beats already carry the interest-ranked sources chosen above.
         // Resolve the anchor from those concrete sources rather than inventing a

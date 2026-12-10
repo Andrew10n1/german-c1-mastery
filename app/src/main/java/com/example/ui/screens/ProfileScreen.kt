@@ -128,6 +128,8 @@ fun ProfileScreen(
     /** 7 Dec 2026 (M3): on-device FSRS personaliser status; null hides the group. */
     fsrsStatus: com.example.domain.engine.FsrsPersonalizationStatus? = null,
     onResetFsrs: () -> Unit = {},
+    targetRetention: Float = 0.90f,
+    onTargetRetentionChange: ((Float) -> Unit)? = null,
     onAllowFsrsFitting: () -> Unit = {},
     accentStyle: AccentStyle = AccentStyle.DEFAULT,
     onSelectAccentStyle: (AccentStyle) -> Unit = {},
@@ -876,6 +878,8 @@ fun ProfileScreen(
                     )
                 }
             }
+
+            onTargetRetentionChange?.let { RetentionSettingGroup(retention = targetRetention, onChange = it) }
 
             FsrsPersonalizerStatusGroup(
                 status = fsrsStatus,

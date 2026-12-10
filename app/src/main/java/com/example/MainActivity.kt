@@ -1322,6 +1322,14 @@ fun GermanC1AppRoot(
                         )
                     }
 
+                    composable(ROUTE_REVIEW_QUEUE) {
+                        com.example.ui.screens.HumanReviewRoute(onBack = { popOrGoHome() })
+                    }
+
+                    composable(ROUTE_LEECHES) {
+                        com.example.ui.screens.LeechRemediationRoute(onBack = { popOrGoHome() })
+                    }
+
                     composable(ROUTE_REGISTER_LEITER) {
                         com.example.ui.screens.RegisterLeiterScreen(
                             onBack = { popOrGoHome() },
@@ -1807,6 +1815,7 @@ fun GermanC1AppRoot(
                         val quietHoursEnd by viewModel.quietHoursEnd.collectAsStateWithLifecycle()
                         // 7 Dec 2026 (M3): honest FSRS personaliser status; re-read whenever Profil opens.
                         val fsrsStatus by viewModel.fsrsStatus.collectAsStateWithLifecycle()
+                        val targetRetention by viewModel.targetRetention.collectAsStateWithLifecycle()
                         // 7 Dec 2026: local profile + Sicherung (docs/design/backup-format.md).
                         val localProfile by viewModel.backup.profile.collectAsStateWithLifecycle()
                         val backupState by viewModel.backup.state.collectAsStateWithLifecycle()
@@ -1868,6 +1877,8 @@ fun GermanC1AppRoot(
                                 onDeleteAllLearnerData = viewModel::deleteAllLearnerData,
                                 fsrsStatus = fsrsStatus,
                                 onResetFsrs = viewModel::resetFsrsWeights,
+                                targetRetention = targetRetention,
+                                onTargetRetentionChange = viewModel::setTargetRetention,
                                 onAllowFsrsFitting = viewModel::allowFsrsFitting,
                                 accentStyle = accentStyle,
                                 onSelectAccentStyle = viewModel::selectAccentStyle,

@@ -2,6 +2,7 @@ package com.example.domain.engine
 
 import android.content.Context
 import com.example.data.local.SrsCardStateEntity
+import com.example.domain.model.C1SkillDomain
 import java.security.MessageDigest
 import java.util.UUID
 
@@ -33,7 +34,13 @@ data class SrsSchedulingConfig(
     /** FSRS weights (7 Dec 2026): defaults, or fitted by [FsrsPersonalizer] from the learner's own log. */
     val weights: FsrsWeights = FsrsWeights.DEFAULT,
     /** Called after each vocabulary review so the personalisation log can grow (null = off). */
-    val reviewObserver: ((cardId: String, timeMs: Long, grade: Int) -> Unit)? = null
+    val reviewObserver: ((cardId: String, timeMs: Long, grade: Int) -> Unit)? = null,
+    /** Planner score weights (10 Dec 2026): defaults, or tuned by [PlannerWeightTuner] from the learner's outcomes. */
+    val plannerWeights: PlannerWeights = PlannerWeights.DEFAULT,
+    /** Called with the features of every plan the planner builds, so the outcome loop can log it (null = off). */
+    val planObserver: ((timeMs: Long, features: Map<C1SkillDomain, SkillFeatures>) -> Unit)? = null,
+    /** Card ids suspended as leeches (10 Dec 2026, [LeechStore]); they stay out of the due queue and the vocabulary pool. */
+    val suspendedCardIds: () -> Set<String> = { emptySet() }
 )
 
 object VocabularySrsRollout {

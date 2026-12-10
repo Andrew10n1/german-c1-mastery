@@ -77,7 +77,7 @@ class C1CurriculumRepository(context: Context? = null) : com.example.domain.engi
     private val mergedQuiz: List<C1QuizItem> by lazy {
         (yearExpansion.extraQuizProbes +
             PrecisionTaskLoader.load(context) +
-            GrammarBankLoader.load(context) +
+            GrammarBankLoader.load(context, HumanReviewSources.approvedGrammarIds(context)) +
             bundle.repoQuizItems +
             C1VocabAndQuizData.quizItems
         ).distinctBy { it.id }

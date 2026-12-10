@@ -569,9 +569,16 @@ internal fun FortschrittWerkzeugeCard(onOpenTool: (String) -> Unit) {
         }
     }
     val grammarDue by androidx.compose.runtime.produceState<Int?>(null) { value = grammarDueCount(context) }
+    val leechCount by androidx.compose.runtime.produceState<Int?>(null) {
+        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            runCatching { com.example.domain.engine.LeechStore(java.io.File(context.filesDir, "fsrs")).suspendedIds().size }.getOrNull()
+        }
+    }
     val tiles = listOfNotNull(
         com.example.ui.components.ToolTile("fortschritt_tool_Fehler-Journal", "Fehler-Journal", Icons.Rounded.EditNote) to com.example.ROUTE_FEHLER_JOURNAL,
         com.example.ui.components.ToolTile("fortschritt_tool_Grammatik-faellig", "Grammatik fällig", Icons.Rounded.Repeat, grammarDue?.takeIf { it > 0 }?.let { "$it Muster" }) to com.example.ROUTE_GRAMMATIK_FAELLIG,
+        com.example.ui.components.ToolTile("fortschritt_tool_Problemwoerter", "Problemwörter", Icons.Rounded.Repeat, leechCount?.takeIf { it > 0 }?.let { "$it pausiert" }) to com.example.ROUTE_LEECHES,
+        com.example.ui.components.ToolTile("fortschritt_tool_Inhalte-pruefen", "Inhalte prüfen", Icons.Rounded.Quiz, "Wischen: stimmt oder fehlerhaft") to com.example.ROUTE_REVIEW_QUEUE,
         com.example.ui.components.ToolTile("fortschritt_tool_Schwachstellen", "Schwachstellen", Icons.Rounded.Repeat, "Eigene Fehler wiederholen") to com.example.ROUTE_SCHWACHSTELLEN,
         com.example.ui.components.ToolTile("fortschritt_tool_Wort-Sichtungen", "Wort-Sichtungen", Icons.Rounded.Newspaper) to com.example.ROUTE_WORT_SICHTUNGEN,
         (com.example.ui.components.ToolTile("fortschritt_tool_Prüfungstraining", "Prüfungstraining", Icons.Rounded.Quiz) to com.example.ROUTE_EXAM_TRAINING)

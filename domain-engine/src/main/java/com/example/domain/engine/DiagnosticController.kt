@@ -932,8 +932,9 @@ class DiagnosticController(
         val cefrLevel = pillarProjection.cefrLevel
         val hasScoredSkillEvidence = pillarProjection.hasScoredSkillEvidence
         val mergedVocab = buildActiveVocabList(aiVocab, prunedIdSet, curriculum, geminiService, savedWords)
+        val suspendedLeeches = try { srsSchedulingConfigProvider().suspendedCardIds() } catch (_: Exception) { emptySet() }
         val srsProjection = prioritizeSrsCards(
-            mergedVocab = mergedVocab,
+            mergedVocab = if (suspendedLeeches.isEmpty()) mergedVocab else mergedVocab.filter { it.id !in suspendedLeeches },
             srsStates = srsStates,
             snapshots = snapshots,
             now = now,
@@ -1047,6 +1048,8 @@ class DiagnosticController(
             dailyGoalMinutes = config.dailyGoalMinutes,
             calibrated = config.diagnosticCalibrated,
             coachAdjustments = CoachFeedbackPolicy.adjustments(coachFeedbackRequests, now),
+            plannerWeights = srsSchedulingConfigProvider().plannerWeights,
+            planObserver = srsSchedulingConfigProvider().planObserver,
             lastSessionPillars = lastSessionPillars,
             snapshots = snapshots,
             unresolvedMistakes = unresolvedMistakes,
@@ -2601,6 +2604,12 @@ class DiagnosticController(
                 )
             )
         }
+    }
+
+    /** Difficulty label of a media mission ("C1.1", "C1.2", ...), for the listening level calibration. Null when unknown. */
+    suspend fun mediaMissionDifficulty(missionId: String): String? {
+        ensureInitialized()
+        return curriculum.getMediaImmersionMissionById(missionId)?.difficulty
     }
 
     suspend fun recordMediaMissionCompleted(missionId: String, quizCorrect: Boolean) {

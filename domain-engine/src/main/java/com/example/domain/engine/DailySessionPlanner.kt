@@ -82,7 +82,9 @@ data class PlannerInput(
     val dueSrsRatio: Float = 0f,
     /** Genuinely due review cards (count behind [dueSrsRatio]); only used to word the explanation. */
     val dueSrsCount: Int = 0,
-    val interestScores: Map<String, Float> = emptyMap()
+    val interestScores: Map<String, Float> = emptyMap(),
+    /** Primary-skill score weights; defaults to the §7.11 design values, replaced by [PlannerWeightTuner] output. */
+    val weights: PlannerWeights = PlannerWeights.DEFAULT
 ) {
     init {
         require(targetMinutes == null || targetMinutes in 1..60) {
@@ -173,18 +175,18 @@ object DailySessionPlanner {
             } else {
                 "${primary.labelDe}: Schwächewert ${pct(rawWeakness)} %, aber erst $evidence Beobachtung – zählt nur halb."
             }
-            parts += Part(effective * W_WEAKNESS, PlanReason(PlanReasonKind.WEAKNESS, phase, primary, text, listOf(pct(rawWeakness), evidence)))
+            parts += Part(effective * input.weights.weakness, PlanReason(PlanReasonKind.WEAKNESS, phase, primary, text, listOf(pct(rawWeakness), evidence)))
         }
         if (recent > 0f) {
             parts += Part(
-                recent * W_RECENT,
+                recent * input.weights.recent,
                 PlanReason(PlanReasonKind.RECENT_PERFORMANCE, phase, primary,
                     "${primary.labelDe}: jüngste Messung liegt ${pct(recent)} % unter dem Zielwert.", listOf(pct(recent)))
             )
         }
         if (primary == weeklySkill) {
             parts += Part(
-                W_WEEKLY,
+                input.weights.weekly,
                 PlanReason(PlanReasonKind.WEEKLY_RHYTHM, phase, primary, "Wochenrhythmus: heute ist ${input.weeklyProfile.labelDe}-Tag.")
             )
         }
@@ -231,11 +233,6 @@ object DailySessionPlanner {
         return HoerbuchStint(minutes, daysSinceLast, text)
     }
 
-    /** Weights from §7.11 (design defaults, tunable from outcomes). */
-    private const val W_WEAKNESS = 0.30f
-    private const val W_RECENT = 0.25f
-    private const val W_SRS = 0.20f
-    private const val W_WEEKLY = 0.15f
 
     /**
      * Declared topic interests are content preferences, not skill evidence.
@@ -302,21 +299,26 @@ object DailySessionPlanner {
      * halved so a single bad result cannot dominate the next sessions.
      */
     fun primarySkill(input: PlannerInput): C1SkillDomain {
-        val skills = C1SkillDomain.entries
+        val features = skillFeatures(input)
+        return C1SkillDomain.entries.maxByOrNull { features.getValue(it).score(input.weights) } ?: C1SkillDomain.READING
+    }
+
+    /**
+     * The four score inputs per skill, exactly as [primarySkill] sees them (weakness already halved when backed by
+     * a single observation). This is what the closed-loop tuner logs, so tuning replays the real decision.
+     */
+    fun skillFeatures(input: PlannerInput): Map<C1SkillDomain, SkillFeatures> {
         val weeklySkill = weeklySkillFor(input.weeklyProfile)
-        fun score(skill: C1SkillDomain): Float {
+        return C1SkillDomain.entries.associateWith { skill ->
             val rawWeakness = input.weaknessScores[skill] ?: 0f
             val evidence = input.weaknessEvidenceCounts[skill] ?: 0
-            val weakness = if (evidence >= 2) rawWeakness else rawWeakness * 0.5f
-            val recent = input.recentPerformanceScores[skill] ?: 0f
-            val srs = if (skill == C1SkillDomain.VOCABULARY) input.dueSrsRatio else 0f
-            val weekly = if (skill == weeklySkill) 1f else 0f
-            // Declared interests are content preferences, never skill evidence
-            // (see interestScoresFor): PlannerInput.interestScores is deliberately
-            // NOT part of the primary-skill score (5 Dec 2026 audit).
-            return weakness * W_WEAKNESS + recent * W_RECENT + srs * W_SRS + weekly * W_WEEKLY
+            SkillFeatures(
+                weakness = if (evidence >= 2) rawWeakness else rawWeakness * 0.5f,
+                recent = input.recentPerformanceScores[skill] ?: 0f,
+                srs = if (skill == C1SkillDomain.VOCABULARY) input.dueSrsRatio else 0f,
+                weekly = if (skill == weeklySkill) 1f else 0f
+            )
         }
-        return skills.maxByOrNull { score(it) } ?: C1SkillDomain.READING
     }
 
     private fun weeklySkillFor(profile: SessionProfile): C1SkillDomain = when (profile) {

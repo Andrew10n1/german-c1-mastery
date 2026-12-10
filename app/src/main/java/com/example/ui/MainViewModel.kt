@@ -127,6 +127,13 @@ class MainViewModel internal constructor(
     private val fsrsStore by lazy {
         com.example.domain.engine.FsrsPersonalizationStore(java.io.File(application.filesDir, "fsrs"))
     }
+    /** 10 Dec 2026: closed-loop planner weights (plan log + tuned weights) and leech suspensions, next to the FSRS files. */
+    private val plannerTuningStore by lazy {
+        com.example.domain.engine.PlannerTuningStore(java.io.File(application.filesDir, "fsrs"))
+    }
+    private val leechStore by lazy {
+        com.example.domain.engine.LeechStore(java.io.File(application.filesDir, "fsrs"))
+    }
     private val _fsrsStatus = MutableStateFlow<com.example.domain.engine.FsrsPersonalizationStatus?>(null)
     /** Learner-visible FSRS personaliser status (M3, 7 Dec 2026); null until first read. */
     val fsrsStatus: StateFlow<com.example.domain.engine.FsrsPersonalizationStatus?> = _fsrsStatus.asStateFlow()
@@ -162,7 +169,14 @@ class MainViewModel internal constructor(
                 useFsrs = com.example.domain.engine.VocabularySrsRollout.usesFsrs(cohortKeyLazy.value),
                 targetRetention = _targetRetention.value,
                 weights = try { fsrsStore.currentWeights() } catch (_: Exception) { com.example.domain.engine.FsrsWeights.DEFAULT },
-                reviewObserver = { id, t, g -> fsrsStore.appendReview(id, t, g) }
+                reviewObserver = { id, t, g ->
+                    fsrsStore.appendReview(id, t, g)
+                    // A lapse is the only review that can turn a card into a leech.
+                    if (g == 1) leechStore.refresh(fsrsStore.loadReviews(), t)
+                },
+                plannerWeights = try { plannerTuningStore.currentWeights() } catch (_: Exception) { com.example.domain.engine.PlannerWeights.DEFAULT },
+                planObserver = { t, f -> plannerTuningStore.appendPlanThrottled(t, f) },
+                suspendedCardIds = { try { leechStore.suspendedIds() } catch (_: Exception) { emptySet() } }
             )
         }
     )
@@ -2406,6 +2420,7 @@ class MainViewModel internal constructor(
         launchGuarded {
             diagnosticController.recordPronunciationReview(line, accuracyPercent)
         }
+        recordModalCalibrationForSpeech(line, accuracyPercent)
     }
 
     /** Phoneme-level drill state (item 3): weak words with their coaching tips.
@@ -2910,6 +2925,30 @@ class MainViewModel internal constructor(
     fun recordMediaMissionCompleted(missionId: String, quizCorrect: Boolean) {
         launchGuarded {
             diagnosticController.recordMediaMissionCompleted(missionId, quizCorrect)
+            // 10 Dec 2026: the comprehension check also feeds the learner's listening calibration (band from the mission's level).
+            com.example.domain.engine.ModalCalibration.bandOfLabel(diagnosticController.mediaMissionDifficulty(missionId))?.let { band ->
+                com.example.ui.screens.LevelCalibrationStore.record(
+                    getApplication<Application>(), band, quizCorrect, com.example.domain.engine.ModalCalibration.Modality.LISTENING
+                )
+            }
+        }
+    }
+
+    /**
+     * Spoken attempts feed the learner's speaking calibration (10 Dec 2026): the band is the estimator's reading of the target
+     * sentence, success is an accuracy at or above [com.example.domain.engine.ModalCalibration.SPEAKING_PASS_PERCENT].
+     * Sentences too short for an estimate are skipped, never guessed.
+     */
+    private fun recordModalCalibrationForSpeech(line: String, accuracyPercent: Int) {
+        launchGuarded(kotlinx.coroutines.Dispatchers.IO) {
+            val app = getApplication<Application>()
+            val ranks = com.example.ui.screens.FrequencyRanks.load(app.applicationContext)
+            if (ranks.isEmpty()) return@launchGuarded
+            val band = com.example.domain.engine.TextLevelEstimator.estimate(line, ranks)?.band ?: return@launchGuarded
+            com.example.ui.screens.LevelCalibrationStore.record(
+                app, band, com.example.domain.engine.ModalCalibration.speakingSuccess(accuracyPercent),
+                com.example.domain.engine.ModalCalibration.Modality.SPEAKING
+            )
         }
     }
 

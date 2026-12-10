@@ -120,3 +120,83 @@ object LevelCalibration {
         }
     }
 }
+
+/**
+ * Level calibration across modalities (10 Dec 2026, Instinct; owner-approved 20/10 item 4). [LevelCalibration] was fed by reading
+ * gap exercises only; listening and speaking results now keep their own per-band counters, so "für dich: leicht/passend/schwer"
+ * and the comfort band follow the skill being asked about. A modality with too little evidence of its own falls back to the pooled
+ * counters of all modalities (still a hint, never a CEFR claim). Encoding stays backward compatible: the legacy reading-only
+ * string decodes as the reading counters.
+ */
+object ModalCalibration {
+    enum class Modality(val code: String) { READING("R"), LISTENING("L"), SPEAKING("S") }
+
+    data class Stats(val byModality: Map<Modality, LevelCalibration.Stats> = emptyMap()) {
+        fun of(m: Modality): LevelCalibration.Stats = byModality[m] ?: LevelCalibration.Stats()
+
+        /** Counters of all modalities added together, per band. */
+        val pooled: LevelCalibration.Stats
+            get() {
+                val merged = LinkedHashMap<TextLevelEstimator.Band, LevelCalibration.Counter>()
+                for (st in byModality.values) for ((band, c) in st.byBand) {
+                    val old = merged[band] ?: LevelCalibration.Counter()
+                    merged[band] = LevelCalibration.Counter(old.answered + c.answered, old.correct + c.correct)
+                }
+                return LevelCalibration.Stats(merged)
+            }
+    }
+
+    fun record(stats: Stats, modality: Modality, band: TextLevelEstimator.Band, correct: Boolean): Stats =
+        Stats(stats.byModality + (modality to LevelCalibration.record(stats.of(modality), band, correct)))
+
+    /** The modality's own statistics when calibrated, otherwise the pooled ones. */
+    fun statsFor(stats: Stats, modality: Modality): LevelCalibration.Stats {
+        val own = stats.of(modality)
+        return if (own.isCalibrated) own else stats.pooled
+    }
+
+    fun comfortBand(stats: Stats, modality: Modality): TextLevelEstimator.Band? =
+        LevelCalibration.comfortBand(statsFor(stats, modality))
+
+    fun hint(stats: Stats, modality: Modality, band: TextLevelEstimator.Band): LevelCalibration.Hint? =
+        LevelCalibration.hint(statsFor(stats, modality), band)
+
+    /** "R=B2:10:9;C1_1:8:5|L=...|S=...". Empty modalities are left out. */
+    fun encode(stats: Stats): String = Modality.entries
+        .map { it to LevelCalibration.encode(stats.of(it)) }
+        .filter { it.second.isNotEmpty() }
+        .joinToString("|") { "${it.first.code}=${it.second}" }
+
+    /** Accepts the legacy reading-only form ("B2:10:9;...") as reading counters. */
+    fun decode(text: String?): Stats {
+        if (text.isNullOrBlank()) return Stats()
+        if (!text.contains('=')) return Stats(mapOf(Modality.READING to LevelCalibration.decode(text)))
+        val map = LinkedHashMap<Modality, LevelCalibration.Stats>()
+        for (part in text.split('|')) {
+            val kv = part.split('=', limit = 2)
+            if (kv.size != 2) continue
+            val m = Modality.entries.firstOrNull { it.code == kv[0] } ?: continue
+            val st = LevelCalibration.decode(kv[1])
+            if (st.total > 0) map[m] = st
+        }
+        return Stats(map)
+    }
+
+    /** Success of one spoken attempt for calibration: the pronunciation/overall score in percent against a pass mark. */
+    fun speakingSuccess(scorePercent: Int): Boolean = scorePercent >= SPEAKING_PASS_PERCENT
+
+    /** Band of a prompt's "difficultyLevel" label ("C1.1", "C1.2", "B2", "C2"); null when unknown. */
+    fun bandOfLabel(label: String?): TextLevelEstimator.Band? {
+        val t = label?.trim()?.uppercase() ?: return null
+        return when {
+            t.startsWith("C1.1") || t == "C1" -> TextLevelEstimator.Band.C1_1
+            t.startsWith("C1.2") -> TextLevelEstimator.Band.C1_2
+            t.startsWith("C2") -> TextLevelEstimator.Band.C2
+            // "B2" and the data's "B2+ -> C1" both start below C1.
+            t.startsWith("B2") -> TextLevelEstimator.Band.B2
+            else -> null
+        }
+    }
+
+    const val SPEAKING_PASS_PERCENT = 70
+}

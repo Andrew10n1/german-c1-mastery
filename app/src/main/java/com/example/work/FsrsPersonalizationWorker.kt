@@ -7,7 +7,12 @@ import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
+import com.example.data.local.AppDatabase
 import com.example.domain.engine.FsrsPersonalizationStore
+import com.example.domain.engine.LeechStore
+import com.example.domain.engine.PlannerTuningStore
+import com.example.domain.engine.SkillObservation
+import com.example.domain.model.C1SkillDomain
 import java.io.File
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.Dispatchers
@@ -26,7 +31,23 @@ class FsrsPersonalizationWorker(
 
     override suspend fun doWork(): Result = withContext(Dispatchers.Default) {
         try {
-            FsrsPersonalizationStore(File(applicationContext.filesDir, "fsrs")).runPersonalization()
+            val dir = File(applicationContext.filesDir, "fsrs")
+            val fsrs = FsrsPersonalizationStore(dir)
+            fsrs.runPersonalization()
+            // 10 Dec 2026: the same quiet daily window also scans for leeches and runs the planner's closed loop. Each step is
+            // independent; one failing never blocks the others.
+            runCatching { LeechStore(dir).refresh(fsrs.loadReviews()) }
+            runCatching {
+                val observations = AppDatabase.getInstance(applicationContext).diagnosticDao()
+                    .getRecentLearningObservations(OBSERVATION_LIMIT)
+                    .mapNotNull { o ->
+                        val skill = C1SkillDomain.fromId(o.skillId) ?: return@mapNotNull null
+                        val score = o.scorePercent ?: return@mapNotNull null
+                        if (!o.isValid) return@mapNotNull null
+                        SkillObservation(skill, o.createdAt, (score / 100f).coerceIn(0f, 1f))
+                    }
+                PlannerTuningStore(dir).runTuning(observations)
+            }
             Result.success()
         } catch (_: Exception) {
             Result.success() // never retry-storm; the next daily window tries again
@@ -34,6 +55,8 @@ class FsrsPersonalizationWorker(
     }
 
     companion object {
+        private const val OBSERVATION_LIMIT = 3000
+
         fun enqueue(context: Context) {
             val request = PeriodicWorkRequestBuilder<FsrsPersonalizationWorker>(24, TimeUnit.HOURS)
                 .setConstraints(
