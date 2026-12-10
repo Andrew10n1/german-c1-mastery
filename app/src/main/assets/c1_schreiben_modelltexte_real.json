@@ -1,0 +1,58 @@
+{
+ "format": "c1_schreiben_modelltexte_real_v1",
+ "noticeDe": "Echte, vollständig aus der Quelle übernommene Modelltexte mit Quellen- und Lizenzangabe. Änderungen gegenüber der Quelle stehen im Feld editsDe. Typografie (Gedankenstriche, Anführungszeichen) folgt der Quelle.",
+ "reviewStatus": "Wörtlich aus der verlinkten Online-Quelle übernommen; nicht gegen die gedruckte Heftfassung gegengeprüft. Lizenz je Text im Datensatz.",
+ "texts": [
+  {
+   "id": "smt_lb_vollrath_weinbau",
+   "genre": "leserbrief",
+   "titleDe": "Keine Lerche, kein Buchfink (Leserbrief zum Weinbau)",
+   "topicDe": "Pestizide im Weinbau und Vorschlag einer anderen Landwirtschaftspolitik",
+   "textDe": "Wir leben in Rheinhessen, auch hier spielt der Weinbau eine sehr große Rolle. Ich habe noch nie verstanden, warum ein Luxusgut wie Wein so romantisiert wird. Meiner Meinung nach ist Wein kein Produkt, das die Ernährung sichert. Ganz im Gegenteil – Alkohol trinken ist nicht gerade gesundheitsfördernd. Unsere Dorfgrundschule grenzt an einen Wingert, lediglich durch einen Feldweg getrennt. Es werden dort Pestizide, Fungizide und so weiter ausgebracht. Nur um den Wein, auch von der Politik unterstützt, nach Indien und in die ganze Welt zu schicken. Zusätzlich werden die Reben in Rheinhessen seit einiger Zeit bewässert. Mein Vorschlag wäre: mehr Wald anpflanzen lassen, gern von den Landwirten. Auch mit den üblichen Subventionen. Mehr regionaler Gemüseanbau, Weinbau nur noch bio und kleinteilig.",
+   "authorDe": "Silke Vollrath, Worms",
+   "sourceDe": "DER SPIEGEL 24/2026, Leserbriefe",
+   "sourceUrl": "https://www.spiegel.de/kultur/leserbriefe-a-0ab8b536-7d76-47a2-af23-e7e93d02b27d",
+   "publishedOn": "2026-06-04",
+   "retrievedOn": "2026-12-10",
+   "licenseName": "Alle Rechte vorbehalten",
+   "licenseNoteDe": "Private Version: Aufnahme nach Andrews Entscheidung vom 10.12.2026. Vor einer öffentlichen Version muss die Lizenz geklärt oder der Text ersetzt werden.",
+   "attributionDe": "Silke Vollrath, Worms, in: DER SPIEGEL 24/2026 (04.06.2026), Leserbriefe. Alle Rechte vorbehalten.",
+   "editsDe": "Druckfehler der Online-Fassung stillschweigend korrigiert: „uns so weiter“ zu „und so weiter“.",
+   "examFitDe": "Vorbild für Schreiben Teil 2: klare eigene Meinung, konkrete Beobachtung als Beleg, am Ende ein konkreter Vorschlag. Länge und Ton entsprechen einem echten Leserbrief."
+  },
+  {
+   "id": "smt_lb_engelhardt_glyphosat",
+   "genre": "leserbrief",
+   "titleDe": "Keine Lerche, kein Buchfink (Leserbrief zum Artensterben)",
+   "topicDe": "Rückgang der Vogelwelt und Kritik an der Zulassung von Agrargiften",
+   "textDe": "Die Verarmung der Natur ist inzwischen ja offenkundig: Hier bei Wiesbaden habe ich dieses Jahr noch keine Lerche, keinen Buchfink, keinen Dompfaff, keinen Kuckuck, keine Bachstelze gesehen und gehört, und auch die Schwalben sind deutlich weniger geworden. Früher waren das »Allerweltsvögel«. Der stumme Frühling. Es macht mir große Sorgen, und ich halte es für höchst gefährlich, dass im Moment sogar im Raum steht, Glyphosat zeitlich unbegrenzt zuzulassen sowie die Anwendung anderer Agrar-Gifte zu liberalisieren. In diesem Zusammenhang halte ich die Einrichtung sogenannter Blühflächen für einen billigen Witz, die Gifte verbreiten sich leider überall. Wann und wie viel davon ins Grundwasser gelangt – man weiß es nicht. Und die landwirtschaftlichen Produkte, die wir zu uns nehmen, sind natürlich auch nicht frei davon. Ich kann nur dringend an die europäischen Regierungen appellieren, diese gefährliche Entwicklung zu stoppen.",
+   "authorDe": "Ursula Engelhardt-Spahn, Wiesbaden",
+   "sourceDe": "DER SPIEGEL 24/2026, Leserbriefe",
+   "sourceUrl": "https://www.spiegel.de/kultur/leserbriefe-a-0ab8b536-7d76-47a2-af23-e7e93d02b27d",
+   "publishedOn": "2026-06-04",
+   "retrievedOn": "2026-12-10",
+   "licenseName": "Alle Rechte vorbehalten",
+   "licenseNoteDe": "Private Version: Aufnahme nach Andrews Entscheidung vom 10.12.2026. Vor einer öffentlichen Version muss die Lizenz geklärt oder der Text ersetzt werden.",
+   "attributionDe": "Ursula Engelhardt-Spahn, Wiesbaden, in: DER SPIEGEL 24/2026 (04.06.2026), Leserbriefe. Alle Rechte vorbehalten.",
+   "editsDe": "Schließendes Anführungszeichen bei »Allerweltsvögel« ergänzt (Online-Fassung hatte ein gerades Anführungszeichen).",
+   "examFitDe": "Vorbild für Schreiben Teil 2: eröffnet mit einer Beobachtung, nennt eine konkrete Gefahr, wertet sichtbar (»billiger Witz«) und endet mit einem Appell. Zeigt, wie vorsichtige Alltagssprache trotzdem C1-Niveau trägt."
+  },
+  {
+   "id": "smt_lb_willscher_titelbild",
+   "genre": "leserbrief",
+   "titleDe": "Europa wäre gerettet (Leserbrief zur Titelgeschichte)",
+   "topicDe": "Kritik an der Aufmachung und Bildsprache einer Titelgeschichte",
+   "textDe": "Was sollen diese rhetorischen Fragen – auf dem Titelbild? Der ausführliche Bericht über die neue Stärke ist so detailreich, dass ich nach der Lektüre glaubte, ich hätte aus Versehen ein Journal für Waffentechnik erwischt. Und was soll ein so riesiges Foto auf den Seiten 8 und 9? Vergeudeter Platz!",
+   "authorDe": "Andreas Willscher, Hamburg",
+   "sourceDe": "DER SPIEGEL 24/2026, Leserbriefe",
+   "sourceUrl": "https://www.spiegel.de/kultur/leserbriefe-a-0ab8b536-7d76-47a2-af23-e7e93d02b27d",
+   "publishedOn": "2026-06-04",
+   "retrievedOn": "2026-12-10",
+   "licenseName": "Alle Rechte vorbehalten",
+   "licenseNoteDe": "Private Version: Aufnahme nach Andrews Entscheidung vom 10.12.2026. Vor einer öffentlichen Version muss die Lizenz geklärt oder der Text ersetzt werden.",
+   "attributionDe": "Andreas Willscher, Hamburg, in: DER SPIEGEL 24/2026 (04.06.2026), Leserbriefe. Alle Rechte vorbehalten.",
+   "editsDe": "",
+   "examFitDe": "Vorbild für Schreiben Teil 1 und für den Umgang mit Kritik: sehr kurzer Brief, der mit zwei rhetorischen Fragen Spannung aufbaut und mit einem ironischen Schlusswort (»Vergeudeter Platz!«) endet."
+  }
+ ]
+}
