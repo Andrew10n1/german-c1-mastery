@@ -541,6 +541,8 @@ private fun PodcastDetail(
                 }
                 // 9 Dec 2026: practice clips cut from the on-device transcript (empty state says to create one first).
                 if (podcastCanOfferAsr(entry)) PodcastClipsSection(episode, modifier = Modifier.testTag("podcast_clips_slot"))
+                // 10 Dec 2026: curated colloquial clips with exercises (renders nothing when the episode has none).
+                HoerenUebungClipsSection(entry, episode)
             } else if (entry.isPlayableVideo) {
                 if (!online) {
                     OfflineNotice("Zum Abspielen brauchst du eine Internetverbindung.", tag = "podcast_detail_offline")
