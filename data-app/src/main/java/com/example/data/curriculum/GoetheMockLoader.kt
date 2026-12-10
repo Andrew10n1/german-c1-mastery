@@ -340,6 +340,19 @@ object GoetheMockLoader {
         return parseSprechen2Redemittel(text)
     }
 
+    /** Colloquial (du among friends) variants of the same six moves, key redemittelUmgangssprache. */
+    fun parseSprechen2RedemittelUmgang(json: String?): Map<String, List<String>> {
+        val rm = json?.let { runCatching { JSONObject(it).optJSONObject("redemittelUmgangssprache") }.getOrNull() } ?: return emptyMap()
+        return rm.keys().asSequence().associateWith { k -> strings(rm.optJSONArray(k)) }
+    }
+
+    fun loadSprechen2RedemittelUmgang(context: Context?): Map<String, List<String>> {
+        if (context == null) return emptyMap()
+        val text = runCatching { context.assets.open(SPRECHEN2_PARTNER_FILE).bufferedReader().use { it.readText() } }
+            .onFailure { Log.w(TAG, "$SPRECHEN2_PARTNER_FILE unreadable: ${it.message}") }.getOrNull()
+        return parseSprechen2RedemittelUmgang(text)
+    }
+
     fun loadSprechen2Partner(context: Context?): List<GoetheSprechen2Partner> {
         if (context == null) return emptyList()
         val text = runCatching { context.assets.open(SPRECHEN2_PARTNER_FILE).bufferedReader().use { it.readText() } }

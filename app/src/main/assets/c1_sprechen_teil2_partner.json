@@ -1,6 +1,6 @@
 {
  "id": "c1_sprechen_teil2_partner",
- "structure_note": "Sprechen Teil 2: 6 Partnerzüge je Szenario in fester Reihenfolge (Position, Widerspruch, Vergleich, Rückfrage, Teilzustimmung, Entscheidung). 'partner' ist die Rolle des Gegenübers, 'model' eine mögliche Antwort auf C1-Niveau. Redemittel je Zug (position, widerspruch, vergleich, rueckfrage, teilzustimmung, entscheidung) gelten für alle Szenarien; Sie-Form wie die Szenarien.",
+ "structure_note": "Sprechen Teil 2: 6 Partnerzüge je Szenario in fester Reihenfolge (Position, Widerspruch, Vergleich, Rückfrage, Teilzustimmung, Entscheidung). 'partner' ist die Rolle des Gegenübers, 'model' eine mögliche Antwort auf C1-Niveau. Redemittel je Zug (position, widerspruch, vergleich, rueckfrage, teilzustimmung, entscheidung) gelten für alle Szenarien; Sie-Form wie die Szenarien. redemittelUmgangssprache: dieselben sechs Züge in du-Form unter Freunden (10 Dec 2026, Instinct).",
  "tasks": [
   {
    "id": "s2_sp_01",
@@ -1193,6 +1193,38 @@
    "Dann halten wir fest: Wir nehmen ..., und ich übernehme ...",
    "Einigen wir uns auf ... Damit können wir beide leben.",
    "Gut, das ist unser Kompromiss: ..., abgemacht?"
+  ]
+ },
+ "redemittelUmgangssprache": {
+  "position": [
+   "Also ich wär ja für ..., einfach weil ...",
+   "Mir wäre ... am liebsten, ehrlich gesagt.",
+   "Ich fänd ... am besten, weil ..."
+  ],
+  "widerspruch": [
+   "Nee, da seh ich anders: ...",
+   "Klingt gut, aber vergiss nicht, dass ...",
+   "Hmm, das stimmt nur so halb: ..."
+  ],
+  "vergleich": [
+   "Wenn ich ... und ... vergleiche, find ich ... besser, weil ...",
+   "... hat echt was für sich, aber ...",
+   "Zwischen ... und ... würd ich klar ... nehmen."
+  ],
+  "rueckfrage": [
+   "Gute Frage. Ich mein einfach, dass ...",
+   "Also, konkret stell ich mir ... vor.",
+   "Damit mein ich: ..."
+  ],
+  "teilzustimmung": [
+   "Stimmt schon, aber nur, wenn ...",
+   "Ja, da bin ich dabei, solange ...",
+   "Einverstanden, aber nur unter einer Bedingung: ..."
+  ],
+  "entscheidung": [
+   "Okay, dann nehmen wir ..., und ich mach ...",
+   "Abgemacht: ...",
+   "Gut, dann machen wir das so: ..."
   ]
  }
 }
