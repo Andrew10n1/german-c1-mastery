@@ -22,7 +22,9 @@ data class Flashcard(
     /** Optional training slice, e.g. "Umgangssprache". */
     val slice: String? = null,
     /** Vulgar ("derb") card: shown only in the Nur-Umgangssprache slice, never in the default session. */
-    val derb: Boolean = false
+    val derb: Boolean = false,
+    /** Practical spoken/work/sport card (see [PracticalVocabulary]); only orders NEW cards. False = old ordering. */
+    val practical: Boolean = false
 )
 
 /**
@@ -74,7 +76,8 @@ object FlashcardEngine {
             exampleDe = card.exampleDe.trim(),
             clozeSentence = cloze?.first,
             clozeAnswer = cloze?.second,
-            derb = isDerb(card.register)
+            derb = isDerb(card.register),
+            practical = PracticalVocabulary.isPractical(card.register)
         )
     }
 
@@ -177,7 +180,8 @@ object FlashcardEngine {
         val newCards = if (fresh.isEmpty()) emptyList() else {
             val start = ((today % fresh.size) + fresh.size).toInt() % fresh.size
             // Frequency recipe: when ranks are known, the most frequent expressions come first.
-            val rotated = if (rankOf != null) fresh.sortedBy { rankOf(it) } else fresh.drop(start) + fresh.take(start)
+            // Practical cards (speech, work, sport) go first, frequency order kept inside each group; no practical card = old order.
+            val rotated = if (rankOf != null) fresh.sortedWith(compareBy<Flashcard>({ !it.practical }, { rankOf(it) })) else fresh.drop(start) + fresh.take(start)
             // The learner's own saved words are introduced before the built-in deck.
             (rotated.filter { it.mine } + rotated.filter { !it.mine }).take(minOf(maxNew, room))
         }

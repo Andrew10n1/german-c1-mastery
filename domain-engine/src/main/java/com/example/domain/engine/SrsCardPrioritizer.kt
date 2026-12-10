@@ -68,6 +68,12 @@ fun prioritizeSrsCards(
             // Module 1 is Critical priority: typed collocation cards enter
             // slightly before other new cards of the same frequency. Total
             // new-card boost stays below any due card's urgency (48f).
+            // 10 Dec 2026 (Andrew): practical speech/work/sport cards enter first. 9f beats the
+            // whole frequency range (max 8), so frequency orders within each group; the tier
+            // structure below still keeps every due card ahead.
+            val practicalBoost = if (st == null &&
+                com.example.domain.vocabulary.PracticalVocabulary.isPractical(card.register)
+            ) 9f else 0f
             val collocationBoost = if (st == null &&
                 card.diagramType == com.example.domain.model.VisualDiagramType.COLLOCATION_NETWORK
             ) 2f else 0f
@@ -82,7 +88,7 @@ fun prioritizeSrsCards(
             val scheduledAndDue = st != null && (st.nextReviewAt <= now || retrievability <= retentionCliff)
             val priority = when {
                 scheduledAndDue -> 1000f + srsUrgency + pillarRoi * 0.78f + aiBoost + vitalBoost
-                st == null -> 38f + freqBoost + collocationBoost
+                st == null -> 38f + freqBoost + collocationBoost + practicalBoost
                 else -> srsUrgency + pillarRoi * 0.78f + aiBoost + vitalBoost
             }
 
