@@ -409,11 +409,20 @@ def walk_podcasts(prefix):
                 play_and_check(prefix, 'feed_mp4')
         sh('adb shell input keyevent 4', 20); time.sleep(3)
     # 2. Commons WebM: a catalogue entry marked "Video in der App".
+    # Robust scan (10 Dec 2026): the fixed 16-swipe budget sat exactly at the scroll margin;
+    # the live tagesschau feed above the catalogue grows and shrinks through the day and pushed
+    # the video shows out of reach (3 of 4 runs failed, one passed on the last swipe). Now
+    # swipe until the list stops changing (bottom reached) or a 40-swipe cap.
     xml = dump('%s_pod_list_b' % prefix)
     found = False
-    for k in range(16):
+    prev = None
+    for k in range(40):
         if tap(xml, ['Video in der App'], ymin=300):
             found = True; break
+        cur = tuple(labels(xml))
+        if prev is not None and cur == prev:
+            break  # bottom reached: list did not move
+        prev = cur
         sh('adb shell input swipe 540 1800 540 700 400', 20); time.sleep(2)
         xml = dump('%s_pod_list_b%d' % (prefix, k))
     if not found:
