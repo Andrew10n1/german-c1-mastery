@@ -20,6 +20,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
 import com.example.ui.theme.LocalVibePalette
+import com.example.ui.theme.guardedAnimateFloat
 
 /**
  * Focus Stage loading skeletons (item 14): a quiet placeholder that mirrors the
@@ -38,7 +39,7 @@ fun DsSkeletonBox(
     // is gated: a remember below the reduced-motion branch would shift
     // slots if the flag ever flipped at runtime (P2-5).
     val transition = rememberInfiniteTransition(label = "skeleton")
-    val pulseAlpha by transition.animateFloat(
+    val pulseAlpha by transition.guardedAnimateFloat(
         initialValue = 0.6f,
         targetValue = 1f,
         animationSpec = infiniteRepeatable(

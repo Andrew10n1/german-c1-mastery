@@ -70,6 +70,7 @@ import com.example.ui.theme.VibePalette
 import com.example.ui.theme.contentColorOnAccent
 import kotlin.math.abs
 import kotlin.math.sin
+import com.example.ui.theme.guardedAnimateFloat
 
 /**
  * Animated Real-Time Live Microphone Waveform Visualizer.
@@ -86,7 +87,7 @@ fun LiveMicrophoneWaveformCanvas(
     // loop always runs. The bars still follow the live rmsLevel while
     // listening — that is data, not decoration.
     val inf = rememberInfiniteTransition(label = "micWaveInf")
-    val phase = inf.animateFloat(
+    val phase = inf.guardedAnimateFloat(
         initialValue = 0f,
         targetValue = 6.283f,
         animationSpec = infiniteRepeatable(

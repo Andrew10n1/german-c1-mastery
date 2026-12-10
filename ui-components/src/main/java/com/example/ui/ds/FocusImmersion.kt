@@ -54,6 +54,7 @@ import androidx.compose.ui.semantics.semantics
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.Motion
 import kotlin.math.sqrt
+import com.example.ui.theme.guardedAnimateFloat
 
 /**
  * Shared-element scopes for the anchor morph (artwork from the daily anchor
@@ -524,7 +525,7 @@ fun DsSkeletonLine(
     // is gated: a remember below the reduced-motion branch would shift
     // slots if the flag ever flipped at runtime (P2-5).
     val transition = androidx.compose.animation.core.rememberInfiniteTransition(label = "skeleton")
-    val pulse by transition.animateFloat(
+    val pulse by transition.guardedAnimateFloat(
         initialValue = 0.25f,
         targetValue = 0.5f,
         animationSpec = androidx.compose.animation.core.infiniteRepeatable(

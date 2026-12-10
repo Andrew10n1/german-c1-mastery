@@ -37,6 +37,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.ui.theme.guardedAnimateFloat
 
 /**
  * Shared empty / error / loading scenes (4 Dec 2026, worker 4; UNCOMPILED). New file, touches no
@@ -90,8 +91,8 @@ fun ImmersiveStateScreen(
 @Composable
 fun ImmersiveLoading(accent: SkillAccent, tag: String, modifier: Modifier = Modifier, label: String? = "Lädt …") {
     val t = rememberInfiniteTransition(label = "immersive_loading")
-    val breathe by t.animateFloat(0.55f, 1f, infiniteRepeatable(tween(1100), RepeatMode.Reverse), label = "breathe")
-    val sweep by t.animateFloat(-0.4f, 1.4f, infiniteRepeatable(tween(1500, easing = LinearEasing)), label = "sweep")
+    val breathe by t.guardedAnimateFloat(0.55f, 1f, infiniteRepeatable(tween(1100), RepeatMode.Reverse), label = "breathe")
+    val sweep by t.guardedAnimateFloat(-0.4f, 1.4f, infiniteRepeatable(tween(1500, easing = LinearEasing)), label = "sweep")
     ImmersiveBackdrop(accent, modifier.testTag(tag), HeroDecor.Waves) {
         Column(Modifier.fillMaxSize().padding(22.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
             Box(Modifier.fillMaxWidth(0.34f).height(3.dp).clip(RoundedCornerShape(2.dp)).background(Immersive.Glass).testTag("${tag}_bar")) {

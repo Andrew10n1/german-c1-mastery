@@ -54,6 +54,7 @@ import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.roundToInt
 import kotlin.math.sin
+import com.example.ui.theme.guardedAnimateFloat
 
 /** German display labels for assessment dimension ids; unknown ids pass through. */
 fun dimensionLabelDe(id: String): String = when (id) {
@@ -405,7 +406,7 @@ private fun ConcessionFormulaRow(connector: String, rule: String, palette: com.e
 @Composable
 private fun NominalTransformDiagram(before: String, after: String) {    val palette = LocalVibePalette.current
     val inf = rememberInfiniteTransition(label = "nomFlow")
-    val pulseY = inf.animateFloat(
+    val pulseY = inf.guardedAnimateFloat(
         initialValue = 0.1f,
         targetValue = 0.9f,
         animationSpec = infiniteRepeatable(tween(1300, easing = LinearEasing), RepeatMode.Restart),

@@ -57,6 +57,7 @@ import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.sin
+import com.example.ui.theme.guardedAnimateFloat
 
 /**
  * Immersive hubs (4 Dec 2026, redesign worker 2; UNCOMPILED). One signature vector scene per screen
@@ -87,7 +88,7 @@ enum class HubSceneKind { Coach, Ueben, Wortschatz, Grammatik, Sprechen, Werkzeu
 @Composable
 private fun rememberHubClock(seconds: Int = 7): Float {
     val t = rememberInfiniteTransition(label = "hubclock")
-    val v by t.animateFloat(0f, 1f, infiniteRepeatable(tween(seconds * 1000, easing = LinearEasing), RepeatMode.Restart), label = "hubclock_v")
+    val v by t.guardedAnimateFloat(0f, 1f, infiniteRepeatable(tween(seconds * 1000, easing = LinearEasing), RepeatMode.Restart), label = "hubclock_v")
     return v
 }
 

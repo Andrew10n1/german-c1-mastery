@@ -84,6 +84,7 @@ import com.example.audio.LiveConnectionState
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.VibePalette
 import com.example.ui.theme.contentColorOnAccent
+import com.example.ui.theme.guardedAnimateFloat
 
 /**
  * Clean, Breathable Bidirectional Gemini Live Voice Roleplay Stage:
@@ -347,7 +348,7 @@ fun LiveVoiceRoleplayDeck(
     val isConnecting = liveController.connectionState == LiveConnectionState.CONNECTING
 
     val inf = rememberInfiniteTransition(label = "liveOrb")
-    val orbScale = inf.animateFloat(
+    val orbScale = inf.guardedAnimateFloat(
         initialValue = 1.0f,
         targetValue = 1.18f,
         animationSpec = infiniteRepeatable(tween(750, easing = FastOutSlowInEasing), RepeatMode.Reverse),
