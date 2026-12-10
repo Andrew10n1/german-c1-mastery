@@ -19,7 +19,7 @@ class WatchModeTest {
 
     @Test fun clipWindowPadsAndClampsAtZero() {
         assertEquals(750L..3_350L, SentenceMining.clipWindow(cues, 0))
-        assertEquals(0L..3_350L, SentenceMining.clipWindow(listOf(PublishedTranscriptCue("A.", 100L, 2_000L)), 0))
+        assertEquals(0L..2_350L, SentenceMining.clipWindow(listOf(PublishedTranscriptCue("A.", 100L, 2_000L)), 0))
     }
 
     @Test fun clipWindowCapsLengthAndDuration() {
