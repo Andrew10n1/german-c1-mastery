@@ -58,6 +58,8 @@ const val ROUTE_SRS_PROGNOSE = "srs_prognose"
 const val ROUTE_WOCHEN_BRIEF = "wochen_brief"
 // Grammatik fällig (8 Dec 2026): pattern-level spaced repetition, one tile in Fortschritt > Werkzeuge.
 const val ROUTE_GRAMMATIK_FAELLIG = "grammatik_faellig"
+const val ROUTE_REVIEW_QUEUE = "inhalte_pruefen"
+const val ROUTE_LEECHES = "problemwoerter"
 // Prüfungstraining (4 Dec 2026, Instinct): Lesen and Hören exam-format tasks, from Fortschritt > Werkzeuge.
 const val ROUTE_EXAM_TRAINING = "exam_training"
 // Modelltest (4 Dec 2026, Instinct): fixed Goethe-C1-format mock exams, opened from Prüfungstraining.
@@ -129,7 +131,7 @@ internal fun dockRouteFor(route: String?): String? = when (route) {
     // Audit M5 (3 Dec 2026, Instinct, lane I): the Fortschritt > Werkzeuge tools lit no
     // dock item; their parent Fortschritt belongs to Heute.
     ROUTE_FEHLER_JOURNAL, ROUTE_SCHWACHSTELLEN, ROUTE_WORT_SICHTUNGEN, ROUTE_DIKTAT, ROUTE_REGISTER_LEITER,
-    ROUTE_SRS_PROGNOSE, ROUTE_WOCHEN_BRIEF, ROUTE_GRAMMATIK_FAELLIG, ROUTE_EXAM_TRAINING, ROUTE_EXAM_MOCK, ROUTE_EXAM_MOCK_GOETHE, ROUTE_HOEREN_UEBUNG,
+    ROUTE_SRS_PROGNOSE, ROUTE_WOCHEN_BRIEF, ROUTE_GRAMMATIK_FAELLIG, ROUTE_REVIEW_QUEUE, ROUTE_LEECHES, ROUTE_EXAM_TRAINING, ROUTE_EXAM_MOCK, ROUTE_EXAM_MOCK_GOETHE, ROUTE_HOEREN_UEBUNG,
     ROUTE_DIKTAT_BANK, ROUTE_SATZORDNUNG, ROUTE_BUNDESTAG_SPRECHEN -> ROUTE_HUB
     ROUTE_LESESAAL -> ROUTE_BIBLIOTHEK
     // Everything Studio's bands and tool tiles open keeps Studio lit (Schreibaufgaben, Hörbuch,

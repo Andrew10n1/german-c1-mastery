@@ -23,13 +23,17 @@ object GrammarBankLoader {
     /** Asset files read in order; later batches are added here. */
     val ASSET_NAMES = listOf("c1_grammar_bank.json")
 
-    fun load(context: Context?): List<C1QuizItem> {
+    /**
+     * [humanReviewedIds]: item ids the learner approved in the human-review queue (10 Dec 2026). Those items are served with
+     * human-reviewed provenance (`isAiGenerated = false`, the "von dir geprüft" source title); all others keep "KI-generiert".
+     */
+    fun load(context: Context?, humanReviewedIds: Set<String> = emptySet()): List<C1QuizItem> {
         if (context == null) return emptyList()
         val seen = mutableSetOf<String>()
         return ASSET_NAMES.flatMap { name ->
             val raw = runCatching { context.assets.open(name).bufferedReader().use { it.readText() } }.getOrNull()
                 ?: return@flatMap emptyList()
-            runCatching { parse(JSONObject(raw)) }
+            runCatching { parse(JSONObject(raw), humanReviewedIds) }
                 .onFailure { Log.w(TAG, "$name unreadable, skipped: ${it.message}") }
                 .getOrDefault(emptyList())
         }.filter { seen.add(it.id) }
@@ -43,7 +47,7 @@ object GrammarBankLoader {
         else -> ErrorArchetype.REGISTER_COLLOCATION
     }
 
-    fun parse(root: JSONObject): List<C1QuizItem> {
+    fun parse(root: JSONObject, humanReviewedIds: Set<String> = emptySet()): List<C1QuizItem> {
         val topics = root.optJSONArray("topics") ?: return emptyList()
         val notice = root.optString("noticeDe")
         val out = mutableListOf<C1QuizItem>()
@@ -69,8 +73,12 @@ object GrammarBankLoader {
                         visualDiagram = if (pillar == C1Pillar.SATZGEFUEGE) VisualDiagramType.SENTENCE_BRACKET_ARCH
                             else VisualDiagramType.COLLOCATION_NETWORK,
                         explanationDe = item.getString("explanationDe"), explanationEn = "", trapNote = "",
-                        isAiGenerated = true,
-                        sourceResourceTitle = "KI-generierte C1-Grammatikübung",
+                        isAiGenerated = item.getString("id") !in humanReviewedIds,
+                        sourceResourceTitle = if (item.getString("id") in humanReviewedIds) {
+                            com.example.domain.engine.HumanReviewQueue.APPROVED_SOURCE_TITLE_DE
+                        } else {
+                            "KI-generierte C1-Grammatikübung"
+                        },
                         sourceResourceAccessNote = notice
                     )
                 }.onFailure { Log.w(TAG, "Skipping grammar item ${item.optString("id", "?")}: ${it.message}") }

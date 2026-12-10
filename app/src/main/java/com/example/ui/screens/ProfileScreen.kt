@@ -126,6 +126,8 @@ fun ProfileScreen(
     /** 7 Dec 2026 (M3): on-device FSRS personaliser status; null hides the group. */
     fsrsStatus: com.example.domain.engine.FsrsPersonalizationStatus? = null,
     onResetFsrs: () -> Unit = {},
+    targetRetention: Float = 0.90f,
+    onTargetRetentionChange: ((Float) -> Unit)? = null,
     onAllowFsrsFitting: () -> Unit = {},
     onSelectThemeMode: (com.example.ui.theme.ThemeMode) -> Unit = {},
     savedWords: List<SavedWordReviewItem> = emptyList(),
@@ -868,6 +870,8 @@ fun ProfileScreen(
                     )
                 }
             }
+
+            onTargetRetentionChange?.let { RetentionSettingGroup(retention = targetRetention, onChange = it) }
 
             FsrsPersonalizerStatusGroup(
                 status = fsrsStatus,
