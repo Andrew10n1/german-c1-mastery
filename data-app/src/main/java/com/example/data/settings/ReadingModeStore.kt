@@ -6,8 +6,9 @@ import androidx.core.content.edit
 /**
  * Sepia/AMOLED reading modes (10 Dec 2026, item 10, lane S): the learner's preferred reading
  * appearance. Own file next to AppPreferenceStores so the lanes do not touch the same file; same
- * SharedPreferences pattern as ReadingState, cleared by "Alle Lerndaten löschen" together with the
- * other learner-state prefs.
+ * SharedPreferences pattern as ReadingState. Appearance is a preference, not learner progress:
+ * this file deliberately SURVIVES "Alle Lerndaten löschen" (owner ruling via merge lane,
+ * 10 Dec 2026) - do not add it to the wipe list in MainViewModel.
  */
 object ReadingModeStore {
     const val PREFS = "sonare_reading_mode"

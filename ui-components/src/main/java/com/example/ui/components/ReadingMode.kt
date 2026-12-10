@@ -37,7 +37,9 @@ fun readingModeColors(mode: Int): ReadingModeColors? = when (mode) {
         background = Color(0xFFF4ECD8),
         surface = Color(0xFFEDE2C8),
         text = Color(0xFF433422),
-        textMuted = Color(0xFF7A6A50)
+        // Merge-lane review (10 Dec 2026): #7A6A50 computed to ~4.4:1 on the sepia paper,
+        // just under the 4.5:1 AA bar; #756050 sits at ~5.0:1 on background and ~4.6:1 on surface.
+        textMuted = Color(0xFF756050)
     )
     ReadingModeStore.MODE_AMOLED -> ReadingModeColors(
         background = Color(0xFF000000),
