@@ -571,6 +571,7 @@ private fun PodcastDetail(
                     showOpenLink = false,
                     modifier = Modifier.fillMaxWidth().testTag("podcast_video_player")
                 )
+                com.example.ui.components.SentenceCardsSection(modifier = Modifier.fillMaxWidth().testTag("podcast_sentence_cards"))
             } else {
                 LinkOnlyCard(entry, onOpenPage = { uri.openSafely(entry.pageUrl) })
             }
