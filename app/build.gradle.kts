@@ -11,6 +11,11 @@ plugins {
 }
 
 android {
+  lint {
+    // 10 Dec 2026 (Instinct): explicit baseline path - the module-default
+    // lint-baseline.xml was not honored by AGP 9.1.1 in CI (run 48593144278).
+    baseline = file("lint-baseline.xml")
+  }
   namespace = "com.example"
   compileSdk { version = release(36) { minorApiLevel = 1 } }
 
