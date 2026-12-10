@@ -149,12 +149,24 @@ object AnkiApkgImport {
      * compat collection.anki2 in those packages is only a placeholder, so the compressed real
      * collection is always decoded instead of ever reading that copy.
      */
+    /** API-24-safe read of up to [n] bytes (the platform helper needs API 33; lint NewApi). */
+    private fun readUpTo(input: InputStream, n: Int): ByteArray {
+        val buf = ByteArray(n)
+        var off = 0
+        while (off < n) {
+            val r = input.read(buf, off, n - off)
+            if (r < 0) break
+            off += r
+        }
+        return if (off == n) buf else buf.copyOf(off)
+    }
+
     private fun unpack(apkg: File, context: Context): File {
         val dbFile = File(context.cacheDir, "anki-import-collection-${apkg.hashCode()}.anki2")
         ZipFile(apkg).use { zip ->
             for (name in listOf("collection.anki21b", "collection.anki21", "collection.anki2")) {
                 val entry = zip.getEntry(name) ?: continue
-                val head = zip.getInputStream(entry).use { it.readNBytes(SQLITE_MAGIC.size) }
+                val head = zip.getInputStream(entry).use { readUpTo(it, SQLITE_MAGIC.size) }
                 if (head.contentEquals(SQLITE_MAGIC)) {
                     zip.getInputStream(entry).use { input ->
                         dbFile.outputStream().use { input.copyTo(it) }
@@ -173,7 +185,7 @@ object AnkiApkgImport {
                         dbFile.delete()
                         error("Die Sammlung in diesem Paket ist beschädigt und kann nicht gelesen werden.")
                     }
-                    val magic = dbFile.inputStream().use { it.readNBytes(SQLITE_MAGIC.size) }
+                    val magic = dbFile.inputStream().use { readUpTo(it, SQLITE_MAGIC.size) }
                     if (magic.contentEquals(SQLITE_MAGIC)) return dbFile
                     dbFile.delete()
                     error("Die Sammlung in diesem Paket ist beschädigt und kann nicht gelesen werden.")
