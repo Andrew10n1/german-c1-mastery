@@ -1,6 +1,8 @@
 package com.example.ui.screens
 
 import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
@@ -18,11 +20,11 @@ import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /** 10 Dec 2026 (20/10 items 4 and 8): review swipe/buttons, leech remediation taps, retention presets. Fixtures are labelled test data. */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "w390dp-h840dp-normal-notlong-notround-420dpi")
 class ReviewLeechRetentionUiTest {
     @get:Rule
@@ -76,17 +78,16 @@ class ReviewLeechRetentionUiTest {
         assertEquals(listOf("fixture_c1" to true), answers)
     }
 
-    @Test fun retentionPresetsReportTheirFractionAndAnOffPresetValueIsShownAsCustom() {
+    @Test fun retentionPresetReportsItsFraction() {
         var chosen = 0f
-        var value = 0.90f
-        compose.setContent { GermanC1Theme { RetentionSettingGroup(retention = value, onChange = { chosen = it }) } }
-        compose.onNodeWithTag("retention_preset_95").performScrollTo().performClick()
+        compose.setContent { GermanC1Theme { RetentionSettingGroup(retention = 0.90f, onChange = { chosen = it }) } }
+        compose.onNodeWithTag("retention_preset_95").assertIsDisplayed().performClick()
         assertEquals(0.95f, chosen, 1e-6f)
         compose.onNodeWithTag("retention_headline").assertExists()
     }
 
     @Test fun customRetentionKeepsItsValue() {
         compose.setContent { GermanC1Theme { RetentionSettingGroup(retention = 0.88f, onChange = {}) } }
-        compose.onNodeWithTag("retention_note").assertExists()
+        compose.onNodeWithTag("retention_note").assertTextContains("Eigener Wert: 88 %.", substring = true)
     }
 }

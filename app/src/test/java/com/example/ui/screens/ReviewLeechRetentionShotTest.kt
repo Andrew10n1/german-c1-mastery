@@ -7,11 +7,11 @@ import com.example.domain.engine.ReviewLine
 import com.example.ui.theme.GermanC1Theme
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /** Render evidence for the review queue, Problemwörter and the retention group (fixtures are labelled test data). Runs with BEAT_SCREENSHOTS. */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "w390dp-h840dp-normal-notlong-notround-420dpi")
 class ReviewLeechRetentionShotTest : BeatShotTestBase() {
     @Test fun reviewQueue() {
