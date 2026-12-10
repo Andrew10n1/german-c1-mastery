@@ -18,8 +18,57 @@ object CheckIn {
         maxItems = 16,
         minPerPillar = 1,
         seTarget = 0.45,
-        avoidItemIds = seenItemIds
+        avoidItemIds = seenItemIds,
+        minPerSkill = 2
     )
+
+    /** Largest move of one pillar's mastery (0-100 scale) a single check-in may cause. */
+    const val BLEND_MAX_STEP = 6f
+    /** Share of the Kalman gain that is applied: a short, noisy measurement only nudges. */
+    private const val BLEND_DAMPING = 0.5f
+    private const val BLEND_MAX_WEIGHT = 0.35f
+
+    /** One pillar after blending: [after] is what the learner model should hold now. */
+    data class BlendedPillar(
+        val pillar: com.example.domain.model.C1Pillar,
+        val before: Float,
+        val measured: Float,
+        val after: Float,
+        val sigmaAfter: Float,
+        val weight: Float
+    )
+
+    /**
+     * Blend a check-in into the level the learner model already holds (10 Dec 2026, owner decision: "nudge toward measured,
+     * damped"). Per pillar that has at least one check-in answer: weight = 0.5 x Kalman gain (current sigma^2 over current plus
+     * measured sigma^2), capped at 0.35; the move is capped at [BLEND_MAX_STEP] mastery points; the sigma shrinks only by half
+     * of the information the measurement carries. Pillars without an answer are untouched. A pillar that moved a lot in
+     * practice since the last placement is pulled back only a little, because the measurement is short and the practice
+     * estimate is the better-informed one. Pure.
+     */
+    fun blend(
+        current: Map<com.example.domain.model.C1Pillar, Pair<Float, Float>>,
+        result: PlacementEngine.PlacementResult
+    ): List<BlendedPillar> = result.placedPillars.mapNotNull { placed ->
+        if (placed.answered < 1) return@mapNotNull null
+        val (mastery, sigma) = current[placed.pillar] ?: return@mapNotNull null
+        val sCur = sigma.coerceAtLeast(1f)
+        val sMeas = placed.confidenceSigma.coerceAtLeast(1f)
+        val gain = (sCur * sCur) / (sCur * sCur + sMeas * sMeas)
+        val weight = (gain * BLEND_DAMPING).coerceIn(0f, BLEND_MAX_WEIGHT)
+        val step = ((placed.masteryScore - mastery) * weight).coerceIn(-BLEND_MAX_STEP, BLEND_MAX_STEP)
+        val after = (mastery + step).coerceIn(25f, 95f)
+        val infoAfter = 1f / (sCur * sCur) + BLEND_DAMPING / (sMeas * sMeas)
+        BlendedPillar(placed.pillar, mastery, placed.masteryScore, after, (1f / kotlin.math.sqrt(infoAfter)).coerceIn(5f, 20f), weight)
+    }
+
+    /** German sentence for the check-in result: how many pillars moved, and that the move is small. */
+    fun blendSentence(blended: List<BlendedPillar>): String {
+        val moved = blended.count { kotlin.math.abs(it.after - it.before) >= 0.5f }
+        return if (moved == 0) "Das Check-in bestätigt deine bisherige Einstufung, es hat nichts verschoben."
+        else "Das Check-in hat $moved Bereiche leicht in Richtung des Messwerts verschoben (höchstens ${BLEND_MAX_STEP.toInt()} Punkte je Bereich). " +
+            "Es ist eine kurze Messung, deshalb zählt sie nur gedämpft."
+    }
 
     sealed interface Status {
         /** No placement has ever produced a level point: the Einstufung comes first, no check-in card. */

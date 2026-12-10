@@ -28,6 +28,23 @@ import com.example.domain.model.C1Pillar
  */
 object PlacementEngine {
 
+    /**
+     * Which skill an item measures. Every skill is scored on the SAME theta scale (10 Dec 2026, four-skill placement):
+     * GRAMMATIK items are the eight-pillar grammar and lexis bank, LESEN items are real-text gap tasks, HOEREN items are
+     * real-audio dictations. Schreiben and Sprechen are not measured by the placement.
+     */
+    enum class PlacementSkill(val labelDe: String) {
+        GRAMMATIK("Grammatik und Wortschatz"),
+        LESEN("Lesen"),
+        HOEREN("Hören")
+    }
+
+    /**
+     * Placeholder pillar carried by LESEN and HOEREN items, which belong to no grammar pillar. Never read for those
+     * items: every pillar computation in [PlacementCat] filters on [PlacementItem.skill] first.
+     */
+    val NON_GRAMMAR_PILLAR: C1Pillar = C1Pillar.RHETORIK
+
     /** One placement item: a C1 quiz question tagged with the pillar it measures. */
     data class PlacementItem(
         val id: String,
@@ -51,8 +68,23 @@ object PlacementEngine {
         /** Per-item overrides on the logit scale; null = derive from [difficultyTier] (see [PlacementCat]). */
         val betaOverride: Float? = null,
         val discriminationOverride: Float? = null,
-        val guessingOverride: Float? = null
-    )
+        val guessingOverride: Float? = null,
+        /** The skill this item measures; GRAMMATIK for the original bank. */
+        val skill: PlacementSkill = PlacementSkill.GRAMMATIK,
+        /** LESEN: the text the question refers to (shown above the prompt). */
+        val passageDe: String? = null,
+        /** HOEREN: bundled audio asset path. An item with audio is a dictation: see [PlacementDictation]. */
+        val audioAsset: String? = null,
+        /** HOEREN: the sentence that was spoken; shown after answering and used to score the typed answer. */
+        val referenceTextDe: String? = null,
+        /**
+         * Items sharing a testlet (several gaps of one reading text) are not independent. The CAT asks at most one item per
+         * testlet so local dependence cannot overstate precision. Null = its own testlet.
+         */
+        val testletId: String? = null
+    ) {
+        val isDictation: Boolean get() = audioAsset != null
+    }
 
     /** The learner's answer to one placement item. */
     data class PlacementAnswer(

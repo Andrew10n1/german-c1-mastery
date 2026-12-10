@@ -16,6 +16,11 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.LocalContext
+import com.example.domain.engine.PlacementDictation
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -54,6 +59,7 @@ import com.example.ui.ds.GlassState
 import com.example.ui.ds.GlassTile
 import com.example.ui.ds.HeroDecor
 import com.example.ui.ds.Immersive
+import androidx.compose.foundation.layout.heightIn
 import com.example.ui.ds.ImmersiveBackdrop
 import com.example.ui.ds.ImmersiveButton
 import com.example.ui.ds.SkillAccent
@@ -79,7 +85,9 @@ internal fun PlacementResultScreen(
     palette: VibePalette,
     onFinished: () -> Unit,
     /** True for the 4-week Check-in: other heading, an honest note that it only adds to the Verlauf line. */
-    checkIn: Boolean = false
+    checkIn: Boolean = false,
+    /** Check-in only: one sentence on what the blend moved in the learner model. */
+    blendNote: String? = null
 ) {
     val ac = SkillAccent.Schreiben // violet: Pruefung indigo read as flat navy in renders
     val cat = r.cat
@@ -140,8 +148,8 @@ internal fun PlacementResultScreen(
         if (checkIn) {
             Spacer(Modifier.height(10.dp))
             Text(
-                "Das Check-in ergänzt nur deine Verlaufslinie. Deine Übungsplanung ändert es nicht, und weil es kürzer ist als " +
-                    "die erste Einstufung, ist die Spanne größer.",
+                (blendNote ?: "Das Check-in ergänzt deine Verlaufslinie.") +
+                    " Weil es kürzer ist als die erste Einstufung, ist die Spanne größer.",
                 modifier = Modifier.fillMaxWidth().testTag("checkin_result_note"),
                 style = LabelBody,
                 color = Color.White.copy(alpha = 0.8f)
@@ -156,6 +164,18 @@ internal fun PlacementResultScreen(
                 style = LabelBody,
                 color = Color.White.copy(alpha = 0.8f)
             )
+        }
+        val measuredSkills = cat?.skills.orEmpty().filter { it.answered > 0 }
+        if (measuredSkills.isNotEmpty()) {
+            Spacer(Modifier.height(24.dp))
+            Text("DEINE FERTIGKEITEN", style = DaylightLabel, color = Color.White.copy(alpha = 0.7f), modifier = Modifier.fillMaxWidth())
+            Spacer(Modifier.height(6.dp))
+            measuredSkills.forEach { sk ->
+                Row(Modifier.fillMaxWidth().padding(vertical = 5.dp).testTag("placement_skill_${sk.skill.name.lowercase()}"), verticalAlignment = Alignment.CenterVertically) {
+                    Text(sk.skill.labelDe, modifier = Modifier.weight(1f), style = LabelBody, color = Color.White)
+                    Text(placementSkillLabel(sk), style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.SemiBold, fontSize = 14.sp), color = Color.White.copy(alpha = 0.75f))
+                }
+            }
         }
         Spacer(Modifier.height(28.dp))
         Text("${r.placedPillars.size} BEREICHE", style = DaylightLabel, color = Color.White.copy(alpha = 0.7f), modifier = Modifier.fillMaxWidth())
@@ -200,7 +220,7 @@ internal fun PlacementResultScreen(
             Spacer(Modifier.height(10.dp))
         }
         Text(
-            "Nicht bewertet: Hören, Lesen, Schreiben, Sprechen.",
+            placementNotAssessedLine(cat),
             style = LabelBody,
             color = Color.White.copy(alpha = 0.75f),
             modifier = Modifier.fillMaxWidth()
@@ -209,6 +229,21 @@ internal fun PlacementResultScreen(
         ImmersiveButton(if (checkIn) "Zurück zu Fortschritt" else "Weiter zu Heute", onFinished, "placement_continue", accent = ac)
         Spacer(Modifier.height(28.dp))
     }
+}
+
+/** Skill row label: the band, "vorläufig" with a single answer (a skill's estimate rests on a handful of questions). */
+internal fun placementSkillLabel(sk: PlacementCat.SkillEstimate): String =
+    if (sk.answered < 2) "vorläufig, ${sk.band.labelDe}" else sk.band.labelDe
+
+/** Which of the four skills the placement did not measure: Schreiben and Sprechen always, Lesen/Hören when no question was answered. */
+internal fun placementNotAssessedLine(cat: PlacementCat.Summary?): String {
+    val measured = cat?.skills.orEmpty().filter { it.answered > 0 }.map { it.skill }.toSet()
+    val missing = buildList {
+        if (PlacementEngine.PlacementSkill.HOEREN !in measured) add("Hören")
+        if (PlacementEngine.PlacementSkill.LESEN !in measured) add("Lesen")
+        add("Schreiben"); add("Sprechen")
+    }
+    return "Nicht bewertet: ${missing.joinToString(", ")}."
 }
 
 /** Five band cells shaded by posterior probability; the estimated band is marked with a bar underneath. */
@@ -334,6 +369,10 @@ internal fun PlacementQuestionContent(
     onNext: () -> Unit
 ) {
     val ac = SkillAccent.Schreiben // violet: Pruefung indigo read as flat navy in renders
+    var typed by rememberSaveable(item.id) { mutableStateOf("") }
+    val context = LocalContext.current
+    var player by remember(item.id) { mutableStateOf<android.media.MediaPlayer?>(null) }
+    DisposableEffect(item.id) { onDispose { runCatching { player?.release() }; player = null } }
     Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = 22.dp, vertical = 20.dp)) {
         // Exit and undo (7 Dec 2026, UX audit P1-9): Zurück reopens the previous question read-only
         // (an answered question is final once its explanation was shown), Später leaves without scoring;
@@ -362,13 +401,22 @@ internal fun PlacementQuestionContent(
         }
         Spacer(Modifier.height(26.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(item.pillar.titleDe.uppercase(), style = DaylightLabel, color = Color.White.copy(alpha = 0.7f), modifier = Modifier.weight(1f, fill = false))
+            Text((if (item.skill == PlacementEngine.PlacementSkill.GRAMMATIK) item.pillar.titleDe else item.skill.labelDe).uppercase(), style = DaylightLabel, color = Color.White.copy(alpha = 0.7f), modifier = Modifier.weight(1f, fill = false))
             Spacer(Modifier.width(10.dp))
             GlassChip(if (item.modelDrafted) "modellgeschätzt" else "Originaltext", Modifier.testTag("placement_provenance"))
         }
         item.instructionDe?.let {
             Spacer(Modifier.height(10.dp))
             Text(it, style = LabelBody.copy(fontSize = 14.sp), color = Color.White.copy(alpha = 0.75f))
+        }
+        item.passageDe?.let { passage ->
+            Spacer(Modifier.height(12.dp))
+            Text(
+                passage,
+                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Color.White.copy(alpha = 0.07f)).padding(14.dp).testTag("placement_passage"),
+                style = LabelBody.copy(fontSize = 15.sp, lineHeight = 23.sp),
+                color = Color.White.copy(alpha = 0.92f)
+            )
         }
         Spacer(Modifier.height(10.dp))
         Text(
@@ -378,7 +426,33 @@ internal fun PlacementQuestionContent(
             color = Color.White
         )
         Spacer(Modifier.height(22.dp))
-        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        if (item.isDictation) {
+            // Hören: one real recording, typed answer; scored word by word (PlacementDictation), fed to the CAT as right/wrong.
+            DsButton("Aufnahme abspielen", {
+                runCatching { player?.release() }
+                player = item.audioAsset?.let { playAssetAudio(context, it) }
+            }, tone = DsButtonTone.Text, tag = "placement_audio_play")
+            Spacer(Modifier.height(10.dp))
+            BasicTextField(
+                value = typed,
+                onValueChange = { if (chosenOption == null) typed = it },
+                readOnly = chosenOption != null,
+                textStyle = LabelBody.copy(color = Color.White, fontSize = 17.sp, lineHeight = 26.sp),
+                cursorBrush = SolidColor(Color.White),
+                modifier = Modifier.fillMaxWidth().heightIn(min = 90.dp).clip(RoundedCornerShape(12.dp))
+                    .background(Immersive.Surface2).padding(16.dp).testTag("placement_dictation_input")
+            )
+            if (chosenOption == null) {
+                Spacer(Modifier.height(12.dp))
+                ImmersiveButton("Antwort prüfen", {
+                    onOptionChosen(PlacementDictation.chosenIndex(item.referenceTextDe.orEmpty(), typed))
+                }, "placement_dictation_submit", accent = ac)
+            } else if (typed.isNotBlank()) {
+                Spacer(Modifier.height(8.dp))
+                val pct = (PlacementDictation.wordShare(item.referenceTextDe.orEmpty(), typed) * 100).toInt()
+                Text("$pct % der Wörter erkannt.", style = LabelBody.copy(fontSize = 14.sp), color = Color.White.copy(alpha = 0.75f), modifier = Modifier.testTag("placement_dictation_share"))
+            }
+        } else Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item.options.forEachIndexed { optionIndex, option ->
                 val state = when {
                     chosenOption == null -> GlassState.Idle
@@ -395,7 +469,7 @@ internal fun PlacementQuestionContent(
         if (chosenOption != null) {
             Spacer(Modifier.height(20.dp))
             Text(
-                if (chosenOption == item.correctIndex) "Richtig." else "Nicht ganz.",
+                if (chosenOption == item.correctIndex) (if (item.isDictation) "Gut verstanden." else "Richtig.") else "Nicht ganz.",
                 style = daylightSerif(24.sp),
                 color = Color.White,
                 modifier = Modifier.testTag("placement_verdict")
@@ -416,8 +490,12 @@ internal fun PlacementQuestionContent(
         }
         Spacer(Modifier.height(18.dp))
         Text(
-            if (item.modelDrafted) "Diese Frage ist modellgeschätzt: von einem Modell entworfen, nicht von Menschen geprüft."
-            else "Ein echter Satz aus einer freien Quelle, nur die Lücke ist gesetzt.",
+            when {
+                item.modelDrafted -> "Diese Frage ist modellgeschätzt: von einem Modell entworfen, nicht von Menschen geprüft."
+                item.isDictation -> "Eine echte Aufnahme aus einer freien Quelle (Tatoeba), unverändert."
+                item.skill == PlacementEngine.PlacementSkill.LESEN -> "Ein echter Text aus einer freien Quelle (Wikipedia), nur die Aufgabe ist gesetzt."
+                else -> "Ein echter Satz aus einer freien Quelle, nur die Lücke ist gesetzt."
+            },
             style = LabelBody.copy(fontSize = 13.sp, lineHeight = 18.sp),
             color = Color.White.copy(alpha = 0.6f)
         )
@@ -517,6 +595,7 @@ fun PlacementScreen(
 ) {
     val items by viewModel.placementItems.collectAsStateWithLifecycle()
     val result by viewModel.placementResult.collectAsStateWithLifecycle()
+    val blendNote by viewModel.checkInBlendNote.collectAsStateWithLifecycle()
     val ac = SkillAccent.Schreiben // violet: Pruefung indigo read as flat navy in renders
     // Keep showing the result while the screen is being left, so clearing it for a retake does not flash question 1.
     var held by remember { mutableStateOf<PlacementEngine.PlacementResult?>(null) }
@@ -531,6 +610,7 @@ fun PlacementScreen(
                     r = r,
                     palette = com.example.ui.theme.LocalVibePalette.current,
                     checkIn = checkIn,
+                    blendNote = blendNote,
                     onFinished = {
                         leaving = true
                         viewModel.clearPlacementResult()
