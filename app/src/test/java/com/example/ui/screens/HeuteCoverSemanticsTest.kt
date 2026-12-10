@@ -4,6 +4,7 @@ import androidx.activity.ComponentActivity
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertContentDescriptionEquals
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -90,6 +91,18 @@ class HeuteCoverSemanticsTest {
             }
         }
         step()
+    }
+
+    @Test
+    fun explicitFatigueSuggestsShorterDurationWithoutChangingSelection() {
+        showHeute()
+        click("heute_duration_chip")
+        compose.onNodeWithTag("heute_duration_suggestion").assertDoesNotExist()
+        click("heute_duration_tired")
+        compose.onNodeWithTag("heute_duration_suggestion").assertTextContains("Vorschlag: 15 Min.", substring = true)
+        compose.onNodeWithText("Jetzt eintauchen · 25 Min", substring = true).assertExists()
+        click("heute_duration_tired")
+        compose.onNodeWithTag("heute_duration_suggestion").assertDoesNotExist()
     }
 
     @Test

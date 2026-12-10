@@ -28,9 +28,12 @@ import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
+import androidx.compose.material3.FilterChip
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -53,6 +56,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.local.DailyActivityEntity
 import com.example.data.local.LearningObservationEntity
+import com.example.domain.engine.SessionLengthSuggestion
 import com.example.ui.ds.AppButton
 import com.example.ui.ds.DaylightLabel
 import com.example.ui.ds.DaylightSkill
@@ -470,12 +474,31 @@ internal fun HeuteDurationSheet(
     options: List<Int>,
     selected: Int,
     planMinutes: Int,
+    minutesToday: Int,
+    goalMinutes: Int,
     onSelect: (Int) -> Unit,
     onDismiss: () -> Unit
 ) {
+    // Self-report is only for this picker visit; it is not inferred or persisted.
+    var tired by remember { mutableStateOf(false) }
+    val suggestion = SessionLengthSuggestion.suggest(options, minutesToday, goalMinutes, tired, selected)
     ImmersiveModalSheet(title = "Wie lange heute?", onDismiss = onDismiss, tag = "heute_duration_sheet") {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            DurationSegments(options = options, selected = selected, onSelect = onSelect)
+            DurationSegments(
+                options = options, selected = selected, onSelect = onSelect,
+                suggested = suggestion.minutes.takeIf { suggestion.reasonDe != null && it != selected }
+            )
+            FilterChip(
+                selected = tired, onClick = { tired = !tired },
+                label = { Text("Ich bin müde") }, modifier = Modifier.testTag("heute_duration_tired")
+            )
+            suggestion.reasonDe?.let { reason ->
+                Text(
+                    "Vorschlag: ${suggestion.minutes} Min. $reason",
+                    color = PaletteB.TextPrimary,
+                    modifier = Modifier.testTag("heute_duration_suggestion")
+                )
+            }
             if (selected != planMinutes) {
                 Text(
                     text = "Pfad ≈ $planMinutes Min, gewählt: $selected Min.",

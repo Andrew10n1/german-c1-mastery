@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -283,7 +284,8 @@ internal fun DurationSegments(
     options: List<Int>,
     selected: Int,
     onSelect: (Int) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    suggested: Int? = null
 ) {
     val palette = LocalVibePalette.current
     Row(
@@ -308,8 +310,9 @@ internal fun DurationSegments(
                     // selected = 16% violet fill + violet text, unselected = ElevatedSurface.
                     .clip(RoundedCornerShape(12.dp))
                     .background(if (on) com.example.ui.ds.PaletteB.AccentViolet.copy(alpha = 0.16f) else com.example.ui.ds.PaletteB.ElevatedSurface)
+                    .then(if (!on && minutes == suggested) Modifier.border(1.dp, com.example.ui.ds.PaletteB.AccentVioletLight, RoundedCornerShape(12.dp)) else Modifier)
                     .clickable { onSelect(minutes) }
-                    .semantics { contentDescription = "$minutes Minuten" }
+                    .semantics { contentDescription = if (minutes == suggested) "$minutes Minuten, vorgeschlagen" else "$minutes Minuten" }
                     .testTag("duration_$minutes"),
                 contentAlignment = Alignment.Center
             ) {

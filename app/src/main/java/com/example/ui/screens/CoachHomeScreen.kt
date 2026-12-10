@@ -256,6 +256,8 @@ fun CoachHomeScreen(
                 options = durationOptions,
                 selected = selectedMinutes,
                 planMinutes = totalMinutes,
+                minutesToday = controlState.minutesToday,
+                goalMinutes = controlState.dailyGoalMinutes,
                 onSelect = { selectedMinutes = it },
                 onDismiss = { durationSheetOpen = false }
             )
