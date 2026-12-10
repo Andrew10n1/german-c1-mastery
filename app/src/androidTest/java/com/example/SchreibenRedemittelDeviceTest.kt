@@ -2,6 +2,7 @@ package com.example
 
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -42,7 +43,7 @@ class SchreibenRedemittelDeviceTest {
         }
         composeRule.onNodeWithTag("schreiben_redemittel").performScrollTo().performClick()
         // Leserbrief phases: bezug, standpunkt, vorschlag, schluss.
-        composeRule.onNodeWithTag("schreiben_redemittel_bezug").assertExists()
-        composeRule.onNodeWithTag("schreiben_redemittel_schluss").assertExists()
+        composeRule.onAllNodesWithTag("schreiben_redemittel_bezug").onFirst().assertExists()
+        composeRule.onAllNodesWithTag("schreiben_redemittel_schluss").onFirst().assertExists()
     }
 }

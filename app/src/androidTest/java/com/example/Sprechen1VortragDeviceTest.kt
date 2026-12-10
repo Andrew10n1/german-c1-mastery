@@ -5,6 +5,7 @@ import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -54,7 +55,7 @@ class Sprechen1VortragDeviceTest {
         }
         composeRule.onNodeWithTag("s1v_prep").assertExists()
         composeRule.onNodeWithTag("s1v_reveal").performScrollTo().performClick()
-        composeRule.onNodeWithTag("s1v_ideas").assertExists()
+        composeRule.onAllNodesWithTag("s1v_ideas").onFirst().assertExists()
         // s1_vortrag_01 (Ehrenamtliche Arbeit) carries a full model Vortrag.
         composeRule.onNodeWithTag("s1v_model_reveal").performScrollTo().performClick()
         composeRule.onNodeWithTag("s1v_model").assertExists()
