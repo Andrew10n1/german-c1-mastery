@@ -18,7 +18,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
@@ -32,7 +32,7 @@ import org.robolectric.annotation.Config
  * real migration object against a hand-built v24 database and assert the
  * same outcomes, plus the DAO round-trip through the real v25 schema.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35])
 class AppDatabaseMigration24To25Test {
     private val context: Context = ApplicationProvider.getApplicationContext()

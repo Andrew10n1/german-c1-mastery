@@ -14,12 +14,12 @@ import org.junit.Assert.assertNull
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /** Real model texts in the Schreiben UI (10 Dec 2026, item 7b): collapsed by default, full text and
  * attribution behind the fold, honest genre mapping (no misleading match). */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "w411dp-h891dp-xxhdpi")
 class SchreibenModelltexteSectionTest {
     @get:Rule

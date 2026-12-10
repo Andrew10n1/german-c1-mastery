@@ -27,7 +27,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
@@ -35,7 +35,7 @@ import org.robolectric.annotation.Config
  * section progress persists across an app restart, and media-quiz mistakes become
  * skill evidence that drives the selection of future practice.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35])
 class PilotSessionRetentionTest {
     private lateinit var db: AppDatabase

@@ -6,7 +6,7 @@ import com.example.ui.SpontaneousEvalUiState
 import com.example.ui.theme.GermanC1Theme
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
@@ -48,7 +48,7 @@ abstract class SessionChromeShotBase : RealContentBase() {
     }
 }
 
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = "w390dp-h844dp-xxhdpi")
 class SessionChromeShotTest : SessionChromeShotBase() {
@@ -56,7 +56,7 @@ class SessionChromeShotTest : SessionChromeShotBase() {
     fun sessionChromeWithExitControl() = capture("session_chrome_exit_390")
 }
 
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = "w1024dp-h720dp-xhdpi")
 class SessionChromeWideShotTest : SessionChromeShotBase() {
@@ -64,7 +64,7 @@ class SessionChromeWideShotTest : SessionChromeShotBase() {
     fun sessionChromeWideWithExitControl() = capture("session_chrome_exit_1024")
 }
 
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = "w1280dp-h800dp-xhdpi")
 class SessionChromeDesktopShotTest : SessionChromeShotBase() {

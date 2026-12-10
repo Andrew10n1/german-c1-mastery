@@ -13,7 +13,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.io.File
 
@@ -22,7 +22,7 @@ import java.io.File
  * shipped asset. The asset test is the gate that no entry ships without a licence record, an rss-stream
  * note or a needs-verification flag, with unique ids and https stream URLs on known hosts.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35])
 class PodcastCatalogueTest {
     private val assets = listOf("src/main/assets", "app/src/main/assets").map { File(it) }.first { it.isDirectory }

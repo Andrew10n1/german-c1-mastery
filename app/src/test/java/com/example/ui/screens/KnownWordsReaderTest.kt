@@ -23,11 +23,11 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /** Known-word chip, toggle and honest help text in the Originaltexte reader (9 Dec 2026). */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "w360dp-h780dp-xxhdpi")
 class KnownWordsReaderTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()

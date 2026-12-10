@@ -16,7 +16,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
@@ -25,7 +25,7 @@ import org.robolectric.annotation.Config
  * while reviewDueSrsCount (has SRS state, due now) and newSrsCount (never
  * studied) split it for display. A fresh profile must not look overdue.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35])
 class SrsDueNewSplitTest {
     private lateinit var db: AppDatabase

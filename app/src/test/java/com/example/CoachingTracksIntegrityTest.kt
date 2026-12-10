@@ -9,7 +9,7 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
@@ -20,7 +20,7 @@ import org.robolectric.annotation.Config
  * reference existing scenarios. Structural checks complement, but cannot
  * replace, editorial and linguistic review.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35])
 class CoachingTracksIntegrityTest {
     private val context: Context = ApplicationProvider.getApplicationContext()

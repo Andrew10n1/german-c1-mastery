@@ -33,7 +33,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.io.File
 
@@ -54,7 +54,7 @@ import java.io.File
  * [PodcastTranscriptPlayerTest] renders in a 1400 dp box (where everything
  * fits without scrolling), so it cannot catch this.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 // The window must match the 390x700 dp viewport the tests render: Robolectric's
 // default display (320x470 dp) is smaller than that box, so a node that
 // performScrollTo() correctly brought into the card's scroll viewport still

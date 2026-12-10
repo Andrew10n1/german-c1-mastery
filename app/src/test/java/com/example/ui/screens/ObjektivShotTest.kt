@@ -11,7 +11,7 @@ import com.example.ui.theme.GermanC1Theme
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
@@ -19,7 +19,7 @@ import org.robolectric.annotation.GraphicsMode
  * Das Objektiv picker (3 Dec 2026, Instinct, lane I). Render + behaviour: tapping the lens
  * adds and removes the focused option, the list fallback shows the same options.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = "w390dp-h844dp-xxhdpi")
 class ObjektivShotTest : BeatShotTestBase() {

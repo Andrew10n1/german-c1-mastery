@@ -12,12 +12,12 @@ import org.junit.Assume.assumeTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import java.io.File
 
 /** Persistence of the one-tap feedback, the calibration nudge and the backup exclusion (8 Dec 2026). UNRUN: no JDK/SDK here. */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 class ExerciseFeedbackPrefsTest {
     private lateinit var context: Context
 

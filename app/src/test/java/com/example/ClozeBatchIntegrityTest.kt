@@ -8,14 +8,14 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
  * Integrity of the wired human-sourced cloze batches (4 Dec 2026, Instinct): lane G Tatoeba batch
  * 002 and Wikinews batch 003, read from the real assets.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35])
 class ClozeBatchIntegrityTest {
     private val context: Context = ApplicationProvider.getApplicationContext()

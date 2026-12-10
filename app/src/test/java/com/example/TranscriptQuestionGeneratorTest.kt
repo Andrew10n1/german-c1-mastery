@@ -4,11 +4,11 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /** 8 Dec 2026: strict validation of model-drafted transcript questions. org.json needs Robolectric. */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35])
 class TranscriptQuestionGeneratorTest {
     private val transcript = "Die Bundesregierung hat gestern beschlossen, den Ausbau der Windenergie deutlich zu beschleunigen. " +

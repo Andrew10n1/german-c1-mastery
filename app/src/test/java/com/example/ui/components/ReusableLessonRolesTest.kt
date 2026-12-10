@@ -35,7 +35,7 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -45,7 +45,7 @@ import androidx.compose.runtime.setValue
  * ConceptVisual, SentenceBuilder, SentenceTransformation, GrammarHighlight (+ GrammarRoleLegend),
  * InteractiveExercise, ReadingContext, and LessonSummaryVisual.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 // Tall window: the deck's controls sit below the fold of the default 470 px screen.
 @Config(sdk = [35], qualifiers = "w390dp-h2200dp")
 class ReusableLessonRolesTest {

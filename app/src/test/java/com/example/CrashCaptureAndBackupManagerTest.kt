@@ -21,7 +21,7 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import java.io.File
 import java.util.concurrent.Executors
@@ -33,7 +33,7 @@ import java.util.concurrent.Executors
  *    restore must never lose the newer of two versions of a row (the
  *    data-loss-capable path).
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 class CrashCaptureAndBackupManagerTest {
 
     @get:Rule

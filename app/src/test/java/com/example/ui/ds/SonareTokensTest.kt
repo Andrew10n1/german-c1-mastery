@@ -8,7 +8,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
@@ -16,7 +16,7 @@ import org.robolectric.annotation.Config
  * where the values were identical (so adopting the tokens could not change a pixel). Contrast of the text
  * tokens is asserted in ThemeContrastTest. Spec: docs/design/sonare-tokens.md.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35])
 class SonareTokensTest {
 

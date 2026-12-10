@@ -14,7 +14,7 @@ import com.example.ui.MainViewModel
 import com.example.ui.theme.GermanC1Theme
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
@@ -33,7 +33,7 @@ import org.robolectric.annotation.GraphicsMode
  * with no manual seeding in the test. Complements RealContentShotTest, which
  * renders home and SessionPlayerScreen separately without navigation.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "w390dp-h840dp-normal-notlong-notround-420dpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class HomeToSessionNavigationTest : BeatShotTestBase() {

@@ -14,7 +14,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
@@ -24,7 +24,7 @@ import java.io.File
  * type chip, the evidence line and "Frage melden". Not a gate; PNGs only, gated behind BEAT_SCREENSHOTS
  * like the other shot suites. Uses the real asset (a Haltung question and a Ja/Nein/nicht-im-Text question).
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = "w411dp-h891dp-xxhdpi")
 class HoerenUebungPreviewShotTest : BeatShotTestBase() {

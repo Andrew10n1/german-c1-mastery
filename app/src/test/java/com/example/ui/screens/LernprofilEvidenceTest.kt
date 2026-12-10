@@ -21,7 +21,7 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.util.concurrent.TimeUnit
@@ -38,7 +38,7 @@ import java.util.concurrent.TimeUnit
  * Deliberately standalone (not on BeatShotTestBase) so it runs in every normal test run:
  * that base skips itself unless BEAT_SCREENSHOTS is set.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = "w390dp-h2400dp-xxhdpi")
 class LernprofilEvidenceTest {

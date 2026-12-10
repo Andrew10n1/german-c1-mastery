@@ -9,7 +9,7 @@ import org.junit.Assert.assertNull
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import java.util.concurrent.Executors
 
@@ -21,7 +21,7 @@ import java.util.concurrent.Executors
  * NativeArticleRepository.loadWithCache needs the network, so it is covered
  * by read-back + desktop/CI device testing, not here.)
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 class CachedArticleDaoTest {
 
     private lateinit var db: AppDatabase

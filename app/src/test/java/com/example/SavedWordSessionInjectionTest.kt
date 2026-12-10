@@ -22,7 +22,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
@@ -31,7 +31,7 @@ import org.robolectric.annotation.Config
  * saved words were reviewed only on the Profile screen and never reached the
  * adaptive queue.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35])
 class SavedWordSessionInjectionTest {
     private lateinit var db: AppDatabase

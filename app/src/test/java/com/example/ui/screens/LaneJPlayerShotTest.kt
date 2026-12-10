@@ -27,7 +27,7 @@ import kotlinx.coroutines.cancel
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
@@ -37,7 +37,7 @@ import java.io.FileOutputStream
  * Lane J (3 Dec 2026 Berlin, Instinct): render proof of the in-session Hören player on the charcoal
  * canvas with the dark card palette, mirroring how VisualSessionBeat mounts it. Layout only: no audio plays.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = "w390dp-h844dp-xxhdpi")
 class LaneJPlayerShotTest {

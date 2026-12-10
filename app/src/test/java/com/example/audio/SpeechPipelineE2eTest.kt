@@ -8,7 +8,7 @@ import org.junit.Assert.assertTrue
 import androidx.compose.runtime.snapshots.Snapshot
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 import kotlin.math.PI
 import kotlin.math.sin
@@ -22,7 +22,7 @@ import kotlin.math.sin
  * native whisper_jni ASR library) are asserted to declare themselves honestly
  * unavailable in this environment instead of pretending to pass.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35])
 class SpeechPipelineE2eTest {
 

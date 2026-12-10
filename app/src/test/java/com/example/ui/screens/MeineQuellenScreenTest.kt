@@ -18,12 +18,12 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.io.File
 
 /** Meine Quellen (8 Dec 2026): list, add, provenance, reader open, delete, honest rejections. */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "w360dp-h780dp-xxhdpi")
 class MeineQuellenScreenTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()

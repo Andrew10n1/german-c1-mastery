@@ -30,7 +30,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
@@ -55,7 +55,7 @@ class PodcastsHelpersTest {
     }
 }
 
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "w411dp-h891dp-xxhdpi")
 class PodcastsScreenTest {
     @get:Rule
@@ -231,7 +231,7 @@ class PodcastsScreenTest {
 }
 
 /** Video feeds (8 Dec 2026): a card per feed, the episode list from the feed, a tap opens the in-app video player. */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "w411dp-h891dp-xxhdpi")
 class PodcastsVideoFeedsTest {
     @get:Rule

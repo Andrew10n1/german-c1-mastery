@@ -18,7 +18,7 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
@@ -26,7 +26,7 @@ import org.robolectric.annotation.Config
  * (7 Dec 2026, UX slice B2/B8). Frozen clock: the entrance animations are stepped by hand. Clicks go through
  * the semantics action so they do not depend on the node being inside the test window.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35])
 class HeuteCoverSemanticsTest {
     @get:Rule

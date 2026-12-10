@@ -22,7 +22,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
@@ -30,7 +30,7 @@ import org.robolectric.annotation.Config
  * Uses the real Room DAO, planner, controller, rubric parser and stage transitions.
  * The injected provider is deterministic and does not claim to test a remote model.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35])
 class AdaptiveLearningTrackLoopIntegrationTest {
     private lateinit var db: AppDatabase

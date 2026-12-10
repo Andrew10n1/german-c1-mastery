@@ -10,7 +10,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
@@ -19,7 +19,7 @@ import org.robolectric.annotation.Config
  * real podcast episode. This test reads the actual bundled asset through the
  * real loader and asserts the integrity contract end-to-end.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35])
 class AuthenticMissionIntegrityTest {
 

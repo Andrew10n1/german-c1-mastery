@@ -27,7 +27,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import java.io.File
 import java.util.concurrent.Executors
@@ -38,7 +38,7 @@ import java.util.concurrent.Executors
  *
  * UNRUN: written without an Android SDK; run on CI (`:app:testDebugUnitTest --tests '*LearnerDataBackupTest'`).
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 class LearnerDataBackupTest {
 
     private lateinit var context: Context

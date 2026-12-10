@@ -8,7 +8,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
@@ -16,7 +16,7 @@ import org.robolectric.annotation.Config
  * hand-written fixtures, not lane content. Robolectric runner because the loader logs through
  * android.util.Log on its skip paths.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35])
 class GrammarClozeLoaderTest {
 

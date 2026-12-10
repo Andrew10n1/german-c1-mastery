@@ -13,7 +13,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
@@ -24,7 +24,7 @@ import java.io.FileOutputStream
  * layers, bitmap and dots, drawn with a circle mask and a squircle-ish rounded mask.
  * Gated like the screenshot test (BEAT_SCREENSHOTS) so it only runs in the screenshots workflow.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = "xxxhdpi")
 class LauncherIconRenderTest {

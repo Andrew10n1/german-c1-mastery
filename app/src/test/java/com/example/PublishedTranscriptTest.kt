@@ -4,10 +4,10 @@ import com.example.audio.*
 import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35])
 class PublishedTranscriptTest {
     @Test fun podcastFeedCarriesPublishedTranscriptWithoutInventingOne() {

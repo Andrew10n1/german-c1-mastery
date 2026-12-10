@@ -9,7 +9,7 @@ import com.example.ui.theme.GermanC1Theme
 import com.example.ui.theme.LocalVibePalette
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
@@ -17,7 +17,7 @@ import org.robolectric.annotation.GraphicsMode
  * Render proof for redesign screens that had no shot (4 Dec 2026, Instinct): SpeakHome and Coach hub.
  * PNGs: redesign_speak_home_390.png, redesign_coach_hub_390.png.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = "w390dp-h844dp-xxhdpi")
 class RedesignUnrenderedShotTest : RealContentBase() {

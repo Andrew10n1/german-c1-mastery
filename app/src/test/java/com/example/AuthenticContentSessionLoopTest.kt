@@ -8,7 +8,7 @@ import com.example.domain.model.*
 import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
@@ -17,7 +17,7 @@ import org.robolectric.annotation.Config
  * demonstrably different next session decision. Uses real contracts and the
  * real asset; mocks only the evidence timestamp where needed.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35])
 class AuthenticContentSessionLoopTest {
 

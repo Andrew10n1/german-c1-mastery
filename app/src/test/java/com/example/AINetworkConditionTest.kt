@@ -14,7 +14,7 @@ import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.io.IOException
 
@@ -25,7 +25,7 @@ import java.io.IOException
  * real network is touched. Live-call sanity checks against the real endpoint
  * are a separate manual pass, not part of the unit suite.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35])
 class AINetworkConditionTest {
 

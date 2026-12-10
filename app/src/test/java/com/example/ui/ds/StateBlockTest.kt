@@ -18,7 +18,7 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
@@ -26,7 +26,7 @@ import org.robolectric.annotation.Config
  * action buttons, the skeleton option, headings and scrollability. Unmerged-tree queries throughout; the
  * clock is hand-stepped because the spinner and skeletons run infinite animations.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35])
 class StateBlockTest {
     @get:Rule

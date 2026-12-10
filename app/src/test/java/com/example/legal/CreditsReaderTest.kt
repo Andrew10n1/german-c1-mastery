@@ -8,7 +8,7 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 
 /**
  * Worker F (28 Nov 2026): the "Bildnachweise" entry in Profil → Rechtliches opens
@@ -85,7 +85,7 @@ class CreditsReaderTest {
  * `Resources.openRawResource(R.raw.credits)`. This only passes once the raw file
  * is named `credits.md` (lowercase); see the note on [loadCreditsMarkdown].
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 class CreditsResourceTest {
 
     @Test

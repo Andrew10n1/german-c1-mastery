@@ -31,7 +31,7 @@ import com.example.ui.theme.GermanC1Theme
 import com.example.ui.theme.LocalVibePalette
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
@@ -41,7 +41,7 @@ import org.robolectric.annotation.GraphicsMode
  * Sprechen (ROUTE_SPEAK), Lernweg (ROUTE_ROADMAP) and the coach debrief
  * (ROUTE_DEBRIEF). Screenshots land in build/screenshots via BeatShotTestBase.shot.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = "w390dp-h844dp-xxhdpi")
 class RouteCoverageShotTest : BeatShotTestBase() {

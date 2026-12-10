@@ -27,7 +27,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
@@ -36,7 +36,7 @@ import org.robolectric.annotation.Config
  *  2. correct/wrong answer states carry a mark and a spoken state, never colour alone,
  *  3. the app destinations do not clip or overflow text at font scale 2.0.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [34], qualifiers = "w390dp-h840dp-normal-notlong-notround-420dpi")
 class A11yAuditTest {
 

@@ -10,7 +10,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.io.File
 
@@ -19,7 +19,7 @@ import java.io.File
  * offline checks of scripts/validate_hoeren_pool.py so a bad edit fails in the unit-test shards too.
  * Structure only: it cannot prove German correctness or that a question is good (see the review report).
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35])
 class HoerenPracticeIntegrityTest {
     private val dir = listOf("src/main/assets", "app/src/main/assets").map { File(it) }.first { it.isDirectory }

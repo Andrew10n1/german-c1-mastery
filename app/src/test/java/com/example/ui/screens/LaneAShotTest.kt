@@ -19,7 +19,7 @@ import com.example.ui.theme.GermanC1Theme
 import com.example.ui.theme.LocalVibePalette
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
@@ -51,7 +51,7 @@ internal fun laneADebriefFixture() = CoachDebrief(
             nextSessionSummaryDe = "Fokus Hören und Konjunktiv II"
         )
 
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = "w390dp-h844dp-xxhdpi")
 class LaneAShotTest : RealContentBase() {
@@ -118,7 +118,7 @@ class LaneAShotTest : RealContentBase() {
  * performScrollTo hangs under the frozen shot clock, so the lower sections
  * (readings as cards, plan, response, docked Weiter) are proven in one tall frame.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = "w390dp-h2600dp-xxhdpi")
 class LaneADebriefTallShotTest : RealContentBase() {

@@ -11,7 +11,7 @@ import com.example.ui.theme.GermanC1Theme
 import com.example.ui.theme.LocalVibePalette
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
@@ -19,7 +19,7 @@ import org.robolectric.annotation.GraphicsMode
  * Preview renders for the 7 Dec 2026 design pass (workflow visual-preview.yml). Not a gate: it only
  * writes PNGs so the authoring session can look at the current screens. Gated behind BEAT_SCREENSHOTS.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = "w411dp-h891dp-xxhdpi")
 class PremiumPreviewShotTest : BeatShotTestBase() {

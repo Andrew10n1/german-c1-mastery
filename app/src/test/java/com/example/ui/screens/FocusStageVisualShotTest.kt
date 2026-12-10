@@ -17,7 +17,7 @@ import com.example.ui.ds.SceneStageBackdrop
 import com.example.ui.theme.GermanC1Theme
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
@@ -27,7 +27,7 @@ import org.robolectric.annotation.GraphicsMode
  * rendered at phone and wide sizes so the components can actually be looked at.
  * Run with BEAT_SCREENSHOTS=1; PNGs land in app/build/screenshots/.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "w390dp-h844dp")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class FocusStageVisualShotTest : BeatShotTestBase() {

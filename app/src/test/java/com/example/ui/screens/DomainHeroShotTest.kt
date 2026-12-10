@@ -12,7 +12,7 @@ import com.example.ui.components.DOMAIN_HEROES
 import com.example.ui.theme.GermanC1Theme
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
@@ -22,7 +22,7 @@ import org.robolectric.annotation.GraphicsMode
  * Entdecken cards, the Heute cover and the featured story. Run with
  * BEAT_SCREENSHOTS=1; PNGs land in app/build/screenshots/.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "w390dp-h844dp")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class DomainHeroShotTest : BeatShotTestBase() {

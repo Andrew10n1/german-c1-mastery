@@ -6,11 +6,11 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 
 // Robolectric: the loader logs skipped texts through android.util.Log, which a plain JVM test cannot call.
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35])
 class LesetexteLoaderTest {
     private fun text(id: String, url: String = "https://de.wikisource.org/wiki/X", paragraphs: String = "[\"Ein Absatz mit mehreren Wörtern.\"]") =

@@ -16,7 +16,7 @@ import com.example.ui.theme.GermanC1Theme
 import com.example.ui.theme.LocalVibePalette
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
@@ -26,7 +26,7 @@ import java.io.File
  * (Wikipedia texts, Instinct-written questions, labelled). Gated behind BEAT_SCREENSHOTS like the
  * other shot suites; PNGs land in app/build/screenshots/.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = "w411dp-h891dp-xxhdpi")
 class GoetheMockShotTest : BeatShotTestBase() {

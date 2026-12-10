@@ -7,7 +7,7 @@ import org.json.JSONObject
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
@@ -15,7 +15,7 @@ import org.robolectric.annotation.Config
  * directive the machine-written example sentences are replaced by attributed human ones, so every
  * card in c1_vocab_ext_*.json must carry its source (Tatoeba or Wiktionary) per card.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35])
 class VocabExtAttributionTest {
     private val context: Context = ApplicationProvider.getApplicationContext()

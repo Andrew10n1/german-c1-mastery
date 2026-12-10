@@ -8,12 +8,12 @@ import com.example.ui.theme.GermanC1Theme
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /** Exam hub on a 1080x2400 phone (360x800dp at xxhdpi): "Prüfung starten" is pinned and visible without scrolling. */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = "w360dp-h800dp-xxhdpi")
 class ExamIntroFoldShotTest : ScreenCoverageBase() {
