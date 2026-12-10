@@ -160,7 +160,10 @@ class HybridC1AudioController(
             runCatching { audioManager.abandonAudioFocus(focusListener) }
             legacyFocusHeld = false
         }
-        focusRequest?.let { runCatching { audioManager.abandonAudioFocusRequest(it) } }
+        if (Build.VERSION.SDK_INT >= 26) {
+            // focusRequest is only ever set on the >=26 path, but lint cannot prove that (NewApi, minSdk 24).
+            focusRequest?.let { runCatching { audioManager.abandonAudioFocusRequest(it) } }
+        }
         focusRequest = null
         resumeAfterFocusGain = false
     }
