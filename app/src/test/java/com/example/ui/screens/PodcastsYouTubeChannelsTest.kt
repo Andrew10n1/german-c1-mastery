@@ -4,6 +4,7 @@ import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -27,6 +28,13 @@ class PodcastsYouTubeChannelsTest {
     val compose = createAndroidComposeRule<ComponentActivity>()
 
     private val catalogue = PodcastCatalogueLoader.parse(JSONObject("""{"shows":[{"id":"s1","title":"Testsendung","publisher":"Testverlag","websiteUrl":"https://example.org/","noteDe":""}],"entries":[{"id":"p1","showId":"s1","title":"x","publisher":"y","language":"de","verification":"needs_verification","verificationNoteDe":"n","attributionDe":"a","mediaKind":"page","pageUrl":"https://example.org/s","transcript":"keins"}]}"""))
+
+    /** The feed lambda is consumed asynchronously: wait for the tag instead of one idle pass (CI timing flake). */
+    private fun awaitTag(tag: String) {
+        compose.waitUntil(timeoutMillis = 10_000) {
+            compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
+        }
+    }
 
     private fun show(result: YouTubeFeedResult, initial: String? = null) {
         compose.setContent {
@@ -52,18 +60,24 @@ class PodcastsYouTubeChannelsTest {
         compose.onNodeWithTag("yt_channels_head").assertExists()
         compose.onNodeWithTag("yt_channel_yt_easy_german").performClick()
         compose.waitForIdle()
+        awaitTag("yt_detail_yt_easy_german")
         compose.onNodeWithTag("yt_detail_yt_easy_german").assertExists()
+        compose.waitUntil(timeoutMillis = 10_000) {
+            compose.onAllNodesWithText("Smalltalk über Essen").fetchSemanticsNodes().isNotEmpty()
+        }
         compose.onNodeWithText("Smalltalk über Essen").assertExists()
         compose.onAllNodesWithTag("yt_player").assertCountEquals(0)
     }
 
     @Test fun catalogueHandoffOpensTheChannelDirectly() {
         show(videos, initial = "yt_easy_german")
+        awaitTag("yt_detail_yt_easy_german")
         compose.onNodeWithTag("yt_detail_yt_easy_german").assertExists()
     }
 
     @Test fun failedFeedShowsRetryNotAnInventedList() {
         show(YouTubeFeedResult.Failed("Die Videoliste von YouTube lässt sich gerade nicht laden."), initial = "yt_easy_german")
+        awaitTag("yt_error")
         compose.onNodeWithTag("yt_error").assertExists()
         compose.onAllNodesWithTag("yt_detail_yt_easy_german").assertCountEquals(0)
     }

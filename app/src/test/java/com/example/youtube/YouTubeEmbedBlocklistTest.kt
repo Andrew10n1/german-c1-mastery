@@ -30,7 +30,7 @@ class YouTubeEmbedBlocklistTest {
 
     @Test
     fun invalidIdsAreNotStored() {
-        YouTubeEmbedBlocklist.add(context, "not-a-video")
-        assertFalse(YouTubeEmbedBlocklist.isBlocked(context, "not-a-video"))
+        YouTubeEmbedBlocklist.add(context, "not a video!")
+        assertFalse(YouTubeEmbedBlocklist.isBlocked(context, "not a video!"))
     }
 }
