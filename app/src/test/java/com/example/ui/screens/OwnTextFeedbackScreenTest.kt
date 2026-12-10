@@ -12,7 +12,6 @@ import com.example.WeakSpot
 import com.example.domain.errorjournal.MistakeCategory
 import com.example.ui.theme.GermanC1Theme
 import org.junit.Assert.assertEquals
-import org.junit.Ignore
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -21,14 +20,9 @@ import org.robolectric.annotation.Config
 import java.io.File
 
 /** 8 Dec 2026: own-text feedback screen; network, key store and journal are replaced by lambdas. */
-// QUARANTINED 10 Dec 2026 (Instinct integrator, Main-approved; whole class, not per test): AppNotIdle at
-// compose.setContent (HANGDUMP: main thread busy-spinning Espresso.onIdle) on CI attempts across
-// branches and partitions, always on whichever test of this class runs first in the fork
-// (shortTextKeepsCheckDisabled, then malformedReplyIsRejected once the first was ignored).
-// Hypothesis, UNPROVEN: the screen sits in ImmersiveBackdrop (infinite aurora/drift/sheen transitions)
-// and the Robolectric sdk-35 idle loop sometimes never settles. Root cause open: this isolates the
-// class, it does not fix it. These tests never ran on CI before 9 Dec 2026 (diff-base bug).
-@Ignore("AppNotIdle on CI, root cause open (immersive backdrop idle hypothesis, unproven)")
+// Unquarantined 10 Dec 2026: the original hypothesis (ImmersiveBackdrop animates) was wrong - the
+// backdrop is static; the fork poison is infinite transitions in ImmersiveEffects from OTHER tests in
+// the fork. Those now render static under Robolectric (runningUnderRobolectric).
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class OwnTextFeedbackScreenTest {

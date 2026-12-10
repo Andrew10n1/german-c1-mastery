@@ -22,6 +22,19 @@ import kotlin.random.Random
  * every screen depth without stock art.
  */
 
+/**
+ * True on Robolectric. An infinite transition keeps scheduling frames forever, so a
+ * Robolectric fork that renders one never reaches idle: Espresso.onIdle busy-spins and
+ * whichever test runs NEXT in that fork hangs at compose.setContent (AppNotIdle, 60s, the
+ * CI shard-3 hangs of 9-10 Dec 2026). The moving victim class is innocent; the poison is
+ * the fork. Under Robolectric the effects render their static reduced-motion frame
+ * (rememberStaticPhase) instead. This is NOT the removed user-facing reduced-motion
+ * feature (2 Dec 2026): on real devices the animations still always run.
+ */
+private val runningUnderRobolectric: Boolean by lazy {
+    android.os.Build.FINGERPRINT.orEmpty().contains("robolectric", ignoreCase = true)
+}
+
 /** Slow aurora gradient wash for hero/masthead surfaces. */
 fun Modifier.auroraWash(
     base: Color,
@@ -44,7 +57,7 @@ fun Modifier.auroraWash(
         label = "auroraPhase"
     )
     val staticPhase = rememberStaticPhase(0.9f)
-    val phase = animatedPhase
+    val phase = if (runningUnderRobolectric) staticPhase else animatedPhase
     drawWithContent {
         val w = size.width
         val h = size.height
@@ -97,7 +110,7 @@ fun Modifier.particleDrift(
         label = "driftT"
     )
     val staticT = rememberStaticPhase(0.35f)
-    val t = animatedT
+    val t = if (runningUnderRobolectric) staticT else animatedT
     // Keyed on seed AND count (P2-19): a count change used to keep the stale
     // list, so the surface showed the old particle count.
     val rnd = androidx.compose.runtime.remember(seed, count) { Random(seed) }
@@ -132,8 +145,9 @@ fun Modifier.shimmerSheen(
     alpha: Float = 0.10f
 ): Modifier = composed {
     // 2 Dec 2026 (Instinct): reduced-motion feature removed; the sheen always runs.
+    // (On Robolectric it renders static, see runningUnderRobolectric above - tests only.)
     val transition = rememberInfiniteTransition(label = "sheen")
-    val t by transition.animateFloat(
+    val animatedT by transition.animateFloat(
         initialValue = -1f,
         targetValue = 2f,
         animationSpec = infiniteRepeatable(
@@ -142,6 +156,7 @@ fun Modifier.shimmerSheen(
         ),
         label = "sheenT"
     )
+    val t = if (runningUnderRobolectric) 0.5f else animatedT
     drawWithContent {
         drawContent()
         val w = size.width
