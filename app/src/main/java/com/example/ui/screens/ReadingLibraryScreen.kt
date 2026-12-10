@@ -68,8 +68,14 @@ import com.example.R
 import com.example.data.curriculum.C1CurriculumRepository
 import com.example.domain.model.C1ReadingPassage
 import com.example.domain.model.ReadingComprehensionTask
+import androidx.compose.runtime.CompositionLocalProvider
+import com.example.data.settings.ReadingModeStore
+import com.example.ui.components.LocalReadingModeColors
+import com.example.ui.components.ReadingModeChooser
 import com.example.ui.components.WordLookupUiState
 import com.example.ui.components.ReadingContext
+import com.example.ui.components.readingModeColors
+import com.example.ui.components.readingModeVibePalette
 import com.example.ui.components.WordMeaningSheet
 import com.example.ui.ds.DsStateKind
 import com.example.ui.ds.DsStateView
@@ -454,13 +460,23 @@ private fun PassageReader(
     onWordTapped: (String, String, String, String?) -> Unit,
     onClose: () -> Unit
 ) {
-    val palette = LocalVibePalette.current
+    val basePalette = LocalVibePalette.current
     val haptics = LocalHapticFeedback.current
+    // Sepia/AMOLED reading mode (item 10, 10 Dec 2026): standard mode leaves every color untouched.
+    val rmContext = LocalContext.current
+    var readingMode by rememberSaveable { androidx.compose.runtime.mutableIntStateOf(ReadingModeStore.mode(rmContext)) }
+    val rmColors = readingModeColors(readingMode)
+    val palette = readingModeVibePalette(readingMode, basePalette) ?: basePalette
     // Selected option index per question, keyed by task index.
     // (Bug scan A-14, 29 Nov 2026.) The answers were plain remember and
     // vanished on rotation/process death; the map is rememberSaveable now.
     var marginaleAnswers by rememberSaveable(passage.id) { mutableStateOf(mapOf<Int, Int>()) }
-    Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
+    CompositionLocalProvider(LocalReadingModeColors provides rmColors, LocalVibePalette provides palette) {
+    Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md), modifier = Modifier.then(if (rmColors != null) Modifier.background(rmColors.background) else Modifier)) {
+        ReadingModeChooser(
+            mode = readingMode,
+            onMode = { readingMode = it; ReadingModeStore.setMode(rmContext, it) }
+        )
         // Quiet progress cue: an amber hairline that fills as the page is read.
         val readFraction = if (scrollState.maxValue > 0) {
             scrollState.value.toFloat() / scrollState.maxValue.toFloat()
@@ -487,7 +503,7 @@ private fun PassageReader(
         Text(
             text = passage.title,
             style = DsArticleTitle,
-            color = androidx.compose.ui.graphics.Color.White
+            color = rmColors?.text ?: androidx.compose.ui.graphics.Color.White
         )
         // Verified licensed photo first (photo-licences lane, 29 Nov 2026):
         // same precedence fix as PassageCard — the licensed map used to be
@@ -516,7 +532,7 @@ private fun PassageReader(
             Text(
                 text = hero.credit,
                 style = MaterialTheme.typography.labelSmall,
-                color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.82f)
+                color = rmColors?.textMuted ?: androidx.compose.ui.graphics.Color.White.copy(alpha = 0.82f)
             )
         } ?: run {
             // No photo for this domain and none licensed for this passage:
@@ -577,6 +593,7 @@ private fun PassageReader(
             }
         }
         com.example.ui.ds.GlassListRow(title = "Zurück zur Bibliothek", onClick = onClose, tag = "passage_close_btn")
+    }
     }
 }
 

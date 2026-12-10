@@ -25,6 +25,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -51,7 +52,13 @@ import androidx.compose.ui.unit.sp
 import com.example.data.curriculum.LeseText
 import com.example.data.curriculum.LesetexteLibrary
 import com.example.data.curriculum.LesetexteLoader
+import com.example.data.settings.ReadingModeStore
+import com.example.ui.components.LocalReadingModeColors
+import com.example.ui.components.ReadingModeChooser
 import com.example.ui.components.SentenceTranslationUiState
+import com.example.ui.components.readingModeColors
+import com.example.ui.components.readingModeVibePalette
+import com.example.ui.theme.LocalVibePalette
 import com.example.ui.components.TappableGermanText
 import com.example.ui.components.WordLookupUiState
 import com.example.ui.components.WordMeaningSheet
@@ -217,6 +224,11 @@ private fun LesetexteReaderView(
     val readerContext = androidx.compose.ui.platform.LocalContext.current
     var sizeIndex by rememberSaveable { androidx.compose.runtime.mutableIntStateOf(ReadingState.sizeIndex(readerContext)) }
     var isRead by rememberSaveable(text.id) { mutableStateOf(text.id in ReadingState.readIds(readerContext)) }
+    // Sepia/AMOLED reading mode (item 10, 10 Dec 2026): standard mode leaves every color untouched.
+    var readingMode by rememberSaveable { androidx.compose.runtime.mutableIntStateOf(ReadingModeStore.mode(readerContext)) }
+    val rmColors = readingModeColors(readingMode)
+    val basePalette = LocalVibePalette.current
+    val rmPalette = readingModeVibePalette(readingMode, basePalette)
     val listState = rememberLazyListState()
     val known = rememberKnownWordsState(text.paragraphs)
     val progress by remember(listState) {
@@ -225,7 +237,8 @@ private fun LesetexteReaderView(
             ReaderTypography.progress(listState.firstVisibleItemIndex, info.visibleItemsInfo.size, info.totalItemsCount)
         }
     }
-    Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 22.dp, vertical = 14.dp)) {
+    CompositionLocalProvider(LocalReadingModeColors provides rmColors, LocalVibePalette provides (rmPalette ?: basePalette)) {
+    Column(Modifier.fillMaxSize().then(if (rmColors != null) Modifier.background(rmColors.background) else Modifier).statusBarsPadding().padding(horizontal = 22.dp, vertical = 14.dp)) {
         ImmersiveTopBar("Lesen", 0, 1, onBack, "lesetexte_reader", onInfo = { info = true }, infoTag = "lesetexte_reader_info_btn", accent = ac, showProgress = false)
         ReadingProgressBar(progress, Modifier.padding(top = 6.dp))
         LazyColumn(
@@ -240,7 +253,7 @@ private fun LesetexteReaderView(
                     style = DaylightLabel, color = AccentText, modifier = Modifier.testTag("lesetexte_byline")
                 )
                 Spacer(Modifier.height(8.dp))
-                Text(text.title, style = daylightSerif(34.sp, lineHeightEm = 1.08f), color = Color.White, modifier = Modifier.testTag("lesetexte_title"))
+                Text(text.title, style = daylightSerif(34.sp, lineHeightEm = 1.08f), color = rmColors?.text ?: Color.White, modifier = Modifier.testTag("lesetexte_title"))
                 Spacer(Modifier.height(14.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                     GlassChip(text.genre)
@@ -253,7 +266,7 @@ private fun LesetexteReaderView(
                             }
                             .semantics { contentDescription = "Schrift verkleinern" }.testTag("lesetexte_size_down"),
                         contentAlignment = Alignment.Center
-                    ) { Text("A\u2212", style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 15.sp), color = Color.White) }
+                    ) { Text("A\u2212", style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 15.sp), color = rmColors?.text ?: Color.White) }
                     Box(
                         Modifier.heightIn(min = 48.dp).widthIn(min = 48.dp)
                             .clickable(role = Role.Button, onClickLabel = "Schrift vergrößern") {
@@ -261,16 +274,23 @@ private fun LesetexteReaderView(
                             }
                             .semantics { contentDescription = "Schrift vergrößern" }.testTag("lesetexte_size_up"),
                         contentAlignment = Alignment.Center
-                    ) { Text("A+", style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 19.sp), color = Color.White) }
+                    ) { Text("A+", style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 19.sp), color = rmColors?.text ?: Color.White) }
                 }
                 TextLevelLabel(
                     text.paragraphs.joinToString("\n"),
-                    color = Color.White.copy(alpha = 0.6f),
+                    color = rmColors?.textMuted ?: Color.White.copy(alpha = 0.6f),
                     modifier = Modifier.padding(top = 6.dp)
                 )
                 KnownWordsBar(known, "lesetexte")
                 Spacer(Modifier.height(10.dp))
                 Box(Modifier.width(40.dp).height(2.dp).clip(RoundedCornerShape(1.dp)).background(Immersive.Violet).testTag("lesetexte_rule"))
+            }
+            item {
+                ReadingModeChooser(
+                    mode = readingMode,
+                    onMode = { readingMode = it; ReadingModeStore.setMode(readerContext, it) },
+                    modifier = Modifier.padding(top = 2.dp)
+                )
             }
             items(text.paragraphs.size, key = { it }) { i ->
                 TappableGermanText(
@@ -279,14 +299,14 @@ private fun LesetexteReaderView(
                     unknownRanges = known.unknownRanges(i),
                     modifier = Modifier.fillMaxWidth().testTag("lesetexte_paragraph_$i"),
                     style = daylightReading(ReaderTypography.paragraphSizeSp(i, ReadingState.SIZES_SP[sizeIndex]).sp),
-                    color = Color.White.copy(alpha = if (i == 0) 0.97f else 0.9f)
+                    color = rmColors?.text ?: Color.White.copy(alpha = if (i == 0) 0.97f else 0.9f)
                 )
             }
             item {
                 ArticleExercisesSection(
                     paragraphs = text.paragraphs,
                     seedKey = "lesetext:" + text.id,
-                    contentColor = Color.White,
+                    contentColor = rmColors?.text ?: Color.White,
                     sourceNote = "Originalsätze aus diesem Text.",
                     modifier = Modifier.padding(top = 12.dp),
                     onAnswered = onExerciseAnswered
@@ -297,7 +317,7 @@ private fun LesetexteReaderView(
                     paragraphs = text.paragraphs,
                     seedKey = "lesetext:" + text.id,
                     onLookup = { word, sentence -> onWordTapped(word, sentence, "${text.author}: ${text.title}") },
-                    contentColor = Color.White,
+                    contentColor = rmColors?.text ?: Color.White,
                     modifier = Modifier.padding(top = 12.dp)
                 )
             }
@@ -313,10 +333,11 @@ private fun LesetexteReaderView(
                 Text(
                     "Quelle: ${text.source.publisher} · ${text.source.license}",
                     style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 12.sp, lineHeight = 17.sp),
-                    color = Color.White.copy(alpha = 0.55f), modifier = Modifier.padding(top = 8.dp, bottom = 28.dp).testTag("lesetexte_source_line")
+                    color = rmColors?.textMuted ?: Color.White.copy(alpha = 0.55f), modifier = Modifier.padding(top = 8.dp, bottom = 28.dp).testTag("lesetexte_source_line")
                 )
             }
         }
+    }
     }
     ImmersiveSheet(info, "Quelle und Hinweise", { info = false }, "lesetexte_info") {
         SheetLine(lib.labels.textDe, "lesetexte_info_line_0")
