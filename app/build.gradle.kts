@@ -223,7 +223,7 @@ tasks.withType<org.gradle.api.tasks.testing.Test>().configureEach {
   // ArticleReaderInteractionTest, fresh-fork run 48546692716 green). forkEvery=30 was
   // green on the full shard-3 list (diag 48571210479, 5m45s), forkEvery=20 as well
   // (48571204998, 4m30s); every class still runs, only JVM lifetime is bounded.
-  forkEvery = 1L
+  forkEvery = 5L
   // 3 Dec 2026 (Instinct): HangWatchdogRule (app test sources) prints a full thread dump
   // as lines starting with HANGDUMP and halts the fork when a test runs past its limit.
   // Surface those lines in the Gradle log immediately, so a hang names its own stack
