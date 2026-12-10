@@ -40,6 +40,10 @@ on:
         description: 'Full gate: also run Android lint and the macrobenchmark R8 job (release-relevant). Default: fast gate (scripts + changed-module tests).'
         type: boolean
         default: false
+      diag:
+        description: 'DIAGNOSTIC ONLY (scratch branch): run exactly this one test class on shard 2, skip shards 1 and 3.'
+        type: string
+        default: ''
 
 concurrency:
   group: android-ci-${{ github.ref }}
@@ -277,6 +281,13 @@ jobs:
             h=$(printf '%s' "$cls" | cksum | cut -d' ' -f1)
             if [ $((h % 3)) -eq $(( ${{ matrix.shard }} - 1 )) ]; then echo "$cls"; fi
           done > shard-tests.txt
+          if [ -n "${{ inputs.diag }}" ]; then
+            if [ "${{ matrix.shard }}" == "2" ]; then
+              echo "${{ inputs.diag }}" > shard-tests.txt
+            else
+              : > shard-tests.txt
+            fi
+          fi
           echo "shard test classes: $(wc -l < shard-tests.txt)"
           count=$(wc -l < shard-tests.txt | tr -d ' ')
           echo "count=$count" >> "$GITHUB_OUTPUT"
