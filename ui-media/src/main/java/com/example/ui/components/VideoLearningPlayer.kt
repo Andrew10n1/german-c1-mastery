@@ -152,7 +152,8 @@ fun VideoLearningPlayer(
     onWordTapped: (String, String) -> Unit = { _, _ -> },
     onOpenOriginal: () -> Unit = {},
     showSourcePill: Boolean = true,
-    showOpenLink: Boolean = true
+    showOpenLink: Boolean = true,
+    watchMode: Boolean = true
 ) {
     val context = LocalContext.current
     val palette = LocalVibePalette.current
@@ -430,6 +431,23 @@ fun VideoLearningPlayer(
                         playheadMs = playheadMs,
                         onWordTapped = onWordTapped
                     )
+                    // 10 Dec 2026 (item 6): watch mode = translation line, sentence loop, save-with-audio.
+                    (transcriptOutcome as? VideoTranscriptIngestion.StudyOutcome.Served)?.let { served ->
+                        if (watchMode) WatchModePanel(
+                            cues = served.study.transcript.cues,
+                            playheadMs = playheadMs,
+                            isPlaying = playerState.isPlaying,
+                            canSeek = true,
+                            onSeek = { ms ->
+                                player.seekTo(ms.toLong())
+                                playerState = VideoPlayerState.seek(playerState, ms)
+                                playheadMs.intValue = ms
+                            },
+                            mediaUrl = resourceUrl,
+                            clipSourceUrl = decision.playbackUrl,
+                            title = title
+                        )
+                    }
                 }
             }
             else -> {
