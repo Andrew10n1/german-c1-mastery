@@ -47,12 +47,22 @@ internal fun journalSkillLabel(skill: MistakeSkill): String = when (skill) {
     MistakeSkill.QUIZ -> "Quiz"
 }
 
+/** Per-category tally for the taxonomy overview (item 10, 10 Dec 2026): where the mistakes cluster. */
+data class JournalCategoryStat(val category: MistakeCategory, val active: Int, val mastered: Int)
+
+/** All categories with at least one record, most records first. Pure; computed from the raw records. */
+fun journalCategoryBreakdown(records: List<com.example.domain.errorjournal.MistakeRecord>): List<JournalCategoryStat> =
+    records.groupBy { it.category }
+        .map { (category, rs) -> JournalCategoryStat(category, rs.count { !it.mastered }, rs.count { it.mastered }) }
+        .sortedWith(compareByDescending<JournalCategoryStat> { it.active + it.mastered }.thenBy { it.category.name })
+
 @Composable
 fun FehlerJournalScreen(
     digest: List<JournalDigestEntry>,
     stats: JournalStats,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
+    breakdown: List<JournalCategoryStat> = emptyList(),
 ) {
     LaneHDaylightScreen(
         kicker = "Fehler-Journal",
@@ -76,6 +86,36 @@ fun FehlerJournalScreen(
                 style = MaterialTheme.typography.labelLarge,
                 color = DaylightColors.Ivory.copy(alpha = 0.92f),
             )
+        }
+
+        if (breakdown.isNotEmpty()) {
+            GlassPanel {
+                Text(
+                    text = "Nach Fehlertyp",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = DaylightColors.Cream,
+                )
+                breakdown.forEach { stat ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                    ) {
+                        Text(
+                            text = journalCategoryLabel(stat.category),
+                            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
+                            color = DaylightColors.Ivory,
+                        )
+                        Text(
+                            text = buildString {
+                                append("${stat.active} aktiv")
+                                if (stat.mastered > 0) append(" · ${stat.mastered} gemeistert")
+                            },
+                            style = MaterialTheme.typography.bodySmall,
+                            color = DaylightColors.Ivory.copy(alpha = 0.92f),
+                        )
+                    }
+                }
+            }
         }
 
         if (digest.isEmpty()) {

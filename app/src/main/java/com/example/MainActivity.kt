@@ -1004,6 +1004,7 @@ fun GermanC1AppRoot(
                             com.example.ui.screens.FehlerJournalScreen(
                                 digest = com.example.domain.errorjournal.ErrorJournalEngine.digest(records, nowSec),
                                 stats = com.example.domain.errorjournal.ErrorJournalEngine.stats(records),
+                                breakdown = com.example.ui.screens.journalCategoryBreakdown(records),
                                 onBack = { popOrGoHome() },
                             )
                         }
