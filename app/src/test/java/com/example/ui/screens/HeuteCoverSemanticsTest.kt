@@ -112,6 +112,14 @@ class HeuteCoverSemanticsTest {
         compose.onNodeWithText("Jetzt eintauchen · 35 Min", substring = true).assertExists()
 
         click("heute_duration_done")
+        // Static-rendering harness (10 Dec 2026): the sheet's close is a multi-frame chain too
+        // (recompose removes the call, the dialog detaches, semantics unregister). With the
+        // clock frozen it needs the same alternation as the open: advance the clock AND drain
+        // the looper until the sheet is gone (proven by DIAG-3, run 48540950187).
+        compose.waitUntil(10_000) {
+            ShadowLooper.shadowMainLooper().idle()
+            compose.onAllNodes(hasTestTag("heute_duration_sheet"), useUnmergedTree = true).fetchSemanticsNodes().isEmpty()
+        }
         compose.onNodeWithTag("heute_duration_sheet").assertDoesNotExist()
 
         compose.onNodeWithTag("start_session_btn").performSemanticsAction(SemanticsActions.OnClick)
