@@ -191,7 +191,7 @@ object PodcastCatalogueLoader {
         val entryArr = root.optJSONArray("entries")
         if (entryArr != null) for (i in 0 until entryArr.length()) {
             val o = entryArr.optJSONObject(i) ?: continue
-            runCatching { parseEntry(o, shows.map { it.id }.toSet(), entries.map { it.id }.toSet()) }
+            runCatching { parseEntry(o, shows.map { it.id }.toSet(), shows.associate { it.id to it.websiteUrl }, entries.map { it.id }.toSet()) }
                 .onSuccess { entries += it }
                 .onFailure { skipped += "${o.optString("id", "?")}: ${it.message}" }
         }
@@ -202,7 +202,7 @@ object PodcastCatalogueLoader {
     private fun JSONObject.optNonBlank(key: String): String? =
         if (isNull(key)) null else optString(key).trim().takeIf { it.isNotEmpty() }
 
-    private fun parseEntry(o: JSONObject, showIds: Set<String>, seenIds: Set<String>): PodcastCatalogueEntry {
+    private fun parseEntry(o: JSONObject, showIds: Set<String>, showSites: Map<String, String>, seenIds: Set<String>): PodcastCatalogueEntry {
         val id = o.getString("id").trim()
         require(id.isNotEmpty()) { "empty id" }
         require(id !in seenIds) { "duplicate id" }
@@ -211,9 +211,14 @@ object PodcastCatalogueLoader {
         val title = o.getString("title").trim()
         require(title.isNotEmpty()) { "empty title" }
         val language = o.optNonBlank("language") ?: error("language missing")
-        val pageUrl = o.getString("pageUrl")
-        require(pageUrl.startsWith("https://")) { "pageUrl must be https" }
         val verification = PodcastVerification.fromKey(o.optString("verification")) ?: error("bad verification")
+        // Feeds repeat episodes without a per-episode page (DLF Nova does). rss_stream entries may leave
+        // pageUrl blank and fall back to the show's websiteUrl; every other kind needs the real https page.
+        val pageUrlRaw = o.optString("pageUrl").trim()
+        val pageUrl = if (pageUrlRaw.isBlank() && verification == PodcastVerification.RSS_STREAM) {
+            showSites[showId] ?: error("rss entry without pageUrl needs a show websiteUrl")
+        } else pageUrlRaw
+        require(pageUrl.startsWith("https://")) { "pageUrl must be https" }
         val kind = PodcastMediaKind.fromKey(o.optString("mediaKind")) ?: error("bad mediaKind")
         val transcript = PodcastTranscriptStatus.fromKey(o.optString("transcript")) ?: error("bad transcript status")
         val licenseName = o.optNonBlank("licenseName")

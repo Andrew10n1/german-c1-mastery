@@ -132,6 +132,15 @@ class PodcastCatalogueTest {
         assertTrue(skipped(base.with("audioUrl" to "http://podcast-mp3.dradio.de/x.mp3")).isNotEmpty())
     }
 
+    @Test fun rssStreamWithoutPageUrlFallsBackToTheShowSite() {
+        val e = parse(JSONObject(rssAudio).with("pageUrl" to "")).entries.single()
+        assertEquals("https://example.org/", e.pageUrl)
+        assertTrue(e.isStreamable)
+        // verified and needs-verification entries still need their real page
+        assertTrue(skipped(JSONObject(verifiedAudio).with("pageUrl" to "")).isNotEmpty())
+        assertTrue(skipped(JSONObject(linkCard).with("pageUrl" to "")).isNotEmpty())
+    }
+
     @Test fun unknownEnumValuesAreRejected() {
         assertTrue(skipped(JSONObject(verifiedAudio).with("verification" to "maybe")).isNotEmpty())
         assertTrue(skipped(JSONObject(verifiedAudio).with("mediaKind" to "radio")).isNotEmpty())
