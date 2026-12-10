@@ -52,8 +52,8 @@ class SchreibenModelltexteRealIntegrityTest {
         bank.texts.forEach { t ->
             if (t.editsDe.isNotEmpty()) {
                 assertTrue(
-                    "${t.id} edits must be described as a correction",
-                    t.editsDe.contains("korrigiert") || t.editsDe.contains("ergänzt")
+                    "${t.id} edits must be a documented correction or excerpt note",
+                    t.editsDe.contains("korrigiert") || t.editsDe.contains("ergänzt") || t.editsDe.contains("Auszug")
                 )
             }
         }

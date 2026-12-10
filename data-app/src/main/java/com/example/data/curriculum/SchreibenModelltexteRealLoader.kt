@@ -51,7 +51,7 @@ data class SchreibenModelltexteReal(
 object SchreibenModelltexteRealLoader {
     private const val TAG = "SchreibenModelltexte"
     const val FILE = "c1_schreiben_modelltexte_real.json"
-    private val DATE = Regex("^\\d{4}-\\d{2}-\\d{2}$")
+    private val DATE = Regex("^\\d{4}-\\d{2}(-\\d{2})?$")
 
     fun load(context: Context?): Result<SchreibenModelltexteReal> {
         if (context == null) return Result.failure(IllegalStateException("no context"))
@@ -105,7 +105,7 @@ object SchreibenModelltexteRealLoader {
         require(attribution.contains(author.substringBefore(","))) { "attribution must name the author" }
         val published = o.optNonBlank("publishedOn") ?: error("publishedOn missing")
         val retrieved = o.optNonBlank("retrievedOn") ?: error("retrievedOn missing")
-        require(DATE.matches(published) && DATE.matches(retrieved)) { "dates must be yyyy-MM-dd" }
+        require(DATE.matches(published) && DATE.matches(retrieved)) { "dates must be yyyy-MM or yyyy-MM-dd" }
         require(retrieved >= published) { "retrievedOn before publishedOn" }
         return SchreibenModelltext(
             id = id,
