@@ -12,6 +12,7 @@ import com.example.ui.theme.GermanC1Theme
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -27,9 +28,13 @@ class ListeningReplayControlsTest {
     @get:Rule(order = 1) val compose = createAndroidComposeRule<ComponentActivity>()
 
     @Test fun speedChipsUseSharedStepsAndApplyToTheController() {
+        // The scope must not outlive the test: a leaked Main.immediate scope can poison the fork's
+        // main looper so the NEXT test in the fork hangs at setContent (AppNotIdle on CI).
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
         val controller = HybridC1AudioController(
-            ApplicationProvider.getApplicationContext(), CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+            ApplicationProvider.getApplicationContext(), scope
         )
+        try {
         compose.setContent { GermanC1Theme { ListeningReplayControls(audioController = controller) } }
         compose.waitForIdle()
         for (tag in listOf("0_75", "1", "1_25", "1_5")) {
@@ -38,6 +43,10 @@ class ListeningReplayControlsTest {
         compose.onNodeWithTag("listening_replay_speed_1_25", useUnmergedTree = true).performClick()
         compose.waitForIdle()
         assertEquals(1.25f, controller.playbackSpeed, 0.001f)
+        } finally {
+            controller.release()
+            scope.cancel()
+        }
     }
 
     // Unquarantined 10 Dec 2026: the AppNotIdle hang is addressed at the source - infinite
