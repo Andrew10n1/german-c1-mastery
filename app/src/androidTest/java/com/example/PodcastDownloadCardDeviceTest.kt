@@ -2,6 +2,8 @@ package com.example
 
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -48,13 +50,14 @@ class PodcastDownloadCardDeviceTest {
         pubDate = "", durationLabel = "50:00", summaryDe = ""
     )
 
-    private fun pixelsOf(bitmap: android.graphics.Bitmap): IntArray {
+    private fun pixelsOf(image: ImageBitmap): IntArray {
+        val bitmap = image.asAndroidBitmap()
         val pixels = IntArray(bitmap.width * bitmap.height)
         bitmap.getPixels(pixels, 0, bitmap.width, 0, 0, bitmap.width, bitmap.height)
         return pixels
     }
 
-    private fun distinctColors(bitmap: android.graphics.Bitmap): Int = pixelsOf(bitmap).toHashSet().size
+    private fun distinctColors(image: ImageBitmap): Int = pixelsOf(image).toHashSet().size
 
     @Test
     fun downloadCardPixelStates() {
