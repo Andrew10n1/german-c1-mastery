@@ -1,5 +1,7 @@
 package com.example.ui.theme
 
+import androidx.compose.animation.core.animateFloat
+
 /**
  * 10 Dec 2026 (Instinct): single source of truth for "running inside Robolectric".
  * Infinite animations and fast tickers must render static / stay parked under Robolectric:
