@@ -345,9 +345,9 @@ dependencies {
   // permitted publisher streams (no generic WebView player).
   // zstd decoder for Anki default .apkg exports (collection.anki21b); BSD-2-Clause, merge-lane cleared 10 Dec 2026.
   // The Android AAR supplies Bionic JNI libraries under jni/<abi> for the APK.
-  implementation("com.github.luben:zstd-jni:1.6.0-1@aar")
+  implementation("com.github.luben:zstd-jni:1.5.7-9@aar")
   // Robolectric runs on the host JVM, not Android. Only its runtime needs the desktop native bundle.
-  zstdHostRuntime("com.github.luben:zstd-jni:1.6.0-1@jar")
+  zstdHostRuntime("com.github.luben:zstd-jni:1.5.7-9@jar")
   testRuntimeOnly(files(zstdHostRuntime))
   implementation("androidx.media3:media3-exoplayer:1.11.1")
   implementation("androidx.media3:media3-exoplayer-hls:1.11.1")
