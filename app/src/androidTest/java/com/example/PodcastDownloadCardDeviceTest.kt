@@ -63,7 +63,7 @@ class PodcastDownloadCardDeviceTest {
     fun downloadCardPixelStates() {
         val offlineCopy = mutableStateOf<PodcastOfflineStore.OfflineEpisode?>(null)
         composeRule.setContent {
-            GermanC1Theme { OfflineDownloadCard(entry, episode, offlineCopy) }
+            GermanC1Theme { OfflineDownloadCard(entry, episode, offlineCopy, workState = null, canDownload = true) }
         }
         composeRule.waitForIdle()
 

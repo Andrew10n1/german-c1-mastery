@@ -165,6 +165,12 @@ class PodcastsScreenTest {
         compose.onAllNodesWithTag("podcast_open_licence").assertCountEquals(0)
     }
 
+    @Test fun openingEpisodeWithoutWorkManagerKeepsThePlayerAvailable() {
+        show(initialEntryId = "a1")
+        compose.onNodeWithTag("stub_player").assertExists()
+        compose.onNodeWithTag("podcast_offline_download").assertIsNotEnabled()
+    }
+
     @Test fun tappingCreateTurnsTheTranscriptSectionOnAndRemovesTheCard() {
         show(initialEntryId = "a1")
         compose.onNodeWithTag("podcast_transcript_create").performClick()

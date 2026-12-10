@@ -35,6 +35,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -55,6 +56,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.work.WorkInfo
+import androidx.work.WorkManager
 import com.example.audio.HybridC1AudioController
 import com.example.audio.PodcastCatalogue
 import com.example.audio.PodcastCatalogueEntry
@@ -65,7 +68,7 @@ import com.example.audio.PodcastMediaKind
 import com.example.audio.PodcastOfflineStore
 import com.example.audio.PodcastShow
 import com.example.work.PodcastEpisodeDownloadWorker
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.flowOf
 import com.example.audio.PodcastTranscriptStatus
 import com.example.audio.PublishedTranscript
 import com.example.audio.WhisperRecognizer
@@ -528,7 +531,8 @@ private fun PodcastDetail(
             }
 
             if (episode != null) {
-                val offlineCopyState = rememberOfflineCopy(entry, episode)
+                val download = rememberPodcastDownload(episode)
+                val offlineCopyState = download.copy
                 if (!online && offlineCopyState.value == null) {
                     OfflineNotice(
                         "Zum Abspielen brauchst du eine Internetverbindung. Ein Transkript, das du früher erzeugt hast, bleibt lesbar.",
@@ -550,7 +554,7 @@ private fun PodcastDetail(
                 if (podcastCanOfferAsr(entry) && !showTranscript.value) {
                     TranscriptActionCard(entry, episode, asrAvailable, online, onStart = { showTranscript.request() })
                 }
-                OfflineDownloadCard(entry, episode, offlineCopyState)
+                OfflineDownloadCard(entry, episode, offlineCopyState, download.state, download.available)
                 // 9 Dec 2026: practice clips cut from the on-device transcript (empty state says to create one first).
                 if (podcastCanOfferAsr(entry)) PodcastClipsSection(episode, modifier = Modifier.testTag("podcast_clips_slot"))
                 // 10 Dec 2026: curated colloquial clips with exercises (renders nothing when the episode has none).
@@ -644,21 +648,35 @@ private fun DefaultPlayer(
  * work's state changes so the badge appears the moment the worker finishes; the card writes
  * back null after a delete.
  */
+private data class PodcastDownloadUi(
+    val copy: MutableState<PodcastOfflineStore.OfflineEpisode?>,
+    val state: WorkInfo.State?,
+    val available: Boolean
+)
+
 @Composable
-private fun rememberOfflineCopy(
-    entry: PodcastCatalogueEntry,
-    episode: PodcastEpisodeItem
-): androidx.compose.runtime.MutableState<PodcastOfflineStore.OfflineEpisode?> {
-    val context = LocalContext.current
-    val workStates by androidx.work.WorkManager.getInstance(context.applicationContext)
-        .getWorkInfosForUniqueWorkFlow(PodcastEpisodeDownloadWorker.uniqueName(episode.audioUrl))
-        .map { infos -> infos.firstOrNull()?.state }
-        .collectAsState(initial = null)
-    val state = remember(entry.id) { mutableStateOf<PodcastOfflineStore.OfflineEpisode?>(null) }
-    LaunchedEffect(entry.id, workStates) {
-        state.value = withContext(Dispatchers.IO) { PodcastOfflineStore(context).infoFor(episode.audioUrl) }
+private fun rememberPodcastDownload(episode: PodcastEpisodeItem): PodcastDownloadUi {
+    val context = LocalContext.current.applicationContext
+    val manager = remember(context) {
+        // The AndroidX Startup initializer does not run in all hosts (including previews).
+        try { WorkManager.getInstance(context) } catch (_: IllegalStateException) { null }
     }
-    return state
+    val url = episode.audioUrl
+    val workInfos by remember(manager, url) {
+        manager?.getWorkInfosForUniqueWorkFlow(PodcastEpisodeDownloadWorker.uniqueName(url))
+            ?: flowOf(emptyList<WorkInfo>())
+    }.collectAsState(initial = emptyList())
+    val active = workInfos.firstOrNull { !it.state.isFinished }
+    val state = active?.state ?: when {
+        workInfos.any { it.state == WorkInfo.State.SUCCEEDED } -> WorkInfo.State.SUCCEEDED
+        workInfos.any { it.state == WorkInfo.State.FAILED } -> WorkInfo.State.FAILED
+        else -> null
+    }
+    val copy = remember(url) { mutableStateOf<PodcastOfflineStore.OfflineEpisode?>(null) }
+    LaunchedEffect(context, url, state) {
+        copy.value = withContext(Dispatchers.IO) { PodcastOfflineStore(context).infoFor(url) }
+    }
+    return PodcastDownloadUi(copy, state, manager != null)
 }
 
 /**
@@ -671,15 +689,13 @@ private fun rememberOfflineCopy(
 internal fun OfflineDownloadCard(
     entry: PodcastCatalogueEntry,
     episode: PodcastEpisodeItem,
-    offlineCopyState: androidx.compose.runtime.MutableState<PodcastOfflineStore.OfflineEpisode?>
+    offlineCopyState: MutableState<PodcastOfflineStore.OfflineEpisode?>,
+    workState: WorkInfo.State?,
+    canDownload: Boolean
 ) {
     val context = LocalContext.current
-    val workInfos by androidx.work.WorkManager.getInstance(context.applicationContext)
-        .getWorkInfosForUniqueWorkFlow(PodcastEpisodeDownloadWorker.uniqueName(episode.audioUrl))
-        .collectAsState(initial = emptyList())
-    val info = workInfos.firstOrNull()
-    val running = info?.state == androidx.work.WorkInfo.State.RUNNING || info?.state == androidx.work.WorkInfo.State.ENQUEUED
-    val failed = info?.state == androidx.work.WorkInfo.State.FAILED
+    val running = workState == WorkInfo.State.RUNNING || workState == WorkInfo.State.ENQUEUED
+    val failed = workState == WorkInfo.State.FAILED
     val offlineCopy = offlineCopyState.value
     val shape = RoundedCornerShape(16.dp)
     Column(
@@ -735,8 +751,12 @@ internal fun OfflineDownloadCard(
                         tag = "podcast_offline_failed"
                     )
                 }
+                if (!canDownload) {
+                    PodBody("Downloads sind momentan nicht verfügbar.", color = SbeColors.TextSecondary, size = 14.sp)
+                }
                 AppButton(
                     text = "Für unterwegs laden",
+                    enabled = canDownload,
                     onClick = {
                         PodcastEpisodeDownloadWorker.enqueue(
                             context, episode.audioUrl, entry.title, entry.publisher
