@@ -6,6 +6,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -22,6 +23,7 @@ import androidx.compose.ui.unit.dp
 import com.example.data.local.SavedWordReviewItem
 import com.example.domain.engine.AnkiCard
 import com.example.domain.engine.AnkiExport
+import com.example.export.AnkiApkgImport
 import com.example.ui.ds.AppButton
 import com.example.ui.ds.AppButtonStyle
 import kotlinx.coroutines.Dispatchers
@@ -31,7 +33,9 @@ import kotlinx.coroutines.withContext
 /** Saved word to Anki card. The source title and link travel with every card; model-made entries say so. */
 internal fun SavedWordReviewItem.toAnkiCard(): AnkiCard {
     val w = word
-    val modelMade = w.provenance.isNotBlank()
+    // Only AI-produced content carries the "modellgeschätzt" label (merge-lane review, 10 Dec 2026):
+    // a non-blank provenance alone is not enough - imported Anki words say "anki-import" and are human-made.
+    val modelMade = w.provenance.startsWith("AI_") || w.provenance == "gemini"
     val credit = buildList {
         if (w.sourceTitle.isNotBlank()) add(w.sourceTitle.trim())
         if (!w.sourceUrl.isNullOrBlank()) add(w.sourceUrl!!.trim())
@@ -72,6 +76,30 @@ internal fun WortschatzExportRow(words: List<SavedWordReviewItem>, modifier: Mod
             }
         }
     }
+    // The back-side language is asked before the picker opens: a deck carries no language
+    // metadata, so Sonare never guesses it (owner review, 10 Dec 2026).
+    var pendingImportLanguage by remember { mutableStateOf<String?>(null) }
+    val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        val language = pendingImportLanguage
+        pendingImportLanguage = null
+        if (uri != null && language != null) scope.launch {
+            try {
+                val r = withContext(Dispatchers.IO) { AnkiApkgImport.importIntoVocabulary(context, uri, language) }
+                message = buildString {
+                    append("${r.imported} neue Wörter importiert.")
+                    if (r.duplicates > 0) append(" ${r.duplicates} schon vorhanden.")
+                    if (r.skipped > 0) append(" ${r.skipped} ohne Vorder- oder Rückseite übersprungen.")
+                }
+                error = false
+            } catch (e: Exception) {
+                // Known import errors carry learner-readable German (compressed format, no collection);
+                // anything unexpected gets the generic line.
+                message = e.message?.takeIf { it.isNotBlank() && (it.startsWith("Dieses Paket") || it.startsWith("Keine") || it.startsWith("Das Paket")) }
+                    ?: "Der Import hat nicht geklappt. Ist das eine Anki-Datei (.apkg)?"
+                error = true
+            }
+        }
+    }
     Column(modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
         AppButton(
             text = "Für Anki exportieren",
@@ -80,8 +108,36 @@ internal fun WortschatzExportRow(words: List<SavedWordReviewItem>, modifier: Mod
             enabled = words.isNotEmpty(),
             tag = "wortschatz_anki_export_btn"
         )
+        AppButton(
+            text = "Anki-Paket (.apkg) importieren",
+            onClick = { message = null; pendingImportLanguage = "" },
+            style = AppButtonStyle.Secondary,
+            tag = "wortschatz_anki_import_btn"
+        )
+        if (pendingImportLanguage != null) {
+            Text(
+                text = "Auf welcher Sprache sind die Rückseiten?",
+                style = MaterialTheme.typography.bodySmall,
+                color = Color.White.copy(alpha = 0.78f),
+                modifier = Modifier.testTag("wortschatz_anki_import_language_prompt")
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                AppButton(
+                    text = "Englisch",
+                    onClick = { pendingImportLanguage = "English"; importLauncher.launch(arrayOf("*/*")) },
+                    style = AppButtonStyle.Secondary,
+                    tag = "wortschatz_anki_import_en_btn"
+                )
+                AppButton(
+                    text = "Deutsch",
+                    onClick = { pendingImportLanguage = "German"; importLauncher.launch(arrayOf("*/*")) },
+                    style = AppButtonStyle.Secondary,
+                    tag = "wortschatz_anki_import_de_btn"
+                )
+            }
+        }
         Text(
-            text = message ?: "Eine Textdatei mit Wort, Übersetzung, Beispiel, Quelle und Fälligkeit. In Anki: Datei > Importieren.",
+            text = message ?: "Export: eine Textdatei mit Wort, Übersetzung, Beispiel, Quelle und Fälligkeit für Anki. Import: ein Anki-Paket (.apkg) landet als neue Wörter in deiner Wiederholung.",
             style = MaterialTheme.typography.bodySmall,
             color = if (error) Color(0xFFFFB4A8) else Color.White.copy(alpha = 0.78f),
             modifier = Modifier.testTag("wortschatz_anki_export_message")
