@@ -81,6 +81,7 @@ import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.VibePalette
 import com.example.ui.theme.contentColorOnAccent
 import kotlin.math.sin
+import com.example.ui.theme.guardedAnimateFloat
 
 fun visualIllustrationResFor(
     sceneType: VisualSceneType? = null,
@@ -138,7 +139,7 @@ fun VisualSituationStoryboardBanner(
     var showDetailText by remember(fullSceneNote) { mutableStateOf(false) }
     val palette = LocalVibePalette.current
     val inf = rememberInfiniteTransition(label = "audioPulse")
-    val wavePhase = inf.animateFloat(
+    val wavePhase = inf.guardedAnimateFloat(
         initialValue = 0f,
         targetValue = 6.28f,
         animationSpec = infiniteRepeatable(tween(1200), RepeatMode.Restart),
@@ -1202,7 +1203,7 @@ fun InteractiveTacticalPitchCanvas(
 ) {
     val palette = LocalVibePalette.current
     val inf = rememberInfiniteTransition(label = "pitchAnim")
-    val pulse = inf.animateFloat(
+    val pulse = inf.guardedAnimateFloat(
         initialValue = 0f,
         targetValue = 1f,
         animationSpec = infiniteRepeatable(tween(1100), RepeatMode.Reverse),

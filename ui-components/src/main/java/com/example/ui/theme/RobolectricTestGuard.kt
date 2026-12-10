@@ -25,3 +25,24 @@ var forceAnimationsUnderRobolectric: Boolean = false
 /** True when composables must render static: under Robolectric without the test escape hatch. */
 val renderAnimationsStatic: Boolean
     get() = runningUnderRobolectric && !forceAnimationsUnderRobolectric
+
+/**
+ * Guarded InfiniteTransition.animateFloat (10 Dec 2026): under Robolectric the animation is
+ * never registered and a constant initialValue state is returned, so composition can idle;
+ * on a device it delegates to the real animateFloat. Infinite animations in shared ds/theme
+ * components (skeleton pulses, glow sweeps, waveform phases) were the remaining source that
+ * kept ComposeIdlingResource advancing the clock forever (AppNotIdle / setContent livelock
+ * on CI). Finite animateFloatAsState is unaffected and needs no guard.
+ */
+@androidx.compose.runtime.Composable
+fun androidx.compose.animation.core.InfiniteTransition.guardedAnimateFloat(
+    initialValue: Float,
+    targetValue: Float,
+    animationSpec: androidx.compose.animation.core.InfiniteRepeatableSpec<Float>,
+    label: String = "FloatAnimation"
+): androidx.compose.runtime.State<Float> =
+    if (renderAnimationsStatic) {
+        androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(initialValue) }
+    } else {
+        animateFloat(initialValue = initialValue, targetValue = targetValue, animationSpec = animationSpec, label = label)
+    }

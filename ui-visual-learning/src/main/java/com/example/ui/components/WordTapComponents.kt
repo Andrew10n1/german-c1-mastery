@@ -54,6 +54,7 @@ import com.example.ui.theme.DsArticleTitle
 import com.example.ui.theme.DsReadingBody
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.VibePalette
+import com.example.ui.theme.guardedAnimateFloat
 
 /**
  * Display label for a meaning's provenance code: known `AI_*` codes are
@@ -252,7 +253,7 @@ private fun WordMeaningLoadingContent(
                     // reduced-motion branch would shift slots if the flag
                     // ever flipped at runtime (P2-5).
                     val pulse = rememberInfiniteTransition(label = "sheet-loading")
-                    val pulseAlpha by pulse.animateFloat(
+                    val pulseAlpha by pulse.guardedAnimateFloat(
                         initialValue = 0.35f,
                         targetValue = 0.9f,
                         animationSpec = infiniteRepeatable(tween(900), RepeatMode.Reverse),

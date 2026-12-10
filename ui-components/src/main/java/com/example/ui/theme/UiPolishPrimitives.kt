@@ -87,7 +87,7 @@ fun AmbientVibeBackdrop(
     // in the else branch only, so the slot count changed if reduced motion
     // flipped.
     val atmosphere = rememberInfiniteTransition(label = "ambientBackdrop")
-    val animatedDrift by atmosphere.animateFloat(
+    val animatedDrift by atmosphere.guardedAnimateFloat(
         initialValue = -1f,
         targetValue = 1f,
         animationSpec = infiniteRepeatable(
@@ -224,7 +224,7 @@ fun PulsingStatusDot(
     // live in the else branch only, so the slot count changed if reduced
     // motion flipped.
     val inf = rememberInfiniteTransition(label = "pulsingDotAnim")
-    val animatedAlpha by inf.animateFloat(
+    val animatedAlpha by inf.guardedAnimateFloat(
         initialValue = 0.45f,
         targetValue = 1f,
         animationSpec = infiniteRepeatable(
@@ -233,7 +233,7 @@ fun PulsingStatusDot(
         ),
         label = "dotAlpha"
     )
-    val animatedScale by inf.animateFloat(
+    val animatedScale by inf.guardedAnimateFloat(
         initialValue = 0.85f,
         targetValue = 1.15f,
         animationSpec = infiniteRepeatable(
