@@ -3,7 +3,6 @@ package com.example
 import org.junit.runners.model.FrameworkMethod
 import org.junit.runners.model.Statement
 import org.robolectric.RobolectricTestRunner
-import org.robolectric.shadows.ShadowLooper
 
 /**
  * 10 Dec 2026 (Instinct): repo-wide Robolectric runner, replacing plain RobolectricTestRunner
@@ -14,9 +13,15 @@ import org.robolectric.shadows.ShadowLooper
  *    test fails the shard in ~2 minutes WITH its stack instead of silently burning the 15-minute
  *    job timeout. Previously this existed as per-class HangWatchdogRule; now it is everywhere.
  *
- * 2. Main-looper hygiene: after each test, the paused main looper is idled once so work a leaky
- *    test posted does not sit in the queue for the NEXT test in the fork (the "poisoned fork"
- *    mechanism behind setContent deadlocks and AppNotIdle victims that varied run to run).
+ * 2. NO post-test main-looper drain (removed after two CI failures, 10 Dec 2026): idling the
+ *    paused looper from the worker thread AFTER Robolectric's main-thread section has closed
+ *    pokes TestLooperManagerCompat outside its controlled flow; intermittently it leaves the
+ *    queue in legacy-acquired state, so the NEXT test's runOnMainThread posts into a queue
+ *    nobody polls (worker parked in FutureTask.get, main thread parked in getTask - run
+ *    48529556705 shard 3) or makes the dialog attach invisible to waitForIdle (deterministic
+ *    HeuteCoverSemanticsTest sheet failure, runs 48524702484/48526217827). Leak sources are
+ *    fixed at the source instead (guardedAnimateFloat + renderAnimationsStatic gates), and
+ *    Robolectric resets scheduler state between methods, so there is nothing left to drain.
  */
 class SonareRobolectricTestRunner(testClass: Class<*>) : RobolectricTestRunner(testClass) {
 
@@ -46,11 +51,6 @@ class SonareRobolectricTestRunner(testClass: Class<*>) : RobolectricTestRunner(t
                     base.evaluate()
                 } finally {
                     done.countDown()
-                    try {
-                        ShadowLooper.shadowMainLooper().idle()
-                    } catch (_: Throwable) {
-                        // Hygiene only; never fail a passing test on drain problems.
-                    }
                 }
             }
         }
