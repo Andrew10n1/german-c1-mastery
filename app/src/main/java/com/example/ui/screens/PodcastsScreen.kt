@@ -668,7 +668,7 @@ private fun rememberOfflineCopy(
  * (plain error; the tap retries by re-enqueueing).
  */
 @Composable
-private fun OfflineDownloadCard(
+internal fun OfflineDownloadCard(
     entry: PodcastCatalogueEntry,
     episode: PodcastEpisodeItem,
     offlineCopyState: androidx.compose.runtime.MutableState<PodcastOfflineStore.OfflineEpisode?>
