@@ -2279,7 +2279,7 @@
    "time_min": 15,
    "instruction": "Deniz Arslan schreibt zwei Briefe über denselben Vorfall: einen privaten an einen Freund / eine Freundin und einen formellen an den Reiseveranstalter. Füllen Sie die Lücken im zweiten Brief. Nutzen Sie dazu eventuell die Informationen aus dem ersten Brief. Gewertet werden nur völlig korrekte Antworten.",
    "letter_1": "Hi Aylin,\n\nstell dir vor: Die Reise nach Kreta im Mai wurde vom Veranstalter abgesagt, angeblich wegen zu weniger Anmeldungen. Die Anzahlung von 400 Euro habe ich vor sechs Wochen überwiesen, aber zurück kam bisher nichts. Auf meine zwei E-Mails reagiert niemand.\n\nIch setze denen jetzt schriftlich eine Frist und drohe mit dem Anwalt.\n\nDeniz",
-   "letter_2": "An den Kundenservice des Reiseveranstalters Sonnenwelt Reisen\n\nSehr __(0)__ Damen und Herren,\n\nmit meiner Buchung vom 2. März habe ich eine Pauschalreise nach Kreta __(01)__. Nach Ihrer Absage vom 18. April steht eine Erstattung meiner Anzahlung in Höhe von 400 Euro noch __(02)__. Auf zwei E-Mails vom 25. April und 5. Mai habe ich bis heute keine Antwort __(03)__.\n\nIch fordere Sie daher auf, den gezahlten Betrag __(04)__ auf mein Ihnen bekanntes Konto zu überweisen. Die Anzahlung habe ich bereits am 5. März __(05)__. Sollte der Betrag nicht __(06)__ zum 30. Mai bei mir eingehen, werde ich den Vorgang meiner Rechtsschutzversicherung __(07)__.\n\n__(08)__ bitte ich um eine schriftliche Bestätigung, dass dieses Schreiben bei Ihnen eingegangen ist. Ich hoffe, dass sich ein weiterer Schriftwechsel __(09)__ wird.\n\nMit freundlichen __(10)__\nDeniz Arslan",
+   "letter_2": "An den Kundenservice des Reiseveranstalters Sonnenwelt Reisen\n\nSehr __(0)__ Damen und Herren,\n\nam 2. März habe ich bei Ihnen eine Pauschalreise nach Kreta __(01)__. Nach Ihrer Absage vom 18. April steht eine Erstattung meiner Anzahlung in Höhe von 400 Euro noch __(02)__. Auf zwei E-Mails vom 25. April und 5. Mai habe ich bis heute keine Antwort __(03)__.\n\nIch fordere Sie daher auf, den gezahlten Betrag __(04)__ auf mein Ihnen bekanntes Konto zu überweisen. Die Anzahlung habe ich bereits am 5. März __(05)__. Sollte der Betrag nicht __(06)__ zum 30. Mai bei mir eingehen, werde ich den Vorgang meiner Rechtsschutzversicherung __(07)__.\n\n__(08)__ bitte ich um eine schriftliche Bestätigung, dass dieses Schreiben bei Ihnen eingegangen ist. Ich hoffe, dass sich ein weiterer Schriftwechsel __(09)__ wird.\n\nMit freundlichen __(10)__\nDeniz Arslan",
    "example": {
     "gap": 0,
     "answer": "geehrte"
@@ -2417,7 +2417,7 @@
      "answer": [
       "Rede"
      ],
-     "why": "von etwas kann keine Rede sein (idomatisch)"
+     "why": "von etwas kann keine Rede sein (idiomatisch)"
     },
     {
      "n": 6,
@@ -2446,7 +2446,7 @@
      "answer": [
       "zustande"
      ],
-     "why": "zustande kommen (idomatisch)"
+     "why": "zustande kommen (idiomatisch)"
     },
     {
      "n": 10,
@@ -2666,7 +2666,7 @@
      "answer": [
       "gebracht"
      ],
-     "why": "etwas zur Anzeige bringen (idomatisch)"
+     "why": "etwas zur Anzeige bringen (idiomatisch)"
     },
     {
      "n": 2,
@@ -2705,7 +2705,7 @@
       "Hinsicht",
       "Beziehung"
      ],
-     "why": "in jeder Hinsicht (idomatisch)"
+     "why": "in jeder Hinsicht (idiomatisch)"
     },
     {
      "n": 7,

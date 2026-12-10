@@ -605,7 +605,7 @@
      "n": 1,
      "move": "Eigene Position nennen und begründen",
      "partner": "Ich bin für die Gemüsebeete. Da hat man am Ende etwas davon, das man wirklich essen kann.",
-     "model": "Der Gedanke liegt mir auch, weil gemeinsames Gärtnern die Nachbarn am ehesten zusammenbringt. Ich frage mich nur, wer im Urlaub die Beete gießt."
+     "model": "Der Gedanke gefällt mir auch, weil gemeinsames Gärtnern die Nachbarn am ehesten zusammenbringt. Ich frage mich nur, wer im Urlaub die Beete gießt."
     },
     {
      "n": 2,
@@ -895,7 +895,7 @@
      "n": 1,
      "move": "Eigene Position nennen und begründen",
      "partner": "Ich bin für den offenen Abend ohne feste Themen. Da kommt man einfach ins Gespräch, und niemand muss etwas vorbereiten.",
-     "model": "Dass niemand etwas vorbereiten muss, senkt die Hürde fürs Team, das stimmt. Ich frage mich nur, ob schüchterne Gäste ohne Thema überhaupt anfangen zu sprechen."
+     "model": "Dass niemand etwas vorbereiten muss, senkt die Hürde für alle, das stimmt. Ich frage mich nur, ob schüchterne Gäste ohne Thema überhaupt anfangen zu sprechen."
     },
     {
      "n": 2,
@@ -907,7 +907,7 @@
      "n": 3,
      "move": "Zwei Vorschläge vergleichen",
      "partner": "Gut, dann vergleichen wir: offener Abend oder Themenabend mit Materialien?",
-     "model": "Beim offenen Abend haben wir kaum Aufwand, aber das Gespräch kann versanden. Themenabende kosten uns etwa eine Stunde Vorbereitung pro Woche, geben aber allen etwas in die Hand. Die getrennten Niveaugruppen halte ich für den Anfang für zu kompliziert."
+     "model": "Beim offenen Abend haben wir kaum Aufwand, aber das Gespräch kann versanden. Themenabende kosten uns etwa eine Stunde Vorbereitung pro Woche, geben aber allen etwas in die Hand. Getrennte Niveaugruppen sind mir für den Anfang zu kompliziert."
     },
     {
      "n": 4,
@@ -1181,7 +1181,7 @@
   ],
   "rueckfrage": [
    "Auf Ihre Frage hin: Ich meine damit, dass ...",
-   "Gute Frage - damit ist gemeint, dass ...",
+   "Gute Frage: Damit ist gemeint, dass ...",
    "Sie fragen zu Recht nach: Konkret stelle ich mir ... vor."
   ],
   "teilzustimmung": [
@@ -1191,7 +1191,7 @@
   ],
   "entscheidung": [
    "Dann halten wir fest: Wir nehmen ..., und ich übernehme ...",
-   "Einigen wir uns auf ... - damit können wir beide leben.",
+   "Einigen wir uns auf ... Damit können wir beide leben.",
    "Gut, das ist unser Kompromiss: ..., abgemacht?"
   ]
  }
