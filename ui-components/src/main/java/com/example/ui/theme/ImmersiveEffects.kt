@@ -45,7 +45,7 @@ fun Modifier.auroraWash(
     // Both remembers stay unconditional (P2-5): the two branches used to
     // remember different slot counts, which crashes if reduced motion flips.
     val transition = rememberInfiniteTransition(label = "aurora")
-    val animatedPhase by transition.animateFloat(
+    val animatedPhase by transition.guardedAnimateFloat(
         initialValue = 0f,
         targetValue = (2 * Math.PI).toFloat(),
         animationSpec = infiniteRepeatable(
@@ -99,7 +99,7 @@ fun Modifier.particleDrift(
     // Both remembers stay unconditional (P2-5): the two branches used to
     // remember different slot counts, which crashes if reduced motion flips.
     val transition = rememberInfiniteTransition(label = "drift")
-    val animatedT by transition.animateFloat(
+    val animatedT by transition.guardedAnimateFloat(
         initialValue = 0f,
         targetValue = 1f,
         animationSpec = infiniteRepeatable(
@@ -145,7 +145,7 @@ fun Modifier.shimmerSheen(
     // 2 Dec 2026 (Instinct): reduced-motion feature removed; the sheen always runs.
     // (On Robolectric it renders static, see renderAnimationsStatic above - tests only.)
     val transition = rememberInfiniteTransition(label = "sheen")
-    val animatedT by transition.animateFloat(
+    val animatedT by transition.guardedAnimateFloat(
         initialValue = -1f,
         targetValue = 2f,
         animationSpec = infiniteRepeatable(
