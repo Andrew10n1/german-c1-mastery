@@ -60,7 +60,6 @@ import com.example.domain.model.WritingDiagnosticResult
 import com.example.domain.engine.WeeklyProgressReport
 import com.example.domain.engine.DiscussionTopic
 import com.example.domain.engine.SimulationTurn
-import com.example.ui.theme.AccentStyle
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -423,14 +422,6 @@ class MainViewModel internal constructor(
         attachWordTts(com.example.audio.DialogueTtsController(getApplication<Application>()))
     }
 
-    // "Dein Stil": persisted accent choice, default Antique Gold. Swap only, no full themes. (29 Nov 2026: was "default lime" — AccentStyle.DEFAULT carries a null accent, so the default renders primaryAccent Antique Gold #D2A452. Comment only.)
-    private val _accentStyle = MutableStateFlow(AccentStyle.fromId(null))
-    val accentStyle: StateFlow<AccentStyle> = _accentStyle.asStateFlow()
-
-    // "Dein Stil" can also drive the launcher icon (activity-alias). Off by default = Standard icon.
-    private val _themeIconEnabled = MutableStateFlow(false)
-    val themeIconEnabled: StateFlow<Boolean> = _themeIconEnabled.asStateFlow()
-
     // Appearance (§47.13): dark-only identity. The stored preference is hydrated so a
     // legacy "light" value migrates, but nothing in the UI reads it anymore.
     private val _themeMode = MutableStateFlow(com.example.ui.theme.ThemeMode.SYSTEM)
@@ -443,17 +434,12 @@ class MainViewModel internal constructor(
         // emit on a Dispatchers.Default thread while the constructor is still running,
         // so running them from an earlier init block raced field initialization
         // (NullPointerException on _contentInterests under fast CI DataStores).
-        var lastAppliedAccent: AccentStyle? = null
-        var lastAppliedIcon: Boolean? = null
+        var launcherIconRestored = false
         // Bug-scan fix E-P1-4 (29 Nov 2026): the startup reminder reconcile
         // used to read _remindersEnabled before this collector ever ran.
         var reminderScheduleReconciled = false
         launchGuarded {
             contentDataStore.data.collect { prefs ->
-                val accent = AccentStyle.fromId(prefs[ContentPrefs.ACCENT_STYLE])
-                val iconEnabled = prefs[ContentPrefs.THEME_ICON_ENABLED] ?: false
-                _accentStyle.value = accent
-                _themeIconEnabled.value = iconEnabled
                 _contentInterests.value = prefs[ContentPrefs.INTEREST_TOPICS].orEmpty().toSet()
                 _contentFields.value = prefs[ContentPrefs.FACHGEBIETE].orEmpty().toSet()
                 _examEpochDay.value = prefs[ContentPrefs.EXAM_EPOCH_DAY]
@@ -493,13 +479,11 @@ class MainViewModel internal constructor(
                 if (_lastCoachDebrief.value == null) {
                     _lastCoachDebrief.value = CoachDebriefCodec.decode(prefs[ContentPrefs.LAST_COACH_DEBRIEF])
                 }
-                // Reconcile the launcher alias whenever the persisted choice differs from
-                // what the system last confirmed (also repairs a half-applied switch
-                // after a crash, and covers data restored from backup).
-                if (accent != lastAppliedAccent || iconEnabled != lastAppliedIcon) {
-                    com.example.ui.theme.ThemeAppIcon.apply(getApplication(), accent, iconEnabled)
-                    lastAppliedAccent = accent
-                    lastAppliedIcon = iconEnabled
+                // The themed launcher icons are retired: once per start, make sure the standard
+                // alias is the enabled one (repairs installs that had switched to a themed icon).
+                if (!launcherIconRestored) {
+                    launcherIconRestored = true
+                    com.example.ui.theme.LauncherIconRestore.restoreStandard(getApplication())
                 }
                 // Bug-scan fix E-P1-4 (29 Nov 2026): reconcile the reminder
                 // schedule once, here, after the first persisted value lands
@@ -531,26 +515,6 @@ class MainViewModel internal constructor(
         }
     }
 
-    fun selectAccentStyle(style: AccentStyle) {
-        _accentStyle.value = style
-        launchGuarded { contentDataStore.edit { it[ContentPrefs.ACCENT_STYLE] = style.id } }
-        if (_themeIconEnabled.value) {
-            _themeIconError.value = !com.example.ui.theme.ThemeAppIcon.apply(getApplication(), style, true)
-        }
-    }
-
-    private val _themeIconError = MutableStateFlow(false)
-    val themeIconError: StateFlow<Boolean> = _themeIconError.asStateFlow()
-
-    fun setThemeIconEnabled(enabled: Boolean) {
-        val ok = com.example.ui.theme.ThemeAppIcon.apply(getApplication(), _accentStyle.value, enabled)
-        _themeIconError.value = !ok
-        // Only claim the switch when the system confirmed it; otherwise fall back to the Standard icon state.
-        val effective = enabled && ok
-        _themeIconEnabled.value = effective
-        launchGuarded { contentDataStore.edit { it[ContentPrefs.THEME_ICON_ENABLED] = effective } }
-        if (!ok) com.example.ui.theme.ThemeAppIcon.apply(getApplication(), _accentStyle.value, false)
-    }
     private val _onboardingCompleted = MutableStateFlow(false)
     val onboardingCompleted: StateFlow<Boolean> = _onboardingCompleted.asStateFlow()
 

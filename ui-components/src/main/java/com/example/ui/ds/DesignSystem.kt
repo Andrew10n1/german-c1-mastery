@@ -329,43 +329,40 @@ fun DsSectionHeader(
 /** Lane J (3 Dec 2026 Berlin, Instinct): session screens set this so DsCard draws no plum slab, only content on the canvas. */
 val LocalFlatCards = androidx.compose.runtime.staticCompositionLocalOf { false }
 
-/** Standard padded content card: flat Graphite surface, 1dp hairline (audit G12, 2 Dec 2026, Instinct). */
+/**
+ * Standard padded content card. Since 10 Dec 2026 (design-system consolidation) this is an alias of
+ * [SonareCard]: tonal Surface 1, 1 dp hairline, 16 dp radius, one pressable target when [onClick] is set.
+ * [surfaceColors] is accepted for source compatibility and ignored. Inside [LocalFlatCards] (session
+ * screens) it draws no surface at all, only its content on the canvas.
+ */
 @Composable
 fun DsCard(
     modifier: Modifier = Modifier,
     onClick: (() -> Unit)? = null,
     contentPadding: Dp = DsSpace.lg,
-    /** 3 Dec 2026, Instinct (lane A): flat-surface override for zero-purple screens; null keeps plum. */
-    surfaceColors: List<Color>? = null,
+    @Suppress("UNUSED_PARAMETER") surfaceColors: List<Color>? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    val shape = androidx.compose.foundation.shape.RoundedCornerShape(24.dp)
-    val interaction = remember { MutableInteractionSource() }
-    // 2 Dec 2026 daylight style: night-plum card, soft ivory hairline, rounded 24dp.
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .clip(shape)
-            .then(
-                if (LocalFlatCards.current) Modifier else Modifier
-                    .background(
-                        androidx.compose.ui.graphics.Brush.verticalGradient(
-                            surfaceColors ?: listOf(PaletteB.ElevatedSurface, PaletteB.CardSurface)
-                        )
-                    )
-                    .border(BorderStroke(1.dp, PaletteB.BorderStroke), shape)
-            )
-            .then(
-                if (onClick != null) Modifier
-                    .tactilePressScale(interactionSource = interaction)
-                    .clip(shape)
-                    .clickable(role = Role.Button, interactionSource = interaction, indication = null) { onClick() }
-                else Modifier
-            )
-            .padding(contentPadding),
-        verticalArrangement = Arrangement.spacedBy(DsSpace.md),
-        content = content
-    )
+    if (LocalFlatCards.current) {
+        val interaction = remember { MutableInteractionSource() }
+        Column(
+            modifier = modifier
+                .fillMaxWidth()
+                .then(
+                    if (onClick != null) Modifier
+                        .tactilePressScale(interactionSource = interaction)
+                        .clickable(role = Role.Button, interactionSource = interaction, indication = null) { onClick() }
+                    else Modifier
+                )
+                .padding(contentPadding),
+            verticalArrangement = Arrangement.spacedBy(DsSpace.md),
+            content = content
+        )
+    } else {
+        SonareCard(modifier = modifier.fillMaxWidth(), onClick = onClick, contentPadding = contentPadding) {
+            Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md), content = content)
+        }
+    }
 }
 
 /**

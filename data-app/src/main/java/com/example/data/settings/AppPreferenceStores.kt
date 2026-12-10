@@ -90,8 +90,6 @@ val Context.draftsDataStore: DataStore<Preferences>
     get() = AppPreferenceStores.get(this, "vocabulary_production_drafts", "vocabulary_production_drafts")
 
 object ContentPrefs {
-    val ACCENT_STYLE = stringPreferencesKey("accent_style")
-    val THEME_ICON_ENABLED = booleanPreferencesKey("theme_icon_enabled")
     val INTEREST_TOPICS = stringSetPreferencesKey("interest_topics")
     val FACHGEBIETE = stringSetPreferencesKey("fachgebiete")
     /** "FIELD_ID:percent" entries, 0-100; absent = default weight. */

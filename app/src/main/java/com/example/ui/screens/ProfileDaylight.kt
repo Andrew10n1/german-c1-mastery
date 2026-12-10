@@ -269,7 +269,7 @@ internal fun MastheadPhoto(photo: Int, focusY: Float, modifier: Modifier = Modif
     }
 }
 
-/** Glass card: Night 38% tint, 1dp white 28% border, 26dp radius (flat; no haze source on this page). */
+/** Profile card. Since 10 Dec 2026 an alias of [com.example.ui.ds.SonareCard] (design-system consolidation). */
 @Composable
 internal fun DaylightCard(
     modifier: Modifier = Modifier,
@@ -277,17 +277,9 @@ internal fun DaylightCard(
     contentPadding: androidx.compose.ui.unit.Dp = DsSpace.lg,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            // Worker 3 (4 Dec 2026, UNCOMPILED): Immersive glass, soft vertical gradient, 26dp, no border.
-            .clip(androidx.compose.foundation.shape.RoundedCornerShape(26.dp))
-            .background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.10f), Color.White.copy(alpha = 0.05f))))
-            .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier)
-            .padding(contentPadding),
-        verticalArrangement = Arrangement.spacedBy(DsSpace.sm),
-        content = content
-    )
+    com.example.ui.ds.SonareCard(modifier = modifier.fillMaxWidth(), onClick = onClick, contentPadding = contentPadding) {
+        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm), content = content)
+    }
 }
 
 /** Caps label section header with a hairline running to the trailing slot. */

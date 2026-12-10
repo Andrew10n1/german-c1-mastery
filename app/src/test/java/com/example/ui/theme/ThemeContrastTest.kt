@@ -81,7 +81,7 @@ class ThemeContrastTest {
     }
 
     /**
-     * 28 Nov 2026 (completion run, worker A): every "Dein Stil" accent must
+     * 28 Nov 2026 (completion run, worker A): the accent must
      * pass AA as text on every base surface AND with the ink
      * [contentColorOnAccent] picks for its filled pills — Zinnober
      * `#D64B45` failed both (pill ink 4.24:1, accent-as-text 4.46:1 canvas /
@@ -92,7 +92,7 @@ class ThemeContrastTest {
      * (session top bar / session header), where the accent is bare text.
      */
     @Test
-    fun everyAccentStylePassesAaAsTextAndPillInk() {
+    fun primaryAccentPassesAaAsTextAndPillInk() {
         val surfaces = mapOf(
             "canvasBg" to palette.canvasBg,
             "cardSurface" to palette.cardSurface,
@@ -100,22 +100,20 @@ class ThemeContrastTest {
             "imprintStageBg" to palette.imprintStageBg,
             "imprintStageSurface" to palette.imprintStageSurface
         )
-        // DEFAULT carries no accent override, so its accent is the base amber.
-        val styled = AccentStyle.entries.map { style ->
-            style to (style.accent ?: palette.primaryAccent)
-        }
+        // The selectable accent themes are retired (Dec 2026): the one accent is the base primaryAccent.
+        val styled = listOf("primary" to palette.primaryAccent)
         for ((style, accent) in styled) {
             assertContrast(
-                "${style.id} pill ink on accent",
+                "$style pill ink on accent",
                 contentColorOnAccent(accent), accent, 4.5
             )
             for ((surfaceName, surface) in surfaces) {
-                assertContrast("${style.id} accent-as-text on $surfaceName", accent, surface, 4.5)
+                assertContrast("$style accent-as-text on $surfaceName", accent, surface, 4.5)
             }
             val tintedPillBg = accent.copy(alpha = 0.14f).compositeOver(palette.cardSurface)
-            assertContrast("${style.id} tinted DsPill text", accent, tintedPillBg, 4.5)
+            assertContrast("$style tinted DsPill text", accent, tintedPillBg, 4.5)
             val topBarBg = palette.imprintStageSurface.copy(alpha = 0.92f).compositeOver(Color.White)
-            assertContrast("${style.id} accent-as-text on top-bar surface over white photo", accent, topBarBg, 4.5)
+            assertContrast("$style accent-as-text on top-bar surface over white photo", accent, topBarBg, 4.5)
         }
     }
 

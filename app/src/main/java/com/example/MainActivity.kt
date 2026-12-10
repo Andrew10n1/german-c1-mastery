@@ -139,23 +139,12 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             val rootViewModel: MainViewModel = viewModel()
-            // Dein Stil: accent swap only, applied over the base palette
-            // 2 Dec 2026 (owner decision): one daylight look, the accent themes are retired,
-            // so a previously saved accent never applies.
-            val accentStyle = com.example.ui.theme.AccentStyle.DEFAULT
             // Dark-only design: system light mode never inverts the app identity.
             GermanC1Theme {
                 val basePalette = LocalVibePalette.current
-                val styledPalette = remember(basePalette, accentStyle) {
-                    val accent = accentStyle.accent
-                    if (accent != null) basePalette.copy(
-                        primaryAccent = accent,
-                        onPrimaryAccent = com.example.ui.theme.contentColorOnAccent(accent)
-                    ) else basePalette
-                }
                 // Item 24: system bars take the canvas colour so they never
                 // flash a foreign surface over the stage.
-                val canvasColor = styledPalette.canvasBg
+                val canvasColor = basePalette.canvasBg
                 androidx.compose.runtime.LaunchedEffect(canvasColor) {
                     window.statusBarColor = canvasColor.toArgb()
                     window.navigationBarColor = canvasColor.toArgb()
@@ -168,7 +157,7 @@ class MainActivity : ComponentActivity() {
                     androidx.compose.ui.unit.Density(baseDensity.density, baseDensity.fontScale * appTextScale)
                 }
                 CompositionLocalProvider(
-                    LocalVibePalette provides styledPalette,
+                    LocalVibePalette provides basePalette,
                     androidx.compose.ui.platform.LocalDensity provides scaledDensity
                 ) {
                     GermanC1AppRoot(
@@ -528,7 +517,6 @@ fun GermanC1AppRoot(
                     modifier = Modifier.weight(1f)
                 ) {
                     composable(ROUTE_HUB) {
-                        val accentStyle by viewModel.accentStyle.collectAsStateWithLifecycle()
                         val learningObservations by viewModel.learningObservations.collectAsStateWithLifecycle()
                         val storyArcStates by viewModel.storyArcStates.collectAsStateWithLifecycle()
                         val heuteDailyActivity by viewModel.dailyActivity.collectAsStateWithLifecycle()
@@ -545,7 +533,6 @@ fun GermanC1AppRoot(
                             learningObservations = learningObservations,
                             isAdaptiveTaskPreparing = isPreparingAdaptiveTask,
                             adaptiveTaskPreparationError = adaptiveTaskPreparationError,
-                            accentStyle = accentStyle,
                             resumeAvailable = viewModel.restorableSessionBeatIds().isNotEmpty(),
                             onResumeSession = { openSubScreen("session?startIndex=0") },
                             onStartSession = { minutes ->
@@ -799,12 +786,10 @@ fun GermanC1AppRoot(
 
                     // §47.1/§47.6: Üben practice hub — primary destination.
                     composable(ROUTE_UBEN) {
-                        val accentStyle by viewModel.accentStyle.collectAsStateWithLifecycle()
                         com.example.ui.screens.UebenHubScreen(
                             onGrammar = { openSubScreen(ROUTE_ROADMAP) },
                             onStartDrill = { openSubScreen(ROUTE_AI_TRAINING) },
                             onBack = { popOrGoHome() },
-                            accentStyle = accentStyle,
                             modules = remember { com.example.data.curriculum.C1CurriculumRepository.getInstance(appContext).getAllModules() },
                             quizPool = remember { com.example.data.curriculum.C1CurriculumRepository.getInstance(appContext).getAllQuizItems() },
                             onQuizAnswer = { item, index -> viewModel.submitEmbeddedQuizProbe(item, index, 1_500L) },
@@ -868,7 +853,6 @@ fun GermanC1AppRoot(
                         // new session starts (postSessionAdaptation is cleared then).
                         val lastDebrief by viewModel.lastCoachDebrief.collectAsStateWithLifecycle()
                         val priority = controlState?.remediationPlan?.objectiveDe.orEmpty()
-                        val accentStyle by viewModel.accentStyle.collectAsStateWithLifecycle()
                         val completedUnitIds = controlState?.prioritizedRepoUnits
                             ?.filter { it.completedStepsCount >= 4 }
                             ?.map { it.unit.id }?.toSet().orEmpty()
@@ -890,7 +874,6 @@ fun GermanC1AppRoot(
                             onOpenProgress = { openSubScreen(ROUTE_FORTSCHRITT) },
                             onTalkToCoach = { openSubScreen(ROUTE_SPEAK) },
                             onBack = { popOrGoHome() },
-                            accentStyle = accentStyle,
                             completedUnitIds = completedUnitIds,
                             finishDateEstimate = finishEstimate,
                             onStartMiniPathDay = { day ->
@@ -963,7 +946,6 @@ fun GermanC1AppRoot(
                     }
 
                     composable(ROUTE_FORTSCHRITT) {
-                        val accentStyle by viewModel.accentStyle.collectAsStateWithLifecycle()
                         val progressionReport by viewModel.progressionReport.collectAsStateWithLifecycle()
                         val dailyActivity by viewModel.dailyActivity.collectAsStateWithLifecycle()
                         val learningObservations by viewModel.learningObservations.collectAsStateWithLifecycle()
@@ -980,7 +962,6 @@ fun GermanC1AppRoot(
                             // Lane A (6 Dec 2026, worker 1, rc-7 item 1): pass the shared evidence
                             // report so recurring mistakes surface on Fortschritt too.
                             learnerEvidenceReport = controlState?.learnerEvidenceReport,
-                            accentStyle = accentStyle,
                             onOpenRoadmap = { openSubScreen(ROUTE_ROADMAP) },
                             onOpenTool = { route -> openSubScreen(route) },
                             onOpenCheckIn = { openSubScreen(ROUTE_CHECKIN) },
@@ -1784,9 +1765,6 @@ fun GermanC1AppRoot(
                     }
 
                     composable(ROUTE_PROFILE) {
-                        val accentStyle by viewModel.accentStyle.collectAsStateWithLifecycle()
-                        val themeIconEnabled by viewModel.themeIconEnabled.collectAsStateWithLifecycle()
-                        val themeIconError by viewModel.themeIconError.collectAsStateWithLifecycle()
                         val savedWords by viewModel.savedWords.collectAsStateWithLifecycle()
                         val contentInterests by viewModel.contentInterests.collectAsStateWithLifecycle()
                         val learnerProfile by viewModel.learnerProfile.collectAsStateWithLifecycle()
@@ -1869,11 +1847,6 @@ fun GermanC1AppRoot(
                                 fsrsStatus = fsrsStatus,
                                 onResetFsrs = viewModel::resetFsrsWeights,
                                 onAllowFsrsFitting = viewModel::allowFsrsFitting,
-                                accentStyle = accentStyle,
-                                onSelectAccentStyle = viewModel::selectAccentStyle,
-                                themeIconEnabled = themeIconEnabled,
-                                themeIconError = themeIconError,
-                                onThemeIconEnabledChange = viewModel::setThemeIconEnabled,
                                 savedWords = savedWords,
                                 onReviewSavedWord = viewModel::reviewSavedWord,
                                 onRemoveSavedWord = viewModel::removeSavedWord,

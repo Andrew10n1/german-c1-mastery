@@ -338,7 +338,7 @@ fun SessionPlayerScreen(
 
     val haptic = LocalHapticFeedback.current
 
-    ThemedSessionWrapper(
+    SessionShell(
         controlState = controlState,
         activeBeat = session.activeBeat,
         etaMinutes = session.etaMinutes,

@@ -72,9 +72,7 @@ import com.example.ui.ds.DsScreenHeader
 import com.example.ui.ds.DsSectionHeader
 import com.example.ui.ds.DsSpace
 import com.example.ui.ds.accentFor
-import com.example.ui.theme.AccentStyle
 import com.example.ui.theme.LocalVibePalette
-import com.example.ui.theme.StyleCrest
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -111,7 +109,6 @@ fun FortschrittScreen(
     // The same report that feeds Coach. When null the screen builds it from [learningObservations]
     // (without the mistake ledger, so recurring mistakes stay hidden).
     learnerEvidenceReport: LearnerEvidenceEngine.LearnerEvidenceReport? = null,
-    accentStyle: AccentStyle = AccentStyle.DEFAULT,
     onOpenRoadmap: () -> Unit = {},
     onOpenTool: (String) -> Unit = {},
     // 9 Dec 2026 (placement-checkin): opens the 4-week Check-in; the card shows only once 28 days have passed.
