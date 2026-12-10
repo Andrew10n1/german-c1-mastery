@@ -54,6 +54,33 @@ class SonareRobolectricTestRunner(testClass: Class<*>) : RobolectricTestRunner(t
                 // polluter class is findable) AND reset, so the leak cannot poison onward. The
                 // compose clock is per-rule and recreated for each test, so there is nothing to
                 // reset there; the test-only animation flag is the one global that survives.
+                // Cross-class pollution probe (10 Dec 2026, Instinct; AI-Studio second opinion):
+                // Robolectric reuses one sandbox (static singletons) across test classes in a
+                // fork. A non-Compose test that mutates snapshot state without draining the
+                // main looper can leave AndroidUiDispatcher's scheduledTrampolineDispatch /
+                // scheduledFrameDispatch latches stuck true (Robolectric #7055): every later
+                // Compose test in the fork then sees hasPendingChanges() stuck and spins
+                // RobolectricIdlingStrategy for 60s (AppNotIdle with an EMPTY condition list -
+                // the empty list is expected in the Robolectric path, not informative).
+                // This probe LOGS the latch state at test start (POISONLEAK lines name the
+                // victim; the class before it in the fork log is the polluter). It does not
+                // drain or flush anything - behavior unchanged, measurement only.
+                try {
+                    val companionClass = Class.forName("androidx.compose.ui.platform.AndroidUiDispatcher\$Companion")
+                    val companion = companionClass.getDeclaredField("Companion").apply { isAccessible = true }.get(null)
+                    for (field in listOf("scheduledTrampolineDispatch", "scheduledFrameDispatch")) {
+                        val f = companionClass.getDeclaredField(field).apply { isAccessible = true }
+                        if (f.getBoolean(companion)) {
+                            System.err.println(
+                                "POISONLEAK " + method.declaringClass.name + "." + method.name +
+                                ": AndroidUiDispatcher.$field stuck true at test start (snapshot-dispatch leak from a previous class in this fork)"
+                            )
+                            System.err.flush()
+                        }
+                    }
+                } catch (t: Throwable) {
+                    // reflection unavailable (compose internals moved) - probe off, never fail the test
+                }
                 if (com.example.ui.theme.forceAnimationsUnderRobolectric) {
                     System.err.println(
                         "POISONLEAK " + method.declaringClass.name + "." + method.name +
