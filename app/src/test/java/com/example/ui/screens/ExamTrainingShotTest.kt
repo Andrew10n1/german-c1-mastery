@@ -5,7 +5,6 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import com.example.data.curriculum.ExamTaskBankLoader
-import com.example.data.curriculum.ExamTaskSkill
 import com.example.ui.theme.GermanC1Theme
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.unit.dp
@@ -22,7 +21,10 @@ import org.robolectric.annotation.GraphicsMode
 @Config(sdk = [35], qualifiers = "w390dp-h844dp-xxhdpi")
 class ExamTrainingShotTest : BeatShotTestBase() {
     private val lesen = ExamTaskBankLoader.loadLesen(null, null)
-    private val hoeren = ExamTaskBankLoader.loadHoeren(null, null)
+
+    // The self-written TTS Hören clips bank was retired on 10 Dec 2026 (owner directive: real audio
+    // only). The Hören tab now loads empty until the real-clip bank lands; its play/transcript shots
+    // went with the fake bank.
 
     /** performScrollTo needs a running clock: on the frozen shot clock it deadlocks (2 Dec 2026 finding). */
     private fun scrollTo(tag: String) {
@@ -35,7 +37,7 @@ class ExamTrainingShotTest : BeatShotTestBase() {
     fun listThenLesenTaskThenResult() {
         var spoken = 0
         compose.setContent {
-            GermanC1Theme { ExamTrainingScreen(onBack = {}, onSpeak = { _, _ -> spoken++ }, lesenTasks = lesen, hoerenTasks = hoeren) }
+            GermanC1Theme { ExamTrainingScreen(onBack = {}, onSpeak = { _, _ -> spoken++ }, lesenTasks = lesen, hoerenTasks = emptyList()) }
         }
         settle()
         compose.onNodeWithTag("exam_skill_lesen").assertIsDisplayed()
@@ -52,40 +54,6 @@ class ExamTrainingShotTest : BeatShotTestBase() {
         scrollTo("exam_retry"); compose.onNodeWithTag("exam_retry").performClick(); settle()
         compose.onNodeWithTag("exam_check").assertExists()
         assertEquals(0, spoken)
-    }
-
-    @Test
-    fun hoerenTaskPlaysAndShowsTranscriptAfterCheck() {
-        var spoken = 0
-        val first = hoeren.first()
-        compose.setContent {
-            GermanC1Theme {
-                ExamTrainingScreen(
-                    onBack = {}, onSpeak = { _, _ -> spoken++ }, lesenTasks = lesen, hoerenTasks = hoeren,
-                    initialSkill = ExamTaskSkill.HOEREN, initialTaskId = first.id
-                )
-            }
-        }
-        settle()
-        compose.onNodeWithTag("exam_play").performClick(); settle()
-        assertEquals(1, spoken)
-        shot("exam_training_task_hoeren")
-        scrollTo("exam_check"); compose.onNodeWithTag("exam_check").performClick(); settle()
-        scrollTo("exam_transcript"); compose.onNodeWithTag("exam_transcript").assertIsDisplayed()
-        shot("exam_training_result_hoeren")
-    }
-
-    @Test
-    fun withoutSpeechTheTranscriptWaitsForTheCheck() {
-        val first = hoeren.first()
-        compose.setContent {
-            GermanC1Theme {
-                ExamTrainingScreen(onBack = {}, onSpeak = null, lesenTasks = lesen, hoerenTasks = hoeren, initialSkill = ExamTaskSkill.HOEREN, initialTaskId = first.id)
-            }
-        }
-        settle()
-        compose.onNodeWithTag("exam_no_tts").assertExists()
-        compose.onNodeWithTag("exam_transcript").assertDoesNotExist()
     }
 
     @Test

@@ -38,9 +38,8 @@ class ExamTaskBankShuffleTest {
     }
 
     @Test fun shuffledMcKeepsCorrectTextAndRichtigFalschKeepsOrder() {
-        for (skill in listOf(ExamTaskBankLoader.loadLesen(null, null), ExamTaskBankLoader.loadHoeren(null, null))) {
-            val shuffledOnes = if (skill.firstOrNull()?.skill == ExamTaskSkill.LESEN) ExamTaskBankLoader.loadLesen(null, Random(7))
-            else ExamTaskBankLoader.loadHoeren(null, Random(7))
+        for (skill in listOf(ExamTaskBankLoader.loadLesen(null, null))) {
+            val shuffledOnes = ExamTaskBankLoader.loadLesen(null, Random(7))
             assertEquals(skill.size, shuffledOnes.size)
             skill.zip(shuffledOnes).forEach { (a, b) ->
                 assertEquals(a.id, b.id)
@@ -54,8 +53,8 @@ class ExamTaskBankShuffleTest {
     }
 
     @Test fun differentSeedsGiveDifferentMcOrders() {
-        val a = ExamTaskBankLoader.loadHoeren(null, Random(1)).filter { it.format == ExamTaskFormat.MC }
-        val b = ExamTaskBankLoader.loadHoeren(null, Random(2)).filter { it.format == ExamTaskFormat.MC }
+        val a = ExamTaskBankLoader.loadLesen(null, Random(1)).filter { it.format == ExamTaskFormat.MC }
+        val b = ExamTaskBankLoader.loadLesen(null, Random(2)).filter { it.format == ExamTaskFormat.MC }
         assertNotEquals(a.flatMap { t -> t.questions.map { it.options } }, b.flatMap { t -> t.questions.map { it.options } })
     }
 }

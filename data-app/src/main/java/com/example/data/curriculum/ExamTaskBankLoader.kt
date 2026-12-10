@@ -7,12 +7,15 @@ import java.io.File
 import kotlin.random.Random
 
 /**
- * Lesen (Teile 2 to 4) and Hören (short clips) exam-task banks (4 Dec 2026, Instinct).
+ * Lesen (Teile 2 to 4) exam-task bank (4 Dec 2026, Instinct).
  *
- * One loader for both files. A task is either a reading passage (passageDe) or a short
- * self-written transcript (transcriptDe) that the app speaks with its German TTS; no
- * podcast audio is involved. Formats: MC, RICHTIG_FALSCH, SATZERGAENZUNG, ZUORDNUNG.
- * Simulation of the Goethe C1 formats, not original exam material.
+ * The Hören side of this loader is RETIRED (10 Dec 2026, owner directive): the self-written,
+ * fictional TTS transcripts of c1_hoeren_clips_bank.json were removed because listening practice
+ * must come from real audio. [loadHoeren] stays as a compatibility shim and serves an empty list
+ * until the real-clip Hören bank lands; the file is gone.
+ *
+ * A Lesen task carries a reading passage (passageDe). Formats: MC, RICHTIG_FALSCH, SATZERGAENZUNG,
+ * ZUORDNUNG. Simulation of the Goethe C1 formats, not original exam material.
  *
  * Loading mirrors LesenLueckentextLoader: one bad task never fails the bank, a missing
  * file serves an empty list, a duplicate task id keeps the first.
@@ -54,6 +57,7 @@ data class ExamTask(
 object ExamTaskBankLoader {
     private const val TAG = "ExamTaskBankLoader"
     const val LESEN_FILE = "c1_lesen_teile_bank.json"
+    /** RETIRED 10 Dec 2026: the file no longer ships; [loadHoeren] serves an empty list. */
     const val HOEREN_FILE = "c1_hoeren_clips_bank.json"
     /** Human-sourced Lesen prototype sets (Wikipedia, CC BY-SA 4.0), loaded after the main bank. */
     val LESEN_EXTRA_FILES = listOf("c1_lesen_satzergaenzung_wikipedia_proto.json", "c1_lesen_zuordnung_wikipedia_proto.json", "c1_lesen_mc_wikipedia_proto.json")
@@ -62,6 +66,7 @@ object ExamTaskBankLoader {
     fun loadLesen(context: Context? = null, random: Random? = Random.Default): List<ExamTask> =
         (listOf(LESEN_FILE) + LESEN_EXTRA_FILES).flatMap { load(it, ExamTaskSkill.LESEN, context, random) }
             .distinctBy { it.id }
+    /** Empty since the self-written TTS bank was retired (10 Dec 2026); kept so callers compile. */
     fun loadHoeren(context: Context? = null, random: Random? = Random.Default): List<ExamTask> =
         load(HOEREN_FILE, ExamTaskSkill.HOEREN, context, random)
 
