@@ -128,26 +128,15 @@ jobs:
         id: m2cache
         uses: actions/cache/restore@v4
         with:
-          path: ~/.m2/repository
-          key: robolectric-m2-${{ runner.os }}-4.16.1
-          restore-keys: robolectric-m2-${{ runner.os }}-
+          path: ~/.m2/repository/org/robolectric/android-all-instrumented
+          key: robolectric-instrumented-${{ runner.os }}-4.16.1-sdk33-36-v1
 
-      # 2 Dec 2026 (Instinct, run 46815397225): a single Maven Central hiccup
-      # fetching an android-all-instrumented jar failed 13 whole test CLASSES
-      # at initialisation. Pre-fetch both SDK variants with curl retries so a
-      # transient network error can never masquerade as test failures again.
-      # 2 Dec 2026 (Instinct, speed pass): skip the ~100 MB curl loop whenever
-      # any m2 cache key matched (cache-matched-key covers restore-keys hits;
-      # cache-hit only fires on an exact-key match, which the run-id save keys
-      # never produce). A cold cache still pre-fetches with retries.
+      # Robolectric 4.16.1 selects the configured SDK, or Android 16 for tests without
+      # a pin. Warm all SDKs used by this suite before Gradle starts so a Maven 429
+      # cannot silently become a failed test class. Fetch only missing artifacts.
       - name: Pre-fetch Robolectric android-all jars
-        # 2 Dec 2026 (Instinct): runs 46965619043 and 46968918760 sat 20+ min here with no
-        # curl timeout. Per-request cap plus a step cap so a stalled download fails fast.
-        timeout-minutes: 14
-        # 2 Dec 2026 (Instinct, run 46869260907): a restored cache that held only
-        # one variant skipped this step and left sdk-34 classes without their jar
-        # (MavenArtifactFetcher IOException, 5 classes failed in shard 1). Always
-        # run, but fetch only the files that are missing, so a full cache costs ~0 s.
+        id: robolectric-prefetch
+        timeout-minutes: 7
         run: |
           set -e
           # 3 Dec 2026 (Instinct): Maven Central answered HTTP 429 to parallel shards and
@@ -155,7 +144,7 @@ jobs:
           # slow retry so a rate limit can clear. 3 Dec 01:30: the first fix still sat 14 min in
           # one shard, so the mirror goes first and a stalled transfer (<100 KB/s for 20 s) aborts.
           hosts="https://maven-central.storage-download.googleapis.com/maven2 https://repo1.maven.org/maven2"
-          for v in 14-robolectric-10818077-i6 14-robolectric-10818077-i7; do
+          for v in 13-robolectric-9030017-i7 14-robolectric-10818077-i7 15-robolectric-13954326-i7 16-robolectric-13921718-i7; do
             d="$HOME/.m2/repository/org/robolectric/android-all-instrumented/$v"
             mkdir -p "$d"
             for ext in jar pom; do
@@ -382,11 +371,11 @@ jobs:
           key: kotlin-outputs-${{ runner.os }}-${{ github.ref_name }}-${{ github.sha }}
 
       - name: Save Robolectric jar cache
-        if: always() && steps.m2cache.outputs.cache-matched-key == ''
+        if: always() && matrix.shard == 1 && steps.robolectric-prefetch.outcome == 'success' && steps.m2cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
-          path: ~/.m2/repository
-          key: robolectric-m2-${{ runner.os }}-4.16.1-${{ github.run_id }}
+          path: ~/.m2/repository/org/robolectric/android-all-instrumented
+          key: ${{ steps.m2cache.outputs.cache-primary-key }}
 
       - name: Upload test reports
         if: always()
