@@ -2,7 +2,7 @@ package com.example
 
 import org.junit.runners.model.FrameworkMethod
 import org.junit.runners.model.Statement
-import com.example.SonareRobolectricTestRunner
+import org.robolectric.RobolectricTestRunner
 import org.robolectric.shadows.ShadowLooper
 
 /**
