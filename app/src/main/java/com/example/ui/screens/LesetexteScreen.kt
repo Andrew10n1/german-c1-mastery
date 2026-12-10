@@ -282,6 +282,9 @@ private fun LesetexteReaderView(
                     modifier = Modifier.padding(top = 6.dp)
                 )
                 KnownWordsBar(known, "lesetexte")
+                UnlockWordsRow(known.analysis, text.paragraphs, rmColors, onWordTapped = { word, sentence ->
+                    onWordTapped(word, sentence, "${text.author}: ${text.title}")
+                })
                 Spacer(Modifier.height(10.dp))
                 Box(Modifier.width(40.dp).height(2.dp).clip(RoundedCornerShape(1.dp)).background(Immersive.Violet).testTag("lesetexte_rule"))
             }
@@ -346,6 +349,54 @@ private fun LesetexteReaderView(
         SheetLine(text.source.attribution, "lesetexte_info_line_3")
         SheetLine("Lizenz: ${text.source.license}", "lesetexte_info_line_4")
         SheetLine(text.source.url, "lesetexte_info_line_5")
+    }
+}
+
+/**
+ * "Wörter, die dir zum Lesen noch fehlen" (item 10, 10 Dec 2026): the text's most frequent unknown
+ * words (shared frequency ranker order, like the flashcards). Tapping one opens the normal word
+ * sheet, so it can be saved straight into the review queue. Hidden while the analysis loads or
+ * when nothing is unknown.
+ */
+@Composable
+private fun UnlockWordsRow(
+    analysis: com.example.domain.vocabulary.KnowledgeAnalysis?,
+    paragraphs: List<String>,
+    rmColors: com.example.ui.components.ReadingModeColors?,
+    onWordTapped: (String, String) -> Unit
+) {
+    val ranks = rememberFrequencyRanks()
+    val words = remember(analysis, ranks) {
+        analysis?.let { com.example.domain.vocabulary.UnlockWords.nextWords(it, { w -> ranks[w] ?: Int.MAX_VALUE }) }.orEmpty()
+    }
+    if (words.isEmpty()) return
+    Column(Modifier.padding(top = 8.dp).testTag("unlock_words")) {
+        Text(
+            "Diese Wörter fehlen dir noch in diesem Text:",
+            style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 12.sp),
+            color = rmColors?.textMuted ?: Color.White.copy(alpha = 0.6f)
+        )
+        Spacer(Modifier.height(6.dp))
+        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            words.forEachIndexed { i, w ->
+                Box(
+                    Modifier.clip(RoundedCornerShape(14.dp))
+                        .background(rmColors?.surface ?: Color.White.copy(alpha = 0.08f))
+                        .clickable(role = Role.Button) {
+                            val sentence = paragraphs.firstOrNull { p -> p.contains(w.display, ignoreCase = true) } ?: w.display
+                            onWordTapped(w.display, sentence)
+                        }
+                        .padding(horizontal = 12.dp, vertical = 6.dp)
+                        .testTag("unlock_word_$i")
+                ) {
+                    Text(
+                        if (w.occurrences > 1) "${w.display} ×${w.occurrences}" else w.display,
+                        style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 13.sp),
+                        color = rmColors?.text ?: Color.White
+                    )
+                }
+            }
+        }
     }
 }
 
