@@ -113,9 +113,11 @@ class HeuteCoverSemanticsTest {
 
         click("heute_duration_done")
         // Static-rendering harness (10 Dec 2026): the sheet's close is a multi-frame chain too
-        // (recompose removes the call, the dialog detaches, semantics unregister). With the
-        // clock frozen it needs the same alternation as the open: advance the clock AND drain
-        // the looper until the sheet is gone (proven by DIAG-3, run 48540950187).
+        // (recompose removes the call, the dialog detaches, semantics unregister). The proven
+        // shape (isolation 48540950187 green vs 48543043729 red): a full step AFTER the click -
+        // waitUntil alone only advances the clock and does not run the recompositions the
+        // detach needs - then a bounded wait with looper drains as insurance.
+        step(1000)
         compose.waitUntil(10_000) {
             ShadowLooper.shadowMainLooper().idle()
             compose.onAllNodes(hasTestTag("heute_duration_sheet"), useUnmergedTree = true).fetchSemanticsNodes().isEmpty()
