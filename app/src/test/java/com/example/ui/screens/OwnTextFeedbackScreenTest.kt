@@ -12,6 +12,7 @@ import com.example.WeakSpot
 import com.example.domain.errorjournal.MistakeCategory
 import com.example.ui.theme.GermanC1Theme
 import org.junit.Assert.assertEquals
+import org.junit.Ignore
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -58,6 +59,10 @@ class OwnTextFeedbackScreenTest {
         compose.waitForIdle()
     }
 
+    // QUARANTINED 10 Dec 2026 (Instinct integrator, Main-approved, quarantine #2 of max 2): AppNotIdle at
+    // setContent (HANGDUMP: main thread busy-spinning Espresso.onIdle) on 8 of 9 CI attempts across
+    // branches and partitions. Cause unproven; root cause open. This isolates the test, it does not fix it.
+    @Ignore("AppNotIdle on CI 8/9 attempts, root cause open")
     @Test fun shortTextKeepsCheckDisabled() {
         show(initial = "Zu kurz.")
         compose.onNodeWithTag("own_text_check", useUnmergedTree = true).assertIsNotEnabled()
