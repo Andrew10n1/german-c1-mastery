@@ -305,7 +305,9 @@ fun PodcastPlayerCard(
     /** Render-test seam (3 Dec 2026, Instinct): shows this transcript instead of loading one. Null in production. */
     transcriptOverride: PublishedTranscript? = null,
     /** Host slot under a loaded publisher transcript (never under a local KI transcript). */
-    transcriptExtras: (@Composable (PublishedTranscript) -> Unit)? = null
+    transcriptExtras: (@Composable (PublishedTranscript) -> Unit)? = null,
+    /** Opt-in host slot for the living-catalogue model exercises; never changes publisher-only eligibility. */
+    livingTranscriptExtras: (@Composable (PublishedTranscript) -> Unit)? = null
 ) {
     val palette = LocalVibePalette.current
     val context = LocalContext.current
@@ -1508,9 +1510,12 @@ fun PodcastPlayerCard(
         }
         // 8 Dec 2026: host content under a loaded publisher transcript (e.g. rule-made exercises from the episode's own text).
         // Not for local KI transcripts: recognition errors must not become exercise answers.
-        (transcriptState as? TranscriptUi.Ready)?.transcript
-            ?.takeIf { showTranscript && it.feedsExercises() }
-            ?.let { transcriptExtras?.invoke(it) }
+        if (showTranscript) {
+            (transcriptState as? TranscriptUi.Ready)?.transcript?.let { ready ->
+                if (ready.feedsExercises()) transcriptExtras?.invoke(ready)
+                livingTranscriptExtras?.invoke(ready)
+            }
+        }
 
         if (showWorkflowControls) {
             DsCard {

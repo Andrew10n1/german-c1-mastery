@@ -70,6 +70,7 @@ import com.example.audio.PodcastShow
 import com.example.work.PodcastEpisodeDownloadWorker
 import kotlinx.coroutines.flow.flowOf
 import com.example.audio.PodcastTranscriptStatus
+import com.example.audio.PodcastVerification
 import com.example.audio.PublishedTranscript
 import com.example.audio.WhisperRecognizer
 import com.example.audio.rememberHybridC1AudioController
@@ -640,7 +641,8 @@ private fun DefaultPlayer(
         // This screen sits in its own scroller; the card must not nest another one.
         scrollableContent = false,
         transcriptOverride = previewTranscript,
-        transcriptExtras = podcastTranscriptExtras { word, sentence -> onWordTapped(word, sentence, entry.title, entry.pageUrl) }
+        transcriptExtras = podcastTranscriptExtras { word, sentence -> onWordTapped(word, sentence, entry.title, entry.pageUrl) },
+        livingTranscriptExtras = livingPodcastTranscriptExtras(entry.verification)
     )
 }
 

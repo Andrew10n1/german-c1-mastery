@@ -1,0 +1,157 @@
+package com.example.ui.screens
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.unit.dp
+import com.example.TranscriptExercise
+import com.example.TranscriptExerciseCache
+import com.example.TranscriptExerciseGenerator
+import com.example.TranscriptExerciseKind
+import com.example.ai.AiOrchestrator
+import com.example.ai.AiTask
+import com.example.ai.GeminiApiKeyStore
+import com.example.audio.PodcastVerification
+import com.example.audio.PublishedTranscript
+import com.example.ui.ds.AppButton
+import com.example.ui.ds.AppButtonStyle
+import java.io.File
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+private val exerciseOrchestrator by lazy { AiOrchestrator() }
+
+/** This is attached only from the podcast catalogue detail, never saved/imported sources or Explore. */
+internal fun livingPodcastTranscriptExtras(
+    verification: PodcastVerification
+): (@Composable (PublishedTranscript) -> Unit)? {
+    if (verification != PodcastVerification.RSS_STREAM) return null
+    return { transcript ->
+        val text = remember(transcript) { transcript.text }
+        key(transcript.sourceUrl, text) {
+            LivingTranscriptExercises(text, machineTranscript = transcript.provenance == "AI_GENERATED")
+        }
+    }
+}
+
+private sealed interface ExercisesState {
+    data object CheckingCache : ExercisesState
+    data object ReadyToRequest : ExercisesState
+    data object Loading : ExercisesState
+    data class Error(val reason: String) : ExercisesState
+    data class Done(val exercises: List<TranscriptExercise>) : ExercisesState
+}
+
+@Composable
+internal fun LivingTranscriptExercises(
+    text: String,
+    machineTranscript: Boolean,
+    readSaved: (suspend (String) -> List<TranscriptExercise>?)? = null,
+    generate: (suspend (String) -> String)? = null,
+    hasKey: suspend () -> Boolean = { withContext(Dispatchers.IO) { GeminiApiKeyStore.hasApiKey() } }
+) {
+    val context = LocalContext.current.applicationContext
+    val cache = remember(context) { TranscriptExerciseCache(File(context.filesDir, "living_transcript_exercises")) }
+    val scope = rememberCoroutineScope()
+    var state by remember(text) { mutableStateOf<ExercisesState>(ExercisesState.CheckingCache) }
+    val longEnough = remember(text) { TranscriptExerciseGenerator.isLongEnough(text) }
+    LaunchedEffect(text) {
+        val saved = if (readSaved != null) readSaved(text) else withContext(Dispatchers.IO) { cache.load(text) }
+        state = if (saved == null) ExercisesState.ReadyToRequest else ExercisesState.Done(saved)
+    }
+    Column(Modifier.fillMaxWidth().testTag("living_transcript_exercises"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Text("Wortschatz und Sprachregister", style = MaterialTheme.typography.titleMedium)
+        Text(
+            "Die Übungen sind modellgeschätzt und nicht von Menschen geprüft." +
+                if (machineTranscript) " Das automatisch erzeugte Transkript kann Fehler enthalten." else "",
+            style = MaterialTheme.typography.bodySmall
+        )
+        when (val current = state) {
+            ExercisesState.CheckingCache -> Text("Prüfe gespeicherte Übungen …")
+            ExercisesState.Loading -> Text("Übungen werden erstellt …")
+            is ExercisesState.Done -> current.exercises.forEachIndexed { index, exercise ->
+                ExerciseItem(exercise, index)
+            }
+            else -> if (!longEnough) {
+                Text("Das Transkript ist zu kurz für diese Übungen.")
+            } else {
+                Text("Beim Tippen sendet die App einen Transkriptausschnitt an Google Gemini. Dazu braucht sie Internet und deinen Gemini-Key. Je nach Tarif können Kosten entstehen. Gespeicherte Übungen bleiben auf dem Gerät verfügbar.", style = MaterialTheme.typography.bodySmall)
+                if (current is ExercisesState.Error) Text(current.reason, modifier = Modifier.testTag("living_exercise_error"))
+                AppButton(
+                    text = if (current is ExercisesState.Error) "Nochmal versuchen" else "KI-Übungen erstellen",
+                    tag = "living_exercise_generate",
+                    onClick = {
+                        if (state == ExercisesState.Loading || state is ExercisesState.Done) return@AppButton
+                        state = ExercisesState.Loading
+                        scope.launch {
+                            state = try {
+                                if (!hasKey()) {
+                                    ExercisesState.Error("Kein Gemini-Key hinterlegt. Du findest die Einstellung unter Profil > Gemini API.")
+                                } else {
+                                    val prompt = TranscriptExerciseGenerator.buildPrompt(text)
+                                    val raw = generate?.invoke(prompt) ?: exerciseOrchestrator.run(
+                                        AiTask.COMPREHENSION_QUESTIONS, prompt,
+                                        promptId = TranscriptExerciseGenerator.PROMPT_ID,
+                                        temperature = 0.3, maxRetries = 0
+                                    ).text
+                                    val parsed = withContext(Dispatchers.Default) {
+                                        TranscriptExerciseGenerator.parse(raw, text, seed = System.nanoTime())
+                                    }
+                                    if (parsed.size < TranscriptExerciseGenerator.MIN_ACCEPTED_TOTAL) {
+                                        ExercisesState.Error("Gemini hat zu wenige Übungen mit Belegen im Transkript geliefert.")
+                                    } else {
+                                        withContext(Dispatchers.IO) { cache.save(text, parsed) }
+                                        ExercisesState.Done(parsed)
+                                    }
+                                }
+                            } catch (c: CancellationException) {
+                                throw c
+                            } catch (_: Exception) {
+                                ExercisesState.Error("Gemini ist gerade nicht erreichbar. Versuch es später noch einmal.")
+                            }
+                        }
+                    }
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun ExerciseItem(exercise: TranscriptExercise, index: Int) {
+    var chosen by remember(exercise) { mutableStateOf<Int?>(null) }
+    val label = if (exercise.kind == TranscriptExerciseKind.REGISTER) "Sprachregister" else "Wortschatz"
+    Text("$label · modellgeschätzt", style = MaterialTheme.typography.labelMedium)
+    Text(exercise.question, modifier = Modifier.testTag("living_exercise_question_$index"))
+    if (exercise.kind == TranscriptExerciseKind.REGISTER) {
+        Text("Ausschnitt: „${exercise.evidence}“", style = MaterialTheme.typography.bodySmall)
+    }
+    exercise.options.forEachIndexed { option, text ->
+        AppButton(
+            text = text,
+            style = AppButtonStyle.Secondary,
+            enabled = chosen == null,
+            onClick = { chosen = option },
+            tag = "living_exercise_${index}_option_$option"
+        )
+    }
+    chosen?.let { pick ->
+        val result = if (pick == exercise.answerIndex) "Richtig." else "Die Modellantwort lautet: ${exercise.answer}."
+        Text("$result Beleg im Transkript: „${exercise.evidence}“", modifier = Modifier.testTag("living_exercise_result_$index"))
+    }
+}
