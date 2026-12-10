@@ -5,7 +5,7 @@ import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
-import com.example.ui.theme.runningUnderRobolectric
+import com.example.ui.theme.renderAnimationsStatic
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.runtime.Composable
@@ -35,7 +35,7 @@ private val skillOrder = listOf(SkillAccent.Lesen, SkillAccent.Hoeren, SkillAcce
 @Composable
 fun rememberScenePhase(seconds: Int = 24): Float {
     // Static under Robolectric (10 Dec 2026): the loop never ends, so tests could never idle.
-    if (runningUnderRobolectric) return 0f
+    if (renderAnimationsStatic) return 0f
     val t = rememberInfiniteTransition(label = "scene")
     val p by t.animateFloat(0f, 1f, infiniteRepeatable(tween(seconds * 1000, easing = LinearEasing), RepeatMode.Restart), label = "phase")
     return p

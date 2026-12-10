@@ -7,6 +7,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import com.example.ui.theme.GermanC1Theme
+import com.example.ui.theme.forceAnimationsUnderRobolectric
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -71,14 +72,21 @@ class StartupSkeletonMotionTest {
 
     @Test
     fun barsPulseWithoutReducedMotion() {
-        reduced = false
-        renderSkeleton()
-        val first = frame().copyOf()
-        val second = frame()
-        assertFalse(
-            "skeleton should visibly change between frames when motion is allowed",
-            first.contentEquals(second)
-        )
+        // This test drives mainClock manually, so a real infinite animation is safe here and
+        // is exactly what it verifies; the escape hatch MUST be reset for the fork's sake.
+        forceAnimationsUnderRobolectric = true
+        try {
+            reduced = false
+            renderSkeleton()
+            val first = frame().copyOf()
+            val second = frame()
+            assertFalse(
+                "skeleton should visibly change between frames when motion is allowed",
+                first.contentEquals(second)
+            )
+        } finally {
+            forceAnimationsUnderRobolectric = false
+        }
     }
 
     @Test

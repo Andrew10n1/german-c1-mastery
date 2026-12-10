@@ -75,7 +75,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.random.Random
-import com.example.ui.theme.runningUnderRobolectric
+import com.example.ui.theme.renderAnimationsStatic
 
 internal const val SHADOWING_SESSION_SIZE = 5
 
@@ -170,7 +170,7 @@ fun HoerbuchShadowingScreen(
     }
     // Parked under Robolectric (10 Dec 2026): the endless 60 ms ticker keeps the main
     // scheduler busy forever, so Compose never idles and the fork hangs for the next test.
-    if (!runningUnderRobolectric) {
+    if (!renderAnimationsStatic) {
         LaunchedEffect(Unit) {
             while (true) {
                 delay(60)

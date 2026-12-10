@@ -32,7 +32,7 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
-import com.example.ui.theme.runningUnderRobolectric
+import com.example.ui.theme.renderAnimationsStatic
 import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -157,7 +157,7 @@ fun RoadmapPathScreen(
 private fun StageHeaderCard(stage: RoadmapStageGroup, imageUrl: String? = null, motionEnabled: Boolean = true) {
     val palette = LocalVibePalette.current
     // Slow editorial drift keeps the strip alive without reading as game-y.
-    val drift = if (motionEnabled && !runningUnderRobolectric) {
+    val drift = if (motionEnabled && !renderAnimationsStatic) {
         val transition = rememberInfiniteTransition(label = "stage_strip_drift")
         transition.animateFloat(
             initialValue = -6f,
@@ -297,7 +297,7 @@ private fun RoadmapNodeCircle(
     onStart: (() -> Unit)?
 ) {
     // Subtle pulse on the current node's Antique Gold ring. (29 Nov 2026: was "lime" — the ring is com.example.ui.ds.HubAccent.Ueben.glow, Antique Gold #D2A452. Comment only.)
-    val pulse = if (motionEnabled && state == RoadmapNodeState.CURRENT && !runningUnderRobolectric) {
+    val pulse = if (motionEnabled && state == RoadmapNodeState.CURRENT && !renderAnimationsStatic) {
         val transition = rememberInfiniteTransition(label = "node_pulse")
         transition.animateFloat(
             initialValue = 1f,
