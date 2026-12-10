@@ -78,7 +78,11 @@ object PlacementCat {
          * the pillar chosen next, an unseen item is always preferred, and a seen one is asked only when that pillar has
          * no unseen item left. Never affects scoring.
          */
-        val avoidItemIds: Set<String> = emptySet()
+        val avoidItemIds: Set<String> = emptySet(),
+        /** Four-skill placement: Lesen and Hören each need this many answers (capped by what the bank holds). 0 = off. */
+        val minPerSkill: Int = 3,
+        /** A Lesen or Hören question is due on every n-th answer slot while a skill is still short of [minPerSkill]. */
+        val skillSlotEvery: Int = 3
     )
 
     /** One answer: which option (index into the bank item's [PlacementEngine.PlacementItem.options]) was chosen. */
@@ -126,6 +130,16 @@ object PlacementCat {
         val limitedByBank: Boolean
     )
 
+    /** Ability on the shared theta scale for one skill, from that skill's items only (prior: the learner's other skills). */
+    data class SkillEstimate(
+        val skill: PlacementEngine.PlacementSkill,
+        val theta: Double,
+        val se: Double,
+        val answered: Int,
+        val correct: Int,
+        val band: Band
+    )
+
     data class Estimate(
         val theta: Double,
         val se: Double,
@@ -133,6 +147,7 @@ object PlacementCat {
         /** Posterior probability of each band (sums to 1). */
         val bandProbabilities: Map<Band, Double>,
         val pillars: List<PillarEstimate>,
+        val skills: List<SkillEstimate>,
         val answered: Int,
         val stopReason: StopReason?,
         /** 0..1: how far the overall standard error has come from the prior toward [Config.seTarget]. */
@@ -153,7 +168,9 @@ object PlacementCat {
         /** Of the answered items: taken from real sources vs drafted by a model ("modellgeschätzt"). */
         val realItems: Int,
         val modelDraftedItems: Int,
-        val stopReason: StopReason?
+        val stopReason: StopReason?,
+        /** Per skill (Grammatik, Lesen, Hören) on the same scale; a skill with answered == 0 was not measured. */
+        val skills: List<SkillEstimate> = emptyList()
     )
 
     // ---------------------------------------------------------------- item parameters
@@ -234,11 +251,12 @@ object PlacementCat {
         scored: List<Scored>,
         config: Config
     ): List<PillarEstimate> = C1Pillar.entries.map { pillar ->
-        val others = overallPosterior(scored.filter { it.item.pillar != pillar }, config)
-        val own = scored.filter { it.item.pillar == pillar }
+        val grammar = scored.filter { it.item.skill == PlacementEngine.PlacementSkill.GRAMMATIK }
+        val others = overallPosterior(grammar.filter { it.item.pillar != pillar }, config)
+        val own = grammar.filter { it.item.pillar == pillar }
         val priorSd = sqrt(config.pillarTau * config.pillarTau + others.sd * others.sd)
         val post = posterior(own.map { it.params to it.correct }, others.mean, priorSd)
-        val maxB = bank.filter { it.pillar == pillar }.maxOfOrNull { params(it).b }
+        val maxB = bank.filter { it.skill == PlacementEngine.PlacementSkill.GRAMMATIK && it.pillar == pillar }.maxOfOrNull { params(it).b }
         PillarEstimate(
             pillar = pillar,
             theta = post.mean,
@@ -249,6 +267,16 @@ object PlacementCat {
             limitedByBank = maxB != null && own.isNotEmpty() && post.mean > maxB
         )
     }
+
+    /** One estimate per skill. A skill's prior is the pooled posterior of the other skills, widened by [Config.pillarTau]. */
+    private fun skillEstimates(scored: List<Scored>, config: Config): List<SkillEstimate> =
+        PlacementEngine.PlacementSkill.entries.map { skill ->
+            val others = overallPosterior(scored.filter { it.item.skill != skill }, config)
+            val own = scored.filter { it.item.skill == skill }
+            val priorSd = sqrt(config.pillarTau * config.pillarTau + others.sd * others.sd)
+            val post = posterior(own.map { it.params to it.correct }, others.mean, priorSd)
+            SkillEstimate(skill, post.mean, post.sd, own.size, own.count { it.correct }, Band.forTheta(post.mean))
+        }
 
     fun estimate(
         bank: List<PlacementEngine.PlacementItem>,
@@ -273,6 +301,7 @@ object PlacementCat {
             band = Band.forTheta(overall.mean),
             bandProbabilities = probs,
             pillars = pillarEstimates(bank, scored, config),
+            skills = skillEstimates(scored, config),
             answered = scored.size,
             stopReason = stopReason(bank, state, config),
             precision = precision
@@ -280,6 +309,35 @@ object PlacementCat {
     }
 
     // ---------------------------------------------------------------- selection and stopping
+
+    private val SKILL_ORDER = listOf(PlacementEngine.PlacementSkill.LESEN, PlacementEngine.PlacementSkill.HOEREN)
+
+    private fun testletOf(item: PlacementEngine.PlacementItem): String = item.testletId ?: item.id
+
+    /** Items still askable: not answered, and not from a testlet that already contributed an answer. */
+    private fun openItems(bank: List<PlacementEngine.PlacementItem>, scored: List<Scored>): List<PlacementEngine.PlacementItem> {
+        val answeredIds = scored.map { it.item.id }.toSet()
+        val usedTestlets = scored.map { testletOf(it.item) }.toSet()
+        return bank.filter { it.id !in answeredIds && testletOf(it) !in usedTestlets }
+    }
+
+    /** Lesen/Hören skills still short of [Config.minPerSkill] answers and able to deliver more, with how many are missing. */
+    private fun skillDeficits(
+        bank: List<PlacementEngine.PlacementItem>,
+        scored: List<Scored>,
+        config: Config
+    ): Map<PlacementEngine.PlacementSkill, Int> {
+        if (config.minPerSkill <= 0) return emptyMap()
+        val open = openItems(bank, scored)
+        val out = LinkedHashMap<PlacementEngine.PlacementSkill, Int>()
+        for (skill in SKILL_ORDER) {
+            val have = scored.count { it.item.skill == skill }
+            val reachable = have + open.filter { it.skill == skill }.map(::testletOf).distinct().size
+            val need = min(config.minPerSkill, reachable) - have
+            if (need > 0) out[skill] = need
+        }
+        return out
+    }
 
     /** Null while the test should go on, otherwise why it ends. */
     fun stopReason(
@@ -290,13 +348,12 @@ object PlacementCat {
         val scored = scoredResponses(bank, state)
         val n = scored.size
         if (n >= config.maxItems) return StopReason.BUDGET
-        val answeredIds = scored.map { it.item.id }.toSet()
-        if (bank.none { it.id !in answeredIds }) return StopReason.BANK_EXHAUSTED
+        if (openItems(bank, scored).isEmpty()) return StopReason.BANK_EXHAUSTED
         if (n >= config.minItems) {
             val covered = C1Pillar.entries.all { pillar ->
-                val inBank = bank.count { it.pillar == pillar }
-                scored.count { it.item.pillar == pillar } >= min(config.minPerPillar, inBank)
-            }
+                val inBank = bank.count { it.skill == PlacementEngine.PlacementSkill.GRAMMATIK && it.pillar == pillar }
+                scored.count { it.item.skill == PlacementEngine.PlacementSkill.GRAMMATIK && it.item.pillar == pillar } >= min(config.minPerPillar, inBank)
+            } && skillDeficits(bank, scored, config).isEmpty()
             if (covered && overallPosterior(scored, config).sd <= config.seTarget) return StopReason.PRECISION
         }
         return null
@@ -313,17 +370,39 @@ object PlacementCat {
     ): PlacementEngine.PlacementItem? {
         if (stopReason(bank, state, config) != null) return null
         val scored = scoredResponses(bank, state)
-        val answeredIds = scored.map { it.item.id }.toSet()
-        val open = bank.filter { it.id !in answeredIds }
+        val open = openItems(bank, scored)
         if (open.isEmpty()) return null
+        val grammarOpen = open.filter { it.skill == PlacementEngine.PlacementSkill.GRAMMATIK }
 
-        val countByPillar = C1Pillar.entries.associateWith { p -> scored.count { it.item.pillar == p } }
-        val availablePillars = C1Pillar.entries.filter { p -> open.any { it.pillar == p } }
+        // Four-skill slot: a Lesen or Hören question when one is due (every n-th answer, or when the remaining budget is
+        // only just enough for the missing ones), or when no grammar item is left.
+        val deficits = skillDeficits(bank, scored, config)
+        val n = scored.size
+        val slotDue = deficits.isNotEmpty() &&
+            (n % config.skillSlotEvery.coerceAtLeast(1) == config.skillSlotEvery.coerceAtLeast(1) - 1 ||
+                config.maxItems - n <= deficits.values.sum())
+        if (slotDue || (grammarOpen.isEmpty() && open.isNotEmpty())) {
+            val skill = deficits.entries.maxWithOrNull(compareBy<Map.Entry<PlacementEngine.PlacementSkill, Int>> { it.value }
+                .thenBy { -SKILL_ORDER.indexOf(it.key) })?.key
+                ?: open.first().skill
+            val skillItems = open.filter { it.skill == skill }.ifEmpty { open }
+            val theta = skillEstimates(scored, config).first { it.skill == skill }.theta
+            val pool = skillItems.filter { it.id !in config.avoidItemIds || skillItems.none { o -> o.id !in config.avoidItemIds } }
+            val ranked = pool.map { it to information(theta, params(it)) }
+                .sortedWith(compareByDescending<Pair<PlacementEngine.PlacementItem, Double>> { it.second }.thenBy { it.first.id })
+            val best = ranked.first().second
+            val top = ranked.take(config.topK.coerceAtLeast(1)).filter { it.second >= best * config.topKTolerance }
+            val rngS = java.util.Random(state.seed * 1_000_003L + scored.size)
+            return top[rngS.nextInt(top.size)].first
+        }
+
+        val countByPillar = C1Pillar.entries.associateWith { p -> scored.count { it.item.skill == PlacementEngine.PlacementSkill.GRAMMATIK && it.item.pillar == p } }
+        val availablePillars = C1Pillar.entries.filter { p -> grammarOpen.any { it.pillar == p } }
         val fewest = availablePillars.minOf { countByPillar.getValue(it) }
         val eligible = availablePillars.filter { countByPillar.getValue(it) == fewest }.toSet()
 
         val estimates = pillarEstimates(bank, scored, config).associateBy { it.pillar }
-        val inPillars = open.filter { it.pillar in eligible }
+        val inPillars = grammarOpen.filter { it.pillar in eligible }
         // Items from an earlier run are de-prioritised per pillar: unseen first, seen only when a pillar has nothing else.
         val candidates = inPillars.filter { it.id !in config.avoidItemIds || inPillars.none { o -> o.pillar == it.pillar && o.id !in config.avoidItemIds } }
         val ranked = candidates
@@ -385,7 +464,8 @@ object PlacementCat {
                 answered = est.answered,
                 realItems = answeredItems.count { !it.modelDrafted },
                 modelDraftedItems = answeredItems.count { it.modelDrafted },
-                stopReason = est.stopReason
+                stopReason = est.stopReason,
+                skills = est.skills
             )
         )
     }

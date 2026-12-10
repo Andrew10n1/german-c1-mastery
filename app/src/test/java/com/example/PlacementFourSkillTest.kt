@@ -1,0 +1,229 @@
+package com.example
+
+import com.example.data.curriculum.PlacementBankLoader
+import com.example.data.curriculum.PlacementSkillBanks
+import com.example.domain.engine.CheckIn
+import com.example.domain.engine.PlacementCat
+import com.example.domain.engine.PlacementDictation
+import com.example.domain.engine.PlacementEngine
+import com.example.domain.engine.PlacementEngine.PlacementSkill
+import com.example.domain.model.C1Pillar
+import org.json.JSONObject
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import java.io.File
+import java.util.Random
+import kotlin.math.abs
+import kotlin.math.exp
+
+/**
+ * Four-skill placement (10 Dec 2026): Lesen and Hören items on the same theta scale as the grammar bank, the dictation
+ * scorer, and the Check-in blend. Runs against the real shipped assets with simulated learners.
+ */
+class PlacementFourSkillTest {
+
+    private fun asset(name: String): JSONObject {
+        val f = listOf("src/main/assets/$name", "app/src/main/assets/$name").map(::File).first { it.exists() }
+        return JSONObject(f.readText())
+    }
+
+    private val grammar by lazy { PlacementBankLoader.parse(asset("c1_placement_bank.json").getJSONArray("placementItems")) }
+    private val lesen by lazy { PlacementSkillBanks.parseLesen(asset("c1_placement_lesen_proto.json")) }
+    private val hoeren by lazy { PlacementSkillBanks.parseHoeren(asset("c1_placement_hoeren_proto.json")) }
+    private val bank by lazy { grammar + lesen + hoeren }
+
+    private fun simulate(trueTheta: Double, seed: Long, config: PlacementCat.Config = PlacementCat.Config()): Pair<PlacementCat.State, List<PlacementEngine.PlacementItem>> {
+        val rng = Random(seed * 7919L + 13)
+        var state = PlacementCat.State(seed)
+        val asked = mutableListOf<PlacementEngine.PlacementItem>()
+        while (true) {
+            val item = PlacementCat.nextItem(bank, state, config) ?: break
+            asked += item
+            val p = PlacementCat.params(item)
+            val prob = p.c + (1 - p.c) / (1 + exp(-p.a * (trueTheta - p.b)))
+            val chosen = if (rng.nextDouble() < prob) item.correctIndex
+            else item.options.indices.filter { it != item.correctIndex }[rng.nextInt(item.options.size - 1)]
+            state = state.with(PlacementCat.Response(item.id, chosen))
+            assertTrue("runaway", asked.size <= 60)
+        }
+        return state to asked
+    }
+
+    // ------------------------------------------------------------ banks
+
+    @Test fun `lesen items load from the real bank with source and shared testlets`() {
+        assertTrue("lesen items: ${lesen.size}", lesen.size >= 18)
+        assertEquals(lesen.size, lesen.map { it.id }.toSet().size)
+        lesen.forEach {
+            assertEquals(PlacementSkill.LESEN, it.skill)
+            assertFalse(it.modelDrafted)
+            assertTrue(it.passageDe.orEmpty().length > 100)
+            assertTrue(it.options.size >= 3 && it.correctIndex in it.options.indices)
+            assertTrue(it.sourceLabel.orEmpty().isNotBlank())
+            assertTrue(it.testletId.orEmpty().isNotBlank())
+            assertTrue(it.betaOverride!! in -0.8f..1.4f)
+        }
+        assertTrue(lesen.map { it.testletId }.toSet().size < lesen.size)
+    }
+
+    @Test fun `hoeren items load as dictations with bundled audio`() {
+        assertTrue(hoeren.size >= 10)
+        hoeren.forEach {
+            assertEquals(PlacementSkill.HOEREN, it.skill)
+            assertTrue(it.isDictation)
+            assertFalse(it.modelDrafted)
+            assertEquals(PlacementDictation.RIGHT, it.correctIndex)
+            val f = listOf("src/main/assets/${it.audioAsset}", "app/src/main/assets/${it.audioAsset}").map(::File)
+            assertTrue("${it.id}: missing ${it.audioAsset}", f.any { x -> x.exists() })
+            assertEquals(0.03f, it.guessingOverride!!, 1e-6f)
+        }
+    }
+
+    @Test fun `a malformed skill bank drops only the bad entries`() {
+        val warnings = mutableListOf<String>()
+        val bad = JSONObject("""{"items":[{"id":"x:1","skill":"HOEREN","format":"DIKTAT","audioFile":"a.mp3","referenceTextDe":"Ich frage mich wer das war."},
+            {"id":"ok_1","skill":"HOEREN","format":"DIKTAT","audioFile":"b.mp3","referenceTextDe":"Ich frage mich wer das war."},
+            {"id":"short","skill":"HOEREN","format":"DIKTAT","audioFile":"c.mp3","referenceTextDe":"Hallo Welt"}]}""")
+        val items = PlacementSkillBanks.parseHoeren(bad) { warnings += it }
+        assertEquals(listOf("ok_1"), items.map { it.id })
+        assertEquals(2, warnings.size)
+        assertTrue(PlacementSkillBanks.parseLesen(JSONObject("{}")).isEmpty())
+    }
+
+    // ------------------------------------------------------------ CAT
+
+    @Test fun `every run measures grammar lesen and hoeren with no repeats and one gap per text`() {
+        for (theta in listOf(-1.6, -0.5, 0.6, 1.6)) for (seed in 1L..6L) {
+            val (state, asked) = simulate(theta, seed)
+            val n = asked.size
+            assertTrue("n=$n", n in 16..28)
+            assertEquals(n, asked.map { it.id }.toSet().size)
+            assertTrue("lesen<3 theta=$theta seed=$seed", asked.count { it.skill == PlacementSkill.LESEN } >= 3)
+            assertTrue("hoeren<3 theta=$theta seed=$seed", asked.count { it.skill == PlacementSkill.HOEREN } >= 3)
+            val testlets = asked.filter { it.skill == PlacementSkill.LESEN }.map { it.testletId }
+            assertEquals("two gaps of one text", testlets.size, testlets.toSet().size)
+            val counts = C1Pillar.entries.map { p -> asked.count { it.skill == PlacementSkill.GRAMMATIK && it.pillar == p } }
+            assertTrue("pillars $counts", counts.all { it >= 2 } && counts.max() - counts.min() <= 1)
+            val est = PlacementCat.estimate(bank, state)
+            assertTrue(est.skills.first { it.skill == PlacementSkill.LESEN }.answered >= 3)
+        }
+    }
+
+    @Test fun `skill estimates follow true ability on the shared scale`() {
+        fun lesenTheta(t: Double) = (1L..8L).map { s ->
+            val (st, _) = simulate(t, s); PlacementCat.estimate(bank, st).skills.first { it.skill == PlacementSkill.LESEN }.theta
+        }.average()
+        fun hoerenTheta(t: Double) = (1L..8L).map { s ->
+            val (st, _) = simulate(t, s); PlacementCat.estimate(bank, st).skills.first { it.skill == PlacementSkill.HOEREN }.theta
+        }.average()
+        assertTrue(lesenTheta(1.5) > lesenTheta(-1.5) + 0.5)
+        assertTrue(hoerenTheta(1.5) > hoerenTheta(-1.5) + 0.5)
+    }
+
+    @Test fun `overall estimate still recovers the true ability with all three skills in the bank`() {
+        for (theta in listOf(-1.2, 0.0, 1.0)) {
+            val errs = (1L..10L).map { s -> val (st, _) = simulate(theta, s); PlacementCat.estimate(bank, st).theta - theta }
+            assertTrue("bias at $theta: ${errs.average()}", abs(errs.average()) < 0.45)
+        }
+    }
+
+    @Test fun `a resumed four-skill state asks the same next question and selection is deterministic`() {
+        val (state, asked) = simulate(0.2, 9)
+        for (cut in listOf(0, 2, 5, asked.size - 1)) {
+            val resumed = PlacementCat.State.decode(state.truncated(cut).encode())!!
+            assertEquals(asked[cut].id, PlacementCat.nextItem(bank, resumed)!!.id)
+        }
+        assertEquals(asked.map { it.id }, simulate(0.2, 9).second.map { it.id })
+    }
+
+    @Test fun `check-in config fits both extra skills inside 16 questions`() {
+        val cfg = CheckIn.config(emptySet())
+        for (seed in 1L..8L) {
+            val (_, asked) = simulate(0.0, seed, cfg)
+            assertTrue("n=${asked.size}", asked.size in 12..16)
+            assertTrue(asked.count { it.skill == PlacementSkill.LESEN } >= 2)
+            assertTrue(asked.count { it.skill == PlacementSkill.HOEREN } >= 2)
+            assertTrue(C1Pillar.entries.all { p -> asked.any { it.skill == PlacementSkill.GRAMMATIK && it.pillar == p } })
+        }
+    }
+
+    @Test fun `a grammar only bank behaves as before and reports no extra skills`() {
+        val st = PlacementCat.State(5)
+        val item = PlacementCat.nextItem(grammar, st)!!
+        assertEquals(PlacementSkill.GRAMMATIK, item.skill)
+        val est = PlacementCat.estimate(grammar, st.with(PlacementCat.Response(item.id, item.correctIndex)))
+        assertEquals(0, est.skills.first { it.skill == PlacementSkill.LESEN }.answered)
+        assertEquals(PlacementCat.StopReason.BUDGET, PlacementCat.stopReason(grammar, PlacementCat.State(1, (1..28).map { PlacementCat.Response(grammar[it].id, 0) })))
+    }
+
+    @Test fun `result carries per skill estimates and counts real items`() {
+        val (state, _) = simulate(0.3, 4)
+        val r = PlacementCat.result(bank, state)
+        val skills = r.cat!!.skills
+        assertEquals(3, skills.size)
+        assertTrue(skills.all { it.answered > 0 })
+        assertTrue(r.cat!!.realItems > 0)
+    }
+
+    // ------------------------------------------------------------ dictation
+
+    @Test fun `dictation accepts the sentence regardless of case punctuation and eszett`() {
+        val ref = "Ich frage mich, wer dieses Gerücht in Umlauf gebracht hat."
+        assertEquals(1.0, PlacementDictation.wordShare(ref, "ich frage mich wer dieses gerücht in umlauf gebracht hat"), 1e-9)
+        assertEquals(PlacementDictation.RIGHT, PlacementDictation.chosenIndex(ref, "Ich frage mich, wer dieses Geruecht in Umlauf gebracht hat"))
+        assertEquals(1.0, PlacementDictation.wordShare("Er isst Maß", "er isst mass"), 1e-9)
+    }
+
+    @Test fun `dictation forgives one letter in long words but not in short ones`() {
+        assertEquals(1.0, PlacementDictation.wordShare("Das Gerücht verbreitet sich", "Das Gerucht verbreitet sich"), 1e-9)
+        assertEquals(0.75, PlacementDictation.wordShare("Das Gerücht verbreitet sich", "Dem Gerücht verbreitet sich"), 1e-9)
+    }
+
+    @Test fun `dictation rejects empty partial and scrambled answers`() {
+        val ref = "Ich frage mich, wer dieses Gerücht in Umlauf gebracht hat."
+        assertEquals(0.0, PlacementDictation.wordShare(ref, ""), 1e-9)
+        assertEquals(PlacementDictation.WRONG, PlacementDictation.chosenIndex(ref, "   "))
+        assertEquals(PlacementDictation.WRONG, PlacementDictation.chosenIndex(ref, "Ich frage mich"))
+        assertEquals(PlacementDictation.WRONG, PlacementDictation.chosenIndex(ref, "hat gebracht Umlauf in Gerücht dieses wer mich frage Ich"))
+    }
+
+    // ------------------------------------------------------------ check-in blend
+
+    private fun placed(p: C1Pillar, mastery: Float, sigma: Float, answered: Int) = PlacementEngine.PlacedPillar(
+        p, mastery, sigma, 2, answered = answered
+    )
+    private fun result(vararg ps: PlacementEngine.PlacedPillar) = PlacementEngine.PlacementResult(ps.toList(), 50f, true)
+
+    @Test fun `blend nudges toward the measurement, damped and capped`() {
+        val cur = C1Pillar.entries.associateWith { 40f to 10f }
+        val out = CheckIn.blend(cur, result(placed(C1Pillar.RHETORIK, 80f, 6f, 2)))
+        val b = out.single()
+        assertTrue(b.after > 40f && b.after < 80f)
+        assertTrue("step capped: ${b.after}", b.after - 40f <= CheckIn.BLEND_MAX_STEP + 1e-4f)
+        assertTrue(b.weight <= 0.35f)
+        assertTrue(b.sigmaAfter < 10f)
+    }
+
+    @Test fun `blend moves down too, leaves unanswered pillars alone and never leaves the 25 to 95 range`() {
+        val cur = C1Pillar.entries.associateWith { 28f to 10f }
+        val out = CheckIn.blend(cur, result(placed(C1Pillar.KONJUNKTIV, 15f, 8f, 1), placed(C1Pillar.SATZGEFUEGE, 90f, 8f, 0)))
+        assertEquals(listOf(C1Pillar.KONJUNKTIV), out.map { it.pillar })
+        assertTrue(out.single().after < 28f && out.single().after >= 25f)
+    }
+
+    @Test fun `a noisy measurement moves the level less than a precise one`() {
+        val cur = C1Pillar.entries.associateWith { 50f to 10f }
+        val noisy = CheckIn.blend(cur, result(placed(C1Pillar.RHETORIK, 56f, 20f, 1))).single()
+        val precise = CheckIn.blend(cur, result(placed(C1Pillar.RHETORIK, 56f, 5f, 3))).single()
+        assertTrue(abs(noisy.after - 50f) < abs(precise.after - 50f))
+    }
+
+    @Test fun `blend sentence is honest about small moves`() {
+        val cur = C1Pillar.entries.associateWith { 50f to 10f }
+        assertTrue(CheckIn.blendSentence(CheckIn.blend(cur, result(placed(C1Pillar.RHETORIK, 50f, 6f, 2)))).contains("bestätigt"))
+        val moved = CheckIn.blendSentence(CheckIn.blend(cur, result(placed(C1Pillar.RHETORIK, 80f, 6f, 2))))
+        assertTrue(moved.contains("leicht") && moved.contains("gedämpft"))
+    }
+}

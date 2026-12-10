@@ -31,7 +31,7 @@ object PlacementBankLoader {
             cached?.let { return it }
             val parsed = runCatching {
                 val root = JSONObject(readAssetFile(context, "c1_placement_bank.json"))
-                parse(root.optJSONArray("placementItems"))
+                parse(root.optJSONArray("placementItems")) + loadSkillItems(context)
             }.onFailure {
                 Log.w(TAG, "Placement bank unreadable, serving empty bank: ${it.message}", it)
             }
@@ -42,6 +42,22 @@ object PlacementBankLoader {
             return items
         }
     }
+
+    /**
+     * Lesen and Hören items for the four-skill placement (10 Dec 2026). Each file is optional and independent: a missing or
+     * malformed one only drops that skill, the grammar bank still loads (the CAT then simply measures fewer skills).
+     */
+    private fun loadSkillItems(context: Context?): List<PlacementEngine.PlacementItem> =
+        listOf(
+            "c1_placement_lesen_proto.json" to PlacementSkillBanks::parseLesen,
+            "c1_placement_hoeren_proto.json" to PlacementSkillBanks::parseHoeren
+        ).flatMap { (file, parser) ->
+            runCatching { parser(JSONObject(readAssetFile(context, file)), ::warn) }
+                .onFailure { Log.w(TAG, "Placement skill bank $file unreadable, skill not measured: ${it.message}", it) }
+                .getOrDefault(emptyList())
+        }
+
+    private fun warn(message: String) { Log.w(TAG, message) }
 
     /** Deterministic per-item shuffle that carries the correct answer to its new position. */
     fun shuffleOptions(itemId: String, options: List<String>, correctIndex: Int): Pair<List<String>, Int> {

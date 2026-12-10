@@ -361,6 +361,10 @@ class MainViewModel internal constructor(
             val result = PlacementCat.result(_placementItems.value, state, config)
             // A Check-in only adds a point to the level history; it never rewrites the learner model or the placement flag.
             if (!checkIn) diagnosticController.applyPlacementResult(result)
+            // 10 Dec 2026 (owner): a Check-in also nudges the learner model toward the measured level, damped (CheckIn.blend).
+            else _checkInBlendNote.value = runCatching {
+                com.example.domain.engine.CheckIn.blendSentence(diagnosticController.applyCheckInBlend(result))
+            }.getOrNull()
             // 8 Dec 2026 (Verlauf): one append-only point per finished adaptive placement (never back-filled).
             result.cat?.let { cat ->
                 kotlinx.coroutines.withContext(Dispatchers.IO) {
@@ -416,8 +420,12 @@ class MainViewModel internal constructor(
         if (checkIn) checkInDraft = encoded else placementDraft = encoded
     }
 
+    private val _checkInBlendNote = MutableStateFlow<String?>(null)
+    /** One sentence on what the last Check-in moved in the learner model; null until a Check-in finishes. */
+    val checkInBlendNote: StateFlow<String?> = _checkInBlendNote.asStateFlow()
+
     /** Forget the shown result so a retake starts at question 1 instead of on the old result. */
-    fun clearPlacementResult() { _placementResult.value = null }
+    fun clearPlacementResult() { _placementResult.value = null; _checkInBlendNote.value = null }
 
     init {
         launchGuarded {

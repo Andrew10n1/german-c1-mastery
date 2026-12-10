@@ -649,6 +649,31 @@ class DiagnosticController(
         }
     }
 
+    /**
+     * Check-in blend (10 Dec 2026): nudge each measured pillar's mastery toward the check-in estimate, damped, see
+     * [CheckIn.blend]. History, streaks and last-practised time are kept; the tier is re-derived from the new mastery.
+     * Does not touch the placement flag. Returns what moved, for the result screen.
+     */
+    suspend fun applyCheckInBlend(result: PlacementEngine.PlacementResult): List<CheckIn.BlendedPillar> {
+        val existing = dao.getAllPillarMasteryOnce().associateBy { it.pillarId }
+        val current = result.placedPillars.mapNotNull { placed ->
+            existing[placed.pillar.id]?.let { placed.pillar to (it.masteryScore to it.confidenceSigma) }
+        }.toMap()
+        val blended = CheckIn.blend(current, result)
+        for (b in blended) {
+            val prev = existing[b.pillar.id] ?: continue
+            dao.upsertPillarMastery(
+                prev.copy(
+                    masteryScore = b.after,
+                    confidenceSigma = b.sigmaAfter,
+                    targetDifficultyTier = PsychometricMathEngine.selectDifficultyTier(b.after, b.sigmaAfter, prev.targetDifficultyTier)
+                )
+            )
+        }
+        if (blended.isNotEmpty()) recalibrateIrt()
+        return blended
+    }
+
     /** Whether a measured placement has been completed (drives the first-run gate). */
     suspend fun isPlacementPending(): Boolean =
         dao.getControllerConfigOnce()?.diagnosticCalibrated != true
