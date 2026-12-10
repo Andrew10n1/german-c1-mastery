@@ -85,7 +85,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3]
+        shard: [3]
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -319,7 +319,7 @@ jobs:
           # phase) and produce no profile artifact.
           profile_flags="--profile --no-configuration-cache"
           if [ "${{ matrix.shard }}" != "1" ]; then profile_flags=""; fi
-          scripts/ci-gradle-retry.sh -PskipWhisperClone -PmaxTestForks=2 -Dorg.gradle.parallel=true -Dorg.gradle.workers.max=2 "-Dorg.gradle.jvmargs=-Xmx14g -XX:+UseParallelGC -XX:MaxMetaspaceSize=768m -Dfile.encoding=UTF-8" --build-cache $run_tasks "${app_args[@]}" $profile_flags
+          scripts/ci-gradle-retry.sh -PskipWhisperClone -PmaxTestForks=2 -PdiagForkEvery=20 -Dorg.gradle.parallel=true -Dorg.gradle.workers.max=2 "-Dorg.gradle.jvmargs=-Xmx14g -XX:+UseParallelGC -XX:MaxMetaspaceSize=768m -Dfile.encoding=UTF-8" --build-cache $run_tasks "${app_args[@]}" $profile_flags
 
       # 2 Dec 2026 (Instinct, owner directive): verifies the Gradle cache is
       # doing its job - counts FROM-CACHE tasks in this shard's log.

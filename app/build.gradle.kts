@@ -212,6 +212,9 @@ tasks.withType<org.gradle.api.tasks.testing.Test>().configureEach {
   // -PmaxTestForks=2 so the Robolectric suite (1,499 tests) is not serialised
   // inside a single fork while three runner cores sit idle.
   maxParallelForks = providers.gradleProperty("maxTestForks").orNull?.toIntOrNull() ?: 1
+  // Bounded-isolation experiment (10 Dec 2026): fork-reuse pollution hangs compose tests;
+  // diagForkEvery caps classes per JVM while the contaminant is unnamed.
+  forkEvery = providers.gradleProperty("diagForkEvery").orNull?.toLongOrNull() ?: 0
   // 3 Dec 2026 (Instinct): HangWatchdogRule (app test sources) prints a full thread dump
   // as lines starting with HANGDUMP and halts the fork when a test runs past its limit.
   // Surface those lines in the Gradle log immediately, so a hang names its own stack
