@@ -16,7 +16,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.io.File
 
@@ -26,7 +26,7 @@ import java.io.File
  * which grammar module of the pillar the next session serves — across restarts too,
  * because the counter lives in Room.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35])
 class DailySessionLoopMilestoneTest {
     private lateinit var db: AppDatabase

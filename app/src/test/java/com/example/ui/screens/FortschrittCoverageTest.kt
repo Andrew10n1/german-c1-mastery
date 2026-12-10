@@ -12,7 +12,7 @@ import com.example.ui.theme.GermanC1Theme
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
@@ -20,7 +20,7 @@ import org.robolectric.annotation.Config
  * numbers, not only as prose. The coverage report is read from the shipped assets, so
  * an empty proficiency profile is enough to render it.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "w390dp-h840dp-normal-notlong-notround-420dpi")
 class FortschrittCoverageTest {
 

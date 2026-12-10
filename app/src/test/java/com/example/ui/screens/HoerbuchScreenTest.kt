@@ -20,11 +20,11 @@ import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /** Hörbuch screen (7 Dec 2026): states and callbacks. Audio itself is proven on the emulator (rc_walk). */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 // Phone-sized viewport: the player pins a transport bar under the transcript, the default 320x470 dp test window is too short for it.
 @Config(sdk = [35], qualifiers = "w360dp-h780dp-xxhdpi")
 class HoerbuchScreenTest {

@@ -22,12 +22,12 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
 /** The Heute daily path: pure decisions, the card's semantics and the length preference file (8 Dec 2026). */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35])
 class HeutePathTest {
     @get:Rule

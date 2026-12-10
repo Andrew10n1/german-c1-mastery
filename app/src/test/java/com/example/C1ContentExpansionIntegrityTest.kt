@@ -15,12 +15,12 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.util.Locale
 
 /** Structural checks complement, but cannot replace, editorial and linguistic review. */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35])
 class C1ContentExpansionIntegrityTest {
     private val context: Context = ApplicationProvider.getApplicationContext()

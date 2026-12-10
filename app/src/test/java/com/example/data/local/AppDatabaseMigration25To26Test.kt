@@ -9,7 +9,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
@@ -36,7 +36,7 @@ import org.robolectric.annotation.Config
  * repo_unit_progress), so the new test proves MIGRATION_25_26 creates each
  * with the exact v25 columns.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35])
 class AppDatabaseMigration25To26Test {
     private val context: Context = ApplicationProvider.getApplicationContext()

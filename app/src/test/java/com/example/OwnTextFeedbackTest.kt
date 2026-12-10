@@ -8,12 +8,12 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.io.File
 
 /** 8 Dec 2026: rule-based metrics, prompt, strict parse and span validation for free writing on the learner's own text. */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35])
 class OwnTextFeedbackTest {
     private val text = "Heute möchte ich über meine Reise nach Berlin schreiben. Die Stadt hat mir sehr gut gefallen, obwohl das Wetter schlecht war. " +

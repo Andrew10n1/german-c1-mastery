@@ -7,7 +7,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.io.File
 
@@ -16,7 +16,7 @@ import java.io.File
  * (edits declared), carries licence + attribution, and dates are consistent. Declared edits are
  * checked to actually describe the only difference kinds we allow (typo / quote-mark fixes).
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35])
 class SchreibenModelltexteRealIntegrityTest {
     private val assets = listOf("src/main/assets", "app/src/main/assets").map { File(it) }.first { it.isDirectory }

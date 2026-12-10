@@ -20,7 +20,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
@@ -32,7 +32,7 @@ import org.robolectric.annotation.Config
  * mastery table through [DiagnosticController.applyPlacementResult] and flips the
  * calibrated flag only when every pillar carried the minimum evidence.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35])
 class PlacementApplicationTest {
 

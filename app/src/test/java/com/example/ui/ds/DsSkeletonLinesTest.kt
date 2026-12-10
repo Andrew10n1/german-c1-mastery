@@ -6,7 +6,7 @@ import com.example.ui.theme.GermanC1Theme
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
@@ -19,7 +19,7 @@ import org.robolectric.annotation.GraphicsMode
  * No compile/test run was possible where this was authored (no JDK/SDK;
  * CI minutes exhausted) — CI is the arbiter.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35])
 class DsSkeletonLinesTest {

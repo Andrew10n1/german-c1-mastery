@@ -13,7 +13,7 @@ import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
@@ -27,7 +27,7 @@ import org.robolectric.annotation.Config
  * object against a hand-built v23 database and assert the same outcomes.
  * The v23 CREATE TABLE text below is Room's own 23.json createSql, verbatim.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35])
 class AppDatabaseMigration23To24Test {
     private val context: Context = ApplicationProvider.getApplicationContext()

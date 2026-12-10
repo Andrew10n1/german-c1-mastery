@@ -9,12 +9,12 @@ import com.example.ui.SpontaneousEvalUiState
 import com.example.ui.theme.GermanC1Theme
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /** Render proof for lane J (3 Dec 2026, Instinct): friendly cover step titles and the first step. */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = "w390dp-h844dp-xxhdpi")
 class LaneJShotTest : RealContentBase() {

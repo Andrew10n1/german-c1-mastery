@@ -18,7 +18,7 @@ import com.example.ui.theme.GermanC1Theme
 import org.json.JSONObject
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
@@ -31,7 +31,7 @@ import java.io.File
  * passes `previewTranscript = null`), and the streaming player is replaced by a labelled placeholder in
  * the shots that do not need it, because no audio plays in a headless run.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = "w411dp-h891dp-xxhdpi")
 class PodcastsPreviewShotTest : BeatShotTestBase() {

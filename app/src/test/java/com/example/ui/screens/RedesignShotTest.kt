@@ -35,7 +35,7 @@ import com.example.ui.theme.LocalVibePalette
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
@@ -43,7 +43,7 @@ import org.robolectric.annotation.GraphicsMode
  * Redesign render proof (26 Nov 2026, Instinct). Phone 390dp-class and a wide size.
  * Screenshots land in build/screenshots via BeatShotTestBase.shot.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = "w390dp-h844dp-xxhdpi")
 class RedesignShotTest : BeatShotTestBase() {

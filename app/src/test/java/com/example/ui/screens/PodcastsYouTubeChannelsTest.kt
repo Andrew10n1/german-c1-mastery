@@ -17,11 +17,11 @@ import org.json.JSONObject
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /** YouTube channels (9 Dec 2026): channel cards, video list from the feed seam, honest error state. The WebView player itself is not rendered here. */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "w411dp-h891dp-xxhdpi")
 class PodcastsYouTubeChannelsTest {
     @get:Rule

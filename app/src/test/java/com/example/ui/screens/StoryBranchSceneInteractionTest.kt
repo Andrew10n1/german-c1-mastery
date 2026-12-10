@@ -27,7 +27,7 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
@@ -35,7 +35,7 @@ import org.robolectric.annotation.Config
  * recap) actually render and interact, built from the REAL bundle data via
  * trackScenarioToStoryScenes.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35])
 class StoryBranchSceneInteractionTest {
     @get:Rule

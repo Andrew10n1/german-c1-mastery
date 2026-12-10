@@ -21,7 +21,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
@@ -31,7 +31,7 @@ import org.robolectric.annotation.Config
  * card id and the scheduled grade, strong attempts schedule and log nothing, and a failing
  * observer never breaks the review.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35])
 class PronunciationReviewFsrsLogTest {
     @get:Rule

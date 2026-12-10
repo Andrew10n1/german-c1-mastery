@@ -12,12 +12,12 @@ import com.example.ui.components.DOMAIN_HEROES
 import com.example.ui.theme.GermanC1Theme
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /** Wide-size render proof of the hero band (tablet / landscape). */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "w1280dp-h844dp")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class DomainHeroWideShotTest : BeatShotTestBase() {

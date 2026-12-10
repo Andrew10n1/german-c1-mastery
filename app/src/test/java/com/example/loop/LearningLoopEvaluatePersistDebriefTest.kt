@@ -26,7 +26,7 @@ import org.junit.Assert.fail
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 
@@ -36,7 +36,7 @@ import org.robolectric.annotation.Config
  * mocked: answers go in through recordQuizAnswer, the session is closed through
  * concludeDailyStintAndAdapt, and the assertions read what the learner and the coach get.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35])
 class LearningLoopEvaluatePersistDebriefTest {
 

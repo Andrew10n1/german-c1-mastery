@@ -15,7 +15,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.io.File
 
@@ -23,7 +23,7 @@ import java.io.File
 // Unquarantined 10 Dec 2026: the original hypothesis (ImmersiveBackdrop animates) was wrong - the
 // backdrop is static; the fork poison is infinite transitions in ImmersiveEffects from OTHER tests in
 // the fork. Those now render static under Robolectric (runningUnderRobolectric).
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35])
 class OwnTextFeedbackScreenTest {
     @get:Rule(order = 0) val watchdog = HangWatchdogRule(60)

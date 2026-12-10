@@ -13,7 +13,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /** "Für dich" hint on the card line and the optional "Für mich passend" chip (8 Dec 2026). Written, not run. */
@@ -31,7 +31,7 @@ class ExploreLevelHintPureTest {
     }
 }
 
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "w390dp-h844dp-xxhdpi")
 class ExploreFitSortChipTest {
     @get:Rule

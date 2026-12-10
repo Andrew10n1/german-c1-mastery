@@ -8,12 +8,12 @@ import com.example.data.settings.draftsDataStore
 import androidx.datastore.preferences.core.edit
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /** Native-rendered vocabulary production and recall surfaces. */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "w411dp-h891dp")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class VocabularyProductionScreenshotTest : BeatShotTestBase() {

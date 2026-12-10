@@ -23,7 +23,7 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
@@ -32,7 +32,7 @@ import org.robolectric.annotation.Config
  * top-bar titles are headings, the scrim is a labelled control, and the top-bar progress bar and the
  * default loading label behave as documented. Queries use the unmerged tree.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35])
 class ImmersiveA11yTest {
     @get:Rule

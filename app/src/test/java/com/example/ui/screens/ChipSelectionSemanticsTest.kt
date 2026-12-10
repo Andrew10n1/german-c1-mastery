@@ -16,14 +16,14 @@ import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
  * Selection chips report their state to TalkBack (7 Dec 2026, UX audit P1-4): the Aussprache
  * focus chip is a selectable radio-style control, not a plain button. Unmerged tree per CLAUDE.md.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35])
 class ChipSelectionSemanticsTest {
     @get:Rule

@@ -25,7 +25,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
@@ -138,7 +138,7 @@ class StudioModelTest {
     }
 }
 
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "w390dp-h844dp-xxhdpi")
 class StudioHubTest {
     @get:Rule
@@ -267,7 +267,7 @@ class StudioHubTest {
 }
 
 /** Narrow phone (320dp) at 1.3x font: one column, nothing clipped horizontally, targets intact. */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "w320dp-h640dp-xxhdpi")
 class StudioHubNarrowLargeFontTest {
     @get:Rule

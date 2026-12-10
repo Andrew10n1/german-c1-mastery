@@ -17,11 +17,11 @@ import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /** 9 Dec 2026: session player uses the shared speed steps and says honestly that it has no sentence loop. */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "w411dp-h891dp-xxhdpi")
 class ListeningReplayControlsTest {
     @get:Rule(order = 0) val watchdog = HangWatchdogRule(60)

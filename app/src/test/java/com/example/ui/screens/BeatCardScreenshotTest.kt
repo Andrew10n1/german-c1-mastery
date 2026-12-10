@@ -62,7 +62,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
@@ -324,7 +324,7 @@ abstract class BeatShotTestBase {
  * "beat-card-screenshots" artifact. Layout evidence only: no audio, no
  * device scroll physics.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = "w411dp-h891dp-xxhdpi")
 class BeatCardScreenshotTest : BeatShotTestBase() {
@@ -711,7 +711,7 @@ class BeatCardScreenshotTest : BeatShotTestBase() {
  * far below the watchdog limit. Union of the three covers the same navigation
  * as the full walk: deck 0->1, vocab 1->2->3->4, reading 4->5->complete.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = "w411dp-h891dp-xxhdpi")
 class BeatPilotStageShotTest : BeatShotTestBase() {

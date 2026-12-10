@@ -16,13 +16,13 @@ import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.io.IOException
 import java.net.UnknownHostException
 
 /** 8 Dec 2026: Gesprächspartner (KI) failure states are honest, keep the learner's text, and never retry on their own. */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "w411dp-h891dp-xxhdpi")
 class ConversationPartnerScreenTest {
     @get:Rule

@@ -13,11 +13,11 @@ import org.json.JSONArray
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /** UX slice A4a (7 Dec 2026): a written draft is confirmed away; criteria are real checkboxes. */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35])
 class SchreibenAufgabenInteractionTest {
     @get:Rule

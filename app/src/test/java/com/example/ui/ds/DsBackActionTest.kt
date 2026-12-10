@@ -13,7 +13,7 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
@@ -22,7 +22,7 @@ import org.robolectric.annotation.Config
  * one left-aligned row with one touch target, keeps its testTag, and
  * fires onClick when the row — not just the chevron — is tapped.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35])
 class DsBackActionTest {
     @get:Rule

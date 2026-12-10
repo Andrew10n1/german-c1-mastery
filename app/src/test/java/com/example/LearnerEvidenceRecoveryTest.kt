@@ -23,7 +23,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
@@ -34,7 +34,7 @@ import org.robolectric.annotation.Config
  * MainViewModel persists (`SessionProgressPrefs`), including duplicate marking
  * of the same beat (idempotent) and a beat outside the resumed queue (ignored).
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35])
 class LearnerEvidenceRecoveryTest {
 

@@ -21,7 +21,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
@@ -30,7 +30,7 @@ import org.robolectric.annotation.Config
  * rooms with one action each, saved words shown with the sentence they were met
  * in, and every tap carrying real data back to the caller.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "w390dp-h5000dp-xxhdpi")
 class StudioAndBibliothekTest {
     @get:Rule

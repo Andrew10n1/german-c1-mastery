@@ -19,7 +19,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
@@ -28,7 +28,7 @@ import org.robolectric.annotation.Config
  * learner model, only the persisted coach request differs. Guarded here at the
  * engine level, so a UI that merely rotates content fails this test.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35])
 class CoachFeedbackPlanImpactTest {
     private lateinit var db: AppDatabase

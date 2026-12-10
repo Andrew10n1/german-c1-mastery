@@ -20,7 +20,7 @@ import org.junit.Assert.fail
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
@@ -32,7 +32,7 @@ import org.robolectric.annotation.Config
  * mistake-repair into the next queue, a good session leaves the queue on the
  * planned track, and a weak placement steers the queue toward the weak pillar.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35])
 class AdaptiveQueueCompositionTest {
 

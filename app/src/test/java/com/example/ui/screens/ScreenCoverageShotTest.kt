@@ -16,7 +16,7 @@ import com.example.ui.theme.LocalVibePalette
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
@@ -126,7 +126,7 @@ abstract class ScreenCoverageBase : RealContentBase() {
     }
 }
 
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = "w390dp-h844dp-xxhdpi")
 class ScreenCoverageShotTest : ScreenCoverageBase() {
@@ -136,7 +136,7 @@ class ScreenCoverageShotTest : ScreenCoverageBase() {
     @Test fun coach() = checkCoach("390")
 }
 
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = "w320dp-h640dp-xxhdpi")
 class ScreenCoverageNarrowShotTest : ScreenCoverageBase() {
@@ -146,7 +146,7 @@ class ScreenCoverageNarrowShotTest : ScreenCoverageBase() {
     @Test fun coachNarrow() = checkCoach("narrow_320")
 }
 
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = "w840dp-h1000dp-xxhdpi")
 class ScreenCoverageWideShotTest : ScreenCoverageBase() {

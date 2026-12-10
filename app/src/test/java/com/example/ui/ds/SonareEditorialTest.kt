@@ -28,7 +28,7 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
@@ -36,7 +36,7 @@ import org.robolectric.annotation.Config
  * card, press modifier, staggered reveal, drop cap. Text lookups use the unmerged tree because clickable
  * merges descendants (CLAUDE.md); the clock is hand-stepped like the other design-system tests.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35])
 class SonareEditorialTest {
     @get:Rule

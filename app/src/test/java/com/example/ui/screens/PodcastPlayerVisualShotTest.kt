@@ -24,7 +24,7 @@ import kotlinx.coroutines.cancel
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
@@ -34,7 +34,7 @@ import java.io.FileOutputStream
  * Rendered evidence for the artwork-led listening surface. Layout proof only:
  * no audible playback or real artwork is fetched in a headless test.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35])
 class PodcastPlayerVisualShotTest {

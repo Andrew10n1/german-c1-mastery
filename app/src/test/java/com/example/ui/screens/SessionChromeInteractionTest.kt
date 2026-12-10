@@ -28,7 +28,7 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
@@ -145,7 +145,7 @@ abstract class SessionChromeTestBase {
     }
 }
 
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = "w390dp-h844dp-xxhdpi")
 class SessionChromeInteractionTest : SessionChromeTestBase() {
@@ -244,7 +244,7 @@ class SessionChromeInteractionTest : SessionChromeTestBase() {
 }
 
 /** 320 dp: the learning stage must dominate and every control must stay reachable. */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = "w320dp-h640dp-xxhdpi")
 class SessionChromeNarrowTest : SessionChromeTestBase() {
@@ -264,7 +264,7 @@ class SessionChromeNarrowTest : SessionChromeTestBase() {
 }
 
 /** 840 dp: the wide two-column rail must not steal space from the stage. */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = "w840dp-h900dp-xhdpi")
 class SessionChromeWideTest : SessionChromeTestBase() {

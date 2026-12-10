@@ -7,7 +7,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.util.Locale
 
@@ -15,7 +15,7 @@ import java.util.Locale
  * Lesson content validator (2 Dec 2026, Instinct; spec rows L620/L679 "global bar").
  * Structural only: it cannot judge linguistic quality, which needs a teacher.
  */
-@RunWith(RobolectricTestRunner::class)
+@RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35])
 class LessonContentValidatorTest {
     private val context: Context = ApplicationProvider.getApplicationContext()
