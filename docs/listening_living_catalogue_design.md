@@ -69,7 +69,7 @@ Die Engine speichert pro Folge: diese Felder + `firstSeenAt`, `addedToTagesplanA
 
 ## 5. Fluss in den Tagesplan
 
-1. Täglich (oder beim Öffnen des Hör-Bereichs) alle `active`-Feeds abfragen; neue guids erkennen.
+1. Täglich (oder beim Öffnen des Hör-Bereichs) alle `active`-Feeds abfragen; neue guids erkennen. DLF Nova wiederholt Folgen im Feed (die Wiederholung trägt kein `<link>` und einen neuen pubDate): Dubletten an der Audio-URL erkennen und das ältere Vorkommen mit echter Episodenseite bevorzugen (10. Dez. 2026, dreimal in der Praxis beobachtet).
 2. Neue Folgen erscheinen als Karte „Neu aus deinen Podcasts" im Hör-Bereich; pro Tag wandert maximal eine neue Folge in den Tagesplan (Priorität: `priority` 1, dann Register-Abwechslung zum Vortag).
 3. Karte zeigt: Titel, Sendung, Dauer, Datengröße (WLAN-Hinweis wie im bestehenden Katalog), Register-Chip („umgangssprachlich"), Lizenz-Chip, Warnhinweis falls gesetzt.
 4. Übungen entstehen erst auf Antippen („Übungen zu dieser Folge"): ASR-Transkript (Whisper on device, bestehende Pipeline) → Gemini-Generierung. Ohne Gemini-Key nur Hören + optionales KI-Transkript, wie bisher.
