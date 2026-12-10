@@ -295,6 +295,16 @@ tasks.withType<org.gradle.api.tasks.testing.Test>().configureEach {
 // CameraX, Play Location, logging-interceptor, duplicate OkHttp) was deleted
 // in the Phase 4 cleanup — no code or docs referenced it, and the permission
 // flows already use the Activity Result API.
+// Use the desktop bundle only on the local unit-test runtime. Keep it as a file
+// dependency so excluding the Android module from that runtime leaves one API copy.
+val zstdHostRuntime by configurations.creating {
+  isCanBeConsumed = false
+  isCanBeResolved = true
+}
+configurations.matching { it.name.endsWith("UnitTestRuntimeClasspath") }.configureEach {
+  exclude(group = "com.github.luben", module = "zstd-jni")
+}
+
 dependencies {
   implementation(project(":core-model"))
   implementation(project(":core-diagnostics"))
@@ -334,7 +344,11 @@ dependencies {
   // Native video learning surface: Media3 ExoPlayer with HLS support for
   // permitted publisher streams (no generic WebView player).
   // zstd decoder for Anki default .apkg exports (collection.anki21b); BSD-2-Clause, merge-lane cleared 10 Dec 2026.
-  implementation("com.github.luben:zstd-jni:1.6.0-1")
+  // The Android AAR supplies Bionic JNI libraries under jni/<abi> for the APK.
+  implementation("com.github.luben:zstd-jni:1.6.0-1@aar")
+  // Robolectric runs on the host JVM, not Android. Only its runtime needs the desktop native bundle.
+  zstdHostRuntime("com.github.luben:zstd-jni:1.6.0-1@jar")
+  testRuntimeOnly(files(zstdHostRuntime))
   implementation("androidx.media3:media3-exoplayer:1.11.1")
   implementation("androidx.media3:media3-exoplayer-hls:1.11.1")
   implementation("androidx.media3:media3-ui:1.11.1")

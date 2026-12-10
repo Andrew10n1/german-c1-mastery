@@ -152,7 +152,9 @@ jobs:
           fi
           "$BT/aapt" dump badging "$APK" | head -4
           echo "--- native libraries ---"
-          unzip -l "$APK" | grep -E "lib/(arm64-v8a|armeabi-v7a|x86)" || echo "no native libs packaged"
+          unzip -Z1 "$APK" > personal-apk-entries.txt
+          grep -E '^lib/(arm64-v8a|armeabi-v7a|x86)' personal-apk-entries.txt
+          grep -Eq '^lib/arm64-v8a/libzstd-jni-[^/]+\.so$' personal-apk-entries.txt || { echo "::error::arm64 zstd JNI is missing"; exit 1; }
 
       - name: Upload Personal APK artifact
         if: always()

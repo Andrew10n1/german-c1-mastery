@@ -30,6 +30,10 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
+internal fun ankiImportErrorDe(message: String?): String = message?.takeIf { text ->
+    listOf("Dieses Paket", "Keine", "Das Paket", "Die Sammlung", "Die entpackte Sammlung").any { text.startsWith(it) }
+} ?: "Der Import hat nicht geklappt. Ist das eine Anki-Datei (.apkg)?"
+
 /** Saved word to Anki card. The source title and link travel with every card; model-made entries say so. */
 internal fun SavedWordReviewItem.toAnkiCard(): AnkiCard {
     val w = word
@@ -94,8 +98,7 @@ internal fun WortschatzExportRow(words: List<SavedWordReviewItem>, modifier: Mod
             } catch (e: Exception) {
                 // Known import errors carry learner-readable German (corrupt collection, no collection);
                 // anything unexpected gets the generic line.
-                message = e.message?.takeIf { it.isNotBlank() && (it.startsWith("Dieses Paket") || it.startsWith("Keine") || it.startsWith("Das Paket")) }
-                    ?: "Der Import hat nicht geklappt. Ist das eine Anki-Datei (.apkg)?"
+                message = ankiImportErrorDe(e.message)
                 error = true
             }
         }

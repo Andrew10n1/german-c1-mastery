@@ -28,6 +28,16 @@ class WortschatzExportTest {
     private fun word(provenance: String = "", url: String? = "https://example.org/a", register: String = "gehoben", lemma: String = "Vorhaben") =
         SavedWordSenseEntity("id1", "k", "Vorhabens", lemma, "etwas, das man plant", "plan", "en", register, "", "Das Vorhaben scheitert.", "Beispielzeitung", url, provenance, 1L)
 
+    @Test fun zstdCollectionErrorsStaySpecificAndUnexpectedErrorsStayGeneric() {
+        val corrupt = "Die Sammlung in diesem Paket ist beschädigt und kann nicht gelesen werden."
+        val oversized = "Die entpackte Sammlung ist zu groß (über 256 MB)."
+        val generic = "Der Import hat nicht geklappt. Ist das eine Anki-Datei (.apkg)?"
+        assertEquals(corrupt, ankiImportErrorDe(corrupt))
+        assertEquals(oversized, ankiImportErrorDe(oversized))
+        assertEquals(generic, ankiImportErrorDe("unexpected SQLite error"))
+        assertEquals(generic, ankiImportErrorDe(null))
+    }
+
     @Test fun cardKeepsSourceCreditExampleAndFsrsDue() {
         val c = SavedWordReviewItem(word(), 86_400_000L).toAnkiCard()
         assertEquals("Vorhaben", c.front)
