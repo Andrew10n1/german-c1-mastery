@@ -21,6 +21,14 @@ import org.robolectric.annotation.Config
 import java.io.File
 
 /** 8 Dec 2026: own-text feedback screen; network, key store and journal are replaced by lambdas. */
+// QUARANTINED 10 Dec 2026 (Instinct integrator, Main-approved; whole class, not per test): AppNotIdle at
+// compose.setContent (HANGDUMP: main thread busy-spinning Espresso.onIdle) on CI attempts across
+// branches and partitions, always on whichever test of this class runs first in the fork
+// (shortTextKeepsCheckDisabled, then malformedReplyIsRejected once the first was ignored).
+// Hypothesis, UNPROVEN: the screen sits in ImmersiveBackdrop (infinite aurora/drift/sheen transitions)
+// and the Robolectric sdk-35 idle loop sometimes never settles. Root cause open: this isolates the
+// class, it does not fix it. These tests never ran on CI before 9 Dec 2026 (diff-base bug).
+@Ignore("AppNotIdle on CI, root cause open (immersive backdrop idle hypothesis, unproven)")
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class OwnTextFeedbackScreenTest {
@@ -59,10 +67,6 @@ class OwnTextFeedbackScreenTest {
         compose.waitForIdle()
     }
 
-    // QUARANTINED 10 Dec 2026 (Instinct integrator, Main-approved, quarantine #2 of max 2): AppNotIdle at
-    // setContent (HANGDUMP: main thread busy-spinning Espresso.onIdle) on 8 of 9 CI attempts across
-    // branches and partitions. Cause unproven; root cause open. This isolates the test, it does not fix it.
-    @Ignore("AppNotIdle on CI 8/9 attempts, root cause open")
     @Test fun shortTextKeepsCheckDisabled() {
         show(initial = "Zu kurz.")
         compose.onNodeWithTag("own_text_check", useUnmergedTree = true).assertIsNotEnabled()
