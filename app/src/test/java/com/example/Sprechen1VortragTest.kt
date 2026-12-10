@@ -30,7 +30,7 @@ class Sprechen1VortragTest {
         withModel.forEach { t ->
             val words = t.modelVortragDe!!.split(Regex("\\s+")).filter { w -> w.isNotBlank() }.size
             assertTrue("model of ${'$'}{t.id} too short: ${'$'}words", words >= 150)
-            assertTrue("model of ${'$'}{t.id} has emdash", !t.modelVortragDe.contains('\u2014'))
+            assertTrue("model of ${'$'}{t.id} has emdash", !t.modelVortragDe!!.contains('\u2014'))
         }
     }
 
