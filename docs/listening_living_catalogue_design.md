@@ -107,7 +107,7 @@ Validierung durch die Engine: JSON parsebar; jede `answer` und jedes `expression
 ## 7. Katalog-Integration (dieser Patch)
 
 - Neuer Verifikationswert `rss_stream` in `PodcastCatalogue.kt`: Lizenz notiert, nicht geprüft; Stream direkt aus dem RSS-Feed des Anbieters; nur für die private Version freigegeben. Loader lehnt rss-Einträge ohne Lizenzname, Attribution, Notiz und Niveau-Hinweis ab.
-- 6 neue Sendungen, 12 kuratierte Folgen in `podcast_catalogue.json` (Saatgut; alle Audio-URLs am 10. Dez. 2026 per HEAD geprüft). Der bestehende Kuratierungsweg (verified über Wikimedia/archive.org) bleibt unverändert.
+- 6 neue Sendungen, 24 kuratierte Folgen in `podcast_catalogue.json` (Saatgut). Jede Folge ist doppelt geprüft: Audio-URL per HEAD (HTTP 200, 10. Dez. 2026) und Inhalt stichprobenartig per Spracherkennung (90 Sekunden, Vosk small-de: deutsche Sprache, umgangssprachliche Partikeln, Thema und natürliches Tempo passen zur Ankündigung). Nicht von Menschen angehört. Der bestehende Kuratierungsweg (verified über Wikimedia/archive.org) bleibt unverändert.
 - UI: Lizenz-Chip zeigt den notierten Lizenznamen, wenn vorhanden; die Quellen-Karte zeigt die Prüfnotiz auch bei rss-Einträgen.
 - `feed_registry.json` (Abschnitt 3) liegt als Inhalt bei; ihr Loader ist Build-Lane-Arbeit.
 
