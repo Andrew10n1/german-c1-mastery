@@ -7,10 +7,12 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.junit.Rule
 import java.io.IOException
 import java.net.UnknownHostException
 
 class ConversationPartnerTest {
+    @get:Rule(order = 0) val watchdog = HangWatchdogRule(60) // fail fast with HANGDUMP instead of freezing the shard (residual fork freeze, 10 Dec 2026)
     private val scenario = ConversationPartner.scenarios.first()
 
     @Test

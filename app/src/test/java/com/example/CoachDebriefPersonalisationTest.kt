@@ -10,6 +10,7 @@ import com.example.domain.model.C1SkillDomain
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.junit.Rule
 
 /**
  * Lane A personalisation (3 Dec 2026, Instinct): the debrief fills field-tagged
@@ -17,6 +18,7 @@ import org.junit.Test
  * byte-identical when the profile is empty.
  */
 class CoachDebriefPersonalisationTest {
+    @get:Rule(order = 0) val watchdog = HangWatchdogRule(60) // fail fast with HANGDUMP instead of freezing the shard (residual fork freeze, 10 Dec 2026)
 
     private val automotiveProfile = PersonalisationProfile(
         fields = mapOf("ENGINEERING_AUTOMOTIVE" to 100),

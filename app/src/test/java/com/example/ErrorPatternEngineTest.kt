@@ -7,8 +7,10 @@ import com.example.domain.model.ContextTrack
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.junit.Rule
 
 class ErrorPatternEngineTest {
+    @get:Rule(order = 0) val watchdog = HangWatchdogRule(60) // fail fast with HANGDUMP instead of freezing the shard (residual fork freeze, 10 Dec 2026)
     @Test
     fun diagnosis_requires_linked_scored_history_and_changes_when_evidence_changes() {
         val mistake = PatternMistake(

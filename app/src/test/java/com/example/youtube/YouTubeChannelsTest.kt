@@ -12,9 +12,12 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
+import com.example.HangWatchdogRule
+import org.junit.Rule
 
 /** Registry, feed parsing (real captured feed), embed helper, caption parsing (inline format samples), policy and picker. */
 class YouTubeChannelsTest {
+    @get:Rule(order = 0) val watchdog = HangWatchdogRule(60) // fail fast with HANGDUMP instead of freezing the shard (residual fork freeze, 10 Dec 2026)
 
     private fun resource(name: String) = javaClass.classLoader!!.getResourceAsStream(name)!!.bufferedReader().readText()
 
