@@ -72,8 +72,8 @@
         </receiver>
 
         <!--
-            Launcher icons: exactly one alias is enabled at a time (ThemeAppIcon switches them).
-            IconDefault is the install-time default; the others ship disabled.
+            Launcher icon: IconDefault is the only launcher alias (the themed icon aliases were retired
+            with the accent themes; LauncherIconRestore re-enables it for installs that had switched).
         -->
         <activity-alias
             android:name=".IconDefault"
@@ -82,45 +82,6 @@
             android:icon="@mipmap/ic_launcher"
             android:label="@string/app_name"
             android:roundIcon="@mipmap/ic_launcher_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-        <activity-alias
-            android:name=".IconZinnober"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_theme_zinnober"
-            android:label="@string/app_name"
-            android:roundIcon="@mipmap/ic_launcher_theme_zinnober"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-        <activity-alias
-            android:name=".IconLagune"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_theme_lagune"
-            android:label="@string/app_name"
-            android:roundIcon="@mipmap/ic_launcher_theme_lagune"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-        <activity-alias
-            android:name=".IconSafran"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_theme_safran"
-            android:label="@string/app_name"
-            android:roundIcon="@mipmap/ic_launcher_theme_safran"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

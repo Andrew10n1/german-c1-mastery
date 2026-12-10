@@ -35,7 +35,6 @@ import com.example.ui.ds.DsStateView
 import com.example.ui.ds.DsSpace
 import com.example.ui.ds.accentFor
 import com.example.ui.icons.AppIcon
-import com.example.ui.theme.AccentStyle
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.SegmentedPillMenu
 
@@ -72,7 +71,6 @@ fun CoachHubScreen(
     onOpenPlacement: () -> Unit = {},
     onTalkToCoach: () -> Unit = {},
     onBack: () -> Unit = {},
-    accentStyle: AccentStyle = AccentStyle.DEFAULT,
     completedUnitIds: Set<String> = emptySet(),
     completedStoryIds: Set<String> = emptySet(),
     finishDateEstimate: com.example.domain.engine.FinishDateEstimate = com.example.domain.engine.FinishDateEstimate.InsufficientData,

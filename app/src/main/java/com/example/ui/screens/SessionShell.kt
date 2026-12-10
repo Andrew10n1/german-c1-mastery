@@ -54,7 +54,7 @@ import com.example.ui.theme.LocalVibePalette
  * of the sentence or the task, the backdrop loses.
  */
 @Composable
-fun ThemedSessionWrapper(
+fun SessionShell(
     controlState: MasterControlState,
     activeBeat: com.example.domain.engine.DailySessionBeat? = null,
     /** Remaining minutes from the live session controller; falls back to the directive estimate. */
@@ -163,60 +163,6 @@ private fun SessionAmbientBackdrop(
     // Lane J (3 Dec 2026 Berlin, Instinct): one flat charcoal field, no drifting lines, no palette tint.
     Box(modifier = modifier.fillMaxSize().background(com.example.ui.ds.DaylightColors.Charcoal)) {
 
-    }
-}
-
-/**
- * Flowing-line atmosphere, drawn size-relative from the canvas size. Art
- * alphas are 0.04–0.06 for the lines and 0.12 at most for the dots (G9:
- * measured in docs/qa/session-stage-legibility-2026-11-29.md). Static by
- * construction — no animation, so safe under reduced motion.
- */
-@Composable
-private fun EnergyFlowBackdrop(palette: com.example.ui.theme.VibePalette) {
-    androidx.compose.foundation.Canvas(
-        modifier = Modifier.fillMaxSize()
-    ) {
-        val width = size.width
-        val height = size.height
-        val primaryColor = palette.primaryAccent.copy(alpha = 0.06f)
-        val secondaryColor = palette.secondaryAccent.copy(alpha = 0.04f)
-        val accentColor = palette.heroSecondaryAccent.copy(alpha = 0.05f)
-
-        for (layer in 0..2) {
-            val offset = layer * 80f
-            val path = androidx.compose.ui.graphics.Path()
-            val steps = 30
-            for (i in 0..steps) {
-                val x = width * i / steps
-                val amplitude = 40f + layer * 15f
-                val y = height * 0.5f + amplitude * kotlin.math.sin(i * 0.4f + offset * 0.01f)
-
-                if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
-            }
-            val colors = listOf(primaryColor, secondaryColor, accentColor)
-            drawPath(path, colors[layer], style = Stroke(1.2.dp.toPx()))
-        }
-
-        for (i in 0..8) {
-            val x = width * (i + 0.5f) / 9f
-            val y = height * (0.3f + 0.4f * kotlin.math.sin(i * 0.8f))
-            val radius = (3f + 2f * kotlin.math.sin(i * 1.2f)).dp.toPx()
-            drawCircle(
-                color = palette.primaryAccent.copy(alpha = 0.12f),
-                center = androidx.compose.ui.geometry.Offset(x, y),
-                radius = radius
-            )
-        }
-
-        val regenPath = androidx.compose.ui.graphics.Path()
-        regenPath.moveTo(width * 0.1f, height * 0.85f)
-        regenPath.cubicTo(
-            width * 0.3f, height * 0.75f,
-            width * 0.7f, height * 0.75f,
-            width * 0.9f, height * 0.85f
-        )
-        drawPath(regenPath, palette.tertiaryAccent.copy(alpha = 0.08f), style = Stroke(1.dp.toPx()))
     }
 }
 

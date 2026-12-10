@@ -44,7 +44,6 @@ import com.example.ui.ds.DsScreen
 import com.example.ui.ds.DsSectionHeader
 import com.example.ui.ds.DsSpace
 import com.example.ui.icons.AppIcon
-import com.example.ui.theme.AccentStyle
 import com.example.ui.theme.DsArticleTitle
 import com.example.domain.vocabulary.CollocationEntry
 import com.example.domain.vocabulary.CollocationReviewBuilder
@@ -80,7 +79,6 @@ fun UebenHubScreen(
     onGrammar: () -> Unit,
     onStartDrill: () -> Unit,
     onBack: () -> Unit,
-    accentStyle: AccentStyle = AccentStyle.DEFAULT,
     modules: List<com.example.domain.model.VisualLessonModule> = emptyList(),
     quizPool: List<com.example.domain.model.C1QuizItem> = emptyList(),
     onQuizAnswer: (com.example.domain.model.C1QuizItem, Int) -> Unit,

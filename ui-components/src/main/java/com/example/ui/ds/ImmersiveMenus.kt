@@ -44,7 +44,7 @@ import androidx.compose.ui.unit.sp
 
 // Reference spec 1/5 tokens (5 Dec 2026, worker 2).
 private val SpecViolet = SonareColor.Accent // alias of Sonare tokens v1 (identical value)
-private val SpecSurface1 = Color(0xFF0F1426)
+private val SpecSurface1 = SonareColor.Surface1
 private val SpecSurface2 = Color(0xFF161C33)
 
 /** Selectable chip, 48dp touch height. Selected = violet 16% fill with violet text; idle = Surface 2. Selected = white with ink text; idle = glass with white text. */
@@ -134,9 +134,10 @@ fun GlassListRow(title: String, onClick: () -> Unit, tag: String, modifier: Modi
 val LocalInsideGlass = androidx.compose.runtime.staticCompositionLocalOf { false }
 
 /**
- * Glass panel: one soft white-gradient surface, 26dp radius, no border. Same parameters as DsCard /
- * DaylightCard so it drops in by import swap. [surfaceColors] is accepted for source compatibility and ignored.
- * Nested inside another GlassPanel it renders only its padded content.
+ * Glass panel. Since 10 Dec 2026 (design-system consolidation) an alias of [SonareCard]: same
+ * parameters as DsCard so call sites are unchanged. [surfaceColors] is accepted for source
+ * compatibility and ignored. Nested inside another GlassPanel it renders only its padded content
+ * (no card in a card).
  */
 @Composable
 fun GlassPanel(
@@ -147,14 +148,17 @@ fun GlassPanel(
     content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit,
 ) {
     val nested = LocalInsideGlass.current
-    val shape = RoundedCornerShape(16.dp)
-    Column(
-        modifier.fillMaxWidth()
-            .then(if (nested) Modifier else Modifier.clip(shape).background(SpecSurface1).border(1.dp, Color.White.copy(alpha = 0.08f), shape))
-            .then(if (onClick != null) Modifier.pressScale(onClick) else Modifier)
-            .padding(if (nested) 0.dp else contentPadding),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        androidx.compose.runtime.CompositionLocalProvider(LocalInsideGlass provides true) { content() }
+    androidx.compose.runtime.CompositionLocalProvider(LocalInsideGlass provides true) {
+        if (nested) {
+            Column(
+                modifier.fillMaxWidth().then(if (onClick != null) Modifier.pressScale(onClick) else Modifier),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+                content = content,
+            )
+        } else {
+            SonareCard(modifier = modifier.fillMaxWidth(), onClick = onClick, contentPadding = contentPadding) {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp), content = content)
+            }
+        }
     }
 }

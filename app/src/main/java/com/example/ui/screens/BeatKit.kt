@@ -84,7 +84,7 @@ internal fun BeatGhost(
     }
 }
 
-/** Flat glass panel. One level only. */
+/** Beat panel. Since 10 Dec 2026 an alias of [com.example.ui.ds.SonareCard] (design-system consolidation). */
 @Composable
 internal fun BeatPanel(
     modifier: Modifier = Modifier,
@@ -92,13 +92,9 @@ internal fun BeatPanel(
     contentPadding: Dp = DsSpace.lg,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    Column(
-        modifier = modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Immersive.Surface1)
-            .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier)
-            .padding(contentPadding),
-        verticalArrangement = Arrangement.spacedBy(DsSpace.sm),
-        content = content,
-    )
+    com.example.ui.ds.SonareCard(modifier = modifier.fillMaxWidth(), onClick = onClick, contentPadding = contentPadding) {
+        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm), content = content)
+    }
 }
 
 

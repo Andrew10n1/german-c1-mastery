@@ -116,7 +116,6 @@ import com.example.ui.components.visuallearning.writingStructureFromPrompt
 import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsSkeletonLine
 import com.example.ui.ds.DsSpace
-import com.example.ui.theme.AccentStyle
 import com.example.ui.theme.DsArticleTitle
 import com.example.ui.theme.DsReadingBody
 import com.example.ui.theme.LocalVibePalette

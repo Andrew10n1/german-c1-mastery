@@ -66,8 +66,6 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import com.example.ai.GeminiApiClient
 import com.example.ai.GeminiApiKeyStore
 import com.example.data.local.SavedWordReviewItem
-import com.example.ui.theme.AccentStyle
-import com.example.ui.theme.StyleCrest
 import com.example.domain.model.ContextTrack
 import com.example.ui.ds.DsShape
 import com.example.ui.components.DsGoalKnob
@@ -131,11 +129,6 @@ fun ProfileScreen(
     targetRetention: Float = 0.90f,
     onTargetRetentionChange: ((Float) -> Unit)? = null,
     onAllowFsrsFitting: () -> Unit = {},
-    accentStyle: AccentStyle = AccentStyle.DEFAULT,
-    onSelectAccentStyle: (AccentStyle) -> Unit = {},
-    themeIconEnabled: Boolean = false,
-    themeIconError: Boolean = false,
-    onThemeIconEnabledChange: (Boolean) -> Unit = {},
     onSelectThemeMode: (com.example.ui.theme.ThemeMode) -> Unit = {},
     savedWords: List<SavedWordReviewItem> = emptyList(),
     onReviewSavedWord: (String, Int) -> Unit = { _, _ -> },
@@ -242,7 +235,6 @@ fun ProfileScreen(
             kicker = "Profil",
             title = "Dein Profil.",
             subtitle = "Ziele, Stil und Einstellungen.",
-            trailing = { StyleCrest(style = accentStyle) },
             photo = com.example.ui.ds.DaylightPlaces.heidelberg,
             photoFocusY = 0.55f
             // 6 Dec 2026 (worker 3): the HaloScene overlay (dashed rings + violet/teal glow) is

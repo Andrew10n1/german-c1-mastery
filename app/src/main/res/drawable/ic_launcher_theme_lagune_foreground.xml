@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- Sonare launcher foreground, Lagune theme — the § mark in Lagune #C9CDD2.
-     29 Nov 2026: same § vector as the default icon, theme colour only; the umlaut dots are retired. -->
-<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:drawable="@drawable/ic_launcher_mark_section_lagune" />
-</layer-list>

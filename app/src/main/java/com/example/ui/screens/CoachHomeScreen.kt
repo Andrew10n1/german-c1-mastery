@@ -70,7 +70,7 @@ internal fun evidenceSummaryWithoutEstimate(summaryDe: String): String =
  *
  * Signature stays stable for the paused screen-contract test. Parameters
  * that no longer render anything on this screen (learningObservations,
- * onOpenProfile, storyArcs, accentStyle) are kept for that contract:
+ * onOpenProfile, storyArcs) are kept for that contract:
  * Profile is reached from the quiet dock, and the story lives where the
  * reader meets it.
  *
@@ -102,7 +102,6 @@ fun CoachHomeScreen(
     personalisationMix: String = "",
     isAdaptiveTaskPreparing: Boolean = false,
     adaptiveTaskPreparationError: String? = null,
-    accentStyle: com.example.ui.theme.AccentStyle = com.example.ui.theme.AccentStyle.DEFAULT,
     resumeAvailable: Boolean = false,
     onResumeSession: () -> Unit = {},
     storyArcs: List<com.example.domain.engine.StoryArcState> = emptyList(),
