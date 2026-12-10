@@ -112,6 +112,11 @@ fun SchreibenAufgabenScreen(
     val redemittel by produceState<Map<String, Map<String, List<String>>>?>(null, tasks) {
         if (tasks == null) value = withContext(Dispatchers.IO) { SchreibenTaskLoader.loadRedemittel(context.applicationContext) }
     }
+    // 10 Dec 2026 (Instinct, item 7b): real model texts with provenance, loaded on-device from assets,
+    // hidden when absent (previews pass tasks explicitly).
+    val modeltexte by produceState<com.example.data.curriculum.SchreibenModelltexteReal?>(null, tasks) {
+        if (tasks == null) value = withContext(Dispatchers.IO) { com.example.data.curriculum.SchreibenModelltexteRealLoader.load(context.applicationContext).getOrNull() }
+    }
     var step by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(initialStep) }
     var format by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(initialFormat) }
     var index by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(0) }
@@ -160,6 +165,10 @@ fun SchreibenAufgabenScreen(
                     }
                     Spacer(Modifier.height(14.dp))
                     FormatTile("Eigenen Text prüfen", Icons.Rounded.Edit, "schreiben_own_text") { ownText = true }
+                    modeltexte?.takeIf { it.texts.isNotEmpty() }?.let {
+                        Spacer(Modifier.height(14.dp))
+                        FormatTile("Echte Modelltexte ansehen", Icons.Rounded.Email, "schreiben_modelltexte_tile") { sheetKind = "modeltexte" }
+                    }
                     if (loaded.isEmpty()) {
                         Spacer(Modifier.height(16.dp))
                         Text("Noch keine Aufgaben verfügbar.", style = body, color = Color.White.copy(alpha = 0.92f), modifier = Modifier.testTag("schreiben_empty"))
@@ -188,6 +197,16 @@ fun SchreibenAufgabenScreen(
                                     Text(phase.replaceFirstChar { c -> c.uppercase() }, style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 13.sp), color = PaletteB.TextSecondary)
                                     phrases.forEach { Text("· $it", style = body.copy(fontSize = 14.sp), color = Color.White.copy(alpha = 0.85f), modifier = Modifier.testTag("schreiben_redemittel_$phase")) }
                                     Spacer(Modifier.height(6.dp))
+                                }
+                            }
+                        }
+                        modeltexte?.let { bank ->
+                            schreibenGenreForFormat(task.format)?.let { genre ->
+                                bank.byGenre(genre).takeIf { it.isNotEmpty() }?.let { texts ->
+                                    Spacer(Modifier.height(14.dp))
+                                    Fold("Echte Modelltexte (mit Quellenangabe)", "schreiben_modelltexte") {
+                                        SchreibenModelltexteList(texts)
+                                    }
                                 }
                             }
                         }
@@ -287,6 +306,11 @@ fun SchreibenAufgabenScreen(
                         }
                     }
                 }
+            }
+        }
+        modeltexte?.let { bank ->
+            ImmersiveSheet(sheetKind == "modeltexte", "Echte Modelltexte", { sheetKind = "" }, "schreiben_sheet_modelltexte") {
+                SchreibenModelltexteAlle(bank)
             }
         }
         ImmersiveSheet(sheetKind == "info", "Wer hat die Aufgaben geschrieben?", { sheetKind = "" }, "schreiben_info") {
