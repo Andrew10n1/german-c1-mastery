@@ -32,6 +32,7 @@ import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -61,7 +62,10 @@ import com.example.audio.PodcastCatalogueLoader
 import com.example.audio.PodcastEpisodeItem
 import com.example.audio.PodcastLocalAsrRepository
 import com.example.audio.PodcastMediaKind
+import com.example.audio.PodcastOfflineStore
 import com.example.audio.PodcastShow
+import com.example.work.PodcastEpisodeDownloadWorker
+import kotlinx.coroutines.flow.map
 import com.example.audio.PodcastTranscriptStatus
 import com.example.audio.PublishedTranscript
 import com.example.audio.WhisperRecognizer
@@ -524,10 +528,17 @@ private fun PodcastDetail(
             }
 
             if (episode != null) {
-                if (!online) {
+                val offlineCopyState = rememberOfflineCopy(entry, episode)
+                if (!online && offlineCopyState.value == null) {
                     OfflineNotice(
                         "Zum Abspielen brauchst du eine Internetverbindung. Ein Transkript, das du früher erzeugt hast, bleibt lesbar.",
                         tag = "podcast_detail_offline"
+                    )
+                }
+                if (!online && offlineCopyState.value != null) {
+                    OfflineNotice(
+                        "Diese Folge liegt auf dem Gerät und spielt auch offline.",
+                        tag = "podcast_detail_offline_ready"
                     )
                 }
                 val showTranscript = rememberTranscriptVisibility(entry, episode, previewTranscript != null)
@@ -539,6 +550,7 @@ private fun PodcastDetail(
                 if (podcastCanOfferAsr(entry) && !showTranscript.value) {
                     TranscriptActionCard(entry, episode, asrAvailable, online, onStart = { showTranscript.request() })
                 }
+                OfflineDownloadCard(entry, episode, offlineCopyState)
                 // 9 Dec 2026: practice clips cut from the on-device transcript (empty state says to create one first).
                 if (podcastCanOfferAsr(entry)) PodcastClipsSection(episode, modifier = Modifier.testTag("podcast_clips_slot"))
                 // 10 Dec 2026: curated colloquial clips with exercises (renders nothing when the episode has none).
@@ -625,6 +637,117 @@ private fun DefaultPlayer(
         transcriptOverride = previewTranscript,
         transcriptExtras = podcastTranscriptExtras { word, sentence -> onWordTapped(word, sentence, entry.title, entry.pageUrl) }
     )
+}
+
+/**
+ * The learner's offline copy of this episode ("Für unterwegs"). Re-read when the download
+ * work's state changes so the badge appears the moment the worker finishes; the card writes
+ * back null after a delete.
+ */
+@Composable
+private fun rememberOfflineCopy(
+    entry: PodcastCatalogueEntry,
+    episode: PodcastEpisodeItem
+): androidx.compose.runtime.MutableState<PodcastOfflineStore.OfflineEpisode?> {
+    val context = LocalContext.current
+    val workStates by androidx.work.WorkManager.getInstance(context.applicationContext)
+        .getWorkInfosForUniqueWorkFlow(PodcastEpisodeDownloadWorker.uniqueName(episode.audioUrl))
+        .map { infos -> infos.firstOrNull()?.state }
+        .collectAsState(initial = null)
+    val state = remember(entry.id) { mutableStateOf<PodcastOfflineStore.OfflineEpisode?>(null) }
+    LaunchedEffect(entry.id, workStates) {
+        state.value = withContext(Dispatchers.IO) { PodcastOfflineStore(context).infoFor(episode.audioUrl) }
+    }
+    return state
+}
+
+/**
+ * "Für unterwegs" (10 Dec 2026, item 10): the explicit Wi-Fi download of one episode for offline
+ * listening, with the same honest cost note style as the Whisper card. States: not downloaded
+ * (size from the catalogue), queued/running (Wi-Fi note), downloaded (badge + delete), failed
+ * (plain error; the tap retries by re-enqueueing).
+ */
+@Composable
+private fun OfflineDownloadCard(
+    entry: PodcastCatalogueEntry,
+    episode: PodcastEpisodeItem,
+    offlineCopyState: androidx.compose.runtime.MutableState<PodcastOfflineStore.OfflineEpisode?>
+) {
+    val context = LocalContext.current
+    val workInfos by androidx.work.WorkManager.getInstance(context.applicationContext)
+        .getWorkInfosForUniqueWorkFlow(PodcastEpisodeDownloadWorker.uniqueName(episode.audioUrl))
+        .collectAsState(initial = emptyList())
+    val info = workInfos.firstOrNull()
+    val running = info?.state == androidx.work.WorkInfo.State.RUNNING || info?.state == androidx.work.WorkInfo.State.ENQUEUED
+    val failed = info?.state == androidx.work.WorkInfo.State.FAILED
+    val offlineCopy = offlineCopyState.value
+    val shape = RoundedCornerShape(16.dp)
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(SbeColors.Surface1)
+            .border(1.dp, SbeColors.Hairline, shape)
+            .padding(16.dp)
+            .testTag("podcast_offline_card"),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        SbeKicker("Für unterwegs")
+        when {
+            offlineCopy != null -> {
+                PodBody(
+                    "Auf dem Gerät (${podcastSizeDe(offlineCopy.bytes)}): spielt auch ohne Internet.",
+                    color = SbeColors.TextPrimary,
+                    size = 14.sp,
+                    tag = "podcast_offline_ready"
+                )
+                AppButton(
+                    text = "Vom Gerät löschen",
+                    onClick = {
+                        PodcastOfflineStore(context).delete(episode.audioUrl)
+                        offlineCopyState.value = null
+                    },
+                    style = AppButtonStyle.Secondary,
+                    tag = "podcast_offline_delete"
+                )
+            }
+            running -> {
+                PodBody(
+                    "Lädt im WLAN aufs Gerät. Du kannst die App inzwischen normal nutzen.",
+                    color = SbeColors.TextSecondary,
+                    size = 14.sp,
+                    tag = "podcast_offline_running"
+                )
+            }
+            else -> {
+                val size = podcastSizeDe(entry.audioBytes)
+                PodBody(
+                    "Lädt die Folge ${if (size.isNotEmpty()) "($size) " else ""}nur im WLAN aufs Gerät. Danach spielt sie auch offline, etwa im Zug.",
+                    color = SbeColors.TextSecondary,
+                    size = 14.sp,
+                    tag = "podcast_offline_cost"
+                )
+                if (failed) {
+                    PodBody(
+                        "Das Laden hat nicht geklappt. Tippe nochmal, um es erneut zu versuchen.",
+                        color = SbeColors.TextSecondary,
+                        size = 14.sp,
+                        tag = "podcast_offline_failed"
+                    )
+                }
+                AppButton(
+                    text = "Für unterwegs laden",
+                    onClick = {
+                        PodcastEpisodeDownloadWorker.enqueue(
+                            context, episode.audioUrl, entry.title, entry.publisher
+                        )
+                    },
+                    style = AppButtonStyle.Secondary,
+                    tag = "podcast_offline_download"
+                )
+            }
+        }
+    }
 }
 
 /**

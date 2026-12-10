@@ -404,9 +404,17 @@ class HybridC1AudioController(
             isLoading = true
             isPodcastStream = true
             activeKey = key
-            engineBadge = "Echt-Rundfunk MP3 · ${episode.sourceName}"
+            // "Für unterwegs" (10 Dec 2026): a downloaded episode plays from the local file,
+            // so the train ride needs no network; everything else streams as before. MediaPlayer
+            // takes a file path through the same setDataSource call.
+            val offlineFile = PodcastOfflineStore(context).fileFor(episode.audioUrl)
+            engineBadge = if (offlineFile != null) {
+                "Auf dem Gerät · ${episode.sourceName}"
+            } else {
+                "Echt-Rundfunk MP3 · ${episode.sourceName}"
+            }
             try {
-                streamRemoteMp3(episode.audioUrl, speed)
+                streamRemoteMp3(offlineFile?.absolutePath ?: episode.audioUrl, speed)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
