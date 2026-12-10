@@ -6,6 +6,7 @@ import android.media.AudioAttributes
 import android.media.AudioFocusRequest
 import android.media.AudioManager
 import android.media.MediaPlayer
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.media.PlaybackParams
@@ -102,6 +103,7 @@ class HybridC1AudioController(
     // pauses and resumes when focus returns; ducking lowers the volume.
     private val audioManager = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
     private var focusRequest: AudioFocusRequest? = null
+    private var legacyFocusHeld = false
     private var resumeAfterFocusGain = false
     private val focusListener = AudioManager.OnAudioFocusChangeListener { change ->
         when (change) {
@@ -130,6 +132,15 @@ class HybridC1AudioController(
 
     private fun ensureAudioFocus(): Boolean {
         abandonAudioFocus()
+        if (Build.VERSION.SDK_INT < 26) {
+            // minSdk is 24: AudioFocusRequest is API 26+, the legacy call is the only path there (lint NewApi).
+            @Suppress("DEPRECATION")
+            val granted = audioManager.requestAudioFocus(
+                focusListener, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN
+            ) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED
+            legacyFocusHeld = granted
+            return granted
+        }
         val attrs = AudioAttributes.Builder()
             .setUsage(AudioAttributes.USAGE_MEDIA)
             .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
@@ -144,6 +155,11 @@ class HybridC1AudioController(
     }
 
     private fun abandonAudioFocus() {
+        if (legacyFocusHeld) {
+            @Suppress("DEPRECATION")
+            runCatching { audioManager.abandonAudioFocus(focusListener) }
+            legacyFocusHeld = false
+        }
         focusRequest?.let { runCatching { audioManager.abandonAudioFocusRequest(it) } }
         focusRequest = null
         resumeAfterFocusGain = false
