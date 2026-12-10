@@ -68,6 +68,7 @@ fun SatzordnungScreen(
         val pool = remember(clip?.id) { clip?.let { shuffledWords(it) }.orEmpty() }
         val picked = remember(clip?.id) { mutableStateListOf<Int>() }
         var checked by remember(clip?.id) { mutableStateOf(false) }
+        val haptic = rememberResultHaptics()
         val reference = clip?.textDe?.trim()?.split(Regex("\\s+")).orEmpty()
         val built = picked.map { pool[it] }
         val correct = built == reference
@@ -130,7 +131,7 @@ fun SatzordnungScreen(
             if (!checked) {
                 DaylightPrimaryButton(
                     text = "Prüfen",
-                    onClick = { checked = true },
+                    onClick = { checked = true; haptic(if (correct) ResultHaptic.CONFIRM else ResultHaptic.TICK) },
                     enabled = picked.size == pool.size,
                     testTag = "satzordnung-check",
                 )

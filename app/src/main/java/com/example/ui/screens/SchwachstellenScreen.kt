@@ -134,6 +134,7 @@ private fun WeakSpotRoundView(
     var index by rememberSaveable { mutableIntStateOf(0) }
     var picked by rememberSaveable(index) { mutableIntStateOf(-1) }
     var correctCount by rememberSaveable { mutableIntStateOf(0) }
+    val haptic = rememberResultHaptics()
     if (steps.isEmpty() || index >= steps.size) {
         GlassPanel(modifier = Modifier.testTag("weakspot_done")) {
             Text(
@@ -170,6 +171,7 @@ private fun WeakSpotRoundView(
                             onClick = {
                                 if (!answered) {
                                     picked = i
+                                    haptic(if (isRight) ResultHaptic.CONFIRM else ResultHaptic.TICK)
                                     if (isRight) { correctCount++; onCorrectForm(spot.record.correctForm) }
                                 }
                             },
@@ -193,7 +195,7 @@ private fun WeakSpotRoundView(
                                 i == picked -> "✗ $option"
                                 else -> option
                             },
-                            onClick = { if (!answered) { picked = i; if (i == e.answerIndex) correctCount++ } },
+                            onClick = { if (!answered) { picked = i; haptic(if (i == e.answerIndex) ResultHaptic.CONFIRM else ResultHaptic.TICK); if (i == e.answerIndex) correctCount++ } },
                             style = AppButtonStyle.Secondary, enabled = !answered, tag = "weakspot_ex_option_$i",
                         )
                     }

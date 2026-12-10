@@ -117,9 +117,11 @@ fun ArticleExercisesSection(
     var picked by rememberSaveable(seedKey, index) { mutableIntStateOf(-1) }
     var tappedChunks by rememberSaveable(seedKey, index) { mutableStateOf("") }
     var correctCount by rememberSaveable(seedKey) { mutableIntStateOf(0) }
+    val haptic = rememberResultHaptics()
 
     fun report(e: ArticleExercise, answer: String, ok: Boolean) {
         if (ok) correctCount++
+        haptic(if (ok) ResultHaptic.CONFIRM else ResultHaptic.TICK)
         if (e.kind == ArticleExerciseKind.GAP && articleBand != null && countedExercises.add(index)) {
             LevelCalibrationStore.record(appContext, articleBand, ok)
         }
