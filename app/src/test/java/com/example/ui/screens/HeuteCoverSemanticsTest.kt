@@ -20,6 +20,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowLooper
 
 /**
  * Semantics of the editorial Heute cover, the Fortschritt rhythm chart and the Welcome goal card
@@ -40,7 +41,15 @@ class HeuteCoverSemanticsTest {
 
     private fun step(ms: Long = 1000) {
         compose.mainClock.advanceTimeBy(ms)
+        // Static-rendering harness (10 Dec 2026): with every ambient animation frozen, nothing
+        // drains the main looper any more, so posted click callbacks and the sheet's window
+        // attach/detach tasks would sit unprocessed (the sheet's close lingered as a stale
+        // semantics node after heute_duration_done). Drain in-test, before and after the idle
+        // wait; the runner's post-test drain stays removed (it wedged the next test's main
+        // section). This is the alternation ambient animations used to force implicitly.
+        ShadowLooper.shadowMainLooper().idle()
         compose.waitForIdle()
+        ShadowLooper.shadowMainLooper().idle()
     }
 
     /** The ring is spoken as "Tagesziel: ..."; fails with the actual semantics so a mismatch is diagnosable. */
