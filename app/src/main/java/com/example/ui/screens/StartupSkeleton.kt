@@ -4,7 +4,7 @@ import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
-import com.example.ui.theme.runningUnderRobolectric
+import com.example.ui.theme.renderAnimationsStatic
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -55,7 +55,7 @@ fun AppStartupSkeleton(modifier: Modifier = Modifier, onRetry: (() -> Unit)? = n
     }
     val accent = SkillAccent.Lesen
     // Static under Robolectric (10 Dec 2026): the pulse never ends, so tests could never idle.
-    val pulse = if (runningUnderRobolectric) 1f else {
+    val pulse = if (renderAnimationsStatic) 1f else {
         val transition = rememberInfiniteTransition(label = "startupSkeleton")
         transition.animateFloat(0.45f, 1f, infiniteRepeatable(tween(900), RepeatMode.Reverse), label = "pulse").value
     }

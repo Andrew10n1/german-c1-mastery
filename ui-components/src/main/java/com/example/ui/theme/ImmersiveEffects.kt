@@ -31,7 +31,7 @@ import kotlin.random.Random
  * (rememberStaticPhase) instead. This is NOT the removed user-facing reduced-motion
  * feature (2 Dec 2026): on real devices the animations still always run.
  */
-// runningUnderRobolectric lives in RobolectricTestGuard.kt (same package) since 10 Dec 2026.
+// renderAnimationsStatic lives in RobolectricTestGuard.kt (same package) since 10 Dec 2026.
 
 /** Slow aurora gradient wash for hero/masthead surfaces. */
 fun Modifier.auroraWash(
@@ -55,7 +55,7 @@ fun Modifier.auroraWash(
         label = "auroraPhase"
     )
     val staticPhase = rememberStaticPhase(0.9f)
-    val phase = if (runningUnderRobolectric) staticPhase else animatedPhase
+    val phase = if (renderAnimationsStatic) staticPhase else animatedPhase
     drawWithContent {
         val w = size.width
         val h = size.height
@@ -108,7 +108,7 @@ fun Modifier.particleDrift(
         label = "driftT"
     )
     val staticT = rememberStaticPhase(0.35f)
-    val t = if (runningUnderRobolectric) staticT else animatedT
+    val t = if (renderAnimationsStatic) staticT else animatedT
     // Keyed on seed AND count (P2-19): a count change used to keep the stale
     // list, so the surface showed the old particle count.
     val rnd = androidx.compose.runtime.remember(seed, count) { Random(seed) }
@@ -143,7 +143,7 @@ fun Modifier.shimmerSheen(
     alpha: Float = 0.10f
 ): Modifier = composed {
     // 2 Dec 2026 (Instinct): reduced-motion feature removed; the sheen always runs.
-    // (On Robolectric it renders static, see runningUnderRobolectric above - tests only.)
+    // (On Robolectric it renders static, see renderAnimationsStatic above - tests only.)
     val transition = rememberInfiniteTransition(label = "sheen")
     val animatedT by transition.animateFloat(
         initialValue = -1f,
@@ -154,7 +154,7 @@ fun Modifier.shimmerSheen(
         ),
         label = "sheenT"
     )
-    val t = if (runningUnderRobolectric) 0.5f else animatedT
+    val t = if (renderAnimationsStatic) 0.5f else animatedT
     drawWithContent {
         drawContent()
         val w = size.width

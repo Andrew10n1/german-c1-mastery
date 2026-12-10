@@ -9,7 +9,7 @@ import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
-import com.example.ui.theme.runningUnderRobolectric
+import com.example.ui.theme.renderAnimationsStatic
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -195,7 +195,7 @@ fun PersonalisationFlow(
 private fun FlowOpening(photo: Int, place: String, onStart: () -> Unit) {
     val b = PaletteB
     // Static under Robolectric (10 Dec 2026): an infinite transition never lets Compose idle in tests.
-    val drift = if (runningUnderRobolectric) 0f else {
+    val drift = if (renderAnimationsStatic) 0f else {
         val t = rememberInfiniteTransition(label = "opening_parallax")
         t.animateFloat(
             initialValue = 0f, targetValue = 1f,

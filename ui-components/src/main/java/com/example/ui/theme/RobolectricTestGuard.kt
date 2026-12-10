@@ -11,3 +11,17 @@ package com.example.ui.theme
 val runningUnderRobolectric: Boolean by lazy {
     android.os.Build.FINGERPRINT.orEmpty().contains("robolectric", ignoreCase = true)
 }
+
+/**
+ * Test-only escape hatch (10 Dec 2026): motion-verification tests that drive
+ * compose.mainClock manually (e.g. StartupSkeletonMotionTest) set this to true to exercise
+ * the REAL animation under Robolectric. Must be reset in finally - a forgotten true lets an
+ * infinite animation keep the fork busy for every later test (the poison this file exists
+ * to remove). Never set from app code.
+ */
+@Volatile
+var forceAnimationsUnderRobolectric: Boolean = false
+
+/** True when composables must render static: under Robolectric without the test escape hatch. */
+val renderAnimationsStatic: Boolean
+    get() = runningUnderRobolectric && !forceAnimationsUnderRobolectric
