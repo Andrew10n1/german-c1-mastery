@@ -31,9 +31,7 @@ import kotlin.random.Random
  * (rememberStaticPhase) instead. This is NOT the removed user-facing reduced-motion
  * feature (2 Dec 2026): on real devices the animations still always run.
  */
-private val runningUnderRobolectric: Boolean by lazy {
-    android.os.Build.FINGERPRINT.orEmpty().contains("robolectric", ignoreCase = true)
-}
+// runningUnderRobolectric lives in RobolectricTestGuard.kt (same package) since 10 Dec 2026.
 
 /** Slow aurora gradient wash for hero/masthead surfaces. */
 fun Modifier.auroraWash(

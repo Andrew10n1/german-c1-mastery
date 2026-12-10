@@ -19,6 +19,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import kotlin.random.Random
+import com.example.ui.theme.runningUnderRobolectric
 
 /** One dictation sentence: its clip (for the audio file) and the sentence with its time span. */
 internal data class HoerbuchDiktatItem(val clip: HoerbuchClip, val sentence: HoerbuchSentence)
@@ -57,10 +58,14 @@ fun HoerbuchDiktatScreen(
     val player = remember { HoerbuchPlayer(context) }
     var loadedClipId by remember { mutableStateOf<String?>(null) }
     DisposableEffect(Unit) { onDispose { player.release() } }
-    LaunchedEffect(Unit) {
-        while (true) {
-            delay(60)
-            player.tickSegment()
+    // Parked under Robolectric (10 Dec 2026): the endless 60 ms ticker keeps the main
+    // scheduler busy forever, so Compose never idles and the fork hangs for the next test.
+    if (!runningUnderRobolectric) {
+        LaunchedEffect(Unit) {
+            while (true) {
+                delay(60)
+                player.tickSegment()
+            }
         }
     }
 
