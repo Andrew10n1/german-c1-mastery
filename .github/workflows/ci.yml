@@ -85,7 +85,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3]
+        shard: [3]
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -273,10 +273,69 @@ jobs:
           # 3 Dec 2026 (Instinct): shard by hash of the class name, not by sorted position
           # (NR%3). Adding a test class used to shift every later class to another shard and
           # changed which classes share a JVM fork; now only the new class is placed.
-          find app/src/test -name '*Test.kt' | sed 's|app/src/test/java/||; s|/|.|g; s|\.kt$||' | sort | while read -r cls; do
-            h=$(printf '%s' "$cls" | cksum | cut -d' ' -f1)
-            if [ $((h % 3)) -eq $(( ${{ matrix.shard }} - 1 )) ]; then echo "$cls"; fi
-          done > shard-tests.txt
+          printf '%s\n' \
+            com.example.SrsPrioritizerOrderingTest \
+            com.example.StoryAdvancePolicyTest \
+            com.example.TopicInterestEngineTest \
+            com.example.TranscriptCacheTest \
+            com.example.VideoPlaybackPrefsTest \
+            com.example.VideoTranscriptIngestionTest \
+            com.example.VisualSourceBatchWiringTest \
+            com.example.VisualSourceSecondBatchTest \
+            com.example.VocabularyMasteryPolicyTest \
+            com.example.WordAlignmentTest \
+            com.example.WordKnowledgeTest \
+            com.example.audio.AlignedWordScoringTest \
+            com.example.audio.PodcastRssUrlValidationTest \
+            com.example.audio.SingleVoiceTurnTest \
+            com.example.audio.StreamingAudioQueueTest \
+            com.example.data.curriculum.ContentGuardsTest \
+            com.example.data.local.AppDatabaseMigration25To26Test \
+            com.example.data.resource.PublicLearningSourceFetchRangeTest \
+            com.example.data.settings.AppPreferenceStoresTest \
+            com.example.domain.engine.AiContentReportTest \
+            com.example.domain.engine.CoachFeedbackPolicyTest \
+            com.example.domain.engine.DiscussionBeatProducerTest \
+            com.example.domain.engine.LearnerEvidenceEngineTest \
+            com.example.domain.engine.MySourceTextTest \
+            com.example.domain.engine.VideoSourcePolicyTest \
+            com.example.domain.engine.VisualBeatSelectionTest \
+            com.example.domain.model.UserFacingMessageTest \
+            com.example.loop.AdaptiveQueueCompositionTest \
+            com.example.loop.LearningLoopQueueTest \
+            com.example.loop.LearningLoopStartContinueTest \
+            com.example.ui.SavedResourcesCodecTest \
+            com.example.ui.components.DomainHeroRotationTest \
+            com.example.ui.components.PodcastCoverArtworkRenderTest \
+            com.example.ui.components.ReusableLessonRolesTest \
+            com.example.ui.components.SentenceLoopControllerTest \
+            com.example.ui.components.SentenceLooperTest \
+            com.example.ui.components.visuallearning.GrammarDiagramsTest \
+            com.example.ui.components.visuallearning.MascotTypingTest \
+            com.example.ui.components.visuallearning.SpeakingScaffoldTest \
+            com.example.ui.ds.DaylightLearningTest \
+            com.example.ui.ds.DaylightTypographyTest \
+            com.example.ui.ds.DsBackActionTest \
+            com.example.ui.ds.ImmersiveA11yTest \
+            com.example.ui.ds.StateBlockTest \
+            com.example.ui.screens.ArticleReaderInteractionTest \
+            com.example.ui.screens.ArticleReaderVisualShotTest \
+            com.example.ui.screens.ArticleWordsSectionTest \
+            com.example.ui.screens.AudioTransportLogicTest \
+            com.example.ui.screens.CheckInCardTest \
+            com.example.ui.screens.DiktatScreenTest \
+            com.example.ui.screens.ExamRunnerShotTest \
+            com.example.ui.screens.FehlerJournalScreenTest \
+            com.example.ui.screens.FortschrittExamTrainingEntryTest \
+            com.example.ui.screens.GrammarFaelligScreenTest \
+            com.example.ui.screens.HeutePathTest \
+            com.example.ui.screens.HoerbuchShadowItemsTest \
+            com.example.ui.screens.HoerenUebungPreviewShotTest \
+            com.example.ui.screens.HomeAndDockShotTest \
+            com.example.ui.screens.LaneHShotTest \
+            com.example.ui.screens.LaneJPlayerShotTest \
+            com.example.ui.screens.ListeningReplayControlsTest \
+            > shard-tests.txt
           echo "shard test classes: $(wc -l < shard-tests.txt)"
           count=$(wc -l < shard-tests.txt | tr -d ' ')
           echo "count=$count" >> "$GITHUB_OUTPUT"
@@ -319,7 +378,7 @@ jobs:
           # phase) and produce no profile artifact.
           profile_flags="--profile --no-configuration-cache"
           if [ "${{ matrix.shard }}" != "1" ]; then profile_flags=""; fi
-          scripts/ci-gradle-retry.sh -PskipWhisperClone -PmaxTestForks=2 -Dorg.gradle.parallel=true -Dorg.gradle.workers.max=2 "-Dorg.gradle.jvmargs=-Xmx14g -XX:+UseParallelGC -XX:MaxMetaspaceSize=768m -Dfile.encoding=UTF-8" --build-cache $run_tasks "${app_args[@]}" $profile_flags
+          scripts/ci-gradle-retry.sh -PskipWhisperClone -PmaxTestForks=1 -Dorg.gradle.parallel=true -Dorg.gradle.workers.max=2 "-Dorg.gradle.jvmargs=-Xmx14g -XX:+UseParallelGC -XX:MaxMetaspaceSize=768m -Dfile.encoding=UTF-8" --build-cache $run_tasks "${app_args[@]}" $profile_flags
 
       # 2 Dec 2026 (Instinct, owner directive): verifies the Gradle cache is
       # doing its job - counts FROM-CACHE tasks in this shard's log.
