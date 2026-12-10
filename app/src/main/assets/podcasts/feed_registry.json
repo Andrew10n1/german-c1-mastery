@@ -1,0 +1,176 @@
+{
+ "schemaVersion": 1,
+ "updated": "2026-12-10",
+ "noteDe": "Feed-Registry für den lebenden Hören-Katalog (Design: docs/listening_living_catalogue_design.md, 10. Dez. 2026). Die Engine liest diese Feeds per RSS, erkennt neue Folgen an der guid und baut daraus Tagesplan-Inhalte. Jeder Feed notiert seine Lizenz; Lizenzen mit needs_license_check sind für diese private Version freigegeben (Entscheidung von Andrew, 10. Dez. 2026) und müssen für eine öffentliche Version geklärt werden.",
+ "feeds": [
+  {
+   "id": "dlfn_liebe",
+   "title": "Eine Stunde Liebe",
+   "publisher": "Deutschlandfunk Nova",
+   "feedUrl": "https://www.deutschlandfunknova.de/podcast/eine-stunde-liebe",
+   "websiteUrl": "https://www.deutschlandfunknova.de/podcasts/eine-stunde-liebe",
+   "register": "umgangssprachlich",
+   "format": "moderatorin_mit_gast",
+   "levelDe": "C1",
+   "topicsDe": [
+    "Beziehungen",
+    "Sexualität",
+    "Körper",
+    "Selbstfindung"
+   ],
+   "licenseName": "Alle Rechte vorbehalten",
+   "licenseUrl": null,
+   "licenseCheck": "needs_license_check",
+   "active": true,
+   "priority": 1,
+   "notesDe": "Sehr lockerer, persönlicher Ton; intime Themen kommen vor (Warnhinweis im Katalog)."
+  },
+  {
+   "id": "dlfn_wirtschaft",
+   "title": "What the Wirtschaft?!",
+   "publisher": "Deutschlandfunk Nova",
+   "feedUrl": "https://www.deutschlandfunknova.de/podcast/what-the-wirtschaft",
+   "websiteUrl": "https://www.deutschlandfunknova.de/podcasts/what-the-wirtschaft",
+   "register": "umgangssprachlich",
+   "format": "redaktionsgespraech",
+   "levelDe": "C1",
+   "topicsDe": [
+    "Wirtschaft",
+    "Arbeit",
+    "Gründen",
+    "Alltag"
+   ],
+   "licenseName": "Alle Rechte vorbehalten",
+   "licenseUrl": null,
+   "licenseCheck": "needs_license_check",
+   "active": true,
+   "priority": 1,
+   "notesDe": "Wirtschaftsthemen im Plauderton; gute Brücke zwischen Alltags- und Fachwortschatz."
+  },
+  {
+   "id": "dlfn_film",
+   "title": "Eine Stunde Film",
+   "publisher": "Deutschlandfunk Nova",
+   "feedUrl": "https://www.deutschlandfunknova.de/podcast/eine-stunde-film",
+   "websiteUrl": "https://www.deutschlandfunknova.de/podcasts/eine-stunde-film",
+   "register": "umgangssprachlich",
+   "format": "mehrere_redakteure",
+   "levelDe": "C1",
+   "topicsDe": [
+    "Film",
+    "Kultur",
+    "Medien"
+   ],
+   "licenseName": "Alle Rechte vorbehalten",
+   "licenseUrl": null,
+   "licenseCheck": "needs_license_check",
+   "active": true,
+   "priority": 2,
+   "notesDe": "Anfang 2025 eingestellt; Archivfolgen bleiben im Feed. Mehrere Sprecher, natürliche Unterbrechungen."
+  },
+  {
+   "id": "dlfn_deep_talk",
+   "title": "Deep Talk",
+   "publisher": "Deutschlandfunk Nova",
+   "feedUrl": "https://www.deutschlandfunknova.de/podcast/deep-talk",
+   "websiteUrl": "https://www.deutschlandfunknova.de/podcasts/deep-talk",
+   "register": "gemischt",
+   "format": "moderation_mit_gast",
+   "levelDe": "C1",
+   "topicsDe": [
+    "Persönliches",
+    "Gesellschaft",
+    "Berufung"
+   ],
+   "licenseName": "Alle Rechte vorbehalten",
+   "licenseUrl": null,
+   "licenseCheck": "needs_license_check",
+   "active": true,
+   "priority": 2,
+   "notesDe": "2023 eingestellt; Archivfolgen bleiben im Feed. Emotionale Themen, natürliche Rede."
+  },
+  {
+   "id": "dlfk_breitband",
+   "title": "Breitband",
+   "publisher": "Deutschlandfunk Kultur",
+   "feedUrl": "https://www.deutschlandfunkkultur.de/podcast-breitband-medien-und-digitale-kultur-100.xml",
+   "websiteUrl": "https://www.deutschlandfunkkultur.de/breitband-102.html",
+   "register": "gemischt",
+   "format": "moderationsduo",
+   "levelDe": "C1",
+   "topicsDe": [
+    "Medien",
+    "Netzpolitik",
+    "Digitales"
+   ],
+   "licenseName": "Alle Rechte vorbehalten",
+   "licenseUrl": null,
+   "licenseCheck": "needs_license_check",
+   "active": true,
+   "priority": 2,
+   "notesDe": "Wochenrückblock im lockeren Duo-Ton mit Fachvokabular."
+  },
+  {
+   "id": "gag",
+   "title": "Geschichten aus der Geschichte",
+   "publisher": "Richard Hemmer und Daniel Meßner",
+   "feedUrl": "https://geschichten-aus-der-geschichte.podigee.io/feed/mp3",
+   "websiteUrl": "https://www.gagpodcast.com/",
+   "register": "umgangssprachlich",
+   "format": "zwei_freunde",
+   "levelDe": "C1",
+   "topicsDe": [
+    "Geschichte",
+    "Erzählen",
+    "Anekdoten"
+   ],
+   "licenseName": "Alle Rechte vorbehalten",
+   "licenseUrl": null,
+   "licenseCheck": "needs_license_check",
+   "active": true,
+   "priority": 1,
+   "notesDe": "Das umgangssprachlichste Format im Registry: Humor, Dialektfärbung, spontane Rede."
+  },
+  {
+   "id": "nsfw",
+   "title": "Not Safe For Work",
+   "publisher": "Metaebene (Tim Pritlove)",
+   "feedUrl": "https://not-safe-for-work.de/feed/mp3/",
+   "websiteUrl": "https://not-safe-for-work.de/",
+   "register": "umgangssprachlich",
+   "format": "zwei_hosts",
+   "levelDe": "C1",
+   "topicsDe": [
+    "Technik",
+    "Alltag",
+    "Konsum"
+   ],
+   "licenseName": "CC BY-NC-SA 3.0 DE (Feed-Angabe, nicht geprüft)",
+   "licenseUrl": "http://creativecommons.org/licenses/by-nc-sa/3.0/de/",
+   "licenseCheck": "needs_license_check",
+   "active": false,
+   "priority": 3,
+   "notesDe": "Sehr umgangssprachlich, aber NC-Klausel und vulgäre Passagen; erst nach Lizenz- und Inhaltsprüfung aktivieren."
+  },
+  {
+   "id": "dlfn_history",
+   "title": "Eine Stunde History",
+   "publisher": "Deutschlandfunk Nova",
+   "feedUrl": "https://www.deutschlandfunknova.de/podcast/eine-stunde-history",
+   "websiteUrl": "https://www.deutschlandfunknova.de/podcasts/eine-stunde-history",
+   "register": "gemischt",
+   "format": "moderation_mit_gast",
+   "levelDe": "C1",
+   "topicsDe": [
+    "Geschichte",
+    "Gesellschaft"
+   ],
+   "licenseName": "Alle Rechte vorbehalten",
+   "licenseUrl": null,
+   "licenseCheck": "needs_license_check",
+   "active": true,
+   "priority": 3,
+   "notesDe": "Halbformales Gespräch mit Expertinnen und Experten; Kontrastprogramm zu den lockeren Formaten."
+  }
+ ]
+}

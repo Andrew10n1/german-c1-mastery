@@ -11,7 +11,9 @@ import org.json.JSONObject
  * licence, attribution, honest difficulty note) lives in `assets/podcasts/podcast_catalogue.json`.
  *
  * Licence honesty is enforced here, not just documented: an entry is either [PodcastVerification.VERIFIED]
- * (licence name + URL + how and when it was verified) or [PodcastVerification.NEEDS_VERIFICATION]
+ * (licence name + URL + how and when it was verified), [PodcastVerification.RSS_STREAM] (streamed from the
+ * publisher's own free RSS feed, licence recorded but not verified; private-build decision of 10 Dec 2026,
+ * must be licensed or replaced for a public release) or [PodcastVerification.NEEDS_VERIFICATION]
  * (no licence claimed, no stream, only a link to the publisher page). [PodcastCatalogueLoader.parse] drops
  * any entry that breaks these rules and lists it in [PodcastCatalogue.skipped].
  */
@@ -32,6 +34,10 @@ enum class PodcastTranscriptStatus(val jsonKey: String, val chipDe: String) {
 
 enum class PodcastVerification(val jsonKey: String) {
     VERIFIED("verified"),
+
+    /** Streamed from the publisher's own free RSS feed; licence recorded, not verified. Private build only. */
+    RSS_STREAM("rss_stream"),
+
     NEEDS_VERIFICATION("needs_verification");
 
     companion object {
@@ -94,6 +100,9 @@ data class PodcastCatalogueEntry(
     val isPlayableVideo: Boolean get() = mediaKind == PodcastMediaKind.VIDEO_FILE && videoUrl != null
     val isVerified: Boolean get() = verification == PodcastVerification.VERIFIED
     val isStreamable: Boolean get() = mediaKind == PodcastMediaKind.AUDIO && audioUrl != null
+
+    /** True when the attribution card should show [verificationNoteDe] (everything except plain link cards). */
+    val showsVerificationNote: Boolean get() = verification != PodcastVerification.NEEDS_VERIFICATION
 
     /** "1:23:14" / "26:09" for the player's duration label, "" when unknown. */
     val durationLabel: String
@@ -231,6 +240,13 @@ object PodcastCatalogueLoader {
                 }
                 require(level.isNotEmpty()) { "verified entry needs a levelNoteDe" }
             }
+            PodcastVerification.RSS_STREAM -> {
+                require(licenseName != null) { "rss entry records its licence name" }
+                require(licenseUrl == null || licenseUrl.startsWith("https://")) { "licenceUrl must be https when set" }
+                require(attribution.isNotEmpty()) { "rss entry needs an attribution text" }
+                require(note.isNotEmpty()) { "rss entry must explain the feed stream and the private-build status" }
+                require(level.isNotEmpty()) { "rss entry needs a levelNoteDe" }
+            }
             PodcastVerification.NEEDS_VERIFICATION -> {
                 require(licenseName == null && licenseUrl == null) { "unverified entry must not claim a licence" }
                 require(audioUrl == null && kind == PodcastMediaKind.PAGE) { "unverified entry is a page link only" }
@@ -241,7 +257,9 @@ object PodcastCatalogueLoader {
         when (kind) {
             PodcastMediaKind.AUDIO -> {
                 require(audioUrl != null && audioUrl.startsWith("https://")) { "audio entry needs an https audioUrl" }
-                require(verification == PodcastVerification.VERIFIED) { "only verified entries may stream" }
+                require(verification == PodcastVerification.VERIFIED || verification == PodcastVerification.RSS_STREAM) {
+                    "only verified or rss-feed entries may stream"
+                }
             }
             PodcastMediaKind.VIDEO_FILE, PodcastMediaKind.PAGE -> {
                 require(audioUrl == null) { "only audio entries carry audioUrl" }

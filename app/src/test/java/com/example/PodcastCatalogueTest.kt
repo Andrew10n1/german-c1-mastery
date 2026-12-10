@@ -19,8 +19,8 @@ import java.io.File
 
 /**
  * Podcast catalogue (8 Dec 2026): schema and honesty rules (inline fixtures) plus invariants of the
- * shipped asset. The asset test is the gate that no entry ships without a licence or a
- * needs-verification flag, with unique ids and https stream URLs on known hosts.
+ * shipped asset. The asset test is the gate that no entry ships without a licence record, an rss-stream
+ * note or a needs-verification flag, with unique ids and https stream URLs on known hosts.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
@@ -39,6 +39,14 @@ class PodcastCatalogueTest {
     private val linkCard = """{"id":"l1","showId":"s1","title":"Seite","publisher":"P","language":"de","verification":"needs_verification",
         "verificationNoteDe":"Nicht geprüft.","attributionDe":"Quelle: P.","mediaKind":"page","pageUrl":"https://example.org/",
         "transcript":"keins"}"""
+
+    private val rssAudio = """{"id":"r1","showId":"s1","title":"Folge 2","publisher":"P","language":"de","durationSec":1800,
+        "audioBytes":29000000,"licenseName":"Alle Rechte vorbehalten","licenseUrl":null,
+        "attributionDe":"Folge 2, P, Alle Rechte vorbehalten; Stream aus dem RSS-Feed. Quelle: https://example.org/folge2",
+        "verification":"rss_stream",
+        "verificationNoteDe":"Aus dem RSS-Feed des Anbieters abgelesen; nur für diese private Version freigegeben.",
+        "mediaKind":"audio","audioUrl":"https://podcast-mp3.dradio.de/podcast/2026/12/04/folge2.mp3",
+        "pageUrl":"https://example.org/folge2","transcript":"ki_moeglich","levelNoteDe":"C1, Einschätzung."}"""
 
     private fun parse(vararg entries: String): PodcastCatalogue = PodcastCatalogueLoader.parse(
         JSONObject(
@@ -107,6 +115,21 @@ class PodcastCatalogueTest {
         assertTrue(skipped(base.with("transcript" to "ki_moeglich")).isNotEmpty())
         assertTrue(skipped(base.with("verificationNoteDe" to "")).isNotEmpty())
         assertTrue(skipped(base.with("mediaKind" to "video")).isNotEmpty())
+    }
+
+    @Test fun rssStreamAudioParsesAndKeepsItsHonestyRules() {
+        val e = parse(rssAudio).entries.single()
+        assertEquals(PodcastVerification.RSS_STREAM, e.verification)
+        assertTrue(e.isStreamable)
+        assertTrue(e.showsVerificationNote)
+        val base = JSONObject(rssAudio)
+        assertTrue(skipped(base.with("licenseName" to null)).isNotEmpty())
+        assertTrue(skipped(base.with("licenseUrl" to "http://example.org/lizenz")).isNotEmpty())
+        assertTrue(skipped(base.with("verificationNoteDe" to "")).isNotEmpty())
+        assertTrue(skipped(base.with("levelNoteDe" to "")).isNotEmpty())
+        assertTrue(skipped(base.with("attributionDe" to "")).isNotEmpty())
+        assertTrue(skipped(base.with("mediaKind" to "page")).isNotEmpty())
+        assertTrue(skipped(base.with("audioUrl" to "http://podcast-mp3.dradio.de/x.mp3")).isNotEmpty())
     }
 
     @Test fun unknownEnumValuesAreRejected() {
@@ -207,7 +230,7 @@ class PodcastCatalogueTest {
         assertEquals("every show has at least one entry", c.shows.size, c.groupedByShow().size)
     }
 
-    @Test fun noEntryShipsWithoutALicenceOrANeedsVerificationFlag() {
+    @Test fun noEntryShipsWithoutALicenceRecordStreamNoteOrOpenFlag() {
         asset().entries.forEach { e ->
             when (e.verification) {
                 PodcastVerification.VERIFIED -> {
@@ -216,6 +239,15 @@ class PodcastCatalogueTest {
                     assertTrue("${e.id} attribution names the licence", e.attributionDe.contains(e.licenseName!!))
                     assertTrue("${e.id} attribution names a source", e.attributionDe.contains("Quelle"))
                     assertTrue("${e.id} verification evidence", e.verificationNoteDe.isNotBlank() && e.verifiedOn in setOf("2026-12-07", "2026-12-08"))
+                    assertTrue("${e.id} difficulty note", e.levelNoteDe.contains("Einschätzung"))
+                }
+                PodcastVerification.RSS_STREAM -> {
+                    assertTrue("${e.id} licence name", !e.licenseName.isNullOrBlank())
+                    assertTrue("${e.id} attribution names the licence", e.attributionDe.contains(e.licenseName!!))
+                    assertTrue("${e.id} attribution names a source", e.attributionDe.contains("Quelle"))
+                    assertTrue("${e.id} explains the stream", e.verificationNoteDe.contains("RSS-Feed"))
+                    assertTrue("${e.id} flags the private build", e.verificationNoteDe.contains("privat"))
+                    assertEquals("${e.id} streams audio", PodcastMediaKind.AUDIO, e.mediaKind)
                     assertTrue("${e.id} difficulty note", e.levelNoteDe.contains("Einschätzung"))
                 }
                 PodcastVerification.NEEDS_VERIFICATION -> {
@@ -230,13 +262,13 @@ class PodcastCatalogueTest {
     }
 
     @Test fun streamsComeOnlyFromVerifiedHostsAndAreHttps() {
-        val allowed = setOf("upload.wikimedia.org", "archive.org")
+        val allowed = setOf("upload.wikimedia.org", "archive.org", "podcast-mp3.dradio.de", "audio.podigee-cdn.net")
         val streams = asset().entries.filter { it.audioUrl != null }
         assertTrue(streams.isNotEmpty())
         streams.forEach { e ->
             val host = java.net.URI(e.audioUrl!!).host
             assertTrue("${e.id} stream host $host", host in allowed)
-            assertTrue(e.isVerified && e.mediaKind == PodcastMediaKind.AUDIO)
+            assertTrue("${e.id} verified or rss stream", (e.isVerified || e.verification == PodcastVerification.RSS_STREAM) && e.mediaKind == PodcastMediaKind.AUDIO)
             assertTrue("${e.id} needs a real duration", (e.durationSec ?: 0) > 60)
             assertTrue("${e.id} needs a byte size for the WLAN hint", (e.audioBytes ?: 0L) > 1_000_000L)
         }
@@ -252,7 +284,7 @@ class PodcastCatalogueTest {
 
     @Test fun carriesTheVerifiedShowsAndPlayableCommonsVideos() {
         val c = asset()
-        assertTrue("no unchecked link card is left", c.entries.all { it.isVerified })
+        assertTrue("no unchecked link card is left", c.entries.all { it.isVerified || it.verification == PodcastVerification.RSS_STREAM })
         val playable = c.entries.filter { it.isPlayableVideo }
         assertTrue("many playable videos", playable.size >= 25)
         playable.forEach { e ->

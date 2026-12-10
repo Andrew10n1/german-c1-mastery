@@ -261,7 +261,7 @@ internal fun podcastSizeDe(bytes: Long?): String {
 internal data class PodcastChips(val licence: String, val transcript: String, val access: String?)
 
 internal fun podcastChips(entry: PodcastCatalogueEntry): PodcastChips = PodcastChips(
-    licence = if (entry.isVerified) entry.licenseName.orEmpty() else "Lizenz nicht geprüft",
+    licence = entry.licenseName ?: "Lizenz nicht geprüft",
     transcript = entry.transcript.chipDe,
     access = when (entry.mediaKind) {
         PodcastMediaKind.AUDIO -> null
@@ -722,7 +722,7 @@ private fun AttributionCard(entry: PodcastCatalogueEntry, onOpenPage: () -> Unit
     ) {
         SbeKicker("Quelle", color = SbeColors.TextTertiary)
         PodBody(entry.attributionDe, color = SbeColors.TextSecondary, size = 14.sp)
-        if (entry.isVerified) {
+        if (entry.showsVerificationNote) {
             PodBody(entry.verificationNoteDe, color = SbeColors.TextTertiary, size = 13.sp, tag = "podcast_verification_note")
         }
         if (entry.isStreamable || entry.mediaKind == PodcastMediaKind.VIDEO_FILE) {
