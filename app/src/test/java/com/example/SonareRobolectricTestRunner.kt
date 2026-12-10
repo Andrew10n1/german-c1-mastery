@@ -47,6 +47,21 @@ class SonareRobolectricTestRunner(testClass: Class<*>) : RobolectricTestRunner(t
                 watchdog.isDaemon = true
                 watchdog.name = "hang-watchdog"
                 watchdog.start()
+                // Per-test hygiene (10 Dec 2026, Instinct; per the AI-Studio second opinion Main
+                // relayed): under fork reuse (maxTestForks=2, many classes per JVM) a test-only
+                // global left dirty poisons the NEXT class in the same fork, and the failure is
+                // misattributed. Log the leak (POISONLEAK lines land in the shard log, so the
+                // polluter class is findable) AND reset, so the leak cannot poison onward. The
+                // compose clock is per-rule and recreated for each test, so there is nothing to
+                // reset there; the test-only animation flag is the one global that survives.
+                if (com.example.ui.theme.forceAnimationsUnderRobolectric) {
+                    System.err.println(
+                        "POISONLEAK " + method.declaringClass.name + "." + method.name +
+                        ": forceAnimationsUnderRobolectric was still true at test start (leaked by a previous test in this fork); resetting"
+                    )
+                    System.err.flush()
+                    com.example.ui.theme.forceAnimationsUnderRobolectric = false
+                }
                 try {
                     base.evaluate()
                 } finally {
