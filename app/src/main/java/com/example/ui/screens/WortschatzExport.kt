@@ -87,12 +87,12 @@ internal fun WortschatzExportRow(words: List<SavedWordReviewItem>, modifier: Mod
                 val r = withContext(Dispatchers.IO) { AnkiApkgImport.importIntoVocabulary(context, uri, language) }
                 message = buildString {
                     append("${r.imported} neue Wörter importiert.")
-                    if (r.duplicates > 0) append(" ${r.duplicates} schon vorhanden.")
+                    if (r.duplicates > 0) append(" ${r.duplicates} bereits importiert.")
                     if (r.skipped > 0) append(" ${r.skipped} ohne Vorder- oder Rückseite übersprungen.")
                 }
                 error = false
             } catch (e: Exception) {
-                // Known import errors carry learner-readable German (compressed format, no collection);
+                // Known import errors carry learner-readable German (corrupt collection, no collection);
                 // anything unexpected gets the generic line.
                 message = e.message?.takeIf { it.isNotBlank() && (it.startsWith("Dieses Paket") || it.startsWith("Keine") || it.startsWith("Das Paket")) }
                     ?: "Der Import hat nicht geklappt. Ist das eine Anki-Datei (.apkg)?"

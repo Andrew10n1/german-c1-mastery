@@ -6,8 +6,10 @@ import android.net.Uri
 import com.example.data.local.AppDatabase
 import com.example.data.local.SavedWordSenseEntity
 import com.example.domain.engine.AuthenticLessonStore
+import com.github.luben.zstd.ZstdInputStream
 import org.json.JSONObject
 import java.io.File
+import java.io.InputStream
 import java.util.Locale
 import java.util.zip.ZipFile
 
@@ -18,10 +20,10 @@ import java.util.zip.ZipFile
  * vocabulary lands in the Wortschatz review queue. Verified against real exports of the official
  * 26.11 backend (10 Dec 2026): a DEFAULT current export stores the collection as zstd-compressed
  * collection.anki21b and its collection.anki2 compat copy is only an upgrade placeholder, not real
- * notes; Sonare has no zstd decoder, so such a package is refused with an honest message telling
- * the learner to re-export with "Ältere Anki-Versionen unterstützen" (legacy checkbox). Exports
- * made that way (and all older ones) are fully read: collection.anki21 (field names from the plain
- * fields table) or collection.anki2 (field names from the col.models JSON).
+ * notes; the compressed collection is decoded with zstd-jni (bounded), so default exports import
+ * directly and the placeholder copy is never read. Legacy-mode and older exports are plain SQLite:
+ * collection.anki21 (field names from the plain fields table) or collection.anki2 (field names
+ * from the col.models JSON). Corrupt compressed data is refused with a clear message.
  *
  * Field mapping follows the note's own model: "Vorderseite"/"Front" (or the first field) is the
  * word, "Rückseite"/"Back" (or the second field) the translation; "Beispiel"/"Example" and
@@ -29,9 +31,11 @@ import java.util.zip.ZipFile
  * and entities unescaped. Imported words get provenance "anki-import" so they stay honestly
  * labelled, and no review schedule is imported: new words enter FSRS fresh.
  *
- * Dedup matches PersonalVocabularyRepository.save exactly (word|lemma|meaningDe|targetLanguage,
- * lowercased German), so re-importing the same deck or importing words already saved skips them
- * and the UI can report the numbers truthfully.
+ * Dedup uses the exact save() sense key (word|lemma|meaningDe|targetLanguage, lowercased German),
+ * so re-importing the same deck (or another deck with identical cards) is skipped and counted.
+ * It deliberately does NOT collapse a word the learner already saved through lessons: that saved
+ * sense carries its own AI gloss in meaningDe, so its key differs, and a different sense must
+ * never be merged by word alone (merge-lane review, 10 Dec 2026).
  */
 object AnkiApkgImport {
     data class ImportedNote(val front: String, val back: String, val example: String, val sourceCredit: String, val tags: List<String>)
@@ -52,6 +56,9 @@ object AnkiApkgImport {
     /** Packages above this size are refused before unzipping (a vocabulary deck is a few MB at most). */
     private const val MAX_PACKAGE_BYTES = 64L * 1024 * 1024
 
+    /** Decompressed collections above this size are refused (a real vocabulary collection is tens of MB). */
+    private const val MAX_COLLECTION_BYTES = 256L * 1024 * 1024
+
     /**
      * Reads [uri] (SAF document) and inserts new words. [targetLanguage] is the language of the
      * card backs, chosen by the learner in the import UI - a deck carries no language metadata, so
@@ -61,9 +68,20 @@ object AnkiApkgImport {
         val tmp = File.createTempFile("anki-import", ".apkg", context.cacheDir)
         try {
             context.contentResolver.openInputStream(uri)?.use { input ->
-                tmp.outputStream().use { input.copyTo(it) }
+                // The size limit is enforced DURING the copy (merge-lane review, 10 Dec 2026): an
+                // oversized file is refused after 64 MB read, not after a full copy to cache.
+                tmp.outputStream().use { out ->
+                    val buf = ByteArray(64 * 1024)
+                    var total = 0L
+                    while (true) {
+                        val n = input.read(buf)
+                        if (n < 0) break
+                        total += n
+                        if (total > MAX_PACKAGE_BYTES) error("Das Paket ist zu groß (über 64 MB).")
+                        out.write(buf, 0, n)
+                    }
+                }
             } ?: error("Datei nicht lesbar")
-            require(tmp.length() <= MAX_PACKAGE_BYTES) { "Das Paket ist zu groß (über 64 MB)." }
             return importApkgFile(context, tmp, targetLanguage)
         } finally {
             tmp.delete()
@@ -126,26 +144,14 @@ object AnkiApkgImport {
     private val ZSTD_MAGIC = byteArrayOf(0x28, 0xb5.toByte(), 0x2f, 0xfd.toByte())
 
     /**
-     * Extracts the first collection entry that is a plain SQLite database. A zstd-compressed
-     * collection (current default exports) means the only real data is unreadable here - the plain
-     * compat copy in those packages is an upgrade placeholder - so that package is refused with
-     * re-export guidance instead of importing nothing or a placeholder note.
+     * Extracts the first readable collection entry. Plain SQLite entries are copied as-is; a
+     * zstd-compressed entry (current default exports) is decoded with a hard size bound - the
+     * compat collection.anki2 in those packages is only a placeholder, so the compressed real
+     * collection is always decoded instead of ever reading that copy.
      */
     private fun unpack(apkg: File, context: Context): File {
         val dbFile = File(context.cacheDir, "anki-import-collection-${apkg.hashCode()}.anki2")
         ZipFile(apkg).use { zip ->
-            // A zstd collection.anki21b means a current default export: its compat collection.anki2
-            // is a placeholder, so the package is refused before that copy can be read as real data.
-            zip.getEntry("collection.anki21b")?.let { entry ->
-                val head = zip.getInputStream(entry).use { it.readNBytes(SQLITE_MAGIC.size) }
-                if (head.copyOfRange(0, ZSTD_MAGIC.size.coerceAtMost(head.size)).contentEquals(ZSTD_MAGIC)) {
-                    dbFile.delete()
-                    error(
-                        "Dieses Paket ist im aktuellen Anki-Format komprimiert, das Sonare nicht lesen kann. " +
-                            "Exportiere das Deck in Anki erneut und aktiviere dabei 'Ältere Anki-Versionen unterstützen'."
-                    )
-                }
-            }
             for (name in listOf("collection.anki21b", "collection.anki21", "collection.anki2")) {
                 val entry = zip.getEntry(name) ?: continue
                 val head = zip.getInputStream(entry).use { it.readNBytes(SQLITE_MAGIC.size) }
@@ -155,9 +161,43 @@ object AnkiApkgImport {
                     }
                     return dbFile
                 }
+                if (head.copyOfRange(0, ZSTD_MAGIC.size.coerceAtMost(head.size)).contentEquals(ZSTD_MAGIC)) {
+                    try {
+                        zip.getInputStream(entry).use { raw ->
+                            ZstdInputStream(raw).use { decoded -> copyBounded(decoded, dbFile) }
+                        }
+                    } catch (e: IllegalStateException) {
+                        dbFile.delete()
+                        throw e
+                    } catch (e: Exception) {
+                        dbFile.delete()
+                        error("Die Sammlung in diesem Paket ist beschädigt und kann nicht gelesen werden.")
+                    }
+                    val magic = dbFile.inputStream().use { it.readNBytes(SQLITE_MAGIC.size) }
+                    if (magic.contentEquals(SQLITE_MAGIC)) return dbFile
+                    dbFile.delete()
+                    error("Die Sammlung in diesem Paket ist beschädigt und kann nicht gelesen werden.")
+                }
             }
             dbFile.delete()
             error("Keine Anki-Sammlung in dieser Datei")
+        }
+    }
+
+    /** Copies a decompressed stream with a hard cap, refusing oversized collections honestly. */
+    private fun copyBounded(input: InputStream, out: File) {
+        out.outputStream().use { os ->
+            val buf = ByteArray(64 * 1024)
+            var total = 0L
+            while (true) {
+                val n = input.read(buf)
+                if (n < 0) break
+                total += n
+                if (total > MAX_COLLECTION_BYTES) {
+                    error("Die entpackte Sammlung ist zu groß (über 256 MB).")
+                }
+                os.write(buf, 0, n)
+            }
         }
     }
 

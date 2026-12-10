@@ -151,16 +151,59 @@ class WortschatzExportTest {
         assertEquals("Quelle X", card.sourceCredit)
     }
 
-    @Test fun currentDefaultExportIsRefusedWithReexportGuidance() = runTest {
+    @Test fun currentDefaultExportImportsItsRealNotes() = runTest {
         // Fixture is a byte-for-byte default export produced by the official 26.11 backend: the
         // collection is zstd-compressed (collection.anki21b) and the compat collection.anki2 holds
-        // only an upgrade placeholder. Sonare must refuse it honestly, not import a placeholder.
+        // only an upgrade placeholder. Sonare decodes the compressed collection and must import
+        // exactly its two real notes, never the placeholder.
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val r = AnkiApkgImport.importApkgFile(context, fixture("current-default-export.apkg"), "English")
+        assertEquals(2, r.imported)
+        assertEquals(0, r.duplicates)
+        assertEquals(0, r.skipped)
+        val words = AppDatabase.getInstance(context).savedVocabularyDao().getAllOnce().map { it.word }.toSet()
+        assertEquals(setOf("die Ausdauer", "jdm. etwas unterstellen"), words)
+    }
+
+    @Test fun lessonSavedWordIsNotCollapsedByImport() = runTest {
+        // A word already saved through lessons carries its own AI gloss in meaningDe, so its sense
+        // key differs from an imported card's. The import must NOT treat it as a duplicate: senses
+        // are never merged by word alone (merge-lane review, 10 Dec 2026).
+        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        AppDatabase.getInstance(context).savedVocabularyDao().insert(
+            SavedWordSenseEntity(
+                id = "saved-word:lesson", senseKey = "die ausdauer|die ausdauer|gloss|english",
+                word = "die Ausdauer", lemma = "die Ausdauer", meaningDe = "gloss", translation = "stamina",
+                targetLanguage = "English", registerDe = "", exampleDe = "", contextSentence = "",
+                sourceTitle = "Lektion", sourceUrl = null, provenance = "AI_CONTEXTUAL_GLOSS_V1", createdAt = 1L
+            )
+        )
+        val r = AnkiApkgImport.importApkgFile(context, fixture("current-default-export.apkg"), "English")
+        assertEquals(2, r.imported)
+        assertEquals(0, r.duplicates)
+        val all = AppDatabase.getInstance(context).savedVocabularyDao().getAllOnce()
+        assertEquals(3, all.size)
+        assertEquals(1, all.count { it.id == "saved-word:lesson" && it.meaningDe == "gloss" })
+    }
+
+    @Test fun corruptCompressedCollectionIsRejectedClearly() = runTest {
+        // zstd magic followed by garbage: the failure must be the honest "beschädigt" message,
+        // not a crash and never a silent placeholder import.
+        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val broken = File.createTempFile("anki-broken", ".apkg").apply {
+            java.util.zip.ZipOutputStream(outputStream()).use { z ->
+                z.putNextEntry(java.util.zip.ZipEntry("collection.anki21b"))
+                z.write(byteArrayOf(0x28, 0xb5.toByte(), 0x2f, 0xfd.toByte(), 1, 2, 3, 4, 5, 6, 7, 8))
+                z.closeEntry()
+            }
+        }
         try {
-            AnkiApkgImport.importApkgFile(context, fixture("current-default-export.apkg"), "English")
-            throw AssertionError("a compressed default export must be refused")
+            AnkiApkgImport.importApkgFile(context, broken, "English")
+            throw AssertionError("a corrupt compressed collection must be refused")
         } catch (expected: IllegalStateException) {
-            assertTrue(expected.message!!.contains("Ältere Anki-Versionen"))
+            assertTrue(expected.message!!.contains("beschädigt"))
+        } finally {
+            broken.delete()
         }
         assertTrue(AppDatabase.getInstance(context).savedVocabularyDao().getAllOnce().isEmpty())
     }
