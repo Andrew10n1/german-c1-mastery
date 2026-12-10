@@ -44,6 +44,22 @@ fun androidx.compose.animation.core.InfiniteTransition.guardedAnimateFloat(
     label: String = "FloatAnimation"
 ): androidx.compose.runtime.State<Float> =
     if (renderAnimationsStatic) {
+        // Bounded frame pump (10 Dec 2026): with every ambient animation static, the composition
+        // idles on the FIRST waitForIdle pass - and a material3 ModalBottomSheet/Dialog presents
+        // through a chain of compose frames + looper turns (window attach, subcomposition,
+        // semantics registration) that only completes while waitForIdle keeps alternating.
+        // Proven by A/B: HeuteCoverSemanticsTest green with real animations (48534062741),
+        // sheet NEVER presented in a 10s waitUntil when fully static (48535706063).
+        // ~120 frames keep the alternation alive for the chain, then stop: the composition
+        // idles, so no AppNotIdle/livelock and screenshots stay deterministic (the rendered
+        // value below is constant while pumping).
+        androidx.compose.runtime.LaunchedEffect(Unit) {
+            var frames = 0
+            while (frames < 120) {
+                androidx.compose.runtime.withFrameNanos { }
+                frames++
+            }
+        }
         androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(initialValue) }
     } else {
         animateFloat(initialValue = initialValue, targetValue = targetValue, animationSpec = animationSpec, label = label)
