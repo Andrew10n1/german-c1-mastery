@@ -2,10 +2,17 @@ package com.example.ui.screens
 
 import android.content.Context
 import androidx.activity.ComponentActivity
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertIsNotSelected
 import com.example.domain.engine.DailyBeatType
@@ -87,6 +94,7 @@ class HeutePathTest {
         val status = StreakPolicy.evaluate(setOf(98L, 99L), 100L)
         compose.setContent {
             GermanC1Theme {
+              Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
                 HeutePathCard(
                     path = path,
                     streakLine = StreakPolicy.lineDe(status),
@@ -95,6 +103,7 @@ class HeutePathTest {
                     lengthNote = "Kurz: 2 wichtigste Schritte, mit Wiederholung.",
                     onSelectLength = { picked += it }
                 )
+              }
             }
         }
         compose.mainClock.advanceTimeBy(500)
@@ -103,9 +112,8 @@ class HeutePathTest {
         compose.onNodeWithTag("heute_path_progress").assertExists()
         compose.onNodeWithTag("heute_path_streak").assertExists()
         compose.onNodeWithTag("heute_path_streak_rules").assertDoesNotExist()
-        compose.onNodeWithTag("heute_path_streak").performSemanticsAction(SemanticsActions.OnClick)
-        compose.mainClock.advanceTimeByFrame()
-        compose.waitForIdle()
+        compose.mainClock.autoAdvance = true
+        compose.onNodeWithTag("heute_path_streak").performScrollTo().performClick()
         compose.onNodeWithTag("heute_path_streak_rules").assertExists()
         compose.onNodeWithTag("heute_length_note").assertExists()
         compose.onNodeWithTag("heute_length_standard").assertIsSelected()
