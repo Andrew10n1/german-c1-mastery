@@ -75,6 +75,8 @@ import com.example.ui.ds.DaylightPhoto
 import com.example.ui.ds.InterDaylightFamily
 import com.example.ui.ds.PaletteB
 import com.example.ui.ds.daylightSerif
+import com.example.ui.ds.sonareGlow
+import androidx.compose.ui.text.style.Hyphens
 import kotlin.math.roundToInt
 
 /**
@@ -136,7 +138,7 @@ fun PersonalisationFlow(
     Box(modifier.fillMaxSize().background(b.BgBase).testTag("flow_root")) {
         AnimatedContent(
             targetState = stage,
-            transitionSpec = { fadeIn(tween(700)) togetherWith fadeOut(tween(700)) },
+            transitionSpec = { com.example.ui.ds.sonareStepFade() },
             label = "flow_stage"
         ) { s ->
             when (s) {
@@ -168,12 +170,13 @@ fun PersonalisationFlow(
         }
         // One progress line across all stages.
         Row(
-            Modifier.align(Alignment.TopCenter).fillMaxWidth().padding(horizontal = 24.dp, vertical = 20.dp),
+            Modifier.align(Alignment.TopCenter).fillMaxWidth().padding(horizontal = 24.dp, vertical = 20.dp)
+                .semantics { contentDescription = "Schritt ${stage + 1} von $STAGE_COUNT" }.testTag("flow_progress"),
             horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             repeat(STAGE_COUNT) { i ->
                 // Worker 3 (4 Dec 2026, UNCOMPILED): 5dp segments, the fill animates in, current stage is brightest.
-                val fill by androidx.compose.animation.core.animateFloatAsState(if (i <= stage) 1f else 0f, tween(500), label = "flow_seg")
+                val fill = com.example.ui.ds.rememberSonareFill(if (i <= stage) 1f else 0f, durationMs = 500)
                 Box(
                     Modifier
                         .weight(1f)
@@ -223,6 +226,7 @@ private fun FlowOpening(photo: Int, place: String, onStart: () -> Unit) {
                     translationX = (drift - 0.5f) * 36f
                 }
         )
+        Box(Modifier.fillMaxSize().sonareGlow(color = b.AccentViolet, alpha = 0.30f, centerX = 0.2f, centerY = 0.78f, radiusFraction = 0.7f))
         DaylightGrain(Modifier.fillMaxSize())
         if (place.isNotBlank()) {
             Text(
@@ -282,7 +286,7 @@ private fun MixLight(
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text("THEMEN GEWICHTEN", style = DaylightLabel, color = b.TextSecondary)
-                Text("Wie viel davon in deinem Tag?", style = daylightSerif(34.sp), color = b.TextPrimary)
+                Text("Wie viel davon in deinem Tag?", style = daylightSerif(34.sp).copy(hyphens = Hyphens.Auto), color = b.TextPrimary)
             }
             chosen.forEach { o ->
                 val w = (weights[o.id] ?: 50).coerceIn(0, 100)
@@ -290,8 +294,6 @@ private fun MixLight(
                 Column(
                     Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(20.dp))
-                        .background(Color.White.copy(alpha = 0.06f))
                         .padding(horizontal = 18.dp, vertical = 16.dp)
                         .semantics {
                             contentDescription = "${o.label}, ${weightWord(w)}"
@@ -396,7 +398,7 @@ private fun FlowReveal(photo: Int, fields: List<String>, lines: List<DayLine>, s
                     verticalAlignment = Alignment.Top
                 ) {
                     Text(l.time, style = DaylightLabel, color = b.AccentVioletLight, modifier = Modifier.width(56.dp).padding(top = 8.dp))
-                    Text(l.text, style = daylightSerif(24.sp), color = b.TextPrimary, modifier = Modifier.weight(1f))
+                    Text(l.text, style = daylightSerif(24.sp).copy(hyphens = Hyphens.Auto), color = b.TextPrimary, modifier = Modifier.weight(1f))
                     Text(l.kind.uppercase(), style = DaylightLabel, color = b.TextSecondary.copy(alpha = 0.8f), modifier = Modifier.padding(start = 8.dp, top = 8.dp))
                 }
                 Box(Modifier.fillMaxWidth().height(1.dp).background(b.TextPrimary.copy(alpha = 0.16f * a)))

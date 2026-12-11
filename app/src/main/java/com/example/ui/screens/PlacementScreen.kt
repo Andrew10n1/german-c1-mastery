@@ -397,7 +397,7 @@ internal fun PlacementQuestionContent(
         )
         Spacer(Modifier.height(12.dp))
         Box(Modifier.fillMaxWidth().height(5.dp).clip(RoundedCornerShape(3.dp)).background(Color.White.copy(alpha = 0.14f)).testTag("placement_progress")) {
-            Box(Modifier.fillMaxWidth(progress).fillMaxHeight().background(Brush.horizontalGradient(listOf(ac.glow, Color.White))))
+            Box(Modifier.fillMaxWidth(com.example.ui.ds.rememberSonareFill(progress, durationMs = 400)).fillMaxHeight().background(Brush.horizontalGradient(listOf(ac.glow, Color.White))))
         }
         Spacer(Modifier.height(26.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {

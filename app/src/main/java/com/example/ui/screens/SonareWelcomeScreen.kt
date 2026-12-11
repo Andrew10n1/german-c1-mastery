@@ -45,6 +45,10 @@ import com.example.ui.ds.DaylightPhoto
 import com.example.ui.ds.PaletteB
 import com.example.ui.ds.daylightHero
 import com.example.ui.ds.daylightSerif
+import com.example.ui.ds.sonareGlow
+import com.example.ui.ds.sonareSettle
+import androidx.compose.ui.text.style.Hyphens
+import androidx.compose.ui.text.style.LineBreak
 
 /** Daily-goal choices on the welcome card (minutes). Stored through the existing daily-goal mechanism. */
 internal val WELCOME_GOAL_OPTIONS = listOf(10, 20, 30)
@@ -97,6 +101,8 @@ fun SonareWelcomeScreen(
                 )
             )
         )
+        // Restrained violet bloom behind the wordmark: one soft light, no rings.
+        Box(Modifier.fillMaxSize().sonareGlow(color = PaletteB.AccentViolet, alpha = 0.34f, centerX = 0.28f, centerY = 0.52f, radiusFraction = 0.62f))
         BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
             val viewport = maxHeight
             Column(
@@ -108,7 +114,7 @@ fun SonareWelcomeScreen(
                 verticalArrangement = Arrangement.spacedBy(14.dp, Alignment.Bottom)
             ) {
                 Row(
-                    modifier = Modifier.editorialEnter(0),
+                    modifier = Modifier.sonareSettle(),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
@@ -119,7 +125,7 @@ fun SonareWelcomeScreen(
                     )
                     Text(
                         text = "sonare",
-                        style = daylightHero(56.sp),
+                        style = daylightHero(72.sp),
                         color = ivory
                     )
                 }
@@ -131,13 +137,13 @@ fun SonareWelcomeScreen(
                 )
                 Text(
                     text = "Eine Sprache.\nEine neue Welt.",
-                    style = daylightSerif(30.sp, italic = true),
+                    style = daylightSerif(34.sp, italic = true).copy(hyphens = Hyphens.Auto, lineBreak = LineBreak.Heading),
                     color = ivory,
                     modifier = Modifier.editorialEnter(1)
                 )
                 Text(
                     text = "Geschichten, Kultur, echte Stimmen. Deutsch, das du im Leben nutzt.",
-                    style = daylightSerif(18.sp, lineHeightEm = 1.25f),
+                    style = daylightSerif(18.sp, lineHeightEm = 1.25f).copy(hyphens = Hyphens.Auto),
                     color = ivory.copy(alpha = 0.8f),
                     modifier = Modifier.editorialEnter(2)
                 )
@@ -183,14 +189,9 @@ private fun WelcomeGoalCard(
     modifier: Modifier = Modifier
 ) {
     val ivory = DaylightColors.Ivory
-    val shape = RoundedCornerShape(16.dp)
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .clip(shape)
-            .background(PaletteB.BgBase.copy(alpha = 0.62f))
-            .border(1.dp, Color.White.copy(alpha = 0.12f), shape)
-            .padding(16.dp)
             .testTag("welcome_goal_card"),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
@@ -201,7 +202,7 @@ private fun WelcomeGoalCard(
         )
         Text(
             text = "Wie viele Minuten pro Tag?",
-            style = daylightSerif(22.sp),
+            style = daylightSerif(24.sp).copy(hyphens = Hyphens.Auto),
             color = ivory
         )
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
@@ -214,7 +215,7 @@ private fun WelcomeGoalCard(
                         .editorialPress(onClick = { onChoose(minutes) }, role = Role.RadioButton)
                         .semantics { selected = on }
                         .clip(chipShape)
-                        .background(if (on) PaletteB.AccentViolet.copy(alpha = 0.16f) else Color.White.copy(alpha = 0.06f))
+                        .background(if (on) PaletteB.AccentViolet.copy(alpha = 0.22f) else Color.White.copy(alpha = 0.06f))
                         .border(
                             1.dp,
                             if (on) PaletteB.AccentVioletLight else Color.White.copy(alpha = 0.14f),

@@ -75,7 +75,7 @@ fun PersonalisationStrip(mixLabel: String, modifier: Modifier = Modifier) {
                 if (weight != null) {
                     Box(Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(4.dp)).background(Color.White.copy(alpha = 0.12f))) {
                         Box(
-                            Modifier.fillMaxWidth(weight.coerceIn(0, 100) / 100f).fillMaxHeight()
+                            Modifier.fillMaxWidth(com.example.ui.ds.rememberSonareFill(weight.coerceIn(0, 100) / 100f, delayMs = i * 80)).fillMaxHeight()
                                 // 6 Dec 2026 (worker 3): flat fill, no gradient (reference spec).
                                 .background(acc.bright)
                         )
