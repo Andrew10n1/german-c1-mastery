@@ -4,11 +4,14 @@ import android.content.ContentValues
 import android.content.Intent
 import android.graphics.Bitmap
 import android.provider.MediaStore
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToIndex
@@ -46,6 +49,24 @@ class PrimaryNavigationDeviceTest {
 
     private fun back() = compose.activityRule.scenario.onActivity {
         it.onBackPressedDispatcher.onBackPressed()
+    }
+
+    @Test fun dailySessionOpensWithOneActionAndAnOptionalPlan() {
+        await("nav_session")
+        compose.waitUntil(30_000) { compose.onAllNodesWithText("Jetzt eintauchen", substring = true).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText("Jetzt eintauchen", substring = true).performClick()
+        await("session_cover_begin")
+        compose.onNodeWithTag("session_cover_hero").assertIsDisplayed()
+        compose.onNodeWithTag("session_cover_begin").assertIsDisplayed()
+        compose.onNodeWithTag("session_cover_why").assertDoesNotExist()
+        capture("session-cover")
+        compose.onNodeWithTag("session_cover_plan_toggle").performScrollTo().performClick()
+        compose.onNodeWithTag("session_cover_why").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("session_cover_begin").assertIsDisplayed()
+        capture("session-cover-plan")
+        compose.onNodeWithTag("session_cover_begin").performClick()
+        await("session_phase_indicator")
+        capture("session-first-step")
     }
 
     @Test fun dockSwitchesAndKeepsExploreSelectionAndChannelBackStack() {
