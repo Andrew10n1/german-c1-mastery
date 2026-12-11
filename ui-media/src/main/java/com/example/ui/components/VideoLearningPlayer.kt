@@ -793,7 +793,8 @@ private fun VideoStage(
                 state = state,
                 playheadMs = playheadMs,
                 playing = playing,
-                title = title,
+                // 11 Dec 2026: while the poster is the frame it carries the title as its cover line.
+                title = if (playing) title else "",
                 // 11 Dec 2026: the poster carries its own credit while it is the frame, so the
                 // overlay credit shows only once playback has taken over (no doubled "Foto:" line).
                 sourceLine = if (playing) posterCredit ?: posterHero?.credit else null,
@@ -856,9 +857,18 @@ private fun VideoPosterFrame(
                 )
         )
         Column(
-            modifier = Modifier.align(Alignment.BottomStart).padding(14.dp),
-            verticalArrangement = Arrangement.spacedBy(2.dp)
+            modifier = Modifier.align(Alignment.BottomStart).padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
+            Text(
+                text = title,
+                style = daylightSerif(30.sp),
+                color = DaylightColors.Ivory,
+                maxLines = 3,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.testTag("video_poster_title")
+            )
+            Spacer(Modifier.height(6.dp))
             Text(
                 "THEMENBILD",
                 style = DaylightLabel,
