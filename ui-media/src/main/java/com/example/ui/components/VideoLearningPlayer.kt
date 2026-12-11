@@ -326,20 +326,26 @@ fun VideoLearningPlayer(
     }
 
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
-        FlowRow(
-            modifier = Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = DsSpace.md),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp)
+        // 11 Dec 2026: source and transcript status are one quiet line under the title, not two pills
+        // competing with the picture. Each status stays its own text node; same words, same flags.
+        val statusItems = listOfNotNull(
+            if (showSourcePill) when (decision.mode) {
+                VideoSourcePolicy.PlaybackMode.NATIVE_DIRECT -> "Native Wiedergabe"
+                VideoSourcePolicy.PlaybackMode.PUBLISHER_EMBED -> "Player beim Anbieter"
+                VideoSourcePolicy.PlaybackMode.EXTERNAL_FALLBACK -> "Externe Quelle"
+            } else null,
+            captionLabel
+        )
+        if (statusItems.isNotEmpty()) Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .statusBarsPadding()
+                .padding(horizontal = DsSpace.md)
+                .testTag("video_status_line"),
+            verticalArrangement = Arrangement.spacedBy(2.dp)
         ) {
-            if (showSourcePill) DsPill(
-                text = when (decision.mode) {
-                    VideoSourcePolicy.PlaybackMode.NATIVE_DIRECT -> "Native Wiedergabe"
-                    VideoSourcePolicy.PlaybackMode.PUBLISHER_EMBED -> "Player beim Anbieter"
-                    VideoSourcePolicy.PlaybackMode.EXTERNAL_FALLBACK -> "Externe Quelle"
-                },
-                mood = DsMood.SECONDARY
-            )
-            captionLabel?.let { DsPill(text = it, mood = DsMood.NEUTRAL) }
+            // One status per line: each reads in full on a narrow phone, with no stranded separators.
+            statusItems.forEach { item -> Text(text = item, style = DaylightLabel, color = palette.textSecondary) }
         }
 
         when {
@@ -787,8 +793,11 @@ private fun VideoStage(
                 state = state,
                 playheadMs = playheadMs,
                 playing = playing,
-                title = title,
-                sourceLine = posterCredit ?: posterHero?.credit,
+                // 11 Dec 2026: while the poster is the frame it carries the title as its cover line.
+                title = if (playing) title else "",
+                // 11 Dec 2026: the poster carries its own credit while it is the frame, so the
+                // overlay credit shows only once playback has taken over (no doubled "Foto:" line).
+                sourceLine = if (playing) posterCredit ?: posterHero?.credit else null,
                 onSeek = onSeek,
                 onTogglePlay = onTogglePlay,
                 onCycleSpeed = onCycleSpeed,
@@ -848,9 +857,18 @@ private fun VideoPosterFrame(
                 )
         )
         Column(
-            modifier = Modifier.align(Alignment.BottomStart).padding(14.dp),
-            verticalArrangement = Arrangement.spacedBy(2.dp)
+            modifier = Modifier.align(Alignment.BottomStart).padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
+            Text(
+                text = title,
+                style = daylightSerif(30.sp),
+                color = DaylightColors.Ivory,
+                maxLines = 3,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.testTag("video_poster_title")
+            )
+            Spacer(Modifier.height(6.dp))
             Text(
                 "THEMENBILD",
                 style = DaylightLabel,

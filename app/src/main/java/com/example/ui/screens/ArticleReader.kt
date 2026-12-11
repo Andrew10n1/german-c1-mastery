@@ -25,11 +25,13 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -304,11 +306,12 @@ private fun ArticleReaderHeader(
     val nightPalette = daylightNightPalette(palette)
     DaylightNightScope {
 
+                // 11 Dec 2026: a solid reading bar, not a floating glass panel. The text scrolls under a
+                // plain edge, so the actions and the progress line read as one quiet top bar.
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = DsSpace.screenX)
-                        .daylightGlassSurface(28.dp)
+                        .background(com.example.ui.ds.PaletteB.BgBase)
                         .padding(vertical = DsSpace.sm),
                     verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
                 ) {
@@ -427,27 +430,64 @@ private fun ArticleReaderBody(
     val accent = palette.accentFor(DsMood.PRIMARY)
     when (state) {
                         is ArticleReaderUiState.Loading -> {
-                            DsStateView(
-                                kind = DsStateKind.EMPTY,
-                                title = "Artikel wird geladen …",
-                                body = state.resource.title,
-                                modifier = Modifier.testTag("article_loading_state")
-                            )
-                        }
-                        is ArticleReaderUiState.Failed -> {
-                            // 6 Dec 2026 (worker 2, owner audit): the Failed state buried
-                            // the way out under the web view and two ghost buttons. It now
-                            // states plainly what is available — the source's own summary,
-                            // never copied article text (licensing) — and leads with one
-                            // full-width primary action; retry is a quiet tertiary under it.
+                            // 11 Dec 2026: a calm loading composition in the reader's own type, not a
+                            // generic state card. Same copy, same tag.
                             Column(
-                                modifier = Modifier.testTag("article_failed_state"),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(top = DsSpace.xl)
+                                    .testTag("article_loading_state"),
+                                horizontalAlignment = Alignment.CenterHorizontally,
                                 verticalArrangement = Arrangement.spacedBy(DsSpace.md)
                             ) {
+                                CircularProgressIndicator(
+                                    modifier = Modifier.size(28.dp),
+                                    color = accent,
+                                    strokeWidth = 2.dp
+                                )
+                                Text(
+                                    text = state.resource.title,
+                                    style = titleStyle,
+                                    color = palette.textPrimary,
+                                    textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                                )
+                                Text(
+                                    text = "Artikel wird geladen …",
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = palette.textSecondary
+                                )
+                            }
+                        }
+                        is ArticleReaderUiState.Failed -> {
+                            // 11 Dec 2026: calm illustrated retry layout. A quiet format glyph in a soft
+                            // disc, the honest preview, then one primary action: retry when it can run,
+                            // otherwise the original page. Same copy and tags as before.
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .testTag("article_failed_state"),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.spacedBy(DsSpace.md)
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .padding(top = DsSpace.lg)
+                                        .size(76.dp)
+                                        .clip(androidx.compose.foundation.shape.CircleShape)
+                                        .background(com.example.ui.ds.PaletteB.AccentVioletLight.copy(alpha = 0.14f)),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    com.example.ui.components.ThemeIcon(
+                                        icon = iconForFormat(state.resource.format),
+                                        size = 30.dp,
+                                        tint = com.example.ui.ds.PaletteB.AccentVioletLight
+                                    )
+                                }
                                 Text(
                                     text = "Nicht als Volltext verfügbar",
                                     style = titleStyle,
-                                    color = palette.textPrimary
+                                    color = palette.textPrimary,
+                                    textAlign = androidx.compose.ui.text.style.TextAlign.Center
                                 )
                                 if (state.resource.summaryDe.isNotBlank()) {
                                     Text(
@@ -458,28 +498,37 @@ private fun ArticleReaderBody(
                                     Text(
                                         text = state.resource.summaryDe,
                                         style = bodyStyle,
-                                        color = palette.textPrimary
+                                        color = palette.textPrimary,
+                                        textAlign = androidx.compose.ui.text.style.TextAlign.Center
                                     )
                                 } else {
                                     Text(
                                         text = "Die Quelle erlaubt keinen Abruf in der App.",
                                         style = MaterialTheme.typography.bodyMedium,
-                                        color = palette.textSecondary
+                                        color = palette.textSecondary,
+                                        textAlign = androidx.compose.ui.text.style.TextAlign.Center
                                     )
                                 }
-                                com.example.ui.ds.AppButton(
-                                    text = "Original öffnen",
-                                    onClick = { onOpenOriginal(state.resource.url) },
-                                    style = com.example.ui.ds.AppButtonStyle.Primary,
-                                    tag = "article_failed_open_original_btn"
-                                )
+                                Spacer(Modifier.height(DsSpace.sm))
                                 if (onRetry != null) {
                                     com.example.ui.ds.AppButton(
                                         text = "Erneut versuchen",
                                         onClick = onRetry,
-                                        style = com.example.ui.ds.AppButtonStyle.Tertiary,
-                                        tag = "article_retry_btn",
-                                        fullWidth = false
+                                        style = com.example.ui.ds.AppButtonStyle.Primary,
+                                        tag = "article_retry_btn"
+                                    )
+                                    com.example.ui.ds.AppButton(
+                                        text = "Original öffnen",
+                                        onClick = { onOpenOriginal(state.resource.url) },
+                                        style = com.example.ui.ds.AppButtonStyle.Secondary,
+                                        tag = "article_failed_open_original_btn"
+                                    )
+                                } else {
+                                    com.example.ui.ds.AppButton(
+                                        text = "Original öffnen",
+                                        onClick = { onOpenOriginal(state.resource.url) },
+                                        style = com.example.ui.ds.AppButtonStyle.Primary,
+                                        tag = "article_failed_open_original_btn"
                                     )
                                 }
                                 // 30 Nov 2026: blocked sources still open inside the app.

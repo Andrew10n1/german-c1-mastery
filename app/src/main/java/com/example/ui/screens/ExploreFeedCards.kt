@@ -198,40 +198,54 @@ internal fun ExploreFeedCard(
                     text = trust,
                     style = DaylightLabel,
                     color = SbeColors.TextTertiary,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
             }
         }
-        // Save / complete live behind a long-press (no buttons on the card, per mockup).
-        if (menuOpen) {
-            com.example.ui.ds.ImmersiveModalSheet(
-                title = resource.title,
-                onDismiss = { menuOpen = false },
-                tag = "explore_card_menu_${resource.id}"
-            ) {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        FeedCardMenu(resource, saved, completed, onToggleSave, onToggleCompleted, menuOpen) { menuOpen = false }
+    }
+}
+
+/** Long-press menu shared by feed cards and story rows: save, complete, credit. */
+@Composable
+private fun FeedCardMenu(
+    resource: GermanLearningResource,
+    saved: Boolean,
+    completed: Boolean,
+    onToggleSave: () -> Unit,
+    onToggleCompleted: (() -> Unit)?,
+    open: Boolean,
+    onDismiss: () -> Unit
+) {
+    // Save / complete live behind a long-press (no buttons on the card, per mockup).
+    if (open) {
+        com.example.ui.ds.ImmersiveModalSheet(
+            title = resource.title,
+            onDismiss = onDismiss,
+            tag = "explore_card_menu_${resource.id}"
+        ) {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                com.example.ui.ds.ImmersiveMenuRow(
+                    label = if (saved) "Nicht mehr merken" else "Für später merken",
+                    onClick = { onDismiss(); onToggleSave() },
+                    tag = "explore_card_save_${resource.id}"
+                )
+                if (onToggleCompleted != null) {
                     com.example.ui.ds.ImmersiveMenuRow(
-                        label = if (saved) "Nicht mehr merken" else "Für später merken",
-                        onClick = { menuOpen = false; onToggleSave() },
-                        tag = "explore_card_save_${resource.id}"
+                        label = if (completed) "Erledigt-Markierung entfernen" else "Als abgeschlossen markieren",
+                        onClick = { onDismiss(); onToggleCompleted() },
+                        tag = "explore_card_complete_${resource.id}"
                     )
-                    if (onToggleCompleted != null) {
-                        com.example.ui.ds.ImmersiveMenuRow(
-                            label = if (completed) "Erledigt-Markierung entfernen" else "Als abgeschlossen markieren",
-                            onClick = { menuOpen = false; onToggleCompleted() },
-                            tag = "explore_card_complete_${resource.id}"
-                        )
-                    }
-                    val credit = resource.imageCreditDe
-                    // 3 Dec 2026 (Instinct, lane I): the menu credits the photo actually on show.
-                    if (!credit.isNullOrBlank()) {
-                        com.example.ui.ds.ImmersiveMenuRow(
-                            label = "Bild: $credit",
-                            onClick = { menuOpen = false },
-                            tag = "explore_card_credit_${resource.id}"
-                        )
-                    }
+                }
+                val credit = resource.imageCreditDe
+                // 3 Dec 2026 (Instinct, lane I): the menu credits the photo actually on show.
+                if (!credit.isNullOrBlank()) {
+                    com.example.ui.ds.ImmersiveMenuRow(
+                        label = "Bild: $credit",
+                        onClick = onDismiss,
+                        tag = "explore_card_credit_${resource.id}"
+                    )
                 }
             }
         }
@@ -239,65 +253,65 @@ internal fun ExploreFeedCard(
 }
 
 private fun feedCardFormatLabel(format: GermanResourceFormat): String = when (format) {
-    GermanResourceFormat.VIDEO -> "Video"
-    GermanResourceFormat.PODCAST -> "Podcast"
-    GermanResourceFormat.VISUAL_MAGAZINE -> "Magazin"
-    else -> "Artikel"
+GermanResourceFormat.VIDEO -> "Video"
+GermanResourceFormat.PODCAST -> "Podcast"
+GermanResourceFormat.VISUAL_MAGAZINE -> "Magazin"
+else -> "Artikel"
 }
 
 /** QUELLE · FORMAT · real length: "DW · ARTIKEL · 6 MIN LESEN", "ZDF · VIDEO · 4:20". The publisher is the
  *  resource's own sourceName; a length is shown only when the resource carries one (durationSeconds /
  *  wordCount); never estimated from the summary. */
 internal fun feedCardKicker(resource: GermanLearningResource): String {
-    val label = feedCardFormatLabel(resource.format)
-    val seconds = resource.durationSeconds?.takeIf { it > 0 }
-    val words = resource.wordCount?.takeIf { it > 0 }
-    val length = when (resource.format) {
-        GermanResourceFormat.VIDEO -> seconds?.let { "%d:%02d".format(it / 60, it % 60) }
-        GermanResourceFormat.PODCAST -> seconds?.let { "${maxOf(1, (it + 30) / 60)} Min" }
-        else -> words?.let { "${maxOf(1, (it + 199) / 200)} Min Lesen" }
-    }
-    val source = resource.sourceName.takeIf { it.isNotBlank() }
-    return listOfNotNull(source, label, length).joinToString(" · ").uppercase()
+val label = feedCardFormatLabel(resource.format)
+val seconds = resource.durationSeconds?.takeIf { it > 0 }
+val words = resource.wordCount?.takeIf { it > 0 }
+val length = when (resource.format) {
+    GermanResourceFormat.VIDEO -> seconds?.let { "%d:%02d".format(it / 60, it % 60) }
+    GermanResourceFormat.PODCAST -> seconds?.let { "${maxOf(1, (it + 30) / 60)} Min" }
+    else -> words?.let { "${maxOf(1, (it + 199) / 200)} Min Lesen" }
+}
+val source = resource.sourceName.takeIf { it.isNotBlank() }
+return listOfNotNull(source, label, length).joinToString(" · ").uppercase()
 }
 
 /** "IN DER APP · ÖFFENTLICH-RECHTLICH · GEPRÜFT": render-time class leads, then the trust line. */
 internal fun feedCardTrust(resource: GermanLearningResource): String {
-    val classLabel = exploreClassLabelDe(exploreResourceClass(resource)).uppercase()
-    val trust = exploreTrustLine(resource).uppercase()
-    return listOf(classLabel, trust).filter { it.isNotBlank() }.joinToString(" · ")
+val classLabel = exploreClassLabelDe(exploreResourceClass(resource)).uppercase()
+val trust = exploreTrustLine(resource).uppercase()
+return listOf(classLabel, trust).filter { it.isNotBlank() }.joinToString(" · ")
 }
 
 /** Glass type badge, top-left of every feed card (mockup: icon + word on dark glass). */
 @Composable
 private fun FeedCardBadge(format: GermanResourceFormat) {
-    val label = when (format) {
-        GermanResourceFormat.VIDEO -> "Video"
-        GermanResourceFormat.PODCAST -> "Podcast"
-        GermanResourceFormat.VISUAL_MAGAZINE -> "Magazin"
-        else -> "Artikel"
-    }
-    Row(
-        modifier = Modifier
-            .height(26.dp)
-            .clip(RoundedCornerShape(13.dp))
-            .background(SbeColors.Canvas.copy(alpha = 0.80f))
-            .padding(horizontal = 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp)
-    ) {
-        ThemeIcon(icon = iconForFormat(format), size = 14.dp, tint = DaylightColors.Ivory)
-        Text(
-            text = label,
-            style = MaterialTheme.typography.labelMedium.copy(
-                fontFamily = InterDaylightFamily,
-                fontWeight = FontWeight.SemiBold,
-                fontSize = 13.sp
-            ),
-            color = DaylightColors.Ivory,
-            maxLines = 1
-        )
-    }
+val label = when (format) {
+    GermanResourceFormat.VIDEO -> "Video"
+    GermanResourceFormat.PODCAST -> "Podcast"
+    GermanResourceFormat.VISUAL_MAGAZINE -> "Magazin"
+    else -> "Artikel"
+}
+Row(
+    modifier = Modifier
+        .height(26.dp)
+        .clip(RoundedCornerShape(13.dp))
+        .background(SbeColors.Canvas.copy(alpha = 0.80f))
+        .padding(horizontal = 12.dp),
+    verticalAlignment = Alignment.CenterVertically,
+    horizontalArrangement = Arrangement.spacedBy(6.dp)
+) {
+    ThemeIcon(icon = iconForFormat(format), size = 14.dp, tint = DaylightColors.Ivory)
+    Text(
+        text = label,
+        style = MaterialTheme.typography.labelMedium.copy(
+            fontFamily = InterDaylightFamily,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 13.sp
+        ),
+        color = DaylightColors.Ivory,
+        maxLines = 1
+    )
+}
 }
 
 /**
@@ -308,54 +322,54 @@ private fun FeedCardBadge(format: GermanResourceFormat) {
  */
 @Composable
 private fun FeedCardPhoto(
-    resource: GermanLearningResource,
-    modifier: Modifier = Modifier,
-    fallbackCredit: String? = null,
-    fallback: @Composable () -> Unit
+resource: GermanLearningResource,
+modifier: Modifier = Modifier,
+fallbackCredit: String? = null,
+fallback: @Composable () -> Unit
 ) {
-    val imageUrl = resource.imageUrl
-    if (imageUrl.isNullOrBlank()) { // original image first even without a credit string (3 Dec 2026, Instinct)
-        Box(modifier = modifier) {
-            fallback()
-            FeedCardFallbackCredit(fallbackCredit)
-        }
-        return
-    }
-    var imageFailed by remember(imageUrl) { mutableStateOf(false) }
-    var imageLoaded by remember(imageUrl) { mutableStateOf(false) }
-    if (imageFailed) {
-        Box(modifier = modifier) {
-            fallback()
-            FeedCardFallbackCredit(fallbackCredit)
-        }
-        return
-    }
+val imageUrl = resource.imageUrl
+if (imageUrl.isNullOrBlank()) { // original image first even without a credit string (3 Dec 2026, Instinct)
     Box(modifier = modifier) {
-        if (!imageLoaded) fallback()
-        coil.compose.AsyncImage(
-            model = coil.request.ImageRequest.Builder(LocalContext.current)
-                .data(imageUrl)
-                .memoryCacheKey(imageUrl)
-                .memoryCachePolicy(coil.request.CachePolicy.ENABLED)
-                .diskCachePolicy(coil.request.CachePolicy.ENABLED)
-                .build(),
-            contentDescription = resource.title,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier
-                .fillMaxSize()
-                .testTag(if (imageLoaded) "topic_image_loaded" else "topic_image"),
-            onSuccess = { success ->
-                val drawable = success.result.drawable
-                if (drawable.intrinsicWidth > 0 && drawable.intrinsicHeight > 0) {
-                    imageLoaded = true
-                } else {
-                    imageFailed = true
-                }
-            },
-            onError = { imageFailed = true }
-        )
-        if (!imageLoaded) FeedCardFallbackCredit(fallbackCredit)
+        fallback()
+        FeedCardFallbackCredit(fallbackCredit)
     }
+    return
+}
+var imageFailed by remember(imageUrl) { mutableStateOf(false) }
+var imageLoaded by remember(imageUrl) { mutableStateOf(false) }
+if (imageFailed) {
+    Box(modifier = modifier) {
+        fallback()
+        FeedCardFallbackCredit(fallbackCredit)
+    }
+    return
+}
+Box(modifier = modifier) {
+    if (!imageLoaded) fallback()
+    coil.compose.AsyncImage(
+        model = coil.request.ImageRequest.Builder(LocalContext.current)
+            .data(imageUrl)
+            .memoryCacheKey(imageUrl)
+            .memoryCachePolicy(coil.request.CachePolicy.ENABLED)
+            .diskCachePolicy(coil.request.CachePolicy.ENABLED)
+            .build(),
+        contentDescription = resource.title,
+        contentScale = ContentScale.Crop,
+        modifier = Modifier
+            .fillMaxSize()
+            .testTag(if (imageLoaded) "topic_image_loaded" else "topic_image"),
+        onSuccess = { success ->
+            val drawable = success.result.drawable
+            if (drawable.intrinsicWidth > 0 && drawable.intrinsicHeight > 0) {
+                imageLoaded = true
+            } else {
+                imageFailed = true
+            }
+        },
+        onError = { imageFailed = true }
+    )
+    if (!imageLoaded) FeedCardFallbackCredit(fallbackCredit)
+}
 }
 
 /**
@@ -366,16 +380,16 @@ private fun FeedCardPhoto(
  */
 @Composable
 private fun androidx.compose.foundation.layout.BoxScope.FeedCardFallbackCredit(credit: String?) {
-    if (credit.isNullOrBlank()) return
-    Text(
-        text = credit,
-        style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 12.sp),
-        color = DaylightColors.Ivory.copy(alpha = 0.75f),
-        maxLines = 1,
-        modifier = Modifier
-            .align(Alignment.BottomEnd)
-            .padding(end = 12.dp, bottom = 10.dp)
-    )
+if (credit.isNullOrBlank()) return
+Text(
+    text = credit,
+    style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 12.sp),
+    color = DaylightColors.Ivory.copy(alpha = 0.75f),
+    maxLines = 1,
+    modifier = Modifier
+        .align(Alignment.BottomEnd)
+        .padding(end = 12.dp, bottom = 10.dp)
+)
 }
 
 /**
@@ -385,44 +399,124 @@ private fun androidx.compose.foundation.layout.BoxScope.FeedCardFallbackCredit(c
  */
 @Composable
 private fun PodcastField(resource: GermanLearningResource, modifier: Modifier = Modifier) {
-    val seed = resource.id.hashCode()
-    Box(
-        modifier = modifier.background(
-            Brush.verticalGradient(
-                0f to Color(0xFF0F1426),
-                0.5f to Color(0xFF2A2468),
-                1f to Color(0xFF0B1020)
-            )
+val seed = resource.id.hashCode()
+Box(
+    modifier = modifier.background(
+        Brush.verticalGradient(
+            0f to Color(0xFF0F1426),
+            0.5f to Color(0xFF2A2468),
+            1f to Color(0xFF0B1020)
         )
-    ) {
-        // Thin contour lines, ~15% alpha.
-        androidx.compose.foundation.Canvas(Modifier.matchParentSize()) {
-            for (i in 0 until 7) {
-                val y = size.height * (0.12f + i * 0.13f)
-                val path = androidx.compose.ui.graphics.Path().apply {
-                    moveTo(0f, y)
-                    cubicTo(size.width * 0.3f, y - 28f - i * 3f, size.width * 0.65f, y + 34f, size.width, y - 10f)
-                }
-                drawPath(path, Color.White.copy(alpha = 0.15f), style = androidx.compose.ui.graphics.drawscope.Stroke(width = 1.dp.toPx()))
+    )
+) {
+    // Thin contour lines, ~15% alpha.
+    androidx.compose.foundation.Canvas(Modifier.matchParentSize()) {
+        for (i in 0 until 7) {
+            val y = size.height * (0.12f + i * 0.13f)
+            val path = androidx.compose.ui.graphics.Path().apply {
+                moveTo(0f, y)
+                cubicTo(size.width * 0.3f, y - 28f - i * 3f, size.width * 0.65f, y + 34f, size.width, y - 10f)
             }
+            drawPath(path, Color.White.copy(alpha = 0.15f), style = androidx.compose.ui.graphics.drawscope.Stroke(width = 1.dp.toPx()))
         }
-        // 30 bars, 2.7dp wide, 4.8dp pitch (144dp), max 59dp tall, centred at ~59% down.
-        androidx.compose.foundation.Canvas(Modifier.matchParentSize()) {
-            val pitch = 4.8.dp.toPx()
-            val barW = 2.7.dp.toPx()
-            val maxH = 52.dp.toPx()
-            val startX = (size.width - 30 * pitch) / 2f + (pitch - barW) / 2f
-            val cy = size.height * 0.55f
-            for (index in 0 until 30) {
-                val fraction = 0.2f + 0.8f * abs(sin(index * 0.9f + seed * 0.013f))
-                val h = maxH * fraction
-                drawRoundRect(
-                    color = Color(0xFFC9C2FF).copy(alpha = 0.9f),
-                    topLeft = androidx.compose.ui.geometry.Offset(startX + index * pitch, cy - h / 2f),
-                    size = androidx.compose.ui.geometry.Size(barW, h),
-                    cornerRadius = androidx.compose.ui.geometry.CornerRadius(barW / 2f)
+    }
+    // 30 bars, 2.7dp wide, 4.8dp pitch (144dp), max 59dp tall, centred at ~59% down.
+    androidx.compose.foundation.Canvas(Modifier.matchParentSize()) {
+        val pitch = 4.8.dp.toPx()
+        val barW = 2.7.dp.toPx()
+        val maxH = 52.dp.toPx()
+        val startX = (size.width - 30 * pitch) / 2f + (pitch - barW) / 2f
+        val cy = size.height * 0.55f
+        for (index in 0 until 30) {
+            val fraction = 0.2f + 0.8f * abs(sin(index * 0.9f + seed * 0.013f))
+            val h = maxH * fraction
+            drawRoundRect(
+                color = Color(0xFFC9C2FF).copy(alpha = 0.9f),
+                topLeft = androidx.compose.ui.geometry.Offset(startX + index * pitch, cy - h / 2f),
+                size = androidx.compose.ui.geometry.Size(barW, h),
+                cornerRadius = androidx.compose.ui.geometry.CornerRadius(barW / 2f)
+            )
+        }
+    }
+}
+}
+
+/**
+ * Stream story as an editorial row (11 Dec 2026): a small credited photograph beside the kicker, serif title
+ * and trust line, on the page with a hairline below. No box, no scrim: the whole row is the single action;
+ * save and complete stay in the long-press menu.
+ */
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
+@Composable
+internal fun ExploreStoryRow(
+    resource: GermanLearningResource,
+    saved: Boolean,
+    onOpen: () -> Unit,
+    onToggleSave: () -> Unit,
+    modifier: Modifier = Modifier,
+    completed: Boolean = false,
+    onToggleCompleted: (() -> Unit)? = null
+) {
+    var menuOpen by remember { mutableStateOf(false) }
+    val formatName = feedCardFormatLabel(resource.format)
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .testTag("explore_card_${resource.id}")
+            .combinedClickable(
+                role = Role.Button,
+                onClick = onOpen,
+                onLongClick = { menuOpen = true },
+                onLongClickLabel = "Merken oder als erledigt markieren"
+            )
+            .semantics { contentDescription = "${resource.title}, $formatName" }
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(vertical = 14.dp),
+            horizontalArrangement = Arrangement.spacedBy(14.dp),
+            verticalAlignment = Alignment.Top
+        ) {
+            FeedCardPhoto(
+                resource = resource,
+                modifier = Modifier.size(96.dp).clip(RoundedCornerShape(12.dp))
+            ) {
+                when {
+                    resource.format == GermanResourceFormat.PODCAST -> PodcastField(resource, Modifier.fillMaxSize())
+                    else -> Box(
+                        Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0xFF1B1840), Color(0xFF0F1426)))),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        // No photograph for this story: the format glyph stands in, never an invented picture.
+                        ThemeIcon(icon = iconForFormat(resource.format), size = 28.dp, tint = DaylightColors.Ivory.copy(alpha = 0.7f))
+                    }
+                }
+            }
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(
+                    text = feedCardKicker(resource),
+                    style = DaylightLabel,
+                    color = SbeColors.AccentText,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(
+                    text = resource.title,
+                    style = daylightSerif(20.sp),
+                    color = SbeColors.TextPrimary,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+                val trust = feedCardTrust(resource)
+                if (trust.isNotBlank()) Text(
+                    text = trust,
+                    style = DaylightLabel,
+                    color = SbeColors.TextTertiary,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
                 )
             }
         }
+        Box(Modifier.fillMaxWidth().height(1.dp).background(SbeColors.Hairline))
     }
+    FeedCardMenu(resource, saved, completed, onToggleSave, onToggleCompleted, menuOpen) { menuOpen = false }
 }
