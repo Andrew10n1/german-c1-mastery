@@ -344,9 +344,13 @@ fun SessionPlayerScreen(
         etaMinutes = session.etaMinutes,
         modifier = modifier,
         onExit = {
-            stopAudio()
-            com.example.ui.sound.FocusStageSoundManager.stopAmbience()
-            onExitToHome()
+            if (session.isStintCompleted) {
+                stopAudio()
+                com.example.ui.sound.FocusStageSoundManager.stopAmbience()
+                onExitToHome()
+            } else {
+                confirmExit = true
+            }
         },
         // While the cover is up the header stays hidden, so the cover is the
         // first screen with no dashboard chrome above it.

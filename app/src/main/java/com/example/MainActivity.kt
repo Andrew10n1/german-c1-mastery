@@ -1441,6 +1441,9 @@ fun GermanC1AppRoot(
 
                     composable(
                         route = ROUTE_SESSION,
+                        // Session is a full-screen destination, not another dock tab.
+                        enterTransition = { slideInVertically(tween(320)) { fullHeight -> fullHeight } },
+                        popExitTransition = { slideOutVertically(tween(270)) { fullHeight -> fullHeight } },
                         arguments = listOf(
                             navArgument("startIndex") {
                                 type = NavType.IntType
@@ -1566,11 +1569,7 @@ fun GermanC1AppRoot(
                                 navController.popBackStack()
                                 openSubScreen(ROUTE_PROFILE)
                             },
-                            onExitToHome = {
-                                if (!navController.popBackStack(ROUTE_HUB, inclusive = false)) {
-                                    navigateTop(ROUTE_HUB)
-                                }
-                            },
+                            onExitToHome = { popOrGoHome() },
                             onOpenLessonArticle = viewModel::openLessonArticle
                         )
                         // Native article reader overlay for lesson-anchored reading beats
@@ -1663,7 +1662,7 @@ fun GermanC1AppRoot(
                             onBack = { popOrGoHome() },
                             onStartCurrentUnit = {
                                 viewModel.startSessionWithDuration(state.dailyGoalMinutes) {
-                                    openSubScreen("session?startIndex=0")
+                                    navController.navigate("session?startIndex=0") { launchSingleTop = true }
                                 }
                             },
                             unitImageUrls = mapOf(
