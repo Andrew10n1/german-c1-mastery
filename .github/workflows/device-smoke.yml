@@ -91,7 +91,7 @@ jobs:
             # (3 Dec 2026, run 47087933504: tests passed, step failed on this block).
             # Capture logcat first (one line), then let the gradle line's exit code decide.
             adb logcat -d > emulator-shots/logcat_tail.txt 2>&1 || true
-            ./gradlew :app:connectedDebugAndroidTest -PallAbis=true -Pandroid.testInstrumentationRunnerArguments.class=com.example.PodcastPlaybackProbeTest,com.example.GeneratedAudioCacheProbeTest,com.example.WeaknessReviewRouteInstrumentedTest,com.example.WeaknessReviewUiRouteTest,com.example.AnkiApkgImportDeviceTest,com.example.PodcastDownloadCardDeviceTest,com.example.SonareQueueDeviceTest,com.example.PrimaryNavigationDeviceTest --no-daemon --stacktrace
+            ./gradlew :app:connectedDebugAndroidTest -PallAbis=true -Pandroid.testInstrumentationRunnerArguments.class=com.example.PodcastPlaybackProbeTest,com.example.GeneratedAudioCacheProbeTest,com.example.WeaknessReviewRouteInstrumentedTest,com.example.WeaknessReviewUiRouteTest,com.example.AnkiApkgImportDeviceTest,com.example.PodcastDownloadCardDeviceTest,com.example.SonareQueueDeviceTest,com.example.PrimaryNavigationDeviceTest --no-daemon --stacktrace || (mkdir -p emulator-shots/queue; adb pull /sdcard/Download/sonare-queue-evidence/. emulator-shots/queue/; exit 1)
             mkdir -p emulator-shots/queue
             for name in retention-95 placement-skills watch-controls transcript-exercise fatigue-suggestion explore-video-sources heute-compact-path heute-reasons; do adb pull "/sdcard/Download/sonare-queue-evidence/$name.png" "emulator-shots/queue/$name.png" || exit 1; done
             adb pull /sdcard/Download/sonare-queue-evidence/debrief-feedback.png emulator-shots/queue/debrief-feedback.png

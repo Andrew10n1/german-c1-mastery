@@ -79,7 +79,15 @@ class PrimaryNavigationDeviceTest {
         // task here leaves ActivityScenario closing the wrong Android instance.
         val instrumentation = InstrumentationRegistry.getInstrumentation()
         fun deliver(intent: Intent) = compose.activityRule.scenario.onActivity { activity ->
-            instrumentation.callActivityOnNewIntent(activity, intent)
+            // ActivityScenario matches lifecycle callbacks against its launch intent.
+            // MainActivity stores the delivered intent; restore the test's launch
+            // intent after the synchronous handoff to its pending flows.
+            val launchIntent = activity.intent
+            try {
+                instrumentation.callActivityOnNewIntent(activity, intent)
+            } finally {
+                activity.intent = launchIntent
+            }
         }
         deliver(Intent().apply {
             action = NavRoutes.ACTION_OPEN_REVIEWS
