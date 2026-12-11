@@ -151,4 +151,21 @@ class SessionLengthPlannerTest {
         assertEquals(SessionLength.STANDARD, SessionLength.fromId(null))
         assertEquals("5 Min", SessionLength.QUICK.labelDe)
     }
+
+    @Test
+    fun durationAppliesOnlyToStandardAndIsClamped() {
+        assertEquals(25, SessionLengthPlanner.durationToApply(SessionLength.STANDARD, 25))
+        assertEquals(60, SessionLengthPlanner.durationToApply(SessionLength.STANDARD, 90))
+        assertEquals(5, SessionLengthPlanner.durationToApply(SessionLength.STANDARD, 1))
+        assertEquals(null, SessionLengthPlanner.durationToApply(SessionLength.QUICK, 25))
+        assertEquals(null, SessionLengthPlanner.durationToApply(SessionLength.LONG, 25))
+    }
+
+    @Test
+    fun seedFollowsStoredGoalNotPlanTotal() {
+        val options = listOf(15, 25, 35, 45, 60)
+        assertEquals(25, SessionLengthPlanner.seedDuration(options, goalMinutes = 25, fallbackMinutes = 19))
+        assertEquals(15, SessionLengthPlanner.seedDuration(options, goalMinutes = 20, fallbackMinutes = 60))
+        assertEquals(45, SessionLengthPlanner.seedDuration(options, goalMinutes = 0, fallbackMinutes = 45))
+    }
 }

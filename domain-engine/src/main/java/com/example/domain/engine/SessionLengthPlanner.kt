@@ -59,6 +59,16 @@ object SessionLengthPlanner {
         }
     }
 
+    /** Heute's "Dauer" chip is the daily goal and applies only to STANDARD; 5 Min / Lang must not rewrite it. */
+    fun durationToApply(length: SessionLength, selectedMinutes: Int): Int? =
+        if (length == SessionLength.STANDARD) selectedMinutes.coerceIn(5, 60) else null
+
+    /** Chip option nearest the stored goal (ties to the smaller); falls back to [fallbackMinutes] when no goal is stored. */
+    fun seedDuration(options: List<Int>, goalMinutes: Int, fallbackMinutes: Int): Int {
+        val target = if (goalMinutes > 0) goalMinutes else fallbackMinutes
+        return options.minByOrNull { kotlin.math.abs(it - target) } ?: 35
+    }
+
     fun isDueReviewBeat(beat: DailySessionBeat): Boolean =
         beat.beatType == DailyBeatType.SRS_VOCAB_BURST && beat.srsCards.any { it.isDue && it.state != null }
 

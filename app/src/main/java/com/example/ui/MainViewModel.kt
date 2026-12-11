@@ -2453,7 +2453,7 @@ class MainViewModel internal constructor(
         }
     }
 
-    fun startSessionWithDuration(minutes: Int, onReady: () -> Unit) =
+    fun startSessionWithDuration(minutes: Int?, onReady: () -> Unit) =
         startSessionWithDurationImpl(minutes, onReady)
 
     fun evaluateAdaptiveProductionResponse(

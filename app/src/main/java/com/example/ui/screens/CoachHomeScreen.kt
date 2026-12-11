@@ -101,7 +101,7 @@ fun CoachHomeScreen(
     openSubScreen: (String) -> Unit = {},
     controlState: MasterControlState,
     learningObservations: List<LearningObservationEntity>,
-    onStartSession: (Int) -> Unit,
+    onStartSession: (Int?) -> Unit,
     onOpenProfile: () -> Unit = {},
     personalisationMix: String = "",
     isAdaptiveTaskPreparing: Boolean = false,
@@ -133,8 +133,9 @@ fun CoachHomeScreen(
     // any queue refresh that changed the total silently reset the user's
     // explicit pick back to the nearest option. Seeded once from the plan
     // length; the user's pick is theirs until they change it.
-    var selectedMinutes by remember {
-        mutableStateOf(durationOptions.minByOrNull { kotlin.math.abs(it - totalMinutes) } ?: 35)
+    // Seeded from the stored goal (not the plan total) so starting never changes the goal unasked.
+    var selectedMinutes by rememberSaveable {
+        mutableStateOf(com.example.domain.engine.SessionLengthPlanner.seedDuration(durationOptions, controlState.dailyGoalMinutes, totalMinutes))
     }
     // 7 Dec 2026 (UX slice B2): the chooser moved out of the page into a bottom sheet opened from the cover.
     var durationSheetOpen by remember { mutableStateOf(false) }
@@ -245,7 +246,7 @@ fun CoachHomeScreen(
                 } Min"
             },
             onAction = {
-                if (stageLead == null) openSubScreen("explore") else onStartSession(selectedMinutes)
+                if (stageLead == null) openSubScreen("explore") else onStartSession(com.example.domain.engine.SessionLengthPlanner.durationToApply(sessionLength, selectedMinutes))
             },
             // The lead beat's key phrase belongs on the stage (30 Nov 2026,
             // Exam Stage): it was computed here but never passed, so the

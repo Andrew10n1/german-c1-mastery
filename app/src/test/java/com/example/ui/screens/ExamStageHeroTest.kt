@@ -114,7 +114,7 @@ class ExamStageHeroTest {
                         listOf(ExamStageTestState.leadBeat())
                     ),
                     learningObservations = emptyList(),
-                    onStartSession = { startedMinutes = it },
+                    onStartSession = { startedMinutes = it ?: -2 },
                     onOpenProfile = {}
                 )
             }
@@ -161,5 +161,24 @@ class ExamStageHeroTest {
             assertTrue(opened.contains("explore"))
             assertEquals(0, starts)
         }
+    }
+
+    @Test
+    fun quickStartsWithoutTouchingTheDailyGoal() {
+        var started: Int? = -1
+        compose.setContent {
+            GermanC1Theme {
+                CoachHomeScreen(
+                    openSubScreen = {},
+                    controlState = ExamStageTestState.controlState(listOf(ExamStageTestState.leadBeat())),
+                    learningObservations = emptyList(),
+                    onStartSession = { started = it },
+                    onOpenProfile = {},
+                    sessionLength = com.example.domain.engine.SessionLength.QUICK
+                )
+            }
+        }
+        compose.onNodeWithTag("start_session_btn").performSemanticsAction(SemanticsActions.OnClick)
+        compose.runOnIdle { assertEquals(null, started) }
     }
 }

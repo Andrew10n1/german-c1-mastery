@@ -13,13 +13,14 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeout
 
-internal fun MainViewModel.startSessionWithDurationImpl(minutes: Int, onReady: () -> Unit) {
-        val selectedMinutes = minutes.coerceIn(5, 60)
-        sessionDurationOverride.value = selectedMinutes
+internal fun MainViewModel.startSessionWithDurationImpl(minutes: Int?, onReady: () -> Unit) {
+        // null = 5 Min / Lang: leave the stored daily goal and the duration override alone.
+        val selectedMinutes = minutes?.coerceIn(5, 60)
+        if (selectedMinutes != null) sessionDurationOverride.value = selectedMinutes
         FunnelLog.log(
             File(getApplication<Application>().filesDir, "diagnostics"),
             FunnelLog.Events.SESSION_STARTED,
-            mapOf("minutes" to selectedMinutes)
+            selectedMinutes?.let { mapOf("minutes" to it) } ?: emptyMap()
         )
         launchGuarded {
             // onReady must run on EVERY path out of this launch: the session screen is
@@ -31,8 +32,8 @@ internal fun MainViewModel.startSessionWithDurationImpl(minutes: Int, onReady: (
             // here forever with the tap already dead.
             try {
                 withTimeout(8_000L) {
-                    diagnosticController.updateDailyGoal(selectedMinutes)
-                    val currentState = controlState.first { it?.dailyGoalMinutes == selectedMinutes }
+                    if (selectedMinutes != null) diagnosticController.updateDailyGoal(selectedMinutes)
+                    val currentState = controlState.first { it != null && (selectedMinutes == null || it.dailyGoalMinutes == selectedMinutes) }
                         ?: return@withTimeout
                     val task = currentState.activeAdaptiveTask
                     val skill = C1SkillDomain.fromId(task?.skillId)
