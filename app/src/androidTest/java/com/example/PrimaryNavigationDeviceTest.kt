@@ -8,10 +8,11 @@ import android.view.Choreographer
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.semantics.getOrElse
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
-import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -149,6 +150,67 @@ class PrimaryNavigationDeviceTest {
         compose.onNodeWithTag("nav_explore").assertIsSelected()
         back()
         await("explore_feed")
+    }
+
+    @Test fun journeyReadListenPracticeAndReturnFromSettings() {
+        await("nav_session")
+        capture("journey-01-home")
+        compose.onNodeWithTag("nav_explore").performClick()
+        await("explore_feed")
+        compose.onNodeWithTag("explore_tab_ARTIKEL").performClick()
+        compose.onNodeWithTag("explore_shelves").performScrollToIndex(1)
+        compose.onNodeWithTag("explore_shelf_Originaltexte").performClick()
+        await("lesetexte_list")
+        compose.onNodeWithTag("lesetexte_list").performScrollToIndex(1)
+        val textCard = androidx.compose.ui.test.SemanticsMatcher("original text card") {
+            it.config.getOrElse(androidx.compose.ui.semantics.SemanticsProperties.TestTag) { "" }.startsWith("lesetexte_text_")
+        }
+        compose.onAllNodes(textCard)[0].performClick()
+        await("lesetexte_paragraph_0")
+        capture("journey-02-reader")
+        compose.onNodeWithTag("lesetexte_size_up").performScrollTo().performClick()
+        back()
+        await("lesetexte_list")
+        back()
+        await("explore_feed")
+        compose.onNodeWithTag("explore_section_index").performScrollToIndex(3)
+        compose.onNodeWithTag("explore_tab_PODCASTS").performClick()
+        compose.onNodeWithTag("explore_shelves").performScrollToIndex(0)
+        compose.onNodeWithTag("explore_shelf_Podcast-Mediathek").performClick()
+        await("podcasts_list")
+        compose.onNodeWithTag("podcasts_list").performScrollToIndex(2)
+        compose.onNodeWithTag("podcast_row_fg073").performClick()
+        await("podcast_play_pause")
+        compose.onNodeWithTag("podcast_play_pause").performScrollTo().performClick()
+        val playbackAdvanced = hasTestTag("podcast_elapsed") and androidx.compose.ui.test.SemanticsMatcher("playback advanced") { node ->
+            node.config.getOrElse(androidx.compose.ui.semantics.SemanticsProperties.Text) { emptyList() }
+                .any { entry -> entry.text.split(':').any { (it.toIntOrNull() ?: 0) > 0 } }
+        }
+        compose.waitUntil(45_000) { compose.onAllNodes(playbackAdvanced).fetchSemanticsNodes().isNotEmpty() }
+        capture("journey-03-podcast-playing")
+        compose.onNodeWithTag("podcast_play_pause").performClick()
+        back()
+        await("podcasts_list")
+        back()
+        await("explore_feed")
+        compose.onNodeWithTag("nav_studio").performClick()
+        compose.onNodeWithTag("studio_start_reading").performScrollTo().performClick()
+        compose.waitUntil(30_000) { compose.onAllNodesWithText("Lesetraining").fetchSemanticsNodes().isNotEmpty() }
+        capture("journey-04-studio-reading")
+        back()
+        await("nav_studio")
+        compose.onNodeWithTag("nav_library").performClick()
+        compose.onNodeWithTag("library_filter_1").performClick().assertIsSelected()
+        capture("journey-05-library-texts")
+        compose.onNodeWithTag("nav_studio").performClick()
+        compose.onNodeWithTag("studio_tool_profile").performScrollTo().performClick()
+        await("archive_settings_toggle")
+        compose.onNodeWithTag("archive_settings_toggle").performScrollTo().performClick()
+        capture("journey-06-settings")
+        back()
+        await("studio_header")
+        compose.onNodeWithTag("nav_studio").assertIsSelected()
+        capture("journey-07-return")
     }
 
     @Test fun walkReadingAndAudioCataloguesFromTheirNewHomes() {
