@@ -218,13 +218,13 @@ fun VisualLessonDeck(
                     (slideOutHorizontally(animationSpec = tween(durationMillis = ms)) { -it / 4 * dir } +
                         fadeOut(animationSpec = tween(durationMillis = 0)))
             },
-            modifier = Modifier.fillMaxWidth().heightIn(min = 300.dp),
+            modifier = Modifier.fillMaxWidth().heightIn(min = 220.dp),
             label = "deckStep"
         ) { target ->
             val st = steps[target]
             val sl = slides[st.slide]
             Column(
-                Modifier.fillMaxWidth().heightIn(min = 300.dp).testTag("visual_step_${st.stage.name}"),
+                Modifier.fillMaxWidth().heightIn(min = 220.dp).testTag("visual_step_${st.stage.name}"),
                 // Top-aligned: centring left a large empty gap above the headline.
                 verticalArrangement = Arrangement.spacedBy(18.dp, Alignment.Top)
             ) {
@@ -399,10 +399,10 @@ private fun ExampleStage(slide: VisualSlide) {
         shape = RoundedCornerShape(palette.visualStyle.optionRadiusDp.dp),
         color = com.example.ui.ds.Immersive.Glass,
         border = null,
-        modifier = Modifier.fillMaxWidth().heightIn(min = 300.dp)
+        modifier = Modifier.fillMaxWidth().heightIn(min = 220.dp)
     ) {
         Column(
-            Modifier.fillMaxWidth().heightIn(min = 300.dp).padding(24.dp),
+            Modifier.fillMaxWidth().heightIn(min = 220.dp).padding(24.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically)
         ) {
             GrammarHighlight(
