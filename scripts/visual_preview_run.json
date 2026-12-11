@@ -1,5 +1,5 @@
 {
-  "run": 27,
+  "run": 28,
   "tests": [
     "com.example.ui.screens.ArticleReaderVisualShotTest",
     "com.example.ui.screens.VideoNativeFramePhoneTest",
