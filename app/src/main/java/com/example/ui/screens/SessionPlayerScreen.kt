@@ -1,9 +1,8 @@
 package com.example.ui.screens
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.Crossfade
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -30,6 +29,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import com.example.ui.ds.sonareSettle
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -420,7 +421,7 @@ fun SessionPlayerScreen(
                                 onOpenCoachDebrief()
                             }
                         }
-                        Column(modifier = Modifier.fillMaxSize().verticalScroll(scrollState)) {
+                        Column(modifier = Modifier.fillMaxSize().drawBehind { drawRect(androidx.compose.ui.graphics.Brush.radialGradient(listOf(com.example.ui.ds.PaletteB.AccentViolet.copy(alpha = 0.30f), androidx.compose.ui.graphics.Color.Transparent), center = androidx.compose.ui.geometry.Offset(size.width * 0.5f, size.height * 0.18f), radius = size.width)) }.verticalScroll(scrollState).sonareSettle()) {
                             StintCompletedCard(
                                 completedCount = session.completedCount,
                                 totalSectorsCount = session.totalCount,
@@ -582,30 +583,26 @@ fun SessionPlayerScreen(
                                     com.example.ui.ds.DsSkeletonLine(widthFraction = 0.4f)
                                 }
                             } else {
-                                Crossfade(
+                                // Directional step change: the old step leaves left in 160 ms (accelerate), the new one
+                                // enters from the right over 260 ms (decelerate) after a 60 ms beat. No bounce.
+                                val reveal = com.example.ui.ds.LocalSonareReveal.current
+                                androidx.compose.animation.AnimatedContent(
                                     targetState = activeBeat,
-                                    animationSpec = tween(
-                                        durationMillis = Motion.ENTER_MS,
-                                        easing = Motion.easeEnter
-                                    ),
+                                    contentKey = { it.id },
+                                    transitionSpec = {
+                                        if (!reveal) {
+                                            androidx.compose.animation.EnterTransition.None togetherWith androidx.compose.animation.ExitTransition.None
+                                        } else {
+                                            (androidx.compose.animation.slideInHorizontally(tween(260, easing = com.example.ui.ds.SonareMotion.EaseEnter)) { it / 10 } +
+                                                androidx.compose.animation.fadeIn(tween(220, delayMillis = 60, easing = com.example.ui.ds.SonareMotion.EaseEnter))) togetherWith
+                                                (androidx.compose.animation.slideOutHorizontally(tween(160, easing = com.example.ui.ds.SonareMotion.EaseExit)) { -it / 16 } +
+                                                    androidx.compose.animation.fadeOut(tween(160, easing = com.example.ui.ds.SonareMotion.EaseExit)))
+                                        }
+                                    },
                                     label = "beatTransition"
                                 ) { beatForRender ->
-                                    // Directional read: each new phase enters from the
-                                    // right and settles — the session moves forward.
-                                    val slide = remember(beatForRender) { Animatable(1f) }
-                                    LaunchedEffect(beatForRender) {
-                                        slide.animateTo(
-                                            0f,
-                                            tween(durationMillis = Motion.ENTER_MS, easing = Motion.easeEnter)
-                                        )
-                                    }
                                     Box(
-                                        modifier = Modifier
-                                            .fillMaxSize()
-                                            .graphicsLayer {
-                                                translationX = slide.value * 28.dp.toPx()
-                                                alpha = 1f - 0.3f * slide.value
-                                            }
+                                        modifier = Modifier.fillMaxSize()
                                     ) {
                                         DaylightNightScope {
                                         androidx.compose.runtime.CompositionLocalProvider(com.example.ui.ds.LocalFlatCards provides true) {

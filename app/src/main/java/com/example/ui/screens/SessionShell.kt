@@ -210,17 +210,38 @@ private fun SessionHeader(
             // scale instead of clipping, so 200% text stays readable at 320 dp.
             // The exit sits on this row: the session is otherwise a full-screen
             // stage, and before this the only way out was the system back gesture.
+            var showWhyStep by remember { mutableStateOf(false) }
+            val hasWhy = reason != null || objective != null
+            val whyLabel = if (showWhyStep) "Warum dieser Schritt? ausblenden" else "Warum dieser Schritt?"
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
+                horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
                     text = "TEIL $currentSector / $totalSectors  ·  ≈ $etaMinutes min",
                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
                     color = com.example.ui.ds.DaylightColors.Ivory,
-                    modifier = Modifier.weight(1f, fill = false)
+                    modifier = Modifier.weight(1f)
                 )
+                // The disclosure shares the meta row (was its own 48 dp row that left a loose gap above
+                // the controls). Same tag and spoken label; the touch target stays 48 dp tall.
+                if (hasWhy) {
+                    Box(
+                        modifier = Modifier
+                            .heightIn(min = 48.dp)
+                            .testTag("session_why_step")
+                            .clickable { showWhyStep = !showWhyStep }
+                            .semantics { contentDescription = whyLabel },
+                        contentAlignment = Alignment.CenterEnd
+                    ) {
+                        Text(
+                            text = "Warum dieser Schritt?",
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            color = com.example.ui.ds.PaletteB.AccentVioletLight
+                        )
+                    }
+                }
                 onExit?.let { exit ->
                     DsIconAction(
                         icon = AppIcon.CHEVRON_LEFT,
@@ -254,47 +275,32 @@ private fun SessionHeader(
                     for (n in 1..totalSectors.coerceAtMost(12)) {
                         val done = n < currentSector
                         val current = n == currentSector
+                        // A segment is a dim track with a violet fill that sweeps in when the step completes
+                        // (the engine exposes no in-step progress, so the current step is a lit track, not a
+                        // fake partial fill). Tracks keep their height; the current one is lit and taller.
+                        val fill = com.example.ui.ds.rememberSonareFill(if (done) 1f else 0f, durationMs = 400)
                         Box(
                             modifier = Modifier
                                 .weight(1f)
-                                .height(if (current) 5.dp else 3.dp)
+                                .height(if (current) 6.dp else 3.dp)
                                 .clip(RoundedCornerShape(3.dp))
                                 .background(
-                                    when {
-                                        // One accent across the daily path: done steps are violet, as on Heute (no green literal).
-                                        done -> com.example.ui.ds.PaletteB.AccentVioletLight
-                                        current -> com.example.ui.ds.DaylightColors.Ivory
-                                        else -> com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.22f)
-                                    }
+                                    if (current) com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.9f)
+                                    else com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.22f)
                                 )
-                        )
+                        ) {
+                            Box(
+                                Modifier
+                                    .fillMaxHeight()
+                                    .fillMaxWidth(fill)
+                                    .background(com.example.ui.ds.PaletteB.AccentVioletLight)
+                            )
+                        }
                     }
                 }
             }
 
-            if (reason != null || objective != null) {
-                var showWhyStep by remember { mutableStateOf(false) }
-                val whyLabel = if (showWhyStep) {
-                    "Warum dieser Schritt? ausblenden"
-                } else {
-                    "Warum dieser Schritt?"
-                }
-                // 48 dp touch target with the German label as its spoken name.
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 48.dp)
-                        .testTag("session_why_step")
-                        .clickable { showWhyStep = !showWhyStep }
-                        .semantics { contentDescription = whyLabel },
-                    contentAlignment = Alignment.CenterStart
-                ) {
-                    Text(
-                        text = whyLabel,
-                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = com.example.ui.ds.DaylightColors.Ember
-                    )
-                }
+            if (hasWhy) {
                 if (showWhyStep) {
                     Column(
                         modifier = Modifier
