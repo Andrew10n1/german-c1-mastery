@@ -100,12 +100,12 @@ abstract class RealContentBase : BeatShotTestBase() {
     protected fun checkFreshStartPath(tag: String) = runTestBlock {
         val state = realState(returning = false)
         assertTrue(state.dailySessionQueue.isNotEmpty())
-        val started = mutableListOf<Int>()
+        val started = mutableListOf<Int?>()
         showHome(state) { started.add(it) }
         compose.onNodeWithTag("start_session_btn")
             .performSemanticsAction(SemanticsActions.OnClick)
         compose.runOnIdle { assertEquals(1, started.size) }
-        compose.runOnIdle { assertTrue(started.first() in listOf(15, 25, 35, 45, 60)) }
+        compose.runOnIdle { assertTrue(started.first()?.let { it in listOf(15, 25, 35, 45, 60) } == true) }
     }
 }
 
