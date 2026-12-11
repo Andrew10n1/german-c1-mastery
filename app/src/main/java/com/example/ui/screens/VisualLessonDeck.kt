@@ -275,7 +275,7 @@ private fun SeeStage(
     grammarVisual: @Composable (() -> Unit)?
 ) {
     val palette = LocalVibePalette.current
-    Text(slide.headline, style = androidx.compose.ui.text.TextStyle(fontSize = 28.sp, lineHeight = 32.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.3).sp), color = Color.White)
+    Text(slide.headline, style = androidx.compose.ui.text.TextStyle(fontSize = 28.sp, lineHeight = 32.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.3).sp, hyphens = androidx.compose.ui.text.style.Hyphens.Auto, lineBreak = androidx.compose.ui.text.style.LineBreak.Heading), color = Color.White)
     // Hosted visual: only when the beat declared support AND the host
     // supplied the matching visualisation. Anything else renders the
     // slide's own diagram — a beat with no declared support never gets a
