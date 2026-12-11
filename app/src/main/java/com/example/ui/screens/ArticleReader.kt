@@ -304,11 +304,12 @@ private fun ArticleReaderHeader(
     val nightPalette = daylightNightPalette(palette)
     DaylightNightScope {
 
+                // 11 Dec 2026: a solid reading bar, not a floating glass panel. The text scrolls under a
+                // plain edge, so the actions and the progress line read as one quiet top bar.
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = DsSpace.screenX)
-                        .daylightGlassSurface(28.dp)
+                        .background(com.example.ui.ds.PaletteB.BgBase)
                         .padding(vertical = DsSpace.sm),
                     verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
                 ) {
