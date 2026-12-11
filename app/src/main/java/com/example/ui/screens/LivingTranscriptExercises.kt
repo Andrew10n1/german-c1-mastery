@@ -3,9 +3,11 @@ package com.example.ui.screens
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -74,59 +76,62 @@ internal fun LivingTranscriptExercises(
         val saved = if (readSaved != null) readSaved(text) else withContext(Dispatchers.IO) { cache.load(text) }
         state = if (saved == null) ExercisesState.ReadyToRequest else ExercisesState.Done(saved)
     }
-    Column(Modifier.fillMaxWidth().testTag("living_transcript_exercises"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text("Wortschatz und Sprachregister", style = MaterialTheme.typography.titleMedium)
-        Text(
-            "Die Übungen sind modellgeschätzt und nicht von Menschen geprüft." +
-                if (machineTranscript) " Das automatisch erzeugte Transkript kann Fehler enthalten." else "",
-            style = MaterialTheme.typography.bodySmall
-        )
-        when (val current = state) {
-            ExercisesState.CheckingCache -> Text("Prüfe gespeicherte Übungen …")
-            ExercisesState.Loading -> Text("Übungen werden erstellt …")
-            is ExercisesState.Done -> current.exercises.forEachIndexed { index, exercise ->
-                ExerciseItem(exercise, index)
-            }
-            else -> if (!longEnough) {
-                Text("Das Transkript ist zu kurz für diese Übungen.")
-            } else {
-                Text("Beim Tippen sendet die App einen Transkriptausschnitt an Google Gemini. Dazu braucht sie Internet und deinen Gemini-Key. Je nach Tarif können Kosten entstehen. Gespeicherte Übungen bleiben auf dem Gerät verfügbar.", style = MaterialTheme.typography.bodySmall)
-                if (current is ExercisesState.Error) Text(current.reason, modifier = Modifier.testTag("living_exercise_error"))
-                AppButton(
-                    text = if (current is ExercisesState.Error) "Nochmal versuchen" else "KI-Übungen erstellen",
-                    tag = "living_exercise_generate",
-                    onClick = {
-                        if (state == ExercisesState.Loading || state is ExercisesState.Done) return@AppButton
-                        state = ExercisesState.Loading
-                        scope.launch {
-                            state = try {
-                                if (!hasKey()) {
-                                    ExercisesState.Error("Kein Gemini-Key hinterlegt. Du findest die Einstellung unter Profil > Gemini API.")
-                                } else {
-                                    val prompt = TranscriptExerciseGenerator.buildPrompt(text)
-                                    val raw = generate?.invoke(prompt) ?: exerciseOrchestrator.run(
-                                        AiTask.COMPREHENSION_QUESTIONS, prompt,
-                                        promptId = TranscriptExerciseGenerator.PROMPT_ID,
-                                        temperature = 0.3, maxRetries = 0
-                                    ).text
-                                    val parsed = withContext(Dispatchers.Default) {
-                                        TranscriptExerciseGenerator.parse(raw, text, seed = System.nanoTime())
-                                    }
-                                    if (parsed.size < TranscriptExerciseGenerator.MIN_ACCEPTED_TOTAL) {
-                                        ExercisesState.Error("Gemini hat zu wenige Übungen mit Belegen im Transkript geliefert.")
+    // The podcast host can paint its dark canvas without providing a Material content color.
+    CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurface) {
+        Column(Modifier.fillMaxWidth().testTag("living_transcript_exercises"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text("Wortschatz und Sprachregister", style = MaterialTheme.typography.titleMedium)
+            Text(
+                "Die Übungen sind modellgeschätzt und nicht von Menschen geprüft." +
+                    if (machineTranscript) " Das automatisch erzeugte Transkript kann Fehler enthalten." else "",
+                style = MaterialTheme.typography.bodySmall
+            )
+            when (val current = state) {
+                ExercisesState.CheckingCache -> Text("Prüfe gespeicherte Übungen …")
+                ExercisesState.Loading -> Text("Übungen werden erstellt …")
+                is ExercisesState.Done -> current.exercises.forEachIndexed { index, exercise ->
+                    ExerciseItem(exercise, index)
+                }
+                else -> if (!longEnough) {
+                    Text("Das Transkript ist zu kurz für diese Übungen.")
+                } else {
+                    Text("Beim Tippen sendet die App einen Transkriptausschnitt an Google Gemini. Dazu braucht sie Internet und deinen Gemini-Key. Je nach Tarif können Kosten entstehen. Gespeicherte Übungen bleiben auf dem Gerät verfügbar.", style = MaterialTheme.typography.bodySmall)
+                    if (current is ExercisesState.Error) Text(current.reason, modifier = Modifier.testTag("living_exercise_error"))
+                    AppButton(
+                        text = if (current is ExercisesState.Error) "Nochmal versuchen" else "KI-Übungen erstellen",
+                        tag = "living_exercise_generate",
+                        onClick = {
+                            if (state == ExercisesState.Loading || state is ExercisesState.Done) return@AppButton
+                            state = ExercisesState.Loading
+                            scope.launch {
+                                state = try {
+                                    if (!hasKey()) {
+                                        ExercisesState.Error("Kein Gemini-Key hinterlegt. Du findest die Einstellung unter Profil > Gemini API.")
                                     } else {
-                                        withContext(Dispatchers.IO) { cache.save(text, parsed) }
-                                        ExercisesState.Done(parsed)
+                                        val prompt = TranscriptExerciseGenerator.buildPrompt(text)
+                                        val raw = generate?.invoke(prompt) ?: exerciseOrchestrator.run(
+                                            AiTask.COMPREHENSION_QUESTIONS, prompt,
+                                            promptId = TranscriptExerciseGenerator.PROMPT_ID,
+                                            temperature = 0.3, maxRetries = 0
+                                        ).text
+                                        val parsed = withContext(Dispatchers.Default) {
+                                            TranscriptExerciseGenerator.parse(raw, text, seed = System.nanoTime())
+                                        }
+                                        if (parsed.size < TranscriptExerciseGenerator.MIN_ACCEPTED_TOTAL) {
+                                            ExercisesState.Error("Gemini hat zu wenige Übungen mit Belegen im Transkript geliefert.")
+                                        } else {
+                                            withContext(Dispatchers.IO) { cache.save(text, parsed) }
+                                            ExercisesState.Done(parsed)
+                                        }
                                     }
+                                } catch (c: CancellationException) {
+                                    throw c
+                                } catch (_: Exception) {
+                                    ExercisesState.Error("Gemini ist gerade nicht erreichbar. Versuch es später noch einmal.")
                                 }
-                            } catch (c: CancellationException) {
-                                throw c
-                            } catch (_: Exception) {
-                                ExercisesState.Error("Gemini ist gerade nicht erreichbar. Versuch es später noch einmal.")
                             }
                         }
-                    }
-                )
+                    )
+                }
             }
         }
     }
