@@ -223,13 +223,11 @@ class AiTrainingInteractionTest {
                 )
             }
         }
-        // Debrief overhaul (29 Nov 2026): the feedback block is headed
-        // "VIER LESARTEN DEINER SESSION", not "DEIN COACH-FEEDBACK".
-        compose.onNodeWithText("FEHLER UND KORREKTUR").assertExists()
-        // 2 Dec 2026 (29 Nov debrief overhaul): CoachDebriefScreen renders the
-        // four readings (correction/pattern/weakness/retention) plus the plan
-        // items ("1. Wiederholung" numbered rows) — feedback.action ("Morgen: ...") is no longer displayed, so
-        // the old assert on it was stale; removed rather than weakened.
+        compose.onNodeWithText("DAS NIMMST DU MIT").assertExists()
+        compose.onNodeWithText("deshalb statt aus diesem Grund").assertExists()
+        compose.onNodeWithText("Doppelte Nominalisierungen").assertDoesNotExist()
+        compose.onNodeWithTag("debrief_details").performScrollTo().performClick()
+        compose.onNodeWithText("Doppelte Nominalisierungen").assertExists()
         compose.onNodeWithText("1. Wiederholung").assertExists()
         compose.onNodeWithText("Nächste Session: 15 Min, Schreibfokus").assertExists()
         compose.onNodeWithText("Weiter").performScrollTo().assertIsDisplayed()
