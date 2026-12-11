@@ -7,6 +7,7 @@ import com.example.domain.engine.SessionDuration
 import com.example.domain.engine.SessionPhase
 import com.example.domain.engine.SessionProfile
 import com.example.domain.model.C1SkillDomain
+import com.example.ui.screens.additionalReasonLabel
 import com.example.ui.screens.whyTodayModel
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -104,9 +105,15 @@ class DailySessionPlannerWhyTest {
     @Test fun heuteSeparatesTotalBacklogFromTheCurrentPlayableSelection() {
         val plan = build(PlannerInput(dueSrsCount = 4559))
         val model = whyTodayModel(plan, hoerbuchDaysSince = null, scheduledCardCount = 3)!!
-        val review = model.lines.single { it.second.contains("Vorrat") }.second
+        val (label, review) = model.lines.single { it.second.contains("Vorrat") }
+        assertEquals("Wortschatz wiederholen", label)
         assertEquals("4.559 im Vorrat (fällig oder neu). 3 Karten im heutigen Plan.", review)
         assertTrue(whyTodayModel(plan, null, 0)!!.lines.any { it.second.contains("Keine Karte im heutigen Plan.") })
+    }
+
+    @Test fun whyTodayReasonDisclosureUsesGermanSingularAndPlural() {
+        assertEquals("1 weiterer Grund", additionalReasonLabel(1))
+        assertEquals("2 weitere Gründe", additionalReasonLabel(2))
     }
 
 }

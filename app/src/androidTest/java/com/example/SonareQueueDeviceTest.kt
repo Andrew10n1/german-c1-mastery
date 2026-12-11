@@ -122,12 +122,13 @@ class SonareQueueDeviceTest {
                         length = SessionLength.STANDARD, lengthNote = null, onSelectLength = {}
                     )
                     HeuteWhyTodayLine(WhyTodayModel(summary, listOf("Produzieren" to summary,
-                        "Behalten" to "4.559 im Vorrat. 3 Karten im heutigen Plan."), null), onOpenHoerbuch = {})
+                        "Wortschatz wiederholen" to "4.559 im Vorrat. 3 Karten im heutigen Plan."), null), onOpenHoerbuch = {})
                 }
             }
         }
         compose.onNodeWithTag("heute_path_streak_rules").assertDoesNotExist()
         compose.onNodeWithTag("heute_path_headline").assertTextContains("Lesen · Schreiben")
+        compose.onNodeWithText("1 weiterer Grund").assertExists()
         capture("heute-compact-path")
         compose.onNodeWithTag("heute_whytoday_toggle").performScrollTo().performClick()
         compose.onNodeWithText("4.559 im Vorrat. 3 Karten im heutigen Plan.").performScrollTo().assertExists()

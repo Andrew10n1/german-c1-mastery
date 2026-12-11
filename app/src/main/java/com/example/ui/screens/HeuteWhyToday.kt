@@ -60,7 +60,7 @@ internal fun whyTodayModel(
         }
     }
     val lines = plan.reasons.sortedBy { r -> r.phase?.let { SessionPhase.LOOP.indexOf(it) } ?: -1 }
-        .map { it.phase?.labelDe to reasonText(it) } +
+        .map { (if (it.phase == SessionPhase.RETAIN) "Wortschatz wiederholen" else it.phase?.labelDe) to reasonText(it) } +
         (stint?.let { listOf(SessionPhase.LISTEN.labelDe to it.textDe) } ?: emptyList())
     val summary = plan.reasons.firstOrNull()?.let(::reasonText) ?: requireNotNull(stint).textDe
     return WhyTodayModel(summary, lines.distinctBy { it.second }, stint)
@@ -81,6 +81,9 @@ internal object HoerbuchRecency {
     }
 }
 
+internal fun additionalReasonLabel(count: Int): String =
+    if (count == 1) "1 weiterer Grund" else "$count weitere Gründe"
+
 @Composable
 internal fun HeuteWhyTodayLine(model: WhyTodayModel, onOpenHoerbuch: () -> Unit) {
     val palette = LocalVibePalette.current
@@ -97,7 +100,7 @@ internal fun HeuteWhyTodayLine(model: WhyTodayModel, onOpenHoerbuch: () -> Unit)
         )
         if (more.isNotEmpty()) {
             com.example.ui.ds.ImmersiveButton(
-                text = if (expanded) "Gründe ausblenden" else "${more.size} weitere Gründe",
+                text = if (expanded) "Gründe ausblenden" else additionalReasonLabel(more.size),
                 onClick = { expanded = !expanded },
                 tag = "heute_whytoday_toggle",
                 primary = false
