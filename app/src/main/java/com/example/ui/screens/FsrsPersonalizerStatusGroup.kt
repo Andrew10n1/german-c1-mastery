@@ -32,7 +32,12 @@ internal fun FsrsPersonalizerStatusGroup(
     val palette = daylightNightPalette(LocalVibePalette.current)
     val lines = remember(status) { FsrsStatusText.format(status) }
     var confirmReset by remember { mutableStateOf(false) }
-    SettingsGroup(title = "Lernmodell (FSRS)", accent = SkillAccent.Lesen, modifier = modifier.testTag("fsrs_status_group")) {
+    SettingsGroup(
+        title = "Lernmodell (FSRS)",
+        accent = SkillAccent.Lesen,
+        modifier = modifier.testTag("fsrs_status_group"),
+        subtitle = "Schätzt aus deinen Wiederholungen, wie schnell du vergisst. Nur auf diesem Gerät."
+    ) {
         Text(
             lines.headline,
             style = MaterialTheme.typography.titleSmall,
@@ -45,11 +50,6 @@ internal fun FsrsPersonalizerStatusGroup(
         lines.heldOut?.let {
             Text(it, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary, modifier = Modifier.testTag("fsrs_status_held_out"))
         }
-        Text(
-            "Das Modell schätzt aus deinen eigenen Wiederholungen, wie schnell du vergisst. Es läuft nur auf diesem Gerät.",
-            style = MaterialTheme.typography.labelSmall,
-            color = palette.textSecondary
-        )
         if (status.canReset) {
             DsGhostAction(
                 text = "Auf Standardwerte zurücksetzen",

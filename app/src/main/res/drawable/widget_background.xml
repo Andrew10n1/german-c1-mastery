@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Premium dark violet card (Sonare surface 1, 1 dp 12 % violet-white rim). Palette B only. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#FF0F1426" />
+    <corners android:radius="20dp" />
+    <stroke android:width="1dp" android:color="#2EB4A9FA" />
+</shape>

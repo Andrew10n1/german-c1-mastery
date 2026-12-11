@@ -42,6 +42,7 @@ import androidx.datastore.preferences.core.edit
 import com.example.data.settings.ContentPrefs
 import com.example.data.settings.contentDataStore
 import com.example.domain.engine.AiContentReport
+import com.example.ui.ds.SonareColor
 import com.example.domain.engine.AiReportKind
 import com.example.domain.engine.AiReportReason
 import kotlinx.coroutines.launch
@@ -142,8 +143,8 @@ fun AiContentReportDialog(
                     maxLines = 3,
                     shape = RoundedCornerShape(12.dp),
                     colors = TextFieldDefaults.colors(
-                        focusedContainerColor = Immersive.Glass,
-                        unfocusedContainerColor = Immersive.Glass,
+                        focusedContainerColor = SonareColor.Surface2,
+                        unfocusedContainerColor = SonareColor.Surface2,
                         focusedTextColor = Color.White,
                         unfocusedTextColor = Color.White,
                         focusedLabelColor = Color.White.copy(alpha = 0.85f),
@@ -156,7 +157,7 @@ fun AiContentReportDialog(
                 )
                 errorMessage?.let {
                     Spacer(Modifier.height(8.dp))
-                    Text(text = it, color = Color(0xFFFF8FAA))
+                    Text(text = it, color = SonareColor.ErrorText)
                 }
             } else {
                 DialogText("Danke — deine Meldung ist gespeichert.")
@@ -169,7 +170,7 @@ fun AiContentReportDialog(
 
 @Composable
 private fun ReportLabel(text: String) {
-    Text(text, style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold, fontSize = 15.sp), color = Color.White)
+    Text(text, style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold, fontSize = 15.sp), color = SonareColor.TextPrimary)
     Spacer(Modifier.height(8.dp))
 }
 
@@ -185,7 +186,7 @@ private fun ReportChip(label: String, selected: Boolean, onClick: () -> Unit) {
         Text(
             text = label,
             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold, fontSize = 15.sp),
-            color = if (selected) Color(0xFFB4A9FA) else Color.White,
+            color = if (selected) SonareColor.AccentText else SonareColor.TextPrimary,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )

@@ -8,15 +8,14 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -42,6 +41,14 @@ import com.example.diagnostics.ErrorLog
 import com.example.diagnostics.ErrorReport
 import com.example.diagnostics.FunnelLog
 import java.io.File
+import androidx.compose.foundation.background
+import androidx.compose.ui.draw.clip
+import com.example.ui.ds.AppButton
+import com.example.ui.ds.AppButtonStyle
+import com.example.ui.ds.SonareColor
+import com.example.ui.ds.SonareRadius
+import com.example.ui.ds.SonareSpace
+import com.example.ui.ds.daylightSerif
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -98,6 +105,7 @@ internal fun shareFehlerbericht(context: Context, text: String) {
  * "Fehler melden" entry for Profil > Diagnose: one row; tapping it opens a preview of exactly the
  * text that will be shared or saved. Local only; no network.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun FehlerMeldenEntry() {
     val context = LocalContext.current
@@ -134,42 +142,59 @@ fun FehlerMeldenEntry() {
     if (open) {
         LaunchedEffect(Unit) { report = collectFehlerbericht(context) }
         Dialog(onDismissRequest = { open = false }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-            Surface(modifier = Modifier.fillMaxSize().testTag("fehler_melden_preview"), color = MaterialTheme.colorScheme.surface) {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text("Fehler melden", style = MaterialTheme.typography.titleLarge, modifier = Modifier.screenHeading())
+            Surface(modifier = Modifier.fillMaxSize().testTag("fehler_melden_preview"), color = SonareColor.Canvas) {
+                Column(Modifier.padding(SonareSpace.screenMargin), verticalArrangement = Arrangement.spacedBy(SonareSpace.md)) {
+                    Text("Fehler melden", style = daylightSerif(30.sp), color = SonareColor.TextPrimary, modifier = Modifier.screenHeading())
                     Text(
                         "Das wird gesendet, genau so. Nur auf diesem Gerät erstellt; du entscheidest, ob und wohin du es teilst. " +
                             "API-Key, Antworten, Texte und Aufnahmen sind nie enthalten.",
-                        style = MaterialTheme.typography.bodySmall
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = SonareColor.TextSecondary
                     )
-                    Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())) {
+                    Column(
+                        Modifier.weight(1f).fillMaxWidth()
+                            .clip(SonareRadius.CardShape)
+                            .background(SonareColor.Surface1)
+                            .verticalScroll(rememberScrollState())
+                            .padding(SonareSpace.md)
+                    ) {
                         Text(
                             report ?: "Bericht wird erstellt ...",
                             fontFamily = FontFamily.Monospace,
                             fontSize = 12.sp,
+                            color = SonareColor.TextPrimary,
                             modifier = Modifier.testTag("fehler_melden_text")
                         )
                     }
-                    message?.let { Text(it, style = MaterialTheme.typography.labelMedium) }
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Button(
+                    message?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = SonareColor.TextSecondary) }
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(SonareSpace.sm), verticalArrangement = Arrangement.spacedBy(SonareSpace.sm)) {
+                        AppButton(
+                            text = "Teilen",
                             enabled = report != null,
-                            modifier = Modifier.testTag("fehler_melden_teilen"),
+                            style = AppButtonStyle.Primary,
+                            fullWidth = false,
+                            tag = "fehler_melden_teilen",
                             onClick = {
-                                val text = report ?: return@Button
+                                val text = report ?: return@AppButton
                                 message = runCatching { shareFehlerbericht(context, text); null }
                                     .getOrElse { "Teilen nicht möglich." }
                             }
-                        ) { Text("Teilen") }
-                        OutlinedButton(
+                        )
+                        AppButton(
+                            text = "Bericht speichern",
                             enabled = report != null,
-                            modifier = Modifier.testTag("fehler_melden_speichern"),
+                            style = AppButtonStyle.Secondary,
+                            fullWidth = false,
+                            tag = "fehler_melden_speichern",
                             onClick = { saveLauncher.launch("sonare-fehlerbericht.txt") }
-                        ) { Text("Bericht speichern") }
-                        OutlinedButton(
-                            modifier = Modifier.testTag("fehler_melden_schliessen"),
+                        )
+                        AppButton(
+                            text = "Schließen",
+                            style = AppButtonStyle.Tertiary,
+                            fullWidth = false,
+                            tag = "fehler_melden_schliessen",
                             onClick = { open = false }
-                        ) { Text("Schließen") }
+                        )
                     }
                 }
             }

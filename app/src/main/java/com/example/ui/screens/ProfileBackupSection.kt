@@ -53,6 +53,7 @@ import com.example.ui.ds.DsMood
 import com.example.ui.ds.ImmersiveDialog
 import com.example.ui.ds.Immersive
 import com.example.ui.ds.SkillAccent
+import com.example.ui.ds.SonareColor
 import com.example.ui.ds.accentFor
 import com.example.ui.ds.daylightSerif
 import com.example.ui.theme.LocalVibePalette
@@ -199,16 +200,16 @@ internal fun ProfileBackupGroup(state: BackupUiState, actions: ProfileBackupActi
     }
     val busy = state is BackupUiState.Working
 
-    SettingsGroup(title = "Sicherung", accent = SkillAccent.Lesen, modifier = modifier.testTag("backup_group")) {
-        Text(
-            text = "Kein Konto nötig. Deine Sicherung liegt in einer Datei, die du selbst aufbewahrst.",
-            style = androidx.compose.material3.MaterialTheme.typography.bodyMedium,
-            color = Color.White.copy(alpha = 0.9f)
-        )
+    SettingsGroup(
+        title = "Sicherung",
+        accent = SkillAccent.Lesen,
+        modifier = modifier.testTag("backup_group"),
+        subtitle = "Kein Konto nötig. Deine Sicherung liegt in einer Datei, die du selbst aufbewahrst."
+    ) {
         Text(
             text = "Speichere die Datei, wo du willst (Drive, Dateien, USB). Auf einem neuen Handy wählst du sie aus, und dein Stand ist wieder da. Sonare lädt nichts hoch.",
             style = androidx.compose.material3.MaterialTheme.typography.bodySmall,
-            color = Color.White.copy(alpha = 0.78f)
+            color = SonareColor.TextSecondary
         )
         AppButton(
             text = "Sicherung exportieren",
@@ -354,7 +355,7 @@ internal fun ExportPassphraseDialog(onDismiss: () -> Unit, onContinue: (String?)
             )
             DialogText("Vergisst du die Passphrase, lässt sich die Sicherung nicht mehr öffnen. Dafür gibt es keinen Ausweg.")
             error?.let {
-                Text(it, color = Immersive.Bad, style = androidx.compose.material3.MaterialTheme.typography.bodySmall, modifier = Modifier.testTag("backup_passphrase_error"))
+                Text(it, color = SonareColor.ErrorText, style = androidx.compose.material3.MaterialTheme.typography.bodySmall, modifier = Modifier.testTag("backup_passphrase_error"))
             }
         }
     }
@@ -385,7 +386,7 @@ internal fun ImportPassphraseDialog(errorDe: String?, onSubmit: (String) -> Unit
                 modifier = Modifier.fillMaxWidth().testTag("backup_import_passphrase_field")
             )
             errorDe?.let {
-                Text(it, color = Immersive.Bad, style = androidx.compose.material3.MaterialTheme.typography.bodySmall, modifier = Modifier.testTag("backup_import_passphrase_error"))
+                Text(it, color = SonareColor.ErrorText, style = androidx.compose.material3.MaterialTheme.typography.bodySmall, modifier = Modifier.testTag("backup_import_passphrase_error"))
             }
         }
     }
@@ -424,7 +425,7 @@ internal fun BackupPreviewBody(preview: BackupPreview) {
                 Text(
                     text = "${line.current} → ${line.incoming}",
                     style = androidx.compose.material3.MaterialTheme.typography.bodyMedium,
-                    color = Immersive.Violet
+                    color = SonareColor.AccentText
                 )
             }
         }

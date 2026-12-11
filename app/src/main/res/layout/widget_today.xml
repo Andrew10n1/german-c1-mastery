@@ -4,6 +4,9 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
+    android:minHeight="72dp"
+    android:background="@drawable/widget_background"
+    android:gravity="center_vertical"
     android:padding="16dp">
 
     <TextView
@@ -11,7 +14,8 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/widget_title"
-        android:textColor="#C8FF4D"
+        android:textColor="#B4A9FA"
+        android:letterSpacing="0.08"
         android:textSize="12sp"
         android:textStyle="bold" />
 
@@ -21,11 +25,12 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
         android:text="@string/widget_loading"
-        android:textColor="#FFFFFF"
-        android:textSize="15sp" />
+        android:textColor="#F2F4FA"
+        android:textSize="16sp"
+        android:maxLines="2" />
 
     <!-- Focus Stage phase ribbon: 7 static segments (Discover→Retain), filled
-         amber in code as today's session progresses. -->
+         violet in code as today's session progresses. -->
     <LinearLayout
         android:id="@+id/widget_phase_ribbon"
         android:layout_width="match_parent"
@@ -34,12 +39,12 @@
         android:orientation="horizontal"
         android:baselineAligned="false">
 
-        <ImageView android:importantForAccessibility="no" android:id="@+id/widget_phase_1" android:layout_width="0dp" android:layout_weight="1" android:layout_height="4dp" android:layout_marginEnd="3dp" android:background="#33E8A33D" />
-        <ImageView android:importantForAccessibility="no" android:id="@+id/widget_phase_2" android:layout_width="0dp" android:layout_weight="1" android:layout_height="4dp" android:layout_marginEnd="3dp" android:background="#33E8A33D" />
-        <ImageView android:importantForAccessibility="no" android:id="@+id/widget_phase_3" android:layout_width="0dp" android:layout_weight="1" android:layout_height="4dp" android:layout_marginEnd="3dp" android:background="#33E8A33D" />
-        <ImageView android:importantForAccessibility="no" android:id="@+id/widget_phase_4" android:layout_width="0dp" android:layout_weight="1" android:layout_height="4dp" android:layout_marginEnd="3dp" android:background="#33E8A33D" />
-        <ImageView android:importantForAccessibility="no" android:id="@+id/widget_phase_5" android:layout_width="0dp" android:layout_weight="1" android:layout_height="4dp" android:layout_marginEnd="3dp" android:background="#33E8A33D" />
-        <ImageView android:importantForAccessibility="no" android:id="@+id/widget_phase_6" android:layout_width="0dp" android:layout_weight="1" android:layout_height="4dp" android:layout_marginEnd="3dp" android:background="#33E8A33D" />
-        <ImageView android:importantForAccessibility="no" android:id="@+id/widget_phase_7" android:layout_width="0dp" android:layout_weight="1" android:layout_height="4dp" android:background="#33E8A33D" />
+        <ImageView android:importantForAccessibility="no" android:id="@+id/widget_phase_1" android:layout_width="0dp" android:layout_weight="1" android:layout_height="4dp" android:layout_marginEnd="3dp" android:background="#338B7CF6" />
+        <ImageView android:importantForAccessibility="no" android:id="@+id/widget_phase_2" android:layout_width="0dp" android:layout_weight="1" android:layout_height="4dp" android:layout_marginEnd="3dp" android:background="#338B7CF6" />
+        <ImageView android:importantForAccessibility="no" android:id="@+id/widget_phase_3" android:layout_width="0dp" android:layout_weight="1" android:layout_height="4dp" android:layout_marginEnd="3dp" android:background="#338B7CF6" />
+        <ImageView android:importantForAccessibility="no" android:id="@+id/widget_phase_4" android:layout_width="0dp" android:layout_weight="1" android:layout_height="4dp" android:layout_marginEnd="3dp" android:background="#338B7CF6" />
+        <ImageView android:importantForAccessibility="no" android:id="@+id/widget_phase_5" android:layout_width="0dp" android:layout_weight="1" android:layout_height="4dp" android:layout_marginEnd="3dp" android:background="#338B7CF6" />
+        <ImageView android:importantForAccessibility="no" android:id="@+id/widget_phase_6" android:layout_width="0dp" android:layout_weight="1" android:layout_height="4dp" android:layout_marginEnd="3dp" android:background="#338B7CF6" />
+        <ImageView android:importantForAccessibility="no" android:id="@+id/widget_phase_7" android:layout_width="0dp" android:layout_weight="1" android:layout_height="4dp" android:background="#338B7CF6" />
     </LinearLayout>
 </LinearLayout>
