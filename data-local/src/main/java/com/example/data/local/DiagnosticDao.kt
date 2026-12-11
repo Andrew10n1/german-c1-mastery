@@ -251,6 +251,9 @@ interface DiagnosticDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertSrsState(entity: SrsCardStateEntity)
 
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertNewSrsStates(entities: List<SrsCardStateEntity>): List<Long>
+
     @Query("SELECT * FROM diagnostic_session_logs ORDER BY timestamp DESC LIMIT 60")
     fun observeRecentLogs(): Flow<List<DiagnosticSessionLogEntity>>
 

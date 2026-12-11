@@ -32,10 +32,6 @@ object VocabImport {
         return Outcome(matched.values.toList(), unmatched)
     }
 
-    /** Matched cards that are not in training yet enter as due today, Leitner box 0. */
-    fun adopt(matched: List<Flashcard>, existing: Map<String, CardState>, today: Long): Map<String, CardState> =
-        matched.filter { it.id !in existing }.associate { it.id to CardState(0, today) }
-
     /** Lowercase, trimmed, leading article dropped, so "der Hund" and "Hund" match. */
     private fun key(text: String): String =
         text.trim().lowercase().split(Regex("\\s+")).dropWhile { it in ARTICLES }.joinToString(" ").trimEnd('.', '!', '?')

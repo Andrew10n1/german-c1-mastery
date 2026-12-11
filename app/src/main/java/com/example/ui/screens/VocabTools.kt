@@ -20,6 +20,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -31,7 +34,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.domain.vocabulary.Flashcard
-import com.example.domain.vocabulary.FlashcardStore
 import com.example.domain.vocabulary.VocabImport
 import com.example.domain.vocabulary.VocabPlacement
 import com.example.domain.vocabulary.VocabularyFrequencyRanker
@@ -47,9 +49,12 @@ private val ToolSoft = Color.White.copy(alpha = 0.84f)
 private val ToolAcc = HubAccent.Wortschatz
 
 @Composable
-internal fun VocabPlacementScreen(deck: List<Flashcard>, ranker: VocabularyFrequencyRanker?, store: FlashcardStore, today: Long, onDone: () -> Unit, onBack: () -> Unit) {
+internal fun VocabPlacementScreen(deck: List<Flashcard>, ranker: VocabularyFrequencyRanker?, enroll: suspend (Set<String>, Int) -> Int, onDone: () -> Unit, onBack: () -> Unit) {
     val sampled = remember(deck, ranker) { ranker?.let { VocabPlacement.sample(deck, it) }.orEmpty() }
     val answers = remember { mutableStateMapOf<String, Boolean>() }
+    val scope = rememberCoroutineScope()
+    var saving by remember { mutableStateOf(false) }
+    var failed by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 16.dp).testTag("vocab_placement")) {
         Text("EINSTUFUNG", style = DaylightLabel, color = ToolSoft)
         Spacer(Modifier.height(16.dp))
@@ -76,32 +81,47 @@ internal fun VocabPlacementScreen(deck: List<Flashcard>, ranker: VocabularyFrequ
             }
             else -> {
                 val result = remember(answers.size) { VocabPlacement.result(answers.toMap(), sampled, ranker) }
-                Text(
-                    if (result.knownUpTo == 0) "Die häufigsten Wörter sind für dich noch neu."
-                    else "Du kennst etwa die ersten ${result.knownUpTo} häufigsten Wörter.",
-                    style = daylightSerif(26.sp), color = ToolOnDark, modifier = Modifier.testTag("vocab_placement_result")
-                )
-                Spacer(Modifier.height(12.dp))
-                Text(
-                    "Grobe Schätzung aus ${sampled.size} Wörtern. Bekannte Wörter starten im Training auf Stufe 2 und kommen später wieder.",
-                    style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp), color = ToolSoft
-                )
-                Spacer(Modifier.weight(1f))
-                ImmersiveButton("Übernehmen", {
-                    VocabPlacement.seedStates(answers.toMap(), store.load(), today).forEach { (id, state) -> store.save(id, state) }
-                    onDone()
+                Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
+                    Text("Deine Stichprobe", style = daylightSerif(26.sp), color = ToolOnDark, modifier = Modifier.testTag("vocab_placement_result"))
+                    Spacer(Modifier.height(12.dp))
+                    Text("Die Stichprobe zählt Antworten. Sie schätzt nicht deinen gesamten Wortschatz.", style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp), color = ToolSoft)
+                    result.forEachIndexed { index, band ->
+                        Spacer(Modifier.height(12.dp))
+                        val count = band.known?.let { "$it von ${band.answered} als bekannt markiert" }
+                            ?: "Zu wenige Daten (${band.answered} von ${VocabPlacement.PER_BAND})"
+                        Text("Ränge ${band.range.first} bis ${band.range.last}: $count", style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp), color = ToolOnDark, modifier = Modifier.testTag("vocab_band_$index"))
+                    }
+                    Spacer(Modifier.height(12.dp))
+                    Text("Nur die Wörter, die du als bekannt markiert hast, werden eingeplant: neue Karten in zwei Tagen, bestehende Termine bleiben gleich.", style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp), color = ToolSoft)
+                }
+                val known = answers.filterValues { it }.keys.toSet()
+                if (failed) Text("Speichern fehlgeschlagen. Versuch es noch einmal.", color = ToolSoft)
+                ImmersiveButton(if (saving) "Wird gespeichert" else "Übernehmen", {
+                    if (!saving) {
+                        saving = true
+                        failed = false
+                        scope.launch {
+                            try { enroll(known, VocabPlacement.SEED_DELAY_DAYS); onDone() }
+                            catch (e: CancellationException) { throw e }
+                            catch (_: Exception) { failed = true }
+                            finally { saving = false }
+                        }
+                    }
                 }, "vocab_placement_apply", accent = ToolAcc)
                 Spacer(Modifier.height(12.dp))
-                ImmersiveButton("Verwerfen", onBack, "vocab_placement_discard", primary = false, accent = ToolAcc)
+                ImmersiveButton("Verwerfen", { if (!saving) onBack() }, "vocab_placement_discard", primary = false, accent = ToolAcc)
             }
         }
     }
 }
 
 @Composable
-internal fun VocabImportScreen(deck: List<Flashcard>, store: FlashcardStore, today: Long, onDone: () -> Unit, onBack: () -> Unit) {
+internal fun VocabImportScreen(deck: List<Flashcard>, enroll: suspend (Set<String>, Int) -> Int, onDone: () -> Unit, onBack: () -> Unit) {
     var text by rememberSaveable { mutableStateOf("") }
     var outcome by remember { mutableStateOf<VocabImport.Outcome?>(null) }
+    val scope = rememberCoroutineScope()
+    var saving by remember { mutableStateOf(false) }
+    var failed by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 16.dp).testTag("vocab_import")) {
         Text("LISTE IMPORTIEREN", style = DaylightLabel, color = ToolSoft)
         Spacer(Modifier.height(12.dp))
@@ -136,13 +156,24 @@ internal fun VocabImportScreen(deck: List<Flashcard>, store: FlashcardStore, tod
             }
             if (o.matched.isNotEmpty()) {
                 Spacer(Modifier.height(16.dp))
-                ImmersiveButton("In den Lauf aufnehmen", {
-                    VocabImport.adopt(o.matched, store.load(), today).forEach { (id, state) -> store.save(id, state) }
-                    onDone()
+                Text("Neue Karten werden heute fällig. Bestehende Termine bleiben gleich.", style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp), color = ToolSoft)
+                Spacer(Modifier.height(8.dp))
+                if (failed) Text("Speichern fehlgeschlagen. Versuch es noch einmal.", color = ToolSoft)
+                ImmersiveButton(if (saving) "Wird gespeichert" else "In den Lauf aufnehmen", {
+                    if (!saving) {
+                        saving = true
+                        failed = false
+                        scope.launch {
+                            try { enroll(o.matched.map { it.id }.toSet(), 0); onDone() }
+                            catch (e: CancellationException) { throw e }
+                            catch (_: Exception) { failed = true }
+                            finally { saving = false }
+                        }
+                    }
                 }, "vocab_import_apply", accent = ToolAcc)
             }
         }
         Spacer(Modifier.height(16.dp))
-        ImmersiveButton("Zurück", onBack, "vocab_import_back", primary = false, accent = ToolAcc)
+        ImmersiveButton("Zurück", { if (!saving) onBack() }, "vocab_import_back", primary = false, accent = ToolAcc)
     }
 }

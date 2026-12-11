@@ -36,7 +36,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.domain.engine.MasterControlState
 import com.example.ui.ds.DsIconAction
-import com.example.ui.ds.sonareGlow
 import com.example.ui.ds.DsPhaseRibbon
 import com.example.ui.ds.DsSpace
 import com.example.ui.icons.AppIcon
@@ -259,15 +258,6 @@ private fun SessionHeader(
                             modifier = Modifier
                                 .weight(1f)
                                 .height(if (current) 5.dp else 3.dp)
-                                // The live step carries a soft ember halo: the eye finds "where am I" first.
-                                .then(
-                                    if (current) Modifier.sonareGlow(
-                                        color = com.example.ui.ds.DaylightColors.Ember,
-                                        alpha = 0.55f,
-                                        centerY = 0.5f,
-                                        radiusFraction = 1.6f
-                                    ) else Modifier
-                                )
                                 .clip(RoundedCornerShape(3.dp))
                                 .background(
                                     when {

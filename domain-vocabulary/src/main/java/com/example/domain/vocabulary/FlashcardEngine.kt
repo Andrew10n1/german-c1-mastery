@@ -171,12 +171,13 @@ object FlashcardEngine {
      * Session queue: due cards first (most overdue first), then new cards in a
      * day-rotated order so each day starts at a different place of the deck.
      */
-    fun buildSession(deck: List<Flashcard>, states: Map<String, CardState>, today: Long, size: Int = 12, maxNew: Int = 6, rankOf: ((Flashcard) -> Int)? = null): List<Flashcard> {
-        val due = deck.filter { states[it.id]?.let { s -> s.dueDay <= today } == true }
-            .sortedBy { states.getValue(it.id).dueDay }
+    fun buildSession(deck: List<Flashcard>, states: Map<String, CardState>, today: Long, size: Int = 12, maxNew: Int = 6, rankOf: ((Flashcard) -> Int)? = null,
+        sharedDueAt: Map<String, Long> = emptyMap(), now: Long = today * 86_400_000L): List<Flashcard> {
+        val due = deck.mapNotNull { card -> dueAt(card.id, states, sharedDueAt)?.takeIf { it <= now }?.let { card to it } }
+            .sortedBy { it.second }.map { it.first }
         val picked = due.take(size)
         val room = (size - picked.size).coerceAtLeast(0)
-        val fresh = deck.filter { it.id !in states }
+        val fresh = deck.filter { it.id !in states && it.id !in sharedDueAt }
         val newCards = if (fresh.isEmpty()) emptyList() else {
             val start = ((today % fresh.size) + fresh.size).toInt() % fresh.size
             // Frequency recipe: when ranks are known, the most frequent expressions come first.
@@ -188,8 +189,12 @@ object FlashcardEngine {
         return picked + newCards
     }
 
-    fun dueCount(deck: List<Flashcard>, states: Map<String, CardState>, today: Long): Int =
-        deck.count { states[it.id]?.let { s -> s.dueDay <= today } == true }
+    private fun dueAt(id: String, states: Map<String, CardState>, sharedDueAt: Map<String, Long>): Long? =
+        sharedDueAt[id] ?: states[id]?.let { it.dueDay * 86_400_000L }
+
+    fun dueCount(deck: List<Flashcard>, states: Map<String, CardState>, today: Long,
+        sharedDueAt: Map<String, Long> = emptyMap(), now: Long = today * 86_400_000L): Int =
+        deck.count { dueAt(it.id, states, sharedDueAt)?.let { due -> due <= now } == true }
 
     /**
      * Engine SRS bridge (Lane P audit, 3 Dec 2026, Instinct): flashcard grades also feed the

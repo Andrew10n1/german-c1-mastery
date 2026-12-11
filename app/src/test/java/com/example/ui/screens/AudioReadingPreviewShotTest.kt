@@ -149,7 +149,7 @@ class AudioReadingPreviewShotTest : BeatShotTestBase() {
         compose.onNodeWithTag("flashcards_start").performClick()
         settle()
         shot("audio_reading_flashcards_front")
-        compose.onNodeWithTag("flashcards_reveal").performClick()
+        compose.onNodeWithTag("vocab_learn").performClick()
         settle()
         shot("audio_reading_flashcards_back")
     }

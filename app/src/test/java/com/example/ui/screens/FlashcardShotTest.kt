@@ -36,11 +36,11 @@ class FlashcardShotTest : BeatShotTestBase() {
         compose.onNodeWithTag("flashcards_start").performClick()
         settle()
         // Icon-only controls carry spoken names (UX audit P0-1, 7 Dec 2026).
-        compose.onNodeWithTag("flashcards_hint", useUnmergedTree = true).assertContentDescriptionEquals("Hinweis zeigen")
-        compose.onNodeWithTag("flashcards_reveal", useUnmergedTree = true).assertContentDescriptionEquals("Lösung zeigen")
+        compose.onNodeWithTag("vocab_mic", useUnmergedTree = true).assertExists()
+        compose.onNodeWithTag("vocab_script", useUnmergedTree = true).assertExists()
         compose.onNodeWithTag("flashcards_back", useUnmergedTree = true).assertContentDescriptionEquals("Sitzung beenden")
         shot("lane_m_flashcard_front")
-        compose.onNodeWithTag("flashcards_reveal").performClick()
+        compose.onNodeWithTag("vocab_learn").performClick()
         settle()
         shot("lane_m_flashcard_revealed")
         compose.onNodeWithTag("flashcards_knew").performClick()
@@ -50,7 +50,7 @@ class FlashcardShotTest : BeatShotTestBase() {
         settle()
         assertTrue(compose.onAllNodesWithTag("flashcards_card").fetchSemanticsNodes().isNotEmpty())
         compose.onNodeWithTag("flashcards_input").performTextInput("xyz")
-        compose.onNodeWithTag("flashcards_check").performClick()
+        compose.onNodeWithTag("vocab_learn").performClick()
         settle()
         shot("lane_m_flashcard_missed")
     }

@@ -32,24 +32,15 @@ class VocabPlacementImportTest {
         VocabPlacement.BANDS.indices.forEach { b -> assertEquals(VocabPlacement.PER_BAND, s.count { band(it) == b }) }
     }
 
-    @Test fun resultReportsTopOfUnbrokenKnownRun() {
-        val s = VocabPlacement.sample(deckAcrossBands(), ranker)
-        val knowFirstThree = s.associate { it.id to (band(it) <= 2) }
-        assertEquals(VocabPlacement.BANDS[2].last, VocabPlacement.result(knowFirstThree, s, ranker).knownUpTo)
-        // A gap stops the run: bands 0 and 2 known, band 1 not.
-        val gap = s.associate { it.id to (band(it) == 0 || band(it) == 2) }
-        assertEquals(VocabPlacement.BANDS[0].last, VocabPlacement.result(gap, s, ranker).knownUpTo)
-        assertEquals(0, VocabPlacement.result(s.associate { it.id to false }, s, ranker).knownUpTo)
-    }
-
-    @Test fun seedStatesSeedKnownWordsAndKeepExistingState() {
-        val seeds = VocabPlacement.seedStates(
-            mapOf("a" to true, "b" to false, "c" to true),
-            mapOf("c" to CardState(5, 99L)),
-            today = 10L
-        )
-        assertEquals(setOf("a"), seeds.keys)
-        assertEquals(CardState(VocabPlacement.SEED_BOX, 10L + FlashcardEngine.intervals[VocabPlacement.SEED_BOX]), seeds.getValue("a"))
+    @Test fun resultReportsOnlyActualSampleAndTreatsThinBandsAsNoData() {
+        val sampled = VocabPlacement.sample(deckAcrossBands(), ranker)
+        val first = sampled.filter { band(it) == 0 }
+        val second = sampled.filter { band(it) == 1 }.take(3)
+        val answers = (first + second).associate { it.id to (it in first.take(4)) }
+        val result = VocabPlacement.result(answers, sampled, ranker)
+        assertEquals(VocabPlacement.BandResult(1..500, 6, 4), result[0])
+        assertEquals(VocabPlacement.BandResult(501..1500, 3, null), result[1])
+        assertEquals(VocabPlacement.BandResult(1501..3000, 0, null), result[2])
     }
 
     @Test fun parseSplitsTrimsAndDedupes() {
@@ -62,8 +53,17 @@ class VocabPlacementImportTest {
         assertEquals(listOf("Vogel"), o.unmatched)
     }
 
-    @Test fun adoptEntersOnlyNewCardsDueToday() {
-        val a = VocabImport.adopt(listOf(card("h", "der Hund"), card("k", "Katze")), mapOf("k" to CardState(3, 50L)), today = 7L)
-        assertEquals(mapOf("h" to CardState(0, 7L)), a)
+    @Test fun sharedScheduleControlsFreshAndDueBeforeExactTimestamp() {
+        val due = card("due", "Hund")
+        val delayed = card("delayed", "Katze")
+        val fresh = card("fresh", "Vogel")
+        val legacy = card("legacy", "Fisch")
+        val deck = listOf(due, delayed, fresh, legacy)
+        val local = mapOf("delayed" to CardState(2, 7L), "legacy" to CardState(1, 7L))
+        val now = 7L * 86_400_000L + 1_000L
+        val shared = mapOf("due" to now, "delayed" to now + 1L)
+        assertEquals(2, FlashcardEngine.dueCount(deck, local, 7L, shared, now))
+        assertEquals(listOf("legacy", "due", "fresh"), FlashcardEngine.buildSession(deck, local, 7L, sharedDueAt = shared, now = now).map { it.id })
+        assertEquals(3, FlashcardEngine.dueCount(deck, local, 7L, shared, now + 1L))
     }
 }

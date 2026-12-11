@@ -5,6 +5,7 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.provider.MediaStore
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -12,6 +13,13 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToIndex
+import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.SemanticsProperties
+import com.example.data.local.AppDatabase
+import com.example.domain.vocabulary.FlashcardStore
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.Assert.assertTrue
@@ -46,6 +54,96 @@ class PrimaryNavigationDeviceTest {
 
     private fun back() = compose.activityRule.scenario.onActivity {
         it.onBackPressedDispatcher.onBackPressed()
+    }
+
+    @Test fun openTheRealVocabDeckFromStudio() {
+        await("nav_studio")
+        compose.onNodeWithTag("nav_studio").performClick()
+        compose.onNodeWithTag("studio_tool_review").performScrollTo().performClick()
+        await("flashcards_start")
+        compose.onNodeWithTag("flashcards_start").performClick()
+        await("flashcards_card")
+        compose.onNodeWithTag("flashcards_input").assertIsDisplayed()
+        compose.waitForIdle()
+        val automation = InstrumentationRegistry.getInstrumentation().uiAutomation
+        // Semantics reach the new state before the compositor paints it. Wait
+        // for actual accessibility content, then a settled Android frame.
+        compose.waitUntil(10_000) {
+            fun containsLearn(node: android.view.accessibility.AccessibilityNodeInfo?): Boolean {
+                if (node == null) return false
+                if (node.text?.toString() == "Learn word") return true
+                return (0 until node.childCount).any { containsLearn(node.getChild(it)) }
+            }
+            containsLearn(automation.rootInActiveWindow)
+        }
+        android.os.SystemClock.sleep(700)
+        capture("vocab-cloze-live-deck")
+        compose.onNodeWithTag("vocab_learn").performClick()
+        await("flashcards_answer")
+    }
+
+    @Test fun placementAndImportEnrollWithoutReviewsAndKeepTheirDueTimesAfterRestart() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val dao = AppDatabase.getInstance(context).diagnosticDao()
+        val original = runBlocking { dao.getAllSrsStatesOnce().associateBy { it.cardId } }
+        val localOriginal = FlashcardStore(context).load()
+        val evidenceBefore = runBlocking { dao.getMasteryEvents().map { it.eventId }.toSet() }
+        fun enter() {
+            await("nav_studio")
+            compose.onNodeWithTag("nav_studio").performClick()
+            compose.onNodeWithTag("studio_tool_review").performScrollTo().performClick()
+            await("flashcards_start")
+        }
+        enter()
+        compose.onNodeWithTag("flashcards_placement").performScrollTo().performClick()
+        await("vocab_placement_word")
+        fun progress() = compose.onAllNodesWithTag("vocab_placement_progress").fetchSemanticsNodes()
+            .firstOrNull()?.config?.get(SemanticsProperties.Text)?.firstOrNull()?.text.orEmpty()
+        val total = progress().substringAfterLast(' ').toInt()
+        val sample = mutableListOf<String>()
+        val placementStart = System.currentTimeMillis()
+        repeat(total) { step ->
+            await("vocab_placement_word")
+            sample.add(compose.onNodeWithTag("vocab_placement_word").fetchSemanticsNode().config[SemanticsProperties.Text].first().text)
+            compose.onNodeWithTag(if (step == 0) "vocab_placement_known" else "vocab_placement_unknown").performClick()
+        }
+        await("vocab_placement_result")
+        compose.onNodeWithTag("vocab_band_0").assertExists()
+        compose.onNodeWithTag("vocab_placement_apply").performClick()
+        await("flashcards_start")
+        val afterPlacement = runBlocking { dao.getAllSrsStatesOnce().associateBy { it.cardId } }
+        val seeded = (afterPlacement - original.keys).values.single()
+        assertTrue(seeded.nextReviewAt >= placementStart + 2 * 86_400_000L)
+        assertTrue(seeded.nextReviewAt <= System.currentTimeMillis() + 2 * 86_400_000L)
+        assertEquals(0, seeded.repetitions)
+        assertEquals(0, seeded.lastQuality)
+        assertEquals(0L, seeded.lastReviewedAt)
+        assertNull(FlashcardStore(context).load()[seeded.cardId])
+        compose.onNodeWithTag("flashcards_import").performScrollTo().performClick()
+        await("vocab_import_input")
+        compose.onNodeWithTag("vocab_import_input").performTextInput(sample[0] + "\n" + sample.first { it != sample[0] })
+        compose.onNodeWithTag("vocab_import_check").performScrollTo().performClick()
+        await("vocab_import_apply")
+        val importStart = System.currentTimeMillis()
+        compose.onNodeWithTag("vocab_import_apply").performScrollTo().performClick()
+        await("flashcards_start")
+        val afterImport = runBlocking { dao.getAllSrsStatesOnce().associateBy { it.cardId } }
+        val imported = (afterImport - afterPlacement.keys).values.single()
+        assertTrue(imported.nextReviewAt in importStart..System.currentTimeMillis())
+        assertEquals(seeded, afterImport[seeded.cardId])
+        original.forEach { (id, row) -> assertEquals(row, afterImport[id]) }
+        assertEquals(localOriginal, FlashcardStore(context).load())
+        assertEquals(evidenceBefore, runBlocking { dao.getMasteryEvents().map { it.eventId }.toSet() })
+        back()
+        compose.activityRule.scenario.recreate()
+        enter()
+        val reopened = runBlocking { dao.getAllSrsStatesOnce().associateBy { it.cardId } }
+        assertEquals(afterImport, reopened)
+        val now = System.currentTimeMillis()
+        assertTrue(imported.nextReviewAt <= now && seeded.nextReviewAt > now)
+        compose.onNodeWithTag("flashcards_start").performClick()
+        await("flashcards_card")
+        compose.onNodeWithTag("flashcards_input").assertIsDisplayed()
     }
 
     @Test fun dockSwitchesAndKeepsExploreSelectionAndChannelBackStack() {
