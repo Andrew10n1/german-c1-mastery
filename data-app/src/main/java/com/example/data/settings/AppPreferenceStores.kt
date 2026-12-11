@@ -150,6 +150,8 @@ object SessionProgressPrefs {
     val SKIPPED_BEAT_IDS = stringSetPreferencesKey("skipped_beat_ids")
     /** Widget-facing: "completed/total" beats of today's session, e.g. "3/7". */
     val TODAY_PHASE_PROGRESS = stringPreferencesKey("today_phase_progress")
+    /** Goal haptic (11 Dec 2026): the epoch day the goal-reached buzz last fired, so it fires once a day. */
+    val GOAL_HAPTIC_EPOCH_DAY = longPreferencesKey("goal_haptic_epoch_day")
 }
 
 object ReaderPrefs {

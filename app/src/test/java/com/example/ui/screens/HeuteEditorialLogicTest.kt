@@ -35,6 +35,14 @@ class HeuteEditorialLogicTest {
         assertFalse(heuteGoalReached(5, 0))
     }
 
+    @Test fun goalHapticFiresOncePerDay() {
+        val today = 20400L
+        assertTrue(heuteGoalHapticDue(null, today))
+        assertTrue(heuteGoalHapticDue(today - 1, today))
+        assertFalse(heuteGoalHapticDue(today, today))
+        assertTrue(heuteGoalHapticDue(today, today + 1))
+    }
+
     @Test fun ringDescriptionIsPluralCorrectGerman() {
         assertEquals("Tagesziel: 1 von 20 Minuten", heuteGoalRingDescription(1, 20))
         assertEquals("Tagesziel: 10 von 20 Minuten", heuteGoalRingDescription(10, 20))

@@ -43,7 +43,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.datastore.preferences.core.edit
+import com.example.data.settings.sessionProgressDataStore
 import com.example.ui.ds.DaylightButtonText
+import kotlinx.coroutines.flow.first
 import com.example.ui.ds.DaylightColors
 import com.example.ui.ds.DaylightGlass
 import com.example.ui.ds.DaylightSkill
@@ -281,6 +284,21 @@ internal fun HeuteCover(
             // Goal block: ring (violet, gold once the goal is reached), minutes caption, gold streak line,
             // week strip. Nothing is drawn for numbers that do not exist (no zero streak, no goal-less ring).
             val goalReached = heuteGoalReached(minutesToday, goalMinutes)
+            // Goal moment (11 Dec 2026, item 10, lane S): one long-press haptic the first time the
+            // learner SEES today's reached goal. The day is persisted only when the haptic actually
+            // fired (it is a quiet no-op where haptics are off, unsupported or under test), so a real
+            // device never loses its one buzz to a failed attempt.
+            val goalHaptics = com.example.ui.ds.rememberSonareFeedback()
+            val goalContext = androidx.compose.ui.platform.LocalContext.current
+            androidx.compose.runtime.LaunchedEffect(goalReached) {
+                if (!goalReached) return@LaunchedEffect
+                val today = currentLocalEpochDay()
+                val store = goalContext.sessionProgressDataStore
+                val firedDay = store.data.first()[com.example.data.settings.SessionProgressPrefs.GOAL_HAPTIC_EPOCH_DAY]
+                if (heuteGoalHapticDue(firedDay, today) && goalHaptics.goal()) {
+                    store.edit { it[com.example.data.settings.SessionProgressPrefs.GOAL_HAPTIC_EPOCH_DAY] = today }
+                }
+            }
             val caption = minutesLine ?: heuteGoalCaption(minutesToday, goalMinutes)
             if (goalMinutes > 0 || streakLine != null || caption != null || weekDays.isNotEmpty()) {
                 Row(

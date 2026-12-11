@@ -115,6 +115,14 @@ internal fun heuteGoalFraction(minutesToday: Int, goalMinutes: Int): Float =
 internal fun heuteGoalReached(minutesToday: Int, goalMinutes: Int): Boolean =
     goalMinutes > 0 && minutesToday >= goalMinutes
 
+/**
+ * Goal-moment gate (11 Dec 2026, item 10, lane S): the long-press haptic fires the first time the
+ * learner sees today's reached goal, never again that day - not on recomposition, navigation back
+ * or app restart. [firedEpochDay] is the persisted day it last fired, null = never.
+ */
+internal fun heuteGoalHapticDue(firedEpochDay: Long?, todayEpochDay: Long): Boolean =
+    firedEpochDay == null || firedEpochDay != todayEpochDay
+
 /** "1 Minute" / "20 Minuten". */
 internal fun heuteMinuten(n: Int): String = if (n == 1) "1 Minute" else "$n Minuten"
 
