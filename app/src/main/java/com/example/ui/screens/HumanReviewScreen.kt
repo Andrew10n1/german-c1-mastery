@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
@@ -38,7 +37,9 @@ import com.example.domain.engine.ReviewItem
 import com.example.domain.engine.ReviewVerdict
 import com.example.ui.ds.AppButton
 import com.example.ui.ds.AppButtonStyle
-import com.example.ui.ds.DaylightColors
+import com.example.ui.ds.SonareColor
+import com.example.ui.ds.SonareSpace
+import com.example.ui.ds.SonareType
 import com.example.ui.ds.GlassPanel
 import kotlin.math.abs
 import kotlin.math.roundToInt
@@ -112,46 +113,37 @@ internal fun HumanReviewScreen(
     LaneHDaylightScreen(
         kicker = "Qualität",
         hero = LaneHHero.JOURNAL,
+        showScene = false,
         title = "Inhalte prüfen",
         subtitle = "Ein paar Aufgaben am Tag. Wische nach rechts, wenn alles stimmt.",
         onBack = onBack,
         modifier = modifier.testTag("review_screen")
     ) {
         if (ui == null) {
-            Text("Lädt …", color = DaylightColors.Ivory, modifier = Modifier.testTag("review_loading"))
+            InsightLoading(label = "Lädt …", tag = "review_loading")
             return@LaneHDaylightScreen
         }
-        GlassPanel {
-            Text(
-                "Heute ${ui.doneToday} von ${ui.quota}",
-                style = MaterialTheme.typography.titleMedium, color = DaylightColors.Ivory,
-                modifier = Modifier.testTag("review_today")
+        Column(verticalArrangement = Arrangement.spacedBy(SonareSpace.sm)) {
+            InsightLead(
+                kicker = "Heute",
+                headline = "Heute ${ui.doneToday} von ${ui.quota}",
+                headlineTag = "review_today",
             )
+            InsightBar(ui.doneToday.toFloat() / ui.quota.coerceAtLeast(1))
             Text(
                 "Grammatik: ${ui.grammar.approved} von ${ui.grammar.total} geprüft · Sprechen: ${ui.speaking.approved} von ${ui.speaking.total} geprüft" +
                     if (ui.needsFix > 0) " · ${ui.needsFix} markiert" else "",
-                style = MaterialTheme.typography.bodySmall, color = DaylightColors.Ivory.copy(alpha = 0.92f),
+                style = InsightBodyStyle, color = SonareColor.TextSecondary,
                 modifier = Modifier.testTag("review_progress")
-            )
-            Text(
-                "Diese Aufgaben hat ein Sprachmodell geschrieben. Du prüfst sie als Lernender, nicht als Lehrkraft: " +
-                    "Geprüfte Aufgaben tragen das Label „${HumanReviewQueue.APPROVED_LABEL_DE}“.",
-                style = MaterialTheme.typography.labelSmall, color = DaylightColors.Cream,
-                modifier = Modifier.testTag("review_note")
             )
         }
         val current = ui.today.firstOrNull()
         if (current == null) {
-            GlassPanel(modifier = Modifier.testTag("review_done")) {
-                Text(
-                    if (ui.doneToday >= ui.quota) "Für heute geschafft." else "Nichts mehr zu prüfen.",
-                    style = MaterialTheme.typography.titleMedium, color = DaylightColors.Ivory
-                )
-                Text(
-                    "Morgen kommen die nächsten Aufgaben.",
-                    style = MaterialTheme.typography.bodySmall, color = DaylightColors.Ivory.copy(alpha = 0.92f)
-                )
-            }
+            InsightEmpty(
+                title = if (ui.doneToday >= ui.quota) "Für heute geschafft." else "Nichts mehr zu prüfen.",
+                body = "Morgen kommen die nächsten Aufgaben.",
+                tag = "review_done",
+            )
         } else {
             // key() gives every card its own drag state, so the next card always starts centred.
             androidx.compose.runtime.key(current.id) {
@@ -169,13 +161,18 @@ internal fun HumanReviewScreen(
             }
         }
         if (ui.lastDecidedId != null) {
-            AppButton(text = "Rückgängig", onClick = onUndo, style = AppButtonStyle.Secondary, tag = "review_undo")
+            AppButton(text = "Rückgängig", onClick = onUndo, style = AppButtonStyle.Tertiary, tag = "review_undo")
         }
+        InsightNote(
+            "Diese Aufgaben hat ein Sprachmodell geschrieben. Du prüfst sie als Lernender, nicht als Lehrkraft: " +
+                "Geprüfte Aufgaben tragen das Label „${HumanReviewQueue.APPROVED_LABEL_DE}“.",
+            modifier = Modifier.testTag("review_note")
+        )
     }
 }
 
-private val ApproveGreen = Color(0xFF3FA66B)
-private val FlagRed = Color(0xFFD9594C)
+private val ApproveGreen = SonareColor.Success
+private val FlagRed = SonareColor.Error
 
 /** Horizontal swipe: past [SWIPE_COMMIT_DP] the card leaves and the matching verdict fires; short of it the card springs back. */
 @Composable
@@ -222,22 +219,22 @@ private fun SwipeCard(item: ReviewItem, onApprove: () -> Unit, onFlag: () -> Uni
         GlassPanel {
             Text(
                 if (item.bank == ReviewBank.GRAMMAR) "GRAMMATIK · ${item.titleDe}" else "SPRECHEN · ${item.titleDe}",
-                style = MaterialTheme.typography.labelSmall, color = DaylightColors.Cream,
+                style = SonareType.kicker, color = SonareColor.AccentText,
                 modifier = Modifier.testTag("review_card_title")
             )
             item.lines.forEach { line ->
                 Column(Modifier.padding(top = 6.dp)) {
-                    Text(line.label, style = MaterialTheme.typography.labelSmall, color = DaylightColors.Ivory.copy(alpha = 0.7f))
+                    Text(line.label, style = InsightCaptionStyle, color = SonareColor.TextTertiary)
                     Text(
                         line.text,
-                        style = if (line.emphasis) MaterialTheme.typography.titleSmall else MaterialTheme.typography.bodyMedium,
-                        color = DaylightColors.Ivory
+                        style = if (line.emphasis) SonareType.uiHeading else InsightBodyStyle,
+                        color = SonareColor.TextPrimary
                     )
                 }
             }
             Text(
                 "← fehlerhaft      stimmt →",
-                style = MaterialTheme.typography.labelSmall, color = DaylightColors.Ivory.copy(alpha = 0.6f),
+                style = InsightCaptionStyle, color = SonareColor.TextTertiary,
                 modifier = Modifier.padding(top = 10.dp)
             )
         }

@@ -3,7 +3,8 @@ package com.example.ui.screens
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -17,7 +18,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.data.curriculum.GrammarClozeItem
 import com.example.data.curriculum.GrammarClozeLoader
 import com.example.data.curriculum.GrammarRoundBuilder
@@ -35,8 +35,9 @@ import com.example.domain.engine.GrammarPatternCatalog
 import com.example.domain.engine.GrammarPatternStore
 import com.example.ui.ds.AppButton
 import com.example.ui.ds.AppButtonStyle
-import com.example.ui.ds.DaylightColors
-import com.example.ui.ds.GlassPanel
+import com.example.ui.ds.SonareColor
+import com.example.ui.ds.SonareSpace
+import com.example.ui.ds.SonareType
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -114,19 +115,25 @@ internal fun GrammarFaelligScreen(
     LaneHDaylightScreen(
         kicker = "Grammatik",
         hero = LaneHHero.JOURNAL,
+        showScene = false,
         title = "Grammatik fällig",
-        subtitle = "Muster aus echten Sätzen, im Rhythmus deines Gedächtnisses.",
         onBack = onBack,
         modifier = modifier.testTag("grammar_faellig_screen"),
     ) {
         val r = round
         if (data == null) {
-            Text("Lädt …", color = DaylightColors.Ivory, modifier = Modifier.testTag("grammar_faellig_loading"))
+            InsightLoading(label = "Lädt …", tag = "grammar_faellig_loading")
         } else if (r != null) {
             GrammarRoundRunner(
                 exercises = r,
                 onFinished = { tally -> onRoundFinished(tally); round = null },
                 onExit = { round = null }
+            )
+        } else if (data.items.isEmpty()) {
+            InsightEmpty(
+                title = "Die Satzsammlung fehlt.",
+                body = "Die Sätze für die Grammatikrunden konnten nicht geladen werden. Starte die App neu, dann versucht sie es noch einmal.",
+                tag = "grammar_faellig_unavailable",
             )
         } else {
             GrammarOverview(data) { patterns -> round = buildRound(data, patterns) }
@@ -148,48 +155,52 @@ private fun buildRound(data: GrammarFaelligData, patterns: List<GrammarPattern>)
 private fun GrammarOverview(data: GrammarFaelligData, start: (List<GrammarPattern>) -> Unit) {
     val due = data.due
     val dueIds = due.map { it.pattern.id }.toSet()
-    GlassPanel {
-        Text(
-            if (due.isEmpty()) "Gerade ist kein Muster fällig." else if (due.size == 1) "1 Muster fällig" else "${due.size} Muster fällig",
-            style = MaterialTheme.typography.titleMedium, color = DaylightColors.Ivory,
-            modifier = Modifier.testTag("grammar_faellig_count")
-        )
-        Text(
-            "Die Sätze stammen aus echten Texten (Wikipedia, Wikinews, Tatoeba); Lücke und Antworten sind regelbasiert gebildet, ohne KI.",
-            style = MaterialTheme.typography.bodySmall, color = DaylightColors.Ivory.copy(alpha = 0.92f),
-            modifier = Modifier.testTag("grammar_faellig_note")
-        )
-    }
-    due.forEach { d ->
-        GlassPanel(modifier = Modifier.testTag("grammar_pattern_row_${d.pattern.id}")) {
-            Text(d.pattern.nameDe, style = MaterialTheme.typography.titleMedium, color = DaylightColors.Ivory)
-            Text(d.pattern.hintDe, style = MaterialTheme.typography.bodySmall, color = DaylightColors.Ivory.copy(alpha = 0.92f))
-            Text(
-                if (d.isNew) "Neu: kommt aus deinem Fehler-Journal."
-                else "Erinnerung ca. ${((d.retrievability ?: 0f) * 100).toInt()} %",
-                style = MaterialTheme.typography.labelSmall, color = DaylightColors.Cream
-            )
-        }
-    }
+    InsightLead(
+        kicker = "Im Rhythmus deines Gedächtnisses",
+        headline = if (due.isEmpty()) "Nichts fällig" else if (due.size == 1) "1 Muster fällig" else "${due.size} Muster fällig",
+        support = if (due.isEmpty()) "Gerade ist kein Muster fällig." else "Muster aus echten Sätzen, die du jetzt wiederholen solltest.",
+        headlineTag = "grammar_faellig_count",
+    )
     if (due.isNotEmpty()) {
         AppButton(
             text = "Runde starten",
             onClick = { start(due.map { it.pattern }) },
             tag = "grammar_round_start"
         )
+        InsightSection("Fällig") {
+            due.forEach { d ->
+                InsightRow(modifier = Modifier.testTag("grammar_pattern_row_${d.pattern.id}")) {
+                    Text(d.pattern.nameDe, style = SonareType.title3, color = SonareColor.TextPrimary)
+                    Text(d.pattern.hintDe, style = InsightBodyStyle, color = SonareColor.TextSecondary)
+                    if (d.isNew) {
+                        Text("Neu: kommt aus deinem Fehler-Journal.", style = InsightCaptionStyle.copy(fontWeight = FontWeight.SemiBold), color = SonareColor.AccentText)
+                    } else {
+                        val pct = ((d.retrievability ?: 0f) * 100).toInt()
+                        InsightBarRow(label = "Erinnerung", value = "$pct %", fraction = pct / 100f, labelWidth = 84.dp)
+                    }
+                }
+            }
+        }
     }
     val rest = GrammarPatternCatalog.all.filter { it.id in data.available && it.id !in dueIds }
     if (rest.isNotEmpty()) {
-        Text("Weitere Muster", style = MaterialTheme.typography.titleSmall, color = DaylightColors.Ivory)
-        rest.forEach { p ->
-            AppButton(
-                text = "${p.nameDe} üben",
-                onClick = { start(listOf(p)) },
-                style = AppButtonStyle.Secondary,
-                tag = "grammar_pattern_start_${p.id}"
-            )
+        InsightSection("Weitere Muster") {
+            Column(Modifier.padding(top = SonareSpace.sm), verticalArrangement = Arrangement.spacedBy(SonareSpace.sm)) {
+                rest.forEach { p ->
+                    AppButton(
+                        text = "${p.nameDe} üben",
+                        onClick = { start(listOf(p)) },
+                        style = AppButtonStyle.Secondary,
+                        tag = "grammar_pattern_start_${p.id}"
+                    )
+                }
+            }
         }
     }
+    InsightNote(
+        "Die Sätze stammen aus echten Texten (Wikipedia, Wikinews, Tatoeba); Lücke und Antworten sind regelbasiert gebildet, ohne KI.",
+        modifier = Modifier.testTag("grammar_faellig_note")
+    )
 }
 
 @Composable
@@ -202,32 +213,41 @@ private fun GrammarRoundRunner(
     var picked by remember(index) { mutableIntStateOf(-1) }
     val results = remember { mutableMapOf<String, Pair<Int, Int>>() }
     if (exercises.isEmpty()) {
-        Text("Für dieses Muster gibt es gerade keine Sätze.", color = DaylightColors.Ivory, modifier = Modifier.testTag("grammar_round_empty"))
-        AppButton(text = "Zurück", onClick = onExit, style = AppButtonStyle.Tertiary, tag = "grammar_round_exit")
+        InsightEmpty(
+            title = "Keine Sätze.",
+            body = "Für dieses Muster gibt es gerade keine Sätze.",
+            tag = "grammar_round_empty",
+            action = { AppButton(text = "Zurück", onClick = onExit, style = AppButtonStyle.Tertiary, tag = "grammar_round_exit") },
+        )
         return
     }
     if (index >= exercises.size) {
         val right = results.values.sumOf { it.first }
-        Text(
-            "Geschafft: $right von ${exercises.size} richtig.",
-            style = MaterialTheme.typography.titleMedium, color = DaylightColors.Ivory,
-            modifier = Modifier.testTag("grammar_round_done")
+        InsightLead(
+            kicker = "Runde beendet",
+            headline = "Geschafft: $right von ${exercises.size} richtig.",
+            headlineTag = "grammar_round_done",
         )
-        results.forEach { (id, ct) ->
-            Text(
-                "${GrammarPatternCatalog.byId(id)?.nameDe ?: id}: ${ct.first} von ${ct.second}",
-                color = DaylightColors.Ivory.copy(alpha = 0.92f), fontSize = 14.sp
-            )
+        InsightSection("Nach Muster") {
+            results.forEach { (id, ct) ->
+                InsightBarRow(
+                    label = GrammarPatternCatalog.byId(id)?.nameDe ?: id,
+                    value = "${ct.first}/${ct.second}",
+                    fraction = if (ct.second > 0) ct.first.toFloat() / ct.second else 0f,
+                    labelWidth = 120.dp,
+                )
+            }
         }
         AppButton(text = "Fertig", onClick = { onFinished(results.toMap()) }, tag = "grammar_round_finish")
         return
     }
     val e = exercises[index]
     val pattern = GrammarPatternCatalog.byId(e.patternId)
-    Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text("Übung ${index + 1} von ${exercises.size}", fontSize = 13.sp, color = DaylightColors.Cream)
-        pattern?.let { Text(it.nameDe, fontSize = 13.sp, color = DaylightColors.Cream, modifier = Modifier.testTag("grammar_round_pattern")) }
-        Text(e.gapSentence, fontSize = 17.sp, color = DaylightColors.Ivory, modifier = Modifier.testTag("grammar_round_sentence"))
+    Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(SonareSpace.lg)) {
+        InsightSteps(total = exercises.size, reached = index + 1)
+        Text("Übung ${index + 1} von ${exercises.size}", style = InsightCaptionStyle, color = SonareColor.TextTertiary)
+        pattern?.let { Text(it.nameDe, style = SonareType.kicker, color = SonareColor.AccentText, modifier = Modifier.testTag("grammar_round_pattern")) }
+        Text(e.gapSentence, style = SonareType.readingLg, color = SonareColor.TextPrimary, modifier = Modifier.testTag("grammar_round_sentence"))
         e.options.forEachIndexed { i, option ->
             val answered = picked >= 0
             val label = when {
@@ -252,9 +272,9 @@ private fun GrammarRoundRunner(
             )
         }
         if (picked >= 0) {
-            Text(e.solutionSentence, fontSize = 15.sp, color = DaylightColors.Ivory, modifier = Modifier.testTag("grammar_round_solution"))
-            Text("Quelle: ${e.sourceLabel}", fontSize = 12.sp, color = DaylightColors.Cream, modifier = Modifier.testTag("grammar_round_source"))
-            ExerciseFeedbackRow(itemId = e.id, band = null, contentColor = DaylightColors.Ivory)
+            Text(e.solutionSentence, style = SonareType.readingSm, color = SonareColor.TextPrimary, modifier = Modifier.testTag("grammar_round_solution"))
+            Text("Quelle: ${e.sourceLabel}", style = InsightCaptionStyle, color = SonareColor.TextTertiary, modifier = Modifier.testTag("grammar_round_source"))
+            ExerciseFeedbackRow(itemId = e.id, band = null, contentColor = SonareColor.TextPrimary)
             AppButton(text = if (index + 1 < exercises.size) "Weiter" else "Ergebnis", onClick = { index++ }, tag = "grammar_round_next")
         }
     }

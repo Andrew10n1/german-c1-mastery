@@ -3,7 +3,6 @@ package com.example.ui.screens
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -14,7 +13,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.example.domain.engine.ArticleExercise
 import com.example.domain.engine.SessionExercisePicker
@@ -25,9 +23,9 @@ import com.example.domain.errorjournal.WeakSpotRound
 import com.example.domain.errorjournal.WeakSpotRoundItem
 import com.example.ui.ds.AppButton
 import com.example.ui.ds.AppButtonStyle
-import com.example.ui.ds.DaylightColors
-import com.example.ui.ds.DsSpace
-import com.example.ui.ds.GlassPanel
+import com.example.ui.ds.SonareColor
+import com.example.ui.ds.SonareSpace
+import com.example.ui.ds.SonareType
 import com.example.ui.ds.daylightSerif
 
 /** Number of weak spots a round practises. */
@@ -69,8 +67,8 @@ fun SchwachstellenScreen(
     LaneHDaylightScreen(
         kicker = "Schwachstellen",
         hero = LaneHHero.JOURNAL,
+        showScene = false,
         title = "Das übst du jetzt.",
-        subtitle = "Deine eigenen wiederkehrenden Fehler aus dem Fehler-Journal.",
         onBack = onBack,
         modifier = modifier.testTag("weakspot_screen"),
     ) {
@@ -78,15 +76,18 @@ fun SchwachstellenScreen(
         if (current != null) {
             WeakSpotRoundView(current, onCorrectForm = onCorrectForm, onMastered = { hidden = hidden + it; onMastered(it) }, onClose = { round = null })
         } else if (visibleGroups.isEmpty()) {
-            GlassPanel(modifier = Modifier.testTag("weakspot_empty")) {
-                Text("Noch keine wiederkehrenden Fehler", style = MaterialTheme.typography.titleMedium, color = DaylightColors.Ivory)
-                Text(
-                    "Sobald dir derselbe Fehler mindestens zweimal passiert, erscheint er hier. Es wird nichts erfunden.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = DaylightColors.Ivory.copy(alpha = 0.92f),
-                )
-            }
+            InsightEmpty(
+                title = "Noch keine wiederkehrenden Fehler",
+                body = "Sobald dir derselbe Fehler mindestens zweimal passiert, erscheint er hier. Es wird nichts erfunden.",
+                tag = "weakspot_empty",
+            )
         } else {
+            val total = visibleGroups.sumOf { it.spots.size }
+            InsightLead(
+                kicker = "Aus deinem Fehler-Journal",
+                headline = if (total == 1) "1 Schwachstelle" else "$total Schwachstellen",
+                support = "Deine eigenen wiederkehrenden Fehler, die häufigsten zuerst.",
+            )
             AppButton(
                 text = "Üben",
                 onClick = {
@@ -97,26 +98,28 @@ fun SchwachstellenScreen(
             )
             var index = 0
             visibleGroups.forEach { group ->
-                Text(group.labelDe.uppercase(), style = MaterialTheme.typography.labelSmall, color = DaylightColors.Cream)
-                group.spots.forEach { spot ->
-                    val i = index++
-                    GlassPanel(modifier = Modifier.testTag("weakspot_card_$i")) {
-                        Text(
-                            "„${spot.record.wrongForm}“ → „${spot.record.correctForm}“",
-                            style = daylightSerif(20.sp), color = DaylightColors.Ivory,
-                        )
-                        Text(
-                            spot.reasonDe,
-                            style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
-                            color = DaylightColors.Ivory.copy(alpha = 0.92f),
-                            modifier = Modifier.testTag("weakspot_reason_$i"),
-                        )
-                        AppButton(
-                            text = "Gemeistert",
-                            onClick = { hidden = hidden + spot.record.key; onMastered(spot.record.key) },
-                            style = AppButtonStyle.Tertiary,
-                            tag = "weakspot_mastered_$i",
-                        )
+                InsightSection(group.labelDe) {
+                    group.spots.forEach { spot ->
+                        val i = index++
+                        InsightRow(modifier = Modifier.testTag("weakspot_card_$i")) {
+                            Text(
+                                "„${spot.record.wrongForm}“ → „${spot.record.correctForm}“",
+                                style = daylightSerif(22.sp), color = SonareColor.TextPrimary,
+                            )
+                            Text(
+                                spot.reasonDe,
+                                style = InsightBodyStyle,
+                                color = SonareColor.TextSecondary,
+                                modifier = Modifier.testTag("weakspot_reason_$i"),
+                            )
+                            AppButton(
+                                text = "Gemeistert",
+                                onClick = { hidden = hidden + spot.record.key; onMastered(spot.record.key) },
+                                style = AppButtonStyle.Tertiary,
+                                fullWidth = false,
+                                tag = "weakspot_mastered_$i",
+                            )
+                        }
                     }
                 }
             }
@@ -136,10 +139,10 @@ private fun WeakSpotRoundView(
     var correctCount by rememberSaveable { mutableIntStateOf(0) }
     val haptic = rememberResultHaptics()
     if (steps.isEmpty() || index >= steps.size) {
-        GlassPanel(modifier = Modifier.testTag("weakspot_done")) {
-            Text(
-                if (steps.isEmpty()) "Nichts zu üben." else "Geschafft: $correctCount von ${steps.size} richtig.",
-                style = MaterialTheme.typography.titleMedium, color = DaylightColors.Ivory,
+        Column(Modifier.fillMaxWidth().testTag("weakspot_done"), verticalArrangement = Arrangement.spacedBy(SonareSpace.lg)) {
+            InsightLead(
+                kicker = "Runde beendet",
+                headline = if (steps.isEmpty()) "Nichts zu üben." else "Geschafft: $correctCount von ${steps.size} richtig.",
             )
             AppButton(text = "Zurück zur Liste", onClick = onClose, tag = "weakspot_close")
         }
@@ -147,65 +150,64 @@ private fun WeakSpotRoundView(
     }
     val step = steps[index]
     val spot = step.spot
-    GlassPanel(modifier = Modifier.testTag("weakspot_step")) {
-        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
-            Text("Schritt ${index + 1} von ${steps.size} · ${spot.reasonDe}", style = MaterialTheme.typography.labelMedium, color = DaylightColors.Cream)
-            when (step) {
-                is WeakSpotStep.Pair -> {
-                    Text("Welche Form ist richtig?", style = MaterialTheme.typography.titleMedium, color = DaylightColors.Ivory)
-                    if (spot.record.exampleContext.isNotBlank()) {
-                        Text("Dein Satz: ${spot.record.exampleContext}", style = MaterialTheme.typography.bodySmall, color = DaylightColors.Ivory.copy(alpha = 0.92f))
-                    }
-                    val options = if (spot.record.key.hashCode() % 2 == 0) listOf(spot.record.wrongForm, spot.record.correctForm)
-                    else listOf(spot.record.correctForm, spot.record.wrongForm)
-                    options.forEachIndexed { i, option ->
-                        val answered = picked >= 0
-                        val isRight = option == spot.record.correctForm
-                        AppButton(
-                            text = when {
-                                !answered -> option
-                                isRight -> "✓ $option"
-                                i == picked -> "✗ $option"
-                                else -> option
-                            },
-                            onClick = {
-                                if (!answered) {
-                                    picked = i
-                                    haptic(if (isRight) ResultHaptic.CONFIRM else ResultHaptic.TICK)
-                                    if (isRight) { correctCount++; onCorrectForm(spot.record.correctForm) }
-                                }
-                            },
-                            style = AppButtonStyle.Secondary, enabled = !answered, tag = "weakspot_pair_option_$i",
-                        )
-                    }
+    Column(Modifier.fillMaxWidth().testTag("weakspot_step"), verticalArrangement = Arrangement.spacedBy(SonareSpace.lg)) {
+        InsightSteps(total = steps.size, reached = index + 1)
+        Text(
+            "Schritt ${index + 1} von ${steps.size} · ${spot.reasonDe}",
+            style = InsightCaptionStyle, color = SonareColor.TextTertiary,
+        )
+        when (step) {
+            is WeakSpotStep.Pair -> {
+                Text("Welche Form ist richtig?", style = SonareType.title2, color = SonareColor.TextPrimary)
+                if (spot.record.exampleContext.isNotBlank()) {
+                    Text("Dein Satz: ${spot.record.exampleContext}", style = InsightBodyStyle, color = SonareColor.TextSecondary)
                 }
-                is WeakSpotStep.Gap -> {
-                    val e = step.exercise
-                    Text(
-                        "Aus einem echten Text, Lücke regelbasiert gebildet (ohne KI):",
-                        style = MaterialTheme.typography.bodySmall, color = DaylightColors.Ivory.copy(alpha = 0.92f),
+                val options = if (spot.record.key.hashCode() % 2 == 0) listOf(spot.record.wrongForm, spot.record.correctForm)
+                else listOf(spot.record.correctForm, spot.record.wrongForm)
+                options.forEachIndexed { i, option ->
+                    val answered = picked >= 0
+                    val isRight = option == spot.record.correctForm
+                    AppButton(
+                        text = when {
+                            !answered -> option
+                            isRight -> "✓ $option"
+                            i == picked -> "✗ $option"
+                            else -> option
+                        },
+                        onClick = {
+                            if (!answered) {
+                                picked = i
+                                haptic(if (isRight) ResultHaptic.CONFIRM else ResultHaptic.TICK)
+                                if (isRight) { correctCount++; onCorrectForm(spot.record.correctForm) }
+                            }
+                        },
+                        style = AppButtonStyle.Secondary, enabled = !answered, tag = "weakspot_pair_option_$i",
                     )
-                    Text(e.gapSentence, style = MaterialTheme.typography.titleMedium, color = DaylightColors.Ivory, modifier = Modifier.testTag("weakspot_gap_sentence"))
-                    e.options.forEachIndexed { i, option ->
-                        val answered = picked >= 0
-                        AppButton(
-                            text = when {
-                                !answered -> option
-                                i == e.answerIndex -> "✓ $option"
-                                i == picked -> "✗ $option"
-                                else -> option
-                            },
-                            onClick = { if (!answered) { picked = i; haptic(if (i == e.answerIndex) ResultHaptic.CONFIRM else ResultHaptic.TICK); if (i == e.answerIndex) correctCount++ } },
-                            style = AppButtonStyle.Secondary, enabled = !answered, tag = "weakspot_ex_option_$i",
-                        )
-                    }
-                    if (picked >= 0) Text(e.sentence, style = MaterialTheme.typography.bodySmall, color = DaylightColors.Ivory, modifier = Modifier.testTag("weakspot_gap_solution"))
                 }
             }
-            if (picked >= 0) {
-                AppButton(text = if (index + 1 < steps.size) "Weiter" else "Fertig", onClick = { index++ }, tag = "weakspot_next")
-                AppButton(text = "Gemeistert", onClick = { onMastered(spot.record.key) }, style = AppButtonStyle.Tertiary, tag = "weakspot_round_mastered")
+            is WeakSpotStep.Gap -> {
+                val e = step.exercise
+                InsightNote("Aus einem echten Text, Lücke regelbasiert gebildet (ohne KI):")
+                Text(e.gapSentence, style = SonareType.readingLg, color = SonareColor.TextPrimary, modifier = Modifier.testTag("weakspot_gap_sentence"))
+                e.options.forEachIndexed { i, option ->
+                    val answered = picked >= 0
+                    AppButton(
+                        text = when {
+                            !answered -> option
+                            i == e.answerIndex -> "✓ $option"
+                            i == picked -> "✗ $option"
+                            else -> option
+                        },
+                        onClick = { if (!answered) { picked = i; haptic(if (i == e.answerIndex) ResultHaptic.CONFIRM else ResultHaptic.TICK); if (i == e.answerIndex) correctCount++ } },
+                        style = AppButtonStyle.Secondary, enabled = !answered, tag = "weakspot_ex_option_$i",
+                    )
+                }
+                if (picked >= 0) Text(e.sentence, style = SonareType.readingSm, color = SonareColor.TextPrimary, modifier = Modifier.testTag("weakspot_gap_solution"))
             }
+        }
+        if (picked >= 0) {
+            AppButton(text = if (index + 1 < steps.size) "Weiter" else "Fertig", onClick = { index++ }, tag = "weakspot_next")
+            AppButton(text = "Gemeistert", onClick = { onMastered(spot.record.key) }, style = AppButtonStyle.Tertiary, tag = "weakspot_round_mastered")
         }
     }
 }
