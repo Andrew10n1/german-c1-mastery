@@ -19,28 +19,51 @@ class VocabPlacementImportTest {
     /** Ten library cards per frequency band, each on its own rank. */
     private fun deckAcrossBands(): List<Flashcard> =
         VocabPlacement.BANDS.flatMapIndexed { band, range ->
-            (1..10).map { k -> val rank = range.first + k * 10; card("b${band}_$k", "w$rank") }
+            (1..14).map { k -> val rank = range.first + k * 10; card("b${band}_$k", "w$rank") }
         }
 
     private fun band(c: Flashcard): Int = VocabPlacement.bandOf(ranker.rankOfExpression(c.expression))!!
 
-    @Test fun sampleTakesSixPerBandAndSkipsLearnerWords() {
-        val deck = deckAcrossBands() + card("mine", "w5", mine = true)
-        val s = VocabPlacement.sample(deck, ranker)
-        assertEquals(VocabPlacement.BANDS.size * VocabPlacement.PER_BAND, s.size)
-        assertTrue(s.none { it.mine })
-        VocabPlacement.BANDS.indices.forEach { b -> assertEquals(VocabPlacement.PER_BAND, s.count { band(it) == b }) }
+    private fun runAssessment(report: (Int) -> Boolean): Pair<List<Int>, List<VocabPlacement.BandResult>> {
+        val assessment = VocabPlacement.prepare(deckAcrossBands(), ranker)
+        val path = mutableListOf<Int>()
+        val answers = mutableMapOf<String, Boolean>()
+        while (true) {
+            val question = assessment.next(answers, path.lastOrNull()) ?: break
+            assertTrue(question.card.id !in answers)
+            answers[question.card.id] = report(path.count { it == question.band })
+            path.add(question.band)
+        }
+        return path to assessment.results(answers)
     }
 
-    @Test fun resultReportsOnlyActualSampleAndTreatsThinBandsAsNoData() {
-        val sampled = VocabPlacement.sample(deckAcrossBands(), ranker)
-        val first = sampled.filter { band(it) == 0 }
-        val second = sampled.filter { band(it) == 1 }.take(3)
-        val answers = (first + second).associate { it.id to (it in first.take(4)) }
-        val result = VocabPlacement.result(answers, sampled, ranker)
-        assertEquals(VocabPlacement.BandResult(1..500, 6, 4), result[0])
-        assertEquals(VocabPlacement.BandResult(501..1500, 3, null), result[1])
-        assertEquals(VocabPlacement.BandResult(1501..3000, 0, null), result[2])
+    @Test fun confidentBandsStopEarlyAndPreviousAnswersChangeNextBand() {
+        val (yes, strong) = runAssessment { true }
+        val (no, weak) = runAssessment { false }
+        assertEquals(20, yes.size)
+        assertEquals(20, no.size)
+        assertEquals(listOf(2, 2, 2, 2, 3), yes.take(5))
+        assertEquals(listOf(2, 2, 2, 2, 1), no.take(5))
+        assertTrue(strong.all { it.signal == VocabPlacement.Signal.MoreKnown && it.known == 4 })
+        assertTrue(weak.all { it.signal == VocabPlacement.Signal.MoreUnknown && it.known == 0 })
+    }
+
+    @Test fun mixedAnswersSpendMoreQuestionsAndStayUnclearWithinBudget() {
+        val (mixed, results) = runAssessment { it % 2 == 0 }
+        assertEquals(VocabPlacement.MAX_QUESTIONS, mixed.size)
+        assertTrue(results.all { it.signal == VocabPlacement.Signal.Unclear && it.answered > VocabPlacement.MIN_PER_BAND })
+    }
+
+    @Test fun thinAndEmptyBandsRemainNoDataAndFourOfSixIsNotWholeBandMastery() {
+        val fullDeck = deckAcrossBands()
+        val thinDeck = fullDeck.filter { band(it) == 0 }.take(3) + fullDeck.filter { band(it) == 1 }
+        val assessment = VocabPlacement.prepare(thinDeck, ranker)
+        assertEquals(1, assessment.next(emptyMap(), null)?.band)
+        val answers = assessment.bands[1].take(6).mapIndexed { i, card -> card.id to (i < 4) }.toMap()
+        val result = assessment.results(answers)
+        assertEquals(VocabPlacement.BandResult(501..1500, 6, 4, VocabPlacement.Signal.Unclear), result[1])
+        assertEquals(VocabPlacement.Signal.NoData, result[0].signal)
+        assertEquals(VocabPlacement.Signal.NoData, result[2].signal)
     }
 
     @Test fun parseSplitsTrimsAndDedupes() {

@@ -183,7 +183,7 @@ fun FlashcardScreen(
             running -> androidx.compose.runtime.key(round) { FlashcardSession(if (colloquialOnly) FlashData(d.deck.filter { it.slice != null }, d.ranker, d.corpusTokens, d.byId) else d, store, today, onFinished = { running = false; round++ }, onBack = onBack, onRateCard = onRateCard, translation = translation, onTranslateSentence = onTranslateSentence, sharedDueAt = schedule, now = now) }
             else -> {
                 val library = remember(d) { d.deck.filter { !it.mine && it.id in d.byId } }
-                val closeTool = { tool = VocabTool.None; round++ }
+                val closeTool: () -> Unit = { tool = VocabTool.None; round += 1 }
                 val enroll: suspend (Set<String>, Int) -> Int = { ids, days ->
                     // Local-only legacy history keeps its date; the shared DAO also refuses to replace a row.
                     requireNotNull(onEnroll)(ids - store.load().keys, days)

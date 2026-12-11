@@ -50,8 +50,10 @@ private val ToolAcc = HubAccent.Wortschatz
 
 @Composable
 internal fun VocabPlacementScreen(deck: List<Flashcard>, ranker: VocabularyFrequencyRanker?, enroll: suspend (Set<String>, Int) -> Int, onDone: () -> Unit, onBack: () -> Unit) {
-    val sampled = remember(deck, ranker) { ranker?.let { VocabPlacement.sample(deck, it) }.orEmpty() }
+    val assessment = remember(deck, ranker) { ranker?.let { VocabPlacement.prepare(deck, it) } }
     val answers = remember { mutableStateMapOf<String, Boolean>() }
+    var lastBand by remember { mutableStateOf<Int?>(null) }
+    val question = assessment?.next(answers.toMap(), lastBand)
     val scope = rememberCoroutineScope()
     var saving by remember { mutableStateOf(false) }
     var failed by remember { mutableStateOf(false) }
@@ -59,36 +61,46 @@ internal fun VocabPlacementScreen(deck: List<Flashcard>, ranker: VocabularyFrequ
         Text("EINSTUFUNG", style = DaylightLabel, color = ToolSoft)
         Spacer(Modifier.height(16.dp))
         when {
-            ranker == null || sampled.isEmpty() -> {
+            assessment == null -> {
                 Text("Die Einstufung ist gerade nicht verfügbar.", style = DaylightLabel.copy(letterSpacing = 0.sp), color = ToolSoft)
                 Spacer(Modifier.height(16.dp))
                 ImmersiveButton("Zurück", onBack, "vocab_placement_back", accent = ToolAcc)
             }
-            answers.size < sampled.size -> {
-                val step = answers.size
-                val card = sampled[step]
-                Text("${step + 1} von ${sampled.size}", style = DaylightLabel.copy(letterSpacing = 0.sp), color = ToolSoft, modifier = Modifier.testTag("vocab_placement_progress"))
+            question != null -> {
+                val card = question.card
+                fun answer(known: Boolean) {
+                    if (card.id !in answers) {
+                        answers[card.id] = known
+                        lastBand = question.band
+                    }
+                }
+                Text("Frage ${answers.size + 1}", style = DaylightLabel.copy(letterSpacing = 0.sp), color = ToolSoft, modifier = Modifier.testTag("vocab_placement_progress"))
                 Spacer(Modifier.height(24.dp))
                 Text(card.expression, style = daylightSerif(34.sp), color = ToolOnDark, modifier = Modifier.testTag("vocab_placement_word"))
                 Spacer(Modifier.height(8.dp))
                 Text("Kennst du dieses Wort?", style = DaylightLabel.copy(letterSpacing = 0.sp), color = ToolSoft)
                 Spacer(Modifier.weight(1f))
-                ImmersiveButton("Kenne ich", { answers[card.id] = true }, "vocab_placement_known", accent = ToolAcc)
+                ImmersiveButton("Kenne ich", { answer(true) }, "vocab_placement_known", accent = ToolAcc)
                 Spacer(Modifier.height(12.dp))
-                ImmersiveButton("Kenne ich nicht", { answers[card.id] = false }, "vocab_placement_unknown", primary = false, accent = ToolAcc)
+                ImmersiveButton("Kenne ich nicht", { answer(false) }, "vocab_placement_unknown", primary = false, accent = ToolAcc)
                 Spacer(Modifier.height(12.dp))
                 ImmersiveButton("Abbrechen", onBack, "vocab_placement_cancel", primary = false, accent = ToolAcc)
             }
             else -> {
-                val result = remember(answers.size) { VocabPlacement.result(answers.toMap(), sampled, ranker) }
+                val result = assessment.results(answers.toMap())
                 Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
                     Text("Deine Stichprobe", style = daylightSerif(26.sp), color = ToolOnDark, modifier = Modifier.testTag("vocab_placement_result"))
                     Spacer(Modifier.height(12.dp))
-                    Text("Die Stichprobe zählt Antworten. Sie schätzt nicht deinen gesamten Wortschatz.", style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp), color = ToolSoft)
+                    Text("Selbsteinschätzung aus ${answers.size} Fragen. Die Angaben gelten nur für die Stichprobe, nicht für den gesamten Wortschatz.", style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp), color = ToolSoft)
                     result.forEachIndexed { index, band ->
                         Spacer(Modifier.height(12.dp))
-                        val count = band.known?.let { "$it von ${band.answered} als bekannt markiert" }
-                            ?: "Zu wenige Daten (${band.answered} von ${VocabPlacement.PER_BAND})"
+                        val signal = when (band.signal) {
+                            VocabPlacement.Signal.MoreKnown -> "klares Signal: eher bekannt"
+                            VocabPlacement.Signal.MoreUnknown -> "klares Signal: eher unbekannt"
+                            VocabPlacement.Signal.Unclear -> "unsicher"
+                            VocabPlacement.Signal.NoData -> "zu wenige Daten"
+                        }
+                        val count = if (band.answered == 0) signal else "$signal · ${band.known}/${band.answered} als bekannt markiert"
                         Text("Ränge ${band.range.first} bis ${band.range.last}: $count", style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp), color = ToolOnDark, modifier = Modifier.testTag("vocab_band_$index"))
                     }
                     Spacer(Modifier.height(12.dp))

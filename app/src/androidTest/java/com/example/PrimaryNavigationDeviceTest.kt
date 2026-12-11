@@ -97,18 +97,18 @@ class PrimaryNavigationDeviceTest {
         enter()
         compose.onNodeWithTag("flashcards_placement").performScrollTo().performClick()
         await("vocab_placement_word")
-        fun progress() = compose.onAllNodesWithTag("vocab_placement_progress").fetchSemanticsNodes()
-            .firstOrNull()?.config?.get(SemanticsProperties.Text)?.firstOrNull()?.text.orEmpty()
-        val total = progress().substringAfterLast(' ').toInt()
         val sample = mutableListOf<String>()
         val placementStart = System.currentTimeMillis()
-        repeat(total) { step ->
+        while (compose.onAllNodesWithTag("vocab_placement_result").fetchSemanticsNodes().isEmpty()) {
+            assertTrue(sample.size < 30)
             await("vocab_placement_word")
             sample.add(compose.onNodeWithTag("vocab_placement_word").fetchSemanticsNode().config[SemanticsProperties.Text].first().text)
-            compose.onNodeWithTag(if (step == 0) "vocab_placement_known" else "vocab_placement_unknown").performClick()
+            compose.onNodeWithTag(if (sample.size == 1) "vocab_placement_known" else "vocab_placement_unknown").performClick()
         }
         await("vocab_placement_result")
         compose.onNodeWithTag("vocab_band_0").assertExists()
+        android.os.SystemClock.sleep(500)
+        capture("vocab-adaptive-placement-result")
         compose.onNodeWithTag("vocab_placement_apply").performClick()
         await("flashcards_start")
         val afterPlacement = runBlocking { dao.getAllSrsStatesOnce().associateBy { it.cardId } }
