@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
@@ -17,6 +18,9 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material3.FilledIconButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -69,7 +73,7 @@ fun SessionCover(
 
     BoxWithConstraints(modifier.fillMaxSize().background(canvas).testTag("session_cover")) {
         val compact = maxWidth < 360.dp || maxHeight < 630.dp
-        val cap = if (compact) 132.dp else 188.dp
+        val cap = (maxHeight * 0.44f).coerceIn(if (compact) 145.dp else 210.dp, if (compact) 240.dp else 440.dp)
         Column(Modifier.fillMaxSize()) {
             Box(Modifier.weight(1f).fillMaxWidth()) {
                 Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -84,8 +88,11 @@ fun SessionCover(
                         Column(
                             Modifier.align(Alignment.TopCenter).widthIn(max = 620.dp).fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp)
                         ) {
-                            AppButton("Zurück", onExit, style = AppButtonStyle.Secondary, fullWidth = false,
-                                icon = Icons.AutoMirrored.Rounded.ArrowBack, tag = "session_cover_exit", onPhoto = true)
+                            FilledIconButton(
+                                onClick = onExit,
+                                modifier = Modifier.size(48.dp).testTag("session_cover_exit"),
+                                colors = IconButtonDefaults.filledIconButtonColors(containerColor = canvas.copy(alpha = 0.78f), contentColor = ink)
+                            ) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Zurück") }
                         }
                         Text("DEINE SITZUNG", style = DaylightLabel, color = ink,
                             modifier = Modifier.align(Alignment.BottomCenter).widthIn(max = 620.dp).fillMaxWidth().padding(horizontal = 24.dp, vertical = 12.dp))
@@ -99,21 +106,16 @@ fun SessionCover(
                         Row(Modifier.fillMaxWidth().testTag("session_cover_meta"), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                             Text("Ca. $etaMinutes Min. · $count ${if (count == 1) "Schritt" else "Schritte"}", color = softer, style = DaylightLabel)
                         }
-                        HorizontalDivider(color = ink.copy(alpha = 0.16f))
-                        steps.firstOrNull()?.let { first ->
-                            Text("ZUERST", style = DaylightLabel, color = softer)
-                            Text(first, style = MaterialTheme.typography.titleMedium, color = ink, modifier = Modifier.testTag("session_cover_step_0"))
-                        }
-                        if (why != null || steps.size > 1) {
+                        if (why != null || steps.isNotEmpty()) {
                             AppButton(if (showPlan) "Plan ausblenden" else "Dein Plan", { showPlan = !showPlan },
                                 style = AppButtonStyle.Tertiary, fullWidth = false, tag = "session_cover_plan_toggle")
                         }
                         if (showPlan) {
                             why?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = softer, modifier = Modifier.testTag("session_cover_why")) }
-                            steps.drop(1).forEachIndexed { index, step ->
+                            steps.forEachIndexed { index, step ->
                                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.heightIn(min = 32.dp)) {
-                                    Text((index + 2).toString().padStart(2, '0'), style = DaylightLabel.copy(fontWeight = FontWeight.Bold), color = softer)
-                                    Text(step, style = MaterialTheme.typography.bodyMedium, color = ink, modifier = Modifier.testTag("session_cover_step_${index + 1}"))
+                                    Text((index + 1).toString().padStart(2, '0'), style = DaylightLabel.copy(fontWeight = FontWeight.Bold), color = softer)
+                                    Text(step, style = MaterialTheme.typography.bodyMedium, color = ink, modifier = Modifier.testTag("session_cover_step_$index"))
                                 }
                             }
                         }
