@@ -3,6 +3,7 @@ package com.example
 import android.content.ContentValues
 import android.graphics.Bitmap
 import android.provider.MediaStore
+import android.view.Choreographer
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -30,6 +31,8 @@ import com.example.ui.screens.PlacementResultScreen
 import com.example.ui.screens.RetentionSettingGroup
 import com.example.ui.theme.GermanC1Theme
 import com.example.ui.theme.LocalVibePalette
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -42,7 +45,20 @@ class SonareQueueDeviceTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
 
     private fun capture(name: String) {
-        val bitmap = requireNotNull(InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot())
+        val instrumentation = InstrumentationRegistry.getInstrumentation()
+        compose.waitForIdle()
+        // Matching semantics can precede the compositor's next visible buffer.
+        val frames = CountDownLatch(1)
+        instrumentation.runOnMainSync {
+            val choreographer = Choreographer.getInstance()
+            choreographer.postFrameCallback {
+                choreographer.postFrameCallback { frames.countDown() }
+            }
+        }
+        assertTrue("Android did not render two frames for $name", frames.await(3, TimeUnit.SECONDS))
+        instrumentation.waitForIdleSync()
+        instrumentation.uiAutomation.waitForIdle(250, 3_000)
+        val bitmap = requireNotNull(instrumentation.uiAutomation.takeScreenshot())
         // connectedDebugAndroidTest may uninstall both APKs before adb can collect private files.
         // These synthetic fixture screenshots go into the disposable emulator's Downloads.
         val resolver = InstrumentationRegistry.getInstrumentation().targetContext.contentResolver
