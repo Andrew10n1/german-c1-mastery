@@ -128,6 +128,35 @@ class SonareQueueDeviceTest {
         compose.runOnIdle { assertTrue(checked) }
     }
 
+    @Test fun vocabBandBarsDistinguishUncertaintyFromZeroKnown() {
+        val bands = com.example.domain.vocabulary.VocabPlacement.BANDS
+        val counts = listOf(4 to 4, 6 to 3, 7 to 1, 4 to 0, 0 to 0)
+        val signals = listOf(
+            com.example.domain.vocabulary.VocabPlacement.Signal.MoreKnown,
+            com.example.domain.vocabulary.VocabPlacement.Signal.Unclear,
+            com.example.domain.vocabulary.VocabPlacement.Signal.MoreUnknown,
+            com.example.domain.vocabulary.VocabPlacement.Signal.MoreUnknown,
+            com.example.domain.vocabulary.VocabPlacement.Signal.NoData,
+        )
+        compose.setContent {
+            GermanC1Theme {
+                Box(Modifier.fillMaxSize().statusBarsPadding()) {
+                    com.example.ui.screens.VocabPlacementResults(
+                        bands.mapIndexed { i, band -> com.example.domain.vocabulary.VocabPlacement.BandResult(band, counts[i].first, counts[i].second, signals[i]) },
+                        saving = false, failed = false, onApply = {}, onDiscard = {},
+                    )
+                }
+            }
+        }
+        compose.onNodeWithTag("vocab_band_count_1").assertTextContains("3/6 bekannt · unsicher")
+        compose.onNodeWithTag("vocab_band_count_3").assertTextContains("0/4 bekannt")
+        compose.onNodeWithTag("vocab_band_segments_3").assertIsDisplayed()
+        compose.onNodeWithTag("vocab_band_no_data_4").assertTextContains("?  Zu wenig Daten")
+        compose.onNodeWithTag("vocab_band_segments_4").assertDoesNotExist()
+        compose.onNodeWithTag("vocab_placement_apply").assertIsDisplayed()
+        capture("vocab-placement-visual-bands")
+    }
+
     @Test fun exploreHasRealVideoSourcesWhileOtherFeedsAreLoading() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val curated = GermanLearningResourceDiscovery.curatedForExplore(context)

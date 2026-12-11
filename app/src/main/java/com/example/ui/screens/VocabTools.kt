@@ -57,6 +57,23 @@ internal fun VocabPlacementScreen(deck: List<Flashcard>, ranker: VocabularyFrequ
     val scope = rememberCoroutineScope()
     var saving by remember { mutableStateOf(false) }
     var failed by remember { mutableStateOf(false) }
+    if (assessment != null && question == null) {
+        val summary = assessment.results(answers.toMap())
+        val known = answers.filterValues { it }.keys.toSet()
+        VocabPlacementResults(summary, saving, failed, onApply = {
+            if (!saving) {
+                saving = true
+                failed = false
+                scope.launch {
+                    try { enroll(known, VocabPlacement.SEED_DELAY_DAYS); onDone() }
+                    catch (e: CancellationException) { throw e }
+                    catch (_: Exception) { failed = true }
+                    finally { saving = false }
+                }
+            }
+        }, onDiscard = { if (!saving) onBack() })
+        return
+    }
     Column(Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 16.dp).testTag("vocab_placement")) {
         Text("EINSTUFUNG", style = DaylightLabel, color = ToolSoft)
         Spacer(Modifier.height(16.dp))
@@ -85,43 +102,6 @@ internal fun VocabPlacementScreen(deck: List<Flashcard>, ranker: VocabularyFrequ
                 ImmersiveButton("Kenne ich nicht", { answer(false) }, "vocab_placement_unknown", primary = false, accent = ToolAcc)
                 Spacer(Modifier.height(12.dp))
                 ImmersiveButton("Abbrechen", onBack, "vocab_placement_cancel", primary = false, accent = ToolAcc)
-            }
-            else -> {
-                val result = assessment.results(answers.toMap())
-                Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
-                    Text("Deine Stichprobe", style = daylightSerif(26.sp), color = ToolOnDark, modifier = Modifier.testTag("vocab_placement_result"))
-                    Spacer(Modifier.height(12.dp))
-                    Text("Selbsteinschätzung aus ${answers.size} Fragen. Die Angaben gelten nur für die Stichprobe, nicht für den gesamten Wortschatz.", style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp), color = ToolSoft)
-                    result.forEachIndexed { index, band ->
-                        Spacer(Modifier.height(12.dp))
-                        val signal = when (band.signal) {
-                            VocabPlacement.Signal.MoreKnown -> "klares Signal: eher bekannt"
-                            VocabPlacement.Signal.MoreUnknown -> "klares Signal: eher unbekannt"
-                            VocabPlacement.Signal.Unclear -> "unsicher"
-                            VocabPlacement.Signal.NoData -> "zu wenige Daten"
-                        }
-                        val count = if (band.answered == 0) signal else "$signal · ${band.known}/${band.answered} als bekannt markiert"
-                        Text("Ränge ${band.range.first} bis ${band.range.last}: $count", style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp), color = ToolOnDark, modifier = Modifier.testTag("vocab_band_$index"))
-                    }
-                    Spacer(Modifier.height(12.dp))
-                    Text("Nur die Wörter, die du als bekannt markiert hast, werden eingeplant: neue Karten in zwei Tagen, bestehende Termine bleiben gleich.", style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp), color = ToolSoft)
-                }
-                val known = answers.filterValues { it }.keys.toSet()
-                if (failed) Text("Speichern fehlgeschlagen. Versuch es noch einmal.", color = ToolSoft)
-                ImmersiveButton(if (saving) "Wird gespeichert" else "Übernehmen", {
-                    if (!saving) {
-                        saving = true
-                        failed = false
-                        scope.launch {
-                            try { enroll(known, VocabPlacement.SEED_DELAY_DAYS); onDone() }
-                            catch (e: CancellationException) { throw e }
-                            catch (_: Exception) { failed = true }
-                            finally { saving = false }
-                        }
-                    }
-                }, "vocab_placement_apply", accent = ToolAcc)
-                Spacer(Modifier.height(12.dp))
-                ImmersiveButton("Verwerfen", { if (!saving) onBack() }, "vocab_placement_discard", primary = false, accent = ToolAcc)
             }
         }
     }
