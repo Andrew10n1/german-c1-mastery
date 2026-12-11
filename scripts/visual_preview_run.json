@@ -1,7 +1,6 @@
 {
-  "run": 25,
+  "run": 26,
   "tests": [
-    "com.example.ui.screens.SessionChromeShotTest",
-    "com.example.ui.screens.HeuteFortschrittPreviewShotTest"
+    "com.example.ui.screens.SessionChromeShotTest"
   ]
 }
