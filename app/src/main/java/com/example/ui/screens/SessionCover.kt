@@ -42,8 +42,8 @@ import com.example.domain.engine.MasterControlState
 import com.example.ui.ds.AppButton
 import com.example.ui.ds.AppButtonStyle
 import com.example.ui.ds.DaylightLabel
-import com.example.ui.ds.DaylightPhoto
-import com.example.ui.ds.Immersive
+import com.example.ui.ds.EditorialScene
+import com.example.ui.ds.SonareColor
 import com.example.ui.ds.daylightSerif
 
 /** A fresh session opens on one lesson sentence and one action, with the full itinerary on demand. */
@@ -69,7 +69,7 @@ fun SessionCover(
     var showPlan by rememberSaveable(beat.id) { mutableStateOf(false) }
     val ink = Color.White
     val softer = ink.copy(alpha = 0.74f)
-    val canvas = Immersive.Base
+    val canvas = SonareColor.Canvas
 
     BoxWithConstraints(modifier.fillMaxSize().background(canvas).testTag("session_cover")) {
         val compact = maxWidth < 360.dp || maxHeight < 630.dp
@@ -77,14 +77,7 @@ fun SessionCover(
         Column(Modifier.fillMaxSize()) {
             Box(Modifier.weight(1f).fillMaxWidth()) {
                 Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
-                    Box(Modifier.fillMaxWidth().height(cap).testTag("session_cover_art")) {
-                        // Existing city/architecture art is a masthead, not a claim about the topic source.
-                        DaylightPhoto(
-                            imageRes = art,
-                            wash = listOf(0f to canvas.copy(alpha = 0.32f), 1f to Color.Transparent),
-                            scrim = listOf(0f to canvas.copy(alpha = 0.32f), 0.62f to Color.Transparent, 1f to canvas),
-                            modifier = Modifier.matchParentSize()
-                        )
+                    EditorialScene(art, modifier = Modifier.height(cap).testTag("session_cover_art")) {
                         Column(
                             Modifier.align(Alignment.TopCenter).widthIn(max = 620.dp).fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp)
                         ) {
