@@ -9,7 +9,6 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToIndex
@@ -53,12 +52,12 @@ class PrimaryNavigationDeviceTest {
         await("nav_session")
         compose.onNodeWithTag("nav_session").assertIsSelected()
         compose.onNodeWithTag("nav_explore").performClick()
-        compose.onNodeWithText("Videos", ignoreCase = true).performClick().assertIsSelected()
+        compose.onNodeWithTag("explore_tab_VIDEOS").performClick().assertIsSelected()
         compose.onNodeWithTag("nav_studio").performClick().assertIsSelected()
         compose.onNodeWithTag("studio_header").assertExists()
         compose.onNodeWithTag("nav_library").performClick().assertIsSelected()
         compose.onNodeWithTag("nav_explore").performClick().assertIsSelected()
-        compose.onNodeWithText("Videos", ignoreCase = true).assertIsSelected()
+        compose.onNodeWithTag("explore_tab_VIDEOS").assertIsSelected()
         compose.onNodeWithTag("explore_feed").performScrollToIndex(1)
         compose.onNodeWithTag("explore_card_easy-german").performClick()
         compose.waitUntil(30_000) {
@@ -76,11 +75,13 @@ class PrimaryNavigationDeviceTest {
 
     @Test fun reminderAndShareOpenTheirDetailsAndBackReturnsToTheRightRoot() {
         await("nav_session")
-        val context = InstrumentationRegistry.getInstrumentation().targetContext
-        fun launch(intent: Intent) = context.startActivity(intent.addFlags(
-            Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
-        ))
-        launch(Intent(context, MainActivity::class.java).apply {
+        // Deliver warm intents to the activity owned by this rule. Starting a second
+        // task here leaves ActivityScenario closing the wrong Android instance.
+        val instrumentation = InstrumentationRegistry.getInstrumentation()
+        fun deliver(intent: Intent) = compose.activityRule.scenario.onActivity { activity ->
+            instrumentation.callActivityOnNewIntent(activity, intent)
+        }
+        deliver(Intent().apply {
             action = NavRoutes.ACTION_OPEN_REVIEWS
             putExtra(EXTRA_OPEN_DESTINATION, DEST_REVIEWS)
         })
@@ -91,7 +92,7 @@ class PrimaryNavigationDeviceTest {
         await("nav_session")
         compose.onNodeWithTag("nav_session").assertIsSelected()
 
-        launch(Intent(context, MainActivity::class.java).apply {
+        deliver(Intent().apply {
             action = Intent.ACTION_SEND
             type = "text/plain"
             putExtra(Intent.EXTRA_TEXT, "Ein Testsatz für die Navigation.")
@@ -118,9 +119,9 @@ class PrimaryNavigationDeviceTest {
         compose.onNodeWithTag("library_reading_room").performClick()
         compose.onNodeWithTag("nav_explore").assertIsSelected()
 
-        fun tab(index: Int, label: String) {
+        fun tab(index: Int, id: String) {
             compose.onNodeWithTag("explore_section_index").performScrollToIndex(index)
-            compose.onNodeWithText(label).performClick().assertIsSelected()
+            compose.onNodeWithTag("explore_tab_$id").performClick().assertIsSelected()
         }
         fun openShelf(index: Int, label: String, destination: String, image: String) {
             compose.onNodeWithTag("explore_shelves").performScrollToIndex(index)
@@ -130,14 +131,14 @@ class PrimaryNavigationDeviceTest {
             back()
             await("explore_feed")
         }
-        tab(1, "Artikel")
+        tab(1, "ARTIKEL")
         openShelf(0, "Lesesaal", "lesesaal_anchor_header", "reading-room")
         openShelf(1, "Originaltexte", "lesetexte", "original-texts")
         openShelf(2, "Meine Quellen", "meine_quellen_input", "my-sources")
-        tab(3, "Podcasts")
+        tab(3, "PODCASTS")
         openShelf(0, "Podcast-Mediathek", "podcasts", "podcasts")
         openShelf(1, "Hörbuch", "hoerbuch", "audiobooks")
-        compose.onNodeWithText("Podcasts").assertIsSelected()
+        compose.onNodeWithTag("explore_tab_PODCASTS").assertIsSelected()
     }
 
 }

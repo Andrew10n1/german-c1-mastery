@@ -212,16 +212,17 @@ internal fun ExploreFilterChip(
 
 /** Text tab (primary navigation of Entdecken): label with a 2dp violet underline when selected. */
 @Composable
-private fun ExploreTabItem(label: String, selected: Boolean, onClick: () -> Unit) {
+private fun ExploreTabItem(tab: ExploreTab, selected: Boolean, onClick: () -> Unit) {
     Box(
         modifier = Modifier
+            .testTag("explore_tab_${tab.name}")
             .heightIn(min = 48.dp)
             .selectable(selected = selected, role = Role.Tab, onClick = onClick),
         contentAlignment = Alignment.BottomCenter
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(
-                text = label,
+                text = tab.label,
                 style = DaylightLabel.copy(
                     letterSpacing = 0.sp,
                     fontSize = 15.sp,
@@ -274,7 +275,7 @@ internal fun ExploreTabRow(
                     key = { index -> "tab:${ExploreTab.entries[index].name}" }
                 ) { index ->
                     val tab = ExploreTab.entries[index]
-                    ExploreTabItem(label = tab.label, selected = tab == selected, onClick = { onSelect(tab) })
+                    ExploreTabItem(tab = tab, selected = tab == selected, onClick = { onSelect(tab) })
                 }
             }
             // Edge fade: tells the reader that more tabs wait to the right.
