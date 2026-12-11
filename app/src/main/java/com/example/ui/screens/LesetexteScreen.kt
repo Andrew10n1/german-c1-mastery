@@ -150,15 +150,17 @@ private fun LesetexteListView(lib: LesetexteLibrary, genre: String?, onGenre: (S
         ImmersiveTopBar("Originaltexte", 0, 1, onBack, "lesetexte", onInfo = { info = true }, infoTag = "lesetexte_info_btn", accent = ac, showProgress = false)
         LazyColumn(Modifier.weight(1f).testTag("lesetexte_list"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             item {
-                Spacer(Modifier.height(20.dp))
-                Text("Echte Autoren,\nkein Lehrbuch", style = daylightSerif(36.sp, lineHeightEm = 1.05f), color = Color.White, modifier = Modifier.testTag("lesetexte_head"))
-                Spacer(Modifier.height(8.dp))
-                Text(
-                    "Glossen, Essays, Reden und Wissenschaftsprosa im Original. Lies Absatz für Absatz und tippe Wörter an, die du behalten willst.",
-                    style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 15.sp, lineHeight = 22.sp),
-                    color = Color.White.copy(alpha = 0.72f)
-                )
-                Spacer(Modifier.height(14.dp))
+                com.example.ui.ds.EditorialScene(
+                    imageRes = com.example.ui.ds.DaylightPlaces.hamburg,
+                    modifier = Modifier.clip(RoundedCornerShape(16.dp)), focusY = 0.38f, textOverArt = true
+                ) {
+                    Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 54.dp, bottom = 16.dp)) {
+                        Text("LESESAAL", style = DaylightLabel, color = Color.White.copy(alpha = 0.82f))
+                        Text("Im Original", style = daylightSerif(39.sp, lineHeightEm = 1.05f),
+                            color = Color.White, modifier = Modifier.testTag("lesetexte_head"))
+                    }
+                }
+                Spacer(Modifier.height(12.dp))
                 if (lib.genres.size > 1) {
                     Row(
                         Modifier.fillMaxWidth().selectableGroup().horizontalScroll(rememberScrollState()),

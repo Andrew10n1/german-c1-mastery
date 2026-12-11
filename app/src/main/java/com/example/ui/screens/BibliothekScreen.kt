@@ -109,9 +109,9 @@ fun BibliothekScreen(
                 isLoading -> "Sammlung wird geladen …"
                 errorMessage != null -> libraryUnavailableSummary()
                 savedWords.isEmpty() && savedResources.isEmpty() && starterResources.isNotEmpty() ->
-                    "Deine Startauswahl. Speichere Wörter und Quellen, damit sie hier bleiben."
+                    "Deine Startauswahl"
                 savedWords.isEmpty() && savedResources.isEmpty() && starterResources.isEmpty() ->
-                    "Noch nichts gesammelt. Jedes markierte Wort und jede gemerkte Quelle landet hier."
+                    "Noch nichts gesammelt"
                 else -> "${if (savedWords.size == 1) "1 Wort" else "${savedWords.size} Wörter"} · ${if (savedResources.size == 1) "1 gemerkte Quelle" else "${savedResources.size} gemerkte Quellen"}"
             },
             onOpenReadingRoom = onOpenReadingRoom
@@ -512,8 +512,7 @@ private fun SourcesIndex(
                         overflow = TextOverflow.Ellipsis
                     )
                     // 6 Dec 2026 (worker 3, item 3): format (when not already the group header),
-                    // source and the real publish date on the meta line; the stored summary
-                    // carries the row's context.
+                    // source and the real publish date on the meta line. The summary is in the source detail.
                     val sourceMeta = buildList {
                         if (!showFormatGroups) add(libraryFormatLabel(resource.format))
                         if (resource.sourceName.isNotBlank()) add(resource.sourceName)
@@ -527,16 +526,6 @@ private fun SourcesIndex(
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.padding(top = 2.dp)
                     )
-                    if (resource.summaryDe.isNotBlank()) {
-                        Text(
-                            text = resource.summaryDe,
-                            style = DaylightLabel.copy(fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.sp, fontWeight = FontWeight.Normal),
-                            color = SbeColors.TextSecondary,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.padding(top = 6.dp)
-                        )
-                    }
                 }
             }
         }
@@ -721,23 +710,11 @@ private fun BibliothekFilterChips(selected: Int, onSelect: (Int) -> Unit) {
  */
 @Composable
 private fun BibliothekHero(summary: String, onOpenReadingRoom: () -> Unit) {
-    Box(modifier = Modifier.fillMaxWidth()) {
-        androidx.compose.foundation.Image(
-            painter = androidx.compose.ui.res.painterResource(com.example.ui.ds.DaylightPlaces.hamburg),
-            contentDescription = null,
-            contentScale = androidx.compose.ui.layout.ContentScale.Crop,
-            alignment = androidx.compose.ui.BiasAlignment(0f, -0.2f),
-            modifier = Modifier.matchParentSize()
-        )
-        Box(
-            modifier = Modifier.matchParentSize().background(
-                Brush.verticalGradient(
-                    0f to SbeColors.Canvas.copy(alpha = 0.45f),
-                    0.5f to SbeColors.Canvas.copy(alpha = 0.78f),
-                    1f to SbeColors.Canvas
-                )
-            )
-        )
+    com.example.ui.ds.EditorialScene(
+        imageRes = com.example.ui.ds.DaylightPlaces.hamburg,
+        focusY = 0.40f,
+        textOverArt = true
+    ) {
         Column(
             modifier = Modifier
                 .align(Alignment.TopCenter)
