@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.ds.sonareReveal
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -311,7 +312,7 @@ private fun StudioGroupSection(group: StudioGroup, enterIndex: Int, onTile: (Str
             if (twoColumns) {
                 val tileHeight = 148.dp * fontScale.coerceIn(1f, 1.15f)
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    group.tiles.chunked(2).forEach { pair ->
+                    group.tiles.chunked(2).forEachIndexed { pairIndex, pair ->
                         if (pair.size == 1) {
                             // Odd tile out: full width (horizontal layout) instead of a blank half cell.
                             val spec = pair.first()
@@ -320,20 +321,21 @@ private fun StudioGroupSection(group: StudioGroup, enterIndex: Int, onTile: (Str
                                 horizontal = true,
                                 minHeight = 92.dp * fontScale.coerceAtLeast(1f),
                                 onClick = { onTile(spec.tag) },
-                                modifier = Modifier.fillMaxWidth()
+                                modifier = Modifier.fillMaxWidth().sonareReveal(pairIndex)
                             )
                         } else {
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.spacedBy(12.dp)
                             ) {
-                                pair.forEach { spec ->
+                                pair.forEachIndexed { colIndex, spec ->
                                     StudioTile(
                                         spec = spec,
                                         horizontal = false,
                                         minHeight = tileHeight,
                                         onClick = { onTile(spec.tag) },
-                                        modifier = Modifier.weight(1f)
+                                        // Premium redesign: tiles rise in one after another (row by row, left to right).
+                                        modifier = Modifier.weight(1f).sonareReveal(pairIndex * 2 + colIndex)
                                     )
                                 }
                             }
@@ -342,13 +344,13 @@ private fun StudioGroupSection(group: StudioGroup, enterIndex: Int, onTile: (Str
                 }
             } else {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    group.tiles.forEach { spec ->
+                    group.tiles.forEachIndexed { rowIndex, spec ->
                         StudioTile(
                             spec = spec,
                             horizontal = true,
                             minHeight = 92.dp * fontScale.coerceAtLeast(1f),
                             onClick = { onTile(spec.tag) },
-                            modifier = Modifier.fillMaxWidth()
+                            modifier = Modifier.fillMaxWidth().sonareReveal(rowIndex)
                         )
                     }
                 }
