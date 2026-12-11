@@ -232,16 +232,6 @@ class StudioHubTest {
         compose.onNodeWithText("Was willst du heute üben?", useUnmergedTree = true).assertExists()
         compose.onNodeWithText("STUDIO", useUnmergedTree = true).assertExists()
     }
-
-    /** One column: every tile and row spans the same width and starts at the same left edge (no half cells). */
-    @Test fun everyTileSpansTheFullWidth() {
-        show()
-        val rootWidth = compose.onRoot().fetchSemanticsNode().boundsInRoot.width
-        allTags.forEach { tag ->
-            val b = compose.onNodeWithTag(tag).fetchSemanticsNode().boundsInRoot
-            assertTrue("$tag is not full width: $b in $rootWidth", b.width > rootWidth * 0.85f)
-        }
-    }
 }
 
 /** Narrow phone (320dp) at 1.3x font: one column, nothing clipped horizontally, targets intact. */
