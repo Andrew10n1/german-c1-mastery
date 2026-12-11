@@ -16,6 +16,8 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToIndex
@@ -245,7 +247,7 @@ class PrimaryNavigationDeviceTest {
         compose.onNodeWithTag("explore_section_index").performScrollToIndex(2)
         compose.onNodeWithTag("explore_tab_VIDEOS").performClick()
         compose.onNodeWithTag("explore_feed").performScrollToIndex(1)
-        compose.onNodeWithTag("explore_card_menu_easy-german").performClick()
+        compose.onNodeWithTag("explore_card_easy-german").performTouchInput { longClick() }
         await("explore_card_save_easy-german")
         compose.onNodeWithTag("explore_card_save_easy-german").performClick()
         compose.onNodeWithTag("nav_studio").performClick()
