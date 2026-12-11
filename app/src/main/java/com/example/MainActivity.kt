@@ -134,6 +134,7 @@ class MainActivity : ComponentActivity() {
         // Item 11: read the reminder deep-link extra outside composition, once,
         // so the start destination is fixed from the launch intent.
         val openDestinationExtra = intent?.getStringExtra(EXTRA_OPEN_DESTINATION)
+        if (savedInstanceState == null) pendingOpenDestination.value = openDestinationExtra
         // A recreated activity (process death) must not replay the same share.
         if (savedInstanceState == null) ShareIntent.sharedInput(intent)?.let { pendingSharedText.value = it }
 
@@ -259,11 +260,11 @@ fun GermanC1AppRoot(
     // already running delivers a new intent to the live activity; route its
     // open_destination into the NavController instead of dropping it.
     val pendingDestination by pendingOpenDestination.collectAsStateWithLifecycle()
-    LaunchedEffect(pendingDestination) {
+    LaunchedEffect(pendingDestination, currentRoute) {
+        if (currentRoute == null) return@LaunchedEffect
         if (pendingDestination == DEST_REVIEWS) {
-            // 2 Dec 2026 (Instinct): pop back to the hub first so Back from the
-            // reviews leads home instead of through whatever screen was open.
-            navController.navigate(ROUTE_UBEN) {
+            // Cold and warm reminders open actual reviews, with Heute underneath.
+            navController.navigate(ROUTE_FLASHCARDS) {
                 popUpTo(ROUTE_HUB)
                 launchSingleTop = true
             }
@@ -332,8 +333,11 @@ fun GermanC1AppRoot(
 
     // Shared text from another app: open Meine Quellen; the screen takes the text and calls onSharedTextConsumed.
     val sharedText by pendingSharedText.collectAsStateWithLifecycle()
-    LaunchedEffect(sharedText) {
-        if (sharedText != null) openSubScreen(ROUTE_MEINE_QUELLEN)
+    LaunchedEffect(sharedText, currentRoute) {
+        if (sharedText != null && currentRoute != null && currentRoute != ROUTE_MEINE_QUELLEN) {
+            if (currentRoute != ROUTE_EXPLORE) navigateTop(ROUTE_EXPLORE)
+            navController.navigate(ROUTE_MEINE_QUELLEN) { launchSingleTop = true }
+        }
     }
 
     /**
@@ -483,7 +487,7 @@ fun GermanC1AppRoot(
                     navController = navController,
                     // Item 11: a reminder tap deep-links into the due reviews
                     // (Üben) instead of dropping the learner at the app root.
-                    startDestination = if (openDestination == DEST_REVIEWS) ROUTE_UBEN else ROUTE_HUB,
+                    startDestination = ROUTE_HUB,
                     // Page transitions come from the Sonare tokens (SonareTransitions): top-level crossfade
                     // 160 ms; push = slide up 8% + fade 240 ms; pop mirrors. Routes and tags are untouched.
                     enterTransition = {
@@ -580,7 +584,8 @@ fun GermanC1AppRoot(
                             onRefresh = viewModel::refreshExploreResources,
                             resourceToOpen = pendingExploreResource,
                             onResourceOpenConsumed = { pendingExploreResource = null },
-                            onOpenYouTubeChannel = { id -> pendingYouTubeChannel = id; openSubScreen(ROUTE_PODCASTS) },
+                            onOpenYouTubeChannel = { id -> pendingYouTubeChannel = id; openSubScreen(ROUTE_VIDEO_CATALOGUE) },
+                            onOpenCatalogue = { route -> openSubScreen(route) },
                             onToggleSave = viewModel::toggleSaveResource,
                             isSaved = viewModel::isResourceSaved,
                             onToggleCompleted = viewModel::toggleResourceCompleted,
@@ -618,6 +623,34 @@ fun GermanC1AppRoot(
                             // overlay rendered just below this route.
                             onOpenAnchor = { resourceId -> viewModel.openLessonArticle(resourceId) }
                         )
+                        com.example.ui.screens.ArticleReaderOverlay(
+                            state = articleReaderState,
+                            wordLookupState = wordLookupState,
+                            onWordTapped = viewModel::lookupTappedWord,
+                            onSaveTappedWord = viewModel::saveTappedWord,
+                            onDismissWordSheet = viewModel::dismissWordLookup,
+                            onClose = viewModel::dismissArticleReader,
+                            onOpenOriginal = { url -> uriHandler.openUri(url) }
+                        )
+                    }
+                    composable(ROUTE_LESEN_UEBUNG) {
+                        val wordLookupState by viewModel.wordLookupState.collectAsStateWithLifecycle()
+                        val savedWords by viewModel.savedWords.collectAsStateWithLifecycle()
+                        ReadingLibraryScreen(
+                            wordLookupState = wordLookupState,
+                            onSaveTappedWord = viewModel::saveTappedWord,
+                            onDismissWordSheet = viewModel::dismissWordLookup,
+                            onWordTapped = { word, sentence, sourceTitle, sourceUrl ->
+                                viewModel.lookupTappedWord(
+                                    word = word,
+                                    sentence = sentence,
+                                    sourceTitle = sourceTitle,
+                                    sourceUrl = sourceUrl
+                                )
+                            },
+                            savedWordLemmas = savedWords.map { it.word.lemma },
+                            practiceOnly = true
+                        )
                     }
 
                     // Four-destination shell (30 Nov 2026): Studio is the
@@ -637,16 +670,7 @@ fun GermanC1AppRoot(
                             readingPassageWordCount = passage?.wordCount,
                             onStartSpeaking = { openSubScreen(ROUTE_SPEAK) },
                             onStartListening = { openSubScreen(ROUTE_LISTENING) },
-                            // rc-7 item 4 (6 Dec 2026, owner feedback): the Lesen band lands
-                            // straight in the activity - first authentic article opens in the
-                            // native reader over the Lesesaal list; closing it lands in the list.
-                            onStartReading = {
-                                openSubScreen(ROUTE_LESESAAL)
-                                com.example.data.resource.GermanLearningResourceDiscovery
-                                    .curatedForExplore(context)
-                                    .firstOrNull()
-                                    ?.let { viewModel.openLessonArticle(it.id) }
-                            },
+                            onStartReading = { openSubScreen(ROUTE_LESEN_UEBUNG) },
                             onStartWriting = { openSubScreen(ROUTE_WRITING) },
                             onStartFlashcards = { openSubScreen(ROUTE_FLASHCARDS) },
                             // Due cards open the Vokabelkarten route; Lehrwerk below keeps the Üben hub (UX audit P1-5).
@@ -657,11 +681,7 @@ fun GermanC1AppRoot(
                             onOpenProfile = { openSubScreen(ROUTE_PROFILE) },
                             onOpenFortschritt = { openSubScreen(ROUTE_FORTSCHRITT) },
                             onOpenAussprache = { openSubScreen(ROUTE_AUSSPRACHE) },
-                            onOpenHoerbuch = { openSubScreen(ROUTE_HOERBUCH) },
-                            onOpenPodcasts = { openSubScreen(ROUTE_PODCASTS) },
                             onOpenNachsprechen = { openSubScreen(ROUTE_NACHSPRECHEN) },
-                            onOpenLesetexte = { openSubScreen(ROUTE_LESETEXTE) },
-                            onOpenMeineQuellen = { openSubScreen(ROUTE_MEINE_QUELLEN) },
                             onOpenSchreiben = { openSubScreen(ROUTE_SCHREIBEN_AUFGABEN) }
                         )
                     }
@@ -1139,7 +1159,9 @@ fun GermanC1AppRoot(
 
                     // Podcasts (8 Dec 2026): curated free German podcasts, streamed (never copied), with
                     // licence and transcript status on every card. 4-arg word tap carries the source page.
-                    composable(ROUTE_PODCASTS) {
+                    listOf(ROUTE_PODCASTS, ROUTE_VIDEO_CATALOGUE).forEach { route ->
+                    composable(route) {
+                        val video = route == ROUTE_VIDEO_CATALOGUE
                         val wordLookupState by viewModel.wordLookupState.collectAsStateWithLifecycle()
                         val sentenceTranslationState by viewModel.sentenceTranslationState.collectAsStateWithLifecycle()
                         com.example.ui.screens.PodcastsScreen(
@@ -1151,11 +1173,14 @@ fun GermanC1AppRoot(
                             onDismissWordSheet = viewModel::dismissWordLookup,
                             onTranslateSentence = viewModel::translateActiveSentence,
                             onSpeakWord = viewModel::speakGermanWord,
-                            videoFeeds = com.example.audio.VideoFeedLibrary.feeds,
-                            youTubeChannels = com.example.youtube.YouTubeChannelRegistry.channels,
-                            initialYouTubeChannelId = pendingYouTubeChannel,
+                            videoFeeds = if (video) com.example.audio.VideoFeedLibrary.feeds else emptyList(),
+                            youTubeChannels = if (video) com.example.youtube.YouTubeChannelRegistry.channels else emptyList(),
+                            initialYouTubeChannelId = pendingYouTubeChannel.takeIf { video },
+                            videoOnly = video,
                             onYouTubeChannelConsumed = { pendingYouTubeChannel = null }
                         )
+                    }
+
                     }
 
                     // Nachsprechen (7 Dec 2026): the real-voice shadowing round, opened straight from Studio
@@ -1909,6 +1934,7 @@ internal fun shouldHidePrimaryNavigation(route: String?, articleReaderActive: Bo
         route == ROUTE_DEBRIEF ||
         route?.startsWith("story/") == true ||
         route == ROUTE_LESESAAL ||
+        route == ROUTE_LESEN_UEBUNG ||
         route == ROUTE_LISTENING ||
         route == ROUTE_WRITING ||
         route == ROUTE_FLASHCARDS ||

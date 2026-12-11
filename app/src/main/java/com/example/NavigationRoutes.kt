@@ -16,6 +16,7 @@ object NavRoutes {
 const val ROUTE_PROFILE = "profile"
 const val ROUTE_EXPLORE = "explore"
 const val ROUTE_LESESAAL = "lesesaal"
+const val ROUTE_LESEN_UEBUNG = "lesen_uebung"
 // Four-destination shell (30 Nov 2026 redesign): the personal library is a
 // top-level destination, and the old Üben hub (curriculum modules + embedded
 // quiz) moved to a workshop sub-screen under Studio.
@@ -74,6 +75,7 @@ const val ROUTE_LESETEXTE = "lesetexte"
 const val ROUTE_MEINE_QUELLEN = "meine_quellen"
 // Podcasts (8 Dec 2026): curated, licence-verified German podcasts (stream/link); opened from Studio.
 const val ROUTE_PODCASTS = "podcasts"
+const val ROUTE_VIDEO_CATALOGUE = "video_catalogue"
 // Nachsprechen (7 Dec 2026): real-voice shadowing round, its own Studio tile (was only inside Hörbuch).
 const val ROUTE_NACHSPRECHEN = "nachsprechen"
 // Diktat bank (4 Dec 2026, Instinct): human Tatoeba sentences with recordings; no visible entry yet.
@@ -134,10 +136,10 @@ internal fun dockRouteFor(route: String?): String? = when (route) {
     ROUTE_SRS_PROGNOSE, ROUTE_WOCHEN_BRIEF, ROUTE_GRAMMATIK_FAELLIG, ROUTE_REVIEW_QUEUE, ROUTE_LEECHES, ROUTE_EXAM_TRAINING, ROUTE_EXAM_MOCK, ROUTE_EXAM_MOCK_GOETHE, ROUTE_HOEREN_UEBUNG,
     ROUTE_DIKTAT_BANK, ROUTE_SATZORDNUNG, ROUTE_BUNDESTAG_SPRECHEN -> ROUTE_HUB
     ROUTE_LESESAAL -> ROUTE_BIBLIOTHEK
-    // Everything Studio's bands and tool tiles open keeps Studio lit (Schreibaufgaben, Hörbuch,
-    // Originaltexte, Nachsprechen included).
+    ROUTE_HOERBUCH, ROUTE_LESETEXTE, ROUTE_MEINE_QUELLEN, ROUTE_PODCASTS, ROUTE_VIDEO_CATALOGUE -> ROUTE_EXPLORE
+    // Studio contains exercises and practice tools, not browsing catalogues.
     ROUTE_SPEAK, ROUTE_LISTENING, ROUTE_WRITING, ROUTE_FLASHCARDS, ROUTE_UBEN, ROUTE_EXAM, ROUTE_AUSSPRACHE,
-    ROUTE_HOERBUCH, ROUTE_LESETEXTE, ROUTE_MEINE_QUELLEN, ROUTE_NACHSPRECHEN, ROUTE_SCHREIBEN_AUFGABEN, ROUTE_PODCASTS -> ROUTE_STUDIO
+    ROUTE_LESEN_UEBUNG, ROUTE_NACHSPRECHEN, ROUTE_SCHREIBEN_AUFGABEN -> ROUTE_STUDIO
     else -> route
 }
 

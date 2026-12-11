@@ -45,6 +45,7 @@ import com.example.ui.ds.DaylightLabel
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -133,13 +134,15 @@ fun ReadingLibraryScreen(
     modifier: Modifier = Modifier,
     passagesOverride: List<C1ReadingPassage>? = null,
     // Opens a unit's authentic anchor in the native article reader overlay.
-    onOpenAnchor: (resourceId: String) -> Unit = {}
+    onOpenAnchor: (resourceId: String) -> Unit = {},
+    practiceOnly: Boolean = false
 ) {
     val palette = LocalVibePalette.current
     // Reduced motion is read once here (directive §5.3): every animation
     // in this screen collapses to a jump when it is on.
     var selectedDomain by remember { mutableStateOf<String?>(null) }
-    var openPassageId by remember { mutableStateOf<String?>(null) }
+    var openPassageId by rememberSaveable { mutableStateOf<String?>(null) }
+    BackHandler(enabled = openPassageId != null) { openPassageId = null }
     var retryKey by remember { mutableStateOf(0) }
 
     // Repository loads synchronously from bundled assets; keep honest
@@ -153,7 +156,7 @@ fun ReadingLibraryScreen(
         try {
             val repo = C1CurriculumRepository.getInstance(libraryAppContext)
             val passages = passagesOverride ?: repo.getReadingPassages()
-            val anchors = if (passagesOverride == null) repo.getAllAuthenticAnchors()
+            val anchors = if (!practiceOnly && passagesOverride == null) repo.getAllAuthenticAnchors()
                 .filter { it.availability != com.example.domain.model.AuthenticAnchorAvailability.UNRESOLVED }
             else emptyList()
             value = if (passages.isEmpty() && anchors.isEmpty()) LibraryUiState.Empty
@@ -238,11 +241,11 @@ fun ReadingLibraryScreen(
                         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(DsSpace.sectionGap)) {
                         DaylightProfileHeader(
                             kicker = "Lesen",
-                            title = "Lesesaal",
-                            subtitle = "Lies, was Menschen schreiben.",
+                            title = if (practiceOnly) "Lesetraining" else "Lesesaal",
+                            subtitle = if (practiceOnly) "Texte und Aufgaben zum Üben." else "Lies, was Menschen schreiben.",
                             bleed = DsSpace.screenX,
                             subtitleCaps = false,
-                            height = 236.dp
+                            height = if (practiceOnly) 160.dp else 236.dp
                             // 6 Dec 2026 (worker 3, rc-3 critique): the drawn scene behind the title
                             // is removed; the header leads plain like every other screen.
                         )
