@@ -1,9 +1,9 @@
 {
-  "run": 17,
+  "run": 18,
   "tests": [
-    "com.example.ui.screens.SessionChromeShotTest",
-    "com.example.ui.screens.StudioBibliothekShotTest",
-    "com.example.ui.screens.ExploreTabsShotTest",
-    "com.example.ui.screens.BeatCardScreenshotTest"
+    "com.example.ui.screens.ArticleReaderVisualShotTest",
+    "com.example.ui.screens.PodcastPlayerVisualShotTest",
+    "com.example.ui.screens.VideoNativeFramePhoneTest",
+    "com.example.ui.screens.ExploreTabsShotTest"
   ]
 }
