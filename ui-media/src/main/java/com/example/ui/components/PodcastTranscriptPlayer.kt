@@ -862,53 +862,107 @@ fun PodcastPlayerCard(
                         isActive -> "Weiter hören"
                         else -> "Abspielen"
                     }
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .testTag("podcast_play_pause"),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
+                    // 11 Dec 2026 (Entdecken audio reader): one transport row, back | play | forward,
+                    // so the primary controls read as one instrument instead of a stacked list.
+                    // Circle is 72 dp (above the 48 dp target) with a soft halo; colours come from PaletteB.
+                    val seekEnabled = isActive && durationMs > 0
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Box(
-                            modifier = Modifier
-                                .size(56.dp)
-                                .clip(androidx.compose.foundation.shape.RoundedCornerShape(12.dp))
-                                .background(androidx.compose.ui.graphics.Color(0xFF8B7CF6))
-                                .clickable(role = Role.Button) {
-                                    if (!isActive && restoredPositionMs > 0) {
-                                        audioController.playPodcastFrom(episode, restoredPositionMs)
-                                        onSeekRequested?.invoke(restoredPositionMs)
-                                    } else {
-                                        audioController.togglePodcastStream(episode)
-                                    }
+                        com.example.ui.ds.DsButton(
+                            modifier = Modifier.weight(1f),
+                            text = "−10 s",
+                            onClick = {
+                                if (seekEnabled) {
+                                    segmentLoopEndMs = -1
+                                    audioController.seekByMs(-10_000)
+                                    onSeekRequested?.invoke(seekTargetMs(positionMs, -10_000, durationMs))
                                 }
-                                .semantics { contentDescription = playPauseLabel }
-                                .testTag("podcast_play_pause_circle"),
-                            contentAlignment = Alignment.Center
+                            },
+                            tone = com.example.ui.ds.DsButtonTone.Secondary,
+                            tag = "podcast_skip_back",
+                            leadingIcon = { ThemeIcon(icon = com.example.ui.icons.AppIcon.CHEVRON_LEFT, size = 18.dp, tint = com.example.ui.ds.DaylightColors.Ivory) }
+                        )
+                        Column(
+                            modifier = Modifier.width(104.dp).testTag("podcast_play_pause"),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
                         ) {
-                            Canvas(modifier = Modifier.size(20.dp)) {
-                                val c = androidx.compose.ui.graphics.Color(0xFF0B0F1E)
-                                if (isPlaying) {
-                                    val barW = size.width * 0.22f
-                                    val gap = size.width * 0.18f
-                                    val left = (size.width - 2 * barW - gap) / 2f
-                                    drawRect(c, topLeft = Offset(left, 0f), size = androidx.compose.ui.geometry.Size(barW, size.height))
-                                    drawRect(c, topLeft = Offset(left + barW + gap, 0f), size = androidx.compose.ui.geometry.Size(barW, size.height))
-                                } else {
-                                    val path = androidx.compose.ui.graphics.Path().apply {
-                                        moveTo(size.width * 0.18f, size.height * 0.06f)
-                                        lineTo(size.width * 0.86f, size.height * 0.5f)
-                                        lineTo(size.width * 0.18f, size.height * 0.94f)
-                                        close()
+                            Box(
+                                modifier = Modifier.size(96.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(96.dp)
+                                        .clip(androidx.compose.foundation.shape.CircleShape)
+                                        .background(com.example.ui.ds.PaletteB.AccentVioletLight.copy(alpha = 0.14f))
+                                )
+                                Box(
+                                    modifier = Modifier
+                                        .size(72.dp)
+                                        .clip(androidx.compose.foundation.shape.CircleShape)
+                                        .background(com.example.ui.ds.PaletteB.PrimaryFill)
+                                        .clickable(role = Role.Button) {
+                                            if (!isActive && restoredPositionMs > 0) {
+                                                audioController.playPodcastFrom(episode, restoredPositionMs)
+                                                onSeekRequested?.invoke(restoredPositionMs)
+                                            } else {
+                                                audioController.togglePodcastStream(episode)
+                                            }
+                                        }
+                                        .semantics { contentDescription = playPauseLabel }
+                                        .testTag("podcast_play_pause_circle"),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Canvas(modifier = Modifier.size(22.dp)) {
+                                        val c = com.example.ui.ds.PaletteB.BgBase
+                                        if (isPlaying) {
+                                            val barW = size.width * 0.22f
+                                            val gap = size.width * 0.18f
+                                            val left = (size.width - 2 * barW - gap) / 2f
+                                            drawRect(c, topLeft = Offset(left, 0f), size = androidx.compose.ui.geometry.Size(barW, size.height))
+                                            drawRect(c, topLeft = Offset(left + barW + gap, 0f), size = androidx.compose.ui.geometry.Size(barW, size.height))
+                                        } else {
+                                            val path = androidx.compose.ui.graphics.Path().apply {
+                                                moveTo(size.width * 0.18f, size.height * 0.06f)
+                                                lineTo(size.width * 0.86f, size.height * 0.5f)
+                                                lineTo(size.width * 0.18f, size.height * 0.94f)
+                                                close()
+                                            }
+                                            drawPath(path, c)
+                                        }
                                     }
-                                    drawPath(path, c)
                                 }
                             }
+                            Text(
+                                text = playPauseLabel,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = palette.textSecondary
+                            )
                         }
-                        Text(
-                            text = playPauseLabel,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = palette.textSecondary
+                        com.example.ui.ds.DsButton(
+                            modifier = Modifier.weight(1f),
+                            text = "+10 s",
+                            onClick = {
+                                if (seekEnabled) {
+                                    segmentLoopEndMs = -1
+                                    audioController.seekByMs(10_000)
+                                    onSeekRequested?.invoke(seekTargetMs(positionMs, 10_000, durationMs))
+                                }
+                            },
+                            tone = com.example.ui.ds.DsButtonTone.Secondary,
+                            tag = "podcast_skip_forward",
+                            leadingIcon = {
+                                ThemeIcon(
+                                    icon = com.example.ui.icons.AppIcon.CHEVRON_LEFT,
+                                    modifier = Modifier.graphicsLayer { rotationZ = 180f },
+                                    size = 18.dp,
+                                    tint = com.example.ui.ds.DaylightColors.Ivory
+                                )
+                            }
                         )
                     }
                     // Cue boundaries and playhead are real; live bars, when
@@ -1014,40 +1068,6 @@ fun PodcastPlayerCard(
                         horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
                         verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
                     ) {
-                        val seekEnabled = isActive && durationMs > 0
-                        com.example.ui.ds.DsButton(
-                            text = "−10 s",
-                            onClick = {
-                                if (seekEnabled) {
-                                    segmentLoopEndMs = -1
-                                    audioController.seekByMs(-10_000)
-                                    onSeekRequested?.invoke(seekTargetMs(positionMs, -10_000, durationMs))
-                                }
-                            },
-                            tone = com.example.ui.ds.DsButtonTone.Secondary,
-                            tag = "podcast_skip_back",
-                            leadingIcon = { ThemeIcon(icon = com.example.ui.icons.AppIcon.CHEVRON_LEFT, size = 18.dp, tint = com.example.ui.ds.DaylightColors.Ivory) }
-                        )
-                        com.example.ui.ds.DsButton(
-                            text = "+10 s",
-                            onClick = {
-                                if (seekEnabled) {
-                                    segmentLoopEndMs = -1
-                                    audioController.seekByMs(10_000)
-                                    onSeekRequested?.invoke(seekTargetMs(positionMs, 10_000, durationMs))
-                                }
-                            },
-                            tone = com.example.ui.ds.DsButtonTone.Secondary,
-                            tag = "podcast_skip_forward",
-                            leadingIcon = {
-                                ThemeIcon(
-                                    icon = com.example.ui.icons.AppIcon.CHEVRON_LEFT,
-                                    modifier = Modifier.graphicsLayer { rotationZ = 180f },
-                                    size = 18.dp,
-                                    tint = com.example.ui.ds.DaylightColors.Ivory
-                                )
-                            }
-                        )
                         com.example.ui.ds.DsButton(
                             text = "Tempo ${formatSpeedLabel(audioController.playbackSpeed)}",
                             onClick = {
