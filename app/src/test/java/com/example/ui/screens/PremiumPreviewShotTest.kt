@@ -39,7 +39,7 @@ class PremiumPreviewShotTest : BeatShotTestBase() {
             }
         }
         compose.waitForIdle()
-        compose.onNodeWithTag("studio_tool_hoerbuch").performScrollTo()
+        compose.onNodeWithTag("studio_start_reading").performScrollTo()
         shot("preview_studio_tools")
     }
 

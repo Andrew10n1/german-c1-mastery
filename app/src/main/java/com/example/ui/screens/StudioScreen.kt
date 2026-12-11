@@ -141,15 +141,6 @@ internal fun studioGroups(dueReviews: Int, savedWords: Int, examEnabled: Boolean
                     photo = com.example.R.drawable.photo_speak_munich, photoFocusY = 0.55f, skill = SbeSkill.SPRECHEN
                 ),
                 StudioTileSpec(
-                    "studio_tool_hoerbuch", "Hörbuch", "Echte Stimmen, echter Text", Icons.Rounded.Headphones,
-                    skill = SbeSkill.HOEREN
-                ),
-                // 8 Dec 2026: curated free podcasts. The detail line avoids every rc_walk.py tile needle.
-                StudioTileSpec(
-                    "studio_tool_podcasts", "Podcasts", "Gespräche und Nachrichtenvideos", Icons.Rounded.GraphicEq,
-                    skill = SbeSkill.HOEREN
-                ),
-                StudioTileSpec(
                     "studio_tool_nachsprechen", "Nachsprechen", "Echte Stimme, dein Satz", Icons.Rounded.Mic,
                     skill = SbeSkill.SPRECHEN
                 ),
@@ -164,17 +155,8 @@ internal fun studioGroups(dueReviews: Int, savedWords: Int, examEnabled: Boolean
             "lesen", "Lesen", "Echte Texte lesen",
             listOf(
                 StudioTileSpec(
-                    "studio_start_reading", "Lesen", "Lesesaal mit Originalartikeln", Icons.Rounded.Newspaper,
+                    "studio_start_reading", "Lesen", "Leseverstehen trainieren", Icons.Rounded.Newspaper,
                     photo = com.example.R.drawable.photo_heute_stuttgart, photoFocusY = 0.6f, skill = SbeSkill.LESEN
-                ),
-                StudioTileSpec(
-                    "studio_tool_lesetexte", "Originaltexte", "Echte Autoren, kein Lehrbuch", Icons.Rounded.TextSnippet,
-                    skill = SbeSkill.LESEN
-                ),
-                // 8 Dec 2026: the learner's own link or text. The detail line avoids every rc_walk.py tile needle.
-                StudioTileSpec(
-                    "studio_tool_meine_quellen", "Meine Quellen", "Eigener Link oder Text", Icons.Rounded.Link,
-                    skill = SbeSkill.LESEN
                 )
             )
         ),
@@ -221,11 +203,7 @@ fun StudioScreen(
     onOpenProfile: () -> Unit = {},
     onOpenFortschritt: () -> Unit = {},
     onOpenAussprache: () -> Unit = {},
-    onOpenHoerbuch: () -> Unit = {},
-    onOpenPodcasts: () -> Unit = {},
     onOpenNachsprechen: () -> Unit = {},
-    onOpenLesetexte: () -> Unit = {},
-    onOpenMeineQuellen: () -> Unit = {},
     onOpenSchreiben: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
@@ -243,11 +221,7 @@ fun StudioScreen(
             "studio_tool_exam" -> onOpenExam()
             "studio_tool_curriculum" -> onOpenCurriculum()
             "studio_tool_aussprache" -> onOpenAussprache()
-            "studio_tool_hoerbuch" -> onOpenHoerbuch()
-            "studio_tool_podcasts" -> onOpenPodcasts()
             "studio_tool_nachsprechen" -> onOpenNachsprechen()
-            "studio_tool_lesetexte" -> onOpenLesetexte()
-            "studio_tool_meine_quellen" -> onOpenMeineQuellen()
             "studio_tool_schreiben" -> onOpenSchreiben()
             else -> onOpenFortschritt()
         }
@@ -262,8 +236,8 @@ fun StudioScreen(
                     .widthIn(max = 620.dp)
                     .fillMaxWidth()
                     .padding(horizontal = 20.dp)
-                    .padding(top = 16.dp, bottom = 120.dp),
-                verticalArrangement = Arrangement.spacedBy(32.dp)
+                    .padding(top = 16.dp, bottom = 28.dp),
+                verticalArrangement = Arrangement.spacedBy(24.dp)
             ) {
                 StudioHeader(onOpenCoach = onOpenCoach, onOpenProfile = onOpenProfile)
                 groups.forEachIndexed { index, group ->

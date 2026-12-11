@@ -84,6 +84,14 @@ class MainActivityNavigationTest {
         assertEquals(true, shouldReturnToDockRoot(ROUTE_LESESAAL, ROUTE_BIBLIOTHEK))
     }
 
+    @Test fun discoveryShelvesKeepEntdeckenSelected() {
+        listOf(ROUTE_HOERBUCH, ROUTE_LESETEXTE, ROUTE_MEINE_QUELLEN, ROUTE_PODCASTS, ROUTE_VIDEO_CATALOGUE).forEach { route ->
+            assertEquals(ROUTE_EXPLORE, dockRouteFor(route))
+            assertEquals(true, shouldReturnToDockRoot(route, ROUTE_EXPLORE))
+        }
+        assertEquals(ROUTE_STUDIO, dockRouteFor(ROUTE_LESEN_UEBUNG))
+    }
+
     @Test
     fun coachAndProfileAreNotDockDestinations() {
         val routes = topDestinationsFor(appIconSet()).map { it.route }

@@ -133,14 +133,16 @@ fun PodcastsScreen(
     videoEpisodes: (suspend (com.example.audio.PodcastFeedSpec) -> Result<List<PodcastEpisodeItem>>)? = null,
     previewTranscript: PublishedTranscript? = null,
     player: (@Composable (PodcastCatalogueEntry, PodcastEpisodeItem, Boolean) -> Unit)? = null,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    videoOnly: Boolean = false
 ) {
     val context = LocalContext.current
     var loadTick by rememberSaveable { mutableIntStateOf(0) }
     val state by produceState<PodcastsLoad>(
         initialValue = if (catalogue != null) PodcastsLoad.Ready(catalogue) else PodcastsLoad.Loading,
-        catalogue, loadTick
+        catalogue, loadTick, videoOnly
     ) {
+        if (videoOnly) return@produceState
         if (catalogue != null) {
             value = PodcastsLoad.Ready(catalogue)
             return@produceState
@@ -159,8 +161,13 @@ fun PodcastsScreen(
     var selectedId by rememberSaveable { mutableStateOf(initialEntryId) }
     var videoFeedId by rememberSaveable { mutableStateOf<String?>(null) }
     var ytChannelId by rememberSaveable { mutableStateOf<String?>(null) }
+    var directChannel by rememberSaveable { mutableStateOf(initialYouTubeChannelId != null) }
     LaunchedEffect(initialYouTubeChannelId) {
-        if (initialYouTubeChannelId != null) { ytChannelId = initialYouTubeChannelId; onYouTubeChannelConsumed() }
+        if (initialYouTubeChannelId != null) {
+            ytChannelId = initialYouTubeChannelId
+            directChannel = true
+            onYouTubeChannelConsumed()
+        }
     }
     val ytChannel = youTubeChannels.firstOrNull { it.id == ytChannelId }
     val ready = state as? PodcastsLoad.Ready
@@ -168,26 +175,35 @@ fun PodcastsScreen(
     val videoFeed = videoFeeds.firstOrNull { it.id == videoFeedId }
 
     // System back steps from a detail view into the list before the screen is left.
-    BackHandler(enabled = selected != null || videoFeed != null || ytChannel != null) { selectedId = null; videoFeedId = null; ytChannelId = null }
+    fun backFromDetail() {
+        if (ytChannel != null && directChannel) {
+            ytChannelId = null; directChannel = false; onBack()
+        } else {
+            selectedId = null; videoFeedId = null; ytChannelId = null
+        }
+    }
+    BackHandler(enabled = selected != null || videoFeed != null || ytChannel != null) { backFromDetail() }
 
     Box(modifier.fillMaxSize().background(SbeColors.Canvas).testTag("podcasts")) {
         Column(Modifier.fillMaxSize().statusBarsPadding()) {
             PodcastsTopBar(
-                kicker = if (videoFeed != null || ytChannel != null) "Video" else "Podcasts",
+                kicker = if (videoOnly || videoFeed != null || ytChannel != null) "Video" else "Podcasts",
                 onBack = {
-                    when {
-                        ytChannel != null -> ytChannelId = null
-                        videoFeed != null -> videoFeedId = null
-                        selected != null -> selectedId = null
-                        else -> onBack()
-                    }
+                    if (ytChannel != null || videoFeed != null || selected != null) backFromDetail()
+                    else onBack()
                 },
-                backLabel = if (selected != null || videoFeed != null || ytChannel != null) "Zurück zur Liste" else "Zurück"
+                backLabel = if (selected != null || videoFeed != null || ytChannel != null && !directChannel) "Zurück zur Liste" else "Zurück"
             )
             if (ytChannel != null) {
                 YouTubeChannelDetail(ytChannel, online = liveOnline, videosSource = youTubeVideos, onWordTapped = onWordTapped, modifier = Modifier.weight(1f))
             } else if (videoFeed != null) {
                 VideoFeedDetail(videoFeed, online = liveOnline, episodesSource = videoEpisodes, modifier = Modifier.weight(1f))
+            } else if (videoOnly) {
+                PodcastList(
+                    catalogue = null, online = liveOnline, onOpen = {}, videoFeeds = videoFeeds,
+                    onOpenVideoFeed = { videoFeedId = it.id }, youTubeChannels = youTubeChannels,
+                    onOpenYouTubeChannel = { ytChannelId = it.id }, modifier = Modifier.weight(1f)
+                )
             } else when (val s = state) {
                 PodcastsLoad.Loading -> StateBlock(
                     StateBlockVariant.Loading, Modifier.weight(1f), label = "Podcasts werden geladen …",
@@ -334,7 +350,7 @@ private sealed interface PodcastRow {
 
 @Composable
 private fun PodcastList(
-    catalogue: PodcastCatalogue,
+    catalogue: PodcastCatalogue?,
     online: Boolean,
     onOpen: (PodcastCatalogueEntry) -> Unit,
     videoFeeds: List<com.example.audio.PodcastFeedSpec> = emptyList(),
@@ -344,7 +360,7 @@ private fun PodcastList(
     modifier: Modifier = Modifier
 ) {
     val rows = remember(catalogue) {
-        catalogue.groupedByShow().flatMap { (show, entries) ->
+        catalogue?.groupedByShow().orEmpty().flatMap { (show, entries) ->
             listOf<PodcastRow>(PodcastRow.Header(show)) + entries.map { PodcastRow.Episode(it) }
         }
     }
@@ -352,16 +368,17 @@ private fun PodcastList(
         LazyColumn(
             modifier = Modifier.widthIn(max = 620.dp).fillMaxSize().testTag("podcasts_list"),
             contentPadding = androidx.compose.foundation.layout.PaddingValues(
-                start = 20.dp, end = 20.dp, top = 8.dp, bottom = 120.dp
+                start = 20.dp, end = 20.dp, top = 8.dp, bottom = 28.dp
             ),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             item(key = "intro") {
                 Column(Modifier.fillMaxWidth().testTag("podcasts_intro")) {
-                    SbeTitle(text = "Echtes Deutsch im Gespräch", size = 40.sp, maxLines = 3)
+                    SbeTitle(text = if (catalogue == null) "Video-Mediathek" else "Echtes Deutsch im Gespräch", size = 34.sp, maxLines = 3)
                     Spacer(Modifier.height(10.dp))
                     PodBody(
-                        "Gespräche, Vorträge und Dokus. Du hörst per Stream, zu jeder Folge siehst du die Quelle."
+                        if (catalogue == null) "Sendungen und Kanäle aus dem deutschsprachigen Raum."
+                        else "Gespräche, Vorträge und Dokus. Zu jeder Folge siehst du die Quelle."
                     )
                     if (!online) {
                         Spacer(Modifier.height(14.dp))
