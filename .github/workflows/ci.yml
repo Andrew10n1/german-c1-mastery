@@ -79,13 +79,13 @@ jobs:
           bash scripts/test_ci_gradle_retry.sh
 
   unit-tests:
-    name: Unit tests (shard ${{ matrix.shard }}/3) and androidTest compile
+    name: Unit tests (shard ${{ matrix.shard }}/4) and androidTest compile
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3]
+        shard: [1, 2, 3, 4]
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -264,7 +264,10 @@ jobs:
           # changed which classes share a JVM fork; now only the new class is placed.
           find app/src/test -name '*Test.kt' | sed 's|app/src/test/java/||; s|/|.|g; s|\.kt$||' | sort | while read -r cls; do
             h=$(printf '%s' "$cls" | cksum | cut -d' ' -f1)
-            if [ $((h % 3)) -eq $(( ${{ matrix.shard }} - 1 )) ]; then echo "$cls"; fi
+            shard=$((h % 3 + 1))
+            # Split the current third shard without changing the first two or dropping tests.
+            if [ "$shard" -eq 3 ] && [ $((h % 6)) -eq 5 ]; then shard=4; fi
+            if [ "$shard" -eq "${{ matrix.shard }}" ]; then echo "$cls"; fi
           done > shard-tests.txt
           echo "shard test classes: $(wc -l < shard-tests.txt)"
           count=$(wc -l < shard-tests.txt | tr -d ' ')
@@ -308,6 +311,20 @@ jobs:
           # phase) and produce no profile artifact.
           profile_flags="--profile --no-configuration-cache"
           if [ "${{ matrix.shard }}" != "1" ]; then profile_flags=""; fi
+          # If a split shard stops making progress outside a test method (where the
+          # in-test watchdog cannot help), capture JVM stacks before the job cap.
+          if [ "${{ matrix.shard }}" -ge 3 ]; then
+            mkdir -p build/ci-diagnostics
+            (
+              sleep 480
+              jps -l > build/ci-diagnostics/slow-shard-processes.txt
+              awk '/GradleDaemon|GradleWorkerMain/ {print $1}' build/ci-diagnostics/slow-shard-processes.txt | while read -r pid; do
+                timeout 15 jcmd "$pid" Thread.print > "build/ci-diagnostics/slow-shard-$pid.txt" 2>&1 || true
+              done
+            ) &
+            diagnostic_pid=$!
+            trap 'kill "$diagnostic_pid" 2>/dev/null || true' EXIT
+          fi
           scripts/ci-gradle-retry.sh -PskipWhisperClone -PmaxTestForks=2 -Dorg.gradle.parallel=true -Dorg.gradle.workers.max=2 "-Dorg.gradle.jvmargs=-Xmx14g -XX:+UseParallelGC -XX:MaxMetaspaceSize=768m -Dfile.encoding=UTF-8" --build-cache $run_tasks "${app_args[@]}" $profile_flags
 
       # 2 Dec 2026 (Instinct, owner directive): verifies the Gradle cache is
