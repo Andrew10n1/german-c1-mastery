@@ -20,6 +20,11 @@ class SessionStepTitlesTest {
             assertFalse(t.contains("Kollokation"))
         }
     }
+    @Test fun activeScreenKeepsAuthoredTitlesAndHidesEngineLabels() {
+        assertEquals("Wörter festigen", SessionStepTitles.display(DailyBeatType.SRS_VOCAB_BURST, "Lokaler SRS-Satzrahmen-Anker (3 Kollokationen)"))
+        assertEquals("Kurz testen: Wortstellung", SessionStepTitles.display(DailyBeatType.ADAPTIVE_PROBE_BURST, "Goethe & C1 Präzisions-Impuls: Wortstellung (L4)"))
+        assertEquals("Diskussion: Künstliche Intelligenz am Arbeitsplatz", SessionStepTitles.display(DailyBeatType.SPONTANEOUS_SPEAKING, "Diskussion: Künstliche Intelligenz am Arbeitsplatz"))
+    }
     @Test fun repeatedTitlesGetPartNumbers() {
         val out = SessionStepTitles.friendlyAll(listOf(
             DailyBeatType.SPONTANEOUS_SPEAKING to "x",

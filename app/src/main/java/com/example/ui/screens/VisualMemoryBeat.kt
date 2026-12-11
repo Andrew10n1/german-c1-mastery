@@ -156,7 +156,7 @@ internal fun renderVisualMemoryBeat(
             )
         }
         Text(
-            "Belegter Stand: ${entry.masteryStage.labelDe}",
+            entry.masteryStage.labelDe,
             color = palette.textSecondary,
             // 28 Nov 2026 (worker A): bare over the stage backdrop; the
             // opaque pill makes it 5.53:1 instead of 1.60:1 at the top.

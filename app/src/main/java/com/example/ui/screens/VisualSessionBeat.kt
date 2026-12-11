@@ -499,7 +499,7 @@ private fun BeatHeader(beat: DailySessionBeat, accent: com.example.ui.ds.SkillAc
                 color = accent.glow
             )
             Text(
-                beat.title,
+                SessionStepTitles.display(beat.beatType, beat.title),
                 style = androidx.compose.ui.text.TextStyle(fontSize = 26.sp, lineHeight = 30.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.3).sp),
                 color = Color.White,
                 maxLines = 3,

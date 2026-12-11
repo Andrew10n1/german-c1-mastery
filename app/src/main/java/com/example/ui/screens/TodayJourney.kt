@@ -229,7 +229,7 @@ private fun RouteRow(index: Int, beat: DailySessionBeat) {
         EditorialStoryCard(
             imageRes = skillPhoto,
             kicker = "0${index + 1}  ·  " + beat.beatType.shortSectorLabel.uppercase() + "  ·  " + beat.estimatedMinutes + " MIN",
-            title = beat.title,
+            title = SessionStepTitles.display(beat.beatType, beat.title),
             modifier = Modifier.testTag("today_path_node_$index")
         )
         return
@@ -262,7 +262,7 @@ private fun RouteRow(index: Int, beat: DailySessionBeat) {
                     color = palette.textSecondary
                 )
                 Text(
-                    text = beat.title,
+                    text = SessionStepTitles.display(beat.beatType, beat.title),
                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
                     color = palette.textPrimary,
                     maxLines = 2,

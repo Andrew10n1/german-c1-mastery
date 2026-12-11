@@ -232,7 +232,8 @@ class AiTrainingInteractionTest {
         // the old assert on it was stale; removed rather than weakened.
         compose.onNodeWithText("1. Wiederholung").assertExists()
         compose.onNodeWithText("Nächste Session: 15 Min, Schreibfokus").assertExists()
-        compose.onNodeWithText("Ja, klingt gut").performScrollTo().performClick()
+        compose.onNodeWithText("Weiter").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Ja, klingt gut").performScrollTo().assertIsDisplayed().performClick()
         compose.waitForIdle()
         compose.onNodeWithText("Nächste Session: 15 Min, Schreibfokus (Plan bestätigt)").assertExists()
     }

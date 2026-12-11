@@ -71,7 +71,7 @@ object SessionPlayerTransitions {
         beat.authenticListeningMission?.listeningMissionDe?.takeIf { it.isNotBlank() }?.let { return it }
         module?.slides?.firstOrNull()?.microExampleDe?.takeIf { it.isNotBlank() }?.let { return it }
         module?.germanSubtitle?.takeIf { it.isNotBlank() }?.let { return it }
-        beat.title.takeIf { it.isNotBlank() }?.let { return it }
+        beat.title.takeIf { it.isNotBlank() }?.let { return SessionStepTitles.display(beat.beatType, it) }
         return beat.sessionObjectiveDe?.takeIf { it.isNotBlank() } ?: ""
     }
 

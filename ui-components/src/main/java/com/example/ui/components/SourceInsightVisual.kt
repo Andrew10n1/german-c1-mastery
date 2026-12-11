@@ -61,7 +61,7 @@ fun SourceInsightVisual(
                 SourceInsightNodeRow(node = node)
             }
             Text(
-                text = "AUS DER QUELLE · NICHT VOM ANBIETER ILLUSTRIERT",
+                text = "Von Sonare aufbereitet",
                 style = MaterialTheme.typography.labelSmall,
                 color = palette.textSecondary
             )

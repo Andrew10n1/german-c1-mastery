@@ -26,6 +26,16 @@ object SessionStepTitles {
         return if (topic == null) label else "$label: $topic"
     }
 
+    /** Preserve authored titles; translate engine-only labels at the UI boundary. */
+    fun display(type: DailyBeatType, title: String): String = when {
+        type == DailyBeatType.SRS_VOCAB_BURST -> friendly(type, title)
+        title.startsWith("Goethe & C1 Präzisions-Impuls:") -> friendly(type, title.substringBefore(" (L"))
+        title.startsWith("Präzisions-Reparatur:") -> "Häufige Fehler üben"
+        title.startsWith("Verzögerter Transfer ·") -> "Erneut anwenden"
+        title.startsWith("Entdecken: SRS", ignoreCase = true) -> friendly(type, title)
+        else -> title
+    }
+
     /** Friendly titles for a whole queue; a repeated title gets "Teil 2", "Teil 3" so no two rows read the same. */
     fun friendlyAll(items: List<Pair<DailyBeatType, String>>): List<String> {
         val base = items.map { friendly(it.first, it.second) }
