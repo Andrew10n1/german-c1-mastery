@@ -2,7 +2,7 @@ package com.example.ui.screens
 
 import com.example.ui.ds.SonareCinema
 import com.example.ui.ds.sonareGlass
-import com.example.ui.ds.sonareHeroWash
+import com.example.ui.ds.sonareGlow
 import com.example.ui.ds.sonareReveal
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
@@ -244,7 +244,12 @@ fun StudioScreen(
         ) {
             Box(modifier = Modifier.fillMaxWidth()) {
                 // The wash scrolls away with the header: atmosphere, not chrome.
-                Box(modifier = Modifier.fillMaxWidth().height(340.dp).sonareHeroWash())
+                Box(
+                    modifier = Modifier.fillMaxWidth().height(360.dp)
+                        .background(Brush.verticalGradient(0f to com.example.ui.ds.SonareColor.Top, 1f to SbeColors.Canvas))
+                        // Radius 0.4 keeps the glow fully faded inside the box, so no hard edge on wide screens.
+                        .sonareGlow(color = com.example.ui.ds.SonareColor.AccentDeep, alpha = 0.40f, centerX = 0.15f, centerY = 0f, radiusFraction = 0.4f)
+                )
                 Column(
                     modifier = Modifier
                         .align(Alignment.TopCenter)
