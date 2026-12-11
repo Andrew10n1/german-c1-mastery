@@ -7,12 +7,16 @@ import android.util.Log
 import com.example.data.json.toStringSet
 import com.example.domain.model.AdaptiveRemediationPlan
 import com.example.domain.model.C1SkillDomain
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
@@ -76,6 +80,8 @@ data class SourceAttribution(
 )
 
 object GermanLearningResourceDiscovery {
+    const val EXPLORE_REFRESH_DEADLINE_MS = 12_000L
+
     private val defaultFeeds = listOf(
         ResourceFeed(
             id = "quarks",
@@ -96,7 +102,7 @@ object GermanLearningResourceDiscovery {
             name = "ZDFheute",
             feedUrl = "https://www.zdf.de/rss/zdf/nachrichten",
             allowedHosts = setOf("zdf.de", "www.zdf.de", "zdfheute.de", "www.zdfheute.de"),
-            format = GermanResourceFormat.VIDEO,
+            format = GermanResourceFormat.ARTICLE,
             relatedSkills = setOf(C1SkillDomain.LISTENING, C1SkillDomain.READING, C1SkillDomain.PRAGMATICS),
             accessNoteDe = "Kostenfrei; Verfügbarkeit einzelner Videos kann variieren"
         ),
@@ -236,7 +242,12 @@ object GermanLearningResourceDiscovery {
         synchronized(this) {
             assetSources?.let { return it }
             val parsed = runCatching { parseSourcesAsset(context) }.getOrNull()
-            val resolved = parsed ?: (defaultFeeds to defaultCuratedResources)
+            // The three verified channel destinations are built in. A valid asset must
+            // not replace them with a video tab that depends on ZDF news RSS.
+            val videoChannels = defaultCuratedResources.filter { it.format == GermanResourceFormat.VIDEO }
+            val resolved = parsed?.let { (feeds, curated) ->
+                feeds to (curated + videoChannels).distinctBy { it.url }
+            } ?: (defaultFeeds to defaultCuratedResources)
             assetSources = resolved
             return resolved
         }
@@ -411,29 +422,60 @@ object GermanLearningResourceDiscovery {
         skillFocus: C1SkillDomain? = null,
         interestTopics: Set<String> = emptySet(),
         forceRefresh: Boolean = false,
-        interestProfile: com.example.domain.engine.TopicInterestProfile? = null
+        interestProfile: com.example.domain.engine.TopicInterestProfile? = null,
+        onPartial: (suspend (ResourceDiscoveryReport) -> Unit)? = null
     ): Result<ResourceDiscoveryReport> = withContext(Dispatchers.IO) {
         val (allFeeds, curatedDefs) = sources(context)
         val feedDefs = selectFeedsToFetch(allFeeds, skillFocus, interestTopics, daySeed())
-        val gate = kotlinx.coroutines.sync.Semaphore(FEED_FETCH_PARALLELISM)
-        val results = coroutineScope {
-            feedDefs.map { feed ->
-                async { feed to gate.withPermit { fetchFeed(context, feed, forceRefresh) } }
-            }.awaitAll()
+        val results = linkedMapOf<String, Pair<ResourceFeed, Result<List<GermanLearningResource>>>>()
+        fun currentReport(): ResourceDiscoveryReport {
+            // Preserve source order independently of the completion order.
+            val received = feedDefs.mapNotNull { results[it.id] }
+            val failures = received.mapNotNull { (feed, result) ->
+                result.exceptionOrNull()?.let { "${feed.name}: ${it.userFacingGerman("Feed nicht verfügbar")}" }
+                    ?: result.getOrNull()?.takeIf { entries -> entries.any { it.origin == ResourceOrigin.STALE_FEED } }
+                        ?.let { "${feed.name}: Netzwerk nicht verfügbar; älterer Cache wird angezeigt." }
+            }
+            val live = received.flatMap { (_, result) -> result.getOrDefault(emptyList()) }
+            return ResourceDiscoveryReport(
+                selectExploreCatalog(live, curatedDefs, skillFocus, interestTopics, interestProfile), failures
+            )
         }
-        val failures = results.mapNotNull { (feed, result) ->
-            result.exceptionOrNull()?.let { "${feed.name}: ${it.userFacingGerman("Feed nicht verfügbar")}" }
-                ?: result.getOrNull()?.takeIf { entries -> entries.any { it.origin == ResourceOrigin.STALE_FEED } }
-                    ?.let { "${feed.name}: Netzwerk nicht verfügbar; älterer Cache wird angezeigt." }
+        val completed = collectExploreFeeds(feedDefs, fetch = { fetchFeed(context, it, forceRefresh) }) { feed, result ->
+            results[feed.id] = feed to result
+            if (result.isSuccess && onPartial != null) onPartial(currentReport())
         }
-        val liveResources = results.flatMap { (_, result) -> result.getOrDefault(emptyList()) }
-        val catalog = selectExploreCatalog(liveResources, curatedDefs, skillFocus, interestTopics, interestProfile)
+        val report = currentReport()
+        val catalog = report.resources
+        val failures = if (completed) report.feedFailures else
+            report.feedFailures + "Einige Quellen haben nicht rechtzeitig geantwortet."
         if (catalog.isEmpty()) {
             Result.failure(IllegalStateException("Keine geeigneten Ressourcen verfügbar."))
         } else {
             Result.success(ResourceDiscoveryReport(catalog, failures))
         }
     }
+
+    /** Repositories return failure values; a fast success is delivered without waiting for other feeds. */
+    internal suspend fun <T> collectExploreFeeds(
+        feeds: List<ResourceFeed>,
+        deadlineMillis: Long = EXPLORE_REFRESH_DEADLINE_MS,
+        fetch: suspend (ResourceFeed) -> T,
+        onResult: suspend (ResourceFeed, T) -> Unit
+    ): Boolean = withTimeoutOrNull(deadlineMillis) {
+        coroutineScope {
+            val gate = kotlinx.coroutines.sync.Semaphore(FEED_FETCH_PARALLELISM)
+            val results = Channel<Pair<ResourceFeed, T>>(Channel.UNLIMITED)
+            feeds.forEach { feed ->
+                launch { results.send(feed to gate.withPermit { fetch(feed) }) }
+            }
+            repeat(feeds.size) {
+                val (feed, result) = results.receive()
+                onResult(feed, result)
+            }
+        }
+        true
+    } ?: false
 
     /** Keep original-provider cards visible rather than burying them behind thirty items from one RSS. */
     fun selectExploreCatalog(
@@ -462,7 +504,10 @@ object GermanLearningResourceDiscovery {
             val skillScore = if (skillFocus != null && skillFocus in resource.relatedSkills) 2 else 0
             skillScore + interestScore(resource, interestTopics, interestProfile)
         }
-        return (providerCards + ranked).distinctBy { it.url }.take(90)
+        val videoChannels = curated.filter {
+            it.format == GermanResourceFormat.VIDEO && com.example.youtube.YouTubeChannelRegistry.forResourceUrl(it.url) != null
+        }
+        return (providerCards + videoChannels + ranked).distinctBy { it.url }.take(90)
     }
 
     suspend fun discover(
@@ -657,7 +702,7 @@ object GermanLearningResourceDiscovery {
     private fun sanitizedFeedId(feedId: String): String =
         feedId.replace(Regex("[^A-Za-z0-9._-]"), "_")
 
-    private suspend fun fetchFeed(
+    internal suspend fun fetchFeed(
         context: Context,
         feed: ResourceFeed,
         forceRefresh: Boolean = false
@@ -677,7 +722,7 @@ object GermanLearningResourceDiscovery {
         // when the job is cancelled makes the blocked call fail at once.
         val inFlight = java.util.concurrent.atomic.AtomicReference<HttpURLConnection?>(null)
         val networkResult = coroutineScope {
-          val watcher = launch {
+          val watcher = launch(start = CoroutineStart.UNDISPATCHED) {
             try { awaitCancellation() } finally { inFlight.get()?.disconnect() }
           }
           try { runCatching {
@@ -724,6 +769,7 @@ object GermanLearningResourceDiscovery {
             watcher.cancel()
           }
         }
+        (networkResult.exceptionOrNull() as? CancellationException)?.let { throw it }
         if (networkResult.isSuccess) return@withContext networkResult
 
         if (cache.exists()) {

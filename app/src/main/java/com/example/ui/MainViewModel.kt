@@ -1964,35 +1964,60 @@ class MainViewModel internal constructor(
         }
     }
 
+    private var exploreRefreshDeadline: kotlinx.coroutines.Job? = null
+
     fun refreshExploreResources() {
         if (_exploreState.value.isLoading) return
-        val focusSkill = controlState.value?.activeAdaptiveTask?.skillId
-            ?.let(C1SkillDomain::fromId)
-        val currentSaved = _exploreState.value.savedResources
-        _exploreState.update { it.copy(isLoading = true, error = null, savedResources = currentSaved) }
-        launchGuarded {
+        val focusSkill = controlState.value?.activeAdaptiveTask?.skillId?.let(C1SkillDomain::fromId)
+        val interests = effectiveNow()
+        _exploreState.update { it.copy(isLoading = true, error = null) }
+        val refresh = launchGuarded {
+            fun publish(report: ResourceDiscoveryReport, finished: Boolean) {
+                _exploreState.update { current ->
+                    // Keep already-resolved artwork and any bookmarks/completions made during refresh.
+                    val previous = current.report?.resources.orEmpty().associateBy { it.url }
+                    val resources = report.resources.map { item ->
+                        val old = previous[item.url]
+                        if (item.imageUrl != null || old?.imageUrl == null) item
+                        else item.copy(imageUrl = old.imageUrl, imageCreditDe = old.imageCreditDe)
+                    }
+                    current.copy(
+                        report = report.copy(resources = resources),
+                        isLoading = !finished,
+                        error = if (finished) report.feedFailures.takeIf { it.isNotEmpty() }?.joinToString(" · ") else null
+                    )
+                }
+            }
+            fun failed(error: Throwable) {
+                _exploreState.update { it.copy(isLoading = false, error = error.userFacingGerman("Das hat gerade nicht geklappt. Versuch es gleich nochmal.")) }
+            }
             try {
                 GermanLearningResourceDiscovery.discoverForExplore(
-                    getApplication(), focusSkill, effectiveNow(), forceRefresh = true
+                    getApplication(), focusSkill, interests,
+                    onPartial = { report ->
+                        kotlinx.coroutines.withContext(Dispatchers.Main.immediate) { publish(report, finished = false) }
+                    }
                 ).fold(
                     onSuccess = { report ->
-                        _exploreState.value = ExploreUiState(
-                            isLoading = false,
-                            report = report,
-                            error = report.feedFailures.takeIf { it.isNotEmpty() }?.joinToString(" · "),
-                            savedResources = currentSaved
-                        )
+                        publish(report, finished = true)
                         com.example.data.resource.LiveResourcePool.update(report.resources)
                         enrichExploreImages()
                     },
-                    onFailure = { error ->
-                        _exploreState.update { it.copy(isLoading = false, error = error.userFacingGerman("Das hat gerade nicht geklappt. Versuch es gleich nochmal.")) }
-                    }
+                    onFailure = ::failed
                 )
             } catch (error: CancellationException) {
                 throw error
             } catch (error: Exception) {
-                _exploreState.update { it.copy(isLoading = false, error = error.userFacingGerman("Das hat gerade nicht geklappt. Versuch es gleich nochmal.")) }
+                failed(error)
+            }
+        }
+        // Keep the UI deadline independent of the blocking HTTP workers' cleanup.
+        exploreRefreshDeadline?.cancel()
+        exploreRefreshDeadline = launchGuarded {
+            delay(GermanLearningResourceDiscovery.EXPLORE_REFRESH_DEADLINE_MS)
+            if (refresh.isActive) {
+                refresh.cancel()
+                _exploreState.update { it.copy(isLoading = false, error = "Einige Quellen haben nicht rechtzeitig geantwortet.") }
             }
         }
     }

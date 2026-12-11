@@ -17,11 +17,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.example.audio.PublishedTranscriptCue
+import com.example.data.resource.GermanLearningResourceDiscovery
+import com.example.data.resource.ResourceDiscoveryReport
+import com.example.ui.ExploreUiState
+import com.example.ui.screens.ExploreScreen
 import com.example.domain.engine.PlacementCat
 import com.example.domain.engine.PlacementEngine
 import com.example.ui.components.WatchModePanel
@@ -72,6 +78,27 @@ class SonareQueueDeviceTest {
             assertTrue(bitmap.compress(Bitmap.CompressFormat.PNG, 100, it))
         }
         resolver.update(uri, ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }, null, null)
+    }
+
+    @Test fun exploreHasRealVideoSourcesWhileOtherFeedsAreLoading() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val curated = GermanLearningResourceDiscovery.curatedForExplore(context)
+        var opened: String? = null
+        compose.setContent {
+            GermanC1Theme {
+                ExploreScreen(
+                    state = ExploreUiState(isLoading = true, report = ResourceDiscoveryReport(curated, emptyList())),
+                    interestTopics = emptySet(), onRefresh = {}, onToggleSave = {}, isSaved = { false },
+                    onOpenYouTubeChannel = { opened = it }
+                )
+            }
+        }
+        compose.onNodeWithText("Videos", ignoreCase = true).performClick()
+        compose.onNodeWithText("3 Ressourcen").assertExists()
+        capture("explore-video-sources")
+        compose.onNodeWithTag("explore_feed").performScrollToIndex(1)
+        compose.onNodeWithTag("explore_card_easy-german").performClick()
+        compose.runOnIdle { assertEquals("yt_easy_german", opened) }
     }
 
     @Test fun retentionCanBeChangedOnAndroid() {

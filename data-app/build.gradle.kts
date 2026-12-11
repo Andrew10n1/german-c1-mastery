@@ -31,4 +31,5 @@ dependencies {
   // (android.jar stubs throw in unit tests); same pair core-diagnostics already uses.
   testImplementation(libs.junit)
   testImplementation(libs.org.json)
+  testImplementation(libs.kotlinx.coroutines.test)
 }

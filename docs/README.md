@@ -6,6 +6,8 @@
 
 - **[App guide, 5 Dec 2026](APP-GUIDE-2026-12-05.md)**, **[current state](CURRENT-STATE-2026-12-05.md)** and **[open items](OPEN-ITEMS-2026-12-05.md)** (5 Dec 2026 (Berlin), Instinct) replace the 3 Dec pages below. Statements below that CI is not running, that a self-hosted runner is used, or that the app is only "dark editorial with a warm paper reading surface" are historical. The 750-entry collocation bank was removed on 4 Dec 2026.
 
+- [Entdecken video sources and refresh, 11 December 2026](changes/2026-12-11-explore-video-and-feed-refresh.md)
+
 ### Status of 3 Dec 2026 (superseded)
 
 - **[Current state, 3 Dec 2026](CURRENT-STATE-2026-12-03.md)**: what is on `main`, what is only on lane branches, how it was verified. Supersedes the 1 Dec snapshot below (3 Dec 2026, Instinct).

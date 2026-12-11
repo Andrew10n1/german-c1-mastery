@@ -43,6 +43,29 @@ class VisualSourceBatchWiringTest {
         assertTrue(catalog.size <= 90)
         assertTrue(catalog.map { it.id }.containsAll(ids))
     }
+    @Test fun installedAssetKeepsInAppVideoChannelsEvenWhenNewsCrowdsTheCatalogue() {
+        val cards = GermanLearningResourceDiscovery.curatedForExplore(context)
+        val videos = cards.filter { it.format == GermanResourceFormat.VIDEO }
+        assertEquals(setOf("easy-german", "arte", "zdf-terra-x"), videos.map { it.id }.toSet())
+        assertTrue(videos.all { exploreOpenRoute(it) == ExploreOpenRoute.YOUTUBE_CHANNEL })
+        val sample = cards.first { it.format == GermanResourceFormat.ARTICLE }
+        val live = (1..130).map { sample.copy(id = "live-$it", url = "https://example.org/$it") }
+        val catalog = GermanLearningResourceDiscovery.selectExploreCatalog(live, cards)
+        assertTrue(catalog.containsAll(videos))
+        assertTrue(catalog.size <= 90)
+    }
+
+    @Test fun zdfNewsIsTextUnlessAnItemActuallyHasAVideoUrl() {
+        val (feeds, _) = GermanLearningResourceDiscovery.parseSourcesAsset(context)
+        val results = GermanLearningResourceDiscovery.parseFeed("""
+            <rss><channel>
+            <item><title>Text</title><link>https://www.zdfheute.de/politik/text.html</link></item>
+            <item><title>Video</title><link>https://www.zdfheute.de/video/beitrag.html</link></item>
+            </channel></rss>
+        """.trimIndent(), feeds.single { it.id == "zdfheute" })
+        assertEquals(listOf(GermanResourceFormat.ARTICLE, GermanResourceFormat.VIDEO), results.map { it.format })
+    }
+
     @Test fun graphicsDoNotSilentlyBecomeTextOnlyReading() = runBlocking {
         val visual = GermanLearningResourceDiscovery.curatedForExplore(context).single { it.id == "bpb-zahlen-fakten" }
         val result = NativeArticleRepository.load(visual)
