@@ -116,11 +116,9 @@ class HeutePathTest {
         compose.onNodeWithTag("heute_path_streak").performScrollTo().performClick()
         compose.onNodeWithTag("heute_path_streak_rules").assertExists()
         compose.onNodeWithTag("heute_length_note").assertExists()
-        compose.onNodeWithTag("heute_length_standard").assertIsSelected()
-        compose.onNodeWithTag("heute_length_quick").assertIsNotSelected()
-        compose.onNodeWithTag("heute_length_quick").performSemanticsAction(SemanticsActions.OnClick)
-        compose.onNodeWithTag("heute_length_long").performSemanticsAction(SemanticsActions.OnClick)
-        compose.runOnIdle { assertEquals(listOf(SessionLength.QUICK, SessionLength.LONG), picked) }
+        // Length is chosen in the "Dauer" control now, so the path card no longer offers length chips (11 Dec 2026).
+        compose.onNodeWithTag("heute_length_standard").assertDoesNotExist()
+        compose.runOnIdle { assertEquals(emptyList<SessionLength>(), picked) }
     }
 
     @Test fun lengthPreferenceRoundTripsInItsOwnFileAndDefaultsToStandard() {

@@ -145,19 +145,8 @@ internal fun HeutePathCard(
             color = palette.textSecondary,
             modifier = Modifier.testTag("heute_path_progress")
         )
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            SessionLength.entries.forEach { option ->
-                LengthChip(
-                    option = option,
-                    selected = option == length,
-                    onClick = { onSelectLength(option) },
-                    modifier = Modifier.weight(1f)
-                )
-            }
-        }
+        // The length choice lives in the "Dauer" control above (one control for session length). The planner's
+        // SessionLength stays as stored; its note still shows below when the planner sets one.
         lengthNote?.let {
             Text(
                 text = it,
