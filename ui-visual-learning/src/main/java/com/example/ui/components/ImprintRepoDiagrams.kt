@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import androidx.compose.foundation.border
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -207,6 +208,8 @@ private fun ClauseSnapTiles(
                                 modifier = Modifier
                                     .heightIn(min = 48.dp)
                                     .clip(RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp))
+                                    // Placed tiles light up: bright rim over the accent fill.
+                                    .border(1.dp, com.example.ui.ds.SonareCinema.rimBrush(), RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp))
                                     .clickable {
                                         onUncheck()
                                         selectedIndices.remove(tileIdx)
@@ -242,6 +245,11 @@ private fun ClauseSnapTiles(
                         modifier = Modifier
                             .heightIn(min = 48.dp)
                             .clip(RoundedCornerShape(20.dp))
+                            // Premium redesign: unused tiles are raised glass with a top-lit rim; used ones sink away.
+                            .then(
+                                if (used) Modifier
+                                else Modifier.border(1.dp, com.example.ui.ds.SonareCinema.rimBrush(), RoundedCornerShape(20.dp))
+                            )
                             .clickable(enabled = !used, role = Role.Button) {
                                 onUncheck()
                                 selectedIndices.add(idx)
@@ -249,7 +257,7 @@ private fun ClauseSnapTiles(
                             .testTag("puzzle_tile_$idx"),
                         shape = RoundedCornerShape(20.dp),
                         color = if (used) androidx.compose.ui.graphics.Color.White.copy(alpha = 0.03f)
-                        else androidx.compose.ui.graphics.Color.White.copy(alpha = 0.09f)
+                        else androidx.compose.ui.graphics.Color.White.copy(alpha = 0.12f)
                     ) {
                         Box(
                             contentAlignment = Alignment.Center,

@@ -1,5 +1,7 @@
 package com.example.ui.screens
 
+import androidx.compose.foundation.border
+import com.example.ui.ds.sonareGlow
 import androidx.compose.foundation.background
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Brush
@@ -126,6 +128,9 @@ internal fun forwardSrsRating(
 internal fun Modifier.beatStage(accent: SkillAccent): Modifier = this
     .clip(RoundedCornerShape(16.dp))
     .background(Immersive.Surface1)
+    // Premium redesign (11 Dec 2026): the skill's own colour blooms softly from the top, and the rim is top-lit.
+    .sonareGlow(color = accent.bright, alpha = 0.16f, centerX = 0.5f, centerY = 0f, radiusFraction = 0.9f)
+    .border(1.dp, com.example.ui.ds.SonareCinema.rimBrush(), RoundedCornerShape(16.dp))
     .drawBehind {
         // Spec 1 and 6: flat Surface 1 with a 2dp skill rule on top. No wash.
         drawRect(accent.bright.copy(alpha = 0.75f), Offset.Zero, androidx.compose.ui.geometry.Size(size.width, 2.dp.toPx()))
