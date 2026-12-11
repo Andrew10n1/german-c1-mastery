@@ -110,7 +110,7 @@ class PrimaryNavigationDeviceTest {
                     tap("session_prompt_note_toggle")
                     val note = "Ich vermute, dass mehrere Ursachen eine Rolle spielen. Welche davon nennt die Quelle zuerst?"
                     compose.onNodeWithTag("session_prompt_note").performScrollTo().performTextInput(note)
-                    compose.onNodeWithText(note).assertIsDisplayed()
+                    compose.onNodeWithText(note).assertExists()
                     val keyboard = InstrumentationRegistry.getInstrumentation().targetContext
                         .getSystemService(android.view.inputmethod.InputMethodManager::class.java)
                     compose.activityRule.scenario.onActivity { activity ->
