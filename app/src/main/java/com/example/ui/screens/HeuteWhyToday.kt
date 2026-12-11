@@ -14,6 +14,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.unit.sp
 import com.example.domain.engine.DailySessionBlueprint
 import com.example.domain.engine.DailySessionPlanner
 import com.example.domain.engine.HoerbuchStint
