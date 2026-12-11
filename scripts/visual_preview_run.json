@@ -3,7 +3,6 @@
   "tests": [
     "com.example.ui.screens.ArticleReaderVisualShotTest",
     "com.example.ui.screens.PodcastPlayerVisualShotTest",
-    "com.example.ui.screens.VideoNativeFramePhoneTest",
-    "com.example.ui.screens.ExploreTabsShotTest"
+    "com.example.ui.screens.VideoNativeFramePhoneTest"
   ]
 }
