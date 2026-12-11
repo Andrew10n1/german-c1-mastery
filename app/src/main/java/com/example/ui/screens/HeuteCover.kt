@@ -387,23 +387,8 @@ internal fun HeuteCover(
             )
             Spacer(Modifier.height(14.dp))
             Column(modifier = Modifier.fillMaxWidth().editorialEnter(2)) {
-                // One accent: done lights are violet, the next one is white, the rest stay glass
-                // (owner, 7 Dec 2026: no per-skill hues in new UI).
-                Row(horizontalArrangement = Arrangement.spacedBy(5.dp), modifier = Modifier.fillMaxWidth().clearAndSetSemantics { }) {
-                    DaylightSkill.entries.forEachIndexed { i, sk ->
-                        val done = sk in skillsDoneToday
-                        Box(
-                            Modifier.weight(1f).height(5.dp).clip(RoundedCornerShape(3.dp)).background(
-                                when {
-                                    done -> com.example.ui.ds.PaletteB.AccentVioletLight
-                                    i == nextIndex -> Color.White
-                                    else -> Color.White.copy(alpha = 0.16f)
-                                }
-                            )
-                        )
-                    }
-                }
-                Spacer(Modifier.height(10.dp))
+                // Declutter (11 Dec 2026): the four-segment bar is dropped here; the "Dein Weg heute" card below
+                // is the one progress bar on the screen. The step line stays as the single "what's next" label.
                 Text(
                     text = stepLabel.uppercase(),
                     style = DaylightLabel,
