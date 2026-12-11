@@ -898,13 +898,13 @@ private fun FortschrittHero(
                 dot = 14.dp,
                 modifier = Modifier.padding(horizontal = 18.dp).editorialEnter(2)
             )
-            GlassPanel(
-                modifier = Modifier.padding(start = 18.dp, end = 18.dp).fillMaxWidth().editorialEnter(3),
-                contentPadding = 0.dp,
-                surfaceColors = listOf(com.example.ui.ds.PaletteB.CardSurface, com.example.ui.ds.PaletteB.CardSurface)
+            // 11 Dec 2026: editorial block (hairline rule, no card), same content and tags.
+            Column(
+                modifier = Modifier.padding(start = 18.dp, end = 18.dp).fillMaxWidth().editorialEnter(3)
+                    .drawBehind { drawLine(ivory.copy(alpha = 0.12f), Offset(0f, 0f), Offset(size.width, 0f), strokeWidth = 1.dp.toPx()) }
             ) {
                 Column(
-                    modifier = Modifier.padding(horizontal = 22.dp, vertical = 18.dp),
+                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 18.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     androidx.compose.foundation.layout.Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
@@ -937,13 +937,12 @@ private fun FortschrittHero(
                     )
                 }
             }
-            GlassPanel(
-                modifier = Modifier.padding(start = 18.dp, end = 18.dp, bottom = 12.dp).fillMaxWidth().editorialEnter(4),
-                contentPadding = 0.dp,
-                surfaceColors = listOf(com.example.ui.ds.PaletteB.CardSurface, com.example.ui.ds.PaletteB.CardSurface)
+            Column(
+                modifier = Modifier.padding(start = 18.dp, end = 18.dp, bottom = 12.dp).fillMaxWidth().editorialEnter(4)
+                    .drawBehind { drawLine(ivory.copy(alpha = 0.12f), Offset(0f, 0f), Offset(size.width, 0f), strokeWidth = 1.dp.toPx()) }
             ) {
                 Column(
-                    modifier = Modifier.padding(horizontal = 22.dp, vertical = 20.dp),
+                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 20.dp),
                     verticalArrangement = Arrangement.spacedBy(11.dp)
                 ) {
                     Text(

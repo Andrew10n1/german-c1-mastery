@@ -146,10 +146,11 @@ fun CoachHubScreen(
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                             color = com.example.ui.ds.HubAccent.Coach.glow
                         )
-                        improvements.take(2).forEach { improvement ->
+                        // 11 Dec 2026: the first improvement is the editorial lede (serif), the rest is body.
+                        improvements.take(2).forEachIndexed { index, improvement ->
                             Text(
                                 improvement.answerDe,
-                                style = MaterialTheme.typography.bodyMedium,
+                                style = if (index == 0) com.example.ui.ds.daylightSerif(24.sp) else MaterialTheme.typography.bodyMedium,
                                 color = palette.textPrimary
                             )
                         }
@@ -218,8 +219,7 @@ fun CoachHubScreen(
                 }
             }
             CoachSection.PROFIL -> {
-                GlassPanel {
-                    DaylightSectionHeader(title = "DEIN LERNPROFIL")
+                CoachSectionBlock(title = "DEIN LERNPROFIL") {
                     // summarize() always returns one row per skill, so an empty list is rare;
                     // a fresh learner is "no assessed skill yet", not nine empty bars.
                     if (skillEvidence.isEmpty() || skillEvidence.none { it.assessmentCount > 0 }) {
@@ -346,8 +346,7 @@ fun CoachHubScreen(
             }
             CoachSection.PLAN -> {
                 // §47.7: transparent adaptive priorities for the next 3 sessions.
-                GlassPanel(modifier = Modifier.testTag("next_sessions_card")) {
-                    DaylightSectionHeader(title = "NÄCHSTE 3 SESSIONS")
+                CoachSectionBlock(title = "NÄCHSTE 3 SESSIONS", modifier = Modifier.testTag("next_sessions_card")) {
                     val priorities = com.example.domain.engine.SessionPriorityPlanner.nextThree(
                         evidence = skillEvidence,
                         currentPriorityDe = currentPriorityDe,
@@ -376,8 +375,7 @@ fun CoachHubScreen(
                 // (basisDe), and the insufficient-data branch says so honestly
                 // instead of showing a date. If the basis ever stops being
                 // shown, this card goes with it.
-                GlassPanel(modifier = Modifier.testTag("finish_date_estimate_card")) {
-                    DaylightSectionHeader(title = "WANN BIST DU FERTIG?")
+                CoachSectionBlock(title = "WANN BIST DU FERTIG?", modifier = Modifier.testTag("finish_date_estimate_card")) {
                     when (val estimate = finishDateEstimate) {
                         com.example.domain.engine.FinishDateEstimate.InsufficientData -> {
                             com.example.ui.ds.DaylightEmptyVisual(com.example.ui.ds.EmptyVisualKind.CURVE)
@@ -398,8 +396,7 @@ fun CoachHubScreen(
                 }
                 // Feature review #5: short completable workplace-themed paths — they run beside
                 // the 3-session plan above, so they are labelled as paths, not as the plan.
-                GlassPanel(modifier = Modifier.testTag("themenpfade_card")) {
-                    DaylightSectionHeader(title = "THEMENPFADE")
+                CoachSectionBlock(title = "THEMENPFADE", modifier = Modifier.testTag("themenpfade_card")) {
                     Text(
                         "Fünf-Tage-Pfade zu einem Thema, neben deinem Plan.",
                         style = MaterialTheme.typography.bodySmall,
@@ -422,8 +419,7 @@ fun CoachHubScreen(
                     currentPriorityDe = currentPriorityDe,
                     upcomingTitles = adaptation?.nextStintPreviewTitles.orEmpty()
                 )
-                GlassPanel(modifier = Modifier.testTag("coach_priority_card")) {
-                    DaylightSectionHeader(title = "GESPRÄCH MIT DEINEM COACH")
+                CoachSectionBlock(title = "GESPRÄCH MIT DEINEM COACH", modifier = Modifier.testTag("coach_priority_card")) {
                     if (priority != null) {
                         Text("AKTUELLE PRIORITÄT", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = com.example.ui.ds.HubAccent.Coach.glow)
                         Text(priority.titleDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
@@ -455,3 +451,19 @@ fun CoachHubScreen(
 }
 
 private enum class CoachSection { RUECKBLICK, PROFIL, PLAN, GESPRÄCH }
+
+/**
+ * 11 Dec 2026: a Coach section is an editorial block (caps header with hairline rule, then
+ * content on the page), not a boxed card. Cards stay for true objects (toggles, priorities).
+ */
+@Composable
+private fun CoachSectionBlock(
+    title: String,
+    modifier: Modifier = Modifier,
+    content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit
+) {
+    Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
+        DaylightSectionHeader(title = title)
+        content()
+    }
+}

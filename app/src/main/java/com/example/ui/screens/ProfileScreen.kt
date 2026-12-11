@@ -985,6 +985,8 @@ private fun LibraryRow(
             .fillMaxWidth()
             .heightIn(min = 48.dp)
             .clickable(role = Role.Button, onClick = onClick)
+            // 11 Dec 2026: indented so the rows read as children of the expanded "Meine Bibliothek".
+            .padding(start = DsSpace.md, end = DsSpace.xs)
             .padding(vertical = DsSpace.sm),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
