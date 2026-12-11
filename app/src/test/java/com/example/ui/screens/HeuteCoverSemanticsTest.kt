@@ -14,6 +14,8 @@ import com.example.domain.engine.ProficiencyProfileSnapshot
 import com.example.ui.theme.GermanC1Theme
 import org.junit.Assert.assertEquals
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.isSelected
+import androidx.compose.ui.test.isNotSelected
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -97,12 +99,32 @@ class HeuteCoverSemanticsTest {
     fun explicitFatigueSuggestsShorterDurationWithoutChangingSelection() {
         showHeute()
         click("heute_duration_chip")
-        compose.onNodeWithTag("heute_duration_suggestion").assertDoesNotExist()
-        click("heute_duration_tired")
+        assertFatigueStateAfterFrames(false)
+        compose.onNodeWithTag("heute_duration_tired").performSemanticsAction(SemanticsActions.OnClick)
+        assertFatigueStateAfterFrames(true)
         compose.onNodeWithTag("heute_duration_suggestion").assertTextContains("Vorschlag: 15 Min.", substring = true)
         compose.onNodeWithText("Jetzt eintauchen · 25 Min", substring = true).assertExists()
-        click("heute_duration_tired")
-        compose.onNodeWithTag("heute_duration_suggestion").assertDoesNotExist()
+        compose.onNodeWithTag("heute_duration_tired").performSemanticsAction(SemanticsActions.OnClick)
+        assertFatigueStateAfterFrames(false)
+        compose.onNodeWithText("Jetzt eintauchen · 25 Min", substring = true).assertExists()
+    }
+
+    private fun assertFatigueStateAfterFrames(tired: Boolean) {
+        val chipMatcher = hasTestTag("heute_duration_tired") and (if (tired) isSelected() else isNotSelected())
+        val suggestionTag = hasTestTag("heute_duration_suggestion")
+        // The dialog can queue a recomposition on its next frame after the looper is drained.
+        // Advance frame by frame, without repeating the click, and check both pieces of state.
+        repeat(120) {
+            val chipMatches = compose.onAllNodes(chipMatcher).fetchSemanticsNodes().size == 1
+            val suggestionShown = compose.onAllNodes(suggestionTag).fetchSemanticsNodes().isNotEmpty()
+            if (chipMatches && suggestionShown == tired) return
+            compose.mainClock.advanceTimeByFrame()
+            ShadowLooper.shadowMainLooper().idle()
+            compose.waitForIdle()
+        }
+        compose.onNode(chipMatcher).assertExists()
+        if (tired) compose.onNodeWithTag("heute_duration_suggestion").assertExists()
+        else compose.onNodeWithTag("heute_duration_suggestion").assertDoesNotExist()
     }
 
     @Test
