@@ -39,12 +39,12 @@ jobs:
 
       - name: Build debug APK
         # x86_64 emulator needs the all-ABIs variant (default is arm64-only for phones).
-        run: ./gradlew assembleDebug -PallAbis=true --no-daemon --stacktrace
+        run: bash scripts/ci-gradle-retry.sh assembleDebug -PallAbis=true --no-daemon --stacktrace
 
       - name: Compile instrumented tests
         # Fast compile-only gate: test API/import mistakes fail here before an
         # emulator is booted, rather than being mistaken for app runtime failures.
-        run: ./gradlew compileDebugAndroidTestKotlin -PallAbis=true --no-daemon --stacktrace
+        run: bash scripts/ci-gradle-retry.sh compileDebugAndroidTestKotlin -PallAbis=true --no-daemon --stacktrace
 
       - name: Boot emulator, install, launch, capture
         uses: reactivecircus/android-emulator-runner@v2

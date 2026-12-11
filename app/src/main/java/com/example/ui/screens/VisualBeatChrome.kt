@@ -18,6 +18,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -108,7 +109,8 @@ internal fun AdaptiveProductionPracticeCard(
     expandContextInitially: Boolean = false,
     onOpenArticle: (() -> Unit)? = null,
     taskFirst: Boolean = false,
-    predictionOpening: Boolean = false
+    predictionOpening: Boolean = false,
+    allowNote: Boolean = false
 ) {
     val palette = LocalVibePalette.current
     // Visual-first (Imprint directive): a cover band carries the anchor, one
@@ -146,6 +148,23 @@ internal fun AdaptiveProductionPracticeCard(
                 Text("Nenne zwei Vermutungen mit Begründung und eine Frage an die Quelle.",
                     color = palette.textPrimary, style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.padding(horizontal = DsSpace.xs))
+            }
+            if (allowNote) {
+                var noteOpen by rememberSaveable(prompt.promptId) { mutableStateOf(false) }
+                var note by rememberSaveable(prompt.promptId) { mutableStateOf("") }
+                com.example.ui.ds.AppButton(
+                    text = if (noteOpen) "Notiz schließen" else "Antwort notieren",
+                    onClick = { noteOpen = !noteOpen }, style = com.example.ui.ds.AppButtonStyle.Secondary,
+                    fullWidth = false, tag = "session_prompt_note_toggle"
+                )
+                if (noteOpen) {
+                    androidx.compose.material3.OutlinedTextField(
+                        value = note, onValueChange = { note = it.take(1500) },
+                        label = { Text("Deine Antwort") },
+                        supportingText = { Text("Nur für diesen Schritt, ohne Bewertung.") },
+                        modifier = Modifier.fillMaxWidth().testTag("session_prompt_note"), minLines = 2
+                    )
+                }
             }
             if (hasDetails) {
                 com.example.ui.ds.AppButton(if (contextExpanded) "Kontext ausblenden" else "Quelle und Hinweise",
