@@ -482,7 +482,13 @@ internal fun ExploreStoryRow(
             ) {
                 when {
                     resource.format == GermanResourceFormat.PODCAST -> PodcastField(resource, Modifier.fillMaxSize())
-                    else -> Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0xFF1B1840), Color(0xFF0F1426)))))
+                    else -> Box(
+                        Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0xFF1B1840), Color(0xFF0F1426)))),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        // No photograph for this story: the format glyph stands in, never an invented picture.
+                        ThemeIcon(icon = iconForFormat(resource.format), size = 28.dp, tint = DaylightColors.Ivory.copy(alpha = 0.7f))
+                    }
                 }
             }
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {

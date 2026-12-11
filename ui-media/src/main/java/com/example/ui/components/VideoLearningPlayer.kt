@@ -327,22 +327,35 @@ fun VideoLearningPlayer(
 
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
         // 11 Dec 2026: source and transcript status are one quiet line under the title, not two pills
-        // competing with the picture. Same words, same flags; the stage keeps the visual weight.
-        val sourceText = if (showSourcePill) when (decision.mode) {
-            VideoSourcePolicy.PlaybackMode.NATIVE_DIRECT -> "Native Wiedergabe"
-            VideoSourcePolicy.PlaybackMode.PUBLISHER_EMBED -> "Player beim Anbieter"
-            VideoSourcePolicy.PlaybackMode.EXTERNAL_FALLBACK -> "Externe Quelle"
-        } else null
-        val statusLine = listOfNotNull(sourceText, captionLabel).joinToString("  ·  ")
-        Box(modifier = Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = DsSpace.md)) {
-            if (statusLine.isNotBlank()) Text(
-                text = statusLine,
-                style = DaylightLabel,
-                color = palette.textSecondary,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.testTag("video_status_line")
-            )
+        // competing with the picture. Each status stays its own text node; same words, same flags.
+        val statusItems = listOfNotNull(
+            if (showSourcePill) when (decision.mode) {
+                VideoSourcePolicy.PlaybackMode.NATIVE_DIRECT -> "Native Wiedergabe"
+                VideoSourcePolicy.PlaybackMode.PUBLISHER_EMBED -> "Player beim Anbieter"
+                VideoSourcePolicy.PlaybackMode.EXTERNAL_FALLBACK -> "Externe Quelle"
+            } else null,
+            captionLabel
+        )
+        if (statusItems.isNotEmpty()) Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .statusBarsPadding()
+                .padding(horizontal = DsSpace.md)
+                .testTag("video_status_line"),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            statusItems.forEachIndexed { index, item ->
+                if (index > 0) Text("·", style = DaylightLabel, color = palette.textSecondary.copy(alpha = 0.6f))
+                Text(
+                    text = item,
+                    style = DaylightLabel,
+                    color = palette.textSecondary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f, fill = false)
+                )
+            }
         }
 
         when {
