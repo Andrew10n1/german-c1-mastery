@@ -336,20 +336,16 @@ fun VideoLearningPlayer(
             } else null,
             captionLabel
         )
-        if (statusItems.isNotEmpty()) FlowRow(
+        if (statusItems.isNotEmpty()) Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .statusBarsPadding()
                 .padding(horizontal = DsSpace.md)
                 .testTag("video_status_line"),
-            verticalArrangement = Arrangement.spacedBy(2.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            verticalArrangement = Arrangement.spacedBy(2.dp)
         ) {
-            statusItems.forEachIndexed { index, item ->
-                if (index > 0) Text("·", style = DaylightLabel, color = palette.textSecondary.copy(alpha = 0.6f))
-                // Wraps rather than truncating: a status must read in full on a narrow phone.
-                Text(text = item, style = DaylightLabel, color = palette.textSecondary)
-            }
+            // One status per line: each reads in full on a narrow phone, with no stranded separators.
+            statusItems.forEach { item -> Text(text = item, style = DaylightLabel, color = palette.textSecondary) }
         }
 
         when {
