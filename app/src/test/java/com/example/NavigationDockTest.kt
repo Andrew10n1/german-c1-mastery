@@ -19,7 +19,8 @@ class NavigationDockTest {
         assertEquals(ROUTE_STUDIO, dockRouteFor(ROUTE_SCHREIBEN_AUFGABEN))
         assertEquals(ROUTE_STUDIO, dockRouteFor(ROUTE_SPEAK))
         assertEquals(ROUTE_STUDIO, dockRouteFor(ROUTE_EXAM))
-        assertEquals(ROUTE_BIBLIOTHEK, dockRouteFor(ROUTE_LESESAAL))
+        assertEquals(ROUTE_EXPLORE, dockRouteFor(ROUTE_LESESAAL))
+        assertEquals(ROUTE_STUDIO, dockRouteFor(ROUTE_LESEN_UEBUNG))
     }
 
     @Test
