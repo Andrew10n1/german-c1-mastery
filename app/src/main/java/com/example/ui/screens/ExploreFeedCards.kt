@@ -198,7 +198,7 @@ internal fun ExploreFeedCard(
                     text = trust,
                     style = DaylightLabel,
                     color = SbeColors.TextTertiary,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
             }
