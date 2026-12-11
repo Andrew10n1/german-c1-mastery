@@ -233,17 +233,13 @@ class StudioHubTest {
         compose.onNodeWithText("STUDIO", useUnmergedTree = true).assertExists()
     }
 
-    /** Üben has three tiles with exams hidden: the odd one spans the full width, no blank half cell. */
-    @Test fun oddLastTileSpansTheFullWidth() {
+    /** One column: every tile and row spans the same width and starts at the same left edge (no half cells). */
+    @Test fun everyTileSpansTheFullWidth() {
         show()
-        fun w(tag: String) = compose.onNodeWithTag(tag).fetchSemanticsNode().boundsInRoot
-        val review = w("studio_tool_review")
-        val curriculum = w("studio_tool_curriculum")
-        val fortschritt = w("studio_tool_fortschritt")
-        assertTrue("first pair differs: $review vs $curriculum", Math.abs(review.width - curriculum.width) < 1f)
-        assertTrue("odd tile is not full width: $fortschritt vs $review", fortschritt.width > review.width * 1.8f)
-        assertTrue("odd tile left edge", Math.abs(fortschritt.left - review.left) < 1f)
-        assertTrue("odd tile right edge", Math.abs(fortschritt.right - curriculum.right) < 1f)
+        val bounds = allTags.map { compose.onNodeWithTag(it).fetchSemanticsNode().boundsInRoot }
+        val w = bounds.map { it.width }
+        assertTrue("tiles differ in width: $w", w.max() - w.min() < 1f)
+        assertEquals(1, bounds.map { Math.round(it.left) }.toSet().size)
     }
 }
 

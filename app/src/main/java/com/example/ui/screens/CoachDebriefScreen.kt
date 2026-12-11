@@ -1,6 +1,8 @@
 package com.example.ui.screens
 
 import com.example.ui.ds.sonareGlow
+import com.example.ui.ds.sonareSettle
+import com.example.ui.ds.rememberSonareFill
 import com.example.ui.ds.GlassPanel
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
@@ -127,7 +129,7 @@ fun CoachDebriefScreen(
 
         // The reward moment: the best score large in serif over one flat bar (no ring, spec).
         Column(
-            modifier = Modifier.fillMaxWidth().testTag("debrief_hero"),
+            modifier = Modifier.fillMaxWidth().sonareSettle().testTag("debrief_hero"),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
         ) {
@@ -173,7 +175,7 @@ fun CoachDebriefScreen(
         // The coach speaks from one distinct card (Andrew's reference element):
         // sparkle, "Dein Coach", ONE line. Flat ivory veil on charcoal, zero purple.
         GlassPanel(
-            modifier = Modifier.testTag("debrief_coach_card"),
+            modifier = Modifier.sonareSettle(delayMs = 320).testTag("debrief_coach_card"),
             surfaceColors = listOf(ivory.copy(alpha = 0.05f), ivory.copy(alpha = 0.05f))
         ) {
             Row(
@@ -200,9 +202,9 @@ fun CoachDebriefScreen(
                 modifier = Modifier.fillMaxWidth().testTag("debrief_skill_bars"),
                 horizontalArrangement = Arrangement.spacedBy(DsSpace.lg)
             ) {
-                entries.forEach { (skill, score) ->
+                entries.forEachIndexed { i, (skill, score) ->
                     SkillArc(
-                        fraction = score.coerceIn(0, 100) / 100f,
+                        fraction = rememberSonareFill(score.coerceIn(0, 100) / 100f, delayMs = 450 + i * 90, durationMs = 600),
                         label = "$score %",
                         skillDe = skill.labelDe,
                         highlight = score == top,
@@ -225,7 +227,7 @@ fun CoachDebriefScreen(
             readings.chunked(2).forEach { pair ->
                 Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
                     pair.forEach { (number, title, text) ->
-                        ErrorChip(number = number, title = title, text = text, modifier = Modifier.weight(1f))
+                        ErrorChip(number = number, title = title, text = text, modifier = Modifier.weight(1f).sonareSettle(delayMs = 560 + number * 60))
                     }
                     if (pair.size == 1) Spacer(Modifier.weight(1f))
                 }
@@ -247,7 +249,20 @@ fun CoachDebriefScreen(
 
         // Learner can respond (§7.19). Andrew's call (3 Dec 2026): no section
         // header - the actions speak for themselves.
-            if (answered && linkedResponse != null) {
+        // Step change (11 Dec 2026, motion pass): answer, adjust and feedback cross-fade (no travel).
+        val step = when {
+            answered && linkedResponse != null -> 0
+            showAdjust -> 2
+            showDisagree -> 3
+            else -> 1
+        }
+        androidx.compose.animation.AnimatedContent(
+            targetState = step,
+            transitionSpec = { com.example.ui.ds.sonareStepFade() },
+            label = "debriefStep"
+        ) { s ->
+        Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
+            if (s == 0 && linkedResponse != null) {
                 val answerDe = when {
                     linkedResponse.isPlainAccept() -> "Bestätigt: der Plan passt so."
                     linkedResponse.disagreementDe != null -> "Rückmeldung gespeichert: „${linkedResponse.disagreementDe}“"
@@ -260,7 +275,7 @@ fun CoachDebriefScreen(
                 )
                 com.example.ui.ds.ImmersiveButton(text = "Antwort ändern", onClick = { answered = false }, tag = "debrief_change_answer", primary = false)
             } else {
-            if (!showAdjust && !showDisagree) {
+            if (s == 1) {
                 DsGlowButton(text = "Ja, klingt gut", onClick = {
                     current = CoachDebriefEngine.applyResponse(current, LearnerResponse(true))
                     answered = true
@@ -272,7 +287,7 @@ fun CoachDebriefScreen(
                     com.example.ui.ds.ImmersiveButton(text = "Anpassen", onClick = { showAdjust = true }, tag = "debrief_adjust", modifier = Modifier.weight(1f), primary = false)
                     com.example.ui.ds.ImmersiveButton(text = "Feedback", onClick = { showDisagree = true }, tag = "debrief_feedback", modifier = Modifier.weight(1f), primary = false)
                 }
-            } else if (showAdjust) {
+            } else if (s == 2) {
                 val options = listOf("mehr Sprechen", "weniger Grammatik", "mehr Schreiben", "leichteres Hören", "schwerere Inhalte", "kürzere Sessions", "anderes Thema")
                 options.forEach { option ->
                     com.example.ui.ds.GlassChoiceChip(
@@ -303,6 +318,8 @@ fun CoachDebriefScreen(
                 }, enabled = disagreeText.isNotBlank(), mood = DsMood.PRIMARY)
             }
             }
+        }
+        }
 
         // Keep Continue in the same scroll as feedback so no action sits under a bar.
         DsGlowButton(
@@ -324,13 +341,7 @@ private fun ScoreRing(fraction: Float, centerText: String, caption: String) {
     val sweep = PaletteB.PrimaryFill  // 3 Dec 2026, Instinct (lane A): ember banned, PaletteB violet
     // Premium redesign (11 Dec 2026): the reward lands. The bar fills from empty over ~1 s and a violet
     // bloom rises behind the score, so finishing a session feels like an arrival, not a table.
-    var started by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
-    androidx.compose.runtime.LaunchedEffect(Unit) { started = true }
-    val shown by androidx.compose.animation.core.animateFloatAsState(
-        targetValue = if (started) fraction.coerceIn(0f, 1f) else 0f,
-        animationSpec = androidx.compose.animation.core.tween(1000, delayMillis = 250, easing = com.example.ui.ds.SonareMotion.EaseEnter),
-        label = "debriefScoreSweep"
-    )
+    val shown = rememberSonareFill(fraction, delayMs = 250, durationMs = 1000)
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier.sonareGlow(color = com.example.ui.ds.SonareColor.Accent, alpha = 0.30f, centerX = 0.5f, centerY = 0.30f, radiusFraction = 0.8f)

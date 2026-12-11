@@ -1,6 +1,7 @@
 {
-  "run": 32,
+  "run": 33,
   "tests": [
-    "com.example.ui.screens.SessionChromeShotTest"
+    "com.example.ui.screens.PremiumPreviewShotTest",
+    "com.example.ui.screens.LaneAShotTest"
   ]
 }
