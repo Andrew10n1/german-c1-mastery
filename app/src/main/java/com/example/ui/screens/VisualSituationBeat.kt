@@ -77,9 +77,6 @@ internal fun renderVisualSituationBeat(
                     if (med.targetRegister != "neutral") {
                         Text("REGISTER: " + med.targetRegister, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
                     }
-                    // Addressee and pitfalls are already in the funnel card above; only the full source text is not.
-                    Text("QUELLTEXT", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
-                    Text(med.sourceMaterial, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
                     com.example.ui.ds.AppButton(
                         if (showModel) "Muster ausblenden" else "Musterreformulierung ansehen",
                         { showModel = !showModel },

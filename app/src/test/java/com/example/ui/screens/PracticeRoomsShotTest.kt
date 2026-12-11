@@ -16,6 +16,9 @@ import com.example.domain.model.MediationScenarioItem
 import com.example.domain.model.WritingPromptSpec
 import com.example.ui.AdaptiveProductionEvalUiState
 import com.example.ui.SituationEvalUiState
+import com.example.data.curriculum.*
+import com.example.domain.model.WritingDiagnosticResult
+import com.example.ui.WritingEvalUiState
 import com.example.ui.theme.GermanC1Theme
 import com.example.ui.theme.LocalVibePalette
 import org.junit.Test
@@ -69,5 +72,34 @@ class PracticeRoomsShotTest : BeatShotTestBase() {
             renderVisualSituationBeat(b, SituationEvalUiState.Loading, Color(0xFFB9A5FF), { _, _, _, _, _ -> }, {}, {})
         }
         shot("rooms_situation_loading")
+    }
+
+    private val work = HoerbuchWork("w1", "Brennendes Geheimnis", "Stefan Zweig", 1911, "Erzählprosa", "https://librivox.org/x/", "https://www.gutenberg.org/ebooks/24173", "")
+    private val clip = HoerbuchClip(
+        "c1", "w1", "Der Partner", "Julia Niedermaier", 61.0, "clips/missing.mp3", 0.9, 30, 22.0, 0.4,
+        listOf(
+            HoerbuchSentence("Der erste Satz des Kapitels beginnt hier und ist lang genug.", 0, 4000, 0),
+            HoerbuchSentence("Der zweite Satz folgt direkt danach, ebenfalls mit Länge.", 4200, 8000, 0),
+            HoerbuchSentence("Und ein dritter Satz schließt den Ausschnitt langsam ab.", 8200, 12000, 0)
+        )
+    )
+    private val lib = HoerbuchLibrary(listOf(work), listOf(clip), HoerbuchLabels("Freiwillige von LibriVox", "Projekt Gutenberg", "automatisch zugeordnet", ""))
+
+    private fun screen(name: String, content: @androidx.compose.runtime.Composable () -> Unit) {
+        compose.setContent { GermanC1Theme { Box(Modifier.fillMaxSize().background(LocalVibePalette.current.canvasBg)) { content() } } }
+        shot(name)
+    }
+
+    @Test fun diktatRoom() = screen("rooms_diktat") { HoerbuchDiktatScreen(onBack = {}, library = lib) }
+    @Test fun shadowingRoom() = screen("rooms_shadowing") { HoerbuchShadowingScreen(onBack = {}, library = lib) }
+    @Test fun retellRoom() = screen("rooms_retell") { HoerbuchRetellScreen(onBack = {}, library = lib) }
+
+    @Test fun writingFeedback() {
+        val b = beat(DailyBeatType.ADAPTIVE_PRODUCTION, w = writing)
+        val res = WritingDiagnosticResult("C1", 72, "", "Dein Text ist klar gegliedert. Achte auf Nominalstil und Satzverbindungen im zweiten Absatz.", emptyList(), emptyList(), mapOf("Kohäsion" to 60, "Wortschatz" to 75), 0.8f)
+        show(b) {
+            renderVisualProductionBeat(b, AdaptiveProductionEvalUiState.Idle, Color(0xFFB9A5FF), { _, _, _ -> }, {}, {}, writingEvalState = WritingEvalUiState.Success(res))
+        }
+        shot("rooms_writing_feedback")
     }
 }

@@ -571,11 +571,14 @@ internal fun renderVisualProductionBeat(
                     }
 
                     // Target structures visual chips
-                    FlowRow(
+                    // Chips come from this exercise's own grammar patterns (a fixed list of four
+                    // structures used to appear on every prompt, whatever it trained).
+                    val structures = exercise.grammarPatterns.filter { it.isNotBlank() }.take(4)
+                    if (structures.isNotEmpty()) FlowRow(
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                         verticalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
-                        listOf("Nominalstil", "Konjunktiv II", "Partizipialattribut", "Modalpartikel")
+                        structures
                             .forEach { structure ->
                                 Surface(
                                     shape = DsShape.pill,

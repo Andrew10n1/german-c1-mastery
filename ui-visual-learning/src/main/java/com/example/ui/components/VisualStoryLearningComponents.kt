@@ -1138,59 +1138,55 @@ fun VisualMediationFunnelCard(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(palette.visualStyle.heroRadiusDp.dp),
         color = palette.imprintStageBg,
-        border = BorderStroke(1.2.dp, palette.secondaryAccent.copy(alpha = 0.55f))
+        border = null
     ) {
+        // Premium pass: no outlines. Source and addressee stack with full text (nothing truncated),
+        // each on a quiet tinted tile with a coloured kicker; pitfalls are soft red pills.
         Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp)
+            modifier = Modifier.padding(18.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Text(
-                text = "SPRACHMITTLUNGS-TRICHTER · ${mediationType.uppercase()}",
+                text = "SPRACHMITTLUNG · ${mediationType.uppercase()}",
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                 color = palette.primaryAccent
             )
-            Text(title, style = MaterialTheme.typography.titleMedium, color = palette.imprintStageText)
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                BlueprintBlock(
-                    tag = "QUELLE (FACHTEXT)",
-                    text = sourceMaterial,
-                    accent = palette.secondaryAccent,
-                    modifier = Modifier.weight(1f)
-                )
+            Text(title, style = MaterialTheme.typography.titleLarge, color = palette.imprintStageText)
+            MediationTile("QUELLE", sourceMaterial, palette.secondaryAccent)
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
                 Icon(Icons.Rounded.FilterAlt, contentDescription = null, tint = palette.primaryAccent, modifier = Modifier.size(20.dp))
-                BlueprintBlock(
-                    tag = "ZIEL-ADRESSAT",
-                    text = recipientContext,
-                    accent = palette.tertiaryAccent,
-                    modifier = Modifier.weight(1f)
-                )
             }
-
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                pitfalls.forEach { pit ->
-                    Surface(
-                        shape = DsShape.pill,
-                        color = palette.warningRed.copy(alpha = 0.2f),
-                        border = BorderStroke(1.dp, palette.warningRed.copy(alpha = 0.6f))
-                    ) {
-                        Text(
-                            text = "✕ $pit",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = palette.imprintStageText,
-                            modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
-                        )
+            MediationTile("FÜR WEN", recipientContext, palette.tertiaryAccent)
+            if (pitfalls.isNotEmpty()) {
+                Text("VERMEIDEN", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.warningRed)
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    pitfalls.forEach { pit ->
+                        Surface(shape = DsShape.pill, color = palette.warningRed.copy(alpha = 0.16f)) {
+                            Text(
+                                text = pit,
+                                style = MaterialTheme.typography.labelMedium,
+                                color = palette.imprintStageText,
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                            )
+                        }
                     }
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun MediationTile(tag: String, text: String, accent: Color) {
+    Column(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(accent.copy(alpha = 0.12f)).padding(14.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp)
+    ) {
+        Text(tag, style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = accent)
+        Text(text, style = MaterialTheme.typography.bodyMedium, color = LocalVibePalette.current.textPrimary)
     }
 }
 
