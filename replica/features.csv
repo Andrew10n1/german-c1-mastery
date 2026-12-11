@@ -1,0 +1,10 @@
+feature,area,priority,original,clone,notes
+Vocabulary placement sweep,onboarding,must,partial (claimed),no,our own know/don't-know sweep over frequency bands; general PlacementScreen is grammar-level only
+Frequency-ordered new words,vocabulary,must,yes,yes,already wired into FlashcardScreen session and coverage view (corrected 11 Dec)
+Custom deck from typed list,vocabulary,should,yes,no,no sourced-sentence rule yet; label model-estimated
+Custom deck from pasted text,vocabulary,should,yes,no,needs word extraction; M size
+Custom deck from image or file,vocabulary,could,yes,no,OCR not in app; skip for now
+Edit example sentence in a word,vocabulary,could,yes,no,our cards use one sourced sentence
+Add own translation,vocabulary,should,yes,no,saved-word path has translation field
+Spaced-repetition flashcards,review,must,yes,yes,already built (FlashcardEngine Leitner)
+Dark vocabulary UI,ui,should,yes,no,design in our violet palette; not a copy

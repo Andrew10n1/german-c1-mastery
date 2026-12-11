@@ -149,6 +149,7 @@ fun FlashcardScreen(onBack: () -> Unit, modifier: Modifier = Modifier, onRateCar
     }
     val today = remember { System.currentTimeMillis() / 86_400_000L }
     var running by remember { mutableStateOf(false) }
+    var tool by remember { mutableStateOf(VocabTool.None) }
     var colloquialOnly by remember { mutableStateOf(false) }
     var round by remember { mutableIntStateOf(0) }
     Box(modifier.fillMaxSize().background(Immersive.Base).statusBarsPadding()) {
@@ -162,16 +163,21 @@ fun FlashcardScreen(onBack: () -> Unit, modifier: Modifier = Modifier, onRateCar
                 com.example.ui.ds.ImmersiveButton("Zurück", onBack, "flashcards_back", accent = Acc)
             }
             running -> androidx.compose.runtime.key(round) { FlashcardSession(if (colloquialOnly) FlashData(d.deck.filter { it.slice != null }, d.ranker, d.corpusTokens, d.byId) else d, store, today, onFinished = { running = false; round++ }, onBack = onBack, onRateCard = onRateCard) }
-            else -> androidx.compose.runtime.key(round) { Overview(d, store, today, onStart = { onlyColloquial -> colloquialOnly = onlyColloquial; running = true }, onBack = onBack) }
+            tool == VocabTool.Placement -> VocabPlacementScreen(d.deck, d.ranker, store, today, onDone = { tool = VocabTool.None; round++ }, onBack = { tool = VocabTool.None })
+            tool == VocabTool.Import -> VocabImportScreen(d.deck, store, today, onDone = { tool = VocabTool.None; round++ }, onBack = { tool = VocabTool.None })
+            else -> androidx.compose.runtime.key(round) { Overview(d, store, today, onStart = { onlyColloquial -> colloquialOnly = onlyColloquial; running = true }, onBack = onBack, onTool = { tool = it }) }
         }
     }
 }
+
+/** Vocabulary tools opened from the overview (placement sweep, word-list import). */
+private enum class VocabTool { None, Placement, Import }
 
 private fun knownExpressions(deck: List<Flashcard>, states: Map<String, CardState>, minBox: Int): List<String> =
     deck.filter { (states[it.id]?.box ?: -1) >= minBox }.map { it.expression }
 
 @Composable
-private fun Overview(d: FlashData, store: FlashcardStore, today: Long, onStart: (Boolean) -> Unit, onBack: () -> Unit) {
+private fun Overview(d: FlashData, store: FlashcardStore, today: Long, onStart: (Boolean) -> Unit, onBack: () -> Unit, onTool: (VocabTool) -> Unit) {
     val states = remember { store.load() }
     val inTraining = deck(d, states)
     val sure = d.deck.count { (states[it.id]?.box ?: 0) >= 3 }
@@ -247,6 +253,11 @@ private fun Overview(d: FlashData, store: FlashcardStore, today: Long, onStart: 
                 }
                 Spacer(Modifier.height(24.dp))
             }
+            Spacer(Modifier.height(4.dp))
+            com.example.ui.ds.ImmersiveButton("Wortschatz einstufen", { onTool(VocabTool.Placement) }, "flashcards_placement", primary = false, accent = Acc)
+            Spacer(Modifier.height(12.dp))
+            com.example.ui.ds.ImmersiveButton("Liste importieren", { onTool(VocabTool.Import) }, "flashcards_import", primary = false, accent = Acc)
+            Spacer(Modifier.height(24.dp))
         }
         // Sticky start bar: the one action of this screen never scrolls away.
         Column(
