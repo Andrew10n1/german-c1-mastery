@@ -1,6 +1,8 @@
 {
-  "run": 32,
+  "run": 37,
   "tests": [
-    "com.example.ui.screens.SessionChromeShotTest"
+    "com.example.ui.screens.StudioBibliothekShotTest",
+    "com.example.ui.screens.StudioHubTest",
+    "com.example.ui.screens.LaneAShotTest"
   ]
 }

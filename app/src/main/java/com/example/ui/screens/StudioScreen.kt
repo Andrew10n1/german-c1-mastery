@@ -1,12 +1,17 @@
 package com.example.ui.screens
 
+import com.example.ui.ds.SonareCinema
+import com.example.ui.ds.sonareGlass
+import com.example.ui.ds.sonareGlow
 import com.example.ui.ds.sonareReveal
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -178,12 +183,12 @@ internal fun studioGroups(dueReviews: Int, savedWords: Int, examEnabled: Boolean
 }
 
 /**
- * Studio, editorial hub (7 Dec 2026; replaces the 840dp absolute-offset band stack). A serif
- * header with kicker, then four sections by intent, each a grid of equal-size tiles with icon,
- * label, one-line detail and (for Vokabelkarten) the due badge. Two columns on phones (an odd
- * last tile spans the full width), one column on narrow screens or at large font scales so
- * nothing clips. Signature, callbacks and
- * test tags (studio_start_*, studio_tool_*) are unchanged.
+ * Studio, cinematic hub (11 Dec 2026, premium redesign). A violet hero wash behind a serif header, then
+ * four sections by intent. Skill rooms are wide photo cards (one per row, label and detail on the dark end
+ * of the scrim, no icon box); tools are flat rows on the canvas separated by hairlines (no card, no box in
+ * a box). Every target is >= 48dp with a spoken action; one column at any width or font scale, so nothing
+ * clips. Entrance is one staggered rise (sonareReveal). Signature, callbacks, labels, group keys and test
+ * tags (studio_start_*, studio_tool_*, studio_group_*) are unchanged: tools/emulator/rc_walk.py relies on them.
  */
 @Composable
 fun StudioScreen(
@@ -227,22 +232,37 @@ fun StudioScreen(
             else -> onOpenFortschritt()
         }
     }
+    // Running stagger index per group so the whole page rises top to bottom in one wave.
+    val startIndex = remember(groups) {
+        var n = 1
+        groups.map { g -> n.also { n += 1 + g.tiles.size } }
+    }
     Box(modifier = modifier.fillMaxSize().background(SbeColors.Canvas)) {
         Column(
             modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Column(
-                modifier = Modifier
-                    .widthIn(max = 620.dp)
-                    .fillMaxWidth()
-                    .padding(horizontal = 20.dp)
-                    .padding(top = 16.dp, bottom = 28.dp),
-                verticalArrangement = Arrangement.spacedBy(24.dp)
-            ) {
-                StudioHeader(onOpenCoach = onOpenCoach, onOpenProfile = onOpenProfile)
-                groups.forEachIndexed { index, group ->
-                    StudioGroupSection(group = group, enterIndex = index + 1, onTile = onTile)
+            Box(modifier = Modifier.fillMaxWidth()) {
+                // The wash scrolls away with the header: atmosphere, not chrome.
+                Box(
+                    modifier = Modifier.fillMaxWidth().height(360.dp)
+                        .background(Brush.verticalGradient(0f to com.example.ui.ds.SonareColor.Top, 1f to SbeColors.Canvas))
+                        // Radius 0.4 keeps the glow fully faded inside the box, so no hard edge on wide screens.
+                        .sonareGlow(color = com.example.ui.ds.SonareColor.AccentDeep, alpha = 0.40f, centerX = 0.15f, centerY = 0f, radiusFraction = 0.4f)
+                )
+                Column(
+                    modifier = Modifier
+                        .align(Alignment.TopCenter)
+                        .widthIn(max = 620.dp)
+                        .fillMaxWidth()
+                        .padding(horizontal = 20.dp)
+                        .padding(top = 16.dp, bottom = 32.dp),
+                    verticalArrangement = Arrangement.spacedBy(28.dp)
+                ) {
+                    StudioHeader(onOpenCoach = onOpenCoach, onOpenProfile = onOpenProfile)
+                    groups.forEachIndexed { index, group ->
+                        StudioGroupSection(group = group, startIndex = startIndex[index], onTile = onTile)
+                    }
                 }
             }
         }
@@ -251,7 +271,7 @@ fun StudioScreen(
 
 @Composable
 private fun StudioHeader(onOpenCoach: () -> Unit, onOpenProfile: () -> Unit) {
-    Column(modifier = Modifier.fillMaxWidth().sbeEnter(0).testTag("studio_header")) {
+    Column(modifier = Modifier.fillMaxWidth().sonareReveal(0).testTag("studio_header")) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
@@ -275,7 +295,7 @@ private fun StudioHeader(onOpenCoach: () -> Unit, onOpenProfile: () -> Unit) {
     }
 }
 
-/** 48dp round icon button with a spoken name (Coach, Profil). */
+/** 48dp round glass icon button with a spoken name (Coach, Profil). */
 @Composable
 private fun StudioHeaderButton(
     tag: String,
@@ -289,68 +309,38 @@ private fun StudioHeaderButton(
             .sbePress(onClick = onClick, onClickLabel = "$description öffnen")
             .testTag(tag)
             .clip(CircleShape)
-            .background(SbeColors.Surface2)
-            .border(1.dp, SbeColors.Hairline, CircleShape)
+            .sonareGlass(CircleShape)
             .semantics { contentDescription = description },
         contentAlignment = Alignment.Center
     ) { icon() }
 }
 
 @Composable
-private fun StudioGroupSection(group: StudioGroup, enterIndex: Int, onTile: (String) -> Unit) {
-    Column(
-        modifier = Modifier.fillMaxWidth().sbeEnter(enterIndex).testTag("studio_group_${group.key}")
-    ) {
-        SbeKicker(group.kicker)
-        Spacer(Modifier.height(4.dp))
-        SbeTitle(text = group.title, size = 28.sp, maxLines = 2)
-        Spacer(Modifier.height(16.dp))
-        BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
-            val fontScale = LocalDensity.current.fontScale
-            // Two columns only where the label "Schreibaufgaben" and a two-line detail fit without clipping.
-            val twoColumns = maxWidth >= 320.dp && fontScale <= 1.15f
-            if (twoColumns) {
-                val tileHeight = 148.dp * fontScale.coerceIn(1f, 1.15f)
-                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    group.tiles.chunked(2).forEachIndexed { pairIndex, pair ->
-                        if (pair.size == 1) {
-                            // Odd tile out: full width (horizontal layout) instead of a blank half cell.
-                            val spec = pair.first()
-                            StudioTile(
-                                spec = spec,
-                                horizontal = true,
-                                minHeight = 92.dp * fontScale.coerceAtLeast(1f),
-                                onClick = { onTile(spec.tag) },
-                                modifier = Modifier.fillMaxWidth().sonareReveal(pairIndex)
-                            )
-                        } else {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(12.dp)
-                            ) {
-                                pair.forEachIndexed { colIndex, spec ->
-                                    StudioTile(
-                                        spec = spec,
-                                        horizontal = false,
-                                        minHeight = tileHeight,
-                                        onClick = { onTile(spec.tag) },
-                                        // Premium redesign: tiles rise in one after another (row by row, left to right).
-                                        modifier = Modifier.weight(1f).sonareReveal(pairIndex * 2 + colIndex)
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
-            } else {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    group.tiles.forEachIndexed { rowIndex, spec ->
-                        StudioTile(
+private fun StudioGroupSection(group: StudioGroup, startIndex: Int, onTile: (String) -> Unit) {
+    val (rooms, tools) = group.tiles.partition { it.photo != null }
+    Column(modifier = Modifier.fillMaxWidth().testTag("studio_group_${group.key}")) {
+        Column(modifier = Modifier.fillMaxWidth().sonareReveal(startIndex)) {
+            SbeKicker(group.kicker)
+            Spacer(Modifier.height(4.dp))
+            SbeTitle(text = group.title, size = 26.sp, maxLines = 2)
+        }
+        Spacer(Modifier.height(14.dp))
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            rooms.forEachIndexed { i, spec ->
+                StudioSkillCard(
+                    spec = spec,
+                    onClick = { onTile(spec.tag) },
+                    modifier = Modifier.fillMaxWidth().sonareReveal(startIndex + 1 + i)
+                )
+            }
+            if (tools.isNotEmpty()) {
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    tools.forEachIndexed { i, spec ->
+                        StudioToolRow(
                             spec = spec,
-                            horizontal = true,
-                            minHeight = 92.dp * fontScale.coerceAtLeast(1f),
+                            last = i == tools.lastIndex,
                             onClick = { onTile(spec.tag) },
-                            modifier = Modifier.fillMaxWidth().sonareReveal(rowIndex)
+                            modifier = Modifier.fillMaxWidth().sonareReveal(startIndex + 1 + rooms.size + i)
                         )
                     }
                 }
@@ -360,114 +350,84 @@ private fun StudioGroupSection(group: StudioGroup, enterIndex: Int, onTile: (Str
 }
 
 /**
- * One equal-size tile. Skill rooms carry a place photograph under a navy scrim (no hue);
- * tool tiles are flat Surface 1. The whole tile is one >= 48dp target with a spoken action.
+ * A skill room: full-width photograph under a navy scrim, darkest where the type sits. Label and one-line
+ * detail bottom-left, a chevron bottom-right, the 8dp skill dot top-right. No icon container. The whole
+ * card is one target (min 128dp, grows with the font scale).
  */
 @Composable
-private fun StudioTile(
-    spec: StudioTileSpec,
-    horizontal: Boolean,
-    minHeight: androidx.compose.ui.unit.Dp,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    val shape = RoundedCornerShape(16.dp)
-    val sized = if (horizontal) Modifier.heightIn(min = minHeight) else Modifier.height(minHeight)
+private fun StudioSkillCard(spec: StudioTileSpec, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val shape = RoundedCornerShape(20.dp)
+    val fontScale = LocalDensity.current.fontScale.coerceAtLeast(1f)
     Box(
         modifier = modifier
-            .then(sized)
+            .heightIn(min = 128.dp * fontScale)
             .sbePress(onClick = onClick, onClickLabel = spec.onClickLabel)
             .testTag(spec.tag)
             .clip(shape)
             .background(SbeColors.Surface1)
-            .border(1.dp, com.example.ui.ds.SonareCinema.rimBrush(), shape)
+            .border(1.dp, SonareCinema.rimBrush(), shape)
     ) {
-        if (spec.photo != null) {
-            Image(
-                painter = painterResource(spec.photo),
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                alignment = BiasAlignment(0f, spec.photoFocusY * 2f - 1f),
-                modifier = Modifier.matchParentSize()
-            )
-            // Neutral navy scrim, darkest where the text sits: legible on any photograph.
-            Box(
-                modifier = Modifier.matchParentSize().background(
-                    Brush.verticalGradient(
-                        // Premium redesign: lighter at the top so the photograph glows; still darkest under the text.
-                        0f to SbeColors.Canvas.copy(alpha = 0.22f),
-                        0.50f to SbeColors.Canvas.copy(alpha = 0.55f),
-                        1f to SbeColors.Canvas.copy(alpha = 0.94f)
-                    )
+        Image(
+            painter = painterResource(requireNotNull(spec.photo)),
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            alignment = BiasAlignment(0f, spec.photoFocusY * 2f - 1f),
+            modifier = Modifier.matchParentSize()
+        )
+        Box(
+            modifier = Modifier.matchParentSize().background(
+                Brush.verticalGradient(
+                    0f to SbeColors.Canvas.copy(alpha = 0.12f),
+                    0.45f to SbeColors.Canvas.copy(alpha = 0.50f),
+                    1f to SbeColors.Canvas.copy(alpha = 0.95f)
                 )
             )
-        }
-        if (horizontal) {
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(14.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(14.dp)
-            ) {
-                StudioIconDisc(spec.icon, onPhoto = spec.photo != null)
-                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    StudioTileLabel(spec.label)
-                    StudioTileDetail(spec.detail)
-                    // One column is the narrow / large-font layout: the badge sits under the detail
-                    // so it never squeezes the text.
-                    if (spec.badge != null) {
-                        Spacer(Modifier.height(4.dp))
-                        StudioDueBadge(spec.badge)
-                    }
-                }
-                if (spec.badge == null && spec.skill != null) SbeDot(spec.skill.dot)
-            }
-        } else {
-            Column(
-                modifier = Modifier.fillMaxSize().padding(14.dp),
-                verticalArrangement = Arrangement.SpaceBetween
-            ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    StudioIconDisc(spec.icon, onPhoto = spec.photo != null)
-                    StudioTileMark(spec)
-                }
-                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    StudioTileLabel(spec.label)
-                    StudioTileDetail(spec.detail)
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun StudioIconDisc(icon: ImageVector, onPhoto: Boolean) {
-    Box(
-        modifier = Modifier
-            .size(40.dp)
-            .clip(RoundedCornerShape(12.dp))
-            .background(if (onPhoto) SbeColors.Canvas.copy(alpha = 0.72f) else SbeColors.Surface2),
-        contentAlignment = Alignment.Center
-    ) {
-        Icon(
-            imageVector = icon,
-            contentDescription = null,
-            tint = SbeColors.AccentText,
-            modifier = Modifier.size(22.dp)
         )
+        if (spec.skill != null) {
+            SbeDot(spec.skill.dot, Modifier.align(Alignment.TopEnd).padding(16.dp))
+        }
+        Row(
+            modifier = Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(start = 18.dp, end = 12.dp, top = 40.dp, bottom = 16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Icon(spec.icon, contentDescription = null, tint = SbeColors.AccentText, modifier = Modifier.size(26.dp))
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                StudioTileLabel(spec.label, size = 26.sp)
+                StudioTileDetail(spec.detail, color = SbeColors.TextPrimary.copy(alpha = 0.82f))
+            }
+            Icon(Icons.Rounded.ChevronRight, contentDescription = null, tint = SbeColors.TextPrimary, modifier = Modifier.size(24.dp))
+        }
     }
 }
 
-/** Vertical tiles: the due badge if the tile has one, else the skill dot if it has one. */
+/** A tool: icon, label, detail, optional due badge and chevron on the canvas; a hairline under it unless [last]. */
 @Composable
-private fun StudioTileMark(spec: StudioTileSpec) {
-    if (spec.badge != null) {
-        StudioDueBadge(spec.badge)
-    } else if (spec.skill != null) {
-        SbeDot(spec.skill.dot)
+private fun StudioToolRow(spec: StudioTileSpec, last: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val fontScale = LocalDensity.current.fontScale.coerceAtLeast(1f)
+    val hairline = SbeColors.Hairline
+    Row(
+        modifier = modifier
+            .heightIn(min = 68.dp * fontScale)
+            .sbePress(onClick = onClick, onClickLabel = spec.onClickLabel)
+            .testTag(spec.tag)
+            .drawBehind {
+                if (!last) {
+                    val y = size.height - 0.5.dp.toPx()
+                    drawLine(hairline, Offset(40.dp.toPx(), y), Offset(size.width, y), 1.dp.toPx())
+                }
+            }
+            .padding(vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        Icon(spec.icon, contentDescription = null, tint = SbeColors.AccentText, modifier = Modifier.size(24.dp))
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            StudioTileLabel(spec.label, size = 21.sp)
+            StudioTileDetail(spec.detail)
+        }
+        if (spec.badge != null) StudioDueBadge(spec.badge)
+        Icon(Icons.Rounded.ChevronRight, contentDescription = null, tint = SbeColors.TextTertiary, modifier = Modifier.size(22.dp))
     }
 }
 
@@ -493,10 +453,10 @@ private fun StudioDueBadge(text: String) {
 }
 
 @Composable
-private fun StudioTileLabel(text: String) {
+private fun StudioTileLabel(text: String, size: androidx.compose.ui.unit.TextUnit) {
     Text(
         text = text,
-        style = daylightSerif(22.sp).copy(hyphens = Hyphens.Auto),
+        style = daylightSerif(size).copy(hyphens = Hyphens.Auto),
         color = SbeColors.TextPrimary,
         maxLines = 2,
         overflow = TextOverflow.Ellipsis
@@ -504,7 +464,7 @@ private fun StudioTileLabel(text: String) {
 }
 
 @Composable
-private fun StudioTileDetail(text: String) {
+private fun StudioTileDetail(text: String, color: androidx.compose.ui.graphics.Color = SbeColors.TextSecondary) {
     Text(
         text = text,
         style = DaylightLabel.copy(
@@ -513,7 +473,7 @@ private fun StudioTileDetail(text: String) {
             letterSpacing = 0.sp,
             fontWeight = FontWeight.Normal
         ),
-        color = SbeColors.TextSecondary,
+        color = color,
         maxLines = 2,
         overflow = TextOverflow.Ellipsis
     )
