@@ -166,11 +166,17 @@ internal fun HeutePathCard(
                 modifier = Modifier.testTag("heute_length_note")
             )
         }
-        com.example.ui.ds.ImmersiveButton(
+        // Plain text row, not a boxed button: the streak explanation is secondary to the path (design: no nested boxes).
+        Text(
             text = if (showStreakRules) "Serienregeln ausblenden" else (streakLine ?: "So zählt deine Serie"),
-            onClick = { showStreakRules = !showStreakRules },
-            tag = "heute_path_streak",
-            primary = false
+            style = MaterialTheme.typography.labelLarge,
+            color = palette.accentFor(DsMood.PRIMARY),
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 48.dp)
+                .clickable(role = Role.Button) { showStreakRules = !showStreakRules }
+                .padding(vertical = 12.dp)
+                .testTag("heute_path_streak")
         )
         if (showStreakRules) Text(
             text = streakRules,
