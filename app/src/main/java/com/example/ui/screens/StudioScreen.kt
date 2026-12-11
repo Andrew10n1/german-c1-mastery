@@ -237,10 +237,11 @@ fun StudioScreen(
                     .fillMaxWidth()
                     .padding(horizontal = 20.dp)
                     .padding(top = 16.dp, bottom = 28.dp),
-                verticalArrangement = Arrangement.spacedBy(24.dp)
+                verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
                 StudioHeader(onOpenCoach = onOpenCoach, onOpenProfile = onOpenProfile)
-                groups.forEachIndexed { index, group ->
+                val ordered = groups.sortedBy { if (it.key == "ueben") 1 else 0 }
+                ordered.forEachIndexed { index, group ->
                     StudioGroupSection(group = group, enterIndex = index + 1, onTile = onTile)
                 }
             }
@@ -269,8 +270,8 @@ private fun StudioHeader(onOpenCoach: () -> Unit, onOpenProfile: () -> Unit) {
                 ThemeIcon(icon = AppIcon.PROFILE, size = 22.dp, tint = SbeColors.AccentText)
             }
         }
-        Spacer(Modifier.height(8.dp))
-        SbeTitle(text = "Was willst du heute üben?", size = 40.sp, maxLines = 3)
+        Spacer(Modifier.height(4.dp))
+        SbeTitle(text = "Was willst du heute üben?", size = 34.sp, maxLines = 3)
     }
 }
 
@@ -300,16 +301,14 @@ private fun StudioGroupSection(group: StudioGroup, enterIndex: Int, onTile: (Str
     Column(
         modifier = Modifier.fillMaxWidth().sbeEnter(enterIndex).testTag("studio_group_${group.key}")
     ) {
-        SbeKicker(group.kicker)
-        Spacer(Modifier.height(4.dp))
-        SbeTitle(text = group.title, size = 28.sp, maxLines = 2)
-        Spacer(Modifier.height(16.dp))
+        SbeTitle(text = group.kicker, size = 25.sp, maxLines = 2)
+        Spacer(Modifier.height(8.dp))
         BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
             val fontScale = LocalDensity.current.fontScale
             // Two columns only where the label "Schreibaufgaben" and a two-line detail fit without clipping.
             val twoColumns = maxWidth >= 320.dp && fontScale <= 1.15f
             if (twoColumns) {
-                val tileHeight = 148.dp * fontScale.coerceIn(1f, 1.15f)
+                val tileHeight = (if (group.key == "hoeren_sprechen") 128.dp else 106.dp) * fontScale.coerceIn(1f, 1.15f)
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     group.tiles.chunked(2).forEach { pair ->
                         if (pair.size == 1) {
@@ -318,7 +317,7 @@ private fun StudioGroupSection(group: StudioGroup, enterIndex: Int, onTile: (Str
                             StudioTile(
                                 spec = spec,
                                 horizontal = true,
-                                minHeight = 92.dp * fontScale.coerceAtLeast(1f),
+                                minHeight = 72.dp * fontScale.coerceAtLeast(1f),
                                 onClick = { onTile(spec.tag) },
                                 modifier = Modifier.fillMaxWidth()
                             )
@@ -346,7 +345,7 @@ private fun StudioGroupSection(group: StudioGroup, enterIndex: Int, onTile: (Str
                         StudioTile(
                             spec = spec,
                             horizontal = true,
-                            minHeight = 92.dp * fontScale.coerceAtLeast(1f),
+                            minHeight = 72.dp * fontScale.coerceAtLeast(1f),
                             onClick = { onTile(spec.tag) },
                             modifier = Modifier.fillMaxWidth()
                         )
@@ -408,7 +407,7 @@ private fun StudioTile(
                 StudioIconDisc(spec.icon, onPhoto = spec.photo != null)
                 Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     StudioTileLabel(spec.label)
-                    StudioTileDetail(spec.detail)
+                    if (spec.photo == null && (spec.tag == "studio_tool_review" || spec.skill == null)) StudioTileDetail(spec.detail)
                     // One column is the narrow / large-font layout: the badge sits under the detail
                     // so it never squeezes the text.
                     if (spec.badge != null) {
@@ -433,7 +432,7 @@ private fun StudioTile(
                 }
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     StudioTileLabel(spec.label)
-                    StudioTileDetail(spec.detail)
+                    if (spec.photo == null && (spec.tag == "studio_tool_review" || spec.skill == null)) StudioTileDetail(spec.detail)
                 }
             }
         }
