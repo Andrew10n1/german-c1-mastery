@@ -1900,7 +1900,8 @@ fun GermanC1AppRoot(
 }
 /** True when an immersive flow owns the viewport and primary navigation must not overlay it. */
 internal fun shouldHidePrimaryNavigation(route: String?, articleReaderActive: Boolean): Boolean =
-    articleReaderActive || route?.startsWith("session") == true ||
+    (articleReaderActive && (route == ROUTE_EXPLORE || route == ROUTE_BIBLIOTHEK)) ||
+        route?.startsWith("session") == true ||
         route == ROUTE_EXAM ||
         route == ROUTE_PLACEMENT ||
         route == ROUTE_CHECKIN ||

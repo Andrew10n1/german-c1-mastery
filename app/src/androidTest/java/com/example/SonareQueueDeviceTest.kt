@@ -6,6 +6,7 @@ import android.provider.MediaStore
 import android.view.Choreographer
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -15,6 +16,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -29,6 +31,13 @@ import com.example.data.resource.ResourceDiscoveryReport
 import com.example.ui.ExploreUiState
 import com.example.ui.screens.ExploreScreen
 import com.example.domain.engine.PlacementCat
+import com.example.domain.engine.SessionLength
+import com.example.ui.screens.HeutePath
+import com.example.ui.screens.HeutePathCard
+import com.example.ui.screens.HeutePathStep
+import com.example.ui.screens.PathStepState
+import com.example.ui.screens.HeuteWhyTodayLine
+import com.example.ui.screens.WhyTodayModel
 import com.example.domain.engine.PlacementEngine
 import com.example.ui.components.WatchModePanel
 import com.example.ui.screens.HeuteDurationSheet
@@ -99,6 +108,31 @@ class SonareQueueDeviceTest {
         compose.onNodeWithTag("explore_feed").performScrollToIndex(1)
         compose.onNodeWithTag("explore_card_easy-german").performClick()
         compose.runOnIdle { assertEquals("yt_easy_german", opened) }
+    }
+
+    @Test fun todayRendersCompactPathAndDeduplicatedReasonsOnAndroid() {
+        val summary = "Schreiben ist dein schwächster Bereich."
+        compose.setContent {
+            GermanC1Theme {
+                Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+                    HeutePathCard(
+                        path = HeutePath("Heute: Lesen · Schreiben, ca. 8 Min",
+                            listOf(HeutePathStep("Lesen", PathStepState.NEXT)), 0, 8, "1 Schritt", false),
+                        streakLine = null, streakRules = "Ein Übungstag zählt für deine Serie.",
+                        length = SessionLength.STANDARD, lengthNote = null, onSelectLength = {}
+                    )
+                    HeuteWhyTodayLine(WhyTodayModel(summary, listOf("Produzieren" to summary,
+                        "Behalten" to "4.559 im Vorrat. 3 Karten im heutigen Plan."), null), onOpenHoerbuch = {})
+                }
+            }
+        }
+        compose.onNodeWithTag("heute_path_streak_rules").assertDoesNotExist()
+        compose.onNodeWithTag("heute_path_headline").assertTextContains("Lesen · Schreiben")
+        capture("heute-compact-path")
+        compose.onNodeWithTag("heute_whytoday_toggle").performScrollTo().performClick()
+        compose.onNodeWithText("4.559 im Vorrat. 3 Karten im heutigen Plan.").performScrollTo().assertExists()
+        assertEquals(1, compose.onAllNodesWithText(summary).fetchSemanticsNodes().size)
+        capture("heute-reasons")
     }
 
     @Test fun retentionCanBeChangedOnAndroid() {

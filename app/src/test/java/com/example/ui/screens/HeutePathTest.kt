@@ -102,6 +102,8 @@ class HeutePathTest {
         compose.onNodeWithTag("heute_path_headline").assertExists()
         compose.onNodeWithTag("heute_path_progress").assertExists()
         compose.onNodeWithTag("heute_path_streak").assertExists()
+        compose.onNodeWithTag("heute_path_streak_rules").assertDoesNotExist()
+        compose.onNodeWithTag("heute_path_streak").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithTag("heute_path_streak_rules").assertExists()
         compose.onNodeWithTag("heute_length_note").assertExists()
         compose.onNodeWithTag("heute_length_standard").assertIsSelected()
