@@ -218,14 +218,15 @@ fun VisualLessonDeck(
                     (slideOutHorizontally(animationSpec = tween(durationMillis = ms)) { -it / 4 * dir } +
                         fadeOut(animationSpec = tween(durationMillis = 0)))
             },
-            modifier = Modifier.fillMaxWidth().heightIn(min = 420.dp),
+            modifier = Modifier.fillMaxWidth().heightIn(min = 300.dp),
             label = "deckStep"
         ) { target ->
             val st = steps[target]
             val sl = slides[st.slide]
             Column(
-                Modifier.fillMaxWidth().heightIn(min = 420.dp).testTag("visual_step_${st.stage.name}"),
-                verticalArrangement = Arrangement.spacedBy(18.dp, Alignment.CenterVertically)
+                Modifier.fillMaxWidth().heightIn(min = 300.dp).testTag("visual_step_${st.stage.name}"),
+                // Top-aligned: centring left a large empty gap above the headline.
+                verticalArrangement = Arrangement.spacedBy(18.dp, Alignment.Top)
             ) {
                 when (st.stage) {
                     Stage.SEHEN -> SeeStage(sl, visualSupport, grammarVisual)

@@ -24,6 +24,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
@@ -131,19 +134,42 @@ fun SessionCover(
                     Text("Zurück", style = com.example.ui.ds.DaylightLabel, color = ivory.copy(alpha = 0.92f))
                 }
             }
+            // Violet atmosphere behind the headline: a restrained radial glow on a non-text layer, settling
+            // in once (rememberSonareFill honours LocalSonareReveal; frozen renders show the end state).
+            val glow = com.example.ui.ds.rememberSonareFill(1f, durationMs = 600)
             Column(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxWidth()
+                    .drawBehind {
+                        drawRect(
+                            Brush.radialGradient(
+                                listOf(
+                                    com.example.ui.ds.PaletteB.AccentViolet.copy(alpha = 0.34f * glow),
+                                    com.example.ui.ds.PaletteB.AccentViolet.copy(alpha = 0.10f * glow),
+                                    Color.Transparent
+                                ),
+                                center = Offset(size.width * 0.28f, size.height * 0.5f),
+                                radius = size.width * 1.05f
+                            )
+                        )
+                    }
                     .verticalScroll(rememberScrollState())
                     .padding(horizontal = 24.dp),
                 verticalArrangement = Arrangement.Bottom
             ) {
-                Text(text = kicker, style = com.example.ui.ds.DaylightLabel, color = ivory.copy(alpha = 0.85f))
-                Spacer(Modifier.height(12.dp))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box(
+                        Modifier.width(28.dp).height(1.5.dp)
+                            .background(com.example.ui.ds.PaletteB.AccentVioletLight)
+                    )
+                    Spacer(Modifier.width(10.dp))
+                    Text(text = kicker, style = com.example.ui.ds.DaylightLabel, color = ivory.copy(alpha = 0.85f))
+                }
+                Spacer(Modifier.height(16.dp))
                 Text(
                     text = heroSentence,
-                    style = com.example.ui.ds.daylightSerif(34.sp, lineHeightEm = 1.12f),
+                    style = com.example.ui.ds.daylightSerif(42.sp, lineHeightEm = 1.08f),
                     color = ivory,
                     modifier = Modifier.testTag("session_cover_hero")
                 )
