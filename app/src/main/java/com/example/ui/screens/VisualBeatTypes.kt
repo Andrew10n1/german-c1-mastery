@@ -113,7 +113,7 @@ internal fun beatHasRenderableContent(beat: DailySessionBeat, moduleAvailable: B
  * interaction waits inside it.
  */
 internal fun beatHasPracticeInteraction(beat: DailySessionBeat): Boolean =
-    when (resolveVisualBeatType(beat)) {
+    !beat.isPredictionOpening && when (resolveVisualBeatType(beat)) {
         VisualBeatType.VISUAL_LESSON ->
             beat.authenticLessonStageId != null || beat.readingPassage != null ||
                 beat.repoUnit != null || beat.quizProbes.isNotEmpty()
@@ -147,6 +147,11 @@ internal fun beatHasPracticeInteraction(beat: DailySessionBeat): Boolean =
 internal fun showGenericContinue(beat: DailySessionBeat, authenticStagePassed: Boolean): Boolean =
     (beat.authenticLessonStageId == null || authenticStagePassed) &&
         resolveVisualBeatType(beat) != VisualBeatType.VISUAL_TRANSFER
+
+internal val DailySessionBeat.isPredictionOpening: Boolean
+    get() = sessionPhase == com.example.domain.engine.SessionPhase.DISCOVER &&
+        adaptiveProductionPrompts.isNotEmpty() && authenticLessonStageId == null &&
+        writingPrompt == null && personalizedExercise == null
 
 internal fun iconForEmptyBeat(beat: DailySessionBeat): AppIcon = when (resolveVisualBeatType(beat)) {
     VisualBeatType.VISUAL_LESSON -> AppIcon.READING

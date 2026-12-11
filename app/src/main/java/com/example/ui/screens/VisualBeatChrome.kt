@@ -107,7 +107,8 @@ internal fun AdaptiveProductionPracticeCard(
     badge: String? = null,
     expandContextInitially: Boolean = false,
     onOpenArticle: (() -> Unit)? = null,
-    taskFirst: Boolean = false
+    taskFirst: Boolean = false,
+    predictionOpening: Boolean = false
 ) {
     val palette = LocalVibePalette.current
     // Visual-first (Imprint directive): a cover band carries the anchor, one
@@ -128,10 +129,23 @@ internal fun AdaptiveProductionPracticeCard(
             ) {
                 Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 48.dp, bottom = 16.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text(prompt.skill.labelDe.uppercase(), style = com.example.ui.ds.DaylightLabel, color = pillarColor)
-                    Text(prompt.instructionDe.ifBlank { prompt.titleDe }, style = com.example.ui.ds.daylightSerif(25.sp, lineHeightEm = 1.13f),
+                    Text(if (predictionOpening) "LAUT VORHERSAGEN" else prompt.skill.labelDe.uppercase(),
+                        style = com.example.ui.ds.DaylightLabel, color = com.example.ui.ds.DaylightColors.Ivory)
+                    val instruction = if (predictionOpening) "Worum könnte es gehen?" else prompt.instructionDe.ifBlank { prompt.titleDe }
+                    Text(instruction, style = com.example.ui.ds.daylightSerif(29.sp, lineHeightEm = 1.13f),
                         color = Color.White, modifier = Modifier.testTag("session_authentic_task"))
+                    if (predictionOpening) {
+                        prompt.sourceResourceTitle?.takeIf(String::isNotBlank)?.let { title ->
+                            Text(title, color = Color.White, style = MaterialTheme.typography.bodyMedium,
+                                maxLines = 3, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                        }
+                    }
                 }
+            }
+            if (predictionOpening) {
+                Text("Nenne zwei Vermutungen mit Begründung und eine Frage an die Quelle.",
+                    color = palette.textPrimary, style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.padding(horizontal = DsSpace.xs))
             }
             if (hasDetails) {
                 com.example.ui.ds.AppButton(if (contextExpanded) "Kontext ausblenden" else "Quelle und Hinweise",
