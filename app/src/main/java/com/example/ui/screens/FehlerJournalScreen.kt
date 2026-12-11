@@ -1,10 +1,6 @@
 package com.example.ui.screens
 
-import com.example.ui.ds.GlassPanel
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -16,8 +12,9 @@ import com.example.domain.errorjournal.JournalDigestEntry
 import com.example.domain.errorjournal.JournalStats
 import com.example.domain.errorjournal.MistakeCategory
 import com.example.domain.errorjournal.MistakeSkill
-import com.example.ui.ds.DaylightColors
-import com.example.ui.ds.DsSpace
+import com.example.ui.ds.SonareColor
+import com.example.ui.ds.SonareSpace
+import com.example.ui.ds.SonareType
 import com.example.ui.ds.daylightSerif
 
 /**
@@ -57,71 +54,58 @@ fun FehlerJournalScreen(
     LaneHDaylightScreen(
         kicker = "Fehler-Journal",
         hero = LaneHHero.JOURNAL,
+        showScene = false,
         title = "Deine wiederkehrenden Muster.",
         subtitle = "Aus Schreiben, Sprechen und Quiz. 3× richtig = gemeistert.",
         onBack = onBack,
         modifier = modifier,
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(DsSpace.lg),
-        ) {
-            Text(
-                text = "${stats.active} aktiv",
-                style = MaterialTheme.typography.labelLarge,
-                color = DaylightColors.Ivory,
-            )
-            Text(
-                text = "${stats.mastered} gemeistert",
-                style = MaterialTheme.typography.labelLarge,
-                color = DaylightColors.Ivory.copy(alpha = 0.92f),
-            )
-        }
+        InsightLead(
+            kicker = "Stand",
+            headline = "${stats.active} aktiv",
+            support = "${stats.mastered} gemeistert",
+        )
 
         if (digest.isEmpty()) {
-            GlassPanel {
-                Text(
-                    text = "Noch keine Einträge.",
-                    style = MaterialTheme.typography.titleMedium,
-                    color = DaylightColors.Ivory,
-                )
-                Text(
-                    text = "Sobald dir in Übungen etwas wiederholt passiert, erscheint es hier mit dem richtigen Muster.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = DaylightColors.Ivory.copy(alpha = 0.92f),
-                )
-            }
+            InsightEmpty(
+                title = "Noch keine Einträge.",
+                body = "Sobald dir in Übungen etwas wiederholt passiert, erscheint es hier mit dem richtigen Muster.",
+            )
         } else {
-            digest.forEach { entry ->
-                GlassPanel {
-                    Text(
-                        text = journalCategoryLabel(entry.record.category).uppercase(),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = DaylightColors.Cream,
-                    )
-                    Text(
-                        text = "„${entry.record.wrongForm}“ → „${entry.record.correctForm}“",
-                        style = daylightSerif(20.sp),
-                        color = DaylightColors.Ivory,
-                        maxLines = 3,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    val skills = entry.record.skills
-                        .sortedBy { it.name }
-                        .joinToString(", ") { journalSkillLabel(it) }
-                    Text(
-                        text = "${entry.record.occurrences}× gesehen · $skills",
-                        style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
-                        color = DaylightColors.Ivory.copy(alpha = 0.92f),
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    if (entry.crossSkill) {
+            val maxSeen = digest.maxOf { it.record.occurrences }.coerceAtLeast(1)
+            InsightSection("Nach Priorität") {
+                digest.forEach { entry ->
+                    InsightRow {
                         Text(
-                            text = "Kommt in mehreren Fertigkeiten vor",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = DaylightColors.Cream,
+                            text = journalCategoryLabel(entry.record.category).uppercase(),
+                            style = SonareType.kicker,
+                            color = SonareColor.TextTertiary,
                         )
+                        Text(
+                            text = "„${entry.record.wrongForm}“ → „${entry.record.correctForm}“",
+                            style = daylightSerif(22.sp),
+                            color = SonareColor.TextPrimary,
+                            maxLines = 3,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                        InsightBar(entry.record.occurrences.toFloat() / maxSeen, Modifier.padding(vertical = SonareSpace.xs))
+                        val skills = entry.record.skills
+                            .sortedBy { it.name }
+                            .joinToString(", ") { journalSkillLabel(it) }
+                        Text(
+                            text = "${entry.record.occurrences}× gesehen · $skills",
+                            style = InsightBodyStyle,
+                            color = SonareColor.TextSecondary,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                        if (entry.crossSkill) {
+                            Text(
+                                text = "Kommt in mehreren Fertigkeiten vor",
+                                style = InsightCaptionStyle.copy(fontWeight = FontWeight.SemiBold),
+                                color = SonareColor.AccentText,
+                            )
+                        }
                     }
                 }
             }

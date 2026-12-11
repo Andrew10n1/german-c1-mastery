@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -21,12 +20,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.domain.engine.ProgressSeries
 import com.example.domain.engine.SpeakingProgress
-import com.example.ui.ds.DsMood
-import com.example.ui.ds.DsPill
-import com.example.ui.ds.DsSectionHeader
-import com.example.ui.ds.DsSpace
-import com.example.ui.ds.GlassPanel
-import com.example.ui.theme.LocalVibePalette
+import com.example.ui.ds.SonareColor
+import com.example.ui.ds.SonareSpace
+import com.example.ui.ds.SonareType
 import java.util.Locale
 
 /**
@@ -36,33 +32,30 @@ import java.util.Locale
  */
 @Composable
 internal fun SpeakingTrendCard(summary: SpeakingProgress.Summary, modifier: Modifier = Modifier) {
-    val palette = LocalVibePalette.current
-    GlassPanel(modifier = modifier.testTag("speaking_card")) {
-        DsSectionHeader(title = "Sprechen im Verlauf")
-        if (!summary.enough) {
-            Text(
-                "Noch zu wenig Daten",
-                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
-                color = palette.textPrimary,
-                modifier = Modifier.padding(top = 8.dp).testTag("speaking_empty")
-            )
-            Text(
-                if (summary.totalAttempts == 0) "Noch keine Sprechversuche. Der Verlauf entsteht aus Nachsprechen und Nacherzählen (Hörbuch)."
-                else "Bisher ${summary.totalAttempts} Sprechversuch(e). Ab ${SpeakingProgress.MIN_ATTEMPTS} Versuchen zeige ich die Entwicklung.",
-                style = MaterialTheme.typography.bodySmall, color = palette.textSecondary,
-                modifier = Modifier.padding(top = 6.dp).testTag("speaking_empty_note")
-            )
-        } else {
-            Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm), modifier = Modifier.padding(top = 8.dp)) {
+    InsightSection("Sprechen im Verlauf", modifier = modifier.testTag("speaking_card")) {
+        Column(verticalArrangement = Arrangement.spacedBy(SonareSpace.md), modifier = Modifier.padding(top = SonareSpace.xs)) {
+            if (!summary.enough) {
+                Text(
+                    "Noch zu wenig Daten",
+                    style = SonareType.title3,
+                    color = SonareColor.TextPrimary,
+                    modifier = Modifier.testTag("speaking_empty")
+                )
+                Text(
+                    if (summary.totalAttempts == 0) "Noch keine Sprechversuche. Der Verlauf entsteht aus Nachsprechen und Nacherzählen (Hörbuch)."
+                    else "Bisher ${summary.totalAttempts} Sprechversuch(e). Ab ${SpeakingProgress.MIN_ATTEMPTS} Versuchen zeige ich die Entwicklung.",
+                    style = InsightBodyStyle, color = SonareColor.TextSecondary,
+                    modifier = Modifier.testTag("speaking_empty_note")
+                )
+            } else {
                 summary.dimensions.filter { it.attempts > 0 }.forEach { SpeakingRow(it) }
             }
+            InsightNote(
+                "Gemessen aus der Spracherkennung auf dem Gerät, ${summary.totalAttempts} Versuche insgesamt. Keine KI-Bewertung und kein Sprachniveau. " +
+                    "Kohärenz wird nicht gemessen.",
+                modifier = Modifier.testTag("speaking_note")
+            )
         }
-        Text(
-            "Gemessen aus der Spracherkennung auf dem Gerät, ${summary.totalAttempts} Versuche insgesamt. Keine KI-Bewertung und kein Sprachniveau. " +
-                "Kohärenz wird nicht gemessen.",
-            style = MaterialTheme.typography.bodySmall, color = palette.textSecondary,
-            modifier = Modifier.padding(top = 8.dp).testTag("speaking_note")
-        )
     }
 }
 
@@ -83,12 +76,15 @@ internal fun speakingTrendText(t: SpeakingProgress.DimensionTrend): String? {
 
 @Composable
 private fun SpeakingRow(t: SpeakingProgress.DimensionTrend) {
-    val palette = LocalVibePalette.current
     val tag = "speaking_${t.dimension.name.lowercase()}"
-    Column(modifier = Modifier.testTag("${tag}_row"), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(t.dimension.labelDe, style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary, modifier = Modifier.weight(1f))
-            DsPill(text = if (t.dimension.measured) "Gemessen" else "Schätzung", mood = DsMood.NEUTRAL, modifier = Modifier.testTag("${tag}_label"))
+    Column(modifier = Modifier.fillMaxWidth().testTag("${tag}_row"), verticalArrangement = Arrangement.spacedBy(SonareSpace.xs)) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(SonareSpace.sm)) {
+            Text(t.dimension.labelDe, style = SonareType.uiHeading, color = SonareColor.TextPrimary, modifier = Modifier.weight(1f))
+            Text(
+                if (t.dimension.measured) "Gemessen" else "Schätzung",
+                style = InsightCaptionStyle.copy(fontWeight = FontWeight.SemiBold), color = SonareColor.TextTertiary,
+                modifier = Modifier.testTag("${tag}_label")
+            )
         }
         val latest = t.series.points.lastOrNull { it.value != null }?.value
         val shown = t.recentMean ?: latest
@@ -96,7 +92,7 @@ private fun SpeakingRow(t: SpeakingProgress.DimensionTrend) {
             Text(
                 (if (t.recentMean != null) "Ø 28 Tage: " else "Zuletzt: ") + speakingValueText(t.dimension, shown) +
                     (speakingTrendText(t)?.let { " · $it" } ?: ""),
-                style = MaterialTheme.typography.bodySmall, color = palette.textPrimary, modifier = Modifier.testTag("${tag}_value")
+                style = InsightBodyStyle, color = SonareColor.TextSecondary, modifier = Modifier.testTag("${tag}_value")
             )
         }
         if (t.series.state == ProgressSeries.State.OK) {
@@ -107,7 +103,7 @@ private fun SpeakingRow(t: SpeakingProgress.DimensionTrend) {
                 Modifier.testTag("${tag}_chart")
             )
         } else {
-            Text("Noch zu wenig Daten für den Verlauf (${t.attempts} Versuche).", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary,
+            Text("Noch zu wenig Daten für den Verlauf (${t.attempts} Versuche).", style = InsightCaptionStyle, color = SonareColor.TextTertiary,
                 modifier = Modifier.testTag("${tag}_short"))
         }
     }
@@ -116,9 +112,8 @@ private fun SpeakingRow(t: SpeakingProgress.DimensionTrend) {
 /** Small weekly line, auto-scaled to its own values; a null week breaks the line (nothing interpolated). */
 @Composable
 internal fun SpeakingSparkline(points: List<ProgressSeries.WeekPoint>, description: String, modifier: Modifier = Modifier) {
-    val palette = LocalVibePalette.current
-    val line = palette.primaryAccent
-    val grid = palette.textSecondary.copy(alpha = 0.25f)
+    val line = SonareColor.Accent
+    val grid = SonareColor.Hairline
     val values = points.mapNotNull { it.value }
     val lo = values.minOrNull() ?: 0.0
     val hi = values.maxOrNull() ?: 1.0
@@ -136,7 +131,7 @@ internal fun SpeakingSparkline(points: List<ProgressSeries.WeekPoint>, descripti
             if (v == null) { prev = null; return@forEachIndexed }
             val o = Offset(x(i), y(v))
             prev?.let { drawLine(line, it, o, strokeWidth = 2.dp.toPx(), cap = StrokeCap.Round) }
-            drawCircle(line, radius = 3.dp.toPx(), center = o)
+            drawCircle(line, radius = if (i == points.lastIndex) 4.5.dp.toPx() else 3.dp.toPx(), center = o)
             prev = o
         }
     }

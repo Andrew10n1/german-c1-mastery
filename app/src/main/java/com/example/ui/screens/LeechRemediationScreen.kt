@@ -3,7 +3,7 @@ package com.example.ui.screens
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -16,13 +16,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.data.curriculum.C1CurriculumRepository
 import com.example.domain.engine.LeechPolicy
 import com.example.domain.engine.LeechStore
 import com.example.ui.ds.AppButton
 import com.example.ui.ds.AppButtonStyle
-import com.example.ui.ds.DaylightColors
-import com.example.ui.ds.GlassPanel
+import com.example.ui.ds.SonareColor
+import com.example.ui.ds.SonareSpace
+import com.example.ui.ds.SonareType
 import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -81,58 +83,61 @@ internal fun LeechRemediationScreen(
     LaneHDaylightScreen(
         kicker = "Wortschatz",
         hero = LaneHHero.LADDER,
+        showScene = false,
         title = "Problemwörter",
         subtitle = "Diese Karten hast du oft vergessen. Sie pausieren, bis du sie dreimal hintereinander gewusst hast.",
         onBack = onBack,
         modifier = modifier.testTag("leech_screen")
     ) {
         if (cards == null) {
-            Text("Lädt …", color = DaylightColors.Ivory, modifier = Modifier.testTag("leech_loading"))
+            InsightLoading(label = "Lädt …", tag = "leech_loading")
             return@LaneHDaylightScreen
         }
         if (cards.isEmpty()) {
-            GlassPanel(modifier = Modifier.testTag("leech_empty")) {
-                Text("Keine Problemwörter.", style = MaterialTheme.typography.titleMedium, color = DaylightColors.Ivory)
-                Text(
-                    "Eine Karte landet hier, wenn du sie ${LeechPolicy.LEECH_LAPSES}-mal vergessen hast.",
-                    style = MaterialTheme.typography.bodySmall, color = DaylightColors.Ivory.copy(alpha = 0.92f)
-                )
-            }
+            InsightEmpty(
+                title = "Keine Problemwörter.",
+                body = "Eine Karte landet hier, wenn du sie ${LeechPolicy.LEECH_LAPSES}-mal vergessen hast.",
+                tag = "leech_empty",
+            )
             return@LaneHDaylightScreen
         }
-        cards.forEach { c ->
-            GlassPanel(modifier = Modifier.testTag("leech_card_${c.id}")) {
-                Text(c.expression, style = MaterialTheme.typography.titleMedium, color = DaylightColors.Ivory)
-                Text(
-                    "${c.lapses}-mal vergessen · ${c.streak} von ${LeechPolicy.RELEASE_STREAK} richtig",
-                    style = MaterialTheme.typography.labelSmall, color = DaylightColors.Cream,
-                    modifier = Modifier.testTag("leech_streak_${c.id}")
-                )
-                if (revealed == c.id) {
-                    if (c.meaning.isNotBlank()) Text(c.meaning, style = MaterialTheme.typography.bodyMedium, color = DaylightColors.Ivory)
-                    if (c.example.isNotBlank()) Text("„${c.example}“", style = MaterialTheme.typography.bodySmall, color = DaylightColors.Ivory.copy(alpha = 0.92f))
-                    if (c.trap.isNotBlank()) Text("Achtung: ${c.trap}", style = MaterialTheme.typography.bodySmall, color = DaylightColors.Cream)
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        AppButton(
-                            text = "Noch nicht", onClick = { revealed = null; onAnswer(c.id, false) },
-                            modifier = Modifier.weight(1f), style = AppButtonStyle.Secondary, tag = "leech_miss_${c.id}"
-                        )
-                        AppButton(
-                            text = "Gewusst", onClick = { revealed = null; onAnswer(c.id, true) },
-                            modifier = Modifier.weight(1f), tag = "leech_hit_${c.id}"
-                        )
-                    }
-                } else {
+        InsightLead(
+            kicker = "Pausiert",
+            headline = if (cards.size == 1) "1 Wort" else "${cards.size} Wörter",
+            support = "Sag zuerst die Bedeutung, dann prüfe sie.",
+        )
+        InsightSection("Deine Problemwörter") {
+            cards.forEach { c ->
+                InsightRow(modifier = Modifier.testTag("leech_card_${c.id}")) {
+                    Text(c.expression, style = SonareType.title2, color = SonareColor.TextPrimary)
+                    InsightBar(c.streak.toFloat() / LeechPolicy.RELEASE_STREAK, Modifier.padding(vertical = SonareSpace.xs))
                     Text(
-                        "Sag zuerst die Bedeutung, dann prüfe sie.",
-                        style = MaterialTheme.typography.bodySmall, color = DaylightColors.Ivory.copy(alpha = 0.92f)
+                        "${c.lapses}-mal vergessen · ${c.streak} von ${LeechPolicy.RELEASE_STREAK} richtig",
+                        style = InsightCaptionStyle, color = SonareColor.TextTertiary,
+                        modifier = Modifier.testTag("leech_streak_${c.id}")
                     )
-                    AppButton(text = "Bedeutung zeigen", onClick = { revealed = c.id }, tag = "leech_reveal_${c.id}")
+                    if (revealed == c.id) {
+                        if (c.meaning.isNotBlank()) Text(c.meaning, style = InsightBodyStyle.copy(fontSize = 17.sp, lineHeight = 24.sp), color = SonareColor.TextPrimary)
+                        if (c.example.isNotBlank()) Text("„${c.example}“", style = SonareType.readingSm, color = SonareColor.TextSecondary)
+                        if (c.trap.isNotBlank()) Text("Achtung: ${c.trap}", style = InsightBodyStyle, color = SonareColor.AccentText)
+                        Row(Modifier.fillMaxWidth().padding(top = SonareSpace.sm), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            AppButton(
+                                text = "Noch nicht", onClick = { revealed = null; onAnswer(c.id, false) },
+                                modifier = Modifier.weight(1f), style = AppButtonStyle.Secondary, tag = "leech_miss_${c.id}"
+                            )
+                            AppButton(
+                                text = "Gewusst", onClick = { revealed = null; onAnswer(c.id, true) },
+                                modifier = Modifier.weight(1f), tag = "leech_hit_${c.id}"
+                            )
+                        }
+                    } else {
+                        AppButton(text = "Bedeutung zeigen", onClick = { revealed = c.id }, tag = "leech_reveal_${c.id}")
+                    }
+                    AppButton(
+                        text = "Zurück in den Plan", onClick = { onRelease(c.id) },
+                        style = AppButtonStyle.Tertiary, tag = "leech_release_${c.id}"
+                    )
                 }
-                AppButton(
-                    text = "Zurück in den Plan", onClick = { onRelease(c.id) },
-                    style = AppButtonStyle.Secondary, tag = "leech_release_${c.id}"
-                )
             }
         }
     }

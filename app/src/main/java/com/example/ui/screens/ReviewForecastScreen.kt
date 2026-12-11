@@ -1,28 +1,13 @@
 package com.example.ui.screens
 
-import com.example.ui.ds.screenHeading
-import com.example.ui.ds.GlassPanel
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.domain.reviewforecast.ReviewForecast
-import com.example.ui.ds.DaylightColors
-import com.example.ui.ds.DsSpace
+import com.example.ui.ds.AppButton
+import com.example.ui.ds.SonareColor
 
 /**
  * SRS-Prognose screen — Lane H, 2 Dec 2026 (Instinct). Saved-word label,
@@ -45,79 +30,38 @@ fun ReviewForecastScreen(
     LaneHDaylightScreen(
         kicker = "Wiederhol-Prognose",
         hero = LaneHHero.FORECAST,
+        showScene = false,
         title = "Die nächsten 7 Tage.",
-        subtitle = "Fällige Wiederholungen deiner gespeicherten Wörter, bevor die Welle dich trifft.",
         onBack = onBack,
         modifier = modifier,
     ) {
-        GlassPanel {
-            Text(
-                text = "HEUTE · GESPEICHERTE WÖRTER",
-                style = MaterialTheme.typography.labelSmall,
-                color = DaylightColors.Cream,
-            )
-            Text(
-                text = "${forecast.dueToday} fällig",
-                style = MaterialTheme.typography.headlineMedium,
-                color = DaylightColors.Ivory,
-                modifier = Modifier.screenHeading(),
-            )
-            Text(
-                text = "Diese Woche insgesamt ${forecast.weekTotal}. Ein ruhiges Tempo wären ${forecast.suggestedDailyPace} pro Tag.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = DaylightColors.Ivory.copy(alpha = 0.92f),
-            )
-        }
+        InsightLead(
+            kicker = "Heute · gespeicherte Wörter",
+            headline = "${forecast.dueToday} fällig",
+            support = "Diese Woche insgesamt ${forecast.weekTotal}. Ein ruhiges Tempo wären ${forecast.suggestedDailyPace} pro Tag.",
+        )
 
         if (forecast.dueToday > 0) {
-            DaylightPrimaryButton(
-                text = "Wiederholungen starten",
-                onClick = onStartReview,
-                testTag = "forecast-start-review",
-            )
+            AppButton(text = "Wiederholungen starten", onClick = onStartReview, tag = "forecast-start-review")
         }
 
-        GlassPanel {
-            Text(
-                text = "7-TAGE-BLICK",
-                style = MaterialTheme.typography.labelSmall,
-                color = DaylightColors.Cream,
-            )
+        InsightSection("7-Tage-Blick") {
             val maxCount = (forecast.days.maxOfOrNull { it.dueCount } ?: 0).coerceAtLeast(1)
             forecast.days.forEach { day ->
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(DsSpace.md),
-                ) {
-                    Text(
-                        text = dayLabel(day.dayOffset),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = DaylightColors.Ivory.copy(alpha = 0.92f),
-                        modifier = Modifier.width(52.dp),
-                    )
-                    Box(
-                        modifier = Modifier
-                            .height(8.dp)
-                            .weight((day.dueCount.toFloat() / maxCount).coerceAtLeast(0.02f))
-                            .clip(RoundedCornerShape(4.dp))
-                            .background(
-                                if (day.overloaded) DaylightColors.Sprechen else DaylightColors.Hoeren
-                            ),
-                    )
-                    Text(
-                        text = "${day.dueCount}",
-                        style = MaterialTheme.typography.labelMedium,
-                        color = DaylightColors.Ivory,
-                    )
-                }
+                InsightBarRow(
+                    label = dayLabel(day.dayOffset),
+                    value = "${day.dueCount}",
+                    fraction = day.dueCount.toFloat() / maxCount,
+                    emphasised = day.overloaded,
+                    labelWidth = 64.dp,
+                )
             }
             forecast.firstOverloadedDay?.let { offset ->
                 Text(
                     text = "${dayLabel(offset)} wird voll (mehr als ${forecast.dailyCapacity} pro Tag). Verteile vorher ein paar Wiederholungen.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = DaylightColors.Lesen,
-                    maxLines = 2,
+                    style = InsightBodyStyle,
+                    color = SonareColor.AccentText,
+                    maxLines = 3,
                     overflow = TextOverflow.Ellipsis,
                 )
             }

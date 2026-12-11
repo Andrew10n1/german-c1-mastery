@@ -24,6 +24,7 @@ internal fun LaneHDaylightScreen(
     modifier: Modifier = Modifier,
     subtitle: String? = null,
     hero: LaneHHero? = null,
+    showScene: Boolean = true,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val (scene, accent) = laneHScene(hero)
@@ -36,6 +37,7 @@ internal fun LaneHDaylightScreen(
             accent = accent,
             onBack = onBack,
             backTag = "laneh-back",
+            showScene = showScene,
         )
         content()
     }

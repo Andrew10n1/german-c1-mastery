@@ -7,16 +7,19 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
@@ -35,12 +38,9 @@ import com.example.domain.engine.PlacementCat
 import com.example.domain.engine.ProgressSeries
 import com.example.domain.engine.SpeakingAttemptStore
 import com.example.domain.engine.SpeakingProgress
-import com.example.ui.ds.DsMood
-import com.example.ui.ds.DsPill
-import com.example.ui.ds.DsSectionHeader
-import com.example.ui.ds.DsSpace
-import com.example.ui.ds.GlassPanel
-import com.example.ui.theme.LocalVibePalette
+import com.example.ui.ds.SonareColor
+import com.example.ui.ds.SonareSpace
+import com.example.ui.ds.SonareType
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -91,27 +91,30 @@ internal fun percentText(share: Double): String = "${Math.round(share * 100)} %"
 @Composable
 internal fun VerlaufSection(modifier: Modifier = Modifier) {
     val context = LocalContext.current
-    val data by produceState<VerlaufData?>(null, context) {
+    var reload by remember { mutableIntStateOf(0) }
+    val result by produceState<Result<VerlaufData>?>(null, context, reload) {
+        value = null
         value = withContext(Dispatchers.IO) {
-            runCatching { VerlaufData.load(context.applicationContext.filesDir, System.currentTimeMillis(), TimeZone.getDefault()) }.getOrNull()
+            runCatching { VerlaufData.load(context.applicationContext.filesDir, System.currentTimeMillis(), TimeZone.getDefault()) }
         }
     }
-    val loaded = data
-    if (loaded == null) {
-        Text(
-            "Verlauf wird geladen.",
-            style = MaterialTheme.typography.bodySmall,
-            color = LocalVibePalette.current.textSecondary,
-            modifier = modifier.testTag("verlauf_loading")
+    val loaded = result
+    when {
+        loaded == null -> InsightLoading(label = "Verlauf wird geladen.", tag = "verlauf_loading", modifier = modifier)
+        loaded.isFailure -> InsightError(
+            title = "Der Verlauf lässt sich nicht laden.",
+            body = "Die gespeicherten Lernspuren konnten nicht gelesen werden. Deine Daten sind unverändert.",
+            onRetry = { reload++ },
+            modifier = modifier,
+            tag = "verlauf_error",
         )
-    } else {
-        VerlaufContent(loaded, modifier)
+        else -> VerlaufContent(loaded.getOrThrow(), modifier)
     }
 }
 
 @Composable
 internal fun VerlaufContent(data: VerlaufData, modifier: Modifier = Modifier) {
-    Column(modifier = modifier.testTag("verlauf_section"), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
+    Column(modifier = modifier.testTag("verlauf_section"), verticalArrangement = Arrangement.spacedBy(SonareSpace.xxl)) {
         RetentionPanel(data.retention)
         ListeningPanel(data.listening)
         LevelPanel(data.level, data.latestLevel)
@@ -119,6 +122,7 @@ internal fun VerlaufContent(data: VerlaufData, modifier: Modifier = Modifier) {
     }
 }
 
+/** One chart section, flat: title over a hairline, a quiet type label, the headline reading, the chart, the data note. */
 @Composable
 private fun ChartPanel(
     title: String,
@@ -129,37 +133,35 @@ private fun ChartPanel(
     extra: String? = null,
     chart: @Composable () -> Unit
 ) {
-    val palette = LocalVibePalette.current
-    GlassPanel(modifier = Modifier.testTag("verlauf_${tag}_panel")) {
-        DsSectionHeader(title = title)
-        DsPill(text = label, mood = DsMood.NEUTRAL, modifier = Modifier.testTag("verlauf_${tag}_label"))
-        if (summary != null) {
-            Text(summary, style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary,
-                modifier = Modifier.padding(top = 8.dp).testTag("verlauf_${tag}_summary"))
-        }
-        if (extra != null) {
-            Text(extra, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary,
-                modifier = Modifier.padding(top = 2.dp).testTag("verlauf_${tag}_range"))
-        }
-        if (series.state == ProgressSeries.State.OK) {
-            Column(modifier = Modifier.padding(top = 8.dp)) {
+    InsightSection(title, modifier = Modifier.testTag("verlauf_${tag}_panel")) {
+        Column(verticalArrangement = Arrangement.spacedBy(SonareSpace.sm), modifier = Modifier.padding(top = SonareSpace.xs)) {
+            Text(
+                label, style = InsightCaptionStyle.copy(fontWeight = FontWeight.SemiBold), color = SonareColor.TextTertiary,
+                modifier = Modifier.testTag("verlauf_${tag}_label")
+            )
+            if (summary != null) {
+                Text(summary, style = SonareType.uiHeading, color = SonareColor.TextPrimary, modifier = Modifier.testTag("verlauf_${tag}_summary"))
+            }
+            if (extra != null) {
+                Text(extra, style = InsightBodyStyle, color = SonareColor.TextSecondary, modifier = Modifier.testTag("verlauf_${tag}_range"))
+            }
+            if (series.state == ProgressSeries.State.OK) {
                 chart()
                 val firstLabel = weekLabel(series.points.first().weekStartEpochDay)
                 Row(Modifier.fillMaxWidth()) {
-                    Text("Woche ab $firstLabel", style = MaterialTheme.typography.labelSmall, color = palette.textSecondary, modifier = Modifier.weight(1f))
-                    Text("aktuelle Woche", style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
+                    Text("Woche ab $firstLabel", style = InsightCaptionStyle, color = SonareColor.TextTertiary, modifier = Modifier.weight(1f))
+                    Text("aktuelle Woche", style = InsightCaptionStyle, color = SonareColor.TextTertiary)
                 }
+            } else {
+                Text(
+                    if (series.state == ProgressSeries.State.NO_DATA) "Noch keine Daten" else "Noch zu wenig Daten",
+                    style = SonareType.title3,
+                    color = SonareColor.TextPrimary,
+                    modifier = Modifier.testTag("verlauf_${tag}_empty")
+                )
             }
-        } else {
-            Text(
-                if (series.state == ProgressSeries.State.NO_DATA) "Noch keine Daten" else "Noch zu wenig Daten",
-                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
-                color = palette.textPrimary,
-                modifier = Modifier.padding(top = 8.dp).testTag("verlauf_${tag}_empty")
-            )
+            InsightNote(series.noteDe, modifier = Modifier.testTag("verlauf_${tag}_note"))
         }
-        Text(series.noteDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary,
-            modifier = Modifier.padding(top = 6.dp).testTag("verlauf_${tag}_note"))
     }
 }
 
@@ -248,11 +250,10 @@ internal fun WeeklyLineChart(
     description: String,
     modifier: Modifier = Modifier
 ) {
-    val palette = LocalVibePalette.current
     val measurer = rememberTextMeasurer()
-    val labelStyle = TextStyle(fontSize = 10.sp, color = palette.textSecondary)
-    val line = palette.primaryAccent
-    val grid = palette.textSecondary.copy(alpha = 0.25f)
+    val labelStyle = TextStyle(fontSize = 12.sp, color = SonareColor.TextTertiary)
+    val line = SonareColor.Accent
+    val grid = SonareColor.Hairline
     Canvas(
         modifier = modifier
             .fillMaxWidth()
@@ -272,12 +273,14 @@ internal fun WeeklyLineChart(
             drawText(m, topLeft = Offset(0f, (gy - m.size.height / 2f).coerceIn(0f, size.height - m.size.height)))
         }
         var prev: Offset? = null
+        val lastIndex = points.indexOfLast { it.value != null }
         points.forEachIndexed { i, p ->
             val v = p.value
             if (v == null) { prev = null; return@forEachIndexed }
             val o = Offset(x(i), y(v))
             prev?.let { drawLine(line, it, o, strokeWidth = 2.5.dp.toPx(), cap = StrokeCap.Round) }
             drawCircle(line, radius = 4.dp.toPx(), center = o)
+            if (i == lastIndex) drawCircle(SonareColor.AccentText, radius = 7.dp.toPx(), center = o, style = Stroke(width = 2.dp.toPx()))
             prev = o
         }
     }
@@ -290,11 +293,11 @@ internal fun WeeklyBarChart(
     description: String,
     modifier: Modifier = Modifier
 ) {
-    val palette = LocalVibePalette.current
     val measurer = rememberTextMeasurer()
-    val labelStyle = TextStyle(fontSize = 10.sp, color = palette.textSecondary)
-    val bar = palette.primaryAccent
-    val grid = palette.textSecondary.copy(alpha = 0.25f)
+    val labelStyle = TextStyle(fontSize = 12.sp, color = SonareColor.TextTertiary)
+    val bar = SonareColor.Accent.copy(alpha = 0.55f)
+    val barLatest = SonareColor.AccentText
+    val grid = SonareColor.Hairline
     val maxValue = niceMax(points.mapNotNull { it.value }.maxOrNull() ?: 0.0)
     Canvas(
         modifier = modifier
@@ -315,6 +318,7 @@ internal fun WeeklyBarChart(
         }
         val slot = w / points.size.coerceAtLeast(1)
         val barW = slot * 0.6f
+        val lastIndex = points.indexOfLast { (it.value ?: 0.0) > 0 }
         points.forEachIndexed { i, p ->
             val bx = left + slot * i + (slot - barW) / 2
             val v = p.value
@@ -322,7 +326,11 @@ internal fun WeeklyBarChart(
                 drawLine(grid, Offset(bx, base), Offset(bx + barW, base), strokeWidth = 2.dp.toPx())
             } else if (v > 0) {
                 val bh = (h * (v / maxValue)).toFloat().coerceAtLeast(2.dp.toPx())
-                drawRoundRect(bar, Offset(bx, base - bh), Size(barW, bh), CornerRadius(3.dp.toPx()))
+                drawRoundRect(if (i == lastIndex) barLatest else bar, Offset(bx, base - bh), Size(barW, bh), CornerRadius(3.dp.toPx()))
+                if (i == lastIndex) {
+                    val m = measurer.measure("${v.toInt()}", labelStyle.copy(color = SonareColor.TextPrimary))
+                    drawText(m, topLeft = Offset((bx + barW / 2 - m.size.width / 2f).coerceIn(left, size.width - m.size.width.toFloat()), (base - bh - m.size.height - 2.dp.toPx()).coerceAtLeast(0f)))
+                }
             }
         }
     }

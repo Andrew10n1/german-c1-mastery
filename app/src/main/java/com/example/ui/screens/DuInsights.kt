@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -33,13 +34,11 @@ import androidx.compose.ui.unit.sp
 import com.example.data.local.DailyActivityEntity
 import com.example.data.local.LearningObservationEntity
 import com.example.domain.engine.ProficiencyTrendEngine
-import com.example.ui.ds.DsCard
-import com.example.ui.ds.DsMood
-import com.example.ui.ds.DsSectionHeader
-import com.example.ui.ds.DsSpace
 import com.example.ui.ds.PaletteB
-import com.example.ui.ds.accentFor
-import com.example.ui.theme.LocalVibePalette
+import com.example.ui.ds.SonareColor
+import com.example.ui.ds.SonareSpace
+import com.example.ui.ds.SonareType
+import com.example.ui.ds.daylightSerif
 import kotlinx.coroutines.delay
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -78,7 +77,6 @@ fun StreakCalendarCard(
     streakDays: Int,
     dailyActivity: List<DailyActivityEntity>
 ) {
-    val palette = LocalVibePalette.current
     // N-A-05: a keyless remember froze "today" for the whole process, so a screen left open past midnight kept
     // yesterday's anchor. The ticker wakes shortly after the next local midnight and refreshes it.
     var todayEpochDay by remember { mutableLongStateOf(currentLocalEpochDay()) }
@@ -107,13 +105,13 @@ fun StreakCalendarCard(
     val activeCount = days.count { (counts[it.epochDay] ?: 0) > 0 }
     val barArea = 76.dp
 
-    com.example.ui.ds.GlassPanel {
-        DsSectionHeader(title = "Dein Rhythmus")
+    InsightSection("Dein Rhythmus") {
+      Column(verticalArrangement = Arrangement.spacedBy(SonareSpace.md), modifier = Modifier.padding(top = SonareSpace.xs)) {
         Text(
             text = "$activeCount von 7 Tagen aktiv" +
                 if (streakDays > 0) " · ${if (streakDays == 1) "1 Tag" else "$streakDays Tage"} in Folge" else "",
-            style = tnumLabel.copy(fontSize = 14.sp, lineHeight = 20.sp),
-            color = palette.textSecondary
+            style = SonareType.uiHeading,
+            color = SonareColor.TextPrimary
         )
         Row(
             modifier = Modifier
@@ -131,6 +129,13 @@ fun StreakCalendarCard(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
+                    // Direct label: the day's recorded count sits on its bar (empty days stay unlabelled).
+                    Text(
+                        text = if (count > 0) "$count" else "",
+                        style = tnumLabel.copy(fontSize = 12.sp, fontWeight = FontWeight.SemiBold),
+                        color = SonareColor.TextPrimary,
+                        maxLines = 1
+                    )
                     Box(
                         modifier = Modifier.fillMaxWidth().height(barArea),
                         contentAlignment = Alignment.BottomCenter
@@ -165,17 +170,14 @@ fun StreakCalendarCard(
                             fontSize = 12.sp,
                             fontWeight = if (day.isToday) FontWeight.Bold else FontWeight.Medium
                         ),
-                        color = if (day.isToday) palette.textPrimary else palette.textSecondary,
+                        color = if (day.isToday) SonareColor.TextPrimary else SonareColor.TextTertiary,
                         maxLines = 1
                     )
                 }
             }
         }
-        Text(
-            text = "Höhe = Aktivitäten pro Tag. Gold: Tage deiner aktuellen Serie.",
-            style = tnumLabel.copy(fontSize = 12.sp),
-            color = palette.textSecondary
-        )
+        InsightNote("Höhe = Aktivitäten pro Tag. Gold: Tage deiner aktuellen Serie.")
+      }
     }
 }
 
@@ -183,8 +185,6 @@ fun StreakCalendarCard(
 fun ProficiencyTrendCard(
     learningObservations: List<LearningObservationEntity>
 ) {
-    val palette = LocalVibePalette.current
-    val accent = com.example.ui.ds.HubAccent.Coach.glow
     val labelFormat = remember { SimpleDateFormat("d. MMM", Locale.GERMANY) }
 
     // Week bucketing + evidence rule live in the domain engine; UI only renders.
@@ -215,48 +215,50 @@ fun ProficiencyTrendCard(
         }
     }
 
-    com.example.ui.ds.GlassPanel {
-        DsSectionHeader(
-            title = "Dein Fortschritt",
-            trailing = {
-                trend.latest?.let { latest ->
-                    Text(
-                        text = "Ø ${latest.average}",
-                        style = MaterialTheme.typography.titleMedium.copy(
-                            fontWeight = FontWeight.Bold,
-                            fontFeatureSettings = "tnum"
-                        ),
-                        color = accent
-                    )
-                }
-            }
-        )
+    InsightSection("Dein Fortschritt") {
+      Column(verticalArrangement = Arrangement.spacedBy(SonareSpace.md), modifier = Modifier.padding(top = SonareSpace.xs)) {
         if (evaluatedWeeks < 2) {
-            com.example.ui.ds.DaylightEmptyVisual(com.example.ui.ds.EmptyVisualKind.CURVE)
-            Text(
-                text = "Noch zu wenige Bewertungen für eine Kurve.",
-                style = MaterialTheme.typography.bodySmall,
-                color = palette.textSecondary
+            InsightEmpty(
+                title = "Noch keine Kurve.",
+                body = "Noch zu wenige Bewertungen für eine Kurve.",
             )
         } else {
+            trend.latest?.let { latest ->
+                Text(
+                    text = "Ø ${latest.average}",
+                    style = daylightSerif(44.sp, lineHeightEm = 1.02f).copy(fontFeatureSettings = "tnum"),
+                    color = SonareColor.TextPrimary
+                )
+            }
+            trajectoryDe?.let { line ->
+                Text(text = line, style = SonareType.uiHeading, color = SonareColor.TextSecondary)
+            }
             Row(
-                modifier = Modifier.fillMaxWidth().height(120.dp),
+                modifier = Modifier.fillMaxWidth().height(132.dp),
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                 verticalAlignment = Alignment.Bottom
             ) {
-                weeks.forEach { week ->
+                val lastEvaluated = weeks.indexOfLast { it.average != null }
+                weeks.forEachIndexed { index, week ->
                     Column(
                         modifier = Modifier.weight(1f),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Bottom
                     ) {
+                        // Direct label on the latest evaluated week only; the other weeks read off the bar height.
+                        Text(
+                            text = if (index == lastEvaluated) "${week.average}" else "",
+                            style = tnumLabel.copy(fontSize = 12.sp, fontWeight = FontWeight.SemiBold),
+                            color = SonareColor.TextPrimary,
+                            maxLines = 1
+                        )
                         Box(
                             modifier = Modifier
                                 .width(14.dp)
                                 .height(88.dp)
                                 // No radius token (28 Nov 2026): 5.dp top-only rounding is tied to these chart bars, not a scale step.
                                 .clip(RoundedCornerShape(topStart = 5.dp, topEnd = 5.dp))
-                                .background(androidx.compose.ui.graphics.Color.White.copy(alpha = 0.10f)),
+                                .background(SonareColor.Surface2),
                             contentAlignment = Alignment.BottomCenter
                         ) {
                             if (week.average != null) {
@@ -264,35 +266,23 @@ fun ProficiencyTrendCard(
                                     modifier = Modifier
                                         .width(14.dp)
                                         .height((88 * (week.average ?: 0) / 100).dp.coerceAtLeast(4.dp))
-                                        // No radius token (28 Nov 2026): 5.dp top-only rounding is tied to these chart bars, not a scale step.
                                         .clip(RoundedCornerShape(topStart = 5.dp, topEnd = 5.dp))
-                                        .background(accent)
+                                        .background(if (index == lastEvaluated) SonareColor.AccentText else SonareColor.Accent.copy(alpha = 0.6f))
                                 )
                             }
                         }
                         Text(
                             text = week.label,
-                            // No type token (28 Nov 2026): 9.sp tabular chart label is a single use, below labelSmall (10.5.sp).
                             style = tnumLabel.copy(fontSize = 12.sp),
-                            color = palette.textSecondary,
+                            color = SonareColor.TextTertiary,
                             textAlign = TextAlign.Center,
                             maxLines = 1
                         )
                     }
                 }
             }
-            Text(
-                text = "Wochenschnitt deiner bewerteten Antworten · letzte 8 Wochen",
-                style = tnumLabel,
-                color = palette.textSecondary
-            )
-            trajectoryDe?.let { line ->
-                Text(
-                    text = line,
-                    style = tnumLabel.copy(fontWeight = FontWeight.Bold),
-                    color = palette.textPrimary
-                )
-            }
+            InsightNote("Wochenschnitt deiner bewerteten Antworten · letzte 8 Wochen")
         }
+      }
     }
 }
