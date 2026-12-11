@@ -248,6 +248,7 @@ private fun AiTrainingTutorSection(
                 }
             },
             tag = "ai_training_answer",
+            primary = false, // one primary per screen: the drill generator (11 Dec 2026)
             accent = ac,
             enabled = question.isNotBlank()
         )
@@ -288,7 +289,13 @@ fun AiTrainingScreen(
                     }
                     SkillScene(SceneKind.Ki, ac, Modifier.size(92.dp))
                 }
-                Spacer(Modifier.height(12.dp))
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    "Die KI schreibt Übungen zu deinen Fehlern und beantwortet deine Fragen. Alles hier ist KI-erzeugt und nicht von Menschen geprüft.",
+                    style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 14.sp, lineHeight = 20.sp),
+                    color = Color.White.copy(alpha = 0.62f), modifier = Modifier.testTag("ai_training_note")
+                )
+                Spacer(Modifier.height(16.dp))
                 AiTrainingDrillSection(
                     drillGenState = drillGenState,
                     arenaState = arenaState,

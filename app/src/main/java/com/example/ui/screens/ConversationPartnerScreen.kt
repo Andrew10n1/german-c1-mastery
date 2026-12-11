@@ -10,6 +10,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material3.Icon
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -234,13 +238,13 @@ fun ConversationPartnerScreen(
                         )
                         turns.forEachIndexed { i, turn ->
                             if (turn.fromLearner) {
-                                Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Immersive.Surface1).padding(14.dp).testTag("kipartner_turn_$i"), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Column(Modifier.fillMaxWidth().padding(start = 36.dp).clip(RoundedCornerShape(16.dp)).background(Immersive.Surface1).padding(14.dp).testTag("kipartner_turn_$i"), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                     Text("DU", style = DaylightLabel, color = AccentText)
                                     Text(turn.text, style = partnerBody, color = Color.White)
                                     corrections.getOrNull(i)?.let { CorrectionBlock(it, i) }
                                 }
                             } else {
-                                Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Immersive.Glass).padding(14.dp).testTag("kipartner_turn_$i"), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Column(Modifier.fillMaxWidth().padding(end = 36.dp).clip(RoundedCornerShape(16.dp)).background(Immersive.Glass).padding(14.dp).testTag("kipartner_turn_$i"), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                     Text("KI", style = DaylightLabel, color = AccentText, modifier = Modifier.testTag("kipartner_ai_label_$i"))
                                     Text(turn.text, style = partnerBody, color = Color.White)
                                 }
@@ -263,7 +267,7 @@ fun ConversationPartnerScreen(
                                         consent = true
                                         scope.launch { context.applicationContext.contentDataStore.edit { it[ContentPrefs.VOICE_RECORDING_CONSENT] = true } }
                                     },
-                                    "kipartner_consent", accent = ac
+                                    "kipartner_consent", primary = false, accent = ac
                                 )
                             }
                         }
@@ -318,11 +322,13 @@ fun ConversationPartnerScreen(
 private fun ScenarioList(onPick: (String) -> Unit, onBack: () -> Unit, modifier: Modifier = Modifier) {
     Column(modifier.verticalScroll(rememberScrollState()).padding(top = 14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text("Übe ein Gespräch mit einer KI.", style = daylightSerif(28.sp), color = Color.White)
+        // 11 Dec 2026: one short, honest line instead of a paragraph; the KI label, key need and "nicht geprüft" stay.
         Text(
-            "Wähle eine Situation. Die KI spielt dein Gegenüber und ist in jedem Beitrag mit „KI“ gekennzeichnet; sie ist kein Mensch und ihre Antworten sind keine Lernmaterialien mit Quelle. " +
-                "Sie braucht deinen eigenen Gemini-Key (Profil > Gemini API). Korrekturen sind eine KI-Einschätzung, nicht geprüft.",
-            style = partnerBody, color = Color.White.copy(alpha = 0.75f), modifier = Modifier.testTag("kipartner_note")
+            "Wähle eine Situation. Die KI spielt dein Gegenüber, ist in jedem Beitrag mit „KI“ gekennzeichnet und kein Mensch. " +
+                "Sie braucht deinen Gemini-Key (Profil > Gemini API); Korrekturen sind eine KI-Einschätzung, nicht geprüft.",
+            style = partnerBody.copy(fontSize = 14.sp), color = Color.White.copy(alpha = 0.62f), modifier = Modifier.testTag("kipartner_note")
         )
+        Spacer(Modifier.height(6.dp))
         ConversationPartner.scenarios.forEach { s -> ScenarioCard(s, onPick) }
         ImmersiveButton("Zurück", onBack, "kipartner_back", primary = false, accent = SkillAccent.Sprechen)
     }
@@ -330,13 +336,17 @@ private fun ScenarioList(onPick: (String) -> Unit, onBack: () -> Unit, modifier:
 
 @Composable
 private fun ScenarioCard(s: ConversationScenario, onPick: (String) -> Unit) {
-    Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Immersive.Surface1)
-            .clickable { onPick(s.id) }.padding(16.dp).testTag("kipartner_scenario_${s.id}"),
-        verticalArrangement = Arrangement.spacedBy(4.dp)
-    ) {
-        Text(s.titleDe, style = daylightSerif(20.sp), color = Color.White)
-        Text(s.taskDe, style = partnerBody.copy(fontSize = 14.sp), color = Color.White.copy(alpha = 0.75f))
+    // Bare row with a hairline (no box): title, task, a quiet arrow as the affordance.
+    Column(Modifier.fillMaxWidth().clickable(role = androidx.compose.ui.semantics.Role.Button) { onPick(s.id) }.testTag("kipartner_scenario_${s.id}")) {
+        Row(Modifier.fillMaxWidth().heightIn(min = 72.dp).padding(vertical = 12.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(s.titleDe, style = daylightSerif(22.sp), color = Color.White)
+                Text(s.taskDe, style = partnerBody.copy(fontSize = 14.sp), color = Color.White.copy(alpha = 0.7f))
+            }
+            Spacer(Modifier.width(12.dp))
+            Icon(Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = null, tint = AccentText, modifier = Modifier.size(22.dp))
+        }
+        androidx.compose.material3.HorizontalDivider(color = Color.White.copy(alpha = 0.1f))
     }
 }
 

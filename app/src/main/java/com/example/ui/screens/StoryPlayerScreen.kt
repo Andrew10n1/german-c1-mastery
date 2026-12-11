@@ -89,6 +89,7 @@ fun StoryPlayerScreen(
                     onAdvanceLine = onAdvanceLine
                 )
                 is StoryScene.SpeakPrompt -> Box(modifier = Modifier.fillMaxSize()) {
+                    if (scene.imageUrl == null) StoryAurora()
                     scene.imageUrl?.let {
                         coil.compose.AsyncImage(
                             model = it,

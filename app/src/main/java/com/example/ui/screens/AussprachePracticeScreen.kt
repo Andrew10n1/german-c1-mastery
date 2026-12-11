@@ -7,6 +7,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -208,57 +210,57 @@ fun AussprachePracticeScreen(
         error?.let {
             Text(it, style = MaterialTheme.typography.bodyMedium, color = DaylightColors.Ivory)
         }
+        // 11 Dec 2026: bare rows on the canvas (no box per word). The play disc is the one action of a row; IPA is the
+        // violet-lit line, the focus sits beside it, the credit is one quiet footer line.
         filtered.take(visibleCount).forEach { item ->
-            GlassPanel {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = item.wordDe,
-                            style = daylightSerif(26.sp),
-                            color = DaylightColors.Ivory,
-                        )
-                        Text(
-                            text = item.ipa,
-                            style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium),
-                            color = DaylightColors.Ivory.copy(alpha = 0.92f),
-                        )
-                        Text(
-                            text = "Schwerpunkt: ${ausspracheFocusLabel(item.focus)}",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = DaylightColors.Cream,
-                        )
-                    }
-                    Spacer(Modifier.width(12.dp))
+            val playing = playingId == item.id
+            Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    Modifier.size(52.dp).clip(androidx.compose.foundation.shape.CircleShape)
+                        .background(Color(0xFF8B7CF6).copy(alpha = if (playing) 0.34f else 0.18f))
+                        .clickable(role = Role.Button, onClickLabel = "Anhören") { play(item) }
+                        .testTag("aussprache_play_${item.id}"),
+                    contentAlignment = Alignment.Center
+                ) {
                     Icon(
                         imageVector = Icons.Rounded.PlayArrow,
-                        contentDescription = if (playingId == item.id) "Läuft: ${item.wordDe}" else "Anhören: ${item.wordDe}",
-                        tint = DaylightColors.Ivory,
-                        modifier = Modifier
-                            .heightIn(min = 48.dp)
-                            .width(48.dp)
-                            .clickable(role = Role.Button) { play(item) }
-                            .padding(10.dp)
-                            .testTag("aussprache_play_${item.id}")
+                        contentDescription = if (playing) "Läuft: ${item.wordDe}" else "Anhören: ${item.wordDe}",
+                        tint = Color(0xFFB4A9FA),
+                        modifier = Modifier.size(28.dp)
                     )
                 }
-                // Source and licence stay printed (attribution), but as one small tertiary line.
-                // The prüfstatus is in the screen-level note unless it differs between items.
-                Text(
-                    text = buildString {
-                        append("Audio: ")
-                        append(item.audioAuthor.ifEmpty { "Wikimedia Commons" })
-                        append(" · ")
-                        append(item.audioLicense)
-                        if (item.isCut) append(" · aus einer Lesung geschnitten, kann Satzmelodie tragen")
-                        if (commonQa == null) {
+                Spacer(Modifier.width(16.dp))
+                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(text = item.wordDe, style = daylightSerif(26.sp), color = DaylightColors.Ivory)
+                    Text(
+                        text = "[${item.ipa.trim('[', ']', '/')}]",
+                        style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium, letterSpacing = 0.5.sp),
+                        color = Color(0xFFB4A9FA),
+                    )
+                    Text(
+                        text = ausspracheFocusLabel(item.focus),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = DaylightColors.Ivory.copy(alpha = 0.7f),
+                    )
+                    // Source and licence stay printed (attribution), as one small tertiary line.
+                    Text(
+                        text = buildString {
+                            append("Audio: ")
+                            append(item.audioAuthor.ifEmpty { "Wikimedia Commons" })
                             append(" · ")
-                            append(item.audioChecked.ifEmpty { "nicht von Menschen angehört" })
-                        }
-                    },
-                    style = MaterialTheme.typography.labelSmall,
-                    color = DaylightColors.Ivory.copy(alpha = 0.65f),
-                )
+                            append(item.audioLicense)
+                            if (item.isCut) append(" · aus einer Lesung geschnitten, kann Satzmelodie tragen")
+                            if (commonQa == null) {
+                                append(" · ")
+                                append(item.audioChecked.ifEmpty { "nicht von Menschen angehört" })
+                            }
+                        },
+                        style = MaterialTheme.typography.labelSmall,
+                        color = DaylightColors.Ivory.copy(alpha = 0.5f),
+                    )
+                }
             }
+            androidx.compose.material3.HorizontalDivider(color = Color.White.copy(alpha = 0.08f))
         }
         if (filtered.size > visibleCount) {
             Text(
