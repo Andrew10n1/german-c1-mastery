@@ -31,7 +31,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.layout
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -50,10 +49,8 @@ import kotlinx.coroutines.flow.first
 import com.example.ui.ds.DaylightColors
 import com.example.ui.ds.DaylightGlass
 import com.example.ui.ds.DaylightSkill
-import com.example.ui.ds.DaylightGrain
 import com.example.ui.ds.DaylightLabel
 import com.example.ui.ds.DaylightPhoto
-import com.example.ui.ds.DaylightPlaces
 import com.example.ui.ds.DaylightSunArc
 import com.example.ui.ds.daylightHero
 import com.example.ui.ds.daylightSerif

@@ -12,8 +12,7 @@ import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
- * Pins Sonare tokens v1 (7 Dec 2026): the token values themselves, and that the older systems alias them
- * where the values were identical (so adopting the tokens could not change a pixel). Contrast of the text
+ * Pins the approved Sonare Nacht colors and checks that legacy systems alias their shared tokens. Contrast of the text
  * tokens is asserted in ThemeContrastTest. Spec: docs/design/sonare-tokens.md.
  */
 @RunWith(SonareRobolectricTestRunner::class)
@@ -22,11 +21,11 @@ class SonareTokensTest {
 
     @Test
     fun colourTokensKeepTheirSpecValues() {
-        assertEquals(Color(0xFF080B18), SonareColor.Canvas)
-        assertEquals(Color(0xFF0F1426), SonareColor.Surface1)
-        assertEquals(Color(0xFF161C33), SonareColor.Surface2)
-        assertEquals(Color(0xFF1D2440), SonareColor.Surface3)
-        assertEquals(Color(0xFF8B7CF6), SonareColor.Accent)
+        assertEquals(Color(0xFF0F1118), SonareColor.Canvas)
+        assertEquals(Color(0xFF171923), SonareColor.Surface1)
+        assertEquals(Color(0xFF21232F), SonareColor.Surface2)
+        assertEquals(Color(0xFF2A2B38), SonareColor.Surface3)
+        assertEquals(Color(0xFFCABDFF), SonareColor.Accent)
         assertEquals(Color(0xFFD2A452), SonareColor.Gold)
         assertEquals(0.08f, SonareColor.Hairline.alpha, 0.01f)
         assertEquals(0.20f, SonareColor.HairlineStrong.alpha, 0.001f)

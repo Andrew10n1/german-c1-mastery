@@ -836,12 +836,12 @@ class ExampleRobolectricTest {
         val palette = appVibePalette()
 
         assertTrue(palette.isDark)
-        assertEquals(Color(0xFF07091C), palette.canvasBg)
-        // Ember replaced Antique Gold as the single accent (3 Dec 2026, owner direction).
-        assertEquals(Color(0xFF9D8CFF), palette.primaryAccent)
+        val nacht = com.example.ui.ds.SonareColor
+        assertEquals(nacht.Canvas, palette.canvasBg)
+        assertEquals(nacht.AccentText, palette.primaryAccent)
         assertEquals(Color(0xFF090B0F), contentColorOnAccent(palette.primaryAccent))
-        assertEquals(Color(0xFFF2F3FF), palette.textPrimary)
-        assertEquals(Color(0xFFF2F3FF), palette.imprintStageText)
+        assertEquals(nacht.TextPrimary, palette.textPrimary)
+        assertEquals(nacht.TextPrimary, palette.imprintStageText)
         assertEquals(VibeVisualStyle.SIGNATURE, palette.visualStyle)
         assertTrue(palette.heroDrawableRes != 0)
     }
