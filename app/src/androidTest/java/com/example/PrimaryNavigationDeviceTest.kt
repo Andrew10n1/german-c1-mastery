@@ -57,6 +57,19 @@ class PrimaryNavigationDeviceTest {
         compose.onNodeWithTag("flashcards_start").performClick()
         await("flashcards_card")
         compose.onNodeWithTag("flashcards_input").assertIsDisplayed()
+        compose.waitForIdle()
+        val automation = InstrumentationRegistry.getInstrumentation().uiAutomation
+        // Semantics reach the new state before the compositor paints it. Wait
+        // for actual accessibility content, then a settled Android frame.
+        compose.waitUntil(10_000) {
+            fun containsLearn(node: android.view.accessibility.AccessibilityNodeInfo?): Boolean {
+                if (node == null) return false
+                if (node.text?.toString() == "Learn word") return true
+                return (0 until node.childCount).any { containsLearn(node.getChild(it)) }
+            }
+            containsLearn(automation.rootInActiveWindow)
+        }
+        android.os.SystemClock.sleep(700)
         capture("vocab-cloze-live-deck")
         compose.onNodeWithTag("vocab_learn").performClick()
         await("flashcards_answer")
