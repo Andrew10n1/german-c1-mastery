@@ -35,11 +35,12 @@ import androidx.compose.ui.unit.sp
 import com.example.ui.ds.ImmersiveButton
 import kotlinx.coroutines.delay
 import com.example.ui.ds.Immersive
+import com.example.ui.ds.sonareGlow
 import com.example.ui.ds.SkillAccent
 
 /**
  * Startup skeleton on the Immersive night stage (4 Dec 2026, worker 4; UNCOMPILED). Same layout as
- * before (header, hero, three rows) so the first real frame does not jump; glass bars breathe on
+ * before (masthead, cover, action, rows) so the first real frame does not jump; glass bars breathe on
  * the deep gradient instead of flat grey. Tag unchanged: startup_skeleton. Drops the palette import.
  */
 @Composable
@@ -66,15 +67,18 @@ fun AppStartupSkeleton(modifier: Modifier = Modifier, onRetry: (() -> Unit)? = n
     }
 
     Column(
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
         modifier = modifier.fillMaxSize()
             .background(Immersive.Base)
-            .padding(22.dp).testTag("startup_skeleton")
+            .sonareGlow(color = com.example.ui.ds.PaletteB.AccentViolet, alpha = 0.22f, centerX = 0.2f, centerY = 0.0f)
+            .padding(horizontal = 22.dp, vertical = 28.dp).testTag("startup_skeleton")
     ) {
-        Bar(0.4f, 14.dp)
-        Bar(0.75f, 32.dp)
-        Bar(1f, 180.dp, radius = 16.dp)
-        repeat(3) { Bar(1f, 64.dp, radius = 24.dp) }
+        // Same silhouette as Heute: masthead, cover with headline, one primary action, then the day's rows.
+        Bar(0.28f, 14.dp)
+        Bar(1f, 300.dp, radius = 24.dp)
+        Bar(0.7f, 28.dp)
+        Bar(1f, 56.dp, radius = 28.dp)
+        repeat(2) { Bar(1f, 64.dp, radius = 20.dp) }
         if (slow && onRetry != null) {
             Text(
                 "Das Laden dauert länger als gewöhnlich.",
