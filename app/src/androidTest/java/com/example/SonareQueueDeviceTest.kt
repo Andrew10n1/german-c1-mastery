@@ -5,6 +5,7 @@ import android.graphics.Bitmap
 import android.provider.MediaStore
 import android.view.Choreographer
 import androidx.activity.ComponentActivity
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -155,7 +156,7 @@ class SonareQueueDeviceTest {
         var reply: String? = null
         compose.setContent {
             GermanC1Theme {
-                Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+                Column(Modifier.fillMaxSize().background(com.example.ui.ds.Immersive.Base).verticalScroll(rememberScrollState())) {
                     com.example.ui.screens.renderVisualSituationBeat(
                         beat, com.example.ui.SituationEvalUiState.Idle,
                         com.example.ui.ds.PaletteB.AccentVioletLight,
@@ -168,6 +169,7 @@ class SonareQueueDeviceTest {
         compose.onNodeWithTag("situation_task").assertIsDisplayed()
         compose.onNodeWithTag("situation_response_input").assertIsDisplayed()
         compose.onNodeWithText(exercise.context).assertDoesNotExist()
+        compose.onNodeWithTag("situation_scene").assertIsDisplayed()
         capture("phase2-speaking")
         compose.onNodeWithTag("situation_help_toggle").performScrollTo().performClick()
         compose.onNodeWithText(exercise.context).performScrollTo().assertIsDisplayed()
