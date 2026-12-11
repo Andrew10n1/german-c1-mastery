@@ -73,7 +73,7 @@ fun VocabularyProductionPractice(
     var error by remember(draftKey) { mutableStateOf<String?>(null) }
     Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("Eigenständig verwenden", style = MaterialTheme.typography.titleMedium, color = palette.textPrimary)
-        Text("Belegter Stand: ${stage.labelDe}. Selbstbewertungen zählen nicht als unabhängiger Verwendungsnachweis.", color = palette.textSecondary)
+        Text("${stage.labelDe} · Deine Selbsteinschätzung ändert diesen Stand nicht.", color = palette.textSecondary)
         if (!independentRecall || targetRevealed) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(selected = !recallMode, onClick = { if (!loading) recallMode = false }, label = { Text("Verwenden") })
             FilterChip(selected = recallMode, onClick = { if (!loading) recallMode = true }, label = { Text("Ohne Vorlage abrufen") })

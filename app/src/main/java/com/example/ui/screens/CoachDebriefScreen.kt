@@ -7,9 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -109,9 +107,7 @@ fun CoachDebriefScreen(
 
     LaunchedEffect(debrief) { current = debrief }
 
-    Column(modifier = modifier.fillMaxSize().background(com.example.ui.ds.Immersive.Base)) {
-    Box(modifier = Modifier.weight(1f)) {
-    com.example.ui.ds.ImmersiveHubFrame(accent = com.example.ui.ds.HubAccent.Coach) {
+    com.example.ui.ds.ImmersiveHubFrame(accent = com.example.ui.ds.HubAccent.Coach, modifier = modifier) {
         com.example.ui.ds.ImmersiveHubHeader(
             kicker = "Dein Coach",
             title = "Rückblick",
@@ -307,30 +303,14 @@ fun CoachDebriefScreen(
             }
             }
 
-    }
-    }
-    // Docked bottom bar: hairline, then the one cream pill.
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(DaylightColors.Charcoal)
-    ) {
-        Column {
-            Box(modifier = Modifier.fillMaxWidth().height(1.dp).background(DaylightColors.Ivory.copy(alpha = 0.12f)))
-            Box(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp).padding(top = 10.dp, bottom = 16.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                DsGlowButton(
-                    text = "Weiter",
-                    onClick = onClose,
-                    mood = DsMood.PRIMARY,
-                    testTag = "debrief_continue",
-                    modifier = Modifier.widthIn(max = 620.dp).fillMaxWidth()
-                )
-            }
-        }
-    }
+        // Keep Continue in the same scroll as feedback so no action sits under a bar.
+        DsGlowButton(
+            text = "Weiter",
+            onClick = onClose,
+            mood = DsMood.PRIMARY,
+            testTag = "debrief_continue",
+            modifier = Modifier.fillMaxWidth()
+        )
     }
 }
 

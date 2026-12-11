@@ -15,6 +15,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -134,6 +135,29 @@ class SonareQueueDeviceTest {
         compose.onNodeWithText("4.559 im Vorrat. 3 Karten im heutigen Plan.").performScrollTo().assertExists()
         assertEquals(1, compose.onAllNodesWithText(summary).fetchSemanticsNodes().size)
         capture("heute-reasons")
+    }
+
+    @Test fun debriefFeedbackAndContinueCanBothScrollIntoView() {
+        var continued = false
+        compose.setContent {
+            GermanC1Theme {
+                com.example.ui.screens.CoachDebriefScreen(
+                    debrief = com.example.domain.engine.CoachDebrief(
+                        sessionTitleDe = "Mein Lernrückblick", durationMinutes = 15,
+                        feedback = com.example.domain.engine.CoachFeedback("Gut erklärt.", null, "Klar aufgebaut.", null, null, "Morgen weiterüben."),
+                        plan = listOf(com.example.domain.engine.CoachPlanItem(com.example.domain.engine.CoachPlanKind.MORE_SPEAKING, "Mehr sprechen", "Begründe deine Entscheidung.")),
+                        assessedSkills = emptyList(), nextSessionSummaryDe = "Ein Plan für morgen."
+                    ),
+                    onAccept = {}, onAdjust = {}, onDisagree = {}, onClose = { continued = true }
+                )
+            }
+        }
+        compose.onNodeWithTag("debrief_continue").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("debrief_feedback").performScrollTo().assertIsDisplayed().performClick()
+        compose.onNodeWithText("Feedback senden").performScrollTo().assertIsDisplayed()
+        capture("debrief-feedback")
+        compose.onNodeWithTag("debrief_continue").performScrollTo().assertIsDisplayed().performClick()
+        compose.runOnIdle { assertTrue(continued) }
     }
 
     @Test fun retentionCanBeChangedOnAndroid() {
