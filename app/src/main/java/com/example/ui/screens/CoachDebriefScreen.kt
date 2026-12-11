@@ -344,7 +344,7 @@ private fun ScoreRing(fraction: Float, centerText: String, caption: String) {
     val shown = rememberSonareFill(fraction, delayMs = 250, durationMs = 1000)
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier.sonareGlow(color = com.example.ui.ds.SonareColor.Accent, alpha = 0.30f, centerX = 0.5f, centerY = 0.30f, radiusFraction = 0.8f)
+        modifier = Modifier.sonareGlow(color = com.example.ui.ds.SonareColor.Accent, alpha = 0.30f, centerX = 0.5f, centerY = 0.30f, radiusFraction = 0.5f)
     ) {
         Text(centerText, style = com.example.ui.ds.daylightSerif(56.sp), color = DaylightColors.Ivory)
         Text(
