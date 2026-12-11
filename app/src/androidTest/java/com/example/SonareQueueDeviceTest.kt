@@ -74,6 +74,7 @@ class SonareQueueDeviceTest {
         assertTrue("Android did not render two frames for $name", frames.await(3, TimeUnit.SECONDS))
         instrumentation.waitForIdleSync()
         instrumentation.uiAutomation.waitForIdle(250, 3_000)
+        android.os.SystemClock.sleep(500)
         val bitmap = requireNotNull(instrumentation.uiAutomation.takeScreenshot())
         // connectedDebugAndroidTest may uninstall both APKs before adb can collect private files.
         // These synthetic fixture screenshots go into the disposable emulator's Downloads.

@@ -4,7 +4,11 @@ import android.content.ContentValues
 import android.content.Intent
 import android.graphics.Bitmap
 import android.provider.MediaStore
+import android.view.Choreographer
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -31,7 +35,16 @@ class PrimaryNavigationDeviceTest {
     private fun capture(name: String) {
         compose.waitForIdle()
         val instrumentation = InstrumentationRegistry.getInstrumentation()
+        // Semantics can lead the visible buffer while the navigation animation finishes.
+        val frames = CountDownLatch(1)
+        instrumentation.runOnMainSync {
+            val choreographer = Choreographer.getInstance()
+            choreographer.postFrameCallback { choreographer.postFrameCallback { frames.countDown() } }
+        }
+        assertTrue("No rendered frame for $name", frames.await(3, TimeUnit.SECONDS))
+        instrumentation.waitForIdleSync()
         instrumentation.uiAutomation.waitForIdle(250, 3_000)
+        android.os.SystemClock.sleep(500)
         val image = requireNotNull(instrumentation.uiAutomation.takeScreenshot())
         val resolver = instrumentation.targetContext.contentResolver
         val uri = requireNotNull(resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, ContentValues().apply {
@@ -106,6 +119,7 @@ class PrimaryNavigationDeviceTest {
             putExtra(Intent.EXTRA_TEXT, "Ein Testsatz für die Navigation.")
         })
         await("meine_quellen_input")
+        compose.onNodeWithTag("meine_quellen_input").assertTextContains("Ein Testsatz für die Navigation.")
         capture("shared-text")
         compose.onNodeWithTag("nav_explore").assertIsSelected()
         back()
@@ -144,8 +158,8 @@ class PrimaryNavigationDeviceTest {
         openShelf(1, "Originaltexte", "lesetexte", "original-texts")
         openShelf(2, "Meine Quellen", "meine_quellen_input", "my-sources")
         tab(3, "PODCASTS")
-        openShelf(0, "Podcast-Mediathek", "podcasts", "podcasts")
-        openShelf(1, "Hörbuch", "hoerbuch", "audiobooks")
+        openShelf(0, "Podcast-Mediathek", "podcasts_list", "podcasts")
+        openShelf(1, "Hörbuch", "hoerbuch_list", "audiobooks")
         compose.onNodeWithTag("explore_tab_PODCASTS").assertIsSelected()
     }
 
