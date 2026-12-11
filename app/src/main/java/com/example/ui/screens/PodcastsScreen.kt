@@ -470,25 +470,22 @@ private fun EpisodeCard(entry: PodcastCatalogueEntry, onClick: () -> Unit) {
             .clip(shape)
             .background(SbeColors.Surface1)
             .border(1.dp, SbeColors.Hairline, shape)
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+            .padding(horizontal = 14.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
         Text(
             text = entry.title,
-            style = com.example.ui.ds.daylightSerif(22.sp),
+            style = com.example.ui.ds.daylightSerif(21.sp),
             color = SbeColors.TextPrimary,
             maxLines = 3,
             overflow = TextOverflow.Ellipsis
         )
         val meta = podcastMetaLine(entry)
-        if (meta.isNotEmpty()) PodBody(meta, color = SbeColors.TextSecondary, size = 13.sp)
-        entry.topicDe?.let { PodBody(it, color = SbeColors.TextSecondary, size = 14.sp) }
+        if (meta.isNotEmpty()) PodBody(meta, color = SbeColors.TextSecondary, size = 13.sp, maxLines = 2)
+        entry.topicDe?.let { PodBody(it, color = SbeColors.TextSecondary, size = 14.sp, maxLines = 2) }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             PodChip(chips.transcript, strong = false, tag = "podcast_transcript_${entry.id}")
             chips.access?.let { PodChip(it, strong = false, tag = "podcast_access_${entry.id}") }
-        }
-        if (entry.levelNoteDe.isNotBlank()) {
-            PodBody("Schwierigkeit (modellgeschätzt): ${entry.levelNoteDe}", color = SbeColors.TextSecondary, size = 13.sp)
         }
         entry.warningDe?.let { WarningNote(it, tag = "podcast_warning_${entry.id}") }
     }
@@ -513,6 +510,7 @@ private fun PodcastDetail(
     val show = catalogue.show(entry.showId)
     val uri = LocalUriHandler.current
     val chips = podcastChips(entry)
+    var showDetails by rememberSaveable(entry.id) { mutableStateOf(false) }
     val episode = remember(entry.id) { entry.toEpisodeItem(show?.title ?: entry.publisher) }
     Box(modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
         Column(
@@ -521,7 +519,7 @@ private fun PodcastDetail(
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 20.dp)
-                .padding(top = 8.dp, bottom = 120.dp)
+                .padding(top = 8.dp, bottom = 28.dp)
                 .testTag("podcast_detail_${entry.id}"),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
@@ -546,9 +544,6 @@ private fun PodcastDetail(
             }
 
             entry.warningDe?.let { WarningNote(it, tag = "podcast_detail_warning") }
-            if (entry.levelNoteDe.isNotBlank()) {
-                PodBody("Schwierigkeit (modellgeschätzt): ${entry.levelNoteDe}", color = SbeColors.TextSecondary)
-            }
 
             if (episode != null) {
                 val download = rememberPodcastDownload(episode)
@@ -596,6 +591,12 @@ private fun PodcastDetail(
                 LinkOnlyCard(entry, onOpenPage = { uri.openSafely(entry.pageUrl) })
             }
 
+            if (entry.levelNoteDe.isNotBlank()) {
+                AppButton(text = if (showDetails) "Einschätzung ausblenden" else "Einschätzung zum Niveau",
+                    onClick = { showDetails = !showDetails }, style = AppButtonStyle.Tertiary, fullWidth = false,
+                    tag = "podcast_level_toggle")
+                if (showDetails) PodBody("Geschätzt: ${entry.levelNoteDe}", color = SbeColors.TextSecondary, tag = "podcast_level_detail")
+            }
             AttributionCard(entry, onOpenPage = { uri.openSafely(entry.pageUrl) })
         }
     }
@@ -913,7 +914,8 @@ private fun PodBody(
     modifier: Modifier = Modifier,
     color: Color = SbeColors.TextSecondary,
     size: androidx.compose.ui.unit.TextUnit = 15.sp,
-    tag: String? = null
+    tag: String? = null,
+    maxLines: Int = Int.MAX_VALUE
 ) {
     Text(
         text = text,
@@ -924,6 +926,8 @@ private fun PodBody(
             fontWeight = FontWeight.Normal
         ),
         color = color,
+        maxLines = maxLines,
+        overflow = if (maxLines == Int.MAX_VALUE) TextOverflow.Clip else TextOverflow.Ellipsis,
         modifier = if (tag != null) modifier.testTag(tag) else modifier
     )
 }
