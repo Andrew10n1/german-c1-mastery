@@ -24,6 +24,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.example.audio.PublishedTranscriptCue
@@ -139,6 +140,41 @@ class SonareQueueDeviceTest {
         compose.onNodeWithText("4.559 im Vorrat. 3 Karten im heutigen Plan.").performScrollTo().assertExists()
         assertEquals(1, compose.onAllNodesWithText(summary).fetchSemanticsNodes().size)
         capture("heute-reasons")
+    }
+
+    @Test fun speakingExerciseShowsTheTaskAndResponseBeforeHelp() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val exercise = com.example.data.curriculum.C1CurriculumRepository.getInstance(context).getAllExercises()
+            .first { it.speakingTask.length in 30..160 && it.context.isNotBlank() }
+        val beat = com.example.domain.engine.DailySessionBeat(
+            id = "phase2-speaking", sectorNumber = 1,
+            beatType = com.example.domain.engine.DailyBeatType.SPONTANEOUS_SPEAKING,
+            title = exercise.title, controllerReason = "", estimatedMinutes = 5,
+            targetPillar = exercise.mappedPillar, personalizedExercise = exercise
+        )
+        var reply: String? = null
+        compose.setContent {
+            GermanC1Theme {
+                Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+                    com.example.ui.screens.renderVisualSituationBeat(
+                        beat, com.example.ui.SituationEvalUiState.Idle,
+                        com.example.ui.ds.PaletteB.AccentVioletLight,
+                        onEvaluate = { _, _, _, answer, _ -> reply = answer },
+                        onReset = {}, onComplete = {}
+                    )
+                }
+            }
+        }
+        compose.onNodeWithTag("situation_task").assertIsDisplayed()
+        compose.onNodeWithTag("situation_response_input").assertIsDisplayed()
+        compose.onNodeWithText(exercise.context).assertDoesNotExist()
+        capture("phase2-speaking")
+        compose.onNodeWithTag("situation_help_toggle").performScrollTo().performClick()
+        compose.onNodeWithText(exercise.context).performScrollTo().assertIsDisplayed()
+        val answer = "Ich würde gern begründen, warum diese Entscheidung aus meiner Sicht sinnvoll ist."
+        compose.onNodeWithTag("situation_response_input").performScrollTo().performTextInput(answer)
+        compose.onNodeWithTag("situation_assess_btn").performScrollTo().performClick()
+        compose.runOnIdle { assertEquals(answer, reply) }
     }
 
     @Test fun debriefFeedbackAndContinueCanBothScrollIntoView() {
