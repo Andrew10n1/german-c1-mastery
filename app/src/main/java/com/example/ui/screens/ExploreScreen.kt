@@ -220,6 +220,7 @@ fun ExploreScreen(
     var filterSheetOpen by rememberSaveable { mutableStateOf(false) }
     // "Für mich passend" (8 Dec 2026): optional, off by default, reversible. Needs calibration and cached-text level estimates.
     var fitSort by rememberSaveable { mutableStateOf(false) }
+    var showExcerpts by rememberSaveable(selectedTab) { mutableStateOf(false) }
     val calibration = LocalLevelCalibration.current
     val levelEstimates = LocalExploreLevels.current
     val comfortBand = remember(calibration) { com.example.domain.engine.LevelCalibration.comfortBand(calibration) }
@@ -482,31 +483,9 @@ fun ExploreScreen(
                 }
             }
 
-            // Expressions from the content: real German sentences taken verbatim
-            // from the visible resources' own authored text (session use, role,
-            // summary), each shown in its sentence with its source — evidence
-            // of the language, not a vocabulary list.
             val expressionEntries = resources.mapNotNull { resource ->
                 expressionSentenceFor(resource)?.let { sentence -> resource to sentence }
             }.take(3)
-            if (expressionEntries.isNotEmpty()) {
-                // (Experience direction §02, 29 Nov 2026.) No intro line:
-                // each entry names its source, and the row opens it — the
-                // explanation was prose the magazine does not need.
-                item {
-                    DsSectionHeader(title = "Aus dem Inhalt")
-                }
-                expressionEntries.forEach { (resource, sentence) ->
-                    item {
-                        ExpressionEntry(
-                            resource = resource,
-                            sentence = sentence,
-                            palette = palette,
-                            onOpen = { openResource(resource) }
-                        )
-                    }
-                }
-            }
 
             // Topic-based stream (29 Nov 2026, redesign directive §3.2): one
             // editorial story list (National Geographic dated-list treatment),
@@ -570,6 +549,19 @@ fun ExploreScreen(
                 item { DsSectionHeader(title = "Alle Inhalte") }
                 remainingStream.forEach { resource ->
                     item { indexCard(resource) }
+                }
+            }
+
+            if (expressionEntries.isNotEmpty()) {
+                item(key = "excerpts_toggle") {
+                    com.example.ui.ds.AppButton(if (showExcerpts) "Ausblicke ausblenden" else "Ausblicke aus den Quellen",
+                        { showExcerpts = !showExcerpts }, style = com.example.ui.ds.AppButtonStyle.Tertiary,
+                        fullWidth = false, tag = "explore_excerpts_toggle")
+                }
+                if (showExcerpts) expressionEntries.forEach { (resource, sentence) ->
+                    item(key = "excerpt_${resource.id}") {
+                        ExpressionEntry(resource = resource, sentence = sentence, palette = palette, onOpen = { openResource(resource) })
+                    }
                 }
             }
 
