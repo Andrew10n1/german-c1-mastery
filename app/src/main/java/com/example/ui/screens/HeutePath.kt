@@ -35,8 +35,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.domain.engine.DailySessionBeat
 import com.example.domain.engine.SessionLength
-import com.example.ui.ds.DsCard
-import com.example.ui.ds.DsSpace
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.accentFor
 import com.example.ui.ds.PaletteB
@@ -112,7 +110,12 @@ internal fun HeutePathCard(
 ) {
     val palette = LocalVibePalette.current
     var showStreakRules by rememberSaveable { mutableStateOf(false) }
-    DsCard(modifier = modifier.testTag("heute_path_card"), contentPadding = DsSpace.md) {
+    // Open editorial block, not a boxed card: one hairline above it, no nested surface (design direction: no nested cards).
+    Column(
+        modifier = modifier.fillMaxWidth().testTag("heute_path_card"),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        HorizontalDivider(color = palette.textSecondary.copy(alpha = 0.18f))
         SbeKicker("Dein Weg heute")
         SbeTitle(path.headline.substringAfter(": ").substringBefore(", ca. "),
             size = 30.sp, modifier = Modifier.testTag("heute_path_headline"))
@@ -163,7 +166,6 @@ internal fun HeutePathCard(
                 modifier = Modifier.testTag("heute_length_note")
             )
         }
-        HorizontalDivider(color = palette.textSecondary.copy(alpha = 0.18f))
         com.example.ui.ds.ImmersiveButton(
             text = if (showStreakRules) "Serienregeln ausblenden" else (streakLine ?: "So zählt deine Serie"),
             onClick = { showStreakRules = !showStreakRules },
