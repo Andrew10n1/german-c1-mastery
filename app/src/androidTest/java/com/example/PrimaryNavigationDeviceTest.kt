@@ -14,7 +14,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performTextInput
-import androidx.compose.ui.test.SemanticsProperties
+import androidx.compose.ui.semantics.SemanticsProperties
 import com.example.data.local.AppDatabase
 import com.example.domain.vocabulary.FlashcardStore
 import kotlinx.coroutines.runBlocking
