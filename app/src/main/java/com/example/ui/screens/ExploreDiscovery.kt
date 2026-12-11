@@ -278,6 +278,14 @@ internal fun ExploreTabRow(
                     ExploreTabItem(tab = tab, selected = tab == selected, onClick = { onSelect(tab) })
                 }
             }
+            // Left edge fade: the row has scrolled to keep the selected tab in view, so earlier tabs wait to the left.
+            if (listState.canScrollBackward) {
+                Box(
+                    Modifier.align(Alignment.CenterStart).width(36.dp).height(48.dp).background(
+                        Brush.horizontalGradient(listOf(SbeColors.Canvas, SbeColors.Canvas.copy(alpha = 0f)))
+                    )
+                )
+            }
             // Edge fade: tells the reader that more tabs wait to the right.
             if (listState.canScrollForward) {
                 Box(

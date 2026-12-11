@@ -788,7 +788,9 @@ private fun VideoStage(
                 playheadMs = playheadMs,
                 playing = playing,
                 title = title,
-                sourceLine = posterCredit ?: posterHero?.credit,
+                // 11 Dec 2026: the poster carries its own credit while it is the frame, so the
+                // overlay credit shows only once playback has taken over (no doubled "Foto:" line).
+                sourceLine = if (playing) posterCredit ?: posterHero?.credit else null,
                 onSeek = onSeek,
                 onTogglePlay = onTogglePlay,
                 onCycleSpeed = onCycleSpeed,
