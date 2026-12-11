@@ -262,6 +262,7 @@ internal fun renderVisualProductionBeat(
                     draftScope.launch { runCatching { DraftPrefs.writeDraft(draftsStore, key, text) } }
                 },
                 modifier = Modifier.fillMaxWidth().height(220.dp),
+                placeholder = { Text("Schreibe hier deinen Text …", color = Color.White.copy(alpha = 0.45f)) },
                 // 28 Nov 2026 (worker A): the field's default container is
                 // transparent, so text sat bare over the stage
                 // backdrop. An opaque cardSurface container puts them on

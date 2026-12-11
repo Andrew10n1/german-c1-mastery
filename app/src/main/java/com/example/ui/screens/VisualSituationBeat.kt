@@ -77,18 +77,13 @@ internal fun renderVisualSituationBeat(
                     if (med.targetRegister != "neutral") {
                         Text("REGISTER: " + med.targetRegister, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
                     }
+                    // Addressee and pitfalls are already in the funnel card above; only the full source text is not.
+                    Text("QUELLTEXT", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
                     Text(med.sourceMaterial, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
-                    Text("Adressat: " + med.recipientContext, style = MaterialTheme.typography.labelMedium, color = palette.textSecondary)
-                    if (med.criticalPitfallsToAvoid.isNotEmpty()) {
-                        Text("Typische Fallstricke:", style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
-                        med.criticalPitfallsToAvoid.forEach { pit ->
-                            Text("· " + pit, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
-                        }
-                    }
-                    BeatGhost(
-                        text = if (showModel) "Muster ausblenden" else "Musterreformulierung ansehen",
-                        onClick = { showModel = !showModel },
-                        background = palette.elevatedSurface
+                    com.example.ui.ds.AppButton(
+                        if (showModel) "Muster ausblenden" else "Musterreformulierung ansehen",
+                        { showModel = !showModel },
+                        style = com.example.ui.ds.AppButtonStyle.Tertiary
                     )
                     if (showModel) {
                         Text(med.targetReformulationModel, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
