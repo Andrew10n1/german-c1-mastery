@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -187,7 +189,9 @@ fun HoerenUebungScreen(
                             }
                             Spacer(Modifier.height(12.dp))
                             // Reuses the in-app report path (Profil > KI-Inhalte melden); stored on the device, no backend.
-                            ImmersiveButton("Frage melden", { reportOpen = true }, "hoeren_uebung_report", primary = false, accent = ac)
+                            // Quiet text action (11 Dec 2026): reporting must not compete with Nochmal/Weiter.
+                            Text("Frage melden", style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 14.sp), color = Color.White.copy(alpha = 0.6f), textAlign = TextAlign.Center,
+                                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(role = androidx.compose.ui.semantics.Role.Button) { reportOpen = true }.padding(vertical = 14.dp).testTag("hoeren_uebung_report"))
                             Spacer(Modifier.height(16.dp))
                         }
                         else -> {

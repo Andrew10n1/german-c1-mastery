@@ -315,7 +315,7 @@ fun FullBleedSceneView(
                 modifier = Modifier.fillMaxSize()
             )
         } else {
-            Box(modifier = Modifier.fillMaxSize().background(palette.cardSurface))
+            StoryAurora()
         }
         Box(
             modifier = Modifier
@@ -643,4 +643,21 @@ fun BranchSceneContent(
             )
         }
     }
+}
+
+/** Calm violet stage for scenes without art: a soft glow high in the frame instead of a flat slab (11 Dec 2026). */
+@Composable
+internal fun StoryAurora(modifier: Modifier = Modifier) {
+    val palette = LocalVibePalette.current
+    Box(
+        modifier.fillMaxSize().background(
+            Brush.radialGradient(
+                0f to com.example.ui.ds.PaletteB.AccentVioletLight.copy(alpha = 0.30f),
+                0.55f to palette.cardSurface,
+                1f to palette.canvasBg,
+                center = androidx.compose.ui.geometry.Offset(540f, 520f),
+                radius = 1400f
+            )
+        )
+    )
 }

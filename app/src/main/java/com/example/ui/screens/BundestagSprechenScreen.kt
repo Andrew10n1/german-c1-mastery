@@ -10,6 +10,11 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import com.example.ui.ds.ExamInfoRow
@@ -55,25 +60,28 @@ fun BundestagSprechenScreen(
             }
             return@LaneHDaylightScreen
         }
-        DaylightCard {
+        // 11 Dec 2026: the speech is the stage, set large on the bare canvas; the instruction is a quiet line under it.
+        androidx.compose.foundation.layout.Column(
+            verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(16.dp),
+            modifier = Modifier.padding(top = 8.dp)
+        ) {
             Text(
-                text = "${p.speaker} (${p.party})",
-                style = MaterialTheme.typography.labelSmall,
-                color = DaylightColors.Cream.copy(alpha = 0.85f),
+                text = "${p.speaker} (${p.party})".uppercase(),
+                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold, letterSpacing = 1.sp),
+                color = Color(0xFFB4A9FA),
                 modifier = Modifier.testTag("bundestag-speaker"),
             )
             Text(
-                text = p.promptTextDe,
-                style = MaterialTheme.typography.bodyLarge,
+                text = "\u201E${p.promptTextDe}\u201C",
+                style = com.example.ui.ds.daylightSerif(26.sp, lineHeightEm = 1.35f),
                 color = DaylightColors.Ivory,
                 modifier = Modifier.fillMaxWidth().testTag("bundestag-text"),
             )
-        }
-        DaylightCard {
+            androidx.compose.material3.HorizontalDivider(color = Color.White.copy(alpha = 0.12f))
             Text(
                 text = p.instructionDe,
-                style = MaterialTheme.typography.titleMedium,
-                color = DaylightColors.Ivory,
+                style = MaterialTheme.typography.bodyLarge,
+                color = DaylightColors.Ivory.copy(alpha = 0.78f),
                 modifier = Modifier.testTag("bundestag-instruction"),
             )
         }

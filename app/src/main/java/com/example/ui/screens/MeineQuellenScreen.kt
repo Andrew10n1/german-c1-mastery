@@ -192,7 +192,7 @@ internal fun MeineQuellenScreen(
                             Text("Dein Text,\ndeine Übungen", style = daylightSerif(36.sp, lineHeightEm = 1.05f), color = Color.White, modifier = Modifier.testTag("meine_quellen_head"))
                             Spacer(Modifier.height(8.dp))
                             Text(
-                                "Füge einen https-Link oder deutschen Text ein. Du liest ihn hier, tippst Wörter an und bekommst Übungen aus deinen eigenen Sätzen, regelbasiert, ohne KI. Text und Seiten bleiben auf diesem Gerät; bei einem Link ruft Sonare nur diese eine Adresse ab.",
+                                "Füge einen https-Link oder deutschen Text ein. Du liest ihn hier, tippst Wörter an und bekommst Übungen aus deinen eigenen Sätzen, regelbasiert, ohne KI.",
                                 style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 15.sp, lineHeight = 22.sp),
                                 color = Color.White.copy(alpha = 0.72f), modifier = Modifier.testTag("meine_quellen_intro")
                             )
@@ -216,14 +216,25 @@ internal fun MeineQuellenScreen(
                                 Text(it, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 14.sp, lineHeight = 20.sp), color = Color(0xFFFFB4A8), modifier = Modifier.testTag("meine_quellen_message"))
                             }
                             Spacer(Modifier.height(10.dp))
+                            // Privacy stays on screen, as a quiet line under the action instead of inside the intro.
+                            Text(
+                                "Text und Seiten bleiben auf diesem Gerät; bei einem Link ruft Sonare nur diese eine Adresse ab.",
+                                style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 13.sp, lineHeight = 18.sp),
+                                color = Color.White.copy(alpha = 0.5f), modifier = Modifier.testTag("meine_quellen_privacy")
+                            )
                         }
                         if (list.isEmpty()) {
                             item {
-                                Text(
-                                    "Noch keine eigenen Quellen. Füge oben einen Link oder Text ein.",
-                                    style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 15.sp),
-                                    color = Color.White.copy(alpha = 0.6f), modifier = Modifier.testTag("meine_quellen_empty")
-                                )
+                                Column(Modifier.fillMaxWidth().padding(top = 28.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                                    com.example.ui.ds.SkillScene(com.example.ui.ds.SceneKind.Lesen, ac, Modifier.fillMaxWidth().height(88.dp))
+                                    Spacer(Modifier.height(12.dp))
+                                    Text(
+                                        "Noch keine eigenen Quellen. Füge oben einen Link oder Text ein.",
+                                        style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 15.sp),
+                                        color = Color.White.copy(alpha = 0.6f), textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                                        modifier = Modifier.testTag("meine_quellen_empty")
+                                    )
+                                }
                             }
                         }
                         items(list, key = { it.id }) { s ->
