@@ -90,3 +90,24 @@ fun Modifier.sonareHeroWash(): Modifier =
         )
         .sonareGlow(color = SonareColor.AccentDeep, alpha = 0.40f, centerX = 0.15f, centerY = 0.0f)
 
+
+/**
+ * Breathing glow: like [sonareGlow], but [alphaProvider] is read at draw time, so animating it redraws
+ * only this layer and never recomposes the screen. Drive it with a guarded infinite transition.
+ */
+fun Modifier.sonareGlowLive(
+    alphaProvider: () -> Float,
+    color: Color = SonareColor.Accent,
+    centerX: Float = 0.5f,
+    centerY: Float = 0.0f,
+    radiusFraction: Float = 0.9f
+): Modifier = drawBehind {
+    val r = maxOf(size.width, size.height) * radiusFraction
+    drawRect(
+        brush = Brush.radialGradient(
+            colors = listOf(color.copy(alpha = alphaProvider().coerceIn(0f, 1f)), Color.Transparent),
+            center = Offset(size.width * centerX, size.height * centerY),
+            radius = r
+        )
+    )
+}

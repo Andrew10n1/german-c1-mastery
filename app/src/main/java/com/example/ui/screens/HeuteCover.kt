@@ -57,7 +57,9 @@ import com.example.ui.ds.DaylightPlaces
 import com.example.ui.ds.DaylightSunArc
 import com.example.ui.ds.daylightHero
 import com.example.ui.ds.daylightSerif
-import com.example.ui.ds.sonareGlow
+import com.example.ui.ds.sonareGlowLive
+import com.example.ui.theme.guardedAnimateFloat
+import androidx.compose.ui.graphics.graphicsLayer
 
 /**
  * Heute cover, "Tageslicht" redesign (2 Dec 2026, Instinct; UNCOMPILED, not emulator-verified).
@@ -125,15 +127,35 @@ internal fun HeuteCover(
     } else {
         "Schritt ${nextIndex + 1} von 4 · ${nextSkill.labelDe}"
     }
+    // Premium redesign (11 Dec 2026): the cover is alive. The photograph drifts slowly (Ken Burns) and the
+    // violet horizon glow breathes. Both are read at draw time, so they never recompose the screen.
+    val atmosphere = androidx.compose.animation.core.rememberInfiniteTransition(label = "heuteAtmosphere")
+    val drift = atmosphere.guardedAnimateFloat(
+        initialValue = 0f, targetValue = 1f,
+        animationSpec = androidx.compose.animation.core.infiniteRepeatable(
+            animation = androidx.compose.animation.core.tween(28_000, easing = androidx.compose.animation.core.LinearEasing),
+            repeatMode = androidx.compose.animation.core.RepeatMode.Reverse
+        ),
+        label = "heuteDrift"
+    )
+    val breathe = atmosphere.guardedAnimateFloat(
+        initialValue = 0f, targetValue = 1f,
+        animationSpec = androidx.compose.animation.core.infiniteRepeatable(
+            animation = androidx.compose.animation.core.tween(6_500, easing = androidx.compose.animation.core.FastOutSlowInEasing),
+            repeatMode = androidx.compose.animation.core.RepeatMode.Reverse
+        ),
+        label = "heuteBreathe"
+    )
     Box(
         modifier = modifier
             .bleedWidth(18.dp)
             .heightIn(min = coverHeight)
             .background(com.example.ui.ds.PaletteB.BgBase)
             // Premium redesign slice 2: a soft violet aurora behind the skyline gives the cover depth.
-            .sonareGlow(
+            .sonareGlowLive(
+                alphaProvider = { 0.22f + 0.16f * breathe.value },
                 color = com.example.ui.ds.SonareColor.Accent,
-                alpha = 0.30f, centerX = 0.5f, centerY = 0.62f, radiusFraction = 0.9f
+                centerX = 0.5f, centerY = 0.62f, radiusFraction = 0.95f
             )
     ) {
         // Lane J (3 Dec 2026 Berlin, Instinct): the hero scene is drawn, not a photo.
@@ -228,7 +250,12 @@ internal fun HeuteCover(
                 0.85f to com.example.ui.ds.PaletteB.BgBase,
                 1f to com.example.ui.ds.PaletteB.BgBase
             ),
-            modifier = Modifier.matchParentSize()
+            modifier = Modifier.matchParentSize().graphicsLayer {
+                val sc = 1.06f + 0.07f * drift.value
+                scaleX = sc
+                scaleY = sc
+                translationX = -size.width * 0.02f * drift.value
+            }
         )
         // Top controls (7 Dec 2026, UX slice B2): dateline left; a visible "Fortschritt" pill (replaces the
         // clock text that was the only, hidden way in) and a Profil button, so Profil is reachable from Heute.
