@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.sizeIn
@@ -92,9 +93,11 @@ internal fun ExploreFeedCard(
     val shape = RoundedCornerShape(16.dp)
     var menuOpen by remember { mutableStateOf(false) }
     val formatName = feedCardFormatLabel(resource.format)
+    var photoFailed by remember(resource.imageUrl) { mutableStateOf(false) }
+    val hasPhoto = !resource.imageUrl.isNullOrBlank() && !photoFailed
     Box(
         modifier = modifier
-            .height(height)
+            .then(if (hasPhoto) Modifier.heightIn(min = height) else Modifier.heightIn(min = 120.dp))
             .sbeEnter(enterIndex ?: 0, enabled = enterIndex != null)
             .testTag("explore_card_${resource.id}")
             .clip(shape)
@@ -113,8 +116,9 @@ internal fun ExploreFeedCard(
             // (publisher image missing, loading or failed), ITS credit renders on the card.
             // Previously the hero displayed uncredited and the long-press menu still named
             // the failed publisher photo — wrong attribution both ways.
-            fallbackCredit = null, // drawn glow cover instead of stock hero (3 Dec 2026, Instinct)
-            modifier = Modifier.fillMaxSize()
+            fallbackCredit = null,
+            onFailure = { photoFailed = true },
+            modifier = Modifier.matchParentSize()
         ) {
             when {
                 resource.format == GermanResourceFormat.PODCAST -> PodcastField(resource, Modifier.fillMaxSize())
@@ -124,7 +128,7 @@ internal fun ExploreFeedCard(
         // Legibility scrim: the photo stays clear in the upper third, then darkens to a solid
         // navy under the text block (contrast of the 12sp meta line holds on any photograph).
         Box(
-            modifier = Modifier.fillMaxSize().background(
+            modifier = Modifier.matchParentSize().background(
                 Brush.verticalGradient(
                     0f to Color.Transparent,
                     0.30f to SbeColors.Canvas.copy(alpha = 0.30f),
@@ -147,7 +151,7 @@ internal fun ExploreFeedCard(
             modifier = Modifier
                 .align(Alignment.BottomStart)
                 .fillMaxWidth()
-                .padding(start = 16.dp, end = 16.dp, bottom = 14.dp)
+                .padding(start = 16.dp, top = 53.dp, end = 16.dp, bottom = 14.dp)
         ) {
             val summary = resource.summaryDe.trim()
             Text(
@@ -165,7 +169,7 @@ internal fun ExploreFeedCard(
                 maxLines = if (summary.isEmpty()) 3 else 2,
                 overflow = TextOverflow.Ellipsis
             )
-            if (summary.isNotEmpty()) {
+            if (summary.isNotEmpty() && summaryLines > 1) {
                 Spacer(Modifier.height(4.dp))
                 Text(
                     text = summary,
@@ -191,17 +195,7 @@ internal fun ExploreFeedCard(
                     modifier = Modifier.testTag("explore_card_level_${resource.id}")
                 )
             }
-            val trust = feedCardTrust(resource)
-            if (trust.isNotBlank()) {
-                Spacer(Modifier.height(6.dp))
-                Text(
-                    text = trust,
-                    style = DaylightLabel,
-                    color = SbeColors.TextTertiary,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
+
         }
         // Save / complete live behind a long-press (no buttons on the card, per mockup).
         if (menuOpen) {
@@ -223,6 +217,8 @@ internal fun ExploreFeedCard(
                             tag = "explore_card_complete_${resource.id}"
                         )
                     }
+                    val trust = feedCardTrust(resource)
+                    if (trust.isNotBlank()) Text(trust, style = DaylightLabel, color = SbeColors.TextSecondary)
                     val credit = resource.imageCreditDe
                     // 3 Dec 2026 (Instinct, lane I): the menu credits the photo actually on show.
                     if (!credit.isNullOrBlank()) {
@@ -311,6 +307,7 @@ private fun FeedCardPhoto(
     resource: GermanLearningResource,
     modifier: Modifier = Modifier,
     fallbackCredit: String? = null,
+    onFailure: () -> Unit = {},
     fallback: @Composable () -> Unit
 ) {
     val imageUrl = resource.imageUrl
@@ -352,7 +349,7 @@ private fun FeedCardPhoto(
                     imageFailed = true
                 }
             },
-            onError = { imageFailed = true }
+            onError = { imageFailed = true; onFailure() }
         )
         if (!imageLoaded) FeedCardFallbackCredit(fallbackCredit)
     }
