@@ -417,7 +417,7 @@ fun FloatingDockNavigationBar(
                     Brush.horizontalGradient(
                         listOf(
                             Color.Transparent,
-                            com.example.ui.ds.PaletteB.AccentViolet.copy(alpha = 0.40f),
+                            com.example.ui.ds.PaletteB.AccentVioletLight.copy(alpha = 0.65f),
                             Color.Transparent
                         )
                     )
@@ -509,7 +509,13 @@ private fun RowScope.DockItem(
                     .size(46.dp, 30.dp)
                     .clip(RoundedCornerShape(15.dp))
                     .background(
-                        com.example.ui.ds.PaletteB.AccentViolet.copy(alpha = 0.24f * pillAlpha) // ember highlight, no bronze gradient
+                        // Premium redesign: the active pill is a lit violet capsule (soft top-down gradient + glow wash).
+                        Brush.verticalGradient(
+                            listOf(
+                                com.example.ui.ds.PaletteB.AccentVioletLight.copy(alpha = 0.34f * pillAlpha),
+                                com.example.ui.ds.PaletteB.AccentViolet.copy(alpha = 0.16f * pillAlpha)
+                            )
+                        )
                     )
             )
             Icon(

@@ -114,7 +114,8 @@ internal fun HeuteCover(
     // A shorter editorial cover keeps the action above the dock. Content can still
     // grow on a small display or at high font scale rather than overlap the masthead.
     val coverHeight = (screenH * 0.70f).coerceIn(390f, 570f).dp
-    val topReserve = 72.dp + heroDp * 0.9f
+    // Premium slice 2: masthead sits at y=78dp and is ~1.0x heroDp tall; reserve clears it (render showed a ~30dp overlap).
+    val topReserve = 96.dp + heroDp * 1.1f
     val compact = screenH < 720
     // Clock text is gone: the old HH:mm chip was the hidden way to Fortschritt (audit P1-5).
     val nextIndex = DaylightSkill.entries.indexOfFirst { it !in skillsDoneToday }

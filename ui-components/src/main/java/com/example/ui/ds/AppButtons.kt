@@ -134,6 +134,21 @@ fun AppButton(
             .clip(shape)
             .background(fill)
             .then(
+                // Premium redesign (11 Dec 2026): the enabled Primary gets a lit-from-above sheen and a
+                // top-lit rim, so it reads as a glassy, tactile surface instead of a flat slab.
+                if (style == AppButtonStyle.Primary && enabled && !onLight) {
+                    Modifier
+                        .background(
+                            androidx.compose.ui.graphics.Brush.verticalGradient(
+                                listOf(Color.White.copy(alpha = 0.26f), Color.Transparent, Color.Black.copy(alpha = 0.10f))
+                            )
+                        )
+                        .border(1.dp, SonareCinema.rimBrush(), shape)
+                } else {
+                    Modifier
+                }
+            )
+            .then(
                 if (style == AppButtonStyle.Secondary && !onLight) {
                     Modifier.border(1.dp, Color.White.copy(alpha = 0.14f), shape)
                 } else {

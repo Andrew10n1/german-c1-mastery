@@ -1,7 +1,8 @@
 {
-  "run": 14,
+  "run": 15,
   "tests": [
     "com.example.ui.screens.HeuteFortschrittPreviewShotTest",
-    "com.example.ui.screens.HomeAndDockShotTest"
+    "com.example.ui.screens.HomeAndDockShotTest",
+    "com.example.ui.screens.FoundationPreviewShotTest"
   ]
 }
