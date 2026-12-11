@@ -5,6 +5,11 @@ name: Android device smoke (emulator)
 # than the plain CI jobs; enable push-trigger deliberately, not by default.
 on:
   workflow_dispatch:
+    inputs:
+      personal_apk:
+        description: "Also build the stable-signed Personal APK artifact (private repo only)"
+        type: boolean
+        default: false
 
 jobs:
   smoke:
@@ -105,6 +110,9 @@ jobs:
   # secret - no signing identity change, update-compatible with prior stable-key builds.
   # Artifact only: NO GitHub Release, nothing public.
   personal-apk:
+    # Off by default: this artifact is a stable-signed installable APK. It builds
+    # only when the dispatch input explicitly asks for it AND the repo is private.
+    if: ${{ inputs.personal_apk && github.event.repository.private }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
