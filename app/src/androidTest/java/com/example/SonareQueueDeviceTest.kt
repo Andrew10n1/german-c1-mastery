@@ -8,6 +8,7 @@ import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.getValue
@@ -101,7 +102,8 @@ class SonareQueueDeviceTest {
                         "Das ___ mein Zug.", "ist", "is (he, she, it)", "verb, singular",
                         "That is my train.", "Ich bin bereit. Du bist dran.", "I am ready. It is your turn."
                     ), position = 7, total = 10, typed = typed, onTyped = { typed = it },
-                    onCheck = { checked = true }, onLearn = { revealed = true }, onHome = {}, onMic = {}
+                    onCheck = { checked = true }, onLearn = { revealed = true }, onHome = {}, onMic = {},
+                    modifier = Modifier.statusBarsPadding()
                 )
             }
         }

@@ -28,6 +28,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.ui.components.SentenceTranslationUiState
 import com.example.ui.ds.daylightSerif
 
 // Scope the approved card palette to vocabulary; other screens retain their own theme.
@@ -51,7 +52,9 @@ internal data class VocabClozeContent(
 internal fun VocabClozeCard(
     content: VocabClozeContent, position: Int, total: Int, typed: String, onTyped: (String) -> Unit,
     onCheck: () -> Unit, onLearn: () -> Unit, onHome: () -> Unit, onMic: () -> Unit,
-    modifier: Modifier = Modifier, micActive: Boolean = false, micMessage: String? = null
+    modifier: Modifier = Modifier, micActive: Boolean = false, micMessage: String? = null,
+    sentenceTranslation: SentenceTranslationUiState = SentenceTranslationUiState.Hidden,
+    onTranslate: (() -> Unit)? = null
 ) {
     var expanded by rememberSaveable(content.masked, content.answer) { mutableStateOf(true) }
     var serif by rememberSaveable { mutableStateOf(true) }
@@ -119,7 +122,21 @@ internal fun VocabClozeCard(
                 if (expanded) {
                     val translation = content.translation?.takeIf(String::isNotBlank)
                     Spacer(Modifier.height(7.dp))
-                    Text(translation ?: "Keine Satzübersetzung hinterlegt.", color = if (translation == null) Muted else Ivory, fontSize = 14.sp, modifier = Modifier.testTag("vocab_translation"))
+                    when {
+                        translation != null -> Text(translation, color = Ivory, fontSize = 14.sp, modifier = Modifier.testTag("vocab_translation"))
+                        sentenceTranslation is SentenceTranslationUiState.Ready -> {
+                            Text(sentenceTranslation.translation, color = Ivory, fontSize = 14.sp, modifier = Modifier.testTag("vocab_translation"))
+                            Text("KI-Übersetzung", color = Muted, fontSize = 11.sp)
+                        }
+                        sentenceTranslation is SentenceTranslationUiState.Loading -> Text("Übersetzung lädt …", color = Muted, fontSize = 14.sp)
+                        onTranslate != null -> {
+                            if (sentenceTranslation is SentenceTranslationUiState.Failed) Text("Übersetzung gerade nicht verfügbar.", color = Muted, fontSize = 14.sp)
+                            TextButton(onTranslate, modifier = Modifier.testTag("vocab_translate"), contentPadding = PaddingValues(0.dp)) {
+                                Text("Satz mit KI übersetzen", color = Violet)
+                            }
+                        }
+                        else -> Text("Keine Satzübersetzung hinterlegt.", color = Muted, fontSize = 14.sp, modifier = Modifier.testTag("vocab_translation"))
+                    }
                 }
             }
             content.contextDe?.takeIf(String::isNotBlank)?.let {

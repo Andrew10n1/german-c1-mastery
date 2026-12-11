@@ -835,9 +835,12 @@ fun GermanC1AppRoot(
                     }
 
                     composable(ROUTE_FLASHCARDS) {
+                        val vocabTranslation by viewModel.sentenceTranslationState.collectAsStateWithLifecycle()
                         com.example.ui.screens.FlashcardScreen(
                             onBack = { popOrGoHome() },
-                            onRateCard = { card, quality -> viewModel.rateSrsCard(card, quality) }
+                            onRateCard = { card, quality -> viewModel.rateSrsCard(card, quality) },
+                            translation = vocabTranslation,
+                            onTranslateSentence = viewModel::translateSentence
                         )
                     }
 

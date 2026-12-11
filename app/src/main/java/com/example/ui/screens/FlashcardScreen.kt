@@ -123,7 +123,12 @@ private class FlashData(val deck: List<Flashcard>, val ranker: VocabularyFrequen
 private val CURVE_POINTS = listOf(100, 250, 500, 1000, 2000, 3000, 5000, 7500, 10000)
 
 @Composable
-fun FlashcardScreen(onBack: () -> Unit, modifier: Modifier = Modifier, onRateCard: (com.example.domain.model.C1VocabCard, Int) -> Unit = { _, _ -> }) {
+fun FlashcardScreen(
+    onBack: () -> Unit, modifier: Modifier = Modifier,
+    onRateCard: (com.example.domain.model.C1VocabCard, Int) -> Unit = { _, _ -> },
+    translation: com.example.ui.components.SentenceTranslationUiState = com.example.ui.components.SentenceTranslationUiState.Hidden,
+    onTranslateSentence: ((String) -> Unit)? = null
+) {
     val context = LocalContext.current
     val store = remember { FlashcardStore(context) }
     var data by remember { mutableStateOf<FlashData?>(null) }
@@ -164,7 +169,7 @@ fun FlashcardScreen(onBack: () -> Unit, modifier: Modifier = Modifier, onRateCar
                 Spacer(Modifier.height(16.dp))
                 com.example.ui.ds.ImmersiveButton("Zurück", onBack, "flashcards_back", accent = Acc)
             }
-            running -> androidx.compose.runtime.key(round) { FlashcardSession(if (colloquialOnly) FlashData(d.deck.filter { it.slice != null }, d.ranker, d.corpusTokens, d.byId) else d, store, today, onFinished = { running = false; round++ }, onBack = onBack, onRateCard = onRateCard) }
+            running -> androidx.compose.runtime.key(round) { FlashcardSession(if (colloquialOnly) FlashData(d.deck.filter { it.slice != null }, d.ranker, d.corpusTokens, d.byId) else d, store, today, onFinished = { running = false; round++ }, onBack = onBack, onRateCard = onRateCard, translation = translation, onTranslateSentence = onTranslateSentence) }
             else -> androidx.compose.runtime.key(round) { Overview(d, store, today, onStart = { onlyColloquial -> colloquialOnly = onlyColloquial; running = true }, onBack = onBack) }
         }
     }
@@ -315,7 +320,11 @@ private fun CoverageChart(curve: List<Pair<Int, Double>>, marker: Int, modifier:
 }
 
 @Composable
-private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, onFinished: () -> Unit, onBack: () -> Unit, onRateCard: (com.example.domain.model.C1VocabCard, Int) -> Unit) {
+private fun FlashcardSession(
+    d: FlashData, store: FlashcardStore, today: Long, onFinished: () -> Unit, onBack: () -> Unit,
+    onRateCard: (com.example.domain.model.C1VocabCard, Int) -> Unit,
+    translation: com.example.ui.components.SentenceTranslationUiState, onTranslateSentence: ((String) -> Unit)?
+) {
     val deck = d.deck
     // TRACK C (6 Dec 2026): both review writes (Leitner + shared SRS/FSRS) go through
     // the one repository; the session keeps the returned Leitner state for its queue.
@@ -411,6 +420,12 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, o
                     candidate.exampleDe.isNotBlank() && candidate.exampleDe != card.exampleDe &&
                     !Regex("(?<![\\p{L}])" + Regex.escape(answer) + "(?![\\p{L}])", RegexOption.IGNORE_CASE).containsMatchIn(candidate.exampleDe)
             }?.exampleDe }
+            val activeTranslation = when (translation) {
+                is com.example.ui.components.SentenceTranslationUiState.Ready -> translation.takeIf { it.sentence == card.exampleDe }
+                is com.example.ui.components.SentenceTranslationUiState.Loading -> translation.takeIf { it.sentence == card.exampleDe }
+                is com.example.ui.components.SentenceTranslationUiState.Failed -> translation.takeIf { it.sentence == card.exampleDe }
+                else -> null
+            } ?: com.example.ui.components.SentenceTranslationUiState.Hidden
             VocabClozeCard(
                 content = VocabClozeContent(card.clozeSentence, answer, card.meaningEn, metadata?.grammarTag,
                     contextDe = otherExample),
@@ -426,7 +441,9 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, o
                         }
                         else -> permission.launch(android.Manifest.permission.RECORD_AUDIO)
                     }
-                }, micActive = speech.isListening, micMessage = micMessage ?: speech.errorMessage
+                }, micActive = speech.isListening, micMessage = micMessage ?: speech.errorMessage,
+                sentenceTranslation = activeTranslation,
+                onTranslate = onTranslateSentence?.takeIf { card.exampleDe.isNotBlank() }?.let { translate -> { translate(card.exampleDe) } }
             )
         }
         if (revealed && result == null) {
