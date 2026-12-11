@@ -1,6 +1,8 @@
 package com.example
 
+import android.content.ContentValues
 import android.graphics.Bitmap
+import android.provider.MediaStore
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -28,7 +30,6 @@ import com.example.ui.screens.PlacementResultScreen
 import com.example.ui.screens.RetentionSettingGroup
 import com.example.ui.theme.GermanC1Theme
 import com.example.ui.theme.LocalVibePalette
-import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -42,8 +43,19 @@ class SonareQueueDeviceTest {
 
     private fun capture(name: String) {
         val bitmap = requireNotNull(InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot())
-        val dir = File(InstrumentationRegistry.getInstrumentation().targetContext.filesDir, "queue-evidence").apply { mkdirs() }
-        File(dir, "$name.png").outputStream().use { assertTrue(bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)) }
+        // connectedDebugAndroidTest may uninstall both APKs before adb can collect private files.
+        // These synthetic fixture screenshots go into the disposable emulator's Downloads.
+        val resolver = InstrumentationRegistry.getInstrumentation().targetContext.contentResolver
+        val uri = requireNotNull(resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, ContentValues().apply {
+            put(MediaStore.MediaColumns.DISPLAY_NAME, "$name.png")
+            put(MediaStore.MediaColumns.MIME_TYPE, "image/png")
+            put(MediaStore.MediaColumns.RELATIVE_PATH, "Download/sonare-queue-evidence/")
+            put(MediaStore.MediaColumns.IS_PENDING, 1)
+        }))
+        requireNotNull(resolver.openOutputStream(uri)).use {
+            assertTrue(bitmap.compress(Bitmap.CompressFormat.PNG, 100, it))
+        }
+        resolver.update(uri, ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }, null, null)
     }
 
     @Test fun retentionCanBeChangedOnAndroid() {

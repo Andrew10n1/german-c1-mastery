@@ -88,7 +88,7 @@ jobs:
             adb logcat -d > emulator-shots/logcat_tail.txt 2>&1 || true
             ./gradlew :app:connectedDebugAndroidTest -PallAbis=true -Pandroid.testInstrumentationRunnerArguments.class=com.example.PodcastPlaybackProbeTest,com.example.GeneratedAudioCacheProbeTest,com.example.WeaknessReviewRouteInstrumentedTest,com.example.WeaknessReviewUiRouteTest,com.example.AnkiApkgImportDeviceTest,com.example.PodcastDownloadCardDeviceTest,com.example.SonareQueueDeviceTest --no-daemon --stacktrace
             mkdir -p emulator-shots/queue
-            adb exec-out run-as com.aistudio.germanc1.vxmqpl.debug tar -cf - -C files/queue-evidence . | tar -xf - -C emulator-shots/queue
+            for name in retention-95 placement-skills watch-controls transcript-exercise fatigue-suggestion; do adb pull "/sdcard/Download/sonare-queue-evidence/$name.png" "emulator-shots/queue/$name.png" || exit 1; done
             test -s emulator-shots/queue/retention-95.png && test -s emulator-shots/queue/placement-skills.png && test -s emulator-shots/queue/watch-controls.png && test -s emulator-shots/queue/transcript-exercise.png && test -s emulator-shots/queue/fatigue-suggestion.png
 
       - name: Upload emulator evidence
