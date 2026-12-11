@@ -180,7 +180,7 @@ fun FlashcardScreen(
                 Spacer(Modifier.height(16.dp))
                 com.example.ui.ds.ImmersiveButton("Zurück", onBack, "flashcards_back", accent = Acc)
             }
-            running -> androidx.compose.runtime.key(round) { FlashcardSession(if (colloquialOnly) FlashData(d.deck.filter { it.slice != null }, d.ranker, d.corpusTokens, d.byId) else d, store, today, onFinished = { running = false; round++ }, onBack = onBack, onRateCard = onRateCard, translation = translation, onTranslateSentence = onTranslateSentence, sharedDueAt = schedule, now = now) }
+            running -> androidx.compose.runtime.key(round) { FlashcardSession(if (colloquialOnly) FlashData(d.deck.filter { it.slice != null }, d.ranker, d.corpusTokens, d.byId) else d, store, today, onFinished = { running = false; round++ }, onBack = onBack, onRateCard = onRateCard, translation = translation, onTranslateSentence = onTranslateSentence, sharedDueAt = schedule, now = now, useSharedSchedule = onEnroll != null) }
             else -> {
                 val library = remember(d) { d.deck.filter { !it.mine && it.id in d.byId } }
                 val closeTool: () -> Unit = { tool = VocabTool.None; round += 1 }
@@ -357,7 +357,7 @@ private fun FlashcardSession(
     d: FlashData, store: FlashcardStore, today: Long, onFinished: () -> Unit, onBack: () -> Unit,
     onRateCard: (com.example.domain.model.C1VocabCard, Int) -> Unit,
     translation: com.example.ui.components.SentenceTranslationUiState, onTranslateSentence: ((String) -> Unit)?,
-    sharedDueAt: Map<String, Long>, now: Long
+    sharedDueAt: Map<String, Long>, now: Long, useSharedSchedule: Boolean
 ) {
     val deck = d.deck
     // TRACK C (6 Dec 2026): both review writes (Leitner + shared SRS/FSRS) go through
@@ -391,7 +391,8 @@ private fun FlashcardSession(
     var typed by remember(position) { mutableStateOf("") }
     var result by remember(position) { mutableStateOf<CardGrade?>(null) }
     var selfRated by remember(position) { mutableStateOf(false) }
-    var nextDue by remember(position) { mutableStateOf("") }
+    var localNextDue by remember(position) { mutableStateOf("") }
+    var priorDue by remember(position) { mutableStateOf<Long?>(null) }
     var revealed by remember(position) { mutableStateOf(false) }
     val answer = card.clozeAnswer ?: card.expression
 
@@ -401,9 +402,10 @@ private fun FlashcardSession(
         // One repository call writes both models (TRACK C): the Leitner state and the
         // shared SRS/FSRS mirror, so Fortschritt, the Heute due badge and the
         // SRS-Prognose keep counting flashcard work.
+        priorDue = sharedDueAt[card.id]
         val ns = reviewRepository.recordReview(card, grade, today, states, d.byId)
         states[card.id] = ns
-        nextDue = FlashcardSessionLogic.intervalLabelDe(ns.dueDay - today)
+        localNextDue = FlashcardSessionLogic.intervalLabelDe(ns.dueDay - today)
         if (card.id !in firstGrades) firstGrades[card.id] = grade
         haptic(if (grade == CardGrade.MISSED) ResultHaptic.TICK else ResultHaptic.CONFIRM)
         if (grade == CardGrade.MISSED && card.id !in requeued) {
@@ -497,6 +499,12 @@ private fun FlashcardSession(
         }
         val g = result
         if (g != null) {
+            val nextDue = if (!useSharedSchedule) localNextDue else
+                sharedDueAt[card.id]?.takeIf { it != priorDue }?.let {
+                    FlashcardSessionLogic.intervalLabelDe((it - System.currentTimeMillis()).coerceAtLeast(0L).let { ms ->
+                        (ms + 86_399_999L) / 86_400_000L
+                    })
+                }.orEmpty()
             ResultWash(g, selfRated, answer, nextDue) { position++ }
         }
         if (showQuit) {

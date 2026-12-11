@@ -11,7 +11,11 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class VocabPlacementImportTest {
-    private val ranker = VocabularyFrequencyRanker((1..10_000).associate { "w$it" to it })
+    // Real tokenizer accepts letters, not artificial numeric suffixes.
+    private fun word(rank: Int): String = "wort" + (0..3).joinToString("") { index ->
+        ('a' + ((rank shr (index * 4)) and 15)).toString()
+    }
+    private val ranker = VocabularyFrequencyRanker((1..10_000).associate { word(it) to it })
 
     private fun card(id: String, expr: String, mine: Boolean = false) =
         Flashcard(id, expr, "m", "s", null, null, mine = mine)
@@ -19,7 +23,7 @@ class VocabPlacementImportTest {
     /** Ten library cards per frequency band, each on its own rank. */
     private fun deckAcrossBands(): List<Flashcard> =
         VocabPlacement.BANDS.flatMapIndexed { band, range ->
-            (1..14).map { k -> val rank = range.first + k * 10; card("b${band}_$k", "w$rank") }
+            (1..14).map { k -> val rank = range.first + k * 10; card("b${band}_$k", word(rank)) }
         }
 
     private fun band(c: Flashcard): Int = VocabPlacement.bandOf(ranker.rankOfExpression(c.expression))!!
