@@ -209,9 +209,9 @@ class TouchTargetAuditTest {
     private companion object {
         val STUDIO_SUB_ROUTES = listOf(
             "studio_tool_review", "studio_tool_curriculum", "studio_tool_fortschritt",
-            "studio_start_listening", "studio_start_speaking", "studio_tool_hoerbuch", "studio_tool_podcasts",
+            "studio_start_listening", "studio_start_speaking",
             "studio_tool_nachsprechen", "studio_tool_aussprache", "studio_start_reading",
-            "studio_tool_lesetexte", "studio_tool_meine_quellen", "studio_start_writing", "studio_tool_schreiben"
+            "studio_start_writing", "studio_tool_schreiben"
         )
 
         val DESTINATIONS = listOf(

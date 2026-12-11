@@ -35,8 +35,7 @@ import org.robolectric.annotation.Config
  */
 class StudioModelTest {
     private val rcWalkTiles = listOf(
-        "Fortschritt", "Aussprache", "Nachsprechen", "Hörbuch",
-        "Originaltexte", "Schreibaufgaben", "Lehrwerk", "Vokabelkarten"
+        "Fortschritt", "Aussprache", "Nachsprechen", "Schreibaufgaben", "Lehrwerk", "Vokabelkarten"
     )
 
     @Test fun groupsFollowIntentOrder() {
@@ -48,12 +47,12 @@ class StudioModelTest {
         )
         assertEquals(
             listOf(
-                "studio_start_listening", "studio_start_speaking", "studio_tool_hoerbuch", "studio_tool_podcasts",
+                "studio_start_listening", "studio_start_speaking",
                 "studio_tool_nachsprechen", "studio_tool_aussprache"
             ),
             groups[1].tiles.map { it.tag }
         )
-        assertEquals(listOf("studio_start_reading", "studio_tool_lesetexte", "studio_tool_meine_quellen"), groups[2].tiles.map { it.tag })
+        assertEquals(listOf("studio_start_reading"), groups[2].tiles.map { it.tag })
         assertEquals(listOf("studio_start_writing", "studio_tool_schreiben"), groups[3].tiles.map { it.tag })
     }
 
@@ -61,9 +60,6 @@ class StudioModelTest {
         val tiles = studioGroups(0, 0, false).flatMap { it.tiles }
         val labels = tiles.map { it.label }
         rcWalkTiles.forEach { assertTrue("rc_walk tile $it missing", it in labels) }
-        // rc_walk matches these three tiles by their detail line.
-        assertEquals("Echte Stimmen, echter Text", tiles.first { it.tag == "studio_tool_hoerbuch" }.detail)
-        assertEquals("Echte Autoren, kein Lehrbuch", tiles.first { it.tag == "studio_tool_lesetexte" }.detail)
         assertEquals("Textsorten üben", tiles.first { it.tag == "studio_tool_schreiben" }.detail)
     }
 
@@ -77,8 +73,6 @@ class StudioModelTest {
             "Nachsprechen" to "studio_tool_nachsprechen",
             "Lehrwerk" to "studio_tool_curriculum",
             "Vokabelkarten" to "studio_tool_review",
-            "Echte Stimmen, echter Text" to "studio_tool_hoerbuch",
-            "Echte Autoren, kein Lehrbuch" to "studio_tool_lesetexte",
             "Textsorten üben" to "studio_tool_schreiben"
         )
         val texts = groups.flatMap { g ->
@@ -91,19 +85,10 @@ class StudioModelTest {
         }
     }
 
-    @Test fun podcastsTileIsUniqueAndAvoidsEveryRcWalkNeedle() {
-        // 8 Dec 2026: the Podcasts tile sits in Hören & Sprechen and must not steal rc_walk.py's substring taps.
+    @Test fun studioIsPracticeOnly() {
         val tiles = studioGroups(0, 0, false).flatMap { it.tiles }
-        val podcasts = tiles.single { it.tag == "studio_tool_podcasts" }
-        assertEquals("Podcasts", podcasts.label)
-        val others = tiles.filter { it.tag != "studio_tool_podcasts" }
-        assertTrue(others.none { it.label.contains("Podcasts", ignoreCase = true) || it.detail.contains("Podcasts", ignoreCase = true) })
-        (rcWalkTiles + listOf("Echte Stimmen, echter Text", "Echte Autoren, kein Lehrbuch", "Textsorten üben")).forEach {
-            assertFalse(
-                "Podcasts tile text contains rc_walk needle '$it'",
-                podcasts.label.contains(it, ignoreCase = true) || podcasts.detail.contains(it, ignoreCase = true)
-            )
-        }
+        assertTrue(tiles.any { it.tag == "studio_start_reading" && it.detail == "Leseverstehen trainieren" })
+        assertTrue(tiles.none { it.label in setOf("Hörbuch", "Podcasts", "Originaltexte", "Meine Quellen") })
     }
 
     @Test fun tagsAreUniqueAndExamHiddenByDefault() {
@@ -146,9 +131,9 @@ class StudioHubTest {
 
     private val allTags = listOf(
         "studio_tool_review", "studio_tool_curriculum", "studio_tool_fortschritt",
-        "studio_start_listening", "studio_start_speaking", "studio_tool_hoerbuch", "studio_tool_podcasts",
+        "studio_start_listening", "studio_start_speaking",
         "studio_tool_nachsprechen", "studio_tool_aussprache",
-        "studio_start_reading", "studio_tool_lesetexte", "studio_tool_meine_quellen",
+        "studio_start_reading",
         "studio_start_writing", "studio_tool_schreiben"
     )
 
@@ -173,11 +158,7 @@ class StudioHubTest {
                         onOpenProfile = { clicks += "studio_tool_profile" },
                         onOpenFortschritt = { clicks += "studio_tool_fortschritt" },
                         onOpenAussprache = { clicks += "studio_tool_aussprache" },
-                        onOpenHoerbuch = { clicks += "studio_tool_hoerbuch" },
-                        onOpenPodcasts = { clicks += "studio_tool_podcasts" },
                         onOpenNachsprechen = { clicks += "studio_tool_nachsprechen" },
-                        onOpenLesetexte = { clicks += "studio_tool_lesetexte" },
-                        onOpenMeineQuellen = { clicks += "studio_tool_meine_quellen" },
                         onOpenSchreiben = { clicks += "studio_tool_schreiben" }
                     )
                 }
@@ -191,10 +172,10 @@ class StudioHubTest {
         val expected = mapOf(
             "ueben" to listOf("studio_tool_review", "studio_tool_curriculum", "studio_tool_fortschritt"),
             "hoeren_sprechen" to listOf(
-                "studio_start_listening", "studio_start_speaking", "studio_tool_hoerbuch", "studio_tool_podcasts",
+                "studio_start_listening", "studio_start_speaking",
                 "studio_tool_nachsprechen", "studio_tool_aussprache"
             ),
-            "lesen" to listOf("studio_start_reading", "studio_tool_lesetexte", "studio_tool_meine_quellen"),
+            "lesen" to listOf("studio_start_reading"),
             "schreiben" to listOf("studio_start_writing", "studio_tool_schreiben")
         )
         expected.forEach { (group, tags) ->
