@@ -113,6 +113,7 @@ class LearningReminderWorker(
             .setContentTitle(if (dueReviews > 1) "Ä · $dueReviews Wiederholungen warten" else if (dueReviews == 1) "Ä · 1 Wiederholung wartet" else "Ä · Dein Tag auf der Bühne")
             .setContentText(bodyText)
             .setStyle(NotificationCompat.BigTextStyle().bigText(bodyText))
+            .setColor(0xFF8B7CF6.toInt()) // SonareColor.Accent: tints the small icon and app name
             .setContentIntent(pendingIntent)
             .setAutoCancel(true)
             .setCategory(NotificationCompat.CATEGORY_REMINDER)

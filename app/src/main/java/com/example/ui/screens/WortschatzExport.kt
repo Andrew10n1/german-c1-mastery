@@ -25,6 +25,7 @@ import com.example.domain.engine.AnkiCard
 import com.example.domain.engine.AnkiExport
 import com.example.export.AnkiApkgImport
 import com.example.ui.ds.AppButton
+import com.example.ui.ds.SonareColor
 import com.example.ui.ds.AppButtonStyle
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -142,7 +143,7 @@ internal fun WortschatzExportRow(words: List<SavedWordReviewItem>, modifier: Mod
         Text(
             text = message ?: "Export: eine Textdatei mit Wort, Übersetzung, Beispiel, Quelle und Fälligkeit für Anki. Import: ein Anki-Paket (.apkg) landet als neue Wörter in deiner Wiederholung.",
             style = MaterialTheme.typography.bodySmall,
-            color = if (error) Color(0xFFFFB4A8) else Color.White.copy(alpha = 0.78f),
+            color = if (error) SonareColor.ErrorText else SonareColor.TextSecondary,
             modifier = Modifier.testTag("wortschatz_anki_export_message")
         )
     }

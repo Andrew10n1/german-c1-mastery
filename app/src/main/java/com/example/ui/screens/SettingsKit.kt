@@ -2,82 +2,90 @@ package com.example.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import com.example.ui.ds.pressScale
 import com.example.ui.ds.DaylightLabel
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.border
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import com.example.ui.ds.SkillAccent
+import com.example.ui.ds.SonareCinema
+import com.example.ui.ds.SonareColor
+import com.example.ui.ds.SonareRadius
+import com.example.ui.ds.SonareSize
+import com.example.ui.ds.SonareSpace
+import com.example.ui.ds.sonareGlow
 import com.example.ui.ds.daylightSerif
 
 /**
- * Settings and dialog kit (4 Dec 2026, Instinct, redesign worker 3; UNCOMPILED). One flat group
- * per topic: a gradient accent bar on the left, a serif title, a soft glass body with the
- * controls. Not a card inside a card: the body is the only surface. Colours are the four skill
- * accents (teal, violet, green, rose), never warm hues. Dialogs follow the Immersive sheet look.
+ * Settings and dialog kit (premium pass, 11 Dec 2026). One lit surface per topic: a tonal Surface1
+ * panel with a top-lit rim and a faint violet wash at the top edge, a serif title and an optional
+ * one-line explanation, then the controls. No accent bar and no inner box: the panel is the only
+ * surface. Violet only (Palette B); [accent] is kept so call sites compile, it no longer tints
+ * anything (teal, green and rose were retired with the accent themes).
  */
 @Composable
+@Suppress("UNUSED_PARAMETER")
 internal fun SettingsGroup(
     title: String,
     accent: SkillAccent,
     modifier: Modifier = Modifier,
+    subtitle: String? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    Row(
-        modifier = modifier.fillMaxWidth().heightIn(min = 72.dp),
-        horizontalArrangement = Arrangement.spacedBy(14.dp)
+    Column(
+        modifier = modifier.fillMaxWidth()
+            .clip(SonareRadius.CardShape)
+            .background(SonareColor.Surface1)
+            .sonareGlow(alpha = 0.12f, radiusFraction = 1.1f)
+            .border(1.dp, SonareCinema.rimBrush(), SonareRadius.CardShape)
+            .padding(horizontal = SonareSpace.lg, vertical = SonareSpace.lg),
+        verticalArrangement = Arrangement.spacedBy(SonareSpace.md)
     ) {
-        Box(
-            Modifier.width(5.dp).fillMaxHeight().clip(RoundedCornerShape(3.dp))
-                .background(SolidColor(accent.glow))
-        )
-        Column(
-            modifier = Modifier.weight(1f)
-                .clip(RoundedCornerShape(16.dp))
-                .background(SolidColor(Color.White.copy(alpha = 0.06f)))
-                .padding(horizontal = 18.dp, vertical = 18.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            Text(title, style = daylightSerif(24.sp), color = Color.White)
-            content()
+        Column(verticalArrangement = Arrangement.spacedBy(SonareSpace.xs)) {
+            Text(
+                title,
+                style = daylightSerif(24.sp),
+                color = SonareColor.TextPrimary,
+                modifier = Modifier.semantics { heading() }
+            )
+            if (subtitle != null) {
+                Text(subtitle, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 14.sp, lineHeight = 20.sp), color = SonareColor.TextSecondary)
+            }
         }
+        content()
     }
 }
 
-/** Text-field colours for settings: glass fill, skill-hued focus ring, white text (contrast over 4.5:1 on the glass). */
+/** Text-field colours for settings: Surface2 fill, violet focus ring, primary text (all pairs 4.5:1 or better on Surface1 to 3). */
 @Composable
+@Suppress("UNUSED_PARAMETER")
 internal fun settingsFieldColors(accent: SkillAccent = SkillAccent.Schreiben) = OutlinedTextFieldDefaults.colors(
-    focusedTextColor = Color.White,
-    unfocusedTextColor = Color.White,
-    focusedBorderColor = accent.glow,
-    unfocusedBorderColor = Color.White.copy(alpha = 0.28f),
-    focusedLabelColor = accent.glow,
-    unfocusedLabelColor = Color.White.copy(alpha = 0.75f),
-    cursorColor = accent.glow,
-    focusedContainerColor = Color.White.copy(alpha = 0.06f),
-    unfocusedContainerColor = Color.White.copy(alpha = 0.06f)
+    focusedTextColor = SonareColor.TextPrimary,
+    unfocusedTextColor = SonareColor.TextPrimary,
+    focusedBorderColor = SonareColor.Accent,
+    unfocusedBorderColor = SonareColor.TextTertiary,
+    focusedLabelColor = SonareColor.AccentText,
+    unfocusedLabelColor = SonareColor.TextSecondary,
+    cursorColor = SonareColor.Accent,
+    focusedContainerColor = SonareColor.Surface2,
+    unfocusedContainerColor = SonareColor.Surface2
 )
 
 /**
@@ -86,6 +94,7 @@ internal fun settingsFieldColors(accent: SkillAccent = SkillAccent.Schreiben) = 
  * headers so the screen below the masthead has structure. The row itself is the button.
  */
 @Composable
+@Suppress("UNUSED_PARAMETER")
 internal fun ProfileHubRow(
     title: String,
     subtitle: String,
@@ -98,31 +107,28 @@ internal fun ProfileHubRow(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = 84.dp)
-            .clip(RoundedCornerShape(16.dp))
-            .background(SolidColor(Color.White.copy(alpha = 0.06f)))
+            .heightIn(min = SonareSize.rowMin)
+            .clip(SonareRadius.CardShape)
+            .background(SonareColor.Surface1)
+            .border(1.dp, SonareCinema.rimBrush(), SonareRadius.CardShape)
             .pressScale(onClick)
             .testTag(tag)
-            .padding(horizontal = 16.dp, vertical = 14.dp),
+            .padding(horizontal = SonareSpace.lg, vertical = SonareSpace.md),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(16.dp)
+        horizontalArrangement = Arrangement.spacedBy(SonareSpace.lg)
     ) {
-        Box(
-            modifier = Modifier.width(3.dp).height(36.dp).clip(RoundedCornerShape(2.dp))
-                .background(SolidColor(accent.glow))
-        )
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(
                 title,
                 style = daylightSerif(22.sp),
-                color = Color.White,
+                color = SonareColor.TextPrimary,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
             Text(
                 subtitle,
-                style = DaylightLabel,
-                color = Color.White.copy(alpha = 0.78f),
+                style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 14.sp, lineHeight = 20.sp),
+                color = SonareColor.TextSecondary,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )

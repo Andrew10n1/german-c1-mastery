@@ -30,7 +30,12 @@ internal fun RetentionSettingGroup(
     val palette = daylightNightPalette(LocalVibePalette.current)
     val percent = (retention * 100f).roundToInt()
     val preset = RETENTION_PRESETS.firstOrNull { (it.first * 100f).roundToInt() == percent }
-    SettingsGroup(title = "Wiederholungs-Ziel", accent = SkillAccent.Lesen, modifier = modifier.testTag("retention_group")) {
+    SettingsGroup(
+        title = "Wiederholungs-Ziel",
+        accent = SkillAccent.Lesen,
+        modifier = modifier.testTag("retention_group"),
+        subtitle = "Wie sicher du dich erinnerst, wenn eine Karte wieder dran ist."
+    ) {
         Text(
             "Ziel: $percent % Erinnerung",
             style = MaterialTheme.typography.titleSmall,
@@ -57,9 +62,8 @@ internal fun RetentionSettingGroup(
             modifier = Modifier.testTag("retention_note")
         )
         Text(
-            "Höher heißt: du wiederholst früher und öfter und vergisst weniger. Niedriger heißt: weniger Wiederholungen pro Tag, " +
-                "dafür vergisst du mehr. Gilt für neue Termine; bereits geplante ändern sich nicht.",
-            style = MaterialTheme.typography.labelSmall,
+            "Höher: öfter wiederholen, weniger vergessen. Gilt für neue Termine; geplante ändern sich nicht.",
+            style = MaterialTheme.typography.bodySmall,
             color = palette.textSecondary
         )
     }

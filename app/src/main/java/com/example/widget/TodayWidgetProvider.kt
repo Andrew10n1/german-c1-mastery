@@ -93,7 +93,7 @@ class TodayWidgetProvider : AppWidgetProvider() {
                 }
             )
             setOnClickPendingIntent(R.id.widget_root, launch)
-            // Phase ribbon: 7 static segments, amber up to the session's
+            // Phase ribbon: 7 static segments, violet up to the session's
             // completed-beat fraction, dim afterwards. Widget RemoteViews
             // cannot animate — this is the quiet, always-correct version.
             val (done, total) = phaseProgress?.split("/")?.mapNotNull { it.toIntOrNull() }?.let { it.getOrNull(0) to it.getOrNull(1) } ?: (null to null)
@@ -105,9 +105,8 @@ class TodayWidgetProvider : AppWidgetProvider() {
                 ((done.toFloat() / total) * segments.size).toInt().coerceIn(0, segments.size)
             } else 0
             segments.forEachIndexed { index, segId ->
-                // 6 Dec 2026 (Berlin, Instinct): session progress renders violet (palette B, the governing
-                // accent) — the stale amber #E8A33D predates the 3 Dec violet direction.
-                setInt(segId, "setBackgroundColor", if (index < filled) 0xFF8B5CF6.toInt() else 0x338B5CF6.toInt())
+                // Violet = SonareColor.Accent 8B7CF6 (track = same at 20 %); matches widget_today.xml.
+                setInt(segId, "setBackgroundColor", if (index < filled) 0xFF8B7CF6.toInt() else 0x338B7CF6.toInt())
             }
         }
     }

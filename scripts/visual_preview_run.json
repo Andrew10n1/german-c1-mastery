@@ -1,6 +1,6 @@
 {
-  "run": 40,
+  "run": 41,
   "tests": [
-    "com.example.ui.screens.HeuteFortschrittPreviewShotTest"
+    "com.example.ui.screens.SettingsSurfacesShotTest"
   ]
 }
