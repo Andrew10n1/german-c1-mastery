@@ -9,7 +9,6 @@ import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasTestTag
-import androidx.compose.ui.semantics.getOrElse
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -19,6 +18,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToIndex
+import androidx.compose.ui.test.performScrollToKey
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.Assert.assertTrue
@@ -178,7 +178,7 @@ class PrimaryNavigationDeviceTest {
         compose.onNodeWithTag("explore_shelves").performScrollToIndex(0)
         compose.onNodeWithTag("explore_shelf_Podcast-Mediathek").performClick()
         await("podcasts_list")
-        compose.onNodeWithTag("podcasts_list").performScrollToIndex(2)
+        compose.onNodeWithTag("podcasts_list").performScrollToKey("ep_fg073")
         compose.onNodeWithTag("podcast_row_fg073").performClick()
         await("podcast_play_pause")
         compose.onNodeWithTag("podcast_play_pause").performScrollTo().performClick()

@@ -57,6 +57,7 @@ import com.example.ui.theme.LocalVibePalette
 fun SessionShell(
     controlState: MasterControlState,
     activeBeat: com.example.domain.engine.DailySessionBeat? = null,
+    queue: List<com.example.domain.engine.DailySessionBeat> = controlState.dailySessionQueue,
     /** Remaining minutes from the live session controller; falls back to the directive estimate. */
     etaMinutes: Int? = null,
     content: @Composable () -> Unit,
@@ -113,7 +114,7 @@ fun SessionShell(
                         .padding(top = DsSpace.lg, end = DsSpace.lg)
                 ) {
                     SessionHeader(
-                        controlState = controlState,
+                        queue = queue,
                         activeBeat = activeBeat,
                         etaMinutes = eta,
                         onExit = onExit
@@ -128,7 +129,7 @@ fun SessionShell(
             ) {
                 if (showHeader) {
                     SessionHeader(
-                        controlState = controlState,
+                        queue = queue,
                         activeBeat = activeBeat,
                         etaMinutes = eta,
                         onExit = onExit
@@ -175,7 +176,7 @@ private fun SessionAmbientBackdrop(
  */
 @Composable
 private fun SessionHeader(
-    controlState: MasterControlState,
+    queue: List<com.example.domain.engine.DailySessionBeat>,
     activeBeat: com.example.domain.engine.DailySessionBeat?,
     etaMinutes: Int,
     modifier: Modifier = Modifier,
@@ -183,10 +184,9 @@ private fun SessionHeader(
 ) {
     val palette = LocalVibePalette.current
     val phase = activeBeat?.sessionPhase
-    val queue = controlState.dailySessionQueue
     val totalSectors = queue.size.coerceAtLeast(1)
     val activeIdx = queue.indexOfFirst { it.id == activeBeat?.id }
-    val currentSector = if (activeIdx >= 0) activeIdx + 1 else 1
+    val currentSector = if (activeIdx >= 0) activeIdx + 1 else totalSectors
 
     val reason = activeBeat?.controllerReason?.takeIf { it.isNotBlank() }
     val objective = activeBeat?.sessionObjectiveDe?.takeIf { it.isNotBlank() }
