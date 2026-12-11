@@ -57,6 +57,7 @@ import com.example.ui.ds.DaylightPlaces
 import com.example.ui.ds.DaylightSunArc
 import com.example.ui.ds.daylightHero
 import com.example.ui.ds.daylightSerif
+import com.example.ui.ds.sonareGlow
 
 /**
  * Heute cover, "Tageslicht" redesign (2 Dec 2026, Instinct; UNCOMPILED, not emulator-verified).
@@ -128,6 +129,11 @@ internal fun HeuteCover(
             .bleedWidth(18.dp)
             .heightIn(min = coverHeight)
             .background(com.example.ui.ds.PaletteB.BgBase)
+            // Premium redesign slice 2: a soft violet aurora behind the skyline gives the cover depth.
+            .sonareGlow(
+                color = com.example.ui.ds.SonareColor.Accent,
+                alpha = 0.30f, centerX = 0.5f, centerY = 0.62f, radiusFraction = 0.9f
+            )
     ) {
         // Lane J (3 Dec 2026 Berlin, Instinct): the hero scene is drawn, not a photo.
         // Charcoal sky with an ember horizon glow and a flat skyline silhouette.

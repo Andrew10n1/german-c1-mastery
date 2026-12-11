@@ -1,8 +1,7 @@
 {
-  "run": 12,
+  "run": 13,
   "tests": [
-    "com.example.ui.screens.StudioBibExplorePreviewShotTest",
-    "com.example.ui.screens.AudioReadingPreviewShotTest",
-    "com.example.ui.screens.PlacementPreviewShotTest"
+    "com.example.ui.screens.HeuteFortschrittPreviewShotTest",
+    "com.example.ui.screens.HomeAndDockShotTest"
   ]
 }
