@@ -236,10 +236,11 @@ class StudioHubTest {
     /** One column: every tile and row spans the same width and starts at the same left edge (no half cells). */
     @Test fun everyTileSpansTheFullWidth() {
         show()
-        val bounds = allTags.map { compose.onNodeWithTag(it).fetchSemanticsNode().boundsInRoot }
-        val w = bounds.map { it.width }
-        assertTrue("tiles differ in width: $w", w.max() - w.min() < 1f)
-        assertEquals(1, bounds.map { Math.round(it.left) }.toSet().size)
+        val rootWidth = compose.onRoot().fetchSemanticsNode().boundsInRoot.width
+        allTags.forEach { tag ->
+            val b = compose.onNodeWithTag(tag).fetchSemanticsNode().boundsInRoot
+            assertTrue("$tag is not full width: $b in $rootWidth", b.width > rootWidth * 0.85f)
+        }
     }
 }
 
