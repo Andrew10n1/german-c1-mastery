@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
@@ -248,7 +249,7 @@ private fun RoadmapNodeRow(
     val label: @Composable () -> Unit = {
         Column(
             horizontalAlignment = if (nodeOnRight) Alignment.End else Alignment.Start,
-            modifier = Modifier.padding(horizontal = DsSpace.sm)
+            modifier = Modifier.widthIn(max = 220.dp).padding(horizontal = DsSpace.sm)
         ) {
             Text(
                 text = item.unit.title,

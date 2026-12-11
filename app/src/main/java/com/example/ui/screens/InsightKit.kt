@@ -70,7 +70,8 @@ internal fun InsightLead(
         Text(kicker.uppercase(), style = SonareType.kicker, color = SonareColor.AccentText, maxLines = 1)
         Text(
             headline,
-            style = daylightSerif(52.sp, lineHeightEm = 1.02f),
+            // Long headlines (e.g. a unit title) drop to title size so no German compound is cut mid-word.
+            style = if (headline.length > 16) daylightSerif(34.sp, lineHeightEm = 1.1f) else daylightSerif(52.sp, lineHeightEm = 1.02f),
             color = SonareColor.TextPrimary,
             modifier = Modifier.screenHeading().then(if (headlineTag != null) Modifier.testTag(headlineTag) else Modifier),
         )
