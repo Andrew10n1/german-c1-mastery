@@ -161,6 +161,7 @@ fun daylightSerif(size: TextUnit, italic: Boolean = false, lineHeightEm: Float =
     fontSynthesis = FontSynthesis.None,
     fontSize = size,
     lineHeight = (size.value * lineHeightEm).sp,
+    hyphens = Hyphens.Auto,
     lineBreak = LineBreak.Heading
 )
 

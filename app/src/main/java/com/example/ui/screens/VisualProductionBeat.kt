@@ -214,9 +214,15 @@ internal fun renderVisualProductionBeat(
             // line, the word count as a quiet meta line. No Surface, no
             // border: the text is the interface.
             Text("SCHREIBZYKLUS", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = com.example.ui.ds.SkillAccent.Schreiben.glow)
-            Text(prompt.topic, style = androidx.compose.ui.text.TextStyle(fontSize = 28.sp, lineHeight = 32.sp, fontWeight = FontWeight.ExtraBold), color = Color.White)
+            Text(prompt.topic, style = BeatHeadlineStyle, color = Color.White)
             Text(prompt.promptDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
-            Text("Mindestens ${prompt.minWords} Wörter · ${prompt.requiredRegister} · Aktuell: $wordCount Wörter", style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
+            // Live counter: quiet until the minimum is reached, then it lights up in the room accent.
+            val minReached = wordCount >= prompt.minWords
+            Text(
+                "$wordCount / ${prompt.minWords} Wörter · ${prompt.requiredRegister}",
+                style = MaterialTheme.typography.labelMedium.copy(fontWeight = if (minReached) FontWeight.Bold else FontWeight.Medium),
+                color = if (minReached) com.example.ui.ds.SkillAccent.Schreiben.glow else palette.textSecondary,
+            )
 
             // Visual support stamped by the generator: the argument-structure
             // planner for this writing prompt (blocks, register note, rubric
@@ -319,17 +325,22 @@ internal fun renderVisualProductionBeat(
                     enabled = wordCount >= prompt.minWords && (!rewriteMode || !isUnchanged)
                 )
                 }
-                BeatGhost(
-                    text = if (showModel) "Muster ausblenden" else "C1-Muster prüfen",
-                    onClick = { showModel = !showModel },
-                    modifier = Modifier.fillMaxWidth()
-                )
-                if (rewriteMode) {
-                    BeatGhost(
-                        text = "Zurück zu Entwurf",
-                        onClick = { rewriteMode = false },
-                        modifier = Modifier.fillMaxWidth()
+                // Secondary controls stay quiet: text-level, side by side, never competing with the one primary action.
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+                    com.example.ui.ds.AppButton(
+                        if (showModel) "Muster ausblenden" else "C1-Muster prüfen",
+                        { showModel = !showModel },
+                        Modifier.weight(1f),
+                        com.example.ui.ds.AppButtonStyle.Tertiary
                     )
+                    if (rewriteMode) {
+                        com.example.ui.ds.AppButton(
+                            "Zurück zu Entwurf",
+                            { rewriteMode = false },
+                            Modifier.weight(1f),
+                            com.example.ui.ds.AppButtonStyle.Tertiary
+                        )
+                    }
                 }
             }
 

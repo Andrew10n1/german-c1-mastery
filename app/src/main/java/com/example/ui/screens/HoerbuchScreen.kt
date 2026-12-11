@@ -210,12 +210,12 @@ private fun HoerbuchLibraryView(
                     color = Color.White.copy(alpha = 0.72f)
                 )
                 Spacer(Modifier.height(16.dp))
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    ImmersiveButton("Nachsprechen", onShadowing, "hoerbuch_shadowing_open", Modifier.weight(1f), primary = false, accent = ac, icon = Icons.Rounded.Mic)
-                    ImmersiveButton("Diktat", onDictation, "hoerbuch_diktat", Modifier.weight(1f), primary = false, accent = ac, icon = Icons.Rounded.EditNote)
+                // Three practice modes as one even row of tiles; the clips below are the primary content.
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    HoerbuchModeTile("Nachsprechen", Icons.Rounded.Mic, "hoerbuch_shadowing_open", onShadowing, Modifier.weight(1f))
+                    HoerbuchModeTile("Diktat", Icons.Rounded.EditNote, "hoerbuch_diktat", onDictation, Modifier.weight(1f))
+                    HoerbuchModeTile("Nacherzählen", Icons.Rounded.Replay, "hoerbuch_retell_open", onRetell, Modifier.weight(1f))
                 }
-                Spacer(Modifier.height(10.dp))
-                ImmersiveButton("Nacherzählen", onRetell, "hoerbuch_retell_open", Modifier.fillMaxWidth(), primary = false, accent = ac, icon = Icons.Rounded.Mic)
                 Spacer(Modifier.height(6.dp))
             }
             lib.works.forEach { work ->
@@ -244,6 +244,21 @@ private fun HoerbuchLibraryView(
         SheetLine("Text: ${lib.labels.textDe}.", "hoerbuch_info_line_1")
         SheetLine("Zeiten: ${lib.labels.alignDe}.", "hoerbuch_info_line_2")
         if (lib.labels.textNoteDe.isNotBlank()) SheetLine(lib.labels.textNoteDe, "hoerbuch_info_line_3")
+    }
+}
+
+/** Quiet practice-mode tile: icon over label, one 72 dp touch target, no outline. */
+@Composable
+private fun HoerbuchModeTile(label: String, icon: androidx.compose.ui.graphics.vector.ImageVector, tag: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    Column(
+        modifier.testTag(tag).clip(RoundedCornerShape(14.dp)).background(Immersive.Surface1)
+            .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
+            .heightIn(min = 72.dp).padding(horizontal = 6.dp, vertical = 12.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically)
+    ) {
+        Icon(icon, contentDescription = null, tint = AccentText, modifier = Modifier.size(22.dp))
+        Text(label, style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 13.sp), color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 

@@ -51,6 +51,7 @@ val DsArticleTitle = TextStyle(
     fontSize = 24.sp,
     lineHeight = 30.sp,
     letterSpacing = (-0.1).sp,
+    hyphens = Hyphens.Auto,
     lineBreak = LineBreak.Heading
 )
 
@@ -113,6 +114,7 @@ val Typography = Typography(
         fontSize = 48.sp,
         lineHeight = 54.sp,
         letterSpacing = (-0.6).sp,
+        hyphens = Hyphens.Auto,
         lineBreak = LineBreak.Heading
     ),
     displayMedium = TextStyle(
@@ -121,6 +123,7 @@ val Typography = Typography(
         fontSize = 40.sp,
         lineHeight = 46.sp,
         letterSpacing = (-0.5).sp,
+        hyphens = Hyphens.Auto,
         lineBreak = LineBreak.Heading
     ),
     displaySmall = TextStyle(
@@ -129,6 +132,7 @@ val Typography = Typography(
         fontSize = 31.sp,
         lineHeight = 36.sp,
         letterSpacing = (-0.6).sp,
+        hyphens = Hyphens.Auto,
         lineBreak = LineBreak.Heading
     ),
     headlineLarge = TextStyle(
@@ -137,6 +141,7 @@ val Typography = Typography(
         fontSize = 26.sp,
         lineHeight = 32.sp,
         letterSpacing = (-0.45).sp,
+        hyphens = Hyphens.Auto,
         lineBreak = LineBreak.Heading
     ),
     headlineMedium = TextStyle(
@@ -145,6 +150,7 @@ val Typography = Typography(
         fontSize = 22.sp,
         lineHeight = 28.sp,
         letterSpacing = (-0.25).sp,
+        hyphens = Hyphens.Auto,
         lineBreak = LineBreak.Heading
     ),
     headlineSmall = TextStyle(
@@ -153,6 +159,7 @@ val Typography = Typography(
         fontSize = 20.sp,
         lineHeight = 26.sp,
         letterSpacing = (-0.15).sp,
+        hyphens = Hyphens.Auto,
         lineBreak = LineBreak.Heading
     ),
     titleLarge = TextStyle(
@@ -161,6 +168,7 @@ val Typography = Typography(
         fontSize = 18.sp,
         lineHeight = 24.sp,
         letterSpacing = (-0.1).sp,
+        hyphens = Hyphens.Auto,
         lineBreak = LineBreak.Heading
     ),
     titleMedium = TextStyle(
