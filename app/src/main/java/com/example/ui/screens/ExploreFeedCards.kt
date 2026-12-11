@@ -251,7 +251,6 @@ private fun FeedCardMenu(
         }
     }
 }
-}
 
 private fun feedCardFormatLabel(format: GermanResourceFormat): String = when (format) {
 GermanResourceFormat.VIDEO -> "Video"
@@ -439,6 +438,7 @@ Box(
             )
         }
     }
+}
 }
 
 /**
