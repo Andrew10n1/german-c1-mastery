@@ -43,7 +43,6 @@ import com.example.diagnostics.FunnelLog
 import java.io.File
 import androidx.compose.foundation.background
 import androidx.compose.ui.draw.clip
-import androidx.compose.material3.MaterialTheme
 import com.example.ui.ds.AppButton
 import com.example.ui.ds.AppButtonStyle
 import com.example.ui.ds.SonareColor
