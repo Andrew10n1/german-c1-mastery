@@ -115,7 +115,7 @@ fun CoachDebriefScreen(
             accent = com.example.ui.ds.HubAccent.Coach,
             onBack = onClose,
             backTag = "debrief_back",
-            height = 220,
+            height = 148,
             // 6 Dec 2026 (worker 3, rc-2 critique): plain header like the Coach hub - no drawn
             // scene behind the title.
             showScene = false
@@ -186,8 +186,6 @@ fun CoachDebriefScreen(
                 current.feedback.strength,
                 style = com.example.ui.ds.daylightSerif(18.sp, lineHeightEm = 1.3f),
                 color = ivory.copy(alpha = 0.92f),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
             )
         }
 
@@ -211,22 +209,27 @@ fun CoachDebriefScreen(
             }
         }
 
-        // Four readings of the session just finished (§3.5): visual chips, each with
-        // a drawn glyph, the concept in 1-2 words, the reading cut to one line.
-        DaylightSectionHeader(title = "FEHLER UND KORREKTUR")
-        val readings = listOf(
-            Triple(1, "Grammatisch richtig", current.feedback.correction ?: "Keine Korrektur vermerkt."),
-            Triple(2, "Natürlichkeit", current.feedback.pattern),
-            Triple(3, "Präzision", current.feedback.weakness ?: "Kein Schwachpunkt vermerkt."),
-            Triple(4, "C1-Alternative", current.feedback.retention ?: "Nichts zu wiederholen.")
+        // Lead with one useful finding. Optional details stay readable in
+        // full, instead of filling four tiles with clipped or empty text.
+        val readings = listOfNotNull(
+            current.feedback.correction?.takeIf { it.isNotBlank() }?.let { Triple(1, "Korrektur", it) },
+            Triple(2, "Muster", current.feedback.pattern).takeIf { it.third.isNotBlank() },
+            current.feedback.weakness?.takeIf { it.isNotBlank() }?.let { Triple(3, "Präzision", it) },
+            current.feedback.retention?.takeIf { it.isNotBlank() }?.let { Triple(4, "Zum Wiederholen", it) }
         )
-        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
-            readings.chunked(2).forEach { pair ->
-                Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
-                    pair.forEach { (number, title, text) ->
-                        ErrorChip(number = number, title = title, text = text, modifier = Modifier.weight(1f))
-                    }
-                    if (pair.size == 1) Spacer(Modifier.weight(1f))
+        if (readings.isNotEmpty()) {
+            DaylightSectionHeader(title = "DAS NIMMST DU MIT")
+            val (number, label, detail) = readings.first()
+            ErrorChip(number, label, detail, Modifier.fillMaxWidth())
+            if (readings.size > 1) {
+                var detailsOpen by remember(current.sessionId) { mutableStateOf(false) }
+                com.example.ui.ds.AppButton(
+                    text = if (detailsOpen) "Weitere Hinweise ausblenden" else "Weitere Hinweise",
+                    onClick = { detailsOpen = !detailsOpen }, style = com.example.ui.ds.AppButtonStyle.Tertiary,
+                    tag = "debrief_details", fullWidth = false
+                )
+                if (detailsOpen) readings.drop(1).forEach { (n, title, text) ->
+                    ErrorChip(n, title, text, Modifier.fillMaxWidth())
                 }
             }
         }
@@ -398,17 +401,13 @@ private fun ErrorChip(number: Int, title: String, text: String, modifier: Modifi
             Text(
                 title,
                 style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
-                color = palette.textPrimary,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
+                color = palette.textPrimary
             )
         }
         Text(
             text,
             style = MaterialTheme.typography.labelSmall,
-            color = palette.textSecondary,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
+            color = palette.textSecondary
         )
     }
 }
