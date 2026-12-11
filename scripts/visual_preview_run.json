@@ -1,9 +1,8 @@
 {
-  "run": 33,
+  "run": 34,
   "tests": [
+    "com.example.ui.screens.PracticeRoomsShotTest",
     "com.example.ui.screens.AudioReadingPreviewShotTest",
-    "com.example.ui.screens.RedesignUnrenderedShotTest",
-    "com.example.ui.screens.HoerenUebungPreviewShotTest",
-    "com.example.ui.screens.BeatCardScreenshotTest"
+    "com.example.ui.screens.RedesignUnrenderedShotTest"
   ]
 }

@@ -458,10 +458,9 @@ private fun HoerbuchPlayerView(
         Spacer(Modifier.height(8.dp))
 
         if (failed) {
-            Text(
-                "Diese Aufnahme lässt sich gerade nicht abspielen.",
-                style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 15.sp),
-                color = Color.White, modifier = Modifier.padding(bottom = 6.dp).testTag("hoerbuch_failed")
+            BeatStatusNote(
+                "Diese Aufnahme lässt sich gerade nicht abspielen. Der Text bleibt les- und antippbar.",
+                isError = true, modifier = Modifier.padding(bottom = 6.dp).testTag("hoerbuch_failed")
             )
         }
 
@@ -513,9 +512,11 @@ private fun HoerbuchPlayerView(
         }
 
         Spacer(Modifier.height(8.dp))
-        ImmersiveButton(
+        com.example.ui.ds.AppButton(
             if (showText) "Text ausblenden" else "Text einblenden",
-            { showText = !showText }, "hoerbuch_text_toggle", primary = !showText, accent = ac
+            { showText = !showText },
+            style = if (showText) com.example.ui.ds.AppButtonStyle.Tertiary else com.example.ui.ds.AppButtonStyle.Primary,
+            tag = "hoerbuch_text_toggle"
         )
         Spacer(Modifier.height(8.dp))
         AudioTransportBar(
@@ -595,8 +596,11 @@ private fun PlayerCover(work: HoerbuchWork?, clip: HoerbuchClip, compact: Boolea
                 )
             }
         }
-        Spacer(Modifier.height(if (compact) 8.dp else 16.dp))
-        SentenceStrip(clip, positionMs, durationMs, if (compact) 6.dp else 10.dp)
+        // With the text open the seek bar below is the only progress indicator; the strip would stack a second one.
+        if (!compact) {
+            Spacer(Modifier.height(16.dp))
+            SentenceStrip(clip, positionMs, durationMs, 10.dp)
+        }
     }
 }
 
