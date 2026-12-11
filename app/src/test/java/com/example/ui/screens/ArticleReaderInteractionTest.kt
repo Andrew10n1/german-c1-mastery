@@ -38,7 +38,13 @@ import com.example.domain.model.C1SkillDomain
 import com.example.domain.vocabulary.ContextualWordMeaning
 import com.example.ui.ArticleReaderUiState
 import com.example.ui.theme.GermanC1Theme
-import kotlinx.coroutines.flow.first
+import java.util.concurrent.atomic.AtomicReference
+import kotlin.math.abs
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -329,8 +335,29 @@ class ArticleReaderInteractionTest {
         compose.onNodeWithTag("article_font_increase_btn").performClick()
         compose.waitForIdle()
         compose.onNodeWithTag("article_font_scale_label").assertTextEquals("120%")
-        runBlocking {
-            ApplicationProvider.getApplicationContext<Context>().readerDataStore.data.first { it[ReaderPrefs.textScale] == 1.2f }
+        val store = ApplicationProvider.getApplicationContext<Context>().readerDataStore
+        val persistedScale = AtomicReference<Float?>(null)
+        val readError = AtomicReference<Exception?>(null)
+        val readScope = CoroutineScope(Dispatchers.IO)
+        val observer = readScope.launch {
+            try {
+                store.data.collect { persistedScale.set(it[ReaderPrefs.textScale]) }
+            } catch (e: java.io.IOException) {
+                readError.set(e)
+            }
+        }
+        try {
+            // Do not block Robolectric's main thread: Compose may still need
+            // to finish the effect that writes the preference.
+            compose.waitUntil(8_000) {
+                readError.get() != null || persistedScale.get()?.let { abs(it - 1.2f) < 0.0001f } == true
+            }
+            readError.get()?.let { throw AssertionError("Could not read the saved text scale", it) }
+        } catch (e: androidx.compose.ui.test.ComposeTimeoutException) {
+            throw AssertionError("Text scale did not persist at 120%; observed ${persistedScale.get()}", e)
+        } finally {
+            observer.cancel()
+            readScope.cancel()
         }
 
         // Replacing the overlay simulates leaving and reopening the reader.
