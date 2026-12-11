@@ -16,6 +16,7 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performScrollToKey
@@ -86,6 +87,54 @@ class PrimaryNavigationDeviceTest {
         compose.onNodeWithTag("session_exit_leave").performClick()
         await("nav_session")
         compose.onNodeWithTag("nav_session").assertIsSelected()
+    }
+
+    @Test fun dailySessionWalkAnswersARealTaskAndReachesCoach() {
+        fun has(tag: String) = compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
+        fun tap(tag: String) = compose.onNodeWithTag(tag).performScrollTo().performClick()
+        await("nav_session")
+        compose.waitUntil(30_000) { compose.onAllNodesWithText("Jetzt eintauchen", substring = true).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText("Jetzt eintauchen", substring = true).performClick()
+        await("session_cover_begin")
+        capture("journey-session-01-cover")
+        compose.onNodeWithTag("session_cover_begin").performClick()
+        await("session_activity_host")
+        capture("journey-session-02-active")
+        var interacted = false
+        for (attempt in 1..44) {
+            if (has("debrief_title")) break
+            when {
+                has("visual_recall_0") && !interacted -> {
+                    tap("visual_recall_0")
+                    capture("journey-session-03-answered")
+                    interacted = true
+                }
+                has("visual_comparison_0") && !has("visual_to_recall") && !interacted -> tap("visual_comparison_0")
+                has("visual_to_recall") && !interacted -> tap("visual_to_recall")
+                has("visual_next_idea") && !interacted -> tap("visual_next_idea")
+                has("transfer_input") -> {
+                    compose.onNodeWithTag("transfer_input").performScrollTo().performTextInput("Zwar ist die Lage komplex, doch ein Vergleich macht den Unterschied deutlich.")
+                    tap("transfer_reveal_btn")
+                    if (has("transfer_check_unsure")) tap("transfer_check_unsure")
+                    interacted = true
+                    capture("journey-session-03-answered")
+                }
+                has("beat_continue_btn") -> compose.onNodeWithTag("beat_continue_btn").performClick()
+                has("beat_empty_advance") -> tap("beat_empty_advance")
+                has("beat_unknown_advance") -> tap("beat_unknown_advance")
+                else -> android.os.SystemClock.sleep(400)
+            }
+        }
+        assertTrue("No actual learner response was submitted in the daily session", interacted)
+        await("debrief_title")
+        capture("journey-session-04-coach")
+        back()
+        await("session_header")
+        capture("journey-session-05-complete")
+        back()
+        await("nav_session")
+        compose.onNodeWithTag("nav_session").assertIsSelected()
+        capture("journey-session-06-home")
     }
 
     @Test fun dockSwitchesAndKeepsExploreSelectionAndChannelBackStack() {
