@@ -56,6 +56,7 @@ class PrimaryNavigationDeviceTest {
         compose.waitUntil(30_000) { compose.onAllNodesWithText("Jetzt eintauchen", substring = true).fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithText("Jetzt eintauchen", substring = true).performClick()
         await("session_cover_begin")
+        compose.onNodeWithTag("nav_session").assertDoesNotExist()
         compose.onNodeWithTag("session_cover_hero").assertIsDisplayed()
         compose.onNodeWithTag("session_cover_begin").assertIsDisplayed()
         compose.onNodeWithTag("session_cover_why").assertDoesNotExist()
@@ -66,7 +67,13 @@ class PrimaryNavigationDeviceTest {
         capture("session-cover-plan")
         compose.onNodeWithTag("session_cover_begin").performClick()
         await("session_phase_indicator")
+        compose.onNodeWithTag("nav_session").assertDoesNotExist()
         capture("session-first-step")
+        back()
+        await("session_exit_dialog")
+        compose.onNodeWithTag("session_exit_leave").performClick()
+        await("nav_session")
+        compose.onNodeWithTag("nav_session").assertIsSelected()
     }
 
     @Test fun dockSwitchesAndKeepsExploreSelectionAndChannelBackStack() {
