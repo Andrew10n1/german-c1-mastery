@@ -155,7 +155,11 @@ fun CoachDebriefScreen(
             val stats = buildList {
                 // Lane O S3 (3 Dec 2026): "17/20 Min" reads as a score; "17 von 20 Min" is
                 // unambiguous - 17 elapsed of 20 planned minutes (binding verified correct).
-                if (elapsed != null) add(if (planned != null && planned > 0) "$elapsed von $planned Min" else "$elapsed Min")
+                if (elapsed != null) add(when {
+                    elapsed == 0 -> "Unter 1 Min."
+                    planned != null && planned > 0 -> "$elapsed von $planned Min"
+                    else -> "$elapsed Min"
+                })
                 if (stepsDone != null) add(if (stepsTotal != null && stepsTotal > 0) "$stepsDone/$stepsTotal Schritte" else "$stepsDone Schritte")
             }.joinToString(" · ")
             if (stats.isNotEmpty()) {
@@ -237,7 +241,7 @@ fun CoachDebriefScreen(
         // The plan: summary line, then a drawn timeline of the next steps.
         DaylightSectionHeader(title = "NÄCHSTE SESSION")
         Text(current.nextSessionSummaryDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
-            if (!adjustmentSummaryDe.isNullOrBlank()) {
+            if (linkedResponse != null && !adjustmentSummaryDe.isNullOrBlank() && !linkedResponse.isPlainAccept()) {
                 Text(
                     adjustmentSummaryDe,
                     style = MaterialTheme.typography.bodySmall,

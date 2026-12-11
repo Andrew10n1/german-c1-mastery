@@ -142,6 +142,7 @@ class PrimaryNavigationDeviceTest {
         }
         assertTrue("No actual learner response was submitted in the daily session", interacted)
         await("debrief_title")
+        compose.onNodeWithText("du hast zugestimmt", substring = true).assertDoesNotExist()
         capture("journey-session-04-coach")
         compose.onNodeWithTag("debrief_continue").performScrollTo().performClick()
         await("nav_session")
