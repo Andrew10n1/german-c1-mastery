@@ -106,7 +106,8 @@ internal fun AdaptiveProductionPracticeCard(
     anchorImageCreditDe: String? = null,
     badge: String? = null,
     expandContextInitially: Boolean = false,
-    onOpenArticle: (() -> Unit)? = null
+    onOpenArticle: (() -> Unit)? = null,
+    taskFirst: Boolean = false
 ) {
     val palette = LocalVibePalette.current
     // Visual-first (Imprint directive): a cover band carries the anchor, one
@@ -114,6 +115,37 @@ internal fun AdaptiveProductionPracticeCard(
     // one tap away behind the Kontext toggle — accessible, never deleted.
     var contextExpanded by androidx.compose.runtime.remember(prompt.promptId) {
         androidx.compose.runtime.mutableStateOf(expandContextInitially)
+    }
+    if (taskFirst) {
+        val genreAid = sourceGenreFor(prompt.sourceResourceTitle, prompt.sourceResourceUrl, prompt.sourceResourceId)
+        val insight = com.example.domain.engine.SourceInsightExtractor.from(prompt)
+        val hasDetails = prompt.contextDe.isNotBlank() || prompt.targetObjectiveDe.isNotBlank() || insight != null || genreAid != null || onOpenArticle != null
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+            com.example.ui.ds.EditorialScene(
+                imageRes = if (prompt.skill == com.example.domain.model.C1SkillDomain.SPEAKING)
+                    com.example.R.drawable.photo_speak_munich else com.example.R.drawable.photo_heute_stuttgart,
+                modifier = Modifier.clip(RoundedCornerShape(18.dp)), textOverArt = true
+            ) {
+                Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 48.dp, bottom = 16.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(prompt.skill.labelDe.uppercase(), style = com.example.ui.ds.DaylightLabel, color = pillarColor)
+                    Text(prompt.instructionDe.ifBlank { prompt.titleDe }, style = com.example.ui.ds.daylightSerif(25.sp, lineHeightEm = 1.13f),
+                        color = Color.White, modifier = Modifier.testTag("session_authentic_task"))
+                }
+            }
+            if (hasDetails) {
+                com.example.ui.ds.AppButton(if (contextExpanded) "Kontext ausblenden" else "Quelle und Hinweise",
+                    { contextExpanded = !contextExpanded }, style = com.example.ui.ds.AppButtonStyle.Tertiary,
+                    fullWidth = false, tag = "session_authentic_context")
+                if (contextExpanded) {
+                    if (insight != null) com.example.ui.components.SourceInsightVisual(insight) else genreAid?.let { SourceGenreVisualCard(it) }
+                    prompt.contextDe.takeIf(String::isNotBlank)?.let { Text(it, color = palette.textPrimary) }
+                    prompt.targetObjectiveDe.takeIf(String::isNotBlank)?.let { Text(it, color = palette.textSecondary) }
+                    if (onOpenArticle != null) BeatGhost(text = "Artikel lesen", onClick = onOpenArticle)
+                }
+            }
+        }
+        return
     }
     Surface(
         modifier = Modifier.fillMaxWidth(),
