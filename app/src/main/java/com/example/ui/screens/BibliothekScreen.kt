@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.foundation.border
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.widthIn
@@ -307,10 +309,10 @@ private fun WordEntry(
     val word = item.word
     var revealed by remember(retrieval, word.id) { mutableStateOf(false) }
     val meaningHidden = libraryMeaningHidden(retrieval, revealed)
-    val shape = RoundedCornerShape(16.dp)
     val due = item.nextReviewAt?.let { it <= System.currentTimeMillis() } == true
-    // Solid Surface 1 row with a hairline: nothing of the page behind shows through (the old
-    // translucent glass gradient let the backdrop pattern bleed into the rows).
+    // Editorial entry (11 Dec 2026): no box per word. A hairline separates entries, so the list
+    // reads as a glossary page instead of a stack of identical cards.
+    val rule = SbeColors.HairlineStrong
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -323,10 +325,10 @@ private fun WordEntry(
                 onClickLabel = if (meaningHidden) "Bedeutung zeigen" else "Wort öffnen"
             )
             .testTag("library_word_${word.id}")
-            .clip(shape)
-            .background(SbeColors.Surface1)
-            .border(1.dp, SbeColors.Hairline, shape)
-            .padding(horizontal = 18.dp, vertical = DsSpace.lg),
+            .drawBehind {
+                drawLine(rule, Offset(0f, size.height), Offset(size.width, size.height), strokeWidth = 1.dp.toPx())
+            }
+            .padding(vertical = DsSpace.lg),
         verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {
         // Lemma over meaning: side by side the long lemma ellipsized ("der Mietend…").
