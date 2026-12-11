@@ -22,6 +22,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.domain.engine.DailySessionBeat
 import com.example.domain.model.C1Pillar
 import com.example.ui.SituationEvalUiState
@@ -137,11 +138,12 @@ internal fun renderVisualSituationBeat(
             response = ""
             onReset()
         }
+        var showHelp by rememberSaveable(exercise.id) { mutableStateOf(false) }
         val canAssess = response.trim().length >= 40 && evalState !is SituationEvalUiState.Loading &&
             evalState !is SituationEvalUiState.Success
         Column(
             modifier = Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md),
-            verticalArrangement = Arrangement.spacedBy(DsSpace.lg)
+            verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
         ) {
             Surface(
                 modifier = Modifier.fillMaxWidth(),
@@ -150,24 +152,13 @@ internal fun renderVisualSituationBeat(
                 border = null
             ) {
                 Column(Modifier.padding(DsSpace.xl), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
-                    Text("SITUATION", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
-                    Text(exercise.title, style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageText)
-                    Text(exercise.learningObjective, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
-                    if (exercise.context.isNotBlank()) Text("Kontext: " + exercise.context, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
-                    if (exercise.subRegister.isNotBlank()) Text("Register: " + exercise.subRegister, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
                     Text("DEINE AUFGABE", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
-                    Text(exercise.speakingTask, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
-                    if (exercise.interactionTask.isNotBlank()) {
-                        Text("UNERWARTETE REAKTION", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.textSecondary)
-                        Text(exercise.interactionTask, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
-                    }
-                    if (exercise.usefulExpressions.isNotEmpty()) {
-                        Text("NÜTZLICHE AUSDRÜCKE", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.textSecondary)
-                        Text(exercise.usefulExpressions.take(5).joinToString(" · "), style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
-                    }
+                    Text(exercise.speakingTask.ifBlank { exercise.learningObjective },
+                        style = com.example.ui.ds.daylightSerif(23.sp, lineHeightEm = 1.2f),
+                        color = palette.imprintStageText, modifier = Modifier.testTag("situation_task"))
                 }
             }
-            Text("DEINE ANTWORT", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
+            Text("DEINE FORMULIERUNG", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
             OutlinedTextField(
                 value = response,
                 onValueChange = {
@@ -175,9 +166,9 @@ internal fun renderVisualSituationBeat(
                     if (evalState is SituationEvalUiState.Error) onReset()
                 },
                 modifier = Modifier.fillMaxWidth().testTag("situation_response_input"),
-                minLines = 4,
+                minLines = 2,
                 enabled = evalState !is SituationEvalUiState.Loading && evalState !is SituationEvalUiState.Success,
-                label = { Text("Deine eigene Formulierung") }
+                label = { Text("Schreib auf, was du sagen würdest") }
             )
             when (evalState) {
                 is SituationEvalUiState.Loading -> Text("Deine Antwort wird bewertet …", color = palette.textSecondary)
@@ -192,6 +183,25 @@ internal fun renderVisualSituationBeat(
                     enabled = canAssess,
                     testTag = "situation_assess_btn"
                 )
+            }
+            val hasHelp = listOf(exercise.context, exercise.subRegister, exercise.learningObjective,
+                exercise.interactionTask).any(String::isNotBlank) || exercise.usefulExpressions.isNotEmpty()
+            if (hasHelp) {
+                com.example.ui.ds.AppButton(if (showHelp) "Hinweise ausblenden" else "Kontext und Hinweise",
+                    { showHelp = !showHelp }, style = com.example.ui.ds.AppButtonStyle.Tertiary,
+                    fullWidth = false, tag = "situation_help_toggle")
+                if (showHelp) {
+                    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+                        exercise.context.takeIf(String::isNotBlank)?.let { Text(it, color = palette.textPrimary) }
+                        exercise.subRegister.takeIf(String::isNotBlank)?.let { Text("Sprachstil: $it", color = palette.textSecondary) }
+                        exercise.learningObjective.takeIf { it.isNotBlank() && it != exercise.speakingTask }
+                            ?.let { Text(it, color = palette.textSecondary) }
+                        exercise.interactionTask.takeIf(String::isNotBlank)?.let { Text(it, color = palette.textPrimary) }
+                        exercise.usefulExpressions.takeIf { it.isNotEmpty() }?.let {
+                            Text("Nützliche Ausdrücke: ${it.take(5).joinToString(" · ")}", color = palette.textSecondary)
+                        }
+                    }
+                }
             }
             SituationAssessmentResult(evalState, pillarColor, onComplete)
         }

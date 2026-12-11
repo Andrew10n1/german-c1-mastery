@@ -248,7 +248,7 @@ fun VisualSessionBeat(
                     // writing editor in production beats sat under the IME;
                     // imePadding keeps the field above the keyboard.
                     .imePadding()
-                    .padding(bottom = 100.dp),
+                    .padding(bottom = DsSpace.xl),
                 verticalArrangement = Arrangement.spacedBy(0.dp)
             ) {
                 BeatHeader(beat = beat, accent = beatAccent, scene = beatScene)
