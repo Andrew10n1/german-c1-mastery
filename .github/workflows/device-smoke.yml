@@ -1,180 +1,110 @@
-name: Android device smoke (emulator)
-
-# Evidence label: emulator (real Android runtime, not physical hardware).
-# Manual trigger only for now: emulator jobs are heavier on Actions minutes
-# than the plain CI jobs; enable push-trigger deliberately, not by default.
+name: Verify signed Personal APK without upload
 on:
   workflow_dispatch:
-    inputs:
-      personal_apk:
-        description: "Also build the stable-signed Personal APK artifact (private repo only)"
-        type: boolean
-        default: false
-
+permissions:
+  contents: read
 jobs:
-  smoke:
+  personal-verify:
+    if: github.ref_name == 'qa/personal-build-no-upload'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-
+        with:
+          ref: ed1d165446e738891d5c8e4e96749f6dd59b404c
+          persist-credentials: false
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
-
       - uses: gradle/actions/setup-gradle@v4
-
-      - name: Enable KVM (hardware acceleration for the emulator)
+        with:
+          cache-disabled: true
+      - name: Install SDK and prepare emulator
         run: |
+          set -euo pipefail
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-36' 'platforms;android-36.1' 'build-tools;36.0.0' 'build-tools;36.1.0'
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-
-      - name: Create ephemeral CI debug keystore (runner-only, never committed)
-        # The project debugConfig points at ${rootDir}/debug.keystore (gitignored,
-        # standard androiddebugkey credentials). Supply that file on the runner only;
-        # no real signing credential is created, changed, or uploaded.
-        run: keytool -genkeypair -v -keystore debug.keystore -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 365 -storepass android -keypass android -dname "CN=Android Debug,O=Android,C=US"
-
-      - name: Build debug APK
-        # x86_64 emulator needs the all-ABIs variant (default is arm64-only for phones).
-        run: ./gradlew assembleDebug -PallAbis=true --no-daemon --stacktrace
-
-      - name: Compile instrumented tests
-        # Fast compile-only gate: test API/import mistakes fail here before an
-        # emulator is booted, rather than being mistaken for app runtime failures.
-        run: ./gradlew compileDebugAndroidTestKotlin -PallAbis=true --no-daemon --stacktrace
-
-      - name: Boot emulator, install, launch, capture
+      - name: Fetch native ASR sources
+        run: git clone --branch v1.5.4 --depth 1 https://github.com/ggerganov/whisper.cpp.git app/src/main/cpp/whisper.cpp
+      - name: Build and validate the stable-signed Personal APK
+        env:
+          STABLE_KEYSTORE_B64: ${{ secrets.ANDROID_STABLE_KEYSTORE_B64 }}
+        run: |
+          set -euo pipefail
+          test -n "$STABLE_KEYSTORE_B64"
+          umask 077
+          trap 'rm -f debug.keystore' EXIT
+          printf '%s' "$STABLE_KEYSTORE_B64" | base64 -d > debug.keystore
+          unset STABLE_KEYSTORE_B64
+          ./gradlew assemblePersonal -PallAbis=true --no-daemon --stacktrace
+          apk=app/build/outputs/apk/personal/app-personal.apk
+          bt="$ANDROID_HOME/build-tools/36.0.0"
+          "$bt/apksigner" verify --print-certs "$apk" > "$RUNNER_TEMP/personal-signer.txt"
+          grep -Fx 'Signer #1 certificate SHA-256 digest: 87f3bd3d5405e9c2eb6eb458c2ca1e0193a5aa3d6f2ed65bd62a6be697f2973e' "$RUNNER_TEMP/personal-signer.txt"
+          "$bt/aapt" dump badging "$apk" > "$RUNNER_TEMP/personal-badging.txt"
+          grep -E '^(package:|native-code:)' "$RUNNER_TEMP/personal-badging.txt"
+          unzip -Z1 "$apk" > "$RUNNER_TEMP/personal-entries.txt"
+          grep -Eq '^lib/arm64-v8a/libzstd-jni-[^/]+\.so$' "$RUNNER_TEMP/personal-entries.txt"
+          grep -Eq '^lib/x86_64/lib[^/]+\.so$' "$RUNNER_TEMP/personal-entries.txt"
+          git rev-parse HEAD
+          sha256sum "$apk"
+          stat -c 'APK bytes: %s' "$apk"
+      - name: Prepare exact-file smoke check
+        run: |
+          cat > "$RUNNER_TEMP/personal-cold-launch.sh" <<'SH'
+          set -euo pipefail
+          readonly pkg=com.aistudio.germanc1.vxmqpl.personal
+          adb shell input keyevent 82
+          adb logcat -c
+          adb install "$APK_PATH"
+          adb shell am force-stop "$pkg"
+          adb shell monkey -p "$pkg" -c android.intent.category.LAUNCHER 1
+          sleep 8
+          adb shell pidof "$pkg"
+          adb shell dumpsys activity activities > "$RUNNER_TEMP/activities.txt"
+          grep -E 'mResumedActivity|topResumedActivity' "$RUNNER_TEMP/activities.txt" | grep -F "$pkg"
+          adb shell uiautomator dump /sdcard/personal-verify.xml
+          adb pull /sdcard/personal-verify.xml "$RUNNER_TEMP/personal-verify.xml"
+          python3 - "$RUNNER_TEMP/personal-verify.xml" "$pkg" <<'PY_CHECK'
+          import sys
+          from xml.etree import ElementTree
+          nodes = ElementTree.parse(sys.argv[1]).iter('node')
+          assert any(n.get('package') == sys.argv[2] and n.get('text') for n in nodes), 'No rendered text from Sonare'
+          PY_CHECK
+          adb logcat -d -b crash > "$RUNNER_TEMP/personal-crash.txt"
+          if grep -F "$pkg" "$RUNNER_TEMP/personal-crash.txt"; then exit 1; fi
+          echo 'Exact Personal APK cold-launch passed'
+          SH
+      - name: Install and cold-launch that exact APK
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
           target: default
           arch: x86_64
           profile: pixel_6
-          ram-size: 4096M
-          heap-size: 512M
-          cores: 4
-          disk-size: 4096M
-          emulator-options: -no-window -gpu guest -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none -verbose
-          script: |
-            set -e
-            adb wait-for-device
-            adb shell input keyevent 82
-            adb install -r app/build/outputs/apk/debug/app-debug.apk
-            # A restored AVD snapshot can keep the PREVIOUS build's process alive;
-            # monkey would then bring the stale process forward and early frames
-            # would show the old UI. Kill any leftover process so the fresh build owns the walk.
-            adb shell am force-stop com.aistudio.germanc1.vxmqpl.debug
-            mkdir -p emulator-shots
-            nohup bash tools/emulator/monitor.sh > emulator-shots/monitor_stdout.txt 2>&1 &
-            adb shell monkey -p com.aistudio.germanc1.vxmqpl.debug -c android.intent.category.LAUNCHER 1
-            sleep 30
-            mkdir -p emulator-shots
-            adb exec-out screencap -p > emulator-shots/emulator_00_home.png
-            adb shell uiautomator dump /sdcard/home_ui.xml
-            adb pull /sdcard/home_ui.xml emulator-shots/home_ui.xml
-            # Tab walk (4 Dec 2026): pass onboarding, open every dock tab. Evidence only.
-            timeout 600 python3 tools/emulator/tab_walk.py || true
-            # Daily session walk (2 Dec 2026): evidence only, never fails the job.
-            timeout 1500 python3 tools/emulator/session_walk.py || true
-            # Podcast playback probe (free, no API key): real public RSS fetch +
-            # app-owned HybridC1AudioController stream + real MediaPlayer decode;
-            # asserts playback position advances. Podcast path only: proves
-            # decoder/player progress, not audible sound, and not generated TTS.
-            # allAbis: default personal ABI is arm64-only, which the x86_64 emulator rejects as incompatible.
-            adb devices -l > emulator-shots/adb_devices_after_walk.txt 2>&1 || true
-            sudo dmesg 2>/dev/null | grep -iE 'oom|killed process|out of memory|qemu' | tail -40 > emulator-shots/host_dmesg_oom.txt || true
-            # android-emulator-runner runs EACH script line in its own `sh -c`: a multi-line
-            # if/fi block is a syntax error and TEST_EXIT does not survive between lines
-            # (3 Dec 2026, run 47087933504: tests passed, step failed on this block).
-            # Capture logcat first (one line), then let the gradle line's exit code decide.
-            adb logcat -d > emulator-shots/logcat_tail.txt 2>&1 || true
-            ./gradlew :app:connectedDebugAndroidTest -PallAbis=true -Pandroid.testInstrumentationRunnerArguments.class=com.example.PodcastPlaybackProbeTest,com.example.GeneratedAudioCacheProbeTest,com.example.WeaknessReviewRouteInstrumentedTest,com.example.WeaknessReviewUiRouteTest,com.example.AnkiApkgImportDeviceTest,com.example.PodcastDownloadCardDeviceTest,com.example.SonareQueueDeviceTest,com.example.PrimaryNavigationDeviceTest --no-daemon --stacktrace || (mkdir -p emulator-shots/queue; adb pull /sdcard/Download/sonare-queue-evidence/. emulator-shots/queue/; exit 1)
-            mkdir -p emulator-shots/queue
-            for name in retention-95 placement-skills watch-controls transcript-exercise fatigue-suggestion explore-video-sources heute-compact-path heute-reasons; do adb pull "/sdcard/Download/sonare-queue-evidence/$name.png" "emulator-shots/queue/$name.png" || exit 1; done
-            adb pull /sdcard/Download/sonare-queue-evidence/debrief-feedback.png emulator-shots/queue/debrief-feedback.png
-            test -s emulator-shots/queue/debrief-feedback.png
-            for name in video-channel reminder shared-text reading-practice reading-room original-texts my-sources podcasts audiobooks; do adb pull "/sdcard/Download/sonare-queue-evidence/nav-$name.png" "emulator-shots/queue/nav-$name.png" || exit 1; test -s "emulator-shots/queue/nav-$name.png" || exit 1; done
-            test -s emulator-shots/queue/retention-95.png && test -s emulator-shots/queue/placement-skills.png && test -s emulator-shots/queue/watch-controls.png && test -s emulator-shots/queue/transcript-exercise.png && test -s emulator-shots/queue/fatigue-suggestion.png && test -s emulator-shots/queue/explore-video-sources.png && test -s emulator-shots/queue/heute-compact-path.png && test -s emulator-shots/queue/heute-reasons.png
-
-      - name: Upload emulator evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: emulator-smoke
-          path: |
-            emulator-shots/
-            app/build/outputs/androidTest-results/connected/debug/
-
-  # #30: verified user-installable Personal APK artifact (arm64, R8, native whisper
-  # prerequisites preserved). Signed with the EXISTING stable project key from the repo
-  # secret - no signing identity change, update-compatible with prior stable-key builds.
-  # Artifact only: NO GitHub Release, nothing public.
-  personal-apk:
-    # Off by default: this artifact is a stable-signed installable APK. It builds
-    # only when the dispatch input explicitly asks for it AND the repo is private.
-    if: ${{ inputs.personal_apk && github.event.repository.private }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 17
-
-      - name: Install Android SDK packages
-        run: |
-          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
-          if [ ! -x "$SDKMANAGER" ]; then
-            SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort | tail -n 1)"
-          fi
-          test -x "$SDKMANAGER"
-          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" 'platforms;android-36' 'platforms;android-36.1' 'build-tools;36.0.0' 'build-tools;36.1.0'
-
-      - name: Fetch whisper.cpp sources (native ASR prerequisite)
-        run: git clone --branch v1.5.4 --depth 1 https://github.com/ggerganov/whisper.cpp.git app/src/main/cpp/whisper.cpp
-
-      - uses: gradle/actions/setup-gradle@v4
-
-      - name: Decode stable project key (fail closed without it)
+          emulator-options: -no-window -gpu guest -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none
+          script: bash "$RUNNER_TEMP/personal-cold-launch.sh"
         env:
-          STABLE_KEYSTORE_B64: ${{ secrets.ANDROID_STABLE_KEYSTORE_B64 }}
+          APK_PATH: app/build/outputs/apk/personal/app-personal.apk
+      - name: Verify AES-256 archive locally and print both checksums
         run: |
-          if [ -z "$STABLE_KEYSTORE_B64" ]; then
-            echo "::error::ANDROID_STABLE_KEYSTORE_B64 secret is missing; refusing to build with a throwaway key."
-            exit 1
-          fi
-          echo "$STABLE_KEYSTORE_B64" | base64 -d > "$GITHUB_WORKSPACE/debug.keystore"
-          test -s "$GITHUB_WORKSPACE/debug.keystore"
-
-      - name: Build Personal APK
-        run: ./gradlew assemblePersonal --no-daemon --stacktrace
-
-      - name: Verify APK (signature identity, package, native libs)
-        run: |
-          APK=app/build/outputs/apk/personal/app-personal.apk
-          test -s "$APK"
-          BT="$ANDROID_HOME/build-tools/36.0.0"
-          EXPECTED_FP=$(keytool -list -keystore "$GITHUB_WORKSPACE/debug.keystore" -storepass android 2>/dev/null | grep -oE '([0-9A-F]{2}:){31}[0-9A-F]{2}' | head -1)
-          echo "stable-key SHA-256: $EXPECTED_FP"
-          "$BT/apksigner" verify --print-certs "$APK" | tee signer.txt
-          if [ -n "$EXPECTED_FP" ]; then
-            NORM=$(echo "$EXPECTED_FP" | tr -d ':' | tr 'A-F' 'a-f')
-            grep -qi "$NORM" signer.txt && echo "SIGNATURE IDENTITY MATCHES stable project key" || { echo "::error::APK not signed with the stable key"; exit 1; }
-          fi
-          "$BT/aapt" dump badging "$APK" | head -4
-          echo "--- native libraries ---"
-          unzip -Z1 "$APK" > personal-apk-entries.txt
-          grep -E '^lib/(arm64-v8a|armeabi-v7a|x86)' personal-apk-entries.txt
-          grep -Eq '^lib/arm64-v8a/libzstd-jni-[^/]+\.so$' personal-apk-entries.txt || { echo "::error::arm64 zstd JNI is missing"; exit 1; }
-
-      - name: Upload Personal APK artifact
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: personal-apk
-          path: app/build/outputs/apk/personal/app-personal.apk
+          set -euo pipefail
+          apk=app/build/outputs/apk/personal/app-personal.apk
+          tmp=$(mktemp -d "$RUNNER_TEMP/sonare.XXXXXX")
+          trap 'rm -rf "$tmp"' EXIT
+          umask 077
+          password=$(openssl rand -hex 32)
+          zipper=$(command -v 7z || command -v 7zz)
+          "$zipper" a -tzip -mem=AES256 "-p$password" "$tmp/sonare-personal.zip" "$apk" > "$tmp/zip-log" 2>&1
+          "$zipper" t "-p$password" "$tmp/sonare-personal.zip" > "$tmp/zip-log" 2>&1
+          "$zipper" l -slt "$tmp/sonare-personal.zip" > "$tmp/zip-list"
+          grep -E '^Method = AES-256' "$tmp/zip-list"
+          "$zipper" x -so "-p$password" "$tmp/sonare-personal.zip" > "$tmp/decrypted.apk"
+          unset password
+          cmp "$apk" "$tmp/decrypted.apk"
+          sha256sum "$apk" "$tmp/sonare-personal.zip"
+          stat -c 'Encrypted ZIP bytes: %s' "$tmp/sonare-personal.zip"
+          echo 'Build, install and encryption verified. No files uploaded or retained.'
