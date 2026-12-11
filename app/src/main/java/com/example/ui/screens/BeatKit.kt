@@ -48,6 +48,12 @@ import com.example.ui.icons.AppIcon
  */
 private val BeatAccent = SkillAccent.Pruefung
 
+/** Step headline for every beat and deck card; German compounds hyphenate instead of breaking mid-word. */
+internal val BeatHeadlineStyle = TextStyle(
+    fontSize = 28.sp, lineHeight = 32.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.3).sp,
+    hyphens = androidx.compose.ui.text.style.Hyphens.Auto, lineBreak = androidx.compose.ui.text.style.LineBreak.Heading
+)
+
 @Composable
 internal fun BeatPrimary(
     text: String,
@@ -130,3 +136,50 @@ internal fun Modifier.beatStage(accent: SkillAccent): Modifier = this
         // Spec 1 and 6: flat Surface 1 with a 2dp skill rule on top. No wash.
         drawRect(accent.bright.copy(alpha = 0.75f), Offset.Zero, androidx.compose.ui.geometry.Size(size.width, 2.dp.toPx()))
     }
+
+/** Response field shared by the production rooms: glass container, no outline, 22 dp corners, 48 dp+ target. */
+@Composable
+internal fun BeatResponseField(
+    value: String,
+    onValueChange: (String) -> Unit,
+    modifier: Modifier = Modifier,
+    label: String? = null,
+    enabled: Boolean = true,
+    minLines: Int = 4,
+) {
+    androidx.compose.material3.OutlinedTextField(
+        value = value,
+        onValueChange = onValueChange,
+        modifier = modifier.fillMaxWidth(),
+        minLines = minLines,
+        enabled = enabled,
+        label = label?.let { { Text(it) } },
+        shape = RoundedCornerShape(22.dp),
+        colors = androidx.compose.material3.OutlinedTextFieldDefaults.colors(
+            focusedContainerColor = Immersive.Glass,
+            unfocusedContainerColor = Immersive.Glass,
+            disabledContainerColor = Immersive.Glass,
+            errorContainerColor = Immersive.Glass,
+            focusedBorderColor = Color.Transparent,
+            unfocusedBorderColor = Color.Transparent,
+            disabledBorderColor = Color.Transparent,
+            errorBorderColor = Color.Transparent,
+            focusedTextColor = Color.White,
+            unfocusedTextColor = Color.White,
+            disabledTextColor = Color.White.copy(alpha = 0.7f),
+            cursorColor = Color.White
+        )
+    )
+}
+
+/** Status line for evaluation states: a quiet glass pill, red text only for errors. */
+@Composable
+internal fun BeatStatusNote(text: String, isError: Boolean = false, modifier: Modifier = Modifier) {
+    val palette = com.example.ui.theme.LocalVibePalette.current
+    Text(
+        text,
+        style = androidx.compose.material3.MaterialTheme.typography.bodySmall,
+        color = if (isError) palette.warningRed else palette.textSecondary,
+        modifier = modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Immersive.Glass).padding(horizontal = 14.dp, vertical = 10.dp)
+    )
+}

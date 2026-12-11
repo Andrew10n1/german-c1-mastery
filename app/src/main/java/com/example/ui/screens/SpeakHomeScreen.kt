@@ -183,7 +183,7 @@ fun SpeakHomeScreen(
     com.example.ui.ds.ImmersiveBackdrop(
         accent = com.example.ui.ds.SkillAccent.Sprechen,
         modifier = modifier,
-        decor = com.example.ui.ds.HeroDecor.Waves
+        decor = com.example.ui.ds.HeroDecor.Dots
     ) {
     Column(
         modifier = Modifier
@@ -199,7 +199,7 @@ fun SpeakHomeScreen(
         // DsBackAction is the nav-design lane's shared back control
         // (DesignSystem.kt); it must land before or with this file.
         Box(
-            Modifier.size(48.dp).clip(CircleShape).background(com.example.ui.ds.Immersive.Glass)
+            Modifier.size(48.dp).clip(CircleShape).background(com.example.ui.ds.Immersive.Surface1)
                 .pressScale(onBack).testTag("speak_back_btn"),
             contentAlignment = Alignment.Center
         ) {
@@ -209,7 +209,7 @@ fun SpeakHomeScreen(
         com.example.ui.ds.SkillScene(
             com.example.ui.ds.SceneKind.Sprechen,
             com.example.ui.ds.SkillAccent.Sprechen,
-            Modifier.fillMaxWidth().height(116.dp)
+            Modifier.fillMaxWidth().height(84.dp)
         )
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(
@@ -219,12 +219,13 @@ fun SpeakHomeScreen(
             )
             Text(
                 text = "Sag es auf Deutsch.",
-                style = androidx.compose.ui.text.TextStyle(fontSize = 40.sp, lineHeight = 44.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.5).sp),
+                style = com.example.ui.ds.daylightSerif(40.sp, lineHeightEm = 1.05f),
                 color = androidx.compose.ui.graphics.Color.White,
                 modifier = Modifier.semantics { heading() }
             )
         }
-        SpeakCard(modifier = Modifier.testTag("speak_persona_panel")) {
+        // Chips sit straight on the canvas under their kicker: one box less above the voice deck.
+        Column(modifier = Modifier.fillMaxWidth().testTag("speak_persona_panel"), verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
             Text("GESPRÄCHSPARTNER", style = com.example.ui.ds.DaylightLabel, color = SpeakAccent.glow)
             // Chips wrap into rows instead of scrolling sideways, so none is cut at the edge.
             androidx.compose.foundation.layout.FlowRow(
@@ -250,7 +251,7 @@ fun SpeakHomeScreen(
             Surface(
                 modifier = Modifier.fillMaxWidth().testTag("speak_coach_focus"),
                 shape = RoundedCornerShape(24.dp),
-                color = com.example.ui.ds.Immersive.Glass,
+                color = com.example.ui.ds.Immersive.Surface1,
                 border = null
             ) {
                 Column(
@@ -388,7 +389,7 @@ fun SpeakHomeScreen(
                 .fillMaxWidth()
                 .heightIn(min = 56.dp)
                 .clip(RoundedCornerShape(16.dp))
-                .background(com.example.ui.ds.Immersive.Surface1)
+                .background(com.example.ui.ds.Immersive.Glass)
                 .pressScale { vortragOpen = true }
                 .testTag("speak_vortrag_btn")
                 .padding(horizontal = 18.dp, vertical = 10.dp),
@@ -405,7 +406,7 @@ fun SpeakHomeScreen(
                 .fillMaxWidth()
                 .heightIn(min = 56.dp)
                 .clip(RoundedCornerShape(16.dp))
-                .background(com.example.ui.ds.Immersive.Surface1)
+                .background(com.example.ui.ds.Immersive.Glass)
                 .pressScale { partnerOpen = true }
                 .testTag("speak_partner_btn")
                 .padding(horizontal = 18.dp, vertical = 10.dp),
@@ -422,7 +423,7 @@ fun SpeakHomeScreen(
                 .fillMaxWidth()
                 .heightIn(min = 56.dp)
                 .clip(RoundedCornerShape(16.dp))
-                .background(com.example.ui.ds.Immersive.Surface1)
+                .background(com.example.ui.ds.Immersive.Glass)
                 .pressScale { kiPartnerOpen = true }
                 .testTag("speak_ki_partner_btn")
                 .padding(horizontal = 18.dp, vertical = 10.dp),
@@ -1473,7 +1474,7 @@ private fun SpeakCard(
     content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit
 ) {
     Column(
-        modifier = modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(com.example.ui.ds.Immersive.Glass).padding(contentPadding),
+        modifier = modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(com.example.ui.ds.Immersive.Surface1).padding(contentPadding),
         verticalArrangement = Arrangement.spacedBy(DsSpace.sm),
         content = content
     )
@@ -1524,7 +1525,7 @@ private fun SpeakChip(text: String, selected: Boolean, onClick: () -> Unit, modi
         modifier.heightIn(min = 48.dp)
             .then(if (tag != null) Modifier.testTag(tag) else Modifier)
             .clip(RoundedCornerShape(24.dp))
-            .background(if (selected) androidx.compose.ui.graphics.Color.White else com.example.ui.ds.Immersive.Glass)
+            .background(if (selected) androidx.compose.ui.graphics.Color.White else com.example.ui.ds.Immersive.Surface2)
             .pressScale(onClick).padding(horizontal = 18.dp),
         contentAlignment = Alignment.Center
     ) {

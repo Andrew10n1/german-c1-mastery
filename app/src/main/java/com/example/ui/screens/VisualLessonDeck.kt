@@ -267,7 +267,7 @@ private fun SeeStage(
     grammarVisual: @Composable (() -> Unit)?
 ) {
     val palette = LocalVibePalette.current
-    Text(slide.headline, style = androidx.compose.ui.text.TextStyle(fontSize = 28.sp, lineHeight = 32.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.3).sp, hyphens = androidx.compose.ui.text.style.Hyphens.Auto, lineBreak = androidx.compose.ui.text.style.LineBreak.Heading), color = Color.White)
+    Text(slide.headline, style = BeatHeadlineStyle, color = Color.White)
     // Hosted visual: only when the beat declared support AND the host
     // supplied the matching visualisation. Anything else renders the
     // slide's own diagram — a beat with no declared support never gets a
@@ -326,7 +326,7 @@ private fun CompressStage(slide: VisualSlide, compressed: Boolean) {
     val ms = Motion.ENTER_MS
     Text(
         if (compressed) "So klingt es präziser" else "So sagst du es im Alltag",
-        style = androidx.compose.ui.text.TextStyle(fontSize = 28.sp, lineHeight = 32.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.3).sp),
+        style = BeatHeadlineStyle,
         color = Color.White
     )
     // Before: one tile per word. After tapping "Verdichten" the tiles fold away and the
@@ -393,7 +393,7 @@ private fun WordTile(word: String, color: Color) {
 private fun ExampleStage(slide: VisualSlide) {
     val palette = LocalVibePalette.current
     val key = slide.highlightRule.substringBefore("+").trim()
-    Text("Im Satz", style = androidx.compose.ui.text.TextStyle(fontSize = 28.sp, lineHeight = 32.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.3).sp), color = Color.White)
+    Text("Im Satz", style = BeatHeadlineStyle, color = Color.White)
     Surface(
         shape = RoundedCornerShape(palette.visualStyle.optionRadiusDp.dp),
         color = com.example.ui.ds.Immersive.Glass,
@@ -421,7 +421,7 @@ private fun TrapStage(slide: VisualSlide, shown: Boolean) {
     val palette = LocalVibePalette.current
     // Reduced motion, read once per function: the snap-in below collapses
     // to an instant reveal under reduced motion.
-    Text("Achtung, Falle", style = androidx.compose.ui.text.TextStyle(fontSize = 28.sp, lineHeight = 32.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.3).sp), color = Color.White)
+    Text("Achtung, Falle", style = BeatHeadlineStyle, color = Color.White)
     if (!shown) {
         // The bait: a closed trap. Warning-red frame, the dare — the
         // learner knows something is wrong here before they see what.

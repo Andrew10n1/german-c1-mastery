@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -78,18 +77,10 @@ internal fun renderVisualSituationBeat(
                     if (med.targetRegister != "neutral") {
                         Text("REGISTER: " + med.targetRegister, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
                     }
-                    Text(med.sourceMaterial, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
-                    Text("Adressat: " + med.recipientContext, style = MaterialTheme.typography.labelMedium, color = palette.textSecondary)
-                    if (med.criticalPitfallsToAvoid.isNotEmpty()) {
-                        Text("Typische Fallstricke:", style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
-                        med.criticalPitfallsToAvoid.forEach { pit ->
-                            Text("· " + pit, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
-                        }
-                    }
-                    BeatGhost(
-                        text = if (showModel) "Muster ausblenden" else "Musterreformulierung ansehen",
-                        onClick = { showModel = !showModel },
-                        background = palette.elevatedSurface
+                    com.example.ui.ds.AppButton(
+                        if (showModel) "Muster ausblenden" else "Musterreformulierung ansehen",
+                        { showModel = !showModel },
+                        style = com.example.ui.ds.AppButtonStyle.Tertiary
                     )
                     if (showModel) {
                         Text(med.targetReformulationModel, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
@@ -101,20 +92,19 @@ internal fun renderVisualSituationBeat(
                 "Fasse die wesentlichen Informationen für den genannten Adressaten zusammen. Bewahre die Aussage, passe Register und Detailtiefe an und vermeide die markierten Fallstricke.",
                 style = MaterialTheme.typography.bodyMedium, color = palette.textSecondary
             )
-            OutlinedTextField(
+            BeatResponseField(
                 value = response,
                 onValueChange = {
                     response = it.take(5000)
                     if (evalState is SituationEvalUiState.Error) onReset()
                 },
-                modifier = Modifier.fillMaxWidth().testTag("situation_response_input"),
-                minLines = 4,
-                enabled = evalState !is SituationEvalUiState.Loading && evalState !is SituationEvalUiState.Success,
-                label = { Text("Deine eigene Formulierung") }
+                modifier = Modifier.testTag("situation_response_input"),
+                label = "Deine eigene Formulierung",
+                enabled = evalState !is SituationEvalUiState.Loading && evalState !is SituationEvalUiState.Success
             )
             when (evalState) {
-                is SituationEvalUiState.Loading -> Text("Deine Antwort wird bewertet …", color = palette.textSecondary)
-                is SituationEvalUiState.Error -> Text(evalState.message, color = palette.warningRed)
+                is SituationEvalUiState.Loading -> BeatStatusNote("Deine Antwort wird bewertet …")
+                is SituationEvalUiState.Error -> BeatStatusNote(evalState.message, isError = true)
                 else -> Unit
             }
             if (evalState !is SituationEvalUiState.Success) {
@@ -151,7 +141,7 @@ internal fun renderVisualSituationBeat(
             ) {
                 Column(Modifier.padding(DsSpace.xl), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
                     Text("SITUATION", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
-                    Text(exercise.title, style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), color = palette.imprintStageText)
+                    Text(exercise.title, style = MaterialTheme.typography.headlineSmall, color = palette.imprintStageText)
                     Text(exercise.learningObjective, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
                     if (exercise.context.isNotBlank()) Text("Kontext: " + exercise.context, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
                     if (exercise.subRegister.isNotBlank()) Text("Register: " + exercise.subRegister, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
@@ -168,20 +158,19 @@ internal fun renderVisualSituationBeat(
                 }
             }
             Text("DEINE ANTWORT", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
-            OutlinedTextField(
+            BeatResponseField(
                 value = response,
                 onValueChange = {
                     response = it.take(5000)
                     if (evalState is SituationEvalUiState.Error) onReset()
                 },
-                modifier = Modifier.fillMaxWidth().testTag("situation_response_input"),
-                minLines = 4,
-                enabled = evalState !is SituationEvalUiState.Loading && evalState !is SituationEvalUiState.Success,
-                label = { Text("Deine eigene Formulierung") }
+                modifier = Modifier.testTag("situation_response_input"),
+                label = "Deine eigene Formulierung",
+                enabled = evalState !is SituationEvalUiState.Loading && evalState !is SituationEvalUiState.Success
             )
             when (evalState) {
-                is SituationEvalUiState.Loading -> Text("Deine Antwort wird bewertet …", color = palette.textSecondary)
-                is SituationEvalUiState.Error -> Text(evalState.message, color = palette.warningRed)
+                is SituationEvalUiState.Loading -> BeatStatusNote("Deine Antwort wird bewertet …")
+                is SituationEvalUiState.Error -> BeatStatusNote(evalState.message, isError = true)
                 else -> Unit
             }
             if (evalState !is SituationEvalUiState.Success) {
