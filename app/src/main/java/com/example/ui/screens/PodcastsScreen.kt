@@ -430,11 +430,13 @@ private fun PodcastList(
                     is PodcastRow.Episode -> EpisodeCard(row.entry, onClick = { onOpen(row.entry) })
                 }
             }
-            item(key = "footer") {
-                Column(Modifier.fillMaxWidth().padding(top = 20.dp).testTag("podcasts_footer")) {
-                    SbeKicker("Quellen", color = SbeColors.TextTertiary)
-                    Spacer(Modifier.height(6.dp))
-                    PodBody(catalogue.footerDe, color = SbeColors.TextTertiary, size = 13.sp)
+            catalogue?.footerDe?.let { footer ->
+                item(key = "footer") {
+                    Column(Modifier.fillMaxWidth().padding(top = 20.dp).testTag("podcasts_footer")) {
+                        SbeKicker("Quellen", color = SbeColors.TextTertiary)
+                        Spacer(Modifier.height(6.dp))
+                        PodBody(footer, color = SbeColors.TextTertiary, size = 13.sp)
+                    }
                 }
             }
         }
