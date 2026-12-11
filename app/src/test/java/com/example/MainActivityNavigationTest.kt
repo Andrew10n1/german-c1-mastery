@@ -79,9 +79,9 @@ class MainActivityNavigationTest {
     }
 
     @Test
-    fun lesesaalBelongsToBibliothekAndReturnsToItsRoot() {
-        assertEquals(ROUTE_BIBLIOTHEK, dockRouteFor(ROUTE_LESESAAL))
-        assertEquals(true, shouldReturnToDockRoot(ROUTE_LESESAAL, ROUTE_BIBLIOTHEK))
+    fun lesesaalBelongsToEntdeckenAndReturnsToItsRoot() {
+        assertEquals(ROUTE_EXPLORE, dockRouteFor(ROUTE_LESESAAL))
+        assertEquals(true, shouldReturnToDockRoot(ROUTE_LESESAAL, ROUTE_EXPLORE))
     }
 
     @Test fun discoveryShelvesKeepEntdeckenSelected() {

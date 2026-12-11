@@ -1,15 +1,21 @@
 package com.example
 
+import android.content.ContentValues
 import android.content.Intent
+import android.graphics.Bitmap
+import android.provider.MediaStore
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToIndex
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -21,6 +27,22 @@ class PrimaryNavigationDeviceTest {
 
     private fun await(tag: String) = compose.waitUntil(30_000) {
         compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
+    }
+
+    private fun capture(name: String) {
+        compose.waitForIdle()
+        val instrumentation = InstrumentationRegistry.getInstrumentation()
+        instrumentation.uiAutomation.waitForIdle(250, 3_000)
+        val image = requireNotNull(instrumentation.uiAutomation.takeScreenshot())
+        val resolver = instrumentation.targetContext.contentResolver
+        val uri = requireNotNull(resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, ContentValues().apply {
+            put(MediaStore.MediaColumns.DISPLAY_NAME, "nav-$name.png")
+            put(MediaStore.MediaColumns.MIME_TYPE, "image/png")
+            put(MediaStore.MediaColumns.RELATIVE_PATH, "Download/sonare-queue-evidence/")
+            put(MediaStore.MediaColumns.IS_PENDING, 1)
+        }))
+        requireNotNull(resolver.openOutputStream(uri)).use { assertTrue(image.compress(Bitmap.CompressFormat.PNG, 100, it)) }
+        resolver.update(uri, ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }, null, null)
     }
 
     private fun back() = compose.activityRule.scenario.onActivity {
@@ -39,7 +61,12 @@ class PrimaryNavigationDeviceTest {
         compose.onNodeWithText("Videos", ignoreCase = true).assertIsSelected()
         compose.onNodeWithTag("explore_feed").performScrollToIndex(1)
         compose.onNodeWithTag("explore_card_easy-german").performClick()
-        await("podcasts")
+        compose.waitUntil(30_000) {
+            listOf("yt_detail_yt_easy_german", "yt_error").any { tag ->
+                compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
+            }
+        }
+        capture("video-channel")
         compose.onNodeWithTag("nav_explore").assertIsSelected()
         back()
         await("explore_feed")
@@ -58,6 +85,7 @@ class PrimaryNavigationDeviceTest {
             putExtra(EXTRA_OPEN_DESTINATION, DEST_REVIEWS)
         })
         await("flashcards_overview")
+        capture("reminder")
         compose.onNodeWithTag("nav_session").assertDoesNotExist()
         back()
         await("nav_session")
@@ -69,8 +97,47 @@ class PrimaryNavigationDeviceTest {
             putExtra(Intent.EXTRA_TEXT, "Ein Testsatz für die Navigation.")
         })
         await("meine_quellen_input")
+        capture("shared-text")
         compose.onNodeWithTag("nav_explore").assertIsSelected()
         back()
         await("explore_feed")
     }
+
+    @Test fun walkReadingAndAudioCataloguesFromTheirNewHomes() {
+        await("nav_studio")
+        compose.onNodeWithTag("nav_studio").performClick()
+        compose.onNodeWithTag("studio_start_reading").performScrollTo().performClick()
+        compose.waitUntil(30_000) { compose.onAllNodesWithText("Lesetraining").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("lesesaal_anchor_header").assertDoesNotExist()
+        capture("reading-practice")
+        back()
+        await("nav_studio")
+        compose.onNodeWithTag("nav_studio").assertIsSelected()
+
+        compose.onNodeWithTag("nav_library").performClick()
+        compose.onNodeWithTag("library_reading_room").performClick()
+        compose.onNodeWithTag("nav_explore").assertIsSelected()
+
+        fun tab(index: Int, label: String) {
+            compose.onNodeWithTag("explore_section_index").performScrollToIndex(index)
+            compose.onNodeWithText(label).performClick().assertIsSelected()
+        }
+        fun openShelf(index: Int, label: String, destination: String, image: String) {
+            compose.onNodeWithTag("explore_shelves").performScrollToIndex(index)
+            compose.onNodeWithTag("explore_shelf_$label").performClick()
+            await(destination)
+            capture(image)
+            back()
+            await("explore_feed")
+        }
+        tab(1, "Artikel")
+        openShelf(0, "Lesesaal", "lesesaal_anchor_header", "reading-room")
+        openShelf(1, "Originaltexte", "lesetexte", "original-texts")
+        openShelf(2, "Meine Quellen", "meine_quellen_input", "my-sources")
+        tab(3, "Podcasts")
+        openShelf(0, "Podcast-Mediathek", "podcasts", "podcasts")
+        openShelf(1, "Hörbuch", "hoerbuch", "audiobooks")
+        compose.onNodeWithText("Podcasts").assertIsSelected()
+    }
+
 }

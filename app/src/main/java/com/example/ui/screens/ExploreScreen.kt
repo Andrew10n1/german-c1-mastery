@@ -385,7 +385,8 @@ fun ExploreScreen(
                         val shelves = when (selectedTab) {
                             ExploreTab.PODCASTS -> listOf("Podcast-Mediathek" to com.example.ROUTE_PODCASTS, "Hörbuch" to com.example.ROUTE_HOERBUCH)
                             ExploreTab.VIDEOS -> listOf("Video-Mediathek" to com.example.ROUTE_VIDEO_CATALOGUE)
-                            ExploreTab.ARTIKEL, ExploreTab.MAGAZIN -> listOf("Originaltexte" to com.example.ROUTE_LESETEXTE, "Meine Quellen" to com.example.ROUTE_MEINE_QUELLEN)
+                            ExploreTab.ARTIKEL -> listOf("Lesesaal" to com.example.ROUTE_LESESAAL, "Originaltexte" to com.example.ROUTE_LESETEXTE, "Meine Quellen" to com.example.ROUTE_MEINE_QUELLEN)
+                            ExploreTab.MAGAZIN -> emptyList()
                             ExploreTab.ABGESCHLOSSEN -> emptyList()
                         }
                         if (shelves.isNotEmpty()) {
