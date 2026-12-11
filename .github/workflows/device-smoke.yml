@@ -98,6 +98,13 @@ jobs:
             ./gradlew :app:connectedDebugAndroidTest -PallAbis=true -Pandroid.testInstrumentationRunnerArguments.class=com.example.PrimaryNavigationDeviceTest#coreScreensStayReachableAtLargeTextAndNarrowWidth --no-daemon --stacktrace || (adb pull /sdcard/Download/sonare-queue-evidence/. emulator-shots/queue/; exit 1)
             adb shell wm size reset && adb shell wm density reset && adb shell settings put system font_scale 1.0
             for name in a11y-01-studio a11y-02-library a11y-03-originals; do adb pull "/sdcard/Download/sonare-queue-evidence/nav-$name.png" "emulator-shots/queue/nav-$name.png" || exit 1; test -s "emulator-shots/queue/nav-$name.png" || exit 1; done
+            # Gradle's connected task can uninstall the prior app after the narrow run.
+            # Install and replay onboarding at normal dimensions before MainActivity tests.
+            adb install -r app/build/outputs/apk/debug/app-debug.apk
+            adb shell am force-stop com.aistudio.germanc1.vxmqpl.debug
+            adb shell monkey -p com.aistudio.germanc1.vxmqpl.debug -c android.intent.category.LAUNCHER 1
+            timeout 110 python3 tools/emulator/tab_walk.py --onboarding-only --prefix warm
+            grep -q 'DOCK REACHED: True' emulator-shots/warm_tab_walk_log.txt
             ./gradlew :app:connectedDebugAndroidTest -PallAbis=true -Pandroid.testInstrumentationRunnerArguments.class=com.example.PodcastPlaybackProbeTest,com.example.GeneratedAudioCacheProbeTest,com.example.WeaknessReviewRouteInstrumentedTest,com.example.WeaknessReviewUiRouteTest,com.example.AnkiApkgImportDeviceTest,com.example.PodcastDownloadCardDeviceTest,com.example.SonareQueueDeviceTest,com.example.PrimaryNavigationDeviceTest --no-daemon --stacktrace || (mkdir -p emulator-shots/queue; adb pull /sdcard/Download/sonare-queue-evidence/. emulator-shots/queue/; exit 1)
             mkdir -p emulator-shots/queue
             for name in retention-95 placement-skills watch-controls transcript-exercise fatigue-suggestion explore-video-sources heute-compact-path heute-reasons; do adb pull "/sdcard/Download/sonare-queue-evidence/$name.png" "emulator-shots/queue/$name.png" || exit 1; done

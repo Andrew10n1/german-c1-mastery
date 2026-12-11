@@ -29,6 +29,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -395,6 +396,8 @@ fun FloatingDockNavigationBar(
     val palette = LocalVibePalette.current
     // -1 when the route matches no destination (B-P1-9): no tab is selected
     // instead of wrongly highlighting the first one.
+    val config = androidx.compose.ui.platform.LocalConfiguration.current
+    val wrapLabels = config.fontScale >= 1.45f && config.screenWidthDp <= 380
     val activeIdx = destinations.indexOfFirst { it.route == currentRoute }
 
     // Docked editorial bar (26 Nov 2026 redesign, Instinct): edge-to-edge surface,
@@ -428,7 +431,7 @@ fun FloatingDockNavigationBar(
                 .fillMaxWidth()
                 .navigationBarsPadding()
                 .padding(horizontal = 8.dp, vertical = 8.dp)
-                .height(60.dp)
+                .heightIn(min = if (wrapLabels) 82.dp else 60.dp)
                 .selectableGroup(),
             horizontalArrangement = Arrangement.SpaceEvenly
         ) {
@@ -436,6 +439,7 @@ fun FloatingDockNavigationBar(
                 key(idx) {
                     DockItem(
                         dest = dest,
+                        wrapLabel = wrapLabels,
                         selected = idx == activeIdx,
                         onSelect = { onSelect(dest.route) }
                     )
@@ -455,6 +459,7 @@ fun FloatingDockNavigationBar(
 @Composable
 private fun RowScope.DockItem(
     dest: DockDestinationSpec,
+    wrapLabel: Boolean,
     selected: Boolean,
     onSelect: () -> Unit
 ) {
@@ -480,7 +485,7 @@ private fun RowScope.DockItem(
     Column(
         modifier = Modifier
             .weight(1f)
-            .fillMaxHeight()
+            .heightIn(min = if (wrapLabel) 78.dp else 60.dp)
             .minimumInteractiveComponentSize()
             .clip(RoundedCornerShape(palette.visualStyle.optionRadiusDp.dp))
             .selectable(
@@ -529,14 +534,20 @@ private fun RowScope.DockItem(
                 )
             }
         }
+        val displayLabel = if (!wrapLabel) dest.label else when (dest.label) {
+            "Entdecken" -> "Ent\u00addecken"
+            "Bibliothek" -> "Biblio\u00adthek"
+            else -> dest.label
+        }
         Text(
-            text = dest.label,
+            text = displayLabel,
             style = MaterialTheme.typography.labelSmall.copy(
                 fontWeight = FontWeight.Medium, // one active indicator only (the pill); no weight jump
                 letterSpacing = 0.5.sp
             ),
             color = labelTint,
-            maxLines = 1,
+            maxLines = if (wrapLabel) 2 else 1,
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.padding(top = 3.dp)
         )
