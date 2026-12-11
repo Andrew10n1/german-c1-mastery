@@ -253,7 +253,7 @@ fun VisualSessionBeat(
             ) {
                 val isAuthenticStage = beat.authenticLessonStageId != null &&
                     beat.authenticListeningMission == null && beat.readingPassage == null
-                if (!isAuthenticStage && visualBeatType != VisualBeatType.VISUAL_SITUATION) {
+                if (!isAuthenticStage && !beat.isPredictionOpening && visualBeatType != VisualBeatType.VISUAL_SITUATION) {
                     BeatHeader(beat = beat, accent = beatAccent, scene = beatScene)
                 }
                 val gatePass = beatHasRenderableContent(
@@ -450,7 +450,7 @@ internal fun VisualBeatBottomAction(
             .padding(horizontal = DsSpace.screenX, vertical = DsSpace.md)
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
-            BeatPrimary(text = "Weiter zum nächsten Schritt", onClick = onContinue, testTag = "beat_continue_btn")
+            BeatPrimary(text = if (beat.isPredictionOpening) "Weiter" else "Weiter zum nächsten Schritt", onClick = onContinue, testTag = "beat_continue_btn")
             // 6 Dec 2026 (worker 3, owner directive P0.1): the generic continue is
             // Viewed-only (P0.1a: it records no practice evidence). A passive beat
             // says so under the button; an interactive beat earns Practised/

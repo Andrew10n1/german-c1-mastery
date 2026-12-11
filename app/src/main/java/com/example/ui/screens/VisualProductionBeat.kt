@@ -644,7 +644,9 @@ internal fun renderVisualProductionBeat(
                     pillar = beat.targetPillar,
                     pillarColor = pillarColor,
                     anchorImageUrl = beat.anchorImageUrl,
-                    anchorImageCreditDe = beat.anchorImageCreditDe
+                    anchorImageCreditDe = beat.anchorImageCreditDe,
+                    taskFirst = beat.isPredictionOpening,
+                    predictionOpening = beat.isPredictionOpening
                 )
             }
         }
