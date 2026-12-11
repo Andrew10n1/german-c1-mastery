@@ -303,6 +303,29 @@ class PrimaryNavigationDeviceTest {
         capture("journey-07-return")
     }
 
+    @Test fun coreScreensStayReachableAtLargeTextAndNarrowWidth() {
+        val configuration = InstrumentationRegistry.getInstrumentation().targetContext.resources.configuration
+        val narrow = configuration.screenWidthDp <= 340 && configuration.fontScale >= 1.6f
+        org.junit.Assume.assumeTrue("Dedicated narrow run is required", narrow)
+        await("nav_session")
+        compose.onNodeWithTag("nav_studio").performClick().assertIsSelected()
+        compose.onNodeWithTag("studio_start_reading").performScrollTo().assertIsDisplayed()
+        capture("a11y-01-studio")
+        compose.onNodeWithTag("nav_library").performClick().assertIsSelected()
+        compose.onNodeWithTag("library_filter_1").performScrollTo().performClick().assertIsSelected()
+        capture("a11y-02-library")
+        compose.onNodeWithTag("nav_explore").performClick().assertIsSelected()
+        compose.onNodeWithTag("explore_section_index").performScrollToIndex(1)
+        compose.onNodeWithTag("explore_tab_ARTIKEL").performClick().assertIsSelected()
+        compose.onNodeWithTag("explore_shelves").performScrollToIndex(1)
+        compose.onNodeWithTag("explore_shelf_Originaltexte").performClick()
+        await("lesetexte_list")
+        capture("a11y-03-originals")
+        back()
+        await("explore_feed")
+        compose.onNodeWithTag("nav_explore").assertIsSelected()
+    }
+
     @Test fun walkReadingAndAudioCataloguesFromTheirNewHomes() {
         await("nav_studio")
         compose.onNodeWithTag("nav_studio").performClick()
