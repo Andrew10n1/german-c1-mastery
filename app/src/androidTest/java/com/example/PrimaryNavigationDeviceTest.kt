@@ -48,6 +48,19 @@ class PrimaryNavigationDeviceTest {
         it.onBackPressedDispatcher.onBackPressed()
     }
 
+    @Test fun openTheRealVocabDeckFromStudio() {
+        await("nav_studio")
+        compose.onNodeWithTag("nav_studio").performClick()
+        compose.onNodeWithTag("studio_tool_review").performScrollTo().performClick()
+        await("flashcards_start")
+        compose.onNodeWithTag("flashcards_start").performClick()
+        await("flashcards_card")
+        compose.onNodeWithTag("flashcards_input").assertIsDisplayed()
+        capture("vocab-cloze-live-deck")
+        compose.onNodeWithTag("vocab_learn").performClick()
+        await("flashcards_answer")
+    }
+
     @Test fun dockSwitchesAndKeepsExploreSelectionAndChannelBackStack() {
         await("nav_session")
         compose.onNodeWithTag("nav_session").assertIsSelected()

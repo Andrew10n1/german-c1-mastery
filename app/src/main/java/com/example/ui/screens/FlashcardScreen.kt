@@ -94,6 +94,9 @@ import com.example.ui.ds.HubAccent
 import com.example.ui.ds.Immersive
 import com.example.ui.ds.PaletteB
 import com.example.ui.ds.daylightSerif
+import com.example.data.settings.ContentPrefs
+import com.example.data.settings.contentDataStore
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -320,7 +323,7 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, o
     val states = remember { reviewRepository.load().toMutableMap() }
     val before = remember { VocabCoverage.knownCoverage(d.corpusTokens, VocabCoverage.knownTokens(knownExpressions(deck, states, 0))) }
     val trainedBefore = remember { states.size }
-    val queue = remember { mutableStateListOf<Flashcard>().also { it.addAll(FlashcardEngine.buildSession(deck, states, today, rankOf = d.ranker?.let { r -> { c: Flashcard -> r.rankOfExpression(c.expression) } })) } }
+    val queue = remember { mutableStateListOf<Flashcard>().also { it.addAll(FlashcardEngine.buildSession(deck, states, today, size = VOCAB_SESSION_SIZE, rankOf = d.ranker?.let { r -> { c: Flashcard -> r.rankOfExpression(c.expression) } })) } }
     var position by remember { mutableIntStateOf(0) }
     var requeued by remember { mutableStateOf(setOf<String>()) }
     val startedAt = remember { System.currentTimeMillis() }
@@ -343,14 +346,11 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, o
 
     val card = queue[position]
     var typed by remember(position) { mutableStateOf("") }
-    val focusRequester = remember { FocusRequester() }
     var result by remember(position) { mutableStateOf<CardGrade?>(null) }
     var selfRated by remember(position) { mutableStateOf(false) }
     var nextDue by remember(position) { mutableStateOf("") }
     var revealed by remember(position) { mutableStateOf(false) }
-    var hint by remember(position) { mutableStateOf(false) }
-    val hasCloze = card.clozeAnswer != null
-    val answer = if (hasCloze) card.clozeAnswer!! else card.expression
+    val answer = card.clozeAnswer ?: card.expression
 
     fun finish(grade: CardGrade, self: Boolean = false) {
         result = grade
@@ -380,105 +380,69 @@ private fun FlashcardSession(d: FlashData, store: FlashcardStore, today: Long, o
         if (result == null && !revealed && typed.isNotBlank() && FlashcardEngine.checkAnswer(typed, answer) == CardGrade.KNEW) finish(CardGrade.KNEW)
     }
     LaunchedEffect(result) { if (result == CardGrade.KNEW || result == CardGrade.EASY) { delay(550); position++ } }
-    LaunchedEffect(position) { if (hasCloze) runCatching { focusRequester.requestFocus() } }
-
     Box(Modifier.fillMaxSize()) {
-        Column(Modifier.fillMaxSize().imePadding().padding(horizontal = 26.dp)) {
-            Spacer(Modifier.height(12.dp))
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.weight(1f).height(2.dp).background(OnDark.copy(alpha = 0.12f))) {
-                    Box(Modifier.fillMaxWidth(position.toFloat() / queue.size).height(2.dp).background(Immersive.Violet))
-                }
-                Text("${position + 1}/${queue.size}", style = DaylightLabel, color = Soft, modifier = Modifier.padding(start = 12.dp).testTag("flashcards_progress"))
-                Box(
-                    Modifier.padding(start = 8.dp).size(48.dp).clip(RoundedCornerShape(12.dp))
-                        .clickable(role = Role.Button, onClick = { requestQuit() })
-                        .semantics { contentDescription = "Sitzung beenden" }
-                        .testTag("flashcards_back"),
-                    contentAlignment = Alignment.Center
-                ) { Icon(Icons.Rounded.Close, contentDescription = null, tint = OnDark.copy(alpha = 0.75f), modifier = Modifier.size(24.dp)) }
+        if (!revealed && result == null) {
+            val context = LocalContext.current
+            val speech = com.example.audio.rememberGermanSpeechRecognizerController()
+            var armed by remember(position) { mutableStateOf(false) }
+            var micMessage by remember(position) { mutableStateOf<String?>(null) }
+            var voiceAllowed by remember { mutableStateOf(false) }
+            LaunchedEffect(context) {
+                voiceAllowed = runCatching {
+                    context.applicationContext.contentDataStore.data.first()[ContentPrefs.VOICE_RECORDING_CONSENT] == true
+                }.getOrDefault(false)
             }
-            Spacer(Modifier.weight(1f))
-            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                Column(Modifier.fillMaxWidth().testTag("flashcards_card"), horizontalAlignment = Alignment.CenterHorizontally) {
-                val prompt = if (hasCloze) card.clozeSentence!! else card.meaningEn
-                val shown = if ((result != null || revealed) && hasCloze) card.exampleDe else prompt
-                Text(
-                    emberBlanks(shown, if (hasCloze && result == null && !revealed) typed else null),
-                    style = daylightSerif(30.sp),
-                    color = OnDark,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth().clickable(onClickLabel = if (hasCloze) "Fehlendes Wort eintippen" else null) { runCatching { focusRequester.requestFocus() } }.testTag("flashcards_prompt")
-                )
-                Spacer(Modifier.height(16.dp))
-                if (hasCloze) Text(card.meaningEn, style = DaylightLabel.copy(letterSpacing = 0.sp, lineHeight = 18.sp), color = Soft, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
-                else Text("Welcher Ausdruck passt?", style = DaylightLabel.copy(letterSpacing = 0.sp), color = Soft, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
-                AnimatedVisibility(visible = hint && result == null, enter = fadeIn(), exit = fadeOut()) {
-                    Text("Beginnt mit „${answer.take(1)}“", style = DaylightLabel.copy(letterSpacing = 0.sp), color = Ember, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 10.dp))
-                }
+            val permission = androidx.activity.compose.rememberLauncherForActivityResult(
+                androidx.activity.result.contract.ActivityResultContracts.RequestPermission()
+            ) { allowed ->
+                if (allowed) { armed = true; speech.startListening() }
+                else micMessage = "Mikrofon nicht freigegeben. Du kannst weiter tippen."
+            }
+            LaunchedEffect(speech.finalTranscription, armed) {
+                if (armed && speech.finalTranscription.isNotBlank()) {
+                    typed = speech.finalTranscription.trim().take(120)
+                    armed = false
                 }
             }
-            Spacer(Modifier.weight(if (revealed && result == null) 0.12f else 1f))
-            if (result == null) {
-                if (!revealed) {
-                    // Persistent input label (audit, 3 Dec 2026): a placeholder is not a
-                    // label, so the caption stays on screen while typing.
-                    Text(
-                        if (hasCloze) "FEHLENDES WORT EINTIPPEN" else "AUSDRUCK EINTIPPEN",
-                        style = DaylightLabel, color = Soft, textAlign = TextAlign.Center,
-                        modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp).testTag("flashcards_input_label")
-                    )
-                    if (hasCloze) {
-                        // Inline typing: the hidden field captures the keys, the blank in the
-                        // sentence fills with what is typed (Lingvist feel, 3 Dec 2026).
-                        BasicTextField(
-                            value = typed, onValueChange = { typed = it }, singleLine = true,
-                            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                            keyboardActions = KeyboardActions(onDone = { if (typed.isNotBlank()) check() }),
-                            modifier = Modifier.size(1.dp).alpha(0f).focusRequester(focusRequester)
-                                .semantics { contentDescription = "Fehlendes Wort eintippen"; stateDescription = if (typed.isBlank()) "leer" else typed }
-                                .testTag("flashcards_input")
-                        )
-                    } else {
-                        Column(Modifier.fillMaxWidth().padding(bottom = 14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                            Box(Modifier.fillMaxWidth().padding(vertical = 10.dp), contentAlignment = Alignment.Center) {
-                                BasicTextField(
-                                    value = typed, onValueChange = { typed = it }, singleLine = true,
-                                    textStyle = daylightSerif(24.sp).copy(color = OnDark, textAlign = TextAlign.Center),
-                                    cursorBrush = SolidColor(Ember),
-                                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                                    keyboardActions = KeyboardActions(onDone = { if (typed.isNotBlank()) check() }),
-                                    modifier = Modifier.fillMaxWidth().semantics { contentDescription = "Ausdruck eintippen" }.testTag("flashcards_input")
-                                )
-                                if (typed.isEmpty()) Text("hier tippen", style = daylightSerif(20.sp, italic = true), color = Soft.copy(alpha = 0.7f))
-                            }
-                            Box(Modifier.width(220.dp).height(2.dp).background(if (typed.isEmpty()) OnDark.copy(alpha = 0.3f) else Immersive.Violet))
+            androidx.compose.runtime.DisposableEffect(position) { onDispose { speech.cancelListening() } }
+            val metadata = d.byId[card.id]
+            val otherExample = remember(card.id) { deck.firstOrNull { candidate ->
+                candidate.id != card.id && candidate.expression.equals(card.expression, ignoreCase = true) &&
+                    candidate.exampleDe.isNotBlank() && candidate.exampleDe != card.exampleDe &&
+                    !Regex("(?<![\\p{L}])" + Regex.escape(answer) + "(?![\\p{L}])", RegexOption.IGNORE_CASE).containsMatchIn(candidate.exampleDe)
+            }?.exampleDe }
+            VocabClozeCard(
+                content = VocabClozeContent(card.clozeSentence, answer, card.meaningEn, metadata?.grammarTag,
+                    contextDe = otherExample),
+                position = position + 1, total = queue.size, typed = typed, onTyped = { typed = it },
+                onCheck = { if (typed.isNotBlank()) check() }, onLearn = { revealed = true }, onHome = ::requestQuit,
+                onMic = {
+                    when {
+                        speech.isListening -> speech.stopListening()
+                        !speech.isAvailable -> micMessage = "Spracherkennung nicht verfügbar. Du kannst weiter tippen."
+                        !voiceAllowed -> micMessage = "Aktiviere Spracheingabe zuerst im Profil. Du kannst weiter tippen."
+                        androidx.core.content.ContextCompat.checkSelfPermission(context, android.Manifest.permission.RECORD_AUDIO) == android.content.pm.PackageManager.PERMISSION_GRANTED -> {
+                            armed = true; micMessage = null; speech.startListening()
                         }
+                        else -> permission.launch(android.Manifest.permission.RECORD_AUDIO)
                     }
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
-                        IconAction("flashcards_hint", "Hinweis zeigen", { hint = true }, Icons.Rounded.Lightbulb)
-                        Box(Modifier.weight(1f).padding(horizontal = 16.dp)) { com.example.ui.ds.ImmersiveButton("Prüfen", { if (typed.isNotBlank()) check() }, "flashcards_check", Modifier.height(52.dp), accent = Acc) }
-                        IconAction("flashcards_reveal", "Lösung zeigen", { revealed = true }, Icons.Rounded.Visibility)
-                    }
-                } else {
-                    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text(answer, style = daylightSerif(40.sp), color = OnDark, textAlign = TextAlign.Center, modifier = Modifier.testTag("flashcards_answer"))
-                        Spacer(Modifier.height(8.dp))
-                        Text("Wie gut wusstest du es?", style = DaylightLabel.copy(letterSpacing = 0.sp), color = Soft, textAlign = TextAlign.Center)
-                        Spacer(Modifier.height(14.dp))
-                        // Self-rating with the scheduler's real next interval under each label.
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            SelfGrade.entries.forEach { sg ->
-                                GradeButton(
-                                    sg, FlashcardSessionLogic.hintFor(sg.grade, states[card.id], today),
-                                    { finish(sg.grade, self = true) }, Modifier.weight(1f)
-                                )
-                            }
-                        }
+                }, micActive = speech.isListening, micMessage = micMessage ?: speech.errorMessage
+            )
+        }
+        if (revealed && result == null) {
+            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
+                horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                IconAction("flashcards_back", "Sitzung beenden", ::requestQuit, Icons.Rounded.Close)
+                Text(answer, style = daylightSerif(40.sp), color = OnDark, textAlign = TextAlign.Center, modifier = Modifier.testTag("flashcards_answer"))
+                if (card.exampleDe.isNotBlank()) Text(card.exampleDe, style = daylightSerif(25.sp), color = OnDark)
+                Text("Wie gut wusstest du es?", style = DaylightLabel, color = Soft)
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    SelfGrade.entries.forEach { sg ->
+                        GradeButton(sg, FlashcardSessionLogic.hintFor(sg.grade, states[card.id], today),
+                            { finish(sg.grade, self = true) }, Modifier.weight(1f))
                     }
                 }
             }
-            Spacer(Modifier.height(30.dp))
         }
         val g = result
         if (g != null) {

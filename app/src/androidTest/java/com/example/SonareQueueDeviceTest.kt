@@ -90,6 +90,36 @@ class SonareQueueDeviceTest {
         resolver.update(uri, ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }, null, null)
     }
 
+    @Test fun approvedVocabClozeOnAndroid() {
+        var typed by mutableStateOf("")
+        var checked = false
+        var revealed = false
+        compose.setContent {
+            GermanC1Theme {
+                com.example.ui.screens.VocabClozeCard(
+                    content = com.example.ui.screens.VocabClozeContent(
+                        "Das ___ mein Zug.", "ist", "is (he, she, it)", "verb, singular",
+                        "That is my train.", "Ich bin bereit. Du bist dran.", "I am ready. It is your turn."
+                    ), position = 7, total = 10, typed = typed, onTyped = { typed = it },
+                    onCheck = { checked = true }, onLearn = { revealed = true }, onHome = {}, onMic = {}
+                )
+            }
+        }
+        compose.onNodeWithText("7/10").assertIsDisplayed()
+        compose.onNodeWithTag("vocab_grammar").assertIsDisplayed()
+        compose.onNodeWithTag("vocab_context").assertIsDisplayed()
+        compose.onNodeWithTag("vocab_script").assertIsDisplayed().performClick().performClick()
+        capture("vocab-cloze-approved")
+        compose.onNodeWithTag("vocab_toggle_translation").performClick()
+        compose.onNodeWithText("That is my train.").assertDoesNotExist()
+        compose.onNodeWithTag("vocab_toggle_translation").performClick()
+        compose.onNodeWithText("That is my train.").assertIsDisplayed()
+        compose.onNodeWithTag("vocab_learn").performClick()
+        compose.runOnIdle { assertTrue(revealed); typed = "ist" }
+        compose.onNodeWithTag("vocab_learn").performClick()
+        compose.runOnIdle { assertTrue(checked) }
+    }
+
     @Test fun exploreHasRealVideoSourcesWhileOtherFeedsAreLoading() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val curated = GermanLearningResourceDiscovery.curatedForExplore(context)
