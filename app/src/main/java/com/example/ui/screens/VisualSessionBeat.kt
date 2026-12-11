@@ -251,13 +251,11 @@ fun VisualSessionBeat(
                     .padding(bottom = DsSpace.xl),
                 verticalArrangement = Arrangement.spacedBy(0.dp)
             ) {
-                BeatHeader(beat = beat, accent = beatAccent, scene = beatScene)
-                // Text des Tages (8 Dec 2026): collapsed card on the one beat the plan attached it to; absent offline / empty pool.
-                beat.realText?.let { realText ->
-                    RealTextAttachmentCard(realText, modifier = Modifier.padding(horizontal = DsSpace.lg, vertical = DsSpace.md))
-                }
                 val isAuthenticStage = beat.authenticLessonStageId != null &&
                     beat.authenticListeningMission == null && beat.readingPassage == null
+                if (!isAuthenticStage && visualBeatType != VisualBeatType.VISUAL_SITUATION) {
+                    BeatHeader(beat = beat, accent = beatAccent, scene = beatScene)
+                }
                 val gatePass = beatHasRenderableContent(
                     beat,
                     moduleAvailable = beat.offersCurriculumModule && controlState.orderedModules.any { it.module.pillar == beat.targetPillar }
@@ -278,12 +276,7 @@ fun VisualSessionBeat(
                                 pillarColor = pillarColor,
                                 anchorImageUrl = beat.anchorImageUrl,
                                 anchorImageCreditDe = beat.anchorImageCreditDe,
-                                badge = beat.adaptation?.adaptationBadge,
-                                expandContextInitially = beat.sessionPhase in setOf(
-                                    com.example.domain.engine.SessionPhase.INPUT,
-                                    com.example.domain.engine.SessionPhase.LANGUAGE,
-                                    com.example.domain.engine.SessionPhase.REFINE
-                                ),
+                                taskFirst = true,
                                 onOpenArticle = prompt.sourceResourceId?.let { id ->
                                     { onOpenLessonArticle(id) }
                                 }
@@ -400,6 +393,10 @@ fun VisualSessionBeat(
                         },
                         onAdvance = { onBeatCompleted(beat.id, beat.beatType.name) }
                     )
+                }
+                // The supplementary daily text must not displace the current activity.
+                beat.realText?.let { realText ->
+                    RealTextAttachmentCard(realText, modifier = Modifier.padding(horizontal = DsSpace.lg, vertical = DsSpace.md))
                 }
             }
 
