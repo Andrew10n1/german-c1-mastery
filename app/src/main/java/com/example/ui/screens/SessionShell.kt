@@ -261,7 +261,8 @@ private fun SessionHeader(
                                 .clip(RoundedCornerShape(3.dp))
                                 .background(
                                     when {
-                                        done -> androidx.compose.ui.graphics.Color(0xFF5BBF8A)
+                                        // One accent across the daily path: done steps are violet, as on Heute (no green literal).
+                                        done -> com.example.ui.ds.PaletteB.AccentVioletLight
                                         current -> com.example.ui.ds.DaylightColors.Ivory
                                         else -> com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.22f)
                                     }
