@@ -472,7 +472,8 @@ fun SessionPlayerScreen(
                         ) {
                             com.example.ui.ds.DsButton(
                                 text = if (session.paused) "Weiter" else "Pause",
-                                tone = com.example.ui.ds.DsButtonTone.Chip,
+                                // Quiet like Tipp/Überspringen; only the paused state is emphasised.
+                                tone = if (session.paused) com.example.ui.ds.DsButtonTone.Chip else com.example.ui.ds.DsButtonTone.Text,
                                 tag = "session_pause",
                                 onClick = {
                                     session.togglePause()
