@@ -73,7 +73,7 @@ class HeuteCoverSemanticsTest {
     private fun showHeute(
         queueEmpty: Boolean = false,
         resume: Boolean = false,
-        onStart: (Int) -> Unit = {},
+        onStart: (Int?) -> Unit = {},
         onResume: () -> Unit = {},
         onProfile: () -> Unit = {},
         opened: MutableList<String> = mutableListOf()
@@ -129,7 +129,7 @@ class HeuteCoverSemanticsTest {
 
     @Test
     fun durationSheetOpensFromTheChipChangesTheCtaAndCloses() {
-        val started = mutableListOf<Int>()
+        val started = mutableListOf<Int?>()
         showHeute(onStart = { started.add(it) })
 
         // First viewport is calm: the chooser is not on the page, only its trigger.

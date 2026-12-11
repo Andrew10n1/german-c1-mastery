@@ -69,7 +69,7 @@ abstract class RealContentBase : BeatShotTestBase() {
         return state
     }
 
-    protected fun showHome(state: MasterControlState, onStart: (Int) -> Unit = {}) {
+    protected fun showHome(state: MasterControlState, onStart: (Int?) -> Unit = {}) {
         compose.setContent {
             GermanC1Theme {
                 Box(Modifier.fillMaxSize().background(LocalVibePalette.current.canvasBg)) {
