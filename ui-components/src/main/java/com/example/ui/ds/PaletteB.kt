@@ -8,20 +8,20 @@ import androidx.compose.ui.graphics.Color
  * lands the central palette, then this object can alias it.
  */
 object PaletteB {
-    val BgBase = Color(0xFF07091C)
-    val BgTop = SonareColor.Top // alias of Sonare tokens v1 (identical value)
-    val BgMid = Color(0xFF0A0D24)
-    val CardSurface = Color(0xFF14173A)
-    val ElevatedSurface = Color(0xFF1B1E47)
-    val BorderStroke = Color(0xFF2E3366)
-    val TextPrimary = Color(0xFFF2F3FF)
-    val TextSecondary = Color(0xFFE9EAFF)
-    val InkOnLight = Color(0xFF14163A)
-    val AccentBlue = Color(0xFF5B6CFF)
-    val AccentViolet = Color(0xFF8B5CF6)
-    val AccentVioletLight = Color(0xFF9D8CFF)
-    val GlowLavender = Color(0xFFB48CFF)
-    val PrimaryFill = Color(0xFF7A5CFF)
+    val BgBase = SonareColor.Canvas
+    val BgTop = SonareColor.Top
+    val BgMid = SonareColor.Surface1
+    val CardSurface = SonareColor.Surface1
+    val ElevatedSurface = SonareColor.Surface2
+    val BorderStroke = Color(0xFF41414F)
+    val TextPrimary = SonareColor.TextPrimary
+    val TextSecondary = SonareColor.TextSecondary
+    val InkOnLight = SonareColor.OnAccent
+    val AccentBlue = Color(0xFF8D98F3)
+    val AccentViolet = SonareColor.Accent
+    val AccentVioletLight = SonareColor.AccentText
+    val GlowLavender = Color(0xFFD4BDFF)
+    val PrimaryFill = SonareColor.Accent
 
     /**
      * Antique Gold #D2A452 (owner's exact brand value, experience-direction 29 Nov 2026).

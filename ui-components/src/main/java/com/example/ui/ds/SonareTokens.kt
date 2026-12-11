@@ -24,19 +24,19 @@ import androidx.compose.ui.unit.sp
  */
 object SonareColor {
     /** App canvas. Replaces Immersive.Base 080B18, PaletteB.BgBase 07091C and the launch stage_night. */
-    val Canvas = Color(0xFF080B18)
+    val Canvas = Color(0xFF0F1118)
 
     /** Top-of-screen wash behind photos and hero covers only. */
-    val Top = Color(0xFF171238)
+    val Top = Color(0xFF1B1828)
 
     /** Tiles, rows, cards. */
-    val Surface1 = Color(0xFF0F1426)
+    val Surface1 = Color(0xFF171923)
 
     /** Inputs, secondary buttons, chips, dock. */
-    val Surface2 = Color(0xFF161C33)
+    val Surface2 = Color(0xFF21232F)
 
     /** Sheets, dialogs, menus. */
-    val Surface3 = Color(0xFF1D2440)
+    val Surface3 = Color(0xFF2A2B38)
 
     /** Default 1 dp rule: white 8 %. */
     val Hairline = Color.White.copy(alpha = 0.08f)
@@ -50,24 +50,24 @@ object SonareColor {
     /** Solid chip over a photo: canvas at 88 %. */
     val ChipOnPhoto = Canvas.copy(alpha = 0.88f)
 
-    val TextPrimary = Color(0xFFF2F4FA)
-    val TextSecondary = Color(0xFFB8BDD0)
+    val TextPrimary = Color(0xFFF8F1E7)
+    val TextSecondary = Color(0xFFC2BFCB)
 
     /** Captions and metadata. This is the floor for any text: never dimmer than this. */
-    val TextTertiary = Color(0xFF8D94AD)
+    val TextTertiary = Color(0xFFA09CAA)
 
     /** The one accent (fill). */
-    val Accent = Color(0xFF8B7CF6)
-    val AccentPressed = Color(0xFF7A6BE6)
+    val Accent = Color(0xFFCABDFF)
+    val AccentPressed = Color(0xFFB8A8F4)
 
     /** Accent deep: ink on light pills, washes behind hubs, gradient base. 8:1 on white. */
-    val AccentDeep = Color(0xFF4A32C8)
+    val AccentDeep = Color(0xFF583D9C)
 
     /** Ink on an accent fill. */
-    val OnAccent = Color(0xFF0B0F1E)
+    val OnAccent = Color(0xFF191327)
 
     /** Accent used as text: selected chip label, link, kicker. */
-    val AccentText = Color(0xFFB4A9FA)
+    val AccentText = Color(0xFFC2B4FF)
 
     /** Selected row or chip fill: accent at 16 %. */
     val AccentWash = Accent.copy(alpha = 0.16f)

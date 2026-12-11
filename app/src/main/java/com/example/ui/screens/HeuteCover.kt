@@ -103,18 +103,15 @@ internal fun HeuteCover(
     modifier: Modifier = Modifier
 ) {
     val ivory = DaylightColors.Ivory
-    val density = LocalDensity.current
     // 3 Dec 2026 (lane I): the masthead scales with the viewport; at 320dp a fixed
     // 148sp "Heute" clipped its final letter off the right edge.
     val screenW = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp
     val screenH = androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp
-    val heroDp = minOf(112.dp, (screenW * 0.29f).dp)
-    val heroSize = with(density) { heroDp.toSp() }
+    val titleSp = if (screenW <= 340) 38.sp else 49.sp
     // A shorter editorial cover keeps the action above the dock. Content can still
     // grow on a small display or at high font scale rather than overlap the masthead.
     val coverHeight = (screenH * 0.70f).coerceIn(390f, 570f).dp
-    val topReserve = 72.dp + heroDp * 0.9f
-    val compact = screenH < 720
+    val topReserve = 150.dp
     // Clock text is gone: the old HH:mm chip was the hidden way to Fortschritt (audit P1-5).
     val nextIndex = DaylightSkill.entries.indexOfFirst { it !in skillsDoneToday }
     val nextSkill = DaylightSkill.entries.getOrNull(nextIndex)
@@ -129,97 +126,18 @@ internal fun HeuteCover(
             .heightIn(min = coverHeight)
             .background(com.example.ui.ds.PaletteB.BgBase)
     ) {
-        // Lane J (3 Dec 2026 Berlin, Instinct): the hero scene is drawn, not a photo.
-        // Charcoal sky with an ember horizon glow and a flat skyline silhouette.
-        androidx.compose.foundation.Canvas(modifier = Modifier.matchParentSize()) {
-            val w = size.width
-            val h = size.height
-            val ground = h * 0.62f
-            drawRect(
-                brush = androidx.compose.ui.graphics.Brush.verticalGradient(
-                    0f to com.example.ui.ds.PaletteB.BgBase,
-                    0.45f to com.example.ui.ds.PaletteB.BgBase,
-                    0.62f to com.example.ui.ds.PaletteB.AccentVioletLight.copy(alpha = 0.22f),
-                    1f to com.example.ui.ds.PaletteB.BgBase
-                )
-            )
-            val roof = com.example.ui.ds.PaletteB.ElevatedSurface
-            val sil = androidx.compose.ui.graphics.Path().apply {
-                moveTo(0f, ground)
-                // (x0, x1, height) in fractions: gabled warehouses, a tower, a bridge line
-                val blocks = listOf(
-                    Triple(0.00f, 0.14f, 0.10f), Triple(0.14f, 0.27f, 0.15f),
-                    Triple(0.27f, 0.36f, 0.08f), Triple(0.36f, 0.44f, 0.26f),
-                    Triple(0.44f, 0.58f, 0.12f), Triple(0.58f, 0.72f, 0.17f),
-                    Triple(0.72f, 0.84f, 0.09f), Triple(0.84f, 1.00f, 0.14f)
-                )
-                for ((i, blk) in blocks.withIndex()) {
-                    val (x0, x1, bh) = blk
-                    val top = ground - h * bh
-                    val step = 6.dp.toPx()
-                    val bw = w * (x1 - x0)
-                    if (i == 3) {
-                        // the tower: straight shoulders, a pointed spire roof
-                        lineTo(w * x0, top + 26.dp.toPx())
-                        lineTo(w * x0 + bw * 0.12f, top + 26.dp.toPx())
-                        lineTo(w * x0 + bw * 0.12f, top)
-                        lineTo(w * (x0 + x1) / 2f, top - 34.dp.toPx())
-                        lineTo(w * x1 - bw * 0.12f, top)
-                        lineTo(w * x1 - bw * 0.12f, top + 26.dp.toPx())
-                        lineTo(w * x1, top + 26.dp.toPx())
-                    } else {
-                        // crow-stepped Speicherstadt gable: three steps up, three down
-                        val mid = w * (x0 + x1) / 2f
-                        val sw = bw / 8f
-                        lineTo(w * x0, top + 3 * step)
-                        for (k in 0..2) {
-                            lineTo(w * x0 + sw * (k + 1), top + (3 - k) * step)
-                            lineTo(w * x0 + sw * (k + 1), top + (2 - k) * step)
-                        }
-                        lineTo(mid, top - 6.dp.toPx())
-                        for (k in 0..2) {
-                            lineTo(w * x1 - sw * (3 - k), top + (k) * step)
-                            lineTo(w * x1 - sw * (3 - k), top + (k + 1) * step)
-                        }
-                        lineTo(w * x1, top + 3 * step)
-                    }
-                    lineTo(w * x1, ground)
-                }
-                lineTo(w, h)
-                lineTo(0f, h)
-                close()
-            }
-            drawPath(sil, roof)
-            // a few lit windows, ember only
-            val ember = com.example.ui.ds.PaletteB.AccentVioletLight
-            for ((fx, fy) in listOf(0.06f to 0.045f, 0.20f to 0.07f, 0.64f to 0.08f, 0.90f to 0.06f, 0.40f to 0.14f)) {
-                drawCircle(ember.copy(alpha = 0.75f), radius = 2.5.dp.toPx(), center = androidx.compose.ui.geometry.Offset(w * fx, ground - h * fy + 18.dp.toPx()))
-            }
-            // flat lower fade into the text area
-            drawRect(
-                brush = androidx.compose.ui.graphics.Brush.verticalGradient(
-                    0.62f to Color.Transparent,
-                    0.85f to com.example.ui.ds.PaletteB.BgBase
-                )
-            )
-        }
-        // Lane J (3 Dec 2026 Berlin, Instinct): owner rule, original photo first. The drawn
-        // skyline above only shows when the photo is missing. Navy tint at the top, a long
-        // fade into the base colour at the bottom so there is no seam under the hero.
+        // Nacht: keep the real Schlossplatz cover visible, with the scrim
+        // strongest only behind the action and the large editorial title.
         DaylightPhoto(
-            imageRes = DaylightPlaces.hamburg,
-            focusY = 0.55f,
-            wash = listOf(
-                0f to com.example.ui.ds.PaletteB.BgTop,
-                0.5f to androidx.compose.ui.graphics.Color.Transparent,
-                1f to androidx.compose.ui.graphics.Color.Transparent
-            ),
+            imageRes = com.example.R.drawable.photo_heute_stuttgart,
+            focusY = 0.52f,
+            wash = listOf(0f to com.example.ui.ds.SonareColor.Canvas.copy(alpha = 0.46f), 0.4f to Color.Transparent),
             scrim = listOf(
-                0f to com.example.ui.ds.PaletteB.BgBase.copy(alpha = 0.55f),
-                0.35f to com.example.ui.ds.PaletteB.BgBase.copy(alpha = 0.15f),
-                0.60f to com.example.ui.ds.PaletteB.BgBase.copy(alpha = 0.70f),
-                0.85f to com.example.ui.ds.PaletteB.BgBase,
-                1f to com.example.ui.ds.PaletteB.BgBase
+                0f to com.example.ui.ds.SonareColor.Canvas.copy(alpha = 0.22f),
+                0.34f to Color.Transparent,
+                0.53f to com.example.ui.ds.SonareColor.Canvas.copy(alpha = 0.48f),
+                0.76f to com.example.ui.ds.SonareColor.Canvas.copy(alpha = 0.91f),
+                1f to com.example.ui.ds.SonareColor.Canvas
             ),
             modifier = Modifier.matchParentSize()
         )
@@ -255,22 +173,6 @@ internal fun HeuteCover(
                 onClick = onOpenProfile
             )
         }
-        Text(
-            text = "Heute",
-            style = daylightHero(heroSize),
-            color = ivory,
-            maxLines = 1,
-            softWrap = false,
-            modifier = Modifier.offset(x = 18.dp, y = 78.dp).semantics { heading() }
-        )
-        // 6 Dec 2026 (worker 3): the skill pill row under the masthead is removed. It repeated the
-        // segmented progress + step label in the card below (the same four lights twice), clipped
-        // SCHREIBEN at 390dp and left a dead band over the photo (render redesign_home_real_fresh_390).
-        // 6 Dec 2026 (worker 3): the DawnArcScene overlay is removed. Even in quiet mode it drew a
-        // radial violet/teal glow over the photo (reference spec: no glows); the photo and its scrim
-        // carry the cover on their own.
-        // 3 Dec 2026 (lane I): bottom-anchored cluster; the start button stays visible when the cover is
-        // viewport-capped on small phones. 7 Dec 2026: padded below the masthead so it can never overlap it.
         Column(
             modifier = Modifier
                 .align(Alignment.BottomStart)
@@ -299,6 +201,48 @@ internal fun HeuteCover(
                     store.edit { it[com.example.data.settings.SessionProgressPrefs.GOAL_HAPTIC_EPOCH_DAY] = today }
                 }
             }
+            Text("DEINE SITZUNG", style = DaylightLabel, color = com.example.ui.ds.SonareColor.AccentText)
+            Spacer(Modifier.height(6.dp))
+            Text(
+                text = headline,
+                style = daylightSerif(titleSp, lineHeightEm = 0.98f),
+                color = ivory,
+                maxLines = 3,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.semantics { heading() }.editorialEnter(1)
+            )
+            Spacer(Modifier.height(10.dp))
+            val stageLine = phrase?.german ?: standfirst
+            if (!stageLine.isNullOrBlank() && stageLine != headline) {
+                Text(stageLine, style = daylightSerif(21.sp, lineHeightEm = 1.12f),
+                    color = ivory.copy(alpha = 0.90f), maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Spacer(Modifier.height(8.dp))
+            }
+            Text(stepLabel.uppercase(), style = DaylightLabel, color = ivory.copy(alpha = 0.87f))
+            Spacer(Modifier.height(14.dp))
+            // Resume first (spec 6.2): an interrupted session sits right above the start button.
+            if (resumeAvailable) {
+                HeuteResumeRow(onResume = onResume, modifier = Modifier.editorialEnter(3))
+                Spacer(Modifier.height(8.dp))
+            }
+            // 320dp (3 Dec 2026, Instinct, lane I): the label stays on one line
+            // (RealContentNarrowShotTest.homeFreshNarrowCtaLabelFits); the duration trigger therefore sits
+            // under the button, not beside it. PaletteB tokens only.
+            com.example.ui.ds.AppButton(
+                text = actionLabel,
+                onClick = onAction,
+                trailingIcon = Icons.AutoMirrored.Rounded.ArrowForward,
+                tag = "start_session_btn",
+                modifier = Modifier.editorialEnter(4)
+            )
+            if (durationMinutes != null) {
+                HeuteDurationChip(
+                    minutes = durationMinutes,
+                    onClick = onChooseDuration,
+                    modifier = Modifier.editorialEnter(5)
+                )
+            }
+            Spacer(Modifier.height(14.dp))
             val caption = minutesLine ?: heuteGoalCaption(minutesToday, goalMinutes)
             if (goalMinutes > 0 || streakLine != null || caption != null || weekDays.isNotEmpty()) {
                 Row(
@@ -343,80 +287,8 @@ internal fun HeuteCover(
                     }
                 }
             }
-            Text(
-                text = headline,
-                style = daylightSerif(17.sp, italic = true),
-                color = ivory,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.editorialEnter(1)
-            )
-            Spacer(Modifier.height(14.dp))
-            Column(modifier = Modifier.fillMaxWidth().editorialEnter(2)) {
-                // One accent: done lights are violet, the next one is white, the rest stay glass
-                // (owner, 7 Dec 2026: no per-skill hues in new UI).
-                Row(horizontalArrangement = Arrangement.spacedBy(5.dp), modifier = Modifier.fillMaxWidth().clearAndSetSemantics { }) {
-                    DaylightSkill.entries.forEachIndexed { i, sk ->
-                        val done = sk in skillsDoneToday
-                        Box(
-                            Modifier.weight(1f).height(5.dp).clip(RoundedCornerShape(3.dp)).background(
-                                when {
-                                    done -> com.example.ui.ds.PaletteB.AccentVioletLight
-                                    i == nextIndex -> Color.White
-                                    else -> Color.White.copy(alpha = 0.16f)
-                                }
-                            )
-                        )
-                    }
-                }
-                Spacer(Modifier.height(10.dp))
-                Text(
-                    text = stepLabel.uppercase(),
-                    style = DaylightLabel,
-                    color = ivory.copy(alpha = 0.95f),
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
-                )
-                Spacer(Modifier.height(8.dp))
-                // 6 Dec 2026 (worker 3, item 5): with no phrase or standfirst the cover used to
-                // print the headline a second time as the stage line. The empty cover is the
-                // headline itself (above) plus the one action (below), never a duplicate.
-                val stageLine = phrase?.german ?: standfirst
-                if (stageLine != null) {
-                    Text(
-                        text = stageLine,
-                        style = daylightSerif(if (compact) 24.sp else 28.sp, lineHeightEm = 1.1f),
-                        color = ivory,
-                        maxLines = if (compact) 2 else 3,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-                Spacer(Modifier.height(12.dp))
-            }
-            // Resume first (spec 6.2): an interrupted session sits right above the start button.
-            if (resumeAvailable) {
-                HeuteResumeRow(onResume = onResume, modifier = Modifier.editorialEnter(3))
-                Spacer(Modifier.height(8.dp))
-            }
-            // 320dp (3 Dec 2026, Instinct, lane I): the label stays on one line
-            // (RealContentNarrowShotTest.homeFreshNarrowCtaLabelFits); the duration trigger therefore sits
-            // under the button, not beside it. PaletteB tokens only.
-            com.example.ui.ds.AppButton(
-                text = actionLabel,
-                onClick = onAction,
-                trailingIcon = Icons.AutoMirrored.Rounded.ArrowForward,
-                tag = "start_session_btn",
-                modifier = Modifier.editorialEnter(4)
-            )
-            if (durationMinutes != null) {
-                HeuteDurationChip(
-                    minutes = durationMinutes,
-                    onClick = onChooseDuration,
-                    modifier = Modifier.editorialEnter(5)
-                )
-            }
         }
-        DaylightGrain(modifier = Modifier.matchParentSize())
+
     }
 }
 

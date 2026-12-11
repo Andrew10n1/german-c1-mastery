@@ -42,19 +42,19 @@ import com.example.ui.ds.daylightSerif
  * flat navy surfaces, one violet accent, text on solid colours instead of alpha.
  */
 internal object SbeColors {
-    val Canvas = Color(0xFF080B18)
-    val Surface1 = Color(0xFF0F1426)
-    val Surface2 = Color(0xFF161C33)
-    val Surface3 = Color(0xFF1D2440)
-    val Hairline = Color.White.copy(alpha = 0.08f)
-    val HairlineStrong = Color.White.copy(alpha = 0.16f)
-    val TextPrimary = Color(0xFFF2F4FA)
-    val TextSecondary = Color(0xFFB8BDD0)
-    val TextTertiary = Color(0xFF8D94AD)
-    val Accent = Color(0xFF8B7CF6)
-    val AccentText = Color(0xFFB4A9FA)
-    val OnAccent = Color(0xFF0B0F1E)
-    val AccentWash = Color(0xFF8B7CF6).copy(alpha = 0.16f)
+    val Canvas = com.example.ui.ds.SonareColor.Canvas
+    val Surface1 = com.example.ui.ds.SonareColor.Surface1
+    val Surface2 = com.example.ui.ds.SonareColor.Surface2
+    val Surface3 = com.example.ui.ds.SonareColor.Surface3
+    val Hairline = com.example.ui.ds.SonareColor.Hairline
+    val HairlineStrong = com.example.ui.ds.SonareColor.HairlineStrong
+    val TextPrimary = com.example.ui.ds.SonareColor.TextPrimary
+    val TextSecondary = com.example.ui.ds.SonareColor.TextSecondary
+    val TextTertiary = com.example.ui.ds.SonareColor.TextTertiary
+    val Accent = com.example.ui.ds.SonareColor.Accent
+    val AccentText = com.example.ui.ds.SonareColor.AccentText
+    val OnAccent = com.example.ui.ds.SonareColor.OnAccent
+    val AccentWash = com.example.ui.ds.SonareColor.AccentWash
 }
 
 /**
