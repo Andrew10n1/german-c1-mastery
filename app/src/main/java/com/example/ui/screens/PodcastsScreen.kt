@@ -658,6 +658,7 @@ private fun DefaultPlayer(
         episodeOverride = episode,
         // Player and transcript only: the card's guided workflow modes carry prompts we did not source.
         showWorkflowControls = false,
+        showEpisodeArtwork = false,
         // This screen sits in its own scroller; the card must not nest another one.
         scrollableContent = false,
         transcriptOverride = previewTranscript,

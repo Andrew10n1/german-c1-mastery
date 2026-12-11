@@ -307,7 +307,8 @@ fun PodcastPlayerCard(
     /** Host slot under a loaded publisher transcript (never under a local KI transcript). */
     transcriptExtras: (@Composable (PublishedTranscript) -> Unit)? = null,
     /** Opt-in host slot for the living-catalogue model exercises; never changes publisher-only eligibility. */
-    livingTranscriptExtras: (@Composable (PublishedTranscript) -> Unit)? = null
+    livingTranscriptExtras: (@Composable (PublishedTranscript) -> Unit)? = null,
+    showEpisodeArtwork: Boolean = true
 ) {
     val palette = LocalVibePalette.current
     val context = LocalContext.current
@@ -747,11 +748,9 @@ fun PodcastPlayerCard(
                 }
             }
 
-            // Dominant square artwork (reference: the artwork IS the player):
-            // one full-width 1:1 cover, title/meta/waveform/controls below it.
-            // The old compact/wide split is gone — the square is the hero at
-            // every width, so there is no second composition to keep in sync.
-            Column(
+            // The host's episode masthead already names the show, episode, and
+            // duration. Embed the controls directly below it in the catalogue.
+            if (showEpisodeArtwork) Column(
                 modifier = Modifier.testTag("podcast_hero"),
                 verticalArrangement = Arrangement.spacedBy(DsSpace.md)
             ) {
@@ -761,17 +760,9 @@ fun PodcastPlayerCard(
                     durationLabel = episodeDurationLabel.orEmpty(),
                     artworkUrl = episodeArtworkUrl,
                     artworkPublisher = episodeSourceName ?: mission.sourceName,
-                    modifier = Modifier
-                        .align(Alignment.CenterHorizontally)
-                        .widthIn(max = 520.dp)
-                        .fillMaxWidth()
-                        .aspectRatio(1.35f)
+                    modifier = Modifier.align(Alignment.CenterHorizontally).widthIn(max = 520.dp).fillMaxWidth().aspectRatio(1.35f)
                 )
-                EpisodeMetaLine(
-                    episode = episode,
-                    isPlaying = isPlaying,
-                    restoredPositionMs = restoredPositionMs
-                )
+                EpisodeMetaLine(episode = episode, isPlaying = isPlaying, restoredPositionMs = restoredPositionMs)
             }
 
             // Feed-level access terms (e.g. BR no-archive) + official companion link

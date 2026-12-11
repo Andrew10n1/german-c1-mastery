@@ -626,29 +626,26 @@ internal fun renderVisualProductionBeat(
         }
     }
 
-    // Standalone adaptive production prompts without an eval task (Phase A
-    // authentic beats, pronunciation payloads) — learner-visible, completed
-    // via the bottom continue action.
-    if (beat.writingPrompt == null && beat.personalizedExercise == null &&
-        beat.adaptiveProductionPrompts.isNotEmpty()
-    ) {
+    // One lead prompt per beat. Additional material remains available on demand
+    // instead of repeating the same hero and competing for the first action.
+    if (beat.writingPrompt == null && beat.personalizedExercise == null && beat.adaptiveProductionPrompts.isNotEmpty()) {
+        val prompts = beat.adaptiveProductionPrompts
+        var showExtra by rememberSaveable(beat.id) { mutableStateOf(false) }
         Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = DsSpace.lg, vertical = DsSpace.md),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md),
             verticalArrangement = Arrangement.spacedBy(DsSpace.md)
         ) {
-            beat.adaptiveProductionPrompts.forEach { prompt ->
-                AdaptiveProductionPracticeCard(
-                    prompt = prompt,
-                    pillar = beat.targetPillar,
-                    pillarColor = pillarColor,
-                    anchorImageUrl = beat.anchorImageUrl,
-                    anchorImageCreditDe = beat.anchorImageCreditDe,
-                    taskFirst = true,
-                    predictionOpening = beat.isPredictionOpening,
-                    allowNote = beat.adaptiveTask == null
-                )
+            AdaptiveProductionPracticeCard(
+                prompt = prompts.first(), pillar = beat.targetPillar, pillarColor = pillarColor,
+                anchorImageUrl = beat.anchorImageUrl, anchorImageCreditDe = beat.anchorImageCreditDe,
+                taskFirst = true, predictionOpening = beat.isPredictionOpening, allowNote = beat.adaptiveTask == null
+            )
+            if (prompts.size > 1) {
+                BeatGhost(text = if (showExtra) "Weitere Aufgaben ausblenden" else "Weitere Aufgaben",
+                    onClick = { showExtra = !showExtra }, testTag = "session_more_prompts")
+                if (showExtra) prompts.drop(1).forEach { prompt ->
+                    AdaptiveProductionPracticeCard(prompt = prompt, pillar = beat.targetPillar, pillarColor = pillarColor)
+                }
             }
         }
     }

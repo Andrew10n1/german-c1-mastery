@@ -245,14 +245,14 @@ class PrimaryNavigationDeviceTest {
         compose.onNodeWithTag("podcasts_list").performScrollToKey("ep_fg073")
         compose.onNodeWithTag("podcast_row_fg073").performClick()
         await("podcast_play_pause")
-        compose.onNodeWithTag("podcast_play_pause").performScrollTo().performClick()
+        compose.onNodeWithTag("podcast_play_pause_circle").performScrollTo().performClick()
         val playbackAdvanced = hasTestTag("podcast_elapsed") and androidx.compose.ui.test.SemanticsMatcher("playback advanced") { node ->
             node.config.getOrElse(androidx.compose.ui.semantics.SemanticsProperties.Text) { emptyList() }
                 .any { entry -> entry.text.split(':').any { (it.toIntOrNull() ?: 0) > 0 } }
         }
         compose.waitUntil(45_000) { compose.onAllNodes(playbackAdvanced).fetchSemanticsNodes().isNotEmpty() }
         capture("journey-03-podcast-playing")
-        compose.onNodeWithTag("podcast_play_pause").performClick()
+        compose.onNodeWithTag("podcast_play_pause_circle").performClick()
         back()
         await("podcasts_list")
         back()
