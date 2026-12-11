@@ -734,7 +734,7 @@ fun GermanC1AppRoot(
                                     navigateTop(ROUTE_EXPLORE)
                                 }
                             },
-                            onOpenReadingRoom = { openSubScreen(ROUTE_LESESAAL) },
+                            onOpenReadingRoom = { navigateTop(ROUTE_EXPLORE) },
                             onExploreMore = { navigateTop(ROUTE_EXPLORE) },
                             onOpenWordSource = { wordSentence, sourceTitle, sourceUrl ->
                                 // Return the learner to the exact source context a word was

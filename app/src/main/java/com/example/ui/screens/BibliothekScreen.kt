@@ -178,7 +178,7 @@ fun BibliothekScreen(
             BibliothekEmptyPanel(
                 title = "Noch keine Wörter",
                 body = "Tippe beim Lesen oder Hören ein Wort an, um es hier zu sammeln.",
-                actionLabel = "Zum Lesesaal",
+                actionLabel = "Zu Entdecken",
                 onAction = onOpenReadingRoom,
                 tag = "library_empty_words"
             )
@@ -187,8 +187,8 @@ fun BibliothekScreen(
             // 6 Dec 2026 (worker 3, item 5): a designed state - title, one sentence, one action.
             BibliothekEmptyPanel(
                 title = "Noch keine gemerkten Texte",
-                body = "Merke dir Artikel und Podcasts in Entdecken oder im Lesesaal, dann bleiben sie hier.",
-                actionLabel = "Zum Lesesaal",
+                body = "Merke dir Artikel und Podcasts in Entdecken, dann bleiben sie hier.",
+                actionLabel = "Zu Entdecken",
                 onAction = onOpenReadingRoom,
                 tag = "library_empty_texts"
             )
@@ -752,9 +752,9 @@ private fun BibliothekHero(summary: String, onOpenReadingRoom: () -> Unit) {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 SbeKicker("Bibliothek", modifier = Modifier.weight(1f))
-                // Lesen stays a Tertiary text action: the solid action below is "Karten üben".
+                // Link to discovery without hosting a separate content catalogue.
                 com.example.ui.ds.AppButton(
-                    text = "Lesen",
+                    text = "Entdecken",
                     onClick = onOpenReadingRoom,
                     style = com.example.ui.ds.AppButtonStyle.Tertiary,
                     fullWidth = false,
