@@ -338,9 +338,13 @@ fun SessionPlayerScreen(
 
     val haptic = LocalHapticFeedback.current
 
+    // The controller is not observable. The header and body both derive from
+    // the same live queue and must revise together on an advance or skip.
+    @Suppress("UNUSED_VARIABLE") val playerRevision = sessionUiRevision
     SessionShell(
         controlState = controlState,
         activeBeat = session.activeBeat,
+        queue = queue,
         etaMinutes = session.etaMinutes,
         modifier = modifier,
         onExit = {
