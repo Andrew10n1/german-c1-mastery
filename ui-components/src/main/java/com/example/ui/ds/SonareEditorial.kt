@@ -226,8 +226,18 @@ fun SonareCard(
             .then(if (isSelected) Modifier.semantics { this.selected = true } else Modifier)
             .then(if (onClick != null) Modifier.heightIn(min = SonareSize.minTarget) else Modifier)
             .clip(shape)
-            .background(fill)
-            .border(1.dp, rule, shape)
+            // Premium redesign (11 Dec 2026): a faint light falls from the top edge (gradient fill) and the
+            // rim is lit from above, so every card reads as a raised glass slab. Selected keeps its accent.
+            .background(
+                if (isSelected) androidx.compose.ui.graphics.Brush.verticalGradient(listOf(fill, fill))
+                else androidx.compose.ui.graphics.Brush.verticalGradient(
+                    listOf(androidx.compose.ui.graphics.lerp(fill, Color.White, 0.045f), fill)
+                )
+            )
+            .then(
+                if (isSelected) Modifier.border(1.dp, rule, shape)
+                else Modifier.border(1.dp, SonareCinema.rimBrush(), shape)
+            )
             .padding(contentPadding),
         content = content
     )
