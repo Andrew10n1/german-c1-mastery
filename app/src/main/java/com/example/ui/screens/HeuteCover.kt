@@ -373,7 +373,6 @@ internal fun HeuteCover(
                                 )
                             }
                         }
-                        HeuteWeekStrip(days = weekDays)
                     }
                 }
             }

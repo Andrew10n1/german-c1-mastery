@@ -200,10 +200,11 @@ class HeuteCoverSemanticsTest {
     }
 
     @Test
-    fun goalRingAndWeekStripLiveOnTheCoverWithSpokenDescriptions() {
+    fun goalRingLivesOnTheCoverAndWeekStripMovedToThePath() {
         showHeute()
         assertRingDescription("Tagesziel: ")
-        compose.onNodeWithTag("heute_week_strip").assertExists()
+        // Declutter (11 Dec 2026): the week strip is rendered with the daily path in CoachHomeScreen, not on the cover.
+        compose.onNodeWithTag("heute_week_strip").assertDoesNotExist()
         // 10 of 25 minutes is not "reached": no claim of success anywhere on the cover.
         compose.onNodeWithText("geschafft", substring = true).assertDoesNotExist()
     }
