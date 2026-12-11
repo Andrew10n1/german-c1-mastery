@@ -184,15 +184,7 @@ fun VisualLessonDeck(
             },
         verticalArrangement = Arrangement.spacedBy(DsSpace.md)
     ) {
-        // Segmented progress, one segment per step.
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-            steps.indices.forEach { i ->
-                Box(
-                    Modifier.weight(1f).height(4.dp).clip(RoundedCornerShape(palette.visualStyle.trackRadiusDp.dp))
-                        .background(if (i <= index) deckAccent.glow else Color.White.copy(alpha = 0.16f))
-                )
-            }
-        }
+        // No segmented bar here: the session rail, "KARTE n/m" and the stage tabs already say where you are.
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             // 3 Dec 2026, Instinct (lane A): without a weight the long module title
             // claimed the full row and squeezed the stage label into a one-letter-wide
