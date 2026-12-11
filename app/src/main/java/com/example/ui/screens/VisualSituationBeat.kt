@@ -152,17 +152,12 @@ internal fun renderVisualSituationBeat(
             modifier = Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md),
             verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
         ) {
-            val canvas = com.example.ui.ds.Immersive.Base
-            Box(
-                Modifier.fillMaxWidth().heightIn(min = 180.dp).clip(RoundedCornerShape(18.dp))
-                    .background(canvas).testTag("situation_scene")
+            com.example.ui.ds.EditorialScene(
+                imageRes = com.example.R.drawable.photo_speak_munich,
+                modifier = Modifier.heightIn(min = 180.dp).clip(RoundedCornerShape(18.dp)).testTag("situation_scene"),
+                focusY = 0.53f,
+                textOverArt = true
             ) {
-                com.example.ui.ds.DaylightPhoto(
-                    imageRes = com.example.R.drawable.photo_speak_munich,
-                    wash = listOf(0f to canvas.copy(alpha = 0.16f), 1f to Color.Transparent),
-                    scrim = listOf(0f to canvas.copy(alpha = 0.38f), 0.48f to canvas.copy(alpha = 0.63f), 1f to canvas),
-                    modifier = Modifier.matchParentSize(), focusY = 0.53f
-                )
                 Column(
                     Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 54.dp, bottom = 16.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -189,7 +184,8 @@ internal fun renderVisualSituationBeat(
                 placeholder = { Text("Schreib, was du sagen würdest.") },
                 shape = RoundedCornerShape(16.dp),
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedContainerColor = Color(0xFF15182C), unfocusedContainerColor = Color(0xFF111427),
+                    focusedContainerColor = com.example.ui.ds.SonareColor.Surface2,
+                    unfocusedContainerColor = com.example.ui.ds.SonareColor.Surface1,
                     focusedBorderColor = pillarColor, unfocusedBorderColor = Color.White.copy(alpha = 0.16f)
                 )
             )
