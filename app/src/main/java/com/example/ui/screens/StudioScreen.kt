@@ -378,7 +378,7 @@ private fun StudioTile(
             .testTag(spec.tag)
             .clip(shape)
             .background(SbeColors.Surface1)
-            .border(1.dp, SbeColors.Hairline, shape)
+            .border(1.dp, com.example.ui.ds.SonareCinema.rimBrush(), shape)
     ) {
         if (spec.photo != null) {
             Image(
@@ -392,8 +392,9 @@ private fun StudioTile(
             Box(
                 modifier = Modifier.matchParentSize().background(
                     Brush.verticalGradient(
-                        0f to SbeColors.Canvas.copy(alpha = 0.50f),
-                        0.45f to SbeColors.Canvas.copy(alpha = 0.66f),
+                        // Premium redesign: lighter at the top so the photograph glows; still darkest under the text.
+                        0f to SbeColors.Canvas.copy(alpha = 0.22f),
+                        0.50f to SbeColors.Canvas.copy(alpha = 0.55f),
                         1f to SbeColors.Canvas.copy(alpha = 0.94f)
                     )
                 )
