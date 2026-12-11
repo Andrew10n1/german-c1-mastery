@@ -83,14 +83,14 @@ class StudioBibExplorePreviewShotTest : BeatShotTestBase() {
         shot("preview_studio_top")
     }
 
-    /** Every group and tile in one frame: proves the lower tiles (Hörbuch, Lesetexte, Schreiben). */
+    /** Every group and tile in one frame: proves the lower tiles (Lesetraining, Nachsprechen, Schreiben). */
     @Config(sdk = [35], qualifiers = "w411dp-h2400dp-xhdpi")
     @Test
     fun studioFullLength() {
         setStudio(due = 7)
         listOf(
             "studio_group_ueben", "studio_group_hoeren_sprechen", "studio_group_lesen", "studio_group_schreiben",
-            "studio_tool_review", "studio_tool_hoerbuch", "studio_tool_nachsprechen", "studio_tool_aussprache"
+            "studio_tool_review", "studio_tool_nachsprechen", "studio_tool_aussprache"
         ).forEach { compose.onNodeWithTag(it).assertExists() }
         shot("preview_studio_full")
     }
@@ -99,7 +99,7 @@ class StudioBibExplorePreviewShotTest : BeatShotTestBase() {
     @Test
     fun studioNarrowFullLength() {
         setStudio(due = 0)
-        compose.onNodeWithTag("studio_tool_hoerbuch").assertExists()
+        compose.onNodeWithTag("studio_start_reading").assertExists()
         shot("preview_studio_narrow")
     }
 

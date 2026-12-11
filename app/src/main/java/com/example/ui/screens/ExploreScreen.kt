@@ -198,7 +198,8 @@ fun ExploreScreen(
     onResourceOpenConsumed: () -> Unit = {},
     /** In-app YouTube channel (Easy German, ARTE, Terra X ...): opens the channel's video list with player and transcript. */
     onOpenYouTubeChannel: (channelId: String) -> Unit = {},
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onOpenCatalogue: ((String) -> Unit)? = null
 ) {
     val palette = LocalVibePalette.current
     val uriHandler = LocalUriHandler.current
@@ -357,7 +358,7 @@ fun ExploreScreen(
                     )
                     // 6 Dec 2026 (worker 3, rc-3 critique): the filter row touched the title band's
                     // edge; one 12dp breath under the band.
-                    Spacer(Modifier.height(12.dp))
+                    Spacer(Modifier.height(4.dp))
                     if (searchOpen) {
                         ExploreSearchField(query = searchQuery, onQuery = { searchQuery = it })
                     }
@@ -380,6 +381,27 @@ fun ExploreScreen(
                             selectedDuration?.let { add(it.label to { selectedDuration = null }) }
                         }
                     )
+                    onOpenCatalogue?.let { open ->
+                        val shelves = when (selectedTab) {
+                            ExploreTab.PODCASTS -> listOf("Podcast-Mediathek" to com.example.ROUTE_PODCASTS, "Hörbuch" to com.example.ROUTE_HOERBUCH)
+                            ExploreTab.VIDEOS -> listOf("Video-Mediathek" to com.example.ROUTE_VIDEO_CATALOGUE)
+                            ExploreTab.ARTIKEL, ExploreTab.MAGAZIN -> listOf("Originaltexte" to com.example.ROUTE_LESETEXTE, "Meine Quellen" to com.example.ROUTE_MEINE_QUELLEN)
+                            ExploreTab.ABGESCHLOSSEN -> emptyList()
+                        }
+                        if (shelves.isNotEmpty()) {
+                            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.testTag("explore_shelves")) {
+                                shelves.forEach { (label, route) ->
+                                    item(key = label) {
+                                        com.example.ui.ds.AppButton(
+                                            text = label, onClick = { open(route) }, fullWidth = false,
+                                            style = com.example.ui.ds.AppButtonStyle.Tertiary,
+                                            tag = "explore_shelf_$label"
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
                     // 2 Dec 2026: feed failures are never shown on the main screen. Curated
                     // content simply stays; the global offline banner covers true offline.
                 }
