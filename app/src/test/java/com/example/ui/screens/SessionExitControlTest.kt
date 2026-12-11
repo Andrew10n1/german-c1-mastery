@@ -111,7 +111,7 @@ abstract class SessionChromeBase {
     }
 
     @Test
-    fun exitControlIsNamedLeavesTheSessionAndMeetsFortyFourDp() {
+    fun exitControlIsNamedConfirmsBeforeLeavingAndMeetsFortyFourDp() {
         var exits = 0
         renderSession { exits += 1 }
 
@@ -124,6 +124,9 @@ abstract class SessionChromeBase {
         )
 
         compose.onNode(hasContentDescription(exitLabel)).performClick()
+        settle()
+        assertEquals("exit waits for confirmation", 0, exits)
+        compose.onNodeWithTag("session_exit_leave").performClick()
         settle()
         assertEquals("exit callback must fire exactly once", 1, exits)
     }

@@ -4,6 +4,9 @@ import android.content.ContentValues
 import android.content.Intent
 import android.graphics.Bitmap
 import android.provider.MediaStore
+import android.view.Choreographer
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.onAllNodesWithText
@@ -34,7 +37,15 @@ class PrimaryNavigationDeviceTest {
     private fun capture(name: String) {
         compose.waitForIdle()
         val instrumentation = InstrumentationRegistry.getInstrumentation()
+        val frames = CountDownLatch(1)
+        instrumentation.runOnMainSync {
+            val choreographer = Choreographer.getInstance()
+            choreographer.postFrameCallback { choreographer.postFrameCallback { frames.countDown() } }
+        }
+        assertTrue("No rendered frame for $name", frames.await(3, TimeUnit.SECONDS))
+        instrumentation.waitForIdleSync()
         instrumentation.uiAutomation.waitForIdle(250, 3_000)
+        android.os.SystemClock.sleep(500)
         val image = requireNotNull(instrumentation.uiAutomation.takeScreenshot())
         val resolver = instrumentation.targetContext.contentResolver
         val uri = requireNotNull(resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, ContentValues().apply {
