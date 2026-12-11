@@ -1845,7 +1845,9 @@ class MainViewModel internal constructor(
                     // 8 Dec 2026: "Meine Quellen" holds text the learner pasted or fetched; it is personal, so it goes too.
                     File(getApplication<Application>().filesDir, "my-sources"),
                     // 9 Dec 2026 (BA-04): cached AI feedback on the learner's own texts quotes their sentences.
-                    File(getApplication<Application>().filesDir, "own_text_feedback")
+                    File(getApplication<Application>().filesDir, "own_text_feedback"),
+                    // 11 Dec 2026 (engine audit 5): stack traces carry exception messages that can quote learner text.
+                    File(getApplication<Application>().filesDir, "crash-reports")
                 ).forEach { directory ->
                     check(!directory.exists() || directory.deleteRecursively()) {
                         "Could not delete ${directory.name}."

@@ -220,7 +220,7 @@ class PlannerTuningStore(private val dir: File) {
      */
     fun appendPlanThrottled(timeMs: Long, features: Map<C1SkillDomain, SkillFeatures>): Boolean = synchronized(lock) {
         val last = loadPlans().lastOrNull()?.timeMs
-        if (last != null && timeMs - last < MIN_GAP_MS) return false
+        if (last != null && timeMs >= last && timeMs - last < MIN_GAP_MS) return false
         appendPlan(timeMs, features)
         true
     }

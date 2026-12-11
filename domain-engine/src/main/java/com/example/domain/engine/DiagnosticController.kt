@@ -1238,7 +1238,8 @@ class DiagnosticController(
             reviewDueSrsCount = reviewDueCount,
             newSrsCount = newCardsCount,
             dailyGoalMinutes = config.dailyGoalMinutes,
-            minutesToday = config.minutesToday,
+            // Engine audit 1 (11 Dec 2026): yesterday's minutes must not show as today's after midnight.
+            minutesToday = minutesTodayOn(config.minutesToday, config.lastActiveEpochDay, currentEpochDay()),
             streakDays = config.streakDays,
             totalXp = config.totalXp,
             aiDiagnosticBriefing = briefing,
@@ -3003,6 +3004,10 @@ class DiagnosticController(
          * Production keeps the default system clock; unit tests may pin this to a
          * fixed date so weekday-dependent queue assertions stay deterministic.
          */
+        /** Minutes practised on [today]; the stored counter only belongs to [lastActiveEpochDay]. */
+        fun minutesTodayOn(stored: Int, lastActiveEpochDay: Long, today: Long): Int =
+            if (lastActiveEpochDay == today) stored else 0
+
         var epochDayProvider: () -> Long = {
             // java.time is API 26+ and the app has no desugaring (minSdk 24), so
             // compute the local epoch day from the system clock instead.

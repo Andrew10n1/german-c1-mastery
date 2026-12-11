@@ -102,7 +102,9 @@ object BackupScope {
         "cacheDir/content-drops",
         "filesDir/diagnostics",
         // 9 Dec 2026 (BA-04): raw AI feedback replies quote the learner's own text.
-        "filesDir/own_text_feedback"
+        "filesDir/own_text_feedback",
+        // 11 Dec 2026 (engine audit 5): crash stack traces can quote learner text; wiped, never backed up.
+        "filesDir/crash-reports"
     )
 
     /** Never in a backup, wherever it appears: keys, tokens and similar. */
