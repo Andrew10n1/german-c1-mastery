@@ -20,7 +20,8 @@ For each route and associated sheet: baseline and after pixels, one full action/
 2. **Daily practice:** Heute → session opening → actual response and feedback → completed session and coach → back to Heute with its dock restored. Viewed or skipped steps must remain distinguishable from answered steps. Check that the visible rail follows the active queue.
 3. **Reading and listening:** Entdecken → original text → read and adjust reader size → return → Podcast-Mediathek → episode → Play, observe advancing elapsed time, then pause and return. Record source failures as failures, never as proof of playback.
 4. **Practice, save and return:** save a real discovery source through its menu, open Studio's reading practice, then reopen the exact saved source from Bibliothek. Return to Studio, change sound in settings, reopen to verify retention, and restore the original setting.
-5. **Accessibility:** repeat the key flows on narrow phone dimensions with larger text. Record any unsupported or blocked state separately from accepted captures.
+5. **Placement:** Studio → Coach → Einstufung → answer through grammar/vocabulary, reading and listening with the real dictation control → score → explicitly confirm writing and speaking are not measured.
+6. **Accessibility:** repeat the key flows on narrow phone dimensions with larger text. Record any unsupported or blocked state separately from accepted captures.
 
 The device tests for these paths run in `PrimaryNavigationDeviceTest`; successful local component renders are supplemental, not replacements. No path is checked off until the actual frames and outcome are reviewed.
 

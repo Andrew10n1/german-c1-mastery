@@ -301,6 +301,51 @@ class PrimaryNavigationDeviceTest {
         capture("journey-07-return")
     }
 
+    @Test fun placementWalkAnswersThroughTheActualMeasuredSkills() {
+        fun has(tag: String) = compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
+        fun tap(tag: String) = compose.onNodeWithTag(tag).performScrollTo().performClick()
+        await("nav_studio")
+        compose.onNodeWithTag("nav_studio").performClick()
+        tap("studio_tool_coach")
+        await("coach_placement_btn")
+        tap("coach_placement_btn")
+        await("placement_prompt")
+        capture("placement-journey-01-start")
+        var audioSeen = false
+        for (question in 1..28) {
+            compose.waitUntil(30_000) { has("placement_prompt") || has("placement_band") }
+            if (has("placement_band")) break
+            if (has("placement_audio_play")) {
+                tap("placement_audio_play")
+                if (!audioSeen) capture("placement-journey-02-dictation")
+                audioSeen = true
+                compose.onNodeWithTag("placement_dictation_input").performScrollTo().performTextInput("Das ist mein erster Versuch.")
+                val keyboard = InstrumentationRegistry.getInstrumentation().targetContext
+                    .getSystemService(android.view.inputmethod.InputMethodManager::class.java)
+                compose.activityRule.scenario.onActivity { activity ->
+                    keyboard?.hideSoftInputFromWindow(activity.window.decorView.windowToken, 0)
+                }
+                tap("placement_dictation_submit")
+            } else {
+                tap("placement_option_0")
+            }
+            await("placement_verdict")
+            tap("placement_next")
+        }
+        assertTrue("No listening dictation was offered", audioSeen)
+        await("placement_band")
+        val reading = compose.onNodeWithTag("placement_skill_lesen", useUnmergedTree = true)
+        val listening = compose.onNodeWithTag("placement_skill_hoeren", useUnmergedTree = true)
+        compose.onNodeWithTag("placement_skill_grammatik", useUnmergedTree = true).assertExists()
+        reading.performScrollTo().assertIsDisplayed()
+        listening.assertExists()
+        capture("placement-journey-03-measured")
+        compose.onNodeWithText("Nicht bewertet: Schreiben, Sprechen.").performScrollTo().assertIsDisplayed()
+        capture("placement-journey-04-not-measured")
+        tap("placement_continue")
+        await("nav_session")
+    }
+
     @Test fun coreScreensStayReachableAtLargeTextAndNarrowWidth() {
         val configuration = InstrumentationRegistry.getInstrumentation().targetContext.resources.configuration
         val narrow = configuration.screenWidthDp <= 340 && configuration.fontScale >= 1.6f
