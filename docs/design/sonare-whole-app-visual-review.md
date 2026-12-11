@@ -14,6 +14,16 @@ Baseline: `ed1d16544`. This is a coverage register, not a release claim.
 
 For each route and associated sheet: baseline and after pixels, one full action/Back path, loading/empty/error/disabled states where applicable, phone and narrow/large-text. Include playing/paused/offline on media and answer/feedback/retry on practice. No release when the walkthrough is incomplete. A unit test, mockup or the first settled capture alone does not close a route.
 
+### Ordered journey evidence
+
+1. **Cold open:** welcome, setup or skip, then Heute. Record separately before advanced fixtures or restored state.
+2. **Daily practice:** Heute → session opening → actual response and feedback → coach → completed session → back to Heute with its dock restored. Viewed or skipped steps must remain distinguishable from answered steps. Check that the visible rail follows the active queue.
+3. **Reading and listening:** Entdecken → original text → read and adjust reader size → return → Podcast-Mediathek → episode → Play, observe advancing elapsed time, then pause and return. Record source failures as failures, never as proof of playback.
+4. **Practice, save and return:** save a real discovery source through its menu, open Studio's reading practice, then reopen the exact saved source from Bibliothek. Return to Studio, change sound in settings, reopen to verify retention, and restore the original setting.
+5. **Accessibility:** repeat the key flows on narrow phone dimensions with larger text. Record any unsupported or blocked state separately from accepted captures.
+
+The device tests for these paths run in `PrimaryNavigationDeviceTest`; successful local component renders are supplemental, not replacements. No path is checked off until the actual frames and outcome are reviewed.
+
 ### Start and core session
 
 - [ ] `hub`
