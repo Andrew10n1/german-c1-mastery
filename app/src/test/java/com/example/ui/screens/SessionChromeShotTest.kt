@@ -4,6 +4,8 @@ import com.example.ui.AdaptiveProductionEvalUiState
 import com.example.ui.SituationEvalUiState
 import com.example.ui.SpontaneousEvalUiState
 import com.example.ui.theme.GermanC1Theme
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
 import org.junit.Test
 import org.junit.runner.RunWith
 import com.example.SonareRobolectricTestRunner
@@ -15,7 +17,7 @@ import org.robolectric.annotation.GraphicsMode
  * moved onto the eyebrow row and the phase title got its own row.
  */
 abstract class SessionChromeShotBase : RealContentBase() {
-    protected fun capture(name: String) = runTestBlock {
+    protected fun capture(name: String, begin: Boolean = false) = runTestBlock {
         val state = realState(returning = false)
         compose.setContent {
             GermanC1Theme {
@@ -44,6 +46,11 @@ abstract class SessionChromeShotBase : RealContentBase() {
                 )
             }
         }
+        if (begin) {
+            settle()
+            compose.onNodeWithTag("session_cover_begin").performClick()
+            settle()
+        }
         shot(name)
     }
 }
@@ -54,6 +61,9 @@ abstract class SessionChromeShotBase : RealContentBase() {
 class SessionChromeShotTest : SessionChromeShotBase() {
     @Test
     fun sessionChromeWithExitControl() = capture("session_chrome_exit_390")
+
+    @Test
+    fun sessionInActivityHeader() = capture("session_in_activity_390", begin = true)
 }
 
 @RunWith(SonareRobolectricTestRunner::class)
