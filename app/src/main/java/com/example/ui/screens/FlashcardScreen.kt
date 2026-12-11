@@ -165,13 +165,14 @@ fun FlashcardScreen(onBack: () -> Unit, modifier: Modifier = Modifier, onRateCar
             running -> androidx.compose.runtime.key(round) { FlashcardSession(if (colloquialOnly) FlashData(d.deck.filter { it.slice != null }, d.ranker, d.corpusTokens, d.byId) else d, store, today, onFinished = { running = false; round++ }, onBack = onBack, onRateCard = onRateCard) }
             tool == VocabTool.Placement -> VocabPlacementScreen(d.deck, d.ranker, store, today, onDone = { tool = VocabTool.None; round++ }, onBack = { tool = VocabTool.None })
             tool == VocabTool.Import -> VocabImportScreen(d.deck, store, today, onDone = { tool = VocabTool.None; round++ }, onBack = { tool = VocabTool.None })
+            tool == VocabTool.Studio -> VocabStudioSession(d.deck, d.ranker, d.byId, store, today, onRateCard = onRateCard, onClose = { tool = VocabTool.None; round++ })
             else -> androidx.compose.runtime.key(round) { Overview(d, store, today, onStart = { onlyColloquial -> colloquialOnly = onlyColloquial; running = true }, onBack = onBack, onTool = { tool = it }) }
         }
     }
 }
 
 /** Vocabulary tools opened from the overview (placement sweep, word-list import). */
-private enum class VocabTool { None, Placement, Import }
+private enum class VocabTool { None, Placement, Import, Studio }
 
 private fun knownExpressions(deck: List<Flashcard>, states: Map<String, CardState>, minBox: Int): List<String> =
     deck.filter { (states[it.id]?.box ?: -1) >= minBox }.map { it.expression }
@@ -257,6 +258,8 @@ private fun Overview(d: FlashData, store: FlashcardStore, today: Long, onStart: 
             com.example.ui.ds.ImmersiveButton("Wortschatz einstufen", { onTool(VocabTool.Placement) }, "flashcards_placement", primary = false, accent = Acc)
             Spacer(Modifier.height(12.dp))
             com.example.ui.ds.ImmersiveButton("Liste importieren", { onTool(VocabTool.Import) }, "flashcards_import", primary = false, accent = Acc)
+            Spacer(Modifier.height(12.dp))
+            com.example.ui.ds.ImmersiveButton("Neue Ansicht ausprobieren", { onTool(VocabTool.Studio) }, "flashcards_studio", primary = false, accent = Acc)
             Spacer(Modifier.height(24.dp))
         }
         // Sticky start bar: the one action of this screen never scrolls away.
