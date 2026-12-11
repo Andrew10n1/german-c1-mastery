@@ -3,12 +3,17 @@ package com.example.ui.screens
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -17,7 +22,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -145,20 +152,31 @@ internal fun renderVisualSituationBeat(
             modifier = Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md),
             verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
         ) {
-            Surface(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
-                color = palette.imprintStageBg,
-                border = null
+            val canvas = com.example.ui.ds.Immersive.Base
+            Box(
+                Modifier.fillMaxWidth().heightIn(min = 180.dp).clip(RoundedCornerShape(18.dp))
+                    .background(canvas).testTag("situation_scene")
             ) {
-                Column(Modifier.padding(DsSpace.xl), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
-                    Text("DEINE AUFGABE", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
+                com.example.ui.ds.DaylightPhoto(
+                    imageRes = com.example.R.drawable.photo_speak_munich,
+                    wash = listOf(0f to canvas.copy(alpha = 0.16f), 1f to Color.Transparent),
+                    scrim = listOf(0f to canvas.copy(alpha = 0.38f), 0.48f to canvas.copy(alpha = 0.63f), 1f to canvas),
+                    modifier = Modifier.matchParentSize(), focusY = 0.53f
+                )
+                Column(
+                    Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 54.dp, bottom = 16.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text("SPRECHEN", style = com.example.ui.ds.DaylightLabel.copy(fontWeight = FontWeight.Bold), color = pillarColor)
                     Text(exercise.speakingTask.ifBlank { exercise.learningObjective },
-                        style = com.example.ui.ds.daylightSerif(23.sp, lineHeightEm = 1.2f),
-                        color = palette.imprintStageText, modifier = Modifier.testTag("situation_task"))
+                        style = com.example.ui.ds.daylightSerif(27.sp, lineHeightEm = 1.1f),
+                        color = Color.White, modifier = Modifier.testTag("situation_task"))
                 }
             }
-            Text("DEINE FORMULIERUNG", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth().padding(top = 4.dp)) {
+                Text("DEIN ZUG", style = com.example.ui.ds.DaylightLabel, color = pillarColor)
+                HorizontalDivider(Modifier.weight(1f), color = Color.White.copy(alpha = 0.17f))
+            }
             OutlinedTextField(
                 value = response,
                 onValueChange = {
@@ -168,7 +186,12 @@ internal fun renderVisualSituationBeat(
                 modifier = Modifier.fillMaxWidth().testTag("situation_response_input"),
                 minLines = 2,
                 enabled = evalState !is SituationEvalUiState.Loading && evalState !is SituationEvalUiState.Success,
-                label = { Text("Schreib auf, was du sagen würdest") }
+                placeholder = { Text("Schreib, was du sagen würdest.") },
+                shape = RoundedCornerShape(16.dp),
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedContainerColor = Color(0xFF15182C), unfocusedContainerColor = Color(0xFF111427),
+                    focusedBorderColor = pillarColor, unfocusedBorderColor = Color.White.copy(alpha = 0.16f)
+                )
             )
             when (evalState) {
                 is SituationEvalUiState.Loading -> Text("Deine Antwort wird bewertet …", color = palette.textSecondary)
