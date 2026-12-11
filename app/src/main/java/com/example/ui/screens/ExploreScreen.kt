@@ -525,18 +525,15 @@ fun ExploreScreen(
                 resources.filter { InterestTopics.matches(it, interestTopics) }.take(10)
             val forYouUrls = forYou.map { it.url }.toSet()
             val remainingStream = streamResources.filter { it.url !in forYouUrls }
+            // 11 Dec 2026: the stream is editorial rows (photo, kicker, title, one line), not a stack of tall cards.
             val indexCard: @Composable (GermanLearningResource) -> Unit = { resource ->
-                ExploreFeedCard(
+                ExploreStoryRow(
                     resource = resource,
-                    hero = variedDomainHero(resource.heroDomain, resource.url),
                     saved = isSaved(resource),
                     onOpen = { openResource(resource) },
                     onToggleSave = { onToggleSave(resource) },
                     completed = resource.url in completedUrls,
-                    onToggleCompleted = { onToggleCompleted(resource) },
-                    height = 216.dp,
-                    titleSize = 26.sp,
-                    modifier = Modifier.fillMaxWidth()
+                    onToggleCompleted = { onToggleCompleted(resource) }
                 )
             }
             if (interestTopics.isNotEmpty()) {

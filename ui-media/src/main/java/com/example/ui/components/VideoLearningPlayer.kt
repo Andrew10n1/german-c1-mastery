@@ -326,20 +326,23 @@ fun VideoLearningPlayer(
     }
 
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
-        FlowRow(
-            modifier = Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = DsSpace.md),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp)
-        ) {
-            if (showSourcePill) DsPill(
-                text = when (decision.mode) {
-                    VideoSourcePolicy.PlaybackMode.NATIVE_DIRECT -> "Native Wiedergabe"
-                    VideoSourcePolicy.PlaybackMode.PUBLISHER_EMBED -> "Player beim Anbieter"
-                    VideoSourcePolicy.PlaybackMode.EXTERNAL_FALLBACK -> "Externe Quelle"
-                },
-                mood = DsMood.SECONDARY
+        // 11 Dec 2026: source and transcript status are one quiet line under the title, not two pills
+        // competing with the picture. Same words, same flags; the stage keeps the visual weight.
+        val sourceText = if (showSourcePill) when (decision.mode) {
+            VideoSourcePolicy.PlaybackMode.NATIVE_DIRECT -> "Native Wiedergabe"
+            VideoSourcePolicy.PlaybackMode.PUBLISHER_EMBED -> "Player beim Anbieter"
+            VideoSourcePolicy.PlaybackMode.EXTERNAL_FALLBACK -> "Externe Quelle"
+        } else null
+        val statusLine = listOfNotNull(sourceText, captionLabel).joinToString("  ·  ")
+        Box(modifier = Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = DsSpace.md)) {
+            if (statusLine.isNotBlank()) Text(
+                text = statusLine,
+                style = DaylightLabel,
+                color = palette.textSecondary,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.testTag("video_status_line")
             )
-            captionLabel?.let { DsPill(text = it, mood = DsMood.NEUTRAL) }
         }
 
         when {

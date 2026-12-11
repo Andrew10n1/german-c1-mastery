@@ -1,8 +1,9 @@
 {
-  "run": 21,
+  "run": 22,
   "tests": [
     "com.example.ui.screens.ArticleReaderVisualShotTest",
-    "com.example.ui.screens.PodcastPlayerVisualShotTest",
-    "com.example.ui.screens.VideoNativeFramePhoneTest"
+    "com.example.ui.screens.VideoNativeFramePhoneTest",
+    "com.example.ui.screens.ExploreStoryRowShotTest",
+    "com.example.ui.screens.PodcastPlayerVisualShotTest"
   ]
 }
