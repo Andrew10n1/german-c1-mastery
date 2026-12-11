@@ -1605,6 +1605,7 @@ fun GermanC1AppRoot(
                                 // A completed in-flow session returns to its caller, not to
                                 // a second completion screen. Debriefs opened from Coach
                                 // or elsewhere still return one destination.
+                                viewModel.advanceStintCycle()
                                 if (!navController.popBackStack(ROUTE_SESSION, inclusive = true)) popOrGoHome()
                             } else popOrGoHome()
                         }

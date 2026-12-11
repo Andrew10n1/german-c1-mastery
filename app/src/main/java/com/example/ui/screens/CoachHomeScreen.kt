@@ -219,7 +219,7 @@ fun CoachHomeScreen(
             resumeAvailable = resumeAvailable,
             onResume = onResumeSession,
             dateline = dateline,
-            headline = stageLead?.title?.takeIf { it.isNotBlank() }
+            headline = stageLead?.let { SessionStepTitles.cover(it.beatType, it.title) }
                 ?: directive.headline.takeIf { it.isNotBlank() }
                 ?: "Deutsch. Mit Haltung.",
             standfirst = if (stageLead != null) {

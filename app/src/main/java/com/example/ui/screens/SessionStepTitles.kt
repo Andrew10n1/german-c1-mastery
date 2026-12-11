@@ -36,6 +36,20 @@ object SessionStepTitles {
         else -> title
     }
 
+    /** One cover line; the full source title remains in the lesson or plan. */
+    fun cover(type: DailyBeatType, title: String): String {
+        val display = display(type, title).trim()
+        val prefix = display.substringBefore(':').trim()
+            .replace(Regex("\\s*\\(.*?\\)"), "")
+        if (type == DailyBeatType.TEXTBOOK_VISUAL_BLUEPRINT &&
+            display.equals("Leseverstehen: Authentischer Kontext", ignoreCase = true)) return "Satzbau im Kontext"
+        return when {
+            display.isNotBlank() && display.length <= 40 -> display
+            prefix.length in 5..38 -> prefix
+            else -> friendly(type, "")
+        }
+    }
+
     /** Friendly titles for a whole queue; a repeated title gets "Teil 2", "Teil 3" so no two rows read the same. */
     fun friendlyAll(items: List<Pair<DailyBeatType, String>>): List<String> {
         val base = items.map { friendly(it.first, it.second) }

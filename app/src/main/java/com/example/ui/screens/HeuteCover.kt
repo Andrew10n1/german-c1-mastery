@@ -104,7 +104,7 @@ internal fun HeuteCover(
     // 148sp "Heute" clipped its final letter off the right edge.
     val screenW = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp
     val screenH = androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp
-    val titleSp = if (screenW <= 340) 38.sp else 49.sp
+    val titleSp = if (screenW <= 340) 34.sp else 48.sp
     // A shorter editorial cover keeps the action above the dock. Content can still
     // grow on a small display or at high font scale rather than overlap the masthead.
     val coverHeight = (screenH * 0.70f).coerceIn(390f, 570f).dp
@@ -240,6 +240,9 @@ internal fun HeuteCover(
                 )
             }
             Spacer(Modifier.height(14.dp))
+            Text("Foto: Julian Herzog · CC BY 4.0", style = DaylightLabel.copy(fontSize = 10.sp, letterSpacing = 0.sp),
+                color = com.example.ui.ds.SonareColor.TextTertiary)
+            Spacer(Modifier.height(10.dp))
             val caption = minutesLine ?: heuteGoalCaption(minutesToday, goalMinutes)
             if (goalMinutes > 0 || streakLine != null || caption != null || weekDays.isNotEmpty()) {
                 Row(
