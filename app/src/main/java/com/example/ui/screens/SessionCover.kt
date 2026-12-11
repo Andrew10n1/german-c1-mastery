@@ -1,71 +1,48 @@
 package com.example.ui.screens
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.R
 import com.example.domain.engine.DailySessionBeat
 import com.example.domain.engine.MasterControlState
+import com.example.ui.ds.AppButton
+import com.example.ui.ds.AppButtonStyle
+import com.example.ui.ds.DaylightLabel
+import com.example.ui.ds.DaylightPhoto
+import com.example.ui.ds.Immersive
+import com.example.ui.ds.daylightSerif
 
-/**
- * Weakness-led editorial cover — the session opening (29 Nov 2026,
- * innovation run; recon `files/innovation/recon-opening-motion.md` §A4).
- *
- * The first screen of a fresh session, before the first beat: the lesson's
- * real German sentence as hero (large serif), the pillar + phase kicker
- * (the cover's dateline), one short "why this step" line naming the real
- * weakness (session objective, else controller reason, else dominant error
- * archetype), the session meta line, and one action — "Beginnen". No beat
- * title, no "Warum dieser Schritt?" label, no briefing copy: the sentence
- * leads, the way a magazine cover leads with its headline. No progress bar,
- * no controls row, no waveform, no bottom "Weiter": the cover IS the first
- * screen.
- *
- * This is a WEAKNESS-LED cover: title + art alone is below the bar. If the
- * weakness data is absent, the cover shows the sentence + session objective
- * — never a generic splash. If no art exists, the cover is typographic:
- * hero art comes only from the beat's own `anchorImageUrl` (with its
- * credit, via [TopicImageWithCredit]'s own both-or-nothing rule) or the
- * beat's `visualSceneType` key art via [SceneStageBackdrop] — never a
- * placeholder, never stock, never invented imagery.
- *
- * Motion: the hero sentence and the Beginnen button are FULLY LEGIBLE on
- * frame one — no entrance animation on them, ever. Under reduced motion
- * the cover appears instantly with no entrance animation at all; in full
- * motion, at most a single short (≤ [Motion.ENTER_MS]) opacity settle of
- * the non-text art layer. Dismissal is a tap, never a timed auto-advance.
- *
- * Shown only on a fresh start (see the gate in [SessionPlayerScreen]);
- * never on resume. The cover owns its own minimal exit, on the same
- * `onExitToHome` path as the session header it replaces while it is up.
- */
+/** A fresh session opens on one lesson sentence and one action, with the full itinerary on demand. */
 @Composable
 fun SessionCover(
     beat: DailySessionBeat,
@@ -78,132 +55,76 @@ fun SessionCover(
     modifier: Modifier = Modifier,
     stepTitles: List<String> = emptyList()
 ) {
-    // 2 Dec 2026 daylight redesign: a place photograph (no people, no mascot) graded like the
-    // Heute cover, the lesson sentence as a large serif headline, the four parts of the session
-    // as a lit course, and one cream pill button. Test tags are unchanged.
-    val ivory = Color.White
-    val objective = beat.sessionObjectiveDe?.takeIf { it.isNotBlank() }
-    val reason = beat.controllerReason.takeIf { it.isNotBlank() }
-    val archetypeLabel = controlState.dominantErrorArchetype?.labelDe?.takeIf { it.isNotBlank() }
-    val whyLine: String? = objective
-        ?: reason
-        ?: archetypeLabel?.let { "Wichtigste Korrektur: $it" }
+    val why = beat.sessionObjectiveDe?.takeIf(String::isNotBlank)
+        ?: beat.controllerReason.takeIf(String::isNotBlank)
+        ?: controlState.dominantErrorArchetype?.labelDe?.let { "Wichtigste Korrektur: $it" }
+    val title = heroSentence.ifBlank { SessionStepTitles.display(beat.beatType, beat.title) }
+    val steps = stepTitles.filter(String::isNotBlank)
+    val count = totalBeats.coerceAtLeast(1)
+    val art = routeSkillPhoto(beat.beatType) ?: R.drawable.photo_heute_stuttgart
+    var showPlan by rememberSaveable(beat.id) { mutableStateOf(false) }
+    val ink = Color.White
+    val softer = ink.copy(alpha = 0.74f)
+    val canvas = Immersive.Base
 
-    val kicker = buildString {
-        append(beat.targetPillar.shortLabel.uppercase())
-        beat.sessionPhase?.let { append(" · ${it.labelDe}") }
-    }
-    val parts = totalBeats.coerceAtLeast(1)
-
-    // Immersive night stage (4 Dec 2026, worker 4, UNCOMPILED): skill-coloured backdrop with glows instead of the
-    // drawn rising-path line. Accent follows the pillar by name; unknown pillars use Lesen. No photo, no people.
-    val pillarName = beat.targetPillar.name.uppercase()
-    val accent = when {
-        pillarName.contains("HOER") || pillarName.contains("LISTEN") -> com.example.ui.ds.SkillAccent.Hoeren
-        pillarName.contains("SCHREIB") || pillarName.contains("WRIT") -> com.example.ui.ds.SkillAccent.Schreiben
-        pillarName.contains("SPRECH") || pillarName.contains("SPEAK") -> com.example.ui.ds.SkillAccent.Sprechen
-        else -> com.example.ui.ds.SkillAccent.Lesen
-    }
-    com.example.ui.ds.ImmersiveBackdrop(accent, modifier.testTag("session_cover"), com.example.ui.ds.HeroDecor.Dots) {
-        Column(modifier = Modifier.fillMaxSize()) {
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 10.dp),
-                horizontalArrangement = Arrangement.Start,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Row(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(14.dp))
-                        .clickable(role = Role.Button, onClick = onExit)
-                        .heightIn(min = 48.dp)
-                        .padding(horizontal = 10.dp)
-                        .semantics { contentDescription = "Sitzung verlassen" }
-                        .testTag("session_cover_exit"),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    androidx.compose.material3.Icon(
-                        Icons.AutoMirrored.Rounded.ArrowBack,
-                        contentDescription = null,
-                        tint = ivory,
-                        modifier = Modifier.size(24.dp)
-                    )
-                    Spacer(Modifier.width(6.dp))
-                    Text("Zurück", style = com.example.ui.ds.DaylightLabel, color = ivory.copy(alpha = 0.92f))
-                }
-            }
-            Column(
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxWidth()
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 24.dp),
-                verticalArrangement = Arrangement.Bottom
-            ) {
-                Text(text = kicker, style = com.example.ui.ds.DaylightLabel, color = ivory.copy(alpha = 0.85f))
-                Spacer(Modifier.height(12.dp))
-                Text(
-                    text = heroSentence,
-                    style = com.example.ui.ds.daylightSerif(34.sp, lineHeightEm = 1.12f),
-                    color = ivory,
-                    modifier = Modifier.testTag("session_cover_hero")
-                )
-                whyLine?.let {
-                    Spacer(Modifier.height(14.dp))
-                    Text(
-                        text = it,
-                        style = com.example.ui.ds.daylightSerif(18.sp, lineHeightEm = 1.25f),
-                        color = ivory.copy(alpha = 0.88f),
-                        modifier = Modifier.testTag("session_cover_why")
-                    )
-                }
-                Spacer(Modifier.height(22.dp))
-                // 2 Dec 2026, Instinct (lane A): vertical step rail. First step is current (brass dot),
-                // the rest are next. One composed screen: photo, title, minutes, rail, start.
-                Text(
-                    text = "≈ $etaMinutes min  ·  $parts ${if (parts == 1) "Schritt" else "Schritte"}",
-                    style = com.example.ui.ds.DaylightLabel,
-                    color = ivory.copy(alpha = 0.8f),
-                    modifier = Modifier.testTag("session_cover_meta")
-                )
-                Spacer(Modifier.height(16.dp))
-                val rail = stepTitles.filter { it.isNotBlank() }.take(6)
-                rail.forEachIndexed { i, title ->
-                    val current = i == 0
-                    Row(
-                        modifier = Modifier.fillMaxWidth().height(40.dp).testTag("session_cover_step_$i"),
-                        verticalAlignment = Alignment.CenterVertically
+    BoxWithConstraints(modifier.fillMaxSize().background(canvas).testTag("session_cover")) {
+        val compact = maxWidth < 360.dp || maxHeight < 630.dp
+        val cap = if (compact) 132.dp else 188.dp
+        Column(Modifier.fillMaxSize()) {
+            Box(Modifier.weight(1f).fillMaxWidth()) {
+                Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Box(Modifier.fillMaxWidth().height(cap).testTag("session_cover_art")) {
+                        // Existing city/architecture art is a masthead, not a claim about the topic source.
+                        DaylightPhoto(
+                            imageRes = art,
+                            wash = listOf(0f to canvas.copy(alpha = 0.32f), 1f to Color.Transparent),
+                            scrim = listOf(0f to canvas.copy(alpha = 0.32f), 0.62f to Color.Transparent, 1f to canvas),
+                            modifier = Modifier.matchParentSize()
+                        )
+                        Column(
+                            Modifier.align(Alignment.TopCenter).widthIn(max = 620.dp).fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp)
+                        ) {
+                            AppButton("Zurück", onExit, style = AppButtonStyle.Secondary, fullWidth = false,
+                                icon = Icons.AutoMirrored.Rounded.ArrowBack, tag = "session_cover_exit", onPhoto = true)
+                        }
+                        Text("DEINE SITZUNG", style = DaylightLabel, color = ink,
+                            modifier = Modifier.align(Alignment.BottomCenter).widthIn(max = 620.dp).fillMaxWidth().padding(horizontal = 24.dp, vertical = 12.dp))
+                    }
+                    Column(
+                        Modifier.widthIn(max = 620.dp).fillMaxWidth().padding(horizontal = 24.dp, vertical = 8.dp),
+                        verticalArrangement = Arrangement.spacedBy(14.dp)
                     ) {
-                        Text(
-                            text = "0${i + 1}",
-                            style = com.example.ui.ds.DaylightLabel.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold),
-                            color = if (current) accent.glow else ivory.copy(alpha = 0.72f),
-                            modifier = Modifier.width(30.dp)
-                        )
-                        Text(
-                            text = title,
-                            style = com.example.ui.ds.daylightSerif(17.sp, lineHeightEm = 1.2f),
-                            color = if (current) ivory else ivory.copy(alpha = 0.78f),
-                            maxLines = 1,
-                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
-                        )
+                        Text(title, style = daylightSerif(if (compact) 28.sp else 34.sp, lineHeightEm = 1.12f),
+                            color = ink, modifier = Modifier.testTag("session_cover_hero"))
+                        Row(Modifier.fillMaxWidth().testTag("session_cover_meta"), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            Text("Ca. $etaMinutes Min. · $count ${if (count == 1) "Schritt" else "Schritte"}", color = softer, style = DaylightLabel)
+                        }
+                        HorizontalDivider(color = ink.copy(alpha = 0.16f))
+                        steps.firstOrNull()?.let { first ->
+                            Text("ZUERST", style = DaylightLabel, color = softer)
+                            Text(first, style = MaterialTheme.typography.titleMedium, color = ink, modifier = Modifier.testTag("session_cover_step_0"))
+                        }
+                        if (why != null || steps.size > 1) {
+                            AppButton(if (showPlan) "Plan ausblenden" else "Dein Plan", { showPlan = !showPlan },
+                                style = AppButtonStyle.Tertiary, fullWidth = false, tag = "session_cover_plan_toggle")
+                        }
+                        if (showPlan) {
+                            why?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = softer, modifier = Modifier.testTag("session_cover_why")) }
+                            steps.drop(1).forEachIndexed { index, step ->
+                                Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.heightIn(min = 32.dp)) {
+                                    Text((index + 2).toString().padStart(2, '0'), style = DaylightLabel.copy(fontWeight = FontWeight.Bold), color = softer)
+                                    Text(step, style = MaterialTheme.typography.bodyMedium, color = ink, modifier = Modifier.testTag("session_cover_step_${index + 1}"))
+                                }
+                            }
+                        }
                     }
                 }
-                if (stepTitles.size > rail.size) {
-                    Text(
-                        text = "+ ${stepTitles.size - rail.size} weitere",
-                        style = com.example.ui.ds.DaylightLabel,
-                        color = ivory.copy(alpha = 0.75f),
-                        modifier = Modifier.padding(start = 30.dp)
-                    )
-                }
-                Spacer(Modifier.height(24.dp))
             }
-            // The one action. Never animated, never timed.
-            androidx.compose.foundation.layout.Box(
-                modifier = Modifier.padding(horizontal = 24.dp, vertical = 20.dp).fillMaxWidth(),
-                contentAlignment = Alignment.Center
-            ) {
-                com.example.ui.ds.ImmersiveButton("Beginnen", onBegin, "session_cover_begin", accent = accent)
+            Column(Modifier.fillMaxWidth().background(canvas), horizontalAlignment = Alignment.CenterHorizontally) {
+                HorizontalDivider(color = ink.copy(alpha = 0.12f))
+                AppButton("Beginnen", onBegin,
+                    modifier = Modifier.widthIn(max = 620.dp).fillMaxWidth().padding(horizontal = 24.dp, vertical = 12.dp),
+                    trailingIcon = Icons.AutoMirrored.Rounded.ArrowForward, tag = "session_cover_begin")
             }
         }
     }
