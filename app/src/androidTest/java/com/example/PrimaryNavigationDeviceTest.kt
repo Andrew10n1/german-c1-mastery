@@ -68,8 +68,8 @@ class PrimaryNavigationDeviceTest {
 
     @Test fun dailySessionOpensWithOneActionAndAnOptionalPlan() {
         await("nav_session")
-        compose.waitUntil(30_000) { compose.onAllNodesWithText("Jetzt eintauchen", substring = true).fetchSemanticsNodes().isNotEmpty() }
-        compose.onNodeWithText("Jetzt eintauchen", substring = true).performClick()
+        await("start_session_btn")
+        compose.onNodeWithTag("start_session_btn").performScrollTo().performClick()
         await("session_cover_begin")
         compose.onNodeWithTag("nav_session").assertDoesNotExist()
         compose.onNodeWithTag("session_cover_hero").assertIsDisplayed()
@@ -95,8 +95,8 @@ class PrimaryNavigationDeviceTest {
         fun has(tag: String) = compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
         fun tap(tag: String) = compose.onNodeWithTag(tag).performScrollTo().performClick()
         await("nav_session")
-        compose.waitUntil(30_000) { compose.onAllNodesWithText("Jetzt eintauchen", substring = true).fetchSemanticsNodes().isNotEmpty() }
-        compose.onNodeWithText("Jetzt eintauchen", substring = true).performClick()
+        await("start_session_btn")
+        compose.onNodeWithTag("start_session_btn").performScrollTo().performClick()
         await("session_cover_begin")
         capture("journey-session-01-cover")
         compose.onNodeWithTag("session_cover_begin").performClick()
@@ -106,6 +106,19 @@ class PrimaryNavigationDeviceTest {
         for (attempt in 1..44) {
             if (has("debrief_title")) break
             when {
+                has("session_prompt_note_toggle") && !interacted -> {
+                    tap("session_prompt_note_toggle")
+                    val note = "Ich vermute, dass mehrere Ursachen eine Rolle spielen. Welche davon nennt die Quelle zuerst?"
+                    compose.onNodeWithTag("session_prompt_note").performScrollTo().performTextInput(note)
+                    compose.onNodeWithText(note).assertIsDisplayed()
+                    val keyboard = InstrumentationRegistry.getInstrumentation().targetContext
+                        .getSystemService(android.view.inputmethod.InputMethodManager::class.java)
+                    compose.activityRule.scenario.onActivity { activity ->
+                        keyboard?.hideSoftInputFromWindow(activity.window.decorView.windowToken, 0)
+                    }
+                    capture("journey-session-03-answered")
+                    interacted = true
+                }
                 has("visual_recall_0") && !interacted -> {
                     tap("visual_recall_0")
                     capture("journey-session-03-answered")
