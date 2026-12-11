@@ -882,11 +882,10 @@ fun PodcastPlayerCard(
                                 }
                             },
                             tone = com.example.ui.ds.DsButtonTone.Secondary,
-                            tag = "podcast_skip_back",
-                            leadingIcon = { ThemeIcon(icon = com.example.ui.icons.AppIcon.CHEVRON_LEFT, size = 18.dp, tint = com.example.ui.ds.DaylightColors.Ivory) }
+                            tag = "podcast_skip_back"
                         )
                         Column(
-                            modifier = Modifier.width(104.dp).testTag("podcast_play_pause"),
+                            modifier = Modifier.width(96.dp).testTag("podcast_play_pause"),
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
                         ) {
@@ -954,15 +953,7 @@ fun PodcastPlayerCard(
                                 }
                             },
                             tone = com.example.ui.ds.DsButtonTone.Secondary,
-                            tag = "podcast_skip_forward",
-                            leadingIcon = {
-                                ThemeIcon(
-                                    icon = com.example.ui.icons.AppIcon.CHEVRON_LEFT,
-                                    modifier = Modifier.graphicsLayer { rotationZ = 180f },
-                                    size = 18.dp,
-                                    tint = com.example.ui.ds.DaylightColors.Ivory
-                                )
-                            }
+                            tag = "podcast_skip_forward"
                         )
                     }
                     // Cue boundaries and playhead are real; live bars, when
