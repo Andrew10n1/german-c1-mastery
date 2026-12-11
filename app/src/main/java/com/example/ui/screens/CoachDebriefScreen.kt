@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.ds.sonareGlow
 import com.example.ui.ds.GlassPanel
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
@@ -321,7 +322,19 @@ fun CoachDebriefScreen(
 private fun ScoreRing(fraction: Float, centerText: String, caption: String) {
     val track = DaylightColors.Ivory.copy(alpha = 0.10f)
     val sweep = PaletteB.PrimaryFill  // 3 Dec 2026, Instinct (lane A): ember banned, PaletteB violet
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+    // Premium redesign (11 Dec 2026): the reward lands. The bar fills from empty over ~1 s and a violet
+    // bloom rises behind the score, so finishing a session feels like an arrival, not a table.
+    var started by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+    androidx.compose.runtime.LaunchedEffect(Unit) { started = true }
+    val shown by androidx.compose.animation.core.animateFloatAsState(
+        targetValue = if (started) fraction.coerceIn(0f, 1f) else 0f,
+        animationSpec = androidx.compose.animation.core.tween(1000, delayMillis = 250, easing = com.example.ui.ds.SonareMotion.EaseEnter),
+        label = "debriefScoreSweep"
+    )
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = Modifier.sonareGlow(color = com.example.ui.ds.SonareColor.Accent, alpha = 0.30f, centerX = 0.5f, centerY = 0.30f, radiusFraction = 0.8f)
+    ) {
         Text(centerText, style = com.example.ui.ds.daylightSerif(56.sp), color = DaylightColors.Ivory)
         Text(
             caption.uppercase(),
@@ -334,7 +347,9 @@ private fun ScoreRing(fraction: Float, centerText: String, caption: String) {
             Modifier.width(184.dp).height(4.dp).clip(RoundedCornerShape(2.dp)).background(track)
         ) {
             Box(
-                Modifier.fillMaxWidth(fraction.coerceIn(0f, 1f)).fillMaxHeight().background(sweep)
+                Modifier.fillMaxWidth(shown).fillMaxHeight().background(
+                    androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(sweep, com.example.ui.ds.SonareColor.AccentText))
+                )
             )
         }
     }
