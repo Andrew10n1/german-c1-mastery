@@ -18,6 +18,10 @@ import com.example.ui.AdaptiveProductionEvalUiState
 import com.example.ui.SituationEvalUiState
 import com.example.data.curriculum.*
 import com.example.domain.model.WritingDiagnosticResult
+import com.example.domain.model.PersonalizedExercise
+import com.example.domain.model.AudioDeliverySpec
+import com.example.domain.model.UnderstandableBaseline
+import com.example.domain.model.VisualSceneType
 import com.example.ui.WritingEvalUiState
 import com.example.ui.theme.GermanC1Theme
 import com.example.ui.theme.LocalVibePalette
@@ -101,5 +105,23 @@ class PracticeRoomsShotTest : BeatShotTestBase() {
             renderVisualProductionBeat(b, AdaptiveProductionEvalUiState.Idle, Color(0xFFB9A5FF), { _, _, _ -> }, {}, {}, writingEvalState = WritingEvalUiState.Success(res))
         }
         shot("rooms_writing_feedback")
+    }
+
+    @Test fun spontaneousSpeakingRoom() {
+        val ex = PersonalizedExercise(
+            id = "e1", scenarioFamilyId = "f", title = "Statusupdate", skill = "SPEAKING", subskill = "", context = "Büro",
+            subRegister = "formell", difficulty = "C1", visualSceneType = VisualSceneType.values().first(),
+            learningObjective = "Ein kurzes Statusupdate im Team geben", germanInput = "", audioRequirements = AudioDeliverySpec("", 1, "", "", ""),
+            speakers = emptyList(), transcriptTurns = emptyList(), transcript = "", connectedSpeechReductions = emptyList(),
+            vocabulary = emptyList(), usefulExpressions = emptyList(), grammarPatterns = listOf("Nominalstil", "Konjunktiv II"),
+            comprehensionTasks = emptyList(), speakingTask = "Berichte in drei Sätzen, wie weit das Projekt ist und was noch fehlt.",
+            interactionTask = "", expectedResponseCharacteristics = emptyList(), understandableBaseline = UnderstandableBaseline("", ""),
+            acceptableAlternatives = emptyList(), errorClassifications = emptyList(), correctionGuidance = "", transferTask = "",
+            delayedRetrievalTarget = "", reviewSchedule = ""
+        )
+        val b = DailySessionBeat(id = "s1", sectorNumber = 1, beatType = DailyBeatType.SPONTANEOUS_SPEAKING, title = "Raum",
+            controllerReason = "", estimatedMinutes = 6, targetPillar = C1Pillar.RHETORIK, personalizedExercise = ex)
+        show(b) { renderVisualProductionBeat(b, AdaptiveProductionEvalUiState.Idle, Color(0xFFB9A5FF), { _, _, _ -> }, {}, {}) }
+        shot("rooms_spontaneous")
     }
 }
