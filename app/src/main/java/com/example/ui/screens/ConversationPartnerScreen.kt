@@ -341,7 +341,7 @@ private fun ScenarioCard(s: ConversationScenario, onPick: (String) -> Unit) {
         Row(Modifier.fillMaxWidth().heightIn(min = 72.dp).padding(vertical = 12.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(s.titleDe, style = daylightSerif(22.sp), color = Color.White)
-                Text(s.taskDe, style = partnerBody.copy(fontSize = 14.sp), color = Color.White.copy(alpha = 0.7f), maxLines = 2)
+                Text(s.taskDe, style = partnerBody.copy(fontSize = 14.sp), color = Color.White.copy(alpha = 0.7f))
             }
             Spacer(Modifier.width(12.dp))
             Icon(Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = null, tint = AccentText, modifier = Modifier.size(22.dp))
