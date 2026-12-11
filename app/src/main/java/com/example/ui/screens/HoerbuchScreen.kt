@@ -1,5 +1,7 @@
 package com.example.ui.screens
 
+import androidx.compose.foundation.border
+import com.example.ui.ds.sonareGlow
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -547,6 +549,9 @@ private fun HoerbuchPlayerView(
 private fun PlayerCover(work: HoerbuchWork?, clip: HoerbuchClip, compact: Boolean, positionMs: Long, durationMs: Long) {
     Column(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Immersive.Surface1)
+            // Premium redesign: a violet aurora blooms from the top-left of the cover and the rim is top-lit.
+            .sonareGlow(color = Immersive.Violet, alpha = 0.34f, centerX = 0.1f, centerY = 0f, radiusFraction = 1.0f)
+            .border(1.dp, com.example.ui.ds.SonareCinema.rimBrush(), RoundedCornerShape(16.dp))
             .drawBehind { drawRect(Immersive.Violet.copy(alpha = 0.75f), Offset.Zero, Size(size.width, 2.dp.toPx())) }
             .padding(horizontal = 16.dp, vertical = if (compact) 10.dp else 18.dp)
     ) {

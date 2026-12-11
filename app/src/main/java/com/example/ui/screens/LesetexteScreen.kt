@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import androidx.compose.foundation.border
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -193,6 +194,7 @@ private fun LesetexteRow(t: LeseText, isRead: Boolean, onOpen: (LeseText) -> Uni
     val ac = SkillAccent.Lesen
     Column(
         Modifier.fillMaxWidth().testTag("lesetexte_text_${t.id}").clip(RoundedCornerShape(12.dp)).background(Immersive.Surface1)
+            .border(1.dp, com.example.ui.ds.SonareCinema.rimBrush(), RoundedCornerShape(12.dp))
             .clickable { onOpen(t) }.heightIn(min = 72.dp).padding(horizontal = 16.dp, vertical = 12.dp)
     ) {
         Text("${t.genre.uppercase()} · ${t.author.uppercase()}", style = DaylightLabel, color = AccentText)
