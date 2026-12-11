@@ -755,7 +755,8 @@ private fun RepairDrillCard() {
             }
         }
         Text(
-            "Kuratiertes Training, kein KI-Inhalt.",
+            // Owner rule 1: these drills are model-drafted templates (RepairDrillFactory), so say so.
+            "Übungsvorlage, modellgeschätzt – nicht von Menschen verfasst.",
             style = MaterialTheme.typography.labelSmall,
             color = palette.textSecondary
         )
