@@ -329,7 +329,7 @@ fun HoerbuchShadowingScreen(
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                         ImmersiveButton(
                             if (speech.isListening) "Aufnahme stoppen" else "Nachsprechen",
-                            { toggleRecord() }, "hoerbuch_shadowing_record", Modifier.weight(1f), accent = ac,
+                            { toggleRecord() }, "hoerbuch_shadowing_record", Modifier.weight(1.4f), accent = ac,
                             enabled = consent == true || speech.isListening,
                             icon = if (speech.isListening) Icons.Rounded.Stop else Icons.Rounded.Mic
                         )

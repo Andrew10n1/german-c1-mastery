@@ -209,7 +209,7 @@ fun SpeakHomeScreen(
         com.example.ui.ds.SkillScene(
             com.example.ui.ds.SceneKind.Sprechen,
             com.example.ui.ds.SkillAccent.Sprechen,
-            Modifier.fillMaxWidth().height(116.dp)
+            Modifier.fillMaxWidth().height(84.dp)
         )
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(
@@ -224,7 +224,8 @@ fun SpeakHomeScreen(
                 modifier = Modifier.semantics { heading() }
             )
         }
-        SpeakCard(modifier = Modifier.testTag("speak_persona_panel")) {
+        // Chips sit straight on the canvas under their kicker: one box less above the voice deck.
+        Column(modifier = Modifier.fillMaxWidth().testTag("speak_persona_panel"), verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
             Text("GESPRÄCHSPARTNER", style = com.example.ui.ds.DaylightLabel, color = SpeakAccent.glow)
             // Chips wrap into rows instead of scrolling sideways, so none is cut at the edge.
             androidx.compose.foundation.layout.FlowRow(

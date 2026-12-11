@@ -1137,7 +1137,7 @@ fun VisualMediationFunnelCard(
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(palette.visualStyle.heroRadiusDp.dp),
-        color = palette.imprintStageBg,
+        color = com.example.ui.ds.Immersive.Surface1,
         border = null
     ) {
         // Premium pass: no outlines. Source and addressee stack with full text (nothing truncated),

@@ -301,13 +301,7 @@ fun WritingArgumentPlanner(data: WritingStructureData, modifier: Modifier = Modi
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                 color = palette.accentFor(DsMood.PRIMARY)
             )
-            Text(text = data.topicDe, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
-            if (data.requiredRegisterDe.isNotBlank()) {
-                DsPill(text = data.requiredRegisterDe, mood = DsMood.NEUTRAL)
-            }
-            if (data.minWords > 0) {
-                Text(text = "Mindestens ${data.minWords} Wörter", style = MaterialTheme.typography.labelMedium, color = palette.textSecondary)
-            }
+            // Topic, register and minimum length live in the room header and counter above; not repeated here.
             data.blocks.forEachIndexed { index, block ->
                 Column {
                     Text(
