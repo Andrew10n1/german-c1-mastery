@@ -105,15 +105,12 @@ internal fun HeuteCover(
     // 148sp "Heute" clipped its final letter off the right edge.
     val screenW = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp
     val screenH = androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp
-    val heroDp = minOf(148.dp, (screenW * 0.375f).dp)
+    val heroDp = minOf(112.dp, (screenW * 0.29f).dp)
     val heroSize = with(density) { heroDp.toSp() }
-    // 3 Dec 2026 (lane I): viewport-capped height; 775dp on phones from ~840dp up.
-    // 5 Dec 2026: the floating dock (about 96dp) covers the bottom of the viewport, so the
-    // bottom-anchored CTA sat under it on first open (emulator). Reserve the dock height.
-    // 7 Dec 2026: now a minimum. The bottom cluster is padded below the masthead (topReserve), so on a
-    // short phone the cover grows instead of drawing the cluster over the giant "Heute".
-    val coverHeight = minOf(775.dp, maxOf(screenH.dp * 0.96f - 96.dp, 560.dp))
-    val topReserve = 78.dp + heroDp * 0.9f + 8.dp
+    // A shorter editorial cover keeps the action above the dock. Content can still
+    // grow on a small display or at high font scale rather than overlap the masthead.
+    val coverHeight = (screenH * 0.70f).coerceIn(390f, 570f).dp
+    val topReserve = 72.dp + heroDp * 0.9f
     val compact = screenH < 720
     // Clock text is gone: the old HH:mm chip was the hidden way to Fortschritt (audit P1-5).
     val nextIndex = DaylightSkill.entries.indexOfFirst { it !in skillsDoneToday }

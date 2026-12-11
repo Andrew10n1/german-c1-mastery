@@ -8,6 +8,8 @@
 
 - [Entdecken video sources and refresh, 11 December 2026](changes/2026-12-11-explore-video-and-feed-refresh.md)
 
+- [Heute phone follow-up, 11 December 2026](changes/2026-12-11-heute-phone-followup.md)
+
 ### Status of 3 Dec 2026 (superseded)
 
 - **[Current state, 3 Dec 2026](CURRENT-STATE-2026-12-03.md)**: what is on `main`, what is only on lane branches, how it was verified. Supersedes the 1 Dec snapshot below (3 Dec 2026, Instinct).

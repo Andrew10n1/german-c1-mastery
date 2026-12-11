@@ -101,4 +101,12 @@ class DailySessionPlannerWhyTest {
         assertFalse(recent.lines.any { it.second.contains("Hörbuch") })
         assertNull(whyTodayModel(null, 9))
     }
+    @Test fun heuteSeparatesTotalBacklogFromTheCurrentPlayableSelection() {
+        val plan = build(PlannerInput(dueSrsCount = 4559))
+        val model = whyTodayModel(plan, hoerbuchDaysSince = null, scheduledCardCount = 3)!!
+        val review = model.lines.single { it.second.contains("Vorrat") }.second
+        assertEquals("4.559 im Vorrat (fällig oder neu). 3 Karten im heutigen Plan.", review)
+        assertTrue(whyTodayModel(plan, null, 0)!!.lines.any { it.second.contains("Keine Karte im heutigen Plan.") })
+    }
+
 }

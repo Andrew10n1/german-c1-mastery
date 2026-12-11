@@ -7,6 +7,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -287,93 +288,112 @@ fun CoachHomeScreen(
 
         // "Heute im Detail" (7 Dec 2026, UX slice B2): the secondary blocks live in one calm section
         // below the fold instead of five competing blocks under the cover.
-        HeuteDetailHeader()
-        PersonalisationStrip(mixLabel = personalisationMix)
-        // 3 Dec 2026 (Instinct, lane I): opens Dein Deutsch (the field dial) again.
-        MeinMixChip(label = "Mein Mix", onClick = { openSubScreen(com.example.ROUTE_PERSONALISATION) })
-
-        // Next step (3 Dec 2026, Instinct, lane C): one real recommendation from the
-        // learner's own numbers. Replaces the separate due-reviews line; nothing
-        // renders when there is nothing real to say (no filler, no zero streak).
-        HeuteNextStepBlock(
-            step = heuteNextStep(
-                // The cover carries the resume row now, so the next-step line never repeats it.
-                resumeAvailable = false,
-                dueReviewCount = dueReviewCards.size,
-                openMistakeCount = 0,
-                leadMinutes = stageLead?.estimatedMinutes ?: 0
-            ),
-            streakLine = null,
-            minutesLine = null
+        var detailsExpanded by rememberSaveable { mutableStateOf(false) }
+        com.example.ui.ds.ImmersiveButton(
+            text = if (detailsExpanded) "Heute im Detail ausblenden" else "Heute im Detail",
+            onClick = { detailsExpanded = !detailsExpanded },
+            tag = "heute_detail_section",
+            primary = false
         )
+        if (detailsExpanded) {
+            PersonalisationStrip(mixLabel = personalisationMix)
+            // 3 Dec 2026 (Instinct, lane I): opens Dein Deutsch (the field dial) again.
+            MeinMixChip(label = "Mein Mix", onClick = { openSubScreen(com.example.ROUTE_PERSONALISATION) })
 
-        // Coach card (3 Dec 2026, Instinct, lane C): the coach's own focus, one tap to the Coach.
-        heuteCoachNote(
-            focusLine = evidenceReport?.todayFocusDe?.takeIf { it.isNotBlank() },
-            whyLine = null
-        )?.let { note ->
-            HeuteCoachCard(note = note, onOpenCoach = { openSubScreen(com.example.ROUTE_COACH) })
-        }
-
-        // Critical weakness in words: open mistakes flow into the route.
-        if (controlState.unresolvedMistakes.isNotEmpty()) {
-            Text(
-                text = "${controlState.unresolvedMistakes.size} offene Stolpersteine — " +
-                    "dein Coach priorisiert sie in der nächsten Sitzung.",
-                style = MaterialTheme.typography.bodySmall,
-                color = palette.textSecondary
+            // Next step (3 Dec 2026, Instinct, lane C): one real recommendation from the
+            // learner's own numbers. Replaces the separate due-reviews line; nothing
+            // renders when there is nothing real to say (no filler, no zero streak).
+            HeuteNextStepBlock(
+                step = heuteNextStep(
+                    // The cover carries the resume row now, so the next-step line never repeats it.
+                    resumeAvailable = false,
+                    dueReviewCount = dueReviewCards.size,
+                    openMistakeCount = 0,
+                    leadMinutes = stageLead?.estimatedMinutes ?: 0
+                ),
+                streakLine = null,
+                minutesLine = null
             )
-        }
 
-        // "Warum heute" from the planner's own evidence (9 Dec 2026): templated sentences, real numbers only.
-        whyTodayModel(controlState.sessionPlan, hoerbuchDaysSince)?.let { model ->
-            HeuteWhyTodayLine(model = model, onOpenHoerbuch = { openSubScreen(com.example.ROUTE_HOERBUCH) })
-        }
+            // Coach card (3 Dec 2026, Instinct, lane C): the coach's own focus, one tap to the Coach.
+            heuteCoachNote(
+                focusLine = evidenceReport?.todayFocusDe?.takeIf { it.isNotBlank() },
+                whyLine = null
+            )?.let { note ->
+                HeuteCoachCard(note = note, onOpenCoach = { openSubScreen(com.example.ROUTE_COACH) })
+            }
 
-        // "Warum heute?": the evidence-based reason for today's focus (spec 25 Nov 2026 §4).
-        // Shown only when the engine has enough scored evidence; never invented.
-        // Recomposed (29 Nov 2026, W1): no card, no icon chips — one quiet
-        // toggle under the focus line, expanding to the why + its evidence.
-        // Experience direction §01 / move 1 (29 Nov 2026): the expanded block
-        // is evidence-only. The engine's why + evidence lines render with
-        // any synthesised estimate segment stripped
-        // (evidenceSummaryWithoutEstimate — the engine's measured averages
-        // arrive with their evaluated counts, so they stay). And when
-        // today's focus IS the weakest pillar (no evidence report), the
-        // block shows that pillar's actual open errors — wrong form →
-        // right form — so the learner sees what is really wrong, not a
-        // percentage. The error lines render only in that weakest-focus
-        // case, so an error is never attributed to a different focus than
-        // the one in the focus line above.
-        val focusIsWeakestPillar = evidenceReport?.todayFocusDe.isNullOrBlank()
-        val weakestOpenErrors = if (focusIsWeakestPillar) {
-            weakest?.openMistakeExamples.orEmpty()
-        } else {
-            emptyList()
-        }
-        val showWhy = (evidenceReport != null && evidenceReport.todayFocusDe.isNotBlank() && evidenceReport.todayWhyDe.isNotBlank()) ||
-            weakestOpenErrors.isNotEmpty()
-        if (showWhy) {
-            var whyExpanded by remember { mutableStateOf(false) }
-            Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
-                com.example.ui.ds.ImmersiveButton(
-                    text = if (whyExpanded) "Warum? ausblenden" else "Warum heute dieser Fokus?",
-                    onClick = { whyExpanded = !whyExpanded },
-                    tag = "heute_why_toggle",
-                    primary = false
+            // Critical weakness in words: open mistakes flow into the route.
+            if (controlState.unresolvedMistakes.isNotEmpty()) {
+                Text(
+                    text = "${controlState.unresolvedMistakes.size} offene Stolpersteine — " +
+                        "dein Coach priorisiert sie in der nächsten Sitzung.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.textSecondary
                 )
-                if (whyExpanded) {
-                    if (evidenceReport != null && evidenceReport.todayFocusDe.isNotBlank() && evidenceReport.todayWhyDe.isNotBlank()) {
-                        Text(
-                            text = evidenceSummaryWithoutEstimate(evidenceReport.todayWhyDe),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = palette.textSecondary,
-                            maxLines = 3,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                        evidenceReport.todayWhyEvidence.take(2).forEach { line ->
+            }
+
+            // "Warum heute" from the planner's own evidence (9 Dec 2026): templated sentences, real numbers only.
+            val selectedSrsCount = queue.asSequence().flatMap { it.srsCards.asSequence() }
+                .map { it.card.id }.distinct().count()
+            whyTodayModel(controlState.sessionPlan, hoerbuchDaysSince, selectedSrsCount)?.let { model ->
+                HeuteWhyTodayLine(model = model, onOpenHoerbuch = { openSubScreen(com.example.ROUTE_HOERBUCH) })
+            }
+
+            // "Warum heute?": the evidence-based reason for today's focus (spec 25 Nov 2026 §4).
+            // Shown only when the engine has enough scored evidence; never invented.
+            // Recomposed (29 Nov 2026, W1): no card, no icon chips — one quiet
+            // toggle under the focus line, expanding to the why + its evidence.
+            // Experience direction §01 / move 1 (29 Nov 2026): the expanded block
+            // is evidence-only. The engine's why + evidence lines render with
+            // any synthesised estimate segment stripped
+            // (evidenceSummaryWithoutEstimate — the engine's measured averages
+            // arrive with their evaluated counts, so they stay). And when
+            // today's focus IS the weakest pillar (no evidence report), the
+            // block shows that pillar's actual open errors — wrong form →
+            // right form — so the learner sees what is really wrong, not a
+            // percentage. The error lines render only in that weakest-focus
+            // case, so an error is never attributed to a different focus than
+            // the one in the focus line above.
+            val focusIsWeakestPillar = evidenceReport?.todayFocusDe.isNullOrBlank()
+            val weakestOpenErrors = if (focusIsWeakestPillar) {
+                weakest?.openMistakeExamples.orEmpty()
+            } else {
+                emptyList()
+            }
+            val showWhy = (evidenceReport != null && evidenceReport.todayFocusDe.isNotBlank() && evidenceReport.todayWhyDe.isNotBlank()) ||
+                weakestOpenErrors.isNotEmpty()
+            if (showWhy) {
+                var whyExpanded by remember { mutableStateOf(false) }
+                Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+                    com.example.ui.ds.ImmersiveButton(
+                        text = if (whyExpanded) "Warum? ausblenden" else "Warum heute dieser Fokus?",
+                        onClick = { whyExpanded = !whyExpanded },
+                        tag = "heute_why_toggle",
+                        primary = false
+                    )
+                    if (whyExpanded) {
+                        if (evidenceReport != null && evidenceReport.todayFocusDe.isNotBlank() && evidenceReport.todayWhyDe.isNotBlank()) {
                             Text(
-                                text = evidenceSummaryWithoutEstimate(line),
+                                text = evidenceSummaryWithoutEstimate(evidenceReport.todayWhyDe),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = palette.textSecondary,
+                                maxLines = 3,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            evidenceReport.todayWhyEvidence.take(2).forEach { line ->
+                                Text(
+                                    text = evidenceSummaryWithoutEstimate(line),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = palette.textSecondary,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                        }
+                        weakestOpenErrors.take(2).forEach { example ->
+                            Text(
+                                text = "\"${example.wrongChoice}\" → \"${example.correctForm}\"",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = palette.textSecondary,
                                 maxLines = 1,
@@ -381,17 +401,9 @@ fun CoachHomeScreen(
                             )
                         }
                     }
-                    weakestOpenErrors.take(2).forEach { example ->
-                        Text(
-                            text = "\"${example.wrongChoice}\" → \"${example.correctForm}\"",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = palette.textSecondary,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    }
                 }
             }
+
         }
 
         // Adaptive task preparation states

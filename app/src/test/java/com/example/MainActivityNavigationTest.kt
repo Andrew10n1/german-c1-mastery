@@ -118,11 +118,13 @@ class MainActivityNavigationTest {
     }
 
     @Test
-    fun articleReaderOverlayHidesNavigationRegardlessOfUnderlyingRoute() {
-        listOf(ROUTE_HUB, ROUTE_EXPLORE, ROUTE_STUDIO, ROUTE_BIBLIOTHEK).forEach { route ->
+    fun articleReaderOverlayHidesNavigationOnlyOnItsHostRoutes() {
+        listOf(ROUTE_EXPLORE, ROUTE_BIBLIOTHEK, ROUTE_SESSION).forEach { route ->
             assertEquals("Reader overlay on $route", true, shouldHidePrimaryNavigation(route, true))
         }
         assertEquals(false, shouldHidePrimaryNavigation(ROUTE_EXPLORE, false))
+        assertEquals(false, shouldHidePrimaryNavigation(ROUTE_HUB, true))
+        assertEquals(false, shouldHidePrimaryNavigation(ROUTE_STUDIO, true))
     }
 
     @Test

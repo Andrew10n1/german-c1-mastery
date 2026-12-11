@@ -1,6 +1,11 @@
 package com.example.ui.screens
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -26,11 +31,13 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.domain.engine.DailySessionBeat
 import com.example.domain.engine.SessionLength
-import com.example.ui.ds.DsKickerStyle
+import com.example.ui.ds.DsCard
+import com.example.ui.ds.DsSpace
+import com.example.ui.ds.DsMood
+import com.example.ui.ds.accentFor
 import com.example.ui.ds.PaletteB
 import com.example.ui.theme.LocalVibePalette
 
@@ -103,26 +110,11 @@ internal fun HeutePathCard(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
-    val shape = RoundedCornerShape(16.dp)
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .clip(shape)
-            .background(PaletteB.ElevatedSurface)
-            .border(BorderStroke(1.dp, Color.White.copy(alpha = 0.12f)), shape)
-            .padding(16.dp)
-            .testTag("heute_path_card"),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
-    ) {
-        Text("DEIN WEG HEUTE", style = DsKickerStyle, color = palette.textSecondary)
-        Text(
-            text = path.headline,
-            style = MaterialTheme.typography.titleMedium,
-            color = palette.textPrimary,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.testTag("heute_path_headline")
-        )
+    var showStreakRules by rememberSaveable { mutableStateOf(false) }
+    DsCard(modifier = modifier.testTag("heute_path_card"), contentPadding = DsSpace.md) {
+        SbeKicker("Dein Weg heute")
+        SbeTitle(path.headline.substringAfter(": ").substringBefore(", ca. "),
+            size = 30.sp, modifier = Modifier.testTag("heute_path_headline"))
         // One segment per beat: done = violet, the next one = white, the rest = glass.
         Row(
             horizontalArrangement = Arrangement.spacedBy(5.dp),
@@ -144,7 +136,7 @@ internal fun HeutePathCard(
             }
         }
         Text(
-            text = path.progressLine,
+            text = if (path.allDone) path.progressLine else "${path.progressLine} · ca. ${path.remainingMinutes} Min",
             style = MaterialTheme.typography.labelMedium,
             color = palette.textSecondary,
             modifier = Modifier.testTag("heute_path_progress")
@@ -170,17 +162,16 @@ internal fun HeutePathCard(
                 modifier = Modifier.testTag("heute_length_note")
             )
         }
-        if (streakLine != null) {
-            Text(
-                text = streakLine,
-                style = MaterialTheme.typography.labelLarge,
-                color = PaletteB.AchievementGold,
-                modifier = Modifier.testTag("heute_path_streak")
-            )
-        }
-        Text(
+        HorizontalDivider(color = palette.textSecondary.copy(alpha = 0.18f))
+        com.example.ui.ds.ImmersiveButton(
+            text = if (showStreakRules) "Serienregeln ausblenden" else (streakLine ?: "So zählt deine Serie"),
+            onClick = { showStreakRules = !showStreakRules },
+            tag = "heute_path_streak",
+            primary = false
+        )
+        if (showStreakRules) Text(
             text = streakRules,
-            style = MaterialTheme.typography.labelSmall,
+            style = MaterialTheme.typography.bodySmall,
             color = palette.textSecondary,
             modifier = Modifier.testTag("heute_path_streak_rules")
         )
@@ -194,14 +185,16 @@ private fun LengthChip(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val shape = RoundedCornerShape(20.dp)
+    val palette = LocalVibePalette.current
+    val accent = palette.accentFor(DsMood.PRIMARY)
+    val shape = MaterialTheme.shapes.medium
     Box(
         modifier = modifier
             .heightIn(min = 48.dp)
             .clip(shape)
-            .background(if (selected) PaletteB.AccentVioletLight.copy(alpha = 0.28f) else Color.White.copy(alpha = 0.06f))
+            .background(if (selected) accent.copy(alpha = 0.20f) else palette.elevatedSurface)
             .border(
-                BorderStroke(1.dp, if (selected) PaletteB.AccentVioletLight else Color.White.copy(alpha = 0.16f)),
+                BorderStroke(1.dp, if (selected) accent else palette.textSecondary.copy(alpha = 0.22f)),
                 shape
             )
             .clickable(onClick = onClick)
@@ -216,7 +209,7 @@ private fun LengthChip(
         Text(
             text = option.labelDe,
             style = MaterialTheme.typography.labelLarge,
-            color = PaletteB.TextPrimary,
+            color = palette.textPrimary,
             maxLines = 1
         )
     }
