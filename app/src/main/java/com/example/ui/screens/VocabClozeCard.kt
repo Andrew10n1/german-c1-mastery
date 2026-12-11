@@ -57,22 +57,23 @@ internal fun VocabClozeCard(
     onTranslate: (() -> Unit)? = null
 ) {
     var expanded by rememberSaveable(content.masked, content.answer) { mutableStateOf(true) }
+    var contextExpanded by rememberSaveable(content.masked, content.answer) { mutableStateOf(false) }
     var serif by rememberSaveable { mutableStateOf(true) }
     var menu by remember { mutableStateOf(false) }
     var firstLetter by rememberSaveable(content.masked, content.answer) { mutableStateOf(false) }
     Column(modifier.fillMaxSize().background(Canvas).imePadding()) {
-        Row(Modifier.fillMaxWidth().padding(horizontal = 5.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = 5.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onHome, modifier = Modifier.size(48.dp).testTag("flashcards_back")) { Icon(Icons.Rounded.Home, "Sitzung beenden", tint = Ivory) }
             Column(Modifier.weight(1f).padding(start = 19.dp, end = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text("$position/$total", color = Muted, fontSize = 12.sp, modifier = Modifier.testTag("flashcards_progress"))
                 val fraction = (position.toFloat() / total.coerceAtLeast(1)).coerceIn(0f, 1f)
-                Box(Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(10.dp)).background(Well)
+                Box(Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(10.dp)).background(Well)
                     .semantics { progressBarRangeInfo = ProgressBarRangeInfo(fraction, 0f..1f) }) {
                     Box(Modifier.fillMaxWidth(fraction).fillMaxHeight().clip(RoundedCornerShape(10.dp)).background(Progress))
                 }
             }
             Box {
-                IconButton({ menu = true }, modifier = Modifier.size(44.dp).testTag("vocab_options")) { Icon(Icons.Rounded.MoreVert, "Optionen", tint = Ivory) }
+                IconButton({ menu = true }, modifier = Modifier.size(48.dp).testTag("vocab_options")) { Icon(Icons.Rounded.MoreVert, "Optionen", tint = Ivory) }
                 DropdownMenu(menu, { menu = false }) {
                     DropdownMenuItem(text = { Text("Ersten Buchstaben zeigen") }, onClick = { firstLetter = true; menu = false })
                     DropdownMenuItem(text = { Text("Sitzung verlassen") }, onClick = { menu = false; onHome() })
@@ -83,49 +84,47 @@ internal fun VocabClozeCard(
             VocabPanel(Modifier.testTag("flashcards_card")) {
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.clearAndSetSemantics { }) {
                     val cueCount = ((position.coerceAtLeast(1) * 5 + total.coerceAtLeast(1) - 1) / total.coerceAtLeast(1)).coerceIn(1, 5)
-                    repeat(5) { n -> Box(Modifier.width(16.dp).height(4.dp).clip(RoundedCornerShape(4.dp)).background(if (n < cueCount) Violet.copy(alpha = .72f) else Well)) }
+                    repeat(5) { n -> Box(Modifier.width(10.dp).height(3.dp).clip(RoundedCornerShape(4.dp)).background(if (n < cueCount) Violet.copy(alpha = .72f) else Well)) }
                 }
-                Spacer(Modifier.height(18.dp))
+                Spacer(Modifier.height(14.dp))
                 val display = if (serif) daylightSerif(24.sp, lineHeightEm = 1.1f) else TextStyle(fontSize = 22.sp, lineHeight = 28.sp)
                 val pieces = content.masked?.split(Regex("_+"), limit = 2)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(5.dp), verticalArrangement = Arrangement.spacedBy(5.dp), modifier = Modifier.fillMaxWidth().testTag("flashcards_prompt")) {
-                    if (pieces != null && pieces.size == 2) pieces.first().trim().split(Regex("\\s+")).filter(String::isNotBlank).forEach { Text(it, style = display, color = Violet, modifier = Modifier.align(Alignment.CenterVertically)) }
+                    if (pieces != null && pieces.size == 2) pieces.first().trim().split(Regex("\\s+")).filter(String::isNotBlank).forEach { Text(it, style = display, color = Ivory, modifier = Modifier.align(Alignment.CenterVertically)) }
                     BasicTextField(value = typed, onValueChange = { onTyped(it.take(120)) }, singleLine = true,
                         textStyle = display.copy(color = Ivory, textAlign = TextAlign.Center), cursorBrush = SolidColor(Violet),
                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done), keyboardActions = KeyboardActions(onDone = { onCheck() }),
-                        modifier = Modifier.widthIn(min = if (pieces == null) 250.dp else 112.dp, max = 270.dp).heightIn(min = 30.dp)
-                            .align(Alignment.CenterVertically).clip(RoundedCornerShape(4.dp)).background(Well)
+                        modifier = Modifier.widthIn(min = if (pieces == null) 250.dp else 105.dp, max = 270.dp).heightIn(min = 34.dp)
+                            .align(Alignment.CenterVertically).clip(RoundedCornerShape(5.dp)).background(Color(0xFF2E2B41))
+                            .border(1.dp, Violet.copy(alpha = .48f), RoundedCornerShape(5.dp))
                             .semantics { contentDescription = "Fehlendes Wort eintippen" }.testTag("flashcards_input"),
                         decorationBox = { inner -> Box(Modifier.padding(horizontal = 9.dp, vertical = 3.dp), contentAlignment = Alignment.Center) {
                             if (typed.isBlank()) Text(vocabLetterMask(content.answer, firstLetter), style = display, color = Violet,
                                 modifier = Modifier.clearAndSetSemantics { }, maxLines = 1, softWrap = false)
                             inner()
                         } })
-                    if (pieces != null && pieces.size == 2) pieces.last().trim().split(Regex("\\s+")).filter(String::isNotBlank).forEach { Text(it, style = display, color = Violet, modifier = Modifier.align(Alignment.CenterVertically)) }
+                    if (pieces != null && pieces.size == 2) pieces.last().trim().split(Regex("\\s+")).filter(String::isNotBlank).forEach { Text(it, style = display, color = Ivory, modifier = Modifier.align(Alignment.CenterVertically)) }
                 }
                 content.grammar?.takeIf(String::isNotBlank)?.let {
-                    Spacer(Modifier.height(14.dp))
-                    Surface(color = Color(0xFF302940), shape = RoundedCornerShape(4.dp), modifier = Modifier.fillMaxWidth().testTag("vocab_grammar")) {
-                        Row(Modifier.height(IntrinsicSize.Min)) {
-                            Box(Modifier.fillMaxHeight().width(3.dp).background(Violet))
-                            Text(it, modifier = Modifier.padding(start = 8.dp, end = 8.dp, top = 7.dp, bottom = 7.dp), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = Violet)
-                        }
+                    Spacer(Modifier.height(10.dp))
+                    Surface(color = Color(0xFF2A253B), shape = RoundedCornerShape(6.dp), modifier = Modifier.testTag("vocab_grammar")) {
+                        Text(it, modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Violet)
                     }
                 }
             }
             VocabPanel {
-                Row(Modifier.fillMaxWidth().heightIn(min = 32.dp).clickable(role = Role.Button) { expanded = !expanded }
+                Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(role = Role.Button, onClickLabel = if (expanded) "Satzübersetzung ausblenden" else "Satzübersetzung anzeigen") { expanded = !expanded }
                     .semantics { stateDescription = if (expanded) "Ausgeklappt" else "Eingeklappt" }.testTag("vocab_toggle_translation"), verticalAlignment = Alignment.CenterVertically) {
-                    Text(if (expanded) content.meaning.ifBlank { "Keine Wortbedeutung hinterlegt" } else "Bedeutung und Übersetzung", color = Ivory, fontSize = 15.sp, modifier = Modifier.weight(1f))
+                    Text(content.meaning.ifBlank { "Keine Wortbedeutung hinterlegt" }, color = Ivory, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
                     Icon(if (expanded) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, null, tint = Ivory, modifier = Modifier.size(18.dp))
                 }
                 if (expanded) {
                     val translation = content.translation?.takeIf(String::isNotBlank)
-                    Spacer(Modifier.height(7.dp))
+                    Spacer(Modifier.height(1.dp))
                     when {
-                        translation != null -> Text(translation, color = Ivory, fontSize = 14.sp, modifier = Modifier.testTag("vocab_translation"))
+                        translation != null -> Text(translation, color = Muted, fontSize = 14.sp, modifier = Modifier.testTag("vocab_translation"))
                         sentenceTranslation is SentenceTranslationUiState.Ready -> {
-                            Text(sentenceTranslation.translation, color = Ivory, fontSize = 14.sp, modifier = Modifier.testTag("vocab_translation"))
+                            Text(sentenceTranslation.translation, color = Muted, fontSize = 14.sp, modifier = Modifier.testTag("vocab_translation"))
                             Text("KI-Übersetzung", color = Muted, fontSize = 11.sp)
                         }
                         sentenceTranslation is SentenceTranslationUiState.Loading -> Text("Übersetzung lädt …", color = Muted, fontSize = 14.sp)
@@ -138,12 +137,20 @@ internal fun VocabClozeCard(
                         else -> Text("Keine Satzübersetzung hinterlegt.", color = Muted, fontSize = 14.sp, modifier = Modifier.testTag("vocab_translation"))
                     }
                 }
-            }
-            content.contextDe?.takeIf(String::isNotBlank)?.let {
-                VocabPanel(Modifier.testTag("vocab_context")) {
-                    Text("FORMEN IM KONTEXT", color = Violet, fontWeight = FontWeight.SemiBold, fontSize = 10.sp)
-                    Spacer(Modifier.height(7.dp)); Text(it, style = daylightSerif(20.sp), color = Ivory)
-                    content.contextEn?.let { en -> Spacer(Modifier.height(5.dp)); Text(en, color = Muted, fontSize = 13.sp) }
+                content.contextDe?.takeIf(String::isNotBlank)?.let { example ->
+                    Spacer(Modifier.height(6.dp))
+                    HorizontalDivider(color = Rule)
+                    Row(Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                        .clickable(role = Role.Button) { contextExpanded = !contextExpanded }
+                        .semantics { stateDescription = if (contextExpanded) "Ausgeklappt" else "Eingeklappt" }
+                        .testTag("vocab_toggle_context"), verticalAlignment = Alignment.CenterVertically) {
+                        Text("Formen im Kontext", color = Violet, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                        Icon(if (contextExpanded) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, null, tint = Violet, modifier = Modifier.size(18.dp))
+                    }
+                    if (contextExpanded) {
+                        Text(example, style = daylightSerif(20.sp), color = Ivory, modifier = Modifier.testTag("vocab_context"))
+                        content.contextEn?.let { en -> Spacer(Modifier.height(4.dp)); Text(en, color = Muted, fontSize = 13.sp) }
+                    }
                 }
             }
             micMessage?.let { Text(it, color = Muted, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(8.dp)) }
@@ -153,12 +160,8 @@ internal fun VocabClozeCard(
             IconButton(onMic, modifier = Modifier.size(48.dp).testTag("vocab_mic")) { Icon(if (micActive) Icons.Rounded.MicOff else Icons.Rounded.Mic, if (micActive) "Aufnahme stoppen" else "Antwort sprechen", tint = Ivory) }
             TextButton({ serif = !serif }, modifier = Modifier.size(48.dp).semantics { contentDescription = "Schrift umschalten" }.testTag("vocab_script"), contentPadding = PaddingValues(0.dp)) { Text("Äß", color = if (serif) Ivory else Violet, fontWeight = FontWeight.Bold, fontSize = 17.sp) }
             Spacer(Modifier.weight(1f))
-            Button(onClick = if (typed.isBlank()) onLearn else onCheck, modifier = Modifier.heightIn(min = 42.dp).testTag("vocab_learn"),
+            Button(onClick = if (typed.isBlank()) onLearn else onCheck, modifier = Modifier.heightIn(min = 48.dp).testTag("vocab_learn"),
                 shape = RoundedCornerShape(50), colors = ButtonDefaults.buttonColors(containerColor = Ivory, contentColor = Panel), contentPadding = PaddingValues(horizontal = 13.dp, vertical = 7.dp)) {
-                if (typed.isBlank()) {
-                    Icon(Icons.Rounded.ChatBubbleOutline, null, modifier = Modifier.size(14.dp))
-                    Spacer(Modifier.width(7.dp))
-                }
                 Text(if (typed.isBlank()) "Learn word" else "Prüfen", fontWeight = FontWeight.SemiBold)
             }
         }
@@ -168,7 +171,7 @@ internal fun VocabClozeCard(
 @Composable
 private fun VocabPanel(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     val shape = RoundedCornerShape(9.dp)
-    Column(modifier.fillMaxWidth().clip(shape).background(Panel).border(1.dp, Rule, shape).padding(horizontal = 16.dp, vertical = 14.dp), content = content)
+    Column(modifier.fillMaxWidth().clip(shape).background(Panel).border(1.dp, Rule, shape).padding(horizontal = 14.dp, vertical = 8.dp), content = content)
 }
 
 internal fun vocabLetterMask(answer: String, showFirst: Boolean): String {
