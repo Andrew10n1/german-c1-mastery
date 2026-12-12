@@ -368,14 +368,9 @@ fun CoachHubScreen(
                     }
                     Text("Das sind Prioritäten, keine festen Termine – du kannst den Plan jederzeit anpassen.", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
                 }
-                // Later item 1: honest completion estimate (never a C1 promise).
-                // 29 Nov 2026 (experience direction §08, moves 1 + 10): this
-                // estimate STAYS — it is not a proficiency percentage. It is a
-                // tempo-based projection shown only with its stated basis
-                // (basisDe), and the insufficient-data branch says so honestly
-                // instead of showing a date. If the basis ever stops being
-                // shown, this card goes with it.
-                CoachSectionBlock(title = "WANN BIST DU FERTIG?", modifier = Modifier.testTag("finish_date_estimate_card")) {
+                // This projects remaining curriculum steps, not CEFR readiness.
+                // Keep the uncertainty right next to the date, not in a tooltip.
+                CoachSectionBlock(title = "LEHRWERK · AKTUELLES TEMPO", modifier = Modifier.testTag("finish_date_estimate_card")) {
                     when (val estimate = finishDateEstimate) {
                         com.example.domain.engine.FinishDateEstimate.InsufficientData -> {
                             com.example.ui.ds.DaylightEmptyVisual(com.example.ui.ds.EmptyVisualKind.CURVE)
@@ -386,10 +381,12 @@ fun CoachHubScreen(
                         }
                         is com.example.domain.engine.FinishDateEstimate.Estimated -> {
                             Text(
-                                "Voraussichtlich fertig am ${com.example.domain.engine.FinishDateEstimator.formatTarget(estimate.targetEpochDay)}.",
+                                "Bei gleichem Tempo: etwa ${com.example.domain.engine.FinishDateEstimator.formatTarget(estimate.targetEpochDay)}.",
                                 style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                                 color = com.example.ui.ds.HubAccent.Coach.glow
                             )
+                            Text("Das Datum kann sich ändern. Ob oder wann du C1 erreichst, lässt sich daraus nicht ableiten.",
+                                style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
                             Text(estimate.basisDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
                         }
                     }
