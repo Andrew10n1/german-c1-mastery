@@ -2047,7 +2047,9 @@ class MainViewModel internal constructor(
                     // 9 Dec 2026 (BA-04): cached AI feedback on the learner's own texts quotes their sentences.
                     File(getApplication<Application>().filesDir, "own_text_feedback"),
                     // 11 Dec 2026 (engine audit 5): stack traces carry exception messages that can quote learner text.
-                    File(getApplication<Application>().filesDir, "crash-reports")
+                    File(getApplication<Application>().filesDir, "crash-reports"),
+                    // 12 Dec 2026 (wave 4): saved sentence cards (text + clips) are learner data; now also in the backup.
+                    File(getApplication<Application>().filesDir, "sentence_cards")
                 ).forEach { directory ->
                     check(!directory.exists() || directory.deleteRecursively()) {
                         "Could not delete ${directory.name}."
@@ -2081,7 +2083,8 @@ class MainViewModel internal constructor(
                 // 8 Dec 2026: the level-calibration counters and the exercise feedback are cleared too (and the in-memory flags).
                 com.example.domain.engine.ExerciseFeedbackStore.clear()
                 com.example.data.resource.LiveTextPool.clear()
-                listOf("flashcards_v1", "sonare_library", "vocab_srs_rollout", "sonare_reading_state", "sonare_level_calibration", "sonare_exercise_feedback", com.example.ui.screens.SessionLengthPrefs.FILE).forEach { name ->
+                // 12 Dec 2026 (wave 4): per-exercise-kind results and the Hörbuch recency day are learner data too.
+                listOf("flashcards_v1", "sonare_library", "vocab_srs_rollout", "sonare_reading_state", "sonare_level_calibration", "sonare_exercise_feedback", "sonare_exercise_kind_stats", "hoerbuch_recency", com.example.ui.screens.SessionLengthPrefs.FILE).forEach { name ->
                     getApplication<Application>().getSharedPreferences(name, android.content.Context.MODE_PRIVATE).edit().clear().commit()
                 }
                 sessionProgressDataStore.edit { it.clear() }

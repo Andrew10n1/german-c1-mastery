@@ -225,3 +225,11 @@ the card invites them to add one.
   compiled. CI (`:data-app:testDebugUnitTest`, `:app:testDebugUnitTest`) is the first real check.
 * No emulator walk was done: nothing here is "done" in the owner's sense until the SAF pickers, the restart and
   an import on a second install are verified on the exact commit.
+
+## Schema 3 (12 Dec 2026)
+
+Adds learner progress that lived outside the backup, so a phone change loses nothing:
+optional SharedPreferences `sonare_level_calibration`, `sonare_exercise_kind_stats`, `sonare_reading_state`,
+`sonare_exercise_feedback`, `hoerbuch_recency` (`BackupScope.OPTIONAL_SHARED_PREFS`) and the optional folder
+`sentence_cards` (card text `*.json` only; `.m4a` clips stay on the device). A schema 1 or 2 file is still accepted;
+restoring it leaves these items as they are on the device. "Alle Lerndaten löschen" clears all of them.
