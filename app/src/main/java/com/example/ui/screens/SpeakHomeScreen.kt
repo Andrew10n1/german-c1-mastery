@@ -1105,13 +1105,7 @@ private fun DiscussionCard(
         // large, before the map and the reply. The map (DiscussionMapCard,
         // owned by DiscussionMap.kt) is what to respond to; the % demotion
         // of its feedback head lives in that file, not this one (open, P5).
-        topic?.let { situationTopic ->
-            Text(
-                situationTopic.titleDe,
-                style = MaterialTheme.typography.titleLarge,
-                color = androidx.compose.ui.graphics.Color.White
-            )
-        }
+        // The map card below carries the topic title; it is not repeated here.
         // (Bug scan A-03.) 48 dp touch targets; the row scrolls and fades at the end edge.
         SpeakChipRow {
             DiscussionEngine.topics.forEach { t ->

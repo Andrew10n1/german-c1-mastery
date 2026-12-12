@@ -179,8 +179,9 @@ fun SentenceShadowingDeck(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Row(
+                    modifier = Modifier.weight(1f),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Surface(
                         shape = CircleShape,
@@ -194,9 +195,12 @@ fun SentenceShadowingDeck(
                     Text(
                         text = "SHADOWING-TRAINER (MITSPRECHEN)",
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = palette.secondaryAccent
+                        color = palette.secondaryAccent,
+                        modifier = Modifier.weight(1f),
+                        maxLines = 2
                     )
                 }
+                Spacer(Modifier.width(8.dp))
 
                 Surface(
                     shape = DsShape.pill,
@@ -206,7 +210,8 @@ fun SentenceShadowingDeck(
                         text = "Satz ${selectedTurnIndex + 1} von ${turns.size}",
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                         color = palette.imprintStageText,
-                        modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
+                        modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp),
+                        softWrap = false
                     )
                 }
             }
@@ -350,12 +355,14 @@ fun SentenceShadowingDeck(
                         color = if (showPhonemeOverlay) com.example.ui.ds.Immersive.Violet.copy(alpha = 0.22f) else palette.imprintStageSurface,
                         border = BorderStroke(1.dp, com.example.ui.ds.Immersive.Violet.copy(alpha = 0.55f))
                     ) {
-                        Text(
-                            text = "IPA (${modelPhonemePreview.wordBreakdown.size})",
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                            color = com.example.ui.ds.SkillAccent.Sprechen.glow,
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 12.dp)
-                        )
+                        Box(Modifier.heightIn(min = 52.dp).padding(horizontal = 14.dp), contentAlignment = Alignment.Center) {
+                            Text(
+                                text = "IPA (${modelPhonemePreview.wordBreakdown.size})",
+                                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                                color = com.example.ui.ds.SkillAccent.Sprechen.glow,
+                                maxLines = 1
+                            )
+                        }
                     }
                 }
                 }
