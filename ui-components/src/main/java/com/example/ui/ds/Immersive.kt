@@ -100,10 +100,30 @@ fun Modifier.screenHeading(): Modifier = this.semantics { heading() }
 /** Full-bleed skill backdrop: deep gradient, two big glows, soft bottom decor. Content goes inside. */
 @Composable
 fun ImmersiveBackdrop(accent: SkillAccent, modifier: Modifier = Modifier, decor: HeroDecor = HeroDecor.Waves, content: @Composable () -> Unit) {
+    val world = SonareRooms.forAccent(accent)
     Box(modifier.fillMaxSize().background(Immersive.Base)) {
         Canvas(Modifier.fillMaxSize()) {
-            // Spec 1 + 9.6: flat navy, the skill hue only as a 2dp rule at the top edge (no wash, no glows).
-            drawRect(accent.bright.copy(alpha = 0.75f), Offset.Zero, Size(size.width, 2.dp.toPx()))
+            if (world != null) {
+                // Room colour world (owner decision 12 Dec 2026): the room's deep tint rises from the top,
+                // one wide light field in its glow colour, and the signature rule in its ink. The lower
+                // half returns to the canvas so text and tasks keep the shared contrast.
+                drawRect(
+                    androidx.compose.ui.graphics.Brush.verticalGradient(
+                        0f to world.deep, 0.45f to world.deep.copy(alpha = 0.55f), 0.8f to Immersive.Base
+                    )
+                )
+                drawRect(
+                    androidx.compose.ui.graphics.Brush.radialGradient(
+                        colors = listOf(world.glow.copy(alpha = 0.38f), Color.Transparent),
+                        center = Offset(size.width * 0.82f, size.height * 0.06f),
+                        radius = size.width * 0.95f
+                    )
+                )
+                drawRect(world.ink.copy(alpha = 0.85f), Offset.Zero, Size(size.width, 2.dp.toPx()))
+            } else {
+                // Spec 1 + 9.6: flat navy, the skill hue only as a 2dp rule at the top edge (no wash, no glows).
+                drawRect(accent.bright.copy(alpha = 0.75f), Offset.Zero, Size(size.width, 2.dp.toPx()))
+            }
             when (decor) {
                 HeroDecor.Waves -> {
                     val n = 28; val gap = size.width / (n + 1)

@@ -147,7 +147,13 @@ internal fun ExploreHero(
                 ExploreTab.entries.forEach { tab ->
                     val on = tab == selected
                     val ink by androidx.compose.animation.animateColorAsState(
-                        if (on) SbeColors.AccentText else Color.White, label = "cover_room_ink"
+                        when {
+                            on -> SbeColors.AccentText
+                            tab == ExploreTab.ARTIKEL -> com.example.ui.ds.SonareRooms.Lesen.ink
+                            tab == ExploreTab.PODCASTS -> com.example.ui.ds.SonareRooms.Hoeren.ink
+                            else -> Color.White
+                        },
+                        label = "cover_room_ink"
                     )
                     Row(
                         modifier = Modifier

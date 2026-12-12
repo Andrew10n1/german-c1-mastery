@@ -149,7 +149,9 @@ private fun ArticleOpeningStage(
 ) {
     val palette = LocalVibePalette.current
     val screenWidthDp = LocalConfiguration.current.screenWidthDp
-    val stageHeight = (screenWidthDp * 0.92f).coerceIn(300f, 440f).dp
+    // Editorial rebuild (12 Dec 2026): a cover-height stage in the Lesen colour world (ember red).
+    val stageHeight = (screenWidthDp * 1.25f).coerceIn(380f, 560f).dp
+    val lesen = com.example.ui.ds.SonareRooms.Lesen
     var publisherImageFailed by remember(visual) { mutableStateOf(false) }
     val appHero = when (visual) {
         is ArticleStageVisual.AppPhoto -> visual.hero
@@ -198,6 +200,18 @@ private fun ArticleOpeningStage(
                     )
                 )
         )
+        // Lesen world: an ember duotone over the photo, strongest at the top, plus one lamp glow.
+        Box(
+            modifier = Modifier
+                .matchParentSize()
+                .background(
+                    Brush.verticalGradient(
+                        0f to lesen.glow.copy(alpha = 0.42f),
+                        0.5f to lesen.deep.copy(alpha = 0.40f),
+                        1f to androidx.compose.ui.graphics.Color.Transparent
+                    )
+                )
+        )
         Column(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
@@ -212,12 +226,12 @@ private fun ArticleOpeningStage(
             Text(
                 text = kicker,
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                color = palette.onPrimaryAccent,
+                color = androidx.compose.ui.graphics.Color.White,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier
                     .background(
-                        color = palette.primaryAccent,
+                        color = lesen.glow,
                         shape = DsShape.pill
                     )
                     .padding(horizontal = 10.dp, vertical = 5.dp)
@@ -257,8 +271,8 @@ private fun ArticleOpeningStage(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .fillMaxWidth()
-                .height(2.dp)
-                .background(palette.primaryAccent.copy(alpha = 0.8f))
+                .height(3.dp)
+                .background(lesen.ink.copy(alpha = 0.9f))
         )
     }
 }
