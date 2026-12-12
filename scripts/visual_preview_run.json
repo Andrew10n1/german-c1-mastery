@@ -1,6 +1,6 @@
 {
-  "run": 47,
+  "run": 49,
   "tests": [
-    "com.example.ui.screens.WritingPlannerShotTest"
+    "com.example.ui.screens.SpeakHomeHubShotTest"
   ]
 }

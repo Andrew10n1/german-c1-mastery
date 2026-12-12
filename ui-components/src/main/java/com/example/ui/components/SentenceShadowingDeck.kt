@@ -13,6 +13,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
@@ -178,8 +179,9 @@ fun SentenceShadowingDeck(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Row(
+                    modifier = Modifier.weight(1f),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Surface(
                         shape = CircleShape,
@@ -193,9 +195,12 @@ fun SentenceShadowingDeck(
                     Text(
                         text = "SHADOWING-TRAINER (MITSPRECHEN)",
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = palette.secondaryAccent
+                        color = palette.secondaryAccent,
+                        modifier = Modifier.weight(1f),
+                        maxLines = 2
                     )
                 }
+                Spacer(Modifier.width(8.dp))
 
                 Surface(
                     shape = DsShape.pill,
@@ -205,7 +210,8 @@ fun SentenceShadowingDeck(
                         text = "Satz ${selectedTurnIndex + 1} von ${turns.size}",
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                         color = palette.imprintStageText,
-                        modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
+                        modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp),
+                        softWrap = false
                     )
                 }
             }
@@ -218,12 +224,12 @@ fun SentenceShadowingDeck(
                 ) {
                     Surface(
                         shape = RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp),
-                        color = palette.goldAccent.copy(alpha = 0.16f)
+                        color = com.example.ui.ds.Immersive.Violet.copy(alpha = 0.16f)
                     ) {
                         Text(
                             text = turn.speaker.uppercase(),
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                            color = palette.goldAccent,
+                            color = com.example.ui.ds.SkillAccent.Sprechen.glow,
                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
                         )
                     }
@@ -308,11 +314,8 @@ fun SentenceShadowingDeck(
             }
 
             // Shadowing Action Controls: Play & Karaoke / Repeat / Next Sentence
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
+            // Controls are stacked, one clear action per row, so no label ever wraps.
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 // Play Line with Synchronized Karaoke Highlight
                 com.example.ui.ds.AppButton(
                     text = if (isKaraokePlaying) "Mitsprechen..." else "Anhören & Mitsprechen",
@@ -322,33 +325,46 @@ fun SentenceShadowingDeck(
                             isKaraokePlaying = true
                         }
                     },
-                    modifier = Modifier.weight(1.3f).testTag("play_shadowing_karaoke_btn"),
+                    modifier = Modifier.testTag("play_shadowing_karaoke_btn"),
                     style = com.example.ui.ds.AppButtonStyle.Primary,
                     icon = if (isKaraokePlaying) Icons.Rounded.GraphicEq else Icons.Rounded.PlayArrow,
-                    fullWidth = false
+                    fullWidth = true
                 )
 
                 // Next Sentence in Dialogue
-                Surface(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp))
-                        .clickable {
-                            selectedTurnIndex = (selectedTurnIndex + 1) % turns.size
-                            isKaraokePlaying = false
-                            activeWordIndex = -1
-                        }
-                        .testTag("next_shadowing_sentence_btn"),
-                    shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
-                    color = palette.elevatedSurface,
-                    border = BorderStroke(1.dp, palette.borderStroke)
-                ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 12.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                com.example.ui.ds.AppButton(
+                    text = "Nächster Satz →",
+                    onClick = {
+                        selectedTurnIndex = (selectedTurnIndex + 1) % turns.size
+                        isKaraokePlaying = false
+                        activeWordIndex = -1
+                    },
+                    modifier = Modifier.weight(1f).testTag("next_shadowing_sentence_btn"),
+                    style = com.example.ui.ds.AppButtonStyle.Secondary,
+                    fullWidth = false
+                )
+                if (modelPhonemePreview != null && modelPhonemePreview.wordBreakdown.isNotEmpty()) {
+                    Surface(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp))
+                            .heightIn(min = 52.dp)
+                            .clickable { showPhonemeOverlay = !showPhonemeOverlay }
+                            .testTag("shadowing_phoneme_preview_toggle"),
+                        shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
+                        color = if (showPhonemeOverlay) com.example.ui.ds.Immersive.Violet.copy(alpha = 0.22f) else palette.imprintStageSurface,
+                        border = BorderStroke(1.dp, com.example.ui.ds.Immersive.Violet.copy(alpha = 0.55f))
                     ) {
-                        Text("Nächster Satz →", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.textPrimary)
+                        Box(Modifier.heightIn(min = 52.dp).padding(horizontal = 14.dp), contentAlignment = Alignment.Center) {
+                            Text(
+                                text = "IPA (${modelPhonemePreview.wordBreakdown.size})",
+                                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                                color = com.example.ui.ds.SkillAccent.Sprechen.glow,
+                                maxLines = 1
+                            )
+                        }
                     }
+                }
                 }
             }
 
@@ -377,31 +393,12 @@ fun SentenceShadowingDeck(
                         }
                     },
                     modifier = Modifier
-                        .weight(1f)
                         .testTag("shadowing_self_check_btn"),
                     style = com.example.ui.ds.AppButtonStyle.Secondary,
                     icon = if (speechController.isListening) Icons.Rounded.Stop else Icons.Rounded.Mic,
-                    fullWidth = false
+                    fullWidth = true
                 )
 
-                if (modelPhonemePreview != null && modelPhonemePreview.wordBreakdown.isNotEmpty()) {
-                    Surface(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp))
-                            .clickable { showPhonemeOverlay = !showPhonemeOverlay }
-                            .testTag("shadowing_phoneme_preview_toggle"),
-                        shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
-                        color = if (showPhonemeOverlay) palette.goldAccent.copy(alpha = 0.22f) else palette.imprintStageSurface,
-                        border = BorderStroke(1.dp, palette.goldAccent.copy(alpha = 0.55f))
-                    ) {
-                        Text(
-                            text = "IPA (${modelPhonemePreview.wordBreakdown.size})",
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                            color = palette.goldAccent,
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 12.dp)
-                        )
-                    }
-                }
             }
 
             AnimatedVisibility(
