@@ -134,7 +134,16 @@ fun PodcastsScreen(
     previewTranscript: PublishedTranscript? = null,
     player: (@Composable (PodcastCatalogueEntry, PodcastEpisodeItem, Boolean) -> Unit)? = null,
     modifier: Modifier = Modifier,
-    videoOnly: Boolean = false
+    videoOnly: Boolean = false,
+    /**
+     * Live feeds from `podcasts/feed_registry.json` (12 Dec 2026). Null = load the registry asset, but only in production
+     * (when [catalogue] is null too), so screen tests that pass a fixture catalogue keep their list unchanged.
+     */
+    liveFeeds: List<com.example.audio.LiveFeed>? = null,
+    /** Test seam: episodes for a live feed instead of a network fetch. */
+    liveEpisodes: (suspend (com.example.audio.LiveFeed) -> Result<List<PodcastEpisodeItem>>)? = null,
+    /** Test seam: replaces the heavy player card under a live episode. */
+    livePlayer: (@Composable (com.example.audio.LiveFeed, PodcastEpisodeItem) -> Unit)? = null
 ) {
     val context = LocalContext.current
     var loadTick by rememberSaveable { mutableIntStateOf(0) }
@@ -158,6 +167,17 @@ fun PodcastsScreen(
             ConnectivityMonitor.onlineFlow(context).collect { value = it }
         }
     }
+    val registryFeeds by produceState(initialValue = liveFeeds.orEmpty(), liveFeeds, videoOnly) {
+        value = when {
+            videoOnly -> emptyList()
+            liveFeeds != null -> liveFeeds
+            catalogue != null -> emptyList()
+            else -> withContext(Dispatchers.IO) { com.example.audio.LiveFeedRegistryLoader.load(context) }
+                .getOrNull()?.feeds.orEmpty()
+        }
+    }
+    var liveFeedId by rememberSaveable { mutableStateOf<String?>(null) }
+    val liveFeed = registryFeeds.firstOrNull { it.id == liveFeedId }
     var selectedId by rememberSaveable { mutableStateOf(initialEntryId) }
     var videoFeedId by rememberSaveable { mutableStateOf<String?>(null) }
     var ytChannelId by rememberSaveable { mutableStateOf<String?>(null) }
@@ -179,22 +199,27 @@ fun PodcastsScreen(
         if (ytChannel != null && directChannel) {
             ytChannelId = null; directChannel = false; onBack()
         } else {
-            selectedId = null; videoFeedId = null; ytChannelId = null
+            selectedId = null; videoFeedId = null; ytChannelId = null; liveFeedId = null
         }
     }
-    BackHandler(enabled = selected != null || videoFeed != null || ytChannel != null) { backFromDetail() }
+    BackHandler(enabled = selected != null || videoFeed != null || ytChannel != null || liveFeed != null) { backFromDetail() }
 
     Box(modifier.fillMaxSize().background(SbeColors.Canvas).testTag("podcasts")) {
         Column(Modifier.fillMaxSize().statusBarsPadding()) {
             PodcastsTopBar(
                 kicker = if (videoOnly || videoFeed != null || ytChannel != null) "Video" else "Podcasts",
                 onBack = {
-                    if (ytChannel != null || videoFeed != null || selected != null) backFromDetail()
+                    if (ytChannel != null || videoFeed != null || selected != null || liveFeed != null) backFromDetail()
                     else onBack()
                 },
-                backLabel = if (selected != null || videoFeed != null || ytChannel != null && !directChannel) "Zurück zur Liste" else "Zurück"
+                backLabel = if (selected != null || videoFeed != null || liveFeed != null || ytChannel != null && !directChannel) "Zurück zur Liste" else "Zurück"
             )
-            if (ytChannel != null) {
+            if (liveFeed != null) {
+                LiveFeedDetail(
+                    liveFeed, online = liveOnline, episodesSource = liveEpisodes, player = livePlayer,
+                    onWordTapped = onWordTapped, modifier = Modifier.weight(1f)
+                )
+            } else if (ytChannel != null) {
                 YouTubeChannelDetail(ytChannel, online = liveOnline, videosSource = youTubeVideos, onWordTapped = onWordTapped, modifier = Modifier.weight(1f))
             } else if (videoFeed != null) {
                 VideoFeedDetail(videoFeed, online = liveOnline, episodesSource = videoEpisodes, modifier = Modifier.weight(1f))
@@ -234,6 +259,8 @@ fun PodcastsScreen(
                         onOpenVideoFeed = { videoFeedId = it.id },
                         youTubeChannels = youTubeChannels,
                         onOpenYouTubeChannel = { ytChannelId = it.id },
+                        liveFeeds = registryFeeds,
+                        onOpenLiveFeed = { liveFeedId = it.id },
                         modifier = Modifier.weight(1f)
                     )
                 }
@@ -306,7 +333,7 @@ internal fun podcastMetaLine(entry: PodcastCatalogueEntry): String = listOfNotNu
 internal fun podcastCanOfferAsr(entry: PodcastCatalogueEntry): Boolean =
     entry.isStreamable && entry.transcript == PodcastTranscriptStatus.ASR_POSSIBLE
 
-private fun UriHandler.openSafely(url: String) {
+internal fun UriHandler.openSafely(url: String) {
     runCatching { openUri(url) }
 }
 
@@ -357,6 +384,8 @@ private fun PodcastList(
     onOpenVideoFeed: (com.example.audio.PodcastFeedSpec) -> Unit = {},
     youTubeChannels: List<com.example.youtube.YouTubeChannelSource> = emptyList(),
     onOpenYouTubeChannel: (com.example.youtube.YouTubeChannelSource) -> Unit = {},
+    liveFeeds: List<com.example.audio.LiveFeed> = emptyList(),
+    onOpenLiveFeed: (com.example.audio.LiveFeed) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val rows = remember(catalogue) {
@@ -388,6 +417,10 @@ private fun PodcastList(
                         )
                     }
                 }
+            }
+            if (liveFeeds.isNotEmpty()) {
+                item(key = "live_feeds_head") { LiveFeedsHeader() }
+                items(liveFeeds, key = { "lf_${it.id}" }) { f -> LiveFeedCard(f, onClick = { onOpenLiveFeed(f) }) }
             }
             if (videoFeeds.isNotEmpty()) {
                 item(key = "video_feeds_head") {
@@ -908,7 +941,7 @@ private fun AttributionCard(entry: PodcastCatalogueEntry, onOpenPage: () -> Unit
 // ---------------------------------------------------------------------------------------------
 
 @Composable
-private fun PodBody(
+internal fun PodBody(
     text: String,
     modifier: Modifier = Modifier,
     color: Color = SbeColors.TextSecondary,
@@ -930,7 +963,7 @@ private fun PodBody(
 
 /** Small read-only label. [strong] is for the verified licence (accent text on the accent wash). */
 @Composable
-private fun PodChip(text: String, strong: Boolean, tag: String) {
+internal fun PodChip(text: String, strong: Boolean, tag: String) {
     val shape = RoundedCornerShape(10.dp)
     Box(
         modifier = Modifier
@@ -954,7 +987,7 @@ private fun PodChip(text: String, strong: Boolean, tag: String) {
 
 /** Personality-rights / political-content note: quiet outlined box, no alarm colour, gold stays for achievements. */
 @Composable
-private fun WarningNote(text: String, tag: String) {
+internal fun WarningNote(text: String, tag: String) {
     val shape = RoundedCornerShape(12.dp)
     Row(
         modifier = Modifier
@@ -972,7 +1005,7 @@ private fun WarningNote(text: String, tag: String) {
 }
 
 @Composable
-private fun OfflineNotice(text: String, tag: String) {
+internal fun OfflineNotice(text: String, tag: String) {
     val shape = RoundedCornerShape(12.dp)
     Row(
         modifier = Modifier
