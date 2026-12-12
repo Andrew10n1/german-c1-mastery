@@ -821,12 +821,14 @@ private fun FortschrittHero(
     val coverage = remember(learningObservations, todayEpoch) {
         heuteCoverage30(learningObservations, todayEpoch)
     }
+    val hasCoverage = coverage.values.any { it > 0f }
     val active = remember(dailyActivity, learningObservations) {
         heuteActiveEpochDays(dailyActivity, learningObservations)
     }
     val practisedToday = todayEpoch in active || minutesToday > 0
     val week = remember(todayEpoch, active, streakDays, practisedToday) {
-        heuteWeek(rollingWeekEpochDays(todayEpoch), todayEpoch, active, streakDays, practisedToday)
+        // Monday first, same calendar week as Heute (German convention).
+        heuteWeek(calendarWeekEpochDays(todayEpoch), todayEpoch, active, streakDays, practisedToday)
     }
     val heroSize = with(androidx.compose.ui.platform.LocalDensity.current) {
         (if (androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp < 360) 64 else 72).dp.toSp()
@@ -952,39 +954,58 @@ private fun FortschrittHero(
                         style = com.example.ui.ds.DaylightLabel,
                         color = ivory.copy(alpha = 0.75f)
                     )
+                    if (!hasCoverage) {
+                        // Honest empty state: no bars and no 0% until a real practised day exists.
+                        Column(
+                            modifier = Modifier.testTag("fortschritt_coverage_empty"),
+                            verticalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            Text(
+                                text = "Noch keine Daten aus den letzten 30 Tagen.",
+                                style = com.example.ui.ds.daylightSerif(22.sp, italic = true),
+                                color = ivory
+                            )
+                            Text(
+                                text = "Sobald du Lesen, Hören, Sprechen oder Schreiben übst, zeigt sich hier, an wie vielen Tagen du jede Fertigkeit geübt hast.",
+                                style = com.example.ui.ds.DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 14.sp, lineHeight = 21.sp),
+                                color = ivory.copy(alpha = 0.75f)
+                            )
+                        }
+                    } else {
                     com.example.ui.ds.DaylightSkill.entries.forEach { skill ->
-                        val share = coverage[skill] ?: 0f
-                        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            androidx.compose.foundation.layout.Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                                Text(
-                                    text = skill.labelDe,
-                                    style = com.example.ui.ds.DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 17.sp, lineHeight = 22.sp),
-                                    color = ivory
-                                )
-                                Text(
-                                    text = "${(share * 100).toInt()}%",
-                                    style = com.example.ui.ds.DaylightLabel.copy(
-                                        letterSpacing = 0.sp, fontSize = 13.sp, lineHeight = 22.sp, fontWeight = FontWeight.Medium
-                                    ),
-                                    color = ivory.copy(alpha = 0.75f)
-                                )
-                            }
-                            androidx.compose.foundation.layout.Box(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .height(5.dp)
-                                    .clip(androidx.compose.foundation.shape.RoundedCornerShape(3.dp))
-                                    .background(ivory.copy(alpha = 0.08f))
-                            ) {
+                            val share = coverage[skill] ?: 0f
+                            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                androidx.compose.foundation.layout.Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                                    Text(
+                                        text = skill.labelDe,
+                                        style = com.example.ui.ds.DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 17.sp, lineHeight = 22.sp),
+                                        color = ivory
+                                    )
+                                    Text(
+                                        text = "${Math.round(share * 30f)} von 30 Tagen",
+                                        style = com.example.ui.ds.DaylightLabel.copy(
+                                            letterSpacing = 0.sp, fontSize = 13.sp, lineHeight = 22.sp, fontWeight = FontWeight.Medium
+                                        ),
+                                        color = ivory.copy(alpha = 0.75f)
+                                    )
+                                }
                                 androidx.compose.foundation.layout.Box(
                                     modifier = Modifier
-                                        .fillMaxWidth(share.coerceIn(0f, 1f))
+                                        .fillMaxWidth()
                                         .height(5.dp)
-                                        .background(com.example.ui.ds.PaletteB.AccentVioletLight)
-                                )
+                                        .clip(androidx.compose.foundation.shape.RoundedCornerShape(3.dp))
+                                        .background(ivory.copy(alpha = 0.08f))
+                                ) {
+                                    androidx.compose.foundation.layout.Box(
+                                        modifier = Modifier
+                                            .fillMaxWidth(share.coerceIn(0f, 1f))
+                                            .height(5.dp)
+                                            .background(com.example.ui.ds.PaletteB.AccentVioletLight)
+                                    )
+                                }
                             }
                         }
-                    }
+                        }
                 }
             }
         }
