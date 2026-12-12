@@ -33,7 +33,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
-import androidx.compose.material.icons.rounded.KeyboardArrowUp
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -1002,6 +1003,12 @@ private fun LibraryRow(
             style = MaterialTheme.typography.labelMedium,
             color = palette.textSecondary
         )
+        Icon(
+            imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+            contentDescription = null,
+            tint = com.example.ui.ds.SonareColor.AccentText.copy(alpha = 0.8f),
+            modifier = Modifier.size(20.dp)
+        )
     }
 }
 
@@ -1015,11 +1022,17 @@ private fun LibraryRow(
  */
 @Composable
 private fun ArchiveChevron(expanded: Boolean) {
-    val palette = LocalVibePalette.current
+    // Premium pass (12 Dec 2026): one chevron that turns on a spring instead of swapping glyphs.
+    val turn by androidx.compose.animation.core.animateFloatAsState(
+        targetValue = if (expanded) 180f else 0f,
+        animationSpec = androidx.compose.animation.core.spring(dampingRatio = 0.72f, stiffness = 380f),
+        label = "archive_chevron"
+    )
     Icon(
-        imageVector = if (expanded) Icons.Rounded.KeyboardArrowUp else Icons.Rounded.KeyboardArrowDown,
+        imageVector = Icons.Rounded.KeyboardArrowDown,
         contentDescription = null,
-        tint = Color.White.copy(alpha = 0.85f)
+        tint = Color.White.copy(alpha = 0.85f),
+        modifier = Modifier.graphicsLayer { rotationZ = turn }
     )
 }
 
