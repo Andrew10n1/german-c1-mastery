@@ -39,7 +39,9 @@ fun SonareAurora(
     weightTop: Float = 0.38f,
     intensity: Float = 1f,
 ) {
-    val live = LocalSonareReveal.current
+    // Static renders never create the transition (no frame pump at all), so a screen with several
+    // auroras idles at once under Robolectric.
+    val live = LocalSonareReveal.current && !com.example.ui.theme.renderAnimationsStatic
     val phases: List<State<Float>> = if (live) {
         val t = rememberInfiniteTransition(label = "sonare_aurora")
         listOf(23_000, 31_000, 41_000).map { ms ->
