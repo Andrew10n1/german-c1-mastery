@@ -891,7 +891,8 @@ class DiagnosticController(
             ?: ControllerStrategyMode.PARETO_80_20
 
         val prunedIdSet = prunedItems.map { it.contentId }.toSet()
-        val unresolvedMistakes = mistakes.filter { !it.isResolved }
+        // 12 Dec 2026: only recently seen open mistakes steer the plan (MistakeActivityPolicy).
+        val unresolvedMistakes = MistakeActivityPolicy.active(mistakes, now)
         val resolvedMistakesCount = mistakes.count { it.isResolved }
         val mistakesByPillar = unresolvedMistakes.groupBy { it.pillarId }
         val skillEvidence = AdaptiveRemediationPlanner.summarize(learningObservations)
@@ -1597,6 +1598,16 @@ class DiagnosticController(
                 )
             )
         }
+        if (isCorrect) repairProductionMistake(item.archetype.id, now)
+    }
+
+    /**
+     * A correct answer of the same error archetype is one repair pass for the oldest open writing or speaking
+     * mistake (12 Dec 2026, [MistakeActivityPolicy]); those mistakes have no item that could be shown again.
+     */
+    private suspend fun repairProductionMistake(archetypeId: String, now: Long) {
+        val target = MistakeActivityPolicy.productionRepairTarget(dao.getMistakeLedgerOnce(), archetypeId) ?: return
+        dao.upsertMistake(MistakeActivityPolicy.applyRepairPass(target, now))
     }
 
     suspend fun recordQuizTransferEvidence(
