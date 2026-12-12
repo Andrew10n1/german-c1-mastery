@@ -159,4 +159,66 @@ class ClozeBatchIntegrityTest {
             assertTrue(it.getString("source_url").startsWith("https://tatoeba.org/"))
         }
     }
+
+    /** 12 Dec 2026 engine wave 2: real UD sentences for the two pillars that had none (Verb + Adverb, Rhetorik). */
+    @Test
+    fun verbAdverbAndRhetorikBatchesAreRealAndReachTheirPillars() {
+        val adverb = batch("c1_cloze_gram_013_verb_adverb.json")
+        val rhetorik = batch("c1_cloze_gram_014_rhetorik_konnektor.json")
+        assertTrue(adverb.size >= 100)
+        assertTrue(rhetorik.size >= 80)
+        assertWellFormed(adverb + rhetorik)
+        (adverb + rhetorik).forEach {
+            val id = it.getString("id")
+            assertEquals("source $id", "Universal Dependencies German-GSD", it.getString("source"))
+            assertEquals("licence $id", "CC BY-SA 4.0", it.getString("licence"))
+            assertTrue("processing $id", it.getString("processing").contains("no text written"))
+        }
+        adverb.forEach {
+            // The answer is the endingless form; every distractor is the same stem with an ending.
+            val answer = it.getString("answer")
+            val options = it.getJSONArray("options").let { a -> (0 until a.length()).map { a.getString(it) } }
+            assertEquals("VERB_ADVERB", it.getString("pillar"))
+            assertTrue(options.all { o -> o.startsWith(answer) && (o == answer || o.length > answer.length) })
+        }
+        rhetorik.forEach { assertEquals("RHETORIK", it.getString("pillar")) }
+
+        val loaded = GrammarClozeLoader.load(context)
+        val ids = (adverb + rhetorik).map { it.getString("id") }.toSet()
+        // Ids never collide with the other batches, so no item is dropped by the loader's de-duplication.
+        assertEquals(ids, loaded.map { it.id }.filter { it in ids }.toSet())
+        val probes = loaded.filter { it.id in ids }.map(GrammarClozeLoader::toQuizItem)
+        assertTrue(probes.any { it.pillar == com.example.domain.model.C1Pillar.VERB_ADVERB })
+        assertTrue(probes.any { it.pillar == com.example.domain.model.C1Pillar.RHETORIK })
+        assertTrue(probes.filter { it.pillar == com.example.domain.model.C1Pillar.VERB_ADVERB }
+            .all { it.grammarPatternId == "adverbial_endungslos" })
+        val rhetorikPatterns = probes.filter { it.pillar == com.example.domain.model.C1Pillar.RHETORIK }.map { it.grammarPatternId }
+        assertTrue("every connector maps to a pattern", rhetorikPatterns.all { it != null })
+    }
+
+    /** 12 Dec 2026 (owner lives in Stuttgart): Schwäbisch verstehen, pairs from Wiktionary dialect tables. */
+    @Test
+    fun schwaebischBankIsSourcedCleanAndExplainsThePair() {
+        val items = batch("c1_schwaebisch_010_wiktionary.json")
+        assertTrue(items.size >= 300)
+        assertEquals(items.size, items.map { it.getString("id") }.toSet().size)
+        val excluded = setOf("fotze", "penis", "hure", "schwanz", "sex")
+        items.forEach {
+            val id = it.getString("id")
+            assertEquals("topic $id", GrammarClozeLoader.TOPIC_SCHWAEBISCH, it.getString("topic"))
+            assertEquals("de.wiktionary.org", it.getString("source"))
+            assertTrue(it.getString("source_url").startsWith("https://de.wiktionary.org/wiki/"))
+            assertEquals("CC BY-SA 4.0", it.getString("licence"))
+            assertTrue(it.getString("sentence_gap").endsWith("(schwäbisch) = ____"))
+            val options = it.getJSONArray("options").let { a -> (0 until a.length()).map { a.getString(it) } }
+            assertEquals(4, options.toSet().size)
+            assertTrue(it.getString("answer") in options)
+            assertTrue("clean $id", options.none { o -> o.lowercase() in excluded })
+        }
+        val loaded = GrammarClozeLoader.load(context).filter { it.topic == GrammarClozeLoader.TOPIC_SCHWAEBISCH }
+        assertEquals(items.size, loaded.size)
+        val probe = GrammarClozeLoader.toQuizItem(loaded.first())
+        assertTrue(probe.explanationDe.contains("heißt auf Hochdeutsch"))
+        assertTrue(probe.sourceResourceTitle!!.startsWith("Mundart-Eintrag: "))
+    }
 }

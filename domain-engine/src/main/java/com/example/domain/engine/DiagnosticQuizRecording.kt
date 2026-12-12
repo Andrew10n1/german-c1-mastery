@@ -56,6 +56,15 @@ suspend fun DiagnosticController.recordQuizAnswerImpl(
             now
         )
 
+        // 12 Dec 2026: feed the item-difficulty calibration with the model's expectation before this answer.
+        try {
+            srsSchedulingConfigProvider().itemAnswerObserver?.invoke(
+                ItemDifficultyCalibrator.groupKey(item),
+                PsychometricMathEngine.probabilityAtMastery(projectedMastery, item.difficulty, item.isAiGenerated),
+                isCorrect
+            )
+        } catch (_: Exception) {}
+
         val posterior = PsychometricMathEngine.computeBayesian3PlUpdate(
             priorMastery = projectedMastery,
             priorSigma = projectedSigma,

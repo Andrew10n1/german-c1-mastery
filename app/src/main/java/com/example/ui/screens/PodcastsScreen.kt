@@ -694,7 +694,7 @@ private fun DefaultPlayer(
         scrollableContent = false,
         transcriptOverride = previewTranscript,
         transcriptExtras = podcastTranscriptExtras { word, sentence -> onWordTapped(word, sentence, entry.title, entry.pageUrl) },
-        livingTranscriptExtras = livingPodcastTranscriptExtras(entry.verification)
+        livingTranscriptExtras = livingPodcastTranscriptExtras(entry.verification, episode.audioUrl)
     )
 }
 

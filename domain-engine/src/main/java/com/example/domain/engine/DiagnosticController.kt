@@ -97,6 +97,10 @@ class DiagnosticController(
     // uses. Default keeps the legacy model so existing tests are unaffected.
     internal val srsSchedulingConfigProvider: () -> SrsSchedulingConfig = { SrsSchedulingConfig() }
 ) {
+    /** Last plan whose EVPM predictions were recorded (bug sweep 12 Dec 2026: no duplicate rows per rebuild). */
+    @Volatile
+    private var lastRecordedPredictionKey: String? = null
+
 
     val authenticLessons = lessonDao?.observeLessons()
         ?: kotlinx.coroutines.flow.flowOf(emptyList<com.example.data.local.AuthenticLessonEntity>())
@@ -204,6 +208,12 @@ class DiagnosticController(
      * plus observed completions on tagged source resources. Observations
      * without a resolvable source tie are skipped, never guessed.
      */
+    /** Per-skill ability estimates with uncertainty from the recent evidence (12 Dec 2026, [SkillAbilityEstimator]). */
+    suspend fun skillAbilities(nowMs: Long = System.currentTimeMillis()): Map<C1SkillDomain, SkillAbility> {
+        ensureInitialized()
+        return AdaptiveRemediationPlanner.abilities(dao.getRecentLearningObservations(500), nowMs)
+    }
+
     suspend fun topicInterestProfile(declaredTopics: Set<String>): TopicInterestProfile {
         ensureInitialized()
         val resources = articleResourcesProvider()
@@ -1070,6 +1080,8 @@ class DiagnosticController(
             .toSet()
 
         val completedDiscussionTopicIds = loadCompletedDiscussionTopicIds()
+        val focusAbilities = AdaptiveRemediationPlanner.abilities(learningObservations, now)
+        val fluencyFocus = LearnerFocus.active(focusAbilities)
         val stintPlan = StintSequenceOptimizer.buildOptimalStint(
             dailyGoalMinutes = config.dailyGoalMinutes,
             calibrated = config.diagnosticCalibrated,
@@ -1116,7 +1128,12 @@ class DiagnosticController(
             ),
             realText = com.example.data.resource.LiveTextPool.attachmentFor(todayEpochDay, declaredInterestTopics),
             dueGrammarPatternIds = try { srsSchedulingConfigProvider().dueGrammarPatternIds() } catch (_: Exception) { emptySet() },
-            skillGapBonuses = SkillGapPlanner.bonuses(skillEvidence, now, AdaptiveRemediationPlanner.abilities(learningObservations, now)),
+            // 12 Dec 2026: the learner's stated focus (speaking + fast informal listening) leads until measured at target.
+            skillGapBonuses = LearnerFocus.merge(
+                SkillGapPlanner.bonuses(skillEvidence, now, focusAbilities),
+                LearnerFocus.merge(LearnerFocus.bonuses(fluencyFocus, todayEpochDay), LearnerPriors.bonuses(focusAbilities))
+            ),
+            fluencyFocus = fluencyFocus,
             authenticLessonBeats = projectAuthenticLesson(
                 authenticLessons.firstOrNull { it.epochDay == todayEpochDay }, authenticLessonStages,
                 snapshots.filter { it.mastery < 72f }.map { it.pillar }.toSet(), todayEpochDay,
@@ -1144,7 +1161,17 @@ class DiagnosticController(
                 controllerVersion = "adaptive-controller-v2-irt"
             )
         }
-        if (predictionsToRecord.isNotEmpty()) {
+        // Bug sweep 12 Dec 2026: the plan is rebuilt every minute while the app is open and after every answer, and
+        // each rebuild used to insert one prediction per beat. The table grew without bound and calibration re-read
+        // and paired all of it (quadratic) on every rebuild, so the app slowed down over weeks. Record a plan only
+        // when it differs from the last recorded one, and prune predictions past the calibration horizon.
+        val predictionKey = EvpmCalibrationEngine.planKey(stintPlan.orderedBeats, now)
+        val recordPredictions = predictionsToRecord.isNotEmpty() && predictionKey != lastRecordedPredictionKey
+        if (recordPredictions) {
+            lastRecordedPredictionKey = predictionKey
+            runCatching { dao.deleteEvpmPredictionsBefore(now - EvpmCalibrationEngine.PREDICTION_RETENTION_MS) }
+        }
+        if (recordPredictions) {
             // D-37 (29 Nov 2026): the insert runs directly in this suspend function
             // instead of a fire-and-forget MainScope launch. The old scope was never
             // cancelled with the controller, so the write could outlive the plan
@@ -1316,12 +1343,14 @@ class DiagnosticController(
             )
         }
         // 12 Dec 2026: a daily, pillar-balanced slice of sourced real-sentence cloze joins the probe pool.
-        val realProbes = RealProbeRotation.forDay(
-            runCatching { curriculum.getRealClozeProbes() }.getOrDefault(emptyList()),
-            System.currentTimeMillis() / 86_400_000L
-        )
+        val allReal = runCatching { curriculum.getRealClozeProbes() }.getOrDefault(emptyList())
+        val probeDay = System.currentTimeMillis() / 86_400_000L
+        // 12 Dec 2026 (owner focus: informal speech, Schwäbisch): a fixed everyday share on top of the pillar slice.
+        val realProbes = RealProbeRotation.forDay(allReal, probeDay) + RealProbeRotation.everyday(allReal, probeDay)
         val combined = (dynamicItems + curriculum.getAllQuizItems() + realProbes).distinctBy { it.id }
-        val filtered = combined.filterNot { it.id in prunedIds }
+        // 12 Dec 2026: serve items at their measured difficulty once their group has enough answers.
+        val groups = try { srsSchedulingConfigProvider().itemDifficultyGroups() } catch (_: Exception) { emptyMap() }
+        val filtered = ItemDifficultyCalibrator.apply(combined.filterNot { it.id in prunedIds }, groups)
         val pool = filtered.ifEmpty { curriculum.getAllQuizItems() }
         // A4 information-maximizing probe ordering: while the overall posterior is imprecise
         // (sigma above the precision floor), order the pool so the highest-Fisher-information
@@ -2108,9 +2137,10 @@ class DiagnosticController(
                     it.category == WritingFeedbackCategory.ERROR
             }
             .take(2)
-            .forEachIndexed { idx, t ->
-            val key = "writing_${t.originalPhrase.hashCode()}_$idx"
-            dao.upsertMistake(
+            .forEach { t ->
+            // 12 Dec 2026: one row per wrong phrase (no index in the key) so a repeat counts as a recurrence.
+            val key = "writing_${t.originalPhrase.hashCode()}"
+            dao.upsertMistake(MistakeActivityPolicy.recordOccurrence(dao.getMistakeByKey(key),
                 MistakeLedgerEntity(
                     mistakeKey = key,
                     sourceItemId = t.originalPhrase,
@@ -2124,7 +2154,7 @@ class DiagnosticController(
                     remediationPasses = 0,
                     isResolved = false,
                     lastSeenAt = now
-                )
+                ))
             )
             }
         dao.getControllerConfigOnce()?.let { config ->
@@ -2201,9 +2231,10 @@ class DiagnosticController(
             promptId = scenarioTitle
         )
         if (feedback.scorePercent < 78) {
-            dao.upsertMistake(
+            val sitKey = "sit_${scenarioTitle.hashCode()}"
+            dao.upsertMistake(MistakeActivityPolicy.recordOccurrence(dao.getMistakeByKey(sitKey),
                 MistakeLedgerEntity(
-                    mistakeKey = "sit_${scenarioTitle.hashCode()}",
+                    mistakeKey = sitKey,
                     sourceItemId = "uquiz_s3-negotiate",
                     pillarId = pillar.id,
                     archetypeId = ErrorArchetype.REGISTER_COLLOCATION.id,
@@ -2215,7 +2246,7 @@ class DiagnosticController(
                     remediationPasses = 0,
                     isResolved = false,
                     lastSeenAt = now
-                )
+                ))
             )
         }
         dao.getControllerConfigOnce()?.let { cfg ->
@@ -2634,9 +2665,10 @@ class DiagnosticController(
                 PersonalizationErrorCategory11.INTERPRETATION -> ErrorArchetype.MOOD_MODALITY
                 else -> ErrorArchetype.REGISTER_COLLOCATION
             }
-            dao.upsertMistake(
+            val pfKey = "pf_${exercise.id}_${eval.primaryErrorCategory.id}"
+            dao.upsertMistake(MistakeActivityPolicy.recordOccurrence(dao.getMistakeByKey(pfKey),
                 MistakeLedgerEntity(
-                    mistakeKey = "pf_${exercise.id}_${eval.primaryErrorCategory.id}",
+                    mistakeKey = pfKey,
                     sourceItemId = "uquiz_s5-spontaneous",
                     pillarId = exercise.mappedPillar.id,
                     archetypeId = mappedArchetype.id,
@@ -2648,7 +2680,7 @@ class DiagnosticController(
                     remediationPasses = 0,
                     isResolved = false,
                     lastSeenAt = now
-                )
+                ))
             )
         }
     }
@@ -2976,6 +3008,7 @@ class DiagnosticController(
 
     suspend fun deleteAllLearnerData() {
         dao.deleteAllLearnerData()
+        lastRecordedPredictionKey = null
         ensureInitialized()
     }
 

@@ -56,6 +56,15 @@ object GrammarPatternCatalog {
             answerWords = setOf("obwohl", "obgleich", "obschon", "wenngleich", "wiewohl"),
             mistakeCategories = lexical
         ),
+        // 12 Dec 2026: kausal connectors, reached by real UD sentences (c1_cloze_gram_014). "da" is not a marker word
+        // (adverb too); it maps here only through the cloze topic, see [forClozeItem].
+        GrammarPattern(
+            id = "konnektor_kausal",
+            nameDe = "Grund: weil, da, zumal",
+            hintDe = "weil, da, zumal: nennen den Grund; das Verb steht am Ende des Nebensatzes.",
+            answerWords = setOf("weil", "zumal"),
+            mistakeCategories = lexical
+        ),
         GrammarPattern(
             id = "konnektor_temporal",
             nameDe = "Zeitkonnektoren (bevor, nachdem, während)",
@@ -120,6 +129,13 @@ object GrammarPatternCatalog {
             answerWords = setOf("dem", "einem"),
             topicTags = setOf("praep_dativ")
         ),
+        // 12 Dec 2026: adverbially used adjectives from real UD sentences (c1_cloze_gram_013).
+        GrammarPattern(
+            id = "adverbial_endungslos",
+            nameDe = "Adjektiv als Adverb",
+            hintDe = "Beim Verb bleibt das Adjektiv ohne Endung: Sie spricht deutlich, er arbeitet schnell.",
+            topicTags = setOf("adverbial_endungslos")
+        ),
         // 9 Dec 2026: colloquial patterns, real sentences from Wiktionary/Tatoeba. Names and hints are drafts: EDITORIAL REVIEW.
         GrammarPattern(
             id = "umgangssprache_kontraktion",
@@ -156,6 +172,7 @@ object GrammarPatternCatalog {
     fun forClozeItem(topic: String?, answer: String): GrammarPattern? {
         val t = topic?.trim()?.lowercase().orEmpty()
         if (t.isNotEmpty()) all.firstOrNull { t in it.topicTags }?.let { return it }
+        if (t == "konnektor_subjunktion" && answer.trim().lowercase() == "da") return byId["konnektor_kausal"]
         return byWord[answer.trim().lowercase()]
     }
 

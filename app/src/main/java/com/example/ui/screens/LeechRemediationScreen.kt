@@ -118,6 +118,7 @@ internal fun LeechRemediationScreen(
                     )
                     if (revealed == c.id) {
                         if (c.meaning.isNotBlank()) Text(c.meaning, style = InsightBodyStyle.copy(fontSize = 17.sp, lineHeight = 24.sp), color = SonareColor.TextPrimary)
+                        if (c.meaning.isNotBlank()) Text(VOCAB_MEANING_PROVENANCE, style = InsightCaptionStyle, color = SonareColor.TextTertiary, modifier = Modifier.testTag("leech_meaning_provenance_${c.id}"))
                         if (c.example.isNotBlank()) Text("„${c.example}“", style = SonareType.readingSm, color = SonareColor.TextSecondary)
                         if (c.trap.isNotBlank()) Text("Achtung: ${c.trap}", style = InsightBodyStyle, color = SonareColor.AccentText)
                         Row(Modifier.fillMaxWidth().padding(top = SonareSpace.sm), horizontalArrangement = Arrangement.spacedBy(10.dp)) {

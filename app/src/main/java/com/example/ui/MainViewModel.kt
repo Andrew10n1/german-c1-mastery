@@ -130,6 +130,11 @@ class MainViewModel internal constructor(
         }
     }
 
+    /** 12 Dec 2026: measured exercise difficulty per item group, next to the FSRS files. */
+    private val itemDifficultyStore by lazy {
+        com.example.domain.engine.ItemDifficultyStore(java.io.File(application.filesDir, "fsrs"))
+    }
+
     /** 7 Dec 2026: on-device FSRS personalisation store (review log + current/previous weights). */
     private val fsrsStore by lazy {
         com.example.domain.engine.FsrsPersonalizationStore(java.io.File(application.filesDir, "fsrs"))
@@ -191,6 +196,8 @@ class MainViewModel internal constructor(
                             .map { it.pattern.id }.toSet()
                     } catch (_: Exception) { emptySet() }
                 },
+                itemDifficultyGroups = { try { itemDifficultyStore.load() } catch (_: Exception) { emptyMap() } },
+                itemAnswerObserver = { key, expected, correct -> itemDifficultyStore.record(key, expected, correct) },
                 grammarPatternObserver = { patternId, correct, t ->
                     grammarPatternStore.recordRound(
                         patternId, if (correct) 1 else 0, 1, t, _targetRetention.value,
@@ -657,7 +664,8 @@ class MainViewModel internal constructor(
     private val _dayOverride = MutableStateFlow<DayOverride?>(null)
     val dayOverrideActive: StateFlow<Boolean> = _dayOverride.map { it != null && it.epochDay == todayEpochDay() }
         .stateIn(viewModelScope, SharingStarted.Eagerly, false)
-    private fun todayEpochDay(): Long = java.time.LocalDate.now().toEpochDay()
+    // Bug sweep 12 Dec 2026: was java.time.LocalDate (API 26; crashed on Android 7.x). Same local epoch day.
+    private fun todayEpochDay(): Long = localEpochDay()
 
     /** Start today's override with these fields (weights 0-100). Pass an empty map to clear it. */
     fun setDayOverride(fields: Map<String, Int>) {
@@ -853,10 +861,13 @@ class MainViewModel internal constructor(
                 diagnosticController.authenticLessons,
                 diagnosticController.authenticLessonStages
             ) { lessons, stages -> lessons to stages },
+            // Bug sweep 12 Dec 2026 (BA-22): the plan rebuild is heavy; every 60 s it re-ran the whole controller
+            // while the app was open. Real changes (answers, saved words) already emit through Room; the tick only
+            // has to catch time passing (cards falling due, the day rolling over), so five minutes is enough.
             flow {
                 while (true) {
                     emit(Unit)
-                    delay(60_000L)
+                    delay(300_000L)
                 }
             },
             diagnosticController.observeSavedWords()
@@ -888,11 +899,21 @@ class MainViewModel internal constructor(
     private val debouncedControlStateSources = controlStateSources
         .debounce(120L)
 
+    // Bug sweep 12 Dec 2026: beats seen in this process, by id, so a started session can keep its queue when a rebuild
+    // after an answer renames or drops one of its beats (see SessionResumePlanner.pinnedQueue).
+    private val knownSessionBeats = java.util.concurrent.ConcurrentHashMap<String, com.example.domain.engine.DailySessionBeat>()
+
+    private fun rememberSessionBeats(vararg lists: List<com.example.domain.engine.DailySessionBeat>) {
+        if (knownSessionBeats.size > 400) knownSessionBeats.clear()
+        for (list in lists) for (beat in list) knownSessionBeats[beat.id] = beat
+    }
+
     val controlState: StateFlow<MasterControlState?> = combine(
         debouncedControlStateSources,
         sessionDurationOverride,
         sessionQueueOrder,
-        combine(practicePreferencesRevision, _sessionLength) { _, length -> length },
+        // _sessionProgress is a source so the queue is pinned as soon as the first beat of the day is recorded.
+        combine(practicePreferencesRevision, _sessionLength, _sessionProgress) { _, length, _ -> length },
         combine(_contentInterests, _contentFields, _fieldWeights, _styleWeights) { i, f, w, sw ->
             com.example.data.resource.PersonalisationProfile(
                 fields = f.associateWith { w[it] ?: 50 },
@@ -949,7 +970,16 @@ class MainViewModel internal constructor(
                     lengthChoice, ordered, withSavedGlow.availableSessionBeats
                 )
                 _sessionLengthNote.value = lengthPlan.noteDe
-                withSavedGlow.copy(dailySessionQueue = lengthPlan.beats)
+                // Bug sweep 12 Dec 2026: once today's session has progress, keep its queue (ids and order) stable;
+                // a rebuild after an answer used to rename beats and send the learner back to the first one.
+                rememberSessionBeats(lengthPlan.beats, withSavedGlow.availableSessionBeats)
+                val pinned = SessionResumePlanner.pinnedQueue(
+                    stored = SessionResumePlanner.forLength(_sessionProgress.value, lengthChoice),
+                    live = lengthPlan.beats,
+                    known = knownSessionBeats,
+                    todayEpochDay = localEpochDay()
+                )
+                withSavedGlow.copy(dailySessionQueue = pinned ?: lengthPlan.beats)
             } else {
                 // A hand-edited queue wins over the length choice.
                 _sessionLengthNote.value = null

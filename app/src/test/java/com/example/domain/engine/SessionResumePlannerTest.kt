@@ -234,4 +234,57 @@ class SessionResumePlannerTest {
         assertEquals("_quick", SessionResumePlanner.storageSuffix(SessionLength.QUICK))
         assertEquals("_long", SessionResumePlanner.storageSuffix(SessionLength.LONG))
     }
+
+    // --- Bug sweep 12 Dec 2026: a started session keeps its queue when a rebuild renames a beat ---
+
+    @Test
+    fun `pin keeps the started queue when a rebuild renames a beat`() {
+        val stored = SessionResumePlanner.StoredProgress(today, signature, completedBeatIds = setOf("b1"))
+        // After an answer the probe beat id changed (b2 -> b2x) and the order moved.
+        val rebuilt = listOf(beat("b3"), beat("b1"), beat("b2x"))
+        val known = queue.associateBy { it.id }
+        val pinned = SessionResumePlanner.pinnedQueue(stored, rebuilt, known, today)
+        assertEquals(listOf("b1", "b2", "b3"), pinned?.map { it.id })
+        // The pinned queue restores the progress, so the player resumes at b2 instead of the first beat.
+        val plan = SessionResumePlanner.plan(stored, pinned!!, today)
+        assertEquals(setOf("b1"), plan.completedBeatIds)
+        assertEquals(1, plan.pinnedBeatIndex)
+    }
+
+    @Test
+    fun `pin prefers the live copy of a beat so its content stays fresh`() {
+        val stored = SessionResumePlanner.StoredProgress(today, signature, completedBeatIds = setOf("b1"))
+        val fresh = beat("b3").copy(title = "fresh")
+        val pinned = SessionResumePlanner.pinnedQueue(stored, listOf(fresh, beat("b1")), queue.associateBy { it.id }, today)
+        assertEquals("fresh", pinned!!.last().title)
+    }
+
+    @Test
+    fun `pin releases when a stored beat cannot be found`() {
+        val stored = SessionResumePlanner.StoredProgress(today, signature, completedBeatIds = setOf("b1"))
+        val rebuilt = listOf(beat("b1"), beat("b2x"), beat("b3"))
+        assertEquals(null, SessionResumePlanner.pinnedQueue(stored, rebuilt, emptyMap(), today))
+    }
+
+    @Test
+    fun `pin does nothing without progress, on another day, for an unchanged queue or a finished session`() {
+        val rebuilt = listOf(beat("b3"), beat("b1"), beat("b2"))
+        val known = queue.associateBy { it.id }
+        val none = SessionResumePlanner.StoredProgress(today, signature, completedBeatIds = emptySet())
+        assertEquals(null, SessionResumePlanner.pinnedQueue(none, rebuilt, known, today))
+        val yesterday = SessionResumePlanner.StoredProgress(today - 1, signature, completedBeatIds = setOf("b1"))
+        assertEquals(null, SessionResumePlanner.pinnedQueue(yesterday, rebuilt, known, today))
+        val started = SessionResumePlanner.StoredProgress(today, signature, completedBeatIds = setOf("b1"))
+        assertEquals(null, SessionResumePlanner.pinnedQueue(started, queue, known, today))
+        val finished = SessionResumePlanner.StoredProgress(today, signature, setOf("b1", "b3"), setOf("b2"))
+        assertEquals(null, SessionResumePlanner.pinnedQueue(finished, rebuilt, known, today))
+        assertEquals(null, SessionResumePlanner.pinnedQueue(null, rebuilt, known, today))
+    }
+
+    @Test
+    fun `a skipped beat alone is enough to pin`() {
+        val stored = SessionResumePlanner.StoredProgress(today, signature, emptySet(), skippedBeatIds = setOf("b1"))
+        val pinned = SessionResumePlanner.pinnedQueue(stored, listOf(beat("b2"), beat("b1"), beat("b3")), emptyMap(), today)
+        assertEquals(listOf("b1", "b2", "b3"), pinned?.map { it.id })
+    }
 }

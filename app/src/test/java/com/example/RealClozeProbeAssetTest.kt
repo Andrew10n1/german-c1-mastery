@@ -31,7 +31,8 @@ class RealClozeProbeAssetTest {
             assertTrue(p.promptDe.contains("____"))
             assertFalse(p.isAiGenerated)
             assertTrue(p.sourceResourceUrl!!.startsWith("https://"))
-            assertTrue(p.sourceResourceTitle!!.startsWith("Echter Satz: "))
+            val prefix = if (c.topic == GrammarClozeLoader.TOPIC_SCHWAEBISCH) "Mundart-Eintrag: " else "Echter Satz: "
+            assertTrue(p.sourceResourceTitle!!.startsWith(prefix))
             assertTrue(p.explanationDe.contains(c.licence))
         }
     }

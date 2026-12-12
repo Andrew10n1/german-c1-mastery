@@ -3,6 +3,14 @@ package com.example.ui.screens
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.testTag
+import com.example.data.curriculum.GrammarLibraryEntry
+import com.example.ui.ds.AppButton
+import com.example.ui.ds.AppButtonStyle
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -50,6 +58,8 @@ fun FehlerJournalScreen(
     stats: JournalStats,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
+    /** 12 Dec 2026: the short grammar library entry for a mistake (rule line + real examples), null when none fits. */
+    ruleFor: (com.example.domain.errorjournal.MistakeRecord) -> GrammarLibraryEntry? = { null },
 ) {
     LaneHDaylightScreen(
         kicker = "Fehler-Journal",
@@ -106,9 +116,43 @@ fun FehlerJournalScreen(
                                 color = SonareColor.AccentText,
                             )
                         }
+                        ruleFor(entry.record)?.let { rule -> JournalRuleCard(entry.record.key, rule) }
                     }
                 }
             }
+        }
+    }
+}
+
+/** Short grammar library entry under a mistake: closed by default, opens to the rule line and real sentences. */
+@Composable
+private fun JournalRuleCard(recordKey: String, rule: GrammarLibraryEntry) {
+    var open by rememberSaveable(recordKey) { mutableStateOf(false) }
+    val tagKey = rule.pattern.id
+    AppButton(
+        text = if (open) "Regel ausblenden" else "Regel: ${rule.pattern.nameDe}",
+        onClick = { open = !open },
+        style = AppButtonStyle.Tertiary,
+        tag = "journal_rule_toggle_$tagKey",
+    )
+    if (open) {
+        Text(
+            text = rule.pattern.hintDe,
+            style = InsightBodyStyle,
+            color = SonareColor.TextPrimary,
+            modifier = Modifier.testTag("journal_rule_text_$tagKey"),
+        )
+        rule.examples.forEach { ex ->
+            Text(
+                text = "„${ex.sentence}“",
+                style = daylightSerif(19.sp),
+                color = SonareColor.TextPrimary,
+            )
+            Text(
+                text = "Echter Satz · ${ex.sourceLabel}",
+                style = InsightCaptionStyle,
+                color = SonareColor.TextTertiary,
+            )
         }
     }
 }
