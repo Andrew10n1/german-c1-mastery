@@ -82,6 +82,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.material.icons.rounded.Replay10
+import androidx.compose.material.icons.rounded.Forward10
+import androidx.compose.foundation.border
 import androidx.core.content.ContextCompat
 import com.example.audio.HybridC1AudioController
 import com.example.audio.PodcastEpisodeItem
@@ -871,18 +875,19 @@ fun PodcastPlayerCard(
                         horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        com.example.ui.ds.DsButton(
+                        PodcastSeekDisc(
+                            label = "−10 s",
+                            icon = androidx.compose.material.icons.Icons.Rounded.Replay10,
+                            enabled = seekEnabled,
+                            tag = "podcast_skip_back",
                             modifier = Modifier.weight(1f),
-                            text = "−10 s",
                             onClick = {
                                 if (seekEnabled) {
                                     segmentLoopEndMs = -1
                                     audioController.seekByMs(-10_000)
                                     onSeekRequested?.invoke(seekTargetMs(positionMs, -10_000, durationMs))
                                 }
-                            },
-                            tone = com.example.ui.ds.DsButtonTone.Secondary,
-                            tag = "podcast_skip_back"
+                            }
                         )
                         Column(
                             modifier = Modifier.width(96.dp).testTag("podcast_play_pause"),
@@ -903,7 +908,11 @@ fun PodcastPlayerCard(
                                     modifier = Modifier
                                         .size(72.dp)
                                         .clip(androidx.compose.foundation.shape.CircleShape)
-                                        .background(com.example.ui.ds.PaletteB.PrimaryFill)
+                                        .background(
+                                            androidx.compose.ui.graphics.Brush.verticalGradient(
+                                                listOf(com.example.ui.ds.SonareColor.AccentText, com.example.ui.ds.SonareColor.Accent)
+                                            )
+                                        )
                                         .clickable(role = Role.Button) {
                                             if (!isActive && restoredPositionMs > 0) {
                                                 audioController.playPodcastFrom(episode, restoredPositionMs)
@@ -942,18 +951,19 @@ fun PodcastPlayerCard(
                                 color = palette.textSecondary
                             )
                         }
-                        com.example.ui.ds.DsButton(
+                        PodcastSeekDisc(
+                            label = "+10 s",
+                            icon = androidx.compose.material.icons.Icons.Rounded.Forward10,
+                            enabled = seekEnabled,
+                            tag = "podcast_skip_forward",
                             modifier = Modifier.weight(1f),
-                            text = "+10 s",
                             onClick = {
                                 if (seekEnabled) {
                                     segmentLoopEndMs = -1
                                     audioController.seekByMs(10_000)
                                     onSeekRequested?.invoke(seekTargetMs(positionMs, 10_000, durationMs))
                                 }
-                            },
-                            tone = com.example.ui.ds.DsButtonTone.Secondary,
-                            tag = "podcast_skip_forward"
+                            }
                         )
                     }
                     // Cue boundaries and playhead are real; live bars, when
@@ -1713,61 +1723,45 @@ private fun PodcastWorkflowQuestionStage(
         )
     } else {
         questions.forEachIndexed { questionIndex, question ->
-            Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+            Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
                 Text(
                     question.question,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = palette.textPrimary
+                    style = com.example.ui.ds.daylightSerif(21.sp, lineHeightEm = 1.18f),
+                    color = com.example.ui.ds.SonareColor.TextPrimary
                 )
                 question.options.forEachIndexed { optionIndex, option ->
                     val chosen = selectedAnswers[questionIndex] == optionIndex
                     val correct = optionIndex == question.correctIndex
-                    Surface(
-                        shape = RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp),
-                        color = when {
-                            selectedAnswers[questionIndex] == null -> palette.elevatedSurface
-                            correct -> palette.tertiaryAccent.copy(alpha = 0.18f)
-                            chosen -> palette.warningRed.copy(alpha = 0.14f)
-                            else -> palette.elevatedSurface
+                    val answeredQ = selectedAnswers[questionIndex] != null
+                    com.example.ui.ds.SonareChoiceRow(
+                        letter = ('A'.code + optionIndex).toChar(),
+                        text = option,
+                        state = when {
+                            !answeredQ -> com.example.ui.ds.SonareChoiceState.Open
+                            correct -> com.example.ui.ds.SonareChoiceState.Correct
+                            chosen -> com.example.ui.ds.SonareChoiceState.Wrong
+                            else -> com.example.ui.ds.SonareChoiceState.Dimmed
                         },
-                        border = BorderStroke(
-                            1.dp,
-                            when {
-                                selectedAnswers[questionIndex] == null -> palette.borderStroke
-                                correct -> palette.tertiaryAccent
-                                chosen -> palette.warningRed
-                                else -> palette.borderStroke
-                            }
-                        ),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp))
-                            .testTag("pilot_media_quiz_${questionIndex}_${optionIndex}")
-                            .clickable {
-                                if (selectedAnswers[questionIndex] == null) {
-                                    selectedAnswers[questionIndex] = optionIndex
-                                    firstAnswers[questionIndex] = optionIndex
-                                    if (
-                                        !workflowQuizReported &&
-                                        firstAnswers.size == questions.size
-                                    ) {
-                                        onWorkflowQuizResult(
-                                            firstAnswers.mapValues { (index, answer) ->
-                                                answer == questions[index].correctIndex
-                                            }
-                                        )
-                                        onWorkflowQuizReported()
-                                    }
+                        enabled = !answeredQ,
+                        modifier = Modifier.testTag("pilot_media_quiz_${questionIndex}_${optionIndex}"),
+                        onClick = {
+                            if (selectedAnswers[questionIndex] == null) {
+                                selectedAnswers[questionIndex] = optionIndex
+                                firstAnswers[questionIndex] = optionIndex
+                                if (
+                                    !workflowQuizReported &&
+                                    firstAnswers.size == questions.size
+                                ) {
+                                    onWorkflowQuizResult(
+                                        firstAnswers.mapValues { (index, answer) ->
+                                            answer == questions[index].correctIndex
+                                        }
+                                    )
+                                    onWorkflowQuizReported()
                                 }
                             }
-                    ) {
-                        Text(
-                            text = option,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = palette.textPrimary,
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp)
-                        )
-                    }
+                        }
+                    )
                 }
                 if (selectedAnswers[questionIndex] != null) {
                     Text(
@@ -2579,4 +2573,46 @@ private fun SkeletonBar(fraction: Float, height: androidx.compose.ui.unit.Dp, ra
             .clip(RoundedCornerShape(radius))
             .background(palette.elevatedSurface)
     ) {}
+}
+
+
+/**
+ * Seek control (premium transformation, 12 Dec 2026): a 56 dp glass disc with the replay/forward
+ * glyph and the visible label under it, flanking the play circle as one instrument.
+ */
+@Composable
+private fun PodcastSeekDisc(
+    label: String,
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    enabled: Boolean,
+    tag: String,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
+) {
+    Column(
+        modifier = modifier
+            .clip(RoundedCornerShape(16.dp))
+            .clickable(role = Role.Button, onClick = onClick)
+            .testTag(tag)
+            .padding(vertical = 4.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(6.dp)
+    ) {
+        Box(
+            Modifier
+                .size(56.dp)
+                .clip(androidx.compose.foundation.shape.CircleShape)
+                .background(com.example.ui.ds.SonareCinema.GlassFill)
+                .border(1.dp, com.example.ui.ds.SonareCinema.rimBrush(), androidx.compose.foundation.shape.CircleShape),
+            contentAlignment = Alignment.Center
+        ) {
+            androidx.compose.material3.Icon(
+                icon,
+                contentDescription = null,
+                tint = if (enabled) com.example.ui.ds.SonareColor.TextPrimary else com.example.ui.ds.SonareColor.TextTertiary,
+                modifier = Modifier.size(26.dp)
+            )
+        }
+        Text(label, style = com.example.ui.ds.DaylightLabel, color = com.example.ui.ds.SonareColor.TextSecondary)
+    }
 }
