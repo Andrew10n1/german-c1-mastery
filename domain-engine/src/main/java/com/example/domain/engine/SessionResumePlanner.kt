@@ -92,4 +92,37 @@ object SessionResumePlanner {
         }
         return all + (length to updated)
     }
+
+    /**
+     * Bug sweep 12 Dec 2026: keep today's started queue stable while the learner works through it.
+     *
+     * The daily queue is rebuilt from live data after every answer (mistake counts, mastery, EVPM ranking, the
+     * prioritised exercise at the stint offset). Several beat ids carry that data (for example
+     * `beat_probe_repair_<mistake count>`), so finishing one beat could change the ids or order of the queue. The
+     * signature then no longer matched the stored progress, the player rebuilt its controller with nothing restored and
+     * the learner landed on the first beat (and the cover) again, and the next completion was stored against a new
+     * queue, dropping the earlier ones.
+     *
+     * Returns the stored queue, in its stored order, when today's [stored] record for this length has at least one
+     * completed or skipped beat that is still unresolved and every stored id can be resolved: first from [live] (so beat
+     * content stays fresh), then from [known] beats seen earlier in this process. Returns null (use the live queue) when
+     * there is nothing to keep, the queue is unchanged, the stored session is finished, or any beat cannot be found, so
+     * a pin can never invent or drop a beat.
+     */
+    fun pinnedQueue(
+        stored: StoredProgress?,
+        live: List<DailySessionBeat>,
+        known: Map<String, DailySessionBeat>,
+        todayEpochDay: Long
+    ): List<DailySessionBeat>? {
+        if (stored == null || stored.epochDay != todayEpochDay || stored.queueSignature.isBlank()) return null
+        val resolved = stored.completedBeatIds + stored.skippedBeatIds
+        if (resolved.isEmpty()) return null
+        if (stored.queueSignature == queueSignature(live)) return null
+        val ids = stored.queueSignature.split("|")
+        if (ids.all { it in resolved }) return null
+        val liveById = live.associateBy { it.id }
+        val beats = ids.map { id -> liveById[id] ?: known[id] ?: return null }
+        return if (queueSignature(beats) == stored.queueSignature) beats else null
+    }
 }

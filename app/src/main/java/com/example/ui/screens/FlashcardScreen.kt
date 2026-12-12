@@ -164,7 +164,9 @@ fun FlashcardScreen(
         }
     }
     val now = System.currentTimeMillis()
-    val today = now / 86_400_000L
+    // Bug sweep 12 Dec 2026 (BA-09): the learner's local day, like the rest of the app. The UTC day flipped at
+    // 01:00/02:00 in Germany, so late-evening reviews counted for the previous day.
+    val today = com.example.domain.engine.ProgressSeries.epochDay(now, java.util.TimeZone.getDefault())
     var tool by remember { mutableStateOf(VocabTool.None) }
     var running by remember { mutableStateOf(false) }
     var colloquialOnly by remember { mutableStateOf(false) }

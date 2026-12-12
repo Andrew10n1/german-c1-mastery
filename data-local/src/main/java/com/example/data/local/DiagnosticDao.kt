@@ -369,6 +369,10 @@ interface DiagnosticDao {
     @Query("SELECT * FROM controller_decision_records WHERE decisionType = 'EVPM_PREDICTION' ORDER BY createdAt DESC")
     fun observeEvpmPredictions(): kotlinx.coroutines.flow.Flow<List<ControllerDecisionRecordEntity>>
 
+    /** Bug sweep 12 Dec 2026: EVPM predictions older than [cutoffMs] no longer feed calibration and are pruned. */
+    @Query("DELETE FROM controller_decision_records WHERE decisionType = 'EVPM_PREDICTION' AND createdAt < :cutoffMs")
+    suspend fun deleteEvpmPredictionsBefore(cutoffMs: Long): Int
+
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insertReadingMissionSteps(steps: List<ReadingMissionStepEntity>)
 

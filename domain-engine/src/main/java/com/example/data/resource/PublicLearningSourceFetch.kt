@@ -203,7 +203,7 @@ object PublicLearningSourceFetch {
                     consume(code, body)
                 }
             } catch (redirect: RedirectResponse) {
-                next = uri.resolve(requireNotNull(redirect.location)).toString()
+                next = uri.resolve(redirect.location ?: throw java.io.IOException("Weiterleitung ohne Ziel")).toString()
             }
         }
         error("Too many source redirects")

@@ -887,11 +887,21 @@ class MainViewModel internal constructor(
     private val debouncedControlStateSources = controlStateSources
         .debounce(120L)
 
+    // Bug sweep 12 Dec 2026: beats seen in this process, by id, so a started session can keep its queue when a rebuild
+    // after an answer renames or drops one of its beats (see SessionResumePlanner.pinnedQueue).
+    private val knownSessionBeats = java.util.concurrent.ConcurrentHashMap<String, com.example.domain.engine.DailySessionBeat>()
+
+    private fun rememberSessionBeats(vararg lists: List<com.example.domain.engine.DailySessionBeat>) {
+        if (knownSessionBeats.size > 400) knownSessionBeats.clear()
+        for (list in lists) for (beat in list) knownSessionBeats[beat.id] = beat
+    }
+
     val controlState: StateFlow<MasterControlState?> = combine(
         debouncedControlStateSources,
         sessionDurationOverride,
         sessionQueueOrder,
-        combine(practicePreferencesRevision, _sessionLength) { _, length -> length },
+        // _sessionProgress is a source so the queue is pinned as soon as the first beat of the day is recorded.
+        combine(practicePreferencesRevision, _sessionLength, _sessionProgress) { _, length, _ -> length },
         combine(_contentInterests, _contentFields, _fieldWeights, _styleWeights) { i, f, w, sw ->
             com.example.data.resource.PersonalisationProfile(
                 fields = f.associateWith { w[it] ?: 50 },
@@ -948,7 +958,16 @@ class MainViewModel internal constructor(
                     lengthChoice, ordered, withSavedGlow.availableSessionBeats
                 )
                 _sessionLengthNote.value = lengthPlan.noteDe
-                withSavedGlow.copy(dailySessionQueue = lengthPlan.beats)
+                // Bug sweep 12 Dec 2026: once today's session has progress, keep its queue (ids and order) stable;
+                // a rebuild after an answer used to rename beats and send the learner back to the first one.
+                rememberSessionBeats(lengthPlan.beats, withSavedGlow.availableSessionBeats)
+                val pinned = SessionResumePlanner.pinnedQueue(
+                    stored = SessionResumePlanner.forLength(_sessionProgress.value, lengthChoice),
+                    live = lengthPlan.beats,
+                    known = knownSessionBeats,
+                    todayEpochDay = localEpochDay()
+                )
+                withSavedGlow.copy(dailySessionQueue = pinned ?: lengthPlan.beats)
             } else {
                 // A hand-edited queue wins over the length choice.
                 _sessionLengthNote.value = null

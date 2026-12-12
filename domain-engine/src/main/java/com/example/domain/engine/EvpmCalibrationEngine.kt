@@ -34,6 +34,21 @@ object EvpmCalibrationEngine {
     /** Predictions older than this never pair with an outcome — the session window passed. */
     const val OUTCOME_WINDOW_MS: Long = 48 * 60 * 60 * 1000L
 
+    /**
+     * Bug sweep 12 Dec 2026: predictions older than this are pruned. Calibration is recomputed from the stored rows on
+     * every plan build, so this is also its look-back window (90 days of learning is plenty to calibrate on).
+     */
+    const val PREDICTION_RETENTION_MS: Long = 90L * 24 * 60 * 60 * 1000L
+
+    /**
+     * Identity of a plan for prediction logging: the local hour plus the ordered beats and their rounded EVPM. The same
+     * plan rebuilt within the hour is not logged again; a changed plan, or the same plan an hour later, is.
+     */
+    fun planKey(beats: List<DailySessionBeat>, nowMs: Long): String {
+        val hour = Math.floorDiv(nowMs, 60L * 60 * 1000L)
+        return hour.toString() + "#" + beats.joinToString("|") { "${it.id}:${it.beatType}:${(it.evPerMinute * 10f).toInt()}" }
+    }
+
     /** Shrinkage strength: multiplier = 1 + (n / (n + SHRINKAGE_K)) * (rawRatio - 1). */
     const val SHRINKAGE_K = 4f
 

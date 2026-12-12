@@ -23,8 +23,11 @@ class FsrsPersonalizationStore(private val dir: File) {
 
     fun appendReview(cardId: String, timeMs: Long, grade: Int) { synchronized(lock) {
         dir.mkdirs()
-        val id = cardId.replace('\t', ' ').replace('\n', ' ')
-        log.appendText("$id\t$timeMs\t${grade.coerceIn(1, 4)}\n")
+        val id = cardId.replace('\t', ' ').replace('\n', ' ').replace('\r', ' ')
+        // Bug sweep 12 Dec 2026 (BA-19): a kill mid-append can leave the last line without its newline; the next record
+        // was glued onto it and both reviews were lost. Start on a fresh line in that case.
+        val torn = log.length() > 0 && java.io.RandomAccessFile(log, "r").use { f -> f.seek(f.length() - 1); f.read() != '\n'.code }
+        log.appendText((if (torn) "\n" else "") + "$id\t$timeMs\t${grade.coerceIn(1, 4)}\n")
         if (log.length() > MAX_BYTES) {
             val kept = log.readLines().takeLast(KEEP_LINES)
             writeAtomic(log, kept.joinToString("\n", postfix = "\n"))
