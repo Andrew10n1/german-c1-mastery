@@ -13,6 +13,14 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.offset
+import androidx.compose.material3.Text
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
@@ -30,11 +38,20 @@ import com.example.ui.ds.DaylightPlaces
 import com.example.ui.ds.daylightSerif
 import com.example.ui.icons.AppIcon
 
+/** Cover index wording: verbs, like a magazine contents page (the tab row below keeps the nouns). */
+internal fun exploreCoverWord(tab: ExploreTab): String = when (tab) {
+    ExploreTab.MAGAZIN -> "Blättern"
+    ExploreTab.ARTIKEL -> "Lesen"
+    ExploreTab.VIDEOS -> "Sehen"
+    ExploreTab.PODCASTS -> "Hören"
+    ExploreTab.ABGESCHLOSSEN -> "Erledigt"
+}
+
 /**
- * Entdecken masthead (7 Dec 2026, editorial pass): a photograph that fades into the canvas, a
- * kicker, a serif headline and a 48dp search button. No hard-coded status-bar offset (the
- * Scaffold already insets) and no photo grading layers (plain image plus one scrim).
- * Filtering lives in ExploreScreen; this file only presents and reports taps.
+ * Entdecken cover (editorial rebuild, 12 Dec 2026, owner reference "Mockups v2"): a full-bleed
+ * photograph the height of a magazine cover, the issue number as a giant ghost numeral, and the
+ * rooms as a stacked contents index in heavy display type with their counts. Tapping a room picks
+ * its tab. The search button stays top right. No hard-coded status-bar offset.
  */
 @Composable
 internal fun ExploreHero(
@@ -44,58 +61,122 @@ internal fun ExploreHero(
     searchOpen: Boolean = false,
     searchQuery: String = "",
     onToggleSearch: () -> Unit = {},
-    onSearchQuery: (String) -> Unit = {}
+    onSearchQuery: (String) -> Unit = {},
+    counts: Map<ExploreTab, Int> = emptyMap(),
+    selected: ExploreTab? = null,
+    onSelectRoom: (ExploreTab) -> Unit = {}
 ) {
+    val issue = remember { java.util.Calendar.getInstance().get(java.util.Calendar.DAY_OF_MONTH) }
     Box(
         modifier = modifier
             .sbeBleed(18.dp)
-            .height(176.dp)
+            .height(if (counts.isEmpty()) 220.dp else 540.dp)
             .background(SbeColors.Canvas)
     ) {
         Image(
-            painter = painterResource(DaylightPlaces.berlin),
+            painter = painterResource(DaylightPlaces.rothenburgGasse),
             contentDescription = null,
             contentScale = ContentScale.Crop,
-            alignment = BiasAlignment(0f, -0.1f),
+            alignment = BiasAlignment(0f, -0.2f),
             modifier = Modifier.matchParentSize()
         )
-        // One scrim: lighter at the top so the photograph reads, solid canvas at the bottom so
-        // the headline and the tab row below it sit on a quiet field.
+        // The photograph reads at the top; the bottom third becomes ink for the index.
         Box(
             modifier = Modifier.matchParentSize().background(
                 Brush.verticalGradient(
-                    0f to SbeColors.Canvas.copy(alpha = 0.50f),
-                    0.55f to SbeColors.Canvas.copy(alpha = 0.72f),
+                    0f to SbeColors.Canvas.copy(alpha = 0.10f),
+                    0.38f to SbeColors.Canvas.copy(alpha = 0.30f),
+                    0.72f to SbeColors.Canvas.copy(alpha = 0.82f),
                     1f to SbeColors.Canvas
                 )
             )
         )
+        com.example.ui.ds.SonareAurora(modifier = Modifier.matchParentSize(), weightTop = 0.5f, intensity = 0.45f)
+        // Giant ghost issue numeral, cut by the right edge.
+        Text(
+            text = issue.toString().padStart(2, '0'),
+            style = daylightSerif(230.sp, italic = true, lineHeightEm = 0.9f),
+            color = Color.White.copy(alpha = 0.10f),
+            maxLines = 1,
+            softWrap = false,
+            modifier = Modifier
+                .align(Alignment.CenterEnd)
+                .offset(x = 46.dp, y = (-40).dp)
+                .clearAndSetSemantics { }
+        )
+        Row(
+            modifier = Modifier
+                .align(Alignment.TopStart)
+                .fillMaxWidth()
+                .padding(start = 18.dp, end = 18.dp, top = 12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = "SONARE · AUSGABE ${issue.toString().padStart(2, '0')}",
+                style = com.example.ui.ds.DaylightLabel,
+                color = Color.White.copy(alpha = 0.86f),
+                modifier = Modifier.weight(1f)
+            )
+            Box(
+                modifier = Modifier
+                    .size(48.dp)
+                    .sbePress(
+                        onClick = onToggleSearch,
+                        onClickLabel = if (searchOpen) "Suche schließen" else "Suche öffnen"
+                    )
+                    .testTag("explore_search_toggle")
+                    .clip(CircleShape)
+                    .background(SbeColors.Canvas.copy(alpha = 0.55f))
+                    .semantics { contentDescription = if (searchOpen) "Suche schließen" else "Suche" },
+                contentAlignment = Alignment.Center
+            ) {
+                ThemeIcon(icon = if (searchOpen) AppIcon.CHEVRON_UP else AppIcon.SEARCH, size = 22.dp, tint = SbeColors.TextPrimary)
+            }
+        }
         Column(
             modifier = Modifier
                 .align(Alignment.BottomStart)
                 .fillMaxWidth()
-                .padding(start = 18.dp, end = 18.dp, bottom = 8.dp)
+                .padding(start = 18.dp, end = 18.dp, bottom = 10.dp)
         ) {
             SbeKicker("Entdecken")
             Spacer(Modifier.height(2.dp))
             SbeTitle(text = "Neu heute", size = 44.sp, maxLines = 1)
-        }
-        Box(
-            modifier = Modifier
-                .align(Alignment.TopEnd)
-                .padding(end = 18.dp, top = 12.dp)
-                .size(48.dp)
-                .sbePress(
-                    onClick = onToggleSearch,
-                    onClickLabel = if (searchOpen) "Suche schließen" else "Suche öffnen"
-                )
-                .testTag("explore_search_toggle")
-                .clip(CircleShape)
-                .background(SbeColors.Canvas.copy(alpha = 0.72f))
-                .semantics { contentDescription = if (searchOpen) "Suche schließen" else "Suche" },
-            contentAlignment = Alignment.Center
-        ) {
-            ThemeIcon(icon = if (searchOpen) AppIcon.CHEVRON_UP else AppIcon.SEARCH, size = 22.dp, tint = SbeColors.TextPrimary)
+            if (counts.isNotEmpty()) {
+                Spacer(Modifier.height(14.dp))
+                ExploreTab.entries.forEach { tab ->
+                    val on = tab == selected
+                    val ink by androidx.compose.animation.animateColorAsState(
+                        if (on) SbeColors.AccentText else Color.White, label = "cover_room_ink"
+                    )
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp)
+                            .sbePress(onClick = { onSelectRoom(tab) }, onClickLabel = "${tab.label} zeigen")
+                            .testTag("explore_cover_${tab.name}"),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = exploreCoverWord(tab),
+                            style = androidx.compose.ui.text.TextStyle(
+                                fontSize = 38.sp,
+                                lineHeight = 40.sp,
+                                fontWeight = FontWeight.Black,
+                                letterSpacing = (-1.2).sp
+                            ),
+                            color = ink,
+                            maxLines = 1,
+                            modifier = Modifier.weight(1f)
+                        )
+                        Text(
+                            text = (counts[tab] ?: 0).toString(),
+                            style = com.example.ui.ds.DaylightLabel.copy(fontSize = 13.sp),
+                            color = Color.White.copy(alpha = 0.72f)
+                        )
+                    }
+                }
+            }
         }
     }
 }

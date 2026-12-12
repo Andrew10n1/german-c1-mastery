@@ -354,7 +354,17 @@ fun ExploreScreen(
                             searchOpen = !searchOpen
                             if (!searchOpen) searchQuery = ""
                         },
-                        onSearchQuery = { searchQuery = it }
+                        onSearchQuery = { searchQuery = it },
+                        counts = ExploreTab.entries.associateWith { tab ->
+                            filterForExploreTab(
+                                items = if (tab == ExploreTab.ABGESCHLOSSEN) (allResources + state.savedResources).distinctBy { it.url } else allResources,
+                                tab = tab,
+                                format = { it.format },
+                                isCompleted = { it.url in completedUrls }
+                            ).size
+                        },
+                        selected = selectedTab,
+                        onSelectRoom = { selectedTab = it }
                     )
                     // 6 Dec 2026 (worker 3, rc-3 critique): the filter row touched the title band's
                     // edge; one 12dp breath under the band.

@@ -569,6 +569,12 @@ def walk_resource_open(prefix):
     shot(prefix + '_res_feed')
     no_placeholders(prefix + ' entdecken feed', xml)
     cands = clickables(xml, ymin=520, min_h=200)
+    # 12 Dec 2026 (editorial cover): Entdecken opens on a tall photo cover with the room index, so
+    # the first card can sit below the fold. Swipe once when no full-width card is on screen yet.
+    if not [c for c in cands if 480 <= c[0] <= 600 and c[2] >= 400]:
+        sh('adb shell input swipe 540 1900 540 700 400', 20); time.sleep(3)
+        xml = dump(prefix + '_res_feed_s')
+        cands = clickables(xml, ymin=520, min_h=200)
     if not cands:
         notes.append(prefix + ': no content card found on Entdecken'); back_to_dock(); return
     # 7 Dec 2026, Instinct: the feed now opens with a themed-world tile row (narrow tiles
