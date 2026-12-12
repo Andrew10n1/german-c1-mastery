@@ -58,3 +58,30 @@ class PodloveTranscriptFeedTest {
         assertNull(episodes[0].transcriptUrl)
     }
 }
+
+class TolerantVttTest {
+    @Test fun badCueIsSkippedNotFatal() {
+        val parsed = com.example.audio.PodcastTranscriptRepository.parse("""
+            WEBVTT
+
+            1
+            00:00:01.000 --> 00:00:03.000
+            <v Tim Pritlove>Ja, hallo und herzlich willkommen zur Freak Show.
+
+            2
+            00:00:03.000 --> 00:00:03.000
+            leer
+
+            3
+            00:00:04.000 --> kaputt
+            kaputt
+
+            4
+            00:00:05.000 --> 00:00:07.500
+            <v Linus>Na, das wird ja wieder was heute.
+        """.trimIndent(), "text/vtt", "https://example.org/fs.vtt")
+        assertEquals(2, parsed.cues.size)
+        assertEquals("Ja, hallo und herzlich willkommen zur Freak Show.", parsed.cues[0].text)
+        assertEquals(7500L, parsed.cues[1].endMs)
+    }
+}
