@@ -105,7 +105,7 @@ fun SonareWelcomeScreen(
         // Restrained violet bloom behind the wordmark: one soft light, no rings.
         Box(Modifier.fillMaxSize().sonareGlow(color = PaletteB.AccentViolet, alpha = 0.34f, centerX = 0.28f, centerY = 0.52f, radiusFraction = 0.62f))
         // Premium pass (12 Dec 2026): the first screen breathes - the living aurora drifts over the photo.
-        com.example.ui.ds.SonareAurora(modifier = Modifier.fillMaxSize(), weightTop = 0.62f, intensity = 0.75f)
+        com.example.ui.ds.SonareAurora(modifier = Modifier.fillMaxSize(), weightTop = 0.55f, intensity = 0.5f)
         BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
             val viewport = maxHeight
             Column(
