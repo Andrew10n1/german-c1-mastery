@@ -68,3 +68,12 @@ Looked at and not added: Spatzemitsoos (one episode from 2020), SWR Aktuell BW (
 - Everyday-speech feeds (12 Dec, Andrew's weak spot is fast informal speech), all `umgangssprachlich`: Mord auf Ex
   (3 of the 5 newest items carry VTT + JSON), Hotel Matze (some items), Baywatch Berlin (no transcript, audio only).
   DLF Nova feeds could not be read by the fetcher (site blocked), so their `transcriptInFeed` stays null.
+
+## Slice 4: dozens of everyday-speech feeds (same branch)
+Andrew asked for "way more" informal podcasts. Feed URLs from the iTunes lookup API (ids from the Apple comedy and
+sports charts), 38 feeds added: comedy/talk (Gemischtes Hack, Mit den Waffeln einer Frau, Das Podcast UFO, DRINNIES,
+Friendly Fire, Kalk & Welk, Bratwurst und Baklava, ...) and football talk (Phrasenmäher, Reif ist live, Copa TS,
+Einfach mal Luppen, VfB STR, Zeigler & Köster, ...). Podigee feeds were checked for `<podcast:transcript>`; the
+others keep `transcriptInFeed: null` (the app decides per episode). 15 informal feeds now carry transcripts.
+Where no publisher site was verified, `websiteUrl` is the Apple Podcasts page. The Live section shows the first
+6 feeds and a toggle "Alle N Sendungen zeigen", so the list above the catalogue stays short (rc_walk scrolls past it).

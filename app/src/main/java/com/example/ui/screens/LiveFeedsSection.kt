@@ -63,6 +63,11 @@ internal const val LIVE_FEEDS_TITLE = "Neue Folgen aus den Feeds"
 internal const val LIVE_TRANSCRIPT_CHIP = "Transkript vom Anbieter"
 internal const val LIVE_NO_TRANSCRIPT_CHIP = "Ohne Transkript"
 internal const val LIVE_SWABIAN_CHIP = "Schwäbisch"
+/** Feed cards shown before "Alle … Sendungen zeigen". */
+internal const val LIVE_FEEDS_COLLAPSED = 6
+
+internal fun liveFeedsToggleLabel(total: Int, expanded: Boolean): String =
+    if (expanded) "Weniger Sendungen zeigen" else "Alle $total Sendungen zeigen"
 
 /**
  * Chips on a feed card: the register, "Schwäbisch" for real dialect, the region for other regional feeds, and the

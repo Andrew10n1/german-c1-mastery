@@ -10,6 +10,8 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.hasTestTag
 import com.example.SonareRobolectricTestRunner
 import com.example.audio.LiveFeed
 import com.example.audio.PodcastCatalogueLoader
@@ -92,6 +94,19 @@ class PodcastsLiveFeedsTest {
     @Test fun fixtureCatalogueWithoutLiveFeedsKeepsTheListUnchanged() {
         show(Result.success(emptyList()), feeds = null)
         compose.onAllNodesWithTag("live_feeds_head").assertCountEquals(0)
+    }
+
+    @Test fun longFeedListCollapsesBehindAToggle() {
+        val many = (1..9).map { feed.copy(id = "f$it", title = "Sendung $it", feedUrl = "https://example.org/$it") }
+        show(Result.success(emptyList()), feeds = many)
+        compose.onNodeWithTag("podcasts_list").performScrollToNode(hasTestTag("live_feeds_toggle"))
+        compose.onNodeWithText("Alle 9 Sendungen zeigen", useUnmergedTree = true).assertExists()
+        compose.onAllNodesWithTag("live_feed_f7").assertCountEquals(0)
+        compose.onNodeWithTag("live_feeds_toggle").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("podcasts_list").performScrollToNode(hasTestTag("live_feed_f9"))
+        compose.onNodeWithTag("live_feed_f9").assertExists()
+        assertEquals("Alle 9 Sendungen zeigen", liveFeedsToggleLabel(9, false))
     }
 
     @Test fun chipHelpers() {
