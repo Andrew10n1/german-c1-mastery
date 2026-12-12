@@ -1,6 +1,7 @@
 {
-  "run": 49,
+  "run": 50,
   "tests": [
-    "com.example.ui.screens.SpeakHomeHubShotTest"
+    "com.example.ui.screens.HeuteFortschrittPreviewShotTest",
+    "com.example.ui.screens.FortschrittTallShotTest"
   ]
 }

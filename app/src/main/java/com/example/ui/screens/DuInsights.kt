@@ -94,7 +94,7 @@ fun StreakCalendarCard(
     }
     val days = remember(counts, todayEpochDay, streakDays) {
         heuteWeek(
-            epochDays = rollingWeekEpochDays(todayEpochDay),
+            epochDays = calendarWeekEpochDays(todayEpochDay),
             today = todayEpochDay,
             activeEpochDays = counts.keys,
             streakDays = streakDays,
@@ -108,7 +108,7 @@ fun StreakCalendarCard(
     InsightSection("Dein Rhythmus") {
       Column(verticalArrangement = Arrangement.spacedBy(SonareSpace.md), modifier = Modifier.padding(top = SonareSpace.xs)) {
         Text(
-            text = "$activeCount von 7 Tagen aktiv" +
+            text = "$activeCount ${if (activeCount == 1) "Tag" else "Tage"} aktiv diese Woche" +
                 if (streakDays > 0) " · ${if (streakDays == 1) "1 Tag" else "$streakDays Tage"} in Folge" else "",
             style = SonareType.uiHeading,
             color = SonareColor.TextPrimary
