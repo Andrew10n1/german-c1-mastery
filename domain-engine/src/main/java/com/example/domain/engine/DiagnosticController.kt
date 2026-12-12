@@ -1127,7 +1127,7 @@ class DiagnosticController(
             // 12 Dec 2026: the learner's stated focus (speaking + fast informal listening) leads until measured at target.
             skillGapBonuses = LearnerFocus.merge(
                 SkillGapPlanner.bonuses(skillEvidence, now, focusAbilities),
-                LearnerFocus.bonuses(fluencyFocus, todayEpochDay)
+                LearnerFocus.merge(LearnerFocus.bonuses(fluencyFocus, todayEpochDay), LearnerPriors.bonuses(focusAbilities))
             ),
             fluencyFocus = fluencyFocus,
             authenticLessonBeats = projectAuthenticLesson(
