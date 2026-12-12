@@ -522,7 +522,7 @@ def walk_session_start(prefix):
     xml = dump(prefix + '_sess_heute')
     shot(prefix + '_sess_heute')
     no_placeholders(prefix + ' heute', xml)
-    if tap(xml, ['Jetzt eintauchen'], ymin=300):
+    if tap(xml, ['Jetzt eintauchen', 'Sitzung fortsetzen'], ymin=300):
         L(prefix + ': session CTA "Jetzt eintauchen" tapped')
     elif tap(xml, ['weiter üben', 'Geschichte entdecken'], ymin=300):
         notes.append(prefix + ': fresh install Heute CTA is not a session start (no session lead)')

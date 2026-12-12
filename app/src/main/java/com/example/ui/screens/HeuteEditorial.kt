@@ -447,26 +447,22 @@ internal fun HeuteDurationChip(minutes: Int, onClick: () -> Unit, modifier: Modi
             .editorialPress(onClick = onClick, onClickLabel = "Dauer wählen")
             .semantics { contentDescription = "Dauer wählen, aktuell ${heuteMinuten(minutes)}" }
             .testTag("heute_duration_chip"),
-        contentAlignment = Alignment.CenterStart
+        contentAlignment = Alignment.Center
     ) {
         Row(
-            modifier = Modifier
-                .clip(RoundedCornerShape(20.dp))
-                .background(PaletteB.BgBase.copy(alpha = 0.55f))
-                .border(1.dp, Color.White.copy(alpha = 0.16f), RoundedCornerShape(20.dp))
-                .padding(start = 14.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
                 text = "Dauer: $minutes Min",
                 style = DaylightLabel.copy(letterSpacing = 0.2.sp, fontSize = 13.sp),
-                color = PaletteB.TextPrimary,
+                color = PaletteB.TextPrimary.copy(alpha = 0.7f),
                 maxLines = 1
             )
             Icon(
                 imageVector = Icons.Rounded.ExpandMore,
                 contentDescription = null,
-                tint = PaletteB.AccentVioletLight,
+                tint = PaletteB.TextPrimary.copy(alpha = 0.7f),
                 modifier = Modifier.size(20.dp)
             )
         }
@@ -520,40 +516,47 @@ internal fun HeuteDurationSheet(
     }
 }
 
-/** Resume row, first thing above the start button when a session was interrupted (spec 6.2). */
+/**
+ * Resume row: THE primary action when a session was interrupted (spec 6.2; 12 Dec 2026). Filled violet like the
+ * primary button, with what is being resumed ([subtitle]); starting over is a quiet text action beside it.
+ */
 @Composable
-internal fun HeuteResumeRow(onResume: () -> Unit, modifier: Modifier = Modifier) {
+internal fun HeuteResumeRow(onResume: () -> Unit, modifier: Modifier = Modifier, subtitle: String? = null) {
     val shape = RoundedCornerShape(12.dp)
     Row(
         modifier = modifier
             .fillMaxWidth()
             .editorialPress(onClick = onResume, onClickLabel = "Sitzung fortsetzen")
             .clip(shape)
-            .background(PaletteB.BgBase.copy(alpha = 0.78f))
-            .border(1.dp, Color.White.copy(alpha = 0.16f), shape)
-            .heightIn(min = 56.dp)
-            .padding(horizontal = 14.dp, vertical = 8.dp)
+            .background(com.example.ui.ds.SonareColor.Accent)
+            .heightIn(min = 60.dp)
+            .padding(horizontal = 16.dp, vertical = 10.dp)
             .testTag("resume_session_btn"),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
             imageVector = Icons.Rounded.PlayArrow,
             contentDescription = null,
-            tint = PaletteB.AccentVioletLight,
-            modifier = Modifier.size(24.dp)
+            tint = com.example.ui.ds.SonareColor.OnAccent,
+            modifier = Modifier.size(26.dp)
         )
         Spacer(Modifier.width(12.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = "Unterbrochene Sitzung fortsetzen",
-                style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 15.sp, lineHeight = 20.sp),
-                color = PaletteB.TextPrimary
+                text = "Sitzung fortsetzen",
+                style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 16.sp, lineHeight = 22.sp, fontWeight = FontWeight.SemiBold),
+                color = com.example.ui.ds.SonareColor.OnAccent,
+                maxLines = 1
             )
-            Text(
-                text = "Dort weitermachen, wo du aufgehört hast.",
-                style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal),
-                color = PaletteB.TextPrimary.copy(alpha = 0.72f)
-            )
+            if (subtitle != null) {
+                Text(
+                    text = subtitle,
+                    style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal),
+                    color = com.example.ui.ds.SonareColor.OnAccent.copy(alpha = 0.78f),
+                    maxLines = 1,
+                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+                )
+            }
         }
     }
 }

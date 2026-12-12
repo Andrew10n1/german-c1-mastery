@@ -103,6 +103,8 @@ internal fun HeuteCover(
     onChooseDuration: () -> Unit = {},
     resumeAvailable: Boolean = false,
     onResume: () -> Unit = {},
+    // Label of the quiet "start over" action shown beside a resume; null = no resume layout.
+    startFreshLabel: String? = null,
     modifier: Modifier = Modifier
 ) {
     val ivory = DaylightColors.Ivory
@@ -333,105 +335,95 @@ internal fun HeuteCover(
                     store.edit { it[com.example.data.settings.SessionProgressPrefs.GOAL_HAPTIC_EPOCH_DAY] = today }
                 }
             }
-            val caption = minutesLine ?: heuteGoalCaption(minutesToday, goalMinutes)
-            if (goalMinutes > 0 || streakLine != null || caption != null || weekDays.isNotEmpty()) {
-                Row(
-                    modifier = Modifier.fillMaxWidth().padding(bottom = 14.dp).editorialEnter(0),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(14.dp)
-                ) {
-                    if (goalMinutes > 0) {
-                        HeuteGoalRing(minutesToday = minutesToday, goalMinutes = goalMinutes)
-                    }
-                    Column(
-                        modifier = Modifier.weight(1f),
-                        verticalArrangement = Arrangement.spacedBy(7.dp)
-                    ) {
-                        if (caption != null) {
-                            Text(
-                                text = caption,
-                                style = DaylightLabel.copy(letterSpacing = 0.4.sp),
-                                color = if (goalReached) com.example.ui.ds.PaletteB.AchievementGold else ivory.copy(alpha = 0.9f),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                                modifier = Modifier.testTag("heute_minutes_line")
-                            )
-                        }
-                        if (streakLine != null) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                modifier = Modifier.testTag("heute_streak_row")
-                            ) {
-                                Box(Modifier.size(8.dp).clip(CircleShape).background(com.example.ui.ds.PaletteB.AchievementGold))
-                                Text(
-                                    text = streakLine,
-                                    style = DaylightLabel.copy(letterSpacing = 0.4.sp),
-                                    color = com.example.ui.ds.PaletteB.AchievementGold,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
-                            }
-                        }
-                    }
+            // Reading order (12 Dec 2026): masthead, then ONE calm plan line (ring + step + the day's word and
+            // topic), then the action. Minutes live in the ring only; the streak lives with the week dots in the
+            // path card below. Nothing on the cover states the same fact twice.
+            val stageLine = phrase?.german ?: standfirst
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(bottom = 18.dp).editorialEnter(0),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+                if (goalMinutes > 0) {
+                    HeuteGoalRing(
+                        minutesToday = minutesToday,
+                        goalMinutes = goalMinutes,
+                        ringSize = if (compact) 64.dp else 72.dp
+                    )
                 }
-            }
-            Text(
-                text = headline,
-                style = daylightSerif(17.sp, italic = true),
-                color = ivory,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.editorialEnter(1)
-            )
-            Spacer(Modifier.height(14.dp))
-            Column(modifier = Modifier.fillMaxWidth().editorialEnter(2)) {
-                // Declutter (11 Dec 2026): the four-segment bar is dropped here; the "Dein Weg heute" card below
-                // is the one progress bar on the screen. The step line stays as the single "what's next" label.
-                Text(
-                    text = stepLabel.uppercase(),
-                    style = DaylightLabel,
-                    color = ivory.copy(alpha = 0.95f),
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
-                )
-                Spacer(Modifier.height(8.dp))
-                // 6 Dec 2026 (worker 3, item 5): with no phrase or standfirst the cover used to
-                // print the headline a second time as the stage line. The empty cover is the
-                // headline itself (above) plus the one action (below), never a duplicate.
-                val stageLine = phrase?.german ?: standfirst
-                if (stageLine != null) {
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
                     Text(
-                        text = stageLine,
-                        style = daylightSerif(if (compact) 24.sp else 28.sp, lineHeightEm = 1.1f),
-                        color = ivory,
-                        maxLines = if (compact) 2 else 3,
+                        text = stepLabel.uppercase(),
+                        style = DaylightLabel,
+                        color = if (goalReached) com.example.ui.ds.PaletteB.AchievementGold
+                        else com.example.ui.ds.PaletteB.AccentVioletLight,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    // 6 Dec 2026 (worker 3, item 5): with no phrase or standfirst the cover never prints the
+                    // headline twice; the topic below is then the only line.
+                    if (stageLine != null) {
+                        Text(
+                            text = stageLine,
+                            style = daylightSerif(if (compact) 24.sp else 28.sp, lineHeightEm = 1.1f),
+                            color = ivory,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                    Text(
+                        text = headline,
+                        style = daylightSerif(15.sp, italic = true),
+                        color = ivory.copy(alpha = 0.72f),
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis
                     )
                 }
-                Spacer(Modifier.height(12.dp))
             }
-            // Resume first (spec 6.2): an interrupted session sits right above the start button.
-            if (resumeAvailable) {
-                HeuteResumeRow(onResume = onResume, modifier = Modifier.editorialEnter(3))
-                Spacer(Modifier.height(8.dp))
-            }
-            // 320dp (3 Dec 2026, Instinct, lane I): the label stays on one line
-            // (RealContentNarrowShotTest.homeFreshNarrowCtaLabelFits); the duration trigger therefore sits
-            // under the button, not beside it. PaletteB tokens only.
-            com.example.ui.ds.AppButton(
-                text = actionLabel,
-                onClick = onAction,
-                trailingIcon = Icons.AutoMirrored.Rounded.ArrowForward,
-                tag = "start_session_btn",
-                modifier = Modifier.editorialEnter(4)
-            )
-            if (durationMinutes != null) {
-                HeuteDurationChip(
-                    minutes = durationMinutes,
-                    onClick = onChooseDuration,
-                    modifier = Modifier.editorialEnter(5)
+            if (resumeAvailable && startFreshLabel != null) {
+                // Resume is THE primary action and says what is resumed; starting over is a quiet text action.
+                HeuteResumeRow(
+                    onResume = onResume,
+                    subtitle = listOfNotNull(headline.takeIf { it.isNotBlank() }, nextSkill?.labelDe).joinToString(" · ")
+                        .takeIf { it.isNotBlank() },
+                    modifier = Modifier.editorialEnter(1)
                 )
+                Row(
+                    modifier = Modifier.fillMaxWidth().editorialEnter(2),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    com.example.ui.ds.AppButton(
+                        text = startFreshLabel,
+                        onClick = onAction,
+                        style = com.example.ui.ds.AppButtonStyle.Tertiary,
+                        onPhoto = true,
+                        fullWidth = false,
+                        tag = "start_session_btn"
+                    )
+                    if (durationMinutes != null) {
+                        HeuteDurationChip(minutes = durationMinutes, onClick = onChooseDuration)
+                    }
+                }
+            } else {
+                // 320dp (3 Dec 2026, lane I): the label stays on one line (RealContentNarrowShotTest).
+                com.example.ui.ds.AppButton(
+                    text = actionLabel,
+                    onClick = onAction,
+                    trailingIcon = Icons.AutoMirrored.Rounded.ArrowForward,
+                    tag = "start_session_btn",
+                    modifier = Modifier.editorialEnter(1)
+                )
+                if (durationMinutes != null) {
+                    HeuteDurationChip(
+                        minutes = durationMinutes,
+                        onClick = onChooseDuration,
+                        modifier = Modifier.align(Alignment.CenterHorizontally).editorialEnter(2)
+                    )
+                }
             }
         }
         DaylightGrain(modifier = Modifier.matchParentSize())

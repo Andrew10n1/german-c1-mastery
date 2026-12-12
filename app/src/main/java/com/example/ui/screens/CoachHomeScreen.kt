@@ -222,6 +222,7 @@ fun CoachHomeScreen(
             onChooseDuration = { durationSheetOpen = true },
             resumeAvailable = resumeAvailable,
             onResume = onResumeSession,
+            startFreshLabel = if (stageLead != null) "Neu starten" else null,
             dateline = dateline,
             headline = stageLead?.title?.takeIf { it.isNotBlank() }
                 ?: directive.headline.takeIf { it.isNotBlank() }
@@ -269,18 +270,20 @@ fun CoachHomeScreen(
         }
         // The one daily path (8 Dec 2026): what today is, how far along, the honest streak, the length choice.
         heutePath(queue, completedBeatIds)?.let { path ->
-            // Week rhythm moved here from the cover (11 Dec 2026): it reads with the day's path, not the masthead.
-            com.example.ui.screens.HeuteWeekStrip(
-                days = weekDays,
-                modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp).testTag("heute_week_strip_path")
-            )
             HeutePathCard(
                 path = path,
                 streakLine = com.example.domain.engine.StreakPolicy.lineDe(streakStatus),
                 streakRules = com.example.domain.engine.StreakPolicy.rulesDe,
                 length = sessionLength,
                 lengthNote = sessionLengthNote,
-                onSelectLength = onSelectSessionLength
+                onSelectLength = onSelectSessionLength,
+                // Week rhythm reads with the day's path and its streak line, not the masthead (12 Dec 2026).
+                weekContent = {
+                    com.example.ui.screens.HeuteWeekStrip(
+                        days = weekDays,
+                        modifier = Modifier.fillMaxWidth().testTag("heute_week_strip_path")
+                    )
+                }
             )
         }
         // The route: the lead now lives on the stage above, so this list is

@@ -16,6 +16,15 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material3.Icon
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.border
 import androidx.compose.material3.MaterialTheme
@@ -106,7 +115,9 @@ internal fun HeutePathCard(
     length: SessionLength,
     lengthNote: String?,
     onSelectLength: (SessionLength) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    // The week dots, placed directly above the streak line they illustrate (12 Dec 2026).
+    weekContent: (@Composable () -> Unit)? = null
 ) {
     val palette = LocalVibePalette.current
     var showStreakRules by rememberSaveable { mutableStateOf(false) }
@@ -117,28 +128,21 @@ internal fun HeutePathCard(
     ) {
         HorizontalDivider(color = palette.textSecondary.copy(alpha = 0.18f))
         SbeKicker("Dein Weg heute")
-        SbeTitle(path.headline.substringAfter(": ").substringBefore(", ca. "),
-            size = 30.sp, modifier = Modifier.testTag("heute_path_headline"))
-        // One segment per beat: done = violet, the next one = white, the rest = glass.
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(5.dp),
+        // Say what comes next in plain words; the rail below carries every step, so the kinds are not repeated.
+        val next = path.steps.firstOrNull { it.state == PathStepState.NEXT }
+        SbeTitle(
+            if (path.allDone) "Heute geschafft" else "Als Nächstes: ${next?.label ?: "weiter"}",
+            size = 26.sp, modifier = Modifier.testTag("heute_path_headline")
+        )
+        // A rail, not a bar: one node per step, joined by a hairline; done = filled violet tick, now = open ring
+        // with a violet core, later = faint outline. Labels sit under their node.
+        HeutePathRail(
+            steps = path.steps,
             modifier = Modifier
                 .fillMaxWidth()
                 .semantics { contentDescription = path.progressLine }
                 .testTag("heute_path_steps")
-        ) {
-            path.steps.forEach { step ->
-                Box(
-                    Modifier.weight(1f).height(6.dp).clip(RoundedCornerShape(3.dp)).background(
-                        when (step.state) {
-                            PathStepState.DONE -> PaletteB.AccentVioletLight
-                            PathStepState.NEXT -> Color.White
-                            PathStepState.OPEN -> Color.White.copy(alpha = 0.16f)
-                        }
-                    )
-                )
-            }
-        }
+        )
         Text(
             text = if (path.allDone) path.progressLine else "${path.progressLine} · ca. ${path.remainingMinutes} Min",
             style = MaterialTheme.typography.labelMedium,
@@ -155,24 +159,103 @@ internal fun HeutePathCard(
                 modifier = Modifier.testTag("heute_length_note")
             )
         }
-        // Plain text row, not a boxed button: the streak explanation is secondary to the path (design: no nested boxes).
-        Text(
-            text = if (showStreakRules) "Serienregeln ausblenden" else (streakLine ?: "So zählt deine Serie"),
-            style = MaterialTheme.typography.labelLarge,
-            color = palette.accentFor(DsMood.PRIMARY),
+        if (weekContent != null) {
+            Spacer(Modifier.height(4.dp))
+            weekContent()
+        }
+        // The one place the streak is stated (gold = semantic highlight). Tap explains the rules.
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
             modifier = Modifier
                 .fillMaxWidth()
                 .heightIn(min = 48.dp)
                 .clickable(role = Role.Button) { showStreakRules = !showStreakRules }
-                .padding(vertical = 12.dp)
                 .testTag("heute_path_streak")
-        )
+        ) {
+            if (streakLine != null && !showStreakRules) {
+                Box(Modifier.size(8.dp).clip(CircleShape).background(PaletteB.AchievementGold))
+            }
+            Text(
+                text = if (showStreakRules) "Serienregeln ausblenden" else (streakLine ?: "So zählt deine Serie"),
+                style = MaterialTheme.typography.labelLarge,
+                color = if (streakLine != null && !showStreakRules) PaletteB.AchievementGold else palette.accentFor(DsMood.PRIMARY)
+            )
+        }
         if (showStreakRules) Text(
             text = streakRules,
             style = MaterialTheme.typography.bodySmall,
             color = palette.textSecondary,
             modifier = Modifier.testTag("heute_path_streak_rules")
         )
+    }
+}
+
+/** Step rail: nodes joined by a line; the line is violet up to the current node. */
+@Composable
+private fun HeutePathRail(steps: List<HeutePathStep>, modifier: Modifier = Modifier) {
+    val node = 22.dp
+    Row(modifier = modifier) {
+        steps.forEachIndexed { i, step ->
+            Column(
+                modifier = Modifier.weight(1f),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Box(Modifier.fillMaxWidth().height(node), contentAlignment = Alignment.Center) {
+                    val left = i > 0
+                    val right = i < steps.lastIndex
+                    Row(Modifier.fillMaxWidth().align(Alignment.Center)) {
+                        Box(
+                            Modifier.weight(1f).height(2.dp).background(
+                                if (!left) Color.Transparent
+                                else if (step.state == PathStepState.OPEN) Color.White.copy(alpha = 0.12f)
+                                else PaletteB.AccentVioletLight.copy(alpha = 0.7f)
+                            )
+                        )
+                        Box(Modifier.width(node))
+                        Box(
+                            Modifier.weight(1f).height(2.dp).background(
+                                if (!right) Color.Transparent
+                                else if (step.state == PathStepState.DONE) PaletteB.AccentVioletLight.copy(alpha = 0.7f)
+                                else Color.White.copy(alpha = 0.12f)
+                            )
+                        )
+                    }
+                    when (step.state) {
+                        PathStepState.DONE -> Box(
+                            Modifier.size(node).clip(CircleShape).background(PaletteB.AccentVioletLight),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(Icons.Rounded.Check, contentDescription = null, tint = PaletteB.BgBase, modifier = Modifier.size(14.dp))
+                        }
+                        PathStepState.NEXT -> Box(
+                            Modifier.size(node).clip(CircleShape).background(PaletteB.BgBase)
+                                .border(2.dp, PaletteB.AccentVioletLight, CircleShape),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Box(Modifier.size(8.dp).clip(CircleShape).background(PaletteB.AccentVioletLight))
+                        }
+                        PathStepState.OPEN -> Box(
+                            Modifier.size(node).clip(CircleShape).background(PaletteB.BgBase)
+                                .border(1.5.dp, Color.White.copy(alpha = 0.22f), CircleShape)
+                        )
+                    }
+                }
+                Text(
+                    text = step.label,
+                    style = MaterialTheme.typography.labelMedium,
+                    color = when (step.state) {
+                        PathStepState.NEXT -> PaletteB.TextPrimary
+                        PathStepState.DONE -> PaletteB.TextPrimary.copy(alpha = 0.8f)
+                        PathStepState.OPEN -> PaletteB.TextPrimary.copy(alpha = 0.5f)
+                    },
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    textAlign = TextAlign.Center
+                )
+            }
+        }
     }
 }
 
