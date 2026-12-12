@@ -1,6 +1,10 @@
 {
   "run": 45,
   "tests": [
-    "com.example.ui.screens.WritingPlannerShotTest"
+    "com.example.ui.screens.VideoNativeFramePhoneTest",
+    "com.example.ui.screens.VideoTranscriptLoadingPhoneTest",
+    "com.example.ui.screens.VideoTranscriptErrorPhoneTest",
+    "com.example.ui.screens.VideoTranscriptServedPhoneTest",
+    "com.example.ui.screens.ExploreTabsShotTest"
   ]
 }
