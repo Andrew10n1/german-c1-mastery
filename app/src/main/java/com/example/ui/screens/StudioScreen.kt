@@ -244,12 +244,13 @@ fun StudioScreen(
         ) {
             Box(modifier = Modifier.fillMaxWidth()) {
                 // The wash scrolls away with the header: atmosphere, not chrome.
+                // Premium transformation: the living aurora instead of a static wash (same 360 dp band).
                 Box(
-                    modifier = Modifier.fillMaxWidth().height(360.dp)
+                    modifier = Modifier.fillMaxWidth().height(420.dp)
                         .background(Brush.verticalGradient(0f to com.example.ui.ds.SonareColor.Top, 1f to SbeColors.Canvas))
-                        // Radius 0.4 keeps the glow fully faded inside the box, so no hard edge on wide screens.
-                        .sonareGlow(color = com.example.ui.ds.SonareColor.AccentDeep, alpha = 0.40f, centerX = 0.15f, centerY = 0f, radiusFraction = 0.4f)
-                )
+                ) {
+                    com.example.ui.ds.SonareAurora(weightTop = 0.75f, intensity = 0.9f)
+                }
                 Column(
                     modifier = Modifier
                         .align(Alignment.TopCenter)
