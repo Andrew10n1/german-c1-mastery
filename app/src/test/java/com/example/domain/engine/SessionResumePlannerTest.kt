@@ -184,4 +184,54 @@ class SessionResumePlannerTest {
         val plan = SessionResumePlanner.plan(stored, queue, today)
         assertEquals(setOf("b1"), plan.skippedBeatIds)
     }
+
+    // ---- 12 Dec 2026: progress is saved separately for Kurz, Standard and Lang ----
+
+    private val quickQueue = listOf(beat("q1"), beat("q2"))
+
+    @Test
+    fun `switching length does not overwrite another length's progress`() {
+        var all = emptyMap<SessionLength, SessionResumePlanner.StoredProgress>()
+        all = SessionResumePlanner.record(all, SessionLength.STANDARD, queue, "b1", skipped = false, todayEpochDay = today)
+        all = SessionResumePlanner.record(all, SessionLength.STANDARD, queue, "b2", skipped = false, todayEpochDay = today)
+        // The learner switches to Kurz (different steps) and finishes one.
+        all = SessionResumePlanner.record(all, SessionLength.QUICK, quickQueue, "q1", skipped = false, todayEpochDay = today)
+
+        val standard = SessionResumePlanner.plan(SessionResumePlanner.forLength(all, SessionLength.STANDARD), queue, today)
+        assertEquals(setOf("b1", "b2"), standard.completedBeatIds)
+        assertEquals("resumes at the next unfinished step", 2, standard.pinnedBeatIndex)
+
+        val quick = SessionResumePlanner.plan(SessionResumePlanner.forLength(all, SessionLength.QUICK), quickQueue, today)
+        assertEquals(setOf("q1"), quick.completedBeatIds)
+        assertEquals(1, quick.pinnedBeatIndex)
+    }
+
+    @Test
+    fun `a length with no progress starts fresh`() {
+        val all = SessionResumePlanner.record(emptyMap(), SessionLength.STANDARD, queue, "b1", skipped = false, todayEpochDay = today)
+        val long = SessionResumePlanner.plan(SessionResumePlanner.forLength(all, SessionLength.LONG), queue, today)
+        assertEquals(emptySet<String>(), long.completedBeatIds)
+        assertEquals(0, long.pinnedBeatIndex)
+    }
+
+    @Test
+    fun `record ignores a beat that is not in the queue`() {
+        val all = SessionResumePlanner.record(emptyMap(), SessionLength.QUICK, quickQueue, "nope", skipped = false, todayEpochDay = today)
+        assertTrue(all.isEmpty())
+    }
+
+    @Test
+    fun `skip never overwrites a completed beat`() {
+        var all = SessionResumePlanner.record(emptyMap(), SessionLength.QUICK, quickQueue, "q1", skipped = false, todayEpochDay = today)
+        all = SessionResumePlanner.record(all, SessionLength.QUICK, quickQueue, "q1", skipped = true, todayEpochDay = today)
+        assertEquals(setOf("q1"), SessionResumePlanner.forLength(all, SessionLength.QUICK).completedBeatIds)
+        assertEquals(emptySet<String>(), SessionResumePlanner.forLength(all, SessionLength.QUICK).skippedBeatIds)
+    }
+
+    @Test
+    fun `standard keeps the legacy unsuffixed storage keys`() {
+        assertEquals("", SessionResumePlanner.storageSuffix(SessionLength.STANDARD))
+        assertEquals("_quick", SessionResumePlanner.storageSuffix(SessionLength.QUICK))
+        assertEquals("_long", SessionResumePlanner.storageSuffix(SessionLength.LONG))
+    }
 }

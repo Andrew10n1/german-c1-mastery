@@ -143,9 +143,15 @@ object OnboardingPrefs {
 }
 
 object SessionProgressPrefs {
+    // Keys without a suffix belong to the Standard length (they predate per-length progress, 12 Dec 2026).
+    // Kurz and Lang use the same names with "_quick" / "_long" (see SessionResumePlanner.storageSuffix).
     val EPOCH_DAY = longPreferencesKey("epoch_day")
     val QUEUE_SIGNATURE = stringPreferencesKey("queue_signature")
     val COMPLETED_BEAT_IDS = stringSetPreferencesKey("completed_beat_ids")
+    fun epochDay(suffix: String) = longPreferencesKey("epoch_day$suffix")
+    fun queueSignature(suffix: String) = stringPreferencesKey("queue_signature$suffix")
+    fun completedBeatIds(suffix: String) = stringSetPreferencesKey("completed_beat_ids$suffix")
+    fun skippedBeatIds(suffix: String) = stringSetPreferencesKey("skipped_beat_ids$suffix")
     /** Navigation-only skipped beat IDs. Skips never grant learning evidence. */
     val SKIPPED_BEAT_IDS = stringSetPreferencesKey("skipped_beat_ids")
     /** Widget-facing: "completed/total" beats of today's session, e.g. "3/7". */

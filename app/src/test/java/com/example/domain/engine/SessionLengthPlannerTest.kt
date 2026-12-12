@@ -149,7 +149,7 @@ class SessionLengthPlannerTest {
         SessionLength.entries.forEach { assertEquals(it, SessionLength.fromId(it.id)) }
         assertEquals(SessionLength.STANDARD, SessionLength.fromId("nonsense"))
         assertEquals(SessionLength.STANDARD, SessionLength.fromId(null))
-        assertEquals("5 Min", SessionLength.QUICK.labelDe)
+        assertEquals("Kurz", SessionLength.QUICK.labelDe)
     }
 
     @Test
@@ -167,5 +167,13 @@ class SessionLengthPlannerTest {
         assertEquals(25, SessionLengthPlanner.seedDuration(options, goalMinutes = 25, fallbackMinutes = 19))
         assertEquals(15, SessionLengthPlanner.seedDuration(options, goalMinutes = 20, fallbackMinutes = 60))
         assertEquals(45, SessionLengthPlanner.seedDuration(options, goalMinutes = 0, fallbackMinutes = 45))
+    }
+
+    @Test
+    fun `labels show the real estimate not a promised length`() {
+        assertEquals("Kurz · ca. 7 Min", SessionLength.QUICK.labelWithEstimate(7))
+        assertEquals("Standard · ca. 25 Min", SessionLength.STANDARD.labelWithEstimate(25))
+        assertEquals("Kurz", SessionLength.QUICK.labelWithEstimate(null))
+        assertEquals("Lang", SessionLength.LONG.labelWithEstimate(0))
     }
 }

@@ -2,9 +2,17 @@ package com.example.domain.engine
 
 /** The learner's choice before starting today's session (8 Dec 2026). */
 enum class SessionLength(val id: String, val labelDe: String) {
-    QUICK("quick", "5 Min"),
+    QUICK("quick", "Kurz"),
     STANDARD("standard", "Standard"),
     LONG("long", "Lang");
+
+    /**
+     * Label with the real estimate, e.g. "Kurz · ca. 7 Min" (owner decision 12 Dec 2026: the old "5 Min" promised a
+     * length the plan did not keep, and useful reviews are not cut to reach it). Standard and Lang show their own
+     * estimate the same way; a missing or zero estimate shows the bare label.
+     */
+    fun labelWithEstimate(estimatedMinutes: Int?): String =
+        if (estimatedMinutes == null || estimatedMinutes <= 0) labelDe else "$labelDe · ca. $estimatedMinutes Min"
 
     companion object {
         fun fromId(id: String?): SessionLength = entries.firstOrNull { it.id == id } ?: STANDARD
@@ -22,7 +30,7 @@ data class SessionLengthPlan(
 )
 
 /**
- * Trims or extends the optimizer's own daily queue for "5 Min" / "Standard" / "Lang". It never creates a beat and
+ * Trims or extends the optimizer's own daily queue for "Kurz" / "Standard" / "Lang". It never creates a beat and
  * never adds a beat type: every beat it returns is one the optimizer produced (queue or availableBeats), so content
  * rules (provenance, ContentGate) were already applied. Pure; no clock, no storage.
  *
@@ -59,7 +67,7 @@ object SessionLengthPlanner {
         }
     }
 
-    /** Heute's "Dauer" chip is the daily goal and applies only to STANDARD; 5 Min / Lang must not rewrite it. */
+    /** Heute's "Dauer" chip is the daily goal and applies only to STANDARD; Kurz / Lang must not rewrite it. */
     fun durationToApply(length: SessionLength, selectedMinutes: Int): Int? =
         if (length == SessionLength.STANDARD) selectedMinutes.coerceIn(5, 60) else null
 

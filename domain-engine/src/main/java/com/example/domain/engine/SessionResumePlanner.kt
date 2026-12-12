@@ -57,4 +57,39 @@ object SessionResumePlanner {
             RestorePlan(completed, skipped, firstRemaining, allCompleted = false)
         }
     }
+
+    /**
+     * 12 Dec 2026 (owner decision): progress is saved separately for Kurz, Standard and Lang. Each length builds a
+     * different queue, so one shared record was overwritten whenever the learner switched length. STANDARD keeps the
+     * original unsuffixed storage keys, so progress saved before this change is still found after the update.
+     */
+    fun storageSuffix(length: SessionLength): String =
+        if (length == SessionLength.STANDARD) "" else "_${length.id}"
+
+    private val EMPTY = StoredProgress(epochDay = -1L, queueSignature = "", completedBeatIds = emptySet(), skippedBeatIds = emptySet())
+
+    fun forLength(all: Map<SessionLength, StoredProgress>, length: SessionLength): StoredProgress = all[length] ?: EMPTY
+
+    /** Record a completed (or deliberately skipped) beat for [length] only; the other lengths are left untouched. */
+    fun record(
+        all: Map<SessionLength, StoredProgress>,
+        length: SessionLength,
+        queue: List<DailySessionBeat>,
+        beatId: String,
+        skipped: Boolean,
+        todayEpochDay: Long
+    ): Map<SessionLength, StoredProgress> {
+        if (queue.none { it.id == beatId }) return all
+        val signature = queueSignature(queue)
+        val stored = forLength(all, length)
+        val base = if (stored.epochDay == todayEpochDay && stored.queueSignature == signature) stored
+        else StoredProgress(todayEpochDay, signature, emptySet(), emptySet())
+        if (skipped && beatId in base.completedBeatIds) return all
+        val updated = if (skipped) {
+            base.copy(completedBeatIds = base.completedBeatIds - beatId, skippedBeatIds = base.skippedBeatIds + beatId)
+        } else {
+            base.copy(completedBeatIds = base.completedBeatIds + beatId, skippedBeatIds = base.skippedBeatIds - beatId)
+        }
+        return all + (length to updated)
+    }
 }

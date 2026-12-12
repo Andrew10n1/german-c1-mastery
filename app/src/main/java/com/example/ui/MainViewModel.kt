@@ -327,9 +327,8 @@ class MainViewModel internal constructor(
     // extension (AppPreferenceStores.kt); the bare imported name does not
     // resolve in this ViewModel. Hold it like the sibling stores above.
     private val videoPlaybackDataStore = application.videoPlaybackDataStore
-    private val _sessionProgress = MutableStateFlow(
-        SessionResumePlanner.StoredProgress(epochDay = -1L, queueSignature = "", completedBeatIds = emptySet(), skippedBeatIds = emptySet())
-    )
+    // 12 Dec 2026: progress is kept per length (Kurz / Standard / Lang), so switching length never overwrites it.
+    private val _sessionProgress = MutableStateFlow<Map<com.example.domain.engine.SessionLength, SessionResumePlanner.StoredProgress>>(emptyMap())
     private val _commanderConfig = MutableStateFlow(CommanderOverrideConfig())
 
     /** Latest persisted EVPM predictions, used to calibrate stint selection (feedback loop). */
@@ -527,12 +526,15 @@ class MainViewModel internal constructor(
         }
         launchGuarded {
             sessionProgressDataStore.data.collect { prefs ->
-                _sessionProgress.value = SessionResumePlanner.StoredProgress(
-                    epochDay = prefs[SessionProgressPrefs.EPOCH_DAY] ?: -1L,
-                    queueSignature = prefs[SessionProgressPrefs.QUEUE_SIGNATURE] ?: "",
-                    completedBeatIds = prefs[SessionProgressPrefs.COMPLETED_BEAT_IDS].orEmpty().toSet(),
-                    skippedBeatIds = prefs[SessionProgressPrefs.SKIPPED_BEAT_IDS].orEmpty().toSet()
-                )
+                _sessionProgress.value = com.example.domain.engine.SessionLength.entries.associateWith { length ->
+                    val suffix = SessionResumePlanner.storageSuffix(length)
+                    SessionResumePlanner.StoredProgress(
+                        epochDay = prefs[SessionProgressPrefs.epochDay(suffix)] ?: -1L,
+                        queueSignature = prefs[SessionProgressPrefs.queueSignature(suffix)] ?: "",
+                        completedBeatIds = prefs[SessionProgressPrefs.completedBeatIds(suffix)].orEmpty().toSet(),
+                        skippedBeatIds = prefs[SessionProgressPrefs.skippedBeatIds(suffix)].orEmpty().toSet()
+                    )
+                }
             }
         }
     }
@@ -1719,14 +1721,14 @@ class MainViewModel internal constructor(
 
     fun restorableSessionBeatIds(): Set<String> {
         val queue = controlState.value?.dailySessionQueue ?: return emptySet()
-        val stored = _sessionProgress.value
+        val stored = SessionResumePlanner.forLength(_sessionProgress.value, _sessionLength.value)
         return SessionResumePlanner.plan(stored, queue, localEpochDay()).completedBeatIds
     }
 
     /** Skipped beats restored for the same day/queue (navigation only, no evidence). */
     fun restorableSkippedBeatIds(): Set<String> {
         val queue = controlState.value?.dailySessionQueue ?: return emptySet()
-        val stored = _sessionProgress.value
+        val stored = SessionResumePlanner.forLength(_sessionProgress.value, _sessionLength.value)
         return SessionResumePlanner.plan(stored, queue, localEpochDay()).skippedBeatIds
     }
 
@@ -1745,29 +1747,27 @@ class MainViewModel internal constructor(
 
     private fun persistSessionProgress(beatId: String, skipped: Boolean) {
         val queue = controlState.value?.dailySessionQueue ?: return
-        if (queue.none { it.id == beatId }) return
-        val signature = SessionResumePlanner.queueSignature(queue)
-        val today = localEpochDay()
-        val stored = _sessionProgress.value
-        val base = if (stored.epochDay == today && stored.queueSignature == signature) stored else
-            SessionResumePlanner.StoredProgress(today, signature, emptySet(), emptySet())
-        if (skipped && beatId in base.completedBeatIds) return
-        val updated = if (skipped) {
-            base.copy(completedBeatIds = base.completedBeatIds - beatId, skippedBeatIds = base.skippedBeatIds + beatId)
-        } else {
-            base.copy(completedBeatIds = base.completedBeatIds + beatId, skippedBeatIds = base.skippedBeatIds - beatId)
-        }
-        persistState(updated, queue.size)
+        val length = _sessionLength.value
+        val before = _sessionProgress.value
+        val after = SessionResumePlanner.record(before, length, queue, beatId, skipped, localEpochDay())
+        if (after === before) return
+        persistState(length, SessionResumePlanner.forLength(after, length), after, queue.size)
     }
 
-    private fun persistState(updated: SessionResumePlanner.StoredProgress, queueSize: Int) {
-        _sessionProgress.value = updated
+    private fun persistState(
+        length: com.example.domain.engine.SessionLength,
+        updated: SessionResumePlanner.StoredProgress,
+        all: Map<com.example.domain.engine.SessionLength, SessionResumePlanner.StoredProgress>,
+        queueSize: Int
+    ) {
+        _sessionProgress.value = all
+        val suffix = SessionResumePlanner.storageSuffix(length)
         launchGuarded {
             sessionProgressDataStore.edit {
-                it[SessionProgressPrefs.EPOCH_DAY] = updated.epochDay
-                it[SessionProgressPrefs.QUEUE_SIGNATURE] = updated.queueSignature
-                it[SessionProgressPrefs.COMPLETED_BEAT_IDS] = updated.completedBeatIds
-                it[SessionProgressPrefs.SKIPPED_BEAT_IDS] = updated.skippedBeatIds
+                it[SessionProgressPrefs.epochDay(suffix)] = updated.epochDay
+                it[SessionProgressPrefs.queueSignature(suffix)] = updated.queueSignature
+                it[SessionProgressPrefs.completedBeatIds(suffix)] = updated.completedBeatIds
+                it[SessionProgressPrefs.skippedBeatIds(suffix)] = updated.skippedBeatIds
                 it[SessionProgressPrefs.TODAY_PHASE_PROGRESS] = "${updated.completedBeatIds.size}/${queueSize}"
             }
             com.example.widget.TodayWidgetRefresher.requestRefresh(getApplication())
