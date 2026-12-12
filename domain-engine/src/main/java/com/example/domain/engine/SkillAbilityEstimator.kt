@@ -74,6 +74,29 @@ object SkillAbilityEstimator {
         return SkillAbility(skill, mean, se, obs.size, effectiveN, obs.maxOfOrNull { it.createdAt })
     }
 
+    /**
+     * Whether today's new real material should lean to listening (podcast and video transcripts) rather than reading
+     * (12 Dec 2026). The weekday rhythm still decides when there is no evidence; with estimates for both skills, the one
+     * more likely to be below [target] wins, so over the weeks new content follows the learner's measured need.
+     */
+    fun prefersListening(
+        abilities: Map<C1SkillDomain, SkillAbility>,
+        weekdayFocusIsListening: Boolean,
+        target: Double = 72.0,
+        margin: Double = 0.1
+    ): Boolean {
+        val listening = abilities[C1SkillDomain.LISTENING]?.probabilityBelow(target)
+        val reading = abilities[C1SkillDomain.READING]?.probabilityBelow(target)
+        return when {
+            listening == null && reading == null -> weekdayFocusIsListening
+            listening == null -> weekdayFocusIsListening && reading!! < 0.5 // measure listening on its day unless reading is weak
+            reading == null -> weekdayFocusIsListening || listening >= 0.5
+            listening > reading + margin -> true
+            reading > listening + margin -> false
+            else -> weekdayFocusIsListening
+        }
+    }
+
     /** Standard normal CDF (Abramowitz-Stegun 7.1.26, |error| < 1.5e-7). */
     fun normalCdf(z: Double): Double {
         val t = 1.0 / (1.0 + 0.3275911 * abs(z) / sqrt(2.0))

@@ -204,6 +204,12 @@ class DiagnosticController(
      * plus observed completions on tagged source resources. Observations
      * without a resolvable source tie are skipped, never guessed.
      */
+    /** Per-skill ability estimates with uncertainty from the recent evidence (12 Dec 2026, [SkillAbilityEstimator]). */
+    suspend fun skillAbilities(nowMs: Long = System.currentTimeMillis()): Map<C1SkillDomain, SkillAbility> {
+        ensureInitialized()
+        return AdaptiveRemediationPlanner.abilities(dao.getRecentLearningObservations(500), nowMs)
+    }
+
     suspend fun topicInterestProfile(declaredTopics: Set<String>): TopicInterestProfile {
         ensureInitialized()
         val resources = articleResourcesProvider()
