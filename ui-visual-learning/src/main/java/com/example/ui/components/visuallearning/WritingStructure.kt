@@ -313,7 +313,9 @@ fun blockTitleDe(block: ArgumentBlock): String {
     if (idx < 0) return heading
     val head = heading.substring(0, idx)
     val rest = heading.substring(idx + separator.length).trim()
-    return if (head.equals(block.kind.labelDe, ignoreCase = true) && rest.isNotEmpty()) rest else heading
+    return if (head.equals(block.kind.labelDe, ignoreCase = true) && rest.isNotEmpty()) {
+        rest.replaceFirstChar { it.uppercaseChar() }
+    } else heading
 }
 
 /**

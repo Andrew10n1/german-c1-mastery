@@ -276,4 +276,12 @@ class WritingStructureTest {
         assertEquals(WritingSpanAnchor.Unanchored, second[0].anchor)
         assertEquals(WritingSpanAnchor.Anchored(22), second[1].anchor)
     }
+
+    @Test
+    fun blockTitleDropsRepeatedKindLabelAndCapitalises() {
+        val block = ArgumentBlock(ArgumentBlockKind.ARGUMENT, "Argument — eigene Position", "", "")
+        assertEquals("Eigene Position", blockTitleDe(block))
+        val plain = ArgumentBlock(ArgumentBlockKind.ARGUMENT, "Eigene These", "", "")
+        assertEquals("Eigene These", blockTitleDe(plain))
+    }
 }
