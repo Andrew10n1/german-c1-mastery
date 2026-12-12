@@ -1557,7 +1557,7 @@ class MainViewModel internal constructor(
      * A miss is normal (the endpoint often answers empty) and changes nothing.
      */
     private val MAX_VIDEO_TRANSCRIPTS = 4
-    private val MAX_PODCAST_TRANSCRIPTS = 4
+    private val MAX_PODCAST_TRANSCRIPTS = 6
 
     /**
      * Resource pipeline (12 Dec 2026): publisher transcripts of the newest episodes of the live feeds that carry
