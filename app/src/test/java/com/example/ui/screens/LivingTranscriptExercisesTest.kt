@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.ui.Modifier
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -97,5 +99,26 @@ class LivingTranscriptExercisesTest {
         compose.onNodeWithTag("article_exercise_option_0").performClick()
         assertEquals(1, answers.size)
         compose.onNodeWithTag("living_transcript_exercises").assertExists()
+    }
+
+    /** 12 Dec 2026: with the episode's audio, timed fast lines offer the Schnell-Diktat; without audio it stays hidden. */
+    @Test fun fastSpeechDictationNeedsEpisodeAudioAndTimedFastLines() {
+        val cues = listOf(
+            com.example.audio.PublishedTranscriptCue("Na ja, das hab ich mir halt so gedacht, ne?", 0, 2_500),
+            com.example.audio.PublishedTranscriptCue("Und dann sind wir einfach los, weißte?", 3_000, 5_000)
+        )
+        val published = com.example.audio.PublishedTranscript("https://example.org/t.vtt", cues)
+        var withAudio by androidx.compose.runtime.mutableStateOf(true)
+        compose.setContent {
+            GermanC1Theme {
+                val extras = livingPodcastTranscriptExtras(PodcastVerification.RSS_STREAM, if (withAudio) "https://example.org/a.mp3" else null)!!
+                Box(Modifier.verticalScroll(rememberScrollState())) { extras(published) }
+            }
+        }
+        compose.onNodeWithTag("fast_diktat_note").assertExists()
+        compose.onNodeWithTag("fast_diktat_start").assertExists()
+        withAudio = false
+        compose.waitForIdle()
+        compose.onNodeWithTag("fast_diktat").assertDoesNotExist()
     }
 }

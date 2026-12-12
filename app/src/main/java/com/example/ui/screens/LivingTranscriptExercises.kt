@@ -41,7 +41,9 @@ private val exerciseOrchestrator by lazy { AiOrchestrator() }
 
 /** This is attached only from the podcast catalogue detail, never saved/imported sources or Explore. */
 internal fun livingPodcastTranscriptExtras(
-    verification: PodcastVerification
+    verification: PodcastVerification,
+    /** The episode's own audio, for the fast-speech dictation; null hides it. */
+    audioUrl: String? = null
 ): (@Composable (PublishedTranscript) -> Unit)? {
     if (verification != PodcastVerification.RSS_STREAM) return null
     return { transcript ->
@@ -61,6 +63,11 @@ internal fun livingPodcastTranscriptExtras(
                         else "Originalsätze aus dem veröffentlichten Transkript.",
                     onAnswered = LocalTranscriptExerciseAnswered.current
                 )
+                // 12 Dec 2026: the episode's fastest lines as dictation with speed control (owner focus: fast speech).
+                if (audioUrl != null && audioUrl.startsWith("https://")) {
+                    val onMiss = LocalTranscriptDictationMiss.current
+                    FastSpeechDiktatSection(audioUrl, transcript.cues, seedKey = "fast:" + transcript.sourceUrl, onMiss = onMiss)
+                }
                 LivingTranscriptExercises(text, machineTranscript = machine)
             }
         }
@@ -71,6 +78,10 @@ internal fun livingPodcastTranscriptExtras(
  * Host hook for the rule-made transcript exercises (12 Dec 2026): MainActivity journals the answers as listening evidence.
  * A composition local so the podcast screen's call chain does not change; null = answers are only counted per kind.
  */
+/** Host hook for fast-speech dictation misses (12 Dec 2026): journalled as listening mistakes. */
+internal val LocalTranscriptDictationMiss =
+    staticCompositionLocalOf<(String, String) -> Unit> { { _, _ -> } }
+
 internal val LocalTranscriptExerciseAnswered =
     staticCompositionLocalOf<((com.example.domain.engine.ArticleExercise, String, Boolean) -> Unit)?> { null }
 

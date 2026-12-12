@@ -1176,6 +1176,12 @@ fun GermanC1AppRoot(
                                     ex.mistakeCategory,
                                     com.example.domain.errorjournal.MistakeSkill.LISTENING, picked, ex.answer, ex.sentence
                                 )
+                            },
+                            com.example.ui.screens.LocalTranscriptDictationMiss provides { wrong, correct ->
+                                viewModel.journalMistake(
+                                    com.example.domain.errorjournal.MistakeCategory.SPELLING,
+                                    com.example.domain.errorjournal.MistakeSkill.LISTENING, wrong, correct, "Schnell-Diktat"
+                                )
                             }
                         ) {
                             com.example.ui.screens.PodcastsScreen(
