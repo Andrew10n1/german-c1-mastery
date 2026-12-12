@@ -52,6 +52,8 @@ object GrammarClozeLoader {
         // 9 Dec 2026: rule-selected real sentences (UD German-GSD CC BY-SA 4.0, Tatoeba CC BY 2.0 FR) for Passiv / Präposition + Dativ
         "c1_cloze_gram_010_passiv_vorgang.json", "c1_cloze_gram_011_passiv_modal.json",
         "c1_cloze_gram_012_praep_dativ.json",
+        // 12 Dec 2026: the same rule-selected UD German-GSD sentences for Verb + Adverb and Rhetorik (Subjunktionen)
+        "c1_cloze_gram_013_verb_adverb.json", "c1_cloze_gram_014_rhetorik_konnektor.json",
         // 9 Dec 2026: colloquial German (Wiktionary CC BY-SA 4.0, Tatoeba CC BY 2.0 FR); built by scripts/build_colloquial_batches.py
         "c1_cloze_umgangssprache_010_wiktionary.json", "c1_cloze_umgangssprache_011_tatoeba.json"
     )
@@ -91,6 +93,8 @@ object GrammarClozeLoader {
         return when {
             topic.startsWith("passiv") || topic == "partizipialattribut" -> ErrorArchetype.PARTICIPLE_AGREEMENT
             topic == "praep_dativ" || topic == "nominalstil_genitivpraeposition" -> ErrorArchetype.CASE_GOVERNMENT
+            // 12 Dec 2026: the adverb gap is an ending decision (no ending beside a verb).
+            topic == "adverbial_endungslos" -> ErrorArchetype.PARTICIPLE_AGREEMENT
             item.pillar == C1Pillar.KONJUNKTIV -> ErrorArchetype.MOOD_MODALITY
             item.pillar == C1Pillar.SATZGEFUEGE -> ErrorArchetype.WORD_ORDER_KLAMMER
             item.pillar == C1Pillar.NOMINALISIERUNG -> ErrorArchetype.CASE_GOVERNMENT
