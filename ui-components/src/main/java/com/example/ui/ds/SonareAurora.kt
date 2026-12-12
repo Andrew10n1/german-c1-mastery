@@ -1,28 +1,22 @@
 package com.example.ui.ds
 
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
-import com.example.ui.theme.guardedAnimateFloat
 import kotlin.math.cos
 import kotlin.math.sin
 
 /**
  * Living aurora (premium transformation, 12 Dec 2026): three large violet light fields that drift on
- * slow, unsynchronised loops (23 s, 31 s, 41 s) over the canvas, so a screen feels alive without any
+ * one slow, unsynchronised pass when a screen opens over the canvas, so a screen feels alive without any
  * element moving under the reader's eyes. Palette B only: Accent, AccentDeep and the Top violet.
  *
  * Cost: one Canvas. The phases are [State]s read inside the draw lambda only, so the drift redraws this
@@ -39,22 +33,23 @@ fun SonareAurora(
     weightTop: Float = 0.38f,
     intensity: Float = 1f,
 ) {
-    // Static renders never create the transition (no frame pump at all), so a screen with several
-    // auroras idles at once under Robolectric.
+    // Finite drift (12 Dec 2026): the light fields glide for one slow pass when the screen opens, then
+    // settle. An endless loop kept the UI from ever reaching idle, which made UiAutomator dumps in the RC
+    // walk wait out their timeout on every aurora screen, and it burned GPU on a screen nobody touches.
+    // Static renders and reduced motion show the settled frame at once.
     val live = LocalSonareReveal.current && !com.example.ui.theme.renderAnimationsStatic
-    val phases: List<State<Float>> = if (live) {
-        val t = rememberInfiniteTransition(label = "sonare_aurora")
-        listOf(23_000, 31_000, 41_000).map { ms ->
-            t.guardedAnimateFloat(
-                initialValue = 0f,
-                targetValue = (2 * Math.PI).toFloat(),
-                animationSpec = infiniteRepeatable(tween(ms, easing = LinearEasing), RepeatMode.Restart),
-                label = "aurora_$ms"
-            )
+    val drift = remember { androidx.compose.animation.core.Animatable(if (live) 0f else 1f) }
+    if (live) {
+        androidx.compose.runtime.LaunchedEffect(Unit) {
+            drift.animateTo(1f, tween(14_000, easing = androidx.compose.animation.core.FastOutSlowInEasing))
         }
-    } else {
-        remember { listOf(mutableStateOf(0f), mutableStateOf(0f), mutableStateOf(0f)) }
     }
+    val two = (2 * Math.PI).toFloat()
+    val phases: List<State<Float>> = listOf(
+        androidx.compose.runtime.derivedStateOf { 0.9f + two * 0.22f * drift.value },
+        androidx.compose.runtime.derivedStateOf { 2.1f + two * 0.16f * drift.value },
+        androidx.compose.runtime.derivedStateOf { 4.0f + two * 0.12f * drift.value }
+    ).let { remember { it } }
     Canvas(modifier.fillMaxSize()) {
         drawAurora(phases[0].value, phases[1].value, phases[2].value, weightTop, intensity)
     }
