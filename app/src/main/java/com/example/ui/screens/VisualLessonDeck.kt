@@ -294,14 +294,23 @@ private fun SeeStage(
             com.example.domain.model.VisualDiagramType.ARGUMENT_PYRAMID -> com.example.domain.model.MentalDiagramArchetype.FUNNEL
             com.example.domain.model.VisualDiagramType.CONCESSION_CONTRAST -> com.example.domain.model.MentalDiagramArchetype.SCALE
         }
-        com.example.ui.components.ConceptDrawing(
-            diagramType = archetype,
-            nodeCount = 3,
-            highlightIndex = 1,
-            accent = deckAccent.glow,
-            ink = com.example.ui.ds.DaylightColors.Ivory,
-            height = 280.dp
-        )
+        // 12 Dec 2026: the drawing is labelled with the rule's own parts ("Zwar [Punkt A]" →
+        // "allerdings [Kernpunkt B]"), the last part in focus. Without at least two real parts there is
+        // no drawing: an unlabelled "01 02 03" read as a stepper stuck on step 2.
+        val ruleParts = remember(slide.highlightRule) {
+            slide.highlightRule.split(Regex("\\s*(?:,|\\+|→|->)\\s*")).map { it.trim() }.filter { it.isNotBlank() }.take(4)
+        }
+        if (ruleParts.size >= 2) {
+            com.example.ui.components.ConceptDrawing(
+                diagramType = archetype,
+                nodeCount = ruleParts.size,
+                highlightIndex = ruleParts.lastIndex,
+                accent = deckAccent.glow,
+                ink = com.example.ui.ds.DaylightColors.Ivory,
+                height = 220.dp,
+                labels = ruleParts
+            )
+        }
         Text(
             slide.highlightRule,
             // A pattern, not prose: never hyphenate it ("allerd-ings").
