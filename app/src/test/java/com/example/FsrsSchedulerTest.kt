@@ -132,4 +132,57 @@ class FsrsSchedulerTest {
                 target, atInterval, 1e-3f)
         }
     }
+
+    // 12 Dec 2026 engine audit, finding 2: FSRS-4.5 behaviour with the published default parameters.
+
+    private fun goodStreakReviews(days: Float): Int {
+        var s: Float? = null
+        var d: Float? = null
+        var elapsed = 0f
+        var total = 0f
+        var reviews = 0
+        while (total < days) {
+            val next = FsrsScheduler.next(s, d, grade = 3, elapsedDays = elapsed, targetRetention = 0.9f)
+            s = next.stabilityDays; d = next.difficulty; elapsed = next.intervalDays
+            total += next.intervalDays; reviews++
+        }
+        return reviews
+    }
+
+    @Test
+    fun knownCardNeedsFewReviewsOverTwoYears() {
+        // The old transition needed 21 reviews for a card always answered "Gut"; FSRS-4.5 needs about 6.
+        val reviews = goodStreakReviews(730f)
+        assertTrue("expected FSRS-4.5 spacing, got $reviews reviews", reviews in 5..8)
+    }
+
+    @Test
+    fun secondGoodReviewMatchesFsrs45Defaults() {
+        val first = FsrsScheduler.next(null, null, grade = 3, elapsedDays = 0f, targetRetention = 0.9f)
+        assertEquals(3.7145f, first.stabilityDays, 1e-4f)
+        val second = FsrsScheduler.next(first.stabilityDays, first.difficulty, 3, first.intervalDays, 0.9f)
+        assertEquals(14.1f, second.stabilityDays, 0.3f)
+    }
+
+    @Test
+    fun lapseOfAMatureCardReturnsWithinDays() {
+        // Old transition: 100-day card -> 35 days. FSRS-4.5 post-lapse stability: about a week.
+        val lapsed = FsrsScheduler.next(100f, 5f, grade = 1, elapsedDays = 100f, targetRetention = 0.9f)
+        assertTrue("post-lapse stability ${lapsed.stabilityDays}", lapsed.stabilityDays in 3f..12f)
+    }
+
+    @Test
+    fun difficultyRevertsTowardTheMean() {
+        // Repeated "Gut" answers on a maximally hard card pull difficulty down instead of pinning it at 10.
+        var d = 10f
+        repeat(20) { d = FsrsScheduler.next(10f, d, grade = 3, elapsedDays = 10f, targetRetention = 0.9f).difficulty }
+        assertTrue("difficulty stayed at $d", d < 9f)
+    }
+
+    @Test
+    fun matureStabilityIsNotCappedAt120Days() {
+        val grown = FsrsScheduler.next(300f, 3f, grade = 3, elapsedDays = 300f, targetRetention = 0.9f)
+        assertTrue(grown.stabilityDays > 300f)
+        assertEquals(365f, grown.intervalDays, 1e-3f)
+    }
 }

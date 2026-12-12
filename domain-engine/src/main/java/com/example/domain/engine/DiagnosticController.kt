@@ -891,7 +891,8 @@ class DiagnosticController(
             ?: ControllerStrategyMode.PARETO_80_20
 
         val prunedIdSet = prunedItems.map { it.contentId }.toSet()
-        val unresolvedMistakes = mistakes.filter { !it.isResolved }
+        // 12 Dec 2026: only recently seen open mistakes steer the plan (MistakeActivityPolicy).
+        val unresolvedMistakes = MistakeActivityPolicy.active(mistakes, now)
         val resolvedMistakesCount = mistakes.count { it.isResolved }
         val mistakesByPillar = unresolvedMistakes.groupBy { it.pillarId }
         val skillEvidence = AdaptiveRemediationPlanner.summarize(learningObservations)
@@ -1114,7 +1115,8 @@ class DiagnosticController(
                 WeeklyRhythm.focusSkillsForEpochDay(todayEpochDay), todayEpochDay.toInt(), declaredInterestTopics
             ),
             realText = com.example.data.resource.LiveTextPool.attachmentFor(todayEpochDay, declaredInterestTopics),
-            skillGapBonuses = SkillGapPlanner.bonuses(skillEvidence, now),
+            dueGrammarPatternIds = try { srsSchedulingConfigProvider().dueGrammarPatternIds() } catch (_: Exception) { emptySet() },
+            skillGapBonuses = SkillGapPlanner.bonuses(skillEvidence, now, AdaptiveRemediationPlanner.abilities(learningObservations, now)),
             authenticLessonBeats = projectAuthenticLesson(
                 authenticLessons.firstOrNull { it.epochDay == todayEpochDay }, authenticLessonStages,
                 snapshots.filter { it.mastery < 72f }.map { it.pillar }.toSet(), todayEpochDay,
@@ -1313,7 +1315,12 @@ class DiagnosticController(
                 sourceResourceAccessNote = entity.sourceResourceAccessNote
             )
         }
-        val combined = dynamicItems + curriculum.getAllQuizItems()
+        // 12 Dec 2026: a daily, pillar-balanced slice of sourced real-sentence cloze joins the probe pool.
+        val realProbes = RealProbeRotation.forDay(
+            runCatching { curriculum.getRealClozeProbes() }.getOrDefault(emptyList()),
+            System.currentTimeMillis() / 86_400_000L
+        )
+        val combined = (dynamicItems + curriculum.getAllQuizItems() + realProbes).distinctBy { it.id }
         val filtered = combined.filterNot { it.id in prunedIds }
         val pool = filtered.ifEmpty { curriculum.getAllQuizItems() }
         // A4 information-maximizing probe ordering: while the overall posterior is imprecise
@@ -1597,6 +1604,20 @@ class DiagnosticController(
                 )
             )
         }
+        if (isCorrect) repairProductionMistake(item.archetype.id, now)
+        // 12 Dec 2026: a daily probe that trains a grammar pattern also reviews that pattern's FSRS card.
+        item.grammarPatternId?.let { pattern ->
+            try { srsSchedulingConfigProvider().grammarPatternObserver?.invoke(pattern, isCorrect, now) } catch (_: Exception) {}
+        }
+    }
+
+    /**
+     * A correct answer of the same error archetype is one repair pass for the oldest open writing or speaking
+     * mistake (12 Dec 2026, [MistakeActivityPolicy]); those mistakes have no item that could be shown again.
+     */
+    private suspend fun repairProductionMistake(archetypeId: String, now: Long) {
+        val target = MistakeActivityPolicy.productionRepairTarget(dao.getMistakeLedgerOnce(), archetypeId) ?: return
+        dao.upsertMistake(MistakeActivityPolicy.applyRepairPass(target, now))
     }
 
     suspend fun recordQuizTransferEvidence(

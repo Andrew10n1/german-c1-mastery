@@ -59,4 +59,6 @@ interface CurriculumGateway {
     fun getModuleForPillar(pillar: C1Pillar): VisualLessonModule
     fun getAllVocabCards(): List<C1VocabCard>
     fun getAllQuizItems(): List<C1QuizItem>
+    /** Sourced real-sentence cloze as quiz items (12 Dec 2026); kept out of [getAllQuizItems] on purpose. */
+    fun getRealClozeProbes(): List<C1QuizItem> = emptyList()
 }

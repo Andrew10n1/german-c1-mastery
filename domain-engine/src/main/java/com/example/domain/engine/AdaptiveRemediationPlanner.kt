@@ -172,8 +172,9 @@ object AdaptiveRemediationPlanner {
         else -> null
     }
 
-    fun summarize(observations: List<LearningObservationEntity>): List<SkillEvidenceSnapshot> {
-        val scored = observations
+    /** Valid, unassisted, scored observations with the skill they measure (shared by [summarize] and abilities). */
+    fun scoredBySkill(observations: List<LearningObservationEntity>): List<Pair<C1SkillDomain, LearningObservationEntity>> =
+        observations
             .filter { it.isValid && it.scorePercent != null && !isAssisted(it.dimensionsJson) }
             .mapNotNull { observation ->
                 val skill = C1SkillDomain.fromId(observation.skillId)
@@ -181,6 +182,20 @@ object AdaptiveRemediationPlanner {
                     ?: return@mapNotNull null
                 skill to observation
             }
+
+    /** Precision-weighted ability per skill (12 Dec 2026, [SkillAbilityEstimator]). */
+    fun abilities(observations: List<LearningObservationEntity>, nowMs: Long): Map<C1SkillDomain, SkillAbility> =
+        SkillAbilityEstimator.estimate(
+            scoredBySkill(observations).map { (skill, o) ->
+                SkillAbilityEstimator.Observation(
+                    skill, o.scorePercent ?: 0, o.confidence, o.createdAt, o.taskType, o.evaluatorVersion
+                )
+            },
+            nowMs
+        )
+
+    fun summarize(observations: List<LearningObservationEntity>): List<SkillEvidenceSnapshot> {
+        val scored = scoredBySkill(observations)
 
         return C1SkillDomain.entries.map { skill ->
             val allRecords = scored
