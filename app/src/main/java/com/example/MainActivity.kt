@@ -682,6 +682,7 @@ fun GermanC1AppRoot(
                             onOpenFortschritt = { openSubScreen(ROUTE_FORTSCHRITT) },
                             onOpenAussprache = { openSubScreen(ROUTE_AUSSPRACHE) },
                             onOpenNachsprechen = { openSubScreen(ROUTE_NACHSPRECHEN) },
+                            onOpenAlltagsdeutsch = { openSubScreen(ROUTE_ALLTAGSDEUTSCH) },
                             onOpenSchreiben = { openSubScreen(ROUTE_SCHREIBEN_AUFGABEN) }
                         )
                     }
@@ -1210,6 +1211,32 @@ fun GermanC1AppRoot(
                         com.example.ui.screens.HoerbuchShadowingScreen(
                             onBack = { popOrGoHome() },
                             onPronunciationResult = viewModel::recordPronunciationResult
+                        )
+                    }
+
+                    // Alltagsdeutsch (12 Dec 2026): everyday spoken German, the owner's core. Misses go to the error
+                    // journal as speaking register mistakes; dictation misses as listening, like the Schnell-Diktat.
+                    composable(ROUTE_ALLTAGSDEUTSCH) {
+                        val naturalnessCoachState by viewModel.naturalnessCoachState.collectAsStateWithLifecycle()
+                        com.example.ui.screens.AlltagsdeutschScreen(
+                            onBack = { popOrGoHome() },
+                            onSpeak = viewModel::speakGermanWord,
+                            onMissedPhrase = { wrong, natural, ctx ->
+                                viewModel.journalMistake(
+                                    com.example.domain.errorjournal.MistakeCategory.REGISTER,
+                                    com.example.domain.errorjournal.MistakeSkill.SPEAKING, wrong, natural, ctx
+                                )
+                            },
+                            onUsedPhrase = { viewModel.journalCorrectForm(it) },
+                            onDictationMiss = { wrong, correct ->
+                                viewModel.journalMistake(
+                                    com.example.domain.errorjournal.MistakeCategory.SPELLING,
+                                    com.example.domain.errorjournal.MistakeSkill.LISTENING, wrong, correct, "Alltagsdeutsch: Hören"
+                                )
+                            },
+                            naturalnessState = naturalnessCoachState,
+                            onCoachNaturalness = viewModel::coachNaturalness,
+                            onResetCoach = viewModel::resetNaturalnessCoach
                         )
                     }
 
@@ -1960,6 +1987,7 @@ internal fun shouldHidePrimaryNavigation(route: String?, articleReaderActive: Bo
         route == ROUTE_WRITING ||
         route == ROUTE_FLASHCARDS ||
         route == ROUTE_NACHSPRECHEN ||
+        route == ROUTE_ALLTAGSDEUTSCH ||
         route == ROUTE_SCHREIBEN_AUFGABEN ||
         route == ROUTE_SPEAK ||
         route == ROUTE_UBEN

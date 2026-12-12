@@ -26,7 +26,7 @@ object RealProbeRotation {
     }
 
     /** Probe-id prefixes of the everyday banks: colloquial reduced forms/particles and Schwäbisch (12 Dec 2026). */
-    val EVERYDAY_PREFIXES = listOf("cloze_ugs-", "cloze_schwaeb-")
+    val EVERYDAY_PREFIXES = listOf("cloze_ugs-", "cloze_schwaeb-", "cloze_alltag-")
     const val EVERYDAY_PER_BANK_PER_DAY = 12
 
     /**
