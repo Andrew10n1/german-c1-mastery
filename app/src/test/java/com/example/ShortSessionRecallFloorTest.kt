@@ -189,4 +189,28 @@ class ShortSessionRecallFloorTest {
         assertTrue(ids.indexOf("mid") < ids.indexOf("high"))
         assertEquals("low", ids.last())
     }
+
+    @Test
+    fun belowFloorBacklogAfterABreakGoesAheadOfNewCards() {
+        // 12 Dec 2026 engine audit, finding 5: eight or more lost cards are a backlog, not a tail.
+        val lost = (1..com.example.domain.engine.BELOW_FLOOR_BACKLOG).map { "lost$it" }
+        val cards = lost.map { card(it) } + card("new") + card("high")
+        val states = lost.mapIndexed { i, id ->
+            lowRecallState(id).copy(lastReviewedAt = now - (10L + i) * day)
+        } + highRecallState("high")
+        val ids = prioritizeSrsCards(
+            mergedVocab = cards,
+            srsStates = states,
+            snapshots = listOf(snapshot()),
+            now = now,
+            vocabularyRanker = null,
+            learningObservations = emptyList(),
+            unresolvedMistakes = emptyList(),
+            shortSessionRecallFloor = 0.7f
+        ).orderedSrs.map { it.card.id }
+        assertEquals("due above-floor review still first", "high", ids.first())
+        assertEquals("new card waits behind the backlog", "new", ids.last())
+        // Most salvageable first: the most recently reviewed lost card has the highest recall.
+        assertEquals("lost1", ids[1])
+    }
 }
