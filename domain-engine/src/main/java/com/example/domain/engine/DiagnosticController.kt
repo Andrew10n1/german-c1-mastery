@@ -1327,7 +1327,9 @@ class DiagnosticController(
             System.currentTimeMillis() / 86_400_000L
         )
         val combined = (dynamicItems + curriculum.getAllQuizItems() + realProbes).distinctBy { it.id }
-        val filtered = combined.filterNot { it.id in prunedIds }
+        // 12 Dec 2026: serve items at their measured difficulty once their group has enough answers.
+        val groups = try { srsSchedulingConfigProvider().itemDifficultyGroups() } catch (_: Exception) { emptyMap() }
+        val filtered = ItemDifficultyCalibrator.apply(combined.filterNot { it.id in prunedIds }, groups)
         val pool = filtered.ifEmpty { curriculum.getAllQuizItems() }
         // A4 information-maximizing probe ordering: while the overall posterior is imprecise
         // (sigma above the precision floor), order the pool so the highest-Fisher-information
