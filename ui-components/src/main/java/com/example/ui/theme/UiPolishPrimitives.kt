@@ -485,17 +485,16 @@ fun FloatingDockNavigationBar(
     }
 }
 
-/** Soft violet light under the floating dock. */
+/** Soft violet light under the floating dock: a wide, low radial glow, no hard edge. */
 private fun Modifier.com_sonare_dockShadow(): Modifier = this.drawBehind {
-    drawRoundRect(
-        brush = Brush.verticalGradient(
-            listOf(Color.Transparent, com.example.ui.ds.SonareColor.AccentDeep.copy(alpha = 0.30f)),
-            startY = size.height * 0.4f,
-            endY = size.height + 18.dp.toPx()
+    drawOval(
+        brush = Brush.radialGradient(
+            colors = listOf(com.example.ui.ds.SonareColor.AccentDeep.copy(alpha = 0.26f), Color.Transparent),
+            center = androidx.compose.ui.geometry.Offset(size.width / 2f, size.height),
+            radius = size.width * 0.55f
         ),
-        topLeft = androidx.compose.ui.geometry.Offset(12.dp.toPx(), size.height * 0.4f),
-        size = androidx.compose.ui.geometry.Size(size.width - 24.dp.toPx(), size.height * 0.6f + 14.dp.toPx()),
-        cornerRadius = androidx.compose.ui.geometry.CornerRadius(30.dp.toPx())
+        topLeft = androidx.compose.ui.geometry.Offset(0f, size.height * 0.2f),
+        size = androidx.compose.ui.geometry.Size(size.width, size.height * 1.1f)
     )
 }
 
