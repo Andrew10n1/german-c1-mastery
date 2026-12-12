@@ -117,7 +117,7 @@ class SonareBackupFormatTest {
         val back = opened(open(file))
         assertSame(original, back.payload)
         assertFalse(back.header.encrypted)
-        assertEquals(2, back.header.schemaVersion)
+        assertEquals(BackupScope.SCHEMA_VERSION, back.header.schemaVersion)
         assertEquals(meta.createdAtMs, back.header.createdAtMs)
         assertEquals("1.2.6", back.header.appVersion)
         assertEquals("Testgerät", back.header.deviceLabel)
