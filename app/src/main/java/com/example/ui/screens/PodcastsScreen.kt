@@ -205,6 +205,8 @@ fun PodcastsScreen(
     BackHandler(enabled = selected != null || videoFeed != null || ytChannel != null || liveFeed != null) { backFromDetail() }
 
     Box(modifier.fillMaxSize().background(SbeColors.Canvas).testTag("podcasts")) {
+        // Hören colour world (owner decision 12 Dec 2026): deep harbour blue behind the shows and the player.
+        com.example.ui.ds.SonareRoomStage(com.example.ui.ds.SonareRooms.Hoeren, Modifier.matchParentSize())
         Column(Modifier.fillMaxSize().statusBarsPadding()) {
             PodcastsTopBar(
                 kicker = if (videoOnly || videoFeed != null || ytChannel != null) "Video" else "Podcasts",

@@ -1,6 +1,7 @@
 package com.example.ui.ds
 
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
 
 /**
  * Room colour worlds (owner decision, Andrés 12 Dec 2026, decision card "a colour per room"): each
@@ -36,4 +37,29 @@ fun SonareRooms.forAccent(accent: SkillAccent): SonareRoomWorld? = when {
     accent === SkillAccent.Hoeren -> Hoeren
     accent === SkillAccent.Schreiben -> Schreiben
     else -> null
+}
+
+/**
+ * The room world as a full-screen wash for screens that are not built on ImmersiveBackdrop (Podcasts,
+ * readers): the deep tint rises from the top, one wide light field in the room's glow and the signature
+ * ink rule. The lower part returns to [base] so text keeps the shared contrast.
+ */
+@androidx.compose.runtime.Composable
+fun SonareRoomStage(world: SonareRoomWorld, modifier: androidx.compose.ui.Modifier = androidx.compose.ui.Modifier, base: Color = SonareColor.Canvas) {
+    androidx.compose.foundation.Canvas(modifier) {
+        drawRect(base)
+        drawRect(
+            androidx.compose.ui.graphics.Brush.verticalGradient(
+                0f to world.deep, 0.4f to world.deep.copy(alpha = 0.55f), 0.75f to base
+            )
+        )
+        drawRect(
+            androidx.compose.ui.graphics.Brush.radialGradient(
+                colors = listOf(world.glow.copy(alpha = 0.36f), Color.Transparent),
+                center = androidx.compose.ui.geometry.Offset(size.width * 0.8f, size.height * 0.05f),
+                radius = size.width * 0.95f
+            )
+        )
+        drawRect(world.ink.copy(alpha = 0.85f), androidx.compose.ui.geometry.Offset.Zero, androidx.compose.ui.geometry.Size(size.width, 2.dp.toPx()))
+    }
 }
