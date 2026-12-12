@@ -1267,11 +1267,25 @@ fun ArticleReaderOverlay(
     // ArticleReaderOverlay stays within the 7 GB runner heap; behavior,
     // captures and call site are unchanged.
     val readerScope = rememberCoroutineScope()
+    // Card grows into the cover (12 Dec 2026): the reader opens by scaling up from card size and fading in,
+    // one finite spring, so a tapped story feels like it expands into the full screen.
+    val growStatic = com.example.ui.theme.renderAnimationsStatic || !com.example.ui.ds.LocalSonareReveal.current
+    val grow = remember { androidx.compose.animation.core.Animatable(if (growStatic) 1f else 0f) }
+    LaunchedEffect(Unit) {
+        if (!growStatic) grow.animateTo(1f, androidx.compose.animation.core.spring(dampingRatio = 0.86f, stiffness = 260f))
+    }
     @Composable
     fun articleChrome() {
     CompositionLocalProvider(LocalVibePalette provides palette) {
     Surface(
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier.fillMaxSize().graphicsLayer {
+            val g = grow.value
+            scaleX = 0.88f + 0.12f * g
+            scaleY = 0.88f + 0.12f * g
+            alpha = (g * 1.4f).coerceIn(0f, 1f)
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(((1f - g) * 28f).dp)
+            clip = g < 1f
+        },
         color = palette.canvasBg
     ) {
         // Box so the contextual drawer can overlay the article without
