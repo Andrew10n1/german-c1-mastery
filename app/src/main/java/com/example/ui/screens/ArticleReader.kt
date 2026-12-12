@@ -73,6 +73,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.foundation.border
+import androidx.compose.material3.Icon
 import androidx.core.view.WindowCompat
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
@@ -145,12 +151,20 @@ private fun ArticleOpeningStage(
     titleStyle: androidx.compose.ui.text.TextStyle,
     visual: ArticleStageVisual,
     fallbackHero: com.example.ui.components.DomainHero?,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    /** True when [ArticleFixedBackdrop] already paints the photo behind the whole reader (dark mode). */
+    backdropBehind: Boolean = false,
+    dateLine: String? = null,
+    lede: String? = null,
+    onRead: (() -> Unit)? = null
 ) {
     val palette = LocalVibePalette.current
     val screenWidthDp = LocalConfiguration.current.screenWidthDp
-    // Editorial rebuild (12 Dec 2026): a cover-height stage in the Lesen colour world (ember red).
-    val stageHeight = (screenWidthDp * 1.25f).coerceIn(380f, 560f).dp
+    val screenHeightDp = LocalConfiguration.current.screenHeightDp
+    // Editorial rebuild (12 Dec 2026): a cover-height stage in the Lesen colour world (ember red). Over the
+    // fixed backdrop it is a full screen cover (owner reference: Dweller-style reading, 12 Dec).
+    val stageHeight = if (backdropBehind) (screenHeightDp * 0.9f).coerceIn(480f, 900f).dp
+        else (screenWidthDp * 1.25f).coerceIn(380f, 560f).dp
     val lesen = com.example.ui.ds.SonareRooms.Lesen
     var publisherImageFailed by remember(visual) { mutableStateOf(false) }
     val appHero = when (visual) {
@@ -166,7 +180,9 @@ private fun ArticleOpeningStage(
             .height(stageHeight)
             .testTag(if (visual is ArticleStageVisual.AppPhoto) "article_atmospheric_hero" else "article_hero")
     ) {
-        if (appHero != null) {
+        if (backdropBehind) {
+            // The photo is the fixed backdrop behind the reader; the cover only lays the type on it.
+        } else if (appHero != null) {
             Image(
                 painter = painterResource(appHero.resId),
                 contentDescription = label,
@@ -188,7 +204,7 @@ private fun ArticleOpeningStage(
         // canvasBg) so the photo stage keeps its dark scrim when the reader
         // is in paper mode; in dark mode the two tokens are the same
         // near-black, so nothing changes there.
-        Box(
+        if (!backdropBehind) Box(
             modifier = Modifier
                 .matchParentSize()
                 .background(
@@ -201,7 +217,7 @@ private fun ArticleOpeningStage(
                 )
         )
         // Lesen world: an ember duotone over the photo, strongest at the top, plus one lamp glow.
-        Box(
+        if (!backdropBehind) Box(
             modifier = Modifier
                 .matchParentSize()
                 .background(
@@ -236,13 +252,66 @@ private fun ArticleOpeningStage(
                     )
                     .padding(horizontal = 10.dp, vertical = 5.dp)
             )
+            if (backdropBehind && !dateLine.isNullOrBlank()) {
+                Text(
+                    text = dateLine.uppercase(),
+                    style = com.example.ui.ds.DaylightLabel,
+                    color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.82f),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
             Text(
                 text = title,
-                style = titleStyle,
+                style = if (backdropBehind) titleStyle.copy(
+                    fontSize = titleStyle.fontSize * 1.3f,
+                    lineHeight = titleStyle.lineHeight * 1.22f
+                ) else titleStyle,
                 color = palette.imprintStageText,
-                maxLines = 3,
+                maxLines = if (backdropBehind) 5 else 3,
                 overflow = TextOverflow.Ellipsis
             )
+            if (backdropBehind && (lede != null || onRead != null)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(top = DsSpace.sm),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
+                ) {
+                    Text(
+                        text = lede.orEmpty(),
+                        style = com.example.ui.ds.daylightReading(14.sp).copy(lineHeight = 20.sp),
+                        color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.78f),
+                        maxLines = 4,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f)
+                    )
+                    if (onRead != null) {
+                        Row(
+                            modifier = Modifier
+                                .heightIn(min = 48.dp)
+                                .clip(DsShape.pill)
+                                .border(1.dp, androidx.compose.ui.graphics.Color.White.copy(alpha = 0.85f), DsShape.pill)
+                                .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onRead)
+                                .padding(horizontal = 18.dp, vertical = 10.dp)
+                                .testTag("article_read_cta"),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            Text(
+                                text = "ARTIKEL LESEN",
+                                style = com.example.ui.ds.DaylightLabel,
+                                color = androidx.compose.ui.graphics.Color.White
+                            )
+                            Icon(
+                                imageVector = androidx.compose.material.icons.Icons.AutoMirrored.Rounded.ArrowForward,
+                                contentDescription = null,
+                                tint = androidx.compose.ui.graphics.Color.White,
+                                modifier = Modifier.size(16.dp)
+                            )
+                        }
+                    }
+                }
+            }
             // Source chip (4 Dec 2026, worker 4, UNCOMPILED): label sits on a glass pill so it stays legible on any
             // photo; credit follows in a lighter tone. Same texts as before.
             Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
@@ -274,6 +343,60 @@ private fun ArticleOpeningStage(
                 .height(3.dp)
                 .background(lesen.ink.copy(alpha = 0.9f))
         )
+    }
+}
+
+/**
+ * Fixed photo backdrop behind the whole reader (owner reference "Dweller" reading, 12 Dec 2026): the
+ * article's photograph stays still while the text scrolls over it. [veil] (0 at the cover, 1 deep in the
+ * text) darkens it into an ember-tinted grain wash, so body text always sits on >= 88 % ink.
+ */
+@Composable
+private fun ArticleFixedBackdrop(
+    visual: ArticleStageVisual,
+    fallbackHero: com.example.ui.components.DomainHero?,
+    veil: () -> Float,
+    base: androidx.compose.ui.graphics.Color,
+    modifier: Modifier = Modifier
+) {
+    var failed by remember(visual) { mutableStateOf(false) }
+    val appHero = when (visual) {
+        is ArticleStageVisual.AppPhoto -> visual.hero
+        is ArticleStageVisual.Publisher -> if (failed) fallbackHero else null
+    }
+    val lesen = com.example.ui.ds.SonareRooms.Lesen
+    Box(modifier = modifier.fillMaxSize().background(base).testTag("article_fixed_backdrop")) {
+        if (appHero != null) {
+            Image(
+                painter = painterResource(appHero.resId),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize()
+            )
+        } else if (visual is ArticleStageVisual.Publisher) {
+            coil.compose.AsyncImage(
+                model = visual.imageUrl,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                onError = { failed = true },
+                modifier = Modifier.fillMaxSize()
+            )
+        }
+        // Duotone: ember at the top, ink at the foot, so a white headline reads on any photo.
+        Box(
+            Modifier.fillMaxSize().background(
+                Brush.verticalGradient(
+                    0f to lesen.glow.copy(alpha = 0.30f),
+                    0.45f to lesen.deep.copy(alpha = 0.35f),
+                    1f to base.copy(alpha = 0.92f)
+                )
+            )
+        )
+        // Scroll veil: the photo fades back as the reader moves into the text.
+        Box(
+            Modifier.fillMaxSize().graphicsLayer { alpha = (0.15f + 0.75f * veil()).coerceIn(0f, 0.9f) }.background(base)
+        )
+        com.example.ui.ds.DaylightGrain(modifier = Modifier.matchParentSize(), alpha = 0.10f)
     }
 }
 
@@ -1142,6 +1265,7 @@ fun ArticleReaderOverlay(
     // nested composable so the Kotlin FIR data-flow analysis of
     // ArticleReaderOverlay stays within the 7 GB runner heap; behavior,
     // captures and call site are unchanged.
+    val readerScope = rememberCoroutineScope()
     @Composable
     fun articleChrome() {
     CompositionLocalProvider(LocalVibePalette provides palette) {
@@ -1153,6 +1277,18 @@ fun ArticleReaderOverlay(
         // touching its scroll state: opening or closing the drawer never
         // moves the reader's line.
         Box(modifier = Modifier.fillMaxSize()) {
+        // Dark reading: the article photo is the fixed backdrop and the cover sits on it (12 Dec 2026).
+        val darkReader = palette.canvasBg.luminance() < 0.2f
+        val backdropBehind = darkReader && readyState != null && stageVisual != null
+        val coverPx = with(LocalDensity.current) { (LocalConfiguration.current.screenHeightDp * 0.9f).dp.toPx() }
+        if (backdropBehind && readyState != null && stageVisual != null) {
+            ArticleFixedBackdrop(
+                visual = stageVisual,
+                fallbackHero = editorialHeroFor(readyState.resource.sourceName, readyState.resource.heroDomain),
+                veil = { (scrollState.value / coverPx).coerceIn(0f, 1f) },
+                base = palette.canvasBg
+            )
+        }
         Column(modifier = Modifier.fillMaxSize()) {
             // Hairline reading progress: the only control that survives immersion.
             Box(
@@ -1219,7 +1355,16 @@ fun ArticleReaderOverlay(
                         fallbackHero = editorialHeroFor(
                             readyState.resource.sourceName,
                             readyState.resource.heroDomain
-                        )
+                        ),
+                        backdropBehind = backdropBehind,
+                        dateLine = listOfNotNull(
+                            readyState.resource.publishedAt?.takeIf { it.isNotBlank() },
+                            readyState.resource.sourceName.takeIf { it.isNotBlank() }
+                        ).joinToString(" · ").ifBlank { null },
+                        lede = articleParagraphs.firstOrNull()?.removePrefix("## ")?.let(::firstSentenceOf),
+                        onRead = if (backdropBehind) ({
+                            readerScope.launch { scrollState.animateScrollTo((coverPx * 0.92f).toInt()) }
+                        }) else null
                     )
                 }
                 // Editorial measure: a capped, centred column. At 840 dp the
@@ -1977,4 +2122,12 @@ private suspend fun androidx.datastore.core.DataStore<androidx.datastore.prefere
         Log.w("ArticleReader", "Preference write failed: ${error.message}")
         com.example.diagnostics.ErrorLog.record("ArticleReader", "Preference write failed", error)
     }
+}
+
+
+/** First sentence of a paragraph for the cover lede (at most ~160 chars, cut on a word). */
+internal fun firstSentenceOf(paragraph: String): String {
+    val end = Regex("[.!?](\\s|$)").find(paragraph)?.range?.first?.plus(1) ?: paragraph.length
+    val sentence = paragraph.substring(0, end).trim()
+    return if (sentence.length <= 160) sentence else sentence.take(157).substringBeforeLast(' ') + " …"
 }
