@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "updated": "2026-12-12",
- "noteDe": "Feed-Registry für den lebenden Hören-Katalog (Design: docs/listening_living_catalogue_design.md, 10. Dez. 2026). Die Engine liest diese Feeds per RSS, erkennt neue Folgen an der guid und baut daraus Tagesplan-Inhalte. Jeder Feed notiert seine Lizenz; Lizenzen mit needs_license_check sind für diese private Version freigegeben (Entscheidung von Andrew, 10. Dez. 2026) und müssen für eine öffentliche Version geklärt werden. Seit 12. Dez. 2026 liest die App diese Datei (LiveFeedRegistryLoader) und zeigt die aktiven Feeds unter „Neue Folgen aus den Feeds“. transcriptInFeed notiert, ob die Folgen im Feed ein veröffentlichtes Transkript (<podcast:transcript>) tragen: true, false (geprüft, keins) oder null (nicht geprüft); transcriptCheckedOn ist das Prüfdatum.",
+ "noteDe": "Feed-Registry für den lebenden Hören-Katalog (Design: docs/listening_living_catalogue_design.md, 10. Dez. 2026). Die Engine liest diese Feeds per RSS, erkennt neue Folgen an der guid und baut daraus Tagesplan-Inhalte. Jeder Feed notiert seine Lizenz; Lizenzen mit needs_license_check sind für diese private Version freigegeben (Entscheidung von Andrew, 10. Dez. 2026) und müssen für eine öffentliche Version geklärt werden. Seit 12. Dez. 2026 liest die App diese Datei (LiveFeedRegistryLoader) und zeigt die aktiven Feeds unter „Neue Folgen aus den Feeds“. transcriptInFeed notiert, ob die Folgen im Feed ein veröffentlichtes Transkript (<podcast:transcript>) tragen: true, false (geprüft, keins) oder null (nicht geprüft); transcriptCheckedOn ist das Prüfdatum. Seit 12. Dez. 2026 (Andrew wohnt in Stuttgart): regionDe markiert Feeds aus Baden-Württemberg, sourceTag REGIONAL_SWABIAN echte schwäbische Mundart; die App zeigt dafür einen Chip „Schwäbisch“.",
  "feeds": [
   {
    "id": "forschergeist",
@@ -187,6 +187,107 @@
    "notesDe": "Gespräche aus der SZ-Redaktion über China. Transkript im Feed (Podigee).",
    "transcriptInFeed": true,
    "transcriptCheckedOn": "2026-12-12"
+  },
+  {
+   "id": "sag_bloss",
+   "title": "Sag bloß! Der Schwäbische Alb Podcast",
+   "publisher": "Magazin Alblust und Schwäbische Alb Tourismus",
+   "feedUrl": "https://sag-bloss.podigee.io/feed/mp3",
+   "websiteUrl": "https://sag-bloss.podigee.io/",
+   "register": "umgangssprachlich",
+   "format": "zwei_hosts_mit_gast",
+   "levelDe": "C1",
+   "topicsDe": [
+    "Baden-Württemberg",
+    "Schwäbische Alb",
+    "Tradition",
+    "Dialekt"
+   ],
+   "regionDe": "Baden-Württemberg",
+   "sourceTag": "REGIONAL_SWABIAN",
+   "licenseName": "Alle Rechte vorbehalten",
+   "licenseUrl": null,
+   "licenseCheck": "needs_license_check",
+   "active": true,
+   "priority": 1,
+   "notesDe": "Gespräche mit Leuten von der Alb, oft mit schwäbischer Färbung und Mundart. Alle 14 Tage neu, Transkript im Feed (WebVTT und JSON, Podigee).",
+   "transcriptInFeed": true,
+   "transcriptCheckedOn": "2026-12-12"
+  },
+  {
+   "id": "podcannstatt",
+   "title": "PodCannstatt",
+   "publisher": "Stuttgarter Nachrichten und Stuttgarter Zeitung",
+   "feedUrl": "https://podcannstatt-by-meinvfb.podigee.io/feed/mp3",
+   "websiteUrl": "https://www.stuttgarter-zeitung.de/podcannstatt",
+   "register": "umgangssprachlich",
+   "format": "redaktionsgespraech",
+   "levelDe": "C1",
+   "topicsDe": [
+    "Baden-Württemberg",
+    "Stuttgart",
+    "VfB Stuttgart",
+    "Fußball"
+   ],
+   "regionDe": "Baden-Württemberg",
+   "licenseName": "Alle Rechte vorbehalten",
+   "licenseUrl": null,
+   "licenseCheck": "needs_license_check",
+   "active": true,
+   "priority": 2,
+   "notesDe": "Wöchentlicher VfB-Talk aus Stuttgart, schnell und locker. Manche Folgen haben ein Transkript im Feed (WebVTT).",
+   "transcriptInFeed": true,
+   "transcriptCheckedOn": "2026-12-12"
+  },
+  {
+   "id": "schwaebisch_fuer_anfaenger",
+   "title": "Schwäbisch für Anfänger",
+   "publisher": "Stuttgarter Zeitung",
+   "feedUrl": "https://schwaebisch-fuer-anfaenger.podigee.io/feed/mp3",
+   "websiteUrl": "https://schwaebisch-fuer-anfaenger.podigee.io/",
+   "register": "gemischt",
+   "format": "reporter_unterwegs",
+   "levelDe": "C1",
+   "topicsDe": [
+    "Baden-Württemberg",
+    "Schwaben",
+    "Alltag",
+    "Dialekt"
+   ],
+   "regionDe": "Baden-Württemberg",
+   "sourceTag": "REGIONAL_SWABIAN",
+   "licenseName": "Alle Rechte vorbehalten",
+   "licenseUrl": null,
+   "licenseCheck": "needs_license_check",
+   "active": true,
+   "priority": 2,
+   "notesDe": "Ein Reporter erkundet schwäbische Eigenheiten, von der Maultasche bis zum Humor; Schwäbinnen und Schwaben kommen mit Dialekt zu Wort. 11 Folgen von 2022, kein Transkript im Feed.",
+   "transcriptInFeed": false,
+   "transcriptCheckedOn": "2026-12-12"
+  },
+  {
+   "id": "swr1_leute",
+   "title": "SWR1 Leute",
+   "publisher": "SWR (Stuttgart)",
+   "feedUrl": "https://www.swr.de/~podcast/swr1/podcast-swr1-leute-100.xml",
+   "websiteUrl": "https://www.swr1.de/",
+   "register": "gemischt",
+   "format": "moderation_mit_gast",
+   "levelDe": "C1",
+   "topicsDe": [
+    "Baden-Württemberg",
+    "Interview",
+    "Gesellschaft"
+   ],
+   "regionDe": "Baden-Württemberg",
+   "licenseName": "Alle Rechte vorbehalten",
+   "licenseUrl": null,
+   "licenseCheck": "needs_license_check",
+   "active": true,
+   "priority": 3,
+   "notesDe": "Tägliches Interview aus dem SWR1-Studio in Stuttgart; meist Standardsprache mit südwestdeutscher Färbung.",
+   "transcriptInFeed": null,
+   "transcriptCheckedOn": null
   },
   {
    "id": "dlfn_liebe",

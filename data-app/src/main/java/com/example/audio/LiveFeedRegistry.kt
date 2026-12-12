@@ -26,8 +26,14 @@ data class LiveFeed(
     val notesDe: String,
     val warningDe: String?,
     val transcriptInFeed: Boolean?,
-    val transcriptCheckedOn: String?
+    val transcriptCheckedOn: String?,
+    /** Region the feed comes from (12 Dec 2026: "Baden-Württemberg" for Stuttgart and Swabian feeds), else null. */
+    val regionDe: String? = null,
+    /** Explore source tag; [SWABIAN_TAG] marks real Swabian dialect in the audio. */
+    val sourceTag: String? = null
 ) {
+    val isSwabian: Boolean get() = sourceTag == SWABIAN_TAG
+
     /** Spec for [PodcastRssClient.fetchFeed]. The `reg_` prefix keeps its cache file apart from catalogue feeds. */
     fun toFeedSpec(): PodcastFeedSpec = PodcastFeedSpec(
         id = "reg_$id",
@@ -46,6 +52,9 @@ data class LiveFeed(
     }
 }
 
+/** Same tag the Explore screen labels "Schwäbisch". */
+const val SWABIAN_TAG = "REGIONAL_SWABIAN"
+
 data class LiveFeedRegistry(val feeds: List<LiveFeed>, val skipped: List<String>) {
     companion object {
         val EMPTY = LiveFeedRegistry(emptyList(), emptyList())
@@ -56,6 +65,7 @@ object LiveFeedRegistryLoader {
     private const val TAG = "LiveFeedRegistry"
     const val FILE = "podcasts/feed_registry.json"
     private val REGISTERS = setOf("umgangssprachlich", "gemischt", "standardsprachlich")
+    private val SOURCE_TAGS = setOf(SWABIAN_TAG)
 
     /** Failure = file missing or not JSON. An empty list is a success. */
     fun load(context: Context?): Result<LiveFeedRegistry> {
@@ -67,7 +77,7 @@ object LiveFeedRegistryLoader {
     }
 
     /**
-     * Active feeds only, ordered: feeds with a published transcript first, then by `priority` (1 = core),
+     * Active feeds only, ordered: feeds with a published transcript first, regional feeds first within each group, then by `priority` (1 = core),
      * then file order. A broken entry is skipped and listed in [LiveFeedRegistry.skipped]; it never
      * takes the other feeds down.
      */
@@ -84,7 +94,13 @@ object LiveFeedRegistryLoader {
         }
         skipped.forEach { runCatching { Log.w(TAG, "skipped $it") } }
         val ordered = feeds.withIndex().sortedWith(
-            compareBy<IndexedValue<LiveFeed>>({ if (it.value.transcriptInFeed == true) 0 else 1 }, { it.value.priority }, { it.index })
+            compareBy<IndexedValue<LiveFeed>>(
+                { if (it.value.transcriptInFeed == true) 0 else 1 },
+                // 12 Dec 2026: the learner lives in Stuttgart, so regional feeds lead their group.
+                { if (it.value.regionDe != null) 0 else 1 },
+                { it.value.priority },
+                { it.index }
+            )
         ).map { it.value }
         return LiveFeedRegistry(ordered, skipped)
     }
@@ -111,6 +127,8 @@ object LiveFeedRegistryLoader {
         val transcriptInFeed = if (!o.has("transcriptInFeed") || o.isNull("transcriptInFeed")) null else o.getBoolean("transcriptInFeed")
         val checkedOn = o.optNonBlank("transcriptCheckedOn")
         require(transcriptInFeed == null || checkedOn != null) { "transcriptInFeed needs transcriptCheckedOn" }
+        val sourceTag = o.optNonBlank("sourceTag")
+        require(sourceTag == null || sourceTag in SOURCE_TAGS) { "unknown sourceTag $sourceTag" }
         return LiveFeed(
             id = id,
             title = requireNotNull(o.optNonBlank("title")) { "missing title" },
@@ -123,7 +141,9 @@ object LiveFeedRegistryLoader {
             notesDe = o.optNonBlank("notesDe").orEmpty(),
             warningDe = o.optNonBlank("warningDe"),
             transcriptInFeed = transcriptInFeed,
-            transcriptCheckedOn = checkedOn
+            transcriptCheckedOn = checkedOn,
+            regionDe = o.optNonBlank("regionDe"),
+            sourceTag = sourceTag
         )
     }
 }

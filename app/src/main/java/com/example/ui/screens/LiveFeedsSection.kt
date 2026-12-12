@@ -62,10 +62,16 @@ import com.example.ui.ds.StateBlockVariant
 internal const val LIVE_FEEDS_TITLE = "Neue Folgen aus den Feeds"
 internal const val LIVE_TRANSCRIPT_CHIP = "Transkript vom Anbieter"
 internal const val LIVE_NO_TRANSCRIPT_CHIP = "Ohne Transkript"
+internal const val LIVE_SWABIAN_CHIP = "Schwäbisch"
 
-/** Chips on a feed card: the register, and the transcript note only where a check of the feed found transcripts. */
+/**
+ * Chips on a feed card: the register, "Schwäbisch" for real dialect, the region for other regional feeds, and the
+ * transcript note only where a check of the feed found transcripts.
+ */
 internal fun liveFeedChips(feed: LiveFeed): List<String> = listOfNotNull(
     feed.registerDe,
+    LIVE_SWABIAN_CHIP.takeIf { feed.isSwabian },
+    feed.regionDe?.takeIf { !feed.isSwabian }?.let { "aus $it" },
     LIVE_TRANSCRIPT_CHIP.takeIf { feed.transcriptInFeed == true }
 )
 

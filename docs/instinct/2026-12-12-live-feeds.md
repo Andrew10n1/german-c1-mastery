@@ -51,3 +51,17 @@ catalogue keeps its list).
   round, priority 1, warning note), Lage der Nation, Raumzeit, Flurfunk Geschichte, China und wir.
 - `PodcastTranscriptRepository.parseTimed`: a malformed or zero-length cue is skipped instead of failing the whole
   transcript (`TolerantVttTest`).
+
+## Slice 3: Swabian and Stuttgart listening (branch `claude/live-feeds-swabian`)
+Andrew lives in Stuttgart and asked for Swabian accent and local content (12 Dec 2026). Feed URLs from the iTunes
+lookup API, feeds read through a web fetcher on 12 Dec 2026:
+| Feed | Region / dialect | Transcript in feed |
+| --- | --- | --- |
+| Sag bloß! Der Schwäbische Alb Podcast (Alblust, `sag-bloss.podigee.io`) | Swabian Alb, Mundart, `REGIONAL_SWABIAN` | yes, VTT + JSON |
+| PodCannstatt (StN/StZ, VfB weekly) | Stuttgart | some items (VTT) |
+| Schwäbisch für Anfänger (StZ, 11 episodes, 2022) | Swabian, `REGIONAL_SWABIAN` | no |
+| SWR1 Leute (SWR Stuttgart, daily interview) | Baden-Württemberg | not checked (swr.de blocked for the fetcher) |
+
+New registry fields `regionDe` and `sourceTag` (only `REGIONAL_SWABIAN` is accepted, same tag Explore labels
+"Schwäbisch"). Cards show a "Schwäbisch" chip or "aus Baden-Württemberg"; regional feeds lead their group in the list.
+Looked at and not added: Spatzemitsoos (one episode from 2020), SWR Aktuell BW (TV, already a video feed).

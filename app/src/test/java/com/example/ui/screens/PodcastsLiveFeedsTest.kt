@@ -97,6 +97,10 @@ class PodcastsLiveFeedsTest {
     @Test fun chipHelpers() {
         assertEquals(listOf("locker bis sachlich", LIVE_TRANSCRIPT_CHIP), liveFeedChips(feed))
         assertEquals(listOf("locker bis sachlich"), liveFeedChips(feed.copy(transcriptInFeed = false)))
+        assertEquals(listOf("umgangssprachlich", LIVE_SWABIAN_CHIP, LIVE_TRANSCRIPT_CHIP),
+            liveFeedChips(feed.copy(register = "umgangssprachlich", regionDe = "Baden-Württemberg", sourceTag = com.example.audio.SWABIAN_TAG)))
+        assertEquals(listOf("locker bis sachlich", "aus Baden-Württemberg"),
+            liveFeedChips(feed.copy(transcriptInFeed = null, regionDe = "Baden-Württemberg")))
         assertEquals(LIVE_TRANSCRIPT_CHIP, liveEpisodeTranscriptChip(withTranscript))
         assertEquals(LIVE_NO_TRANSCRIPT_CHIP, liveEpisodeTranscriptChip(audioOnly))
     }
