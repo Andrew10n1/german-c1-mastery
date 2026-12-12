@@ -23,6 +23,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -103,6 +104,8 @@ fun SonareWelcomeScreen(
         )
         // Restrained violet bloom behind the wordmark: one soft light, no rings.
         Box(Modifier.fillMaxSize().sonareGlow(color = PaletteB.AccentViolet, alpha = 0.34f, centerX = 0.28f, centerY = 0.52f, radiusFraction = 0.62f))
+        // Premium pass (12 Dec 2026): the first screen breathes - the living aurora drifts over the photo.
+        com.example.ui.ds.SonareAurora(modifier = Modifier.fillMaxSize(), weightTop = 0.62f, intensity = 0.75f)
         BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
             val viewport = maxHeight
             Column(
@@ -208,19 +211,24 @@ private fun WelcomeGoalCard(
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
             WELCOME_GOAL_OPTIONS.forEach { minutes ->
                 val on = chosen == minutes
-                val chipShape = RoundedCornerShape(12.dp)
+                val chipShape = RoundedCornerShape(14.dp)
+                // Premium pass: the choice lights up with an eased fill and a small lift, not a hard swap.
+                val fill by androidx.compose.animation.animateColorAsState(
+                    if (on) PaletteB.AccentViolet.copy(alpha = 0.30f) else Color.White.copy(alpha = 0.06f), label = "goal_fill"
+                )
+                val rim by androidx.compose.animation.animateColorAsState(
+                    if (on) PaletteB.AccentVioletLight else Color.White.copy(alpha = 0.14f), label = "goal_rim"
+                )
+                val lift by androidx.compose.animation.core.animateFloatAsState(if (on) 1.04f else 1f, label = "goal_lift")
                 Column(
                     modifier = Modifier
                         .weight(1f)
                         .editorialPress(onClick = { onChoose(minutes) }, role = Role.RadioButton)
                         .semantics { selected = on }
+                        .graphicsLayer { scaleX = lift; scaleY = lift }
                         .clip(chipShape)
-                        .background(if (on) PaletteB.AccentViolet.copy(alpha = 0.22f) else Color.White.copy(alpha = 0.06f))
-                        .border(
-                            1.dp,
-                            if (on) PaletteB.AccentVioletLight else Color.White.copy(alpha = 0.14f),
-                            chipShape
-                        )
+                        .background(fill)
+                        .border(1.dp, rim, chipShape)
                         .heightIn(min = 64.dp)
                         .padding(vertical = 8.dp)
                         .testTag("welcome_goal_$minutes"),

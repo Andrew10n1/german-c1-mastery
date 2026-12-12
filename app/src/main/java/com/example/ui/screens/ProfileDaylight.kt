@@ -190,6 +190,11 @@ internal fun DaylightProfileHeader(
             }
     ) {
         if (photo != null) MastheadPhoto(photo, photoFocusY, Modifier.matchParentSize())
+        // Premium pass (12 Dec 2026): mastheads without a photo or scene carry the living aurora, so
+        // Profil, Einstellungen and the insight pages open on the same lit violet as Studio.
+        if (photo == null && scene == null) {
+            com.example.ui.ds.SonareAurora(modifier = Modifier.matchParentSize(), weightTop = 0.85f, intensity = 0.8f)
+        }
         scene?.invoke()
         val availablePx = with(density) { (maxWidth - 44.dp).roundToPx() }
         val sizes = listOf(78.dp, 70.dp, 64.dp, 56.dp)
