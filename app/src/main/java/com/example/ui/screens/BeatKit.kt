@@ -79,7 +79,7 @@ internal fun BeatGhost(
 ) {
     val label = text.trim()
     when {
-        label.contains("Überspringen") -> com.example.ui.ds.AppButton(label, onClick, modifier, com.example.ui.ds.AppButtonStyle.Tertiary, tag = testTag)
+        label.contains("überspringen", ignoreCase = true) -> com.example.ui.ds.AppButton(label, onClick, modifier, com.example.ui.ds.AppButtonStyle.Tertiary, tag = testTag)
         label.startsWith("Zurück") -> com.example.ui.ds.AppButton(
             label, onClick, modifier, com.example.ui.ds.AppButtonStyle.Secondary,
             icon = Icons.AutoMirrored.Rounded.ArrowBack, tag = testTag

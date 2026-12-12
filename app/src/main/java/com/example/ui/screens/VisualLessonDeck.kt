@@ -256,7 +256,7 @@ fun VisualLessonDeck(
                 BeatGhost(text = "Zurück", onClick = { back() }, modifier = Modifier.weight(1f))
                 Spacer(Modifier.size(10.dp))
             }
-            BeatGhost(text = "Überspringen", onClick = onFinished, modifier = Modifier.weight(1f))
+            BeatGhost(text = "Karten überspringen", onClick = onFinished, modifier = Modifier.weight(1f), testTag = "visual_deck_skip")
         }
     }
 }
@@ -304,7 +304,8 @@ private fun SeeStage(
         )
         Text(
             slide.highlightRule,
-            style = MaterialTheme.typography.titleMedium,
+            // A pattern, not prose: never hyphenate it ("allerd-ings").
+            style = com.example.ui.ds.daylightSerif(24.sp, lineHeightEm = 1.2f).copy(hyphens = androidx.compose.ui.text.style.Hyphens.None),
             color = Color.White.copy(alpha = 0.9f),
             maxLines = 3,
             modifier = Modifier.fillMaxWidth(),

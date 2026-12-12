@@ -70,7 +70,7 @@ class SessionPlayerIndexLabelTest : RealContentBase() {
             compose.onNodeWithTag("session_cover_begin").performClick()
             repeat(3) { settle() }
         }
-        compose.onNodeWithText("TEIL ${index + 1} / $total", substring = true).assertExists()
+        compose.onNodeWithText("SCHRITT ${index + 1} VON $total", substring = true).assertExists()
     }
 
     @Test fun firstBeatShowsFirstStep() = checkLabelAt(0)

@@ -111,7 +111,7 @@ class HomeToSessionNavigationTest : BeatShotTestBase() {
         var headerFound = false
         repeat(20) {
             settle()
-            if (compose.onAllNodesWithText("TEIL 1 /", substring = true).fetchSemanticsNodes().isNotEmpty()) {
+            if (compose.onAllNodesWithText("SCHRITT 1 VON", substring = true).fetchSemanticsNodes().isNotEmpty()) {
                 headerFound = true
                 return@repeat
             }
@@ -120,7 +120,7 @@ class HomeToSessionNavigationTest : BeatShotTestBase() {
             System.err.println("HEADER DEBUG tree:\n" + compose.onRoot().printToString().take(4000))
         }
         // First-step label on the real destination.
-        compose.onNodeWithText("TEIL 1 /", substring = true).assertExists()
+        compose.onNodeWithText("SCHRITT 1 VON", substring = true).assertExists()
         shot("nav_session_after_first_install_start")
         // 2 Dec 2026 (Instinct, lane G): stop ViewModel work before closing
         // the database so its crash cannot leak into the next TestScope test.

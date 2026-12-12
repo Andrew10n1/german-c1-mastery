@@ -229,7 +229,7 @@ private fun SessionHeader(
                 onExit?.let { SessionExitDisc(it) }
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "TEIL $currentSector / $totalSectors  ·  ≈ $etaMinutes min",
+                        text = "SCHRITT $currentSector VON $totalSectors  ·  ≈ $etaMinutes MIN",
                         style = com.example.ui.ds.DaylightLabel,
                         color = com.example.ui.ds.SonareColor.TextSecondary
                     )

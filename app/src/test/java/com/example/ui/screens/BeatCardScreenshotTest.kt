@@ -1195,7 +1195,7 @@ class BeatPilotStageShotTest : BeatShotTestBase() {
                 tree.contains("keine Aufgaben") || tree.contains("wird vorbereitet")
             // Chrome texts that exist even with a blank body.
             val chrome = listOf(
-                "Weiter zum nächsten Schritt", "Strategie:", "PRÄZISION:", "TEIL ", "LIVE",
+                "Weiter zum nächsten Schritt", "Strategie:", "PRÄZISION:", "TEIL ", "SCHRITT ", "LIVE",
                 "SESSION", beat.targetPillar.shortLabel, beat.beatType.shortSectorLabel,
                 "~${beat.estimatedMinutes} min", "Zurück", "min"
             )

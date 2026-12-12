@@ -217,7 +217,8 @@ fun VisualSessionBeat(
         // Theme ambient backdrop
         // 4 Dec 2026 (redesign worker 1): immersive accent backdrop per beat type replaces the flat ambient gradient.
         val (beatAccent, beatScene) = beatLook(visualBeatType)
-        com.example.ui.ds.ImmersiveBackdrop(accent = beatAccent, decor = com.example.ui.ds.HeroDecor.Dots) {}
+        // Premium wave 1 (12 Dec 2026): no opaque backdrop or 2 dp rule here; the session shell owns the stage,
+        // so its violet wash continues behind the step instead of a box with a line across it.
         // Focus Stage scene stage (item 1): full-bleed key art for this beat's
         // scene type, drifting slowly behind the content, scrimmed for readability.
         val stageSceneType = beat.personalizedExercise?.visualSceneType

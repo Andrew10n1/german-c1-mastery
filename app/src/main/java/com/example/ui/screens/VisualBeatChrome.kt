@@ -92,7 +92,7 @@ internal fun VisualBeatTopBar(
             }
 
             // 2 Dec 2026: the pillar pill and the minutes estimate row is gone; the wrapper header
-            // already shows "TEIL x / y · ≈ n min", so the step card gets the space.
+            // already shows "SCHRITT x VON y · ≈ n MIN", so the step card gets the space.
         }
     }
 }
