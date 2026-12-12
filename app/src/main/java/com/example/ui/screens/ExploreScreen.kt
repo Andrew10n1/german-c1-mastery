@@ -791,10 +791,16 @@ private fun ResourceStudyCard(
             // no-transcript state meanwhile.
             val context = LocalContext.current
             var videoOutcome by remember(resource.url) { mutableStateOf<VideoTranscriptIngestion.StudyOutcome?>(null) }
-            LaunchedEffect(resource.url) {
-                videoOutcome = if (resource.format == GermanResourceFormat.VIDEO) {
-                    withContext(Dispatchers.IO) { VideoTranscriptRepository.outcomeFor(context, resource) }
-                } else null
+            var videoOutcomeFailed by remember(resource.url) { mutableStateOf(false) }
+            var videoOutcomeTick by remember(resource.url) { mutableStateOf(0) }
+            LaunchedEffect(resource.url, videoOutcomeTick) {
+                videoOutcomeFailed = false
+                if (resource.format == GermanResourceFormat.VIDEO) {
+                    // A failed lookup is its own state (error + retry), never shown as "not curated".
+                    runCatching { withContext(Dispatchers.IO) { VideoTranscriptRepository.outcomeFor(context, resource) } }
+                        .onSuccess { videoOutcome = it }
+                        .onFailure { if (it is kotlinx.coroutines.CancellationException) throw it; videoOutcomeFailed = true }
+                } else videoOutcome = null
             }
             if (resource.format == GermanResourceFormat.VIDEO) {
                 DaylightNightScope {
@@ -802,6 +808,9 @@ private fun ResourceStudyCard(
                     resourceUrl = resource.url,
                     title = resource.title,
                     transcriptOutcome = videoOutcome,
+                    transcriptLoading = videoOutcome == null && !videoOutcomeFailed,
+                    transcriptError = videoOutcomeFailed,
+                    onRetryTranscript = { videoOutcomeTick++ },
                     posterImageUrl = resource.imageUrl,
                     posterImageCredit = resource.imageCreditDe,
                     posterHero = variedDomainHero(resource.heroDomain, resource.id),
