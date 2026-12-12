@@ -348,7 +348,7 @@ internal fun HeuteCover(
                     HeuteGoalRing(
                         minutesToday = minutesToday,
                         goalMinutes = goalMinutes,
-                        ringSize = if (compact) 64.dp else 72.dp
+                        ringSize = if (compact) 68.dp else 72.dp
                     )
                 }
                 Column(

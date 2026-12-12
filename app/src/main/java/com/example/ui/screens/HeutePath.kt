@@ -245,7 +245,7 @@ private fun HeutePathRail(steps: List<HeutePathStep>, modifier: Modifier = Modif
                 }
                 Text(
                     text = step.label,
-                    style = MaterialTheme.typography.labelMedium,
+                    style = MaterialTheme.typography.labelMedium.copy(fontSize = 11.sp),
                     color = when (step.state) {
                         PathStepState.NEXT -> PaletteB.TextPrimary
                         PathStepState.DONE -> PaletteB.TextPrimary.copy(alpha = 0.8f)
