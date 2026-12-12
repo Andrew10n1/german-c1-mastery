@@ -131,12 +131,17 @@ data class PlanReason(
 /** A Hörbuch clip stint offered on top of the session (reuses the existing Hörbuch route). */
 data class HoerbuchStint(val minutes: Int, val daysSinceLast: Int?, val textDe: String)
 
+/** Real-voice shadowing offered on a speaking day (12 Dec 2026): sentences of human Hörbuch recordings to repeat. */
+data class ShadowingStint(val minutes: Int, val textDe: String)
+
 object DailySessionPlanner {
 
     /** Days without opening the Hörbuch after which a listening-focus day adds a Hörbuch stint. */
     const val HOERBUCH_GAP_DAYS = 3
     private const val HOERBUCH_MAX_MINUTES = 5
     private const val HOERBUCH_MIN_MINUTES = 3
+    private const val SHADOW_MIN_MINUTES = 2
+    private const val SHADOW_MAX_MINUTES = 5
 
     /** The loop phase that trains a skill most directly. */
     fun phaseForSkill(skill: C1SkillDomain): SessionPhase = when (skill) {
@@ -231,6 +236,26 @@ object DailySessionPlanner {
             "Hörfokus und das Hörbuch war zuletzt vor $daysSinceLast Tagen offen: $minutes Min Hörbuch-Clip."
         }
         return HoerbuchStint(minutes, daysSinceLast, text)
+    }
+
+
+    /**
+     * Speaking-day variant (12 Dec 2026, engine wave 2): when speaking leads today (weekly profile or the measured primary
+     * skill), offer a short real-voice shadowing round from the Produce budget, so the model speech is a human recording
+     * rather than a drafted prompt. Up to half the Produce minutes, [SHADOW_MIN_MINUTES]..[SHADOW_MAX_MINUTES]; null
+     * otherwise (no filler).
+     */
+    fun shadowingStint(
+        profile: SessionProfile,
+        primary: C1SkillDomain,
+        produceMinutes: Int,
+        available: Boolean = true
+    ): ShadowingStint? {
+        if (!available) return null
+        if (profile != SessionProfile.SPEAKING && primary != C1SkillDomain.SPEAKING) return null
+        val minutes = (produceMinutes / 2).coerceAtMost(SHADOW_MAX_MINUTES)
+        if (minutes < SHADOW_MIN_MINUTES) return null
+        return ShadowingStint(minutes, "Sprechfokus: $minutes Min Nachsprechen mit echter Sprecherstimme (Hörbuch-Sätze).")
     }
 
 

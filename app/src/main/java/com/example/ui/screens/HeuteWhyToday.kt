@@ -34,7 +34,9 @@ internal data class WhyTodayModel(
     val summaryDe: String,
     /** Expanded lines, grouped by phase in loop order (whole-session reasons first). */
     val lines: List<Pair<String?, String>>,
-    val hoerbuch: HoerbuchStint?
+    val hoerbuch: HoerbuchStint?,
+    /** Real-voice shadowing on a speaking day (12 Dec 2026). */
+    val shadowing: com.example.domain.engine.ShadowingStint? = null
 ) {
     val reasonCount: Int get() = lines.size
 }
@@ -47,7 +49,9 @@ internal fun whyTodayModel(
     if (plan == null) return null
     val listenMinutes = plan.phases.firstOrNull { it.phase == SessionPhase.LISTEN }?.minutes ?: 0
     val stint = DailySessionPlanner.hoerbuchStint(plan.profile, plan.primarySkill, listenMinutes, hoerbuchDaysSince)
-    if (plan.reasons.isEmpty() && stint == null) return null
+    val produceMinutes = plan.phases.firstOrNull { it.phase == SessionPhase.PRODUCE }?.minutes ?: 0
+    val shadow = DailySessionPlanner.shadowingStint(plan.profile, plan.primarySkill, produceMinutes)
+    if (plan.reasons.isEmpty() && stint == null && shadow == null) return null
     fun reasonText(reason: com.example.domain.engine.PlanReason): String {
         if (reason.kind != PlanReasonKind.DUE_REVIEWS) return reason.textDe
         val backlog = reason.numbers.firstOrNull() ?: return reason.textDe
@@ -61,9 +65,10 @@ internal fun whyTodayModel(
     }
     val lines = plan.reasons.sortedBy { r -> r.phase?.let { SessionPhase.LOOP.indexOf(it) } ?: -1 }
         .map { (if (it.phase == SessionPhase.RETAIN) "Wortschatz wiederholen" else it.phase?.labelDe) to reasonText(it) } +
-        (stint?.let { listOf(SessionPhase.LISTEN.labelDe to it.textDe) } ?: emptyList())
-    val summary = plan.reasons.firstOrNull()?.let(::reasonText) ?: requireNotNull(stint).textDe
-    return WhyTodayModel(summary, lines.distinctBy { it.second }, stint)
+        (stint?.let { listOf(SessionPhase.LISTEN.labelDe to it.textDe) } ?: emptyList()) +
+        (shadow?.let { listOf(SessionPhase.PRODUCE.labelDe to it.textDe) } ?: emptyList())
+    val summary = plan.reasons.firstOrNull()?.let(::reasonText) ?: stint?.textDe ?: requireNotNull(shadow).textDe
+    return WhyTodayModel(summary, lines.distinctBy { it.second }, stint, shadow)
 }
 
 /** When the Hörbuch route was last opened (local epoch day), for the Hörbuch-day rule. */
@@ -85,7 +90,7 @@ internal fun additionalReasonLabel(count: Int): String =
     if (count == 1) "1 weiterer Grund" else "$count weitere Gründe"
 
 @Composable
-internal fun HeuteWhyTodayLine(model: WhyTodayModel, onOpenHoerbuch: () -> Unit) {
+internal fun HeuteWhyTodayLine(model: WhyTodayModel, onOpenHoerbuch: () -> Unit, onOpenShadowing: () -> Unit = {}) {
     val palette = LocalVibePalette.current
     var expanded by rememberSaveable { mutableStateOf(false) }
     val more = model.lines.filterNot { it.second == model.summaryDe }
@@ -122,6 +127,14 @@ internal fun HeuteWhyTodayLine(model: WhyTodayModel, onOpenHoerbuch: () -> Unit)
                 text = "Hörbuch-Clip · ${stint.minutes} Min",
                 onClick = onOpenHoerbuch,
                 tag = "heute_hoerbuch_stint",
+                primary = false
+            )
+        }
+        model.shadowing?.let { stint ->
+            com.example.ui.ds.ImmersiveButton(
+                text = "Nachsprechen · ${stint.minutes} Min",
+                onClick = onOpenShadowing,
+                tag = "heute_shadowing_stint",
                 primary = false
             )
         }
