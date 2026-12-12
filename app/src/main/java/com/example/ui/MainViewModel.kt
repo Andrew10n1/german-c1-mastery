@@ -1442,6 +1442,8 @@ class MainViewModel internal constructor(
                     }
             }
         }
+        // Resource pipeline (12 Dec 2026): captions of the pooled YouTube videos become study texts for the daily card.
+        launchGuarded(Dispatchers.IO) { harvestVideoTranscripts() }
         runCatching {
             val feeds = com.example.audio.VideoFeedLibrary.feeds
             val epochDay = Math.floorDiv(System.currentTimeMillis(), 86_400_000L).toInt()
@@ -1482,10 +1484,87 @@ class MainViewModel internal constructor(
                     band = com.example.domain.engine.TextLevelEstimator.estimate(body, ranks)?.band
                 )
             }
+            // Transcripts of videos/podcasts harvested this run go through the same vet + rank + extract path.
+            com.example.data.resource.LiveTextPool.mediaSnapshot().forEach { m ->
+                candidates += m.copy(band = com.example.domain.engine.TextLevelEstimator.estimate(m.text, ranks)?.band)
+            }
             val comfort = com.example.domain.engine.LevelCalibration.comfortBand(
                 com.example.ui.screens.LevelCalibrationStore.load(app)
             )
-            com.example.data.resource.LiveTextPool.update(candidates, comfort)
+            // Resource pipeline (12 Dec 2026): vet and rank by the learner's own evidence (open Fehler-Journal entries,
+            // recent accuracy per exercise kind, comfort band, interests). Any failure reading the evidence falls back to
+            // the level-fit order, exactly as before.
+            val signals = runCatching {
+                val records = com.example.data.settings.ErrorJournalStore.load(app.errorJournalDataStore)
+                com.example.domain.engine.LearnerTextSignals(
+                    errorCategoryCounts = com.example.domain.engine.ExerciseTypeSelector.categoryCounts(records),
+                    kindAccuracy = com.example.ui.screens.ExerciseKindStatsStore.accuracies(app),
+                    comfort = comfort,
+                    interests = effectiveNow(),
+                    preferListening = com.example.domain.model.C1SkillDomain.LISTENING in
+                        com.example.domain.engine.WeeklyRhythm.focusSkillsForEpochDay(
+                            Math.floorDiv(System.currentTimeMillis(), 86_400_000L)
+                        )
+                )
+            }.getOrNull()
+            if (signals != null) com.example.data.resource.LiveTextPool.updateRanked(candidates, ranks, signals)
+            else com.example.data.resource.LiveTextPool.update(candidates, comfort)
+        }
+    }
+
+    /**
+     * Resource pipeline (12 Dec 2026): German captions of up to [MAX_VIDEO_TRANSCRIPTS] pooled YouTube videos (the existing
+     * caption repository: uploader captions first, automatic ones labelled as such). Each transcript becomes a VIDEO study
+     * text that plays in the app's embed player; texts without enough punctuated sentences are rejected later by the vetter.
+     * A miss is normal (the endpoint often answers empty) and changes nothing.
+     */
+    private val MAX_VIDEO_TRANSCRIPTS = 4
+
+    private suspend fun harvestVideoTranscripts() {
+        runCatching {
+            val app = getApplication<Application>()
+            if (!com.example.data.resource.ConnectivityMonitor.isOnline(app)) return@runCatching
+            val known = com.example.data.resource.LiveTextPool.mediaSnapshot().map { it.id }.toSet()
+            val videos = com.example.data.resource.LiveVideoPool.snapshot()
+                .filter { it.youTubeId != null && "video:${it.id}" !in known }
+                .take(MAX_VIDEO_TRANSCRIPTS)
+            val texts = videos.mapNotNull { v ->
+                val result = com.example.data.resource.YouTubeCaptionRepository.load(v.youTubeId.orEmpty())
+                val t = (result as? com.example.youtube.YouTubeCaptionResult.Available)?.transcript ?: return@mapNotNull null
+                com.example.domain.engine.StudyMediaText.attachment(
+                    id = "video:${v.id}", title = v.title, sourceName = v.sourceName, sourceUrl = v.pageUrl,
+                    cues = t.cues, media = com.example.domain.engine.StudyMediaKind.VIDEO,
+                    noticeDe = t.kind.noticeDe, youTubeId = v.youTubeId
+                )
+            }
+            if (texts.isNotEmpty()) {
+                com.example.data.resource.LiveTextPool.addMediaTexts(texts)
+                warmLiveTextPool()
+            }
+        }
+    }
+
+    /**
+     * Resource pipeline (12 Dec 2026): fetches up to [com.example.domain.engine.ResourceHarvestPlanner.MAX_PER_RUN] new live
+     * articles chosen by [com.example.domain.engine.ResourceHarvestPlanner] through the reader's own cached path (paywall
+     * refusal and the 24 h cache rules unchanged), then rebuilds the Text des Tages pool. Offline or on any failure the
+     * pool keeps what it had. Only feeds already in the app are used; no new hosts.
+     */
+    private suspend fun harvestFreshTexts() {
+        runCatching {
+            val app = getApplication<Application>()
+            if (!com.example.data.resource.ConnectivityMonitor.isOnline(app)) return@runCatching
+            val dao = com.example.data.local.AppDatabase.getInstance(app).cachedArticleDao()
+            val picks = com.example.domain.engine.ResourceHarvestPlanner.select(
+                com.example.data.resource.LiveResourcePool.snapshot(),
+                dao.cachedUrls().toSet(),
+                effectiveNow()
+            )
+            var fetched = 0
+            for (resource in picks) {
+                if (com.example.data.resource.NativeArticleRepository.loadWithCache(resource, dao).isSuccess) fetched++
+            }
+            if (fetched > 0) warmLiveTextPool()
         }
     }
 
@@ -1505,7 +1584,12 @@ class MainViewModel internal constructor(
     private suspend fun warmLiveResourcesAndPrepareAuthenticLesson() {
         runCatching {
             GermanLearningResourceDiscovery.discoverForExplore(getApplication(), null, effectiveNow(), false)
-                .onSuccess { com.example.data.resource.LiveResourcePool.update(it.resources) }
+                .onSuccess {
+                    com.example.data.resource.LiveResourcePool.update(it.resources)
+                    // Resource pipeline (12 Dec 2026): fetch a few fresh article bodies in the background, then re-rank the
+                    // Text des Tages pool. Runs on its own job so preparing today's lesson below never waits on it.
+                    launchGuarded(Dispatchers.IO) { harvestFreshTexts() }
+                }
         }
         val state = withTimeoutOrNull(30_000L) { controlState.filterNotNull().first() }
             ?: return
