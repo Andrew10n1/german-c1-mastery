@@ -3,6 +3,9 @@ package com.example.data.curriculum
 import android.content.Context
 import android.util.Log
 import com.example.domain.model.C1Pillar
+import com.example.domain.model.C1QuizItem
+import com.example.domain.model.ErrorArchetype
+import com.example.domain.model.VisualDiagramType
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -52,6 +55,48 @@ object GrammarClozeLoader {
         // 9 Dec 2026: colloquial German (Wiktionary CC BY-SA 4.0, Tatoeba CC BY 2.0 FR); built by scripts/build_colloquial_batches.py
         "c1_cloze_umgangssprache_010_wiktionary.json", "c1_cloze_umgangssprache_011_tatoeba.json"
     )
+
+    /**
+     * The cloze as a daily-session quiz probe (12 Dec 2026 engine audit, finding 3). The real sentence is the
+     * focal text, the source credit travels in [C1QuizItem.sourceResourceTitle]/[C1QuizItem.sourceResourceUrl],
+     * and the feedback states only what the original sentence says: no text is written for it.
+     */
+    fun toQuizItem(item: GrammarClozeItem): C1QuizItem {
+        val credit = listOfNotNull(item.sourceTitle, item.source).distinct().joinToString(" · ")
+        return C1QuizItem(
+            id = "cloze_${item.id}",
+            pillar = item.pillar,
+            difficulty = if (item.pillar == C1Pillar.MODALPARTIKELN) 2 else 3,
+            archetype = archetypeFor(item),
+            promptDe = item.sentenceGap,
+            contextSnippet = item.promptDe,
+            options = item.options,
+            correctIndex = item.options.indexOf(item.answer),
+            visualDiagram = if (item.pillar == C1Pillar.SATZGEFUEGE) VisualDiagramType.SENTENCE_BRACKET_ARCH
+                else VisualDiagramType.COLLOCATION_NETWORK,
+            explanationDe = "Im Originalsatz steht „${item.answer}“. Quelle: $credit (${item.licence}).",
+            explanationEn = "The original sentence uses “${item.answer}”.",
+            trapNote = "",
+            isAiGenerated = false,
+            sourceResourceTitle = "Echter Satz: $credit · ${item.author}",
+            sourceResourceUrl = item.sourceUrl,
+            sourceResourceAccessNote = item.licence,
+            grammarPatternId = com.example.domain.engine.GrammarPatternCatalog.forClozeItem(item.topic, item.answer)?.id
+        )
+    }
+
+    /** Error archetype the cloze trains, from its grammar topic or pillar. */
+    fun archetypeFor(item: GrammarClozeItem): ErrorArchetype {
+        val topic = item.topic.orEmpty()
+        return when {
+            topic.startsWith("passiv") || topic == "partizipialattribut" -> ErrorArchetype.PARTICIPLE_AGREEMENT
+            topic == "praep_dativ" || topic == "nominalstil_genitivpraeposition" -> ErrorArchetype.CASE_GOVERNMENT
+            item.pillar == C1Pillar.KONJUNKTIV -> ErrorArchetype.MOOD_MODALITY
+            item.pillar == C1Pillar.SATZGEFUEGE -> ErrorArchetype.WORD_ORDER_KLAMMER
+            item.pillar == C1Pillar.NOMINALISIERUNG -> ErrorArchetype.CASE_GOVERNMENT
+            else -> ErrorArchetype.REGISTER_COLLOCATION
+        }
+    }
 
     fun load(context: Context?): List<GrammarClozeItem> {
         if (context == null) return emptyList()

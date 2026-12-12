@@ -50,7 +50,21 @@ object SkillGapPlanner {
 
     data class Gap(val skill: C1SkillDomain, val bonus: Float, val averageScore: Int?, val assessmentCount: Int)
 
-    fun gaps(evidence: List<SkillEvidenceSnapshot>, nowMs: Long): List<Gap> {
+    /** Standard error (score points) above which a measured skill still earns a small "measure it" bonus. */
+    const val UNCERTAIN_SE = 10.0
+    const val UNCERTAIN_BONUS = 0.5f
+
+    /**
+     * [abilities] (12 Dec 2026, [SkillAbilityEstimator]): when a skill has an estimate, its precision-weighted mean
+     * replaces the plain average, and the weight of the gap is the probability that the skill really is below
+     * target instead of the count-only shrinkage n / (n + 3). A skill whose estimate is still wide gets a small
+     * bonus so the plan measures it.
+     */
+    fun gaps(
+        evidence: List<SkillEvidenceSnapshot>,
+        nowMs: Long,
+        abilities: Map<C1SkillDomain, SkillAbility> = emptyMap()
+    ): List<Gap> {
         val bySkill = evidence.associateBy { it.skill }
         return C1SkillDomain.entries.mapNotNull { skill ->
             val e = bySkill[skill]
@@ -60,14 +74,17 @@ object SkillGapPlanner {
                 avg == null || n == 0 ->
                     if (skill in CORE_SKILLS) UNMEASURED_BONUS else 0f
                 else -> {
-                    val confidence = n / (n + 3f)
-                    val gap = (TARGET_SCORE - avg).coerceAtLeast(0f)
+                    val ability = abilities[skill]
+                    val level = ability?.mean?.toFloat() ?: avg.toFloat()
+                    val confidence = ability?.probabilityBelow(TARGET_SCORE.toDouble())?.toFloat() ?: (n / (n + 3f))
+                    val gap = (TARGET_SCORE - level).coerceAtLeast(0f)
                     val declining = (e.recentChangePoints ?: 0) < -5
                     val trend = if (declining) 1f else 0f
                     val lastObserved = e.lastObservedAt
                     val stale = if (lastObserved != null && nowMs - lastObserved > STALE_MS) 1f else 0f
-                    val raw = gap * learnedGapWeight * confidence + trend + stale
-                    if (avg >= TARGET_SCORE && !declining) {
+                    val uncertain = if (ability != null && ability.standardError > UNCERTAIN_SE) UNCERTAIN_BONUS else 0f
+                    val raw = gap * learnedGapWeight * confidence + trend + stale + uncertain
+                    if (level >= TARGET_SCORE && !declining) {
                         // Strong, stable skill: bounded maintenance review space only.
                         raw.coerceIn(0f, STRONG_STALE_CAP)
                     } else {
@@ -80,6 +97,9 @@ object SkillGapPlanner {
         }.sortedByDescending { it.bonus }
     }
 
-    fun bonuses(evidence: List<SkillEvidenceSnapshot>, nowMs: Long): Map<C1SkillDomain, Float> =
-        gaps(evidence, nowMs).associate { it.skill to it.bonus }
+    fun bonuses(
+        evidence: List<SkillEvidenceSnapshot>,
+        nowMs: Long,
+        abilities: Map<C1SkillDomain, SkillAbility> = emptyMap()
+    ): Map<C1SkillDomain, Float> = gaps(evidence, nowMs, abilities).associate { it.skill to it.bonus }
 }

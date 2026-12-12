@@ -1,0 +1,73 @@
+# Resource pipeline: fetch, vet, extract, schedule (12 Dec 2026)
+
+Owner ask (12 Dec): fetch new real resources, wire them into the daily session, extract exercises from them,
+chosen by the learner's performance, mistakes and progress for the highest return per minute. All resources play
+inside the app, with transcripts.
+
+## What already existed on main (reused, not rebuilt)
+- **Discovery**: `GermanLearningResourceDiscovery` reads RSS feeds at startup into `LiveResourcePool` (articles, podcasts).
+- **In-app consumption**: articles in the native reader (`NativeArticleRepository`, tappable words), podcasts in the
+  in-app player (`podcastFeedId`), videos via `LiveVideoPool` (publisher files + YouTube embeds).
+- **Extraction**: `ArticleExerciseExtractor` + `ClauseExerciseGenerators` make rule-based exercises (gap, connector,
+  preposition/case, word order) from real sentences. No model, no invented German.
+- **Weakness → exercise kind**: `ExerciseTypeSelector` maps Fehler-Journal categories and recent accuracy to kinds.
+- **Daily slot**: `LiveTextPool` feeds the "Text des Tages" card in the session.
+
+## Gaps this pipeline closes
+1. The Text des Tages pool only held articles the learner had already opened (the cache expires after 24 h) plus
+   the bundled Originaltexte. Nothing fetched new texts on its own.
+2. No quality gate: teasers, cookie walls, duplicates and non-German pages could reach the card.
+3. The day's text was chosen by level fit and interests only, not by whether it contains practice for the
+   learner's actual weak spots.
+
+## Pipeline (v1, this slice)
+```
+LiveResourcePool (RSS, already fetched)
+  → ResourceHarvestPlanner.select     which new articles to fetch today (uncached, source-diverse, interests first, max 6)
+  → NativeArticleRepository.loadWithCache  fetch + extract body, store in the offline cache (existing path, paywall-aware)
+  → warmLiveTextPool                  cached bodies + Originaltexte → RealTextAttachment candidates
+  → ResourceVetter.vet                German? enough usable sentences? boilerplate/teaser? duplicate?
+  → ResourceRoiRanker.rank            need × yield per exercise kind, level fit, interest, per-minute cost
+  → LiveTextPool (ranked)             attachmentFor picks among the top 3 by day; card shows the "why" line
+  → SessionTextOfDay                  exercises via the existing picker, kinds ordered by the same weakness signal
+```
+
+### ROI score (pure, `ResourceRoiRanker`)
+- **need(kind)** from the same evidence as `ExerciseTypeSelector`: 1 base for GAP, + open Fehler-Journal occurrences
+  of the categories that map to the kind; × 0.2 when the kind's recent accuracy is above 90 % (mastered); × 1.5 when
+  below 60 % with enough attempts.
+- **yield(kind)**: how many valid exercises of that kind the text really produces (dry run of the extractor, capped at 5).
+- **practice** = Σ need·min(yield,5)/5 ÷ Σ need → 0..1: how much of the learner's need this text can serve.
+- **level fit**: comfort band from `LevelCalibration`: same band 1.0, one above (stretch) 0.85, one below 0.5, else 0.15;
+  unknown band 0.3; uncalibrated learner 0.5 for all.
+- **interest**: 1 when the text matches a declared interest topic.
+- **value** = 0.55·practice + 0.30·fit + 0.15·interest; **score** = value ÷ (1 + extra minutes beyond 8 ÷ 8), where
+  minutes = words ÷ 150 + 0.75 per exercise. Weights are priors, not fitted; the UI line only states real counts.
+- The "why" line is built from real numbers only, e.g. "Gewählt für deine häufigste Fehlerart (Kasus nach Präposition):
+  4 passende Stellen im Text. Niveau (Schätzung) C1.1 = dein Komfortbereich."
+
+### Honesty rules kept
+- Exercises are the text's own sentences; the card keeps the "regelbasiert, ohne KI" notice.
+- Paywalled pages are refused by the existing reader (`isAccessibleForFree=false`).
+- Free sources only; no new hosts; the harvest uses feeds already in the app.
+- Uncalibrated or signal-free learners get the old behaviour (level fit + interests), so nothing regresses offline.
+
+## v2 (same branch): video transcripts and continuous practice
+- `RealTextAttachment.media` (ARTICLE / VIDEO / PODCAST), `youTubeId`, `mediaUrl`, `noticeDe`.
+- `harvestVideoTranscripts` (MainViewModel): German captions of up to 4 pooled YouTube videos through the existing
+  `YouTubeCaptionRepository`; `StudyMediaText.fromCues` joins cues into text without adding or fixing words. Automatic
+  captions without punctuation fail the vetter by design.
+- The card header follows the medium (TEXT / VIDEO / PODCAST DES TAGES); a video plays in the app's embed player inside
+  the card, with the caption notice beside the credit.
+- Ranker: on listening days (weekly focus) a transcript gets +0.15, stated in the why line.
+- Continuous practice: after the last exercise, "Nächste Quelle üben" moves to the next item of the ranked pool
+  (`LiveTextPool.next`), skipping what was seen in this session, for as long as the pool has items.
+
+## Next slices
+2. **Podcast transcripts**: the live-feeds thread exposes `LiveTranscriptText.attachment(episode, transcript)`
+   (branch `claude/project-thread-1iwvmy`). Once merged, transcripts go through the same vet → rank path; the
+   card then links to the in-app player for the episode, and transcript notice travels with the credit.
+3. **Listening extraction**: dictation and gap-while-listening from transcript sentences with timestamps.
+4. **Sequencing across days**: remember shown texts and per-kind results per text to avoid repeats and to measure
+   learning gain per source (feeds the ranker's weights instead of priors).
+5. **Video captions**: run publisher captions (`fetch_video_captions.py` sources) through the same path.

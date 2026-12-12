@@ -17,6 +17,9 @@ import java.net.URL
 
 object PodcastRssClient {
 
+    /** Published transcript formats the app reads, best first (see [PodcastTranscriptRepository.parse]). */
+    private val TRANSCRIPT_PREFERENCE = listOf("text/vtt", "application/srt", "application/x-subrip", "application/json", "text/plain")
+
     /** Only allow secure public-looking media/transcript links from podcast feeds. */
     fun validHttpsUrl(raw: String): String? {
         val uri = runCatching { URI(raw.trim()) }.getOrNull() ?: return null
@@ -233,9 +236,16 @@ object PodcastRssClient {
                     } else if (insideItem && (tag == "podcast:transcript" || tag == "transcript")) {
                         val url = parser.getAttributeValue(null, "url").orEmpty()
                         val type = parser.getAttributeValue(null, "type").orEmpty().substringBefore(';').lowercase()
-                        if (validHttpsUrl(url) != null && type in setOf("text/plain", "text/vtt", "application/srt", "application/x-subrip", "application/json")) {
-                            transcriptUrl = validHttpsUrl(url)
-                            transcriptMimeType = type
+                        // 12 Dec 2026: Podlove feeds (Forschergeist, CRE, LNP) list one item's transcript twice, as
+                        // WebVTT and as Podcast Index JSON. Keep the best format instead of the last tag: VTT is the
+                        // smallest of the timed formats, so a three-hour talk stays under the transcript size limit.
+                        val rank = TRANSCRIPT_PREFERENCE.indexOf(type)
+                        val currentRank = transcriptMimeType?.let { TRANSCRIPT_PREFERENCE.indexOf(it) } ?: Int.MAX_VALUE
+                        if (rank in 0 until currentRank) {
+                            validHttpsUrl(url)?.let {
+                                transcriptUrl = it
+                                transcriptMimeType = type
+                            }
                         }
                     } else if (insideItem && tag == "enclosure") {
                         val encUrl = parser.getAttributeValue(null, "url").orEmpty()

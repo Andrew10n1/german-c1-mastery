@@ -10,6 +10,9 @@ import kotlin.math.roundToInt
 /** Historic short-session threshold (minutes). No longer gates the floor (applies at every length since 4 Dec 2026). 25 per the SHSVL floor sweep (4 Dec 2026, release spec v1 item 3; 28 also tested safe; model-only). */
 const val SHORT_SESSION_MINUTES = 25
 
+/** Below-floor scheduled cards at or above this count are a backlog and go ahead of new introductions (12 Dec 2026). */
+const val BELOW_FLOOR_BACKLOG = 8
+
 data class SrsCardProjection(
     val orderedSrs: List<PrioritizedSrsCard>,
     val dueCount: Int,
@@ -49,7 +52,7 @@ fun prioritizeSrsCards(
         val srsMap = srsStates.associateBy { it.cardId }
         val pillarSnapMap = snapshots.associateBy { it.pillar }
 
-        val orderedSrs = mergedVocab.map { card ->
+        val prioritized = mergedVocab.map { card ->
             val st = srsMap[card.id]
             val snap = pillarSnapMap[card.pillar]
             val retrievability = PsychometricMathEngine.computeCustomSrsRetrievability(st, now)
@@ -118,7 +121,15 @@ fun prioritizeSrsCards(
                     masteryStage
                 )
             )
-        }.sortedWith(
+        }
+        // 12 Dec 2026 engine audit, finding 5: after a break many young cards sit below the floor. Deferring all of
+        // them behind every new introduction let the backlog grow while new words kept entering. Once
+        // [BELOW_FLOOR_BACKLOG] or more are waiting, below-floor cards come right after the due ones (most
+        // salvageable, i.e. highest recall, first) and new cards wait. A few below-floor cards keep the 4 Dec order.
+        val belowFloorBacklog = shortSessionFloorPct != null && prioritized.count {
+            it.state != null && it.retrievabilityPercent < shortSessionFloorPct
+        } >= BELOW_FLOOR_BACKLOG
+        val orderedSrs = prioritized.sortedWith(
             if (shortSessionFloorPct == null) {
                 compareBy<PrioritizedSrsCard> { it.reviewPriorityTier }.thenByDescending { it.priorityScore }
             } else {
@@ -131,12 +142,18 @@ fun prioritizeSrsCards(
                 // ascending there too.
                 compareBy<PrioritizedSrsCard> {
                     when {
-                        it.state != null && it.retrievabilityPercent < shortSessionFloorPct -> 3
+                        it.state != null && it.retrievabilityPercent < shortSessionFloorPct ->
+                            if (belowFloorBacklog) 1 else 4
                         it.state != null && it.isDue -> 0
-                        it.state == null -> 1
-                        else -> 2
+                        it.state == null -> 2
+                        else -> 3
                     }
-                }.thenBy { it.retrievabilityPercent }
+                }.thenBy {
+                    // Backlog tier: most salvageable (highest recall) first; every other tier ascending as before.
+                    if (belowFloorBacklog && it.state != null && it.retrievabilityPercent < shortSessionFloorPct) {
+                        -it.retrievabilityPercent
+                    } else it.retrievabilityPercent
+                }
             }
         )
 

@@ -1,8 +1,193 @@
 {
  "schemaVersion": 1,
- "updated": "2026-12-10",
- "noteDe": "Feed-Registry für den lebenden Hören-Katalog (Design: docs/listening_living_catalogue_design.md, 10. Dez. 2026). Die Engine liest diese Feeds per RSS, erkennt neue Folgen an der guid und baut daraus Tagesplan-Inhalte. Jeder Feed notiert seine Lizenz; Lizenzen mit needs_license_check sind für diese private Version freigegeben (Entscheidung von Andrew, 10. Dez. 2026) und müssen für eine öffentliche Version geklärt werden.",
+ "updated": "2026-12-12",
+ "noteDe": "Feed-Registry für den lebenden Hören-Katalog (Design: docs/listening_living_catalogue_design.md, 10. Dez. 2026). Die Engine liest diese Feeds per RSS, erkennt neue Folgen an der guid und baut daraus Tagesplan-Inhalte. Jeder Feed notiert seine Lizenz; Lizenzen mit needs_license_check sind für diese private Version freigegeben (Entscheidung von Andrew, 10. Dez. 2026) und müssen für eine öffentliche Version geklärt werden. Seit 12. Dez. 2026 liest die App diese Datei (LiveFeedRegistryLoader) und zeigt die aktiven Feeds unter „Neue Folgen aus den Feeds“. transcriptInFeed notiert, ob die Folgen im Feed ein veröffentlichtes Transkript (<podcast:transcript>) tragen: true, false (geprüft, keins) oder null (nicht geprüft); transcriptCheckedOn ist das Prüfdatum.",
  "feeds": [
+  {
+   "id": "forschergeist",
+   "title": "Forschergeist",
+   "publisher": "Stifterverband / Metaebene (Tim Pritlove)",
+   "feedUrl": "https://feeds.metaebene.me/forschergeist/mp3",
+   "websiteUrl": "https://forschergeist.de/",
+   "register": "gemischt",
+   "format": "moderator_mit_gast",
+   "levelDe": "C1",
+   "topicsDe": [
+    "Wissenschaft",
+    "Forschung",
+    "Hochschule"
+   ],
+   "licenseName": "Alle Rechte vorbehalten (Feed-Angabe: Metaebene Personal Media)",
+   "licenseUrl": null,
+   "licenseCheck": "needs_license_check",
+   "active": true,
+   "priority": 1,
+   "notesDe": "Lange Gespräche mit Forschenden, frei gesprochen. Jede Folge hat ein Transkript im Feed (WebVTT und JSON, Podlove).",
+   "transcriptInFeed": true,
+   "transcriptCheckedOn": "2026-12-12"
+  },
+  {
+   "id": "cre",
+   "title": "CRE: Technik, Kultur, Gesellschaft",
+   "publisher": "Metaebene (Tim Pritlove)",
+   "feedUrl": "https://feeds.metaebene.me/cre/mp3",
+   "websiteUrl": "https://cre.fm/",
+   "register": "gemischt",
+   "format": "moderator_mit_gast",
+   "levelDe": "C1",
+   "topicsDe": [
+    "Technik",
+    "Kultur",
+    "Gesellschaft"
+   ],
+   "licenseName": "Alle Rechte vorbehalten (Feed-Angabe: Metaebene Personal Media)",
+   "licenseUrl": null,
+   "licenseCheck": "needs_license_check",
+   "active": true,
+   "priority": 1,
+   "notesDe": "Mehrstündige Gespräche, locker und genau. Transkripte im Feed (WebVTT und JSON, Podlove). Neue Folgen erscheinen selten.",
+   "transcriptInFeed": true,
+   "transcriptCheckedOn": "2026-12-12"
+  },
+  {
+   "id": "lnp",
+   "title": "Logbuch:Netzpolitik",
+   "publisher": "Metaebene (Tim Pritlove, Linus Neumann)",
+   "feedUrl": "https://feeds.metaebene.me/lnp/mp3",
+   "websiteUrl": "https://logbuch-netzpolitik.de/",
+   "register": "gemischt",
+   "format": "zwei_hosts",
+   "levelDe": "C1",
+   "topicsDe": [
+    "Netzpolitik",
+    "Recht",
+    "Digitales"
+   ],
+   "licenseName": "Alle Rechte vorbehalten (Feed-Angabe: Metaebene Personal Media)",
+   "licenseUrl": null,
+   "licenseCheck": "needs_license_check",
+   "active": true,
+   "priority": 2,
+   "notesDe": "Wöchentliches Gespräch zu zweit, oft ironisch. 537 von 568 Folgen tragen ein Transkript im Feed (Prüfung 8. Dez. 2026).",
+   "transcriptInFeed": true,
+   "transcriptCheckedOn": "2026-12-08"
+  },
+  {
+   "id": "freakshow",
+   "title": "Freak Show",
+   "publisher": "Metaebene (Tim Pritlove und Runde)",
+   "feedUrl": "https://feeds.metaebene.me/freakshow/mp3",
+   "websiteUrl": "https://freakshow.fm/",
+   "register": "umgangssprachlich",
+   "format": "runde",
+   "levelDe": "C1",
+   "topicsDe": [
+    "Technik",
+    "Alltag",
+    "Netzkultur"
+   ],
+   "licenseName": "Alle Rechte vorbehalten",
+   "licenseUrl": null,
+   "licenseCheck": "needs_license_check",
+   "active": true,
+   "priority": 1,
+   "notesDe": "Mehrere Leute plaudern stundenlang, fallen sich ins Wort, Berliner Färbung. Transkript im Feed (WebVTT).",
+   "warningDe": "Lange, ungeschnittene Runde; gelegentlich derbe Sprache.",
+   "transcriptInFeed": true,
+   "transcriptCheckedOn": "2026-12-12"
+  },
+  {
+   "id": "ldn",
+   "title": "Lage der Nation",
+   "publisher": "Philip Banse und Ulf Buermeyer",
+   "feedUrl": "https://feeds.lagedernation.org/feeds/ldn-mp3.xml",
+   "websiteUrl": "https://lagedernation.org/",
+   "register": "gemischt",
+   "format": "zwei_hosts",
+   "levelDe": "C1",
+   "topicsDe": [
+    "Politik",
+    "Recht",
+    "Gesellschaft"
+   ],
+   "licenseName": "Alle Rechte vorbehalten",
+   "licenseUrl": null,
+   "licenseCheck": "needs_license_check",
+   "active": true,
+   "priority": 2,
+   "notesDe": "Wöchentliches Politikgespräch zu zweit, klar und schnell. Transkript im Feed (WebVTT).",
+   "transcriptInFeed": true,
+   "transcriptCheckedOn": "2026-12-12"
+  },
+  {
+   "id": "raumzeit",
+   "title": "Raumzeit",
+   "publisher": "Metaebene (Tim Pritlove)",
+   "feedUrl": "https://feeds.metaebene.me/raumzeit/mp3",
+   "websiteUrl": "https://raumzeit-podcast.de/",
+   "register": "gemischt",
+   "format": "moderator_mit_gast",
+   "levelDe": "C1",
+   "topicsDe": [
+    "Raumfahrt",
+    "Wissenschaft",
+    "Technik"
+   ],
+   "licenseName": "Alle Rechte vorbehalten",
+   "licenseUrl": null,
+   "licenseCheck": "needs_license_check",
+   "active": true,
+   "priority": 2,
+   "notesDe": "Lange Gespräche über Raumfahrt mit Fachleuten. Transkript im Feed (WebVTT, Podlove).",
+   "transcriptInFeed": true,
+   "transcriptCheckedOn": "2026-12-12"
+  },
+  {
+   "id": "flurfunk_geschichte",
+   "title": "Flurfunk Geschichte",
+   "publisher": "Flurfunk Geschichte",
+   "feedUrl": "https://letscast.fm/podcasts/flurfunk-geschichte-23088a2e/feed",
+   "websiteUrl": "https://letscast.fm/podcasts/flurfunk-geschichte-23088a2e",
+   "register": "gemischt",
+   "format": "moderator_mit_gast",
+   "levelDe": "C1",
+   "topicsDe": [
+    "Geschichte",
+    "Erinnerung",
+    "Gesellschaft"
+   ],
+   "licenseName": "Alle Rechte vorbehalten",
+   "licenseUrl": null,
+   "licenseCheck": "needs_license_check",
+   "active": true,
+   "priority": 2,
+   "notesDe": "Gespräche mit Historikerinnen und Historikern. Transkript im Feed (WebVTT).",
+   "transcriptInFeed": true,
+   "transcriptCheckedOn": "2026-12-12"
+  },
+  {
+   "id": "china_und_wir",
+   "title": "China und wir",
+   "publisher": "Süddeutsche Zeitung",
+   "feedUrl": "https://china-und-wir.podigee.io/feed/mp3",
+   "websiteUrl": "https://china-und-wir.podigee.io/",
+   "register": "gemischt",
+   "format": "redaktionsgespraech",
+   "levelDe": "C1",
+   "topicsDe": [
+    "China",
+    "Politik",
+    "Wirtschaft"
+   ],
+   "licenseName": "Alle Rechte vorbehalten",
+   "licenseUrl": null,
+   "licenseCheck": "needs_license_check",
+   "active": true,
+   "priority": 2,
+   "notesDe": "Gespräche aus der SZ-Redaktion über China. Transkript im Feed (Podigee).",
+   "transcriptInFeed": true,
+   "transcriptCheckedOn": "2026-12-12"
+  },
   {
    "id": "dlfn_liebe",
    "title": "Eine Stunde Liebe",
@@ -23,7 +208,10 @@
    "licenseCheck": "needs_license_check",
    "active": true,
    "priority": 1,
-   "notesDe": "Sehr lockerer, persönlicher Ton; intime Themen kommen vor (Warnhinweis im Katalog)."
+   "notesDe": "Sehr lockerer, persönlicher Ton; intime Themen kommen vor (Warnhinweis im Katalog).",
+   "transcriptInFeed": null,
+   "transcriptCheckedOn": null,
+   "warningDe": "Intime Themen wie Sexualität werden offen besprochen."
   },
   {
    "id": "dlfn_wirtschaft",
@@ -45,7 +233,9 @@
    "licenseCheck": "needs_license_check",
    "active": true,
    "priority": 1,
-   "notesDe": "Wirtschaftsthemen im Plauderton; gute Brücke zwischen Alltags- und Fachwortschatz."
+   "notesDe": "Wirtschaftsthemen im Plauderton; gute Brücke zwischen Alltags- und Fachwortschatz.",
+   "transcriptInFeed": null,
+   "transcriptCheckedOn": null
   },
   {
    "id": "dlfn_film",
@@ -66,7 +256,9 @@
    "licenseCheck": "needs_license_check",
    "active": true,
    "priority": 2,
-   "notesDe": "Anfang 2025 eingestellt; Archivfolgen bleiben im Feed. Mehrere Sprecher, natürliche Unterbrechungen."
+   "notesDe": "Anfang 2025 eingestellt; Archivfolgen bleiben im Feed. Mehrere Sprecher, natürliche Unterbrechungen.",
+   "transcriptInFeed": null,
+   "transcriptCheckedOn": null
   },
   {
    "id": "dlfn_deep_talk",
@@ -87,7 +279,9 @@
    "licenseCheck": "needs_license_check",
    "active": true,
    "priority": 2,
-   "notesDe": "2023 eingestellt; Archivfolgen bleiben im Feed. Emotionale Themen, natürliche Rede."
+   "notesDe": "2023 eingestellt; Archivfolgen bleiben im Feed. Emotionale Themen, natürliche Rede.",
+   "transcriptInFeed": null,
+   "transcriptCheckedOn": null
   },
   {
    "id": "dlfk_breitband",
@@ -108,7 +302,9 @@
    "licenseCheck": "needs_license_check",
    "active": true,
    "priority": 2,
-   "notesDe": "Wochenrückblock im lockeren Duo-Ton mit Fachvokabular."
+   "notesDe": "Wochenrückblock im lockeren Duo-Ton mit Fachvokabular.",
+   "transcriptInFeed": null,
+   "transcriptCheckedOn": null
   },
   {
    "id": "gag",
@@ -129,7 +325,9 @@
    "licenseCheck": "needs_license_check",
    "active": true,
    "priority": 1,
-   "notesDe": "Das umgangssprachlichste Format im Registry: Humor, Dialektfärbung, spontane Rede."
+   "notesDe": "Das umgangssprachlichste Format im Registry: Humor, Dialektfärbung, spontane Rede.",
+   "transcriptInFeed": false,
+   "transcriptCheckedOn": "2026-12-12"
   },
   {
    "id": "nsfw",
@@ -150,7 +348,9 @@
    "licenseCheck": "needs_license_check",
    "active": false,
    "priority": 3,
-   "notesDe": "Sehr umgangssprachlich, aber NC-Klausel und vulgäre Passagen; erst nach Lizenz- und Inhaltsprüfung aktivieren."
+   "notesDe": "Sehr umgangssprachlich, aber NC-Klausel und vulgäre Passagen; erst nach Lizenz- und Inhaltsprüfung aktivieren.",
+   "transcriptInFeed": null,
+   "transcriptCheckedOn": null
   },
   {
    "id": "dlfn_history",
@@ -170,7 +370,9 @@
    "licenseCheck": "needs_license_check",
    "active": true,
    "priority": 3,
-   "notesDe": "Halbformales Gespräch mit Expertinnen und Experten; Kontrastprogramm zu den lockeren Formaten."
+   "notesDe": "Halbformales Gespräch mit Expertinnen und Experten; Kontrastprogramm zu den lockeren Formaten.",
+   "transcriptInFeed": null,
+   "transcriptCheckedOn": null
   }
  ]
 }
