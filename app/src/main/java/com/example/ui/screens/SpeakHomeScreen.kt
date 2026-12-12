@@ -5,10 +5,12 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import com.example.ui.ds.pressScale
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -88,6 +90,14 @@ import com.example.ui.theme.DsReadingBody
 import com.example.ui.components.LiveVoiceRoleplayDeck
 import com.example.ui.theme.DsReadingBodySmall
 import com.example.ui.theme.LocalVibePalette
+import com.example.ui.theme.guardedAnimateFloat
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.ui.draw.alpha
+import com.example.ui.ds.sonareReveal
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -223,6 +233,12 @@ fun SpeakHomeScreen(
                 color = androidx.compose.ui.graphics.Color.White,
                 modifier = Modifier.semantics { heading() }
             )
+            Text(
+                text = "Wähle einen Gesprächspartner, tippe das Mikrofon und sprich frei. Danach üben, was dir noch schwerfällt.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.72f),
+                modifier = Modifier.padding(top = 4.dp).testTag("speak_hero_subtitle")
+            )
         }
         // Chips sit straight on the canvas under their kicker: one box less above the voice deck.
         Column(modifier = Modifier.fillMaxWidth().testTag("speak_persona_panel"), verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
@@ -271,6 +287,7 @@ fun SpeakHomeScreen(
                 }
             }
         }
+        SpeakStageCaption()
         Surface(
             modifier = Modifier.fillMaxWidth().heightIn(min = 240.dp),
             shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
@@ -367,82 +384,64 @@ fun SpeakHomeScreen(
             }
         }
 
-        if (onOpenBundestag != null) {
-            Row(
-                Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 56.dp)
-                    .clip(RoundedCornerShape(28.dp))
-                    .background(com.example.ui.ds.Immersive.Glass)
-                    .pressScale { onOpenBundestag() }
-                    .testTag("speak_bundestag_btn")
-                    .padding(horizontal = 18.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text("Bundestagsreden", style = MaterialTheme.typography.titleMedium, color = androidx.compose.ui.graphics.Color.White)
-            }
-            Spacer(Modifier.height(DsSpace.xs))
+        if (speakingRecordings.isEmpty()) {
+            Text(
+                "Noch keine Aufnahmen. Wenn du Aufnahmen im Gespräch erlaubst, kannst du sie hier anhören und löschen.",
+                style = MaterialTheme.typography.bodySmall,
+                color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.6f),
+                modifier = Modifier.fillMaxWidth().testTag("speak_recordings_empty")
+            )
         }
 
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .heightIn(min = 56.dp)
-                .clip(RoundedCornerShape(16.dp))
-                .background(com.example.ui.ds.Immersive.Glass)
-                .pressScale { vortragOpen = true }
-                .testTag("speak_vortrag_btn")
-                .padding(horizontal = 18.dp, vertical = 10.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(Modifier.weight(1f)) {
-                Text("Teil 1 Vortrag: Themen", style = MaterialTheme.typography.titleMedium, color = androidx.compose.ui.graphics.Color.White)
-                Text("12 Vortragsthemen mit Redemitteln · KI-entworfen (modellgeschätzt)", style = MaterialTheme.typography.bodySmall, color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.65f))
-            }
+        SpeakModesHeader()
+
+        var tileIndex = 0
+        if (onOpenBundestag != null) {
+            SpeakModeTile(
+                icon = com.example.ui.icons.AppIcon.COMMANDER,
+                title = "Bundestagsreden",
+                subtitle = "Echte Reden hören und nachsprechen",
+                tag = "speak_bundestag_btn",
+                index = tileIndex++,
+                onClick = { onOpenBundestag() }
+            )
         }
-        Spacer(Modifier.height(DsSpace.xs))
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .heightIn(min = 56.dp)
-                .clip(RoundedCornerShape(16.dp))
-                .background(com.example.ui.ds.Immersive.Glass)
-                .pressScale { partnerOpen = true }
-                .testTag("speak_partner_btn")
-                .padding(horizontal = 18.dp, vertical = 10.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(Modifier.weight(1f)) {
-                Text("Teil 2 Gespräch: Partner", style = MaterialTheme.typography.titleMedium, color = androidx.compose.ui.graphics.Color.White)
-                Text("Gesprächsszenarien mit Partner · KI-entworfen (modellgeschätzt)", style = MaterialTheme.typography.bodySmall, color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.65f))
-            }
-        }
-        Spacer(Modifier.height(DsSpace.xs))
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .heightIn(min = 56.dp)
-                .clip(RoundedCornerShape(16.dp))
-                .background(com.example.ui.ds.Immersive.Glass)
-                .pressScale { kiPartnerOpen = true }
-                .testTag("speak_ki_partner_btn")
-                .padding(horizontal = 18.dp, vertical = 10.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(Modifier.weight(1f)) {
-                Text("Gesprächspartner (KI)", style = MaterialTheme.typography.titleMedium, color = androidx.compose.ui.graphics.Color.White)
-                Text("Schreib oder diktier, die KI antwortet · Korrektur als KI-Einschätzung", style = MaterialTheme.typography.bodySmall, color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.65f))
-            }
-        }
-        Spacer(Modifier.height(DsSpace.xs))
+        SpeakModeTile(
+            icon = com.example.ui.icons.AppIcon.SPEAK,
+            title = "Teil 1 Vortrag: Themen",
+            subtitle = "12 Vortragsthemen mit Redemitteln",
+            badge = "KI-entworfen (modellgeschätzt)",
+            tag = "speak_vortrag_btn",
+            index = tileIndex++,
+            onClick = { vortragOpen = true }
+        )
+        SpeakModeTile(
+            icon = com.example.ui.icons.AppIcon.CONVERSATION,
+            title = "Teil 2 Gespräch: Partner",
+            subtitle = "Gesprächsszenarien mit Partner",
+            badge = "KI-entworfen (modellgeschätzt)",
+            tag = "speak_partner_btn",
+            index = tileIndex++,
+            onClick = { partnerOpen = true }
+        )
+        SpeakModeTile(
+            icon = com.example.ui.icons.AppIcon.ADAPTATION,
+            title = "Gesprächspartner (KI)",
+            subtitle = "Schreib oder diktier, die KI antwortet",
+            badge = "Korrektur als KI-Einschätzung",
+            tag = "speak_ki_partner_btn",
+            index = tileIndex++,
+            onClick = { kiPartnerOpen = true }
+        )
 
         var showMoreSpeak by rememberSaveable { mutableStateOf(false) }
         Row(
             Modifier
                 .fillMaxWidth()
                 .heightIn(min = 56.dp)
-                .clip(RoundedCornerShape(28.dp))
-                .background(androidx.compose.ui.graphics.Color(0xFF0E1428).copy(alpha = 0.94f))
+                .clip(RoundedCornerShape(20.dp))
+                .background(com.example.ui.ds.Immersive.Surface1)
+                .border(1.dp, com.example.ui.ds.Immersive.Hairline, RoundedCornerShape(20.dp))
                 .pressScale { showMoreSpeak = !showMoreSpeak }
                 .testTag("speak_more_btn")
                 .padding(horizontal = 14.dp),
@@ -462,6 +461,14 @@ fun SpeakHomeScreen(
         }
         if (showMoreSpeak) {
         SpeakSectionHeader("Szenarien", com.example.ui.icons.AppIcon.CONVERSATION)
+        if (speakingScenarios.isEmpty()) {
+            Text(
+                "Keine Szenarien geladen. Sie erscheinen hier, sobald Material vorliegt.",
+                style = MaterialTheme.typography.bodySmall,
+                color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.6f),
+                modifier = Modifier.testTag("speak_scenarios_empty")
+            )
+        }
 
         // WS04: echte Prüfungsszenarien (T1/T2) + Mediation – aus dem Bundle, nicht aus Templates.
         var expandedScenarioId by remember { mutableStateOf<String?>(null) }
@@ -1531,5 +1538,96 @@ private fun SpeakChip(text: String, selected: Boolean, onClick: () -> Unit, modi
         contentAlignment = Alignment.Center
     ) {
         Text(text, style = androidx.compose.ui.text.TextStyle(fontSize = 15.sp, fontWeight = FontWeight.SemiBold), color = if (selected) SpeakAccent.deep else androidx.compose.ui.graphics.Color.White)
+    }
+}
+
+/** Quiet caption above the live deck: the one primary action on the page, said plainly. */
+@Composable
+private fun SpeakStageCaption() {
+    val pulse = rememberInfiniteTransition(label = "speak_ready")
+    val a by pulse.guardedAnimateFloat(
+        0.45f, 1f,
+        infiniteRepeatable(tween(1600, easing = FastOutSlowInEasing), RepeatMode.Reverse),
+        label = "speak_ready_dot"
+    )
+    Column(Modifier.fillMaxWidth().testTag("speak_stage_caption"), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Box(Modifier.size(8.dp).alpha(a).clip(CircleShape).background(com.example.ui.ds.Immersive.Violet))
+            Text("FREIES GESPRÄCH", style = com.example.ui.ds.DaylightLabel, color = SpeakAccent.glow)
+        }
+        Text(
+            "Tippe auf das Mikrofon und sprich. Die Rückmeldung ist eine KI-Einschätzung, kein Urteil.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.72f)
+        )
+    }
+}
+
+@Composable
+private fun SpeakModesHeader() {
+    Column(Modifier.fillMaxWidth().padding(top = DsSpace.sm), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text("ÜBUNGSARTEN", style = com.example.ui.ds.DaylightLabel, color = SpeakAccent.glow)
+        Text(
+            "Gezielt trainieren, ohne Prüfungsdruck.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.72f)
+        )
+    }
+}
+
+/** One practice mode: violet-washed icon plate, short title, one honest line, optional provenance label. */
+@Composable
+private fun SpeakModeTile(
+    icon: com.example.ui.icons.AppIcon,
+    title: String,
+    subtitle: String,
+    tag: String,
+    index: Int,
+    onClick: () -> Unit,
+    badge: String? = null
+) {
+    val shape = RoundedCornerShape(20.dp)
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .sonareReveal(index)
+            .heightIn(min = 76.dp)
+            .clip(shape)
+            .background(com.example.ui.ds.Immersive.Surface1)
+            .border(1.dp, com.example.ui.ds.Immersive.Hairline, shape)
+            .pressScale(onClick)
+            .testTag(tag)
+            .padding(horizontal = 16.dp, vertical = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(14.dp)
+    ) {
+        Box(
+            Modifier.size(48.dp).clip(RoundedCornerShape(14.dp))
+                .background(com.example.ui.ds.Immersive.Violet.copy(alpha = 0.16f)),
+            contentAlignment = Alignment.Center
+        ) {
+            com.example.ui.ds.DsIconChip(icon = icon, mood = DsMood.PRIMARY, size = 30.dp)
+        }
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            Text(title, style = MaterialTheme.typography.titleMedium, color = androidx.compose.ui.graphics.Color.White)
+            Text(subtitle, style = MaterialTheme.typography.bodySmall, color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.72f))
+            if (badge != null) {
+                Text(
+                    badge,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = SpeakAccent.glow,
+                    modifier = Modifier.padding(top = 3.dp)
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(com.example.ui.ds.Immersive.Violet.copy(alpha = 0.12f))
+                        .padding(horizontal = 8.dp, vertical = 3.dp)
+                )
+            }
+        }
+        Icon(
+            Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+            contentDescription = null,
+            tint = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.5f),
+            modifier = Modifier.size(24.dp)
+        )
     }
 }
