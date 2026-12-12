@@ -382,10 +382,17 @@ fun ImmersiveHubHeader(
 private fun HubBackdrop(accent: SkillAccent, modifier: Modifier = Modifier) {
     // Premium transformation (12 Dec 2026): every hub (Coach, Sprechen, Hören, ...) opens under the
     // same living aurora as the session and Studio, kept to the header band.
+    // Room hubs (Sprechen, Hören) open in their colour world (owner decision 12 Dec 2026); other hubs keep
+    // the violet aurora.
+    val world = SonareRooms.forAccent(accent)?.takeIf { it !== SonareRooms.Schreiben }
     Box(modifier.fillMaxSize().background(Immersive.Base)) {
-        Canvas(Modifier.fillMaxSize()) {
-            drawRect(Brush.verticalGradient(listOf(accent.deep.copy(alpha = 0.16f), Immersive.Base), startY = 0f, endY = size.height * 0.35f))
+        if (world != null) {
+            SonareRoomStage(world, Modifier.fillMaxSize(), base = Immersive.Base)
+        } else {
+            Canvas(Modifier.fillMaxSize()) {
+                drawRect(Brush.verticalGradient(listOf(accent.deep.copy(alpha = 0.16f), Immersive.Base), startY = 0f, endY = size.height * 0.35f))
+            }
+            SonareAurora(weightTop = 0.32f, intensity = 0.85f)
         }
-        SonareAurora(weightTop = 0.32f, intensity = 0.85f)
     }
 }
