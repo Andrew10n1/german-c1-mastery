@@ -118,7 +118,20 @@ internal fun ExploreFeedCard(
         ) {
             when {
                 resource.format == GermanResourceFormat.PODCAST -> PodcastField(resource, Modifier.fillMaxSize())
-                else -> Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0xFF1B1840), Color(0xFF0F1426)))))
+                // Premium transformation: no photo is not an empty box. A typographic cover: the living
+                // aurora behind one oversized serif initial of the headline (no invented imagery).
+                else -> Box(
+                    Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0xFF1B1840), Color(0xFF0F1426)))),
+                    contentAlignment = Alignment.TopEnd
+                ) {
+                    com.example.ui.ds.SonareAurora(weightTop = 0.9f, intensity = 1.1f)
+                    Text(
+                        text = resource.title.trim().firstOrNull()?.uppercase() ?: "",
+                        style = com.example.ui.ds.daylightSerif(220.sp, italic = true, lineHeightEm = 1f),
+                        color = Color.White.copy(alpha = 0.10f),
+                        modifier = Modifier.padding(end = 18.dp)
+                    )
+                }
             }
         }
         // Legibility scrim: the photo stays clear in the upper third, then darkens to a solid
