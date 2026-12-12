@@ -191,15 +191,15 @@ fun VisualLessonDeck(
             // column that wrapped vertically; the title now ellipsizes instead.
             Text(
                 "${module.title.uppercase()} · KARTE ${step.slide + 1}/${slides.size}",
-                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                color = Color.White.copy(alpha = 0.8f),
+                style = com.example.ui.ds.DaylightLabel,
+                color = com.example.ui.ds.SonareColor.TextSecondary,
                 maxLines = 2,
                 overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f)
             )
             Text(
                 step.stage.label + if (slide.isAiSynthesized) " · KI-generiert" else "",
-                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                style = com.example.ui.ds.DaylightLabel,
                 color = deckAccent.glow,
                 maxLines = 1
             )

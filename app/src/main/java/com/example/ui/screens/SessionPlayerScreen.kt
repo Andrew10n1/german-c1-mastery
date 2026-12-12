@@ -4,6 +4,15 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.rounded.Lightbulb
+import androidx.compose.material.icons.rounded.Pause
+import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.SkipNext
+import androidx.compose.ui.unit.sp
+import com.example.ui.ds.sonareGlass
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.height
@@ -389,11 +398,7 @@ fun SessionPlayerScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .testTag("session_activity_host")
-                    .background(
-                        androidx.compose.ui.graphics.Brush.verticalGradient(
-                            listOf(com.example.ui.ds.PaletteB.BgBase, com.example.ui.ds.PaletteB.BgBase)
-                        )
-                    )
+                    // Premium wave 1: transparent, so the shell's violet wash reads through behind the step.
                     .padding(horizontal = 18.dp)
             ) {
                 Column(
@@ -468,13 +473,12 @@ fun SessionPlayerScreen(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .testTag("session_controls"),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.SpaceBetween
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
-                            com.example.ui.ds.DsButton(
+                            SessionControlChip(
                                 text = if (session.paused) "Weiter" else "Pause",
-                                // Quiet like Tipp/Überspringen; only the paused state is emphasised.
-                                tone = if (session.paused) com.example.ui.ds.DsButtonTone.Chip else com.example.ui.ds.DsButtonTone.Text,
+                                icon = if (session.paused) androidx.compose.material.icons.Icons.Rounded.PlayArrow else androidx.compose.material.icons.Icons.Rounded.Pause,
+                                active = session.paused,
                                 tag = "session_pause",
                                 onClick = {
                                     session.togglePause()
@@ -484,13 +488,16 @@ fun SessionPlayerScreen(
                                     sessionUiRevision += 1
                                 },
                             )
-                            com.example.ui.ds.DsButton(
+                            androidx.compose.foundation.layout.Spacer(Modifier.width(8.dp))
+                            SessionControlChip(
                                 text = if (session.showHint) "Tipp aus" else "Tipp",
-                                tone = if (session.showHint) com.example.ui.ds.DsButtonTone.Primary else com.example.ui.ds.DsButtonTone.Text,
+                                icon = androidx.compose.material.icons.Icons.Rounded.Lightbulb,
+                                active = session.showHint,
                                 tag = "session_hint",
                                 // S-01: bump the revision so the hint card recomposes.
                                 onClick = { session.setHint(!session.showHint); sessionUiRevision += 1 }
                             )
+                            androidx.compose.foundation.layout.Spacer(Modifier.weight(1f))
                             // One-tap confirm: the first tap arms, the second skips; it disarms after 4 s
                             // or when the step changes. Skip never records evidence (unchanged).
                             var skipArmed by remember(activeBeat.id) { mutableStateOf(false) }
@@ -500,9 +507,10 @@ fun SessionPlayerScreen(
                                     skipArmed = false
                                 }
                             }
-                            com.example.ui.ds.DsButton(
+                            SessionControlChip(
                                 text = if (skipArmed) "Wirklich überspringen?" else "Überspringen",
-                                tone = com.example.ui.ds.DsButtonTone.Text,
+                                icon = androidx.compose.material.icons.Icons.Rounded.SkipNext,
+                                active = skipArmed,
                                 tag = "session_skip",
                                 onClick = {
                                     if (skipArmed) {
@@ -606,7 +614,7 @@ fun SessionPlayerScreen(
                                     ) {
                                         DaylightNightScope {
                                         androidx.compose.runtime.CompositionLocalProvider(com.example.ui.ds.LocalFlatCards provides true) {
-                                        Box(Modifier.fillMaxSize().background(com.example.ui.ds.PaletteB.BgBase)) {
+                                        Box(Modifier.fillMaxSize()) {
                                         SessionReadingTheme {
                                         VisualSessionBeat(
                                             modifier = Modifier.fillMaxSize(),
@@ -714,4 +722,58 @@ fun SessionPlayerScreen(
             }
         }
     )
+}
+
+
+/**
+ * Premium wave 1 (12 Dec 2026): the session controls as quiet glass pills with a glyph, instead of
+ * three loose text buttons spread across the row. 48 dp touch target, 36 dp visible pill; the active
+ * state (paused, hint on, skip armed) fills violet. Tags and labels are unchanged (tests, rc_walk).
+ */
+@Composable
+private fun SessionControlChip(
+    text: String,
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    active: Boolean,
+    tag: String,
+    onClick: () -> Unit,
+) {
+    val pill = androidx.compose.foundation.shape.CircleShape
+    Box(
+        modifier = Modifier
+            .heightIn(min = 48.dp)
+            .clip(pill)
+            .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
+            .testTag(tag),
+        contentAlignment = Alignment.Center
+    ) {
+        Row(
+            modifier = Modifier
+                .height(36.dp)
+                .then(
+                    if (active) Modifier.background(
+                        androidx.compose.ui.graphics.Brush.verticalGradient(
+                            listOf(com.example.ui.ds.SonareColor.AccentText.copy(alpha = 0.95f), com.example.ui.ds.SonareColor.Accent)
+                        ),
+                        pill
+                    ) else Modifier.sonareGlass(pill)
+                )
+                .padding(horizontal = 14.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            androidx.compose.material3.Icon(
+                icon,
+                contentDescription = null,
+                tint = if (active) com.example.ui.ds.SonareColor.Canvas else com.example.ui.ds.SonareColor.AccentText,
+                modifier = Modifier.size(16.dp)
+            )
+            androidx.compose.foundation.layout.Spacer(Modifier.width(6.dp))
+            Text(
+                text = text,
+                style = com.example.ui.ds.DaylightLabel.copy(letterSpacing = 0.2.sp, fontSize = 13.sp),
+                color = if (active) com.example.ui.ds.SonareColor.Canvas else com.example.ui.ds.SonareColor.TextPrimary,
+                maxLines = 1
+            )
+        }
+    }
 }

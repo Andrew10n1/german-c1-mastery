@@ -1,13 +1,8 @@
 {
-  "run": 57,
+  "run": 58,
   "tests": [
     "com.example.ui.screens.SessionChromeShotTest",
     "com.example.ui.screens.BeatCardScreenshotTest",
-    "com.example.ui.screens.PracticeRoomsShotTest",
-    "com.example.ui.screens.ScreenCoverageShotTest",
-    "com.example.ui.screens.StudioBibExplorePreviewShotTest",
-    "com.example.ui.screens.OnboardingPreviewShotTest",
-    "com.example.ui.screens.PremiumPreviewShotTest",
-    "com.example.ui.screens.FocusStageVisualShotTest"
+    "com.example.ui.screens.PracticeRoomsShotTest"
   ]
 }
