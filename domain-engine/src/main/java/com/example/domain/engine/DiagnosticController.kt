@@ -2123,9 +2123,10 @@ class DiagnosticController(
                     it.category == WritingFeedbackCategory.ERROR
             }
             .take(2)
-            .forEachIndexed { idx, t ->
-            val key = "writing_${t.originalPhrase.hashCode()}_$idx"
-            dao.upsertMistake(
+            .forEach { t ->
+            // 12 Dec 2026: one row per wrong phrase (no index in the key) so a repeat counts as a recurrence.
+            val key = "writing_${t.originalPhrase.hashCode()}"
+            dao.upsertMistake(MistakeActivityPolicy.recordOccurrence(dao.getMistakeByKey(key),
                 MistakeLedgerEntity(
                     mistakeKey = key,
                     sourceItemId = t.originalPhrase,
@@ -2139,7 +2140,7 @@ class DiagnosticController(
                     remediationPasses = 0,
                     isResolved = false,
                     lastSeenAt = now
-                )
+                ))
             )
             }
         dao.getControllerConfigOnce()?.let { config ->
@@ -2216,9 +2217,10 @@ class DiagnosticController(
             promptId = scenarioTitle
         )
         if (feedback.scorePercent < 78) {
-            dao.upsertMistake(
+            val sitKey = "sit_${scenarioTitle.hashCode()}"
+            dao.upsertMistake(MistakeActivityPolicy.recordOccurrence(dao.getMistakeByKey(sitKey),
                 MistakeLedgerEntity(
-                    mistakeKey = "sit_${scenarioTitle.hashCode()}",
+                    mistakeKey = sitKey,
                     sourceItemId = "uquiz_s3-negotiate",
                     pillarId = pillar.id,
                     archetypeId = ErrorArchetype.REGISTER_COLLOCATION.id,
@@ -2230,7 +2232,7 @@ class DiagnosticController(
                     remediationPasses = 0,
                     isResolved = false,
                     lastSeenAt = now
-                )
+                ))
             )
         }
         dao.getControllerConfigOnce()?.let { cfg ->
@@ -2649,9 +2651,10 @@ class DiagnosticController(
                 PersonalizationErrorCategory11.INTERPRETATION -> ErrorArchetype.MOOD_MODALITY
                 else -> ErrorArchetype.REGISTER_COLLOCATION
             }
-            dao.upsertMistake(
+            val pfKey = "pf_${exercise.id}_${eval.primaryErrorCategory.id}"
+            dao.upsertMistake(MistakeActivityPolicy.recordOccurrence(dao.getMistakeByKey(pfKey),
                 MistakeLedgerEntity(
-                    mistakeKey = "pf_${exercise.id}_${eval.primaryErrorCategory.id}",
+                    mistakeKey = pfKey,
                     sourceItemId = "uquiz_s5-spontaneous",
                     pillarId = exercise.mappedPillar.id,
                     archetypeId = mappedArchetype.id,
@@ -2663,7 +2666,7 @@ class DiagnosticController(
                     remediationPasses = 0,
                     isResolved = false,
                     lastSeenAt = now
-                )
+                ))
             )
         }
     }

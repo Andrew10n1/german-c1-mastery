@@ -52,4 +52,16 @@ object MistakeActivityPolicy {
         val required = requiredProductionPasses(mistake)
         return mistake.copy(remediationPasses = passes, isResolved = passes >= required, lastSeenAt = nowMs)
     }
+
+    /**
+     * A production mistake seen again (owner's diagnosis, 12 Dec 2026: track recurrence). The ledger keeps one row per
+     * error, so a repeat counts up [MistakeLedgerEntity.occurrences], reopens the row and restarts the repair passes;
+     * with occurrences >= 2 it then needs one extra independent correct use ([requiredProductionPasses]).
+     */
+    fun recordOccurrence(existing: MistakeLedgerEntity?, fresh: MistakeLedgerEntity): MistakeLedgerEntity =
+        fresh.copy(
+            occurrences = (existing?.occurrences ?: 0) + 1,
+            remediationPasses = 0,
+            isResolved = false
+        )
 }

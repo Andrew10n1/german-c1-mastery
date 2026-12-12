@@ -77,4 +77,16 @@ class MistakeActivityPolicyTest {
         assertFalse(recurring.isResolved)
         assertTrue(MistakeActivityPolicy.applyRepairPass(recurring, now).isResolved)
     }
+
+    @Test
+    fun aRepeatedProductionErrorCountsAsRecurrenceAndReopens() {
+        val first = MistakeActivityPolicy.recordOccurrence(null, m("writing_x"))
+        assertEquals(1, first.occurrences)
+        val mastered = first.copy(remediationPasses = 3, isResolved = true)
+        val again = MistakeActivityPolicy.recordOccurrence(mastered, m("writing_x"))
+        assertEquals(2, again.occurrences)
+        assertEquals(0, again.remediationPasses)
+        assertFalse(again.isResolved)
+        assertEquals(4, MistakeActivityPolicy.requiredProductionPasses(again))
+    }
 }
