@@ -1010,12 +1010,22 @@ fun GermanC1AppRoot(
                         val journalRecords by produceState<List<com.example.domain.errorjournal.MistakeRecord>?>(null) {
                             value = com.example.data.settings.ErrorJournalStore.load(context.errorJournalDataStore)
                         }
+                        // 12 Dec 2026: real sentences for the short grammar library under each mistake.
+                        val clozeItems by produceState(emptyList<com.example.data.curriculum.GrammarClozeItem>()) {
+                            value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                                runCatching { com.example.data.curriculum.GrammarClozeLoader.load(context.applicationContext) }
+                                    .getOrDefault(emptyList())
+                            }
+                        }
                         journalRecords?.let { records ->
                             val nowSec = System.currentTimeMillis() / 1000
                             com.example.ui.screens.FehlerJournalScreen(
                                 digest = com.example.domain.errorjournal.ErrorJournalEngine.digest(records, nowSec),
                                 stats = com.example.domain.errorjournal.ErrorJournalEngine.stats(records),
                                 onBack = { popOrGoHome() },
+                                ruleFor = { r ->
+                                    com.example.data.curriculum.GrammarLibrary.forMistake(r.category, r.wrongForm, r.correctForm, clozeItems)
+                                },
                             )
                         }
                     }
