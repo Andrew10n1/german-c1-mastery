@@ -852,10 +852,13 @@ class MainViewModel internal constructor(
                 diagnosticController.authenticLessons,
                 diagnosticController.authenticLessonStages
             ) { lessons, stages -> lessons to stages },
+            // Bug sweep 12 Dec 2026 (BA-22): the plan rebuild is heavy; every 60 s it re-ran the whole controller
+            // while the app was open. Real changes (answers, saved words) already emit through Room; the tick only
+            // has to catch time passing (cards falling due, the day rolling over), so five minutes is enough.
             flow {
                 while (true) {
                     emit(Unit)
-                    delay(60_000L)
+                    delay(300_000L)
                 }
             },
             diagnosticController.observeSavedWords()
