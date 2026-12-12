@@ -50,4 +50,18 @@ class RealProbeRotationTest {
         val static = q("static", C1Pillar.NOMEN_VERB)
         assertEquals(listOf("real", "ai", "static"), listOf(static, ai, real).sortedBy { RealProbeRotation.repairRank(it) }.map { it.id })
     }
+
+    /** 12 Dec 2026: colloquial and Swabian banks get a fixed daily share, stable per day. */
+    @Test
+    fun everydayShareTakesEachBankAndRotates() {
+        val items = (0 until 50).map { q("cloze_ugs-$it", C1Pillar.MODALPARTIKELN, url = "https://x") } +
+            (0 until 50).map { q("cloze_schwaeb-$it", C1Pillar.MODALPARTIKELN, url = "https://x") } +
+            (0 until 50).map { q("cloze_other-$it", C1Pillar.MODALPARTIKELN, url = "https://x") }
+        val day = RealProbeRotation.everyday(items, 20_000L)
+        assertEquals(12, day.count { it.id.startsWith("cloze_ugs-") })
+        assertEquals(12, day.count { it.id.startsWith("cloze_schwaeb-") })
+        assertEquals(0, day.count { it.id.startsWith("cloze_other-") })
+        assertEquals(day.map { it.id }, RealProbeRotation.everyday(items.shuffled(), 20_000L).map { it.id })
+        assertNotEquals(day.map { it.id }, RealProbeRotation.everyday(items, 20_001L).map { it.id })
+    }
 }

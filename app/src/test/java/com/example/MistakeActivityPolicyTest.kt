@@ -58,15 +58,35 @@ class MistakeActivityPolicyTest {
     }
 
     @Test
-    fun repairPassFollowsTheQuizRule() {
-        val once = MistakeActivityPolicy.applyRepairPass(m("pf_a"), now)
-        assertTrue(once.isResolved)
-        assertEquals(1, once.remediationPasses)
-        assertEquals(now, once.lastSeenAt)
+    fun masteryNeedsSeveralIndependentCorrectUses() {
+        // 12 Dec 2026 (learner's diagnosis): a production mistake is mastered only after correct use in several
+        // independent contexts: 3 clean passes, 4 when it has already come back.
+        var single = m("pf_a")
+        repeat(MistakeActivityPolicy.PRODUCTION_PASSES - 1) {
+            single = MistakeActivityPolicy.applyRepairPass(single, now)
+            assertFalse(single.isResolved)
+        }
+        single = MistakeActivityPolicy.applyRepairPass(single, now)
+        assertTrue(single.isResolved)
+        assertEquals(3, single.remediationPasses)
+        assertEquals(now, single.lastSeenAt)
 
-        val recurring = m("sit_b", occurrences = 2)
-        val first = MistakeActivityPolicy.applyRepairPass(recurring, now)
-        assertFalse(first.isResolved)
-        assertTrue(MistakeActivityPolicy.applyRepairPass(first, now).isResolved)
+        var recurring = m("sit_b", occurrences = 2)
+        assertEquals(4, MistakeActivityPolicy.requiredProductionPasses(recurring))
+        repeat(3) { recurring = MistakeActivityPolicy.applyRepairPass(recurring, now) }
+        assertFalse(recurring.isResolved)
+        assertTrue(MistakeActivityPolicy.applyRepairPass(recurring, now).isResolved)
+    }
+
+    @Test
+    fun aRepeatedProductionErrorCountsAsRecurrenceAndReopens() {
+        val first = MistakeActivityPolicy.recordOccurrence(null, m("writing_x"))
+        assertEquals(1, first.occurrences)
+        val mastered = first.copy(remediationPasses = 3, isResolved = true)
+        val again = MistakeActivityPolicy.recordOccurrence(mastered, m("writing_x"))
+        assertEquals(2, again.occurrences)
+        assertEquals(0, again.remediationPasses)
+        assertFalse(again.isResolved)
+        assertEquals(4, MistakeActivityPolicy.requiredProductionPasses(again))
     }
 }

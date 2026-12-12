@@ -64,7 +64,9 @@ object SkillAbilityEstimator {
             o.scorePercent.coerceIn(0, 100).toDouble() to w
         }
         val sumW = weighted.sumOf { it.second }
-        val mean = (PRIOR_WEIGHT * PRIOR_MEAN + weighted.sumOf { it.first * it.second }) / (PRIOR_WEIGHT + sumW)
+        // 12 Dec 2026: the prior centre comes from the learner's own earlier diagnosis where one exists (LearnerPriors).
+        val priorMean = LearnerPriors.priorMean(skill)
+        val mean = (PRIOR_WEIGHT * priorMean + weighted.sumOf { it.first * it.second }) / (PRIOR_WEIGHT + sumW)
         val spread = (weighted.sumOf { it.second * (it.first - mean).pow(2) } + PRIOR_WEIGHT * PRIOR_SD.pow(2)) /
             (sumW + PRIOR_WEIGHT)
         val sd = sqrt(spread).coerceAtLeast(MIN_SD)
@@ -72,6 +74,29 @@ object SkillAbilityEstimator {
         val effectiveN = (if (sumW2 > 0.0) sumW * sumW / sumW2 else 0.0) + PRIOR_WEIGHT
         val se = sd / sqrt(effectiveN)
         return SkillAbility(skill, mean, se, obs.size, effectiveN, obs.maxOfOrNull { it.createdAt })
+    }
+
+    /**
+     * Whether today's new real material should lean to listening (podcast and video transcripts) rather than reading
+     * (12 Dec 2026). The weekday rhythm still decides when there is no evidence; with estimates for both skills, the one
+     * more likely to be below [target] wins, so over the weeks new content follows the learner's measured need.
+     */
+    fun prefersListening(
+        abilities: Map<C1SkillDomain, SkillAbility>,
+        weekdayFocusIsListening: Boolean,
+        target: Double = 72.0,
+        margin: Double = 0.1
+    ): Boolean {
+        val listening = abilities[C1SkillDomain.LISTENING]?.probabilityBelow(target)
+        val reading = abilities[C1SkillDomain.READING]?.probabilityBelow(target)
+        return when {
+            listening == null && reading == null -> weekdayFocusIsListening
+            listening == null -> weekdayFocusIsListening && reading!! < 0.5 // measure listening on its day unless reading is weak
+            reading == null -> weekdayFocusIsListening || listening >= 0.5
+            listening > reading + margin -> true
+            reading > listening + margin -> false
+            else -> weekdayFocusIsListening
+        }
     }
 
     /** Standard normal CDF (Abramowitz-Stegun 7.1.26, |error| < 1.5e-7). */

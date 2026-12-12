@@ -61,6 +61,32 @@ internal class HoerbuchPlayer(
         }
     }
 
+    /**
+     * Streams a remote recording (12 Dec 2026, fast-speech dictation from podcasts). Prepared asynchronously so the main
+     * thread never waits for the network; [onReady] runs once it can play, [onError] if it cannot.
+     */
+    fun loadUrl(url: String, onReady: () -> Unit) {
+        release()
+        try {
+            val created = MediaPlayer()
+            mp = created
+            created.setOnCompletionListener { segmentEndMs = -1L; counting(false); onCompleted() }
+            created.setOnErrorListener { player, _, _ ->
+                runCatching { player.release() }
+                if (mp === player) mp = null
+                counting(false)
+                onError()
+                true
+            }
+            created.setOnPreparedListener { if (mp === created) onReady() }
+            created.setDataSource(url)
+            created.prepareAsync()
+        } catch (_: Throwable) {
+            release()
+            onError()
+        }
+    }
+
     fun durationMs(): Long = runCatching { mp?.duration?.toLong() ?: 0L }.getOrDefault(0L).coerceAtLeast(0L)
 
     fun positionMs(): Long = runCatching { mp?.currentPosition?.toLong() ?: 0L }.getOrDefault(0L).coerceAtLeast(0L)

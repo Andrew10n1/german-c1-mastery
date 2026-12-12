@@ -349,7 +349,11 @@ fun CoachHomeScreen(
             val selectedSrsCount = queue.asSequence().flatMap { it.srsCards.asSequence() }
                 .map { it.card.id }.distinct().count()
             whyTodayModel(controlState.sessionPlan, hoerbuchDaysSince, selectedSrsCount)?.let { model ->
-                HeuteWhyTodayLine(model = model, onOpenHoerbuch = { openSubScreen(com.example.ROUTE_HOERBUCH) })
+                HeuteWhyTodayLine(
+                    model = model,
+                    onOpenHoerbuch = { openSubScreen(com.example.ROUTE_HOERBUCH) },
+                    onOpenShadowing = { openSubScreen(com.example.ROUTE_NACHSPRECHEN) }
+                )
             }
 
             // "Warum heute?": the evidence-based reason for today's focus (spec 25 Nov 2026 §4).

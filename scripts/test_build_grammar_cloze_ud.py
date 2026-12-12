@@ -220,5 +220,83 @@ class Assembly(unittest.TestCase):
         self.assertTrue(max(counts.values()) - min(counts.values()) <= 10, counts)
 
 
+# 12 Dec 2026: Verb + Adverb and Rhetorik rules (synthetic fixtures, never shipped).
+ADVERB = conllu("t20", "Die Ministerin hat den Plan gestern deutlich kritisiert.", [
+    ("Die", "der", "DET", "ART", "", 2, "det"),
+    ("Ministerin", "Ministerin", "NOUN", "NN", "", 8, "nsubj"),
+    ("hat", "haben", "AUX", "VAFIN", FIN, 8, "aux"),
+    ("den", "der", "DET", "ART", "", 5, "det"),
+    ("Plan", "Plan", "NOUN", "NN", "", 8, "obj"),
+    ("gestern", "gestern", "ADV", "ADV", "", 8, "advmod"),
+    ("deutlich", "deutlich", "ADJ", "ADJD", "Degree=Pos", 8, "advmod"),
+    ("kritisiert", "kritisieren", "VERB", "VVPP", PART, 0, "root"),
+    (".", ".", "PUNCT", "$.", "", 8, "punct"),
+])
+ADVERB_BEFORE_NOUN = conllu("t21", "Die Forscher haben deutlich Ergebnisse vorgelegt und diskutiert.", [
+    ("Die", "der", "DET", "ART", "", 2, "det"),
+    ("Forscher", "Forscher", "NOUN", "NN", "", 7, "nsubj"),
+    ("haben", "haben", "AUX", "VAFIN", FIN, 7, "aux"),
+    ("deutlich", "deutlich", "ADJ", "ADJD", "Degree=Pos", 7, "advmod"),
+    ("Ergebnisse", "Ergebnis", "NOUN", "NN", "", 7, "obj"),
+    ("vorgelegt", "vorlegen", "VERB", "VVPP", PART, 0, "root"),
+    ("und", "und", "CCONJ", "KON", "", 8, "cc"),
+    ("diskutiert", "diskutieren", "VERB", "VVPP", PART, 6, "conj"),
+    (".", ".", "PUNCT", "$.", "", 6, "punct"),
+])
+KONNEKTOR = conllu("t22", "Das Spiel wurde abgesagt, weil der Platz unter Wasser stand.", [
+    ("Das", "der", "DET", "ART", "", 2, "det"),
+    ("Spiel", "Spiel", "NOUN", "NN", "", 4, "nsubj:pass"),
+    ("wurde", "werden", "AUX", "VAFIN", FIN, 4, "aux:pass"),
+    ("abgesagt", "absagen", "VERB", "VVPP", PART, 0, "root"),
+    (",", ",", "PUNCT", "$,", "", 11, "punct"),
+    ("weil", "weil", "SCONJ", "KOUS", "", 11, "mark"),
+    ("der", "der", "DET", "ART", "", 8, "det"),
+    ("Platz", "Platz", "NOUN", "NN", "", 11, "nsubj"),
+    ("unter", "unter", "ADP", "APPR", "", 10, "case"),
+    ("Wasser", "Wasser", "NOUN", "NN", "", 11, "obl"),
+    ("stand", "stehen", "VERB", "VVFIN", FIN, 4, "advcl"),
+    (".", ".", "PUNCT", "$.", "", 4, "punct"),
+])
+
+
+class VerbAdverbAndRhetorik(unittest.TestCase):
+    def test_adverbial_adjective_gap_has_ending_distractors(self):
+        s = parse(ADVERB)[0]
+        got = b.ud_adverbial(s, b.align(s))
+        self.assertEqual(len(got), 1)
+        pat, tid, ans, opts = got[0]
+        self.assertEqual((pat, ans), ("adverbial_endungslos", "deutlich"))
+        self.assertEqual(sorted(opts), ["deutlich", "deutliche", "deutlichem", "deutlichen"])
+        self.assertNotIn("deutlicher", opts)  # comparative adverb would be correct too
+
+    def test_adverbial_before_noun_and_rare_lemma_rejected(self):
+        s = parse(ADVERB_BEFORE_NOUN)[0]
+        self.assertEqual(b.ud_adverbial(s, b.align(s)), [])
+        s = parse(ADVERB)[0]
+        self.assertEqual(b.ud_adverbial(s, b.align(s), known={"schnell"}), [])
+
+    def test_konnektor_options_exclude_confusable_relations(self):
+        s = parse(KONNEKTOR)[0]
+        got = b.ud_konnektor(s, b.align(s))
+        self.assertEqual(len(got), 1)
+        pat, tid, ans, opts = got[0]
+        self.assertEqual((pat, ans), ("konnektor_subjunktion", "weil"))
+        self.assertEqual(sorted(opts), ["obwohl", "sodass", "weil", "wohingegen"])
+        self.assertNotIn("indem", opts)
+        gap = b.make_gap(s, tid, b.align(s))
+        self.assertEqual(gap, "Das Spiel wurde abgesagt, ____ der Platz unter Wasser stand.")
+
+    def test_konnektor_outside_adverbial_clause_rejected(self):
+        s = parse(KONNEKTOR.replace("4\tadvcl", "2\tacl"))[0]
+        self.assertEqual(b.ud_konnektor(s, b.align(s)), [])
+
+    def test_new_pattern_ids_do_not_collide_with_older_batches(self):
+        a = b.make_item("passiv_vorgang", "gsd", "train-s1", "Satz-ID train-s1", "A ____ b.", "wird", list(b.PASSIV_FORMS))
+        c = b.make_item("konnektor_subjunktion", "gsd", "train-s1", "Satz-ID train-s1", "A ____ b.", "weil",
+                        ["weil", "obwohl", "sodass", "wohingegen"])
+        self.assertEqual(a["id"], "ud-gsd-train-s1")
+        self.assertNotEqual(a["id"], c["id"])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

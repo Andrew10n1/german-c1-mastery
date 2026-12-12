@@ -15,6 +15,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -40,16 +41,49 @@ private val exerciseOrchestrator by lazy { AiOrchestrator() }
 
 /** This is attached only from the podcast catalogue detail, never saved/imported sources or Explore. */
 internal fun livingPodcastTranscriptExtras(
-    verification: PodcastVerification
+    verification: PodcastVerification,
+    /** The episode's own audio, for the fast-speech dictation; null hides it. */
+    audioUrl: String? = null
 ): (@Composable (PublishedTranscript) -> Unit)? {
     if (verification != PodcastVerification.RSS_STREAM) return null
     return { transcript ->
         val text = remember(transcript) { transcript.text }
+        val machine = transcript.provenance == "AI_GENERATED"
+        // 12 Dec 2026 (engine wave 2): rule-made exercises from the transcript's own sentences come first, no AI and no
+        // key needed; cues are joined so sentences broken across cues are whole again.
+        val paragraphs = remember(transcript) { listOf(transcript.cues.joinToString(" ") { it.text.trim() }) }
         key(transcript.sourceUrl, text) {
-            LivingTranscriptExercises(text, machineTranscript = transcript.provenance == "AI_GENERATED")
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                ArticleExercisesSection(
+                    paragraphs = paragraphs,
+                    seedKey = "transcript:" + transcript.sourceUrl,
+                    contentColor = MaterialTheme.colorScheme.onSurface,
+                    title = "Übungen aus dem Transkript",
+                    sourceNote = if (machine) "Sätze aus der automatischen Mitschrift, sie kann Fehler enthalten."
+                        else "Originalsätze aus dem veröffentlichten Transkript.",
+                    onAnswered = LocalTranscriptExerciseAnswered.current
+                )
+                // 12 Dec 2026: the episode's fastest lines as dictation with speed control (owner focus: fast speech).
+                if (audioUrl != null && audioUrl.startsWith("https://")) {
+                    val onMiss = LocalTranscriptDictationMiss.current
+                    FastSpeechDiktatSection(audioUrl, transcript.cues, seedKey = "fast:" + transcript.sourceUrl, onMiss = onMiss)
+                }
+                LivingTranscriptExercises(text, machineTranscript = machine)
+            }
         }
     }
 }
+
+/**
+ * Host hook for the rule-made transcript exercises (12 Dec 2026): MainActivity journals the answers as listening evidence.
+ * A composition local so the podcast screen's call chain does not change; null = answers are only counted per kind.
+ */
+/** Host hook for fast-speech dictation misses (12 Dec 2026): journalled as listening mistakes. */
+internal val LocalTranscriptDictationMiss =
+    staticCompositionLocalOf<(String, String) -> Unit> { { _, _ -> } }
+
+internal val LocalTranscriptExerciseAnswered =
+    staticCompositionLocalOf<((com.example.domain.engine.ArticleExercise, String, Boolean) -> Unit)?> { null }
 
 private sealed interface ExercisesState {
     data object CheckingCache : ExercisesState

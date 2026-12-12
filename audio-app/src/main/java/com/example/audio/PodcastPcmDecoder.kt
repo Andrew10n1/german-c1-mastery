@@ -54,6 +54,10 @@ object PodcastPcmDecoder {
             var previous = 0f
             var firstSampleRate: Int? = null
             val info = MediaCodec.BufferInfo()
+            // Bug sweep 12 Dec 2026 (BA-24): with no deadline, a codec that never returns end-of-stream after the input
+            // ended (corrupt stream) spun forever and held the exclusive transcription lock. Give up after 15 s of
+            // empty output polls once the input is done.
+            var idlePollsAfterInputEnd = 0
             while (!outputEnded) {
                 coroutineContext.ensureActive()
                 if (deadlineMs != Long.MAX_VALUE) {
@@ -72,6 +76,12 @@ object PodcastPcmDecoder {
                     }
                 }
                 val index = decoder.dequeueOutputBuffer(info, 10_000)
+                if (inputEnded && index == MediaCodec.INFO_TRY_AGAIN_LATER) {
+                    idlePollsAfterInputEnd++
+                    require(idlePollsAfterInputEnd < MAX_IDLE_POLLS_AFTER_INPUT_END) { "Audiospur endet nicht sauber" }
+                } else if (index >= 0) {
+                    idlePollsAfterInputEnd = 0
+                }
                 if (index == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) {
                     val current = decoder.outputFormat
                     rate = current.getInteger(MediaFormat.KEY_SAMPLE_RATE)
@@ -111,6 +121,9 @@ object PodcastPcmDecoder {
         }
     }
 }
+
+/** 1,500 polls of 10 ms = 15 s without output after the input ended. */
+private const val MAX_IDLE_POLLS_AFTER_INPUT_END = 1_500
 
 const val WHISPER_SAMPLE_RATE = 16_000
 
