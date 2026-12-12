@@ -45,3 +45,9 @@ catalogue keeps its list).
 - Tagesplan wiring (design section 5), new-episode detection by guid, and per-day pick: not started.
 - Podlove transcripts may be machine-made by the publisher; the UI says "vom Anbieter, nicht unabhängig geprüft",
   not "von Menschen".
+
+## Follow-up slice (branch `claude/live-feeds-more`)
+- Five more feeds with `<podcast:transcript>` (checked 12 Dec 2026 through a web fetcher): Freak Show (very colloquial
+  round, priority 1, warning note), Lage der Nation, Raumzeit, Flurfunk Geschichte, China und wir.
+- `PodcastTranscriptRepository.parseTimed`: a malformed or zero-length cue is skipped instead of failing the whole
+  transcript (`TolerantVttTest`).
