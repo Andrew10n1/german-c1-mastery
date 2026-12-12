@@ -4,8 +4,8 @@ Standing bars every change must meet before it merges to main.
 
 ## CI gate (Andrew's merge rule)
 - Green CI on the exact merged commit: all unit-test shards, compile check, syntax precheck.
-- Android lint no worse than baseline: 41 app errors / 69 warnings + 7 audio errors / 6
-  warnings, verified from the lint job log, not the job's red/green badge.
+- Android lint: 0 errors in every module (green since 10 Dec 2026; old issues stay in the
+  baseline files, which must not grow). Verify in the lint job log.
 - Screenshot lanes 8/8; "Compare baselines and enforce outcomes" is red at baseline.
 - Known non-code flakes (rerun failed jobs only, never merge on them): Gradle
   config-cache serialization (~20s BUILD FAILED, hiltAggregateDeps), Maven 429,

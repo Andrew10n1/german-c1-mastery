@@ -1,0 +1,613 @@
+branch,verdict,reason,tip,last_commit,ahead_of_main,unique_patches,merge_into_main,subsumed_by,last_subject
+agent/visual-quality-execution,D1,Dead: fully merged into main,7a5ad672,2026-11-29,0,0,ancestor,,"Add transformation inventory (29 Nov 2026, phase 1)"
+agent3/ci-sdkmanager-fix,D1,Dead: fully merged into main,a5574cb3,2026-11-27,0,0,ancestor,,Exclude local diagnostics and ASR cache from device transfer backups
+app-transformation/connected-experience,D1,Dead: fully merged into main,a77fd779,2026-11-30,0,0,ancestor,,Treat partial Explore failures as nonfatal in Library
+candidate/anki-import-zstd,D1,Dead: fully merged into main,e39abb6b,2026-12-10,0,0,ancestor,,Anki import: replace InputStream.readNBytes (API 33) with API-24-safe readUpTo - fixes the
+candidate/design-system-3,D1,Dead: fully merged into main,3abffc29,2026-12-10,0,0,ancestor,,Consolidate Sonare design components and retire disabled accent themes
+candidate/fatigue-haptics,D1,Dead: fully merged into main,3f061409,2026-12-11,0,0,ancestor,,Bound the reader preference assertion without blocking its Compose effect
+candidate/final-emulator-evidence,D1,Dead: fully merged into main,cb2fd5eb,2026-12-11,0,0,ancestor,,Provide a readable content color for the transcript exercise panel
+candidate/placement-5,D1,Dead: fully merged into main,d2db5182,2026-12-11,0,0,ancestor,,Extend placement CAT to four skills on the shared scale
+candidate/planner-items-4-8,D1,Dead: fully merged into main,f48412ac,2026-12-10,0,0,ancestor,,Exercise retention preset without a nonexistent scroll parent
+candidate/practical-vocab-v2,D1,Dead: fully merged into main,db53a3db,2026-12-10,0,0,ancestor,,Prioritize practical vocabulary in introductions and SRS without displacing due reviews
+candidate/transcript-exercises,D1,Dead: fully merged into main,2a92dcc9,2026-12-11,0,0,ancestor,,Split overloaded third CI shard and capture slow-shard thread dumps
+candidate/watch-mode-6,D1,Dead: fully merged into main,8518b1a8,2026-12-11,0,0,ancestor,,test(watch): fix clamp expectation (end 2000 + 350 pad)
+chore/claude-handover,D1,Dead: fully merged into main,789387f1,2026-12-07,0,0,ancestor,,Add CLAUDE.md handover pack + listening/speaking audit & source catalogue
+ci/free-minutes-efficiency,D1,Dead: fully merged into main,76e0d733,2026-11-27,0,0,ancestor,,CI: only skip Android CI for markdown-only changes (tests read docs/qa JSON)
+ci/precheck,D1,Dead: fully merged into main,8e01fb74,2026-12-05,0,0,ancestor,,CI: Kotlin syntax precheck workflow; compile-check also on feature branches
+ci/rc-smoke,D1,Dead: fully merged into main,bbe72d68,2026-12-05,0,0,ancestor,,ci: rc-smoke workflow + rc_walk (emulator evidence)
+ci/rc-walk-2,D1,Dead: fully merged into main,3f58009e,2026-12-05,0,0,ancestor,,Merge remote-tracking branch 'origin/main' into ci/rc-walk-2
+ci/rc-walk-3,D1,Dead: fully merged into main,db6ebfe9,2026-12-05,0,0,ancestor,,rc_walk: scroll to Prüfung starten
+ci/rc-walk-4,D1,Dead: fully merged into main,31c5f7bd,2026-12-05,0,0,ancestor,,"rc_walk: reopen hub per section, shots after taps"
+ci/rc-walk-5,D1,Dead: fully merged into main,83ea030c,2026-12-05,0,0,ancestor,,"rc_walk: edge-swipe to Weiter, walk exam sections"
+claude/backup-auto,D1,Dead: fully merged into main,825cb867,2026-12-08,0,0,ancestor,,"Backup: daily auto snapshot, Android backup include for that one file, first-launch restor"
+claude/brave-albattani-hqmrnd,D1,Dead: fully merged into main,b3810ab5,2026-12-08,0,0,ancestor,,Handover: clarify rollback step
+claude/bug-sweep,D1,Dead: fully merged into main,bebaed84,2026-12-08,0,0,ancestor,,"Bug sweep: guard DataStore/MediaPlayer/cache-write failures, fix content-drop manifest boo"
+claude/ci-and-lint,D1,Dead: fully merged into main,f71dc113,2026-12-08,0,0,ancestor,,"CI: retry config-cache flake, wrap rc-smoke gradle builds; audio-app: suppress guarded Mis"
+claude/ci-health,D1,Dead: fully merged into main,c40635c9,2026-12-08,0,0,ancestor,,CI health: monthly feed-health workflow and report-only APK size/dex gate
+claude/ci-retry-sdk,D1,Dead: fully merged into main,75ebc161,2026-12-08,0,0,ancestor,,ci-gradle-retry: retry SDK component downloads that end in Premature EOF
+claude/conversation-partner,D1,Dead: fully merged into main,b62fb15a,2026-12-09,0,0,ancestor,,Merge origin/main into claude/conversation-partner
+claude/daily-intake-feedback,D1,Dead: fully merged into main,ce341f49,2026-12-08,0,0,ancestor,,Text des Tages in the daily session and one-tap exercise feedback
+claude/dauer-fix-a98da4,D1,Dead: fully merged into main,2dfd28bf,2026-12-11,0,0,ancestor,,Tests: fresh-start path collects nullable start minutes
+claude/entdecken-level-estimate,D1,Dead: fully merged into main,8d8f48ba,2026-12-08,0,0,ancestor,,Merge remote-tracking branch 'origin/main' into tmp-entdecken-level-estimate
+claude/entdecken-readers-redesign-95b4cf,D1,Dead: fully merged into main,8645bde9,2026-12-11,0,0,ancestor,,Feed card trust line may wrap to two lines
+claude/export-share,D1,Dead: fully merged into main,cfe4b15d,2026-12-09,0,0,ancestor,,Anki export of saved words and share target into Meine Quellen
+claude/fehler-melden,D1,Dead: fully merged into main,929a89b5,2026-12-08,0,0,ancestor,,"Profil: Fehler melden (lokaler Bericht mit Vorschau, Teilen und Speichern)"
+claude/fortschritt-honest,D1,Dead: fully merged into main,06021fab,2026-12-12,0,0,ancestor,,Visual preview: shot-test renders
+claude/grammar-srs,D1,Dead: fully merged into main,d280a1d7,2026-12-09,0,0,ancestor,,"Merge origin/main; grammar patterns understand ArticleExerciseKind, fromArticle tagging"
+claude/heute-hierarchy,D1,Dead: fully merged into main,8adcea78,2026-12-12,0,0,ancestor,,Visual preview: shot-test renders
+claude/heute-paths,D1,Dead: fully merged into main,d3850a25,2026-12-09,0,0,ancestor,,Merge origin/main into claude/heute-paths
+claude/hoeren-fixes,D1,Dead: fully merged into main,580dda83,2026-12-08,0,0,ancestor,,Hören üben: replace the unanswerable Zeugnisverweigerungsrecht vocabulary item with a de
+claude/insight-screens-redesign-5b7b6c,D1,Dead: fully merged into main,15233c3d,2026-12-11,0,0,ancestor,,Visual preview: shot-test renders
+claude/known-words,D1,Dead: fully merged into main,10ce11a0,2026-12-09,0,0,ancestor,,Known-word highlighting and % bekannt in Originaltexte and Meine Quellen readers
+claude/level-calibration,D1,Dead: fully merged into main,6c72dffb,2026-12-08,0,0,ancestor,,Level calibration: learner-relative hint (für dich: eher leicht/passend/eher schwer) and 
+claude/library-coach-progress-redesign-49d5ff,D1,Dead: fully merged into main,3931e882,2026-12-11,0,0,ancestor,,Visual preview: shot-test renders
+claude/listening-verify,D1,Dead: fully merged into main,cff880f4,2026-12-08,0,0,ancestor,,"Verify podcast sources and spot-check Hören-üben questions (docs, audit script)"
+claude/local-dev-loop,D1,Dead: fully merged into main,4726cbb3,2026-12-09,0,0,ancestor,,Merge remote-tracking branch 'origin/main' into claude/local-dev-loop
+claude/my-sources,D1,Dead: fully merged into main,67031cc3,2026-12-09,0,0,ancestor,,"Meine Quellen: pure tests moved to :app (domain-engine has no JUnit), all green; checklist"
+claude/onboarding-redesign-b68feb,D1,Dead: fully merged into main,2dd28607,2026-12-11,0,0,ancestor,,Visual preview: shot-test renders
+claude/placement-checkin,D1,Dead: fully merged into main,85aad864,2026-12-09,0,0,ancestor,,"Placement response log, 4-week Check-in and confidence range"
+claude/playback-controls,D1,Dead: fully merged into main,ca4b5cfc,2026-12-09,0,0,ancestor,,Merge origin/main into claude/playback-controls
+claude/player-loop-speed,D1,Dead: fully merged into main,f7ab0164,2026-12-09,0,0,ancestor,,"Audio players: shared sentence-loop controller with N repeats, one persisted speed list, h"
+claude/practice-rooms-redesign-ffb7f9,D1,Dead: fully merged into main,5a48adaf,2026-12-11,0,0,ancestor,,Visual preview: shot-test renders
+claude/premium-redesign-foundation,D1,Dead: fully merged into main,18761665,2026-12-11,0,0,ancestor,,Premium redesign slice 9: staggered entrance on Studio tiles
+claude/premium-redesign-slice1,D1,Dead: fully merged into main,04da0faa,2026-12-11,0,0,ancestor,,Add slice 1 handoff note
+claude/premium-sources,D1,Dead: fully merged into main,954332c8,2026-12-08,0,0,ancestor,,Add 20 verified premium C1 listening feeds; mark Innsbruck/ccc/Bundestag cards dropped
+claude/progress-charts,D1,Dead: fully merged into main,c161dfb1,2026-12-09,0,0,ancestor,,"Verlauf tests: run ProgressSeriesTest in :app, fix temp-dir prefix"
+claude/rcwalk-http-note,D1,Dead: fully merged into main,7507b710,2026-12-08,0,0,ancestor,,"rc_walk: any HTTP-status error from the Commons clip is a NOTE, the feed MP4 stays strict"
+claude/retell-feedback,D1,Dead: fully merged into main,134bb3d9,2026-12-08,0,0,ancestor,,Merge remote-tracking branch 'origin/main' into tmp-retell-feedback
+claude/rooms-two-redesign-c693ac,D1,Dead: fully merged into main,0f33768b,2026-12-11,0,0,ancestor,,Visual preview: shot-test renders
+claude/session-real-media-wire,D1,Dead: fully merged into main,aa417290,2026-12-08,0,0,ancestor,,"feat(session): optional real publisher video on the listening beat (LiveVideoPool, nullabl"
+claude/session-signature-8b2e74,D1,Dead: fully merged into main,ec1f4585,2026-12-11,0,0,ancestor,,Visual preview: shot-test renders
+claude/settings-a11y-pass-00c76f,D1,Dead: fully merged into main,9a4ca760,2026-12-11,0,0,ancestor,,Visual preview: shot-test renders
+claude/setup-automations,D1,Dead: fully merged into main,8387037c,2026-12-11,0,0,ancestor,,Add premium redesign handoff note
+claude/speaking-feedback,D1,Dead: fully merged into main,ff523ca0,2026-12-09,0,0,ancestor,,Merge remote-tracking branch 'origin/main' into claude/speaking-feedback
+claude/speaking-rubric,D1,Dead: fully merged into main,e26345a6,2026-12-09,0,0,ancestor,,"Sprechen im Verlauf: measured speaking trends per attempt (Genauigkeit, Aussprache, Tempo,"
+claude/sprechen-hub-redesign,D1,Dead: fully merged into main,474fc5a7,2026-12-12,0,0,ancestor,,Visual preview: shot-test renders
+claude/sprechen-lower-polish,D1,Dead: fully merged into main,84993cbb,2026-12-12,0,0,ancestor,,Visual preview: shot-test renders
+claude/stoic-archimedes-vfgym2,D1,Dead: fully merged into main,49f73708,2026-12-08,0,0,ancestor,,"rc_walk: report HTTP 429 from a media host as a NOTE, not a playback failure"
+claude/studio-motion-redesign-75ab64,D1,Dead: fully merged into main,ede0dd90,2026-12-11,0,0,ancestor,,StudioHubTest: drop the full-width check (narrow test covers one-column widths); run 37
+claude/text-vocabulary,D1,Dead: fully merged into main,78caa5d3,2026-12-08,0,0,ancestor,,"Add 'Wörter aus diesem Text': rule-picked rarer words with their real sentence, lookup vi"
+claude/transcript-cache,D1,Dead: fully merged into main,da3ae66f,2026-12-08,0,0,ancestor,,Test the lite model hop
+claude/transcript-comprehension,D1,Dead: fully merged into main,8754aca3,2026-12-08,0,0,ancestor,,Merge remote-tracking branch 'origin/main' into tmp-tc
+claude/umgangssprache-content,D1,Dead: fully merged into main,d8e03121,2026-12-09,0,0,ancestor,,"Add Umgangssprache cloze batches from Wiktionary and Tatoeba, wired as three grammar patte"
+claude/video-stage-redesign,D1,Dead: fully merged into main,7ba3ec10,2026-12-12,0,0,ancestor,,Visual preview: shot-test renders
+claude/weak-spot-review,D1,Dead: fully merged into main,7cf155e6,2026-12-09,0,0,ancestor,,SchwachstellenScreenTest: scroll to buttons below the test viewport before clicking
+claude/whisper-transcript-cache,D1,Dead: fully merged into main,deea2929,2026-12-09,0,0,ancestor,,Merge origin/main; distinct tag for prepare button; checklist
+claude/why-today,D1,Dead: fully merged into main,bb18ac5e,2026-12-09,0,0,ancestor,,Heute: Warum heute from planner evidence + Hörbuch day variant
+claude/writing-feedback,D1,Dead: fully merged into main,da644e1f,2026-12-09,0,0,ancestor,,Merge origin/main into claude/writing-feedback; fix two test expectations
+claude/writing-planner-redesign,D1,Dead: fully merged into main,96410805,2026-12-12,0,0,ancestor,,Visual preview: shot-test renders
+claude/writing-review-polish,D1,Dead: fully merged into main,49be6776,2026-12-12,0,0,ancestor,,Visual preview: shot-test renders
+codex/learning-loop-verification,D1,Dead: fully merged into main,9e2bbd45,2026-11-27,0,0,ancestor,,Verify learner loop and repair QA gates
+content/s-clips-ui,D1,Dead: fully merged into main,3dfc46bf,2026-12-10,0,0,ancestor,,Wire the colloquial clip exercises into the podcast detail: HoerenUebungClipsSection (list
+content/s-eroerterung,D1,Dead: fully merged into main,d880ed62,2026-12-10,0,0,ancestor,,"Schreiben model texts (item 7b, Eroerterung genre): tagesschau Kommentar by Arne Schulz/ND"
+content/s-gutachten,D1,Dead: fully merged into main,6c6c8230,2026-12-10,0,0,ancestor,,"Schreiben model texts (item 7b, Gutachten genre): EPRS briefing PE 782.649 (Maerz 2026, Un"
+content/s-hoeren-retire,D1,Dead: fully merged into main,0c731515,2026-12-10,0,0,ancestor,,"Retire fake TTS Hoeren clips bank (44 invented transcripts): delete asset, loadHoeren beco"
+content/s-listening-deepen,D1,Dead: fully merged into main,266b56d0,2026-12-10,0,0,ancestor,,Listening: deepen to 24 ear-checked colloquial episodes (4 per show); every rss entry's no
+content/s-listening-umgang,D1,Dead: fully merged into main,85cdda90,2026-12-10,0,0,ancestor,,fix(podcasts): dt_20230830 pageUrl set to verified DLF Nova Deep Talk show page (integrato
+content/s-modelltexte,D1,Dead: fully merged into main,087e1b8c,2026-12-10,0,0,ancestor,,"Schreiben model texts (item 7b, first genre): c1_schreiben_modelltexte_real.json with 3 re"
+content/s-modelltexte-ui,D1,Dead: fully merged into main,1e77c76b,2026-12-10,0,0,ancestor,,Wire real model texts into the Schreiben UI (item 7b): SchreibenModelltexteSection (per-te
+content/s-pageurl-fallback,D1,Dead: fully merged into main,6cdff037,2026-12-10,0,0,ancestor,,fix(podcasts): dt_20230830 pageUrl pointed at the original episode page (HEAD-verified 200
+content/s-review-fixes,D1,Dead: fully merged into main,e26ab4b6,2026-12-10,0,0,ancestor,,content: language-level review fixes (Lane S review_fixes_1)
+content/s-umgang-clips,D1,Dead: fully merged into main,fff7c026,2026-12-10,0,0,ancestor,,Real-clip Hoeren bank (item 7c): c1_hoeren_umgang_clips.json with 4 ear-checked colloquial
+content/s-umgangssprache,D1,Dead: fully merged into main,fb2e3b46,2026-12-10,0,0,ancestor,,content: colloquial (Umgangssprache) Redemittel layer for Sprechen Teil 2 (Lane S)
+content/visual-source-batch2,D1,Dead: fully merged into main,341da99b,2026-11-22,0,0,ancestor,,Keep established source asset indentation
+docs/lane-l-readme-overhaul,D1,Dead: fully merged into main,303ffc0b,2026-12-03,0,0,ancestor,,"Docs: dark premium direction vs Tageslicht on main, chunk 2 note (3 Dec 2026, Berlin, Inst"
+exp-batch-01-10,D1,Dead: fully merged into main,7c096cca,2026-11-26,0,0,ancestor,,Sync content.options/correctOption with rebalanced first reading question (Instinct)
+feat/audit-1,D1,Dead: fully merged into main,a3c5649c,2026-12-05,0,0,ancestor,,audit-1: drop-cap test updated for batch 15 (UNCOMPILED)
+feat/audit-10,D1,Dead: fully merged into main,bba58ad0,2026-12-05,0,0,ancestor,,audit-10: Schreiben modelAnswer batch 1 (not human-reviewed)
+feat/audit-11,D1,Dead: fully merged into main,9c30aa0e,2026-12-05,0,0,ancestor,,audit-11: w3 Heute quiet scene
+feat/audit-12,D1,Dead: fully merged into main,9bee29d8,2026-12-05,0,0,ancestor,,"audit-12: import fix, sheet scroll, modelAnswer batch 2"
+feat/audit-13,D1,Dead: fully merged into main,584586da,2026-12-05,0,0,ancestor,,audit-13: w1 cum27 + import fix
+feat/audit-14,D1,Dead: fully merged into main,7e4a7c75,2026-12-05,0,0,ancestor,,audit-14: w1 cum28
+feat/audit-15,D1,Dead: fully merged into main,91b7639a,2026-12-05,0,0,ancestor,,audit-15: modelAnswer batch 2 fix + batch 3
+feat/audit-16,D1,Dead: fully merged into main,4e15b886,2026-12-05,0,0,ancestor,,audit-16: w1 p29
+feat/audit-17,D1,Dead: fully merged into main,4b5b86f6,2026-12-05,0,0,ancestor,,audit-17: modelAnswer batch 4
+feat/audit-18,D1,Dead: fully merged into main,b2ebd031,2026-12-05,0,0,ancestor,,audit-18: w2 v26
+feat/audit-19,D1,Dead: fully merged into main,03ffe52c,2026-12-05,0,0,ancestor,,audit-19: w1 cum30
+feat/audit-2,D1,Dead: fully merged into main,7f0f7d7f,2026-12-05,0,0,ancestor,,audit-2: docs
+feat/audit-20,D1,Dead: fully merged into main,24d1fcbe,2026-12-05,0,0,ancestor,,audit-20: w4 p13
+feat/audit-21,D1,Dead: fully merged into main,a54d9f11,2026-12-05,0,0,ancestor,,audit-21: SessionCover import fix
+feat/audit-22,D1,Dead: fully merged into main,de476a38,2026-12-05,0,0,ancestor,,Merge main into audit-22
+feat/audit-23,D1,Dead: fully merged into main,6f528a07,2026-12-05,0,0,ancestor,,audit-23: Musterantwort sheet fixture shot
+feat/audit-25,D1,Dead: fully merged into main,faa04f19,2026-12-05,0,0,ancestor,,audit-25: v28 + cum31 + p14
+feat/audit-26,D1,Dead: fully merged into main,e61862f2,2026-12-05,0,0,ancestor,,audit-26: relax Wort anhören test text
+feat/audit-27,D1,Dead: fully merged into main,839f8d00,2026-12-05,0,0,ancestor,,audit-27: w3 radius/flat sweep
+feat/audit-29,D1,Dead: fully merged into main,e713cbde,2026-12-05,0,0,ancestor,,audit-29: reference-spec stack
+feat/audit-3,D1,Dead: fully merged into main,d6c7c062,2026-12-05,0,0,ancestor,,audit-3: w2 v24 Werkzeuge
+feat/audit-30,D1,Dead: fully merged into main,dcbffeee,2026-12-05,0,0,ancestor,,audit-30: CTA fit test uses width/line measure
+feat/audit-31,D1,Dead: fully merged into main,5cc2e1ad,2026-12-05,0,0,ancestor,,Merge remote-tracking branch 'origin/main' into feat/audit-31
+feat/audit-32,D1,Dead: fully merged into main,07eb165b,2026-12-05,0,0,ancestor,,"audit-32: w3 studio pills + warm hues, w1 cum33 stage height"
+feat/audit-33,D1,Dead: fully merged into main,689f556e,2026-12-05,0,0,ancestor,,audit-33: w1 cum34 restraint
+feat/audit-34,D1,Dead: fully merged into main,ea536300,2026-12-05,0,0,ancestor,,audit-34: w3 bundle + dock single indicator
+feat/audit-35,D1,Dead: fully merged into main,73bf544b,2026-12-05,0,0,ancestor,,Merge remote-tracking branch 'origin/main' into feat/audit-34
+feat/audit-36,D1,Dead: fully merged into main,5283c9d6,2026-12-05,0,0,ancestor,,audit-36: w1 cum35 Prüfung hub + Schreiben picker
+feat/audit-37,D1,Dead: fully merged into main,fa0d850a,2026-12-05,0,0,ancestor,,audit-37: ReusableLessonRolesTest clock fix
+feat/audit-4,D1,Dead: fully merged into main,a906f010,2026-12-05,0,0,ancestor,,audit-4: w1 cum23 AppButton v2 + label tweaks
+feat/audit-6,D1,Dead: fully merged into main,5bc6c354,2026-12-05,0,0,ancestor,,audit-6: docs
+feat/audit-7,D1,Dead: fully merged into main,2238aabf,2026-12-05,0,0,ancestor,,audit-7: w2 v25
+feat/audit-8,D1,Dead: fully merged into main,6168623e,2026-12-05,0,0,ancestor,,audit-8: dp import in NativeShadowingCard
+feat/audit-9,D1,Dead: fully merged into main,db3083f1,2026-12-05,0,0,ancestor,,audit-9: w1 p26 Musterantwort
+feat/aussprache-80,D1,Dead: fully merged into main,609fce02,2026-12-05,0,0,ancestor,,worker4 p17: Aussprache chip display names
+feat/aussprache-ui,D1,Dead: fully merged into main,0ca7713e,2026-12-05,0,0,ancestor,,Aussprache tile subtitle no longer collides with Hören text assertion
+feat/batch-0321,D1,Dead: fully merged into main,6281cad7,2026-12-06,0,0,ancestor,,apply worker2-v32-9c07bcd7
+feat/buttons-1,D1,Dead: fully merged into main,96474d1e,2026-12-05,0,0,ancestor,,"Buttons 1: shared AppButtons set (worker 1 cum16, 3-way applied)"
+feat/buttons-2,D1,Dead: fully merged into main,0bbd9895,2026-12-05,0,0,ancestor,,buttons-2: label fills width when fullWidth (320dp CTA overflow quirk)
+feat/content-aussprache,D1,Dead: fully merged into main,29dfcfc2,2026-12-04,0,0,ancestor,,"Content: Aussprache word-cuts, 100 items (data only)"
+feat/content-g-mocks-04-06,D1,Dead: fully merged into main,60f08863,2026-12-04,0,0,ancestor,,"Content G: Lesen and Schreiben/Sprechen mocks 04-06, Hören practice pool (data only)"
+feat/content-hoeren-04-06,D1,Dead: fully merged into main,077b18c7,2026-12-04,0,0,ancestor,,"Content: Hören mocks 04-06 wired, 9 new passages with audio, Modellsatz mocks 04-06 (data"
+feat/content-hoeren-5,D1,Dead: fully merged into main,d7f51882,2026-12-05,0,0,ancestor,,"content: Hoeren batch 5 (+3 passages, not human-reviewed)"
+feat/content-hoeren-5m,D1,Dead: fully merged into main,a0e18749,2026-12-05,0,0,ancestor,,Merge main into hoeren-5
+feat/content-hoeren-6,D1,Dead: fully merged into main,5871ab7d,2026-12-05,0,0,ancestor,,"content: Hoeren batch 6 (Ammersee, not human-reviewed)"
+feat/content-hoeren-q,D1,Dead: fully merged into main,0904d7cf,2026-12-05,0,0,ancestor,,content: Hoeren +5 passages with question sets (not human-reviewed)
+feat/content-hoeren-q2,D1,Dead: fully merged into main,06b84a13,2026-12-05,0,0,ancestor,,content: Hoeren question sets for 9 existing passages (not human-reviewed)
+feat/content-lesen-2,D1,Dead: fully merged into main,584749a9,2026-12-05,0,0,ancestor,,"content: Lesen Satzergaenzung +26, Zuordnung +40, Diktat +13 (not human-reviewed)"
+feat/content-lesen-3,D1,Dead: fully merged into main,130832cd,2026-12-05,0,0,ancestor,,content: Lesen Zuordnung +13 (not human-reviewed)
+feat/content-lesen-4,D1,Dead: fully merged into main,be7a7d8d,2026-12-05,0,0,ancestor,,"content: Lesen batch 3 (+9 +18, not human-reviewed)"
+feat/content-lesen-mc,D1,Dead: fully merged into main,074a78e7,2026-12-05,0,0,ancestor,,Merge main into lesen-mc
+feat/content-placement,D1,Dead: fully merged into main,85195e4d,2026-12-04,0,0,ancestor,,Content: placement Hören prototype (data only)
+feat/cum40,D1,Dead: fully merged into main,72985504,2026-12-05,0,0,ancestor,,cum40: passage per-paragraph (worker 1); walker: thread dumps during exam
+feat/cum41,D1,Dead: fully merged into main,b89e411d,2026-12-05,0,0,ancestor,,"cum41: exam Sie-form copy, single hand-in button (worker 1)"
+feat/defects-1,D1,Dead: fully merged into main,eb03eab7,2026-12-05,0,0,ancestor,,Fix extra brace from Lesesaal worker patch
+feat/defects-2,D1,Dead: fully merged into main,f7ddd2a1,2026-12-05,0,0,ancestor,,"Defects round 2: deck example card min height, Lesesaal bottom scene (UNCOMPILED app)"
+feat/diktat-fix,D1,Dead: fully merged into main,59a18dfe,2026-12-05,0,0,ancestor,,test: Snapshot.withMutableSnapshot in ExampleRobolectricTest
+feat/docs-nav-quality,D1,Dead: fully merged into main,ee67f0a6,2026-12-06,0,0,ancestor,,Merge branch 'main' of https://github.com/Andrew10n1/german-c1-mastery into feat/docs-nav-
+feat/editorial-local,D1,Dead: fully merged into main,90c2c200,2026-12-02,0,0,ancestor,,CI: timeouts on the Robolectric jar pre-fetch so a stalled download fails fast (2 Dec 2026
+feat/engine-1,D1,Dead: fully merged into main,039c5a97,2026-12-05,0,0,ancestor,,Merge main into engine-1
+feat/engine-10,D1,Dead: fully merged into main,90862486,2026-12-05,0,0,ancestor,,engine-10: patch 0024
+feat/engine-11,D1,Dead: fully merged into main,a21d4963,2026-12-05,0,0,ancestor,,engine-11: patch 0025
+feat/engine-2,D1,Dead: fully merged into main,7e698beb,2026-12-05,0,0,ancestor,,engine-2: lane G patches 0006-0011
+feat/engine-3,D1,Dead: fully merged into main,7c00669d,2026-12-05,0,0,ancestor,,engine-3: fix codec round-trip test expectation (3 spaces)
+feat/engine-4,D1,Dead: fully merged into main,1d891c97,2026-12-05,0,0,ancestor,,Merge branch 'feat/engine-3' into feat/engine-4
+feat/engine-5,D1,Dead: fully merged into main,49172fbb,2026-12-05,0,0,ancestor,,Merge branch 'feat/engine-4' into feat/engine-5
+feat/engine-6,D1,Dead: fully merged into main,4091a5c5,2026-12-05,0,0,ancestor,,Merge branch 'feat/engine-5' into feat/engine-6
+feat/engine-7,D1,Dead: fully merged into main,0c549c8c,2026-12-05,0,0,ancestor,,engine-7: patch 0023
+feat/engine-8,D1,Dead: fully merged into main,93cf8104,2026-12-05,0,0,ancestor,,Merge remote-tracking branch 'origin/main' into feat/engine-8
+feat/engine-9,D1,Dead: fully merged into main,6b53a236,2026-12-05,0,0,ancestor,,Merge remote-tracking branch 'origin/main' into feat/engine-9
+feat/exam-hoeren,D1,Dead: fully merged into main,7acc2e52,2026-12-05,0,0,ancestor,,worker1 cum37: Hören player one play
+feat/exam-modelltest,D1,Dead: fully merged into main,a5fb0e7a,2026-12-04,0,0,ancestor,,Modelltest: timer shows full budget on first frame
+feat/exam-modelltest-goethe,D1,Dead: fully merged into main,0b2e5273,2026-12-04,0,0,ancestor,,Emulator tab walk through onboarding and all dock tabs
+feat/exam-nav,D1,Dead: fully merged into main,ca5868f6,2026-12-05,0,0,ancestor,,worker1 cum36b: pinned exam nav footer
+feat/exam-shots,D1,Dead: fully merged into main,a72a15fe,2026-12-05,0,0,ancestor,,exam: flat progress bar (no gradient)
+feat/exams-hidden,D1,Dead: fully merged into main,ee2f715a,2026-12-07,0,0,ancestor,,Hide all exam/mock entry points behind ExamFeature flag
+feat/fsrs-personalizer,D1,Dead: fully merged into main,61bd38ed,2026-12-07,0,0,ancestor,,"FSRS personalizer slice 2: file-backed review log + weights store with rollback, config wi"
+feat/fsrs-scheduler,D1,Dead: fully merged into main,38d43bd7,2026-12-05,0,0,ancestor,,Untrack build/ outputs; docs note
+feat/gold-semantic-highlight,D1,Dead: fully merged into main,c4d8859b,2026-12-06,0,0,ancestor,,Merge branch 'main' of https://github.com/Andrew10n1/german-c1-mastery into feat/gold-sema
+feat/grammar-bank,D1,Dead: fully merged into main,7b1bbfb1,2026-12-04,0,0,ancestor,,GrammarBankLoader: nullable context like PrecisionTaskLoader
+feat/grammar-cloze-tatoeba,D1,Dead: fully merged into main,5b448e76,2026-12-04,0,0,ancestor,,Fix cloze loader test fixture (prompt removal)
+feat/h3-shadowing-ui,D1,Dead: fully merged into main,001b1dcb,2026-12-06,0,0,ancestor,,Track H3 UI: wire NativeShadowingCard session flow to ShadowingSessionEngine
+feat/heute-redesign,D1,Dead: fully merged into main,003e1619,2026-12-11,0,0,ancestor,,Visual preview: shot-test renders
+feat/hoeren-10,D1,Dead: fully merged into main,18041efb,2026-12-05,0,0,ancestor,,Merge commit '7acc2e52' into feat/hoeren-10
+feat/hoeren-7,D1,Dead: fully merged into main,f004c586,2026-12-05,0,0,ancestor,,"content: Hoeren batch 7 (Apollo 1, not human-reviewed)"
+feat/hoeren-8,D1,Dead: fully merged into main,747419d4,2026-12-05,0,0,ancestor,,Merge branch 'main' of https://github.com/Andrew10n1/german-c1-mastery into feat/hoeren-8
+feat/hoeren-9,D1,Dead: fully merged into main,5b88d1bc,2026-12-05,0,0,ancestor,,"content: Hoeren batch 9 (Aquarell, not human-reviewed)"
+feat/human-proto-lesen-diktat,D1,Dead: fully merged into main,3c0ec2d9,2026-12-04,0,0,ancestor,,"Less text: info rows for sources on Satzordnung, Bundestag, Diktat"
+feat/lane-a-debrief-min-label,D1,Dead: fully merged into main,6f4f1566,2026-12-03,0,0,ancestor,,Lane A debrief: '17 von 20 Min' statt '17/20 Min' - slash format read as a score (Lane O S
+feat/lane-a-imprint-stage,D1,Dead: fully merged into main,ba0955ae,2026-12-03,0,0,ancestor,,"Lane A debrief: ember banned - score ring, Session-geschafft check, coach sparkle, skill-r"
+feat/lane-a-personalisation,D1,Dead: fully merged into main,ab4e5d9c,2026-12-03,0,0,ancestor,,"Lane A personalisation (3 Dec 2026, Instinct): fix bank parsers for Lane O envelope"
+feat/lane-a-session,D1,Dead: fully merged into main,40693d91,2026-12-03,0,0,ancestor,,"Lane A debrief: reward-screen rebuild - drawn score ring, skill arcs, error chips with gly"
+feat/lane-b-loop,D1,Dead: fully merged into main,045e0c45,2026-12-02,0,0,ancestor,,"Lane B loop: change note run ids (2 Dec 2026, Instinct)"
+feat/lane-c-screens,D1,Dead: fully merged into main,90c11909,2026-12-02,0,0,ancestor,,"Bibliothek: retrieval toggle (meaning hidden until tapped), calm unavailable wording (3 De"
+feat/lane-d-data,D1,Dead: fully merged into main,4b4460b2,2026-12-03,0,0,ancestor,,"Explore images: enrich on Entdecken/Bibliothek entry instead of VM init (3 Dec 2026, Insti"
+feat/lane-d-studio,D1,Dead: fully merged into main,24fa3b28,2026-12-02,0,0,ancestor,,"Grammar: 11 distinct topic modules for spec 18.1 (3 slides each, all checkpointed) + cover"
+feat/lane-e-spec-1,D1,Dead: fully merged into main,5d2a7bd6,2026-12-02,0,0,ancestor,,"Nominalisation infographic: drop B2/C1 level labels (3 Dec 2026, Instinct, lane E). UNCOMP"
+feat/lane-f-spec-2,D1,Dead: fully merged into main,1ef1a026,2026-12-02,0,0,ancestor,,"Test: profile archive no longer expects the mascot (2 Dec 2026, Instinct, lane F)"
+feat/lane-g-debt,D1,Dead: fully merged into main,518f6bb3,2026-12-03,0,0,ancestor,,CI: Robolectric jar pre-fetch tries the mirror first and aborts stalled transfers (3 Dec 2
+feat/lane-h-layout,D1,Dead: fully merged into main,cd98d79c,2026-12-03,0,0,ancestor,,"Lane H tune: fix WochenBrief AI-label test for KW meta line (3 Dec 2026, Instinct)"
+feat/lane-h-new-features,D1,Dead: fully merged into main,6f4e47d4,2026-12-03,0,0,ancestor,,Lane H test isolation: SpeechPipelineE2eTest keeps controller state inside mutable snapsho
+feat/lane-i-audit-fixes,D1,Dead: fully merged into main,4592f463,2026-12-03,0,0,ancestor,,leseSaalPhone: step the frozen clock so produceState publishes before asserting (3 Dec 202
+feat/lane-i-cta-wrap,D1,Dead: fully merged into main,89d22681,2026-12-03,0,0,ancestor,,Heute CTA: label fills the row width (centered) so a one-line label reports no visual over
+feat/lane-i-dark-tokens,D1,Dead: fully merged into main,a0a434ee,2026-12-03,0,0,ancestor,,Dark tokens v2: restore Ivory/Cream/Ink semantics (v1 inversion made Heute/Entdecken type 
+feat/lane-i-ember-accent,D1,Dead: fully merged into main,70c1c1da,2026-12-03,0,0,ancestor,,Palette test asserts ember primaryAccent (same-commit update for the ember swap) (3 Dec 20
+feat/lane-i-objektiv,D1,Dead: fully merged into main,1b523819,2026-12-03,0,0,ancestor,,"Objektiv: brighter lens photo, dp tick ring, tests advance the clock after clicks, 3 Dec 2"
+feat/lane-i-photo-wiring,D1,Dead: fully merged into main,cdab5716,2026-12-03,0,0,ancestor,,"Merge main (r47 CTA wrap fix) into photo-wiring (3 Dec 2026, Instinct)"
+feat/lane-i-screens-a,D1,Dead: fully merged into main,f8f43c30,2026-12-03,0,0,ancestor,,"Bibliothek tests: openTexteTab retries until the chip is selected, prints tree on failure,"
+feat/lane-i-ui,D1,Dead: fully merged into main,bafa5b1c,2026-12-03,0,0,ancestor,,Heute masthead scales to viewport width (320dp clipped the final letter); Fortschritt week
+feat/lane-i-wire,D1,Dead: fully merged into main,0c28da1c,2026-12-03,0,0,ancestor,,"Smoke and touch-target tests: skip Dein Deutsch after welcome (3 Dec 2026, Instinct)"
+feat/lane-k-engine,D1,Dead: fully merged into main,e542c68b,2026-12-03,0,0,ancestor,,"Fix Hoeren bank test: keyTerms mixes array and string entries (3 Dec 2026, Instinct)"
+feat/lane-l-fachgebiet-consumers,D1,Dead: fully merged into main,788e6864,2026-12-03,0,0,ancestor,,"Overlays join the Tagesplan pool only on profile match (r49 fix 2), 3 Dec 2026, Instinct"
+feat/lane-m-bankloader,D1,Dead: fully merged into main,c72c94d0,2026-12-03,0,0,ancestor,,"Bank loader test: 50/50 rotation has two slots per field, 3 Dec 2026, Instinct"
+feat/lane-m-explore-interests,D1,Dead: fully merged into main,248909c9,2026-12-03,0,0,ancestor,,"Feed session-use copy long enough for integrity test, 3 Dec 2026, Instinct"
+feat/lane-m-fachgebiet,D1,Dead: fully merged into main,030c0543,2026-12-03,0,0,ancestor,,"Fachgebiet short labels for Heute mix and payoff line, 3 Dec 2026, Instinct"
+feat/lane-m-flashcards,D1,Dead: fully merged into main,99de378a,2026-12-03,0,0,ancestor,,"Lane M: real vocab only (year cards, collocation bank, active vocab), key-word cloze fallb"
+feat/lane-m-lingvist,D1,Dead: fully merged into main,7fad9bd5,2026-12-03,0,0,ancestor,,"Lane M: DsButton, DsChip and flashcards use PaletteB tokens (primary PrimaryFill violet), "
+feat/lane-m-tokens,D1,Dead: fully merged into main,7c64dd02,2026-12-03,0,0,ancestor,,"Lane M: palette B tokens for DsButton (primary 7A5CFF, secondary 1B1E47) and DsChip, 3 Dec"
+feat/lane-n-text-diet,D1,Dead: fully merged into main,6549e0fc,2026-12-03,0,0,ancestor,,Lane N chunk 38b: fix doubled package prefix in PlacementScreen photo reference
+feat/lane-o-duform,D1,Dead: fully merged into main,88a6fed8,2026-12-03,0,0,ancestor,,lane-o: re-differentiate informell variants after du-form (pair check)
+feat/lane-o-textbanks,D1,Dead: fully merged into main,64f03b28,2026-12-03,0,0,ancestor,,lane-o: align informell focus words
+feat/lane-p-flow,D1,Dead: fully merged into main,1a3fed7e,2026-12-03,0,0,ancestor,,Session: conclude the stint from the tap handler that completes it (effect guards were res
+feat/lane-p-smoke,D1,Dead: fully merged into main,035e3fe8,2026-12-03,0,0,ancestor,,smoke walk: scroll the debrief to 'Nächste Session direkt starten'; drop substring 'Näch
+feat/lane-p-verify,D1,Dead: fully merged into main,f316446f,2026-12-03,0,0,ancestor,,Merge branch 'feat/lane-p-smoke' into feat/lane-p-verify
+feat/lane4-p18,D1,Dead: fully merged into main,1668e4c8,2026-12-06,0,0,ancestor,,lane4-p18: flat-spec sweep (worker 4)
+feat/lesen-hoeren-banks,D1,Dead: fully merged into main,d5280562,2026-12-04,0,0,ancestor,,Studio tool rows to icon tiles
+feat/mega,D1,Dead: fully merged into main,89cb6e38,2026-12-06,0,0,ancestor,,"mega: w3 patch G (Heute/Explore only, Fortschritt haze kept)"
+feat/mega10,D1,Dead: fully merged into main,7c76a7f7,2026-12-06,0,0,ancestor,,"mega10: worker-3 patch N, rc-3 render critique polish (10 files)"
+feat/mega11,D1,Dead: fully merged into main,58929123,2026-12-06,0,0,ancestor,,"mega11: worker-3 patch O, Fortschritt hero spacing"
+feat/mega12,D1,Dead: fully merged into main,3d924fdb,2026-12-06,0,0,ancestor,,rc-7: API-24-safe library date helpers (lint NewApi back to 41-error baseline)
+feat/mega2,D1,Dead: fully merged into main,eb6db5b4,2026-12-06,0,0,ancestor,,mega2: 0032-lesen-teile-distractors-5c12a922
+feat/mega3,D1,Dead: fully merged into main,33a9ad3c,2026-12-06,0,0,ancestor,,mega: sync bundle keyTerm glosses with 0029 umlaut bank (integrity test)
+feat/mega4,D1,Dead: fully merged into main,2ca2c33b,2026-12-06,0,0,ancestor,,mega4: 0034 hoeren typo + bundle sync
+feat/mega4w,D1,Dead: fully merged into main,e5ff272c,2026-12-06,0,0,ancestor,,tools: walker scrolls exam hub to Prüfung starten
+feat/mega5,D1,Dead: fully merged into main,e9367f28,2026-12-06,0,0,ancestor,,mega5: cum45b exam hub pinned start bar
+feat/mega6,D1,Dead: fully merged into main,38a18475,2026-12-06,0,0,ancestor,,mega6: w3 patch H UI polish
+feat/mega7,D1,Dead: fully merged into main,667c47b6,2026-12-06,0,0,ancestor,,mega7: w3-patchL-vs-e5ff272c-plusH-K-75dfdcfe
+feat/mega8,D1,Dead: fully merged into main,e6b49ba2,2026-12-06,0,0,ancestor,,mega8: w3 patch M
+feat/mega9,D1,Dead: fully merged into main,f907fd55,2026-12-06,0,0,ancestor,,mega9: import PaletteB in BibliothekScreen (patch H compile fix)
+feat/owner-unlocked-mode,D1,Dead: fully merged into main,55d9a69d,2026-12-03,0,0,ancestor,,"Revert ""TEMP diagnostic: DaylightLearningTest idle matrix (3 Dec 2026, Instinct)"""
+feat/polish-1,D1,Dead: fully merged into main,06855896,2026-12-05,0,0,ancestor,,"Polish 1: Lesen orb book glyph, Heute cover reserves dock (UNCOMPILED)"
+feat/polish-2,D1,Dead: fully merged into main,bcb31b96,2026-12-05,0,0,ancestor,,polish-2: add missing icon imports in BeatKit (UNCOMPILED app)
+feat/polish-3,D1,Dead: fully merged into main,5e0fadb5,2026-12-05,0,0,ancestor,,polish-3: w1 cum18 answer icons + icon imports
+feat/premium-media-experience,D1,Dead: fully merged into main,4672d692,2026-11-28,0,0,ancestor,,Close the three visual reference gaps
+feat/remove-collocation-bank,D1,Dead: fully merged into main,4985e5b0,2026-12-04,0,0,ancestor,,Remove collocation bank and Partnerwahl task from the deck
+feat/restraint-1,D1,Dead: fully merged into main,d9508410,2026-12-05,0,0,ancestor,,Restraint pass 1d: worker 3 batch 12 (UNCOMPILED app)
+feat/restraint-2,D1,Dead: fully merged into main,47032f13,2026-12-05,0,0,ancestor,,Restraint 2: worker 3 batch 13 (UNCOMPILED app)
+feat/schreiben-t2,D1,Dead: fully merged into main,5754d7e5,2026-12-05,0,0,ancestor,,content: Schreiben Teil 2 training (13 tasks) + loader + test
+feat/sota-audit,D1,Dead: fully merged into main,76fdf61a,2026-12-06,0,0,ancestor,,Audit correction: strike P0-3/withdraw D1 - FSRS scheduling already live at rollout 100 si
+feat/source-genre-visuals-nov24,D1,Dead: fully merged into main,854f9901,2026-11-24,0,0,ancestor,,Instinct 24 Nov: add release APK resource-retention check and docs
+feat/speaking-personas-b001,D1,Dead: fully merged into main,a8ba8316,2026-12-04,0,0,ancestor,,Grammar bank batch 005 (623 items total)
+feat/sprechen-t2,D1,Dead: fully merged into main,480bed5d,2026-12-05,0,0,ancestor,,content: Sprechen Teil 2 partner scripts (10) + loader + test
+feat/teil2-fix,D1,Dead: fully merged into main,79413b92,2026-12-05,0,0,ancestor,,content: Sie-form in 6 Goethe mocks + exam screen
+feat/teil2-ui,D1,Dead: fully merged into main,ebd8e389,2026-12-05,0,0,ancestor,,fix: guard Log.w in Teil 2 parsers for plain unit tests
+feat/tile-counts-computed,D1,Dead: fully merged into main,58c04887,2026-12-06,0,0,ancestor,,Merge branch 'main' of https://github.com/Andrew10n1/german-c1-mastery into feat/tile-coun
+feat/track-a-provenance,D1,Dead: fully merged into main,02b4b1d9,2026-12-06,0,0,ancestor,,Merge remote-tracking branch 'origin/main' into feat/track-a-provenance
+feat/track-a2-band-widen,D1,Dead: fully merged into main,451a1291,2026-12-06,0,0,ancestor,,Merge remote-tracking branch 'origin/main' into feat/track-a2-band-widen
+feat/track-a2-real-content,D1,Dead: fully merged into main,8a2e6622,2026-12-06,0,0,ancestor,,Merge remote-tracking branch 'origin/main' into feat/track-a2-real-content
+feat/track-a3-item-lift-4,D1,Dead: fully merged into main,b76115b4,2026-12-07,0,0,ancestor,,Track A3 lift: more units lifted (QA log updated)
+feat/track-b-activity-contract,D1,Dead: fully merged into main,e2a74738,2026-12-06,0,0,ancestor,,Merge remote-tracking branch 'origin/main' into feat/track-b-activity-contract
+feat/track-c-srs-data,D1,Dead: fully merged into main,5900e14c,2026-12-06,0,0,ancestor,,Merge commit '3d924fdb' into feat/track-c-srs-data
+feat/track-f-honest-ai,D1,Dead: fully merged into main,1ad16774,2026-12-06,0,0,ancestor,,Merge remote-tracking branch 'origin/main' into feat/track-f-honest-ai
+feat/track-h-speaking,D1,Dead: fully merged into main,97d26012,2026-12-06,0,0,ancestor,,Merge remote-tracking branch 'origin/main' into feat/track-h-speaking
+feat/track-h3-shadowing,D1,Dead: fully merged into main,72667ba7,2026-12-06,0,0,ancestor,,Track H3 prep: shadowing session engine on real audio (coverage + labelled aligned feedbac
+feat/universal-platform-hardening,D1,Dead: fully merged into main,76a5fe11,2026-11-26,0,0,ancestor,,Label audio source and repository exercise context accurately
+feat/ux-explore-tabs,D1,Dead: fully merged into main,b2e8ca9b,2026-12-08,0,0,ancestor,,Add video feed discovery script
+feat/vocab-cloze-card,D1,Dead: fully merged into main,8c288a0d,2026-12-11,0,0,ancestor,,Capture the actual settled vocabulary deck after entering from Studio
+feat/vocab-ext-001,D1,Dead: fully merged into main,52db0319,2026-12-04,0,0,ancestor,,"Vocab batches: revised 001, new 002 (317 cards), tests"
+feat/vocab-ext-003,D1,Dead: fully merged into main,3e9d4563,2026-12-04,0,0,ancestor,,Vocab batch 003 (205 cards after dedupe)
+feat/vocab-ext-B001,D1,Dead: fully merged into main,ed95af6d,2026-12-04,0,0,ancestor,,Fix test edit
+feat/vocab-human-sentences,D1,Dead: fully merged into main,6c495968,2026-12-04,0,0,ancestor,,"Vocab C009-C011, loader dedupes by expression, lane B author fix"
+feat/vocab-placement-import,D1,Dead: fully merged into main,6bb861cb,2026-12-11,0,0,ancestor,,Visual preview: shot-test renders
+feature/authentic-lesson-v2,D1,Dead: fully merged into main,ae4cebde,2026-11-22,0,0,ancestor,,Fix phonetic focus words that missed their target sentences
+fix/article-failed-2,D1,Dead: fully merged into main,3367ae2e,2026-12-03,0,0,ancestor,,"Fix imports in build.gradle.kts watchdog (3 Dec 2026, Instinct)"
+fix/article-failed-idle,D1,Dead: fully merged into main,a1ba98fc,2026-12-03,0,0,ancestor,,"Add HangWatchdogRule file (3 Dec 2026, Instinct)"
+fix/article-reader-idle-hang,D1,Dead: fully merged into main,7977bc64,2026-12-03,0,0,ancestor,,ArticleReader: replace endless 1.2s scroll-save polling loop with event-driven collectLate
+fix/ci-oom-structural,D1,Dead: fully merged into main,4bda5195,2026-12-01,0,0,ancestor,,data-app/ui-components: expose datastore-preferences as api()
+fix/lane-l-calm-wording,D1,Dead: fully merged into main,94d2d8ef,2026-12-03,0,0,ancestor,,"Lane L chunk 2: calm neutral wording for failure messages, no raw exception text (3 Dec 20"
+fix/rc-walk-feed-card,D1,Dead: fully merged into main,85411836,2026-12-07,0,0,ancestor,,"rc_walk: tap a full-width resource card, not a themed-world filter tile (harness fix, run "
+fix/shard3-compose-idle-hang,D1,Dead: fully merged into main,4a6a0876,2026-12-03,0,0,ancestor,,"Sweep shards 1/2: convert the remaining 9 bare createComposeRule tests (3 Dec 2026, Instin"
+fix/source-loading-nov24,D1,Dead: fully merged into main,3e95ade0,2026-11-24,0,0,ancestor,,"Docs: correct feed/reader verification claims, add 24 Nov source-loading change log"
+fix/stable-shards,D1,Dead: fully merged into main,6fc519b5,2026-12-03,0,0,ancestor,,"CI: hash-based shard split by class name, stable when classes are added (3 Dec 2026, Insti"
+integ/all,D1,Dead: fully merged into main,78322fe1,2026-12-05,0,0,ancestor,,Merge remote-tracking branch 'origin/feat/content-placement' into integ/all
+integ/audit-2-main,D1,Dead: fully merged into main,09838acf,2026-12-05,0,0,ancestor,,Merge remote-tracking branch 'origin/main' into merge-a2
+integ/main-lint,D1,Dead: fully merged into main,0b2e5273,2026-12-04,0,0,ancestor,,Emulator tab walk through onboarding and all dock tabs
+integ/merge-1,D1,Dead: fully merged into main,40e2a3b1,2026-12-05,0,0,ancestor,,Merge branch 'feat/polish-1' of https://github.com/Andrew10n1/german-c1-mastery into integ
+integ/r10,D1,Dead: fully merged into main,d394bb63,2026-12-03,0,0,ancestor,,Merge remote-tracking branch 'origin/feat/lane-a-session' into integ/r10
+integ/r11,D1,Dead: fully merged into main,08066546,2026-12-03,0,0,ancestor,,Merge remote-tracking branch 'origin/feat/lane-a-session' into integ/r11
+integ/r12,D1,Dead: fully merged into main,e325396c,2026-12-03,0,0,ancestor,,Merge remote-tracking branch 'origin/feat/lane-a-session' into integ/r12
+integ/r13,D1,Dead: fully merged into main,8647da73,2026-12-03,0,0,ancestor,,Merge remote-tracking branch 'origin/feat/lane-a-session' into integ/r13
+integ/r14,D1,Dead: fully merged into main,112bbb1f,2026-12-03,0,0,ancestor,,"Test: MainViewModel teardown waits up to 60 s, 10 s failed 4 tests on a loaded CI runner ("
+integ/r15,D1,Dead: fully merged into main,6feff3f0,2026-12-03,0,0,ancestor,,Merge remote-tracking branch 'origin/feat/lane-a-session' into integ/r15
+integ/r17,D1,Dead: fully merged into main,4e4cf674,2026-12-03,0,0,ancestor,,Merge commit '99de378a' into integ/r17
+integ/r18,D1,Dead: fully merged into main,90cb4cae,2026-12-03,0,0,ancestor,,Merge commit '60fe3276' into integ/r18
+integ/r20,D1,Dead: fully merged into main,0df14b2d,2026-12-03,0,0,ancestor,,Merge commit '4187ff19' into integ/r20
+integ/r22,D1,Dead: fully merged into main,6e67f51f,2026-12-03,0,0,ancestor,,Merge commit 'bafa5b1c' into integ/r22
+integ/r23,D1,Dead: fully merged into main,98ccc3f0,2026-12-03,0,0,ancestor,,Merge commit '769f9f86' into integ/r23
+integ/r25,D1,Dead: fully merged into main,e37da26f,2026-12-03,0,0,ancestor,,Merge lane J 1032a76e into integ/r25; keep both lane-m and lane-j screenshot shards (3 Dec
+integ/r26,D1,Dead: fully merged into main,7fd94ce4,2026-12-03,0,0,ancestor,,"Merge lane A 66bbf0ee into integ/r26; screenshots.yml keeps lane-a (with debrief test), la"
+integ/r27,D1,Dead: fully merged into main,cfaa57a9,2026-12-03,0,0,ancestor,,Merge commit '80f8face' into integ/r27
+integ/r29,D1,Dead: fully merged into main,df5edf97,2026-12-03,0,0,ancestor,,Merge commit '7852a370' into integ/r29
+integ/r30,D1,Dead: fully merged into main,632aa207,2026-12-03,0,0,ancestor,,Merge commit '23feeed8' into integ/r30
+integ/r31,D1,Dead: fully merged into main,0ae83034,2026-12-03,0,0,ancestor,,Merge commit '94d2d8ef' into integ/r31
+integ/r32,D1,Dead: fully merged into main,6ba057fd,2026-12-03,0,0,ancestor,,Merge commit '6f4e47d4' into integ/r32
+integ/r33,D1,Dead: fully merged into main,b72c043d,2026-12-03,0,0,ancestor,,Merge commit 'e542c68b' into integ/r33
+integ/r34,D1,Dead: fully merged into main,748099e1,2026-12-03,0,0,ancestor,,Merge commit '4f939fa9' into integ/r34
+integ/r35,D1,Dead: fully merged into main,587390c0,2026-12-03,0,0,ancestor,,Merge commit '303ffc0b' into integ/r35
+integ/r36,D1,Dead: fully merged into main,5173d5da,2026-12-03,0,0,ancestor,,Merge commit 'e446466f' into integ/r36
+integ/r37,D1,Dead: fully merged into main,60e4372a,2026-12-03,0,0,ancestor,,Merge lane A 40693d91 into integ/r37; DsCard keeps lane J LocalFlatCards gate and lane A s
+integ/r38,D1,Dead: fully merged into main,3c570e68,2026-12-03,0,0,ancestor,,Merge lane N 1590487f into integ/r38: screenshots.yml keeps lane-j (both tests) and lane-n
+integ/r39,D1,Dead: fully merged into main,8db4007f,2026-12-03,0,0,ancestor,,Merge commit '70c1c1da' into integ/r39
+integ/r40,D1,Dead: fully merged into main,eec36df0,2026-12-03,0,0,ancestor,,Integrate lane I audit-fixes 4592f463 (r40)
+integ/r41,D1,Dead: fully merged into main,f714781c,2026-12-03,0,0,ancestor,,Integrate lane M 8c4f15b0 (r41); DsButton add/add resolved to M version (superset: adds Se
+integ/r42,D1,Dead: fully merged into main,ee77b1b1,2026-12-03,0,0,ancestor,,Integrate lane M tokens 7c64dd02 (r42); DsChip add/add resolved to palette B version
+integ/r43,D1,Dead: fully merged into main,6d585234,2026-12-03,0,0,ancestor,,Integrate J 1205f62c (r43 batch); conflicts resolved as before
+integ/r44,D1,Dead: fully merged into main,cab68dda,2026-12-03,0,0,ancestor,,"Integrate I 49d628fd (r44 batch); 2 files, conflicts to I's side"
+integ/r45,D1,Dead: fully merged into main,d2572b8f,2026-12-03,0,0,ancestor,,Integrate 14fc31dc (r45 batch)
+integ/r46,D1,Dead: fully merged into main,c11ce221,2026-12-03,0,0,ancestor,,Integrate D 4b4460b2 (r46 batch) + CI unit-tests shard timeout 60 -> 15 min (Main request)
+integ/r47,D1,Dead: fully merged into main,25220b3b,2026-12-03,0,0,ancestor,,Integrate I 89d22681 CTA wrap (r47 batch)
+integ/r48,D1,Dead: fully merged into main,8848b178,2026-12-03,0,0,ancestor,,Integrate J cc080cee video transcript (r48)
+integ/r50,D1,Dead: fully merged into main,1752f368,2026-12-03,0,0,ancestor,,Integrate N 6549e0fc (r50)
+integ/r53,D1,Dead: fully merged into main,c186270b,2026-12-03,0,0,ancestor,,Integrate M fachgebiet 030c0543 (r53)
+integ/r55,D1,Dead: fully merged into main,2f08cb31,2026-12-03,0,0,ancestor,,Integrate A-personalisation ab4e5d9c (r55)
+integ/r56,D1,Dead: fully merged into main,1e803612,2026-12-03,0,0,ancestor,,Integrate K watchdog a1ba98fc (r56)
+integ/r57,D1,Dead: fully merged into main,2ac28406,2026-12-03,0,0,ancestor,,Integrate O du-form 88a6fed8 (r57)
+integ/r58,D1,Dead: fully merged into main,ce474e6f,2026-12-03,0,0,ancestor,,Integrate K gradle hang watchdog 3367ae2e (r58)
+integ/r59,D1,Dead: fully merged into main,6fa42e5c,2026-12-03,0,0,ancestor,,"docs: note CI stable shards (3 Dec 2026, Instinct); r59 tip, docs feed app unit tests"
+integration/main-merge-2026-12-02,D1,Dead: fully merged into main,2d9ea4c8,2026-12-02,0,0,ancestor,,"Merge feat/editorial-local into main integration (2 Dec 2026, Instinct)"
+integration/premium-redesign,D1,Dead: fully merged into main,7f172bef,2026-12-12,0,0,ancestor,,Merge claude/heute-hierarchy (generated preview json resolved)
+integration/premium-redesign-6qjl02,D1,Dead: fully merged into main,7f172bef,2026-12-12,0,0,ancestor,,Merge claude/heute-hierarchy (generated preview json resolved)
+measure/vocab-load,D1,Dead: fully merged into main,437fd250,2026-12-04,0,0,ancestor,,"Measure vocab load timing (measurement only, UNCOMPILED)"
+measure/vocab-load-a,D1,Dead: fully merged into main,c35b65c0,2026-12-04,0,0,ancestor,,Measure: stack dump on MainViewModel shutdown timeout (measurement only)
+measure/vocab-load-b,D1,Dead: fully merged into main,c35b65c0,2026-12-04,0,0,ancestor,,Measure: stack dump on MainViewModel shutdown timeout (measurement only)
+merge/grammar-into-main,D1,Dead: fully merged into main,72af887e,2026-12-04,0,0,ancestor,,Merge main c35b65c0 into grammar (docs note)
+merge/vocab-into-main,D1,Dead: fully merged into main,3cb3fc0a,2026-12-04,0,0,ancestor,,"Test: allow 240s for MainViewModel shutdown under vocab load (4 Dec 2026, Instinct)"
+mini-code/ci-heap-for-15gb,D1,Dead: fully merged into main,07ffa851,2026-12-01,0,0,ancestor,,ci: raise Gradle heap to 12g for the 15GB public runner
+mini-code/datastore-preferences-migration,D1,Dead: fully merged into main,a87c3048,2026-11-23,0,0,ancestor,,docu updates
+overhaul/immersive-editorial-ui,D1,Dead: fully merged into main,e5eda327,2026-11-30,0,0,ancestor,,ui: bring credited publisher imagery into discovery stream
+p1/compiler-stability-refactor,D1,Dead: fully merged into main,5ade3b33,2026-12-01,0,0,ancestor,,docs: index compiler stability refactor status
+p2/technical-debt-cleanup-continuation,D1,Dead: fully merged into main,c2cfdb07,2026-12-01,0,0,ancestor,,refactor: share nonblank JSON array conversion
+perf/overnight-pass,D1,Dead: fully merged into main,38479252,2026-11-22,0,0,ancestor,,Merge remote-tracking branch 'origin/redesign/screens' into perf/overnight-pass
+perf/ui-media-dfa-hoist,D1,Dead: fully merged into main,7ed59a90,2026-12-01,0,0,ancestor,,"tests: compile fixes after module split (bogus ui.test imports, moved UiState/R packages, "
+qa-vocab-placement-cloze,D1,Dead: fully merged into main,1e55c73e,2026-12-11,0,0,ancestor,,Show adaptive vocabulary band results with Sonare redesign primitives
+qa/adaptive-eval-content-gates,D1,Dead: fully merged into main,4f69de62,2026-11-26,0,0,ancestor,,Trust gate accepts live-verified feed provenance; all 10 missions eligible for daily AI le
+qa/discovery-device-verified,D1,Dead: fully merged into main,fc67e622,2026-12-11,0,0,ancestor,,Scope Explore tab selectors and deliver warm intents to the tested activity
+qa/discovery-dock-verified,D1,Dead: fully merged into main,c8b057de,2026-12-11,0,0,ancestor,,Test dock ownership of the new practice and discovery destinations
+qa/discovery-scenario-verified,D1,Dead: fully merged into main,ed1d1654,2026-12-11,0,0,ancestor,,Preserve the launch intent for Android test cleanup
+qa/explore-video-guarded,D1,Dead: fully merged into main,2003e4b9,2026-12-11,0,0,ancestor,,"Gate the personal-apk artifact job off by default (dispatch-only, private repo only)"
+qa/explore-video-refresh,D1,Dead: fully merged into main,3b648e0b,2026-12-11,0,0,ancestor,,Restore Entdecken video channels and stream bounded feed refreshes
+qa/heute-copy-verified,D1,Dead: fully merged into main,e7f41d1e,2026-12-11,0,0,ancestor,,Fix Heute reason plurals and name the vocabulary review section
+qa/heute-editorial-verified,D1,Dead: fully merged into main,a37e2df8,2026-12-11,0,0,ancestor,,Advance the paused test clock after expanding Heute streak rules
+qa/heute-goal-haptic,D1,Dead: fully merged into main,2b320319,2026-12-11,0,0,ancestor,,"Goal moment: one long-press haptic when the reached daily goal is first seen, once per day"
+qa/heute-streak-verified,D1,Dead: fully merged into main,1ec69929,2026-12-11,0,0,ancestor,,Exercise Heute streak disclosure with the real scroll and click path
+recovery/audit-2026-11-27,D1,Dead: fully merged into main,572a3638,2026-11-27,0,0,ancestor,,"Coach hub §47.7, photography-first surfaces, diagnostics and deep docs status refresh"
+redesign/editorial,D1,Dead: fully merged into main,9c08a79a,2026-11-21,0,0,ancestor,,redesign: Editorial Intelligence palette + serif reading layer
+redesign/screens,D1,Dead: fully merged into main,1d44f499,2026-11-23,0,0,ancestor,,Lessons doc: pin API verification to resolved dependency artifacts
+release-v1.2.2,D1,Dead: fully merged into main,6aca2891,2026-11-25,0,0,ancestor,,Traceability: record UI-logic extraction into domain controllers as done
+review/funino-remediation,D1,Dead: fully merged into main,04cdb9af,2026-11-23,0,0,ancestor,,device-smoke: build androidTest probe with allAbis for the x86_64 emulator
+sonare-continuous-overhaul,D1,Dead: fully merged into main,2f532998,2026-11-30,0,0,ancestor,,Expand Entdecken into an immersive editorial opening
+sonare/editorial-reference-direction,D1,Dead: fully merged into main,68f44ce0,2026-11-30,0,0,ancestor,,Refine Explore editorial headline for Sonare
+ui-redesign,D1,Dead: fully merged into main,e4d78702,2026-11-26,0,0,ancestor,,Docs: parts 12-14 + fixture/copy truthfulness changes (Instinct)
+ui/session-editorial-alignment,D1,Dead: fully merged into main,509dc744,2026-12-02,0,0,ancestor,,"Docs: machine review, DWDS check, teacher-review substitute in the spec status (2 Dec 2026"
+work/audio-focus-abandon-guard,D1,Dead: fully merged into main,56deb680,2026-12-10,0,0,ancestor,,Audio focus: guard abandonAudioFocusRequest with SDK_INT>=26 (focusRequest is only set on 
+work/backup,D1,Dead: fully merged into main,813167c1,2026-12-09,0,0,ancestor,,"Backup schema 2: optional progress + my-sources dirs, tolerant restore of schema-1 files"
+work/baseline-plus-harness,D1,Dead: fully merged into main,6bc867a9,2026-12-10,0,0,ancestor,,test harness: forkEvery=5 for the merge candidate - forkEvery=1's 13m09s shard-1 wall-time
+work/batch1-studio-tidy,D1,Dead: fully merged into main,47c8bbab,2026-12-08,0,0,ancestor,,Fix migration test: Gut writes shared SRS quality 3
+work/batch2b-copy,D1,Dead: fully merged into main,d7be25ed,2026-12-08,0,0,ancestor,,Docs: decisions and deferrals for 8 Dec
+work/ci-diff-base,D1,Dead: fully merged into main,b017944e,2026-12-10,0,0,ancestor,,"CI: fix changed-module diff base (HEAD~1 under-selected; full=true forces full gate, push "
+work/commons-video,D1,Dead: fully merged into main,ff0da542,2026-12-08,0,0,ancestor,,Add Commons video entry builder script
+work/ex-types-squash,D1,Dead: fully merged into main,cc5e2956,2026-12-08,0,0,ancestor,,"Exercise types: connector, word-order and preposition exercises chosen from the learner's "
+work/gate-batch10,D1,Dead: fully merged into main,9ff51d4c,2026-12-10,0,0,ancestor,,Tests: quarantine ListeningReplayControlsTest.sentenceLoopIsHonestlyUnavailable (AppNotIdl
+work/gate-batch3,D1,Dead: fully merged into main,04bfc125,2026-12-08,0,0,ancestor,,ArticleExerciseExtractor.sentences public for the app tests
+work/gate-batch4,D1,Dead: fully merged into main,3424ec28,2026-12-08,0,0,ancestor,,rc_walk: scroll back to find the first exercise label when content below pushes it off scr
+work/gate-batch5,D1,Dead: fully merged into main,9580f329,2026-12-08,0,0,ancestor,,Merge remote-tracking branch 'origin/claude/ci-health' into work/gate-batch5
+work/gate-batch6,D1,Dead: fully merged into main,b49a861f,2026-12-09,0,0,ancestor,,Use LocalActivity instead of casting LocalContext (lint ContextCastToActivity) in the two 
+work/gate-batch7,D1,Dead: fully merged into main,fe49c287,2026-12-09,0,0,ancestor,,SpeakingFeedback: use LocalActivity (fixes new ContextCastToActivity lint error)
+work/gate-batch8,D1,Dead: fully merged into main,dcbd9d92,2026-12-09,0,0,ancestor,,"Merge colloquial German practice content (Wiktionary + Tatoeba cloze, 3 patterns)"
+work/gate-batch9,D1,Dead: fully merged into main,de0b0640,2026-12-09,0,0,ancestor,,"Lint: escape literal zero-width chars in MySourceText (ByteOrderMark error, \uFEFF must be"
+work/idle-hang-fix,D1,Dead: fully merged into main,4eb3cdc0,2026-12-10,0,0,ancestor,,test: cancel the injected controller scope in ListeningReplayControlsTest
+work/library-hosts,D1,Dead: fully merged into main,04bfc125,2026-12-08,0,0,ancestor,,ArticleExerciseExtractor.sentences public for the app tests
+work/lint-baseline,D1,Dead: fully merged into main,ce6934cc,2026-12-10,0,0,ancestor,,lint: baseline for remaining pre-existing :audio-app NewApi (AudioManager#abandonAudioFocu
+work/offline-train-pack,D1,Dead: fully merged into main,cd7cde0f,2026-12-10,0,0,ancestor,,Keep podcast detail usable without WorkManager startup
+work/rcwalk-scrollfix,D1,Dead: fully merged into main,0a0ed5b2,2026-12-10,0,0,ancestor,,test(rc): podcasts probe scrolls until the list stops moving (cap 40) instead of a fixed 1
+work/sprechen2-plus5,D1,Dead: fully merged into main,a20d10cf,2026-12-10,0,0,ancestor,,"test: fix device assertions on repeated list-row testTags (s1v_ideas, schreiben_redemittel"
+work/youtube-inapp,D1,Dead: fully merged into main,876cf4d4,2026-12-10,0,0,ancestor,,Tests: quarantine whole OwnTextFeedbackScreenTest class (AppNotIdle hangs whichever test r
+candidate/robolectric-harness-clean,D2,Dead: all changes already on main (squashed or cherry-picked),d3192415,2026-12-10,12,0,conflict:1,scratch/diag-bounded-fork20,harness: HeuteCover close needs a full step after the click - waitUntil advances the clock
+ci/rc-walk-6,D2,Dead: all changes already on main (squashed or cherry-picked),62d930b8,2026-12-05,1,1,noop,,rc_walk: match Weiter as a button label only
+ci/vm-root,D2,Dead: all changes already on main (squashed or cherry-picked),62ca12d9,2026-12-05,1,0,conflict:1,,test: MainViewModelPersistenceFailureTest without real startup jobs (flake root cause)
+claude/a11y,D2,Dead: all changes already on main (squashed or cherry-picked),2f7e8f4a,2026-12-09,1,0,conflict:5,,"a11y: heading semantics, colour-not-alone marks, Studio sub-route touch audit, font-scale "
+claude/bug-fixes,D2,Dead: all changes already on main (squashed or cherry-picked),59a06463,2026-12-09,1,0,conflict:2,,"Fix audit findings BA-01..06, BA-11, BA-12"
+claude/podcast-clips,D2,Dead: all changes already on main (squashed or cherry-picked),b77a0603,2026-12-09,1,0,conflict:2,,Podcast clips: cut cached Whisper transcripts into 45-120 s practice clips
+claude/real-listening,D2,Dead: all changes already on main (squashed or cherry-picked),3fad10d0,2026-12-09,1,0,conflict:1,,"Hörbuch: 11 more real LibriVox+Gutenberg works (73 clips, 91 min), merge/cache pipeline, "
+feat/lane-l-stability,D2,Dead: all changes already on main (squashed or cherry-picked),a6dbf9eb,2026-12-03,1,0,conflict:17,,"Lane L: German-only user messages, cancel feed fetch on job cancel (3 Dec 2026, Instinct)"
+feat/tail,D2,Dead: all changes already on main (squashed or cherry-picked),1747a2f3,2026-12-06,3,0,conflict:2,,apply sonare-w1-cum44-picker-states-68d9d9ee
+feat/v33,D2,Dead: all changes already on main (squashed or cherry-picked),bdfeb991,2026-12-06,1,0,conflict:1,feat/tail,"worker2 v33: flashcards overview, register quiz rows"
+integ/r16,D2,Dead: all changes already on main (squashed or cherry-picked),57c01b53,2026-12-03,1,0,noop,,Merge commit 'a321e8fd' into integ/r16
+integ/r21,D2,Dead: all changes already on main (squashed or cherry-picked),4906cb2f,2026-12-03,1,0,noop,,Merge commit 'e542c68b' into integ/r21
+integ/r24,D2,Dead: all changes already on main (squashed or cherry-picked),47e5e26d,2026-12-03,1,0,noop,,Merge remote-tracking branch 'origin/feat/lane-k-engine' into integ/r24
+integ/r28,D2,Dead: all changes already on main (squashed or cherry-picked),51a78b4b,2026-12-03,1,0,noop,,Merge commit 'bceca537' into integ/r28
+integ/r49,D2,Dead: all changes already on main (squashed or cherry-picked),8ab9a1ae,2026-12-03,7,0,conflict:4,,Integrate N 6549e0fc (r49)
+integ/r52,D2,Dead: all changes already on main (squashed or cherry-picked),f94f7b68,2026-12-03,1,0,noop,,Integrate M fachgebiet 030c0543 (r52)
+integ/r54,D2,Dead: all changes already on main (squashed or cherry-picked),2d592116,2026-12-03,1,0,noop,,Integrate M bankloader c72c94d0 (r54)
+qa/discovery-and-debrief-verified,D2,Dead: all changes already on main (squashed or cherry-picked),b0461f99,2026-12-11,4,0,conflict:4,,Keep learner copy plain and move debrief actions into the scroll
+qa/discovery-navigation,D2,Dead: all changes already on main (squashed or cherry-picked),029f2097,2026-12-11,4,0,conflict:11,,"Split consumption into Entdecken, keep Studio practice-only, and fix navigation routes"
+qa/discovery-navigation-verified,D2,Dead: all changes already on main (squashed or cherry-picked),d4df2396,2026-12-11,2,0,conflict:5,,Show podcast catalogue credits only when the catalogue is loaded
+qa/discovery-walk-verified,D2,Dead: all changes already on main (squashed or cherry-picked),68361c81,2026-12-11,3,0,conflict:3,qa/discovery-and-debrief-verified,Keep the reading room in Entdecken and record device navigation walkthrough
+qa/heute-editorial,D2,Dead: all changes already on main (squashed or cherry-picked),4c9c4ac8,2026-12-11,3,0,conflict:7,qa/discovery-navigation,"Gate the personal-apk artifact job off by default (dispatch-only, private repo only)"
+tool/walk-7,D2,Dead: all changes already on main (squashed or cherry-picked),cb58f6f6,2026-12-06,1,0,noop,,tools: walker scrolls exam hub to Prüfung starten
+work/batch2-copy,D2,Dead: all changes already on main (squashed or cherry-picked),d4dc92b0,2026-12-08,3,0,conflict:6,,Docs: decisions and deferrals for 8 Dec
+work/ds-consolidation,D2,Dead: all changes already on main (squashed or cherry-picked),23ee9cb0,2026-12-10,1,1,noop,work/freeze-watchdogs,refactor(ds): Sonare card is canonical; delete retired accent-theme machinery
+work/robolectric-harness-guard,D2,Dead: all changes already on main (squashed or cherry-picked),411a3882,2026-12-10,13,0,conflict:2,,test harness: bound fork reuse with forkEvery=30 - unbounded reuse hangs compose tests non
+experiment/10-learner-simulation,D3,"Dead: scratch, diagnostic or render-only",72123590,2026-12-03,2,2,adds:2,,docs: define ten-learner engine simulation protocol
+fix/colour-options-r67,D3,"Dead: scratch, diagnostic or render-only",f98231f8,2026-12-03,17,15,conflict:13,,"Render-only: 4 colour-option boards for the open colour items (UNCOMPILED, nothing applied"
+fix/fox-coach-r68,D3,"Dead: scratch, diagnostic or render-only",35af3a87,2026-12-03,18,16,conflict:13,,"Render-only: flat fox as Coach avatar + AI thinking state proposal (UNCOMPILED, not used b"
+fix/fox-flat-r64,D3,"Dead: scratch, diagnostic or render-only",234ba49c,2026-12-03,17,15,conflict:13,fix/fox-coach-r68,"Render-only: flat editorial fox concept B + A vs B shot (UNCOMPILED, not used by the app, "
+fix/reader-deck-r65,D3,"Dead: scratch, diagnostic or render-only",39d9d0ce,2026-12-03,17,15,conflict:13,feat/reminder-policy,"Render-only: reader upper deck concept, calm editorial bar (UNCOMPILED, not used by the ap"
+master,D3,"Dead: scratch, diagnostic or render-only",066fff7c,2026-11-29,1,1,err,,Workspace starting point
+probe/fontscale-audit,D3,"Dead: scratch, diagnostic or render-only",21689f81,2026-12-03,1,1,adds:2,,probe: font-scale render pass (1.6/2.0 at 320dp) for audit; not for merge
+render/heute-after,D3,"Dead: scratch, diagnostic or render-only",c0a947cd,2026-12-04,3,3,conflict:1,,render only: limit screenshots workflow (never merge)
+render/heute-before,D3,"Dead: scratch, diagnostic or render-only",4714abf4,2026-12-04,2,2,conflict:1,,render only: limit screenshots workflow to HeuteArcBandShotTest (never merge)
+scratch/diag-bounded-fork20,D3,"Dead: scratch, diagnostic or render-only",7f191cff,2026-12-10,15,3,conflict:4,,Diagnostic only: shard 3 full list with forkEvery=20 (bounded fork reuse experiment)
+scratch/diag-bounded-fork30,D3,"Dead: scratch, diagnostic or render-only",96f6d99d,2026-12-10,15,3,conflict:4,,Diagnostic only: shard 3 full list with forkEvery=30 (bounded fork reuse experiment)
+scratch/diag-fork-bisect-1,D3,"Dead: scratch, diagnostic or render-only",7e5f92f0,2026-12-10,15,3,conflict:3,,Diagnostic only: shard 3 filtered to 5 fork-neighbor classes + ListeningReplayControlsTest
+scratch/diag-fork-bisect-2,D3,"Dead: scratch, diagnostic or render-only",ec750135,2026-12-10,15,3,conflict:3,,Diagnostic only: full shard 3 in a single reused fork (maxTestForks=1) - deterministic ord
+scratch/diag-fork-bisect-3,D3,"Dead: scratch, diagnostic or render-only",3649e928,2026-12-10,15,3,conflict:3,,"Diagnostic only: shard 3 first-half classes (61) + ListeningReplayControlsTest, single reu"
+scratch/diag-fork-bisect-4,D3,"Dead: scratch, diagnostic or render-only",50c582c5,2026-12-10,15,3,conflict:3,,"Diagnostic only: shard 3 second-half classes (60) + ListeningReplayControlsTest, single re"
+scratch/diag-fork-bisect-5,D3,"Dead: scratch, diagnostic or render-only",96856a03,2026-12-10,15,3,conflict:3,,"Diagnostic only: pre-target classes 62-91 (30) + ListeningReplayControlsTest, single reuse"
+scratch/diag-fork-bisect-6,D3,"Dead: scratch, diagnostic or render-only",38965e8e,2026-12-10,15,3,conflict:3,,"Diagnostic only: pre-target classes 92-121 (30) + ListeningReplayControlsTest, single reus"
+scratch/diag-fork-bisect-7,D3,"Dead: scratch, diagnostic or render-only",57c776e7,2026-12-10,15,3,conflict:3,,"Diagnostic only: pre-target classes 92-106 (15) + ListeningReplayControlsTest, single reus"
+scratch/diag-heutecover,D3,"Dead: scratch, diagnostic or render-only",03b6a453,2026-12-10,13,1,conflict:1,,"DIAGNOSTIC (scratch, never merge): ci input to run a single test class on shard 2"
+scratch/diag-pass7,D3,"Dead: scratch, diagnostic or render-only",fb858935,2026-12-10,13,1,conflict:2,,"Scratch validation: fail-closed emulator UI probes for startup, mic and consent"
+scratch/diag-replay-fresh-fork,D3,"Dead: scratch, diagnostic or render-only",4bcbdbf9,2026-12-10,13,1,conflict:3,,Diagnostic only: run full shard 3 with one test class per JVM
+shots/s4-renders,D3,"Dead: scratch, diagnostic or render-only",1f055fd0,2026-12-05,147,23,conflict:1,,Merge branch 'feat/buttons-2' of https://github.com/Andrew10n1/german-c1-mastery into shot
+candidate/reading-mode,D4,Dead as a branch: its commits are inside candidate/unlock-words,796b97e8,2026-12-10,2,2,adds:6,candidate/unlock-words,"reading-mode: merge-lane integration fixes - sepia textMuted to AA (#756050, ~5.0/4.6:1), "
+feat/business-hero-commons,D4,Dead as a branch: its commits are inside shots/s4-renders,27afb98e,2026-12-04,2,2,adds:7,shots/s4-renders,Business hero: remove visible company logo
+feat/collocation-deck,D4,Dead as a branch: its commits are inside feat/collocation-cleanup,37c5c465,2026-12-04,1,1,conflict:2,feat/collocation-cleanup,"Collocation deck engine, provenance header on the 750-entry bank, tests, docs"
+feat/cum42,D4,Dead as a branch: its commits are inside feat/cum43,18cf66a0,2026-12-06,1,1,conflict:1,feat/cum43,cum42: exam kit flat spec (worker 1)
+feat/lane-i-setup,D4,Dead as a branch: its commits are inside feat/lane-i-fonts,44beccbb,2026-12-03,7,5,conflict:1,feat/lane-i-fonts,"B1: shared camera push across flow stages, Ton & Schrift shot (UNCOMPILED, 3 Dec 2026, Ins"
+feat/lane-i-tokens,D4,Dead as a branch: its commits are inside feat/lane-i-fonts,3875d302,2026-12-03,10,8,conflict:3,feat/lane-i-fonts,"Dial label: stronger pool and a dark pill under the sub label (UNCOMPILED, 3 Dec 2026, Ins"
+feat/lane-l-buttons,D4,Dead as a branch: its commits are inside feat/reminder-policy,d789d192,2026-12-03,12,12,conflict:24,feat/reminder-policy,"Lane L: owner 20:30 'Both violet' - daylight palette accents (kickers, selected answers, l"
+feat/lane-m-fachgebiet-shots,D4,Dead as a branch: its commits are inside integ/r51,144670c8,2026-12-03,2,1,conflict:1,integ/r51,"Fachgebiet short labels for Heute mix and payoff line, 3 Dec 2026, Instinct"
+feat/lane-m-heute,D4,Dead as a branch: its commits are inside feat/lane-m-scene,f4966adb,2026-12-03,4,4,conflict:3,feat/lane-m-scene,"Shot test: fix File construction, 3 Dec 2026, Instinct"
+feat/lane-m-scene,D4,Dead as a branch: its commits are inside feat/reminder-policy,b41686ac,2026-12-03,19,17,conflict:18,feat/reminder-policy,Merge remote-tracking branch 'origin/main' into feat/lane-m-scene
+feat/lane-m-sprechen,D4,Dead as a branch: its commits are inside feat/lane-m-heute,195e9fb2,2026-12-03,1,1,conflict:1,feat/lane-m-heute,"Sprechen: field personas from Lane O bank as chips + controller override, pickDistinct, 3 "
+feat/lane-n-heute-progress,D4,Dead as a branch: its commits are inside prep/lane-n-heute-progress-onto-r76,4e354d31,2026-12-03,16,16,conflict:20,prep/lane-n-heute-progress-onto-r76,Lane N: fix missing layout.size import for the credits badge
+feat/phoneme-enum-extension,D4,Dead as a branch: its commits are inside shots/s4-renders,850fdd03,2026-12-04,36,10,conflict:1,shots/s4-renders,Merge remote-tracking branch 'origin/feat/pronunciation-bank' into feat/phoneme-enum-exten
+feat/placement-skill-profile,D4,Dead as a branch: its commits are inside shots/s4-renders,1ad538e0,2026-12-04,19,11,conflict:2,shots/s4-renders,Placement: import CheckCircle
+feat/pronunciation-bank,D4,Dead as a branch: its commits are inside feat/phoneme-enum-extension,67e7364f,2026-12-04,24,7,conflict:1,feat/phoneme-enum-extension,Merge remote-tracking branch 'origin/feat/placement-skill-profile' into feat/pronunciation
+feat/vocab-ext-C001,D4,Dead as a branch: its commits are inside feat/cloze-verb-matcher,fd812d94,2026-12-04,3,3,conflict:6,feat/cloze-verb-matcher,"Vocab 008, C005"
+fix/app-id-sonare-r73,D4,Dead as a branch: its commits are inside feat/reminder-policy,4148ba98,2026-12-03,1,1,adds:2,feat/reminder-policy,chore(app-id): applicationId com.aistudio.germanc1.vxmqpl -> com.sonare.app
+fix/colours-r69,D4,Dead as a branch: its commits are inside feat/reminder-policy,1d2ee91b,2026-12-03,19,17,conflict:14,feat/reminder-policy,Fix paper violet contrast (CI red on ThemeContrastTest)
+fix/decisions-r62,D4,Dead as a branch: its commits are inside feat/reminder-policy,fd6bb75c,2026-12-03,16,14,conflict:13,feat/reminder-policy,"docs: DESIGN.md keeps the fox companion (owner decision relayed 3 Dec 2026, Instinct)"
+fix/flatten-r61,D4,Dead as a branch: its commits are inside feat/reminder-policy,d46f7def,2026-12-03,11,9,conflict:12,feat/reminder-policy,"Flatten nested cards: genre graphic in practice card, Satz-Chirurgie boxes, Hörweg quiz r"
+fix/fontscale-large-text,D4,Dead as a branch: its commits are inside feat/reminder-policy,b2084b1e,2026-12-03,8,8,conflict:26,feat/reminder-policy,probe: Sprechen expanded
+fix/heute-empty-redesign-r71,D4,Dead as a branch: its commits are inside feat/reminder-policy,ec7bc5fd,2026-12-03,5,5,conflict:4,feat/reminder-policy,"Empty Heute: keep variant A only, de-gold the sun arc (owner decision, 3 Dec 2026)"
+fix/heute-lesen-band,D4,Dead as a branch: its commits are inside render/heute-after,bf8ee002,2026-12-04,2,2,adds:4,render/heute-after,"Heute cover: LESEN label clear of the dotted arc (no amber), no dark band at top of hero p"
+fix/legal-minimal-r74,D4,Dead as a branch: its commits are inside feat/reminder-policy,09d8a28d,2026-12-03,1,1,conflict:1,feat/reminder-policy,fix(legal): minimale Rechtsseiten ohne Platzhalter fuer private APK-Verteilung
+fix/no-key-ux-r75,D4,Dead as a branch: its commits are inside feat/reminder-policy,b0fa3629,2026-12-03,1,1,conflict:4,feat/reminder-policy,feat(no-key): graceful UX ohne Gemini-Key an allen KI-Einstiegspunkten
+fix/paper-cream-r66,D4,Dead as a branch: its commits are inside feat/reminder-policy,0d388bb1,2026-12-03,17,15,conflict:14,feat/reminder-policy,Paper reader: cream EEE9DF + amber-free kicker pill on the photo stage (owner approved cre
+fix/release-polish-r72,D4,Dead as a branch: its commits are inside feat/reminder-policy,b6a8aa0f,2026-12-03,1,1,conflict:2,feat/reminder-policy,"fix(release-polish): restliche ruhige Wortwahl, Gold-Hexe -> Violett, contentDescriptions"
+fix/remove-fox-r68,D4,Dead as a branch: its commits are inside feat/reminder-policy,a624b553,2026-12-03,2,2,conflict:3,feat/reminder-policy,"One calm line under the HEUTE empty-queue headline (owner decision, 3 Dec 2026)"
+fix/sweep-r60,D4,Dead as a branch: its commits are inside feat/reminder-policy,c0534f62,2026-12-03,10,8,conflict:10,feat/reminder-policy,"Palette B sweep: amber to palette B (widget, session done tint, mascot), accent text to Ac"
+integ/r76,D4,Dead as a branch: its commits are inside feat/reminder-policy,605ee910,2026-12-03,56,46,conflict:57,feat/reminder-policy,integ/r76: merge fix/no-key-ux-r75
+integ/s1,D4,Dead as a branch: its commits are inside integ/s2,7edd20c7,2026-12-04,16,16,conflict:15,integ/s2,"docs: integration plan s1 (Instinct, 4 Dec 2026)"
+integ/s2,D4,Dead as a branch: its commits are inside integ/s3,004135f7,2026-12-04,19,19,conflict:290,integ/s3,"integ s2: fix duplicate todayEpochDay, docs"
+integ/s3,D4,Dead as a branch: its commits are inside integ/s3-wiring,7baa57b2,2026-12-04,20,20,conflict:291,integ/s3-wiring,integ s3: feat/collocation-deck (37c5c465) own commits; FlashcardEngine conflict: producti
+prep/lane-m-scene-onto-r76,D4,Dead as a branch: its commits are inside feat/reminder-policy,f9254768,2026-12-03,76,63,conflict:58,feat/reminder-policy,"prep: lane-m-scene onto integ/r76 (unapproved, prepared)"
+prep/reader-deck-r65-onto-r76,D4,Dead as a branch: its commits are inside feat/reminder-policy,60c1245b,2026-12-03,58,47,conflict:57,feat/reminder-policy,"prep: reader-deck-r65 onto integ/r76 (unapproved, prepared)"
+qa/phase2-coach-close,D4,Dead as a branch: its commits are inside qa/phase2-editorial-shelves,e7e8a7ba,2026-12-11,17,17,conflict:7,qa/phase2-editorial-shelves,Give the end of a session one clear takeaway and keep details readable
+qa/phase2-complete-evidence,D4,Dead as a branch: its commits are inside qa/phase2-honest-debrief,97a3bb6e,2026-12-11,24,24,conflict:7,qa/phase2-honest-debrief,Require onboarding evidence and run narrow checks before the full journey suite
+qa/phase2-editorial-discovery,D4,Dead as a branch: its commits are inside qa/phase2-coach-close,ea77ec37,2026-12-11,8,8,conflict:5,qa/phase2-coach-close,Use compact typeset covers for discovery results without real artwork
+qa/phase2-editorial-shelves,D4,Dead as a branch: its commits are inside qa/phase2-feedback-test,5f284a0f,2026-12-11,18,18,conflict:7,qa/phase2-feedback-test,Turn the saved collection and originals catalogue into compact editorial indexes
+qa/phase2-feedback-test,D4,Dead as a branch: its commits are inside qa/phase2-responsive-session,1339409e,2026-12-11,19,19,conflict:7,qa/phase2-responsive-session,Verify the first coach takeaway and detailed feedback disclosure
+qa/phase2-honest-debrief,D4,Dead as a branch: its commits are inside qa/phase2-nacht,4c7ea6d4,2026-12-11,26,26,conflict:7,qa/phase2-nacht,Keep the coach from claiming agreement before the learner answers
+qa/phase2-library-settings-journey,D4,Dead as a branch: its commits are inside qa/phase2-coach-close,70b0d535,2026-12-11,16,16,conflict:6,qa/phase2-coach-close,Verify the saved source reopens and a settings change survives return
+qa/phase2-nacht,D4,Dead as a branch: its commits are inside qa/phase2-nacht-cover-fit,ce6b08bc,2026-12-11,28,28,conflict:8,qa/phase2-nacht-cover-fit,Apply the approved Nacht theme to shared surfaces and the Heute cover
+qa/phase2-nacht-cover-fit,D4,Dead as a branch: its commits are inside qa/phase2-nacht-placement,7d6a4dda,2026-12-11,30,30,conflict:8,qa/phase2-nacht-placement,Keep Nacht cover headlines readable and advance the queue after a finished debrief
+qa/phase2-nacht-gated,D4,Dead as a branch: its commits are inside qa/phase2-nacht-cover-fit,3293a4cb,2026-12-11,29,29,conflict:8,qa/phase2-nacht-cover-fit,Pin the approved Nacht color values in palette regression tests
+qa/phase2-nacht-placement,D4,Dead as a branch: its commits are inside qa/phase2-nacht-release-gate,a15c8ec7,2026-12-11,31,31,conflict:8,qa/phase2-nacht-release-gate,Walk the actual adaptive placement through its measured areas on Android
+qa/phase2-narrow-device,D4,Dead as a branch: its commits are inside qa/phase2-complete-evidence,26bfbc85,2026-12-11,22,22,conflict:7,qa/phase2-complete-evidence,Capture an actual narrow phone journey at enlarged Android system text
+qa/phase2-prediction-opening,D4,Dead as a branch: its commits are inside qa/phase2-coach-close,7e810425,2026-12-11,13,13,conflict:6,qa/phase2-coach-close,Let the first source prediction lead with one spoken task
+qa/phase2-progress-walk,D4,Dead as a branch: its commits are inside qa/phase2-coach-close,115bc40f,2026-12-11,14,14,conflict:6,qa/phase2-coach-close,Keep the progress rail synced with the active session queue
+qa/phase2-readable-dock,D4,Dead as a branch: its commits are inside qa/phase2-nacht,51140896,2026-12-11,27,27,conflict:7,qa/phase2-nacht,Keep dock labels readable on narrow phones and restore onboarding between test installs
+qa/phase2-return-to-caller,D4,Dead as a branch: its commits are inside qa/phase2-honest-debrief,77199146,2026-12-11,25,25,conflict:7,qa/phase2-honest-debrief,Return completed sessions directly to their caller from the coach debrief
+qa/phase2-session-editorial,D4,Dead as a branch: its commits are inside qa/phase2-coach-close,226df42c,2026-12-11,5,5,conflict:4,qa/phase2-coach-close,Let the session photograph lead and keep the itinerary behind one tap
+qa/phase2-session-journey,D4,Dead as a branch: its commits are inside qa/phase2-coach-close,687efdf8,2026-12-11,15,15,conflict:6,qa/phase2-coach-close,Walk a real daily practice response through the coach debrief
+qa/phase2-session-opening,D4,Dead as a branch: its commits are inside qa/phase2-coach-close,4e0d4d6d,2026-12-11,1,1,conflict:3,qa/phase2-coach-close,Give the daily session a compact photo-led opening with one action
+qa/phase2-session-response,D4,Dead as a branch: its commits are inside qa/phase2-coach-close,ab918702,2026-12-11,3,3,conflict:4,qa/phase2-coach-close,Exercise the speaking response and optional help on Android
+qa/phase2-session-window,D4,Dead as a branch: its commits are inside qa/phase2-coach-close,0d80dcea,2026-12-11,4,4,conflict:4,qa/phase2-coach-close,Open sessions as a full-screen destination and exit to the caller
+qa/phase2-single-lead,D4,Dead as a branch: its commits are inside qa/phase2-complete-evidence,d2a26dc2,2026-12-11,23,23,conflict:7,qa/phase2-complete-evidence,Lead with one active task and put podcast transport directly below the masthead
+qa/phase2-speaking-scene,D4,Dead as a branch: its commits are inside qa/phase2-coach-close,e1b309af,2026-12-11,6,6,conflict:4,qa/phase2-coach-close,Set the speaking prompt into a photo-led scene and design the response area
+qa/phase2-studio-index,D4,Dead as a branch: its commits are inside qa/phase2-coach-close,f2751c3d,2026-12-11,11,11,conflict:6,qa/phase2-coach-close,Lead Studio with the four practice modes and shorten the tool index
+qa/phase2-task-first-scene,D4,Dead as a branch: its commits are inside qa/phase2-coach-close,e6b44cf3,2026-12-11,9,9,conflict:5,qa/phase2-coach-close,Carry the editorial stage into active lessons and move source notes behind a tap
+qa/phase2-user-journey,D4,Dead as a branch: its commits are inside qa/phase2-coach-close,603cf9b3,2026-12-11,12,12,conflict:6,qa/phase2-coach-close,Record a continuous emulator journey from reading and listening through settings
+work/feeds,D4,Dead as a branch: its commits are inside claude/youtube-channels,24454334,2026-12-09,4,4,conflict:1,claude/youtube-channels,"Feeds: add Fest & Flauschig, Gemischtes Hack, Geschichten aus der Geschichte, ZEIT Verbrec"
+work/placement-four-skill,D4,Dead as a branch: its commits are inside work/freeze-watchdogs,ddd0af6a,2026-12-10,4,1,conflict:1,work/freeze-watchdogs,"feat(placement): four-skill CAT (Lesen, Hören on the shared theta scale), dictation score"
+work/planner-review,D4,Dead as a branch: its commits are inside work/freeze-watchdogs,21d34d31,2026-12-10,5,2,conflict:7,work/freeze-watchdogs,"feat(planner): closed-loop planner weights, leech handling, retention presets, level calib"
+work/watch-mode,D4,Dead as a branch: its commits are inside work/freeze-watchdogs,103695e5,2026-12-10,3,1,conflict:1,work/freeze-watchdogs,test(watch): fix clamp expectation (end 2000 + 350 pad)
+rollback-pre-premium-redesign,K,Keep: rollback point,1e55c73e,2026-12-11,0,0,ancestor,,Show adaptive vocabulary band results with Sonare redesign primitives
+rollback/pre-m0,K,Keep: rollback point,b76115b4,2026-12-07,0,0,ancestor,,Track A3 lift: more units lifted (QA log updated)
+rollback/pre-m1,K,Keep: rollback point,789387f1,2026-12-07,0,0,ancestor,,Add CLAUDE.md handover pack + listening/speaking audit & source catalogue
+rollback/pre-merge10,K,Keep: rollback point,b67012ed,2026-12-08,0,0,ancestor,,Catalogue: strip tracking query from Commons video URLs
+rollback/pre-merge11,K,Keep: rollback point,04bfc125,2026-12-08,0,0,ancestor,,ArticleExerciseExtractor.sentences public for the app tests
+rollback/pre-merge12,K,Keep: rollback point,e7665522,2026-12-08,0,0,ancestor,,Originaltexte: rule-made gap exercises and level estimate (Schätzung); level estimate in 
+rollback/pre-merge13,K,Keep: rollback point,49f73708,2026-12-08,0,0,ancestor,,"rc_walk: report HTTP 429 from a media host as a NOTE, not a playback failure"
+rollback/pre-merge14,K,Keep: rollback point,8754aca3,2026-12-08,0,0,ancestor,,Merge remote-tracking branch 'origin/main' into tmp-tc
+rollback/pre-merge15,K,Keep: rollback point,3424ec28,2026-12-08,0,0,ancestor,,rc_walk: scroll back to find the first exercise label when content below pushes it off scr
+rollback/pre-merge16,K,Keep: rollback point,cc5e2956,2026-12-08,0,0,ancestor,,"Exercise types: connector, word-order and preposition exercises chosen from the learner's "
+rollback/pre-merge17,K,Keep: rollback point,9580f329,2026-12-08,0,0,ancestor,,Merge remote-tracking branch 'origin/claude/ci-health' into work/gate-batch5
+rollback/pre-merge18,K,Keep: rollback point,b49a861f,2026-12-09,0,0,ancestor,,Use LocalActivity instead of casting LocalContext (lint ContextCastToActivity) in the two 
+rollback/pre-merge19,K,Keep: rollback point,fe49c287,2026-12-09,0,0,ancestor,,SpeakingFeedback: use LocalActivity (fixes new ContextCastToActivity lint error)
+rollback/pre-merge2,K,Keep: rollback point,8b0de0d1,2026-12-07,0,0,ancestor,,rc_walk: put the on-screen labels into the resource-open failure message
+rollback/pre-merge20,K,Keep: rollback point,4eb3cdc0,2026-12-10,0,0,ancestor,,test: cancel the injected controller scope in ListeningReplayControlsTest
+rollback/pre-merge21,K,Keep: rollback point,de0b0640,2026-12-09,0,0,ancestor,,"Lint: escape literal zero-width chars in MySourceText (ByteOrderMark error, \uFEFF must be"
+rollback/pre-merge22,K,Keep: rollback point,9ff51d4c,2026-12-10,0,0,ancestor,,Tests: quarantine ListeningReplayControlsTest.sentenceLoopIsHonestlyUnavailable (AppNotIdl
+rollback/pre-merge23,K,Keep: rollback point,b017944e,2026-12-10,0,0,ancestor,,"CI: fix changed-module diff base (HEAD~1 under-selected; full=true forces full gate, push "
+rollback/pre-merge24,K,Keep: rollback point,876cf4d4,2026-12-10,0,0,ancestor,,Tests: quarantine whole OwnTextFeedbackScreenTest class (AppNotIdle hangs whichever test r
+rollback/pre-merge25,K,Keep: rollback point,a20d10cf,2026-12-10,0,0,ancestor,,"test: fix device assertions on repeated list-row testTags (s1v_ideas, schreiben_redemittel"
+rollback/pre-merge26,K,Keep: rollback point,4eb3cdc0,2026-12-10,0,0,ancestor,,test: cancel the injected controller scope in ListeningReplayControlsTest
+rollback/pre-merge27,K,Keep: rollback point,0a0ed5b2,2026-12-10,0,0,ancestor,,test(rc): podcasts probe scrolls until the list stops moving (cap 40) instead of a fixed 1
+rollback/pre-merge28,K,Keep: rollback point,e26ab4b6,2026-12-10,0,0,ancestor,,content: language-level review fixes (Lane S review_fixes_1)
+rollback/pre-merge29,K,Keep: rollback point,fb2e3b46,2026-12-10,0,0,ancestor,,content: colloquial (Umgangssprache) Redemittel layer for Sprechen Teil 2 (Lane S)
+rollback/pre-merge3,K,Keep: rollback point,9493d32e,2026-12-07,0,0,ancestor,,"Nachsprechen emulator leg, system back steps out of Hörbuch/Originaltexte sub-views, offl"
+rollback/pre-merge30,K,Keep: rollback point,85cdda90,2026-12-10,0,0,ancestor,,fix(podcasts): dt_20230830 pageUrl set to verified DLF Nova Deep Talk show page (integrato
+rollback/pre-merge31,K,Keep: rollback point,266b56d0,2026-12-10,0,0,ancestor,,Listening: deepen to 24 ear-checked colloquial episodes (4 per show); every rss entry's no
+rollback/pre-merge32,K,Keep: rollback point,0c731515,2026-12-10,0,0,ancestor,,"Retire fake TTS Hoeren clips bank (44 invented transcripts): delete asset, loadHoeren beco"
+rollback/pre-merge33,K,Keep: rollback point,6cdff037,2026-12-10,0,0,ancestor,,fix(podcasts): dt_20230830 pageUrl pointed at the original episode page (HEAD-verified 200
+rollback/pre-merge34,K,Keep: rollback point,fff7c026,2026-12-10,0,0,ancestor,,Real-clip Hoeren bank (item 7c): c1_hoeren_umgang_clips.json with 4 ear-checked colloquial
+rollback/pre-merge35,K,Keep: rollback point,3dfc46bf,2026-12-10,0,0,ancestor,,Wire the colloquial clip exercises into the podcast detail: HoerenUebungClipsSection (list
+rollback/pre-merge36,K,Keep: rollback point,087e1b8c,2026-12-10,0,0,ancestor,,"Schreiben model texts (item 7b, first genre): c1_schreiben_modelltexte_real.json with 3 re"
+rollback/pre-merge37,K,Keep: rollback point,6c6c8230,2026-12-10,0,0,ancestor,,"Schreiben model texts (item 7b, Gutachten genre): EPRS briefing PE 782.649 (Maerz 2026, Un"
+rollback/pre-merge38,K,Keep: rollback point,d880ed62,2026-12-10,0,0,ancestor,,"Schreiben model texts (item 7b, Eroerterung genre): tagesschau Kommentar by Arne Schulz/ND"
+rollback/pre-merge39,K,Keep: rollback point,1e77c76b,2026-12-10,0,0,ancestor,,Wire real model texts into the Schreiben UI (item 7b): SchreibenModelltexteSection (per-te
+rollback/pre-merge4,K,Keep: rollback point,15bee989,2026-12-07,0,0,ancestor,,Re-run visual preview after test import fix
+rollback/pre-merge5,K,Keep: rollback point,fea98dd1,2026-12-07,0,0,ancestor,,Make the sheet-Back test wait for the exit animation instead of a fixed 500 ms
+rollback/pre-merge6,K,Keep: rollback point,fea98dd1,2026-12-07,0,0,ancestor,,Make the sheet-Back test wait for the exit animation instead of a fixed 500 ms
+rollback/pre-merge7,K,Keep: rollback point,5945daae,2026-12-08,0,0,ancestor,,Remove three orphaned Entdecken photos (unused since the redesign) to hold lint warnings a
+rollback/pre-merge8,K,Keep: rollback point,47c8bbab,2026-12-08,0,0,ancestor,,Fix migration test: Gut writes shared SRS quality 3
+rollback/pre-merge9,K,Keep: rollback point,d7be25ed,2026-12-08,0,0,ancestor,,Docs: decisions and deferrals for 8 Dec
+candidate/error-taxonomy,L,Live or needs a decision,36b7c0ed,2026-12-10,1,1,adds:3,,"feat(fortschritt): Fehlertyp-Übersicht im Fehler-Journal (item 10, error-taxonomy dashboa"
+candidate/unlock-words,L,Live or needs a decision,f22fa72b,2026-12-10,3,3,adds:8,,"feat(lesen): 'Wörter, die dir zum Lesen noch fehlen' in Originaltexte (item 10)"
+claude/app-audit,L,Live or needs a decision,606a058c,2026-12-09,3,3,adds:2,,roadmap: drop reduce-motion and tablet layouts per owner
+claude/bug-audit,L,Live or needs a decision,aa8a7259,2026-12-09,1,1,adds:1,,docs: 9 Dec 2026 static bug and failure audit
+claude/content-audit-500479,L,Live or needs a decision,89232888,2026-12-11,1,1,adds:1,,"Add content, fetching and feature audit (11 Dec 2026)"
+claude/engine-audit-42d665,L,Live or needs a decision,64eea90b,2026-12-11,2,1,adds:1,,Add failing test: plan log freezes after a backwards clock change
+claude/exercise-types,L,Live or needs a decision,ead62574,2026-12-08,3,2,conflict:2,,Remove accidentally committed build outputs
+claude/grammar-passiv-dativ,L,Live or needs a decision,4d949745,2026-12-09,2,2,conflict:4,,Untrack accidentally committed data-app/build and domain-engine/build output
+claude/grammar-sources,L,Live or needs a decision,35980c5e,2026-12-09,1,1,adds:1,,docs: grammar sources research for Passiv and Praeposition + Dativ
+claude/heute-review-render,L,Live or needs a decision,ea39959f,2026-12-12,3,2,conflict:2,,Visual preview: shot-test renders
+claude/heute-step-consistency,L,Live or needs a decision,5bad4e59,2026-12-12,3,3,adds:17,,Visual preview: shot-test renders
+claude/redesign-session-player,L,Live or needs a decision,3def3cd7,2026-12-11,2,2,conflict:47,,Visual preview: shot-test renders
+claude/session-real-media,L,Live or needs a decision,e57ee139,2026-12-08,1,1,adds:1,,docs: design note for real media in the daily session (not wired; needs gate/renderer deci
+claude/video-poster-preview,L,Live or needs a decision,a4d5a530,2026-12-12,1,1,conflict:2,,Visual preview: shot-test renders
+claude/youtube-channels,L,Live or needs a decision,e8da5a5d,2026-12-09,10,10,conflict:10,,"YouTube smoke: record results in checklist, fix log parser [skip ci]"
+feat/track-a3-item-lift-5,L,Live or needs a decision,a41bf0b7,2026-12-07,6,6,adds:2,,Track A3 lift: more units lifted (QA log updated)
+qa/personal-apk-install-smoke,L,Live or needs a decision,2c5c5379,2026-12-11,1,1,conflict:1,,Build and launch-smoke the exact signed Personal APK in CI
+qa/personal-build-no-upload,L,Live or needs a decision,2ab40117,2026-12-11,2,2,conflict:1,,Dispatch the no-upload check through the existing workflow name on the QA ref
+qa/phase2-audio-intake,L,Live or needs a decision,6bca2361,2026-12-11,1,1,adds:1,,Make podcast browsing scannable and keep episode playback ahead of estimates
+qa/phase2-nacht-release-gate,L,Live or needs a decision,312e4799,2026-12-11,32,32,conflict:9,,Distinguish the current curriculum pace from an unknown C1 outcome
+qa/phase2-responsive-session,L,Live or needs a decision,164168bd,2026-12-11,21,21,conflict:7,,Give unassessed speaking prompts an actual response surface
+qa/settled-screen-evidence,L,Live or needs a decision,f41bcb44,2026-12-11,1,1,conflict:1,,"Capture settled podcast, audiobook and share screens"
+test/youtube-on-main,L,Live or needs a decision,59714233,2026-12-09,3,3,conflict:11,,rc_walk: scroll further to reach the Commons catalogue entry (YouTube section lengthens th
+work/freeze-watchdogs,L,Live or needs a decision,e6fc1c49,2026-12-10,6,3,conflict:8,,test: HangWatchdogRule on the classes the residual fork freeze has hit
+ci/aincond,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",09c2d48e,2026-12-05,1,1,conflict:1,,ci/aincond: test-only patch (UNCOMPILED)
+ci/flaky-tests,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",b86c1ceb,2026-12-05,1,1,adds:3,,ci/flaky-tests: test-only patch (UNCOMPILED)
+ci/vm-shutdown,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",82fd1bba,2026-12-05,1,1,adds:2,,ci: MainViewModel test teardown best effort instead of failing (flaky)
+commute/mode-v1,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",6065281e,2026-12-04,2,2,adds:3,,docs: commute mode chunk 1 note (routes CI to the app suite)
+coord/session-skip-reconciliation,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",4bc43952,2026-11-27,1,1,adds:1,,test: cover mixed restored completion and skip state
+feat/audit-24,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",68f25b94,2026-12-05,1,1,conflict:5,,audit-24: v27 + cum31 + p14
+feat/audit-5,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",6300f16c,2026-12-05,1,1,conflict:2,,audit-5: w1 cum24 button v3
+feat/cloze-verb-matcher,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",b1e657ad,2026-12-04,5,5,conflict:6,,Fix two VerbClozeMatcherTest expectations
+feat/collocation-cleanup,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",bb488632,2026-12-04,3,3,conflict:3,,"Collocation bank second pass: near-duplicates, example/cue mismatches; pins 677/544/425/11"
+feat/comeback-mode,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",6ca5dfd3,2026-12-04,4,4,conflict:3,,"Comeback mode step 4: catch-up entry, placement re-check hook, fresh-install fix (4 Dec 20"
+feat/content-hoeren-2,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",5ca12bec,2026-12-05,1,1,conflict:2,,"content: Hoeren passages +8 (batch 3+4), not human-reviewed"
+feat/coverage-targeting,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",4444784a,2026-12-04,6,6,adds:9,,coverage: optional tie-break in mission selection + test
+feat/cum43,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",29798594,2026-12-06,2,1,conflict:2,,"cum43: deck, beat panels, Goethe rows flat (worker 1)"
+feat/exam-mocks,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",9e3b3e81,2026-12-04,1,1,conflict:2,,"Exam mocks step 1: Lesen Teil 1 Lückentext from bank, 60% pass mark per module (4 Dec 202"
+feat/fsrs-fitting,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",df87acd5,2026-12-04,2,2,conflict:1,,"fsrs: history loader from learning_observations, docs"
+feat/heute-reader-player-redesign,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",f3a267be,2026-12-01,6,4,conflict:5,,podcast player: hoist repeated elvis/safe-call chains out of the 1500-line composable (K2 
+feat/lane-a-bankloader,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",6d6a2c7d,2026-12-03,12,12,conflict:21,,"Lane A (3 Dec 2026, Instinct): calm error wording on session screens"
+feat/lane-i-fonts,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",8953e486,2026-12-03,11,9,conflict:5,,"Fonts down to two: Instrument Serif + Inter, Bodoni only above 28sp; remove Space Grotesk,"
+feat/lane-j-sessions,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",e414255a,2026-12-03,2,2,conflict:4,,"Lane J 3 Dec 2026 Berlin (Instinct): fallback cover rings moved to the corner, clear of th"
+feat/lane-l-buttons-before,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",84377e2d,2026-12-03,2,2,adds:2,,"Lane L: dedupe test import on before-branch (3 Dec 2026, Instinct)"
+feat/lane-m-bankloader-proof,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",6fcd852b,2026-12-03,2,1,conflict:3,,"Bank loader test: 50/50 rotation has two slots per field, 3 Dec 2026, Instinct"
+feat/lane-p-hardening,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",aabdf753,2026-12-03,1,1,conflict:2,,"Hardening: remove 4 risky !! (flashcard cloze, module check, register quiz), guard empty c"
+feat/lowtime-onboarding,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",a59b8445,2026-12-04,2,2,adds:4,,"docs: low-time honesty note (4 Dec 2026, Instinct)"
+feat/milestone-engine,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",8c786e6b,2026-12-04,1,1,adds:3,,"Milestone engine: weeks-to-C1 projection (engine only), tests, docs"
+feat/narrow-reading,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",b1c2b176,2026-12-04,2,2,adds:8,,Fix series continuation semantics + integrity count; add 4th task per series part
+feat/placement-matching,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",a5c8cd4f,2026-12-04,2,2,conflict:1,,Placement: move coverage tests into own file so CI shards run them
+feat/production-dose-planner,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",4222eaa2,2026-12-04,2,2,conflict:1,,production dose test: draft has 8 words
+feat/production-share,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",7eb7029b,2026-12-04,1,1,conflict:1,,"Flashcards: guaranteed production-direction share (engine), tests, docs"
+feat/reminder-policy,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",512f7d59,2026-12-04,87,71,conflict:59,,Evening light-review reminder: calm top-up on active days only
+feat/session-dead-time,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",a9bfe4d5,2026-12-04,1,1,adds:4,,"Auto-advance after correct arena answers + dead-time audit (4 Dec 2026, Instinct)"
+feat/session-variety,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",b7b967dd,2026-12-04,91,75,conflict:60,,Fix blend test expectations for largest-remainder rounding
+feat/skill-mastery,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",585090e2,2026-12-03,1,1,conflict:1,,Per-skill EMA mastery tracker drives display + daily plan (never review timing)
+feat/speaking-dose,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",e4ab8b2b,2026-12-04,1,1,conflict:1,,"Speaking dose nudge and skill-gated readiness (engine), tests, docs"
+feat/speaking-partner,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",8fcbf897,2026-12-04,5,5,adds:6,,speaking test: fix word count (7)
+feat/teaching-fixes,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",5d1994f0,2026-12-04,8,8,conflict:267,,Fix tier stall: probe-band hysteresis yields above the 0.85 success ceiling
+feat/text-no-crop,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",0d52d2cc,2026-12-03,3,3,conflict:22,,"Entdecken feed card grows with long titles: min height, no title ellipsis (3 Dec 2026, Ins"
+feat/text-no-crop-before,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",4700ca9d,2026-12-03,1,1,adds:2,,"Text crop pass: long-text render fixtures + text-fix screenshot shard (3 Dec 2026, Instinc"
+feat/varied-examples,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",9a25eeb3,2026-12-04,2,2,conflict:1,,"Example variants: 36 self-authored sentences for 10 polysemous words (pending review), ass"
+feat/vocab-block,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",a65be618,2026-12-04,4,4,conflict:2,,"Fix vocab-block test: speaking minimum is a drawing floor, not a raise"
+feat/writing-rewrite-loop,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",a62d95ea,2026-12-04,1,1,adds:2,,writing: fast feedback + deterministic rewrite check
+fix/arc-label-contrast-r77,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",da0f3af3,2026-12-03,87,71,conflict:58,,fix(arc): Label ankern am Node mit festem Abstand statt Mockup-y
+fix/audio-app-lint,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",96277b2e,2026-12-04,4,4,conflict:314,,Lint: fix second suspicious indentation in VisualSessionBeat speaking card (pre-existing)
+fix/exam-anr,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",67a74bc2,2026-12-05,1,1,conflict:1,,"exam: drop IntrinsicSize.Min in passage panel (ANR suspect); walker: button-only Weiter, A"
+fix/fox-r63,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",725e0c01,2026-12-03,17,15,conflict:17,,"Fox moments: welcome, lesson done (debrief), streak milestones 3/7/30, Heute empty queue k"
+fix/legal-credits-text,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",40846d07,2026-12-04,1,1,conflict:1,,Refresh privacy text and credits header
+integ/r51,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",85eb0aec,2026-12-03,4,1,conflict:1,,Integrate L fachgebiet consumers + O banks 56025bcd (r51)
+integ/s3-wiring,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",adc1a7e4,2026-12-04,21,21,conflict:291,,FlashcardScreen: wire productionIds and collocation session chip (UNCOMPILED locally)
+integ/s4,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",e25e98f8,2026-12-04,20,20,conflict:290,,"integ s4: s2 + FlashcardScreen productionIds wiring, no collocation deck"
+mini-code/ci-split-heaps,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",c0446508,2026-12-01,3,3,conflict:2,,ci: consolidate Gradle and Kotlin compiler memory
+prep/lane-n-heute-progress-onto-r76,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",91467c7c,2026-12-03,73,62,conflict:58,,"prep: lane-n-heute-progress onto integ/r76 (unapproved, prepared)"
+qa/multi-agent-safety-and-benchmarks,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",d79d69d1,2026-11-26,5,5,conflict:4,,Add initial AI assessment golden-set seeds
+qa/testing-program-2026-11,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",b61c6553,2026-11-26,2,2,conflict:2,,Add synthetic learner QA fixtures
+redesign/tagesplan,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",19a129ad,2026-11-21,2,2,conflict:2,,"Tone down AMG carbon weave (alpha 0.028, 28dp step) after render review"
+review/ai-studio-funino-fixes,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",9ee029bf,2026-11-22,1,1,conflict:3,,"Fix FUNino (s4-argument) puzzle order, wrong-answer icon, and pilot highlight tap test"
+sim-lab,S,"Stale: unique commits, last touched 6 Dec or earlier, superseded by later work",357928d8,2026-12-04,6,6,adds:18,,SHSVL registry patch: 12 new params + placement EAP prototype test (additive)
