@@ -1150,7 +1150,9 @@ object StintSequenceOptimizer {
                 "Du übersetzt noch im Kopf → spontane Antworten in unter 7 Sekunden"
             // 12 Dec 2026: a stated-focus lead is named as such, not as a measured weakness.
             topBeat != null && topBeat.primarySkill() in fluencyFocus ->
-                "Dein Schwerpunkt: ${topBeat.primarySkill().labelDe} (flüssig sprechen, schnelles Alltagsdeutsch) steht am Anfang"
+                "Dein Schwerpunkt: ${topBeat.primarySkill().labelDe} (flüssig sprechen, schnelles Alltagsdeutsch) steht am Anfang · " +
+                    if (isAutoRotateTrack) "Auto-Rotation (${selectedTrack.shortLabel})"
+                    else "Kontext fixiert (${selectedTrack.shortLabel})"
             topBeat != null && (skillGapBonuses[topBeat.primarySkill()] ?: 0f) >= 2.4f ->
                 "Skill-Lücke: ${topBeat.primarySkill().labelDe} ist aktuell dein schwächster Bereich → steht am Anfang · " +
                     if (isAutoRotateTrack) "Auto-Rotation (${selectedTrack.shortLabel})"
