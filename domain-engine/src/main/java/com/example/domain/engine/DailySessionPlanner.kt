@@ -136,6 +136,9 @@ data class HoerbuchStint(val minutes: Int, val daysSinceLast: Int?, val textDe: 
 /** Real-voice shadowing offered on a speaking day (12 Dec 2026): sentences of human Hörbuch recordings to repeat. */
 data class ShadowingStint(val minutes: Int, val textDe: String)
 
+/** Everyday-speech drill offered on a speaking day (12 Dec 2026): natural phrasing for work, football and daily life. */
+data class AlltagStint(val minutes: Int, val dueCount: Int?, val textDe: String)
+
 object DailySessionPlanner {
 
     /** Days without opening the Hörbuch after which a listening-focus day adds a Hörbuch stint. */
@@ -144,6 +147,8 @@ object DailySessionPlanner {
     private const val HOERBUCH_MIN_MINUTES = 3
     private const val SHADOW_MIN_MINUTES = 2
     private const val SHADOW_MAX_MINUTES = 5
+    private const val ALLTAG_MIN_MINUTES = 3
+    private const val ALLTAG_MAX_MINUTES = 8
 
     /** The loop phase that trains a skill most directly. */
     fun phaseForSkill(skill: C1SkillDomain): SessionPhase = when (skill) {
@@ -258,6 +263,28 @@ object DailySessionPlanner {
         val minutes = (produceMinutes / 2).coerceAtMost(SHADOW_MAX_MINUTES)
         if (minutes < SHADOW_MIN_MINUTES) return null
         return ShadowingStint(minutes, "Sprechfokus: $minutes Min Nachsprechen mit echter Sprecherstimme (Hörbuch-Sätze).")
+    }
+
+    /**
+     * Speaking-day everyday-speech drill (12 Dec 2026, owner's top priority: sound natural at work, on the football
+     * pitch and in daily life). Same trigger as [shadowingStint]; takes the Produce minutes the shadowing round leaves,
+     * [ALLTAG_MIN_MINUTES]..[ALLTAG_MAX_MINUTES]. [dueCount] is the drill's own due phrases when the caller knows it.
+     * Null when the drill is not available or there is no room (no filler).
+     */
+    fun alltagStint(
+        profile: SessionProfile,
+        primary: C1SkillDomain,
+        produceMinutes: Int,
+        shadowMinutes: Int = 0,
+        dueCount: Int? = null,
+        available: Boolean = true
+    ): AlltagStint? {
+        if (!available) return null
+        if (profile != SessionProfile.SPEAKING && primary != C1SkillDomain.SPEAKING) return null
+        val minutes = (produceMinutes - shadowMinutes).coerceAtMost(ALLTAG_MAX_MINUTES)
+        if (minutes < ALLTAG_MIN_MINUTES) return null
+        val due = dueCount?.takeIf { it > 0 }?.let { if (it == 1) " (1 Wendung fällig)" else " ($it Wendungen fällig)" } ?: ""
+        return AlltagStint(minutes, dueCount, "Alltagsdeutsch: $minutes Min natürlich sagen, was du bei der Arbeit, im Training und im Alltag brauchst$due.")
     }
 
 

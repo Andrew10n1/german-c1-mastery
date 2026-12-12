@@ -64,7 +64,9 @@ object SkillAbilityEstimator {
             o.scorePercent.coerceIn(0, 100).toDouble() to w
         }
         val sumW = weighted.sumOf { it.second }
-        val mean = (PRIOR_WEIGHT * PRIOR_MEAN + weighted.sumOf { it.first * it.second }) / (PRIOR_WEIGHT + sumW)
+        // 12 Dec 2026: the prior centre comes from the learner's own earlier diagnosis where one exists (LearnerPriors).
+        val priorMean = LearnerPriors.priorMean(skill)
+        val mean = (PRIOR_WEIGHT * priorMean + weighted.sumOf { it.first * it.second }) / (PRIOR_WEIGHT + sumW)
         val spread = (weighted.sumOf { it.second * (it.first - mean).pow(2) } + PRIOR_WEIGHT * PRIOR_SD.pow(2)) /
             (sumW + PRIOR_WEIGHT)
         val sd = sqrt(spread).coerceAtLeast(MIN_SD)
