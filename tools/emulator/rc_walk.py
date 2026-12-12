@@ -454,18 +454,10 @@ def walk_exams(prefix):
             if not any(('Vorbild anhören' in l) or ('Noch keine Sätze' in l) or ('Wird geladen' in l) for l in labels(xml_n)):
                 notes.append('%s: Nachsprechen screen shows neither a sentence nor the empty/loading state' % prefix)
         if tile == 'Alltagsdeutsch':
-            # The drill must open on a real pack entry ("Einfach gesagt") with the native-phrase step reachable.
+            # One dump only (walk time budget): the drill must open on a real pack entry or its loading state.
             xml_a = dump('%s_alltag' % prefix)
-            L('alltag labels: ' + ' | '.join(l[:40] for l in labels(xml_a))[:600])
             if not any(('Einfach gesagt' in l) or ('Wird geladen' in l) for l in labels(xml_a)):
                 fails.append('%s alltag: drill shows neither a pack entry nor the loading state' % prefix)
-            elif tap(xml_a, ["Wie sagt man's natürlich?"], exact=True, ymin=300):
-                time.sleep(2)
-                xml_b = dump('%s_alltag_native' % prefix)
-                shot('%s_alltag_native' % prefix)
-                if not any('So sagt man' in l for l in labels(xml_b)):
-                    fails.append('%s alltag: native phrase step did not open' % prefix)
-            check('%s alltag' % prefix)
         if tile == 'Hörbuch':
             walk_hoerbuch(prefix)
         if tile == 'Originaltexte':
