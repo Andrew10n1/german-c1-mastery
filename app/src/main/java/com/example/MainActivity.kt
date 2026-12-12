@@ -123,6 +123,12 @@ class MainActivity : ComponentActivity() {
         ShareIntent.sharedInput(intent)?.let { pendingSharedText.value = it }
     }
 
+    override fun onStop() {
+        super.onStop()
+        // Bug sweep 12 Dec 2026: a bundled practice clip must not keep playing once the app is in the background.
+        com.example.ui.screens.AssetAudioPlayback.pauseActive()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 

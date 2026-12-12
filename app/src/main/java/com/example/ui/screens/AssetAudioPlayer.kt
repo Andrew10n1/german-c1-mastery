@@ -24,6 +24,7 @@ internal fun playAssetAudio(context: Context, assetPath: String): MediaPlayer? {
                 start()
             }
         }
+        mp?.let { AssetAudioPlayback.track(it) }
         mp
     } catch (_: Throwable) {
         runCatching { mp?.release() }
@@ -31,5 +32,25 @@ internal fun playAssetAudio(context: Context, assetPath: String): MediaPlayer? {
             Toast.makeText(context, "Die Aufnahme lässt sich gerade nicht abspielen.", Toast.LENGTH_SHORT).show()
         }
         null
+    }
+}
+
+/**
+ * Bug sweep 12 Dec 2026: bundled practice clips (Hören-Übung, Diktat, Satzordnung, Placement) kept playing after the
+ * learner left the app, because the screens only release their player when they leave composition. MainActivity
+ * pauses the last started clip in onStop. The caller still owns and releases the player; pausing one that was
+ * already released throws IllegalStateException, which is ignored.
+ */
+internal object AssetAudioPlayback {
+    @Volatile
+    private var active: java.lang.ref.WeakReference<MediaPlayer>? = null
+
+    fun track(player: MediaPlayer) {
+        active = java.lang.ref.WeakReference(player)
+    }
+
+    fun pauseActive() {
+        val player = active?.get() ?: return
+        runCatching { if (player.isPlaying) player.pause() }
     }
 }
