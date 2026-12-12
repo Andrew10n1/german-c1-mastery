@@ -415,7 +415,10 @@ fun FloatingDockNavigationBar(
                 )
             )
             .navigationBarsPadding()
-            .padding(start = 14.dp, end = 14.dp, top = 10.dp, bottom = 10.dp)
+            // 4 + 68 + 6 dp keeps the dock inside the old bar's footprint (~78-81 dp). At 88 dp it reached
+            // over content that gestures start on (the RC walk's Studio swipes began on the dock and never
+            // scrolled), and it stole reading space.
+            .padding(start = 14.dp, end = 14.dp, top = 4.dp, bottom = 6.dp)
     ) {
         androidx.compose.foundation.layout.BoxWithConstraints(
             modifier = Modifier
