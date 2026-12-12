@@ -1329,10 +1329,10 @@ class DiagnosticController(
             )
         }
         // 12 Dec 2026: a daily, pillar-balanced slice of sourced real-sentence cloze joins the probe pool.
-        val realProbes = RealProbeRotation.forDay(
-            runCatching { curriculum.getRealClozeProbes() }.getOrDefault(emptyList()),
-            System.currentTimeMillis() / 86_400_000L
-        )
+        val allReal = runCatching { curriculum.getRealClozeProbes() }.getOrDefault(emptyList())
+        val probeDay = System.currentTimeMillis() / 86_400_000L
+        // 12 Dec 2026 (owner focus: informal speech, Schwäbisch): a fixed everyday share on top of the pillar slice.
+        val realProbes = RealProbeRotation.forDay(allReal, probeDay) + RealProbeRotation.everyday(allReal, probeDay)
         val combined = (dynamicItems + curriculum.getAllQuizItems() + realProbes).distinctBy { it.id }
         // 12 Dec 2026: serve items at their measured difficulty once their group has enough answers.
         val groups = try { srsSchedulingConfigProvider().itemDifficultyGroups() } catch (_: Exception) { emptyMap() }
