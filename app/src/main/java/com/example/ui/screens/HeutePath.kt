@@ -139,7 +139,8 @@ internal fun HeutePathCard(
         HeutePathRail(
             steps = path.steps,
             modifier = Modifier
-                .fillMaxWidth()
+                // One or two beats stay left-aligned at a quarter of the width each, not stretched across the card.
+                .fillMaxWidth(if (path.steps.size >= 4) 1f else path.steps.size / 4f)
                 .semantics { contentDescription = path.progressLine }
                 .testTag("heute_path_steps")
         )
