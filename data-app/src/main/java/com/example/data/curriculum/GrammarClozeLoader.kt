@@ -55,8 +55,13 @@ object GrammarClozeLoader {
         // 12 Dec 2026: the same rule-selected UD German-GSD sentences for Verb + Adverb and Rhetorik (Subjunktionen)
         "c1_cloze_gram_013_verb_adverb.json", "c1_cloze_gram_014_rhetorik_konnektor.json",
         // 9 Dec 2026: colloquial German (Wiktionary CC BY-SA 4.0, Tatoeba CC BY 2.0 FR); built by scripts/build_colloquial_batches.py
-        "c1_cloze_umgangssprache_010_wiktionary.json", "c1_cloze_umgangssprache_011_tatoeba.json"
+        "c1_cloze_umgangssprache_010_wiktionary.json", "c1_cloze_umgangssprache_011_tatoeba.json",
+        // 12 Dec 2026: Schwäbisch verstehen (Wiktionary dialect tables, CC BY-SA 4.0); scripts/build_schwaebisch_bank.py
+        "c1_schwaebisch_010_wiktionary.json"
     )
+
+    /** Topic of the Swabian items: they pair a dialect word with its standard word, so the feedback says that. */
+    const val TOPIC_SCHWAEBISCH = "schwaebisch_wort"
 
     /**
      * The cloze as a daily-session quiz probe (12 Dec 2026 engine audit, finding 3). The real sentence is the
@@ -76,11 +81,14 @@ object GrammarClozeLoader {
             correctIndex = item.options.indexOf(item.answer),
             visualDiagram = if (item.pillar == C1Pillar.SATZGEFUEGE) VisualDiagramType.SENTENCE_BRACKET_ARCH
                 else VisualDiagramType.COLLOCATION_NETWORK,
-            explanationDe = "Im Originalsatz steht „${item.answer}“. Quelle: $credit (${item.licence}).",
-            explanationEn = "The original sentence uses “${item.answer}”.",
+            explanationDe = if (item.topic == TOPIC_SCHWAEBISCH) {
+                "${item.sentenceGap.substringBefore(" (schwäbisch)")} heißt auf Hochdeutsch „${item.answer}“. Quelle: $credit (${item.licence})."
+            } else "Im Originalsatz steht „${item.answer}“. Quelle: $credit (${item.licence}).",
+            explanationEn = if (item.topic == TOPIC_SCHWAEBISCH) "Standard German: “${item.answer}”."
+                else "The original sentence uses “${item.answer}”.",
             trapNote = "",
             isAiGenerated = false,
-            sourceResourceTitle = "Echter Satz: $credit · ${item.author}",
+            sourceResourceTitle = (if (item.topic == TOPIC_SCHWAEBISCH) "Mundart-Eintrag: " else "Echter Satz: ") + "$credit · ${item.author}",
             sourceResourceUrl = item.sourceUrl,
             sourceResourceAccessNote = item.licence,
             grammarPatternId = com.example.domain.engine.GrammarPatternCatalog.forClozeItem(item.topic, item.answer)?.id

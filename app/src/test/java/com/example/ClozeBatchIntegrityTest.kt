@@ -195,4 +195,30 @@ class ClozeBatchIntegrityTest {
         val rhetorikPatterns = probes.filter { it.pillar == com.example.domain.model.C1Pillar.RHETORIK }.map { it.grammarPatternId }
         assertTrue("every connector maps to a pattern", rhetorikPatterns.all { it != null })
     }
+
+    /** 12 Dec 2026 (owner lives in Stuttgart): Schwäbisch verstehen, pairs from Wiktionary dialect tables. */
+    @Test
+    fun schwaebischBankIsSourcedCleanAndExplainsThePair() {
+        val items = batch("c1_schwaebisch_010_wiktionary.json")
+        assertTrue(items.size >= 300)
+        assertEquals(items.size, items.map { it.getString("id") }.toSet().size)
+        val excluded = setOf("fotze", "penis", "hure", "schwanz", "sex")
+        items.forEach {
+            val id = it.getString("id")
+            assertEquals("topic $id", GrammarClozeLoader.TOPIC_SCHWAEBISCH, it.getString("topic"))
+            assertEquals("de.wiktionary.org", it.getString("source"))
+            assertTrue(it.getString("source_url").startsWith("https://de.wiktionary.org/wiki/"))
+            assertEquals("CC BY-SA 4.0", it.getString("licence"))
+            assertTrue(it.getString("sentence_gap").endsWith("(schwäbisch) = ____"))
+            val options = it.getJSONArray("options").let { a -> (0 until a.length()).map { a.getString(it) } }
+            assertEquals(4, options.toSet().size)
+            assertTrue(it.getString("answer") in options)
+            assertTrue("clean $id", options.none { o -> o.lowercase() in excluded })
+        }
+        val loaded = GrammarClozeLoader.load(context).filter { it.topic == GrammarClozeLoader.TOPIC_SCHWAEBISCH }
+        assertEquals(items.size, loaded.size)
+        val probe = GrammarClozeLoader.toQuizItem(loaded.first())
+        assertTrue(probe.explanationDe.contains("heißt auf Hochdeutsch"))
+        assertTrue(probe.sourceResourceTitle!!.startsWith("Mundart-Eintrag: "))
+    }
 }
