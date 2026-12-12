@@ -377,9 +377,12 @@ fun ImmersiveHubHeader(
 /** Full-bleed skill backdrop without the fixed bottom decor (decor showed through between scrolling panels). */
 @Composable
 private fun HubBackdrop(accent: SkillAccent, modifier: Modifier = Modifier) {
-    Canvas(modifier.fillMaxSize().background(Immersive.Base)) {
-        drawRect(Brush.verticalGradient(listOf(accent.deep.copy(alpha = 0.16f), Immersive.Base), startY = 0f, endY = size.height * 0.35f))
-        val c1 = Offset(size.width * 0.85f, size.height * 0.10f)
-        drawCircle(Brush.radialGradient(listOf(accent.bright.copy(alpha = 0.04f), Color.Transparent), center = c1, radius = size.width * 0.9f), radius = size.width * 0.9f, center = c1)
+    // Premium transformation (12 Dec 2026): every hub (Coach, Sprechen, Hören, ...) opens under the
+    // same living aurora as the session and Studio, kept to the header band.
+    Box(modifier.fillMaxSize().background(Immersive.Base)) {
+        Canvas(Modifier.fillMaxSize()) {
+            drawRect(Brush.verticalGradient(listOf(accent.deep.copy(alpha = 0.16f), Immersive.Base), startY = 0f, endY = size.height * 0.35f))
+        }
+        SonareAurora(weightTop = 0.32f, intensity = 0.85f)
     }
 }
