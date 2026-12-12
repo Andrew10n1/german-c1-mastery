@@ -1414,7 +1414,7 @@ private fun firstSentence(line: String): String {
 @Composable
 internal fun ProfileNumeralsBand(daysSinceStart: Int?, savedWords: Int, dailyGoalMinutes: Int) {
     val outline = com.example.ui.ds.daylightSerif(132.sp, lineHeightEm = 0.92f).copy(
-        drawStyle = androidx.compose.ui.graphics.drawscope.Stroke(width = 3f)
+        drawStyle = androidx.compose.ui.graphics.drawscope.Stroke(width = 5f)
     )
     Column(
         modifier = Modifier.fillMaxWidth().testTag("profile_numerals"),
