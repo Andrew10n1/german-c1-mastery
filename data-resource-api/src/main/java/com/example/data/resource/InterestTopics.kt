@@ -8,7 +8,7 @@ package com.example.data.resource
  */
 object InterestTopics {
     /** Same names as the Profil interest chips (10 Dec 2026: Politik, Geschichte and Gesundheit added once each had at least nine feeds). */
-    val ALL: List<String> = listOf("Technologie", "Wissenschaft", "Gesellschaft", "Wirtschaft", "Kultur", "Umwelt", "Sport", "Politik", "Geschichte", "Gesundheit")
+    val ALL: List<String> = listOf("Technologie", "Wissenschaft", "Gesellschaft", "Wirtschaft", "Kultur", "Umwelt", "Sport", "Politik", "Geschichte", "Gesundheit", "Baden-Württemberg")
 
     private val keywords: Map<String, List<String>> = mapOf(
         "Technologie" to listOf("technik", "technolog", "digital", "software", "internet", "künstliche intelligenz", "ki-", "roboter", "elektroauto", "batterie", "cyber", "algorithm", "chip", "smartphone", "daten"),
@@ -20,7 +20,13 @@ object InterestTopics {
         "Sport" to listOf("sport", "fußball", "fussball", "bundesliga", "trainer", "meisterschaft", "olympi", "turnier", "tennis", "handball", "formel 1", "spieltag", "wm-", "em-"),
         "Politik" to listOf("politik", "bundestag", "bundesregierung", "kanzler", "wahl", "koalition", "partei", "eu-", "europäische union", "außenpolitik", "ministerium", "parlament"),
         "Geschichte" to listOf("geschichte", "historisch", "weltkrieg", "mittelalter", "antike", "jahrhundert", "ddr", "kaiserreich", "nationalsozial", "revolution", "archiv"),
-        "Gesundheit" to listOf("gesundheit", "medizin", "krankheit", "therapie", "arzt", "klinik", "ernährung", "schlaf", "psycholog", "impf", "pflege", "krebs")
+        "Gesundheit" to listOf("gesundheit", "medizin", "krankheit", "therapie", "arzt", "klinik", "ernährung", "schlaf", "psycholog", "impf", "pflege", "krebs"),
+        // Home region (12 Dec 2026, owner lives in Stuttgart): Stuttgart and Baden-Württemberg news, Swabian life and dialect.
+        "Baden-Württemberg" to listOf(
+            "stuttgart", "schwäb", "baden-württemberg", "württemberg", "vfb", "kehrwoche", "spätzle",
+            "esslingen", "ludwigsburg", "böblingen", "tübingen", "reutlingen", "heilbronn", "in ulm", "karlsruhe", "mannheim",
+            "heidelberg", "freiburg", "konstanz", "pforzheim", "schwäbische alb", "neckar", "bodensee", "landtag in stuttgart"
+        )
     )
 
     /** Topics of one item: feed-declared topics plus keyword matches in title and summary. */

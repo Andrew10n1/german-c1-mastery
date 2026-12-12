@@ -53,6 +53,31 @@
       "sessionUseDe": "Die Hauptmeldung verstehen, formale Nachrichtensprache lernen, das Geschehen zusammenfassen und dieselbe Meldung mit einer zweiten Quelle vergleichen."
     },
     {
+      "id": "swr_aktuell_bw",
+      "name": "SWR Aktuell Baden-Württemberg",
+      "feedUrl": "https://www.swr.de/~rss/swraktuell/baden-wuerttemberg/index.xml",
+      "allowedHosts": [
+        "swr.de",
+        "www.swr.de"
+      ],
+      "format": "ARTICLE",
+      "relatedSkills": [
+        "READING",
+        "VOCABULARY",
+        "PRAGMATICS"
+      ],
+      "accessNoteDe": "Kostenfreier offizieller RSS-Feed des SWR (öffentlich-rechtlich) mit Regionalnachrichten aus Stuttgart und Baden-Württemberg.",
+      "roleDe": "Heimatregion: Stuttgart und Baden-Württemberg",
+      "sessionUseDe": "Regionale Meldung verstehen, Orts- und Verwaltungswortschatz aus dem Alltag in Stuttgart aufnehmen und das Geschehen in eigenen Worten zusammenfassen.",
+      "sourceTags": [
+        "NEWS",
+        "NATIVE_GERMAN"
+      ],
+      "topics": [
+        "Baden-Württemberg"
+      ]
+    },
+    {
       "id": "dw",
       "name": "Deutsche Welle",
       "feedUrl": "https://rss.dw.com/rdf/rss-de-top",
