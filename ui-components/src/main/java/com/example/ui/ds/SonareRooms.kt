@@ -2,6 +2,7 @@ package com.example.ui.ds
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.example.ui.theme.guardedAnimateFloat
 
 /**
  * Room colour worlds (owner decision, Andrés 12 Dec 2026, decision card "a colour per room"): each
@@ -63,3 +64,44 @@ fun SonareRoomStage(world: SonareRoomWorld, modifier: androidx.compose.ui.Modifi
         drawRect(world.ink.copy(alpha = 0.85f), androidx.compose.ui.geometry.Offset.Zero, androidx.compose.ui.geometry.Size(size.width, 2.dp.toPx()))
     }
 }
+
+/**
+ * Voice orb (editorial rebuild 12 Dec 2026, owner reference "Mockups v2" Sprechen): a glowing sphere in the
+ * room's colour with a thin halo ring. While [active] (listening) it breathes; static renders and
+ * reduced motion show one still frame. Decorative: no semantics.
+ */
+@androidx.compose.runtime.Composable
+fun SonareVoiceOrb(world: SonareRoomWorld, active: Boolean, modifier: androidx.compose.ui.Modifier = androidx.compose.ui.Modifier) {
+    val live = active && LocalSonareReveal.current && !com.example.ui.theme.renderAnimationsStatic
+    val pulse: androidx.compose.runtime.State<Float> = if (live) {
+        androidx.compose.animation.core.rememberInfiniteTransition(label = "voice_orb").guardedAnimateFloat(
+            initialValue = 0f, targetValue = 1f,
+            animationSpec = androidx.compose.animation.core.infiniteRepeatable(
+                androidx.compose.animation.core.tween(1400, easing = androidx.compose.animation.core.FastOutSlowInEasing),
+                androidx.compose.animation.core.RepeatMode.Reverse
+            ),
+            label = "voice_orb_pulse"
+        )
+    } else androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(0f) }
+    androidx.compose.foundation.Canvas(modifier) {
+        val c = center
+        val r = size.minDimension * 0.30f * (1f + 0.06f * pulse.value)
+        drawCircle(
+            androidx.compose.ui.graphics.Brush.radialGradient(
+                listOf(world.glow.copy(alpha = 0.55f), Color.Transparent), center = c, radius = size.minDimension * 0.5f
+            ),
+            radius = size.minDimension * 0.5f, center = c
+        )
+        drawCircle(
+            androidx.compose.ui.graphics.Brush.radialGradient(
+                listOf(world.ink, world.glow, world.deep), center = androidx.compose.ui.geometry.Offset(c.x - r * 0.3f, c.y - r * 0.35f), radius = r * 1.4f
+            ),
+            radius = r, center = c
+        )
+        drawCircle(
+            Color.White.copy(alpha = 0.55f - 0.25f * pulse.value), radius = r * (1.22f + 0.12f * pulse.value), center = c,
+            style = androidx.compose.ui.graphics.drawscope.Stroke(width = 1.5.dp.toPx())
+        )
+    }
+}
+
