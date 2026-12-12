@@ -18,6 +18,8 @@ class GermanC1App : Application() {
         // point (worker, service, widget) touching Gemini first would throw.
         // initialize() is idempotent (plain assignment); the Activity call stays.
         GeminiApiKeyStore.initialize(this)
+        // Feature switches (FeatureFlags.kt): load the stored on/off values before any screen reads them.
+        FeatureFlags.init(this)
         if (BuildConfig.DEBUG) {
             StrictMode.setThreadPolicy(
                 StrictMode.ThreadPolicy.Builder().detectAll().penaltyLog().build()

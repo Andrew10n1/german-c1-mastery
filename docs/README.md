@@ -1,5 +1,7 @@
 # Project documentation
 
+- **[How to add a feature](HOW-TO-ADD-A-FEATURE.md)** (12 Dec 2026): modules, feature flags (ship off, hidden switch in Profil > Diagnose), tests, merge gate, rollback.
+
 - **[Phase 2 DataStore public API correction](changes/2026-12-02-phase2-preserve-datastore-public-api.md)**: restored DataStore as an API dependency of `:ui-components` because `FocusStageSoundManager.dataStore` is a public `DataStore<Preferences>` property; also removed a duplicate `map` import. This supersedes the earlier dependency-removal note for `:ui-components`.
 
 ## Current authoritative status (5 Dec 2026)

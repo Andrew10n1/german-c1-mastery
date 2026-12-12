@@ -118,6 +118,8 @@ Sonare — a German C1 mastery app for Andrew (private distribution only).
 - Lint: app baseline still hides 28 errors / 60 warnings; burning it down is not scheduled.
 
 ## How to run things
+- Adding a feature: `docs/HOW-TO-ADD-A-FEATURE.md`. New features ship behind `FeatureFlags` (`Feature` enum,
+  default off); hidden switches in Profil > tap "Diagnose" heading 7 times.
 - Real reading pipeline: `python3 scripts/fetch_real_readings.py` (see
   `docs/instinct/track-a2-pipeline.md`); offline tests
   `python3 scripts/test_fetch_real_readings.py`.
