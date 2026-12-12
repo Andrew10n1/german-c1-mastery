@@ -14,7 +14,9 @@ data class LearnerTextSignals(
     val kindAccuracy: Map<ArticleExerciseKind, Double> = emptyMap(),
     /** The learner's comfort band from [LevelCalibration]; null = not calibrated. */
     val comfort: TextLevelEstimator.Band? = null,
-    val interests: Set<String> = emptySet()
+    val interests: Set<String> = emptySet(),
+    /** True when today's plan trains listening (weekly focus or a listening weakness): transcripts of videos/podcasts gain. */
+    val preferListening: Boolean = false
 )
 
 /** One ranked text with the evidence behind its place. [whyDe] contains only counts the ranker really used. */
@@ -37,8 +39,9 @@ data class RankedText(
  * practice = Σ need·min(yield, cap)/cap ÷ Σ need, in 0..1: the share of the learner's need this text can actually serve.
  * fit: same band as comfort 1.0, one band harder 0.85 (stretch), one easier 0.5, further 0.15; text band unknown 0.3;
  *   learner uncalibrated 0.5 for every text.
- * value = 0.55·practice + 0.30·fit + 0.15·interest; score = value ÷ (1 + max(0, minutes − 8) ÷ 8),
- *   minutes = words ÷ 150 + 0.75 per exercise offered.
+ * value = 0.55·practice + 0.30·fit + 0.15·interest (+ [LISTENING_BONUS] for a video/podcast transcript when the learner's
+ *   plan prefers listening); score = value ÷ (1 + max(0, minutes − 8) ÷ 8), minutes = words ÷ 150 + 0.75 per exercise offered
+ *   (for media the transcript length stands in for the listening time).
  * Weights are priors (documented in docs/instinct/2026-12-12-resource-pipeline.md), not fitted to learner outcomes.
  * WORD_ORDER is not ranked: the daily card renders multiple-choice kinds only.
  */
@@ -51,6 +54,7 @@ object ResourceRoiRanker {
     const val READING_WPM = 150.0
     const val MINUTES_PER_EXERCISE = 0.75
     const val EXERCISES_OFFERED = 3
+    const val LISTENING_BONUS = 0.15
 
     val RANKED_KINDS: List<ArticleExerciseKind> = listOf(
         ArticleExerciseKind.GAP, ArticleExerciseKind.CONNECTOR, ArticleExerciseKind.PREPOSITION
@@ -109,12 +113,13 @@ object ResourceRoiRanker {
         val f = fit(text.band, signals.comfort)
         val interestHit = signals.interests.isNotEmpty() &&
             InterestTopics.topicsOfText(text.title, text.sourceName, text.text).any { t -> signals.interests.any { it.equals(t, ignoreCase = true) } }
-        val value = 0.55 * practice + 0.30 * f + 0.15 * (if (interestHit) 1.0 else 0.0)
+        val listeningHit = signals.preferListening && text.media != StudyMediaKind.ARTICLE
+        val value = 0.55 * practice + 0.30 * f + 0.15 * (if (interestHit) 1.0 else 0.0) + (if (listeningHit) LISTENING_BONUS else 0.0)
         val m = minutes(text.text)
         val score = value / (1.0 + maxOf(0.0, m - TARGET_MINUTES) / TARGET_MINUTES)
         val focus = RANKED_KINDS.filter { y.getValue(it) > 0 }
             .maxWithOrNull(compareBy<ArticleExerciseKind> { need.getValue(it) * minOf(y.getValue(it), YIELD_CAP) }.thenByDescending { it.ordinal })
-        return RankedText(text, score, y, focus, m, why(focus, y, need, text.band, signals.comfort, interestHit))
+        return RankedText(text, score, y, focus, m, why(focus, y, need, text.band, signals.comfort, interestHit, listeningHit))
     }
 
     /** Ranked best first; ties keep the input order (stable sort), so callers' prior ordering still decides ties. */
@@ -129,7 +134,8 @@ object ResourceRoiRanker {
         need: Map<ArticleExerciseKind, Double>,
         band: TextLevelEstimator.Band?,
         comfort: TextLevelEstimator.Band?,
-        interestHit: Boolean
+        interestHit: Boolean,
+        listeningHit: Boolean = false
     ): String {
         val parts = mutableListOf<String>()
         if (focus != null) {
@@ -150,6 +156,7 @@ object ResourceRoiRanker {
             }
         }
         if (interestHit) parts += "Passt zu einem deiner Themen."
+        if (listeningHit) parts += "Heute zählt Hören: erst ansehen oder anhören, dann üben."
         return parts.joinToString(" ")
     }
 }

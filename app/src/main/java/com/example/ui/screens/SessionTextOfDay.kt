@@ -21,6 +21,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.data.resource.LiveTextPool
 import com.example.domain.engine.RealTextAttachment
+import com.example.domain.engine.RealVideoAttachment
+import com.example.domain.engine.StudyMediaKind
 import com.example.domain.engine.SessionExercisePicker
 import com.example.domain.engine.ArticleExerciseKind
 import com.example.domain.engine.ExerciseTypeSelector
@@ -56,6 +58,26 @@ internal fun RealTextAttachmentCard(
     modifier: Modifier = Modifier,
     picker: SessionExercisePicker? = null
 ) {
+    // Continuous practice (12 Dec 2026): after finishing, the learner can move on to the next-best ranked text, video or
+    // podcast of the pool for as long as they like. The day's first item stays the one the plan chose.
+    var current by remember(text.id) { mutableStateOf(text) }
+    val seen = remember(text.id) { mutableSetOf(text.id) }
+    val next = remember(current.id) { LiveTextPool.next(current.id, seen) }
+    RealTextAttachmentBody(
+        text = current,
+        modifier = modifier,
+        picker = picker,
+        onNext = next?.let { n -> { seen += n.id; current = n } }
+    )
+}
+
+@Composable
+private fun RealTextAttachmentBody(
+    text: RealTextAttachment,
+    modifier: Modifier,
+    picker: SessionExercisePicker?,
+    onNext: (() -> Unit)?
+) {
     val palette = LocalVibePalette.current
     val ranks = rememberFrequencyRanks()
     // Diagnostic-chosen kinds (Fehler-Journal + recent accuracy), read once and applied only while the card is still closed.
@@ -88,7 +110,7 @@ internal fun RealTextAttachmentCard(
         modifier = modifier.fillMaxWidth().testTag("session_real_text"),
         verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
     ) {
-        Text("TEXT DES TAGES", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.textSecondary)
+        Text(text.media.headerDe, style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.textSecondary)
         Text(text.title, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary, modifier = Modifier.testTag("session_real_text_title"))
         Text(
             "Quelle: ${text.sourceName}" + (text.band?.let { " · Niveau (Schätzung): ${it.labelDe}" } ?: ""),
@@ -96,6 +118,23 @@ internal fun RealTextAttachmentCard(
             color = palette.textSecondary,
             modifier = Modifier.testTag("session_real_text_source")
         )
+        // Transcript provenance (publisher captions vs automatic captions) always travels with the source credit.
+        text.noticeDe?.let { notice ->
+            Text(notice, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary, modifier = Modifier.testTag("session_real_text_notice"))
+        }
+        // In-app playback: a video transcript plays its video in the app's own player before the exercises.
+        if (text.media == StudyMediaKind.VIDEO && text.youTubeId != null) {
+            RealVideoAttachmentCard(
+                RealVideoAttachment(
+                    id = text.id, title = text.title, sourceName = text.sourceName, pageUrl = text.sourceUrl,
+                    videoUrl = com.example.youtube.YouTubeEmbed.embedUrl(text.youTubeId.orEmpty()), youTubeId = text.youTubeId
+                )
+            )
+        } else if (text.media != StudyMediaKind.ARTICLE && text.mediaUrl != null) {
+            RealVideoAttachmentCard(
+                RealVideoAttachment(id = text.id, title = text.title, sourceName = text.sourceName, pageUrl = text.sourceUrl, videoUrl = text.mediaUrl.orEmpty())
+            )
+        }
         // Resource pipeline (12 Dec 2026): why the ranker picked this text, from real counts only.
         text.whyDe?.let { why ->
             Text(
@@ -117,6 +156,14 @@ internal fun RealTextAttachmentCard(
                     style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary,
                     modifier = Modifier.testTag("session_real_text_done")
                 )
+                if (onNext != null) {
+                    AppButton(
+                        text = "Nächste Quelle üben",
+                        onClick = onNext,
+                        style = AppButtonStyle.Secondary,
+                        tag = "session_real_text_more"
+                    )
+                }
             } else {
                 val e = exercises[index]
                 Text("Übung ${index + 1} von ${exercises.size}", style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)

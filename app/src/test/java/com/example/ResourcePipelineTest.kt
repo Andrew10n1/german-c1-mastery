@@ -1,5 +1,6 @@
 package com.example
 
+import com.example.audio.PublishedTranscriptCue
 import com.example.data.resource.GermanLearningResource
 import com.example.data.resource.GermanResourceFormat
 import com.example.data.resource.LiveTextPool
@@ -10,6 +11,8 @@ import com.example.domain.engine.RealTextAttachment
 import com.example.domain.engine.ResourceHarvestPlanner
 import com.example.domain.engine.ResourceRoiRanker
 import com.example.domain.engine.ResourceVetter
+import com.example.domain.engine.StudyMediaKind
+import com.example.domain.engine.StudyMediaText
 import com.example.domain.engine.TextLevelEstimator.Band
 import com.example.domain.errorjournal.MistakeCategory
 import org.junit.After
@@ -198,5 +201,53 @@ class ResourcePipelineTest {
         assertEquals(listOf("a2", "b1", "c1", "a3"), picks)
         assertTrue(ResourceHarvestPlanner.select(live, emptySet(), max = 0).isEmpty())
         assertTrue(ResourceHarvestPlanner.select(emptyList(), emptySet()).isEmpty())
+    }
+
+    // ---- Media transcripts and continuous practice ------------------------------------------------------------
+
+    @Test fun captionCuesBecomeStudyTextWithoutAddingWords() {
+        // Captions split sentences across cues; noise cues are dropped; a trailing fragment without a sentence end is cut.
+        val sentences = connectorText.split("\n")
+        val cues = mutableListOf(PublishedTranscriptCue("[Musik]"))
+        sentences.forEach { s -> val mid = s.length / 2; val cut = s.indexOf(' ', mid)
+            cues += PublishedTranscriptCue(s.substring(0, cut)); cues += PublishedTranscriptCue(s.substring(cut + 1)) }
+        cues += PublishedTranscriptCue("und dann noch ein halber Satz ohne Ende")
+        val text = StudyMediaText.fromCues(cues)
+        assertFalse(text.contains("[Musik]"))
+        assertFalse(text.contains("halber Satz"))
+        assertEquals(sentences.joinToString(" "), text.replace("\n", " "))
+        val att = StudyMediaText.attachment("video:x", "T", "Kanal", "https://example.org/v", cues, StudyMediaKind.VIDEO, "Untertitel des Kanals", youTubeId = "abcdefghijk")
+        assertNotNull(att)
+        assertEquals(StudyMediaKind.VIDEO, att!!.media)
+        assertTrue(ResourceVetter.vet(att.text).accepted)
+        assertNull(StudyMediaText.attachment("v", "T", "K", "u", listOf(PublishedTranscriptCue("ohne punkt")), StudyMediaKind.VIDEO, "n"))
+    }
+
+    @Test fun autoCaptionsWithoutPunctuationAreRejectedNotRepaired() {
+        val cues = List(80) { PublishedTranscriptCue("und dann haben wir das gemacht weil es wichtig ist für die Leute hier") }
+        val text = StudyMediaText.fromCues(cues)
+        assertFalse(ResourceVetter.vet(text).accepted)
+    }
+
+    @Test fun listeningDaysFavourTheTranscriptOverTheSameArticle() {
+        val article = att("a", prepText)
+        val video = att("v", prepText).copy(media = StudyMediaKind.VIDEO)
+        val listen = LearnerTextSignals(preferListening = true)
+        assertTrue(ResourceRoiRanker.rankOne(video, emptyMap(), listen).score > ResourceRoiRanker.rankOne(article, emptyMap(), listen).score)
+        val plain = LearnerTextSignals()
+        assertEquals(ResourceRoiRanker.rankOne(video, emptyMap(), plain).score, ResourceRoiRanker.rankOne(article, emptyMap(), plain).score, 1e-9)
+        assertTrue(ResourceRoiRanker.rankOne(video, emptyMap(), listen).whyDe.contains("Hören"))
+    }
+
+    @Test fun nextWalksThePoolInRankOrderSkippingSeen() {
+        LiveTextPool.updateRanked(listOf(att("conn", connectorText), att("prep", prepText)), mapOf("x" to 1),
+            LearnerTextSignals(errorCategoryCounts = mapOf(MistakeCategory.CASE_ENDING to 6)))
+        assertEquals("conn", LiveTextPool.next("prep")!!.id)
+        assertEquals("prep", LiveTextPool.next("conn")!!.id)
+        assertNull(LiveTextPool.next("prep", seenIds = setOf("conn")))
+        LiveTextPool.addMediaTexts(listOf(att("m1", "x"), att("m2", "y")))
+        LiveTextPool.addMediaTexts(listOf(att("m1", "z")))
+        assertEquals(listOf("m2", "m1"), LiveTextPool.mediaSnapshot().map { it.id })
+        assertEquals("z", LiveTextPool.mediaSnapshot().last().text)
     }
 }

@@ -329,8 +329,23 @@ data class RealTextAttachment(
     val text: String,
     val band: TextLevelEstimator.Band? = null,
     /** Why the ranker chose this text for the learner (real counts only, see [ResourceRoiRanker]); null when not ranked. */
-    val whyDe: String? = null
+    val whyDe: String? = null,
+    /** What the text is: an article body, or the transcript of a video / podcast that plays in the app. */
+    val media: StudyMediaKind = StudyMediaKind.ARTICLE,
+    /** YouTube video id when [media] is VIDEO from a channel (official embed player in the app). */
+    val youTubeId: String? = null,
+    /** Direct publisher audio/video file for in-app playback when known. */
+    val mediaUrl: String? = null,
+    /** Provenance notice of a transcript (publisher captions, automatic captions); shown next to the source credit. */
+    val noticeDe: String? = null
 )
+
+/** Medium of a [RealTextAttachment]; transcripts of VIDEO and PODCAST go through the same vet/rank/extract path as articles. */
+enum class StudyMediaKind(val headerDe: String) {
+    ARTICLE("TEXT DES TAGES"),
+    VIDEO("VIDEO DES TAGES"),
+    PODCAST("PODCAST DES TAGES")
+}
 
 /** A publisher video file (permitted direct media only) offered next to a listening beat; credit is always shown. */
 data class RealVideoAttachment(

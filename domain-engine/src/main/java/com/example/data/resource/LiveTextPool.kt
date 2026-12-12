@@ -25,12 +25,41 @@ object LiveTextPool {
 
     /** With learner signals the day's text is chosen among this many highest-ROI texts (variety without diluting ROI). */
     const val ROI_TOP = 3
+    const val MAX_MEDIA_TEXTS = 24
 
     @Volatile
     private var items: List<RealTextAttachment> = emptyList()
 
     @Volatile
     private var rankedByRoi: Boolean = false
+
+    /** Transcripts of videos and podcasts fetched this run (12 Dec 2026); the warm-up adds them to the candidates. */
+    @Volatile
+    private var mediaTexts: List<RealTextAttachment> = emptyList()
+
+    /** Adds or replaces (by id) transcript texts; keeps at most [MAX_MEDIA_TEXTS], newest last. */
+    fun addMediaTexts(texts: List<RealTextAttachment>) {
+        if (texts.isEmpty()) return
+        val ids = texts.map { it.id }.toSet()
+        mediaTexts = (mediaTexts.filter { it.id !in ids } + texts).takeLast(MAX_MEDIA_TEXTS)
+    }
+
+    fun mediaSnapshot(): List<RealTextAttachment> = mediaTexts.toList()
+
+    /**
+     * Continuous practice (12 Dec 2026): the text after [currentId] in the pool's order (ROI order when ranked), wrapping
+     * around, skipping [seenIds]. Null when the pool has nothing else. Lets the learner keep going with the next-best text.
+     */
+    fun next(currentId: String, seenIds: Set<String> = emptySet()): RealTextAttachment? {
+        val pool = items
+        if (pool.size < 2) return null
+        val start = pool.indexOfFirst { it.id == currentId }
+        for (k in 1 until pool.size) {
+            val c = pool[Math.floorMod(start + k, pool.size)]
+            if (c.id != currentId && c.id !in seenIds) return c
+        }
+        return null
+    }
 
     /** Last vetting outcome per candidate id (accepted or the German reason), for diagnostics and tests. */
     @Volatile
@@ -84,6 +113,7 @@ object LiveTextPool {
         items = emptyList()
         rankedByRoi = false
         lastVerdicts = emptyMap()
+        mediaTexts = emptyList()
     }
 
     /** The day's text, or null. Deterministic for a given [epochDay] and pool, so rebuilding the plan keeps the same card. */

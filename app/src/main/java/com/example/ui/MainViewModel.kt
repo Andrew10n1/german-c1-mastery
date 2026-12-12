@@ -1442,6 +1442,8 @@ class MainViewModel internal constructor(
                     }
             }
         }
+        // Resource pipeline (12 Dec 2026): captions of the pooled YouTube videos become study texts for the daily card.
+        launchGuarded(Dispatchers.IO) { harvestVideoTranscripts() }
         runCatching {
             val feeds = com.example.audio.VideoFeedLibrary.feeds
             val epochDay = Math.floorDiv(System.currentTimeMillis(), 86_400_000L).toInt()
@@ -1482,6 +1484,10 @@ class MainViewModel internal constructor(
                     band = com.example.domain.engine.TextLevelEstimator.estimate(body, ranks)?.band
                 )
             }
+            // Transcripts of videos/podcasts harvested this run go through the same vet + rank + extract path.
+            com.example.data.resource.LiveTextPool.mediaSnapshot().forEach { m ->
+                candidates += m.copy(band = com.example.domain.engine.TextLevelEstimator.estimate(m.text, ranks)?.band)
+            }
             val comfort = com.example.domain.engine.LevelCalibration.comfortBand(
                 com.example.ui.screens.LevelCalibrationStore.load(app)
             )
@@ -1494,11 +1500,47 @@ class MainViewModel internal constructor(
                     errorCategoryCounts = com.example.domain.engine.ExerciseTypeSelector.categoryCounts(records),
                     kindAccuracy = com.example.ui.screens.ExerciseKindStatsStore.accuracies(app),
                     comfort = comfort,
-                    interests = effectiveNow()
+                    interests = effectiveNow(),
+                    preferListening = com.example.domain.model.C1SkillDomain.LISTENING in
+                        com.example.domain.engine.WeeklyRhythm.focusSkillsForEpochDay(
+                            Math.floorDiv(System.currentTimeMillis(), 86_400_000L)
+                        )
                 )
             }.getOrNull()
             if (signals != null) com.example.data.resource.LiveTextPool.updateRanked(candidates, ranks, signals)
             else com.example.data.resource.LiveTextPool.update(candidates, comfort)
+        }
+    }
+
+    /**
+     * Resource pipeline (12 Dec 2026): German captions of up to [MAX_VIDEO_TRANSCRIPTS] pooled YouTube videos (the existing
+     * caption repository: uploader captions first, automatic ones labelled as such). Each transcript becomes a VIDEO study
+     * text that plays in the app's embed player; texts without enough punctuated sentences are rejected later by the vetter.
+     * A miss is normal (the endpoint often answers empty) and changes nothing.
+     */
+    private val MAX_VIDEO_TRANSCRIPTS = 4
+
+    private suspend fun harvestVideoTranscripts() {
+        runCatching {
+            val app = getApplication<Application>()
+            if (!com.example.data.resource.ConnectivityMonitor.isOnline(app)) return@runCatching
+            val known = com.example.data.resource.LiveTextPool.mediaSnapshot().map { it.id }.toSet()
+            val videos = com.example.data.resource.LiveVideoPool.snapshot()
+                .filter { it.youTubeId != null && "video:${it.id}" !in known }
+                .take(MAX_VIDEO_TRANSCRIPTS)
+            val texts = videos.mapNotNull { v ->
+                val result = com.example.data.resource.YouTubeCaptionRepository.load(v.youTubeId.orEmpty())
+                val t = (result as? com.example.youtube.YouTubeCaptionResult.Available)?.transcript ?: return@mapNotNull null
+                com.example.domain.engine.StudyMediaText.attachment(
+                    id = "video:${v.id}", title = v.title, sourceName = v.sourceName, sourceUrl = v.pageUrl,
+                    cues = t.cues, media = com.example.domain.engine.StudyMediaKind.VIDEO,
+                    noticeDe = t.kind.noticeDe, youTubeId = v.youTubeId
+                )
+            }
+            if (texts.isNotEmpty()) {
+                com.example.data.resource.LiveTextPool.addMediaTexts(texts)
+                warmLiveTextPool()
+            }
         }
     }
 

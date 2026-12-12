@@ -52,6 +52,17 @@ LiveResourcePool (RSS, already fetched)
 - Free sources only; no new hosts; the harvest uses feeds already in the app.
 - Uncalibrated or signal-free learners get the old behaviour (level fit + interests), so nothing regresses offline.
 
+## v2 (same branch): video transcripts and continuous practice
+- `RealTextAttachment.media` (ARTICLE / VIDEO / PODCAST), `youTubeId`, `mediaUrl`, `noticeDe`.
+- `harvestVideoTranscripts` (MainViewModel): German captions of up to 4 pooled YouTube videos through the existing
+  `YouTubeCaptionRepository`; `StudyMediaText.fromCues` joins cues into text without adding or fixing words. Automatic
+  captions without punctuation fail the vetter by design.
+- The card header follows the medium (TEXT / VIDEO / PODCAST DES TAGES); a video plays in the app's embed player inside
+  the card, with the caption notice beside the credit.
+- Ranker: on listening days (weekly focus) a transcript gets +0.15, stated in the why line.
+- Continuous practice: after the last exercise, "Nächste Quelle üben" moves to the next item of the ranked pool
+  (`LiveTextPool.next`), skipping what was seen in this session, for as long as the pool has items.
+
 ## Next slices
 2. **Podcast transcripts**: the live-feeds thread exposes `LiveTranscriptText.attachment(episode, transcript)`
    (branch `claude/project-thread-1iwvmy`). Once merged, transcripts go through the same vet → rank path; the
