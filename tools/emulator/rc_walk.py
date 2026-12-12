@@ -174,6 +174,8 @@ def open_tile(prefix, tile):
             xml = dump('%s_ot_%s_%d_%d' % (prefix, tile, attempt, k))
             if tap(xml, needles, exact=False, ymin=300):
                 time.sleep(6); return True
+            if k in (0, 5, 10):
+                L('open_tile %s attempt %d dump %d labels: %s' % (tile, attempt, k, ' | '.join(l[:24] for l in labels(xml))[:400]))
             if k < 10:
                 sh('adb shell input swipe 540 2050 540 450 400', 20); time.sleep(2)
     return False
