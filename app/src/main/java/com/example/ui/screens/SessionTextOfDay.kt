@@ -130,7 +130,9 @@ private fun RealTextAttachmentBody(
                     videoUrl = com.example.youtube.YouTubeEmbed.embedUrl(text.youTubeId.orEmpty()), youTubeId = text.youTubeId
                 )
             )
-        } else if (text.media != StudyMediaKind.ARTICLE && text.mediaUrl != null) {
+        } else if (text.media == StudyMediaKind.PODCAST && text.mediaUrl != null) {
+            SessionPodcastPlayer(text, onWordTapped = { word, sentence, title, url -> vm?.lookupTappedWord(word, sentence, title, url) })
+        } else if (text.media == StudyMediaKind.VIDEO && text.mediaUrl != null) {
             RealVideoAttachmentCard(
                 RealVideoAttachment(id = text.id, title = text.title, sourceName = text.sourceName, pageUrl = text.sourceUrl, videoUrl = text.mediaUrl.orEmpty())
             )
@@ -213,4 +215,41 @@ private fun RealTextAttachmentBody(
             testTag = "session_real_text_toggle"
         )
     }
+}
+
+/**
+ * In-app playback of a PODCAST study text (12 Dec 2026, resource pipeline): the app's own podcast player with the same
+ * publisher transcript the exercises came from (cue-synced, tappable words). Audio streams from the publisher.
+ */
+@Composable
+private fun SessionPodcastPlayer(text: RealTextAttachment, onWordTapped: (String, String, String, String?) -> Unit) {
+    val audio: com.example.audio.HybridC1AudioController = com.example.audio.rememberHybridC1AudioController()
+    androidx.compose.runtime.DisposableEffect(text.mediaUrl) { onDispose { audio.stop() } }
+    val episode = remember(text.id) {
+        com.example.audio.PodcastEpisodeItem(
+            feedId = "", sourceName = text.sourceName, title = text.title, audioUrl = text.mediaUrl.orEmpty(),
+            pubDate = "", durationLabel = "", summaryDe = "", sourceUrl = text.sourceUrl, transcriptUrl = text.transcriptUrl
+        )
+    }
+    val mission = remember(text.id) {
+        com.example.domain.model.MediaImmersionMission(
+            id = "studytext_" + text.id, title = text.title, sourceName = text.sourceName,
+            sourceType = "PODCAST", podcastFeedId = "", externalUrl = text.sourceUrl,
+            contextTrack = com.example.domain.model.ContextTrack.GENERAL, mappedPillar = com.example.domain.model.C1Pillar.KONJUNKTIV,
+            difficulty = "", goetheExamPartTag = "", listeningMissionDe = "",
+            keyCollocationsToCatch = emptyList(), spokenFeaturesNoteDe = "",
+            checkQuestionDe = "", checkOptions = emptyList(), correctOptionIndex = -1,
+            checkExplanationDe = "", activeReactionPromptDe = "", sampleSovereignReactionDe = ""
+        )
+    }
+    com.example.ui.components.PodcastPlayerCard(
+        mission = mission,
+        audioController = audio,
+        onWordTapped = onWordTapped,
+        modifier = Modifier.fillMaxWidth().testTag("session_real_text_podcast"),
+        showTranscript = text.transcriptUrl != null,
+        episodeOverride = episode,
+        showWorkflowControls = false,
+        scrollableContent = false
+    )
 }

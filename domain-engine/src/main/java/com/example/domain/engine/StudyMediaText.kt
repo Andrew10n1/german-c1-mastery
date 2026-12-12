@@ -75,6 +75,6 @@ object StudyMediaText {
             sourceUrl = episode.sourceUrl ?: episode.transcriptUrl,
             cues = transcript.cues, media = StudyMediaKind.PODCAST, noticeDe = transcript.noticeDe,
             mediaUrl = episode.audioUrl
-        )
+        )?.copy(transcriptUrl = episode.transcriptUrl)
     }
 }

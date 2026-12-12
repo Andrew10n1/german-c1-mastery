@@ -23,8 +23,11 @@ object LiveTextPool {
     /** Extra exercises requested so that flagged ones can be dropped without coming up short. */
     private const val FLAG_HEADROOM = 10
 
-    /** With learner signals the day's text is chosen among this many highest-ROI texts (variety without diluting ROI). */
-    const val ROI_TOP = 3
+    /**
+     * With learner signals the day's text is the single best-ranked one (owner rule 12 Dec 2026: always the most useful).
+     * Variety comes from new material every day and from [com.example.domain.engine.StudyHistory] blocking practised texts.
+     */
+    const val ROI_TOP = 1
     const val MAX_MEDIA_TEXTS = 24
 
     @Volatile
@@ -125,7 +128,7 @@ object LiveTextPool {
         val pool = items
         if (pool.isEmpty()) return null
         if (rankedByRoi) {
-            // Interests are already inside the ROI score; rotate only among the best few so the day's text keeps its value.
+            // Interests already chose the topic among near-equal fits in the ranking; take the best.
             val n = minOf(ROI_TOP, pool.size)
             return pool[Math.floorMod(epochDay, n.toLong()).toInt()]
         }

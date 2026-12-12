@@ -32,7 +32,9 @@ data class RankedText(
     /** The kind this text serves best for the learner (highest need × yield), or null when it yields nothing. */
     val focusKind: ArticleExerciseKind?,
     val minutes: Double,
-    val whyDe: String
+    val whyDe: String,
+    /** The text matches a declared interest topic; used only as a tie-breaker in [ResourceRoiRanker.rank]. */
+    val interestHit: Boolean = false
 )
 
 /**
@@ -43,8 +45,8 @@ data class RankedText(
  * practice = Σ need·min(yield, cap)/cap ÷ Σ need, in 0..1: the share of the learner's need this text can actually serve.
  * fit: same band as comfort 1.0, one band harder 0.85 (stretch), one easier 0.5, further 0.15; text band unknown 0.3;
  *   learner uncalibrated 0.5 for every text.
- * value = 0.55·practice + 0.30·fit + 0.15·interest (+ [LISTENING_BONUS] for a video/podcast transcript when the learner's
- *   plan prefers listening); score = value ÷ (1 + max(0, minutes − 8) ÷ 8), minutes = words ÷ 150 + 0.75 per exercise offered
+ * value = 0.60·practice + 0.40·fit (+ [LISTENING_BONUS] for a video/podcast transcript when the learner's plan prefers
+ *   listening, ± the per-source difficulty zone). Interests are not in the value: they only break near-ties, see [rank]; score = value ÷ (1 + max(0, minutes − 8) ÷ 8), minutes = words ÷ 150 + 0.75 per exercise offered
  *   (for media the transcript length stands in for the listening time).
  * Weights are priors (documented in docs/instinct/2026-12-12-resource-pipeline.md), not fitted to learner outcomes.
  * WORD_ORDER is not ranked: the daily card renders multiple-choice kinds only.
@@ -59,6 +61,8 @@ object ResourceRoiRanker {
     const val MINUTES_PER_EXERCISE = 0.75
     const val EXERCISES_OFFERED = 3
     const val LISTENING_BONUS = 0.15
+    /** Score distance from the best text within which a declared interest may choose the topic. */
+    const val INTEREST_BAND = 0.03
     /** Value change for a source whose learner accuracy is in the productive zone / outside it ([StudyHistory]). */
     const val SOURCE_ZONE_BONUS = 0.05
     const val SOURCE_ZONE_PENALTY = 0.10
@@ -123,12 +127,14 @@ object ResourceRoiRanker {
         val listeningHit = signals.preferListening && text.media != StudyMediaKind.ARTICLE
         val zone = sourceZone(signals.sourceAccuracy[text.sourceName])
         val zoneValue = when (zone) { SourceZone.PRODUCTIVE -> SOURCE_ZONE_BONUS; SourceZone.TOO_EASY, SourceZone.TOO_HARD -> -SOURCE_ZONE_PENALTY; null -> 0.0 }
-        val value = 0.55 * practice + 0.30 * f + 0.15 * (if (interestHit) 1.0 else 0.0) + (if (listeningHit) LISTENING_BONUS else 0.0) + zoneValue
+        // Interests are deliberately NOT part of the value (owner rule 12 Dec 2026): skills and mistakes decide the priority;
+        // interests only pick the topic among texts that already fit equally well, see [rank].
+        val value = 0.60 * practice + 0.40 * f + (if (listeningHit) LISTENING_BONUS else 0.0) + zoneValue
         val m = minutes(text.text)
         val score = value / (1.0 + maxOf(0.0, m - TARGET_MINUTES) / TARGET_MINUTES)
         val focus = RANKED_KINDS.filter { y.getValue(it) > 0 }
             .maxWithOrNull(compareBy<ArticleExerciseKind> { need.getValue(it) * minOf(y.getValue(it), YIELD_CAP) }.thenByDescending { it.ordinal })
-        return RankedText(text, score, y, focus, m, why(focus, y, need, text.band, signals.comfort, interestHit, listeningHit, zone, signals.sourceAccuracy[text.sourceName]))
+        return RankedText(text, score, y, focus, m, why(focus, y, need, text.band, signals.comfort, interestHit, listeningHit, zone, signals.sourceAccuracy[text.sourceName]), interestHit)
     }
 
     enum class SourceZone { TOO_EASY, PRODUCTIVE, TOO_HARD }
@@ -140,10 +146,18 @@ object ResourceRoiRanker {
         else -> SourceZone.PRODUCTIVE
     }
 
-    /** Ranked best first; ties keep the input order (stable sort), so callers' prior ordering still decides ties. */
+    /**
+     * Ranked best first. Priority comes from the learner's evidence only (score). Interests act as a topic tie-breaker:
+     * among the texts whose score is within [INTEREST_BAND] of the best, those matching a declared interest come first;
+     * everything else keeps score order. So an interesting but less useful text can never displace a clearly better fit.
+     * Ties keep the input order (stable sort).
+     */
     fun rank(texts: List<RealTextAttachment>, ranks: Map<String, Int>, signals: LearnerTextSignals): List<RankedText> {
         val n = need(signals)
-        return texts.map { rankOne(it, ranks, signals, n) }.sortedByDescending { it.score }
+        val byScore = texts.map { rankOne(it, ranks, signals, n) }.sortedByDescending { it.score }
+        val best = byScore.firstOrNull()?.score ?: return emptyList()
+        val (top, rest) = byScore.partition { it.score >= best - INTEREST_BAND }
+        return top.sortedByDescending { it.interestHit } + rest
     }
 
     private fun why(
@@ -175,7 +189,7 @@ object ResourceRoiRanker {
                 else -> "Niveau (Schätzung) ${band.labelDe}."
             }
         }
-        if (interestHit) parts += "Passt zu einem deiner Themen."
+        if (interestHit) parts += "Thema aus deinen Interessen (bei gleich gutem Übungswert)."
         if (listeningHit) parts += "Heute zählt Hören: erst ansehen oder anhören, dann üben."
         if (zone == SourceZone.PRODUCTIVE && sourceAcc != null) {
             parts += "Bei dieser Quelle lagst du bisher bei ${(sourceAcc * 100).toInt()} % richtig: gute Herausforderung."

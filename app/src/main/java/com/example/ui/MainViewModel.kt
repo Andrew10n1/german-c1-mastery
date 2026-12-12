@@ -1506,8 +1506,14 @@ class MainViewModel internal constructor(
                     kindAccuracy = com.example.ui.screens.ExerciseKindStatsStore.accuracies(app),
                     comfort = comfort,
                     interests = effectiveNow(),
+                    // Listening counts when the week's rhythm says so OR when the adaptive planner's own primary or
+                    // secondary skill today is listening (it is chosen from weakness and recent-performance evidence).
                     preferListening = com.example.domain.model.C1SkillDomain.LISTENING in
-                        com.example.domain.engine.WeeklyRhythm.focusSkillsForEpochDay(today),
+                        com.example.domain.engine.WeeklyRhythm.focusSkillsForEpochDay(today) ||
+                        controlState.value?.sessionPlan?.let {
+                            it.primarySkill == com.example.domain.model.C1SkillDomain.LISTENING ||
+                                it.secondarySkill == com.example.domain.model.C1SkillDomain.LISTENING
+                        } == true,
                     blockedFingerprints = com.example.domain.engine.StudyHistory.blocked(history, today),
                     sourceAccuracy = com.example.domain.engine.StudyHistory.sourceAccuracy(history)
                 )
@@ -1524,6 +1530,36 @@ class MainViewModel internal constructor(
      * A miss is normal (the endpoint often answers empty) and changes nothing.
      */
     private val MAX_VIDEO_TRANSCRIPTS = 4
+    private val MAX_PODCAST_TRANSCRIPTS = 4
+
+    /**
+     * Resource pipeline (12 Dec 2026): publisher transcripts of the newest episodes of the live feeds that carry
+     * `<podcast:transcript>` (feed_registry.json, transcriptInFeed = true). One episode per feed per run, newest first;
+     * the transcript becomes a PODCAST study text that plays in the app's podcast player on the daily card. Local KI
+     * transcripts are never used (see [com.example.domain.engine.StudyMediaText.podcastAttachment]).
+     */
+    private suspend fun harvestPodcastTranscripts() {
+        runCatching {
+            val app = getApplication<Application>()
+            if (!com.example.data.resource.ConnectivityMonitor.isOnline(app)) return@runCatching
+            val feeds = com.example.audio.LiveFeedRegistryLoader.load(app).getOrNull()?.feeds.orEmpty()
+                .filter { it.transcriptInFeed == true }
+            val known = com.example.data.resource.LiveTextPool.mediaSnapshot().map { it.id }.toSet()
+            val texts = mutableListOf<com.example.domain.engine.RealTextAttachment>()
+            for (feed in feeds) {
+                if (texts.size >= MAX_PODCAST_TRANSCRIPTS) break
+                val episodes = com.example.audio.PodcastRssClient.fetchFeed(app, feed.toFeedSpec()).getOrNull().orEmpty()
+                val episode = episodes.firstOrNull { it.transcriptUrl != null } ?: continue
+                val transcript = com.example.audio.PodcastTranscriptRepository.load(episode).getOrNull() ?: continue
+                val att = com.example.domain.engine.StudyMediaText.podcastAttachment(episode, transcript) ?: continue
+                if (att.id !in known) texts += att
+            }
+            if (texts.isNotEmpty()) {
+                com.example.data.resource.LiveTextPool.addMediaTexts(texts)
+                warmLiveTextPool()
+            }
+        }
+    }
 
     private suspend fun harvestVideoTranscripts() {
         runCatching {
@@ -1594,6 +1630,7 @@ class MainViewModel internal constructor(
                     // Resource pipeline (12 Dec 2026): fetch a few fresh article bodies in the background, then re-rank the
                     // Text des Tages pool. Runs on its own job so preparing today's lesson below never waits on it.
                     launchGuarded(Dispatchers.IO) { harvestFreshTexts() }
+                    launchGuarded(Dispatchers.IO) { harvestPodcastTranscripts() }
                 }
         }
         val state = withTimeoutOrNull(30_000L) { controlState.filterNotNull().first() }

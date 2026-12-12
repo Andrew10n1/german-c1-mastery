@@ -337,7 +337,9 @@ data class RealTextAttachment(
     /** Direct publisher audio/video file for in-app playback when known. */
     val mediaUrl: String? = null,
     /** Provenance notice of a transcript (publisher captions, automatic captions); shown next to the source credit. */
-    val noticeDe: String? = null
+    val noticeDe: String? = null,
+    /** Publisher transcript URL of a PODCAST, so the in-app player can show the same transcript while playing. */
+    val transcriptUrl: String? = null
 )
 
 /** Medium of a [RealTextAttachment]; transcripts of VIDEO and PODCAST go through the same vet/rank/extract path as articles. */

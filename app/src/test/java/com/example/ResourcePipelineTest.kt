@@ -310,4 +310,21 @@ class ResourcePipelineTest {
         LiveTextPool.updateRanked(listOf(att("prep", prepText)), ranks, LearnerTextSignals(blockedFingerprints = blocked))
         assertEquals(listOf("prep"), LiveTextPool.snapshot().map { it.id })
     }
+
+    // ---- Interests only choose the topic ------------------------------------------------------------------------
+
+    @Test fun interestsNeverOverrideWeaknessFitButBreakNearTies() {
+        val caseLearner = LearnerTextSignals(errorCategoryCounts = mapOf(MistakeCategory.CASE_ENDING to 6), interests = setOf("Sport"))
+        val sportConn = att("conn", connectorText).copy(title = "Fußball: Bundesliga")
+        val prep = att("prep", prepText)
+        assertEquals("weakness fit wins over interest", "prep", ResourceRoiRanker.rank(listOf(sportConn, prep), emptyMap(), caseLearner).first().text.id)
+
+        val plain = att("a", prepText)
+        val sport = att("b", prepText).copy(title = "Fußball: Bundesliga")
+        val noInterest = LearnerTextSignals(errorCategoryCounts = mapOf(MistakeCategory.CASE_ENDING to 6))
+        assertEquals("a", ResourceRoiRanker.rank(listOf(plain, sport), emptyMap(), noInterest).first().text.id)
+        val ranked = ResourceRoiRanker.rank(listOf(plain, sport), emptyMap(), caseLearner)
+        assertEquals("equal fit: interest picks the topic", "b", ranked.first().text.id)
+        assertTrue(ranked.first().whyDe.contains("Interessen"))
+    }
 }

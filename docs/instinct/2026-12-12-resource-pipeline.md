@@ -82,6 +82,16 @@ LiveResourcePool (RSS, already fetched)
 - Together with the journal/kind accuracy/level signals, which already change with every answer, each day's pick
   follows the learner's progress without any manual step.
 
+## v5: podcasts wired, interests only as tie-breaker, always the best pick
+- Owner rule (12 Dec): priority = skills and mistakes. Interests left the score; they only reorder texts within 0.03 of
+  the best score (`ResourceRoiRanker.INTEREST_BAND`). value = 0.60·practice + 0.40·fit (+ listening bonus, ± source zone).
+- The day's text is the single best-ranked one (`LiveTextPool.ROI_TOP = 1`); variety comes from daily new material and
+  the 45-day no-repeat memory.
+- Listening preference also follows the adaptive planner: primary or secondary skill LISTENING in today's blueprint.
+- Podcasts: `harvestPodcastTranscripts` takes the newest episode with a publisher transcript of each live feed with
+  `transcriptInFeed = true` (feed_registry.json), max 4 per run; the card plays it in the app's `PodcastPlayerCard` with the
+  same transcript, tappable words go to the normal word lookup.
+
 ## Next slices
 2. **Podcast transcripts**: the live-feeds thread exposes `LiveTranscriptText.attachment(episode, transcript)`
    (branch `claude/project-thread-1iwvmy`). Once merged, transcripts go through the same vet → rank path; the
