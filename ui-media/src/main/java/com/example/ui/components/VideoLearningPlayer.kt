@@ -860,28 +860,24 @@ private fun VideoPosterFrame(
             modifier = Modifier.align(Alignment.BottomStart).padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
+            // Premium redesign (12 Dec 2026): on a 16:9 frame the old 30sp / 3-line title and two label lines rose into
+            // the centred play button. Two lines at 22sp and one label line keep the bottom block under the control.
             Text(
                 text = title,
-                style = daylightSerif(30.sp),
+                style = daylightSerif(22.sp),
                 color = DaylightColors.Ivory,
-                maxLines = 3,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.testTag("video_poster_title")
             )
-            Spacer(Modifier.height(6.dp))
-            Text(
-                "THEMENBILD",
-                style = DaylightLabel,
-                color = DaylightColors.Cream
-            )
             val creditLine = credit ?: hero?.credit
-            if (!creditLine.isNullOrBlank()) {
-                Text(
-                    creditLine,
-                    style = DaylightLabel,
-                    color = DaylightColors.Ivory.copy(alpha = 0.78f)
-                )
-            }
+            Text(
+                if (creditLine.isNullOrBlank()) "THEMENBILD" else "THEMENBILD · $creditLine",
+                style = DaylightLabel,
+                color = DaylightColors.Ivory.copy(alpha = 0.78f),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
         }
     }
 }

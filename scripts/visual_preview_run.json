@@ -1,6 +1,6 @@
 {
-  "run": 41,
+  "run": 42,
   "tests": [
-    "com.example.ui.screens.OnboardingPreviewShotTest"
+    "com.example.ui.screens.VideoNativeFramePhoneTest"
   ]
 }
