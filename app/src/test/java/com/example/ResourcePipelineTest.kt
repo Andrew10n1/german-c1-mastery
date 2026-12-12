@@ -1,5 +1,7 @@
 package com.example
 
+import com.example.audio.PodcastEpisodeItem
+import com.example.audio.PublishedTranscript
 import com.example.audio.PublishedTranscriptCue
 import com.example.data.resource.GermanLearningResource
 import com.example.data.resource.GermanResourceFormat
@@ -249,5 +251,18 @@ class ResourcePipelineTest {
         LiveTextPool.addMediaTexts(listOf(att("m1", "z")))
         assertEquals(listOf("m2", "m1"), LiveTextPool.mediaSnapshot().map { it.id })
         assertEquals("z", LiveTextPool.mediaSnapshot().last().text)
+    }
+
+    @Test fun podcastTranscriptOnlyFromTheEpisodesOwnFeedAndNeverLocalKi() {
+        val ep = PodcastEpisodeItem("f", "Sender", "Folge 1", "https://example.org/a.mp3", "", "", "", "https://example.org/ep", "https://example.org/t.vtt")
+        val cues = connectorText.split("\n").map { PublishedTranscriptCue(it) }
+        val ok = StudyMediaText.podcastAttachment(ep, PublishedTranscript("https://example.org/t.vtt", cues))
+        assertNotNull(ok)
+        assertEquals(StudyMediaKind.PODCAST, ok!!.media)
+        assertEquals("https://example.org/a.mp3", ok.mediaUrl)
+        assertNotNull(ok.noticeDe)
+        assertNull(StudyMediaText.podcastAttachment(ep, PublishedTranscript("https://other.org/t.vtt", cues)))
+        assertNull(StudyMediaText.podcastAttachment(ep, PublishedTranscript("https://example.org/t.vtt", cues, provenance = "AI_GENERATED")))
+        assertNull(StudyMediaText.podcastAttachment(ep.copy(transcriptUrl = null), PublishedTranscript("https://example.org/t.vtt", cues)))
     }
 }

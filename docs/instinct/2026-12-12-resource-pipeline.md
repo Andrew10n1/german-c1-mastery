@@ -63,6 +63,15 @@ LiveResourcePool (RSS, already fetched)
 - Continuous practice: after the last exercise, "Nächste Quelle üben" moves to the next item of the ranked pool
   (`LiveTextPool.next`), skipping what was seen in this session, for as long as the pool has items.
 
+## v3: background harvest and podcast converter
+- Merged v1+v2 to main at 48899840 (full CI run 48971454062, RC smoke run 48971455920, rollback branch
+  `rollback-pre-resource-pipeline` = 10e7afed).
+- `ResourceHarvestWorker`: every 12 h on unmetered network with battery not low, reads the article feeds and caches up
+  to 8 new article bodies, so the pool is fresh even when the app is opened offline.
+- `StudyMediaText.podcastAttachment`: publisher transcript of a feed episode as a PODCAST study text (episode audio as
+  `mediaUrl`), same acceptance rule as the live-feeds `LiveTranscriptText` (own RSS transcript only, never local KI).
+  Wiring waits for the live-feeds registry on main.
+
 ## Next slices
 2. **Podcast transcripts**: the live-feeds thread exposes `LiveTranscriptText.attachment(episode, transcript)`
    (branch `claude/project-thread-1iwvmy`). Once merged, transcripts go through the same vet → rank path; the

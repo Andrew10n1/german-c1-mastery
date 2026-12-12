@@ -800,6 +800,7 @@ class MainViewModel internal constructor(
             com.example.work.WhisperPrefetchWorker.enqueue(getApplication())
             com.example.work.FsrsPersonalizationWorker.enqueue(getApplication())
             com.example.work.AutoBackupWorker.enqueue(getApplication())
+            com.example.work.ResourceHarvestWorker.enqueue(getApplication())
         } catch (_: Exception) {
             // WorkManager may be uninitialized in some test harnesses
         }
