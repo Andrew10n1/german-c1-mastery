@@ -84,7 +84,9 @@ data class PlannerInput(
     val dueSrsCount: Int = 0,
     val interestScores: Map<String, Float> = emptyMap(),
     /** Primary-skill score weights; defaults to the §7.11 design values, replaced by [PlannerWeightTuner] output. */
-    val weights: PlannerWeights = PlannerWeights.DEFAULT
+    val weights: PlannerWeights = PlannerWeights.DEFAULT,
+    /** Stated focus skills still below target ([LearnerFocus.active]); with a focus primary the fluency budget applies. */
+    val fluencyFocus: Set<C1SkillDomain> = emptySet()
 ) {
     init {
         require(targetMinutes == null || targetMinutes in 1..60) {
@@ -112,7 +114,7 @@ data class DailySessionBlueprint(
 }
 
 /** Which piece of existing planner evidence a [PlanReason] reports. */
-enum class PlanReasonKind { WEAKNESS, RECENT_PERFORMANCE, DUE_REVIEWS, WEEKLY_RHYTHM, PHASE_BUDGET, HOERBUCH }
+enum class PlanReasonKind { WEAKNESS, RECENT_PERFORMANCE, DUE_REVIEWS, WEEKLY_RHYTHM, PHASE_BUDGET, HOERBUCH, LEARNER_FOCUS }
 
 /**
  * One reason for today's plan. [textDe] is a templated German sentence filled only with numbers the
@@ -411,6 +413,44 @@ object DailySessionPlanner {
     private fun Map<SessionPhase, Int>.getValueOrDefault(phase: SessionPhase): Int = this[phase] ?: 0
 
     /**
+     * Fluency focus (12 Dec 2026, [LearnerFocus]): about 80 % Hören + Produzieren, every other phase keeps at least one
+     * minute and Behalten keeps its share so due reviews do not decay. Same scaling as [phaseBudgets].
+     */
+    val FLUENCY_BUDGET: Map<SessionPhase, Int> = mapOf(
+        SessionPhase.DISCOVER to 1, SessionPhase.INPUT to 1, SessionPhase.LANGUAGE to 2,
+        SessionPhase.LISTEN to 13, SessionPhase.PRODUCE to 15, SessionPhase.REFINE to 1, SessionPhase.RETAIN to 2
+    )
+
+    fun fluencyBudgets(targetMinutes: Int): Map<SessionPhase, Int> {
+        require(targetMinutes in 1..60) { "Target session duration must be between 1 and 60 minutes." }
+        val source = FLUENCY_BUDGET
+        val sourceTotal = source.values.sum()
+        val minimumPerPhase = if (targetMinutes >= SessionPhase.LOOP.size) 1 else 0
+        val distributable = targetMinutes - minimumPerPhase * SessionPhase.LOOP.size
+        // The minute floors already cover the small phases, so only Hören/Produzieren/Behalten/Sprachgefühl share the rest.
+        val exact = SessionPhase.LOOP.associateWith { phase ->
+            (source.getValueOrDefault(phase) - minimumPerPhase).coerceAtLeast(0).toDouble() * distributable /
+                (sourceTotal - minimumPerPhase * SessionPhase.LOOP.size).coerceAtLeast(1)
+        }
+        val scaled = exact.mapValues { (_, v) -> kotlin.math.floor(v).toInt() + minimumPerPhase }.toMutableMap()
+        var remaining = targetMinutes - scaled.values.sum()
+        val order = SessionPhase.LOOP.sortedByDescending { exact.getValue(it) - kotlin.math.floor(exact.getValue(it)) }
+        var i = 0
+        while (remaining > 0) { val ph = order[i % order.size]; scaled[ph] = scaled.getValue(ph) + 1; remaining--; i++ }
+        return scaled
+    }
+
+    private fun fluencyReason(budgets: Map<SessionPhase, Int>, primary: C1SkillDomain): PlanReason {
+        val focus = (budgets[SessionPhase.LISTEN] ?: 0) + (budgets[SessionPhase.PRODUCE] ?: 0)
+        val total = budgets.values.sum().coerceAtLeast(1)
+        return PlanReason(
+            PlanReasonKind.LEARNER_FOCUS, null, primary,
+            "Dein Schwerpunkt: flüssig sprechen und schnelles Alltagsdeutsch verstehen. $focus von $total Min gehen an Hören und Sprechen, bis deine Messwerte dort das Ziel erreichen.",
+            listOf(focus, total)
+        )
+    }
+
+    /**
      * Assemble the blueprint. `anchorId`/`anchorType` tie reading, listening and vocabulary
      * to one authentic topic so the session is one connected experience (§7.13).
      */
@@ -428,7 +468,9 @@ object DailySessionPlanner {
         // Adaptive need overrides the weekly rhythm; otherwise keep the planned profile.
         val profile = if (input.weaknessScores.isNotEmpty()) profileForSkill(primary, input.weeklyProfile)
         else input.weeklyProfile
-        val budgets = phaseBudgets(profile, input.duration, input.targetMinutes ?: input.duration.minutes)
+        val fluency = primary in input.fluencyFocus
+        val budgets = if (fluency) fluencyBudgets(input.targetMinutes ?: input.duration.minutes)
+        else phaseBudgets(profile, input.duration, input.targetMinutes ?: input.duration.minutes)
         val hasAuthenticAnchor = anchorType != "UnanchoredSession" && anchorId.isNotBlank()
         val phases = SessionPhase.LOOP.map { phase ->
             SessionPhasePlan(
@@ -448,7 +490,8 @@ object DailySessionPlanner {
             secondarySkill = secondary,
             phases = phases,
             reviewItemIds = reviewItemIds,
-            reasons = explain(input, primary, profile, budgets),
+            reasons = (if (fluency) listOf(fluencyReason(budgets, primary)) else emptyList()) +
+                explain(input, primary, profile, budgets),
             objectiveDe = if (hasAuthenticAnchor) {
                 "Verstehe „$topic“ aus einer authentischen Quelle und verwende die neuen Ausdrücke aktiv."
             } else {

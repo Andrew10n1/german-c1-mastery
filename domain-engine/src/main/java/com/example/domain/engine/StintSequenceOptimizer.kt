@@ -89,6 +89,8 @@ object StintSequenceOptimizer {
         authenticLessonBeats: List<DailySessionBeat> = emptyList(),
         speakingPrompts: List<C1SpeakingPromptSpec> = emptyList(),
         skillGapBonuses: Map<C1SkillDomain, Float> = emptyMap(),
+        // 12 Dec 2026: stated focus skills still below target (LearnerFocus); they get the fluency phase budget.
+        fluencyFocus: Set<C1SkillDomain> = emptySet(),
         // 12 Dec 2026: grammar patterns due in the pattern FSRS queue; their real cloze lead the default probe.
         dueGrammarPatternIds: Set<String> = emptySet(),
         coachAdjustments: CoachAdjustments = CoachAdjustments(),
@@ -1146,6 +1148,9 @@ object StintSequenceOptimizer {
                 "Du wirkst müde → Hören und Podcast zuerst, Schwierigkeit gesenkt"
             translationRiskDetected ->
                 "Du übersetzt noch im Kopf → spontane Antworten in unter 7 Sekunden"
+            // 12 Dec 2026: a stated-focus lead is named as such, not as a measured weakness.
+            topBeat != null && topBeat.primarySkill() in fluencyFocus ->
+                "Dein Schwerpunkt: ${topBeat.primarySkill().labelDe} (flüssig sprechen, schnelles Alltagsdeutsch) steht am Anfang"
             topBeat != null && (skillGapBonuses[topBeat.primarySkill()] ?: 0f) >= 2.4f ->
                 "Skill-Lücke: ${topBeat.primarySkill().labelDe} ist aktuell dein schwächster Bereich → steht am Anfang · " +
                     if (isAutoRotateTrack) "Auto-Rotation (${selectedTrack.shortLabel})"
@@ -1172,6 +1177,7 @@ object StintSequenceOptimizer {
             weekdayFocusSkills = weekdayFocusSkills,
             declaredInterestTopics = declaredInterestTopics,
             skillGapBonuses = skillGapBonuses,
+            fluencyFocus = fluencyFocus,
             readingPassages = readingPassages,
             authenticListeningMissions = authenticListeningMissions,
             stintOffset = stintOffset,
@@ -1275,6 +1281,7 @@ object StintSequenceOptimizer {
         weekdayFocusSkills: Set<C1SkillDomain>,
         declaredInterestTopics: Set<String>,
         skillGapBonuses: Map<C1SkillDomain, Float>,
+        fluencyFocus: Set<C1SkillDomain> = emptySet(),
         readingPassages: List<C1ReadingPassage>,
         authenticListeningMissions: List<AuthenticListeningMission>,
         stintOffset: Int,
@@ -1369,7 +1376,8 @@ object StintSequenceOptimizer {
             dueSrsRatio = dueRatio,
             dueSrsCount = orderedSrs.count { it.isDue },
             interestScores = DailySessionPlanner.interestScoresFor(declaredInterestTopics),
-            weights = plannerWeights
+            weights = plannerWeights,
+            fluencyFocus = fluencyFocus
         )
         // Closed loop (10 Dec 2026): log what this plan scored so the tuner can later join it with the learner's outcomes.
         try { planObserver?.invoke(System.currentTimeMillis(), DailySessionPlanner.skillFeatures(input)) } catch (_: Exception) {}

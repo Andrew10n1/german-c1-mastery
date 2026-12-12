@@ -1076,6 +1076,8 @@ class DiagnosticController(
             .toSet()
 
         val completedDiscussionTopicIds = loadCompletedDiscussionTopicIds()
+        val focusAbilities = AdaptiveRemediationPlanner.abilities(learningObservations, now)
+        val fluencyFocus = LearnerFocus.active(focusAbilities)
         val stintPlan = StintSequenceOptimizer.buildOptimalStint(
             dailyGoalMinutes = config.dailyGoalMinutes,
             calibrated = config.diagnosticCalibrated,
@@ -1122,7 +1124,12 @@ class DiagnosticController(
             ),
             realText = com.example.data.resource.LiveTextPool.attachmentFor(todayEpochDay, declaredInterestTopics),
             dueGrammarPatternIds = try { srsSchedulingConfigProvider().dueGrammarPatternIds() } catch (_: Exception) { emptySet() },
-            skillGapBonuses = SkillGapPlanner.bonuses(skillEvidence, now, AdaptiveRemediationPlanner.abilities(learningObservations, now)),
+            // 12 Dec 2026: the learner's stated focus (speaking + fast informal listening) leads until measured at target.
+            skillGapBonuses = LearnerFocus.merge(
+                SkillGapPlanner.bonuses(skillEvidence, now, focusAbilities),
+                LearnerFocus.bonuses(fluencyFocus, todayEpochDay)
+            ),
+            fluencyFocus = fluencyFocus,
             authenticLessonBeats = projectAuthenticLesson(
                 authenticLessons.firstOrNull { it.epochDay == todayEpochDay }, authenticLessonStages,
                 snapshots.filter { it.mastery < 72f }.map { it.pillar }.toSet(), todayEpochDay,
