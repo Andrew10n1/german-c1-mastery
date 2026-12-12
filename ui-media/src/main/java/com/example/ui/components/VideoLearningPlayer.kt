@@ -1026,7 +1026,8 @@ fun VideoOverlayControls(
         ) {
             if (state.isBuffering) {
                 CircularProgressIndicator(
-                    modifier = Modifier.size(88.dp),
+                    modifier = Modifier.size(84.dp),
+                    strokeWidth = 3.dp,
                     color = com.example.ui.ds.PaletteB.AccentVioletLight
                 )
             } else if (!state.isPlaying) {
@@ -1273,8 +1274,11 @@ private fun ActiveCaption(
             // 28 Nov 2026 (worker A): the old `#101214` was a stale spec-era
             // canvas hex; the caption background is the canvasBg token at
             // 0.8 alpha (near-black either way; the text is textPrimary).
-            .background(palette.canvasBg.copy(alpha = 0.8f))
-            .padding(DsSpace.md)
+            .padding(horizontal = DsSpace.md)
+            .clip(RoundedCornerShape(16.dp))
+            .background(com.example.ui.ds.PaletteB.AccentViolet.copy(alpha = 0.14f))
+            .border(BorderStroke(1.dp, com.example.ui.ds.PaletteB.AccentVioletLight.copy(alpha = 0.26f)), RoundedCornerShape(16.dp))
+            .padding(horizontal = 14.dp, vertical = 12.dp)
             .testTag("video_active_caption")
     ) {
         TappableGermanText(text = cue.text, onWordTapped = onWordTapped, color = palette.textPrimary)
