@@ -1497,15 +1497,19 @@ class MainViewModel internal constructor(
             // the level-fit order, exactly as before.
             val signals = runCatching {
                 val records = com.example.data.settings.ErrorJournalStore.load(app.errorJournalDataStore)
+                val history = com.example.ui.screens.StudyHistoryStore.load(app)
+                val today = System.currentTimeMillis().let { now ->
+                    Math.floorDiv(now + java.util.TimeZone.getDefault().getOffset(now), 86_400_000L)
+                }
                 com.example.domain.engine.LearnerTextSignals(
                     errorCategoryCounts = com.example.domain.engine.ExerciseTypeSelector.categoryCounts(records),
                     kindAccuracy = com.example.ui.screens.ExerciseKindStatsStore.accuracies(app),
                     comfort = comfort,
                     interests = effectiveNow(),
                     preferListening = com.example.domain.model.C1SkillDomain.LISTENING in
-                        com.example.domain.engine.WeeklyRhythm.focusSkillsForEpochDay(
-                            Math.floorDiv(System.currentTimeMillis(), 86_400_000L)
-                        )
+                        com.example.domain.engine.WeeklyRhythm.focusSkillsForEpochDay(today),
+                    blockedFingerprints = com.example.domain.engine.StudyHistory.blocked(history, today),
+                    sourceAccuracy = com.example.domain.engine.StudyHistory.sourceAccuracy(history)
                 )
             }.getOrNull()
             if (signals != null) com.example.data.resource.LiveTextPool.updateRanked(candidates, ranks, signals)

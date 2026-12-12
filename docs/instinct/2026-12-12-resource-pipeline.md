@@ -72,6 +72,16 @@ LiveResourcePool (RSS, already fetched)
   `mediaUrl`), same acceptance rule as the live-feeds `LiveTranscriptText` (own RSS transcript only, never local KI).
   Wiring waits for the live-feeds registry on main.
 
+## v4: memory across days
+- `StudyHistory` (pure) + `StudyHistoryStore` (own prefs file): per content fingerprint the source, medium, last day and
+  right/wrong counts, written on every answer in the daily card.
+- No repeats: a text practised within 45 days is not offered again (by content, so a re-fetch or a second feed with
+  the same story counts as seen). If nothing unseen is left, the gate is ignored rather than leaving the day empty.
+- Productive difficulty: per-source accuracy over 10+ answers. Above 90 % (too easy) or below 50 % (too hard) costs
+  0.10 value; 50 to 90 % earns 0.05 and the why line says so with the real percentage.
+- Together with the journal/kind accuracy/level signals, which already change with every answer, each day's pick
+  follows the learner's progress without any manual step.
+
 ## Next slices
 2. **Podcast transcripts**: the live-feeds thread exposes `LiveTranscriptText.attachment(episode, transcript)`
    (branch `claude/project-thread-1iwvmy`). Once merged, transcripts go through the same vet → rank path; the

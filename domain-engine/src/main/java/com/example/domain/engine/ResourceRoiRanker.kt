@@ -16,7 +16,11 @@ data class LearnerTextSignals(
     val comfort: TextLevelEstimator.Band? = null,
     val interests: Set<String> = emptySet(),
     /** True when today's plan trains listening (weekly focus or a listening weakness): transcripts of videos/podcasts gain. */
-    val preferListening: Boolean = false
+    val preferListening: Boolean = false,
+    /** Content fingerprints practised recently ([StudyHistory.blocked]); never offered again within the block window. */
+    val blockedFingerprints: Set<String> = emptySet(),
+    /** Learner accuracy per source over enough answers ([StudyHistory.sourceAccuracy]); steers toward productive difficulty. */
+    val sourceAccuracy: Map<String, Double> = emptyMap()
 )
 
 /** One ranked text with the evidence behind its place. [whyDe] contains only counts the ranker really used. */
@@ -55,6 +59,9 @@ object ResourceRoiRanker {
     const val MINUTES_PER_EXERCISE = 0.75
     const val EXERCISES_OFFERED = 3
     const val LISTENING_BONUS = 0.15
+    /** Value change for a source whose learner accuracy is in the productive zone / outside it ([StudyHistory]). */
+    const val SOURCE_ZONE_BONUS = 0.05
+    const val SOURCE_ZONE_PENALTY = 0.10
 
     val RANKED_KINDS: List<ArticleExerciseKind> = listOf(
         ArticleExerciseKind.GAP, ArticleExerciseKind.CONNECTOR, ArticleExerciseKind.PREPOSITION
@@ -114,12 +121,23 @@ object ResourceRoiRanker {
         val interestHit = signals.interests.isNotEmpty() &&
             InterestTopics.topicsOfText(text.title, text.sourceName, text.text).any { t -> signals.interests.any { it.equals(t, ignoreCase = true) } }
         val listeningHit = signals.preferListening && text.media != StudyMediaKind.ARTICLE
-        val value = 0.55 * practice + 0.30 * f + 0.15 * (if (interestHit) 1.0 else 0.0) + (if (listeningHit) LISTENING_BONUS else 0.0)
+        val zone = sourceZone(signals.sourceAccuracy[text.sourceName])
+        val zoneValue = when (zone) { SourceZone.PRODUCTIVE -> SOURCE_ZONE_BONUS; SourceZone.TOO_EASY, SourceZone.TOO_HARD -> -SOURCE_ZONE_PENALTY; null -> 0.0 }
+        val value = 0.55 * practice + 0.30 * f + 0.15 * (if (interestHit) 1.0 else 0.0) + (if (listeningHit) LISTENING_BONUS else 0.0) + zoneValue
         val m = minutes(text.text)
         val score = value / (1.0 + maxOf(0.0, m - TARGET_MINUTES) / TARGET_MINUTES)
         val focus = RANKED_KINDS.filter { y.getValue(it) > 0 }
             .maxWithOrNull(compareBy<ArticleExerciseKind> { need.getValue(it) * minOf(y.getValue(it), YIELD_CAP) }.thenByDescending { it.ordinal })
-        return RankedText(text, score, y, focus, m, why(focus, y, need, text.band, signals.comfort, interestHit, listeningHit))
+        return RankedText(text, score, y, focus, m, why(focus, y, need, text.band, signals.comfort, interestHit, listeningHit, zone, signals.sourceAccuracy[text.sourceName]))
+    }
+
+    enum class SourceZone { TOO_EASY, PRODUCTIVE, TOO_HARD }
+
+    fun sourceZone(accuracy: Double?): SourceZone? = when {
+        accuracy == null -> null
+        accuracy > StudyHistory.TOO_EASY -> SourceZone.TOO_EASY
+        accuracy < StudyHistory.TOO_HARD -> SourceZone.TOO_HARD
+        else -> SourceZone.PRODUCTIVE
     }
 
     /** Ranked best first; ties keep the input order (stable sort), so callers' prior ordering still decides ties. */
@@ -135,7 +153,9 @@ object ResourceRoiRanker {
         band: TextLevelEstimator.Band?,
         comfort: TextLevelEstimator.Band?,
         interestHit: Boolean,
-        listeningHit: Boolean = false
+        listeningHit: Boolean = false,
+        zone: SourceZone? = null,
+        sourceAcc: Double? = null
     ): String {
         val parts = mutableListOf<String>()
         if (focus != null) {
@@ -157,6 +177,9 @@ object ResourceRoiRanker {
         }
         if (interestHit) parts += "Passt zu einem deiner Themen."
         if (listeningHit) parts += "Heute zählt Hören: erst ansehen oder anhören, dann üben."
+        if (zone == SourceZone.PRODUCTIVE && sourceAcc != null) {
+            parts += "Bei dieser Quelle lagst du bisher bei ${(sourceAcc * 100).toInt()} % richtig: gute Herausforderung."
+        }
         return parts.joinToString(" ")
     }
 }

@@ -92,7 +92,11 @@ object LiveTextPool {
         }.distinctBy { it.id }
         val accepted = mutableSetOf<String>()
         val verdicts = LinkedHashMap<String, ResourceVetter.Verdict>()
-        val vetted = basic.filter { c ->
+        // Cross-day memory: texts practised within the block window are not offered again. If that would leave nothing,
+        // the gate is ignored for this update so the card still appears (older material beats an empty session).
+        val fresh = basic.filter { ResourceVetter.fingerprint(it.text) !in signals.blockedFingerprints }
+        val source = fresh.ifEmpty { basic }
+        val vetted = source.filter { c ->
             val v = ResourceVetter.vet(c.text, accepted)
             verdicts[c.id] = v
             if (v.accepted) accepted += v.fingerprint

@@ -185,6 +185,7 @@ private fun RealTextAttachmentBody(
                                 if (ok) correctCount++
                                 if (e.kind == ArticleExerciseKind.GAP && text.band != null && counted.add(index)) LevelCalibrationStore.record(appContext, text.band!!, ok)
                                 ExerciseKindStatsStore.record(appContext, e.kind, ok)
+                                StudyHistoryStore.recordAnswer(appContext, text, ok)
                                 if (ok) vm?.journalCorrectForm(e.answer)
                                 else vm?.journalMistake(e.mistakeCategory, MistakeSkill.READING, option, e.answer, e.sentence)
                             }

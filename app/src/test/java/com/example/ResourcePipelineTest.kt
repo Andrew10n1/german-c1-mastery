@@ -13,6 +13,7 @@ import com.example.domain.engine.RealTextAttachment
 import com.example.domain.engine.ResourceHarvestPlanner
 import com.example.domain.engine.ResourceRoiRanker
 import com.example.domain.engine.ResourceVetter
+import com.example.domain.engine.StudyHistory
 import com.example.domain.engine.StudyMediaKind
 import com.example.domain.engine.StudyMediaText
 import com.example.domain.engine.TextLevelEstimator.Band
@@ -264,5 +265,49 @@ class ResourcePipelineTest {
         assertNull(StudyMediaText.podcastAttachment(ep, PublishedTranscript("https://other.org/t.vtt", cues)))
         assertNull(StudyMediaText.podcastAttachment(ep, PublishedTranscript("https://example.org/t.vtt", cues, provenance = "AI_GENERATED")))
         assertNull(StudyMediaText.podcastAttachment(ep.copy(transcriptUrl = null), PublishedTranscript("https://example.org/t.vtt", cues)))
+    }
+
+    // ---- Cross-day study history --------------------------------------------------------------------------------
+
+    @Test fun historyRoundTripsCountsAndBlocksRepeatsForTheWindowOnly() {
+        var h = StudyHistory.recordAnswer(emptyList(), "fp1", "Quelle | A", StudyMediaKind.VIDEO, 100L, true)
+        h = StudyHistory.recordAnswer(h, "fp1", "Quelle | A", StudyMediaKind.VIDEO, 101L, false)
+        h = StudyHistory.recordAnswer(h, "fp2", "B", StudyMediaKind.ARTICLE, 90L, true)
+        val decoded = StudyHistory.decode(StudyHistory.encode(h) + "\nkaputt|x")
+        assertEquals(2, decoded.size)
+        val r1 = decoded.single { it.fingerprint == "fp1" }
+        assertEquals(2, r1.answered); assertEquals(1, r1.correct); assertEquals(101L, r1.lastShownDay)
+        assertEquals(StudyMediaKind.VIDEO, r1.media)
+        assertEquals(setOf("fp1", "fp2"), StudyHistory.blocked(decoded, 102L))
+        assertEquals(setOf("fp1"), StudyHistory.blocked(decoded, 90L + StudyHistory.REPEAT_BLOCK_DAYS))
+        assertTrue(StudyHistory.blocked(decoded, 101L + StudyHistory.REPEAT_BLOCK_DAYS).isEmpty())
+        assertTrue(StudyHistory.decode(null).isEmpty())
+    }
+
+    @Test fun sourceAccuracyNeedsEnoughAnswersAndSteersTowardProductiveDifficulty() {
+        var h = emptyList<com.example.domain.engine.StudyRecord>()
+        repeat(StudyHistory.MIN_SOURCE_ANSWERS) { i -> h = StudyHistory.recordAnswer(h, "e$i", "Leicht", StudyMediaKind.ARTICLE, 1L, true) }
+        repeat(StudyHistory.MIN_SOURCE_ANSWERS) { i -> h = StudyHistory.recordAnswer(h, "p$i", "Passend", StudyMediaKind.ARTICLE, 1L, i % 3 != 0) }
+        repeat(3) { i -> h = StudyHistory.recordAnswer(h, "n$i", "Neu", StudyMediaKind.ARTICLE, 1L, true) }
+        val acc = StudyHistory.sourceAccuracy(h)
+        assertEquals(1.0, acc.getValue("Leicht"), 1e-9)
+        assertFalse("too few answers", acc.containsKey("Neu"))
+        val signals = LearnerTextSignals(sourceAccuracy = acc)
+        val easy = ResourceRoiRanker.rankOne(att("x", prepText).copy(sourceName = "Leicht"), emptyMap(), signals)
+        val good = ResourceRoiRanker.rankOne(att("x", prepText).copy(sourceName = "Passend"), emptyMap(), signals)
+        val fresh = ResourceRoiRanker.rankOne(att("x", prepText).copy(sourceName = "Neu"), emptyMap(), signals)
+        assertTrue(good.score > fresh.score && fresh.score > easy.score)
+        assertTrue(good.whyDe, good.whyDe.contains("60 % richtig"))
+    }
+
+    @Test fun practisedTextsAreNotOfferedAgainUnlessNothingElseIsLeft() {
+        val ranks = mapOf("x" to 1)
+        val blocked = setOf(ResourceVetter.fingerprint(prepText))
+        LiveTextPool.updateRanked(listOf(att("conn", connectorText), att("prep", prepText)), ranks,
+            LearnerTextSignals(errorCategoryCounts = mapOf(MistakeCategory.CASE_ENDING to 6), blockedFingerprints = blocked))
+        assertEquals(listOf("conn"), LiveTextPool.snapshot().map { it.id })
+        LiveTextPool.clear()
+        LiveTextPool.updateRanked(listOf(att("prep", prepText)), ranks, LearnerTextSignals(blockedFingerprints = blocked))
+        assertEquals(listOf("prep"), LiveTextPool.snapshot().map { it.id })
     }
 }
