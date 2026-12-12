@@ -40,6 +40,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
@@ -454,7 +455,18 @@ internal fun VisualBeatBottomAction(
             .padding(horizontal = DsSpace.screenX, vertical = DsSpace.md)
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
-            BeatPrimary(text = "Weiter zum nächsten Schritt", onClick = onContinue, testTag = "beat_continue_btn")
+            // Premium transformation: one primary per screen. When the step has its own interaction
+            // (deck, puzzle, quiz), that interaction owns the violet primary and the step exit is glass.
+            if (beatHasPracticeInteraction(beat)) {
+                com.example.ui.ds.AppButton(
+                    "Weiter zum nächsten Schritt", onContinue, Modifier,
+                    com.example.ui.ds.AppButtonStyle.Secondary,
+                    trailingIcon = androidx.compose.material.icons.Icons.AutoMirrored.Rounded.ArrowForward,
+                    tag = "beat_continue_btn"
+                )
+            } else {
+                BeatPrimary(text = "Weiter zum nächsten Schritt", onClick = onContinue, testTag = "beat_continue_btn")
+            }
             // 6 Dec 2026 (worker 3, owner directive P0.1): the generic continue is
             // Viewed-only (P0.1a: it records no practice evidence). A passive beat
             // says so under the button; an interactive beat earns Practised/

@@ -8,6 +8,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.rounded.Lightbulb
+import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.SkipNext
@@ -315,9 +316,13 @@ fun SessionPlayerScreen(
         }
     }
 
+    // Step-complete bloom: bumps once per completed (not skipped) step.
+    var stepCelebration by remember(queue) { mutableStateOf(0) }
+
     // Advance to the next beat (idempotent completion via SessionController).
     fun advanceToNextSector() {
         stopAudio()
+        stepCelebration += 1
         val wasCompleted = session.isStintCompleted
         session.activeBeat?.let { finished ->
             session.completeBeat(finished)?.let { completed ->
@@ -601,10 +606,13 @@ fun SessionPlayerScreen(
                                         if (!reveal) {
                                             androidx.compose.animation.EnterTransition.None togetherWith androidx.compose.animation.ExitTransition.None
                                         } else {
-                                            (androidx.compose.animation.slideInHorizontally(tween(260, easing = com.example.ui.ds.SonareMotion.EaseEnter)) { it / 10 } +
-                                                androidx.compose.animation.fadeIn(tween(220, delayMillis = 60, easing = com.example.ui.ds.SonareMotion.EaseEnter))) togetherWith
-                                                (androidx.compose.animation.slideOutHorizontally(tween(160, easing = com.example.ui.ds.SonareMotion.EaseExit)) { -it / 16 } +
-                                                    androidx.compose.animation.fadeOut(tween(160, easing = com.example.ui.ds.SonareMotion.EaseExit)))
+                                            // Premium transformation: depth, not a page swipe. The finished step sinks
+                                            // back (scale 0.96, fade), the next one rises 24 dp into place.
+                                            (androidx.compose.animation.slideInVertically(tween(420, delayMillis = 120, easing = com.example.ui.ds.SonareMotion.EaseEnter)) { it / 24 } +
+                                                androidx.compose.animation.scaleIn(tween(420, delayMillis = 120, easing = com.example.ui.ds.SonareMotion.EaseEnter), initialScale = 0.985f) +
+                                                androidx.compose.animation.fadeIn(tween(320, delayMillis = 140, easing = com.example.ui.ds.SonareMotion.EaseEnter))) togetherWith
+                                                (androidx.compose.animation.scaleOut(tween(220, easing = com.example.ui.ds.SonareMotion.EaseExit), targetScale = 0.96f) +
+                                                    androidx.compose.animation.fadeOut(tween(200, easing = com.example.ui.ds.SonareMotion.EaseExit)))
                                         }
                                     },
                                     label = "beatTransition"
@@ -678,6 +686,7 @@ fun SessionPlayerScreen(
                                 }
                             }
                         }
+                        StepCompleteBloom(trigger = stepCelebration)
                         // §7.6 Pause: scrim over the (state-preserving) beat; resume returns to it.
                         if (session.paused) {
                             com.example.ui.ds.ImmersiveBackdrop(
@@ -775,5 +784,53 @@ private fun SessionControlChip(
                 maxLines = 1
             )
         }
+    }
+}
+
+
+/**
+ * Step-complete bloom (premium transformation, 12 Dec 2026): when a step is finished, a violet ring
+ * expands from the centre of the stage and a check settles inside it, then both fade (900 ms). It sits
+ * above the stage but takes no input, so the next step is usable at once. Skipped steps never bloom.
+ * Static renders and reduced motion draw nothing.
+ */
+@Composable
+private fun StepCompleteBloom(trigger: Int) {
+    val reveal = com.example.ui.ds.LocalSonareReveal.current
+    if (trigger == 0 || !reveal || com.example.ui.theme.renderAnimationsStatic) return
+    val progress = remember { androidx.compose.animation.core.Animatable(1f) }
+    LaunchedEffect(trigger) {
+        progress.snapTo(0f)
+        progress.animateTo(1f, tween(900, easing = com.example.ui.ds.SonareMotion.EaseEnter))
+    }
+    val p = progress.value
+    if (p >= 1f) return
+    val fade = if (p < 0.55f) 1f else (1f - (p - 0.55f) / 0.45f)
+    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        androidx.compose.foundation.Canvas(Modifier.size(220.dp)) {
+            val r = size.minDimension / 2f
+            drawCircle(
+                brush = androidx.compose.ui.graphics.Brush.radialGradient(
+                    listOf(com.example.ui.ds.SonareColor.Accent.copy(alpha = 0.35f * fade), androidx.compose.ui.graphics.Color.Transparent)
+                ),
+                radius = r
+            )
+            drawCircle(
+                color = com.example.ui.ds.SonareColor.AccentText.copy(alpha = 0.9f * fade),
+                radius = r * (0.30f + 0.62f * p),
+                style = androidx.compose.ui.graphics.drawscope.Stroke(width = (6f - 4f * p) * density)
+            )
+        }
+        androidx.compose.material3.Icon(
+            androidx.compose.material.icons.Icons.Rounded.Check,
+            contentDescription = null,
+            tint = com.example.ui.ds.SonareColor.TextPrimary.copy(alpha = fade),
+            modifier = Modifier
+                .size(44.dp)
+                .graphicsLayer {
+                    val sc = 0.6f + 0.4f * kotlin.math.min(1f, p * 2.2f)
+                    scaleX = sc; scaleY = sc
+                }
+        )
     }
 }

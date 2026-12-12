@@ -170,8 +170,10 @@ private fun SessionAmbientBackdrop(
         modifier = modifier
             .fillMaxSize()
             .background(com.example.ui.ds.DaylightColors.Charcoal)
-            .com_sonare_sessionWash()
-    )
+    ) {
+        // Living aurora: slow violet light in the top band; the task area below stays canvas.
+        com.example.ui.ds.SonareAurora(weightTop = 0.34f)
+    }
 }
 
 /**
@@ -355,17 +357,6 @@ private fun SessionHeader(
     }
 }
 
-
-/** Session wash: a deep-violet glow at the top edge fading into the canvas by ~40 % of the height. */
-private fun Modifier.com_sonare_sessionWash(): Modifier = this
-    .background(
-        androidx.compose.ui.graphics.Brush.verticalGradient(
-            0f to com.example.ui.ds.SonareColor.Top.copy(alpha = 0.85f),
-            0.38f to androidx.compose.ui.graphics.Color.Transparent,
-            1f to androidx.compose.ui.graphics.Color.Transparent
-        )
-    )
-    .sonareGlow(color = com.example.ui.ds.SonareColor.AccentDeep, alpha = 0.30f, centerX = 0.5f, centerY = 0f, radiusFraction = 0.75f)
 
 /** Quiet round exit: a 40 dp glass disc with a close glyph inside a 48 dp touch target. */
 @Composable

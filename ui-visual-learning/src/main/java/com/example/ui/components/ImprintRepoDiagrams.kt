@@ -338,7 +338,7 @@ private fun ClauseSnapActionRow(
                 style = com.example.ui.ds.AppButtonStyle.Primary,
                 fullWidth = false
             )
-        } else {
+        } else if (placed < total) {
             // Not a dimmed dead button: an honest count of what is still missing.
             Text(
                 "$placed von $total Teilen",
@@ -464,7 +464,7 @@ fun InteractiveClauseSnapCard(
             )
 
             ClauseSnapActionRow(
-                checkEnabled = selectedIndices.size == puzzle.tiles.size,
+                checkEnabled = selectedIndices.size == puzzle.tiles.size && !isSolved,
                 placed = selectedIndices.size,
                 total = puzzle.tiles.size,
                 onReset = {
