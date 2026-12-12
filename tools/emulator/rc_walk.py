@@ -9,6 +9,9 @@ log = open(OUT + '/rc_log.txt', 'a')
 fails, notes, passes = [], [], []
 def L(s):
     log.write(s + '\n'); log.flush()
+    # 12 Dec 2026: mirror to stdout with a clock so a walk that hits the job timeout (no verdict file,
+    # artifacts unreadable from cloud sessions) still shows in the job log where the time went.
+    print('[rc %s] %s' % (time.strftime('%H:%M:%S'), s[:300]), flush=True)
 def sh(cmd, timeout=40):
     try:
         return subprocess.run(cmd, shell=True, timeout=timeout, capture_output=True, text=True)
@@ -17,7 +20,10 @@ def sh(cmd, timeout=40):
 def shot(name):
     sh('adb exec-out screencap -p > %s/%s.png' % (OUT, name), 40)
 def dump(name):
+    t0 = time.time()
     sh('adb shell uiautomator dump /sdcard/t.xml', 40)
+    if time.time() - t0 > 8:
+        L('slow dump %s: %.1fs' % (name, time.time() - t0))
     sh('adb pull /sdcard/t.xml %s/%s.xml' % (OUT, name), 20)
     try:
         return open('%s/%s.xml' % (OUT, name), encoding='utf-8').read()
