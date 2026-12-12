@@ -1,5 +1,5 @@
 {
-  "run": 59,
+  "run": 60,
   "tests": [
     "com.example.ui.screens.SessionChromeShotTest",
     "com.example.ui.screens.BeatCardScreenshotTest",
