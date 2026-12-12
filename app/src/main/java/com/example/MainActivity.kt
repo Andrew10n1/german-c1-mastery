@@ -1604,6 +1604,17 @@ fun GermanC1AppRoot(
                     }
 
                     composable(ROUTE_DEBRIEF) {
+                        val sessionRoute = navController.previousBackStackEntry?.destination?.route
+                        val closeDebrief: () -> Unit = {
+                            if (sessionRoute == ROUTE_SESSION) {
+                                // A completed in-flow session returns to its caller, not to
+                                // a second completion screen. Debriefs opened from Coach
+                                // or elsewhere still return one destination.
+                                viewModel.advanceStintCycle()
+                                if (!navController.popBackStack(ROUTE_SESSION, inclusive = true)) popOrGoHome()
+                            } else popOrGoHome()
+                        }
+                        androidx.activity.compose.BackHandler(onBack = closeDebrief)
                         val adaptation = viewModel.postSessionAdaptation.collectAsStateWithLifecycle().value
                         val restoredDebrief = viewModel.lastCoachDebrief.collectAsStateWithLifecycle().value
                         val debrief = adaptation?.coachDebrief ?: restoredDebrief
@@ -1614,14 +1625,14 @@ fun GermanC1AppRoot(
                                 onAccept = { viewModel.recordCoachPlanResponse(true, emptyList(), null) },
                                 onAdjust = { changes -> viewModel.recordCoachPlanResponse(false, changes, null) },
                                 onDisagree = { text -> viewModel.recordCoachPlanResponse(false, emptyList(), text) },
-                                onClose = { popOrGoHome() },
+                                onClose = closeDebrief,
                                 adjustmentSummaryDe = adaptation?.coachAdjustmentSummaryDe,
                                 savedResponse = savedResponse,
                                 stepsDone = adaptation?.completedSectorsCount
                             )
                         } else {
                             // No debrief evidence yet: return home honestly.
-                            LaunchedEffect(Unit) { popOrGoHome() }
+                            LaunchedEffect(Unit) { closeDebrief() }
                         }
                     }
 
