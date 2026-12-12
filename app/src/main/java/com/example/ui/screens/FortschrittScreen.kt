@@ -831,7 +831,8 @@ private fun FortschrittHero(
         heuteWeek(calendarWeekEpochDays(todayEpoch), todayEpoch, active, streakDays, practisedToday)
     }
     val heroSize = with(androidx.compose.ui.platform.LocalDensity.current) {
-        (if (androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp < 360) 64 else 72).dp.toSp()
+        // Editorial rebuild (12 Dec 2026): the streak is the spread's giant numeral, like the mockup's "68".
+        (if (androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp < 360) 120 else 150).dp.toSp()
     }
     val numeralColor = if (fortschrittStreakIsGold(streakDays)) com.example.ui.ds.PaletteB.AchievementGold else ivory
     Column {
