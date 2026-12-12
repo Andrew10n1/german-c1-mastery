@@ -60,6 +60,7 @@ import com.example.ui.ds.daylightSerif
 import com.example.ui.ds.sonareGlowLive
 import com.example.ui.theme.guardedAnimateFloat
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.draw.clipToBounds
 
 /**
  * Heute cover, "Tageslicht" redesign (2 Dec 2026, Instinct; UNCOMPILED, not emulator-verified).
@@ -152,6 +153,7 @@ internal fun HeuteCover(
         modifier = modifier
             .bleedWidth(18.dp)
             .heightIn(min = coverHeight)
+            .clipToBounds()
             .background(com.example.ui.ds.PaletteB.BgBase)
             // Premium redesign slice 2: a soft violet aurora behind the skyline gives the cover depth.
             .sonareGlowLive(
@@ -258,6 +260,26 @@ internal fun HeuteCover(
                 scaleY = sc
                 translationX = -size.width * 0.02f * drift.value
             }
+        )
+        // Editorial rebuild (12 Dec 2026, owner reference "Mockups v2" Heute): the city of the photograph
+        // runs down the right edge as a giant vertical word, cut by the screen edge, like a magazine spine.
+        // Decorative only (no semantics); it sits under the controls and the headline.
+        Text(
+            text = "HAMBURG",
+            style = daylightHero(with(density) { (heroDp * 1.25f).toSp() }),
+            color = ivory.copy(alpha = 0.16f),
+            maxLines = 1,
+            softWrap = false,
+            modifier = Modifier
+                .align(Alignment.TopStart)
+                .offset(x = screenW.dp + heroDp * 0.45f, y = 64.dp)
+                .graphicsLayer {
+                    // Spine reading top to bottom: rotate about the top-left corner; the glyphs fall to the
+                    // left of the anchor, so roughly half their height shows inside the screen edge.
+                    rotationZ = 90f
+                    transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0f, 0f)
+                }
+                .clearAndSetSemantics { }
         )
         // Top controls (7 Dec 2026, UX slice B2): dateline left; a visible "Fortschritt" pill (replaces the
         // clock text that was the only, hidden way in) and a Profil button, so Profil is reachable from Heute.
