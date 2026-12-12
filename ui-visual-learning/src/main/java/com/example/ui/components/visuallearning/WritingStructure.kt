@@ -450,34 +450,67 @@ fun WritingCohesionStrip(markers: List<CohesionMarker>, modifier: Modifier = Mod
 
 /**
  * Register transformation compare (informal → formal, changed span
- * highlighted). Renders only when [changes] is non-empty — i.e. only after
- * an evaluation produced transformations, never before the attempt.
+ * highlighted). Before an evaluation produced transformations it shows a
+ * calm empty state; after it, each change is a Vorher / Nachher pair.
  */
 @Composable
 fun RegisterCompareCard(changes: List<RegisterChange>, modifier: Modifier = Modifier) {
     val palette = LocalVibePalette.current
+    val accent = palette.accentFor(DsMood.PRIMARY)
     DsCard(modifier = modifier.testTag("writing_register_compare")) {
-        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
             Text(
-                text = "REGISTER — VORHER / NACHHER",
-                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                color = palette.accentFor(DsMood.PRIMARY)
+                text = "Register",
+                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+                color = palette.textPrimary
             )
+            Text(
+                text = "Vorher und nachher im Vergleich",
+                style = MaterialTheme.typography.bodySmall,
+                color = palette.textSecondary
+            )
+            Spacer(Modifier.height(DsSpace.sm))
             if (changes.isEmpty()) {
-                Text(
-                    text = "Register-Vergleiche erscheinen nach der Bewertung.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = palette.textSecondary
-                )
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(accent.copy(alpha = 0.06f))
+                        .padding(horizontal = DsSpace.md, vertical = DsSpace.md),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
+                ) {
+                    Box(Modifier.size(8.dp).clip(CircleShape).background(accent.copy(alpha = 0.55f)))
+                    Text(
+                        text = "Nach der Bewertung zeigen wir dir hier, wie formeller Ausdruck deinen Text verändert.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = palette.textSecondary
+                    )
+                }
             } else {
-                changes.forEach { change ->
-                    Column {
-                        Text(text = "Vorher: ${change.informalDe}", style = MaterialTheme.typography.bodyMedium, color = palette.textSecondary)
-                        Text(
-                            text = highlightedText(change.formalDe, change.changedSpanDe, palette.accentFor(DsMood.PRIMARY)),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = palette.textPrimary
-                        )
+                changes.forEachIndexed { index, change ->
+                    if (index > 0) Spacer(Modifier.height(DsSpace.sm))
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(accent.copy(alpha = 0.06f))
+                            .padding(DsSpace.md),
+                        verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
+                    ) {
+                        Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+                            DsPill(text = "Vorher", mood = DsMood.NEUTRAL)
+                            Text(text = change.informalDe, style = MaterialTheme.typography.bodyMedium, color = palette.textSecondary, modifier = Modifier.weight(1f))
+                        }
+                        Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+                            DsPill(text = "Nachher", mood = DsMood.PRIMARY)
+                            Text(
+                                text = highlightedText(change.formalDe, change.changedSpanDe, accent),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = palette.textPrimary,
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
                         if (change.noteDe.isNotBlank()) {
                             Text(text = change.noteDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
                         }
@@ -492,6 +525,7 @@ fun RegisterCompareCard(changes: List<RegisterChange>, modifier: Modifier = Modi
 @Composable
 fun WritingRevisionChecklist(dimensions: List<RubricDimension>, modifier: Modifier = Modifier) {
     val palette = LocalVibePalette.current
+    val accent = palette.accentFor(DsMood.PRIMARY)
     // P2-4 (29 Nov 2026): the revision checklist survives rotation; the
     // set is saved as a list (sets have no default saveable support).
     // Compile fix (29 Nov 2026): this must be `stateSaver`, not `saver`.
@@ -509,48 +543,71 @@ fun WritingRevisionChecklist(dimensions: List<RubricDimension>, modifier: Modifi
     ) { mutableStateOf(emptySet<String>()) }
     val progress = revisionProgress(checkedIds, dimensions.size)
     DsCard(modifier = modifier.testTag("writing_revision_checklist")) {
-        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
-                modifier = Modifier.fillMaxWidth()
+        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+            Text(
+                text = "Überarbeitung",
+                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+                color = palette.textPrimary
+            )
+            Text(
+                text = "Geh die Kriterien durch. Tippe eine Zeile, um sie als geprüft zu markieren.",
+                style = MaterialTheme.typography.bodySmall,
+                color = palette.textSecondary
+            )
+            Spacer(Modifier.height(DsSpace.sm))
+            Text(
+                text = "${checkedIds.size} von ${dimensions.size} geprüft",
+                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
+                color = if (checkedIds.isEmpty()) palette.textSecondary else accent
+            )
+            Box(
+                modifier = Modifier
+                    .padding(top = DsSpace.xs)
+                    .fillMaxWidth()
+                    .height(6.dp)
+                    .clip(CircleShape)
+                    .background(accent.copy(alpha = 0.14f))
             ) {
-                Text(
-                    text = "ÜBERARBEITUNG — RUBRIK-PRÜFUNG",
-                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                    color = palette.accentFor(DsMood.PRIMARY),
-                    modifier = Modifier.weight(1f)
-                )
-                DsPill(text = "${checkedIds.size}/${dimensions.size}", mood = if (progress >= 1f) DsMood.SUCCESS else DsMood.NEUTRAL)
+                if (progress > 0f) {
+                    Box(
+                        Modifier
+                            .fillMaxWidth(progress.coerceIn(0f, 1f))
+                            .fillMaxHeight()
+                            .clip(CircleShape)
+                            .background(accent)
+                    )
+                }
             }
-            dimensions.forEach { dimension ->
+            Spacer(Modifier.height(DsSpace.xs))
+            dimensions.forEachIndexed { index, dimension ->
                 val checked = dimension.id in checkedIds
-                Column(
+                if (index > 0) {
+                    Box(Modifier.fillMaxWidth().height(1.dp).background(palette.textSecondary.copy(alpha = 0.12f)))
+                }
+                Row(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clickable { checkedIds = if (checked) checkedIds - dimension.id else checkedIds + dimension.id }
-                        .padding(vertical = 2.dp)
+                        .padding(vertical = DsSpace.md),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
                 ) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
-                        DsPill(
-                            text = if (checked) "Geprüft" else "Offen",
-                            mood = if (checked) DsMood.SUCCESS else DsMood.NEUTRAL
-                        )
+                    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         Text(
-                            text = dimension.labelDe + (dimension.scorePercent?.let { " — $it %" } ?: " — noch nicht bewertet"),
-                            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
-                            color = palette.textPrimary,
-                            modifier = Modifier.weight(1f)
+                            text = dimension.labelDe,
+                            style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold),
+                            color = palette.textPrimary
                         )
+                        dimension.scorePercent?.let {
+                            Text(text = "Bewertung: $it %", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                        }
+                        if (dimension.noteDe.isNotBlank()) {
+                            Text(text = dimension.noteDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                        }
                     }
-                    if (dimension.noteDe.isNotBlank()) {
-                        Text(text = dimension.noteDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
-                    }
-                    Text(
-                        text = if (checked) "Tippen: wieder als offen markieren" else "Tippen: als geprüft markieren",
-                        style = MaterialTheme.typography.labelMedium,
-                        color = palette.textSecondary,
-                        modifier = Modifier.padding(top = 2.dp)
+                    DsPill(
+                        text = if (checked) "Geprüft" else "Offen",
+                        mood = if (checked) DsMood.PRIMARY else DsMood.NEUTRAL
                     )
                 }
             }
