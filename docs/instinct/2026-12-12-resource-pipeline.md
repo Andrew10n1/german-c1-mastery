@@ -109,3 +109,16 @@ LiveResourcePool (RSS, already fetched)
 4. **Sequencing across days**: remember shown texts and per-kind results per text to avoid repeats and to measure
    learning gain per source (feeds the ranker's weights instead of priors).
 5. **Video captions**: run publisher captions (`fetch_video_captions.py` sources) through the same path.
+
+## v7: informal spoken register (12 Dec 2026)
+Owner's stated weak spots: speaking fluently and naturally, and understanding fast informal everyday speech (Umgangssprache).
+- `RealTextAttachment.register: TextRegister?` (STANDARD / MIXED / INFORMAL). Podcasts take it from `feed_registry.json`
+  `register`; YouTube videos are INFORMAL when the channel registry tags them UMGANGSSPRACHE (Easy German, Holzkopf).
+  Articles carry none.
+- `LearnerTextSignals.preferInformal`: spoken INFORMAL material +0.10, MIXED +0.05 (never articles). Default on because the
+  owner named the weakness; `ResourceRoiRanker.preferInformal` turns it off once every informal source he has 10+ answers on
+  is above 90 % (too easy). The bonus is smaller than a clear mistake-driven gap, so skills and mistakes still decide first.
+- Podcast harvest reads informal feeds first, then mixed, then standard.
+- Why line: "Echtes Alltagsdeutsch (umgangssprachlich, schnell): genau dein Schwachpunkt."
+- Limit: only one informal feed (Freak Show) publishes transcripts today; more informal transcript sources are requested
+  from the live-feeds thread.

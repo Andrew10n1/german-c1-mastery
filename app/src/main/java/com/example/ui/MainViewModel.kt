@@ -1535,7 +1535,14 @@ class MainViewModel internal constructor(
                                 it.secondarySkill == com.example.domain.model.C1SkillDomain.LISTENING
                         } == true,
                     blockedFingerprints = com.example.domain.engine.StudyHistory.blocked(history, today),
-                    sourceAccuracy = com.example.domain.engine.StudyHistory.sourceAccuracy(history)
+                    sourceAccuracy = com.example.domain.engine.StudyHistory.sourceAccuracy(history),
+                    // Owner's stated weak spot (12 Dec 2026): fast informal everyday speech. Informal spoken sources gain
+                    // until his own answers on them say they are too easy.
+                    preferInformal = com.example.domain.engine.ResourceRoiRanker.preferInformal(
+                        candidates.filter { it.register == com.example.domain.engine.TextRegister.INFORMAL }
+                            .map { it.sourceName }.toSet(),
+                        com.example.domain.engine.StudyHistory.sourceAccuracy(history)
+                    )
                 )
             }.getOrNull()
             if (signals != null) com.example.data.resource.LiveTextPool.updateRanked(candidates, ranks, signals)
@@ -1564,6 +1571,8 @@ class MainViewModel internal constructor(
             if (!com.example.data.resource.ConnectivityMonitor.isOnline(app)) return@runCatching
             val feeds = com.example.audio.LiveFeedRegistryLoader.load(app).getOrNull()?.feeds.orEmpty()
                 .filter { it.transcriptInFeed == true }
+                // Informal talk first (owner's weak spot: fast everyday speech), then mixed, then standard; stable otherwise.
+                .sortedBy { com.example.domain.engine.TextRegister.fromFeed(it.register)?.let { r -> 2 - r.ordinal } ?: 3 }
             val known = com.example.data.resource.LiveTextPool.mediaSnapshot().map { it.id }.toSet()
             val texts = mutableListOf<com.example.domain.engine.RealTextAttachment>()
             for (feed in feeds) {
@@ -1571,7 +1580,9 @@ class MainViewModel internal constructor(
                 val episodes = com.example.audio.PodcastRssClient.fetchFeed(app, feed.toFeedSpec()).getOrNull().orEmpty()
                 val episode = episodes.firstOrNull { it.transcriptUrl != null } ?: continue
                 val transcript = com.example.audio.PodcastTranscriptRepository.load(episode).getOrNull() ?: continue
-                val att = com.example.domain.engine.StudyMediaText.podcastAttachment(episode, transcript) ?: continue
+                val att = com.example.domain.engine.StudyMediaText.podcastAttachment(
+                    episode, transcript, com.example.domain.engine.TextRegister.fromFeed(feed.register)
+                ) ?: continue
                 if (att.id !in known) texts += att
             }
             if (texts.isNotEmpty()) {
@@ -1580,6 +1591,13 @@ class MainViewModel internal constructor(
             }
         }
     }
+
+    /** INFORMAL for channels tagged UMGANGSSPRACHE in the channel registry (street interviews, everyday talk); else unknown. */
+    private fun videoRegister(sourceName: String): com.example.domain.engine.TextRegister? =
+        com.example.youtube.YouTubeChannelRegistry.channels
+            .firstOrNull { sourceName == it.name || sourceName == "${it.name} (YouTube)" }
+            ?.takeIf { "UMGANGSSPRACHE" in it.tags }
+            ?.let { com.example.domain.engine.TextRegister.INFORMAL }
 
     private suspend fun harvestVideoTranscripts() {
         runCatching {
@@ -1595,7 +1613,8 @@ class MainViewModel internal constructor(
                 com.example.domain.engine.StudyMediaText.attachment(
                     id = "video:${v.id}", title = v.title, sourceName = v.sourceName, sourceUrl = v.pageUrl,
                     cues = t.cues, media = com.example.domain.engine.StudyMediaKind.VIDEO,
-                    noticeDe = t.kind.noticeDe, youTubeId = v.youTubeId
+                    noticeDe = t.kind.noticeDe, youTubeId = v.youTubeId,
+                    register = videoRegister(v.sourceName)
                 )
             }
             if (texts.isNotEmpty()) {

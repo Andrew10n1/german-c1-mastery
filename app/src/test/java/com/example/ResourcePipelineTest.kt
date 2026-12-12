@@ -18,6 +18,7 @@ import com.example.domain.engine.StudyHistory
 import com.example.domain.engine.StudyMediaKind
 import com.example.domain.engine.StudyMediaText
 import com.example.domain.engine.TextLevelEstimator.Band
+import com.example.domain.engine.TextRegister
 import com.example.domain.errorjournal.MistakeCategory
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -241,6 +242,29 @@ class ResourcePipelineTest {
         val plain = LearnerTextSignals()
         assertEquals(ResourceRoiRanker.rankOne(video, emptyMap(), plain).score, ResourceRoiRanker.rankOne(article, emptyMap(), plain).score, 1e-9)
         assertTrue(ResourceRoiRanker.rankOne(video, emptyMap(), listen).whyDe.contains("Hören"))
+    }
+
+    @Test fun informalSpokenMaterialGainsForTheUmgangsspracheWeakSpotButNeverArticles() {
+        val informal = att("i", prepText).copy(media = StudyMediaKind.PODCAST, register = TextRegister.INFORMAL)
+        val mixed = att("m", prepText).copy(media = StudyMediaKind.PODCAST, register = TextRegister.MIXED)
+        val standard = att("s", prepText).copy(media = StudyMediaKind.PODCAST, register = TextRegister.STANDARD)
+        val article = att("a", prepText).copy(register = TextRegister.INFORMAL)
+        val weak = LearnerTextSignals(preferInformal = true)
+        val ranked = ResourceRoiRanker.rank(listOf(standard, article, mixed, informal), emptyMap(), weak).map { it.text.id }
+        assertEquals(listOf("i", "m"), ranked.take(2))
+        assertEquals(ResourceRoiRanker.rankOne(standard, emptyMap(), weak).score, ResourceRoiRanker.rankOne(article, emptyMap(), weak).score, 1e-9)
+        assertTrue(ResourceRoiRanker.rankOne(informal, emptyMap(), weak).whyDe.contains("Alltagsdeutsch"))
+        assertFalse(ResourceRoiRanker.rankOne(informal, emptyMap(), LearnerTextSignals()).whyDe.contains("Alltagsdeutsch"))
+        // A clear skill gap still outranks the register bonus: priority stays with skills and mistakes.
+        val gap = LearnerTextSignals(errorCategoryCounts = mapOf(MistakeCategory.GRAMMAR to 8), preferInformal = true)
+        val conn = att("conn", connectorText)
+        assertEquals("conn", ResourceRoiRanker.rank(listOf(informal, conn), emptyMap(), gap).first().text.id)
+        assertEquals(TextRegister.INFORMAL, TextRegister.fromFeed("umgangssprachlich"))
+        assertEquals(TextRegister.MIXED, TextRegister.fromFeed("gemischt"))
+        assertNull(TextRegister.fromFeed("?"))
+        assertTrue(ResourceRoiRanker.preferInformal(setOf("Freak Show"), emptyMap()))
+        assertTrue(ResourceRoiRanker.preferInformal(setOf("Freak Show"), mapOf("Freak Show" to 0.7)))
+        assertFalse(ResourceRoiRanker.preferInformal(setOf("Freak Show"), mapOf("Freak Show" to 0.95)))
     }
 
     @Test fun nextWalksThePoolInRankOrderSkippingSeen() {

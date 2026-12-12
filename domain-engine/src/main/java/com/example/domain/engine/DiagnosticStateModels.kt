@@ -339,8 +339,30 @@ data class RealTextAttachment(
     /** Provenance notice of a transcript (publisher captions, automatic captions); shown next to the source credit. */
     val noticeDe: String? = null,
     /** Publisher transcript URL of a PODCAST, so the in-app player can show the same transcript while playing. */
-    val transcriptUrl: String? = null
+    val transcriptUrl: String? = null,
+    /** Spoken register of the source (feed registry / channel tags); null = not known. Articles are written standard German. */
+    val register: TextRegister? = null
 )
+
+/**
+ * Register of a study text's source (12 Dec 2026). The owner's stated weak spot is fast, informal everyday speech, so the
+ * ranker can favour [INFORMAL] spoken material, see [ResourceRoiRanker.REGISTER_BONUS_INFORMAL].
+ */
+enum class TextRegister(val labelDe: String) {
+    STANDARD("Standardsprache"),
+    MIXED("locker bis sachlich"),
+    INFORMAL("umgangssprachlich");
+
+    companion object {
+        /** Maps the feed registry values ("umgangssprachlich", "gemischt", "standardsprachlich"); anything else is null. */
+        fun fromFeed(value: String?): TextRegister? = when (value?.trim()?.lowercase()) {
+            "umgangssprachlich" -> INFORMAL
+            "gemischt" -> MIXED
+            "standardsprachlich" -> STANDARD
+            else -> null
+        }
+    }
+}
 
 /** Medium of a [RealTextAttachment]; transcripts of VIDEO and PODCAST go through the same vet/rank/extract path as articles. */
 enum class StudyMediaKind(val headerDe: String) {

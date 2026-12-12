@@ -51,13 +51,15 @@ object StudyMediaText {
         media: StudyMediaKind,
         noticeDe: String,
         youTubeId: String? = null,
-        mediaUrl: String? = null
+        mediaUrl: String? = null,
+        register: TextRegister? = null
     ): RealTextAttachment? {
         val text = fromCues(cues)
         if (text.isBlank()) return null
         return RealTextAttachment(
             id = id, title = title, sourceName = sourceName, sourceUrl = sourceUrl, text = text,
-            media = media, youTubeId = youTubeId, mediaUrl = mediaUrl, noticeDe = noticeDe
+            media = media, youTubeId = youTubeId, mediaUrl = mediaUrl, noticeDe = noticeDe,
+            register = register
         )
     }
 
@@ -66,7 +68,11 @@ object StudyMediaText {
      * (LiveTranscriptText): only the transcript the episode's own RSS names, never a local KI transcript (AI_GENERATED).
      * The episode audio is carried as [RealTextAttachment.mediaUrl] for in-app playback; the transcript notice travels.
      */
-    fun podcastAttachment(episode: PodcastEpisodeItem, transcript: PublishedTranscript): RealTextAttachment? {
+    fun podcastAttachment(
+        episode: PodcastEpisodeItem,
+        transcript: PublishedTranscript,
+        register: TextRegister? = null
+    ): RealTextAttachment? {
         if (transcript.provenance == "AI_GENERATED") return null
         if (episode.transcriptUrl == null || transcript.sourceUrl != episode.transcriptUrl) return null
         return attachment(
@@ -74,7 +80,7 @@ object StudyMediaText {
             title = episode.title, sourceName = episode.sourceName,
             sourceUrl = episode.sourceUrl ?: episode.transcriptUrl,
             cues = transcript.cues, media = StudyMediaKind.PODCAST, noticeDe = transcript.noticeDe,
-            mediaUrl = episode.audioUrl
+            mediaUrl = episode.audioUrl, register = register
         )?.copy(transcriptUrl = episode.transcriptUrl)
     }
 }
