@@ -59,17 +59,19 @@ fun InAppWebArticle(
         val root = host.removePrefix("www.")
         return x == host || x == root || x.endsWith(".$root")
     }
-    var webView: WebView? = null
+    // Bug sweep 12 Dec 2026 (BA-14): the WebView was a plain local, so a new url disposed (destroyed) the old view
+    // while AndroidView kept showing it and never loaded the new page. Hold it per url and rebuild the view per url.
+    val webViewHolder = androidx.compose.runtime.remember(url) { arrayOfNulls<WebView>(1) }
     // 7 Dec 2026: offline, the WebView showed Chromium's raw "Webpage not available" page. A main-frame
     // load error now covers it with a plain German message instead.
     var failed by androidx.compose.runtime.remember(url) { androidx.compose.runtime.mutableStateOf(false) }
-    DisposableEffect(url) { onDispose { webView?.destroy() } }
+    DisposableEffect(url) { onDispose { webViewHolder[0]?.destroy(); webViewHolder[0] = null } }
     Box(modifier = modifier.fillMaxWidth().height(height).clip(RoundedCornerShape(16.dp))) {
-        AndroidView(
+        androidx.compose.runtime.key(url) { AndroidView(
             modifier = Modifier.fillMaxWidth().height(height),
             factory = { ctx ->
                 WebView(ctx).also { wv ->
-                    webView = wv
+                    webViewHolder[0] = wv
                     wv.setBackgroundColor(Color.parseColor("#141210"))
                     wv.settings.javaScriptEnabled = true
                     wv.settings.domStorageEnabled = true
@@ -88,7 +90,7 @@ fun InAppWebArticle(
                     wv.loadUrl(url)
                 }
             }
-        )
+        ) }
         if (failed) {
             Box(
                 modifier = Modifier.fillMaxWidth().height(height).background(androidx.compose.ui.graphics.Color(0xFF141210)),
