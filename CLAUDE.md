@@ -1,8 +1,9 @@
-# CLAUDE.md — Sonare handover (updated 9 Dec 2026)
+# CLAUDE.md — Sonare handover (updated 12 Dec 2026)
 
-> 9 Dec 2026 update: main is at `dcbd9d92` (batches 5-8). The current-state section below is partly stale;
-> read `docs/instinct/2026-12-09-handover.md` first (open branches, batch 9 gate, CI shard-3 hang, phone tests,
-> owner decisions) and `docs/instinct/2026-12-09-app-audit-10-to-20.md` / `...-bug-audit.md`.
+> 12 Dec 2026: main is at `7f172bef` (premium redesign waves merged 11-12 Dec). Full CI incl. lint and the R8 gate
+> green on that sha (run 48963509857), RC smoke green (run 48963511783). Read
+> `docs/instinct/2026-12-11-premium-redesign-handoff.md` for the redesign state and
+> `docs/instinct/2026-12-12-branch-audit.md` for which branches are still live. The 9 Dec handover is history now.
 
 Handover package for taking Sonare over in Claude Code. Read `AGENTS.md` and
 `docs/quality/AGENT-STANDARD.md` first; they are binding. This file is the
@@ -14,8 +15,10 @@ Sonare — a German C1 mastery app for Andrew (private distribution only).
 - Android, Kotlin, Jetpack Compose. `applicationId = com.aistudio.germanc1.vxmqpl`,
   minSdk 24, targetSdk 36, versionName 1.2.6. API-24-safe code only
   (`java.time` costs NewApi lint errors; use the existing desugaring patterns).
-- Modules: `app`, `domain-engine`, `data-app`, `core-diagnostics`, `ui-components`,
-  `ui-media`, `ui-visual-learning` (module-scoped CI tasks in `.github/workflows/ci.yml`).
+- Modules (15, see `settings.gradle.kts`): `app`, `audio-app`, `core-model`, `core-diagnostics`,
+  `data-local`, `data-resource-api`, `data-app`, `domain-engine`, `domain-vocabulary`, `ai-api`,
+  `ai-gemini`, `ui-components`, `ui-media`, `ui-visual-learning`, `macrobenchmark`
+  (module-scoped CI tasks in `.github/workflows/ci.yml`).
 - Art direction: violet-only (Palette B). Accent themes are retired. Gold `#D2A452`
   is a semantic highlight only, never a theme.
 - Tests: Robolectric unit shards + screenshot ("shot") tests. Compose `clickable`
@@ -42,66 +45,83 @@ Sonare — a German C1 mastery app for Andrew (private distribution only).
    buttons are removed from the podcast screens (source credit stays). Free-only (rule 2) and
    no unlabelled AI-written learner content (rule 1) still apply.
 
-## Build / CI / gate (as it actually operates)
-- Workflows: `.github/workflows/ci.yml` ("Android CI", id 425561454) — dispatch
-  with `inputs.full=true` to also run Android lint + the macrobenchmark R8 gate;
-  `rc-smoke.yml` (id 441941171) — emulator RC walk on a built APK; plus syntax
-  precheck and compile check on push.
-- Merge gate used to date (every merge to main):
-  1. CI green on the exact commit to be merged.
-  2. Lint job fails at baseline — that is expected. Gate = counts at baseline in
-     the lint job LOG: 41 app errors / 69 warnings, 7 audio errors / 6 warnings,
-     with no new entries (the only allowed file:line entries today are
-     `CoachHomeScreen.kt:176` and `StreamingAsrService.kt:432`).
-  3. Screenshot job is red only on the "Compare baselines and enforce outcomes"
-     job (always red; known non-code).
-  4. Create rollback tag `rollback-pre-<name>` on pre-merge main BEFORE merging.
-  5. Fast-forward merge to main only; one merge at a time.
+## Build / CI / gate (as it actually operates, 12 Dec 2026)
+- Workflows: `.github/workflows/ci.yml` ("Android CI", id 425561454; 4 unit shards) — dispatch
+  with `inputs.full=true` to also run Android lint, the APK size/dex gate and the macrobenchmark
+  R8 gate; `rc-smoke.yml` (id 441941171, ~35 min) — emulator RC walk on a built APK;
+  `compile-check.yml` (id 436170213); `visual-preview.yml` (id 444192096, see the
+  `visual-preview` skill); plus syntax precheck on push. Skills `ci-dispatch` and
+  `sonare-merge-gate` encode the steps.
+- Merge gate (every merge to main):
+  1. Full CI green on the exact commit to be merged (all 4 shards, lint, size/dex, R8).
+  2. Lint: the job is now GREEN. Every module reports 0 errors; the remaining warnings
+     (44 on 7f172bef, mostly IconLocation/UseKtx/NewerVersionAvailable) are not gated.
+     Old issues are still filtered by the baselines (`app/lint-baseline.xml`: 28 errors /
+     60 warnings, path pinned in `app/build.gradle.kts` because AGP 9.1.1 ignored the default;
+     `audio-app/lint-baseline.xml`: 6 warnings). Gate = lint job green, no new errors, and do
+     not add entries to a baseline file.
+  3. RC smoke green on the exact tip (artifact `emulator-smoke/rc_verdict.txt`).
+  4. Rollback point on pre-merge main BEFORE merging. Tag pushes return HTTP 403 from cloud
+     sessions, so use a branch: `rollback-pre-<name>` (or `rollback/pre-<name>`).
+  5. Fast-forward (or a reviewed merge commit from an `integration/*` branch) to main; one
+     merge at a time; never force-push main.
+- The "Beat card screenshots" workflow is no longer part of the gate (last run 8 Dec).
 - Known non-code reds, all clear via rerun-failed-jobs: config-cache 21s
-  BUILD FAILED, Maven 429, Robolectric android-all 429, runner cancels (often
-  unit shard 3/3), TouchTargetAuditTest welcome-wait timeout, occasional single
-  shots lane flake.
+  BUILD FAILED, Maven 429, Robolectric android-all 429, runner cancels,
+  TouchTargetAuditTest welcome-wait timeout, NDK Premature EOF, video-clock checks in RC smoke.
 - Emulator smoke harness: `tools/emulator/rc_walk.py` (+ siblings in
   `tools/emulator/`). It depends on literal UI strings/tags (dock labels, Studio
-  tile labels, "Prüfung starten", "Weiter"). Any UI change must update it in the
-  same slice or smoke goes red.
+  tile labels, "Weiter"). Any UI change must update it in the same slice or smoke goes red
+  (a Stop hook warns).
 - APK: GitHub artifact zip from the `personal-apk` job; extract fully.
+- Cloud sessions have no Android SDK: compile and test through CI; see the screens with the
+  `visual-preview` skill.
 
-## Current state (7 Dec 2026)
-- main contains: 4-tab dock (Heute/Entdecken/Studio/Bibliothek), tiles slice,
-  audit docs, FSRS personalizer slices 1+2 (file-backed log + weights in
-  filesDir/fsrs, staged fit at 100/200/400 reviews with held-out acceptance,
-  charging+idle 24h worker; live, no UI), rc_walk harness fix, item lift 10/46.
-  RC smoke green on b76115b4 (run 47744170353).
+## Current state (12 Dec 2026)
+- main `7f172bef`: everything up to the 9 Dec batches (batch 9 `work/gate-batch9`, a11y,
+  podcast clips, real listening, bug fixes BA-01..12 all landed, squashed or merged), the
+  10-11 Dec engine/planner/placement/watch-mode work, and the premium redesign waves
+  (cinema kit, Heute, session player, practice rooms, Entdecken readers, insight screens,
+  onboarding, settings, Sprechen hub, writing planner, video stage, Fortschritt).
 - Exams are hidden behind one reversible flag: `ExamFeature.enabled = false`
-  (`app/src/main/java/com/example/ExamFeature.kt`). Studio shows 5 tool tiles
-  (no "Prüfung"), Fortschritt > Werkzeuge has no "Prüfungstraining" row. No exam
-  route is reachable; all code/content/routes remain. Flip the flag to restore.
-  See `docs/instinct/2026-12-07-exams-hidden.md`.
-- Rollback tags: rollback-pre-tiles, -pre-audit, -pre-fsrsp, -pre-fsrsp2,
-  -pre-rcwalk, -pre-lift10, -pre-exams-hidden.
+  (`app/src/main/java/com/example/ExamFeature.kt`). No exam route is reachable; all
+  code/content/routes remain. Flip the flag to restore. See `docs/instinct/2026-12-07-exams-hidden.md`.
+- Latest rollback point: branch `rollback-pre-premium-redesign` (`1e55c73e`). Older tags
+  (`rollback-pre-*`, `rb/pre-merge*`) and `rollback/pre-merge*` branches stay; never delete them.
+- 613 remote branches; about 490 are dead (merged, squashed in, superseded or scratch).
+  List and reasons: `docs/instinct/2026-12-12-branch-audit.md` + `...-branches.csv`. Nothing
+  has been deleted.
 
 ## Open items and owner decisions
-- STOPPED per owner (7 Dec): item lift at 14/46 on branch
-  `feat/track-a3-item-lift-5` @ a41bf0b7 — pushed, NOT merged, keep it. Goethe
-  Lesen Teil 4 and Sprachbausteine: blocked on real sources; owner decision
-  needed (which legitimate licensed source may be used) before any exam work
-  resumes. Exam mocks unchanged.
-- TOP PRIORITY: real listening + real speaking content. Audit + starter source
-  catalogue: `docs/instinct/2026-12-07-listening-speaking-audit.md`. Wiring is
-  NOT started. Owner rule: no AI-written content; where a source cannot be
-  legitimately used it is marked "needs source" with the exact decision to make.
-- FSRS personalizer follow-ups: learner-visible status + rollback UI; log
-  pronunciation cards into the same observation stream.
-- Bug sweep (error handling, offline, persistence, edge cases): not started.
-- Placement / listening / writing gap audit: not started.
-- Lint baseline cleanup (41/69 + 7/6): not scheduled; counts must not grow.
+- Live unmerged work (details in the branch audit):
+  - `claude/heute-step-consistency`: Heute kicker/rail fix, CI + RC smoke running 12 Dec.
+  - `qa/phase2-nacht-release-gate`: tip of the stacked `qa/phase2-*` chain (32 commits,
+    "Nacht" theme, session window, editorial shelves). Conflicts with the redesign on main;
+    owner decision: rebase onto main or retire.
+  - `claude/youtube-channels` (+ `test/youtube-on-main`): blocked on embed error 150; needs a
+    real-phone test before anything YouTube ships.
+  - `feat/track-a3-item-lift-5` @ a41bf0b7: exam item lift 14/46, STOPPED per owner (7 Dec),
+    keep it. Exam work stays paused (Goethe Lesen Teil 4 and Sprachbausteine need a real source).
+  - Doc-only branches not yet on main: `claude/content-audit-500479`, `claude/engine-audit-42d665`
+    (audit doc; its failing test landed), `claude/app-audit`, `claude/bug-audit`,
+    `claude/grammar-sources`, `claude/session-real-media`.
+  - `candidate/unlock-words` (incl. `candidate/reading-mode`), `candidate/error-taxonomy`:
+    10 Dec feature candidates never gated.
+- Redesign: all four slices listed in the 11 Dec handoff have landed (session/rooms, Entdecken
+  readers, Bibliothek/Coach/Profil/Fortschritt, Studio + motion). No written plan exists beyond them.
+- Pending owner decisions carried from 9 Dec: Holzkopf channel id; Whisper prefetch (~190 MB)
+  download consent (BA-13) and transcription foreground service (BA-07); whether placement
+  check-in may update the learner model; whether podcast clips may get comprehension questions.
+- Real-phone pass still owed: audible audio, Whisper download/resume, recording flows, SAF
+  export, share target, check-in flow.
+- ~1,039 `*/build/` files are tracked in git; untrack them in their own change.
+- Lint: app baseline still hides 28 errors / 60 warnings; burning it down is not scheduled.
 
 ## How to run things
 - Real reading pipeline: `python3 scripts/fetch_real_readings.py` (see
   `docs/instinct/track-a2-pipeline.md`); offline tests
   `python3 scripts/test_fetch_real_readings.py`.
-- Unit tests: `./gradlew :app:testDebugUnitTest` (sharded in CI 1-3/3).
+- Unit tests: `./gradlew :app:testDebugUnitTest` (sharded in CI 1-4/4).
 - Full CI dispatch (needs a repo PAT): POST
   `repos/Andrew10n1/german-c1-mastery/actions/workflows/425561454/dispatches`
   `{"ref":"<branch>","inputs":{"full":"true"}}`; RC smoke:
