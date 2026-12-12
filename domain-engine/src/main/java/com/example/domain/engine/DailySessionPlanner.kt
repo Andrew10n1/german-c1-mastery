@@ -84,7 +84,9 @@ data class PlannerInput(
     val dueSrsCount: Int = 0,
     val interestScores: Map<String, Float> = emptyMap(),
     /** Primary-skill score weights; defaults to the §7.11 design values, replaced by [PlannerWeightTuner] output. */
-    val weights: PlannerWeights = PlannerWeights.DEFAULT
+    val weights: PlannerWeights = PlannerWeights.DEFAULT,
+    /** Stated focus skills still below target ([LearnerFocus.active]); with a focus primary the fluency budget applies. */
+    val fluencyFocus: Set<C1SkillDomain> = emptySet()
 ) {
     init {
         require(targetMinutes == null || targetMinutes in 1..60) {
@@ -112,7 +114,7 @@ data class DailySessionBlueprint(
 }
 
 /** Which piece of existing planner evidence a [PlanReason] reports. */
-enum class PlanReasonKind { WEAKNESS, RECENT_PERFORMANCE, DUE_REVIEWS, WEEKLY_RHYTHM, PHASE_BUDGET, HOERBUCH }
+enum class PlanReasonKind { WEAKNESS, RECENT_PERFORMANCE, DUE_REVIEWS, WEEKLY_RHYTHM, PHASE_BUDGET, HOERBUCH, LEARNER_FOCUS }
 
 /**
  * One reason for today's plan. [textDe] is a templated German sentence filled only with numbers the
@@ -131,12 +133,22 @@ data class PlanReason(
 /** A Hörbuch clip stint offered on top of the session (reuses the existing Hörbuch route). */
 data class HoerbuchStint(val minutes: Int, val daysSinceLast: Int?, val textDe: String)
 
+/** Real-voice shadowing offered on a speaking day (12 Dec 2026): sentences of human Hörbuch recordings to repeat. */
+data class ShadowingStint(val minutes: Int, val textDe: String)
+
+/** Everyday-speech drill offered on a speaking day (12 Dec 2026): natural phrasing for work, football and daily life. */
+data class AlltagStint(val minutes: Int, val dueCount: Int?, val textDe: String)
+
 object DailySessionPlanner {
 
     /** Days without opening the Hörbuch after which a listening-focus day adds a Hörbuch stint. */
     const val HOERBUCH_GAP_DAYS = 3
     private const val HOERBUCH_MAX_MINUTES = 5
     private const val HOERBUCH_MIN_MINUTES = 3
+    private const val SHADOW_MIN_MINUTES = 2
+    private const val SHADOW_MAX_MINUTES = 5
+    private const val ALLTAG_MIN_MINUTES = 3
+    private const val ALLTAG_MAX_MINUTES = 8
 
     /** The loop phase that trains a skill most directly. */
     fun phaseForSkill(skill: C1SkillDomain): SessionPhase = when (skill) {
@@ -231,6 +243,48 @@ object DailySessionPlanner {
             "Hörfokus und das Hörbuch war zuletzt vor $daysSinceLast Tagen offen: $minutes Min Hörbuch-Clip."
         }
         return HoerbuchStint(minutes, daysSinceLast, text)
+    }
+
+
+    /**
+     * Speaking-day variant (12 Dec 2026, engine wave 2): when speaking leads today (weekly profile or the measured primary
+     * skill), offer a short real-voice shadowing round from the Produce budget, so the model speech is a human recording
+     * rather than a drafted prompt. Up to half the Produce minutes, [SHADOW_MIN_MINUTES]..[SHADOW_MAX_MINUTES]; null
+     * otherwise (no filler).
+     */
+    fun shadowingStint(
+        profile: SessionProfile,
+        primary: C1SkillDomain,
+        produceMinutes: Int,
+        available: Boolean = true
+    ): ShadowingStint? {
+        if (!available) return null
+        if (profile != SessionProfile.SPEAKING && primary != C1SkillDomain.SPEAKING) return null
+        val minutes = (produceMinutes / 2).coerceAtMost(SHADOW_MAX_MINUTES)
+        if (minutes < SHADOW_MIN_MINUTES) return null
+        return ShadowingStint(minutes, "Sprechfokus: $minutes Min Nachsprechen mit echter Sprecherstimme (Hörbuch-Sätze).")
+    }
+
+    /**
+     * Speaking-day everyday-speech drill (12 Dec 2026, owner's top priority: sound natural at work, on the football
+     * pitch and in daily life). Same trigger as [shadowingStint]; takes the Produce minutes the shadowing round leaves,
+     * [ALLTAG_MIN_MINUTES]..[ALLTAG_MAX_MINUTES]. [dueCount] is the drill's own due phrases when the caller knows it.
+     * Null when the drill is not available or there is no room (no filler).
+     */
+    fun alltagStint(
+        profile: SessionProfile,
+        primary: C1SkillDomain,
+        produceMinutes: Int,
+        shadowMinutes: Int = 0,
+        dueCount: Int? = null,
+        available: Boolean = true
+    ): AlltagStint? {
+        if (!available) return null
+        if (profile != SessionProfile.SPEAKING && primary != C1SkillDomain.SPEAKING) return null
+        val minutes = (produceMinutes - shadowMinutes).coerceAtMost(ALLTAG_MAX_MINUTES)
+        if (minutes < ALLTAG_MIN_MINUTES) return null
+        val due = dueCount?.takeIf { it > 0 }?.let { if (it == 1) " (1 Wendung fällig)" else " ($it Wendungen fällig)" } ?: ""
+        return AlltagStint(minutes, dueCount, "Alltagsdeutsch: $minutes Min natürlich sagen, was du bei der Arbeit, im Training und im Alltag brauchst$due.")
     }
 
 
@@ -386,6 +440,44 @@ object DailySessionPlanner {
     private fun Map<SessionPhase, Int>.getValueOrDefault(phase: SessionPhase): Int = this[phase] ?: 0
 
     /**
+     * Fluency focus (12 Dec 2026, [LearnerFocus]): about 80 % Hören + Produzieren, every other phase keeps at least one
+     * minute and Behalten keeps its share so due reviews do not decay. Same scaling as [phaseBudgets].
+     */
+    val FLUENCY_BUDGET: Map<SessionPhase, Int> = mapOf(
+        SessionPhase.DISCOVER to 1, SessionPhase.INPUT to 1, SessionPhase.LANGUAGE to 2,
+        SessionPhase.LISTEN to 13, SessionPhase.PRODUCE to 15, SessionPhase.REFINE to 1, SessionPhase.RETAIN to 2
+    )
+
+    fun fluencyBudgets(targetMinutes: Int): Map<SessionPhase, Int> {
+        require(targetMinutes in 1..60) { "Target session duration must be between 1 and 60 minutes." }
+        val source = FLUENCY_BUDGET
+        val sourceTotal = source.values.sum()
+        val minimumPerPhase = if (targetMinutes >= SessionPhase.LOOP.size) 1 else 0
+        val distributable = targetMinutes - minimumPerPhase * SessionPhase.LOOP.size
+        // The minute floors already cover the small phases, so only Hören/Produzieren/Behalten/Sprachgefühl share the rest.
+        val exact = SessionPhase.LOOP.associateWith { phase ->
+            (source.getValueOrDefault(phase) - minimumPerPhase).coerceAtLeast(0).toDouble() * distributable /
+                (sourceTotal - minimumPerPhase * SessionPhase.LOOP.size).coerceAtLeast(1)
+        }
+        val scaled = exact.mapValues { (_, v) -> kotlin.math.floor(v).toInt() + minimumPerPhase }.toMutableMap()
+        var remaining = targetMinutes - scaled.values.sum()
+        val order = SessionPhase.LOOP.sortedByDescending { exact.getValue(it) - kotlin.math.floor(exact.getValue(it)) }
+        var i = 0
+        while (remaining > 0) { val ph = order[i % order.size]; scaled[ph] = scaled.getValue(ph) + 1; remaining--; i++ }
+        return scaled
+    }
+
+    private fun fluencyReason(budgets: Map<SessionPhase, Int>, primary: C1SkillDomain): PlanReason {
+        val focus = (budgets[SessionPhase.LISTEN] ?: 0) + (budgets[SessionPhase.PRODUCE] ?: 0)
+        val total = budgets.values.sum().coerceAtLeast(1)
+        return PlanReason(
+            PlanReasonKind.LEARNER_FOCUS, null, primary,
+            "Dein Schwerpunkt: flüssig sprechen und schnelles Alltagsdeutsch verstehen. $focus von $total Min gehen an Hören und Sprechen, bis deine Messwerte dort das Ziel erreichen.",
+            listOf(focus, total)
+        )
+    }
+
+    /**
      * Assemble the blueprint. `anchorId`/`anchorType` tie reading, listening and vocabulary
      * to one authentic topic so the session is one connected experience (§7.13).
      */
@@ -403,7 +495,9 @@ object DailySessionPlanner {
         // Adaptive need overrides the weekly rhythm; otherwise keep the planned profile.
         val profile = if (input.weaknessScores.isNotEmpty()) profileForSkill(primary, input.weeklyProfile)
         else input.weeklyProfile
-        val budgets = phaseBudgets(profile, input.duration, input.targetMinutes ?: input.duration.minutes)
+        val fluency = primary in input.fluencyFocus
+        val budgets = if (fluency) fluencyBudgets(input.targetMinutes ?: input.duration.minutes)
+        else phaseBudgets(profile, input.duration, input.targetMinutes ?: input.duration.minutes)
         val hasAuthenticAnchor = anchorType != "UnanchoredSession" && anchorId.isNotBlank()
         val phases = SessionPhase.LOOP.map { phase ->
             SessionPhasePlan(
@@ -423,7 +517,8 @@ object DailySessionPlanner {
             secondarySkill = secondary,
             phases = phases,
             reviewItemIds = reviewItemIds,
-            reasons = explain(input, primary, profile, budgets),
+            reasons = (if (fluency) listOf(fluencyReason(budgets, primary)) else emptyList()) +
+                explain(input, primary, profile, budgets),
             objectiveDe = if (hasAuthenticAnchor) {
                 "Verstehe „$topic“ aus einer authentischen Quelle und verwende die neuen Ausdrücke aktiv."
             } else {

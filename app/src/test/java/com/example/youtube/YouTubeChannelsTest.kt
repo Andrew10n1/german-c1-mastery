@@ -36,6 +36,21 @@ class YouTubeChannelsTest {
         assertTrue("UMGANGSSPRACHE" in YouTubeChannelRegistry.byId("yt_holzkopf")!!.tags)
     }
 
+    @Test fun dailyPickGivesTwoInformalSlotsAndReachesEveryChannel() {
+        val informal = YouTubeChannelRegistry.informal
+        assertTrue(informal.size >= 12)
+        assertTrue(informal.count { "SCHWAEBISCH" in it.tags } >= 2)
+        val seen = mutableSetOf<String>()
+        for (day in 0 until 60) {
+            val pick = YouTubeChannelRegistry.dailyPick(day)
+            assertEquals(3, pick.size)
+            assertEquals(3, pick.map { it.id }.toSet().size)
+            assertEquals(2, pick.count { it in informal })
+            seen += pick.map { it.id }
+        }
+        assertEquals(YouTubeChannelRegistry.channels.map { it.id }.toSet(), seen)
+    }
+
     @Test fun catalogueLinkOutsMapToInAppChannels() {
         assertEquals("yt_easy_german", YouTubeChannelRegistry.forResourceUrl("https://www.youtube.com/@EasyGerman")?.id)
         assertEquals("yt_arte", YouTubeChannelRegistry.forResourceUrl("https://www.arte.tv/de/")?.id)

@@ -42,6 +42,9 @@ private val Violet = Color(0xFFCABDFF)
 private val Progress = Color(0xFF5AD395)
 internal const val VOCAB_SESSION_SIZE = 10
 
+/** Label for vocabulary meanings: written by a model, not checked by a person (owner rule 1). */
+internal const val VOCAB_MEANING_PROVENANCE = "Bedeutung modellgeschätzt"
+
 internal data class VocabClozeContent(
     val masked: String?, val answer: String, val meaning: String, val grammar: String?,
     val translation: String? = null, val contextDe: String? = null, val contextEn: String? = null
@@ -115,7 +118,11 @@ internal fun VocabClozeCard(
             VocabPanel {
                 Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(role = Role.Button, onClickLabel = if (expanded) "Satzübersetzung ausblenden" else "Satzübersetzung anzeigen") { expanded = !expanded }
                     .semantics { stateDescription = if (expanded) "Ausgeklappt" else "Eingeklappt" }.testTag("vocab_toggle_translation"), verticalAlignment = Alignment.CenterVertically) {
-                    Text(content.meaning.ifBlank { "Keine Wortbedeutung hinterlegt" }, color = Ivory, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                    Column(Modifier.weight(1f)) {
+                        Text(content.meaning.ifBlank { "Keine Wortbedeutung hinterlegt" }, color = Ivory, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+                        // 12 Dec 2026 (owner rule 1): the bundled meanings are machine-written, so they carry the honest label.
+                        if (content.meaning.isNotBlank()) Text(VOCAB_MEANING_PROVENANCE, color = Muted, fontSize = 11.sp, modifier = Modifier.testTag("vocab_meaning_provenance"))
+                    }
                     Icon(if (expanded) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, null, tint = Ivory, modifier = Modifier.size(18.dp))
                 }
                 if (expanded) {

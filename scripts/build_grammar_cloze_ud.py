@@ -84,6 +84,39 @@ PATTERNS = {
                      "quota": {"gsd": 110, "hdt": 0, "tatoeba": 40}},
     "praep_dativ": {"file": "c1_cloze_gram_012_praep_dativ.json", "pillar": "NOMINALISIERUNG",
                     "quota": {"gsd": 75, "hdt": 0, "tatoeba": 75}},
+    # 12 Dec 2026 (engine wave 2): the two pillars that had no real-sentence items.
+    "adverbial_endungslos": {"file": "c1_cloze_gram_013_verb_adverb.json", "pillar": "VERB_ADVERB",
+                             "quota": {"gsd": 150, "hdt": 0, "tatoeba": 0}},
+    "konnektor_subjunktion": {"file": "c1_cloze_gram_014_rhetorik_konnektor.json", "pillar": "RHETORIK",
+                              "quota": {"gsd": 150, "hdt": 0, "tatoeba": 0}},
+}
+
+# --- Verb + Adverb (12 Dec 2026) -----------------------------------------------------------------
+# An adjective that modifies a verb (UD ADJ, deprel advmod, head VERB, positive degree) takes no ending in German.
+# Gap = the endingless form; distractors = the same lemma with -e / -em / -en, none of which can stand adverbially.
+# (-er is left out on purpose: "deutlicher" is also the comparative adverb.) Lemmas ending in -e/-el/-er/-en are
+# skipped because their inflected forms drop or keep the e irregularly (leise, dunkel, sicher, offen).
+ADV_ENDINGS = ("e", "em", "en")
+ADV_SKIP_SUFFIX = ("e", "el", "er", "en")
+
+# --- Rhetorik: subordinating connector by logical relation (12 Dec 2026) -------------------------
+# Gap = the subordinating conjunction (UD SCONJ, deprel mark). Distractors come from relations that cannot replace the
+# answer without changing the logic of the sentence. Pairs that often both fit were removed by hand: kausal vs modal
+# (weil / indem), konsekutiv vs kausal (sodass / weil). Konditional, final and temporal connectors are not used at all:
+# they overlap with kausal and konzessiv too often for a rule to tell.
+KONNEKTOR_CLASS = {
+    "obwohl": "konzessiv", "obgleich": "konzessiv", "wenngleich": "konzessiv", "obschon": "konzessiv",
+    "weil": "kausal", "da": "kausal", "zumal": "kausal",
+    "sodass": "konsekutiv",
+    "indem": "modal",
+}
+# The same sentence can serve several patterns; the 9 Dec patterns keep their ids, newer ones get a suffix.
+ID_SUFFIX = {"adverbial_endungslos": "-va", "konnektor_subjunktion": "-rk"}
+KONNEKTOR_DISTRACTORS = {
+    "konzessiv": ["weil", "sodass", "indem"],
+    "kausal": ["obwohl", "sodass", "wohingegen"],
+    "konsekutiv": ["obwohl", "indem", "wohingegen"],
+    "modal": ["obwohl", "sodass", "wohingegen"],
 }
 
 SOURCES = {
@@ -104,6 +137,8 @@ RULE_TEXT = {
     "passiv_vorgang": "Vorgangspassiv: werden + Partizip, Luecke = werden-Form",
     "passiv_modal": "Passiv mit Modalverb: Partizip + werden + Modalverb, Luecke = werden",
     "praep_dativ": "Praeposition + Dativ-Artikel, Luecke = Artikel",
+    "adverbial_endungslos": "Adjektiv als Adverb beim Verb (endungslos), Luecke = Adjektivform",
+    "konnektor_subjunktion": "Subjunktion nach logischer Beziehung, Luecke = Subjunktion",
 }
 
 
@@ -280,6 +315,52 @@ def ud_dativ(sent, spans):
     return out if len(out) == 1 else []  # one clean preposition phrase per sentence
 
 
+def ud_adverbial(sent, spans, known=None):
+    """Verb + adverbially used adjective (endingless). One clean candidate per sentence.
+
+    [known]: adjective lemmas seen at least twice in the corpus; rarer ones (typos, hapax compounds) are skipped."""
+    toks = {t["id"]: t for t in sent["tokens"]}
+    out = []
+    for t in sent["tokens"]:
+        head = toks.get(t["head"])
+        if t["upos"] != "ADJ" or t["deprel"] != "advmod" or not head or head["upos"] != "VERB":
+            continue
+        form, lemma = t["form"], t["lemma"]
+        if form != lemma or form != form.lower() or not form.isalpha() or len(form) < 4:
+            continue
+        if t["feats"].get("Degree", "Pos") != "Pos" or form.endswith(ADV_SKIP_SUFFIX):
+            continue
+        if known is not None and lemma not in known:
+            continue
+        if spans.get(t["id"]) is None:
+            continue
+        nxt = toks.get(t["id"] + 1)
+        if nxt and nxt["upos"] in ("NOUN", "PROPN", "ADJ", "NUM", "DET"):
+            continue  # "____ Ergebnisse": an inflected attributive form would also fit
+        out.append(("adverbial_endungslos", t["id"], form, [form] + [form + e for e in ADV_ENDINGS]))
+    return out if len(out) == 1 else []
+
+
+def ud_konnektor(sent, spans):
+    """Subordinating connector chosen by logical relation. Exactly one candidate per sentence."""
+    toks = {t["id"]: t for t in sent["tokens"]}
+    out = []
+    for t in sent["tokens"]:
+        if t["deprel"] != "mark" or t["upos"] != "SCONJ":
+            continue
+        clause = toks.get(t["head"])
+        if not clause or clause["deprel"] != "advcl":
+            continue  # "zu der Zeit, da ...": relative/temporal use, not an adverbial clause
+        low = t["form"].lower()
+        if low not in KONNEKTOR_CLASS or spans.get(t["id"]) is None:
+            continue
+        opts = [low] + KONNEKTOR_DISTRACTORS[KONNEKTOR_CLASS[low]]
+        if t["form"][0].isupper():
+            opts = [o[0].upper() + o[1:] for o in opts]
+        out.append(("konnektor_subjunktion", t["id"], t["form"], opts))
+    return out if len(out) == 1 else []
+
+
 # --- Tatoeba rules (regex + UD lexicon) ----------------------------------------------------------
 TOKEN = re.compile(r"[A-Za-zÄÖÜäöüß]+|[^\sA-Za-zÄÖÜäöüß]")
 
@@ -388,7 +469,7 @@ def make_item(pattern, src_key, sid, source_title, gap, answer, options, author=
         auth = author
     else:
         meta = SOURCES[src_key]
-        item_id, src_url, auth = "%s%s" % (meta["id"], sid), meta["url"], meta["author"]
+        item_id, src_url, auth = "%s%s%s" % (meta["id"], sid, ID_SUFFIX.get(pattern, "")), meta["url"], meta["author"]
     item = {"id": item_id,
             "pillar": PATTERNS[pattern]["pillar"], "topic": pattern, "type": "cloze_mc", "prompt": PROMPT,
             "sentence_gap": gap, "answer": answer, "options": opts, "source": meta["source"]}
@@ -438,19 +519,20 @@ def select(pools, cap, quota):
 
 def collect_ud(path, key, lo=45, hi=140):
     pools = collections.defaultdict(list)
-    sents = []
     with open_text(path) as f:
-        for s in parse_conllu(f):
-            sents.append(s)
-            if not text_ok(s["text"], lo, hi):
-                continue
-            spans = align(s)
-            if spans is None:
-                continue
-            for pat, tid, ans, opts in ud_passiv(s) + ud_dativ(s, spans):
-                gap = make_gap(s, tid, spans)
-                if gap:
-                    pools[pat].append(make_item(pat, key, s["sent_id"], "Satz-ID " + s["sent_id"], gap, ans, opts))
+        sents = list(parse_conllu(f))
+    adj_freq = collections.Counter(t["lemma"] for s in sents for t in s["tokens"] if t["upos"] == "ADJ")
+    known = {k for k, v in adj_freq.items() if v >= 2}
+    for s in sents:
+        if not text_ok(s["text"], lo, hi):
+            continue
+        spans = align(s)
+        if spans is None:
+            continue
+        for pat, tid, ans, opts in ud_passiv(s) + ud_dativ(s, spans) + ud_adverbial(s, spans, known) + ud_konnektor(s, spans):
+            gap = make_gap(s, tid, spans)
+            if gap:
+                pools[pat].append(make_item(pat, key, s["sent_id"], "Satz-ID " + s["sent_id"], gap, ans, opts))
     return pools, sents
 
 
@@ -475,6 +557,7 @@ def main(argv=None):
     ap.add_argument("--tatoeba", help="deu_sentences_detailed.tsv(.bz2) path/URL")
     ap.add_argument("--out-dir", default="app/src/main/assets")
     ap.add_argument("--cap", type=int, default=DEFAULT_CAP)
+    ap.add_argument("--only", action="append", default=[], help="write only these patterns (repeatable)")
     a = ap.parse_args(argv)
     if not (a.gsd or a.hdt or a.tatoeba):
         ap.error("give at least one source")
@@ -495,6 +578,8 @@ def main(argv=None):
             print("tatoeba %s: %d candidates" % (p, len(items)), file=sys.stderr)
     os.makedirs(a.out_dir, exist_ok=True)
     for p, cfg in PATTERNS.items():
+        if a.only and p not in a.only:
+            continue
         items = select(pools[p], a.cap, cfg["quota"])
         ids = [i["id"] for i in items]
         assert len(ids) == len(set(ids))

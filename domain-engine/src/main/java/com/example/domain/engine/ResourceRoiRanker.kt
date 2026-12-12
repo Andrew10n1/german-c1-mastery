@@ -16,7 +16,16 @@ data class LearnerTextSignals(
     val comfort: TextLevelEstimator.Band? = null,
     val interests: Set<String> = emptySet(),
     /** True when today's plan trains listening (weekly focus or a listening weakness): transcripts of videos/podcasts gain. */
-    val preferListening: Boolean = false
+    val preferListening: Boolean = false,
+    /** Content fingerprints practised recently ([StudyHistory.blocked]); never offered again within the block window. */
+    val blockedFingerprints: Set<String> = emptySet(),
+    /** Learner accuracy per source over enough answers ([StudyHistory.sourceAccuracy]); steers toward productive difficulty. */
+    val sourceAccuracy: Map<String, Double> = emptyMap(),
+    /**
+     * True when the learner's weak spot is fast, informal everyday speech (Umgangssprache): spoken material in an informal
+     * or mixed register gains [ResourceRoiRanker.REGISTER_BONUS_INFORMAL] / [ResourceRoiRanker.REGISTER_BONUS_MIXED].
+     */
+    val preferInformal: Boolean = false
 )
 
 /** One ranked text with the evidence behind its place. [whyDe] contains only counts the ranker really used. */
@@ -28,7 +37,9 @@ data class RankedText(
     /** The kind this text serves best for the learner (highest need × yield), or null when it yields nothing. */
     val focusKind: ArticleExerciseKind?,
     val minutes: Double,
-    val whyDe: String
+    val whyDe: String,
+    /** The text matches a declared interest topic; used only as a tie-breaker in [ResourceRoiRanker.rank]. */
+    val interestHit: Boolean = false
 )
 
 /**
@@ -39,8 +50,9 @@ data class RankedText(
  * practice = Σ need·min(yield, cap)/cap ÷ Σ need, in 0..1: the share of the learner's need this text can actually serve.
  * fit: same band as comfort 1.0, one band harder 0.85 (stretch), one easier 0.5, further 0.15; text band unknown 0.3;
  *   learner uncalibrated 0.5 for every text.
- * value = 0.55·practice + 0.30·fit + 0.15·interest (+ [LISTENING_BONUS] for a video/podcast transcript when the learner's
- *   plan prefers listening); score = value ÷ (1 + max(0, minutes − 8) ÷ 8), minutes = words ÷ 150 + 0.75 per exercise offered
+ * value = 0.60·practice + 0.40·fit (+ [LISTENING_BONUS] for a video/podcast transcript when the learner's plan prefers
+ *   listening, + [REGISTER_BONUS_INFORMAL]/[REGISTER_BONUS_MIXED] for informal spoken material when the learner's weak spot is
+ *   informal speech, ± the per-source difficulty zone). Interests are not in the value: they only break near-ties, see [rank]; score = value ÷ (1 + max(0, minutes − 8) ÷ 8), minutes = words ÷ 150 + 0.75 per exercise offered
  *   (for media the transcript length stands in for the listening time).
  * Weights are priors (documented in docs/instinct/2026-12-12-resource-pipeline.md), not fitted to learner outcomes.
  * WORD_ORDER is not ranked: the daily card renders multiple-choice kinds only.
@@ -55,6 +67,14 @@ object ResourceRoiRanker {
     const val MINUTES_PER_EXERCISE = 0.75
     const val EXERCISES_OFFERED = 3
     const val LISTENING_BONUS = 0.15
+    /** Value added for spoken INFORMAL / MIXED material when [LearnerTextSignals.preferInformal]; smaller than a clear skill gap. */
+    const val REGISTER_BONUS_INFORMAL = 0.10
+    const val REGISTER_BONUS_MIXED = 0.05
+    /** Score distance from the best text within which a declared interest may choose the topic. */
+    const val INTEREST_BAND = 0.03
+    /** Value change for a source whose learner accuracy is in the productive zone / outside it ([StudyHistory]). */
+    const val SOURCE_ZONE_BONUS = 0.05
+    const val SOURCE_ZONE_PENALTY = 0.10
 
     val RANKED_KINDS: List<ArticleExerciseKind> = listOf(
         ArticleExerciseKind.GAP, ArticleExerciseKind.CONNECTOR, ArticleExerciseKind.PREPOSITION
@@ -114,18 +134,63 @@ object ResourceRoiRanker {
         val interestHit = signals.interests.isNotEmpty() &&
             InterestTopics.topicsOfText(text.title, text.sourceName, text.text).any { t -> signals.interests.any { it.equals(t, ignoreCase = true) } }
         val listeningHit = signals.preferListening && text.media != StudyMediaKind.ARTICLE
-        val value = 0.55 * practice + 0.30 * f + 0.15 * (if (interestHit) 1.0 else 0.0) + (if (listeningHit) LISTENING_BONUS else 0.0)
+        val registerValue = registerBonus(text, signals)
+        val zone = sourceZone(signals.sourceAccuracy[text.sourceName])
+        val zoneValue = when (zone) { SourceZone.PRODUCTIVE -> SOURCE_ZONE_BONUS; SourceZone.TOO_EASY, SourceZone.TOO_HARD -> -SOURCE_ZONE_PENALTY; null -> 0.0 }
+        // Interests are deliberately NOT part of the value (owner rule 12 Dec 2026): skills and mistakes decide the priority;
+        // interests only pick the topic among texts that already fit equally well, see [rank].
+        val value = 0.60 * practice + 0.40 * f + (if (listeningHit) LISTENING_BONUS else 0.0) + registerValue + zoneValue
         val m = minutes(text.text)
         val score = value / (1.0 + maxOf(0.0, m - TARGET_MINUTES) / TARGET_MINUTES)
         val focus = RANKED_KINDS.filter { y.getValue(it) > 0 }
             .maxWithOrNull(compareBy<ArticleExerciseKind> { need.getValue(it) * minOf(y.getValue(it), YIELD_CAP) }.thenByDescending { it.ordinal })
-        return RankedText(text, score, y, focus, m, why(focus, y, need, text.band, signals.comfort, interestHit, listeningHit))
+        return RankedText(text, score, y, focus, m, why(focus, y, need, text.band, signals.comfort, interestHit, listeningHit, zone, signals.sourceAccuracy[text.sourceName], text.register.takeIf { registerValue > 0.0 }), interestHit)
     }
 
-    /** Ranked best first; ties keep the input order (stable sort), so callers' prior ordering still decides ties. */
+    /**
+     * Register bonus: only spoken material (video/podcast) counts, because the weak spot is understanding informal speech,
+     * and only when the learner's signals say so. Articles never gain.
+     */
+    fun registerBonus(text: RealTextAttachment, signals: LearnerTextSignals): Double {
+        if (!signals.preferInformal || text.media == StudyMediaKind.ARTICLE) return 0.0
+        return when (text.register) {
+            TextRegister.INFORMAL -> REGISTER_BONUS_INFORMAL
+            TextRegister.MIXED -> REGISTER_BONUS_MIXED
+            else -> 0.0
+        }
+    }
+
+    /**
+     * Whether informal spoken material should be favoured. The owner stated fast informal everyday speech as his weak spot
+     * (12 Dec 2026), so the default is true; it turns off once every informal source he has enough answers on is in the
+     * too-easy zone ([StudyHistory.TOO_EASY]), i.e. the evidence says the weakness is gone.
+     */
+    fun preferInformal(informalSources: Set<String>, sourceAccuracy: Map<String, Double>): Boolean {
+        val measured = informalSources.mapNotNull { sourceAccuracy[it] }
+        return measured.isEmpty() || measured.any { it <= StudyHistory.TOO_EASY }
+    }
+
+    enum class SourceZone { TOO_EASY, PRODUCTIVE, TOO_HARD }
+
+    fun sourceZone(accuracy: Double?): SourceZone? = when {
+        accuracy == null -> null
+        accuracy > StudyHistory.TOO_EASY -> SourceZone.TOO_EASY
+        accuracy < StudyHistory.TOO_HARD -> SourceZone.TOO_HARD
+        else -> SourceZone.PRODUCTIVE
+    }
+
+    /**
+     * Ranked best first. Priority comes from the learner's evidence only (score). Interests act as a topic tie-breaker:
+     * among the texts whose score is within [INTEREST_BAND] of the best, those matching a declared interest come first;
+     * everything else keeps score order. So an interesting but less useful text can never displace a clearly better fit.
+     * Ties keep the input order (stable sort).
+     */
     fun rank(texts: List<RealTextAttachment>, ranks: Map<String, Int>, signals: LearnerTextSignals): List<RankedText> {
         val n = need(signals)
-        return texts.map { rankOne(it, ranks, signals, n) }.sortedByDescending { it.score }
+        val byScore = texts.map { rankOne(it, ranks, signals, n) }.sortedByDescending { it.score }
+        val best = byScore.firstOrNull()?.score ?: return emptyList()
+        val (top, rest) = byScore.partition { it.score >= best - INTEREST_BAND }
+        return top.sortedByDescending { it.interestHit } + rest
     }
 
     private fun why(
@@ -135,7 +200,10 @@ object ResourceRoiRanker {
         band: TextLevelEstimator.Band?,
         comfort: TextLevelEstimator.Band?,
         interestHit: Boolean,
-        listeningHit: Boolean = false
+        listeningHit: Boolean = false,
+        zone: SourceZone? = null,
+        sourceAcc: Double? = null,
+        register: TextRegister? = null
     ): String {
         val parts = mutableListOf<String>()
         if (focus != null) {
@@ -155,8 +223,13 @@ object ResourceRoiRanker {
                 else -> "Niveau (Schätzung) ${band.labelDe}."
             }
         }
-        if (interestHit) parts += "Passt zu einem deiner Themen."
+        if (interestHit) parts += "Thema aus deinen Interessen (bei gleich gutem Übungswert)."
         if (listeningHit) parts += "Heute zählt Hören: erst ansehen oder anhören, dann üben."
+        if (register == TextRegister.INFORMAL) parts += "Echtes Alltagsdeutsch (umgangssprachlich, schnell): genau dein Schwachpunkt."
+        else if (register == TextRegister.MIXED) parts += "Lockeres Gespräch statt Nachrichtendeutsch."
+        if (zone == SourceZone.PRODUCTIVE && sourceAcc != null) {
+            parts += "Bei dieser Quelle lagst du bisher bei ${(sourceAcc * 100).toInt()} % richtig: gute Herausforderung."
+        }
         return parts.joinToString(" ")
     }
 }

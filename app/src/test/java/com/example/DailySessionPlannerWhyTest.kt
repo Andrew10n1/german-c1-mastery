@@ -84,6 +84,41 @@ class DailySessionPlannerWhyTest {
         assertNull(DailySessionPlanner.hoerbuchStint(l, skill, 11, 30, available = false))
     }
 
+    /** 12 Dec 2026: the everyday-speech drill takes the Produce minutes shadowing leaves, on speaking days only. */
+    @Test
+    fun alltagStintUsesTheProduceMinutesShadowingLeaves() {
+        val sp = SessionProfile.SPEAKING
+        val stint = DailySessionPlanner.alltagStint(sp, C1SkillDomain.SPEAKING, 15, shadowMinutes = 5, dueCount = 4)
+        assertEquals(8, stint?.minutes)
+        assertEquals(true, stint?.textDe?.contains("4 Wendungen fällig"))
+        assertEquals(4, DailySessionPlanner.alltagStint(sp, C1SkillDomain.SPEAKING, 9, shadowMinutes = 5)?.minutes)
+        assertNull(DailySessionPlanner.alltagStint(sp, C1SkillDomain.SPEAKING, 6, shadowMinutes = 4))
+        assertNull(DailySessionPlanner.alltagStint(SessionProfile.READING, C1SkillDomain.READING, 15))
+        assertNull(DailySessionPlanner.alltagStint(sp, C1SkillDomain.SPEAKING, 15, available = false))
+    }
+
+    /** 12 Dec 2026 engine wave 2: real-voice shadowing on speaking days only, sized from the Produce budget. */
+    @Test
+    fun shadowingStintOnlyWhenSpeakingLeads() {
+        val sp = SessionProfile.SPEAKING
+        assertEquals(5, DailySessionPlanner.shadowingStint(sp, C1SkillDomain.SPEAKING, 13)?.minutes)
+        assertEquals(3, DailySessionPlanner.shadowingStint(SessionProfile.BALANCED, C1SkillDomain.SPEAKING, 7)?.minutes)
+        assertNull(DailySessionPlanner.shadowingStint(sp, C1SkillDomain.SPEAKING, 3))
+        assertNull(DailySessionPlanner.shadowingStint(SessionProfile.READING, C1SkillDomain.READING, 13))
+        assertNull(DailySessionPlanner.shadowingStint(sp, C1SkillDomain.SPEAKING, 13, available = false))
+        val plan = build(
+            PlannerInput(
+                duration = SessionDuration.STANDARD_35, targetMinutes = 35,
+                weeklyProfile = SessionProfile.SPEAKING,
+                weaknessScores = mapOf(C1SkillDomain.SPEAKING to 0.5f),
+                weaknessEvidenceCounts = mapOf(C1SkillDomain.SPEAKING to 2)
+            )
+        )
+        val model = whyTodayModel(plan, hoerbuchDaysSince = null)!!
+        assertNotNull(model.shadowing)
+        assertTrue(model.lines.any { it.second.contains("echter Sprecherstimme") })
+    }
+
     @Test
     fun whyModelCombinesReasonsAndHoerbuchStint() {
         val plan = build(

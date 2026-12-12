@@ -25,6 +25,20 @@ object RealProbeRotation {
             }
     }
 
+    /** Probe-id prefixes of the everyday banks: colloquial reduced forms/particles and Schwäbisch (12 Dec 2026). */
+    val EVERYDAY_PREFIXES = listOf("cloze_ugs-", "cloze_schwaeb-")
+    const val EVERYDAY_PER_BANK_PER_DAY = 12
+
+    /**
+     * Owner focus (12 Dec 2026): fast informal German and Schwäbisch every day. Takes [perBank] items from each
+     * everyday bank, day-seeded like [forDay]; duplicates of the pillar slice are removed by the caller's distinctBy.
+     */
+    fun everyday(items: List<C1QuizItem>, epochDay: Long, perBank: Int = EVERYDAY_PER_BANK_PER_DAY): List<C1QuizItem> =
+        EVERYDAY_PREFIXES.flatMapIndexed { i, prefix ->
+            items.filter { it.id.startsWith(prefix) }.sortedBy { it.id }
+                .shuffled(java.util.Random(epochDay * 53 + i)).take(perBank)
+        }
+
     fun isRealSourced(item: C1QuizItem): Boolean = !item.isAiGenerated && !item.sourceResourceUrl.isNullOrBlank()
 
     /** 0 = real sourced, 1 = generated for this learner, 2 = other. Lower ranks first. */

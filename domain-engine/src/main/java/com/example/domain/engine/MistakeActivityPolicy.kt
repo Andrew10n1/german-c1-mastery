@@ -12,7 +12,7 @@ import com.example.data.local.MistakeLedgerEntity
  * order) then stayed on for good. Two rules fix that without deleting anything:
  *  - the planner only sees mistakes seen within [ACTIVE_WINDOW_DAYS]; older rows stay in the ledger;
  *  - a correct quiz answer of the same [com.example.domain.model.ErrorArchetype] is one repair pass for the
- *    oldest open production mistake of that archetype, with the quiz rule (1 pass, 2 for recurring errors).
+ *    oldest open production mistake of that archetype; [PRODUCTION_PASSES] independent passes resolve it.
  * Pure functions; the controller does the I/O.
  */
 object MistakeActivityPolicy {
@@ -36,10 +36,32 @@ object MistakeActivityPolicy {
             .filter { !it.isResolved && isProductionMistake(it) && it.archetypeId == archetypeId }
             .minWithOrNull(compareBy<MistakeLedgerEntity> { it.lastSeenAt }.thenBy { it.mistakeKey })
 
-    /** One clean repair pass; resolves after 1 pass, or 2 when the error recurred (same rule as quiz mistakes). */
+    /**
+     * Clean passes a production mistake needs (owner rule, 12 Dec 2026): mastered only after correct use in several
+     * independent contexts. Each pass is a correct answer to a DIFFERENT exercise of the same error type, so 3 passes are
+     * 3 independent contexts; a recurring error needs 4.
+     */
+    const val PRODUCTION_PASSES = 3
+
+    fun requiredProductionPasses(mistake: MistakeLedgerEntity): Int =
+        if (mistake.occurrences >= 2) PRODUCTION_PASSES + 1 else PRODUCTION_PASSES
+
+    /** One clean repair pass from an independent exercise; resolves after [requiredProductionPasses]. */
     fun applyRepairPass(mistake: MistakeLedgerEntity, nowMs: Long): MistakeLedgerEntity {
         val passes = mistake.remediationPasses + 1
-        val required = if (mistake.occurrences >= 2) 2 else 1
+        val required = requiredProductionPasses(mistake)
         return mistake.copy(remediationPasses = passes, isResolved = passes >= required, lastSeenAt = nowMs)
     }
+
+    /**
+     * A production mistake seen again (owner's diagnosis, 12 Dec 2026: track recurrence). The ledger keeps one row per
+     * error, so a repeat counts up [MistakeLedgerEntity.occurrences], reopens the row and restarts the repair passes;
+     * with occurrences >= 2 it then needs one extra independent correct use ([requiredProductionPasses]).
+     */
+    fun recordOccurrence(existing: MistakeLedgerEntity?, fresh: MistakeLedgerEntity): MistakeLedgerEntity =
+        fresh.copy(
+            occurrences = (existing?.occurrences ?: 0) + 1,
+            remediationPasses = 0,
+            isResolved = false
+        )
 }
