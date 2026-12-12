@@ -16,6 +16,9 @@ import java.net.URL
 
 
 object PodcastRssClient {
+    private const val ITEM_END_TAG = "</item>"
+    private val ITEM_END = Regex(ITEM_END_TAG, RegexOption.IGNORE_CASE)
+
 
     /** Published transcript formats the app reads, best first (see [PodcastTranscriptRepository.parse]). */
     private val TRANSCRIPT_PREFERENCE = listOf("text/vtt", "application/srt", "application/x-subrip", "application/json", "text/plain")
@@ -146,9 +149,12 @@ object PodcastRssClient {
                         ensureActive()
                         val n = reader.read(buffer)
                         if (n < 0) break
+                        // Bug sweep 12 Dec 2026 (BA-20): count only in the new chunk (plus 6 chars of overlap for a tag
+                        // split across reads); re-scanning the whole buffer after every chunk was quadratic on big feeds.
+                        val scanFrom = (result.length - (ITEM_END_TAG.length - 1)).coerceAtLeast(0)
                         result.append(buffer, 0, n)
                         require(result.length <= 2_000_000) { "Podcast-Feed überschreitet das Größenlimit" }
-                        itemCount = Regex("</item>", RegexOption.IGNORE_CASE).findAll(result).count()
+                        itemCount += ITEM_END.findAll(result, scanFrom).count()
                     }
                     // parseRssReader stops at item eight; closing channel tags are not required.
                     result.toString()

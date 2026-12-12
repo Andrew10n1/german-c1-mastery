@@ -22,6 +22,18 @@ class FsrsPersonalizationStoreTest {
         assertEquals(1, r[1].grade)
     }
 
+    @Test fun appendAfterATornLastLineKeepsTheNewReview() {
+        // Bug sweep 12 Dec 2026 (BA-19): a kill mid-append leaves a line without its newline.
+        val dir = tmp()
+        val s = FsrsPersonalizationStore(dir)
+        s.appendReview("a", 5L, 3)
+        File(dir, "fsrs_review_log.tsv").appendText("b\t7")
+        s.appendReview("c", 9L, 2)
+        val r = s.loadReviews()
+        assertEquals(listOf("a", "c"), r.map { it.cardId })
+        assertEquals(2, r[1].grade)
+    }
+
     @Test fun saveAndRollbackKeepsPrevious() {
         val s = FsrsPersonalizationStore(tmp())
         val w1 = FsrsWeights.DEFAULT.copy(growth = 1.2f)

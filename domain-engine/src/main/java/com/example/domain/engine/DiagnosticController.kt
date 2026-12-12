@@ -97,6 +97,10 @@ class DiagnosticController(
     // uses. Default keeps the legacy model so existing tests are unaffected.
     internal val srsSchedulingConfigProvider: () -> SrsSchedulingConfig = { SrsSchedulingConfig() }
 ) {
+    /** Last plan whose EVPM predictions were recorded (bug sweep 12 Dec 2026: no duplicate rows per rebuild). */
+    @Volatile
+    private var lastRecordedPredictionKey: String? = null
+
 
     val authenticLessons = lessonDao?.observeLessons()
         ?: kotlinx.coroutines.flow.flowOf(emptyList<com.example.data.local.AuthenticLessonEntity>())
@@ -1144,7 +1148,17 @@ class DiagnosticController(
                 controllerVersion = "adaptive-controller-v2-irt"
             )
         }
-        if (predictionsToRecord.isNotEmpty()) {
+        // Bug sweep 12 Dec 2026: the plan is rebuilt every minute while the app is open and after every answer, and
+        // each rebuild used to insert one prediction per beat. The table grew without bound and calibration re-read
+        // and paired all of it (quadratic) on every rebuild, so the app slowed down over weeks. Record a plan only
+        // when it differs from the last recorded one, and prune predictions past the calibration horizon.
+        val predictionKey = EvpmCalibrationEngine.planKey(stintPlan.orderedBeats, now)
+        val recordPredictions = predictionsToRecord.isNotEmpty() && predictionKey != lastRecordedPredictionKey
+        if (recordPredictions) {
+            lastRecordedPredictionKey = predictionKey
+            runCatching { dao.deleteEvpmPredictionsBefore(now - EvpmCalibrationEngine.PREDICTION_RETENTION_MS) }
+        }
+        if (recordPredictions) {
             // D-37 (29 Nov 2026): the insert runs directly in this suspend function
             // instead of a fire-and-forget MainScope launch. The old scope was never
             // cancelled with the controller, so the write could outlive the plan
@@ -2976,6 +2990,7 @@ class DiagnosticController(
 
     suspend fun deleteAllLearnerData() {
         dao.deleteAllLearnerData()
+        lastRecordedPredictionKey = null
         ensureInitialized()
     }
 
