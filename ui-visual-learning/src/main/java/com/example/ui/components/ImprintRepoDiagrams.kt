@@ -2,6 +2,10 @@ package com.example.ui.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.animation.animateContentSize
+import androidx.compose.ui.unit.sp
+import com.example.ui.ds.sonareGlass
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -164,6 +168,10 @@ fun stableNonSolvedTileIndices(puzzle: ClauseSnapPuzzle): List<Int> {
 
 /**
  * Interactive Clause Snap Puzzle from visualLessonDecks.ts.
+ *
+ * Premium wave 2 (12 Dec 2026): the tray is a lit sentence line (glass panel, numbered ghost slots
+ * when empty, placed parts as violet tiles in the reading serif); the pool is glass pills with a
+ * tick on each tap. Tags, texts asserted by tests and the evidence callbacks are unchanged.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -174,121 +182,172 @@ private fun ClauseSnapTiles(
     onUncheck: () -> Unit,
     palette: VibePalette
 ) {
-            Surface(
-                shape = RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp),
-                color = androidx.compose.ui.graphics.Color.Transparent,
-                border = null,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                if (selectedIndices.isEmpty()) {
-                    androidx.compose.foundation.Canvas(Modifier.fillMaxWidth().height(84.dp).padding(14.dp)) {
-                        val n = puzzle.targetOrder.size.coerceIn(2, 6)
-                        val gap = 8.dp.toPx()
-                        val w = (size.width - gap * (n - 1)) / n
-                        val dash = androidx.compose.ui.graphics.PathEffect.dashPathEffect(floatArrayOf(10f, 8f))
-                        repeat(n) { i ->
-                            drawRoundRect(
-                                color = palette.textSecondary.copy(alpha = 0.55f),
-                                topLeft = androidx.compose.ui.geometry.Offset(i * (w + gap), 0f),
-                                size = androidx.compose.ui.geometry.Size(w, size.height),
-                                cornerRadius = androidx.compose.ui.geometry.CornerRadius(10.dp.toPx()),
-                                style = androidx.compose.ui.graphics.drawscope.Stroke(2.dp.toPx(), pathEffect = dash)
-                            )
-                        }
-                    }
-                } else {
-                    FlowRow(
-                        modifier = Modifier.padding(10.dp),
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
-                        selectedIndices.forEach { tileIdx ->
-                            Surface(
-                                modifier = Modifier
-                                    .heightIn(min = 48.dp)
-                                    .clip(RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp))
-                                    .clickable {
-                                        onUncheck()
-                                        selectedIndices.remove(tileIdx)
-                                    },
-                                shape = RoundedCornerShape(palette.visualStyle.tileRadiusDp.dp),
-                                color = palette.primaryAccent
-                            ) {
-                                Box(
-                                    contentAlignment = Alignment.Center,
-                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
-                                ) {
-                                    Text(
-                                        text = puzzle.tiles[tileIdx],
-                                        style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
-                                        color = contentColorOnAccent(palette.primaryAccent)
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-
-            // Available Tile Pool
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                displayIndices.forEach { idx ->
-                    val tile = puzzle.tiles[idx]
-                    val used = idx in selectedIndices
-                    Surface(
-                        modifier = Modifier
-                            .heightIn(min = 48.dp)
-                            .clip(RoundedCornerShape(20.dp))
-                            .clickable(enabled = !used, role = Role.Button) {
-                                onUncheck()
-                                selectedIndices.add(idx)
-                            }
-                            .testTag("puzzle_tile_$idx"),
-                        shape = RoundedCornerShape(20.dp),
-                        color = if (used) androidx.compose.ui.graphics.Color.White.copy(alpha = 0.03f)
-                        else androidx.compose.ui.graphics.Color.White.copy(alpha = 0.09f)
-                    ) {
+    val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
+    val trayShape = RoundedCornerShape(18.dp)
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 96.dp)
+            .clip(trayShape)
+            .background(
+                androidx.compose.ui.graphics.Brush.verticalGradient(
+                    listOf(com.example.ui.ds.SonareColor.Surface2, com.example.ui.ds.SonareColor.Surface1)
+                )
+            )
+            .border(
+                1.dp,
+                androidx.compose.ui.graphics.Brush.verticalGradient(
+                    listOf(com.example.ui.ds.SonareColor.Accent.copy(alpha = 0.55f), Color.White.copy(alpha = 0.04f))
+                ),
+                trayShape
+            )
+            .padding(12.dp)
+            .animateContentSize(),
+        contentAlignment = Alignment.CenterStart
+    ) {
+        if (selectedIndices.isEmpty()) {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    val n = puzzle.targetOrder.size.coerceIn(2, 6)
+                    repeat(n) { i ->
                         Box(
-                            contentAlignment = Alignment.Center,
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+                            Modifier
+                                .weight(1f)
+                                .height(36.dp)
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(Color.White.copy(alpha = 0.05f)),
+                            contentAlignment = Alignment.Center
                         ) {
                             Text(
-                                text = tile,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = if (used) palette.textSecondary.copy(alpha = 0.4f)
-                                else palette.textPrimary
+                                "${i + 1}",
+                                style = com.example.ui.ds.DaylightLabel,
+                                color = com.example.ui.ds.SonareColor.TextTertiary
+                            )
+                        }
+                    }
+                }
+                Text(
+                    "Tippe die Teile in der richtigen Reihenfolge an.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = com.example.ui.ds.SonareColor.TextSecondary
+                )
+            }
+        } else {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                selectedIndices.forEach { tileIdx ->
+                    Box(
+                        modifier = Modifier
+                            .heightIn(min = 48.dp)
+                            .clip(RoundedCornerShape(12.dp))
+                            .clickable(role = Role.Button) {
+                                haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove)
+                                onUncheck()
+                                selectedIndices.remove(tileIdx)
+                            },
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Box(
+                            Modifier
+                                .clip(RoundedCornerShape(12.dp))
+                                .background(
+                                    androidx.compose.ui.graphics.Brush.verticalGradient(
+                                        listOf(com.example.ui.ds.SonareColor.AccentText, com.example.ui.ds.SonareColor.Accent)
+                                    )
+                                )
+                                .padding(horizontal = 12.dp, vertical = 8.dp)
+                        ) {
+                            Text(
+                                text = puzzle.tiles[tileIdx],
+                                style = com.example.ui.ds.daylightSerif(19.sp, lineHeightEm = 1.15f),
+                                color = com.example.ui.ds.SonareColor.Canvas
                             )
                         }
                     }
                 }
             }
+        }
+    }
+
+    // Available Tile Pool
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        displayIndices.forEach { idx ->
+            val tile = puzzle.tiles[idx]
+            val used = idx in selectedIndices
+            val pill = RoundedCornerShape(24.dp)
+            Box(
+                modifier = Modifier
+                    .heightIn(min = 48.dp)
+                    .clip(pill)
+                    .then(
+                        if (used) Modifier.background(Color.White.copy(alpha = 0.02f), pill)
+                            .border(1.dp, Color.White.copy(alpha = 0.06f), pill)
+                        else Modifier.sonareGlass(pill)
+                    )
+                    .clickable(enabled = !used, role = Role.Button) {
+                        haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove)
+                        onUncheck()
+                        selectedIndices.add(idx)
+                    }
+                    .padding(horizontal = 16.dp, vertical = 10.dp)
+                    .testTag("puzzle_tile_$idx"),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = tile,
+                    style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
+                    color = if (used) com.example.ui.ds.SonareColor.TextTertiary.copy(alpha = 0.45f)
+                    else com.example.ui.ds.SonareColor.TextPrimary
+                )
+            }
+        }
+    }
 }
 
 @Composable
 private fun ClauseSnapActionRow(
     checkEnabled: Boolean,
+    placed: Int,
+    total: Int,
     onReset: () -> Unit,
     onCheck: () -> Unit,
     palette: VibePalette
 ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
-            ) {
-                com.example.ui.ds.DsButton(
-                    text = "Reset", onClick = onReset,
-                    tone = com.example.ui.ds.DsButtonTone.Chip
-                )
-                com.example.ui.ds.DsButton(
-                    text = "Prüfen",
-                    onClick = { if (checkEnabled) onCheck() },
-                    modifier = Modifier.alpha(if (checkEnabled) 1f else 0.38f)
-                )
-            }
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        com.example.ui.ds.AppButton(
+            text = "Reset",
+            onClick = onReset,
+            style = com.example.ui.ds.AppButtonStyle.Tertiary,
+            icon = Icons.Rounded.Refresh,
+            fullWidth = false
+        )
+        Spacer(Modifier.weight(1f))
+        if (checkEnabled) {
+            com.example.ui.ds.AppButton(
+                text = "Prüfen",
+                onClick = onCheck,
+                style = com.example.ui.ds.AppButtonStyle.Primary,
+                fullWidth = false
+            )
+        } else {
+            // Not a dimmed dead button: an honest count of what is still missing.
+            Text(
+                "$placed von $total Teilen",
+                style = com.example.ui.ds.DaylightLabel,
+                color = com.example.ui.ds.SonareColor.TextSecondary,
+                modifier = Modifier.padding(end = 8.dp)
+            )
+        }
+    }
 }
 
 @Composable
@@ -297,47 +356,48 @@ private fun ClauseSnapResultCard(
     isSolved: Boolean,
     palette: VibePalette
 ) {
-                val feedbackAccent = if (isSolved) palette.tertiaryAccent else palette.warningRed
-                Surface(
-                    shape = RoundedCornerShape(palette.visualStyle.mediumRadiusDp.dp),
-                    color = feedbackAccent.copy(alpha = 0.12f)
-                ) {
-                    Column(
-                        modifier = Modifier.fillMaxWidth().padding(12.dp),
-                        verticalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp)
-                        ) {
-                            Icon(
-                                imageVector = if (isSolved) Icons.Rounded.CheckCircle else Icons.Rounded.Cancel,
-                                contentDescription = if (isSolved) "Richtige Lösung" else "Noch einmal",
-                                tint = feedbackAccent,
-                                modifier = Modifier
-                                    .size(18.dp)
-                                    .testTag(if (isSolved) "puzzle_feedback_icon_solved" else "puzzle_feedback_icon_wrong")
-                            )
-                            Text(
-                                text = if (isSolved) "Perfekte C1-Satzklammer!" else "Ziel-Reihenfolge:",
-                                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                                color = palette.textPrimary
-                            )
-                        }
-                        if (!isSolved) {
-                            Text(
-                                text = puzzle.targetOrder.joinToString(" "),
-                                style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
-                                color = palette.textPrimary
-                            )
-                        }
-                        Text(
-                            text = "Regel: ${puzzle.syntaxRule}",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = palette.textSecondary
-                        )
-                    }
-                }
+    val tone = if (isSolved) com.example.ui.ds.SonareColor.SuccessText else com.example.ui.ds.SonareColor.ErrorText
+    val shape = RoundedCornerShape(16.dp)
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(tone.copy(alpha = 0.10f))
+            .border(1.dp, tone.copy(alpha = 0.35f), shape)
+            .padding(14.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp)
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Icon(
+                imageVector = if (isSolved) Icons.Rounded.CheckCircle else Icons.Rounded.Cancel,
+                contentDescription = if (isSolved) "Richtige Lösung" else "Noch einmal",
+                tint = tone,
+                modifier = Modifier
+                    .size(20.dp)
+                    .testTag(if (isSolved) "puzzle_feedback_icon_solved" else "puzzle_feedback_icon_wrong")
+            )
+            Text(
+                text = if (isSolved) "Perfekte C1-Satzklammer!" else "Ziel-Reihenfolge:",
+                style = com.example.ui.ds.DaylightLabel,
+                color = tone
+            )
+        }
+        if (!isSolved) {
+            Text(
+                text = puzzle.targetOrder.joinToString(" "),
+                style = com.example.ui.ds.daylightSerif(20.sp, lineHeightEm = 1.2f),
+                color = com.example.ui.ds.SonareColor.TextPrimary
+            )
+        }
+        Text(
+            text = "Regel: ${puzzle.syntaxRule}",
+            style = MaterialTheme.typography.bodySmall,
+            color = com.example.ui.ds.SonareColor.TextSecondary
+        )
+    }
 }
 
 @Composable
@@ -378,23 +438,20 @@ fun InteractiveClauseSnapCard(
                     modifier = Modifier.matchParentSize()
                 )
             }
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                Icon(Icons.Rounded.Extension, contentDescription = null, tint = palette.secondaryAccent)
-                Column(modifier = Modifier.weight(1f)) {
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Icon(Icons.Rounded.Extension, contentDescription = null, tint = com.example.ui.ds.SonareColor.AccentText, modifier = Modifier.size(16.dp))
                     Text(
                         text = "SATZKLAMMER SNAP-PUZZLE",
-                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                        color = palette.secondaryAccent
-                    )
-                    Text(
-                        text = puzzle.instruction,
-                        style = MaterialTheme.typography.titleSmall,
-                        color = palette.textPrimary
+                        style = com.example.ui.ds.DaylightLabel,
+                        color = com.example.ui.ds.SonareColor.AccentText
                     )
                 }
+                Text(
+                    text = puzzle.instruction,
+                    style = com.example.ui.ds.daylightSerif(24.sp, lineHeightEm = 1.12f),
+                    color = com.example.ui.ds.SonareColor.TextPrimary
+                )
             }
 
             // Constructed Sentence Tray
@@ -408,6 +465,8 @@ fun InteractiveClauseSnapCard(
 
             ClauseSnapActionRow(
                 checkEnabled = selectedIndices.size == puzzle.tiles.size,
+                placed = selectedIndices.size,
+                total = puzzle.tiles.size,
                 onReset = {
                     checked = false
                     selectedIndices.clear()
