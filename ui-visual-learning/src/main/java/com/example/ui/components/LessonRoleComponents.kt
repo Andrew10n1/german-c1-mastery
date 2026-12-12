@@ -7,6 +7,11 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -245,46 +250,73 @@ fun InteractiveExercise(
         if (!kicker.isNullOrBlank()) {
             Text(
                 text = kicker,
-                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                style = com.example.ui.ds.DaylightLabel,
                 color = kickerColor
             )
         }
+        // Premium transformation (12 Dec 2026): the question is set in the display serif; options are
+        // glass rows with a letter disc; the outcome lights the row (success/error tokens, never colour
+        // alone: icon + word stay). Texts, tags and callbacks are unchanged.
         Text(
             text = prompt,
-            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-            color = palette.textPrimary
+            style = com.example.ui.ds.daylightSerif(23.sp, lineHeightEm = 1.15f),
+            color = com.example.ui.ds.SonareColor.TextPrimary
         )
         if (!subtitle.isNullOrBlank()) {
             Text(
                 text = subtitle,
                 style = MaterialTheme.typography.bodySmall,
-                color = palette.textSecondary
+                color = com.example.ui.ds.SonareColor.TextSecondary
             )
         }
+        val ok = com.example.ui.ds.SonareColor.SuccessText
+        val bad = com.example.ui.ds.SonareColor.ErrorText
         options.forEachIndexed { index, option ->
             val picked = selectedIndex == index
             val isCorrect = index == correctIndex
-            // Immersive pass (4 Dec 2026, worker 1): no outlines. State shows through a flat fill only.
-            val bgColor = when {
-                answered && isCorrect -> Color(0xFF22C58B).copy(alpha = 0.34f)
-                picked && !isCorrect -> Color(0xFFE5446D).copy(alpha = 0.34f)
-                else -> Color.White.copy(alpha = 0.10f)
+            val shape = RoundedCornerShape(16.dp)
+            val tone: Color? = when {
+                answered && isCorrect -> ok
+                picked && !isCorrect -> bad
+                else -> null
+            }
+            val fill by androidx.compose.animation.animateColorAsState(
+                targetValue = tone?.copy(alpha = 0.16f) ?: com.example.ui.ds.SonareColor.Surface2.copy(alpha = 0.72f),
+                animationSpec = androidx.compose.animation.core.tween(com.example.ui.ds.SonareMotion.FEEDBACK_MS),
+                label = "optionFill"
+            )
+            val rim by androidx.compose.animation.animateColorAsState(
+                targetValue = tone?.copy(alpha = 0.70f) ?: Color.White.copy(alpha = 0.10f),
+                animationSpec = androidx.compose.animation.core.tween(com.example.ui.ds.SonareMotion.FEEDBACK_MS),
+                label = "optionRim"
+            )
+            val dim = answered && tone == null
+            // A wrong pick shakes once (reduced motion and static renders: no shake).
+            val shake = androidx.compose.runtime.remember { androidx.compose.animation.core.Animatable(0f) }
+            val reveal = com.example.ui.ds.LocalSonareReveal.current
+            androidx.compose.runtime.LaunchedEffect(picked, answered) {
+                if (picked && !isCorrect && reveal && !com.example.ui.theme.renderAnimationsStatic) {
+                    for (dx in listOf(10f, -8f, 6f, -4f, 0f)) {
+                        shake.animateTo(dx, androidx.compose.animation.core.tween(45))
+                    }
+                }
             }
             val itemModifier = Modifier
                 .fillMaxWidth()
-                .heightIn(min = 48.dp)
-                .clip(RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp))
+                .heightIn(min = 52.dp)
+                .graphicsLayer {
+                    translationX = shake.value * density
+                    alpha = if (dim) 0.55f else 1f
+                }
+                .clip(shape)
+                .background(fill, shape)
+                .border(1.dp, rim, shape)
                 .clickable(enabled = !lockAfterSelection || !answered, role = Role.Button) { onSelect(index) }
                 .let { base ->
                     if (optionTestTagPrefix != null) base.testTag("${optionTestTagPrefix}$index") else base
                 }
 
-            Surface(
-                shape = RoundedCornerShape(palette.visualStyle.chipRadiusDp.dp),
-                color = bgColor,
-                border = null,
-                modifier = itemModifier
-            ) {
+            Box(modifier = itemModifier) {
                 if (showLetterPrefixes) {
                     val status = if (!answered) "" else when {
                         isCorrect -> " · RICHTIGE ANTWORT"
@@ -295,16 +327,16 @@ fun InteractiveExercise(
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text(
                                 "${('A'.code + index).toChar()}$status",
-                                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                                color = palette.textPrimary
+                                style = com.example.ui.ds.DaylightLabel,
+                                color = tone ?: com.example.ui.ds.SonareColor.AccentText
                             )
-                            Text(option, style = MaterialTheme.typography.bodyLarge, color = palette.textPrimary)
+                            Text(option, style = MaterialTheme.typography.bodyLarge, color = com.example.ui.ds.SonareColor.TextPrimary)
                         }
                         if (answered && (isCorrect || picked)) {
                             androidx.compose.material3.Icon(
                                 if (isCorrect) Icons.Rounded.Check else Icons.Rounded.Close,
                                 contentDescription = if (isCorrect) "Richtig" else "Nicht richtig",
-                                tint = palette.textPrimary,
+                                tint = tone ?: com.example.ui.ds.SonareColor.TextPrimary,
                                 modifier = Modifier.padding(start = 10.dp).size(22.dp)
                             )
                         }
@@ -315,20 +347,39 @@ fun InteractiveExercise(
                         showOutcomeIcons && answered && picked -> "✗ $option"
                         else -> option
                     }
-                    Row(Modifier.padding(horizontal = 14.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text(displayOption, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary, modifier = Modifier.weight(1f))
+                    Row(Modifier.padding(horizontal = 12.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                        // Letter disc: lit by the outcome, glass before it.
+                        Box(
+                            Modifier
+                                .size(28.dp)
+                                .clip(androidx.compose.foundation.shape.CircleShape)
+                                .background(tone?.copy(alpha = 0.28f) ?: com.example.ui.ds.SonareColor.Accent.copy(alpha = 0.16f)),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                "${('A'.code + index).toChar()}",
+                                style = com.example.ui.ds.DaylightLabel,
+                                color = tone ?: com.example.ui.ds.SonareColor.AccentText
+                            )
+                        }
+                        Text(
+                            displayOption,
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = com.example.ui.ds.SonareColor.TextPrimary,
+                            modifier = Modifier.weight(1f).padding(start = 12.dp)
+                        )
                         // State is never colour alone: icon plus a short word on the answered rows.
                         if (answered && (isCorrect || picked)) {
                             androidx.compose.material3.Icon(
                                 if (isCorrect) Icons.Rounded.Check else Icons.Rounded.Close,
                                 contentDescription = null,
-                                tint = palette.textPrimary,
+                                tint = tone ?: com.example.ui.ds.SonareColor.TextPrimary,
                                 modifier = Modifier.padding(start = 10.dp).size(18.dp)
                             )
                             Text(
                                 if (isCorrect) "Richtig" else "Nicht richtig",
                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                color = palette.textPrimary,
+                                color = tone ?: com.example.ui.ds.SonareColor.TextPrimary,
                                 modifier = Modifier.padding(start = 4.dp)
                             )
                         }
@@ -338,10 +389,19 @@ fun InteractiveExercise(
         }
         if (answered && !explanation.isNullOrBlank()) {
             val isCorrect = selectedIndex == correctIndex
+            val tone = if (isCorrect) ok else bad
             Text(
                 text = if (isCorrect) "$correctMessagePrefix$explanation" else "$wrongMessagePrefix$explanation",
-                style = MaterialTheme.typography.bodySmall,
-                color = if (isCorrect) palette.tertiaryAccent else palette.warningRed
+                style = MaterialTheme.typography.bodyMedium,
+                color = com.example.ui.ds.SonareColor.TextPrimary,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(tone.copy(alpha = 0.08f))
+                    .drawBehind {
+                        drawRect(tone.copy(alpha = 0.85f), size = androidx.compose.ui.geometry.Size(3.dp.toPx(), size.height))
+                    }
+                    .padding(start = 16.dp, end = 14.dp, top = 12.dp, bottom = 12.dp)
             )
         }
         if (answered && selectedIndex != correctIndex && onRetry != null) {
