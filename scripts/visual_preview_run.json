@@ -1,7 +1,7 @@
 {
-  "run": 50,
+  "run": 56,
   "tests": [
-    "com.example.ui.screens.HeuteFortschrittPreviewShotTest",
-    "com.example.ui.screens.FortschrittTallShotTest"
+    "com.example.ui.screens.HeuteHierarchyPreviewShotTest",
+    "com.example.ui.screens.HeuteHierarchyNarrowPreviewShotTest"
   ]
 }
