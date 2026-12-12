@@ -21,9 +21,13 @@ def shot(name):
     sh('adb exec-out screencap -p > %s/%s.png' % (OUT, name), 40)
 def dump(name):
     t0 = time.time()
-    sh('adb shell uiautomator dump /sdcard/t.xml', 40)
-    if time.time() - t0 > 8:
-        L('slow dump %s: %.1fs' % (name, time.time() - t0))
+    # Remove the previous dump first: a failed dump ("could not get idle state") used to leave the old
+    # file in place, so the walk silently re-read a stale screen.
+    sh('adb shell rm -f /sdcard/t.xml', 10)
+    r = sh('adb shell uiautomator dump /sdcard/t.xml', 40)
+    out = ((r.stdout or '') + (r.stderr or '')).strip() if r else 'no result'
+    if time.time() - t0 > 8 or 'dumped' not in out:
+        L('dump %s: %.1fs %s' % (name, time.time() - t0, out[:120]))
     sh('adb pull /sdcard/t.xml %s/%s.xml' % (OUT, name), 20)
     try:
         return open('%s/%s.xml' % (OUT, name), encoding='utf-8').read()
