@@ -229,9 +229,21 @@ private fun Overview(d: FlashData, store: FlashcardStore, today: Long, sharedDue
                 com.example.ui.ds.ImmersiveButton("Zurück", onBack, "flashcards_back", Modifier.width(120.dp).height(48.dp), primary = false, accent = Acc)
             }
             Spacer(Modifier.height(8.dp))
-            Box(Modifier.fillMaxWidth().height(104.dp)) {
+            // Editorial rebuild (12 Dec 2026): the word count is the cover, a giant outlined numeral over the
+            // living aurora, like Profil's numbers. Same value, same tag.
+            Box(Modifier.fillMaxWidth().height(168.dp)) {
+                com.example.ui.ds.SonareAurora(modifier = Modifier.matchParentSize(), weightTop = 0.9f, intensity = 0.6f)
                 com.example.ui.ds.HubScene(com.example.ui.ds.HubSceneKind.Wortschatz, Acc, Modifier.align(Alignment.CenterEnd).size(96.dp))
-                Text("$inTraining", style = daylightSerif(56.sp), color = OnDark, modifier = Modifier.align(Alignment.CenterStart).testTag("flashcards_count"))
+                Text(
+                    "$inTraining",
+                    style = daylightSerif(150.sp, lineHeightEm = 0.9f).copy(
+                        drawStyle = androidx.compose.ui.graphics.drawscope.Stroke(width = 5f)
+                    ),
+                    color = OnDark,
+                    maxLines = 1,
+                    softWrap = false,
+                    modifier = Modifier.align(Alignment.CenterStart).testTag("flashcards_count")
+                )
             }
             Text(if (inTraining == 1) "Wort im Training · $sure sicher" else "Wörter und Wendungen im Training · $sure sicher", style = DaylightLabel.copy(letterSpacing = 0.sp), color = Soft)
             val mineCount = d.deck.count { it.mine }
