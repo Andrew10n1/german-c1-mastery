@@ -1485,7 +1485,44 @@ class MainViewModel internal constructor(
             val comfort = com.example.domain.engine.LevelCalibration.comfortBand(
                 com.example.ui.screens.LevelCalibrationStore.load(app)
             )
-            com.example.data.resource.LiveTextPool.update(candidates, comfort)
+            // Resource pipeline (12 Dec 2026): vet and rank by the learner's own evidence (open Fehler-Journal entries,
+            // recent accuracy per exercise kind, comfort band, interests). Any failure reading the evidence falls back to
+            // the level-fit order, exactly as before.
+            val signals = runCatching {
+                val records = com.example.data.settings.ErrorJournalStore.load(app.errorJournalDataStore)
+                com.example.domain.engine.LearnerTextSignals(
+                    errorCategoryCounts = com.example.domain.engine.ExerciseTypeSelector.categoryCounts(records),
+                    kindAccuracy = com.example.ui.screens.ExerciseKindStatsStore.accuracies(app),
+                    comfort = comfort,
+                    interests = effectiveNow()
+                )
+            }.getOrNull()
+            if (signals != null) com.example.data.resource.LiveTextPool.updateRanked(candidates, ranks, signals)
+            else com.example.data.resource.LiveTextPool.update(candidates, comfort)
+        }
+    }
+
+    /**
+     * Resource pipeline (12 Dec 2026): fetches up to [com.example.domain.engine.ResourceHarvestPlanner.MAX_PER_RUN] new live
+     * articles chosen by [com.example.domain.engine.ResourceHarvestPlanner] through the reader's own cached path (paywall
+     * refusal and the 24 h cache rules unchanged), then rebuilds the Text des Tages pool. Offline or on any failure the
+     * pool keeps what it had. Only feeds already in the app are used; no new hosts.
+     */
+    private suspend fun harvestFreshTexts() {
+        runCatching {
+            val app = getApplication<Application>()
+            if (!com.example.data.resource.ConnectivityMonitor.isOnline(app)) return@runCatching
+            val dao = com.example.data.local.AppDatabase.getInstance(app).cachedArticleDao()
+            val picks = com.example.domain.engine.ResourceHarvestPlanner.select(
+                com.example.data.resource.LiveResourcePool.snapshot(),
+                dao.cachedUrls().toSet(),
+                effectiveNow()
+            )
+            var fetched = 0
+            for (resource in picks) {
+                if (com.example.data.resource.NativeArticleRepository.loadWithCache(resource, dao).isSuccess) fetched++
+            }
+            if (fetched > 0) warmLiveTextPool()
         }
     }
 
@@ -1505,7 +1542,12 @@ class MainViewModel internal constructor(
     private suspend fun warmLiveResourcesAndPrepareAuthenticLesson() {
         runCatching {
             GermanLearningResourceDiscovery.discoverForExplore(getApplication(), null, effectiveNow(), false)
-                .onSuccess { com.example.data.resource.LiveResourcePool.update(it.resources) }
+                .onSuccess {
+                    com.example.data.resource.LiveResourcePool.update(it.resources)
+                    // Resource pipeline (12 Dec 2026): fetch a few fresh article bodies in the background, then re-rank the
+                    // Text des Tages pool. Runs on its own job so preparing today's lesson below never waits on it.
+                    launchGuarded(Dispatchers.IO) { harvestFreshTexts() }
+                }
         }
         val state = withTimeoutOrNull(30_000L) { controlState.filterNotNull().first() }
             ?: return

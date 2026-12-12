@@ -1,0 +1,202 @@
+package com.example
+
+import com.example.data.resource.GermanLearningResource
+import com.example.data.resource.GermanResourceFormat
+import com.example.data.resource.LiveTextPool
+import com.example.data.resource.ResourceOrigin
+import com.example.domain.engine.ArticleExerciseKind
+import com.example.domain.engine.LearnerTextSignals
+import com.example.domain.engine.RealTextAttachment
+import com.example.domain.engine.ResourceHarvestPlanner
+import com.example.domain.engine.ResourceRoiRanker
+import com.example.domain.engine.ResourceVetter
+import com.example.domain.engine.TextLevelEstimator.Band
+import com.example.domain.errorjournal.MistakeCategory
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+
+/** Resource pipeline (12 Dec 2026): vetter, ROI ranker, harvest planner and the ranked Text des Tages pool. */
+class ResourcePipelineTest {
+
+    /** Real-looking newspaper prose with several case-governed prepositions and no list connectors. */
+    private val prepText = listOf(
+        "Der Verein arbeitet seit dem Frühjahr mit einem neuen Konzept an der Entwicklung des gesamten Quartiers.",
+        "Die Bewohner sprachen bei einem Treffen im Rathaus offen über ihre Sorgen und Wünsche für die Zukunft.",
+        "Viele Familien kamen aus dem Umland, um sich über die geplanten Veränderungen in der Nachbarschaft zu informieren.",
+        "Die Stadtverwaltung stellte das Projekt nach einer langen Diskussion in einer öffentlichen Sitzung des Rates vor.",
+        "Der Bürgermeister kämpft gegen den Widerstand einiger Anwohner, die den Lärm der Baustellen fürchten und klagen wollen.",
+        "Am Ende stimmten die meisten Mitglieder ohne einen einzigen Einwand für den neuen Plan der Verwaltung.",
+        "Mit dem Geld des Landes sollen zunächst die Spielplätze und später auch die Radwege erneuert werden.",
+        "Die Arbeiten beginnen voraussichtlich zu einem Zeitpunkt, an dem die meisten Schulen bereits Ferien haben."
+    ).joinToString("\n")
+
+    /** Prose rich in connectors (concession, reason, time) and with almost no case-governed prepositions. */
+    private val connectorText = listOf(
+        "Die Stadt investiert weiter in den Ausbau der Radwege, obwohl die Haushaltslage seit Jahren angespannt bleibt.",
+        "Trotzdem entschied sich die Mehrheit der Bürger am Ende für den Bau der neuen Brücke über den Fluss.",
+        "Viele Pendler fahren inzwischen lieber Fahrrad, weil die Busse in den Morgenstunden häufig überfüllt sind.",
+        "Deshalb fordern die Verbände nun schnellere Entscheidungen und klare Zuständigkeiten in der Verwaltung.",
+        "Die Planung dauerte lange, nachdem die ersten Gutachten erhebliche Mängel an den alten Brücken festgestellt hatten.",
+        "Allerdings warnen Fachleute davor, die Kosten für die Pflege der neuen Wege zu unterschätzen.",
+        "Die Politik will handeln, sobald die neuen Zahlen des Landesamtes vorliegen und geprüft worden sind.",
+        "Außerdem sollen die Anwohner künftig früher erfahren, wann und wo gebaut wird."
+    ).joinToString("\n")
+
+    private fun att(id: String, text: String, band: Band? = Band.C1_1) =
+        RealTextAttachment(id, "Titel $id", "Quelle $id", "https://example.org/$id", text, band)
+
+    @Before fun setUp() = LiveTextPool.clear()
+    @After fun tearDown() = LiveTextPool.clear()
+
+    // ---- Vetter -------------------------------------------------------------------------------------------------
+
+    @Test fun vetterAcceptsRealProseAndRejectsShortForeignBoilerplateAndDuplicates() {
+        val ok = ResourceVetter.vet(prepText)
+        assertTrue(ok.reasonDe, ok.accepted)
+        assertTrue(ok.usableSentences >= ResourceVetter.MIN_USABLE_SENTENCES)
+
+        assertFalse(ResourceVetter.vet("Kurz.").accepted)
+        val english = "The city keeps investing in new bike lanes although the budget has been tight for years now. ".repeat(10)
+        assertFalse(ResourceVetter.vet(english).accepted)
+        val wall = List(8) { "Wir verwenden Cookies und JavaScript, bitte stimmen Sie der Datenschutzerklärung zu, um weiterzulesen und mehr zu sehen." }
+            .joinToString("\n")
+        val wallVerdict = ResourceVetter.vet(wall)
+        assertFalse(wallVerdict.accepted)
+        assertTrue(wallVerdict.reasonDe.contains("Werbetext"))
+
+        val dup = ResourceVetter.vet(prepText, setOf(ok.fingerprint))
+        assertFalse(dup.accepted)
+        assertEquals(ok.fingerprint, ResourceVetter.fingerprint(prepText))
+    }
+
+    @Test fun vetterRejectsTeaserWithTooFewUsableSentences() {
+        val teaser = "Die Stadt plant neue Radwege für die Menschen im nächsten Jahr und darüber hinaus.\n" +
+            "Lesen Sie hier, was das für Sie bedeutet und wie es weitergeht.\n" + "Mehr dazu im ganzen Beitrag ".repeat(20)
+        val v = ResourceVetter.vet(teaser)
+        assertFalse(v.accepted)
+    }
+
+    // ---- Ranker -------------------------------------------------------------------------------------------------
+
+    @Test fun needFollowsTheJournalAndAccuracy() {
+        val none = ResourceRoiRanker.need(LearnerTextSignals())
+        assertEquals(1.0, none.getValue(ArticleExerciseKind.GAP), 1e-9)
+        assertEquals(0.0, none.getValue(ArticleExerciseKind.PREPOSITION), 1e-9)
+
+        val caseErrors = ResourceRoiRanker.need(LearnerTextSignals(errorCategoryCounts = mapOf(MistakeCategory.CASE_ENDING to 4)))
+        assertEquals(4.0, caseErrors.getValue(ArticleExerciseKind.PREPOSITION), 1e-9)
+
+        val mastered = ResourceRoiRanker.need(
+            LearnerTextSignals(
+                errorCategoryCounts = mapOf(MistakeCategory.CASE_ENDING to 4),
+                kindAccuracy = mapOf(ArticleExerciseKind.PREPOSITION to 0.95)
+            )
+        )
+        assertEquals(4.0 * ResourceRoiRanker.MASTERED_FACTOR, mastered.getValue(ArticleExerciseKind.PREPOSITION), 1e-9)
+
+        val struggling = ResourceRoiRanker.need(
+            LearnerTextSignals(
+                errorCategoryCounts = mapOf(MistakeCategory.GRAMMAR to 2),
+                kindAccuracy = mapOf(ArticleExerciseKind.CONNECTOR to 0.4)
+            )
+        )
+        assertEquals(2.0 * ResourceRoiRanker.STRUGGLING_FACTOR, struggling.getValue(ArticleExerciseKind.CONNECTOR), 1e-9)
+    }
+
+    @Test fun learnerWithCaseErrorsGetsThePrepositionRichTextAndConnectorLearnerTheOther() {
+        val texts = listOf(att("conn", connectorText), att("prep", prepText))
+        val yieldsPrep = ResourceRoiRanker.yields(prepText, emptyMap())
+        val yieldsConn = ResourceRoiRanker.yields(connectorText, emptyMap())
+        assertTrue("prep text yields preposition items: $yieldsPrep",
+            yieldsPrep.getValue(ArticleExerciseKind.PREPOSITION) > yieldsConn.getValue(ArticleExerciseKind.PREPOSITION))
+        assertTrue("connector text yields connector items: $yieldsConn",
+            yieldsConn.getValue(ArticleExerciseKind.CONNECTOR) > yieldsPrep.getValue(ArticleExerciseKind.CONNECTOR))
+
+        val caseLearner = LearnerTextSignals(errorCategoryCounts = mapOf(MistakeCategory.CASE_ENDING to 6))
+        val r1 = ResourceRoiRanker.rank(texts, emptyMap(), caseLearner)
+        assertEquals("prep", r1.first().text.id)
+        assertEquals(ArticleExerciseKind.PREPOSITION, r1.first().focusKind)
+        assertTrue(r1.first().whyDe, r1.first().whyDe.contains("häufigste Fehlerart (Kasus nach Präposition)"))
+
+        val connectorLearner = LearnerTextSignals(errorCategoryCounts = mapOf(MistakeCategory.GRAMMAR to 6))
+        val r2 = ResourceRoiRanker.rank(texts, emptyMap(), connectorLearner)
+        assertEquals("conn", r2.first().text.id)
+        assertEquals(ArticleExerciseKind.CONNECTOR, r2.first().focusKind)
+    }
+
+    @Test fun levelFitAndWhyLineUseOnlyRealNumbers() {
+        assertEquals(1.0, ResourceRoiRanker.fit(Band.C1_1, Band.C1_1), 1e-9)
+        assertEquals(0.85, ResourceRoiRanker.fit(Band.C1_2, Band.C1_1), 1e-9)
+        assertEquals(0.5, ResourceRoiRanker.fit(Band.B2, Band.C1_1), 1e-9)
+        assertEquals(0.15, ResourceRoiRanker.fit(Band.C2, Band.B2), 1e-9)
+        assertEquals(0.3, ResourceRoiRanker.fit(null, Band.C1_1), 1e-9)
+        assertEquals(0.5, ResourceRoiRanker.fit(Band.C2, null), 1e-9)
+
+        val signals = LearnerTextSignals(errorCategoryCounts = mapOf(MistakeCategory.CASE_ENDING to 3), comfort = Band.C1_1)
+        val r = ResourceRoiRanker.rankOne(att("prep", prepText, Band.C1_1), emptyMap(), signals)
+        val n = r.yields.getValue(ArticleExerciseKind.PREPOSITION)
+        assertTrue(r.whyDe, r.whyDe.contains("$n passende Stelle"))
+        assertTrue(r.whyDe, r.whyDe.contains("dein Komfortbereich"))
+    }
+
+    @Test fun sameLevelBeatsFarLevelWhenPracticeIsEqual() {
+        val signals = LearnerTextSignals(comfort = Band.C1_1)
+        val near = ResourceRoiRanker.rankOne(att("near", prepText, Band.C1_1), emptyMap(), signals)
+        val far = ResourceRoiRanker.rankOne(att("far", prepText, Band.C2), emptyMap(), signals)
+        assertTrue(near.score > far.score)
+    }
+
+    // ---- Ranked pool --------------------------------------------------------------------------------------------
+
+    @Test fun rankedPoolVetsRanksAndKeepsTheBestFewDayByDay() {
+        val wall = List(8) { "Wir verwenden Cookies und JavaScript, bitte stimmen Sie der Datenschutzerklärung zu, um weiterzulesen und mehr zu sehen." }
+            .joinToString("\n")
+        val candidates = listOf(att("conn", connectorText), att("wall", wall), att("prep", prepText), att("prep-dup", prepText))
+        val ranks = mapOf("dummy" to 1)
+        LiveTextPool.updateRanked(candidates, ranks, LearnerTextSignals(errorCategoryCounts = mapOf(MistakeCategory.CASE_ENDING to 6)))
+        val ids = LiveTextPool.snapshot().map { it.id }
+        assertEquals(listOf("prep", "conn"), ids)
+        assertFalse(LiveTextPool.lastVerdicts.getValue("wall").accepted)
+        assertFalse(LiveTextPool.lastVerdicts.getValue("prep-dup").accepted)
+        assertNotNull(LiveTextPool.snapshot().first().whyDe)
+        val day = LiveTextPool.attachmentFor(20_100L)
+        assertEquals(day, LiveTextPool.attachmentFor(20_100L))
+        assertTrue((20_100L..20_110L).map { LiveTextPool.attachmentFor(it)!!.id }.toSet().size <= LiveTextPool.ROI_TOP)
+    }
+
+    @Test fun rankedPoolFallsBackToLevelOrderWithoutRanksOrWhenNothingPassesTheGate() {
+        val shortButLong = "Das ist ein langer Satz. ".repeat(30)
+        LiveTextPool.updateRanked(listOf(att("a", shortButLong)), emptyMap(), LearnerTextSignals())
+        assertEquals(listOf("a"), LiveTextPool.snapshot().map { it.id })
+        assertNull(LiveTextPool.snapshot().first().whyDe)
+        LiveTextPool.clear()
+        LiveTextPool.updateRanked(listOf(att("a", shortButLong)), mapOf("x" to 1), LearnerTextSignals())
+        assertEquals("fallback keeps the card when the gate rejects everything", listOf("a"), LiveTextPool.snapshot().map { it.id })
+    }
+
+    // ---- Harvest planner ----------------------------------------------------------------------------------------
+
+    private fun res(id: String, source: String, format: GermanResourceFormat = GermanResourceFormat.ARTICLE, preferOriginal: Boolean = false) =
+        GermanLearningResource(
+            id = id, title = "Titel $id", sourceName = source, url = "https://example.org/$id", format = format,
+            summaryDe = "", publishedAt = null, relatedSkills = emptySet(), accessNoteDe = "",
+            origin = ResourceOrigin.LIVE_FEED, preferOriginal = preferOriginal
+        )
+
+    @Test fun harvestSkipsCachedOriginalsAndAudioAndSpreadsAcrossSources() {
+        val live = listOf(
+            res("a1", "A"), res("a2", "A"), res("a3", "A"), res("b1", "B"), res("c1", "C"),
+            res("p1", "P", format = GermanResourceFormat.PODCAST), res("o1", "O", preferOriginal = true)
+        )
+        val picks = ResourceHarvestPlanner.select(live, cachedUrls = setOf("https://example.org/a1"), max = 4).map { it.id }
+        assertEquals(listOf("a2", "b1", "c1", "a3"), picks)
+        assertTrue(ResourceHarvestPlanner.select(live, emptySet(), max = 0).isEmpty())
+        assertTrue(ResourceHarvestPlanner.select(emptyList(), emptySet()).isEmpty())
+    }
+}

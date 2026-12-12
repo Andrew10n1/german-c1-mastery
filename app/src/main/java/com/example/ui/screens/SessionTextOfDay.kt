@@ -96,6 +96,15 @@ internal fun RealTextAttachmentCard(
             color = palette.textSecondary,
             modifier = Modifier.testTag("session_real_text_source")
         )
+        // Resource pipeline (12 Dec 2026): why the ranker picked this text, from real counts only.
+        text.whyDe?.let { why ->
+            Text(
+                why,
+                style = MaterialTheme.typography.labelSmall,
+                color = palette.textSecondary,
+                modifier = Modifier.testTag("session_real_text_why")
+            )
+        }
         if (open) {
             Text(
                 "Originalsätze aus diesem Text. Lücke und Antworten sind regelbasiert gebildet, ohne KI; manchmal passt mehr als ein Wort.",

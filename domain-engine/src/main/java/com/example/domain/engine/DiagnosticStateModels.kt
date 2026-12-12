@@ -327,7 +327,9 @@ data class RealTextAttachment(
     val sourceName: String,
     val sourceUrl: String,
     val text: String,
-    val band: TextLevelEstimator.Band? = null
+    val band: TextLevelEstimator.Band? = null,
+    /** Why the ranker chose this text for the learner (real counts only, see [ResourceRoiRanker]); null when not ranked. */
+    val whyDe: String? = null
 )
 
 /** A publisher video file (permitted direct media only) offered next to a listening beat; credit is always shown. */
