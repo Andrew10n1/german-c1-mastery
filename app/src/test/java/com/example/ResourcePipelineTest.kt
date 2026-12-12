@@ -5,6 +5,7 @@ import com.example.audio.PublishedTranscript
 import com.example.audio.PublishedTranscriptCue
 import com.example.data.resource.GermanLearningResource
 import com.example.data.resource.GermanResourceFormat
+import com.example.data.resource.InterestTopics
 import com.example.data.resource.LiveTextPool
 import com.example.data.resource.ResourceOrigin
 import com.example.domain.engine.ArticleExerciseKind
@@ -326,5 +327,28 @@ class ResourcePipelineTest {
         val ranked = ResourceRoiRanker.rank(listOf(plain, sport), emptyMap(), caseLearner)
         assertEquals("equal fit: interest picks the topic", "b", ranked.first().text.id)
         assertTrue(ranked.first().whyDe.contains("Interessen"))
+    }
+
+    // ---- Home region (Stuttgart / Baden-Württemberg) ------------------------------------------------------------
+
+    @Test fun homeRegionIsAlwaysAPreferenceAndRecognisesStuttgartTexts() {
+        assertTrue(ResourceHarvestPlanner.HOME_REGION_TOPIC in InterestTopics.ALL)
+        assertTrue(ResourceHarvestPlanner.HOME_REGION_TOPIC in ResourceHarvestPlanner.withHomeRegion(emptySet()))
+        assertTrue(ResourceHarvestPlanner.HOME_REGION_TOPIC in InterestTopics.topicsOfText("S21: Neuer Zeitplan für den Stuttgarter Tiefbahnhof"))
+        assertFalse(ResourceHarvestPlanner.HOME_REGION_TOPIC in InterestTopics.topicsOfText("Neue Ausstellung in München-Schwabing"))
+        // Equal fit: the Stuttgart text wins the tie; a better fit elsewhere still wins.
+        val signals = LearnerTextSignals(errorCategoryCounts = mapOf(MistakeCategory.CASE_ENDING to 6),
+            interests = ResourceHarvestPlanner.withHomeRegion(emptySet()))
+        val plain = att("a", prepText)
+        val stuttgart = att("b", prepText).copy(title = "Stuttgart: Bürger diskutieren über das Quartier")
+        assertEquals("b", ResourceRoiRanker.rank(listOf(plain, stuttgart), emptyMap(), signals).first().text.id)
+        val stuttgartConn = att("c", connectorText).copy(title = "Stuttgart: Radwege")
+        assertEquals("a", ResourceRoiRanker.rank(listOf(stuttgartConn, plain), emptyMap(), signals).first().text.id)
+    }
+
+    @Test fun harvestFetchesHomeRegionSourcesFirst() {
+        val live = listOf(res("x1", "X"), res("bw1", "SWR Aktuell Baden-Württemberg").copy(title = "Stuttgart: Neuer Busplan"))
+        val picks = ResourceHarvestPlanner.select(live, emptySet(), ResourceHarvestPlanner.withHomeRegion(emptySet()), max = 1)
+        assertEquals(listOf("bw1"), picks.map { it.id })
     }
 }

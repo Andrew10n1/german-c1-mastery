@@ -92,6 +92,15 @@ LiveResourcePool (RSS, already fetched)
   `transcriptInFeed = true` (feed_registry.json), max 4 per run; the card plays it in the app's `PodcastPlayerCard` with the
   same transcript, tappable words go to the normal word lookup.
 
+## v6: home region Stuttgart / Baden-Württemberg
+- Owner lives in Stuttgart and wants regional content and Swabian listening. New interest topic "Baden-Württemberg"
+  (Stuttgart, Swabian and BW place keywords) and the SWR Aktuell BW article feed
+  (`https://www.swr.de/~rss/swraktuell/baden-wuerttemberg/index.xml`, checked live 12 Dec) tagged with it.
+- `ResourceHarvestPlanner.HOME_REGION_TOPIC` is always added to the pipeline's topic preferences: regional feeds are
+  fetched first and regional texts win near-ties. It never outranks a better fit for mistakes and skills.
+- Swabian dialect audio (podcasts) is requested from the live-feeds registry owner; publisher transcripts from those
+  feeds enter the ranked pick automatically.
+
 ## Next slices
 2. **Podcast transcripts**: the live-feeds thread exposes `LiveTranscriptText.attachment(episode, transcript)`
    (branch `claude/project-thread-1iwvmy`). Once merged, transcripts go through the same vet → rank path; the

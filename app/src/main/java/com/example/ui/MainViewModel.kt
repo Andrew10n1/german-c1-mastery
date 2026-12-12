@@ -1525,7 +1525,7 @@ class MainViewModel internal constructor(
                     errorCategoryCounts = com.example.domain.engine.ExerciseTypeSelector.categoryCounts(records),
                     kindAccuracy = com.example.ui.screens.ExerciseKindStatsStore.accuracies(app),
                     comfort = comfort,
-                    interests = effectiveNow(),
+                    interests = com.example.domain.engine.ResourceHarvestPlanner.withHomeRegion(effectiveNow()),
                     // Listening counts when the week's rhythm says so OR when the adaptive planner's own primary or
                     // secondary skill today is listening (it is chosen from weakness and recent-performance evidence).
                     preferListening = com.example.domain.model.C1SkillDomain.LISTENING in
@@ -1619,7 +1619,7 @@ class MainViewModel internal constructor(
             val picks = com.example.domain.engine.ResourceHarvestPlanner.select(
                 com.example.data.resource.LiveResourcePool.snapshot(),
                 dao.cachedUrls().toSet(),
-                effectiveNow()
+                com.example.domain.engine.ResourceHarvestPlanner.withHomeRegion(effectiveNow())
             )
             var fetched = 0
             for (resource in picks) {
@@ -1644,7 +1644,7 @@ class MainViewModel internal constructor(
 
     private suspend fun warmLiveResourcesAndPrepareAuthenticLesson() {
         runCatching {
-            GermanLearningResourceDiscovery.discoverForExplore(getApplication(), null, effectiveNow(), false)
+            GermanLearningResourceDiscovery.discoverForExplore(getApplication(), null, com.example.domain.engine.ResourceHarvestPlanner.withHomeRegion(effectiveNow()), false)
                 .onSuccess {
                     com.example.data.resource.LiveResourcePool.update(it.resources)
                     // Resource pipeline (12 Dec 2026): fetch a few fresh article bodies in the background, then re-rank the

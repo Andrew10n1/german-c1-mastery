@@ -28,10 +28,14 @@ class ResourceHarvestWorker(
 
     override suspend fun doWork(): Result {
         return try {
-            val report = GermanLearningResourceDiscovery.discoverForExplore(applicationContext).getOrNull()
+            val report = GermanLearningResourceDiscovery.discoverForExplore(
+                applicationContext, interestTopics = setOf(ResourceHarvestPlanner.HOME_REGION_TOPIC)
+            ).getOrNull()
                 ?: return Result.success()
             val dao = AppDatabase.getInstance(applicationContext).cachedArticleDao()
-            val picks = ResourceHarvestPlanner.select(report.resources, dao.cachedUrls().toSet(), max = BACKGROUND_MAX)
+            val picks = ResourceHarvestPlanner.select(
+                report.resources, dao.cachedUrls().toSet(), setOf(ResourceHarvestPlanner.HOME_REGION_TOPIC), max = BACKGROUND_MAX
+            )
             for (resource in picks) NativeArticleRepository.loadWithCache(resource, dao)
             Result.success()
         } catch (cancelled: CancellationException) {
