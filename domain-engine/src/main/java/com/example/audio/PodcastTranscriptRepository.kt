@@ -46,9 +46,11 @@ object PodcastTranscriptRepository {
         val timing = lines.indexOfFirst { "-->" in it }
         if (timing < 0) return@mapNotNull null
         val times = lines[timing].split("-->").map { it.trim().substringBefore(' ') }
-        require(times.size == 2)
-        val start = timeMs(times[0]); val end = timeMs(times[1])
-        require(end > start)
+        // 12 Dec 2026: one malformed or zero-length cue (seen in long publisher VTTs) skips that cue, not the whole transcript.
+        if (times.size != 2) return@mapNotNull null
+        val start = runCatching { timeMs(times[0]) }.getOrNull() ?: return@mapNotNull null
+        val end = runCatching { timeMs(times[1]) }.getOrNull() ?: return@mapNotNull null
+        if (end <= start) return@mapNotNull null
         val text = lines.drop(timing + 1).joinToString(" ")
             .replace(Regex("<[^>]*>"), "").replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">")
         PublishedTranscriptCue(text.trim(), start, end)

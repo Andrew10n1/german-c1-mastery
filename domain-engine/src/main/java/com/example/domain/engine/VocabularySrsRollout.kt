@@ -40,7 +40,11 @@ data class SrsSchedulingConfig(
     /** Called with the features of every plan the planner builds, so the outcome loop can log it (null = off). */
     val planObserver: ((timeMs: Long, features: Map<C1SkillDomain, SkillFeatures>) -> Unit)? = null,
     /** Card ids suspended as leeches (10 Dec 2026, [LeechStore]); they stay out of the due queue and the vocabulary pool. */
-    val suspendedCardIds: () -> Set<String> = { emptySet() }
+    val suspendedCardIds: () -> Set<String> = { emptySet() },
+    /** Grammar patterns due now in the pattern FSRS queue (12 Dec 2026, [GrammarDueQueue]); the daily probe serves them first. */
+    val dueGrammarPatternIds: () -> Set<String> = { emptySet() },
+    /** Called after each answered probe that trains a grammar pattern, so the pattern's FSRS card is reviewed (null = off). */
+    val grammarPatternObserver: ((patternId: String, correct: Boolean, timeMs: Long) -> Unit)? = null
 )
 
 object VocabularySrsRollout {

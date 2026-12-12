@@ -307,4 +307,11 @@ class C1CurriculumRepository(context: Context? = null) : com.example.domain.engi
     override fun getAllVocabCards(): List<C1VocabCard> = mergedVocab
 
     override fun getAllQuizItems(): List<C1QuizItem> = mergedQuiz
+
+    /** 12 Dec 2026: sourced real-sentence cloze for the daily probe pool (see RealProbeRotation). */
+    private val realClozeProbeCache: List<C1QuizItem> by lazy {
+        GrammarClozeLoader.load(context).map(GrammarClozeLoader::toQuizItem).distinctBy { it.id }
+    }
+
+    override fun getRealClozeProbes(): List<C1QuizItem> = realClozeProbeCache
 }

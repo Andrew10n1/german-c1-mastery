@@ -123,6 +123,13 @@ class MainViewModel internal constructor(
      */
     val backup = BackupController(application, database, viewModelScope)
 
+    /** 12 Dec 2026: grammar-pattern FSRS cards ("Grammatik fällig"), shared with the daily probe; reviews join the FSRS log. */
+    private val grammarPatternStore by lazy {
+        com.example.domain.engine.GrammarPatternStore(java.io.File(application.filesDir, "fsrs")) { id, t, g ->
+            fsrsStore.appendReview(id, t, g)
+        }
+    }
+
     /** 7 Dec 2026: on-device FSRS personalisation store (review log + current/previous weights). */
     private val fsrsStore by lazy {
         com.example.domain.engine.FsrsPersonalizationStore(java.io.File(application.filesDir, "fsrs"))
@@ -176,7 +183,20 @@ class MainViewModel internal constructor(
                 },
                 plannerWeights = try { plannerTuningStore.currentWeights() } catch (_: Exception) { com.example.domain.engine.PlannerWeights.DEFAULT },
                 planObserver = { t, f -> plannerTuningStore.appendPlanThrottled(t, f) },
-                suspendedCardIds = { try { leechStore.suspendedIds() } catch (_: Exception) { emptySet() } }
+                suspendedCardIds = { try { leechStore.suspendedIds() } catch (_: Exception) { emptySet() } },
+                // 12 Dec 2026: the "Grammatik fällig" pattern queue reaches the daily probe, and answers review it.
+                dueGrammarPatternIds = {
+                    try {
+                        com.example.domain.engine.GrammarDueQueue.due(grammarPatternStore.load(), emptySet(), System.currentTimeMillis())
+                            .map { it.pattern.id }.toSet()
+                    } catch (_: Exception) { emptySet() }
+                },
+                grammarPatternObserver = { patternId, correct, t ->
+                    grammarPatternStore.recordRound(
+                        patternId, if (correct) 1 else 0, 1, t, _targetRetention.value,
+                        try { fsrsStore.currentWeights() } catch (_: Exception) { com.example.domain.engine.FsrsWeights.DEFAULT }
+                    )
+                }
             )
         }
     )

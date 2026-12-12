@@ -49,4 +49,11 @@ class FsrsPersonalizationStoreTest {
         File(d, "fsrs_weights_current.txt").writeText("not,numbers")
         assertEquals(FsrsWeights.DEFAULT, FsrsPersonalizationStore(d).currentWeights())
     }
+
+    @Test fun preFsrs45WeightFilesAreIgnored() {
+        // 12 Dec 2026: an unprefixed file holds weights of the old transition; they must not be read as FSRS-4.5.
+        val d = tmp()
+        File(d, "fsrs_weights_current.txt").writeText("0.4,0.8,2.4,5.8,1.2,0.35,0.6,1.5")
+        assertEquals(FsrsWeights.DEFAULT, FsrsPersonalizationStore(d).currentWeights())
+    }
 }

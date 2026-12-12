@@ -238,7 +238,9 @@ data class C1QuizItem(
      * it with the device's own TTS; it is the audio of the exercise, not
      * context. Null for every other item.
      */
-    val spokenAudioText: String? = null
+    val spokenAudioText: String? = null,
+    /** Grammar pattern this item trains (GrammarPatternCatalog id), for real cloze probes; null otherwise (12 Dec 2026). */
+    val grammarPatternId: String? = null
 )
 
 data class C1VocabCard(
