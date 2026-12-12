@@ -303,11 +303,22 @@ suspend fun DiagnosticController.persistAdaptiveTaskProductionPromptsImpl(
         dao.upsertAdaptiveLearningTask(latest.copy(updatedAt = System.currentTimeMillis()))
     }
 
+/** Enroll in the shared review queue without creating recall, mastery or an FSRS review. */
+suspend fun DiagnosticController.enrollVocabularyCards(cardIds: Set<String>, delayDays: Int, now: Long = System.currentTimeMillis()): Int {
+    require(delayDays in 0..2)
+    if (cardIds.isEmpty()) return 0
+    val entries = cardIds.map { id ->
+        SrsCardStateEntity(id, 0f, 0f, 0, 0, now + delayDays * 86_400_000L, 0)
+    }
+    // A racing real review or prior enrollment already owns this schedule.
+    return dao.insertNewSrsStates(entries).count { it != -1L }
+}
+
 suspend fun DiagnosticController.recordSrsReviewImpl(card: C1VocabCard, quality: Int) {
         ensureInitialized()
         val now = System.currentTimeMillis()
         val rating = quality.coerceIn(1, 4)
-        val prev = dao.getSrsState(card.id)
+        val prev = dao.getSrsState(card.id)?.takeUnless { it.repetitions == 0 && it.lastQuality == 0 && it.lastReviewedAt == 0L }
         val delayedRecall = LearningEvidenceRules.isDelayedRecall(prev?.lastReviewedAt, now)
         // 3 Dec 2026, Instinct — owner decision: FSRS decides review timing with the
         // learner's target retention; the legacy law stays as the cohort fallback.

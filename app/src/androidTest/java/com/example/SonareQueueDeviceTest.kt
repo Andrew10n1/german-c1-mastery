@@ -8,6 +8,7 @@ import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.getValue
@@ -88,6 +89,72 @@ class SonareQueueDeviceTest {
             assertTrue(bitmap.compress(Bitmap.CompressFormat.PNG, 100, it))
         }
         resolver.update(uri, ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }, null, null)
+    }
+
+    @Test fun approvedVocabClozeOnAndroid() {
+        var typed by mutableStateOf("")
+        var checked = false
+        var revealed = false
+        compose.setContent {
+            GermanC1Theme {
+                com.example.ui.screens.VocabClozeCard(
+                    content = com.example.ui.screens.VocabClozeContent(
+                        "Das ___ mein Zug.", "ist", "is (he, she, it)", "verb, singular",
+                        "That is my train.", "Ich bin bereit. Du bist dran.", "I am ready. It is your turn."
+                    ), position = 7, total = 10, typed = typed, onTyped = { typed = it },
+                    onCheck = { checked = true }, onLearn = { revealed = true }, onHome = {}, onMic = {},
+                    modifier = Modifier.statusBarsPadding()
+                )
+            }
+        }
+        compose.onNodeWithText("7/10").assertIsDisplayed()
+        compose.onNodeWithTag("vocab_grammar").assertIsDisplayed()
+        compose.onNodeWithTag("vocab_toggle_context").assertIsDisplayed()
+        compose.onNodeWithText("Ich bin bereit. Du bist dran.").assertDoesNotExist()
+        compose.onNodeWithTag("vocab_script").assertIsDisplayed().performClick().performClick()
+        capture("vocab-cloze-approved")
+        compose.onNodeWithTag("vocab_toggle_context").performClick()
+        compose.onNodeWithText("Ich bin bereit. Du bist dran.").assertIsDisplayed()
+        compose.onNodeWithTag("vocab_toggle_context").performClick()
+        compose.onNodeWithText("Ich bin bereit. Du bist dran.").assertDoesNotExist()
+        compose.onNodeWithTag("vocab_toggle_translation").performClick()
+        compose.onNodeWithText("That is my train.").assertDoesNotExist()
+        compose.onNodeWithText("is (he, she, it)").assertIsDisplayed()
+        compose.onNodeWithTag("vocab_toggle_translation").performClick()
+        compose.onNodeWithText("That is my train.").assertIsDisplayed()
+        compose.onNodeWithTag("vocab_learn").performClick()
+        compose.runOnIdle { assertTrue(revealed); typed = "ist" }
+        compose.onNodeWithTag("vocab_learn").performClick()
+        compose.runOnIdle { assertTrue(checked) }
+    }
+
+    @Test fun vocabBandBarsDistinguishUncertaintyFromZeroKnown() {
+        val bands = com.example.domain.vocabulary.VocabPlacement.BANDS
+        val counts = listOf(4 to 4, 6 to 3, 7 to 1, 4 to 0, 0 to 0)
+        val signals = listOf(
+            com.example.domain.vocabulary.VocabPlacement.Signal.MoreKnown,
+            com.example.domain.vocabulary.VocabPlacement.Signal.Unclear,
+            com.example.domain.vocabulary.VocabPlacement.Signal.MoreUnknown,
+            com.example.domain.vocabulary.VocabPlacement.Signal.MoreUnknown,
+            com.example.domain.vocabulary.VocabPlacement.Signal.NoData,
+        )
+        compose.setContent {
+            GermanC1Theme {
+                Box(Modifier.fillMaxSize().statusBarsPadding()) {
+                    com.example.ui.screens.VocabPlacementResults(
+                        bands.mapIndexed { i, band -> com.example.domain.vocabulary.VocabPlacement.BandResult(band, counts[i].first, counts[i].second, signals[i]) },
+                        saving = false, failed = false, onApply = {}, onDiscard = {},
+                    )
+                }
+            }
+        }
+        compose.onNodeWithTag("vocab_band_count_1").assertTextContains("3/6 bekannt · unsicher")
+        compose.onNodeWithTag("vocab_band_count_3").assertTextContains("0/4 bekannt")
+        compose.onNodeWithTag("vocab_band_segments_3").assertIsDisplayed()
+        compose.onNodeWithTag("vocab_band_no_data_4").assertTextContains("?  Zu wenig Daten")
+        compose.onNodeWithTag("vocab_band_segments_4").assertDoesNotExist()
+        compose.onNodeWithTag("vocab_placement_apply").assertIsDisplayed()
+        capture("vocab-placement-visual-bands")
     }
 
     @Test fun exploreHasRealVideoSourcesWhileOtherFeedsAreLoading() {

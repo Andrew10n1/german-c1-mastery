@@ -35,6 +35,7 @@ import com.example.domain.engine.CoachDebriefCodec
 import com.example.domain.engine.CoachFeedbackRequest
 import com.example.domain.engine.LearningInsightEngine
 import com.example.domain.engine.MasterControlState
+import com.example.domain.engine.enrollVocabularyCards
 import com.example.domain.engine.PlacementCat
 import com.example.domain.engine.PlacementEngine
 import com.example.domain.engine.ProgressionReportEngine
@@ -2407,6 +2408,9 @@ class MainViewModel internal constructor(
             diagnosticController.recordVisualSlideProgress(pillar, slideIndex, checkpointCorrect)
         }
     }
+
+    suspend fun enrollVocabulary(cardIds: Set<String>, delayDays: Int): Int =
+        diagnosticController.enrollVocabularyCards(cardIds, delayDays)
 
     fun rateSrsCard(card: C1VocabCard, quality: Int) {
         launchGuarded {
