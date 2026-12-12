@@ -685,6 +685,19 @@ for i in range(3):
     sh('adb shell input keyevent 3', 20); time.sleep(6)
     launch(); time.sleep(6); shot('rc_resume_%d' % i)
     check('background/resume %d' % i)
+# 5b. process death (12 Dec 2026, wave 4): Android kills a backgrounded app under memory pressure; the restored
+# activity must come back without a crash (saved state, nav back stack, session restore).
+for i in range(2):
+    sh('adb shell input keyevent 3', 20); time.sleep(4)
+    sh('adb shell am kill %s' % PKG, 20); time.sleep(3)
+    launch(); time.sleep(10); shot('rc_procdeath_%d' % i)
+    check('process death restore %d' % i)
+# 5c. large text (12 Dec 2026, wave 3 accessibility): walk the tabs at font scale 1.3, the size many older phones
+# and low-vision users run. Hard fail only on a crash/ANR; blank screens and placeholders are checked as usual.
+sh('adb shell settings put system font_scale 1.3', 20); time.sleep(4)
+launch(); time.sleep(6)
+walk_tabs('rc_font')
+sh('adb shell settings put system font_scale 1.0', 20); time.sleep(4)
 # 6. offline walk
 sh('adb shell svc wifi disable', 20); sh('adb shell svc data disable', 20)
 sh('adb shell cmd connectivity airplane-mode enable', 20)
