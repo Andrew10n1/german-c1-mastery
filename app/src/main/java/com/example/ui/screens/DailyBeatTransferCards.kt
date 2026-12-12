@@ -8,6 +8,12 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -104,42 +110,74 @@ internal fun StintCompletedCard(
     }
 
     Column(verticalArrangement = Arrangement.spacedBy(DsSpace.lg)) {
-        // Compact hero — glanceable, no paragraphs
-        BeatPanel {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(DsSpace.lg)
-            ) {
-                DsProgressRing(
-                    progress = 1f,
-                    size = 64.dp,
-                    mood = DsMood.SUCCESS
-                ) {
-                    Text(
-                        text = "✓",
-                        style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                        color = palette.accentFor(DsMood.SUCCESS)
-                    )
-                }
-                Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
-                    Text(
-                        text = "Sitzung geschafft",
-                        style = com.example.ui.ds.daylightSerif(30.sp, italic = true),
-                        color = palette.textPrimary
-                    )
-                    Text(
-                        text = sessionCompletionSubtitle(
-                            elapsedMinutes = adaptationSummary?.elapsedDurationMinutes,
-                            completedCount = completedCount,
-                            totalCount = totalSectorsCount.coerceAtLeast(completedCount),
-                            scoredCount = adaptationSummary?.scoredAssessmentCount
+        // Premium transformation (12 Dec 2026): the end of a session is a moment, not a list row.
+        // A lit ring closes around a check (fills once; static renders show it closed), the headline
+        // is set large in the serif, the honest subtitle stays word for word.
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(top = DsSpace.lg).testTag("session_complete_hero"),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
+        ) {
+            val ring = com.example.ui.ds.rememberSonareFill(1f, durationMs = 1100)
+            val check = com.example.ui.ds.rememberSonareFill(1f, delayMs = 700, durationMs = 400)
+            Box(Modifier.size(168.dp), contentAlignment = Alignment.Center) {
+                androidx.compose.foundation.Canvas(Modifier.fillMaxSize()) {
+                    val stroke = 7.dp.toPx()
+                    val r = size.minDimension / 2f - stroke
+                    drawCircle(
+                        brush = androidx.compose.ui.graphics.Brush.radialGradient(
+                            listOf(com.example.ui.ds.SonareColor.Accent.copy(alpha = 0.32f * ring), androidx.compose.ui.graphics.Color.Transparent)
                         ),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = palette.textSecondary
+                        radius = size.minDimension / 2f
+                    )
+                    drawCircle(
+                        color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.08f),
+                        radius = r,
+                        style = androidx.compose.ui.graphics.drawscope.Stroke(stroke)
+                    )
+                    drawArc(
+                        brush = androidx.compose.ui.graphics.Brush.sweepGradient(
+                            listOf(
+                                com.example.ui.ds.SonareColor.AccentDeep,
+                                com.example.ui.ds.SonareColor.Accent,
+                                com.example.ui.ds.SonareColor.AccentText,
+                                com.example.ui.ds.SonareColor.AccentDeep
+                            )
+                        ),
+                        startAngle = -90f,
+                        sweepAngle = 360f * ring,
+                        useCenter = false,
+                        topLeft = androidx.compose.ui.geometry.Offset(stroke, stroke),
+                        size = androidx.compose.ui.geometry.Size(r * 2, r * 2),
+                        style = androidx.compose.ui.graphics.drawscope.Stroke(stroke, cap = androidx.compose.ui.graphics.StrokeCap.Round)
                     )
                 }
+                androidx.compose.material3.Icon(
+                    androidx.compose.material.icons.Icons.Rounded.Check,
+                    contentDescription = null,
+                    tint = com.example.ui.ds.SonareColor.TextPrimary,
+                    modifier = Modifier
+                        .size(56.dp)
+                        .graphicsLayer { alpha = check; scaleX = 0.7f + 0.3f * check; scaleY = 0.7f + 0.3f * check }
+                )
             }
+            Text(
+                text = "Sitzung geschafft",
+                style = com.example.ui.ds.daylightSerif(44.sp, italic = true),
+                color = palette.textPrimary,
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center
+            )
+            Text(
+                text = sessionCompletionSubtitle(
+                    elapsedMinutes = adaptationSummary?.elapsedDurationMinutes,
+                    completedCount = completedCount,
+                    totalCount = totalSectorsCount.coerceAtLeast(completedCount),
+                    scoredCount = adaptationSummary?.scoredAssessmentCount
+                ),
+                style = com.example.ui.ds.DaylightLabel,
+                color = palette.textSecondary,
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center
+            )
         }
 
         // §7.15–7.20: dedicated AI Coach Debrief — the core closing experience.
