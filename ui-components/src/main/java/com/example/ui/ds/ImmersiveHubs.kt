@@ -69,15 +69,18 @@ object HubAccent {
     /** Coach: guidance. Since 7 Dec 2026 every hub uses the single accent (see [SkillAccent]); only the dot differs. */
     val Coach = SkillAccent.flat(Color(0xFF8B5CF6))
     /** Üben: indigo, focus. */
-    val Ueben = SkillAccent.Hoeren
+    // Own instance (12 Dec 2026): hubs are not rooms, so they keep the violet stage, not the Hoeren colour world.
+    val Ueben = SkillAccent.flat(SkillAccent.Hoeren.dot)
     /** Wortschatz: lilac, growth. */
-    val Wortschatz = SkillAccent.Lesen
+    // Own instance (12 Dec 2026): hubs are not rooms, so they keep the violet stage, not the Lesen colour world.
+    val Wortschatz = SkillAccent.flat(SkillAccent.Lesen.dot)
     /** Grammatik: violet, structure. */
     val Grammatik = SkillAccent.Schreiben
     /** Sprechen: orchid, voice. */
     val Sprechen = SkillAccent.Sprechen
     /** Werkzeuge: indigo, instruments. */
-    val Werkzeuge = SkillAccent.Hoeren
+    // Own instance (12 Dec 2026): hubs are not rooms, so they keep the violet stage, not the Hoeren colour world.
+    val Werkzeuge = SkillAccent.flat(SkillAccent.Hoeren.dot)
     /** Fehler-Journal: orchid, patterns. */
     val Journal = SkillAccent.Sprechen
 }

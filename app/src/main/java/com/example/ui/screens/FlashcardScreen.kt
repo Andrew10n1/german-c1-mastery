@@ -230,9 +230,8 @@ private fun Overview(d: FlashData, store: FlashcardStore, today: Long, sharedDue
             }
             Spacer(Modifier.height(8.dp))
             // Editorial rebuild (12 Dec 2026): the word count is the cover, a giant outlined numeral over the
-            // living aurora, like Profil's numbers. Same value, same tag.
+            // violet stage, like Profil's numbers. Same value, same tag.
             Box(Modifier.fillMaxWidth().height(168.dp)) {
-                com.example.ui.ds.SonareAurora(modifier = Modifier.matchParentSize(), weightTop = 0.9f, intensity = 0.6f)
                 com.example.ui.ds.HubScene(com.example.ui.ds.HubSceneKind.Wortschatz, Acc, Modifier.align(Alignment.CenterEnd).size(96.dp))
                 Text(
                     "$inTraining",

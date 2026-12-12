@@ -267,7 +267,7 @@ internal fun HeuteCover(
         Text(
             text = "HAMBURG",
             style = daylightHero(with(density) { (heroDp * 1.25f).toSp() }),
-            color = ivory.copy(alpha = 0.16f),
+            color = ivory.copy(alpha = 0.10f),
             maxLines = 1,
             softWrap = false,
             modifier = Modifier
