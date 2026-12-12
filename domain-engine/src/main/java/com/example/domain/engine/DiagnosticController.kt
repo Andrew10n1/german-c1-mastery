@@ -1115,7 +1115,7 @@ class DiagnosticController(
                 WeeklyRhythm.focusSkillsForEpochDay(todayEpochDay), todayEpochDay.toInt(), declaredInterestTopics
             ),
             realText = com.example.data.resource.LiveTextPool.attachmentFor(todayEpochDay, declaredInterestTopics),
-            skillGapBonuses = SkillGapPlanner.bonuses(skillEvidence, now),
+            skillGapBonuses = SkillGapPlanner.bonuses(skillEvidence, now, AdaptiveRemediationPlanner.abilities(learningObservations, now)),
             authenticLessonBeats = projectAuthenticLesson(
                 authenticLessons.firstOrNull { it.epochDay == todayEpochDay }, authenticLessonStages,
                 snapshots.filter { it.mastery < 72f }.map { it.pillar }.toSet(), todayEpochDay,
