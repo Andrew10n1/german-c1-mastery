@@ -87,4 +87,18 @@ class SkillAbilityEstimatorTest {
         val ev = listOf(evidence(C1SkillDomain.WRITING, 50, 4))
         assertEquals(SkillGapPlanner.bonuses(ev, now), SkillGapPlanner.bonuses(ev, now, emptyMap()))
     }
+
+    @Test
+    fun newContentFollowsMeasuredNeedAndFallsBackToTheWeekday() {
+        val weakListening = SkillAbilityEstimator.estimate(
+            List(6) { obs(45) } + List(6) { obs(85, task = "READING", skill = C1SkillDomain.READING) }, now
+        )
+        assertTrue(SkillAbilityEstimator.prefersListening(weakListening, weekdayFocusIsListening = false))
+        val weakReading = SkillAbilityEstimator.estimate(
+            List(6) { obs(85) } + List(6) { obs(45, task = "READING", skill = C1SkillDomain.READING) }, now
+        )
+        assertTrue(!SkillAbilityEstimator.prefersListening(weakReading, weekdayFocusIsListening = true))
+        assertTrue(SkillAbilityEstimator.prefersListening(emptyMap(), weekdayFocusIsListening = true))
+        assertTrue(!SkillAbilityEstimator.prefersListening(emptyMap(), weekdayFocusIsListening = false))
+    }
 }

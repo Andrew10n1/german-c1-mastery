@@ -44,7 +44,11 @@ data class SrsSchedulingConfig(
     /** Grammar patterns due now in the pattern FSRS queue (12 Dec 2026, [GrammarDueQueue]); the daily probe serves them first. */
     val dueGrammarPatternIds: () -> Set<String> = { emptySet() },
     /** Called after each answered probe that trains a grammar pattern, so the pattern's FSRS card is reviewed (null = off). */
-    val grammarPatternObserver: ((patternId: String, correct: Boolean, timeMs: Long) -> Unit)? = null
+    val grammarPatternObserver: ((patternId: String, correct: Boolean, timeMs: Long) -> Unit)? = null,
+    /** Measured difficulty per item group (12 Dec 2026, [ItemDifficultyCalibrator]); empty = hand-set tiers. */
+    val itemDifficultyGroups: () -> Map<String, ItemDifficultyCalibrator.GroupState> = { emptyMap() },
+    /** Called with each scored quiz answer: group key, the model's expected P(correct), and the outcome (null = off). */
+    val itemAnswerObserver: ((groupKey: String, expectedCorrect: Float, correct: Boolean) -> Unit)? = null
 )
 
 object VocabularySrsRollout {

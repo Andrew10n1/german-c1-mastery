@@ -34,7 +34,11 @@ internal data class WhyTodayModel(
     val summaryDe: String,
     /** Expanded lines, grouped by phase in loop order (whole-session reasons first). */
     val lines: List<Pair<String?, String>>,
-    val hoerbuch: HoerbuchStint?
+    val hoerbuch: HoerbuchStint?,
+    /** Real-voice shadowing on a speaking day (12 Dec 2026). */
+    val shadowing: com.example.domain.engine.ShadowingStint? = null,
+    /** Everyday-speech drill on a speaking day (12 Dec 2026); only when the drill's route is wired. */
+    val alltag: com.example.domain.engine.AlltagStint? = null
 ) {
     val reasonCount: Int get() = lines.size
 }
@@ -42,12 +46,19 @@ internal data class WhyTodayModel(
 internal fun whyTodayModel(
     plan: DailySessionBlueprint?,
     hoerbuchDaysSince: Int?,
-    scheduledCardCount: Int? = null
+    scheduledCardCount: Int? = null,
+    alltagAvailable: Boolean = false,
+    alltagDue: Int? = null
 ): WhyTodayModel? {
     if (plan == null) return null
     val listenMinutes = plan.phases.firstOrNull { it.phase == SessionPhase.LISTEN }?.minutes ?: 0
     val stint = DailySessionPlanner.hoerbuchStint(plan.profile, plan.primarySkill, listenMinutes, hoerbuchDaysSince)
-    if (plan.reasons.isEmpty() && stint == null) return null
+    val produceMinutes = plan.phases.firstOrNull { it.phase == SessionPhase.PRODUCE }?.minutes ?: 0
+    val shadow = DailySessionPlanner.shadowingStint(plan.profile, plan.primarySkill, produceMinutes)
+    val alltag = DailySessionPlanner.alltagStint(
+        plan.profile, plan.primarySkill, produceMinutes, shadow?.minutes ?: 0, alltagDue, alltagAvailable
+    )
+    if (plan.reasons.isEmpty() && stint == null && shadow == null && alltag == null) return null
     fun reasonText(reason: com.example.domain.engine.PlanReason): String {
         if (reason.kind != PlanReasonKind.DUE_REVIEWS) return reason.textDe
         val backlog = reason.numbers.firstOrNull() ?: return reason.textDe
@@ -61,9 +72,11 @@ internal fun whyTodayModel(
     }
     val lines = plan.reasons.sortedBy { r -> r.phase?.let { SessionPhase.LOOP.indexOf(it) } ?: -1 }
         .map { (if (it.phase == SessionPhase.RETAIN) "Wortschatz wiederholen" else it.phase?.labelDe) to reasonText(it) } +
-        (stint?.let { listOf(SessionPhase.LISTEN.labelDe to it.textDe) } ?: emptyList())
-    val summary = plan.reasons.firstOrNull()?.let(::reasonText) ?: requireNotNull(stint).textDe
-    return WhyTodayModel(summary, lines.distinctBy { it.second }, stint)
+        (stint?.let { listOf(SessionPhase.LISTEN.labelDe to it.textDe) } ?: emptyList()) +
+        (shadow?.let { listOf(SessionPhase.PRODUCE.labelDe to it.textDe) } ?: emptyList()) +
+        (alltag?.let { listOf(SessionPhase.PRODUCE.labelDe to it.textDe) } ?: emptyList())
+    val summary = plan.reasons.firstOrNull()?.let(::reasonText) ?: stint?.textDe ?: shadow?.textDe ?: requireNotNull(alltag).textDe
+    return WhyTodayModel(summary, lines.distinctBy { it.second }, stint, shadow, alltag)
 }
 
 /** When the Hörbuch route was last opened (local epoch day), for the Hörbuch-day rule. */
@@ -85,7 +98,12 @@ internal fun additionalReasonLabel(count: Int): String =
     if (count == 1) "1 weiterer Grund" else "$count weitere Gründe"
 
 @Composable
-internal fun HeuteWhyTodayLine(model: WhyTodayModel, onOpenHoerbuch: () -> Unit) {
+internal fun HeuteWhyTodayLine(
+    model: WhyTodayModel,
+    onOpenHoerbuch: () -> Unit,
+    onOpenShadowing: () -> Unit = {},
+    onOpenAlltag: (() -> Unit)? = null
+) {
     val palette = LocalVibePalette.current
     var expanded by rememberSaveable { mutableStateOf(false) }
     val more = model.lines.filterNot { it.second == model.summaryDe }
@@ -122,6 +140,22 @@ internal fun HeuteWhyTodayLine(model: WhyTodayModel, onOpenHoerbuch: () -> Unit)
                 text = "Hörbuch-Clip · ${stint.minutes} Min",
                 onClick = onOpenHoerbuch,
                 tag = "heute_hoerbuch_stint",
+                primary = false
+            )
+        }
+        model.shadowing?.let { stint ->
+            com.example.ui.ds.ImmersiveButton(
+                text = "Nachsprechen · ${stint.minutes} Min",
+                onClick = onOpenShadowing,
+                tag = "heute_shadowing_stint",
+                primary = false
+            )
+        }
+        if (onOpenAlltag != null) model.alltag?.let { stint ->
+            com.example.ui.ds.ImmersiveButton(
+                text = "Alltagsdeutsch · ${stint.minutes} Min",
+                onClick = onOpenAlltag,
+                tag = "heute_alltag_stint",
                 primary = false
             )
         }

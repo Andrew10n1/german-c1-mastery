@@ -130,6 +130,11 @@ class MainViewModel internal constructor(
         }
     }
 
+    /** 12 Dec 2026: measured exercise difficulty per item group, next to the FSRS files. */
+    private val itemDifficultyStore by lazy {
+        com.example.domain.engine.ItemDifficultyStore(java.io.File(application.filesDir, "fsrs"))
+    }
+
     /** 7 Dec 2026: on-device FSRS personalisation store (review log + current/previous weights). */
     private val fsrsStore by lazy {
         com.example.domain.engine.FsrsPersonalizationStore(java.io.File(application.filesDir, "fsrs"))
@@ -191,6 +196,8 @@ class MainViewModel internal constructor(
                             .map { it.pattern.id }.toSet()
                     } catch (_: Exception) { emptySet() }
                 },
+                itemDifficultyGroups = { try { itemDifficultyStore.load() } catch (_: Exception) { emptyMap() } },
+                itemAnswerObserver = { key, expected, correct -> itemDifficultyStore.record(key, expected, correct) },
                 grammarPatternObserver = { patternId, correct, t ->
                     grammarPatternStore.recordRound(
                         patternId, if (correct) 1 else 0, 1, t, _targetRetention.value,

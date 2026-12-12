@@ -240,7 +240,9 @@ data class C1QuizItem(
      */
     val spokenAudioText: String? = null,
     /** Grammar pattern this item trains (GrammarPatternCatalog id), for real cloze probes; null otherwise (12 Dec 2026). */
-    val grammarPatternId: String? = null
+    val grammarPatternId: String? = null,
+    /** Hand-set tier when [difficulty] was replaced by a measured one (12 Dec 2026, ItemDifficultyCalibrator); null otherwise. */
+    val handDifficulty: Int? = null
 )
 
 data class C1VocabCard(
