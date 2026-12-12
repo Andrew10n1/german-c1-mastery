@@ -1,6 +1,8 @@
 package com.example.ui.screens
 
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -557,7 +559,7 @@ fun SpeakHomeScreen(
                 // this scenario is consumed — a new turn is needed.
                 val mediationDraft = spokenUtterance.takeIf { it.isNotBlank() && mediationEvaluated[med.id] != it }
                 val mediationFeedback = mediationFeedbacks[med.id]
-                SpeakCard(modifier = Modifier.testTag("speak_mediation_${med.id}")) {
+                SpeakCard(modifier = Modifier.testTag("speak_mediation_${med.id}"), contentPadding = 0.dp) {
                     Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text(
                             med.title,
@@ -655,6 +657,7 @@ fun SpeakHomeScreen(
                 color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.6f),
                 modifier = Modifier.testTag("speak_quickreply_hint")
             )
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             com.example.domain.engine.SimulationEngine.quickReplyDrills.forEach { drill ->
                 // §06 (29 Nov 2026): no typed quick reply. The learner speaks
                 // the reply in the live conversation above; the last spoken
@@ -662,9 +665,9 @@ fun SpeakHomeScreen(
                 // is consumed — a new turn is needed.
                 val drillDraft = spokenUtterance.takeIf { it.isNotBlank() && drillEvaluated[drill.id] != it }
                 val drillCoverage = drillCoverages[drill.id]
-                SpeakCard(modifier = Modifier.testTag("speak_quickreply_${drill.id}")) {
-                    Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text(drill.situationDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                SpeakCard(modifier = Modifier.testTag("speak_quickreply_${drill.id}"), contentPadding = 0.dp) {
+                    Column(Modifier.padding(horizontal = 16.dp, vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(drill.situationDe, style = MaterialTheme.typography.bodyMedium, color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.92f))
                         drillDraft?.let { draft ->
                             Text(
                                 "Deine spontane Kurzantwort …",
@@ -700,6 +703,7 @@ fun SpeakHomeScreen(
                         }
                     }
                 }
+            }
             }
         }
 
@@ -750,14 +754,14 @@ private fun RepairDrillCard() {
     // One curated drill per day, deterministic rotation — no AI generation.
     val drill = remember { RepairDrillFactory.todaysDrill(System.currentTimeMillis() / 86_400_000L) }
     SpeakCard(modifier = Modifier.testTag("speak_repair_drill")) {
-        DsSectionHeader(title = "Reparaturübung des Tages")
+        SpeakCardHeader("Reparaturübung des Tages", com.example.ui.icons.AppIcon.TACTICAL)
         Text(
             drill.titleDe,
             // 28 Nov 2026 (worker A): the ad-hoc 20/26 override is exactly
             // MaterialTheme.typography.headlineSmall (Spectral Bold 20/26),
             // so the override is gone and the title is a token.
-            style = MaterialTheme.typography.headlineSmall,
-            color = palette.imprintStageText
+            style = MaterialTheme.typography.titleLarge,
+            color = androidx.compose.ui.graphics.Color.White
         )
         Text(drill.contextDe, style = DsReadingBodySmall, color = palette.textPrimary)
         Text(drill.instructionDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
@@ -771,7 +775,10 @@ private fun RepairDrillCard() {
             // Owner rule 1: these drills are model-drafted templates (RepairDrillFactory), so say so.
             "Übungsvorlage, modellgeschätzt – nicht von Menschen verfasst.",
             style = MaterialTheme.typography.labelSmall,
-            color = palette.textSecondary
+            color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.72f),
+            modifier = Modifier.clip(RoundedCornerShape(8.dp))
+                .background(com.example.ui.ds.Immersive.Violet.copy(alpha = 0.12f))
+                .padding(horizontal = 8.dp, vertical = 4.dp)
         )
     }
 }
@@ -1089,7 +1096,7 @@ private fun DiscussionCard(
     val curated = remember(selectedTopicId) { selectedTopicId?.let { DiscussionEngine.topic(it) } }
     val topic = aiTopic ?: curated
     SpeakCard(modifier = Modifier.testTag("speak_discussion_card")) {
-        DsSectionHeader(title = "Diskussion")
+        SpeakCardHeader("Diskussion", com.example.ui.icons.AppIcon.CONVERSATION)
         Text(
             "Mehrere Perspektiven. Vertritt auch mal die Gegenposition.",
             style = MaterialTheme.typography.bodySmall, color = palette.textSecondary
@@ -1101,25 +1108,14 @@ private fun DiscussionCard(
         topic?.let { situationTopic ->
             Text(
                 situationTopic.titleDe,
-                style = MaterialTheme.typography.headlineSmall,
-                color = palette.textPrimary
+                style = MaterialTheme.typography.titleLarge,
+                color = androidx.compose.ui.graphics.Color.White
             )
         }
-        Row(modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
+        // (Bug scan A-03.) 48 dp touch targets; the row scrolls and fades at the end edge.
+        SpeakChipRow {
             DiscussionEngine.topics.forEach { t ->
-                Surface(
-                    shape = DsShape.pill,
-                    color = if (t.id == selectedTopicId && aiTopic == null) com.example.ui.ds.SkillAccent.Sprechen.bright.copy(alpha = 0.6f) else com.example.ui.ds.Immersive.Glass,
-                    border = null,
-                    // (Bug scan A-03, 29 Nov 2026.) The chip was ~26 dp tall;
-                    // heightIn(48.dp) + symmetric 16 dp vertical padding make
-                    // it a 48 dp touch target with a centred label.
-                    modifier = Modifier.padding(end = DsSpace.sm).heightIn(min = 48.dp).clip(DsShape.pill).clickable { selectedTopicId = t.id }
-                ) {
-                    Text(t.titleDe, style = MaterialTheme.typography.labelSmall,
-                        color = if (t.id == selectedTopicId && aiTopic == null) com.example.ui.ds.SkillAccent.Sprechen.glow else palette.textSecondary,
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 16.dp))
-                }
+                SpeakPickChip(t.titleDe, t.id == selectedTopicId && aiTopic == null) { selectedTopicId = t.id }
             }
         }
         SpeakSecondary(text = " KI-Topic generieren", onClick = onGenerate, testTag = "speak_discussion_generate")
@@ -1275,20 +1271,10 @@ private fun SimulationCard(
     val scripted = remember(scenario) { scenario?.let { SimulationEngine.turns(it) }.orEmpty() }
     val turn = aiTurn ?: scripted.getOrNull(turnIndex)
     SpeakCard(modifier = Modifier.testTag("speak_simulation_card")) {
-        DsSectionHeader(title = "Szenario-Rollenspiel")
-        Row(modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
+        SpeakCardHeader("Szenario-Rollenspiel", com.example.ui.icons.AppIcon.TRANSFER)
+        SpeakChipRow {
             SimulationEngine.scenarios.forEach { s ->
-                Surface(
-                    shape = DsShape.pill,
-                    color = if (s.id == selectedId && aiTurn == null) com.example.ui.ds.SkillAccent.Sprechen.bright.copy(alpha = 0.6f) else com.example.ui.ds.Immersive.Glass,
-                    border = null,
-                    // A-03: 48 dp touch target (see discussion chips above).
-                    modifier = Modifier.padding(end = DsSpace.sm).heightIn(min = 48.dp).clip(DsShape.pill).clickable { selectedId = s.id; turnIndex = 0 }
-                ) {
-                    Text(s.situationDe.take(28), style = MaterialTheme.typography.labelSmall,
-                        color = if (s.id == selectedId && aiTurn == null) com.example.ui.ds.SkillAccent.Sprechen.glow else palette.textSecondary,
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 16.dp))
-                }
+                SpeakPickChip(s.situationDe.take(28), s.id == selectedId && aiTurn == null) { selectedId = s.id; turnIndex = 0 }
             }
         }
         scenario?.let { s ->
@@ -1366,24 +1352,14 @@ private fun ListeningCard(
     val draft = spokenUtterance.takeIf { it.isNotBlank() && it != consumedSpoken }
     var result by remember { mutableStateOf<com.example.domain.engine.ReconstructionResult?>(null) }
     SpeakCard(modifier = Modifier.testTag("speak_listening_card")) {
-        DsSectionHeader(title = "Hören")
+        SpeakCardHeader("Hören", com.example.ui.icons.AppIcon.LISTENING)
         Text(
             "Schattenhören trainiert die Melodie, Rekonstruktion das Verstehen.",
             style = MaterialTheme.typography.bodySmall, color = palette.textSecondary
         )
-        Row(modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
+        SpeakChipRow {
             listOf("Schattenhören", "Rekonstruktion", "Native Folge").forEachIndexed { idx, label ->
-                Surface(
-                    shape = DsShape.pill,
-                    color = if (mode == idx) com.example.ui.ds.SkillAccent.Sprechen.bright.copy(alpha = 0.6f) else com.example.ui.ds.Immersive.Glass,
-                    border = null,
-                    // A-03: 48 dp touch target (see discussion chips above).
-                    modifier = Modifier.padding(end = DsSpace.sm).heightIn(min = 48.dp).clip(DsShape.pill).clickable { mode = idx }
-                ) {
-                    Text(label, style = MaterialTheme.typography.labelSmall,
-                        color = if (mode == idx) com.example.ui.ds.SkillAccent.Sprechen.glow else palette.textSecondary,
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 16.dp))
-                }
+                SpeakPickChip(label, mode == idx) { mode = idx }
             }
         }
         if (mode == 0) {
@@ -1488,10 +1464,74 @@ private fun SpeakCard(
     content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit
 ) {
     Column(
-        modifier = modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(com.example.ui.ds.Immersive.Surface1).padding(contentPadding),
-        verticalArrangement = Arrangement.spacedBy(DsSpace.sm),
+        modifier = modifier.fillMaxWidth()
+            .clip(RoundedCornerShape(20.dp))
+            .background(com.example.ui.ds.Immersive.Surface1)
+            .border(1.dp, com.example.ui.ds.Immersive.Hairline, RoundedCornerShape(20.dp))
+            .padding(contentPadding),
+        verticalArrangement = Arrangement.spacedBy(DsSpace.md),
         content = content
     )
+}
+
+/** Card header shared by every lower-hub card: violet icon plate + title, one hierarchy level. */
+@Composable
+private fun SpeakCardHeader(title: String, icon: com.example.ui.icons.AppIcon) {
+    Row(
+        Modifier.fillMaxWidth().semantics { heading() },
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        com.example.ui.ds.DsIconChip(icon = icon, mood = DsMood.PRIMARY, size = 32.dp)
+        Text(
+            text = title,
+            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+            color = androidx.compose.ui.graphics.Color.White,
+            maxLines = 2
+        )
+    }
+}
+
+/** Horizontally scrolling chip row whose end edge fades out, so a cut-off chip reads as "more". */
+@Composable
+private fun SpeakChipRow(content: @Composable () -> Unit) {
+    val fade = androidx.compose.ui.graphics.Brush.horizontalGradient(
+        0.88f to androidx.compose.ui.graphics.Color.Black,
+        1f to androidx.compose.ui.graphics.Color.Transparent
+    )
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }
+            .drawWithContent {
+                drawContent()
+                drawRect(fade, blendMode = androidx.compose.ui.graphics.BlendMode.DstIn)
+            }
+            .horizontalScroll(rememberScrollState())
+            .padding(end = 24.dp),
+        horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)
+    ) { content() }
+}
+
+/** Single-select pill: violet fill when selected, quiet surface otherwise. 48 dp target. */
+@Composable
+private fun SpeakPickChip(text: String, selected: Boolean, onClick: () -> Unit) {
+    Box(
+        Modifier.heightIn(min = 48.dp)
+            .clip(DsShape.pill)
+            .background(if (selected) com.example.ui.ds.Immersive.Violet.copy(alpha = 0.28f) else com.example.ui.ds.Immersive.Surface2)
+            .border(1.dp, if (selected) com.example.ui.ds.Immersive.Violet.copy(alpha = 0.7f) else com.example.ui.ds.Immersive.Hairline, DsShape.pill)
+            .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
+            .padding(horizontal = 16.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text,
+            style = MaterialTheme.typography.labelLarge,
+            color = if (selected) androidx.compose.ui.graphics.Color.White else androidx.compose.ui.graphics.Color.White.copy(alpha = 0.75f),
+            maxLines = 1
+        )
+    }
 }
 
 private val SpeakAccent get() = com.example.ui.ds.SkillAccent.Sprechen
