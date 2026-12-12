@@ -73,9 +73,11 @@ object FsrsPersonalizer {
         }
         if (stage != Stage.LIGHT) {
             w = w.copy(
-                lapseFactor = f(base.lapseFactor, m[2]).coerceIn(0.1f, 0.8f),
-                hardPenalty = f(base.hardPenalty, m[3] * 0.5).coerceIn(0.3f, 0.95f),
-                easyBonus = f(base.easyBonus, m[3] * -0.5).coerceIn(1.1f, 2.2f)
+                // 12 Dec 2026: ranges re-based on the FSRS-4.5 parameters (lapseFactor scales the post-lapse
+                // stability, default 1; hard w15 0.23, easy w16 2.88).
+                lapseFactor = f(base.lapseFactor, m[2]).coerceIn(0.3f, 3.0f),
+                hardPenalty = f(base.hardPenalty, m[3] * 0.5).coerceIn(0.05f, 0.95f),
+                easyBonus = f(base.easyBonus, m[3] * -0.5).coerceIn(1.1f, 5.0f)
             )
         }
         return w

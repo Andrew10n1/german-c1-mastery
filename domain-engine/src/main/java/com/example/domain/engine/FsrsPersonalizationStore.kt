@@ -132,7 +132,7 @@ class FsrsPersonalizationStore(private val dir: File) {
     }
 
     private fun write(f: File, w: FsrsWeights) {
-        writeAtomic(f, listOf(w.initS1, w.initS2, w.initS3, w.initS4, w.growth, w.lapseFactor, w.hardPenalty, w.easyBonus).joinToString(","))
+        writeAtomic(f, FORMAT_PREFIX + listOf(w.initS1, w.initS2, w.initS3, w.initS4, w.growth, w.lapseFactor, w.hardPenalty, w.easyBonus).joinToString(","))
     }
 
     /** Writes to a temp file and renames it over [f], so a kill mid-write never leaves half a file. */
@@ -144,7 +144,11 @@ class FsrsPersonalizationStore(private val dir: File) {
 
     private fun read(f: File): FsrsWeights? = synchronized(lock) {
         if (!f.exists()) return null
-        val v = f.readText().trim().split(',').mapNotNull { it.toFloatOrNull() }
+        // 12 Dec 2026: weights fitted for the pre-FSRS-4.5 transition (no prefix) mean something else now;
+        // they are ignored, so the learner falls back to the FSRS-4.5 defaults and re-fits from the same log.
+        val text = f.readText().trim()
+        if (!text.startsWith(FORMAT_PREFIX)) return null
+        val v = text.removePrefix(FORMAT_PREFIX).split(',').mapNotNull { it.toFloatOrNull() }
         if (v.size != 8 || v.any { it.isNaN() || it <= 0f }) return null
         FsrsWeights(v[0], v[1], v[2], v[3], v[4], v[5], v[6], v[7])
     }
@@ -154,6 +158,8 @@ class FsrsPersonalizationStore(private val dir: File) {
         fun lockFor(dir: File): Any = synchronized(locks) {
             locks.getOrPut(runCatching { dir.canonicalPath }.getOrDefault(dir.path)) { Any() }
         }
+        /** Weight-file format: FSRS-4.5 parameters (12 Dec 2026). */
+        const val FORMAT_PREFIX = "fsrs45:"
         const val MAX_BYTES = 400_000L
         const val KEEP_LINES = 4000
     }

@@ -85,13 +85,14 @@ class FsrsPersonalizerTest {
         val log = simulate(FsrsWeights.DEFAULT, 500, 11)
         val r = FsrsPersonalizer.personalize(log, FsrsWeights.DEFAULT)
         val w = r.weights
-        assertTrue(w.lapseFactor in 0.1f..0.8f && w.hardPenalty in 0.3f..0.95f && w.easyBonus in 1.1f..2.2f)
+        assertTrue(w.lapseFactor in 0.3f..3.0f && w.hardPenalty in 0.05f..0.95f && w.easyBonus in 1.1f..5.0f)
     }
 
-    @Test fun defaultWeightsMatchLegacyConstants() {
+    @Test fun defaultWeightsAreFsrs45Defaults() {
+        // 12 Dec 2026: FSRS-4.5 published defaults (w0, w3, w8; lapseFactor 1 = unscaled post-lapse formula).
         val w = FsrsWeights.DEFAULT
-        assertEquals(0.4f, w.initS1, 0f); assertEquals(5.8f, w.initS4, 0f)
-        assertEquals(0.35f, w.lapseFactor, 0f)
-        assertEquals(Math.exp(0.5).toFloat(), w.growth, 1e-6f)
+        assertEquals(0.4872f, w.initS1, 0f); assertEquals(13.8206f, w.initS4, 0f)
+        assertEquals(1.0f, w.lapseFactor, 0f)
+        assertEquals(Math.exp(1.6474).toFloat(), w.growth, 1e-3f)
     }
 }

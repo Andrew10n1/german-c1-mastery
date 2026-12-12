@@ -70,7 +70,7 @@ class VocabularySrsRolloutTest {
     @Test
     fun firstReviewGoodUsesFsrsInitialStability() {
         val next = VocabularySrsRollout.nextState(prev = null, quality = 3, nowMs = now, targetRetention = 0.9f)
-        assertEquals(2.4f, next.stabilityDays, 0.01f)
+        assertEquals(com.example.domain.engine.FsrsScheduler.initialStability(3), next.stabilityDays, 0.01f)
         assertEquals(0, next.lapses)
         assertTrue(next.optimalIntervalDays > 0f)
     }
@@ -89,7 +89,9 @@ class VocabularySrsRolloutTest {
         val prev = state(stability = 5f, difficulty = 5f, lastReviewedAt = 0L, nextReviewAt = now)
         val next = VocabularySrsRollout.nextState(prev, quality = 3, nowMs = now, targetRetention = 0.9f)
         assertTrue(next.stabilityDays > 5f)
-        assertTrue(next.stabilityDays < 10f)
+        // Due on schedule (R = 0.9): FSRS-4.5 grows S=5 to about 18.5 days. Read as "50 years ago" it would
+        // explode far past this bound (12 Dec 2026: bound re-based from 10 for the FSRS-4.5 transition).
+        assertTrue(next.stabilityDays < 25f)
     }
 
     @Test

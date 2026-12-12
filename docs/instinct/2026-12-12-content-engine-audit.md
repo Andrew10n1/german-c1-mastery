@@ -37,9 +37,9 @@ builds on it rather than repeating it. File:line refs are against `7f172bef`.
   card at D = 10 for good. Stability is capped at 120 days.
 - The personaliser (`FsrsPersonalizer.kt`) can only scale these terms (±e^1.2), so it cannot reach
   the FSRS shape either.
-- Fix (implemented on this branch, needs owner OK before merge because it changes every interval):
+- Fix (implemented on this branch; owner delegated the decision on 12 Dec, "take authority and ownership"):
   FSRS-4.5 transition with its published default parameters, mean-reverting difficulty, the FSRS
-  post-lapse stability, 36,500-day cap. Personaliser keeps its staged design on the new parameters;
+  post-lapse stability, 36,500-day stability cap (scheduled gap still capped at 365 days). Personaliser keeps its staged design on the new parameters;
   stored personalised weights from the old model are ignored (format version bump).
 
 ### 3. High: 3,924 real-sentence cloze items never reach the daily session
