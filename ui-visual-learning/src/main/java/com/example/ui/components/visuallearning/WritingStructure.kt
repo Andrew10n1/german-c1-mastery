@@ -1,6 +1,16 @@
 package com.example.ui.components.visuallearning
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -290,29 +300,124 @@ fun highlightedText(text: String, span: String, accent: Color): AnnotatedString 
     }
 }
 
-/** Argument-structure planner: the four blocks in order, with starters. */
+/**
+ * The block's own title without the repeated kind label: the data headings
+ * read "Einleitung — Thema und These", but the kind already shows as the
+ * step chip, so the planner renders only "Thema und These". Headings with no
+ * separator (or that would become empty) render unchanged.
+ */
+fun blockTitleDe(block: ArgumentBlock): String {
+    val heading = block.headingDe.trim()
+    val separator = " — "
+    val idx = heading.indexOf(separator)
+    if (idx < 0) return heading
+    val head = heading.substring(0, idx)
+    val rest = heading.substring(idx + separator.length).trim()
+    return if (head.equals(block.kind.labelDe, ignoreCase = true) && rest.isNotEmpty()) rest else heading
+}
+
+/**
+ * Argument-structure planner: a vertical outline of numbered steps joined by
+ * a thin spine. Each step has a kind chip (Einleitung / Argument / Beleg /
+ * Schluss), its own short title, the task prompt, and the sentence starter
+ * set apart as a violet-edged quote. Static by design (no motion while the
+ * learner is reading to plan).
+ */
 @Composable
 fun WritingArgumentPlanner(data: WritingStructureData, modifier: Modifier = Modifier) {
     val palette = LocalVibePalette.current
+    val accent = palette.accentFor(DsMood.PRIMARY)
     DsCard(modifier = modifier.testTag("writing_argument_planner")) {
-        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
             Text(
-                text = "AUFBAU — VIER BLÖCKE",
-                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                color = palette.accentFor(DsMood.PRIMARY)
+                text = "Dein Aufbau",
+                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+                color = palette.textPrimary
             )
+            Text(
+                text = "${data.blocks.size} Schritte, von der These bis zum Fazit",
+                style = MaterialTheme.typography.bodySmall,
+                color = palette.textSecondary
+            )
+            Spacer(Modifier.height(DsSpace.sm))
             // Topic, register and minimum length live in the room header and counter above; not repeated here.
             data.blocks.forEachIndexed { index, block ->
-                Column {
-                    Text(
-                        text = "${index + 1}. ${block.kind.labelDe.uppercase()} — ${block.headingDe}",
-                        style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
-                        color = palette.textPrimary
-                    )
-                    if (block.promptDe.isNotBlank()) {
-                        Text(text = block.promptDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                val isLast = index == data.blocks.lastIndex
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(IntrinsicSize.Min)
+                        .testTag("writing_planner_step_${index + 1}"),
+                    horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
+                ) {
+                    // Spine: numbered node plus a connector down to the next step.
+                    Column(modifier = Modifier.fillMaxHeight(), horizontalAlignment = Alignment.CenterHorizontally) {
+                        Box(
+                            modifier = Modifier
+                                .size(28.dp)
+                                .clip(CircleShape)
+                                .background(accent.copy(alpha = 0.16f))
+                                .border(1.dp, accent.copy(alpha = 0.55f), CircleShape),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = "${index + 1}",
+                                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
+                                color = accent
+                            )
+                        }
+                        if (!isLast) {
+                            Box(
+                                modifier = Modifier
+                                    .padding(vertical = 4.dp)
+                                    .width(2.dp)
+                                    .weight(1f)
+                                    .clip(CircleShape)
+                                    .background(accent.copy(alpha = 0.22f))
+                            )
+                        }
                     }
-                    Text(text = block.starterDe, style = MaterialTheme.typography.bodyMedium, color = palette.accentFor(DsMood.PRIMARY))
+                    Column(
+                        modifier = Modifier
+                            .weight(1f)
+                            .padding(bottom = if (isLast) 0.dp else DsSpace.lg),
+                        verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
+                    ) {
+                        DsPill(text = block.kind.labelDe, mood = DsMood.PRIMARY)
+                        Text(
+                            text = blockTitleDe(block),
+                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                            color = palette.textPrimary
+                        )
+                        if (block.promptDe.isNotBlank()) {
+                            Text(
+                                text = block.promptDe,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = palette.textSecondary
+                            )
+                        }
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(top = DsSpace.xs)
+                                .clip(RoundedCornerShape(12.dp))
+                                .background(accent.copy(alpha = 0.08f))
+                                .height(IntrinsicSize.Min)
+                        ) {
+                            Box(
+                                Modifier
+                                    .width(3.dp)
+                                    .fillMaxHeight()
+                                    .background(accent)
+                            )
+                            Text(
+                                text = block.starterDe,
+                                style = MaterialTheme.typography.bodyMedium.copy(fontStyle = FontStyle.Italic),
+                                color = palette.textPrimary,
+                                modifier = Modifier.padding(horizontal = DsSpace.md, vertical = DsSpace.sm)
+                            )
+                        }
+                    }
                 }
             }
         }
