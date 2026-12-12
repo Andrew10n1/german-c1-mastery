@@ -218,6 +218,15 @@ private fun writeProgress(context: Context, id: String, p: AlltagProgress) {
 
 private fun today(): Long = System.currentTimeMillis() / 86_400_000L
 
+/** Expressions practised before and due again today (for the Heute stint); unseen ones are not "due". */
+internal fun alltagDueCount(context: Context): Int {
+    val t = today()
+    return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).all.values.count { raw ->
+        val p = AlltagProgress.decode(raw as? String)
+        p.lastDay >= 0 && AlltagDrillPlanner.isDue(p, t)
+    }
+}
+
 /**
  * "Sag's wie ein Muttersprachler": 1) your version, 2) the native phrase, 3) your sentence with the phrase.
  */
