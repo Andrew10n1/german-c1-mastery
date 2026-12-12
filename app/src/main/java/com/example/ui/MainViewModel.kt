@@ -657,7 +657,8 @@ class MainViewModel internal constructor(
     private val _dayOverride = MutableStateFlow<DayOverride?>(null)
     val dayOverrideActive: StateFlow<Boolean> = _dayOverride.map { it != null && it.epochDay == todayEpochDay() }
         .stateIn(viewModelScope, SharingStarted.Eagerly, false)
-    private fun todayEpochDay(): Long = java.time.LocalDate.now().toEpochDay()
+    // Bug sweep 12 Dec 2026: was java.time.LocalDate (API 26; crashed on Android 7.x). Same local epoch day.
+    private fun todayEpochDay(): Long = localEpochDay()
 
     /** Start today's override with these fields (weights 0-100). Pass an empty map to clear it. */
     fun setDayOverride(fields: Map<String, Int>) {
