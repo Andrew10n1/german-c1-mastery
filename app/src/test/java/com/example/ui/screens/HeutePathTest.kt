@@ -130,4 +130,32 @@ class HeutePathTest {
         context.getSharedPreferences(SessionLengthPrefs.FILE, Context.MODE_PRIVATE).edit().putString("length_v1", "garbage").commit()
         assertEquals(SessionLength.STANDARD, SessionLengthPrefs.load(context))
     }
+
+    // ---- 12 Dec 2026: the cover kicker and the rail must name the same step ----
+
+    @Test
+    fun coverStepLabelMatchesTheRailsNextStep() {
+        val path = heutePath(queue, completedBeatIds = setOf("a"))!!
+        assertEquals("Spontan", heuteNextStepLabel(path))
+        assertEquals("Schritt 2 von 4 · Spontan", heuteCoverStepLabel(path))
+    }
+
+    @Test
+    fun coverStepLabelStartsAtOneWhenNothingIsDone() {
+        val path = heutePath(queue, completedBeatIds = emptySet())!!
+        assertEquals("Schritt 1 von 4 · ${queue.first().beatType.shortSectorLabel}", heuteCoverStepLabel(path))
+    }
+
+    @Test
+    fun coverStepLabelSaysDoneWhenEverythingIsFinished() {
+        val path = heutePath(queue, completedBeatIds = queue.map { it.id }.toSet())!!
+        assertEquals("Heute geschafft", heuteCoverStepLabel(path))
+        assertNull(heuteNextStepLabel(path))
+    }
+
+    @Test
+    fun noPathLeavesTheCoverItsOwnWording() {
+        assertNull(heuteCoverStepLabel(null))
+        assertNull(heuteNextStepLabel(null))
+    }
 }

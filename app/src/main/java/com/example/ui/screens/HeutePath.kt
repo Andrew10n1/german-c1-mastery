@@ -107,6 +107,22 @@ internal fun heutePath(queue: List<DailySessionBeat>, completedBeatIds: Set<Stri
     )
 }
 
+/** The step that comes next on the path ("Hören"), or null when there is none or everything is done. */
+internal fun heuteNextStepLabel(path: HeutePath?): String? =
+    path?.steps?.firstOrNull { it.state == PathStepState.NEXT }?.label
+
+/**
+ * The cover's kicker, from the SAME steps the rail below draws (12 Dec 2026): the cover used to count the four skill
+ * lights ("Schritt 1 von 4 · Lesen") while the rail named the next queue beat ("Als Nächstes: Hören"), so they
+ * disagreed. Null when there is no path, so the cover keeps its own skill-light wording.
+ */
+internal fun heuteCoverStepLabel(path: HeutePath?): String? {
+    if (path == null) return null
+    if (path.allDone) return "Heute geschafft"
+    val next = heuteNextStepLabel(path) ?: return null
+    return "Schritt ${path.doneCount + 1} von ${path.steps.size} · $next"
+}
+
 @Composable
 internal fun HeutePathCard(
     path: HeutePath,

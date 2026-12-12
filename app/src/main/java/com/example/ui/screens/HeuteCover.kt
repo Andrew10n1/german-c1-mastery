@@ -90,6 +90,9 @@ internal fun HeuteCover(
     onOpenCoach: () -> Unit,
     onOpenFortschritt: () -> Unit = {},
     skillsDoneToday: Set<DaylightSkill> = emptySet(),
+    // 12 Dec 2026: kicker and resume subtitle taken from the path steps, so the cover and the rail agree.
+    pathStepLabel: String? = null,
+    pathNextLabel: String? = null,
     // Streak + minutes in the first viewport (7 Dec 2026): the one place gold is allowed, as a semantic
     // highlight for the streak. Both null = nothing is drawn (no zero streak, no filler).
     streakLine: String? = null,
@@ -124,7 +127,7 @@ internal fun HeuteCover(
     // Clock text is gone: the old HH:mm chip was the hidden way to Fortschritt (audit P1-5).
     val nextIndex = DaylightSkill.entries.indexOfFirst { it !in skillsDoneToday }
     val nextSkill = DaylightSkill.entries.getOrNull(nextIndex)
-    val stepLabel = if (nextSkill == null) {
+    val stepLabel = pathStepLabel ?: if (nextSkill == null) {
         "Alle vier Lichter erledigt"
     } else {
         "Schritt ${nextIndex + 1} von 4 · ${nextSkill.labelDe}"
@@ -387,7 +390,7 @@ internal fun HeuteCover(
                 // Resume is THE primary action and says what is resumed; starting over is a quiet text action.
                 HeuteResumeRow(
                     onResume = onResume,
-                    subtitle = listOfNotNull(headline.takeIf { it.isNotBlank() }, nextSkill?.labelDe).joinToString(" · ")
+                    subtitle = listOfNotNull(headline.takeIf { it.isNotBlank() }, pathNextLabel ?: nextSkill?.labelDe).joinToString(" · ")
                         .takeIf { it.isNotBlank() },
                     modifier = Modifier.editorialEnter(1)
                 )

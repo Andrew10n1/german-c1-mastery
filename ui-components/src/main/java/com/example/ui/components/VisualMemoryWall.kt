@@ -1,6 +1,7 @@
 package com.example.ui.components
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -66,15 +67,19 @@ private fun MemoryToken(
 ) {
     val strength = (competency.averageScorePercent / 100f).coerceIn(0.15f, 1f)
     Column(modifier) {
-        Canvas(modifier = Modifier.fillMaxWidth().height(64.dp)) {
+        // 12 Dec 2026: Canvas does not clip, so the outer listening ring (radius w * 0.27) was drawn over the label below
+        // on half-width tokens. The ring radius is now capped to the canvas height, and the canvas clips as a backstop.
+        Canvas(modifier = Modifier.fillMaxWidth().height(64.dp).clipToBounds()) {
             val w = size.width
             val h = size.height
             val c = Offset(w / 2f, h / 2f)
             val stroke = Stroke(width = 3.dp.toPx() * (0.6f + strength), cap = StrokeCap.Round)
             when (competency.skill) {
                 C1SkillDomain.LISTENING -> { // concentric sound waves
+                    val maxRadius = (h / 2f - stroke.width).coerceAtLeast(1f)
                     for (ring in 1..3) {
-                        drawCircle(accent.copy(alpha = 0.25f + ring * 0.2f * strength), radius = w * 0.09f * ring, center = c, style = stroke)
+                        val radius = minOf(w * 0.09f * ring, maxRadius * ring / 3f)
+                        drawCircle(accent.copy(alpha = 0.25f + ring * 0.2f * strength), radius = radius, center = c, style = stroke)
                     }
                 }
                 C1SkillDomain.READING -> { // open book lines

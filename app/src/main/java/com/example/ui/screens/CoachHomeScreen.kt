@@ -210,8 +210,11 @@ fun CoachHomeScreen(
         val weekDays = remember(todayEpoch, activeDays, controlState.streakDays, practisedToday) {
             heuteWeek(calendarWeekEpochDays(todayEpoch), todayEpoch, activeDays, controlState.streakDays, practisedToday)
         }
+        val heutePathState = remember(queue, completedBeatIds) { heutePath(queue, completedBeatIds) }
         HeuteCover(
             skillsDoneToday = skillsDoneToday,
+            pathStepLabel = heuteCoverStepLabel(heutePathState),
+            pathNextLabel = heuteNextStepLabel(heutePathState),
             streakLine = heuteStreakLine(streakStatus.days),
             minutesLine = heuteMinutesLine(controlState.minutesToday, controlState.dailyGoalMinutes),
             minutesToday = controlState.minutesToday,
