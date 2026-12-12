@@ -1,10 +1,6 @@
 {
-  "run": 45,
+  "run": 46,
   "tests": [
-    "com.example.ui.screens.VideoNativeFramePhoneTest",
-    "com.example.ui.screens.VideoTranscriptLoadingPhoneTest",
-    "com.example.ui.screens.VideoTranscriptErrorPhoneTest",
-    "com.example.ui.screens.VideoTranscriptServedPhoneTest",
-    "com.example.ui.screens.ExploreTabsShotTest"
+    "com.example.ui.screens.SpeakHomeHubShotTest"
   ]
 }
