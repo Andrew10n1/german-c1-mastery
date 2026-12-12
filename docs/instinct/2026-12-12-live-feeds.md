@@ -65,3 +65,6 @@ lookup API, feeds read through a web fetcher on 12 Dec 2026:
 New registry fields `regionDe` and `sourceTag` (only `REGIONAL_SWABIAN` is accepted, same tag Explore labels
 "Schwäbisch"). Cards show a "Schwäbisch" chip or "aus Baden-Württemberg"; regional feeds lead their group in the list.
 Looked at and not added: Spatzemitsoos (one episode from 2020), SWR Aktuell BW (TV, already a video feed).
+- Everyday-speech feeds (12 Dec, Andrew's weak spot is fast informal speech), all `umgangssprachlich`: Mord auf Ex
+  (3 of the 5 newest items carry VTT + JSON), Hotel Matze (some items), Baywatch Berlin (no transcript, audio only).
+  DLF Nova feeds could not be read by the fetcher (site blocked), so their `transcriptInFeed` stays null.

@@ -97,6 +97,76 @@
    "transcriptCheckedOn": "2026-12-12"
   },
   {
+   "id": "mord_auf_ex",
+   "title": "Mord auf Ex",
+   "publisher": "Leonie Bartsch und Linn Schütze",
+   "feedUrl": "https://mordaufex.podigee.io/feed/mp3",
+   "websiteUrl": "https://mordaufex.podigee.io/",
+   "register": "umgangssprachlich",
+   "format": "zwei_freundinnen",
+   "levelDe": "C1",
+   "topicsDe": [
+    "True Crime",
+    "Alltag",
+    "Gesellschaft"
+   ],
+   "licenseName": "Alle Rechte vorbehalten",
+   "licenseUrl": null,
+   "licenseCheck": "needs_license_check",
+   "active": true,
+   "priority": 1,
+   "notesDe": "Zwei Freundinnen erzählen sich Kriminalfälle, schnell, locker, mit vielen Füllwörtern. Die meisten neuen Folgen haben ein Transkript im Feed (WebVTT und JSON, Podigee).",
+   "warningDe": "Es geht um echte Gewaltverbrechen.",
+   "transcriptInFeed": true,
+   "transcriptCheckedOn": "2026-12-12"
+  },
+  {
+   "id": "hotel_matze",
+   "title": "Hotel Matze",
+   "publisher": "Matze Hielscher und Mit Vergnügen",
+   "feedUrl": "https://hotelmatze.podigee.io/feed/mp3",
+   "websiteUrl": "https://hotelmatze.podigee.io/",
+   "register": "umgangssprachlich",
+   "format": "moderator_mit_gast",
+   "levelDe": "C1",
+   "topicsDe": [
+    "Gespräch",
+    "Kultur",
+    "Lebensgeschichten"
+   ],
+   "licenseName": "Alle Rechte vorbehalten",
+   "licenseUrl": null,
+   "licenseCheck": "needs_license_check",
+   "active": true,
+   "priority": 2,
+   "notesDe": "Lange, persönliche Gespräche im Plauderton mit bekannten Gästen. Einzelne Folgen haben ein Transkript im Feed (Podigee).",
+   "transcriptInFeed": true,
+   "transcriptCheckedOn": "2026-12-12"
+  },
+  {
+   "id": "baywatch_berlin",
+   "title": "Baywatch Berlin",
+   "publisher": "Klaas Heufer-Umlauf, Thomas Schmitt, Jakob Lundt",
+   "feedUrl": "https://baywatch-berlin.podigee.io/feed/mp3",
+   "websiteUrl": "https://baywatch-berlin.podigee.io/",
+   "register": "umgangssprachlich",
+   "format": "drei_freunde",
+   "levelDe": "C1",
+   "topicsDe": [
+    "Comedy",
+    "Alltag"
+   ],
+   "licenseName": "Alle Rechte vorbehalten",
+   "licenseUrl": null,
+   "licenseCheck": "needs_license_check",
+   "active": true,
+   "priority": 2,
+   "notesDe": "Drei Freunde blödeln über ihre Woche: sehr schnelles, umgangssprachliches Deutsch mit Insiderwitzen. Kein Transkript im Feed, nur Hören.",
+   "warningDe": "Derber Humor.",
+   "transcriptInFeed": false,
+   "transcriptCheckedOn": "2026-12-12"
+  },
+  {
    "id": "ldn",
    "title": "Lage der Nation",
    "publisher": "Philip Banse und Ulf Buermeyer",
