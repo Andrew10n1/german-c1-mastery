@@ -28,6 +28,8 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.runtime.getValue
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -210,9 +212,21 @@ internal fun ExploreFilterChip(
     }
 }
 
-/** Text tab (primary navigation of Entdecken): label with a 2dp violet underline when selected. */
+/**
+ * Text tab (primary navigation of Entdecken). Premium pass (12 Dec 2026): the selected tab grows a lit
+ * violet bar from its centre on a spring and the label eases up to full white, so switching reads as one
+ * motion rather than a hard swap.
+ */
 @Composable
 private fun ExploreTabItem(tab: ExploreTab, selected: Boolean, onClick: () -> Unit) {
+    val grow by androidx.compose.animation.core.animateFloatAsState(
+        targetValue = if (selected) 1f else 0f,
+        animationSpec = androidx.compose.animation.core.spring(dampingRatio = 0.7f, stiffness = 420f),
+        label = "explore_tab_bar"
+    )
+    val ink by androidx.compose.animation.animateColorAsState(
+        if (selected) SbeColors.TextPrimary else SbeColors.TextTertiary, label = "explore_tab_ink"
+    )
     Box(
         modifier = Modifier
             .testTag("explore_tab_${tab.name}")
@@ -228,15 +242,19 @@ private fun ExploreTabItem(tab: ExploreTab, selected: Boolean, onClick: () -> Un
                     fontSize = 15.sp,
                     fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium
                 ),
-                color = if (selected) SbeColors.TextPrimary else SbeColors.TextTertiary,
+                color = ink,
                 maxLines = 1,
-                modifier = Modifier.padding(top = 13.dp, bottom = 11.dp)
+                modifier = Modifier.padding(top = 13.dp, bottom = 10.dp)
             )
             Box(
                 Modifier
-                    .height(2.dp)
+                    .height(3.dp)
                     .fillMaxWidth()
-                    .background(if (selected) SbeColors.Accent else androidx.compose.ui.graphics.Color.Transparent)
+                    .graphicsLayer { scaleX = grow; alpha = grow }
+                    .clip(androidx.compose.foundation.shape.RoundedCornerShape(2.dp))
+                    .background(
+                        Brush.horizontalGradient(listOf(SbeColors.Accent, SbeColors.AccentText, SbeColors.Accent))
+                    )
             )
         }
     }
