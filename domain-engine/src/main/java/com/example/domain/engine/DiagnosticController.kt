@@ -1314,7 +1314,12 @@ class DiagnosticController(
                 sourceResourceAccessNote = entity.sourceResourceAccessNote
             )
         }
-        val combined = dynamicItems + curriculum.getAllQuizItems()
+        // 12 Dec 2026: a daily, pillar-balanced slice of sourced real-sentence cloze joins the probe pool.
+        val realProbes = RealProbeRotation.forDay(
+            runCatching { curriculum.getRealClozeProbes() }.getOrDefault(emptyList()),
+            System.currentTimeMillis() / 86_400_000L
+        )
+        val combined = (dynamicItems + curriculum.getAllQuizItems() + realProbes).distinctBy { it.id }
         val filtered = combined.filterNot { it.id in prunedIds }
         val pool = filtered.ifEmpty { curriculum.getAllQuizItems() }
         // A4 information-maximizing probe ordering: while the overall posterior is imprecise

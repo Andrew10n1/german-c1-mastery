@@ -267,12 +267,16 @@ object StintSequenceOptimizer {
                 val exactMatches = activeQuizPool.filter { it.id in mistakeSourceIds }
                 val archetypeMatches = activeQuizPool.filter {
                     it.id !in mistakeSourceIds && it.archetype.id in mistakeArchetypeIds
-                }.sortedByDescending { if (it.isAiGenerated) 2 else 1 }
+                }.sortedWith(
+                    // Same pillar as the mistake first, then real sourced material before model items (owner rule 1).
+                    compareBy<C1QuizItem> { if (it.pillar.id in mistakePillarIds) 0 else 1 }
+                        .thenBy { RealProbeRotation.repairRank(it) }
+                )
                 val pillarFallback = if (archetypeMatches.isEmpty()) {
                     activeQuizPool.filter {
                         it.id !in mistakeSourceIds &&
                             it.pillar.id in mistakePillarIds
-                    }.sortedByDescending { if (it.isAiGenerated) 2 else 1 }
+                    }.sortedBy { RealProbeRotation.repairRank(it) }
                 } else {
                     emptyList()
                 }
