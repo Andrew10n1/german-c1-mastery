@@ -105,3 +105,61 @@ fun SonareVoiceOrb(world: SonareRoomWorld, active: Boolean, modifier: androidx.c
     }
 }
 
+
+/**
+ * Hören line art (editorial rebuild 12 Dec 2026, owner reference "Mockups v2" Hören): crow-stepped
+ * Speicherstadt gables drawn as glowing lines in the room's ink over its deep blue, with a sound wave
+ * running along the waterline. Static drawing, no animation. Decorative: no semantics.
+ */
+@androidx.compose.runtime.Composable
+fun SonareHarbourLineArt(world: SonareRoomWorld, modifier: androidx.compose.ui.Modifier = androidx.compose.ui.Modifier) {
+    androidx.compose.foundation.Canvas(modifier) {
+        val w = size.width
+        val h = size.height
+        val water = h * 0.78f
+        val glow = androidx.compose.ui.graphics.drawscope.Stroke(width = 6.dp.toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round)
+        val line = androidx.compose.ui.graphics.drawscope.Stroke(width = 1.6.dp.toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round)
+        val path = androidx.compose.ui.graphics.Path().apply {
+            moveTo(0f, water)
+            val blocks = listOf(0.00f to 0.22f, 0.22f to 0.46f, 0.46f to 0.70f, 0.70f to 1.00f)
+            val heights = listOf(0.42f, 0.62f, 0.50f, 0.68f)
+            for ((i, b) in blocks.withIndex()) {
+                val (x0, x1) = b
+                val top = water - h * heights[i]
+                val bw = w * (x1 - x0)
+                val step = bw / 10f
+                val rise = h * 0.05f
+                lineTo(w * x0, top + 3 * rise)
+                for (k in 0..2) {
+                    lineTo(w * x0 + step * (k + 1), top + (3 - k) * rise)
+                    lineTo(w * x0 + step * (k + 1), top + (2 - k) * rise)
+                }
+                lineTo(w * x0 + bw / 2f, top - rise)
+                for (k in 0..2) {
+                    lineTo(w * x1 - step * (3 - k), top + k * rise)
+                    lineTo(w * x1 - step * (3 - k), top + (k + 1) * rise)
+                }
+                lineTo(w * x1, top + 3 * rise)
+                lineTo(w * x1, water)
+            }
+        }
+        drawPath(path, world.glow.copy(alpha = 0.35f), style = glow)
+        drawPath(path, world.ink, style = line)
+        // Windows: thin vertical slits in each warehouse.
+        for (i in 0 until 14) {
+            val x = w * (0.04f + i * 0.068f)
+            drawLine(world.ink.copy(alpha = 0.55f), androidx.compose.ui.geometry.Offset(x, water - h * 0.30f), androidx.compose.ui.geometry.Offset(x, water - h * 0.12f), strokeWidth = 1.dp.toPx())
+        }
+        // Sound wave on the waterline.
+        val wave = androidx.compose.ui.graphics.Path().apply {
+            moveTo(0f, water + h * 0.1f)
+            var x = 0f
+            while (x <= w) {
+                val amp = h * 0.06f * (0.35f + 0.65f * kotlin.math.abs(kotlin.math.sin(x / w * 7.3f)))
+                lineTo(x, water + h * 0.1f + amp * kotlin.math.sin(x / (8.dp.toPx())))
+                x += 2f
+            }
+        }
+        drawPath(wave, world.ink.copy(alpha = 0.85f), style = line)
+    }
+}
