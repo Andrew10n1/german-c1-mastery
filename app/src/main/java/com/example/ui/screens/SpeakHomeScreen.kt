@@ -289,7 +289,7 @@ fun SpeakHomeScreen(
         }
         SpeakStageCaption()
         Surface(
-            modifier = Modifier.fillMaxWidth().heightIn(min = 240.dp),
+            modifier = Modifier.fillMaxWidth().heightIn(min = 200.dp),
             shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
             // Lane N: no card around the deck; it sits on the canvas (no box in a box).
             color = androidx.compose.ui.graphics.Color.Transparent,
@@ -384,15 +384,6 @@ fun SpeakHomeScreen(
             }
         }
 
-        if (speakingRecordings.isEmpty()) {
-            Text(
-                "Noch keine Aufnahmen. Wenn du Aufnahmen im Gespräch erlaubst, kannst du sie hier anhören und löschen.",
-                style = MaterialTheme.typography.bodySmall,
-                color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.6f),
-                modifier = Modifier.fillMaxWidth().testTag("speak_recordings_empty")
-            )
-        }
-
         SpeakModesHeader()
 
         var tileIndex = 0
@@ -433,6 +424,15 @@ fun SpeakHomeScreen(
             index = tileIndex++,
             onClick = { kiPartnerOpen = true }
         )
+
+        if (speakingRecordings.isEmpty()) {
+            Text(
+                "Noch keine Aufnahmen. Wenn du Aufnahmen im Gespräch erlaubst, kannst du sie hier anhören und löschen.",
+                style = MaterialTheme.typography.bodySmall,
+                color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.6f),
+                modifier = Modifier.fillMaxWidth().testTag("speak_recordings_empty")
+            )
+        }
 
         var showMoreSpeak by rememberSaveable { mutableStateOf(false) }
         Row(
@@ -649,6 +649,12 @@ fun SpeakHomeScreen(
         // coworker everyday — ask to repeat, quick yes/no with a reason, small talk.
         if (com.example.domain.engine.SimulationEngine.quickReplyDrills.isNotEmpty()) {
             SpeakSectionHeader("Blitzantworten", com.example.ui.icons.AppIcon.TIMER)
+            Text(
+                "Sprich deine Antwort im Gespräch oben; danach kannst du sie hier prüfen.",
+                style = MaterialTheme.typography.bodySmall,
+                color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.6f),
+                modifier = Modifier.testTag("speak_quickreply_hint")
+            )
             com.example.domain.engine.SimulationEngine.quickReplyDrills.forEach { drill ->
                 // §06 (29 Nov 2026): no typed quick reply. The learner speaks
                 // the reply in the live conversation above; the last spoken
