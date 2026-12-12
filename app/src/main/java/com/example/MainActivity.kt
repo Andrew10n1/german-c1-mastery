@@ -123,6 +123,12 @@ class MainActivity : ComponentActivity() {
         ShareIntent.sharedInput(intent)?.let { pendingSharedText.value = it }
     }
 
+    override fun onStop() {
+        super.onStop()
+        // Bug sweep 12 Dec 2026: a bundled practice clip must not keep playing once the app is in the background.
+        com.example.ui.screens.AssetAudioPlayback.pauseActive()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -1410,12 +1416,20 @@ fun GermanC1AppRoot(
                         }
                         journalRecords?.let { records ->
                             val stats = com.example.domain.errorjournal.ErrorJournalEngine.stats(records)
-                            val now = java.time.LocalDate.now()
-                            val weekStart = now.minusDays(6)
-                            val weekStartMillis = weekStart
-                                .atStartOfDay(java.time.ZoneId.systemDefault())
-                                .toInstant()
-                                .toEpochMilli()
+                            // Bug sweep 12 Dec 2026: java.time needs API 26 (minSdk 24, no desugaring), so the Wochenbrief
+                            // crashed on Android 7.x. Calendar gives the same local week start and ISO week number.
+                            val now = java.util.Calendar.getInstance().apply {
+                                firstDayOfWeek = java.util.Calendar.MONDAY
+                                minimalDaysInFirstWeek = 4
+                            }
+                            val isoWeek = now.get(java.util.Calendar.WEEK_OF_YEAR)
+                            val weekStartMillis = (now.clone() as java.util.Calendar).apply {
+                                add(java.util.Calendar.DAY_OF_YEAR, -6)
+                                set(java.util.Calendar.HOUR_OF_DAY, 0)
+                                set(java.util.Calendar.MINUTE, 0)
+                                set(java.util.Calendar.SECOND, 0)
+                                set(java.util.Calendar.MILLISECOND, 0)
+                            }.timeInMillis
                             val weekStartEpochSec = weekStartMillis / 1000
                             val nowEpochSec = System.currentTimeMillis() / 1000
                             // Real inputs only (3 Dec 2026, Instinct): sessions = distinct
@@ -1444,7 +1458,7 @@ fun GermanC1AppRoot(
                             )
                             val letterContext = com.example.domain.weeklyletter.WeeklyLetterContext(
                                 learnerName = "",
-                                weekLabel = "KW " + now.get(java.time.temporal.IsoFields.WEEK_OF_WEEK_BASED_YEAR),
+                                weekLabel = "KW $isoWeek",
                                 sessionsCompleted = sessionsThisWeek,
                                 minutesLearned = minutesThisWeek,
                                 wordsSaved = wordsSavedThisWeek,

@@ -905,6 +905,26 @@ class AdaptiveLearningLoopTest {
     }
 
     @Test
+    fun `rebuilding the same plan does not log its EVPM predictions again`() = runTest {
+        // Bug sweep 12 Dec 2026: every rebuild (each minute, each answer) used to insert one row per beat.
+        controller.ensureInitialized()
+        val dao = db.diagnosticDao()
+        suspend fun build() = controller.buildMasterControlState(
+            pillars = dao.getAllPillarMasteryOnce(),
+            errorPatterns = dao.getErrorPatternsOnce(),
+            srsStates = dao.getAllSrsStatesOnce(),
+            recentLogs = dao.getRecentLogsOnce(),
+            configEntity = dao.getControllerConfigOnce()
+        )
+        val first = build()
+        val logged = dao.getControllerDecisionRecords().count { it.decisionType == "EVPM_PREDICTION" }
+        assertEquals(first.dailySessionQueue.size, logged)
+        build()
+        build()
+        assertEquals(logged, dao.getControllerDecisionRecords().count { it.decisionType == "EVPM_PREDICTION" })
+    }
+
+    @Test
     fun `weekly activity history is persisted from real app activity`() = runTest {
         controller.ensureInitialized()
         val dao = db.diagnosticDao()
