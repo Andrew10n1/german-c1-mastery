@@ -80,7 +80,8 @@ object GrammarClozeLoader {
             isAiGenerated = false,
             sourceResourceTitle = "Echter Satz: $credit · ${item.author}",
             sourceResourceUrl = item.sourceUrl,
-            sourceResourceAccessNote = item.licence
+            sourceResourceAccessNote = item.licence,
+            grammarPatternId = com.example.domain.engine.GrammarPatternCatalog.forClozeItem(item.topic, item.answer)?.id
         )
     }
 

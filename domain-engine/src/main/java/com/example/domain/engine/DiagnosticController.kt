@@ -1115,6 +1115,7 @@ class DiagnosticController(
                 WeeklyRhythm.focusSkillsForEpochDay(todayEpochDay), todayEpochDay.toInt(), declaredInterestTopics
             ),
             realText = com.example.data.resource.LiveTextPool.attachmentFor(todayEpochDay, declaredInterestTopics),
+            dueGrammarPatternIds = try { srsSchedulingConfigProvider().dueGrammarPatternIds() } catch (_: Exception) { emptySet() },
             skillGapBonuses = SkillGapPlanner.bonuses(skillEvidence, now, AdaptiveRemediationPlanner.abilities(learningObservations, now)),
             authenticLessonBeats = projectAuthenticLesson(
                 authenticLessons.firstOrNull { it.epochDay == todayEpochDay }, authenticLessonStages,
@@ -1604,6 +1605,10 @@ class DiagnosticController(
             )
         }
         if (isCorrect) repairProductionMistake(item.archetype.id, now)
+        // 12 Dec 2026: a daily probe that trains a grammar pattern also reviews that pattern's FSRS card.
+        item.grammarPatternId?.let { pattern ->
+            try { srsSchedulingConfigProvider().grammarPatternObserver?.invoke(pattern, isCorrect, now) } catch (_: Exception) {}
+        }
     }
 
     /**
