@@ -267,6 +267,13 @@ class ResourcePipelineTest {
         assertFalse(ResourceRoiRanker.preferInformal(setOf("Freak Show"), mapOf("Freak Show" to 0.95)))
     }
 
+    @Test fun harvestRotatesWithinRegisterTiersBestTierFirst() {
+        val items = listOf("s1" to 2, "i1" to 0, "i2" to 0, "m1" to 1, "i3" to 0)
+        assertEquals(listOf("i1", "i2", "i3", "m1", "s1"), ResourceHarvestPlanner.rotateWithinTiers(items, 0) { it.second }.map { it.first })
+        assertEquals(listOf("i2", "i3", "i1", "m1", "s1"), ResourceHarvestPlanner.rotateWithinTiers(items, 1) { it.second }.map { it.first })
+        assertEquals(emptyList<Pair<String, Int>>(), ResourceHarvestPlanner.rotateWithinTiers(emptyList<Pair<String, Int>>(), 5) { it.second })
+    }
+
     @Test fun nextWalksThePoolInRankOrderSkippingSeen() {
         LiveTextPool.updateRanked(listOf(att("conn", connectorText), att("prep", prepText)), mapOf("x" to 1),
             LearnerTextSignals(errorCategoryCounts = mapOf(MistakeCategory.CASE_ENDING to 6)))

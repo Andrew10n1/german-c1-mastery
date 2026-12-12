@@ -1450,11 +1450,10 @@ class MainViewModel internal constructor(
     private suspend fun warmLiveVideoPool() {
         // YouTube channels (9 Dec 2026): one channel per day from the official feed, cached, same offline-safe rule.
         runCatching {
-            val channels = com.example.youtube.YouTubeChannelRegistry.channels
             val epochDay = Math.floorDiv(System.currentTimeMillis(), 86_400_000L).toInt()
             // Three channels a day so the interest picker has a real choice; the newest videos of each go into the pool.
-            for (k in 0 until 3) {
-                val channel = channels[Math.floorMod(epochDay * 3 + k, channels.size)]
+            // Two of the three are everyday-speech channels (owner's weak spot: fast informal German, 12 Dec 2026).
+            for (channel in com.example.youtube.YouTubeChannelRegistry.dailyPick(epochDay)) {
                 (com.example.data.resource.YouTubeChannelRepository.load(getApplication(), channel) as? com.example.data.resource.YouTubeFeedResult.Loaded)
                     ?.let { loaded ->
                         com.example.data.resource.LiveVideoPool.updateFromYouTube(loaded.videos, channel) { id ->
@@ -1571,8 +1570,13 @@ class MainViewModel internal constructor(
             if (!com.example.data.resource.ConnectivityMonitor.isOnline(app)) return@runCatching
             val feeds = com.example.audio.LiveFeedRegistryLoader.load(app).getOrNull()?.feeds.orEmpty()
                 .filter { it.transcriptInFeed == true }
-                // Informal talk first (owner's weak spot: fast everyday speech), then mixed, then standard; stable otherwise.
-                .sortedBy { com.example.domain.engine.TextRegister.fromFeed(it.register)?.let { r -> 2 - r.ordinal } ?: 3 }
+                // Informal talk first (owner's weak spot: fast everyday speech), then mixed, then standard; each tier
+                // rotates by day so all informal feeds come up over the week.
+                .let { list ->
+                    com.example.domain.engine.ResourceHarvestPlanner.rotateWithinTiers(
+                        list, System.currentTimeMillis() / 86_400_000L
+                    ) { com.example.domain.engine.TextRegister.fromFeed(it.register)?.let { r -> 2 - r.ordinal } ?: 3 }
+                }
             val known = com.example.data.resource.LiveTextPool.mediaSnapshot().map { it.id }.toSet()
             val texts = mutableListOf<com.example.domain.engine.RealTextAttachment>()
             for (feed in feeds) {

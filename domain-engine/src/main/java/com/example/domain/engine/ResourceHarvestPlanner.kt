@@ -51,4 +51,14 @@ object ResourceHarvestPlanner {
         }
         return out
     }
+
+    /**
+     * Orders [items] by [tier] (lower first) and rotates each tier by [day], so a run reads the best tier first but
+     * every source in it comes up over the days instead of the same first few every time.
+     */
+    fun <T> rotateWithinTiers(items: List<T>, day: Long, tier: (T) -> Int): List<T> =
+        items.groupBy(tier).toSortedMap().values.flatMap { group ->
+            val k = Math.floorMod(day, group.size.toLong()).toInt()
+            group.drop(k) + group.take(k)
+        }
 }

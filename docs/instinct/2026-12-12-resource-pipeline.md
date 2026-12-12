@@ -122,3 +122,9 @@ Owner's stated weak spots: speaking fluently and naturally, and understanding fa
 - Why line: "Echtes Alltagsdeutsch (umgangssprachlich, schnell): genau dein Schwachpunkt."
 - Limit: only one informal feed (Freak Show) publishes transcripts today; more informal transcript sources are requested
   from the live-feeds thread.
+- v7b (owner: "way more"): 18 more YouTube channels (29 total, 16 tagged UMGANGSSPRACHE, 2 SCHWAEBISCH: dodokay,
+  TimundJani). Football (VfB, kicker, SPORT1 Doppelpass), cars (JP Performance, Malmedie, auto motor und sport, AUTO BILD),
+  interviews (Hotel Matze, Leeroy), comedy (Phil Laude, Freshtorge), DIY talk, Herr Anwalt. Ids read from the channel
+  pages on 12 Dec. `YouTubeChannelRegistry.dailyPick`: 2 of the 3 daily channels are informal, round-robin. Podcast harvest
+  rotates within each register tier by day (`ResourceHarvestPlanner.rotateWithinTiers`). Podcasts themselves are owned by
+  the live-feeds thread (61 feeds, 15 informal with transcripts on claude/live-feeds-swabian).
