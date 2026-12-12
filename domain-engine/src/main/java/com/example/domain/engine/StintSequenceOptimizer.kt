@@ -89,6 +89,8 @@ object StintSequenceOptimizer {
         authenticLessonBeats: List<DailySessionBeat> = emptyList(),
         speakingPrompts: List<C1SpeakingPromptSpec> = emptyList(),
         skillGapBonuses: Map<C1SkillDomain, Float> = emptyMap(),
+        // 12 Dec 2026: grammar patterns due in the pattern FSRS queue; their real cloze lead the default probe.
+        dueGrammarPatternIds: Set<String> = emptySet(),
         coachAdjustments: CoachAdjustments = CoachAdjustments(),
         plannerWeights: PlannerWeights = PlannerWeights.DEFAULT,
         planObserver: ((Long, Map<C1SkillDomain, SkillFeatures>) -> Unit)? = null,
@@ -305,11 +307,17 @@ object StintSequenceOptimizer {
                         val info = PsychometricMathEngine.fisherInformation3Pl(theta, a, b)
                         val pillarBoost = if (q.pillar == topVital.pillar) 2.4f else 0.85f
                         val tierBoost = if (q.difficulty == effectiveTier) 1.38f else 1.0f
-                        val aiBoost = if (q.isAiGenerated) 1.30f else 1.0f
-                        info * pillarBoost * tierBoost * aiBoost
+                        // Learner-targeted AI items and real sourced items share the boost (12 Dec 2026, owner rule 1).
+                        val sourceBoost = if (q.isAiGenerated || RealProbeRotation.isRealSourced(q)) 1.30f else 1.0f
+                        info * pillarBoost * tierBoost * sourceBoost
                     }
                 val offsetIdx = (stintOffset * 3) % ranked.size.coerceAtLeast(1)
-                (ranked.drop(offsetIdx) + ranked.take(offsetIdx)).take(3)
+                // Due grammar patterns first (one item each, at most two), then the information-ranked rotation.
+                val dueGrammar = if (dueGrammarPatternIds.isEmpty()) emptyList() else ranked
+                    .filter { it.grammarPatternId != null && it.grammarPatternId in dueGrammarPatternIds }
+                    .distinctBy { it.grammarPatternId }
+                    .take(2)
+                (dueGrammar + ranked.drop(offsetIdx) + ranked.take(offsetIdx)).distinctBy { it.id }.take(3)
             }
 
             val probeEvpm = when {

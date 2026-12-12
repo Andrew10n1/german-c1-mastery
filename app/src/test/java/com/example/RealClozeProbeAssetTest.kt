@@ -37,6 +37,14 @@ class RealClozeProbeAssetTest {
     }
 
     @Test
+    fun clozeProbesCarryTheirGrammarPatternSoDuePatternsReachTheDailyProbe() {
+        val probes = GrammarClozeLoader.load(context).map(GrammarClozeLoader::toQuizItem)
+        val tagged = probes.mapNotNull { it.grammarPatternId }
+        assertTrue("expected pattern-tagged probes, got ${tagged.size}", tagged.size > 500)
+        tagged.toSet().forEach { assertTrue(it, com.example.domain.engine.GrammarPatternCatalog.byId(it) != null) }
+    }
+
+    @Test
     fun realProbesStayOutOfTheGlobalPool() {
         val repo = C1CurriculumRepository(context)
         val globalIds = repo.getAllQuizItems().map { it.id }.toSet()
