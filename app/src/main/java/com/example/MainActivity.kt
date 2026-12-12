@@ -1168,21 +1168,32 @@ fun GermanC1AppRoot(
                         val video = route == ROUTE_VIDEO_CATALOGUE
                         val wordLookupState by viewModel.wordLookupState.collectAsStateWithLifecycle()
                         val sentenceTranslationState by viewModel.sentenceTranslationState.collectAsStateWithLifecycle()
-                        com.example.ui.screens.PodcastsScreen(
-                            onBack = { popOrGoHome() },
-                            wordLookupState = wordLookupState,
-                            sentenceTranslationState = sentenceTranslationState,
-                            onWordTapped = viewModel::lookupTappedWord,
-                            onSaveTappedWord = viewModel::saveTappedWord,
-                            onDismissWordSheet = viewModel::dismissWordLookup,
-                            onTranslateSentence = viewModel::translateActiveSentence,
-                            onSpeakWord = viewModel::speakGermanWord,
-                            videoFeeds = if (video) com.example.audio.VideoFeedLibrary.feeds else emptyList(),
-                            youTubeChannels = if (video) com.example.youtube.YouTubeChannelRegistry.channels else emptyList(),
-                            initialYouTubeChannelId = pendingYouTubeChannel.takeIf { video },
-                            videoOnly = video,
-                            onYouTubeChannelConsumed = { pendingYouTubeChannel = null }
-                        )
+                        // 12 Dec 2026: answers to the rule-made transcript exercises count as listening evidence.
+                        androidx.compose.runtime.CompositionLocalProvider(
+                            com.example.ui.screens.LocalTranscriptExerciseAnswered provides { ex, picked, ok ->
+                                if (ok) viewModel.journalCorrectForm(ex.answer)
+                                else viewModel.journalMistake(
+                                    ex.mistakeCategory,
+                                    com.example.domain.errorjournal.MistakeSkill.LISTENING, picked, ex.answer, ex.sentence
+                                )
+                            }
+                        ) {
+                            com.example.ui.screens.PodcastsScreen(
+                                onBack = { popOrGoHome() },
+                                wordLookupState = wordLookupState,
+                                sentenceTranslationState = sentenceTranslationState,
+                                onWordTapped = viewModel::lookupTappedWord,
+                                onSaveTappedWord = viewModel::saveTappedWord,
+                                onDismissWordSheet = viewModel::dismissWordLookup,
+                                onTranslateSentence = viewModel::translateActiveSentence,
+                                onSpeakWord = viewModel::speakGermanWord,
+                                videoFeeds = if (video) com.example.audio.VideoFeedLibrary.feeds else emptyList(),
+                                youTubeChannels = if (video) com.example.youtube.YouTubeChannelRegistry.channels else emptyList(),
+                                initialYouTubeChannelId = pendingYouTubeChannel.takeIf { video },
+                                videoOnly = video,
+                                onYouTubeChannelConsumed = { pendingYouTubeChannel = null }
+                            )
+                        }
                     }
 
                     }

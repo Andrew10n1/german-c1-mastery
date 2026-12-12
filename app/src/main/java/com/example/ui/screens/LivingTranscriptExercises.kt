@@ -15,6 +15,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -45,11 +46,33 @@ internal fun livingPodcastTranscriptExtras(
     if (verification != PodcastVerification.RSS_STREAM) return null
     return { transcript ->
         val text = remember(transcript) { transcript.text }
+        val machine = transcript.provenance == "AI_GENERATED"
+        // 12 Dec 2026 (engine wave 2): rule-made exercises from the transcript's own sentences come first, no AI and no
+        // key needed; cues are joined so sentences broken across cues are whole again.
+        val paragraphs = remember(transcript) { listOf(transcript.cues.joinToString(" ") { it.text.trim() }) }
         key(transcript.sourceUrl, text) {
-            LivingTranscriptExercises(text, machineTranscript = transcript.provenance == "AI_GENERATED")
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                ArticleExercisesSection(
+                    paragraphs = paragraphs,
+                    seedKey = "transcript:" + transcript.sourceUrl,
+                    contentColor = MaterialTheme.colorScheme.onSurface,
+                    title = "Übungen aus dem Transkript",
+                    sourceNote = if (machine) "Sätze aus der automatischen Mitschrift, sie kann Fehler enthalten."
+                        else "Originalsätze aus dem veröffentlichten Transkript.",
+                    onAnswered = LocalTranscriptExerciseAnswered.current
+                )
+                LivingTranscriptExercises(text, machineTranscript = machine)
+            }
         }
     }
 }
+
+/**
+ * Host hook for the rule-made transcript exercises (12 Dec 2026): MainActivity journals the answers as listening evidence.
+ * A composition local so the podcast screen's call chain does not change; null = answers are only counted per kind.
+ */
+internal val LocalTranscriptExerciseAnswered =
+    staticCompositionLocalOf<((com.example.domain.engine.ArticleExercise, String, Boolean) -> Unit)?> { null }
 
 private sealed interface ExercisesState {
     data object CheckingCache : ExercisesState

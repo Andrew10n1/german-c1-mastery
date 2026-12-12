@@ -71,4 +71,31 @@ class LivingTranscriptExercisesTest {
         compose.onNodeWithTag("living_exercise_result_0").assertTextContains("Richtig. Beleg im Transkript", substring = true)
         assertEquals(0, requests.get())
     }
+
+    /** 12 Dec 2026 engine wave 2: rule-made exercises from the transcript's own sentences, answers reach the host. */
+    @Test fun transcriptSentencesGiveRuleMadeExercisesWhoseAnswersReachTheHost() {
+        val cues = listOf(
+            "Die Regierung hat die Entscheidung gestern lange", "besprochen und am Abend beschlossen. Die Gesellschaft erwartet",
+            "von der Wirtschaft mehr Verantwortung für die Entwicklung. Nach Ansicht vieler Fachleute bleibt die Möglichkeit",
+            "einer Einigung bestehen, wenn die Bedeutung der Forschung anerkannt wird.",
+            "Die Gemeinde hat die Ergebnisse veröffentlicht und weiter beraten."
+        ).map { com.example.audio.PublishedTranscriptCue(it) }
+        val published = com.example.audio.PublishedTranscript("https://example.org/t.vtt", cues)
+        val answers = mutableListOf<Boolean>()
+        val extras = livingPodcastTranscriptExtras(PodcastVerification.RSS_STREAM)!!
+        compose.setContent {
+            GermanC1Theme {
+                androidx.compose.runtime.CompositionLocalProvider(
+                    LocalTranscriptExerciseAnswered provides { _, _, ok -> answers += ok }
+                ) {
+                    Box(Modifier.verticalScroll(rememberScrollState())) { extras(published) }
+                }
+            }
+        }
+        compose.onNodeWithTag("article_exercises_note").assertTextContains("veröffentlichten Transkript", substring = true)
+        compose.onNodeWithTag("article_exercises_start").performClick()
+        compose.onNodeWithTag("article_exercise_option_0").performClick()
+        assertEquals(1, answers.size)
+        compose.onNodeWithTag("living_transcript_exercises").assertExists()
+    }
 }
