@@ -59,6 +59,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -911,8 +913,24 @@ fun ProfileScreen(
             // Sources & licences moved to Entdecken (they are content, not settings) and are
             // now tappable there; the static list here could not be opened at all.
 
+            var diagnoseTaps by remember { mutableIntStateOf(0) }
+            var hiddenUnlocked by remember { mutableStateOf(com.example.FeatureFlags.hiddenSectionUnlocked()) }
             DaylightCard(modifier = Modifier.testTag("settings_diagnostics")) {
-                DaylightSectionHeader(title = "Diagnose")
+                // Seven taps on the heading reveal "Versteckte Funktionen" (FeatureFlags); no visual change otherwise.
+                DaylightSectionHeader(
+                    title = "Diagnose",
+                    modifier = Modifier
+                        .testTag("settings_diagnose_header")
+                        .pointerInput(Unit) {
+                            detectTapGestures {
+                                diagnoseTaps += 1
+                                if (diagnoseTaps >= HIDDEN_SECTION_TAPS && !hiddenUnlocked) {
+                                    com.example.FeatureFlags.unlockHiddenSection(context)
+                                    hiddenUnlocked = true
+                                }
+                            }
+                        }
+                )
                 Text(
                     text = "Nur auf diesem Gerät. Export erstellt eine Datei zum Teilen.",
                     style = MaterialTheme.typography.bodySmall,
@@ -954,6 +972,10 @@ fun ProfileScreen(
                     FunnelLog.trim(File(context.filesDir, "diagnostics"))
                 })
                 FehlerMeldenEntry()
+            }
+
+            if (hiddenUnlocked) {
+                HiddenFeaturesGroup(palette = palette)
             }
         }
         if (confirmDeleteData) {
@@ -1273,6 +1295,56 @@ private fun SavedWordsCard(
                 )
             }
             WortschatzExportRow(savedWords)
+        }
+    }
+}
+
+internal const val HIDDEN_SECTION_TAPS = 7
+
+/**
+ * "Versteckte Funktionen" (12 Dec 2026): one row per [com.example.Feature]. Shown only after seven taps on
+ * the Diagnose heading, so features that ship switched off can be tried on the device without a new build.
+ */
+@Composable
+internal fun HiddenFeaturesGroup(palette: VibePalette) {
+    val context = LocalContext.current
+    SettingsGroup(
+        title = "Versteckte Funktionen",
+        accent = SkillAccent.Schreiben,
+        subtitle = "Funktionen, die noch ausgeschaltet ausgeliefert werden. Nur auf diesem Gerät.",
+        modifier = Modifier.testTag("settings_hidden_features")
+    ) {
+        com.example.Feature.entries.forEach { feature ->
+            var on by remember(feature) { mutableStateOf(com.example.FeatureFlags.isEnabled(feature)) }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = feature.title,
+                        style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
+                        color = palette.textPrimary
+                    )
+                    Text(
+                        text = feature.description,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = palette.textSecondary
+                    )
+                }
+                Box(Modifier.testTag("feature_flag_${feature.key}")) {
+                    SelectablePill(
+                        label = if (on) "An" else "Aus",
+                        selected = on,
+                        palette = palette,
+                        onClick = {
+                            com.example.FeatureFlags.set(context, feature, !on)
+                            on = !on
+                        }
+                    )
+                }
+            }
         }
     }
 }

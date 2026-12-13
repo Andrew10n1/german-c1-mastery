@@ -5,9 +5,14 @@ package com.example
  * owner order 06:42: "Remove it (the exams) from the app for now"). When false the Studio
  * "Prüfung" tile and the Fortschritt "Prüfungstraining" tool are not shown, so no route
  * under ROUTE_EXAM* can be reached from the UI. Code, routes and content stay in the
- * build; flip [enabled] to true (or set it in a test) to bring the entry points back.
+ * build.
+ *
+ * Since 12 Dec 2026 this is a thin alias for [FeatureFlags] / [Feature.EXAMS] (default off), so
+ * the exams can also be switched on on the device in the hidden "Versteckte Funktionen" section.
+ * Setting [enabled] (tests) changes the switch in memory only.
  */
 object ExamFeature {
-    @Volatile
-    var enabled: Boolean = false
+    var enabled: Boolean
+        get() = FeatureFlags.isEnabled(Feature.EXAMS)
+        set(value) = FeatureFlags.override(Feature.EXAMS, value)
 }
