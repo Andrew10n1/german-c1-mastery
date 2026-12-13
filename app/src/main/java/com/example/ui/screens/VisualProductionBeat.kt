@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.imePadding
@@ -261,8 +262,19 @@ internal fun renderVisualProductionBeat(
                     val text = if (rewriteMode) revisedDraft else originalDraft
                     draftScope.launch { runCatching { DraftPrefs.writeDraft(draftsStore, key, text) } }
                 },
-                modifier = Modifier.fillMaxWidth().height(220.dp),
-                placeholder = { Text("Schreibe hier deinen Text …", color = Color.White.copy(alpha = 0.45f)) },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(240.dp)
+                    // Premium transformation: a top-lit violet rim, so the page reads as a lit sheet.
+                    .border(
+                        1.dp,
+                        androidx.compose.ui.graphics.Brush.verticalGradient(
+                            listOf(com.example.ui.ds.SonareColor.Accent.copy(alpha = 0.55f), Color.White.copy(alpha = 0.04f))
+                        ),
+                        RoundedCornerShape(22.dp)
+                    ),
+                textStyle = com.example.ui.ds.daylightReading(18.sp),
+                placeholder = { Text("Schreibe hier deinen Text …", style = com.example.ui.ds.daylightReading(18.sp), color = Color.White.copy(alpha = 0.60f)) },
                 // 28 Nov 2026 (worker A): the field's default container is
                 // transparent, so text sat bare over the stage
                 // backdrop. An opaque cardSurface container puts them on
@@ -282,6 +294,44 @@ internal fun renderVisualProductionBeat(
                     cursorColor = Color.White
                 )
             )
+
+            // Live word meter: fills toward the task's minimum and turns success-green when reached.
+            run {
+                val goal = prompt.minWords.coerceAtLeast(1)
+                val frac by androidx.compose.animation.core.animateFloatAsState(
+                    (wordCount.toFloat() / goal).coerceIn(0f, 1f),
+                    androidx.compose.animation.core.tween(com.example.ui.ds.SonareMotion.LAYOUT_MS),
+                    label = "wordMeter"
+                )
+                val reached = wordCount >= goal
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().testTag("writing_word_meter")) {
+                    Box(
+                        Modifier
+                            .weight(1f)
+                            .height(6.dp)
+                            .clip(RoundedCornerShape(3.dp))
+                            .background(Color.White.copy(alpha = 0.08f))
+                    ) {
+                        Box(
+                            Modifier
+                                .fillMaxWidth(frac)
+                                .fillMaxHeight()
+                                .background(
+                                    if (reached) androidx.compose.ui.graphics.SolidColor(com.example.ui.ds.SonareColor.SuccessText)
+                                    else androidx.compose.ui.graphics.Brush.horizontalGradient(
+                                        listOf(com.example.ui.ds.SonareColor.AccentDeep, com.example.ui.ds.SonareColor.AccentText)
+                                    )
+                                )
+                        )
+                    }
+                    Text(
+                        "$wordCount / $goal",
+                        style = com.example.ui.ds.DaylightLabel,
+                        color = if (reached) com.example.ui.ds.SonareColor.SuccessText else com.example.ui.ds.SonareColor.TextSecondary,
+                        modifier = Modifier.padding(start = 10.dp)
+                    )
+                }
+            }
 
             if (isUnchanged) {
                 Text(
