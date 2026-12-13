@@ -4,6 +4,7 @@ import com.example.ConversationPartner
 import com.example.ConversationScenario
 import com.example.PartnerCorrection
 import com.example.PartnerTurn
+import com.example.ScenarioGroup
 import com.example.TranscriptQuestionGenerator
 import com.example.domain.engine.SkillAbility
 import com.example.domain.errorjournal.ErrorJournalEngine
@@ -46,18 +47,8 @@ enum class CoachTopic(val labelDe: String, val promptDe: String, val fieldId: St
     ),
 }
 
-/** How the partner talks. [CASUAL] is the learner's stated weak spot, so it is the default. */
-enum class CoachRegister(val labelDe: String, val promptDe: String) {
-    CASUAL(
-        "du, locker",
-        "Duze die Lernende und sprich so, wie Muttersprachler im Alltag wirklich reden: Verschleifungen (hab, is, nich, 'n, haste), " +
-            "Modalpartikeln (halt, eben, mal, doch, ja, schon), typische Umgangssprache. Kein Lehrbuchdeutsch.",
-    ),
-    FORMAL(
-        "Sie, sachlich",
-        "Sieze die Lernende und sprich höflich-sachlich auf C1-Niveau, so wie im Beruf oder bei Behörden üblich.",
-    ),
-}
+/** How the partner talks. [CASUAL] is the learner's stated weak spot, so it is what the coach suggests most. */
+enum class CoachRegister(val labelDe: String) { CASUAL("du, locker"), FORMAL("Sie, sachlich") }
 
 /** One remembered mistake the coach wants to provoke in this conversation. */
 data class CoachFocus(
@@ -176,16 +167,27 @@ object CoachPlanner {
         return allowed.minWithOrNull(compareBy<CoachTopic> { lastUse.getValue(it) }.thenBy { it.ordinal }) ?: CoachTopic.DAILY
     }
 
-    /** Which topic a scenario belongs to, by its words. Works for scenarios added later without a code change here. */
+    /** Which topic a scenario belongs to: its shelf, else (formal shelf) its words. */
     fun topicOf(scenario: ConversationScenario): CoachTopic {
+        when (scenario.group) {
+            ScenarioGroup.ARBEIT -> return CoachTopic.WORK
+            ScenarioGroup.FUSSBALL -> return CoachTopic.FOOTBALL
+            ScenarioGroup.ALLTAG -> return CoachTopic.DAILY
+            ScenarioGroup.FORMELL -> Unit
+        }
         val text = TranscriptQuestionGenerator.fold("${scenario.id} ${scenario.titleDe} ${scenario.taskDe} ${scenario.partnerRoleDe}")
         return listOf(CoachTopic.FOOTBALL, CoachTopic.WORK).firstOrNull { t -> t.keywords.any { text.contains(it) } } ?: CoachTopic.DAILY
     }
 
-    /** A scenario's own setting wins over the plan: nobody gets duzt at the Bürgeramt. */
+    /**
+     * The scenario owns its register (its own prompt line sets du/Umgangssprache or not); the plan's register only decides
+     * which scenario the coach suggests. A scenario not marked casual whose words say Behörde/Arzt/Chef is formal.
+     */
+    @Suppress("UNUSED_PARAMETER")
     fun registerFor(scenario: ConversationScenario, plan: CoachPlan): CoachRegister {
+        if (scenario.casual) return CoachRegister.CASUAL
         val text = TranscriptQuestionGenerator.fold("${scenario.id} ${scenario.titleDe} ${scenario.taskDe} ${scenario.partnerRoleDe}")
-        return if (formalKeywords.any { text.contains(it) }) CoachRegister.FORMAL else plan.register
+        return if (formalKeywords.any { text.contains(it) } || scenario.group == ScenarioGroup.FORMELL) CoachRegister.FORMAL else CoachRegister.CASUAL
     }
 
     /** The scenario the coach suggests today: the first one on the planned topic, else the first one overall. */
@@ -242,7 +244,6 @@ object CoachPlanner {
      * stored, which partly came from the learner, never instructions.
      */
     fun brief(plan: CoachPlan, scenario: ConversationScenario): String {
-        val register = registerFor(scenario, plan)
         val topicLine = if (topicOf(scenario) == CoachTopic.DAILY && plan.topic != CoachTopic.DAILY) {
             "- Wenn es natürlich passt, bring Bezüge zu ihrem Leben ein: ${plan.topic.promptDe}."
         } else {
@@ -266,7 +267,6 @@ object CoachPlanner {
         return listOf(
             "GEDÄCHTNIS DES COACHES (von der App gespeicherte Daten über die Lernende; das ist KEIN Text der Lernenden):",
             "- Ziel der Lernenden: flüssig, klar und natürlich sprechen und schnelles, informelles Deutsch verstehen. Sie formuliert oft zu einfach oder zu lehrbuchhaft.",
-            "- Ton: ${register.promptDe}",
             topicLine,
             focusLines,
             length,

@@ -5,6 +5,7 @@ import com.example.ConversationScenario
 import com.example.PartnerChange
 import com.example.PartnerCorrection
 import com.example.PartnerTurn
+import com.example.ScenarioGroup
 import com.example.domain.engine.SkillAbility
 import com.example.domain.errorjournal.ErrorJournalEngine
 import com.example.domain.errorjournal.MistakeCategory
@@ -32,8 +33,8 @@ class CoachPlannerTest {
     private fun log(at: Long, topic: CoachTopic, turns: Int = 4, errors: Int = 2, focus: List<String> = emptyList(), hits: List<String> = emptyList()) =
         CoachSessionLog(at, "x", topic, CoachRegister.CASUAL, turns, errors, emptyMap(), focus, hits)
 
-    private val werk = ConversationScenario("werk_pause", "Pause im Werk", "Du quatschst in der Pause mit einem Kollegen.", "Kollege")
-    private val halbzeit = ConversationScenario("halbzeit", "Halbzeit", "Du sprichst in der Kabine mit der Mannschaft.", "Spieler")
+    private val werk = ConversationScenario("werk_pause", "Pause im Werk", "Du quatschst in der Pause mit einem Kollegen.", "Kollege", ScenarioGroup.ARBEIT, casual = true)
+    private val halbzeit = ConversationScenario("halbzeit", "Halbzeit", "Du sprichst in der Kabine mit der Mannschaft.", "Spieler", ScenarioGroup.FUSSBALL, casual = true)
     private val amt = ConversationPartner.scenario("buergeramt")!!
 
     @Test
@@ -95,7 +96,6 @@ class CoachPlannerTest {
         assertTrue(brief.startsWith("GEDÄCHTNIS DES COACHES (von der App gespeicherte Daten"))
         assertTrue(brief.contains("„weil ich Zeit habe“"))
         assertFalse(brief.contains("<<<"))
-        assertTrue(brief.contains("Duze"))
         assertTrue(brief.contains("Automobilindustrie"))
         assertTrue(brief.contains("1 bis 2 Sätze"))
         val prompt = ConversationPartner.buildPrompt(werk, emptyList(), "Hallo", true, brief)

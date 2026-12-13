@@ -65,6 +65,14 @@ class GermanSpeechRecognizerController(private val context: Context) {
     var errorMessage by mutableStateOf<String?>(null)
         private set
 
+    /**
+     * Loudness trace of the last take (12 Dec 2026): (elapsed ms, rms dB) as the recogniser reported it, for the on-device
+     * rhythm measure (SpeechRhythm). Set when the take ends; empty before the first take.
+     */
+    var lastLoudnessTrace by mutableStateOf<List<com.example.domain.engine.SpeechRhythm.LoudnessSample>>(emptyList())
+        private set
+    private val loudness = ArrayList<com.example.domain.engine.SpeechRhythm.LoudnessSample>()
+
     private var speechRecognizer: SpeechRecognizer? = null
     private var speechStartElapsedMs: Long? = null
     private var speechEndElapsedMs: Long? = null
@@ -97,6 +105,7 @@ class GermanSpeechRecognizerController(private val context: Context) {
             errorMessage = null
             speechStartElapsedMs = null
             speechEndElapsedMs = null
+            loudness.clear()
         }
 
         override fun onBeginningOfSpeech() {
@@ -107,6 +116,9 @@ class GermanSpeechRecognizerController(private val context: Context) {
         override fun onRmsChanged(rmsdB: Float) {
             // Normalize rmsdB (-2 to ~10 dB) to 0f..1f for visualizer
             rmsLevel = ((rmsdB + 2f) / 12f).coerceIn(0.05f, 1f)
+            if (loudness.size < MAX_LOUDNESS_SAMPLES) {
+                loudness += com.example.domain.engine.SpeechRhythm.LoudnessSample(SystemClock.elapsedRealtime(), rmsdB)
+            }
         }
 
         override fun onBufferReceived(buffer: ByteArray?) {}
@@ -115,6 +127,7 @@ class GermanSpeechRecognizerController(private val context: Context) {
             isListening = false
             rmsLevel = 0f
             speechEndElapsedMs = SystemClock.elapsedRealtime()
+            lastLoudnessTrace = loudness.toList()
         }
 
         override fun onError(error: Int) {
@@ -137,6 +150,7 @@ class GermanSpeechRecognizerController(private val context: Context) {
             rmsLevel = 0f
             val matches = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)
             val recognizedText = matches?.firstOrNull().orEmpty()
+            if (loudness.isNotEmpty()) lastLoudnessTrace = loudness.toList()
             if (recognizedText.isNotBlank()) {
                 finalTranscription = recognizedText
                 liveTranscription = recognizedText
@@ -295,6 +309,7 @@ class GermanSpeechRecognizerController(private val context: Context) {
 
     private companion object {
         const val ESTIMATED_WORDS_PER_MINUTE = 125f
+        const val MAX_LOUDNESS_SAMPLES = 4000
     }
 }
 
