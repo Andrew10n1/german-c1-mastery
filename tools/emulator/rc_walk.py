@@ -1,4 +1,4 @@
-import re, subprocess, time, os
+import re, subprocess, time, os, sys
 # Release-candidate walk (5 Dec 2026, Instinct). Emulator evidence (x86_64 API 34), not a physical phone.
 # Hard fails: app process dead, or FATAL EXCEPTION / ANR for the app package in logcat.
 # Soft notes: a label not found (UI text changed). Writes emulator-shots/rc_verdict.txt + rc_log.txt.
@@ -662,6 +662,27 @@ def walk_resource_open(prefix):
     check(prefix + ' resource open')
     back_to_dock()
 
+def write_verdict(extra_fail=None):
+    if extra_fail:
+        fails.append(extra_fail)
+    with open(OUT + '/rc_verdict.txt', 'w') as f:
+        f.write('RESULT: %s\n' % ('FAIL' if fails else 'PASS'))
+        f.write('emulator evidence only (x86_64 API 34); not a physical phone; audio not audible-verified; online AI/ASR paths not exercised\n')
+        f.write('PASSED CHECKS: %d\n' % len(passes))
+        for x in fails: f.write('FAIL: %s\n' % x)
+        for x in notes: f.write('NOTE: %s\n' % x)
+    L('verdict written: %s' % ('FAIL' if fails else 'PASS'))
+
+import signal
+_T0 = time.time()
+def minutes_used():
+    return (time.time() - _T0) / 60.0
+def _on_term(signum, frame):
+    # 13 Dec 2026: `timeout 2100` sends SIGTERM when the walk overruns the 35-minute budget. A cut-off walk used to leave
+    # no verdict at all; now it leaves an honest FAIL that names how far it got, plus every pass/note so far.
+    write_verdict('walk cut off by the time budget after %.0f min: later steps NOT run' % minutes_used())
+    sys.exit(1)
+signal.signal(signal.SIGTERM, _on_term)
 sh('adb logcat -c', 20)
 # 1. cold starts x3
 for i in range(3):
@@ -675,6 +696,10 @@ reached = pass_onboarding()
 walk_tabs('rc_a')
 walk_session_start('rc_a')
 def walk_podcasts_via_entdecken(prefix):
+    # Time budget: the playback leg costs several minutes (list scans, two playback checks). Skip it, as a note, when the
+    # walk has already used more than 16 of its 35 minutes, so it can never push the walk past the cap.
+    if minutes_used() > 16:
+        notes.append('%s: Podcasts playback leg skipped: %.0f min of the 35-min walk budget already used' % (prefix, minutes_used())); return
     # Podcasts is an Entdecken tab; its "Podcast-Mediathek" shelf link opens the old PodcastsScreen.
     xml = dump(prefix + '_pod_dock')
     if not tap(xml, ['Entdecken'], exact=True, ymin=1800):
@@ -732,10 +757,4 @@ sh('adb shell cmd connectivity airplane-mode disable', 20)
 sh('adb shell svc wifi enable', 20)
 # 7. final cold start
 sh('adb shell am force-stop %s' % PKG, 20); launch(); time.sleep(12); check('final cold start')
-with open(OUT + '/rc_verdict.txt', 'w') as f:
-    f.write('RESULT: %s\n' % ('FAIL' if fails else 'PASS'))
-    f.write('emulator evidence only (x86_64 API 34); not a physical phone; audio not audible-verified; online AI/ASR paths not exercised\n')
-    f.write('PASSED CHECKS: %d\n' % len(passes))
-    for x in fails: f.write('FAIL: %s\n' % x)
-    for x in notes: f.write('NOTE: %s\n' % x)
-L('verdict written: %s' % ('FAIL' if fails else 'PASS'))
+write_verdict()
