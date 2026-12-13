@@ -230,6 +230,13 @@ fun ConversationPartnerScreen(
                 )
                 else -> {
                     Column(Modifier.weight(1f).verticalScroll(scroll).padding(top = 14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        // Sprechen world (12 Dec 2026): the magenta voice orb leads the conversation and breathes
+                        // while the microphone listens.
+                        com.example.ui.ds.SonareVoiceOrb(
+                            world = com.example.ui.ds.SonareRooms.Sprechen,
+                            active = speech.isListening,
+                            modifier = Modifier.fillMaxWidth().height(150.dp)
+                        )
                         Text(scenario.titleDe, style = daylightSerif(26.sp), color = Color.White)
                         Text(scenario.taskDe, style = partnerBody, color = Color.White.copy(alpha = 0.75f), modifier = Modifier.testTag("kipartner_task"))
                         Text(

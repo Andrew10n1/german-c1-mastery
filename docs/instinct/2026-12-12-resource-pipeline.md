@@ -63,6 +63,44 @@ LiveResourcePool (RSS, already fetched)
 - Continuous practice: after the last exercise, "Nächste Quelle üben" moves to the next item of the ranked pool
   (`LiveTextPool.next`), skipping what was seen in this session, for as long as the pool has items.
 
+## v3: background harvest and podcast converter
+- Merged v1+v2 to main at 48899840 (full CI run 48971454062, RC smoke run 48971455920, rollback branch
+  `rollback-pre-resource-pipeline` = 10e7afed).
+- `ResourceHarvestWorker`: every 12 h on unmetered network with battery not low, reads the article feeds and caches up
+  to 8 new article bodies, so the pool is fresh even when the app is opened offline.
+- `StudyMediaText.podcastAttachment`: publisher transcript of a feed episode as a PODCAST study text (episode audio as
+  `mediaUrl`), same acceptance rule as the live-feeds `LiveTranscriptText` (own RSS transcript only, never local KI).
+  Wiring waits for the live-feeds registry on main.
+
+## v4: memory across days
+- `StudyHistory` (pure) + `StudyHistoryStore` (own prefs file): per content fingerprint the source, medium, last day and
+  right/wrong counts, written on every answer in the daily card.
+- No repeats: a text practised within 45 days is not offered again (by content, so a re-fetch or a second feed with
+  the same story counts as seen). If nothing unseen is left, the gate is ignored rather than leaving the day empty.
+- Productive difficulty: per-source accuracy over 10+ answers. Above 90 % (too easy) or below 50 % (too hard) costs
+  0.10 value; 50 to 90 % earns 0.05 and the why line says so with the real percentage.
+- Together with the journal/kind accuracy/level signals, which already change with every answer, each day's pick
+  follows the learner's progress without any manual step.
+
+## v5: podcasts wired, interests only as tie-breaker, always the best pick
+- Owner rule (12 Dec): priority = skills and mistakes. Interests left the score; they only reorder texts within 0.03 of
+  the best score (`ResourceRoiRanker.INTEREST_BAND`). value = 0.60·practice + 0.40·fit (+ listening bonus, ± source zone).
+- The day's text is the single best-ranked one (`LiveTextPool.ROI_TOP = 1`); variety comes from daily new material and
+  the 45-day no-repeat memory.
+- Listening preference also follows the adaptive planner: primary or secondary skill LISTENING in today's blueprint.
+- Podcasts: `harvestPodcastTranscripts` takes the newest episode with a publisher transcript of each live feed with
+  `transcriptInFeed = true` (feed_registry.json), max 4 per run; the card plays it in the app's `PodcastPlayerCard` with the
+  same transcript, tappable words go to the normal word lookup.
+
+## v6: home region Stuttgart / Baden-Württemberg
+- Owner lives in Stuttgart and wants regional content and Swabian listening. New interest topic "Baden-Württemberg"
+  (Stuttgart, Swabian and BW place keywords) and the SWR Aktuell BW article feed
+  (`https://www.swr.de/~rss/swraktuell/baden-wuerttemberg/index.xml`, checked live 12 Dec) tagged with it.
+- `ResourceHarvestPlanner.HOME_REGION_TOPIC` is always added to the pipeline's topic preferences: regional feeds are
+  fetched first and regional texts win near-ties. It never outranks a better fit for mistakes and skills.
+- Swabian dialect audio (podcasts) is requested from the live-feeds registry owner; publisher transcripts from those
+  feeds enter the ranked pick automatically.
+
 ## Next slices
 2. **Podcast transcripts**: the live-feeds thread exposes `LiveTranscriptText.attachment(episode, transcript)`
    (branch `claude/project-thread-1iwvmy`). Once merged, transcripts go through the same vet → rank path; the
@@ -71,3 +109,22 @@ LiveResourcePool (RSS, already fetched)
 4. **Sequencing across days**: remember shown texts and per-kind results per text to avoid repeats and to measure
    learning gain per source (feeds the ranker's weights instead of priors).
 5. **Video captions**: run publisher captions (`fetch_video_captions.py` sources) through the same path.
+
+## v7: informal spoken register (12 Dec 2026)
+Owner's stated weak spots: speaking fluently and naturally, and understanding fast informal everyday speech (Umgangssprache).
+- `RealTextAttachment.register: TextRegister?` (STANDARD / MIXED / INFORMAL). Podcasts take it from `feed_registry.json`
+  `register`; YouTube videos are INFORMAL when the channel registry tags them UMGANGSSPRACHE (Easy German, Holzkopf).
+  Articles carry none.
+- `LearnerTextSignals.preferInformal`: spoken INFORMAL material +0.10, MIXED +0.05 (never articles). Default on because the
+  owner named the weakness; `ResourceRoiRanker.preferInformal` turns it off once every informal source he has 10+ answers on
+  is above 90 % (too easy). The bonus is smaller than a clear mistake-driven gap, so skills and mistakes still decide first.
+- Podcast harvest reads informal feeds first, then mixed, then standard.
+- Why line: "Echtes Alltagsdeutsch (umgangssprachlich, schnell): genau dein Schwachpunkt."
+- Limit: only one informal feed (Freak Show) publishes transcripts today; more informal transcript sources are requested
+  from the live-feeds thread.
+- v7b (owner: "way more"): 18 more YouTube channels (29 total, 16 tagged UMGANGSSPRACHE, 2 SCHWAEBISCH: dodokay,
+  TimundJani). Football (VfB, kicker, SPORT1 Doppelpass), cars (JP Performance, Malmedie, auto motor und sport, AUTO BILD),
+  interviews (Hotel Matze, Leeroy), comedy (Phil Laude, Freshtorge), DIY talk, Herr Anwalt. Ids read from the channel
+  pages on 12 Dec. `YouTubeChannelRegistry.dailyPick`: 2 of the 3 daily channels are informal, round-robin. Podcast harvest
+  rotates within each register tier by day (`ResourceHarvestPlanner.rotateWithinTiers`). Podcasts themselves are owned by
+  the live-feeds thread (61 feeds, 15 informal with transcripts on claude/live-feeds-swabian).

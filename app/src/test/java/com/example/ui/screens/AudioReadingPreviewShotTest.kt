@@ -199,4 +199,17 @@ class AudioReadingPreviewShotTest : BeatShotTestBase() {
         settle()
         shot("audio_reading_lesetexte_list")
     }
+
+    /** Editorial pass (12 Dec 2026): the reader at system font scale 1.3 (drop cap, size slider, 42 sp title). */
+    @Test
+    fun lesetexteReaderFontScale13() {
+        compose.setContent {
+            val base = androidx.compose.ui.platform.LocalDensity.current
+            androidx.compose.runtime.CompositionLocalProvider(
+                androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(base.density, 1.3f)
+            ) { GermanC1Theme { LesetexteScreen(onBack = {}, library = leseLibrary(), initialTextId = "t1") } }
+        }
+        settle()
+        shot("audio_reading_lesetexte_reader_fs13")
+    }
 }

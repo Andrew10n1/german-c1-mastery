@@ -6,6 +6,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -205,6 +206,8 @@ fun PodcastsScreen(
     BackHandler(enabled = selected != null || videoFeed != null || ytChannel != null || liveFeed != null) { backFromDetail() }
 
     Box(modifier.fillMaxSize().background(SbeColors.Canvas).testTag("podcasts")) {
+        // Hören colour world (owner decision 12 Dec 2026): deep harbour blue behind the shows and the player.
+        com.example.ui.ds.SonareRoomStage(com.example.ui.ds.SonareRooms.Hoeren, Modifier.matchParentSize())
         Column(Modifier.fillMaxSize().statusBarsPadding()) {
             PodcastsTopBar(
                 kicker = if (videoOnly || videoFeed != null || ytChannel != null) "Video" else "Podcasts",
@@ -403,7 +406,13 @@ private fun PodcastList(
         ) {
             item(key = "intro") {
                 Column(Modifier.fillMaxWidth().testTag("podcasts_intro")) {
-                    SbeTitle(text = if (catalogue == null) "Video-Mediathek" else "Echtes Deutsch im Gespräch", size = 34.sp, maxLines = 3)
+                    // Hören world masthead: glowing harbour line art over the deep blue (12 Dec 2026).
+                    com.example.ui.ds.SonareHarbourLineArt(
+                        world = com.example.ui.ds.SonareRooms.Hoeren,
+                        modifier = Modifier.fillMaxWidth().height(170.dp)
+                    )
+                    Spacer(Modifier.height(14.dp))
+                    SbeTitle(text = if (catalogue == null) "Video-Mediathek" else "Echtes Deutsch im Gespräch", size = 40.sp, maxLines = 3)
                     Spacer(Modifier.height(10.dp))
                     PodBody(
                         if (catalogue == null) "Sendungen und Kanäle aus dem deutschsprachigen Raum."
@@ -561,7 +570,10 @@ private fun PodcastDetail(
             Column {
                 SbeKicker(show?.title ?: entry.publisher)
                 Spacer(Modifier.height(6.dp))
-                SbeTitle(text = entry.title, size = 32.sp, maxLines = 4)
+                // Editorial standard (12 Dec 2026): the episode title at cover scale with the Hören ink rule under it.
+                SbeTitle(text = entry.title, size = 40.sp, maxLines = 4)
+                Spacer(Modifier.height(10.dp))
+                Box(Modifier.width(56.dp).height(2.dp).background(com.example.ui.ds.SonareRooms.Hoeren.ink))
                 val meta = podcastMetaLine(entry)
                 if (meta.isNotEmpty()) {
                     Spacer(Modifier.height(8.dp))

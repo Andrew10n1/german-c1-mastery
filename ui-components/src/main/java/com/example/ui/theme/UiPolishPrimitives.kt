@@ -29,9 +29,11 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.border
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -396,57 +398,107 @@ fun FloatingDockNavigationBar(
     val palette = LocalVibePalette.current
     // -1 when the route matches no destination (B-P1-9): no tab is selected
     // instead of wrongly highlighting the first one.
-    val config = androidx.compose.ui.platform.LocalConfiguration.current
-    val wrapLabels = config.fontScale >= 1.45f && config.screenWidthDp <= 380
     val activeIdx = destinations.indexOfFirst { it.route == currentRoute }
 
-    // Docked editorial bar (26 Nov 2026 redesign, Instinct): edge-to-edge surface,
-    // accent hairline on top, icon sits in a pill indicator, label always visible.
-    Column(
+    // Premium transformation (12 Dec 2026): a floating glass capsule with a lit violet indicator that
+    // glides between destinations on a spring. Tags, semantics (selectableGroup, Role.Tab, badge
+    // stateDescription) and labels are unchanged.
+    val shape = RoundedCornerShape(30.dp)
+    Box(
         modifier = modifier
             .fillMaxWidth()
             .background(
                 Brush.verticalGradient(
-                    0f to com.example.ui.ds.PaletteB.BgMid, // audit 2 #36 (3 Dec 2026, lane I): charcoal dock, no plum
-                    1f to com.example.ui.ds.PaletteB.BgBase
+                    0f to Color.Transparent,
+                    0.35f to com.example.ui.ds.SonareColor.Canvas.copy(alpha = 0.85f),
+                    1f to com.example.ui.ds.SonareColor.Canvas
                 )
             )
+            .navigationBarsPadding()
+            // 4 + 68 + 6 dp keeps the dock inside the old bar's footprint (~78-81 dp). At 88 dp it reached
+            // over content that gestures start on (the RC walk's Studio swipes began on the dock and never
+            // scrolled), and it stole reading space.
+            .padding(start = 14.dp, end = 14.dp, top = 4.dp, bottom = 6.dp)
     ) {
-        Box(
+        androidx.compose.foundation.layout.BoxWithConstraints(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(1.dp)
+                .height(68.dp)
+                .com_sonare_dockShadow()
+                .clip(shape)
                 .background(
-                    Brush.horizontalGradient(
+                    Brush.verticalGradient(
                         listOf(
-                            Color.Transparent,
-                            com.example.ui.ds.PaletteB.AccentVioletLight.copy(alpha = 0.65f),
-                            Color.Transparent
+                            com.example.ui.ds.SonareColor.Surface2.copy(alpha = 0.96f),
+                            com.example.ui.ds.SonareColor.Surface1.copy(alpha = 0.98f)
                         )
                     )
                 )
-        )
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .navigationBarsPadding()
-                .padding(horizontal = 8.dp, vertical = 8.dp)
-                .heightIn(min = if (wrapLabels) 82.dp else 60.dp)
-                .selectableGroup(),
-            horizontalArrangement = Arrangement.SpaceEvenly
+                .border(1.dp, com.example.ui.ds.SonareCinema.rimBrush(), shape)
         ) {
-            destinations.forEachIndexed { idx, dest ->
-                key(idx) {
-                    DockItem(
-                        dest = dest,
-                        wrapLabel = wrapLabels,
-                        selected = idx == activeIdx,
-                        onSelect = { onSelect(dest.route) }
-                    )
+            val n = destinations.size.coerceAtLeast(1)
+            val slot = maxWidth / n
+            if (activeIdx >= 0) {
+                val x by androidx.compose.animation.core.animateDpAsState(
+                    targetValue = slot * activeIdx,
+                    animationSpec = androidx.compose.animation.core.spring(dampingRatio = 0.78f, stiffness = 420f),
+                    label = "dockIndicatorX"
+                )
+                Box(
+                    modifier = Modifier
+                        .offset(x = x)
+                        .width(slot)
+                        .fillMaxHeight()
+                        .padding(6.dp)
+                        .clip(RoundedCornerShape(24.dp))
+                        .background(
+                            Brush.verticalGradient(
+                                listOf(
+                                    com.example.ui.ds.SonareColor.Accent.copy(alpha = 0.34f),
+                                    com.example.ui.ds.SonareColor.AccentDeep.copy(alpha = 0.22f)
+                                )
+                            )
+                        )
+                        .border(
+                            1.dp,
+                            Brush.verticalGradient(
+                                listOf(com.example.ui.ds.SonareColor.AccentText.copy(alpha = 0.55f), Color.Transparent)
+                            ),
+                            RoundedCornerShape(24.dp)
+                        )
+                )
+            }
+            Row(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .selectableGroup(),
+                horizontalArrangement = Arrangement.SpaceEvenly
+            ) {
+                destinations.forEachIndexed { idx, dest ->
+                    key(idx) {
+                        DockItem(
+                            dest = dest,
+                            selected = idx == activeIdx,
+                            onSelect = { onSelect(dest.route) }
+                        )
+                    }
                 }
             }
         }
     }
+}
+
+/** Soft violet light under the floating dock: a wide, low radial glow, no hard edge. */
+private fun Modifier.com_sonare_dockShadow(): Modifier = this.drawBehind {
+    drawOval(
+        brush = Brush.radialGradient(
+            colors = listOf(com.example.ui.ds.SonareColor.AccentDeep.copy(alpha = 0.26f), Color.Transparent),
+            center = androidx.compose.ui.geometry.Offset(size.width / 2f, size.height),
+            radius = size.width * 0.55f
+        ),
+        topLeft = androidx.compose.ui.geometry.Offset(0f, size.height * 0.2f),
+        size = androidx.compose.ui.geometry.Size(size.width, size.height * 1.1f)
+    )
 }
 
 /**
@@ -459,7 +511,6 @@ fun FloatingDockNavigationBar(
 @Composable
 private fun RowScope.DockItem(
     dest: DockDestinationSpec,
-    wrapLabel: Boolean,
     selected: Boolean,
     onSelect: () -> Unit
 ) {
@@ -485,7 +536,7 @@ private fun RowScope.DockItem(
     Column(
         modifier = Modifier
             .weight(1f)
-            .heightIn(min = if (wrapLabel) 78.dp else 60.dp)
+            .fillMaxHeight()
             .minimumInteractiveComponentSize()
             .clip(RoundedCornerShape(palette.visualStyle.optionRadiusDp.dp))
             .selectable(
@@ -509,25 +560,14 @@ private fun RowScope.DockItem(
                 .height(30.dp),
             contentAlignment = Alignment.Center
         ) {
-            Box(
-                modifier = Modifier
-                    .size(46.dp, 30.dp)
-                    .clip(RoundedCornerShape(15.dp))
-                    .background(
-                        // Premium redesign: the active pill is a lit violet capsule (soft top-down gradient + glow wash).
-                        Brush.verticalGradient(
-                            listOf(
-                                com.example.ui.ds.PaletteB.AccentVioletLight.copy(alpha = 0.34f * pillAlpha),
-                                com.example.ui.ds.PaletteB.AccentViolet.copy(alpha = 0.16f * pillAlpha)
-                            )
-                        )
-                    )
-            )
             Icon(
                 imageVector = if (selected) dest.selectedIcon else dest.unselectedIcon,
                 contentDescription = null, // the visible label below names the item; avoids "Heute, Heute"
                 tint = itemTint,
-                modifier = Modifier.size(22.dp)
+                modifier = Modifier.size(22.dp).graphicsLayer {
+                    val lift = 1f + 0.08f * pillAlpha
+                    scaleX = lift; scaleY = lift
+                }
             )
             if (dest.badge) {
                 Box(
@@ -540,32 +580,18 @@ private fun RowScope.DockItem(
                 )
             }
         }
-        val displayLabel = if (!wrapLabel) dest.label else when (dest.label) {
-            "Entdecken" -> "Ent\u00addecken"
-            "Bibliothek" -> "Biblio\u00adthek"
-            else -> dest.label
-        }
         Text(
-            text = displayLabel,
+            text = dest.label,
             style = MaterialTheme.typography.labelSmall.copy(
                 fontWeight = FontWeight.Medium, // one active indicator only (the pill); no weight jump
                 letterSpacing = 0.5.sp
             ),
             color = labelTint,
-            maxLines = if (wrapLabel) 2 else 1,
-            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+            maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.padding(top = 3.dp)
         )
-        // Exam Stage (30 Nov 2026): the active destination is marked by a
-        // printed brass rule under its label, not a filled pill. A stage
-        // programme underlines the act you are in.
-        Box(
-            modifier = Modifier
-                .padding(top = 4.dp)
-                .size(4.dp)
-                .clip(CircleShape)
-                .background(com.example.ui.ds.PaletteB.AccentViolet.copy(alpha = pillAlpha))
-        )
+        // The gliding capsule behind the row marks the active destination; pillAlpha lifts the icon.
+
     }
 }

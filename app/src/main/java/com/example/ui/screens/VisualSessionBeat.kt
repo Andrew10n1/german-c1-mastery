@@ -40,6 +40,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
@@ -217,7 +218,8 @@ fun VisualSessionBeat(
         // Theme ambient backdrop
         // 4 Dec 2026 (redesign worker 1): immersive accent backdrop per beat type replaces the flat ambient gradient.
         val (beatAccent, beatScene) = beatLook(visualBeatType)
-        com.example.ui.ds.ImmersiveBackdrop(accent = beatAccent, decor = com.example.ui.ds.HeroDecor.Dots) {}
+        // Premium wave 1 (12 Dec 2026): no opaque backdrop or 2 dp rule here; the session shell owns the stage,
+        // so its violet wash continues behind the step instead of a box with a line across it.
         // Focus Stage scene stage (item 1): full-bleed key art for this beat's
         // scene type, drifting slowly behind the content, scrimmed for readability.
         val stageSceneType = beat.personalizedExercise?.visualSceneType
@@ -453,7 +455,18 @@ internal fun VisualBeatBottomAction(
             .padding(horizontal = DsSpace.screenX, vertical = DsSpace.md)
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
-            BeatPrimary(text = "Weiter zum nächsten Schritt", onClick = onContinue, testTag = "beat_continue_btn")
+            // Premium transformation: one primary per screen. When the step has its own interaction
+            // (deck, puzzle, quiz), that interaction owns the violet primary and the step exit is glass.
+            if (beatHasPracticeInteraction(beat)) {
+                com.example.ui.ds.AppButton(
+                    "Weiter zum nächsten Schritt", onContinue, Modifier,
+                    com.example.ui.ds.AppButtonStyle.Secondary,
+                    trailingIcon = androidx.compose.material.icons.Icons.AutoMirrored.Rounded.ArrowForward,
+                    tag = "beat_continue_btn"
+                )
+            } else {
+                BeatPrimary(text = "Weiter zum nächsten Schritt", onClick = onContinue, testTag = "beat_continue_btn")
+            }
             // 6 Dec 2026 (worker 3, owner directive P0.1): the generic continue is
             // Viewed-only (P0.1a: it records no practice evidence). A passive beat
             // says so under the button; an interactive beat earns Practised/
@@ -500,7 +513,7 @@ private fun BeatHeader(beat: DailySessionBeat, accent: com.example.ui.ds.SkillAc
             )
             Text(
                 SessionStepTitles.display(beat.beatType, beat.title),
-                style = androidx.compose.ui.text.TextStyle(fontSize = 26.sp, lineHeight = 30.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.3).sp),
+                style = com.example.ui.ds.daylightSerif(30.sp, lineHeightEm = 1.08f),
                 color = Color.White,
                 maxLines = 3,
                 overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis

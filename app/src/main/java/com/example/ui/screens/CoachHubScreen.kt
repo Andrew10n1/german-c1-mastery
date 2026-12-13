@@ -164,10 +164,10 @@ fun CoachHubScreen(
                         }
                     }
                 }
-                com.example.ui.ds.DsActionTile(
-                    text = "KI-Training öffnen",
-                    icon = com.example.ui.icons.AppIcon.ADAPTATION,
-                    testTag = "coach_ai_training_btn",
+                com.example.ui.ds.SonareIndexRow(
+                    label = "KI-Training öffnen",
+                    purpose = "KI-Übungen, Fragen an den Coach, Quiz-Arena",
+                    tag = "coach_ai_training_btn",
                     onClick = onOpenAiTraining
                 )
                 if (decisionFeed.isNotEmpty()) {
@@ -438,11 +438,11 @@ fun CoachHubScreen(
 
         // Bug-scan fix E-P1-2 (29 Nov 2026): the placement quiz was registered
         // but reachable from nowhere in the app — this row opens it.
-        com.example.ui.ds.DsActionTile(
-            text = "Einstufungstest starten",
-            icon = com.example.ui.icons.AppIcon.QUIZ,
-            onClick = onOpenPlacement,
-            testTag = "coach_placement_btn"
+        com.example.ui.ds.SonareIndexRow(
+            label = "Einstufungstest starten",
+            purpose = "Kurz prüfen, wo du gerade stehst",
+            tag = "coach_placement_btn",
+            onClick = onOpenPlacement
         )
     }
 }

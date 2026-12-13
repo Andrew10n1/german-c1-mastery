@@ -135,6 +135,8 @@ fun SpeakHomeScreen(
     // MainActivity; the default is a no-op so existing call sites and
     // tests compile until that one line lands.
     onOpenBundestag: (() -> Unit)? = null,
+    // 13 Dec 2026: Lebenstage, story-style days from the learner's own week (shift, training, match day, Stuttgart).
+    onOpenLebenstage: (() -> Unit)? = null,
     onBack: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
@@ -217,21 +219,22 @@ fun SpeakHomeScreen(
         ) {
             Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Zurück", tint = androidx.compose.ui.graphics.Color.White, modifier = Modifier.size(24.dp))
         }
-        // Signature scene: speech bubbles with a sound pulse, over the rose Sprechen backdrop.
-        com.example.ui.ds.SkillScene(
-            com.example.ui.ds.SceneKind.Sprechen,
-            com.example.ui.ds.SkillAccent.Sprechen,
-            Modifier.fillMaxWidth().height(84.dp)
+        // Sprechen world (editorial standard 12 Dec 2026, owner mockup "Sprechen"): the magenta voice orb is
+        // the hub's cover image, large and still; it breathes only inside a live conversation.
+        com.example.ui.ds.SonareVoiceOrb(
+            world = com.example.ui.ds.SonareRooms.Sprechen,
+            active = false,
+            modifier = Modifier.fillMaxWidth().height(200.dp).testTag("speak_hub_orb")
         )
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(
                 text = "SPRECHEN",
                 style = com.example.ui.ds.DaylightLabel,
-                color = com.example.ui.ds.SkillAccent.Sprechen.glow
+                color = com.example.ui.ds.SonareRooms.Sprechen.ink
             )
             Text(
                 text = "Sag es auf Deutsch.",
-                style = com.example.ui.ds.daylightSerif(40.sp, lineHeightEm = 1.05f),
+                style = com.example.ui.ds.daylightSerif(48.sp, lineHeightEm = 1.0f),
                 color = androidx.compose.ui.graphics.Color.White,
                 modifier = Modifier.semantics { heading() }
             )
@@ -389,6 +392,17 @@ fun SpeakHomeScreen(
         SpeakModesHeader()
 
         var tileIndex = 0
+        if (onOpenLebenstage != null) {
+            SpeakModeTile(
+                icon = com.example.ui.icons.AppIcon.CONVERSATION,
+                title = "Lebenstage",
+                subtitle = "Schicht, Training, Spieltag, Stuttgart: hören und antworten",
+                badge = "Szenen KI-geschrieben · Wendungen echt",
+                tag = "speak_lebenstage_btn",
+                index = tileIndex++,
+                onClick = { onOpenLebenstage() }
+            )
+        }
         if (onOpenBundestag != null) {
             SpeakModeTile(
                 icon = com.example.ui.icons.AppIcon.COMMANDER,

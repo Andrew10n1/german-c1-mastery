@@ -16,6 +16,15 @@ import com.example.data.resource.InterestTopics
 object ResourceHarvestPlanner {
     const val MAX_PER_RUN = 6
 
+    /**
+     * The learner's home region (owner, 12 Dec 2026: lives in Stuttgart, wants Stuttgart/Baden-Württemberg content and
+     * Swabian listening). Always added to the topic preferences of the pipeline, so regional texts are fetched first and win
+     * near-ties in the ranking. Like every interest it never outranks a better fit for the learner's mistakes and skills.
+     */
+    const val HOME_REGION_TOPIC = "Baden-Württemberg"
+
+    fun withHomeRegion(interests: Set<String>): Set<String> = interests + HOME_REGION_TOPIC
+
     fun select(
         live: List<GermanLearningResource>,
         cachedUrls: Set<String>,
@@ -42,4 +51,14 @@ object ResourceHarvestPlanner {
         }
         return out
     }
+
+    /**
+     * Orders [items] by [tier] (lower first) and rotates each tier by [day], so a run reads the best tier first but
+     * every source in it comes up over the days instead of the same first few every time.
+     */
+    fun <T> rotateWithinTiers(items: List<T>, day: Long, tier: (T) -> Int): List<T> =
+        items.groupBy(tier).toSortedMap().values.flatMap { group ->
+            val k = Math.floorMod(day, group.size.toLong()).toInt()
+            group.drop(k) + group.take(k)
+        }
 }

@@ -828,6 +828,7 @@ class MainViewModel internal constructor(
             com.example.work.WhisperPrefetchWorker.enqueue(getApplication())
             com.example.work.FsrsPersonalizationWorker.enqueue(getApplication())
             com.example.work.AutoBackupWorker.enqueue(getApplication())
+            com.example.work.ResourceHarvestWorker.enqueue(getApplication())
         } catch (_: Exception) {
             // WorkManager may be uninitialized in some test harnesses
         }
@@ -1479,11 +1480,10 @@ class MainViewModel internal constructor(
     private suspend fun warmLiveVideoPool() {
         // YouTube channels (9 Dec 2026): one channel per day from the official feed, cached, same offline-safe rule.
         runCatching {
-            val channels = com.example.youtube.YouTubeChannelRegistry.channels
             val epochDay = Math.floorDiv(System.currentTimeMillis(), 86_400_000L).toInt()
             // Three channels a day so the interest picker has a real choice; the newest videos of each go into the pool.
-            for (k in 0 until 3) {
-                val channel = channels[Math.floorMod(epochDay * 3 + k, channels.size)]
+            // Two of the three are everyday-speech channels (owner's weak spot: fast informal German, 12 Dec 2026).
+            for (channel in com.example.youtube.YouTubeChannelRegistry.dailyPick(epochDay)) {
                 (com.example.data.resource.YouTubeChannelRepository.load(getApplication(), channel) as? com.example.data.resource.YouTubeFeedResult.Loaded)
                     ?.let { loaded ->
                         com.example.data.resource.LiveVideoPool.updateFromYouTube(loaded.videos, channel) { id ->
@@ -1546,15 +1546,32 @@ class MainViewModel internal constructor(
             // the level-fit order, exactly as before.
             val signals = runCatching {
                 val records = com.example.data.settings.ErrorJournalStore.load(app.errorJournalDataStore)
+                val history = com.example.ui.screens.StudyHistoryStore.load(app)
+                val today = System.currentTimeMillis().let { now ->
+                    Math.floorDiv(now + java.util.TimeZone.getDefault().getOffset(now), 86_400_000L)
+                }
                 com.example.domain.engine.LearnerTextSignals(
                     errorCategoryCounts = com.example.domain.engine.ExerciseTypeSelector.categoryCounts(records),
                     kindAccuracy = com.example.ui.screens.ExerciseKindStatsStore.accuracies(app),
                     comfort = comfort,
-                    interests = effectiveNow(),
+                    interests = com.example.domain.engine.ResourceHarvestPlanner.withHomeRegion(effectiveNow()),
+                    // Listening counts when the week's rhythm says so OR when the adaptive planner's own primary or
+                    // secondary skill today is listening (it is chosen from weakness and recent-performance evidence).
                     preferListening = com.example.domain.model.C1SkillDomain.LISTENING in
-                        com.example.domain.engine.WeeklyRhythm.focusSkillsForEpochDay(
-                            Math.floorDiv(System.currentTimeMillis(), 86_400_000L)
-                        )
+                        com.example.domain.engine.WeeklyRhythm.focusSkillsForEpochDay(today) ||
+                        controlState.value?.sessionPlan?.let {
+                            it.primarySkill == com.example.domain.model.C1SkillDomain.LISTENING ||
+                                it.secondarySkill == com.example.domain.model.C1SkillDomain.LISTENING
+                        } == true,
+                    blockedFingerprints = com.example.domain.engine.StudyHistory.blocked(history, today),
+                    sourceAccuracy = com.example.domain.engine.StudyHistory.sourceAccuracy(history),
+                    // Owner's stated weak spot (12 Dec 2026): fast informal everyday speech. Informal spoken sources gain
+                    // until his own answers on them say they are too easy.
+                    preferInformal = com.example.domain.engine.ResourceRoiRanker.preferInformal(
+                        candidates.filter { it.register == com.example.domain.engine.TextRegister.INFORMAL }
+                            .map { it.sourceName }.toSet(),
+                        com.example.domain.engine.StudyHistory.sourceAccuracy(history)
+                    )
                 )
             }.getOrNull()
             if (signals != null) com.example.data.resource.LiveTextPool.updateRanked(candidates, ranks, signals)
@@ -1569,6 +1586,52 @@ class MainViewModel internal constructor(
      * A miss is normal (the endpoint often answers empty) and changes nothing.
      */
     private val MAX_VIDEO_TRANSCRIPTS = 4
+    private val MAX_PODCAST_TRANSCRIPTS = 6
+
+    /**
+     * Resource pipeline (12 Dec 2026): publisher transcripts of the newest episodes of the live feeds that carry
+     * `<podcast:transcript>` (feed_registry.json, transcriptInFeed = true). One episode per feed per run, newest first;
+     * the transcript becomes a PODCAST study text that plays in the app's podcast player on the daily card. Local KI
+     * transcripts are never used (see [com.example.domain.engine.StudyMediaText.podcastAttachment]).
+     */
+    private suspend fun harvestPodcastTranscripts() {
+        runCatching {
+            val app = getApplication<Application>()
+            if (!com.example.data.resource.ConnectivityMonitor.isOnline(app)) return@runCatching
+            val feeds = com.example.audio.LiveFeedRegistryLoader.load(app).getOrNull()?.feeds.orEmpty()
+                .filter { it.transcriptInFeed == true }
+                // Informal talk first (owner's weak spot: fast everyday speech), then mixed, then standard; each tier
+                // rotates by day so all informal feeds come up over the week.
+                .let { list ->
+                    com.example.domain.engine.ResourceHarvestPlanner.rotateWithinTiers(
+                        list, System.currentTimeMillis() / 86_400_000L
+                    ) { com.example.domain.engine.TextRegister.fromFeed(it.register)?.let { r -> 2 - r.ordinal } ?: 3 }
+                }
+            val known = com.example.data.resource.LiveTextPool.mediaSnapshot().map { it.id }.toSet()
+            val texts = mutableListOf<com.example.domain.engine.RealTextAttachment>()
+            for (feed in feeds) {
+                if (texts.size >= MAX_PODCAST_TRANSCRIPTS) break
+                val episodes = com.example.audio.PodcastRssClient.fetchFeed(app, feed.toFeedSpec()).getOrNull().orEmpty()
+                val episode = episodes.firstOrNull { it.transcriptUrl != null } ?: continue
+                val transcript = com.example.audio.PodcastTranscriptRepository.load(episode).getOrNull() ?: continue
+                val att = com.example.domain.engine.StudyMediaText.podcastAttachment(
+                    episode, transcript, com.example.domain.engine.TextRegister.fromFeed(feed.register)
+                ) ?: continue
+                if (att.id !in known) texts += att
+            }
+            if (texts.isNotEmpty()) {
+                com.example.data.resource.LiveTextPool.addMediaTexts(texts)
+                warmLiveTextPool()
+            }
+        }
+    }
+
+    /** INFORMAL for channels tagged UMGANGSSPRACHE in the channel registry (street interviews, everyday talk); else unknown. */
+    private fun videoRegister(sourceName: String): com.example.domain.engine.TextRegister? =
+        com.example.youtube.YouTubeChannelRegistry.channels
+            .firstOrNull { sourceName == it.name || sourceName == "${it.name} (YouTube)" }
+            ?.takeIf { "UMGANGSSPRACHE" in it.tags }
+            ?.let { com.example.domain.engine.TextRegister.INFORMAL }
 
     private suspend fun harvestVideoTranscripts() {
         runCatching {
@@ -1584,7 +1647,8 @@ class MainViewModel internal constructor(
                 com.example.domain.engine.StudyMediaText.attachment(
                     id = "video:${v.id}", title = v.title, sourceName = v.sourceName, sourceUrl = v.pageUrl,
                     cues = t.cues, media = com.example.domain.engine.StudyMediaKind.VIDEO,
-                    noticeDe = t.kind.noticeDe, youTubeId = v.youTubeId
+                    noticeDe = t.kind.noticeDe, youTubeId = v.youTubeId,
+                    register = videoRegister(v.sourceName)
                 )
             }
             if (texts.isNotEmpty()) {
@@ -1608,7 +1672,7 @@ class MainViewModel internal constructor(
             val picks = com.example.domain.engine.ResourceHarvestPlanner.select(
                 com.example.data.resource.LiveResourcePool.snapshot(),
                 dao.cachedUrls().toSet(),
-                effectiveNow()
+                com.example.domain.engine.ResourceHarvestPlanner.withHomeRegion(effectiveNow())
             )
             var fetched = 0
             for (resource in picks) {
@@ -1633,12 +1697,13 @@ class MainViewModel internal constructor(
 
     private suspend fun warmLiveResourcesAndPrepareAuthenticLesson() {
         runCatching {
-            GermanLearningResourceDiscovery.discoverForExplore(getApplication(), null, effectiveNow(), false)
+            GermanLearningResourceDiscovery.discoverForExplore(getApplication(), null, com.example.domain.engine.ResourceHarvestPlanner.withHomeRegion(effectiveNow()), false)
                 .onSuccess {
                     com.example.data.resource.LiveResourcePool.update(it.resources)
                     // Resource pipeline (12 Dec 2026): fetch a few fresh article bodies in the background, then re-rank the
                     // Text des Tages pool. Runs on its own job so preparing today's lesson below never waits on it.
                     launchGuarded(Dispatchers.IO) { harvestFreshTexts() }
+                    launchGuarded(Dispatchers.IO) { harvestPodcastTranscripts() }
                 }
         }
         val state = withTimeoutOrNull(30_000L) { controlState.filterNotNull().first() }
