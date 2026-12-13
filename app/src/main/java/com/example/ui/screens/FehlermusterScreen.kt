@@ -41,6 +41,11 @@ internal fun fehlermusterSourceLabel(source: MistakeTrends.Source): String = whe
     MistakeTrends.Source.LEDGER -> "Übungen"
 }
 
+/** "1 Muster wird seltener, 2 kommen häufiger." with German singular/plural. */
+internal fun fehlermusterLeadSupport(shrinking: Int, growing: Int): String =
+    "$shrinking Muster " + (if (shrinking == 1) "wird" else "werden") + " seltener, " +
+        "$growing " + (if (growing == 1) "kommt" else "kommen") + " häufiger."
+
 internal fun fehlermusterCountLine(p: MistakeTrends.Pattern): String = buildString {
     append("${p.totalOccurrences}× insgesamt · ${p.open} offen")
     if (p.recurring > 0) append(" · ${p.recurring} kommen wieder")
@@ -87,7 +92,7 @@ fun FehlermusterScreen(
         InsightLead(
             kicker = "Stand",
             headline = "${rows.sumOf { it.pattern.open }} offen",
-            support = if (measured) "$shrinking Muster werden seltener, $growing kommen häufiger."
+            support = if (measured) fehlermusterLeadSupport(shrinking, growing)
             else "Der Wochenverlauf beginnt jetzt; nach vier Wochen siehst du, was seltener wird.",
             headlineTag = "fehlermuster_lead",
         )
@@ -126,7 +131,7 @@ private fun FehlermusterRowView(row: FehlermusterRow, maxWeek: Int, divider: Boo
         Text(MistakeTrends.sentence(row.trend), style = InsightCaptionStyle, color = SonareColor.AccentText)
         row.topic?.let { topic ->
             AppButton(
-                text = "Regel ansehen: ${topic.titleDe}",
+                text = "Regel ansehen · ${topic.titleDe}",
                 onClick = { onOpenTopic(topic.id) },
                 style = AppButtonStyle.Tertiary,
                 tag = "fehlermuster_rule_${p.key}",
