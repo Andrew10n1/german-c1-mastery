@@ -1,7 +1,7 @@
 package com.example
 
 import android.content.Context
-import androidx.compose.runtime.mutableStateMapOf
+import java.util.concurrent.ConcurrentHashMap
 
 /**
  * Every switchable feature in one list (12 Dec 2026). A new feature ships behind an entry here with
@@ -21,8 +21,9 @@ enum class Feature(val key: String, val title: String, val description: String, 
 }
 
 /**
- * Feature switches. Reads are cheap and safe anywhere; the values live in snapshot state, so a composable that
- * reads [isEnabled] recomposes when the switch changes. Values on disk are device-local (own prefs file, outside
+ * Feature switches. Reads are cheap and safe from any thread. Values are plain memory, not Compose snapshot state
+ * (a global snapshot write from a test thread left Compose tests in the same JVM never idle), so a screen picks up
+ * a changed switch the next time it is composed, e.g. when it is opened again. Values on disk are device-local (own prefs file, outside
  * the backup because backup_rules.xml is include-only) and are not learner data, so "Alle Lerndaten löschen"
  * leaves them alone. Without [init] (unit tests, previews) every feature has its [Feature.defaultOn].
  */
@@ -30,8 +31,8 @@ object FeatureFlags {
     const val FILE = "sonare_feature_flags"
     private const val KEY_UNLOCKED = "hidden_section_unlocked"
 
-    private val values = mutableStateMapOf<Feature, Boolean>()
-    private val unlockedState = mutableStateMapOf<String, Boolean>()
+    private val values = ConcurrentHashMap<Feature, Boolean>()
+    @Volatile private var unlocked = false
 
     /** Loads stored switches. Called once from [GermanC1App.onCreate]; safe to call again. */
     fun init(context: Context) {
@@ -40,7 +41,7 @@ object FeatureFlags {
             Feature.entries.forEach { feature ->
                 if (prefs.contains(feature.key)) values[feature] = prefs.getBoolean(feature.key, feature.defaultOn)
             }
-            unlockedState[KEY_UNLOCKED] = prefs.getBoolean(KEY_UNLOCKED, false)
+            unlocked = prefs.getBoolean(KEY_UNLOCKED, false)
         }
     }
 
@@ -66,10 +67,10 @@ object FeatureFlags {
     }
 
     /** Whether the hidden "Versteckte Funktionen" section has been revealed on this device. */
-    fun hiddenSectionUnlocked(): Boolean = unlockedState[KEY_UNLOCKED] == true
+    fun hiddenSectionUnlocked(): Boolean = unlocked
 
     fun unlockHiddenSection(context: Context) {
-        unlockedState[KEY_UNLOCKED] = true
+        unlocked = true
         runCatching {
             context.applicationContext.getSharedPreferences(FILE, Context.MODE_PRIVATE)
                 .edit().putBoolean(KEY_UNLOCKED, true).apply()

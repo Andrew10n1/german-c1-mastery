@@ -900,9 +900,10 @@ fun ProfileScreen(
             // Sources & licences moved to Entdecken (they are content, not settings) and are
             // now tappable there; the static list here could not be opened at all.
 
+            var diagnoseTaps by remember { mutableIntStateOf(0) }
+            var hiddenUnlocked by remember { mutableStateOf(com.example.FeatureFlags.hiddenSectionUnlocked()) }
             DaylightCard(modifier = Modifier.testTag("settings_diagnostics")) {
                 // Seven taps on the heading reveal "Versteckte Funktionen" (FeatureFlags); no visual change otherwise.
-                var diagnoseTaps by remember { mutableIntStateOf(0) }
                 DaylightSectionHeader(
                     title = "Diagnose",
                     modifier = Modifier
@@ -910,7 +911,10 @@ fun ProfileScreen(
                         .pointerInput(Unit) {
                             detectTapGestures {
                                 diagnoseTaps += 1
-                                if (diagnoseTaps >= HIDDEN_SECTION_TAPS) com.example.FeatureFlags.unlockHiddenSection(context)
+                                if (diagnoseTaps >= HIDDEN_SECTION_TAPS && !hiddenUnlocked) {
+                                    com.example.FeatureFlags.unlockHiddenSection(context)
+                                    hiddenUnlocked = true
+                                }
                             }
                         }
                 )
@@ -957,7 +961,7 @@ fun ProfileScreen(
                 FehlerMeldenEntry()
             }
 
-            if (com.example.FeatureFlags.hiddenSectionUnlocked()) {
+            if (hiddenUnlocked) {
                 HiddenFeaturesGroup(palette = palette)
             }
         }
@@ -1286,7 +1290,7 @@ internal fun HiddenFeaturesGroup(palette: VibePalette) {
         modifier = Modifier.testTag("settings_hidden_features")
     ) {
         com.example.Feature.entries.forEach { feature ->
-            val on = com.example.FeatureFlags.isEnabled(feature)
+            var on by remember(feature) { mutableStateOf(com.example.FeatureFlags.isEnabled(feature)) }
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -1309,7 +1313,10 @@ internal fun HiddenFeaturesGroup(palette: VibePalette) {
                         label = if (on) "An" else "Aus",
                         selected = on,
                         palette = palette,
-                        onClick = { com.example.FeatureFlags.set(context, feature, !on) }
+                        onClick = {
+                            com.example.FeatureFlags.set(context, feature, !on)
+                            on = !on
+                        }
                     )
                 }
             }

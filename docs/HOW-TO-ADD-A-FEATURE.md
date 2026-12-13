@@ -46,7 +46,7 @@ matures. The mechanism is `app/src/main/java/com/example/FeatureFlags.kt`.
    ),
    ```
 2. Gate every entry point (tile, row, button) on `FeatureFlags.isEnabled(Feature.MY_FEATURE)`. Reading it in
-   a composable is enough: the value is snapshot state, so the screen updates when the switch flips.
+   a composable is enough; a changed switch shows the next time that screen opens.
    If the feature has its own route, also guard the route in `MainActivity` the way the exam routes are
    guarded, so a stray `navigate()` cannot reach it.
 3. In tests, use `FeatureFlags.override(Feature.MY_FEATURE, true)` and `FeatureFlags.resetOverrides()` in
