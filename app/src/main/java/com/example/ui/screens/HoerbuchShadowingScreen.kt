@@ -60,6 +60,9 @@ import com.example.domain.engine.ShadowingCueAttempt
 import com.example.domain.engine.ShadowingCueResult
 import com.example.domain.engine.ShadowingSessionEngine
 import com.example.domain.engine.WordAlignment
+import com.example.domain.engine.ListeningTime
+import com.example.domain.engine.SentenceAttemptStore
+import com.example.domain.engine.SpeakingRetry
 import com.example.ui.ds.DaylightLabel
 import com.example.ui.ds.HeroDecor
 import com.example.ui.ds.Immersive
@@ -148,6 +151,16 @@ fun HoerbuchShadowingScreen(
     }
 
     val speech = rememberGermanSpeechRecognizerController()
+    // Rhythmus & Klang (12 Dec 2026): measured rhythm against the real voice, and before/after per sentence.
+    val attemptStore = remember { SentenceAttemptStore(ListeningTime.progressDir(context.applicationContext.filesDir)) }
+    var previousAttempt by remember(index) { mutableStateOf<SpeakingRetry.Snapshot?>(null) }
+    var previousFromRound by remember(index) { mutableStateOf(false) }
+    var rhythmFeedback by remember(index) { mutableStateOf<RhythmFeedback?>(null) }
+    LaunchedEffect(item?.sentence?.text) {
+        val text = item?.sentence?.text ?: return@LaunchedEffect
+        val loaded = withContext(Dispatchers.IO) { attemptStore.load(SpeakingRetry.sentenceKey(text)) }
+        if (!previousFromRound) previousAttempt = loaded
+    }
     val player = remember { HoerbuchPlayer(context) }
     var loadedClipId by remember { mutableStateOf<String?>(null) }
     DisposableEffect(Unit) { onDispose { player.release() } }
@@ -204,6 +217,22 @@ fun HoerbuchShadowingScreen(
             results.add(result)
             coverageLog = encodeCoverages(decodeCoverages(coverageLog) + result.coverage.coveragePercent)
             onPronunciationResult(it.sentence.text, report.overallAccuracyPercent ?: result.coverage.coveragePercent)
+            val (feedback, snapshot) = RhythmFeedback.build(
+                target = it.sentence.text,
+                spokenWords = WordAlignment.words(spoken).size,
+                trace = speech.lastLoudnessTrace,
+                modelMs = (it.sentence.endMs - it.sentence.startMs).takeIf { ms -> ms > 0 },
+                previous = previousAttempt,
+                previousFromThisRound = previousFromRound,
+                heardPercent = result.coverage.coveragePercent,
+                missed = WordAlignment.alignOrdered(it.sentence.text, spoken).missed,
+                nowMs = System.currentTimeMillis()
+            )
+            rhythmFeedback = feedback
+            previousAttempt = snapshot
+            previousFromRound = true
+            val key = SpeakingRetry.sentenceKey(it.sentence.text)
+            withContext(Dispatchers.IO) { attemptStore.save(key, snapshot) }
         }
     }
 
@@ -300,6 +329,10 @@ fun HoerbuchShadowingScreen(
                                 target = item.sentence.text, spoken = spokenText, attemptKey = "shadow-$index-${spokenText.hashCode()}",
                                 unclearIsAcoustic = true
                             )
+                            rhythmFeedback?.let { f ->
+                                Spacer(Modifier.height(12.dp))
+                                SpeakingRhythmCard(f, tagPrefix = "hoerbuch_shadowing_rhythm")
+                            }
                         }
                         // armedFor == index only while this sentence's attempt is unscored; a skip resets it, so an old error never leaks onto the next sentence.
                         speech.errorMessage?.takeIf { armedFor == index }?.let {
