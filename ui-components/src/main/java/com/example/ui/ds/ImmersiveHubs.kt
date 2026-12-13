@@ -365,9 +365,10 @@ fun ImmersiveHubHeader(
         Text(kicker.uppercase(), style = DaylightLabel.copy(fontSize = 12.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.8.sp), color = Color.White.copy(alpha = 0.64f), maxLines = 1, overflow = TextOverflow.Ellipsis)
         Text(
             title,
-            style = daylightSerif(34.sp).copy(fontWeight = FontWeight.Normal, lineHeight = 38.sp),
+            // Editorial standard (12 Dec 2026, owner mockups): hub titles at cover scale, not card scale.
+            style = daylightSerif(46.sp).copy(fontWeight = FontWeight.Normal, lineHeight = 48.sp),
             color = Color.White,
-            maxLines = 3,
+            maxLines = 4,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.semantics { heading() },
         )
