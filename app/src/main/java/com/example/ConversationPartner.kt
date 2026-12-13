@@ -107,7 +107,13 @@ object ConversationPartner {
      * Builds the single prompt for one KI turn. [history] is what came before; [learnerText] is the new learner turn. At most
      * [HISTORY_TURNS] earlier turns are sent.
      */
-    fun buildPrompt(scenario: ConversationScenario, history: List<PartnerTurn>, learnerText: String, wantCorrection: Boolean): String {
+    fun buildPrompt(
+        scenario: ConversationScenario,
+        history: List<PartnerTurn>,
+        learnerText: String,
+        wantCorrection: Boolean,
+        coachBrief: String? = null,
+    ): String {
         val learner = sanitize(learnerText, MAX_LEARNER_CHARS)
         val past = trimHistory(history).joinToString("\n") {
             (if (it.fromLearner) "LERNENDE: " else "PARTNER: ") + sanitize(it.text, MAX_TURN_CHARS)
@@ -117,10 +123,14 @@ object ConversationPartner {
         } else {
             """- "correction": immer null."""
         }
+        // Memory-aware coach (13 Dec 2026): app-stored data about the learner, placed outside the learner fence. Indented
+        // so trimIndent keeps the block aligned.
+        val coachBlock = coachBrief?.takeIf { it.isNotBlank() }?.lines()?.joinToString("\n            ")?.let { "\n            $it\n" }.orEmpty()
         return """
             Du spielst in einem Sprechtraining für Deutsch (Niveau C1) die Rolle: ${scenario.partnerRoleDe}.
             Situation für die Lernende: ${scenario.taskDe}
             Du bist eine KI. Behaupte nie, ein Mensch zu sein.
+            $coachBlock
 
             Regeln:
             - Antworte als Gesprächspartner auf Deutsch, natürlich und auf C1-Niveau, in höchstens 3 Sätzen (unter 60 Wörtern). Bleibe in der Rolle, bringe eigene Argumente oder Rückfragen ein und führe das Gespräch weiter.

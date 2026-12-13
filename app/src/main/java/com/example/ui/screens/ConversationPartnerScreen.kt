@@ -61,6 +61,12 @@ import com.example.PartnerTurn
 import com.example.ai.AiOrchestrator
 import com.example.ai.AiTask
 import com.example.ai.GeminiApiKeyStore
+import com.example.coach.CoachMemoryStore
+import com.example.coach.CoachPlan
+import com.example.coach.CoachPlanner
+import com.example.coach.CoachSessionLog
+import com.example.data.settings.ErrorJournalStore
+import com.example.data.settings.errorJournalDataStore
 import com.example.audio.rememberGermanSpeechRecognizerController
 import com.example.data.settings.ContentPrefs
 import com.example.data.settings.contentDataStore
@@ -103,12 +109,48 @@ private val orchestratedBackend = PartnerBackend { prompt ->
 fun ConversationPartnerRoute(onBack: () -> Unit, modifier: Modifier = Modifier) {
     val activity = androidx.activity.compose.LocalActivity.current as? ComponentActivity
     val vm: MainViewModel? = activity?.let { viewModel(viewModelStoreOwner = it) }
+    val appContext = LocalContext.current.applicationContext
+    val scope = rememberCoroutineScope()
+    // Memory-aware coach (13 Dec 2026): the plan is built from what the device already stores. Any failure just means no
+    // coach card; the partner works as before.
+    var coachPlan by remember { mutableStateOf<CoachPlan?>(null) }
+    var coachVersion by remember { mutableStateOf(0) }
+    LaunchedEffect(coachVersion) {
+        coachPlan = try {
+            withContext(Dispatchers.IO) {
+                val store = appContext.errorJournalDataStore
+                CoachPlanner.plan(
+                    journal = ErrorJournalStore.load(store),
+                    abilities = vm?.let { runCatching { it.diagnosticController.skillAbilities() }.getOrNull() }.orEmpty(),
+                    logs = CoachMemoryStore.load(store),
+                    profileFields = vm?.contentFields?.value.orEmpty(),
+                    nowEpochSec = System.currentTimeMillis() / 1000,
+                )
+            }
+        } catch (c: CancellationException) {
+            throw c
+        } catch (_: Exception) {
+            null
+        }
+    }
     ConversationPartnerScreen(
         onBack = onBack,
         backend = orchestratedBackend,
         hasKey = { GeminiApiKeyStore.hasApiKey() },
         onJournal = { category, wrong, correct, context -> vm?.journalMistake(category, MistakeSkill.SPEAKING, wrong, correct, context) },
         modifier = modifier,
+        coachPlan = coachPlan,
+        onCoachSessionEnd = { log ->
+            scope.launch(Dispatchers.IO) {
+                runCatching {
+                    val store = appContext.errorJournalDataStore
+                    CoachMemoryStore.append(store, log)
+                    // A focus form used correctly counts toward mastery, like any other correct production.
+                    log.focusHits.forEach { ErrorJournalStore.markCorrect(store, it) }
+                }
+                withContext(Dispatchers.Main) { coachVersion++ }
+            }
+        },
     )
 }
 
@@ -125,6 +167,8 @@ fun ConversationPartnerScreen(
     hasKey: () -> Boolean,
     onJournal: (MistakeCategory, String, String, String) -> Unit,
     modifier: Modifier = Modifier,
+    coachPlan: CoachPlan? = null,
+    onCoachSessionEnd: (CoachSessionLog) -> Unit = {},
 ) {
     val context = LocalContext.current
     val ac = SkillAccent.Sprechen
@@ -138,6 +182,9 @@ fun ConversationPartnerScreen(
     var busy by remember { mutableStateOf(false) }
     var failure by remember { mutableStateOf<PartnerFailure?>(null) }
     var finished by rememberSaveable { mutableStateOf(false) }
+    var coachOn by rememberSaveable { mutableStateOf(true) }
+    // The plan used for this conversation is frozen at its start, so a reload after saving cannot change the brief mid-talk.
+    var sessionPlan by remember { mutableStateOf<CoachPlan?>(null) }
     val sent = remember { mutableStateListOf<Int>() }
     val scroll = rememberScrollState()
 
@@ -186,7 +233,8 @@ fun ConversationPartnerScreen(
             val outcome: Pair<PartnerFailure?, com.example.PartnerReply?> = try {
                 if (!withContext(Dispatchers.IO) { hasKey() }) PartnerFailure.NO_KEY to null
                 else {
-                    val raw = backend.ask(ConversationPartner.buildPrompt(current, history, text, wantCorrection))
+                    val brief = sessionPlan?.let { CoachPlanner.brief(it, current) }
+                    val raw = backend.ask(ConversationPartner.buildPrompt(current, history, text, wantCorrection, brief))
                     val parsed = ConversationPartner.parse(raw, text)
                     if (parsed == null) PartnerFailure.BAD_REPLY to null else null to parsed
                 }
@@ -217,7 +265,14 @@ fun ConversationPartnerScreen(
                 "kipartner", accent = ac, showProgress = false
             )
             when {
-                scenario == null -> ScenarioList(onPick = { scenarioId = it }, onBack = onBack, modifier = Modifier.weight(1f))
+                scenario == null -> ScenarioList(
+                    onPick = { scenarioId = it; sessionPlan = coachPlan?.takeIf { coachOn } },
+                    onBack = onBack,
+                    modifier = Modifier.weight(1f),
+                    coachPlan = coachPlan,
+                    coachOn = coachOn,
+                    onCoachToggle = { coachOn = !coachOn },
+                )
                 finished -> SummaryView(
                     corrections = corrections.filterNotNull(),
                     sent = sent,
@@ -225,7 +280,7 @@ fun ConversationPartnerScreen(
                         onJournal(e.category, e.original, e.corrected, "Gesprächspartner (KI): ${scenario.titleDe}")
                         if (index !in sent) sent += index
                     },
-                    onAgain = { turns.clear(); corrections.clear(); sent.clear(); input = ""; failure = null; finished = false; scenarioId = null },
+                    onAgain = { turns.clear(); corrections.clear(); sent.clear(); input = ""; failure = null; finished = false; scenarioId = null; sessionPlan = null },
                     modifier = Modifier.weight(1f)
                 )
                 else -> {
@@ -274,7 +329,11 @@ fun ConversationPartnerScreen(
                     }
                     Spacer(Modifier.height(8.dp))
                     Text(
-                        "Alles, was du sendest, geht an Gemini (dein Key). Das Gespräch wird nicht gespeichert.",
+                        if (sessionPlan != null) {
+                            "Alles, was du sendest, geht an Gemini (dein Key), dazu die Coach-Notizen aus deinem Fehler-Journal. Gespeichert wird nur eine Kurzbilanz auf dem Gerät."
+                        } else {
+                            "Alles, was du sendest, geht an Gemini (dein Key). Das Gespräch wird nicht gespeichert."
+                        },
                         style = partnerBody.copy(fontSize = 12.sp), color = Color.White.copy(alpha = 0.55f), modifier = Modifier.testTag("kipartner_privacy")
                     )
                     Row(
@@ -309,7 +368,15 @@ fun ConversationPartnerScreen(
                     }
                     Spacer(Modifier.height(8.dp))
                     ImmersiveButton(
-                        "Beenden und Zusammenfassung", { if (speech.isListening) speech.stopListening(); finished = true }, "kipartner_finish",
+                        "Beenden und Zusammenfassung",
+                        {
+                            if (speech.isListening) speech.stopListening()
+                            sessionPlan?.let { plan ->
+                                onCoachSessionEnd(CoachPlanner.log(plan, scenario, turns.toList(), corrections.toList(), System.currentTimeMillis() / 1000))
+                            }
+                            finished = true
+                        },
+                        "kipartner_finish",
                         primary = false, accent = ac, enabled = !busy && ConversationPartner.learnerTurnCount(turns) > 0
                     )
                 }
@@ -319,7 +386,14 @@ fun ConversationPartnerScreen(
 }
 
 @Composable
-private fun ScenarioList(onPick: (String) -> Unit, onBack: () -> Unit, modifier: Modifier = Modifier) {
+private fun ScenarioList(
+    onPick: (String) -> Unit,
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier,
+    coachPlan: CoachPlan? = null,
+    coachOn: Boolean = true,
+    onCoachToggle: () -> Unit = {},
+) {
     Column(modifier.verticalScroll(rememberScrollState()).padding(top = 14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text("Übe ein Gespräch mit einer KI.", style = daylightSerif(28.sp), color = Color.White)
         // 11 Dec 2026: one short, honest line instead of a paragraph; the KI label, key need and "nicht geprüft" stay.
@@ -329,6 +403,7 @@ private fun ScenarioList(onPick: (String) -> Unit, onBack: () -> Unit, modifier:
             style = partnerBody.copy(fontSize = 14.sp), color = Color.White.copy(alpha = 0.62f), modifier = Modifier.testTag("kipartner_note")
         )
         Spacer(Modifier.height(6.dp))
+        if (coachPlan != null) CoachCard(coachPlan, coachOn, onCoachToggle, onPick)
         ConversationPartner.scenarios.forEach { s -> ScenarioCard(s, onPick) }
         ImmersiveButton("Zurück", onBack, "kipartner_back", primary = false, accent = SkillAccent.Sprechen)
     }
@@ -395,5 +470,47 @@ private fun SummaryView(
             }
         }
         ImmersiveButton("Neues Gespräch", onAgain, "kipartner_again", accent = SkillAccent.Sprechen)
+    }
+}
+
+/**
+ * "Coach erinnert sich (KI)" (13 Dec 2026): what the coach remembers and today's suggestion. Every line comes from stored data
+ * (journal, skill estimates, earlier coach sessions); the switch turns the memory off for the next conversation.
+ */
+@Composable
+private fun CoachCard(plan: CoachPlan, coachOn: Boolean, onToggle: () -> Unit, onPick: (String) -> Unit) {
+    val suggestion = remember(plan) { CoachPlanner.recommend(ConversationPartner.scenarios, plan) }
+    Column(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Immersive.Surface1).padding(16.dp).testTag("kipartner_coach"),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Text("COACH ERINNERT SICH · KI", style = DaylightLabel, color = AccentText, modifier = Modifier.testTag("kipartner_coach_label"))
+        if (coachOn) {
+            plan.memoryLinesDe.forEachIndexed { i, line ->
+                Text(line, style = partnerBody.copy(fontSize = 14.sp), color = Color.White.copy(alpha = 0.85f), modifier = Modifier.testTag("kipartner_coach_line_$i"))
+            }
+            suggestion?.let { s ->
+                val register = CoachPlanner.registerFor(s, plan)
+                Text(
+                    "Vorschlag: ${s.titleDe} · ${register.labelDe} · ${CoachPlanner.topicOf(s).labelDe}",
+                    style = daylightSerif(18.sp), color = Color.White, modifier = Modifier.testTag("kipartner_coach_suggestion")
+                )
+                ImmersiveButton("Mit Coach starten", { onPick(s.id) }, "kipartner_coach_start", accent = SkillAccent.Sprechen)
+            }
+        } else {
+            Text(
+                "Coach-Gedächtnis ist aus. Die KI bekommt nichts aus deinem Fehler-Journal und nichts wird gespeichert.",
+                style = partnerBody.copy(fontSize = 14.sp), color = Color.White.copy(alpha = 0.75f)
+            )
+        }
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(role = androidx.compose.ui.semantics.Role.Switch) { onToggle() }.testTag("kipartner_coach_toggle"),
+            verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
+        ) {
+            Text(
+                if (coachOn) "Coach-Gedächtnis: an" else "Coach-Gedächtnis: aus",
+                style = partnerBody.copy(fontSize = 14.sp), color = Color.White.copy(alpha = 0.85f)
+            )
+        }
     }
 }
