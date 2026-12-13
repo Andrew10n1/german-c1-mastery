@@ -141,7 +141,9 @@ def walk_tabs(prefix):
 # 7 Dec 2026 (UX audit slice A5): 'Wiederholung' and 'Vokabelkarten' opened the same route, so Studio now has
 # ONE tile 'Vokabelkarten' (detail: "N Karten fällig · M gesammelt") and the new tile 'Nachsprechen'
 # (opens the real-voice shadowing round). 'Aussprache' now reads "Wörter anhören, IPA lesen".
-TILES = ['Fortschritt', 'Aussprache', 'Nachsprechen', 'Alltagsdeutsch', 'Hörbuch', 'Originaltexte', 'Schreibaufgaben', 'Lehrwerk', 'Vokabelkarten', 'Podcasts']
+TILES = ['Fortschritt', 'Aussprache', 'Nachsprechen', 'Alltagsdeutsch', 'Hörbuch', 'Originaltexte', 'Schreibaufgaben', 'Lehrwerk', 'Vokabelkarten']
+# 13 Dec 2026: Podcasts is now an Entdecken tab, not a Studio tile; searching for the old tile burned ~6 min of the 35-min budget
+# (smoke timed out with no verdict). The playback leg (walk_podcasts) is NOT walked until it is re-pointed at Entdecken.
 def open_studio():
     xml = dump('tmp_dock')
     return tap(xml, ['Studio'], exact=True, ymin=1800)
@@ -456,6 +458,7 @@ def walk_podcasts(prefix):
     sh('adb shell input keyevent 4', 20); time.sleep(3)
 
 def walk_exams(prefix):
+    notes.append('%s: Podcasts playback leg NOT walked (tile moved to Entdecken)' % prefix)
     for tile in TILES:
         if not open_tile(prefix, tile):
             notes.append('%s: Studio tile %s not found' % (prefix, tile)); continue

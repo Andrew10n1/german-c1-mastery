@@ -49,7 +49,12 @@ fun TappableGermanText(
      * Known-word mode: UTF-16 (start, endExclusive) ranges of words the learner does not know yet. Drawn as underline plus a
      * faint tint (never colour alone). Additive like [highlightedWords]; tap behaviour is unchanged.
      */
-    unknownRanges: List<Pair<Int, Int>> = emptyList()
+    unknownRanges: List<Pair<Int, Int>> = emptyList(),
+    /**
+     * Editorial initial (12 Dec 2026): when set, the first letter (see [com.example.ui.ds.dropCapIndex]) gets this
+     * span, e.g. a raised serif initial in the room ink. Character offsets are unchanged, so taps still map to words.
+     */
+    initialStyle: SpanStyle? = null
 ) {
     // Tap = single word; long-press = auto-extended collocation (governing
     // phrase around the tapped token, per GermanWordTapTargets.phraseAround).
@@ -59,9 +64,13 @@ fun TappableGermanText(
     // callback must always read the latest lambda (P2-17).
     val currentOnWordTapped by rememberUpdatedState(onWordTapped)
     var layoutResult by remember { mutableStateOf<TextLayoutResult?>(null) }
-    val body = remember(text, highlightedWords, highlightAccent, unknownRanges) {
-        if (highlightedWords.isEmpty() && unknownRanges.isEmpty()) AnnotatedString(text) else buildAnnotatedString {
+    val body = remember(text, highlightedWords, highlightAccent, unknownRanges, initialStyle) {
+        if (highlightedWords.isEmpty() && unknownRanges.isEmpty() && initialStyle == null) AnnotatedString(text) else buildAnnotatedString {
             append(text)
+            if (initialStyle != null) {
+                val at = com.example.ui.ds.dropCapIndex(text)
+                if (at >= 0) addStyle(initialStyle, at, at + 1)
+            }
             unknownRanges.forEach { (s, e) ->
                 if (s in 0 until e && e <= text.length) addStyle(
                     SpanStyle(

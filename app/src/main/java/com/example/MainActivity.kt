@@ -1589,9 +1589,26 @@ fun GermanC1AppRoot(
                                 topMistakeThemes = topThemes,
                                 nextWeekFocus = focus,
                             )
+                            // Weekly recap (12 Dec 2026): measured ability, fast speech, phrases, recurring mistakes.
+                            val recap by produceState<com.example.domain.weeklyletter.WeeklyRecapComposer.Recap?>(null, weekStartMillis / 86_400_000L) {
+                                value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                                    runCatching {
+                                        val (observations, ledger) = viewModel.diagnosticController.weeklyRecapInputs()
+                                        com.example.domain.weeklyletter.WeeklyRecapComposer.compose(
+                                            observations = observations,
+                                            fastSpeech = com.example.FastSpeechLog.load(context),
+                                            phrases = com.example.AlltagUseReader.load(context),
+                                            mistakes = ledger,
+                                            weekStartMs = weekStartMillis,
+                                            nowMs = System.currentTimeMillis(),
+                                        )
+                                    }.getOrNull()
+                                }
+                            }
                             com.example.ui.screens.WochenBriefScreen(
                                 letter = com.example.domain.weeklyletter.WeeklyLetterComposer.compose(letterContext),
                                 onBack = { popOrGoHome() },
+                                recap = recap,
                             )
                         }
                     }
@@ -1757,6 +1774,17 @@ fun GermanC1AppRoot(
                     }
 
                     composable(ROUTE_DEBRIEF) {
+                        val sessionRoute = navController.previousBackStackEntry?.destination?.route
+                        val closeDebrief: () -> Unit = {
+                            if (sessionRoute == ROUTE_SESSION) {
+                                // A completed in-flow session returns to its caller, not to
+                                // a second completion screen. Debriefs opened from Coach
+                                // or elsewhere still return one destination.
+                                viewModel.advanceStintCycle()
+                                if (!navController.popBackStack(ROUTE_SESSION, inclusive = true)) popOrGoHome()
+                            } else popOrGoHome()
+                        }
+                        androidx.activity.compose.BackHandler(onBack = closeDebrief)
                         val adaptation = viewModel.postSessionAdaptation.collectAsStateWithLifecycle().value
                         val restoredDebrief = viewModel.lastCoachDebrief.collectAsStateWithLifecycle().value
                         val debrief = adaptation?.coachDebrief ?: restoredDebrief
@@ -1767,14 +1795,14 @@ fun GermanC1AppRoot(
                                 onAccept = { viewModel.recordCoachPlanResponse(true, emptyList(), null) },
                                 onAdjust = { changes -> viewModel.recordCoachPlanResponse(false, changes, null) },
                                 onDisagree = { text -> viewModel.recordCoachPlanResponse(false, emptyList(), text) },
-                                onClose = { popOrGoHome() },
+                                onClose = closeDebrief,
                                 adjustmentSummaryDe = adaptation?.coachAdjustmentSummaryDe,
                                 savedResponse = savedResponse,
                                 stepsDone = adaptation?.completedSectorsCount
                             )
                         } else {
                             // No debrief evidence yet: return home honestly.
-                            LaunchedEffect(Unit) { popOrGoHome() }
+                            LaunchedEffect(Unit) { closeDebrief() }
                         }
                     }
 

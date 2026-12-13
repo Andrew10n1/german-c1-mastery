@@ -6,6 +6,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -569,7 +570,10 @@ private fun PodcastDetail(
             Column {
                 SbeKicker(show?.title ?: entry.publisher)
                 Spacer(Modifier.height(6.dp))
-                SbeTitle(text = entry.title, size = 32.sp, maxLines = 4)
+                // Editorial standard (12 Dec 2026): the episode title at cover scale with the Hören ink rule under it.
+                SbeTitle(text = entry.title, size = 40.sp, maxLines = 4)
+                Spacer(Modifier.height(10.dp))
+                Box(Modifier.width(56.dp).height(2.dp).background(com.example.ui.ds.SonareRooms.Hoeren.ink))
                 val meta = podcastMetaLine(entry)
                 if (meta.isNotEmpty()) {
                     Spacer(Modifier.height(8.dp))

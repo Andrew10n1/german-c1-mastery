@@ -52,3 +52,38 @@ fun MainViewModel.journalCorrectForm(correctForm: String) {
         runCatching { ErrorJournalStore.markCorrectForm(store, correctForm) }
     }
 }
+
+/**
+ * A finished Gesprächspartner (KI) conversation as SPEAKING evidence (12 Dec 2026). Only sessions with enough KI-checked
+ * turns carry a score; the evaluator name marks it as model-graded ("gemini"), so SkillAbilityEstimator weights it as an
+ * AI rubric (reliability 0.6) and the confidence stays moderate. Spontaneous conversation is the speaking the owner most
+ * wants measured, so it counts as SPEAKING, not WRITING, even when a turn was typed.
+ */
+fun MainViewModel.recordPartnerSession(result: com.example.PartnerSessionResult) {
+    val score = result.scorePercent ?: return
+    launchGuarded {
+        runCatching {
+            diagnosticController.recordLearningObservation(
+                observationId = "partner-" + java.util.UUID.randomUUID(),
+                taskType = "CONVERSATION_PARTNER",
+                itemVersion = result.scenarioId,
+                pillar = null,
+                scorePercent = score,
+                dimensionsJson = org.json.JSONObject()
+                    .put("errorFreeTurns", result.errorFreeTurns)
+                    .put("naturalTurns", result.naturalTurns)
+                    .put("checkedTurns", result.checkedTurns)
+                    .toString(),
+                rawEvidenceJson = org.json.JSONObject()
+                    .put("learnerTurns", result.learnerTurns)
+                    .put("corrections", result.corrections.size)
+                    .toString(),
+                evaluatorVersion = "gemini-" + com.example.ConversationPartner.PROMPT_ID,
+                confidence = 0.5f,
+                isValid = true,
+                promptId = result.scenarioId,
+                skillDomain = com.example.domain.model.C1SkillDomain.SPEAKING
+            )
+        }
+    }
+}

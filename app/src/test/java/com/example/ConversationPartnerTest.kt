@@ -15,7 +15,7 @@ class ConversationPartnerTest {
 
     @Test
     fun scenariosAreFixedAndNeutral() {
-        assertEquals(6, ConversationPartner.scenarios.size)
+        assertEquals(13, ConversationPartner.scenarios.size)
         assertEquals(ConversationPartner.scenarios.size, ConversationPartner.scenarios.map { it.id }.toSet().size)
         assertTrue(ConversationPartner.scenarios.all { it.taskDe.startsWith("Du ") || it.taskDe.startsWith("Ein ") })
     }
@@ -129,5 +129,75 @@ class ConversationPartnerTest {
         assertEquals(PartnerFailure.LIMIT, ConversationPartner.classify(IOException("AI unavailable", IOException("Gemini HTTP 429 quota"))))
         assertEquals(PartnerFailure.OFFLINE, ConversationPartner.classify(IOException("AI unavailable", UnknownHostException("x"))))
         assertEquals(PartnerFailure.UNAVAILABLE, ConversationPartner.classify(IOException("boom")))
+    }
+
+    // ---- 12 Dec 2026: everyday scenarios, natural version, session result ----
+
+    @Test
+    fun everydayScenariosComeFirstAndAreCasual() {
+        val groups = ConversationPartner.scenarios.map { it.group }
+        assertEquals(ScenarioGroup.ARBEIT, groups.first())
+        assertTrue(ConversationPartner.scenarios.filter { it.group == ScenarioGroup.FUSSBALL }.size >= 2)
+        assertTrue(ConversationPartner.scenarios.filter { it.group == ScenarioGroup.ARBEIT }.all { it.casual })
+        val casualPrompt = ConversationPartner.buildPrompt(ConversationPartner.scenario("feierabend")!!, emptyList(), "Na, wie war's?", true)
+        assertTrue(casualPrompt.contains("Umgangssprache"))
+        assertTrue(casualPrompt.contains("\"natural\""))
+        val formalPrompt = ConversationPartner.buildPrompt(ConversationPartner.scenario("wohnung")!!, emptyList(), "Guten Tag", true)
+        assertFalse(formalPrompt.contains("Umgangssprache"))
+    }
+
+    @Test
+    fun naturalVersionIsKeptApartFromErrors() {
+        val learner = "Ich habe gemacht eine gute Arbeit heute."
+        val raw = """{"reply":"Echt? Erzähl mal.","correction":{"corrected":"Ich habe heute eine gute Arbeit gemacht.","changes":[{"original":"habe gemacht eine gute Arbeit heute","corrected":"habe heute eine gute Arbeit gemacht","category":"WORD_ORDER"}],"natural":"Heute lief's richtig gut bei mir.","why":"Niemand sagt 'eine gute Arbeit machen' über den eigenen Tag; man sagt, dass es gut lief."}}"""
+        val c = ConversationPartner.parse(raw, learner)!!.correction!!
+        assertEquals(1, c.changes.size)
+        assertEquals("Heute lief's richtig gut bei mir.", c.natural)
+        assertNotNull(c.whyDe)
+    }
+
+    @Test
+    fun naturalOnlyCorrectionSurvivesWithoutChanges() {
+        val learner = "Ich bin sehr müde von der Arbeit."
+        val raw = """{"reply":"Kann ich verstehen.","correction":{"corrected":"Ich bin sehr müde von der Arbeit.","changes":[],"natural":"Ich bin total platt.","why":"Im Alltag sagt man eher 'platt' oder 'fertig'."}}"""
+        val c = ConversationPartner.parse(raw, learner)!!.correction!!
+        assertTrue(c.changes.isEmpty())
+        assertEquals(learner, c.correctedText)
+        assertEquals("Ich bin total platt.", c.natural)
+    }
+
+    @Test
+    fun naturalEqualToLearnerOrCorrectedIsDropped() {
+        val learner = "Ich bin müde."
+        val same = """{"reply":"Okay.","correction":{"corrected":"Ich bin müde.","changes":[],"natural":"ich bin müde","why":"x x x x"}}"""
+        assertNull(ConversationPartner.parse(same, learner)!!.correction)
+        val withWhyOnly = """{"reply":"Okay.","correction":{"corrected":"","changes":[],"natural":null,"why":"Weil."}}"""
+        assertNull(ConversationPartner.parse(withWhyOnly, learner)!!.correction)
+    }
+
+    @Test
+    fun sessionScoreNeedsThreeCheckedTurnsAndWeighsErrorsAndNaturalness() {
+        val clean = true to null
+        val unnatural = true to PartnerCorrection("a", "a", emptyList(), "b", null)
+        val wrong = true to PartnerCorrection("x y", "x z", listOf(PartnerChange("y", "z", MistakeCategory.GRAMMAR)), null, null)
+        val unchecked = false to null
+        assertNull(ConversationPartner.sessionResult("s", listOf(clean, clean, unchecked)).scorePercent)
+        val r = ConversationPartner.sessionResult("s", listOf(clean, unnatural, wrong, unchecked))
+        assertEquals(4, r.learnerTurns)
+        assertEquals(3, r.checkedTurns)
+        assertEquals(2, r.errorFreeTurns)
+        assertEquals(2, r.naturalTurns)
+        // (2 * 0.6 + 2 * 0.4) / 3 = 0.667
+        assertEquals(67, r.scorePercent)
+        assertEquals(100, ConversationPartner.sessionResult("s", listOf(clean, clean, clean)).scorePercent)
+    }
+
+    @Test
+    fun summaryListsNaturalSuggestionsOnce() {
+        val a = PartnerCorrection("Ich bin müde.", "Ich bin müde.", emptyList(), "Ich bin platt.", "Alltag")
+        val b = PartnerCorrection("Ich bin so müde.", "Ich bin so müde.", emptyList(), "ich bin platt", null)
+        val s = ConversationPartner.summarize(listOf(a, b))
+        assertEquals(1, s.natural.size)
+        assertTrue(s.errors.isEmpty())
     }
 }
