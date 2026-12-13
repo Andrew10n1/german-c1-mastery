@@ -205,6 +205,8 @@ fun PodcastsScreen(
     BackHandler(enabled = selected != null || videoFeed != null || ytChannel != null || liveFeed != null) { backFromDetail() }
 
     Box(modifier.fillMaxSize().background(SbeColors.Canvas).testTag("podcasts")) {
+        // Hören colour world (owner decision 12 Dec 2026): deep harbour blue behind the shows and the player.
+        com.example.ui.ds.SonareRoomStage(com.example.ui.ds.SonareRooms.Hoeren, Modifier.matchParentSize())
         Column(Modifier.fillMaxSize().statusBarsPadding()) {
             PodcastsTopBar(
                 kicker = if (videoOnly || videoFeed != null || ytChannel != null) "Video" else "Podcasts",
@@ -403,7 +405,13 @@ private fun PodcastList(
         ) {
             item(key = "intro") {
                 Column(Modifier.fillMaxWidth().testTag("podcasts_intro")) {
-                    SbeTitle(text = if (catalogue == null) "Video-Mediathek" else "Echtes Deutsch im Gespräch", size = 34.sp, maxLines = 3)
+                    // Hören world masthead: glowing harbour line art over the deep blue (12 Dec 2026).
+                    com.example.ui.ds.SonareHarbourLineArt(
+                        world = com.example.ui.ds.SonareRooms.Hoeren,
+                        modifier = Modifier.fillMaxWidth().height(170.dp)
+                    )
+                    Spacer(Modifier.height(14.dp))
+                    SbeTitle(text = if (catalogue == null) "Video-Mediathek" else "Echtes Deutsch im Gespräch", size = 40.sp, maxLines = 3)
                     Spacer(Modifier.height(10.dp))
                     PodBody(
                         if (catalogue == null) "Sendungen und Kanäle aus dem deutschsprachigen Raum."
