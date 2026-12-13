@@ -19,6 +19,12 @@ enum class Feature(val key: String, val title: String, val description: String, 
         description = "Studio-Kachel „Prüfung“ und Prüfungstraining in Fortschritt (seit 7. Dez. ausgeblendet).",
         defaultOn = false
     ),
+    SCHNELL_HOEREN(
+        key = "schnell_hoeren",
+        title = "Schnell-Hören",
+        description = "Entdecken > Podcasts: schnelle Stellen echter Talk-Podcasts, nach gemessenem Tempo sortiert, als Diktat (Whisper-Transkript, modellgeschätzt).",
+        defaultOn = false
+    ),
 }
 
 /**

@@ -393,7 +393,11 @@ fun ExploreScreen(
                     )
                     onOpenCatalogue?.let { open ->
                         val shelves = when (selectedTab) {
-                            ExploreTab.PODCASTS -> listOf("Podcast-Mediathek" to com.example.ROUTE_PODCASTS, "Hörbuch" to com.example.ROUTE_HOERBUCH)
+                            ExploreTab.PODCASTS -> buildList {
+                                add("Podcast-Mediathek" to com.example.ROUTE_PODCASTS)
+                                add("Hörbuch" to com.example.ROUTE_HOERBUCH)
+                                if (com.example.FeatureFlags.isEnabled(com.example.Feature.SCHNELL_HOEREN)) add("Schnell-Hören" to com.example.ROUTE_SCHNELL_HOEREN)
+                            }
                             ExploreTab.VIDEOS -> listOf("Video-Mediathek" to com.example.ROUTE_VIDEO_CATALOGUE)
                             ExploreTab.ARTIKEL -> listOf("Lesesaal" to com.example.ROUTE_LESESAAL, "Originaltexte" to com.example.ROUTE_LESETEXTE, "Meine Quellen" to com.example.ROUTE_MEINE_QUELLEN)
                             ExploreTab.MAGAZIN -> emptyList()

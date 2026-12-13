@@ -1211,6 +1211,26 @@ fun GermanC1AppRoot(
                         )
                     }
 
+                    composable(ROUTE_SCHNELL_HOEREN) {
+                        // Behind Feature.SCHNELL_HOEREN: a stray navigate() must not reach it while it is off.
+                        if (!com.example.FeatureFlags.isEnabled(com.example.Feature.SCHNELL_HOEREN)) {
+                            androidx.compose.runtime.LaunchedEffect(Unit) { popOrGoHome() }
+                            return@composable
+                        }
+                        com.example.ui.screens.SchnellHoerenScreen(
+                            onBack = { popOrGoHome() },
+                            onMiss = { wrong, correct ->
+                                viewModel.journalMistake(
+                                    com.example.domain.errorjournal.MistakeCategory.SPELLING,
+                                    com.example.domain.errorjournal.MistakeSkill.LISTENING,
+                                    wrong,
+                                    correct,
+                                    "Schnell-Hören",
+                                )
+                            }
+                        )
+                    }
+
                     composable(ROUTE_HOERBUCH) {
                         LaunchedEffect(Unit) { com.example.ui.screens.stampHoerbuchOpened(appContext) }
                         val wordLookupState by viewModel.wordLookupState.collectAsStateWithLifecycle()

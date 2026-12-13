@@ -44,6 +44,8 @@ internal fun FastSpeechDiktatSection(
     cues: List<PublishedTranscriptCue>,
     seedKey: String,
     modifier: Modifier = Modifier,
+    /** Provenance line under the title; null keeps the publisher-transcript wording. */
+    noteDe: String? = null,
     onMiss: (wrong: String, correct: String) -> Unit = { _, _ -> }
 ) {
     val lines = remember(cues) { FastSpeechDictation.lines(cues) }
@@ -72,8 +74,8 @@ internal fun FastSpeechDiktatSection(
     Column(modifier.fillMaxWidth().testTag("fast_diktat"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text("Schnell-Diktat", style = MaterialTheme.typography.titleMedium)
         Text(
-            "Die schnellsten Stellen dieser Folge, mit der Originalstimme. Hör zu, tipp, was gesagt wurde. " +
-                "Text: Transkript des Anbieters.",
+            noteDe ?: ("Die schnellsten Stellen dieser Folge, mit der Originalstimme. Hör zu, tipp, was gesagt wurde. " +
+                "Text: Transkript des Anbieters."),
             style = MaterialTheme.typography.bodySmall,
             modifier = Modifier.testTag("fast_diktat_note")
         )
