@@ -28,6 +28,8 @@ import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.Email
 import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.Forum
+import androidx.compose.material.icons.rounded.Balance
+import androidx.compose.material.icons.rounded.Summarize
 import androidx.compose.material.icons.rounded.RadioButtonUnchecked
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -171,8 +173,8 @@ fun SchreibenAufgabenScreen(
                             Triple("FORUMSBEITRAG", "Forumsbeitrag", Icons.Rounded.Forum),
                             Triple("LESERBRIEF", "Leserbrief", Icons.Rounded.Email),
                             // 12 Dec 2026: real source and model texts (Wikipedia, with revision and licence).
-                            Triple("EROERTERUNG", "Erörterung", Icons.Rounded.Forum),
-                            Triple("ZUSAMMENFASSUNG", "Zusammenfassung", Icons.Rounded.Edit),
+                            Triple("EROERTERUNG", "Erörterung", Icons.Rounded.Balance),
+                            Triple("ZUSAMMENFASSUNG", "Zusammenfassung", Icons.Rounded.Summarize),
                             Triple("UEBUNG_BRIEF_FREI", "Freier Brief", Icons.Rounded.Edit),
                             Triple("", "Zufällig", Icons.Rounded.CheckCircle)
                         ).forEach { (k, label, icon) ->
