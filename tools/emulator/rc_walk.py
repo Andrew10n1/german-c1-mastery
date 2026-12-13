@@ -143,7 +143,8 @@ def walk_tabs(prefix):
 # (opens the real-voice shadowing round). 'Aussprache' now reads "Wörter anhören, IPA lesen".
 TILES = ['Fortschritt', 'Aussprache', 'Nachsprechen', 'Alltagsdeutsch', 'Hörbuch', 'Originaltexte', 'Schreibaufgaben', 'Lehrwerk', 'Vokabelkarten']
 # 13 Dec 2026: Podcasts is now an Entdecken tab, not a Studio tile; searching for the old tile burned ~6 min of the 35-min budget
-# (smoke timed out with no verdict). The playback leg (walk_podcasts) is NOT walked until it is re-pointed at Entdecken.
+# (smoke timed out with no verdict). 13 Dec 2026: re-pointed: walk_podcasts_via_entdecken opens Entdecken > Podcasts tab >
+# "Podcast-Mediathek" and runs the same walk_podcasts. Missing tab or link is a NOTE, never a long search.
 def open_studio():
     xml = dump('tmp_dock')
     return tap(xml, ['Studio'], exact=True, ymin=1800)
@@ -458,7 +459,6 @@ def walk_podcasts(prefix):
     sh('adb shell input keyevent 4', 20); time.sleep(3)
 
 def walk_exams(prefix):
-    notes.append('%s: Podcasts playback leg NOT walked (tile moved to Entdecken)' % prefix)
     for tile in TILES:
         if not open_tile(prefix, tile):
             notes.append('%s: Studio tile %s not found' % (prefix, tile)); continue
@@ -674,7 +674,28 @@ reached = pass_onboarding()
 # 3. tabs, exam types
 walk_tabs('rc_a')
 walk_session_start('rc_a')
+def walk_podcasts_via_entdecken(prefix):
+    # Podcasts is an Entdecken tab; its "Podcast-Mediathek" shelf link opens the old PodcastsScreen.
+    xml = dump(prefix + '_pod_dock')
+    if not tap(xml, ['Entdecken'], exact=True, ymin=1800):
+        notes.append(prefix + ': Entdecken tab not found: Podcasts playback leg NOT walked'); return
+    time.sleep(8)
+    xml = dump(prefix + '_pod_entdecken')
+    if not tap(xml, ['Podcasts'], exact=True, ymin=300):
+        notes.append(prefix + ': Entdecken "Podcasts" tab not found: playback leg NOT walked'); back_to_dock(); return
+    time.sleep(4)
+    xml = dump(prefix + '_pod_tab')
+    if not tap(xml, ['Podcast-Mediathek'], exact=False, ymin=300):
+        sh('adb shell input swipe 540 1700 540 900 400', 20); time.sleep(2)
+        xml = dump(prefix + '_pod_tab_s')
+        if not tap(xml, ['Podcast-Mediathek'], exact=False, ymin=300):
+            notes.append(prefix + ': "Podcast-Mediathek" link not found: playback leg NOT walked'); back_to_dock(); return
+    time.sleep(5)
+    walk_podcasts(prefix)
+    back_to_dock()
+
 walk_resource_open('rc_a')
+walk_podcasts_via_entdecken('rc_a')
 walk_exams('rc_a')
 # 4. rotate on each tab
 sh('adb shell settings put system accelerometer_rotation 0', 20)
