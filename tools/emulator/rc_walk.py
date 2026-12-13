@@ -475,6 +475,16 @@ def walk_exams(prefix):
             xml_a = dump('%s_alltag' % prefix)
             if not any(('Einfach gesagt' in l) or ('Wird geladen' in l) for l in labels(xml_a)):
                 fails.append('%s alltag: drill shows neither a pack entry nor the loading state' % prefix)
+            # 13 Dec 2026: Lebenstage opens from the Alltagsdeutsch link (first pass only, walk time budget).
+            if prefix == 'rc_a':
+                if tap(xml_a, ['Ganzen Tag erleben'], exact=False, ymin=300):
+                    time.sleep(4)
+                    xml_l = dump('%s_lebenstage' % prefix)
+                    if not any(('Schichttag' in l) or ('Werk. Platz.' in l) or ('Wird geladen' in l) for l in labels(xml_l)):
+                        fails.append('%s lebenstage: day list shows neither a day nor the loading state' % prefix)
+                    check('%s lebenstage' % prefix)
+                else:
+                    notes.append('%s: Alltagsdeutsch link to Lebenstage not found' % prefix)
         if tile == 'Hörbuch':
             walk_hoerbuch(prefix)
         if tile == 'Originaltexte':
