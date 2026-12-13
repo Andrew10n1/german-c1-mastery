@@ -56,4 +56,44 @@ class WochenBriefScreenTest {
         compose.onNodeWithText("KW 49 · Von deinem KI-Coach geschrieben.").assertExists()
         compose.onNodeWithText("KW 49 · Lokal erstellt, ohne KI.").assertDoesNotExist()
     }
+
+    @Test
+    fun recapShowsEarnedMilestonesAndHonestMark() {
+        val day = 86_400_000L
+        val now = 1_000L * day
+        val weekStart = now - 6 * day
+        val recap = com.example.domain.weeklyletter.WeeklyRecapComposer.compose(
+            observations = listOf(
+                com.example.domain.engine.SkillAbilityEstimator.Observation(
+                    com.example.domain.model.C1SkillDomain.SPEAKING, 64, 1f, weekStart + day, "QUIZ", "rule-v1"
+                )
+            ),
+            fastSpeech = (1..5).map { com.example.domain.weeklyletter.WeeklyRecapComposer.FastSpeechAttempt(weekStart + it * day, 1.0f, 5, 5) },
+            phrases = listOf(com.example.domain.weeklyletter.WeeklyRecapComposer.PhraseUse(3, weekStart / day + 1)),
+            mistakes = emptyList(),
+            weekStartMs = weekStart,
+            nowMs = now,
+        )
+        compose.setContent {
+            GermanC1Theme {
+                WochenBriefScreen(letter = letter, onBack = {}, recap = recap)
+            }
+        }
+        compose.onNodeWithText("2 Fortschritte belegt.").assertExists()
+        compose.onNodeWithText("Schnelle Sprache: 5 Sätze").assertExists()
+        compose.onNodeWithText("Erste Wendung sitzt").assertExists()
+        compose.onNodeWithText("Keine Prüfungsnote und kein C1-Nachweis.", substring = true).assertExists()
+        compose.onNodeWithText("Hallo Andrew,", substring = true).assertExists()
+    }
+
+    @Test
+    fun emptyRecapSaysNothingWasMeasured() {
+        val recap = com.example.domain.weeklyletter.WeeklyRecapComposer.compose(emptyList(), emptyList(), emptyList(), emptyList(), 0L, 1L)
+        compose.setContent {
+            GermanC1Theme {
+                WochenBriefScreen(letter = letter, onBack = {}, recap = recap)
+            }
+        }
+        compose.onNodeWithText("Diese Woche gibt es noch keine Messung.", substring = true).assertExists()
+    }
 }
