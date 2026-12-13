@@ -9,6 +9,9 @@ log = open(OUT + '/rc_log.txt', 'a')
 fails, notes, passes = [], [], []
 def L(s):
     log.write(s + '\n'); log.flush()
+    # 12 Dec 2026: mirror to stdout with a clock so a walk that hits the job timeout (no verdict file,
+    # artifacts unreadable from cloud sessions) still shows in the job log where the time went.
+    print('[rc %s] %s' % (time.strftime('%H:%M:%S'), s[:300]), flush=True)
 def sh(cmd, timeout=40):
     try:
         return subprocess.run(cmd, shell=True, timeout=timeout, capture_output=True, text=True)
@@ -17,7 +20,19 @@ def sh(cmd, timeout=40):
 def shot(name):
     sh('adb exec-out screencap -p > %s/%s.png' % (OUT, name), 40)
 def dump(name):
-    sh('adb shell uiautomator dump /sdcard/t.xml', 40)
+    # 12 Dec 2026: remove the previous dump first, so a failed dump ("could not get idle state" while an animation
+    # runs) can never be read as the PREVIOUS screen; retry twice before giving up. Slow or failed dumps are logged.
+    t0 = time.time()
+    out = 'no result'
+    for attempt in range(3):
+        sh('adb shell rm -f /sdcard/t.xml', 20)
+        r = sh('adb shell uiautomator dump /sdcard/t.xml', 40)
+        out = ((r.stdout or '') + (r.stderr or '')).strip() if r else 'no result'
+        if 'dumped' in out:
+            break
+        time.sleep(2)
+    if time.time() - t0 > 8 or 'dumped' not in out:
+        L('dump %s: %.1fs %s' % (name, time.time() - t0, out[:120]))
     sh('adb pull /sdcard/t.xml %s/%s.xml' % (OUT, name), 20)
     try:
         return open('%s/%s.xml' % (OUT, name), encoding='utf-8').read()
@@ -126,7 +141,7 @@ def walk_tabs(prefix):
 # 7 Dec 2026 (UX audit slice A5): 'Wiederholung' and 'Vokabelkarten' opened the same route, so Studio now has
 # ONE tile 'Vokabelkarten' (detail: "N Karten fällig · M gesammelt") and the new tile 'Nachsprechen'
 # (opens the real-voice shadowing round). 'Aussprache' now reads "Wörter anhören, IPA lesen".
-TILES = ['Fortschritt', 'Aussprache', 'Nachsprechen', 'Hörbuch', 'Originaltexte', 'Schreibaufgaben', 'Lehrwerk', 'Vokabelkarten', 'Podcasts']
+TILES = ['Fortschritt', 'Aussprache', 'Nachsprechen', 'Alltagsdeutsch', 'Hörbuch', 'Originaltexte', 'Schreibaufgaben', 'Lehrwerk', 'Vokabelkarten', 'Podcasts']
 def open_studio():
     xml = dump('tmp_dock')
     return tap(xml, ['Studio'], exact=True, ymin=1800)
@@ -146,6 +161,8 @@ TILE_NEEDLES = {
     'Fortschritt': ['Fortschritt'],
     'Aussprache': ['Aussprache'],
     'Nachsprechen': ['Nachsprechen'],
+    # 12 Dec 2026: everyday spoken German core (Studio > Hören & Sprechen).
+    'Alltagsdeutsch': ['Alltagsdeutsch'],
     'Lehrwerk': ['Lehrwerk'],
     'Vokabelkarten': ['Vokabelkarten'],
     'Hörbuch': ['Echte Stimmen, echter Text'],
@@ -164,6 +181,8 @@ def open_tile(prefix, tile):
             xml = dump('%s_ot_%s_%d_%d' % (prefix, tile, attempt, k))
             if tap(xml, needles, exact=False, ymin=300):
                 time.sleep(6); return True
+            if k in (0, 5, 10):
+                L('open_tile %s attempt %d dump %d labels: %s' % (tile, attempt, k, ' | '.join(l[:24] for l in labels(xml))[:400]))
             if k < 10:
                 sh('adb shell input swipe 540 2050 540 450 400', 20); time.sleep(2)
     return False
@@ -451,6 +470,21 @@ def walk_exams(prefix):
             L('nachsprechen labels: ' + ' | '.join(l[:40] for l in labels(xml_n))[:600])
             if not any(('Vorbild anhören' in l) or ('Noch keine Sätze' in l) or ('Wird geladen' in l) for l in labels(xml_n)):
                 notes.append('%s: Nachsprechen screen shows neither a sentence nor the empty/loading state' % prefix)
+        if tile == 'Alltagsdeutsch':
+            # One dump only (walk time budget): the drill must open on a real pack entry or its loading state.
+            xml_a = dump('%s_alltag' % prefix)
+            if not any(('Einfach gesagt' in l) or ('Wird geladen' in l) for l in labels(xml_a)):
+                fails.append('%s alltag: drill shows neither a pack entry nor the loading state' % prefix)
+            # 13 Dec 2026: Lebenstage opens from the Alltagsdeutsch link (first pass only, walk time budget).
+            if prefix == 'rc_a':
+                if tap(xml_a, ['Ganzen Tag erleben'], exact=False, ymin=300):
+                    time.sleep(4)
+                    xml_l = dump('%s_lebenstage' % prefix)
+                    if not any(('Schichttag' in l) or ('Werk. Platz.' in l) or ('Wird geladen' in l) for l in labels(xml_l)):
+                        fails.append('%s lebenstage: day list shows neither a day nor the loading state' % prefix)
+                    check('%s lebenstage' % prefix)
+                else:
+                    notes.append('%s: Alltagsdeutsch link to Lebenstage not found' % prefix)
         if tile == 'Hörbuch':
             walk_hoerbuch(prefix)
         if tile == 'Originaltexte':
@@ -519,15 +553,30 @@ def walk_session_start(prefix):
     if not tap(xml, ['Heute'], exact=True, ymin=1800):
         notes.append(prefix + ': Heute tab not found for session walk'); return
     time.sleep(8)
-    xml = dump(prefix + '_sess_heute')
-    shot(prefix + '_sess_heute')
-    no_placeholders(prefix + ' heute', xml)
-    if tap(xml, ['Jetzt eintauchen', 'Sitzung fortsetzen'], ymin=300):
+    # 12 Dec 2026 (intermittent "no session CTA on Heute" on unrelated branches): walk_tabs scrolls Heute down twice
+    # and the tab keeps its scroll position, so on return the hero CTA could sit above the viewport (or the plan was
+    # still rebuilding on a slow emulator). Scroll back to the top and look up to three times before failing.
+    found = None
+    for attempt in range(3):
+        for _ in range(4):
+            sh('adb shell input swipe 540 700 540 2000 300', 20); time.sleep(1)
+        time.sleep(2)
+        xml = dump('%s_sess_heute_%d' % (prefix, attempt))
+        shot('%s_sess_heute_%d' % (prefix, attempt))
+        if attempt == 0:
+            no_placeholders(prefix + ' heute', xml)
+        if tap(xml, ['Jetzt eintauchen', 'Sitzung fortsetzen'], ymin=300):
+            found = 'session'; break
+        if tap(xml, ['weiter üben', 'Geschichte entdecken'], ymin=300):
+            found = 'other'; break
+        L('%s: no Heute CTA on attempt %d; labels: %s' % (prefix, attempt, ' | '.join(l[:40] for l in labels(xml))[:500]))
+        time.sleep(6)
+    if found == 'session':
         L(prefix + ': session CTA "Jetzt eintauchen" tapped')
-    elif tap(xml, ['weiter üben', 'Geschichte entdecken'], ymin=300):
+    elif found == 'other':
         notes.append(prefix + ': fresh install Heute CTA is not a session start (no session lead)')
     else:
-        fails.append(prefix + ': no session CTA on Heute')
+        fails.append(prefix + ': no session CTA on Heute; labels: ' + ' | '.join(l[:40] for l in labels(xml))[:500])
         return
     time.sleep(12)
     for i in range(3):
@@ -569,6 +618,12 @@ def walk_resource_open(prefix):
     shot(prefix + '_res_feed')
     no_placeholders(prefix + ' entdecken feed', xml)
     cands = clickables(xml, ymin=520, min_h=200)
+    # 12 Dec 2026 (editorial cover): Entdecken opens on a tall photo cover with the room index, so
+    # the first card can sit below the fold. Swipe once when no full-width card is on screen yet.
+    if not [c for c in cands if 480 <= c[0] <= 600 and c[2] >= 400]:
+        sh('adb shell input swipe 540 1900 540 700 400', 20); time.sleep(3)
+        xml = dump(prefix + '_res_feed_s')
+        cands = clickables(xml, ymin=520, min_h=200)
     if not cands:
         notes.append(prefix + ': no content card found on Entdecken'); back_to_dock(); return
     # 7 Dec 2026, Instinct: the feed now opens with a themed-world tile row (narrow tiles

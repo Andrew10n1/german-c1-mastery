@@ -198,6 +198,13 @@ object SonareMotion {
     val EaseExit: Easing = CubicBezierEasing(0.3f, 0f, 0.8f, 0.15f)
     val EaseLayout: Easing = FastOutSlowInEasing
 
+    /**
+     * Strong ease-out for an element that arrives in answer to a tap (cards growing into screens,
+     * sheets, the reader cover): fast start, long settle. Grow-ins start at 0.94-0.97 scale plus
+     * opacity, never from 0, and the exit of the same element runs shorter than its entrance.
+     */
+    val EaseStrong: Easing = CubicBezierEasing(0.23f, 1f, 0.32f, 1f)
+
     fun <T> enter(): TweenSpec<T> = tween(durationMillis = ENTER_MS, easing = EaseEnter)
     fun <T> exit(): TweenSpec<T> = tween(durationMillis = EXIT_MS, easing = EaseExit)
     fun <T> feedback(): TweenSpec<T> = tween(durationMillis = FEEDBACK_MS, easing = EaseLayout)

@@ -1,8 +1,11 @@
 package com.example
 
+import com.example.audio.PodcastEpisodeItem
+import com.example.audio.PublishedTranscript
 import com.example.audio.PublishedTranscriptCue
 import com.example.data.resource.GermanLearningResource
 import com.example.data.resource.GermanResourceFormat
+import com.example.data.resource.InterestTopics
 import com.example.data.resource.LiveTextPool
 import com.example.data.resource.ResourceOrigin
 import com.example.domain.engine.ArticleExerciseKind
@@ -11,9 +14,11 @@ import com.example.domain.engine.RealTextAttachment
 import com.example.domain.engine.ResourceHarvestPlanner
 import com.example.domain.engine.ResourceRoiRanker
 import com.example.domain.engine.ResourceVetter
+import com.example.domain.engine.StudyHistory
 import com.example.domain.engine.StudyMediaKind
 import com.example.domain.engine.StudyMediaText
 import com.example.domain.engine.TextLevelEstimator.Band
+import com.example.domain.engine.TextRegister
 import com.example.domain.errorjournal.MistakeCategory
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -239,6 +244,36 @@ class ResourcePipelineTest {
         assertTrue(ResourceRoiRanker.rankOne(video, emptyMap(), listen).whyDe.contains("Hören"))
     }
 
+    @Test fun informalSpokenMaterialGainsForTheUmgangsspracheWeakSpotButNeverArticles() {
+        val informal = att("i", prepText).copy(media = StudyMediaKind.PODCAST, register = TextRegister.INFORMAL)
+        val mixed = att("m", prepText).copy(media = StudyMediaKind.PODCAST, register = TextRegister.MIXED)
+        val standard = att("s", prepText).copy(media = StudyMediaKind.PODCAST, register = TextRegister.STANDARD)
+        val article = att("a", prepText).copy(register = TextRegister.INFORMAL)
+        val weak = LearnerTextSignals(preferInformal = true)
+        val ranked = ResourceRoiRanker.rank(listOf(standard, article, mixed, informal), emptyMap(), weak).map { it.text.id }
+        assertEquals(listOf("i", "m"), ranked.take(2))
+        assertEquals(ResourceRoiRanker.rankOne(standard, emptyMap(), weak).score, ResourceRoiRanker.rankOne(article, emptyMap(), weak).score, 1e-9)
+        assertTrue(ResourceRoiRanker.rankOne(informal, emptyMap(), weak).whyDe.contains("Alltagsdeutsch"))
+        assertFalse(ResourceRoiRanker.rankOne(informal, emptyMap(), LearnerTextSignals()).whyDe.contains("Alltagsdeutsch"))
+        // A clear skill gap still outranks the register bonus: priority stays with skills and mistakes.
+        val gap = LearnerTextSignals(errorCategoryCounts = mapOf(MistakeCategory.GRAMMAR to 8), preferInformal = true)
+        val conn = att("conn", connectorText)
+        assertEquals("conn", ResourceRoiRanker.rank(listOf(informal, conn), emptyMap(), gap).first().text.id)
+        assertEquals(TextRegister.INFORMAL, TextRegister.fromFeed("umgangssprachlich"))
+        assertEquals(TextRegister.MIXED, TextRegister.fromFeed("gemischt"))
+        assertNull(TextRegister.fromFeed("?"))
+        assertTrue(ResourceRoiRanker.preferInformal(setOf("Freak Show"), emptyMap()))
+        assertTrue(ResourceRoiRanker.preferInformal(setOf("Freak Show"), mapOf("Freak Show" to 0.7)))
+        assertFalse(ResourceRoiRanker.preferInformal(setOf("Freak Show"), mapOf("Freak Show" to 0.95)))
+    }
+
+    @Test fun harvestRotatesWithinRegisterTiersBestTierFirst() {
+        val items = listOf("s1" to 2, "i1" to 0, "i2" to 0, "m1" to 1, "i3" to 0)
+        assertEquals(listOf("i1", "i2", "i3", "m1", "s1"), ResourceHarvestPlanner.rotateWithinTiers(items, 0) { it.second }.map { it.first })
+        assertEquals(listOf("i2", "i3", "i1", "m1", "s1"), ResourceHarvestPlanner.rotateWithinTiers(items, 1) { it.second }.map { it.first })
+        assertEquals(emptyList<Pair<String, Int>>(), ResourceHarvestPlanner.rotateWithinTiers(emptyList<Pair<String, Int>>(), 5) { it.second })
+    }
+
     @Test fun nextWalksThePoolInRankOrderSkippingSeen() {
         LiveTextPool.updateRanked(listOf(att("conn", connectorText), att("prep", prepText)), mapOf("x" to 1),
             LearnerTextSignals(errorCategoryCounts = mapOf(MistakeCategory.CASE_ENDING to 6)))
@@ -249,5 +284,102 @@ class ResourcePipelineTest {
         LiveTextPool.addMediaTexts(listOf(att("m1", "z")))
         assertEquals(listOf("m2", "m1"), LiveTextPool.mediaSnapshot().map { it.id })
         assertEquals("z", LiveTextPool.mediaSnapshot().last().text)
+    }
+
+    @Test fun podcastTranscriptOnlyFromTheEpisodesOwnFeedAndNeverLocalKi() {
+        val ep = PodcastEpisodeItem("f", "Sender", "Folge 1", "https://example.org/a.mp3", "", "", "", "https://example.org/ep", "https://example.org/t.vtt")
+        val cues = connectorText.split("\n").map { PublishedTranscriptCue(it) }
+        val ok = StudyMediaText.podcastAttachment(ep, PublishedTranscript("https://example.org/t.vtt", cues))
+        assertNotNull(ok)
+        assertEquals(StudyMediaKind.PODCAST, ok!!.media)
+        assertEquals("https://example.org/a.mp3", ok.mediaUrl)
+        assertNotNull(ok.noticeDe)
+        assertNull(StudyMediaText.podcastAttachment(ep, PublishedTranscript("https://other.org/t.vtt", cues)))
+        assertNull(StudyMediaText.podcastAttachment(ep, PublishedTranscript("https://example.org/t.vtt", cues, provenance = "AI_GENERATED")))
+        assertNull(StudyMediaText.podcastAttachment(ep.copy(transcriptUrl = null), PublishedTranscript("https://example.org/t.vtt", cues)))
+    }
+
+    // ---- Cross-day study history --------------------------------------------------------------------------------
+
+    @Test fun historyRoundTripsCountsAndBlocksRepeatsForTheWindowOnly() {
+        var h = StudyHistory.recordAnswer(emptyList(), "fp1", "Quelle | A", StudyMediaKind.VIDEO, 100L, true)
+        h = StudyHistory.recordAnswer(h, "fp1", "Quelle | A", StudyMediaKind.VIDEO, 101L, false)
+        h = StudyHistory.recordAnswer(h, "fp2", "B", StudyMediaKind.ARTICLE, 90L, true)
+        val decoded = StudyHistory.decode(StudyHistory.encode(h) + "\nkaputt|x")
+        assertEquals(2, decoded.size)
+        val r1 = decoded.single { it.fingerprint == "fp1" }
+        assertEquals(2, r1.answered); assertEquals(1, r1.correct); assertEquals(101L, r1.lastShownDay)
+        assertEquals(StudyMediaKind.VIDEO, r1.media)
+        assertEquals(setOf("fp1", "fp2"), StudyHistory.blocked(decoded, 102L))
+        assertEquals(setOf("fp1"), StudyHistory.blocked(decoded, 90L + StudyHistory.REPEAT_BLOCK_DAYS))
+        assertTrue(StudyHistory.blocked(decoded, 101L + StudyHistory.REPEAT_BLOCK_DAYS).isEmpty())
+        assertTrue(StudyHistory.decode(null).isEmpty())
+    }
+
+    @Test fun sourceAccuracyNeedsEnoughAnswersAndSteersTowardProductiveDifficulty() {
+        var h = emptyList<com.example.domain.engine.StudyRecord>()
+        repeat(StudyHistory.MIN_SOURCE_ANSWERS) { i -> h = StudyHistory.recordAnswer(h, "e$i", "Leicht", StudyMediaKind.ARTICLE, 1L, true) }
+        repeat(StudyHistory.MIN_SOURCE_ANSWERS) { i -> h = StudyHistory.recordAnswer(h, "p$i", "Passend", StudyMediaKind.ARTICLE, 1L, i % 3 != 0) }
+        repeat(3) { i -> h = StudyHistory.recordAnswer(h, "n$i", "Neu", StudyMediaKind.ARTICLE, 1L, true) }
+        val acc = StudyHistory.sourceAccuracy(h)
+        assertEquals(1.0, acc.getValue("Leicht"), 1e-9)
+        assertFalse("too few answers", acc.containsKey("Neu"))
+        val signals = LearnerTextSignals(sourceAccuracy = acc)
+        val easy = ResourceRoiRanker.rankOne(att("x", prepText).copy(sourceName = "Leicht"), emptyMap(), signals)
+        val good = ResourceRoiRanker.rankOne(att("x", prepText).copy(sourceName = "Passend"), emptyMap(), signals)
+        val fresh = ResourceRoiRanker.rankOne(att("x", prepText).copy(sourceName = "Neu"), emptyMap(), signals)
+        assertTrue(good.score > fresh.score && fresh.score > easy.score)
+        assertTrue(good.whyDe, good.whyDe.contains("60 % richtig"))
+    }
+
+    @Test fun practisedTextsAreNotOfferedAgainUnlessNothingElseIsLeft() {
+        val ranks = mapOf("x" to 1)
+        val blocked = setOf(ResourceVetter.fingerprint(prepText))
+        LiveTextPool.updateRanked(listOf(att("conn", connectorText), att("prep", prepText)), ranks,
+            LearnerTextSignals(errorCategoryCounts = mapOf(MistakeCategory.CASE_ENDING to 6), blockedFingerprints = blocked))
+        assertEquals(listOf("conn"), LiveTextPool.snapshot().map { it.id })
+        LiveTextPool.clear()
+        LiveTextPool.updateRanked(listOf(att("prep", prepText)), ranks, LearnerTextSignals(blockedFingerprints = blocked))
+        assertEquals(listOf("prep"), LiveTextPool.snapshot().map { it.id })
+    }
+
+    // ---- Interests only choose the topic ------------------------------------------------------------------------
+
+    @Test fun interestsNeverOverrideWeaknessFitButBreakNearTies() {
+        val caseLearner = LearnerTextSignals(errorCategoryCounts = mapOf(MistakeCategory.CASE_ENDING to 6), interests = setOf("Sport"))
+        val sportConn = att("conn", connectorText).copy(title = "Fußball: Bundesliga")
+        val prep = att("prep", prepText)
+        assertEquals("weakness fit wins over interest", "prep", ResourceRoiRanker.rank(listOf(sportConn, prep), emptyMap(), caseLearner).first().text.id)
+
+        val plain = att("a", prepText)
+        val sport = att("b", prepText).copy(title = "Fußball: Bundesliga")
+        val noInterest = LearnerTextSignals(errorCategoryCounts = mapOf(MistakeCategory.CASE_ENDING to 6))
+        assertEquals("a", ResourceRoiRanker.rank(listOf(plain, sport), emptyMap(), noInterest).first().text.id)
+        val ranked = ResourceRoiRanker.rank(listOf(plain, sport), emptyMap(), caseLearner)
+        assertEquals("equal fit: interest picks the topic", "b", ranked.first().text.id)
+        assertTrue(ranked.first().whyDe.contains("Interessen"))
+    }
+
+    // ---- Home region (Stuttgart / Baden-Württemberg) ------------------------------------------------------------
+
+    @Test fun homeRegionIsAlwaysAPreferenceAndRecognisesStuttgartTexts() {
+        assertTrue(ResourceHarvestPlanner.HOME_REGION_TOPIC in InterestTopics.ALL)
+        assertTrue(ResourceHarvestPlanner.HOME_REGION_TOPIC in ResourceHarvestPlanner.withHomeRegion(emptySet()))
+        assertTrue(ResourceHarvestPlanner.HOME_REGION_TOPIC in InterestTopics.topicsOfText("S21: Neuer Zeitplan für den Stuttgarter Tiefbahnhof"))
+        assertFalse(ResourceHarvestPlanner.HOME_REGION_TOPIC in InterestTopics.topicsOfText("Neue Ausstellung in München-Schwabing"))
+        // Equal fit: the Stuttgart text wins the tie; a better fit elsewhere still wins.
+        val signals = LearnerTextSignals(errorCategoryCounts = mapOf(MistakeCategory.CASE_ENDING to 6),
+            interests = ResourceHarvestPlanner.withHomeRegion(emptySet()))
+        val plain = att("a", prepText)
+        val stuttgart = att("b", prepText).copy(title = "Stuttgart: Bürger diskutieren über das Quartier")
+        assertEquals("b", ResourceRoiRanker.rank(listOf(plain, stuttgart), emptyMap(), signals).first().text.id)
+        val stuttgartConn = att("c", connectorText).copy(title = "Stuttgart: Radwege")
+        assertEquals("a", ResourceRoiRanker.rank(listOf(stuttgartConn, plain), emptyMap(), signals).first().text.id)
+    }
+
+    @Test fun harvestFetchesHomeRegionSourcesFirst() {
+        val live = listOf(res("x1", "X"), res("bw1", "SWR Aktuell Baden-Württemberg").copy(title = "Stuttgart: Neuer Busplan"))
+        val picks = ResourceHarvestPlanner.select(live, emptySet(), ResourceHarvestPlanner.withHomeRegion(emptySet()), max = 1)
+        assertEquals(listOf("bw1"), picks.map { it.id })
     }
 }

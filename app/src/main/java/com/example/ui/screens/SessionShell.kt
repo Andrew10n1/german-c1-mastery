@@ -15,6 +15,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.ui.unit.sp
+import com.example.ui.ds.sonareGlass
+import com.example.ui.ds.sonareGlow
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -35,10 +40,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.domain.engine.MasterControlState
-import com.example.ui.ds.DsIconAction
 import com.example.ui.ds.DsPhaseRibbon
 import com.example.ui.ds.DsSpace
-import com.example.ui.icons.AppIcon
 import com.example.ui.theme.LocalVibePalette
 
 /**
@@ -161,8 +164,15 @@ private fun SessionAmbientBackdrop(
     modifier: Modifier = Modifier
 ) {
     // Lane J (3 Dec 2026 Berlin, Instinct): one flat charcoal field, no drifting lines, no palette tint.
-    Box(modifier = modifier.fillMaxSize().background(com.example.ui.ds.DaylightColors.Charcoal)) {
-
+    // 12 Dec 2026 (premium wave 1): the canvas carries the same violet hero wash as Heute, kept to the
+    // top third so the task area below stays pure canvas (G9 legibility contract unchanged: no art, no motion).
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+            .background(com.example.ui.ds.DaylightColors.Charcoal)
+    ) {
+        // Living aurora: slow violet light in the top band; the task area below stays canvas.
+        com.example.ui.ds.SonareAurora(weightTop = 0.34f)
     }
 }
 
@@ -218,12 +228,23 @@ private fun SessionHeader(
                 horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(
-                    text = "TEIL $currentSector / $totalSectors  ·  ≈ $etaMinutes min",
-                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-                    color = com.example.ui.ds.DaylightColors.Ivory,
-                    modifier = Modifier.weight(1f)
-                )
+                onExit?.let { SessionExitDisc(it) }
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = "SCHRITT $currentSector VON $totalSectors  ·  ≈ $etaMinutes MIN",
+                        style = com.example.ui.ds.DaylightLabel,
+                        color = com.example.ui.ds.SonareColor.TextSecondary
+                    )
+                    phase?.let {
+                        Text(
+                            text = it.labelDe,
+                            style = com.example.ui.ds.daylightSerif(18.sp, lineHeightEm = 1.15f),
+                            color = com.example.ui.ds.SonareColor.TextPrimary,
+                            maxLines = 1,
+                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+                        )
+                    }
+                }
                 // The disclosure shares the meta row (was its own 48 dp row that left a loose gap above
                 // the controls). Same tag and spoken label; the touch target stays 48 dp tall.
                 if (hasWhy) {
@@ -236,19 +257,15 @@ private fun SessionHeader(
                         contentAlignment = Alignment.CenterEnd
                     ) {
                         Text(
-                            text = "Warum dieser Schritt?",
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                            color = com.example.ui.ds.PaletteB.AccentVioletLight
+                            text = "Warum?",
+                            style = com.example.ui.ds.DaylightLabel,
+                            color = com.example.ui.ds.SonareColor.AccentText,
+                            modifier = Modifier
+                                .clip(androidx.compose.foundation.shape.CircleShape)
+                                .background(com.example.ui.ds.SonareColor.Accent.copy(alpha = if (showWhyStep) 0.28f else 0.14f))
+                                .padding(horizontal = 12.dp, vertical = 7.dp)
                         )
                     }
-                }
-                onExit?.let { exit ->
-                    DsIconAction(
-                        icon = AppIcon.CHEVRON_LEFT,
-                        contentDescription = "Sitzung verlassen",
-                        onClick = exit,
-                        size = 40.dp
-                    )
                 }
             }
 
@@ -279,21 +296,32 @@ private fun SessionHeader(
                         // (the engine exposes no in-step progress, so the current step is a lit track, not a
                         // fake partial fill). Tracks keep their height; the current one is lit and taller.
                         val fill = com.example.ui.ds.rememberSonareFill(if (done) 1f else 0f, durationMs = 400)
+                        // Premium wave 1: done = solid violet, current = lit violet gradient with a soft halo,
+                        // next = faint track. One hue family, so the rail reads as one instrument.
                         Box(
                             modifier = Modifier
                                 .weight(1f)
-                                .height(if (current) 6.dp else 3.dp)
+                                .height(if (current) 5.dp else 3.dp)
+                                .then(
+                                    if (current) Modifier.sonareGlow(
+                                        color = com.example.ui.ds.SonareColor.Accent,
+                                        alpha = 0.55f, centerX = 0.5f, centerY = 0.5f, radiusFraction = 0.9f
+                                    ) else Modifier
+                                )
                                 .clip(RoundedCornerShape(3.dp))
                                 .background(
-                                    if (current) com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.9f)
-                                    else com.example.ui.ds.DaylightColors.Ivory.copy(alpha = 0.22f)
+                                    if (current) androidx.compose.ui.graphics.Brush.horizontalGradient(
+                                        listOf(com.example.ui.ds.SonareColor.Accent, com.example.ui.ds.SonareColor.AccentText)
+                                    ) else androidx.compose.ui.graphics.SolidColor(
+                                        androidx.compose.ui.graphics.Color.White.copy(alpha = 0.12f)
+                                    )
                                 )
                         ) {
                             Box(
                                 Modifier
                                     .fillMaxHeight()
                                     .fillMaxWidth(fill)
-                                    .background(com.example.ui.ds.PaletteB.AccentVioletLight)
+                                    .background(com.example.ui.ds.SonareColor.Accent)
                             )
                         }
                     }
@@ -325,6 +353,35 @@ private fun SessionHeader(
                     }
                 }
             }
+        }
+    }
+}
+
+
+/** Quiet round exit: a 40 dp glass disc with a close glyph inside a 48 dp touch target. */
+@Composable
+private fun SessionExitDisc(onExit: () -> Unit) {
+    Box(
+        modifier = Modifier
+            .size(48.dp)
+            .clip(androidx.compose.foundation.shape.CircleShape)
+            .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onExit)
+            .semantics { contentDescription = "Sitzung verlassen" }
+            .testTag("session_exit"),
+        contentAlignment = Alignment.Center
+    ) {
+        Box(
+            Modifier
+                .size(40.dp)
+                .sonareGlass(androidx.compose.foundation.shape.CircleShape),
+            contentAlignment = Alignment.Center
+        ) {
+            androidx.compose.material3.Icon(
+                androidx.compose.material.icons.Icons.Rounded.Close,
+                contentDescription = null,
+                tint = com.example.ui.ds.SonareColor.TextPrimary,
+                modifier = Modifier.size(20.dp)
+            )
         }
     }
 }

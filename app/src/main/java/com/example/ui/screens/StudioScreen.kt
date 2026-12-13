@@ -146,6 +146,11 @@ internal fun studioGroups(dueReviews: Int, savedWords: Int, examEnabled: Boolean
                     "studio_start_speaking", "Sprechen", "Frei sprechen und Szenarien", Icons.Rounded.Forum,
                     photo = com.example.R.drawable.photo_speak_munich, photoFocusY = 0.55f, skill = SbeSkill.SPRECHEN
                 ),
+                // 12 Dec 2026: the everyday spoken German core (work, football, Stuttgart).
+                StudioTileSpec(
+                    "studio_tool_alltag", "Alltagsdeutsch", "Werk, Platz, Stuttgart: natürlich reden", Icons.Rounded.Forum,
+                    skill = SbeSkill.SPRECHEN
+                ),
                 StudioTileSpec(
                     "studio_tool_nachsprechen", "Nachsprechen", "Echte Stimme, dein Satz", Icons.Rounded.Mic,
                     skill = SbeSkill.SPRECHEN
@@ -210,6 +215,7 @@ fun StudioScreen(
     onOpenFortschritt: () -> Unit = {},
     onOpenAussprache: () -> Unit = {},
     onOpenNachsprechen: () -> Unit = {},
+    onOpenAlltagsdeutsch: () -> Unit = {},
     onOpenSchreiben: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
@@ -228,6 +234,7 @@ fun StudioScreen(
             "studio_tool_curriculum" -> onOpenCurriculum()
             "studio_tool_aussprache" -> onOpenAussprache()
             "studio_tool_nachsprechen" -> onOpenNachsprechen()
+            "studio_tool_alltag" -> onOpenAlltagsdeutsch()
             "studio_tool_schreiben" -> onOpenSchreiben()
             else -> onOpenFortschritt()
         }
@@ -244,12 +251,13 @@ fun StudioScreen(
         ) {
             Box(modifier = Modifier.fillMaxWidth()) {
                 // The wash scrolls away with the header: atmosphere, not chrome.
+                // Premium transformation: the living aurora instead of a static wash (same 360 dp band).
                 Box(
-                    modifier = Modifier.fillMaxWidth().height(360.dp)
+                    modifier = Modifier.fillMaxWidth().height(420.dp)
                         .background(Brush.verticalGradient(0f to com.example.ui.ds.SonareColor.Top, 1f to SbeColors.Canvas))
-                        // Radius 0.4 keeps the glow fully faded inside the box, so no hard edge on wide screens.
-                        .sonareGlow(color = com.example.ui.ds.SonareColor.AccentDeep, alpha = 0.40f, centerX = 0.15f, centerY = 0f, radiusFraction = 0.4f)
-                )
+                ) {
+                    com.example.ui.ds.SonareAurora(weightTop = 0.75f, intensity = 0.9f)
+                }
                 Column(
                     modifier = Modifier
                         .align(Alignment.TopCenter)
@@ -358,9 +366,17 @@ private fun StudioGroupSection(group: StudioGroup, startIndex: Int, onTile: (Str
 private fun StudioSkillCard(spec: StudioTileSpec, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val shape = RoundedCornerShape(20.dp)
     val fontScale = LocalDensity.current.fontScale.coerceAtLeast(1f)
+    // Room colour worlds (owner decision 12 Dec 2026): each skill card carries its room's duotone and ink.
+    val world = when (spec.tag) {
+        "studio_start_listening" -> com.example.ui.ds.SonareRooms.Hoeren
+        "studio_start_speaking" -> com.example.ui.ds.SonareRooms.Sprechen
+        "studio_start_reading" -> com.example.ui.ds.SonareRooms.Lesen
+        "studio_start_writing" -> com.example.ui.ds.SonareRooms.Schreiben
+        else -> null
+    }
     Box(
         modifier = modifier
-            .heightIn(min = 128.dp * fontScale)
+            .heightIn(min = 156.dp * fontScale)
             .sbePress(onClick = onClick, onClickLabel = spec.onClickLabel)
             .testTag(spec.tag)
             .clip(shape)
@@ -383,6 +399,15 @@ private fun StudioSkillCard(spec: StudioTileSpec, onClick: () -> Unit, modifier:
                 )
             )
         )
+        if (world != null) {
+            Box(
+                modifier = Modifier.matchParentSize().background(
+                    Brush.linearGradient(
+                        listOf(world.glow.copy(alpha = 0.42f), world.deep.copy(alpha = 0.30f), androidx.compose.ui.graphics.Color.Transparent)
+                    )
+                )
+            )
+        }
         if (spec.skill != null) {
             SbeDot(spec.skill.dot, Modifier.align(Alignment.TopEnd).padding(16.dp))
         }
@@ -391,9 +416,9 @@ private fun StudioSkillCard(spec: StudioTileSpec, onClick: () -> Unit, modifier:
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Icon(spec.icon, contentDescription = null, tint = SbeColors.AccentText, modifier = Modifier.size(26.dp))
+            Icon(spec.icon, contentDescription = null, tint = world?.ink ?: SbeColors.AccentText, modifier = Modifier.size(28.dp))
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                StudioTileLabel(spec.label, size = 26.sp)
+                StudioTileLabel(spec.label, size = 32.sp)
                 StudioTileDetail(spec.detail, color = SbeColors.TextPrimary.copy(alpha = 0.82f))
             }
             Icon(Icons.Rounded.ChevronRight, contentDescription = null, tint = SbeColors.TextPrimary, modifier = Modifier.size(24.dp))
