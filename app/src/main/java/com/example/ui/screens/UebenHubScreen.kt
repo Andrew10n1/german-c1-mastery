@@ -223,36 +223,16 @@ fun UebenHubScreen(
         // heroKey stays on Category for callers; no image is rendered here.
         // 4 Dec 2026 redesign worker 2: each area is a scene tile (Grammatik: sentence blocks, the verb moves to
         // position 2), not an icon row. Tag, title and caption are unchanged.
-        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+        // 12 Dec 2026 editorial pass: the area is an index line (serif name, caption, arrow), not a
+        // panel with a decorative glyph. Tag, title and caption are unchanged.
+        Column {
             categories.forEach { category ->
-                com.example.ui.ds.GlassPanel(
-                    onClick = category.onClick,
-                    modifier = Modifier.testTag(category.testTag),
-                    contentPadding = 0.dp
-                ) {
-                    Row(Modifier.fillMaxWidth().padding(start = 20.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Column(Modifier.weight(1.25f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Text(
-                                text = category.title,
-                                style = com.example.ui.ds.daylightSerif(28.sp),
-                                color = androidx.compose.ui.graphics.Color.White,
-                                maxLines = 1,
-                                softWrap = false
-                            )
-                            Text(
-                                text = category.caption,
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.82f),
-                                maxLines = 2
-                            )
-                        }
-                        com.example.ui.ds.HubScene(
-                            com.example.ui.ds.HubSceneKind.Grammatik,
-                            com.example.ui.ds.HubAccent.Grammatik,
-                            Modifier.weight(1f).height(96.dp)
-                        )
-                    }
-                }
+                com.example.ui.ds.SonareIndexRow(
+                    label = category.title,
+                    purpose = category.caption,
+                    tag = category.testTag,
+                    onClick = category.onClick
+                )
             }
         }
 
