@@ -77,3 +77,18 @@ Einfach mal Luppen, VfB STR, Zeigler & Köster, ...). Podigee feeds were checked
 others keep `transcriptInFeed: null` (the app decides per episode). 15 informal feeds now carry transcripts.
 Where no publisher site was verified, `websiteUrl` is the Apple Podcasts page. The Live section shows the first
 6 feeds and a toggle "Alle N Sendungen zeigen", so the list above the catalogue stays short (rc_walk scrolls past it).
+
+## Handover: what remains (13 Dec 2026, work stopped at the owner's request)
+- Not checked for transcripts (`transcriptInFeed: null`): the DLF Nova / DLF Kultur feeds (fetcher blocked), SWR1 Leute,
+  and the megaphone / acast / anchor / audiorella feeds of slice 4. Check them on a device or in a session that can
+  reach those hosts, then set true/false with `transcriptCheckedOn`.
+- Several podigee feeds put transcripts only on some items; the app reads 8 items per feed, so a feed marked true can
+  still show "Ohne Transkript" on its newest episodes.
+- Feeds whose `websiteUrl` is the Apple Podcasts page have no verified publisher site yet.
+- Not built: new-episode detection by guid, "Neu aus deinen Podcasts" card and one-episode-per-day pick in the
+  Tagesplan (design section 5). The resource pipeline (`docs/instinct/2026-12-12-resource-pipeline.md`) already pulls
+  up to 6 podcast transcripts a run into the ranked daily pool, informal register first.
+- Not done on a real phone: audible playback of the new feeds, transcript loading on a 3-4 h Freak Show episode.
+- `rc_walk.py` does not walk the Live-Feeds section; add a step (open "Sag bloß!", play, check the transcript chip).
+- Never run here: the Gemini exercise path of the design doc (`livingPodcastTranscriptExtras`) for live-feed
+  episodes; live episodes only get the rule-made exercises.
