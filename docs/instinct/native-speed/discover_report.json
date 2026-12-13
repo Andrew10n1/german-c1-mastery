@@ -68,15 +68,16 @@
    "feedUrl": "https://sz-auf-den-punkt.podigee.io/feed/mp3",
    "ok": true,
    "language": "de",
-   "episodes": 2463,
-   "enclosures": 2463,
+   "episodes": 2464,
+   "enclosures": 2464,
    "lastPub": "Fri, 22 Nov 2019 15:51:00 +0000",
-   "transcriptEpisodes": 496,
+   "transcriptEpisodes": 497,
    "transcriptTypes": [
     "application/json",
     "text/vtt"
    ],
    "durations": [
+    "627",
     "1834",
     "846",
     "320",
@@ -85,8 +86,7 @@
     "813",
     "332",
     "1108",
-    "276",
-    "790"
+    "276"
    ],
    "title": "Auf den Punkt"
   },
@@ -466,14 +466,15 @@
    "feedUrl": "https://anchor.fm/s/ff904868/podcast/rss",
    "ok": true,
    "language": "",
-   "episodes": 208,
-   "enclosures": 208,
-   "lastPub": "Sun, 06 Dec 2026 20:17:56 GMT",
-   "transcriptEpisodes": 177,
+   "episodes": 209,
+   "enclosures": 209,
+   "lastPub": "Sun, 13 Dec 2026 20:55:18 GMT",
+   "transcriptEpisodes": 178,
    "transcriptTypes": [
     "application/x-subrip"
    ],
    "durations": [
+    "01:17:53",
     "01:02:21",
     "01:12:07",
     "01:10:39",
@@ -482,8 +483,7 @@
     "01:15:16",
     "00:02:13",
     "01:08:07",
-    "01:19:43",
-    "01:10:06"
+    "01:19:43"
    ],
    "title": "Spieltach – der Fußballpodcast"
   },
@@ -527,8 +527,8 @@
    "feedUrl": "https://prozesswerkstatt.podigee.io/feed/mp3",
    "ok": true,
    "language": "de",
-   "episodes": 286,
-   "enclosures": 286,
+   "episodes": 287,
+   "enclosures": 287,
    "lastPub": "Tue, 26 Mar 2024 14:20:21 +0000",
    "transcriptEpisodes": 152,
    "transcriptTypes": [
@@ -536,6 +536,7 @@
     "text/vtt"
    ],
    "durations": [
+    "431",
     "384",
     "368",
     "510",
@@ -544,8 +545,7 @@
     "563",
     "693",
     "1223",
-    "528",
-    "636"
+    "528"
    ],
    "title": "Die ProzessWerkstatt: Automatisierung, Prozessoptimierung und KI für Fertigung, Handwerk und Mittelstand"
   },
@@ -727,68 +727,6 @@
     "03:53:32"
    ],
    "title": "Freak Show"
-  },
-  {
-   "source": "itunes:Mercedes",
-   "name": "Stuck Not Broken",
-   "artist": "Justin Sunseri",
-   "genre": "Mentale Gesundheit",
-   "itunes": "https://podcasts.apple.com/de/podcast/stuck-not-broken/id1452037362?uo=4",
-   "feedUrl": "https://feeds.captivate.fm/stuck-not-broken/",
-   "ok": true,
-   "language": "",
-   "episodes": 377,
-   "enclosures": 377,
-   "lastPub": "Thu, 10 Dec 2026 05:00:00 -0800",
-   "transcriptEpisodes": 109,
-   "transcriptTypes": [
-    "application/json",
-    "application/srt",
-    "text/html"
-   ],
-   "durations": [
-    "01:05:25",
-    "12:14",
-    "15:28",
-    "14:11",
-    "13:30",
-    "18:55",
-    "16:34",
-    "12:24",
-    "19:24",
-    "11:45"
-   ],
-   "title": "Stuck Not Broken"
-  },
-  {
-   "source": "itunes:Büro Podcast",
-   "name": "Rund um Hund - dein Podcast aus dem Treuhundbüro",
-   "artist": "Christoph Siegenthaler vom Treuhundbüro (treuhund.ch)",
-   "genre": "Wissenschaft",
-   "itunes": "https://podcasts.apple.com/de/podcast/rund-um-hund-dein-podcast-aus-dem-treuhundb%C3%BCro/id1800693277?uo=4",
-   "feedUrl": "https://anchor.fm/s/ebaf11bc/podcast/rss",
-   "ok": true,
-   "language": "",
-   "episodes": 149,
-   "enclosures": 149,
-   "lastPub": "Wed, 18 Nov 2026 17:00:00 GMT",
-   "transcriptEpisodes": 105,
-   "transcriptTypes": [
-    "application/x-subrip"
-   ],
-   "durations": [
-    "00:43:09",
-    "00:29:58",
-    "00:25:55",
-    "01:05:27",
-    "01:08:55",
-    "00:30:31",
-    "01:07:29",
-    "01:04:07",
-    "00:53:33",
-    "00:29:24"
-   ],
-   "title": "Rund um Hund - dein Podcast aus dem Treuhundbüro"
   },
   {
    "source": "itunes:Schichtarbeit",
@@ -1097,6 +1035,34 @@
    "title": "Die KI Kantine - der Entwickler-Podcast über Künstliche Intelligenz"
   },
   {
+   "source": "registry",
+   "name": "Freundschaft Minus",
+   "registryId": "freundschaft_minus",
+   "feedUrl": "https://anchor.fm/s/10031616c/podcast/rss",
+   "ok": true,
+   "language": "",
+   "episodes": 98,
+   "enclosures": 98,
+   "lastPub": "Sun, 06 Dec 2026 23:01:00 GMT",
+   "transcriptEpisodes": 76,
+   "transcriptTypes": [
+    "application/x-subrip"
+   ],
+   "durations": [
+    "00:57:00",
+    "00:51:40",
+    "01:17:34",
+    "00:03:39",
+    "00:57:32",
+    "00:42:03",
+    "00:40:45",
+    "00:48:28",
+    "00:43:15",
+    "00:41:17"
+   ],
+   "title": "Freundschaft Minus"
+  },
+  {
    "source": "library",
    "name": "t3n Arbeit in Progress",
    "libraryId": "lib_t3n_arbeit_in_progress",
@@ -1158,6 +1124,35 @@
    "title": "Zeigler &amp; Köster - Der Fußball-Podcast von 11FREUNDE"
   },
   {
+   "source": "registry",
+   "name": "Dings und Bums",
+   "registryId": "dings_und_bums",
+   "feedUrl": "https://dingsundbums.podigee.io/feed/mp3",
+   "ok": true,
+   "language": "de",
+   "episodes": 230,
+   "enclosures": 230,
+   "lastPub": "Mon, 06 Nov 2023 06:04:49 +0000",
+   "transcriptEpisodes": 69,
+   "transcriptTypes": [
+    "application/json",
+    "text/vtt"
+   ],
+   "durations": [
+    "3822",
+    "2479",
+    "3213",
+    "1159",
+    "2921",
+    "3298",
+    "3061",
+    "2551",
+    "2650",
+    "3078"
+   ],
+   "title": "Dings und Bums"
+  },
+  {
    "source": "itunes:Fußballtrainer",
    "name": "Schüchtern bis nüchtern",
    "artist": "André Puchta",
@@ -1187,37 +1182,6 @@
     "2153"
    ],
    "title": "Schüchtern bis nüchtern"
-  },
-  {
-   "source": "itunes:Büro Podcast",
-   "name": "EinBlick – Der Podcast",
-   "artist": "meko factory Redaktionsbüro für Berlin-Chemie AG",
-   "genre": "Medizin",
-   "itunes": "https://podcasts.apple.com/de/podcast/einblick-der-podcast/id1530150079?uo=4",
-   "feedUrl": "https://einblick-podcast.podigee.io/feed/mp3",
-   "ok": true,
-   "language": "de",
-   "episodes": 364,
-   "enclosures": 364,
-   "lastPub": "Mon, 31 Aug 2020 09:04:29 +0000",
-   "transcriptEpisodes": 68,
-   "transcriptTypes": [
-    "application/json",
-    "text/vtt"
-   ],
-   "durations": [
-    "1545",
-    "784",
-    "783",
-    "1360",
-    "789",
-    "887",
-    "789",
-    "798",
-    "1149",
-    "781"
-   ],
-   "title": "EinBlick – Der Podcast"
   },
   {
    "source": "library",
@@ -1616,16 +1580,17 @@
    "feedUrl": "https://cdn.audiorella.com/podcasts/1799-der-sport1-doppelpass/feed.rss",
    "ok": true,
    "language": "de",
-   "episodes": 272,
-   "enclosures": 272,
+   "episodes": 273,
+   "enclosures": 273,
    "lastPub": "Thu, 06 Mar 2025 10:55:33 +0100",
-   "transcriptEpisodes": 56,
+   "transcriptEpisodes": 57,
    "transcriptTypes": [
     "text/html",
     "text/plain",
     "text/vtt"
    ],
    "durations": [
+    "02:08:13",
     "02:03:02",
     "01:55:01",
     "01:58:28",
@@ -1634,10 +1599,38 @@
     "01:51:29",
     "01:54:03",
     "01:52:22",
-    "01:57:20",
-    "01:48:15"
+    "01:57:20"
    ],
    "title": "Der SPORT1 DOPPELPASS"
+  },
+  {
+   "source": "registry",
+   "name": "Niemand muss ein Promi sein",
+   "registryId": "niemand_promi",
+   "feedUrl": "https://podcast962b04.podigee.io/feed/mp3",
+   "ok": true,
+   "language": "de",
+   "episodes": 627,
+   "enclosures": 627,
+   "lastPub": "Mon, 21 Oct 2019 21:25:00 +0000",
+   "transcriptEpisodes": 56,
+   "transcriptTypes": [
+    "application/json",
+    "text/vtt"
+   ],
+   "durations": [
+    "3764",
+    "4144",
+    "2691",
+    "3767",
+    "3642",
+    "3750",
+    "3660",
+    "3560",
+    "3337",
+    "3420"
+   ],
+   "title": "Niemand muss ein Promi sein - Der Nr. 1 Gossip-Podcast!"
   },
   {
    "source": "library",
@@ -1667,6 +1660,35 @@
     "10192"
    ],
    "title": "Jung &amp; Naiv"
+  },
+  {
+   "source": "registry",
+   "name": "Mord auf Ex",
+   "registryId": "mord_auf_ex",
+   "feedUrl": "https://mordaufex.podigee.io/feed/mp3",
+   "ok": true,
+   "language": "de",
+   "episodes": 346,
+   "enclosures": 346,
+   "lastPub": "Thu, 17 Dec 2020 08:31:00 +0000",
+   "transcriptEpisodes": 53,
+   "transcriptTypes": [
+    "application/json",
+    "text/vtt"
+   ],
+   "durations": [
+    "3551",
+    "5956",
+    "5932",
+    "4891",
+    "4823",
+    "1549",
+    "3654",
+    "4951",
+    "3785",
+    "5462"
+   ],
+   "title": "MORD AUF EX"
   },
   {
    "source": "library",
@@ -1727,37 +1749,6 @@
     "3590"
    ],
    "title": "Der Fußball-Podcast mit Thomas Wagner und Mike Kleiss"
-  },
-  {
-   "source": "itunes:Ingenieur",
-   "name": "Technik aufs Ohr - Der Podcast für Ingenieur*innen und Technikfans",
-   "artist": "VDI e.V.",
-   "genre": "Technologie",
-   "itunes": "https://podcasts.apple.com/de/podcast/technik-aufs-ohr-der-podcast-f%C3%BCr-ingenieur-innen-und/id1491303448?uo=4",
-   "feedUrl": "https://technikaufsohr.podigee.io/feed/mp3",
-   "ok": true,
-   "language": "de",
-   "episodes": 271,
-   "enclosures": 271,
-   "lastPub": "Thu, 12 Dec 2019 08:16:00 +0000",
-   "transcriptEpisodes": 51,
-   "transcriptTypes": [
-    "application/json",
-    "text/vtt"
-   ],
-   "durations": [
-    "2536",
-    "2022",
-    "2673",
-    "1438",
-    "2036",
-    "2479",
-    "1768",
-    "1188",
-    "2091",
-    "1844"
-   ],
-   "title": "Technik aufs Ohr - Der Podcast für Ingenieur*innen und Technikfans"
   },
   {
    "source": "itunes:Kickers Stuttgart",
@@ -1850,9 +1841,11 @@
    "title": "Geschichten aus der Geschichte"
   },
   {
-   "source": "library",
-   "name": "Handelsblatt Morning Briefing",
-   "libraryId": "lib_handelsblatt_morning_briefing",
+   "source": "itunes:Autoindustrie",
+   "name": "Handelsblatt Morning Briefing - News aus Wirtschaft, Politik und Finanzen",
+   "artist": "Friederike Hofmann, Sven Prange und die Handelsblatt Redaktion, Handelsblatt",
+   "genre": "Wirtschaft",
+   "itunes": "https://podcasts.apple.com/de/podcast/handelsblatt-morning-briefing-news-aus-wirtschaft-politik/id1352434240?uo=4",
    "feedUrl": "https://handelsblatt-morningbriefing.podigee.io/feed/mp3",
    "ok": true,
    "language": "de",
@@ -2001,6 +1994,38 @@
    "title": "Investier oder Verlier"
   },
   {
+   "source": "itunes:Comedy Podcast",
+   "name": "TJ & Riggins Show with Lindsay | Carolina's Comedy Podcast & Radio Show",
+   "artist": "TJ Riggins Lindsay",
+   "genre": "Gesellschaft und Kultur",
+   "itunes": "https://podcasts.apple.com/de/podcast/tj-riggins-show-with-lindsay-carolinas-comedy-podcast/id1130786727?uo=4",
+   "feedUrl": "https://www.spreaker.com/show/6761763/episodes/feed",
+   "ok": true,
+   "language": "en",
+   "episodes": 45,
+   "enclosures": 45,
+   "lastPub": "Sun, 13 Dec 2026 17:15:07 +0000",
+   "transcriptEpisodes": 45,
+   "transcriptTypes": [
+    "application/x-subrip",
+    "text/plain",
+    "text/vtt"
+   ],
+   "durations": [
+    "1732",
+    "4281",
+    "1304",
+    "467",
+    "4341",
+    "2077",
+    "1105",
+    "734",
+    "4327",
+    "1055"
+   ],
+   "title": "TJ &amp; Riggins Show with Lindsay | Carolina's Comedy Podcast &amp; Radio Show"
+  },
+  {
    "source": "itunes:Schwäbisch Mundart",
    "name": "Alman Arabica",
    "artist": "Staiy & Dekarldent",
@@ -2061,38 +2086,6 @@
     "547"
    ],
    "title": "Industrie neu gedacht - ein Tech-Podcast von Bosch Rexroth"
-  },
-  {
-   "source": "itunes:Comedy Podcast",
-   "name": "TJ & Riggins Show with Lindsay | Carolina's Comedy Podcast & Radio Show",
-   "artist": "TJ Riggins Lindsay",
-   "genre": "Gesellschaft und Kultur",
-   "itunes": "https://podcasts.apple.com/de/podcast/tj-riggins-show-with-lindsay-carolinas-comedy-podcast/id1130786727?uo=4",
-   "feedUrl": "https://www.spreaker.com/show/6761763/episodes/feed",
-   "ok": true,
-   "language": "en",
-   "episodes": 44,
-   "enclosures": 44,
-   "lastPub": "Fri, 11 Dec 2026 15:00:02 +0000",
-   "transcriptEpisodes": 44,
-   "transcriptTypes": [
-    "application/x-subrip",
-    "text/plain",
-    "text/vtt"
-   ],
-   "durations": [
-    "4281",
-    "1304",
-    "467",
-    "4341",
-    "2077",
-    "1105",
-    "734",
-    "4327",
-    "1055",
-    "728"
-   ],
-   "title": "TJ &amp; Riggins Show with Lindsay | Carolina's Comedy Podcast &amp; Radio Show"
   },
   {
    "source": "itunes:Alltag",
@@ -2187,6 +2180,65 @@
     "10863"
    ],
    "title": "Rasenfunk – Bundesliga | Männer"
+  },
+  {
+   "source": "registry",
+   "name": "Bratwurst und Baklava",
+   "registryId": "bratwurst_baklava",
+   "feedUrl": "https://cdn.audiorella.com/podcasts/1742-bratwurst-und-baklava-mit-ozcan-cosar-und-bastian-bielendorfer/feed.rss",
+   "ok": true,
+   "language": "de",
+   "episodes": 373,
+   "enclosures": 373,
+   "lastPub": "Tue, 01 Oct 2019 00:00:00 +0200",
+   "transcriptEpisodes": 41,
+   "transcriptTypes": [
+    "text/html",
+    "text/plain",
+    "text/vtt"
+   ],
+   "durations": [
+    "01:07:29",
+    "01:26:07",
+    "01:01:43",
+    "01:08:17",
+    "01:08:10",
+    "01:07:06",
+    "01:13:53",
+    "00:53:19",
+    "01:02:28",
+    "01:11:16"
+   ],
+   "title": "Bratwurst und Baklava - mit Özcan Cosar und Bastian Bielendorfer"
+  },
+  {
+   "source": "registry",
+   "name": "Die Nervigen",
+   "registryId": "die_nervigen",
+   "feedUrl": "https://die-nervigen.podigee.io/feed/mp3",
+   "ok": true,
+   "language": "de",
+   "episodes": 215,
+   "enclosures": 215,
+   "lastPub": "Mon, 21 Nov 2022 14:08:00 +0000",
+   "transcriptEpisodes": 41,
+   "transcriptTypes": [
+    "application/json",
+    "text/vtt"
+   ],
+   "durations": [
+    "6888",
+    "782",
+    "5009",
+    "4482",
+    "3934",
+    "4323",
+    "4540",
+    "4481",
+    "4826",
+    "4746"
+   ],
+   "title": "Die Nervigen"
   },
   {
    "source": "itunes:Fußballtrainer",
@@ -2309,6 +2361,36 @@
     "00:46:16"
    ],
    "title": "1x1SPORT #FUSSBALLTRAINER Podcast"
+  },
+  {
+   "source": "registry",
+   "name": "Dick & Doof",
+   "registryId": "dick_und_doof",
+   "feedUrl": "https://cdn.audiorella.com/podcasts/1750-dick-doof/feed.rss",
+   "ok": true,
+   "language": "de",
+   "episodes": 269,
+   "enclosures": 269,
+   "lastPub": "Wed, 31 Jul 2019 11:48:00 +0200",
+   "transcriptEpisodes": 39,
+   "transcriptTypes": [
+    "text/html",
+    "text/plain",
+    "text/vtt"
+   ],
+   "durations": [
+    "00:58:20",
+    "00:56:25",
+    "00:44:59",
+    "00:41:23",
+    "00:52:46",
+    "00:46:47",
+    "00:55:09",
+    "00:52:47",
+    "00:59:51",
+    "00:37:37"
+   ],
+   "title": "Dick &amp; Doof"
   },
   {
    "source": "itunes:Alltag",
@@ -2467,6 +2549,35 @@
    "title": "3 Männer Podcast"
   },
   {
+   "source": "registry",
+   "name": "Gefühlte Fakten",
+   "registryId": "gefuehlte_fakten",
+   "feedUrl": "https://gefuehltefakten.podigee.io/feed/mp3",
+   "ok": true,
+   "language": "de",
+   "episodes": 388,
+   "enclosures": 388,
+   "lastPub": "Mon, 10 May 2021 09:18:44 +0000",
+   "transcriptEpisodes": 36,
+   "transcriptTypes": [
+    "application/json",
+    "text/vtt"
+   ],
+   "durations": [
+    "3281",
+    "3167",
+    "3772",
+    "2830",
+    "3370",
+    "3121",
+    "3086",
+    "2948",
+    "3580",
+    "3176"
+   ],
+   "title": "Gefühlte Fakten"
+  },
+  {
    "source": "itunes:Schichtarbeit",
    "name": "BESSER SCHLAFEN PODCAST mit den Freund:innen der Nacht",
    "artist": "Freundinnen der Nacht, Eva Bovet",
@@ -2529,6 +2640,35 @@
    "title": "Kleiner Fußball - Der Podcast für den Amateurfußball"
   },
   {
+   "source": "registry",
+   "name": "Mit den Waffeln einer Frau",
+   "registryId": "waffeln_einer_frau",
+   "feedUrl": "https://waffelneinerfrau-itunes.podigee.io/feed/mp3",
+   "ok": true,
+   "language": "de",
+   "episodes": 393,
+   "enclosures": 393,
+   "lastPub": "Thu, 19 Sep 2019 14:46:36 +0000",
+   "transcriptEpisodes": 35,
+   "transcriptTypes": [
+    "application/json",
+    "text/vtt"
+   ],
+   "durations": [
+    "3242",
+    "2943",
+    "3832",
+    "2824",
+    "3152",
+    "3207",
+    "3067",
+    "2945",
+    "2746",
+    "3363"
+   ],
+   "title": "Mit den Waffeln einer Frau"
+  },
+  {
    "source": "itunes:Schichtarbeit",
    "name": "Rock it! Erfolg durch Weiterbildung. Der Gripscoach Podcast.",
    "artist": "Gripscoach",
@@ -2537,8 +2677,8 @@
    "feedUrl": "https://gripscoach.podigee.io/feed/mp3",
    "ok": true,
    "language": "de",
-   "episodes": 144,
-   "enclosures": 144,
+   "episodes": 145,
+   "enclosures": 145,
    "lastPub": "Sat, 16 Oct 2021 17:37:19 +0000",
    "transcriptEpisodes": 35,
    "transcriptTypes": [
@@ -2546,6 +2686,7 @@
     "text/vtt"
    ],
    "durations": [
+    "771",
     "424",
     "609",
     "558",
@@ -2554,8 +2695,7 @@
     "158",
     "599",
     "591",
-    "861",
-    "396"
+    "861"
    ],
    "title": "Rock it! Erfolg durch Weiterbildung. Der Gripscoach Podcast."
   },
@@ -2805,6 +2945,35 @@
     "4047"
    ],
    "title": "Mauerecho – Ost trifft West"
+  },
+  {
+   "source": "registry",
+   "name": "dudes.",
+   "registryId": "dudes",
+   "feedUrl": "https://dudes.podigee.io/feed/mp3",
+   "ok": true,
+   "language": "de",
+   "episodes": 409,
+   "enclosures": 409,
+   "lastPub": "Thu, 17 Jun 2021 07:30:00 +0000",
+   "transcriptEpisodes": 32,
+   "transcriptTypes": [
+    "application/json",
+    "text/vtt"
+   ],
+   "durations": [
+    "4261",
+    "3494",
+    "3767",
+    "3929",
+    "4124",
+    "4249",
+    "3666",
+    "3861",
+    "4141",
+    "4109"
+   ],
+   "title": "dudes."
   },
   {
    "source": "itunes:Auto Podcast",
@@ -3543,37 +3712,6 @@
    "title": "JUST FOR LAUGHS - ALL STAND UP COMEDY PODCAST"
   },
   {
-   "source": "itunes:Ingenieur",
-   "name": "Technischer Vertrieb Internat. von Dr.-Ing. Andreas Klippe｜Techniker｜Ingenieure｜Manager｜Unternehmer",
-   "artist": "Dr.-Ing. Andreas Klippe - Unternehmer in Asien, Ingenieur, Autor",
-   "genre": "Marketing",
-   "itunes": "https://podcasts.apple.com/de/podcast/technischer-vertrieb-internat-von-dr-ing-andreas-klippe/id1662621022?uo=4",
-   "feedUrl": "https://andreasklippe.podigee.io/feed/mp3",
-   "ok": true,
-   "language": "de",
-   "episodes": 168,
-   "enclosures": 168,
-   "lastPub": "Tue, 03 Jan 2023 15:29:05 +0000",
-   "transcriptEpisodes": 21,
-   "transcriptTypes": [
-    "application/json",
-    "text/vtt"
-   ],
-   "durations": [
-    "803",
-    "1766",
-    "1214",
-    "899",
-    "1303",
-    "877",
-    "1163",
-    "1298",
-    "1573",
-    "1556"
-   ],
-   "title": "Technischer Vertrieb Internat. von Dr.-Ing. Andreas Klippe｜Techniker｜Ingenieure｜Manager｜Unternehmer"
-  },
-  {
    "source": "itunes:Alltag",
    "name": "gesundBefund - der netDoktor Podcast für deinen Alltag",
    "artist": "netDoktor",
@@ -3635,37 +3773,6 @@
     "34"
    ],
    "title": "Die Podcast-Werkstatt der Grundschule Nassau"
-  },
-  {
-   "source": "itunes:Mercedes",
-   "name": "Mercedes-Benz Audio Experiences",
-   "artist": "Mercedes-Benz",
-   "genre": "Reisen und Orte",
-   "itunes": "https://podcasts.apple.com/de/podcast/mercedes-benz-audio-experiences/id1653405622?uo=4",
-   "feedUrl": "https://mercedes-benz-audio-experiences.podigee.io/feed/mp3",
-   "ok": true,
-   "language": "en",
-   "episodes": 40,
-   "enclosures": 40,
-   "lastPub": "Mon, 11 May 2020 13:46:00 +0000",
-   "transcriptEpisodes": 20,
-   "transcriptTypes": [
-    "application/json",
-    "text/vtt"
-   ],
-   "durations": [
-    "1029",
-    "1029",
-    "848",
-    "848",
-    "738",
-    "738",
-    "834",
-    "834",
-    "800",
-    "800"
-   ],
-   "title": "Mercedes-Benz Audio Experiences"
   },
   {
    "source": "itunes:Handwerk",
@@ -3884,6 +3991,35 @@
     "1887"
    ],
    "title": "TEAM WERKSTATT | Der Feierabend-Talk aus der Werkstatt der Autodoktoren"
+  },
+  {
+   "source": "registry",
+   "name": "Zufällig Verwandt",
+   "registryId": "zufaellig_verwandt",
+   "feedUrl": "https://zufaellig-verwandt.podigee.io/feed/mp3",
+   "ok": true,
+   "language": "de",
+   "episodes": 122,
+   "enclosures": 122,
+   "lastPub": "Sat, 07 Oct 2023 14:42:27 +0000",
+   "transcriptEpisodes": 17,
+   "transcriptTypes": [
+    "application/json",
+    "text/vtt"
+   ],
+   "durations": [
+    "4860",
+    "4115",
+    "4018",
+    "3105",
+    "4534",
+    "3688",
+    "3692",
+    "3896",
+    "4241",
+    "6877"
+   ],
+   "title": "Zufällig Verwandt"
   },
   {
    "source": "itunes:Stuttgart Podcast",
@@ -4162,37 +4298,6 @@
     "2381"
    ],
    "title": "Made in Science – The official podcast of the University of Stuttgart"
-  },
-  {
-   "source": "itunes:Ingenieur",
-   "name": "Prototyp – Der ingenieur.de Karriere-Podcast",
-   "artist": "ingenieur.de",
-   "genre": "Karriere",
-   "itunes": "https://podcasts.apple.com/de/podcast/prototyp-der-ingenieur-de-karriere-podcast/id1531066208?uo=4",
-   "feedUrl": "https://prototyp.podigee.io/feed/mp3",
-   "ok": true,
-   "language": "de",
-   "episodes": 125,
-   "enclosures": 125,
-   "lastPub": "Tue, 08 Sep 2020 14:47:19 +0000",
-   "transcriptEpisodes": 15,
-   "transcriptTypes": [
-    "application/json",
-    "text/vtt"
-   ],
-   "durations": [
-    "1763",
-    "1841",
-    "1624",
-    "2072",
-    "1787",
-    "1843",
-    "1821",
-    "2249",
-    "2097",
-    "1700"
-   ],
-   "title": "Prototyp – Der ingenieur.de Karriere-Podcast"
   },
   {
    "source": "itunes:Werkstatt",
@@ -4564,6 +4669,36 @@
    "title": "Phrasenmäher - Fußball Talk mit Henning Feindt und André Albers"
   },
   {
+   "source": "itunes:Handwerk",
+   "name": "Dein Bauprojekt – Architektur, Handwerk, Immobilien",
+   "artist": "Sava Jaramaz",
+   "genre": "Heim und Garten",
+   "itunes": "https://podcasts.apple.com/de/podcast/dein-bauprojekt-architektur-handwerk-immobilien/id1536357772?uo=4",
+   "feedUrl": "https://anchor.fm/s/3b8d58fc/podcast/rss",
+   "ok": true,
+   "language": "",
+   "episodes": 25,
+   "enclosures": 25,
+   "lastPub": "Sun, 25 Oct 2026 15:56:49 GMT",
+   "transcriptEpisodes": 12,
+   "transcriptTypes": [
+    "application/x-subrip"
+   ],
+   "durations": [
+    "00:30:44",
+    "00:27:17",
+    "00:28:09",
+    "00:22:29",
+    "00:35:55",
+    "00:39:58",
+    "00:32:18",
+    "00:34:05",
+    "00:21:14",
+    "00:25:58"
+   ],
+   "title": "Dein Bauprojekt – Architektur, Handwerk, Immobilien"
+  },
+  {
    "source": "itunes:Schwäbisch",
    "name": "Hausplaudern - Der Podcast zum eigenen Zuhause",
    "artist": "Schwäbisch Hall",
@@ -4685,37 +4820,6 @@
    "title": "Handelsblatt Disrupt - Der Podcast über die Zukunft der Wirtschaft"
   },
   {
-   "source": "itunes:Büro Podcast",
-   "name": "JazzPodcast",
-   "artist": "Christian Müller vom Kultur - und Medienbüro WORT TON WELLE",
-   "genre": "Musik",
-   "itunes": "https://podcasts.apple.com/de/podcast/jazzpodcast/id1506995084?uo=4",
-   "feedUrl": "https://jazzchur.podigee.io/feed/mp3",
-   "ok": true,
-   "language": "de",
-   "episodes": 117,
-   "enclosures": 117,
-   "lastPub": "Wed, 08 Apr 2020 18:55:46 +0000",
-   "transcriptEpisodes": 11,
-   "transcriptTypes": [
-    "application/json",
-    "text/vtt"
-   ],
-   "durations": [
-    "2986",
-    "1039",
-    "4551",
-    "1039",
-    "2675",
-    "3241",
-    "2647",
-    "621",
-    "2515",
-    "1852"
-   ],
-   "title": "JazzPodcast"
-  },
-  {
    "source": "library",
    "name": "Off/On – der Podcast von netzpolitik.org",
    "libraryId": "lib_netzpolitik_off_on",
@@ -4785,7 +4889,7 @@
    "language": "de",
    "episodes": 711,
    "enclosures": 711,
-   "lastPub": "Fri, 11 Dec 2026 20:44:42 +0000",
+   "lastPub": "Sun, 13 Dec 2026 12:27:14 +0000",
    "transcriptEpisodes": 11,
    "transcriptTypes": [
     "application/json",
@@ -5055,8 +5159,8 @@
    "feedUrl": "https://der-podcast-von-und-mit-markus-zosel.podigee.io/feed/mp3",
    "ok": true,
    "language": "de",
-   "episodes": 122,
-   "enclosures": 122,
+   "episodes": 123,
+   "enclosures": 123,
    "lastPub": "Sat, 23 Nov 2019 11:33:10 +0000",
    "transcriptEpisodes": 9,
    "transcriptTypes": [
@@ -5064,6 +5168,7 @@
     "text/vtt"
    ],
    "durations": [
+    "3630",
     "585",
     "682",
     "794",
@@ -5072,8 +5177,7 @@
     "888",
     "738",
     "613",
-    "665",
-    "885"
+    "665"
    ],
    "title": "In der Werkstatt eines Songwriters - Der Musikpodcast von und mit Markus Zosel"
   },
@@ -5197,37 +5301,6 @@
     "3745"
    ],
    "title": "Die Marshalls - Autopodcast"
-  },
-  {
-   "source": "itunes:Ingenieur",
-   "name": "Ingénieur·es en herbe, identités en chantier",
-   "artist": "Céline Martel",
-   "genre": "Bildung",
-   "itunes": "https://podcasts.apple.com/de/podcast/ing%C3%A9nieur-es-en-herbe-identit%C3%A9s-en-chantier/id1896787184?uo=4",
-   "feedUrl": "https://castopod.institut-agro.fr/@ingenieuresenherbe/feed.xml",
-   "ok": true,
-   "language": "fr",
-   "episodes": 29,
-   "enclosures": 29,
-   "lastPub": "Tue, 29 Sep 2026 13:53:06 +0000",
-   "transcriptEpisodes": 8,
-   "transcriptTypes": [
-    "application/x-subrip",
-    "text/vtt"
-   ],
-   "durations": [
-    "1621",
-    "1040",
-    "1227",
-    "869",
-    "1064",
-    "1503",
-    "859",
-    "1166",
-    "1225",
-    "973"
-   ],
-   "title": "Ingénieur·es en herbe, identités en chantier"
   },
   {
    "source": "itunes:Schichtarbeit",
@@ -5439,6 +5512,35 @@
    "title": "Bruddelei - Der VfB-Podcast."
   },
   {
+   "source": "registry",
+   "name": "Copa TS",
+   "registryId": "copa_ts",
+   "feedUrl": "https://copa-ts-podcast.podigee.io/feed/mp3",
+   "ok": true,
+   "language": "de",
+   "episodes": 161,
+   "enclosures": 161,
+   "lastPub": "Thu, 17 Aug 2023 13:20:33 +0000",
+   "transcriptEpisodes": 6,
+   "transcriptTypes": [
+    "application/json",
+    "text/vtt"
+   ],
+   "durations": [
+    "5359",
+    "4532",
+    "4404",
+    "3716",
+    "4516",
+    "4732",
+    "5443",
+    "5837",
+    "4044",
+    "5922"
+   ],
+   "title": "Copa TS"
+  },
+  {
    "source": "itunes:Stuttgarter Zeitung",
    "name": "Gudrun Ensslin – Terror. Haft. Tod.",
    "artist": "Stuttgarter Zeitung",
@@ -5465,37 +5567,6 @@
     "44"
    ],
    "title": "Gudrun Ensslin – Terror. Haft. Tod."
-  },
-  {
-   "source": "itunes:Ingenieur",
-   "name": "JETzt:",
-   "artist": "Kammer der ZiviltechnikerInnen | ArchitektInnen und IngenieurInnen",
-   "genre": "Technologie",
-   "itunes": "https://podcasts.apple.com/de/podcast/jetzt/id1562123689?uo=4",
-   "feedUrl": "https://jetzt-ziviltechnikerinnen-gestalten-zukunft.podigee.io/feed/mp3",
-   "ok": true,
-   "language": "de",
-   "episodes": 41,
-   "enclosures": 41,
-   "lastPub": "Thu, 08 Apr 2021 10:50:17 +0000",
-   "transcriptEpisodes": 6,
-   "transcriptTypes": [
-    "application/json",
-    "text/vtt"
-   ],
-   "durations": [
-    "1071",
-    "812",
-    "966",
-    "666",
-    "963",
-    "2545",
-    "2892",
-    "1580",
-    "3132",
-    "2713"
-   ],
-   "title": "JETzt:"
   },
   {
    "source": "itunes:Werkstatt",
@@ -5558,6 +5629,35 @@
     "3158"
    ],
    "title": "Mission Handwerk"
+  },
+  {
+   "source": "registry",
+   "name": "Sag bloß! Der Schwäbische Alb Podcast",
+   "registryId": "sag_bloss",
+   "feedUrl": "https://sag-bloss.podigee.io/feed/mp3",
+   "ok": true,
+   "language": "de",
+   "episodes": 14,
+   "enclosures": 14,
+   "lastPub": "Tue, 23 Jun 2026 10:29:29 +0000",
+   "transcriptEpisodes": 6,
+   "transcriptTypes": [
+    "application/json",
+    "text/vtt"
+   ],
+   "durations": [
+    "2796",
+    "2623",
+    "3245",
+    "2156",
+    "1907",
+    "2564",
+    "2601",
+    "3338",
+    "1854",
+    "2193"
+   ],
+   "title": "Sag bloß! - Der Schwäbische Alb Podcast"
   },
   {
    "source": "itunes:Schwäbisch",
@@ -5706,6 +5806,35 @@
    "title": "Ungehobelt – der dds-Podcast fürs Holzhandwerk"
   },
   {
+   "source": "registry",
+   "name": "Zum Scheitern verurteilt",
+   "registryId": "zum_scheitern_verurteilt",
+   "feedUrl": "https://zum-scheitern-verurteilt.podigee.io/feed/mp3",
+   "ok": true,
+   "language": "de",
+   "episodes": 470,
+   "enclosures": 470,
+   "lastPub": "Mon, 28 Feb 2022 12:22:00 +0000",
+   "transcriptEpisodes": 5,
+   "transcriptTypes": [
+    "application/json",
+    "text/vtt"
+   ],
+   "durations": [
+    "3456",
+    "3011",
+    "3874",
+    "2946",
+    "4240",
+    "3015",
+    "3991",
+    "2340",
+    "3456",
+    "3141"
+   ],
+   "title": "Zum Scheitern Verurteilt"
+  },
+  {
    "source": "itunes:Baden-Württemberg",
    "name": "ALS AIDS AUFKAM – Zeitzeugen erinnern sich",
    "artist": "Aidshilfe Baden-Württemberg",
@@ -5791,36 +5920,6 @@
     "2935"
    ],
    "title": "Heiter bis hypochondrisch: Der Medizin-Podcast aus dem Marienhospital Stuttgart"
-  },
-  {
-   "source": "itunes:Mercedes",
-   "name": "Mercedes - AMG PETRONAS F1 Team: Nu Silver Arrows Radio Show",
-   "artist": "Mercedes-AMG PETRONAS F1 Team",
-   "genre": "Sport",
-   "itunes": "https://podcasts.apple.com/de/podcast/mercedes-amg-petronas-f1-team-nu-silver-arrows-radio-show/id1895283998?uo=4",
-   "feedUrl": "https://anchor.fm/s/111b8b930/podcast/rss",
-   "ok": true,
-   "language": "",
-   "episodes": 12,
-   "enclosures": 12,
-   "lastPub": "Fri, 13 Nov 2026 15:00:00 GMT",
-   "transcriptEpisodes": 4,
-   "transcriptTypes": [
-    "application/x-subrip"
-   ],
-   "durations": [
-    "00:43:01",
-    "00:29:39",
-    "00:34:16",
-    "00:39:58",
-    "00:34:41",
-    "00:24:28",
-    "00:29:51",
-    "00:31:49",
-    "00:44:37",
-    "00:47:24"
-   ],
-   "title": "Mercedes - AMG PETRONAS F1 Team: Nu Silver Arrows Radio Show"
   },
   {
    "source": "itunes:Mundart",
@@ -5969,30 +6068,33 @@
    "title": "Auf Holz Bauen"
   },
   {
-   "source": "itunes:Baden-Württemberg",
-   "name": "Baden-Württemberg erzählt. Kulturwissenschaft und Sprachwissenschaft im Dialog",
-   "artist": "Valeska Flor und Julia Braun",
-   "genre": "Gesellschaft und Kultur",
-   "itunes": "https://podcasts.apple.com/de/podcast/baden-w%C3%BCrttemberg-erz%C3%A4hlt-kulturwissenschaft-und-sprachwissenschaft/id1862407739?uo=4",
-   "feedUrl": "https://baden-wuerttemberg-erzaehlt-podcast.podigee.io/feed/mp3",
+   "source": "registry",
+   "name": "Baywatch Berlin",
+   "registryId": "baywatch_berlin",
+   "feedUrl": "https://baywatch-berlin.podigee.io/feed/mp3",
    "ok": true,
    "language": "de",
-   "episodes": 5,
-   "enclosures": 5,
-   "lastPub": "Thu, 18 Dec 2025 07:30:31 +0000",
+   "episodes": 365,
+   "enclosures": 365,
+   "lastPub": "Mon, 18 Nov 2019 19:19:00 +0000",
    "transcriptEpisodes": 3,
    "transcriptTypes": [
     "application/json",
     "text/vtt"
    ],
    "durations": [
-    "2887",
-    "2682",
-    "3280",
-    "2142",
-    "724"
+    "4492",
+    "4325",
+    "4208",
+    "4790",
+    "3714",
+    "4649",
+    "3499",
+    "3789",
+    "3985",
+    "3634"
    ],
-   "title": "Baden-Württemberg erzählt. Kulturwissenschaft und Sprachwissenschaft im Dialog"
+   "title": "Baywatch Berlin"
   },
   {
    "source": "itunes:Autoindustrie",
@@ -6085,6 +6187,35 @@
     "2820"
    ],
    "title": "Eine schrecklich automobile Familie!"
+  },
+  {
+   "source": "registry",
+   "name": "Einfach mal Luppen",
+   "registryId": "einfach_mal_luppen",
+   "feedUrl": "https://einfach-mal-luppen.podigee.io/feed/mp3",
+   "ok": true,
+   "language": "de",
+   "episodes": 337,
+   "enclosures": 337,
+   "lastPub": "Thu, 07 May 2020 14:38:00 +0000",
+   "transcriptEpisodes": 3,
+   "transcriptTypes": [
+    "application/json",
+    "text/vtt"
+   ],
+   "durations": [
+    "3060",
+    "3021",
+    "3387",
+    "3325",
+    "3223",
+    "3019",
+    "3012",
+    "3546",
+    "2957",
+    "3105"
+   ],
+   "title": "Einfach mal Luppen"
   },
   {
    "source": "itunes:Bosch",
@@ -7002,14 +7133,15 @@
    "feedUrl": "https://anchor.fm/s/3c6732e8/podcast/rss",
    "ok": true,
    "language": "",
-   "episodes": 246,
-   "enclosures": 246,
-   "lastPub": "Sun, 06 Dec 2026 18:55:03 GMT",
+   "episodes": 247,
+   "enclosures": 247,
+   "lastPub": "Sun, 13 Dec 2026 19:18:19 GMT",
    "transcriptEpisodes": 1,
    "transcriptTypes": [
     "application/x-subrip"
    ],
    "durations": [
+    "00:34:00",
     "00:34:50",
     "00:34:29",
     "00:32:53",
@@ -7018,8 +7150,7 @@
     "00:36:35",
     "00:36:52",
     "00:32:53",
-    "00:32:36",
-    "00:33:16"
+    "00:32:36"
    ],
    "title": "Zwei Mal Irrsinn im Quadrat"
   },
@@ -7032,12 +7163,13 @@
    "feedUrl": "https://feeds.megaphone.fm/PFOSTENRETTETGBR1897474610",
    "ok": true,
    "language": "de",
-   "episodes": 415,
-   "enclosures": 415,
-   "lastPub": "Thu, 10 Dec 2026 14:49:00 -0000",
+   "episodes": 416,
+   "enclosures": 416,
+   "lastPub": "Sun, 13 Dec 2026 09:30:00 -0000",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
+    "1905",
     "4127",
     "4529",
     "2815",
@@ -7046,8 +7178,7 @@
     "2059",
     "3333",
     "4627",
-    "2788",
-    "2958"
+    "2788"
    ],
    "title": "\"PFOSTEN RETTET!\" - Der Fußball-Podcast mit Alex und Dennis"
   },
@@ -7222,8 +7353,8 @@
    "feedUrl": "https://www.tagesschau.de/multimedia/podcasts/11km/index~podcast.xml",
    "ok": true,
    "language": "de",
-   "episodes": 477,
-   "enclosures": 477,
+   "episodes": 476,
+   "enclosures": 476,
    "lastPub": "Thu, 10 Dec 2026 19:34:29 +0100",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
@@ -7242,9 +7373,11 @@
    "title": "11KM: der tagesschau-Podcast"
   },
   {
-   "source": "library",
-   "name": "15 Minuten – der tagesschau-Podcast",
-   "libraryId": "lib_tagesschau_15_minuten",
+   "source": "itunes:Fußball Fans",
+   "name": "15 Minuten. Der tagesschau-Podcast am Morgen",
+   "artist": "tagesschau",
+   "genre": "Nachrichten des Tages",
+   "itunes": "https://podcasts.apple.com/de/podcast/15-minuten-der-tagesschau-podcast-am-morgen/id1746549121?uo=4",
    "feedUrl": "https://www.tagesschau.de/multimedia/podcast/15-minuten/index~podcast.xml",
    "ok": true,
    "language": "de",
@@ -7497,12 +7630,13 @@
    "feedUrl": "https://anchor.fm/s/115fd6b44/podcast/rss",
    "ok": true,
    "language": "",
-   "episodes": 16,
-   "enclosures": 16,
-   "lastPub": "Mon, 07 Dec 2026 17:45:34 GMT",
+   "episodes": 17,
+   "enclosures": 17,
+   "lastPub": "Sun, 13 Dec 2026 20:37:41 GMT",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
+    "02:07:04",
     "01:36:35",
     "01:39:19",
     "01:24:18",
@@ -7511,8 +7645,7 @@
     "01:51:46",
     "02:08:15",
     "02:23:04",
-    "01:29:05",
-    "01:56:58"
+    "01:29:05"
    ],
    "title": "90+3"
   },
@@ -7725,6 +7858,32 @@
    "title": "ARD Radiofeature"
   },
   {
+   "source": "registry",
+   "name": "Ab 17: wahnsinnig täglich",
+   "registryId": "ab_17",
+   "feedUrl": "https://feeds.acast.com/public/shows/666b02fe6312350012f9ce18",
+   "ok": true,
+   "language": "de",
+   "episodes": 1333,
+   "enclosures": 1333,
+   "lastPub": "Fri, 11 Dec 2026 15:27:45 GMT",
+   "transcriptEpisodes": 0,
+   "transcriptTypes": [],
+   "durations": [
+    "1:06:52",
+    "23:47",
+    "26:15",
+    "19:04",
+    "22:07",
+    "24:42",
+    "16:10",
+    "20:18",
+    "44:37",
+    "21:25"
+   ],
+   "title": "Ab 17 - wahnsinnig TÄGLICH"
+  },
+  {
    "source": "itunes:VfB Podcast",
    "name": "Abpfiff – Der schnellste VfB-Podcast der Liga",
    "artist": "DIE NEUE 107.7 - BESTER ROCK UND POP",
@@ -7891,7 +8050,7 @@
    "language": "de",
    "episodes": 82,
    "enclosures": 82,
-   "lastPub": "Sun, 13 Dec 2026 09:52:10 +0100",
+   "lastPub": "Sun, 13 Dec 2026 23:07:05 +0100",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
@@ -8251,12 +8410,13 @@
    "feedUrl": "https://anchor.fm/s/6403f7a0/podcast/rss",
    "ok": true,
    "language": "",
-   "episodes": 208,
-   "enclosures": 208,
-   "lastPub": "Sun, 06 Dec 2026 11:57:42 GMT",
+   "episodes": 209,
+   "enclosures": 209,
+   "lastPub": "Sun, 13 Dec 2026 14:07:44 GMT",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
+    "00:27:20",
     "00:31:12",
     "00:30:32",
     "00:42:29",
@@ -8265,8 +8425,7 @@
     "00:28:09",
     "00:32:14",
     "00:34:55",
-    "00:33:04",
-    "00:29:24"
+    "00:33:04"
    ],
    "title": "Apis Stuttgart"
   },
@@ -8322,7 +8481,7 @@
    "language": "de",
    "episodes": 1019,
    "enclosures": 1019,
-   "lastPub": "Sun, 13 Dec 2026 09:51:23 +0100",
+   "lastPub": "Sun, 13 Dec 2026 23:06:23 +0100",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
@@ -8422,6 +8581,34 @@
    "title": "Auf Distanz - Podcast über Astronomie und Raumfahrt"
   },
   {
+   "source": "itunes:Baden-Württemberg",
+   "name": "Auf den Zahn gefühlt",
+   "artist": "Informationszentrum Zahn- und Mundgesundheit Baden-Württemberg",
+   "genre": "Medizin",
+   "itunes": "https://podcasts.apple.com/de/podcast/auf-den-zahn-gef%C3%BChlt/id1615576867?uo=4",
+   "feedUrl": "https://rss.buzzsprout.com/1958605.rss",
+   "ok": true,
+   "language": "de",
+   "episodes": 16,
+   "enclosures": 16,
+   "lastPub": "Fri, 08 May 2026 11:00:00 +0200",
+   "transcriptEpisodes": 0,
+   "transcriptTypes": [],
+   "durations": [
+    "906",
+    "1089",
+    "777",
+    "1268",
+    "1963",
+    "1274",
+    "1017",
+    "1019",
+    "709",
+    "1326"
+   ],
+   "title": "Auf den Zahn gefühlt"
+  },
+  {
    "source": "itunes:Autoindustrie",
    "name": "Auto Shop Marketing Pros: Business, Marketing and Growth Strategies for the Automotive Industry",
    "artist": "James F Griffin of Auto Shop Marketing Pros",
@@ -8504,34 +8691,6 @@
     "18:45"
    ],
    "title": "AutoMobil"
-  },
-  {
-   "source": "itunes:Büro Podcast",
-   "name": "AutoRAI Podcast",
-   "artist": "Buro N11",
-   "genre": "Rund ums Auto",
-   "itunes": "https://podcasts.apple.com/de/podcast/autorai-podcast/id1657193361?uo=4",
-   "feedUrl": "https://app.springcast.fm/podcast-xml/17355",
-   "ok": true,
-   "language": "nl",
-   "episodes": 59,
-   "enclosures": 59,
-   "lastPub": "Tue, 01 Dec 2026 14:44:00 +0100",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "0:40:41",
-    "0:43:13",
-    "0:38:21",
-    "0:42:06",
-    "0:42:54",
-    "0:39:13",
-    "0:39:59",
-    "0:42:51",
-    "0:43:54",
-    "0:40:33"
-   ],
-   "title": "AutoRAI Podcast"
   },
   {
    "source": "itunes:Autoindustrie",
@@ -8730,26 +8889,6 @@
    "title": "BRENNPUNKT-ORANGE.DE"
   },
   {
-   "source": "itunes:Ingenieur",
-   "name": "BaUmCast",
-   "artist": "Fachschaft Bau- und Umweltingenieurwesen",
-   "genre": "Bildung",
-   "itunes": "https://podcasts.apple.com/de/podcast/baumcast/id1561148756?uo=4",
-   "feedUrl": "https://podcast.fsbu.at/feed.xml",
-   "ok": true,
-   "language": "en",
-   "episodes": 2,
-   "enclosures": 2,
-   "lastPub": "Fri, 09 Apr 2021 07:00:00 +0000",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "36:19",
-    "16:56"
-   ],
-   "title": "BaUmCast"
-  },
-  {
    "source": "itunes:Jugendtrainer Fußball",
    "name": "Babbelwasser",
    "artist": "Denis & Marco",
@@ -8932,6 +9071,32 @@
     "00:39:32"
    ],
    "title": "Behind the Experts"
+  },
+  {
+   "source": "registry",
+   "name": "Beisenherz und Polak: Friendly Fire",
+   "registryId": "friendly_fire",
+   "feedUrl": "https://feeds.acast.com/public/shows/678e1585fc105e4d36334a03",
+   "ok": true,
+   "language": "de",
+   "episodes": 233,
+   "enclosures": 233,
+   "lastPub": "Thu, 10 Dec 2026 23:01:00 GMT",
+   "transcriptEpisodes": 0,
+   "transcriptTypes": [],
+   "durations": [
+    "46:15",
+    "48:57",
+    "55:06",
+    "30:37",
+    "49:06",
+    "41:17",
+    "56:21",
+    "7:45",
+    "43:48",
+    "48:16"
+   ],
+   "title": "Beisenherz und Polak – Friendly Fire"
   },
   {
    "source": "itunes:Kantine",
@@ -9176,29 +9341,6 @@
     "1359"
    ],
    "title": "Bohndesliga"
-  },
-  {
-   "source": "itunes:Ingenieur",
-   "name": "Books of Koschlik - Die vergessenen Schriften junger Ingenieure",
-   "artist": "Markus Koschlik",
-   "genre": "Wissenschaft",
-   "itunes": "https://podcasts.apple.com/de/podcast/books-of-koschlik-die-vergessenen-schriften-junger/id1657868996?uo=4",
-   "feedUrl": "https://top.podcaster.de/books-of-koschlik.rss",
-   "ok": true,
-   "language": "de",
-   "episodes": 5,
-   "enclosures": 5,
-   "lastPub": "Mon, 11 Mar 2024 19:10:37 +0000",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "00:31:15",
-    "00:28:27",
-    "00:30:21",
-    "00:54:43",
-    "1:14:40"
-   ],
-   "title": "Books of Koschlik - Die vergessenen Schriften junger Ingenieure"
   },
   {
    "source": "itunes:Bosch",
@@ -9876,54 +10018,6 @@
    "title": "Bundesliga Recap"
   },
   {
-   "source": "itunes:Büro Podcast",
-   "name": "Buro de Vries (Podcast)",
-   "artist": "Omrop Fryslân",
-   "genre": "Politik",
-   "itunes": "https://podcasts.apple.com/de/podcast/buro-de-vries-podcast/id1268635715?uo=4",
-   "feedUrl": "https://argyf2.omropfryslan.nl/xml/podcast/734685",
-   "ok": false,
-   "error": "<urlopen error timed out>"
-  },
-  {
-   "source": "itunes:Büro Podcast",
-   "name": "Buro de Vries (Podcast)",
-   "artist": "Omrop Fryslân",
-   "genre": "Politik",
-   "itunes": "https://podcasts.apple.com/de/podcast/buro-de-vries-podcast/id1893264401?uo=4",
-   "feedUrl": "https://tydlik.omropfryslan.nl/xml/podcast/734685",
-   "ok": true,
-   "language": "nl",
-   "episodes": 381,
-   "enclosures": 381,
-   "lastPub": "Thu, 20 Jul 2017 13:50:29 +0200",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "00:36:32",
-    "00:24:53",
-    "00:23:52",
-    "00:15:11",
-    "00:15:53",
-    "00:28:37",
-    "00:15:39",
-    "00:30:23",
-    "00:11:44",
-    "00:24:14"
-   ],
-   "title": "Buro de Vries (Podcast)"
-  },
-  {
-   "source": "itunes:Büro Podcast",
-   "name": "Buro de Vries Podcast - Nijsfoarum",
-   "artist": "Omrop Fryslân",
-   "genre": "Politik",
-   "itunes": "https://podcasts.apple.com/de/podcast/buro-de-vries-podcast-nijsfoarum/id1712622315?uo=4",
-   "feedUrl": "https://argyf2.omropfryslan.nl/xml/podcast/1200259",
-   "ok": false,
-   "error": "<urlopen error timed out>"
-  },
-  {
    "source": "itunes:Stuttgart",
    "name": "Börse Stuttgart",
    "artist": "Cornelia Frey, Richard Dittrich",
@@ -9976,34 +10070,6 @@
     "10:16"
    ],
    "title": "Büchersalon"
-  },
-  {
-   "source": "itunes:Büro Podcast",
-   "name": "Büroexperte Podcast",
-   "artist": "der Büro Experte",
-   "genre": "Wirtschaft",
-   "itunes": "https://podcasts.apple.com/de/podcast/b%C3%BCroexperte-podcast/id1435472287?uo=4",
-   "feedUrl": "https://feeds.feedburner.com/bueroexperte/",
-   "ok": true,
-   "language": "en",
-   "episodes": 67,
-   "enclosures": 67,
-   "lastPub": "Fri, 04 Dec 2026 15:09:53 +0000",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "00:31:29",
-    "00:43:48",
-    "00:31:08",
-    "00:31:38",
-    "00:35:58",
-    "00:12:49",
-    "00:15:12",
-    "00:17:28",
-    "00:53:19",
-    "00:42:07"
-   ],
-   "title": "Büroexperte Podcast"
   },
   {
    "source": "itunes:Stuttgart",
@@ -10277,7 +10343,7 @@
    "language": "de-DE",
    "episodes": 27,
    "enclosures": 27,
-   "lastPub": "Sun, 13 Dec 2026 09:01:10 GMT",
+   "lastPub": "Sun, 13 Dec 2026 22:28:33 GMT",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
@@ -10305,7 +10371,7 @@
    "language": "en-US",
    "episodes": 28,
    "enclosures": 28,
-   "lastPub": "Sun, 13 Dec 2026 09:01:10 GMT",
+   "lastPub": "Sun, 13 Dec 2026 22:28:33 GMT",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
@@ -10333,7 +10399,7 @@
    "language": "de",
    "episodes": 100,
    "enclosures": 100,
-   "lastPub": "Sun, 06 Dec 2026 09:30:52 +0000",
+   "lastPub": "Sun, 13 Dec 2026 09:30:54 +0000",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
@@ -10726,7 +10792,7 @@
    "language": "de",
    "episodes": 26,
    "enclosures": 26,
-   "lastPub": "Sun, 13 Dec 2026 09:52:07 +0100",
+   "lastPub": "Sun, 13 Dec 2026 23:07:02 +0100",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
@@ -10800,32 +10866,30 @@
    "title": "DQD | Das quadratische Duett"
   },
   {
-   "source": "itunes:Mercedes",
-   "name": "DROPPING IN with Mercedes Nicoll",
-   "artist": "Mercedes Nicoll",
-   "genre": "Mentale Gesundheit",
-   "itunes": "https://podcasts.apple.com/de/podcast/dropping-in-with-mercedes-nicoll/id1511440926?uo=4",
-   "feedUrl": "https://feeds.megaphone.fm/mercedes-nicoll",
+   "source": "registry",
+   "name": "DRINNIES",
+   "registryId": "drinnies",
+   "feedUrl": "https://feeds.acast.com/public/shows/686e98a6-24b8-4ca4-98bb-16ef4ade7aed",
    "ok": true,
-   "language": "en",
-   "episodes": 166,
-   "enclosures": 166,
-   "lastPub": "Thu, 10 Dec 2026 09:00:00 -0000",
+   "language": "de",
+   "episodes": 292,
+   "enclosures": 292,
+   "lastPub": "Mon, 07 Dec 2026 23:00:00 GMT",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
-    "2845",
-    "2663",
-    "1667",
-    "2141",
-    "2600",
-    "2344",
-    "501",
-    "558",
-    "4182",
-    "1993"
+    "42:47",
+    "34:40",
+    "43:23",
+    "41:06",
+    "40:44",
+    "37:25",
+    "41:49",
+    "38:20",
+    "41:39",
+    "46:05"
    ],
-   "title": "DROPPING IN with Mercedes Nicoll"
+   "title": "DRINNIES"
   },
   {
    "source": "itunes:Bosch",
@@ -10843,34 +10907,6 @@
    "transcriptTypes": [],
    "durations": [],
    "title": ""
-  },
-  {
-   "source": "itunes:Ingenieur",
-   "name": "Dans la peau d'une Ingénieure",
-   "artist": "FONDATION EPF",
-   "genre": "Selbstverwirklichung",
-   "itunes": "https://podcasts.apple.com/de/podcast/dans-la-peau-dune-ing%C3%A9nieure/id1880647464?uo=4",
-   "feedUrl": "https://feeds.podcastics.com/podcastics/podcasts/rss/8735_1952b4b6a2a713f044ef73926b87e4c4.rss",
-   "ok": true,
-   "language": "fr",
-   "episodes": 103,
-   "enclosures": 103,
-   "lastPub": "Tue, 26 May 2026 05:46:00 +0000",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "00:13:23",
-    "00:13:40",
-    "00:15:15",
-    "00:17:02",
-    "00:19:31",
-    "00:14:34",
-    "00:12:04",
-    "00:18:09",
-    "00:11:02",
-    "00:14:40"
-   ],
-   "title": "Dans la peau d'une Ingénieure"
   },
   {
    "source": "itunes:SWR3",
@@ -10899,34 +10935,6 @@
     "55:06"
    ],
    "title": "Dark Matters – Geheimnisse der Geheimdienste"
-  },
-  {
-   "source": "itunes:Büro Podcast",
-   "name": "Darum China! Der China-Podcast aus Thüringen",
-   "artist": "Schlüter, Linus Josef; Friedrich-Schiller-Universität Jena. Internationales Büro",
-   "genre": "Bildung",
-   "itunes": "https://podcasts.apple.com/de/podcast/darum-china-der-china-podcast-aus-th%C3%BCringen/id1779042670?uo=4",
-   "feedUrl": "https://www.db-thueringen.de/receive/dbt_mods_00063448?XSL.Style=podcast",
-   "ok": true,
-   "language": "de",
-   "episodes": 19,
-   "enclosures": 19,
-   "lastPub": "Sun, 01 Sep 2024 00:00:00 +0100",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "19:21",
-    "28:29",
-    "22:24",
-    "27:59",
-    "34:16",
-    "33:58",
-    "37:59",
-    "28:32",
-    "40:35",
-    "39:57"
-   ],
-   "title": "Darum China! Der China-Podcast aus Thüringen"
   },
   {
    "source": "itunes:Bundesliga",
@@ -11082,6 +11090,32 @@
    "title": "Das Perfekte Buch für den Moment - Deutschlandfunk Nova"
   },
   {
+   "source": "registry",
+   "name": "Das Podcast UFO",
+   "registryId": "podcast_ufo",
+   "feedUrl": "https://feeds.acast.com/public/shows/0301869f-de1f-4fac-97f9-ed5bf6faab23",
+   "ok": true,
+   "language": "de",
+   "episodes": 546,
+   "enclosures": 546,
+   "lastPub": "Sat, 12 Dec 2026 13:04:00 GMT",
+   "transcriptEpisodes": 0,
+   "transcriptTypes": [],
+   "durations": [
+    "1:12:51",
+    "1:10:35",
+    "1:09:32",
+    "1:11:34",
+    "1:09:25",
+    "1:08:11",
+    "1:13:07",
+    "1:01:55",
+    "1:03:57",
+    "1:10:26"
+   ],
+   "title": "DAS PODCAST UFO"
+  },
+  {
    "source": "library",
    "name": "Das Politikteil",
    "libraryId": "lib_das_politikteil",
@@ -11143,7 +11177,7 @@
    "language": "de",
    "episodes": 1310,
    "enclosures": 1310,
-   "lastPub": "Sun, 13 Dec 2026 09:12:31 +0100",
+   "lastPub": "Sun, 13 Dec 2026 22:16:34 +0100",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
@@ -11181,7 +11215,7 @@
    "language": "de",
    "episodes": 52,
    "enclosures": 52,
-   "lastPub": "Sun, 13 Dec 2026 09:06:45 +0100",
+   "lastPub": "Sun, 13 Dec 2026 22:06:47 +0100",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
@@ -11272,51 +11306,6 @@
     "6:45"
    ],
    "title": "David Schwab, Ph.D."
-  },
-  {
-   "source": "itunes:Ingenieur",
-   "name": "De Digitale Ingenieur",
-   "artist": "Witteveen+Bos",
-   "genre": "Technologie",
-   "itunes": "https://podcasts.apple.com/de/podcast/de-digitale-ingenieur/id1639313529?uo=4",
-   "feedUrl": "https://anchor.fm/s/9bab831c/podcast/rss",
-   "ok": true,
-   "language": "",
-   "episodes": 6,
-   "enclosures": 6,
-   "lastPub": "Mon, 17 Apr 2023 22:00:00 GMT",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "00:19:21",
-    "00:17:24",
-    "00:22:16",
-    "00:18:20",
-    "00:21:12",
-    "00:20:16"
-   ],
-   "title": "De Digitale Ingenieur"
-  },
-  {
-   "source": "itunes:Büro Podcast",
-   "name": "De Hort Op - Een podcast door Buro Lust",
-   "artist": "De Hort Op",
-   "genre": "Selbstverwirklichung",
-   "itunes": "https://podcasts.apple.com/de/podcast/de-hort-op-een-podcast-door-buro-lust/id1572435232?uo=4",
-   "feedUrl": "https://anchor.fm/s/5cf3e0ec/podcast/rss",
-   "ok": true,
-   "language": "",
-   "episodes": 3,
-   "enclosures": 3,
-   "lastPub": "Wed, 16 Jun 2021 14:51:05 GMT",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "00:59:56",
-    "00:01:38",
-    "00:41:54"
-   ],
-   "title": "De Hort Op - Een podcast door Buro Lust"
   },
   {
    "source": "itunes:Kantine",
@@ -11706,25 +11695,6 @@
    "title": "Der Politikpodcast"
   },
   {
-   "source": "itunes:Büro Podcast",
-   "name": "Der Reisebüro Podcast",
-   "artist": "Ricco Gross",
-   "genre": "Wirtschaft",
-   "itunes": "https://podcasts.apple.com/de/podcast/der-reiseb%C3%BCro-podcast/id6828423354?uo=4",
-   "feedUrl": "https://media.rss.com/die-reiseburo-akademie-von-ricco-gross/feed.xml",
-   "ok": true,
-   "language": "de",
-   "episodes": 1,
-   "enclosures": 1,
-   "lastPub": "Thu, 29 Oct 2026 12:27:41 GMT",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "7314"
-   ],
-   "title": "Der Reisebüro Podcast"
-  },
-  {
    "source": "library",
    "name": "Der Rest ist Geschichte",
    "libraryId": "lib_der_rest_ist_geschichte",
@@ -11831,34 +11801,6 @@
    "title": "Des isch no Fuessball - Der Fußballpodcast aus dem Dreiländereck"
   },
   {
-   "source": "itunes:Ingenieur",
-   "name": "Dessine-moi... une ingénieure !",
-   "artist": "EPFL Podcast",
-   "genre": "Wissenschaft",
-   "itunes": "https://podcasts.apple.com/de/podcast/dessine-moi-une-ing%C3%A9nieure/id1883006886?uo=4",
-   "feedUrl": "https://feeds.podcastics.com/podcastics/podcasts/rss/8955_b82189b0bca4fd29fdc396de9c732455.rss",
-   "ok": true,
-   "language": "fr",
-   "episodes": 12,
-   "enclosures": 12,
-   "lastPub": "Thu, 12 Nov 2026 10:00:00 +0000",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "00:35:06",
-    "00:37:40",
-    "00:57:45",
-    "00:38:13",
-    "00:46:57",
-    "01:09:49",
-    "00:47:08",
-    "00:39:16",
-    "00:27:11",
-    "00:42:49"
-   ],
-   "title": "Dessine-moi... une ingénieure !"
-  },
-  {
    "source": "itunes:Talk Podcast deutsch",
    "name": "Deutsch Talk - Deutsch Talk",
    "artist": "SBS",
@@ -11893,7 +11835,7 @@
    "language": "de",
    "episodes": 100,
    "enclosures": 100,
-   "lastPub": "Sun, 13 Dec 2026 08:55:23 GMT",
+   "lastPub": "Sun, 13 Dec 2026 22:28:24 GMT",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
@@ -11939,34 +11881,6 @@
    "title": "Deutsches Geplapper - Echtes Deutsch lernen"
   },
   {
-   "source": "itunes:Ingenieur",
-   "name": "Deutsches Ingenieurblatt",
-   "artist": "Rauh Medien",
-   "genre": "Technologie",
-   "itunes": "https://podcasts.apple.com/de/podcast/deutsches-ingenieurblatt/id1791719726?uo=4",
-   "feedUrl": "https://anchor.fm/s/f54757fc/podcast/rss",
-   "ok": true,
-   "language": "",
-   "episodes": 57,
-   "enclosures": 57,
-   "lastPub": "Thu, 29 Oct 2026 07:00:00 GMT",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "00:27:37",
-    "00:40:35",
-    "00:34:37",
-    "00:34:40",
-    "00:29:41",
-    "00:17:35",
-    "00:22:28",
-    "00:24:15",
-    "00:24:28",
-    "00:18:40"
-   ],
-   "title": "Deutsches Ingenieurblatt"
-  },
-  {
    "source": "library",
    "name": "Deutschlandfunk aktuell",
    "libraryId": "lib_deutschlandfunk_aktuell",
@@ -11975,10 +11889,12 @@
    "language": "de-DE",
    "episodes": 41,
    "enclosures": 41,
-   "lastPub": "Sat, 12 Dec 2026 19:19:00 +0100",
+   "lastPub": "Sun, 13 Dec 2026 21:17:18 +0100",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
+    "03:38",
+    "03:56",
     "02:55",
     "03:46",
     "04:08",
@@ -11986,9 +11902,7 @@
     "04:49",
     "01:48",
     "05:51",
-    "05:24",
-    "03:36",
-    "04:30"
+    "05:24"
    ],
    "title": "Deutschlandfunk aktuell"
   },
@@ -12111,12 +12025,13 @@
    "feedUrl": "https://anchor.fm/s/1013a43f8/podcast/rss",
    "ok": true,
    "language": "",
-   "episodes": 697,
-   "enclosures": 697,
-   "lastPub": "Thu, 10 Dec 2026 19:41:37 GMT",
+   "episodes": 698,
+   "enclosures": 698,
+   "lastPub": "Sun, 13 Dec 2026 17:00:00 GMT",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
+    "01:22:35",
     "02:40:33",
     "02:22:39",
     "00:45:10",
@@ -12125,8 +12040,7 @@
     "02:36:16",
     "01:02:26",
     "02:03:07",
-    "01:13:44",
-    "02:44:57"
+    "01:13:44"
    ],
    "title": "Die Deutschen Podcast"
   },
@@ -12212,7 +12126,7 @@
    "language": "de",
    "episodes": 246,
    "enclosures": 246,
-   "lastPub": "Sun, 13 Dec 2026 09:51:33 +0100",
+   "lastPub": "Sun, 13 Dec 2026 23:06:32 +0100",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
@@ -12296,6 +12210,7 @@
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
+    "00:57:54",
     "00:56:10",
     "00:43:18",
     "00:57:20",
@@ -12304,8 +12219,7 @@
     "00:52:27",
     "01:03:31",
     "00:51:47",
-    "01:00:42",
-    "00:48:38"
+    "01:00:42"
    ],
    "title": "Die Literaturagenten"
   },
@@ -12344,20 +12258,20 @@
    "language": "de-DE",
    "episodes": 10,
    "enclosures": 10,
-   "lastPub": "Sun, 13 Dec 2026 09:05:44 +0100",
+   "lastPub": "Sun, 13 Dec 2026 17:03:49 +0100",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
-    "04:58",
+    "10:00",
+    "05:00",
+    "05:00",
+    "05:01",
+    "10:00",
+    "05:01",
+    "05:00",
+    "05:01",
     "04:59",
-    "09:58",
-    "04:56",
-    "04:59",
-    "05:00",
-    "05:00",
-    "05:00",
-    "05:03",
-    "05:00"
+    "04:59"
    ],
    "title": "Die Nachrichten"
   },
@@ -12510,7 +12424,7 @@
    "language": "de",
    "episodes": 10,
    "enclosures": 10,
-   "lastPub": "Sun, 13 Dec 2026 09:52:10 +0100",
+   "lastPub": "Sun, 13 Dec 2026 23:07:05 +0100",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
@@ -12542,6 +12456,7 @@
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
+    "29:37",
     "36:13",
     "30:56",
     "30:14",
@@ -12550,8 +12465,7 @@
     "28:08",
     "24:58",
     "29:19",
-    "30:28",
-    "33:58"
+    "30:28"
    ],
    "title": "Die Reportage"
   },
@@ -12854,34 +12768,6 @@
     "1483"
    ],
    "title": "Dimensionen"
-  },
-  {
-   "source": "itunes:Ingenieur",
-   "name": "Discussions d'Ingénieurs",
-   "artist": "Thomas l'Ingénieur",
-   "genre": "Karriere",
-   "itunes": "https://podcasts.apple.com/de/podcast/discussions-ding%C3%A9nieurs/id1600219578?uo=4",
-   "feedUrl": "https://anchor.fm/s/728f17f0/podcast/rss",
-   "ok": true,
-   "language": "",
-   "episodes": 68,
-   "enclosures": 68,
-   "lastPub": "Wed, 18 Feb 2026 07:00:00 GMT",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "01:10:31",
-    "00:47:19",
-    "00:41:29",
-    "00:32:13",
-    "01:16:32",
-    "00:48:06",
-    "00:47:28",
-    "00:55:12",
-    "00:48:52",
-    "00:28:18"
-   ],
-   "title": "Discussions d'Ingénieurs"
   },
   {
    "source": "itunes:Job Podcast",
@@ -13204,32 +13090,30 @@
    "title": "Dreimal freie Meinung - Der Debatten Podcast"
   },
   {
-   "source": "itunes:Ingenieur",
-   "name": "Druckwelle – ingenieur.de-Podcast zur Additiven Fertigung",
-   "artist": "ingenieur.de in Kooperation mit VDI nachrichten",
-   "genre": "Technologie",
-   "itunes": "https://podcasts.apple.com/de/podcast/druckwelle-ingenieur-de-podcast-zur-additiven-fertigung/id1530319787?uo=4",
-   "feedUrl": "https://druckwelle.podigee.io/feed/mp3",
+   "source": "registry",
+   "name": "Duschbier",
+   "registryId": "duschbier",
+   "feedUrl": "https://anchor.fm/s/112e32b88/podcast/rss",
    "ok": true,
-   "language": "de",
-   "episodes": 104,
-   "enclosures": 104,
-   "lastPub": "Thu, 03 Sep 2020 04:03:12 +0000",
+   "language": "",
+   "episodes": 187,
+   "enclosures": 187,
+   "lastPub": "Thu, 03 Dec 2026 08:43:03 GMT",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
-    "3128",
-    "2421",
-    "1452",
-    "2462",
-    "2457",
-    "1869",
-    "1946",
-    "1640",
-    "2376",
-    "2037"
+    "01:05:05",
+    "01:00:16",
+    "00:55:38",
+    "00:51:34",
+    "00:57:25",
+    "00:51:01",
+    "01:04:03",
+    "00:47:34",
+    "01:03:50",
+    "01:08:15"
    ],
-   "title": "Druckwelle – ingenieur.de-Podcast zur Additiven Fertigung"
+   "title": "Duschbier"
   },
   {
    "source": "itunes:Schwäbisch",
@@ -13288,25 +13172,6 @@
    "title": "ELCHTASTISCH – der Fußball-Podcast der TSG Hoffenheim für Kids"
   },
   {
-   "source": "itunes:Mercedes",
-   "name": "ERRÓNEAMENTE Ep 2. El ERROR DE AUTOSERVICIO",
-   "artist": "Mercedes Santos",
-   "genre": "Mentale Gesundheit",
-   "itunes": "https://podcasts.apple.com/de/podcast/err%C3%B3neamente-ep-2-el-error-de-autoservicio/id6833844891?uo=4",
-   "feedUrl": "https://feeds.ivoox.com/feed_fg_f13253578_filtro_1.xml",
-   "ok": true,
-   "language": "es-ES",
-   "episodes": 1,
-   "enclosures": 1,
-   "lastPub": "Thu, 12 Nov 2026 09:44:17 +0100",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "16:17"
-   ],
-   "title": "ERRÓNEAMENTE Ep 2. El ERROR DE AUTOSERVICIO"
-  },
-  {
    "source": "itunes:Fußball Taktik",
    "name": "Ebbelwoi & Cola - Der Eintracht-Podcast",
    "artist": "Oliver Hößel",
@@ -13342,10 +13207,11 @@
    "language": "de",
    "episodes": 100,
    "enclosures": 100,
-   "lastPub": "Sun, 13 Dec 2026 07:00:00 +0100",
+   "lastPub": "Sun, 13 Dec 2026 18:00:00 +0100",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
+    "1710",
     "1584",
     "1706",
     "2551",
@@ -13354,8 +13220,7 @@
     "2440",
     "2445",
     "1522",
-    "1686",
-    "1587"
+    "1686"
    ],
    "title": "Echo der Zeit"
   },
@@ -13386,6 +13251,32 @@
    "title": "Echtzeit"
   },
   {
+   "source": "registry",
+   "name": "Edeltalk",
+   "registryId": "edeltalk",
+   "feedUrl": "https://feeds.nexx.cloud/12381/PNPAN7FYIU0ZBFW",
+   "ok": true,
+   "language": "de-DE",
+   "episodes": 432,
+   "enclosures": 432,
+   "lastPub": "Mon, 26 Nov 2018 06:00:00 +0000",
+   "transcriptEpisodes": 0,
+   "transcriptTypes": [],
+   "durations": [
+    "00:47:36",
+    "00:52:51",
+    "00:56:02",
+    "00:56:10",
+    "00:56:10",
+    "00:53:03",
+    "00:56:46",
+    "00:58:38",
+    "00:51:16",
+    "00:58:09"
+   ],
+   "title": "Edeltalk - mit Dominik &amp; Kevin"
+  },
+  {
    "source": "itunes:Stuttgart",
    "name": "EfA Stuttgart - Der Podcast",
    "artist": "EfA Stuttgart",
@@ -13412,25 +13303,6 @@
     "00:25:12"
    ],
    "title": "EfA Stuttgart - Der Podcast"
-  },
-  {
-   "source": "itunes:Ingenieur",
-   "name": "Ein Raketeningenieur und ein Designer",
-   "artist": "Farid und Tamim",
-   "genre": "Gesellschaft und Kultur",
-   "itunes": "https://podcasts.apple.com/de/podcast/ein-raketeningenieur-und-ein-designer/id1772681330?uo=4",
-   "feedUrl": "https://anchor.fm/s/fbf8be10/podcast/rss",
-   "ok": true,
-   "language": "",
-   "episodes": 1,
-   "enclosures": 1,
-   "lastPub": "Sun, 08 Dec 2024 13:22:00 GMT",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "00:40:07"
-   ],
-   "title": "Ein Raketeningenieur und ein Designer"
   },
   {
    "source": "registry",
@@ -13467,7 +13339,7 @@
    "language": "de-DE",
    "episodes": 100,
    "enclosures": 100,
-   "lastPub": "Fri, 11 Dec 2026 15:03:33 +0100",
+   "lastPub": "Sun, 13 Dec 2026 14:49:30 +0100",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
@@ -13517,22 +13389,22 @@
    "feedUrl": "https://feeds.br.de/eins-zu-eins-der-talk/feed.xml",
    "ok": true,
    "language": "de-DE",
-   "episodes": 395,
-   "enclosures": 395,
-   "lastPub": "Sat, 12 Dec 2026 16:00:00 +0100",
+   "episodes": 396,
+   "enclosures": 396,
+   "lastPub": "Sun, 13 Dec 2026 16:00:00 +0100",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
+    "00:39:27",
     "00:39:08",
     "00:43:59",
     "00:43:11",
-    "00:45:15",
     "00:37:07",
+    "00:45:15",
     "00:38:48",
     "00:38:27",
-    "00:43:41",
     "00:40:26",
-    "00:40:12"
+    "00:43:41"
    ],
    "title": "Eins zu Eins. Der Talk"
   },
@@ -13580,34 +13452,6 @@
    "transcriptTypes": [],
    "durations": [],
    "title": ""
-  },
-  {
-   "source": "itunes:Ingenieur",
-   "name": "ElektroKompass",
-   "artist": "IDDP – Ingenieurbüro Dr.-Ing. Dirk Peters",
-   "genre": "Technologie",
-   "itunes": "https://podcasts.apple.com/de/podcast/elektrokompass/id1850717000?uo=4",
-   "feedUrl": "https://anchor.fm/s/109473f4c/podcast/rss",
-   "ok": true,
-   "language": "",
-   "episodes": 49,
-   "enclosures": 49,
-   "lastPub": "Wed, 28 Oct 2026 06:11:00 GMT",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "00:17:05",
-    "00:14:58",
-    "00:28:50",
-    "00:25:44",
-    "00:14:09",
-    "00:20:15",
-    "00:17:43",
-    "00:18:37",
-    "00:20:29",
-    "00:14:22"
-   ],
-   "title": "ElektroKompass"
   },
   {
    "source": "itunes:Porsche",
@@ -13666,34 +13510,6 @@
    "title": "English, please! – ZEIT Sprachen"
   },
   {
-   "source": "itunes:Handwerk",
-   "name": "Erfolgsbausteine – Der Podcast für Bauunternehmer, Handwerk, Hersteller & Vermieter von Bauequipment",
-   "artist": "Zelic Consulting",
-   "genre": "Firmengründung",
-   "itunes": "https://podcasts.apple.com/de/podcast/erfolgsbausteine-der-podcast-f%C3%BCr-bauunternehmer-handwerk/id1811411207?uo=4",
-   "feedUrl": "https://anchor.fm/s/104082104/podcast/rss",
-   "ok": true,
-   "language": "",
-   "episodes": 29,
-   "enclosures": 29,
-   "lastPub": "Fri, 04 Dec 2026 05:00:00 GMT",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "00:52:36",
-    "01:02:25",
-    "00:53:23",
-    "00:55:15",
-    "00:53:31",
-    "00:52:13",
-    "00:45:19",
-    "00:57:49",
-    "00:43:00",
-    "01:01:07"
-   ],
-   "title": "Erfolgsbausteine – Der Podcast für Bauunternehmer, Handwerk, Hersteller &amp; Vermieter von Bauequipment"
-  },
-  {
    "source": "itunes:Auto Podcast",
    "name": "Erst fahren, dann reden - der AUTO BILD Podcast",
    "artist": "AUTO BILD",
@@ -13720,6 +13536,34 @@
     "5489"
    ],
    "title": "Erst fahren, dann reden - der AUTO BILD Podcast"
+  },
+  {
+   "source": "itunes:Alltag",
+   "name": "Erste Hilfe für Alltagshelden",
+   "artist": "Erste Hilfe Für Alltagshelden",
+   "genre": "Freizeit",
+   "itunes": "https://podcasts.apple.com/de/podcast/erste-hilfe-f%C3%BCr-alltagshelden/id1508115115?uo=4",
+   "feedUrl": "https://anchor.fm/s/1c43eed4/podcast/rss",
+   "ok": true,
+   "language": "",
+   "episodes": 17,
+   "enclosures": 17,
+   "lastPub": "Fri, 23 Dec 2022 10:03:31 GMT",
+   "transcriptEpisodes": 0,
+   "transcriptTypes": [],
+   "durations": [
+    "01:01:54",
+    "00:45:30",
+    "00:41:23",
+    "00:48:59",
+    "01:04:38",
+    "00:47:52",
+    "00:51:24",
+    "00:28:30",
+    "00:19:32",
+    "00:34:00"
+   ],
+   "title": "Erste Hilfe für Alltagshelden"
   },
   {
    "source": "library",
@@ -14234,7 +14078,7 @@
    "language": "de",
    "episodes": 12,
    "enclosures": 12,
-   "lastPub": "Sun, 13 Dec 2026 09:56:32 +0100",
+   "lastPub": "Sun, 13 Dec 2026 23:06:33 +0100",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
@@ -14306,34 +14150,6 @@
     "2535"
    ],
    "title": "Fitmacher"
-  },
-  {
-   "source": "itunes:Ingenieur",
-   "name": "Fitness mit M.A.R.K. - Abnehmen, Muskelaufbau, Ernährung und Gesundheit",
-   "artist": "Mark Maslow | Fitness Coach, Ingenieur & Dranbleiber",
-   "genre": "Fitness",
-   "itunes": "https://podcasts.apple.com/de/podcast/fitness-mit-m-a-r-k-abnehmen-muskelaufbau-ern%C3%A4hrung/id912202697?uo=4",
-   "feedUrl": "https://feeds.acast.com/public/shows/67bdac6336fc42b73fe1d52d",
-   "ok": true,
-   "language": "de",
-   "episodes": 654,
-   "enclosures": 654,
-   "lastPub": "Tue, 08 Dec 2026 00:00:00 GMT",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "32:03",
-    "32:57",
-    "1:46:42",
-    "38:35",
-    "40:55",
-    "1:26:03",
-    "28:34",
-    "35:46",
-    "1:34:22",
-    "42:17"
-   ],
-   "title": "Fitness mit M.A.R.K. - Abnehmen, Muskelaufbau, Ernährung und Gesundheit"
   },
   {
    "source": "itunes:Schichtarbeit",
@@ -14499,28 +14315,6 @@
    "title": "From KNOW-HOW to WOW"
   },
   {
-   "source": "itunes:Ingenieur",
-   "name": "From kebab to ingénieur",
-   "artist": "Nathanso",
-   "genre": "Bildung",
-   "itunes": "https://podcasts.apple.com/de/podcast/from-kebab-to-ing%C3%A9nieur/id1739135138?uo=4",
-   "feedUrl": "https://anchor.fm/s/f439f838/podcast/rss",
-   "ok": true,
-   "language": "",
-   "episodes": 4,
-   "enclosures": 4,
-   "lastPub": "Tue, 03 Dec 2024 11:05:12 GMT",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "01:07:54",
-    "01:46:07",
-    "01:42:00",
-    "00:47:46"
-   ],
-   "title": "From kebab to ingénieur"
-  },
-  {
    "source": "itunes:Bundesliga",
    "name": "Fubbes - Der Fußball-/Bundesliga Podcast für Kinder",
    "artist": "Fubbes - Der erste Fußball-/ Bundesliga-Podcast für Kinder",
@@ -14569,34 +14363,6 @@
     "00:14:31"
    ],
    "title": "Functional Basics mit Carsten Wölffling • Für mehr Leichtigkeit im Leben! • #GesundheitIstFürAlleDa"
-  },
-  {
-   "source": "itunes:Büro Podcast",
-   "name": "Funk aus Nah-Ost - der Podcast zum Nachbarschaftsmagazin RawafedZusammenfluss",
-   "artist": "InteraXion - Willkommensbüro und Wohnraumberatung (offensiv'91 e.V.)",
-   "genre": "Gesellschaft und Kultur",
-   "itunes": "https://podcasts.apple.com/de/podcast/funk-aus-nah-ost-der-podcast-zum-nachbarschaftsmagazin/id1541455700?uo=4",
-   "feedUrl": "https://anchor.fm/s/3dbc3044/podcast/rss",
-   "ok": true,
-   "language": "",
-   "episodes": 12,
-   "enclosures": 12,
-   "lastPub": "Tue, 30 Aug 2022 10:15:30 GMT",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "00:59:53",
-    "01:10:09",
-    "00:26:07",
-    "00:42:21",
-    "00:05:06",
-    "00:10:13",
-    "00:09:05",
-    "00:17:43",
-    "00:28:38",
-    "01:06:36"
-   ],
-   "title": "Funk aus Nah-Ost - der Podcast zum Nachbarschaftsmagazin RawafedZusammenfluss"
   },
   {
    "source": "itunes:Fußball Podcast",
@@ -14652,7 +14418,7 @@
    "language": "de",
    "episodes": 13,
    "enclosures": 13,
-   "lastPub": "Sun, 13 Dec 2026 09:51:57 +0100",
+   "lastPub": "Sun, 13 Dec 2026 23:06:54 +0100",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
@@ -15051,6 +14817,32 @@
    "title": "Great Job Podcast"
   },
   {
+   "source": "registry",
+   "name": "Großkreutz & Küpper: Viertelstunde Fußball",
+   "registryId": "grosskreutz_kuepper",
+   "feedUrl": "https://anchor.fm/s/101907534/podcast/rss",
+   "ok": true,
+   "language": "",
+   "episodes": 209,
+   "enclosures": 209,
+   "lastPub": "Fri, 11 Dec 2026 02:14:05 GMT",
+   "transcriptEpisodes": 0,
+   "transcriptTypes": [],
+   "durations": [
+    "00:45:34",
+    "01:11:58",
+    "00:27:51",
+    "00:38:46",
+    "00:38:12",
+    "00:40:52",
+    "00:37:40",
+    "00:44:49",
+    "00:42:03",
+    "00:40:23"
+   ],
+   "title": "GROßKREUTZ &amp; KÜPPER - VIERTELSTUNDE FUSSBALL"
+  },
+  {
    "source": "itunes:Stuttgarter Zeitung",
    "name": "Gute Nachtgeschichten",
    "artist": "Stuttgarter Zeitung",
@@ -15317,34 +15109,6 @@
    "title": "Handwerk spricht mit ..."
   },
   {
-   "source": "itunes:Büro Podcast",
-   "name": "Hausach Podcast",
-   "artist": "Kultur- und Tourismusbüro Hausach",
-   "genre": "Gesellschaft und Kultur",
-   "itunes": "https://podcasts.apple.com/de/podcast/hausach-podcast/id1552706515?uo=4",
-   "feedUrl": "https://podcastf0eb36.podigee.io/feed/mp3",
-   "ok": true,
-   "language": "de",
-   "episodes": 10,
-   "enclosures": 10,
-   "lastPub": "Mon, 08 Feb 2021 15:26:47 +0000",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "586",
-    "892",
-    "864",
-    "954",
-    "1195",
-    "846",
-    "1811",
-    "1574",
-    "1229",
-    "1693"
-   ],
-   "title": "Hausach Podcast"
-  },
-  {
    "source": "itunes:Werkstatt",
    "name": "Hausarbeit Werkstatt",
    "artist": "hausarbeitschreibenlassen",
@@ -15418,62 +15182,6 @@
     "00:46:25"
    ],
    "title": "Hensel und Bremen"
-  },
-  {
-   "source": "itunes:Mercedes",
-   "name": "Her Unapologetic Life Podcast with Mercedes | Therapeutic Coaching for Women",
-   "artist": "Mercedes Saurbaugh, Owner of Into The Woods Retreat + Therapeutic Coach",
-   "genre": "Selbstverwirklichung",
-   "itunes": "https://podcasts.apple.com/de/podcast/her-unapologetic-life-podcast-with-mercedes/id1526728991?uo=4",
-   "feedUrl": "https://feed.podbean.com/herunapologeticlife/feed.xml",
-   "ok": true,
-   "language": "en",
-   "episodes": 100,
-   "enclosures": 100,
-   "lastPub": "Wed, 01 Jan 2025 19:45:22 -0500",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "1772",
-    "1530",
-    "1420",
-    "1236",
-    "1080",
-    "1270",
-    "966",
-    "994",
-    "1125",
-    "1003"
-   ],
-   "title": "Her Unapologetic Life Podcast with Mercedes | Therapeutic Coaching for Women"
-  },
-  {
-   "source": "itunes:Alltag",
-   "name": "Herr und Frau Alltag in Psychotherapie",
-   "artist": "Herr und Frau Alltag",
-   "genre": "Mentale Gesundheit",
-   "itunes": "https://podcasts.apple.com/de/podcast/herr-und-frau-alltag-in-psychotherapie/id1566068770?uo=4",
-   "feedUrl": "https://anchor.fm/s/597fa608/podcast/rss",
-   "ok": true,
-   "language": "",
-   "episodes": 13,
-   "enclosures": 13,
-   "lastPub": "Thu, 24 Feb 2022 09:39:58 GMT",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "00:20:17",
-    "00:19:38",
-    "01:06:19",
-    "01:10:07",
-    "01:09:36",
-    "01:12:37",
-    "00:54:42",
-    "01:02:54",
-    "01:12:29",
-    "01:05:08"
-   ],
-   "title": "Herr und Frau Alltag in Psychotherapie"
   },
   {
    "source": "itunes:Handwerk",
@@ -15651,6 +15359,7 @@
    "transcriptTypes": [],
    "durations": [
     "00:47",
+    "30:03",
     "29:49",
     "30:00",
     "29:52",
@@ -15658,8 +15367,7 @@
     "29:49",
     "29:52",
     "30:00",
-    "29:55",
-    "29:47"
+    "29:55"
    ],
    "title": "Hintergrund Politik"
   },
@@ -15768,32 +15476,30 @@
    "title": "Hintergrund Wissen und Bildung"
   },
   {
-   "source": "itunes:Büro Podcast",
-   "name": "Hot Artist Podcast",
-   "artist": "Buro Beat",
-   "genre": "Darstellende Kunst",
-   "itunes": "https://podcasts.apple.com/de/podcast/hot-artist-podcast/id1716305010?uo=4",
-   "feedUrl": "https://anchor.fm/s/e6a1359c/podcast/rss",
+   "source": "registry",
+   "name": "Hobbylos",
+   "registryId": "hobbylos",
+   "feedUrl": "https://feeds.megaphone.fm/GLT8915357524",
    "ok": true,
-   "language": "",
-   "episodes": 132,
-   "enclosures": 132,
-   "lastPub": "Mon, 07 Dec 2026 05:00:00 GMT",
+   "language": "de",
+   "episodes": 265,
+   "enclosures": 265,
+   "lastPub": "Fri, 11 Dec 2026 23:00:00 -0000",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
-    "00:53:00",
-    "00:54:03",
-    "00:54:25",
-    "00:46:42",
-    "00:45:38",
-    "00:51:39",
-    "00:52:16",
-    "00:54:08",
-    "00:43:34",
-    "00:55:02"
+    "3938",
+    "4418",
+    "4780",
+    "4350",
+    "4592",
+    "4852",
+    "4003",
+    "4538",
+    "3792",
+    "4038"
    ],
-   "title": "Hot Artist Podcast"
+   "title": "Hobbylos"
   },
   {
    "source": "itunes:Schwäbisch Mundart",
@@ -15975,29 +15681,6 @@
     "01:08:43"
    ],
    "title": "Hübschesöhne - Wie ehrlich bist du zu deinem besten Freund?"
-  },
-  {
-   "source": "itunes:Ingenieur",
-   "name": "IA pour les ingénieurs de l’eau",
-   "artist": "Ehsan M. Pajooh",
-   "genre": "Naturwissenschaften",
-   "itunes": "https://podcasts.apple.com/de/podcast/ia-pour-les-ing%C3%A9nieurs-de-leau/id6819050865?uo=4",
-   "feedUrl": "https://feeds.captivate.fm/ai-for-water-engineers-fr/",
-   "ok": true,
-   "language": "",
-   "episodes": 5,
-   "enclosures": 5,
-   "lastPub": "Sun, 04 Oct 2026 21:40:00 +0200",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "12:34",
-    "17:21",
-    "13:55",
-    "14:42",
-    "13:03"
-   ],
-   "title": "IA pour les ingénieurs de l’eau"
   },
   {
    "source": "library",
@@ -16259,25 +15942,6 @@
     "00:10:40"
    ],
    "title": "IndustrialMoments Podcast (IndustrialMoments Laberpodcast)"
-  },
-  {
-   "source": "itunes:Ingenieur",
-   "name": "Ingenieure in Hessen",
-   "artist": "Ingenieurkammer Hessen",
-   "genre": "Bildung",
-   "itunes": "https://podcasts.apple.com/de/podcast/ingenieure-in-hessen/id1530447590?uo=4",
-   "feedUrl": "https://5qb6zn.podcaster.de/ingenieurkammerhessen.rss",
-   "ok": true,
-   "language": "de",
-   "episodes": 1,
-   "enclosures": 1,
-   "lastPub": "Mon, 22 Dec 2025 13:54:11 +0000",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "00:14:40"
-   ],
-   "title": "Ingenieure in Hessen"
   },
   {
    "source": "library",
@@ -16670,34 +16334,6 @@
    "title": "Jacky‘s Existierender Podcast"
   },
   {
-   "source": "itunes:Büro Podcast",
-   "name": "Jagdfamilie - zwischen Büro, Revier und Kinderzimmer",
-   "artist": "podcasts",
-   "genre": "Hobbys",
-   "itunes": "https://podcasts.apple.com/de/podcast/jagdfamilie-zwischen-b%C3%BCro-revier-und-kinderzimmer/id6807319793?uo=4",
-   "feedUrl": "https://feeds.acast.com/public/shows/6a8ed20b872783b80016fcc6",
-   "ok": true,
-   "language": "de",
-   "episodes": 10,
-   "enclosures": 10,
-   "lastPub": "Fri, 04 Dec 2026 07:00:00 GMT",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "42:45",
-    "50:12",
-    "59:32",
-    "56:22",
-    "33:00",
-    "44:31",
-    "33:01",
-    "32:56",
-    "21:46",
-    "1:28"
-   ],
-   "title": "Jagdfamilie - zwischen Büro, Revier und Kinderzimmer"
-  },
-  {
    "source": "itunes:Job Podcast",
    "name": "Job Podcast",
    "artist": "Job Podcast",
@@ -16802,25 +16438,6 @@
    "title": "Judge John Hodgman"
   },
   {
-   "source": "itunes:Büro Podcast",
-   "name": "Jung podcast",
-   "artist": "Buro Jung",
-   "genre": "Kurse",
-   "itunes": "https://podcasts.apple.com/de/podcast/jung-podcast/id1572583391?uo=4",
-   "feedUrl": "https://anchor.fm/s/5fb03fd8/podcast/rss",
-   "ok": true,
-   "language": "",
-   "episodes": 1,
-   "enclosures": 1,
-   "lastPub": "Mon, 14 Jun 2021 09:51:41 GMT",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "00:18:44"
-   ],
-   "title": "Jung podcast"
-  },
-  {
    "source": "itunes:Straßenumfrage",
    "name": "KEINE FREUNDE",
    "artist": "Nihan und Gülcin",
@@ -16829,12 +16446,13 @@
    "feedUrl": "https://anchor.fm/s/fc6f424c/podcast/rss",
    "ok": true,
    "language": "",
-   "episodes": 218,
-   "enclosures": 218,
-   "lastPub": "Wed, 09 Dec 2026 20:40:33 GMT",
+   "episodes": 219,
+   "enclosures": 219,
+   "lastPub": "Sun, 13 Dec 2026 12:35:47 GMT",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
+    "01:00:50",
     "00:59:00",
     "01:01:58",
     "00:57:56",
@@ -16843,8 +16461,7 @@
     "00:59:23",
     "01:00:21",
     "00:59:19",
-    "00:47:48",
-    "01:01:39"
+    "00:47:48"
    ],
    "title": "KEINE FREUNDE"
   },
@@ -16929,6 +16546,32 @@
     "00:57:38"
    ],
    "title": "KREIS.LIGA.KULT!"
+  },
+  {
+   "source": "registry",
+   "name": "Kalk & Welk",
+   "registryId": "kalk_und_welk",
+   "feedUrl": "https://www.radioeins.de/archiv/podcast/kalk_welk.xml/feed=podcast.xml",
+   "ok": true,
+   "language": "de",
+   "episodes": 100,
+   "enclosures": 100,
+   "lastPub": "Tue, 25 Aug 2026 15:11:28 +0200",
+   "transcriptEpisodes": 0,
+   "transcriptTypes": [],
+   "durations": [
+    "01:02:31",
+    "00:55:05",
+    "00:56:35",
+    "00:56:08",
+    "00:57:52",
+    "01:04:10",
+    "00:58:37",
+    "00:56:43",
+    "01:00:12",
+    "01:00:18"
+   ],
+   "title": "Kalk &#38; Welk - Die fabelhaften Boomer Boys"
   },
   {
    "source": "itunes:Kantine",
@@ -17191,6 +16834,32 @@
    "title": "Firewall: Jedes System hat eine Schwachstelle"
   },
   {
+   "source": "registry",
+   "name": "Kaulitz Hills: Senf aus Hollywood",
+   "registryId": "kaulitz_hills",
+   "feedUrl": "https://feeds.megaphone.fm/GLT9787442816",
+   "ok": true,
+   "language": "de",
+   "episodes": 267,
+   "enclosures": 267,
+   "lastPub": "Tue, 08 Dec 2026 23:01:00 -0000",
+   "transcriptEpisodes": 0,
+   "transcriptTypes": [],
+   "durations": [
+    "4589",
+    "4649",
+    "4182",
+    "3968",
+    "4530",
+    "4343",
+    "4506",
+    "4207",
+    "4250",
+    "4786"
+   ],
+   "title": "Kaulitz Hills - Senf aus Hollywood"
+  },
+  {
    "source": "itunes:Comedy Talk",
    "name": "Keith and The Girl comedy talk show",
    "artist": "Keith Malley",
@@ -17244,10 +16913,11 @@
    "language": "de",
    "episodes": 500,
    "enclosures": 500,
-   "lastPub": "Sun, 06 Dec 2026 12:23:33 +0000",
+   "lastPub": "Sun, 13 Dec 2026 10:58:11 +0000",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
+    "00:19:37",
     "00:24:13",
     "00:19:20",
     "00:31:36",
@@ -17256,8 +16926,7 @@
     "00:30:37",
     "00:30:34",
     "00:25:51",
-    "00:24:02",
-    "00:31:08"
+    "00:24:02"
    ],
    "title": "KesselKirche | Audio Podcast"
   },
@@ -17312,61 +16981,6 @@
     "00:06:41"
    ],
    "title": "Kick it out - Antisemitismus im Amateurfußball"
-  },
-  {
-   "source": "itunes:Büro Podcast",
-   "name": "Kids in het museum",
-   "artist": "JEpodcast het Podcast Buro",
-   "genre": "Bildung für Kinder",
-   "itunes": "https://podcasts.apple.com/de/podcast/kids-in-het-museum/id1593373282?uo=4",
-   "feedUrl": "https://app.springcast.fm/podcast-xml/15065",
-   "ok": true,
-   "language": "nl",
-   "episodes": 9,
-   "enclosures": 9,
-   "lastPub": "Thu, 09 Feb 2023 12:00:00 +0100",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "0:18:07",
-    "0:14:30",
-    "0:11:12",
-    "0:15:02",
-    "0:11:34",
-    "0:11:48",
-    "0:10:29",
-    "0:15:18",
-    "0:13:10"
-   ],
-   "title": "Kids in het museum"
-  },
-  {
-   "source": "itunes:Büro Podcast",
-   "name": "Kinderhörspiel - Das Detektivbüro Frederick (Der Kinder-Podcast mit Geschichten für Kinder)",
-   "artist": "Mario & Frederick",
-   "genre": "Geschichten für Kinder",
-   "itunes": "https://podcasts.apple.com/de/podcast/kinderh%C3%B6rspiel-das-detektivb%C3%BCro-frederick-der-kinder/id1536329000?uo=4",
-   "feedUrl": "https://letscast.fm/podcasts/kinderhoerspiel-das-detektivbuero-frederick-der-kinder-podcast-mit-geschichten-fuer-kinder-7fbb789a/feed",
-   "ok": true,
-   "language": "de",
-   "episodes": 77,
-   "enclosures": 77,
-   "lastPub": "Sun, 07 Jun 2026 12:00:00 +0200",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "00:22:52",
-    "00:21:02",
-    "00:25:19",
-    "00:23:19",
-    "00:25:12",
-    "00:26:20",
-    "00:25:00",
-    "00:24:45",
-    "00:24:09",
-    "00:25:24"
-   ],
-   "title": "Kinderhörspiel - Das Detektivbüro Frederick (Der Kinder-Podcast mit Geschichten für Kinder)"
   },
   {
    "source": "library",
@@ -17564,15 +17178,15 @@
    "transcriptTypes": [],
    "durations": [
     "00:55",
+    "06:15",
+    "06:05",
+    "06:11",
+    "06:03",
+    "13:34",
+    "07:07",
+    "47:16",
     "05:47",
-    "05:24",
-    "06:04",
-    "04:17",
-    "11:24",
-    "05:25",
-    "06:20",
-    "49:25",
-    "05:30"
+    "05:24"
    ],
    "title": "Kultur aktuell"
   },
@@ -17948,7 +17562,7 @@
    "language": "de",
    "episodes": 10,
    "enclosures": 10,
-   "lastPub": "Sun, 13 Dec 2026 09:06:32 +0100",
+   "lastPub": "Sun, 13 Dec 2026 23:06:32 +0100",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
@@ -18097,27 +17711,6 @@
     "71:23"
    ],
    "title": "Lebenszeit"
-  },
-  {
-   "source": "itunes:Büro Podcast",
-   "name": "Lernen. Arbeiten. Raum. Der Podcast von Büro Albers",
-   "artist": "Büro Albers",
-   "genre": "Bildung",
-   "itunes": "https://podcasts.apple.com/de/podcast/lernen-arbeiten-raum-der-podcast-von-b%C3%BCro-albers/id6830538936?uo=4",
-   "feedUrl": "https://anchor.fm/s/118854b84/podcast/rss",
-   "ok": true,
-   "language": "",
-   "episodes": 3,
-   "enclosures": 3,
-   "lastPub": "Wed, 04 Nov 2026 06:30:00 GMT",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "00:16:01",
-    "00:19:06",
-    "00:19:25"
-   ],
-   "title": "Lernen. Arbeiten. Raum. Der Podcast von Büro Albers"
   },
   {
    "source": "itunes:Porsche",
@@ -18325,7 +17918,7 @@
   {
    "source": "itunes:Jugendtrainer Fußball",
    "name": "LokCast - der Podcast des 1. FC Lokomotive Leipzig",
-   "artist": "1. FC Lokomotive Leipzig",
+   "artist": "Lokcast",
    "genre": "Fußball",
    "itunes": "https://podcasts.apple.com/de/podcast/lokcast-der-podcast-des-1-fc-lokomotive-leipzig/id1516191013?uo=4",
    "feedUrl": "https://anchor.fm/s/22f87808/podcast/rss",
@@ -18657,10 +18250,11 @@
    "language": "de",
    "episodes": 199,
    "enclosures": 199,
-   "lastPub": "Sat, 12 Dec 2026 17:13:24 +0100",
+   "lastPub": "Sun, 13 Dec 2026 16:51:26 +0100",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
+    "00:06:12",
     "00:12:12",
     "00:13:25",
     "00:07:09",
@@ -18669,8 +18263,7 @@
     "00:06:32",
     "00:08:05",
     "00:11:58",
-    "00:10:09",
-    "00:11:12"
+    "00:10:09"
    ],
    "title": "Machtfragen - Das sicherheitspolitische Update"
   },
@@ -18843,6 +18436,32 @@
    "title": "Marko Mitrovic"
   },
   {
+   "source": "registry",
+   "name": "Matilde und Georg produzieren Unterhaltung",
+   "registryId": "matilde_georg",
+   "feedUrl": "https://rss.buzzsprout.com/854239.rss",
+   "ok": true,
+   "language": "de",
+   "episodes": 287,
+   "enclosures": 287,
+   "lastPub": "Sun, 06 Dec 2026 17:00:00 +0100",
+   "transcriptEpisodes": 0,
+   "transcriptTypes": [],
+   "durations": [
+    "3798",
+    "4193",
+    "3448",
+    "3890",
+    "4289",
+    "2767",
+    "3495",
+    "3682",
+    "3613",
+    "3350"
+   ],
+   "title": "Matilde und Georg produzieren Unterhaltung"
+  },
+  {
    "source": "library",
    "name": "MausHörspiel lang",
    "libraryId": "lib_maushoerspiel_lang",
@@ -18935,7 +18554,7 @@
    "language": "de",
    "episodes": 237,
    "enclosures": 237,
-   "lastPub": "Sun, 13 Dec 2026 09:51:48 +0100",
+   "lastPub": "Sun, 13 Dec 2026 23:06:48 +0100",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
@@ -18963,7 +18582,7 @@
    "language": "de",
    "episodes": 46,
    "enclosures": 46,
-   "lastPub": "Sun, 13 Dec 2026 09:07:11 +0100",
+   "lastPub": "Sun, 13 Dec 2026 23:07:04 +0100",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
@@ -19104,151 +18723,6 @@
    "title": "Mental Health is Body Health"
   },
   {
-   "source": "itunes:Mercedes",
-   "name": "Mercedes Benz Daily",
-   "artist": "Jarryd Johnson",
-   "genre": "Wirtschaft",
-   "itunes": "https://podcasts.apple.com/de/podcast/mercedes-benz-daily/id1315173707?uo=4",
-   "feedUrl": "https://anchor.fm/s/181ff3c/podcast/rss",
-   "ok": true,
-   "language": "",
-   "episodes": 1,
-   "enclosures": 1,
-   "lastPub": "Fri, 17 Nov 2017 00:57:48 GMT",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "00:00:34"
-   ],
-   "title": "Mercedes Benz Daily"
-  },
-  {
-   "source": "itunes:Mercedes",
-   "name": "Mercedes Classic Podcast",
-   "artist": "Mozart Car Classics",
-   "genre": "Rund ums Auto",
-   "itunes": "https://podcasts.apple.com/de/podcast/mercedes-classic-podcast/id1511958348?uo=4",
-   "feedUrl": "https://anchor.fm/s/1f2a9c9c/podcast/rss",
-   "ok": true,
-   "language": "",
-   "episodes": 17,
-   "enclosures": 17,
-   "lastPub": "Sat, 21 Aug 2021 19:28:07 GMT",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "00:45:03",
-    "00:36:46",
-    "00:50:26",
-    "01:22:15",
-    "01:01:15",
-    "01:06:15",
-    "00:54:18",
-    "00:21:48",
-    "00:28:56",
-    "00:35:08"
-   ],
-   "title": "Mercedes Classic Podcast"
-  },
-  {
-   "source": "itunes:Mercedes",
-   "name": "Mercedes Flow Yoga",
-   "artist": "Podium Podcast",
-   "genre": "Gesundheit und Fitness",
-   "itunes": "https://podcasts.apple.com/de/podcast/mercedes-flow-yoga/id1559508147?uo=4",
-   "feedUrl": "https://www.omnycontent.com/d/playlist/2446592a-b80e-4d28-a4fd-ae4c0140ac11/fa5c89d9-a361-4b1c-8cc1-aeaa010d3967/9ef64cb1-2791-4329-b356-aeaa010d3983/podcast.rss",
-   "ok": true,
-   "language": "es-ES",
-   "episodes": 9,
-   "enclosures": 9,
-   "lastPub": "Tue, 11 May 2021 22:10:00 +0000",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "1197",
-    "1250",
-    "952",
-    "976",
-    "1264",
-    "1208",
-    "1279",
-    "1225",
-    "66"
-   ],
-   "title": "Mercedes Flow Yoga"
-  },
-  {
-   "source": "itunes:Mercedes",
-   "name": "Mercedes Youngtimer Investments",
-   "artist": "Mozart Car Classics",
-   "genre": "Rund ums Auto",
-   "itunes": "https://podcasts.apple.com/de/podcast/mercedes-youngtimer-investments/id1787441732?uo=4",
-   "feedUrl": "https://anchor.fm/s/ff45c7c0/podcast/rss",
-   "ok": true,
-   "language": "",
-   "episodes": 2,
-   "enclosures": 2,
-   "lastPub": "Sun, 09 Feb 2025 09:26:24 GMT",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "00:15:20",
-    "00:20:56"
-   ],
-   "title": "Mercedes Youngtimer Investments"
-  },
-  {
-   "source": "itunes:Mercedes",
-   "name": "Mercedes and The Chap (M.A.T.Ch.)",
-   "artist": "Mercedes and The Chap",
-   "genre": "Philosophie",
-   "itunes": "https://podcasts.apple.com/de/podcast/mercedes-and-the-chap-m-a-t-ch/id1624765534?uo=4",
-   "feedUrl": "https://anchor.fm/s/97fb8a78/podcast/rss",
-   "ok": true,
-   "language": "",
-   "episodes": 34,
-   "enclosures": 34,
-   "lastPub": "Mon, 02 Jan 2023 13:00:38 GMT",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "00:38:07",
-    "00:31:48",
-    "00:34:39",
-    "00:50:47",
-    "00:40:01",
-    "00:41:27",
-    "00:40:43",
-    "00:42:52",
-    "00:36:49",
-    "00:27:26"
-   ],
-   "title": "Mercedes and The Chap (M.A.T.Ch.)"
-  },
-  {
-   "source": "itunes:Mercedes",
-   "name": "Mercedes-Benz of Flagstaff",
-   "artist": "Mercedes Flagstaff",
-   "genre": "Rund ums Auto",
-   "itunes": "https://podcasts.apple.com/de/podcast/mercedes-benz-of-flagstaff/id1432239859?uo=4",
-   "feedUrl": "https://anchor.fm/s/67ac294/podcast/rss",
-   "ok": true,
-   "language": "",
-   "episodes": 5,
-   "enclosures": 5,
-   "lastPub": "Wed, 16 Jan 2019 16:55:57 GMT",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "00:18:16",
-    "00:21:49",
-    "00:16:25",
-    "00:24:14",
-    "00:17:38"
-   ],
-   "title": "Mercedes-Benz of Flagstaff"
-  },
-  {
    "source": "library",
    "name": "Mikado - der Kinder-Podcast",
    "libraryId": "lib_mikado_der_kinder_podcast",
@@ -19386,34 +18860,6 @@
     "559"
    ],
    "title": "Mission Starkes Handwerk – mehr Erfolg als Handwerker!"
-  },
-  {
-   "source": "itunes:Alltag",
-   "name": "Mittelalter Alltag ohne Glanz",
-   "artist": "Emi",
-   "genre": "Wahre Kriminalfälle",
-   "itunes": "https://podcasts.apple.com/de/podcast/mittelalter-alltag-ohne-glanz/id6820156820?uo=4",
-   "feedUrl": "https://www.spreaker.com/show/7423710/episodes/feed",
-   "ok": true,
-   "language": "en",
-   "episodes": 35,
-   "enclosures": 35,
-   "lastPub": "Wed, 09 Dec 2026 12:55:02 +0000",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "8308",
-    "10125",
-    "9002",
-    "8994",
-    "8758",
-    "8467",
-    "7309",
-    "8440",
-    "7269",
-    "8454"
-   ],
-   "title": "Mittelalter Alltag ohne Glanz"
   },
   {
    "source": "itunes:Amateurfußball",
@@ -20073,16 +19519,16 @@
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
+    "23:49",
+    "08:11",
+    "05:50",
+    "05:56",
     "23:05",
     "06:28",
     "07:17",
     "05:45",
     "23:53",
-    "06:23",
-    "06:11",
-    "05:45",
-    "23:06",
-    "05:59"
+    "06:23"
    ],
    "title": "Nachspiel"
   },
@@ -20243,31 +19689,6 @@
    "title": "Neues von der Vogtlandweide"
   },
   {
-   "source": "itunes:Mercedes",
-   "name": "Neustart Führung",
-   "artist": "Frank von Pablocki & Dr. Mercedes Stiller",
-   "genre": "Firmengründung",
-   "itunes": "https://podcasts.apple.com/de/podcast/neustart-f%C3%BChrung/id1715265743?uo=4",
-   "feedUrl": "https://media.rss.com/neustartfuehrung/feed.xml",
-   "ok": true,
-   "language": "de",
-   "episodes": 7,
-   "enclosures": 7,
-   "lastPub": "Sat, 20 Apr 2024 16:01:12 GMT",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "1040",
-    "1027",
-    "847",
-    "1173",
-    "1076",
-    "995",
-    "207"
-   ],
-   "title": "Neustart Führung"
-  },
-  {
    "source": "itunes:Schwäbisch",
    "name": "New Life International Church e.V. - Schwäbisch Gmünd",
    "artist": "New Life International Church e.V.",
@@ -20276,12 +19697,13 @@
    "feedUrl": "https://anchor.fm/s/141f7764/podcast/rss",
    "ok": true,
    "language": "",
-   "episodes": 358,
-   "enclosures": 358,
-   "lastPub": "Sun, 06 Dec 2026 14:02:00 GMT",
+   "episodes": 359,
+   "enclosures": 359,
+   "lastPub": "Sun, 13 Dec 2026 16:40:27 GMT",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
+    "00:57:25",
     "00:49:44",
     "00:57:06",
     "00:47:54",
@@ -20290,8 +19712,7 @@
     "01:00:47",
     "00:45:38",
     "00:56:52",
-    "00:59:16",
-    "01:09:32"
+    "00:59:16"
    ],
    "title": "New Life International Church e.V. - Schwäbisch Gmünd"
   },
@@ -20539,90 +19960,6 @@
    "title": "Nordwestkurve – der Fußball-Podcast zum VfB Oldenburg"
   },
   {
-   "source": "itunes:Ingenieur",
-   "name": "Numerische Mathematik für die Fachrichtungen Informatik und Ingenieurwesen, Vorlesung, SS2014",
-   "artist": "Karlsruher Institut für Technologie (KIT)",
-   "genre": "Kurse",
-   "itunes": "https://podcasts.apple.com/de/podcast/numerische-mathematik-f%C3%BCr-die-fachrichtungen-informatik/id899075951?uo=4",
-   "feedUrl": "https://itunesu.informatik.kit.edu/itukit/f/vorlesungen/mathematik/numerische_mathematik_ss2014.xml",
-   "ok": true,
-   "language": "de",
-   "episodes": 14,
-   "enclosures": 14,
-   "lastPub": "Fri, 8 Aug 2014 17:53:00 +0100",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "01:29:10",
-    "01:18:37",
-    "01:26:54",
-    "01:26:33",
-    "01:30:14",
-    "01:25:49",
-    "01:29:47",
-    "01:31:26",
-    "01:30:02",
-    "01:29:09"
-   ],
-   "title": "Numerische Mathematik für die Fachrichtungen Informatik und Ingenieurwesen, Vorlesung, SS2014"
-  },
-  {
-   "source": "itunes:Ingenieur",
-   "name": "Numerische Mathematik für die Fachrichtungen Informatik und Ingenieurwesen, Vorlesung, SS2015",
-   "artist": "Karlsruher Institut für Technologie (KIT)",
-   "genre": "Kurse",
-   "itunes": "https://podcasts.apple.com/de/podcast/numerische-mathematik-f%C3%BCr-die-fachrichtungen-informatik/id1083435133?uo=4",
-   "feedUrl": "https://www.itunesu.kit.edu/itukit/f/vorlesungen/mathematik/numerische_mathematik_ss2015.xml",
-   "ok": true,
-   "language": "de",
-   "episodes": 14,
-   "enclosures": 14,
-   "lastPub": "Wed, 18 Nov 2015 15:15:00 +0200",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "01:26:04",
-    "01:21:50",
-    "01:31:39",
-    "01:30:51",
-    "01:32:21",
-    "01:31:46",
-    "01:30:20",
-    "01:24:36",
-    "01:18:04",
-    "01:29:45"
-   ],
-   "title": "Numerische Mathematik für die Fachrichtungen Informatik und Ingenieurwesen, Vorlesung, SS2015"
-  },
-  {
-   "source": "itunes:Ingenieur",
-   "name": "Numerische Mathematik für die Fachrichtungen Informatik und Ingenieurwesen, Vorlesung, SS2019",
-   "artist": "Karlsruher Institut für Technologie (KIT)",
-   "genre": "Kurse",
-   "itunes": "https://podcasts.apple.com/de/podcast/numerische-mathematik-f%C3%BCr-die-fachrichtungen-informatik/id1462756385?uo=4",
-   "feedUrl": "https://www.itunesu.kit.edu/itukit/f/vorlesungen/mathematik/numerische_mathematik_ss2019.xml",
-   "ok": true,
-   "language": "de",
-   "episodes": 14,
-   "enclosures": 14,
-   "lastPub": "Mon, 6 May 2019 16:22:00 +0200",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "01:18:09",
-    "01:21:03",
-    "01:27:12",
-    "01:28:51",
-    "01:27:10",
-    "01:09:28",
-    "01:22:24",
-    "01:24:55",
-    "01:10:50",
-    "01:28:29"
-   ],
-   "title": "Numerische Mathematik für die Fachrichtungen Informatik und Ingenieurwesen, Vorlesung, SS2019"
-  },
-  {
    "source": "library",
    "name": "Nur eine Frage",
    "libraryId": "lib_zeit_nur_eine_frage",
@@ -20696,32 +20033,30 @@
    "title": "Odd Job Podcast"
   },
   {
-   "source": "itunes:Ingenieur",
-   "name": "Olivier Jollin | Ingénieur Aéronautique",
-   "artist": "Olivier Jollin",
-   "genre": "Wirtschaft",
-   "itunes": "https://podcasts.apple.com/de/podcast/olivier-jollin-ing%C3%A9nieur-a%C3%A9ronautique/id1479108478?uo=4",
-   "feedUrl": "https://anchor.fm/s/dc42c48/podcast/rss",
+   "source": "registry",
+   "name": "Offline + Ehrlich",
+   "registryId": "offline_ehrlich",
+   "feedUrl": "https://feeds.megaphone.fm/GLT4558110619",
    "ok": true,
-   "language": "",
-   "episodes": 19,
-   "enclosures": 19,
-   "lastPub": "Wed, 22 Jan 2020 07:00:09 GMT",
+   "language": "de",
+   "episodes": 272,
+   "enclosures": 272,
+   "lastPub": "Mon, 07 Dec 2026 23:00:00 -0000",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
-    "00:03:56",
-    "00:02:41",
-    "00:03:57",
-    "00:02:40",
-    "00:02:40",
-    "00:03:02",
-    "00:03:40",
-    "00:01:39",
-    "00:05:17",
-    "00:02:56"
+    "4427",
+    "3879",
+    "5494",
+    "5517",
+    "5747",
+    "4030",
+    "5255",
+    "3988",
+    "4464",
+    "3319"
    ],
-   "title": "Olivier Jollin | Ingénieur Aéronautique"
+   "title": "Offline + Ehrlich"
   },
   {
    "source": "itunes:DASDING",
@@ -20889,6 +20224,28 @@
    "title": "PERSPEKTIVEN – Ein Podcast des Stuttgarter Kulturamts"
   },
   {
+   "source": "itunes:Alltag",
+   "name": "PWS ungefiltert – Wissen, Alltag & Aufklärung zum Prader-Willi-Syndrom",
+   "artist": "Prader-Willi-Syndrom Vereinigung Deutschland e.V.",
+   "genre": "Medizin",
+   "itunes": "https://podcasts.apple.com/de/podcast/pws-ungefiltert-wissen-alltag-aufkl%C3%A4rung-zum-prader/id6830715665?uo=4",
+   "feedUrl": "https://letscast.fm/podcasts/pws-ungefiltert-wissen-alltag-aufklaerung-zum-prader-willi-syndrom-1c58aecf/feed",
+   "ok": true,
+   "language": "de",
+   "episodes": 4,
+   "enclosures": 4,
+   "lastPub": "Fri, 11 Dec 2026 01:00:00 +0100",
+   "transcriptEpisodes": 0,
+   "transcriptTypes": [],
+   "durations": [
+    "00:26:26",
+    "00:24:20",
+    "00:46:50",
+    "00:03:51"
+   ],
+   "title": "PWS ungefiltert – Wissen, Alltag &amp; Aufklärung zum Prader-Willi-Syndrom"
+  },
+  {
    "source": "itunes:Laberpodcast",
    "name": "Papssohn44 – der Laberpodcast von Papa und Sohn",
    "artist": "Oliver Rasch",
@@ -20906,62 +20263,6 @@
     "2222"
    ],
    "title": "Papssohn44 – der Laberpodcast von Papa und Sohn"
-  },
-  {
-   "source": "itunes:Ingenieur",
-   "name": "Parcours d'ingénieurs",
-   "artist": "Icam - école d'ingénieurs",
-   "genre": "Karriere",
-   "itunes": "https://podcasts.apple.com/de/podcast/parcours-ding%C3%A9nieurs/id1484055720?uo=4",
-   "feedUrl": "https://feed.ausha.co/ygwLDf0O3Egv",
-   "ok": true,
-   "language": "fr",
-   "episodes": 28,
-   "enclosures": 28,
-   "lastPub": "Fri, 20 Nov 2026 01:40:33 +0000",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "39:31",
-    "28:36",
-    "39:10",
-    "33:45",
-    "31:24",
-    "36:25",
-    "01:35",
-    "25:33",
-    "27:36",
-    "29:27"
-   ],
-   "title": "Parcours d'ingénieurs"
-  },
-  {
-   "source": "itunes:Ingenieur",
-   "name": "Parlons Bagnoles, avec Erwan & Alex",
-   "artist": "Erwan TGD et Alex Wagner, \"L'Ingénieur Décrypte\"",
-   "genre": "Rund ums Auto",
-   "itunes": "https://podcasts.apple.com/de/podcast/parlons-bagnoles-avec-erwan-alex/id1843632904?uo=4",
-   "feedUrl": "https://anchor.fm/s/1117f5118/podcast/rss",
-   "ok": true,
-   "language": "",
-   "episodes": 58,
-   "enclosures": 58,
-   "lastPub": "Mon, 07 Dec 2026 17:00:00 GMT",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "00:58:15",
-    "01:00:57",
-    "00:56:17",
-    "00:56:36",
-    "00:53:33",
-    "01:07:51",
-    "00:55:37",
-    "00:57:35",
-    "01:00:15",
-    "01:04:52"
-   ],
-   "title": "Parlons Bagnoles, avec Erwan & Alex"
   },
   {
    "source": "itunes:Auto Podcast",
@@ -21162,34 +20463,6 @@
    "title": "Planet Porsche"
   },
   {
-   "source": "itunes:Ingenieur",
-   "name": "Planète Ingénieur - Géopolitique industrielle, énergie et deeptech avec les dirigeants qui font la France",
-   "artist": "Matthieu Poulain",
-   "genre": "Wissenschaft",
-   "itunes": "https://podcasts.apple.com/de/podcast/plan%C3%A8te-ing%C3%A9nieur-g%C3%A9opolitique-industrielle-%C3%A9nergie/id1682273595?uo=4",
-   "feedUrl": "https://feed.ausha.co/R6D7ei5p1w1A",
-   "ok": true,
-   "language": "fr",
-   "episodes": 170,
-   "enclosures": 170,
-   "lastPub": "Fri, 11 Dec 2026 07:51:33 +0000",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "1:12:04",
-    "36:36",
-    "07:43",
-    "1:15:55",
-    "09:29",
-    "41:27",
-    "10:13",
-    "1:03:39",
-    "11:51",
-    "09:17"
-   ],
-   "title": "Planète Ingénieur - Géopolitique industrielle, énergie et deeptech avec les dirigeants qui font la France"
-  },
-  {
    "source": "itunes:Mundart",
    "name": "Plattdeutsche Sprichwörter",
    "artist": "Kommission für Mundart- und Namenforschung Westfalens – LWL",
@@ -21293,25 +20566,6 @@
    "title": "Podcast Di(a) Kantin Sekolah"
   },
   {
-   "source": "itunes:Jugendsprache",
-   "name": "Podcast Jugendsprache",
-   "artist": "Je Bo",
-   "genre": "Sprachen lernen",
-   "itunes": "https://podcasts.apple.com/de/podcast/podcast-jugendsprache/id1560808590?uo=4",
-   "feedUrl": "https://anchor.fm/s/5452584c/podcast/rss",
-   "ok": true,
-   "language": "",
-   "episodes": 1,
-   "enclosures": 1,
-   "lastPub": "Mon, 29 Mar 2021 12:03:04 GMT",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "00:14:45"
-   ],
-   "title": "Podcast Jugendsprache"
-  },
-  {
    "source": "itunes:Kantine",
    "name": "Podcast Kantin Sekolah",
    "artist": "Abib Mohamed",
@@ -21391,32 +20645,30 @@
    "title": "Podcast ich.werkstatt"
   },
   {
-   "source": "itunes:Büro Podcast",
-   "name": "Podcasts by Buro Malaysia",
-   "artist": "Buro Malaysia",
-   "genre": "Neues aus der Unterhaltung",
-   "itunes": "https://podcasts.apple.com/de/podcast/podcasts-by-buro-malaysia/id1479109054?uo=4",
-   "feedUrl": "https://anchor.fm/s/dc44d18/podcast/rss",
+   "source": "registry",
+   "name": "Podcast ohne richtigen Namen",
+   "registryId": "podcast_ohne_namen",
+   "feedUrl": "https://feeds.acast.com/public/shows/660bbcb57c973e001624fdb8",
    "ok": true,
-   "language": "",
-   "episodes": 17,
-   "enclosures": 17,
-   "lastPub": "Thu, 12 Mar 2020 09:37:59 GMT",
+   "language": "de",
+   "episodes": 389,
+   "enclosures": 389,
+   "lastPub": "Thu, 10 Dec 2026 23:01:00 GMT",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
-    "00:22:37",
-    "00:24:05",
-    "00:21:43",
-    "00:24:02",
-    "00:24:17",
-    "00:22:03",
-    "00:22:17",
-    "00:22:31",
-    "00:23:06",
-    "00:20:34"
+    "1:22:23",
+    "1:34:21",
+    "1:30:27",
+    "1:34:52",
+    "1:22:49",
+    "1:17:24",
+    "1:27:35",
+    "1:35:16",
+    "1:25:19",
+    "1:36:14"
    ],
-   "title": "Podcasts by Buro Malaysia"
+   "title": "Podcast ohne richtigen Namen"
   },
   {
    "source": "itunes:Stuttgart",
@@ -22216,23 +21468,6 @@
    "title": "Redefreude"
   },
   {
-   "source": "itunes:Büro Podcast",
-   "name": "Reden & Reissen, Podcast mit Machenden in Winti",
-   "artist": "Büro für Erfrischung GmbH",
-   "genre": "Gesellschaft und Kultur",
-   "itunes": "https://podcasts.apple.com/de/podcast/reden-reissen-podcast-mit-machenden-in-winti/id1610555690?uo=4",
-   "feedUrl": "https://redenundreissen.ch/feed.php",
-   "ok": true,
-   "language": "de",
-   "episodes": 4,
-   "enclosures": 4,
-   "lastPub": "Wed, 09 Feb 2022 12:00:00 +0100",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [],
-   "title": "Reden &amp; Reissen, Podcast mit Machenden in Winti"
-  },
-  {
    "source": "itunes:Freunde quatschen",
    "name": "Regelmäßig Unregelmäßig",
    "artist": "Felix Schütt",
@@ -22427,33 +21662,6 @@
    "title": "Rund um den Brustring (Der Podcast rund um den VfB Stuttgart)"
   },
   {
-   "source": "itunes:Büro Podcast",
-   "name": "SCHLUSS, AUS - WEITER! – Der Perfekt Match Reisebüro Podcast",
-   "artist": "Perfect Match",
-   "genre": "Firmengründung",
-   "itunes": "https://podcasts.apple.com/de/podcast/schluss-aus-weiter-der-perfekt-match-reiseb%C3%BCro-podcast/id1838480331?uo=4",
-   "feedUrl": "https://anchor.fm/s/10916f404/podcast/rss",
-   "ok": true,
-   "language": "",
-   "episodes": 9,
-   "enclosures": 9,
-   "lastPub": "Wed, 24 Dec 2025 08:00:00 GMT",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "00:52:28",
-    "00:38:30",
-    "00:36:57",
-    "00:39:51",
-    "00:44:40",
-    "00:40:30",
-    "00:49:05",
-    "00:31:45",
-    "00:00:26"
-   ],
-   "title": "SCHLUSS, AUS - WEITER! – Der Perfekt Match Reisebüro Podcast"
-  },
-  {
    "source": "itunes:Mundart",
    "name": "SELMundart",
    "artist": "Oliver Hübner und Petra Burkhart",
@@ -22480,27 +21688,6 @@
     "1:09:18"
    ],
    "title": "SELMundart"
-  },
-  {
-   "source": "itunes:Büro Podcast",
-   "name": "SOLAR BURO podcast",
-   "artist": "SOLAR BURO",
-   "genre": "Design",
-   "itunes": "https://podcasts.apple.com/de/podcast/solar-buro-podcast/id1740032971?uo=4",
-   "feedUrl": "https://cloud.mave.digital/54366",
-   "ok": true,
-   "language": "",
-   "episodes": 3,
-   "enclosures": 3,
-   "lastPub": "Sun, 06 Apr 2025 12:02:59 GMT",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "1764",
-    "2616",
-    "1024"
-   ],
-   "title": "SOLAR BURO podcast"
   },
   {
    "source": "library",
@@ -22605,7 +21792,7 @@
    "language": "de",
    "episodes": 100,
    "enclosures": 100,
-   "lastPub": "Sun, 13 Dec 2026 09:56:58 +0100",
+   "lastPub": "Sun, 13 Dec 2026 23:01:50 +0100",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
@@ -22633,7 +21820,7 @@
    "language": "de",
    "episodes": 27,
    "enclosures": 27,
-   "lastPub": "Sun, 13 Dec 2026 09:51:25 +0100",
+   "lastPub": "Sun, 13 Dec 2026 23:06:25 +0100",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
@@ -22661,7 +21848,7 @@
    "language": "de",
    "episodes": 89,
    "enclosures": 89,
-   "lastPub": "Sun, 13 Dec 2026 09:39:21 +0100",
+   "lastPub": "Sun, 13 Dec 2026 22:45:31 +0100",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
@@ -22689,7 +21876,7 @@
    "language": "de",
    "episodes": 243,
    "enclosures": 243,
-   "lastPub": "Sun, 13 Dec 2026 09:11:51 +0100",
+   "lastPub": "Sun, 13 Dec 2026 22:14:01 +0100",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
@@ -22717,7 +21904,7 @@
    "language": "de",
    "episodes": 0,
    "enclosures": 0,
-   "lastPub": "Sun, 13 Dec 2026 09:46:45 +0100",
+   "lastPub": "Sun, 13 Dec 2026 23:26:44 +0100",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [],
@@ -22732,7 +21919,7 @@
    "language": "de",
    "episodes": 700,
    "enclosures": 700,
-   "lastPub": "Sun, 13 Dec 2026 09:50:41 +0100",
+   "lastPub": "Sun, 13 Dec 2026 22:53:41 +0100",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
@@ -22758,12 +21945,13 @@
    "feedUrl": "https://www.swr.de/~podcast/swrkultur/programm/podcast-lesenswert-100.xml",
    "ok": true,
    "language": "de",
-   "episodes": 887,
-   "enclosures": 887,
-   "lastPub": "Sun, 13 Dec 2026 09:06:30 +0100",
+   "episodes": 888,
+   "enclosures": 888,
+   "lastPub": "Sun, 13 Dec 2026 23:06:29 +0100",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
+    "04:09",
     "04:09",
     "04:09",
     "04:09",
@@ -22772,8 +21960,7 @@
     "17:47",
     "15:16",
     "20:41",
-    "01:12:26",
-    "03:54"
+    "01:12:26"
    ],
    "title": "SWR Kultur lesenswert - Literatur"
   },
@@ -22788,7 +21975,7 @@
    "language": "de",
    "episodes": 300,
    "enclosures": 300,
-   "lastPub": "Sun, 13 Dec 2026 09:06:01 +0100",
+   "lastPub": "Sun, 13 Dec 2026 23:00:31 +0100",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
@@ -22942,10 +22129,11 @@
    "language": "de-DE",
    "episodes": 100,
    "enclosures": 100,
-   "lastPub": "Sat, 12 Dec 2026 14:18:02 +0100",
+   "lastPub": "Sun, 13 Dec 2026 14:24:07 +0100",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
+    "11:16",
     "12:52",
     "14:05",
     "07:01",
@@ -22954,8 +22142,7 @@
     "13:40",
     "13:47",
     "13:39",
-    "13:57",
-    "17:41"
+    "13:57"
    ],
    "title": "Sagte im Deutschlandfunk"
   },
@@ -23024,7 +22211,7 @@
    "language": "de",
    "episodes": 32,
    "enclosures": 32,
-   "lastPub": "Sun, 13 Dec 2026 09:06:31 +0100",
+   "lastPub": "Sun, 13 Dec 2026 23:06:31 +0100",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
@@ -23287,7 +22474,7 @@
    "language": "de",
    "episodes": 326,
    "enclosures": 326,
-   "lastPub": "Sun, 13 Dec 2026 09:07:03 +0100",
+   "lastPub": "Sun, 13 Dec 2026 23:09:31 +0100",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
@@ -23303,29 +22490,6 @@
     "01:32"
    ],
    "title": "Sebastian Lehmann – Elternzeit"
-  },
-  {
-   "source": "itunes:Büro Podcast",
-   "name": "Secondary Cities, Primary Opportunities - A Podcast By Urban C:lab",
-   "artist": "Buro Happold",
-   "genre": "Gesellschaft und Kultur",
-   "itunes": "https://podcasts.apple.com/de/podcast/secondary-cities-primary-opportunities-a-podcast-by/id1810257316?uo=4",
-   "feedUrl": "https://feed.podbean.com/secondary-cities-primary-opportunities/feed.xml",
-   "ok": true,
-   "language": "en",
-   "episodes": 5,
-   "enclosures": 5,
-   "lastPub": "Thu, 01 May 2025 05:00:54 -0300",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "2704",
-    "2782",
-    "3357",
-    "2926",
-    "3033"
-   ],
-   "title": "Secondary Cities, Primary Opportunities - A Podcast By Urban C:lab"
   },
   {
    "source": "itunes:Schwaben",
@@ -23375,34 +22539,6 @@
     "00:46:01"
    ],
    "title": "Seitenwechsel - Fußball, Freunde, Feierabend"
-  },
-  {
-   "source": "itunes:Büro Podcast",
-   "name": "SelbstKlar - Der Podcast für den Alltag im Büro",
-   "artist": "Florian Contzen",
-   "genre": "Wirtschaft",
-   "itunes": "https://podcasts.apple.com/de/podcast/selbstklar-der-podcast-f%C3%BCr-den-alltag-im-b%C3%BCro/id1725184466?uo=4",
-   "feedUrl": "https://anchor.fm/s/ef8fb0ac/podcast/rss",
-   "ok": true,
-   "language": "",
-   "episodes": 14,
-   "enclosures": 14,
-   "lastPub": "Mon, 10 Feb 2025 19:13:50 GMT",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "00:18:28",
-    "00:15:24",
-    "00:23:34",
-    "00:15:26",
-    "00:16:47",
-    "00:08:55",
-    "00:20:02",
-    "00:23:05",
-    "00:21:47",
-    "00:13:19"
-   ],
-   "title": "SelbstKlar - Der Podcast für den Alltag im Büro"
   },
   {
    "source": "itunes:Freunde quatschen",
@@ -23598,12 +22734,13 @@
    "feedUrl": "https://anchor.fm/s/10b7ee6d4/podcast/rss",
    "ok": true,
    "language": "",
-   "episodes": 120,
-   "enclosures": 120,
-   "lastPub": "Sun, 06 Dec 2026 16:00:00 GMT",
+   "episodes": 121,
+   "enclosures": 121,
+   "lastPub": "Sun, 13 Dec 2026 16:00:00 GMT",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
+    "00:59:38",
     "01:07:59",
     "01:09:59",
     "01:04:14",
@@ -23612,8 +22749,7 @@
     "00:58:43",
     "00:20:42",
     "01:01:02",
-    "00:58:53",
-    "01:01:37"
+    "00:58:53"
    ],
    "title": "Shut Up I’m Talking"
   },
@@ -24070,12 +23206,13 @@
    "feedUrl": "https://meinsportpodcast.de/mixed-sport/sportsfreunde/feed/",
    "ok": true,
    "language": "de",
-   "episodes": 172,
-   "enclosures": 172,
-   "lastPub": "Fri, 11 Dec 2026 17:09:20 +0100",
+   "episodes": 173,
+   "enclosures": 173,
+   "lastPub": "Sun, 13 Dec 2026 12:07:39 +0100",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
+    "2688",
     "2560",
     "2677",
     "2331",
@@ -24084,8 +23221,7 @@
     "2600",
     "2769",
     "2064",
-    "3161",
-    "2662"
+    "3161"
    ],
    "title": "Sportsfreunde"
   },
@@ -24098,7 +23234,7 @@
    "language": "de",
    "episodes": 166,
    "enclosures": 166,
-   "lastPub": "Sun, 13 Dec 2026 09:43:51 +0100",
+   "lastPub": "Sun, 13 Dec 2026 23:08:31 +0100",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
@@ -24270,8 +23406,8 @@
    "feedUrl": "https://www.ndr.de/nachrichten/info/podcast4700.xml",
    "ok": true,
    "language": "de",
-   "episodes": 299,
-   "enclosures": 299,
+   "episodes": 298,
+   "enclosures": 298,
    "lastPub": "Sat, 12 Dec 2026 00:00:05 +0100",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
@@ -24421,34 +23557,6 @@
    "title": "Sternstunde Philosophie: Zimmer 42 - mit Barbara Bleisch"
   },
   {
-   "source": "itunes:Büro Podcast",
-   "name": "Strategien für Beruf & Karriere. Der Podcast von Hesse/Schrader.",
-   "artist": "Büro für Berufsstrategie GmbH",
-   "genre": "Karriere",
-   "itunes": "https://podcasts.apple.com/de/podcast/strategien-f%C3%BCr-beruf-karriere-der-podcast-von-hesse/id1556232834?uo=4",
-   "feedUrl": "https://rss.libsyn.com/shows/321956/destinations/2613161.xml",
-   "ok": true,
-   "language": "de",
-   "episodes": 73,
-   "enclosures": 73,
-   "lastPub": "Fri, 31 Oct 2025 22:13:53 +0000",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "07:13",
-    "07:48",
-    "05:09",
-    "08:39",
-    "07:24",
-    "07:59",
-    "08:56",
-    "08:16",
-    "10:09",
-    "09:23"
-   ],
-   "title": "Strategien für Beruf & Karriere. Der Podcast von Hesse/Schrader."
-  },
-  {
    "source": "library",
    "name": "Streit auf gut – mit Wyn",
    "libraryId": "lib_streit_auf_gut_mit_wyn",
@@ -24501,34 +23609,6 @@
    "title": "Streitkultur"
   },
   {
-   "source": "itunes:Büro Podcast",
-   "name": "Stress lass nach! Der Resilienz Podcast fürs Büro",
-   "artist": "Veronika Hubl",
-   "genre": "Karriere",
-   "itunes": "https://podcasts.apple.com/de/podcast/stress-lass-nach-der-resilienz-podcast-f%C3%BCrs-b%C3%BCro/id1679842013?uo=4",
-   "feedUrl": "https://veronika-hubl.podcaster.de/stress-lass-nach-der-resilienz-podcast-fuers-buero.rss",
-   "ok": true,
-   "language": "de",
-   "episodes": 54,
-   "enclosures": 54,
-   "lastPub": "Wed, 25 Mar 2026 15:12:33 +0000",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "00:19:28",
-    "00:21:20",
-    "00:23:00",
-    "00:14:27",
-    "00:18:49",
-    "00:15:35",
-    "00:10:37",
-    "00:14:28",
-    "00:14:27",
-    "00:11:24"
-   ],
-   "title": "Stress lass nach! Der Resilienz Podcast fürs Büro"
-  },
-  {
    "source": "library",
    "name": "Studio 9 – Der Tag mit ...",
    "libraryId": "lib_dlk_studio_9_der_tag_mit",
@@ -24541,7 +23621,6 @@
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
-    "29:37",
     "42:52",
     "81:07",
     "39:23",
@@ -24550,7 +23629,8 @@
     "32:04",
     "54:52",
     "37:35",
-    "31:07"
+    "31:07",
+    "37:34"
    ],
    "title": "Studio 9 - Der Tag mit ..."
   },
@@ -24666,12 +23746,14 @@
    "feedUrl": "https://rss.podplaystudio.com/1210.xml",
    "ok": true,
    "language": "en-GB",
-   "episodes": 2318,
-   "enclosures": 2318,
-   "lastPub": "Sat, 12 Dec 2026 19:01:00 +0000",
+   "episodes": 2320,
+   "enclosures": 2320,
+   "lastPub": "Sun, 13 Dec 2026 19:02:00 +0000",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
+    "00:44:11",
+    "02:37:51",
     "01:42:02",
     "01:53:14",
     "01:27:43",
@@ -24679,9 +23761,7 @@
     "01:26:42",
     "01:26:19",
     "01:27:18",
-    "02:21:09",
-    "00:45:05",
-    "02:37:54"
+    "02:21:09"
    ],
    "title": "Superscoreboard"
   },
@@ -24888,7 +23968,7 @@
    "language": "de",
    "episodes": 34,
    "enclosures": 34,
-   "lastPub": "Sun, 13 Dec 2026 09:52:13 +0100",
+   "lastPub": "Sun, 13 Dec 2026 23:07:07 +0100",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
@@ -25148,25 +24228,6 @@
    "title": "Talking Simpsons"
   },
   {
-   "source": "itunes:Büro Podcast",
-   "name": "Tanzgespräche – Der Tanzbüro München Podcast",
-   "artist": "Tanzbüro München",
-   "genre": "Darstellende Kunst",
-   "itunes": "https://podcasts.apple.com/de/podcast/tanzgespr%C3%A4che-der-tanzb%C3%BCro-m%C3%BCnchen-podcast/id1825125625?uo=4",
-   "feedUrl": "https://anchor.fm/s/106e7325c/podcast/rss",
-   "ok": true,
-   "language": "",
-   "episodes": 1,
-   "enclosures": 1,
-   "lastPub": "Mon, 07 Jul 2025 11:48:12 GMT",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "00:31:31"
-   ],
-   "title": "Tanzgespräche – Der Tanzbüro München Podcast"
-  },
-  {
    "source": "itunes:Bosch",
    "name": "Taschenuschis",
    "artist": "Melanie Beckers, Stefanie Bösche",
@@ -25393,12 +24454,13 @@
    "feedUrl": "https://audioboom.com/channels/5113871.rss",
    "ok": true,
    "language": "en",
-   "episodes": 112,
-   "enclosures": 112,
-   "lastPub": "Mon, 23 Nov 2026 20:21:04 +0000",
+   "episodes": 113,
+   "enclosures": 113,
+   "lastPub": "Sun, 13 Dec 2026 16:46:44 +0000",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
+    "4564",
     "4385",
     "3445",
     "3275",
@@ -25407,8 +24469,7 @@
     "3013",
     "4107",
     "3886",
-    "3514",
-    "3623"
+    "3514"
    ],
    "title": "The AutoAlex Podcast"
   },
@@ -25652,34 +24713,6 @@
     "00:52:07"
    ],
    "title": "The Captain and the Queen PODCAST"
-  },
-  {
-   "source": "itunes:Mercedes",
-   "name": "The Carmudgeon Show",
-   "artist": "Hagerty Media",
-   "genre": "Rund ums Auto",
-   "itunes": "https://podcasts.apple.com/de/podcast/the-carmudgeon-show/id1620252081?uo=4",
-   "feedUrl": "https://feeds.megaphone.fm/HGM7158837796",
-   "ok": true,
-   "language": "en",
-   "episodes": 207,
-   "enclosures": 207,
-   "lastPub": "Mon, 07 Dec 2026 19:13:00 -0000",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "3994",
-    "4177",
-    "3790",
-    "3547",
-    "4111",
-    "4173",
-    "3650",
-    "3755",
-    "4685",
-    "3989"
-   ],
-   "title": "The Carmudgeon Show"
   },
   {
    "source": "itunes:Comedy Talk",
@@ -26571,12 +25604,13 @@
    "feedUrl": "https://ldx7b3.podcaster.de/to-the-top.rss",
    "ok": true,
    "language": "de",
-   "episodes": 279,
-   "enclosures": 279,
-   "lastPub": "Mon, 07 Dec 2026 19:32:18 +0000",
+   "episodes": 280,
+   "enclosures": 280,
+   "lastPub": "Sun, 13 Dec 2026 13:49:06 +0000",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
+    "1:19:16",
     "1:20:30",
     "1:11:44",
     "1:19:15",
@@ -26585,8 +25619,7 @@
     "1:17:30",
     "1:25:31",
     "1:37:58",
-    "1:24:30",
-    "1:29:27"
+    "1:24:30"
    ],
    "title": "To the Top – Ein Fußball-Podcast"
   },
@@ -26601,20 +25634,20 @@
    "language": "de",
    "episodes": 11,
    "enclosures": 11,
-   "lastPub": "Sun, 13 Dec 2026 09:52:14 +0100",
+   "lastPub": "Sun, 13 Dec 2026 23:07:08 +0100",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
-    "41:21",
-    "50:09",
-    "48:47",
-    "26:54",
-    "55:42",
-    "44:13",
-    "43:35",
-    "46:41",
+    "01:28",
     "47:04",
-    "01:28"
+    "46:41",
+    "44:13",
+    "55:42",
+    "43:35",
+    "26:54",
+    "50:09",
+    "41:21",
+    "48:47"
    ],
    "title": "Tod und Jetzt? Gemeinsam durch die Trauer"
   },
@@ -26655,7 +25688,7 @@
    "language": "de",
    "episodes": 30,
    "enclosures": 30,
-   "lastPub": "Sun, 13 Dec 2026 09:01:22 GMT",
+   "lastPub": "Sun, 13 Dec 2026 22:27:10 GMT",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
@@ -26701,25 +25734,6 @@
    "title": "Total Nonsense with Josh and Bosch"
   },
   {
-   "source": "itunes:Mercedes",
-   "name": "Trailer Mercedes-AMG 45.",
-   "artist": "Mercedes-Benz Training Mx",
-   "genre": "Rund ums Auto",
-   "itunes": "https://podcasts.apple.com/de/podcast/trailer-mercedes-amg-45/id1517057760?uo=4",
-   "feedUrl": "https://anchor.fm/s/23c8d444/podcast/rss",
-   "ok": true,
-   "language": "",
-   "episodes": 1,
-   "enclosures": 1,
-   "lastPub": "Mon, 01 Jun 2020 15:16:38 GMT",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "00:00:36"
-   ],
-   "title": "Trailer Mercedes-AMG 45."
-  },
-  {
    "source": "itunes:Jugendtrainer Fußball",
    "name": "Trash Talk - Der BASKET-Podcast",
    "artist": "Sami Younis & Hagen Schmidt",
@@ -26748,6 +25762,32 @@
    "title": "Trash Talk - Der BASKET-Podcast"
   },
   {
+   "source": "registry",
+   "name": "Traurige Buben",
+   "registryId": "traurige_buben",
+   "feedUrl": "https://feeds.megaphone.fm/gutabgehangen",
+   "ok": true,
+   "language": "de",
+   "episodes": 244,
+   "enclosures": 244,
+   "lastPub": "Thu, 10 Dec 2026 23:01:00 -0000",
+   "transcriptEpisodes": 0,
+   "transcriptTypes": [],
+   "durations": [
+    "4653",
+    "4480",
+    "4640",
+    "3519",
+    "4139",
+    "4885",
+    "3695",
+    "4741",
+    "4822",
+    "5604"
+   ],
+   "title": "TRAURIGE BUBEN"
+  },
+  {
    "source": "itunes:SWR3",
    "name": "True Care – intensive Fälle mit Ricardo Lange",
    "artist": "SWR3, Ricardo Lange, Sandra Herbsthofer, Annamaria Herkt",
@@ -26758,7 +25798,7 @@
    "language": "de",
    "episodes": 12,
    "enclosures": 12,
-   "lastPub": "Sun, 13 Dec 2026 09:06:47 +0100",
+   "lastPub": "Sun, 13 Dec 2026 23:06:46 +0100",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
@@ -26942,7 +25982,7 @@
    "language": "de",
    "episodes": 9,
    "enclosures": 9,
-   "lastPub": "Sun, 13 Dec 2026 09:07:11 +0100",
+   "lastPub": "Sun, 13 Dec 2026 23:07:04 +0100",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
@@ -27608,6 +26648,32 @@
    "title": "Vorwärts Psycho Sport"
   },
   {
+   "source": "registry",
+   "name": "WDR 2 Einfach Fußball",
+   "registryId": "wdr2_einfach_fussball",
+   "feedUrl": "https://www1.wdr.de/mediathek/audio/wdr2/wdr2-bundesliga-togo/bundesliga-togo-102.podcast",
+   "ok": true,
+   "language": "de",
+   "episodes": 78,
+   "enclosures": 78,
+   "lastPub": "Wed, 09 Dec 2026 23:01:31 GMT",
+   "transcriptEpisodes": 0,
+   "transcriptTypes": [],
+   "durations": [
+    "01:05:11",
+    "01:18:17",
+    "01:06:25",
+    "01:27:07",
+    "01:19:20",
+    "01:24:00",
+    "01:22:34",
+    "01:00:31",
+    "01:13:18",
+    "00:56:16"
+   ],
+   "title": "WDR 2 Einfach Fußball"
+  },
+  {
    "source": "library",
    "name": "WDR 3 Kulturfeature",
    "libraryId": "lib_wdr_3_kulturfeature",
@@ -27694,8 +26760,8 @@
    "feedUrl": "https://www1.wdr.de/mediathek/audio/wdr5/wdr5-europamagazin/europamagazin124.podcast",
    "ok": true,
    "language": "de",
-   "episodes": 52,
-   "enclosures": 52,
+   "episodes": 51,
+   "enclosures": 51,
    "lastPub": "Sat, 12 Dec 2026 11:11:33 GMT",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
@@ -27772,8 +26838,8 @@
    "feedUrl": "https://www1.wdr.de/mediathek/audio/wdr5/wdr5-satire-deluxe/satiredeluxe100.podcast",
    "ok": true,
    "language": "de",
-   "episodes": 53,
-   "enclosures": 53,
+   "episodes": 52,
+   "enclosures": 52,
    "lastPub": "Sat, 12 Dec 2026 12:25:59 GMT",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
@@ -28020,6 +27086,32 @@
    "title": "WashingtonWise"
   },
   {
+   "source": "registry",
+   "name": "Wat ne Woche",
+   "registryId": "wat_ne_woche",
+   "feedUrl": "https://feeds.acast.com/public/shows/6899ad47350c85b86a77103f",
+   "ok": true,
+   "language": "de",
+   "episodes": 77,
+   "enclosures": 77,
+   "lastPub": "Thu, 10 Dec 2026 23:03:00 GMT",
+   "transcriptEpisodes": 0,
+   "transcriptTypes": [],
+   "durations": [
+    "14:43",
+    "15:02",
+    "16:56",
+    "15:56",
+    "15:28",
+    "14:44",
+    "14:35",
+    "14:47",
+    "14:14",
+    "15:24"
+   ],
+   "title": "Wat ne Woche"
+  },
+  {
    "source": "itunes:Automobil",
    "name": "Watts Up - L'actu de la voiture électrique par Automobile Propre",
    "artist": "Watts Up - Automobile Propre",
@@ -28111,7 +27203,7 @@
    "language": "de",
    "episodes": 90,
    "enclosures": 90,
-   "lastPub": "Sun, 13 Dec 2026 09:51:59 +0100",
+   "lastPub": "Sun, 13 Dec 2026 23:06:56 +0100",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
@@ -28413,26 +27505,6 @@
    "title": "What the Wirtschaft?! - Deutschlandfunk Nova"
   },
   {
-   "source": "itunes:Büro Podcast",
-   "name": "Wherever Whenever - der Work Culture Podcast",
-   "artist": "Industrieverband Büro und Arbeitswelt (IBA)",
-   "genre": "Management",
-   "itunes": "https://podcasts.apple.com/de/podcast/wherever-whenever-der-work-culture-podcast/id6805843452?uo=4",
-   "feedUrl": "https://anchor.fm/s/116893854/podcast/rss",
-   "ok": true,
-   "language": "",
-   "episodes": 2,
-   "enclosures": 2,
-   "lastPub": "Mon, 19 Oct 2026 08:11:34 GMT",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "00:28:41",
-    "00:01:33"
-   ],
-   "title": "Wherever Whenever - der Work Culture Podcast"
-  },
-  {
    "source": "library",
    "name": "Wie wir ticken - Euer Psychologie Podcast",
    "libraryId": "lib_wie_wir_ticken_euer_psychologie_podc",
@@ -28645,12 +27717,12 @@
    "language": "de",
    "episodes": 415,
    "enclosures": 415,
-   "lastPub": "Sun, 13 Dec 2026 09:51:46 +0100",
+   "lastPub": "Sun, 13 Dec 2026 23:06:46 +0100",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
-    "08:34",
     "03:52",
+    "08:34",
     "07:39",
     "08:25",
     "38:35",
@@ -28794,13 +27866,12 @@
    "feedUrl": "https://feeds.simplecast.com/NM3_bR51",
    "ok": true,
    "language": "de",
-   "episodes": 155,
-   "enclosures": 155,
-   "lastPub": "Sun, 13 Dec 2026 05:00:00 +0000",
+   "episodes": 154,
+   "enclosures": 154,
+   "lastPub": "Sun, 6 Dec 2026 07:00:00 +0000",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
-    "00:34:42",
     "00:31:57",
     "00:31:18",
     "00:01:34",
@@ -28809,7 +27880,8 @@
     "00:24:58",
     "00:34:11",
     "00:53:06",
-    "00:29:55"
+    "00:29:55",
+    "00:29:56"
    ],
    "title": "ZEIT WISSEN. Woher weißt Du das?"
   },
@@ -28838,6 +27910,14 @@
     "00:12:08"
    ],
    "title": "Zehn Minuten Wirtschaft"
+  },
+  {
+   "source": "registry",
+   "name": "Zeigler & Köster",
+   "registryId": "zeigler_koester",
+   "feedUrl": "https://cdn.audiorella.com/podcasts/1743-zeigler-koester-der-fussball-podcast-von-11freunde/feed.rss",
+   "ok": false,
+   "error": "HTTP Error 404: Not Found"
   },
   {
    "source": "itunes:Schwäbisch Mundart",
@@ -29008,6 +28088,7 @@
    "transcriptTypes": [],
    "durations": [
     "00:47",
+    "54:49",
     "54:50",
     "84:15",
     "83:27",
@@ -29015,8 +28096,7 @@
     "83:35",
     "76:13",
     "83:28",
-    "88:00",
-    "85:10"
+    "88:00"
    ],
    "title": "Zur Person"
   },
@@ -29130,8 +28210,8 @@
    "feedUrl": "https://www.ndr.de/nachrichten/info/podcast3012.xml",
    "ok": true,
    "language": "de",
-   "episodes": 98,
-   "enclosures": 98,
+   "episodes": 97,
+   "enclosures": 97,
    "lastPub": "Fri, 11 Dec 2026 15:00:05 +0100",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
@@ -29230,20 +28310,20 @@
    "language": "de",
    "episodes": 11,
    "enclosures": 11,
-   "lastPub": "Sun, 13 Dec 2026 09:52:14 +0100",
+   "lastPub": "Sun, 13 Dec 2026 23:07:08 +0100",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
-    "49:06",
-    "47:29",
     "45:46",
     "46:58",
+    "47:29",
     "45:14",
     "43:31",
     "00:33",
     "45:08",
     "53:48",
-    "54:20"
+    "54:20",
+    "49:06"
    ],
    "title": "aniDEEP"
   },
@@ -29353,34 +28433,6 @@
    "title": "bundesliga_chat"
   },
   {
-   "source": "itunes:Büro Podcast",
-   "name": "combine on ear – Der Podcast für zukunftsfähige Gebäude-, Büro- und Arbeitswelten.",
-   "artist": "combine Consulting GmbH",
-   "genre": "Management",
-   "itunes": "https://podcasts.apple.com/de/podcast/combine-on-ear-der-podcast-f%C3%BCr-zukunftsf%C3%A4hige-geb%C3%A4ude/id1521661663?uo=4",
-   "feedUrl": "https://combine-on-ear.podigee.io/feed/mp3",
-   "ok": true,
-   "language": "de",
-   "episodes": 24,
-   "enclosures": 24,
-   "lastPub": "Wed, 01 Jul 2020 12:37:47 +0000",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "2888",
-    "2848",
-    "3185",
-    "1888",
-    "2514",
-    "2567",
-    "2826",
-    "2005",
-    "3240",
-    "2630"
-   ],
-   "title": "combine on ear – Der Podcast für zukunftsfähige Gebäude-, Büro- und Arbeitswelten."
-  },
-  {
    "source": "itunes:Comedy Talk",
    "name": "comedy talk",
    "artist": "ANNIE CLINTON",
@@ -29483,34 +28535,6 @@
    "title": "enPower - Der Energiewende Podcast"
   },
   {
-   "source": "itunes:Ingenieur",
-   "name": "engineering impact - Steffen Wetzel - Der digitale Vertriebs-Ingenieur - Impact. Business. Sales.",
-   "artist": "Steffen Wetzel",
-   "genre": "Wirtschaft",
-   "itunes": "https://podcasts.apple.com/de/podcast/engineering-impact-steffen-wetzel-der-digitale-vertriebs/id1821132378?uo=4",
-   "feedUrl": "https://anchor.fm/s/105ad4fac/podcast/rss",
-   "ok": true,
-   "language": "",
-   "episodes": 76,
-   "enclosures": 76,
-   "lastPub": "Thu, 19 Mar 2026 05:05:00 GMT",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "00:50:37",
-    "00:08:51",
-    "00:56:58",
-    "00:08:39",
-    "01:05:05",
-    "00:04:33",
-    "00:15:49",
-    "00:05:52",
-    "00:11:00",
-    "00:08:01"
-   ],
-   "title": "engineering impact - Steffen Wetzel - Der digitale Vertriebs-Ingenieur - Impact. Business. Sales."
-  },
-  {
    "source": "itunes:DASDING",
    "name": "fucking safe",
    "artist": "DASDING",
@@ -29521,7 +28545,7 @@
    "language": "de",
    "episodes": 6,
    "enclosures": 6,
-   "lastPub": "Sun, 13 Dec 2026 09:32:00 +0100",
+   "lastPub": "Sun, 13 Dec 2026 23:26:55 +0100",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
@@ -29752,7 +28776,7 @@
    "language": "de",
    "episodes": 100,
    "enclosures": 100,
-   "lastPub": "Sun, 13 Dec 2026 09:51:31 +0100",
+   "lastPub": "Sun, 13 Dec 2026 23:06:31 +0100",
    "transcriptEpisodes": 0,
    "transcriptTypes": [],
    "durations": [
@@ -29919,6 +28943,32 @@
     "00:33:17"
    ],
    "title": "«Hesch ghört?» – Der Comedypodcast"
+  },
+  {
+   "source": "registry",
+   "name": "Äffchen mit Käffchen",
+   "registryId": "affchen_kaffchen",
+   "feedUrl": "https://feeds.megaphone.fm/TWG3934866352",
+   "ok": true,
+   "language": "de",
+   "episodes": 139,
+   "enclosures": 139,
+   "lastPub": "Wed, 09 Dec 2026 07:00:00 -0000",
+   "transcriptEpisodes": 0,
+   "transcriptTypes": [],
+   "durations": [
+    "4198",
+    "3802",
+    "3127",
+    "3685",
+    "5210",
+    "3905",
+    "4126",
+    "4109",
+    "3500",
+    "3839"
+   ],
+   "title": "Äffchen mit Käffchen"
   },
   {
    "source": "library",
@@ -30157,32 +29207,6 @@
     "00:25:39"
    ],
    "title": "Čermák Staněk Comedy Podcast"
-  },
-  {
-   "source": "itunes:Mercedes",
-   "name": "Следуй за звездой",
-   "artist": "Mercedes-Benz",
-   "genre": "Rund ums Auto",
-   "itunes": "https://podcasts.apple.com/de/podcast/%D1%81%D0%BB%D0%B5%D0%B4%D1%83%D0%B9-%D0%B7%D0%B0-%D0%B7%D0%B2%D0%B5%D0%B7%D0%B4%D0%BE%D0%B9/id1546393482?uo=4",
-   "feedUrl": "https://feeds.transistor.fm/273cb34e-29f8-4695-af6e-036203227399",
-   "ok": true,
-   "language": "ru",
-   "episodes": 8,
-   "enclosures": 8,
-   "lastPub": "Fri, 09 Feb 2024 23:10:43 +0300",
-   "transcriptEpisodes": 0,
-   "transcriptTypes": [],
-   "durations": [
-    "1310",
-    "1412",
-    "1393",
-    "1538",
-    "1901",
-    "1390",
-    "1454",
-    "1243"
-   ],
-   "title": "Следуй за звездой"
   },
   {
    "source": "itunes:Comedy Podcast",
