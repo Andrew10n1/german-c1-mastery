@@ -348,11 +348,15 @@ fun CoachHomeScreen(
             // "Warum heute" from the planner's own evidence (9 Dec 2026): templated sentences, real numbers only.
             val selectedSrsCount = queue.asSequence().flatMap { it.srsCards.asSequence() }
                 .map { it.card.id }.distinct().count()
-            whyTodayModel(controlState.sessionPlan, hoerbuchDaysSince, selectedSrsCount)?.let { model ->
+            // 12 Dec 2026: on speaking days the Produce minutes shadowing leaves go to Alltagsdeutsch.
+            val heuteContext = androidx.compose.ui.platform.LocalContext.current
+            val alltagDue = remember(controlState.sessionPlan) { runCatching { alltagDueCount(heuteContext) }.getOrNull() }
+            whyTodayModel(controlState.sessionPlan, hoerbuchDaysSince, selectedSrsCount, alltagAvailable = true, alltagDue = alltagDue)?.let { model ->
                 HeuteWhyTodayLine(
                     model = model,
                     onOpenHoerbuch = { openSubScreen(com.example.ROUTE_HOERBUCH) },
-                    onOpenShadowing = { openSubScreen(com.example.ROUTE_NACHSPRECHEN) }
+                    onOpenShadowing = { openSubScreen(com.example.ROUTE_NACHSPRECHEN) },
+                    onOpenAlltag = { openSubScreen(com.example.ROUTE_ALLTAGSDEUTSCH) }
                 )
             }
 
