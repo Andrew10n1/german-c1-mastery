@@ -1,0 +1,200 @@
+D/AndroidRuntime(  387): >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+I/AndroidRuntime(  387): Using default boot image
+I/AndroidRuntime(  387): Leaving lock profiling enabled
+W/UnsafeUtil(  584): platform method missing - proto runtime falling back to safer methods: java.lang.NoSuchMethodException: sun.misc.Unsafe.copyMemory [class java.lang.Object, long, class java.lang.Object, long, long]
+W/FileUtils(  584): android.system.ErrnoException: chmod failed: ENOENT (No such file or directory)
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+E/DeviceConfigUtils(  584): android.content.pm.PackageManager$NameNotFoundException: No module info for package: com.android.tethering
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+I/AndroidRuntime(  921): VM exiting with result code 0, cleanup skipped.
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+E/SystemServiceRegistry(  996): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+E/CarrierIdProvider( 1065): read carrier list from ota pb failure: java.io.FileNotFoundException: /data/misc/carrierid/carrier_list.pb: open failed: ENOENT (No such file or directory)
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+E/SystemServiceRegistry(  996): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+E/SystemServiceRegistry(  996): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+E/SystemServiceRegistry(  996): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+E/SystemServiceRegistry(  996): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/Telephony( 1065): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: ImsService is not available for the subscription specified. (code: 1)
+W/Telephony( 1065): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: ImsService is not available for the subscription specified. (code: 1)
+W/Tile.CustomTile(  861): java.lang.NullPointerException: Attempt to invoke virtual method 'android.graphics.drawable.Drawable android.graphics.drawable.Icon.loadDrawable(android.content.Context)' on a null object reference
+W/Tile.CustomTile(  861): java.lang.NullPointerException: Attempt to invoke virtual method 'android.graphics.drawable.Drawable android.graphics.drawable.Icon.loadDrawable(android.content.Context)' on a null object reference
+W/Tile.CustomTile(  861): java.lang.NullPointerException: Attempt to invoke virtual method 'android.graphics.drawable.Drawable android.graphics.drawable.Icon.loadDrawable(android.content.Context)' on a null object reference
+E/SystemServiceRegistry(  584): android.os.ServiceManager$ServiceNotFoundException: No service published for: contexthub
+W/Telephony( 1065): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: ImsService is not available for the subscription specified. (code: 1)
+W/Telephony( 1065): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: ImsService is not available for the subscription specified. (code: 1)
+W/FileUtils(  584): android.system.ErrnoException: chmod failed: ENOENT (No such file or directory)
+W/FileUtils(  584): android.system.ErrnoException: chmod failed: ENOENT (No such file or directory)
+W/Telephony( 1065): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: ImsService is not available for the subscription specified. (code: 1)
+W/UnsafeUtil(  584): platform method missing - proto runtime falling back to safer methods: java.lang.NoSuchMethodException: sun.misc.Unsafe.copyMemory [class java.lang.Object, long, class java.lang.Object, long, long]
+W/Telephony( 1065): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: ImsService is not available for the subscription specified. (code: 1)
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+E/StrictMode( 1566): java.lang.IllegalAccessException: Tried to access the API:LayoutInflater which needs to have proper configuration from a non-UI Context:com.android.documentsui.DocumentsApplication@41fe26f
+E/StrictMode( 1566): java.lang.IllegalAccessException: Tried to access the API:ViewConfiguration which needs to have proper configuration from a non-UI Context:com.android.documentsui.DocumentsApplication@41fe26f
+E/StrictMode( 1566): java.lang.IllegalAccessException: Tried to access the API:ViewConfiguration which needs to have proper configuration from a non-UI Context:com.android.documentsui.DocumentsApplication@41fe26f
+E/StrictMode( 1566): java.lang.IllegalAccessException: Tried to access the API:ViewConfiguration which needs to have proper configuration from a non-UI Context:com.android.documentsui.DocumentsApplication@41fe26f
+E/StrictMode( 1566): java.lang.IllegalAccessException: Tried to access the API:ViewConfiguration which needs to have proper configuration from a non-UI Context:com.android.documentsui.DocumentsApplication@41fe26f
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/ConnectivityService(  584): Exception adding interface: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/Telephony( 1065): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: ImsService is not available for the subscription specified. (code: 1)
+W/Telephony( 1065): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: ImsService is not available for the subscription specified. (code: 1)
+W/MediaProvider( 1499): Exception encountered while reading xattr:user.extdbsessionid0 from path:/data/user/0/com.android.providers.media.module/databases/external.db.
+W/MediaProvider( 1499): Exception encountered while reading xattr:user.extdbsessionid0 from path:/data/media/0.
+E/MediaProvider( 1499): android.system.ErrnoException: getxattr failed: ENODATA (No data available)
+E/MediaProvider( 1499): android.system.ErrnoException: getxattr failed: ENODATA (No data available)
+W/Telephony( 1065): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: ImsService is not available for the subscription specified. (code: 1)
+W/Telephony( 1065): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: ImsService is not available for the subscription specified. (code: 1)
+W/Tile.CustomTile(  861): java.lang.NullPointerException: Attempt to invoke virtual method 'android.graphics.drawable.Drawable android.graphics.drawable.Icon.loadDrawable(android.content.Context)' on a null object reference
+W/UnsafeUtil( 1125): platform method missing - proto runtime falling back to safer methods: java.lang.NoSuchMethodException: sun.misc.Unsafe.copyMemory [class java.lang.Object, long, class java.lang.Object, long, long]
+W/Tile.CustomTile(  861): java.lang.NullPointerException: Attempt to invoke virtual method 'android.graphics.drawable.Drawable android.graphics.drawable.Icon.loadDrawable(android.content.Context)' on a null object reference
+E/ShortcutRequest( 1125): java.lang.SecurityException: Caller can't access shortcut information
+E/ShortcutRequest( 1125): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3011)
+E/ShortcutRequest( 1125): 	at android.os.Parcel.createException(Parcel.java:2995)
+E/ShortcutRequest( 1125): 	at android.os.Parcel.readException(Parcel.java:2978)
+E/ShortcutRequest( 1125): 	at android.os.Parcel.readException(Parcel.java:2920)
+E/ShortcutRequest( 1125): Caused by: android.os.RemoteException: Remote stack trace:
+W/Telephony( 1065): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: ImsService is not available for the subscription specified. (code: 1)
+E/ShortcutRequest( 1125): java.lang.SecurityException: Caller can't access shortcut information
+E/ShortcutRequest( 1125): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3011)
+E/ShortcutRequest( 1125): 	at android.os.Parcel.createException(Parcel.java:2995)
+E/ShortcutRequest( 1125): 	at android.os.Parcel.readException(Parcel.java:2978)
+E/ShortcutRequest( 1125): 	at android.os.Parcel.readException(Parcel.java:2920)
+W/Telephony( 1065): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: ImsService is not available for the subscription specified. (code: 1)
+W/ModernMediaScanner( 1499): Failed to visit /system/media: java.nio.file.NoSuchFileException: /system/media
+W/ModernMediaScanner( 1499): Failed to visit /oem/media: java.nio.file.NoSuchFileException: /oem/media
+W/Telephony( 1065): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: ImsService is not available for the subscription specified. (code: 1)
+W/Telephony( 1065): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: ImsService is not available for the subscription specified. (code: 1)
+W/Telephony( 1065): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: ImsService is not available for the subscription specified. (code: 1)
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/Telephony( 1065): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: ImsService is not available for the subscription specified. (code: 1)
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/Telephony( 1065): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: ImsService is not available for the subscription specified. (code: 1)
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+E/SystemServiceRegistry(  996): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/Telephony( 1065): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: ImsService is not available for the subscription specified. (code: 1)
+W/Telephony( 1065): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: ImsService is not available for the subscription specified. (code: 1)
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/Telephony( 1065): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: ImsService is not available for the subscription specified. (code: 1)
+W/Telephony( 1065): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: ImsService is not available for the subscription specified. (code: 1)
+W/Telephony( 1065): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: ImsService is not available for the subscription specified. (code: 1)
+W/ConnectivityService(  584): Exception adding interface: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+E/ConnectivityService(  584): Exception in networkAddRouteParcel for non-gateway: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+E/ConnectivityService(  584): Exception in networkAddRouteParcel for gateway: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/Telephony( 1065): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: ImsService is not available for the subscription specified. (code: 1)
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/UnsafeUtil(  996): platform method missing - proto runtime falling back to safer methods: java.lang.NoSuchMethodException: sun.misc.Unsafe.copyMemory [class java.lang.Object, long, class java.lang.Object, long, long]
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/BestClock(  584): java.time.DateTimeException: Missing NTP fix
+W/Telephony( 1065): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: ImsService is not available for the subscription specified. (code: 1)
+W/Telephony( 1065): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: ImsService is not available for the subscription specified. (code: 1)
+E/SystemServiceRegistry(  996): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+W/ModernMediaScanner( 1499): android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: files._data (code 2067 SQLITE_CONSTRAINT_UNIQUE)
+W/ModernMediaScanner( 1499): 	at androidx.core.app.JobIntentService$CommandProcessor.doInBackground(JobIntentService.java:396)
+W/ModernMediaScanner( 1499): 	at androidx.core.app.JobIntentService$CommandProcessor.doInBackground(JobIntentService.java:387)
+W/Telephony( 1065): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: ImsService is not available for the subscription specified. (code: 1)
+W/Telephony( 1065): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: ImsService is not available for the subscription specified. (code: 1)
+W/Binder  (  584): Caught a RuntimeException from the binder stub implementation.
+W/Binder  (  584): java.lang.SecurityException: Need REGISTER_STATS_PULL_ATOM permission.: Neither user 10107 nor current process has android.permission.REGISTER_STATS_PULL_ATOM.
+W/Telephony( 1065): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: ImsService is not available for the subscription specified. (code: 1)
+W/Telephony( 1065): registerImsRegistrationCallback: registration failed, no ImsService available. Exception: ImsService is not available for the subscription specified. (code: 1)
+E/SystemServiceRegistry(  996): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+E/SystemServiceRegistry(  996): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+E/SystemServiceRegistry(  996): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+W/Telephony( 1065): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: ImsService is not available for the subscription specified. (code: 1)
+W/Telephony( 1065): registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: ImsService is not available for the subscription specified. (code: 1)
+W/ModernMediaScanner( 1499): android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: files._data (code 2067 SQLITE_CONSTRAINT_UNIQUE)
+W/ModernMediaScanner( 1499): 	at androidx.core.app.JobIntentService$CommandProcessor.doInBackground(JobIntentService.java:396)
+W/ModernMediaScanner( 1499): 	at androidx.core.app.JobIntentService$CommandProcessor.doInBackground(JobIntentService.java:387)
+E/ConnectivityService(  584): Exception in networkAddRouteParcel for non-gateway: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+E/ConnectivityService(  584): Exception in networkAddRouteParcel for gateway: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+W/Binder  (  584): Caught a RuntimeException from the binder stub implementation.
+W/Binder  (  584): java.lang.SecurityException: Need REGISTER_STATS_PULL_ATOM permission.: Neither user 10107 nor current process has android.permission.REGISTER_STATS_PULL_ATOM.
+W/UnsafeUtil(  584): platform method missing - proto runtime falling back to safer methods: java.lang.NoSuchMethodException: sun.misc.Unsafe.copyMemory [class java.lang.Object, long, class java.lang.Object, long, long]
+W/ModernMediaScanner( 1499): android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: files._data (code 2067 SQLITE_CONSTRAINT_UNIQUE)
+W/ModernMediaScanner( 1499): 	at androidx.core.app.JobIntentService$CommandProcessor.doInBackground(JobIntentService.java:396)
+W/ModernMediaScanner( 1499): 	at androidx.core.app.JobIntentService$CommandProcessor.doInBackground(JobIntentService.java:387)
+W/MediaProvider( 1499): java.io.IOException: Failed to update quota type for /storage/emulated/0/Android
+W/MediaProvider( 1499): java.io.IOException: Failed to update quota type for /storage/emulated/0/Android/media
+D/StrictMode( 1517): Caused by: java.lang.Throwable: Explicit termination method 'AbstractCursor.close' not called
+E/BackupHelper(  862): java.io.FileNotFoundException: /data/user_de/0/com.android.permissioncontroller/files/delayed_restore_permissions.xml: open failed: ENOENT (No such file or directory)
+E/BackupHelper(  862): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+D/AndroidRuntime( 2594): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+I/AndroidRuntime( 2594): Using default boot image
+I/AndroidRuntime( 2594): Leaving lock profiling enabled
+D/AndroidRuntime( 2594): Calling main entry com.android.commands.am.Am
+I/TestRunner( 2608): run started: 1 tests
+I/TestRunner( 2608): started: generate(com.example.macrobenchmark.BaselineProfileGenerator)
+D/Benchmark( 2608): Profiler MethodTracing, freq 1000, duration 5
+D/Benchmark( 2608): additionalTestOutputDir=/sdcard/Android/media/com.aistudio.germanc1.vxmqpl.bench/additional_test_output
+D/Benchmark( 2608): Usable output directory: /storage/emulated/0/Android/media/com.aistudio.germanc1.vxmqpl.bench
+D/Benchmark( 2608): Output Directory: /sdcard/Android/media/com.aistudio.germanc1.vxmqpl.bench/additional_test_output
+D/Benchmark( 2608): Force-stopping process com.aistudio.germanc1.vxmqpl.bench
+W/Binder  ( 2594): Caught a RuntimeException from the binder stub implementation.
+W/Binder  ( 2594): java.lang.SecurityException: Calling from not trusted UID!
+I/AndroidRuntime( 2594): VM exiting with result code 0.
+E/WifiHealthMonitor(  584): android.content.pm.PackageManager$NameNotFoundException: No module info for package: com.android.wifi
