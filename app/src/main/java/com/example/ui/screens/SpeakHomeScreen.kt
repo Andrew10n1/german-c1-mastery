@@ -217,21 +217,22 @@ fun SpeakHomeScreen(
         ) {
             Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Zurück", tint = androidx.compose.ui.graphics.Color.White, modifier = Modifier.size(24.dp))
         }
-        // Signature scene: speech bubbles with a sound pulse, over the rose Sprechen backdrop.
-        com.example.ui.ds.SkillScene(
-            com.example.ui.ds.SceneKind.Sprechen,
-            com.example.ui.ds.SkillAccent.Sprechen,
-            Modifier.fillMaxWidth().height(84.dp)
+        // Sprechen world (editorial standard 12 Dec 2026, owner mockup "Sprechen"): the magenta voice orb is
+        // the hub's cover image, large and still; it breathes only inside a live conversation.
+        com.example.ui.ds.SonareVoiceOrb(
+            world = com.example.ui.ds.SonareRooms.Sprechen,
+            active = false,
+            modifier = Modifier.fillMaxWidth().height(200.dp).testTag("speak_hub_orb")
         )
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(
                 text = "SPRECHEN",
                 style = com.example.ui.ds.DaylightLabel,
-                color = com.example.ui.ds.SkillAccent.Sprechen.glow
+                color = com.example.ui.ds.SonareRooms.Sprechen.ink
             )
             Text(
                 text = "Sag es auf Deutsch.",
-                style = com.example.ui.ds.daylightSerif(40.sp, lineHeightEm = 1.05f),
+                style = com.example.ui.ds.daylightSerif(48.sp, lineHeightEm = 1.0f),
                 color = androidx.compose.ui.graphics.Color.White,
                 modifier = Modifier.semantics { heading() }
             )
