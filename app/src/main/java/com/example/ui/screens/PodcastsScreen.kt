@@ -520,9 +520,17 @@ private fun ShowHeader(show: PodcastShow) {
     }
 }
 
-/** The one episode the list leads with: the newest streamable one (ISO dates sort as text), else none. */
+/**
+ * The one episode the list leads with: the shortest streamable one (an unknown length counts as longest), the newest
+ * among equals. The catalogue's episodes are 20 to 129 minutes, so "newest" would lead with a two-hour lecture.
+ */
 internal fun podcastFeaturedEntry(catalogue: PodcastCatalogue): PodcastCatalogueEntry? =
-    catalogue.entries.filter { it.isStreamable }.maxByOrNull { it.publishedOn.orEmpty() }
+    catalogue.entries.filter { it.isStreamable }
+        .sortedWith(
+            compareBy<PodcastCatalogueEntry> { it.durationSec ?: Int.MAX_VALUE }
+                .thenByDescending { it.publishedOn.orEmpty() }
+        )
+        .firstOrNull()
 
 /** "1 Std. 23 Min. · 2019": the two facts that decide whether to press play. Everything else is in the detail. */
 internal fun podcastShortMeta(entry: PodcastCatalogueEntry): String = listOfNotNull(

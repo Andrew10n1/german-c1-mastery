@@ -132,11 +132,15 @@ class PodcastsScreenTest {
         compose.onAllNodesWithTag("podcast_warning_v1", useUnmergedTree = true).assertCountEquals(0)
     }
 
-    @Test fun featuredEntryIsTheNewestStreamableOne() {
-        val older = audio.replace("\"id\":\"a1\"", "\"id\":\"a0\"").replace("\"pageUrl\":\"https://archive.org/details/x\"", "\"pageUrl\":\"https://archive.org/details/x\",\"publishedOn\":\"2019-11-19\"")
-        val newer = audio.replace("\"id\":\"a1\"", "\"id\":\"a2\"").replace("\"pageUrl\":\"https://archive.org/details/x\"", "\"pageUrl\":\"https://archive.org/details/x\",\"publishedOn\":\"2021-10-13\"")
-        val cat = catalogue(older, newer, video)
-        assertEquals("a2", podcastFeaturedEntry(cat)?.id)
+    @Test fun featuredEntryIsTheShortestStreamableOneNewestOnATie() {
+        fun variant(id: String, seconds: Int, published: String) = audio
+            .replace("\"id\":\"a1\"", "\"id\":\"$id\"")
+            .replace("\"durationSec\":4980", "\"durationSec\":$seconds")
+            .replace("\"pageUrl\":\"https://archive.org/details/x\"", "\"pageUrl\":\"https://archive.org/details/x\",\"publishedOn\":\"$published\"")
+        val long = variant("long", 7200, "2024-01-01")
+        val shortOld = variant("shortOld", 1260, "2019-11-19")
+        val shortNew = variant("shortNew", 1260, "2021-10-13")
+        assertEquals("shortNew", podcastFeaturedEntry(catalogue(long, shortOld, shortNew, video))?.id)
         assertNull(podcastFeaturedEntry(catalogue(video, page)))
     }
 
