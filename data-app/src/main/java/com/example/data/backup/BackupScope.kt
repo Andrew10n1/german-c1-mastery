@@ -11,7 +11,8 @@ package com.example.data.backup
 object BackupScope {
 
     /** Bump when the envelope or payload layout changes. Older numbers stay readable via migration. */
-    const val SCHEMA_VERSION = 2
+    // 3 (12 Dec 2026): optional learner SharedPreferences and the sentence_cards folder (text only).
+    const val SCHEMA_VERSION = 3
 
     const val FORMAT = "sonare-backup"
 
@@ -79,6 +80,23 @@ object BackupScope {
     /** SharedPreferences files cleared by the wipe. */
     val SHARED_PREFS: List<String> = listOf("flashcards_v1", "sonare_library", "vocab_srs_rollout")
 
+    /**
+     * Added in schema 3 (12 Dec 2026, wave 4: nothing lost on a phone change): learner progress that lived in
+     * SharedPreferences outside the backup. Level-calibration counters, per-exercise-kind results, texts already read
+     * (and reader size), the exercise feedback tallies, and the Hörbuch recency day. OPTIONAL on restore: an older
+     * snapshot does not have them, and restoring it leaves what the device holds untouched.
+     */
+    val OPTIONAL_SHARED_PREFS: List<String> = listOf(
+        "sonare_level_calibration",
+        "sonare_exercise_kind_stats",
+        "sonare_reading_state",
+        "sonare_exercise_feedback",
+        "hoerbuch_recency"
+    )
+
+    /** Every SharedPreferences file a payload may carry. */
+    val ALL_SHARED_PREFS: List<String> = SHARED_PREFS + OPTIONAL_SHARED_PREFS
+
     /** Directories under filesDir, flat (no sub-folders). */
     val FILE_DIRS: List<String> = listOf("fsrs")
 
@@ -87,7 +105,16 @@ object BackupScope {
      * texts (`my-sources`). OPTIONAL on restore: a schema-1 snapshot does not have them, and restoring it must leave
      * whatever the device holds untouched instead of rejecting the file or wiping them.
      */
-    val OPTIONAL_FILE_DIRS: List<String> = listOf("progress", "my-sources")
+    val OPTIONAL_FILE_DIRS: List<String> = listOf("progress", "my-sources", SENTENCE_CARDS_DIR)
+
+    /**
+     * Saved sentence cards (schema 3). Only the card text (`*.json`) is backed up; the `.m4a` clips can be large and
+     * the card falls back to the original stream when its clip is missing.
+     */
+    const val SENTENCE_CARDS_DIR = "sentence_cards"
+
+    /** Whether a file inside a backed-up directory belongs in the backup. */
+    fun includesFile(dir: String, name: String): Boolean = dir != SENTENCE_CARDS_DIR || name.endsWith(".json")
 
     /** Everything a payload may carry. */
     val ALL_FILE_DIRS: List<String> = FILE_DIRS + OPTIONAL_FILE_DIRS

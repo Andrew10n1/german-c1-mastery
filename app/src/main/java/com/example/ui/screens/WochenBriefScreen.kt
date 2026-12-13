@@ -20,6 +20,8 @@ fun WochenBriefScreen(
     letter: WeeklyLetter,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
+    /** Measured weekly recap (12 Dec 2026); null while it loads or when the caller has none. */
+    recap: com.example.domain.weeklyletter.WeeklyRecapComposer.Recap? = null,
 ) {
     LaneHDaylightScreen(
         kicker = "Wochen-Brief",
@@ -33,6 +35,7 @@ fun WochenBriefScreen(
         onBack = onBack,
         modifier = modifier,
     ) {
+        if (recap != null) WeeklyRecapSection(recap)
         if (letter.body.isBlank()) {
             InsightEmpty(
                 title = "Dieser Brief ist leer.",

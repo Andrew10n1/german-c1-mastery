@@ -40,6 +40,72 @@ internal fun CheckInCard(onStart: () -> Unit, modifier: Modifier = Modifier) {
         }
     }
     (status as? CheckIn.Status.Due)?.let { CheckInCardContent(it, onStart, modifier) }
+    // 12 Dec 2026 (owner wave 3): between checks, a quiet summary of what the last check measured against the one before.
+    (status as? CheckIn.Status.NotYet)?.let { CheckInProgressPanel(it.daysLeft) }
+}
+
+/** Comparison lines for the newest check (overall + per skill), honest about the measurement's range. IO. */
+internal fun checkInComparisonLines(dir: java.io.File): List<String> {
+    val overall = com.example.domain.engine.CheckInProgress.overall(LevelHistoryStore(dir).load())
+    val skills = com.example.domain.engine.CheckInProgress.skills(com.example.domain.engine.CheckInSkillStore(dir).load())
+    return listOfNotNull(overall).plus(skills).map { com.example.domain.engine.CheckInProgress.sentence(it) }
+}
+
+/**
+ * Between two check-ins: when the next one is due and what the last one showed. Tags: checkin_progress_panel,
+ * checkin_progress_line. Without two measurements it says so instead of inventing a comparison.
+ */
+@Composable
+internal fun CheckInProgressPanel(daysLeft: Int, modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    val lines by produceState<List<String>?>(null, context) {
+        value = withContext(Dispatchers.IO) {
+            runCatching { checkInComparisonLines(ListeningTime.progressDir(context.applicationContext.filesDir)) }.getOrNull()
+        }
+    }
+    CheckInProgressContent(daysLeft, lines.orEmpty(), modifier)
+}
+
+@Composable
+internal fun CheckInProgressContent(daysLeft: Int, lines: List<String>, modifier: Modifier = Modifier) {
+    val palette = LocalVibePalette.current
+    GlassPanel(modifier = modifier.testTag("checkin_progress_panel")) {
+        DsSectionHeader(title = "Check-in alle 4 Wochen")
+        Text(
+            if (daysLeft <= 1) "Das nächste Check-in ist morgen fällig." else "Das nächste Check-in ist in $daysLeft Tagen fällig.",
+            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
+            color = palette.textPrimary
+        )
+        if (lines.isEmpty()) {
+            Text(
+                "Ab dem zweiten Check-in siehst du hier, was sich messbar verändert hat.",
+                style = MaterialTheme.typography.bodySmall,
+                color = palette.textSecondary,
+                modifier = Modifier.padding(top = 4.dp)
+            )
+        } else {
+            Text(
+                "Seit dem Check davor:",
+                style = MaterialTheme.typography.bodySmall,
+                color = palette.textSecondary,
+                modifier = Modifier.padding(top = 6.dp)
+            )
+            lines.forEach {
+                Text(
+                    it,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.textPrimary,
+                    modifier = Modifier.padding(top = 4.dp).testTag("checkin_progress_line")
+                )
+            }
+        }
+        Text(
+            com.example.domain.engine.CheckInProgress.NOT_MEASURED_NOTE + " Eine Schätzung, keine GER-Prüfung.",
+            style = MaterialTheme.typography.bodySmall,
+            color = palette.textSecondary,
+            modifier = Modifier.padding(top = 8.dp)
+        )
+    }
 }
 
 internal fun checkInCardBody(due: CheckIn.Status.Due): String =

@@ -6,6 +6,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import com.example.ConversationPartner
 import com.example.PartnerBackend
@@ -31,6 +32,9 @@ class ConversationPartnerScreenTest {
     private var calls = 0
     private val journal = mutableListOf<List<String>>()
 
+    private val sessions = mutableListOf<com.example.PartnerSessionResult>()
+    private val spoken = mutableListOf<String>()
+
     private fun show(hasKey: Boolean = true, backend: PartnerBackend) {
         compose.setContent {
             GermanC1Theme {
@@ -39,13 +43,15 @@ class ConversationPartnerScreenTest {
                     backend = { calls++; backend.ask(it) },
                     hasKey = { hasKey },
                     onJournal = { cat, wrong, right, _ -> journal += listOf(cat.name, wrong, right) },
+                    speakReply = { spoken += it },
+                    onSessionEnd = { sessions += it },
                 )
             }
         }
     }
 
-    private fun startAndSend(text: String) {
-        compose.onNodeWithTag("kipartner_scenario_wohnung", useUnmergedTree = true).performClick()
+    private fun startAndSend(text: String, scenarioId: String = "wohnung") {
+        compose.onNodeWithTag("kipartner_scenario_$scenarioId", useUnmergedTree = true).performScrollTo().performClick()
         compose.onNodeWithTag("kipartner_input").performTextInput(text)
         compose.onNodeWithTag("kipartner_send").performClick()
         compose.waitForIdle()
@@ -112,11 +118,42 @@ class ConversationPartnerScreenTest {
         compose.waitUntil(5_000) { compose.onAllNodes(androidx.compose.ui.test.hasTestTag("kipartner_ai_label_1"), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithTag("kipartner_ai_label_1", useUnmergedTree = true).assertExists()
         compose.onNodeWithTag("kipartner_correction_0", useUnmergedTree = true).assertExists()
+        assertEquals(listOf("Gerne, kommen Sie herein."), spoken)
         compose.onNodeWithTag("kipartner_finish").performClick()
         compose.onNodeWithTag("kipartner_summary", useUnmergedTree = true).assertExists()
+        compose.waitForIdle()
+        // 12 Dec 2026: ending the conversation journals every validated correction once; the button only confirms it.
         compose.onNodeWithTag("kipartner_journal_0").performClick()
         compose.waitForIdle()
         assertEquals(listOf(listOf(MistakeCategory.SPELLING.name, "die Wohnung gesehe", "die Wohnung gesehen")), journal)
+        assertEquals(1, sessions.size)
+        assertEquals(null, sessions.single().scorePercent) // one checked turn is too few to score
         assertEquals(1, calls)
+    }
+
+    @Test
+    fun naturalVersionShowsApartAndIsJournaledAtTheEnd() {
+        show(backend = {
+            """{"reply":"Haha, echt jetzt?","correction":{"corrected":"Ich bin sehr müde von der Arbeit.","changes":[],"natural":"Ich bin total platt von der Arbeit.","why":"Im Alltag sagt man eher platt."}}"""
+        })
+        startAndSend("Ich bin sehr müde von der Arbeit.", scenarioId = "feierabend")
+        compose.waitUntil(5_000) { compose.onAllNodes(androidx.compose.ui.test.hasTestTag("kipartner_ai_label_1"), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("kipartner_natural_turn_0", useUnmergedTree = true).assertExists()
+        compose.onNodeWithText("Ich bin total platt von der Arbeit.", useUnmergedTree = true).assertExists()
+        compose.onNodeWithTag("kipartner_finish").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("kipartner_natural_0", useUnmergedTree = true).assertExists()
+        compose.onNodeWithTag("kipartner_journal_note", useUnmergedTree = true).assertExists()
+        assertEquals(listOf(listOf(MistakeCategory.WORD_CHOICE.name, "Ich bin sehr müde von der Arbeit.", "Ich bin total platt von der Arbeit.")), journal)
+        assertEquals(1, sessions.size)
+    }
+
+    @Test
+    fun scenarioListShowsEverydayShelvesFirst() {
+        show(backend = { "" })
+        compose.onNodeWithTag("kipartner_group_arbeit", useUnmergedTree = true).assertExists()
+        compose.onNodeWithTag("kipartner_group_fussball", useUnmergedTree = true).assertExists()
+        compose.onNodeWithTag("kipartner_group_alltag", useUnmergedTree = true).assertExists()
+        compose.onNodeWithTag("kipartner_scenario_werk_pause", useUnmergedTree = true).assertExists()
     }
 }

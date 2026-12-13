@@ -51,3 +51,44 @@ catalogue keeps its list).
   round, priority 1, warning note), Lage der Nation, Raumzeit, Flurfunk Geschichte, China und wir.
 - `PodcastTranscriptRepository.parseTimed`: a malformed or zero-length cue is skipped instead of failing the whole
   transcript (`TolerantVttTest`).
+
+## Slice 3: Swabian and Stuttgart listening (branch `claude/live-feeds-swabian`)
+Andrew lives in Stuttgart and asked for Swabian accent and local content (12 Dec 2026). Feed URLs from the iTunes
+lookup API, feeds read through a web fetcher on 12 Dec 2026:
+| Feed | Region / dialect | Transcript in feed |
+| --- | --- | --- |
+| Sag bloß! Der Schwäbische Alb Podcast (Alblust, `sag-bloss.podigee.io`) | Swabian Alb, Mundart, `REGIONAL_SWABIAN` | yes, VTT + JSON |
+| PodCannstatt (StN/StZ, VfB weekly) | Stuttgart | some items (VTT) |
+| Schwäbisch für Anfänger (StZ, 11 episodes, 2022) | Swabian, `REGIONAL_SWABIAN` | no |
+| SWR1 Leute (SWR Stuttgart, daily interview) | Baden-Württemberg | not checked (swr.de blocked for the fetcher) |
+
+New registry fields `regionDe` and `sourceTag` (only `REGIONAL_SWABIAN` is accepted, same tag Explore labels
+"Schwäbisch"). Cards show a "Schwäbisch" chip or "aus Baden-Württemberg"; regional feeds lead their group in the list.
+Looked at and not added: Spatzemitsoos (one episode from 2020), SWR Aktuell BW (TV, already a video feed).
+- Everyday-speech feeds (12 Dec, Andrew's weak spot is fast informal speech), all `umgangssprachlich`: Mord auf Ex
+  (3 of the 5 newest items carry VTT + JSON), Hotel Matze (some items), Baywatch Berlin (no transcript, audio only).
+  DLF Nova feeds could not be read by the fetcher (site blocked), so their `transcriptInFeed` stays null.
+
+## Slice 4: dozens of everyday-speech feeds (same branch)
+Andrew asked for "way more" informal podcasts. Feed URLs from the iTunes lookup API (ids from the Apple comedy and
+sports charts), 38 feeds added: comedy/talk (Gemischtes Hack, Mit den Waffeln einer Frau, Das Podcast UFO, DRINNIES,
+Friendly Fire, Kalk & Welk, Bratwurst und Baklava, ...) and football talk (Phrasenmäher, Reif ist live, Copa TS,
+Einfach mal Luppen, VfB STR, Zeigler & Köster, ...). Podigee feeds were checked for `<podcast:transcript>`; the
+others keep `transcriptInFeed: null` (the app decides per episode). 15 informal feeds now carry transcripts.
+Where no publisher site was verified, `websiteUrl` is the Apple Podcasts page. The Live section shows the first
+6 feeds and a toggle "Alle N Sendungen zeigen", so the list above the catalogue stays short (rc_walk scrolls past it).
+
+## Handover: what remains (13 Dec 2026, work stopped at the owner's request)
+- Not checked for transcripts (`transcriptInFeed: null`): the DLF Nova / DLF Kultur feeds (fetcher blocked), SWR1 Leute,
+  and the megaphone / acast / anchor / audiorella feeds of slice 4. Check them on a device or in a session that can
+  reach those hosts, then set true/false with `transcriptCheckedOn`.
+- Several podigee feeds put transcripts only on some items; the app reads 8 items per feed, so a feed marked true can
+  still show "Ohne Transkript" on its newest episodes.
+- Feeds whose `websiteUrl` is the Apple Podcasts page have no verified publisher site yet.
+- Not built: new-episode detection by guid, "Neu aus deinen Podcasts" card and one-episode-per-day pick in the
+  Tagesplan (design section 5). The resource pipeline (`docs/instinct/2026-12-12-resource-pipeline.md`) already pulls
+  up to 6 podcast transcripts a run into the ranked daily pool, informal register first.
+- Not done on a real phone: audible playback of the new feeds, transcript loading on a 3-4 h Freak Show episode.
+- `rc_walk.py` does not walk the Live-Feeds section; add a step (open "Sag bloß!", play, check the transcript chip).
+- Never run here: the Gemini exercise path of the design doc (`livingPodcastTranscriptExtras`) for live-feed
+  episodes; live episodes only get the rule-made exercises.

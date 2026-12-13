@@ -45,11 +45,15 @@ class SonareBackupFormatTest {
         val shared = linkedMapOf<String, Map<String, PrefValue>>()
         BackupScope.SHARED_PREFS.forEach { shared[it] = emptyMap() }
         shared["flashcards_v1"] = mapOf("card-1" to PrefValue.Str("3,20000"))
+        // Schema 3 optional learner prefs (wave 4, 12 Dec 2026).
+        shared["sonare_level_calibration"] = mapOf("stats" to PrefValue.Str("{\"n\":12}"))
+        shared["sonare_reading_state"] = mapOf("read" to PrefValue.StrSet(setOf("text-1", "text-2")))
         val files = linkedMapOf<String, Map<String, ByteArray>>()
         BackupScope.ALL_FILE_DIRS.forEach { files[it] = emptyMap() }
         files["progress"] = mapOf("listening_seconds.tsv" to "20261209\t600\n".toByteArray())
         files["my-sources"] = mapOf("abc123.src" to "Titel\nText".toByteArray())
         files["fsrs"] = mapOf("fsrs_review_log.tsv" to "a\t1\t3\n".toByteArray())
+        files["sentence_cards"] = mapOf("card1.json" to "{\"sentence\":\"Das ist gut.\"}".toByteArray())
         return BackupPayload(tables, prefs, shared, files)
     }
 
@@ -113,7 +117,7 @@ class SonareBackupFormatTest {
         val back = opened(open(file))
         assertSame(original, back.payload)
         assertFalse(back.header.encrypted)
-        assertEquals(2, back.header.schemaVersion)
+        assertEquals(BackupScope.SCHEMA_VERSION, back.header.schemaVersion)
         assertEquals(meta.createdAtMs, back.header.createdAtMs)
         assertEquals("1.2.6", back.header.appVersion)
         assertEquals("Testgerät", back.header.deviceLabel)
@@ -123,7 +127,7 @@ class SonareBackupFormatTest {
     @Test fun fileIsValidJsonTextWithReadableHeader() {
         val s = text(SonareBackupFormat.seal(samplePayload(), meta, null))
         assertTrue(s.contains("\"format\": \"sonare-backup\""))
-        assertTrue(s.contains("\"schemaVersion\": 2"))
+        assertTrue(s.contains("\"schemaVersion\": ${BackupScope.SCHEMA_VERSION}"))
         assertFalse("learner text must not appear in clear", s.contains("Hausaufgabe"))
     }
 
@@ -218,7 +222,8 @@ class SonareBackupFormatTest {
 
     @Test fun newerSchemaIsRefused() {
         val file = SonareBackupFormat.seal(samplePayload(), meta, null)
-        val newer = text(file).replace("\"schemaVersion\": 2", "\"schemaVersion\": 3")
+        val current = BackupScope.SCHEMA_VERSION
+        val newer = text(file).replace("\"schemaVersion\": $current", "\"schemaVersion\": ${current + 1}")
         val result = open(newer.toByteArray())
         assertEquals(BackupErrorCode.NEWER_SCHEMA, failCode(result))
         assertTrue((result as BackupOutcome.Fail).error.messageDe.contains("neueren Version"))
@@ -390,5 +395,21 @@ class SonareBackupFormatTest {
             } catch (_: IllegalArgumentException) {
             }
         }
+    }
+
+    // ---- schema 3 (wave 4, 12 Dec 2026) ----------------------------------------------------
+
+    @Test fun optionalLearnerPrefsAndSentenceCardsAreInScope() {
+        assertTrue(BackupScope.ALL_SHARED_PREFS.containsAll(listOf("sonare_level_calibration", "sonare_exercise_kind_stats", "sonare_reading_state")))
+        assertTrue("sentence_cards" in BackupScope.ALL_FILE_DIRS)
+        assertTrue(BackupScope.includesFile("sentence_cards", "abc.json"))
+        assertFalse("clips stay on the device", BackupScope.includesFile("sentence_cards", "abc.m4a"))
+        assertTrue(BackupScope.includesFile("fsrs", "fsrs_review_log.tsv"))
+    }
+
+    @Test fun snapshotWithoutOptionalPrefsIsStillComplete() {
+        val full = samplePayload()
+        val older = BackupPayload(full.roomTables, full.dataStores, full.sharedPrefs.filterKeys { it in BackupScope.SHARED_PREFS }, full.files)
+        older.validateComplete(roomVersion, roomVersion)
     }
 }
