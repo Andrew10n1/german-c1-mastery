@@ -35,6 +35,8 @@ import androidx.compose.material.icons.rounded.Mail
 import androidx.compose.material.icons.rounded.Newspaper
 import androidx.compose.material.icons.rounded.Quiz
 import androidx.compose.material.icons.rounded.Repeat
+import androidx.compose.material.icons.rounded.Insights
+import androidx.compose.material.icons.rounded.School
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -573,6 +575,9 @@ internal fun FortschrittWerkzeugeCard(onOpenTool: (String) -> Unit) {
     }
     val tiles = listOfNotNull(
         com.example.ui.components.ToolTile("fortschritt_tool_Fehler-Journal", "Fehler-Journal", Icons.Rounded.EditNote) to com.example.ROUTE_FEHLER_JOURNAL,
+        // 12 Dec 2026 (owner wave 4): mistake patterns over weeks and the short grammar library.
+        com.example.ui.components.ToolTile("fortschritt_tool_Fehlermuster", "Fehlermuster", Icons.Rounded.Insights, "Was wiederkommt, was seltener wird") to com.example.ROUTE_FEHLERMUSTER,
+        com.example.ui.components.ToolTile("fortschritt_tool_Grammatik-Bibliothek", "Grammatik kurz erklärt", Icons.Rounded.School, "Regeln mit echten Sätzen") to com.example.ROUTE_GRAMMATIK_BIBLIOTHEK,
         com.example.ui.components.ToolTile("fortschritt_tool_Grammatik-faellig", "Grammatik fällig", Icons.Rounded.Repeat, grammarDue?.takeIf { it > 0 }?.let { "$it Muster" }) to com.example.ROUTE_GRAMMATIK_FAELLIG,
         com.example.ui.components.ToolTile("fortschritt_tool_Problemwoerter", "Problemwörter", Icons.Rounded.Repeat, leechCount?.takeIf { it > 0 }?.let { "$it pausiert" }) to com.example.ROUTE_LEECHES,
         com.example.ui.components.ToolTile("fortschritt_tool_Inhalte-pruefen", "Inhalte prüfen", Icons.Rounded.Quiz, "Wischen: stimmt oder fehlerhaft") to com.example.ROUTE_REVIEW_QUEUE,

@@ -151,7 +151,9 @@ have a default (`BackupSchemaCheck`, checked before anything is deleted).
 Schema 2 (9 Dec 2026): `filesDir/progress` (listening seconds per day, level history) and `filesDir/my-sources`
 (Meine Quellen) are now backed up as OPTIONAL directories (`BackupScope.OPTIONAL_FILE_DIRS`). A schema-1 file
 lacks them; restoring it is accepted and leaves those two directories on the device untouched (it never wipes them).
-A schema-2 file that carries them replaces the local ones atomically like `fsrs`. A schema-1 app opening a
+A schema-2 file that carries them replaces the local ones atomically like `fsrs`.
+12 Dec 2026: `progress/` also holds `checkin_skills.tsv` (per-skill check-in estimates) and `mistake_weeks.tsv`
+(weekly running totals per error pattern for the Fehlermuster screen); no schema change, they travel with the folder. A schema-1 app opening a
 schema-2 file refuses it as a newer schema. Own-text feedback (`own_text_feedback`) is a cache and stays out.
 
 Future schema bumps: add a `migrate(from -> to)` step on the decoded payload before `validateComplete`,
