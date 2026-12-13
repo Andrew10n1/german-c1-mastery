@@ -1,0 +1,57 @@
+package com.example
+
+import com.example.domain.engine.CheckInProgress
+import com.example.domain.engine.CheckInProgress.Change
+import com.example.domain.engine.CheckInSkillStore
+import com.example.domain.engine.PlacementCat
+import com.example.domain.engine.PlacementEngine.PlacementSkill
+import com.example.domain.engine.ProgressSeries
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import java.nio.file.Files
+
+/** 12 Dec 2026: the check-in comparison only calls a change real when it leaves the 80 % band. */
+class CheckInProgressTest {
+    @Test
+    fun smallChangesAreWithinTheRange() {
+        // combined se = 0.5 -> threshold 0.64
+        assertEquals(Change.WITHIN_NOISE, CheckInProgress.change(0.0, 0.3, 0.6, 0.4))
+        assertEquals(Change.UP, CheckInProgress.change(0.0, 0.3, 0.7, 0.4))
+        assertEquals(Change.DOWN, CheckInProgress.change(0.0, 0.3, -0.7, 0.4))
+        assertEquals(Change.WITHIN_NOISE, CheckInProgress.change(0.0, Double.NaN, 3.0, 0.4))
+    }
+
+    @Test
+    fun overallNeedsTwoPoints() {
+        val a = ProgressSeries.LevelMeasurement(1, -0.5, 0.3, "B2.1", true)
+        val b = ProgressSeries.LevelMeasurement(2, 0.5, 0.3, "B2.2", true)
+        assertNull(CheckInProgress.overall(listOf(a)))
+        val d = CheckInProgress.overall(listOf(b, a))!!
+        assertEquals(Change.UP, d.change)
+        assertEquals("Gesamt: messbar gestiegen (B2.1 → B2.2).", CheckInProgress.sentence(d))
+    }
+
+    @Test
+    fun skillsCompareTheLastTwoChecksThatMeasuredThem() {
+        val dir = Files.createTempDirectory("progress").toFile()
+        val store = CheckInSkillStore(dir)
+        fun est(skill: PlacementSkill, theta: Double, answered: Int = 3) =
+            PlacementCat.SkillEstimate(skill, theta, 0.5, answered, answered, PlacementCat.Band.forTheta(theta))
+        store.append(1, listOf(est(PlacementSkill.GRAMMATIK, -0.2), est(PlacementSkill.HOEREN, -1.5)))
+        store.append(2, listOf(est(PlacementSkill.GRAMMATIK, 0.0), est(PlacementSkill.HOEREN, 0.0, answered = 0)))
+        store.append(3, listOf(est(PlacementSkill.HOEREN, 0.3)))
+        val deltas = CheckInProgress.skills(store.load())
+        assertEquals(listOf("GRAMMATIK", "HOEREN"), deltas.map { it.key })
+        assertEquals(Change.WITHIN_NOISE, deltas[0].change)
+        assertEquals(Change.UP, deltas[1].change)
+        assertTrue(CheckInProgress.sentence(deltas[0]).contains("Messgenauigkeit"))
+        assertTrue(CheckInProgress.sentence(deltas[1]).startsWith("Hören: messbar gestiegen"))
+    }
+
+    @Test
+    fun noteSaysSpeakingIsNotMeasured() {
+        assertTrue(CheckInProgress.NOT_MEASURED_NOTE.contains("Sprechen"))
+    }
+}

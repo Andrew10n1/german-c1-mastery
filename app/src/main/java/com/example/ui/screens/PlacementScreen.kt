@@ -87,7 +87,9 @@ internal fun PlacementResultScreen(
     /** True for the 4-week Check-in: other heading, an honest note that it only adds to the Verlauf line. */
     checkIn: Boolean = false,
     /** Check-in only: one sentence on what the blend moved in the learner model. */
-    blendNote: String? = null
+    blendNote: String? = null,
+    /** Check-in only (12 Dec 2026): what moved since the check before, per [com.example.domain.engine.CheckInProgress]. */
+    comparison: List<String> = emptyList()
 ) {
     val ac = SkillAccent.Schreiben // violet: Pruefung indigo read as flat navy in renders
     val cat = r.cat
@@ -153,6 +155,21 @@ internal fun PlacementResultScreen(
                 modifier = Modifier.fillMaxWidth().testTag("checkin_result_note"),
                 style = LabelBody,
                 color = Color.White.copy(alpha = 0.8f)
+            )
+        }
+        if (checkIn && comparison.isNotEmpty()) {
+            Spacer(Modifier.height(22.dp))
+            Text("SEIT DEM CHECK DAVOR", style = DaylightLabel, color = Color.White.copy(alpha = 0.7f), modifier = Modifier.fillMaxWidth())
+            comparison.forEach { line ->
+                Spacer(Modifier.height(6.dp))
+                Text(line, modifier = Modifier.fillMaxWidth().testTag("checkin_result_compare"), style = LabelBody, color = Color.White)
+            }
+            Spacer(Modifier.height(6.dp))
+            Text(
+                com.example.domain.engine.CheckInProgress.NOT_MEASURED_NOTE,
+                modifier = Modifier.fillMaxWidth(),
+                style = LabelBody,
+                color = Color.White.copy(alpha = 0.75f)
             )
         }
         if (!r.calibrated) {
@@ -611,6 +628,7 @@ fun PlacementScreen(
                     palette = com.example.ui.theme.LocalVibePalette.current,
                     checkIn = checkIn,
                     blendNote = blendNote,
+                    comparison = if (checkIn) rememberCheckInComparison(r) else emptyList(),
                     onFinished = {
                         leaving = true
                         viewModel.clearPlacementResult()
@@ -631,4 +649,17 @@ fun PlacementScreen(
             }
         }
     }
+}
+
+/** The check-in comparison, read once the result exists (the ViewModel stores the new point before publishing it). */
+@Composable
+private fun rememberCheckInComparison(r: PlacementEngine.PlacementResult): List<String> {
+    val context = LocalContext.current
+    val lines by produceState(emptyList<String>(), r) {
+        value = withContext(Dispatchers.IO) {
+            runCatching { checkInComparisonLines(com.example.domain.engine.ListeningTime.progressDir(context.applicationContext.filesDir)) }
+                .getOrDefault(emptyList())
+        }
+    }
+    return lines
 }

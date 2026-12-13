@@ -123,6 +123,13 @@ internal fun FastSpeechDiktatSection(
                 onClick = {
                     val scored = DictationScorer.score(line.text, answer, DictationScorer.Options(umlautTolerant = true))
                     result = scored
+                    // Weekly recap (12 Dec 2026): counts only, so the Wochenbrief can show fast speech understood.
+                    com.example.FastSpeechLog.record(
+                        context,
+                        com.example.domain.weeklyletter.WeeklyRecapComposer.FastSpeechAttempt(
+                            System.currentTimeMillis(), speed, scored.correctWords, scored.referenceWordCount
+                        )
+                    )
                     scored.wordResults.forEach { w ->
                         when (w.status) {
                             DictationWordStatus.WRONG -> onMiss(w.answer.orEmpty(), w.reference.orEmpty())

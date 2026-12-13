@@ -107,7 +107,7 @@ class BackupPayload(
             return BackupPayload(
                 roomTables = tables,
                 dataStores = prefsFromJson(json.getJSONObject("dataStores"), BackupScope.DATA_STORES),
-                sharedPrefs = prefsFromJson(json.getJSONObject("sharedPrefs"), BackupScope.SHARED_PREFS),
+                sharedPrefs = prefsFromJson(json.getJSONObject("sharedPrefs"), BackupScope.ALL_SHARED_PREFS),
                 files = filesFromJson(json.getJSONObject("files"))
             )
         }

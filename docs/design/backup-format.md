@@ -151,7 +151,9 @@ have a default (`BackupSchemaCheck`, checked before anything is deleted).
 Schema 2 (9 Dec 2026): `filesDir/progress` (listening seconds per day, level history) and `filesDir/my-sources`
 (Meine Quellen) are now backed up as OPTIONAL directories (`BackupScope.OPTIONAL_FILE_DIRS`). A schema-1 file
 lacks them; restoring it is accepted and leaves those two directories on the device untouched (it never wipes them).
-A schema-2 file that carries them replaces the local ones atomically like `fsrs`. A schema-1 app opening a
+A schema-2 file that carries them replaces the local ones atomically like `fsrs`.
+12 Dec 2026: `progress/` also holds `checkin_skills.tsv` (per-skill check-in estimates) and `mistake_weeks.tsv`
+(weekly running totals per error pattern for the Fehlermuster screen); no schema change, they travel with the folder. A schema-1 app opening a
 schema-2 file refuses it as a newer schema. Own-text feedback (`own_text_feedback`) is a cache and stays out.
 
 Future schema bumps: add a `migrate(from -> to)` step on the decoded payload before `validateComplete`,
@@ -225,3 +227,11 @@ the card invites them to add one.
   compiled. CI (`:data-app:testDebugUnitTest`, `:app:testDebugUnitTest`) is the first real check.
 * No emulator walk was done: nothing here is "done" in the owner's sense until the SAF pickers, the restart and
   an import on a second install are verified on the exact commit.
+
+## Schema 3 (12 Dec 2026)
+
+Adds learner progress that lived outside the backup, so a phone change loses nothing:
+optional SharedPreferences `sonare_level_calibration`, `sonare_exercise_kind_stats`, `sonare_reading_state`,
+`sonare_exercise_feedback`, `hoerbuch_recency` (`BackupScope.OPTIONAL_SHARED_PREFS`) and the optional folder
+`sentence_cards` (card text `*.json` only; `.m4a` clips stay on the device). A schema 1 or 2 file is still accepted;
+restoring it leaves these items as they are on the device. "Alle Lerndaten löschen" clears all of them.
