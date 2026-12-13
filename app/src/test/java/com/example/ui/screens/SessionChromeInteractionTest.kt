@@ -234,7 +234,7 @@ class SessionChromeInteractionTest : SessionChromeTestBase() {
         assertEquals(
             "step line shown once",
             1,
-            texts.count { Regex("TEIL \\d+ / \\d+").containsMatchIn(it) }
+            texts.count { Regex("SCHRITT \\d+ VON \\d+").containsMatchIn(it) }
         )
         assertTrue("duplicate ETA pill removed", texts.none { Regex("≈\\s*\\d+\\s*′").matches(it) })
         compose.onNodeWithTag("session_phase_indicator").assertIsDisplayed()

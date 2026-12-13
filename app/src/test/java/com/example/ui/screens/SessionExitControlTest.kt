@@ -134,8 +134,8 @@ abstract class SessionChromeBase {
 
         compose.onNodeWithTag("session_header").assertExists()
         compose.onNode(hasContentDescription(exitLabel)).assertExists()
-        val meta = compose.onAllNodes(hasText("TEIL", substring = true)).fetchSemanticsNodes()
-        assertTrue("session meta line (TEIL n / m) missing", meta.isNotEmpty())
+        val meta = compose.onAllNodes(hasText("SCHRITT", substring = true)).fetchSemanticsNodes()
+        assertTrue("session meta line (SCHRITT n VON m) missing", meta.isNotEmpty())
         compose.onNodeWithTag("session_phase_indicator").assertExists()
     }
 }

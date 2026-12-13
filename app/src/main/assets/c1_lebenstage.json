@@ -1,0 +1,887 @@
+{
+ "version": 1,
+ "authorship": "ki",
+ "noteDe": "Szenen, Figuren und ihre Sätze sind KI-geschrieben (modellgeschätzt), keine echten Aufnahmen und kein echtes Gespräch. Echt sind die Wendungen (Wiktionary) und die Hörpausen (Podcasts mit veröffentlichtem Transkript).",
+ "days": [
+  {
+   "id": "schicht",
+   "titleDe": "Schichttag",
+   "kickerDe": "Werk Untertürkheim",
+   "weekdays": [
+    1,
+    3,
+    5
+   ],
+   "introDe": "Frühschicht im Werk: Umkleide, Band, Flurfunk, Besprechung, Kantine. Die Kollegen reden schnell und locker. Du antwortest so, wie du dort wirklich reden würdest.",
+   "scenes": [
+    {
+     "id": "schicht_umkleide",
+     "kind": "szene",
+     "time": "05:48",
+     "place": "Umkleide",
+     "pack": "arbeit",
+     "situation": "arbeit_kollegen",
+     "functions": [
+      "erschoepft",
+      "stress"
+     ],
+     "setupDe": "Du ziehst dich gerade um. Dennis vom Nachbartakt kommt rein, die Jacke noch halb an.",
+     "lines": [
+      {
+       "who": "Dennis",
+       "text": "Morgen! Na, wieder Frühschicht, hm? Du siehst aus, als hättest du kaum gepennt."
+      },
+      {
+       "who": "Dennis",
+       "text": "Ich sag's dir, gestern Elfmeterschießen bis halb zwölf. Ich bin so was von durch, ich brauch erst mal 'nen Kaffee."
+      }
+     ],
+     "gist": {
+      "q": "Warum ist Dennis so müde?",
+      "options": [
+       "Er hat lange Fußball geschaut.",
+       "Er hatte Nachtschicht.",
+       "Sein Kind war krank."
+      ],
+      "answer": 0
+     },
+     "taskDe": "Sag locker, wie deine Nacht war, und frag zurück, wie das Spiel ausgegangen ist.",
+     "partnerRoleDe": "Dennis, Kollege am Band, müde, locker und gesprächig, redet umgangssprachlich",
+     "phrases": [
+      "fix und fertig",
+      "schlafen wie ein Stein",
+      "auf dem Zahnfleisch gehen",
+      "sich die Nacht um die Ohren schlagen"
+     ]
+    },
+    {
+     "id": "schicht_band",
+     "kind": "szene",
+     "time": "06:20",
+     "place": "Linie 3, Takt 12",
+     "pack": "arbeit",
+     "situation": "arbeit_werk",
+     "functions": [
+      "stress",
+      "nicht_verstehen"
+     ],
+     "setupDe": "Schichtbeginn. Ralf, der Schichtführer, ruft alle kurz zusammen. Er schwäbelt, wenn's schnell gehen muss.",
+     "lines": [
+      {
+       "who": "Ralf",
+       "text": "So, Leut', kurz zuhör'n: Linie drei steht grad, die Türdichtunge send net komme.",
+       "std": "So, Leute, kurz zuhören: Linie drei steht gerade, die Türdichtungen sind nicht gekommen."
+      },
+      {
+       "who": "Ralf",
+       "text": "Mir machet erst mal Nacharbeit an Takt zwölf, gell? Wer hat no Luft?",
+       "std": "Wir machen erst mal Nacharbeit an Takt zwölf, ja? Wer hat noch Kapazität?"
+      }
+     ],
+     "gist": {
+      "q": "Was ist das Problem?",
+      "options": [
+       "Ein Teil fehlt, deshalb steht die Linie.",
+       "Jemand ist krank.",
+       "Die Schicht fängt später an."
+      ],
+      "answer": 0
+     },
+     "taskDe": "Sag, dass du die Nacharbeit übernimmst, und frag kurz nach, wie lang die Linie voraussichtlich steht.",
+     "partnerRoleDe": "Ralf, Schichtführer im Werk, gestresst, kurz angebunden, spricht schwäbisch gefärbt",
+     "phrases": [
+      "in null Komma nichts",
+      "Gas geben",
+      "die Ärmel hochkrempeln",
+      "sich an etwas machen"
+     ]
+    },
+    {
+     "id": "schicht_flurfunk",
+     "kind": "szene",
+     "time": "09:30",
+     "place": "Am Kaffeeautomaten",
+     "pack": "arbeit",
+     "situation": "arbeit_kollegen",
+     "functions": [
+      "reden",
+      "ueberraschung"
+     ],
+     "setupDe": "Pause. Selin aus der Qualitätssicherung steht schon am Automaten und senkt die Stimme.",
+     "lines": [
+      {
+       "who": "Selin",
+       "text": "Hast du's schon gehört? Der Becker geht im Frühjahr in Rente, und angeblich kommt einer aus Sindelfingen nach."
+      },
+      {
+       "who": "Selin",
+       "text": "Keine Ahnung, ob da was dran ist. Aber alle reden drüber, und ich glaub's erst, wenn's offiziell ist."
+      }
+     ],
+     "gist": {
+      "q": "Was erzählt Selin?",
+      "options": [
+       "Ein Gerücht über einen neuen Chef.",
+       "Dass sie kündigt.",
+       "Dass die Pause kürzer wird."
+      ],
+      "answer": 0
+     },
+     "taskDe": "Reagier auf den Flurfunk: sag, was du davon hältst, ohne über jemanden zu lästern.",
+     "partnerRoleDe": "Selin, Kollegin aus der Qualitätssicherung, neugierig, tratscht gern ein bisschen, locker",
+     "phrases": [
+      "von etwas Wind bekommen",
+      "allen Ernstes",
+      "mag sein"
+     ]
+    },
+    {
+     "id": "schicht_besprechung",
+     "kind": "szene",
+     "time": "11:00",
+     "place": "Besprechungsraum, Halle 4",
+     "pack": "arbeit",
+     "situation": "arbeit_besprechung",
+     "functions": [
+      "kritisieren",
+      "scheitern"
+     ],
+     "setupDe": "Kurze Runde mit der Teamleiterin. Auf dem Bildschirm eine Kurve, die nach oben zeigt, und zwar in die falsche Richtung.",
+     "lines": [
+      {
+       "who": "Frau Haller",
+       "text": "Kurz zum Stand: Die Reklamationen bei den Kabelbäumen sind wieder hoch. Ich bräuchte von jedem 'ne ehrliche Einschätzung, woran's hängt."
+      },
+      {
+       "who": "Frau Haller",
+       "text": "Und bitte nicht wieder: Ist halt so. Damit kommen wir nicht weiter."
+      }
+     ],
+     "gist": {
+      "q": "Was will Frau Haller?",
+      "options": [
+       "Eine ehrliche Einschätzung zu einem Qualitätsproblem.",
+       "Neue Schichtpläne.",
+       "Dass alle früher kommen."
+      ],
+      "answer": 0
+     },
+     "taskDe": "Gib deine Einschätzung: ein Grund, ein Vorschlag. Locker, aber professionell.",
+     "partnerRoleDe": "Frau Haller, Teamleiterin, sachlich, direkt, will konkrete Antworten, duzt das Team nicht",
+     "phrases": [
+      "Nägel mit Köpfen machen",
+      "unter dem Strich",
+      "zu wünschen übrig lassen",
+      "etwas in die Wege leiten",
+      "Schritt für Schritt"
+     ]
+    },
+    {
+     "id": "schicht_pause",
+     "kind": "hoeren",
+     "time": "12:40",
+     "place": "Mittagspause, Kopfhörer rein",
+     "pack": "arbeit",
+     "setupDe": "Halbe Stunde Pause. Du hörst echte Leute reden, schnell und ungeschnitten. Ein Satz nach dem anderen, Tempo nach Wahl."
+    },
+    {
+     "id": "schicht_meister",
+     "kind": "szene",
+     "time": "14:10",
+     "place": "Kurz vor Feierabend",
+     "pack": "arbeit",
+     "situation": "arbeit_chef",
+     "functions": [
+      "ablehnen",
+      "stress"
+     ],
+     "setupDe": "Du willst gerade los. Der Meister hält dich am Ausgang der Halle auf.",
+     "lines": [
+      {
+       "who": "Meister Kraus",
+       "text": "Du, eine Sache noch: Kannst du morgen eventuell 'ne Stunde dranhängen? Wir hängen mit der Nacharbeit voll hinterher."
+      },
+      {
+       "who": "Meister Kraus",
+       "text": "Ich weiß, ist kurzfristig. Aber sonst krieg ich das bis Freitag nicht gestemmt."
+      }
+     ],
+     "gist": {
+      "q": "Was fragt der Meister?",
+      "options": [
+       "Ob du morgen länger bleibst.",
+       "Ob du die Schicht tauschst.",
+       "Ob du am Freitag frei nimmst."
+      ],
+      "answer": 0
+     },
+     "taskDe": "Lehn freundlich ab (du hast um sechs Training) und biete eine Alternative an.",
+     "partnerRoleDe": "Meister Kraus, Vorgesetzter in der Halle, unter Druck, freundlich aber hartnäckig",
+     "phrases": [
+      "mit sich reden lassen",
+      "sich ins Zeug legen",
+      "unter Dach und Fach",
+      "auf dem Zahnfleisch gehen"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "training",
+   "titleDe": "Trainingsabend",
+   "kickerDe": "Sportplatz, nach der Schicht",
+   "weekdays": [
+    2,
+    4
+   ],
+   "introDe": "Nach der Arbeit direkt auf den Platz: Eltern am Zaun, müde Jungs, dein Co-Trainer, das Vereinsheim. Du führst, du motivierst, du klärst.",
+   "scenes": [
+    {
+     "id": "training_vater",
+     "kind": "szene",
+     "time": "17:40",
+     "place": "Parkplatz am Sportplatz",
+     "pack": "fussball",
+     "situation": "fussball_eltern",
+     "functions": [
+      "kritisieren",
+      "aerger"
+     ],
+     "setupDe": "Du lädst gerade die Ballsäcke aus. Ein Vater kommt zielstrebig auf dich zu.",
+     "lines": [
+      {
+       "who": "Herr Wagner",
+       "text": "Hallo Trainer, kurze Frage: Warum hat der Luca am Samstag nur zehn Minuten gespielt?"
+      },
+      {
+       "who": "Herr Wagner",
+       "text": "Der war echt geknickt. Der gibt doch im Training immer Vollgas, oder seh ich das falsch?"
+      }
+     ],
+     "gist": {
+      "q": "Was stört Herrn Wagner?",
+      "options": [
+       "Sein Sohn hat zu wenig gespielt.",
+       "Das Training ist zu spät.",
+       "Der Platz ist schlecht."
+      ],
+      "answer": 0
+     },
+     "taskDe": "Erklär ruhig deine Entscheidung, ohne dich zu rechtfertigen, und biete ein Gespräch mit Luca an.",
+     "partnerRoleDe": "Herr Wagner, Vater eines Spielers, enttäuscht, höflich, aber lässt nicht locker",
+     "phrases": [
+      "den Kopf hängen lassen",
+      "unter vier Augen",
+      "klipp und klar"
+     ]
+    },
+    {
+     "id": "training_laeufe",
+     "kind": "szene",
+     "time": "18:00",
+     "place": "Platz, Aufwärmen",
+     "pack": "fussball",
+     "situation": "fussball_training",
+     "functions": [
+      "motivieren",
+      "erschoepft"
+     ],
+     "setupDe": "Die Mannschaft trudelt ein. Jonas, euer Kapitän, kommt als Erster zu dir.",
+     "lines": [
+      {
+       "who": "Jonas",
+       "text": "Trainer, müssen wir heut echt wieder Läufe machen? Alle sind voll platt, wir hatten heut Sport und 'ne Mathearbeit."
+      },
+      {
+       "who": "Jonas",
+       "text": "Können wir nicht einfach gleich spielen? Nur heute, bitte."
+      }
+     ],
+     "gist": {
+      "q": "Was will Jonas?",
+      "options": [
+       "Keine Läufe, gleich spielen.",
+       "Früher nach Hause.",
+       "Einen neuen Ball."
+      ],
+      "answer": 0
+     },
+     "taskDe": "Motivier das Team, ohne nachzugeben. Gern mit einem Deal.",
+     "partnerRoleDe": "Jonas, Kapitän der Jugendmannschaft, 15, frech, aber respektvoll, redet jugendlich-umgangssprachlich",
+     "phrases": [
+      "den inneren Schweinehund überwinden",
+      "Sport ist Mord",
+      "locker vom Hocker"
+     ]
+    },
+    {
+     "id": "training_pressing",
+     "kind": "szene",
+     "time": "18:25",
+     "place": "Spielform 7 gegen 7",
+     "pack": "fussball",
+     "situation": "fussball_training",
+     "functions": [
+      "kritisieren",
+      "motivieren"
+     ],
+     "setupDe": "Die Spielform läuft. Mehmet, dein Co-Trainer, stellt sich neben dich und verschränkt die Arme.",
+     "lines": [
+      {
+       "who": "Mehmet",
+       "text": "Guck dir das an. Die stehen beim Pressing viel zu weit auseinander, da läuft jeder Ball durch."
+      },
+      {
+       "who": "Mehmet",
+       "text": "Willst du kurz unterbrechen, oder lassen wir's laufen und sagen's nachher?"
+      }
+     ],
+     "gist": {
+      "q": "Was ist Mehmets Kritik?",
+      "options": [
+       "Die Abstände beim Pressing sind zu groß.",
+       "Die Spieler sind zu langsam.",
+       "Der Torwart steht falsch."
+      ],
+      "answer": 0
+     },
+     "taskDe": "Unterbrich die Übung und sag den Spielern in zwei, drei kurzen Sätzen, was sie anders machen sollen.",
+     "partnerRoleDe": "Mehmet, Co-Trainer, ruhig, fachlich, redet locker unter Trainern",
+     "phrases": [
+      "zu wünschen übrig lassen",
+      "vor versammelter Mannschaft",
+      "Gas geben",
+      "doppeln"
+     ]
+    },
+    {
+     "id": "training_hoeren",
+     "kind": "hoeren",
+     "time": "19:00",
+     "place": "Trinkpause, Kopfhörer kurz rein",
+     "pack": "fussball",
+     "setupDe": "Zwei Minuten Pause. Hör echten Fußballtalk aus der Region, schnell und mit Dialekt."
+    },
+    {
+     "id": "training_orga",
+     "kind": "szene",
+     "time": "19:35",
+     "place": "Nach dem Training, Kabinengang",
+     "pack": "fussball",
+     "situation": "fussball_eltern",
+     "functions": [
+      "stress",
+      "aerger"
+     ],
+     "setupDe": "Die Jungs sind weg. Mehmet scrollt genervt durch die Elterngruppe.",
+     "lines": [
+      {
+       "who": "Mehmet",
+       "text": "Für Samstag fehlen uns drei Leute, und die Fahrgemeinschaft steht immer noch nicht."
+      },
+      {
+       "who": "Mehmet",
+       "text": "Ich hab echt keinen Bock mehr, jedem Elternteil einzeln hinterherzutelefonieren. Das kann's doch nicht sein."
+      }
+     ],
+     "gist": {
+      "q": "Worüber ärgert sich Mehmet?",
+      "options": [
+       "Über die Organisation mit den Eltern.",
+       "Über den Schiri.",
+       "Über das Training."
+      ],
+      "answer": 0
+     },
+     "taskDe": "Beruhig ihn und schlag vor, wie ihr das ab jetzt organisiert.",
+     "partnerRoleDe": "Mehmet, Co-Trainer, genervt, aber kooperativ, redet umgangssprachlich",
+     "phrases": [
+      "die Nerven verlieren",
+      "jemanden mit ins Boot holen",
+      "Nägel mit Köpfen machen"
+     ]
+    },
+    {
+     "id": "training_vereinsheim",
+     "kind": "szene",
+     "time": "20:15",
+     "place": "Vereinsheim",
+     "pack": "alltag",
+     "situation": "alltag_stuttgart",
+     "functions": [
+      "zustimmen",
+      "ablehnen"
+     ],
+     "setupDe": "Du holst dir noch ein Spezi. Herr Kübler vom Vorstand sitzt am Stammtisch und winkt dich ran.",
+     "lines": [
+      {
+       "who": "Herr Kübler",
+       "text": "Ha, du bisch doch der mit der C-Jugend, gell? Komm, hock di kurz na.",
+       "std": "Na, du bist doch der mit der C-Jugend, oder? Komm, setz dich kurz hin."
+      },
+      {
+       "who": "Herr Kübler",
+       "text": "Mir bräuchtet am Sonntag no oin für de Grill beim Vereinsfescht. Des wär halt klasse.",
+       "std": "Wir bräuchten am Sonntag noch einen für den Grill beim Vereinsfest. Das wäre wirklich klasse."
+      }
+     ],
+     "gist": {
+      "q": "Was will Herr Kübler?",
+      "options": [
+       "Hilfe am Grill beim Vereinsfest.",
+       "Dass du die C-Jugend abgibst.",
+       "Geld für den Verein."
+      ],
+      "answer": 0
+     },
+     "taskDe": "Sag zu oder ab, aber so, wie man im Vereinsheim redet.",
+     "partnerRoleDe": "Herr Kübler, älteres Vorstandsmitglied im Fußballverein, gemütlich, spricht deutlich schwäbisch",
+     "phrases": [
+      "freilich",
+      "hocken",
+      "Hocketse",
+      "mit von der Partie sein",
+      "schwätzen"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spieltag",
+   "titleDe": "Spieltag",
+   "kickerDe": "Heimspiel, Kreisstaffel",
+   "weekdays": [
+    6
+   ],
+   "introDe": "Samstagmorgen, Heimspiel. Kabine, Spielfeldrand, Halbzeit, Abpfiff. Alles passiert schnell, und alle reden gleichzeitig.",
+   "scenes": [
+    {
+     "id": "spieltag_kabine",
+     "kind": "szene",
+     "time": "09:10",
+     "place": "Kabine, vor dem Anpfiff",
+     "pack": "fussball",
+     "situation": "fussball_kabine",
+     "functions": [
+      "motivieren",
+      "uebertreiben"
+     ],
+     "setupDe": "Die Jungs ziehen sich um, die Stimmung ist ein bisschen zu gut.",
+     "lines": [
+      {
+       "who": "Jonas",
+       "text": "Trainer, die vom TSV sind letzte Woche sechs zu null untergegangen. Das wird heut easy."
+      },
+      {
+       "who": "Elias",
+       "text": "Ja, Mann, die hauen wir weg!"
+      }
+     ],
+     "gist": {
+      "q": "Wie ist die Stimmung?",
+      "options": [
+       "Zu selbstsicher.",
+       "Nervös.",
+       "Traurig."
+      ],
+      "answer": 0
+     },
+     "taskDe": "Bremse die Überheblichkeit: eine kurze Kabinenansprache, die trotzdem Lust aufs Spiel macht.",
+     "partnerRoleDe": "Jonas, Kapitän der Jugendmannschaft, übermütig, redet jugendlich-umgangssprachlich",
+     "phrases": [
+      "den Ball flach halten",
+      "auf Teufel komm raus",
+      "breite Brust",
+      "mit angezogener Handbremse"
+     ]
+    },
+    {
+     "id": "spieltag_rand",
+     "kind": "szene",
+     "time": "10:05",
+     "place": "Spielfeldrand",
+     "pack": "fussball",
+     "situation": "fussball_spieltag",
+     "functions": [
+      "aerger",
+      "kritisieren"
+     ],
+     "setupDe": "Pfiff, Abseits. Ein Vater an der Bande ist sofort auf hundertachtzig.",
+     "lines": [
+      {
+       "who": "Vater am Rand",
+       "text": "Schiri, bist du blind?! Des war nie im Leben Abseits!",
+       "std": "Schiedsrichter, bist du blind? Das war niemals Abseits!"
+      },
+      {
+       "who": "Vater am Rand",
+       "text": "Jedes Mal das Gleiche mit dem! Unglaublich!"
+      }
+     ],
+     "gist": {
+      "q": "Was passiert am Rand?",
+      "options": [
+       "Ein Vater beschimpft den Schiri.",
+       "Ein Spieler ist verletzt.",
+       "Es fängt an zu regnen."
+      ],
+      "answer": 0
+     },
+     "taskDe": "Geh zu ihm hin und beruhig ihn, freundlich, aber klar.",
+     "partnerRoleDe": "Vater am Spielfeldrand, aufgebracht, laut, schwäbisch gefärbt, beruhigt sich langsam",
+     "phrases": [
+      "die Nerven verlieren",
+      "aus der Haut fahren",
+      "den Ball flach halten"
+     ]
+    },
+    {
+     "id": "spieltag_halbzeit",
+     "kind": "szene",
+     "time": "10:40",
+     "place": "Halbzeit, 0:1",
+     "pack": "fussball",
+     "situation": "fussball_kabine",
+     "functions": [
+      "motivieren",
+      "scheitern"
+     ],
+     "setupDe": "Null zu eins zur Pause. Die Köpfe hängen.",
+     "lines": [
+      {
+       "who": "Elias",
+       "text": "Wir kommen gar nicht hinterher, die sind einfach schneller."
+      },
+      {
+       "who": "Jonas",
+       "text": "Und vorne kommt null an. Wir spielen nur lange Bälle."
+      }
+     ],
+     "gist": {
+      "q": "Was sagen die Spieler?",
+      "options": [
+       "Der Gegner ist schneller, vorne kommt nichts an.",
+       "Der Schiri ist schuld.",
+       "Sie wollen aufhören."
+      ],
+      "answer": 0
+     },
+     "taskDe": "Halbzeitansprache: eine Sache, die ihr ändert, und Mut machen.",
+     "partnerRoleDe": "Jonas, Kapitän, frustriert, aber hört zu, redet jugendlich-umgangssprachlich",
+     "phrases": [
+      "den Kopf hängen lassen",
+      "die Ohren hängen lassen",
+      "Gas geben",
+      "mit angezogener Handbremse"
+     ]
+    },
+    {
+     "id": "spieltag_hoeren",
+     "kind": "hoeren",
+     "time": "11:00",
+     "place": "Auf der Bank, zweite Hälfte",
+     "pack": "fussball",
+     "setupDe": "Während die zweite Hälfte läuft: echter Fußballtalk, wie er an jedem Platz gesprochen wird."
+    },
+    {
+     "id": "spieltag_gegner",
+     "kind": "szene",
+     "time": "11:50",
+     "place": "Abpfiff, 2:1",
+     "pack": "fussball",
+     "situation": "fussball_spieltag",
+     "functions": [
+      "loben"
+     ],
+     "setupDe": "Gewonnen. Der Trainer vom TSV kommt zum Handschlag rüber.",
+     "lines": [
+      {
+       "who": "Trainer TSV",
+       "text": "Glückwunsch. Am Ende war's 'n bissle glücklich, aber verdient.",
+       "std": "Glückwunsch. Am Ende war es ein bisschen glücklich, aber verdient."
+      },
+      {
+       "who": "Trainer TSV",
+       "text": "Euer Zehner hat's richtig gut gemacht. Den müsst ihr halten."
+      }
+     ],
+     "gist": {
+      "q": "Wie findet der andere Trainer den Sieg?",
+      "options": [
+       "Etwas glücklich, aber verdient.",
+       "Unverdient.",
+       "Klar und deutlich."
+      ],
+      "answer": 0
+     },
+     "taskDe": "Bedank dich, sei fair und sag was Nettes über seine Mannschaft.",
+     "partnerRoleDe": "Trainer der gegnerischen Mannschaft, fair, entspannt, leicht schwäbisch",
+     "phrases": [
+      "mehr Glück als Verstand haben",
+      "einen Lauf haben",
+      "aber hallo"
+     ]
+    },
+    {
+     "id": "spieltag_mama",
+     "kind": "szene",
+     "time": "13:00",
+     "place": "Parkplatz, nach dem Spiel",
+     "pack": "fussball",
+     "situation": "fussball_eltern",
+     "functions": [
+      "ablehnen",
+      "angst"
+     ],
+     "setupDe": "Du packst die Trikots ein. Bens Mutter kommt mit ihrem Sohn an der Hand.",
+     "lines": [
+      {
+       "who": "Frau Yilmaz",
+       "text": "Du, der Ben ist ganz traurig, dass er heute nicht gespielt hat."
+      },
+      {
+       "who": "Frau Yilmaz",
+       "text": "Kann er nächste Woche von Anfang an spielen? Er trainiert doch so fleißig."
+      }
+     ],
+     "gist": {
+      "q": "Was möchte Bens Mutter?",
+      "options": [
+       "Dass Ben nächste Woche von Anfang an spielt.",
+       "Dass Ben aufhört.",
+       "Einen anderen Trainingstag."
+      ],
+      "answer": 0
+     },
+     "taskDe": "Antworte freundlich und ehrlich, ohne etwas zu versprechen.",
+     "partnerRoleDe": "Frau Yilmaz, Mutter eines Spielers, freundlich, besorgt, duzt den Trainer",
+     "phrases": [
+      "den Kopf hängen lassen",
+      "klipp und klar",
+      "Schritt für Schritt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stuttgart",
+   "titleDe": "Stuttgart",
+   "kickerDe": "Wochenende im Kessel",
+   "weekdays": [
+    7
+   ],
+   "introDe": "Ein freier Tag in Stuttgart: Bäcker, Treppenhaus, Stadtbahn, Besen, ein Anruf. Hier schwäbelt es am meisten.",
+   "scenes": [
+    {
+     "id": "stuttgart_baecker",
+     "kind": "szene",
+     "time": "08:30",
+     "place": "Bäckerei im Westen",
+     "pack": "alltag",
+     "situation": "alltag_stuttgart",
+     "functions": [
+      "ablehnen",
+      "geld"
+     ],
+     "setupDe": "Schlange bis zur Tür. Die Verkäuferin ist schnell und gut gelaunt.",
+     "lines": [
+      {
+       "who": "Verkäuferin",
+       "text": "Morge! Was derf's sei?",
+       "std": "Morgen! Was darf es sein?"
+      },
+      {
+       "who": "Verkäuferin",
+       "text": "Butterbrezel isch heut leider scho aus. Aber a Seele hätt i no, frisch aus'm Ofe.",
+       "std": "Butterbrezeln sind heute leider schon aus. Aber eine Seele hätte ich noch, frisch aus dem Ofen."
+      }
+     ],
+     "gist": {
+      "q": "Was ist ausverkauft?",
+      "options": [
+       "Butterbrezeln.",
+       "Seelen.",
+       "Kaffee."
+      ],
+      "answer": 0
+     },
+     "taskDe": "Bestell locker, nimm die Alternative oder frag nach einer anderen.",
+     "partnerRoleDe": "Verkäuferin in einer Stuttgarter Bäckerei, schnell, freundlich, spricht deutlich schwäbisch",
+     "phrases": [
+      "Wecken",
+      "Gesälz",
+      "freilich"
+     ]
+    },
+    {
+     "id": "stuttgart_kehrwoche",
+     "kind": "szene",
+     "time": "09:15",
+     "place": "Treppenhaus",
+     "pack": "alltag",
+     "situation": "alltag_stuttgart",
+     "functions": [
+      "scheitern",
+      "ablehnen"
+     ],
+     "setupDe": "Du kommst mit der Tüte zurück. Frau Schäfer aus dem zweiten Stock steht schon mit dem Besen da.",
+     "lines": [
+      {
+       "who": "Frau Schäfer",
+       "text": "Grüß Gott! Sie, i will ja nix sage …",
+       "std": "Guten Tag! Sie, ich will ja nichts sagen …"
+      },
+      {
+       "who": "Frau Schäfer",
+       "text": "… aber die Woch wär eigentlich Ihre Kehrwoch gwä. Des Treppehaus sieht aus!",
+       "std": "… aber diese Woche wäre eigentlich Ihre Kehrwoche gewesen. Das Treppenhaus sieht aus!"
+      }
+     ],
+     "gist": {
+      "q": "Was wirft dir Frau Schäfer vor?",
+      "options": [
+       "Du hast die Kehrwoche vergessen.",
+       "Du bist zu laut.",
+       "Du parkst falsch."
+      ],
+      "answer": 0
+     },
+     "taskDe": "Entschuldige dich locker und versprich etwas Konkretes.",
+     "partnerRoleDe": "Frau Schäfer, ältere Nachbarin, streng, aber nicht unfreundlich, spricht stark schwäbisch",
+     "phrases": [
+      "etwas auf seine Kappe nehmen",
+      "Obacht",
+      "ein für alle Mal"
+     ]
+    },
+    {
+     "id": "stuttgart_stadtbahn",
+     "kind": "szene",
+     "time": "11:00",
+     "place": "Haltestelle Charlottenplatz",
+     "pack": "alltag",
+     "situation": "alltag_stuttgart",
+     "functions": [
+      "nicht_verstehen"
+     ],
+     "setupDe": "Die Anzeige springt um: Störung. Ein Mann mit Rollkoffer schaut dich hilfesuchend an.",
+     "lines": [
+      {
+       "who": "Mann mit Koffer",
+       "text": "Entschuldigung, wissen Sie, ob die U14 heut überhaupt fährt?"
+      },
+      {
+       "who": "Mann mit Koffer",
+       "text": "Da stand was von Bauarbeiten am Hauptbahnhof, aber ich blick da echt nimmer durch.",
+       "std": "Da stand etwas von Bauarbeiten am Hauptbahnhof, aber ich verstehe das wirklich nicht mehr."
+      }
+     ],
+     "gist": {
+      "q": "Was will der Mann wissen?",
+      "options": [
+       "Ob seine Stadtbahn fährt.",
+       "Wo ein Hotel ist.",
+       "Was ein Ticket kostet."
+      ],
+      "answer": 0
+     },
+     "taskDe": "Hilf ihm kurz weiter, oder sag ehrlich, dass du's auch nicht weißt, und was er tun kann.",
+     "partnerRoleDe": "Reisender an einer Stuttgarter Stadtbahnhaltestelle, gestresst, freundlich",
+     "phrases": [
+      "keinen Plan haben",
+      "Obacht",
+      "ein Brett vor dem Kopf haben"
+     ]
+    },
+    {
+     "id": "stuttgart_hoeren",
+     "kind": "hoeren",
+     "time": "13:00",
+     "place": "Mittag, Radio an",
+     "pack": "alltag",
+     "setupDe": "Echte Leute aus dem Südwesten im Gespräch, mit Dialekt und Tempo."
+    },
+    {
+     "id": "stuttgart_besen",
+     "kind": "szene",
+     "time": "18:30",
+     "place": "Besen in Untertürkheim",
+     "pack": "alltag",
+     "situation": "alltag_freunde",
+     "functions": [
+      "geld",
+      "zustimmen"
+     ],
+     "setupDe": "Tobi, ein Kumpel aus dem Verein, hat dich in einen Besen mitgeschleppt. Die Bänke sind voll.",
+     "lines": [
+      {
+       "who": "Tobi",
+       "text": "Hock di na, rück a bissle! So, was trinksch, a Viertele?",
+       "std": "Setz dich hin, rück ein bisschen! So, was trinkst du, ein Viertel Wein?"
+      },
+      {
+       "who": "Tobi",
+       "text": "Und nächsten Samstag gehen wir aufs Wasen-Konzert, kostet aber sechzig Euro. Bisch dabei?"
+      }
+     ],
+     "gist": {
+      "q": "Was schlägt Tobi für nächsten Samstag vor?",
+      "options": [
+       "Ein Konzert, das sechzig Euro kostet.",
+       "Ein Fußballspiel.",
+       "Einen Umzug."
+      ],
+      "answer": 0
+     },
+     "taskDe": "Bestell was und sag zu oder ab, mit dem Geld als Thema, so wie unter Freunden.",
+     "partnerRoleDe": "Tobi, Kumpel aus dem Fußballverein, gesellig, spricht schwäbisch gefärbt",
+     "phrases": [
+      "tief in die Tasche greifen müssen",
+      "pro Nase",
+      "schlotzen",
+      "mit von der Partie sein"
+     ]
+    },
+    {
+     "id": "stuttgart_vfb",
+     "kind": "szene",
+     "time": "21:00",
+     "place": "Telefon, auf dem Heimweg",
+     "pack": "alltag",
+     "situation": "alltag_freunde",
+     "functions": [
+      "aerger",
+      "uebertreiben"
+     ],
+     "setupDe": "Dein Handy klingelt. Mehmet, und er klingt geladen.",
+     "lines": [
+      {
+       "who": "Mehmet",
+       "text": "Hast du den VfB gesehen? Wieder in der Nachspielzeit den Ausgleich gefressen!"
+      },
+      {
+       "who": "Mehmet",
+       "text": "Ich krieg echt die Krise mit denen. Jedes Mal das gleiche Theater."
+      }
+     ],
+     "gist": {
+      "q": "Wie fühlt sich Mehmet?",
+      "options": [
+       "Er regt sich über den VfB auf.",
+       "Er freut sich über einen Sieg.",
+       "Er ist müde."
+      ],
+      "answer": 0
+     },
+     "taskDe": "Reagier mit Gefühl: stimm ihm zu oder halt dagegen.",
+     "partnerRoleDe": "Mehmet, Freund und Co-Trainer, VfB-Fan, emotional, redet umgangssprachlich",
+     "phrases": [
+      "die Faxen dicke haben",
+      "Griff ins Klo",
+      "ein Schuss in den Ofen"
+     ]
+    }
+   ]
+  }
+ ]
+}

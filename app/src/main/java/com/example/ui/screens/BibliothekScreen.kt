@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.AlertDialog
@@ -675,42 +676,68 @@ private fun BibliothekPage(
     }
 }
 
-/** Wörter / Texte as one segmented control: two equal 48dp segments inside a Surface 1 track. */
+/**
+ * Wörter / Texte as one segmented control: two equal 48dp segments inside a glass track. The lit
+ * segment is one violet pill that glides between the halves on a spring (premium pass, 12 Dec 2026),
+ * so switching feels physical instead of a colour swap.
+ */
 @Composable
 private fun BibliothekFilterChips(selected: Int, onSelect: (Int) -> Unit) {
     val labels = listOf("Wörter", "Texte")
-    val track = RoundedCornerShape(14.dp)
-    val segment = RoundedCornerShape(10.dp)
-    Row(
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+    val track = RoundedCornerShape(16.dp)
+    val segment = RoundedCornerShape(12.dp)
+    androidx.compose.foundation.layout.BoxWithConstraints(
         modifier = Modifier
             .fillMaxWidth()
             .clip(track)
-            .background(SbeColors.Surface1)
+            .background(
+                Brush.verticalGradient(listOf(SbeColors.Surface2.copy(alpha = 0.9f), SbeColors.Surface1))
+            )
             .border(1.dp, SbeColors.Hairline, track)
             .padding(4.dp)
-            .selectableGroup()
     ) {
-        labels.forEachIndexed { index, label ->
-            val on = index == selected
-            Box(
-                modifier = Modifier
-                    .weight(1f)
-                    .heightIn(min = 48.dp)
-                    .clip(segment)
-                    .background(if (on) SbeColors.AccentWash else Color.Transparent)
-                    .then(if (on) Modifier.border(1.dp, SbeColors.Accent.copy(alpha = 0.6f), segment) else Modifier)
-                    .selectable(selected = on, role = Role.RadioButton, onClick = { onSelect(index) })
-                    .padding(horizontal = 18.dp, vertical = 10.dp)
-                    .testTag("library_filter_$index"),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = label,
-                    style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 15.sp, fontWeight = if (on) FontWeight.SemiBold else FontWeight.Medium),
-                    color = if (on) SbeColors.AccentText else SbeColors.TextSecondary,
-                    maxLines = 1
+        val half = (maxWidth - 4.dp) / 2
+        val x by androidx.compose.animation.core.animateDpAsState(
+            targetValue = if (selected == 0) 0.dp else half + 4.dp,
+            animationSpec = androidx.compose.animation.core.spring(dampingRatio = 0.78f, stiffness = 420f),
+            label = "library_segment"
+        )
+        Box(
+            modifier = Modifier
+                .offset(x = x)
+                .width(half)
+                .heightIn(min = 48.dp)
+                .clip(segment)
+                .background(
+                    Brush.verticalGradient(
+                        listOf(SbeColors.Accent.copy(alpha = 0.42f), SbeColors.Accent.copy(alpha = 0.18f))
+                    )
                 )
+                .border(1.dp, SbeColors.Accent.copy(alpha = 0.7f), segment)
+        )
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            modifier = Modifier.fillMaxWidth().selectableGroup()
+        ) {
+            labels.forEachIndexed { index, label ->
+                val on = index == selected
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .heightIn(min = 48.dp)
+                        .clip(segment)
+                        .selectable(selected = on, role = Role.RadioButton, onClick = { onSelect(index) })
+                        .padding(horizontal = 18.dp, vertical = 10.dp)
+                        .testTag("library_filter_$index"),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = label,
+                        style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 15.sp, fontWeight = if (on) FontWeight.SemiBold else FontWeight.Medium),
+                        color = if (on) SbeColors.TextPrimary else SbeColors.TextSecondary,
+                        maxLines = 1
+                    )
+                }
             }
         }
     }
@@ -740,6 +767,8 @@ private fun BibliothekHero(summary: String, onOpenReadingRoom: () -> Unit) {
                 )
             )
         )
+        // Living violet light over the photo fade (premium pass): the masthead breathes like Studio's.
+        com.example.ui.ds.SonareAurora(modifier = Modifier.matchParentSize(), weightTop = 0.9f, intensity = 0.7f)
         Column(
             modifier = Modifier
                 .align(Alignment.TopCenter)

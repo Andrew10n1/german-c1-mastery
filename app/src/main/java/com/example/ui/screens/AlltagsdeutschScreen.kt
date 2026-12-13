@@ -108,6 +108,8 @@ fun AlltagsdeutschScreen(
     onCoachNaturalness: ((String, String) -> Unit)? = null,
     onResetCoach: () -> Unit = {},
     initialPack: String = "arbeit",
+    /** 13 Dec 2026: the same packs as whole story days (Lebenstage); null hides the link. */
+    onOpenLebenstage: (() -> Unit)? = null,
     loadLibrary: suspend (Context) -> AlltagLibrary = ::loadAlltagLibrary,
     modifier: Modifier = Modifier
 ) {
@@ -132,7 +134,15 @@ fun AlltagsdeutschScreen(
             }
             Spacer(Modifier.height(10.dp))
             Text("Gesprochenes Deutsch für Werk, Platz und Stuttgart", style = daylightSerif(24.sp), color = Color.White)
-            Spacer(Modifier.height(12.dp))
+            if (onOpenLebenstage != null) {
+                Text(
+                    "Ganzen Tag erleben: Lebenstage →", style = label(), color = SkillAccent.Sprechen.glow,
+                    modifier = Modifier.clickable(role = Role.Button) { onOpenLebenstage() }.heightIn(min = 44.dp)
+                        .padding(vertical = 12.dp).testTag("alltag_open_lebenstage")
+                )
+            } else {
+                Spacer(Modifier.height(12.dp))
+            }
             ChipRow(library.packs.map { it.id to shortPackTitle(it.id, it.titleDe) }, pack, "alltag_pack") { pack = it; situation = null }
             Spacer(Modifier.height(8.dp))
             val sits = library.packs.firstOrNull { it.id == pack }?.situations.orEmpty()
@@ -209,18 +219,18 @@ private fun Panel(tag: String, content: @Composable () -> Unit) {
 
 private const val PREFS = "alltag_progress"
 
-private fun readProgress(context: Context, id: String): AlltagProgress =
+internal fun readAlltagProgress(context: Context, id: String): AlltagProgress =
     AlltagProgress.decode(context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(id, null))
 
-private fun writeProgress(context: Context, id: String, p: AlltagProgress) {
+internal fun writeAlltagProgress(context: Context, id: String, p: AlltagProgress) {
     context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(id, p.encode()).apply()
 }
 
-private fun today(): Long = System.currentTimeMillis() / 86_400_000L
+internal fun alltagToday(): Long = System.currentTimeMillis() / 86_400_000L
 
 /** Expressions practised before and due again today (for the Heute stint); unseen ones are not "due". */
 internal fun alltagDueCount(context: Context): Int {
-    val t = today()
+    val t = alltagToday()
     return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).all.values.count { raw ->
         val p = AlltagProgress.decode(raw as? String)
         p.lastDay >= 0 && AlltagDrillPlanner.isDue(p, t)
@@ -244,7 +254,7 @@ private fun NativeDrill(
 ) {
     val context = LocalContext.current
     var round by rememberSaveable { mutableIntStateOf(0) }
-    val deck = remember(pool, round) { AlltagDrillPlanner.deck(pool, { readProgress(context, it) }, today()) }
+    val deck = remember(pool, round) { AlltagDrillPlanner.deck(pool, { readAlltagProgress(context, it) }, alltagToday()) }
     var index by rememberSaveable(pool, round) { mutableIntStateOf(0) }
     val item = deck.getOrNull(index)
     if (item == null) {
@@ -261,7 +271,7 @@ private fun NativeDrill(
     var firstCheck by remember(item.id) { mutableStateOf<NaturalnessCheck?>(null) }
     var secondCheck by remember(item.id) { mutableStateOf<NaturalnessCheck?>(null) }
     LaunchedEffect(item.id) {
-        writeProgress(context, item.id, AlltagDrillPlanner.recordSeen(readProgress(context, item.id), today()))
+        writeAlltagProgress(context, item.id, AlltagDrillPlanner.recordSeen(readAlltagProgress(context, item.id), alltagToday()))
         onResetCoach()
     }
     val sense = item.firstSense
@@ -287,7 +297,7 @@ private fun NativeDrill(
         0 -> {
             Text("Wie würdest du das jetzt sagen? Sprich oder tipp einen ganzen Satz, so wie du redest.", style = body(), color = Color.White.copy(alpha = 0.85f))
             Spacer(Modifier.height(8.dp))
-            SpeakOrType(mine, { mine = it }, "alltag_drill_mine")
+            AlltagSpeakOrType(mine, { mine = it }, "alltag_drill_mine")
             Spacer(Modifier.height(10.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 ImmersiveButton("Wie sagt man's natürlich?", {
@@ -301,7 +311,7 @@ private fun NativeDrill(
                 Panel("alltag_drill_yours") {
                     Text("Deine Version", style = small(), color = Color.White.copy(alpha = 0.6f))
                     Text(mine, style = body(), color = Color.White)
-                    firstCheck?.let { CheckView(it) }
+                    firstCheck?.let { AlltagCheckView(it) }
                 }
                 Spacer(Modifier.height(10.dp))
             }
@@ -328,14 +338,14 @@ private fun NativeDrill(
             if (step == 1) {
                 Text("Jetzt du: sag einen eigenen Satz mit „${item.expression}“, gern über deinen Tag.", style = body(), color = Color.White.copy(alpha = 0.85f))
                 Spacer(Modifier.height(8.dp))
-                SpeakOrType(reuse, { reuse = it }, "alltag_drill_reuse")
+                AlltagSpeakOrType(reuse, { reuse = it }, "alltag_drill_reuse")
                 Spacer(Modifier.height(10.dp))
                 ImmersiveButton("Prüfen", {
                     val c = SpokenNaturalness.check(reuse, library.expressions, item)
                     secondCheck = c
-                    val p = readProgress(context, item.id)
+                    val p = readAlltagProgress(context, item.id)
                     if (c.usedTarget == true) {
-                        writeProgress(context, item.id, AlltagDrillPlanner.recordUsed(p, today()))
+                        writeAlltagProgress(context, item.id, AlltagDrillPlanner.recordUsed(p, alltagToday()))
                         onUsedPhrase(item.expression)
                     } else if (reuse.isNotBlank()) {
                         onMissedPhrase(reuse, item.firstExample?.text ?: item.expression, "Alltagsdeutsch: ${item.expression}")
@@ -346,8 +356,8 @@ private fun NativeDrill(
                 Panel("alltag_drill_result") {
                     Text("Dein Satz", style = small(), color = Color.White.copy(alpha = 0.6f))
                     Text(reuse, style = body(), color = Color.White)
-                    secondCheck?.let { CheckView(it) }
-                    val p = readProgress(context, item.id)
+                    secondCheck?.let { AlltagCheckView(it) }
+                    val p = readAlltagProgress(context, item.id)
                     Text(
                         if (p.mastered) "Sitzt: an ${p.usedDays} Tagen selbst benutzt."
                         else "Selbst benutzt an ${p.usedDays} von ${AlltagDrillPlanner.MASTERED_AFTER_DAYS} Tagen. Die Wendung kommt wieder.",
@@ -383,7 +393,7 @@ private fun OwnSentence(
     var checked by rememberSaveable { mutableStateOf<String?>(null) }
     Text("Sag oder tipp, was du sagen willst, so einfach wie du es sonst sagst.", style = body(), color = Color.White.copy(alpha = 0.85f))
     Spacer(Modifier.height(8.dp))
-    SpeakOrType(text, { text = it }, "alltag_own")
+    AlltagSpeakOrType(text, { text = it }, "alltag_own")
     Spacer(Modifier.height(10.dp))
     ImmersiveButton("Natürlicher machen", { checked = text.trim(); onResetCoach() }, "alltag_own_check", enabled = text.isNotBlank(), accent = SkillAccent.Sprechen)
     val sentence = checked ?: return
@@ -396,7 +406,7 @@ private fun OwnSentence(
     Spacer(Modifier.height(12.dp))
     Panel("alltag_own_result") {
         Text(sentence, style = body(), color = Color.White)
-        CheckView(check)
+        AlltagCheckView(check)
     }
     Spacer(Modifier.height(10.dp))
     Panel("alltag_own_alternatives") {
@@ -422,7 +432,7 @@ private fun OwnSentence(
 }
 
 @Composable
-private fun CheckView(c: NaturalnessCheck) {
+internal fun AlltagCheckView(c: NaturalnessCheck) {
     Text("${c.verdictDe} · ${c.score}/100", style = label(), color = if (c.score >= 75) Immersive.Good else Color.White, modifier = Modifier.testTag("alltag_check_verdict"))
     val found = buildList {
         if (c.usedExpressions.isNotEmpty()) add("Wendung: " + c.usedExpressions.joinToString(", "))
@@ -474,7 +484,7 @@ private fun SpeakButton(onClick: () -> Unit) {
 
 /** A text field with a microphone: speech recognition fills the field, the learner can still edit it. */
 @Composable
-private fun SpeakOrType(value: String, onValue: (String) -> Unit, tag: String) {
+internal fun AlltagSpeakOrType(value: String, onValue: (String) -> Unit, tag: String) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val speech = rememberGermanSpeechRecognizerController()
@@ -583,7 +593,7 @@ private sealed interface ListenState {
 
 /** Fast informal speech from a real talk podcast that fits the pack, as a speed-controlled dictation. */
 @Composable
-private fun AlltagListeningRoom(packId: String, pool: List<AlltagExpression>, onMiss: (String, String) -> Unit) {
+internal fun AlltagListeningRoom(packId: String, pool: List<AlltagExpression>, onMiss: (String, String) -> Unit) {
     val context = LocalContext.current
     var attempt by rememberSaveable(packId) { mutableIntStateOf(0) }
     val state by produceState<ListenState>(ListenState.Loading, packId, attempt) {

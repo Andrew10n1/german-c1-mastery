@@ -33,7 +33,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
-import androidx.compose.material.icons.rounded.KeyboardArrowUp
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -64,6 +65,7 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import com.example.ai.GeminiApiClient
 import com.example.ai.GeminiApiKeyStore
@@ -241,6 +243,17 @@ fun ProfileScreen(
             photoFocusY = 0.55f
             // 6 Dec 2026 (worker 3): the HaloScene overlay (dashed rings + violet/teal glow) is
             // removed; the reference spec allows no rings or glows. The photo leads alone.
+        )
+
+        // Editorial rebuild (12 Dec 2026, owner reference "Mockups v2" Profil): the learner's own numbers as
+        // giant display numerals, outlined and solid, instead of a settings list opening the page. Only
+        // real, local counts: days since the profile was created, saved words, the daily goal.
+        ProfileNumeralsBand(
+            daysSinceStart = if (localProfile.exists) {
+                ((System.currentTimeMillis() - localProfile.createdAtMs) / 86_400_000L).toInt().coerceAtLeast(0) + 1
+            } else null,
+            savedWords = savedWords.size,
+            dailyGoalMinutes = dailyGoalMinutes
         )
 
         // 7 Dec 2026: the local profile. No account behind it; the name lives on this device and in the backup.
@@ -1024,6 +1037,12 @@ private fun LibraryRow(
             style = MaterialTheme.typography.labelMedium,
             color = palette.textSecondary
         )
+        Icon(
+            imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+            contentDescription = null,
+            tint = com.example.ui.ds.SonareColor.AccentText.copy(alpha = 0.8f),
+            modifier = Modifier.size(20.dp)
+        )
     }
 }
 
@@ -1037,11 +1056,17 @@ private fun LibraryRow(
  */
 @Composable
 private fun ArchiveChevron(expanded: Boolean) {
-    val palette = LocalVibePalette.current
+    // Premium pass (12 Dec 2026): one chevron that turns on a spring instead of swapping glyphs.
+    val turn by androidx.compose.animation.core.animateFloatAsState(
+        targetValue = if (expanded) 180f else 0f,
+        animationSpec = androidx.compose.animation.core.spring(dampingRatio = 0.72f, stiffness = 380f),
+        label = "archive_chevron"
+    )
     Icon(
-        imageVector = if (expanded) Icons.Rounded.KeyboardArrowUp else Icons.Rounded.KeyboardArrowDown,
+        imageVector = Icons.Rounded.KeyboardArrowDown,
         contentDescription = null,
-        tint = Color.White.copy(alpha = 0.85f)
+        tint = Color.White.copy(alpha = 0.85f),
+        modifier = Modifier.graphicsLayer { rotationZ = turn }
     )
 }
 
@@ -1450,4 +1475,72 @@ internal fun ProgressionReportSection(report: com.example.domain.engine.Progress
 private fun firstSentence(line: String): String {
     val first = line.substringBefore(". ").trim()
     return if (first.endsWith(".")) first else "$first."
+}
+
+
+/**
+ * Giant numerals band (editorial rebuild, 12 Dec 2026). The first number is drawn as an outline in
+ * display serif, the second solid violet, the third a plain caption row: one magazine spread instead
+ * of three equal stat tiles. Numbers are local facts only; nothing is estimated here.
+ */
+@Composable
+internal fun ProfileNumeralsBand(daysSinceStart: Int?, savedWords: Int, dailyGoalMinutes: Int) {
+    val outline = com.example.ui.ds.daylightSerif(132.sp, lineHeightEm = 0.92f).copy(
+        drawStyle = androidx.compose.ui.graphics.drawscope.Stroke(width = 5f)
+    )
+    Column(
+        modifier = Modifier.fillMaxWidth().testTag("profile_numerals"),
+        verticalArrangement = Arrangement.spacedBy(2.dp)
+    ) {
+        if (daysSinceStart != null) {
+            Text(
+                text = daysSinceStart.toString(),
+                style = outline,
+                color = Color.White.copy(alpha = 0.92f),
+                maxLines = 1,
+                softWrap = false
+            )
+            Text(
+                text = if (daysSinceStart == 1) "TAG MIT SONARE" else "TAGE MIT SONARE",
+                style = com.example.ui.ds.DaylightLabel,
+                color = com.example.ui.ds.SonareColor.AccentText
+            )
+            Spacer(Modifier.height(10.dp))
+        }
+        Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            Text(
+                text = savedWords.toString(),
+                style = com.example.ui.ds.daylightSerif(96.sp, italic = true, lineHeightEm = 0.9f),
+                color = com.example.ui.ds.SonareColor.Accent,
+                maxLines = 1,
+                softWrap = false
+            )
+            Text(
+                text = if (savedWords == 1) "GESAMMELTES\nWORT" else "GESAMMELTE\nWÖRTER",
+                style = com.example.ui.ds.DaylightLabel,
+                color = Color.White.copy(alpha = 0.8f),
+                modifier = Modifier.padding(bottom = 14.dp)
+            )
+        }
+        Box(
+            Modifier.fillMaxWidth().height(1.dp).background(
+                androidx.compose.ui.graphics.Brush.horizontalGradient(
+                    listOf(com.example.ui.ds.SonareColor.Accent, Color.Transparent)
+                )
+            )
+        )
+        Row(Modifier.fillMaxWidth().padding(top = 10.dp)) {
+            Text(
+                text = "Tagesziel",
+                style = MaterialTheme.typography.bodyMedium,
+                color = Color.White.copy(alpha = 0.8f),
+                modifier = Modifier.weight(1f)
+            )
+            Text(
+                text = "$dailyGoalMinutes Min",
+                style = com.example.ui.ds.DaylightLabel.copy(fontSize = 14.sp),
+                color = com.example.ui.ds.SonareColor.AccentText
+            )
+        }
+    }
 }
