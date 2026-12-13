@@ -1531,9 +1531,26 @@ fun GermanC1AppRoot(
                                 topMistakeThemes = topThemes,
                                 nextWeekFocus = focus,
                             )
+                            // Weekly recap (12 Dec 2026): measured ability, fast speech, phrases, recurring mistakes.
+                            val recap by produceState<com.example.domain.weeklyletter.WeeklyRecapComposer.Recap?>(null, weekStartMillis / 86_400_000L) {
+                                value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                                    runCatching {
+                                        val (observations, ledger) = viewModel.diagnosticController.weeklyRecapInputs()
+                                        com.example.domain.weeklyletter.WeeklyRecapComposer.compose(
+                                            observations = observations,
+                                            fastSpeech = com.example.FastSpeechLog.load(context),
+                                            phrases = com.example.AlltagUseReader.load(context),
+                                            mistakes = ledger,
+                                            weekStartMs = weekStartMillis,
+                                            nowMs = System.currentTimeMillis(),
+                                        )
+                                    }.getOrNull()
+                                }
+                            }
                             com.example.ui.screens.WochenBriefScreen(
                                 letter = com.example.domain.weeklyletter.WeeklyLetterComposer.compose(letterContext),
                                 onBack = { popOrGoHome() },
+                                recap = recap,
                             )
                         }
                     }

@@ -214,6 +214,18 @@ class DiagnosticController(
         return AdaptiveRemediationPlanner.abilities(dao.getRecentLearningObservations(500), nowMs)
     }
 
+    /**
+     * Inputs for the weekly recap (12 Dec 2026): the same recent evidence [skillAbilities] uses, as estimator
+     * observations, plus the mistake ledger. Read-only.
+     */
+    suspend fun weeklyRecapInputs(): Pair<List<SkillAbilityEstimator.Observation>, List<MistakeLedgerEntity>> {
+        ensureInitialized()
+        val observations = AdaptiveRemediationPlanner.scoredBySkill(dao.getRecentLearningObservations(500)).map { (skill, o) ->
+            SkillAbilityEstimator.Observation(skill, o.scorePercent ?: 0, o.confidence, o.createdAt, o.taskType, o.evaluatorVersion)
+        }
+        return observations to dao.getMistakeLedgerOnce()
+    }
+
     suspend fun topicInterestProfile(declaredTopics: Set<String>): TopicInterestProfile {
         ensureInitialized()
         val resources = articleResourcesProvider()
