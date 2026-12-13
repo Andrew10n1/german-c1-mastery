@@ -319,6 +319,8 @@ class MainViewModel internal constructor(
                 // Warm-up only; the first real use resolves them again.
             }
         }
+        // 12 Dec 2026 (Fehlermuster): weekly snapshot of the error patterns for the insights curve.
+        recordMistakeWeek()
     }
 
     // Lane P (3 Dec 2026, Instinct): the plan-block offset survives process death
@@ -398,6 +400,8 @@ class MainViewModel internal constructor(
                     com.example.domain.engine.LevelHistoryStore(progressDir()).append(
                         System.currentTimeMillis(), cat.theta.toDouble(), cat.standardError.toDouble(), cat.band.labelDe, result.calibrated
                     )
+                    // 12 Dec 2026 (C1-Check): per-skill estimates too, so the next check can say what moved.
+                    com.example.domain.engine.CheckInSkillStore(progressDir()).append(System.currentTimeMillis(), cat.skills)
                 }
             }
             _placementResult.value = result

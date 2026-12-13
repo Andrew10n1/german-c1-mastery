@@ -36,7 +36,9 @@ object BackupPreviewBuilder {
         "Fehler-Journal",
         "Karteikarten-Boxen und Sammlungen",
         "Hör- und Videoposition",
-        "FSRS-Personalisierung"
+        "FSRS-Personalisierung",
+        // 12 Dec 2026: filesDir/progress (level history, check-in skills, weekly mistake-pattern counts).
+        "Verlauf: Niveau, Check-ins und Fehlermuster"
     )
 
     private fun count(payload: BackupPayload, tables: List<String>): Int =

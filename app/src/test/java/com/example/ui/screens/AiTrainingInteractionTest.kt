@@ -286,6 +286,47 @@ class AiTrainingInteractionTest {
         compose.onNodeWithText("Ja, klingt gut").performScrollTo().assertExists()
     }
 
+    // 12 Dec 2026 (salvaged from qa/phase2-honest-debrief): before the learner answers,
+    // the debrief must not claim the plan was adjusted, and a sub-minute session
+    // reads "Unter 1 Min." rather than "0 Min".
+    @Test
+    fun debrief_beforeAnswer_hidesAdjustmentClaim_andSaysUnderOneMinute() {
+        val debrief = CoachDebrief(
+            sessionTitleDe = "Sprachgefühl · Sprechfokus",
+            durationMinutes = 0,
+            feedback = CoachFeedback(
+                strength = "Wortschatz-Nuancen sauber getroffen",
+                weakness = "Konnektoren im Schreiben",
+                pattern = "Doppelte Nominalisierungen",
+                correction = "deshalb statt aus diesem Grund",
+                retention = "stabil",
+                action = "Morgen: Konnektoren variieren"
+            ),
+            plan = listOf(CoachPlanItem(CoachPlanKind.MORE_WRITING, "Wiederholung", "12 Karten fällig")),
+            assessedSkills = listOf(C1SkillDomain.READING),
+            nextSessionSummaryDe = "Nächste Session: 15 Min, Schreibfokus",
+            sessionId = "session-43",
+            elapsedDurationMinutes = 0,
+            plannedDurationMinutes = 20
+        )
+        compose.setContent {
+            GermanC1Theme {
+                CoachDebriefScreen(
+                    debrief = debrief,
+                    onAccept = {},
+                    onAdjust = {},
+                    onDisagree = {},
+                    onClose = {},
+                    adjustmentSummaryDe = "Plan angepasst: mehr Schreiben",
+                    savedResponse = null
+                )
+            }
+        }
+        compose.onAllNodesWithText("Plan angepasst: mehr Schreiben").assertCountEquals(0)
+        compose.onAllNodesWithText("0 von 20 Min", substring = true).assertCountEquals(0)
+        compose.onAllNodesWithText("Unter 1 Min.", substring = true, useUnmergedTree = true).assertCountEquals(1)
+    }
+
     // 29 Nov 2026 (lane 3a): Hörverstehen items render the audio-first
     // listening layout — kicker + play control, transcript hidden until
     // the learner has listened once.

@@ -1028,8 +1028,66 @@ fun GermanC1AppRoot(
                                 ruleFor = { r ->
                                     com.example.data.curriculum.GrammarLibrary.forMistake(r.category, r.wrongForm, r.correctForm, clozeItems)
                                 },
+                                topicFor = { r ->
+                                    com.example.data.curriculum.GrammarLibraryTopics.forJournalMistake(r.category, r.wrongForm, r.correctForm)
+                                },
+                                onOpenTopic = { id -> navController.navigate(grammatikBibliothekRoute(id)) { launchSingleTop = true } },
                             )
                         }
+                    }
+
+                    // 12 Dec 2026 (owner wave 4): Fehlermuster, error patterns over weeks; rules open in the library.
+                    composable(ROUTE_FEHLERMUSTER) {
+                        val context = LocalContext.current
+                        val rows by produceState<List<com.example.ui.screens.FehlermusterRow>?>(null) {
+                            value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                                runCatching { com.example.ui.screens.loadFehlermusterRows(context.applicationContext) }.getOrDefault(emptyList())
+                            }
+                        }
+                        val current = rows
+                        if (current == null) {
+                            com.example.ui.screens.FehlermusterLoading(onBack = { popOrGoHome() })
+                        } else {
+                            com.example.ui.screens.FehlermusterScreen(
+                                rows = current,
+                                onBack = { popOrGoHome() },
+                                onOpenTopic = { id -> navController.navigate(grammatikBibliothekRoute(id)) { launchSingleTop = true } },
+                                onOpenLibrary = { navController.navigate(ROUTE_GRAMMATIK_BIBLIOTHEK) { launchSingleTop = true } },
+                                onPractice = { openSubScreen(ROUTE_SCHWACHSTELLEN) },
+                            )
+                        }
+                    }
+
+                    composable(
+                        route = ROUTE_GRAMMATIK_BIBLIOTHEK_TOPIC,
+                        arguments = listOf(
+                            navArgument("topic") {
+                                type = NavType.StringType
+                                nullable = true
+                                defaultValue = null
+                            }
+                        )
+                    ) { backStack ->
+                        val context = LocalContext.current
+                        val topicId = backStack.arguments?.getString("topic")
+                        // Topics show at once; the real example sentences follow when the banks are loaded.
+                        val entries by produceState(
+                            com.example.data.curriculum.GrammarLibraryTopics.all.map { com.example.data.curriculum.GrammarTopicEntry(it, emptyList()) }
+                        ) {
+                            value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                                val items = runCatching { com.example.data.curriculum.GrammarClozeLoader.load(context.applicationContext) }
+                                    .getOrDefault(emptyList())
+                                com.example.data.curriculum.GrammarLibraryTopics.all.map {
+                                    com.example.data.curriculum.GrammarLibraryTopics.entry(it, items)
+                                }
+                            }
+                        }
+                        com.example.ui.screens.GrammatikBibliothekScreen(
+                            entries = entries,
+                            openTopicId = topicId,
+                            onBack = { popOrGoHome() },
+                            onOpenUrl = { url -> runCatching { uriHandler.openUri(url) } },
+                        )
                     }
 
                     composable(ROUTE_SCHWACHSTELLEN) {
@@ -1531,9 +1589,26 @@ fun GermanC1AppRoot(
                                 topMistakeThemes = topThemes,
                                 nextWeekFocus = focus,
                             )
+                            // Weekly recap (12 Dec 2026): measured ability, fast speech, phrases, recurring mistakes.
+                            val recap by produceState<com.example.domain.weeklyletter.WeeklyRecapComposer.Recap?>(null, weekStartMillis / 86_400_000L) {
+                                value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                                    runCatching {
+                                        val (observations, ledger) = viewModel.diagnosticController.weeklyRecapInputs()
+                                        com.example.domain.weeklyletter.WeeklyRecapComposer.compose(
+                                            observations = observations,
+                                            fastSpeech = com.example.FastSpeechLog.load(context),
+                                            phrases = com.example.AlltagUseReader.load(context),
+                                            mistakes = ledger,
+                                            weekStartMs = weekStartMillis,
+                                            nowMs = System.currentTimeMillis(),
+                                        )
+                                    }.getOrNull()
+                                }
+                            }
                             com.example.ui.screens.WochenBriefScreen(
                                 letter = com.example.domain.weeklyletter.WeeklyLetterComposer.compose(letterContext),
                                 onBack = { popOrGoHome() },
+                                recap = recap,
                             )
                         }
                     }
@@ -1699,6 +1774,17 @@ fun GermanC1AppRoot(
                     }
 
                     composable(ROUTE_DEBRIEF) {
+                        val sessionRoute = navController.previousBackStackEntry?.destination?.route
+                        val closeDebrief: () -> Unit = {
+                            if (sessionRoute == ROUTE_SESSION) {
+                                // A completed in-flow session returns to its caller, not to
+                                // a second completion screen. Debriefs opened from Coach
+                                // or elsewhere still return one destination.
+                                viewModel.advanceStintCycle()
+                                if (!navController.popBackStack(ROUTE_SESSION, inclusive = true)) popOrGoHome()
+                            } else popOrGoHome()
+                        }
+                        androidx.activity.compose.BackHandler(onBack = closeDebrief)
                         val adaptation = viewModel.postSessionAdaptation.collectAsStateWithLifecycle().value
                         val restoredDebrief = viewModel.lastCoachDebrief.collectAsStateWithLifecycle().value
                         val debrief = adaptation?.coachDebrief ?: restoredDebrief
@@ -1709,14 +1795,14 @@ fun GermanC1AppRoot(
                                 onAccept = { viewModel.recordCoachPlanResponse(true, emptyList(), null) },
                                 onAdjust = { changes -> viewModel.recordCoachPlanResponse(false, changes, null) },
                                 onDisagree = { text -> viewModel.recordCoachPlanResponse(false, emptyList(), text) },
-                                onClose = { popOrGoHome() },
+                                onClose = closeDebrief,
                                 adjustmentSummaryDe = adaptation?.coachAdjustmentSummaryDe,
                                 savedResponse = savedResponse,
                                 stepsDone = adaptation?.completedSectorsCount
                             )
                         } else {
                             // No debrief evidence yet: return home honestly.
-                            LaunchedEffect(Unit) { popOrGoHome() }
+                            LaunchedEffect(Unit) { closeDebrief() }
                         }
                     }
 

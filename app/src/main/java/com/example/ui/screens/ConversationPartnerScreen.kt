@@ -58,9 +58,23 @@ import com.example.PartnerBackend
 import com.example.PartnerCorrection
 import com.example.PartnerFailure
 import com.example.PartnerTurn
+import com.example.PartnerSessionResult
+import com.example.ScenarioGroup
+import com.example.audio.DialogueTtsController
+import com.example.domain.engine.SpeechRhythm
+import com.example.domain.engine.SpokenForms
+import com.example.domain.engine.WordAlignment
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.mutableStateMapOf
 import com.example.ai.AiOrchestrator
 import com.example.ai.AiTask
 import com.example.ai.GeminiApiKeyStore
+import com.example.coach.CoachMemoryStore
+import com.example.coach.CoachPlan
+import com.example.coach.CoachPlanner
+import com.example.coach.CoachSessionLog
+import com.example.data.settings.ErrorJournalStore
+import com.example.data.settings.errorJournalDataStore
 import com.example.audio.rememberGermanSpeechRecognizerController
 import com.example.data.settings.ContentPrefs
 import com.example.data.settings.contentDataStore
@@ -76,6 +90,7 @@ import com.example.ui.ds.ImmersiveTopBar
 import com.example.ui.ds.SkillAccent
 import com.example.ui.ds.daylightSerif
 import com.example.ui.journalMistake
+import com.example.ui.recordPartnerSession
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
@@ -103,12 +118,55 @@ private val orchestratedBackend = PartnerBackend { prompt ->
 fun ConversationPartnerRoute(onBack: () -> Unit, modifier: Modifier = Modifier) {
     val activity = androidx.activity.compose.LocalActivity.current as? ComponentActivity
     val vm: MainViewModel? = activity?.let { viewModel(viewModelStoreOwner = it) }
+    // The KI's replies are read aloud by the device's own speech synthesis (free, on-device), so the practice is spoken.
+    val context = LocalContext.current
+    val tts = remember { DialogueTtsController(context) }
+    DisposableEffect(Unit) { onDispose { tts.release() } }
+    val appContext = context.applicationContext
+    val scope = rememberCoroutineScope()
+    // Memory-aware coach (13 Dec 2026): the plan is built from what the device already stores. Any failure just means no
+    // coach card; the partner works as before.
+    var coachPlan by remember { mutableStateOf<CoachPlan?>(null) }
+    var coachVersion by remember { mutableStateOf(0) }
+    LaunchedEffect(coachVersion) {
+        coachPlan = try {
+            withContext(Dispatchers.IO) {
+                val store = appContext.errorJournalDataStore
+                CoachPlanner.plan(
+                    journal = ErrorJournalStore.load(store),
+                    abilities = vm?.let { runCatching { it.diagnosticController.skillAbilities() }.getOrNull() }.orEmpty(),
+                    logs = CoachMemoryStore.load(store),
+                    profileFields = vm?.contentFields?.value.orEmpty(),
+                    nowEpochSec = System.currentTimeMillis() / 1000,
+                )
+            }
+        } catch (c: CancellationException) {
+            throw c
+        } catch (_: Exception) {
+            null
+        }
+    }
     ConversationPartnerScreen(
         onBack = onBack,
         backend = orchestratedBackend,
         hasKey = { GeminiApiKeyStore.hasApiKey() },
         onJournal = { category, wrong, correct, context -> vm?.journalMistake(category, MistakeSkill.SPEAKING, wrong, correct, context) },
+        speakReply = { tts.speak(it) },
+        stopSpeaking = { tts.stop() },
+        onSessionEnd = { result -> vm?.recordPartnerSession(result) },
         modifier = modifier,
+        coachPlan = coachPlan,
+        onCoachSessionEnd = { log ->
+            scope.launch(Dispatchers.IO) {
+                runCatching {
+                    val store = appContext.errorJournalDataStore
+                    CoachMemoryStore.append(store, log)
+                    // A focus form used correctly counts toward mastery, like any other correct production.
+                    log.focusHits.forEach { ErrorJournalStore.markCorrect(store, it) }
+                }
+                withContext(Dispatchers.Main) { coachVersion++ }
+            }
+        },
     )
 }
 
@@ -125,6 +183,13 @@ fun ConversationPartnerScreen(
     hasKey: () -> Boolean,
     onJournal: (MistakeCategory, String, String, String) -> Unit,
     modifier: Modifier = Modifier,
+    coachPlan: CoachPlan? = null,
+    onCoachSessionEnd: (CoachSessionLog) -> Unit = {},
+    /** Reads a KI reply aloud (device speech synthesis); null hides the read-aloud switch. */
+    speakReply: ((String) -> Unit)? = null,
+    stopSpeaking: () -> Unit = {},
+    /** Called once when the learner ends a conversation: feeds the SPEAKING estimate. */
+    onSessionEnd: (PartnerSessionResult) -> Unit = {},
 ) {
     val context = LocalContext.current
     val ac = SkillAccent.Sprechen
@@ -138,7 +203,18 @@ fun ConversationPartnerScreen(
     var busy by remember { mutableStateOf(false) }
     var failure by remember { mutableStateOf<PartnerFailure?>(null) }
     var finished by rememberSaveable { mutableStateOf(false) }
+    var coachOn by rememberSaveable { mutableStateOf(true) }
+    // The plan used for this conversation is frozen at its start, so a reload after saving cannot change the brief mid-talk.
+    var sessionPlan by remember { mutableStateOf<CoachPlan?>(null) }
     val sent = remember { mutableStateListOf<Int>() }
+    // Parallel to turns: whether the KI was asked to check that learner turn (KI turns: false).
+    val checked = remember { mutableStateListOf<Boolean>() }
+    // Measured delivery of spoken learner turns, by turn index ("gesprochen · 2,8 s · 1 Pause").
+    val spokenLines = remember { mutableStateMapOf<Int, String>() }
+    var pendingSpoken by remember { mutableStateOf<String?>(null) }
+    var readAloud by rememberSaveable { mutableStateOf(true) }
+    var reported by rememberSaveable { mutableStateOf(false) }
+    val sentNatural = remember { mutableStateListOf<Int>() }
     val scroll = rememberScrollState()
 
     // Dictation (on-device ASR as in Nachsprechen); the text lands in the input field so it can be corrected before sending.
@@ -158,6 +234,7 @@ fun ConversationPartnerScreen(
         if (armed && !speech.isListening && spoken.isNotBlank()) {
             input = listOf(input, spoken.trim()).filter { it.isNotBlank() }.joinToString(" ").take(ConversationPartner.MAX_LEARNER_CHARS)
             armed = false
+            pendingSpoken = spokenDeliveryLine(spoken, speech.lastLoudnessTrace)
         }
     }
     val micLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
@@ -168,9 +245,14 @@ fun ConversationPartnerScreen(
         when {
             speech.isListening -> speech.stopListening()
             consent != true -> Unit
-            hasPerm -> { armed = true; speech.startListening() }
+            hasPerm -> { stopSpeaking(); armed = true; speech.startListening() }
             else -> micLauncher.launch(Manifest.permission.RECORD_AUDIO)
         }
+    }
+
+    fun resetConversation() {
+        turns.clear(); corrections.clear(); checked.clear(); spokenLines.clear(); sent.clear(); sentNatural.clear()
+        input = ""; failure = null; pendingSpoken = null; reported = false
     }
 
     fun send() {
@@ -186,7 +268,8 @@ fun ConversationPartnerScreen(
             val outcome: Pair<PartnerFailure?, com.example.PartnerReply?> = try {
                 if (!withContext(Dispatchers.IO) { hasKey() }) PartnerFailure.NO_KEY to null
                 else {
-                    val raw = backend.ask(ConversationPartner.buildPrompt(current, history, text, wantCorrection))
+                    val brief = sessionPlan?.let { CoachPlanner.brief(it, current) }
+                    val raw = backend.ask(ConversationPartner.buildPrompt(current, history, text, wantCorrection, brief))
                     val parsed = ConversationPartner.parse(raw, text)
                     if (parsed == null) PartnerFailure.BAD_REPLY to null else null to parsed
                 }
@@ -199,33 +282,70 @@ fun ConversationPartnerScreen(
             if (reply == null) {
                 failure = outcome.first
             } else {
+                pendingSpoken?.let { spokenLines[turns.size] = it }
                 turns += PartnerTurn(true, text)
                 corrections += reply.correction.takeIf { wantCorrection }
+                checked += wantCorrection
                 turns += PartnerTurn(false, reply.reply)
                 corrections += null
+                checked += false
                 input = ""
+                pendingSpoken = null
+                if (readAloud) speakReply?.invoke(reply.reply)
             }
             busy = false
         }
+    }
+
+    // Ending a conversation (once): every validated KI correction and natural version goes to the Fehler-Journal with the
+    // learner's sentence, and the session result feeds the SPEAKING estimate.
+    LaunchedEffect(finished) {
+        val current = scenario ?: return@LaunchedEffect
+        if (!finished || reported) return@LaunchedEffect
+        reported = true
+        val learnerChecks = turns.indices.filter { turns[it].fromLearner }.map { checked.getOrElse(it) { false } to corrections.getOrNull(it) }
+        val result = ConversationPartner.sessionResult(current.id, learnerChecks)
+        val summary = ConversationPartner.summarize(result.corrections)
+        summary.errors.forEachIndexed { i, e ->
+            val source = result.corrections.firstOrNull { c -> c.changes.any { it.original == e.original && it.corrected == e.corrected } }
+            onJournal(e.category, e.original, e.corrected, partnerJournalContext(current.titleDe, source))
+            if (i !in sent) sent += i
+        }
+        summary.natural.forEachIndexed { i, n ->
+            onJournal(
+                MistakeCategory.WORD_CHOICE, n.learnerText.take(200), n.natural.take(200),
+                "Gesprächspartner (KI-Einschätzung): ${current.titleDe} · natürlicher gesagt" + (n.whyDe?.let { " · Warum: $it" } ?: "")
+            )
+            if (i !in sentNatural) sentNatural += i
+        }
+        onSessionEnd(result)
     }
 
     ImmersiveBackdrop(ac, modifier, decor = HeroDecor.Dots) {
         Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 22.dp, vertical = 14.dp).testTag("kipartner")) {
             ImmersiveTopBar(
                 "Gesprächspartner (KI)", 0, 1,
-                { if (speech.isListening) speech.stopListening(); if (scenario != null && !finished) { scenarioId = null; turns.clear(); corrections.clear(); sent.clear(); input = ""; failure = null } else onBack() },
+                { if (speech.isListening) speech.stopListening(); stopSpeaking(); if (scenario != null && !finished) { scenarioId = null; resetConversation() } else onBack() },
                 "kipartner", accent = ac, showProgress = false
             )
             when {
-                scenario == null -> ScenarioList(onPick = { scenarioId = it }, onBack = onBack, modifier = Modifier.weight(1f))
+                scenario == null -> ScenarioList(
+                    onPick = { scenarioId = it; sessionPlan = coachPlan?.takeIf { coachOn } },
+                    onBack = onBack,
+                    modifier = Modifier.weight(1f),
+                    coachPlan = coachPlan,
+                    coachOn = coachOn,
+                    onCoachToggle = { coachOn = !coachOn },
+                )
                 finished -> SummaryView(
                     corrections = corrections.filterNotNull(),
                     sent = sent,
+                    sentNatural = sentNatural,
                     onJournal = { index, e ->
                         onJournal(e.category, e.original, e.corrected, "Gesprächspartner (KI): ${scenario.titleDe}")
                         if (index !in sent) sent += index
                     },
-                    onAgain = { turns.clear(); corrections.clear(); sent.clear(); input = ""; failure = null; finished = false; scenarioId = null },
+                    onAgain = { resetConversation(); finished = false; scenarioId = null; sessionPlan = null },
                     modifier = Modifier.weight(1f)
                 )
                 else -> {
@@ -240,7 +360,8 @@ fun ConversationPartnerScreen(
                         Text(scenario.titleDe, style = daylightSerif(26.sp), color = Color.White)
                         Text(scenario.taskDe, style = partnerBody, color = Color.White.copy(alpha = 0.75f), modifier = Modifier.testTag("kipartner_task"))
                         Text(
-                            "Du schreibst zuerst. Die KI antwortet in der Rolle: ${scenario.partnerRoleDe}.",
+                            "Du fängst an, am besten gesprochen (Diktieren). Die KI antwortet in der Rolle: ${scenario.partnerRoleDe}." +
+                                if (scenario.casual) " Hier gilt: du und echtes Alltagsdeutsch." else "",
                             style = partnerBody.copy(fontSize = 13.sp), color = Color.White.copy(alpha = 0.6f)
                         )
                         turns.forEachIndexed { i, turn ->
@@ -248,7 +369,8 @@ fun ConversationPartnerScreen(
                                 Column(Modifier.fillMaxWidth().padding(start = 36.dp).clip(RoundedCornerShape(16.dp)).background(Immersive.Surface1).padding(14.dp).testTag("kipartner_turn_$i"), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                     Text("DU", style = DaylightLabel, color = AccentText)
                                     Text(turn.text, style = partnerBody, color = Color.White)
-                                    corrections.getOrNull(i)?.let { CorrectionBlock(it, i) }
+                                    spokenLines[i]?.let { Text(it, style = partnerBody.copy(fontSize = 12.sp), color = Color.White.copy(alpha = 0.6f), modifier = Modifier.testTag("kipartner_spoken_$i")) }
+                                    corrections.getOrNull(i)?.let { CorrectionBlock(it, i, scenario.casual) }
                                 }
                             } else {
                                 Column(Modifier.fillMaxWidth().padding(end = 36.dp).clip(RoundedCornerShape(16.dp)).background(Immersive.Glass).padding(14.dp).testTag("kipartner_turn_$i"), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -281,7 +403,11 @@ fun ConversationPartnerScreen(
                     }
                     Spacer(Modifier.height(8.dp))
                     Text(
-                        "Alles, was du sendest, geht an Gemini (dein Key). Das Gespräch wird nicht gespeichert.",
+                        if (sessionPlan != null) {
+                            "Alles, was du sendest, geht an Gemini (dein Key), dazu die Coach-Notizen aus deinem Fehler-Journal. Gespeichert wird nur eine Kurzbilanz auf dem Gerät."
+                        } else {
+                            "Alles, was du sendest, geht an Gemini (dein Key). Das Gespräch wird nicht gespeichert."
+                        },
                         style = partnerBody.copy(fontSize = 12.sp), color = Color.White.copy(alpha = 0.55f), modifier = Modifier.testTag("kipartner_privacy")
                     )
                     Row(
@@ -289,16 +415,27 @@ fun ConversationPartnerScreen(
                         verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
                     ) {
                         Text(
-                            if (wantCorrection) "Korrektur (KI-Einschätzung): an" else "Korrektur (KI-Einschätzung): aus",
+                            if (wantCorrection) "Korrektur und natürlichere Version (KI-Einschätzung): an" else "Korrektur und natürlichere Version (KI-Einschätzung): aus",
                             style = partnerBody.copy(fontSize = 14.sp), color = Color.White.copy(alpha = 0.85f)
                         )
+                    }
+                    if (speakReply != null) {
+                        Row(
+                            Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable { readAloud = !readAloud; if (!readAloud) stopSpeaking() }.testTag("kipartner_read_aloud_toggle"),
+                            verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
+                        ) {
+                            Text(
+                                if (readAloud) "KI-Antworten vorlesen (Sprachsynthese des Geräts): an" else "KI-Antworten vorlesen (Sprachsynthese des Geräts): aus",
+                                style = partnerBody.copy(fontSize = 14.sp), color = Color.White.copy(alpha = 0.85f)
+                            )
+                        }
                     }
                     Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Immersive.Surface1).padding(14.dp)) {
                         val live = speech.liveTranscription.takeIf { speech.isListening && it.isNotBlank() }
                         if (input.isEmpty() && live == null) Text("Deine Nachricht auf Deutsch …", style = partnerBody, color = Color.White.copy(alpha = 0.4f))
                         BasicTextField(
                             value = input,
-                            onValueChange = { input = it.take(ConversationPartner.MAX_LEARNER_CHARS) },
+                            onValueChange = { input = it.take(ConversationPartner.MAX_LEARNER_CHARS); if (input.isBlank()) pendingSpoken = null },
                             textStyle = TextStyle(color = Color.White, fontSize = 16.sp, lineHeight = 22.sp),
                             cursorBrush = SolidColor(Color.White),
                             modifier = Modifier.fillMaxWidth().heightIn(min = 44.dp).testTag("kipartner_input")
@@ -316,7 +453,16 @@ fun ConversationPartnerScreen(
                     }
                     Spacer(Modifier.height(8.dp))
                     ImmersiveButton(
-                        "Beenden und Zusammenfassung", { if (speech.isListening) speech.stopListening(); finished = true }, "kipartner_finish",
+                        "Beenden und Zusammenfassung",
+                        {
+                            if (speech.isListening) speech.stopListening()
+                            stopSpeaking()
+                            sessionPlan?.let { plan ->
+                                onCoachSessionEnd(CoachPlanner.log(plan, scenario, turns.toList(), corrections.toList(), System.currentTimeMillis() / 1000))
+                            }
+                            finished = true
+                        },
+                        "kipartner_finish",
                         primary = false, accent = ac, enabled = !busy && ConversationPartner.learnerTurnCount(turns) > 0
                     )
                 }
@@ -326,7 +472,14 @@ fun ConversationPartnerScreen(
 }
 
 @Composable
-private fun ScenarioList(onPick: (String) -> Unit, onBack: () -> Unit, modifier: Modifier = Modifier) {
+private fun ScenarioList(
+    onPick: (String) -> Unit,
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier,
+    coachPlan: CoachPlan? = null,
+    coachOn: Boolean = true,
+    onCoachToggle: () -> Unit = {},
+) {
     Column(modifier.verticalScroll(rememberScrollState()).padding(top = 14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text("Übe ein Gespräch mit einer KI.", style = daylightSerif(28.sp), color = Color.White)
         // 11 Dec 2026: one short, honest line instead of a paragraph; the KI label, key need and "nicht geprüft" stay.
@@ -336,7 +489,13 @@ private fun ScenarioList(onPick: (String) -> Unit, onBack: () -> Unit, modifier:
             style = partnerBody.copy(fontSize = 14.sp), color = Color.White.copy(alpha = 0.62f), modifier = Modifier.testTag("kipartner_note")
         )
         Spacer(Modifier.height(6.dp))
-        ConversationPartner.scenarios.forEach { s -> ScenarioCard(s, onPick) }
+        if (coachPlan != null) CoachCard(coachPlan, coachOn, onCoachToggle, onPick)
+        ScenarioGroup.entries.forEach { group ->
+            val inGroup = ConversationPartner.scenarios.filter { it.group == group }
+            if (inGroup.isEmpty()) return@forEach
+            Text(group.labelDe.uppercase(), style = DaylightLabel, color = AccentText, modifier = Modifier.padding(top = 10.dp).testTag("kipartner_group_${group.name.lowercase()}"))
+            inGroup.forEach { s -> ScenarioCard(s, onPick) }
+        }
         ImmersiveButton("Zurück", onBack, "kipartner_back", primary = false, accent = SkillAccent.Sprechen)
     }
 }
@@ -358,13 +517,45 @@ private fun ScenarioCard(s: ConversationScenario, onPick: (String) -> Unit) {
 }
 
 @Composable
-private fun CorrectionBlock(c: PartnerCorrection, index: Int) {
+private fun CorrectionBlock(c: PartnerCorrection, index: Int, casual: Boolean = false) {
     Column(Modifier.fillMaxWidth().padding(top = 6.dp).testTag("kipartner_correction_$index"), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-        Text("KORREKTUR · KI-EINSCHÄTZUNG", style = DaylightLabel, color = AccentText)
-        Text(c.correctedText, style = partnerBody, color = Color.White.copy(alpha = 0.95f))
-        c.changes.forEach { ch ->
-            Text("„${ch.original}“ → „${ch.corrected}“ · ${journalCategoryLabel(ch.category)}", style = partnerBody.copy(fontSize = 13.sp), color = Color.White.copy(alpha = 0.7f))
+        if (c.changes.isNotEmpty()) {
+            Text("KORREKTUR · KI-EINSCHÄTZUNG", style = DaylightLabel, color = AccentText)
+            Text(c.correctedText, style = partnerBody, color = Color.White.copy(alpha = 0.95f))
+            c.changes.forEach { ch ->
+                Text("„${ch.original}“ → „${ch.corrected}“ · ${journalCategoryLabel(ch.category)}", style = partnerBody.copy(fontSize = 13.sp), color = Color.White.copy(alpha = 0.7f))
+            }
         }
+        c.natural?.let { natural ->
+            // Kept apart from errors: correct German can still sound stiff or translated.
+            Column(Modifier.fillMaxWidth().padding(top = 4.dp).testTag("kipartner_natural_turn_$index"), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                Text("NATÜRLICHER GESAGT · KI-EINSCHÄTZUNG", style = DaylightLabel, color = AccentText)
+                Text(natural, style = partnerBody, color = Color.White)
+                c.whyDe?.let { Text("Warum: $it", style = partnerBody.copy(fontSize = 13.sp), color = Color.White.copy(alpha = 0.7f)) }
+                if (casual) {
+                    SpokenForms.everydayVersion(natural)?.let {
+                        Text("Gesprochen klingt das oft so (Regel, modellgeschätzt): $it", style = partnerBody.copy(fontSize = 13.sp), color = Color.White.copy(alpha = 0.7f), modifier = Modifier.testTag("kipartner_everyday_$index"))
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** "gesprochen · 2,8 s · 1 Pause · 110 Wörter/Min" for a dictated turn; null when the take could not be measured. */
+internal fun spokenDeliveryLine(spoken: String, trace: List<SpeechRhythm.LoudnessSample>): String? {
+    val r = SpeechRhythm.analyze(trace, WordAlignment.words(spoken).size) ?: return null
+    val secs = String.format(java.util.Locale.GERMANY, "%.1f s", r.spanMs / 1000.0)
+    val pauses = when (r.pauseCount) { 0 -> "ohne Pause"; 1 -> "1 Pause"; else -> "${r.pauseCount} Pausen" }
+    return "gesprochen · $secs · $pauses" + (r.speechWpm?.let { " · $it Wörter/Min" } ?: "") + " (aus der Lautstärke geschätzt)"
+}
+
+internal fun partnerJournalContext(title: String, source: PartnerCorrection?): String = buildString {
+    append("Gesprächspartner (KI-Einschätzung): ").append(title)
+    source?.let { c ->
+        append(" · Dein Satz: ").append(c.learnerText.take(160))
+        c.natural?.let { append(" · Natürlich: ").append(it.take(160)) }
+        c.whyDe?.let { append(" · Warum: ").append(it) }
     }
 }
 
@@ -372,6 +563,7 @@ private fun CorrectionBlock(c: PartnerCorrection, index: Int) {
 private fun SummaryView(
     corrections: List<PartnerCorrection>,
     sent: List<Int>,
+    sentNatural: List<Int>,
     onJournal: (Int, com.example.RecurringError) -> Unit,
     onAgain: () -> Unit,
     modifier: Modifier = Modifier,
@@ -379,7 +571,7 @@ private fun SummaryView(
     val summary = remember(corrections) { ConversationPartner.summarize(corrections) }
     Column(modifier.verticalScroll(rememberScrollState()).padding(top = 14.dp).testTag("kipartner_summary"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text("Zusammenfassung", style = daylightSerif(28.sp), color = Color.White)
-        if (summary.errors.isEmpty()) {
+        if (summary.errors.isEmpty() && summary.natural.isEmpty()) {
             Text(
                 "Die KI hat in diesem Gespräch keine belegbaren Fehler markiert. Das ist keine Garantie, dass alles richtig war.",
                 style = partnerBody, color = Color.White.copy(alpha = 0.8f), modifier = Modifier.testTag("kipartner_summary_empty")
@@ -401,6 +593,65 @@ private fun SummaryView(
                 }
             }
         }
+        if (summary.natural.isNotEmpty()) {
+            Text("So sagt man's natürlicher (KI-Einschätzung):", style = partnerBody.copy(fontSize = 13.sp), color = Color.White.copy(alpha = 0.6f), modifier = Modifier.padding(top = 6.dp))
+            summary.natural.forEachIndexed { i, n ->
+                Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Immersive.Surface1).padding(14.dp).testTag("kipartner_natural_$i"), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text("Du: „${n.learnerText}“", style = partnerBody.copy(fontSize = 14.sp), color = Color.White.copy(alpha = 0.7f))
+                    Text("„${n.natural}“", style = daylightSerif(18.sp), color = Color.White)
+                    n.whyDe?.let { Text("Warum: $it", style = partnerBody.copy(fontSize = 13.sp), color = Color.White.copy(alpha = 0.7f)) }
+                    if (i in sentNatural) Text("Im Fehler-Journal", style = partnerBody.copy(fontSize = 13.sp), color = AccentText)
+                }
+            }
+        }
+        if (summary.errors.isNotEmpty() || summary.natural.isNotEmpty()) {
+            Text(
+                "Alles hier steht jetzt im Fehler-Journal, als KI-Einschätzung markiert, und kommt in deinen Übungen wieder.",
+                style = partnerBody.copy(fontSize = 13.sp), color = Color.White.copy(alpha = 0.6f), modifier = Modifier.testTag("kipartner_journal_note")
+            )
+        }
         ImmersiveButton("Neues Gespräch", onAgain, "kipartner_again", accent = SkillAccent.Sprechen)
+    }
+}
+
+/**
+ * "Coach erinnert sich (KI)" (13 Dec 2026): what the coach remembers and today's suggestion. Every line comes from stored data
+ * (journal, skill estimates, earlier coach sessions); the switch turns the memory off for the next conversation.
+ */
+@Composable
+private fun CoachCard(plan: CoachPlan, coachOn: Boolean, onToggle: () -> Unit, onPick: (String) -> Unit) {
+    val suggestion = remember(plan) { CoachPlanner.recommend(ConversationPartner.scenarios, plan) }
+    Column(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Immersive.Surface1).padding(16.dp).testTag("kipartner_coach"),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Text("COACH ERINNERT SICH · KI", style = DaylightLabel, color = AccentText, modifier = Modifier.testTag("kipartner_coach_label"))
+        if (coachOn) {
+            plan.memoryLinesDe.forEachIndexed { i, line ->
+                Text(line, style = partnerBody.copy(fontSize = 14.sp), color = Color.White.copy(alpha = 0.85f), modifier = Modifier.testTag("kipartner_coach_line_$i"))
+            }
+            suggestion?.let { s ->
+                val register = CoachPlanner.registerFor(s, plan)
+                Text(
+                    "Vorschlag: ${s.titleDe} · ${register.labelDe} · ${CoachPlanner.topicOf(s).labelDe}",
+                    style = daylightSerif(18.sp), color = Color.White, modifier = Modifier.testTag("kipartner_coach_suggestion")
+                )
+                ImmersiveButton("Mit Coach starten", { onPick(s.id) }, "kipartner_coach_start", accent = SkillAccent.Sprechen)
+            }
+        } else {
+            Text(
+                "Coach-Gedächtnis ist aus. Die KI bekommt nichts aus deinem Fehler-Journal und nichts wird gespeichert.",
+                style = partnerBody.copy(fontSize = 14.sp), color = Color.White.copy(alpha = 0.75f)
+            )
+        }
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(role = androidx.compose.ui.semantics.Role.Switch) { onToggle() }.testTag("kipartner_coach_toggle"),
+            verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
+        ) {
+            Text(
+                if (coachOn) "Coach-Gedächtnis: an" else "Coach-Gedächtnis: aus",
+                style = partnerBody.copy(fontSize = 14.sp), color = Color.White.copy(alpha = 0.85f)
+            )
+        }
     }
 }
