@@ -36,15 +36,16 @@ object SessionStepTitles {
         else -> title
     }
 
-    /** One cover line; the full source title remains in the lesson or plan. */
+    /**
+     * One cover line. The real topic title stays as it is when it fits; only a title that is too long for one cover
+     * line is shortened (to its part before the colon, else the friendly step name). The full title remains in the
+     * lesson and the plan.
+     */
     fun cover(type: DailyBeatType, title: String): String {
-        val display = display(type, title).trim()
-        val prefix = display.substringBefore(':').trim()
-            .replace(Regex("\\s*\\(.*?\\)"), "")
-        if (type == DailyBeatType.TEXTBOOK_VISUAL_BLUEPRINT &&
-            display.equals("Leseverstehen: Authentischer Kontext", ignoreCase = true)) return "Satzbau im Kontext"
+        val t = title.trim()
+        val prefix = t.substringBefore(':').trim().replace(Regex("\\s*\\(.*?\\)"), "")
         return when {
-            display.isNotBlank() && display.length <= 40 -> display
+            t.isNotBlank() && t.length <= 40 -> t
             prefix.length in 5..38 -> prefix
             else -> friendly(type, "")
         }

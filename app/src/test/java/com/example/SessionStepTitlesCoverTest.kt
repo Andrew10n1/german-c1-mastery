@@ -10,8 +10,7 @@ class SessionStepTitlesCoverTest {
     private val type = DailyBeatType.values().first()
 
     @Test fun shortTitleIsKeptAsIs() {
-        val shown = SessionStepTitles.display(type, "Kurzer Titel")
-        assertEquals(shown.trim(), SessionStepTitles.cover(type, "Kurzer Titel"))
+        assertEquals("Mietpreise in Berlin", SessionStepTitles.cover(type, "Mietpreise in Berlin"))
     }
 
     @Test fun longTitleNeverExceedsOneCoverLine() {
