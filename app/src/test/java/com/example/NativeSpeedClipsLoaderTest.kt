@@ -66,8 +66,14 @@ class NativeSpeedClipsLoaderTest {
 }
 
 class SchnellHoerenHelpersTest {
-    @Test fun tempoLineReadsLikeAPerson() {
-        val clip = com.example.audio.NativeSpeedClip("a", "S", "P", "E", "", "https://x/y.mp3", 0, 1, 187, 5.21, 9.0, 0.9, emptyList(), emptyList())
-        assertEquals("187 Wörter/Min. · 5,2 Silben/s", com.example.ui.screens.schnellHoerenTempoLine(clip))
+    @Test fun heardCountIgnoresPunctuationOnlyTokens() {
+        val marks = listOf(
+            com.example.ui.screens.MarkedWord("Der", com.example.ui.screens.WordMark.HEARD),
+            com.example.ui.screens.MarkedWord("Brief", com.example.ui.screens.WordMark.MISSED),
+            com.example.ui.screens.MarkedWord("–", com.example.ui.screens.WordMark.NEUTRAL),
+            com.example.ui.screens.MarkedWord("kam", com.example.ui.screens.WordMark.HEARD)
+        )
+        assertEquals(2 to 3, com.example.ui.screens.schnellHoerenHeard(marks))
+        assertEquals(0 to 0, com.example.ui.screens.schnellHoerenHeard(emptyList()))
     }
 }
