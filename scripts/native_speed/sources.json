@@ -1,0 +1,268 @@
+{
+ "noteDe": "Quellen für Schnell-Hören (13 Dec 2026): informelle Gespräche, Fußball, VfB/Stuttgart, Arbeit. Keine österreichischen/Schweizer Quellen.",
+ "sources": [
+  {
+   "id": "lib_schlaflos_im_kessel",
+   "name": "SCHLAFLOS IM KESSEL",
+   "publisher": "VfB-Fanpodcast",
+   "feedUrl": "https://schlaflos-im-kessel.podigee.io/feed/mp3",
+   "websiteUrl": "https://schlaflos-im-kessel.podigee.io/",
+   "topics": [
+    "FUSSBALL",
+    "VFB",
+    "STUTTGART"
+   ],
+   "accent": "SCHWAEBISCH_LEICHT",
+   "active": true
+  },
+  {
+   "id": "lib_sport1_doppelpass",
+   "name": "Der SPORT1 Doppelpass",
+   "publisher": "SPORT1",
+   "feedUrl": "https://cdn.audiorella.com/podcasts/1799-der-sport1-doppelpass/feed.rss",
+   "websiteUrl": "https://www.sport1.de/doppelpass",
+   "topics": [
+    "FUSSBALL"
+   ],
+   "accent": null,
+   "active": true
+  },
+  {
+   "id": "lib_zeigler_und_koester",
+   "name": "Zeigler & Köster",
+   "publisher": "11FREUNDE",
+   "feedUrl": "https://cdn.audiorella.com/podcasts/1743-zeigler-koster-der-fussball-podcast-von-11freunde/feed.rss",
+   "websiteUrl": "https://11freunde.de/podcasts",
+   "topics": [
+    "FUSSBALL"
+   ],
+   "accent": null,
+   "active": true
+  },
+  {
+   "id": "lib_spielmacher_hellmann",
+   "name": "SPIELMACHER",
+   "publisher": "360Media",
+   "feedUrl": "https://spielmacher-360-media-podcast.podigee.io/feed/mp3",
+   "websiteUrl": "https://spielmacher-360-media-podcast.podigee.io/",
+   "topics": [
+    "FUSSBALL"
+   ],
+   "accent": null,
+   "active": true
+  },
+  {
+   "id": "lib_kicker_meets_dazn",
+   "name": "kicker meets DAZN",
+   "publisher": "kicker / DAZN",
+   "feedUrl": "https://kickermeetsdazn.podigee.io/feed/mp3",
+   "websiteUrl": "https://www.kicker.de/podcast",
+   "topics": [
+    "FUSSBALL"
+   ],
+   "accent": null,
+   "active": true
+  },
+  {
+   "id": "lib_gebrabbel_rot_weiss",
+   "name": "Gebrabbel Rot Weiß",
+   "publisher": "Fortuna-Fanpodcast",
+   "feedUrl": "https://gebrabbelrotweiss.podigee.io/feed/mp3",
+   "websiteUrl": "https://gebrabbelrotweiss.podigee.io/",
+   "topics": [
+    "FUSSBALL"
+   ],
+   "accent": null,
+   "active": true
+  },
+  {
+   "id": "lib_millerntonn",
+   "name": "MillernTon",
+   "publisher": "St.-Pauli-Fanpodcast",
+   "feedUrl": "https://millernton.podigee.io/feed/aac",
+   "websiteUrl": "https://millernton.podigee.io/",
+   "topics": [
+    "FUSSBALL"
+   ],
+   "accent": null,
+   "active": true
+  },
+  {
+   "id": "lib_bvb_offiziell",
+   "name": "BVB-Podcast",
+   "publisher": "Borussia Dortmund",
+   "feedUrl": "https://bvb.podigee.io/feed/mp3",
+   "websiteUrl": "https://bvb.podigee.io/",
+   "topics": [
+    "FUSSBALL"
+   ],
+   "accent": null,
+   "active": true
+  },
+  {
+   "id": "lib_br_pizza_pommes",
+   "name": "Pizza & Pommes",
+   "publisher": "BR",
+   "feedUrl": "https://feeds.br.de/pizza-pommes-mit-felix-neureuther-und-philipp-nagel/feed.xml",
+   "websiteUrl": "https://www.br.de/",
+   "topics": [
+    "SPORT",
+    "ALLTAG"
+   ],
+   "accent": null,
+   "active": true
+  },
+  {
+   "id": "lib_dasding_adoptivbrueder",
+   "name": "Adoptivbrüder",
+   "publisher": "DASDING (SWR)",
+   "feedUrl": "https://www.dasding.de/~podcast/podcasts/podcast-adoptivbrueder-100.xml",
+   "websiteUrl": "https://www.dasding.de/podcasts",
+   "topics": [
+    "ALLTAG",
+    "BADEN_WUERTTEMBERG"
+   ],
+   "accent": null,
+   "active": true
+  },
+  {
+   "id": "lib_dasding_tntea",
+   "name": "TNTea",
+   "publisher": "DASDING (SWR)",
+   "feedUrl": "https://www.dasding.de/~podcast/podcasts/tntea-podcast-100.xml",
+   "websiteUrl": "https://www.dasding.de/podcasts",
+   "topics": [
+    "ALLTAG",
+    "BADEN_WUERTTEMBERG"
+   ],
+   "accent": null,
+   "active": true
+  },
+  {
+   "id": "lib_bayern3_samstagscrasher",
+   "name": "Die Bayern 3 Crasher",
+   "publisher": "Bayern 3",
+   "feedUrl": "https://feeds.br.de/die-samstagscrasher/feed.xml",
+   "websiteUrl": "https://www.br.de/radio/bayern3",
+   "topics": [
+    "ALLTAG",
+    "COMEDY"
+   ],
+   "accent": null,
+   "active": true
+  },
+  {
+   "id": "lib_hotel_matze",
+   "name": "Hotel Matze",
+   "publisher": "Mit Vergnügen",
+   "feedUrl": "https://hotelmatze.podigee.io/feed/mp3",
+   "websiteUrl": "https://hotelmatze.podigee.io/",
+   "topics": [
+    "ALLTAG",
+    "GESPRAECH"
+   ],
+   "accent": null,
+   "active": true
+  },
+  {
+   "id": "lib_jung_und_naiv",
+   "name": "Jung & Naiv",
+   "publisher": "Tilo Jung",
+   "feedUrl": "https://jung-naiv.podigee.io/feed/mp3",
+   "websiteUrl": "https://www.jungundnaiv.de/",
+   "topics": [
+    "GESPRAECH"
+   ],
+   "accent": null,
+   "active": true
+  },
+  {
+   "id": "lib_1live_0630",
+   "name": "0630",
+   "publisher": "1LIVE x funk",
+   "feedUrl": "https://www1.wdr.de/mediathek/audio/wdr/0630bywdraktuell/0630bywdraktuell-100.podcast",
+   "websiteUrl": "https://www1.wdr.de/radio/1live/",
+   "topics": [
+    "ALLTAG"
+   ],
+   "accent": null,
+   "active": true
+  },
+  {
+   "id": "lib_quarks_mal_angenommen",
+   "name": "Mal angenommen",
+   "publisher": "Quarks / WDR",
+   "feedUrl": "https://feeds.ard.de/api/v4/audiorss/quarks/feed/urn:ard:show:09f1d0268d45a7d2",
+   "websiteUrl": "https://www.quarks.de/podcast/mal-angenommen/",
+   "topics": [
+    "ALLTAG"
+   ],
+   "accent": null,
+   "active": true
+  },
+  {
+   "id": "lib_fest_und_flauschig",
+   "name": "Fest & Flauschig",
+   "publisher": "Böhmermann & Schulz",
+   "feedUrl": "https://feeds.megaphone.fm/GLT4060321204",
+   "websiteUrl": "https://www.fest-und-flauschig.de/",
+   "topics": [
+    "ALLTAG",
+    "COMEDY"
+   ],
+   "accent": null,
+   "active": true
+  },
+  {
+   "id": "lib_gemischtes_hack",
+   "name": "Gemischtes Hack",
+   "publisher": "Lobrecht & Schmitt",
+   "feedUrl": "https://feeds.megaphone.fm/GLT8390938385",
+   "websiteUrl": "https://www.gemischtes-hack.de/",
+   "topics": [
+    "ALLTAG",
+    "COMEDY"
+   ],
+   "accent": null,
+   "active": true
+  },
+  {
+   "id": "lib_easy_german",
+   "name": "Easy German",
+   "publisher": "Easy German",
+   "feedUrl": "https://proxyfeed.svmaudio.com/feeds/easygerman/feed.xml",
+   "websiteUrl": "https://www.easygerman.org/podcast",
+   "topics": [
+    "ALLTAG",
+    "STRASSE"
+   ],
+   "accent": null,
+   "active": true
+  },
+  {
+   "id": "lib_kennzeichen_e",
+   "name": "Kennzeichen E",
+   "publisher": "Lage der Nation",
+   "feedUrl": "https://feeds.lagedernation.org/feeds/kze-mp3.xml",
+   "websiteUrl": "https://kennzeichen-e.de/",
+   "topics": [
+    "AUTO",
+    "ARBEIT"
+   ],
+   "accent": null,
+   "active": true
+  },
+  {
+   "id": "lib_t3n_arbeit_in_progress",
+   "name": "t3n Arbeit in Progress",
+   "publisher": "t3n",
+   "feedUrl": "https://t3n-podcast.podigee.io/feed/mp3",
+   "websiteUrl": "https://t3n.de/podcast",
+   "topics": [
+    "ARBEIT"
+   ],
+   "accent": null,
+   "active": true
+  }
+ ]
+}

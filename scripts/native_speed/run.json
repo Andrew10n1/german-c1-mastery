@@ -1,0 +1,10 @@
+{
+ "mode": "both",
+ "model": "large-v3-turbo",
+ "episodesPerFeed": 2,
+ "windowsPerEpisode": 2,
+ "clipSeconds": 240,
+ "maxPerFeed": 6,
+ "only": "",
+ "rev": 1
+}
