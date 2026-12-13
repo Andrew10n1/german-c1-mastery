@@ -1280,8 +1280,8 @@ fun ArticleReaderOverlay(
     Surface(
         modifier = Modifier.fillMaxSize().graphicsLayer {
             val g = grow.value
-            scaleX = 0.88f + 0.12f * g
-            scaleY = 0.88f + 0.12f * g
+            scaleX = 0.94f + 0.06f * g
+            scaleY = 0.94f + 0.06f * g
             alpha = (g * 1.4f).coerceIn(0f, 1f)
             shape = androidx.compose.foundation.shape.RoundedCornerShape(((1f - g) * 28f).dp)
             clip = g < 1f
