@@ -1,0 +1,424 @@
+{
+ "log": [
+  {
+   "feed": "lib_schlaflos_im_kessel",
+   "episode": "Anni Bork | Tanz durchs Leben",
+   "start": 682,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_schlaflos_im_kessel",
+   "episode": "Anni Bork | Tanz durchs Leben",
+   "start": 4989,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_schlaflos_im_kessel",
+   "episode": "Katharina Dodik | Model und Moderatorin",
+   "start": 491,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_schlaflos_im_kessel",
+   "episode": "Katharina Dodik | Model und Moderatorin",
+   "start": 3530,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_bvb_offiziell",
+   "episode": "Flutlicht & Flipcharts #23 – Das leisten unsere BVB-Clubfotografen",
+   "start": 643,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_bvb_offiziell",
+   "episode": "Flutlicht & Flipcharts #23 – Das leisten unsere BVB-Clubfotografen",
+   "start": 4694,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_bvb_offiziell",
+   "episode": "Flutlicht & Flipcharts #22 - Sophie Kaltenbach: Kakao und Döner? Besser als ihr Ruf!",
+   "start": 402,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_bvb_offiziell",
+   "episode": "Flutlicht & Flipcharts #22 - Sophie Kaltenbach: Kakao und Döner? Besser als ihr Ruf!",
+   "start": 2843,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_1live_0630",
+   "episode": "Pflege: Was sich ab Januar ändert und wie teuer es für junge Menschen wird",
+   "start": 69,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_1live_0630",
+   "episode": "Pflege: Was sich ab Januar ändert und wie teuer es für junge Menschen wird",
+   "start": 289,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_1live_0630",
+   "episode": "Länderchef-Treffen: Wie umgehen mit Siegmund? | Israels neuer Regierungschef | Das gilt für Heim-Solaranlagen",
+   "start": 148,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_1live_0630",
+   "episode": "Länderchef-Treffen: Wie umgehen mit Siegmund? | Israels neuer Regierungschef | Das gilt für Heim-Solaranlagen",
+   "start": 900,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_sport1_doppelpass",
+   "episode": "Der SPORT1 DOPPELPASS vom 06.12.2026 mit Friedhelm Funkel & Stefan Effenberg",
+   "skip": "dynamic-ads-or-no-range"
+  },
+  {
+   "feed": "lib_sport1_doppelpass",
+   "episode": "Der SPORT1 DOPPELPASS vom 29.11.2026 mit Felix Magath & Mario Basler",
+   "skip": "dynamic-ads-or-no-range"
+  },
+  {
+   "feed": "lib_br_pizza_pommes",
+   "episode": "Matthias Steiner über Trauer, Sport und den Weg zurück",
+   "start": 310,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_br_pizza_pommes",
+   "episode": "Matthias Steiner über Trauer, Sport und den Weg zurück",
+   "start": 2137,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_br_pizza_pommes",
+   "episode": "Matthias Steiner: Der Olympiasieger mit Typ-1-Diabetes",
+   "start": 295,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_br_pizza_pommes",
+   "episode": "Matthias Steiner: Der Olympiasieger mit Typ-1-Diabetes",
+   "start": 2025,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_quarks_mal_angenommen",
+   "episode": "Alle Satelliten fallen aus, was dann?",
+   "start": 251,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_quarks_mal_angenommen",
+   "episode": "Alle Satelliten fallen aus, was dann?",
+   "start": 1691,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_quarks_mal_angenommen",
+   "episode": "Deutschland exportiert keinen Plastikmüll mehr, was dann?",
+   "start": 165,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_quarks_mal_angenommen",
+   "episode": "Deutschland exportiert keinen Plastikmüll mehr, was dann?",
+   "start": 1027,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_zeigler_und_koester",
+   "episode": "FC Bayern demnächst nur noch in der Conference League",
+   "skip": "dynamic-ads-or-no-range"
+  },
+  {
+   "feed": "lib_zeigler_und_koester",
+   "episode": "Schalke, Bayern, St.Pauli: Philipp und Arnd REAGIEREN",
+   "skip": "dynamic-ads-or-no-range"
+  },
+  {
+   "feed": "lib_dasding_adoptivbrueder",
+   "episode": "#81 IST #CHANNES FAKE?! (mit Chana)",
+   "start": 420,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_dasding_adoptivbrueder",
+   "episode": "#81 IST #CHANNES FAKE?! (mit Chana)",
+   "start": 2986,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_dasding_adoptivbrueder",
+   "episode": "#80 VIELE COUPLES IN DER WG (mit Livia)",
+   "start": 430,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_dasding_adoptivbrueder",
+   "episode": "#80 VIELE COUPLES IN DER WG (mit Livia)",
+   "start": 3062,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_fest_und_flauschig",
+   "episode": "Der Kleine-Schweineaugen-Filter von Dieter Bohlen",
+   "skip": "dynamic-ads-or-no-range"
+  },
+  {
+   "feed": "lib_fest_und_flauschig",
+   "episode": "Unter Brösel mach ich’s nicht!",
+   "skip": "dynamic-ads-or-no-range"
+  },
+  {
+   "feed": "lib_spielmacher_hellmann",
+   "episode": "#78 Miron Muslić von Schalke 04: Der Leitsatz im Büro",
+   "start": 345,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_spielmacher_hellmann",
+   "episode": "#78 Miron Muslić von Schalke 04: Der Leitsatz im Büro",
+   "start": 2407,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_spielmacher_hellmann",
+   "episode": "#77 Freiburgs Julian Schuster: „Sonst wäre ich Bäcker geworden“",
+   "start": 445,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_spielmacher_hellmann",
+   "episode": "#77 Freiburgs Julian Schuster: „Sonst wäre ich Bäcker geworden“",
+   "start": 3178,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_dasding_tntea",
+   "episode": "#33 DER GRÖßTE RAP-BEEF DEUTSCHLANDS?",
+   "start": 456,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_dasding_tntea",
+   "episode": "#33 DER GRÖßTE RAP-BEEF DEUTSCHLANDS?",
+   "start": 3261,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_dasding_tntea",
+   "episode": "#32 ICH KANN MICH AN NICHTS MEHR ERINNERN...",
+   "start": 461,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_dasding_tntea",
+   "episode": "#32 ICH KANN MICH AN NICHTS MEHR ERINNERN...",
+   "start": 3295,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_gemischtes_hack",
+   "episode": "#374 THE BRINGING AN",
+   "skip": "dynamic-ads-or-no-range"
+  },
+  {
+   "feed": "lib_gemischtes_hack",
+   "episode": "#373 DAS HITLERDING HAB ICH MIR ZUM GLÜCK ABGEWÖHNT",
+   "skip": "dynamic-ads-or-no-range"
+  },
+  {
+   "feed": "lib_kicker_meets_dazn",
+   "episode": "KMD #115 - Die Lehren aus dem Derby - und die Fragen beim VfB",
+   "start": 449,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_kicker_meets_dazn",
+   "episode": "KMD #115 - Die Lehren aus dem Derby - und die Fragen beim VfB",
+   "start": 3202,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_kicker_meets_dazn",
+   "episode": "KMD #114 - Hermann Löns, der FC Schalke brennt",
+   "start": 473,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_kicker_meets_dazn",
+   "episode": "KMD #114 - Hermann Löns, der FC Schalke brennt",
+   "start": 3393,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_bayern3_samstagscrasher",
+   "episode": "Organspende & Taubenkot",
+   "start": 201,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_bayern3_samstagscrasher",
+   "episode": "Organspende & Taubenkot",
+   "start": 1306,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_bayern3_samstagscrasher",
+   "episode": "Mit dem Drill Instructor in der Sauna",
+   "start": 186,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_bayern3_samstagscrasher",
+   "episode": "Mit dem Drill Instructor in der Sauna",
+   "start": 1186,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_easy_german",
+   "episode": "718: Nazis mit Regierungsverantwortung",
+   "skip": "dynamic-ads-or-no-range"
+  },
+  {
+   "feed": "lib_easy_german",
+   "episode": "717: Musikalisches Alter 69",
+   "start": 227,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_easy_german",
+   "episode": "717: Musikalisches Alter 69",
+   "start": 1503,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_gebrabbel_rot_weiss",
+   "episode": "#149: 17. Spieltag: FC Viktoria Köln (A) – Watt’n Otto!",
+   "start": 883,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_gebrabbel_rot_weiss",
+   "episode": "#149: 17. Spieltag: FC Viktoria Köln (A) – Watt’n Otto!",
+   "start": 6534,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_gebrabbel_rot_weiss",
+   "episode": "#148: 16. Spieltag: SV Wehen Wiesbaden (H) – Wehen Fisch noch Fleisch!",
+   "start": 999,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_gebrabbel_rot_weiss",
+   "episode": "#148: 16. Spieltag: SV Wehen Wiesbaden (H) – Wehen Fisch noch Fleisch!",
+   "start": 7419,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_hotel_matze",
+   "episode": "Richard David Precht (2026) – Verlernen wir das Denken?",
+   "skip": "dynamic-ads-or-no-range"
+  },
+  {
+   "feed": "lib_hotel_matze",
+   "episode": "Markus Lanz (2026) – Wie nah darf man dir kommen?",
+   "skip": "dynamic-ads-or-no-range"
+  },
+  {
+   "feed": "lib_kennzeichen_e",
+   "episode": "KE024 Tarif-Einigung bei Mercedes / Ford verlässt Köln / Lange Lieferzeiten bei E-Autos",
+   "start": 315,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_kennzeichen_e",
+   "episode": "KE024 Tarif-Einigung bei Mercedes / Ford verlässt Köln / Lange Lieferzeiten bei E-Autos",
+   "start": 2175,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_kennzeichen_e",
+   "episode": "KE023 Brandgefahr bei VW-Akkus / E-Autos im Winter / Zukunft der E-Auto-Prämie",
+   "skip": "dynamic-ads-or-no-range"
+  },
+  {
+   "feed": "lib_millerntonn",
+   "episode": "MT Redax 066: Bodenlos zum Heimsieg",
+   "start": 509,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_millerntonn",
+   "episode": "MT Redax 066: Bodenlos zum Heimsieg",
+   "start": 3667,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_millerntonn",
+   "episode": "MT Redax 065: Die Redax ist die Mutfabrik",
+   "start": 502,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_millerntonn",
+   "episode": "MT Redax 065: Die Redax ist die Mutfabrik",
+   "start": 3615,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_jung_und_naiv",
+   "episode": "#869 - Völkerrechtler Kai Ambos über Gaza, Sudan, Myanmar, Genozid & Staatsräson",
+   "start": 995,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_jung_und_naiv",
+   "episode": "#869 - Völkerrechtler Kai Ambos über Gaza, Sudan, Myanmar, Genozid & Staatsräson",
+   "start": 7391,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_jung_und_naiv",
+   "episode": "#868 - Gesundheitspolitikerin Paula Piechotta über Spahns Maskenaffäre",
+   "start": 1260,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_jung_und_naiv",
+   "episode": "#868 - Gesundheitspolitikerin Paula Piechotta über Spahns Maskenaffäre",
+   "start": 9423,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_t3n_arbeit_in_progress",
+   "episode": "Brauchst du Burger für KI?",
+   "start": 259,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_t3n_arbeit_in_progress",
+   "episode": "Brauchst du Burger für KI?",
+   "start": 1752,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_t3n_arbeit_in_progress",
+   "episode": "Einblicke in den COO-Alltag: KI-Tests im Startup",
+   "start": 264,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  },
+  {
+   "feed": "lib_t3n_arbeit_in_progress",
+   "episode": "Einblicke in den COO-Alltag: KI-Tests im Startup",
+   "start": 1786,
+   "error": "open() got an unexpected keyword argument 'metadata_errors'"
+  }
+ ]
+}
