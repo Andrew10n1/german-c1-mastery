@@ -1,1 +1,1 @@
-{"run": 3, "generate_baseline_profile": true, "note": "generator logcat"}
+{"run": 4, "generate_baseline_profile": true, "note": "self-instrumenting"}
