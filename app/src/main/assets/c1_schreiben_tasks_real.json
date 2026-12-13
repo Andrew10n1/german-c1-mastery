@@ -1,0 +1,414 @@
+[
+ {
+  "id": "real_zf_kehrwoche",
+  "format": "ZUSAMMENFASSUNG",
+  "topicDe": "Die schwäbische Kehrwoche",
+  "situationDe": "Eine neue Kollegin ist gerade nach Stuttgart gezogen und hat im Treppenhaus ein Schild „Kehrwoche“ gefunden. Sie bittet Sie um eine kurze schriftliche Erklärung.",
+  "taskDe": "Fassen Sie den Text für die Kollegin zusammen.",
+  "leitpunkteDe": [
+   "Was ist die Kehrwoche?",
+   "Woher kommt sie?",
+   "Wie läuft sie heute ab?",
+   "Nur das Wichtigste, in eigenen Worten, ohne eigene Meinung"
+  ],
+  "minWords": 80,
+  "targetWords": "80-120",
+  "register": "sachlich",
+  "criteria": [
+   {
+    "key": "inhalt",
+    "labelDe": "Inhalt",
+    "maxPoints": 5,
+    "descriptorDe": "Die wichtigsten Aussagen des Textes stehen drin, Nebensächliches fehlt, nichts ist erfunden."
+   },
+   {
+    "key": "eigene_worte",
+    "labelDe": "Eigene Worte",
+    "maxPoints": 5,
+    "descriptorDe": "Der Text ist in eigenen Worten geschrieben, nicht abgeschrieben; keine eigene Meinung."
+   },
+   {
+    "key": "aufbau",
+    "labelDe": "Aufbau",
+    "maxPoints": 5,
+    "descriptorDe": "Ein Einleitungssatz nennt Thema und Quelle; die Punkte folgen logisch aufeinander."
+   },
+   {
+    "key": "sprache",
+    "labelDe": "Sprache",
+    "maxPoints": 5,
+    "descriptorDe": "Sachlicher Stil, Präsens, indirekte Rede oder Konjunktiv I, wo Meinungen wiedergegeben werden."
+   }
+  ],
+  "label": "Aufgabe von Claude formuliert (KI). Ausgangstext und Vorbild sind echte Texte aus der Wikipedia, mit Quelle.",
+  "sourceTextDe": "1492 verordnete der Landesherr Eberhard für die Stadt Stuttgart: „Damit die Stadt rein erhalten wird, soll jeder seinen Mist alle Wochen hinausführen.“\n1714 wurde im Stuttgarter Stadtrecht erneut in einer diesmal 30 Punkte umfassenden „Gassensäuberungsverordnung“ festgehalten, dass die Stadt reinzuhalten sei, wobei hauptsächlich die wöchentliche Abfuhr des Mists und der Abtransport von „Unrath“, vor allem von Fäkalien, betroffen war. Die Ableitung von Fäkalien direkt auf die Straße war nicht mehr erlaubt. Sie mussten, wenn keine Grube vorhanden war, jede Nacht zum Nesenbach getragen werden, der auch dazu diente, Schlachtabfälle und anderen Abfall zu entsorgen. Eine Neuanlage von „Winkeln“ (zwischen zwei Häusern) war verboten. Stuttgart schloss sich mit dieser Verordnung anderen Städten in Deutschland und Europa an. Ziel war vor allem, die Gesundheitsgefährdung durch Seuchen wie Typhus und Cholera und die Geruchsbelästigung zu verringern. Stuttgart hatte dabei ein besonderes Problem mit der Sauberkeit, weil es keinen größeren Fluss gab, der die Abfallbeseitigung und das hygienische Problem der Trennung von Abwasser, Waschwasser und Trinkwasser erleichterte.\n1740 wurde die Gassensäuberungsordnung aktualisiert. Zweimal pro Woche mussten die Bewohner, ohne Unterschied des Standes, die Straßen kehren.\nDie Straßen-Polizei-Ordnung von 1811 legte fest, dass „niemand von der Verbindlichkeit, vor seinem Haus kehren zu lassen“ ausgenommen sei. Der Hauseigentümer war verpflichtet, „so oft es gefordert ist, vor seinem Haus die Reinigung vorzunehmen“.\n\nDie Kehrwoche als Teil der kommunalen Ordnung mit der Auflage, „mindestens einmal wöchentlich“ (Paragraph 4) zu fegen, wurde in Stuttgart am 17. Dezember 1988 abgeschafft. Die neue Verordnung verlangte vom 13. Januar 1989 an nur noch, dass die Gehwege gereinigt werden, wenn sie verschmutzt sind, also die dem Ermessen unterliegende Reinigung „bei Bedarf“.\nDie Abschaffung der wöchentlichen Kehrpflicht in Stuttgart wurde 1988 in der Bevölkerung kontrovers diskutiert. Ein Teil der Stuttgarter Bevölkerung bedauerte die Abschaffung und sah damit die öffentliche Ordnung und die Sauberkeit der Stadt gefährdet.\n\nNoch heute kann man in Mietshäusern manchmal ein Schild mit der Fettdruckaufschrift Kehrwoche finden, das an der Wohnungstür des jeweils für die Kehrwoche zuständigen Mieters aufzuhängen ist. Hierdurch haben Mitbewohner, Gäste und Hausverwalter jederzeit den Überblick, wer für etwaige Mängel in der Reinigung verantwortlich ist. Manchmal finden sich auch (meist im Eingangsbereich) fest angebrachte Tafeln, auf denen die Namen der Hausbewohner einer Woche zugeordnet sind (z. B. „1. Woche im Monat: Müller; 2. Woche: Schmidt“ usw.).\nUnterschieden wird zudem oft zwischen einer kleinen Kehrwoche, die das Putzen des Flurs und Treppenhauses zwischen Wohnungen auf einem Stockwerk regelt, und der großen Kehrwoche, mit der das Reinigen der restlichen Gemeinschaftsflächen wie z. B. der Waschküche bezeichnet wird. Dies entspricht außerhalb Württembergs der Unterscheidung zwischen der „kleinen Hausordnung“ und der „großen Hausordnung“.\nGekehrt wird nicht nur vor Mietshäusern, sondern auch Einfamilienhäusern, besonders auf dem Land. Zu den gekehrten Flächen gehört dort auch der Bereich um Kirche und Friedhof und öffentliche Plätze.\n\nDie Projektgruppe „Schwabenbilder“ des Ludwig-Uhland Instituts für Empirische Kulturwissenschaft der Universität Tübingen hat herausgearbeitet, dass in der Konstruktion des schwäbischen Nationalcharakters im 19. Jahrhundert, hinter dem ähnlich wie im Badener-Diskurs das monarchische Bedürfnis steht, die heterogenen Landesteile zu vereinen und ein Zusammengehörigkeitsgefühl hervorzubringen, positiv besetzte Eigenschaften eine Rolle spielen, die meist den Deutschen allgemein zugeschrieben wurden. Der Schwabe erschien so als der „potenzierte Deutsche“, als der „deutscheste der Deutschen“ (Arndt zugeschrieben).\nHinter bestimmten Eigenschaften wie der Sparsamkeit der Bevölkerung Alt-Württembergs sieht Werner Unseld die pietistische Kirchenzucht, die auch durch das staatliche Kirchenregiment von 1534 bis 1850 durchgesetzt wurde. Dabei spielte das vom Königtum gesteuerte Sittengericht der Kirchenkonvente und ein ausgedehntes Netz aus Spitzeln und Denunzianten eine entscheidende Rolle. Die Sauberkeit durch Putzen und Kehren ist dagegen mentalitätsgeschichtlich eher spät entstanden und scheint keinen direkten Ursprung im pietistischen Glauben zu haben, eher die Art der Umsetzung dieser relativ neuen „Leidenschaft“, deren Sinn in Hygiene und Ästhetik gesehen wird.\nDie pietistische Glaubensrichtung wird auch durch die kulturelle Prägung der Bevölkerung begünstigt, die von der Realteilung und dem daraus resultierenden Zwang zum sparsamen Umgang mit begrenzten Ressourcen bestimmt ist.\nDas Putzen wird mit Sparen und Schaffen manchmal zur „schwäbischen Tugendtriade“ erweitert: „Schaffensparenputzen“.",
+  "modelAnswer": "Schwäbische oder württembergische Kehrwoche ist die regional übliche Bezeichnung für die geregelte Reinigung gemeinschaftlich benutzter Bereiche in Einfamilien- und Mehrparteienwohnhäusern und von Flächen wie Hauszugängen, Vorplätzen und Gehwegen und Straßen im Gebiet des ehemaligen Württemberg.\nNach der Tradition erfolgt die Reinigung im wöchentlichen Wechsel und findet am Samstagnachmittag zur Vorbereitung des Sonntags statt. Sie beruhte früher auch auf Erlassen, die seit Ende des 15. Jahrhunderts, wie in anderen Ländern, auch in württembergischen Städten herauskamen, um die Menschen zu Ordnung und Sauberkeit anzuhalten.",
+  "modelReal": true,
+  "modelSourceDe": "Wikipedia, Artikel „Schwäbische Kehrwoche“, Einleitung, Version 272276203. Autorinnen und Autoren der deutschsprachigen Wikipedia, CC BY-SA 4.0.",
+  "modelSourceUrl": "https://de.wikipedia.org/w/index.php?oldid=272276203",
+  "modelNoteDe": "Die Einleitung fasst den ganzen Artikel zusammen, nicht nur den Auszug oben. Sie zeigt, wie knapp und sachlich eine Zusammenfassung sein darf.",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de"
+ },
+ {
+  "id": "real_zf_50plus1",
+  "format": "ZUSAMMENFASSUNG",
+  "topicDe": "Die 50+1-Regel im deutschen Fußball",
+  "situationDe": "Die Spieler Ihrer Mannschaft fragen, warum in der Bundesliga kein Investor einen Verein kaufen kann. Sie schreiben für die Mannschafts-Gruppe eine kurze Zusammenfassung.",
+  "taskDe": "Fassen Sie den Text zusammen.",
+  "leitpunkteDe": [
+   "Was regelt die 50+1-Regel?",
+   "Warum gibt es sie?",
+   "Welche Ausnahmen gibt es?",
+   "Sachlich, in eigenen Worten"
+  ],
+  "minWords": 90,
+  "targetWords": "90-140",
+  "register": "sachlich",
+  "criteria": [
+   {
+    "key": "inhalt",
+    "labelDe": "Inhalt",
+    "maxPoints": 5,
+    "descriptorDe": "Die wichtigsten Aussagen des Textes stehen drin, Nebensächliches fehlt, nichts ist erfunden."
+   },
+   {
+    "key": "eigene_worte",
+    "labelDe": "Eigene Worte",
+    "maxPoints": 5,
+    "descriptorDe": "Der Text ist in eigenen Worten geschrieben, nicht abgeschrieben; keine eigene Meinung."
+   },
+   {
+    "key": "aufbau",
+    "labelDe": "Aufbau",
+    "maxPoints": 5,
+    "descriptorDe": "Ein Einleitungssatz nennt Thema und Quelle; die Punkte folgen logisch aufeinander."
+   },
+   {
+    "key": "sprache",
+    "labelDe": "Sprache",
+    "maxPoints": 5,
+    "descriptorDe": "Sachlicher Stil, Präsens, indirekte Rede oder Konjunktiv I, wo Meinungen wiedergegeben werden."
+   }
+  ],
+  "label": "Aufgabe von Claude formuliert (KI). Ausgangstext und Vorbild sind echte Texte aus der Wikipedia, mit Quelle.",
+  "sourceTextDe": "Die 50+1-Regel wurde vom DFB am 24. Oktober 1998 eingeführt. Damit sollte für Lizenzvereine ein Rahmen geschaffen werden, ihre Profifußball-Mannschaften in Kapitalgesellschaften umwandeln zu können und gleichzeitig die Macht von Geldgebern zu begrenzen.\nDie Kontrolle über die Profimannschaften musste beim Verein bleiben. Zum Schutz des Wettbewerbs in den Profiabteilungen der deutschen Fußballligen legte der DFB in seiner Satzung im § 16c Abs. 3 fest, dass eine Kapitalgesellschaft nur eine Lizenz erhalten kann, wenn der „Mutterverein“ mindestens „50 Prozent zuzüglich (...) eines weiteren Stimmanteils in der Versammlung der Anteilseigner“ innehat. Bei einer Kommanditgesellschaft auf Aktien muss der Mutterverein oder eine von ihm zu 100 % beherrschte Tochter die Stellung des Komplementärs haben. Diese Regelung wurde wörtlich in die Satzung des Ligaverbandes (§ 8 Nr. 3 Abs. 2) übernommen.\nHintergrund dieser Regelung ist, dass verhindert werden soll, dass Großunternehmen oder andere Kapitalgeber die vollständige Kontrolle über die Profimannschaften von Vereinen übernehmen, wie dies vielfach in England in der Premier League und in der Football League praktiziert wird. So sollen die sportlichen Interessen der Vereine vor den wirtschaftlichen Interessen der Investoren gewahrt werden.\nAllerdings gibt es viele wettbewerbsrechtliche Bedenken gegen die Regelung in Deutschland, und auch in Deutschland lässt der Ligaverband in seiner Satzung Ausnahmen zu:\n„Über Ausnahmen vom Erfordernis einer mehrheitlichen Beteiligung des Muttervereins nur in Fällen, in denen ein anderer Rechtsträger seit mehr als 20 Jahren den Fußballsport des Muttervereins ununterbrochen und erheblich gefördert hat, entscheidet der Vorstand des Ligaverbandes. Dies setzt voraus, dass der betreffende Rechtsträger in Zukunft den Amateurfußballsport in bisherigem Ausmaß weiter fördert sowie die Anteile an der Kapitalgesellschaft nicht weiterveräußert bzw. nur an den Mutterverein kostenlos rückübereignet. Im Falle einer Weiterveräußerung entgegen dem satzungsrechtlichen Verbot bzw. der Weigerung zur kostenlosen Rückübereignung hat dies Lizenzentzug für die Kapitalgesellschaft zur Folge.“\nDiese Bestimmung war in ihrer ursprünglichen, etwas anders formulierten Form nur auf Bayer 04 Leverkusen anwendbar, weshalb sie auch als „Lex Leverkusen“ bezeichnet wurde. 2001 beantragte Volkswagen, eine derartige Ausnahme auch für den VfL Wolfsburg anwenden zu dürfen. Daraufhin wurde dieser Paragraf allgemeiner formuliert und Volkswagen die Anwendung gestattet. 2015 fand die Regel auch bei der TSG 1899 Hoffenheim Anwendung, wo Dietmar Hopp die Mehrheit in der Fußball-Spielbetriebs-GmbH übernahm. Der zunächst vorgeschriebene Stichtag des 1. Januar 1999 wurde Ende August 2011 auf Antrag des Hannover-96-Präsidenten Martin Kind gestrichen.\nAm 26. März 2015 beschloss die Mitgliederversammlung der DFL eine Beschränkung von Mehrfachbeteiligungen. Ein Investor darf sich maximal an drei Betreibergesellschaften beteiligen, davon bei zwei mit höchstens 10 Prozent. Die Beteiligungen der Volkswagen AG stehen unter Bestandsschutz.\nNachdem Hannover 96 und Martin Kind im August 2017 einen Antrag gestellt hatten, auch für sie diese Ausnahme geltend zu machen, schien es Anfang Februar 2018 so, als würde die DFL diesen Antrag ablehnen. Daraufhin gab Martin Kind am 5. Februar 2018 bekannt, den Antrag vorerst ruhen lassen zu wollen und somit zunächst nicht die Stimmenmehrheit im Verein zu übernehmen. Die DFL kündigte eine Grundsatzdiskussion über eine Satzungsänderung an, in der die 50+1-Regel komplett neu definiert werden sollte. Am 18. Juni 2018 lehnte die DFL den Antrag von Kind endgültig ab, da das Kriterium der „erheblichen Förderung“ nicht erfüllt sei.\nAuf der Mitgliederversammlung der DFL am 22. März 2018 in Frankfurt sollte zunächst lediglich der Verfahrensverlauf für diese Diskussion festgelegt werden. Für viele Medienvertreter überraschend nahm die Versammlung dort einen Antrag des FC St. Pauli für einen „Prozess zur Verbesserung der Rechtssicherheit sowie weitere Überlegungen hinsichtlich geänderter Rahmenbedingungen unter Beibehaltung der 50+1-Regel“ an. Für die Beibehaltung der Regel stimmten 18 der 34 stimmberechtigten Clubs. Vier Clubs votierten gegen den eingebrachten Antrag.\nSeit Ende November 2023 ist die TSG 1899 Hoffenheim wieder ein 50+1-„Regelklub“, nachdem Dietmar Hopp seine Stimmrechtsmehrheit freiwillig an den e. V. zurückgegeben hatte.",
+  "modelAnswer": "Die 50+1-Regel (manchmal auch 50+1-Regelung) ist eine Vorschrift in den Statuten der Deutschen Fußball Liga. Nach dieser Vorschrift ist es Kapitalanlegern nicht möglich, die Stimmenmehrheit bei Kapitalgesellschaften zu übernehmen, in die Fußballvereine ihre Profimannschaften ausgegliedert haben. Erlaubt ist hingegen, dass sich die Mehrheit des Kapitals im Eigentum privater Investoren befindet. So hält der Ballspielverein Borussia 09 e. V. Dortmund lediglich 5,53 Prozent der börsennotierten Borussia Dortmund GmbH & Co. KGaA, aber vollständig die zur Geschäftsführung berechtigte Komplementärin, die Borussia Dortmund Geschäftsführungs-GmbH. Fangruppen protestieren immer wieder gegen ein Aufweichen oder gar Kippen der 50+1-Regel und gegen die Kommerzialisierung im deutschen Profifußball.\nIn der österreichischen Bundesliga gilt eine ähnliche Regelung.",
+  "modelReal": true,
+  "modelSourceDe": "Wikipedia, Artikel „50+1-Regel“, Einleitung, Version 267983981. Autorinnen und Autoren der deutschsprachigen Wikipedia, CC BY-SA 4.0.",
+  "modelSourceUrl": "https://de.wikipedia.org/w/index.php?oldid=267983981",
+  "modelNoteDe": "Die Einleitung fasst den ganzen Artikel zusammen, nicht nur den Auszug oben. Sie zeigt, wie knapp und sachlich eine Zusammenfassung sein darf.",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de"
+ },
+ {
+  "id": "real_zf_tempolimit",
+  "format": "ZUSAMMENFASSUNG",
+  "topicDe": "Die Debatte um das Tempolimit",
+  "situationDe": "In Ihrer Abteilung wird über ein Tempolimit auf Autobahnen diskutiert. Ihre Teamleitung bittet Sie um eine neutrale Zusammenfassung der Debatte für das nächste Meeting.",
+  "taskDe": "Fassen Sie den Text neutral zusammen.",
+  "leitpunkteDe": [
+   "Worum geht es?",
+   "Welche Ziele nennen die Befürworter?",
+   "Was sagen die Kritiker?",
+   "Neutral, ohne eigene Meinung"
+  ],
+  "minWords": 100,
+  "targetWords": "100-150",
+  "register": "sachlich",
+  "criteria": [
+   {
+    "key": "inhalt",
+    "labelDe": "Inhalt",
+    "maxPoints": 5,
+    "descriptorDe": "Die wichtigsten Aussagen des Textes stehen drin, Nebensächliches fehlt, nichts ist erfunden."
+   },
+   {
+    "key": "eigene_worte",
+    "labelDe": "Eigene Worte",
+    "maxPoints": 5,
+    "descriptorDe": "Der Text ist in eigenen Worten geschrieben, nicht abgeschrieben; keine eigene Meinung."
+   },
+   {
+    "key": "aufbau",
+    "labelDe": "Aufbau",
+    "maxPoints": 5,
+    "descriptorDe": "Ein Einleitungssatz nennt Thema und Quelle; die Punkte folgen logisch aufeinander."
+   },
+   {
+    "key": "sprache",
+    "labelDe": "Sprache",
+    "maxPoints": 5,
+    "descriptorDe": "Sachlicher Stil, Präsens, indirekte Rede oder Konjunktiv I, wo Meinungen wiedergegeben werden."
+   }
+  ],
+  "label": "Aufgabe von Claude formuliert (KI). Ausgangstext und Vorbild sind echte Texte aus der Wikipedia, mit Quelle.",
+  "sourceTextDe": "Tempo 100–80–30 fordert in Deutschland ein Bündnis von VCD, ADFC, VSF, BUND, Greenpeace, Verkehrsunfall-Opferhilfe, Klimaschutz im Bundestag, GdP NRW und HannovAIR. Initiator ist die DUH.\nIm Bundestagswahlkampf 2021 forderten Die Grünen in ihrem Regierungsprogramm 2021 Tempo 130/120 km/h auf Autobahnen und in Ortschaften generell Tempo 30. Ein Tempolimit von 130 km/h auf Autobahnen forderte die SPD, während Die Linke ein Tempolimit von 130/120 km/h forderte.\nEin Tempolimit auf Autobahnen lehnten CDU/CSU, FDP und AfD ab.\nDie Evangelische Kirche in Deutschland hat im November 2022 in der Synode beschlossen, bei allen Pkw-Fahrten im kirchlichen Kontext ein Tempolimit von 100 km/h auf Autobahnen und 80 km/h auf Landstraßen einzuhalten, um Treibhausgas-Emissionen spürbar zu reduzieren.\nAudi-Vorstand Markus Duesmann erklärte im Oktober 2022, Tempolimits seien ein „hilfreiches Symbol“. Duesmann, der mit dieser Ansicht im diametralen Gegensatz zum Verband der Automobilindustrie stand, relativierte seine Äußerung im Mai 2023, indem er sagte, er sehe das Tempolimit lediglich als Option für den Fall einer Ölknappheit.\nIn einem am 26. Januar 2024 veröffentlichten Interview vertritt der frühere Leiter der Unfallforschung der Versicherer (UDV) Siegfried Brockmann die Auffassung, dass die Einführung eines Tempolimits von 140 km/h oder 150 km/h auf den Autobahnen zu prüfen sei. Zur Begründung führte er an, dies würde eine homogene Geschwindigkeit gewährleisten; zumal über 90 Prozent aller Verkehrsteilnehmer auf der Autobahn ohnehin nicht schneller als 140 km/h führen. Wenn auf allen Spuren im gleichen Geschwindigkeitsbereich gefahren würde, wären viele Gefahrsituationen durch plötzliche Ausweich- und Bremsmanöver vermieden. Wenn alle ungefähr gleich schnell fahren, erübrigten sich gefahrträchtige Überholmanöver. Damit würde der größte Risikofaktor auf Autobahnen ausgeschlossen.\nIm April 2024 sprach sich der damalige Verkehrsminister Wissing (FDP) erneut gegen ein Tempolimit mit dem Argument aus, „wenn sich zum Beispiel wegen eines Tempolimits auf der Autobahn der direkte Weg durch die Dörfer wieder lohn[e], werden die Anwohner mit Lärm belastet.“\n\nDie wichtigsten Ziele sind:\nReduktion der CO₂-Emissionen und von Schadstoffen (Klimaschutz)\nReduktion des Treibstoffverbrauches (Verringerung geopolitischer Abhängigkeit)\nVerbesserung des Verkehrsflusses\nReduktion der Unfälle und Unfallfolgen (soziale und wirtschaftliche Folgen)\nReduktion der Verkehrstoten („Vision Zero“)\nVerbesserung des Lebensgefühls („Lebenswerte Städte“)\nStärkung der Wirtschaft durch Wohlfahrtsgewinne\nMinderung des Straßenverkehrslärms\nEine Analyse des IfW aus dem Jahr 2025 ergab, dass unter Berücksichtigung der sicherheitspolitischen Lage gespartes Mineralöl die Ausgaben für Verteidigung derart entlastet, dass dies ein Tempolimit rechtfertigen würde. In der Zeit von 2020 bis 2025 hat sich der CO2-Preis von 25 Euro auf 55 Euro pro Tonne erhöht.\n\nlängere Fahrtzeiten mit davon verursachten Wohlfahrtsverlusten der Volkswirtschaft\nEingriff in das Freiheitsgefühl\ngeringere Mineralölsteuer-Einnahmen\nImage- und Absatzschaden für die deutsche Autoindustrie\n\nIn den meisten Umfragen fanden sich Mehrheiten für ein Tempolimit auf Autobahnen von 130 km/h. Hierbei waren generell ältere Befragte eher für ein Tempolimit als jüngere.\nEin Tempolimit von 100 km/h auf Autobahnen fand mehrheitlich keine Zustimmung. Auch lehnte eine Mehrheit ein flächendeckendes Tempolimit von 30 km/h innerorts ab.\nIm Jahr 2022 sprachen sich mit 52 % erstmals seit 1994 eine knappe Mehrheit der ADAC-Mitglieder für ein Tempolimit auf Autobahnen von 130 km/h aus, während 2021 eine Umfrage unter Autofahrern eine knappe Mehrheit (52 %) gegen ein Tempolimit von 130 km/h feststellte.\nIn einer vom ZDF durchgeführten Umfrage sprachen sich 50 Prozent der Teilnehmer für ein generelles Tempolimit aus, 25 Prozent befürworteten ein befristetes Tempolimit für drei Jahre, 24 Prozent lehnten ein Tempolimit ab.",
+  "modelAnswer": "Der Begriff Tempolimit bezeichnet eine Vorschrift zur Begrenzung der mit einem Kraftfahrzeug auf Straßen zu fahrenden höchsten Geschwindigkeit. Das Zustandekommen einer solchen Vorschrift stellt eine politische Willensentscheidung dar. Sie kann als Maßnahme zum Klimaschutz sowie zur Erhöhung der Verkehrssicherheit oder aus Lärmschutzgründen erwogen werden und ist wiederkehrend Gegenstand einer öffentlichen Debatte in Deutschland.\nTempolimits werden von zahlreichen Wissenschaftlern ebenso wie von vielen Vertretern von Umweltschutzorganisationen als ein kostengünstiges, einfach und schnell umsetzbares sowie nachweislich wirksames Mittel zur Erreichung von Klimaschutzzielen eingestuft. Hinzu kommen ökonomische Erwägungen. Kritiker verweisen auf die vergleichsweise geringe Reduktion von Treibhausgasen und die Einschränkung der individuellen Freiheit des einzelnen Autofahrers.\nIm Verkehrsrecht wird der Begriff „zulässige Höchstgeschwindigkeit“ verwendet, der im Vergleich zu „Tempolimit“ breiter in der Bedeutung angelegt und weniger spezifisch ist.",
+  "modelReal": true,
+  "modelSourceDe": "Wikipedia, Artikel „Tempolimit“, Einleitung, Version 271678634. Autorinnen und Autoren der deutschsprachigen Wikipedia, CC BY-SA 4.0.",
+  "modelSourceUrl": "https://de.wikipedia.org/w/index.php?oldid=271678634",
+  "modelNoteDe": "Die Einleitung fasst den ganzen Artikel zusammen, nicht nur den Auszug oben. Sie zeigt, wie knapp und sachlich eine Zusammenfassung sein darf.",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de"
+ },
+ {
+  "id": "real_zf_fachkraefte",
+  "format": "ZUSAMMENFASSUNG",
+  "topicDe": "Fachkräftemangel",
+  "situationDe": "Für den Newsletter des Betriebsrats sollen Sie einen langen Fachtext über den Fachkräftemangel kurz zusammenfassen.",
+  "taskDe": "Fassen Sie den Text zusammen.",
+  "leitpunkteDe": [
+   "Was bedeutet Fachkräftemangel?",
+   "Welche Folgen hat er?",
+   "Was wird dagegen getan?",
+   "Sachlich, in eigenen Worten"
+  ],
+  "minWords": 80,
+  "targetWords": "80-120",
+  "register": "sachlich",
+  "criteria": [
+   {
+    "key": "inhalt",
+    "labelDe": "Inhalt",
+    "maxPoints": 5,
+    "descriptorDe": "Die wichtigsten Aussagen des Textes stehen drin, Nebensächliches fehlt, nichts ist erfunden."
+   },
+   {
+    "key": "eigene_worte",
+    "labelDe": "Eigene Worte",
+    "maxPoints": 5,
+    "descriptorDe": "Der Text ist in eigenen Worten geschrieben, nicht abgeschrieben; keine eigene Meinung."
+   },
+   {
+    "key": "aufbau",
+    "labelDe": "Aufbau",
+    "maxPoints": 5,
+    "descriptorDe": "Ein Einleitungssatz nennt Thema und Quelle; die Punkte folgen logisch aufeinander."
+   },
+   {
+    "key": "sprache",
+    "labelDe": "Sprache",
+    "maxPoints": 5,
+    "descriptorDe": "Sachlicher Stil, Präsens, indirekte Rede oder Konjunktiv I, wo Meinungen wiedergegeben werden."
+   }
+  ],
+  "label": "Aufgabe von Claude formuliert (KI). Ausgangstext und Vorbild sind echte Texte aus der Wikipedia, mit Quelle.",
+  "sourceTextDe": "Ein Fachkräftemangel schwächt das mögliche Wachstum einer Branche oder der Gesamtwirtschaft. Insbesondere in Ländern der Dritten Welt, früher auch in den Staaten des Realsozialismus, stellt er auch ein Problem für die Entwicklung der Gesellschaft dar, weil wesentliche Funktionen der Gesellschaft nicht besetzt werden können. In diesen Ländern kann ein „Braindrain“, die Auswanderung qualifizierter Arbeitskräfte, zu einem Fachkräftemangel führen.\nJohann Welsch postulierte 2001 aufgrund von Statistiken, dass das Wachstum der (west-)europäischen New Economy durch den Fachkräftemangel an IT-Personal stärker behindert wurde als durch einen Mangel an Risikokapital.\nDer Verband Insolvenzverwalter und Sachwalter Deutschlands (VID) gab im August 2022 an, dass seine Mitglieder vermehrt von Unternehmen insbesondere aus der Hotellerie und Gastronomie berichten würden, die aufgrund von Arbeitskräftemangel in die Insolvenz geraten seien, auch wenn „die Zahlen nicht dramatisch ansteigen“. Generell habe sich der Arbeitsmarkt „in den letzten Jahren zu einem Arbeitnehmermarkt entwickelt.“ Man müsse sich, so der VID, „wahrscheinlich von Geschäftsmodellen verabschieden, die auf die freie Verfügbarkeit vieler preiswerter Arbeitskräfte setzen.“ Damit stellt der VID fest, dass auf dem deutschen Arbeitsmarkt zumindest in einigen Branchen nicht nur das Fehlen von Fachkräften zu Problemen führt.\n\nWird ein Fachkräftemangel befürchtet, werden gängigerweise Maßnahmen in den Bereichen Bildung, Vereinbarkeit von Beruf und Familie und Zuwanderung gefordert, um das heimische und das internationale Angebot an qualifizierten Fachkräften zu erhöhen. Angesichts der 2022 verstärkt einsetzenden Inflation ist gefordert worden, einerseits durch Quereinstieg und durch ein Herausholen aus dem Minijob-Status einheimische Arbeitskräfte zu gewinnen und andererseits durch vereinfachte Verfahren für die Anerkennung ausländischer Berufsqualifikationen und gezielte Nachqualifizierung ausländische Arbeitskräfte zu gewinnen.\nDer Koalitionsvertrag 2021–2025 sieht eine Gewinnung von Fachkräften „durch bessere Bildungschancen, gezielte Weiterbildung, die Erhöhung der Erwerbsbeteiligung sowie durch eine Modernisierung des Einwanderungsrechts“ vor.\n\nEs gibt die Forderung, verstärkt heimische Arbeitskräfte einzusetzen, und nicht auf einen nachhaltigen Wandel durch eine gesteuerte Zuwanderung zu hoffen. Vernachlässigt werden bei dieser Hoffnung regelmäßig die Kosten, die dadurch entstehen, dass es Jahre dauert, bis Fachkräfte, die die deutsche Sprache nicht oder nur mangelhaft beherrschen, in der Lage sind, alle Beteiligte zufriedenstellende Gespräche auf Deutsch zu führen. So forderte Alt-Bundeskanzler Helmut Schmidt die Wirtschaft 2010 auf, Fachkräfte auszubilden und heimische Quereinsteiger einzusetzen.",
+  "modelAnswer": "Als Fachkräftemangel bezeichnet man den Mangelzustand einer Volkswirtschaft, in dem eine bedeutende Anzahl von Arbeitsplätzen für Arbeitnehmer mit bestimmten Qualifikationen nicht besetzt werden kann, weil auf dem Arbeitsmarkt keine entsprechend qualifizierten Fachkräfte zur Verfügung stehen. Anzeichen für einen Fachkräftemangel können etwa überdurchschnittliche Steigerungen der Arbeitsentgelte eines Fachgebiets sein.",
+  "modelReal": true,
+  "modelSourceDe": "Wikipedia, Artikel „Fachkräftemangel“, Einleitung, Version 271184491. Autorinnen und Autoren der deutschsprachigen Wikipedia, CC BY-SA 4.0.",
+  "modelSourceUrl": "https://de.wikipedia.org/w/index.php?oldid=271184491",
+  "modelNoteDe": "Die Einleitung fasst den ganzen Artikel zusammen, nicht nur den Auszug oben. Sie zeigt, wie knapp und sachlich eine Zusammenfassung sein darf.",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de"
+ },
+ {
+  "id": "real_er_tempolimit",
+  "format": "EROERTERUNG",
+  "topicDe": "Tempolimit auf deutschen Autobahnen?",
+  "situationDe": "Ihre Werkszeitung fragt Beschäftigte der Autoindustrie nach ihrer Meinung: Sollte es auf deutschen Autobahnen ein allgemeines Tempolimit geben?",
+  "taskDe": "Schreiben Sie eine Erörterung für die Werkszeitung.",
+  "leitpunkteDe": [
+   "Führen Sie in das Thema ein",
+   "Argumente für ein Tempolimit, mit Beispiel",
+   "Argumente dagegen, mit Beispiel",
+   "Wägen Sie ab und begründen Sie Ihre eigene Position",
+   "Schließen Sie mit einem Fazit"
+  ],
+  "minWords": 200,
+  "targetWords": "200-280",
+  "register": "formell",
+  "criteria": [
+   {
+    "key": "argumente",
+    "labelDe": "Argumente",
+    "maxPoints": 5,
+    "descriptorDe": "Argumente dafür und dagegen, jeweils begründet und mit Beispiel."
+   },
+   {
+    "key": "position",
+    "labelDe": "Eigene Position",
+    "maxPoints": 5,
+    "descriptorDe": "Am Ende steht eine klare, abgewogene eigene Meinung."
+   },
+   {
+    "key": "aufbau",
+    "labelDe": "Aufbau",
+    "maxPoints": 5,
+    "descriptorDe": "Einleitung, Hauptteil, Schluss; Konnektoren verbinden die Gedanken."
+   },
+   {
+    "key": "sprache",
+    "labelDe": "Sprache",
+    "maxPoints": 5,
+    "descriptorDe": "Sachlich, präzise, abwechslungsreiche Satzstrukturen."
+   }
+  ],
+  "label": "Aufgabe von Claude formuliert (KI). Ausgangstext und Vorbild sind echte Texte aus der Wikipedia, mit Quelle.",
+  "sourceTextDe": null,
+  "modelAnswer": "Der Begriff Tempolimit bezeichnet eine Vorschrift zur Begrenzung der mit einem Kraftfahrzeug auf Straßen zu fahrenden höchsten Geschwindigkeit. Das Zustandekommen einer solchen Vorschrift stellt eine politische Willensentscheidung dar. Sie kann als Maßnahme zum Klimaschutz sowie zur Erhöhung der Verkehrssicherheit oder aus Lärmschutzgründen erwogen werden und ist wiederkehrend Gegenstand einer öffentlichen Debatte in Deutschland.\nTempolimits werden von zahlreichen Wissenschaftlern ebenso wie von vielen Vertretern von Umweltschutzorganisationen als ein kostengünstiges, einfach und schnell umsetzbares sowie nachweislich wirksames Mittel zur Erreichung von Klimaschutzzielen eingestuft. Hinzu kommen ökonomische Erwägungen. Kritiker verweisen auf die vergleichsweise geringe Reduktion von Treibhausgasen und die Einschränkung der individuellen Freiheit des einzelnen Autofahrers.\nIm Verkehrsrecht wird der Begriff „zulässige Höchstgeschwindigkeit“ verwendet, der im Vergleich zu „Tempolimit“ breiter in der Bedeutung angelegt und weniger spezifisch ist.\n\nDie wichtigsten Ziele sind:\nReduktion der CO₂-Emissionen und von Schadstoffen (Klimaschutz)\nReduktion des Treibstoffverbrauches (Verringerung geopolitischer Abhängigkeit)\nVerbesserung des Verkehrsflusses\nReduktion der Unfälle und Unfallfolgen (soziale und wirtschaftliche Folgen)\nReduktion der Verkehrstoten („Vision Zero“)\nVerbesserung des Lebensgefühls („Lebenswerte Städte“)\nStärkung der Wirtschaft durch Wohlfahrtsgewinne\nMinderung des Straßenverkehrslärms\nEine Analyse des IfW aus dem Jahr 2025 ergab, dass unter Berücksichtigung der sicherheitspolitischen Lage gespartes Mineralöl die Ausgaben für Verteidigung derart entlastet, dass dies ein Tempolimit rechtfertigen würde. In der Zeit von 2020 bis 2025 hat sich der CO2-Preis von 25 Euro auf 55 Euro pro Tonne erhöht.\n\nlängere Fahrtzeiten mit davon verursachten Wohlfahrtsverlusten der Volkswirtschaft\nEingriff in das Freiheitsgefühl\ngeringere Mineralölsteuer-Einnahmen\nImage- und Absatzschaden für die deutsche Autoindustrie",
+  "modelReal": true,
+  "modelSourceDe": "Wikipedia, Artikel „Tempolimit“, Abschnitte Einleitung, „Ziele“, „Gegenargumente“, Version 271678634. Autorinnen und Autoren der deutschsprachigen Wikipedia, CC BY-SA 4.0.",
+  "modelSourceUrl": "https://de.wikipedia.org/w/index.php?oldid=271678634",
+  "modelNoteDe": "Echter Sachtext mit Argumenten, kein Schulaufsatz: Einleitung, eigene Abwägung und Schluss musst du selbst schreiben.",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de"
+ },
+ {
+  "id": "real_er_50plus1",
+  "format": "EROERTERUNG",
+  "topicDe": "Investoren im Profifußball: Soll die 50+1-Regel fallen?",
+  "situationDe": "Ein Fußballmagazin sammelt Beiträge von Trainern aus dem Amateurfußball: Sollen Investoren die Mehrheit an Bundesligavereinen übernehmen dürfen?",
+  "taskDe": "Schreiben Sie eine Erörterung für das Magazin.",
+  "leitpunkteDe": [
+   "Führen Sie in das Thema ein",
+   "Was spricht für die Regel?",
+   "Was spricht gegen sie?",
+   "Ihre begründete eigene Position",
+   "Fazit"
+  ],
+  "minWords": 200,
+  "targetWords": "200-280",
+  "register": "formell",
+  "criteria": [
+   {
+    "key": "argumente",
+    "labelDe": "Argumente",
+    "maxPoints": 5,
+    "descriptorDe": "Argumente dafür und dagegen, jeweils begründet und mit Beispiel."
+   },
+   {
+    "key": "position",
+    "labelDe": "Eigene Position",
+    "maxPoints": 5,
+    "descriptorDe": "Am Ende steht eine klare, abgewogene eigene Meinung."
+   },
+   {
+    "key": "aufbau",
+    "labelDe": "Aufbau",
+    "maxPoints": 5,
+    "descriptorDe": "Einleitung, Hauptteil, Schluss; Konnektoren verbinden die Gedanken."
+   },
+   {
+    "key": "sprache",
+    "labelDe": "Sprache",
+    "maxPoints": 5,
+    "descriptorDe": "Sachlich, präzise, abwechslungsreiche Satzstrukturen."
+   }
+  ],
+  "label": "Aufgabe von Claude formuliert (KI). Ausgangstext und Vorbild sind echte Texte aus der Wikipedia, mit Quelle.",
+  "sourceTextDe": null,
+  "modelAnswer": "Kritisiert wird vielfach, dass die Regelung gegen EU-Recht verstoße. Ebenso bemängeln einige deutsche Vereinsmanager, dass die Bundesliga im internationalen Vergleich zu anderen Profiligen in finanziellen Rückstand gerate und sportlich auf internationaler Ebene nicht mithalten könne. Folglich gibt es seit dem Jahr 2007 einige Forderungen aus den Führungsabteilungen von Profifußballmannschaften in Deutschland, diese Regelung abzuschaffen, um das Interesse von weiteren Investoren zu wecken. Die Regelung wurde bisher beibehalten, steht aber weiter in der Diskussion.\nHannover 96 hat auf der Mitgliederversammlung des Ligaverbandes am 10. November 2009 einen Antrag zur Änderung der 50+1-Regel eingebracht, der dort aber mit großer Mehrheit abgelehnt wurde. Ebenso wurde ein Antrag vom damaligen Zweitligisten FSV Frankfurt abgelehnt, in dem die DFL damit beauftragt werden sollte, ein neues Modell zu erarbeiten, welches Investoren mehr Möglichkeiten bietet, aber dennoch eine vollständige Übernahme verhindern sollte. Danach reichte Hannover eine Klage beim Ständigen Schiedsgericht ein, das für Streitigkeiten zwischen den Vereinen/Kapitalgesellschaften einerseits sowie dem Ligaverband, der DFL und dem DFB andererseits eingerichtet ist. Die Entscheidung des Schiedsgerichts wurde am 30. August 2011 veröffentlicht. In dem Urteil weicht das Gericht die 50+1-Regel insofern auf, als für eine Ausnahme diesbezüglich die Einschränkung wegfällt, dass ein Investor den entsprechenden Verein nicht nur bereits mehr als 20 Jahre, sondern schon vor dem 1. Januar 1999 unterstützt haben muss.\nAndererseits wird die 50+1-Regel als „stumpfes Schwert“ kritisiert, weil durch die Möglichkeit, dass ein Unternehmen die Mehrheit des Kapitals stellen kann, eine „extreme wirtschaftliche Abhängigkeit“ entstehe. Als Beispiel dafür wurde die Betreibergesellschaft der TSG 1899 Hoffenheim genannt, deren Kapital zu 96 Prozent von Dietmar Hopp gestellt wurde, obwohl sein Stimmrecht auf 49 Prozent beschränkt war. Auch im Falle von RB Leipzig, wo (ähnlich wie beim FC Red Bull Salzburg) nur sieben Red Bull nahestehende Gründungsmitglieder ein Stimmrecht im Verein haben, fürchtete DFB-Vizepräsident Rainer Koch 2013, dass die 50+1-Regel „unterlaufen“ wird. Das Kartellamt hat 2023 dargelegt, dass RBL nicht gegen die 50+1 Regel verstoße, es sehe aber einen „Umgehungstatbestand“. Weiter erklärte der Präsident des Kartellamts, Andreas Mundt: „Natürlich muss man da auch die Frage stellen, ob das [hier: das sinnhafte Ausleben der 50+1-Regel] denn deckungsgleich ist mit dem, was in Leipzig durch eine findige Auslegung des Vereinsrechts praktiziert wird. Das sollte meines Erachtens jetzt mitdiskutiert werden.“\nDie Ausnahmeregelung für langjährige Förderer steht ebenfalls in der Kritik, weil sie „ungleichen Wettbewerb“ fördere. Auch das Bundeskartellamt monierte 2021 diese „Förder-Ausnahmen“, wobei RB Leipzig nicht einbezogen wurde. Die DFL sicherte 2023 zu, zukünftig keine Ausnahmen mehr zuzulassen.\nIm Juni 2017 kündigte Hasan Ismaik, jordanischer Investor beim TSV 1860 München, eine Klage gegen die 50+1-Regel an, setzte diese Ankündigung aber nicht um.\nErneut zur Diskussion steht die Regel nach Bewertung des Bundeskartellamtes im Juni 2024. Das Amt hat erklärt, dass der Mehrwert der 50+1-Regel im Hinblick auf die Stabilität des sportlichen Wettbewerbs nicht ersichtlich sei, insbesondere neben dem Lizenzierungsverfahren der DFL. Laut den Wettbewerbshütern ist es Aufgabe der Sportverbände, die Gleichbehandlung der Klubs sicherzustellen, auch ohne zusätzliche Regel. Die DFL hat angekündigt, dem Kartellamt erneut darzulegen, wie die Regel in der Praxis konsistent angewendet wird. Auch der DFB betont, dass eine sachgerechte Ausgestaltung der Regel im ständigen Bemühen des Verbandes liegt, unabhängig vom Bundeskartellamt.",
+  "modelReal": true,
+  "modelSourceDe": "Wikipedia, Artikel „50+1-Regel“, Abschnitt „Kritik“, Version 267983981. Autorinnen und Autoren der deutschsprachigen Wikipedia, CC BY-SA 4.0.",
+  "modelSourceUrl": "https://de.wikipedia.org/w/index.php?oldid=267983981",
+  "modelNoteDe": "Echter Sachtext mit Argumenten, kein Schulaufsatz: Einleitung, eigene Abwägung und Schluss musst du selbst schreiben.",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de"
+ },
+ {
+  "id": "real_er_4tagewoche",
+  "format": "EROERTERUNG",
+  "topicDe": "Die 4-Tage-Woche im eigenen Betrieb?",
+  "situationDe": "Ihr Unternehmen prüft die 4-Tage-Woche. Die Personalabteilung bittet um schriftliche Stellungnahmen aus den Teams.",
+  "taskDe": "Schreiben Sie eine Erörterung.",
+  "leitpunkteDe": [
+   "Führen Sie in das Thema ein",
+   "Argumente dafür, mit Beispiel",
+   "Argumente dagegen, mit Beispiel",
+   "Ihre begründete eigene Position",
+   "Fazit"
+  ],
+  "minWords": 200,
+  "targetWords": "200-280",
+  "register": "formell",
+  "criteria": [
+   {
+    "key": "argumente",
+    "labelDe": "Argumente",
+    "maxPoints": 5,
+    "descriptorDe": "Argumente dafür und dagegen, jeweils begründet und mit Beispiel."
+   },
+   {
+    "key": "position",
+    "labelDe": "Eigene Position",
+    "maxPoints": 5,
+    "descriptorDe": "Am Ende steht eine klare, abgewogene eigene Meinung."
+   },
+   {
+    "key": "aufbau",
+    "labelDe": "Aufbau",
+    "maxPoints": 5,
+    "descriptorDe": "Einleitung, Hauptteil, Schluss; Konnektoren verbinden die Gedanken."
+   },
+   {
+    "key": "sprache",
+    "labelDe": "Sprache",
+    "maxPoints": 5,
+    "descriptorDe": "Sachlich, präzise, abwechslungsreiche Satzstrukturen."
+   }
+  ],
+  "label": "Aufgabe von Claude formuliert (KI). Ausgangstext und Vorbild sind echte Texte aus der Wikipedia, mit Quelle.",
+  "sourceTextDe": null,
+  "modelAnswer": "Befürworter der 4-Tage-Woche argumentieren, dass Mitarbeiter durch die damit einhergehenden längeren Erholungspausen in Form von längeren Wochenenden motivierter und konzentrierter seien. Somit seien sie auch in der Lage, produktiver zu arbeiten. Einige argumentieren in diesem Zusammenhang außerdem, dass es grundsätzlich ein Trugschluss sei, dass mehr Arbeitszeit tendenziell zu mehr Produktivität führe (siehe Parkinsonsches Gesetz).\nAls Vorteil wird ebenfalls erachtet, dass Beschäftigte mehr Zeit für andere alltägliche Angelegenheiten hätten, wenn sie nur noch vier Tage in der Woche einer festen Erwerbsarbeit nachgehen müssten. Eine 5-Tage-Woche sei für viele Menschen nicht vereinbar mit den Anforderungen des modernen Alltags. 2020 schlug die neuseeländische Premierministerin Jacinda Ardern die Einführung einer 4-Tage-Woche vor, um die Work-Life-Balance der Beschäftigten und den inländischen Tourismus nach der COVID-19-Pandemie zu fördern.\n\nDie 4-Tage-Woche wird von einigen als Mittel betrachtet, um bestimmte Arbeitsplätze attraktiver zu gestalten und so dem Fachkräftemangel vorzubeugen.\n\nIm Allgemeinen wird oftmals eine Verkürzung der Erwerbsarbeitszeit als mögliche Klimaschutz-Maßnahme ins Spiel gebracht. Eine 4-Tage-Woche könnte das Potenzial haben, CO2-Emissionen merklich zu reduzieren, denn sie würde wahrscheinlich zu einer Verringerung des Berufsverkehrs führen. Außerdem wird darauf hingewiesen, dass im Sinne einer Suffizienz-Strategie der Verzicht auf einen Lohnausgleich bei Maßnahmen zur Arbeitszeitverkürzung ebenfalls zum Klimaschutz beitragen könnte. Die Beschäftigten würden dann Geld, das in wohlhabenden Gesellschaften oft für nicht lebensnotwendige Konsumgüter ausgegeben wird, gegen mehr Freizeit tauschen. So könnte klimaschädlicher Konsum verringert werden.",
+  "modelReal": true,
+  "modelSourceDe": "Wikipedia, Artikel „4-Tage-Woche“, Abschnitte „Höhere Produktivität und bessere Work-Life-Balance“, „Mittel gegen den Fachkräftemangel“, „Klimaschutz“, Version 271179788. Autorinnen und Autoren der deutschsprachigen Wikipedia, CC BY-SA 4.0.",
+  "modelSourceUrl": "https://de.wikipedia.org/w/index.php?oldid=271179788",
+  "modelNoteDe": "Der echte Text sammelt nur die Argumente der Befürworter. Die Gegenseite musst du selbst finden.",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de"
+ },
+ {
+  "id": "real_er_fachkraefte",
+  "format": "EROERTERUNG",
+  "topicDe": "Gibt es wirklich einen Fachkräftemangel?",
+  "situationDe": "In einer Diskussionsrunde Ihrer Gewerkschaft wird gefragt, ob der Fachkräftemangel real ist oder übertrieben wird. Sie sollen vorab einen schriftlichen Beitrag verfassen.",
+  "taskDe": "Schreiben Sie eine Erörterung.",
+  "leitpunkteDe": [
+   "Führen Sie in das Thema ein",
+   "Was spricht dafür, dass der Mangel real ist?",
+   "Was spricht dafür, dass er übertrieben wird?",
+   "Ihre begründete Position",
+   "Fazit"
+  ],
+  "minWords": 200,
+  "targetWords": "200-280",
+  "register": "formell",
+  "criteria": [
+   {
+    "key": "argumente",
+    "labelDe": "Argumente",
+    "maxPoints": 5,
+    "descriptorDe": "Argumente dafür und dagegen, jeweils begründet und mit Beispiel."
+   },
+   {
+    "key": "position",
+    "labelDe": "Eigene Position",
+    "maxPoints": 5,
+    "descriptorDe": "Am Ende steht eine klare, abgewogene eigene Meinung."
+   },
+   {
+    "key": "aufbau",
+    "labelDe": "Aufbau",
+    "maxPoints": 5,
+    "descriptorDe": "Einleitung, Hauptteil, Schluss; Konnektoren verbinden die Gedanken."
+   },
+   {
+    "key": "sprache",
+    "labelDe": "Sprache",
+    "maxPoints": 5,
+    "descriptorDe": "Sachlich, präzise, abwechslungsreiche Satzstrukturen."
+   }
+  ],
+  "label": "Aufgabe von Claude formuliert (KI). Ausgangstext und Vorbild sind echte Texte aus der Wikipedia, mit Quelle.",
+  "sourceTextDe": null,
+  "modelAnswer": "Empirisch belegt ist der Trend, dass in Deutschland über Jahrzehnte hinweg mehr Arbeitskräfte in den Ruhestand treten werden, als Abgänger von deutschen Schulen in das Berufsleben eintreten werden. Belegt ist ferner, dass die Arbeitslosenquote umso niedriger ist, je besser die Schul- und Berufsbildung einer Gruppe von Erwerbspersonen sind, dass also selbst eine Zunahme der Zahl gering qualifizierter Arbeitsloser nicht notwendigerweise zu einer Entspannung des Arbeitsmarkts für Fachkräfte führt.\nEinige Autoren sagen voraus, dass es in Deutschland in naher Zukunft sogar wieder einen allgemeinen Mangel an Arbeitskräften geben könnte, dessen Intensität bei Arbeitskräften mit hohen Qualifikationen besonders hoch wäre.\nDas Institut für Arbeitsmarkt- und Berufsforschung (IAB) rechnete 2021 für Deutschland aus, dass die Gesamtmenge der potenziell zur Verfügung stehenden Erwerbspersonen in Deutschland von 47,4 Millionen Personen (2020) bis 2035 voraussichtlich um 7,2 Millionen, bis 2060 noch einmal um 8,9 Millionen Arbeitskräfte sinken werde. Ein gleich groß bleibendes Erwerbspersonenpotenzial lasse sich bis 2035 nur erreichen, wenn die Netto-Zuwanderung 400.000 Personen pro Jahr betrage, d. h. wenn 400.000 Personen mehr nach Deutschland zuwanderten als von dort abwanderten.\nDer Vorstand Regionen der Bundesagentur für Arbeit Daniel Terzenbach betonte Ende 2021, dass dem Arbeitsmarkt in den kommenden Jahren hoch qualifizierte deutsche und ausländische Fachkräfte durch Renteneintritte der geburtenstarken Jahrgänge der Babyboomer sowie durch Fortzüge verlorengehen würden, zumal mit Rückholaktionen osteuropäischer Länder für ihre Fachkräfte zu rechnen sei. Angesichts der weltweiten Konkurrenz um Fachkräfte und des demografischen Wandels seien eine gezielte Einwanderungspolitik und eine „echte Willkommenskultur“ erforderlich, nicht nur eine „Akzeptanzkultur“.\nThomas Straubhaar sprach sich 2016 gegen die Annahme aus, dass es nach den 2020er Jahren wieder einen allgemeinen Arbeitskräftemangel geben werde. Die Arbeitsmarktlage müsse auch langfristig nach Branchen und Regionen differenziert werden. Aufgrund der Digitalisierung weiter Bereiche der Wirtschaft werde es eine Zunahme der Arbeitsproduktivität geben, deren Ausmaß nicht verlässlich abgeschätzt werden könne. „Wenn zwischen 2016 und 2060 pro Jahr eine Effizienzsteigerung von etwa einem Dreiviertelprozent erreicht wird, werden 2060 genau die 34 Millionen Erwerbspersonen gebraucht werden, die bei einer erwarteten Nettozuwanderung von jährlich 100.000 Personen in Deutschland verfügbar sein werden. Sollte die jährliche Nettozuwanderung sogar 200.000 Personen betragen, genügt bereits eine arbeitssparende Effizienzsteigerung von einem halben Prozent, damit sich die Effekte von Demografie und Digitalisierung gerade die Waage halten“, meint Straubhaar. Im Hinblick auf die Zuwanderung müsste ergänzt werden, dass sich unter den Zuwandernden und deren Abkömmlingen eine hinreichend große Zahl von Menschen mit nachgefragten Qualifikationen befinden muss, damit Straubhaars Rechnung aufgehen kann.\n2019 kamen die Berechnungen einer Studie der Boston Consulting Group zu dem Ergebnis, dass in Deutschland bis 2025 ein Wegfall von bis zu 300.000 Arbeitsplätzen durch Robotik „drohe“, was aber laut dem BCG-Geschäftsführer Daniel Küpper angesichts „des weiter zunehmenden Fachkräftemangels“, von vielen der zum Zwecke der Studie befragten Unternehmen, „als Entlastung wahrgenommen“ werde.",
+  "modelReal": true,
+  "modelSourceDe": "Wikipedia, Artikel „Fachkräftemangel“, Abschnitt „Diskussionen von Ökonomen, Sozialwissenschaftlern und Politikern in Deutschland“, Version 271184491. Autorinnen und Autoren der deutschsprachigen Wikipedia, CC BY-SA 4.0.",
+  "modelSourceUrl": "https://de.wikipedia.org/w/index.php?oldid=271184491",
+  "modelNoteDe": "Echter Sachtext mit Argumenten, kein Schulaufsatz: Einleitung, eigene Abwägung und Schluss musst du selbst schreiben.",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.de"
+ }
+]

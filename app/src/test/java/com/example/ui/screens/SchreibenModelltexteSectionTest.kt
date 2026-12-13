@@ -43,6 +43,7 @@ class SchreibenModelltexteSectionTest {
     @Test fun formatMappingIsHonest() {
         assertEquals("leserbrief", schreibenGenreForFormat("LESERBRIEF"))
         assertEquals("eroerterung", schreibenGenreForFormat("FORUMSBEITRAG"))
+        assertEquals("eroerterung", schreibenGenreForFormat("EROERTERUNG"))
         assertNull(schreibenGenreForFormat("UEBUNG_BRIEF_FREI"))
         assertNull(schreibenGenreForFormat(null))
     }

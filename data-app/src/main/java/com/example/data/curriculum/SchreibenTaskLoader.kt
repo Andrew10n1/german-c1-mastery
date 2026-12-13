@@ -28,13 +28,23 @@ data class SchreibenTask(
     /** Optional start sentence (v2 files), written by Instinct, not a quote. */
     val inputDe: String? = null,
     /** Optional Musterantwort (written by Instinct, not human-reviewed); null or blank in the file means none. */
-    val modelAnswer: String? = null
+    val modelAnswer: String? = null,
+    /** 12 Dec 2026, real-source tasks: the text to summarise (Zusammenfassung), verbatim from the source. */
+    val sourceTextDe: String? = null,
+    /** True when [modelAnswer] is a real text by human authors (with [modelSourceDe]), not a model-made Musterantwort. */
+    val modelReal: Boolean = false,
+    val modelSourceDe: String? = null,
+    val modelSourceUrl: String? = null,
+    /** What the real model text is and is not (e.g. "Echter Sachtext, kein Schulaufsatz"). */
+    val modelNoteDe: String? = null,
 ) {
     val formatDe: String
         get() = when (format) {
             "FORUMSBEITRAG" -> "Forumsbeitrag"
             "LESERBRIEF" -> "Leserbrief"
             "FORMELLER_BRIEF" -> "Formeller Brief"
+            "EROERTERUNG" -> "Erörterung"
+            "ZUSAMMENFASSUNG" -> "Zusammenfassung"
             "UEBUNG_BRIEF_FREI" -> "Brief, freie Übung"
             else -> format
         }
@@ -46,12 +56,21 @@ object SchreibenTaskLoader {
     const val MODEL_LABEL_DE = "Musterantwort, KI-entworfen (modellgeschätzt), nicht von Menschen geprüft."
     const val LABEL_DE = "KI-entworfen (modellgeschätzt), nicht von Menschen geprüft."
     const val REDEMITTEL_FILE = "c1_schreiben_redemittel.json"
+    /** 12 Dec 2026: Erörterung and Zusammenfassung with real source and model texts (scripts/build_schreiben_real_tasks.py). */
+    const val REAL_FILE = "c1_schreiben_tasks_real.json"
+    const val REAL_LABEL_DE = "Aufgabe von Claude formuliert (KI). Ausgangstext und Vorbild sind echte Texte mit Quelle."
+    const val REAL_MODEL_LABEL_DE = "Echter Text von Menschen geschrieben, kein KI-Text."
 
     fun load(context: Context?): List<SchreibenTask> {
         if (context == null) return emptyList()
         val raw = runCatching { context.assets.open(FILE).bufferedReader().use { it.readText() } }
-            .onFailure { Log.w(TAG, "$FILE unreadable: ${it.message}") }.getOrNull() ?: return emptyList()
-        return runCatching { parse(JSONArray(raw)) }.getOrDefault(emptyList())
+            .onFailure { Log.w(TAG, "$FILE unreadable: ${it.message}") }.getOrNull()
+        val instinct = raw?.let { runCatching { parse(JSONArray(it)) }.getOrDefault(emptyList()) } ?: emptyList()
+        val realRaw = runCatching { context.assets.open(REAL_FILE).bufferedReader().use { it.readText() } }
+            .onFailure { Log.w(TAG, "$REAL_FILE unreadable: ${it.message}") }.getOrNull()
+        val real = realRaw?.let { runCatching { parse(JSONArray(it)) }.getOrDefault(emptyList()) } ?: emptyList()
+        val ids = instinct.map { it.id }.toSet()
+        return instinct + real.filter { it.id !in ids }
     }
 
     fun parse(arr: JSONArray): List<SchreibenTask> {
@@ -71,11 +90,20 @@ object SchreibenTaskLoader {
                 val label = o.getString("label")
                 require(label.isNotBlank()) { "label missing" }
                 if (!seen.add(id)) return@runCatching null
+                fun opt(key: String): String? = if (o.isNull(key)) null else o.optString(key).ifBlank { null }
+                // A real model text must name its source; without one it is treated like any other Musterantwort.
+                val real = o.optBoolean("modelReal", false) && opt("modelSourceDe") != null
                 SchreibenTask(
                     id, o.getString("format"), o.getString("topicDe"), o.getString("situationDe"), o.getString("taskDe"),
-                    points, o.optInt("minWords", 150), o.optString("targetWords"), o.optString("register"), criteria, LABEL_DE,
-                    if (o.isNull("inputDe")) null else o.optString("inputDe").ifBlank { null },
-                    if (o.isNull("modelAnswer")) null else o.optString("modelAnswer").ifBlank { null }
+                    points, o.optInt("minWords", 150), o.optString("targetWords"), o.optString("register"), criteria,
+                    if (real) REAL_LABEL_DE else LABEL_DE,
+                    opt("inputDe"),
+                    opt("modelAnswer"),
+                    sourceTextDe = opt("sourceTextDe"),
+                    modelReal = real,
+                    modelSourceDe = if (real) opt("modelSourceDe") else null,
+                    modelSourceUrl = if (real) opt("modelSourceUrl") else null,
+                    modelNoteDe = if (real) opt("modelNoteDe") else null,
                 )
             }.onFailure { Log.w(TAG, "Skipping task ${o.optString("id", "?")}: ${it.message}") }.getOrNull()
         }

@@ -170,6 +170,9 @@ fun SchreibenAufgabenScreen(
                         listOf(
                             Triple("FORUMSBEITRAG", "Forumsbeitrag", Icons.Rounded.Forum),
                             Triple("LESERBRIEF", "Leserbrief", Icons.Rounded.Email),
+                            // 12 Dec 2026: real source and model texts (Wikipedia, with revision and licence).
+                            Triple("EROERTERUNG", "Erörterung", Icons.Rounded.Forum),
+                            Triple("ZUSAMMENFASSUNG", "Zusammenfassung", Icons.Rounded.Edit),
                             Triple("UEBUNG_BRIEF_FREI", "Freier Brief", Icons.Rounded.Edit),
                             Triple("", "Zufällig", Icons.Rounded.CheckCircle)
                         ).forEach { (k, label, icon) ->
@@ -202,6 +205,16 @@ fun SchreibenAufgabenScreen(
                         Text(task.topicDe, style = daylightSerif(34.sp).copy(fontWeight = FontWeight.Normal, lineHeight = 38.sp), color = Color.White)
                         Spacer(Modifier.height(14.dp))
                         Text(task.situationDe, style = body.copy(fontSize = 15.sp, lineHeight = 22.sp), color = Color.White.copy(alpha = 0.85f), modifier = Modifier.testTag("schreiben_situation"))
+                        task.sourceTextDe?.let { src ->
+                            Spacer(Modifier.height(14.dp))
+                            Fold("Ausgangstext lesen (echter Text)", "schreiben_source") {
+                                Text(src, style = body.copy(fontSize = 15.sp, lineHeight = 23.sp), color = Color.White.copy(alpha = 0.9f), modifier = Modifier.testTag("schreiben_source_text"))
+                                task.modelSourceDe?.let {
+                                    Spacer(Modifier.height(8.dp))
+                                    Text("Quelle: ${it.replace("Einleitung", "Auszug")}", style = body.copy(fontSize = 12.sp, lineHeight = 17.sp), color = PaletteB.TextSecondary)
+                                }
+                            }
+                        }
                         task.inputDe?.let {
                             Spacer(Modifier.height(12.dp))
                             Text("Beginne so: $it", style = body.copy(fontSize = 17.sp), color = ac.glow, modifier = Modifier.testTag("schreiben_input_sentence"))
@@ -279,7 +292,7 @@ fun SchreibenAufgabenScreen(
                 )
                 if (task.modelAnswer != null) {
                     Spacer(Modifier.height(10.dp))
-                    ImmersiveButton("Musterantwort", { sheetKind = "model" }, "schreiben_fold_model", primary = false, accent = ac)
+                    ImmersiveButton(if (task.modelReal) "Echtes Vorbild" else "Musterantwort", { sheetKind = "model" }, "schreiben_fold_model", primary = false, accent = ac)
                 }
                 if (pool.size > 1) {
                     Spacer(Modifier.height(10.dp))
@@ -302,11 +315,14 @@ fun SchreibenAufgabenScreen(
             ImmersiveSheet(sheetKind == "task", "Aufgabe", { sheetKind = "" }, "schreiben_sheet_task") {
                 SheetLine(task.taskDe, "schreiben_task_text")
                 task.leitpunkteDe.forEachIndexed { i, p -> SheetLine("${i + 1}. $p", "schreiben_task_point_$i") }
+                task.sourceTextDe?.let { SheetLine("Ausgangstext:\n$it", "schreiben_task_source") }
             }
             task.modelAnswer?.let { model ->
-                ImmersiveSheet(sheetKind == "model", "Musterantwort", { sheetKind = "" }, "schreiben_sheet_model") {
-                    SheetLine(SchreibenTaskLoader.MODEL_LABEL_DE, "schreiben_model_label")
+                ImmersiveSheet(sheetKind == "model", if (task.modelReal) "Echtes Vorbild" else "Musterantwort", { sheetKind = "" }, "schreiben_sheet_model") {
+                    SheetLine(if (task.modelReal) SchreibenTaskLoader.REAL_MODEL_LABEL_DE else SchreibenTaskLoader.MODEL_LABEL_DE, "schreiben_model_label")
+                    task.modelNoteDe?.let { SheetLine(it, "schreiben_model_note") }
                     SheetLine(model, "schreiben_model_text")
+                    task.modelSourceDe?.let { src -> SheetLine("Quelle: $src ${task.modelSourceUrl.orEmpty()}".trim(), "schreiben_model_source") }
                 }
             }
             ImmersiveSheet(sheetKind == "crit", "Kriterien", { sheetKind = "" }, "schreiben_sheet_criteria") {

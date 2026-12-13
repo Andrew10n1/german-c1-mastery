@@ -51,4 +51,28 @@ class SchreibenTaskLoaderTest {
             assertEquals(it.id, 4, it.criteria.size)
         }
     }
+
+    @Test fun realSourceAssetCarriesSourcedModelTextsAndTheTaskLabel() {
+        val dir = listOf("src/main/assets", "app/src/main/assets").map { File(it) }.first { it.isDirectory }
+        val r = SchreibenTaskLoader.parse(JSONArray(File(dir, SchreibenTaskLoader.REAL_FILE).readText()))
+        assertTrue(r.size >= 8)
+        assertEquals(setOf("Erörterung", "Zusammenfassung"), r.map { it.formatDe }.toSet())
+        r.forEach {
+            assertTrue(it.id, it.modelReal)
+            assertTrue(it.id, it.modelSourceDe!!.contains("CC BY-SA"))
+            assertTrue(it.id, it.modelSourceUrl!!.startsWith("https://de.wikipedia.org/w/index.php?oldid="))
+            assertEquals(it.id, SchreibenTaskLoader.REAL_LABEL_DE, it.labelDe)
+            assertTrue(it.id, (it.modelAnswer ?: "").length > 300)
+            // Wiki markup never reaches the learner.
+            listOf("[[", "]]", "{{", "}}", "<ref", "px|", "Datei:").forEach { m -> assertTrue("${it.id} $m", !(it.modelAnswer!! + (it.sourceTextDe ?: "")).contains(m)) }
+            if (it.format == "ZUSAMMENFASSUNG") assertTrue(it.id, (it.sourceTextDe ?: "").length > 1_500)
+        }
+    }
+
+    @Test fun modelRealWithoutSourceIsNotTreatedAsReal() {
+        val fake = item("f").replace("\"label\"", "\"modelAnswer\":\"Text\",\"modelReal\":true,\"label\"")
+        val t = SchreibenTaskLoader.parse(JSONArray("[$fake]")).single()
+        assertEquals(false, t.modelReal)
+        assertEquals(SchreibenTaskLoader.LABEL_DE, t.labelDe)
+    }
 }

@@ -27,7 +27,7 @@ import com.example.ui.ds.PaletteB
  */
 internal fun schreibenGenreForFormat(format: String?): String? = when (format) {
     "LESERBRIEF" -> "leserbrief"
-    "FORUMSBEITRAG" -> "eroerterung"
+    "FORUMSBEITRAG", "EROERTERUNG" -> "eroerterung"
     else -> null
 }
 
