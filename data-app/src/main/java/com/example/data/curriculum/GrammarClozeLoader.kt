@@ -57,7 +57,9 @@ object GrammarClozeLoader {
         // 9 Dec 2026: colloquial German (Wiktionary CC BY-SA 4.0, Tatoeba CC BY 2.0 FR); built by scripts/build_colloquial_batches.py
         "c1_cloze_umgangssprache_010_wiktionary.json", "c1_cloze_umgangssprache_011_tatoeba.json",
         // 12 Dec 2026: Schwäbisch verstehen (Wiktionary dialect tables, CC BY-SA 4.0); scripts/build_schwaebisch_bank.py
-        "c1_schwaebisch_010_wiktionary.json"
+        "c1_schwaebisch_010_wiktionary.json",
+        // 12 Dec 2026: Alltagsdeutsch packs (work, football, Stuttgart; Wiktionary CC BY-SA 4.0); scripts/build_alltag_packs.py
+        "c1_cloze_alltag_015_wiktionary.json"
     )
 
     /** Topic of the Swabian items: they pair a dialect word with its standard word, so the feedback says that. */
