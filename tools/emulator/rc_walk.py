@@ -141,7 +141,7 @@ def walk_tabs(prefix):
 # 7 Dec 2026 (UX audit slice A5): 'Wiederholung' and 'Vokabelkarten' opened the same route, so Studio now has
 # ONE tile 'Vokabelkarten' (detail: "N Karten fällig · M gesammelt") and the new tile 'Nachsprechen'
 # (opens the real-voice shadowing round). 'Aussprache' now reads "Wörter anhören, IPA lesen".
-TILES = ['Fortschritt', 'Aussprache', 'Nachsprechen', 'Hörbuch', 'Originaltexte', 'Schreibaufgaben', 'Lehrwerk', 'Vokabelkarten', 'Podcasts']
+TILES = ['Fortschritt', 'Aussprache', 'Nachsprechen', 'Alltagsdeutsch', 'Hörbuch', 'Originaltexte', 'Schreibaufgaben', 'Lehrwerk', 'Vokabelkarten', 'Podcasts']
 def open_studio():
     xml = dump('tmp_dock')
     return tap(xml, ['Studio'], exact=True, ymin=1800)
@@ -161,6 +161,8 @@ TILE_NEEDLES = {
     'Fortschritt': ['Fortschritt'],
     'Aussprache': ['Aussprache'],
     'Nachsprechen': ['Nachsprechen'],
+    # 12 Dec 2026: everyday spoken German core (Studio > Hören & Sprechen).
+    'Alltagsdeutsch': ['Alltagsdeutsch'],
     'Lehrwerk': ['Lehrwerk'],
     'Vokabelkarten': ['Vokabelkarten'],
     'Hörbuch': ['Echte Stimmen, echter Text'],
@@ -468,6 +470,21 @@ def walk_exams(prefix):
             L('nachsprechen labels: ' + ' | '.join(l[:40] for l in labels(xml_n))[:600])
             if not any(('Vorbild anhören' in l) or ('Noch keine Sätze' in l) or ('Wird geladen' in l) for l in labels(xml_n)):
                 notes.append('%s: Nachsprechen screen shows neither a sentence nor the empty/loading state' % prefix)
+        if tile == 'Alltagsdeutsch':
+            # One dump only (walk time budget): the drill must open on a real pack entry or its loading state.
+            xml_a = dump('%s_alltag' % prefix)
+            if not any(('Einfach gesagt' in l) or ('Wird geladen' in l) for l in labels(xml_a)):
+                fails.append('%s alltag: drill shows neither a pack entry nor the loading state' % prefix)
+            # 13 Dec 2026: Lebenstage opens from the Alltagsdeutsch link (first pass only, walk time budget).
+            if prefix == 'rc_a':
+                if tap(xml_a, ['Ganzen Tag erleben'], exact=False, ymin=300):
+                    time.sleep(4)
+                    xml_l = dump('%s_lebenstage' % prefix)
+                    if not any(('Schichttag' in l) or ('Werk. Platz.' in l) or ('Wird geladen' in l) for l in labels(xml_l)):
+                        fails.append('%s lebenstage: day list shows neither a day nor the loading state' % prefix)
+                    check('%s lebenstage' % prefix)
+                else:
+                    notes.append('%s: Alltagsdeutsch link to Lebenstage not found' % prefix)
         if tile == 'Hörbuch':
             walk_hoerbuch(prefix)
         if tile == 'Originaltexte':

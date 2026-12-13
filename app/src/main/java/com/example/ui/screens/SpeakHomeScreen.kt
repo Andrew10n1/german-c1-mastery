@@ -135,6 +135,8 @@ fun SpeakHomeScreen(
     // MainActivity; the default is a no-op so existing call sites and
     // tests compile until that one line lands.
     onOpenBundestag: (() -> Unit)? = null,
+    // 13 Dec 2026: Lebenstage, story-style days from the learner's own week (shift, training, match day, Stuttgart).
+    onOpenLebenstage: (() -> Unit)? = null,
     onBack: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
@@ -390,6 +392,17 @@ fun SpeakHomeScreen(
         SpeakModesHeader()
 
         var tileIndex = 0
+        if (onOpenLebenstage != null) {
+            SpeakModeTile(
+                icon = com.example.ui.icons.AppIcon.CONVERSATION,
+                title = "Lebenstage",
+                subtitle = "Schicht, Training, Spieltag, Stuttgart: hören und antworten",
+                badge = "Szenen KI-geschrieben · Wendungen echt",
+                tag = "speak_lebenstage_btn",
+                index = tileIndex++,
+                onClick = { onOpenLebenstage() }
+            )
+        }
         if (onOpenBundestag != null) {
             SpeakModeTile(
                 icon = com.example.ui.icons.AppIcon.COMMANDER,

@@ -146,6 +146,11 @@ internal fun studioGroups(dueReviews: Int, savedWords: Int, examEnabled: Boolean
                     "studio_start_speaking", "Sprechen", "Frei sprechen und Szenarien", Icons.Rounded.Forum,
                     photo = com.example.R.drawable.photo_speak_munich, photoFocusY = 0.55f, skill = SbeSkill.SPRECHEN
                 ),
+                // 12 Dec 2026: the everyday spoken German core (work, football, Stuttgart).
+                StudioTileSpec(
+                    "studio_tool_alltag", "Alltagsdeutsch", "Werk, Platz, Stuttgart: natürlich reden", Icons.Rounded.Forum,
+                    skill = SbeSkill.SPRECHEN
+                ),
                 StudioTileSpec(
                     "studio_tool_nachsprechen", "Nachsprechen", "Echte Stimme, dein Satz", Icons.Rounded.Mic,
                     skill = SbeSkill.SPRECHEN
@@ -210,6 +215,7 @@ fun StudioScreen(
     onOpenFortschritt: () -> Unit = {},
     onOpenAussprache: () -> Unit = {},
     onOpenNachsprechen: () -> Unit = {},
+    onOpenAlltagsdeutsch: () -> Unit = {},
     onOpenSchreiben: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
@@ -228,6 +234,7 @@ fun StudioScreen(
             "studio_tool_curriculum" -> onOpenCurriculum()
             "studio_tool_aussprache" -> onOpenAussprache()
             "studio_tool_nachsprechen" -> onOpenNachsprechen()
+            "studio_tool_alltag" -> onOpenAlltagsdeutsch()
             "studio_tool_schreiben" -> onOpenSchreiben()
             else -> onOpenFortschritt()
         }
