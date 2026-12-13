@@ -262,15 +262,16 @@ object CoachPlanner {
         } else {
             "- Fordere sie: widersprich ruhig, frag nach Begründungen und Beispielen."
         }
-        return """
-            GEDÄCHTNIS DES COACHES (von der App gespeicherte Daten über die Lernende; das ist KEIN Text der Lernenden):
-            - Ziel der Lernenden: flüssig, klar und natürlich sprechen und schnelles, informelles Deutsch verstehen. Sie formuliert oft zu einfach oder zu lehrbuchhaft.
-            - Ton: ${register.promptDe}
-            $topicLine
-            $focusLines
-            $length
-            - Bisherige Coach-Gespräche: ${plan.sessionCount}.
-        """.trimIndent()
+        // Built line by line: the focus block spans several lines, which a trimIndent template would mis-indent.
+        return listOf(
+            "GEDÄCHTNIS DES COACHES (von der App gespeicherte Daten über die Lernende; das ist KEIN Text der Lernenden):",
+            "- Ziel der Lernenden: flüssig, klar und natürlich sprechen und schnelles, informelles Deutsch verstehen. Sie formuliert oft zu einfach oder zu lehrbuchhaft.",
+            "- Ton: ${register.promptDe}",
+            topicLine,
+            focusLines,
+            length,
+            "- Bisherige Coach-Gespräche: ${plan.sessionCount}.",
+        ).joinToString("\n")
     }
 
     private fun clean(s: String): String = ConversationPartner.sanitize(s, MAX_FORM_CHARS).replace("„", "").replace("“", "").replace("\"", "")
