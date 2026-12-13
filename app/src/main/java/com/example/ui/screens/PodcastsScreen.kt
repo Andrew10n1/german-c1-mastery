@@ -391,6 +391,7 @@ private fun PodcastList(
     onOpenLiveFeed: (com.example.audio.LiveFeed) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
+    var liveFeedsExpanded by rememberSaveable { mutableStateOf(false) }
     val rows = remember(catalogue) {
         catalogue?.groupedByShow().orEmpty().flatMap { (show, entries) ->
             listOf<PodcastRow>(PodcastRow.Header(show)) + entries.map { PodcastRow.Episode(it) }
@@ -429,7 +430,19 @@ private fun PodcastList(
             }
             if (liveFeeds.isNotEmpty()) {
                 item(key = "live_feeds_head") { LiveFeedsHeader() }
-                items(liveFeeds, key = { "lf_${it.id}" }) { f -> LiveFeedCard(f, onClick = { onOpenLiveFeed(f) }) }
+                // 12 Dec 2026: the registry holds dozens of feeds; the list shows the first few and a toggle for the rest.
+                val shown = if (liveFeedsExpanded) liveFeeds else liveFeeds.take(LIVE_FEEDS_COLLAPSED)
+                items(shown, key = { "lf_${it.id}" }) { f -> LiveFeedCard(f, onClick = { onOpenLiveFeed(f) }) }
+                if (liveFeeds.size > LIVE_FEEDS_COLLAPSED) {
+                    item(key = "live_feeds_toggle") {
+                        AppButton(
+                            text = liveFeedsToggleLabel(liveFeeds.size, liveFeedsExpanded),
+                            onClick = { liveFeedsExpanded = !liveFeedsExpanded },
+                            style = AppButtonStyle.Tertiary,
+                            tag = "live_feeds_toggle"
+                        )
+                    }
+                }
             }
             if (videoFeeds.isNotEmpty()) {
                 item(key = "video_feeds_head") {

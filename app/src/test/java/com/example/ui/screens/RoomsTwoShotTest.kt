@@ -105,7 +105,7 @@ class RoomsTwoShotTest : BeatShotTestBase() {
 
     @Test fun conversationChat() {
         show { ConversationPartnerScreen(onBack = {}, backend = { "" }, hasKey = { false }, onJournal = { _, _, _, _ -> }) }
-        compose.onNodeWithTag("kipartner_scenario_wohnung", useUnmergedTree = true).performClick()
+        compose.onNodeWithTag("kipartner_scenario_werk_pause", useUnmergedTree = true).performClick()
         settle()
         shot("r2_partner_chat")
     }

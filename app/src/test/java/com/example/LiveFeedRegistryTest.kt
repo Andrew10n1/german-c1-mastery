@@ -51,3 +51,27 @@ class LiveFeedRegistryTest {
         assertEquals("reg_ok", r.feeds[1].toFeedSpec().id)
     }
 }
+
+@RunWith(SonareRobolectricTestRunner::class)
+@Config(sdk = [35])
+class LiveFeedRegistrySwabianTest {
+    private val assets = listOf("src/main/assets", "app/src/main/assets").map { File(it) }.first { it.isDirectory }
+    private fun shipped() = LiveFeedRegistryLoader.parse(JSONObject(File(assets, LiveFeedRegistryLoader.FILE).readText()))
+
+    @Test fun swabianAndStuttgartFeedsShipAndLeadTheirGroup() {
+        val feeds = shipped().feeds
+        val swabian = feeds.filter { it.isSwabian }.map { it.id }
+        assertTrue(swabian.containsAll(listOf("sag_bloss", "schwaebisch_fuer_anfaenger")))
+        assertTrue(feeds.filter { it.regionDe == "Baden-Württemberg" }.map { it.id }.containsAll(listOf("podcannstatt", "swr1_leute")))
+        // Regional feeds with a transcript come before every other transcript feed.
+        assertEquals(setOf("sag_bloss", "podcannstatt"), feeds.take(2).map { it.id }.toSet())
+    }
+
+    @Test fun unknownSourceTagIsSkipped() {
+        val r = LiveFeedRegistryLoader.parse(JSONObject("""{"feeds":[
+            {"id":"x","title":"T","publisher":"P","feedUrl":"https://a.example/feed","websiteUrl":"https://a.example/","active":true,"sourceTag":"REGIONAL_BAVARIAN"}
+        ]}"""))
+        assertTrue(r.feeds.isEmpty())
+        assertEquals(1, r.skipped.size)
+    }
+}

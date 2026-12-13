@@ -72,9 +72,9 @@ class LearnerDataBackup(context: Context, private val db: AppDatabase) {
                 stores[name] = fromPreferences(prefs)
             }
             val shared = LinkedHashMap<String, Map<String, PrefValue>>()
-            for (name in BackupScope.SHARED_PREFS) shared[name] = fromSharedPreferences(name)
+            for (name in BackupScope.ALL_SHARED_PREFS) shared[name] = fromSharedPreferences(name)
             val files = LinkedHashMap<String, Map<String, ByteArray>>()
-            for (dir in BackupScope.ALL_FILE_DIRS) files[dir] = readDirectory(File(app.filesDir, dir))
+            for (dir in BackupScope.ALL_FILE_DIRS) files[dir] = readDirectory(dir, File(app.filesDir, dir))
             BackupPayload(tables, stores, shared, files)
         }
     }
@@ -159,6 +159,8 @@ class LearnerDataBackup(context: Context, private val db: AppDatabase) {
         // 4. DataStores and SharedPreferences, through the live instances.
         for (name in BackupScope.DATA_STORES) writeDataStore(dataStore(name), payload.dataStores[name].orEmpty())
         for (name in BackupScope.SHARED_PREFS) writeSharedPreferences(name, payload.sharedPrefs[name].orEmpty())
+        // Schema 3 optional prefs: only restored when the snapshot carries them, so an older snapshot leaves them as is.
+        for (name in BackupScope.OPTIONAL_SHARED_PREFS) payload.sharedPrefs[name]?.let { writeSharedPreferences(name, it) }
         if (markSetupDone) markSetupDone()
     }
 
@@ -315,11 +317,12 @@ class LearnerDataBackup(context: Context, private val db: AppDatabase) {
 
     // ---- files --------------------------------------------------------------------------------
 
-    private fun readDirectory(dir: File): Map<String, ByteArray> {
+    private fun readDirectory(scopeDir: String, dir: File): Map<String, ByteArray> {
         val out = LinkedHashMap<String, ByteArray>()
         val children = dir.listFiles() ?: return out
         for (file in children.sortedBy { it.name }) {
             if (!file.isFile || !BackupScope.isSafeFileName(file.name) || BackupScope.isTransientFile(file.name)) continue
+            if (!BackupScope.includesFile(scopeDir, file.name)) continue
             if (file.length() > BackupScope.MAX_FILE_BYTES) continue
             out[file.name] = file.readBytes()
         }

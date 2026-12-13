@@ -31,18 +31,20 @@ object GrammarLibrary {
         return entry(pattern, items)
     }
 
-    fun entry(pattern: GrammarPattern, items: List<GrammarClozeItem>): GrammarLibraryEntry {
-        val examples = GrammarRoundBuilder.byPattern(items)[pattern.id].orEmpty()
+    fun entry(pattern: GrammarPattern, items: List<GrammarClozeItem>): GrammarLibraryEntry =
+        GrammarLibraryEntry(pattern, examples(pattern, items, MAX_EXAMPLES))
+
+    /** Up to [max] real sentences for [pattern]: whole sentence, readable length, one per answer word, shortest first. */
+    fun examples(pattern: GrammarPattern, items: List<GrammarClozeItem>, max: Int): List<GrammarLibraryExample> =
+        GrammarRoundBuilder.byPattern(items)[pattern.id].orEmpty()
             .filter { it.sentenceGap.contains("____") }
             .map { it to it.sentenceGap.replace("____", it.answer) }
             .filter { (_, s) -> s.length in MIN_LEN..MAX_LEN }
             // Shortest first reads fastest; id breaks ties so the pick is stable.
             .sortedWith(compareBy({ it.second.length }, { it.first.id }))
             .distinctBy { it.first.answer.lowercase() }
-            .take(MAX_EXAMPLES)
+            .take(max)
             .map { (item, sentence) ->
                 GrammarLibraryExample(sentence, item.answer, item.sourceTitle?.takeIf { it.isNotBlank() } ?: item.source)
             }
-        return GrammarLibraryEntry(pattern, examples)
-    }
 }

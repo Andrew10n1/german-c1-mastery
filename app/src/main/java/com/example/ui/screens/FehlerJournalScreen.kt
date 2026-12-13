@@ -60,6 +60,9 @@ fun FehlerJournalScreen(
     modifier: Modifier = Modifier,
     /** 12 Dec 2026: the short grammar library entry for a mistake (rule line + real examples), null when none fits. */
     ruleFor: (com.example.domain.errorjournal.MistakeRecord) -> GrammarLibraryEntry? = { null },
+    /** 12 Dec 2026: the grammar library topic a mistake opens (title, id), null when none fits. */
+    topicFor: (com.example.domain.errorjournal.MistakeRecord) -> com.example.data.curriculum.GrammarLibraryTopic? = { null },
+    onOpenTopic: (String) -> Unit = {},
 ) {
     LaneHDaylightScreen(
         kicker = "Fehler-Journal",
@@ -117,6 +120,15 @@ fun FehlerJournalScreen(
                             )
                         }
                         ruleFor(entry.record)?.let { rule -> JournalRuleCard(entry.record.key, rule) }
+                        topicFor(entry.record)?.let { topic ->
+                            AppButton(
+                                text = "Grammatik kurz erklärt: ${topic.titleDe}",
+                                onClick = { onOpenTopic(topic.id) },
+                                style = AppButtonStyle.Tertiary,
+                                tag = "journal_library_${entry.record.key.hashCode().toUInt()}",
+                                fullWidth = false,
+                            )
+                        }
                     }
                 }
             }
