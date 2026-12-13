@@ -1,6 +1,7 @@
 package com.example
 
 import android.content.Context
+import androidx.core.content.edit
 import java.util.concurrent.ConcurrentHashMap
 
 /**
@@ -52,7 +53,7 @@ object FeatureFlags {
         values[feature] = on
         runCatching {
             context.applicationContext.getSharedPreferences(FILE, Context.MODE_PRIVATE)
-                .edit().putBoolean(feature.key, on).apply()
+                .edit { putBoolean(feature.key, on) }
         }
     }
 
@@ -73,7 +74,7 @@ object FeatureFlags {
         unlocked = true
         runCatching {
             context.applicationContext.getSharedPreferences(FILE, Context.MODE_PRIVATE)
-                .edit().putBoolean(KEY_UNLOCKED, true).apply()
+                .edit { putBoolean(KEY_UNLOCKED, true) }
         }
     }
 }
