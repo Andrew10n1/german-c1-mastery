@@ -36,6 +36,21 @@ object SessionStepTitles {
         else -> title
     }
 
+    /**
+     * One cover line. The real topic title stays as it is when it fits; only a title that is too long for one cover
+     * line is shortened (to its part before the colon, else the friendly step name). The full title remains in the
+     * lesson and the plan.
+     */
+    fun cover(type: DailyBeatType, title: String): String {
+        val t = title.trim()
+        val prefix = t.substringBefore(':').trim().replace(Regex("\\s*\\(.*?\\)"), "")
+        return when {
+            t.isNotBlank() && t.length <= 40 -> t
+            prefix.length in 5..38 -> prefix
+            else -> friendly(type, "")
+        }
+    }
+
     /** Friendly titles for a whole queue; a repeated title gets "Teil 2", "Teil 3" so no two rows read the same. */
     fun friendlyAll(items: List<Pair<DailyBeatType, String>>): List<String> {
         val base = items.map { friendly(it.first, it.second) }
