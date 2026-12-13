@@ -1,6 +1,9 @@
 package com.example.ui.screens
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -30,6 +33,7 @@ import kotlin.math.roundToInt
  * so the control works without dragging; the slider snaps to [ReadingState.SIZES_SP]. Tags:
  * `${tagPrefix}_size_down`, `${tagPrefix}_size_slider`, `${tagPrefix}_size_up`.
  */
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
 internal fun ReaderSizeControl(
     sizeIndex: Int,
@@ -56,6 +60,21 @@ internal fun ReaderSizeControl(
                 thumbColor = ink, activeTrackColor = ink, inactiveTrackColor = Immersive.Hairline,
                 activeTickColor = Color.Transparent, inactiveTickColor = Color.Transparent
             ),
+            // Thin editorial track (owner mockup "Lesen"): a 2 dp hairline, the chosen part in the ink, a small ink dot.
+            thumb = {
+                androidx.compose.foundation.layout.Box(
+                    Modifier.size(18.dp).background(ink, androidx.compose.foundation.shape.CircleShape)
+                )
+            },
+            track = { state ->
+                val range = state.valueRange.endInclusive - state.valueRange.start
+                val frac = if (range > 0f) ((state.value - state.valueRange.start) / range).coerceIn(0f, 1f) else 0f
+                androidx.compose.foundation.Canvas(Modifier.fillMaxWidth().height(2.dp)) {
+                    val y = size.height / 2f
+                    drawLine(Color.White.copy(alpha = 0.22f), androidx.compose.ui.geometry.Offset(0f, y), androidx.compose.ui.geometry.Offset(size.width, y), size.height)
+                    drawLine(ink, androidx.compose.ui.geometry.Offset(0f, y), androidx.compose.ui.geometry.Offset(size.width * frac, y), size.height)
+                }
+            },
             modifier = Modifier.weight(1f)
                 .semantics {
                     contentDescription = "Schriftgröße"
