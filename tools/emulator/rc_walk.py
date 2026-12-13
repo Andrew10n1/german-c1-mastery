@@ -17,7 +17,14 @@ def sh(cmd, timeout=40):
 def shot(name):
     sh('adb exec-out screencap -p > %s/%s.png' % (OUT, name), 40)
 def dump(name):
-    sh('adb shell uiautomator dump /sdcard/t.xml', 40)
+    # 12 Dec 2026: remove the previous dump first, so a failed dump ("could not get idle state" while an animation
+    # runs) can never be read as the PREVIOUS screen; retry twice before giving up.
+    for attempt in range(3):
+        sh('adb shell rm -f /sdcard/t.xml', 20)
+        r = sh('adb shell uiautomator dump /sdcard/t.xml', 40)
+        if r and 'dumped' in ((r.stdout or '') + (r.stderr or '')):
+            break
+        time.sleep(2)
     sh('adb pull /sdcard/t.xml %s/%s.xml' % (OUT, name), 20)
     try:
         return open('%s/%s.xml' % (OUT, name), encoding='utf-8').read()
@@ -519,15 +526,30 @@ def walk_session_start(prefix):
     if not tap(xml, ['Heute'], exact=True, ymin=1800):
         notes.append(prefix + ': Heute tab not found for session walk'); return
     time.sleep(8)
-    xml = dump(prefix + '_sess_heute')
-    shot(prefix + '_sess_heute')
-    no_placeholders(prefix + ' heute', xml)
-    if tap(xml, ['Jetzt eintauchen', 'Sitzung fortsetzen'], ymin=300):
+    # 12 Dec 2026 (intermittent "no session CTA on Heute" on unrelated branches): walk_tabs scrolls Heute down twice
+    # and the tab keeps its scroll position, so on return the hero CTA could sit above the viewport (or the plan was
+    # still rebuilding on a slow emulator). Scroll back to the top and look up to three times before failing.
+    found = None
+    for attempt in range(3):
+        for _ in range(4):
+            sh('adb shell input swipe 540 700 540 2000 300', 20); time.sleep(1)
+        time.sleep(2)
+        xml = dump('%s_sess_heute_%d' % (prefix, attempt))
+        shot('%s_sess_heute_%d' % (prefix, attempt))
+        if attempt == 0:
+            no_placeholders(prefix + ' heute', xml)
+        if tap(xml, ['Jetzt eintauchen', 'Sitzung fortsetzen'], ymin=300):
+            found = 'session'; break
+        if tap(xml, ['weiter üben', 'Geschichte entdecken'], ymin=300):
+            found = 'other'; break
+        L('%s: no Heute CTA on attempt %d; labels: %s' % (prefix, attempt, ' | '.join(l[:40] for l in labels(xml))[:500]))
+        time.sleep(6)
+    if found == 'session':
         L(prefix + ': session CTA "Jetzt eintauchen" tapped')
-    elif tap(xml, ['weiter üben', 'Geschichte entdecken'], ymin=300):
+    elif found == 'other':
         notes.append(prefix + ': fresh install Heute CTA is not a session start (no session lead)')
     else:
-        fails.append(prefix + ': no session CTA on Heute')
+        fails.append(prefix + ': no session CTA on Heute; labels: ' + ' | '.join(l[:40] for l in labels(xml))[:500])
         return
     time.sleep(12)
     for i in range(3):
