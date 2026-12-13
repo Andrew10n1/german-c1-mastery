@@ -125,7 +125,7 @@ class PodcastsScreenTest {
         compose.onAllNodesWithTag("podcast_licence_a1").assertCountEquals(0)
         compose.onAllNodesWithText("Schwierigkeit (modellgeschätzt)", substring = true).assertCountEquals(0)
         // What changes how a row opens stays visible; audio rows carry no access label.
-        compose.onNodeWithTag("podcast_meta_v1", useUnmergedTree = true).assertTextContains("Video in der App", substring = true)
+        compose.onNodeWithTag("podcast_meta_v1", useUnmergedTree = true).assertTextContains("Video, nur Link", substring = true)
         compose.onNodeWithTag("podcast_meta_p1", useUnmergedTree = true).assertTextContains("Nur Link", substring = true)
         // Honest warnings stay on the featured card; the rest show a short "Hinweis" in the row meta.
         compose.onNodeWithTag("podcast_warning_a1", useUnmergedTree = true).assertExists()
