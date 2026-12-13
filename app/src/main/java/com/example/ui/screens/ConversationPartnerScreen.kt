@@ -90,6 +90,7 @@ import com.example.ui.ds.ImmersiveTopBar
 import com.example.ui.ds.SkillAccent
 import com.example.ui.ds.daylightSerif
 import com.example.ui.journalMistake
+import com.example.ui.recordPartnerSession
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
