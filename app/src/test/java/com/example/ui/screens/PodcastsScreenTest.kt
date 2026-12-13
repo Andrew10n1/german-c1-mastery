@@ -12,6 +12,7 @@ import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -110,18 +111,33 @@ class PodcastsScreenTest {
         compose.waitForIdle()
     }
 
-    @Test fun listShowsEveryEntryWithLicenceAndTranscriptChips() {
+    @Test fun listLeadsWithOneFeaturedEpisodeAndKeepsEveryOtherEntryAsACompactRow() {
         show()
         compose.onNodeWithTag("podcasts").assertExists()
         compose.onNodeWithTag("podcast_show_s1").assertExists()
-        listOf("a1", "v1", "p1").forEach { compose.onNodeWithTag("podcast_row_$it").assertExists() }
+        // a1 is the only streamable entry, so it leads; it is not repeated as a row.
+        compose.onNodeWithTag("podcast_featured_a1").assertExists()
+        compose.onNodeWithTag("podcast_featured_play_a1").assertExists()
+        compose.onAllNodesWithTag("podcast_row_a1").assertCountEquals(0)
+        listOf("v1", "p1").forEach { compose.onNodeWithTag("podcast_row_$it").assertExists() }
+        // Descriptions, chips and level notes are one tap deeper, not on the list.
+        compose.onAllNodesWithTag("podcast_transcript_a1").assertCountEquals(0)
         compose.onAllNodesWithTag("podcast_licence_a1").assertCountEquals(0)
-        compose.onNodeWithTag("podcast_transcript_a1").assertTextEquals(PodcastTranscriptStatus.ASR_POSSIBLE.chipDe)
-        compose.onNodeWithTag("podcast_access_p1").assertExists()
-        compose.onNodeWithTag("podcast_access_v1").assertExists()
-        compose.onAllNodesWithTag("podcast_access_a1").assertCountEquals(0)
+        compose.onAllNodesWithText("Schwierigkeit (modellgeschätzt)", substring = true).assertCountEquals(0)
+        // What changes how a row opens stays visible; audio rows carry no access label.
+        compose.onNodeWithTag("podcast_meta_v1", useUnmergedTree = true).assertTextContains("Video in der App", substring = true)
+        compose.onNodeWithTag("podcast_meta_p1", useUnmergedTree = true).assertTextContains("Nur Link", substring = true)
+        // Honest warnings stay on the featured card; the rest show a short "Hinweis" in the row meta.
         compose.onNodeWithTag("podcast_warning_a1", useUnmergedTree = true).assertExists()
         compose.onAllNodesWithTag("podcast_warning_v1", useUnmergedTree = true).assertCountEquals(0)
+    }
+
+    @Test fun featuredEntryIsTheNewestStreamableOne() {
+        val older = audio.replace("\"id\":\"a1\"", "\"id\":\"a0\"").replace("\"pageUrl\":\"https://archive.org/details/x\"", "\"pageUrl\":\"https://archive.org/details/x\",\"publishedOn\":\"2019-11-19\"")
+        val newer = audio.replace("\"id\":\"a1\"", "\"id\":\"a2\"").replace("\"pageUrl\":\"https://archive.org/details/x\"", "\"pageUrl\":\"https://archive.org/details/x\",\"publishedOn\":\"2021-10-13\"")
+        val cat = catalogue(older, newer, video)
+        assertEquals("a2", podcastFeaturedEntry(cat)?.id)
+        assertNull(podcastFeaturedEntry(catalogue(video, page)))
     }
 
     @Test fun footerCarriesSourcesAndLicences() {
@@ -146,7 +162,7 @@ class PodcastsScreenTest {
 
     @Test fun streamDetailOffersAnExplicitTranscriptStepWithTheRealCost() {
         show()
-        compose.onNodeWithTag("podcast_row_a1").performClick()
+        compose.onNodeWithTag("podcast_featured_play_a1").performClick()
         compose.waitForIdle()
         compose.onNodeWithTag("podcast_detail_a1").assertExists()
         compose.onNodeWithTag("stub_player").assertExists()
