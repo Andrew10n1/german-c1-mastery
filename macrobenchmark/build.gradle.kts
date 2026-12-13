@@ -13,9 +13,6 @@ android {
   }
 
   targetProjectPath = ":app"
-  // 12 Dec 2026 (speed pass): run the instrumentation in its own process. Without this it ran inside the app's
-  // process, so the first cold start (which kills the app) killed the test too: "Process crashed" on the emulator.
-  experimentalProperties["android.experimental.self-instrumenting"] = true
 
   // :app signs its debug/benchmark/personal variants with the repo debug.keystore,
   // not the SDK's default debug key. The instrumentation APK must use the same
