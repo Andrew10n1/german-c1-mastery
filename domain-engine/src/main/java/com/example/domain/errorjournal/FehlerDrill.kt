@@ -29,7 +29,7 @@ data class FehlerDrillItem(
     val promptDe: String,
     /** The expected answer for OWN (corrected sentence) and REAL (correct form); empty for NEW. */
     val expected: String,
-    /** Also accepted for OWN: the natural version. */
+    /** OWN: the natural version, also accepted. REAL: the wrong counterpart of the gap, judged as the same slip. */
     val alsoAccepted: String = "",
     /** The full real sentence (REAL), shown after the answer. */
     val solutionDe: String = "",
@@ -89,21 +89,53 @@ object FehlerDrill {
         return FehlerDrillItem(record, FehlerDrillKind.NEW_SENTENCE, newId, "", "")
     }
 
+    /**
+     * What a real sentence must contain, most specific first: the whole correct form, the changed words only
+     * ("wegen dem Regen" -> "des Regens"), then the longest changed word of 4+ letters ("geblieben").
+     */
+    fun realTargets(record: MistakeRecord): List<Pair<String, String>> {
+        val right = record.correctForm.trim()
+        val wrong = record.wrongForm.trim()
+        if (right.isEmpty()) return emptyList()
+        val out = ArrayList<Pair<String, String>>()
+        out += right to wrong
+        val r = right.split(Regex("\\s+"))
+        val w = wrong.split(Regex("\\s+"))
+        var pre = 0
+        while (pre < r.size && pre < w.size && fold(r[pre]) == fold(w[pre])) pre++
+        var suf = 0
+        while (suf < r.size - pre && suf < w.size - pre && fold(r[r.size - 1 - suf]) == fold(w[w.size - 1 - suf])) suf++
+        val core = r.subList(pre, r.size - suf).joinToString(" ")
+        val wrongCore = w.subList(pre.coerceAtMost(w.size), (w.size - suf).coerceAtLeast(pre.coerceAtMost(w.size))).joinToString(" ")
+        if (core.isNotBlank() && fold(core) != fold(right)) out += core to wrongCore
+        val wrongWords = w.map { fold(it) }.toSet()
+        r.filter { fold(it) !in wrongWords && it.count { ch -> ch.isLetter() } >= 4 }
+            .maxByOrNull { it.length }
+            ?.let { word -> word.trim(',', '.', ';', ':', '!', '?') }
+            ?.takeIf { word -> out.none { fold(it.first) == fold(word) } }
+            ?.let { out += it to "" }
+        return out
+    }
+
     private fun realSentence(record: MistakeRecord, sources: List<DrillSourceSentence>, done: Set<String>): FehlerDrillItem? {
-        val form = record.correctForm.trim()
-        if (form.isEmpty()) return null
         val own = fold(record.correction?.sentence.orEmpty())
-        val pick = sources.asSequence()
-            .filter { it.sentence.length in MIN_REAL_LEN..MAX_REAL_LEN && fold(it.sentence) != own }
-            .mapNotNull { s -> findWhole(s.sentence, form)?.let { at -> s to at } }
-            .map { (s, at) -> Triple(s, at, "real:" + stableHash(fold(s.sentence))) }
-            .filter { it.third !in done }
-            .sortedWith(compareBy({ it.first.sentence.length }, { it.third }))
-            .firstOrNull() ?: return null
-        val (s, at, id) = pick
-        val answer = s.sentence.substring(at, at + form.length)
-        val gapped = s.sentence.substring(0, at) + GAP + s.sentence.substring(at + form.length)
-        return FehlerDrillItem(record, FehlerDrillKind.REAL_SENTENCE, id, gapped, answer, solutionDe = s.sentence, sourceLabel = s.sourceLabel)
+        val usable = sources.filter { it.sentence.length in MIN_REAL_LEN..MAX_REAL_LEN && fold(it.sentence) != own }
+        for ((form, wrongPart) in realTargets(record)) {
+            val pick = usable.asSequence()
+                .mapNotNull { s -> findWhole(s.sentence, form)?.let { at -> s to at } }
+                .map { (s, at) -> Triple(s, at, "real:" + stableHash(fold(s.sentence))) }
+                .filter { it.third !in done }
+                .sortedWith(compareBy({ it.first.sentence.length }, { it.third }))
+                .firstOrNull() ?: continue
+            val (s, at, id) = pick
+            val answer = s.sentence.substring(at, at + form.length)
+            val gapped = s.sentence.substring(0, at) + GAP + s.sentence.substring(at + form.length)
+            return FehlerDrillItem(
+                record, FehlerDrillKind.REAL_SENTENCE, id, gapped, answer,
+                alsoAccepted = wrongPart, solutionDe = s.sentence, sourceLabel = s.sourceLabel,
+            )
+        }
+        return null
     }
 
     /** Judges a typed answer. NEW needs the correct form, not the wrong one, and [MIN_NEW_SENTENCE_WORDS] words. */
@@ -125,7 +157,8 @@ object FehlerDrill {
             }
             FehlerDrillKind.REAL_SENTENCE -> when {
                 (if (cs) answer.trim() == item.expected.trim() else a == fold(item.expected)) -> FehlerDrillVerdict.CORRECT
-                (if (cs) answer.trim() == wrong.trim() else a == fold(wrong)) -> FehlerDrillVerdict.SAME_MISTAKE
+                (if (cs) answer.trim() == wrong.trim() else a == fold(wrong) || (item.alsoAccepted.isNotBlank() && a == fold(item.alsoAccepted))) ->
+                    FehlerDrillVerdict.SAME_MISTAKE
                 else -> FehlerDrillVerdict.NOT_YET
             }
             FehlerDrillKind.NEW_SENTENCE -> {

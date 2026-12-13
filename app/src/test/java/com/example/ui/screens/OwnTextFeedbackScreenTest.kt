@@ -42,13 +42,14 @@ class OwnTextFeedbackScreenTest {
     private fun show(
         initial: String = text, key: Boolean = true, ai: (suspend (String) -> String)? = { good },
         journal: (OwnTextMistake) -> Unit = {}, dir: File = dir(),
+        reject: (OwnTextMistake) -> Unit = {}, drill: (() -> Unit)? = null,
     ) {
         compose.setContent {
             GermanC1Theme {
                 OwnTextFeedbackScreen(
                     onBack = {}, initialText = initial, aiCall = ai, hasKey = { key },
                     weakSpots = listOf(WeakSpot("dem Museum", "das Museum", MistakeCategory.CASE_ENDING)),
-                    onJournal = journal, cacheDir = dir,
+                    onJournal = journal, cacheDir = dir, onReject = reject, onOpenDrill = drill,
                 )
             }
         }
@@ -75,18 +76,38 @@ class OwnTextFeedbackScreenTest {
         compose.onNodeWithTag("own_text_criterion_grammatik", useUnmergedTree = true).assertDoesNotExist()
     }
 
-    @Test fun aiResultShowsLabelledCriteriaAndJournalNeedsATap() {
+    @Test fun aiResultShowsLabelledCorrectionsAndFeedsTheDrillAtOnce() {
         val taken = ArrayList<OwnTextMistake>()
-        show(journal = { taken += it })
-        tap("own_text_check"); tap("own_text_ai_start")
+        var opened = 0
+        show(journal = { taken += it }, drill = { opened++ })
+        tap("own_text_check")
+        assertEquals(0, taken.size)
+        tap("own_text_ai_start")
         compose.waitUntil(5_000) { compose.onAllNodesWithTagCount("own_text_criterion_grammatik") > 0 }
         compose.onNodeWithTag("own_text_ai_label", useUnmergedTree = true).assertExists()
         compose.onNodeWithTag("own_text_quote_grammatik_0", useUnmergedTree = true).assertExists()
-        assertEquals(0, taken.size)
-        tap("own_text_journal_0")
+        // The record format: his sentence, the corrected sentence, why, and the model label.
+        compose.onNodeWithTag("own_text_mistake_0_sentence", useUnmergedTree = true).assertExists()
+        compose.onNodeWithTag("own_text_mistake_0_correct", useUnmergedTree = true).assertExists()
+        compose.onNodeWithTag("own_text_mistake_0_why", useUnmergedTree = true).assertExists()
+        compose.onNodeWithTag("own_text_mistake_0_ai_label", useUnmergedTree = true).assertExists()
         assertEquals(1, taken.size)
         assertEquals("in einem kleinen Café gegessen", taken[0].quote)
+        assertEquals("Am zweiten Tag habe ich das Museum besucht und danach in einem kleinen Café zu Mittag gegessen.", taken[0].correctSentence)
         compose.onNodeWithTag("own_text_journal_0", useUnmergedTree = true).assertIsNotEnabled()
+        tap("own_text_open_drill")
+        assertEquals(1, opened)
+    }
+
+    @Test fun rejectingAModelCorrectionTakesItOutAgain() {
+        val rejected = ArrayList<OwnTextMistake>()
+        show(reject = { rejected += it })
+        tap("own_text_check"); tap("own_text_ai_start")
+        compose.waitUntil(5_000) { compose.onAllNodesWithTagCount("own_text_reject_0") > 0 }
+        tap("own_text_reject_0")
+        assertEquals(1, rejected.size)
+        compose.onNodeWithTag("own_text_rejected_0", useUnmergedTree = true).assertExists()
+        compose.onNodeWithTag("own_text_mistake_0", useUnmergedTree = true).assertDoesNotExist()
     }
 
     @Test fun noKeyShowsTheGracefulLine() {

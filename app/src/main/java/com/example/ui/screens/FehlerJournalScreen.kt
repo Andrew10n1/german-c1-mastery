@@ -60,13 +60,16 @@ fun FehlerJournalScreen(
     modifier: Modifier = Modifier,
     /** 12 Dec 2026: the short grammar library entry for a mistake (rule line + real examples), null when none fits. */
     ruleFor: (com.example.domain.errorjournal.MistakeRecord) -> GrammarLibraryEntry? = { null },
+    /** 12 Dec 2026: own writing slips due in the Fehler-Drill; the button shows only when [onOpenDrill] is wired. */
+    drillDue: Int = 0,
+    onOpenDrill: (() -> Unit)? = null,
 ) {
     LaneHDaylightScreen(
         kicker = "Fehler-Journal",
         hero = LaneHHero.JOURNAL,
         showScene = false,
         title = "Deine wiederkehrenden Muster.",
-        subtitle = "Aus Schreiben, Sprechen und Quiz. 3× richtig = gemeistert.",
+        subtitle = "Aus Schreiben, Sprechen und Quiz. Fehler aus eigenen Texten sind erst nach 3 richtigen Sätzen an verschiedenen Tagen gemeistert.",
         onBack = onBack,
         modifier = modifier,
     ) {
@@ -75,6 +78,13 @@ fun FehlerJournalScreen(
             headline = "${stats.active} aktiv",
             support = "${stats.mastered} gemeistert",
         )
+        if (onOpenDrill != null) {
+            AppButton(
+                text = if (drillDue > 0) "Fehler-Drill · $drillDue fällig" else "Fehler-Drill",
+                onClick = onOpenDrill,
+                tag = "journal_open_drill",
+            )
+        }
 
         if (digest.isEmpty()) {
             InsightEmpty(
@@ -114,6 +124,23 @@ fun FehlerJournalScreen(
                                 text = "Kommt in mehreren Fertigkeiten vor",
                                 style = InsightCaptionStyle.copy(fontWeight = FontWeight.SemiBold),
                                 color = SonareColor.AccentText,
+                            )
+                        }
+                        entry.record.correction?.let { c ->
+                            if (c.naturalSentence.isNotBlank()) {
+                                Text(
+                                    text = "Natürlich: ${c.naturalSentence}",
+                                    style = InsightBodyStyle, color = SonareColor.TextPrimary,
+                                    modifier = Modifier.testTag("journal_natural_${entry.record.key.hashCode()}"),
+                                )
+                            }
+                            if (c.whyDe.isNotBlank()) {
+                                Text(text = "Warum: ${c.whyDe}", style = InsightBodyStyle, color = SonareColor.TextSecondary)
+                            }
+                            Text(
+                                text = "${entry.record.masteryContexts.size} von ${com.example.domain.errorjournal.MASTERY_CONTEXTS} Sätzen richtig geschrieben" +
+                                    if (c.aiMade) " · KI-Korrektur, modellgeschätzt" else "",
+                                style = InsightCaptionStyle, color = SonareColor.TextTertiary,
                             )
                         }
                         ruleFor(entry.record)?.let { rule -> JournalRuleCard(entry.record.key, rule) }

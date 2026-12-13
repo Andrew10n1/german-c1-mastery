@@ -141,6 +141,20 @@ class FehlerDrillTest {
     }
 
     @Test
+    fun realSentencesFallBackToTheChangedWords() {
+        val r = journal().single()
+        val targets = FehlerDrill.realTargets(r).map { it.first }
+        assertEquals(listOf("Wegen des Regens", "des Regens", "Regens"), targets)
+        val only = listOf(DrillSourceSentence("Die Dauer des Regens überraschte die Meteorologen am Wochenende.", "UD German-GSD"))
+        var j = ErrorJournalEngine.markProduced(journal(), r.key, FehlerDrill.next(r, only)!!.contextId, t0)
+        val item = FehlerDrill.next(j.single(), only)!!
+        assertEquals(FehlerDrillKind.REAL_SENTENCE, item.kind)
+        assertEquals("Die Dauer _____ überraschte die Meteorologen am Wochenende.", item.promptDe)
+        assertEquals(FehlerDrillVerdict.CORRECT, FehlerDrill.check(item, "des Regens"))
+        assertEquals(FehlerDrillVerdict.SAME_MISTAKE, FehlerDrill.check(item, "dem Regen"))
+    }
+
+    @Test
     fun removeDropsAWrongModelCorrection() {
         val j = journal()
         assertTrue(ErrorJournalEngine.remove(j, j.single().key).isEmpty())

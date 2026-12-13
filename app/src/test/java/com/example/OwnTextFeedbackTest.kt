@@ -145,6 +145,48 @@ class OwnTextFeedbackTest {
         assertEquals(MistakeCategory.GRAMMAR, a.mistakes[0].category) // unknown category falls back
     }
 
+    @Test fun mistakeCarriesHisSentenceTheFixTheNaturalVersionAndTheKind() {
+        val m = """[{"quote":"Ich bin mit dem Zug gefahren, deshalb war","correction":"Ich bin mit dem Zug gefahren, deshalb war","category":"GRAMMAR","explanation":"x"},
+            {"quote":"in einem kleinen Café gegessen","correction":"in einem kleinen Café zu Mittag gegessen","category":"WORD_CHOICE","kind":"unnatuerlich","explanation":"„zu Mittag essen“ ist die feste Wendung.","natural":"Am zweiten Tag war ich im Museum und danach in einem kleinen Café Mittag essen."}]"""
+        val a = OwnTextFeedback.parse(reply(mistakes = m), text)!!
+        val x = a.mistakes.single()
+        assertEquals("Am zweiten Tag habe ich das Museum besucht und danach in einem kleinen Café gegessen.", x.sentence)
+        assertEquals("Am zweiten Tag habe ich das Museum besucht und danach in einem kleinen Café zu Mittag gegessen.", x.correctSentence)
+        assertTrue(x.naturalSentence.startsWith("Am zweiten Tag war ich"))
+        assertEquals(com.example.domain.errorjournal.MistakeKind.UNNATURAL, x.kind)
+        val c = x.toCorrection()!!
+        assertTrue(c.aiMade)
+        assertEquals(x.explanation, c.whyDe)
+    }
+
+    @Test fun naturalVersionEqualToTheFixIsDroppedAndKindDefaultsToError() {
+        val m = """[{"quote":"Leider habe ich mein Handy verloren","correction":"Leider habe ich mein Handy verlegt","category":"WORD_CHOICE","explanation":"Gemeint ist verlegt.","natural":"Leider habe ich mein Handy verlegt."}]"""
+        val x = OwnTextFeedback.parse(reply(mistakes = m), text)!!.mistakes.single()
+        assertEquals("", x.naturalSentence)
+        assertEquals(com.example.domain.errorjournal.MistakeKind.ERROR, x.kind)
+        assertEquals("Leider habe ich mein Handy verlegt.", x.correctSentence)
+    }
+
+    @Test fun sentenceWithCutsTheFirstSentenceAndTheLastWithoutFullStop() {
+        assertEquals(
+            "Heute möchte ich über meine Reise nach Berlin schreiben." to "Heute möchte ich über meinen Ausflug nach Berlin schreiben.",
+            OwnTextFeedback.sentenceWith(text, "meine Reise", "meinen Ausflug"),
+        )
+        assertEquals("Ich komme morgen" to "Ich komme erst morgen", OwnTextFeedback.sentenceWith("Gut. Ich komme morgen", "komme morgen", "komme erst morgen"))
+        assertEquals("" to "", OwnTextFeedback.sentenceWith(text, "Paris", "Rom"))
+    }
+
+    @Test fun taskPromptNamesTheTaskAndItsPoints() {
+        val task = OwnTextTask("Formeller Brief", "Reklamation", "Ihr neuer Laptop ist defekt.", listOf("Problem beschreiben", "Lösung fordern"), "formell")
+        val p = OwnTextFeedback.buildPrompt(text, task)
+        assertTrue(p.contains("---AUFGABE---"))
+        assertTrue(p.contains("2. Lösung fordern"))
+        assertTrue(p.contains("Textsorte (Formeller Brief)"))
+        assertFalse(OwnTextFeedback.buildPrompt(text).contains("---AUFGABE---"))
+        // The template's own lines start at column 0 after trimIndent.
+        assertTrue(p.lines().first().startsWith("Du bewertest"))
+    }
+
     @Test fun pronunciationIsNotAWritingCategory() {
         assertEquals(MistakeCategory.GRAMMAR, OwnTextFeedback.categoryOf("PRONUNCIATION"))
     }

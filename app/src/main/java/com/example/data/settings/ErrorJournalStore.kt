@@ -7,6 +7,8 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.example.domain.errorjournal.ErrorJournalEngine
 import com.example.domain.errorjournal.MistakeCategory
+import com.example.domain.errorjournal.MistakeCorrection
+import com.example.domain.errorjournal.MistakeKind
 import com.example.domain.errorjournal.MistakeObservation
 import com.example.domain.errorjournal.MistakeRecord
 import com.example.domain.errorjournal.MistakeSkill
@@ -61,8 +63,30 @@ object ErrorJournalStore {
         dataStore: DataStore<Preferences>,
         key: String,
     ): List<MistakeRecord> = update(dataStore) { records ->
-        (1..com.example.domain.errorjournal.MASTERY_STREAK).fold(records) { acc, _ -> ErrorJournalEngine.markCorrect(acc, key) }
+        // The learner's own call: set directly, so it also works for own-production records that ignore recognition picks.
+        records.map { if (it.key == key) it.copy(mastered = true) else it }
     }
+
+    /** Fehler-Drill: correct production of [key] in practice context [contextId]. */
+    suspend fun markProduced(
+        dataStore: DataStore<Preferences>,
+        key: String,
+        contextId: String,
+        nowEpochSec: Long,
+    ): List<MistakeRecord> = update(dataStore) { ErrorJournalEngine.markProduced(it, key, contextId, nowEpochSec) }
+
+    /** Fehler-Drill: the slip came back in practice. */
+    suspend fun markMissed(
+        dataStore: DataStore<Preferences>,
+        key: String,
+        nowEpochSec: Long,
+    ): List<MistakeRecord> = update(dataStore) { ErrorJournalEngine.markMissed(it, key, nowEpochSec) }
+
+    /** The learner rejects a model-made correction: the record is removed. */
+    suspend fun remove(
+        dataStore: DataStore<Preferences>,
+        key: String,
+    ): List<MistakeRecord> = update(dataStore) { ErrorJournalEngine.remove(it, key) }
 
     /**
      * Mark a correct production of [correctForm] against every open record whose
@@ -116,6 +140,18 @@ object ErrorJournalStore {
                 put("lastSeen", r.lastSeenEpochSec)
                 put("consecutiveCorrect", r.consecutiveCorrect)
                 put("mastered", r.mastered)
+                if (r.masteryContexts.isNotEmpty()) put("contexts", JSONArray(r.masteryContexts))
+                if (r.lastPracticedEpochSec > 0) put("lastPracticed", r.lastPracticedEpochSec)
+                r.correction?.let { c ->
+                    put("correction", JSONObject().apply {
+                        put("sentence", c.sentence)
+                        put("correctSentence", c.correctSentence)
+                        put("naturalSentence", c.naturalSentence)
+                        put("why", c.whyDe)
+                        put("kind", c.kind.name)
+                        put("aiMade", c.aiMade)
+                    })
+                }
             })
         }
         return array.toString()
@@ -152,6 +188,19 @@ object ErrorJournalStore {
                 lastSeenEpochSec = o.getLong("lastSeen"),
                 consecutiveCorrect = o.optInt("consecutiveCorrect", 0),
                 mastered = o.optBoolean("mastered", false),
+                correction = o.optJSONObject("correction")?.let { c ->
+                    MistakeCorrection(
+                        sentence = c.optString("sentence", ""),
+                        correctSentence = c.optString("correctSentence", ""),
+                        naturalSentence = c.optString("naturalSentence", ""),
+                        whyDe = c.optString("why", ""),
+                        kind = runCatching { MistakeKind.valueOf(c.optString("kind", "ERROR")) }.getOrDefault(MistakeKind.ERROR),
+                        aiMade = c.optBoolean("aiMade", false),
+                    )
+                },
+                masteryContexts = o.optJSONArray("contexts")?.let { a -> (0 until a.length()).map { a.optString(it) }.filter { it.isNotBlank() } }
+                    ?: emptyList(),
+                lastPracticedEpochSec = o.optLong("lastPracticed", 0L),
             )
     }
 }

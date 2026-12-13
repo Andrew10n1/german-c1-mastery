@@ -1026,6 +1026,8 @@ fun GermanC1AppRoot(
                                 ruleFor = { r ->
                                     com.example.data.curriculum.GrammarLibrary.forMistake(r.category, r.wrongForm, r.correctForm, clozeItems)
                                 },
+                                drillDue = com.example.domain.errorjournal.FehlerDrill.due(records, nowSec).size,
+                                onOpenDrill = { openSubScreen(ROUTE_FEHLER_DRILL) },
                             )
                         }
                     }
@@ -1280,7 +1282,52 @@ fun GermanC1AppRoot(
                     }
 
                     composable(ROUTE_SCHREIBEN_AUFGABEN) {
-                        com.example.ui.screens.SchreibenAufgabenScreen(onBack = { popOrGoHome() })
+                        com.example.ui.screens.SchreibenAufgabenScreen(
+                            onBack = { popOrGoHome() },
+                            onOpenDrill = { openSubScreen(ROUTE_FEHLER_DRILL) },
+                        )
+                    }
+
+                    // Fehler-Drill (12 Dec 2026): the learner's own corrected slips, typed in his sentence, real sentences
+                    // (bundled cloze banks + live texts) and new sentences of his own; mastery after 3 distinct contexts.
+                    composable(ROUTE_FEHLER_DRILL) {
+                        val context = LocalContext.current
+                        val scope = androidx.compose.runtime.rememberCoroutineScope()
+                        val state by produceState<Pair<List<com.example.domain.errorjournal.FehlerDrillItem>, Int>?>(null) {
+                            value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                                val records = com.example.data.settings.ErrorJournalStore.load(context.errorJournalDataStore)
+                                val sources = com.example.ui.screens.fehlerDrillSources(context.applicationContext)
+                                val now = System.currentTimeMillis() / 1000
+                                com.example.domain.errorjournal.FehlerDrill.round(records, sources, now) to
+                                    records.count { it.requiresProduction && !it.mastered }
+                            }
+                        }
+                        state?.let { (items, open) ->
+                            com.example.ui.screens.FehlerDrillScreen(
+                                items = items,
+                                openCount = open,
+                                onBack = { popOrGoHome() },
+                                onOpenWriting = { openSubScreen(ROUTE_SCHREIBEN_AUFGABEN) },
+                                onProduced = { key, contextId ->
+                                    scope.launch(kotlinx.coroutines.Dispatchers.IO) {
+                                        runCatching {
+                                            com.example.data.settings.ErrorJournalStore.markProduced(
+                                                context.errorJournalDataStore, key, contextId, System.currentTimeMillis() / 1000,
+                                            )
+                                        }
+                                    }
+                                },
+                                onMissed = { key ->
+                                    scope.launch(kotlinx.coroutines.Dispatchers.IO) {
+                                        runCatching {
+                                            com.example.data.settings.ErrorJournalStore.markMissed(
+                                                context.errorJournalDataStore, key, System.currentTimeMillis() / 1000,
+                                            )
+                                        }
+                                    }
+                                },
+                            )
+                        }
                     }
 
                     composable(ROUTE_EXAM_MOCK_GOETHE) {
@@ -1985,5 +2032,6 @@ internal fun shouldHidePrimaryNavigation(route: String?, articleReaderActive: Bo
         route == ROUTE_FLASHCARDS ||
         route == ROUTE_NACHSPRECHEN ||
         route == ROUTE_SCHREIBEN_AUFGABEN ||
+        route == ROUTE_FEHLER_DRILL ||
         route == ROUTE_SPEAK ||
         route == ROUTE_UBEN

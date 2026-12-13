@@ -43,6 +43,7 @@ import com.example.OwnTextAssessment
 import com.example.OwnTextFeedback
 import com.example.OwnTextFeedbackCache
 import com.example.OwnTextMistake
+import com.example.OwnTextTask
 import com.example.WeakSpot
 import com.example.ai.AiOrchestrator
 import com.example.ai.AiTask
@@ -60,6 +61,7 @@ import com.example.ui.ds.ImmersiveTopBar
 import com.example.ui.ds.SkillAccent
 import com.example.ui.ds.daylightSerif
 import com.example.ui.journalMistake
+import com.example.ui.journalReject
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -80,6 +82,10 @@ internal enum class OwnTextFailure(val messageDe: String) {
  * are verified verbatim in the learner's text; results are cached per text on the device. A cited slip reaches the
  * Fehler-Journal only after "In Journal übernehmen". [aiCall], [hasKey], [weakSpots] and [onJournal] let tests replace
  * the network, the key store, the journal read and the journal write.
+ *
+ * 12 Dec 2026 (writing corrections feeding drills): each slip shows in the record format (his sentence, corrected,
+ * natural, why) and a fresh model reply sends every slip straight into the Fehler-Drill; "Stimmt nicht" takes a wrong
+ * model correction out again ([onReject]). [task] judges the text against a Schreibaufgabe; [onOpenDrill] opens the drill.
  */
 @Composable
 fun OwnTextFeedbackScreen(
@@ -91,6 +97,10 @@ fun OwnTextFeedbackScreen(
     weakSpots: List<WeakSpot>? = null,
     onJournal: ((OwnTextMistake) -> Unit)? = null,
     cacheDir: java.io.File? = null,
+    task: OwnTextTask? = null,
+    onReject: ((OwnTextMistake) -> Unit)? = null,
+    onOpenDrill: (() -> Unit)? = null,
+    title: String = "Eigenen Text prüfen",
 ) {
     val activity = androidx.activity.compose.LocalActivity.current as? ComponentActivity
     val vm: MainViewModel? = if (onJournal == null) activity?.let { viewModel(viewModelStoreOwner = it) } else null
@@ -106,6 +116,12 @@ fun OwnTextFeedbackScreen(
     var loading by remember { mutableStateOf(false) }
     var failure by remember { mutableStateOf<OwnTextFailure?>(null) }
     val taken = remember { mutableStateListOf<Int>() }
+    val rejected = remember { mutableStateListOf<Int>() }
+    val scopeKey = task?.key.orEmpty()
+    fun journal(m: OwnTextMistake) {
+        if (onJournal != null) onJournal(m)
+        else vm?.journalMistake(m.category, MistakeSkill.WRITING, m.quote, m.correction, m.sentence, m.toCorrection())
+    }
     var spots by remember { mutableStateOf(weakSpots ?: emptyList()) }
     val cache = remember(cacheDir) {
         OwnTextFeedbackCache(cacheDir ?: java.io.File(activity?.filesDir ?: java.io.File(System.getProperty("java.io.tmpdir") ?: "."), "own_text_feedback"))
@@ -127,13 +143,16 @@ fun OwnTextFeedbackScreen(
     Box(modifier.fillMaxSize().testTag("own_text")) {
         ImmersiveBackdrop(ac, decor = HeroDecor.Dots) {
             Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 22.dp, vertical = 14.dp)) {
-                ImmersiveTopBar("Eigenen Text prüfen", 1, 1, onBack, "own_text", accent = ac, showProgress = false)
+                ImmersiveTopBar(title, 1, 1, onBack, "own_text", accent = ac, showProgress = false)
                 Spacer(Modifier.height(14.dp))
                 Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text("Dein Text, deine Rückmeldung", style = daylightSerif(28.sp), color = Color.White, modifier = Modifier.testTag("own_text_title"))
+                    Text(task?.topicDe ?: "Dein Text, deine Rückmeldung", style = daylightSerif(28.sp), color = Color.White, modifier = Modifier.testTag("own_text_title"))
                     Text(
-                        "Füge einen deutschen Text ein, den du selbst geschrieben hast, oder schreib hier. Die Regelprüfung läuft auf dem Gerät. " +
-                            "Die KI-Einschätzung gibt es nur auf Tipp, mit deinem Gemini-Key; sie bewertet nur deinen Text und schreibt keinen eigenen.",
+                        (if (task != null) "${task.formatDe}, ${task.register}. Die Korrektur prüft deinen Text gegen diese Aufgabe. "
+                        else "Füge einen deutschen Text ein, den du selbst geschrieben hast, oder schreib hier. ") +
+                            "Die Regelprüfung läuft auf dem Gerät. " +
+                            "Die KI-Korrektur gibt es nur auf Tipp, mit deinem Gemini-Key; sie korrigiert nur deinen Text und schreibt keinen eigenen. " +
+                            "Jeder Fehler kommt in deinen Fehler-Drill.",
                         style = body, color = white, modifier = Modifier.testTag("own_text_note")
                     )
                     BasicTextField(
@@ -158,10 +177,10 @@ fun OwnTextFeedbackScreen(
                     AppButton(
                         "Regeln prüfen",
                         {
-                            checkedText = text; assessment = null; failure = null; fromDevice = false; taken.clear()
+                            checkedText = text; assessment = null; failure = null; fromDevice = false; taken.clear(); rejected.clear()
                             val snapshot = text
                             scope.launch {
-                                val saved = withContext(Dispatchers.IO) { cache.load(snapshot) }
+                                val saved = withContext(Dispatchers.IO) { cache.load(snapshot, scopeKey) }
                                 if (saved != null && checkedText == snapshot) { assessment = saved; fromDevice = true }
                             }
                         },
@@ -187,12 +206,12 @@ fun OwnTextFeedbackScreen(
                                             val key = withContext(Dispatchers.IO) { hasKey?.invoke() ?: GeminiApiKeyStore.hasApiKey() }
                                             if (!key) OwnTextFailure.NO_KEY to null
                                             else {
-                                                val prompt = OwnTextFeedback.buildPrompt(snapshot)
+                                                val prompt = OwnTextFeedback.buildPrompt(snapshot, task)
                                                 val raw = aiCall?.invoke(prompt) ?: OwnTextAi.orchestrator.run(
                                                     AiTask.WRITING_EVALUATION, prompt, promptId = OwnTextFeedback.PROMPT_ID, temperature = 0.2,
                                                 ).text
                                                 val parsed = OwnTextFeedback.parse(raw, snapshot)
-                                                if (parsed != null) { withContext(Dispatchers.IO) { cache.save(snapshot, raw) }; null to parsed }
+                                                if (parsed != null) { withContext(Dispatchers.IO) { cache.save(snapshot, raw, scopeKey) }; null to parsed }
                                                 else OwnTextFailure.NOTHING_USABLE to null
                                             }
                                         } catch (c: CancellationException) {
@@ -201,7 +220,11 @@ fun OwnTextFeedbackScreen(
                                             OwnTextFailure.UNAVAILABLE to null
                                         }
                                         loading = false
-                                        if (text == snapshot) { failure = result.first; assessment = result.second; fromDevice = false }
+                                        if (text == snapshot) {
+                                            failure = result.first; assessment = result.second; fromDevice = false
+                                            // A fresh correction feeds the drill at once; a cached one was fed when it was made.
+                                            result.second?.mistakes?.forEachIndexed { mi, m -> if (mi !in taken) { taken.add(mi); journal(m) } }
+                                        }
                                     }
                                 },
                                 enabled = !loading, tag = "own_text_ai_start"
@@ -218,23 +241,41 @@ fun OwnTextFeedbackScreen(
                                 c.quotes.forEachIndexed { qi, q -> Text("„$q“", style = body.copy(fontSize = 14.sp), color = ac.glow, modifier = Modifier.testTag("own_text_quote_${k}_$qi")) }
                             }
                             if (current.mistakes.isNotEmpty()) {
-                                Text("Stellen zum Üben", style = daylightSerif(20.sp), color = Color.White, modifier = Modifier.testTag("own_text_mistakes_title"))
+                                Text("Deine Korrekturen", style = daylightSerif(20.sp), color = Color.White, modifier = Modifier.testTag("own_text_mistakes_title"))
                             }
                             current.mistakes.forEachIndexed { mi, m ->
-                                Text("„${m.quote}“ → „${m.correction}“", style = body.copy(fontSize = 16.sp), color = Color.White, modifier = Modifier.testTag("own_text_mistake_$mi"))
-                                Text("${m.explanation} (KI-Einschätzung)", style = body, color = white)
-                                val done = mi in taken
-                                AppButton(
-                                    if (done) "Im Journal" else "In Journal übernehmen",
-                                    {
-                                        if (!done) {
-                                            taken.add(mi)
-                                            if (onJournal != null) onJournal(m)
-                                            else vm?.journalMistake(m.category, MistakeSkill.WRITING, m.quote, m.correction, m.explanation)
-                                        }
-                                    },
-                                    style = AppButtonStyle.Secondary, enabled = !done, tag = "own_text_journal_$mi"
-                                )
+                                val gone = mi in rejected
+                                if (gone) {
+                                    Text("Korrektur entfernt: „${m.quote}“ bleibt, wie du es geschrieben hast.", style = body, color = white, modifier = Modifier.testTag("own_text_rejected_$mi"))
+                                    return@forEachIndexed
+                                }
+                                WritingCorrectionCard(
+                                    CorrectionView(
+                                        sentence = m.sentence, wrongSpan = m.quote, correctSentence = m.correctSentence, rightSpan = m.correction,
+                                        naturalSentence = m.naturalSentence, whyDe = m.explanation, kind = m.kind, category = m.category, aiMade = true,
+                                    ),
+                                    tag = "own_text_mistake_$mi",
+                                ) {
+                                    val done = mi in taken
+                                    AppButton(
+                                        if (done) "Im Fehler-Drill" else "In den Fehler-Drill",
+                                        { if (!done) { taken.add(mi); journal(m) } },
+                                        style = AppButtonStyle.Secondary, enabled = !done, tag = "own_text_journal_$mi"
+                                    )
+                                    AppButton(
+                                        "Stimmt nicht, entfernen",
+                                        {
+                                            rejected.add(mi)
+                                            if (mi in taken) {
+                                                if (onReject != null) onReject(m) else vm?.journalReject(m.category, m.quote, m.correction)
+                                            }
+                                        },
+                                        style = AppButtonStyle.Tertiary, tag = "own_text_reject_$mi"
+                                    )
+                                }
+                            }
+                            if (onOpenDrill != null && taken.any { it !in rejected }) {
+                                AppButton("Jetzt im Fehler-Drill üben", onOpenDrill, tag = "own_text_open_drill")
                             }
                         }
                     }

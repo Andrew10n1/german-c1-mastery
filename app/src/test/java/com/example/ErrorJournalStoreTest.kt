@@ -107,6 +107,28 @@ class ErrorJournalStoreTest {
     }
 
     @Test
+    fun `writing correction, drill contexts and last practice survive the round trip`() {
+        val c = com.example.domain.errorjournal.MistakeCorrection(
+            "Ich habe gestern zu Hause gebleiben.", "Ich bin gestern zu Hause geblieben.",
+            "Ich war gestern zu Hause.", "„bleiben“ bildet das Perfekt mit „sein“.",
+            com.example.domain.errorjournal.MistakeKind.ERROR, aiMade = true,
+        )
+        var records = com.example.domain.errorjournal.ErrorJournalEngine.record(
+            emptyList(),
+            com.example.domain.errorjournal.MistakeObservation(
+                MistakeCategory.GRAMMAR, MistakeSkill.WRITING, "habe gestern zu Hause gebleiben", "bin gestern zu Hause geblieben",
+                c.sentence, 5_000L, c,
+            ),
+        )
+        records = com.example.domain.errorjournal.ErrorJournalEngine.markProduced(records, records.single().key, "own:1", 6_000L)
+        val back = ErrorJournalStore.decode(ErrorJournalStore.encode(records)).single()
+        assertEquals(c, back.correction)
+        assertEquals(listOf("own:1"), back.masteryContexts)
+        assertEquals(6_000L, back.lastPracticedEpochSec)
+        assertTrue(back.requiresProduction)
+    }
+
+    @Test
     fun `clear empties the journal`() = runBlocking {
         val store = newStore("clear.preferences_pb")
         ErrorJournalStore.record(store, obs())

@@ -101,7 +101,9 @@ fun SchreibenAufgabenScreen(
     initialFormat: String? = null,
     initialText: String = "",
     infoOpen: Boolean = false,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    /** 12 Dec 2026: opens the Fehler-Drill; corrections of the text feed it. */
+    onOpenDrill: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val loaded by produceState(tasks ?: emptyList(), tasks) {
@@ -136,13 +138,27 @@ fun SchreibenAufgabenScreen(
     var confirmNext by remember { mutableStateOf(false) }
     // "Eigenen Text prüfen" (8 Dec 2026): free writing on the learner's own text, opened from the first step.
     var ownText by rememberSaveable { mutableStateOf(false) }
-    if (ownText) { OwnTextFeedbackScreen(onBack = { ownText = false }, modifier = modifier); return }
+    // Hoisted above the early returns so the draft survives a trip to the correction and back.
+    var text by androidx.compose.runtime.saveable.rememberSaveable(task?.id) { mutableStateOf(initialText) }
+    if (ownText) { OwnTextFeedbackScreen(onBack = { ownText = false }, modifier = modifier, onOpenDrill = onOpenDrill); return }
+    // "Korrigieren lassen" (12 Dec 2026): the written task text, corrected against the task; slips feed the Fehler-Drill.
+    var correcting by rememberSaveable { mutableStateOf<String?>(null) }
+    correcting?.let { draft ->
+        // System Back returns to the draft, not out of Schreiben.
+        androidx.activity.compose.BackHandler { correcting = null }
+        val t = task
+        OwnTextFeedbackScreen(
+            onBack = { correcting = null }, modifier = modifier, initialText = draft, onOpenDrill = onOpenDrill,
+            task = t?.let { com.example.OwnTextTask(it.formatDe, it.topicDe, it.situationDe, it.leitpunkteDe, it.register) },
+            title = "Korrektur",
+        )
+        return
+    }
     Box(modifier.fillMaxSize().testTag("schreiben_aufgaben")) {
       ImmersiveBackdrop(ac, decor = HeroDecor.Dots) {
         Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 22.dp, vertical = 14.dp)) {
             ImmersiveTopBar(stepLabel, step + 1, 3, { if (step == 0) onBack() else step -= 1 }, "schreiben", onInfo = { sheetKind = "info" }, infoTag = "schreiben_info_btn", accent = ac)
             Spacer(Modifier.height(18.dp))
-            var text by androidx.compose.runtime.saveable.rememberSaveable(task?.id) { mutableStateOf(initialText) }
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
                 if (step == 0 || task == null) {
                     com.example.ui.ds.SkillScene(com.example.ui.ds.SceneKind.Schreiben, ac, Modifier.fillMaxWidth().height(96.dp))
@@ -165,6 +181,10 @@ fun SchreibenAufgabenScreen(
                     }
                     Spacer(Modifier.height(14.dp))
                     FormatTile("Eigenen Text prüfen", Icons.Rounded.Edit, "schreiben_own_text") { ownText = true }
+                    onOpenDrill?.let { open ->
+                        Spacer(Modifier.height(14.dp))
+                        FormatTile("Fehler-Drill", Icons.Rounded.CheckCircle, "schreiben_drill_tile", open)
+                    }
                     modeltexte?.takeIf { it.texts.isNotEmpty() }?.let {
                         Spacer(Modifier.height(14.dp))
                         FormatTile("Echte Modelltexte ansehen", Icons.Rounded.Email, "schreiben_modelltexte_tile") { sheetKind = "modeltexte" }
@@ -250,6 +270,13 @@ fun SchreibenAufgabenScreen(
                     // The self-check is the finishing action while writing, so it is the one primary button.
                     ImmersiveButton("Kriterien ${task.criteria.count { it.key in ticked }}/${task.criteria.size}", { sheetKind = "crit" }, "schreiben_fold_criteria", Modifier.weight(1f), accent = ac)
                 }
+                val draftWords = com.example.OwnTextFeedback.wordCount(text)
+                Spacer(Modifier.height(10.dp))
+                ImmersiveButton(
+                    if (draftWords < com.example.OwnTextFeedback.MIN_WORDS) "Korrigieren ab ${com.example.OwnTextFeedback.MIN_WORDS} Wörtern" else "Korrigieren lassen",
+                    { correcting = text }, "schreiben_correct", primary = false, accent = ac,
+                    enabled = draftWords >= com.example.OwnTextFeedback.MIN_WORDS,
+                )
                 if (task.modelAnswer != null) {
                     Spacer(Modifier.height(10.dp))
                     ImmersiveButton("Musterantwort", { sheetKind = "model" }, "schreiben_fold_model", primary = false, accent = ac)
@@ -315,7 +342,7 @@ fun SchreibenAufgabenScreen(
         }
         ImmersiveSheet(sheetKind == "info", "Wer hat die Aufgaben geschrieben?", { sheetKind = "" }, "schreiben_info") {
             SheetLine(task?.labelDe ?: SchreibenTaskLoader.LABEL_DE, "schreiben_info_line_0")
-            SheetLine("Du prüfst dich selbst. Es gibt keine Bewertung und nichts wird gespeichert.", "schreiben_info_line_1")
+            SheetLine("Du prüfst dich selbst mit den Kriterien. Auf Wunsch korrigiert die KI deinen Text (modellgeschätzt, keine Note); jeder gefundene Fehler kommt in deinen Fehler-Drill. Dein Text selbst wird nicht gespeichert.", "schreiben_info_line_1")
         }
         if (confirmNext && step == 2 && pool.size > 1) {
             ImmersiveDialog(title = "Zur nächsten Aufgabe?", onDismiss = { confirmNext = false }, tag = "schreiben_next_dialog", accent = ac) {

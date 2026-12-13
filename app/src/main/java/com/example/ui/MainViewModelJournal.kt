@@ -22,6 +22,7 @@ fun MainViewModel.journalMistake(
     wrongForm: String,
     correctForm: String,
     context: String = "",
+    correction: com.example.domain.errorjournal.MistakeCorrection? = null,
 ) {
     val wrong = wrongForm.trim()
     val correct = correctForm.trim()
@@ -38,6 +39,7 @@ fun MainViewModel.journalMistake(
                     correctForm = correct,
                     context = context.trim(),
                     observedAtEpochSec = System.currentTimeMillis() / 1000,
+                    correction = correction,
                 ),
             )
         }
@@ -50,5 +52,14 @@ fun MainViewModel.journalCorrectForm(correctForm: String) {
     val store = getApplication<android.app.Application>().errorJournalDataStore
     launchGuarded(Dispatchers.IO) {
         runCatching { ErrorJournalStore.markCorrectForm(store, correctForm) }
+    }
+}
+
+/** The learner rejects a model-made correction (12 Dec 2026): the matching journal record is removed. */
+fun MainViewModel.journalReject(category: MistakeCategory, wrongForm: String, correctForm: String) {
+    val store = getApplication<android.app.Application>().errorJournalDataStore
+    val key = com.example.domain.errorjournal.ErrorJournalEngine.keyOf(category, wrongForm.trim(), correctForm.trim())
+    launchGuarded(Dispatchers.IO) {
+        runCatching { ErrorJournalStore.remove(store, key) }
     }
 }

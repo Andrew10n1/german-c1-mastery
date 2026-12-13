@@ -2,6 +2,8 @@ package com.example.ui.screens
 
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -69,5 +71,17 @@ class SchreibenAufgabenInteractionTest {
         compose.onNodeWithTag("schreiben_crit_k").performSemanticsAction(SemanticsActions.OnClick)
         compose.waitForIdle()
         compose.onNodeWithTag("schreiben_crit_k").assertIsOn()
+    }
+
+    @Test
+    fun correctionNeedsEnoughWordsLikeTheOwnTextCheck() {
+        show("Zu kurz für eine Korrektur.")
+        compose.onNodeWithTag("schreiben_correct", useUnmergedTree = true).assertIsNotEnabled()
+    }
+
+    @Test
+    fun correctionIsOfferedForARealDraft() {
+        show("wort ".repeat(com.example.OwnTextFeedback.MIN_WORDS).trim())
+        compose.onNodeWithTag("schreiben_correct", useUnmergedTree = true).assertIsEnabled()
     }
 }

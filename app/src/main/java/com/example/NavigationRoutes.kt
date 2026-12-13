@@ -67,6 +67,8 @@ const val ROUTE_EXAM_TRAINING = "exam_training"
 const val ROUTE_EXAM_MOCK = "exam_mock"
 const val ROUTE_EXAM_MOCK_GOETHE = "exam_mock_goethe"
 const val ROUTE_SCHREIBEN_AUFGABEN = "schreiben_aufgaben"
+// Fehler-Drill (12 Dec 2026): typed practice of the learner's own corrected writing slips; from Schreiben and the Fehler-Journal.
+const val ROUTE_FEHLER_DRILL = "fehler_drill"
 const val ROUTE_HOEREN_UEBUNG = "hoeren_uebung"
 // Hörbuch (7 Dec 2026): real LibriVox voices with the real Project Gutenberg text; opened from Studio.
 const val ROUTE_HOERBUCH = "hoerbuch"
@@ -138,7 +140,7 @@ internal fun dockRouteFor(route: String?): String? = when (route) {
     ROUTE_LESESAAL, ROUTE_HOERBUCH, ROUTE_LESETEXTE, ROUTE_MEINE_QUELLEN, ROUTE_PODCASTS, ROUTE_VIDEO_CATALOGUE -> ROUTE_EXPLORE
     // Studio contains exercises and practice tools, not browsing catalogues.
     ROUTE_SPEAK, ROUTE_LISTENING, ROUTE_WRITING, ROUTE_FLASHCARDS, ROUTE_UBEN, ROUTE_EXAM, ROUTE_AUSSPRACHE,
-    ROUTE_LESEN_UEBUNG, ROUTE_NACHSPRECHEN, ROUTE_SCHREIBEN_AUFGABEN -> ROUTE_STUDIO
+    ROUTE_LESEN_UEBUNG, ROUTE_NACHSPRECHEN, ROUTE_SCHREIBEN_AUFGABEN, ROUTE_FEHLER_DRILL -> ROUTE_STUDIO
     else -> route
 }
 
