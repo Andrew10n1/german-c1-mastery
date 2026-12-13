@@ -23,8 +23,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.EditNote
-import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Replay
 import androidx.compose.material3.Icon
@@ -210,11 +208,12 @@ private fun HoerbuchLibraryView(
                     color = Color.White.copy(alpha = 0.72f)
                 )
                 Spacer(Modifier.height(16.dp))
-                // Three practice modes as one even row of tiles; the clips below are the primary content.
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    HoerbuchModeTile("Nachsprechen", Icons.Rounded.Mic, "hoerbuch_shadowing_open", onShadowing, Modifier.weight(1f))
-                    HoerbuchModeTile("Diktat", Icons.Rounded.EditNote, "hoerbuch_diktat", onDictation, Modifier.weight(1f))
-                    HoerbuchModeTile("Nacherzählen", Icons.Rounded.Replay, "hoerbuch_retell_open", onRetell, Modifier.weight(1f))
+                // Practice modes as an editorial index (12 Dec 2026: no icon+text tile grids): a large serif
+                // word, what it trains, a hairline between. The clips below stay the primary content.
+                Column(Modifier.fillMaxWidth()) {
+                    com.example.ui.ds.SonareIndexRow("Nachsprechen", "Satz für Satz mit der echten Stimme", "hoerbuch_shadowing_open", onShadowing, ink = com.example.ui.ds.SonareRooms.Hoeren.ink)
+                    com.example.ui.ds.SonareIndexRow("Diktat", "Hören und schreiben, was du verstehst", "hoerbuch_diktat", onDictation, ink = com.example.ui.ds.SonareRooms.Hoeren.ink)
+                    com.example.ui.ds.SonareIndexRow("Nacherzählen", "Den Ausschnitt in eigenen Worten", "hoerbuch_retell_open", onRetell, ink = com.example.ui.ds.SonareRooms.Hoeren.ink)
                 }
                 Spacer(Modifier.height(6.dp))
             }
@@ -223,7 +222,7 @@ private fun HoerbuchLibraryView(
                 if (clips.isNotEmpty()) {
                     item(key = "work_${work.id}") {
                         Column(Modifier.padding(top = 20.dp, bottom = 4.dp)) {
-                            Text(work.author.uppercase(), style = DaylightLabel, color = AccentText)
+                            Text(work.author.uppercase(), style = DaylightLabel, color = com.example.ui.ds.SonareRooms.Hoeren.ink)
                             Spacer(Modifier.height(2.dp))
                             Text(work.title, style = daylightSerif(28.sp), color = Color.White)
                             Spacer(Modifier.height(2.dp))
@@ -247,21 +246,6 @@ private fun HoerbuchLibraryView(
     }
 }
 
-/** Quiet practice-mode tile: icon over label, one 72 dp touch target, no outline. */
-@Composable
-private fun HoerbuchModeTile(label: String, icon: androidx.compose.ui.graphics.vector.ImageVector, tag: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    Column(
-        modifier.testTag(tag).clip(RoundedCornerShape(14.dp)).background(Immersive.Surface1)
-            .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
-            .heightIn(min = 72.dp).padding(horizontal = 6.dp, vertical = 12.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically)
-    ) {
-        Icon(icon, contentDescription = null, tint = AccentText, modifier = Modifier.size(22.dp))
-        Text(label, style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 13.sp), color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
-    }
-}
-
 /**
  * One clip: a quiet number, the section title as the headline, reader and length as the second
  * line (plus the difficulty hints when the text has any), and a play affordance on the right.
@@ -280,7 +264,7 @@ private fun HoerbuchClipRow(number: Int, clip: HoerbuchClip, onOpen: (HoerbuchCl
             .clickable(onClickLabel = "Ausschnitt anhören") { onOpen(clip) }.heightIn(min = 72.dp).padding(start = 16.dp, end = 12.dp, top = 12.dp, bottom = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text("%02d".format(number), style = daylightSerif(26.sp), color = Color.White.copy(alpha = 0.4f), modifier = Modifier.width(40.dp))
+        Text("%02d".format(number), style = daylightSerif(26.sp), color = com.example.ui.ds.SonareRooms.Hoeren.ink.copy(alpha = 0.85f), modifier = Modifier.width(40.dp))
         Column(Modifier.weight(1f)) {
             Text(
                 clip.sectionTitle.ifBlank { "Ausschnitt $number" },

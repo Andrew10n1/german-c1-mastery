@@ -327,24 +327,14 @@ private fun MeineQuelleReaderView(
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                     GlassChip(if (source.isPasted) "eingefügter Text" else source.origin)
                     GlassChip("${MySourceText.wordCount(source.text)} Wörter")
-                    Spacer(Modifier.weight(1f))
-                    Box(
-                        Modifier.heightIn(min = 48.dp).widthIn(min = 48.dp)
-                            .clickable(role = Role.Button, onClickLabel = "Schrift verkleinern") {
-                                sizeIndex = (sizeIndex - 1).coerceAtLeast(0); ReadingState.setSizeIndex(ctx, sizeIndex)
-                            }
-                            .semantics { contentDescription = "Schrift verkleinern" }.testTag("meine_quellen_size_down"),
-                        contentAlignment = Alignment.Center
-                    ) { Text("A−", style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 15.sp), color = Color.White) }
-                    Box(
-                        Modifier.heightIn(min = 48.dp).widthIn(min = 48.dp)
-                            .clickable(role = Role.Button, onClickLabel = "Schrift vergrößern") {
-                                sizeIndex = (sizeIndex + 1).coerceAtMost(ReadingState.SIZES_SP.lastIndex); ReadingState.setSizeIndex(ctx, sizeIndex)
-                            }
-                            .semantics { contentDescription = "Schrift vergrößern" }.testTag("meine_quellen_size_up"),
-                        contentAlignment = Alignment.Center
-                    ) { Text("A+", style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 19.sp), color = Color.White) }
                 }
+                ReaderSizeControl(
+                    sizeIndex = sizeIndex,
+                    onSizeIndex = { sizeIndex = it; ReadingState.setSizeIndex(ctx, it) },
+                    tagPrefix = "meine_quellen",
+                    ink = com.example.ui.ds.SonareRooms.Lesen.ink,
+                    modifier = Modifier.padding(top = 4.dp)
+                )
                 TextLevelLabel(source.text, color = Color.White.copy(alpha = 0.6f), modifier = Modifier.padding(top = 6.dp))
                 KnownWordsBar(known, "meine_quellen")
                 if (source.truncated) {
@@ -364,7 +354,8 @@ private fun MeineQuelleReaderView(
                     unknownRanges = known.unknownRanges(i),
                     modifier = Modifier.fillMaxWidth().testTag("meine_quellen_paragraph_$i"),
                     style = daylightReading(ReaderTypography.paragraphSizeSp(i, ReadingState.SIZES_SP[sizeIndex]).sp),
-                    color = Color.White.copy(alpha = if (i == 0) 0.97f else 0.9f)
+                    color = Color.White.copy(alpha = if (i == 0) 0.97f else 0.9f),
+                    initialStyle = if (i == 0) readerInitialStyle(ReaderTypography.paragraphSizeSp(i, ReadingState.SIZES_SP[sizeIndex]), com.example.ui.ds.SonareRooms.Lesen.ink) else null
                 )
             }
             item {
