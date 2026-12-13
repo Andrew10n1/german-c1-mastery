@@ -35,7 +35,7 @@ import org.robolectric.annotation.Config
  */
 class StudioModelTest {
     private val rcWalkTiles = listOf(
-        "Fortschritt", "Aussprache", "Nachsprechen", "Schreibaufgaben", "Lehrwerk", "Vokabelkarten"
+        "Fortschritt", "Aussprache", "Nachsprechen", "Alltagsdeutsch", "Schreibaufgaben", "Lehrwerk", "Vokabelkarten"
     )
 
     @Test fun groupsFollowIntentOrder() {
@@ -47,7 +47,7 @@ class StudioModelTest {
         )
         assertEquals(
             listOf(
-                "studio_start_listening", "studio_start_speaking",
+                "studio_start_listening", "studio_start_speaking", "studio_tool_alltag",
                 "studio_tool_nachsprechen", "studio_tool_aussprache"
             ),
             groups[1].tiles.map { it.tag }
@@ -71,6 +71,7 @@ class StudioModelTest {
             "Fortschritt" to "studio_tool_fortschritt",
             "Aussprache" to "studio_tool_aussprache",
             "Nachsprechen" to "studio_tool_nachsprechen",
+            "Alltagsdeutsch" to "studio_tool_alltag",
             "Lehrwerk" to "studio_tool_curriculum",
             "Vokabelkarten" to "studio_tool_review",
             "Textsorten üben" to "studio_tool_schreiben"
@@ -172,7 +173,7 @@ class StudioHubTest {
         val expected = mapOf(
             "ueben" to listOf("studio_tool_review", "studio_tool_curriculum", "studio_tool_fortschritt"),
             "hoeren_sprechen" to listOf(
-                "studio_start_listening", "studio_start_speaking",
+                "studio_start_listening", "studio_start_speaking", "studio_tool_alltag",
                 "studio_tool_nachsprechen", "studio_tool_aussprache"
             ),
             "lesen" to listOf("studio_start_reading"),
