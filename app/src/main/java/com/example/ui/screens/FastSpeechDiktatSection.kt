@@ -63,7 +63,7 @@ internal fun FastSpeechDiktatSection(
     if (started && !renderAnimationsStatic) {
         LaunchedEffect(player) {
             while (true) {
-                delay(60)
+                delay(player.tickDelayMs())
                 player.tickSegment()
             }
         }

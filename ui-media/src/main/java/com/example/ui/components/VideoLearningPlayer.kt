@@ -1034,14 +1034,15 @@ fun VideoOverlayControls(
                 // Slow breathing halo while the frame waits for a tap. Reduce-motion (or Robolectric)
                 // gets a still ring; the halo never competes with the title block below.
                 val reduce = rememberReduceMotion()
-                val pulse by rememberInfiniteTransition(label = "video_halo").guardedAnimateFloat(
+                val pulse = rememberInfiniteTransition(label = "video_halo").guardedAnimateFloat(
                     initialValue = 0f,
                     targetValue = 1f,
                     animationSpec = infiniteRepeatable(tween(2400), RepeatMode.Reverse),
                     label = "video_halo_pulse"
                 )
-                val t = if (reduce) 0.4f else pulse
+                // Speed pass (12 Dec 2026): read at draw time so the halo never recomposes the player.
                 androidx.compose.foundation.Canvas(Modifier.size(92.dp)) {
+                    val t = if (reduce) 0.4f else pulse.value
                     drawCircle(
                         color = com.example.ui.ds.PaletteB.GlowLavender.copy(alpha = 0.14f + 0.22f * (1f - t)),
                         radius = size.minDimension / 2f - 6.dp.toPx() * t,

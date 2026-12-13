@@ -139,6 +139,9 @@ jobs:
             ./gradlew -PskipWhisperClone -PallAbis=true --no-daemon :macrobenchmark:connectedBenchmarkAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.example.macrobenchmark.BaselineProfileGenerator -Pandroid.testInstrumentationRunnerArguments.androidx.benchmark.enabledRules=BaselineProfile -Pandroid.testInstrumentationRunnerArguments.androidx.benchmark.suppressErrors=EMULATOR,DEBUGGABLE --stacktrace || true
             mkdir -p docs/perf
             adb pull /sdcard/Android/media/com.example.macrobenchmark/ docs/perf/device-media || true
+            adb logcat -d -b crash,main -v brief > /tmp/gen-logcat.txt || true
+            grep -E "AndroidRuntime|TestRunner|Benchmark|Baseline|Exception|Caused by|at androidx|at com.example" /tmp/gen-logcat.txt | head -300 > docs/perf/generator-logcat.txt || true
+            find macrobenchmark/build/outputs -name '*.xml' -path '*androidTest-results*' -exec cat {} + | head -200 > docs/perf/generator-results.xml || true
       - name: Collect the profile
         if: steps.want.outputs.go == 'true'
         run: |

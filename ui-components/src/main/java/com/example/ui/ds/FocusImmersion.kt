@@ -37,6 +37,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
@@ -525,7 +526,7 @@ fun DsSkeletonLine(
     // is gated: a remember below the reduced-motion branch would shift
     // slots if the flag ever flipped at runtime (P2-5).
     val transition = androidx.compose.animation.core.rememberInfiniteTransition(label = "skeleton")
-    val pulse by transition.guardedAnimateFloat(
+    val pulse = transition.guardedAnimateFloat(
         initialValue = 0.25f,
         targetValue = 0.5f,
         animationSpec = androidx.compose.animation.core.infiniteRepeatable(
@@ -534,11 +535,14 @@ fun DsSkeletonLine(
         ),
         label = "skeletonPulse"
     )
-    val alpha = pulse
+    // Speed pass (12 Dec 2026): the pulse is drawn, not composed: reading it here recomposed every bar each frame.
+    val surface = palette.elevatedSurface
+    val shape = RoundedCornerShape(corner)
     Box(
         modifier = modifier
             .fillMaxWidth(widthFraction.coerceIn(0.05f, 1f))
             .height(height)
-            .background(palette.elevatedSurface.copy(alpha = alpha), RoundedCornerShape(corner))
+            .clip(shape)
+            .drawBehind { drawRect(surface.copy(alpha = pulse.value)) }
     )
 }

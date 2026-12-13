@@ -1585,14 +1585,15 @@ private fun SpeakChip(text: String, selected: Boolean, onClick: () -> Unit, modi
 @Composable
 private fun SpeakStageCaption() {
     val pulse = rememberInfiniteTransition(label = "speak_ready")
-    val a by pulse.guardedAnimateFloat(
+    // Speed pass (12 Dec 2026): read in the dot's layer at draw time, so the pulse never recomposes the caption.
+    val a = pulse.guardedAnimateFloat(
         0.45f, 1f,
         infiniteRepeatable(tween(1600, easing = FastOutSlowInEasing), RepeatMode.Reverse),
         label = "speak_ready_dot"
     )
     Column(Modifier.fillMaxWidth().testTag("speak_stage_caption"), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Box(Modifier.size(8.dp).alpha(a).clip(CircleShape).background(com.example.ui.ds.Immersive.Violet))
+            Box(Modifier.size(8.dp).graphicsLayer { alpha = a.value }.clip(CircleShape).background(com.example.ui.ds.Immersive.Violet))
             Text("FREIES GESPRÄCH", style = com.example.ui.ds.DaylightLabel, color = SpeakAccent.glow)
         }
         Text(

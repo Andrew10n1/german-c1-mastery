@@ -38,7 +38,10 @@ class AutoBackupWorker(
     companion object {
         fun enqueue(context: Context) {
             val request = PeriodicWorkRequestBuilder<AutoBackupWorker>(24, TimeUnit.HOURS)
-                .setConstraints(Constraints.Builder().setRequiresBatteryNotLow(true).build())
+                .setConstraints(
+                    // Storage-not-low added in the speed/battery pass (12 Dec 2026): the backup writes a file.
+                    Constraints.Builder().setRequiresBatteryNotLow(true).setRequiresStorageNotLow(true).build()
+                )
                 .build()
             WorkManager.getInstance(context).enqueueUniquePeriodicWork(
                 "sonare_auto_backup",

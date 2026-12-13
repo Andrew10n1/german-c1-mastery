@@ -57,7 +57,6 @@ import com.example.ui.ds.DaylightPlaces
 import com.example.ui.ds.DaylightSunArc
 import com.example.ui.ds.daylightHero
 import com.example.ui.ds.daylightSerif
-import com.example.ui.ds.sonareGlowLive
 import com.example.ui.theme.guardedAnimateFloat
 import androidx.compose.ui.graphics.graphicsLayer
 
@@ -129,8 +128,8 @@ internal fun HeuteCover(
     } else {
         "Schritt ${nextIndex + 1} von 4 · ${nextSkill.labelDe}"
     }
-    // Premium redesign (11 Dec 2026): the cover is alive. The photograph drifts slowly (Ken Burns) and the
-    // violet horizon glow breathes. Both are read at draw time, so they never recompose the screen.
+    // Premium redesign (11 Dec 2026): the cover is alive. The photograph drifts slowly (Ken Burns), read at
+    // draw time inside graphicsLayer, so it never recomposes the screen.
     val atmosphere = androidx.compose.animation.core.rememberInfiniteTransition(label = "heuteAtmosphere")
     val drift = atmosphere.guardedAnimateFloat(
         initialValue = 0f, targetValue = 1f,
@@ -140,102 +139,16 @@ internal fun HeuteCover(
         ),
         label = "heuteDrift"
     )
-    val breathe = atmosphere.guardedAnimateFloat(
-        initialValue = 0f, targetValue = 1f,
-        animationSpec = androidx.compose.animation.core.infiniteRepeatable(
-            animation = androidx.compose.animation.core.tween(6_500, easing = androidx.compose.animation.core.FastOutSlowInEasing),
-            repeatMode = androidx.compose.animation.core.RepeatMode.Reverse
-        ),
-        label = "heuteBreathe"
-    )
     Box(
         modifier = modifier
             .bleedWidth(18.dp)
             .heightIn(min = coverHeight)
             .background(com.example.ui.ds.PaletteB.BgBase)
-            // Premium redesign slice 2: a soft violet aurora behind the skyline gives the cover depth.
-            .sonareGlowLive(
-                alphaProvider = { 0.22f + 0.16f * breathe.value },
-                color = com.example.ui.ds.SonareColor.Accent,
-                centerX = 0.5f, centerY = 0.62f, radiusFraction = 0.95f
-            )
     ) {
-        // Lane J (3 Dec 2026 Berlin, Instinct): the hero scene is drawn, not a photo.
-        // Charcoal sky with an ember horizon glow and a flat skyline silhouette.
-        androidx.compose.foundation.Canvas(modifier = Modifier.matchParentSize()) {
-            val w = size.width
-            val h = size.height
-            val ground = h * 0.62f
-            drawRect(
-                brush = androidx.compose.ui.graphics.Brush.verticalGradient(
-                    0f to com.example.ui.ds.PaletteB.BgBase,
-                    0.45f to com.example.ui.ds.PaletteB.BgBase,
-                    0.62f to com.example.ui.ds.PaletteB.AccentVioletLight.copy(alpha = 0.22f),
-                    1f to com.example.ui.ds.PaletteB.BgBase
-                )
-            )
-            val roof = com.example.ui.ds.PaletteB.ElevatedSurface
-            val sil = androidx.compose.ui.graphics.Path().apply {
-                moveTo(0f, ground)
-                // (x0, x1, height) in fractions: gabled warehouses, a tower, a bridge line
-                val blocks = listOf(
-                    Triple(0.00f, 0.14f, 0.10f), Triple(0.14f, 0.27f, 0.15f),
-                    Triple(0.27f, 0.36f, 0.08f), Triple(0.36f, 0.44f, 0.26f),
-                    Triple(0.44f, 0.58f, 0.12f), Triple(0.58f, 0.72f, 0.17f),
-                    Triple(0.72f, 0.84f, 0.09f), Triple(0.84f, 1.00f, 0.14f)
-                )
-                for ((i, blk) in blocks.withIndex()) {
-                    val (x0, x1, bh) = blk
-                    val top = ground - h * bh
-                    val step = 6.dp.toPx()
-                    val bw = w * (x1 - x0)
-                    if (i == 3) {
-                        // the tower: straight shoulders, a pointed spire roof
-                        lineTo(w * x0, top + 26.dp.toPx())
-                        lineTo(w * x0 + bw * 0.12f, top + 26.dp.toPx())
-                        lineTo(w * x0 + bw * 0.12f, top)
-                        lineTo(w * (x0 + x1) / 2f, top - 34.dp.toPx())
-                        lineTo(w * x1 - bw * 0.12f, top)
-                        lineTo(w * x1 - bw * 0.12f, top + 26.dp.toPx())
-                        lineTo(w * x1, top + 26.dp.toPx())
-                    } else {
-                        // crow-stepped Speicherstadt gable: three steps up, three down
-                        val mid = w * (x0 + x1) / 2f
-                        val sw = bw / 8f
-                        lineTo(w * x0, top + 3 * step)
-                        for (k in 0..2) {
-                            lineTo(w * x0 + sw * (k + 1), top + (3 - k) * step)
-                            lineTo(w * x0 + sw * (k + 1), top + (2 - k) * step)
-                        }
-                        lineTo(mid, top - 6.dp.toPx())
-                        for (k in 0..2) {
-                            lineTo(w * x1 - sw * (3 - k), top + (k) * step)
-                            lineTo(w * x1 - sw * (3 - k), top + (k + 1) * step)
-                        }
-                        lineTo(w * x1, top + 3 * step)
-                    }
-                    lineTo(w * x1, ground)
-                }
-                lineTo(w, h)
-                lineTo(0f, h)
-                close()
-            }
-            drawPath(sil, roof)
-            // a few lit windows, ember only
-            val ember = com.example.ui.ds.PaletteB.AccentVioletLight
-            for ((fx, fy) in listOf(0.06f to 0.045f, 0.20f to 0.07f, 0.64f to 0.08f, 0.90f to 0.06f, 0.40f to 0.14f)) {
-                drawCircle(ember.copy(alpha = 0.75f), radius = 2.5.dp.toPx(), center = androidx.compose.ui.geometry.Offset(w * fx, ground - h * fy + 18.dp.toPx()))
-            }
-            // flat lower fade into the text area
-            drawRect(
-                brush = androidx.compose.ui.graphics.Brush.verticalGradient(
-                    0.62f to Color.Transparent,
-                    0.85f to com.example.ui.ds.PaletteB.BgBase
-                )
-            )
-        }
-        // Lane J (3 Dec 2026 Berlin, Instinct): owner rule, original photo first. The drawn
-        // skyline above only shows when the photo is missing. Navy tint at the top, a long
+        // Speed pass (12 Dec 2026): a drawn skyline and a breathing violet aurora used to sit under the photo.
+        // The photo is opaque and always present, so neither was ever visible, yet the aurora redrew the
+        // whole cover (and rebuilt the skyline path) on every frame. Both are gone; the look is unchanged.
+        // Lane J (3 Dec 2026 Berlin, Instinct): owner rule, original photo first. Navy tint at the top, a long
         // fade into the base colour at the bottom so there is no seam under the hero.
         DaylightPhoto(
             imageRes = DaylightPlaces.hamburg,

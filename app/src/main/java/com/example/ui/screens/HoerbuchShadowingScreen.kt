@@ -173,7 +173,7 @@ fun HoerbuchShadowingScreen(
     if (!renderAnimationsStatic) {
         LaunchedEffect(Unit) {
             while (true) {
-                delay(60)
+                delay(player.tickDelayMs())
                 player.tickSegment()
             }
         }

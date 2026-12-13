@@ -51,6 +51,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
@@ -87,7 +88,9 @@ fun AmbientVibeBackdrop(
     // in the else branch only, so the slot count changed if reduced motion
     // flipped.
     val atmosphere = rememberInfiniteTransition(label = "ambientBackdrop")
-    val animatedDrift by atmosphere.guardedAnimateFloat(
+    // Speed pass (12 Dec 2026): kept as State and read inside the Canvas below, so the slow drift only redraws the
+    // backdrop; it used to be read here, which recomposed the backdrop (and its content slot) on every frame.
+    val driftState = atmosphere.guardedAnimateFloat(
         initialValue = -1f,
         targetValue = 1f,
         animationSpec = infiniteRepeatable(
@@ -96,7 +99,6 @@ fun AmbientVibeBackdrop(
         ),
         label = "ambientDrift"
     )
-    val drift = animatedDrift
     // One glow formula for both branches (P2-19): the accent branch used to
     // hardcode 0.16f/0.08f, which duplicates the default ambientGlow alpha but
     // diverges from the dark palette's 0.102f — the same backdrop glowed
@@ -111,6 +113,7 @@ fun AmbientVibeBackdrop(
         contentAlignment = contentAlignment
     ) {
         Canvas(modifier = Modifier.fillMaxSize()) {
+            val drift = driftState.value
             val w = size.width
             val h = size.height
             val driftX = drift * w * 0.045f
@@ -224,7 +227,7 @@ fun PulsingStatusDot(
     // live in the else branch only, so the slot count changed if reduced
     // motion flipped.
     val inf = rememberInfiniteTransition(label = "pulsingDotAnim")
-    val animatedAlpha by inf.guardedAnimateFloat(
+    val animatedAlpha = inf.guardedAnimateFloat(
         initialValue = 0.45f,
         targetValue = 1f,
         animationSpec = infiniteRepeatable(
@@ -233,7 +236,7 @@ fun PulsingStatusDot(
         ),
         label = "dotAlpha"
     )
-    val animatedScale by inf.guardedAnimateFloat(
+    val animatedScale = inf.guardedAnimateFloat(
         initialValue = 0.85f,
         targetValue = 1.15f,
         animationSpec = infiniteRepeatable(
@@ -242,14 +245,18 @@ fun PulsingStatusDot(
         ),
         label = "dotScale"
     )
-    val (alpha, scale) = animatedAlpha to animatedScale
-
+    // Speed pass (12 Dec 2026): alpha and scale are applied in the layer, at draw time, so the pulse never
+    // recomposes. Same pixels as the old scale()/background(alpha) chain.
     Box(
         modifier = modifier
             .size(size)
-            .scale(scale)
+            .graphicsLayer {
+                scaleX = animatedScale.value
+                scaleY = animatedScale.value
+                alpha = animatedAlpha.value
+            }
             .clip(CircleShape)
-            .background(color.copy(alpha = alpha))
+            .background(color)
     )
 }
 

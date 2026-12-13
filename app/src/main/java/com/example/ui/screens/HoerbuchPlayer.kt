@@ -126,6 +126,13 @@ internal class HoerbuchPlayer(
         return false
     }
 
+    /**
+     * Speed/battery pass (12 Dec 2026): how long the screen's ticker may sleep before the next [tickSegment].
+     * 60 ms only while a sentence is actually playing towards its end; otherwise the loop idles at 250 ms
+     * instead of waking the CPU 16 times a second for the whole time the screen is open.
+     */
+    fun tickDelayMs(): Long = if (segmentEndMs > 0 && isPlaying()) 60L else 250L
+
     fun clearSegment() {
         segmentEndMs = -1L
     }

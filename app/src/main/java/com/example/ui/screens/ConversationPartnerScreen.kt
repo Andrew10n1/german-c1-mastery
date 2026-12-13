@@ -288,7 +288,7 @@ fun ConversationPartnerScreen(
                     }
                     Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Immersive.Surface1).padding(14.dp)) {
                         val live = speech.liveTranscription.takeIf { speech.isListening && it.isNotBlank() }
-                        if (input.isEmpty() && live == null) Text("Deine Nachricht auf Deutsch …", style = partnerBody, color = Color.White.copy(alpha = 0.4f))
+                        if (input.isEmpty() && live == null) Text("Deine Nachricht auf Deutsch …", style = partnerBody, color = Color.White.copy(alpha = 0.6f))
                         BasicTextField(
                             value = input,
                             onValueChange = { input = it.take(ConversationPartner.MAX_LEARNER_CHARS) },

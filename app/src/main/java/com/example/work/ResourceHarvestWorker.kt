@@ -55,6 +55,8 @@ class ResourceHarvestWorker(
                     Constraints.Builder()
                         .setRequiredNetworkType(NetworkType.UNMETERED)
                         .setRequiresBatteryNotLow(true)
+                        // Speed/battery pass (12 Dec 2026): it writes article bodies to disk; never on a full phone.
+                        .setRequiresStorageNotLow(true)
                         .build()
                 )
                 .build()

@@ -7,6 +7,7 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import com.example.ui.theme.renderAnimationsStatic
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -22,7 +23,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -56,14 +56,19 @@ fun AppStartupSkeleton(modifier: Modifier = Modifier, onRetry: (() -> Unit)? = n
     }
     val accent = SkillAccent.Lesen
     // Static under Robolectric (10 Dec 2026): the pulse never ends, so tests could never idle.
-    val pulse = if (renderAnimationsStatic) 1f else {
+    // Speed pass (12 Dec 2026): the pulse is applied in the layer at draw time. It used to be read here, which
+    // recomposed the whole skeleton every frame during cold start, exactly when the main thread is busiest.
+    val pulse: () -> Float = if (renderAnimationsStatic) {
+        { 1f }
+    } else {
         val transition = rememberInfiniteTransition(label = "startupSkeleton")
-        transition.animateFloat(0.45f, 1f, infiniteRepeatable(tween(900), RepeatMode.Reverse), label = "pulse").value
+        val state = transition.animateFloat(0.45f, 1f, infiniteRepeatable(tween(900), RepeatMode.Reverse), label = "pulse")
+        ({ state.value })
     }
 
     @Composable
     fun Bar(fraction: Float, height: Dp, radius: Dp = 12.dp) {
-        Box(Modifier.fillMaxWidth(fraction).height(height).alpha(pulse).clip(RoundedCornerShape(radius)).background(Immersive.Glass))
+        Box(Modifier.fillMaxWidth(fraction).height(height).graphicsLayer { alpha = pulse() }.clip(RoundedCornerShape(radius)).background(Immersive.Glass))
     }
 
     Column(

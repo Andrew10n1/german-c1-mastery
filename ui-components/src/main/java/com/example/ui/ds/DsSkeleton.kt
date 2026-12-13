@@ -39,7 +39,7 @@ fun DsSkeletonBox(
     // is gated: a remember below the reduced-motion branch would shift
     // slots if the flag ever flipped at runtime (P2-5).
     val transition = rememberInfiniteTransition(label = "skeleton")
-    val pulseAlpha by transition.guardedAnimateFloat(
+    val pulseAlpha = transition.guardedAnimateFloat(
         initialValue = 0.6f,
         targetValue = 1f,
         animationSpec = infiniteRepeatable(
@@ -51,12 +51,13 @@ fun DsSkeletonBox(
         ),
         label = "skeletonPulse"
     )
-    val pulse = pulseAlpha
+    // Speed pass (12 Dec 2026): the pulse is read inside graphicsLayer, at draw time, so a screen full of
+    // skeletons no longer recomposes every frame while it loads.
     Box(
         modifier
             .clip(RoundedCornerShape(radiusDp.dp))
             .background(base)
-            .graphicsLayer { alpha = pulse }
+            .graphicsLayer { alpha = pulseAlpha.value }
     )
 }
 

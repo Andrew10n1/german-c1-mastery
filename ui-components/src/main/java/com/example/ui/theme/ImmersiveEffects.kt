@@ -7,7 +7,6 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.drawWithContent
@@ -45,7 +44,7 @@ fun Modifier.auroraWash(
     // Both remembers stay unconditional (P2-5): the two branches used to
     // remember different slot counts, which crashes if reduced motion flips.
     val transition = rememberInfiniteTransition(label = "aurora")
-    val animatedPhase by transition.guardedAnimateFloat(
+    val animatedPhaseState = transition.guardedAnimateFloat(
         initialValue = 0f,
         targetValue = (2 * Math.PI).toFloat(),
         animationSpec = infiniteRepeatable(
@@ -55,8 +54,10 @@ fun Modifier.auroraWash(
         label = "auroraPhase"
     )
     val staticPhase = rememberStaticPhase(0.9f)
-    val phase = if (renderAnimationsStatic) staticPhase else animatedPhase
+    // Speed pass (12 Dec 2026): the animated value is read inside the draw block, so each frame only redraws;
+    // reading it here recomposed the host composable on every frame.
     drawWithContent {
+        val phase = if (renderAnimationsStatic) staticPhase else animatedPhaseState.value
         val w = size.width
         val h = size.height
         val drift = sin(phase) * w * 0.08f
@@ -99,7 +100,7 @@ fun Modifier.particleDrift(
     // Both remembers stay unconditional (P2-5): the two branches used to
     // remember different slot counts, which crashes if reduced motion flips.
     val transition = rememberInfiniteTransition(label = "drift")
-    val animatedT by transition.guardedAnimateFloat(
+    val animatedTState = transition.guardedAnimateFloat(
         initialValue = 0f,
         targetValue = 1f,
         animationSpec = infiniteRepeatable(
@@ -108,7 +109,6 @@ fun Modifier.particleDrift(
         label = "driftT"
     )
     val staticT = rememberStaticPhase(0.35f)
-    val t = if (renderAnimationsStatic) staticT else animatedT
     // Keyed on seed AND count (P2-19): a count change used to keep the stale
     // list, so the surface showed the old particle count.
     val rnd = androidx.compose.runtime.remember(seed, count) { Random(seed) }
@@ -117,7 +117,10 @@ fun Modifier.particleDrift(
             Triple(rnd.nextFloat(), rnd.nextFloat(), 0.4f + rnd.nextFloat() * 0.6f)
         }
     }
+    // Speed pass (12 Dec 2026): the animated value is read inside the draw block, so each frame only redraws;
+    // reading it here recomposed the host composable on every frame.
     drawWithContent {
+        val t = if (renderAnimationsStatic) staticT else animatedTState.value
         drawContent()
         val w = size.width
         val h = size.height
@@ -145,7 +148,7 @@ fun Modifier.shimmerSheen(
     // 2 Dec 2026 (Instinct): reduced-motion feature removed; the sheen always runs.
     // (On Robolectric it renders static, see renderAnimationsStatic above - tests only.)
     val transition = rememberInfiniteTransition(label = "sheen")
-    val animatedT by transition.guardedAnimateFloat(
+    val animatedTState = transition.guardedAnimateFloat(
         initialValue = -1f,
         targetValue = 2f,
         animationSpec = infiniteRepeatable(
@@ -154,8 +157,10 @@ fun Modifier.shimmerSheen(
         ),
         label = "sheenT"
     )
-    val t = if (renderAnimationsStatic) 0.5f else animatedT
+    // Speed pass (12 Dec 2026): the animated value is read inside the draw block, so each frame only redraws;
+    // reading it here recomposed the host composable on every frame.
     drawWithContent {
+        val t = if (renderAnimationsStatic) 0.5f else animatedTState.value
         drawContent()
         val w = size.width
         val h = size.height

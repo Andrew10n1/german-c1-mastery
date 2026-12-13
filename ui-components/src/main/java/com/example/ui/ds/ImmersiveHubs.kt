@@ -30,7 +30,6 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -84,12 +83,14 @@ object HubAccent {
 
 enum class HubSceneKind { Coach, Ueben, Wortschatz, Grammatik, Sprechen, Werkzeuge, Journal, Ladder, Forecast, Brief, Diktat, Progress, Roadmap }
 
-/** 0..1 repeating clock, [seconds] per loop. */
+/**
+ * 0..1 repeating clock, [seconds] per loop. Speed pass (12 Dec 2026): returned as State and read inside the
+ * Canvas draw lambda, so each frame only redraws the scene instead of recomposing it.
+ */
 @Composable
-private fun rememberHubClock(seconds: Int = 7): Float {
+private fun rememberHubClock(seconds: Int = 7): androidx.compose.runtime.State<Float> {
     val t = rememberInfiniteTransition(label = "hubclock")
-    val v by t.guardedAnimateFloat(0f, 1f, infiniteRepeatable(tween(seconds * 1000, easing = LinearEasing), RepeatMode.Restart), label = "hubclock_v")
-    return v
+    return t.guardedAnimateFloat(0f, 1f, infiniteRepeatable(tween(seconds * 1000, easing = LinearEasing), RepeatMode.Restart), label = "hubclock_v")
 }
 
 private fun tri(p: Float): Float = 1f - abs(2f * (p - kotlin.math.floor(p)) - 1f)   // 0..1..0 triangle wave
@@ -97,8 +98,9 @@ private fun tri(p: Float): Float = 1f - abs(2f * (p - kotlin.math.floor(p)) - 1f
 /** The scene for [kind], drawn on a canvas of any size. Put it right-aligned behind the title. */
 @Composable
 fun HubScene(kind: HubSceneKind, accent: SkillAccent, modifier: Modifier = Modifier) {
-    val clock = rememberHubClock()
+    val clockState = rememberHubClock()
     Canvas(modifier) {
+        val clock = clockState.value
         val w = size.width; val h = size.height
         val c = Offset(w / 2f, h / 2f)
         val u = minOf(w, h)
