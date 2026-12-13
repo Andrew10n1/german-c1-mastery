@@ -18,10 +18,12 @@ import org.json.JSONArray
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 import java.io.File
 
 /** Render evidence (12 Dec 2026): Fehler-Drill steps, the correction card, and the real-source Schreiben tasks. Fixtures are test data. */
 @RunWith(SonareRobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = "w390dp-h840dp-normal-notlong-notround-420dpi")
 class WritingCorrectionDrillShotTest : BeatShotTestBase() {
     private val c = MistakeCorrection(
