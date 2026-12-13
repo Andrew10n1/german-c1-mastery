@@ -71,6 +71,13 @@ def cut(url, start, seconds, wav):
                     "-user_agent", UA, "-i", url, "-ac", "1", "-ar", "16000", wav], check=True, timeout=600)
 
 
+def read_wav(path):
+    import wave
+    import numpy as np
+    with wave.open(path, "rb") as w:
+        return np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768.0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--shard", type=int, default=0)
@@ -103,7 +110,9 @@ def main():
                     wav = os.path.join(d, "c.wav")
                     try:
                         cut(ep["audioUrl"], start, clip_s, wav)
-                        segs, info = model.transcribe(wav, beam_size=2, word_timestamps=True, vad_filter=True,
+                        # 13 Dec: faster-whisper's own decoder (PyAV) failed on the runner with "open() got an
+                        # unexpected keyword argument 'metadata_errors'"; hand it samples read from the wav instead.
+                        segs, info = model.transcribe(read_wav(wav), beam_size=2, word_timestamps=True, vad_filter=True,
                                                       condition_on_previous_text=False)
                         words = [{"w": w.word, "s": w.start, "e": w.end, "p": w.probability}
                                  for seg in segs for w in (seg.words or [])]
