@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
@@ -79,10 +80,11 @@ class FeatureFlagsTest {
         compose.waitForIdle()
         compose.onNodeWithTag("settings_hidden_features").assertIsDisplayed()
         compose.onNodeWithText("Prüfungen").assertIsDisplayed()
-        compose.onNodeWithText("Aus", useUnmergedTree = true).performClick()
+        // Prüfungen is the first row; other flags also show "Aus".
+        compose.onAllNodesWithText("Aus", useUnmergedTree = true)[0].performClick()
         compose.waitForIdle()
         assertTrue(FeatureFlags.isEnabled(Feature.EXAMS))
         assertTrue(context.getSharedPreferences(FeatureFlags.FILE, Context.MODE_PRIVATE).getBoolean(Feature.EXAMS.key, false))
-        compose.onNodeWithText("An", useUnmergedTree = true).assertIsDisplayed()
+        compose.onAllNodesWithText("An", useUnmergedTree = true)[0].assertIsDisplayed()
     }
 }
