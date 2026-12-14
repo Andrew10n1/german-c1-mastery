@@ -23,7 +23,7 @@ enum class Feature(val key: String, val title: String, val description: String, 
         key = "schnell_hoeren",
         title = "Schnell-Hören",
         description = "Entdecken > Podcasts: schnelle Stellen echter Talk-Podcasts, nach gemessenem Tempo sortiert, als Diktat (Whisper-Transkript, modellgeschätzt).",
-        defaultOn = false
+        defaultOn = true
     ),
 }
 
