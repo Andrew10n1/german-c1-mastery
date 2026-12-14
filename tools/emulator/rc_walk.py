@@ -288,12 +288,21 @@ def walk_lesetexte(prefix):
 def walk_text_exercises(prefix):
     xml = ''
     found = False
-    for k in range(14):
-        sh('adb shell input swipe 540 1900 540 400 120', 20); time.sleep(1)
-        if k % 2 == 1:
-            xml = dump('%s_ex_scan_%d' % (prefix, k))
-            if tap(xml, ['Übungen starten'], ymin=300):
-                found = True; break
+    previous = None
+    stationary = 0
+    for k in range(22):
+        # Inside the padded LazyColumn, but left of the exercise controls.
+        # The inner page has large paragraphs, so do not stop just as the
+        # exercise heading first enters the viewport.
+        sh('adb shell input swipe 82 1900 82 610 350', 20); time.sleep(0.8)
+        xml = dump('%s_ex_scan_%d' % (prefix, k))
+        if tap(xml, ['Übungen starten'], ymin=580):
+            found = True; break
+        current = tuple(nodes(xml))
+        stationary = stationary + 1 if current and current == previous else 0
+        if stationary >= 2:
+            break
+        previous = current
     if not found:
         fails.append('%s exercises: "Übungen starten" not found under the text' % prefix); return
     time.sleep(2)
@@ -332,19 +341,29 @@ def walk_text_exercises(prefix):
     if not any(l.strip() in ('Weiter', 'Fertig') for l in labs):
         # The next-step button sits below the solution sentence, often under the dock: scroll and look again.
         previous = None
+        stationary = 0
         for k in range(8):
-            # Avoid starting over a tappable word or answer. On the reader's
-            # quiet edge a drag can scroll past reasons/feedback to Weiter.
-            sh('adb shell input swipe 34 1930 34 720 600', 20); time.sleep(1)
+            # x34 is outside the reader's actual padded scroll bounds. Start
+            # inside x58 and left of text buttons without opening word lookup.
+            sh('adb shell input swipe 82 1930 82 900 550', 20); time.sleep(1)
             xml = dump('%s_ex_answered_sw%d' % (prefix, k)); labs = labels(xml)
             current = tuple(nodes(xml))
-            if any(l.strip() in ('Weiter', 'Fertig') for l in labs) or (current and current == previous):
+            stationary = stationary + 1 if current and current == previous else 0
+            if any(l.strip() in ('Weiter', 'Fertig') for l in labs) or stationary >= 2:
                 break
             previous = current
     if not any(l.strip() in ('Weiter', 'Fertig') for l in labs):
         fails.append('%s exercises: no Weiter/Fertig after answering' % prefix)
+    elif tap(xml, ['Weiter', 'Fertig'], exact=True, ymin=580):
+        time.sleep(1)
+        next_xml = dump(prefix + '_ex_next')
+        shot(prefix + '_ex_next')
+        if any(l.startswith(('Übung 2 von', 'Geschafft:')) for l in labels(next_xml)):
+            passes.append('%s exercises answered and advanced' % prefix)
+        else:
+            fails.append('%s exercises: next question or completion did not appear after advancing' % prefix)
     else:
-        passes.append('%s exercises answered' % prefix)
+        fails.append('%s exercises: next control is not in the readable viewport' % prefix)
     check('%s exercises' % prefix)
 
 # Playback probe (8 Dec 2026): real decode on the emulator for one publisher MP4 (video feed) and one Commons WebM
