@@ -9,7 +9,9 @@
 /.idea/navEditor.xml
 /.idea/assetWizardSettings.xml
 .DS_Store
-/build
+# Gradle output at the root and in each top-level module.
+/build/
+/*/build/
 /captures
 .externalNativeBuild
 .cxx
@@ -31,4 +33,3 @@ agents.md
 
 __pycache__/
 *.pyc
-macrobenchmark/build/
