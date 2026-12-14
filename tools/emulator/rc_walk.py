@@ -701,6 +701,8 @@ def walk_podcasts_via_entdecken(prefix):
     if minutes_used() > 16:
         notes.append('%s: Podcasts playback leg skipped: %.0f min of the 35-min walk budget already used' % (prefix, minutes_used())); return
     # Podcasts is an Entdecken tab; its "Podcast-Mediathek" shelf link opens the old PodcastsScreen.
+    # 14 Dec: walk_resource_open leaves a reader open (no dock), so the 13 Dec smoke never saw the tabs; get back to the dock first.
+    back_to_dock()
     xml = dump(prefix + '_pod_dock')
     if not tap(xml, ['Entdecken'], exact=True, ymin=1800):
         notes.append(prefix + ': Entdecken tab not found: Podcasts playback leg NOT walked'); return
