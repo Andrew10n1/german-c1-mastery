@@ -218,6 +218,37 @@ class PrimaryNavigationDeviceTest {
         compose.onNodeWithTag("nav_session").assertIsSelected()
     }
 
+    @Test fun discoverSaveReopensTheSameCuratedSourceFromLibrary() {
+        val id = "bpb-zahlen-fakten"
+        val options = "explore_card_options_$id"
+        val save = "explore_card_save_$id"
+        await("nav_explore")
+        compose.onNodeWithTag("nav_explore").performClick().assertIsSelected()
+        await("explore_tab_MAGAZIN")
+        compose.onNodeWithTag("explore_tab_MAGAZIN").performClick().assertIsSelected()
+        compose.onNodeWithTag("explore_feed").performScrollToIndex(1)
+        await(options)
+        compose.onNodeWithTag(options).performScrollTo().assertIsDisplayed().performClick()
+        await(save)
+        compose.onNodeWithTag(save).performClick()
+        await("explore_card_trust_$id")
+        val saved = hasTestTag("explore_card_trust_$id") and hasText("Gemerkt", substring = true)
+        compose.waitUntil(8_000) { compose.onAllNodes(saved).fetchSemanticsNodes().isNotEmpty() }
+        capture("redesign-discovery-saved")
+        compose.onNodeWithTag("nav_library").performClick().assertIsSelected()
+        await("library_filter_1")
+        compose.onNodeWithTag("library_filter_1").performClick().assertIsSelected()
+        val source = "library_source_$id"
+        await(source)
+        compose.onNodeWithTag(source).assertIsDisplayed()
+        capture("redesign-library-saved-source")
+        compose.onNodeWithTag(source).performClick()
+        await("explore_open_original")
+        compose.onNodeWithTag("nav_explore").assertIsSelected()
+        compose.onNodeWithTag("explore_open_original").performScrollTo().assertIsDisplayed()
+        capture("redesign-source-reopened")
+    }
+
     @Test fun redesignedShellRetainsFocusAndTabReturn() {
         await("nav_session")
         await("heute_cover_headline")
