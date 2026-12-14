@@ -9,6 +9,7 @@ import com.example.HangWatchdogRule
 import com.example.audio.HybridC1AudioController
 import com.example.ui.components.visuallearning.ListeningReplayControls
 import com.example.ui.theme.GermanC1Theme
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -35,14 +36,17 @@ class ListeningReplayControlsTest {
             ApplicationProvider.getApplicationContext(), scope
         )
         try {
-        compose.setContent { GermanC1Theme { ListeningReplayControls(audioController = controller) } }
-        compose.waitForIdle()
-        for (tag in listOf("0_75", "1", "1_25", "1_5")) {
-            compose.onNodeWithTag("listening_replay_speed_$tag", useUnmergedTree = true).assertExists()
-        }
-        compose.onNodeWithTag("listening_replay_speed_1_25", useUnmergedTree = true).performClick()
-        compose.waitForIdle()
-        assertEquals(1.25f, controller.playbackSpeed, 0.001f)
+            val saved = CompletableDeferred<Float>()
+            compose.setContent {
+                GermanC1Theme { ListeningReplayControls(audioController = controller, readInitialSpeed = { saved.await() }) }
+            }
+            compose.waitForIdle()
+            for (tag in listOf("0_75", "1", "1_25", "1_5")) {
+                compose.onNodeWithTag("listening_replay_speed_$tag", useUnmergedTree = true).assertExists()
+            }
+            compose.onNodeWithTag("listening_replay_speed_1_25", useUnmergedTree = true).performClick()
+            saved.complete(1.0f)
+            compose.runOnIdle { assertEquals(1.25f, controller.playbackSpeed, 0.001f) }
         } finally {
             controller.release()
             scope.cancel()

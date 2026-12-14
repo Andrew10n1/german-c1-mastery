@@ -321,7 +321,8 @@ fun ListeningFocusCard(data: ListeningSupportData, modifier: Modifier = Modifier
 @Composable
 fun ListeningReplayControls(
     audioController: HybridC1AudioController?,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    readInitialSpeed: (suspend () -> Float)? = null,
 ) {
     val palette = LocalVibePalette.current
     DsCard(modifier = modifier.testTag("listening_replay")) {
@@ -338,7 +339,7 @@ fun ListeningReplayControls(
             var changedHere by remember(audioController) { mutableStateOf(false) }
             LaunchedEffect(audioController) {
                 if (audioController != null) {
-                    val savedSpeed = PodcastSpeedPrefs.read(context.podcastDataStore)
+                    val savedSpeed = readInitialSpeed?.invoke() ?: PodcastSpeedPrefs.read(context.podcastDataStore)
                     if (!changedHere) audioController.updateSpeed(savedSpeed)
                 }
             }
