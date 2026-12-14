@@ -44,6 +44,28 @@ data class OptimizedStintPlan(
  * and On-the-Fly Content Adaptation Engine (Zero Initial Assessment — Seeded from Profile).
  */
 object StintSequenceOptimizer {
+    private data class ReadingEnvelope(
+        val level: String, val genre: String, val seconds: Int, val taskShape: List<Pair<String, Int>>,
+    )
+
+    private data class ListeningEnvelope(
+        val pillar: C1Pillar, val level: String, val examPart: String,
+        val seconds: Int, val transcriptKind: String, val directlyPlayable: Boolean,
+        val taskShape: List<Triple<C1Pillar, Int, Int>>,
+    )
+
+    private fun <T, K> pickContentWithinEnvelope(
+        items: List<T>, rotation: Int, engine: TopicInterestEngine, profile: TopicInterestProfile,
+        envelope: (T) -> K, searchable: (T) -> String,
+    ): T? {
+        if (items.isEmpty()) return null
+        val start = Math.floorMod(rotation, items.size)
+        val baseline = items[start]
+        val key = envelope(baseline)
+        // Rotate the original list first so no-interest and no-match both return the original baseline.
+        val compatible = (items.drop(start) + items.take(start)).filter { envelope(it) == key }
+        return compatible[requireNotNull(engine.selectIndex(compatible.map(searchable), profile, 0))]
+    }
 
     /** True only when the beat carries the selected authentic source itself. */
     fun isAnchorLinkedTo(beat: DailySessionBeat, anchorId: String): Boolean =
@@ -136,38 +158,33 @@ object StintSequenceOptimizer {
         val pillarMap = snapshots.associateBy { it.pillar }
         val candidates = mutableListOf<DailySessionBeat>()
 
-        // Interest-aware content selection is separate from the skill-adaptation
-        // inputs above. Trusted sources are ranked by learner topics, then rotated
-        // deterministically among equally scored candidates.
+        // Pick a plan-compatible content family before looking at interests. A preference can swap
+        // the source inside that family, not change target skill, level, task shape, or allocated time.
         val topicEngine = TopicInterestEngine()
         val interestProfile = topicEngine.buildProfile(declaredInterestTopics, emptyList())
-        val readingCandidateTexts = readingPassages.map { "${it.title} ${it.domain} ${it.text.take(1200)}" }
-        // Listening sources need the richer transcript/probe/collocation contract
-        // before they can serve as a coherent learning anchor.
+        val selectedPassage = pickContentWithinEnvelope(
+            readingPassages, stintOffset, topicEngine, interestProfile,
+            envelope = { reading ->
+                ReadingEnvelope(reading.cefrLevel, reading.textType,
+                    SessionActivityDurationEstimator.estimateReadingSeconds(reading),
+                    reading.comprehensionTasks.map { it.type to it.options.size })
+            },
+            searchable = { "${it.title} ${it.domain} ${it.text.take(1200)}" },
+        )
+        // Keep the same strict lesson-anchor contract for Discover and Listen. If no
+        // such source exists, only standalone listening may draw on the wider trusted pool.
         val eligibleListeningMissions = AuthenticLessonEngine.eligibleMissions(authenticListeningMissions)
-        val listeningCandidateTexts = eligibleListeningMissions.map {
-            "${it.title} ${it.sourceName} ${it.contextTrack} ${it.listeningMissionDe}"
-        }
-        val selectedPassage = topicEngine.selectIndex(readingCandidateTexts, interestProfile, stintOffset)
-            ?.let { readingPassages[it] }
-        val selectedMission = topicEngine.selectIndex(listeningCandidateTexts, interestProfile, stintOffset)
-            ?.let { eligibleListeningMissions[it] }
-        // Listening activities must be drawn from the TRUST-GATED mission pool,
-        // not only from the stricter seven-stage lesson-eligible subset: a
-        // verified episode without curated in-transcript collocations is still
-        // valid authentic listening practice.
-        val listeningBeatTexts = authenticListeningMissions.map {
-            "${it.title} ${it.sourceName} ${it.listeningMissionDe}"
-        }
-        // One anchor: the listening beat must use the same mission the Discover
-        // beat references (selectedMission: trust-gated AND lesson-eligible)
-        // when one exists. Only when no eligible mission exists may it fall
-        // back to the wider trust-gated pool, so the session never silently
-        // mixes two missions. The wider pool still serves listening practice
-        // on days without a lesson-eligible mission.
-        val listeningBeatMission = selectedMission
-            ?: topicEngine.selectIndex(listeningBeatTexts, interestProfile, stintOffset)
-                ?.let { authenticListeningMissions[it] }
+        fun pickListening(pool: List<AuthenticListeningMission>) = pickContentWithinEnvelope(
+            pool, stintOffset, topicEngine, interestProfile,
+            envelope = { mission ->
+                ListeningEnvelope(mission.mappedPillar, mission.difficulty, mission.goetheExamPartTag,
+                    mission.segmentEndSec - mission.segmentStartSec, mission.transcriptOrigin, mission.audioUrl.isNotBlank(),
+                    mission.comprehensionProbes.map { Triple(it.pillar, it.difficulty, it.options.size) })
+            },
+            searchable = { "${it.title} ${it.sourceName} ${it.contextTrack} ${it.listeningMissionDe}" },
+        )
+        val selectedMission = pickListening(eligibleListeningMissions)
+        val listeningBeatMission = selectedMission ?: pickListening(authenticListeningMissions)
 
         // --- CANDIDATE D0: source-grounded DISCOVER prediction (§7.8) ---
         // The generic beat-type map deliberately has no DISCOVER type: authentic

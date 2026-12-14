@@ -18,10 +18,7 @@ object SessionActivityDurationEstimator {
         beat.writingPrompt?.let { prompt ->
             return secondsForWords(prompt.minWords, 24) + 90
         }
-        beat.readingPassage?.let { passage ->
-            val words = passage.text.trim().split(Regex("\\s+")).count { it.isNotBlank() }
-            return secondsForWords(words, 210) + passage.comprehensionTasks.size * 35 + 30
-        }
+        beat.readingPassage?.let { return estimateReadingSeconds(it) }
         beat.authenticListeningMission?.let { mission ->
             val audio = (mission.segmentEndSec - mission.segmentStartSec).coerceAtLeast(0)
             val replayCount = Regex("(?i)([1-4])-mal").find(beat.adaptation?.modifiedConstraintDe.orEmpty())
@@ -48,6 +45,11 @@ object SessionActivityDurationEstimator {
         if (beat.footballScenario != null) return 150
         if (beat.personalizedExercise != null) return 180
         return beat.estimatedMinutes.coerceAtLeast(0) * 60
+    }
+
+    fun estimateReadingSeconds(passage: com.example.domain.model.C1ReadingPassage): Int {
+        val words = passage.text.trim().split(Regex("\\s+")).count { it.isNotBlank() }
+        return secondsForWords(words, 210) + passage.comprehensionTasks.size * 35 + 30
     }
 
     fun totalSeconds(beats: List<DailySessionBeat>): Int =

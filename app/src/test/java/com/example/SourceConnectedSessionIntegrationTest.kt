@@ -143,7 +143,7 @@ class SourceConnectedSessionIntegrationTest {
     @Test
     fun `declared interests influence which eligible source becomes the anchor`() {
         val tech = passage("rp_tech", "Kuenstliche Intelligenz in der Medizin", "Technologie")
-        val culture = passage("rp_culture", "Die Kunst der Renaissance", "Kultur")
+        val culture = passage("rp_culture", "Die europäische Kunst der Renaissance", "Kultur")
         val techInterests = plan(interests = setOf("Technologie"), reading = listOf(tech, culture))
         val cultureInterests = plan(interests = setOf("Kultur"), reading = listOf(tech, culture))
         assertEquals("Technology interest should select the technology source", "rp_tech", techInterests.anchorId)
@@ -206,6 +206,33 @@ class SourceConnectedSessionIntegrationTest {
         assertEquals(a.orderedBeats.map { it.targetPillar to it.adaptation }, b.orderedBeats.map { it.targetPillar to it.adaptation })
         assertEquals(a.orderedBeats.map { beat -> beat.quizProbes.map { it.difficulty } }, b.orderedBeats.map { beat -> beat.quizProbes.map { it.difficulty } })
         assertEquals(a.orderedBeats.flatMap { it.srsCards }.map { it.card.id to it.isDue }, b.orderedBeats.flatMap { it.srsCards }.map { it.card.id to it.isDue })
+    }
+
+    @Test
+    fun `interest cannot exchange a reading slot for a longer harder or different task`() {
+        val baseline = passage("baseline", "Kultur und Geschichte", "Kultur")
+        val alternative = passage("alternative", "Thermomanagement und Mobilität", "Technologie").copy(
+            text = ("Technologie und Mobilität. ").repeat(600), cefrLevel = "C1+",
+        )
+        val base = plan(60, interests = emptySet(), reading = listOf(baseline, alternative))
+        val themed = plan(60, interests = setOf("Technologie"), reading = listOf(baseline, alternative))
+        assertEquals(baseline.id, base.anchorId)
+        assertEquals(base, themed)
+    }
+
+    @Test
+    fun `interest cannot exchange a listening slot for different pillar level or seconds`() {
+        val baseline = listening("baseline", "Kultur und Geschichte").copy(
+            audioUrl = "https://podcast-mp3.dradio.de/podcast.mp3", segmentEndSec = 90, difficulty = "C1.1",
+        )
+        val alternative = baseline.copy(id = "alternative", title = "Thermomanagement und Mobilität",
+            mappedPillar = C1Pillar.NOMINALISIERUNG, segmentEndSec = 120, difficulty = "C1.2")
+        val base = plan(60, interests = emptySet(), reading = emptyList(), missions = listOf(baseline, alternative))
+        val themed = plan(60, interests = setOf("Mobilität"), reading = emptyList(), missions = listOf(baseline, alternative))
+        val listened = base.orderedBeats.filter { it.authenticListeningMission != null }
+        assertTrue("A listening allocation is required to test the content envelope", listened.isNotEmpty())
+        assertTrue(listened.all { it.authenticListeningMission?.id == baseline.id })
+        assertEquals(base, themed)
     }
 
     @Test
