@@ -136,6 +136,20 @@ object GrammarPatternCatalog {
             hintDe = "Beim Verb bleibt das Adjektiv ohne Endung: Sie spricht deutlich, er arbeitet schnell.",
             topicTags = setOf("adverbial_endungslos")
         ),
+        // 14 Dec 2026: owner's recurring weaknesses. Real sentences with the adjective ending / the noun capitalisation
+        // masked (c1_cloze_gram_015 / 016, built by scripts/build_weakness_cloze.py); hints are drafts: EDITORIAL REVIEW.
+        GrammarPattern(
+            id = "adjektivendung",
+            nameDe = "Adjektivendungen",
+            hintDe = "Vor einem Nomen trägt das Adjektiv eine Endung: der neue Plan, ein neuer Plan, mit dem neuen Plan, mit neuem Plan.",
+            topicTags = setOf("adjektivendung")
+        ),
+        GrammarPattern(
+            id = "grossschreibung",
+            nameDe = "Nomen großschreiben",
+            hintDe = "Nach Artikel oder Adjektiv steht ein Nomen: Es wird großgeschrieben, auch aus Verben oder Adjektiven: das Lernen, das Gute.",
+            topicTags = setOf("grossschreibung")
+        ),
         // 9 Dec 2026: colloquial patterns, real sentences from Wiktionary/Tatoeba. Names and hints are drafts: EDITORIAL REVIEW.
         GrammarPattern(
             id = "umgangssprache_kontraktion",
