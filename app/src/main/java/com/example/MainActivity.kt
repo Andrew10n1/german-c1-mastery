@@ -734,10 +734,13 @@ fun GermanC1AppRoot(
                             },
                             onReviewWords = { openSubScreen(ROUTE_FLASHCARDS) }, // Karten üben (3 Dec 2026, Instinct): was the Üben hub
                             onOpenResource = { resource ->
-                                if (exploreOpenRoute(resource) == ExploreOpenRoute.READER) {
-                                    viewModel.openNativeArticle(resource)
+                                // Older bookmarks lack routing metadata. Prefer the current record
+                                // for the exact same URL; never replace it with a similarly named source.
+                                val currentSource = exploreUiState.report?.resources?.firstOrNull { it.url == resource.url } ?: resource
+                                if (exploreOpenRoute(currentSource) == ExploreOpenRoute.READER) {
+                                    viewModel.openNativeArticle(currentSource)
                                 } else {
-                                    pendingExploreResource = resource
+                                    pendingExploreResource = currentSource
                                     navigateTop(ROUTE_EXPLORE)
                                 }
                             },

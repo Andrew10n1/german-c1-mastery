@@ -2245,17 +2245,7 @@ class MainViewModel internal constructor(
     // "Merken" is a persisted bookmark list (title, source, link, summary). It does NOT
     // download anything, so the UI never calls it offline.
     private fun persistSavedResources(list: List<GermanLearningResource>) {
-        val arr = org.json.JSONArray()
-        list.forEach { r ->
-            arr.put(
-                org.json.JSONObject()
-                    .put("id", r.id).put("title", r.title).put("source", r.sourceName)
-                    .put("url", r.url).put("format", r.format.name).put("summary", r.summaryDe)
-                    .put("published", r.publishedAt ?: org.json.JSONObject.NULL)
-                    .put("access", r.accessNoteDe)
-            )
-        }
-        val json = arr.toString()
+        val json = SavedResourcesCodec.encode(list)
         launchGuarded { contentDataStore.edit { it[ContentPrefs.SAVED_RESOURCES] = json } }
     }
 
