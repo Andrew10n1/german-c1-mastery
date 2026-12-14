@@ -1,0 +1,35 @@
+name: Sonare Android CI setup
+description: Set up the Java, Android SDK and Gradle versions shared by Android CI jobs.
+runs:
+  using: composite
+  steps:
+    - name: Set up Java 25 (daemon criteria) + 21
+      uses: actions/setup-java@v6
+      with:
+        distribution: temurin
+        java-version: |
+          25
+          21
+
+    - name: Set up Android SDK command-line tools
+      uses: android-actions/setup-android@v4
+      with:
+        packages: platform-tools
+
+    - name: Install Android SDK packages
+      shell: bash
+      run: |
+        sdkmanager --install 'platforms;android-36' 'platforms;android-36.1' 'build-tools;36.0.0' 'build-tools;36.1.0' 'platform-tools'
+
+    - name: Set up Gradle 9.3.1
+      uses: gradle/actions/setup-gradle@v4
+      with:
+        gradle-version: "9.3.1"
+
+    - name: Make Gradle wrapper executable
+      shell: bash
+      run: chmod +x gradlew scripts/ci-gradle-retry.sh
+
+    - name: Report Gradle daemon JVM (OOM diagnosis, 1 Dec 2026, Instinct)
+      shell: bash
+      run: ./gradlew --version

@@ -96,33 +96,8 @@ jobs:
         run: |
           free -g | awk '/^Mem:/{print "RUNNER MEMORY: total=" $2 "GB free=" $4 "GB"}'
 
-      - name: Set up Java 25 (daemon criteria) + 21
-        uses: actions/setup-java@v6
-        with:
-          distribution: temurin
-          java-version: |
-            25
-            21
-
-      - name: Set up Android SDK command-line tools
-        uses: android-actions/setup-android@v4
-        with:
-          packages: platform-tools
-
-      - name: Install Android SDK packages
-        run: |
-          sdkmanager --install 'platforms;android-36' 'platforms;android-36.1' 'build-tools;36.0.0' 'build-tools;36.1.0' 'platform-tools'
-
-      - name: Set up Gradle 9.3.1
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: "9.3.1"
-
-      - name: Make Gradle wrapper executable
-        run: chmod +x gradlew scripts/ci-gradle-retry.sh
-
-      - name: Report Gradle daemon JVM (OOM diagnosis, 1 Dec 2026, Instinct)
-        run: ./gradlew --version
+      - name: Set up Android CI toolchain
+        uses: ./.github/actions/sonare-ci-setup
 
       - name: Restore Robolectric jar cache
         id: m2cache
@@ -426,33 +401,8 @@ jobs:
         run: |
           free -g | awk '/^Mem:/{print "RUNNER MEMORY: total=" $2 "GB free=" $4 "GB"}'
 
-      - name: Set up Java 25 (daemon criteria) + 21
-        uses: actions/setup-java@v6
-        with:
-          distribution: temurin
-          java-version: |
-            25
-            21
-
-      - name: Set up Android SDK command-line tools
-        uses: android-actions/setup-android@v4
-        with:
-          packages: platform-tools
-
-      - name: Install Android SDK packages
-        run: |
-          sdkmanager --install 'platforms;android-36' 'platforms;android-36.1' 'build-tools;36.0.0' 'build-tools;36.1.0' 'platform-tools'
-
-      - name: Set up Gradle 9.3.1
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: "9.3.1"
-
-      - name: Make Gradle wrapper executable
-        run: chmod +x gradlew scripts/ci-gradle-retry.sh
-
-      - name: Report Gradle daemon JVM (OOM diagnosis, 1 Dec 2026, Instinct)
-        run: ./gradlew --version
+      - name: Set up Android CI toolchain
+        uses: ./.github/actions/sonare-ci-setup
 
       - name: Restore shared Gradle build cache
         # continue-on-error (1 Dec 2026, Instinct): when the unit-tests job had
@@ -524,33 +474,8 @@ jobs:
         run: |
           free -g | awk '/^Mem:/{print "RUNNER MEMORY: total=" $2 "GB free=" $4 "GB"}'
 
-      - name: Set up Java 25 (daemon criteria) + 21
-        uses: actions/setup-java@v6
-        with:
-          distribution: temurin
-          java-version: |
-            25
-            21
-
-      - name: Set up Android SDK command-line tools
-        uses: android-actions/setup-android@v4
-        with:
-          packages: platform-tools
-
-      - name: Install Android SDK packages
-        run: |
-          sdkmanager --install 'platforms;android-36' 'platforms;android-36.1' 'build-tools;36.0.0' 'build-tools;36.1.0' 'platform-tools'
-
-      - name: Set up Gradle 9.3.1
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: "9.3.1"
-
-      - name: Make Gradle wrapper executable
-        run: chmod +x gradlew scripts/ci-gradle-retry.sh
-
-      - name: Report Gradle daemon JVM (OOM diagnosis, 1 Dec 2026, Instinct)
-        run: ./gradlew --version
+      - name: Set up Android CI toolchain
+        uses: ./.github/actions/sonare-ci-setup
 
       - name: Throwaway debug keystore (CI only; repo ignores debug.keystore)
         run: |
