@@ -1180,7 +1180,6 @@ object StintSequenceOptimizer {
             unresolvedMistakes = unresolvedMistakes,
             orderedSrs = orderedSrs,
             weekdayFocusSkills = weekdayFocusSkills,
-            declaredInterestTopics = declaredInterestTopics,
             skillGapBonuses = skillGapBonuses,
             fluencyFocus = fluencyFocus,
             readingPassages = readingPassages,
@@ -1298,7 +1297,6 @@ object StintSequenceOptimizer {
         unresolvedMistakes: List<MistakeLedgerEntity>,
         orderedSrs: List<PrioritizedSrsCard>,
         weekdayFocusSkills: Set<C1SkillDomain>,
-        declaredInterestTopics: Set<String>,
         skillGapBonuses: Map<C1SkillDomain, Float>,
         fluencyFocus: Set<C1SkillDomain> = emptySet(),
         readingPassages: List<C1ReadingPassage>,
@@ -1394,7 +1392,6 @@ object StintSequenceOptimizer {
             recentPerformanceScores = recentBySkill,
             dueSrsRatio = dueRatio,
             dueSrsCount = orderedSrs.count { it.isDue },
-            interestScores = DailySessionPlanner.interestScoresFor(declaredInterestTopics),
             weights = plannerWeights,
             fluencyFocus = fluencyFocus
         )
