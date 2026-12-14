@@ -176,11 +176,9 @@ fun CoachDebriefScreen(
             }
         }
 
-        // The coach speaks from one distinct card (Andrew's reference element):
-        // sparkle, "Dein Coach", ONE line. Flat ivory veil on charcoal, zero purple.
+        // The coach uses the shared glass panel with one short takeaway.
         GlassPanel(
-            modifier = Modifier.sonareSettle(delayMs = 320).testTag("debrief_coach_card"),
-            surfaceColors = listOf(ivory.copy(alpha = 0.05f), ivory.copy(alpha = 0.05f))
+            modifier = Modifier.sonareSettle(delayMs = 320).testTag("debrief_coach_card")
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
