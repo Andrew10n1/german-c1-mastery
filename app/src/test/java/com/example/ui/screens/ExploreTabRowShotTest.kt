@@ -7,6 +7,15 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.assertHeightIsAtLeast
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToIndex
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.resource.GermanLearningResource
@@ -65,5 +74,28 @@ class ExploreTabRowShotTest : BeatShotTestBase() {
         settle()
         compose.onNodeWithTag("explore_section_index").assertExists()
         shot("explore_tab_row_featured_390")
+    }
+    @Test
+    @Config(sdk = [35], qualifiers = "w320dp-h720dp-xhdpi")
+    fun completedTabIsReachableAndSelectedAtLargeText() {
+        val active = mutableStateOf(ExploreTab.MAGAZIN)
+        compose.setContent {
+            val density = LocalDensity.current.density
+            CompositionLocalProvider(LocalDensity provides Density(density, fontScale = 1.3f)) {
+                GermanC1Theme {
+                    Column(modifier = Modifier.fillMaxWidth().padding(horizontal = DsSpace.screenX)) {
+                        ExploreTabRow(selected = active.value, onSelect = { active.value = it })
+                    }
+                }
+            }
+        }
+        settle()
+        compose.onNodeWithTag("explore_section_index").performScrollToIndex(ExploreTab.ABGESCHLOSSEN.ordinal)
+        settle()
+        val completed = compose.onNodeWithTag("explore_tab_ABGESCHLOSSEN")
+        completed.assertIsDisplayed().assertHeightIsAtLeast(48.dp).performClick()
+        settle()
+        completed.assertIsSelected().assertIsDisplayed()
+        shot("explore_tab_completed_large_text_320")
     }
 }
