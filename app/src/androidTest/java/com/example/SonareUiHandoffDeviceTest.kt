@@ -80,6 +80,8 @@ class SonareUiHandoffDeviceTest {
         compose.onNodeWithTag("fsrs_status_active").assertDoesNotExist()
         compose.onNodeWithTag("fsrs_status_last_run").assertDoesNotExist()
         compose.onNodeWithTag("fsrs_status_held_out").assertDoesNotExist()
+        // Android may publish semantics before the window compositor catches up.
+        android.os.SystemClock.sleep(650)
         capture("ui3-fsrs-recollapsed")
     }
 
