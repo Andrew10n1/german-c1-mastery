@@ -6,6 +6,7 @@ import com.example.domain.engine.SessionDuration
 import com.example.domain.engine.SessionPhase
 import com.example.domain.engine.SessionProfile
 import com.example.domain.model.C1SkillDomain
+import java.security.MessageDigest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
@@ -51,6 +52,38 @@ class DailySessionPlannerTest {
                 }
             }
         }
+    }
+
+    @Test
+    fun exactPhaseAllocationsMatchPreRefactorForEveryProfileAndMinute() {
+        // Frozen from the two allocation policies before sharing the rounding loop.
+        // One line per target minute 1–60, seven comma-separated allocations in SessionPhase.LOOP order.
+        val expected = mapOf(
+            SessionProfile.BALANCED to "1a70b4dfbd7028e873b1c94886aa233dec2e90f661496ed0bb84c7e7fdae2829",
+            SessionProfile.READING to "0b8783c3036715d158c1db82ce8957b1f7a88352ba906f781da39bc512c2a70f",
+            SessionProfile.LISTENING to "1b2f059e8b245a223a7db44f27e2eb9bbbf16e28535f2eea977c20a52b541bc5",
+            SessionProfile.SPEAKING to "89f9751a05ad5cd7b8cca89ab5e5a460ac5beb7ce54a4caed4277a3c05a062f0",
+            SessionProfile.WRITING to "e8a3c6224c65cd62ccb9d1e6b4bc033ba2842fe66a2992b56f4fce0a5263bda7",
+            SessionProfile.SPRACHGEFUEHL to "e0afb7fc0bccf2ecaed23fca5ab7a8208bafd76dae4777fde3f969bf6d62b3f7",
+            SessionProfile.IMMERSION to "de165279a217e69120cbad00e3d01128681baa8e7158b53172aec93d20d25a07"
+        )
+        fun digest(budgetAt: (Int) -> Map<SessionPhase, Int>): String {
+            val snapshot = (1..60).joinToString("\n") { minute ->
+                val byPhase = budgetAt(minute)
+                assertEquals(SessionPhase.LOOP, byPhase.keys.toList())
+                assertEquals(minute, byPhase.values.sum())
+                byPhase.values.joinToString(",")
+            }
+            return MessageDigest.getInstance("SHA-256").digest(snapshot.toByteArray(Charsets.UTF_8))
+                .joinToString("") { (it.toInt() and 0xff).toString(16).padStart(2, '0') }
+        }
+        for (profile in SessionProfile.entries) {
+            assertEquals(profile.name, expected.getValue(profile), digest { minute ->
+                DailySessionPlanner.phaseBudgets(profile, SessionDuration.fromMinutes(minute), minute)
+            })
+        }
+        assertEquals("fluency", "fc8f37b8e69b487bf2fd0f5993f34fa9bcab4aba05b065f1cdef6fde7fc1e661",
+            digest(DailySessionPlanner::fluencyBudgets))
     }
 
     @Test
