@@ -296,7 +296,7 @@ fun HoerbuchShadowingScreen(
                             ) {
                                 Text("Sprachaufnahme erlauben?", style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 17.sp), color = Color.White)
                                 Text(
-                                    "Zum Nachsprechen nimmt die App kurz über das Mikrofon auf und lässt deine Sprache erkennen. Das passiert nur mit deiner Zustimmung. Du kannst sie jederzeit in Profil → Datenschutz widerrufen.",
+                                    "Die App nimmt kurz auf und lässt deine Sprache erkennen. Nur mit deiner Zustimmung, widerrufbar unter Profil → Datenschutz.",
                                     style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 15.sp, lineHeight = 22.sp),
                                     color = Color.White.copy(alpha = 0.85f)
                                 )
