@@ -1,5 +1,14 @@
 package com.example.ui.screens
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -195,14 +204,9 @@ internal fun StintCompletedCard(
                     color = palette.textSecondary
                 )
                 Text(
-                    text = "Du hast Fortschritte gemacht.",
-                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                    text = "Was lief gut, was kommt als Nächstes.",
+                    style = com.example.ui.ds.daylightSerif(22.sp),
                     color = palette.textPrimary
-                )
-                Text(
-                    text = "Sieh, was heute gut lief, woran wir arbeiten und wie die nächste Sitzung angepasst wird.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = palette.textSecondary
                 )
                 Spacer(Modifier.height(DsSpace.sm))
                 BeatPrimary(text = "Coach-Debrief öffnen", onClick = onOpenCoachDebrief, mood = DsMood.PRIMARY)
@@ -367,6 +371,20 @@ internal fun StintCompletedCard(
             }
         }
 
+        // Wave 4 (14 Dec 2026): the three detail panels (decision, next time, trajectory) sit one
+        // tap deeper; the hero, debrief and the coach's headline numbers stay in view.
+        var showDetails by remember { mutableStateOf(false) }
+        BeatGhost(
+            text = if (showDetails) "Details ausblenden" else "Details ansehen",
+            onClick = { showDetails = !showDetails },
+            testTag = "post_session_details_toggle"
+        )
+        AnimatedVisibility(
+            visible = showDetails,
+            enter = fadeIn() + expandVertically(),
+            exit = fadeOut() + shrinkVertically()
+        ) {
+        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.lg)) {
         // 2. WHAT THE COACH DECIDED
         if (adaptationSummary != null) {
             BeatPanel(modifier = Modifier.testTag("post_session_adaptation_card")) {
@@ -493,6 +511,9 @@ internal fun StintCompletedCard(
                     modifier = Modifier.weight(1f)
                 )
             }
+        }
+
+        }
         }
 
         // ACTIONS
