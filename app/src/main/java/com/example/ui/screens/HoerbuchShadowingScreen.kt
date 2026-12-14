@@ -275,19 +275,28 @@ fun HoerbuchShadowingScreen(
                     }
                     else -> {
                         Text("${item.clip.reader} · ${lib?.work(item.clip.workId)?.title.orEmpty()}".uppercase(), style = DaylightLabel, color = AccentText, maxLines = 1)
-                        Spacer(Modifier.height(10.dp))
+                        Spacer(Modifier.height(16.dp))
                         if (current != null && currentMarks.isNotEmpty()) {
                             // After an attempt the sentence itself shows what was heard, word by word.
                             MarkedSentenceText(currentMarks, Modifier.testTag("hoerbuch_shadowing_sentence"))
                         } else {
-                            Text(item.sentence.text, style = daylightReading(24.sp, 1.45f), color = Color.White, modifier = Modifier.testTag("hoerbuch_shadowing_sentence"))
+                            Text(item.sentence.text, style = daylightReading(30.sp, 1.4f), color = Color.White, modifier = Modifier.testTag("hoerbuch_shadowing_sentence"))
                         }
-                        Spacer(Modifier.height(10.dp))
+                        Spacer(Modifier.height(12.dp))
                         Text(
-                            "Hör die echte Stimme, sprich den Satz nach – mit gleichem Rhythmus und gleicher Betonung.",
+                            "Hör zu, dann sprich nach.",
                             style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 15.sp, lineHeight = 22.sp),
-                            color = Color.White.copy(alpha = 0.7f)
+                            color = Color.White.copy(alpha = 0.62f)
                         )
+                        if (current == null) {
+                            Spacer(Modifier.height(14.dp))
+                            SpeedChips(speedIndex, {
+                                speedTouched = true
+                                speedIndex = it
+                                player.setSpeed(AudioTransportLogic.speedAt(it))
+                                scope.launch { PodcastSpeedPrefs.write(context.applicationContext.podcastDataStore, AudioTransportLogic.speedAt(it)) }
+                            }, "hoerbuch_shadowing")
+                        }
                         if (consent == false) {
                             Spacer(Modifier.height(18.dp))
                             Column(
@@ -352,20 +361,15 @@ fun HoerbuchShadowingScreen(
                 else -> Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     // Live microphone level: fixed height so the layout does not jump when recording starts.
                     MicLevelMeter(speech.rmsLevel, speech.isListening)
-                    ImmersiveButton("Vorbild anhören", { playModel(item) }, "hoerbuch_shadowing_model", primary = false, accent = ac, icon = Icons.Rounded.PlayArrow)
-                    SpeedChips(speedIndex, {
-                        speedTouched = true
-                        speedIndex = it
-                        player.setSpeed(AudioTransportLogic.speedAt(it))
-                        scope.launch { PodcastSpeedPrefs.write(context.applicationContext.podcastDataStore, AudioTransportLogic.speedAt(it)) }
-                    }, "hoerbuch_shadowing")
+                    // One primary action (record), two quiet companions beneath it.
+                    ImmersiveButton(
+                        if (speech.isListening) "Aufnahme stoppen" else "Nachsprechen",
+                        { toggleRecord() }, "hoerbuch_shadowing_record", accent = ac,
+                        enabled = consent == true || speech.isListening,
+                        icon = if (speech.isListening) Icons.Rounded.Stop else Icons.Rounded.Mic
+                    )
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                        ImmersiveButton(
-                            if (speech.isListening) "Aufnahme stoppen" else "Nachsprechen",
-                            { toggleRecord() }, "hoerbuch_shadowing_record", Modifier.weight(1.4f), accent = ac,
-                            enabled = consent == true || speech.isListening,
-                            icon = if (speech.isListening) Icons.Rounded.Stop else Icons.Rounded.Mic
-                        )
+                        ImmersiveButton("Vorbild anhören", { playModel(item) }, "hoerbuch_shadowing_model", Modifier.weight(1f), primary = false, accent = ac, icon = Icons.Rounded.PlayArrow)
                         // Never a dead end: after an attempt "Nächster Satz", otherwise "Überspringen"
                         // (also when the recogniser errored or is offline).
                         ImmersiveButton(

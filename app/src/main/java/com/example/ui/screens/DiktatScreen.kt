@@ -209,13 +209,14 @@ fun DiktatScreen(
                     answer = ""
                     result = null
                 },
+                mood = if (onNext != null) com.example.ui.ds.DsMood.SECONDARY else com.example.ui.ds.DsMood.PRIMARY,
                 testTag = "diktat-retry",
             )
             if (onNext != null) {
                 DaylightPrimaryButton(
                     text = "Nächster Satz",
                     onClick = onNext,
-                    mood = com.example.ui.ds.DsMood.SECONDARY,
+                    mood = com.example.ui.ds.DsMood.PRIMARY,
                     testTag = "diktat-next",
                 )
             }

@@ -405,14 +405,8 @@ internal fun PlacementQuestionContent(
         Spacer(Modifier.height(6.dp))
         Text("SONARE · EINSTUFUNG", style = DaylightLabel, color = ac.glow)
         Spacer(Modifier.height(6.dp))
-        Text("Frage $number", style = daylightSerif(34.sp), color = Color.White, modifier = Modifier.testTag("placement_number"))
-        Spacer(Modifier.height(4.dp))
-        Text(
-            "Jede Antwort grenzt dein Niveau genauer ein.",
-            style = LabelBody.copy(fontSize = 14.sp),
-            color = Color.White.copy(alpha = 0.75f)
-        )
-        Spacer(Modifier.height(12.dp))
+        Text("Frage $number", style = daylightSerif(44.sp), color = Color.White, modifier = Modifier.testTag("placement_number"))
+        Spacer(Modifier.height(14.dp))
         Box(Modifier.fillMaxWidth().height(5.dp).clip(RoundedCornerShape(3.dp)).background(Color.White.copy(alpha = 0.14f)).testTag("placement_progress")) {
             Box(Modifier.fillMaxWidth(com.example.ui.ds.rememberSonareFill(progress, durationMs = 400)).fillMaxHeight().background(Brush.horizontalGradient(listOf(ac.glow, Color.White))))
         }
