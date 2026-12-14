@@ -187,8 +187,14 @@ class SonareNativeTempoDeviceTest {
             assertFalse(runBlocking { withTimeout(10_000) { store.data.first()[key] == true } })
             compose.onNodeWithTag("schnell_hoeren_record").performScrollTo().performClick()
             val permissionBefore = ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO)
-            compose.onNodeWithTag("schnell_hoeren_consent").performClick()
-            runBlocking { withTimeout(10_000) { store.data.first { it[key] == true } } }
+            compose.onNodeWithTag("schnell_hoeren_consent").performScrollTo().assertIsDisplayed().performClick()
+            // Wait for hidden consent and a real persisted opt-in independently. The former
+            // makes a missed off-screen tap distinguishable from a storage timeout.
+            compose.waitUntil(10_000) {
+                compose.onAllNodesWithTag("schnell_hoeren_consent_card").fetchSemanticsNodes().isEmpty()
+            }
+            assertTrue("Visible consent closed but voice opt-in was not persisted",
+                runBlocking { kotlinx.coroutines.withTimeoutOrNull(15_000) { store.data.first { it[key] == true } } != null })
             compose.onNodeWithTag("schnell_hoeren_record").assertIsEnabled()
             assertEquals("App opt-in is not an Android mic grant", permissionBefore,
                 ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO))
