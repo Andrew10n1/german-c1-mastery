@@ -204,10 +204,10 @@ internal fun ProfileBackupGroup(state: BackupUiState, actions: ProfileBackupActi
         title = "Sicherung",
         accent = SkillAccent.Lesen,
         modifier = modifier.testTag("backup_group"),
-        subtitle = "Kein Konto nötig. Deine Sicherung liegt in einer Datei, die du selbst aufbewahrst."
+        subtitle = "Kein Konto. Eine Datei, die du selbst aufbewahrst."
     ) {
         Text(
-            text = "Speichere die Datei, wo du willst (Drive, Dateien, USB). Auf einem neuen Handy wählst du sie aus, und dein Stand ist wieder da. Sonare lädt nichts hoch.",
+            text = "Ablegen, wo du willst (Drive, USB). Auf dem neuen Handy importieren. Sonare lädt nichts hoch.",
             style = androidx.compose.material3.MaterialTheme.typography.bodySmall,
             color = SonareColor.TextSecondary
         )

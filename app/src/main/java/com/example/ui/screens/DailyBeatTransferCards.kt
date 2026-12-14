@@ -1,5 +1,14 @@
 package com.example.ui.screens
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -195,14 +204,9 @@ internal fun StintCompletedCard(
                     color = palette.textSecondary
                 )
                 Text(
-                    text = "Du hast Fortschritte gemacht.",
-                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                    text = "Was lief gut, was kommt als Nächstes.",
+                    style = com.example.ui.ds.daylightSerif(22.sp),
                     color = palette.textPrimary
-                )
-                Text(
-                    text = "Sieh, was heute gut lief, woran wir arbeiten und wie die nächste Sitzung angepasst wird.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = palette.textSecondary
                 )
                 Spacer(Modifier.height(DsSpace.sm))
                 BeatPrimary(text = "Coach-Debrief öffnen", onClick = onOpenCoachDebrief, mood = DsMood.PRIMARY)
@@ -367,131 +371,147 @@ internal fun StintCompletedCard(
             }
         }
 
-        // 2. WHAT THE COACH DECIDED
-        if (adaptationSummary != null) {
-            BeatPanel(modifier = Modifier.testTag("post_session_adaptation_card")) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = "ENTSCHEIDUNG DEINES COACHS",
-                        style = com.example.ui.ds.DaylightLabel,
-                        color = palette.textSecondary
-                    )
-                    DsPill(
-                        text = if (adaptationSummary.strategyChanged) "Neue Strategie" else "Aktiv",
-                        mood = DsMood.PRIMARY
-                    )
-                }
-
-                Text(
-                    text = adaptationSummary.controllerDecisionHeadlineDe.ifBlank {
-                        "Strategie: ${adaptationSummary.strategyModeAfter.title}" +
-                            if (adaptationSummary.strategyChanged) " (angepasst)" else " (bleibt)"
-                    },
-                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                    color = palette.textPrimary
-                )
-
-                if (adaptationSummary.primaryAdaptationReasonDe.isNotBlank()) {
-                    Text(
-                        text = adaptationSummary.primaryAdaptationReasonDe,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = palette.textSecondary
-                    )
-                }
-            }
-
-            // 3. WHAT CHANGES NEXT TIME
-            if (adaptationSummary.adjustedPillarsSummary.isNotEmpty() ||
-                adaptationSummary.prunedLowRoiCount > 0 ||
-                adaptationSummary.nextStintPreviewTitles.isNotEmpty()
-            ) {
-                BeatPanel {
-                    Text(
-                        text = "DAS ÄNDERT SICH NÄCHSTES MAL",
-                        style = com.example.ui.ds.DaylightLabel,
-                        color = palette.textSecondary
-                    )
-                    if (adaptationSummary.adjustedPillarsSummary.isNotEmpty() || adaptationSummary.prunedLowRoiCount > 0) {
-                        FlowRow(
-                            horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
-                            verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
+        // Wave 4 (14 Dec 2026): the three detail panels (decision, next time, trajectory) sit one
+        // tap deeper; the hero, debrief and the coach's headline numbers stay in view.
+        var showDetails by rememberSaveable { mutableStateOf(false) }
+        BeatGhost(
+            text = if (showDetails) "Details ausblenden" else "Details ansehen",
+            onClick = { showDetails = !showDetails },
+            testTag = "post_session_details_toggle"
+        )
+        AnimatedVisibility(
+            visible = showDetails,
+            enter = fadeIn() + expandVertically(),
+            exit = fadeOut() + shrinkVertically()
+        ) {
+            Column(verticalArrangement = Arrangement.spacedBy(DsSpace.lg)) {
+                // 2. WHAT THE COACH DECIDED
+                if (adaptationSummary != null) {
+                    BeatPanel(modifier = Modifier.testTag("post_session_adaptation_card")) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
-                            adaptationSummary.adjustedPillarsSummary.forEach { tag ->
-                                DsPill(text = tag, mood = DsMood.SUCCESS)
+                            Text(
+                                text = "ENTSCHEIDUNG DEINES COACHS",
+                                style = com.example.ui.ds.DaylightLabel,
+                                color = palette.textSecondary
+                            )
+                            DsPill(
+                                text = if (adaptationSummary.strategyChanged) "Neue Strategie" else "Aktiv",
+                                mood = DsMood.PRIMARY
+                            )
+                        }
+
+                        Text(
+                            text = adaptationSummary.controllerDecisionHeadlineDe.ifBlank {
+                                "Strategie: ${adaptationSummary.strategyModeAfter.title}" +
+                                    if (adaptationSummary.strategyChanged) " (angepasst)" else " (bleibt)"
+                            },
+                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                            color = palette.textPrimary
+                        )
+
+                        if (adaptationSummary.primaryAdaptationReasonDe.isNotBlank()) {
+                            Text(
+                                text = adaptationSummary.primaryAdaptationReasonDe,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = palette.textSecondary
+                            )
+                        }
+                    }
+
+                    // 3. WHAT CHANGES NEXT TIME
+                    if (adaptationSummary.adjustedPillarsSummary.isNotEmpty() ||
+                        adaptationSummary.prunedLowRoiCount > 0 ||
+                        adaptationSummary.nextStintPreviewTitles.isNotEmpty()
+                    ) {
+                        BeatPanel {
+                            Text(
+                                text = "DAS ÄNDERT SICH NÄCHSTES MAL",
+                                style = com.example.ui.ds.DaylightLabel,
+                                color = palette.textSecondary
+                            )
+                            if (adaptationSummary.adjustedPillarsSummary.isNotEmpty() || adaptationSummary.prunedLowRoiCount > 0) {
+                                FlowRow(
+                                    horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
+                                    verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
+                                ) {
+                                    adaptationSummary.adjustedPillarsSummary.forEach { tag ->
+                                        DsPill(text = tag, mood = DsMood.SUCCESS)
+                                    }
+                                    if (adaptationSummary.prunedLowRoiCount > 0) {
+                                        DsPill(
+                                            text = "${adaptationSummary.prunedLowRoiCount} leichte Items gefiltert",
+                                            mood = DsMood.SECONDARY
+                                        )
+                                    }
+                                }
                             }
-                            if (adaptationSummary.prunedLowRoiCount > 0) {
-                                DsPill(
-                                    text = "${adaptationSummary.prunedLowRoiCount} leichte Items gefiltert",
-                                    mood = DsMood.SECONDARY
+                            adaptationSummary.nextStintPreviewTitles.take(1).forEach { line ->
+                                Text(
+                                    text = "Nächster Fokus: $line",
+                                    style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
+                                    color = palette.textPrimary,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis
                                 )
                             }
                         }
                     }
-                    adaptationSummary.nextStintPreviewTitles.take(1).forEach { line ->
+                }
+
+                // Long-term trajectory + session numbers, compact
+                BeatPanel(modifier = Modifier.testTag("post_session_completion_card")) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
                         Text(
-                            text = "Nächster Fokus: $line",
-                            style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
-                            color = palette.textPrimary,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis
+                            text = "C1-TRAJEKTORIE",
+                            style = com.example.ui.ds.DaylightLabel,
+                            color = palette.textSecondary
+                        )
+                        DsMonoValue(
+                            text = effectiveTrajectory?.let { "$effectiveCefr · $it%" }
+                                ?: trajectoryPendingLabel(adaptationSummary?.scoredAssessmentCount ?: 0),
+                            color = palette.textPrimary
+                        )
+                    }
+                    effectiveTrajectory?.let { trajectory ->
+                        DsLinearProgress(
+                            progress = (trajectory / 100f).coerceIn(0f, 1f),
+                            mood = DsMood.SUCCESS
+                        )
+                    }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(DsSpace.cardGap)
+                    ) {
+                        DsStatTile(
+                            value = adaptationSummary?.retentionAccuracyPercent?.let { "$it%" } ?: "—",
+                            label = "Abruf",
+                            sublabel = adaptationSummary?.retentionReviewCount?.let { "$it Wdh." },
+                            mood = DsMood.PRIMARY,
+                            modifier = Modifier.weight(1f)
+                        )
+                        DsStatTile(
+                            value = adaptationSummary?.transferAverageScorePercent?.let { "$it%" } ?: "—",
+                            label = "Transfer",
+                            sublabel = adaptationSummary?.transferAssessmentCount?.let { "$it Bew." },
+                            mood = DsMood.SECONDARY,
+                            modifier = Modifier.weight(1f)
+                        )
+                        DsStatTile(
+                            value = adaptationSummary?.let { "${it.elapsedDurationMinutes}/${it.plannedDurationMinutes}m" } ?: "—",
+                            label = "Zeit",
+                            mood = DsMood.SUCCESS,
+                            modifier = Modifier.weight(1f)
                         )
                     }
                 }
-            }
-        }
-
-        // Long-term trajectory + session numbers, compact
-        BeatPanel(modifier = Modifier.testTag("post_session_completion_card")) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = "C1-TRAJEKTORIE",
-                    style = com.example.ui.ds.DaylightLabel,
-                    color = palette.textSecondary
-                )
-                DsMonoValue(
-                    text = effectiveTrajectory?.let { "$effectiveCefr · $it%" }
-                        ?: trajectoryPendingLabel(adaptationSummary?.scoredAssessmentCount ?: 0),
-                    color = palette.textPrimary
-                )
-            }
-            effectiveTrajectory?.let { trajectory ->
-                DsLinearProgress(
-                    progress = (trajectory / 100f).coerceIn(0f, 1f),
-                    mood = DsMood.SUCCESS
-                )
-            }
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(DsSpace.cardGap)
-            ) {
-                DsStatTile(
-                    value = adaptationSummary?.retentionAccuracyPercent?.let { "$it%" } ?: "—",
-                    label = "Abruf",
-                    sublabel = adaptationSummary?.retentionReviewCount?.let { "$it Wdh." },
-                    mood = DsMood.PRIMARY,
-                    modifier = Modifier.weight(1f)
-                )
-                DsStatTile(
-                    value = adaptationSummary?.transferAverageScorePercent?.let { "$it%" } ?: "—",
-                    label = "Transfer",
-                    sublabel = adaptationSummary?.transferAssessmentCount?.let { "$it Bew." },
-                    mood = DsMood.SECONDARY,
-                    modifier = Modifier.weight(1f)
-                )
-                DsStatTile(
-                    value = adaptationSummary?.let { "${it.elapsedDurationMinutes}/${it.plannedDurationMinutes}m" } ?: "—",
-                    label = "Zeit",
-                    mood = DsMood.SUCCESS,
-                    modifier = Modifier.weight(1f)
-                )
             }
         }
 
