@@ -83,7 +83,7 @@ internal fun ExploreFeedCard(
     onToggleCompleted: (() -> Unit)? = null,
     height: Dp = 206.dp,
     titleSize: TextUnit = 26.sp,
-    /** Featured story shows the two-line standfirst; stream cards keep it to one line so the photo leads. */
+    /** Featured story shows the two-line standfirst; stream cards keep it to one line; 0 hides it (the compact half-width pair). */
     summaryLines: Int = 1,
     /** Index for the entrance stagger; null = appear instantly (lazy items re-entering the viewport). */
     enterIndex: Int? = null
@@ -175,10 +175,10 @@ internal fun ExploreFeedCard(
                 text = resource.title,
                 style = daylightSerif(titleSize),
                 color = ivory,
-                maxLines = if (summary.isEmpty()) 3 else 2,
+                maxLines = if (summary.isEmpty() || summaryLines <= 0) 3 else 2,
                 overflow = TextOverflow.Ellipsis
             )
-            if (summary.isNotEmpty()) {
+            if (summary.isNotEmpty() && summaryLines > 0) {
                 Spacer(Modifier.height(4.dp))
                 Text(
                     text = summary,
@@ -211,7 +211,7 @@ internal fun ExploreFeedCard(
                     text = trust,
                     style = DaylightLabel,
                     color = SbeColors.TextTertiary,
-                    maxLines = 2,
+                    maxLines = if (summaryLines <= 0) 1 else 2,
                     overflow = TextOverflow.Ellipsis
                 )
             }

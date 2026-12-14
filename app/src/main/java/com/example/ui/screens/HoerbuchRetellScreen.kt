@@ -185,9 +185,9 @@ fun HoerbuchRetellScreen(
                     else -> {
                         val work = lib?.work(clip.workId)
                         Text("${clip.reader} · ${work?.title.orEmpty()}".uppercase(), style = DaylightLabel, color = AccentText, maxLines = 1)
-                        Text(clip.sectionTitle.ifBlank { work?.title.orEmpty() }, style = daylightSerif(28.sp), color = Color.White)
+                        Text(clip.sectionTitle.ifBlank { work?.title.orEmpty() }, style = daylightSerif(34.sp), color = Color.White)
                         Text(
-                            "Hör den ganzen Ausschnitt, ohne mitzulesen. Erzähl dann in eigenen Worten nach, worum es geht – vier bis sechs Sätze. Du kannst in mehreren Anläufen sprechen.",
+                            "Hör zu, dann erzähl in eigenen Worten nach: vier bis sechs Sätze.",
                             style = bodyStyle, color = Color.White.copy(alpha = 0.75f), modifier = Modifier.testTag("hoerbuch_retell_hint")
                         )
                         ImmersiveButton(
@@ -306,7 +306,7 @@ private fun RetellResultCard(result: RetellCoverage.Result) {
             Text("Nicht vorgekommen: " + result.missed.joinToString(", "), style = bodyStyle, color = Color.White.copy(alpha = 0.7f))
         }
         Text(
-            "Regelbasiert gezählt, ohne KI: welche Inhaltswörter des Originals in deiner Nacherzählung vorkommen. Das ist keine Note für dein Deutsch; eigene Worte für denselben Inhalt zählen hier nicht mit.",
+            "Gezählt ohne KI. Keine Note für dein Deutsch; eigene Worte zählen hier nicht mit.",
             style = bodyStyle.copy(fontSize = 13.sp), color = Color.White.copy(alpha = 0.6f), modifier = Modifier.testTag("hoerbuch_retell_note")
         )
     }
@@ -345,7 +345,7 @@ private fun RetellDeliveryCard(d: RetellDelivery.Result) {
             style = bodyStyle, color = Color.White.copy(alpha = 0.9f), modifier = Modifier.testTag("hoerbuch_retell_fillers")
         )
         Text(
-            "Regelbasiert gezählt, ohne KI und ohne Bewertung deiner Grammatik oder Aussprache. Das Tempo gilt nur für die gemessene Sprechzeit; Pausen zwischen den Anläufen zählen nicht.",
+            "Gezählt ohne KI, keine Bewertung von Grammatik oder Aussprache. Pausen zwischen den Anläufen zählen nicht.",
             style = bodyStyle.copy(fontSize = 13.sp), color = Color.White.copy(alpha = 0.6f), modifier = Modifier.testTag("hoerbuch_retell_delivery_note")
         )
     }

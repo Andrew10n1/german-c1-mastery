@@ -275,8 +275,10 @@ fun UebenHubScreen(
             Column(modifier = Modifier.testTag("uben_module_check_empty")) {
                 com.example.ui.ds.DsStateView(
                     kind = com.example.ui.ds.DsStateKind.EMPTY,
-                    title = "Keine Module verfügbar",
-                    body = "Das hat gerade nicht geklappt. Versuch es gleich nochmal.",
+                    title = "Noch keine Module-Checks",
+                    body = "Die Module sind fest in der App. Lade sie neu, indem du Trainieren schließt und wieder öffnest. Bis dahin: Grammatik.",
+                    actionLabel = "Grammatik üben",
+                    onAction = onGrammar,
                     visual = { com.example.ui.ds.DaylightEmptyVisual(com.example.ui.ds.EmptyVisualKind.WORDS) }
                 )
             }

@@ -76,6 +76,7 @@ import com.example.ui.ds.ExamTileState
 import com.example.ui.ds.ExamTopBar
 import com.example.ui.ds.PaletteB
 import com.example.ui.ds.daylightSerif
+import com.example.ui.ds.sonareSettle
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -148,17 +149,16 @@ fun HoerenUebungScreen(
                             Text(set.article, style = daylightSerif(34.sp).copy(fontWeight = FontWeight.Normal, lineHeight = 38.sp), color = Color.White, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().testTag("hoeren_uebung_head"), maxLines = 3)
                             Spacer(Modifier.height(14.dp))
                             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { GlassChip("$n Fragen"); GlassChip("Tippe zum Anhören") }
                                 // 7 Dec 2026: owner rule, model-drafted items are always labelled on the screen itself.
-                                GlassChip("Fragen modellgeschätzt, Audio echt")
+                                FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(8.dp)) { GlassChip("$n Fragen"); GlassChip("Fragen modellgeschätzt, Audio echt") }
                             }
                             Spacer(Modifier.height(24.dp))
-                            ImmersiveButton("Anhören", { play(set) }, "hoeren_uebung_play", primary = false, accent = ac, icon = Icons.Rounded.PlayArrow)
+                            ImmersiveButton("Anhören", { play(set) }, "hoeren_uebung_play", primary = true, accent = ac, icon = Icons.Rounded.PlayArrow)
                         }
                         step <= n -> {
                             val item = set.items[step - 1]
                             val chosen = picked[item.n]
-                            Text("%02d".format(step), style = daylightSerif(34.sp).copy(fontWeight = FontWeight.Normal, lineHeight = 38.sp), color = ac.glow, modifier = Modifier.fillMaxWidth())
+                            // The step is already shown in the top bar. Lead with the question, not a second counter.
                             // 7 Dec 2026: question type and the per-question "modellgeschätzt" label (owner rule).
                             FlowRow(Modifier.fillMaxWidth().padding(bottom = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 GlassChip(HoerenQuestionType.labelDe(item.type), Modifier.testTag("hoeren_uebung_q_type"))
@@ -185,7 +185,7 @@ fun HoerenUebungScreen(
                                     "Beleg im Text: \u201E${item.evidence}\u201C"
                                 }
                                 Text(evidenceLine, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 15.sp, lineHeight = 22.sp), color = Color.White.copy(alpha = 0.8f),
-                                    modifier = Modifier.fillMaxWidth().testTag("hoeren_uebung_evidence"))
+                                    modifier = Modifier.fillMaxWidth().sonareSettle().testTag("hoeren_uebung_evidence"))
                             }
                             Spacer(Modifier.height(12.dp))
                             // Reuses the in-app report path (Profil > KI-Inhalte melden); stored on the device, no backend.
@@ -211,7 +211,8 @@ fun HoerenUebungScreen(
                 }
                 Spacer(Modifier.height(12.dp))
                 when {
-                    step == 0 -> ImmersiveButton("Zu den Fragen", { step = 1 }, "hoeren_uebung_start", accent = ac, icon = Icons.AutoMirrored.Rounded.ArrowForward)
+                    // Listening is the primary action here. Questions remain available without a playback prerequisite.
+                    step == 0 -> ImmersiveButton("Zu den Fragen", { step = 1 }, "hoeren_uebung_start", primary = false, accent = ac, icon = Icons.AutoMirrored.Rounded.ArrowForward)
                     step <= n -> {
                         val item = set.items[step - 1]
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {

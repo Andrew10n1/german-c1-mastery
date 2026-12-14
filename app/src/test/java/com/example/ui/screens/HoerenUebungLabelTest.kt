@@ -5,10 +5,13 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.assertHasClickAction
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import com.example.data.curriculum.HoerenPracticeItem
 import com.example.data.curriculum.HoerenPracticeSet
 import com.example.ui.theme.GermanC1Theme
@@ -66,6 +69,29 @@ class HoerenUebungLabelTest {
     @Test fun listenStepSaysQuestionsAreModelDraftedAndAudioIsReal() {
         show(0)
         compose.onNodeWithText("Fragen modellgeschätzt, Audio echt", useUnmergedTree = true).assertExists()
+    }
+
+    @Test fun questionsCanStartWithoutPlaybackAndKeepReplayAndAnswerEvidence() {
+        show(0)
+        compose.onNodeWithTag("hoeren_uebung_play").assertHasClickAction().assertIsEnabled()
+        compose.onNodeWithTag("hoeren_uebung_start").assertIsEnabled().performClick()
+        settle()
+        compose.onNodeWithTag("hoeren_uebung_play").assertDoesNotExist()
+        compose.onNodeWithTag("hoeren_uebung_step", useUnmergedTree = true).assertTextEquals("Frage 1 von 2")
+        compose.onNodeWithText("01", useUnmergedTree = true).assertDoesNotExist()
+        compose.onNodeWithTag("hoeren_uebung_q_drafted", useUnmergedTree = true).assertExists()
+        compose.onNodeWithTag("hoeren_uebung_replay").assertHasClickAction().assertIsEnabled()
+        compose.onNodeWithTag("hoeren_uebung_evidence", useUnmergedTree = true).assertDoesNotExist()
+        compose.onNodeWithTag("hoeren_uebung_next_q").assertDoesNotExist()
+
+        compose.onNodeWithTag("hoeren_uebung_opt_1_a").performClick()
+        settle()
+        compose.onNodeWithTag("hoeren_uebung_evidence", useUnmergedTree = true).assertExists()
+        compose.onNodeWithTag("hoeren_uebung_next_q").assertIsEnabled().performClick()
+        settle()
+        compose.onNodeWithTag("hoeren_uebung_step", useUnmergedTree = true).assertTextEquals("Frage 2 von 2")
+        compose.onNodeWithTag("hoeren_uebung_evidence", useUnmergedTree = true).assertDoesNotExist()
+        compose.onNodeWithTag("hoeren_uebung_replay").assertHasClickAction().assertIsEnabled()
     }
 
     @Test fun questionCarriesTheModelDraftedChipAndATypeChip() {

@@ -475,6 +475,7 @@ fun ExploreScreen(
                                 onToggleSave = { onToggleSave(videoStory) },
                                 height = 224.dp,
                                 titleSize = 22.sp,
+                                summaryLines = 0,
                                 enterIndex = if (entered) null else 2,
                                 modifier = Modifier.weight(1f)
                             )
@@ -488,6 +489,7 @@ fun ExploreScreen(
                                 onToggleSave = { onToggleSave(podcastStory) },
                                 height = 224.dp,
                                 titleSize = 22.sp,
+                                summaryLines = 0,
                                 enterIndex = if (entered) null else 3,
                                 modifier = Modifier.weight(1f)
                             )
