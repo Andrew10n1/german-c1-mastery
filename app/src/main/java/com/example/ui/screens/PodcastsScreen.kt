@@ -480,7 +480,7 @@ private fun PodcastList(
                 }
             }) { row ->
                 when (row) {
-                    is PodcastRow.Header -> ShowHeader(row.show)
+                    is PodcastRow.Header -> ShowHeader(row.show, catalogue?.entries?.count { it.showId == row.show.id } ?: 0)
                     is PodcastRow.Episode -> EpisodeCard(row.entry, onClick = { onOpen(row.entry) })
                 }
             }
@@ -497,13 +497,47 @@ private fun PodcastList(
     }
 }
 
+/** A violet-family tile colour per show (hue 255..285, stable per id): violet-only art direction, no theme colours. */
+internal fun podcastShowTileColor(showId: String): androidx.compose.ui.graphics.Color {
+    val hue = 255f + (Math.abs(showId.hashCode()) % 31)
+    return androidx.compose.ui.graphics.Color.hsv(hue, 0.55f, 0.50f)
+}
+
+/** First letter of the show title for the tile; "?" never shows because a blank title falls back to a dot. */
+internal fun podcastShowInitial(title: String): String =
+    title.trim().firstOrNull { it.isLetterOrDigit() }?.uppercase() ?: "\u00B7"
+
+/** One short meta line: publisher and episode count. */
+internal fun podcastShowMeta(publisher: String, count: Int): String =
+    listOfNotNull(publisher.takeIf { it.isNotBlank() }, if (count > 0) (if (count == 1) "1 Folge" else "$count Folgen") else null)
+        .joinToString(" · ")
+
 @Composable
-private fun ShowHeader(show: PodcastShow) {
-    Column(Modifier.fillMaxWidth().padding(top = 20.dp).testTag("podcast_show_${show.id}")) {
-        SbeKicker(show.publisher)
-        Spacer(Modifier.height(4.dp))
-        SbeTitle(text = show.title, size = 28.sp, maxLines = 2)
-        // 14 Dec: the show description (often licence text) moved out of the list; the episode detail carries the source.
+private fun ShowHeader(show: PodcastShow, episodeCount: Int) {
+    Row(
+        Modifier.fillMaxWidth().padding(top = 24.dp).testTag("podcast_show_${show.id}"),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(14.dp)
+    ) {
+        Box(
+            Modifier.size(52.dp).clip(RoundedCornerShape(14.dp))
+                .background(androidx.compose.ui.graphics.Brush.linearGradient(
+                    listOf(podcastShowTileColor(show.id), podcastShowTileColor(show.id).copy(alpha = 0.55f))
+                )),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(podcastShowInitial(show.title), style = com.example.ui.ds.daylightSerif(26.sp), color = androidx.compose.ui.graphics.Color.White)
+        }
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            SbeTitle(text = show.title, size = 24.sp, maxLines = 2)
+            val meta = podcastShowMeta(show.publisher, episodeCount)
+            if (meta.isNotEmpty()) {
+                Text(
+                    meta, style = androidx.compose.material3.MaterialTheme.typography.bodySmall,
+                    color = SbeColors.TextSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis
+                )
+            }
+        }
     }
 }
 
