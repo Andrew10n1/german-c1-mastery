@@ -3,14 +3,11 @@ package com.example.ui.screens
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.foundation.border
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import com.example.ui.ds.DaylightLabel
@@ -20,26 +17,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.offset
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.TextButton
-import androidx.compose.ui.platform.LocalContext
-import com.example.data.library.LibraryCollection
-import com.example.data.library.LibraryCollectionOps
-import com.example.data.library.LibraryCollectionsStore
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -55,7 +38,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.text.font.FontWeight
@@ -251,14 +233,26 @@ private fun WordsWall(
     }
     val narrowed = wordQuery.isNotBlank()
     Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
-        // One primary action (3 Dec 2026, Instinct, Andrew): flashcards, not the Üben hub.
-        // 6 Dec 2026 (worker 3, rc-3 critique): full-width Primary like the Heute CTA, not a
-        // left-floating compact button.
-        com.example.ui.ds.AppButton(
-            text = "Karten üben",
-            onClick = onReviewWords,
-            tag = "library_words_review"
-        )
+        // Keep the glossary and its practice shortcut visually separate.
+        Column(
+            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp))
+                .background(SbeColors.Surface1).padding(DsSpace.md),
+            verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
+        ) {
+            SbeKicker("Wiederholen")
+            if (dueReviewCount > 0) {
+                Text(
+                    text = if (dueReviewCount == 1) "1 Karte ist fällig" else "$dueReviewCount Karten sind fällig",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = SbeColors.TextSecondary
+                )
+            }
+            com.example.ui.ds.AppButton(
+                text = "Karten üben",
+                onClick = onReviewWords,
+                tag = "library_words_review"
+            )
+        }
         if (words.size > 5) {
             OutlinedTextField(
                 value = wordQuery,
@@ -455,8 +449,8 @@ private fun SourcesIndex(
         Text(
             text = heading,
             style = DaylightLabel,
-            color = SbeColors.TextTertiary,
-            modifier = Modifier.padding(top = DsSpace.md)
+            color = SbeColors.AccentText,
+            modifier = Modifier.semantics { heading() }
         )
         if (resources.size > 5) {
             OutlinedTextField(
@@ -485,34 +479,32 @@ private fun SourcesIndex(
                     modifier = Modifier.padding(top = DsSpace.sm)
                 )
             }
-            val rowShape = RoundedCornerShape(16.dp)
-            // Flat Surface 1 row (no shadow, no translucent glass): the page behind never shows through.
+            // A shelf index, not another discovery feed: numbered entries separated by rules.
+            val rule = SbeColors.Hairline
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .sbeEnter(index, enabled = index < 6 && sourceQuery.isBlank())
                     .sbePress(onClick = { onOpenResource(resource) }, onClickLabel = "Quelle öffnen")
                     .testTag("library_source_${resource.id}")
-                    .clip(rowShape)
-                    .background(SbeColors.Surface1)
-                    .border(1.dp, SbeColors.Hairline, rowShape)
+                    .drawBehind {
+                        drawLine(rule, Offset(0f, size.height), Offset(size.width, size.height), strokeWidth = 1.dp.toPx())
+                    }
                     .heightIn(min = 64.dp)
-                    .padding(DsSpace.lg),
+                    .padding(vertical = DsSpace.md),
                 verticalAlignment = Alignment.Top
             ) {
                 Text(
                     text = (index + 1).toString().padStart(2, '0'),
                     style = DaylightLabel,
                     color = SbeColors.TextTertiary,
-                    modifier = Modifier.width(30.dp).padding(top = 6.dp)
+                    modifier = Modifier.widthIn(min = 34.dp).padding(end = 8.dp, top = 6.dp)
                 )
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = resource.title,
                         style = daylightSerif(24.sp),
-                        color = SbeColors.TextPrimary,
-                        maxLines = 3,
-                        overflow = TextOverflow.Ellipsis
+                        color = SbeColors.TextPrimary
                     )
                     // 6 Dec 2026 (worker 3, item 3): format (when not already the group header),
                     // source and the real publish date on the meta line; the stored summary
@@ -548,7 +540,7 @@ private fun SourcesIndex(
         }
         if (resources.size > 10 && sourceQuery.isBlank()) {
             Text(
-                text = if (expanded) "Weniger" else "+${resources.size - 10}",
+                text = if (expanded) "Weniger Quellen anzeigen" else "${resources.size - 10} weitere Quellen anzeigen",
                 style = DaylightLabel,
                 color = SbeColors.AccentText,
                 modifier = Modifier.heightIn(min = 48.dp)
@@ -667,7 +659,7 @@ private fun BibliothekPage(
                         .widthIn(max = 620.dp)
                         .fillMaxWidth()
                         .padding(horizontal = 20.dp)
-                        .padding(top = DsSpace.lg, bottom = 120.dp),
+                        .padding(top = DsSpace.md, bottom = 120.dp),
                     verticalArrangement = Arrangement.spacedBy(DsSpace.sectionGap),
                     content = content
                 )
@@ -676,114 +668,44 @@ private fun BibliothekPage(
     }
 }
 
-/**
- * Wörter / Texte as one segmented control: two equal 48dp segments inside a glass track. The lit
- * segment is one violet pill that glides between the halves on a spring (premium pass, 12 Dec 2026),
- * so switching feels physical instead of a colour swap.
- */
+/** Two collection tabs, with focus/selection and a reading-room link kept separate. */
 @Composable
 private fun BibliothekFilterChips(selected: Int, onSelect: (Int) -> Unit) {
-    val labels = listOf("Wörter", "Texte")
-    val track = RoundedCornerShape(16.dp)
-    val segment = RoundedCornerShape(12.dp)
-    androidx.compose.foundation.layout.BoxWithConstraints(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(track)
-            .background(
-                Brush.verticalGradient(listOf(SbeColors.Surface2.copy(alpha = 0.9f), SbeColors.Surface1))
-            )
-            .border(1.dp, SbeColors.Hairline, track)
-            .padding(4.dp)
-    ) {
-        val half = (maxWidth - 4.dp) / 2
-        val x by androidx.compose.animation.core.animateDpAsState(
-            targetValue = if (selected == 0) 0.dp else half + 4.dp,
-            animationSpec = androidx.compose.animation.core.spring(dampingRatio = 0.78f, stiffness = 420f),
-            label = "library_segment"
-        )
-        Box(
-            modifier = Modifier
-                .offset(x = x)
-                .width(half)
-                .heightIn(min = 48.dp)
-                .clip(segment)
-                .background(
-                    Brush.verticalGradient(
-                        listOf(SbeColors.Accent.copy(alpha = 0.42f), SbeColors.Accent.copy(alpha = 0.18f))
-                    )
+    Row(modifier = Modifier.fillMaxWidth().selectableGroup()) {
+        listOf("Wörter", "Texte").forEachIndexed { index, label ->
+            val on = index == selected
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .heightIn(min = 48.dp)
+                    .selectable(selected = on, role = Role.RadioButton, onClick = { onSelect(index) })
+                    .testTag("library_filter_$index"),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Bottom
+            ) {
+                Text(
+                    text = label,
+                    style = MaterialTheme.typography.labelLarge,
+                    color = if (on) SbeColors.TextPrimary else SbeColors.TextSecondary,
+                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 14.dp)
                 )
-                .border(1.dp, SbeColors.Accent.copy(alpha = 0.7f), segment)
-        )
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
-            modifier = Modifier.fillMaxWidth().selectableGroup()
-        ) {
-            labels.forEachIndexed { index, label ->
-                val on = index == selected
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .heightIn(min = 48.dp)
-                        .clip(segment)
-                        .selectable(selected = on, role = Role.RadioButton, onClick = { onSelect(index) })
-                        .padding(horizontal = 18.dp, vertical = 10.dp)
-                        .testTag("library_filter_$index"),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = label,
-                        style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 15.sp, fontWeight = if (on) FontWeight.SemiBold else FontWeight.Medium),
-                        color = if (on) SbeColors.TextPrimary else SbeColors.TextSecondary,
-                        maxLines = 1
-                    )
-                }
+                Box(Modifier.fillMaxWidth().height(2.dp).background(if (on) SbeColors.Accent else SbeColors.Hairline))
             }
         }
     }
 }
 
-/**
- * Bibliothek masthead (editorial pass, 7 Dec 2026): a photograph that fades into the canvas,
- * kicker row with the Lesen action, serif "Fundstücke" and a plain-sentence summary. No hard-coded
- * status-bar offset, no caps wall: the count line reads as a sentence.
- */
+/** Compact collection masthead, without a decorative image duplicating discovery's lead art. */
 @Composable
 private fun BibliothekHero(summary: String, onOpenReadingRoom: () -> Unit) {
-    Box(modifier = Modifier.fillMaxWidth()) {
-        androidx.compose.foundation.Image(
-            painter = androidx.compose.ui.res.painterResource(com.example.ui.ds.DaylightPlaces.hamburg),
-            contentDescription = null,
-            contentScale = androidx.compose.ui.layout.ContentScale.Crop,
-            alignment = androidx.compose.ui.BiasAlignment(0f, -0.2f),
-            modifier = Modifier.matchParentSize()
-        )
-        Box(
-            modifier = Modifier.matchParentSize().background(
-                Brush.verticalGradient(
-                    0f to SbeColors.Canvas.copy(alpha = 0.45f),
-                    0.5f to SbeColors.Canvas.copy(alpha = 0.78f),
-                    1f to SbeColors.Canvas
-                )
-            )
-        )
-        // Living violet light over the photo fade (premium pass): the masthead breathes like Studio's.
-        com.example.ui.ds.SonareAurora(modifier = Modifier.matchParentSize(), weightTop = 0.9f, intensity = 0.7f)
+    Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
         Column(
-            modifier = Modifier
-                .align(Alignment.TopCenter)
-                .widthIn(max = 620.dp)
-                .fillMaxWidth()
-                .padding(horizontal = 20.dp)
-                .padding(top = 64.dp, bottom = 8.dp)
-                .sbeEnter(0)
+            modifier = Modifier.widthIn(max = 620.dp).fillMaxWidth()
+                .padding(horizontal = 20.dp, vertical = DsSpace.sm),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
+            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 SbeKicker("Bibliothek", modifier = Modifier.weight(1f))
-                // Link to discovery without hosting a separate content catalogue.
                 com.example.ui.ds.AppButton(
                     text = "Entdecken",
                     onClick = onOpenReadingRoom,
@@ -792,15 +714,8 @@ private fun BibliothekHero(summary: String, onOpenReadingRoom: () -> Unit) {
                     tag = "library_reading_room"
                 )
             }
-            SbeTitle(text = "Fundstücke", size = 44.sp, maxLines = 2)
-            Spacer(Modifier.height(6.dp))
-            Text(
-                text = summary,
-                style = DaylightLabel.copy(fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.sp, fontWeight = FontWeight.Normal),
-                color = SbeColors.TextSecondary,
-                maxLines = 3,
-                overflow = TextOverflow.Ellipsis
-            )
+            SbeTitle(text = "Fundstücke", size = 40.sp, maxLines = 2)
+            Text(summary, style = MaterialTheme.typography.bodyMedium, color = SbeColors.TextSecondary)
         }
     }
 }

@@ -1,11 +1,8 @@
 package com.example.ui.screens
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -15,16 +12,12 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.rememberLazyListState
-import com.example.ui.components.DomainHero
-import com.example.ui.components.DomainHeroBand
-import com.example.ui.components.ImageCredit
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
@@ -42,17 +35,11 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -65,35 +52,23 @@ import com.example.data.resource.VideoTranscriptRepository
 import com.example.domain.engine.VideoTranscriptIngestion
 import com.example.ui.ExploreUiState
 import com.example.ui.ds.DsCard
-import com.example.ui.ds.DsGhostAction
-import com.example.ui.ds.DsGlowButton
-import com.example.ui.ds.DsIconChip
 import com.example.ui.ds.DsIconAction
-import com.example.ui.ds.DsKickerStyle
 import com.example.ui.ds.DsMood
-import com.example.ui.ds.DsStateKind
-import com.example.ui.ds.DsStateView
 import com.example.ui.ds.DsPill
 import com.example.ui.ds.DsSectionHeader
-import com.example.ui.ds.DsShape
 import com.example.ui.ds.DsSpace
-import com.example.ui.ds.accentFor
 import com.example.ui.icons.AppIcon
 import com.example.ui.theme.AmbientVibeBackdrop
 import com.example.ui.theme.DsArticleTitle
 import com.example.ui.theme.DsReadingBody
-import com.example.ui.theme.DsReadingBodyCompact
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.VibePalette
-import com.example.ui.components.TopicImageWithCredit
 import com.example.ui.components.variedDomainHero
 import com.example.ui.components.TappableGermanText
 import com.example.ui.components.WordMeaningSheet
 import com.example.ui.components.PodcastPlayerCard
 import com.example.ui.components.VideoLearningPlayer
 import com.example.audio.rememberHybridC1AudioController
-import kotlin.math.abs
-import kotlin.math.sin
 
 /** Entdecken tabs: four content categories plus the learner's completed items. */
 internal enum class ExploreTab(val label: String) {
@@ -340,35 +315,13 @@ fun ExploreScreen(
             // Header + filters
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
-                    // Redesign 26 Nov 2026 (Instinct): decorative atelier scene removed so
-                    // the first viewport shows content, not an empty hero.
-                    // (Experience direction §02, 29 Nov 2026.) No subtitle:
-                    // the section index below already names the categories,
-                    // so the masthead is kicker + title only.
-                    ExploreHero(
-                        isLoading = state.isLoading,
-                        onRefresh = onRefresh,
+                    ExploreEditionHeader(
                         searchOpen = searchOpen,
-                        searchQuery = searchQuery,
                         onToggleSearch = {
                             searchOpen = !searchOpen
                             if (!searchOpen) searchQuery = ""
-                        },
-                        onSearchQuery = { searchQuery = it },
-                        counts = ExploreTab.entries.associateWith { tab ->
-                            filterForExploreTab(
-                                items = if (tab == ExploreTab.ABGESCHLOSSEN) (allResources + state.savedResources).distinctBy { it.url } else allResources,
-                                tab = tab,
-                                format = { it.format },
-                                isCompleted = { it.url in completedUrls }
-                            ).size
-                        },
-                        selected = selectedTab,
-                        onSelectRoom = { selectedTab = it }
+                        }
                     )
-                    // 6 Dec 2026 (worker 3, rc-3 critique): the filter row touched the title band's
-                    // edge; one 12dp breath under the band.
-                    Spacer(Modifier.height(4.dp))
                     if (searchOpen) {
                         ExploreSearchField(query = searchQuery, onQuery = { searchQuery = it })
                     }
@@ -404,11 +357,13 @@ fun ExploreScreen(
                             ExploreTab.ABGESCHLOSSEN -> emptyList()
                         }
                         if (shelves.isNotEmpty()) {
+                            SbeKicker("Mediatheken & Quellen", color = SbeColors.TextSecondary)
                             LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.testTag("explore_shelves")) {
                                 shelves.forEach { (label, route) ->
                                     item(key = label) {
                                         com.example.ui.ds.AppButton(
-                                            text = label, onClick = { open(route) }, fullWidth = false,
+                                            text = if (route == com.example.ROUTE_SCHNELL_HOEREN) "Übung: $label" else label,
+                                            onClick = { open(route) }, fullWidth = false,
                                             style = com.example.ui.ds.AppButtonStyle.Tertiary,
                                             tag = "explore_shelf_$label"
                                         )
@@ -422,128 +377,38 @@ fun ExploreScreen(
                 }
             }
 
-            // Front page (29 Nov 2026, redesign directive §3.2): Entdecken is a
-            // publication, not a catalogue. One dominant element — the featured
-            // story, composed as a Dweller-style cover in open space (large
-            // photograph, date line, serif headline, standfirst), never inside
-            // a card — followed by one story per medium, each in the form its
-            // medium demands, then the topic-based stream.
-            if (featuredResource != null) {
+            // One lead story per active medium. Completed items stay a plain index.
+            if (featuredResource != null && selectedTab != ExploreTab.ABGESCHLOSSEN) {
                 item {
                     ExploreFeedCard(
                         resource = featuredResource,
-                        hero = variedDomainHero(featuredResource.heroDomain, featuredResource.url),
                         saved = isSaved(featuredResource),
                         onOpen = { openResource(featuredResource) },
                         onToggleSave = { onToggleSave(featuredResource) },
                         completed = featuredResource.url in completedUrls,
                         onToggleCompleted = { onToggleCompleted(featuredResource) },
-                        height = 288.dp,
-                        titleSize = 32.sp,
-                        summaryLines = 2,
                         enterIndex = if (entered) null else 1,
                         modifier = Modifier.fillMaxWidth()
                     )
                 }
-                // (Experience direction §02, 29 Nov 2026.) Quiet space
-                // around the cover: it is the dominant element, and the
-                // front page breathes before the next story begins.
-                item { Spacer(Modifier.height(DsSpace.xxl)) }
-            }
-
-            // Podcast + video stories (2 Dec 2026, Instinct, p4 Entdecken mockup):
-            // two tall half-width cards in one row, the mockup's Video / Podcast
-            // pair. When only one of the two exists it spans the row alone.
-            val podcastStory = resources.firstOrNull {
-                it.format == GermanResourceFormat.PODCAST && it.url != featuredResource?.url
-            }
-            val videoStory = resources.firstOrNull {
-                it.format == GermanResourceFormat.VIDEO && it.url != featuredResource?.url
-            }
-            if (podcastStory != null || videoStory != null) {
+            } else if (featuredResource != null) {
                 item {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        if (videoStory != null) {
-                            ExploreFeedCard(
-                                resource = videoStory,
-                                hero = variedDomainHero(videoStory.heroDomain, videoStory.id),
-                                saved = isSaved(videoStory),
-                                onOpen = { openResource(videoStory) },
-                                onToggleSave = { onToggleSave(videoStory) },
-                                height = 224.dp,
-                                titleSize = 22.sp,
-                                summaryLines = 0,
-                                enterIndex = if (entered) null else 2,
-                                modifier = Modifier.weight(1f)
-                            )
-                        }
-                        if (podcastStory != null) {
-                            ExploreFeedCard(
-                                resource = podcastStory,
-                                hero = variedDomainHero(podcastStory.heroDomain, podcastStory.id),
-                                saved = isSaved(podcastStory),
-                                onOpen = { openResource(podcastStory) },
-                                onToggleSave = { onToggleSave(podcastStory) },
-                                height = 224.dp,
-                                titleSize = 22.sp,
-                                summaryLines = 0,
-                                enterIndex = if (entered) null else 3,
-                                modifier = Modifier.weight(1f)
-                            )
-                        }
-                    }
+                    ExploreStoryRow(
+                        resource = featuredResource,
+                        saved = isSaved(featuredResource),
+                        onOpen = { openResource(featuredResource) },
+                        onToggleSave = { onToggleSave(featuredResource) },
+                        completed = true,
+                        onToggleCompleted = { onToggleCompleted(featuredResource) }
+                    )
                 }
             }
 
-            // Expressions from the content: real German sentences taken verbatim
-            // from the visible resources' own authored text (session use, role,
-            // summary), each shown in its sentence with its source — evidence
-            // of the language, not a vocabulary list.
-            // 12 Dec 2026: a sentence that several resources share is a template blurb, not language
-            // from the content ("Hintergrund und Einordnung zum Thema des Tages." twice) — leave it out.
-            val expressionEntries = resources.mapNotNull { resource ->
-                expressionSentenceFor(resource)?.let { sentence -> resource to sentence }
-            }.let { all ->
-                val counts = all.groupingBy { it.second.trim() }.eachCount()
-                all.filter { (counts[it.second.trim()] ?: 0) == 1 }
-            }.take(3)
-            if (expressionEntries.isNotEmpty()) {
-                // (Experience direction §02, 29 Nov 2026.) No intro line:
-                // each entry names its source, and the row opens it — the
-                // explanation was prose the magazine does not need.
-                item {
-                    DsSectionHeader(title = "Aus dem Inhalt")
-                }
-                expressionEntries.forEach { (resource, sentence) ->
-                    item {
-                        ExpressionEntry(
-                            resource = resource,
-                            sentence = sentence,
-                            palette = palette,
-                            onOpen = { openResource(resource) }
-                        )
-                    }
-                }
-            }
-
-            // Topic-based stream (29 Nov 2026, redesign directive §3.2): one
-            // editorial story list (National Geographic dated-list treatment),
-            // not four identical card sections. The featured story, the podcast
-            // story and the video story above never repeat here. Interest
-            // matches lead; the rest follows. Provenance (Live /
-            // Zwischenspeicher) and the quiet difficulty marker live in the
-            // metadata line, never as a badge louder than the headline.
-            val streamResources = resources.drop(1).filter { resource ->
-                resource.url != podcastStory?.url && resource.url != videoStory?.url
-            }
-            // "Für dich" (3 Dec 2026, Instinct): with interests selected, this row holds ONLY
-            // items tagged with those topics (feed topics + title/summary keywords), then the
-            // rest follows under "Alle Inhalte". A topic without items shows an empty state.
-            val forYou = if (interestTopics.isEmpty()) emptyList() else
-                resources.filter { InterestTopics.matches(it, interestTopics) }.take(10)
+            // The lead story is already visible; reserve the index for the remaining stories.
+            val streamResources = resources.drop(1)
+            val forYou = if (interestTopics.isEmpty() || selectedTab == ExploreTab.ABGESCHLOSSEN) emptyList() else
+                streamResources.filter { InterestTopics.matches(it, interestTopics) }.take(10)
+            val leadMatchesInterests = featuredResource?.let { InterestTopics.matches(it, interestTopics) } == true
             val forYouUrls = forYou.map { it.url }.toSet()
             val remainingStream = streamResources.filter { it.url !in forYouUrls }
             // 11 Dec 2026: the stream is editorial rows (photo, kicker, title, one line), not a stack of tall cards.
@@ -557,8 +422,9 @@ fun ExploreScreen(
                     onToggleCompleted = { onToggleCompleted(resource) }
                 )
             }
-            if (interestTopics.isNotEmpty()) {
-                item { Spacer(Modifier.height(DsSpace.xxl)) }
+            if (interestTopics.isNotEmpty() && selectedTab != ExploreTab.ABGESCHLOSSEN &&
+                (forYou.isNotEmpty() || !leadMatchesInterests)
+            ) {
                 item(key = "for_you_header") { DsSectionHeader(title = "Für dich") }
                 item(key = "for_you_topics") {
                     Text(
@@ -583,11 +449,40 @@ fun ExploreScreen(
                 }
             }
             if (remainingStream.isNotEmpty()) {
-                // Quiet space before the index: the stream is its own movement.
-                item { Spacer(Modifier.height(DsSpace.xxl)) }
-                item { DsSectionHeader(title = "Alle Inhalte") }
+                item { DsSectionHeader(title = if (selectedTab == ExploreTab.ABGESCHLOSSEN) "Weitere abgeschlossene Beiträge" else "Weitere Beiträge") }
                 remainingStream.forEach { resource ->
-                    item { indexCard(resource) }
+                    item(key = "index_${resource.url}") { indexCard(resource) }
+                }
+            }
+
+            // Expressions from the content: real German sentences taken verbatim
+            // from the visible resources' own authored text (session use, role,
+            // summary), each shown in its sentence with its source — evidence
+            // of the language, not a vocabulary list.
+            // 12 Dec 2026: a sentence that several resources share is a template blurb, not language
+            // from the content ("Hintergrund und Einordnung zum Thema des Tages." twice) — leave it out.
+            val expressionEntries = resources.mapNotNull { resource ->
+                expressionSentenceFor(resource)?.let { sentence -> resource to sentence }
+            }.let { all ->
+                val counts = all.groupingBy { it.second.trim() }.eachCount()
+                all.filter { (counts[it.second.trim()] ?: 0) == 1 }
+            }.take(3)
+            if (expressionEntries.isNotEmpty() && selectedTab != ExploreTab.ABGESCHLOSSEN) {
+                // (Experience direction §02, 29 Nov 2026.) No intro line:
+                // each entry names its source, and the row opens it — the
+                // explanation was prose the magazine does not need.
+                item {
+                    DsSectionHeader(title = "Aus dem Inhalt")
+                }
+                expressionEntries.forEach { (resource, sentence) ->
+                    item {
+                        ExpressionEntry(
+                            resource = resource,
+                            sentence = sentence,
+                            palette = palette,
+                            onOpen = { openResource(resource) }
+                        )
+                    }
                 }
             }
 
@@ -744,6 +639,32 @@ fun ExploreScreen(
                 onDone = { filterSheetOpen = false }
             )
         }
+    }
+}
+
+/** Compact publication header: format navigation lives in the single tab row below. */
+@Composable
+private fun ExploreEditionHeader(searchOpen: Boolean, onToggleSearch: () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            SbeTitle("Entdecken", modifier = Modifier.weight(1f), size = 40.sp, maxLines = 2)
+            DsIconAction(
+                icon = if (searchOpen) AppIcon.CHEVRON_UP else AppIcon.SEARCH,
+                contentDescription = if (searchOpen) "Suche schließen" else "Suche",
+                onClick = onToggleSearch,
+                modifier = Modifier.testTag("explore_search_toggle"),
+                size = 48.dp
+            )
+        }
+        Text(
+            text = "Lesen, schauen und hören",
+            style = MaterialTheme.typography.bodyMedium,
+            color = SbeColors.TextSecondary
+        )
     }
 }
 
