@@ -684,6 +684,10 @@ def _on_term(signum, frame):
     write_verdict('walk cut off by the time budget after %.0f min: later steps NOT run' % minutes_used())
     sys.exit(1)
 signal.signal(signal.SIGTERM, _on_term)
+if sys.argv[1:] == ['--onboarding-only']:
+    launch()
+    # Preparation is not a substitute for release cold starts or the release verdict.
+    sys.exit(0 if pass_onboarding() else 1)
 sh('adb logcat -c', 20)
 # 1. cold starts x3
 for i in range(3):
@@ -693,9 +697,6 @@ for i in range(3):
 # 2. onboarding + dock
 reached = pass_onboarding()
 (passes if reached else fails).append('dock reached after onboarding')
-if sys.argv[1:] == ['--onboarding-only']:
-    # Exploration setup only. This deliberately does not write the release verdict.
-    sys.exit(0 if reached else 1)
 # 3. tabs, exam types
 walk_tabs('rc_a')
 walk_session_start('rc_a')

@@ -76,15 +76,22 @@ jobs:
             adb shell uiautomator dump /sdcard/home_ui.xml
             adb pull /sdcard/home_ui.xml emulator-shots/home_ui.xml
             timeout 480 python3 tools/emulator/rc_walk.py --onboarding-only
-            ./gradlew :app:connectedDebugAndroidTest -PallAbis=true '-Pandroid.testInstrumentationRunnerArguments.class=com.example.PrimaryNavigationDeviceTest#redesignedShellRetainsFocusAndTabReturn' --no-daemon --stacktrace || (adb pull /sdcard/Download/sonare-queue-evidence/ emulator-shots/; exit 1)
+            ./gradlew :app:connectedDebugAndroidTest -PallAbis=true '-Pandroid.testInstrumentationRunnerArguments.class=com.example.PrimaryNavigationDeviceTest#redesignedShellRetainsFocusAndTabReturn,com.example.PrimaryNavigationDeviceTest#heuteReplayStartsTheRealPublisherClipAndReturnsToHeute' --no-daemon --stacktrace || (adb pull /sdcard/Download/sonare-queue-evidence/ emulator-shots/; exit 1)
             adb pull /sdcard/Download/sonare-queue-evidence/ emulator-shots/
             ./gradlew :app:connectedDebugAndroidTest -PallAbis=true -Pandroid.testInstrumentationRunnerArguments.class=com.example.SonareNativeTempoDeviceTest --no-daemon --stacktrace || (adb pull /sdcard/Download/sonare-native-tempo-evidence/ emulator-shots/; exit 1)
             adb pull /sdcard/Download/sonare-native-tempo-evidence/ emulator-shots/
+            # connectedDebugAndroidTest uninstalls its target APK on this runner.
+            # Reinstall the exact APK before the generic walk so cold starts exercise Sonare.
+            adb install -r app/build/outputs/apk/debug/app-debug.apk
+            adb shell cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER com.aistudio.germanc1.vxmqpl.debug
             timeout 2100 python3 tools/emulator/rc_walk.py || true
             adb shell cmd connectivity airplane-mode disable
             adb shell svc wifi enable
             adb shell svc data enable
             adb shell dumpsys connectivity > emulator-shots/connectivity-before-public-probes.txt
+            # The generic walk may end early, before setup. The instrumentation suite
+            # assumes completed onboarding; check it explicitly rather than time out on each dock lookup.
+            timeout 480 python3 tools/emulator/rc_walk.py --onboarding-only
             # Podcast playback probe (free, no API key): real public RSS fetch +
             # app-owned HybridC1AudioController stream + real MediaPlayer decode;
             # asserts playback position advances. Podcast path only: proves

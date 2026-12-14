@@ -5,6 +5,9 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.provider.MediaStore
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -15,6 +18,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.semantics.SemanticsProperties
+import com.example.audio.NativeSpeedClipsLoader
 import com.example.data.local.AppDatabase
 import com.example.domain.vocabulary.FlashcardStore
 import kotlinx.coroutines.runBlocking
@@ -169,6 +173,42 @@ class PrimaryNavigationDeviceTest {
         await("explore_feed")
         compose.onNodeWithTag("nav_session").performClick().assertIsSelected()
         compose.onNodeWithTag("heute_action_profil").assertExists()
+    }
+
+    @Test fun heuteReplayStartsTheRealPublisherClipAndReturnsToHeute() {
+        await("nav_session")
+        compose.onNodeWithTag("nav_session").assertIsSelected()
+        compose.onNodeWithTag("heute_quick_tempo").performScrollTo().performClick()
+        await("schnell_hoeren_title")
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val catalogue = NativeSpeedClipsLoader.load(context).getOrThrow()
+        val firstRanked = NativeSpeedClipsLoader.byTempo(catalogue.clips).first()
+        val clip = "schnell_hoeren_clip_${firstRanked.id}"
+        await(clip)
+        compose.onNodeWithTag(clip).performScrollTo().performClick()
+        val original = "schnell_hoeren_original"
+        val play = hasTestTag(original) and hasText("Original hören")
+        val pause = hasTestTag(original) and hasText("Original pausieren")
+        // The existing cue auto-plays once prepared. Wait for its settled Replay state,
+        // then trigger a new real play from the learner's control, with no fake media seam.
+        compose.waitUntil(50_000) { compose.onAllNodes(play).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNode(play).assertIsEnabled().assertIsDisplayed()
+        compose.onNodeWithTag("schnell_hoeren_line").assertDoesNotExist()
+        compose.onNodeWithTag("schnell_hoeren_consent_card").assertDoesNotExist()
+        capture("redesign-publisher-ready")
+        compose.onNode(play).performClick()
+        compose.waitUntil(8_000) { compose.onAllNodes(pause).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNode(pause).assertIsDisplayed()
+        capture("redesign-publisher-playing")
+        compose.waitUntil(12_000) { compose.onAllNodes(play).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("schnell_hoeren_transcript_toggle").performScrollTo().performClick()
+        await("schnell_hoeren_line")
+        capture("redesign-publisher-transcript")
+        back()
+        await("schnell_hoeren_title")
+        back()
+        await("heute_quick_tempo")
+        compose.onNodeWithTag("nav_session").assertIsSelected()
     }
 
     @Test fun redesignedShellRetainsFocusAndTabReturn() {
