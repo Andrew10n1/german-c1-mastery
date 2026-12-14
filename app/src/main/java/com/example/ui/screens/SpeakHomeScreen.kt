@@ -88,17 +88,12 @@ import com.example.ui.ds.accentFor
 import com.example.ui.ds.DsSpace
 import com.example.ui.ds.DsSectionHeader
 import com.example.ui.ds.DsShape
+import com.example.ui.ds.SonareColor
+import com.example.ui.ds.SonareSpace
 import com.example.ui.theme.DsReadingBody
 import com.example.ui.components.LiveVoiceRoleplayDeck
 import com.example.ui.theme.DsReadingBodySmall
 import com.example.ui.theme.LocalVibePalette
-import com.example.ui.theme.guardedAnimateFloat
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.ui.draw.alpha
 import com.example.ui.ds.sonareReveal
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -208,43 +203,38 @@ fun SpeakHomeScreen(
             .padding(horizontal = DsSpace.screenX, vertical = DsSpace.lg),
         verticalArrangement = Arrangement.spacedBy(DsSpace.lg)
     ) {
-        // §06 (29 Nov 2026): the speaking experience owns the screen — the
-        // dock hides on ROUTE_SPEAK, so this is the one quiet way back.
-        // DsBackAction is the nav-design lane's shared back control
-        // (DesignSystem.kt); it must land before or with this file.
-        Box(
-            Modifier.size(48.dp).clip(CircleShape).background(com.example.ui.ds.Immersive.Surface1)
-                .pressScale(onBack).testTag("speak_back_btn"),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Zurück", tint = androidx.compose.ui.graphics.Color.White, modifier = Modifier.size(24.dp))
-        }
-        // Sprechen world (editorial standard 12 Dec 2026, owner mockup "Sprechen"): the magenta voice orb is
-        // the hub's cover image, large and still; it breathes only inside a live conversation.
-        com.example.ui.ds.SonareVoiceOrb(
-            world = com.example.ui.ds.SonareRooms.Sprechen,
-            active = false,
-            modifier = Modifier.fillMaxWidth().height(200.dp).testTag("speak_hub_orb")
-        )
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(
-                text = "SPRECHEN",
-                style = com.example.ui.ds.DaylightLabel,
-                color = com.example.ui.ds.SonareRooms.Sprechen.ink
-            )
-            Text(
-                text = "Sag es auf Deutsch.",
-                style = com.example.ui.ds.daylightSerif(48.sp, lineHeightEm = 1.0f),
-                color = androidx.compose.ui.graphics.Color.White,
-                modifier = Modifier.semantics { heading() }
-            )
-            Text(
-                text = "Wähle ein Thema, tippe das Mikrofon, sprich frei.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.72f),
-                modifier = Modifier.padding(top = 4.dp).testTag("speak_hero_subtitle")
+        // The room owns the screen. Keep its identity, without spending the first viewport on a cover.
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(SonareSpace.md)) {
+            Box(
+                Modifier.size(48.dp).clip(CircleShape).background(SonareColor.Surface1)
+                    .pressScale(onBack).testTag("speak_back_btn"),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Zurück", tint = SonareColor.TextPrimary,
+                    modifier = Modifier.size(24.dp))
+            }
+            Text("Sprechen", style = com.example.ui.ds.daylightSerif(34.sp), color = SonareColor.TextPrimary,
+                modifier = Modifier.weight(1f).semantics { heading() })
+            com.example.ui.ds.SonareVoiceOrb(
+                world = com.example.ui.ds.SonareRooms.Sprechen,
+                active = false,
+                modifier = Modifier.size(48.dp).testTag("speak_hub_orb")
             )
         }
+        if (onOpenBundestag != null || onOpenLebenstage != null) {
+            Column(Modifier.fillMaxWidth().testTag("speak_quick_choices")) {
+                if (onOpenBundestag != null) {
+                    SpeakQuickChoice("Bundestagsreden", "Einen echten Redeauszug lesen und darauf antworten", null,
+                        com.example.ui.icons.AppIcon.COMMANDER, "speak_bundestag_btn", onOpenBundestag)
+                }
+                if (onOpenLebenstage != null) {
+                    SpeakQuickChoice("Lebenstage", "Hören und antworten", "Szenen KI-geschrieben · Wendungen echt",
+                        com.example.ui.icons.AppIcon.CONVERSATION, "speak_lebenstage_btn", onOpenLebenstage)
+                }
+            }
+        }
+        SpeakStageCaption()
         // Chips sit straight on the canvas under their kicker: one box less above the voice deck.
         Column(modifier = Modifier.fillMaxWidth().testTag("speak_persona_panel"), verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
             Text("GESPRÄCHSPARTNER", style = com.example.ui.ds.DaylightLabel, color = SpeakAccent.glow)
@@ -265,34 +255,6 @@ fun SpeakHomeScreen(
                 }
             }
         }
-        // Lane P (3 Dec 2026, Instinct): the coach's current speaking objective was fed to the
-        // exercises as a hint but never shown (hidden since the 30 Nov voice-stage rebuild).
-        // Show it as one quiet line, only while a SPEAKING/TRANSFER remediation task is active.
-        task?.takeIf { it.skill.id == "SPEAKING" || it.skill.id == "TRANSFER" }?.let { active ->
-            Surface(
-                modifier = Modifier.fillMaxWidth().testTag("speak_coach_focus"),
-                shape = RoundedCornerShape(24.dp),
-                color = com.example.ui.ds.Immersive.Surface1,
-                border = null
-            ) {
-                Column(
-                    modifier = Modifier.padding(DsSpace.lg),
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
-                    Text(
-                        text = "COACH-FOKUS",
-                        style = MaterialTheme.typography.labelMedium,
-                        color = palette.primaryAccent
-                    )
-                    Text(
-                        text = active.objectiveDe,
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = palette.textPrimary
-                    )
-                }
-            }
-        }
-        SpeakStageCaption()
         Surface(
             modifier = Modifier.fillMaxWidth().heightIn(min = 200.dp),
             shape = RoundedCornerShape(palette.visualStyle.stageRadiusDp.dp),
@@ -313,6 +275,16 @@ fun SpeakHomeScreen(
                     Text(it, style = MaterialTheme.typography.bodySmall, color = palette.warningRed,
                         modifier = Modifier.padding(horizontal = DsSpace.md, vertical = 6.dp))
                 }
+            }
+        }
+
+        // Keep the same objective in the live deck context; the visible cue needn't delay the mic.
+        task?.takeIf { it.skill.id == "SPEAKING" || it.skill.id == "TRANSFER" }?.let { active ->
+            Column(Modifier.fillMaxWidth().testTag("speak_coach_focus"),
+                verticalArrangement = Arrangement.spacedBy(SonareSpace.xs)) {
+                Box(Modifier.fillMaxWidth().height(1.dp).background(SonareColor.HairlineStrong))
+                Text("COACH-FOKUS", style = MaterialTheme.typography.labelMedium, color = SonareColor.AccentText)
+                Text(active.objectiveDe, style = MaterialTheme.typography.bodyMedium, color = SonareColor.TextPrimary)
             }
         }
 
@@ -392,27 +364,6 @@ fun SpeakHomeScreen(
         SpeakModesHeader()
 
         var tileIndex = 0
-        if (onOpenLebenstage != null) {
-            SpeakModeTile(
-                icon = com.example.ui.icons.AppIcon.CONVERSATION,
-                title = "Lebenstage",
-                subtitle = "Schicht, Training, Spieltag, Stuttgart: hören und antworten",
-                badge = "Szenen KI-geschrieben · Wendungen echt",
-                tag = "speak_lebenstage_btn",
-                index = tileIndex++,
-                onClick = { onOpenLebenstage() }
-            )
-        }
-        if (onOpenBundestag != null) {
-            SpeakModeTile(
-                icon = com.example.ui.icons.AppIcon.COMMANDER,
-                title = "Bundestagsreden",
-                subtitle = "Echte Reden hören und nachsprechen",
-                tag = "speak_bundestag_btn",
-                index = tileIndex++,
-                onClick = { onOpenBundestag() }
-            )
-        }
         SpeakModeTile(
             icon = com.example.ui.icons.AppIcon.SPEAK,
             title = "Teil 1 Vortrag: Themen",
@@ -1597,23 +1548,40 @@ private fun SpeakChip(text: String, selected: Boolean, onClick: () -> Unit, modi
 
 /** Quiet caption above the live deck: the one primary action on the page, said plainly. */
 @Composable
-private fun SpeakStageCaption() {
-    val pulse = rememberInfiniteTransition(label = "speak_ready")
-    val a by pulse.guardedAnimateFloat(
-        0.45f, 1f,
-        infiniteRepeatable(tween(1600, easing = FastOutSlowInEasing), RepeatMode.Reverse),
-        label = "speak_ready_dot"
-    )
-    Column(Modifier.fillMaxWidth().testTag("speak_stage_caption"), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Box(Modifier.size(8.dp).alpha(a).clip(CircleShape).background(com.example.ui.ds.Immersive.Violet))
-            Text("FREIES GESPRÄCH", style = com.example.ui.ds.DaylightLabel, color = SpeakAccent.glow)
+private fun SpeakQuickChoice(
+    title: String,
+    subtitle: String,
+    disclosure: String?,
+    icon: com.example.ui.icons.AppIcon,
+    tag: String,
+    onClick: () -> Unit,
+) {
+    Box(Modifier.fillMaxWidth().height(1.dp).background(SonareColor.HairlineStrong))
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = 48.dp).pressScale(onClick).testTag(tag)
+            .padding(vertical = SonareSpace.sm),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(SonareSpace.md),
+    ) {
+        com.example.ui.ds.DsIconChip(icon = icon, mood = DsMood.PRIMARY, size = 32.dp)
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(SonareSpace.xs)) {
+            Text(title, style = MaterialTheme.typography.titleSmall, color = SonareColor.TextPrimary)
+            Text(subtitle, style = MaterialTheme.typography.bodySmall, color = SonareColor.TextSecondary)
+            if (disclosure != null) Text(disclosure, style = MaterialTheme.typography.labelSmall, color = SonareColor.TextSecondary)
         }
-        Text(
-            "Sprich frei. Die Rückmeldung ist eine KI-Einschätzung.",
-            style = MaterialTheme.typography.bodyMedium,
-            color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.72f)
-        )
+        Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null, tint = SonareColor.TextSecondary,
+            modifier = Modifier.size(24.dp))
+    }
+}
+
+@Composable
+private fun SpeakStageCaption() {
+    Column(Modifier.fillMaxWidth().testTag("speak_stage_caption"),
+        verticalArrangement = Arrangement.spacedBy(SonareSpace.xs)) {
+        Text("Freies Gespräch", style = MaterialTheme.typography.titleMedium, color = SonareColor.TextPrimary,
+            modifier = Modifier.semantics { heading() })
+        Text("Die Rückmeldung ist eine KI-Einschätzung.", style = MaterialTheme.typography.bodySmall,
+            color = SonareColor.TextSecondary, modifier = Modifier.testTag("speak_hero_subtitle"))
     }
 }
 
