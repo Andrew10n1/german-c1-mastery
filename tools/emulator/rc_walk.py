@@ -279,86 +279,8 @@ def walk_lesetexte(prefix):
     # 8 Dec 2026: level estimate under the title, always labelled as an estimate.
     if not any('Niveau (Schätzung)' in l for l in labels(xml)):
         fails.append('%s lesetexte: no level estimate "Niveau (Schätzung)" in the reader header' % prefix)
-    walk_text_exercises(prefix)
+    # Real answer and advance are gated in the on-device Originaltexte test.
     check('%s lesetexte flow' % prefix)
-
-# 8 Dec 2026: rule-made gap exercises under a text ("Übungen aus diesem Text"). Same composable as under web
-# articles (ArticleExercisesSection), here on a bundled text so the walk is deterministic and works offline.
-# Evidence: start the round, pick an answer, the solution marks (✓) and the next-step button appear.
-def walk_text_exercises(prefix):
-    xml = ''
-    found = False
-    for k in range(22):
-        # Inside the padded LazyColumn, but left of the exercise controls.
-        # One oversized paragraph can fill several viewports. Its accessibility
-        # text and clipped bounds can stay identical while we scroll, so a
-        # repeated XML snapshot does not mean the end of the passage.
-        sh('adb shell input swipe 82 1900 82 610 350', 20); time.sleep(0.8)
-        xml = dump('%s_ex_scan_%d' % (prefix, k))
-        if tap(xml, ['Übungen starten'], ymin=580):
-            found = True; break
-    if not found:
-        fails.append('%s exercises: "Übungen starten" not found under the text' % prefix); return
-    time.sleep(2)
-    sh('adb shell input swipe 540 1700 540 900 400', 20); time.sleep(2)
-    xml = dump('%s_ex_q1' % prefix)
-    shot('%s_ex_q1' % prefix)
-    ns = nodes(xml)
-    L('exercise labels: ' + ' | '.join(l[:40] for l, _, _ in ns)[:600])
-    gap = [(l, x, y) for l, x, y in ns if '_____' in l]
-    # Content below the round (Wörter aus diesem Text, feedback row) can leave the "Übung 1 von" label scrolled
-    # off the top: nudge back up a little, twice at most, before calling it missing.
-    for back in range(2):
-        if any(l.startswith('Übung 1 von') for l, _, _ in ns) and gap:
-            break
-        sh('adb shell input swipe 540 900 540 1500 300', 20); time.sleep(1)
-        xml = dump('%s_ex_q1_back%d' % (prefix, back))
-        ns = nodes(xml)
-        gap = [(l, x, y) for l, x, y in ns if '_____' in l]
-    if not any(l.startswith('Übung 1 von') for l, _, _ in ns) or not gap:
-        fails.append('%s exercises: first exercise (gap sentence) not shown after start' % prefix); return
-    gy = gap[0][2]
-    opts = [(l, x, y) for l, x, y in ns if y > gy and ' ' not in l.strip() and 2 < len(l.strip()) <= 20]
-    if len(opts) < 2:
-        fails.append('%s exercises: answer buttons not found under the gap sentence' % prefix); return
-    l0, x0, y0 = opts[0]
-    sh('adb shell input tap %d %d' % (x0, y0), 20); L('tap exercise option "%s"' % l0)
-    time.sleep(2)
-    xml = dump('%s_ex_answered' % prefix)
-    shot('%s_ex_answered' % prefix)
-    labs = labels(xml)
-    if not any(l.startswith('✓') for l in labs):
-        sh('adb shell input swipe 540 1700 540 1000 400', 20); time.sleep(2)
-        xml = dump('%s_ex_answered_s' % prefix); labs = labels(xml)
-    if not any(l.startswith('✓') for l in labs):
-        fails.append('%s exercises: no ✓ solution mark after answering' % prefix)
-    if not any(l.strip() in ('Weiter', 'Fertig') for l in labs):
-        # The next-step button sits below the solution sentence, often under the dock: scroll and look again.
-        previous = None
-        stationary = 0
-        for k in range(8):
-            # x34 is outside the reader's actual padded scroll bounds. Start
-            # inside x58 and left of text buttons without opening word lookup.
-            sh('adb shell input swipe 82 1930 82 900 550', 20); time.sleep(1)
-            xml = dump('%s_ex_answered_sw%d' % (prefix, k)); labs = labels(xml)
-            current = tuple(nodes(xml))
-            stationary = stationary + 1 if current and current == previous else 0
-            if any(l.strip() in ('Weiter', 'Fertig') for l in labs) or stationary >= 2:
-                break
-            previous = current
-    if not any(l.strip() in ('Weiter', 'Fertig') for l in labs):
-        fails.append('%s exercises: no Weiter/Fertig after answering' % prefix)
-    elif tap(xml, ['Weiter', 'Fertig'], exact=True, ymin=580):
-        time.sleep(1)
-        next_xml = dump(prefix + '_ex_next')
-        shot(prefix + '_ex_next')
-        if any(l.startswith(('Übung 2 von', 'Geschafft:')) for l in labels(next_xml)):
-            passes.append('%s exercises answered and advanced' % prefix)
-        else:
-            fails.append('%s exercises: next question or completion did not appear after advancing' % prefix)
-    else:
-        fails.append('%s exercises: next control is not in the readable viewport' % prefix)
-    check('%s exercises' % prefix)
 
 # Playback probe (8 Dec 2026): real decode on the emulator for one publisher MP4 (video feed) and one Commons WebM
 # (catalogue video). Evidence = the player clock "m:ss / m:ss" moves off 0:00 after Abspielen. Online walk only;

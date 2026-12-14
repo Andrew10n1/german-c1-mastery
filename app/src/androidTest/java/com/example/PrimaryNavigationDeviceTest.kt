@@ -5,6 +5,11 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.provider.MediaStore
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -41,7 +46,11 @@ class PrimaryNavigationDeviceTest {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
         instrumentation.uiAutomation.waitForIdle(250, 3_000)
         val image = requireNotNull(instrumentation.uiAutomation.takeScreenshot())
-        val resolver = instrumentation.targetContext.contentResolver
+        saveCapture(name, image)
+    }
+
+    private fun saveCapture(name: String, image: Bitmap) {
+        val resolver = InstrumentationRegistry.getInstrumentation().targetContext.contentResolver
         val uri = requireNotNull(resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, ContentValues().apply {
             put(MediaStore.MediaColumns.DISPLAY_NAME, "nav-$name.png")
             put(MediaStore.MediaColumns.MIME_TYPE, "image/png")
@@ -245,6 +254,65 @@ class PrimaryNavigationDeviceTest {
         openShelf(0, "Podcast-Mediathek", "podcasts", "podcasts")
         openShelf(1, "Hörbuch", "hoerbuch", "audiobooks")
         compose.onNodeWithTag("explore_tab_PODCASTS").assertIsSelected()
+    }
+
+    @Test fun actualOriginaltexteExerciseAdvancesOnlineAndOffline() {
+        val instrumentation = InstrumentationRegistry.getInstrumentation()
+        val context = instrumentation.targetContext
+        val text = com.example.data.curriculum.LesetexteLoader.load(context).texts.first()
+        fun radio(command: String) {
+            android.os.ParcelFileDescriptor.AutoCloseInputStream(
+                instrumentation.uiAutomation.executeShellCommand(command)
+            ).bufferedReader().use { it.readText() }
+        }
+        fun offline() = android.provider.Settings.Global.getInt(context.contentResolver,
+            android.provider.Settings.Global.AIRPLANE_MODE_ON, 0) == 1
+        fun walk(label: String) {
+            await("nav_explore")
+            compose.onNodeWithTag("nav_explore").performClick().assertIsSelected()
+            await("explore_section_index")
+            compose.onNodeWithTag("explore_section_index").performScrollToIndex(1)
+            compose.onNodeWithTag("explore_tab_ARTIKEL").performClick().assertIsSelected()
+            compose.onNodeWithTag("explore_shelves").performScrollToIndex(1)
+            compose.onNodeWithTag("explore_shelf_Originaltexte").performClick()
+            await("lesetexte_list")
+            compose.onNodeWithTag("lesetexte_list").performScrollToIndex(1)
+            compose.onNodeWithTag("lesetexte_text_${text.id}").assertIsDisplayed().performClick()
+            await("lesetexte_reader")
+            compose.onNodeWithTag("lesetexte_title").assertTextContains(text.title)
+            val reader = compose.onNodeWithTag("lesetexte_reader")
+            // Index zero is the header, followed by the actual source paragraphs.
+            reader.performScrollToIndex(text.paragraphs.size + 1)
+            compose.onNodeWithTag("article_exercises_start").performScrollTo().assertIsDisplayed().performClick()
+            compose.onNodeWithTag("article_exercise_option_0").performScrollTo().assertIsDisplayed().performClick()
+            val solutionMark = hasText("✓ ", substring = true)
+            reader.performScrollToNode(solutionMark)
+            compose.onNode(solutionMark).performScrollTo().assertIsDisplayed()
+            val next = compose.onNodeWithTag("article_exercise_next").performScrollTo().assertIsDisplayed()
+            saveCapture("original-exercise-$label-next", next.captureToImage().asAndroidBitmap())
+            next.performClick()
+            reader.performScrollToIndex(text.paragraphs.size + 1)
+            val advanced = compose.onNode(hasText("Übung 2 von ", substring = true)).performScrollTo().assertIsDisplayed()
+            saveCapture("original-exercise-$label-advanced", advanced.captureToImage().asAndroidBitmap())
+            compose.onNodeWithTag("lesetexte_reader_back").performClick()
+            await("lesetexte_list")
+            compose.onNodeWithTag("lesetexte_back").performClick()
+            await("explore_feed")
+        }
+        assertTrue("Expected online radio state before reader check", !offline())
+        walk("online")
+        try {
+            radio("svc wifi disable")
+            radio("svc data disable")
+            radio("cmd connectivity airplane-mode enable")
+            compose.waitUntil(10_000) { offline() }
+            walk("offline")
+        } finally {
+            radio("cmd connectivity airplane-mode disable")
+            radio("svc wifi enable")
+            radio("svc data enable")
+        }
+        compose.waitUntil(10_000) { !offline() }
     }
 
 }

@@ -94,8 +94,9 @@ jobs:
             # (3 Dec 2026, run 47087933504: tests passed, step failed on this block).
             # Capture logcat first (one line), then let the gradle line's exit code decide.
             adb logcat -d > emulator-shots/logcat_tail.txt 2>&1 || true
-            ./gradlew :app:connectedDebugAndroidTest -PallAbis=true -Pandroid.testInstrumentationRunnerArguments.class=com.example.PodcastPlaybackProbeTest,com.example.GeneratedAudioCacheProbeTest,com.example.WeaknessReviewRouteInstrumentedTest,com.example.WeaknessReviewUiRouteTest,com.example.Sprechen1VortragDeviceTest,com.example.SchreibenRedemittelDeviceTest,com.example.SonareUiHandoffDeviceTest --no-daemon --stacktrace || (adb pull /sdcard/Download/sonare-ui-handoff-evidence/ emulator-shots/; exit 1)
+            ./gradlew :app:connectedDebugAndroidTest -PallAbis=true -Pandroid.testInstrumentationRunnerArguments.class=com.example.PodcastPlaybackProbeTest,com.example.GeneratedAudioCacheProbeTest,com.example.WeaknessReviewRouteInstrumentedTest,com.example.WeaknessReviewUiRouteTest,com.example.Sprechen1VortragDeviceTest,com.example.SchreibenRedemittelDeviceTest,com.example.SonareUiHandoffDeviceTest,com.example.PrimaryNavigationDeviceTest#actualOriginaltexteExerciseAdvancesOnlineAndOffline --no-daemon --stacktrace || (adb pull /sdcard/Download/sonare-ui-handoff-evidence/ emulator-shots/; adb pull /sdcard/Download/sonare-queue-evidence/ emulator-shots/; exit 1)
             adb pull /sdcard/Download/sonare-ui-handoff-evidence/ emulator-shots/
+            adb pull /sdcard/Download/sonare-queue-evidence/ emulator-shots/
 
       - name: Upload emulator evidence
         if: always()
@@ -109,6 +110,8 @@ jobs:
         run: |
           cat emulator-shots/rc_verdict.txt
           grep -q '^RESULT: PASS' emulator-shots/rc_verdict.txt
+          test -s emulator-shots/sonare-queue-evidence/nav-original-exercise-online-advanced.png
+          test -s emulator-shots/sonare-queue-evidence/nav-original-exercise-offline-advanced.png
 
   # #30: verified user-installable Personal APK artifact (arm64, R8, native whisper
   # prerequisites preserved). Signed with the EXISTING stable project key from the repo
