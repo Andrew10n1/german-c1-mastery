@@ -198,6 +198,15 @@ class MainViewModel internal constructor(
                 },
                 itemDifficultyGroups = { try { itemDifficultyStore.load() } catch (_: Exception) { emptyMap() } },
                 itemAnswerObserver = { key, expected, correct -> itemDifficultyStore.record(key, expected, correct) },
+                // 14 Dec 2026: native-speed clips for the "Echtes Tempo" plan step; empty while the flag is off.
+                tempoClips = {
+                    if (!com.example.FeatureFlags.isEnabled(com.example.Feature.ECHTES_TEMPO_STEP)) emptyList()
+                    else try {
+                        com.example.ui.screens.tempoCandidates(
+                            com.example.audio.NativeSpeedClipsLoader.load(application).getOrNull() ?: com.example.audio.NativeSpeedClips.EMPTY
+                        )
+                    } catch (_: Exception) { emptyList() }
+                },
                 grammarPatternObserver = { patternId, correct, t ->
                     grammarPatternStore.recordRound(
                         patternId, if (correct) 1 else 0, 1, t, _targetRetention.value,

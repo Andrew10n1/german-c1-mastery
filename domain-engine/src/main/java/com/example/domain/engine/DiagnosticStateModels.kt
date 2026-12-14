@@ -181,7 +181,9 @@ enum class DailyBeatType(val shortSectorLabel: String) {
     SRS_VOCAB_BURST("Satzrahmen"),
     TEXTBOOK_VISUAL_BLUEPRINT("Satzbau"),
     LIVE_TACTICAL_TRANSFER("Transfer"),
-    DELAYED_TRANSFER("Transfer")
+    DELAYED_TRANSFER("Transfer"),
+    // 14 Dec 2026 (Feature.ECHTES_TEMPO_STEP): one real native-speed clip, a few lines heard and said back.
+    NATIVE_SPEED_ECHO("Echtes Tempo")
 }
 
 /**
@@ -317,7 +319,12 @@ data class DailySessionBeat(
      * Real text of the day (8 Dec 2026), offered as a collapsed "Text des Tages" card with a few exercises. Null = none today
      * (nothing cached, nothing fitting). Never changes beat count, order or id.
      */
-    val realText: RealTextAttachment? = null
+    val realText: RealTextAttachment? = null,
+    /**
+     * Id of the native-speed clip (assets native_speed/clips.json) an [DailyBeatType.NATIVE_SPEED_ECHO] beat plays; the
+     * player resolves it. Null on every other beat.
+     */
+    val nativeSpeedClipId: String? = null
 )
 
 /** A real text (cached article or Originaltext) for the daily card; credit is always shown, [band] is the "Schätzung" or null. */

@@ -107,7 +107,10 @@ object StintSequenceOptimizer {
         // Real media (8 Dec 2026): a publisher video offered next to the listening beat; null offline or off-day.
         realVideo: RealVideoAttachment? = null,
         // Text of the day (8 Dec 2026): attached to one existing beat as a nullable field; null leaves the plan untouched.
-        realText: RealTextAttachment? = null
+        realText: RealTextAttachment? = null,
+        // Echtes Tempo (14 Dec 2026): native-speed clips the planner may schedule as one step; empty (default, or flag off) = no step.
+        tempoClips: List<TempoClipCandidate> = emptyList(),
+        recentTempoClipIds: Set<String> = emptySet()
     ): OptimizedStintPlan {
         // Content trust gating: untrusted provenance never reaches the selection path.
         val trust = ContentTrustGate.gate(readingPassages, authenticListeningMissions)
@@ -1226,7 +1229,21 @@ object StintSequenceOptimizer {
         // Task 2: report phase coverage explicitly. Omitted phases are real
         // limitations of available source material / short or repair sessions,
         // never silently dropped stages. The UI can show this honestly.
-        val coveredPhases = withCoachSkill.mapNotNull { it.sessionPhase }.toSet()
+        // Echtes Tempo (14 Dec 2026): one native-speed say-it-back step when listening/speaking is a weakness. Swaps in for the
+        // least important beat (never lengthens the session); no clips = unchanged plan.
+        val withTempo = TempoStepPlanner.apply(
+            beats = withCoachSkill,
+            clips = tempoClips,
+            goalMinutes = effectiveGoalMinutes,
+            skillGapBonuses = skillGapBonuses,
+            fluencyFocus = fluencyFocus,
+            stintOffset = stintOffset,
+            targetPillar = topVital.pillar,
+            commanderEnabled = commanderOverride.commanderEnabled,
+            commanderBeatTypes = commanderOverride.enabledBeatTypes,
+            recentClipIds = recentTempoClipIds
+        )
+        val coveredPhases = withTempo.mapNotNull { it.sessionPhase }.toSet()
         val omittedPhases = SessionPhase.LOOP.toSet() - coveredPhases
         // Visual stamping (last step, both paths): every beat that leaves
         // the generator carries the visual support its own payload can
@@ -1235,8 +1252,8 @@ object StintSequenceOptimizer {
         // The ordered queue and the available-candidates list are stamped
         // alike, so a visual beat that loses the top-N cut is still
         // visible to the UI as an available activity.
-        val textBeatIndex = chooseTextBeatIndex(withCoachSkill, realText != null)
-        val stampedBeats = withCoachSkill.mapIndexed { i, beat ->
+        val textBeatIndex = chooseTextBeatIndex(withTempo, realText != null)
+        val stampedBeats = withTempo.mapIndexed { i, beat ->
             beat.copy(visualSupport = visualSupportFor(beat), realText = if (i == textBeatIndex) realText else beat.realText)
         }
         val stampedAvailable = tunedCandidates.map { it.copy(visualSupport = visualSupportFor(it)) }
@@ -1690,6 +1707,7 @@ object StintSequenceOptimizer {
         DailyBeatType.LIVE_TACTICAL_TRANSFER,
         DailyBeatType.DELAYED_TRANSFER -> SessionPhase.REFINE
         DailyBeatType.ADAPTIVE_PROBE_BURST -> SessionPhase.RETAIN
+        DailyBeatType.NATIVE_SPEED_ECHO -> SessionPhase.PRODUCE
     }
 
     private fun cognitiveFitMultiplier(
@@ -1707,6 +1725,7 @@ object StintSequenceOptimizer {
             DailyBeatType.ADAPTIVE_PRODUCTION -> 0.88f
             DailyBeatType.LIVE_TACTICAL_TRANSFER -> 0.88f
             DailyBeatType.DELAYED_TRANSFER -> 1.05f
+            DailyBeatType.NATIVE_SPEED_ECHO -> 0.90f
         }
         CognitiveLoadLevel.ELEVATED -> when (beatType) {
             DailyBeatType.BLIND_LISTENING_SCENE,

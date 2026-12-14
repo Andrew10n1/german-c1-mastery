@@ -43,6 +43,7 @@ enum class VisualBeatType {
     VISUAL_SITUATION,   // Mediation/transfer situations
     VISUAL_MEDIA,       // Native media immersion
     VISUAL_TRANSFER,    // Delayed transfer recall
+    VISUAL_TEMPO,       // Echtes Tempo: native-speed clip, say it back
     UNKNOWN             // Beat type this build does not recognize: honest card, Viewed only
 }
 
@@ -60,6 +61,7 @@ private fun visualBeatTypeFor(type: DailyBeatType): VisualBeatType = when (type)
     DailyBeatType.NATIVE_MEDIA_IMMERSION -> VisualBeatType.VISUAL_MEDIA
     DailyBeatType.ADAPTIVE_PROBE_BURST -> VisualBeatType.VISUAL_LESSON
     DailyBeatType.SPONTANEOUS_SPEAKING -> VisualBeatType.VISUAL_PRODUCTION
+    DailyBeatType.NATIVE_SPEED_ECHO -> VisualBeatType.VISUAL_TEMPO
     else -> VisualBeatType.UNKNOWN
 }
 
@@ -91,6 +93,7 @@ internal fun beatHasRenderableContent(beat: DailySessionBeat, moduleAvailable: B
         VisualBeatType.VISUAL_SITUATION ->
             beat.personalizedExercise != null || beat.mediationScenario != null || beat.adaptiveProductionPrompts.isNotEmpty()
         VisualBeatType.VISUAL_MEDIA -> beat.authenticListeningMission != null || beat.mediaMission != null
+        VisualBeatType.VISUAL_TEMPO -> !beat.nativeSpeedClipId.isNullOrBlank()
         // TRACK B (6 Dec 2026, worker 3): the recall card needs a real scenario/question.
         // A repo unit feeds the pilot flow; an authored promptDe feeds the recall card.
         // Neither = nothing to recall against, so the step is honestly unavailable
@@ -132,6 +135,8 @@ internal fun beatHasPracticeInteraction(beat: DailySessionBeat): Boolean =
         // Worker 1's recall card (6 Dec 2026): typed response plus self-check is the
         // Practised interaction every TRANSFER beat now carries.
         VisualBeatType.VISUAL_TRANSFER -> true
+        // Echtes Tempo: saying the line back and seeing which words were heard is the interaction.
+        VisualBeatType.VISUAL_TEMPO -> true
         // TRACK B: an unrecognized beat type has no interaction to practise.
         VisualBeatType.UNKNOWN -> false
     }
@@ -146,7 +151,9 @@ internal fun beatHasPracticeInteraction(beat: DailySessionBeat): Boolean =
  */
 internal fun showGenericContinue(beat: DailySessionBeat, authenticStagePassed: Boolean): Boolean =
     (beat.authenticLessonStageId == null || authenticStagePassed) &&
-        resolveVisualBeatType(beat) != VisualBeatType.VISUAL_TRANSFER
+        resolveVisualBeatType(beat) != VisualBeatType.VISUAL_TRANSFER &&
+        // The tempo step owns its completion too: its own "Weiter" after the last line.
+        resolveVisualBeatType(beat) != VisualBeatType.VISUAL_TEMPO
 
 internal fun iconForEmptyBeat(beat: DailySessionBeat): AppIcon = when (resolveVisualBeatType(beat)) {
     VisualBeatType.VISUAL_LESSON -> AppIcon.READING
@@ -156,6 +163,7 @@ internal fun iconForEmptyBeat(beat: DailySessionBeat): AppIcon = when (resolveVi
     VisualBeatType.VISUAL_SITUATION -> AppIcon.CONVERSATION
     VisualBeatType.VISUAL_MEDIA -> AppIcon.LISTENING
     VisualBeatType.VISUAL_TRANSFER -> AppIcon.TRANSFER
+    VisualBeatType.VISUAL_TEMPO -> AppIcon.SPEAK
     VisualBeatType.UNKNOWN -> AppIcon.TRANSFER
 }
 

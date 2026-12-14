@@ -21,6 +21,7 @@ object SessionStepTitles {
             DailyBeatType.TEXTBOOK_VISUAL_BLUEPRINT -> "Satzbau sehen"
             DailyBeatType.LIVE_TACTICAL_TRANSFER,
             DailyBeatType.DELAYED_TRANSFER -> "Anwenden"
+            DailyBeatType.NATIVE_SPEED_ECHO -> "Echtes Tempo"
         }
         val topic = topicOf(engineTitle)
         return if (topic == null) label else "$label: $topic"

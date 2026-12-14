@@ -49,6 +49,7 @@ fun DailySessionBeat.primarySkill(): C1SkillDomain = when {
     beatType == DailyBeatType.BLIND_LISTENING_SCENE -> C1SkillDomain.LISTENING
     beatType == DailyBeatType.NATIVE_MEDIA_IMMERSION -> C1SkillDomain.LISTENING
     beatType == DailyBeatType.SPONTANEOUS_SPEAKING -> C1SkillDomain.SPEAKING
+    beatType == DailyBeatType.NATIVE_SPEED_ECHO -> C1SkillDomain.SPEAKING
     beatType == DailyBeatType.ADAPTIVE_PRODUCTION -> C1SkillDomain.SPEAKING
     beatType == DailyBeatType.SRS_VOCAB_BURST -> C1SkillDomain.VOCABULARY
     beatType == DailyBeatType.LIVE_TACTICAL_TRANSFER -> C1SkillDomain.TRANSFER

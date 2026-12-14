@@ -60,7 +60,8 @@ class VisualBeatContractTest {
             DailyBeatType.SPONTANEOUS_SPEAKING to VisualBeatType.VISUAL_PRODUCTION,
             DailyBeatType.LIVE_TACTICAL_TRANSFER to VisualBeatType.VISUAL_SITUATION,
             DailyBeatType.NATIVE_MEDIA_IMMERSION to VisualBeatType.VISUAL_MEDIA,
-            DailyBeatType.DELAYED_TRANSFER to VisualBeatType.VISUAL_TRANSFER
+            DailyBeatType.DELAYED_TRANSFER to VisualBeatType.VISUAL_TRANSFER,
+            DailyBeatType.NATIVE_SPEED_ECHO to VisualBeatType.VISUAL_TEMPO
         )
         // The map must cover the whole enum: a new value missing here fails the test.
         assertEquals(DailyBeatType.entries.toSet(), expected.keys)
