@@ -6,9 +6,9 @@ about 11:45 UTC. Nothing here was run on a phone: all evidence is CI and the x86
 
 ## 1. Where main stands
 
-- `main` = `313670165` (check with `git ls-remote origin refs/heads/main`; it moves).
+- Latest verified product landing on `main`: `973f874f` (UI-3, 14 Dec). Recheck the current ref before acting.
 - Rollback branches (never delete): `rollback-pre-<name>` for every landing below, newest first:
-  `rollback-pre-batch-ui-2` (727e1542e), `rollback-pre-batch-ui-1` (7af61f463), `rollback-pre-podcasts-less-text`
+  `rollback-pre-ui3-direct-20261214` (`2a83bf965`), `rollback-pre-batch-ui-2` (727e1542e), `rollback-pre-batch-ui-1` (7af61f463), `rollback-pre-podcasts-less-text`
   (93ce5aa79), `rollback-pre-schnell-hoeren` (9fcebd09e), `rollback-pre-podcasts-featured-layout` (5415876dc),
   `rollback-pre-rc-walk-podcasts` (074de7079), `rollback-pre-nacht-salvage` (242da8fa8).
 
@@ -33,7 +33,7 @@ rerun), NDK Premature EOF. A smoke with no `rc_verdict.txt` artifact and "Could 
 
 | Branch | Tip at handover | Content | State |
 |---|---|---|---|
-| `claude/batch-ui-3` | 69e51d76a | Sprechen hub: one line under the title and mic; FSRS card details behind a "Details" tap (test updated) | CI green, smoke running |
+| `claude/batch-ui-3` | 69e51d76a | Sprechen hub: one line under the title and mic; FSRS card details behind a "Details" tap (test updated) | Landed `973f874f`; [full CI](https://github.com/Andrew10n1/german-c1-mastery/actions/runs/49296065313), [verification-only RC PASS](https://github.com/Andrew10n1/german-c1-mastery/actions/runs/49296069077); Personal job skipped. Sprechen intro and initial/expanded FSRS visible in emulator; close asserted in the test (the saved close frame repeated the expanded frame). |
 | `claude/batch-ui-5` | 58491ae56 | Everything in ui-3 and ui-4 plus: recording-consent cards shortened (same facts); `Feature.KNOWN_WEAKNESSES` seeds Grammatik fällig with the learner's own weak patterns (default on); **no silent Whisper download** and a Profil "Offline-Spracherkennung" group (size "ca. 190 MB", one-tap, Wi-Fi only, needs recording consent); `CLAUDE.md` owner decisions of 14 Dec incl. the lighter gate | CI green, smoke rerun after a Maven 429 |
 | `claude/par-1-tempo-step` | e53131f6a | New plan step `NATIVE_SPEED_ECHO` ("Echtes Tempo") via a pure `TempoStepPlanner`, new beat card `TempoStepBeat.kt` reusing the Schnell-Hören mirror pane; `Feature.ECHTES_TEMPO_STEP` **default off**; 13 planner tests | CI green, smoke running. **Player UI never viewed.** |
 | `claude/par-4-weakness-patterns` | e548a964b | Catalogue patterns `adjektivendung` and `grossschreibung`, 300 real sentences each, mined mechanically from existing sourced corpora (provenance copied per item); generator `scripts/build_weakness_cloze.py` + offline tests | CI green, smoke running. Names and hints are drafts needing editorial review. Word-order (verb position) was skipped: no real material, and a cloze cannot test it. |
