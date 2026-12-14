@@ -90,12 +90,21 @@ internal fun CheckInProgressContent(daysLeft: Int, lines: List<String>, modifier
                 color = palette.textSecondary,
                 modifier = Modifier.padding(top = 6.dp)
             )
-            lines.forEach {
+            lines.forEach { line ->
+                // "Hören: messbar gestiegen (B2.1 → B2.2)." reads as a label plus a result: bold the label so the
+                // panel scans as rows, not as paragraphs.
+                val cut = line.indexOf(':')
+                val text = if (cut in 1..28) androidx.compose.ui.text.buildAnnotatedString {
+                    pushStyle(androidx.compose.ui.text.SpanStyle(fontWeight = FontWeight.Bold))
+                    append(line.substring(0, cut + 1))
+                    pop()
+                    append(line.substring(cut + 1))
+                } else androidx.compose.ui.text.AnnotatedString(line)
                 Text(
-                    it,
-                    style = MaterialTheme.typography.bodySmall,
+                    text,
+                    style = MaterialTheme.typography.bodyMedium,
                     color = palette.textPrimary,
-                    modifier = Modifier.padding(top = 4.dp).testTag("checkin_progress_line")
+                    modifier = Modifier.padding(top = 6.dp).testTag("checkin_progress_line")
                 )
             }
         }
@@ -103,7 +112,7 @@ internal fun CheckInProgressContent(daysLeft: Int, lines: List<String>, modifier
             com.example.domain.engine.CheckInProgress.NOT_MEASURED_NOTE + " Eine Schätzung, keine GER-Prüfung.",
             style = MaterialTheme.typography.bodySmall,
             color = palette.textSecondary,
-            modifier = Modifier.padding(top = 8.dp)
+            modifier = Modifier.padding(top = 12.dp)
         )
     }
 }
