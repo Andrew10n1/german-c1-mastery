@@ -75,7 +75,16 @@ jobs:
             adb exec-out screencap -p > emulator-shots/emulator_00_home.png
             adb shell uiautomator dump /sdcard/home_ui.xml
             adb pull /sdcard/home_ui.xml emulator-shots/home_ui.xml
+            timeout 480 python3 tools/emulator/rc_walk.py --onboarding-only
+            ./gradlew :app:connectedDebugAndroidTest -PallAbis=true '-Pandroid.testInstrumentationRunnerArguments.class=com.example.PrimaryNavigationDeviceTest#redesignedShellRetainsFocusAndTabReturn' --no-daemon --stacktrace || (adb pull /sdcard/Download/sonare-queue-evidence/ emulator-shots/; exit 1)
+            adb pull /sdcard/Download/sonare-queue-evidence/ emulator-shots/
+            ./gradlew :app:connectedDebugAndroidTest -PallAbis=true -Pandroid.testInstrumentationRunnerArguments.class=com.example.SonareNativeTempoDeviceTest --no-daemon --stacktrace || (adb pull /sdcard/Download/sonare-native-tempo-evidence/ emulator-shots/; exit 1)
+            adb pull /sdcard/Download/sonare-native-tempo-evidence/ emulator-shots/
             timeout 2100 python3 tools/emulator/rc_walk.py || true
+            adb shell cmd connectivity airplane-mode disable
+            adb shell svc wifi enable
+            adb shell svc data enable
+            adb shell dumpsys connectivity > emulator-shots/connectivity-before-public-probes.txt
             # Podcast playback probe (free, no API key): real public RSS fetch +
             # app-owned HybridC1AudioController stream + real MediaPlayer decode;
             # asserts playback position advances. Podcast path only: proves
@@ -88,9 +97,7 @@ jobs:
             # (3 Dec 2026, run 47087933504: tests passed, step failed on this block).
             # Capture logcat first (one line), then let the gradle line's exit code decide.
             adb logcat -d > emulator-shots/logcat_tail.txt 2>&1 || true
-            ./gradlew :app:connectedDebugAndroidTest -PallAbis=true -Pandroid.testInstrumentationRunnerArguments.class=com.example.PodcastPlaybackProbeTest,com.example.GeneratedAudioCacheProbeTest,com.example.WeaknessReviewRouteInstrumentedTest,com.example.WeaknessReviewUiRouteTest,com.example.Sprechen1VortragDeviceTest,com.example.SchreibenRedemittelDeviceTest,com.example.SonareNativeTempoDeviceTest,com.example.SonareNativeTempoPlaybackProbeTest --no-daemon --stacktrace || (adb pull /sdcard/Download/sonare-native-tempo-evidence/ emulator-shots/; exit 1)
-            ./gradlew :app:connectedDebugAndroidTest -PallAbis=true '-Pandroid.testInstrumentationRunnerArguments.class=com.example.PrimaryNavigationDeviceTest#redesignedShellRetainsFocusAndTabReturn' --no-daemon --stacktrace || (adb pull /sdcard/Download/sonare-queue-evidence/ emulator-shots/; exit 1)
-            adb pull /sdcard/Download/sonare-queue-evidence/ emulator-shots/
+            ./gradlew :app:connectedDebugAndroidTest -PallAbis=true -Pandroid.testInstrumentationRunnerArguments.class=com.example.PodcastPlaybackProbeTest,com.example.GeneratedAudioCacheProbeTest,com.example.WeaknessReviewRouteInstrumentedTest,com.example.WeaknessReviewUiRouteTest,com.example.Sprechen1VortragDeviceTest,com.example.SchreibenRedemittelDeviceTest,com.example.SonareNativeTempoPlaybackProbeTest --no-daemon --stacktrace || (adb pull /sdcard/Download/sonare-native-tempo-evidence/ emulator-shots/; exit 1)
             adb pull /sdcard/Download/sonare-native-tempo-evidence/ emulator-shots/
             adb logcat -d -s NativeTempoProbe:I > emulator-shots/native-tempo-playback.txt
             grep -q "PASS clip=" emulator-shots/native-tempo-playback.txt

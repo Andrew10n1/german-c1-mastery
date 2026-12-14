@@ -693,6 +693,9 @@ for i in range(3):
 # 2. onboarding + dock
 reached = pass_onboarding()
 (passes if reached else fails).append('dock reached after onboarding')
+if sys.argv[1:] == ['--onboarding-only']:
+    # Exploration setup only. This deliberately does not write the release verdict.
+    sys.exit(0 if reached else 1)
 # 3. tabs, exam types
 walk_tabs('rc_a')
 walk_session_start('rc_a')
