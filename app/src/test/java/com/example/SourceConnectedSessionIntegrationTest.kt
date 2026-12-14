@@ -3,6 +3,9 @@ package com.example
 import com.example.domain.engine.*
 import com.example.domain.model.*
 import com.example.data.local.MistakeLedgerEntity
+import com.example.data.local.SrsCardStateEntity
+import java.io.File
+import org.json.JSONObject
 import org.junit.Assert.*
 import org.junit.Test
 
@@ -67,11 +70,17 @@ class SourceConnectedSessionIntegrationTest {
         reading: List<C1ReadingPassage> = listOf(passage("rp_tech", "KI in der Medizin", "Technologie")),
         missions: List<AuthenticListeningMission> = emptyList(),
         mistakes: List<MistakeLedgerEntity> = emptyList(),
-        quizPool: List<C1QuizItem> = listOf(quiz("q1", C1Pillar.KONJUNKTIV))
+        quizPool: List<C1QuizItem> = listOf(quiz("q1", C1Pillar.KONJUNKTIV)),
+        placed: PlacementEngine.PlacementResult? = null,
+        srs: List<PrioritizedSrsCard> = emptyList()
     ) = StintSequenceOptimizer.buildOptimalStint(
         dailyGoalMinutes = goalMinutes,
-        calibrated = true,
-        snapshots = C1Pillar.entries.map { snapshot(it) },
+        calibrated = placed?.calibrated ?: true,
+        snapshots = placed?.placedPillars?.map { entry ->
+            snapshot(entry.pillar, entry.masteryScore).copy(
+                confidenceSigma = entry.confidenceSigma, targetDifficultyTier = entry.targetDifficultyTier
+            )
+        } ?: C1Pillar.entries.map { snapshot(it) },
         unresolvedMistakes = mistakes,
         dominantError = null,
         cognitiveLoad = CognitiveLoadLevel.OPTIMAL,
@@ -79,7 +88,7 @@ class SourceConnectedSessionIntegrationTest {
         strategyMode = ControllerStrategyMode.BALANCED_GROWTH,
         prioritizedPersonalized = emptyList(),
         prioritizedRepoUnits = emptyList(),
-        orderedSrs = emptyList(),
+        orderedSrs = srs,
         activeQuizPool = quizPool,
         footballList = emptyList(),
         mediationList = emptyList(),
@@ -139,6 +148,64 @@ class SourceConnectedSessionIntegrationTest {
         val cultureInterests = plan(interests = setOf("Kultur"), reading = listOf(tech, culture))
         assertEquals("Technology interest should select the technology source", "rp_tech", techInterests.anchorId)
         assertEquals("Culture interest should select the culture source", "rp_culture", cultureInterests.anchorId)
+    }
+
+    @Test
+    fun `matched eligible originals change material without changing assessed priorities or session structure`() {
+        val asset = listOf(File("src/main/assets/lesen/lesetexte.json"), File("app/src/main/assets/lesen/lesetexte.json"))
+            .first { it.isFile }
+        val texts = JSONObject(asset.readText()).getJSONArray("texts")
+        fun original(id: String, domain: String): C1ReadingPassage {
+            val row = (0 until texts.length()).map { texts.getJSONObject(it) }.single { it.getString("id") == id }
+            val paragraphs = row.getJSONArray("paragraphs")
+            // Match excerpt sizes and exercise types so only source selection varies, not workload.
+            val body = (0 until paragraphs.length()).joinToString(" ") { paragraphs.getString(it) }
+                .trim().split(Regex("\\s+")).take(300).joinToString(" ")
+            val title = row.getString("title")
+            return passage(id, title, row.getJSONObject("source").getString("publisher")).copy(
+                domain = domain, text = body, wordCount = 300
+            )
+        }
+        val sourceA = original("einstein_relativitaet", "Relativität")
+        val sourceB = original("benjamin_kunstwerk", "Reproduzierbarkeit")
+        val reading = listOf(sourceA, sourceB)
+        assertEquals(reading, ContentTrustGate.gate(reading, emptyList()).passedReading)
+        val answers = C1Pillar.entries.flatMap { pillar ->
+            (1..2).map { tier -> PlacementEngine.PlacementAnswer("${pillar.id}_$tier", pillar, tier, tier == 1) }
+        }
+        val placementBefore = PlacementEngine.score(answers)
+        assertTrue(placementBefore.calibrated)
+        val mistakes = listOf(mistake("m1"), mistake("m2"))
+        fun srsCard(id: String, due: Boolean) = PrioritizedSrsCard(
+            card = C1VocabCard(
+                id = id, pillar = C1Pillar.KONJUNKTIV, expression = "x", grammarTag = "g", register = "r",
+                meaningEn = "m", exampleDe = "e", trapWarning = "t", visualHint = "v",
+                diagramType = VisualDiagramType.COLLOCATION_NETWORK
+            ),
+            state = SrsCardStateEntity(id, 4f, 5f, 3, 1, 1_000L, 3),
+            isDue = due, roiScore = 1f, priorityScore = if (due) 2f else 1f, controllerTag = "t"
+        )
+        val reviews = listOf(srsCard("due", true), srsCard("later", false))
+        val a = plan(goalMinutes = 60, interests = setOf("Relativität"), reading = reading, mistakes = mistakes, placed = placementBefore, srs = reviews)
+        val b = plan(goalMinutes = 60, interests = setOf("Reproduzierbarkeit"), reading = reading, mistakes = mistakes, placed = placementBefore, srs = reviews)
+        val planA = requireNotNull(a.sessionPlan)
+        val planB = requireNotNull(b.sessionPlan)
+        assertEquals(sourceA.id, a.anchorId)
+        assertEquals(sourceB.id, b.anchorId)
+        assertEquals(placementBefore, PlacementEngine.score(answers))
+        assertEquals(planA.primarySkill, planB.primarySkill)
+        assertEquals(planA.secondarySkill, planB.secondarySkill)
+        assertEquals(planA.profile, planB.profile)
+        assertEquals(planA.duration, planB.duration)
+        assertEquals(planA.totalMinutes, planB.totalMinutes)
+        assertEquals(planA.phases.map { it.phase to it.minutes }, planB.phases.map { it.phase to it.minutes })
+        assertEquals(listOf("due"), planA.reviewItemIds)
+        assertEquals(planA.reviewItemIds, planB.reviewItemIds)
+        assertEquals(a.orderedBeats.map { it.beatType to it.sessionPhase }, b.orderedBeats.map { it.beatType to it.sessionPhase })
+        assertEquals(a.orderedBeats.map { it.estimatedMinutes to it.playableDurationSeconds }, b.orderedBeats.map { it.estimatedMinutes to it.playableDurationSeconds })
+        assertEquals(a.orderedBeats.map { it.targetPillar to it.adaptation }, b.orderedBeats.map { it.targetPillar to it.adaptation })
+        assertEquals(a.orderedBeats.map { beat -> beat.quizProbes.map { it.difficulty } }, b.orderedBeats.map { beat -> beat.quizProbes.map { it.difficulty } })
+        assertEquals(a.orderedBeats.flatMap { it.srsCards }.map { it.card.id to it.isDue }, b.orderedBeats.flatMap { it.srsCards }.map { it.card.id to it.isDue })
     }
 
     @Test
