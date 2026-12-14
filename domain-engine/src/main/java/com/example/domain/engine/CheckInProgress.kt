@@ -81,6 +81,49 @@ object CheckInProgress {
             else "${d.labelDe}: ${d.beforeBand} → ${d.afterBand}, aber noch im Rahmen der Messgenauigkeit, also kein sicherer Unterschied."
     }
 
+    /** "B2.1 bis B2.2" for the 80 % band of an estimate, or the single band when it stays inside one. */
+    fun bandSpan(theta: Double, se: Double): String {
+        val (lo, hi) = CheckIn.bandRange(theta, if (se.isFinite()) se else 0.0)
+        return if (lo == hi) lo.labelDe else "${lo.labelDe} bis ${hi.labelDe}"
+    }
+
+    /** One line: the range before and after (or only now, when there is nothing to compare). Ranges, never a single number. */
+    fun rangeLine(label: String, before: Pair<Double, Double>?, after: Pair<Double, Double>): String {
+        val now = bandSpan(after.first, after.second)
+        return if (before == null) "$label: jetzt $now, noch kein Vergleich."
+        else "$label: vorher ${bandSpan(before.first, before.second)}, jetzt $now."
+    }
+
+    /**
+     * Before/after level ranges of the newest check (overall, then the skills that this very check measured). With only one
+     * point the line says there is nothing to compare yet. Pure; empty without any history.
+     */
+    fun rangeLines(history: List<ProgressSeries.LevelMeasurement>, rows: List<CheckInSkillStore.Row>): List<String> {
+        val out = ArrayList<String>()
+        val h = history.sortedBy { it.timeMs }
+        if (h.isNotEmpty()) {
+            val b = h.last()
+            val a = h.getOrNull(h.size - 2)
+            out += rangeLine("Gesamt", a?.let { it.theta to it.standardError }, b.theta to b.standardError)
+        }
+        val measured = rows.filter { it.answered > 0 }
+        val latest = measured.maxOfOrNull { it.timeMs }
+        if (latest != null) {
+            val bySkill = measured.groupBy { it.skill }
+            order.forEach { skill ->
+                val list = bySkill[skill]?.sortedBy { it.timeMs } ?: return@forEach
+                val b = list.last()
+                if (b.timeMs != latest) return@forEach
+                val a = list.getOrNull(list.size - 2)
+                out += rangeLine(skillLabel(skill), a?.let { it.theta to it.se }, b.theta to b.se)
+            }
+        }
+        return out
+    }
+
+    const val RANGE_NOTE =
+        "Die Spannen zeigen, wo dein Niveau mit etwa 80 % Sicherheit liegt, keine einzelne Zahl. Ein kurzer Check ist ungenau."
+
     const val NOT_MEASURED_NOTE =
         "Sprechen und Schreiben misst der Check nicht. Wie sie sich entwickeln, zeigen deine Übungen unter Fortschritt."
 }
