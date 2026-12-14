@@ -43,6 +43,23 @@ rerun), NDK Premature EOF. A smoke with no `rc_verdict.txt` artifact and "Could 
 | `claude/par-6-ui-session-settings` | 7631f16 (moving) | UI wave 4: session player, debrief, flashcards, onboarding, Settings | agent working, CI running |
 | `claude/par-7-service-questions` | 3ec5cc1 (moving) | Transcription foreground service (progress + cancel) and clip comprehension questions (`Feature.CLIP_QUESTIONS`, off) | agent working, CI running |
 
+### Update, 14 Dec ~12:00 UTC (agents finished; all CI green, smokes running; NOTHING below landed yet)
+
+Agent reports are model output: read each diff before landing. Tips: `par-1-tempo-step` e53131f6a (flag `ECHTES_TEMPO_STEP` off,
+player UI never viewed); `par-2-checkin-speaking` 960b9e6de (flag `SPEECH_COVERAGE` off; its CI needed a rerun for
+`CheckInCardTest.cardShownAfter28DaysAndStartsCheckIn` SlotTable error, cause not found: watch that test); `par-3-fresh-content`
+087eb85f5 (flag `NEED_BASED_CONTENT` off; audit doc inside; listening content cannot be fetched in the background because
+transcripts live only in memory and need a Room migration; fetched article bodies expire after 24 h); `par-4-weakness-patterns`
+e548a964b; `par-6-ui-session-settings` 7631f168 (only the session end card and Settings copy changed; the session player, debrief,
+flashcards and onboarding were NOT restyled; it edits the same FSRS/retention files as `batch-ui-5`, expect a merge conflict:
+land `batch-ui-5` first, merge main in, re-gate); `par-7-service-questions` 3ec5cc18b (foreground service via WorkManager
+`setForeground`, type dataSync; clip questions behind `CLIP_QUESTIONS`, off).
+**OWNER RULE CONFLICT to decide:** the clip questions call the existing Gemini path with the learner's own API key. Owner rule 2
+is "free only, no paid APIs". Keep `CLIP_QUESTIONS` off unless Andrew says his key is on a free tier. `par-5-ui-rooms-entdecken`
+(6151db8 at last check) was still being written when this was written; check its state with `gh api`.
+Merge order if main moves: `batch-ui-3`, `batch-ui-5`, `par-4`, `par-1`, `par-2`, `par-3`, `par-7`, `par-5`, `par-6`.
+Agent worktrees live in `.claude/worktrees/` (untracked; do not commit).
+
 `claude/batch-ui-4` is superseded by ui-5 (runs cancelled). The `par-*` branches were built by sub-agents; each agent
 was told not to merge and not to dispatch the smoke. Read each branch's diff before landing it, and check that two
 branches did not edit the same file (rule of thumb: ui-5 touches Profil/Settings text, par-6 also touches Settings).
