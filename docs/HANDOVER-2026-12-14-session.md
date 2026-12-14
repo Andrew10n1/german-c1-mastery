@@ -6,9 +6,9 @@ about 11:45 UTC. Nothing here was run on a phone: all evidence is CI and the x86
 
 ## 1. Where main stands
 
-- Latest verified product landing on `main`: `973f874f` (UI-3, 14 Dec). Recheck the current ref before acting.
+- Latest verified product landing on `main`: `511b9262ab3b1a0aaff6fb0dad71e966a2511178` (UI-5, 14 Dec). Recheck the current ref before acting.
 - Rollback branches (never delete): `rollback-pre-<name>` for every landing below, newest first:
-  `rollback-pre-ui3-direct-20261214` (`2a83bf965`), `rollback-pre-batch-ui-2` (727e1542e), `rollback-pre-batch-ui-1` (7af61f463), `rollback-pre-podcasts-less-text`
+  `rollback-pre-ui5-direct-20261214` (`64669a250`), `rollback-pre-ui3-direct-20261214` (`2a83bf965`), `rollback-pre-batch-ui-2` (727e1542e), `rollback-pre-batch-ui-1` (7af61f463), `rollback-pre-podcasts-less-text`
   (93ce5aa79), `rollback-pre-schnell-hoeren` (9fcebd09e), `rollback-pre-podcasts-featured-layout` (5415876dc),
   `rollback-pre-rc-walk-podcasts` (074de7079), `rollback-pre-nacht-salvage` (242da8fa8).
 
@@ -34,9 +34,9 @@ rerun), NDK Premature EOF. A smoke with no `rc_verdict.txt` artifact and "Could 
 | Branch | Tip at handover | Content | State |
 |---|---|---|---|
 | `claude/batch-ui-3` | 69e51d76a | Sprechen hub: one line under the title and mic; FSRS card details behind a "Details" tap (test updated) | Landed `973f874f`; [full CI](https://github.com/Andrew10n1/german-c1-mastery/actions/runs/49296065313), [verification-only RC PASS](https://github.com/Andrew10n1/german-c1-mastery/actions/runs/49296069077); Personal job skipped. Sprechen intro and initial/expanded FSRS visible in emulator; close asserted in the test (the saved close frame repeated the expanded frame). |
-| `claude/batch-ui-5` | 58491ae56 | Everything in ui-3 and ui-4 plus: recording-consent cards shortened (same facts); `Feature.KNOWN_WEAKNESSES` seeds Grammatik fällig with the learner's own weak patterns (default on); **no silent Whisper download** and a Profil "Offline-Spracherkennung" group (size "ca. 190 MB", one-tap, Wi-Fi only, needs recording consent); `CLAUDE.md` owner decisions of 14 Dec incl. the lighter gate | CI green, smoke rerun after a Maven 429 |
+| `claude/batch-ui-5` | 58491ae56 | Everything in ui-3 and ui-4 plus: recording-consent cards shortened (same facts); `Feature.KNOWN_WEAKNESSES` seeds Grammatik fällig with the learner's own weak patterns (default on); **no silent Whisper download** and a Profil "Offline-Spracherkennung" group (size "ca. 190 MB", one-tap, Wi-Fi only, needs recording consent); `CLAUDE.md` owner decisions of 14 Dec incl. the lighter gate | Landed `511b9262a`; [exact full CI](https://github.com/Andrew10n1/german-c1-mastery/actions/runs/49318588706) and [verification-only RC PASS](https://github.com/Andrew10n1/german-c1-mastery/actions/runs/49318592610) (attempt 3, 48 checks, Personal skipped). Emulator confirmed the consent-gated manual download offer, Wi-Fi and size copy, and FSRS recollapse. No download started. RC notes: generic Back confirmation absent, Tagesschau MP4 not walked, Wikimedia WebM not verified (HTTP 416), and obsolete Studio catalogue lookups did not find Hörbuch or Originaltexte. |
 | `claude/par-1-tempo-step` | e53131f6a | New plan step `NATIVE_SPEED_ECHO` ("Echtes Tempo") via a pure `TempoStepPlanner`, new beat card `TempoStepBeat.kt` reusing the Schnell-Hören mirror pane; `Feature.ECHTES_TEMPO_STEP` **default off**; 13 planner tests | CI green, smoke running. **Player UI never viewed.** |
-| `claude/par-4-weakness-patterns` | e548a964b | Catalogue patterns `adjektivendung` and `grossschreibung`, 300 real sentences each, mined mechanically from existing sourced corpora (provenance copied per item); generator `scripts/build_weakness_cloze.py` + offline tests | CI green, smoke running. Names and hints are drafts needing editorial review. Word-order (verb position) was skipped: no real material, and a cloze cannot test it. |
+| `claude/par-4-weakness-patterns` | e548a964b | Catalogue patterns `adjektivendung` and `grossschreibung`, 300 real sentences each, mined mechanically from existing sourced corpora (provenance copied per item); generator `scripts/build_weakness_cloze.py` + offline tests | Not landed. Source and credit review is incomplete, and names and hints are drafts needing editorial review. Read-only audit prep does not complete this ordered batch. Word order (verb position) was skipped: no real material, and a cloze cannot test it. |
 | `claude/par-2-checkin-speaking` | 960b9e6 (moving) | Check-in speaking measure (transcript-coverage trend, labelled as such) and "what changed" display after placement | agent working, CI running |
 | `claude/par-3-fresh-content` | 087eb85 (moving) | Trace and test that harvested content reaches the plan; audit doc `docs/instinct/2026-12-14-content-path-and-variety-audit.md` | agent working, CI running |
 | `claude/par-5-ui-rooms-entdecken` | 6151db8 (moving) | UI wave 2/3: practice rooms, Hören, Üben empty state, Entdecken, podcast show rows | agent working, CI running |
@@ -69,7 +69,7 @@ branches did not edit the same file (rule of thumb: ui-5 touches Profil/Settings
 1. Nacht stack: do not rebase; fixes ported; keep refs. **Done.**
 2. YouTube: stays unmerged until it plays on a real phone; no external-link workaround. **Nothing to do.**
 3. Holzkopf: keep `ein Holzkopf` (`UC5fXKHt71tdFS4u5hq997pA`). **Nothing to do.**
-4. Whisper ~190 MB: never silent; size shown; explicit button; Wi-Fi by default. **Built on `batch-ui-5`** (not yet on main). No cellular override exists yet.
+4. Whisper ~190 MB: never silent; size shown; explicit button; Wi-Fi by default. **Landed in UI-5.** No cellular override exists yet.
 5. Transcription foreground service (on-device, progress notification, cancel). **In `par-7`.**
 6. Placement check-in keeps its bounded learner-model update; show what changed, keep uncertainty visible. **In `par-2`.**
 7. Podcast questions only from the clip's own transcript, labelled AI-drafted, skipped without a transcript. **In `par-7`, flag off; check whether a free AI path exists before turning it on.**

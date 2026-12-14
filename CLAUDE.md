@@ -80,7 +80,7 @@ Sonare — a German C1 mastery app for Andrew (private distribution only).
   `visual-preview` skill.
 
 ## Current state (14 Dec 2026)
-- Latest verified product landing: `973f874f` (UI-3, Sprechen intro and FSRS Details).
+- Latest verified product landing: `511b9262ab3b1a0aaff6fb0dad71e966a2511178` (UI-5, recording consent, grammar review seed and explicit Whisper download).
   See `docs/HANDOVER-2026-12-14-session.md` for exact CI/RC and the ordered follow-on work.
 - On 12 Dec, main `7f172bef` already included everything up to the 9 Dec batches (batch 9 `work/gate-batch9`, a11y,
   podcast clips, real listening, bug fixes BA-01..12 all landed, squashed or merged), the
@@ -90,7 +90,7 @@ Sonare — a German C1 mastery app for Andrew (private distribution only).
 - Exams are hidden behind one reversible flag: `ExamFeature.enabled = false`
   (`app/src/main/java/com/example/ExamFeature.kt`). No exam route is reachable; all
   code/content/routes remain. Flip the flag to restore. See `docs/instinct/2026-12-07-exams-hidden.md`.
-- Latest rollback point: branch `rollback-pre-premium-redesign` (`1e55c73e`). Older tags
+- Latest product rollback point: branch `rollback-pre-ui5-direct-20261214` (`64669a250`). Older tags
   (`rollback-pre-*`, `rb/pre-merge*`) and `rollback/pre-merge*` branches stay; never delete them.
 - 613 remote branches; about 490 are dead (merged, squashed in, superseded or scratch).
   List and reasons: `docs/instinct/2026-12-12-branch-audit.md` + `...-branches.csv`. Nothing
