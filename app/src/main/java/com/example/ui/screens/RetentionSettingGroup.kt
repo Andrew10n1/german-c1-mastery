@@ -34,7 +34,7 @@ internal fun RetentionSettingGroup(
         title = "Wiederholungs-Ziel",
         accent = SkillAccent.Lesen,
         modifier = modifier.testTag("retention_group"),
-        subtitle = "Wie sicher du dich erinnerst, wenn eine Karte wieder dran ist."
+        subtitle = "Wie sicher du dich erinnerst."
     ) {
         Text(
             "Ziel: $percent % Erinnerung",

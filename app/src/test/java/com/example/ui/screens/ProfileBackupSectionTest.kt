@@ -81,7 +81,7 @@ class ProfileBackupSectionTest {
     @Test
     fun groupShowsThePromiseAndBothButtons() {
         compose.setContent { GermanC1Theme { ProfileBackupGroup(BackupUiState.Idle, ProfileBackupActions.NONE) } }
-        compose.onNodeWithText("Kein Konto nötig. Deine Sicherung liegt in einer Datei, die du selbst aufbewahrst.").assertExists()
+        compose.onNodeWithText("Kein Konto. Eine Datei, die du selbst aufbewahrst.").assertExists()
         compose.onNodeWithTag("backup_export_btn", useUnmergedTree = true).assertIsEnabled()
         compose.onNodeWithTag("backup_import_btn", useUnmergedTree = true).assertIsEnabled()
     }

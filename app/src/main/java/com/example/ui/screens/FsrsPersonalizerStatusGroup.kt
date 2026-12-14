@@ -36,7 +36,7 @@ internal fun FsrsPersonalizerStatusGroup(
         title = "Lernmodell (FSRS)",
         accent = SkillAccent.Lesen,
         modifier = modifier.testTag("fsrs_status_group"),
-        subtitle = "Schätzt aus deinen Wiederholungen, wie schnell du vergisst. Nur auf diesem Gerät."
+        subtitle = "Schätzt, wie schnell du vergisst. Nur auf diesem Gerät."
     ) {
         Text(
             lines.headline,
