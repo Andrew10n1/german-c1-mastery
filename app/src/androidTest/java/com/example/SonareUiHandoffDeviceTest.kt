@@ -1,10 +1,12 @@
 package com.example
 
+import android.Manifest
 import android.content.ContentValues
 import android.graphics.Bitmap
 import android.provider.MediaStore
 import android.view.Choreographer
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -12,10 +14,13 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.core.content.ContextCompat
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import androidx.work.WorkManager
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -76,6 +81,45 @@ class SonareUiHandoffDeviceTest {
         compose.onNodeWithTag("fsrs_status_last_run").assertDoesNotExist()
         compose.onNodeWithTag("fsrs_status_held_out").assertDoesNotExist()
         capture("ui3-fsrs-recollapsed")
+    }
+
+    @Test fun whisperOfferRequiresConsentAndDoesNotQueueWithoutAnExplicitTap() {
+        val context = instrumentation.targetContext
+        val workManager = WorkManager.getInstance(context)
+        fun assertNoExplicitDownloadWork() {
+            val work = workManager.getWorkInfosForUniqueWork("whisper_model_explicit_download")
+                .get(10, TimeUnit.SECONDS)
+            assertTrue("A clean emulator must not have explicit model-download work: $work", work.isEmpty())
+        }
+        assertNoExplicitDownloadWork()
+        openProfileSettings()
+        await("whisper_model_status")
+        val status = compose.onNodeWithTag("whisper_model_status")
+        val offer = compose.onNodeWithTag("whisper_model_download")
+        status.performScrollTo().assertIsDisplayed().assertTextContains(
+            "Erst „Sprachaufnahme“ oben erlauben, dann kannst du das Modell laden (ca. 190 MB)."
+        )
+        // This is an unavailable action, not a greyed-out button.
+        offer.assertDoesNotExist()
+        capture("ui5-whisper-no-consent")
+        val permissionBefore = ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO)
+        compose.onNodeWithText("Ausstehend").performScrollTo().performClick()
+        try {
+            status.performScrollTo().assertIsDisplayed().assertTextContains(
+                "Modell ca. 190 MB, nur über WLAN. Es lädt nichts von selbst."
+            )
+            offer.performScrollTo().assertIsDisplayed().assertIsEnabled()
+                .assertTextContains("Modell laden (ca. 190 MB)")
+            capture("ui5-whisper-offer")
+            // Never click the download control, grant OS permission or provide audio.
+            assertNoExplicitDownloadWork()
+            assertEquals(permissionBefore, ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO))
+        } finally {
+            compose.onNodeWithText("Zugestimmt").performScrollTo().performClick()
+        }
+        status.assertTextContains("Erst „Sprachaufnahme“", substring = true)
+        offer.assertDoesNotExist()
+        assertNoExplicitDownloadWork()
     }
 
     private fun capture(name: String) {
