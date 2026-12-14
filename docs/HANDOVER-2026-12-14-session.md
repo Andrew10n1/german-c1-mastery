@@ -1,0 +1,105 @@
+# Handover, 14 Dec 2026 (Claude Code session, product work after the landing run)
+
+Read `CLAUDE.md` and `AGENTS.md` first; they are binding. This file says what this session landed, what is
+in flight, what is not done, and how to continue. Everything here was checked against GitHub on 14 Dec 2026,
+about 11:45 UTC. Nothing here was run on a phone: all evidence is CI and the x86_64 API 34 emulator smoke.
+
+## 1. Where main stands
+
+- `main` = `313670165` (check with `git ls-remote origin refs/heads/main`; it moves).
+- Rollback branches (never delete): `rollback-pre-<name>` for every landing below, newest first:
+  `rollback-pre-batch-ui-2` (727e1542e), `rollback-pre-batch-ui-1` (7af61f463), `rollback-pre-podcasts-less-text`
+  (93ce5aa79), `rollback-pre-schnell-hoeren` (9fcebd09e), `rollback-pre-podcasts-featured-layout` (5415876dc),
+  `rollback-pre-rc-walk-podcasts` (074de7079), `rollback-pre-nacht-salvage` (242da8fa8).
+
+### Landed this session (each: full CI green + RC smoke PASS on the exact commit, fast-forward only)
+
+| Change | What it is |
+|---|---|
+| Nacht salvage | Ported only the behaviour fixes from the retired `qa/phase2-*` stack (progress rail reads the live queue, `SessionStepTitles.cover`). The stack itself is retired; refs kept as backup. |
+| `rc_walk.py` podcast leg | Walks Entdecken > Podcasts > Podcast-Mediathek. Writes a FAIL verdict on SIGTERM so a timeout never leaves no verdict. Leaves an open reader via "Zurück" first. A missing feed card is a NOTE, not a pass. **Known gap:** the 14 Dec smoke notes still sometimes say `Entdecken "Podcasts" tab not found: playback leg NOT walked`; the leg is not reliably walked yet. |
+| Podcast list | One featured episode ("Hier anfangen", "Anhören"), compact rows (play circle, 2-line title, duration · year), show descriptions and section intros removed (also drops licence text, owner rule 7). |
+| Schnell-Hören | Real talk-podcast clips (84, `app/src/main/assets/native_speed/clips.json`, Whisper large-v3-turbo, labelled "Maschinell transkribiert · modellgeschätzt") as a hear-it, say-it-back loop: auto-plays at native speed, big mic, words marked heard / "nicht erkannt", one-tap retry. `Feature.SCHNELL_HOEREN`, **default on**. Entdecken > Podcasts > Schnell-Hören, and a quiet "Echtes Tempo · 2 Min" button on Heute. |
+| Route-file pattern | `SchnellHoerenRoute.kt` shows how to keep new routes out of the 2,100-line `MainActivity.kt` (documented in `docs/HOW-TO-ADD-A-FEATURE.md`). |
+| Settings | Repeated retention paragraph removed. |
+| Check-in panel, Fortschritt | Bold label per Check-in row; Fortschritt empty coverage state is one line. |
+
+## 2. In flight at handover (verify each with `gh api`; do not trust this table for status)
+
+Gate = full CI (`inputs.full=true`) + RC smoke on the exact tip, rollback branch, fast-forward. When main moves
+under a branch, merge main in and re-gate. Known flakes that clear with `rerun-failed-jobs`: Maven 429, config-cache
+BUILD FAILED, `LebenstageScreenTest > sceneRunsFromListeningToReplyPhraseKiTurnAndNextScene` (seen twice, passes on
+rerun), NDK Premature EOF. A smoke with no `rc_verdict.txt` artifact and "Could not GET ... 429" in the log is infra.
+
+| Branch | Tip at handover | Content | State |
+|---|---|---|---|
+| `claude/batch-ui-3` | 69e51d76a | Sprechen hub: one line under the title and mic; FSRS card details behind a "Details" tap (test updated) | CI green, smoke running |
+| `claude/batch-ui-5` | 58491ae56 | Everything in ui-3 and ui-4 plus: recording-consent cards shortened (same facts); `Feature.KNOWN_WEAKNESSES` seeds Grammatik fällig with the learner's own weak patterns (default on); **no silent Whisper download** and a Profil "Offline-Spracherkennung" group (size "ca. 190 MB", one-tap, Wi-Fi only, needs recording consent); `CLAUDE.md` owner decisions of 14 Dec incl. the lighter gate | CI green, smoke rerun after a Maven 429 |
+| `claude/par-1-tempo-step` | e53131f6a | New plan step `NATIVE_SPEED_ECHO` ("Echtes Tempo") via a pure `TempoStepPlanner`, new beat card `TempoStepBeat.kt` reusing the Schnell-Hören mirror pane; `Feature.ECHTES_TEMPO_STEP` **default off**; 13 planner tests | CI green, smoke running. **Player UI never viewed.** |
+| `claude/par-4-weakness-patterns` | e548a964b | Catalogue patterns `adjektivendung` and `grossschreibung`, 300 real sentences each, mined mechanically from existing sourced corpora (provenance copied per item); generator `scripts/build_weakness_cloze.py` + offline tests | CI green, smoke running. Names and hints are drafts needing editorial review. Word-order (verb position) was skipped: no real material, and a cloze cannot test it. |
+| `claude/par-2-checkin-speaking` | 960b9e6 (moving) | Check-in speaking measure (transcript-coverage trend, labelled as such) and "what changed" display after placement | agent working, CI running |
+| `claude/par-3-fresh-content` | 087eb85 (moving) | Trace and test that harvested content reaches the plan; audit doc `docs/instinct/2026-12-14-content-path-and-variety-audit.md` | agent working, CI running |
+| `claude/par-5-ui-rooms-entdecken` | 6151db8 (moving) | UI wave 2/3: practice rooms, Hören, Üben empty state, Entdecken, podcast show rows | agent working, CI running |
+| `claude/par-6-ui-session-settings` | 7631f16 (moving) | UI wave 4: session player, debrief, flashcards, onboarding, Settings | agent working, CI running |
+| `claude/par-7-service-questions` | 3ec5cc1 (moving) | Transcription foreground service (progress + cancel) and clip comprehension questions (`Feature.CLIP_QUESTIONS`, off) | agent working, CI running |
+
+`claude/batch-ui-4` is superseded by ui-5 (runs cancelled). The `par-*` branches were built by sub-agents; each agent
+was told not to merge and not to dispatch the smoke. Read each branch's diff before landing it, and check that two
+branches did not edit the same file (rule of thumb: ui-5 touches Profil/Settings text, par-6 also touches Settings).
+
+## 3. Owner decisions (Andrew, 14 Dec 2026) and their status
+
+1. Nacht stack: do not rebase; fixes ported; keep refs. **Done.**
+2. YouTube: stays unmerged until it plays on a real phone; no external-link workaround. **Nothing to do.**
+3. Holzkopf: keep `ein Holzkopf` (`UC5fXKHt71tdFS4u5hq997pA`). **Nothing to do.**
+4. Whisper ~190 MB: never silent; size shown; explicit button; Wi-Fi by default. **Built on `batch-ui-5`** (not yet on main). No cellular override exists yet.
+5. Transcription foreground service (on-device, progress notification, cancel). **In `par-7`.**
+6. Placement check-in keeps its bounded learner-model update; show what changed, keep uncertainty visible. **In `par-2`.**
+7. Podcast questions only from the clip's own transcript, labelled AI-drafted, skipped without a transcript. **In `par-7`, flag off; check whether a free AI path exists before turning it on.**
+8. Gate relaxation: text-only, doc-only and tool-only changes may land on green CI alone; any screen, flow or behaviour change still needs the RC smoke on the exact commit. (Recorded in `CLAUDE.md` on `batch-ui-5`.)
+
+## 4. Not done
+
+- UI "all screens, premium, immersive, animated": only the screens above were reworked. Heute, Profil, the Sprechen hub,
+  Schnell-Hören and the podcast list are the visual reference. Most other screens still stack cards of text. **Motion
+  has not been judged at all**: shot tests freeze animation, so it needs a phone.
+- Weakness coverage: adjective endings and capitalisation are in `par-4`; writing word order and translating from
+  English have no real-sourced exercises. Do not invent sentences (owner rule 1).
+- Speaking is measured only as transcript coverage ("Nur Transkript-Abdeckung, keine Ausspracheevidenz"); there is no
+  pronunciation evidence anywhere.
+- Fresh-content path to Heute: unproven until `par-3` lands.
+- `claude/heute-step-consistency`, doc-only audit branches, `candidate/*` branches: untouched.
+- `*/build/` files still tracked in git (~1,039): untrack in their own change.
+- `json` NewerVersionAvailable lint warning and bot JPG-only commits (e.g. `ba329b6d2`): left alone on purpose.
+- The narrow-phone dock-label fix from the Nacht stack (`511408963`) was not ported: the dock was redesigned.
+- Dependency refresh: wait until after the real-phone pass.
+
+## 5. Real-phone pass owed (nothing below is verified)
+
+Audible playback; Schnell-Hören mic flow and recognition quality; Whisper download/resume and the new Profil button;
+recording consent flows; Heute "Echtes Tempo" button; the new plan step if `ECHTES_TEMPO_STEP` is switched on; share
+target; SAF export; check-in flow; all animation and motion; YouTube (still blocked).
+
+## 6. How to work (what cost time and what helps)
+
+- No Android SDK in cloud sessions: compile and test only through CI. A compile mistake costs one CI round (~15 min).
+- Each landing costs full CI (~15 min) + RC smoke (~35 min). Batch changes: stack branches, gate once. Two gates in
+  parallel work; many in parallel raise Maven 429 flakes.
+- `rc_walk.py` depends on literal strings and tags. Grep it before changing any label, and update it in the same branch.
+- Smoke artifact: `gh run download <smoke run id>`, read `emulator-smoke/rc_verdict.txt` (`RESULT: PASS`). Read the
+  NOTE lines too: they say what was not walked.
+- Judge screens from `docs/preview/*.jpg` (visual-preview workflow, push to a `claude/**` branch touching
+  `scripts/visual_preview_run.json`). The renders are tall full-scroll images: judge the top ~800 px.
+- Landing recipe: `git push origin <main-sha>:refs/heads/rollback-pre-<name>`, then
+  `git push origin <tip-sha>:refs/heads/main` (only if main is an ancestor of the tip). Never force-push main, never
+  delete branches or rollback refs.
+- Tools the owner pointed at (ruflo, Hallmark, 21st Dev, Unslop, Hairline, Astryx) were looked at and not used:
+  mostly web/React; ruflo was only installed in a scratch folder (its `init` would overwrite `CLAUDE.md`).
+
+## 7. Suggested order for the next session
+
+1. Check every branch in section 2 with `gh api`; land what is green in this order: `batch-ui-3`, `batch-ui-5`,
+   `par-4`, `par-1`, then `par-2`, `par-3`, `par-7`, `par-5`, `par-6` (merge main in before each, re-gate if main moved).
+2. Update `CLAUDE.md` "Current state" with the new main sha and this file's pointer.
+3. Real-phone pass (section 5), then flip `ECHTES_TEMPO_STEP` on only after the step has been seen working.
+4. Continue the screen waves from the preview renders; keep each wave to one gate.
