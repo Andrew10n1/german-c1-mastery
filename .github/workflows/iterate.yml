@@ -160,6 +160,7 @@ jobs:
 
       - name: Run targeted tests
         env:
+          SONARE_PREVIEW_ZSTD_MIRROR: "1"
           BEAT_SCREENSHOTS: ${{ inputs.screenshots && '1' || '' }}
         run: |
           args=(:app:testDebugUnitTest)
