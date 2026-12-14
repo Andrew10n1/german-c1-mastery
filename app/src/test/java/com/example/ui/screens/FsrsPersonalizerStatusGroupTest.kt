@@ -62,6 +62,8 @@ class FsrsPersonalizerStatusGroupTest {
     @Test fun resetNeedsConfirmationAndCancelDoesNothing() {
         var resets = 0
         show(FsrsPersonalizationStatus.build(250, fitted, fit, fit, false), onReset = { resets++ })
+        compose.onNodeWithTag("fsrs_status_held_out", useUnmergedTree = true).assertDoesNotExist()
+        compose.onNodeWithTag("fsrs_status_details_toggle").performScrollTo().performClick()
         compose.onNodeWithTag("fsrs_status_held_out", useUnmergedTree = true).assertExists()
 
         compose.onNodeWithTag("fsrs_reset_dialog", useUnmergedTree = true).assertDoesNotExist()
