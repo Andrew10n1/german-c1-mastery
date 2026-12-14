@@ -76,18 +76,31 @@ jobs:
           key: robolectric-m2-${{ runner.os }}-4.16.1
           restore-keys: robolectric-m2-${{ runner.os }}-
 
-      # Skip the curl loop when any m2 cache key matched (see ci.yml note).
+      # Match the bounded Maven prefetch used by full CI; previews have the same Robolectric SDKs.
       - name: Pre-fetch Robolectric android-all jars
-        if: steps.m2cache.outputs.cache-matched-key == ''
+        id: robolectric-prefetch
+        timeout-minutes: 7
         run: |
           set -e
-          base="https://repo1.maven.org/maven2/org/robolectric/android-all-instrumented"
-          for v in 14-robolectric-10818077-i6 14-robolectric-10818077-i7; do
+          # 3 Dec 2026 (Instinct): Maven Central answered HTTP 429 to parallel shards and
+          # some downloads stalled. Try Central, then Google's Central mirror, with a
+          # slow retry so a rate limit can clear. 3 Dec 01:30: the first fix still sat 14 min in
+          # one shard, so the mirror goes first and a stalled transfer (<100 KB/s for 20 s) aborts.
+          hosts="https://maven-central.storage-download.googleapis.com/maven2 https://repo1.maven.org/maven2"
+          for v in 13-robolectric-9030017-i7 14-robolectric-10818077-i7 15-robolectric-13954326-i7 16-robolectric-13921718-i7; do
             d="$HOME/.m2/repository/org/robolectric/android-all-instrumented/$v"
             mkdir -p "$d"
             for ext in jar pom; do
-              curl -fsSL --retry 6 --retry-delay 5 --retry-all-errors \
-                "$base/$v/android-all-instrumented-$v.$ext" -o "$d/android-all-instrumented-$v.$ext"
+              f="$d/android-all-instrumented-$v.$ext"
+              [ -s "$f" ] && continue
+              ok=0
+              for h in $hosts; do
+                echo "fetching $f from $h"
+                if curl -fsSL --connect-timeout 15 --max-time 120 --speed-limit 100000 --speed-time 20 --retry 1 --retry-delay 5 --retry-all-errors \
+                  "$h/org/robolectric/android-all-instrumented/$v/android-all-instrumented-$v.$ext" -o "$f"; then ok=1; break; fi
+                rm -f "$f"
+              done
+              [ "$ok" = 1 ] || { echo "download failed for $f"; exit 1; }
             done
           done
 
