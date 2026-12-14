@@ -1,6 +1,8 @@
 package com.example.ui
 
+import com.example.data.resource.GermanLearningResource
 import com.example.data.resource.GermanResourceFormat
+import com.example.data.resource.ResourceOrigin
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -24,5 +26,14 @@ class SavedResourcesCodecTest {
         assertEquals(listOf("b"), SavedResourcesCodec.parse(raw).map { it.id })
         assertTrue(SavedResourcesCodec.parse("not json").isEmpty())
         assertTrue(SavedResourcesCodec.parse(null).isEmpty())
+    }
+    @Test
+    fun bookmarkPreservesPublisherRouteAndFeedProvenance() {
+        val article = GermanLearningResource("a", "Grafiken", "Quelle", "https://example.org/graphics",
+            GermanResourceFormat.VISUAL_MAGAZINE, "", null, emptySet(), "Original bevorzugt",
+            preferOriginal = true, licenceUrl = "https://example.org/license", roleDe = "Grafiken lesen")
+        val episode = article.copy(id = "b", format = GermanResourceFormat.PODCAST,
+            url = "https://example.org/episode", podcastFeedId = "real-feed", origin = ResourceOrigin.CACHED_FEED)
+        assertEquals(listOf(article, episode), SavedResourcesCodec.parse(SavedResourcesCodec.encode(listOf(article, episode))))
     }
 }
