@@ -439,12 +439,16 @@ def walk_podcasts(prefix):
     xml = dump('%s_pod_list_b' % prefix)
     found = False
     prev = None
+    stationary = 0
     for k in range(40):
         if tap(xml, ['Video in der App'], ymin=300):
             found = True; break
-        cur = tuple(labels(xml))
-        if prev is not None and cur == prev:
-            break  # bottom reached: list did not move
+        # The adjacent tall feed cards can retain every label while scrolling.
+        # Require positions as well as labels to be stable, across two swipes.
+        cur = tuple(nodes(xml))
+        stationary = stationary + 1 if cur and cur == prev else 0
+        if stationary >= 2:
+            break
         prev = cur
         sh('adb shell input swipe 540 1800 540 700 400', 20); time.sleep(2)
         xml = dump('%s_pod_list_b%d' % (prefix, k))
