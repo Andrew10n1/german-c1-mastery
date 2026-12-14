@@ -209,7 +209,8 @@ internal fun TodayRoute(
 internal fun routeSkillPhoto(type: com.example.domain.engine.DailyBeatType): Int? = when (type) {
     com.example.domain.engine.DailyBeatType.BLIND_LISTENING_SCENE,
     com.example.domain.engine.DailyBeatType.NATIVE_MEDIA_IMMERSION -> com.example.R.drawable.photo_listen_speicherstadt
-    com.example.domain.engine.DailyBeatType.SPONTANEOUS_SPEAKING -> com.example.R.drawable.photo_speak_munich
+    com.example.domain.engine.DailyBeatType.SPONTANEOUS_SPEAKING,
+    com.example.domain.engine.DailyBeatType.NATIVE_SPEED_ECHO -> com.example.R.drawable.photo_speak_munich
     com.example.domain.engine.DailyBeatType.ADAPTIVE_PRODUCTION -> com.example.R.drawable.photo_write_hall
     else -> null
 }

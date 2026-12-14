@@ -12,6 +12,7 @@ import com.example.data.local.AppDatabase
 import com.example.data.resource.GermanLearningResourceDiscovery
 import com.example.data.resource.NativeArticleRepository
 import com.example.domain.engine.ResourceHarvestPlanner
+import com.example.ui.screens.FreshContentWiring
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.CancellationException
 
@@ -34,7 +35,8 @@ class ResourceHarvestWorker(
                 ?: return Result.success()
             val dao = AppDatabase.getInstance(applicationContext).cachedArticleDao()
             val picks = ResourceHarvestPlanner.select(
-                report.resources, dao.cachedUrls().toSet(), setOf(ResourceHarvestPlanner.HOME_REGION_TOPIC), max = BACKGROUND_MAX
+                report.resources, dao.cachedUrls().toSet(), setOf(ResourceHarvestPlanner.HOME_REGION_TOPIC), max = BACKGROUND_MAX,
+                sourceAccuracy = FreshContentWiring.harvestSourceAccuracy(applicationContext)
             )
             for (resource in picks) NativeArticleRepository.loadWithCache(resource, dao)
             Result.success()

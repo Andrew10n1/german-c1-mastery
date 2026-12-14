@@ -4,6 +4,7 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import kotlinx.coroutines.flow.Flow
 
 /** §37 offline: cached article bodies for offline reading. */
 @Dao
@@ -21,6 +22,10 @@ interface CachedArticleDao {
     @Query("SELECT url FROM cached_article_bodies ORDER BY fetchedAt DESC")
     suspend fun cachedUrls(): List<String>
 
+    /** Small change signal for the daily pool. The fetch time detects refreshes of an existing URL. */
+    @Query("SELECT url, fetchedAt FROM cached_article_bodies ORDER BY fetchedAt DESC, url ASC LIMIT :limit")
+    fun observeRecentRevisions(limit: Int): Flow<List<CachedArticleRevision>>
+
     /** D8 (29 Nov 2026): evict entries fetched before [cutoffEpochMs]. */
     @Query("DELETE FROM cached_article_bodies WHERE fetchedAt < :cutoffEpochMs")
     suspend fun pruneOlderThan(cutoffEpochMs: Long): Int
@@ -32,3 +37,6 @@ interface CachedArticleDao {
     @Query("SELECT COUNT(*) FROM cached_article_bodies")
     suspend fun count(): Int
 }
+
+/** Only the columns needed to notice a cache update, not the cached article body. */
+data class CachedArticleRevision(val url: String, val fetchedAt: Long)

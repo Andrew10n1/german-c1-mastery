@@ -89,7 +89,9 @@ internal fun PlacementResultScreen(
     /** Check-in only: one sentence on what the blend moved in the learner model. */
     blendNote: String? = null,
     /** Check-in only (12 Dec 2026): what moved since the check before, per [com.example.domain.engine.CheckInProgress]. */
-    comparison: List<String> = emptyList()
+    comparison: List<String> = emptyList(),
+    /** Check-in only (14 Dec 2026): before/after level range per skill, never a single number ([com.example.domain.engine.CheckInProgress.rangeLines]). */
+    rangeLines: List<String> = emptyList()
 ) {
     val ac = SkillAccent.Schreiben // violet: Pruefung indigo read as flat navy in renders
     val cat = r.cat
@@ -155,6 +157,21 @@ internal fun PlacementResultScreen(
                 modifier = Modifier.fillMaxWidth().testTag("checkin_result_note"),
                 style = LabelBody,
                 color = Color.White.copy(alpha = 0.8f)
+            )
+        }
+        if (checkIn && rangeLines.isNotEmpty()) {
+            Spacer(Modifier.height(22.dp))
+            Text("DEIN NIVEAU, VORHER UND JETZT", style = DaylightLabel, color = Color.White.copy(alpha = 0.7f), modifier = Modifier.fillMaxWidth())
+            rangeLines.forEach { line ->
+                Spacer(Modifier.height(6.dp))
+                Text(line, modifier = Modifier.fillMaxWidth().testTag("checkin_result_range"), style = LabelBody, color = Color.White)
+            }
+            Spacer(Modifier.height(6.dp))
+            Text(
+                com.example.domain.engine.CheckInProgress.RANGE_NOTE,
+                modifier = Modifier.fillMaxWidth().testTag("checkin_result_range_note"),
+                style = LabelBody,
+                color = Color.White.copy(alpha = 0.75f)
             )
         }
         if (checkIn && comparison.isNotEmpty()) {
@@ -629,6 +646,7 @@ fun PlacementScreen(
                     checkIn = checkIn,
                     blendNote = blendNote,
                     comparison = if (checkIn) rememberCheckInComparison(r) else emptyList(),
+                    rangeLines = if (checkIn) rememberCheckInRanges(r) else emptyList(),
                     onFinished = {
                         leaving = true
                         viewModel.clearPlacementResult()
@@ -658,6 +676,19 @@ private fun rememberCheckInComparison(r: PlacementEngine.PlacementResult): List<
     val lines by produceState(emptyList<String>(), r) {
         value = withContext(Dispatchers.IO) {
             runCatching { checkInComparisonLines(com.example.domain.engine.ListeningTime.progressDir(context.applicationContext.filesDir)) }
+                .getOrDefault(emptyList())
+        }
+    }
+    return lines
+}
+
+/** Before/after level ranges of the check that just finished (14 Dec 2026), read once the new point is stored. */
+@Composable
+private fun rememberCheckInRanges(r: PlacementEngine.PlacementResult): List<String> {
+    val context = LocalContext.current
+    val lines by produceState(emptyList<String>(), r) {
+        value = withContext(Dispatchers.IO) {
+            runCatching { checkInRangeLines(com.example.domain.engine.ListeningTime.progressDir(context.applicationContext.filesDir)) }
                 .getOrDefault(emptyList())
         }
     }

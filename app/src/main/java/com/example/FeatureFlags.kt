@@ -25,11 +25,29 @@ enum class Feature(val key: String, val title: String, val description: String, 
         description = "Grammatik fällig: Konnektoren (Verbstellung), Umgangssprache und Funktionsverbgefüge stehen von Anfang an in der Warteschlange, nicht erst nach Fehlern im Journal.",
         defaultOn = true
     ),
+    SPEECH_COVERAGE(
+        key = "speech_coverage",
+        title = "Verstehen und Nachsprechen",
+        description = "Check-in und Fortschritt: eine Zeile mit der Transkript-Abdeckung deiner Nachsprech-Versuche, mit Spanne (keine Ausspracheevidenz).",
+        defaultOn = false
+    ),
     SCHNELL_HOEREN(
         key = "schnell_hoeren",
         title = "Schnell-Hören",
         description = "Entdecken > Podcasts: schnelle Stellen echter Talk-Podcasts, nach gemessenem Tempo sortiert, als Diktat (Whisper-Transkript, modellgeschätzt).",
         defaultOn = true
+    ),
+    ECHTES_TEMPO_STEP(
+        key = "echtes_tempo_step",
+        title = "Echtes Tempo im Tagesplan",
+        description = "Ein Schritt im Tagesplan: ein echter Podcast-Clip im Originaltempo, drei Zeilen nachsprechen. Erscheint, wenn Hören oder Sprechen deine Lücke ist (Text maschinell transkribiert, modellgeschätzt).",
+        defaultOn = false
+    ),
+    NEED_BASED_CONTENT(
+        key = "need_based_content",
+        title = "Bedarfsorientierte Texte",
+        description = "Text des Tages: fällige Grammatikmuster zählen beim Ranking mit, und die Hintergrund-Suche holt zuerst Quellen aus deiner produktiven Zone.",
+        defaultOn = false
     ),
 }
 

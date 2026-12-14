@@ -1,6 +1,9 @@
 package com.example.data.resource
 
 import com.example.domain.engine.ArticleExercise
+import com.example.domain.engine.ArticleExerciseExtractor
+import com.example.domain.engine.ArticleExerciseKind
+import com.example.domain.engine.StudyMediaKind
 import com.example.domain.engine.ExerciseFeedbackStore
 import com.example.domain.engine.LearnerTextSignals
 import com.example.domain.engine.LevelCalibration
@@ -138,6 +141,24 @@ object LiveTextPool {
         val preferred = InterestTopics.preferMatching(window, interests, epochDay.toInt()) { InterestTopics.topicsOfText(it.title, it.sourceName, it.text) }
         val n = minOf(TOP_FIT, preferred.size)
         return preferred[Math.floorMod(epochDay, n.toLong()).toInt()]
+    }
+
+    /** At most one unscored reconstruction from an existing written source, before regular text exercises. */
+    fun dailyExercisesFor(
+        text: RealTextAttachment,
+        picker: SessionExercisePicker,
+        max: Int,
+        includeWordOrder: Boolean = false
+    ): List<ArticleExercise> {
+        if (max <= 0) return emptyList()
+        val regular = exercisesFor(text.text, picker, max)
+        if (!includeWordOrder || text.media != StudyMediaKind.ARTICLE ||
+            text.sourceName.isBlank() || !text.sourceUrl.startsWith("https://", ignoreCase = true)) return regular
+        val puzzle = exercisesFor(text.text, SessionExercisePicker { body, count ->
+            ArticleExerciseExtractor.extract(body, emptyMap(), setOf(ArticleExerciseKind.WORD_ORDER), count, body.hashCode().toLong())
+        }, 1).firstOrNull() ?: return regular
+        // Keep the source original and don't make the learner work the same line twice.
+        return (listOf(puzzle) + regular.filterNot { it.sentence == puzzle.sentence || it.kind == ArticleExerciseKind.WORD_ORDER }).take(max)
     }
 
     /** Exercises of [text] through the [picker] seam, without items the learner flagged "Unklar", at most [max]. */

@@ -195,11 +195,20 @@ private fun androidx.compose.foundation.layout.ColumnScope.ClipPicker(clips: Lis
 }
 
 @Composable
-private fun androidx.compose.foundation.layout.ColumnScope.MirrorPane(clip: NativeSpeedClip, onClose: () -> Unit, onTyping: () -> Unit) {
+internal fun androidx.compose.foundation.layout.ColumnScope.MirrorPane(
+    clip: NativeSpeedClip,
+    onClose: () -> Unit,
+    onTyping: () -> Unit,
+    // "Echtes Tempo" daily step (14 Dec 2026): the same loop inside the session player. Embedded = no top bar, no inner
+    // scrolling (the session body scrolls), a few lines, the machine-transcript label, and "Weiter" with the score at the end.
+    embedded: Boolean = false,
+    lineLimit: Int = SCHNELL_HOEREN_LINES,
+    onFinish: ((heard: Int, total: Int) -> Unit)? = null
+) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val uri = LocalUriHandler.current
-    val lines = remember(clip.id) { FastSpeechDictation.lines(schnellHoerenCues(clip), max = SCHNELL_HOEREN_LINES) }
+    val lines = remember(clip.id) { FastSpeechDictation.lines(schnellHoerenCues(clip), max = lineLimit) }
     var index by rememberSaveable(clip.id) { mutableIntStateOf(0) }
     var heardSum by rememberSaveable(clip.id) { mutableIntStateOf(0) }
     var totalSum by rememberSaveable(clip.id) { mutableIntStateOf(0) }
@@ -242,12 +251,21 @@ private fun androidx.compose.foundation.layout.ColumnScope.MirrorPane(clip: Nati
             armedFor = -1
             marks = m
             val (heard, total) = schnellHoerenHeard(m)
+            com.example.SpeechCoverageRecording.record(context.applicationContext.filesDir, "schnell_hoeren", heard, total)
             haptic(ShadowingResultLogic.hapticFor(if (total == 0) 0 else heard * 100 / total))
         }
     }
+    var pendingMicLine by rememberSaveable(clip.id) { mutableIntStateOf(-1) }
     val micLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         hasPerm = granted
-        if (granted && line != null) { armedFor = index; marks = emptyList(); speech.startListening() }
+        val requestedLine = pendingMicLine
+        pendingMicLine = -1
+        if (granted && consent == true && line != null && requestedLine == index) {
+            player.pause()
+            armedFor = index
+            marks = emptyList()
+            speech.startListening()
+        }
     }
     fun playLine() { line?.let { player.setSpeed(speed); player.playSegment(it.startMs, it.endMs) } }
     fun toggleRecord() {
@@ -255,7 +273,11 @@ private fun androidx.compose.foundation.layout.ColumnScope.MirrorPane(clip: Nati
             speech.isListening -> speech.stopListening()
             consent != true -> Unit
             hasPerm -> { player.pause(); marks = emptyList(); armedFor = index; speech.startListening() }
-            else -> micLauncher.launch(Manifest.permission.RECORD_AUDIO)
+            else -> {
+                player.pause()
+                pendingMicLine = index
+                micLauncher.launch(Manifest.permission.RECORD_AUDIO)
+            }
         }
     }
     fun next() {
@@ -267,10 +289,22 @@ private fun androidx.compose.foundation.layout.ColumnScope.MirrorPane(clip: Nati
     }
 
     val finished = line == null
-    ImmersiveTopBar(
-        clip.show, if (finished) lines.size else index + 1, lines.size.coerceAtLeast(1), onClose,
-        "schnell_hoeren_mirror", accent = SkillAccent.Sprechen
-    )
+    if (!embedded) {
+        ImmersiveTopBar(
+            clip.show, if (finished) lines.size else index + 1, lines.size.coerceAtLeast(1), onClose,
+            "schnell_hoeren_mirror", accent = SkillAccent.Sprechen
+        )
+    }
+    if (finished && embedded) {
+        Column(Modifier.fillMaxWidth().heightIn(min = 180.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+            Text("Geschafft.", style = daylightSerif(40.sp), color = Color.White, modifier = Modifier.testTag("tempo_step_done_title"))
+            Spacer(Modifier.height(14.dp))
+            if (totalSum > 0) GlassChip("$heardSum von $totalSum Wörtern erkannt", Modifier.testTag("tempo_step_done_score"))
+        }
+        ImmersiveButton("Weiter", { onFinish?.invoke(heardSum, totalSum) }, "tempo_step_continue",
+            Modifier.fillMaxWidth(), accent = SkillAccent.Sprechen)
+        return
+    }
     if (finished) {
         Column(Modifier.weight(1f).fillMaxWidth(), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
             Text("Geschafft.", style = daylightSerif(48.sp), color = Color.White, modifier = Modifier.testTag("schnell_hoeren_done_title"))
@@ -286,7 +320,9 @@ private fun androidx.compose.foundation.layout.ColumnScope.MirrorPane(clip: Nati
     }
 
     // Hero: the line itself, large. After an attempt each word shows what the recogniser heard.
-    Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.Center) {
+    val heroModifier = if (embedded) Modifier.fillMaxWidth().heightIn(min = 180.dp)
+        else Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())
+    Column(heroModifier, verticalArrangement = Arrangement.Center) {
         if (marks.isEmpty()) {
             Text(line!!.text, style = daylightReading(30.sp, 1.45f), color = Color.White, modifier = Modifier.testTag("schnell_hoeren_line"))
         } else {
@@ -317,12 +353,18 @@ private fun androidx.compose.foundation.layout.ColumnScope.MirrorPane(clip: Nati
             }
         }
     }
+    if (embedded) {
+        Text("Maschinell transkribiert · modellgeschätzt · ${clip.show}", style = sLabel(12), color = SchnellMuted,
+            modifier = Modifier.padding(vertical = 8.dp).testTag("tempo_step_notice"))
+    }
     MicLevelMeter(speech.rmsLevel, speech.isListening)
     Spacer(Modifier.height(8.dp))
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
         SchnellPill(if (speed == 1.0f) "1×" else "0,75×", "Tempo wechseln", "schnell_hoeren_speed") { speed = if (speed == 1.0f) 0.75f else 1.0f }
-        Spacer(Modifier.width(10.dp))
-        SchnellPill("Tippen", "Als Diktat tippen", "schnell_hoeren_typing_btn") { player.pause(); onTyping() }
+        if (!embedded) {
+            Spacer(Modifier.width(10.dp))
+            SchnellPill("Tippen", "Als Diktat tippen", "schnell_hoeren_typing_btn") { player.pause(); onTyping() }
+        }
         if (clip.episodeUrl.startsWith("https://")) {
             Spacer(Modifier.width(10.dp))
             SchnellPill("Quelle", "Folge beim Anbieter öffnen", "schnell_hoeren_source") { uri.openUri(clip.episodeUrl) }

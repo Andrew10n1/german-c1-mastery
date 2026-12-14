@@ -213,6 +213,10 @@ fun HoerbuchShadowingScreen(
             current = result
             currentMarks = ShadowingResultLogic.markWords(it.sentence.text, spoken, report.wordBreakdown)
             currentSpoken = spoken
+
+            val heardWords = ShadowingResultLogic.heardCount(currentMarks)
+            val scoredWords = ShadowingResultLogic.scoredWordCount(currentMarks)
+            com.example.SpeechCoverageRecording.record(context.applicationContext.filesDir, "hoerbuch_nachsprechen", heardWords, scoredWords)
             haptic(ShadowingResultLogic.hapticFor(result.coverage.coveragePercent))
             results.add(result)
             coverageLog = encodeCoverages(decodeCoverages(coverageLog) + result.coverage.coveragePercent)

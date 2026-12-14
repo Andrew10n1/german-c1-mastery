@@ -198,6 +198,15 @@ class MainViewModel internal constructor(
                 },
                 itemDifficultyGroups = { try { itemDifficultyStore.load() } catch (_: Exception) { emptyMap() } },
                 itemAnswerObserver = { key, expected, correct -> itemDifficultyStore.record(key, expected, correct) },
+                // 14 Dec 2026: native-speed clips for the "Echtes Tempo" plan step; empty while the flag is off.
+                tempoClips = {
+                    if (!com.example.FeatureFlags.isEnabled(com.example.Feature.ECHTES_TEMPO_STEP)) emptyList()
+                    else try {
+                        com.example.ui.screens.tempoCandidates(
+                            com.example.audio.NativeSpeedClipsLoader.load(application).getOrNull() ?: com.example.audio.NativeSpeedClips.EMPTY
+                        )
+                    } catch (_: Exception) { emptyList() }
+                },
                 grammarPatternObserver = { patternId, correct, t ->
                     grammarPatternStore.recordRound(
                         patternId, if (correct) 1 else 0, 1, t, _targetRetention.value,
@@ -388,7 +397,7 @@ class MainViewModel internal constructor(
     ) {
         launchGuarded {
             val result = PlacementCat.result(_placementItems.value, state, config)
-            // A Check-in only adds a point to the level history; it never rewrites the learner model or the placement flag.
+            // A full placement sets the placement flag; a Check-in uses only the bounded blend below.
             if (!checkIn) diagnosticController.applyPlacementResult(result)
             // 10 Dec 2026 (owner): a Check-in also nudges the learner model toward the measured level, damped (CheckIn.blend).
             else _checkInBlendNote.value = runCatching {
@@ -397,11 +406,12 @@ class MainViewModel internal constructor(
             // 8 Dec 2026 (Verlauf): one append-only point per finished adaptive placement (never back-filled).
             result.cat?.let { cat ->
                 kotlinx.coroutines.withContext(Dispatchers.IO) {
+                    val submissionTime = System.currentTimeMillis()
                     com.example.domain.engine.LevelHistoryStore(progressDir()).append(
-                        System.currentTimeMillis(), cat.theta.toDouble(), cat.standardError.toDouble(), cat.band.labelDe, result.calibrated
+                        submissionTime, cat.theta.toDouble(), cat.standardError.toDouble(), cat.band.labelDe, result.calibrated
                     )
-                    // 12 Dec 2026 (C1-Check): per-skill estimates too, so the next check can say what moved.
-                    com.example.domain.engine.CheckInSkillStore(progressDir()).append(System.currentTimeMillis(), cat.skills)
+                    // Associate the measured skills with this exact submission, not with the latest row in isolation.
+                    com.example.domain.engine.CheckInSkillStore(progressDir()).append(submissionTime, cat.skills)
                 }
             }
             _placementResult.value = result
@@ -853,6 +863,8 @@ class MainViewModel internal constructor(
         Triple(core, mut, unitProgress)
     }
 
+    private val freshArticlePlanRefresh = com.example.ui.screens.FreshArticlePlanRefresh()
+
     private val controlStateSources = combine(
         baseControlStateSources,
         stintOffsetFlow,
@@ -874,7 +886,7 @@ class MainViewModel internal constructor(
                     delay(300_000L)
                 }
             },
-            diagnosticController.observeSavedWords()
+            combine(diagnosticController.observeSavedWords(), freshArticlePlanRefresh.revisions) { saved, _ -> saved }
         ) { tasks, prompts, authentic, _, saved ->
             AdaptiveSources(tasks, prompts, authentic.first, authentic.second, saved.map { it.word })
         }
@@ -1467,7 +1479,14 @@ class MainViewModel internal constructor(
         // claim the unique day row before a ready article is considered.
         launchGuarded(Dispatchers.IO) { warmLiveResourcesAndPrepareAuthenticLesson() }
         launchGuarded(Dispatchers.IO) { warmLiveVideoPool() }
-        launchGuarded(Dispatchers.IO) { warmLiveTextPool() }
+        launchGuarded(Dispatchers.IO) {
+            if (com.example.FeatureFlags.isEnabled(com.example.Feature.NEED_BASED_CONTENT)) {
+                val dao = com.example.data.local.AppDatabase.getInstance(getApplication()).cachedArticleDao()
+                freshArticlePlanRefresh.observe(dao) { warmLiveTextPool() }
+            } else {
+                warmLiveTextPool()
+            }
+        }
         launchGuarded(Dispatchers.IO) {
             diagnosticController.warmUpCurriculum()
         }
@@ -1508,6 +1527,14 @@ class MainViewModel internal constructor(
         }
     }
 
+    private suspend fun refreshLiveTextPool() {
+        if (com.example.FeatureFlags.isEnabled(com.example.Feature.NEED_BASED_CONTENT)) {
+            freshArticlePlanRefresh.refresh { warmLiveTextPool() }
+        } else {
+            warmLiveTextPool()
+        }
+    }
+
     /**
      * Text des Tages (8 Dec 2026): fills [com.example.data.resource.LiveTextPool] from LOCAL data only (the offline article cache
      * and the bundled Originaltexte), so it never needs the network and never blocks the session. Any failure leaves the pool as
@@ -1521,13 +1548,10 @@ class MainViewModel internal constructor(
             if (ranks.isEmpty()) return@runCatching
             val candidates = ArrayList<com.example.domain.engine.RealTextAttachment>()
             val dao = com.example.data.local.AppDatabase.getInstance(app).cachedArticleDao()
-            dao.cachedUrls().take(60).chunked(com.example.ui.screens.ExploreLevelEstimates.URL_CHUNK).forEach { chunk ->
+            dao.cachedUrls().take(com.example.ui.screens.FreshArticlePlanRefresh.MAX_RECENT_ARTICLES).chunked(com.example.ui.screens.ExploreLevelEstimates.URL_CHUNK).forEach { chunk ->
                 dao.getMany(chunk).forEach { c ->
                     val band = com.example.domain.engine.TextLevelEstimator.estimate(c.body, ranks)?.band
-                    candidates += com.example.domain.engine.RealTextAttachment(
-                        id = "artikel:" + c.url, title = c.title, sourceName = c.sourceName, sourceUrl = c.url,
-                        text = capAtParagraphs(c.body.lines()), band = band
-                    )
+                    candidates += com.example.ui.screens.FreshContentWiring.candidateFor(c, band)
                 }
             }
             com.example.data.curriculum.LesetexteLoader.load(app).texts.forEach { t ->
@@ -1567,6 +1591,8 @@ class MainViewModel internal constructor(
                             it.primarySkill == com.example.domain.model.C1SkillDomain.LISTENING ||
                                 it.secondarySkill == com.example.domain.model.C1SkillDomain.LISTENING
                         } == true,
+                    // Need-based content switch: due grammar patterns add to the need of the exercise kind they practise.
+                    dueGrammarKinds = com.example.ui.screens.FreshContentWiring.dueGrammarKinds(app),
                     blockedFingerprints = com.example.domain.engine.StudyHistory.blocked(history, today),
                     sourceAccuracy = com.example.domain.engine.StudyHistory.sourceAccuracy(history),
                     // Owner's stated weak spot (12 Dec 2026): fast informal everyday speech. Informal spoken sources gain
@@ -1625,7 +1651,7 @@ class MainViewModel internal constructor(
             }
             if (texts.isNotEmpty()) {
                 com.example.data.resource.LiveTextPool.addMediaTexts(texts)
-                warmLiveTextPool()
+                refreshLiveTextPool()
             }
         }
     }
@@ -1657,7 +1683,7 @@ class MainViewModel internal constructor(
             }
             if (texts.isNotEmpty()) {
                 com.example.data.resource.LiveTextPool.addMediaTexts(texts)
-                warmLiveTextPool()
+                refreshLiveTextPool()
             }
         }
     }
@@ -1676,28 +1702,19 @@ class MainViewModel internal constructor(
             val picks = com.example.domain.engine.ResourceHarvestPlanner.select(
                 com.example.data.resource.LiveResourcePool.snapshot(),
                 dao.cachedUrls().toSet(),
-                com.example.domain.engine.ResourceHarvestPlanner.withHomeRegion(effectiveNow())
+                com.example.domain.engine.ResourceHarvestPlanner.withHomeRegion(effectiveNow()),
+                sourceAccuracy = com.example.ui.screens.FreshContentWiring.harvestSourceAccuracy(app)
             )
             var fetched = 0
             for (resource in picks) {
                 if (com.example.data.resource.NativeArticleRepository.loadWithCache(resource, dao).isSuccess) fetched++
             }
-            if (fetched > 0) warmLiveTextPool()
+            if (fetched > 0) refreshLiveTextPool()
         }
     }
 
-    /** Whole non-blank paragraphs up to about 6000 characters, joined by newlines. */
-    private fun capAtParagraphs(paragraphs: List<String>): String {
-        val out = StringBuilder()
-        for (p in paragraphs) {
-            val t = p.trim()
-            if (t.isEmpty()) continue
-            if (out.isNotEmpty() && out.length + t.length > 6000) break
-            if (out.isNotEmpty()) out.append('\n')
-            out.append(t)
-        }
-        return out.toString()
-    }
+    private fun capAtParagraphs(paragraphs: List<String>): String =
+        com.example.ui.screens.FreshContentWiring.capAtParagraphs(paragraphs)
 
     private suspend fun warmLiveResourcesAndPrepareAuthenticLesson() {
         runCatching {

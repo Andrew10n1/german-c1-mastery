@@ -48,7 +48,9 @@ data class SrsSchedulingConfig(
     /** Measured difficulty per item group (12 Dec 2026, [ItemDifficultyCalibrator]); empty = hand-set tiers. */
     val itemDifficultyGroups: () -> Map<String, ItemDifficultyCalibrator.GroupState> = { emptyMap() },
     /** Called with each scored quiz answer: group key, the model's expected P(correct), and the outcome (null = off). */
-    val itemAnswerObserver: ((groupKey: String, expectedCorrect: Float, correct: Boolean) -> Unit)? = null
+    val itemAnswerObserver: ((groupKey: String, expectedCorrect: Float, correct: Boolean) -> Unit)? = null,
+    /** Native-speed clips the planner may schedule as the "Echtes Tempo" step (14 Dec 2026); empty = the step is off. */
+    val tempoClips: () -> List<TempoClipCandidate> = { emptyList() }
 )
 
 object VocabularySrsRollout {

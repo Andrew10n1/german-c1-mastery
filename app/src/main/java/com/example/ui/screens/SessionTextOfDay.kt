@@ -19,11 +19,14 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.Feature
+import com.example.FeatureFlags
 import com.example.data.resource.LiveTextPool
 import com.example.domain.engine.RealTextAttachment
 import com.example.domain.engine.RealVideoAttachment
 import com.example.domain.engine.StudyMediaKind
 import com.example.domain.engine.SessionExercisePicker
+import com.example.domain.engine.ArticleExercise
 import com.example.domain.engine.ArticleExerciseKind
 import com.example.domain.engine.ExerciseTypeSelector
 import com.example.domain.engine.mistakeCategory
@@ -31,7 +34,6 @@ import com.example.data.settings.ErrorJournalStore
 import com.example.data.settings.errorJournalDataStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import com.example.domain.errorjournal.MistakeCategory
 import com.example.domain.errorjournal.MistakeSkill
 import com.example.ui.MainViewModel
 import com.example.ui.ds.AppButton
@@ -95,16 +97,22 @@ private fun RealTextAttachmentBody(
         if (!open) pickedKinds = kinds.toCollection(LinkedHashSet())
     }
     val effectivePicker = picker ?: remember(ranks, pickedKinds) { SessionExercisePicker.default(ranks, pickedKinds) }
-    val exercises = remember(text.id, effectivePicker) { LiveTextPool.exercisesFor(text.text, effectivePicker, SESSION_TEXT_EXERCISES) }
+    val includeWordOrder = picker == null && FeatureFlags.isEnabled(Feature.NEED_BASED_CONTENT) &&
+        ArticleExerciseKind.WORD_ORDER in pickedKinds
+    val exercises = remember(text.id, text.text, text.media, text.sourceUrl, text.sourceName, effectivePicker, includeWordOrder) {
+        LiveTextPool.dailyExercisesFor(text, effectivePicker, SESSION_TEXT_EXERCISES, includeWordOrder)
+    }
     if (exercises.isEmpty()) return
     val activity = LocalContext.current as? ComponentActivity
     // The beat renderer has no view model parameter; the activity-scoped instance is the one MainActivity uses.
     val vm: MainViewModel? = activity?.let { viewModel(viewModelStoreOwner = it) }
     val appContext = LocalContext.current.applicationContext
     val counted = remember(text.id) { mutableSetOf<Int>() }
-    var index by rememberSaveable(text.id) { mutableIntStateOf(0) }
-    var picked by rememberSaveable(text.id, index) { mutableIntStateOf(-1) }
-    var correctCount by rememberSaveable(text.id) { mutableIntStateOf(0) }
+    val hasReconstruction = exercises.any { it.kind == ArticleExerciseKind.WORD_ORDER }
+    var index by rememberSaveable(text.id, hasReconstruction) { mutableIntStateOf(0) }
+    var picked by rememberSaveable(text.id, hasReconstruction, index) { mutableIntStateOf(-1) }
+    var correctCount by rememberSaveable(text.id, hasReconstruction) { mutableIntStateOf(0) }
+    val choiceCount = exercises.count { it.kind != ArticleExerciseKind.WORD_ORDER }
 
     Column(
         modifier = modifier.fillMaxWidth().testTag("session_real_text"),
@@ -148,13 +156,16 @@ private fun RealTextAttachmentBody(
         }
         if (open) {
             Text(
-                "Originalsätze aus diesem Text. Lücke und Antworten sind regelbasiert gebildet, ohne KI; manchmal passt mehr als ein Wort.",
+                if (hasReconstruction) "Originalsätze aus diesem Text. Setze die Satzteile wie in der Quelle zusammen. Andere Reihenfolgen können ebenfalls passen."
+                else "Originalsätze aus diesem Text. Lücke und Antworten sind regelbasiert gebildet, ohne KI; manchmal passt mehr als ein Wort.",
                 style = MaterialTheme.typography.labelSmall,
                 color = palette.textSecondary
             )
             if (index >= exercises.size) {
                 Text(
-                    "Geschafft: $correctCount von ${exercises.size} richtig.",
+                    if (choiceCount == 0) "Übung beendet."
+                    else if (hasReconstruction) "Auswahlfragen: $correctCount von $choiceCount richtig."
+                    else "Geschafft: $correctCount von ${exercises.size} richtig.",
                     style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary,
                     modifier = Modifier.testTag("session_real_text_done")
                 )
@@ -169,35 +180,42 @@ private fun RealTextAttachmentBody(
             } else {
                 val e = exercises[index]
                 Text("Übung ${index + 1} von ${exercises.size}", style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
-                Text(e.gapSentence, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary, modifier = Modifier.testTag("session_real_text_sentence"))
-                e.options.forEachIndexed { i, option ->
-                    val answered = picked >= 0
-                    val label = when {
-                        !answered -> option
-                        i == e.answerIndex -> "✓ $option"
-                        i == picked -> "✗ $option"
-                        else -> option
+                if (e.kind == ArticleExerciseKind.WORD_ORDER) {
+                    DailyWordOrderExercise(e, picked >= 0, onReveal = { picked = 0 })
+                } else {
+                    Text(e.gapSentence, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary, modifier = Modifier.testTag("session_real_text_sentence"))
+                    e.options.forEachIndexed { i, option ->
+                        val answered = picked >= 0
+                        val label = when {
+                            !answered -> option
+                            i == e.answerIndex -> "✓ $option"
+                            i == picked -> "✗ $option"
+                            else -> option
+                        }
+                        AppButton(
+                            text = label,
+                            onClick = {
+                                if (!answered) {
+                                    picked = i
+                                    val ok = i == e.answerIndex
+                                    if (ok) correctCount++
+                                    if (e.kind == ArticleExerciseKind.GAP && text.band != null && counted.add(index)) LevelCalibrationStore.record(appContext, text.band!!, ok)
+                                    ExerciseKindStatsStore.record(appContext, e.kind, ok)
+                                    StudyHistoryStore.recordAnswer(appContext, text, ok)
+                                    if (ok) vm?.journalCorrectForm(e.answer)
+                                    else vm?.journalMistake(e.mistakeCategory, MistakeSkill.READING, option, e.answer, e.sentence)
+                                }
+                            },
+                            style = AppButtonStyle.Secondary,
+                            enabled = !answered,
+                            tag = "session_real_text_option_$i"
+                        )
                     }
-                    AppButton(
-                        text = label,
-                        onClick = {
-                            if (!answered) {
-                                picked = i
-                                val ok = i == e.answerIndex
-                                if (ok) correctCount++
-                                if (e.kind == ArticleExerciseKind.GAP && text.band != null && counted.add(index)) LevelCalibrationStore.record(appContext, text.band!!, ok)
-                                ExerciseKindStatsStore.record(appContext, e.kind, ok)
-                                StudyHistoryStore.recordAnswer(appContext, text, ok)
-                                if (ok) vm?.journalCorrectForm(e.answer)
-                                else vm?.journalMistake(e.mistakeCategory, MistakeSkill.READING, option, e.answer, e.sentence)
-                            }
-                        },
-                        style = AppButtonStyle.Secondary,
-                        enabled = !answered,
-                        tag = "session_real_text_option_$i"
-                    )
                 }
                 if (picked >= 0) {
+                    if (e.kind == ArticleExerciseKind.WORD_ORDER) {
+                        Text("So steht es in der Quelle:", style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
+                    }
                     Text(e.sentence, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary, modifier = Modifier.testTag("session_real_text_solution"))
                     ExerciseFeedbackRow(itemId = e.id, band = text.band, contentColor = palette.textSecondary)
                     AppButton(
@@ -215,6 +233,32 @@ private fun RealTextAttachmentBody(
             testTag = "session_real_text_toggle"
         )
     }
+}
+
+/** Original-order practice is unscored: real sentences can allow another valid arrangement. */
+@Composable
+internal fun DailyWordOrderExercise(exercise: ArticleExercise, revealed: Boolean, onReveal: () -> Unit) {
+    val palette = LocalVibePalette.current
+    var tapped by rememberSaveable(exercise.id) { mutableStateOf("") }
+    fun order() = tapped.split(',').mapNotNull { it.toIntOrNull() }.filter { it in exercise.options.indices }.distinct()
+    val selected = order()
+    Text("Tippe die Satzteile in der Reihenfolge des Originalsatzes an.",
+        style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
+    Text(selected.joinToString(" ") { exercise.options[it] }.ifBlank { "Noch keine Satzteile gewählt." },
+        style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary,
+        modifier = Modifier.testTag("session_real_text_built"))
+    if (revealed) return
+    exercise.options.forEachIndexed { i, chunk ->
+        AppButton(chunk, onClick = {
+            val old = order()
+            if (i !in old) tapped = (old + i).joinToString(",")
+        }, style = AppButtonStyle.Secondary, enabled = i !in selected,
+            tag = "session_real_text_chunk_$i")
+    }
+    AppButton("Letzten Satzteil entfernen", onClick = { tapped = order().dropLast(1).joinToString(",") },
+        style = AppButtonStyle.Tertiary, enabled = selected.isNotEmpty(), tag = "session_real_text_undo")
+    AppButton("Mit dem Original vergleichen", onClick = onReveal,
+        enabled = selected.size == exercise.options.size, tag = "session_real_text_compare")
 }
 
 /**

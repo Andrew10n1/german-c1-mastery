@@ -114,6 +114,62 @@ internal fun CheckInProgressContent(daysLeft: Int, lines: List<String>, modifier
             color = palette.textSecondary,
             modifier = Modifier.padding(top = 12.dp)
         )
+        SpeechCoverageRow()
+    }
+}
+
+/** Range lines (before/after level band per skill) for the newest check. IO. */
+internal fun checkInRangeLines(dir: java.io.File): List<String> =
+    com.example.domain.engine.CheckInProgress.rangeLines(
+        LevelHistoryStore(dir).load(), com.example.domain.engine.CheckInSkillStore(dir).load()
+    )
+
+/**
+ * One compact row: "Verstehen und Nachsprechen" from the learner's own Nachsprech attempts, with range and the label that it
+ * is transcript coverage. Behind [com.example.Feature.SPEECH_COVERAGE]; empty without attempts. Tags: speech_coverage_row,
+ * speech_coverage_note.
+ */
+@Composable
+internal fun SpeechCoverageRow(modifier: Modifier = Modifier) {
+    if (!com.example.FeatureFlags.isEnabled(com.example.Feature.SPEECH_COVERAGE)) return
+    val context = LocalContext.current
+    val text by produceState<String?>(null, context) {
+        value = withContext(Dispatchers.IO) {
+            runCatching {
+                val dir = ListeningTime.progressDir(context.applicationContext.filesDir)
+                com.example.domain.engine.SpeechCoverage.rowText(
+                    com.example.domain.engine.SpeechCoverage.trend(
+                        com.example.domain.engine.SpeechCoverageStore(dir).load(), System.currentTimeMillis()
+                    )
+                )
+            }.getOrNull()
+        }
+    }
+    text?.let { SpeechCoverageRowContent(it, modifier) }
+}
+
+@Composable
+internal fun SpeechCoverageRowContent(text: String, modifier: Modifier = Modifier) {
+    val palette = LocalVibePalette.current
+    androidx.compose.foundation.layout.Column(modifier.padding(top = 12.dp)) {
+        val cut = text.indexOf(':')
+        Text(
+            if (cut in 1..40) androidx.compose.ui.text.buildAnnotatedString {
+                pushStyle(androidx.compose.ui.text.SpanStyle(fontWeight = FontWeight.Bold))
+                append(text.substring(0, cut + 1))
+                pop()
+                append(text.substring(cut + 1))
+            } else androidx.compose.ui.text.AnnotatedString(text),
+            style = MaterialTheme.typography.bodyMedium,
+            color = palette.textPrimary,
+            modifier = Modifier.testTag("speech_coverage_row")
+        )
+        Text(
+            com.example.domain.engine.SpeechCoverage.NOTE,
+            style = MaterialTheme.typography.bodySmall,
+            color = palette.textSecondary,
+            modifier = Modifier.padding(top = 2.dp).testTag("speech_coverage_note")
+        )
     }
 }
 
@@ -137,6 +193,7 @@ internal fun CheckInCardContent(due: CheckIn.Status.Due, onStart: () -> Unit, mo
             color = palette.textSecondary,
             modifier = Modifier.padding(top = 4.dp, bottom = 10.dp).testTag("checkin_card_body")
         )
+        SpeechCoverageRow(Modifier.padding(bottom = 10.dp))
         DsButton("Check-in starten", onStart, tag = "checkin_start_btn")
     }
 }

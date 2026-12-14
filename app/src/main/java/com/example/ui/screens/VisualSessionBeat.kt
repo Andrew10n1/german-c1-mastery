@@ -370,6 +370,11 @@ fun VisualSessionBeat(
                             onBeatCompleted(beat.id, beat.beatType.name)
                         }
                     }
+                    VisualBeatType.VISUAL_TEMPO -> {
+                        renderVisualTempoBeat(beat, pillarColor, onSkipStep) {
+                            onBeatCompleted(beat.id, beat.beatType.name)
+                        }
+                    }
                     VisualBeatType.VISUAL_TRANSFER -> {
                         renderVisualTransferBeat(beat, pillarColor) {
                             onBeatCompleted(beat.id, beat.beatType.name)
@@ -491,6 +496,7 @@ private fun beatLook(type: VisualBeatType): Pair<com.example.ui.ds.SkillAccent, 
     VisualBeatType.VISUAL_PRODUCTION -> com.example.ui.ds.SkillAccent.Schreiben to com.example.ui.ds.SceneKind.Schreiben
     VisualBeatType.VISUAL_SITUATION -> com.example.ui.ds.SkillAccent.Sprechen to com.example.ui.ds.SceneKind.Sprechen
     VisualBeatType.VISUAL_MEDIA -> com.example.ui.ds.SkillAccent.Hoeren to com.example.ui.ds.SceneKind.Hoeren
+    VisualBeatType.VISUAL_TEMPO -> com.example.ui.ds.SkillAccent.Sprechen to com.example.ui.ds.SceneKind.Sprechen
     VisualBeatType.VISUAL_TRANSFER -> com.example.ui.ds.SkillAccent.Pruefung to com.example.ui.ds.SceneKind.Kompass
     VisualBeatType.UNKNOWN -> com.example.ui.ds.SkillAccent.Pruefung to com.example.ui.ds.SceneKind.Kompass
 }
