@@ -406,4 +406,34 @@ class PrimaryNavigationDeviceTest {
         compose.onNodeWithTag("explore_tab_PODCASTS").assertIsSelected()
     }
 
+    @Test fun studioCoachProgressAndProfileReturnToPracticeRoot() {
+        await("nav_studio")
+        compose.onNodeWithTag("nav_studio").performClick().assertIsSelected()
+        compose.onNodeWithTag("studio_tool_coach").performScrollTo().performClick()
+        await("coach_back")
+        compose.onNodeWithTag("coach_section_0").assertIsSelected()
+        capture("redesign-coach-retrospective")
+        compose.onNodeWithTag("coach_section_2").performClick().assertIsSelected()
+        await("next_sessions_card")
+        compose.onNodeWithTag("next_sessions_card").assertIsDisplayed()
+        capture("redesign-coach-plan")
+        back()
+        await("studio_tool_coach")
+        compose.onNodeWithTag("nav_studio").assertIsSelected()
+
+        compose.onNodeWithTag("studio_tool_fortschritt").performScrollTo().performClick()
+        await("fortschritt_back_btn")
+        compose.onNodeWithTag("fortschritt_streak_numeral").assertExists()
+        capture("redesign-progress")
+        back()
+        await("studio_tool_fortschritt")
+        compose.onNodeWithTag("nav_studio").assertIsSelected()
+
+        compose.onNodeWithTag("studio_tool_profile").performScrollTo().performClick()
+        await("profile_numerals")
+        capture("redesign-profile-from-studio")
+        back()
+        await("studio_tool_profile")
+        compose.onNodeWithTag("nav_studio").assertIsSelected()
+    }
 }
