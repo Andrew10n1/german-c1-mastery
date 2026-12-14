@@ -87,6 +87,7 @@ object EvpmCalibrationEngine {
         DailyBeatType.TEXTBOOK_VISUAL_BLUEPRINT -> "QUIZ"
         DailyBeatType.LIVE_TACTICAL_TRANSFER -> "WEEKLY_TRANSFER"
         DailyBeatType.DELAYED_TRANSFER -> "DELAYED_TRANSFER"
+        DailyBeatType.NATIVE_SPEED_ECHO -> "NATIVE_SPEED_ECHO"
     }
 
     fun predictionRecord(

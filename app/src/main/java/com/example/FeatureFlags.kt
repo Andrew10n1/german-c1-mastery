@@ -25,6 +25,12 @@ enum class Feature(val key: String, val title: String, val description: String, 
         description = "Entdecken > Podcasts: schnelle Stellen echter Talk-Podcasts, nach gemessenem Tempo sortiert, als Diktat (Whisper-Transkript, modellgeschätzt).",
         defaultOn = true
     ),
+    ECHTES_TEMPO_STEP(
+        key = "echtes_tempo_step",
+        title = "Echtes Tempo im Tagesplan",
+        description = "Ein Schritt im Tagesplan: ein echter Podcast-Clip im Originaltempo, drei Zeilen nachsprechen. Erscheint, wenn Hören oder Sprechen deine Lücke ist (Text maschinell transkribiert, modellgeschätzt).",
+        defaultOn = false
+    ),
 }
 
 /**

@@ -18,7 +18,7 @@ data class LearnerPracticePreferences(
     fun orderOptionalPractice(queue: List<DailySessionBeat>): List<DailySessionBeat> {
         // Never break a connected unit or a required remediation/transfer sequence.
         if (queue.any { it.repoUnit != null || it.authenticLessonId != null || it.adaptiveTask != null }) return queue
-        val speaking = setOf(DailyBeatType.SPONTANEOUS_SPEAKING, DailyBeatType.LIVE_TACTICAL_TRANSFER)
+        val speaking = setOf(DailyBeatType.SPONTANEOUS_SPEAKING, DailyBeatType.LIVE_TACTICAL_TRANSFER, DailyBeatType.NATIVE_SPEED_ECHO)
         fun weight(beat: DailySessionBeat): Int {
             val format = when (beat.beatType) {
                 DailyBeatType.TEXTBOOK_VISUAL_BLUEPRINT -> "Infografik"

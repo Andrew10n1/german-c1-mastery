@@ -1146,6 +1146,7 @@ class DiagnosticController(
                 LearnerFocus.merge(LearnerFocus.bonuses(fluencyFocus, todayEpochDay), LearnerPriors.bonuses(focusAbilities))
             ),
             fluencyFocus = fluencyFocus,
+            tempoClips = try { srsSchedulingConfigProvider().tempoClips() } catch (_: Exception) { emptyList() },
             authenticLessonBeats = projectAuthenticLesson(
                 authenticLessons.firstOrNull { it.epochDay == todayEpochDay }, authenticLessonStages,
                 snapshots.filter { it.mastery < 72f }.map { it.pillar }.toSet(), todayEpochDay,
