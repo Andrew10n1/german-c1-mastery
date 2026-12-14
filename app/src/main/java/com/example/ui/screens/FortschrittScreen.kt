@@ -972,7 +972,7 @@ private fun FortschrittHero(
                                 color = ivory
                             )
                             Text(
-                                text = "Sobald du Lesen, Hören, Sprechen oder Schreiben übst, zeigt sich hier, an wie vielen Tagen du jede Fertigkeit geübt hast.",
+                                text = "Übe einmal, dann füllt sich diese Ansicht.",
                                 style = com.example.ui.ds.DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 14.sp, lineHeight = 21.sp),
                                 color = ivory.copy(alpha = 0.75f)
                             )
