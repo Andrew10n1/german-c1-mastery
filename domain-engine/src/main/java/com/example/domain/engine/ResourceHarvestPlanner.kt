@@ -29,7 +29,13 @@ object ResourceHarvestPlanner {
         live: List<GermanLearningResource>,
         cachedUrls: Set<String>,
         interests: Set<String> = emptySet(),
-        max: Int = MAX_PER_RUN
+        max: Int = MAX_PER_RUN,
+        /**
+         * Learner accuracy per source name ([StudyHistory.sourceAccuracy]). When not empty, sources in the productive zone are
+         * fetched first, unknown sources next, and sources that are too easy or too hard for the learner last (need-based
+         * fetching from real answers). Empty keeps the plain interest + feed order.
+         */
+        sourceAccuracy: Map<String, Double> = emptyMap()
     ): List<GermanLearningResource> {
         if (max <= 0) return emptyList()
         val eligible = live.filter {
@@ -39,7 +45,10 @@ object ResourceHarvestPlanner {
                 it.url !in cachedUrls
         }.distinctBy { it.url }
         if (eligible.isEmpty()) return emptyList()
-        val ordered = eligible.sortedByDescending { InterestTopics.matchCount(it, interests) } // stable: feed order inside groups
+        // Stable sorts: feed order is kept inside equal groups. The source tier is the secondary key, interests the primary.
+        val ordered = eligible
+            .sortedBy { sourceTier(it.sourceName, sourceAccuracy) }
+            .sortedByDescending { InterestTopics.matchCount(it, interests) }
         val bySource = LinkedHashMap<String, ArrayDeque<GermanLearningResource>>()
         ordered.forEach { bySource.getOrPut(it.sourceName) { ArrayDeque() }.addLast(it) }
         val out = mutableListOf<GermanLearningResource>()
@@ -51,6 +60,14 @@ object ResourceHarvestPlanner {
         }
         return out
     }
+
+    /** 0 = productive zone, 1 = no evidence yet, 2 = too easy or too hard. */
+    fun sourceTier(sourceName: String, sourceAccuracy: Map<String, Double>): Int =
+        when (ResourceRoiRanker.sourceZone(sourceAccuracy[sourceName])) {
+            ResourceRoiRanker.SourceZone.PRODUCTIVE -> 0
+            null -> 1
+            else -> 2
+        }
 
     /**
      * Orders [items] by [tier] (lower first) and rotates each tier by [day], so a run reads the best tier first but

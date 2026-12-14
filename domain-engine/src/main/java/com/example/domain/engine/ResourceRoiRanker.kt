@@ -25,7 +25,12 @@ data class LearnerTextSignals(
      * True when the learner's weak spot is fast, informal everyday speech (Umgangssprache): spoken material in an informal
      * or mixed register gains [ResourceRoiRanker.REGISTER_BONUS_INFORMAL] / [ResourceRoiRanker.REGISTER_BONUS_MIXED].
      */
-    val preferInformal: Boolean = false
+    val preferInformal: Boolean = false,
+    /**
+     * Grammar patterns that are due now ([GrammarDueQueue]) counted per exercise kind, see [ResourceRoiRanker.dueGrammarKinds].
+     * Empty = no evidence (or the need-based content switch is off): the need then comes from the journal and accuracy only.
+     */
+    val dueGrammarKinds: Map<ArticleExerciseKind, Int> = emptyMap()
 )
 
 /** One ranked text with the evidence behind its place. [whyDe] contains only counts the ranker really used. */
@@ -75,6 +80,8 @@ object ResourceRoiRanker {
     /** Value change for a source whose learner accuracy is in the productive zone / outside it ([StudyHistory]). */
     const val SOURCE_ZONE_BONUS = 0.05
     const val SOURCE_ZONE_PENALTY = 0.10
+    /** Need added to an exercise kind per due grammar pattern that this kind practises (a journal occurrence counts 1 as well). */
+    const val DUE_GRAMMAR_WEIGHT = 1.0
 
     val RANKED_KINDS: List<ArticleExerciseKind> = listOf(
         ArticleExerciseKind.GAP, ArticleExerciseKind.CONNECTOR, ArticleExerciseKind.PREPOSITION
@@ -96,6 +103,9 @@ object ResourceRoiRanker {
             val kind = ExerciseTypeSelector.kindFor(category)
             if (kind in raw) raw[kind] = raw.getValue(kind) + count
         }
+        for ((kind, count) in signals.dueGrammarKinds) {
+            if (count > 0 && kind in raw) raw[kind] = raw.getValue(kind) + count * DUE_GRAMMAR_WEIGHT
+        }
         return raw.mapValues { (kind, w) ->
             val acc = signals.kindAccuracy[kind]
             when {
@@ -106,6 +116,17 @@ object ResourceRoiRanker {
             }
         }
     }
+
+    /** The exercise kind that practises a grammar pattern: connector patterns -> CONNECTOR, Präposition patterns -> PREPOSITION, rest -> GAP. */
+    fun kindForPattern(patternId: String): ArticleExerciseKind = when {
+        patternId.startsWith("konnektor_") -> ArticleExerciseKind.CONNECTOR
+        patternId.startsWith("praep_") -> ArticleExerciseKind.PREPOSITION
+        else -> ArticleExerciseKind.GAP
+    }
+
+    /** Due grammar pattern ids (the "Grammatik fällig" queue) counted per exercise kind, for [LearnerTextSignals.dueGrammarKinds]. */
+    fun dueGrammarKinds(dueGrammarPatternIds: Collection<String>): Map<ArticleExerciseKind, Int> =
+        dueGrammarPatternIds.groupingBy { kindForPattern(it) }.eachCount()
 
     fun yields(text: String, ranks: Map<String, Int>): Map<ArticleExerciseKind, Int> =
         RANKED_KINDS.associateWith { kind ->

@@ -1524,10 +1524,7 @@ class MainViewModel internal constructor(
             dao.cachedUrls().take(60).chunked(com.example.ui.screens.ExploreLevelEstimates.URL_CHUNK).forEach { chunk ->
                 dao.getMany(chunk).forEach { c ->
                     val band = com.example.domain.engine.TextLevelEstimator.estimate(c.body, ranks)?.band
-                    candidates += com.example.domain.engine.RealTextAttachment(
-                        id = "artikel:" + c.url, title = c.title, sourceName = c.sourceName, sourceUrl = c.url,
-                        text = capAtParagraphs(c.body.lines()), band = band
-                    )
+                    candidates += com.example.ui.screens.FreshContentWiring.candidateFor(c, band)
                 }
             }
             com.example.data.curriculum.LesetexteLoader.load(app).texts.forEach { t ->
@@ -1567,6 +1564,8 @@ class MainViewModel internal constructor(
                             it.primarySkill == com.example.domain.model.C1SkillDomain.LISTENING ||
                                 it.secondarySkill == com.example.domain.model.C1SkillDomain.LISTENING
                         } == true,
+                    // Need-based content switch: due grammar patterns add to the need of the exercise kind they practise.
+                    dueGrammarKinds = com.example.ui.screens.FreshContentWiring.dueGrammarKinds(app),
                     blockedFingerprints = com.example.domain.engine.StudyHistory.blocked(history, today),
                     sourceAccuracy = com.example.domain.engine.StudyHistory.sourceAccuracy(history),
                     // Owner's stated weak spot (12 Dec 2026): fast informal everyday speech. Informal spoken sources gain
@@ -1676,7 +1675,8 @@ class MainViewModel internal constructor(
             val picks = com.example.domain.engine.ResourceHarvestPlanner.select(
                 com.example.data.resource.LiveResourcePool.snapshot(),
                 dao.cachedUrls().toSet(),
-                com.example.domain.engine.ResourceHarvestPlanner.withHomeRegion(effectiveNow())
+                com.example.domain.engine.ResourceHarvestPlanner.withHomeRegion(effectiveNow()),
+                sourceAccuracy = com.example.ui.screens.FreshContentWiring.harvestSourceAccuracy(app)
             )
             var fetched = 0
             for (resource in picks) {
@@ -1686,18 +1686,8 @@ class MainViewModel internal constructor(
         }
     }
 
-    /** Whole non-blank paragraphs up to about 6000 characters, joined by newlines. */
-    private fun capAtParagraphs(paragraphs: List<String>): String {
-        val out = StringBuilder()
-        for (p in paragraphs) {
-            val t = p.trim()
-            if (t.isEmpty()) continue
-            if (out.isNotEmpty() && out.length + t.length > 6000) break
-            if (out.isNotEmpty()) out.append('\n')
-            out.append(t)
-        }
-        return out.toString()
-    }
+    private fun capAtParagraphs(paragraphs: List<String>): String =
+        com.example.ui.screens.FreshContentWiring.capAtParagraphs(paragraphs)
 
     private suspend fun warmLiveResourcesAndPrepareAuthenticLesson() {
         runCatching {

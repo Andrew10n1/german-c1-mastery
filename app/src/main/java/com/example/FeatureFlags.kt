@@ -25,6 +25,12 @@ enum class Feature(val key: String, val title: String, val description: String, 
         description = "Entdecken > Podcasts: schnelle Stellen echter Talk-Podcasts, nach gemessenem Tempo sortiert, als Diktat (Whisper-Transkript, modellgeschätzt).",
         defaultOn = true
     ),
+    NEED_BASED_CONTENT(
+        key = "need_based_content",
+        title = "Bedarfsorientierte Texte",
+        description = "Text des Tages: fällige Grammatikmuster zählen beim Ranking mit, und die Hintergrund-Suche holt zuerst Quellen aus deiner produktiven Zone.",
+        defaultOn = false
+    ),
 }
 
 /**
