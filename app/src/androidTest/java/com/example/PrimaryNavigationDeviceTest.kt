@@ -8,6 +8,8 @@ import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -45,7 +47,11 @@ class PrimaryNavigationDeviceTest {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
         instrumentation.uiAutomation.waitForIdle(250, 3_000)
         val image = requireNotNull(instrumentation.uiAutomation.takeScreenshot())
-        val resolver = instrumentation.targetContext.contentResolver
+        saveEvidence(name, image)
+    }
+
+    private fun saveEvidence(name: String, image: Bitmap) {
+        val resolver = InstrumentationRegistry.getInstrumentation().targetContext.contentResolver
         val uri = requireNotNull(resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, ContentValues().apply {
             put(MediaStore.MediaColumns.DISPLAY_NAME, "nav-$name.png")
             put(MediaStore.MediaColumns.MIME_TYPE, "image/png")
@@ -195,15 +201,16 @@ class PrimaryNavigationDeviceTest {
         compose.onNode(play).assertIsEnabled().assertIsDisplayed()
         compose.onNodeWithTag("schnell_hoeren_line").assertDoesNotExist()
         compose.onNodeWithTag("schnell_hoeren_consent_card").assertDoesNotExist()
-        capture("redesign-publisher-ready")
+        saveEvidence("redesign-publisher-ready", compose.onNode(play).captureToImage().asAndroidBitmap())
         compose.onNode(play).performClick()
         compose.waitUntil(8_000) { compose.onAllNodes(pause).fetchSemanticsNodes().isNotEmpty() }
         compose.onNode(pause).assertIsDisplayed()
-        capture("redesign-publisher-playing")
+        saveEvidence("redesign-publisher-playing", compose.onNode(pause).captureToImage().asAndroidBitmap())
         compose.waitUntil(12_000) { compose.onAllNodes(play).fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithTag("schnell_hoeren_transcript_toggle").performScrollTo().performClick()
         await("schnell_hoeren_line")
-        capture("redesign-publisher-transcript")
+        val line = compose.onNodeWithTag("schnell_hoeren_line").performScrollTo().assertIsDisplayed()
+        saveEvidence("redesign-publisher-transcript", line.captureToImage().asAndroidBitmap())
         back()
         await("schnell_hoeren_title")
         back()

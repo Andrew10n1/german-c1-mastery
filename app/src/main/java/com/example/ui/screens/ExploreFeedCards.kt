@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.resource.GermanLearningResource
 import com.example.data.resource.GermanResourceFormat
+import com.example.data.resource.ResourceOrigin
 import com.example.ui.components.DomainHero
 import com.example.ui.components.ThemeIcon
 import com.example.ui.ds.DaylightColors
@@ -79,8 +80,9 @@ internal fun ExploreFeedCard(
             ),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        // A bounded artwork rail; the editorial copy below can wrap independently.
-        FeedCardPhoto(
+        // Bring the first story into view when it has no artwork, rather than fill a rail with a generic icon.
+        val hasArt = !resource.imageUrl.isNullOrBlank() || resource.format == GermanResourceFormat.PODCAST
+        if (hasArt) FeedCardPhoto(
             resource = resource,
             modifier = Modifier.fillMaxWidth().height(height * 0.50f).clip(RoundedCornerShape(12.dp)),
             reportLoaded = { actualPhotoLoaded = it },
@@ -148,7 +150,8 @@ private fun FeedStoryTrust(resource: GermanLearningResource, saved: Boolean, com
         "Gemerkt".takeIf { saved },
         "Abgeschlossen".takeIf { completed }
     ).joinToString(" · ")
-    if (details.isNotEmpty()) Text(details, style = DaylightLabel, color = SbeColors.TextSecondary)
+    if (details.isNotEmpty()) Text(details, style = DaylightLabel, color = SbeColors.TextSecondary,
+        modifier = Modifier.testTag("explore_card_trust_${resource.id}"))
 }
 
 /** Long-press menu shared by feed cards and story rows: save, complete, credit. */
@@ -224,7 +227,11 @@ return listOfNotNull(source, label, length).joinToString(" · ").uppercase()
 internal fun feedCardTrust(resource: GermanLearningResource): String {
 val classLabel = exploreClassLabelDe(exploreResourceClass(resource)).uppercase()
 val trust = exploreTrustLine(resource).uppercase()
-return listOf(classLabel, trust).filter { it.isNotBlank() }.joinToString(" · ")
+val cache = when (resource.origin) {
+    ResourceOrigin.CACHED_FEED, ResourceOrigin.STALE_FEED -> "ZWISCHENSPEICHER"
+    else -> ""
+}
+return listOf(classLabel, trust, cache).filter { it.isNotBlank() }.joinToString(" · ")
 }
 
 @Composable
