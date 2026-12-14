@@ -1,7 +1,6 @@
 package com.example.ui.ds
 
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -36,21 +35,11 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-/**
- * The one shared button set, rebuilt to the reference spec section 4 (5 Dec 2026, redesign worker 1,
- * UNCOMPILED). Flat, 12dp radius, no gradient, glow, sheen or icon chip.
- * Primary: 52dp, flat violet #8B7CF6, dark label #0B0F1E 16sp SemiBold. Pressed: #7A6BE6, scale 0.98, 100ms.
- * Disabled: white 10% fill, white 35% label.
- * Secondary: 52dp, Surface 2 #161C33 with a strong hairline (white 14%), primary-text label. Pressed: white 12% over the fill.
- * Tertiary: no fill, violet label 15sp Medium, 48dp touch, pressed 70%.
- * Icons are 20dp with an 8dp gap. [onPhoto] gives Secondary the solid #0B1020 88% fill.
- * [onLight] is for the cool-paper reading surface (dark ink, violet tint).
- * [accent] is kept for source compatibility and ignored: the spec has one accent (violet).
- * API: text, onClick, modifier, style, icon, leading, trailingIcon, enabled, tag, fullWidth, accent, onLight, haptics, onPhoto.
- */
+/** Primary is a violet action; secondary is outlined; tertiary is text with a press surface. */
 enum class AppButtonStyle { Primary, Secondary, Tertiary }
 
 private val PrimaryLabel = TextStyle(fontSize = 16.sp, lineHeight = 22.sp, fontWeight = FontWeight.SemiBold)
@@ -88,14 +77,14 @@ fun AppButton(
     val pressed by src.collectIsPressedAsState()
     val scale by animateFloatAsState(
         if (pressed && enabled) SonareMotion.PRESS_SCALE else 1f,
-        animationSpec = tween(durationMillis = SonareMotion.PRESS_MS),
+        animationSpec = SonareMotion.press(),
         label = "app_button_press"
     )
-    val shape = RoundedCornerShape(12.dp)
+    val shape = RoundedCornerShape(SonareRadius.control)
     val minHeight = when (style) { AppButtonStyle.Primary -> 52.dp; AppButtonStyle.Secondary -> 52.dp; AppButtonStyle.Tertiary -> 48.dp }
     val fill: Color = when (style) {
         AppButtonStyle.Primary -> when {
-            !enabled -> Color.White.copy(alpha = 0.10f)
+            !enabled -> if (onLight) Violet.copy(alpha = 0.08f) else SonareColor.Surface1
             pressed -> VioletPressed
             else -> Violet
         }
@@ -105,25 +94,28 @@ fun AppButton(
                 onPhoto -> Color(0xFF0B1020).copy(alpha = 0.88f)
                 else -> Surface2
             }
-            if (pressed && enabled) base.compositeOverWhite(0.12f) else base
-        }
-        AppButtonStyle.Tertiary -> Color.Transparent
-    }
-    val labelColor: Color = when (style) {
-        AppButtonStyle.Primary -> if (enabled) OnViolet else Color.White.copy(alpha = 0.35f)
-        AppButtonStyle.Secondary -> when {
-            !enabled -> Color.White.copy(alpha = 0.35f)
-            onLight -> InkOnLight
-            else -> TextPrimary
-        }
-        AppButtonStyle.Tertiary -> {
-            val c = if (onLight) VioletOnLight else Violet
             when {
-                !enabled -> c.copy(alpha = 0.35f)
-                pressed -> c.copy(alpha = 0.7f)
-                else -> c
+                !enabled -> if (onLight) Violet.copy(alpha = 0.08f) else SonareColor.Surface1
+                pressed && onLight -> Violet.copy(alpha = 0.20f)
+                pressed -> base.compositeOverWhite(0.12f)
+                else -> base
             }
         }
+        AppButtonStyle.Tertiary -> if (pressed && enabled) SonareColor.AccentWash else Color.Transparent
+    }
+    val labelColor = when {
+        !enabled -> if (onLight) InkOnLight.copy(alpha = 0.66f) else SonareColor.TextTertiary
+        style == AppButtonStyle.Primary -> OnViolet
+        style == AppButtonStyle.Secondary -> if (onLight) InkOnLight else TextPrimary
+        else -> if (onLight) VioletOnLight else SonareColor.AccentText
+    }
+    val outline = when {
+        style == AppButtonStyle.Tertiary -> null
+        !enabled -> if (onLight) InkOnLight.copy(alpha = 0.20f) else SonareColor.Hairline
+        style == AppButtonStyle.Secondary && onLight -> InkOnLight.copy(alpha = 0.35f)
+        style == AppButtonStyle.Secondary && pressed -> SonareColor.AccentText
+        style == AppButtonStyle.Secondary -> SonareColor.HairlineStrong
+        else -> null
     }
     val label = when (style) { AppButtonStyle.Primary -> PrimaryLabel; AppButtonStyle.Secondary -> SecondaryLabel; AppButtonStyle.Tertiary -> TertiaryLabel }
     Row(
@@ -133,28 +125,7 @@ fun AppButton(
             .graphicsLayer { scaleX = scale; scaleY = scale }
             .clip(shape)
             .background(fill)
-            .then(
-                // Premium redesign (11 Dec 2026): the enabled Primary gets a lit-from-above sheen and a
-                // top-lit rim, so it reads as a glassy, tactile surface instead of a flat slab.
-                if (style == AppButtonStyle.Primary && enabled && !onLight) {
-                    Modifier
-                        .background(
-                            androidx.compose.ui.graphics.Brush.verticalGradient(
-                                listOf(Color.White.copy(alpha = 0.26f), Color.Transparent, Color.Black.copy(alpha = 0.10f))
-                            )
-                        )
-                        .border(1.dp, SonareCinema.rimBrush(), shape)
-                } else {
-                    Modifier
-                }
-            )
-            .then(
-                if (style == AppButtonStyle.Secondary && !onLight) {
-                    Modifier.border(1.dp, Color.White.copy(alpha = 0.14f), shape)
-                } else {
-                    Modifier
-                }
-            )
+            .then(if (outline != null) Modifier.border(1.dp, outline, shape) else Modifier)
             .semantics(mergeDescendants = true) { role = Role.Button; if (!enabled) disabled() }
             .clickable(interactionSource = src, indication = null, enabled = enabled, role = Role.Button, onClick = {
                 if (haptics) {
@@ -163,20 +134,21 @@ fun AppButton(
                 onClick()
             })
             .heightIn(min = minHeight)
-            .padding(horizontal = if (style == AppButtonStyle.Tertiary) 12.dp else 20.dp, vertical = 8.dp),
+            .padding(horizontal = if (style == AppButtonStyle.Tertiary) SonareSpace.md else SonareSpace.xl, vertical = SonareSpace.sm),
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (leading != null) {
             leading()
-            Spacer(Modifier.width(8.dp))
+            Spacer(Modifier.width(SonareSpace.sm))
         } else if (icon != null) {
             Icon(icon, contentDescription = null, tint = labelColor, modifier = Modifier.size(20.dp))
-            Spacer(Modifier.width(8.dp))
+            Spacer(Modifier.width(SonareSpace.sm))
         }
-        Text(text, style = label, color = labelColor)
+        Text(text, style = label, color = labelColor, textAlign = TextAlign.Center,
+            modifier = if (fullWidth) Modifier.weight(1f, fill = false) else Modifier)
         if (trailingIcon != null) {
-            Spacer(Modifier.width(8.dp))
+            Spacer(Modifier.width(SonareSpace.sm))
             Icon(trailingIcon, contentDescription = null, tint = labelColor, modifier = Modifier.size(20.dp))
         }
     }
