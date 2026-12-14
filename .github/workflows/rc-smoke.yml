@@ -89,6 +89,8 @@ jobs:
             # Capture logcat first (one line), then let the gradle line's exit code decide.
             adb logcat -d > emulator-shots/logcat_tail.txt 2>&1 || true
             ./gradlew :app:connectedDebugAndroidTest -PallAbis=true -Pandroid.testInstrumentationRunnerArguments.class=com.example.PodcastPlaybackProbeTest,com.example.GeneratedAudioCacheProbeTest,com.example.WeaknessReviewRouteInstrumentedTest,com.example.WeaknessReviewUiRouteTest,com.example.Sprechen1VortragDeviceTest,com.example.SchreibenRedemittelDeviceTest,com.example.SonareNativeTempoDeviceTest,com.example.SonareNativeTempoPlaybackProbeTest --no-daemon --stacktrace || (adb pull /sdcard/Download/sonare-native-tempo-evidence/ emulator-shots/; exit 1)
+            ./gradlew :app:connectedDebugAndroidTest -PallAbis=true '-Pandroid.testInstrumentationRunnerArguments.class=com.example.PrimaryNavigationDeviceTest#redesignedShellRetainsFocusAndTabReturn' --no-daemon --stacktrace || (adb pull /sdcard/Download/sonare-queue-evidence/ emulator-shots/; exit 1)
+            adb pull /sdcard/Download/sonare-queue-evidence/ emulator-shots/
             adb pull /sdcard/Download/sonare-native-tempo-evidence/ emulator-shots/
             adb logcat -d -s NativeTempoProbe:I > emulator-shots/native-tempo-playback.txt
             grep -q "PASS clip=" emulator-shots/native-tempo-playback.txt

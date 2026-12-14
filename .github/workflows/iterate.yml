@@ -173,3 +173,10 @@ jobs:
           name: iterate-diagnostics
           path: build/ci-diagnostics/
           if-no-files-found: warn
+      - name: Upload requested screenshot fixtures
+        if: ${{ always() && inputs.screenshots }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-fixtures
+          path: app/build/screenshots/
+          if-no-files-found: warn

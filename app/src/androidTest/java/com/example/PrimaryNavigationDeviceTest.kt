@@ -171,6 +171,37 @@ class PrimaryNavigationDeviceTest {
         compose.onNodeWithTag("heute_action_profil").assertExists()
     }
 
+    @Test fun redesignedShellRetainsFocusAndTabReturn() {
+        await("nav_session")
+        await("heute_cover_headline")
+        compose.onNodeWithTag("nav_session").assertIsSelected()
+        compose.onNodeWithTag("start_session_btn").assertExists()
+        capture("redesign-heute")
+        compose.onNodeWithTag("nav_explore").performClick().assertIsSelected()
+        await("explore_section_index")
+        compose.onNodeWithTag("explore_search_toggle").assertIsDisplayed()
+        capture("redesign-entdecken")
+        compose.onNodeWithTag("nav_library").performClick().assertIsSelected()
+        await("library_filter_0")
+        capture("redesign-bibliothek")
+        compose.onNodeWithTag("nav_studio").performClick().assertIsSelected()
+        compose.onNodeWithTag("studio_start_speaking").performScrollTo().performClick()
+        await("speak_back_btn")
+        compose.onNodeWithTag("nav_studio").assertDoesNotExist()
+        capture("redesign-sprechen")
+        compose.onNodeWithTag("speak_back_btn").performClick()
+        await("nav_studio")
+        compose.onNodeWithTag("nav_studio").assertIsSelected()
+        compose.onNodeWithTag("nav_session").performClick().assertIsSelected()
+        compose.onNodeWithTag("heute_action_profil").performClick()
+        await("profile_numerals")
+        compose.onNodeWithTag("nav_studio").assertIsSelected()
+        capture("redesign-profil")
+        back()
+        await("heute_cover_headline")
+        compose.onNodeWithTag("nav_session").assertIsSelected()
+    }
+
     @Test fun reminderAndShareOpenTheirDetailsAndBackReturnsToTheRightRoot() {
         await("nav_session")
         // Deliver warm intents to the activity owned by this rule. Starting a second
