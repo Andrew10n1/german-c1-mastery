@@ -1,11 +1,12 @@
 {
-  "run": 74,
+  "run": 75,
   "tests": [
-    "com.example.ui.screens.SpeakHomeHubShotTest",
-    "com.example.ui.screens.AudioReadingPreviewShotTest",
-    "com.example.ui.screens.RedesignShotTest",
-    "com.example.ui.screens.InsightScreensShotTest",
-    "com.example.ui.screens.PodcastsPreviewShotTest",
-    "com.example.ui.screens.ScreenCoverageShotTest"
+    "com.example.ui.screens.SessionChromeShotTest",
+    "com.example.ui.screens.BeatCardScreenshotTest",
+    "com.example.ui.screens.FlashcardShotTest",
+    "com.example.ui.screens.OnboardingPreviewShotTest",
+    "com.example.ui.screens.PersonalisationShotTest",
+    "com.example.ui.screens.SettingsSurfacesShotTest",
+    "com.example.ui.screens.BackupProfilePreviewShotTest"
   ]
 }

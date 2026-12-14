@@ -515,7 +515,7 @@ fun ProfileScreen(
 
             SettingsGroup(title = "Deine Zeit", accent = SkillAccent.Lesen) {
                 Text(
-                    text = "Wie viel Zeit soll eine adaptive Sitzung ungefähr dauern?",
+                    text = "Länge einer Sitzung.",
                     style = MaterialTheme.typography.bodySmall,
                     color = palette.textSecondary
                 )
@@ -530,11 +530,6 @@ fun ProfileScreen(
             }
 
             SettingsGroup(title = "Lerneinstellungen", accent = SkillAccent.Schreiben) {
-                Text(
-                    text = "Passe Intensität, Rhythmus und Medienformate an.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = palette.textSecondary
-                )
 
                 Text(
                     text = "Audio-Tempo (${String.format(java.util.Locale.US, "%.2f", audioSpeed)}×)",
@@ -634,7 +629,7 @@ fun ProfileScreen(
 
             SettingsGroup(title = "Lern-Erinnerungen", accent = SkillAccent.Hoeren) {
                 Text(
-                    text = "Tägliche Impulse ohne Druck, abgestimmt auf deine Ruhezeiten.",
+                    text = "Ein sanfter Impuls pro Tag.",
                     style = MaterialTheme.typography.bodySmall,
                     color = palette.textSecondary
                 )
@@ -743,7 +738,7 @@ fun ProfileScreen(
 
             SettingsGroup(title = "Themenkontext", accent = SkillAccent.Sprechen) {
                 Text(
-                    text = "Der Controller rotiert automatisch oder kann sich an einem Themenbereich orientieren.",
+                    text = "Wechselt automatisch oder folgt deinem Thema.",
                     style = MaterialTheme.typography.bodySmall,
                     color = palette.textSecondary
                 )
@@ -766,7 +761,7 @@ fun ProfileScreen(
             if (trackScenes.isNotEmpty()) {
                 SettingsGroup(title = "Szenen: ${selectedTrack.shortLabel}", accent = SkillAccent.Lesen) {
                     Text(
-                        text = "Hör die Gespräche an, tippe jedes Wort für die Bedeutung und sprich den Schlusssatz nach.",
+                        text = "Hören, Wörter antippen, Schlusssatz nachsprechen.",
                         style = MaterialTheme.typography.bodySmall,
                         color = palette.textSecondary
                     )
@@ -787,7 +782,7 @@ fun ProfileScreen(
 
             SettingsGroup(title = "Deine Interessen", accent = SkillAccent.Schreiben) {
                 Text(
-                    text = "Empfehlungen rücken Themen, die dich interessieren, nach vorn.",
+                    text = "Diese Themen kommen zuerst.",
                     style = MaterialTheme.typography.bodySmall,
                     color = palette.textSecondary
                 )
@@ -831,7 +826,7 @@ fun ProfileScreen(
 
             SettingsGroup(title = "Datenschutz", accent = SkillAccent.Lesen) {
                 Text(
-                    text = "Einstellungen für lokale Speicherung und Sprachaufnahmen.",
+                    text = "Lokale Speicherung und Sprachaufnahmen.",
                     style = MaterialTheme.typography.bodySmall,
                     color = palette.textSecondary
                 )
@@ -1311,7 +1306,7 @@ internal fun HiddenFeaturesGroup(palette: VibePalette) {
     SettingsGroup(
         title = "Versteckte Funktionen",
         accent = SkillAccent.Schreiben,
-        subtitle = "Funktionen, die noch ausgeschaltet ausgeliefert werden. Nur auf diesem Gerät.",
+        subtitle = "Noch ausgeschaltet. Nur auf diesem Gerät.",
         modifier = Modifier.testTag("settings_hidden_features")
     ) {
         com.example.Feature.entries.forEach { feature ->
