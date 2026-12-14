@@ -894,6 +894,8 @@ fun ProfileScreen(
                 onAllowFitting = onAllowFsrsFitting
             )
 
+            WhisperModelGroup(voiceConsent = voiceRecordingConsent)
+
             SettingsGroup(title = "Daten auf diesem Gerät", accent = SkillAccent.Schreiben) {
                 Text(
                     text = "Löscht alle Lerndaten auf diesem Gerät. Nicht rückgängig zu machen.",

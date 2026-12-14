@@ -63,8 +63,10 @@ internal suspend fun loadGrammarFaelligData(context: android.content.Context): G
     val app = context.applicationContext
     val items = runCatching { GrammarClozeLoader.load(app) }.getOrDefault(emptyList())
     val states = runCatching { GrammarPatternStore(File(app.filesDir, "fsrs")).load() }.getOrDefault(emptyMap())
-    val seeds = runCatching { GrammarDueQueue.seedsFromJournal(ErrorJournalStore.load(app.errorJournalDataStore)) }
+    val journalSeeds = runCatching { GrammarDueQueue.seedsFromJournal(ErrorJournalStore.load(app.errorJournalDataStore)) }
         .getOrDefault(emptySet())
+    // The learner's own list of recurring weaknesses (Feature.KNOWN_WEAKNESSES) seeds the queue next to the journal.
+    val seeds = if (com.example.FeatureFlags.isEnabled(com.example.Feature.KNOWN_WEAKNESSES)) journalSeeds + GrammarDueQueue.SELF_REPORTED_SEEDS else journalSeeds
     GrammarFaelligData(items, states, seeds, System.currentTimeMillis())
 }
 

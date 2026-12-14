@@ -829,7 +829,7 @@ class MainViewModel internal constructor(
         )
         try {
             com.example.notification.LearningReminderScheduler.scheduleOrUpdate(getApplication(), config)
-            com.example.work.WhisperPrefetchWorker.enqueue(getApplication())
+            // No silent Whisper download (owner decision, 14 Dec 2026): the Profil button enqueues it on a tap.
             com.example.work.FsrsPersonalizationWorker.enqueue(getApplication())
             com.example.work.AutoBackupWorker.enqueue(getApplication())
             com.example.work.ResourceHarvestWorker.enqueue(getApplication())

@@ -201,7 +201,7 @@ fun HoerbuchRetellScreen(
                             ) {
                                 Text("Sprachaufnahme erlauben?", style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 17.sp), color = Color.White)
                                 Text(
-                                    "Zum Nacherzählen nimmt die App über das Mikrofon auf und lässt deine Sprache erkennen. Das passiert nur mit deiner Zustimmung. Du kannst sie jederzeit in Profil → Datenschutz widerrufen.",
+                                    "Die App nimmt kurz auf und lässt deine Sprache erkennen. Nur mit deiner Zustimmung, widerrufbar unter Profil → Datenschutz.",
                                     style = bodyStyle, color = Color.White.copy(alpha = 0.85f)
                                 )
                                 ImmersiveButton(

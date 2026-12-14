@@ -94,6 +94,16 @@ Sonare — a German C1 mastery app for Andrew (private distribution only).
   List and reasons: `docs/instinct/2026-12-12-branch-audit.md` + `...-branches.csv`. Nothing
   has been deleted.
 
+## Owner decisions (14 Dec 2026, Andrew)
+- Nacht stack (`qa/phase2-*`): do not rebase; the behaviour fixes were ported and landed; keep the branch refs as backup.
+- YouTube: stays unmerged until it plays on a real phone. No external-link workaround.
+- Holzkopf: keep `ein Holzkopf` (`UC5fXKHt71tdFS4u5hq997pA`).
+- Whisper (~190 MB): never downloads silently. Profil shows the size and downloads on one tap, Wi-Fi only (done).
+- Transcription: a foreground service for long, user-started on-device transcription, with a progress notification and cancel (not built yet).
+- Placement check-in: keeps the bounded learner-model update; show what changed and keep the uncertainty visible (display not built yet).
+- Podcast questions: only from a transcript of the actual clip, labelled AI-drafted, skipped without a usable transcript (not built yet).
+- Gate: text-only, doc-only and tool-only changes may land on green CI alone; any screen, flow or behaviour change still needs the RC smoke on the exact commit.
+
 ## Open items and owner decisions
 - Live unmerged work (details in the branch audit):
   - `claude/heute-step-consistency`: Heute kicker/rail fix, CI + RC smoke running 12 Dec.
