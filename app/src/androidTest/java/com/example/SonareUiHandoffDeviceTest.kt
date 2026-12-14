@@ -5,6 +5,8 @@ import android.content.ContentValues
 import android.graphics.Bitmap
 import android.provider.MediaStore
 import android.view.Choreographer
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertTextContains
@@ -98,12 +100,14 @@ class SonareUiHandoffDeviceTest {
         await("whisper_model_status")
         val status = compose.onNodeWithTag("whisper_model_status")
         val offer = compose.onNodeWithTag("whisper_model_download")
+        val group = compose.onNodeWithTag("whisper_model_group")
         status.performScrollTo().assertIsDisplayed().assertTextContains(
             "Erst „Sprachaufnahme“ oben erlauben, dann kannst du das Modell laden (ca. 190 MB)."
         )
         // This is an unavailable action, not a greyed-out button.
         offer.assertDoesNotExist()
-        capture("ui5-whisper-no-consent")
+        group.performScrollTo().assertIsDisplayed()
+        capture("ui5-whisper-no-consent", group.captureToImage().asAndroidBitmap())
         val permissionBefore = ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO)
         compose.onNodeWithText("Ausstehend").performScrollTo().performClick()
         try {
@@ -112,7 +116,10 @@ class SonareUiHandoffDeviceTest {
             )
             offer.performScrollTo().assertIsDisplayed().assertIsEnabled()
                 .assertTextContains("Modell laden (ca. 190 MB)")
-            capture("ui5-whisper-offer")
+            group.performScrollTo().assertIsDisplayed()
+            status.assertIsDisplayed()
+            offer.assertIsDisplayed()
+            capture("ui5-whisper-offer", group.captureToImage().asAndroidBitmap())
             // Never click the download control, grant OS permission or provide audio.
             assertNoExplicitDownloadWork()
             assertEquals(permissionBefore, ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO))
@@ -124,7 +131,7 @@ class SonareUiHandoffDeviceTest {
         assertNoExplicitDownloadWork()
     }
 
-    private fun capture(name: String) {
+    private fun capture(name: String, groupBitmap: Bitmap? = null) {
         compose.waitForIdle()
         val painted = CountDownLatch(1)
         instrumentation.runOnMainSync {
@@ -133,7 +140,7 @@ class SonareUiHandoffDeviceTest {
         }
         assertTrue("No settled Android frames for $name", painted.await(4, TimeUnit.SECONDS))
         instrumentation.uiAutomation.waitForIdle(250, 3_000)
-        val bitmap = requireNotNull(instrumentation.uiAutomation.takeScreenshot())
+        val bitmap = groupBitmap ?: requireNotNull(instrumentation.uiAutomation.takeScreenshot())
         try {
             val resolver = instrumentation.targetContext.contentResolver
             val uri = requireNotNull(resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, ContentValues().apply {
@@ -152,7 +159,7 @@ class SonareUiHandoffDeviceTest {
                 throw error
             }
         } finally {
-            bitmap.recycle()
+            if (groupBitmap == null) bitmap.recycle()
         }
     }
 }
