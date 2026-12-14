@@ -32,6 +32,8 @@ internal fun FsrsPersonalizerStatusGroup(
     val palette = daylightNightPalette(LocalVibePalette.current)
     val lines = remember(status) { FsrsStatusText.format(status) }
     var confirmReset by remember { mutableStateOf(false) }
+    // Weights, last run and held-out fit are for the curious: one tap deeper, not three lines up front.
+    var showDetails by remember { mutableStateOf(false) }
     SettingsGroup(
         title = "Lernmodell (FSRS)",
         accent = SkillAccent.Lesen,
@@ -45,10 +47,18 @@ internal fun FsrsPersonalizerStatusGroup(
             modifier = Modifier.testTag("fsrs_status_headline")
         )
         Text(lines.reviews, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary, modifier = Modifier.testTag("fsrs_status_reviews"))
-        Text(lines.activeWeights, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary, modifier = Modifier.testTag("fsrs_status_active"))
-        Text(lines.lastRun, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary, modifier = Modifier.testTag("fsrs_status_last_run"))
-        lines.heldOut?.let {
-            Text(it, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary, modifier = Modifier.testTag("fsrs_status_held_out"))
+        DsGhostAction(
+            text = if (showDetails) "Details ausblenden" else "Details",
+            onClick = { showDetails = !showDetails },
+            testTag = "fsrs_status_details_toggle",
+            background = palette.elevatedSurface
+        )
+        if (showDetails) {
+            Text(lines.activeWeights, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary, modifier = Modifier.testTag("fsrs_status_active"))
+            Text(lines.lastRun, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary, modifier = Modifier.testTag("fsrs_status_last_run"))
+            lines.heldOut?.let {
+                Text(it, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary, modifier = Modifier.testTag("fsrs_status_held_out"))
+            }
         }
         if (status.canReset) {
             DsGhostAction(
