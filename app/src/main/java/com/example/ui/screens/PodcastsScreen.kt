@@ -459,11 +459,6 @@ private fun PodcastList(
                         SbeKicker("Video")
                         Spacer(Modifier.height(4.dp))
                         SbeTitle(text = "Sendungen im Bild", size = 28.sp, maxLines = 2)
-                        Spacer(Modifier.height(6.dp))
-                        PodBody(
-                            "Aktuelle Folgen direkt vom Sender, als Videodatei in der App. Die Liste lädt beim Öffnen.",
-                            color = SbeColors.TextSecondary, size = 14.sp
-                        )
                     }
                 }
                 items(videoFeeds, key = { "vf_${it.id}" }) { f -> VideoFeedCard(f, onClick = { onOpenVideoFeed(f) }) }
@@ -474,11 +469,6 @@ private fun PodcastList(
                         SbeKicker("YouTube")
                         Spacer(Modifier.height(4.dp))
                         SbeTitle(text = "Kanäle", size = 28.sp, maxLines = 2)
-                        Spacer(Modifier.height(6.dp))
-                        PodBody(
-                            "Aktuelle Videos der Kanäle, abgespielt im YouTube-Player. Transkripte erscheinen nur, wenn YouTube Untertitel herausgibt.",
-                            color = SbeColors.TextSecondary, size = 14.sp
-                        )
                     }
                 }
                 items(youTubeChannels, key = { "yt_${it.id}" }) { c -> YouTubeChannelCard(c, onClick = { onOpenYouTubeChannel(c) }) }
@@ -513,10 +503,7 @@ private fun ShowHeader(show: PodcastShow) {
         SbeKicker(show.publisher)
         Spacer(Modifier.height(4.dp))
         SbeTitle(text = show.title, size = 28.sp, maxLines = 2)
-        if (show.noteDe.isNotBlank()) {
-            Spacer(Modifier.height(6.dp))
-            PodBody(show.noteDe, color = SbeColors.TextSecondary, size = 14.sp)
-        }
+        // 14 Dec: the show description (often licence text) moved out of the list; the episode detail carries the source.
     }
 }
 
