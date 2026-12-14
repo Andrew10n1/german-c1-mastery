@@ -1,23 +1,24 @@
 package com.example.ui.screens
 
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.example.ui.ds.DsKickerStyle
+import com.example.ui.ds.DsSpace
+import com.example.ui.ds.PaletteB
 import com.example.ui.theme.LocalVibePalette
 
 /**
@@ -109,7 +110,9 @@ internal fun HeuteNextStepBlock(
         modifier = modifier.fillMaxWidth().testTag("heute_next_step"),
         verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {
-        Text("ALS NÄCHSTES", style = DsKickerStyle, color = palette.textSecondary)
+        Box(Modifier.fillMaxWidth().height(1.dp).background(palette.textSecondary.copy(alpha = 0.22f)))
+        Text("ALS NÄCHSTES", style = DsKickerStyle, color = palette.textSecondary,
+            modifier = Modifier.padding(top = DsSpace.xs).semantics { heading() })
         if (step != null) {
             Text(step.headline, style = MaterialTheme.typography.titleMedium, color = palette.textPrimary)
             step.detail?.let {
@@ -120,7 +123,7 @@ internal fun HeuteNextStepBlock(
             Text(
                 it.joinToString(" · "),
                 style = MaterialTheme.typography.labelMedium,
-                color = com.example.ui.ds.HubAccent.Coach.glow,
+                color = palette.textSecondary,
                 modifier = Modifier.testTag("heute_streak_line")
             )
         }
@@ -134,13 +137,16 @@ internal fun HeuteCoachCard(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
-    // 4 Dec 2026 redesign worker 2: glass panel instead of a bordered box; no gold kicker.
-    com.example.ui.ds.GlassPanel(
-        modifier = modifier.heightIn(min = 56.dp).testTag("heute_coach_card"),
-        onClick = onOpenCoach
+    // Quiet margin note. It remains one touch target and never competes with the stage action.
+    Column(
+        modifier = modifier.fillMaxWidth().heightIn(min = 56.dp)
+            .editorialPress(onClick = onOpenCoach, onClickLabel = "Mit dem Coach besprechen")
+            .testTag("heute_coach_card").padding(vertical = DsSpace.sm),
+        verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
     ) {
-        Text(note.kicker, style = DsKickerStyle, color = com.example.ui.ds.HubAccent.Coach.glow)
+        Box(Modifier.fillMaxWidth().height(1.dp).background(palette.textSecondary.copy(alpha = 0.22f)))
+        Text(note.kicker, style = DsKickerStyle, color = palette.textSecondary, modifier = Modifier.padding(top = DsSpace.xs))
         Text(note.line, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
-        Text("Mit dem Coach besprechen", style = MaterialTheme.typography.labelMedium, color = palette.textSecondary)
+        Text("Mit dem Coach besprechen", style = MaterialTheme.typography.labelMedium, color = PaletteB.AccentVioletLight)
     }
 }
