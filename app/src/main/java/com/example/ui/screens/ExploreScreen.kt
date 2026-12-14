@@ -685,6 +685,9 @@ private fun ResourceStudyCard(
     onClose: () -> Unit
 ) {
     val palette = LocalVibePalette.current
+    val allowTextPreview = resource.format in setOf(GermanResourceFormat.ARTICLE,
+        GermanResourceFormat.VISUAL_MAGAZINE, GermanResourceFormat.LEARNING_REFERENCE)
+    var previewOpen by rememberSaveable(resource.url) { mutableStateOf(false) }
     val audio = rememberHybridC1AudioController()
     androidx.compose.runtime.DisposableEffect(Unit) {
         onDispose { audio.release() }
@@ -716,9 +719,20 @@ private fun ResourceStudyCard(
                 DsPill(text = resource.format.displayLabel(), mood = DsMood.SECONDARY)
             }
             Spacer(Modifier.height(DsSpace.md))
-            Text(resource.title, style = DsArticleTitle, color = palette.textPrimary)
+            Text(resource.title, style = DsArticleTitle, color = palette.textPrimary,
+                modifier = Modifier.testTag("explore_study_title"))
             Text("${resource.sourceName} · ${resource.format.displayLabel()}", style = MaterialTheme.typography.labelMedium, color = palette.textSecondary)
             Spacer(Modifier.height(DsSpace.lg))
+            if (allowTextPreview) {
+                com.example.ui.ds.AppButton("Original öffnen (extern)", onOpenOriginal,
+                    style = com.example.ui.ds.AppButtonStyle.Primary, tag = "explore_open_original")
+                if (com.example.ui.components.LocalInAppWebArticleEnabled.current) {
+                    com.example.ui.ds.AppButton(if (previewOpen) "Webvorschau schließen" else "Webvorschau öffnen",
+                        { previewOpen = !previewOpen }, style = com.example.ui.ds.AppButtonStyle.Tertiary,
+                        tag = "explore_study_web_preview")
+                }
+                Spacer(Modifier.height(DsSpace.md))
+            }
 
             // Tier-1 video transcripts are curated and reviewed at curation time,
             // never scraped at runtime. The immersive player reports caption
@@ -804,17 +818,6 @@ private fun ResourceStudyCard(
                 Spacer(Modifier.height(DsSpace.lg))
             }
 
-            // 30 Nov 2026: text-type sources open inside the app as well.
-            if (resource.format in setOf(
-                    GermanResourceFormat.ARTICLE,
-                    GermanResourceFormat.VISUAL_MAGAZINE,
-                    GermanResourceFormat.LEARNING_REFERENCE
-                )
-            ) {
-                com.example.ui.components.InAppWebArticle(url = resource.url, height = 520.dp)
-                Spacer(Modifier.height(DsSpace.lg))
-            }
-
             if (videoOutcome !is VideoTranscriptIngestion.StudyOutcome.Served) {
             Text("LERNKARTE", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = com.example.ui.ds.PaletteB.AccentVioletLight)
             Text(
@@ -843,7 +846,12 @@ private fun ResourceStudyCard(
                 Text("ZUGANG: ${resource.accessNoteDe}", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
             }
             Spacer(Modifier.height(DsSpace.lg))
-            com.example.ui.ds.AppButton(text = "Original öffnen (extern)", onClick = onOpenOriginal, style = com.example.ui.ds.AppButtonStyle.Primary, tag = "explore_open_original")
+            if (!allowTextPreview) com.example.ui.ds.AppButton(text = "Original öffnen (extern)", onClick = onOpenOriginal,
+                style = com.example.ui.ds.AppButtonStyle.Primary, tag = "explore_open_original")
+            if (allowTextPreview && previewOpen) {
+                com.example.ui.components.InAppWebArticle(url = resource.url, height = 480.dp,
+                    modifier = Modifier.testTag("explore_study_web_content"))
+            }
             Spacer(Modifier.height(DsSpace.lg))
         }
     }

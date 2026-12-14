@@ -249,7 +249,10 @@ class PrimaryNavigationDeviceTest {
         compose.onNodeWithTag(source).performClick()
         await("explore_open_original")
         compose.onNodeWithTag("nav_explore").assertIsSelected()
-        compose.onNodeWithTag("explore_open_original").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("explore_study_title").assertIsDisplayed().assertTextContains("bpb · Zahlen und Fakten")
+        compose.onNodeWithTag("explore_open_original").assertIsDisplayed()
+        compose.onNodeWithTag("explore_study_web_preview").assertIsDisplayed()
+        compose.onNodeWithTag("explore_study_web_content").assertDoesNotExist()
         capture("redesign-source-reopened")
     }
 
