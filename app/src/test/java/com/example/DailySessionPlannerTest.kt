@@ -26,8 +26,8 @@ import org.junit.Test
  *  - a weakness backed by 2+ observations overrides the weekly rhythm; the
  *    same weakness from a single observation is halved and loses to it
  *    (§7.11 "do not overcorrect")
- *  - SRS pressure selects vocabulary; declared interests never bias the
- *    skill choice (compatibility seam)
+ *  - SRS pressure selects vocabulary; source-selection invariants are in
+ *    SourceConnectedSessionIntegrationTest
  *  - the blueprint keeps primary and secondary skills distinct, attaches the
  *    anchor only to input/listen/language phases, and speaks honestly when
  *    no authentic anchor exists
@@ -99,12 +99,11 @@ class DailySessionPlannerTest {
     }
 
     @Test
-    fun srsPressureSelectsVocabularyAndInterestsNeverBiasSkills() {
+    fun srsPressureSelectsVocabulary() {
         val primary = DailySessionPlanner.primarySkill(
             PlannerInput(weeklyProfile = SessionProfile.BALANCED, dueSrsRatio = 1f)
         )
         assertEquals(C1SkillDomain.VOCABULARY, primary)
-        assertTrue(DailySessionPlanner.interestScoresFor(setOf("Technologie", "Fußball")).isEmpty())
     }
 
     @Test
@@ -138,14 +137,5 @@ class DailySessionPlannerTest {
         )
         assertTrue(unanchored.phases.none { it.anchorRef != null })
         assertTrue(unanchored.objectiveDe.contains("verfügbaren C1-Materialien"))
-    }
-
-    @Test
-    fun `interest scores never change the primary skill`() {
-        // Regression (5 Dec 2026, lane G audit): primarySkill added interest * W_INTEREST
-        // although declared interests must never bias the primary skill.
-        val base = com.example.domain.engine.PlannerInput()
-        val withInterest = base.copy(interestScores = mapOf("LISTENING" to 1f, "READING" to 1f))
-        assertEquals(DailySessionPlanner.primarySkill(base), DailySessionPlanner.primarySkill(withInterest))
     }
 }

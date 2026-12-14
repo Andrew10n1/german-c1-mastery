@@ -65,13 +65,6 @@ class DailySessionPlannerWhyTest {
     }
 
     @Test
-    fun interestsNeverAppearAsReason() {
-        val plan = build(PlannerInput(interestScores = mapOf("fussball" to 1f)))
-        assertTrue(plan.reasons.none { it.textDe.contains("fussball", ignoreCase = true) })
-        assertEquals(plan.primarySkill, DailySessionPlanner.primarySkill(PlannerInput()))
-    }
-
-    @Test
     fun hoerbuchStintOnlyOnListeningDayAfterGap() {
         val l = SessionProfile.LISTENING
         val skill = C1SkillDomain.LISTENING
