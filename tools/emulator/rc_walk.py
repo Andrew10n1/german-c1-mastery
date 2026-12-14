@@ -703,6 +703,14 @@ def walk_podcasts_via_entdecken(prefix):
     # Podcasts is an Entdecken tab; its "Podcast-Mediathek" shelf link opens the old PodcastsScreen.
     # 14 Dec: walk_resource_open leaves a reader open (no dock), so the 13 Dec smoke never saw the tabs; get back to the dock first.
     back_to_dock()
+    # 14 Dec smoke: the open reader still exposed the dock labels in its tree, so dock_present() was a false positive;
+    # leave any reader through its visible "Zurück" button before looking for the Entdecken tab.
+    for _ in range(3):
+        xml = dump(prefix + '_pod_dock')
+        if any(l.strip() == 'Zurück' for l in labels(xml)):
+            tap(xml, ['Zurück'], exact=True); time.sleep(3)
+        else:
+            break
     xml = dump(prefix + '_pod_dock')
     if not tap(xml, ['Entdecken'], exact=True, ymin=1800):
         notes.append(prefix + ': Entdecken tab not found: Podcasts playback leg NOT walked'); return
