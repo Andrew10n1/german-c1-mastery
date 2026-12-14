@@ -265,20 +265,25 @@ class PrimaryNavigationDeviceTest {
         capture("redesign-writing-entry")
         compose.onNodeWithTag(format).performClick()
         await("schreiben_start")
-        capture("redesign-writing-brief")
+        val briefing = compose.onNodeWithTag("schreiben_situation").assertIsDisplayed()
+        saveEvidence("redesign-writing-brief", briefing.captureToImage().asAndroidBitmap())
         compose.onNodeWithTag("schreiben_start").performClick()
         await("schreiben_input")
         val draft = "Entwurf für die Prüfung der Schreiboberfläche."
         compose.onNodeWithTag("schreiben_input").performScrollTo().performTextInput(draft)
         compose.onNodeWithTag("schreiben_input").assertTextContains(draft)
-        android.os.SystemClock.sleep(350)
-        InstrumentationRegistry.getInstrumentation().uiAutomation.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_BACK)
-        compose.onNodeWithTag("schreiben_next").performScrollTo().performClick()
+        // Hide only the keyboard, not the activity; Next is a fixed action, not part of the scroller.
+        compose.activityRule.scenario.onActivity { activity ->
+            androidx.core.view.WindowInsetsControllerCompat(activity.window, activity.window.decorView)
+                .hide(androidx.core.view.WindowInsetsCompat.Type.ime())
+        }
+        compose.onNodeWithTag("schreiben_next").assertIsDisplayed().performClick()
         await("schreiben_next_stay")
-        capture("redesign-writing-discard-confirmation")
-        compose.onNodeWithTag("schreiben_next_stay").performClick()
-        compose.onNodeWithTag("schreiben_input").assertTextContains(draft)
-        capture("redesign-writing-draft-preserved")
+        val stay = compose.onNodeWithTag("schreiben_next_stay").assertIsDisplayed()
+        saveEvidence("redesign-writing-discard-confirmation", stay.captureToImage().asAndroidBitmap())
+        stay.performClick()
+        val retained = compose.onNodeWithTag("schreiben_input").assertTextContains(draft).assertIsDisplayed()
+        saveEvidence("redesign-writing-draft-preserved", retained.captureToImage().asAndroidBitmap())
     }
 
     @Test fun redesignedShellRetainsFocusAndTabReturn() {
