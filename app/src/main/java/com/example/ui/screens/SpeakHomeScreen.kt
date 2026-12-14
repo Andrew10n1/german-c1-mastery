@@ -239,7 +239,7 @@ fun SpeakHomeScreen(
                 modifier = Modifier.semantics { heading() }
             )
             Text(
-                text = "Wähle einen Gesprächspartner, tippe das Mikrofon und sprich frei. Danach üben, was dir noch schwerfällt.",
+                text = "Wähle ein Thema, tippe das Mikrofon, sprich frei.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.72f),
                 modifier = Modifier.padding(top = 4.dp).testTag("speak_hero_subtitle")
@@ -1610,7 +1610,7 @@ private fun SpeakStageCaption() {
             Text("FREIES GESPRÄCH", style = com.example.ui.ds.DaylightLabel, color = SpeakAccent.glow)
         }
         Text(
-            "Tippe auf das Mikrofon und sprich. Die Rückmeldung ist eine KI-Einschätzung, kein Urteil.",
+            "Sprich frei. Die Rückmeldung ist eine KI-Einschätzung.",
             style = MaterialTheme.typography.bodyMedium,
             color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.72f)
         )
