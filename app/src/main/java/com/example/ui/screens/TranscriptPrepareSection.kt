@@ -1,5 +1,9 @@
 package com.example.ui.screens
 
+import android.Manifest
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -97,7 +101,7 @@ internal fun TranscriptPrepareSection(
     val infos by remember(manager, name) {
         manager?.getWorkInfosForUniqueWorkFlow(name) ?: flowOf(emptyList())
     }.collectAsState(initial = emptyList())
-    val info = infos.lastOrNull()
+    val info = infos.firstOrNull { !it.state.isFinished } ?: infos.lastOrNull()
     var sawActive by remember(episode.audioUrl) { mutableStateOf(false) }
     val resume = produceState<Float?>(null, episode.audioUrl, info?.state) {
         value = withContext(Dispatchers.IO) { PodcastLocalAsrRepository(context).resumableFraction(episode.audioUrl) }
@@ -115,14 +119,17 @@ internal fun TranscriptPrepareSection(
         if (ui is PrepareUi.Done) onFinished()
     }
     val busy = ui is PrepareUi.Waiting || ui is PrepareUi.Running
+    var notified by remember { mutableStateOf(PodcastTranscriptWorker.notificationsVisible(context)) }
+    val notificationRequest = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
+        notified = PodcastTranscriptWorker.notificationsVisible(context)
+    }
 
     Column(
         modifier = Modifier.fillMaxWidth().testTag("podcast_transcript_prepare"),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         Text(
-            "Im Hintergrund vorbereiten: läuft nur nach deinem Tippen, auch wenn du die App verlässt, und macht nach einer Unterbrechung weiter. " +
-                "Fehlt das Sprachmodell, lade es zuerst im Profil über WLAN.",
+            "Auf diesem Gerät vorbereiten, erst nach deinem Tippen. Fehlt das Modell, lade es zuerst im Profil über WLAN.",
             style = DaylightLabel.copy(fontSize = 14.sp, lineHeight = 20.sp), color = SbeColors.TextSecondary
         )
         PrepareToggle("Nur im WLAN", wifiOnly, !busy, "podcast_transcript_wifi_only") { wifiOnly = it }
@@ -141,10 +148,22 @@ internal fun TranscriptPrepareSection(
                 LinearProgressIndicator(modifier = Modifier.fillMaxWidth().testTag("podcast_transcript_prepare_progress"))
             }
         }
+        if (!busy && enabled && !notified && Build.VERSION.SDK_INT >= 33) {
+            AppButton(
+                text = "Benachrichtigung erlauben",
+                onClick = { notificationRequest.launch(Manifest.permission.POST_NOTIFICATIONS) },
+                style = AppButtonStyle.Tertiary,
+                tag = "podcast_transcript_notifications",
+            )
+        }
+        if (!notified) {
+            Text("Ohne Benachrichtigung siehst du den Fortschritt hier.",
+                style = DaylightLabel, color = SbeColors.TextSecondary)
+        }
         if (busy) {
             AppButton(
                 text = "Abbrechen",
-                onClick = { PodcastTranscriptWorker.cancel(context, episode.audioUrl) },
+                onClick = { info?.id?.let { PodcastTranscriptWorker.cancel(context, episode.audioUrl, it) } },
                 style = AppButtonStyle.Tertiary,
                 tag = "podcast_transcript_prepare_cancel"
             )
