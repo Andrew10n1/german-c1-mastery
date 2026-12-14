@@ -47,7 +47,8 @@ internal fun NativeListeningDeskLine(
     error: String?,
     audioFailed: Boolean,
     modifier: Modifier = Modifier,
-    consent: @Composable () -> Unit = {},
+    transcriptVisible: Boolean = false,
+    onToggleTranscript: () -> Unit = {},
 ) {
     Box(modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
         Column(
@@ -63,7 +64,9 @@ internal fun NativeListeningDeskLine(
             )
             Box(Modifier.fillMaxWidth().height(1.dp).background(SonareColor.HairlineStrong))
             if (marks.isEmpty()) {
-                Text(text, style = daylightReading(30.sp, 1.45f), color = SonareColor.TextPrimary,
+                AppButton(if (transcriptVisible) "Text ausblenden" else "Text zeigen", onToggleTranscript,
+                    fullWidth = false, style = AppButtonStyle.Tertiary, tag = "schnell_hoeren_transcript_toggle")
+                if (transcriptVisible) Text(text, style = daylightReading(30.sp, 1.45f), color = SonareColor.TextPrimary,
                     modifier = Modifier.screenHeading().testTag("schnell_hoeren_line"))
             } else {
                 MarkedSentenceText(marks, Modifier.testTag("schnell_hoeren_line"), fontSize = 30.sp)
@@ -81,7 +84,6 @@ internal fun NativeListeningDeskLine(
                     color = SonareColor.ErrorText, modifier = Modifier.testTag("schnell_hoeren_error"))
             }
             if (error != null) Text(error, style = DaylightLabel, color = SonareColor.ErrorText)
-            consent()
         }
     }
 }
@@ -102,21 +104,26 @@ internal fun NativeListeningDeskControls(
     onTyping: (() -> Unit)?,
     onSource: (() -> Unit)?,
     originalPlaying: Boolean = false,
+    audioFailed: Boolean = false,
 ) {
     // A pending or denied mic should not look like the main action. After feedback, continuing leads.
-    val recordEnabled = consent == true || listening
-    val recordLeads = listening || (recordEnabled && !originalPlaying && !hasMarks)
+    val recordEnabled = consent != null || listening
+    val recordLeads = listening
     val nextLeads = !recordLeads && !originalPlaying && hasMarks
-    val replayLeads = ready && !listening && (originalPlaying || (!recordLeads && !nextLeads && consent != false))
+    val replayLeads = ready && !listening && !nextLeads
     val speedLabel = if (speed == 1.0f) "1×" else "0,75×"
     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
         Column(
             Modifier.widthIn(max = SonareSpace.contentMaxWidth).fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(SonareSpace.sm),
         ) {
-            if (listening) MicLevelMeter(micLevel, listening = true)
             AppButton(
-                text = if (originalPlaying) "Original pausieren" else "Original hören",
+                text = when {
+                    originalPlaying -> "Original pausieren"
+                    audioFailed -> "Original nicht verfügbar"
+                    !ready -> "Original wird geladen"
+                    else -> "Original hören"
+                },
                 onClick = onReplay,
                 icon = if (originalPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
                 tag = "schnell_hoeren_original",
@@ -131,6 +138,7 @@ internal fun NativeListeningDeskControls(
                 enabled = recordEnabled,
                 style = if (recordLeads) AppButtonStyle.Primary else AppButtonStyle.Secondary,
             )
+            if (listening) MicLevelMeter(micLevel, listening = true)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(SonareSpace.sm),
                 verticalArrangement = Arrangement.spacedBy(SonareSpace.xs)) {
                 AppButton("Weiter", onNext, icon = Icons.AutoMirrored.Rounded.ArrowForward, fullWidth = false,

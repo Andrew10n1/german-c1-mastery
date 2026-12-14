@@ -206,6 +206,8 @@ internal fun androidx.compose.foundation.layout.ColumnScope.MirrorPane(
     var ready by remember(clip.id) { mutableStateOf(false) }
     var failed by remember(clip.id) { mutableStateOf(false) }
     var originalPlaying by remember(clip.id) { mutableStateOf(false) }
+    var transcriptVisible by rememberSaveable(clip.id, index) { mutableStateOf(false) }
+    var showMicConsent by remember(clip.id, index) { mutableStateOf(false) }
     var consent by remember { mutableStateOf<Boolean?>(null) }
     var hasPerm by remember {
         mutableStateOf(ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED)
@@ -275,7 +277,8 @@ internal fun androidx.compose.foundation.layout.ColumnScope.MirrorPane(
     fun toggleRecord() {
         when {
             speech.isListening -> speech.stopListening()
-            consent != true -> Unit
+            consent == false -> { showMicConsent = true }
+            consent == null -> Unit
             hasPerm -> { pauseOriginal(); marks = emptyList(); armedFor = index; speech.startListening() }
             else -> {
                 pauseOriginal()
@@ -324,39 +327,17 @@ internal fun androidx.compose.foundation.layout.ColumnScope.MirrorPane(
         return
     }
 
-    // Hero: the line itself, large. After an attempt each word shows what the recogniser heard.
-    // Keep all controls reachable as the labels wrap at large system font sizes.
+    // Keep transport first and in the same location when optional text or permission is revealed.
     val deskModifier = if (embedded) Modifier.fillMaxWidth()
         else Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())
     Column(deskModifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        NativeListeningDeskLine(
-            text = requireNotNull(line).text,
-            marks = marks,
-            show = clip.show,
-            embedded = embedded,
-            error = speech.errorMessage?.takeIf { armedFor == index },
-            audioFailed = failed,
-            modifier = Modifier.fillMaxWidth().heightIn(min = 180.dp),
-        ) {
-            if (consent == false) {
-                Column(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Immersive.Surface1).padding(16.dp).testTag("schnell_hoeren_consent_card"),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    Text("Mikrofon zum Nachsprechen erlauben?", style = sLabel(16, FontWeight.SemiBold), color = Color.White)
-                    ImmersiveButton("Erlauben", {
-                        consent = true
-                        scope.launch { context.applicationContext.contentDataStore.edit { it[ContentPrefs.VOICE_RECORDING_CONSENT] = true } }
-                    }, "schnell_hoeren_consent", accent = SkillAccent.Sprechen)
-                }
-            }
-        }
         NativeListeningDeskControls(
             speed = speed,
             ready = ready && !failed,
             consent = consent,
             listening = speech.isListening,
             originalPlaying = originalPlaying,
+            audioFailed = failed,
             hasMarks = marks.isNotEmpty(),
             micLevel = speech.rmsLevel,
             onReplay = { if (player.isPlaying()) pauseOriginal() else playLine() },
@@ -365,6 +346,33 @@ internal fun androidx.compose.foundation.layout.ColumnScope.MirrorPane(
             onSpeed = { speed = if (speed == 1.0f) 0.75f else 1.0f },
             onTyping = if (embedded) null else ({ pauseOriginal(); onTyping() }),
             onSource = if (!clip.episodeUrl.startsWith("https://")) null else ({ pauseOriginal(); uri.openUri(clip.episodeUrl) }),
+        )
+        if (showMicConsent && consent == false) {
+            Column(
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Immersive.Surface1)
+                    .padding(16.dp).testTag("schnell_hoeren_consent_card"),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Text("Mikrofon zum Nachsprechen erlauben?", style = sLabel(16, FontWeight.SemiBold), color = Color.White)
+                Text("Nur zum Aufnehmen. Du kannst die Zustimmung im Profil widerrufen.", color = SchnellMuted)
+                ImmersiveButton("Erlauben", {
+                    consent = true
+                    showMicConsent = false
+                    scope.launch { context.applicationContext.contentDataStore.edit { it[ContentPrefs.VOICE_RECORDING_CONSENT] = true } }
+                }, "schnell_hoeren_consent", accent = SkillAccent.Sprechen)
+                ImmersiveButton("Nicht jetzt", { showMicConsent = false }, "schnell_hoeren_consent_dismiss",
+                    primary = false, accent = SkillAccent.Sprechen)
+            }
+        }
+        NativeListeningDeskLine(
+            text = requireNotNull(line).text,
+            marks = marks,
+            show = clip.show,
+            embedded = embedded,
+            error = speech.errorMessage?.takeIf { armedFor == index },
+            audioFailed = failed,
+            transcriptVisible = transcriptVisible,
+            onToggleTranscript = { transcriptVisible = !transcriptVisible },
         )
     }
 }

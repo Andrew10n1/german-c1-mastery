@@ -6,11 +6,16 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
 import com.example.SonareRobolectricTestRunner
 import com.example.ui.ds.SonareColor
 import com.example.ui.ds.SonareSpace
@@ -34,14 +39,17 @@ class NativeListeningDeskPreviewTest : BeatShotTestBase() {
         playing: Boolean = false,
     ) {
         compose.setContent {
+            var showTranscript by remember { mutableStateOf(false) }
             GermanC1Theme {
                 Column(Modifier.fillMaxSize().background(SonareColor.Canvas).verticalScroll(rememberScrollState())
                     .padding(SonareSpace.screenMargin)) {
-                    NativeListeningDeskLine("Heute hören wir genau hin.", marks, "Ausschnitt-Vorschau", embedded,
-                        error = null, audioFailed = failed)
                     NativeListeningDeskControls(1f, !failed, consent, listening, marks.isNotEmpty(), 0f,
                         onReplay = {}, onRecord = {}, onNext = {}, onSpeed = {},
-                        onTyping = if (embedded) null else ({}), onSource = {}, originalPlaying = playing)
+                        onTyping = if (embedded) null else ({}), onSource = {}, originalPlaying = playing,
+                        audioFailed = failed)
+                    NativeListeningDeskLine("Heute hören wir genau hin.", marks, "Ausschnitt-Vorschau", embedded,
+                        error = null, audioFailed = failed, transcriptVisible = showTranscript,
+                        onToggleTranscript = { showTranscript = !showTranscript })
                 }
             }
         }
@@ -55,6 +63,20 @@ class NativeListeningDeskPreviewTest : BeatShotTestBase() {
         compose.onNodeWithTag("schnell_hoeren_record").assertIsNotEnabled()
         compose.onNodeWithTag("schnell_hoeren_typing_btn").assertExists()
         shot("native_listening_desk_original")
+    }
+
+    @Test fun playRemainsReachableWithoutMicConsentAndTranscriptStartsHidden() {
+        desk(embedded = false, consent = false, marks = emptyList())
+        compose.onNodeWithTag("schnell_hoeren_original").assertIsEnabled()
+        compose.onNodeWithTag("schnell_hoeren_record").assertIsEnabled()
+        compose.onNodeWithTag("schnell_hoeren_line").assertDoesNotExist()
+        val toggle = compose.onNodeWithTag("schnell_hoeren_transcript_toggle")
+        toggle.performClick().assertTextContains("Text ausblenden")
+        compose.onNodeWithTag("schnell_hoeren_line").assertTextContains("Heute hören wir genau hin.")
+        shot("native_listening_desk_explicit_transcript")
+        toggle.performClick().assertTextContains("Text zeigen")
+        compose.onNodeWithTag("schnell_hoeren_line").assertDoesNotExist()
+        compose.onNodeWithTag("schnell_hoeren_original").assertIsEnabled()
     }
 
     @Test fun embeddedFeedbackAndContinuation() {
