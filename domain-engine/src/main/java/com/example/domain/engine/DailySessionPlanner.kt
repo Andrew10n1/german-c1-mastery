@@ -413,26 +413,15 @@ object DailySessionPlanner {
         val exact = SessionPhase.LOOP.associateWith { phase ->
             source.getValueOrDefault(phase).toDouble() * distributable / sourceTotal
         }
-        val scaled = exact.mapValues { (_, value) ->
-            kotlin.math.floor(value).toInt() + minimumPerPhase
-        }.toMutableMap()
-        var remaining = targetMinutes - scaled.values.sum()
-        val remainderOrder = SessionPhase.LOOP.sortedByDescending { exact.getValue(it) - kotlin.math.floor(exact.getValue(it)) }
-        var index = 0
-        while (remaining > 0) {
-            val phase = remainderOrder[index % remainderOrder.size]
-            scaled[phase] = scaled.getValue(phase) + 1
-            remaining--
-            index++
-        }
-        return scaled
+        return allocateWholeMinutes(exact, minimumPerPhase, targetMinutes)
     }
 
     private fun Map<SessionPhase, Int>.getValueOrDefault(phase: SessionPhase): Int = this[phase] ?: 0
 
     /**
      * Fluency focus (12 Dec 2026, [LearnerFocus]): about 80 % Hören + Produzieren, every other phase keeps at least one
-     * minute and Behalten keeps its share so due reviews do not decay. Same scaling as [phaseBudgets].
+     * minute and Behalten keeps its share so due reviews do not decay. Unlike [phaseBudgets],
+     * fluency removes the minimums from its source weights before scaling.
      */
     val FLUENCY_BUDGET: Map<SessionPhase, Int> = mapOf(
         SessionPhase.DISCOVER to 1, SessionPhase.INPUT to 1, SessionPhase.LANGUAGE to 2,
@@ -450,11 +439,27 @@ object DailySessionPlanner {
             (source.getValueOrDefault(phase) - minimumPerPhase).coerceAtLeast(0).toDouble() * distributable /
                 (sourceTotal - minimumPerPhase * SessionPhase.LOOP.size).coerceAtLeast(1)
         }
-        val scaled = exact.mapValues { (_, v) -> kotlin.math.floor(v).toInt() + minimumPerPhase }.toMutableMap()
+        return allocateWholeMinutes(exact, minimumPerPhase, targetMinutes)
+    }
+
+    /** Floors the quotas and awards leftover minutes by largest remainder, breaking ties in phase order. */
+    private fun allocateWholeMinutes(
+        exact: Map<SessionPhase, Double>,
+        minimumPerPhase: Int,
+        targetMinutes: Int
+    ): Map<SessionPhase, Int> {
+        val scaled = exact.mapValues { (_, value) ->
+            kotlin.math.floor(value).toInt() + minimumPerPhase
+        }.toMutableMap()
         var remaining = targetMinutes - scaled.values.sum()
-        val order = SessionPhase.LOOP.sortedByDescending { exact.getValue(it) - kotlin.math.floor(exact.getValue(it)) }
-        var i = 0
-        while (remaining > 0) { val ph = order[i % order.size]; scaled[ph] = scaled.getValue(ph) + 1; remaining--; i++ }
+        val remainderOrder = SessionPhase.LOOP.sortedByDescending { exact.getValue(it) - kotlin.math.floor(exact.getValue(it)) }
+        var index = 0
+        while (remaining > 0) {
+            val phase = remainderOrder[index % remainderOrder.size]
+            scaled[phase] = scaled.getValue(phase) + 1
+            remaining--
+            index++
+        }
         return scaled
     }
 
