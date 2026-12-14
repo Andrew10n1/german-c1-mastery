@@ -230,11 +230,14 @@ class PrimaryNavigationDeviceTest {
         await(options)
         compose.onNodeWithTag(options).performScrollTo().assertIsDisplayed().performClick()
         await(save)
-        compose.onNodeWithTag(save).performClick()
-        await("explore_card_trust_$id")
-        val saved = hasTestTag("explore_card_trust_$id") and hasText("Gemerkt", substring = true)
-        compose.waitUntil(8_000) { compose.onAllNodes(saved).fetchSemanticsNodes().isNotEmpty() }
+        // Confirm the menu's actual starting state, then check that it flips.
+        compose.onNode(hasTestTag(save) and hasText("Für später merken")).assertIsDisplayed().performClick()
+        compose.onNodeWithTag(options).performScrollTo().performClick()
+        val unsave = hasTestTag(save) and hasText("Nicht mehr merken")
+        compose.waitUntil(8_000) { compose.onAllNodes(unsave).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNode(unsave).assertIsDisplayed()
         capture("redesign-discovery-saved")
+        back()
         compose.onNodeWithTag("nav_library").performClick().assertIsSelected()
         await("library_filter_1")
         compose.onNodeWithTag("library_filter_1").performClick().assertIsSelected()
