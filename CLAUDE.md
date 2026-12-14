@@ -55,9 +55,11 @@ Sonare — a German C1 mastery app for Andrew (private distribution only).
 - Merge gate (every merge to main):
   1. Full CI green on the exact commit to be merged (all 4 shards, lint, size/dex, R8).
   2. Lint: the job is now GREEN. Every module reports 0 errors; the remaining warnings
-     (44 on 7f172bef, mostly IconLocation/UseKtx/NewerVersionAvailable) are not gated.
-     Old issues are still filtered by the baselines (`app/lint-baseline.xml`: 28 errors /
-     60 warnings, path pinned in `app/build.gradle.kts` because AGP 9.1.1 ignored the default;
+     are not gated. Read from the lint job log on e81217c7a (13 Dec): app module 8 unbaselined warnings, 0 errors
+     (NewerVersionAvailable x3 incl. `json` at libs.versions.toml:31, UseKtx x3, others); the 44 figure
+     for 7f172bef was not re-verified.
+     Old issues are still filtered by the baselines (`app/lint-baseline.xml`: the 13 Dec log said
+     "18 errors and 59 warnings filtered" (older notes said 28/60; unreconciled), path pinned in `app/build.gradle.kts` because AGP 9.1.1 ignored the default;
      `audio-app/lint-baseline.xml`: 6 warnings). Gate = lint job green, no new errors, and do
      not add entries to a baseline file.
   3. RC smoke green on the exact tip (artifact `emulator-smoke/rc_verdict.txt`).
