@@ -369,7 +369,7 @@ fun HoerbuchShadowingScreen(
                         icon = if (speech.isListening) Icons.Rounded.Stop else Icons.Rounded.Mic
                     )
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                        ImmersiveButton("Vorbild anhören", { playModel(item) }, "hoerbuch_shadowing_model", Modifier.weight(1f), primary = false, accent = ac, icon = Icons.Rounded.PlayArrow)
+                        ImmersiveButton("Vorbild anhören", { playModel(item) }, "hoerbuch_shadowing_model", Modifier.weight(1.4f), primary = false, accent = ac, icon = Icons.Rounded.PlayArrow)
                         // Never a dead end: after an attempt "Nächster Satz", otherwise "Überspringen"
                         // (also when the recogniser errored or is offline).
                         ImmersiveButton(

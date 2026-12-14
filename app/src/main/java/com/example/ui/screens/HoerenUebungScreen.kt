@@ -149,7 +149,7 @@ fun HoerenUebungScreen(
                             Spacer(Modifier.height(14.dp))
                             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 // 7 Dec 2026: owner rule, model-drafted items are always labelled on the screen itself.
-                                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { GlassChip("$n Fragen"); GlassChip("Fragen modellgeschätzt, Audio echt") }
+                                FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(8.dp)) { GlassChip("$n Fragen"); GlassChip("Fragen modellgeschätzt, Audio echt") }
                             }
                             Spacer(Modifier.height(24.dp))
                             ImmersiveButton("Anhören", { play(set) }, "hoeren_uebung_play", primary = true, accent = ac, icon = Icons.Rounded.PlayArrow)
