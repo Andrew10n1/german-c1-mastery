@@ -79,8 +79,10 @@ Sonare — a German C1 mastery app for Andrew (private distribution only).
 - Cloud sessions have no Android SDK: compile and test through CI; see the screens with the
   `visual-preview` skill.
 
-## Current state (12 Dec 2026)
-- main `7f172bef`: everything up to the 9 Dec batches (batch 9 `work/gate-batch9`, a11y,
+## Current state (14 Dec 2026)
+- Latest verified product landing: `973f874f` (UI-3, Sprechen intro and FSRS Details).
+  See `docs/HANDOVER-2026-12-14-session.md` for exact CI/RC and the ordered follow-on work.
+- On 12 Dec, main `7f172bef` already included everything up to the 9 Dec batches (batch 9 `work/gate-batch9`, a11y,
   podcast clips, real listening, bug fixes BA-01..12 all landed, squashed or merged), the
   10-11 Dec engine/planner/placement/watch-mode work, and the premium redesign waves
   (cinema kit, Heute, session player, practice rooms, Entdecken readers, insight screens,
