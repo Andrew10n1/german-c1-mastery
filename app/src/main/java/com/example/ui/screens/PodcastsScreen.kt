@@ -30,6 +30,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -392,9 +393,12 @@ private fun PodcastList(
     modifier: Modifier = Modifier
 ) {
     var liveFeedsExpanded by rememberSaveable { mutableStateOf(false) }
-    val rows = remember(catalogue) {
+    val featured = remember(catalogue) { catalogue?.let { podcastFeaturedEntry(it) } }
+    val rows = remember(catalogue, featured) {
         catalogue?.groupedByShow().orEmpty().flatMap { (show, entries) ->
-            listOf<PodcastRow>(PodcastRow.Header(show)) + entries.map { PodcastRow.Episode(it) }
+            val rest = entries.filter { it.id != featured?.id }
+            if (rest.isEmpty()) emptyList()
+            else listOf<PodcastRow>(PodcastRow.Header(show)) + rest.map { PodcastRow.Episode(it) }
         }
     }
     Box(modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
@@ -426,6 +430,11 @@ private fun PodcastList(
                             tag = "podcasts_offline"
                         )
                     }
+                }
+            }
+            featured?.let { f ->
+                item(key = "featured_${f.id}") {
+                    FeaturedEpisodeCard(f, showTitle = catalogue?.shows?.firstOrNull { it.id == f.showId }?.title, onPlay = { onOpen(f) })
                 }
             }
             if (liveFeeds.isNotEmpty()) {
@@ -511,41 +520,114 @@ private fun ShowHeader(show: PodcastShow) {
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
+/**
+ * The one episode the list leads with: the shortest streamable one (an unknown length counts as longest), the newest
+ * among equals. The catalogue's episodes are 20 to 129 minutes, so "newest" would lead with a two-hour lecture.
+ */
+internal fun podcastFeaturedEntry(catalogue: PodcastCatalogue): PodcastCatalogueEntry? =
+    catalogue.entries.filter { it.isStreamable }
+        .sortedWith(
+            compareBy<PodcastCatalogueEntry> { it.durationSec ?: Int.MAX_VALUE }
+                .thenByDescending { it.publishedOn.orEmpty() }
+        )
+        .firstOrNull()
+
+/** "1 Std. 23 Min. · 2019": the two facts that decide whether to press play. Everything else is in the detail. */
+internal fun podcastShortMeta(entry: PodcastCatalogueEntry): String = listOfNotNull(
+    podcastDurationDe(entry.durationSec).takeIf { it.isNotEmpty() },
+    entry.publishedOn?.take(4)?.takeIf { it.length == 4 }
+).joinToString(" · ")
+
 @Composable
-private fun EpisodeCard(entry: PodcastCatalogueEntry, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(16.dp)
-    val chips = podcastChips(entry)
+private fun FeaturedEpisodeCard(entry: PodcastCatalogueEntry, showTitle: String?, onPlay: () -> Unit) {
+    val shape = RoundedCornerShape(20.dp)
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(min = 72.dp)
-            .sbePress(onClick = onClick, onClickLabel = if (entry.isStreamable) "Folge öffnen" else "Details öffnen")
-            .testTag("podcast_row_${entry.id}")
+            .testTag("podcast_featured_${entry.id}")
             .clip(shape)
             .background(SbeColors.Surface1)
             .border(1.dp, SbeColors.Hairline, shape)
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+            .padding(20.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
+        SbeKicker("Hier anfangen")
         Text(
             text = entry.title,
-            style = com.example.ui.ds.daylightSerif(22.sp),
+            style = com.example.ui.ds.daylightSerif(28.sp),
             color = SbeColors.TextPrimary,
             maxLines = 3,
             overflow = TextOverflow.Ellipsis
         )
-        val meta = podcastMetaLine(entry)
-        if (meta.isNotEmpty()) PodBody(meta, color = SbeColors.TextSecondary, size = 13.sp)
-        entry.topicDe?.let { PodBody(it, color = SbeColors.TextSecondary, size = 14.sp) }
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            PodChip(chips.transcript, strong = false, tag = "podcast_transcript_${entry.id}")
-            chips.access?.let { PodChip(it, strong = false, tag = "podcast_access_${entry.id}") }
-        }
-        if (entry.levelNoteDe.isNotBlank()) {
-            PodBody("Schwierigkeit (modellgeschätzt): ${entry.levelNoteDe}", color = SbeColors.TextSecondary, size = 13.sp)
-        }
+        val meta = listOfNotNull(showTitle, podcastShortMeta(entry).takeIf { it.isNotEmpty() }).joinToString(" · ")
+        if (meta.isNotEmpty()) PodBody(meta, color = SbeColors.TextSecondary, size = 14.sp)
         entry.warningDe?.let { WarningNote(it, tag = "podcast_warning_${entry.id}") }
+        AppButton(
+            text = "Anhören",
+            onClick = onPlay,
+            icon = Icons.Rounded.PlayArrow,
+            tag = "podcast_featured_play_${entry.id}"
+        )
+    }
+}
+
+/**
+ * One compact row: play glyph, title, duration and year. The description, transcript status, level note and
+ * licence live one tap deeper in the detail. Only what changes how the row opens (video, link only) and a
+ * personality-rights / political warning stay visible here, so no honest label is lost.
+ */
+@Composable
+private fun EpisodeCard(entry: PodcastCatalogueEntry, onClick: () -> Unit) {
+    val chips = podcastChips(entry)
+    val playable = entry.isStreamable || entry.isPlayableVideo
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 64.dp)
+            .sbePress(onClick = onClick, onClickLabel = if (entry.isStreamable) "Folge öffnen" else "Details öffnen")
+            .testTag("podcast_row_${entry.id}")
+            .padding(vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(14.dp)
+    ) {
+        Box(
+            modifier = Modifier
+                .size(44.dp)
+                .clip(CircleShape)
+                .background(SbeColors.Surface1)
+                .border(1.dp, SbeColors.Hairline, CircleShape),
+            contentAlignment = Alignment.Center
+        ) {
+            if (playable) {
+                Icon(Icons.Rounded.PlayArrow, contentDescription = null, tint = SbeColors.AccentText, modifier = Modifier.size(24.dp))
+            } else {
+                Icon(Icons.Rounded.Info, contentDescription = null, tint = SbeColors.TextTertiary, modifier = Modifier.size(20.dp))
+            }
+        }
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            Text(
+                text = entry.title,
+                style = com.example.ui.ds.daylightSerif(19.sp),
+                color = SbeColors.TextPrimary,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+            val meta = listOfNotNull(
+                podcastShortMeta(entry).takeIf { it.isNotEmpty() },
+                chips.access,
+                "Hinweis".takeIf { entry.warningDe != null }
+            ).joinToString(" · ")
+            if (meta.isNotEmpty()) {
+                Text(
+                    text = meta,
+                    style = androidx.compose.material3.MaterialTheme.typography.bodySmall,
+                    color = SbeColors.TextSecondary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.testTag("podcast_meta_${entry.id}")
+                )
+            }
+        }
     }
 }
 
