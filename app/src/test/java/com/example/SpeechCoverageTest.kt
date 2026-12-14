@@ -89,7 +89,7 @@ class SpeechCoverageTest {
         assertEquals(3, lines.size) // Gesamt, Grammatik, Hören; Lesen was not measured by the newest check
         assertTrue(lines[0].startsWith("Gesamt: vorher "))
         assertTrue(lines[0].contains("jetzt"))
-        assertTrue(lines.any { it.startsWith("Grammatik:") && it.contains("noch kein Vergleich") })
+        assertTrue(lines.any { it.startsWith("Grammatik und Wortschatz:") && it.contains("noch kein Vergleich") })
         assertTrue(lines.none { it.startsWith("Lesen") })
         assertTrue(lines.any { it.contains(" bis ") })
     }
