@@ -179,3 +179,20 @@ class GrammarPatternSrsTest {
         } finally { dir.deleteRecursively() }
     }
 }
+
+class SelfReportedSeedsTest {
+    @org.junit.Test
+    fun everySelfReportedSeedIsARealCataloguePattern() {
+        val ids = com.example.domain.engine.GrammarPatternCatalog.all.map { it.id }.toSet()
+        org.junit.Assert.assertTrue(com.example.domain.engine.GrammarDueQueue.SELF_REPORTED_SEEDS.all { it in ids })
+    }
+
+    @org.junit.Test
+    fun seedsOfferNewPatternsWithoutAnyJournalEntry() {
+        val due = com.example.domain.engine.GrammarDueQueue.due(
+            emptyMap(), com.example.domain.engine.GrammarDueQueue.SELF_REPORTED_SEEDS, 0L
+        )
+        org.junit.Assert.assertEquals(com.example.domain.engine.GrammarDueQueue.SELF_REPORTED_SEEDS, due.map { it.pattern.id }.toSet())
+        org.junit.Assert.assertTrue(due.all { it.isNew })
+    }
+}

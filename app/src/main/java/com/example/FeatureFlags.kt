@@ -19,6 +19,12 @@ enum class Feature(val key: String, val title: String, val description: String, 
         description = "Studio-Kachel „Prüfung“ und Prüfungstraining in Fortschritt (seit 7. Dez. ausgeblendet).",
         defaultOn = false
     ),
+    KNOWN_WEAKNESSES(
+        key = "known_weaknesses",
+        title = "Bekannte Schwächen",
+        description = "Grammatik fällig: Konnektoren (Verbstellung), Umgangssprache und Funktionsverbgefüge stehen von Anfang an in der Warteschlange, nicht erst nach Fehlern im Journal.",
+        defaultOn = true
+    ),
     SCHNELL_HOEREN(
         key = "schnell_hoeren",
         title = "Schnell-Hören",

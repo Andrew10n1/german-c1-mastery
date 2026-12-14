@@ -106,6 +106,17 @@ object GrammarDueQueue {
     fun count(states: Map<String, GrammarCardState>, seeds: Set<String>, nowMs: Long, available: Set<String>? = null): Int =
         due(states, seeds, nowMs, available = available).size
 
+    /**
+     * Patterns the learner named as recurring weak spots (verb position after connectors, spoken register,
+     * noun-verb phrases). Only ids that already exist in [GrammarPatternCatalog]: adjective endings, capitalisation
+     * and writing word order have no catalogue pattern yet, so they are not listed and nothing is invented.
+     */
+    val SELF_REPORTED_SEEDS: Set<String> = setOf(
+        "konnektor_konzessiv", "konnektor_kausal", "konnektor_temporal", "konnektor_konditional",
+        "umgangssprache_wort", "umgangssprache_partikel", "umgangssprache_kontraktion",
+        "funktionsverbgefuege"
+    )
+
     /** Pattern ids named by active (not mastered) journal records. */
     fun seedsFromJournal(records: List<MistakeRecord>): Set<String> =
         records.asSequence().filter { !it.mastered }
