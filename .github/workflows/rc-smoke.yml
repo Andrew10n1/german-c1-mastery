@@ -76,6 +76,12 @@ jobs:
             adb shell uiautomator dump /sdcard/home_ui.xml
             adb pull /sdcard/home_ui.xml emulator-shots/home_ui.xml
             timeout 2100 python3 tools/emulator/rc_walk.py || true
+            # The walk can be terminated during offline coverage. Keep its FAIL verdict;
+            # independently restore radios before public-media probes so they test a real connection.
+            adb shell cmd connectivity airplane-mode disable
+            adb shell svc wifi enable
+            adb shell svc data enable
+            sleep 8
             # Podcast playback probe (free, no API key): real public RSS fetch +
             # app-owned HybridC1AudioController stream + real MediaPlayer decode;
             # asserts playback position advances. Podcast path only: proves
