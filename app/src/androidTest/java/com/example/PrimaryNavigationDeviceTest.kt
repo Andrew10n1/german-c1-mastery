@@ -6,6 +6,7 @@ import android.graphics.Bitmap
 import android.provider.MediaStore
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.captureToImage
@@ -250,6 +251,34 @@ class PrimaryNavigationDeviceTest {
         compose.onNodeWithTag("nav_explore").assertIsSelected()
         compose.onNodeWithTag("explore_open_original").performScrollTo().assertIsDisplayed()
         capture("redesign-source-reopened")
+    }
+
+    @Test fun writingWorkspaceKeepsDraftWhenLearnerCancelsNextTask() {
+        await("nav_studio")
+        compose.onNodeWithTag("nav_studio").performClick().assertIsSelected()
+        compose.onNodeWithTag("studio_tool_schreiben").performScrollTo().performClick()
+        val format = "schreiben_filter_LESERBRIEF"
+        compose.waitUntil(30_000) {
+            runCatching { compose.onNodeWithTag(format).assertIsEnabled() }.isSuccess
+        }
+        compose.onNodeWithTag(format).performScrollTo().assertIsDisplayed()
+        capture("redesign-writing-entry")
+        compose.onNodeWithTag(format).performClick()
+        await("schreiben_start")
+        capture("redesign-writing-brief")
+        compose.onNodeWithTag("schreiben_start").performClick()
+        await("schreiben_input")
+        val draft = "Entwurf für die Prüfung der Schreiboberfläche."
+        compose.onNodeWithTag("schreiben_input").performScrollTo().performTextInput(draft)
+        compose.onNodeWithTag("schreiben_input").assertTextContains(draft)
+        android.os.SystemClock.sleep(350)
+        InstrumentationRegistry.getInstrumentation().uiAutomation.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_BACK)
+        compose.onNodeWithTag("schreiben_next").performScrollTo().performClick()
+        await("schreiben_next_stay")
+        capture("redesign-writing-discard-confirmation")
+        compose.onNodeWithTag("schreiben_next_stay").performClick()
+        compose.onNodeWithTag("schreiben_input").assertTextContains(draft)
+        capture("redesign-writing-draft-preserved")
     }
 
     @Test fun redesignedShellRetainsFocusAndTabReturn() {

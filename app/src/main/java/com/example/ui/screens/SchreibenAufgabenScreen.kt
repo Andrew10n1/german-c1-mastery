@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
@@ -72,7 +71,6 @@ import com.example.ui.ds.ImmersiveDialog
 import com.example.ui.ds.ImmersiveSheet
 import com.example.ui.ds.ImmersiveTopBar
 import com.example.ui.ds.SheetLine
-import com.example.ui.ds.pressScale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import com.example.ui.ds.HeroDecor
@@ -104,9 +102,10 @@ fun SchreibenAufgabenScreen(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
-    val loaded by produceState(tasks ?: emptyList(), tasks) {
-        if (tasks == null) value = withContext(Dispatchers.IO) { SchreibenTaskLoader.load(context) }
+    val taskBank by produceState(tasks, tasks) {
+        value = tasks ?: withContext(Dispatchers.IO) { SchreibenTaskLoader.load(context) }
     }
+    val loaded = taskBank.orEmpty()
     // 9 Dec 2026 (Instinct): phrase bank per Schreiben format (Lane S content train);
     // loaded on-device from assets, hidden when absent (previews pass tasks explicitly).
     val redemittel by produceState<Map<String, Map<String, List<String>>>?>(null, tasks) {
@@ -145,19 +144,21 @@ fun SchreibenAufgabenScreen(
             var text by androidx.compose.runtime.saveable.rememberSaveable(task?.id) { mutableStateOf(initialText) }
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
                 if (step == 0 || task == null) {
-                    com.example.ui.ds.SkillScene(com.example.ui.ds.SceneKind.Schreiben, ac, Modifier.fillMaxWidth().height(96.dp))
+                    Text("SCHREIBWERKSTATT", style = DaylightLabel, color = ac.glow)
+                    Spacer(Modifier.height(8.dp))
                     Text("Was schreibst du heute?", style = daylightSerif(34.sp).copy(fontWeight = FontWeight.Normal, lineHeight = 38.sp), color = Color.White, modifier = Modifier.testTag("schreiben_title"))
                     Spacer(Modifier.height(8.dp))
                     Text("Wähle eine Textsorte.", style = body.copy(fontSize = 15.sp), color = Color.White.copy(alpha = 0.78f))
-                    Spacer(Modifier.height(24.dp))
-                    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                    Spacer(Modifier.height(16.dp))
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         listOf(
                             Triple("FORUMSBEITRAG", "Forumsbeitrag", Icons.Rounded.Forum),
                             Triple("LESERBRIEF", "Leserbrief", Icons.Rounded.Email),
                             Triple("UEBUNG_BRIEF_FREI", "Freier Brief", Icons.Rounded.Edit),
                             Triple("", "Zufällig", Icons.Rounded.CheckCircle)
                         ).forEach { (k, label, icon) ->
-                            FormatTile(label, icon, "schreiben_filter_${if (k.isEmpty()) "alle" else k}") {
+                            FormatTile(label, icon, "schreiben_filter_${if (k.isEmpty()) "alle" else k}",
+                                enabled = loaded.any { k.isEmpty() || it.format == k }) {
                                 format = k.ifEmpty { null }; index = 0
                                 if (loaded.any { format == null || it.format == format }) step = 1
                             }
@@ -169,9 +170,11 @@ fun SchreibenAufgabenScreen(
                         Spacer(Modifier.height(14.dp))
                         FormatTile("Echte Modelltexte ansehen", Icons.Rounded.Email, "schreiben_modelltexte_tile") { sheetKind = "modeltexte" }
                     }
-                    if (loaded.isEmpty()) {
-                        Spacer(Modifier.height(16.dp))
-                        Text("Noch keine Aufgaben verfügbar.", style = body, color = Color.White.copy(alpha = 0.92f), modifier = Modifier.testTag("schreiben_empty"))
+                    if (taskBank == null || loaded.isEmpty()) {
+                        Spacer(Modifier.height(12.dp))
+                        Text(if (taskBank == null) "Aufgaben werden geladen …" else "Noch keine Aufgaben verfügbar.",
+                            style = body, color = Color.White.copy(alpha = 0.92f),
+                            modifier = Modifier.testTag(if (taskBank == null) "schreiben_loading" else "schreiben_empty"))
                     }
                 } else androidx.compose.runtime.key(task.id) {
                     val words = text.trim().split(Regex("\\s+")).count { it.isNotBlank() }
@@ -333,19 +336,9 @@ fun SchreibenAufgabenScreen(
 }
 
 @Composable
-internal fun FormatTile(label: String, icon: ImageVector, tag: String, onClick: () -> Unit) {
-    val ac = SkillAccent.Schreiben
-    Row(
-        Modifier.fillMaxWidth().testTag(tag).clip(RoundedCornerShape(16.dp))
-            .background(Color.White.copy(alpha = 0.06f))
-            .border(1.dp, Color.White.copy(alpha = 0.12f), RoundedCornerShape(16.dp))
-            .pressScale(onClick).heightIn(min = 76.dp).padding(horizontal = 18.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Icon(icon, contentDescription = null, tint = ac.glow, modifier = Modifier.size(26.dp))
-        Spacer(Modifier.width(16.dp))
-        Text(label, style = daylightSerif(22.sp), color = Color.White)
-    }
+internal fun FormatTile(label: String, icon: ImageVector, tag: String, enabled: Boolean = true, onClick: () -> Unit) {
+    AppButton(label, onClick, style = AppButtonStyle.Secondary, icon = icon,
+        accent = SkillAccent.Schreiben, enabled = enabled, tag = tag)
 }
 
 @Composable
