@@ -35,7 +35,8 @@ class InterestPreferenceTest {
     }
 
     @Test fun matchingTextWinsOnNormalDaysAndVarietyDaysIgnoreInterests() {
-        val pool = (1..9).map { text("t$it", "Allgemeiner Titel $it") } + text("sport", "Bundesliga: Der Spieltag im Rückblick")
+        val pool = (1..9).map { text("t$it", "Allgemeiner Titel $it").copy(text = filler) } +
+            text("sport", "Bundesliga: Der Spieltag im Rückblick").copy(text = filler)
         LiveTextPool.update(pool)
         // epochDay % 4 != 0: interest applies
         listOf(1L, 2L, 3L, 5L, 6L, 7L).forEach {
@@ -43,6 +44,13 @@ class InterestPreferenceTest {
         }
         // epochDay % 4 == 0: variety day, the normal pick
         assertEquals(LiveTextPool.attachmentFor(8), LiveTextPool.attachmentFor(8, setOf("Sport")))
+    }
+
+    @Test fun fallbackInterestCannotSwapTheMaterialToAnUnequalBody() {
+        val ordinary = text("ordinary", "Allgemeiner Titel")
+        val sport = text("sport", "Bundesliga", filler.repeat(2))
+        LiveTextPool.update(listOf(sport, ordinary))
+        assertEquals(ordinary.id, LiveTextPool.attachmentFor(1, setOf("Sport"))?.id)
     }
 
     @Test fun noMatchFallsBackToTheNormalPick() {

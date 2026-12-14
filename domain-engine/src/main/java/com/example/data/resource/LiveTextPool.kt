@@ -135,12 +135,18 @@ object LiveTextPool {
             val n = minOf(ROI_TOP, pool.size)
             return pool[Math.floorMod(epochDay, n.toLong()).toInt()]
         }
-        // Without interests this is the old behaviour (the top-fit window). With interests the window is wider and
-        // the learner's topics win, except on variety days; level fit still orders inside the preferred group.
-        val window = if (interests.isEmpty()) pool else pool.take(TOP_FIT * 3)
-        val preferred = InterestTopics.preferMatching(window, interests, epochDay.toInt()) { InterestTopics.topicsOfText(it.title, it.sourceName, it.text) }
-        val n = minOf(TOP_FIT, preferred.size)
-        return preferred[Math.floorMod(epochDay, n.toLong()).toInt()]
+        val n = minOf(TOP_FIT, pool.size)
+        val baseline = pool[Math.floorMod(epochDay, n.toLong()).toInt()]
+        if (interests.isEmpty()) return baseline
+        // The level-only fallback has no extractor/rank evidence. Prefer matching equivalent texts only;
+        // retaining the same text body also keeps the generated exercise types and workload fixed.
+        val compatible = listOf(baseline) + pool.take(TOP_FIT * 3).filter {
+            it !== baseline && it.band == baseline.band && it.media == baseline.media &&
+                it.register == baseline.register && it.text == baseline.text
+        }
+        return InterestTopics.preferMatching(compatible, interests, epochDay.toInt()) {
+            InterestTopics.topicsOfText(it.title, it.sourceName, it.text)
+        }.first()
     }
 
     /** At most one unscored reconstruction from an existing written source, before regular text exercises. */

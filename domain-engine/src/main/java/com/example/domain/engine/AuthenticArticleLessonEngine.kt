@@ -59,28 +59,24 @@ object AuthenticArticleLessonEngine {
     ): GermanLearningResource? {
         val eligible = eligibleArticles(resources)
         if (eligible.isEmpty()) return null
-        val best = eligible.maxOf { scoreArticle(it, focusSkills, declaredInterestTopics) }
-        val tier = eligible.filter { scoreArticle(it, focusSkills, declaredInterestTopics) == best }
-        if (tier.size == 1) return tier.first()
+        val best = eligible.maxOf { scoreArticle(it, focusSkills) }
+        val tier = eligible.filter { scoreArticle(it, focusSkills) == best }
         val week = Math.floorDiv(epochDay, 7L)
         val order = tier.sortedBy { tiebreak(it.id, week) }
-        val index = (Math.floorMod(epochDay, tier.size.toLong())).toInt()
-        return order[index]
+        val index = Math.floorMod(epochDay, tier.size.toLong()).toInt()
+        val baseline = order[index]
+        val equivalents = (order.drop(index) + order.take(index)).filter {
+            it.format == baseline.format && it.practiceTier == baseline.practiceTier &&
+                it.relatedSkills == baseline.relatedSkills && it.wordCount == baseline.wordCount
+        }
+        return equivalents.maxByOrNull { article ->
+            SourceLinkage.interestScore(article.title, article.sourceName, declaredInterestTopics) * 2 +
+                com.example.data.resource.InterestTopics.matchCount(article, declaredInterestTopics) * 8
+        }
     }
 
-    private fun scoreArticle(
-        article: GermanLearningResource,
-        focusSkills: Set<C1SkillDomain>,
-        declaredInterestTopics: Set<String>
-    ): Int {
-        var s = 0
-        if (C1SkillDomain.READING in focusSkills) s += 3
-        if (C1SkillDomain.VOCABULARY in focusSkills) s += 1
-        s += 2 * article.relatedSkills.count { it in focusSkills }
-        s += SourceLinkage.interestScore(article.title, article.sourceName, declaredInterestTopics) * 2
-        s += com.example.data.resource.InterestTopics.matchCount(article, declaredInterestTopics) * 8
-        return s
-    }
+    private fun scoreArticle(article: GermanLearningResource, focusSkills: Set<C1SkillDomain>): Int =
+        2 * article.relatedSkills.count { it in focusSkills }
 
     fun selectPairedMission(
         missions: List<AuthenticListeningMission>,

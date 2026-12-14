@@ -360,6 +360,15 @@ class ResourcePipelineTest {
         assertTrue(ranked.first().whyDe.contains("Interessen"))
     }
 
+    @Test fun nearTieDoesNotChangeDailyStudyMediumOrDifficulty() {
+        val a = att("plain", prepText, Band.C1_1)
+        val b = att("video", prepText, Band.C1_1).copy(
+            title = "Fußball: Bundesliga", media = com.example.domain.engine.StudyMediaKind.VIDEO,
+        )
+        val signals = LearnerTextSignals(interests = setOf("Sport"))
+        assertEquals(a.id, ResourceRoiRanker.rank(listOf(a, b), emptyMap(), signals).first().text.id)
+    }
+
     // ---- Home region (Stuttgart / Baden-Württemberg) ------------------------------------------------------------
 
     @Test fun homeRegionIsAlwaysAPreferenceAndRecognisesStuttgartTexts() {

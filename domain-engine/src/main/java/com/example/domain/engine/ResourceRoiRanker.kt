@@ -202,16 +202,22 @@ object ResourceRoiRanker {
 
     /**
      * Ranked best first. Priority comes from the learner's evidence only (score). Interests act as a topic tie-breaker:
-     * among the texts whose score is within [INTEREST_BAND] of the best, those matching a declared interest come first;
-     * everything else keeps score order. So an interesting but less useful text can never displace a clearly better fit.
+     * a matching text may lead only inside [INTEREST_BAND] and with the same level, medium, register,
+     * estimated length, exercise focus and available exercise counts. Other items keep the evidence ordering.
      * Ties keep the input order (stable sort).
      */
     fun rank(texts: List<RealTextAttachment>, ranks: Map<String, Int>, signals: LearnerTextSignals): List<RankedText> {
         val n = need(signals)
         val byScore = texts.map { rankOne(it, ranks, signals, n) }.sortedByDescending { it.score }
-        val best = byScore.firstOrNull()?.score ?: return emptyList()
-        val (top, rest) = byScore.partition { it.score >= best - INTEREST_BAND }
-        return top.sortedByDescending { it.interestHit } + rest
+        val baseline = byScore.firstOrNull() ?: return emptyList()
+        val preferred = byScore.firstOrNull {
+            it.interestHit && it.score >= baseline.score - INTEREST_BAND &&
+                it.text.band == baseline.text.band && it.text.media == baseline.text.media &&
+                it.text.register == baseline.text.register &&
+                it.focusKind == baseline.focusKind && it.yields == baseline.yields &&
+                it.minutes == baseline.minutes
+        } ?: return byScore
+        return listOf(preferred) + byScore.filterNot { it === preferred }
     }
 
     private fun why(
