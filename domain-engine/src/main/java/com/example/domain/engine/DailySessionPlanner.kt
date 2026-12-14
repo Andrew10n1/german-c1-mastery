@@ -82,7 +82,6 @@ data class PlannerInput(
     val dueSrsRatio: Float = 0f,
     /** Genuinely due review cards (count behind [dueSrsRatio]); only used to word the explanation. */
     val dueSrsCount: Int = 0,
-    val interestScores: Map<String, Float> = emptyMap(),
     /** Primary-skill score weights; defaults to the §7.11 design values, replaced by [PlannerWeightTuner] output. */
     val weights: PlannerWeights = PlannerWeights.DEFAULT,
     /** Stated focus skills still below target ([LearnerFocus.active]); with a focus primary the fluency budget applies. */
@@ -164,7 +163,7 @@ object DailySessionPlanner {
     /**
      * Why this plan, per phase, from the SAME evidence [primarySkill] scored. Skills are listed by their actual
      * score contribution to the primary skill; declared interests are deliberately absent (they pick content,
-     * not skill, see [interestScoresFor]). Pure and deterministic.
+     * not skill). Pure and deterministic.
      */
     fun explain(
         input: PlannerInput,
@@ -287,14 +286,6 @@ object DailySessionPlanner {
         return AlltagStint(minutes, dueCount, "Alltagsdeutsch: $minutes Min natürlich sagen, was du bei der Arbeit, im Training und im Alltag brauchst$due.")
     }
 
-
-    /**
-     * Declared topic interests are content preferences, not skill evidence.
-     * They must rank eligible source/topic candidates, never bias the learner's
-     * primary skill toward Reading or Listening merely because interests exist.
-     * Kept as a compatibility seam until source selection consumes topic terms.
-     */
-    fun interestScoresFor(declaredTopics: Set<String>): Map<String, Float> = emptyMap()
 
     /** Standard 35-min budgets with a dedicated retrieval slot. */
     private val STANDARD_BUDGET = mapOf(
