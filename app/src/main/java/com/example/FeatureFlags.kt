@@ -25,6 +25,12 @@ enum class Feature(val key: String, val title: String, val description: String, 
         description = "Entdecken > Podcasts: schnelle Stellen echter Talk-Podcasts, nach gemessenem Tempo sortiert, als Diktat (Whisper-Transkript, modellgeschätzt).",
         defaultOn = true
     ),
+    CLIP_QUESTIONS(
+        key = "clip_questions",
+        title = "Fragen zu Hörclips",
+        description = "Entdecken > Podcasts > Hörclips: nach dem Hören bis zu zwei Fragen pro Clip, vom Modell (Gemini, eigener Key) aus dem Transkript des Clips entworfen, mit Beleg. Immer „KI-Entwurf (modellgeschätzt)“.",
+        defaultOn = false
+    ),
 }
 
 /**

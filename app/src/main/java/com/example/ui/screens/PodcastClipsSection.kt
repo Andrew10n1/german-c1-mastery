@@ -70,7 +70,10 @@ internal fun PodcastClipsSection(
     modifier: Modifier = Modifier,
     cues: List<PublishedTranscriptCue>? = null,
     ranks: Map<String, Int>? = null,
-    onPlay: ((PodcastClipCutter.Clip) -> Unit)? = null
+    onPlay: ((PodcastClipCutter.Clip) -> Unit)? = null,
+    questionGenerate: (suspend (String) -> String)? = null,
+    questionHasKey: suspend () -> Boolean = { withContext(Dispatchers.IO) { com.example.ai.GeminiApiKeyStore.hasApiKey() } },
+    questionCacheDir: java.io.File? = null
 ) {
     val context = LocalContext.current
     val rankMap = ranks ?: rememberFrequencyRanks()
@@ -107,13 +110,20 @@ internal fun PodcastClipsSection(
                 "Aus diesem Transkript lassen sich keine passenden Clips schneiden (zu kurz oder zu viele Pausen).",
                 14.sp, SbeColors.TextSecondary, "podcast_clips_none"
             )
-            is PodcastClipsState.Ready -> ClipList(episode, s, onPlay)
+            is PodcastClipsState.Ready -> ClipList(episode, s, onPlay, questionGenerate, questionHasKey, questionCacheDir)
         }
     }
 }
 
 @Composable
-private fun ClipList(episode: PodcastEpisodeItem, ready: PodcastClipsState.Ready, onPlay: ((PodcastClipCutter.Clip) -> Unit)?) {
+private fun ClipList(
+    episode: PodcastEpisodeItem,
+    ready: PodcastClipsState.Ready,
+    onPlay: ((PodcastClipCutter.Clip) -> Unit)?,
+    questionGenerate: (suspend (String) -> String)?,
+    questionHasKey: suspend () -> Boolean,
+    questionCacheDir: java.io.File?
+) {
     ClipText(
         "Erst hören, dann lesen. Die Eignung ist ein automatisches Maß aus Tempo, Satzlänge und seltenen Wörtern, keine Niveauangabe.",
         13.sp, SbeColors.TextSecondary, "podcast_clips_note"
@@ -158,6 +168,10 @@ private fun ClipList(episode: PodcastEpisodeItem, ready: PodcastClipsState.Ready
                     ClipText(ready.noticeDe, 12.sp, SbeColors.TextSecondary, "podcast_clip_${i}_notice")
                 } else {
                     AppButton(text = "Transkript zeigen", onClick = { shown.add(i) }, style = AppButtonStyle.Tertiary, tag = "podcast_clip_${i}_reveal")
+                }
+                // 14 Dec 2026: optional questions from this clip's own transcript, off by default (Feature.CLIP_QUESTIONS).
+                if (com.example.FeatureFlags.isEnabled(com.example.Feature.CLIP_QUESTIONS)) {
+                    ClipQuestionsBlock(episode.audioUrl, clip, generate = questionGenerate, hasKey = questionHasKey, cacheDir = questionCacheDir)
                 }
             }
         }
