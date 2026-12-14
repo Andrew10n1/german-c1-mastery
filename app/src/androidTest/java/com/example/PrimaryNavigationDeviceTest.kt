@@ -253,6 +253,20 @@ class PrimaryNavigationDeviceTest {
         compose.onNodeWithTag("explore_open_original").assertIsDisplayed()
         compose.onNodeWithTag("explore_study_web_preview").assertIsDisplayed()
         compose.onNodeWithTag("explore_study_web_content").assertDoesNotExist()
+        // A route can already expose its Compose semantics while Android's
+        // full-screen capture still shows the outgoing Bibliothek frame.
+        val original = compose.onNodeWithTag("explore_open_original")
+        saveEvidence("redesign-source-original-action", original.captureToImage().asAndroidBitmap())
+        val automation = InstrumentationRegistry.getInstrumentation().uiAutomation
+        compose.waitUntil(10_000) {
+            fun containsOriginal(node: android.view.accessibility.AccessibilityNodeInfo?): Boolean {
+                if (node == null) return false
+                if (node.text?.toString() == "Original öffnen (extern)") return true
+                return (0 until node.childCount).any { containsOriginal(node.getChild(it)) }
+            }
+            containsOriginal(automation.rootInActiveWindow)
+        }
+        android.os.SystemClock.sleep(700)
         capture("redesign-source-reopened")
     }
 
