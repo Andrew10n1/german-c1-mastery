@@ -209,6 +209,8 @@ internal fun androidx.compose.foundation.layout.ColumnScope.MirrorPane(
     var transcriptVisible by rememberSaveable(clip.id, index) { mutableStateOf(false) }
     var showMicConsent by remember(clip.id, index) { mutableStateOf(false) }
     var consent by remember { mutableStateOf<Boolean?>(null) }
+    var consentSaving by remember { mutableStateOf(false) }
+    var consentWriteFailed by remember { mutableStateOf(false) }
     var hasPerm by remember {
         mutableStateOf(ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED)
     }
@@ -356,12 +358,26 @@ internal fun androidx.compose.foundation.layout.ColumnScope.MirrorPane(
                 Text("Mikrofon zum Nachsprechen erlauben?", style = sLabel(16, FontWeight.SemiBold), color = Color.White)
                 Text("Nur zum Aufnehmen. Du kannst die Zustimmung im Profil widerrufen.", color = SchnellMuted)
                 ImmersiveButton("Erlauben", {
-                    consent = true
-                    showMicConsent = false
-                    scope.launch { context.applicationContext.contentDataStore.edit { it[ContentPrefs.VOICE_RECORDING_CONSENT] = true } }
-                }, "schnell_hoeren_consent", accent = SkillAccent.Sprechen)
+                    if (!consentSaving) {
+                        consentSaving = true
+                        consentWriteFailed = false
+                        scope.launch {
+                            try {
+                                context.applicationContext.contentDataStore.edit { it[ContentPrefs.VOICE_RECORDING_CONSENT] = true }
+                                consent = true
+                                showMicConsent = false
+                            } catch (_: java.io.IOException) {
+                                consentWriteFailed = true
+                            } finally {
+                                consentSaving = false
+                            }
+                        }
+                    }
+                }, "schnell_hoeren_consent", accent = SkillAccent.Sprechen, enabled = !consentSaving)
                 ImmersiveButton("Nicht jetzt", { showMicConsent = false }, "schnell_hoeren_consent_dismiss",
-                    primary = false, accent = SkillAccent.Sprechen)
+                    primary = false, accent = SkillAccent.Sprechen, enabled = !consentSaving)
+                if (consentWriteFailed) Text("Zustimmung konnte nicht gespeichert werden. Versuch es erneut.", color = SchnellMuted,
+                    modifier = Modifier.testTag("schnell_hoeren_consent_write_error"))
             }
         }
         NativeListeningDeskLine(

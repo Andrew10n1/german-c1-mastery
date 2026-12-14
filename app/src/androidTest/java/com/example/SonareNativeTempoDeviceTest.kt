@@ -186,8 +186,9 @@ class SonareNativeTempoDeviceTest {
             compose.onNodeWithTag("schnell_hoeren_consent_card").assertDoesNotExist()
             assertFalse(runBlocking { withTimeout(10_000) { store.data.first()[key] == true } })
             compose.onNodeWithTag("schnell_hoeren_record").performScrollTo().performClick()
+            awaitTag("schnell_hoeren_consent")
             val permissionBefore = ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO)
-            compose.onNodeWithTag("schnell_hoeren_consent").performScrollTo().assertIsDisplayed().performClick()
+            compose.onNodeWithTag("schnell_hoeren_consent").performScrollTo().assertIsDisplayed().assertIsEnabled().performClick()
             // Wait for hidden consent and a real persisted opt-in independently. The former
             // makes a missed off-screen tap distinguishable from a storage timeout.
             compose.waitUntil(10_000) {
