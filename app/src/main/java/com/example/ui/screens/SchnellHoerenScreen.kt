@@ -242,6 +242,15 @@ private fun androidx.compose.foundation.layout.ColumnScope.MirrorPane(clip: Nati
             armedFor = -1
             marks = m
             val (heard, total) = schnellHoerenHeard(m)
+            // 14 Dec 2026: transcript coverage of this attempt, kept locally for "Verstehen und Nachsprechen" (Check-in, Fortschritt).
+            run {
+                val dir = com.example.domain.engine.ListeningTime.progressDir(context.applicationContext.filesDir)
+                val now = System.currentTimeMillis()
+                // Plain thread, not a suspend call: this effect restarts when armedFor changes, which would cancel the write.
+                kotlin.concurrent.thread(name = "speech-coverage") {
+                    runCatching { com.example.domain.engine.SpeechCoverageStore(dir).append(now, "schnell_hoeren", heard, total) }
+                }
+            }
             haptic(ShadowingResultLogic.hapticFor(if (total == 0) 0 else heard * 100 / total))
         }
     }

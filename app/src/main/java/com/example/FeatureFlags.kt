@@ -19,6 +19,12 @@ enum class Feature(val key: String, val title: String, val description: String, 
         description = "Studio-Kachel „Prüfung“ und Prüfungstraining in Fortschritt (seit 7. Dez. ausgeblendet).",
         defaultOn = false
     ),
+    SPEECH_COVERAGE(
+        key = "speech_coverage",
+        title = "Verstehen und Nachsprechen",
+        description = "Check-in und Fortschritt: eine Zeile mit der Transkript-Abdeckung deiner Nachsprech-Versuche, mit Spanne (keine Ausspracheevidenz).",
+        defaultOn = false
+    ),
     SCHNELL_HOEREN(
         key = "schnell_hoeren",
         title = "Schnell-Hören",

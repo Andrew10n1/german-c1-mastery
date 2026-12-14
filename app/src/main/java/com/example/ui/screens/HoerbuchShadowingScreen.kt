@@ -213,6 +213,18 @@ fun HoerbuchShadowingScreen(
             current = result
             currentMarks = ShadowingResultLogic.markWords(it.sentence.text, spoken, report.wordBreakdown)
             currentSpoken = spoken
+
+            // 14 Dec 2026: transcript coverage of this attempt, kept locally for "Verstehen und Nachsprechen" (Check-in, Fortschritt).
+            run {
+                val dir = com.example.domain.engine.ListeningTime.progressDir(context.applicationContext.filesDir)
+                val now = System.currentTimeMillis()
+                val heardWords = ShadowingResultLogic.heardCount(currentMarks)
+                val scoredWords = ShadowingResultLogic.scoredWordCount(currentMarks)
+                // Plain thread, not a suspend call: this effect restarts when armedFor changes, which would cancel the write.
+                kotlin.concurrent.thread(name = "speech-coverage") {
+                    runCatching { com.example.domain.engine.SpeechCoverageStore(dir).append(now, "hoerbuch_nachsprechen", heardWords, scoredWords) }
+                }
+            }
             haptic(ShadowingResultLogic.hapticFor(result.coverage.coveragePercent))
             results.add(result)
             coverageLog = encodeCoverages(decodeCoverages(coverageLog) + result.coverage.coveragePercent)
