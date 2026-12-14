@@ -141,10 +141,8 @@ def walk_tabs(prefix):
 # 7 Dec 2026 (UX audit slice A5): 'Wiederholung' and 'Vokabelkarten' opened the same route, so Studio now has
 # ONE tile 'Vokabelkarten' (detail: "N Karten fällig · M gesammelt") and the new tile 'Nachsprechen'
 # (opens the real-voice shadowing round). 'Aussprache' now reads "Wörter anhören, IPA lesen".
-TILES = ['Fortschritt', 'Aussprache', 'Nachsprechen', 'Alltagsdeutsch', 'Hörbuch', 'Originaltexte', 'Schreibaufgaben', 'Lehrwerk', 'Vokabelkarten']
-# 13 Dec 2026: Podcasts is now an Entdecken tab, not a Studio tile; searching for the old tile burned ~6 min of the 35-min budget
-# (smoke timed out with no verdict). 13 Dec 2026: re-pointed: walk_podcasts_via_entdecken opens Entdecken > Podcasts tab >
-# "Podcast-Mediathek" and runs the same walk_podcasts. Missing tab or link is a NOTE, never a long search.
+TILES = ['Fortschritt', 'Aussprache', 'Nachsprechen', 'Alltagsdeutsch', 'Schreibaufgaben', 'Lehrwerk', 'Vokabelkarten']
+# Entdecken owns consumption shelves; keep their checks on the visible user routes.
 def open_studio():
     xml = dump('tmp_dock')
     return tap(xml, ['Studio'], exact=True, ymin=1800)
@@ -168,10 +166,7 @@ TILE_NEEDLES = {
     'Alltagsdeutsch': ['Alltagsdeutsch'],
     'Lehrwerk': ['Lehrwerk'],
     'Vokabelkarten': ['Vokabelkarten'],
-    'Hörbuch': ['Echte Stimmen, echter Text'],
-    'Originaltexte': ['Echte Autoren, kein Lehrbuch'],
     'Schreibaufgaben': ['Textsorten üben'],
-    'Podcasts': ['Nachrichtenvideos'],
 }
 def open_tile(prefix, tile):
     needles = TILE_NEEDLES.get(tile, [tile])
@@ -182,7 +177,7 @@ def open_tile(prefix, tile):
         to_dock_studio()
         for k in range(11):
             xml = dump('%s_ot_%s_%d_%d' % (prefix, tile, attempt, k))
-            if tap(xml, needles, exact=False, ymin=300):
+            if tap(xml, needles, exact=False, ymin=220):
                 time.sleep(6); return True
             if k in (0, 5, 10):
                 L('open_tile %s attempt %d dump %d labels: %s' % (tile, attempt, k, ' | '.join(l[:24] for l in labels(xml))[:400]))
@@ -253,8 +248,8 @@ def walk_hoerbuch(prefix):
     shot('%s_hb_playing' % prefix)
     clock = [l for l in labels(xml) if re.fullmatch(r'\d+:\d\d', l.strip())]
     L('hoerbuch clock labels: %s' % clock[:4])
-    if clock and clock[0].strip() == '0:00':
-        fails.append('%s hoerbuch: clock did not advance after play (audio not decoding?)' % prefix)
+    if not clock or clock[0].strip() == '0:00':
+        fails.append('%s hoerbuch: no positive elapsed clock after play' % prefix)
     if not any(l.strip() == 'Pause' for l in labels(xml)):
         fails.append('%s hoerbuch: no Pause control while playing' % prefix)
     if tap(xml, ['Text einblenden'], ymin=300):
@@ -388,76 +383,58 @@ def play_and_check(prefix, what):
         passes.append('%s %s plays (%s)' % (prefix, what, raw))
     check('%s %s playback' % (prefix, what))
 
-def walk_podcasts(prefix):
-    xml = dump('%s_pod_list' % prefix)
+def find_scrolling_label(prefix, xml, label, max_swipes=28):
+    """Repeated labels do not mean the list stopped; compare their positions too."""
+    same = 0
+    previous = None
+    for k in range(max_swipes + 1):
+        if tap(xml, [label], ymin=300):
+            return True
+        frame = tuple(nodes(xml))
+        same = same + 1 if frame and frame == previous else 0
+        if same >= 2 or k == max_swipes:
+            break
+        previous = frame
+        sh('adb shell input swipe 540 1920 540 580 300', 20); time.sleep(1.5)
+        xml = dump('%s_%02d' % (prefix, k))
+    return False
+
+
+def walk_tagesschau(prefix):
+    xml = dump(prefix + '_videos_list')
+    no_placeholders(prefix + ' video catalogue', xml)
+    blank_check(prefix + ' video catalogue', xml)
+    check(prefix + ' video catalogue')
+    if not find_scrolling_label(prefix + '_videos_scan', xml, 'tagesschau in 100 Sekunden', max_swipes=6):
+        fails.append(prefix + ': Tagesschau feed not found in the Video-Mediathek'); return
+    time.sleep(12)
+    xml = dump(prefix + '_vfeed')
+    shot(prefix + '_vfeed')
+    title_y = max([y for l, x, y in nodes(xml) if l.strip().lower() == 'tagesschau in 100 sekunden'] or [300])
+    cards = [c for c in clickables(xml, ymin=title_y + 40, min_h=120) if c[1] < 2050]
+    if any('nicht laden' in l for l in labels(xml)):
+        fails.append(prefix + ': Tagesschau episode list failed to load during online walk'); return
+    if not cards:
+        fails.append(prefix + ': no Tagesschau episode card'); return
+    x, y, _ = cards[0]
+    sh('adb shell input tap %d %d' % (x, y), 20); time.sleep(5)
+    sh('adb shell input swipe 540 1500 540 1000 300', 20); time.sleep(2)
+    play_and_check(prefix, 'feed_mp4')
+
+
+def walk_podcasts(prefix, online):
+    xml = dump(prefix + '_pod_list')
     L('podcasts list labels: ' + ' | '.join(l[:40] for l in labels(xml))[:700])
-    blank_check('%s podcasts' % prefix, xml)
-    if prefix != 'rc_a':
+    blank_check(prefix + ' podcasts', xml)
+    no_placeholders(prefix + ' podcasts', xml)
+    check(prefix + ' podcasts catalogue')
+    if not online:
         return
-    # 8 Dec 2026: the CI emulator often has no internet (the app shows its offline banner on every screen). Then a stream
-    # cannot be proven either way: record a NOTE, never a pass, and still require the screens to open without a crash.
-    offline = any('Du bist offline' in l or l.startswith('Offline –') for l in labels(xml))
-    if offline:
-        notes.append('%s: emulator offline at Podcasts: feed MP4 and Commons WebM playback NOT verified' % prefix)
-    # 1. Feed MP4: the video feed card, then the newest episode.
-    found = False
-    for k in range(6):
-        if tap(xml, ['tagesschau in 100 Sekunden'], ymin=300):
-            found = True; break
-        sh('adb shell input swipe 540 1700 540 900 400', 20); time.sleep(2)
-        xml = dump('%s_pod_list_%d' % (prefix, k))
-    if not found:
-        # 14 Dec: the video feed cards no longer sit in the Podcast-Mediathek list (audio shows plus catalogue); a NOTE, not a pass.
-        notes.append('%s podcasts: video feed card "tagesschau in 100 Sekunden" not in the Podcast-Mediathek list: feed MP4 leg NOT walked' % prefix)
-    else:
-        time.sleep(12)
-        xml = dump('%s_vfeed' % prefix)
-        shot('%s_vfeed' % prefix)
-        labs = labels(xml)
-        L('video feed labels: ' + ' | '.join(l[:40] for l in labs)[:600])
-        if any('nicht laden' in l for l in labs):
-            if offline:
-                passes.append('%s video feed shows its offline error state' % prefix)
-            else:
-                fails.append('%s video feed: episode list failed to load (online)' % prefix)
-        else:
-            title_y = max([y for l, x, y in nodes(xml) if l.strip() == 'tagesschau in 100 Sekunden'] or [300])
-            cards = [c for c in clickables(xml, ymin=title_y + 40, min_h=120)]
-            if not cards:
-                fails.append('%s video feed: no episode card' % prefix)
-            else:
-                x, y, h = cards[0]
-                sh('adb shell input tap %d %d' % (x, y), 20); time.sleep(5)
-                sh('adb shell input swipe 540 1500 540 1000 300', 20); time.sleep(2)
-                play_and_check(prefix, 'feed_mp4')
-        sh('adb shell input keyevent 4', 20); time.sleep(3)
-    # 2. Commons WebM: a catalogue entry marked "Video in der App".
-    # Robust scan (10 Dec 2026): the fixed 16-swipe budget sat exactly at the scroll margin;
-    # the live tagesschau feed above the catalogue grows and shrinks through the day and pushed
-    # the video shows out of reach (3 of 4 runs failed, one passed on the last swipe). Now
-    # swipe until the list stops changing (bottom reached) or a 40-swipe cap.
-    xml = dump('%s_pod_list_b' % prefix)
-    found = False
-    prev = None
-    for k in range(40):
-        if tap(xml, ['Video in der App'], ymin=300):
-            found = True; break
-        cur = tuple(labels(xml))
-        if prev is not None and cur == prev:
-            break  # bottom reached: list did not move
-        prev = cur
-        sh('adb shell input swipe 540 1800 540 700 400', 20); time.sleep(2)
-        xml = dump('%s_pod_list_b%d' % (prefix, k))
-    if not found:
-        found = tap(xml, ['Video in der App'], ymin=300)
-    if not found:
-        fails.append('%s podcasts: no catalogue entry "Video in der App" found' % prefix); return
+    if not find_scrolling_label(prefix + '_commons_scan', xml, 'Video in der App', max_swipes=40):
+        fails.append(prefix + ': no Commons entry "Video in der App" found'); return
     time.sleep(6)
-    if offline:
-        check('%s commons video detail (offline)' % prefix)
-    else:
-        play_and_check(prefix, 'commons_webm')
-    sh('adb shell input keyevent 4', 20); time.sleep(3)
+    play_and_check(prefix, 'commons_webm')
+
 
 def walk_exams(prefix):
     for tile in TILES:
@@ -489,12 +466,6 @@ def walk_exams(prefix):
                     check('%s lebenstage' % prefix)
                 else:
                     notes.append('%s: Alltagsdeutsch link to Lebenstage not found' % prefix)
-        if tile == 'Hörbuch':
-            walk_hoerbuch(prefix)
-        if tile == 'Originaltexte':
-            walk_lesetexte(prefix)
-        if tile == 'Podcasts':
-            walk_podcasts(prefix)
         if tile == 'Prüfung':
             xml = dump('%s_exam_hub' % prefix)
             L('exam hub labels: ' + ' | '.join(l[:40] for l in labels(xml))[:900])
@@ -696,42 +667,57 @@ reached = pass_onboarding()
 # 3. tabs, exam types
 walk_tabs('rc_a')
 walk_session_start('rc_a')
-def walk_podcasts_via_entdecken(prefix):
-    # Time budget: the playback leg costs several minutes (list scans, two playback checks). Skip it, as a note, when the
-    # walk has already used more than 16 of its 35 minutes, so it can never push the walk past the cap.
-    if minutes_used() > 12:
-        notes.append('%s: Podcasts playback leg skipped: %.0f min of the 35-min walk budget already used' % (prefix, minutes_used())); return
-    # Podcasts is an Entdecken tab; its "Podcast-Mediathek" shelf link opens the old PodcastsScreen.
-    # 14 Dec: walk_resource_open leaves a reader open (no dock), so the 13 Dec smoke never saw the tabs; get back to the dock first.
-    back_to_dock()
-    # 14 Dec smoke: the open reader still exposed the dock labels in its tree, so dock_present() was a false positive;
-    # leave any reader through its visible "Zurück" button before looking for the Entdecken tab.
-    for _ in range(3):
-        xml = dump(prefix + '_pod_dock')
-        if any(l.strip() == 'Zurück' for l in labels(xml)):
-            tap(xml, ['Zurück'], exact=True); time.sleep(3)
-        else:
+def open_explore_shelf(prefix, category, shelf):
+    """Use Entdecken and its own category/shelf controls, never a hidden route."""
+    for i in range(6):
+        xml = dump('%s_explore_dock_%d' % (prefix, i))
+        # Subscreens can still expose the parent dock in the accessibility tree.
+        if tap(xml, ['Zurück', 'Zurück zur Liste'], exact=True):
+            time.sleep(2); continue
+        if tap(xml, ['Entdecken'], exact=True, ymin=1800):
             break
-    xml = dump(prefix + '_pod_dock')
-    if not tap(xml, ['Entdecken'], exact=True, ymin=1800):
-        notes.append(prefix + ': Entdecken tab not found: Podcasts playback leg NOT walked'); return
-    time.sleep(8)
-    xml = dump(prefix + '_pod_entdecken')
-    if not tap(xml, ['Podcasts'], exact=True, ymin=300):
-        notes.append(prefix + ': Entdecken "Podcasts" tab not found: playback leg NOT walked'); back_to_dock(); return
-    time.sleep(4)
-    xml = dump(prefix + '_pod_tab')
-    if not tap(xml, ['Podcast-Mediathek'], exact=False, ymin=300):
-        sh('adb shell input swipe 540 1700 540 900 400', 20); time.sleep(2)
-        xml = dump(prefix + '_pod_tab_s')
-        if not tap(xml, ['Podcast-Mediathek'], exact=False, ymin=300):
-            notes.append(prefix + ': "Podcast-Mediathek" link not found: playback leg NOT walked'); back_to_dock(); return
-    time.sleep(5)
-    walk_podcasts(prefix)
+        sh('adb shell input keyevent 4', 20); time.sleep(2)
+    else:
+        fails.append(prefix + ': no Entdecken dock for ' + shelf); return False
+    time.sleep(3)
+    for i in range(5):
+        xml = dump('%s_explore_tab_%d' % (prefix, i))
+        if tap(xml, [category], exact=True, ymin=160):
+            break
+        sh('adb shell input swipe 540 600 540 1920 300', 20); time.sleep(1.5)
+    else:
+        fails.append(prefix + ': no Entdecken category ' + category); return False
+    time.sleep(3)
+    for i in range(4):
+        xml = dump('%s_explore_shelf_%d' % (prefix, i))
+        if tap(xml, [shelf], exact=True, ymin=160):
+            time.sleep(4)
+            shot(prefix + '_opened')
+            return True
+        sh('adb shell input swipe 540 1680 540 910 300', 20); time.sleep(1.5)
+    fails.append(prefix + ': no Entdecken shelf ' + shelf)
+    return False
+
+
+def walk_explore_media(prefix, online):
+    walks = [
+        ('podcasts', 'Podcasts', 'Podcast-Mediathek', lambda p: walk_podcasts(p, online)),
+        ('hoerbuch', 'Podcasts', 'Hörbuch', walk_hoerbuch),
+        ('original', 'Artikel', 'Originaltexte', walk_lesetexte),
+    ]
+    if online:
+        walks.insert(0, ('video', 'Videos', 'Video-Mediathek', walk_tagesschau))
+    for key, category, shelf, walk in walks:
+        leg = prefix + '_' + key
+        started = time.monotonic()
+        if open_explore_shelf(leg, category, shelf):
+            walk(leg)
+        L('%s: %.1fs' % (leg, time.monotonic() - started))
     back_to_dock()
 
+
 walk_resource_open('rc_a')
-walk_podcasts_via_entdecken('rc_a')
+walk_explore_media('rc_a', online=True)
 walk_exams('rc_a')
 # 4. rotate on each tab
 sh('adb shell settings put system accelerometer_rotation 0', 20)
@@ -763,9 +749,11 @@ sh('adb shell svc wifi disable', 20); sh('adb shell svc data disable', 20)
 sh('adb shell cmd connectivity airplane-mode enable', 20)
 time.sleep(5)
 walk_tabs('rc_off')
+walk_explore_media('rc_off', online=False)
 walk_exams('rc_off')
 sh('adb shell cmd connectivity airplane-mode disable', 20)
 sh('adb shell svc wifi enable', 20)
+sh('adb shell svc data enable', 20)
 # 7. final cold start
 sh('adb shell am force-stop %s' % PKG, 20); launch(); time.sleep(12); check('final cold start')
 write_verdict()
