@@ -43,6 +43,12 @@ enum class Feature(val key: String, val title: String, val description: String, 
         description = "Ein Schritt im Tagesplan: ein echter Podcast-Clip im Originaltempo, drei Zeilen nachsprechen. Erscheint, wenn Hören oder Sprechen deine Lücke ist (Text maschinell transkribiert, modellgeschätzt).",
         defaultOn = false
     ),
+    CLIP_QUESTIONS(
+        key = "clip_questions",
+        title = "Fragen zu Hörclips",
+        description = "KI-Entwürfe aus dem Transkript des Clips. Der Netzdienst bleibt gesperrt, solange die kostenlose Nutzung nicht bestätigt ist.",
+        defaultOn = false
+    ),
     NEED_BASED_CONTENT(
         key = "need_based_content",
         title = "Bedarfsorientierte Texte",

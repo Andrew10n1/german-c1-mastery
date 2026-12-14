@@ -10,6 +10,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.security.MessageDigest
@@ -126,6 +127,11 @@ class PodcastLocalAsrRepository(context: Context) {
     fun discardPartial(audioUrl: String) {
         progress.clear(audioUrl)
         audioFile(audioUrl).delete(); audioDoneMarker(audioUrl).delete()
+    }
+
+    /** Explicit cancel only. Wait for the transcript writer to leave its critical section. */
+    suspend fun discardInterruptedTranscript(audioUrl: String) = withContext(Dispatchers.IO) {
+        job.withLock { discardPartial(audioUrl) }
     }
 
     private fun audioFile(audioUrl: String) = File(root, "${cacheKey(audioUrl)}.audio")
