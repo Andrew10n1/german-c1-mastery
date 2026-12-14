@@ -27,8 +27,13 @@ class SonareAudioJourneyStudyTest {
 
     private val instrumentation get() = InstrumentationRegistry.getInstrumentation()
 
-    private fun await(tag: String) = compose.waitUntil(30_000) {
-        compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
+    private fun await(tag: String) {
+        try {
+            compose.waitUntil(30_000) { compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty() }
+        } catch (error: androidx.compose.ui.test.ComposeTimeoutException) {
+            runCatching { capture("blocked-$tag") }
+            throw AssertionError("Route did not expose $tag", error)
+        }
     }
 
     @Test fun fromHeuteToRealSourceListeningAndBack() {

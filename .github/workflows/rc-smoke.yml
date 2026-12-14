@@ -66,9 +66,6 @@ jobs:
             # A restored AVD snapshot can keep the PREVIOUS build's process alive;
             # monkey would then bring the stale process forward and early frames
             # would show the old UI. Kill any leftover process so the fresh build owns the walk.
-            mkdir -p emulator-shots
-            ./gradlew :app:connectedDebugAndroidTest -PallAbis=true -Pandroid.testInstrumentationRunnerArguments.class=com.example.SonareAudioJourneyStudyTest --no-daemon --stacktrace || (adb pull /sdcard/Download/sonare-audio-journey-study/ emulator-shots/; exit 1)
-            adb pull /sdcard/Download/sonare-audio-journey-study/ emulator-shots/
             adb shell am force-stop com.aistudio.germanc1.vxmqpl.debug
             mkdir -p emulator-shots
             nohup bash tools/emulator/monitor.sh > emulator-shots/monitor_stdout.txt 2>&1 &
@@ -79,6 +76,8 @@ jobs:
             adb shell uiautomator dump /sdcard/home_ui.xml
             adb pull /sdcard/home_ui.xml emulator-shots/home_ui.xml
             timeout 2100 python3 tools/emulator/rc_walk.py || true
+            ./gradlew :app:connectedDebugAndroidTest -PallAbis=true -Pandroid.testInstrumentationRunnerArguments.class=com.example.SonareAudioJourneyStudyTest --no-daemon --stacktrace || (adb pull /sdcard/Download/sonare-audio-journey-study/ emulator-shots/; exit 1)
+            adb pull /sdcard/Download/sonare-audio-journey-study/ emulator-shots/
             # Podcast playback probe (free, no API key): real public RSS fetch +
             # app-owned HybridC1AudioController stream + real MediaPlayer decode;
             # asserts playback position advances. Podcast path only: proves
