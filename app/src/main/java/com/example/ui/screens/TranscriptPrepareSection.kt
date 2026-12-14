@@ -122,7 +122,7 @@ internal fun TranscriptPrepareSection(
     ) {
         Text(
             "Im Hintergrund vorbereiten: läuft nur nach deinem Tippen, auch wenn du die App verlässt, und macht nach einer Unterbrechung weiter. " +
-                "Fehlt das Sprachmodell, wird es dabei einmalig geladen.",
+                "Fehlt das Sprachmodell, lade es zuerst im Profil über WLAN.",
             style = DaylightLabel.copy(fontSize = 14.sp, lineHeight = 20.sp), color = SbeColors.TextSecondary
         )
         PrepareToggle("Nur im WLAN", wifiOnly, !busy, "podcast_transcript_wifi_only") { wifiOnly = it }

@@ -474,7 +474,7 @@ fun NativeShadowingCard(
             dismissText = "Abbrechen"
         ) {
             DialogText(
-                "${PodcastLocalAsrRepository.MODEL_LABEL_DE}. Der Download startet nur nach deiner Bestätigung " +
+                "${PodcastLocalAsrRepository.MODEL_LABEL_DE}. Der Download startet nur im WLAN nach deiner Bestätigung " +
                     "und bleibt auf diesem Gerät."
             )
         }

@@ -2,6 +2,8 @@ package com.example.audio
 
 import android.app.ActivityManager
 import android.content.Context
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import com.example.data.resource.PublicLearningSourceFetch
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -65,6 +67,7 @@ class PodcastLocalAsrRepository(context: Context) {
     companion object {
         const val ENGINE_VERSION = "whisper.cpp-1.5.4-small-q5_1-de-v1"
         const val MODEL_DOWNLOAD_BYTES = 190_000_000L
+        fun permitsModelDownload(wifi: Boolean, unmetered: Boolean): Boolean = wifi && unmetered
         const val MODEL_LABEL_DE = "Whisper Small (mehrsprachig, Q5_1), ca. 190 MB Download"
         const val NOTICE_DE = "KI-generiertes Transkript (Whisper Small, lokal auf diesem Gerät). Kann Wörter, Namen oder Dialekt falsch verstehen. Nicht vom Anbieter geprüft."
         private const val MODEL_URL = "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small-q5_1.bin"
@@ -78,6 +81,12 @@ class PodcastLocalAsrRepository(context: Context) {
     suspend fun downloadModelExplicitly(): Result<Unit> = exclusive("MODEL_DOWNLOAD") {
         requireCapacity()
         if (!modelReady) {
+            val connectivity = app.getSystemService(ConnectivityManager::class.java)
+            val network = connectivity?.activeNetwork?.let { connectivity.getNetworkCapabilities(it) }
+            require(permitsModelDownload(
+                wifi = network?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true,
+                unmetered = network?.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED) == true
+            )) { "Das Sprachmodell wird nur über nicht getaktetes WLAN geladen." }
             require(root.usableSpace >= 450_000_000L) { "Mindestens 450 MB freier Speicher für die Modellinstallation nötig" }
             // Resumable (8 Dec 2026): the partial file survives a dropped connection, a cancel or an app
             // restart and the next tap continues with a Range request. It is deleted only when the

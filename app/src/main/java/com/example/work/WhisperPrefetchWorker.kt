@@ -2,6 +2,8 @@ package com.example.work
 
 import android.content.Context
 import androidx.work.Constraints
+import androidx.work.Data
+import androidx.work.workDataOf
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingWorkPolicy
 import androidx.work.NetworkType
@@ -13,18 +15,15 @@ import com.example.data.settings.contentDataStore
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
-/**
- * Prefetches the local Whisper model over unmetered (Wi-Fi) network in the
- * background, so the first shadowing session doesn't stall on a 210 MB download.
- * Reuses the existing exclusive, checksum-verified download path; a cellular
- * device simply never runs this and downloads explicitly instead.
- */
+/** Resumable model download scheduled only from the explicit Profil action. */
 class WhisperPrefetchWorker(
     context: Context,
     params: WorkerParameters
 ) : CoroutineWorker(context, params) {
 
     override suspend fun doWork(): Result {
+        // Older versions queued this worker automatically. Their persisted inputs have no explicit request.
+        if (!hasDownloadRequest(inputData)) return Result.success()
         val consent = applicationContext.contentDataStore.data
             .map { it[com.example.data.settings.ContentPrefs.VOICE_RECORDING_CONSENT] ?: false }
             .first()
@@ -38,6 +37,10 @@ class WhisperPrefetchWorker(
     }
 
     companion object {
+        private const val EXPLICIT_DOWNLOAD = "whisper_model_explicit_download"
+        internal fun explicitDownloadInput(): Data = workDataOf(EXPLICIT_DOWNLOAD to true)
+        internal fun hasDownloadRequest(data: Data): Boolean = data.getBoolean(EXPLICIT_DOWNLOAD, false)
+
         fun enqueue(context: Context) {
             val request = OneTimeWorkRequestBuilder<WhisperPrefetchWorker>()
                 .setConstraints(
@@ -46,9 +49,10 @@ class WhisperPrefetchWorker(
                         .setRequiresStorageNotLow(true)
                         .build()
                 )
+                .setInputData(explicitDownloadInput())
                 .build()
             WorkManager.getInstance(context).enqueueUniqueWork(
-                "whisper_model_prefetch",
+                "whisper_model_explicit_download",
                 ExistingWorkPolicy.KEEP,
                 request
             )

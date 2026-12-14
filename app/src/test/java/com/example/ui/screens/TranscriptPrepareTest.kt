@@ -15,6 +15,7 @@ import com.example.audio.PublishedTranscript
 import com.example.audio.PublishedTranscriptCue
 import com.example.audio.TranscriptCache
 import com.example.work.PodcastTranscriptWorker
+import com.example.work.WhisperPrefetchWorker
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -35,6 +36,20 @@ class TranscriptPrepareTest {
     private val episode = PodcastEpisodeItem(
         "feed", "Quelle", "Folge 1", "https://example.org/a.mp3", "", "45:00", "", sourceUrl = "https://example.org/page"
     )
+
+    @Test fun oldQueuedWhisperWorkerHasNoModelDownloadConsent() {
+        assertFalse(WhisperPrefetchWorker.hasDownloadRequest(androidx.work.Data.EMPTY))
+        assertTrue(WhisperPrefetchWorker.hasDownloadRequest(WhisperPrefetchWorker.explicitDownloadInput()))
+    }
+
+    @Test fun whisperDownloadRequiresUnmeteredWifiAndIsSeparateFromEpisodeWork() {
+        assertFalse(PodcastLocalAsrRepository.permitsModelDownload(wifi = false, unmetered = false))
+        assertFalse(PodcastLocalAsrRepository.permitsModelDownload(wifi = false, unmetered = true))
+        assertFalse(PodcastLocalAsrRepository.permitsModelDownload(wifi = true, unmetered = false))
+        assertTrue(PodcastLocalAsrRepository.permitsModelDownload(wifi = true, unmetered = true))
+        assertTrue(PodcastTranscriptWorker.requiredModelError(ready = false)!!.contains("190 MB"))
+        assertNull(PodcastTranscriptWorker.requiredModelError(ready = true))
+    }
 
     @Test fun workerConstraintsFollowTheOptions() {
         val wifi = PodcastTranscriptWorker.constraints(wifiOnly = true, chargingOnly = true)

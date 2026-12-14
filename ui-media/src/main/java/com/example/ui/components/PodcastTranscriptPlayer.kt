@@ -1698,7 +1698,7 @@ fun PodcastPlayerCard(
             dismissText = "Abbrechen"
         ) {
             DialogText(
-                "${PodcastLocalAsrRepository.MODEL_LABEL_DE}. Einmaliger Download, WLAN empfohlen. " +
+                "${PodcastLocalAsrRepository.MODEL_LABEL_DE}. Einmaliger Download, nur im WLAN. " +
                     "Ohne Anbieter-Transkript erstellt Whisper nach dem Download eines."
             )
         }

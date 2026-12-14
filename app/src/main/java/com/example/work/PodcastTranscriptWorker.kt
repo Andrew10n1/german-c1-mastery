@@ -17,8 +17,8 @@ import kotlinx.coroutines.launch
 
 /**
  * "Transkript vorbereiten" (8 Dec 2026): runs the on-device Whisper transcription for ONE episode, only ever
- * enqueued from the learner's tap (never from playback, discovery or a schedule). Installs the checksum-verified
- * model first when it is missing (the card states that cost before the tap). The result lands in the
+ * enqueued from the learner's tap (never from playback, discovery or a schedule). It requires a separately
+ * installed model and never downloads it. The result lands in the
  * durable [com.example.audio.TranscriptCache] labelled AI_GENERATED. The repository saves text after every
  * chunk and keeps the downloaded audio, so when WorkManager stops this worker (constraints lost, time limit,
  * process death) the next run resumes instead of starting over.
@@ -32,20 +32,16 @@ class PodcastTranscriptWorker(
         val episode = episodeFromData(inputData) ?: return Result.failure()
         val repo = PodcastLocalAsrRepository(applicationContext)
         if (repo.cached(episode) != null) return Result.success()
+        requiredModelError(repo.modelReady)?.let { return Result.failure(workDataOf(KEY_ERROR to it)) }
         return coroutineScope {
             val reporter = launch {
                 repo.status.collect {
-                    if (it.audioUrl == null || it.audioUrl == episode.audioUrl || it.phase == "MODEL_DOWNLOAD") {
+                    if (it.audioUrl == null || it.audioUrl == episode.audioUrl) {
                         setProgress(workDataOf(KEY_PHASE to it.phase, KEY_PROGRESS to (it.progress ?: -1f)))
                     }
                 }
             }
             try {
-                if (!repo.modelReady) {
-                    setProgress(workDataOf(KEY_PHASE to "MODEL_DOWNLOAD", KEY_PROGRESS to -1f))
-                    val model = repo.downloadModelExplicitly()
-                    if (model.isFailure) return@coroutineScope retryOrFail(model.exceptionOrNull()?.message)
-                }
                 repo.createLocalTranscript(episode).fold(
                     onSuccess = { Result.success() },
                     onFailure = { retryOrFail(it.message) }
@@ -65,6 +61,8 @@ class PodcastTranscriptWorker(
         const val KEY_PROGRESS = "progress"
         const val KEY_ERROR = "error"
         private const val MAX_ATTEMPTS = 4
+        internal fun requiredModelError(ready: Boolean): String? = if (ready) null else
+            "Lade zuerst das Sprachmodell (ca. 190 MB, nur im WLAN) unter Profil → Offline-Spracherkennung."
         private const val KEY_FEED = "feedId"
         private const val KEY_SOURCE_NAME = "sourceName"
         private const val KEY_TITLE = "title"
