@@ -18,6 +18,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import com.example.data.settings.PodcastSpeedPrefs
 import com.example.data.settings.podcastDataStore
@@ -333,8 +334,13 @@ fun ListeningReplayControls(
             // One speed for every audio player (shared persisted steps); applied once when the card appears.
             val context = LocalContext.current.applicationContext
             val scope = rememberCoroutineScope()
+            // A tap made while DataStore loads wins over the restored value.
+            var changedHere by remember(audioController) { mutableStateOf(false) }
             LaunchedEffect(audioController) {
-                audioController?.updateSpeed(PodcastSpeedPrefs.read(context.podcastDataStore))
+                if (audioController != null) {
+                    val savedSpeed = PodcastSpeedPrefs.read(context.podcastDataStore)
+                    if (!changedHere) audioController.updateSpeed(savedSpeed)
+                }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
                 PodcastSpeedPrefs.STEPS.forEach { speed ->
@@ -350,6 +356,7 @@ fun ListeningReplayControls(
                             .clip(DsShape.pill)
                             .testTag("listening_replay_speed_${label.removeSuffix("×").replace(',', '_')}")
                             .clickable {
+                                changedHere = true
                                 audioController?.updateSpeed(speed)
                                 scope.launch { PodcastSpeedPrefs.write(context.podcastDataStore, speed) }
                             }
