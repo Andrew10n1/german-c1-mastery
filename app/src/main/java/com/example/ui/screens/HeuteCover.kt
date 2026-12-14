@@ -106,6 +106,9 @@ internal fun HeuteCover(
     onResume: () -> Unit = {},
     // Label of the quiet "start over" action shown beside a resume; null = no resume layout.
     startFreshLabel: String? = null,
+    // A second, quiet way in: the native-speed listen-and-say-it-back loop (null = not shown).
+    quickLabel: String? = null,
+    onQuick: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val ivory = DaylightColors.Ivory
@@ -446,6 +449,16 @@ internal fun HeuteCover(
                         modifier = Modifier.align(Alignment.CenterHorizontally).editorialEnter(2)
                     )
                 }
+            }
+            if (quickLabel != null) {
+                com.example.ui.ds.AppButton(
+                    text = quickLabel,
+                    onClick = onQuick,
+                    style = com.example.ui.ds.AppButtonStyle.Tertiary,
+                    onPhoto = true,
+                    tag = "heute_quick_tempo",
+                    modifier = Modifier.align(Alignment.CenterHorizontally).editorialEnter(3)
+                )
             }
         }
         DaylightGrain(modifier = Modifier.matchParentSize())
