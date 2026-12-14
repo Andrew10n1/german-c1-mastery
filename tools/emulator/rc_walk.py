@@ -331,11 +331,16 @@ def walk_text_exercises(prefix):
         fails.append('%s exercises: no ✓ solution mark after answering' % prefix)
     if not any(l.strip() in ('Weiter', 'Fertig') for l in labs):
         # The next-step button sits below the solution sentence, often under the dock: scroll and look again.
-        for k in range(3):
-            sh('adb shell input swipe 540 1700 540 900 300', 20); time.sleep(1.5)
+        previous = None
+        for k in range(8):
+            # Avoid starting over a tappable word or answer. On the reader's
+            # quiet edge a drag can scroll past reasons/feedback to Weiter.
+            sh('adb shell input swipe 34 1930 34 720 600', 20); time.sleep(1)
             xml = dump('%s_ex_answered_sw%d' % (prefix, k)); labs = labels(xml)
-            if any(l.strip() in ('Weiter', 'Fertig') for l in labs):
+            current = tuple(nodes(xml))
+            if any(l.strip() in ('Weiter', 'Fertig') for l in labs) or (current and current == previous):
                 break
+            previous = current
     if not any(l.strip() in ('Weiter', 'Fertig') for l in labs):
         fails.append('%s exercises: no Weiter/Fertig after answering' % prefix)
     else:
@@ -397,7 +402,8 @@ def play_and_check(prefix, what):
             fails.append('%s %s: no Abspielen control on the video player' % (prefix, what)); return
     observations = []
     media_log = ''
-    for i in range(4):
+    fullscreen = False
+    for i in range(6):
         time.sleep(4)
         secs, raw = video_clock_secs(prefix, '%s_sample%d' % (what, i))
         L('%s clock sample %d: %s' % (what, i, raw))
@@ -406,7 +412,21 @@ def play_and_check(prefix, what):
             if len(observations) > 1 and secs > observations[0]:
                 passes.append('%s %s playhead advanced (%s)' % (prefix, what, observations))
                 check('%s %s playback' % (prefix, what))
+                if fullscreen:
+                    sh('adb shell input keyevent 4', 20); time.sleep(2)
                 return
+        if i == 2 and not fullscreen and len(set(observations)) <= 1:
+            # Keep the same player and episode. Fullscreen removes the
+            # nested reader/dock from the observation if the inline clock stalls.
+            xml = dump('%s_%s_fullscreen_pre' % (prefix, what))
+            if not any(l == 'Vollbild' for l in labels(xml)) and reveal_video_overlay(xml):
+                xml = dump('%s_%s_fullscreen_controls' % (prefix, what))
+            fullscreen = tap(xml, ['Vollbild'], exact=True, ymin=200)
+            if fullscreen:
+                L('%s: retry observation in the same player fullscreen' % what)
+                observations.clear()
+                time.sleep(2)
+                continue
         r = sh('adb logcat -d -s SonareVideo:W', 40)
         media_log = ((r.stdout if r else '') or '').strip()
         line = next((x for x in reversed(media_log.splitlines()) if x not in old_media_lines
@@ -414,9 +434,13 @@ def play_and_check(prefix, what):
         if what == 'commons_webm' and line:
             notes.append('%s %s: Wikimedia HTTP refusal; playback NOT verified: %s' % (prefix, what, line[-220:]))
             check('%s %s app survived upstream refusal' % (prefix, what))
+            if fullscreen:
+                sh('adb shell input keyevent 4', 20); time.sleep(2)
             return
     fails.append('%s %s: no observed clock advance; positions=%s; last frame=%s' % (prefix, what, observations, raw))
     check('%s %s playback' % (prefix, what))
+    if fullscreen:
+        sh('adb shell input keyevent 4', 20); time.sleep(2)
 
 
 def find_scrolling_label(prefix, xml, label, max_swipes=28):
