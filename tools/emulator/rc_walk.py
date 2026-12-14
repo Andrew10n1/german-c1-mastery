@@ -1,4 +1,4 @@
-import re, subprocess, time, os
+import re, subprocess, time, os, sys
 # Release-candidate walk (5 Dec 2026, Instinct). Emulator evidence (x86_64 API 34), not a physical phone.
 # Hard fails: app process dead, or FATAL EXCEPTION / ANR for the app package in logcat.
 # Soft notes: a label not found (UI text changed). Writes emulator-shots/rc_verdict.txt + rc_log.txt.
@@ -143,7 +143,8 @@ def walk_tabs(prefix):
 # (opens the real-voice shadowing round). 'Aussprache' now reads "Wörter anhören, IPA lesen".
 TILES = ['Fortschritt', 'Aussprache', 'Nachsprechen', 'Alltagsdeutsch', 'Hörbuch', 'Originaltexte', 'Schreibaufgaben', 'Lehrwerk', 'Vokabelkarten']
 # 13 Dec 2026: Podcasts is now an Entdecken tab, not a Studio tile; searching for the old tile burned ~6 min of the 35-min budget
-# (smoke timed out with no verdict). The playback leg (walk_podcasts) is NOT walked until it is re-pointed at Entdecken.
+# (smoke timed out with no verdict). 13 Dec 2026: re-pointed: walk_podcasts_via_entdecken opens Entdecken > Podcasts tab >
+# "Podcast-Mediathek" and runs the same walk_podcasts. Missing tab or link is a NOTE, never a long search.
 def open_studio():
     xml = dump('tmp_dock')
     return tap(xml, ['Studio'], exact=True, ymin=1800)
@@ -458,7 +459,6 @@ def walk_podcasts(prefix):
     sh('adb shell input keyevent 4', 20); time.sleep(3)
 
 def walk_exams(prefix):
-    notes.append('%s: Podcasts playback leg NOT walked (tile moved to Entdecken)' % prefix)
     for tile in TILES:
         if not open_tile(prefix, tile):
             notes.append('%s: Studio tile %s not found' % (prefix, tile)); continue
@@ -662,6 +662,27 @@ def walk_resource_open(prefix):
     check(prefix + ' resource open')
     back_to_dock()
 
+def write_verdict(extra_fail=None):
+    if extra_fail:
+        fails.append(extra_fail)
+    with open(OUT + '/rc_verdict.txt', 'w') as f:
+        f.write('RESULT: %s\n' % ('FAIL' if fails else 'PASS'))
+        f.write('emulator evidence only (x86_64 API 34); not a physical phone; audio not audible-verified; online AI/ASR paths not exercised\n')
+        f.write('PASSED CHECKS: %d\n' % len(passes))
+        for x in fails: f.write('FAIL: %s\n' % x)
+        for x in notes: f.write('NOTE: %s\n' % x)
+    L('verdict written: %s' % ('FAIL' if fails else 'PASS'))
+
+import signal
+_T0 = time.time()
+def minutes_used():
+    return (time.time() - _T0) / 60.0
+def _on_term(signum, frame):
+    # 13 Dec 2026: `timeout 2100` sends SIGTERM when the walk overruns the 35-minute budget. A cut-off walk used to leave
+    # no verdict at all; now it leaves an honest FAIL that names how far it got, plus every pass/note so far.
+    write_verdict('walk cut off by the time budget after %.0f min: later steps NOT run' % minutes_used())
+    sys.exit(1)
+signal.signal(signal.SIGTERM, _on_term)
 sh('adb logcat -c', 20)
 # 1. cold starts x3
 for i in range(3):
@@ -674,7 +695,34 @@ reached = pass_onboarding()
 # 3. tabs, exam types
 walk_tabs('rc_a')
 walk_session_start('rc_a')
+def walk_podcasts_via_entdecken(prefix):
+    # Time budget: the playback leg costs several minutes (list scans, two playback checks). Skip it, as a note, when the
+    # walk has already used more than 16 of its 35 minutes, so it can never push the walk past the cap.
+    if minutes_used() > 16:
+        notes.append('%s: Podcasts playback leg skipped: %.0f min of the 35-min walk budget already used' % (prefix, minutes_used())); return
+    # Podcasts is an Entdecken tab; its "Podcast-Mediathek" shelf link opens the old PodcastsScreen.
+    # 14 Dec: walk_resource_open leaves a reader open (no dock), so the 13 Dec smoke never saw the tabs; get back to the dock first.
+    back_to_dock()
+    xml = dump(prefix + '_pod_dock')
+    if not tap(xml, ['Entdecken'], exact=True, ymin=1800):
+        notes.append(prefix + ': Entdecken tab not found: Podcasts playback leg NOT walked'); return
+    time.sleep(8)
+    xml = dump(prefix + '_pod_entdecken')
+    if not tap(xml, ['Podcasts'], exact=True, ymin=300):
+        notes.append(prefix + ': Entdecken "Podcasts" tab not found: playback leg NOT walked'); back_to_dock(); return
+    time.sleep(4)
+    xml = dump(prefix + '_pod_tab')
+    if not tap(xml, ['Podcast-Mediathek'], exact=False, ymin=300):
+        sh('adb shell input swipe 540 1700 540 900 400', 20); time.sleep(2)
+        xml = dump(prefix + '_pod_tab_s')
+        if not tap(xml, ['Podcast-Mediathek'], exact=False, ymin=300):
+            notes.append(prefix + ': "Podcast-Mediathek" link not found: playback leg NOT walked'); back_to_dock(); return
+    time.sleep(5)
+    walk_podcasts(prefix)
+    back_to_dock()
+
 walk_resource_open('rc_a')
+walk_podcasts_via_entdecken('rc_a')
 walk_exams('rc_a')
 # 4. rotate on each tab
 sh('adb shell settings put system accelerometer_rotation 0', 20)
@@ -711,10 +759,4 @@ sh('adb shell cmd connectivity airplane-mode disable', 20)
 sh('adb shell svc wifi enable', 20)
 # 7. final cold start
 sh('adb shell am force-stop %s' % PKG, 20); launch(); time.sleep(12); check('final cold start')
-with open(OUT + '/rc_verdict.txt', 'w') as f:
-    f.write('RESULT: %s\n' % ('FAIL' if fails else 'PASS'))
-    f.write('emulator evidence only (x86_64 API 34); not a physical phone; audio not audible-verified; online AI/ASR paths not exercised\n')
-    f.write('PASSED CHECKS: %d\n' % len(passes))
-    for x in fails: f.write('FAIL: %s\n' % x)
-    for x in notes: f.write('NOTE: %s\n' % x)
-L('verdict written: %s' % ('FAIL' if fails else 'PASS'))
+write_verdict()
