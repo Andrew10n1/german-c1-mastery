@@ -288,21 +288,15 @@ def walk_lesetexte(prefix):
 def walk_text_exercises(prefix):
     xml = ''
     found = False
-    previous = None
-    stationary = 0
     for k in range(22):
         # Inside the padded LazyColumn, but left of the exercise controls.
-        # The inner page has large paragraphs, so do not stop just as the
-        # exercise heading first enters the viewport.
+        # One oversized paragraph can fill several viewports. Its accessibility
+        # text and clipped bounds can stay identical while we scroll, so a
+        # repeated XML snapshot does not mean the end of the passage.
         sh('adb shell input swipe 82 1900 82 610 350', 20); time.sleep(0.8)
         xml = dump('%s_ex_scan_%d' % (prefix, k))
         if tap(xml, ['Übungen starten'], ymin=580):
             found = True; break
-        current = tuple(nodes(xml))
-        stationary = stationary + 1 if current and current == previous else 0
-        if stationary >= 2:
-            break
-        previous = current
     if not found:
         fails.append('%s exercises: "Übungen starten" not found under the text' % prefix); return
     time.sleep(2)
