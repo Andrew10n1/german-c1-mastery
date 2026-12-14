@@ -49,6 +49,9 @@ matures. The mechanism is `app/src/main/java/com/example/FeatureFlags.kt`.
    a composable is enough; a changed switch shows the next time that screen opens.
    If the feature has its own route, also guard the route in `MainActivity` the way the exam routes are
    guarded, so a stray `navigate()` cannot reach it.
+   Put the route in its own file as `fun NavGraphBuilder.<feature>Route(...)` with plain lambdas for what it needs
+   (see `SchnellHoerenRoute.kt`) and call it from the NavHost in one line. `MainActivity.kt` is 2,100 lines and every
+   branch edits it, so keeping new routes out of it avoids merge conflicts.
 3. In tests, use `FeatureFlags.override(Feature.MY_FEATURE, true)` and `FeatureFlags.resetOverrides()` in
    teardown. Test both states: off shows nothing, on works.
 4. To try it on the phone: Profil, scroll to "Diagnose", tap the heading **seven times**. The section
