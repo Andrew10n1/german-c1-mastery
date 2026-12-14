@@ -272,6 +272,36 @@ object EqGlyphs {
         }
     }
 
+    // Four destination glyphs share a 24-unit field, the same stroke, and a filled active detail.
+    val dockToday by lazy { dockToday(false) }
+    val dockTodaySelected by lazy { dockToday(true) }
+    private fun dockToday(active: Boolean) = glyph("eq_dock_today_$active") {
+        strokePath { moveTo(4f, 12f); lineTo(7f, 12f); lineTo(9f, 7f); lineTo(12f, 17f); lineTo(15f, 9f); lineTo(17f, 12f); lineTo(20f, 12f) }
+        if (active) fillCircle(20f, 12f, 1.8f)
+    }
+
+    val dockExplore by lazy { dockExplore(false) }
+    val dockExploreSelected by lazy { dockExplore(true) }
+    private fun dockExplore(active: Boolean) = glyph("eq_dock_explore_$active") {
+        circle(12f, 12f, 8f)
+        strokePath { moveTo(15f, 9f); lineTo(13.5f, 13.5f); lineTo(9f, 15f); lineTo(10.5f, 10.5f); close() }
+        if (active) fillCircle(12f, 12f, 1.8f)
+    }
+
+    val dockStudio by lazy { dockStudio(false) }
+    val dockStudioSelected by lazy { dockStudio(true) }
+    private fun dockStudio(active: Boolean) = glyph("eq_dock_studio_$active") {
+        strokePath { moveTo(5f, 10f); lineTo(5f, 14f); moveTo(8.5f, 7.5f); lineTo(8.5f, 16.5f); moveTo(12f, 4f); lineTo(12f, 20f); moveTo(15.5f, 7.5f); lineTo(15.5f, 16.5f); moveTo(19f, 10f); lineTo(19f, 14f) }
+        if (active) fillCircle(12f, 12f, 2.5f)
+    }
+
+    val dockLibrary by lazy { dockLibrary(false) }
+    val dockLibrarySelected by lazy { dockLibrary(true) }
+    private fun dockLibrary(active: Boolean) = glyph("eq_dock_library_$active") {
+        strokePath { moveTo(4f, 5f); curveTo(7f, 4f, 10f, 5f, 12f, 7f); curveTo(14f, 5f, 17f, 4f, 20f, 5f); lineTo(20f, 18f); curveTo(17f, 17f, 14f, 18f, 12f, 20f); curveTo(10f, 18f, 7f, 17f, 4f, 18f); close(); moveTo(12f, 7f); lineTo(12f, 20f) }
+        if (active) fillCircle(16f, 11f, 1.6f)
+    }
+
     private fun glyph(name: String, draw: ImageVector.Builder.() -> Unit): ImageVector =
         ImageVector.Builder(
             name = name,

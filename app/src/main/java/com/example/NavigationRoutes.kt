@@ -100,15 +100,15 @@ internal fun topDestinationsFor(iconSet: VibeIconSet) = listOf(
     DockDestinationSpec(
         route = ROUTE_HUB,
         label = "Heute",
-        selectedIcon = iconSet.icons.getOrDefault(AppIcon.LEARN, EqGlyphs.learn),
-        unselectedIcon = iconSet.icons.getOrDefault(AppIcon.LEARN, EqGlyphs.learn),
+        selectedIcon = iconSet.icons[AppIcon.LEARN]?.takeUnless { it == EqGlyphs.learn } ?: EqGlyphs.dockTodaySelected,
+        unselectedIcon = iconSet.icons[AppIcon.LEARN]?.takeUnless { it == EqGlyphs.learn } ?: EqGlyphs.dockToday,
         testTag = "nav_session"
     ),
     DockDestinationSpec(
         route = ROUTE_EXPLORE,
         label = "Entdecken",
-        selectedIcon = iconSet.icons.getOrDefault(AppIcon.EXPLORE, EqGlyphs.explore),
-        unselectedIcon = iconSet.icons.getOrDefault(AppIcon.EXPLORE, EqGlyphs.explore),
+        selectedIcon = iconSet.icons[AppIcon.EXPLORE]?.takeUnless { it == EqGlyphs.explore } ?: EqGlyphs.dockExploreSelected,
+        unselectedIcon = iconSet.icons[AppIcon.EXPLORE]?.takeUnless { it == EqGlyphs.explore } ?: EqGlyphs.dockExplore,
         testTag = "nav_explore"
     ),
     DockDestinationSpec(
@@ -117,15 +117,15 @@ internal fun topDestinationsFor(iconSet: VibeIconSet) = listOf(
         // "Studio" — four skill stages, not a catalogue of exercises.
         // ROUTE_UBEN / "uben" stays the curriculum workshop behind it.
         label = "Studio",
-        selectedIcon = iconSet.icons.getOrDefault(AppIcon.SPEAK, EqGlyphs.learn),
-        unselectedIcon = iconSet.icons.getOrDefault(AppIcon.SPEAK, EqGlyphs.learn),
+        selectedIcon = iconSet.icons[AppIcon.SPEAK]?.takeUnless { it == EqGlyphs.speak } ?: EqGlyphs.dockStudioSelected,
+        unselectedIcon = iconSet.icons[AppIcon.SPEAK]?.takeUnless { it == EqGlyphs.speak } ?: EqGlyphs.dockStudio,
         testTag = "nav_studio"
     ),
     DockDestinationSpec(
         route = ROUTE_BIBLIOTHEK,
         label = "Bibliothek",
-        selectedIcon = iconSet.icons.getOrDefault(AppIcon.READING, EqGlyphs.learn),
-        unselectedIcon = iconSet.icons.getOrDefault(AppIcon.READING, EqGlyphs.learn),
+        selectedIcon = iconSet.icons[AppIcon.READING]?.takeUnless { it == EqGlyphs.reading } ?: EqGlyphs.dockLibrarySelected,
+        unselectedIcon = iconSet.icons[AppIcon.READING]?.takeUnless { it == EqGlyphs.reading } ?: EqGlyphs.dockLibrary,
         testTag = "nav_library"
     )
 )
