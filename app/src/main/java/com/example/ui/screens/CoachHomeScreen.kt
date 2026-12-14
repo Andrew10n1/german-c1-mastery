@@ -255,7 +255,10 @@ fun CoachHomeScreen(
             phrase = stagePhrase,
             onOpenProfile = onOpenProfile,
             onOpenCoach = { openSubScreen(com.example.ROUTE_COACH) },
-            onOpenFortschritt = { openSubScreen(com.example.ROUTE_FORTSCHRITT) }
+            onOpenFortschritt = { openSubScreen(com.example.ROUTE_FORTSCHRITT) },
+            // The signature loop: a real line at native speed, say it back. Only with the Schnell-Hören flag on.
+            quickLabel = if (com.example.FeatureFlags.isEnabled(com.example.Feature.SCHNELL_HOEREN)) "Echtes Tempo · 2 Min" else null,
+            onQuick = { openSubScreen(com.example.ROUTE_SCHNELL_HOEREN) }
         )
         if (durationSheetOpen && queue.isNotEmpty()) {
             HeuteDurationSheet(

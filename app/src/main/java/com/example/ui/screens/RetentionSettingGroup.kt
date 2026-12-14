@@ -61,11 +61,6 @@ internal fun RetentionSettingGroup(
             color = palette.textSecondary,
             modifier = Modifier.testTag("retention_note")
         )
-        Text(
-            "Höher: öfter wiederholen, weniger vergessen. Gilt für neue Termine; geplante ändern sich nicht.",
-            style = MaterialTheme.typography.bodySmall,
-            color = palette.textSecondary
-        )
     }
 }
 
