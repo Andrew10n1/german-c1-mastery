@@ -546,7 +546,7 @@ internal fun HeuteResumeRow(onResume: () -> Unit, modifier: Modifier = Modifier,
                 text = "Sitzung fortsetzen",
                 style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 16.sp, lineHeight = 22.sp, fontWeight = FontWeight.SemiBold),
                 color = com.example.ui.ds.SonareColor.OnAccent,
-                maxLines = 1
+                softWrap = true
             )
             if (subtitle != null) {
                 Text(
