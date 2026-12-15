@@ -51,7 +51,8 @@ val DsArticleTitle = TextStyle(
     fontSize = 24.sp,
     lineHeight = 30.sp,
     letterSpacing = (-0.1).sp,
-    hyphens = Hyphens.Auto,
+    // 15 Dec 2026 (owner): headlines never hyphenate; whole-word breaks only.
+    hyphens = Hyphens.None,
     lineBreak = LineBreak.Heading
 )
 

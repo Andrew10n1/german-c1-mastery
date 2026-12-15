@@ -161,7 +161,9 @@ fun daylightSerif(size: TextUnit, italic: Boolean = false, lineHeightEm: Float =
     fontSynthesis = FontSynthesis.None,
     fontSize = size,
     lineHeight = (size.value * lineHeightEm).sp,
-    hyphens = Hyphens.Auto,
+    // 15 Dec 2026 (owner, "wtf" on the Heute hero): display type never hyphenates -
+    // whole-word breaks only. A hyphenated headline reads as a bug, not a newspaper.
+    hyphens = Hyphens.None,
     lineBreak = LineBreak.Heading
 )
 

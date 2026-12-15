@@ -121,9 +121,9 @@ internal fun HeuteCover(
                 // scrim kept only where the type and the CTA sit. Supersedes the 12 Dec
                 // legibility-darkening the owner rejected.
                 scrim = listOf(
-                    0f to PaletteB.BgBase.copy(alpha = 0.52f),
-                    0.33f to PaletteB.BgBase.copy(alpha = 0.28f),
-                    0.70f to PaletteB.BgBase.copy(alpha = 0.72f),
+                    0f to PaletteB.BgBase.copy(alpha = 0.30f),
+                    0.33f to PaletteB.BgBase.copy(alpha = 0.12f),
+                    0.70f to PaletteB.BgBase.copy(alpha = 0.55f),
                     1f to PaletteB.BgBase
                 ),
                 modifier = Modifier.matchParentSize()
