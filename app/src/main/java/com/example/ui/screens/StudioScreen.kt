@@ -514,6 +514,8 @@ private fun StudioBentoCard(spec: StudioTileSpec, onClick: () -> Unit, modifier:
             )
         )
         if (eyebrow != null) {
+            // Design-audit rule (15 Dec 2026): mono eyebrows never sit on raw photo - they ride
+            // a solid obsidian chip so the hue stays readable on any image.
             Text(
                 text = eyebrow.first,
                 style = androidx.compose.material3.MaterialTheme.typography.labelSmall.copy(
@@ -521,7 +523,12 @@ private fun StudioBentoCard(spec: StudioTileSpec, onClick: () -> Unit, modifier:
                     letterSpacing = 1.4.sp
                 ),
                 color = eyebrow.second,
-                modifier = Modifier.align(Alignment.TopStart).padding(14.dp)
+                modifier = Modifier
+                    .align(Alignment.TopStart)
+                    .padding(12.dp)
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(SbeColors.Canvas.copy(alpha = 0.82f))
+                    .padding(horizontal = 8.dp, vertical = 4.dp)
             )
         }
         Row(
