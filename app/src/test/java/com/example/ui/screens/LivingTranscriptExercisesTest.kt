@@ -9,6 +9,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import com.example.SonareRobolectricTestRunner
@@ -99,6 +100,50 @@ class LivingTranscriptExercisesTest {
         compose.onNodeWithTag("article_exercise_option_0").performClick()
         assertEquals(1, answers.size)
         compose.onNodeWithTag("living_transcript_exercises").assertExists()
+    }
+
+    @Test fun livePublisherTranscriptGivesFreeExercisesAndTimedDictationWithoutAiControls() {
+        val cues = listOf(
+            "Die Regierung hat die Entscheidung gestern lange besprochen und am Abend beschlossen.",
+            "Die Gesellschaft erwartet von der Wirtschaft mehr Verantwortung für die Entwicklung.",
+            "Nach Ansicht vieler Fachleute bleibt die Möglichkeit einer Einigung bestehen.",
+            "Die Gemeinde hat die Ergebnisse veröffentlicht und weiter beraten."
+        ).mapIndexed { index, text ->
+            com.example.audio.PublishedTranscriptCue(text, 3_000L * index, 3_000L * index + 2_000L)
+        }
+        val published = com.example.audio.PublishedTranscript("https://example.org/live.vtt", cues)
+        val answers = mutableListOf<Boolean>()
+        val extras = liveFeedLearningExtras("https://example.org/live.mp3", onLookup = { _, _ -> })
+        compose.setContent {
+            GermanC1Theme {
+                androidx.compose.runtime.CompositionLocalProvider(
+                    LocalTranscriptExerciseAnswered provides { _, _, ok -> answers += ok }
+                ) {
+                    Box(Modifier.verticalScroll(rememberScrollState())) { extras(published) }
+                }
+            }
+        }
+        compose.waitUntil(10_000) { compose.onAllNodesWithTag("article_exercises_start").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("article_exercises_note").assertTextContains("Transkript des Anbieters", substring = true)
+        compose.onNodeWithTag("article_exercises_start").performClick()
+        compose.onNodeWithTag("article_exercise_option_0").performClick()
+        assertEquals(1, answers.size)
+        compose.onNodeWithTag("fast_diktat_start").assertExists()
+        compose.onNodeWithTag("transcript_questions").assertDoesNotExist()
+        compose.onNodeWithTag("living_exercise_generate").assertDoesNotExist()
+    }
+
+    @Test fun liveFeedNeverTurnsMachineTranscriptIntoAnswers() {
+        val machine = com.example.audio.PublishedTranscript(
+            "https://example.org/machine.vtt",
+            listOf(com.example.audio.PublishedTranscriptCue(transcript, 0, 2_000)),
+            provenance = "AI_GENERATED"
+        )
+        val extras = liveFeedLearningExtras("https://example.org/live.mp3", onLookup = { _, _ -> })
+        compose.setContent { GermanC1Theme { extras(machine) } }
+        compose.onNodeWithTag("article_exercises_start").assertDoesNotExist()
+        compose.onNodeWithTag("fast_diktat_start").assertDoesNotExist()
+        compose.onNodeWithTag("podcast_transcript_words").assertDoesNotExist()
     }
 
     /** 12 Dec 2026: with the episode's audio, timed fast lines offer the Schnell-Diktat; without audio it stays hidden. */

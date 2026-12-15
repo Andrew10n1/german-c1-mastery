@@ -10,6 +10,10 @@ on:
         description: "Build and upload the signed Personal APK (private repository only)"
         type: boolean
         default: false
+      probe_live_transcript:
+        description: "Also verify free exercises from a live regional podcast transcript (external feed evidence)"
+        type: boolean
+        default: false
 
 jobs:
   smoke:
@@ -98,6 +102,7 @@ jobs:
             adb pull /sdcard/Download/sonare-ui-handoff-evidence/ emulator-shots/
             adb pull /sdcard/Download/sonare-queue-evidence/ emulator-shots/
             adb pull /sdcard/Download/sonare-native-tempo-evidence/ emulator-shots/
+            if [ '${{ inputs.probe_live_transcript }}' = 'true' ]; then ./gradlew :app:connectedDebugAndroidTest -PallAbis=true -Pandroid.testInstrumentationRunnerArguments.class=com.example.LiveTranscriptLearningDeviceTest --no-daemon --stacktrace && printf '%s\n' 'LIVE_TRANSCRIPT_RESULT: PASS' > emulator-shots/live_transcript_probe.txt; fi
 
       - name: Upload emulator evidence
         if: always()

@@ -74,6 +74,38 @@ internal fun livingPodcastTranscriptExtras(
     }
 }
 
+/** Live registry lessons use only the publisher's transcript and never call a model or require a key. */
+internal fun liveFeedLearningExtras(
+    audioUrl: String,
+    onLookup: (String, String) -> Unit,
+): @Composable (PublishedTranscript) -> Unit = { transcript ->
+    if (transcript.provenance == "PUBLISHER_SUPPLIED_UNVERIFIED_TRANSCRIPT") {
+        val paragraphs = remember(transcript) { listOf(transcript.cues.joinToString(" ") { it.text.trim() }) }
+        key(transcript.sourceUrl, transcript.text) {
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                ArticleExercisesSection(
+                    paragraphs = paragraphs,
+                    seedKey = "live-transcript:" + transcript.sourceUrl,
+                    contentColor = MaterialTheme.colorScheme.onSurface,
+                    title = "Übungen aus dieser Folge",
+                    sourceNote = "Sätze aus dem Transkript des Anbieters. Das Transkript kann Fehler enthalten.",
+                    onAnswered = LocalTranscriptExerciseAnswered.current,
+                )
+                if (audioUrl.startsWith("https://")) {
+                    FastSpeechDiktatSection(audioUrl, transcript.cues, seedKey = "live-fast:" + transcript.sourceUrl,
+                        onMiss = LocalTranscriptDictationMiss.current)
+                }
+                ArticleWordsSection(
+                    paragraphs = paragraphs,
+                    seedKey = "live-transcript-words:" + transcript.sourceUrl,
+                    onLookup = onLookup,
+                    modifier = Modifier.testTag("podcast_transcript_words"),
+                )
+            }
+        }
+    }
+}
+
 /**
  * Host hook for the rule-made transcript exercises (12 Dec 2026): MainActivity journals the answers as listening evidence.
  * A composition local so the podcast screen's call chain does not change; null = answers are only counted per kind.
