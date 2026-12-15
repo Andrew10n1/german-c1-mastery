@@ -11,6 +11,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -38,10 +39,30 @@ class StudioRetellDeviceTest {
     private fun press(tag: String) = compose.onNodeWithTag(tag).performScrollTo().assertIsDisplayed().performClick()
 
     @Test fun sourceTwoRealTakesReplayCollapsedTextAndCleanup() {
+        try { exercise() } catch (error: Throwable) {
+            runCatching { capture("studio-retell-failure") }
+            throw error
+        }
+    }
+
+    private fun exercise() {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
         val app = instrumentation.targetContext
         instrumentation.uiAutomation.grantRuntimePermission(app.packageName, Manifest.permission.RECORD_AUDIO)
-        waitTag("nav_studio")
+        // This focused run boots a genuinely fresh emulator, before the broad walk's onboarding.
+        // Drive visible controls, not a preference bypass.
+        compose.waitUntil(60_000) {
+            val dock = compose.onAllNodesWithTag("nav_studio").fetchSemanticsNodes().isNotEmpty()
+            if (!dock) {
+                for (label in listOf("Sonare öffnen", "Später")) {
+                    if (compose.onAllNodes(hasText(label)).fetchSemanticsNodes().isNotEmpty()) {
+                        compose.onNodeWithText(label).performScrollTo().performClick()
+                        break
+                    }
+                }
+            }
+            dock
+        }
         compose.onNodeWithTag("nav_studio").performClick()
         waitTag("studio_tool_retell")
         press("studio_tool_retell")
