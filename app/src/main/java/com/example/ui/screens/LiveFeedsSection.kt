@@ -55,7 +55,7 @@ import com.example.ui.ds.StateBlockVariant
  * on the Podcasts screen. A feed card opens the newest episodes, fetched at open time from the publisher's RSS through
  * [PodcastRssClient.fetchFeed] (same size limits and 6 h cache as every other feed). An episode plays in the existing
  * [PodcastPlayerCard]. When the item carries `<podcast:transcript>`, the player loads that publisher transcript and the
- * rule-made gap exercises and word list run under it ([podcastTranscriptExtras]); no model writes anything here.
+ * rule-made exercises, fast dictation (when timed) and word list run under it ([liveFeedLearningExtras]); no model is called.
  * Episodes without a published transcript play as audio only.
  */
 
@@ -262,6 +262,6 @@ private fun LiveEpisodePlayer(feed: LiveFeed, episode: PodcastEpisodeItem, onWor
         episodeOverride = episode,
         showWorkflowControls = false,
         scrollableContent = false,
-        transcriptExtras = podcastTranscriptExtras { word, sentence -> onWordTapped(word, sentence, episode.title, page) }
+        transcriptExtras = liveFeedLearningExtras(episode.audioUrl) { word, sentence -> onWordTapped(word, sentence, episode.title, page) }
     )
 }

@@ -12,6 +12,8 @@ on:
         default: false
       probe_curated_clips:
         description: "Also verify a real publisher clip seek, exercise unlock, and end boundary"
+      probe_live_transcript:
+        description: "Also verify free exercises from a live regional podcast transcript (external feed evidence)"
         type: boolean
         default: false
 
@@ -103,6 +105,7 @@ jobs:
             adb pull /sdcard/Download/sonare-queue-evidence/ emulator-shots/
             adb pull /sdcard/Download/sonare-native-tempo-evidence/ emulator-shots/
             if [ '${{ inputs.probe_curated_clips }}' = 'true' ]; then ./gradlew :app:connectedDebugAndroidTest -PallAbis=true -Pandroid.testInstrumentationRunnerArguments.class=com.example.CuratedColloquialClipDeviceTest --no-daemon --stacktrace && printf '%s\n' 'CURATED_CLIPS_RESULT: PASS' > emulator-shots/curated_clips_probe.txt; fi
+            if [ '${{ inputs.probe_live_transcript }}' = 'true' ]; then ./gradlew :app:connectedDebugAndroidTest -PallAbis=true -Pandroid.testInstrumentationRunnerArguments.class=com.example.LiveTranscriptLearningDeviceTest --no-daemon --stacktrace && printf '%s\n' 'LIVE_TRANSCRIPT_RESULT: PASS' > emulator-shots/live_transcript_probe.txt; fi
 
       - name: Upload emulator evidence
         if: always()
