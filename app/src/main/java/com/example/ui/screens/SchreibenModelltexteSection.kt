@@ -7,12 +7,15 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.curriculum.SchreibenModelltext
 import com.example.data.curriculum.SchreibenModelltexteReal
+import com.example.ui.ds.AppButton
+import com.example.ui.ds.AppButtonStyle
 import com.example.ui.ds.DaylightLabel
 import com.example.ui.ds.PaletteB
 
@@ -34,6 +37,7 @@ internal fun schreibenGenreForFormat(format: String?): String? = when (format) {
 @Composable
 internal fun SchreibenModelltexteList(texts: List<SchreibenModelltext>, modifier: Modifier = Modifier) {
     val body = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 16.sp, lineHeight = 23.sp)
+    val uri = LocalUriHandler.current
     Column(modifier) {
         texts.forEach { t ->
             Fold(t.titleDe, "schreiben_modelltext_${t.id}") {
@@ -44,6 +48,12 @@ internal fun SchreibenModelltexteList(texts: List<SchreibenModelltext>, modifier
                 Text("Warum das ein gutes Vorbild ist: ${t.examFitDe}", style = body.copy(fontSize = 13.sp, lineHeight = 19.sp), color = PaletteB.TextSecondary)
                 Spacer(Modifier.height(8.dp))
                 Text("Quelle: ${t.attributionDe} Lizenz: ${t.licenseName}.", style = body.copy(fontSize = 12.sp, lineHeight = 17.sp), color = PaletteB.TextSecondary.copy(alpha = 0.8f), modifier = Modifier.testTag("schreiben_modelltext_quelle_${t.id}"))
+                AppButton(
+                    text = "Originalquelle öffnen",
+                    onClick = { runCatching { uri.openUri(t.sourceUrl) } },
+                    style = AppButtonStyle.Tertiary,
+                    tag = "schreiben_modelltext_link_${t.id}"
+                )
                 if (t.editsDe.isNotBlank()) {
                     Spacer(Modifier.height(4.dp))
                     Text("Übernahme: ${t.editsDe}", style = body.copy(fontSize = 12.sp, lineHeight = 17.sp), color = PaletteB.TextSecondary.copy(alpha = 0.8f))
@@ -60,7 +70,7 @@ internal fun SchreibenModelltexteList(texts: List<SchreibenModelltext>, modifier
 internal fun SchreibenModelltexteAlle(bank: SchreibenModelltexteReal, modifier: Modifier = Modifier) {
     val body = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 16.sp, lineHeight = 23.sp)
     val genreTitles = mapOf(
-        "leserbrief" to "Leserbriefe",
+        "leserbrief" to "Leserbriefe und offene Briefe",
         "eroerterung" to "Erörterung / Kommentar",
         "gutachten" to "Gutachten / Analyse"
     )

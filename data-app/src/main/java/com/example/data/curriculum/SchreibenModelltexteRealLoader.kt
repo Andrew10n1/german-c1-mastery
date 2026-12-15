@@ -8,8 +8,8 @@ import org.json.JSONObject
  * Real Schreiben model texts with provenance (10 Dec 2026, owner directive item 7b).
  *
  * Every text is taken verbatim from a real, linked source; edits against the source are declared in
- * [SchreibenModelltext.editsDe]. Licence and attribution are recorded per text so a later public
- * build can re-check each item. Honesty rules are enforced here: a text without a licence, without
+ * [SchreibenModelltext.editsDe]. Only public-domain text or official works outside copyright under § 5(1) UrhG
+ * may be copied into the public source tree. Honesty rules are enforced here: a text without a licence, without
  * an https source, with an unknown genre or with undeclared status is dropped and listed in
  * [SchreibenModelltexteReal.skipped].
  */
@@ -51,6 +51,7 @@ data class SchreibenModelltexteReal(
 object SchreibenModelltexteRealLoader {
     private const val TAG = "SchreibenModelltexte"
     const val FILE = "c1_schreiben_modelltexte_real.json"
+    private val BUNDLED_RIGHTS = setOf("Gemeinfrei", "Amtliches Werk (§ 5 Abs. 1 UrhG)")
     private val DATE = Regex("^\\d{4}-\\d{2}(-\\d{2})?$")
 
     fun load(context: Context?): Result<SchreibenModelltexteReal> {
@@ -95,11 +96,7 @@ object SchreibenModelltexteRealLoader {
         require(sourceUrl.startsWith("https://")) { "sourceUrl must be https" }
         val licenseName = o.optNonBlank("licenseName") ?: error("licenseName missing")
         val licenseNote = o.optNonBlank("licenseNoteDe") ?: error("licenseNoteDe missing")
-        if (licenseName == "Alle Rechte vorbehalten") {
-            require(licenseNote.contains("öffentlich", ignoreCase = true)) {
-                "all-rights-reserved texts must record the public-version consequence"
-            }
-        }
+        require(licenseName in BUNDLED_RIGHTS) { "textDe must be reusable in the public repository" }
         val attribution = o.optNonBlank("attributionDe") ?: error("attributionDe missing")
         val author = o.optNonBlank("authorDe") ?: error("authorDe missing")
         require(attribution.contains(author.substringBefore(","))) { "attribution must name the author" }

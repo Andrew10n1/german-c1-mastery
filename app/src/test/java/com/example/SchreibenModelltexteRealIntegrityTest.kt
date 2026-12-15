@@ -1,6 +1,8 @@
 package com.example
 
+import com.example.data.curriculum.SchreibenModelltexteReal
 import com.example.data.curriculum.SchreibenModelltexteRealLoader
+import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -42,9 +44,23 @@ class SchreibenModelltexteRealIntegrityTest {
             assertTrue("${t.id} attribution names the author", t.attributionDe.contains(t.authorDe.substringBefore(",")))
             assertTrue("${t.id} source", t.sourceUrl.startsWith("https://"))
             assertTrue("${t.id} date order", t.retrievedOn >= t.publishedOn)
-            if (t.licenseName == "Alle Rechte vorbehalten") {
-                assertTrue("${t.id} must record the public-version consequence", t.licenseNoteDe.contains("öffentlich"))
-            }
+            assertTrue("${t.id}: publishing the text must be allowed",
+                t.licenseName in setOf("Gemeinfrei", "Amtliches Werk (§ 5 Abs. 1 UrhG)"))
+        }
+    }
+
+    @Test fun everyWritingGenreStillHasAnAuthenticModel() {
+        assertEquals(SchreibenModelltexteReal.GENRES, bank.texts.map { it.genre }.toSet())
+    }
+
+    @Test fun restrictedTextCannotReturnToPublicBundle() {
+        val root = JSONObject(File(assets, SchreibenModelltexteRealLoader.FILE).readText())
+        val row = root.getJSONArray("texts").getJSONObject(0)
+        listOf("Alle Rechte vorbehalten", "Nachdruck mit Quellenangabe gestattet (nicht kommerziell)").forEach { rights ->
+            row.put("licenseName", rights)
+            val result = SchreibenModelltexteRealLoader.parse(root.put("texts", JSONArray().put(row)))
+            assertTrue(result.texts.isEmpty())
+            assertEquals(1, result.skipped.size)
         }
     }
 
