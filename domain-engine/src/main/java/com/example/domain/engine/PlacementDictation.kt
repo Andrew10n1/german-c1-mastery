@@ -27,7 +27,8 @@ object PlacementDictation {
             .split(' ')
             .filter { it.isNotEmpty() }
 
-    private fun sameWord(a: String, b: String): Boolean {
+    /** Same normalised word, with one wrong/missing/extra letter forgiven in words of five or more letters. */
+    internal fun sameWord(a: String, b: String): Boolean {
         if (a == b) return true
         if (a.length < 5 || b.length < 5) return false
         return editDistanceAtMostOne(a, b)
@@ -52,16 +53,26 @@ object PlacementDictation {
         return edits <= 1
     }
 
+    /**
+     * How many of the (already normalised) reference words occur in the response, in order (longest common
+     * subsequence with [sameWord] matching). Shared with [PlacementProduction], which also needs the raw count
+     * for its precision guard.
+     */
+    internal fun matchCount(ref: List<String>, got: List<String>): Int {
+        if (ref.isEmpty() || got.isEmpty()) return 0
+        val dp = Array(ref.size + 1) { IntArray(got.size + 1) }
+        for (i in 1..ref.size) for (j in 1..got.size) {
+            dp[i][j] = if (sameWord(ref[i - 1], got[j - 1])) dp[i - 1][j - 1] + 1 else maxOf(dp[i - 1][j], dp[i][j - 1])
+        }
+        return dp[ref.size][got.size]
+    }
+
     /** Share of the reference words found in the typed text, in order (longest common subsequence). 0.0 for empty input. */
     fun wordShare(reference: String, typed: String): Double {
         val ref = words(reference)
         val got = words(typed)
         if (ref.isEmpty() || got.isEmpty()) return 0.0
-        val dp = Array(ref.size + 1) { IntArray(got.size + 1) }
-        for (i in 1..ref.size) for (j in 1..got.size) {
-            dp[i][j] = if (sameWord(ref[i - 1], got[j - 1])) dp[i - 1][j - 1] + 1 else maxOf(dp[i - 1][j], dp[i][j - 1])
-        }
-        return dp[ref.size][got.size].toDouble() / ref.size
+        return matchCount(ref, got).toDouble() / ref.size
     }
 
     /** The adaptive-state answer for a typed sentence: [RIGHT] when it reaches [PASS_SHARE], else [WRONG]. */

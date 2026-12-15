@@ -114,3 +114,78 @@ No Android SDK here. The pure logic (`PlacementCat`, `PlacementEngine`, `Placeme
 `PlacementCatTest`, `PlacementEngineTest`, `PlacementOptionShuffleTest` and
 `PlacementAssessmentBankIntegrityTest` pass there. The Compose screen, view model, Robolectric tests and the
 shot test are unverified until CI. rc_walk.py does not touch placement.
+
+# Scored Schreiben and Sprechen, 15 Dec 2026 (branch lane/scored-placement)
+
+The 10 Dec four-skill note left Schreiben and Sprechen "nicht bewertet". This change scores them.
+
+## What was built
+
+- `PlacementSkill` gains SCHREIBEN and SPRECHEN. The CAT schedules them like Lesen/Hören: a per-skill
+  minimum (`Config.minPerProductionSkill`, default 2; the Check-in config uses 1 so its 16-item budget
+  still fits: 8 pillar + 2 Lesen + 2 Hören + 1 + 1), a skill slot every third answer while a skill is
+  short, and the stop rule holds until each skill has its minimum or the bank cannot deliver more. A
+  skill with no reachable items never blocks stopping and is reported as not measured.
+- New items are guided PRODUCTION, scored deterministically by `PlacementProduction` (same pattern as
+  the dictation scorer): the response must reach 0.75 of an acceptable answer's words in order (LCS,
+  forgiving of case, punctuation, ß/ss, one letter in long words), at least half of the response's own
+  words must belong to the match (keyword-stuffing guard), and every required target form (e.g. the
+  nominalised word) must appear. The CAT sees one right/wrong answer with c = 0.03. No AI judgement,
+  no key, works offline.
+- Schreiben bank (`c1_placement_schreiben_proto.json`, 9 items): Umformung tasks: Nominalisierung,
+  Konjunktiv I, Konjunktiv II (echte Form), Passiv and Passiversatz, Konnektoren (obwohl,
+  verallgemeinerndes wer), register shift. Sprechen bank (`c1_placement_sprechen_proto.json`, 9 items):
+  6 read-aloud sentences plus 3 short guided answers. PROVENANCE (15 Dec 2026, integrator requirement):
+  no bundled third-party text — source-authentic wording is not needed for guided-production scoring,
+  so every sentence, task and acceptable answer is ORIGINAL, written for this bank and quality-checked;
+  licence labels are not permission to copy. Items are labelled "modellgeschätzt", which now covers the
+  sentences too. Built by `scripts/build_placement_production_banks.py`.
+- Mid-run microphone refusal cannot strand the placement: the Sprechen question offers "Ohne
+  Sprechen-Bewertung fortfahren", which drops every UNANSWERED Sprechen item from the run (answers
+  already given stay and count), the CAT finishes the other skills, and the result reports Sprechen as
+  not measured. The same exclusion is passed to submitPlacement so the submitted result matches the
+  run. The skip persists with the placement draft (view model) and in rememberSaveable, so both resume
+  paths (Später and back; process death) keep it.
+- Honest unavailability: Sprechen is gated everywhere (bank load in MainViewModel, question flow,
+  recogniser) by ONE strict check, `isOnDeviceGermanRecognitionAvailable` (API 31+, on-device
+  recognition only). The shared `GermanSpeechRecognizerController` uses the REGULAR service
+  (`createSpeechRecognizer`), which can process audio off-device, so the placement gets its own
+  `PlacementSpeakingRecognizer` (audio-app): `createOnDeviceSpeechRecognizer` plus
+  EXTRA_PREFER_OFFLINE. Without strict on-device recognition Sprechen is honestly not measured, with
+  NO fallback to the regular service; the "Aufnahme verlässt das Gerät nicht" promise is therefore
+  true. The "Nicht bewertet" line is data-driven from `cat.skills`. A missing/corrupt bank file drops
+  only its skill.
+- UI: PlacementScreen asks Schreiben with a text field (same pattern as the dictation) and Sprechen
+  with the existing on-device `GermanSpeechRecognizerController` (consent + mic permission as in the
+  shadowing screens, recording never leaves the device). Feedback shows the scored evidence
+  (share of the target answer, target form present).
+
+## Difficulty priors
+
+Schreiben/Sprechen ANTWORT: b from the task tier on the practice anchors (-1.15/-0.25/0.60/1.40),
+a = 0.9, c = 0.03. VORLESEN: the Hören length heuristic without its tempo term,
+b = -0.7 + 0.2 x (words - 9), clamped to [-1.0, 0.8], a = 0.8. All uncalibrated priors; the response
+log records every answer for later fitting, as before.
+
+## Verification (this lane)
+
+kotlinc 2.4.21, JVM harness against the real shipped assets and the real parsers (the practice
+engine's IRT functions stubbed with their exact bodies, as for the 8 Dec verification). 445 checks,
+0 failures, plus the real JVM unit suites (PlacementProductionTest 17 tests, PlacementFourSkillTest
+17 tests, both OK): banks load with provenance and unique ids; every acceptable answer passes its own scoring
+key; the scorer accepts variants/case/ß-ss/one-letter slips and rejects empty, partial, scrambled,
+keyword-stuffed and target-form-dodging answers; simulated learners at theta -1.5..1.5 (32 runs):
+every run 16..28 items, no repeats, all five skills measured >= 2, resume replays the exact next
+item, per-skill estimates recover ability (theta(-1.5) ~ -1.5 vs theta(1.5) ~ 1.1..1.2 per skill),
+overall bias -0.24, RMSE 0.43; Check-in fits production into 12..16; a three-skill bank and a
+no-recogniser bank run to completion with Schreiben/Sprechen honestly at answered = 0.
+Compose/CI and the emulator walk remain with the integrator lane (no Android SDK here).
+
+## What is not established
+
+Production scoring is right/wrong against written acceptable answers: it measures controlled
+production of the target structure, not free writing or free speaking, and the bands stay an
+estimate on the practice scale. ASR errors on read-aloud pass/fail are uncalibrated (0.75 share is a
+prior). A mic-permission denial mid-run leaves the Sprechen question unanswerable until granted;
+"Später" always exits. AI-rubric scoring of free writing (user's own Gemini key) is a possible later
+extension, deliberately not this candidate.

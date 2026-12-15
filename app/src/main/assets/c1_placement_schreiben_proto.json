@@ -1,0 +1,166 @@
+{
+ "items": [
+  {
+   "acceptableAnswersDe": [
+    "Die Stadt muss alles zum Erhalt des alten Marktplatzes versuchen.",
+    "Die Stadt muss alles versuchen, zum Erhalt des alten Marktplatzes."
+   ],
+   "difficultyTier": 3,
+   "explanationDe": "Nominalisierung: „erhalten“ wird zum Nomen „der Erhalt“; aus dem Infinitivsatz wird eine Präpositionalgruppe („zum Erhalt des alten Marktplatzes“).",
+   "format": "UMFORMUNG",
+   "id": "schr_nom_01",
+   "instructionDe": "Schreiben Sie den ganzen Satz. Auf Rechtschreibung kommt es nicht an, nur auf die Wörter.",
+   "promptDe": "Formen Sie den Satz um: ersetzen Sie den Infinitivsatz „um den alten Marktplatz zu erhalten“ durch eine Nominalisierung (erhalten → der Erhalt).",
+   "provenanceNote": "Originalsatz, fuer diese Bank geschrieben und geprueft (kein Quelltext).",
+   "requiredWordsDe": [
+    "Erhalt"
+   ],
+   "skill": "SCHREIBEN",
+   "sourceSentenceDe": "Die Stadt muss alles versuchen, um den alten Marktplatz zu erhalten."
+  },
+  {
+   "acceptableAnswersDe": [
+    "Das Konzentrieren auf die Arbeit bereitete große Schwierigkeiten.",
+    "Sich auf die Arbeit zu konzentrieren bereitete große Schwierigkeiten.",
+    "Die Konzentration auf die Arbeit bereitete große Schwierigkeiten."
+   ],
+   "difficultyTier": 3,
+   "explanationDe": "Nominalisierung: aus „sich konzentrieren“ wird „das Konzentrieren“ oder „die Konzentration“; die es-Konstruktion wird zur Nominalphrase mit Verbfügung („bereitete große Schwierigkeiten“).",
+   "format": "UMFORMUNG",
+   "id": "schr_nom_02",
+   "instructionDe": "Schreiben Sie den ganzen Satz. Auf Rechtschreibung kommt es nicht an, nur auf die Wörter.",
+   "promptDe": "Ersetzen Sie die Konstruktion „Es war sehr schwer, sich auf die Arbeit zu konzentrieren“ durch eine Nominalisierung mit „Schwierigkeiten“ (zum Beispiel „Das Konzentrieren …“).",
+   "provenanceNote": "Originalsatz, fuer diese Bank geschrieben und geprueft (kein Quelltext).",
+   "requiredWordsDe": [
+    "Schwierigkeiten"
+   ],
+   "skill": "SCHREIBEN",
+   "sourceSentenceDe": "Es war sehr schwer, sich auf die Arbeit zu konzentrieren."
+  },
+  {
+   "acceptableAnswersDe": [
+    "Der Personalchef behauptet, es sei unmöglich, alle Bewerber persönlich zu prüfen.",
+    "Der Personalchef behauptet, dass es unmöglich sei, alle Bewerber persönlich zu prüfen."
+   ],
+   "difficultyTier": 4,
+   "explanationDe": "Indirekte Rede steht im Konjunktiv I: „ist“ wird zu „sei“.",
+   "format": "UMFORMUNG",
+   "id": "schr_kon1_01",
+   "instructionDe": "Schreiben Sie den ganzen Satz. Auf Rechtschreibung kommt es nicht an, nur auf die Wörter.",
+   "promptDe": "Berichten Sie die Aussage in indirekter Rede (Konjunktiv I). Beginnen Sie mit „Der Personalchef behauptet, …“. Aussage: „Es ist unmöglich, alle Bewerber persönlich zu prüfen.“",
+   "provenanceNote": "Originalsatz, fuer diese Bank geschrieben und geprueft (kein Quelltext).",
+   "requiredWordsDe": [
+    "sei"
+   ],
+   "skill": "SCHREIBEN",
+   "sourceSentenceDe": "Es ist unmöglich, alle Bewerber persönlich zu prüfen."
+  },
+  {
+   "acceptableAnswersDe": [
+    "Ich wünschte, der Urlaub endete nie.",
+    "Ich wünschte, der Urlaub endete niemals."
+   ],
+   "difficultyTier": 3,
+   "explanationDe": "Bei regelmäßigen Verben ersetzt der echte Konjunktiv II die würde-Form: „würde enden“ → „endete“.",
+   "format": "UMFORMUNG",
+   "id": "schr_kon2_01",
+   "instructionDe": "Schreiben Sie den ganzen Satz. Auf Rechtschreibung kommt es nicht an, nur auf die Wörter.",
+   "promptDe": "Ersetzen Sie die Form mit „würde“ durch den echten Konjunktiv II: „Ich wünschte, der Urlaub … nie.“",
+   "provenanceNote": "Originalsatz, fuer diese Bank geschrieben und geprueft (kein Quelltext).",
+   "requiredWordsDe": [
+    "endete"
+   ],
+   "skill": "SCHREIBEN",
+   "sourceSentenceDe": "Ich wünschte, der Urlaub würde nie enden."
+  },
+  {
+   "acceptableAnswersDe": [
+    "Die Tatsache, dass der Plan gescheitert ist, lässt sich nicht bestreiten."
+   ],
+   "difficultyTier": 3,
+   "explanationDe": "Passiversatz: „kann nicht bestritten werden“ → „lässt sich nicht bestreiten“.",
+   "format": "UMFORMUNG",
+   "id": "schr_pass_01",
+   "instructionDe": "Schreiben Sie den ganzen Satz. Auf Rechtschreibung kommt es nicht an, nur auf die Wörter.",
+   "promptDe": "Ersetzen Sie das Passiv „kann nicht bestritten werden“ durch die Passiversatzform mit „sich lassen“.",
+   "provenanceNote": "Originalsatz, fuer diese Bank geschrieben und geprueft (kein Quelltext).",
+   "requiredWordsDe": [
+    "lässt"
+   ],
+   "skill": "SCHREIBEN",
+   "sourceSentenceDe": "Die Tatsache, dass der Plan gescheitert ist, kann nicht bestritten werden."
+  },
+  {
+   "acceptableAnswersDe": [
+    "Jedem Bewerber sollten die gleichen Chancen geboten werden.",
+    "Die gleichen Chancen sollten jedem Bewerber geboten werden."
+   ],
+   "difficultyTier": 4,
+   "explanationDe": "Passiv: der Akkusativ (die gleichen Chancen) wird zum Nominativ, die Person (jeder Bewerber) rückt in den Dativ: „Jedem Bewerber sollten die gleichen Chancen geboten werden.“",
+   "format": "UMFORMUNG",
+   "id": "schr_pass_02",
+   "instructionDe": "Schreiben Sie den ganzen Satz. Auf Rechtschreibung kommt es nicht an, nur auf die Wörter.",
+   "promptDe": "Formen Sie den Satz ins Passiv um: aus „erhalten“ wird „geboten werden“.",
+   "provenanceNote": "Originalsatz, fuer diese Bank geschrieben und geprueft (kein Quelltext).",
+   "requiredWordsDe": [
+    "geboten"
+   ],
+   "skill": "SCHREIBEN",
+   "sourceSentenceDe": "Jeder Bewerber sollte die gleichen Chancen erhalten."
+  },
+  {
+   "acceptableAnswersDe": [
+    "Obwohl ich ihn dringend darum bat, weigerte sich der Vermieter, die Heizung zu reparieren.",
+    "Der Vermieter weigerte sich, die Heizung zu reparieren, obwohl ich ihn dringend darum bat."
+   ],
+   "difficultyTier": 2,
+   "explanationDe": "Aus der Präposition „trotz“ wird der Konzessivsatz mit „obwohl“; das Subjekt („meine Bitte“ → „ich bat“) muss mitgedacht werden.",
+   "format": "UMFORMUNG",
+   "id": "schr_konn_01",
+   "instructionDe": "Schreiben Sie den ganzen Satz. Auf Rechtschreibung kommt es nicht an, nur auf die Wörter.",
+   "promptDe": "Ersetzen Sie „Trotz meiner dringenden Bitte“ durch einen Nebensatz mit „obwohl“.",
+   "provenanceNote": "Originalsatz, fuer diese Bank geschrieben und geprueft (kein Quelltext).",
+   "requiredWordsDe": [
+    "obwohl"
+   ],
+   "skill": "SCHREIBEN",
+   "sourceSentenceDe": "Trotz meiner dringenden Bitte weigerte sich der Vermieter, die Heizung zu reparieren."
+  },
+  {
+   "acceptableAnswersDe": [
+    "Wer etwas verändern will, fängt bei sich selbst an.",
+    "Wer etwas verändern will, fängt bei sich selber an."
+   ],
+   "difficultyTier": 3,
+   "explanationDe": "„Wenn du … willst, fange an“ wird verallgemeinernd: „Wer … will, fängt an“; das Verb zieht in die dritte Person („fängt“).",
+   "format": "UMFORMUNG",
+   "id": "schr_konn_02",
+   "instructionDe": "Schreiben Sie den ganzen Satz. Auf Rechtschreibung kommt es nicht an, nur auf die Wörter.",
+   "promptDe": "Ersetzen Sie den Konditionalsatz durch einen verallgemeinernden Relativsatz mit „wer“.",
+   "provenanceNote": "Originalsatz, fuer diese Bank geschrieben und geprueft (kein Quelltext).",
+   "requiredWordsDe": [
+    "wer"
+   ],
+   "skill": "SCHREIBEN",
+   "sourceSentenceDe": "Wenn du etwas verändern willst, fange bei dir selbst an."
+  },
+  {
+   "acceptableAnswersDe": [
+    "Das Geschäft verzeichnet seit Monaten nur noch Verluste.",
+    "Das Geschäft verzeichnet seit Monaten ausschließlich Verluste."
+   ],
+   "difficultyTier": 2,
+   "explanationDe": "Register: das umgangssprachliche „Verluste machen“ wird formell zu „Verluste verzeichnen“.",
+   "format": "PRODUKTION",
+   "id": "schr_reg_01",
+   "instructionDe": "Schreiben Sie den ganzen Satz. Auf Rechtschreibung kommt es nicht an, nur auf die Wörter.",
+   "promptDe": "Formulieren Sie den Satz formell: ersetzen Sie „macht … nur noch Verluste“ durch „verzeichnet … Verluste“.",
+   "provenanceNote": "Originalsatz, fuer diese Bank geschrieben und geprueft (kein Quelltext).",
+   "requiredWordsDe": [
+    "verzeichnet"
+   ],
+   "skill": "SCHREIBEN",
+   "sourceSentenceDe": "Das Geschäft macht seit Monaten nur noch Verluste."
+  }
+ ]
+}
