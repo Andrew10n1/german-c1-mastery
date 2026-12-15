@@ -319,7 +319,10 @@ internal fun HeuteGoalRing(
     minutesToday: Int,
     goalMinutes: Int,
     modifier: Modifier = Modifier,
-    ringSize: Dp = 76.dp
+    ringSize: Dp = 76.dp,
+    // 16 Dec 2026 (lane D): callers can restyle the pending arc; default keeps the
+    // existing violet accent for other screens.
+    pendingColor: Color = PaletteB.AccentVioletLight
 ) {
     val reached = heuteGoalReached(minutesToday, goalMinutes)
     val target = heuteGoalFraction(minutesToday, goalMinutes)
@@ -327,7 +330,7 @@ internal fun HeuteGoalRing(
     LaunchedEffect(target) {
         progress.animateTo(target, tween(durationMillis = 520, delayMillis = 100, easing = FastOutSlowInEasing))
     }
-    val color = if (reached) PaletteB.AchievementGold else PaletteB.AccentVioletLight
+    val color = if (reached) PaletteB.AchievementGold else pendingColor
     val ivory = PaletteB.TextPrimary
     Box(
         modifier = modifier
@@ -521,14 +524,21 @@ internal fun HeuteDurationSheet(
  * primary button, with what is being resumed ([subtitle]); starting over is a quiet text action beside it.
  */
 @Composable
-internal fun HeuteResumeRow(onResume: () -> Unit, modifier: Modifier = Modifier, subtitle: String? = null) {
+internal fun HeuteResumeRow(
+    onResume: () -> Unit,
+    modifier: Modifier = Modifier,
+    subtitle: String? = null,
+    // 16 Dec 2026 (lane D): the resume action takes the day's skill colour (full dark
+    // UI, skill accents) instead of the violet accent fill.
+    color: Color = com.example.ui.ds.SonareColor.Accent
+) {
     val shape = RoundedCornerShape(12.dp)
     Row(
         modifier = modifier
             .fillMaxWidth()
             .editorialPress(onClick = onResume, onClickLabel = "Sitzung fortsetzen")
             .clip(shape)
-            .background(com.example.ui.ds.SonareColor.Accent)
+            .background(color)
             .heightIn(min = 60.dp)
             .padding(horizontal = 16.dp, vertical = 10.dp)
             .testTag("resume_session_btn"),
@@ -537,7 +547,7 @@ internal fun HeuteResumeRow(onResume: () -> Unit, modifier: Modifier = Modifier,
         Icon(
             imageVector = Icons.Rounded.PlayArrow,
             contentDescription = null,
-            tint = com.example.ui.ds.SonareColor.OnAccent,
+            tint = DaylightColors.Ink,
             modifier = Modifier.size(26.dp)
         )
         Spacer(Modifier.width(12.dp))
@@ -545,14 +555,14 @@ internal fun HeuteResumeRow(onResume: () -> Unit, modifier: Modifier = Modifier,
             Text(
                 text = "Sitzung fortsetzen",
                 style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 16.sp, lineHeight = 22.sp, fontWeight = FontWeight.SemiBold),
-                color = com.example.ui.ds.SonareColor.OnAccent,
+                color = DaylightColors.Ink,
                 maxLines = 1
             )
             if (subtitle != null) {
                 Text(
                     text = subtitle,
                     style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal),
-                    color = com.example.ui.ds.SonareColor.OnAccent.copy(alpha = 0.78f),
+                    color = DaylightColors.Ink.copy(alpha = 0.78f),
                     maxLines = 1,
                     overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                 )
