@@ -16,7 +16,9 @@ data class GrammarRoundExercise(
     val answer: String,
     val sourceLabel: String,
     val sourceUrl: String,
-    val licence: String
+    val licence: String,
+    val author: String = "",
+    val licenceUrl: String? = null,
 ) {
     /** The original sentence, shown after answering. */
     val solutionSentence: String get() = gapSentence.replace("____", answer)
@@ -64,7 +66,9 @@ object GrammarRoundBuilder {
                     answer = item.answer,
                     sourceLabel = listOfNotNull(item.source, item.sourceTitle).joinToString(": "),
                     sourceUrl = item.sourceUrl,
-                    licence = item.licence
+                    licence = item.licence,
+                    author = item.author,
+                    licenceUrl = item.licenceUrl,
                 )
             }
     }

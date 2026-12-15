@@ -1,0 +1,242 @@
+[
+  {
+    "id": "amt-513069f225",
+    "pillar": "NOMINALISIERUNG",
+    "topic": "grossschreibung",
+    "type": "cloze_mc",
+    "prompt": "Welche Schreibung passt?",
+    "sentence_gap": "Jeder hat das Recht auf die freie Entfaltung seiner ____, soweit er nicht die Rechte anderer verletzt und nicht gegen die verfassungsmäßige Ordnung oder das Sittengesetz verstößt.",
+    "answer": "Persönlichkeit",
+    "options": [
+      "persönlichkeit",
+      "Persönlichkeit"
+    ],
+    "source": "Gesetze im Internet",
+    "source_url": "https://www.gesetze-im-internet.de/gg/art_2.html",
+    "author": "Bundesrepublik Deutschland",
+    "licence": "Amtlicher Text, § 5 Abs. 1 UrhG. Nur die Lücke wurde gesetzt.",
+    "licence_url": "https://www.gesetze-im-internet.de/urhg/__5.html",
+    "source_title": "GG Art. 2 Abs. 1",
+    "processing": "Amtlicher Originalsatz; nur die markierte Stelle wurde ausgeblendet."
+  },
+  {
+    "id": "amt-ffeebb886a",
+    "pillar": "NOMINALISIERUNG",
+    "topic": "grossschreibung",
+    "type": "cloze_mc",
+    "prompt": "Welche Schreibung passt?",
+    "sentence_gap": "Die Freiheit der ____ ist unverletzlich.",
+    "answer": "Person",
+    "options": [
+      "person",
+      "Person"
+    ],
+    "source": "Gesetze im Internet",
+    "source_url": "https://www.gesetze-im-internet.de/gg/art_2.html",
+    "author": "Bundesrepublik Deutschland",
+    "licence": "Amtlicher Text, § 5 Abs. 1 UrhG. Nur die Lücke wurde gesetzt.",
+    "licence_url": "https://www.gesetze-im-internet.de/urhg/__5.html",
+    "source_title": "GG Art. 2 Abs. 2",
+    "processing": "Amtlicher Originalsatz; nur die markierte Stelle wurde ausgeblendet."
+  },
+  {
+    "id": "amt-da4f5c2e63",
+    "pillar": "NOMINALISIERUNG",
+    "topic": "grossschreibung",
+    "type": "cloze_mc",
+    "prompt": "Welche Schreibung passt?",
+    "sentence_gap": "Die Pressefreiheit und die Freiheit der ____ durch Rundfunk und Film werden gewährleistet.",
+    "answer": "Berichterstattung",
+    "options": [
+      "berichterstattung",
+      "Berichterstattung"
+    ],
+    "source": "Gesetze im Internet",
+    "source_url": "https://www.gesetze-im-internet.de/gg/art_5.html",
+    "author": "Bundesrepublik Deutschland",
+    "licence": "Amtlicher Text, § 5 Abs. 1 UrhG. Nur die Lücke wurde gesetzt.",
+    "licence_url": "https://www.gesetze-im-internet.de/urhg/__5.html",
+    "source_title": "GG Art. 5 Abs. 1",
+    "processing": "Amtlicher Originalsatz; nur die markierte Stelle wurde ausgeblendet."
+  },
+  {
+    "id": "amt-54ee5ee26a",
+    "pillar": "NOMINALISIERUNG",
+    "topic": "grossschreibung",
+    "type": "cloze_mc",
+    "prompt": "Welche Schreibung passt?",
+    "sentence_gap": "Eine ____ findet nicht statt.",
+    "answer": "Zensur",
+    "options": [
+      "zensur",
+      "Zensur"
+    ],
+    "source": "Gesetze im Internet",
+    "source_url": "https://www.gesetze-im-internet.de/gg/art_5.html",
+    "author": "Bundesrepublik Deutschland",
+    "licence": "Amtlicher Text, § 5 Abs. 1 UrhG. Nur die Lücke wurde gesetzt.",
+    "licence_url": "https://www.gesetze-im-internet.de/urhg/__5.html",
+    "source_title": "GG Art. 5 Abs. 1",
+    "processing": "Amtlicher Originalsatz; nur die markierte Stelle wurde ausgeblendet."
+  },
+  {
+    "id": "amt-9b01dd6d67",
+    "pillar": "NOMINALISIERUNG",
+    "topic": "grossschreibung",
+    "type": "cloze_mc",
+    "prompt": "Welche Schreibung passt?",
+    "sentence_gap": "Die Freiheit der Lehre entbindet nicht von der ____ zur Verfassung.",
+    "answer": "Treue",
+    "options": [
+      "treue",
+      "Treue"
+    ],
+    "source": "Gesetze im Internet",
+    "source_url": "https://www.gesetze-im-internet.de/gg/art_5.html",
+    "author": "Bundesrepublik Deutschland",
+    "licence": "Amtlicher Text, § 5 Abs. 1 UrhG. Nur die Lücke wurde gesetzt.",
+    "licence_url": "https://www.gesetze-im-internet.de/urhg/__5.html",
+    "source_title": "GG Art. 5 Abs. 3",
+    "processing": "Amtlicher Originalsatz; nur die markierte Stelle wurde ausgeblendet."
+  },
+  {
+    "id": "amt-bdbc432073",
+    "pillar": "NOMINALISIERUNG",
+    "topic": "grossschreibung",
+    "type": "cloze_mc",
+    "prompt": "Welche Schreibung passt?",
+    "sentence_gap": "Das Recht zur ____ von privaten Schulen wird gewährleistet.",
+    "answer": "Errichtung",
+    "options": [
+      "errichtung",
+      "Errichtung"
+    ],
+    "source": "Gesetze im Internet",
+    "source_url": "https://www.gesetze-im-internet.de/gg/art_7.html",
+    "author": "Bundesrepublik Deutschland",
+    "licence": "Amtlicher Text, § 5 Abs. 1 UrhG. Nur die Lücke wurde gesetzt.",
+    "licence_url": "https://www.gesetze-im-internet.de/urhg/__5.html",
+    "source_title": "GG Art. 7 Abs. 4",
+    "processing": "Amtlicher Originalsatz; nur die markierte Stelle wurde ausgeblendet."
+  },
+  {
+    "id": "amt-4d040c7e9a",
+    "pillar": "NOMINALISIERUNG",
+    "topic": "grossschreibung",
+    "type": "cloze_mc",
+    "prompt": "Welche Schreibung passt?",
+    "sentence_gap": "In keinem Falle darf ein Grundrecht in seinem ____ angetastet werden.",
+    "answer": "Wesensgehalt",
+    "options": [
+      "wesensgehalt",
+      "Wesensgehalt"
+    ],
+    "source": "Gesetze im Internet",
+    "source_url": "https://www.gesetze-im-internet.de/gg/art_19.html",
+    "author": "Bundesrepublik Deutschland",
+    "licence": "Amtlicher Text, § 5 Abs. 1 UrhG. Nur die Lücke wurde gesetzt.",
+    "licence_url": "https://www.gesetze-im-internet.de/urhg/__5.html",
+    "source_title": "GG Art. 19 Abs. 2",
+    "processing": "Amtlicher Originalsatz; nur die markierte Stelle wurde ausgeblendet."
+  },
+  {
+    "id": "amt-cb0290e051",
+    "pillar": "NOMINALISIERUNG",
+    "topic": "grossschreibung",
+    "type": "cloze_mc",
+    "prompt": "Welche Schreibung passt?",
+    "sentence_gap": "Die Teilnahme am Straßenverkehr erfordert ständige Vorsicht und gegenseitige ____.",
+    "answer": "Rücksicht",
+    "options": [
+      "rücksicht",
+      "Rücksicht"
+    ],
+    "source": "Gesetze im Internet",
+    "source_url": "https://www.gesetze-im-internet.de/stvo_2013/__1.html",
+    "author": "Bundesrepublik Deutschland",
+    "licence": "Amtlicher Text, § 5 Abs. 1 UrhG. Nur die Lücke wurde gesetzt.",
+    "licence_url": "https://www.gesetze-im-internet.de/urhg/__5.html",
+    "source_title": "StVO § 1 Abs. 1",
+    "processing": "Amtlicher Originalsatz; nur die markierte Stelle wurde ausgeblendet."
+  },
+  {
+    "id": "amt-e1b82ea599",
+    "pillar": "NOMINALISIERUNG",
+    "topic": "grossschreibung",
+    "type": "cloze_mc",
+    "prompt": "Welche Schreibung passt?",
+    "sentence_gap": "Das Ausscheren zum Überholen und das ____ sind rechtzeitig und deutlich anzukündigen; dabei sind die Fahrtrichtungsanzeiger zu benutzen.",
+    "answer": "Wiedereinordnen",
+    "options": [
+      "wiedereinordnen",
+      "Wiedereinordnen"
+    ],
+    "source": "Gesetze im Internet",
+    "source_url": "https://www.gesetze-im-internet.de/stvo_2013/__5.html",
+    "author": "Bundesrepublik Deutschland",
+    "licence": "Amtlicher Text, § 5 Abs. 1 UrhG. Nur die Lücke wurde gesetzt.",
+    "licence_url": "https://www.gesetze-im-internet.de/urhg/__5.html",
+    "source_title": "StVO § 5 Abs. 4a",
+    "processing": "Amtlicher Originalsatz; nur die markierte Stelle wurde ausgeblendet."
+  },
+  {
+    "id": "amt-2456c87cc2",
+    "pillar": "NOMINALISIERUNG",
+    "topic": "grossschreibung",
+    "type": "cloze_mc",
+    "prompt": "Welche Schreibung passt?",
+    "sentence_gap": "Außerhalb geschlossener Ortschaften darf das ____ durch kurze Schall- oder Leuchtzeichen angekündigt werden.",
+    "answer": "Überholen",
+    "options": [
+      "überholen",
+      "Überholen"
+    ],
+    "source": "Gesetze im Internet",
+    "source_url": "https://www.gesetze-im-internet.de/stvo_2013/__5.html",
+    "author": "Bundesrepublik Deutschland",
+    "licence": "Amtlicher Text, § 5 Abs. 1 UrhG. Nur die Lücke wurde gesetzt.",
+    "licence_url": "https://www.gesetze-im-internet.de/urhg/__5.html",
+    "source_title": "StVO § 5 Abs. 5",
+    "processing": "Amtlicher Originalsatz; nur die markierte Stelle wurde ausgeblendet."
+  },
+  {
+    "id": "amt-98ed9a780a",
+    "pillar": "NOMINALISIERUNG",
+    "topic": "grossschreibung",
+    "type": "cloze_mc",
+    "prompt": "Welche Schreibung passt?",
+    "sentence_gap": "Es ist platzsparend zu parken; das gilt in der Regel auch für das ____.",
+    "answer": "Halten",
+    "options": [
+      "halten",
+      "Halten"
+    ],
+    "source": "Gesetze im Internet",
+    "source_url": "https://www.gesetze-im-internet.de/stvo_2013/__12.html",
+    "author": "Bundesrepublik Deutschland",
+    "licence": "Amtlicher Text, § 5 Abs. 1 UrhG. Nur die Lücke wurde gesetzt.",
+    "licence_url": "https://www.gesetze-im-internet.de/urhg/__5.html",
+    "source_title": "StVO § 12 Abs. 6",
+    "processing": "Amtlicher Originalsatz; nur die markierte Stelle wurde ausgeblendet."
+  },
+  {
+    "id": "amt-9faab15244",
+    "pillar": "NOMINALISIERUNG",
+    "topic": "grossschreibung",
+    "type": "cloze_mc",
+    "prompt": "Welche Schreibung passt?",
+    "sentence_gap": "Haltende Fahrzeuge sind außerhalb geschlossener Ortschaften mit eigener ____ zu beleuchten.",
+    "answer": "Lichtquelle",
+    "options": [
+      "lichtquelle",
+      "Lichtquelle"
+    ],
+    "source": "Gesetze im Internet",
+    "source_url": "https://www.gesetze-im-internet.de/stvo_2013/__17.html",
+    "author": "Bundesrepublik Deutschland",
+    "licence": "Amtlicher Text, § 5 Abs. 1 UrhG. Nur die Lücke wurde gesetzt.",
+    "licence_url": "https://www.gesetze-im-internet.de/urhg/__5.html",
+    "source_title": "StVO § 17 Abs. 4",
+    "processing": "Amtlicher Originalsatz; nur die markierte Stelle wurde ausgeblendet."
+  }
+]

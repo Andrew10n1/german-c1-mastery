@@ -16,6 +16,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.example.data.curriculum.GrammarClozeItem
@@ -174,8 +175,9 @@ private fun GrammarOverview(data: GrammarFaelligData, start: (List<GrammarPatter
                 InsightRow(modifier = Modifier.testTag("grammar_pattern_row_${d.pattern.id}")) {
                     Text(d.pattern.nameDe, style = SonareType.title3, color = SonareColor.TextPrimary)
                     Text(d.pattern.hintDe, style = InsightBodyStyle, color = SonareColor.TextSecondary)
+                    if (d.pattern.hintIsModelDraft) InsightNote("Regelhinweis: modellverfasst")
                     if (d.isNew) {
-                        Text("Neu: kommt aus deinem Fehler-Journal.", style = InsightCaptionStyle.copy(fontWeight = FontWeight.SemiBold), color = SonareColor.AccentText)
+                        Text(if (d.pattern.hintIsModelDraft) "Neu: auf deiner Liste häufiger Fehler." else "Neu: kommt aus deinem Fehler-Journal.", style = InsightCaptionStyle.copy(fontWeight = FontWeight.SemiBold), color = SonareColor.AccentText)
                     } else {
                         val pct = ((d.retrievability ?: 0f) * 100).toInt()
                         InsightBarRow(label = "Erinnerung", value = "$pct %", fraction = pct / 100f, labelWidth = 84.dp)
@@ -200,7 +202,7 @@ private fun GrammarOverview(data: GrammarFaelligData, start: (List<GrammarPatter
         }
     }
     InsightNote(
-        "Die Sätze stammen aus echten Texten (Wikipedia, Wikinews, Tatoeba); Lücke und Antworten sind regelbasiert gebildet, ohne KI.",
+        "Die Sätze stammen aus echten Quellen, darunter amtliche Texte. Lücken und Antwortoptionen sind regelbasiert gebildet; die Quelle steht bei der Lösung.",
         modifier = Modifier.testTag("grammar_faellig_note")
     )
 }
@@ -275,7 +277,9 @@ private fun GrammarRoundRunner(
         }
         if (picked >= 0) {
             Text(e.solutionSentence, style = SonareType.readingSm, color = SonareColor.TextPrimary, modifier = Modifier.testTag("grammar_round_solution"))
-            Text("Quelle: ${e.sourceLabel}", style = InsightCaptionStyle, color = SonareColor.TextTertiary, modifier = Modifier.testTag("grammar_round_source"))
+            val uri = LocalUriHandler.current
+            GrammarExampleCredit(e.sourceLabel, e.author, e.licence, e.sourceUrl, e.licenceUrl,
+                tag = "grammar_round_source", onOpenUrl = { runCatching { uri.openUri(it) } })
             ExerciseFeedbackRow(itemId = e.id, band = null, contentColor = SonareColor.TextPrimary)
             AppButton(text = if (index + 1 < exercises.size) "Weiter" else "Ergebnis", onClick = { index++ }, tag = "grammar_round_next")
         }

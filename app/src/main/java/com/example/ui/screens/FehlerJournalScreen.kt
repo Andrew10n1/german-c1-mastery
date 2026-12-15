@@ -148,23 +148,22 @@ private fun JournalRuleCard(recordKey: String, rule: GrammarLibraryEntry) {
         tag = "journal_rule_toggle_$tagKey",
     )
     if (open) {
+        if (rule.pattern.hintIsModelDraft) InsightNote("Regelhinweis: modellverfasst")
         Text(
             text = rule.pattern.hintDe,
             style = InsightBodyStyle,
             color = SonareColor.TextPrimary,
             modifier = Modifier.testTag("journal_rule_text_$tagKey"),
         )
-        rule.examples.forEach { ex ->
+        val uri = androidx.compose.ui.platform.LocalUriHandler.current
+        rule.examples.forEachIndexed { index, ex ->
             Text(
                 text = "„${ex.sentence}“",
                 style = daylightSerif(19.sp),
                 color = SonareColor.TextPrimary,
             )
-            Text(
-                text = "Echter Satz · ${ex.sourceLabel}",
-                style = InsightCaptionStyle,
-                color = SonareColor.TextTertiary,
-            )
+            GrammarExampleCredit(ex.sourceLabel, ex.author, ex.licence, ex.sourceUrl, ex.licenceUrl,
+                tag = "journal_rule_credit_${tagKey}_$index", onOpenUrl = { runCatching { uri.openUri(it) } })
         }
     }
 }

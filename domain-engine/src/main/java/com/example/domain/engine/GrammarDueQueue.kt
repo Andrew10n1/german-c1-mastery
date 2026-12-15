@@ -108,13 +108,13 @@ object GrammarDueQueue {
 
     /**
      * Patterns the learner named as recurring weak spots (verb position after connectors, spoken register,
-     * noun-verb phrases). Only ids that already exist in [GrammarPatternCatalog]: adjective endings, capitalisation
-     * and writing word order have no catalogue pattern yet, so they are not listed and nothing is invented.
+     * noun-verb phrases, adjective endings and noun capitalisation). Writing word order still has no catalogue pattern.
+     * Availability is checked against the loaded exercise bank.
      */
     val SELF_REPORTED_SEEDS: Set<String> = setOf(
         "konnektor_konzessiv", "konnektor_kausal", "konnektor_temporal", "konnektor_konditional",
         "umgangssprache_wort", "umgangssprache_partikel", "umgangssprache_kontraktion",
-        "funktionsverbgefuege"
+        "funktionsverbgefuege", "adjektivendung", "grossschreibung"
     )
 
     /** Pattern ids named by active (not mastered) journal records. */

@@ -319,4 +319,36 @@ class PrimaryNavigationDeviceTest {
         compose.waitUntil(10_000) { !offline() }
     }
 
+    @Test fun officialGrammarExamplesAreReachableAndCreditedInRealPractice() {
+        await("nav_studio")
+        compose.onNodeWithTag("nav_studio").performClick().assertIsSelected()
+        compose.onNodeWithTag("studio_tool_fortschritt").performScrollTo().performClick()
+        await("fortschritt_back_btn")
+        compose.onNodeWithTag("fortschritt_tool_Grammatik-Bibliothek").performScrollTo().performClick()
+        await("grammar_library_screen")
+        for (topic in listOf("adjektivendungen", "grossschreibung")) {
+            val toggle = compose.onNodeWithTag("grammar_topic_toggle_$topic")
+            toggle.performScrollTo().performClick()
+            val credit = compose.onNodeWithTag("grammar_topic_credit_${topic}_0")
+                .performScrollTo().assertIsDisplayed()
+            if (topic == "grossschreibung") {
+                credit.assertTextContains("Amtlicher Text", substring = true)
+                compose.onNodeWithTag("grammar_topic_credit_${topic}_0_original").performScrollTo().assertIsDisplayed()
+                compose.onNodeWithTag("grammar_topic_credit_${topic}_0_licence").performScrollTo().assertIsDisplayed()
+                saveCapture("par4-library-$topic-credit", credit.performScrollTo().captureToImage().asAndroidBitmap())
+            }
+            toggle.performScrollTo().performClick()
+        }
+        back()
+        await("fortschritt_back_btn")
+        compose.onNodeWithTag("fortschritt_tool_Grammatik-faellig").performScrollTo().performClick()
+        await("grammar_faellig_count")
+        for (pattern in listOf("adjektivendung", "grossschreibung")) {
+            val due = "grammar_pattern_row_$pattern"
+            await(due)
+            compose.onNodeWithTag(due).performScrollTo().assertIsDisplayed()
+        }
+        // Each model-written hint is explicitly distinguished from the official original sentences.
+        assertEquals(2, compose.onAllNodesWithText("Regelhinweis: modellverfasst").fetchSemanticsNodes().size)
+    }
 }

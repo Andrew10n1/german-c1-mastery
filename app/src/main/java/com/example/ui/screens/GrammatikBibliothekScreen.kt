@@ -8,7 +8,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.unit.sp
 import com.example.data.curriculum.GrammarLibraryTopics
 import com.example.data.curriculum.GrammarTopicEntry
 import com.example.ui.ds.AppButton
@@ -72,9 +71,10 @@ private fun GrammarTopicRow(entry: GrammarTopicEntry, initiallyOpen: Boolean, di
                 modifier = Modifier.testTag("grammar_topic_text_${topic.id}"),
             )
             Text("modellgeschätzt", style = SonareType.kicker, color = SonareColor.TextTertiary)
-            entry.examples.forEach { ex ->
+            entry.examples.forEachIndexed { index, ex ->
                 Text("„${ex.sentence}“", style = daylightSerif(19.sp), color = SonareColor.TextPrimary)
-                InsightNote("${GrammarLibraryTopics.EXAMPLE_LABEL} · ${ex.sourceLabel}")
+                GrammarExampleCredit(ex.sourceLabel, ex.author, ex.licence, ex.sourceUrl, ex.licenceUrl,
+                    tag = "grammar_topic_credit_${topic.id}_$index", onOpenUrl = onOpenUrl)
             }
             topic.reference?.let { ref ->
                 AppButton(
@@ -87,4 +87,22 @@ private fun GrammarTopicRow(entry: GrammarTopicEntry, initiallyOpen: Boolean, di
             }
         }
     }
+}
+
+/** Credit remains visible beside a sourced sentence; source and license are separate optional links. */
+@Composable
+internal fun GrammarExampleCredit(
+    source: String, author: String, licence: String, sourceUrl: String, licenceUrl: String?,
+    tag: String, onOpenUrl: (String) -> Unit,
+) {
+    val attribution = listOf(source, author, licence).filter { it.isNotBlank() }.joinToString(" · ")
+    InsightNote("Quelle: $attribution", modifier = Modifier.testTag(tag))
+    if (sourceUrl.startsWith("https://")) AppButton(
+        "Originalquelle", { onOpenUrl(sourceUrl) }, style = AppButtonStyle.Tertiary,
+        fullWidth = false, tag = "${tag}_original",
+    )
+    if (licenceUrl != null && licenceUrl.startsWith("https://")) AppButton(
+        if (licence.contains("Amtlicher Text")) "Rechtsgrundlage" else "Lizenz", { onOpenUrl(licenceUrl) }, style = AppButtonStyle.Tertiary,
+        fullWidth = false, tag = "${tag}_licence",
+    )
 }

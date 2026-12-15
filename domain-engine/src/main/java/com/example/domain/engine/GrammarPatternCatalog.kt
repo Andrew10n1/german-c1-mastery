@@ -16,7 +16,8 @@ data class GrammarPattern(
     val answerWords: Set<String> = emptySet(),
     val topicTags: Set<String> = emptySet(),
     /** Journal categories whose entries can point at this pattern (see [GrammarPatternCatalog.forMistake]). */
-    val mistakeCategories: Set<MistakeCategory> = emptySet()
+    val mistakeCategories: Set<MistakeCategory> = emptySet(),
+    val hintIsModelDraft: Boolean = false,
 ) {
     /** Card id in the shared FSRS observation stream; the prefix keeps it apart from vocabulary and `pron_` ids. */
     val cardId: String get() = GrammarPatternCatalog.CARD_PREFIX + id
@@ -135,6 +136,21 @@ object GrammarPatternCatalog {
             nameDe = "Adjektiv als Adverb",
             hintDe = "Beim Verb bleibt das Adjektiv ohne Endung: Sie spricht deutlich, er arbeitet schnell.",
             topicTags = setOf("adverbial_endungslos")
+        ),
+        // The examples are official statutory sentences, not generated prose. Label the model-drafted rule text separately.
+        GrammarPattern(
+            id = "adjektivendung",
+            nameDe = "Adjektivendungen",
+            hintDe = "Ein Adjektiv vor einem Nomen wird meist gebeugt. Welche Endung passt, hängt von Kasus, Genus, Numerus und der Form des Artikels ab.",
+            topicTags = setOf("adjektivendung"),
+            hintIsModelDraft = true,
+        ),
+        GrammarPattern(
+            id = "grossschreibung",
+            nameDe = "Nomen großschreiben",
+            hintDe = "Nomen schreibt man groß. Das gilt auch für Wörter, die im Satz als Nomen gebraucht werden, etwa Überholen in „beim Überholen“ und Halten in „das Halten“.",
+            topicTags = setOf("grossschreibung"),
+            hintIsModelDraft = true,
         ),
         // 9 Dec 2026: colloquial patterns, real sentences from Wiktionary/Tatoeba. Names and hints are drafts: EDITORIAL REVIEW.
         GrammarPattern(
