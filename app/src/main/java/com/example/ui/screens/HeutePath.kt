@@ -134,16 +134,9 @@ internal fun HeutePathCard(
             if (path.allDone) "Heute geschafft" else "Als Nächstes: ${next?.label ?: "weiter"}",
             size = 26.sp, modifier = Modifier.testTag("heute_path_headline")
         )
-        // A rail, not a bar: one node per step, joined by a hairline; done = filled violet tick, now = open ring
-        // with a violet core, later = faint outline. Labels sit under their node.
-        HeutePathRail(
-            steps = path.steps,
-            modifier = Modifier
-                // One or two beats stay left-aligned at a quarter of the width each, not stretched across the card.
-                .fillMaxWidth(if (path.steps.size >= 4) 1f else path.steps.size / 4f)
-                .semantics { contentDescription = path.progressLine }
-                .testTag("heute_path_steps")
-        )
+        // Nocturne timeline (15 Dec 2026, owner mockup): the steps render as the photo-thumb
+        // timeline in TodayRoute above this card; the old dot rail is retired. The progress
+        // line keeps the semantics summary for the row set.
         Text(
             text = if (path.allDone) path.progressLine else "${path.progressLine} · ca. ${path.remainingMinutes} Min",
             style = MaterialTheme.typography.labelMedium,

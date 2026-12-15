@@ -280,6 +280,17 @@ fun CoachHomeScreen(
             )
         }
         // The one daily path (8 Dec 2026): what today is, how far along, the honest streak, the length choice.
+        TodayRoute(
+            queue = queue,
+            onStart = null,
+            startLabel = null,
+            emptyHeadline = directive.headline,
+            emptyBadgeText = directive.badgeText,
+            onExplore = { openSubScreen("explore") },
+            leadInHero = true,
+            completedBeatIds = completedBeatIds
+        )
+
         todayPath?.let { path ->
             HeutePathCard(
                 path = path,
@@ -299,17 +310,6 @@ fun CoachHomeScreen(
         }
         // The route: the lead now lives on the stage above, so this list is
         // the index of what comes after it.
-        TodayRoute(
-            queue = queue,
-            onStart = null,
-            startLabel = null,
-            emptyHeadline = directive.headline,
-            emptyBadgeText = directive.badgeText,
-            onExplore = { openSubScreen("explore") },
-            leadInHero = true,
-            completedBeatIds = completedBeatIds
-        )
-
         // "Heute im Detail" (7 Dec 2026, UX slice B2): the secondary blocks live in one calm section
         // below the fold instead of five competing blocks under the cover.
         var detailsExpanded by rememberSaveable { mutableStateOf(false) }

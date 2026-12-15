@@ -161,7 +161,9 @@ internal fun TodayRoute(
                 tag = "empty_explore_btn"
             )
         } else if (lead != null) {
-            val indexHeader = if (leadInHero) "DANACH" else "HEUTE · $routeMinutes MIN"
+            // Nocturne (15 Dec 2026): with the lead on the hero card this list is the mockup's
+            // day timeline under "DEIN WEG HEUTE", showing every step including the lead.
+            val indexHeader = if (leadInHero) "DEIN WEG HEUTE" else "HEUTE · $routeMinutes MIN"
             // A one-beat queue has nothing to index after the stage, so the
             // "DANACH" header would head an empty list.
             if (!leadInHero || shown.size > 1 || hidden > 0) {
@@ -207,17 +209,19 @@ internal fun TodayRoute(
             // Mockup day timeline: connected rail, node circles, circular photo thumbs, mono
             // eyebrows, serif titles. Done = checked node, next = ringed node, open = quiet.
             val nextOpenId = shown.firstOrNull { it.id !in completedBeatIds }?.id
+            val rows = if (leadInHero) shown else shown.drop(1)
+            val rowOffset = if (leadInHero) 0 else 1
             Column(modifier = Modifier.fillMaxWidth()) {
-                shown.drop(1).forEachIndexed { i, beat ->
+                rows.forEachIndexed { i, beat ->
                     RouteRow(
-                        index = i + 1,
+                        index = rowOffset + i,
                         beat = beat,
                         state = when {
                             beat.id in completedBeatIds -> RouteRowState.DONE
                             beat.id == nextOpenId -> RouteRowState.NEXT
                             else -> RouteRowState.OPEN
                         },
-                        last = i + 1 == shown.lastIndex
+                        last = rowOffset + i == shown.lastIndex
                     )
                 }
             }
