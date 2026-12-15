@@ -319,4 +319,20 @@ class PrimaryNavigationDeviceTest {
         compose.waitUntil(10_000) { !offline() }
     }
 
+    @Test fun taskFirstHeuteKeepsAllFourDockDestinationsAndReturns() {
+        await("heute_cover_headline")
+        compose.onNodeWithTag("nav_session").assertIsSelected()
+        val headline = compose.onNodeWithTag("heute_cover_headline").assertIsDisplayed()
+        saveCapture("isolated-heute-headline", headline.captureToImage().asAndroidBitmap())
+        capture("isolated-heute-root")
+        compose.onNodeWithTag("nav_explore").performClick().assertIsSelected()
+        await("explore_section_index")
+        compose.onNodeWithTag("nav_library").performClick().assertIsSelected()
+        await("library_filter_0")
+        compose.onNodeWithTag("nav_studio").performClick().assertIsSelected()
+        await("studio_tool_coach")
+        compose.onNodeWithTag("nav_session").performClick().assertIsSelected()
+        await("heute_cover_headline")
+        compose.onNodeWithTag("heute_action_profil").assertIsDisplayed()
+    }
 }
