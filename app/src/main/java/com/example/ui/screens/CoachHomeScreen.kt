@@ -221,7 +221,7 @@ fun CoachHomeScreen(
             progressBadge = progressBadge,
             sessionDoneSteps = todayPath?.doneCount ?: -1,
             sessionTotalSteps = queue.size,
-            sessionPlanMinutes = totalMinutes,
+            sessionPlanMinutes = totalMinutes ?: 0,
             skillsDoneToday = skillsDoneToday,
             streakLine = heuteStreakLine(streakStatus.days),
             minutesLine = heuteMinutesLine(controlState.minutesToday, controlState.dailyGoalMinutes),
