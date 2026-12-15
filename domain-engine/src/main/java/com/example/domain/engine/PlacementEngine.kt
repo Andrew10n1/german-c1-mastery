@@ -31,12 +31,17 @@ object PlacementEngine {
     /**
      * Which skill an item measures. Every skill is scored on the SAME theta scale (10 Dec 2026, four-skill placement):
      * GRAMMATIK items are the eight-pillar grammar and lexis bank, LESEN items are real-text gap tasks, HOEREN items are
-     * real-audio dictations. Schreiben and Sprechen are not measured by the placement.
+     * real-audio dictations. SCHREIBEN and SPRECHEN (15 Dec 2026) are guided-production items: a short typed or spoken
+     * production scored deterministically against acceptable answers ([PlacementProduction]), never model-judged. A skill
+     * whose bank is missing or whose input channel is unavailable (no microphone / no speech recogniser for SPRECHEN) is
+     * simply not measured and the result says so ("Nicht bewertet") — there is no fallback fake score.
      */
     enum class PlacementSkill(val labelDe: String) {
         GRAMMATIK("Grammatik und Wortschatz"),
         LESEN("Lesen"),
-        HOEREN("Hören")
+        HOEREN("Hören"),
+        SCHREIBEN("Schreiben"),
+        SPRECHEN("Sprechen")
     }
 
     /**
@@ -75,8 +80,25 @@ object PlacementEngine {
         val passageDe: String? = null,
         /** HOEREN: bundled audio asset path. An item with audio is a dictation: see [PlacementDictation]. */
         val audioAsset: String? = null,
-        /** HOEREN: the sentence that was spoken; shown after answering and used to score the typed answer. */
+        /**
+         * HOEREN: the sentence that was spoken; shown after answering and used to score the typed answer.
+         * SPRECHEN (format VORLESEN): the sentence to read aloud; the spoken answer (as recognised on-device) is scored
+         * against it. Shown after answering for HOEREN; shown up front for SPRECHEN.
+         */
         val referenceTextDe: String? = null,
+        /**
+         * SCHREIBEN and SPRECHEN (format ANTWORT): the acceptable answers, several surface variants of the same target
+         * production. The response is scored against the best-matching one ([PlacementProduction]); task and answers are
+         * written by us and the item is labelled "modellgeschätzt" (owner rule: tasks on real sources are labelled).
+         */
+        val acceptableAnswersDe: List<String> = emptyList(),
+        /**
+         * SCHREIBEN and SPRECHEN: target forms that must appear in the response (e.g. the nominalised word in a
+         * Nominalisierung task), so recalling unrelated fluent German cannot pass. Matched word by word with the same
+         * forgiveness as the dictation scorer. Every required word must occur in at least one acceptable answer (the
+         * bank parser enforces this).
+         */
+        val requiredWordsDe: List<String> = emptyList(),
         /**
          * Items sharing a testlet (several gaps of one reading text) are not independent. The CAT asks at most one item per
          * testlet so local dependence cannot overstate precision. Null = its own testlet.
@@ -84,6 +106,9 @@ object PlacementEngine {
         val testletId: String? = null
     ) {
         val isDictation: Boolean get() = audioAsset != null
+
+        /** SCHREIBEN/SPRECHEN: a guided-production item scored by [PlacementProduction], not by option tiles. */
+        val isProduction: Boolean get() = skill == PlacementSkill.SCHREIBEN || skill == PlacementSkill.SPRECHEN
     }
 
     /** The learner's answer to one placement item. */

@@ -12,14 +12,19 @@ object CheckIn {
     const val INTERVAL_DAYS = 28
     private const val DAY_MS = 86_400_000L
 
-    /** Shorter than the first placement (16-28 questions): at least one answer per pillar, fewer in total. */
+    /**
+     * Shorter than the first placement (16-28 questions): at least one answer per pillar, fewer in total.
+     * Schreiben/Sprechen contribute one production task each (15 Dec 2026): 8 pillar + 2 Lesen + 2 Hören + 1 + 1
+     * still fits the 16-item budget.
+     */
     fun config(seenItemIds: Set<String>): PlacementCat.Config = PlacementCat.Config(
         minItems = 12,
         maxItems = 16,
         minPerPillar = 1,
         seTarget = 0.45,
         avoidItemIds = seenItemIds,
-        minPerSkill = 2
+        minPerSkill = 2,
+        minPerProductionSkill = 1
     )
 
     /** Largest move of one pillar's mastery (0-100 scale) a single check-in may cause. */
