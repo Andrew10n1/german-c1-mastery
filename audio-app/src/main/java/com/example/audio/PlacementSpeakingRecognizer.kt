@@ -55,7 +55,10 @@ class PlacementSpeakingRecognizer(private val context: Context) {
     private var speechRecognizer: SpeechRecognizer? = null
 
     fun initialize() {
-        if (!isAvailable) {
+        // Version guard repeated at the call site so lint can verify it (NewApi):
+        // isAvailable already encodes it via isOnDeviceGermanRecognitionAvailable,
+        // whose SDK_INT >= S check lint cannot trace through the state property.
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || !isAvailable) {
             errorMessage = "Spracherkennung auf dem Gerät ist nicht verfügbar."
             return
         }
