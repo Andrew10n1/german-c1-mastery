@@ -88,6 +88,10 @@ internal fun HeuteCover(
     // Nocturne masthead badge (15 Dec 2026, owner mockup): "✦ 1 / 4 ERLEDIGT · 12 TAGE", real
     // measured values computed by the caller; null = no badge, never a placeholder.
     progressBadge: String? = null,
+    // Hero-card meta row (mockup top strip): real session position and plan minutes; -1/0 hides it.
+    sessionDoneSteps: Int = -1,
+    sessionTotalSteps: Int = 0,
+    sessionPlanMinutes: Int = 0,
     modifier: Modifier = Modifier
 ) {
     val ivory = DaylightColors.Ivory
@@ -164,7 +168,10 @@ internal fun HeuteCover(
                 .border(1.dp, com.example.ui.ds.SonareCinema.rimBrush(), cardShape)
         ) {
             DaylightPhoto(
-                imageRes = DaylightPlaces.hamburg,
+                // 15 Dec 2026 (owner: "not even close to the html preview"): the mockup hero is the
+                // Brandenburg Gate in bright daylight; the app already ships exactly that licensed
+                // asset, so the hero is Berlin now - not the dusk Hamburg shot he rejected twice.
+                imageRes = DaylightPlaces.berlin,
                 focusY = 0.50f,
                 wash = listOf(0f to PaletteB.BgTop, 1f to Color.Transparent),
                 // The city photograph is the hero again - bright and readable, like the mockup's
@@ -181,10 +188,53 @@ internal fun HeuteCover(
                 Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = DsSpace.sm, bottom = DsSpace.sm),
                 verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
             ) {
+                // Mockup meta strip: real session position + plan minutes + segmented progress.
+                // On a solid chip (design-audit rule: never bare mono type on a bright photo).
+                if (sessionDoneSteps >= 0 && sessionTotalSteps > 0) {
+                    Column(
+                        Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(PaletteB.BgBase.copy(alpha = 0.55f))
+                            .padding(horizontal = 10.dp, vertical = 8.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                "HEUTIGE SESSION",
+                                style = DaylightLabel.copy(fontFamily = com.example.ui.theme.JetBrainsMonoFamily, letterSpacing = 1.2.sp),
+                                color = ivory.copy(alpha = 0.85f),
+                                modifier = Modifier.weight(1f)
+                            )
+                            Text(
+                                "${sessionDoneSteps + 1} / $sessionTotalSteps" + (if (sessionPlanMinutes > 0) " · ≈ $sessionPlanMinutes MIN" else ""),
+                                style = DaylightLabel.copy(fontFamily = com.example.ui.theme.JetBrainsMonoFamily, letterSpacing = 1.2.sp),
+                                color = ivory.copy(alpha = 0.85f)
+                            )
+                        }
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                            repeat(sessionTotalSteps) { i ->
+                                Box(
+                                    Modifier
+                                        .weight(1f)
+                                        .height(3.dp)
+                                        .clip(RoundedCornerShape(2.dp))
+                                        .background(
+                                            when {
+                                                i < sessionDoneSteps -> com.example.ui.ds.Nocturne.LesenChampagne
+                                                i == sessionDoneSteps -> com.example.ui.ds.Nocturne.Iris
+                                                else -> Color.White.copy(alpha = 0.24f)
+                                            }
+                                        )
+                                )
+                            }
+                        }
+                    }
+                }
                 // The caption names the city in the photo, not the subject of the plan.
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
                     Box(Modifier.size(width = 16.dp, height = 2.dp).background(PaletteB.AccentVioletLight))
-                    Text("HAMBURG", style = DaylightLabel, color = ivory.copy(alpha = 0.78f))
+                    Text("BERLIN", style = DaylightLabel, color = ivory.copy(alpha = 0.78f))
                 }
                 // No separate chapter/step claim over the fallback discovery CTA.
                 if (startFreshLabel != null) {
