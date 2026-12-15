@@ -162,8 +162,10 @@ class PlacementFourSkillTest {
         val (state, _) = simulate(0.3, 4)
         val r = PlacementCat.result(bank, state)
         val skills = r.cat!!.skills
-        assertEquals(3, skills.size)
-        assertTrue(skills.all { it.answered > 0 })
+        // Five skills are reported since the scored placement (15 Dec 2026); this bank measures three of them.
+        assertEquals(PlacementSkill.entries.size, skills.size)
+        assertTrue(skills.filter { it.skill in setOf(PlacementSkill.GRAMMATIK, PlacementSkill.LESEN, PlacementSkill.HOEREN) }.all { it.answered > 0 })
+        assertTrue(skills.filter { it.skill == PlacementSkill.SCHREIBEN || it.skill == PlacementSkill.SPRECHEN }.all { it.answered == 0 })
         assertTrue(r.cat!!.realItems > 0)
     }
 

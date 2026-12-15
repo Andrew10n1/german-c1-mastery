@@ -1,0 +1,112 @@
+{
+ "items": [
+  {
+   "difficultyTier": 2,
+   "format": "VORLESEN",
+   "id": "spr_vor_01",
+   "instructionDe": "Sprechen Sie deutlich und in normalem Tempo. Die Erkennung läuft auf Ihrem Gerät, die Aufnahme verlässt es nicht.",
+   "provenanceNote": "Originalsatz, fuer diese Bank geschrieben und geprueft (kein Quelltext).",
+   "referenceTextDe": "Die Aussagekraft der Studie wird von mehreren Forschenden angezweifelt.",
+   "skill": "SPRECHEN"
+  },
+  {
+   "difficultyTier": 2,
+   "format": "VORLESEN",
+   "id": "spr_vor_02",
+   "instructionDe": "Sprechen Sie deutlich und in normalem Tempo. Die Erkennung läuft auf Ihrem Gerät, die Aufnahme verlässt es nicht.",
+   "provenanceNote": "Originalsatz, fuer diese Bank geschrieben und geprueft (kein Quelltext).",
+   "referenceTextDe": "Nachhaltiger Konsum beginnt oft mit kleinen Entscheidungen im Alltag.",
+   "skill": "SPRECHEN"
+  },
+  {
+   "difficultyTier": 2,
+   "format": "VORLESEN",
+   "id": "spr_vor_03",
+   "instructionDe": "Sprechen Sie deutlich und in normalem Tempo. Die Erkennung läuft auf Ihrem Gerät, die Aufnahme verlässt es nicht.",
+   "provenanceNote": "Originalsatz, fuer diese Bank geschrieben und geprueft (kein Quelltext).",
+   "referenceTextDe": "Die Verhandlungen zwischen den beiden Tarifparteien gestalteten sich überraschend schwierig.",
+   "skill": "SPRECHEN"
+  },
+  {
+   "difficultyTier": 2,
+   "format": "VORLESEN",
+   "id": "spr_vor_04",
+   "instructionDe": "Sprechen Sie deutlich und in normalem Tempo. Die Erkennung läuft auf Ihrem Gerät, die Aufnahme verlässt es nicht.",
+   "provenanceNote": "Originalsatz, fuer diese Bank geschrieben und geprueft (kein Quelltext).",
+   "referenceTextDe": "Seine Rede zeichnete sich durch bemerkenswerte Klarheit und Präzision aus.",
+   "skill": "SPRECHEN"
+  },
+  {
+   "difficultyTier": 2,
+   "format": "VORLESEN",
+   "id": "spr_vor_05",
+   "instructionDe": "Sprechen Sie deutlich und in normalem Tempo. Die Erkennung läuft auf Ihrem Gerät, die Aufnahme verlässt es nicht.",
+   "provenanceNote": "Originalsatz, fuer diese Bank geschrieben und geprueft (kein Quelltext).",
+   "referenceTextDe": "Der zuständige Ausschuss hat die vorgeschlagene Änderung einstimmig gebilligt.",
+   "skill": "SPRECHEN"
+  },
+  {
+   "difficultyTier": 2,
+   "format": "VORLESEN",
+   "id": "spr_vor_06",
+   "instructionDe": "Sprechen Sie deutlich und in normalem Tempo. Die Erkennung läuft auf Ihrem Gerät, die Aufnahme verlässt es nicht.",
+   "provenanceNote": "Originalsatz, fuer diese Bank geschrieben und geprueft (kein Quelltext).",
+   "referenceTextDe": "Voraussichtlich wird sich die Lage auf dem Arbeitsmarkt weiter entspannen.",
+   "skill": "SPRECHEN"
+  },
+  {
+   "acceptableAnswersDe": [
+    "Würde es Ihnen etwas ausmachen, das Fenster zu öffnen?",
+    "Würde es Ihnen etwas ausmachen, wenn Sie das Fenster öffnen würden?"
+   ],
+   "difficultyTier": 3,
+   "explanationDe": "Sehr höfliche Bitte mit der festen Wendung „Würde es Ihnen etwas ausmachen, …“.",
+   "format": "ANTWORT",
+   "id": "spr_ant_01",
+   "instructionDe": "Antworten Sie in einem ganzen Satz. Die Erkennung läuft auf Ihrem Gerät.",
+   "promptDe": "Bitten Sie laut höflich darum, das Fenster zu öffnen. Nutzen Sie „Würde es Ihnen etwas ausmachen, …“.",
+   "provenanceNote": "Originalsatz, fuer diese Bank geschrieben und geprueft (kein Quelltext).",
+   "requiredWordsDe": [
+    "ausmachen"
+   ],
+   "skill": "SPRECHEN",
+   "sourceSentenceDe": "Situation: Sie sitzen in einer Besprechung und es ist sehr warm im Raum."
+  },
+  {
+   "acceptableAnswersDe": [
+    "Schade, dass ich meinen Regenschirm nicht mitgenommen habe.",
+    "Schade, dass ich meinen Regenschirm zu Hause vergessen habe."
+   ],
+   "difficultyTier": 2,
+   "explanationDe": "Bedauern mit „Schade, dass …“ plus Perfekt: „… nicht mitgenommen habe“.",
+   "format": "ANTWORT",
+   "id": "spr_ant_02",
+   "instructionDe": "Antworten Sie in einem ganzen Satz. Die Erkennung läuft auf Ihrem Gerät.",
+   "promptDe": "Sagen Sie laut einen Satz des Bedauerns mit „Schade, dass …“.",
+   "provenanceNote": "Originalsatz, fuer diese Bank geschrieben und geprueft (kein Quelltext).",
+   "requiredWordsDe": [
+    "Schade"
+   ],
+   "skill": "SPRECHEN",
+   "sourceSentenceDe": "Situation: Es hat geregnet und Sie haben Ihren Regenschirm zu Hause vergessen."
+  },
+  {
+   "acceptableAnswersDe": [
+    "Er sagte, es sei merkwürdig, dass dieser Fehler nicht in der Dokumentation stehe.",
+    "Er sagte, dass dieser Fehler nicht in der Dokumentation stehe, das sei merkwürdig."
+   ],
+   "difficultyTier": 4,
+   "explanationDe": "Indirekte Rede im Konjunktiv I: „steht“ wird zu „stehe“.",
+   "format": "ANTWORT",
+   "id": "spr_ant_03",
+   "instructionDe": "Antworten Sie in einem ganzen Satz. Die Erkennung läuft auf Ihrem Gerät.",
+   "promptDe": "Berichten Sie laut in indirekter Rede (Konjunktiv I). Beginnen Sie mit „Er sagte, …“.",
+   "provenanceNote": "Originalsatz, fuer diese Bank geschrieben und geprueft (kein Quelltext).",
+   "requiredWordsDe": [
+    "stehe"
+   ],
+   "skill": "SPRECHEN",
+   "sourceSentenceDe": "Ein Kollege sagt: „Merkwürdig, dass dieser Fehler nicht in der Dokumentation steht.“"
+  }
+ ]
+}
