@@ -55,6 +55,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -268,8 +269,20 @@ fun StudioScreen(
                     verticalArrangement = Arrangement.spacedBy(28.dp)
                 ) {
                     StudioHeader(onOpenCoach = onOpenCoach, onOpenProfile = onOpenProfile)
+                    // Nocturne iteration 1 (15 Dec 2026, owner mockup): the four skill rooms render
+                    // as one 2x2 photo bento straight after the Üben tools, not as full-width rows
+                    // spread over three sections. Tags, labels and details are unchanged (rc_walk).
+                    val uebenIndex = groups.indexOfFirst { it.key == "ueben" }
+                    if (uebenIndex >= 0) {
+                        StudioGroupSection(group = groups[uebenIndex], startIndex = startIndex[uebenIndex], onTile = onTile)
+                        Spacer(Modifier.height(28.dp))
+                    }
+                    StudioSkillBento(groups = groups, startIndex = (startIndex.getOrNull(uebenIndex) ?: 1) + 6, onTile = onTile)
+                    Spacer(Modifier.height(28.dp))
                     groups.forEachIndexed { index, group ->
-                        StudioGroupSection(group = group, startIndex = startIndex[index], onTile = onTile)
+                        if (group.key != "ueben") {
+                            StudioGroupSection(group = group, startIndex = startIndex[index] + 6, onTile = onTile, showRooms = false)
+                        }
                     }
                 }
             }
@@ -324,8 +337,10 @@ private fun StudioHeaderButton(
 }
 
 @Composable
-private fun StudioGroupSection(group: StudioGroup, startIndex: Int, onTile: (String) -> Unit) {
-    val (rooms, tools) = group.tiles.partition { it.photo != null }
+private fun StudioGroupSection(group: StudioGroup, startIndex: Int, onTile: (String) -> Unit, showRooms: Boolean = true) {
+    val (allRooms, tools) = group.tiles.partition { it.photo != null }
+    val rooms = if (showRooms) allRooms else emptyList()
+    if (rooms.isEmpty() && tools.isEmpty()) return
     Column(modifier = Modifier.fillMaxWidth().testTag("studio_group_${group.key}")) {
         Column(modifier = Modifier.fillMaxWidth().sonareReveal(startIndex)) {
             SbeKicker(group.kicker)
@@ -422,6 +437,103 @@ private fun StudioSkillCard(spec: StudioTileSpec, onClick: () -> Unit, modifier:
                 StudioTileDetail(spec.detail, color = SbeColors.TextPrimary.copy(alpha = 0.82f))
             }
             Icon(Icons.Rounded.ChevronRight, contentDescription = null, tint = SbeColors.TextPrimary, modifier = Modifier.size(24.dp))
+        }
+    }
+}
+
+/**
+ * Nocturne iteration 1 (15 Dec 2026, owner mockup "Studio photo bento"): the four skill rooms as a
+ * 2x2 grid of photo cards. Each card carries a mono eyebrow in its Nocturne skill hue and the serif
+ * skill name; photos, tags, labels, details and click semantics are the existing StudioSkillCard
+ * contract. At narrow widths or large font scales the grid falls back to one column so nothing clips.
+ */
+@Composable
+private fun StudioSkillBento(groups: List<StudioGroup>, startIndex: Int, onTile: (String) -> Unit) {
+    val order = listOf("studio_start_speaking", "studio_start_listening", "studio_start_reading", "studio_start_writing")
+    val rooms = groups.flatMap { it.tiles }.filter { it.photo != null && it.tag in order }
+        .sortedBy { order.indexOf(it.tag) }
+    if (rooms.isEmpty()) return
+    val twoColumns = LocalConfiguration.current.screenWidthDp >= 360
+    Column(
+        modifier = Modifier.fillMaxWidth().testTag("studio_skill_bento").sonareReveal(startIndex),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        SbeKicker("Hören · Sprechen · Lesen · Schreiben")
+        Spacer(Modifier.height(2.dp))
+        if (twoColumns) {
+            rooms.chunked(2).forEachIndexed { row, pair ->
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
+                    pair.forEach { spec ->
+                        StudioBentoCard(spec = spec, onClick = { onTile(spec.tag) }, modifier = Modifier.weight(1f))
+                    }
+                    if (pair.size == 1) Spacer(Modifier.weight(1f))
+                }
+            }
+        } else {
+            rooms.forEach { spec ->
+                StudioBentoCard(spec = spec, onClick = { onTile(spec.tag) }, modifier = Modifier.fillMaxWidth())
+            }
+        }
+    }
+}
+
+@Composable
+private fun StudioBentoCard(spec: StudioTileSpec, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val shape = RoundedCornerShape(20.dp)
+    val fontScale = LocalDensity.current.fontScale.coerceAtLeast(1f)
+    val eyebrow = when (spec.tag) {
+        "studio_start_speaking" -> "RHETORIK · C1" to com.example.ui.ds.Nocturne.SprechenCoral
+        "studio_start_listening" -> "ORIGINALTON · C1" to com.example.ui.ds.Nocturne.HoerenTeal
+        "studio_start_reading" -> "ESSAYS · C1" to com.example.ui.ds.Nocturne.LesenChampagne
+        "studio_start_writing" -> "REGISTER · C1" to com.example.ui.ds.Nocturne.SchreibenOrchid
+        else -> null
+    }
+    Box(
+        modifier = modifier
+            .heightIn(min = 178.dp * fontScale)
+            .sbePress(onClick = onClick, onClickLabel = spec.onClickLabel)
+            .testTag(spec.tag)
+            .clip(shape)
+            .background(SbeColors.Surface1)
+            .border(1.dp, SonareCinema.rimBrush(), shape)
+    ) {
+        Image(
+            painter = painterResource(requireNotNull(spec.photo)),
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            alignment = BiasAlignment(0f, spec.photoFocusY * 2f - 1f),
+            modifier = Modifier.matchParentSize()
+        )
+        Box(
+            modifier = Modifier.matchParentSize().background(
+                Brush.verticalGradient(
+                    0f to SbeColors.Canvas.copy(alpha = 0.30f),
+                    0.45f to SbeColors.Canvas.copy(alpha = 0.42f),
+                    1f to SbeColors.Canvas.copy(alpha = 0.92f)
+                )
+            )
+        )
+        if (eyebrow != null) {
+            Text(
+                text = eyebrow.first,
+                style = androidx.compose.material3.MaterialTheme.typography.labelSmall.copy(
+                    fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,
+                    letterSpacing = 1.4.sp
+                ),
+                color = eyebrow.second,
+                modifier = Modifier.align(Alignment.TopStart).padding(14.dp)
+            )
+        }
+        Row(
+            modifier = Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(start = 16.dp, end = 12.dp, top = 40.dp, bottom = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                StudioTileLabel(spec.label, size = 30.sp)
+                StudioTileDetail(spec.detail, color = SbeColors.TextPrimary.copy(alpha = 0.82f))
+            }
+            Icon(Icons.Rounded.ChevronRight, contentDescription = null, tint = SbeColors.TextPrimary, modifier = Modifier.size(22.dp))
         }
     }
 }
