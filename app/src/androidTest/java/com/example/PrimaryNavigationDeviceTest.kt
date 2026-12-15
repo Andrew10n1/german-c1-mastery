@@ -350,7 +350,8 @@ class PrimaryNavigationDeviceTest {
             }
             toggle.performScrollTo().performClick()
         }
-        back()
+        // Return through the library's visible back control, keeping this journey in the app UI.
+        compose.onNodeWithTag("laneh-back").performScrollTo().assertIsDisplayed().performClick()
         await("fortschritt_back_btn")
         compose.onNodeWithTag("fortschritt_tool_Grammatik-faellig").performScrollTo().performClick()
         await("grammar_faellig_count")
