@@ -10,6 +10,10 @@ on:
         description: "Build and upload the signed Personal APK (private repository only)"
         type: boolean
         default: false
+      probe_curated_clips:
+        description: "Also verify a real publisher clip seek, exercise unlock, and end boundary"
+        type: boolean
+        default: false
 
 jobs:
   smoke:
@@ -98,6 +102,7 @@ jobs:
             adb pull /sdcard/Download/sonare-ui-handoff-evidence/ emulator-shots/
             adb pull /sdcard/Download/sonare-queue-evidence/ emulator-shots/
             adb pull /sdcard/Download/sonare-native-tempo-evidence/ emulator-shots/
+            if [ '${{ inputs.probe_curated_clips }}' = 'true' ]; then ./gradlew :app:connectedDebugAndroidTest -PallAbis=true -Pandroid.testInstrumentationRunnerArguments.class=com.example.CuratedColloquialClipDeviceTest --no-daemon --stacktrace && printf '%s\n' 'CURATED_CLIPS_RESULT: PASS' > emulator-shots/curated_clips_probe.txt; fi
 
       - name: Upload emulator evidence
         if: always()
