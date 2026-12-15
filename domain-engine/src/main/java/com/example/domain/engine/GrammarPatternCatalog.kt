@@ -16,7 +16,8 @@ data class GrammarPattern(
     val answerWords: Set<String> = emptySet(),
     val topicTags: Set<String> = emptySet(),
     /** Journal categories whose entries can point at this pattern (see [GrammarPatternCatalog.forMistake]). */
-    val mistakeCategories: Set<MistakeCategory> = emptySet()
+    val mistakeCategories: Set<MistakeCategory> = emptySet(),
+    val publishedGuideId: String? = null,
 ) {
     /** Card id in the shared FSRS observation stream; the prefix keeps it apart from vocabulary and `pron_` ids. */
     val cardId: String get() = GrammarPatternCatalog.CARD_PREFIX + id
@@ -135,6 +136,21 @@ object GrammarPatternCatalog {
             nameDe = "Adjektiv als Adverb",
             hintDe = "Beim Verb bleibt das Adjektiv ohne Endung: Sie spricht deutlich, er arbeitet schnell.",
             topicTags = setOf("adverbial_endungslos")
+        ),
+        // These two patterns use independently published guidance, not model-written rules.
+        GrammarPattern(
+            id = "adjektivendung",
+            nameDe = "Adjektivendungen",
+            hintDe = "",
+            topicTags = setOf("adjektivendung"),
+            publishedGuideId = "adjektivendungen",
+        ),
+        GrammarPattern(
+            id = "grossschreibung",
+            nameDe = "Nomen großschreiben",
+            hintDe = "",
+            topicTags = setOf("grossschreibung"),
+            publishedGuideId = "grossschreibung",
         ),
         // 9 Dec 2026: colloquial patterns, real sentences from Wiktionary/Tatoeba. Names and hints are drafts: EDITORIAL REVIEW.
         GrammarPattern(

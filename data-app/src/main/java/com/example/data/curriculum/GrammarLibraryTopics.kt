@@ -59,10 +59,8 @@ object GrammarLibraryTopics {
         GrammarLibraryTopic(
             id = "adjektivendungen",
             titleDe = "Adjektivendungen",
-            explanationDe = "Die Endung zeigt Genus, Kasus und Numerus, wenn der Artikel es nicht schon tut. Nach der/die/das " +
-                "reicht meist -e oder -en („der neue Kollege, mit dem neuen Kollegen“). Nach ein/kein/mein ohne Endung trägt das " +
-                "Adjektiv das Signal („ein neuer Kollege, ein neues Auto“). Ohne Artikel nimmt es die Artikelendung („mit gutem Grund“).",
-            patternIds = listOf("partizipialattribut"),
+            explanationDe = "",
+            patternIds = listOf("partizipialattribut", "adjektivendung"),
             journalCategories = setOf(MistakeCategory.CASE_ENDING),
             archetypeIds = setOf("PARTICIPLE_AGREEMENT"),
             reference = umich("adjektivendungen", "Adjective Endings")
@@ -152,10 +150,10 @@ object GrammarLibraryTopics {
         GrammarLibraryTopic(
             id = "grossschreibung",
             titleDe = "Groß- und Kleinschreibung",
-            explanationDe = "Nomen schreibt man groß, auch wenn sie aus Verben oder Adjektiven entstehen: das Lernen, beim " +
-                "Fahren, etwas Neues. Die Anrede Sie/Ihr ist groß, du in Mails darf groß oder klein sein.",
+            explanationDe = "",
+            patternIds = listOf("grossschreibung"),
             journalCategories = setOf(MistakeCategory.SPELLING),
-            reference = GrammarReference("Groß- und Kleinschreibung (Duden)", "https://www.duden.de/sprachwissen/sprachratgeber/Gross-und-Kleinschreibung")
+            reference = GrammarReference("Amtliches Regelwerk (§§ 55–57)", "https://grammis.ids-mannheim.de/rechtschreibung/6192")
         )
     )
 

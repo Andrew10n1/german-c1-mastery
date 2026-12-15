@@ -319,4 +319,80 @@ class PrimaryNavigationDeviceTest {
         compose.waitUntil(10_000) { !offline() }
     }
 
+    @Test fun officialGrammarExamplesAreReachableAndCreditedInRealPractice() {
+        await("nav_studio")
+        compose.onNodeWithTag("nav_studio").performClick().assertIsSelected()
+        compose.onNodeWithTag("studio_tool_fortschritt").performScrollTo().performClick()
+        await("fortschritt_back_btn")
+        compose.onNodeWithTag("fortschritt_tool_Grammatik-Bibliothek").performScrollTo().performClick()
+        await("grammar_library_screen")
+        for (topic in listOf("adjektivendungen", "grossschreibung")) {
+            val toggle = compose.onNodeWithTag("grammar_topic_toggle_$topic")
+            toggle.performScrollTo().performClick()
+            val credit = compose.onNodeWithTag("grammar_topic_credit_${topic}_0")
+                .performScrollTo().assertIsDisplayed()
+            compose.onNodeWithTag("grammar_topic_text_$topic").assertDoesNotExist()
+            if (topic == "adjektivendungen") {
+                val chart = compose.onNodeWithTag("official_grammar_adjective_chart").performScrollTo().assertIsDisplayed()
+                saveCapture("par4-human-adjective-chart", chart.captureToImage().asAndroidBitmap())
+                compose.onNodeWithTag("official_grammar_adjective_guide_credit_original").assertExists()
+            } else {
+                val guide = compose.onNodeWithTag("official_grammar_capitalization_guide_credit").performScrollTo().assertIsDisplayed()
+                saveCapture("par4-human-capitalization-reference", guide.captureToImage().asAndroidBitmap())
+                compose.onNodeWithTag("official_grammar_capitalization_55").performScrollTo().assertIsDisplayed()
+                compose.onNodeWithTag("official_grammar_capitalization_57").performScrollTo().assertIsDisplayed()
+                credit.performScrollTo().assertTextContains("Amtlicher Text", substring = true)
+                compose.onNodeWithTag("grammar_topic_credit_${topic}_0_original").performScrollTo().assertIsDisplayed()
+                compose.onNodeWithTag("grammar_topic_credit_${topic}_0_licence").performScrollTo().assertIsDisplayed()
+                saveCapture("par4-library-$topic-credit", credit.performScrollTo().captureToImage().asAndroidBitmap())
+            }
+            toggle.performScrollTo().performClick()
+        }
+        back()
+        await("fortschritt_back_btn")
+        compose.onNodeWithTag("fortschritt_tool_Grammatik-faellig").performScrollTo().performClick()
+        await("grammar_faellig_count")
+        for (pattern in listOf("adjektivendung", "grossschreibung")) {
+            val due = "grammar_pattern_row_$pattern"
+            await(due)
+            compose.onNodeWithTag(due).performScrollTo().assertIsDisplayed()
+        }
+        compose.onNodeWithTag("official_grammar_adjective_chart").assertExists()
+        compose.onNodeWithTag("official_grammar_capitalization_57").assertExists()
+        assertEquals(0, compose.onAllNodesWithText("Regelhinweis: modellverfasst").fetchSemanticsNodes().size)
+        val instrumentation = InstrumentationRegistry.getInstrumentation()
+        val context = instrumentation.targetContext
+        fun radio(command: String) {
+            android.os.ParcelFileDescriptor.AutoCloseInputStream(
+                instrumentation.uiAutomation.executeShellCommand(command)
+            ).bufferedReader().use { it.readText() }
+        }
+        fun offline() = android.provider.Settings.Global.getInt(context.contentResolver,
+            android.provider.Settings.Global.AIRPLANE_MODE_ON, 0) == 1
+        try {
+            radio("svc wifi disable")
+            radio("svc data disable")
+            radio("cmd connectivity airplane-mode enable")
+            compose.waitUntil(10_000) { offline() }
+            for (pattern in listOf("adjektivendung", "grossschreibung")) {
+                compose.onNodeWithTag("grammar_due_start_$pattern").performScrollTo().performClick()
+                await("grammar_round_sentence")
+                repeat(3) { index ->
+                    compose.onNodeWithTag("grammar_round_option_0").performScrollTo().assertIsDisplayed().performClick()
+                    val source = compose.onNodeWithTag("grammar_round_source").performScrollTo().assertIsDisplayed()
+                        .assertTextContains("Amtlicher Text", substring = true)
+                    if (index == 0) saveCapture("par4-offline-$pattern-credit", source.captureToImage().asAndroidBitmap())
+                    compose.onNodeWithTag("grammar_round_next").performScrollTo().performClick()
+                }
+                await("grammar_round_done")
+                compose.onNodeWithTag("grammar_round_finish").performScrollTo().performClick()
+                await("grammar_faellig_count")
+            }
+        } finally {
+            radio("cmd connectivity airplane-mode disable")
+            radio("svc wifi enable")
+            radio("svc data enable")
+        }
+        compose.waitUntil(10_000) { !offline() }
+    }
 }

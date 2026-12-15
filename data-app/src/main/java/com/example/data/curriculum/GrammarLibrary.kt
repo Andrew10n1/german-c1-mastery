@@ -5,7 +5,15 @@ import com.example.domain.engine.GrammarPatternCatalog
 import com.example.domain.errorjournal.MistakeCategory
 
 /** A real sentence that shows a grammar pattern, with where it comes from. */
-data class GrammarLibraryExample(val sentence: String, val answer: String, val sourceLabel: String)
+data class GrammarLibraryExample(
+    val sentence: String,
+    val answer: String,
+    val sourceLabel: String,
+    val author: String = "",
+    val licence: String = "",
+    val sourceUrl: String = "",
+    val licenceUrl: String? = null,
+)
 
 /** One entry of the short grammar library: the pattern's rule line and real example sentences. */
 data class GrammarLibraryEntry(val pattern: GrammarPattern, val examples: List<GrammarLibraryExample>)
@@ -45,6 +53,9 @@ object GrammarLibrary {
             .distinctBy { it.first.answer.lowercase() }
             .take(max)
             .map { (item, sentence) ->
-                GrammarLibraryExample(sentence, item.answer, item.sourceTitle?.takeIf { it.isNotBlank() } ?: item.source)
+                GrammarLibraryExample(
+                    sentence, item.answer, listOfNotNull(item.source, item.sourceTitle).distinct().joinToString(" · "),
+                    item.author, item.licence, item.sourceUrl, item.licenceUrl,
+                )
             }
 }

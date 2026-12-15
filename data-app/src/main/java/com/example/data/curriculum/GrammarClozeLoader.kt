@@ -54,6 +54,8 @@ object GrammarClozeLoader {
         "c1_cloze_gram_012_praep_dativ.json",
         // 12 Dec 2026: the same rule-selected UD German-GSD sentences for Verb + Adverb and Rhetorik (Subjunktionen)
         "c1_cloze_gram_013_verb_adverb.json", "c1_cloze_gram_014_rhetorik_konnektor.json",
+        // 15 Dec 2026: adjective endings and noun capitalisation, one span masked in official German statutes
+        "c1_cloze_gram_015_adjektivendung.json", "c1_cloze_gram_016_grossschreibung.json",
         // 9 Dec 2026: colloquial German (Wiktionary CC BY-SA 4.0, Tatoeba CC BY 2.0 FR); built by scripts/build_colloquial_batches.py
         "c1_cloze_umgangssprache_010_wiktionary.json", "c1_cloze_umgangssprache_011_tatoeba.json",
         // 12 Dec 2026: Schwäbisch verstehen (Wiktionary dialect tables, CC BY-SA 4.0); scripts/build_schwaebisch_bank.py
@@ -84,8 +86,8 @@ object GrammarClozeLoader {
             visualDiagram = if (item.pillar == C1Pillar.SATZGEFUEGE) VisualDiagramType.SENTENCE_BRACKET_ARCH
                 else VisualDiagramType.COLLOCATION_NETWORK,
             explanationDe = if (item.topic == TOPIC_SCHWAEBISCH) {
-                "${item.sentenceGap.substringBefore(" (schwäbisch)")} heißt auf Hochdeutsch „${item.answer}“. Quelle: $credit (${item.licence})."
-            } else "Im Originalsatz steht „${item.answer}“. Quelle: $credit (${item.licence}).",
+                "${item.sentenceGap.substringBefore(" (schwäbisch)")} heißt auf Hochdeutsch „${item.answer}“. Quelle: $credit · ${item.author} (${item.licence})."
+            } else "Im Originalsatz steht „${item.answer}“. Quelle: $credit · ${item.author} (${item.licence}).",
             explanationEn = if (item.topic == TOPIC_SCHWAEBISCH) "Standard German: “${item.answer}”."
                 else "The original sentence uses “${item.answer}”.",
             trapNote = "",
@@ -104,7 +106,7 @@ object GrammarClozeLoader {
             topic.startsWith("passiv") || topic == "partizipialattribut" -> ErrorArchetype.PARTICIPLE_AGREEMENT
             topic == "praep_dativ" || topic == "nominalstil_genitivpraeposition" -> ErrorArchetype.CASE_GOVERNMENT
             // 12 Dec 2026: the adverb gap is an ending decision (no ending beside a verb).
-            topic == "adverbial_endungslos" -> ErrorArchetype.PARTICIPLE_AGREEMENT
+            topic == "adverbial_endungslos" || topic == "adjektivendung" -> ErrorArchetype.PARTICIPLE_AGREEMENT
             item.pillar == C1Pillar.KONJUNKTIV -> ErrorArchetype.MOOD_MODALITY
             item.pillar == C1Pillar.SATZGEFUEGE -> ErrorArchetype.WORD_ORDER_KLAMMER
             item.pillar == C1Pillar.NOMINALISIERUNG -> ErrorArchetype.CASE_GOVERNMENT

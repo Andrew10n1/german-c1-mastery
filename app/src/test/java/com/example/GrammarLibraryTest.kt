@@ -37,6 +37,23 @@ class GrammarLibraryTest {
     }
 
     @Test
+    fun sourceContributorAndLicenseSurviveLibraryAndRoundProjection() {
+        val original = items.first().copy(author = "credited contributor", licence = "CC BY 2.0 FR",
+            sourceUrl = "https://example.org/sentence", licenceUrl = "https://creativecommons.org/licenses/by/2.0/fr/")
+        val entry = requireNotNull(GrammarLibrary.forMistake(MistakeCategory.GRAMMAR, "wird", "würde", listOf(original)))
+        val example = entry.examples.single()
+        val question = com.example.data.curriculum.GrammarRoundBuilder.build(listOf(original), entry.pattern).single()
+        assertEquals(original.author, example.author)
+        assertEquals(original.licence, example.licence)
+        assertEquals(original.sourceUrl, example.sourceUrl)
+        assertEquals(original.licenceUrl, example.licenceUrl)
+        assertEquals(original.author, question.author)
+        assertEquals(original.licence, question.licence)
+        assertEquals(original.sourceUrl, question.sourceUrl)
+        assertEquals(original.licenceUrl, question.licenceUrl)
+    }
+
+    @Test
     fun mistakesOutsideTheCatalogueGetNoEntry() {
         assertNull(GrammarLibrary.forMistake(MistakeCategory.PRONUNCIATION, "x", "würde", items))
         assertNull(GrammarLibrary.forMistake(MistakeCategory.GRAMMAR, "Haus", "Hause", items))

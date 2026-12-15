@@ -27,7 +27,7 @@ class GrammarPatternSrsTest {
         assertEquals(ids.size, ids.toSet().size)
         val words = GrammarPatternCatalog.all.flatMap { it.answerWords }
         assertEquals("a marker word belongs to two patterns", words.size, words.toSet().size)
-        assertTrue(GrammarPatternCatalog.all.all { it.nameDe.isNotBlank() && it.hintDe.isNotBlank() })
+        assertTrue(GrammarPatternCatalog.all.all { it.nameDe.isNotBlank() && (it.hintDe.isNotBlank() || it.publishedGuideId != null) })
         assertTrue(words.all { it == it.lowercase() })
     }
 
