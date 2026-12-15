@@ -195,39 +195,40 @@ internal fun HeuteCover(
                     color = ivory,
                     modifier = Modifier.semantics { heading() }.testTag("heute_cover_headline")
                 )
+                // Mockup: the iris CTA lives inside the hero card, under the session title.
+                val canResume = resumeAvailable && startFreshLabel != null
+                if (canResume) {
+                    // The actual plan title immediately above is the resume context and is not repeated inside the button.
+                    HeuteResumeRow(onResume = onResume)
+                } else {
+                    AppButton(
+                        text = actionLabel, onClick = onAction,
+                        trailingIcon = Icons.AutoMirrored.Rounded.ArrowForward, tag = "start_session_btn"
+                    )
+                }
+                if (canResume || durationMinutes != null || quickLabel != null) {
+                    FlowRow(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
+                        verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
+                    ) {
+                        if (canResume && startFreshLabel != null) {
+                            AppButton(startFreshLabel, onAction, style = AppButtonStyle.Tertiary,
+                                onPhoto = true, fullWidth = false, tag = "start_session_btn")
+                        }
+                        if (quickLabel != null) {
+                            AppButton(quickLabel, onQuick, style = AppButtonStyle.Secondary,
+                                fullWidth = false, tag = "heute_quick_tempo")
+                        }
+                        if (durationMinutes != null) HeuteDurationChip(minutes = durationMinutes, onClick = onChooseDuration)
+                    }
+                }
             }
         }
         Column(
             Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, bottom = DsSpace.md),
             verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
         ) {
-            val canResume = resumeAvailable && startFreshLabel != null
-            if (canResume) {
-                // The actual plan title immediately above is the resume context and is not repeated inside the button.
-                HeuteResumeRow(onResume = onResume)
-            } else {
-                AppButton(
-                    text = actionLabel, onClick = onAction,
-                    trailingIcon = Icons.AutoMirrored.Rounded.ArrowForward, tag = "start_session_btn"
-                )
-            }
-            if (canResume || durationMinutes != null || quickLabel != null) {
-                FlowRow(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
-                    verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
-                ) {
-                    if (canResume && startFreshLabel != null) {
-                        AppButton(startFreshLabel, onAction, style = AppButtonStyle.Tertiary,
-                            onPhoto = true, fullWidth = false, tag = "start_session_btn")
-                    }
-                    if (quickLabel != null) {
-                        AppButton(quickLabel, onQuick, style = AppButtonStyle.Secondary,
-                            fullWidth = false, tag = "heute_quick_tempo")
-                    }
-                    if (durationMinutes != null) HeuteDurationChip(minutes = durationMinutes, onClick = onChooseDuration)
-                }
-            }
             val stageLine = phrase?.german ?: standfirst
             if (stageLine != null || goalMinutes > 0) {
                 Box(Modifier.fillMaxWidth().height(1.dp).background(coverDivider))
