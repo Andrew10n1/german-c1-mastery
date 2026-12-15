@@ -24,9 +24,25 @@ val runningUnderRobolectric: Boolean by lazy {
 @Volatile
 var forceAnimationsUnderRobolectric: Boolean = false
 
-/** True when composables must render static: under Robolectric without the test escape hatch. */
+/**
+ * Explicit test-scoped control (15 Dec 2026): the instrumented runner
+ * (com.example.StaticFramesTestRunner, androidTest only) sets this before the target
+ * application is created, so connected device tests render the same static frames as
+ * Robolectric. Reason: on a device or emulator infinite transitions keep frames scheduled
+ * forever, the composition never truly idles, and the compose test rule's teardown dispose
+ * can land mid-frame and crash inside the Compose runtime (WeaknessReviewUiRouteTest in RC
+ * run 49634856242: ArrayIndexOutOfBoundsException in SlotTable.dataAnchor during
+ * CompositionImpl.dispose). Real users never run under the test runner, so their behavior
+ * is unchanged. (ActivityManager.isRunningInTestHarness / isRunningInUserTestHarness were
+ * considered and rejected: they report device-level test-harness mode, not an ordinary
+ * `am instrument` run.)
+ */
+@Volatile
+var staticFramesRequestedByTestRunner: Boolean = false
+
+/** True when composables must render static: under a test runtime without the test escape hatch. */
 val renderAnimationsStatic: Boolean
-    get() = runningUnderRobolectric && !forceAnimationsUnderRobolectric
+    get() = (runningUnderRobolectric || staticFramesRequestedByTestRunner) && !forceAnimationsUnderRobolectric
 
 /**
  * Guarded InfiniteTransition.animateFloat (10 Dec 2026): under Robolectric the animation is

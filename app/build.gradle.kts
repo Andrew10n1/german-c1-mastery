@@ -30,7 +30,7 @@ android {
     versionCode = 8
     versionName = "1.2.6"
 
-    testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    testInstrumentationRunner = "com.example.StaticFramesTestRunner"
 
     // NDK configuration for whisper.cpp
     ndk {
