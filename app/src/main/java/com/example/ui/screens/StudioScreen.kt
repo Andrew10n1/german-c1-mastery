@@ -253,12 +253,12 @@ fun StudioScreen(
             Box(modifier = Modifier.fillMaxWidth()) {
                 // The wash scrolls away with the header: atmosphere, not chrome.
                 // Premium transformation: the living aurora instead of a static wash (same 360 dp band).
+                // Nocturne iteration 1 (15 Dec 2026, owner mockup): the Studio header sits on the
+                // flat obsidian canvas; the aurora wash is gone here too.
                 Box(
                     modifier = Modifier.fillMaxWidth().height(420.dp)
-                        .background(Brush.verticalGradient(0f to com.example.ui.ds.SonareColor.Top, 1f to SbeColors.Canvas))
-                ) {
-                    com.example.ui.ds.SonareAurora(weightTop = 0.75f, intensity = 0.9f)
-                }
+                        .background(Brush.verticalGradient(0f to SbeColors.Surface1.copy(alpha = 0.55f), 1f to SbeColors.Canvas))
+                )
                 Column(
                     modifier = Modifier
                         .align(Alignment.TopCenter)
