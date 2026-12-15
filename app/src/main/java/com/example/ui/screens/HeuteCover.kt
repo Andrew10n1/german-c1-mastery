@@ -127,8 +127,9 @@ internal fun HeuteCover(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(Modifier.weight(1f).padding(end = DsSpace.sm)) {
-                // One line, never wrapped: the tab already says "Heute", so the eyebrow is the date only.
-                Text(dateline.uppercase(), style = DaylightLabel, color = PaletteB.AccentVioletLight, maxLines = 1)
+                // One line, never wrapped: the tab already says "Heute"; the eyebrow is the
+                // weekday only, like the mockup's "HEUTE · DIENSTAG".
+                Text(dateline.uppercase().substringBefore(' '), style = DaylightLabel, color = PaletteB.AccentVioletLight, maxLines = 1)
                 Text("Tagesritual", style = daylightSerif(34.sp), color = ivory, modifier = Modifier.semantics { heading() })
             }
             CoverPill(
@@ -235,10 +236,6 @@ internal fun HeuteCover(
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
                     Box(Modifier.size(width = 16.dp, height = 2.dp).background(PaletteB.AccentVioletLight))
                     Text("BERLIN", style = DaylightLabel, color = ivory.copy(alpha = 0.78f))
-                }
-                // No separate chapter/step claim over the fallback discovery CTA.
-                if (startFreshLabel != null) {
-                    Text(stepLabel.uppercase(), style = DaylightLabel, color = PaletteB.AccentVioletLight)
                 }
                 Text(
                     headline,
