@@ -80,6 +80,8 @@ Sonare — a German C1 mastery app for Andrew (private distribution only).
   `visual-preview` skill.
 
 ## Current state (14 Dec 2026)
+- Latest verified code landing: `b91af3b29505767f68203b539696f87b8c2f5847` (15 Dec). All six audit cleanups landed; planned product batches are still at UI-5, with par-4 held for source credit and editorial review.
+- Latest verified verification-only landing: `4bd555cc8dc187f39bd9d4c50600da34e5cf1754` (15 Dec, emulator harness). Two video clocks advanced, the real Originaltexte exercise advanced online and offline, and final cold start passed. See the handover for exact Actions runs and rollback ref.
 - Latest verified product landing: `511b9262ab3b1a0aaff6fb0dad71e966a2511178` (UI-5, recording consent, grammar review seed and explicit Whisper download).
   See `docs/HANDOVER-2026-12-14-session.md` for exact CI/RC and the ordered follow-on work.
 - On 12 Dec, main `7f172bef` already included everything up to the 9 Dec batches (batch 9 `work/gate-batch9`, a11y,
