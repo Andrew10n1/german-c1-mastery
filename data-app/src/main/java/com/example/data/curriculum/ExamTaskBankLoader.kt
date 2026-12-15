@@ -11,8 +11,8 @@ import kotlin.random.Random
  *
  * The Hören side of this loader is RETIRED (10 Dec 2026, owner directive): the self-written,
  * fictional TTS transcripts of c1_hoeren_clips_bank.json were removed because listening practice
- * must come from real audio. [loadHoeren] stays as a compatibility shim and serves an empty list
- * until the real-clip Hören bank lands; the file is gone.
+ * must come from real audio. The compatibility shim always returns an empty list.
+ * Source-backed Hören practice lives in the podcast detail, not the exam task bank.
  *
  * A Lesen task carries a reading passage (passageDe). Formats: MC, RICHTIG_FALSCH, SATZERGAENZUNG,
  * ZUORDNUNG. Simulation of the Goethe C1 formats, not original exam material.
@@ -57,8 +57,6 @@ data class ExamTask(
 object ExamTaskBankLoader {
     private const val TAG = "ExamTaskBankLoader"
     const val LESEN_FILE = "c1_lesen_teile_bank.json"
-    /** RETIRED 10 Dec 2026: the file no longer ships; [loadHoeren] serves an empty list. */
-    const val HOEREN_FILE = "c1_hoeren_clips_bank.json"
     /** Human-sourced Lesen prototype sets (Wikipedia, CC BY-SA 4.0), loaded after the main bank. */
     val LESEN_EXTRA_FILES = listOf("c1_lesen_satzergaenzung_wikipedia_proto.json", "c1_lesen_zuordnung_wikipedia_proto.json", "c1_lesen_mc_wikipedia_proto.json")
 
@@ -66,9 +64,8 @@ object ExamTaskBankLoader {
     fun loadLesen(context: Context? = null, random: Random? = Random.Default): List<ExamTask> =
         (listOf(LESEN_FILE) + LESEN_EXTRA_FILES).flatMap { load(it, ExamTaskSkill.LESEN, context, random) }
             .distinctBy { it.id }
-    /** Empty since the self-written TTS bank was retired (10 Dec 2026); kept so callers compile. */
-    fun loadHoeren(context: Context? = null, random: Random? = Random.Default): List<ExamTask> =
-        load(HOEREN_FILE, ExamTaskSkill.HOEREN, context, random)
+    /** The retired self-written TTS bank cannot be rediscovered as a bundled asset. */
+    fun loadHoeren(): List<ExamTask> = emptyList()
 
     private fun load(name: String, skill: ExamTaskSkill, context: Context?, random: Random?): List<ExamTask> {
         val raw = (if (context != null) {

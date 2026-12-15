@@ -76,7 +76,7 @@ fun ExamTrainingScreen(
         if (lesenTasks == null) value = withContext(Dispatchers.IO) { ExamTaskBankLoader.loadLesen(context) }
     }
     val hoeren by produceState(hoerenTasks ?: emptyList(), hoerenTasks) {
-        if (hoerenTasks == null) value = withContext(Dispatchers.IO) { ExamTaskBankLoader.loadHoeren(context) }
+        if (hoerenTasks == null) value = withContext(Dispatchers.IO) { ExamTaskBankLoader.loadHoeren() }
     }
     var skill by remember { mutableStateOf(initialSkill) }
     var openId by remember { mutableStateOf(initialTaskId) }

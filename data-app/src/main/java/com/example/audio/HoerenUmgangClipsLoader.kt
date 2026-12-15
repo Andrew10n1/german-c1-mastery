@@ -7,12 +7,9 @@ import org.json.JSONObject
 /**
  * Real colloquial listening clips with exercises (10 Dec 2026, owner directive item 7c).
  *
- * Replaces the retired self-written TTS Hören bank: every clip is a real, ear-checked excerpt of a
- * podcast episode from the bundled catalogue (rss_stream entries): streamed from the publisher's own
- * feed, licence recorded, private build only. The transcript is machine-made (on-device ASR / Vosk)
- * and labelled as fallible; the exercises are machine-generated from that transcript and labelled as
- * not human-reviewed. Honesty rules are enforced here: a clip without labels, a catalogue reference
- * that resolves nowhere, or a malformed exercise is dropped and listed in [HoerenUmgangClips.skipped].
+ * Streams the publisher's own audio and ships only derived exercises, with no copy of the audio
+ * or its transcript. The episode's existing on-device transcript path stays separate. Malformed,
+ * unlabelled or orphaned entries are dropped and listed in [HoerenUmgangClips.skipped].
  */
 data class HoerenClipExerciseMc(
     val id: String,
@@ -32,7 +29,7 @@ data class HoerenClipExerciseRegister(
 data class HoerenClipVocab(
     val id: String,
     val expression: String,
-    val contextQuote: String,
+    val contextDe: String,
     val explanationDe: String,
     val formalEquivalentDe: String,
     val exampleDe: String
@@ -51,15 +48,19 @@ data class HoerenUmgangClip(
     val licenseName: String,
     val attributionDe: String,
     val levelDe: String,
-    /** Machine transcript (ASR); shown with [transcriptStatusDe]. */
-    val transcriptDe: String,
-    val transcriptStatusDe: String,
+    val focusDe: String,
     val exerciseLabelDe: String,
     val mc: List<HoerenClipExerciseMc>,
     val register: List<HoerenClipExerciseRegister>,
     val vocab: List<HoerenClipVocab>
 ) {
     val endSec: Int get() = startSec + durationSec
+
+    /** A timestamp makes sense only against the exact source and extent it was reviewed against. */
+    fun matches(entry: PodcastCatalogueEntry): Boolean =
+        entry.verification == PodcastVerification.RSS_STREAM && entry.isStreamable &&
+            catalogueEntryId == entry.id && showId == entry.showId && audioUrl == entry.audioUrl &&
+            licenseName == entry.licenseName && endSec <= (entry.durationSec ?: 0)
 }
 
 data class HoerenUmgangClips(
@@ -117,12 +118,10 @@ object HoerenUmgangClipsLoader {
         require(audioUrl.startsWith("https://")) { "audioUrl must be https" }
         val startSec = o.optInt("startSec", -1)
         val durationSec = o.optInt("durationSec", -1)
-        require(startSec >= 0) { "startSec out of range" }
         require(durationSec in 30..300) { "durationSec must be a 30 to 300 second excerpt" }
-        val transcript = o.getString("transcriptDe").trim()
-        require(transcript.length in 100..4000) { "transcript length out of range" }
-        val tStatus = o.optNonBlank("transcriptStatusDe") ?: error("transcriptStatusDe missing")
-        require(tStatus.contains("Spracherkennung")) { "transcript must be labelled as machine-made" }
+        require(startSec in 0..(Int.MAX_VALUE / 1000 - durationSec)) { "startSec out of range" }
+        require(!o.has("transcriptDe")) { "publisher transcripts may not be bundled" }
+        val focus = o.optNonBlank("focusDe") ?: error("focusDe missing")
         val eLabel = o.optNonBlank("exerciseLabelDe") ?: error("exerciseLabelDe missing")
         require(eLabel.contains("nicht von Menschen")) { "exercises must carry the not-human-reviewed label" }
         val ex = o.getJSONObject("exercises")
@@ -130,7 +129,7 @@ object HoerenUmgangClipsLoader {
             (0 until a.length()).mapNotNull { a.optJSONObject(it) }.map { q ->
                 val opts = q.getJSONArray("options")
                 val options = (0 until opts.length()).map { opts.getString(it).trim() }
-                require(options.size == 4 && options.toSet().size == 4) { "mc needs 4 distinct options" }
+                require(options.size == 4 && options.none { it.isEmpty() } && options.toSet().size == 4) { "mc needs 4 distinct options" }
                 val ci = q.optInt("correctIndex", -1)
                 require(ci in 0..3) { "mc correctIndex out of range" }
                 require(q.optString("explanationDe").trim().length > 10) { "mc needs a real explanation" }
@@ -156,7 +155,7 @@ object HoerenUmgangClipsLoader {
                 HoerenClipVocab(
                     v.getString("id").trim().also { require(it.isNotEmpty()) { "empty vocab id" } },
                     v.getString("expression").trim().also { require(it.isNotEmpty()) { "empty expression" } },
-                    v.getString("contextQuote").trim().also { require(it.isNotEmpty()) { "empty contextQuote" } },
+                    v.getString("contextDe").trim().also { require(it.isNotEmpty()) { "empty contextDe" } },
                     v.getString("explanationDe").trim().also { require(it.isNotEmpty()) { "empty vocab explanation" } },
                     v.getString("formalEquivalentDe").trim().also { require(it.isNotEmpty()) { "empty formal equivalent" } },
                     v.getString("exampleDe").trim().also { require(it.isNotEmpty()) { "empty example" } }
@@ -164,6 +163,8 @@ object HoerenUmgangClipsLoader {
             }
         }.orEmpty()
         require(mc.isNotEmpty() && reg.isNotEmpty() && voc.isNotEmpty()) { "a clip needs mc, register and vocab exercises" }
+        val exerciseIds = mc.map { it.id } + reg.map { it.id } + voc.map { it.id }
+        require(exerciseIds.toSet().size == exerciseIds.size) { "duplicate exercise id" }
         return HoerenUmgangClip(
             id = id, catalogueEntryId = catId,
             showId = o.optNonBlank("showId") ?: error("showId missing"),
@@ -173,7 +174,7 @@ object HoerenUmgangClipsLoader {
             licenseName = o.optNonBlank("licenseName") ?: error("licenseName missing"),
             attributionDe = o.optNonBlank("attributionDe") ?: error("attributionDe missing"),
             levelDe = o.optNonBlank("levelDe") ?: "C1",
-            transcriptDe = transcript, transcriptStatusDe = tStatus, exerciseLabelDe = eLabel,
+            focusDe = focus, exerciseLabelDe = eLabel,
             mc = mc, register = reg, vocab = voc
         )
     }
