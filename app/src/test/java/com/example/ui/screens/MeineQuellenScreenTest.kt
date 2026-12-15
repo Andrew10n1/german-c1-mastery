@@ -38,6 +38,15 @@ class MeineQuellenScreenTest {
     private fun show(store: MySourceStore, importer: suspend (String) -> MySourceImporter.Prepared = { MySourceImporter.fromInput(it) }) {
         compose.setContent { GermanC1Theme { MeineQuellenScreen(onBack = {}, store = store, importer = importer) } }
         compose.waitForIdle()
+        // The screen loads the list in a LaunchedEffect on Dispatchers.IO, which waitForIdle does not await.
+        // On a loaded shard the read can land after the test's first assertion; wait until the load has
+        // settled (either the empty hint or an item row is composed) before any caller asserts.
+        compose.waitUntil(10_000) {
+            compose.onAllNodes(androidx.compose.ui.test.hasTestTag("meine_quellen_empty")).fetchSemanticsNodes().isNotEmpty() ||
+                compose.onAllNodes(androidx.compose.ui.test.hasTestTag("meine_quellen_list")).fetchSemanticsNodes().isNotEmpty() ||
+                compose.onAllNodes(androidx.compose.ui.test.hasTestTag("meine_quellen_message")).fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.waitForIdle()
     }
 
     @Test fun sharedTextPrefillsTheInputOnceAndWaitsForATap() {
