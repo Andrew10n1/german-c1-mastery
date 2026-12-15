@@ -385,15 +385,20 @@ private fun HubBackdrop(accent: SkillAccent, modifier: Modifier = Modifier) {
     // same living aurora as the session and Studio, kept to the header band.
     // Room hubs (Sprechen, Hören) open in their colour world (owner decision 12 Dec 2026); other hubs keep
     // the violet aurora.
-    val world = SonareRooms.forAccent(accent)?.takeIf { it !== SonareRooms.Schreiben }
+    // Nocturne iteration 1 (15 Dec 2026, owner direction "Nocturne Editorial"): the full-bleed
+    // room stage and aurora washed out the back button and serif titles and made every hub read
+    // as one coloured plane. The hub body is now flat obsidian; the accent survives only as a
+    // quiet tint inside the header band that fades to the canvas. This supersedes the 12 Dec
+    // "room hubs open in their colour world" treatment per the owner's 15 Dec rejection of it.
     Box(modifier.fillMaxSize().background(Immersive.Base)) {
-        if (world != null) {
-            SonareRoomStage(world, Modifier.fillMaxSize(), base = Immersive.Base)
-        } else {
-            Canvas(Modifier.fillMaxSize()) {
-                drawRect(Brush.verticalGradient(listOf(accent.deep.copy(alpha = 0.16f), Immersive.Base), startY = 0f, endY = size.height * 0.35f))
-            }
-            SonareAurora(weightTop = 0.32f, intensity = 0.85f)
+        Canvas(Modifier.fillMaxSize()) {
+            drawRect(
+                Brush.verticalGradient(
+                    listOf(accent.deep.copy(alpha = 0.10f), Color.Transparent),
+                    startY = 0f,
+                    endY = size.height * 0.38f,
+                )
+            )
         }
     }
 }
