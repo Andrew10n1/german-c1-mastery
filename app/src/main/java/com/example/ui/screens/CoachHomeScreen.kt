@@ -210,7 +210,15 @@ fun CoachHomeScreen(
         val weekDays = remember(todayEpoch, activeDays, controlState.streakDays, practisedToday) {
             heuteWeek(calendarWeekEpochDays(todayEpoch), todayEpoch, activeDays, controlState.streakDays, practisedToday)
         }
+        // Nocturne masthead badge (15 Dec 2026, owner mockup): real values only - the persisted
+        // progress of today's exact queue and the StreakPolicy day count. No badge without a plan.
+        val todayPath = heutePath(queue, completedBeatIds)
+        val progressBadge = todayPath?.let { path ->
+            "✦ ${path.doneCount} / ${queue.size} ERLEDIGT" +
+                (if (streakStatus.days > 0) " · ${streakStatus.days} TAGE" else "")
+        }
         HeuteCover(
+            progressBadge = progressBadge,
             skillsDoneToday = skillsDoneToday,
             streakLine = heuteStreakLine(streakStatus.days),
             minutesLine = heuteMinutesLine(controlState.minutesToday, controlState.dailyGoalMinutes),
@@ -272,7 +280,7 @@ fun CoachHomeScreen(
             )
         }
         // The one daily path (8 Dec 2026): what today is, how far along, the honest streak, the length choice.
-        heutePath(queue, completedBeatIds)?.let { path ->
+        todayPath?.let { path ->
             HeutePathCard(
                 path = path,
                 streakLine = com.example.domain.engine.StreakPolicy.lineDe(streakStatus),
