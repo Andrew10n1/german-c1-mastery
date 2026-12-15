@@ -170,20 +170,22 @@ class StudioHubTest {
 
     @Test fun everyTileLivesInItsIntentGroup() {
         show()
+        // Nocturne iteration 1 (15 Dec 2026, owner mockup): the four skill rooms live in the
+        // 2x2 photo bento, not inside their old intent groups; the groups keep their tool rows.
         val expected = mapOf(
             "ueben" to listOf("studio_tool_review", "studio_tool_curriculum", "studio_tool_fortschritt"),
-            "hoeren_sprechen" to listOf(
-                "studio_start_listening", "studio_start_speaking", "studio_tool_alltag",
-                "studio_tool_nachsprechen", "studio_tool_aussprache"
-            ),
-            "lesen" to listOf("studio_start_reading"),
-            "schreiben" to listOf("studio_start_writing", "studio_tool_schreiben")
+            "hoeren_sprechen" to listOf("studio_tool_alltag", "studio_tool_nachsprechen", "studio_tool_aussprache"),
+            "schreiben" to listOf("studio_tool_schreiben")
         )
         expected.forEach { (group, tags) ->
             compose.onNodeWithTag("studio_group_$group").assertExists()
             tags.forEach { tag ->
                 compose.onNode(hasTestTag(tag) and hasAnyAncestor(hasTestTag("studio_group_$group"))).assertExists()
             }
+        }
+        compose.onNodeWithTag("studio_skill_bento").assertExists()
+        listOf("studio_start_listening", "studio_start_speaking", "studio_start_reading", "studio_start_writing").forEach { tag ->
+            compose.onNode(hasTestTag(tag) and hasAnyAncestor(hasTestTag("studio_skill_bento"))).assertExists()
         }
         // Exams stay hidden.
         compose.onAllNodesWithTag("studio_tool_exam").assertCountEquals(0)
