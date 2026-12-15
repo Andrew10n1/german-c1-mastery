@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -34,8 +33,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.domain.engine.DailyBeatType
 import com.example.domain.engine.DailySessionBeat
 import com.example.ui.ds.DsKickerStyle
+import com.example.ui.ds.Nocturne
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.example.ui.ds.DsShape
 import com.example.ui.ds.DsSpace
@@ -161,14 +162,10 @@ internal fun TodayRoute(
                 tag = "empty_explore_btn"
             )
         } else if (lead != null) {
-            // Nocturne (15 Dec 2026): with the lead on the hero card this list is the mockup's
-            // day timeline under "DEIN WEG HEUTE", showing every step including the lead.
-            val indexHeader = if (leadInHero) "DEIN WEG HEUTE" else "HEUTE · $routeMinutes MIN"
-            // A one-beat queue has nothing to index after the stage, so the
-            // "DANACH" header would head an empty list.
-            if (!leadInHero || shown.size > 1 || hidden > 0) {
+            // The timeline immediately follows the cover; no duplicate heading on that path.
+            if (!leadInHero) {
                 Text(
-                    text = indexHeader,
+                    text = "HEUTE · $routeMinutes MIN",
                     style = DsKickerStyle,
                     color = palette.textSecondary
                 )
@@ -259,6 +256,12 @@ private fun RouteRow(index: Int, beat: DailySessionBeat, state: RouteRowState, l
     // Nocturne timeline row (15 Dec 2026, owner mockup): rail node + circular photo thumb +
     // mono eyebrow + serif title. Numbers are the beat's own position and estimate - real data.
     val skillPhoto = routeSkillPhoto(beat.beatType)
+    val sectorColor = when (beat.beatType) {
+        DailyBeatType.BLIND_LISTENING_SCENE, DailyBeatType.NATIVE_MEDIA_IMMERSION -> Nocturne.HoerenTeal
+        DailyBeatType.SPONTANEOUS_SPEAKING, DailyBeatType.NATIVE_SPEED_ECHO -> Nocturne.SprechenCoral
+        DailyBeatType.ADAPTIVE_PRODUCTION -> Nocturne.SchreibenOrchid
+        else -> palette.textSecondary
+    }
     val nodeColor = when (state) {
         RouteRowState.DONE -> com.example.ui.ds.Nocturne.Iris
         RouteRowState.NEXT -> com.example.ui.ds.Nocturne.Iris
@@ -316,7 +319,7 @@ private fun RouteRow(index: Int, beat: DailySessionBeat, state: RouteRowState, l
                 modifier = Modifier
                     .padding(top = 6.dp)
                     .size(44.dp)
-                    .clip(CircleShape)
+                    .clip(RoundedCornerShape(12.dp))
             )
         }
         Column(
@@ -329,22 +332,16 @@ private fun RouteRow(index: Int, beat: DailySessionBeat, state: RouteRowState, l
                     fontFamily = com.example.ui.theme.JetBrainsMonoFamily,
                     letterSpacing = 1.2.sp
                 ),
-                color = com.example.ui.ds.Nocturne.LesenChampagne
+                color = sectorColor
             )
             Text(
                 text = SessionStepTitles.display(beat.beatType, beat.title),
                 style = com.example.ui.ds.daylightSerif(20.sp),
                 color = palette.textPrimary,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
         }
-        Icon(
-            Icons.Rounded.ChevronRight,
-            contentDescription = null,
-            tint = palette.textSecondary,
-            modifier = Modifier.padding(top = 18.dp).size(20.dp)
-        )
     }
 }
 

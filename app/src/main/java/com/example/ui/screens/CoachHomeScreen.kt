@@ -221,7 +221,6 @@ fun CoachHomeScreen(
             progressBadge = progressBadge,
             sessionDoneSteps = todayPath?.doneCount ?: -1,
             sessionTotalSteps = queue.size,
-            sessionPlanMinutes = totalMinutes ?: 0,
             skillsDoneToday = skillsDoneToday,
             streakLine = heuteStreakLine(streakStatus.days),
             minutesLine = heuteMinutesLine(controlState.minutesToday, controlState.dailyGoalMinutes),
@@ -269,7 +268,21 @@ fun CoachHomeScreen(
             onOpenFortschritt = { openSubScreen(com.example.ROUTE_FORTSCHRITT) },
             // The signature loop: a real line at native speed, say it back. Only with the Schnell-Hören flag on.
             quickLabel = if (com.example.FeatureFlags.isEnabled(com.example.Feature.SCHNELL_HOEREN)) "Echtes Tempo · 2 Min" else null,
-            onQuick = { openSubScreen(com.example.ROUTE_SCHNELL_HOEREN) }
+            onQuick = { openSubScreen(com.example.ROUTE_SCHNELL_HOEREN) },
+            timeline = if (stageLead != null) {
+                {
+                    TodayRoute(
+                        queue = queue,
+                        onStart = null,
+                        startLabel = null,
+                        emptyHeadline = directive.headline,
+                        emptyBadgeText = directive.badgeText,
+                        onExplore = { openSubScreen("explore") },
+                        leadInHero = true,
+                        completedBeatIds = completedBeatIds
+                    )
+                }
+            } else null
         )
         if (durationSheetOpen && queue.isNotEmpty()) {
             HeuteDurationSheet(
@@ -282,18 +295,6 @@ fun CoachHomeScreen(
                 onDismiss = { durationSheetOpen = false }
             )
         }
-        // The one daily path (8 Dec 2026): what today is, how far along, the honest streak, the length choice.
-        TodayRoute(
-            queue = queue,
-            onStart = null,
-            startLabel = null,
-            emptyHeadline = directive.headline,
-            emptyBadgeText = directive.badgeText,
-            onExplore = { openSubScreen("explore") },
-            leadInHero = true,
-            completedBeatIds = completedBeatIds
-        )
-
         todayPath?.let { path ->
             HeutePathCard(
                 path = path,

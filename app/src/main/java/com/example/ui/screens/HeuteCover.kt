@@ -32,7 +32,9 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
@@ -88,11 +90,11 @@ internal fun HeuteCover(
     // Nocturne masthead badge (15 Dec 2026, owner mockup): "✦ 1 / 4 ERLEDIGT · 12 TAGE", real
     // measured values computed by the caller; null = no badge, never a placeholder.
     progressBadge: String? = null,
-    // Hero-card meta row (mockup top strip): real session position and plan minutes; -1/0 hides it.
+    // Hero-card meta row: actual completed beats. Duration stays with the start action or picker.
     sessionDoneSteps: Int = -1,
     sessionTotalSteps: Int = 0,
-    sessionPlanMinutes: Int = 0,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    timeline: (@Composable () -> Unit)? = null,
 ) {
     val ivory = DaylightColors.Ivory
     val screenWidth = LocalConfiguration.current.screenWidthDp
@@ -185,14 +187,14 @@ internal fun HeuteCover(
                 Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = DsSpace.sm, bottom = DsSpace.sm),
                 verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
             ) {
-                // Mockup meta strip: real session position + plan minutes + segmented progress.
+                // Mockup meta strip: exact completed count + segmented progress.
                 // On a solid chip (design-audit rule: never bare mono type on a bright photo).
                 if (sessionDoneSteps >= 0 && sessionTotalSteps > 0) {
                     Column(
                         Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(12.dp))
-                            .background(PaletteB.BgBase.copy(alpha = 0.55f))
+                            .background(com.example.ui.ds.Nocturne.SurfaceCard)
                             .padding(horizontal = 10.dp, vertical = 8.dp),
                         verticalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
@@ -204,12 +206,20 @@ internal fun HeuteCover(
                                 modifier = Modifier.weight(1f)
                             )
                             Text(
-                                "${sessionDoneSteps + 1} / $sessionTotalSteps" + (if (sessionPlanMinutes > 0) " · ≈ $sessionPlanMinutes MIN" else ""),
+                                "${sessionDoneSteps.coerceIn(0, sessionTotalSteps)} / $sessionTotalSteps",
                                 style = DaylightLabel.copy(fontFamily = com.example.ui.theme.JetBrainsMonoFamily, letterSpacing = 1.2.sp),
                                 color = ivory.copy(alpha = 0.85f)
                             )
                         }
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Row(
+                            Modifier.fillMaxWidth().semantics {
+                                progressBarRangeInfo = ProgressBarRangeInfo(
+                                    sessionDoneSteps.coerceIn(0, sessionTotalSteps).toFloat(),
+                                    0f..sessionTotalSteps.toFloat()
+                                )
+                            },
+                            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
                             repeat(sessionTotalSteps) { i ->
                                 Box(
                                     Modifier
@@ -228,11 +238,6 @@ internal fun HeuteCover(
                         }
                     }
                 }
-                // The caption names the city in the photo, not the subject of the plan.
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
-                    Box(Modifier.size(width = 16.dp, height = 2.dp).background(PaletteB.AccentVioletLight))
-                    Text("BERLIN", style = DaylightLabel, color = ivory.copy(alpha = 0.78f))
-                }
                 Text(
                     headline,
                     style = daylightSerif(if (compact) 30.sp else 36.sp),
@@ -250,23 +255,30 @@ internal fun HeuteCover(
                         trailingIcon = Icons.AutoMirrored.Rounded.ArrowForward, tag = "start_session_btn"
                     )
                 }
-                if (canResume || durationMinutes != null || quickLabel != null) {
-                    FlowRow(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
-                        verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
-                    ) {
-                        if (canResume && startFreshLabel != null) {
-                            AppButton(startFreshLabel, onAction, style = AppButtonStyle.Tertiary,
-                                onPhoto = true, fullWidth = false, tag = "start_session_btn")
-                        }
-                        if (quickLabel != null) {
-                            AppButton(quickLabel, onQuick, style = AppButtonStyle.Secondary,
-                                fullWidth = false, tag = "heute_quick_tempo")
-                        }
-                        if (durationMinutes != null) HeuteDurationChip(minutes = durationMinutes, onClick = onChooseDuration)
-                    }
+            }
+        }
+        // A single primary action on the photograph. Secondary controls remain visible and usable on the flat canvas.
+        val showStartFresh = resumeAvailable && startFreshLabel != null
+        if (showStartFresh || durationMinutes != null || quickLabel != null) {
+            FlowRow(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp),
+                horizontalArrangement = Arrangement.spacedBy(DsSpace.sm),
+                verticalArrangement = Arrangement.spacedBy(DsSpace.xs)
+            ) {
+                if (showStartFresh && startFreshLabel != null) {
+                    AppButton(startFreshLabel, onAction, style = AppButtonStyle.Tertiary,
+                        fullWidth = false, tag = "start_session_btn")
                 }
+                if (quickLabel != null) {
+                    AppButton(quickLabel, onQuick, style = AppButtonStyle.Tertiary,
+                        fullWidth = false, tag = "heute_quick_tempo")
+                }
+                if (durationMinutes != null) HeuteDurationChip(minutes = durationMinutes, onClick = onChooseDuration)
+            }
+        }
+        if (timeline != null) {
+            Box(Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = DsSpace.lg, bottom = DsSpace.md)) {
+                timeline()
             }
         }
         Column(
