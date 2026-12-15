@@ -12,6 +12,8 @@ on:
         default: false
       probe_curated_clips:
         description: "Also verify a real publisher clip seek, exercise unlock, and end boundary"
+        type: boolean
+        default: false
       probe_live_transcript:
         description: "Also verify free exercises from a live regional podcast transcript (external feed evidence)"
         type: boolean
