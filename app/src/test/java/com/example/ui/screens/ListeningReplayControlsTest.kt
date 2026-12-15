@@ -7,6 +7,9 @@ import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
 import com.example.HangWatchdogRule
 import com.example.audio.HybridC1AudioController
+import com.example.data.settings.PodcastSpeedPrefs
+import com.example.data.settings.podcastDataStore
+import kotlinx.coroutines.runBlocking
 import com.example.ui.components.visuallearning.ListeningReplayControls
 import com.example.ui.theme.GermanC1Theme
 import kotlinx.coroutines.CoroutineScope
@@ -34,9 +37,18 @@ class ListeningReplayControlsTest {
         val controller = HybridC1AudioController(
             ApplicationProvider.getApplicationContext(), scope
         )
+        val dataStore = ApplicationProvider.getApplicationContext<android.content.Context>().podcastDataStore
         try {
+        // Isolation (full-CI shard failure 15 Dec 2026): the card applies the persisted podcast
+        // speed from a LaunchedEffect, and on a loaded shard that read can resolve AFTER the click
+        // below and clobber it with whatever an earlier test in this fork left in the shared store.
+        // Seed a known step, wait until the card has actually applied it (proving the effect has
+        // settled), and only then click. The assertion itself is unchanged.
+        runBlocking { PodcastSpeedPrefs.write(dataStore, 0.75f) }
         compose.setContent { GermanC1Theme { ListeningReplayControls(audioController = controller) } }
-        compose.waitForIdle()
+        compose.waitUntil(timeoutMillis = 10_000) {
+            kotlin.math.abs(controller.playbackSpeed - 0.75f) < 0.01f
+        }
         for (tag in listOf("0_75", "1", "1_25", "1_5")) {
             compose.onNodeWithTag("listening_replay_speed_$tag", useUnmergedTree = true).assertExists()
         }
@@ -44,6 +56,7 @@ class ListeningReplayControlsTest {
         compose.waitForIdle()
         assertEquals(1.25f, controller.playbackSpeed, 0.001f)
         } finally {
+            runBlocking { PodcastSpeedPrefs.write(dataStore, 1.0f) }
             controller.release()
             scope.cancel()
         }
