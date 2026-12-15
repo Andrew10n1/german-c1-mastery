@@ -3,6 +3,7 @@ package com.example.ui
 import com.example.data.resource.GermanLearningResource
 import com.example.data.resource.GermanResourceFormat
 import com.example.data.resource.ResourceOrigin
+import com.example.data.resource.ResourceVerificationState
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -21,6 +22,7 @@ internal object SavedResourcesCodec {
                 .put("published", resource.publishedAt ?: JSONObject.NULL).put("access", resource.accessNoteDe)
                 .put("preferOriginal", resource.preferOriginal).put("podcastFeedId", resource.podcastFeedId ?: JSONObject.NULL)
                 .put("licenceUrl", resource.licenceUrl ?: JSONObject.NULL).put("origin", resource.origin.name)
+                .put("verificationState", resource.verificationState.name)
                 .put("roleDe", resource.roleDe ?: JSONObject.NULL).put("sessionUseDe", resource.sessionUseDe ?: JSONObject.NULL))
         }
     }.toString()
@@ -35,6 +37,7 @@ internal object SavedResourcesCodec {
             runCatching {
                 val o = arr.getJSONObject(i)
                 val format = GermanResourceFormat.valueOf(o.getString("format"))
+                val origin = ResourceOrigin.entries.firstOrNull { it.name == o.optionalString("origin") } ?: ResourceOrigin.CURATED
                 GermanLearningResource(
                     id = o.getString("id"), title = o.getString("title"), sourceName = o.getString("source"),
                     url = o.getString("url"), format = format, summaryDe = o.optString("summary"),
@@ -43,7 +46,9 @@ internal object SavedResourcesCodec {
                     preferOriginal = o.optBoolean("preferOriginal", false),
                     podcastFeedId = o.optionalString("podcastFeedId"),
                     licenceUrl = o.optionalString("licenceUrl"),
-                    origin = ResourceOrigin.entries.firstOrNull { it.name == o.optionalString("origin") } ?: ResourceOrigin.CURATED,
+                    origin = origin,
+                    verificationState = ResourceVerificationState.entries.firstOrNull { it.name == o.optionalString("verificationState") }
+                        ?: ResourceVerificationState.from(origin),
                     roleDe = o.optionalString("roleDe"), sessionUseDe = o.optionalString("sessionUseDe")
                 )
             }.getOrNull()
