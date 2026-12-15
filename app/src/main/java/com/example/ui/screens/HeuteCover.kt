@@ -116,10 +116,14 @@ internal fun HeuteCover(
                 imageRes = DaylightPlaces.hamburg,
                 focusY = 0.50f,
                 wash = listOf(0f to PaletteB.BgTop, 1f to Color.Transparent),
+                // Nocturne iteration 1 (15 Dec 2026, owner mockup): the city photograph is the
+                // hero again - bright and readable, like the mockup's Berlin card - with the
+                // scrim kept only where the type and the CTA sit. Supersedes the 12 Dec
+                // legibility-darkening the owner rejected.
                 scrim = listOf(
-                    0f to PaletteB.BgBase.copy(alpha = 0.86f),
-                    0.33f to PaletteB.BgBase.copy(alpha = 0.60f),
-                    0.70f to PaletteB.BgBase.copy(alpha = 0.90f),
+                    0f to PaletteB.BgBase.copy(alpha = 0.52f),
+                    0.33f to PaletteB.BgBase.copy(alpha = 0.28f),
+                    0.70f to PaletteB.BgBase.copy(alpha = 0.72f),
                     1f to PaletteB.BgBase
                 ),
                 modifier = Modifier.matchParentSize()
