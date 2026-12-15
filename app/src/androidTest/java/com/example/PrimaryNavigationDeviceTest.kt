@@ -9,6 +9,9 @@ import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onAllNodesWithText
@@ -319,4 +322,40 @@ class PrimaryNavigationDeviceTest {
         compose.waitUntil(10_000) { !offline() }
     }
 
+    @Test fun savedCuratedSourceRetainsItsPublisherActions() {
+        val id = "bpb-zahlen-fakten"
+        await("nav_explore")
+        compose.onNodeWithTag("nav_explore").performClick().assertIsSelected()
+        compose.onNodeWithTag("explore_section_index").performScrollToIndex(0)
+        compose.onNodeWithTag("explore_tab_MAGAZIN").performClick().assertIsSelected()
+        val card = "explore_card_$id"
+        compose.onNodeWithTag("explore_feed").performScrollToNode(hasTestTag(card))
+        compose.onNodeWithTag(card).performSemanticsAction(SemanticsActions.OnLongClick)
+        val save = "explore_card_save_$id"
+        await(save)
+        compose.onNode(hasTestTag(save) and hasText("Für später merken")).performClick()
+        compose.onNodeWithTag("nav_library").performClick().assertIsSelected()
+        await("library_filter_1")
+        compose.onNodeWithTag("library_filter_1").performClick().assertIsSelected()
+        val saved = "library_source_$id"
+        await(saved)
+        compose.onNodeWithTag(saved).assertIsDisplayed().performClick()
+        await("explore_open_original")
+        compose.onNodeWithTag("explore_study_title").assertIsDisplayed().assertTextContains("bpb · Zahlen und Fakten")
+        compose.onNodeWithTag("explore_study_web_preview").assertIsDisplayed()
+        compose.onNodeWithTag("explore_study_web_content").assertDoesNotExist()
+        val original = compose.onNodeWithTag("explore_open_original").assertIsDisplayed()
+        saveCapture("main-baseline-saved-source-action", original.captureToImage().asAndroidBitmap())
+        val automation = InstrumentationRegistry.getInstrumentation().uiAutomation
+        compose.waitUntil(10_000) {
+            fun containsOriginal(node: android.view.accessibility.AccessibilityNodeInfo?): Boolean {
+                if (node == null) return false
+                if (node.text?.toString() == "Original öffnen (extern)") return true
+                return (0 until node.childCount).any { containsOriginal(node.getChild(it)) }
+            }
+            containsOriginal(automation.rootInActiveWindow)
+        }
+        android.os.SystemClock.sleep(700)
+        capture("main-baseline-saved-source")
+    }
 }
