@@ -85,6 +85,9 @@ internal fun HeuteCover(
     // A second, quiet way in: the native-speed listen-and-say-it-back loop (null = not shown).
     quickLabel: String? = null,
     onQuick: () -> Unit = {},
+    // Nocturne masthead badge (15 Dec 2026, owner mockup): "✦ 1 / 4 ERLEDIGT · 12 TAGE", real
+    // measured values computed by the caller; null = no badge, never a placeholder.
+    progressBadge: String? = null,
     modifier: Modifier = Modifier
 ) {
     val ivory = DaylightColors.Ivory
@@ -110,16 +113,61 @@ internal fun HeuteCover(
         }
     }
 
-    Column(modifier.bleedWidth(18.dp).background(PaletteB.BgBase)) {
-        Box(Modifier.fillMaxWidth()) {
+    // Nocturne structural rebuild (15 Dec 2026, owner mockup + "it's exactly the same design we
+    // had before"): masthead on the flat canvas (eyebrow + serif "Tagesritual" + champagne badge
+    // with real values), then the session as one rounded hero card with the bright city photo,
+    // the serif session title and the iris CTA inside the card - not a full-bleed photo header.
+    Column(modifier.background(PaletteB.BgBase)) {
+        Row(
+            Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = DsSpace.sm),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(Modifier.weight(1f).padding(end = DsSpace.sm)) {
+                Text("HEUTE · ${dateline.uppercase()}", style = DaylightLabel, color = PaletteB.AccentVioletLight)
+                Text("Tagesritual", style = daylightSerif(34.sp), color = ivory, modifier = Modifier.semantics { heading() })
+            }
+            CoverPill(
+                icon = Icons.Rounded.TrendingUp,
+                label = if (useProgressLabel) "Fortschritt" else null,
+                description = "Fortschritt öffnen",
+                tag = "heute_action_fortschritt",
+                onClick = onOpenFortschritt
+            )
+            CoverPill(
+                icon = Icons.Rounded.Person,
+                label = null,
+                description = "Profil öffnen",
+                tag = "heute_action_profil",
+                onClick = onOpenProfile
+            )
+        }
+        if (progressBadge != null) {
+            Text(
+                text = progressBadge,
+                style = DaylightLabel.copy(fontFamily = com.example.ui.theme.JetBrainsMonoFamily, letterSpacing = 1.2.sp),
+                color = com.example.ui.ds.Nocturne.LesenChampagne,
+                modifier = Modifier
+                    .padding(start = 18.dp, top = DsSpace.xs)
+                    .clip(RoundedCornerShape(14.dp))
+                    .border(1.dp, com.example.ui.ds.Nocturne.LesenChampagne.copy(alpha = 0.34f), RoundedCornerShape(14.dp))
+                    .padding(horizontal = 10.dp, vertical = 5.dp)
+                    .testTag("heute_progress_badge")
+            )
+        }
+        val cardShape = RoundedCornerShape(24.dp)
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .padding(start = 18.dp, end = 18.dp, top = DsSpace.sm)
+                .clip(cardShape)
+                .border(1.dp, com.example.ui.ds.SonareCinema.rimBrush(), cardShape)
+        ) {
             DaylightPhoto(
                 imageRes = DaylightPlaces.hamburg,
                 focusY = 0.50f,
                 wash = listOf(0f to PaletteB.BgTop, 1f to Color.Transparent),
-                // Nocturne iteration 1 (15 Dec 2026, owner mockup): the city photograph is the
-                // hero again - bright and readable, like the mockup's Berlin card - with the
-                // scrim kept only where the type and the CTA sit. Supersedes the 12 Dec
-                // legibility-darkening the owner rejected.
+                // The city photograph is the hero again - bright and readable, like the mockup's
+                // Berlin card - with the scrim kept only where the type and the CTA sit.
                 scrim = listOf(
                     0f to PaletteB.BgBase.copy(alpha = 0.30f),
                     0.33f to PaletteB.BgBase.copy(alpha = 0.12f),
@@ -129,29 +177,9 @@ internal fun HeuteCover(
                 modifier = Modifier.matchParentSize()
             )
             Column(
-                Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, bottom = DsSpace.sm),
+                Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = DsSpace.sm, bottom = DsSpace.sm),
                 verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
             ) {
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f).padding(end = DsSpace.sm)) {
-                        Text("Heute", style = daylightSerif(24.sp), color = ivory)
-                        Text(dateline.uppercase(), style = DaylightLabel, color = ivory.copy(alpha = 0.82f))
-                    }
-                    CoverPill(
-                        icon = Icons.Rounded.TrendingUp,
-                        label = if (useProgressLabel) "Fortschritt" else null,
-                        description = "Fortschritt öffnen",
-                        tag = "heute_action_fortschritt",
-                        onClick = onOpenFortschritt
-                    )
-                    CoverPill(
-                        icon = Icons.Rounded.Person,
-                        label = null,
-                        description = "Profil öffnen",
-                        tag = "heute_action_profil",
-                        onClick = onOpenProfile
-                    )
-                }
                 // The caption names the city in the photo, not the subject of the plan.
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
                     Box(Modifier.size(width = 16.dp, height = 2.dp).background(PaletteB.AccentVioletLight))
@@ -163,7 +191,7 @@ internal fun HeuteCover(
                 }
                 Text(
                     headline,
-                    style = daylightSerif(if (compact) 32.sp else 40.sp),
+                    style = daylightSerif(if (compact) 30.sp else 36.sp),
                     color = ivory,
                     modifier = Modifier.semantics { heading() }.testTag("heute_cover_headline")
                 )
