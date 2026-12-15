@@ -253,6 +253,9 @@ fun CoachHomeScreen(
             // Exam Stage): it was computed here but never passed, so the
             // stage printed the subject without its Schlüsselphrase.
             phrase = stagePhrase,
+            // Lesson-entry cover (16 Dec 2026, lane D): the credited photograph of the
+            // day's lead beat, rotated deterministically per beat id (variedPillarHero).
+            hero = stageLead?.let { com.example.ui.components.variedPillarHero(it.targetPillar, it.id) },
             onOpenProfile = onOpenProfile,
             onOpenCoach = { openSubScreen(com.example.ROUTE_COACH) },
             onOpenFortschritt = { openSubScreen(com.example.ROUTE_FORTSCHRITT) },
