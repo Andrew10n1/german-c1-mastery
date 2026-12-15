@@ -329,8 +329,10 @@ class PrimaryNavigationDeviceTest {
         for (topic in listOf("adjektivendungen", "grossschreibung")) {
             val toggle = compose.onNodeWithTag("grammar_topic_toggle_$topic")
             toggle.performScrollTo().performClick()
-            val credit = compose.onNodeWithTag("grammar_topic_credit_${topic}_0")
-                .performScrollTo().assertIsDisplayed()
+            // The screen shows topic headings before it loads the example bank on IO.
+            val creditTag = "grammar_topic_credit_${topic}_0"
+            await(creditTag)
+            val credit = compose.onNodeWithTag(creditTag).performScrollTo().assertIsDisplayed()
             compose.onNodeWithTag("grammar_topic_text_$topic").assertDoesNotExist()
             if (topic == "adjektivendungen") {
                 val chart = compose.onNodeWithTag("official_grammar_adjective_chart").performScrollTo().assertIsDisplayed()
