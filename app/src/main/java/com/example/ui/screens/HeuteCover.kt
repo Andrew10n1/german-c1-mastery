@@ -123,7 +123,8 @@ internal fun HeuteCover(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(Modifier.weight(1f).padding(end = DsSpace.sm)) {
-                Text("HEUTE · ${dateline.uppercase()}", style = DaylightLabel, color = PaletteB.AccentVioletLight)
+                // One line, never wrapped: the tab already says "Heute", so the eyebrow is the date only.
+                Text(dateline.uppercase(), style = DaylightLabel, color = PaletteB.AccentVioletLight, maxLines = 1)
                 Text("Tagesritual", style = daylightSerif(34.sp), color = ivory, modifier = Modifier.semantics { heading() })
             }
             CoverPill(
