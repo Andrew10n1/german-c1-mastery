@@ -140,10 +140,13 @@ private sealed interface ArticleStageVisual {
 }
 
 /**
- * Full-bleed opening stage — the reference's atmospheric magazine cover: one
- * photograph edge to edge, the serif headline set into the light, the credit
- * kept honest underneath. Height follows the screen so the photo carries the
- * first screen on a phone and reads as a panoramic band on a desktop.
+ * In-flow article head (16 Dec 2026, lane D): the reader opens on the article
+ * itself, not a second cover. Kicker, serif headline and source line first,
+ * then the photograph as a credited in-flow band, then the lede - the text
+ * starts on the first screen. The photograph keeps its honest label
+ * ("TITELBILD DER ORIGINALSEITE" / "APP-GRAFIK · NICHT VOM ANBIETER") and its
+ * credit. Test tags unchanged: article_atmospheric_hero for an app photograph,
+ * article_hero for the publisher's own image.
  */
 @Composable
 private fun ArticleOpeningStage(
@@ -152,21 +155,10 @@ private fun ArticleOpeningStage(
     titleStyle: androidx.compose.ui.text.TextStyle,
     visual: ArticleStageVisual,
     fallbackHero: com.example.ui.components.DomainHero?,
-    modifier: Modifier = Modifier,
-    /** True when [ArticleFixedBackdrop] already paints the photo behind the whole reader (dark mode). */
-    backdropBehind: Boolean = false,
     dateLine: String? = null,
-    lede: String? = null,
-    onRead: (() -> Unit)? = null
+    lede: String? = null
 ) {
     val palette = LocalVibePalette.current
-    val screenWidthDp = LocalConfiguration.current.screenWidthDp
-    val screenHeightDp = LocalConfiguration.current.screenHeightDp
-    // Editorial rebuild (12 Dec 2026): a cover-height stage in the Lesen colour world (ember red). Over the
-    // fixed backdrop it is a full screen cover (owner reference: Dweller-style reading, 12 Dec).
-    val stageHeight = if (backdropBehind) (screenHeightDp * 0.9f).coerceIn(480f, 900f).dp
-        else (screenWidthDp * 1.25f).coerceIn(380f, 560f).dp
-    val lesen = com.example.ui.ds.SonareRooms.Lesen
     var publisherImageFailed by remember(visual) { mutableStateOf(false) }
     val appHero = when (visual) {
         is ArticleStageVisual.AppPhoto -> visual.hero
@@ -175,147 +167,90 @@ private fun ArticleOpeningStage(
     val publisher = visual as? ArticleStageVisual.Publisher
     val label = if (appHero != null) "APP-GRAFIK · NICHT VOM ANBIETER" else "TITELBILD DER ORIGINALSEITE"
     val credit = appHero?.credit ?: publisher?.creditDe
-    Box(
-        modifier = modifier
-            .fillMaxWidth()
-            .height(stageHeight)
-            .testTag(if (visual is ArticleStageVisual.AppPhoto) "article_atmospheric_hero" else "article_hero")
-    ) {
-        if (backdropBehind) {
-            // The photo is the fixed backdrop behind the reader; the cover only lays the type on it.
-        } else if (appHero != null) {
-            Image(
-                painter = painterResource(appHero.resId),
-                contentDescription = label,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.matchParentSize()
-            )
-        } else if (publisher != null) {
-            coil.compose.AsyncImage(
-                model = publisher.imageUrl,
-                contentDescription = label,
-                contentScale = ContentScale.Crop,
-                onError = { publisherImageFailed = true },
-                modifier = Modifier.matchParentSize()
-            )
-        }
-        // Scrim: a 0.55 floor rising to opaque at the bottom, so the title and
-        // credit rows sit on strong scrim; the amber kicker rides an opaque pill
-        // below instead of the photo. The scrim reads imprintStageBg (not
-        // canvasBg) so the photo stage keeps its dark scrim when the reader
-        // is in paper mode; in dark mode the two tokens are the same
-        // near-black, so nothing changes there.
-        if (!backdropBehind) Box(
-            modifier = Modifier
-                .matchParentSize()
-                .background(
-                    Brush.verticalGradient(
-                        0f to palette.imprintStageBg.copy(alpha = 0.55f),
-                        0.30f to palette.imprintStageBg.copy(alpha = 0.55f),
-                        0.55f to palette.imprintStageBg.copy(alpha = 0.70f),
-                        1f to palette.imprintStageBg
-                    )
-                )
-        )
-        // Lesen world: an ember duotone over the photo, strongest at the top, plus one lamp glow.
-        if (!backdropBehind) Box(
-            modifier = Modifier
-                .matchParentSize()
-                .background(
-                    Brush.verticalGradient(
-                        0f to lesen.glow.copy(alpha = 0.42f),
-                        0.5f to lesen.deep.copy(alpha = 0.40f),
-                        1f to androidx.compose.ui.graphics.Color.Transparent
-                    )
-                )
-        )
+    Column(modifier = Modifier.fillMaxWidth()) {
         Column(
             modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .widthIn(max = 680.dp)
                 .fillMaxWidth()
-                .padding(horizontal = DsSpace.xl, vertical = DsSpace.xl),
+                .widthIn(max = 680.dp)
+                .align(Alignment.CenterHorizontally)
+                .padding(horizontal = DsSpace.screenX)
+                .padding(top = DsSpace.lg),
             verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
         ) {
-            // Kicker on an opaque pill: amber text on a photo needs scrim >= 0.78
-            // where it sits, which would kill the photo; the pill (same pattern as
-            // the DomainHeroBand badge) is photo-independent at 8.77:1.
+            // Kicker in the Lesen skill colour (warm paper, owner direction
+            // 3 Dec 2026) on the canvas: legible on the dark ground, no pill.
             Text(
                 text = kicker,
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                color = androidx.compose.ui.graphics.Color.White,
+                color = LesenPaper,
                 maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier
-                    .background(
-                        color = lesen.glow,
-                        shape = DsShape.pill
-                    )
-                    .padding(horizontal = 10.dp, vertical = 5.dp)
+                overflow = TextOverflow.Ellipsis
             )
-            if (backdropBehind && !dateLine.isNullOrBlank()) {
+            Text(
+                text = title,
+                style = titleStyle,
+                color = palette.imprintStageText,
+                maxLines = 4,
+                overflow = TextOverflow.Ellipsis
+            )
+            if (!dateLine.isNullOrBlank()) {
                 Text(
                     text = dateLine.uppercase(),
                     style = com.example.ui.ds.DaylightLabel,
-                    color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.82f),
+                    color = palette.textSecondary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
             }
-            Text(
-                text = title,
-                style = if (backdropBehind) titleStyle.copy(
-                    fontSize = titleStyle.fontSize * 1.3f,
-                    lineHeight = titleStyle.lineHeight * 1.22f
-                ) else titleStyle,
-                color = palette.imprintStageText,
-                maxLines = if (backdropBehind) 5 else 3,
-                overflow = TextOverflow.Ellipsis
-            )
-            if (backdropBehind && (lede != null || onRead != null)) {
-                Row(
-                    modifier = Modifier.fillMaxWidth().padding(top = DsSpace.sm),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
-                ) {
-                    Text(
-                        text = lede.orEmpty(),
-                        style = com.example.ui.ds.daylightReading(14.sp).copy(lineHeight = 20.sp),
-                        color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.78f),
-                        maxLines = 4,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f)
-                    )
-                    if (onRead != null) {
-                        Row(
-                            modifier = Modifier
-                                .heightIn(min = 48.dp)
-                                .clip(DsShape.pill)
-                                .border(1.dp, androidx.compose.ui.graphics.Color.White.copy(alpha = 0.85f), DsShape.pill)
-                                .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onRead)
-                                .padding(horizontal = 18.dp, vertical = 10.dp)
-                                .testTag("article_read_cta"),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp)
-                        ) {
-                            Text(
-                                text = "ARTIKEL LESEN",
-                                style = com.example.ui.ds.DaylightLabel,
-                                color = androidx.compose.ui.graphics.Color.White
-                            )
-                            Icon(
-                                imageVector = androidx.compose.material.icons.Icons.AutoMirrored.Rounded.ArrowForward,
-                                contentDescription = null,
-                                tint = androidx.compose.ui.graphics.Color.White,
-                                modifier = Modifier.size(16.dp)
-                            )
-                        }
-                    }
-                }
+        }
+        // The photograph sits in the reading measure as a credited band - part
+        // of the article, not a cover in front of it.
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .widthIn(max = 680.dp)
+                .align(Alignment.CenterHorizontally)
+                .padding(horizontal = DsSpace.screenX)
+                .padding(top = DsSpace.md)
+                .height((LocalConfiguration.current.screenWidthDp * 0.56f).coerceIn(190f, 360f).dp)
+                .clip(RoundedCornerShape(20.dp))
+                .testTag(if (visual is ArticleStageVisual.AppPhoto) "article_atmospheric_hero" else "article_hero")
+        ) {
+            if (appHero != null) {
+                Image(
+                    painter = painterResource(appHero.resId),
+                    contentDescription = label,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.matchParentSize()
+                )
+            } else if (publisher != null) {
+                coil.compose.AsyncImage(
+                    model = publisher.imageUrl,
+                    contentDescription = label,
+                    contentScale = ContentScale.Crop,
+                    onError = { publisherImageFailed = true },
+                    modifier = Modifier.matchParentSize()
+                )
             }
-            // Source chip (4 Dec 2026, worker 4, UNCOMPILED): label sits on a glass pill so it stays legible on any
-            // photo; credit follows in a lighter tone. Same texts as before.
-            Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+            // Quiet floor scrim so the label and credit read on any photograph.
+            Box(
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .fillMaxWidth()
+                    .height(72.dp)
+                    .background(
+                        Brush.verticalGradient(
+                            0f to androidx.compose.ui.graphics.Color.Transparent,
+                            1f to palette.imprintStageBg.copy(alpha = 0.85f)
+                        )
+                    )
+            )
+            Column(
+                modifier = Modifier
+                    .align(Alignment.BottomStart)
+                    .padding(12.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
                 Text(
                     text = label,
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
@@ -323,83 +258,41 @@ private fun ArticleOpeningStage(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier
-                        .background(androidx.compose.ui.graphics.Color.White.copy(alpha = 0.14f), DsShape.pill)
+                        .background(androidx.compose.ui.graphics.Color.White.copy(alpha = 0.14f), com.example.ui.ds.DsShape.pill)
                         .padding(horizontal = 10.dp, vertical = 5.dp)
                 )
                 if (!credit.isNullOrBlank()) {
                     Text(
                         text = credit,
                         style = MaterialTheme.typography.labelSmall,
-                        color = palette.imprintStageText.copy(alpha = 0.85f),
+                        color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.85f),
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis
                     )
                 }
             }
         }
-        Box(
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .fillMaxWidth()
-                .height(3.dp)
-                .background(lesen.ink.copy(alpha = 0.9f))
-        )
+        if (!lede.isNullOrBlank()) {
+            Text(
+                text = lede,
+                style = com.example.ui.ds.daylightReading(15.sp).copy(lineHeight = 22.sp),
+                color = palette.textSecondary,
+                maxLines = 4,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .widthIn(max = 680.dp)
+                    .align(Alignment.CenterHorizontally)
+                    .padding(horizontal = DsSpace.screenX)
+                    .padding(top = DsSpace.md)
+            )
+        }
     }
 }
 
-/**
- * Fixed photo backdrop behind the whole reader (owner reference "Dweller" reading, 12 Dec 2026): the
- * article's photograph stays still while the text scrolls over it. [veil] (0 at the cover, 1 deep in the
- * text) darkens it into an ember-tinted grain wash, so body text always sits on >= 88 % ink.
- */
-@Composable
-private fun ArticleFixedBackdrop(
-    visual: ArticleStageVisual,
-    fallbackHero: com.example.ui.components.DomainHero?,
-    veil: () -> Float,
-    base: androidx.compose.ui.graphics.Color,
-    modifier: Modifier = Modifier
-) {
-    var failed by remember(visual) { mutableStateOf(false) }
-    val appHero = when (visual) {
-        is ArticleStageVisual.AppPhoto -> visual.hero
-        is ArticleStageVisual.Publisher -> if (failed) fallbackHero else null
-    }
-    val lesen = com.example.ui.ds.SonareRooms.Lesen
-    Box(modifier = modifier.fillMaxSize().background(base).testTag("article_fixed_backdrop")) {
-        if (appHero != null) {
-            Image(
-                painter = painterResource(appHero.resId),
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize()
-            )
-        } else if (visual is ArticleStageVisual.Publisher) {
-            coil.compose.AsyncImage(
-                model = visual.imageUrl,
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                onError = { failed = true },
-                modifier = Modifier.fillMaxSize()
-            )
-        }
-        // Duotone: ember at the top, ink at the foot, so a white headline reads on any photo.
-        Box(
-            Modifier.fillMaxSize().background(
-                Brush.verticalGradient(
-                    0f to lesen.glow.copy(alpha = 0.30f),
-                    0.45f to lesen.deep.copy(alpha = 0.35f),
-                    1f to base.copy(alpha = 0.92f)
-                )
-            )
-        )
-        // Scroll veil: the photo fades back as the reader moves into the text.
-        Box(
-            Modifier.fillMaxSize().graphicsLayer { alpha = (0.15f + 0.75f * veil()).coerceIn(0f, 0.9f) }.background(base)
-        )
-        com.example.ui.ds.DaylightGrain(modifier = Modifier.matchParentSize(), alpha = 0.10f)
-    }
-}
+// Approved skill accents (16 Dec 2026, via parent): Lesen is champagne - full dark UI,
+// no violet accents. Scoped to this reader; shared tokens untouched.
+private val LesenPaper = androidx.compose.ui.graphics.Color(0xFFE5C687)
 
 /** Resolves what the opening stage shows, or null when there is no photograph. */
 private fun articleStageVisualFor(
@@ -1266,7 +1159,6 @@ fun ArticleReaderOverlay(
     // nested composable so the Kotlin FIR data-flow analysis of
     // ArticleReaderOverlay stays within the 7 GB runner heap; behavior,
     // captures and call site are unchanged.
-    val readerScope = rememberCoroutineScope()
     // Card grows into the cover (12 Dec 2026): the reader opens by scaling up from card size and fading in,
     // one finite spring, so a tapped story feels like it expands into the full screen.
     val growStatic = com.example.ui.theme.renderAnimationsStatic || !com.example.ui.ds.LocalSonareReveal.current
@@ -1292,18 +1184,6 @@ fun ArticleReaderOverlay(
         // touching its scroll state: opening or closing the drawer never
         // moves the reader's line.
         Box(modifier = Modifier.fillMaxSize()) {
-        // Dark reading: the article photo is the fixed backdrop and the cover sits on it (12 Dec 2026).
-        val darkReader = palette.canvasBg.luminance() < 0.2f
-        val backdropBehind = darkReader && readyState != null && stageVisual != null
-        val coverPx = with(LocalDensity.current) { (LocalConfiguration.current.screenHeightDp * 0.9f).dp.toPx() }
-        if (backdropBehind && readyState != null && stageVisual != null) {
-            ArticleFixedBackdrop(
-                visual = stageVisual,
-                fallbackHero = editorialHeroFor(readyState.resource.sourceName, readyState.resource.heroDomain),
-                veil = { (scrollState.value / coverPx).coerceIn(0f, 1f) },
-                base = palette.canvasBg
-            )
-        }
         Column(modifier = Modifier.fillMaxSize()) {
             // Hairline reading progress: the only control that survives immersion.
             Box(
@@ -1327,7 +1207,9 @@ fun ArticleReaderOverlay(
                     modifier = Modifier
                         .fillMaxWidth(shownProgress)
                         .height(2.dp)
-                        .background(accent)
+                        // 16 Dec 2026 (lane D): the hairline takes the scoped Lesen
+                        // champagne, not the shared violet primary accent.
+                        .background(LesenPaper)
                         .testTag("article_progress_fill")
                 )
             }
@@ -1356,8 +1238,9 @@ fun ArticleReaderOverlay(
                         } else base
                     }
             ) {
-                // Full-bleed opening stage: the photograph runs edge to edge and
-                // the headline sits on it, above the text measure.
+                // In-flow article head (16 Dec 2026, lane D): headline and source
+                // first, the credited photograph as a band inside the measure -
+                // the article starts on the first screen, no cover in front of it.
                 if (readyState != null && stageVisual != null) {
                     ArticleOpeningStage(
                         title = readyState.article.title,
@@ -1371,15 +1254,11 @@ fun ArticleReaderOverlay(
                             readyState.resource.sourceName,
                             readyState.resource.heroDomain
                         ),
-                        backdropBehind = backdropBehind,
                         dateLine = listOfNotNull(
                             readyState.resource.publishedAt?.takeIf { it.isNotBlank() },
                             readyState.resource.sourceName.takeIf { it.isNotBlank() }
                         ).joinToString(" · ").ifBlank { null },
-                        lede = articleParagraphs.firstOrNull()?.removePrefix("## ")?.let(::firstSentenceOf),
-                        onRead = if (backdropBehind) ({
-                            readerScope.launch { scrollState.animateScrollTo((coverPx * 0.92f).toInt()) }
-                        }) else null
+                        lede = articleParagraphs.firstOrNull()?.removePrefix("## ")?.let(::firstSentenceOf)
                     )
                 }
                 // Editorial measure: a capped, centred column. At 840 dp the
