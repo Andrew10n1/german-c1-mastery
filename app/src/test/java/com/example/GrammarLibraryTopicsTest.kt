@@ -50,7 +50,12 @@ class GrammarLibraryTopicsTest {
     fun topicsAreLabelledAndLinkOnlyToHttpsPages() {
         assertTrue(GrammarLibraryTopics.EXPLANATION_LABEL.contains("modellgeschätzt"))
         GrammarLibraryTopics.all.forEach { t ->
-            assertTrue(t.id, t.explanationDe.length in 60..600)
+            if (t.id in setOf("adjektivendungen", "grossschreibung")) {
+                assertTrue("${t.id} must not bundle a generated explanation", t.explanationDe.isEmpty())
+                assertNotNull(t.id, t.reference)
+            } else {
+                assertTrue(t.id, t.explanationDe.length in 60..600)
+            }
             t.reference?.let { assertTrue(it.url, it.url.startsWith("https://")) }
         }
         assertEquals(GrammarLibraryTopics.all.size, GrammarLibraryTopics.all.map { it.id }.toSet().size)
