@@ -5,6 +5,7 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.provider.MediaStore
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.graphics.asAndroidBitmap
@@ -317,6 +318,39 @@ class PrimaryNavigationDeviceTest {
             radio("svc data enable")
         }
         compose.waitUntil(10_000) { !offline() }
+    }
+
+    @Test fun writingWorkspaceKeepsDraftWhenLearnerCancelsNextTask() {
+        await("nav_studio")
+        compose.onNodeWithTag("nav_studio").performClick().assertIsSelected()
+        compose.onNodeWithTag("studio_tool_schreiben").performScrollTo().performClick()
+        val format = "schreiben_filter_LESERBRIEF"
+        compose.waitUntil(30_000) {
+            runCatching { compose.onNodeWithTag(format).assertIsEnabled() }.isSuccess
+        }
+        compose.onNodeWithTag(format).performScrollTo().assertIsDisplayed()
+        capture("redesign-writing-entry")
+        compose.onNodeWithTag(format).performClick()
+        await("schreiben_start")
+        val briefing = compose.onNodeWithTag("schreiben_situation").assertIsDisplayed()
+        saveCapture("redesign-writing-brief", briefing.captureToImage().asAndroidBitmap())
+        compose.onNodeWithTag("schreiben_start").performClick()
+        await("schreiben_input")
+        val draft = "Entwurf für die Prüfung der Schreiboberfläche."
+        compose.onNodeWithTag("schreiben_input").performScrollTo().performTextInput(draft)
+        compose.onNodeWithTag("schreiben_input").assertTextContains(draft)
+        // Hide only the keyboard, not the activity; Next is a fixed action, not part of the scroller.
+        compose.activityRule.scenario.onActivity { activity ->
+            androidx.core.view.WindowInsetsControllerCompat(activity.window, activity.window.decorView)
+                .hide(androidx.core.view.WindowInsetsCompat.Type.ime())
+        }
+        compose.onNodeWithTag("schreiben_next").assertIsDisplayed().performClick()
+        await("schreiben_next_stay")
+        val stay = compose.onNodeWithTag("schreiben_next_stay").assertIsDisplayed()
+        saveCapture("redesign-writing-discard-confirmation", stay.captureToImage().asAndroidBitmap())
+        stay.performClick()
+        val retained = compose.onNodeWithTag("schreiben_input").assertTextContains(draft).assertIsDisplayed()
+        saveCapture("redesign-writing-draft-preserved", retained.captureToImage().asAndroidBitmap())
     }
 
 }
