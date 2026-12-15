@@ -48,7 +48,7 @@ class StudioModelTest {
         assertEquals(
             listOf(
                 "studio_start_listening", "studio_start_speaking", "studio_tool_alltag",
-                "studio_tool_nachsprechen", "studio_tool_aussprache"
+                "studio_tool_nachsprechen", "studio_tool_retell", "studio_tool_aussprache"
             ),
             groups[1].tiles.map { it.tag }
         )
@@ -133,7 +133,7 @@ class StudioHubTest {
     private val allTags = listOf(
         "studio_tool_review", "studio_tool_curriculum", "studio_tool_fortschritt",
         "studio_start_listening", "studio_start_speaking",
-        "studio_tool_nachsprechen", "studio_tool_aussprache",
+        "studio_tool_nachsprechen", "studio_tool_retell", "studio_tool_aussprache",
         "studio_start_reading",
         "studio_start_writing", "studio_tool_schreiben"
     )
@@ -160,6 +160,7 @@ class StudioHubTest {
                         onOpenFortschritt = { clicks += "studio_tool_fortschritt" },
                         onOpenAussprache = { clicks += "studio_tool_aussprache" },
                         onOpenNachsprechen = { clicks += "studio_tool_nachsprechen" },
+                        onOpenRetell = { clicks += "studio_tool_retell" },
                         onOpenSchreiben = { clicks += "studio_tool_schreiben" }
                     )
                 }
@@ -174,7 +175,7 @@ class StudioHubTest {
             "ueben" to listOf("studio_tool_review", "studio_tool_curriculum", "studio_tool_fortschritt"),
             "hoeren_sprechen" to listOf(
                 "studio_start_listening", "studio_start_speaking", "studio_tool_alltag",
-                "studio_tool_nachsprechen", "studio_tool_aussprache"
+                "studio_tool_nachsprechen", "studio_tool_retell", "studio_tool_aussprache"
             ),
             "lesen" to listOf("studio_start_reading"),
             "schreiben" to listOf("studio_start_writing", "studio_tool_schreiben")
