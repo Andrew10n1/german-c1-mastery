@@ -99,10 +99,6 @@ internal fun HeuteCover(
     val density = LocalDensity.current
     val compact = screenWidth < 360
     val useProgressLabel = !compact && density.fontScale <= 1.2f
-    val nextIndex = DaylightSkill.entries.indexOfFirst { it !in skillsDoneToday }
-    val nextSkill = DaylightSkill.entries.getOrNull(nextIndex)
-    val stepLabel = if (nextSkill == null) "Alle vier Lichter erledigt"
-    else "Schritt ${nextIndex + 1} von 4 · ${nextSkill.labelDe}"
     val goalReached = heuteGoalReached(minutesToday, goalMinutes)
     // Keep the existing once-daily goal haptic and persistence policy unchanged.
     val goalHaptics = com.example.ui.ds.rememberSonareFeedback()
