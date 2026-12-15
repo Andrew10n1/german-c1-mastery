@@ -195,7 +195,7 @@ internal fun StintCompletedCard(
                     color = palette.textSecondary
                 )
                 Text(
-                    text = "Du hast Fortschritte gemacht.",
+                    text = "Dein Rückblick",
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                     color = palette.textPrimary
                 )
