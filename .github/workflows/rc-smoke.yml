@@ -14,6 +14,10 @@ on:
         description: "Also verify a real publisher clip seek, exercise unlock, and end boundary"
         type: boolean
         default: false
+      probe_studio_retell:
+        description: "Also verify the Studio recording and two-take replay interaction"
+        type: boolean
+        default: false
 
 jobs:
   smoke:
@@ -72,6 +76,8 @@ jobs:
             # would show the old UI. Kill any leftover process so the fresh build owns the walk.
             adb shell am force-stop com.aistudio.germanc1.vxmqpl.debug
             mkdir -p emulator-shots
+            # Run the optional focused proof before the general walk. Reset app data only for that proof so the baseline walk uses its original start state.
+            if [ '${{ inputs.probe_studio_retell }}' = 'true' ]; then (./gradlew :app:connectedDebugAndroidTest -PallAbis=true -Pandroid.testInstrumentationRunnerArguments.class=com.example.StudioRetellDeviceTest --no-daemon --stacktrace && printf '%s\n' 'STUDIO_RETELL_RESULT: PASS' > emulator-shots/studio_retell_probe.txt) || (adb pull /sdcard/Download/sonare-studio-retell-evidence/ emulator-shots/; exit 1); adb pull /sdcard/Download/sonare-studio-retell-evidence/ emulator-shots/; adb shell pm clear com.aistudio.germanc1.vxmqpl.debug; fi
             nohup bash tools/emulator/monitor.sh > emulator-shots/monitor_stdout.txt 2>&1 &
             adb shell monkey -p com.aistudio.germanc1.vxmqpl.debug -c android.intent.category.LAUNCHER 1
             sleep 30

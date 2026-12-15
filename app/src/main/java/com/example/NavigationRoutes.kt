@@ -86,6 +86,7 @@ const val ROUTE_MEINE_QUELLEN = "meine_quellen"
 const val ROUTE_PODCASTS = "podcasts"
 const val ROUTE_VIDEO_CATALOGUE = "video_catalogue"
 // Nachsprechen (7 Dec 2026): real-voice shadowing round, its own Studio tile (was only inside Hörbuch).
+const val ROUTE_STUDIO_RETELL = "studio_retell"
 const val ROUTE_NACHSPRECHEN = "nachsprechen"
 // 12 Dec 2026: Alltagsdeutsch, the everyday spoken German core (scenario packs, native-phrase drill, fast informal listening).
 const val ROUTE_ALLTAGSDEUTSCH = "alltagsdeutsch"
@@ -151,7 +152,7 @@ internal fun dockRouteFor(route: String?): String? = when (route) {
     ROUTE_LESESAAL, ROUTE_HOERBUCH, ROUTE_LESETEXTE, ROUTE_MEINE_QUELLEN, ROUTE_PODCASTS, ROUTE_VIDEO_CATALOGUE, ROUTE_SCHNELL_HOEREN -> ROUTE_EXPLORE
     // Studio contains exercises and practice tools, not browsing catalogues.
     ROUTE_SPEAK, ROUTE_LISTENING, ROUTE_WRITING, ROUTE_FLASHCARDS, ROUTE_UBEN, ROUTE_EXAM, ROUTE_AUSSPRACHE,
-    ROUTE_LESEN_UEBUNG, ROUTE_NACHSPRECHEN, ROUTE_SCHREIBEN_AUFGABEN, ROUTE_ALLTAGSDEUTSCH, ROUTE_LEBENSTAGE -> ROUTE_STUDIO
+    ROUTE_LESEN_UEBUNG, ROUTE_STUDIO_RETELL, ROUTE_NACHSPRECHEN, ROUTE_SCHREIBEN_AUFGABEN, ROUTE_ALLTAGSDEUTSCH, ROUTE_LEBENSTAGE -> ROUTE_STUDIO
     else -> route
 }
 
