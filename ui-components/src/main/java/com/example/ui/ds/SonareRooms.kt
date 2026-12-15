@@ -17,13 +17,13 @@ class SonareRoomWorld(val name: String, val deep: Color, val glow: Color, val in
 
 object SonareRooms {
     /** Lesen: ember red, the reading-room lamp. */
-    val Lesen = SonareRoomWorld("Lesen", deep = Color(0xFF2A0A0C), glow = Color(0xFFC8302A), ink = Color(0xFFFF6B5E))
+    val Lesen = SonareRoomWorld("Lesen", deep = Nocturne.LesenDeep, glow = Nocturne.LesenChampagne, ink = Nocturne.LesenChampagne)
 
     /** Sprechen: magenta, a live voice. */
-    val Sprechen = SonareRoomWorld("Sprechen", deep = Color(0xFF26071F), glow = Color(0xFFD23C9A), ink = Color(0xFFFF7FC8))
+    val Sprechen = SonareRoomWorld("Sprechen", deep = Nocturne.SprechenDeep, glow = Nocturne.SprechenCoral, ink = Nocturne.SprechenCoral)
 
     /** Hören: deep harbour blue. */
-    val Hoeren = SonareRoomWorld("Hören", deep = Color(0xFF070F33), glow = Color(0xFF2F4BE0), ink = Color(0xFF8FA6FF))
+    val Hoeren = SonareRoomWorld("Hören", deep = Nocturne.HoerenDeep, glow = Nocturne.HoerenTeal, ink = Nocturne.HoerenTeal)
 
     /** Schreiben: the app's own violet (the connecting thread). */
     val Schreiben = SonareRoomWorld("Schreiben", deep = SonareColor.Top, glow = SonareColor.Accent, ink = SonareColor.AccentText)

@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import androidx.compose.animation.core.Animatable
+import com.example.ui.ds.Nocturne
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -42,10 +43,10 @@ import com.example.ui.ds.daylightSerif
  * flat navy surfaces, one violet accent, text on solid colours instead of alpha.
  */
 internal object SbeColors {
-    val Canvas = Color(0xFF080B18)
-    val Surface1 = Color(0xFF0F1426)
-    val Surface2 = Color(0xFF161C33)
-    val Surface3 = Color(0xFF1D2440)
+    val Canvas = Nocturne.Obsidian
+    val Surface1 = Nocturne.SurfaceCard
+    val Surface2 = Nocturne.SurfaceRaised
+    val Surface3 = Nocturne.SurfaceSheet
     val Hairline = Color.White.copy(alpha = 0.08f)
     val HairlineStrong = Color.White.copy(alpha = 0.16f)
     val TextPrimary = Color(0xFFF2F4FA)
@@ -63,10 +64,10 @@ internal object SbeColors {
  * the foundation SkillDot lands.
  */
 internal enum class SbeSkill(val dot: Color) {
-    HOEREN(Color(0xFF7F8CF2)),
-    SPRECHEN(Color(0xFFA48BF0)),
-    LESEN(Color(0xFF7C74E0)),
-    SCHREIBEN(Color(0xFFB59DF4)),
+    HOEREN(Nocturne.HoerenTeal),
+    SPRECHEN(Nocturne.SprechenCoral),
+    LESEN(Nocturne.LesenChampagne),
+    SCHREIBEN(Nocturne.SchreibenOrchid),
 }
 
 @Composable

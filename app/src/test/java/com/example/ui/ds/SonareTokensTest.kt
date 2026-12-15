@@ -22,10 +22,10 @@ class SonareTokensTest {
 
     @Test
     fun colourTokensKeepTheirSpecValues() {
-        assertEquals(Color(0xFF080B18), SonareColor.Canvas)
-        assertEquals(Color(0xFF0F1426), SonareColor.Surface1)
-        assertEquals(Color(0xFF161C33), SonareColor.Surface2)
-        assertEquals(Color(0xFF1D2440), SonareColor.Surface3)
+        assertEquals(Color(0xFF06050B), SonareColor.Canvas)
+        assertEquals(Color(0xFF141126), SonareColor.Surface1)
+        assertEquals(Color(0xFF1B1732), SonareColor.Surface2)
+        assertEquals(Color(0xFF241E42), SonareColor.Surface3)
         assertEquals(Color(0xFF8B7CF6), SonareColor.Accent)
         assertEquals(Color(0xFFD2A452), SonareColor.Gold)
         assertEquals(0.08f, SonareColor.Hairline.alpha, 0.01f)

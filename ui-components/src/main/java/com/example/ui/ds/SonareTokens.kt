@@ -24,19 +24,19 @@ import androidx.compose.ui.unit.sp
  */
 object SonareColor {
     /** App canvas. Replaces Immersive.Base 080B18, PaletteB.BgBase 07091C and the launch stage_night. */
-    val Canvas = Color(0xFF080B18)
+    val Canvas = Nocturne.Obsidian
 
     /** Top-of-screen wash behind photos and hero covers only. */
     val Top = Color(0xFF171238)
 
     /** Tiles, rows, cards. */
-    val Surface1 = Color(0xFF0F1426)
+    val Surface1 = Nocturne.SurfaceCard
 
     /** Inputs, secondary buttons, chips, dock. */
-    val Surface2 = Color(0xFF161C33)
+    val Surface2 = Nocturne.SurfaceRaised
 
     /** Sheets, dialogs, menus. */
-    val Surface3 = Color(0xFF1D2440)
+    val Surface3 = Nocturne.SurfaceSheet
 
     /** Default 1 dp rule: white 8 %. */
     val Hairline = Color.White.copy(alpha = 0.08f)

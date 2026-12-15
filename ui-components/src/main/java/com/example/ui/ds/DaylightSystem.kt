@@ -79,10 +79,10 @@ object DaylightColors {
     val Charcoal = PaletteB.BgBase
     // Skill colors re-harmonized for charcoal: no gold, no violet (owner direction).
     // Lesen = warm paper, Hoeren = teal, Sprechen = rose, Schreiben = ember-family clay.
-    val Lesen = Color(0xFF4A5AD0) // palette B (3 Dec 2026, Instinct)
-    val Hoeren = Color(0xFF6E7CFF)
-    val Sprechen = Color(0xFF9D8CFF)
-    val Schreiben = Color(0xFFB48CFF)
+    val Lesen = Nocturne.LesenChampagne // Nocturne (15 Dec 2026, owner mockup)
+    val Hoeren = Nocturne.HoerenTeal
+    val Sprechen = Nocturne.SprechenCoral
+    val Schreiben = Nocturne.SchreibenOrchid
     val Ember = PaletteB.AccentViolet // name kept for callers; now accentViolet (palette B)
 
     /** Ink of the global photo dim. */
