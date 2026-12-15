@@ -118,6 +118,11 @@ class MainActivityNavigationTest {
             ROUTE_UBEN,
             ROUTE_NACHSPRECHEN,
             ROUTE_SCHREIBEN_AUFGABEN,
+            ROUTE_BUNDESTAG_SPRECHEN,
+            ROUTE_HOEREN_UEBUNG,
+            ROUTE_AUSSPRACHE,
+            ROUTE_DIKTAT,
+            ROUTE_SATZORDNUNG,
             "session/active",
             "story/active"
         ).forEach { route ->

@@ -2144,4 +2144,12 @@ internal fun shouldHidePrimaryNavigation(route: String?, articleReaderActive: Bo
         route == ROUTE_LEBENSTAGE ||
         route == ROUTE_SCHREIBEN_AUFGABEN ||
         route == ROUTE_SPEAK ||
-        route == ROUTE_UBEN
+        route == ROUTE_UBEN ||
+        // Nocturne iteration 1 (15 Dec 2026): focused practice routes own the
+        // viewport too — the dock broke immersion on read-then-speak, guided
+        // listening, pronunciation, dictation and word-order drills.
+        route == ROUTE_BUNDESTAG_SPRECHEN ||
+        route == ROUTE_HOEREN_UEBUNG ||
+        route == ROUTE_AUSSPRACHE ||
+        route == ROUTE_DIKTAT ||
+        route == ROUTE_SATZORDNUNG
