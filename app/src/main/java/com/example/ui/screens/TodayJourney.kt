@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -10,13 +11,22 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.ChevronRight
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -26,7 +36,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.domain.engine.DailySessionBeat
 import com.example.ui.ds.DsKickerStyle
-import com.example.ui.ds.EditorialStoryCard
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.example.ui.ds.DsShape
 import com.example.ui.ds.DsSpace
@@ -110,6 +119,9 @@ internal fun TodayRoute(
      *  hero: this list then only indexes what comes after it, and renders
      *  nothing at all for an empty queue (the stage owns that moment). */
     leadInHero: Boolean = false,
+    // Nocturne timeline (15 Dec 2026, owner mockup): persisted progress of today's exact queue,
+    // so rows show done / next / open instead of a flat index.
+    completedBeatIds: Set<String> = emptySet(),
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVibePalette.current
@@ -192,7 +204,23 @@ internal fun TodayRoute(
                     tag = "start_session_btn"
                 )
             }
-            shown.drop(1).forEachIndexed { i, beat -> RouteRow(index = i + 1, beat = beat) }
+            // Mockup day timeline: connected rail, node circles, circular photo thumbs, mono
+            // eyebrows, serif titles. Done = checked node, next = ringed node, open = quiet.
+            val nextOpenId = shown.firstOrNull { it.id !in completedBeatIds }?.id
+            Column(modifier = Modifier.fillMaxWidth()) {
+                shown.drop(1).forEachIndexed { i, beat ->
+                    RouteRow(
+                        index = i + 1,
+                        beat = beat,
+                        state = when {
+                            beat.id in completedBeatIds -> RouteRowState.DONE
+                            beat.id == nextOpenId -> RouteRowState.NEXT
+                            else -> RouteRowState.OPEN
+                        },
+                        last = i + 1 == shown.lastIndex
+                    )
+                }
+            }
             if (hidden > 0) {
                 Text(
                     text = "+ $hidden weitere Einheiten",
@@ -220,57 +248,100 @@ internal fun routeSkillPhoto(type: com.example.domain.engine.DailyBeatType): Int
  * lead's standfirst already says why today. (Visual-first de-text,
  * 29 Nov 2026: the routeWhyToday line under each of rows 02/03 is gone.) */
 @Composable
-private fun RouteRow(index: Int, beat: DailySessionBeat) {
+private enum class RouteRowState { DONE, NEXT, OPEN }
+
+@Composable
+private fun RouteRow(index: Int, beat: DailySessionBeat, state: RouteRowState, last: Boolean) {
     val palette = LocalVibePalette.current
-    // 2 Dec 2026 (Instinct, UNVERIFIED until CI): a beat whose type is one skill gets that
-    // skill's own photograph as an image-first card. Types without a matching photo keep
-    // the ruled text row, so no generic hero is ever shown over an unrelated lesson.
+    // Nocturne timeline row (15 Dec 2026, owner mockup): rail node + circular photo thumb +
+    // mono eyebrow + serif title. Numbers are the beat's own position and estimate - real data.
     val skillPhoto = routeSkillPhoto(beat.beatType)
-    if (skillPhoto != null) {
-        EditorialStoryCard(
-            imageRes = skillPhoto,
-            kicker = "0${index + 1}  ·  " + beat.beatType.shortSectorLabel.uppercase() + "  ·  " + beat.estimatedMinutes + " MIN",
-            title = SessionStepTitles.display(beat.beatType, beat.title),
-            modifier = Modifier.testTag("today_path_node_$index")
-        )
-        return
+    val nodeColor = when (state) {
+        RouteRowState.DONE -> com.example.ui.ds.Nocturne.Iris
+        RouteRowState.NEXT -> com.example.ui.ds.Nocturne.Iris
+        RouteRowState.OPEN -> palette.textSecondary.copy(alpha = 0.45f)
     }
-    Column(modifier = Modifier.fillMaxWidth().testTag("today_path_node_$index")) {
+    Row(
+        modifier = Modifier.fillMaxWidth().testTag("today_path_node_$index"),
+        horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
+    ) {
+        // Rail: a continuous 2dp line through the rows, the node circle on top.
         Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(1.dp)
-                .background(palette.textSecondary.copy(alpha = 0.25f))
-        )
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = DsSpace.md),
-            horizontalArrangement = Arrangement.spacedBy(DsSpace.md)
+            modifier = Modifier.width(36.dp).heightIn(min = 72.dp),
+            contentAlignment = Alignment.TopCenter
         ) {
-            Text(
-                text = "0${index + 1}",
-                style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                color = com.example.ui.ds.HubAccent.Coach.glow
-            )
-            Column(
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(2.dp)
-            ) {
-                Text(
-                    text = beat.beatType.shortSectorLabel.uppercase() + "  ·  " + beat.estimatedMinutes + " MIN",
-                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp),
-                    color = palette.textSecondary
-                )
-                Text(
-                    text = SessionStepTitles.display(beat.beatType, beat.title),
-                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
-                    color = palette.textPrimary,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
+            if (!last) {
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.TopCenter)
+                        .padding(top = 18.dp)
+                        .width(2.dp)
+                        .height(60.dp)
+                        .background(palette.textSecondary.copy(alpha = 0.22f))
                 )
             }
+            Box(
+                modifier = Modifier
+                    .padding(top = 8.dp)
+                    .size(28.dp)
+                    .clip(CircleShape)
+                    .background(
+                        when (state) {
+                            RouteRowState.DONE -> com.example.ui.ds.Nocturne.Iris
+                            else -> palette.canvasBg
+                        }
+                    )
+                    .border(1.5.dp, nodeColor, CircleShape),
+                contentAlignment = Alignment.Center
+            ) {
+                if (state == RouteRowState.DONE) {
+                    Icon(Icons.Rounded.Check, contentDescription = "Erledigt", tint = palette.canvasBg, modifier = Modifier.size(16.dp))
+                } else {
+                    Text(
+                        text = "0${index + 1}",
+                        style = MaterialTheme.typography.labelSmall.copy(fontFamily = com.example.ui.theme.JetBrainsMonoFamily),
+                        color = nodeColor
+                    )
+                }
+            }
         }
+        if (skillPhoto != null) {
+            Image(
+                painter = painterResource(skillPhoto),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier
+                    .padding(top = 6.dp)
+                    .size(44.dp)
+                    .clip(CircleShape)
+            )
+        }
+        Column(
+            modifier = Modifier.weight(1f).padding(top = 6.dp),
+            verticalArrangement = Arrangement.spacedBy(3.dp)
+        ) {
+            Text(
+                text = "0${index + 1} · ${beat.beatType.shortSectorLabel.uppercase()} · ${beat.estimatedMinutes} MIN.",
+                style = MaterialTheme.typography.labelSmall.copy(
+                    fontFamily = com.example.ui.theme.JetBrainsMonoFamily,
+                    letterSpacing = 1.2.sp
+                ),
+                color = com.example.ui.ds.Nocturne.LesenChampagne
+            )
+            Text(
+                text = SessionStepTitles.display(beat.beatType, beat.title),
+                style = com.example.ui.ds.daylightSerif(20.sp),
+                color = palette.textPrimary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+        Icon(
+            Icons.Rounded.ChevronRight,
+            contentDescription = null,
+            tint = palette.textSecondary,
+            modifier = Modifier.padding(top = 18.dp).size(20.dp)
+        )
     }
 }
 

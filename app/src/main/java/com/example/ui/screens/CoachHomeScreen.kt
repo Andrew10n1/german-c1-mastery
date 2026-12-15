@@ -306,7 +306,8 @@ fun CoachHomeScreen(
             emptyHeadline = directive.headline,
             emptyBadgeText = directive.badgeText,
             onExplore = { openSubScreen("explore") },
-            leadInHero = true
+            leadInHero = true,
+            completedBeatIds = completedBeatIds
         )
 
         // "Heute im Detail" (7 Dec 2026, UX slice B2): the secondary blocks live in one calm section
