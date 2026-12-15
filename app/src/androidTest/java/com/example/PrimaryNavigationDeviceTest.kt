@@ -9,6 +9,9 @@ import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.assertIsEnabled
+import com.example.audio.NativeSpeedClipsLoader
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onAllNodesWithText
@@ -317,6 +320,43 @@ class PrimaryNavigationDeviceTest {
             radio("svc data enable")
         }
         compose.waitUntil(10_000) { !offline() }
+    }
+
+    @Test fun heuteReplayStartsTheRealPublisherClipAndReturnsToHeute() {
+        await("nav_session")
+        compose.onNodeWithTag("nav_session").assertIsSelected()
+        compose.onNodeWithTag("heute_quick_tempo").performScrollTo().performClick()
+        await("schnell_hoeren_title")
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val catalogue = NativeSpeedClipsLoader.load(context).getOrThrow()
+        val firstRanked = NativeSpeedClipsLoader.byTempo(catalogue.clips).first()
+        val clip = "schnell_hoeren_clip_${firstRanked.id}"
+        await(clip)
+        compose.onNodeWithTag(clip).performScrollTo().performClick()
+        val original = "schnell_hoeren_original"
+        val play = hasTestTag(original) and hasText("Original hören")
+        val pause = hasTestTag(original) and hasText("Original pausieren")
+        // The existing cue auto-plays once prepared. Wait for its settled Replay state,
+        // then trigger a new real play from the learner's control, with no fake media seam.
+        compose.waitUntil(50_000) { compose.onAllNodes(play).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNode(play).assertIsEnabled().assertIsDisplayed()
+        compose.onNodeWithTag("schnell_hoeren_line").assertDoesNotExist()
+        compose.onNodeWithTag("schnell_hoeren_consent_card").assertDoesNotExist()
+        saveCapture("redesign-publisher-ready", compose.onNode(play).captureToImage().asAndroidBitmap())
+        compose.onNode(play).performClick()
+        compose.waitUntil(8_000) { compose.onAllNodes(pause).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNode(pause).assertIsDisplayed()
+        saveCapture("redesign-publisher-playing", compose.onNode(pause).captureToImage().asAndroidBitmap())
+        compose.waitUntil(12_000) { compose.onAllNodes(play).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("schnell_hoeren_transcript_toggle").performScrollTo().performClick()
+        await("schnell_hoeren_line")
+        val line = compose.onNodeWithTag("schnell_hoeren_line").performScrollTo().assertIsDisplayed()
+        saveCapture("redesign-publisher-transcript", line.captureToImage().asAndroidBitmap())
+        back()
+        await("schnell_hoeren_title")
+        back()
+        await("heute_quick_tempo")
+        compose.onNodeWithTag("nav_session").assertIsSelected()
     }
 
 }

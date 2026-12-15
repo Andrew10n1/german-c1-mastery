@@ -17,20 +17,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowForward
-import androidx.compose.material.icons.rounded.Mic
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material.icons.rounded.Stop
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -53,9 +44,7 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
@@ -77,7 +66,6 @@ import com.example.ui.ds.ImmersiveBackdrop
 import com.example.ui.ds.ImmersiveButton
 import com.example.ui.ds.ImmersiveTopBar
 import com.example.ui.ds.SkillAccent
-import com.example.ui.ds.daylightReading
 import com.example.ui.ds.daylightSerif
 import com.example.ui.theme.renderAnimationsStatic
 import kotlinx.coroutines.Dispatchers
@@ -195,7 +183,11 @@ private fun androidx.compose.foundation.layout.ColumnScope.ClipPicker(clips: Lis
 }
 
 @Composable
-private fun androidx.compose.foundation.layout.ColumnScope.MirrorPane(clip: NativeSpeedClip, onClose: () -> Unit, onTyping: () -> Unit) {
+private fun androidx.compose.foundation.layout.ColumnScope.MirrorPane(
+    clip: NativeSpeedClip,
+    onClose: () -> Unit,
+    onTyping: () -> Unit,
+) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val uri = LocalUriHandler.current
@@ -208,7 +200,12 @@ private fun androidx.compose.foundation.layout.ColumnScope.MirrorPane(clip: Nati
     var armedFor by remember(clip.id) { mutableIntStateOf(-1) }
     var ready by remember(clip.id) { mutableStateOf(false) }
     var failed by remember(clip.id) { mutableStateOf(false) }
+    var originalPlaying by remember(clip.id) { mutableStateOf(false) }
+    var transcriptVisible by rememberSaveable(clip.id, index) { mutableStateOf(false) }
+    var showMicConsent by remember(clip.id, index) { mutableStateOf(false) }
     var consent by remember { mutableStateOf<Boolean?>(null) }
+    var consentSaving by remember { mutableStateOf(false) }
+    var consentWriteFailed by remember { mutableStateOf(false) }
     var hasPerm by remember {
         mutableStateOf(ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED)
     }
@@ -224,13 +221,29 @@ private fun androidx.compose.foundation.layout.ColumnScope.MirrorPane(clip: Nati
     }
     // Parked under Robolectric: an endless ticker keeps the test scheduler busy forever.
     if (!renderAnimationsStatic) {
-        LaunchedEffect(player) { while (true) { delay(60); player.tickSegment() } }
+        LaunchedEffect(player) {
+            while (true) {
+                delay(60)
+                player.tickSegment()
+                originalPlaying = player.isPlaying()
+            }
+        }
     }
     val line = lines.getOrNull(index)
 
     // Step 1 of the loop: the line plays by itself at native speed as soon as it is ready; a retry never replays it.
+    fun pauseOriginal() {
+        player.pause()
+        originalPlaying = false
+    }
+    fun playLine() {
+        val target = line ?: return
+        if (!ready || failed || speech.isListening) return
+        player.setSpeed(speed)
+        originalPlaying = player.playSegment(target.startMs, target.endMs)
+    }
     LaunchedEffect(ready, index) {
-        if (ready && line != null && marks.isEmpty()) { player.setSpeed(speed); player.playSegment(line.startMs, line.endMs) }
+        if (marks.isEmpty()) playLine()
     }
     // Step 3: score once the recogniser has delivered its final text for the line that was armed.
     LaunchedEffect(speech.isListening, speech.finalTranscription, armedFor) {
@@ -245,20 +258,33 @@ private fun androidx.compose.foundation.layout.ColumnScope.MirrorPane(clip: Nati
             haptic(ShadowingResultLogic.hapticFor(if (total == 0) 0 else heard * 100 / total))
         }
     }
+    var pendingMicLine by rememberSaveable(clip.id) { mutableIntStateOf(-1) }
     val micLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         hasPerm = granted
-        if (granted && line != null) { armedFor = index; marks = emptyList(); speech.startListening() }
+        val requestedLine = pendingMicLine
+        pendingMicLine = -1
+        if (granted && consent == true && line != null && requestedLine == index) {
+            pauseOriginal()
+            armedFor = index
+            marks = emptyList()
+            speech.startListening()
+        }
     }
-    fun playLine() { line?.let { player.setSpeed(speed); player.playSegment(it.startMs, it.endMs) } }
     fun toggleRecord() {
         when {
             speech.isListening -> speech.stopListening()
-            consent != true -> Unit
-            hasPerm -> { player.pause(); marks = emptyList(); armedFor = index; speech.startListening() }
-            else -> micLauncher.launch(Manifest.permission.RECORD_AUDIO)
+            consent == false -> { showMicConsent = true }
+            consent == null -> Unit
+            hasPerm -> { pauseOriginal(); marks = emptyList(); armedFor = index; speech.startListening() }
+            else -> {
+                pauseOriginal()
+                pendingMicLine = index
+                micLauncher.launch(Manifest.permission.RECORD_AUDIO)
+            }
         }
     }
     fun next() {
+        pauseOriginal()
         if (speech.isListening) speech.stopListening()
         val (h, t) = schnellHoerenHeard(marks)
         heardSum += h; totalSum += t
@@ -285,87 +311,65 @@ private fun androidx.compose.foundation.layout.ColumnScope.MirrorPane(clip: Nati
         return
     }
 
-    // Hero: the line itself, large. After an attempt each word shows what the recogniser heard.
-    Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.Center) {
-        if (marks.isEmpty()) {
-            Text(line!!.text, style = daylightReading(30.sp, 1.45f), color = Color.White, modifier = Modifier.testTag("schnell_hoeren_line"))
-        } else {
-            MarkedSentenceText(marks, Modifier.testTag("schnell_hoeren_line"), fontSize = 30.sp)
-            val (heard, total) = schnellHoerenHeard(marks)
-            Spacer(Modifier.height(16.dp))
-            GlassChip("$heard von $total gehört", Modifier.testTag("schnell_hoeren_result"))
-        }
-        speech.errorMessage?.takeIf { armedFor == index }?.let {
-            Spacer(Modifier.height(10.dp))
-            Text(it, style = sLabel(13), color = SchnellMuted)
-        }
-        if (failed) {
-            Spacer(Modifier.height(10.dp))
-            Text("Die Aufnahme lässt sich gerade nicht laden.", style = sLabel(13), color = SchnellMuted, modifier = Modifier.testTag("schnell_hoeren_error"))
-        }
-        if (consent == false) {
-            Spacer(Modifier.height(18.dp))
+    // Keep transport first and in the same location when optional text or permission is revealed.
+    val deskModifier = Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())
+    Column(deskModifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        NativeListeningDeskControls(
+            speed = speed,
+            ready = ready && !failed,
+            consent = consent,
+            listening = speech.isListening,
+            originalPlaying = originalPlaying,
+            audioFailed = failed,
+            hasMarks = marks.isNotEmpty(),
+            micLevel = speech.rmsLevel,
+            onReplay = { if (player.isPlaying()) pauseOriginal() else playLine() },
+            onRecord = ::toggleRecord,
+            onNext = ::next,
+            onSpeed = { speed = if (speed == 1.0f) 0.75f else 1.0f },
+            onTyping = { pauseOriginal(); onTyping() },
+            onSource = if (!clip.episodeUrl.startsWith("https://")) null else ({ pauseOriginal(); uri.openUri(clip.episodeUrl) }),
+        )
+        if (showMicConsent && consent == false) {
             Column(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Immersive.Surface1).padding(16.dp).testTag("schnell_hoeren_consent_card"),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Immersive.Surface1)
+                    .padding(16.dp).testTag("schnell_hoeren_consent_card"),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 Text("Mikrofon zum Nachsprechen erlauben?", style = sLabel(16, FontWeight.SemiBold), color = Color.White)
+                Text("Nur zum Aufnehmen. Du kannst die Zustimmung im Profil widerrufen.", color = SchnellMuted)
                 ImmersiveButton("Erlauben", {
-                    consent = true
-                    scope.launch { context.applicationContext.contentDataStore.edit { it[ContentPrefs.VOICE_RECORDING_CONSENT] = true } }
-                }, "schnell_hoeren_consent", accent = SkillAccent.Sprechen)
+                    if (!consentSaving) {
+                        consentSaving = true
+                        consentWriteFailed = false
+                        scope.launch {
+                            try {
+                                context.applicationContext.contentDataStore.edit { it[ContentPrefs.VOICE_RECORDING_CONSENT] = true }
+                                consent = true
+                                showMicConsent = false
+                            } catch (_: java.io.IOException) {
+                                consentWriteFailed = true
+                            } finally {
+                                consentSaving = false
+                            }
+                        }
+                    }
+                }, "schnell_hoeren_consent", accent = SkillAccent.Sprechen, enabled = !consentSaving)
+                ImmersiveButton("Nicht jetzt", { showMicConsent = false }, "schnell_hoeren_consent_dismiss",
+                    primary = false, accent = SkillAccent.Sprechen, enabled = !consentSaving)
+                if (consentWriteFailed) Text("Zustimmung konnte nicht gespeichert werden. Versuch es erneut.", color = SchnellMuted,
+                    modifier = Modifier.testTag("schnell_hoeren_consent_write_error"))
             }
         }
+        NativeListeningDeskLine(
+            text = requireNotNull(line).text,
+            marks = marks,
+            show = clip.show,
+            embedded = false,
+            error = speech.errorMessage?.takeIf { armedFor == index },
+            audioFailed = failed,
+            transcriptVisible = transcriptVisible,
+            onToggleTranscript = { transcriptVisible = !transcriptVisible },
+        )
     }
-    MicLevelMeter(speech.rmsLevel, speech.isListening)
-    Spacer(Modifier.height(8.dp))
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
-        SchnellPill(if (speed == 1.0f) "1×" else "0,75×", "Tempo wechseln", "schnell_hoeren_speed") { speed = if (speed == 1.0f) 0.75f else 1.0f }
-        Spacer(Modifier.width(10.dp))
-        SchnellPill("Tippen", "Als Diktat tippen", "schnell_hoeren_typing_btn") { player.pause(); onTyping() }
-        if (clip.episodeUrl.startsWith("https://")) {
-            Spacer(Modifier.width(10.dp))
-            SchnellPill("Quelle", "Folge beim Anbieter öffnen", "schnell_hoeren_source") { uri.openUri(clip.episodeUrl) }
-        }
-    }
-    Spacer(Modifier.height(14.dp))
-    Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.Bottom) {
-        SchnellRoundAction(Icons.Rounded.PlayArrow, "Original", 60.dp, "schnell_hoeren_original", enabled = ready) { playLine() }
-        SchnellRoundAction(
-            when { speech.isListening -> Icons.Rounded.Stop; marks.isNotEmpty() -> Icons.Rounded.Refresh; else -> Icons.Rounded.Mic },
-            when { speech.isListening -> "Stopp"; marks.isNotEmpty() -> "Nochmal"; else -> "Sprechen" },
-            92.dp, "schnell_hoeren_record", primary = true, enabled = consent == true || speech.isListening
-        ) { toggleRecord() }
-        SchnellRoundAction(Icons.AutoMirrored.Rounded.ArrowForward, "Weiter", 60.dp, "schnell_hoeren_next") { next() }
-    }
-}
-
-/** A round icon button with a one-word caption underneath; the mic is the big violet one. */
-@Composable
-private fun SchnellRoundAction(icon: androidx.compose.ui.graphics.vector.ImageVector, caption: String, size: Dp, tag: String,
-                        primary: Boolean = false, enabled: Boolean = true, onClick: () -> Unit) {
-    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Box(
-            Modifier.size(size).clip(CircleShape)
-                .background(if (primary) Immersive.Violet else Immersive.Surface2)
-                .clickable(enabled = enabled, onClickLabel = caption, role = Role.Button, onClick = onClick)
-                .testTag(tag),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(icon, contentDescription = caption,
-                tint = if (primary) Immersive.OnViolet else Color.White.copy(alpha = if (enabled) 1f else 0.4f),
-                modifier = Modifier.size(size * 0.42f))
-        }
-        Text(caption, style = sLabel(12), color = SchnellMuted, textAlign = TextAlign.Center)
-    }
-}
-
-@Composable
-private fun SchnellPill(text: String, description: String, tag: String, onClick: () -> Unit) {
-    Box(
-        Modifier.heightIn(min = 40.dp).clip(RoundedCornerShape(50)).background(Immersive.Glass)
-            .clickable(onClickLabel = description, role = Role.Button, onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 8.dp).testTag(tag),
-        contentAlignment = Alignment.Center
-    ) { Text(text, style = sLabel(13, FontWeight.Medium), color = Color.White) }
 }
