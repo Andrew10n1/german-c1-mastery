@@ -22,7 +22,7 @@ import org.junit.runner.RunWith
 import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** The curated colloquial clip section on the podcast detail (10 Dec 2026): listen-first, labels, exercise flow. */
+/** The curated colloquial clip section on the podcast detail (10 Dec 2026): listen-first, exact source, exercise flow. */
 @RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "w411dp-h891dp-xxhdpi")
 class HoerenUebungClipsSectionTest {
@@ -50,8 +50,7 @@ class HoerenUebungClipsSectionTest {
         id = "c1", catalogueEntryId = "e1", showId = "s1", titleDe = "Folge", publisher = "P",
         audioUrl = "https://example.org/folge.mp3", startSec = 60, durationSec = 90,
         licenseName = "Alle Rechte vorbehalten", attributionDe = "Quelle: P.", levelDe = "C1",
-        transcriptDe = "das ist das maschinelle transkript des ausschnitts",
-        transcriptStatusDe = "KI-Transkript per Spracherkennung, kann Fehler enthalten",
+        focusDe = "Eine Antwort im Gespräch einordnen",
         exerciseLabelDe = "Übungen von Instinct aus dem KI-Transkript erzeugt, nicht von Menschen geprüft",
         mc = listOf(
             HoerenClipExerciseMc("m1", "Worum geht es?", listOf("Um A", "Um B", "Um C", "Um D"), 1, "Er sagt B.")
@@ -60,7 +59,7 @@ class HoerenUebungClipsSectionTest {
             HoerenClipExerciseRegister("r1", "Was heißt „nee“?", "Gesprochenes „nein“.", "Nur umgangssprachlich.")
         ),
         vocab = listOf(
-            HoerenClipVocab("v1", "nee", "nee also findet man mich", "Gesprochenes nein.", "nein", "Nee, heute nicht.")
+            HoerenClipVocab("v1", "nee", "Die Sprecherin korrigiert eine Vermutung.", "Gesprochenes nein.", "nein", "Nee, heute nicht.")
         )
     )
 
@@ -81,26 +80,28 @@ class HoerenUebungClipsSectionTest {
         compose.onNodeWithTag("hoeren_umgang_clips").assertDoesNotExist()
     }
 
-    @Test fun listenFirstThenTranscriptAndExercisesUnlockWithLabels() {
+    @Test fun aClipWithADifferentUrlIsNotOffered() {
+        show(listOf(clip.copy(audioUrl = "https://example.org/unreviewed.mp3")))
+        compose.onNodeWithTag("hoeren_umgang_clips").assertDoesNotExist()
+    }
+
+    @Test fun listenFirstThenExercisesUnlockWithLabels() {
         val played = mutableListOf<HoerenUmgangClip>()
         show(listOf(clip), played)
         compose.onNodeWithTag("huc_title").assertIsDisplayed()
-        // Before listening: neither transcript nor exercises.
-        compose.onNodeWithTag("huc_clip_c1_text").assertDoesNotExist()
+        // Before listening: exercises stay hidden.
+        compose.onNodeWithTag("huc_clip_c1_focus").assertIsDisplayed()
         compose.onNodeWithTag("huc_q_m1_q").assertDoesNotExist()
         compose.onNodeWithTag("huc_clip_c1_play").performClick()
         assertEquals(1, played.size)
         assertEquals("c1", played[0].id)
-        compose.onNodeWithTag("huc_clip_c1_reveal").performClick()
-        compose.onNodeWithTag("huc_clip_c1_text").assertIsDisplayed()
-        compose.onNodeWithTag("huc_clip_c1_tstatus").assertIsDisplayed()
         // Exercises: MC answer flow with feedback.
         compose.onNodeWithTag("huc_q_m1_opt_0").performClick()
         compose.onNodeWithTag("huc_q_m1_feedback").assertIsDisplayed()
         // Register reveal.
         compose.onNodeWithTag("huc_r_r1_show").performClick()
         compose.onNodeWithTag("huc_r_r1_a").assertIsDisplayed()
-        // Vocab with its ASR quote and the machine label.
+        // Vocab with its own context and the machine label.
         compose.onNodeWithTag("huc_v_v1_quote").assertIsDisplayed()
         compose.onNodeWithTag("huc_clip_c1_elabel").assertIsDisplayed()
     }

@@ -37,11 +37,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /**
- * "Übungen zu dieser Folge" (10 Dec 2026, owner directive item 7c): the curated, ear-checked colloquial
- * clips of c1_hoeren_umgang_clips.json, surfaced on the catalogue episode they were cut from. Same
- * listen-first honesty as PodcastClipsSection: the machine transcript and the exercises unlock only
- * after the clip was started, and both carry their labels (ASR transcript; exercises machine-generated
- * from it, not human-reviewed). Nothing is stored.
+ * Source-backed podcast excerpts with listen-first exercises. The podcast's own transcript controls
+ * are separate; the public exercise pack never contains a copy of the recording or transcript.
  *
  * Test seams: [clips] replaces the asset load, [onPlay] the real stream. Renders nothing when the
  * episode has no curated clips.
@@ -55,16 +52,12 @@ internal fun HoerenUebungClipsSection(
     onPlay: ((HoerenUmgangClip) -> Unit)? = null
 ) {
     val context = LocalContext.current
-    val ready by produceState<List<HoerenUmgangClip>?>(clips, entry.id) {
-        if (clips != null) {
-            value = clips.filter { it.catalogueEntryId == entry.id }
-        } else {
-            value = withContext(Dispatchers.IO) {
-                HoerenUmgangClipsLoader.load(context).getOrNull()?.clips?.filter { it.catalogueEntryId == entry.id }
-            }.orEmpty()
+    val ready by produceState(clips, context) {
+        if (clips == null) {
+            value = withContext(Dispatchers.IO) { HoerenUmgangClipsLoader.load(context).getOrNull()?.clips }
         }
     }
-    val mine = ready.orEmpty()
+    val mine = (clips ?: ready).orEmpty().filter { it.matches(entry) && it.audioUrl == episode.audioUrl }
     if (mine.isEmpty()) return
 
     val shape = RoundedCornerShape(16.dp)
@@ -80,30 +73,45 @@ internal fun HoerenUebungClipsSection(
     ) {
         UcText("Übungen zu dieser Folge", 20.sp, SbeColors.TextPrimary, "huc_title")
         UcText(
-            "Erst hören, dann üben. Transkript und Übungen sind maschinell erstellt und entsprechend gekennzeichnet.",
+            "Hör zuerst den Ausschnitt. Danach kannst du dein Verständnis und die Sprache im Gespräch prüfen.",
             13.sp, SbeColors.TextSecondary, "huc_note"
         )
         val audio: HybridC1AudioController? = if (onPlay == null) rememberHybridC1AudioController() else null
-        var playingId by remember { mutableStateOf<String?>(null) }
-        val heard = remember(entry.id) { mutableStateListOf<String>() }
-        val shown = remember(entry.id) { mutableStateListOf<String>() }
-        DisposableEffect(Unit) { onDispose { audio?.stop() } }
+        var playingId by remember(entry.id, episode.audioUrl) { mutableStateOf<String?>(null) }
+        val heard = remember(entry.id, episode.audioUrl) { mutableStateListOf<String>() }
+        DisposableEffect(audio, episode.audioUrl) { onDispose { audio?.stop() } }
         val position = audio?.positionMs ?: 0
-        LaunchedEffect(position, playingId) {
+        val playing = audio?.isPlaying == true
+        LaunchedEffect(position, playing, playingId) {
             val clip = mine.firstOrNull { it.id == playingId } ?: return@LaunchedEffect
-            if (audio != null && audio.isPlaying && position >= clip.endSec * 1000L) { audio.pause(); playingId = null }
+            if (audio != null && playing) {
+                if (position >= clip.endSec * 1000L) {
+                    audio.stop()
+                    playingId = null
+                } else if (position > clip.startSec * 1000L && clip.id !in heard) {
+                    heard += clip.id
+                }
+            }
         }
         mine.forEach { clip ->
             UcClipCard(
                 clip = clip,
                 heard = clip.id in heard,
-                transcriptShown = clip.id in shown,
+                loading = playingId == clip.id && audio?.isLoading == true,
+                playing = playingId == clip.id && playing,
+                error = if (playingId == clip.id) audio?.errorMessage else null,
                 onPlayClick = {
-                    if (clip.id !in heard) heard += clip.id
-                    playingId = clip.id
-                    if (onPlay != null) onPlay(clip) else audio?.playPodcastFrom(episode, clip.startSec * 1000)
-                },
-                onRevealTranscript = { if (clip.id !in shown) shown += clip.id }
+                    if (playingId == clip.id && audio?.isPlaying == true) {
+                        audio.stop()
+                        playingId = null
+                    } else if (onPlay != null) {
+                        onPlay(clip)
+                        if (clip.id !in heard) heard += clip.id
+                    } else {
+                        playingId = clip.id
+                        audio?.playPodcastFrom(episode, clip.startSec * 1000)
+                    }
+                }
             )
         }
     }
@@ -113,9 +121,10 @@ internal fun HoerenUebungClipsSection(
 private fun UcClipCard(
     clip: HoerenUmgangClip,
     heard: Boolean,
-    transcriptShown: Boolean,
-    onPlayClick: () -> Unit,
-    onRevealTranscript: () -> Unit
+    loading: Boolean,
+    playing: Boolean,
+    error: String?,
+    onPlayClick: () -> Unit
 ) {
     val picks = remember(clip.id) { mutableStateMapOf<String, Int>() }
     val regShown = remember(clip.id) { mutableStateListOf<String>() }
@@ -129,20 +138,21 @@ private fun UcClipCard(
             "Ausschnitt ${clipTimeDe(clip.startSec * 1000L)} bis ${clipTimeDe(clip.endSec * 1000L)} · ${clip.durationSec} s",
             15.sp, SbeColors.TextPrimary, "huc_clip_${clip.id}_title"
         )
+        UcText(clip.focusDe, 14.sp, SbeColors.TextSecondary, "huc_clip_${clip.id}_focus")
         AppButton(
-            text = if (heard) "Ausschnitt nochmal hören" else "Ausschnitt hören",
+            text = when {
+                loading -> "Ausschnitt lädt …"
+                playing -> "Ausschnitt stoppen"
+                heard -> "Ausschnitt nochmal hören"
+                else -> "Ausschnitt hören"
+            },
             onClick = onPlayClick,
+            enabled = !loading,
             style = AppButtonStyle.Secondary,
             tag = "huc_clip_${clip.id}_play"
         )
+        if (error != null) UcText(error, 13.sp, SbeColors.TextSecondary, "huc_clip_${clip.id}_error")
         if (!heard) return@Column
-
-        if (transcriptShown) {
-            UcText(clip.transcriptDe, 15.sp, SbeColors.TextPrimary, "huc_clip_${clip.id}_text")
-            UcText(clip.transcriptStatusDe, 12.sp, SbeColors.TextSecondary, "huc_clip_${clip.id}_tstatus")
-        } else {
-            AppButton(text = "Transkript zeigen", onClick = onRevealTranscript, style = AppButtonStyle.Tertiary, tag = "huc_clip_${clip.id}_reveal")
-        }
 
         UcText("Verständnis", 17.sp, SbeColors.TextPrimary, "huc_clip_${clip.id}_mc_head")
         clip.mc.forEach { q ->
@@ -192,7 +202,7 @@ private fun UcClipCard(
         clip.vocab.forEach { v ->
             Column(Modifier.fillMaxWidth().testTag("huc_v_${v.id}"), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 UcText(v.expression, 15.sp, SbeColors.TextPrimary, "huc_v_${v.id}_expr")
-                UcText("Im KI-Transkript: „${v.contextQuote}“", 13.sp, SbeColors.TextSecondary, "huc_v_${v.id}_quote")
+                UcText("Im Gespräch: ${v.contextDe}", 13.sp, SbeColors.TextSecondary, "huc_v_${v.id}_quote")
                 UcText(v.explanationDe, 14.sp, SbeColors.TextPrimary, "huc_v_${v.id}_expl")
                 UcText("Förmlich: ${v.formalEquivalentDe}", 13.sp, SbeColors.TextSecondary, "huc_v_${v.id}_formal")
                 UcText("Beispiel: ${v.exampleDe}", 13.sp, SbeColors.TextSecondary, "huc_v_${v.id}_ex")

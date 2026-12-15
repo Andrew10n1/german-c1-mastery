@@ -1,367 +1,457 @@
 {
- "format": "Hören C1: echte umgangssprachliche Podcast-Ausschnitte mit Übungen",
- "noticeDe": "Echte Aufnahmen aus Podcasts, gestreamt aus dem RSS-Feed des Anbieters (Lizenz notiert; nur für diese private Version freigegeben). Die Transkripte sind per Spracherkennung erzeugt und können Fehler enthalten. Die Übungen sind von Instinct aus diesen Transkripten erzeugt, nicht von Menschen geprüft.",
- "reviewStatus": "machine-generated from ASR transcripts 10 Dec 2026 (Instinct); human German review pending",
- "clips": [
-  {
-   "id": "huc_esl_antje_01",
-   "catalogueEntryId": "esl_20261204",
-   "showId": "dlfn_liebe",
-   "titleDe": "Musikerin Antje Schomaker - \"Männer schützen sich oft gegenseitig\"",
-   "publisher": "Deutschlandfunk Nova",
-   "audioUrl": "https://podcast-mp3.dradio.de/podcast/2026/12/04/deutschlandfunknova_musikerin_antje_schomaker_20261204_4f253351.mp3",
-   "startSec": 60,
-   "durationSec": 90,
-   "licenseName": "Alle Rechte vorbehalten",
-   "attributionDe": "„Musikerin Antje Schomaker - \"Männer schützen sich oft gegenseitig\"“, Deutschlandfunk Nova, 2026-12-04. Alle Rechte vorbehalten; für diese private Version freigegeben, Stream aus dem RSS-Feed. Quelle: https://www.deutschlandfunknova.de/beitrag/antje-schomaker-maenner-seid-keine-buddies",
-   "levelDe": "C1",
-   "transcriptDe": "die sonne du schaffst das halt auch irgendwie immer wieder im in dein songs so thema anzusprechen die sonst in der musikwelt zu wenig stattfinden obwohl sie eigentlich gesellschaftliche und auch aus feministischer sicht total wichtig und relevanz und es macht so sehr mutig finden indem du halt nähe zulässt in dein songs oder auch wird sehr viel humor auch umgehst in dem aber ganz klar gemästet drin steckt im wie zum beispiel in ich muss gar nix kann ich tun ich muss sein muss stammen ich muss ich maß schon gar nichts mit dem service der sich durch decken gang oder ja das war auch überraschend förmlich tatsächlich aber das ging dann ordentlich ab jahr das muss sich gefreut da wo der weil die messe ist sehr powered das hat mich total gefreut ich also ich hatte damit auch schon engelke also ich hatte es schon gedacht aber mein ganzes team bei an dieser song denen zur rausbringen ein unten und ich hatte den auch alleine vorproduziert und schon vorab waren so leute wie der beatrice bietet falsch produziert uns also der song hatte am anfang ganz viel gegenwind aus verschiedenen richtung das und passte halt so gut dann dass ich ihr singe ich muss gar nix und mich quasi widersetzt habe und an euch den veröffentlicht plötzlich wer geil er sollte es gibt so oft das leute deinem intim sagen so der deshalb ist es aber schon bei no engels da war auch day leid des wollten sogar ich als single rausbringen eigentlich und die haben dann gesagt entweder der song oder wir lösen die band auf das aber sesam",
-   "transcriptStatusDe": "KI-Transkript per Spracherkennung, kann Fehler enthalten",
-   "exerciseLabelDe": "Übungen von Instinct aus dem KI-Transkript erzeugt, nicht von Menschen geprüft",
-   "exercises": {
-    "mc": [
-     {
-      "id": "huc_esl_antje_01_mc1",
-      "questionDe": "Was macht Antje Schomaker in ihren Songs laut der Moderatorin besonders?",
-      "options": [
-       "Sie spricht Themen an, die in der Musikwelt sonst zu wenig vorkommen.",
-       "Sie covert bekannte Songs anderer Bands.",
-       "Sie singt ausschließlich über die Musikbranche.",
-       "Sie verzichtet bewusst auf Humor."
-      ],
-      "correctIndex": 0,
-      "explanationDe": "Die Moderatorin sagt, sie spreche in ihren Songs Themen an, „die sonst in der Musikwelt zu wenig stattfinden“, und lobt ihren Humor."
-     },
-     {
-      "id": "huc_esl_antje_01_mc2",
-      "questionDe": "Wie reagierte ihr Umfeld zuerst auf den Song „Ich muss gar nix“?",
-      "options": [
-       "Der Song hatte am Anfang viel Gegenwind aus verschiedenen Richtungen.",
-       "Das Label feierte den Song sofort.",
-       "Ihr Team wollte den Song nicht produzieren.",
-       "Der Song wurde sofort als Single veröffentlicht."
-      ],
-      "correctIndex": 0,
-      "explanationDe": "Sie sagt: „Der Song hatte am Anfang ganz viel Gegenwind aus verschiedenen Richtungen.“"
-     }
-    ],
-    "register": [
-     {
-      "id": "huc_esl_antje_01_r1",
-      "questionDe": "Was bedeutet das Wörtchen „halt“ in „die passte halt so gut“?",
-      "answerDe": "Es ist eine Modallpartikel: Es mildert ab und signalisiert, dass etwas eben so ist.",
-      "explanationDe": "Förmlich wäre es: „das passte eben / nun einmal so gut.“ „halt“ ist typisch gesprochene Sprache."
-     },
-     {
-      "id": "huc_esl_antje_01_r2",
-      "questionDe": "Was heißt „einen Song rausbringen“?",
-      "answerDe": "Einen Song veröffentlichen.",
-      "explanationDe": "Umgangssprachlich: rausbringen. Förmlich: veröffentlichen oder herausbringen."
-     }
-    ],
-    "vocab": [
-     {
-      "id": "huc_esl_antje_01_v1",
-      "expression": "der Gegenwind",
-      "contextQuote": "am anfang ganz viel gegenwind aus verschiedenen richtung das",
-      "explanationDe": "Widerstand, Kritik aus dem Umfeld. Bildlich: Wind, der einem entgegenbläst.",
-      "formalEquivalentDe": "der Widerstand",
-      "exampleDe": "Der Vorschlag stieß im Team auf viel Gegenwind."
-     },
-     {
-      "id": "huc_esl_antje_01_v2",
-      "expression": "mutig machen",
-      "contextQuote": "macht so sehr mutig finden indem du",
-      "explanationDe": "Jemandem Mut geben, bestärken.",
-      "formalEquivalentDe": "jemanden bestärken",
-      "exampleDe": "Ihre Rede hat mir richtig Mut gemacht."
-     },
-     {
-      "id": "huc_esl_antje_01_v3",
-      "expression": "vorproduzieren",
-      "contextQuote": "und ich hatte den auch alleine vorproduziert und schon",
-      "explanationDe": "Etwas vorab, in einer ersten Version, produzieren.",
-      "formalEquivalentDe": "eine Vorabversion erstellen",
-      "exampleDe": "Die Band hat das Album zuerst zu Hause vorproduziert."
-     },
-     {
-      "id": "huc_esl_antje_01_v4",
-      "expression": "halt (Modalpartikel)",
-      "contextQuote": "sonne du schaffst das halt auch irgendwie immer wieder im",
-      "explanationDe": "Signalisiert: Das ist eben so, daran ist nichts zu ändern. Nur gesprochen.",
-      "formalEquivalentDe": "eben / nun einmal",
-      "exampleDe": "Da kann man halt nichts machen."
-     }
-    ]
-   }
-  },
-  {
-   "id": "huc_wtw_bars_01",
-   "catalogueEntryId": "wtw_20261029",
-   "showId": "dlfn_wirtschaft",
-   "titleDe": "BWL und Bars - Wie Gründen trotz Kneipensterben klappen kann",
-   "publisher": "Deutschlandfunk Nova",
-   "audioUrl": "https://podcast-mp3.dradio.de/podcast/2026/10/29/deutschlandfunknova_bwl_und_bars_wie_gruenden_20261029_e62d5d3d.mp3",
-   "startSec": 60,
-   "durationSec": 90,
-   "licenseName": "Alle Rechte vorbehalten",
-   "attributionDe": "„BWL und Bars - Wie Gründen trotz Kneipensterben klappen kann“, Deutschlandfunk Nova, 2026-10-29. Alle Rechte vorbehalten; für diese private Version freigegeben, Stream aus dem RSS-Feed. Quelle: https://www.deutschlandfunknova.de/beitrag/bwl-und-bars---wie-gründen-trotz-kneipensterben-klappen-kann",
-   "levelDe": "C1",
-   "transcriptDe": "deutschlandfunk nova worte wirtschaft hi ich bin katja und ich bin gregor und wir haben uns natürlich für unsere gespräch wurde heute über café bar und gastro tun haben namens du dich was zu trinken mitgebracht an herz vielleicht ja was hat dir denn dank ein alkoholfreien wein hm mit eiswürfeln und zum paar kräutern dich mit der eingemischt habe fans ich also ich hab mir so ne frau mit lämmer näht gemixt mit inga natürlich bisschen zitrone und noch minze was da alles rein gehört also will sagen post erst mal höher bruce uhr und vielleicht habt ihr ja auch zuhause gerade ein glas parat oder ein leckeres kühles spaß getränk und hört unserem podcast er alle zwei wochen hinter die kulissen der ja sich mal großen wirtschaft aber auch der kleinen schicken wirtschaft und die themen die sich der so tummeln schaut und heute gehts um orte an den man gemütlich trinken kann nämlich um cafés bars und kneipen und kadewe wie gehts dir bist du ihr so der typ wein war oder eher so pilz bierkneipe hilft mir kneipe nee also findet man mich manchmal aber er weiler an bei dir l e vom schamlos er die pc kneipe uns kenneth das hat sicher weg von paar leuten dreispitze sich betreibern von panne unten sowie von kreis zu abends dann kommt ja schon immer mal wieder so die sie die war versuche werden im studio nicht an zwei stellen man kopf ein ich müsste man doch",
-   "transcriptStatusDe": "KI-Transkript per Spracherkennung, kann Fehler enthalten",
-   "exerciseLabelDe": "Übungen von Instinct aus dem KI-Transkript erzeugt, nicht von Menschen geprüft",
-   "exercises": {
-    "mc": [
-     {
-      "id": "huc_wtw_bars_01_mc1",
-      "questionDe": "Worum geht es in dieser Folge?",
-      "options": [
-       "Um Orte, an denen man gemütlich trinken kann: Cafés, Bars und Kneipen.",
-       "Um den Weinhandel in Deutschland.",
-       "Um alkoholfreie Getränke im Supermarkt.",
-       "Um die Arbeitsbedingungen in der Gastronomie."
-      ],
-      "correctIndex": 0,
-      "explanationDe": "Gregor sagt: „Heute geht es um Orte, an denen man gemütlich trinken kann, nämlich um Cafés, Bars und Kneipen.“"
-     },
-     {
-      "id": "huc_wtw_bars_01_mc2",
-      "questionDe": "Wie oft erscheint dieser Podcast?",
-      "options": [
-       "Alle zwei Wochen.",
-       "Jede Woche.",
-       "Täglich.",
-       "Einmal im Monat."
-      ],
-      "correctIndex": 0,
-      "explanationDe": "In der Vorstellung heißt es, der Podcast erscheine „alle zwei Wochen“."
-     }
-    ],
-    "register": [
-     {
-      "id": "huc_wtw_bars_01_r1",
-      "questionDe": "Katja antwortet auf die Frage nach der Kneipe mit „nee“. Was heißt das?",
-      "answerDe": "„Nee“ ist die gesprochene, lockere Form von „nein“.",
-      "explanationDe": "In förmlichen Situationen und in der Prüfung sagt man „nein“; „nee“ gehört in die Umgangssprache."
-     },
-     {
-      "id": "huc_wtw_bars_01_r2",
-      "questionDe": "Was bedeutet „hinter die Kulissen der Wirtschaft schauen“?",
-      "answerDe": "Einen Blick hinter die Oberfläche werfen, zeigen, wie etwas wirklich funktioniert.",
-      "explanationDe": "Die Redewendung kommt vom Theater: hinter der Bühne sieht man, wie das Stück gemacht wird."
-     }
-    ],
-    "vocab": [
-     {
-      "id": "huc_wtw_bars_01_v1",
-      "expression": "die Kneipe",
-      "contextQuote": "um cafés bars und kneipen und kadewe",
-      "explanationDe": "Umgangssprachlich für eine einfache, gemütliche Gaststätte.",
-      "formalEquivalentDe": "die Gaststätte / das Lokal",
-      "exampleDe": "Wir treffen uns nach der Arbeit in der Kneipe um die Ecke."
-     },
-     {
-      "id": "huc_wtw_bars_01_v3",
-      "expression": "alkoholfrei",
-      "contextQuote": "dank ein alkoholfreien wein hm mit eiswürfeln",
-      "explanationDe": "Ohne Alkohol.",
-      "formalEquivalentDe": "ohne Alkohol",
-      "exampleDe": "Zum Essen trinkt sie nur alkoholfreies Bier."
-     },
-     {
-      "id": "huc_wtw_bars_01_v4",
-      "expression": "nee",
-      "contextQuote": "nee also findet man mich manchmal",
-      "explanationDe": "Gesprochenes „nein“. Sehr häufig in Alltagsgesprächen.",
-      "formalEquivalentDe": "nein",
-      "exampleDe": "„Kommst du mit ins Kino?“ „Nee, heute nicht.“"
-     }
-    ]
-   }
-  },
-  {
-   "id": "huc_gag_margarete_01",
-   "catalogueEntryId": "gag_20261209",
-   "showId": "gag",
-   "titleDe": "GAG585: Regentin, Witwe und Diplomatin im Zentrum der Macht",
-   "publisher": "Geschichten aus der Geschichte",
-   "audioUrl": "https://audio.podigee-cdn.net/2665737-m-63b1fb35801dae9f6a03152363e85e6c.mp3?source=feed",
-   "startSec": 1290,
-   "durationSec": 90,
-   "licenseName": "Alle Rechte vorbehalten",
-   "attributionDe": "„GAG585: Regentin, Witwe und Diplomatin im Zentrum der Macht“, Geschichten aus der Geschichte, 2026-12-09. Alle Rechte vorbehalten; für diese private Version freigegeben, Stream aus dem RSS-Feed. Quelle: https://www.geschichte.fm/archiv/gag585/",
-   "levelDe": "C1",
-   "transcriptDe": "reisen durch spanien stellen sich aus im land vor aber nach wenigen monaten als im september befällt im prinzen ein fieber sein kräfte schwinden horns stellt sich heraus es nicht mehr zu retten erstirbt und weil margarete aber inzwischen schwanger es gibt es die hoffnung auf ein erben aber die hoffnung die zerschlägt sich waldes kind kommt ich lebend zur welt statt der dynastie zu begründen landet sie es im nächsten albtraum margret es jetzt gerade mal neunzehn jahre alt hat die halbes leben als geisel im französischen hof verbracht ist verstoßen worden und es jetzt witwe und hat ihr kind verloren sie soll jetzt wieder in die burgundischen niederlande zurückkehren aber diesmal dauerte fast drei jahre bis die verhandlungen ihrer rückkehr kostet erst ende vier hundertneunzig kommt sie zurück nach michelin und dort residiert gerade ihr bruder der ja auch mit einer im spanischen prinzessin verheiratet ist nämlich mit der es mit johanna verheiratet und wenn er dich ns über sie habe ich meine folge die macht nämlich folge vierunddreißig gefangene und königin johanna die erste von kann ziehen würden kleinere mich sie mit den größten teil ihres lebens in gefangenschaft bringen müssen und dies immer sie hanne die wahnsinnige bezeichnet worden fühlen was es damit auf sich hat erzähl ich in der folge wichtig für uns ist das johanna und philippe einige kinder zusammen haben die aber dann nicht von ja hannah erzogen werden weil die hannah eben den größten teil ihres lebens empfangen gefangenschaft verbringt und einige dieser",
-   "transcriptStatusDe": "KI-Transkript per Spracherkennung, kann Fehler enthalten",
-   "exerciseLabelDe": "Übungen von Instinct aus dem KI-Transkript erzeugt, nicht von Menschen geprüft",
-   "exercises": {
-    "mc": [
-     {
-      "id": "huc_gag_margarete_01_mc1",
-      "questionDe": "Was passiert Margarete nach dem Tod des Prinzen?",
-      "options": [
-       "Ihr Kind kommt nicht lebend zur Welt, und sie soll in die burgundischen Niederlande zurückkehren.",
-       "Sie wird Königin von Spanien.",
-       "Sie heiratet sofort wieder.",
-       "Sie gründet eine neue Dynastie."
-      ],
-      "correctIndex": 0,
-      "explanationDe": "Der Erzähler sagt, die Hoffnung auf einen Erben zerschlage sich, und sie solle nun zurückkehren, statt die Dynastie zu begründen."
-     },
-     {
-      "id": "huc_gag_margarete_01_mc2",
-      "questionDe": "Wie lange dauern die Verhandlungen über ihre Rückkehr ungefähr?",
-      "options": [
-       "Fast drei Jahre.",
-       "Nur wenige Monate.",
-       "Zehn Jahre.",
-       "Keine Woche."
-      ],
-      "correctIndex": 0,
-      "explanationDe": "Es heißt: „Diesmal dauert es fast drei Jahre, bis die Verhandlungen ...“"
-     }
-    ],
-    "register": [
-     {
-      "id": "huc_gag_margarete_01_r1",
-      "questionDe": "Der Erzähler sagt „das Kind kommt nicht lebend zur Welt“. Wie klingt das förmlich?",
-      "answerDe": "„Das Kind wurde tot geboren.“ / „Es war eine Totgeburt.“",
-      "explanationDe": "„Zur Welt kommen“ ist die alltagsnahe Umschreibung für „geboren werden“."
-     },
-     {
-      "id": "huc_gag_margarete_01_r2",
-      "questionDe": "Was meint „die Hoffnung zerschlägt sich“?",
-      "answerDe": "Die Hoffnung erfüllt sich nicht, sie zerplatzt.",
-      "explanationDe": "Bildliche Redewendung: sich zerschlagen = plötzlich scheitern."
-     }
-    ],
-    "vocab": [
-     {
-      "id": "huc_gag_margarete_01_v1",
-      "expression": "die Geisel",
-      "contextQuote": "hat die halbes leben als geisel im französischen hof verbracht",
-      "explanationDe": "Eine festgehaltene Person als Druckmittel; früher auch Ehrengeisel an Höfen.",
-      "formalEquivalentDe": "die Geisel (gleich; nur Kontext erklären)",
-      "exampleDe": "Als Kind lebte sie als Geisel am französischen Hof."
-     },
-     {
-      "id": "huc_gag_margarete_01_v2",
-      "expression": "die Witwe",
-      "contextQuote": "und es jetzt witwe und hat ihr kind verloren",
-      "explanationDe": "Eine Frau, deren Ehemann gestorben ist.",
-      "formalEquivalentDe": "die verwitwete Frau",
-      "exampleDe": "Nach seinem Tod lebte die Witwe allein auf dem Gut."
-     },
-     {
-      "id": "huc_gag_margarete_01_v3",
-      "expression": "verstoßen werden",
-      "contextQuote": "verbracht ist verstoßen worden und es jetzt witwe und",
-      "explanationDe": "Aus der Familie oder Gemeinschaft ausgeschlossen, fortgeschickt werden.",
-      "formalEquivalentDe": "ausgeschlossen / verwiesen werden",
-      "exampleDe": "Nach der Scheidung fühlte sie sich von der Familie verstoßen."
-     },
-     {
-      "id": "huc_gag_margarete_01_v4",
-      "expression": "jemanden befallen (Krankheit)",
-      "contextQuote": "im september befällt im prinzen ein fieber sein kräfte",
-      "explanationDe": "Eine Krankheit trifft jemanden plötzlich. Eher gehoben.",
-      "formalEquivalentDe": "an einer Krankheit erkranken",
-      "exampleDe": "Auf der Reise befiel ihn ein starkes Fieber."
-     }
-    ]
-   }
-  },
-  {
-   "id": "huc_bb_digitalegewalt_01",
-   "catalogueEntryId": "bb_20261128",
-   "showId": "dlfk_breitband",
-   "titleDe": "Gewalt gegen Frauen - Führt private Überwachungstechnik zu mehr Missbrauch?",
-   "publisher": "Deutschlandfunk Kultur",
-   "audioUrl": "https://podcast-mp3.dradio.de/podcast/2026/11/28/gewalt_gegen_frauen_fuehrt_private_ueberwachungstechnik_zu_drk_20261128_1305_eb8c1b47.mp3?refId=podcast-breitband-medien-und-digitale-kultur-100",
-   "startSec": 60,
-   "durationSec": 90,
-   "licenseName": "Alle Rechte vorbehalten",
-   "attributionDe": "„Gewalt gegen Frauen - Führt private Überwachungstechnik zu mehr Missbrauch?“, Deutschlandfunk Kultur, 2026-11-28. Alle Rechte vorbehalten; für diese private Version freigegeben, Stream aus dem RSS-Feed. Quelle: https://www.deutschlandfunkkultur.de/gewalt-gegen-frauen-fuehrt-private-ueberwachungstechnik-zu-mehr-missbrauch-100.html",
-   "levelDe": "C1",
-   "transcriptDe": "richten ihre anträge durch k e chatbot formulieren lassen die antwort ist nicht ganz simpel deswegen brauch mit gleichen als es interview aber schon mal ganz kurz darf man das überhaupt also muß das nicht eigentlich ein anwalt oder eine anwälte machen man darf das tatsächlich und die frage ist ob für leute die das verständig machen können tatsächlich da dadurch mehr rechtsschutz gewinnen das hören wir uns nach genauer an und media ida besprechen wir ein bedrücken das thema es geht um digitale gewalt im sozialen nahe raum wir sprechen gleich ausführlich aber schon mal wie gut erforscht ist das denn noch gar nicht so gut aber es gibt jetzt eine art startschuss und dass wir jetzt über das thema sprechen des liegt auch daran dass diese woche ein besonderer tag war der fünfundzwanzigste november alto letzter mittwoch ist der ohren steh der internationale tag gegen gewalt an frauen und die aufmerksamkeit auf das thema ist immer noch bitter nötig laut einem bericht der vereinten nationen wird allein letztes jahr siebenundvierzig tausend frauen und mädchen von hier partner oder einem familienmitglied getötet worden in deutschland gab es laut einem dieser woche veröffentlichten bericht des bundeskriminalamts letztes jahr über zweihundertachtzig tausend opfer von häuslicher gewalt und davon waren siebzig prozent weiblich und man liest immer wieder der grau bereich bei diesen taten ist wesentlich höher noch das internet apps geräte alles was digitales können zur tatwaffe werden und das zunehmend das institut für technik und journalismus hat diese woche einen neuen monitoring bericht zu diesem thema veröffentlich",
-   "transcriptStatusDe": "KI-Transkript per Spracherkennung, kann Fehler enthalten",
-   "exerciseLabelDe": "Übungen von Instinct aus dem KI-Transkript erzeugt, nicht von Menschen geprüft",
-   "exercises": {
-    "mc": [
-     {
-      "id": "huc_bb_digitalegewalt_01_mc1",
-      "questionDe": "Welcher Anlass führt in dieser Folge auf das Thema?",
-      "options": [
-       "Der Internationale Tag gegen Gewalt an Frauen am 25. November.",
-       "Eine neue EU-Richtlinie zum Datenschutz.",
-       "Der Start einer Medienkampagne gegen Fake News.",
-       "Der Jahrestag der Gründung des Bundeskriminalamts."
-      ],
-      "correctIndex": 0,
-      "explanationDe": "Die Moderation nennt den 25. November, den Internationalen Tag gegen Gewalt an Frauen, als Anlass."
-     },
-     {
-      "id": "huc_bb_digitalegewalt_01_mc2",
-      "questionDe": "Was sagt der BKA-Bericht laut der Moderation über häusliche Gewalt in Deutschland?",
-      "options": [
-       "Über 280.000 Opfer im letzten Jahr, etwa 70 Prozent davon weiblich.",
-       "Die Zahl der Opfer ist deutlich gesunken.",
-       "Die meisten Täter sind unbekannt.",
-       "Digitale Gewalt spielt kaum eine Rolle."
-      ],
-      "correctIndex": 0,
-      "explanationDe": "Es heißt: über 280.000 Opfer häuslicher Gewalt, davon 70 Prozent weiblich; außerdem könnten digitale Geräte zunehmend zur Tatwaffe werden."
-     }
-    ],
-    "register": [
-     {
-      "id": "huc_bb_digitalegewalt_01_r1",
-      "questionDe": "„Bitter nötig“: Was bedeutet diese Verstärkung?",
-      "answerDe": "Absolut notwendig, dringend nötig. Das „bitter“ hat hier nichts mit Geschmack zu tun.",
-      "explanationDe": "Förmlich: dringend erforderlich. „Bitter nötig“ ist eine feste, umgangssprachlich-gehobene Verbindung."
-     },
-     {
-      "id": "huc_bb_digitalegewalt_01_r2",
-      "questionDe": "Was ist der „soziale Nahraum“?",
-      "answerDe": "Das direkte soziale Umfeld: Partner, Familie, enge Bekannte.",
-      "explanationDe": "Typischer Begriff bei häuslicher Gewalt: Die Gefahr kommt aus dem nahen Umfeld, nicht von Fremden."
-     }
-    ],
-    "vocab": [
-     {
-      "id": "huc_bb_digitalegewalt_01_v1",
-      "expression": "häusliche Gewalt",
-      "contextQuote": "über zweihundertachtzig tausend opfer von häuslicher gewalt und",
-      "explanationDe": "Gewalt in der eigenen Wohnung oder Familie, meist durch Partner oder Angehörige.",
-      "formalEquivalentDe": "Gewalt im häuslichen Bereich",
-      "exampleDe": "Häusliche Gewalt wird oft nicht angezeigt."
-     },
-     {
-      "id": "huc_bb_digitalegewalt_01_v2",
-      "expression": "die Tatwaffe",
-      "contextQuote": "geräte alles was digitales können zur tatwaffe werden und das",
-      "explanationDe": "Der Gegenstand, mit dem eine Tat ausgeführt wird; hier übertragen auf Geräte und Apps.",
-      "formalEquivalentDe": "das Tatwerkzeug (übertragen)",
-      "exampleDe": "Im Bericht werden Apps als mögliche Tatwaffen beschrieben."
-     },
-     {
-      "id": "huc_bb_digitalegewalt_01_v3",
-      "expression": "der Startschuss",
-      "contextQuote": "gibt jetzt eine art startschuss und dass",
-      "explanationDe": "Der Anfang einer Entwicklung, übertragen aus dem Sport.",
-      "formalEquivalentDe": "der Beginn / der Auslöser",
-      "exampleDe": "Der Bericht war der Startschuss für eine breitere Debatte."
-     },
-     {
-      "id": "huc_bb_digitalegewalt_01_v4",
-      "expression": "die Aufmerksamkeit auf etwas lenken",
-      "contextQuote": "aufmerksamkeit auf das thema ist immer noch",
-      "explanationDe": "Dafür sorgen, dass Menschen ein Thema bemerken und ernst nehmen.",
-      "formalEquivalentDe": "ein Thema in den Fokus rücken",
-      "exampleDe": "Der Aktionstag lenkt die Aufmerksamkeit auf ein Tabuthema."
-     }
-    ]
-   }
-  }
- ]
+  "format": "c1_hoeren_umgang_clips_v2",
+  "noticeDe": "Echte Podcast-Ausschnitte aus Anbieterstreams. Keine Audiodateien oder Transkripte im Übungspaket; die Podcast-Ansicht bietet Transkripte auf dem Gerät, wenn die Quelle unterstützt wird.",
+  "reviewStatus": "KI-Übungen, anhand der Ausschnitte gegengeprüft; keine menschliche Redaktion.",
+  "clips": [
+    {
+      "id": "huc_esl_antje_01",
+      "catalogueEntryId": "esl_20261204",
+      "showId": "dlfn_liebe",
+      "titleDe": "Musikerin Antje Schomaker - \"Männer schützen sich oft gegenseitig\"",
+      "publisher": "Deutschlandfunk Nova",
+      "audioUrl": "https://podcast-mp3.dradio.de/podcast/2026/12/04/deutschlandfunknova_musikerin_antje_schomaker_20261204_4f253351.mp3",
+      "startSec": 60,
+      "durationSec": 90,
+      "licenseName": "Alle Rechte vorbehalten",
+      "attributionDe": "Deutschlandfunk Nova, 2026-12-04. Quelle: https://www.deutschlandfunknova.de/beitrag/antje-schomaker-maenner-seid-keine-buddies",
+      "levelDe": "C1",
+      "focusDe": "Widerspruch und Erfolg im Musikgeschäft",
+      "exerciseLabelDe": "KI-Übungen am Originalausschnitt geprüft; nicht von Menschen geprüft.",
+      "exercises": {
+        "mc": [
+          {
+            "id": "huc_esl_antje_01_mc1",
+            "questionDe": "Was hebt die Moderatorin an Schomakers Liedern hervor?",
+            "options": [
+              "Sie vermeidet es, persönliche Themen zur Sprache zu bringen.",
+              "Sie greift Themen auf, die in der Musikwelt zu wenig Beachtung finden.",
+              "Sie setzt sich vor allem mit dem Handwerk des Produzierens auseinander.",
+              "Sie schreibt hauptsächlich von den Erfahrungen anderer Musikerinnen."
+            ],
+            "correctIndex": 1,
+            "explanationDe": "Die Moderatorin lobt, dass Schomaker selten besprochene Themen aufgreift und dabei Nähe und Humor zulässt."
+          },
+          {
+            "id": "huc_esl_antje_01_mc2",
+            "questionDe": "Wie verhielt sich Schomaker angesichts der ersten Reaktionen auf ihren Song?",
+            "options": [
+              "Sie ließ das Lied von einer anderen Band aufnehmen.",
+              "Sie nahm die Kritik zum Anlass, auf die Veröffentlichung zu verzichten.",
+              "Sie wartete, bis sich ihr Team für die Veröffentlichung aussprach.",
+              "Sie brachte das Lied trotz der Einwände heraus."
+            ],
+            "correctIndex": 3,
+            "explanationDe": "Schomaker schildert Widerstand vor der Veröffentlichung und erzählt, dass sie das Lied dennoch veröffentlichte."
+          }
+        ],
+        "register": [
+          {
+            "id": "huc_esl_antje_01_r1",
+            "questionDe": "Was meint die Moderatorin mit „durch die Decke gehen“?",
+            "answerDe": "Sehr schnell großen Erfolg haben.",
+            "explanationDe": "Die Redewendung beschreibt hier den Erfolg des Songs, nicht etwa einen lauteren oder schnelleren Refrain."
+          },
+          {
+            "id": "huc_esl_antje_01_r2",
+            "questionDe": "Welchen Unterschied im Ton hörst du zwischen „rausbringen“ und „veröffentlichen“?",
+            "answerDe": "„Rausbringen“ klingt lockerer; „veröffentlichen“ ist neutral und passt auch in einen schriftlichen Bericht.",
+            "explanationDe": "In diesem Gespräch meinen beide Verben denselben Schritt."
+          }
+        ],
+        "vocab": [
+          {
+            "id": "huc_esl_antje_01_v1",
+            "expression": "Gegenwind bekommen",
+            "contextDe": "Schomaker berichtet von Einwänden, noch bevor ihr Lied erschien.",
+            "explanationDe": "Auf Widerspruch oder Kritik stoßen.",
+            "formalEquivalentDe": "auf Widerstand stoßen",
+            "exampleDe": "Für den Vorschlag bekam unser Team zunächst Gegenwind."
+          },
+          {
+            "id": "huc_esl_antje_01_v2",
+            "expression": "rausbringen",
+            "contextDe": "Schomakers Team hinterfragt, ob gerade dieses Lied erscheinen soll.",
+            "explanationDe": "Eine Aufnahme oder ein anderes Produkt veröffentlichen.",
+            "formalEquivalentDe": "veröffentlichen",
+            "exampleDe": "Die Band will im Herbst ein neues Album rausbringen."
+          }
+        ]
+      }
+    },
+    {
+      "id": "huc_wtw_bars_01",
+      "catalogueEntryId": "wtw_20261029",
+      "showId": "dlfn_wirtschaft",
+      "titleDe": "BWL und Bars - Wie Gründen trotz Kneipensterben klappen kann",
+      "publisher": "Deutschlandfunk Nova",
+      "audioUrl": "https://podcast-mp3.dradio.de/podcast/2026/10/29/deutschlandfunknova_bwl_und_bars_wie_gruenden_20261029_e62d5d3d.mp3",
+      "startSec": 60,
+      "durationSec": 90,
+      "licenseName": "Alle Rechte vorbehalten",
+      "attributionDe": "Deutschlandfunk Nova, 2026-10-29. Quelle: https://www.deutschlandfunknova.de/beitrag/bwl-und-bars---wie-gründen-trotz-kneipensterben-klappen-kann",
+      "levelDe": "C1",
+      "focusDe": "Lockere Gesprächseröffnung und Vorlieben",
+      "exerciseLabelDe": "KI-Übungen am Originalausschnitt geprüft; nicht von Menschen geprüft.",
+      "exercises": {
+        "mc": [
+          {
+            "id": "huc_wtw_bars_01_mc1",
+            "questionDe": "Wie leiten die Moderierenden zum Thema Gastronomie über?",
+            "options": [
+              "Sie lesen Bewertungen von Lokalen vor.",
+              "Sie vergleichen zunächst die Preise verschiedener Lokale.",
+              "Sie erzählen, was sie sich zu trinken gemacht haben, und stoßen an.",
+              "Sie bitten das Publikum, ein Stammcafé zu empfehlen."
+            ],
+            "correctIndex": 2,
+            "explanationDe": "Beide erzählen erst von ihrem eigenen Getränk. Danach schlagen sie den Bogen zu Cafés, Bars und Kneipen."
+          },
+          {
+            "id": "huc_wtw_bars_01_mc2",
+            "questionDe": "Welche Vorliebe äußert Katja?",
+            "options": [
+              "Sie ist eher in einer Weinbar, schließt Kneipen aber nicht aus.",
+              "Sie ist eher in einer Bierkneipe und meidet Weinbars.",
+              "Sie geht ausschließlich in Weinbars.",
+              "Sie unterscheidet beim Ausgehen nicht zwischen Weinbar und Bierkneipe."
+            ],
+            "correctIndex": 0,
+            "explanationDe": "Katja sagt, dass man sie manchmal in einer Bierkneipe findet, zieht aber die Weinbar vor."
+          }
+        ],
+        "register": [
+          {
+            "id": "huc_wtw_bars_01_r1",
+            "questionDe": "Wie würdest du Katjas „nee“ in neutraler Standardsprache wiedergeben?",
+            "answerDe": "„Nein.“",
+            "explanationDe": "Hier korrigiert sie locker eine Vermutung; im Gespräch grenzt sie diese Antwort danach wieder ein."
+          },
+          {
+            "id": "huc_wtw_bars_01_r2",
+            "questionDe": "Was bedeutet „parat haben“, als das Publikum angesprochen wird?",
+            "answerDe": "Etwas griffbereit haben.",
+            "explanationDe": "Gemeint ist ein Getränk, das schon bereitsteht, nicht eines, das erst noch zubereitet werden muss."
+          }
+        ],
+        "vocab": [
+          {
+            "id": "huc_wtw_bars_01_v1",
+            "expression": "was trinken",
+            "contextDe": "Die beiden beschreiben Orte, an denen man sich auf ein Getränk trifft.",
+            "explanationDe": "Lockere Kurzform von „etwas trinken“.",
+            "formalEquivalentDe": "etwas trinken",
+            "exampleDe": "Wollen wir nach Feierabend noch was trinken?"
+          },
+          {
+            "id": "huc_wtw_bars_01_v2",
+            "expression": "hinter die Kulissen schauen",
+            "contextDe": "Gregor beschreibt, wie der Podcast wirtschaftliche Themen betrachtet.",
+            "explanationDe": "Sich anschauen, was für Außenstehende gewöhnlich nicht sichtbar ist.",
+            "formalEquivalentDe": "Einblick in die Abläufe gewinnen",
+            "exampleDe": "Bei der Führung konnten wir hinter die Kulissen schauen."
+          }
+        ]
+      }
+    },
+    {
+      "id": "huc_bb_digitalegewalt_01",
+      "catalogueEntryId": "bb_20261128",
+      "showId": "dlfk_breitband",
+      "titleDe": "Gewalt gegen Frauen - Führt private Überwachungstechnik zu mehr Missbrauch?",
+      "publisher": "Deutschlandfunk Kultur",
+      "audioUrl": "https://podcast-mp3.dradio.de/podcast/2026/11/28/gewalt_gegen_frauen_fuehrt_private_ueberwachungstechnik_zu_drk_20261128_1305_eb8c1b47.mp3?refId=podcast-breitband-medien-und-digitale-kultur-100",
+      "startSec": 60,
+      "durationSec": 90,
+      "licenseName": "Alle Rechte vorbehalten",
+      "attributionDe": "Deutschlandfunk Kultur, 2026-11-28. Quelle: https://www.deutschlandfunkkultur.de/gewalt-gegen-frauen-fuehrt-private-ueberwachungstechnik-zu-mehr-missbrauch-100.html",
+      "levelDe": "C1",
+      "focusDe": "Wie eine Moderation zwischen Themen wechselt",
+      "exerciseLabelDe": "KI-Übungen am Originalausschnitt geprüft; nicht von Menschen geprüft.",
+      "exercises": {
+        "mc": [
+          {
+            "id": "huc_bb_digitalegewalt_01_mc1",
+            "questionDe": "Warum kommt das Gespräch gerade in dieser Woche auf digitale Gewalt?",
+            "options": [
+              "Der Orange Day gegen Gewalt an Frauen war in dieser Woche.",
+              "Ein Gesetz gegen digitale Gewalt ist in Kraft getreten.",
+              "Eine Meldestelle für Betroffene hat eröffnet.",
+              "Die UN haben ihren Aktionstag umbenannt."
+            ],
+            "correctIndex": 0,
+            "explanationDe": "Die Moderation stellt den Bezug zum 25. November her und benennt den Aktionstag."
+          },
+          {
+            "id": "huc_bb_digitalegewalt_01_mc2",
+            "questionDe": "Wie ordnet die Gesprächspartnerin den Forschungsstand zu Beginn ein?",
+            "options": [
+              "Das Thema sei schon seit Langem gut erforscht.",
+              "Die Studien widersprächen sich bei fast allen Befunden.",
+              "Es gebe noch wenig Forschung, aber erste Anstöße.",
+              "Die Forschung konzentriere sich zu stark auf Technik im öffentlichen Raum."
+            ],
+            "correctIndex": 2,
+            "explanationDe": "Sie hält die Forschung noch für wenig entwickelt und nennt einen ersten Anstoß."
+          }
+        ],
+        "register": [
+          {
+            "id": "huc_bb_digitalegewalt_01_r1",
+            "questionDe": "Was verstärkt „bitter“ in „bitter nötig“?",
+            "answerDe": "Die Dringlichkeit: Etwas ist nach wie vor dringend erforderlich.",
+            "explanationDe": "Hier geht es um eine starke Bewertung, nicht um Geschmack."
+          },
+          {
+            "id": "huc_bb_digitalegewalt_01_r2",
+            "questionDe": "Was leisten „gleich“ und „nachher“ in der Moderation?",
+            "answerDe": "Sie kündigen an, welche Themen später in der Sendung ausführlicher besprochen werden.",
+            "explanationDe": "Die Moderierenden geben eine kurze Antwort, ohne die ausführlichen Gespräche vorwegzunehmen."
+          }
+        ],
+        "vocab": [
+          {
+            "id": "huc_bb_digitalegewalt_01_v1",
+            "expression": "Startschuss",
+            "contextDe": "Die Gesprächspartnerin nennt einen Anfang, obwohl das Thema noch wenig erforscht ist.",
+            "explanationDe": "Bildlich: ein Signal oder ein Anstoß, nach dem etwas beginnt.",
+            "formalEquivalentDe": "der erste Anstoß",
+            "exampleDe": "Die erste Sitzung war der Startschuss für das gemeinsame Projekt."
+          },
+          {
+            "id": "huc_bb_digitalegewalt_01_v2",
+            "expression": "bedrückend",
+            "contextDe": "Die Moderation leitet das Thema digitale Gewalt ein.",
+            "explanationDe": "So belastend oder traurig, dass es einen schwer beschäftigt.",
+            "formalEquivalentDe": "emotional belastend",
+            "exampleDe": "Der Bericht über die Situation war bedrückend."
+          }
+        ]
+      }
+    },
+    {
+      "id": "huc_wtw_hauskauf_01",
+      "catalogueEntryId": "wtw_20261126",
+      "showId": "dlfn_wirtschaft",
+      "titleDe": "Hauskauf - Hat es die junge Generation wirklich schwerer?",
+      "publisher": "Deutschlandfunk Nova",
+      "audioUrl": "https://podcast-mp3.dradio.de/podcast/2026/11/26/deutschlandfunknova_hauskauf_hat_es_die_junge_20261126_88beb705.mp3",
+      "startSec": 75,
+      "durationSec": 90,
+      "licenseName": "Alle Rechte vorbehalten",
+      "attributionDe": "Deutschlandfunk Nova, 2026-11-26. Quelle: https://www.deutschlandfunknova.de/beitrag/hauskauf-hat-es-die-junge-generation-schwerer",
+      "levelDe": "C1",
+      "focusDe": "Vorsichtige Vermutungen und eine zugespitzte Frage",
+      "exerciseLabelDe": "KI-Übungen am Originalausschnitt geprüft; nicht von Menschen geprüft.",
+      "exercises": {
+        "mc": [
+          {
+            "id": "huc_wtw_hauskauf_01_mc1",
+            "questionDe": "Welchen Vergleich wollen die Moderierenden überprüfen?",
+            "options": [
+              "Ob Eltern ihren Kindern heute häufiger beim Hauskauf helfen als früher.",
+              "Ob Immobilien auf dem Land heute günstiger als in der Stadt sind.",
+              "Ob es für junge Menschen früher leichter als heute war, ein Haus zu kaufen.",
+              "Ob sich Wohnungen schneller verkaufen lassen als Häuser."
+            ],
+            "correctIndex": 2,
+            "explanationDe": "Aus Gesprächen über die Möglichkeiten der Elterngeneration machen sie die Leitfrage nach dem Vergleich zwischen früher und heute."
+          },
+          {
+            "id": "huc_wtw_hauskauf_01_mc2",
+            "questionDe": "Wie verwenden die Moderierenden Pippi Langstrumpf?",
+            "options": [
+              "Als Beispiel für eine echte Immobilienkäuferin.",
+              "Als humorvollen Übergang zur Frage, ob Eigentum früher leichter erreichbar war.",
+              "Als Beleg dafür, dass Wohnen in Schweden billiger ist.",
+              "Als Beispiel für eine Familie, die ihren Kindern ein Haus vererbt."
+            ],
+            "correctIndex": 1,
+            "explanationDe": "Die fiktive Villa ist ein Scherz, kein Beleg für den historischen Vergleich."
+          }
+        ],
+        "register": [
+          {
+            "id": "huc_wtw_hauskauf_01_r1",
+            "questionDe": "Welche Wirkung hat „oder etwa nicht?“ nach der zugespitzten Behauptung?",
+            "answerDe": "Die Frage stellt die scheinbar einleuchtende Behauptung wieder zur Diskussion.",
+            "explanationDe": "„Etwa“ macht hier keine ungefähre Zahlenangabe. Die Frage lädt zum Widerspruch ein."
+          },
+          {
+            "id": "huc_wtw_hauskauf_01_r2",
+            "questionDe": "Wie lässt sich „der eine oder andere“ in diesem Gespräch neutral ausdrücken?",
+            "answerDe": "„Manche Leute“ oder „einige von uns“.",
+            "explanationDe": "Die Wendung spricht einen unbestimmten Teil der Gruppe an, ohne ihn genau zu zählen."
+          }
+        ],
+        "vocab": [
+          {
+            "id": "huc_wtw_hauskauf_01_v1",
+            "expression": "jemandem am Herzen liegen",
+            "contextDe": "Eine Moderatorin beschreibt ihre persönliche Beziehung zum Thema.",
+            "explanationDe": "Jemandem persönlich wichtig sein.",
+            "formalEquivalentDe": "für jemanden von persönlicher Bedeutung sein",
+            "exampleDe": "Mir liegt eine faire Einarbeitung am Herzen."
+          },
+          {
+            "id": "huc_wtw_hauskauf_01_v2",
+            "expression": "nach etwas Ausschau halten",
+            "contextDe": "Es geht um Leute, die eine Immobilie erwerben möchten.",
+            "explanationDe": "Aufmerksam nach etwas suchen.",
+            "formalEquivalentDe": "gezielt nach etwas suchen",
+            "exampleDe": "Wir halten nach einer günstigeren Wohnung Ausschau."
+          }
+        ]
+      }
+    },
+    {
+      "id": "huc_dt_klettern_01",
+      "catalogueEntryId": "dt_20230830",
+      "showId": "dlfn_deep_talk",
+      "titleDe": "Hannah Meul, wie fühlt es sich an, mit zwei Fingern in der Wand zu hängen?",
+      "publisher": "Deutschlandfunk Nova",
+      "audioUrl": "https://podcast-mp3.dradio.de/podcast/2023/02/08/deutschlandfunknova_hannah_meul_wie_fuehlt_es_20230208_1a78e0b6.mp3",
+      "startSec": 100,
+      "durationSec": 100,
+      "licenseName": "Alle Rechte vorbehalten",
+      "attributionDe": "Deutschlandfunk Nova, 2023-08-30. Quelle: https://www.deutschlandfunknova.de/beitrag/wettkampfkletterin-hannah-meul-an-der-wand-bin-ich-frei",
+      "levelDe": "C1",
+      "focusDe": "Eine Sportlerin beschreibt, woran sie Fortschritt spürt",
+      "exerciseLabelDe": "KI-Übungen am Originalausschnitt geprüft; nicht von Menschen geprüft.",
+      "exercises": {
+        "mc": [
+          {
+            "id": "huc_dt_klettern_01_mc1",
+            "questionDe": "Wie bewertet Hannah Meul die Saison 2022 rückblickend?",
+            "options": [
+              "Sie war aus ihrer Sicht bislang ihr erfolgreichstes Jahr.",
+              "Sie war aus ihrer Sicht vor allem eine Saison verpasster Ziele.",
+              "Sie war trotz guter Wettkämpfe schwächer als die vorige.",
+              "Sie war für sie wegen einer Trainingspause kaum vergleichbar."
+            ],
+            "correctIndex": 0,
+            "explanationDe": "Meul sagt, dass ihr Plan in dieser Saison aufging, und bewertet 2022 als ihr bisher erfolgreichstes Jahr."
+          },
+          {
+            "id": "huc_dt_klettern_01_mc2",
+            "questionDe": "Was bemerkte sie schon im Wintertraining?",
+            "options": [
+              "Sie hatte fortan vor, nur noch zu trainieren und nicht mehr anzutreten.",
+              "Sie wollte ihre körperliche Fitness erst nach dem ersten Wettkampf einschätzen.",
+              "Sie führte den Fortschritt vor allem auf den Wechsel zu einer anderen Disziplin zurück.",
+              "Sie fühlte sich körperlich stabil und nahm zugleich eine Veränderung ihrer Einstellung wahr."
+            ],
+            "correctIndex": 3,
+            "explanationDe": "Sie nennt ihre körperliche Verfassung und eine neue Sicht auf Training, Wettkämpfe und Klettern."
+          }
+        ],
+        "register": [
+          {
+            "id": "huc_dt_klettern_01_r1",
+            "questionDe": "Was heißt „der Plan ist aufgegangen“?",
+            "answerDe": "Es hat so funktioniert, wie man es sich vorgenommen hatte.",
+            "explanationDe": "Die Wendung bewertet das Ergebnis. Sie bedeutet hier nicht, dass man einen Trainingsplan geöffnet hat."
+          },
+          {
+            "id": "huc_dt_klettern_01_r2",
+            "questionDe": "Was meint „gut drauf sein“ in ihrer Beschreibung?",
+            "answerDe": "Sich gut fühlen und in guter Verfassung sein.",
+            "explanationDe": "Die Formulierung ist locker. In einem Bericht könnte man körperliche oder mentale Verfassung genauer benennen."
+          }
+        ],
+        "vocab": [
+          {
+            "id": "huc_dt_klettern_01_v1",
+            "expression": "der Knoten ist geplatzt",
+            "contextDe": "Meul beschreibt eine mentale Veränderung und neue Zuversicht für Wettkämpfe.",
+            "explanationDe": "Eine Blockade hat sich gelöst; etwas kommt in Gang.",
+            "formalEquivalentDe": "eine Blockade hat sich gelöst",
+            "exampleDe": "Nach ein paar Monaten ist beim freien Sprechen der Knoten geplatzt."
+          },
+          {
+            "id": "huc_dt_klettern_01_v2",
+            "expression": "von vorne bis hinten",
+            "contextDe": "Meul fasst zusammen, wie ihr Plan für die Saison funktionierte.",
+            "explanationDe": "Von Anfang bis Ende; in allen wesentlichen Teilen.",
+            "formalEquivalentDe": "durchgehend / vollständig",
+            "exampleDe": "Die Erklärung war von vorne bis hinten verständlich."
+          }
+        ]
+      }
+    },
+    {
+      "id": "huc_wtw_fusion_01",
+      "catalogueEntryId": "wtw_20261015",
+      "showId": "dlfn_wirtschaft",
+      "titleDe": "Kernfusion - Warum ein Startup ein AKW übernimmt",
+      "publisher": "Deutschlandfunk Nova",
+      "audioUrl": "https://podcast-mp3.dradio.de/podcast/2026/10/15/deutschlandfunknova_kernfusion_warum_ein_20261015_a9731c64.mp3",
+      "startSec": 75,
+      "durationSec": 90,
+      "licenseName": "Alle Rechte vorbehalten",
+      "attributionDe": "Deutschlandfunk Nova, 2026-10-15. Quelle: https://www.deutschlandfunknova.de/beitrag/kernfusion-die-branche-der-zukunft",
+      "levelDe": "C1",
+      "focusDe": "Wie ein lockerer Einstieg zur Energiefrage führt",
+      "exerciseLabelDe": "KI-Übungen am Originalausschnitt geprüft; nicht von Menschen geprüft.",
+      "exercises": {
+        "mc": [
+          {
+            "id": "huc_wtw_fusion_01_mc1",
+            "questionDe": "Welche Geschichte dient als Einstieg in das Thema Kernfusion?",
+            "options": [
+              "Die Moderierenden berichten über ein Windkraftwerk, das durch ein Forschungslabor ersetzt wird.",
+              "Ein Startup an einem großen Industriestandort stellt ein neues Solarmodul vor.",
+              "Ein Startup aus einer kleinen Gemeinde am Rhein führt zur Frage nach der Zukunft der Energieerzeugung.",
+              "Die Moderierenden nehmen einen Bericht über den höheren Stromverbrauch eines Rechenzentrums zum Anlass."
+            ],
+            "correctIndex": 2,
+            "explanationDe": "Die Moderation erzählt von einer kleinen Gemeinde am Rhein und knüpft daran die Geschichte eines Startups und einer Branche."
+          },
+          {
+            "id": "huc_wtw_fusion_01_mc2",
+            "questionDe": "Wie wird das Verhältnis der Kernfusion zu Solar- und Windkraft dargestellt?",
+            "options": [
+              "Als erwiesener technischer Vorsprung, den die Branche bereits erreicht hat.",
+              "Als mögliches künftiges Übertreffen, an Bedingungen geknüpft.",
+              "Als gegenwärtig gleichwertige Alternative zu denselben Kosten.",
+              "Als Vorschlag, alle drei Verfahren kurzfristig gleichzeitig auszubauen."
+            ],
+            "correctIndex": 1,
+            "explanationDe": "Die Aussicht wird ausdrücklich eingeschränkt: Sie gilt nur, wenn die Entwicklung gelingt."
+          }
+        ],
+        "register": [
+          {
+            "id": "huc_wtw_fusion_01_r1",
+            "questionDe": "Was heißt „über eine Geschichte stolpern“?",
+            "answerDe": "Zufällig auf eine interessante Geschichte aufmerksam werden.",
+            "explanationDe": "„Stolpern“ beschreibt hier keine Bewegung und klingt weniger formell als „auf etwas aufmerksam werden“."
+          },
+          {
+            "id": "huc_wtw_fusion_01_r2",
+            "questionDe": "Wie formulierst du „da ist was Großes im Kommen“ in einem sachlichen Bericht?",
+            "answerDe": "„Es zeichnet sich eine bedeutende Entwicklung ab.“",
+            "explanationDe": "„Was“ steht hier für „etwas“; die Formulierung deutet eine Erwartung an, kein gesichertes Ergebnis."
+          }
+        ],
+        "vocab": [
+          {
+            "id": "huc_wtw_fusion_01_v1",
+            "expression": "etwas in den Schatten stellen",
+            "contextDe": "Die Sendung vergleicht das erhoffte Potenzial der Kernfusion mit etablierten Energiequellen.",
+            "explanationDe": "Etwas deutlich übertreffen.",
+            "formalEquivalentDe": "etwas deutlich übertreffen",
+            "exampleDe": "Das neue Modell stellt seinen Vorgänger beim Verbrauch in den Schatten."
+          },
+          {
+            "id": "huc_wtw_fusion_01_v2",
+            "expression": "es verschlägt jemanden irgendwohin",
+            "contextDe": "Die Moderation beschreibt, an welche Orte die Recherchen führen.",
+            "explanationDe": "Jemand gelangt eher unerwartet an einen Ort.",
+            "formalEquivalentDe": "jemanden an einen Ort führen",
+            "exampleDe": "Für mein erstes Projekt hat es mich ins Ruhrgebiet verschlagen."
+          }
+        ]
+      }
+    }
+  ]
 }

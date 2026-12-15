@@ -2,6 +2,7 @@ package com.example
 
 import com.example.audio.HoerenUmgangClipsLoader
 import com.example.audio.PodcastCatalogueLoader
+import com.example.data.curriculum.ExamTaskBankLoader
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -12,11 +13,7 @@ import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.io.File
 
-/**
- * Real-clip Hören bank (10 Dec 2026): every clip points at an ear-checked rss_stream catalogue entry,
- * carries both machine labels (ASR transcript, machine-generated exercises), and its exercises are
- * answerable. The bank replaces the retired self-written TTS clips.
- */
+/** Asset, source and retired-bank guards. German editorial checks are tracked separately. */
 @RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35])
 class HoerenUmgangClipsIntegrityTest {
@@ -39,39 +36,44 @@ class HoerenUmgangClipsIntegrityTest {
 
     @Test fun everyClipResolvesToAnRssStreamCatalogueEntry() {
         bank.clips.forEach { c ->
-            val e = catalogue.entry(c.catalogueEntryId)
-            assertTrue("${c.id} points at ${c.catalogueEntryId}", e != null)
-            assertEquals("${c.id} audio differs from the catalogue", e!!.audioUrl, c.audioUrl)
-            assertTrue("${c.id} window outside the episode", c.endSec <= (e.durationSec ?: 0))
+            val e = requireNotNull(catalogue.entry(c.catalogueEntryId)) { "${c.id} points at ${c.catalogueEntryId}" }
+            assertEquals("${c.id} audio differs from the catalogue", e.audioUrl, c.audioUrl)
+            assertTrue("${c.id} matches its exact stream/licence/window", c.matches(e))
+            assertFalse(c.matches(e.copy(audioUrl = "https://example.org/different.mp3")))
+            assertFalse(c.matches(e.copy(durationSec = c.endSec - 1)))
         }
     }
 
     @Test fun labelsArePresentAndHonest() {
         val raw = File(assets, HoerenUmgangClipsLoader.FILE).readText()
-        assertTrue(raw.contains("Spracherkennung"))
-        assertTrue(raw.contains("nicht von Menschen"))
+        assertFalse(raw.contains("transcriptDe"))
+        assertTrue(raw.contains("nicht von Menschen geprüft"))
         bank.clips.forEach { c ->
-            assertTrue(c.transcriptStatusDe.contains("Spracherkennung"))
-            assertTrue(c.exerciseLabelDe.contains("nicht von Menschen"))
+            assertTrue(c.exerciseLabelDe.contains("nicht von Menschen geprüft"))
             assertTrue("${c.id} licence recorded", c.licenseName.isNotBlank() && c.attributionDe.isNotBlank())
         }
     }
 
-    @Test fun exercisesAreWellFormedAndAnswerableFromTheTranscript() {
+    @Test fun eachClipHasThreeTypesOfExercisesAndBalancedKeys() {
+        val answers = mutableSetOf<Int>()
+        assertTrue(bank.clips.size >= 6)
         bank.clips.forEach { c ->
-            assertTrue("${c.id} transcript", c.transcriptDe.length >= 100)
+            assertTrue("${c.id} learning focus", c.focusDe.isNotBlank())
+            assertTrue(c.mc.size >= 2 && c.register.size >= 2 && c.vocab.size >= 2)
             c.mc.forEach { q ->
                 assertEquals(4, q.options.size)
                 assertTrue(q.correctIndex in 0..3)
+                answers += q.correctIndex
                 assertTrue(q.explanationDe.length > 10)
             }
-            c.register.forEach { q ->
-                assertTrue(q.questionDe.isNotBlank() && q.answerDe.isNotBlank() && q.explanationDe.isNotBlank())
-            }
-            c.vocab.forEach { v ->
-                assertTrue("${v.id} context quote not in transcript", c.transcriptDe.contains(v.contextQuote))
-            }
+            c.vocab.forEach { v -> assertTrue("${v.id} context", v.contextDe.isNotBlank()) }
         }
+        assertEquals(setOf(0, 1, 2, 3), answers)
+    }
+
+    @Test fun retiredScriptedTtsBankCannotLoad() {
+        assertFalse(File(assets, "c1_hoeren_clips_bank.json").exists())
+        assertTrue(ExamTaskBankLoader.loadHoeren().isEmpty())
     }
 
     @Test fun noEmdashesAnywhere() {
