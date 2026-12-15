@@ -155,6 +155,10 @@ internal fun studioGroups(dueReviews: Int, savedWords: Int, examEnabled: Boolean
                     "studio_tool_nachsprechen", "Nachsprechen", "Echte Stimme, dein Satz", Icons.Rounded.Mic,
                     skill = SbeSkill.SPRECHEN
                 ),
+                StudioTileSpec(
+                    "studio_tool_retell", "Nacherzählen", "Hörstelle und eigene Aufnahmen", Icons.Rounded.Headphones,
+                    skill = SbeSkill.SPRECHEN
+                ),
                 // The Aussprache screen plays words and shows IPA; it has no recording or scoring (that is Nachsprechen).
                 StudioTileSpec(
                     "studio_tool_aussprache", "Aussprache", "Wörter anhören, IPA lesen", Icons.Rounded.RecordVoiceOver,
@@ -217,7 +221,8 @@ fun StudioScreen(
     onOpenNachsprechen: () -> Unit = {},
     onOpenAlltagsdeutsch: () -> Unit = {},
     onOpenSchreiben: () -> Unit = {},
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onOpenRetell: () -> Unit = {}
 ) {
     val examEnabled = com.example.ExamFeature.enabled
     val groups = remember(dueReviews, savedWords, examEnabled) {
@@ -234,6 +239,7 @@ fun StudioScreen(
             "studio_tool_curriculum" -> onOpenCurriculum()
             "studio_tool_aussprache" -> onOpenAussprache()
             "studio_tool_nachsprechen" -> onOpenNachsprechen()
+            "studio_tool_retell" -> onOpenRetell()
             "studio_tool_alltag" -> onOpenAlltagsdeutsch()
             "studio_tool_schreiben" -> onOpenSchreiben()
             else -> onOpenFortschritt()

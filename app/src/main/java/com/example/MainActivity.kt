@@ -688,6 +688,7 @@ fun GermanC1AppRoot(
                             onOpenFortschritt = { openSubScreen(ROUTE_FORTSCHRITT) },
                             onOpenAussprache = { openSubScreen(ROUTE_AUSSPRACHE) },
                             onOpenNachsprechen = { openSubScreen(ROUTE_NACHSPRECHEN) },
+                            onOpenRetell = { openSubScreen(ROUTE_STUDIO_RETELL) },
                             onOpenAlltagsdeutsch = { openSubScreen(ROUTE_ALLTAGSDEUTSCH) },
                             onOpenSchreiben = { openSubScreen(ROUTE_SCHREIBEN_AUFGABEN) }
                         )
@@ -1291,6 +1292,15 @@ fun GermanC1AppRoot(
                         }
                     }
 
+                    }
+
+                    composable(ROUTE_STUDIO_RETELL) {
+                        val consent by viewModel.voiceRecordingConsent.collectAsStateWithLifecycle()
+                        com.example.ui.screens.StudioRetellScreen(
+                            onBack = { popOrGoHome() },
+                            consent = consent,
+                            onConsent = { viewModel.setVoiceRecordingConsent(true) }
+                        )
                     }
 
                     // Nachsprechen (7 Dec 2026): the real-voice shadowing round, opened straight from Studio
@@ -2136,6 +2146,7 @@ internal fun shouldHidePrimaryNavigation(route: String?, articleReaderActive: Bo
         route == ROUTE_LISTENING ||
         route == ROUTE_WRITING ||
         route == ROUTE_FLASHCARDS ||
+        route == ROUTE_STUDIO_RETELL ||
         route == ROUTE_NACHSPRECHEN ||
         route == ROUTE_ALLTAGSDEUTSCH ||
         route == ROUTE_LEBENSTAGE ||
