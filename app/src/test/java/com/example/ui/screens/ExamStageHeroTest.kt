@@ -120,13 +120,17 @@ class ExamStageHeroTest {
             }
         }
 
-        compose.onAllNodesWithText("Mietpreise in Berlin").assertCountEquals(1)
+        // Nocturne timeline (15 Dec 2026, owner mockup): the lead beat shows in the hero card
+        // AND as the first timeline row, matching the mockup - so it may appear twice, never more.
+        val leadOccurrences = compose.onAllNodesWithText("Mietpreise in Berlin").fetchSemanticsNodes().size
+        org.junit.Assert.assertTrue("lead beat shows once or twice (hero + timeline), was $leadOccurrences", leadOccurrences in 1..2)
         // 2 Dec 2026 (Heute cover): the phrase sits in the glass card without a
         // "Schlüsselphrase" label.
         compose.onNodeWithText("die Kaltmiete").assertExists()
-        // Merge of PR #8 (2 Dec 2026): the cover eyebrow is now
-        // "DEIN HEUTIGER FOKUS · <sector>" instead of "C1 Prüfung · Modul N".
-        compose.onNodeWithText("SCHRITT 1 VON 4 · LESEN", substring = true).assertExists()
+        // 15 Dec 2026 (Nocturne hero card): the skill-wheel step kicker is gone (it contradicted
+        // the queue lead); the masthead and the real session meta strip carry the frame instead.
+        compose.onNodeWithText("Tagesritual").assertExists()
+        compose.onNodeWithText("HEUTIGE SESSION", substring = true).assertExists()
         compose.onAllNodesWithTag("start_session_btn").assertCountEquals(1)
         // The button sits below the fold of the cover: scroll it into the
         // window or the injected touch lands outside the viewport and the
