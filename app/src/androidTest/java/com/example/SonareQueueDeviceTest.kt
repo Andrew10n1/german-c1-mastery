@@ -195,7 +195,7 @@ class SonareQueueDeviceTest {
             }
         }
         compose.onNodeWithTag("heute_path_streak_rules").assertDoesNotExist()
-        compose.onNodeWithTag("heute_path_headline").assertTextContains("Als Nächstes")
+        compose.onNodeWithTag("heute_path_headline").assertTextContains("Als Nächstes: Lesen")
         compose.onNodeWithText("1 weiterer Grund").assertExists()
         capture("heute-compact-path")
         compose.onNodeWithTag("heute_path_streak").performScrollTo().performClick()

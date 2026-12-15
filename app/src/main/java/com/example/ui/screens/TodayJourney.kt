@@ -224,7 +224,7 @@ internal fun TodayRoute(
             }
             if (hidden > 0) {
                 Text(
-                    text = "+ $hidden weitere Einheiten",
+                    text = if (hidden == 1) "+ 1 weitere Einheit" else "+ $hidden weitere Einheiten",
                     style = MaterialTheme.typography.labelMedium,
                     color = palette.textSecondary,
                     modifier = Modifier.padding(start = 52.dp).testTag("today_path_more")
