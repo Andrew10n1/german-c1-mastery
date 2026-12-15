@@ -389,14 +389,21 @@ class MainViewModel internal constructor(
     /**
      * Submit the finished adaptive placement: estimate, persist starting mastery per pillar, set
      * calibrated. [state] is the replayable (seed + answers) state of [PlacementCat].
+     * [excludeUnansweredSkills] (15 Dec 2026): skills the learner chose to skip (e.g. Sprechen after a mic
+     * denial). Their unanswered items leave the bank for selection AND scoring, so the run can finish and the
+     * skill is reported as not measured; answers already given in such a skill stay in the bank and still count.
      */
     fun submitPlacement(
         state: PlacementCat.State,
         config: PlacementCat.Config = PlacementCat.Config(),
-        checkIn: Boolean = false
+        checkIn: Boolean = false,
+        excludeUnansweredSkills: Set<PlacementEngine.PlacementSkill> = emptySet()
     ) {
         launchGuarded {
-            val result = PlacementCat.result(_placementItems.value, state, config)
+            val answeredIds = state.responses.map { it.itemId }.toSet()
+            val bank = if (excludeUnansweredSkills.isEmpty()) _placementItems.value
+            else _placementItems.value.filter { it.skill !in excludeUnansweredSkills || it.id in answeredIds }
+            val result = PlacementCat.result(bank, state, config)
             // A Check-in only adds a point to the level history; it never rewrites the learner model or the placement flag.
             if (!checkIn) diagnosticController.applyPlacementResult(result)
             // 10 Dec 2026 (owner): a Check-in also nudges the learner model toward the measured level, damped (CheckIn.blend).
@@ -415,7 +422,14 @@ class MainViewModel internal constructor(
             }
             _placementResult.value = result
             if (!checkIn) _placementPending.value = !result.calibrated
-            if (checkIn) checkInDraft = null else placementDraft = null
+            if (checkIn) {
+                checkInDraft = null
+                checkInDraftSkipSpeaking = false
+            } else {
+                placementDraft = null
+                placementDraftSkipSpeaking = false
+            }
+            persistPlacementDraft(checkIn)
         }
     }
 
@@ -455,9 +469,63 @@ class MainViewModel internal constructor(
      */
     private var placementDraft: String? = null
     private var checkInDraft: String? = null
-    fun placementDraft(checkIn: Boolean = false): String? = if (checkIn) checkInDraft else placementDraft
+    // 15 Dec 2026: the "Sprechen ohne Bewertung" skip survives the same resume paths as the draft.
+    private var placementDraftSkipSpeaking: Boolean = false
+    private var checkInDraftSkipSpeaking: Boolean = false
+    private var placementDraftsHydrated = false
+
+    /**
+     * Cold-restart resume (15 Dec 2026, integrator requirement): the draft AND the skip flag persist in
+     * [com.example.domain.engine.PlacementDraftStore] (filesDir/progress/placement_draft.tsv), not only in
+     * memory and rememberSaveable. Hydrated lazily on first access.
+     */
+    private fun hydratePlacementDrafts() {
+        if (placementDraftsHydrated) return
+        placementDraftsHydrated = true
+        runCatching {
+            val store = com.example.domain.engine.PlacementDraftStore(progressDir())
+            store.load(com.example.domain.engine.PlacementDraftStore.Kind.PLACEMENT)?.let {
+                placementDraft = it.encodedState
+                placementDraftSkipSpeaking = it.skipSpeaking
+            }
+            store.load(com.example.domain.engine.PlacementDraftStore.Kind.CHECK_IN)?.let {
+                checkInDraft = it.encodedState
+                checkInDraftSkipSpeaking = it.skipSpeaking
+            }
+        }
+    }
+
+    /** Persist the current draft + skip flag for one kind (small file write off the main thread). */
+    private fun persistPlacementDraft(checkIn: Boolean) {
+        val encoded = if (checkIn) checkInDraft else placementDraft
+        val skip = if (checkIn) checkInDraftSkipSpeaking else placementDraftSkipSpeaking
+        launchGuarded {
+            kotlinx.coroutines.withContext(Dispatchers.IO) {
+                val kind = if (checkIn) com.example.domain.engine.PlacementDraftStore.Kind.CHECK_IN
+                else com.example.domain.engine.PlacementDraftStore.Kind.PLACEMENT
+                com.example.domain.engine.PlacementDraftStore(progressDir()).save(
+                    kind,
+                    encoded?.let { com.example.domain.engine.PlacementDraftStore.Draft(it, skip) }
+                )
+            }
+        }
+    }
+
+    fun placementDraft(checkIn: Boolean = false): String? {
+        hydratePlacementDrafts()
+        return if (checkIn) checkInDraft else placementDraft
+    }
+    fun placementDraftSkipSpeaking(checkIn: Boolean = false): Boolean {
+        hydratePlacementDrafts()
+        return if (checkIn) checkInDraftSkipSpeaking else placementDraftSkipSpeaking
+    }
+    fun savePlacementSkipSpeaking(skip: Boolean, checkIn: Boolean = false) {
+        if (checkIn) checkInDraftSkipSpeaking = skip else placementDraftSkipSpeaking = skip
+        persistPlacementDraft(checkIn)
+    }
     fun savePlacementDraft(encoded: String?, checkIn: Boolean = false) {
         if (checkIn) checkInDraft = encoded else placementDraft = encoded
+        persistPlacementDraft(checkIn)
     }
 
     private val _checkInBlendNote = MutableStateFlow<String?>(null)
@@ -471,7 +539,13 @@ class MainViewModel internal constructor(
         launchGuarded {
             _placementPending.value = diagnosticController.isPlacementPending()
             _placementItems.value = runCatching {
-                com.example.data.curriculum.PlacementBankLoader.load(getApplication())
+                val bank = com.example.data.curriculum.PlacementBankLoader.load(getApplication())
+                // Scored placement (15 Dec 2026): Sprechen items need STRICT on-device speech recognition (the
+                // same check the flow and the recogniser use). The regular service would break the "recording
+                // stays on the device" promise, so without on-device recognition the skill is dropped from the
+                // bank and honestly reported as not measured. No fallback to the regular service.
+                if (com.example.audio.isOnDeviceGermanRecognitionAvailable(getApplication())) bank
+                else bank.filter { it.skill != PlacementEngine.PlacementSkill.SPRECHEN }
             }.getOrDefault(emptyList())
         }
         launchGuarded {

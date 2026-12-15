@@ -81,6 +81,13 @@ object PlacementCat {
         val avoidItemIds: Set<String> = emptySet(),
         /** Four-skill placement: Lesen and Hören each need this many answers (capped by what the bank holds). 0 = off. */
         val minPerSkill: Int = 3,
+        /**
+         * Scored placement (15 Dec 2026): Schreiben and Sprechen each need this many answers (capped by what the bank
+         * holds). Lower than [minPerSkill] because production tasks take the learner longer. 0 = off. A skill whose
+         * items are absent from the bank (file missing, or Sprechen dropped without a speech recogniser) has no
+         * reachable items and never blocks the stop rule: it is reported as not measured.
+         */
+        val minPerProductionSkill: Int = 2,
         /** A Lesen or Hören question is due on every n-th answer slot while a skill is still short of [minPerSkill]. */
         val skillSlotEvery: Int = 3
     )
@@ -169,7 +176,7 @@ object PlacementCat {
         val realItems: Int,
         val modelDraftedItems: Int,
         val stopReason: StopReason?,
-        /** Per skill (Grammatik, Lesen, Hören) on the same scale; a skill with answered == 0 was not measured. */
+        /** Per skill (Grammatik, Lesen, Hören, Schreiben, Sprechen) on the same scale; a skill with answered == 0 was not measured. */
         val skills: List<SkillEstimate> = emptyList()
     )
 
@@ -310,7 +317,19 @@ object PlacementCat {
 
     // ---------------------------------------------------------------- selection and stopping
 
-    private val SKILL_ORDER = listOf(PlacementEngine.PlacementSkill.LESEN, PlacementEngine.PlacementSkill.HOEREN)
+    /** Non-grammar skills in the order ties between them are broken (deficit size wins first). */
+    private val SKILL_ORDER = listOf(
+        PlacementEngine.PlacementSkill.LESEN,
+        PlacementEngine.PlacementSkill.HOEREN,
+        PlacementEngine.PlacementSkill.SCHREIBEN,
+        PlacementEngine.PlacementSkill.SPRECHEN
+    )
+
+    /** How many answers [skill] must contribute before the stop rule may fire (0 when the skill is off). */
+    private fun minAnswers(skill: PlacementEngine.PlacementSkill, config: Config): Int = when (skill) {
+        PlacementEngine.PlacementSkill.SCHREIBEN, PlacementEngine.PlacementSkill.SPRECHEN -> config.minPerProductionSkill
+        else -> config.minPerSkill
+    }
 
     private fun testletOf(item: PlacementEngine.PlacementItem): String = item.testletId ?: item.id
 
@@ -321,19 +340,23 @@ object PlacementCat {
         return bank.filter { it.id !in answeredIds && testletOf(it) !in usedTestlets }
     }
 
-    /** Lesen/Hören skills still short of [Config.minPerSkill] answers and able to deliver more, with how many are missing. */
+    /**
+     * Skills still short of their minimum answers ([Config.minPerSkill] for Lesen/Hören,
+     * [Config.minPerProductionSkill] for Schreiben/Sprechen) and able to deliver more, with how many are missing.
+     */
     private fun skillDeficits(
         bank: List<PlacementEngine.PlacementItem>,
         scored: List<Scored>,
         config: Config
     ): Map<PlacementEngine.PlacementSkill, Int> {
-        if (config.minPerSkill <= 0) return emptyMap()
         val open = openItems(bank, scored)
         val out = LinkedHashMap<PlacementEngine.PlacementSkill, Int>()
         for (skill in SKILL_ORDER) {
+            val minimum = minAnswers(skill, config)
+            if (minimum <= 0) continue
             val have = scored.count { it.item.skill == skill }
             val reachable = have + open.filter { it.skill == skill }.map(::testletOf).distinct().size
-            val need = min(config.minPerSkill, reachable) - have
+            val need = min(minimum, reachable) - have
             if (need > 0) out[skill] = need
         }
         return out
@@ -374,8 +397,8 @@ object PlacementCat {
         if (open.isEmpty()) return null
         val grammarOpen = open.filter { it.skill == PlacementEngine.PlacementSkill.GRAMMATIK }
 
-        // Four-skill slot: a Lesen or Hören question when one is due (every n-th answer, or when the remaining budget is
-        // only just enough for the missing ones), or when no grammar item is left.
+        // Skill slot: a Lesen/Hören/Schreiben/Sprechen question when one is due (every n-th answer, or when the
+        // remaining budget is only just enough for the missing ones), or when no grammar item is left.
         val deficits = skillDeficits(bank, scored, config)
         val n = scored.size
         val slotDue = deficits.isNotEmpty() &&

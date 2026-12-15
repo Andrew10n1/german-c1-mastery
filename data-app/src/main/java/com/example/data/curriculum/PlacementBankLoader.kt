@@ -44,13 +44,16 @@ object PlacementBankLoader {
     }
 
     /**
-     * Lesen and Hören items for the four-skill placement (10 Dec 2026). Each file is optional and independent: a missing or
-     * malformed one only drops that skill, the grammar bank still loads (the CAT then simply measures fewer skills).
+     * Lesen, Hören, Schreiben and Sprechen items for the scored placement (10/15 Dec 2026). Each file is optional and
+     * independent: a missing or malformed one only drops that skill, the grammar bank still loads (the CAT then simply
+     * measures fewer skills, and the result says which were not measured).
      */
     private fun loadSkillItems(context: Context?): List<PlacementEngine.PlacementItem> =
         listOf(
             "c1_placement_lesen_proto.json" to PlacementSkillBanks::parseLesen,
-            "c1_placement_hoeren_proto.json" to PlacementSkillBanks::parseHoeren
+            "c1_placement_hoeren_proto.json" to PlacementSkillBanks::parseHoeren,
+            "c1_placement_schreiben_proto.json" to PlacementSkillBanks::parseSchreiben,
+            "c1_placement_sprechen_proto.json" to PlacementSkillBanks::parseSprechen
         ).flatMap { (file, parser) ->
             runCatching { parser(JSONObject(readAssetFile(context, file)), ::warn) }
                 .onFailure { Log.w(TAG, "Placement skill bank $file unreadable, skill not measured: ${it.message}", it) }
