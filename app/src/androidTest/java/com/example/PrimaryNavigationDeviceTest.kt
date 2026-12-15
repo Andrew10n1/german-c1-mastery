@@ -267,7 +267,7 @@ class PrimaryNavigationDeviceTest {
         }
         fun offline() = android.provider.Settings.Global.getInt(context.contentResolver,
             android.provider.Settings.Global.AIRPLANE_MODE_ON, 0) == 1
-        fun walk(label: String) {
+        fun openCatalogue() {
             await("nav_explore")
             compose.onNodeWithTag("nav_explore").performClick().assertIsSelected()
             await("explore_section_index")
@@ -275,6 +275,9 @@ class PrimaryNavigationDeviceTest {
             compose.onNodeWithTag("explore_tab_ARTIKEL").performClick().assertIsSelected()
             compose.onNodeWithTag("explore_shelves").performScrollToIndex(1)
             compose.onNodeWithTag("explore_shelf_Originaltexte").performClick()
+            await("lesetexte_list")
+        }
+        fun walk(label: String) {
             await("lesetexte_list")
             compose.onNodeWithTag("lesetexte_list").performScrollToIndex(1)
             compose.onNodeWithTag("lesetexte_text_${text.id}").assertIsDisplayed().performClick()
@@ -296,16 +299,17 @@ class PrimaryNavigationDeviceTest {
             saveCapture("original-exercise-$label-advanced", advanced.captureToImage().asAndroidBitmap())
             compose.onNodeWithTag("lesetexte_reader_back").performClick()
             await("lesetexte_list")
-            compose.onNodeWithTag("lesetexte_back").performClick()
-            await("explore_feed")
         }
         assertTrue("Expected online radio state before reader check", !offline())
+        openCatalogue()
         walk("online")
         try {
             radio("svc wifi disable")
             radio("svc data disable")
             radio("cmd connectivity airplane-mode enable")
             compose.waitUntil(10_000) { offline() }
+            // Keep the original catalogue open across the radio transition.
+            // The generic walk separately enters it from Entdecken in both states.
             walk("offline")
         } finally {
             radio("cmd connectivity airplane-mode disable")
