@@ -320,13 +320,10 @@ class PrimaryNavigationDeviceTest {
     }
 
     @Test fun officialGrammarExamplesAreReachableAndCreditedInRealPractice() {
-        fun openProgressFromStudio() {
-            await("nav_studio")
-            compose.onNodeWithTag("nav_studio").performClick().assertIsSelected()
-            compose.onNodeWithTag("studio_tool_fortschritt").performScrollTo().performClick()
-            await("fortschritt_back_btn")
-        }
-        openProgressFromStudio()
+        await("nav_studio")
+        compose.onNodeWithTag("nav_studio").performClick().assertIsSelected()
+        compose.onNodeWithTag("studio_tool_fortschritt").performScrollTo().performClick()
+        await("fortschritt_back_btn")
         compose.onNodeWithTag("fortschritt_tool_Grammatik-Bibliothek").performScrollTo().performClick()
         await("grammar_library_screen")
         for (topic in listOf("adjektivendungen", "grossschreibung")) {
@@ -357,7 +354,9 @@ class PrimaryNavigationDeviceTest {
         compose.onNodeWithTag("laneh-back").performScrollTo().assertIsDisplayed().performClick()
         await("nav_session")
         compose.onNodeWithTag("nav_session").assertIsSelected()
-        openProgressFromStudio()
+        await("heute_action_fortschritt")
+        compose.onNodeWithTag("heute_action_fortschritt").performScrollTo().assertIsDisplayed().performClick()
+        await("fortschritt_back_btn")
         compose.onNodeWithTag("fortschritt_tool_Grammatik-faellig").performScrollTo().performClick()
         await("grammar_faellig_count")
         for (pattern in listOf("adjektivendung", "grossschreibung")) {

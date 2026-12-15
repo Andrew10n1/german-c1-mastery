@@ -4,6 +4,7 @@ import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -117,8 +118,9 @@ class LebenstageScreenTest {
         assertEquals(listOf("mit sich reden lassen"), used)
         // KI continuation: the character answers, labelled KI; the scene lines went in as the conversation so far.
         compose.onNodeWithTag("lebenstag_ki_start").performScrollTo().performClick()
-        compose.waitForIdle()
-        compose.onNodeWithTag("lebenstag_ki_turn_1").performScrollTo()
+        // The key check runs on Dispatchers.IO, outside the Compose idle clock.
+        compose.waitUntil(10_000) { compose.onAllNodesWithTag("lebenstag_ki_turn_1").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("lebenstag_ki_turn_1").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("KI · Meister Kraus", useUnmergedTree = true).assertExists()
         assertTrue(prompts.single().contains("dranhängen"))
         // Next scene.
