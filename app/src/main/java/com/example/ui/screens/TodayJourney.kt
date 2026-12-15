@@ -247,7 +247,6 @@ internal fun routeSkillPhoto(type: com.example.domain.engine.DailyBeatType): Int
  * per-row explanation — the board row is an index entry, not a card; the
  * lead's standfirst already says why today. (Visual-first de-text,
  * 29 Nov 2026: the routeWhyToday line under each of rows 02/03 is gone.) */
-@Composable
 private enum class RouteRowState { DONE, NEXT, OPEN }
 
 @Composable
