@@ -41,6 +41,7 @@ import com.example.ui.theme.GermanC1Theme
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
+import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
@@ -59,7 +60,22 @@ class SonareNativeTempoDeviceTest {
     private val instrumentation get() = InstrumentationRegistry.getInstrumentation()
     private val context get() = instrumentation.targetContext.applicationContext
 
-    private fun awaitTag(tag: String) = compose.waitUntil(timeoutMillis = 20_000) {
+    // 15 Dec 2026 (RC smoke run 49614547722): this step timed out after only 10 s waiting on DataStore
+    // IO. The RC emulator reaches the instrumented tests right after a 35-minute monkey walk with freshly
+    // restored radios and runs live-network media probes in the same batch, so store IO there needs far
+    // more headroom than on a dev machine. Each wait names its step so the next failure says what was
+    // actually slow instead of an anonymous coroutine timeout.
+    private val storeTimeoutMs = 60_000L
+
+    private fun <T> awaitStore(step: String, block: suspend () -> T): T = runBlocking {
+        try {
+            withTimeout(storeTimeoutMs) { block() }
+        } catch (error: TimeoutCancellationException) {
+            throw AssertionError("$step did not finish within ${storeTimeoutMs}ms on the RC emulator", error)
+        }
+    }
+
+    private fun awaitTag(tag: String) = compose.waitUntil(timeoutMillis = storeTimeoutMs) {
         compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
     }
 
@@ -138,10 +154,14 @@ class SonareNativeTempoDeviceTest {
         val previous = FeatureFlags.isEnabled(flag)
         val store = context.contentDataStore
         val key = ContentPrefs.VOICE_RECORDING_CONSENT
-        val originalConsent = runBlocking { withTimeout(10_000) { store.data.first()[key] } }
+        // One edit reads and clears any prior grant: fewer store round-trips before the clock starts.
+        val originalConsent = awaitStore("consent reset before the consent gate") {
+            var prior: Boolean? = null
+            store.edit { prefs -> prior = prefs[key]; prefs.remove(key) }
+            prior
+        }
         FeatureFlags.override(flag, true)
         try {
-            runBlocking { withTimeout(10_000) { store.edit { it.remove(key) } } }
             val catalogue = NativeSpeedClipsLoader.load(context).getOrThrow()
             val decision = TempoStepPlanner.decide(30, emptyMap(), setOf(com.example.domain.model.C1SkillDomain.SPEAKING))
             assertTrue("Fixture must qualify for the planner", decision.scheduled)
@@ -163,8 +183,11 @@ class SonareNativeTempoDeviceTest {
             capture("native-tempo-consent")
             val permissionBefore = ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO)
             compose.onNodeWithTag("schnell_hoeren_consent").performClick()
-            runBlocking { withTimeout(10_000) { store.data.first { it[key] == true } } }
+            // The click applies consent in composition state synchronously; the DataStore write is async
+            // IO that can lag on the loaded RC emulator. Assert the synchronous effect first, then wait
+            // for persistence with headroom instead of racing a short fixed timeout.
             compose.onNodeWithTag("schnell_hoeren_record").assertIsEnabled()
+            awaitStore("consent persistence after the Erlauben click") { store.data.first { it[key] == true } }
             assertEquals("App opt-in is not an Android mic grant", permissionBefore,
                 ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO))
             compose.onNodeWithTag("tempo_step_notice").assertTextContains("modellgeschätzt", substring = true)
@@ -179,9 +202,9 @@ class SonareNativeTempoDeviceTest {
             compose.runOnIdle { assertEquals(listOf("skip"), calls) }
         } finally {
             FeatureFlags.override(flag, previous)
-            runBlocking { withTimeout(10_000) {
+            awaitStore("consent restore") {
                 store.edit { if (originalConsent == null) it.remove(key) else it[key] = originalConsent }
-            } }
+            }
         }
     }
 }
