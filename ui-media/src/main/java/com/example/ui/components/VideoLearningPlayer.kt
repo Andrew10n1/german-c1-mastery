@@ -303,6 +303,33 @@ fun VideoLearningPlayer(
         }
     }
 
+
+    // Stall watchdog (16 Dec 2026): a healthy-looking decoder can freeze without an error
+    // (RC run 49716286876 attempt 1: position stuck at 0:01). One bounded rebuild+resume,
+    // then the loop stops; a learner pause never counts as a stall.
+    LaunchedEffect(player) {
+        if (player == null) return@LaunchedEffect
+        var previous = -1L
+        var stalls = 0
+        while (true) {
+            delay(com.example.domain.engine.PlaybackRecoveryPolicy.STALL_SAMPLE_MS)
+            val position = player.currentPosition
+            stalls = if (com.example.domain.engine.PlaybackRecoveryPolicy.countsAsStall(
+                    player.playWhenReady, player.playbackState, position, previous
+                )
+            ) stalls + 1 else 0
+            previous = position
+            if (com.example.domain.engine.PlaybackRecoveryPolicy.shouldRetryStall(stalls, stallRetries)) {
+                stallRetries++
+                recoverySeekMs = position.coerceAtLeast(0L)
+                recoveryAutoplay = true
+                android.util.Log.w("SonareVideo", "playback stall without error; one automatic rebuild (position=$position)")
+                recoveryNonce++
+                break
+            }
+        }
+    }
+
     LaunchedEffect(player, restoredPositionMs) {
         if (player != null && restoredPositionMs > 0L && player.currentPosition <= 0L) {
             player.seekTo(restoredPositionMs)
