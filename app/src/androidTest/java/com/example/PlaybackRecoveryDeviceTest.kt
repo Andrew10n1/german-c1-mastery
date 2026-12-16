@@ -99,6 +99,11 @@ class PlaybackRecoveryDeviceTest {
     }
 
     private fun drivePlayer(server: LoopbackMediaServer, port: Int) {
+        // Isolate the pathway assertions from earlier SonareVideo lines in the same boot
+        // (16 Dec 2026, run 49748334570: the walk's own Wikimedia 416/retry lines sat in
+        // the buffer and made both pathway checks see the other trigger).
+        InstrumentationRegistry.getInstrumentation().uiAutomation
+            .executeShellCommand("logcat -c").close()
         VideoSourcePolicy.loopbackDirectMediaForTesting = true
         compose.activity.runOnUiThread {
             compose.activity.findViewById<android.view.ViewGroup>(android.R.id.content).getChildAt(0)
