@@ -1,5 +1,7 @@
 package com.example
 
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -136,16 +138,12 @@ class PlaybackRecoveryDeviceTest {
         }
     }
 
-    private fun awaitRecoveredPlayback(server: LoopbackMediaServer) {
-        // The first attempt fails or freezes; exactly one automatic rebuild follows and plays.
-        compose.waitUntil(45_000) { server.requests.get() >= 2 }
-        compose.waitUntil(45_000) {
-            compose.onAllNodes(hasTestTag("video_play_pause") and hasContentDescription("Pause"))
-                .fetchSemanticsNodes().isNotEmpty()
-        }
-        assertEquals("exactly one refused/frozen attempt plus the recovered one", 2, server.requests.get())
-        compose.onAllNodesWithText("Das hat gerade nicht geklappt", substring = true)
-            .fetchSemanticsNodes().also { assertTrue("no error line after recovery", it.isEmpty()) }
+    private fun elapsedSeconds(): Long? {
+        val timer = compose.onAllNodes(hasTestTag("video_elapsed"), useUnmergedTree = true)
+            .fetchSemanticsNodes().firstOrNull() ?: return null
+        val text = timer.config.getOrNull(SemanticsProperties.Text)?.firstOrNull()?.text ?: return null
+        val segments = text.substringBefore(" / ").split(':').map { it.toLongOrNull() ?: return null }
+        return segments.fold(0L) { time, segment -> time * 60 + segment }
     }
 
     private fun fixture(): ByteArray = InstrumentationRegistry.getInstrumentation()
@@ -186,14 +184,21 @@ class PlaybackRecoveryDeviceTest {
                 server.requests.get() == 1 && compose.onAllNodes(hasTestTag("video_play_pause") and hasContentDescription("Pause"))
                     .fetchSemanticsNodes().isNotEmpty()
             }
-            awaitRecoveredPlayback(server)
+            compose.waitUntil(30_000) { server.requests.get() >= 2 }
             val log = sonareVideoLog().drop(baseline).joinToString("\n")
             val stalls = Regex("""playback stall without error; one automatic rebuild \(position=([0-9]+)\)""").findAll(log).toList()
             assertEquals("exactly one watchdog rebuild: $log", 1, stalls.size)
             val position = stalls.single().groupValues[1].toLong()
             assertTrue("must freeze after playback really advanced, not during initial buffering: $log", position > 0)
             org.junit.Assert.assertFalse("no HTTP error triggered recovery: $log", log.contains("playback error"))
-            android.util.Log.i("RecoveryProof", "PASS progressed stall positionMs=$position requests=${server.requests.get()} watchdog=1")
+            // Initial playback already hid the controls. Reopen them without touching play or seek.
+            // Sampling five seconds after the second HTTP request avoids reading a restored offset as movement.
+            android.os.SystemClock.sleep(5_000)
+            if (elapsedSeconds() == null) compose.onNodeWithTag("video_stage").performClick()
+            compose.waitUntil(12_000) { (elapsedSeconds() ?: 0L) >= position / 1_000L + 2L }
+            val resumedSeconds = checkNotNull(elapsedSeconds())
+            assertEquals("exactly one initial load plus recovered playback", 2, server.requests.get())
+            android.util.Log.i("RecoveryProof", "PASS progressed stall positionMs=$position resumedSeconds=$resumedSeconds requests=${server.requests.get()} watchdog=1")
         } finally {
             server.stop()
         }
