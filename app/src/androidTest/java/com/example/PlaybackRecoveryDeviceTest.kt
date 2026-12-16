@@ -1,0 +1,201 @@
+package com.example
+
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import com.example.domain.engine.VideoSourcePolicy
+import com.example.ui.components.VideoLearningPlayer
+import com.example.ui.theme.GermanC1Theme
+import java.net.InetAddress
+import java.net.ServerSocket
+import java.net.Socket
+import java.util.concurrent.atomic.AtomicInteger
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import kotlin.concurrent.thread
+
+/**
+ * Exercises the real playback recovery wiring in VideoLearningPlayer (16 Dec 2026)
+ * against loopback only: publisher rate-limit handling and healthy playback that has
+ * already advanced before it freezes. Request counts and player state, not audible audio.
+ */
+@RunWith(AndroidJUnit4::class)
+class PlaybackRecoveryDeviceTest {
+
+    @get:Rule val compose = createAndroidComposeRule<MainActivity>()
+
+    @After fun resetSeam() {
+        VideoSourcePolicy.loopbackDirectMediaForTesting = false
+    }
+
+    private class LoopbackMediaServer(private val bytes: ByteArray) {
+        val requests = AtomicInteger(0)
+        var responseCodes = emptyList<Int>()
+        var stallFirst = false
+        private var server: ServerSocket? = null
+
+        fun start(): Int {
+            val socket = ServerSocket(0, 4, InetAddress.getByName("127.0.0.1"))
+            server = socket
+            thread(isDaemon = true) {
+                while (!socket.isClosed) {
+                    val client = runCatching { socket.accept() }.getOrNull() ?: break
+                    handle(client)
+                }
+            }
+            return socket.localPort
+        }
+
+        private fun handle(client: Socket) {
+            thread(isDaemon = true) {
+                runCatching {
+                    client.soTimeout = 30_000
+                    val reader = client.getInputStream().bufferedReader()
+                    val request = reader.readLine() ?: return@runCatching
+                    check(request.startsWith("GET "))
+                    var offset = 0
+                    while (true) {
+                        val header = reader.readLine().orEmpty()
+                        if (header.isEmpty()) break
+                        if (header.startsWith("Range: bytes=", ignoreCase = true)) {
+                            offset = header.substringAfter('=').substringBefore('-').toInt()
+                        }
+                    }
+                    val number = requests.incrementAndGet()
+                    val out = client.getOutputStream()
+                    val code = responseCodes.getOrNull(number - 1)
+                    if (code != null) {
+                        out.write("HTTP/1.1 $code Mock response\r\nContent-Length: 0\r\nConnection: close\r\n\r\n".toByteArray())
+                        out.flush()
+                        return@runCatching
+                    }
+                    val status = if (offset == 0) "200 OK" else "206 Partial Content"
+                    val range = if (offset == 0) "" else "Content-Range: bytes $offset-${bytes.lastIndex}/${bytes.size}\r\n"
+                    out.write("HTTP/1.1 $status\r\nContent-Type: audio/mpeg\r\n${range}Content-Length: ${bytes.size - offset}\r\nConnection: close\r\n\r\n".toByteArray())
+                    if (stallFirst && number == 1) {
+                        // Six seconds of valid MP3 first. Keep the socket alive without letting playback advance.
+                        val prefix = 24_000
+                        out.write(bytes, offset, prefix - offset)
+                        out.flush()
+                        for (i in prefix until prefix + 32) {
+                            Thread.sleep(2_000)
+                            out.write(bytes[i].toInt())
+                            out.flush()
+                        }
+                    } else {
+                        out.write(bytes, offset, bytes.size - offset)
+                        out.flush()
+                    }
+                }
+                runCatching { client.close() }
+            }
+        }
+
+        fun stop() {
+            runCatching { server?.close() }
+        }
+    }
+
+    private fun drivePlayer(port: Int) {
+        VideoSourcePolicy.loopbackDirectMediaForTesting = true
+        compose.activity.runOnUiThread {
+            compose.activity.findViewById<android.view.ViewGroup>(android.R.id.content).getChildAt(0)
+                .let { it as? androidx.compose.ui.platform.ComposeView }?.setContent {
+                    GermanC1Theme {
+                        VideoLearningPlayer(
+                            resourceUrl = "https://example.org/recovery-test",
+                            title = "Recovery test",
+                            directVideoUrl = "http://127.0.0.1:$port/clip.mp3",
+                            watchMode = false,
+                            showSourcePill = false,
+                            showOpenLink = false
+                        )
+                    }
+                }
+        }
+        compose.waitUntil(30_000) {
+            compose.onAllNodes(hasTestTag("video_play_pause")).fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithTag("video_play_pause").performClick()
+    }
+
+    private fun sonareVideoLog(): List<String> {
+        val fd = InstrumentationRegistry.getInstrumentation().uiAutomation
+            .executeShellCommand("logcat -d --pid=${android.os.Process.myPid()} -s SonareVideo:W")
+        return android.os.ParcelFileDescriptor.AutoCloseInputStream(fd).bufferedReader().useLines { lines ->
+            lines.filter { " W SonareVideo:" in it }.toList()
+        }
+    }
+
+    private fun awaitRecoveredPlayback(server: LoopbackMediaServer) {
+        // The first attempt fails or freezes; exactly one automatic rebuild follows and plays.
+        compose.waitUntil(45_000) { server.requests.get() >= 2 }
+        compose.waitUntil(45_000) {
+            compose.onAllNodes(hasTestTag("video_play_pause") and hasContentDescription("Pause"))
+                .fetchSemanticsNodes().isNotEmpty()
+        }
+        assertEquals("exactly one refused/frozen attempt plus the recovered one", 2, server.requests.get())
+        compose.onAllNodesWithText("Das hat gerade nicht geklappt", substring = true)
+            .fetchSemanticsNodes().also { assertTrue("no error line after recovery", it.isEmpty()) }
+    }
+
+    private fun fixture(): ByteArray = InstrumentationRegistry.getInstrumentation()
+        .context.assets.open("playback/tone.mp3").use { it.readBytes() }
+
+    @Test fun initial429MakesNoAutomaticRetry() = assertRateLimitStopsRequests(listOf(429))
+
+    @Test fun retry416Then429DoesNotWakeTheStallWatchdog() = assertRateLimitStopsRequests(listOf(416, 429))
+
+    private fun assertRateLimitStopsRequests(codes: List<Int>) {
+        val server = LoopbackMediaServer(fixture()).apply { responseCodes = codes }
+        val baseline = sonareVideoLog().size
+        val port = server.start()
+        try {
+            drivePlayer(port)
+            fun unavailable() = compose.onAllNodesWithText("Der Anbieter begrenzt gerade den Zugriff.", substring = true)
+                .fetchSemanticsNodes().isNotEmpty()
+            compose.waitUntil(30_000) { unavailable() }
+            android.os.SystemClock.sleep(11_000) // beyond the complete stall-watchdog detection window
+            assertTrue("unavailable state remains", unavailable())
+            val log = sonareVideoLog().drop(baseline).joinToString("\n")
+            assertTrue("429 observed in this test: $log", log.contains("Response code: 429"))
+            assertEquals("no watchdog rebuild after terminal 429: $log", 0, Regex("playback stall without error").findAll(log).count())
+            assertEquals("only the mock responses in this scenario were requested", codes.size, server.requests.get())
+            android.util.Log.i("RecoveryProof", "PASS 429 responses=$codes requests=${server.requests.get()} watchdog=0")
+        } finally {
+            server.stop()
+        }
+    }
+
+    @Test fun progressedPlaybackStallsThenRecoversOnce() {
+        val server = LoopbackMediaServer(fixture()).apply { stallFirst = true }
+        val baseline = sonareVideoLog().size
+        val port = server.start()
+        try {
+            drivePlayer(port)
+            compose.waitUntil(20_000) {
+                server.requests.get() == 1 && compose.onAllNodes(hasTestTag("video_play_pause") and hasContentDescription("Pause"))
+                    .fetchSemanticsNodes().isNotEmpty()
+            }
+            awaitRecoveredPlayback(server)
+            val log = sonareVideoLog().drop(baseline).joinToString("\n")
+            val stalls = Regex("""playback stall without error; one automatic rebuild \(position=([0-9]+)\)""").findAll(log).toList()
+            assertEquals("exactly one watchdog rebuild: $log", 1, stalls.size)
+            val position = stalls.single().groupValues[1].toLong()
+            assertTrue("must freeze after playback really advanced, not during initial buffering: $log", position > 0)
+            org.junit.Assert.assertFalse("no HTTP error triggered recovery: $log", log.contains("playback error"))
+            android.util.Log.i("RecoveryProof", "PASS progressed stall positionMs=$position requests=${server.requests.get()} watchdog=1")
+        } finally {
+            server.stop()
+        }
+    }
+}
