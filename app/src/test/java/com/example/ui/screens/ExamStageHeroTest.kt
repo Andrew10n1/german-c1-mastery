@@ -124,9 +124,9 @@ class ExamStageHeroTest {
         // 2 Dec 2026 (Heute cover): the phrase sits in the glass card without a
         // "Schlüsselphrase" label.
         compose.onNodeWithText("die Kaltmiete").assertExists()
-        // Merge of PR #8 (2 Dec 2026): the cover eyebrow is now
-        // "DEIN HEUTIGER FOKUS · <sector>" instead of "C1 Prüfung · Modul N".
-        compose.onNodeWithText("SCHRITT 1 VON 4 · LESEN", substring = true).assertExists()
+        // The hero reflects the real one-step vocabulary queue, independent of the four skill lights.
+        compose.onNodeWithText("SCHRITT 1 VON 1 · SATZRAHMEN").assertExists()
+        compose.onNodeWithText("Als Nächstes: Mietpreise in Berlin").assertExists()
         compose.onAllNodesWithTag("start_session_btn").assertCountEquals(1)
         // The button sits below the fold of the cover: scroll it into the
         // window or the injected touch lands outside the viewport and the
