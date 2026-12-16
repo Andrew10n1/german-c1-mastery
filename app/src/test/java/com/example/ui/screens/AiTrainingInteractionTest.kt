@@ -231,11 +231,11 @@ class AiTrainingInteractionTest {
         // items ("1. Wiederholung" numbered rows) — feedback.action ("Morgen: ...") is no longer displayed, so
         // the old assert on it was stale; removed rather than weakened.
         compose.onNodeWithText("1. Wiederholung").assertExists()
-        compose.onNodeWithText("Nächste Session: 15 Min, Schreibfokus").assertExists()
+        compose.onNodeWithText("Coach-Vorschlag: Nächste Session: 15 Min, Schreibfokus").assertExists()
         compose.onNodeWithText("Weiter").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Ja, klingt gut").performScrollTo().assertIsDisplayed().performClick()
         compose.waitForIdle()
-        compose.onNodeWithText("Nächste Session: 15 Min, Schreibfokus (Plan bestätigt)").assertExists()
+        compose.onNodeWithText("Coach-Vorschlag: Nächste Session: 15 Min, Schreibfokus (Plan bestätigt)").assertExists()
     }
 
     @Test
