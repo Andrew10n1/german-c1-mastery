@@ -19,6 +19,9 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -37,6 +40,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
@@ -142,6 +147,15 @@ fun VisualLessonDeck(
     val step = steps[index]
     val slide = slides[step.slide]
     val isLast = index == steps.lastIndex
+    val deckHeader = remember(module.id) { BringIntoViewRequester() }
+    var lastShownIndex by remember(module.id) { mutableIntStateOf(index) }
+    LaunchedEffect(index) {
+        if (lastShownIndex != index) {
+            lastShownIndex = index
+            // The previous phase's footer may have been scrolled into view. Show the new phase first.
+            deckHeader.bringIntoView()
+        }
+    }
 
     fun advance() {
         if (isLast) onFinished() else { forward = true; index++ }
@@ -185,7 +199,7 @@ fun VisualLessonDeck(
         verticalArrangement = Arrangement.spacedBy(DsSpace.md)
     ) {
         // No segmented bar here: the session rail, "KARTE n/m" and the stage tabs already say where you are.
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+        Row(Modifier.fillMaxWidth().bringIntoViewRequester(deckHeader), horizontalArrangement = Arrangement.SpaceBetween) {
             // 3 Dec 2026, Instinct (lane A): without a weight the long module title
             // claimed the full row and squeezed the stage label into a one-letter-wide
             // column that wrapped vertically; the title now ellipsizes instead.
@@ -251,12 +265,20 @@ fun VisualLessonDeck(
             onClick = primaryAction,
             testTag = if (isLast && primaryText == finishText) "visual_deck_finish" else "visual_deck_next"
         )
-        Row(Modifier.fillMaxWidth()) {
-            if (index > 0) {
-                BeatGhost(text = "Zurück", onClick = { back() }, modifier = Modifier.weight(1f))
-                Spacer(Modifier.size(10.dp))
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            if (maxWidth < 280.dp || LocalDensity.current.fontScale >= 1.25f) {
+                Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+                    if (index > 0) BeatGhost(text = "Zurück", onClick = { back() }, modifier = Modifier.fillMaxWidth())
+                    BeatGhost(text = "Karten überspringen", onClick = onFinished,
+                        modifier = Modifier.fillMaxWidth(), testTag = "visual_deck_skip")
+                }
+            } else {
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    if (index > 0) BeatGhost(text = "Zurück", onClick = { back() }, modifier = Modifier.weight(1f))
+                    BeatGhost(text = "Karten überspringen", onClick = onFinished,
+                        modifier = Modifier.weight(1f), testTag = "visual_deck_skip")
+                }
             }
-            BeatGhost(text = "Karten überspringen", onClick = onFinished, modifier = Modifier.weight(1f), testTag = "visual_deck_skip")
         }
     }
 }

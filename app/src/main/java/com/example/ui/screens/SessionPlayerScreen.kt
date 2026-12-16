@@ -15,6 +15,8 @@ import androidx.compose.material.icons.rounded.SkipNext
 import androidx.compose.ui.unit.sp
 import com.example.ui.ds.sonareGlass
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -78,6 +80,7 @@ import com.example.ui.ds.DsSpace
 import com.example.ui.theme.LocalVibePalette
 import com.example.ui.theme.Motion
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun SessionPlayerScreen(
     controlState: MasterControlState,
@@ -383,6 +386,7 @@ fun SessionPlayerScreen(
                     beat = coverBeat,
                     controlState = controlState,
                     heroSentence = coverHeroSentence,
+                    isTaskQuestion = SessionPlayerTransitions.coverPreviewCheckpoint(coverBeat, coverModule) != null,
                     totalBeats = session.totalCount,
                     etaMinutes = session.etaMinutes,
                     stepTitles = SessionStepTitles.friendlyAll(session.queuedBeats.map { it.beatType to it.title })
@@ -483,14 +487,11 @@ fun SessionPlayerScreen(
                             )
                         }
                     } else {
-                        // The only control row: pause / hint / skip stay obvious and
-                        // 48 dp tall. Step position and remaining time are shown once
-                        // in the wrapper's contextual line — never duplicated here.
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .testTag("session_controls"),
-                            verticalAlignment = Alignment.CenterVertically
+                        // Keep complete controls together at larger type and narrower widths.
+                        FlowRow(
+                            modifier = Modifier.fillMaxWidth().testTag("session_controls"),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(2.dp)
                         ) {
                             SessionControlChip(
                                 text = if (session.paused) "Weiter" else "Pause",
@@ -505,7 +506,6 @@ fun SessionPlayerScreen(
                                     sessionUiRevision += 1
                                 },
                             )
-                            androidx.compose.foundation.layout.Spacer(Modifier.width(8.dp))
                             SessionControlChip(
                                 text = if (session.showHint) "Tipp aus" else "Tipp",
                                 icon = androidx.compose.material.icons.Icons.Rounded.Lightbulb,
@@ -514,7 +514,6 @@ fun SessionPlayerScreen(
                                 // S-01: bump the revision so the hint card recomposes.
                                 onClick = { session.setHint(!session.showHint); sessionUiRevision += 1 }
                             )
-                            androidx.compose.foundation.layout.Spacer(Modifier.weight(1f))
                             // One-tap confirm: the first tap arms, the second skips; it disarms after 4 s
                             // or when the step changes. Skip never records evidence (unchanged).
                             var skipArmed by remember(activeBeat.id) { mutableStateOf(false) }
@@ -774,7 +773,7 @@ private fun SessionControlChip(
     ) {
         Row(
             modifier = Modifier
-                .height(36.dp)
+                .heightIn(min = 36.dp)
                 .then(
                     if (active) Modifier.background(
                         androidx.compose.ui.graphics.Brush.verticalGradient(
@@ -783,7 +782,7 @@ private fun SessionControlChip(
                         pill
                     ) else Modifier.sonareGlass(pill)
                 )
-                .padding(horizontal = 14.dp),
+                .padding(horizontal = 14.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             androidx.compose.material3.Icon(
@@ -796,8 +795,7 @@ private fun SessionControlChip(
             Text(
                 text = text,
                 style = com.example.ui.ds.DaylightLabel.copy(letterSpacing = 0.2.sp, fontSize = 13.sp),
-                color = if (active) com.example.ui.ds.SonareColor.Canvas else com.example.ui.ds.SonareColor.TextPrimary,
-                maxLines = 1
+                color = if (active) com.example.ui.ds.SonareColor.Canvas else com.example.ui.ds.SonareColor.TextPrimary
             )
         }
     }

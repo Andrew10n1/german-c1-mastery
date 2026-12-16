@@ -51,6 +51,13 @@ object SessionPlayerTransitions {
         return pilotInitialStage ?: resumeStage ?: if (hasVisualDeck) 0 else 1
     }
 
+    /** Preview the authored recognition prompt instead of an unrelated example. */
+    fun coverPreviewCheckpoint(beat: DailySessionBeat, module: VisualLessonModule?): String? =
+        module?.slides?.firstOrNull()?.checkpoint?.takeIf {
+            SessionStepTitles.usesGrammarDeckLabel(beat) &&
+                it.assessedSkill == com.example.domain.model.C1SkillDomain.PRAGMATICS
+        }?.prompt?.takeIf { it.isNotBlank() }
+
     /** An inherited source objective does not describe a beat that isn't linked to that source. */
     fun visibleBeatObjective(beat: DailySessionBeat): String? =
         beat.sessionObjectiveDe?.takeIf { it.isNotBlank() }?.takeIf {
@@ -82,12 +89,7 @@ object SessionPlayerTransitions {
         beat.readingPassage?.text?.let { firstSentenceOf(it) }?.let { return it }
         beat.authenticListeningMission?.listeningMissionDe?.takeIf { it.isNotBlank() }?.let { return it }
         val firstSlide = module?.slides?.firstOrNull()
-        if (SessionStepTitles.usesGrammarDeckLabel(beat)) {
-            // For the actual pragmatic choice, preview the authored task, not an unrelated slide example.
-            firstSlide?.checkpoint
-                ?.takeIf { it.assessedSkill == com.example.domain.model.C1SkillDomain.PRAGMATICS }
-                ?.prompt?.takeIf { it.isNotBlank() }?.let { return it }
-        }
+        coverPreviewCheckpoint(beat, module)?.let { return it }
         firstSlide?.microExampleDe?.takeIf { it.isNotBlank() }?.let { return it }
         module?.germanSubtitle?.takeIf { it.isNotBlank() }?.let { return it }
         beat.title.takeIf { it.isNotBlank() }?.let { return SessionStepTitles.display(beat.beatType, it) }

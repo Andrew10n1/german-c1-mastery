@@ -79,7 +79,8 @@ fun SessionCover(
     onBegin: () -> Unit,
     onExit: () -> Unit,
     modifier: Modifier = Modifier,
-    stepTitles: List<String> = emptyList()
+    stepTitles: List<String> = emptyList(),
+    isTaskQuestion: Boolean = false
 ) {
     // 2 Dec 2026 daylight redesign: a place photograph (no people, no mascot) graded like the
     // Heute cover, the lesson sentence as a large serif headline, the four parts of the session
@@ -88,7 +89,7 @@ fun SessionCover(
     val objective = SessionPlayerTransitions.visibleBeatObjective(beat)
     val reason = SessionPlayerTransitions.visibleBeatReason(beat)
     val archetypeLabel = controlState.dominantErrorArchetype?.labelDe?.takeIf { it.isNotBlank() }
-    val whyLine: String? = objective
+    val whyLine: String? = if (isTaskQuestion) "Wähle die passende Reaktion." else objective
         ?: reason
         ?: archetypeLabel?.let { "Wichtigste Korrektur: $it" }
 
@@ -167,6 +168,10 @@ fun SessionCover(
                     Text(text = kicker, style = com.example.ui.ds.DaylightLabel, color = ivory.copy(alpha = 0.85f))
                 }
                 Spacer(Modifier.height(16.dp))
+                if (isTaskQuestion) {
+                    Text("ORIGINALFRAGE DER AUFGABE", style = com.example.ui.ds.DaylightLabel, color = ivory.copy(alpha = 0.74f))
+                    Spacer(Modifier.height(5.dp))
+                }
                 Text(
                     text = heroSentence,
                     style = com.example.ui.ds.daylightSerif(36.sp, lineHeightEm = 1.15f),
