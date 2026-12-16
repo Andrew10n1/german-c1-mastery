@@ -263,7 +263,8 @@ def main():
         ns = snapshot()
         if home(ns):
             break
-        action = matching(ns, ('Sonare öffnen', 'Später', 'Weiter', 'Beginnen', 'Überspringen', 'Fertig', 'Los'))
+        action = next((node for name in ('Später', 'Sonare öffnen', 'Beginnen', 'Überspringen', 'Fertig', 'Los', 'Weiter')
+                       if (node := matching(ns, (name,))) is not None), None)
         if action is not None:
             tap(action)
         else:
