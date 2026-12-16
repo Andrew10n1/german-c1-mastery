@@ -333,7 +333,8 @@ def main():
         time.sleep(1.0)
         ns = snapshot(f'04-remaining-{i}-result')
     ns = wait('04-debrief', lambda nodes: matching(nodes, DEBRIEF))
-    debrief_recognized_score = any(x == 'Bestwert' or 'Bestwert' in x for x in labels(ns))
+    debrief_visible = labels(ns)
+    debrief_recognized_score = any('Bestwert' in x for x in debrief_visible) and any('100 %' in x for x in debrief_visible)
     dismiss_debrief(ns)
     ns = record_home_path(wait('05-heute-after-finish', home), '05')
     next_plan = home_signature('05')
@@ -353,6 +354,7 @@ def main():
         durable_progress=after == restored and after != before,
         scored_practice_recorded=after['scored'] > before['scored'],
         debrief_recognized_score_after_partial_restart=debrief_recognized_score,
+        debrief_top_labels=debrief_visible,
         next_cover_changed=next_cover != first_cover,
         next_home_matches_after_restart=restored_next == next_plan,
         next_cover_matches_after_restart=cold_cover == next_cover,
