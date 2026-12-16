@@ -81,7 +81,11 @@ def run():
         ns = snapshot()
         if home(ns):
             break
-        if (action := matching(ns, ('Später', 'Sonare öffnen', 'Beginnen', 'Überspringen', 'Fertig', 'Los', 'Weiter'))) is not None:
+        # Select onboarding actions by priority, not accessibility-tree order.
+        # The field picker has both Weiter and Später. Without a field, Weiter stays here.
+        action = next((node for name in ('Später', 'Sonare öffnen', 'Beginnen', 'Überspringen', 'Fertig', 'Los', 'Weiter')
+                       if (node := matching(ns, (name,))) is not None), None)
+        if action is not None:
             tap(action)
         else:
             time.sleep(1)
