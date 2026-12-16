@@ -26,9 +26,11 @@ object PlaybackRecoveryPolicy {
     const val ERROR_IO_BAD_HTTP_STATUS = 2004
     const val PLAYER_STATE_ENDED = 4
 
+    fun isRateLimited(httpStatus: Int?): Boolean = httpStatus == 429
+
     /** One automatic retry for a refused or failed fetch; never for a second failure. */
-    fun shouldRetryHttpError(errorCode: Int, httpRetriesSoFar: Int): Boolean =
-        httpRetriesSoFar < MAX_AUTOMATIC_RETRIES && when (errorCode) {
+    fun shouldRetryHttpError(errorCode: Int, httpRetriesSoFar: Int, httpStatus: Int? = null): Boolean =
+        !isRateLimited(httpStatus) && httpRetriesSoFar < MAX_AUTOMATIC_RETRIES && when (errorCode) {
             ERROR_IO_NETWORK_CONNECTION_FAILED,
             ERROR_IO_NETWORK_CONNECTION_TIMEOUT,
             ERROR_IO_BAD_HTTP_STATUS -> true
@@ -39,8 +41,10 @@ object PlaybackRecoveryPolicy {
      * A sample only counts as stalled while playback was requested (a learner pause is
      * not a stall), the player has not ended, and the position did not move.
      */
-    fun countsAsStall(playWhenReady: Boolean, playbackState: Int, positionMs: Long, previousPositionMs: Long): Boolean =
-        playWhenReady && playbackState != PLAYER_STATE_ENDED && positionMs == previousPositionMs
+    fun countsAsStall(
+        playWhenReady: Boolean, playbackState: Int, positionMs: Long, previousPositionMs: Long, hasPlayerError: Boolean = false
+    ): Boolean =
+        !hasPlayerError && playWhenReady && playbackState != PLAYER_STATE_ENDED && positionMs == previousPositionMs
 
     /** One automatic retry after [STALL_SAMPLES_BEFORE_RETRY] consecutive frozen samples. */
     fun shouldRetryStall(consecutiveStalls: Int, stallRetriesSoFar: Int): Boolean =
