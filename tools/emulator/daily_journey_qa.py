@@ -88,7 +88,9 @@ def scroll(ns, direction):
 def wait(name, predicate, attempts=12):
     for _ in range(attempts):
         ns = snapshot()
-        if predicate(ns):
+        result = predicate(ns)
+        # XML leaf nodes have false truthiness despite matching an enabled control.
+        if result is True or isinstance(result, ET.Element):
             return snapshot(name)
         time.sleep(1)
     ns = snapshot(name + '-BLOCKED')
@@ -102,12 +104,13 @@ def home(ns):
 def record_home_path(ns, stem):
     for i in range(5):
         if any('Als Nächstes' in x for x in labels(ns)):
-            snapshot(stem + '-path')
+            scroll(ns, 'down')
+            ns = snapshot(stem + '-path')
             break
         scroll(ns, 'down')
         ns = snapshot()
     for _ in range(7):
-        if cta(ns):
+        if cta(ns) is not None:
             break
         scroll(ns, 'up')
         ns = snapshot()
@@ -187,16 +190,16 @@ def main():
     moves = []
     for i in range(12):
         ns = snapshot(f'03-beat-{i:02d}')
-        if matching(ns, DEBRIEF):
+        if matching(ns, DEBRIEF) is not None:
             break
         action = matching(ns, MAIN)
         if action is None:
             for j in range(3):
                 scroll(ns, 'down')
                 ns = snapshot(f'03-beat-{i:02d}-scroll-{j}')
-                if matching(ns, DEBRIEF) or matching(ns, MAIN):
+                if matching(ns, DEBRIEF) is not None or matching(ns, MAIN) is not None:
                     break
-            if matching(ns, DEBRIEF):
+            if matching(ns, DEBRIEF) is not None:
                 break
             action = matching(ns, MAIN)
         if action is None:
