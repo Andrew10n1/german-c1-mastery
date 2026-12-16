@@ -186,8 +186,10 @@ def scored_grammar(ns):
     prompt = 'Wie fangen Sie eine Unterbrechung im Meeting souverän ab?'
     correct = 'Guter Punkt – lassen Sie mich den Gedanken kurz zu Ende führen, dann gehe ich direkt darauf ein.'
     deck_button = ('Verdichten', 'Falle zeigen', 'Weiter')
+    reached_prompt = False
     for stage in range(9):
         for swipe in range(6):
+            reached_prompt = reached_prompt or matching(ns, (prompt,)) is not None
             answer = matching(ns, (correct,))
             if answer is not None:
                 # The prompt can scroll off the viewport, so keep its last visible frame as well.
@@ -195,9 +197,14 @@ def scored_grammar(ns):
                 assert seen_prompt or matching(ns, (prompt,)) is not None, 'Answer appeared without the expected local prompt'
                 snapshot('03-grammar-actual-answer')
                 tap(answer)
-                return wait('03-grammar-accepted-answer', lambda n: any(x.startswith('Richtig · ') for x in labels(n)), attempts=4)
+                for k in range(5):
+                    ns = snapshot(f'03-grammar-feedback-{k}')
+                    if any(x.startswith('Richtig · ') for x in labels(ns)):
+                        return ns
+                    scroll(ns, 'down')
+                raise AssertionError(f'Expected visible feedback after a first correct answer: {labels(ns)[:30]}')
             control = matching(ns, deck_button)
-            if control is not None and matching(ns, (prompt,)) is None:
+            if control is not None and not reached_prompt:
                 snapshot(f'03-grammar-stage-{stage}')
                 tap(control)
                 ns = snapshot(f'03-grammar-post-{stage}')
