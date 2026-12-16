@@ -16,6 +16,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
+import com.example.ui.ds.DaylightSkill
+import com.example.domain.engine.DailyBeatType
 import com.example.data.local.DailyActivityEntity
 import com.example.data.local.LearningObservationEntity
 import com.example.domain.engine.MasterControlState
@@ -115,6 +117,7 @@ fun CoachHomeScreen(
     // 8 Dec 2026 (Heute as one daily path): beats already finished in today's exact queue, the chosen session length
     // ("5 Min" / "Standard" / "Lang"), its one-line note and the callback. All optional; defaults keep older callers.
     completedBeatIds: Set<String> = emptySet(),
+    skippedBeatIds: Set<String> = emptySet(),
     sessionLength: com.example.domain.engine.SessionLength = com.example.domain.engine.SessionLength.STANDARD,
     sessionLengthNote: String? = null,
     onSelectSessionLength: (com.example.domain.engine.SessionLength) -> Unit = {},
@@ -183,7 +186,20 @@ fun CoachHomeScreen(
         // Exam Stage (30 Nov 2026): the lead beat is the day's subject, so it
         // is promoted out of the route list into the lit stage. The route
         // below keeps the remaining beats as an index.
-        val stageLead = queue.firstOrNull()
+        val path = heutePath(queue, completedBeatIds, skippedBeatIds)
+        val stageLead = path?.nextBeat
+        val stageSkill = stageLead?.let { beat ->
+            when {
+                beat.writingPrompt != null -> DaylightSkill.SCHREIBEN
+                beat.beatType in setOf(DailyBeatType.BLIND_LISTENING_SCENE, DailyBeatType.NATIVE_MEDIA_IMMERSION, DailyBeatType.NATIVE_SPEED_ECHO) -> DaylightSkill.HOEREN
+                beat.beatType == DailyBeatType.SPONTANEOUS_SPEAKING -> DaylightSkill.SPRECHEN
+                beat.readingPassage != null || beat.sessionPhase == com.example.domain.engine.SessionPhase.INPUT -> DaylightSkill.LESEN
+                else -> null
+            }
+        }
+        val planDoneLabel = path?.takeIf { it.allDone }?.let {
+            if (it.skippedCount == 0) "Heute geschafft" else "Plan beendet"
+        }
         val stagePhrase = stageLead?.srsCards?.firstOrNull()?.card?.let { card ->
             ExamStagePhrase(
                 german = card.expression,
@@ -220,17 +236,23 @@ fun CoachHomeScreen(
             // With "5 Min" or "Lang" the plan itself is the length: the minutes chip would contradict it.
             durationMinutes = if (queue.isNotEmpty() && sessionLength == com.example.domain.engine.SessionLength.STANDARD) selectedMinutes else null,
             onChooseDuration = { durationSheetOpen = true },
-            resumeAvailable = resumeAvailable,
+            resumeAvailable = stageLead != null && (resumeAvailable || (path?.doneCount ?: 0) > 0 || (path?.skippedCount ?: 0) > 0),
+            nextSkill = stageSkill,
+            lessonStepLabel = path?.nextStepNumber?.let { number ->
+                "Schritt $number von ${queue.size} · ${stageSkill?.labelDe ?: stageLead?.beatType?.shortSectorLabel.orEmpty()}"
+            },
             onResume = onResumeSession,
             startFreshLabel = if (stageLead != null) "Neu starten" else null,
             dateline = dateline,
             headline = stageLead?.let { SessionStepTitles.cover(it.beatType, it.title) }
+                ?: planDoneLabel
                 ?: directive.headline.takeIf { it.isNotBlank() }
                 ?: "Deutsch. Mit Haltung.",
             standfirst = if (stageLead != null) {
                 focusLine?.takeIf { it != stageLead.title } ?: routeWhyToday(stageLead)
             } else {
-                "Entdecke eine Perspektive, die deinen Ausdruck präziser macht."
+                path?.takeIf { it.allDone }?.progressLine
+                    ?: "Entdecke eine Perspektive, die deinen Ausdruck präziser macht."
             },
             // Audit P3 (3 Dec 2026, Instinct, lane I): with the day's goal reached the
             // footer said "20 von 20 Min" while the hero still pushed "Jetzt
@@ -275,7 +297,7 @@ fun CoachHomeScreen(
             )
         }
         // The one daily path (8 Dec 2026): what today is, how far along, the honest streak, the length choice.
-        heutePath(queue, completedBeatIds)?.let { path ->
+        path?.let { path ->
             HeutePathCard(
                 path = path,
                 streakLine = com.example.domain.engine.StreakPolicy.lineDe(streakStatus),

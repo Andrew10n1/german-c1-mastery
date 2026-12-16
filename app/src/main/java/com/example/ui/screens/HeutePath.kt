@@ -43,6 +43,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.domain.engine.DailySessionBeat
+import com.example.domain.engine.SessionController
 import com.example.domain.engine.SessionLength
 import com.example.ui.ds.DsMood
 import com.example.ui.ds.accentFor
@@ -56,7 +57,7 @@ import com.example.ui.theme.LocalVibePalette
  * The decisions are pure ([heutePath]) so they can be unit tested without Compose. Nothing here invents numbers:
  * minutes are the beats' own estimates, "erledigt" is the persisted session progress for today's exact queue.
  */
-internal enum class PathStepState { DONE, NEXT, OPEN }
+internal enum class PathStepState { DONE, SKIPPED, NEXT, OPEN }
 
 internal data class HeutePathStep(val label: String, val state: PathStepState)
 
@@ -66,7 +67,10 @@ internal data class HeutePath(
     val doneCount: Int,
     val remainingMinutes: Int,
     val progressLine: String,
-    val allDone: Boolean
+    val allDone: Boolean,
+    val nextBeat: DailySessionBeat? = null,
+    val nextStepNumber: Int? = null,
+    val skippedCount: Int = 0
 )
 
 /**
@@ -74,16 +78,22 @@ internal data class HeutePath(
  * [completedBeatIds] are the beats already finished in today's session; ids not in the queue are ignored.
  * The headline names the distinct step kinds in plan order ("Hören · Spontan · Satzrahmen"), at most three.
  */
-internal fun heutePath(queue: List<DailySessionBeat>, completedBeatIds: Set<String>): HeutePath? {
+internal fun heutePath(
+    queue: List<DailySessionBeat>, completedBeatIds: Set<String>, skippedBeatIds: Set<String> = emptySet()
+): HeutePath? {
     if (queue.isEmpty()) return null
     val done = queue.filter { it.id in completedBeatIds }
-    val remaining = queue.filter { it.id !in completedBeatIds }
-    val nextId = remaining.firstOrNull()?.id
+    val session = SessionController(queue, restoredCompletedBeatIds = completedBeatIds, restoredSkippedBeatIds = skippedBeatIds)
+    val skipped = session.skippedBeatIds
+    val remaining = queue.filter { it.id !in completedBeatIds && it.id !in skipped }
+    val next = session.activeBeat
+    val nextId = next?.id
     val steps = queue.map { beat ->
         HeutePathStep(
             label = beat.beatType.shortSectorLabel,
             state = when {
                 beat.id in completedBeatIds -> PathStepState.DONE
+                beat.id in skipped -> PathStepState.SKIPPED
                 beat.id == nextId -> PathStepState.NEXT
                 else -> PathStepState.OPEN
             }
@@ -99,11 +109,15 @@ internal fun heutePath(queue: List<DailySessionBeat>, completedBeatIds: Set<Stri
         doneCount = done.size,
         remainingMinutes = minutes,
         progressLine = when {
+            skipped.isNotEmpty() -> "${done.size} von ${queue.size} Schritten erledigt · ${skipped.size} übersprungen"
             allDone -> "Alle ${queue.size} Schritte erledigt"
             done.isEmpty() -> "${queue.size} ${if (queue.size == 1) "Schritt" else "Schritte"}"
             else -> "${done.size} von ${queue.size} Schritten erledigt"
         },
-        allDone = allDone
+        allDone = allDone,
+        nextBeat = next,
+        nextStepNumber = nextId?.let { id -> queue.indexOfFirst { it.id == id } + 1 },
+        skippedCount = skipped.size
     )
 }
 
@@ -131,7 +145,9 @@ internal fun HeutePathCard(
         // Say what comes next in plain words; the rail below carries every step, so the kinds are not repeated.
         val next = path.steps.firstOrNull { it.state == PathStepState.NEXT }
         SbeTitle(
-            if (path.allDone) "Heute geschafft" else "Als Nächstes: ${next?.label ?: "weiter"}",
+            if (path.allDone) {
+                if (path.skippedCount > 0) "Plan beendet" else "Heute geschafft"
+            } else "Als Nächstes: ${path.nextBeat?.let { SessionStepTitles.cover(it.beatType, it.title) } ?: next?.label ?: "weiter"}",
             size = 26.sp, modifier = Modifier.testTag("heute_path_headline")
         )
         // A rail, not a bar: one node per step, joined by a hairline; done = filled violet tick, now = open ring
@@ -237,7 +253,7 @@ private fun HeutePathRail(steps: List<HeutePathStep>, modifier: Modifier = Modif
                         ) {
                             Box(Modifier.size(8.dp).clip(CircleShape).background(PaletteB.AccentVioletLight))
                         }
-                        PathStepState.OPEN -> Box(
+                        PathStepState.SKIPPED, PathStepState.OPEN -> Box(
                             Modifier.size(node).clip(CircleShape).background(PaletteB.BgBase)
                                 .border(1.5.dp, Color.White.copy(alpha = 0.22f), CircleShape)
                         )
@@ -249,7 +265,7 @@ private fun HeutePathRail(steps: List<HeutePathStep>, modifier: Modifier = Modif
                     color = when (step.state) {
                         PathStepState.NEXT -> PaletteB.TextPrimary
                         PathStepState.DONE -> PaletteB.TextPrimary.copy(alpha = 0.8f)
-                        PathStepState.OPEN -> PaletteB.TextPrimary.copy(alpha = 0.5f)
+                        PathStepState.SKIPPED, PathStepState.OPEN -> PaletteB.TextPrimary.copy(alpha = 0.5f)
                     },
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

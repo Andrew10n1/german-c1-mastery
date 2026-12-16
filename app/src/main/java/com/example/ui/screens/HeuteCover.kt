@@ -105,6 +105,8 @@ internal fun HeuteCover(
     onChooseDuration: () -> Unit = {},
     resumeAvailable: Boolean = false,
     onResume: () -> Unit = {},
+    nextSkill: DaylightSkill? = null,
+    lessonStepLabel: String? = null,
     // Label of the quiet "start over" action shown beside a resume; null = no resume layout.
     startFreshLabel: String? = null,
     // A second, quiet way in: the native-speed listen-and-say-it-back loop (null = not shown).
@@ -116,13 +118,6 @@ internal fun HeuteCover(
 ) {
     val ivory = DaylightColors.Ivory
     val screenW = LocalConfiguration.current.screenWidthDp
-    val nextIndex = DaylightSkill.entries.indexOfFirst { it !in skillsDoneToday }
-    val nextSkill = DaylightSkill.entries.getOrNull(nextIndex)
-    val stepLabel = if (nextSkill == null) {
-        "Alle vier Lichter erledigt"
-    } else {
-        "Schritt ${nextIndex + 1} von 4 · ${nextSkill.labelDe}"
-    }
     val goalReached = heuteGoalReached(minutesToday, goalMinutes)
 
     Column(
@@ -292,8 +287,8 @@ internal fun HeuteCover(
                         .padding(horizontal = 18.dp, vertical = 14.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    Text(
-                        text = stepLabel.uppercase(),
+                    if (lessonStepLabel != null) Text(
+                        text = lessonStepLabel.uppercase(),
                         style = DaylightLabel,
                         color = if (goalReached) PaletteB.AchievementGold
                         else cardInk,

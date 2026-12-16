@@ -543,7 +543,6 @@ fun GermanC1AppRoot(
                             learningObservations = learningObservations,
                             isAdaptiveTaskPreparing = isPreparingAdaptiveTask,
                             adaptiveTaskPreparationError = adaptiveTaskPreparationError,
-                            resumeAvailable = viewModel.restorableSessionBeatIds().isNotEmpty(),
                             onResumeSession = { openSubScreen("session?startIndex=0") },
                             onStartSession = { minutes ->
                                 viewModel.startSessionWithDuration(minutes) {
@@ -554,6 +553,7 @@ fun GermanC1AppRoot(
                             storyArcs = storyArcStates,
                             dailyActivity = heuteDailyActivity,
                             completedBeatIds = viewModel.restorableSessionBeatIds(),
+                            skippedBeatIds = viewModel.restorableSessionSkippedBeatIds(),
                             sessionLength = heuteSessionLength,
                             sessionLengthNote = heuteSessionLengthNote,
                             onSelectSessionLength = viewModel::setSessionLength,

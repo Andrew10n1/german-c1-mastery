@@ -88,6 +88,31 @@ class HeutePathTest {
         assertTrue(p.headline.startsWith("Heute geschafft"))
     }
 
+    @Test fun freshListeningFirstPathUsesTheActualFirstBeat() {
+        val path = heutePath(queue, emptySet())!!
+        assertEquals(queue[0], path.nextBeat)
+        assertEquals(1, path.nextStepNumber)
+        assertEquals(DailyBeatType.BLIND_LISTENING_SCENE, path.nextBeat?.beatType)
+    }
+
+    @Test fun restoredCompletedAndSkippedBeatsChooseTheSameNextBeatAsThePlayer() {
+        val path = heutePath(queue, setOf("a", "old"), setOf("a", "b", "stale"))!!
+        assertEquals(queue[2], path.nextBeat)
+        assertEquals(3, path.nextStepNumber)
+        assertEquals(listOf(PathStepState.DONE, PathStepState.SKIPPED, PathStepState.NEXT, PathStepState.OPEN), path.steps.map { it.state })
+        assertEquals("1 von 4 Schritten erledigt · 1 übersprungen", path.progressLine)
+        assertEquals(9, path.remainingMinutes)
+    }
+
+    @Test fun fullyResolvedWithSkipsHasNoResumeAndDoesNotCallSkipsDone() {
+        val path = heutePath(queue, setOf("a"), setOf("b", "c", "d"))!!
+        assertTrue(path.allDone)
+        assertNull(path.nextBeat)
+        assertNull(path.nextStepNumber)
+        assertEquals(0, path.remainingMinutes)
+        assertEquals("1 von 4 Schritten erledigt · 3 übersprungen", path.progressLine)
+    }
+
     @Test fun cardShowsHeadlineProgressStreakRulesAndLengthChoice() {
         val picked = mutableListOf<SessionLength>()
         val path = heutePath(queue, setOf("a"))!!
