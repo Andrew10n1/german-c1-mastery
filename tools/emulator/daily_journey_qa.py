@@ -222,11 +222,14 @@ def deliberate_skip(ns, stem, verify_next=True):
     index = step(ns)
     target = matching(ns, ('Überspringen',))
     assert target is not None, f'{stem}: real skip action not visible: {labels(ns)[:30]}'
-    tap(target)
-    ns = snapshot(stem + '-confirm')
-    confirm = matching(ns, ('Wirklich überspringen?',))
-    assert confirm is not None, 'Skip did not arm after the first tap'
-    tap(confirm)
+    # The 4s confirmation is shorter than an adb UI dump followed by a screenshot.
+    # Both observed chip bounds overlap; the same center taps its two intentional states.
+    x0, y0, x1, y1 = map(int, re.findall(r'\d+', target.get('bounds', '')))
+    assert x1 > x0 and y1 > y0
+    x, y = (x0 + x1) // 2, (y0 + y1) // 2
+    print('TAP Skip then confirm within the 4s window', flush=True)
+    adb('shell', f'input tap {x} {y}; sleep 0.50; input tap {x} {y}')
+    time.sleep(1.2)
     if verify_next:
         return wait(stem + '-advanced', lambda n: step(n) is not None and step(n) != index)
     return snapshot(stem + '-advanced')
