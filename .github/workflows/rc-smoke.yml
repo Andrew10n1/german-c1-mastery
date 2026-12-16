@@ -23,6 +23,12 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
+      - name: Restore the dependency cache used by the last green release-candidate debug build
+        uses: actions/cache/restore@v4
+        with:
+          path: /home/runner/.gradle/caches/modules-*/files-*/*/*/*/*
+          key: gradle-dependencies-v1-a7b5473a009c110bfc89d94d90a8e695
+
       - name: Enable KVM (hardware acceleration for the emulator)
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -37,7 +43,7 @@ jobs:
 
       - name: Build debug APK
         # x86_64 emulator needs the all-ABIs variant (default is arm64-only for phones).
-        run: bash scripts/ci-gradle-retry.sh assembleDebug -PallAbis=true --no-daemon --stacktrace
+        run: ./gradlew assembleDebug -PallAbis=true --offline --no-daemon --stacktrace
 
       - name: Boot emulator, install, launch, capture
         uses: reactivecircus/android-emulator-runner@v2
