@@ -110,7 +110,7 @@ def record_home_path(ns, stem):
         scroll(ns, 'down')
         ns = snapshot()
     for _ in range(7):
-        if cta(ns) is not None:
+        if cta(ns) is not None and any(re.match(r'Schritt \d+ von \d+ · ', x, re.I) for x in labels(ns)):
             break
         scroll(ns, 'up')
         ns = snapshot()
@@ -179,52 +179,34 @@ def require_player(stem):
     return wait(stem, lambda ns: step(ns) is not None and not home(ns) and matching(ns, BEGIN) is None)
 
 
-def choose_reading_answer(ns, stem):
-    # Deliberately answer the first visible option in the debug test. Correctness is not assumed;
-    # the requirement is a real first-choice score and persisted evidence, including a score of zero.
-    for i in range(8):
-        button = next((n for n in ns if n.get('enabled') == 'true'
-                       and re.match(r'^A(?:$|[,\n])', label(n))), None)
-        if button is not None:
-            snapshot(f'{stem}-question-{i}')
-            tap(button)
-            return snapshot(f'{stem}-feedback-{i}')
-        scroll(ns, 'down')
-        ns = snapshot(f'{stem}-search-{i}')
-    raise AssertionError(f'No visible assessment answer: {labels(ns)[:40]}')
 
-
-def scored_reading(ns):
-    starters = ('Abruffragen starten', 'Abschnitt abschließen')
-    done = ('Lesemission abschließen', 'Schritt abschließen')
-    for i in range(9):
-        start = matching(ns, starters)
-        if start is not None:
-            snapshot(f'03-practice-entry-{i}')
-            tap(start)
-            break
-        scroll(ns, 'down')
-        ns = snapshot(f'03-practice-find-{i}')
-    else:
-        raise AssertionError(f'No reading assessment entry in the first activity: {labels(ns)[:40]}')
-    ns = snapshot()
-    for question in range(6):
-        ns = choose_reading_answer(ns, f'03-practice-{question}')
+def scored_grammar(ns):
+    # This is the authored local fallback observed on the exact main device.
+    # Require the actual prompt and the exact option to avoid treating generic advancement as an answer.
+    prompt = 'Wie fangen Sie eine Unterbrechung im Meeting souverän ab?'
+    correct = 'Guter Punkt – lassen Sie mich den Gedanken kurz zu Ende führen, dann gehe ich direkt darauf ein.'
+    deck_button = ('Verdichten', 'Falle zeigen', 'Weiter')
+    for stage in range(9):
         for swipe in range(6):
-            button = matching(ns, done + ('Nächste Abruffrage',))
-            if button is not None:
-                final = label(button) in done
-                tap(button)
+            answer = matching(ns, (correct,))
+            if answer is not None:
+                # The prompt can scroll off the viewport, so keep its last visible frame as well.
+                seen_prompt = any(prompt in p.read_text() for p in OUT.glob('03-grammar-*.xml'))
+                assert seen_prompt or matching(ns, (prompt,)) is not None, 'Answer appeared without the expected local prompt'
+                snapshot('03-grammar-actual-answer')
+                tap(answer)
+                return wait('03-grammar-accepted-answer', lambda n: any(x.startswith('Richtig · ') for x in labels(n)), attempts=4)
+            control = matching(ns, deck_button)
+            if control is not None and matching(ns, (prompt,)) is None:
+                snapshot(f'03-grammar-stage-{stage}')
+                tap(control)
+                ns = snapshot(f'03-grammar-post-{stage}')
                 break
             scroll(ns, 'down')
-            ns = snapshot(f'03-advance-{question}-{swipe}')
+            ns = snapshot(f'03-grammar-stage-{stage}-{swipe}')
         else:
-            raise AssertionError(f'No next action after a visible answer: {labels(ns)[:40]}')
-        if final:
-            return
-        ns = snapshot()
-    raise AssertionError('Reading assessment did not complete within six visible questions')
-
+            raise AssertionError(f'No actionable grammar checkpoint or deck controls: {labels(ns)[:38]}')
+    raise AssertionError('Did not reach the authored grammar checkpoint within nine deck steps')
 
 def deliberate_skip(ns, stem, verify_next=True):
     index = step(ns)
@@ -281,16 +263,16 @@ def main():
     tap(matching(ns, BEGIN))
     ns = require_player('03-actual-first-activity')
     assert step(ns)[0] == 1
-    scored_reading(ns)
-    ns = require_player('03-after-reading')
+    ns = scored_grammar(ns)
+    ns = require_player('03-after-grammar')
     if step(ns)[0] == 1:
         cont = matching(ns, MAIN)
-        assert cont is not None, 'Scored reading gave no visible way to the next activity'
+        assert cont is not None, 'Scored grammar checkpoint gave no visible way to the next activity'
         tap(cont)
-        ns = wait('03-after-reading-advance', lambda nodes: step(nodes) is not None and step(nodes)[0] == 2)
+        ns = wait('03-after-grammar-advance', lambda nodes: step(nodes) is not None and step(nodes)[0] == 2)
     assert step(ns)[0] == 2 and step(ns)[1] > 2, f'No room to prove a partial skipped-step resume: {step(ns)}'
     practice = daily_db('03-scored-practice')
-    assert practice['scored'] > before['scored'], 'A visible answer did not produce a persisted score'
+    assert any(item[1] == 'VISUAL_CHECKPOINT' and item[3] == 100 for item in practice['scored_items'] if item not in before['scored_items']), practice
     ns = deliberate_skip(ns, '03-deliberate-skip')
     expected = step(ns)
     after_skip = daily_db('03-after-skip')
@@ -311,7 +293,7 @@ def main():
     ns = require_player('04-resumed-active-beat')
     assert step(ns) == expected, (expected, step(ns))
 
-    moves = ['scored reading', 'deliberate skip']
+    moves = ['scored local grammar checkpoint', 'deliberate skip']
     for i in range(10):
         if matching(ns, DEBRIEF) is not None or step(ns) is None:
             break
