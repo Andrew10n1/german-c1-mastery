@@ -131,7 +131,8 @@ class PlaybackRecoveryDeviceTest {
                 .let { it as? androidx.compose.ui.platform.ComposeView }?.setContent {
                     GermanC1Theme {
                         VideoLearningPlayer(
-                            resourceUrl = "https://example.org/recovery-test",
+                            // The app intentionally persists by resource URL. Distinct fixtures must start at zero.
+                            resourceUrl = "https://example.org/recovery-test/$filename/$port",
                             title = "Recovery test",
                             directVideoUrl = "http://127.0.0.1:$port/$filename",
                             watchMode = false,
