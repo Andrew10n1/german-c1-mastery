@@ -51,6 +51,12 @@ object SessionPlayerTransitions {
         return pilotInitialStage ?: resumeStage ?: if (hasVisualDeck) 0 else 1
     }
 
+    /** An inherited source objective does not describe a beat that isn't linked to that source. */
+    fun visibleBeatObjective(beat: DailySessionBeat): String? =
+        beat.sessionObjectiveDe?.takeIf { it.isNotBlank() }?.takeIf {
+            beat.sessionAnchorId.isNullOrBlank() || beat.sessionAnchorId == beat.sourceLinkedAnchorId
+        }
+
     /**
      * Hero sentence for the weakness-led session cover (29 Nov 2026,
      * innovation run — recon `files/innovation/recon-opening-motion.md`
@@ -72,7 +78,7 @@ object SessionPlayerTransitions {
         module?.slides?.firstOrNull()?.microExampleDe?.takeIf { it.isNotBlank() }?.let { return it }
         module?.germanSubtitle?.takeIf { it.isNotBlank() }?.let { return it }
         beat.title.takeIf { it.isNotBlank() }?.let { return SessionStepTitles.display(beat.beatType, it) }
-        return beat.sessionObjectiveDe?.takeIf { it.isNotBlank() } ?: ""
+        return visibleBeatObjective(beat) ?: ""
     }
 
     /**

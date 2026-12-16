@@ -143,6 +143,19 @@ class SessionPlayerTransitionsTest {
         )
     }
 
+    @Test fun `a reading-labelled probe with a bundled deck does not promise the source of a later step`() {
+        val inherited = "Verstehe die aktuelle Folge aus einer authentischen Quelle."
+        val fallback = coverBeat(objective = inherited).copy(
+            beatType = DailyBeatType.ADAPTIVE_PROBE_BURST,
+            sessionAnchorId = "source-anchor"
+        )
+        assertEquals("Grammatik: Konjunktiv", SessionStepTitles.dailyCover(fallback))
+        assertEquals(null, SessionPlayerTransitions.visibleBeatObjective(fallback))
+        assertEquals(inherited, SessionPlayerTransitions.visibleBeatObjective(fallback.copy(sourceLinkedAnchorId = "source-anchor")))
+        val realPassage = fallback.copy(readingPassage = coverPassage("Ein echter Text. Nächster Satz."))
+        assertEquals("Leseverstehen: Die Energiewende", SessionStepTitles.dailyCover(realPassage))
+    }
+
     private fun coverBeat(
         title: String = "Leseverstehen: Die Energiewende",
         objective: String? = "Heute schärfst du dein Leseverstehen.",

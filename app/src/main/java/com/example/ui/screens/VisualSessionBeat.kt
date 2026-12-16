@@ -518,7 +518,8 @@ private fun BeatHeader(beat: DailySessionBeat, accent: com.example.ui.ds.SkillAc
                 color = accent.glow
             )
             Text(
-                SessionStepTitles.display(beat.beatType, beat.title),
+                if (SessionStepTitles.usesGrammarDeckLabel(beat)) SessionStepTitles.dailyCover(beat)
+                else SessionStepTitles.display(beat.beatType, beat.title),
                 style = com.example.ui.ds.daylightSerif(30.sp, lineHeightEm = 1.08f),
                 color = Color.White,
                 maxLines = 3,

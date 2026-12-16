@@ -85,7 +85,7 @@ fun SessionCover(
     // Heute cover, the lesson sentence as a large serif headline, the four parts of the session
     // as a lit course, and one cream pill button. Test tags are unchanged.
     val ivory = Color.White
-    val objective = beat.sessionObjectiveDe?.takeIf { it.isNotBlank() }
+    val objective = SessionPlayerTransitions.visibleBeatObjective(beat)
     val reason = beat.controllerReason.takeIf { it.isNotBlank() }
     val archetypeLabel = controlState.dominantErrorArchetype?.labelDe?.takeIf { it.isNotBlank() }
     val whyLine: String? = objective

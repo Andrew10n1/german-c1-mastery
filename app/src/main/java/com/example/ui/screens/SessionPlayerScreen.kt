@@ -381,7 +381,11 @@ fun SessionPlayerScreen(
                     heroSentence = coverHeroSentence,
                     totalBeats = session.totalCount,
                     etaMinutes = session.etaMinutes,
-                    stepTitles = SessionStepTitles.friendlyAll(session.queuedBeats.map { it.beatType to it.title }),
+                    stepTitles = SessionStepTitles.friendlyAll(session.queuedBeats.map { it.beatType to it.title })
+                        .mapIndexed { index, title ->
+                            val beat = session.queuedBeats[index]
+                            if (SessionStepTitles.usesGrammarDeckLabel(beat)) SessionStepTitles.dailyCover(beat) else title
+                        },
                     onBegin = { showCover = false },
                     onExit = {
                         stopAudio()

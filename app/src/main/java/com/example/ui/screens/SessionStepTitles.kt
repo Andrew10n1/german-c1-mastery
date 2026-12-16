@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import com.example.domain.engine.DailyBeatType
+import com.example.domain.engine.DailySessionBeat
 
 /**
  * Friendly step titles for the session cover rail (Lane J, 2026-12-03 Berlin, Instinct).
@@ -51,6 +52,16 @@ object SessionStepTitles {
             else -> friendly(type, "")
         }
     }
+
+    /** A reading-labelled probe without a passage enters the bundled visual grammar deck. */
+    fun usesGrammarDeckLabel(beat: DailySessionBeat): Boolean =
+        beat.beatType == DailyBeatType.ADAPTIVE_PROBE_BURST && beat.offersCurriculumModule &&
+            beat.readingPassage == null && beat.repoUnit == null && beat.authenticLessonStageId == null &&
+            beat.title.startsWith("Leseverstehen:")
+
+    fun dailyCover(beat: DailySessionBeat): String =
+        if (usesGrammarDeckLabel(beat)) "Grammatik: ${beat.targetPillar.shortLabel}"
+        else cover(beat.beatType, beat.title)
 
     /** Friendly titles for a whole queue; a repeated title gets "Teil 2", "Teil 3" so no two rows read the same. */
     fun friendlyAll(items: List<Pair<DailyBeatType, String>>): List<String> {

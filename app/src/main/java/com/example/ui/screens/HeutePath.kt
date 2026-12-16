@@ -147,7 +147,7 @@ internal fun HeutePathCard(
         SbeTitle(
             if (path.allDone) {
                 if (path.skippedCount > 0) "Plan beendet" else "Heute geschafft"
-            } else "Als Nächstes: ${path.nextBeat?.let { SessionStepTitles.cover(it.beatType, it.title) } ?: next?.label ?: "weiter"}",
+            } else "Als Nächstes: ${path.nextBeat?.let(SessionStepTitles::dailyCover) ?: next?.label ?: "weiter"}",
             size = 26.sp, modifier = Modifier.testTag("heute_path_headline")
         )
         // A rail, not a bar: one node per step, joined by a hairline; done = filled violet tick, now = open ring

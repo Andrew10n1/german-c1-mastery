@@ -239,11 +239,15 @@ fun CoachHomeScreen(
             resumeAvailable = stageLead != null && (resumeAvailable || (path?.doneCount ?: 0) > 0 || (path?.skippedCount ?: 0) > 0),
             nextSkill = stageSkill,
             lessonStepLabel = path?.nextStepNumber?.let { number ->
-                "Schritt $number von ${queue.size} · ${stageSkill?.labelDe ?: stageLead?.beatType?.shortSectorLabel.orEmpty()}"
+                val activity = when {
+                    stageLead != null && SessionStepTitles.usesGrammarDeckLabel(stageLead) -> "Grammatik"
+                    else -> stageSkill?.labelDe ?: stageLead?.beatType?.shortSectorLabel.orEmpty()
+                }
+                "Schritt $number von ${queue.size} · $activity"
             },
             onResume = onResumeSession,
             dateline = dateline,
-            headline = stageLead?.let { SessionStepTitles.cover(it.beatType, it.title) }
+            headline = stageLead?.let(SessionStepTitles::dailyCover)
                 ?: planDoneLabel
                 ?: directive.headline.takeIf { it.isNotBlank() }
                 ?: "Deutsch. Mit Haltung.",
