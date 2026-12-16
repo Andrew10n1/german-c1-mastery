@@ -255,6 +255,25 @@ class LearningLoopEvaluatePersistDebriefTest {
     }
 
     @Test
+    fun debrief_keepsTheEarlierAssessedAnswerWithoutCountingTimeAway() = runBlocking {
+        controller.ensureInitialized()
+        val originalAssessmentStart = System.currentTimeMillis() - 120L * 60_000L
+        controller.recordVisualSlideProgress(
+            com.example.domain.model.C1Pillar.RHETORIK, 0, true, checkpointScope = "daily_restarted"
+        )
+        Thread.sleep(10)
+        val reopenedAt = System.currentTimeMillis()
+        val summary = controller.concludeDailyStintAndAdapt(
+            completedSectorsCount = 1, nextStintOffset = 1, sessionStartedAtMs = reopenedAt,
+            plannedDurationMinutes = 15, assessmentWindowStartMs = originalAssessmentStart
+        )
+        assertEquals(1, summary.scoredAssessmentCount)
+        assertEquals(100, summary.averageScorePercent)
+        assertEquals("session-$originalAssessmentStart", checkNotNull(summary.coachDebrief).sessionId)
+        assertEquals(0, summary.elapsedDurationMinutes)
+    }
+
+    @Test
     fun debrief_withoutEvidenceInventsNoSkillAssessment() = runBlocking {
         controller.ensureInitialized()
         val start = System.currentTimeMillis()
