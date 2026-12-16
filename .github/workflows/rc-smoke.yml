@@ -2,9 +2,15 @@ name: QA only - offline loopback video recovery proof
 
 on:
   workflow_dispatch:
+    inputs:
+      probe_playback_recovery:
+        description: "Run the loopback-only recovery proof"
+        type: boolean
+        default: false
 
 jobs:
   smoke:
+    if: ${{ inputs.probe_playback_recovery }}
     runs-on: ubuntu-latest
     timeout-minutes: 50
     steps:
