@@ -289,6 +289,7 @@ fun VideoLearningPlayer(
                         httpRetries++
                         recoverySeekMs = currentPosition.coerceAtLeast(0L)
                         recoveryAutoplay = playWhenReady
+                        android.util.Log.w("SonareVideo", "refused stream; one automatic rebuild (position=$recoverySeekMs)")
                         recoveryNonce++
                         return
                     }

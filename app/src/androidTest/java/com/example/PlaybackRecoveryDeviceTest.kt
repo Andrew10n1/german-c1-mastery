@@ -73,9 +73,15 @@ class PlaybackRecoveryDeviceTest {
                             out.flush()
                         }
                         stallFirst && number == 1 -> {
+                            // Drip-feed: one byte every 4 s. ExoPlayer's ~8 s read timeout never
+                            // fires (so the network-timeout retry path stays quiet), playback never
+                            // starts, and the position stays frozen - the exact stall shape.
                             out.write("HTTP/1.1 200 OK\r\nContent-Type: audio/mpeg\r\nContent-Length: ${bytes.size}\r\n\r\n".toByteArray())
                             out.flush()
-                            Thread.sleep(30_000) // headers only: the body never arrives
+                            repeat(20) {
+                                Thread.sleep(4_000)
+                                runCatching { out.write(0); out.flush() }
+                            }
                         }
                         else -> {
                             out.write("HTTP/1.1 200 OK\r\nContent-Type: audio/mpeg\r\nContent-Length: ${bytes.size}\r\n\r\n".toByteArray())
@@ -116,6 +122,10 @@ class PlaybackRecoveryDeviceTest {
         compose.onNodeWithTag("video_play_pause").performClick()
     }
 
+    private fun sonareVideoLog(): String =
+        InstrumentationRegistry.getInstrumentation().uiAutomation
+            .executeShellCommand("logcat -d -s SonareVideo:W").bufferedReader().readText()
+
     private fun awaitRecoveredPlayback(server: LoopbackMediaServer) {
         // The first attempt fails or freezes; exactly one automatic rebuild follows and plays.
         compose.waitUntil(45_000) { server.requests.get() >= 2 }
@@ -128,6 +138,18 @@ class PlaybackRecoveryDeviceTest {
             .fetchSemanticsNodes().also { assertTrue("no error line after recovery", it.isEmpty()) }
     }
 
+    private fun assertPathway(expectStallWatchdog: Boolean) {
+        val log = sonareVideoLog()
+        if (expectStallWatchdog) {
+            assertTrue("watchdog trigger must be logged: $log", log.contains("playback stall without error"))
+            org.junit.Assert.assertFalse("no http retry pathway: $log", log.contains("refused stream"))
+        } else {
+            assertTrue("http refusal must be logged: $log", log.contains("ERROR_CODE_IO_BAD_HTTP_STATUS"))
+            assertTrue("refusal retry must be logged: $log", log.contains("refused stream"))
+            org.junit.Assert.assertFalse("no watchdog pathway: $log", log.contains("playback stall without error"))
+        }
+    }
+
     @Test fun refusedStreamIsRebuiltOnceAndPlays() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val bytes = context.assets.open("aussprache/mp3/De-Österreich.mp3").use { it.readBytes() }
@@ -138,6 +160,7 @@ class PlaybackRecoveryDeviceTest {
         try {
             drivePlayer(server, port)
             awaitRecoveredPlayback(server)
+            assertPathway(expectStallWatchdog = false)
         } finally {
             server.stop()
         }
@@ -152,6 +175,7 @@ class PlaybackRecoveryDeviceTest {
         try {
             drivePlayer(server, port)
             awaitRecoveredPlayback(server)
+            assertPathway(expectStallWatchdog = true)
         } finally {
             server.stop()
         }
