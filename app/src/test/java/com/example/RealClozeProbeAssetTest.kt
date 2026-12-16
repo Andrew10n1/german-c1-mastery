@@ -4,6 +4,9 @@ import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import com.example.data.curriculum.C1CurriculumRepository
 import com.example.data.curriculum.GrammarClozeLoader
+import com.example.data.curriculum.GrammarRoundBuilder
+import com.example.domain.engine.GrammarPatternCatalog
+import com.example.domain.engine.RealProbeRotation
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -74,13 +77,25 @@ class RealClozeProbeAssetTest {
             "wp-269700419-875", "wp-270220097-1969", "wp-271391291-3", "wp-268323782-1059",
             "wp-271442759-95", "wp-270553453-1124"
         )
-        val grammarRounds = GrammarClozeLoader.load(context).associateBy { it.id }
-        val dailyProbes = C1CurriculumRepository(context).getRealClozeProbes().associateBy { it.id }
-        assertTrue(quarantined.intersect(grammarRounds.keys).isEmpty())
-        assertTrue(quarantined.map { "cloze_$it" }.toSet().intersect(dailyProbes.keys).isEmpty())
+        val loaded = GrammarClozeLoader.load(context)
+        val inputProbes = C1CurriculumRepository(context).getRealClozeProbes()
+        val quarantinedProbeIds = quarantined.map { "cloze_$it" }.toSet()
+        assertTrue(quarantined.intersect(loaded.map { it.id }.toSet()).isEmpty())
+        assertTrue(quarantinedProbeIds.intersect(inputProbes.map { it.id }.toSet()).isEmpty())
+
+        // Remove ordinary sampling caps so the regression covers every selectable row,
+        // not just the few items a particular day or practice round happened to draw.
+        val seed = 20_000L
+        val daily = (RealProbeRotation.forDay(inputProbes, seed, perPillar = inputProbes.size) +
+            RealProbeRotation.everyday(inputProbes, seed, perBank = inputProbes.size)).associateBy { it.id }
+        val rounds = GrammarRoundBuilder.availablePatterns(loaded, min = 1).flatMap { id ->
+            GrammarRoundBuilder.build(loaded, requireNotNull(GrammarPatternCatalog.byId(id)), count = loaded.size, seed = seed)
+        }.associateBy { it.id }
+        assertTrue(quarantined.intersect(rounds.keys).isEmpty())
+        assertTrue(quarantinedProbeIds.intersect(daily.keys).isEmpty())
         retainedNeighbors.forEach { id ->
-            val round = grammarRounds.getValue(id)
-            val probe = dailyProbes.getValue("cloze_$id")
+            val round = rounds.getValue(id)
+            val probe = daily.getValue("cloze_$id")
             assertEquals(round.sourceUrl, probe.sourceResourceUrl)
             assertEquals(round.answer, probe.options[probe.correctIndex])
             assertTrue(probe.explanationDe.contains(round.licence))
