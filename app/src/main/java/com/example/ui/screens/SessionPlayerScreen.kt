@@ -107,7 +107,8 @@ fun SessionPlayerScreen(
     onPilotRecallFirstChoice: (String, String, String, String, String, String, Boolean) -> Unit = { _, _, _, _, _, _, _ -> },
     onPilotContextFirstChoice: (String, String, String, String, String, String, String, Boolean) -> Unit = { _, _, _, _, _, _, _, _ -> },
     onSlideCheckpoint: (C1Pillar, Int, Boolean) -> Unit = { _, _, _ -> },
-    onDailyGrammarCheckpoint: ((List<DailySessionBeat>, DailySessionBeat, C1Pillar, Int, Boolean) -> Unit)? = null,
+    onDailyGrammarCheckpoint: ((List<DailySessionBeat>, DailySessionBeat, C1Pillar, Int, Boolean, Long) -> Unit)? = null,
+    restoredAssessmentWindowStartMs: Long = 0L,
     onEvaluateSpontaneous: (PersonalizedExercise, String) -> Unit,
     onResetSpontaneousEval: () -> Unit,
     onRateSrsCard: (C1VocabCard, Int) -> Unit,
@@ -151,7 +152,8 @@ fun SessionPlayerScreen(
     var sessionUiRevision by remember(queue, initialBeatIndex, restoredCompletedBeatIds, restoredSkippedBeatIds) {
         mutableStateOf(0)
     }
-    val sessionStartedAtMs = remember(queue) { System.currentTimeMillis() }
+    val sessionStartedAtMs = remember(queue.map { it.id }) { System.currentTimeMillis() }
+    val assessmentWindowStartMs = restoredAssessmentWindowStartMs.takeIf { it in 1L..sessionStartedAtMs } ?: sessionStartedAtMs
 
     val audioController = rememberHybridC1AudioController()
     val liveVoiceController = rememberGeminiLiveVoiceController()
@@ -648,7 +650,7 @@ fun SessionPlayerScreen(
                                             onPilotContextFirstChoice = onPilotContextFirstChoice,
                                             onSlideCheckpoint = { pillar, slide, correct ->
                                                 if (onDailyGrammarCheckpoint != null && SessionStepTitles.usesGrammarDeckLabel(beatForRender)) {
-                                                    onDailyGrammarCheckpoint(queue, beatForRender, pillar, slide, correct)
+                                                    onDailyGrammarCheckpoint(queue, beatForRender, pillar, slide, correct, assessmentWindowStartMs)
                                                 } else onSlideCheckpoint(pillar, slide, correct)
                                             },
                                             adaptiveProductionEvalState = adaptiveProductionEvalState,

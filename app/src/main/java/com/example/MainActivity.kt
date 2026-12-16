@@ -1711,6 +1711,7 @@ fun GermanC1AppRoot(
                                 viewModel.recordSlideSeen(pillar, slideIndex, correct)
                             },
                             onDailyGrammarCheckpoint = viewModel::recordDailyGrammarCheckpoint,
+                            restoredAssessmentWindowStartMs = restore.startedAtMs,
                             onEvaluateSpontaneous = { exercise, reply ->
                                 viewModel.evaluateSpontaneousExercise(exercise, reply)
                             },

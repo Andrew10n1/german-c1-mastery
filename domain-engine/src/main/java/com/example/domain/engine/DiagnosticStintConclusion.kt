@@ -10,13 +10,16 @@ suspend fun DiagnosticController.concludeDailyStintAndAdaptImpl(
         sessionStartedAtMs: Long,
         plannedDurationMinutes: Int,
         coachFeedbackRequests: List<CoachFeedbackRequest> = emptyList(),
-        lastSessionPillars: Set<C1Pillar> = emptySet()
+        lastSessionPillars: Set<C1Pillar> = emptySet(),
+        assessmentWindowStartMs: Long = sessionStartedAtMs
     ): PostSessionAdaptationSummary {
         ensureInitialized()
         require(sessionStartedAtMs > 0L) { "Session start time must be valid." }
         require(plannedDurationMinutes in 5..60) { "Session duration must be between 5 and 60 minutes." }
         val now = System.currentTimeMillis()
-        val stintLogs = dao.getSessionLogsSince(sessionStartedAtMs)
+        // Earlier observations from this restored session still count; offline time does not become practice time.
+        val assessmentStart = assessmentWindowStartMs.takeIf { it in 1L..sessionStartedAtMs } ?: sessionStartedAtMs
+        val stintLogs = dao.getSessionLogsSince(assessmentStart)
         val sessionAcc = stintLogs.takeIf { it.isNotEmpty() }?.let {
             ((it.count { log -> log.isCorrect }.toFloat() / it.size) * 100f).roundToInt()
         }
@@ -30,7 +33,7 @@ suspend fun DiagnosticController.concludeDailyStintAndAdaptImpl(
             }
             ((middle / 100f).roundToInt() / 10f).coerceIn(0.1f, 120.0f)
         }
-        val scoredObservations = dao.getScoredLearningObservationsSince(sessionStartedAtMs)
+        val scoredObservations = dao.getScoredLearningObservationsSince(assessmentStart)
             .filter { it.isValid && it.scorePercent != null }
         val sessionAverageScore = scoredObservations
             .mapNotNull { it.scorePercent }
@@ -44,7 +47,7 @@ suspend fun DiagnosticController.concludeDailyStintAndAdaptImpl(
                 val previous = dao.getPreviousComparableLearningObservation(
                     taskType = key.first,
                     itemVersion = key.second,
-                    beforeTime = sessionStartedAtMs
+                    beforeTime = assessmentStart
                 )?.scorePercent ?: return@forEach
                 val current = sessionItems.mapNotNull { it.scorePercent }.average().roundToInt()
                 comparablePairs += previous to current
@@ -140,7 +143,7 @@ recordControllerDecision(
         )
 
         // --- AI Coach Debrief (owner spec 24 Nov, §7.15-7.20) ---
-        val debrief = buildSessionCoachDebrief(scoredObservations, retentionObservations, sessionStartedAtMs, focusPillar, plannedDurationMinutes, nextControlState, elapsedMinutes)
+        val debrief = buildSessionCoachDebrief(scoredObservations, retentionObservations, assessmentStart, focusPillar, plannedDurationMinutes, nextControlState, elapsedMinutes)
 
         return PostSessionAdaptationSummary(
             coachDebrief = debrief,

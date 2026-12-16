@@ -648,7 +648,8 @@ class MainViewModel internal constructor(
                         epochDay = prefs[SessionProgressPrefs.epochDay(suffix)] ?: -1L,
                         queueSignature = prefs[SessionProgressPrefs.queueSignature(suffix)] ?: "",
                         completedBeatIds = prefs[SessionProgressPrefs.completedBeatIds(suffix)].orEmpty().toSet(),
-                        skippedBeatIds = prefs[SessionProgressPrefs.skippedBeatIds(suffix)].orEmpty().toSet()
+                        skippedBeatIds = prefs[SessionProgressPrefs.skippedBeatIds(suffix)].orEmpty().toSet(),
+                        startedAtMs = prefs[SessionProgressPrefs.startedAt(suffix)] ?: 0L
                     )
                 }
             }
@@ -2064,6 +2065,7 @@ class MainViewModel internal constructor(
                 it[SessionProgressPrefs.queueSignature(suffix)] = updated.queueSignature
                 it[SessionProgressPrefs.completedBeatIds(suffix)] = updated.completedBeatIds
                 it[SessionProgressPrefs.skippedBeatIds(suffix)] = updated.skippedBeatIds
+                it[SessionProgressPrefs.startedAt(suffix)] = updated.startedAtMs
                 it[SessionProgressPrefs.TODAY_PHASE_PROGRESS] = "${updated.completedBeatIds.size}/${queueSize}"
             }
             com.example.widget.TodayWidgetRefresher.requestRefresh(getApplication())
@@ -2712,7 +2714,8 @@ class MainViewModel internal constructor(
         beat: com.example.domain.engine.DailySessionBeat,
         pillar: C1Pillar,
         slideIndex: Int,
-        correct: Boolean
+        correct: Boolean,
+        startedAtMs: Long
     ) {
         val day = stintDayKey()
         val offset = stintOffsetFlow.value
@@ -2720,6 +2723,11 @@ class MainViewModel internal constructor(
         val moduleOrder = controlState.value?.orderedModules.orEmpty()
         if (grammarStintPin.value?.let { it.day == day && it.offset == offset && it.length == length } != true) {
             grammarStintPin.value = GrammarStintPin(day, offset, length, queue.toList(), moduleOrder)
+        }
+        val initialProgress = _sessionProgress.value
+        val withWindow = SessionResumePlanner.recordAssessmentWindowStart(initialProgress, length, queue, localEpochDay(), startedAtMs)
+        if (withWindow !== initialProgress) {
+            persistState(length, SessionResumePlanner.forLength(withWindow, length), withWindow, queue.size)
         }
         val scope = "daily_${day}_${offset}_${beat.id}"
         launchGuarded {
@@ -3288,6 +3296,9 @@ class MainViewModel internal constructor(
         com.example.ui.sound.FocusStageSoundManager.play(
             com.example.ui.sound.FocusStageSoundManager.Cue.SESSION_COMPLETE
         )
+        val assessmentWindowStartMs = sessionRestorePlan(
+            controlState.value?.dailySessionQueue.orEmpty(), _sessionLength.value, _sessionProgress.value
+        ).startedAtMs.takeIf { it in 1L..sessionStartedAtMs } ?: sessionStartedAtMs
         val concludeStartedAt = android.os.SystemClock.elapsedRealtime()
         android.util.Log.i("LanePConclude", "concludeStintAndAdapt start sectors=$completedSectorsCount")
         launchGuarded {
@@ -3306,7 +3317,8 @@ class MainViewModel internal constructor(
                     sessionStartedAtMs = sessionStartedAtMs,
                     plannedDurationMinutes = plannedDurationMinutes,
                     coachFeedbackRequests = _coachFeedbackRequests.value,
-                    lastSessionPillars = lastPillars
+                    lastSessionPillars = lastPillars,
+                    assessmentWindowStartMs = assessmentWindowStartMs
                 )
             } catch (error: CancellationException) {
                 throw error

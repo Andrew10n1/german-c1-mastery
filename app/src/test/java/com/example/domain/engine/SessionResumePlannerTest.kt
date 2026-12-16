@@ -114,6 +114,22 @@ class SessionResumePlannerTest {
         assertFalse(plan.allCompleted)
     }
 
+    @Test
+    fun `the assessment start survives navigation but never transfers to another queue or day`() {
+        val started = SessionResumePlanner.recordAssessmentWindowStart(emptyMap(), SessionLength.STANDARD, queue, today, 1234L)
+        val completed = SessionResumePlanner.record(started, SessionLength.STANDARD, queue, "b1", skipped = false, todayEpochDay = today)
+        val skipped = SessionResumePlanner.record(completed, SessionLength.STANDARD, queue, "b2", skipped = true, todayEpochDay = today)
+        val again = SessionResumePlanner.recordAssessmentWindowStart(skipped, SessionLength.STANDARD, queue, today, 4567L)
+        val stored = SessionResumePlanner.forLength(again, SessionLength.STANDARD)
+        val restored = SessionResumePlanner.plan(stored, queue, today)
+        assertEquals(1234L, restored.startedAtMs)
+        assertEquals(setOf("b1"), restored.completedBeatIds)
+        assertEquals(setOf("b2"), restored.skippedBeatIds)
+        assertEquals(0L, SessionResumePlanner.plan(stored, queue, today + 1).startedAtMs)
+        assertEquals(0L, SessionResumePlanner.plan(stored, queue.reversed(), today).startedAtMs)
+        assertEquals(0L, SessionResumePlanner.forLength(again, SessionLength.QUICK).startedAtMs)
+    }
+
     // --- Task 5: skipped/completed/unfinished persistence ---
 
     @Test

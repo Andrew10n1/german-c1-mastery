@@ -152,6 +152,7 @@ object SessionProgressPrefs {
     fun queueSignature(suffix: String) = stringPreferencesKey("queue_signature$suffix")
     fun completedBeatIds(suffix: String) = stringSetPreferencesKey("completed_beat_ids$suffix")
     fun skippedBeatIds(suffix: String) = stringSetPreferencesKey("skipped_beat_ids$suffix")
+    fun startedAt(suffix: String) = longPreferencesKey("started_at$suffix")
     /** Navigation-only skipped beat IDs. Skips never grant learning evidence. */
     val SKIPPED_BEAT_IDS = stringSetPreferencesKey("skipped_beat_ids")
     /** Widget-facing: "completed/total" beats of today's session, e.g. "3/7". */

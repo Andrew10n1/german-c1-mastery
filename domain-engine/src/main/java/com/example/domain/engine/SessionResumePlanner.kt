@@ -20,14 +20,16 @@ object SessionResumePlanner {
         val epochDay: Long,
         val queueSignature: String,
         val completedBeatIds: Set<String>,
-        val skippedBeatIds: Set<String> = emptySet()
+        val skippedBeatIds: Set<String> = emptySet(),
+        val startedAtMs: Long = 0L
     )
 
     data class RestorePlan(
         val completedBeatIds: Set<String>,
         val skippedBeatIds: Set<String>,
         val pinnedBeatIndex: Int,
-        val allCompleted: Boolean
+        val allCompleted: Boolean,
+        val startedAtMs: Long = 0L
     )
 
     fun queueSignature(queue: List<DailySessionBeat>): String =
@@ -52,9 +54,9 @@ object SessionResumePlanner {
         val skipped = stored.skippedBeatIds.intersect(queueIds) - completed
         val firstRemaining = queue.indexOfFirst { it.id !in completed && it.id !in skipped }
         return if (firstRemaining == -1) {
-            RestorePlan(completed, skipped, pinnedBeatIndex = -1, allCompleted = completed.size == queue.size)
+            RestorePlan(completed, skipped, pinnedBeatIndex = -1, allCompleted = completed.size == queue.size, startedAtMs = stored.startedAtMs)
         } else {
-            RestorePlan(completed, skipped, firstRemaining, allCompleted = false)
+            RestorePlan(completed, skipped, firstRemaining, allCompleted = false, startedAtMs = stored.startedAtMs)
         }
     }
 
@@ -69,6 +71,23 @@ object SessionResumePlanner {
     private val EMPTY = StoredProgress(epochDay = -1L, queueSignature = "", completedBeatIds = emptySet(), skippedBeatIds = emptySet())
 
     fun forLength(all: Map<SessionLength, StoredProgress>, length: SessionLength): StoredProgress = all[length] ?: EMPTY
+
+    /** Keep the existing start of the assessment window for this exact day and queue. */
+    fun recordAssessmentWindowStart(
+        all: Map<SessionLength, StoredProgress>,
+        length: SessionLength,
+        queue: List<DailySessionBeat>,
+        todayEpochDay: Long,
+        startedAtMs: Long
+    ): Map<SessionLength, StoredProgress> {
+        if (queue.isEmpty() || startedAtMs <= 0L) return all
+        val signature = queueSignature(queue)
+        val stored = forLength(all, length)
+        val base = if (stored.epochDay == todayEpochDay && stored.queueSignature == signature) stored
+        else StoredProgress(todayEpochDay, signature, emptySet())
+        if (base.startedAtMs > 0L) return all
+        return all + (length to base.copy(startedAtMs = startedAtMs))
+    }
 
     /** Record a completed (or deliberately skipped) beat for [length] only; the other lengths are left untouched. */
     fun record(

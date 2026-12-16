@@ -2832,9 +2832,13 @@ class DiagnosticController(
         sessionStartedAtMs: Long,
         plannedDurationMinutes: Int,
         coachFeedbackRequests: List<CoachFeedbackRequest> = emptyList(),
-        lastSessionPillars: Set<C1Pillar> = emptySet()
+        lastSessionPillars: Set<C1Pillar> = emptySet(),
+        assessmentWindowStartMs: Long = sessionStartedAtMs
     ) =
-        concludeDailyStintAndAdaptImpl(completedSectorsCount, nextStintOffset, sessionStartedAtMs, plannedDurationMinutes, coachFeedbackRequests)
+        concludeDailyStintAndAdaptImpl(
+            completedSectorsCount, nextStintOffset, sessionStartedAtMs, plannedDurationMinutes,
+            coachFeedbackRequests, assessmentWindowStartMs = assessmentWindowStartMs
+        )
 
 
     // §7.9 duration calibration (record-only): persist the observed elapsed
