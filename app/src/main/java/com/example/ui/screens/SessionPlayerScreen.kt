@@ -248,18 +248,19 @@ fun SessionPlayerScreen(
         }
     }
 
-    // Hardware Back mid-session asks first (7 Dec 2026, UX audit P1-6): it used to leave at once.
-    // The cover (nothing started) and a finished stint still leave immediately. Progress is
-    // persisted per beat, so leaving does not lose it.
+    // System Back and the visible exit affordance ask before leaving an active stint.
+    // A cover that has not started and a finished stint can close without a dialog.
     var confirmExit by remember { mutableStateOf(false) }
-    BackHandler {
+    fun requestSessionExit() {
         if (showCover || session.isStintCompleted) {
             stopAudio()
+            com.example.ui.sound.FocusStageSoundManager.stopAmbience()
             onExitToHome()
         } else {
             confirmExit = true
         }
     }
+    BackHandler(onBack = ::requestSessionExit)
     if (confirmExit) {
         com.example.ui.ds.ImmersiveDialog(
             title = "Sitzung verlassen?",
@@ -369,11 +370,7 @@ fun SessionPlayerScreen(
         queue = queue,
         etaMinutes = session.etaMinutes,
         modifier = modifier,
-        onExit = {
-            stopAudio()
-            com.example.ui.sound.FocusStageSoundManager.stopAmbience()
-            onExitToHome()
-        },
+        onExit = ::requestSessionExit,
         // While the cover is up the header stays hidden, so the cover is the
         // first screen with no dashboard chrome above it.
         showHeader = !showCover,
