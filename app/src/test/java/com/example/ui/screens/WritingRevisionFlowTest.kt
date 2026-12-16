@@ -11,6 +11,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -69,6 +70,7 @@ class WritingRevisionFlowTest {
         val dao = db.diagnosticDao()
         val controller = DiagnosticController(dao, repo, GeminiC1Service())
         try {
+            runBlocking { controller.ensureInitialized() }
             compose.setContent { GermanC1Theme {
                 WritingRouteScreen(
                     evalState = AdaptiveProductionEvalUiState.Idle,
@@ -103,6 +105,9 @@ class WritingRevisionFlowTest {
             edit(original)
             click("writing-evaluate")
             click("writing-enter-revision")
+            compose.waitUntil(10_000) {
+                compose.onAllNodes(hasText("Überarbeitete Fassung (eigenständige Korrektur)")).fetchSemanticsNodes().isNotEmpty()
+            }
             edit(revised)
             compose.onNodeWithText("Fixture first").assertDoesNotExist()
             compose.onNodeWithTag("writing-finish").assertDoesNotExist()
@@ -123,6 +128,10 @@ class WritingRevisionFlowTest {
             compose.onNodeWithTag("writing-finish").assertDoesNotExist()
             click("writing-evaluate")
             click("writing-finish")
+            // Finish is deliberately after the asynchronous real Room write.
+            compose.waitUntil(10_000) {
+                compose.onAllNodesWithTag("writing_prompt_list").fetchSemanticsNodes().isNotEmpty()
+            }
             compose.onNodeWithTag("writing-finish").assertDoesNotExist()
             val rows = runBlocking { dao.getWritingSubmissionsForPrompt(prompt.id) }
             assertEquals(listOf(null, editedAgain), saved)
@@ -134,6 +143,7 @@ class WritingRevisionFlowTest {
             assertEquals(86, revision.scorePercent)
             assertEquals("Fixture edited", org.json.JSONObject(revision.feedbackJson).getString("feedback"))
         } finally {
+            compose.activityRule.scenario.close()
             db.close()
         }
     }
