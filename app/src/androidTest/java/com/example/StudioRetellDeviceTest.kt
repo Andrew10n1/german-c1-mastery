@@ -56,7 +56,7 @@ class StudioRetellDeviceTest {
             if (!dock) {
                 for (label in listOf("Sonare öffnen", "Später")) {
                     if (compose.onAllNodes(hasText(label)).fetchSemanticsNodes().isNotEmpty()) {
-                        compose.onNodeWithText(label).performScrollTo().performClick()
+                        compose.onNodeWithText(label).assertIsDisplayed().performClick()
                         break
                     }
                 }
