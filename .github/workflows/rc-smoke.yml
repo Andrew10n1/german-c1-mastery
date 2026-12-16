@@ -24,6 +24,10 @@ on:
         description: "Verify the actual in-app native Article Reader route and capture evidence"
         type: boolean
         default: false
+      probe_playback_recovery:
+        description: "Verify playback recovery against a loopback mock (416 refusal and silent stall)"
+        type: boolean
+        default: false
 
 jobs:
   smoke:
@@ -122,6 +126,7 @@ jobs:
             # Studio probe walks onboarding itself, so it is self-sufficient on the fresh install.
             if [ '${{ inputs.probe_studio_retell }}' = 'true' ]; then (./gradlew :app:connectedDebugAndroidTest -PallAbis=true -Pandroid.testInstrumentationRunnerArguments.class=com.example.StudioRetellDeviceTest --no-daemon --stacktrace && printf '%s\n' 'STUDIO_RETELL_RESULT: PASS' > emulator-shots/studio_retell_probe.txt) || (adb pull /sdcard/Download/sonare-studio-retell-evidence/ emulator-shots/; exit 1); adb pull /sdcard/Download/sonare-studio-retell-evidence/ emulator-shots/; fi
             if [ '${{ inputs.probe_heute_reader }}' = 'true' ]; then (./gradlew :app:connectedDebugAndroidTest -PallAbis=true -Pandroid.testInstrumentationRunnerArguments.class=com.example.PrimaryNavigationDeviceTest#redesignedNativeReaderOpensFromAnAuthenticAnchor --no-daemon --stacktrace && printf '%s\n' 'HEUTE_READER_RESULT: PASS' > emulator-shots/heute_reader_probe.txt) || (adb pull /sdcard/Download/sonare-queue-evidence/ emulator-shots/; exit 1); adb pull /sdcard/Download/sonare-queue-evidence/ emulator-shots/; fi
+            if [ '${{ inputs.probe_playback_recovery }}' = 'true' ]; then (./gradlew :app:connectedDebugAndroidTest -PallAbis=true -Pandroid.testInstrumentationRunnerArguments.class=com.example.PlaybackRecoveryDeviceTest --no-daemon --stacktrace && printf '%s\n' 'PLAYBACK_RECOVERY_RESULT: PASS' > emulator-shots/playback_recovery_probe.txt) || (exit 1); fi
 
       - name: Upload emulator evidence
         if: always()

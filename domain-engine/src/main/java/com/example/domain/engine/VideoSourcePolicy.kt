@@ -119,6 +119,15 @@ object VideoSourcePolicy {
         return hostMatches(uri.host, APPROVED_EMBED_HOSTS)
     }
 
+    /**
+     * Test-only seam (16 Dec 2026): instrumented playback-recovery tests serve media from
+     * a loopback mock on 127.0.0.1, which parseHttps correctly rejects (plain http, custom
+     * port). Production code never sets this flag; only androidTest does, and only
+     * loopback http URLs pass through it.
+     */
+    @Volatile
+    var loopbackDirectMediaForTesting: Boolean = false
+
     /** Decide how a video resource may be played, with an honest reason. */
     fun decide(
         resourceUrl: String,
@@ -128,6 +137,15 @@ object VideoSourcePolicy {
         // D-43: the NATIVE_DIRECT branch uses the same isPermittedDirectMedia
         // rule as the stream resolver, so extension-less CDN media is native
         // here too (one rule, not two).
+        if (loopbackDirectMediaForTesting && directVideoUrl != null &&
+            directVideoUrl.startsWith("http://127.0.0.1:")
+        ) {
+            return Decision(
+                PlaybackMode.NATIVE_DIRECT, directVideoUrl,
+                "Loopback-Testquelle.",
+                nativeControlsAvailable = true
+            )
+        }
         val directUri = directVideoUrl?.takeIf { it.isNotBlank() }?.let { parseHttps(it) }
         if (directUri != null && isPermittedDirectMedia(directVideoUrl)) {
             return Decision(
