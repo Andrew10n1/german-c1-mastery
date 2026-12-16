@@ -3,7 +3,6 @@ package com.example
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
-import androidx.compose.ui.test.onAllNodes
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
@@ -122,9 +121,11 @@ class PlaybackRecoveryDeviceTest {
         compose.onNodeWithTag("video_play_pause").performClick()
     }
 
-    private fun sonareVideoLog(): String =
-        InstrumentationRegistry.getInstrumentation().uiAutomation
-            .executeShellCommand("logcat -d -s SonareVideo:W").bufferedReader().readText()
+    private fun sonareVideoLog(): String {
+        val fd = InstrumentationRegistry.getInstrumentation().uiAutomation
+            .executeShellCommand("logcat -d -s SonareVideo:W")
+        return android.os.ParcelFileDescriptor.AutoCloseInputStream(fd).bufferedReader().readText()
+    }
 
     private fun awaitRecoveredPlayback(server: LoopbackMediaServer) {
         // The first attempt fails or freezes; exactly one automatic rebuild follows and plays.
