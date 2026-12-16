@@ -53,8 +53,10 @@ def labels(ns):
 
 
 def matching(ns, names):
-    names = {x.casefold() for x in names}
-    return next((n for n in ns if label(n).casefold() in names and n.get('enabled') == 'true'), None)
+    # A title-cased action (Verdichten) differs from the visually separate
+    # uppercase deck stage (VERDICHTEN). Only tap the actual control label.
+    names = set(names)
+    return next((n for n in ns if label(n) in names and n.get('enabled') == 'true'), None)
 
 
 
