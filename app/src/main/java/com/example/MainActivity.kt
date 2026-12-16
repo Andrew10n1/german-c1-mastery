@@ -1302,7 +1302,10 @@ fun GermanC1AppRoot(
                         com.example.ui.screens.StudioRetellScreen(
                             onBack = { popOrGoHome() },
                             consent = consent,
-                            onConsent = { viewModel.setVoiceRecordingConsent(true) }
+                            onConsent = { viewModel.setVoiceRecordingConsent(true) },
+                            onFixtureChoice = { id, correct ->
+                                viewModel.recordPilotMediaQuizResult(id, "qa_local_transfer", mapOf(0 to correct), 1)
+                            }
                         )
                     }
 

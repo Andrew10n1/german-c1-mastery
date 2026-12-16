@@ -64,14 +64,23 @@ private val AudioStroke = Color(0xFF55736D)
 private data class StudioTake(val number: Int, val file: File)
 
 @Composable
-fun StudioRetellScreen(onBack: () -> Unit, consent: Boolean, onConsent: () -> Unit) {
+fun StudioRetellScreen(
+    onBack: () -> Unit,
+    consent: Boolean,
+    onConsent: () -> Unit,
+    onFixtureChoice: (String, Boolean) -> Unit = { _, _ -> },
+) {
     val context = LocalContext.current
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val library by produceState<com.example.data.curriculum.HoerbuchLibrary?>(null) {
         value = withContext(Dispatchers.IO) { HoerbuchLoader.load(context) }
     }
-    val clip = library?.clips?.firstOrNull { it.id == STUDIO_CLIP }
-    val sentence = clip?.sentences?.getOrNull(STUDIO_SENTENCE)
+    val fixture = remember(context) { StudioTransferFixture.create(context) }
+    val practiceItem = remember(fixture) { fixture?.current(System.currentTimeMillis()) }
+    var firstChoice by remember(practiceItem) { mutableStateOf(practiceItem?.let { fixture?.pick(it) }) }
+    var heardFixture by remember(practiceItem) { mutableStateOf(false) }
+    val clip = library?.clips?.firstOrNull { it.id == (practiceItem?.clipId ?: STUDIO_CLIP) }
+    val sentence = clip?.sentences?.getOrNull(practiceItem?.sentenceIndex ?: STUDIO_SENTENCE)
     val work = clip?.let { library?.work(it.workId) }
     val audio = remember(context) { StudioRetellAudio(context) }
     val source = remember(context) { HoerbuchPlayer(context) }
@@ -155,7 +164,10 @@ fun StudioRetellScreen(onBack: () -> Unit, consent: Boolean, onConsent: () -> Un
     LaunchedEffect(sourcePlaying) {
         while (sourcePlaying) {
             delay(60)
-            if (source.tickSegment() || !source.isPlaying()) sourcePlaying = false
+            if (source.tickSegment()) {
+                if (practiceItem != null) heardFixture = true
+                sourcePlaying = false
+            } else if (!source.isPlaying()) sourcePlaying = false
         }
     }
     val visibleTakes = takes.toList()
@@ -181,6 +193,11 @@ fun StudioRetellScreen(onBack: () -> Unit, consent: Boolean, onConsent: () -> Un
             RetellLabel("STUDIO / NACHERZÄHLEN")
         }
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            if (practiceItem != null) {
+                Text("LOKALE QA-HÖRÜBUNG · KEIN LERNSTAND", color = Teal, modifier = Modifier.testTag("studio_transfer_fixture"))
+                if (practiceItem == StudioTransferFixture.recheck) Text("Neuer Kontext zur Wiederholung", color = Ink)
+                else if ((fixture?.dueAtMs ?: 0L) > 0L) Text("Die Wiederholung ist noch nicht fällig.", color = Ink)
+            }
             if (clip == null || work == null || sentence == null) {
                 Text(if (library == null) "Hörstelle wird geladen …" else "Diese Hörstelle ist in diesem Build nicht verfügbar.", color = Ink)
             } else {
@@ -190,7 +207,7 @@ fun StudioRetellScreen(onBack: () -> Unit, consent: Boolean, onConsent: () -> Un
                 Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(AudioCard)
                     .border(1.dp, AudioStroke, RoundedCornerShape(18.dp))) {
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                        Image(painterResource(R.drawable.studio_kafka_archive), "Archivporträt von Franz Kafka",
+                        if (clip.id == STUDIO_CLIP) Image(painterResource(R.drawable.studio_kafka_archive), "Archivporträt von Franz Kafka",
                             Modifier.fillMaxWidth(.41f).height(174.dp), contentScale = ContentScale.Crop)
                         Column(Modifier.weight(1f).padding(10.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                             RetellLabel("HÖRSTELLE · ${work.author.uppercase()}", Teal)
@@ -211,11 +228,38 @@ fun StudioRetellScreen(onBack: () -> Unit, consent: Boolean, onConsent: () -> Un
                             }
                         }
                     }
-                    Text("Kafka, um 1923 · Fotograf unbekannt · Wikimedia Commons, gemeinfrei", modifier = Modifier.padding(9.dp), color = Muted, fontSize = 10.sp)
+                    if (clip.id == STUDIO_CLIP) Text("Kafka, um 1923 · Fotograf unbekannt · Wikimedia Commons, gemeinfrei", modifier = Modifier.padding(9.dp), color = Muted, fontSize = 10.sp)
                 }
+                if (practiceItem != null && fixture != null) {
+                    if (firstChoice == null && !heardFixture) {
+                        Text("Hör die ganze Stelle. Danach kannst du antworten.", color = Muted)
+                    } else {
+                        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Text(practiceItem.question, color = Ink, style = daylightSerif(24.sp),
+                                modifier = Modifier.testTag("studio_transfer_question"))
+                            if (firstChoice == null) practiceItem.choices.forEachIndexed { index, choice ->
+                                TextButton(onClick = {
+                                    if (fixture.saveFirstChoice(practiceItem, index)) {
+                                        firstChoice = index
+                                        onFixtureChoice(practiceItem.id, index == practiceItem.correct)
+                                    }
+                                }, modifier = Modifier.fillMaxWidth().testTag("studio_transfer_choice_$index")) {
+                                    Text(choice, color = Ink)
+                                }
+                            } else {
+                                Text(if (firstChoice == practiceItem.correct) "Richtig" else "Nicht ganz",
+                                    color = Teal, modifier = Modifier.testTag("studio_transfer_feedback"))
+                                Text(practiceItem.choices[practiceItem.correct], color = Ink)
+                                Text(practiceItem.hint, color = Ink)
+                            }
+                        }
+                    }
+                }
+                if (practiceItem == null || firstChoice != null) {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     RetellLabel("ERZÄHL IN EIGENEN WORTEN", Coral)
-                    Text("Warum hält der Reisende seinen Einfluss für gering?", style = daylightSerif(28.sp), color = Ink)
+                    if (practiceItem != null) Text("Sprechübung ohne Bewertung", color = Muted)
+                    Text(practiceItem?.speak ?: "Warum hält der Reisende seinen Einfluss für gering?", style = daylightSerif(28.sp), color = Ink)
                     if (!consent) Text("Mit deiner Zustimmung bleiben die Aufnahmen für diese Übung im App-Cache. Beim Verlassen der Übung werden sie gelöscht.",
                         color = Muted, fontSize = 13.sp)
                     val micLabel = when {
@@ -278,6 +322,13 @@ fun StudioRetellScreen(onBack: () -> Unit, consent: Boolean, onConsent: () -> Un
                             }, color = Ink, fontSize = 14.sp)
                         }
                     }
+                }
+                if (practiceItem == StudioTransferFixture.first && fixture != null && firstChoice != null && fixture.dueAtMs == 0L) {
+                    TextButton(onClick = { if (fixture.scheduleLater(System.currentTimeMillis())) onBack() },
+                        modifier = Modifier.fillMaxWidth().testTag("studio_transfer_schedule")) {
+                        Text("Später in anderer Situation prüfen", color = Teal)
+                    }
+                }
                 }
             }
         }
