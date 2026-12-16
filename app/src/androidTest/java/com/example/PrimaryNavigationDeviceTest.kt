@@ -402,4 +402,26 @@ class PrimaryNavigationDeviceTest {
         }
         compose.waitUntil(10_000) { !offline() }
     }
+    @Test fun redesignedNativeReaderOpensFromAnAuthenticAnchor() {
+        await("nav_explore")
+        compose.onNodeWithTag("nav_explore").performClick().assertIsSelected()
+        await("explore_section_index")
+        compose.onNodeWithTag("explore_section_index").performScrollToIndex(1)
+        compose.onNodeWithTag("explore_tab_ARTIKEL").performClick().assertIsSelected()
+        compose.onNodeWithTag("explore_shelves").performScrollToIndex(0)
+        compose.onNodeWithTag("explore_shelf_Lesesaal").performClick()
+        await("anchor_card_s0-diagnose")
+        compose.onNodeWithTag("anchor_card_s0-diagnose").performScrollTo().assertIsDisplayed().performClick()
+        await("article_masthead")
+        compose.onNodeWithTag("article_masthead").assertIsDisplayed()
+        compose.onNodeWithTag("article_progress_track").assertIsDisplayed()
+        compose.onNodeWithTag("article_scroll").assertIsDisplayed()
+        compose.onNodeWithTag("article_failed_state").assertDoesNotExist()
+        capture("redesigned-native-reader-open")
+        compose.onNodeWithTag("article_body_paragraph_0").performScrollTo().assertIsDisplayed()
+        capture("redesigned-native-reader-body")
+        back()
+        await("anchor_card_s0-diagnose")
+    }
+
 }
