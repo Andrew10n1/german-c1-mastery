@@ -41,6 +41,15 @@ jobs:
         # no real signing credential is created, changed, or uploaded.
         run: keytool -genkeypair -v -keystore debug.keystore -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 365 -storepass android -keypass android -dname "CN=Android Debug,O=Android,C=US"
 
+      - name: Install the pinned Android SDK and native build packages before offline Gradle
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort | tail -n 1)"
+          fi
+          test -x "$SDKMANAGER"
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" 'platforms;android-36' 'platforms;android-36.1' 'build-tools;36.0.0' 'build-tools;36.1.0' 'ndk;28.2.13676358' 'cmake;3.22.1'
+
       - name: Build debug APK
         # x86_64 emulator needs the all-ABIs variant (default is arm64-only for phones).
         run: ./gradlew assembleDebug -PallAbis=true --offline --no-daemon --stacktrace
