@@ -1,5 +1,7 @@
 package com.example
 
+import android.net.ConnectivityManager
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.hasContentDescription
@@ -8,6 +10,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.example.domain.engine.VideoSourcePolicy
@@ -18,7 +21,9 @@ import java.net.ServerSocket
 import java.net.Socket
 import java.util.concurrent.atomic.AtomicInteger
 import org.junit.After
+import org.junit.Before
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -35,11 +40,20 @@ class PlaybackRecoveryDeviceTest {
 
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
 
+    @Before fun requireOfflineEmulator() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val connectivity = checkNotNull(context.getSystemService(ConnectivityManager::class.java))
+        assertNull("loopback evidence must not have an active device network", connectivity.activeNetwork)
+    }
+
     @After fun resetSeam() {
         VideoSourcePolicy.loopbackDirectMediaForTesting = false
     }
 
-    private class LoopbackMediaServer(private val bytes: ByteArray) {
+    private class LoopbackMediaServer(
+        private val bytes: ByteArray,
+        private val mimeType: String = "audio/mpeg"
+    ) {
         val requests = AtomicInteger(0)
         val offsets = java.util.concurrent.CopyOnWriteArrayList<Int>()
         var responseCodes = emptyList<Int>()
@@ -84,7 +98,7 @@ class PlaybackRecoveryDeviceTest {
                     }
                     val status = if (offset == 0) "200 OK" else "206 Partial Content"
                     val range = if (offset == 0) "" else "Content-Range: bytes $offset-${bytes.lastIndex}/${bytes.size}\r\n"
-                    out.write("HTTP/1.1 $status\r\nContent-Type: audio/mpeg\r\n${range}Content-Length: ${bytes.size - offset}\r\nConnection: close\r\n\r\n".toByteArray())
+                    out.write("HTTP/1.1 $status\r\nContent-Type: $mimeType\r\n${range}Content-Length: ${bytes.size - offset}\r\nConnection: close\r\n\r\n".toByteArray())
                     if (stallFirst && number == 1) {
                         // Six seconds of valid MP3 first. Keep the socket alive without letting playback advance.
                         val prefix = 24_000
@@ -109,7 +123,7 @@ class PlaybackRecoveryDeviceTest {
         }
     }
 
-    private fun drivePlayer(port: Int) {
+    private fun drivePlayer(port: Int, filename: String = "clip.mp3") {
         VideoSourcePolicy.loopbackDirectMediaForTesting = true
         compose.activity.runOnUiThread {
             compose.activity.findViewById<android.view.ViewGroup>(android.R.id.content).getChildAt(0)
@@ -118,7 +132,7 @@ class PlaybackRecoveryDeviceTest {
                         VideoLearningPlayer(
                             resourceUrl = "https://example.org/recovery-test",
                             title = "Recovery test",
-                            directVideoUrl = "http://127.0.0.1:$port/clip.mp3",
+                            directVideoUrl = "http://127.0.0.1:$port/$filename",
                             watchMode = false,
                             showSourcePill = false,
                             showOpenLink = false
@@ -148,19 +162,19 @@ class PlaybackRecoveryDeviceTest {
         return segments.fold(0L) { time, segment -> time * 60 + segment }
     }
 
-    private fun fixture(): ByteArray = InstrumentationRegistry.getInstrumentation()
-        .context.assets.open("playback/tone.mp3").use { it.readBytes() }
+    private fun fixture(filename: String = "tone.mp3"): ByteArray = InstrumentationRegistry.getInstrumentation()
+        .context.assets.open("playback/$filename").use { it.readBytes() }
 
     @Test fun initial429MakesNoAutomaticRetry() = assertRateLimitStopsRequests(listOf(429))
 
     @Test fun retry416Then429DoesNotWakeTheStallWatchdog() = assertRateLimitStopsRequests(listOf(416, 429))
 
     private fun assertRateLimitStopsRequests(codes: List<Int>) {
-        val server = LoopbackMediaServer(fixture()).apply { responseCodes = codes }
+        val server = LoopbackMediaServer(fixture("test-pattern.webm"), "video/webm").apply { responseCodes = codes }
         val baseline = sonareVideoLog().size
         val port = server.start()
         try {
-            drivePlayer(port)
+            drivePlayer(port, "test-pattern.webm")
             fun unavailable() = compose.onAllNodesWithText("Der Anbieter begrenzt gerade den Zugriff.", substring = true)
                 .fetchSemanticsNodes().isNotEmpty()
             compose.waitUntil(30_000) { unavailable() }
@@ -171,6 +185,38 @@ class PlaybackRecoveryDeviceTest {
             assertEquals("no watchdog rebuild after terminal 429: $log", 0, Regex("playback stall without error").findAll(log).count())
             assertEquals("only the mock responses in this scenario were requested", codes.size, server.requests.get())
             android.util.Log.i("RecoveryProof", "PASS 429 responses=$codes requests=${server.requests.get()} watchdog=0")
+        } finally {
+            server.stop()
+        }
+    }
+
+    @Test fun generatedWebmPlaysSeeksAndContinuesWithRadiosOff() {
+        val server = LoopbackMediaServer(fixture("test-pattern.webm"), "video/webm")
+        val baseline = sonareVideoLog().size
+        val port = server.start()
+        try {
+            drivePlayer(port, "test-pattern.webm")
+            compose.waitUntil(20_000) {
+                compose.onAllNodes(hasTestTag("video_play_pause") and hasContentDescription("Pause"))
+                    .fetchSemanticsNodes().isNotEmpty()
+            }
+            // The player hides controls a few seconds into playback. Reveal them without touching play/seek.
+            if (elapsedSeconds() == null) compose.onNodeWithTag("video_stage").performClick()
+            compose.waitUntil(4_000) { (elapsedSeconds() ?: 0L) in 1L..7L }
+            val beforeSeek = checkNotNull(elapsedSeconds())
+            compose.onNodeWithTag("video_seek", useUnmergedTree = true)
+                .performSemanticsAction(SemanticsActions.SetProgress) { setProgress -> setProgress(12_000f) }
+            compose.waitUntil(2_000) { (elapsedSeconds() ?: 0L) in 12L..14L }
+            val afterSeek = checkNotNull(elapsedSeconds())
+            android.os.SystemClock.sleep(3_000)
+            if (elapsedSeconds() == null) compose.onNodeWithTag("video_stage").performClick()
+            compose.waitUntil(4_000) { (elapsedSeconds() ?: 0L) >= afterSeek + 2L }
+            val continued = checkNotNull(elapsedSeconds())
+            val log = sonareVideoLog().drop(baseline).joinToString("\n")
+            org.junit.Assert.assertFalse("WebM playback and seek must not need recovery: $log",
+                log.contains("playback error") || log.contains("playback stall without error"))
+            assertTrue("loopback stream is the only source", server.requests.get() > 0)
+            android.util.Log.i("RecoveryProof", "PASS synthetic VP8 WebM before=$beforeSeek seek=$afterSeek continued=$continued offsets=${server.offsets}")
         } finally {
             server.stop()
         }
