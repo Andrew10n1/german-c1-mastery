@@ -57,6 +57,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -213,6 +214,16 @@ fun VideoLearningPlayer(
     var resumeOnStart by remember { mutableStateOf(false) }
     var restoredPositionMs by remember(decision.playbackUrl) { mutableStateOf(0L) }
 
+    // 16 Dec 2026: one bounded automatic rebuild per clip for a refused stream (e.g. the
+    // recurring Wikimedia HTTP 416 in the RC walk) and one for a silently frozen one
+    // (position stuck without any error). After that the honest unavailable state stands.
+    // Decisions live in PlaybackRecoveryPolicy (domain-engine, unit-tested).
+    var httpRetries by remember(decision.playbackUrl) { mutableIntStateOf(0) }
+    var stallRetries by remember(decision.playbackUrl) { mutableIntStateOf(0) }
+    var recoveryNonce by remember(decision.playbackUrl) { mutableIntStateOf(0) }
+    var recoverySeekMs by remember(decision.playbackUrl) { mutableLongStateOf(0L) }
+    var recoveryAutoplay by remember(decision.playbackUrl) { mutableStateOf(false) }
+
     // P2-11 (29 Nov 2026): the playhead ticks 5x/second while playing. It used
     // to live on playerState, so every tick recomposed the whole player
     // subtree (stage, caption, transcript strip, pills). It now lives here
@@ -225,7 +236,7 @@ fun VideoLearningPlayer(
         restoredPositionMs = VideoPlaybackPrefs.read(dataStore, resourceKey)
     }
 
-    val player = remember(decision.playbackUrl) {
+    val player = remember(decision.playbackUrl, recoveryNonce) {
         val streamUrl = decision.playbackUrl
         if (streamUrl == null || decision.mode != VideoSourcePolicy.PlaybackMode.NATIVE_DIRECT) null
         // Platform diagnostics only register a MediaMetricsListener; skipping
@@ -234,6 +245,7 @@ fun VideoLearningPlayer(
         else ExoPlayer.Builder(context).setUsePlatformDiagnostics(false).build().apply {
             runCatching { com.example.domain.engine.ListeningTime.attach(context.applicationContext.filesDir) }
             setMediaItem(MediaItem.fromUri(streamUrl))
+            if (recoverySeekMs > 0L) seekTo(recoverySeekMs)
             addListener(object : Player.Listener {
                 override fun onPlaybackStateChanged(playbackState: Int) {
                     when (playbackState) {
@@ -270,13 +282,23 @@ fun VideoLearningPlayer(
                     // Diagnostics only (8 Dec 2026): the learner sees one friendly line; the code and host go to logcat so an
                     // emulator or phone run can tell a rate limit (HTTP 429) from a codec or network error.
                     android.util.Log.w("SonareVideo", "playback error ${error.errorCodeName} (${error.errorCode}) host=${android.net.Uri.parse(decision.playbackUrl ?: "").host} cause=${error.cause?.javaClass?.simpleName}: ${error.cause?.message?.take(120)}")
+                    if (com.example.domain.engine.PlaybackRecoveryPolicy.shouldRetryHttpError(error.errorCode, httpRetries)) {
+                        // One automatic rebuild with resume (16 Dec 2026): a refused range probe
+                        // often succeeds on a fresh player. No loop; the second failure shows
+                        // the honest unavailable line below.
+                        httpRetries++
+                        recoverySeekMs = currentPosition.coerceAtLeast(0L)
+                        recoveryAutoplay = playWhenReady
+                        recoveryNonce++
+                        return
+                    }
                     playerState = VideoPlayerState.onError(
                         playerState,
                         "Das hat gerade nicht geklappt. Versuch es nochmal oder öffne es beim Anbieter."
                     )
                 }
             })
-            playWhenReady = false
+            playWhenReady = recoveryAutoplay
             prepare()
         }
     }
