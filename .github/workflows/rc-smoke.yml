@@ -55,10 +55,8 @@ jobs:
         # x86_64 emulator needs the all-ABIs variant (default is arm64-only for phones).
         run: ./gradlew :app:assembleDebug --offline -PallAbis=true --no-daemon --stacktrace
 
-      - name: Compile instrumented tests
-        # Fast compile-only gate: test API/import mistakes fail here before an
-        # emulator is booted, rather than being mistaken for app runtime failures.
-        run: ./gradlew :app:compileDebugAndroidTestKotlin --offline -PallAbis=true --no-daemon --stacktrace
+      - name: Package the instrumented test APK without the connected-test runner
+        run: ./gradlew :app:assembleDebugAndroidTest --offline -PallAbis=true --no-daemon --stacktrace
 
       - name: Boot emulator, install, launch, capture
         uses: reactivecircus/android-emulator-runner@v2
@@ -84,7 +82,9 @@ jobs:
             adb shell wm size > emulator-shots/layout.txt
             adb shell wm density >> emulator-shots/layout.txt
             adb shell settings get system font_scale >> emulator-shots/layout.txt
-            result=0; ./gradlew :app:connectedDebugAndroidTest --offline -PallAbis=true -Pandroid.testInstrumentationRunnerArguments.class=com.example.ui.screens.OptionalDwListeningPanelDeviceTest --no-daemon --stacktrace || result=$?; adb logcat -d -s OptionalDwProbe:I AndroidRuntime:E > emulator-shots/optional_dw_events.txt; adb pull /sdcard/Download/sonare-optional-dw/ emulator-shots/ || echo 'No screenshots were captured before failure'; if [ "$result" -ne 0 ]; then exit "$result"; fi; printf '%s\n' 'OPTIONAL_DW_PANEL: PASS' > emulator-shots/optional_dw_probe.txt
+            adb install app/build/outputs/apk/debug/app-debug.apk
+            adb install app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+            bash tools/emulator/optional_dw_manual_qa.sh
 
       - name: Upload emulator evidence
         if: always()
@@ -93,7 +93,6 @@ jobs:
           name: offline-optional-dw-panel
           path: |
             emulator-shots/
-            app/build/outputs/androidTest-results/connected/
 
       - name: Require the local probe verdict
         if: always()
