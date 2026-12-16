@@ -322,6 +322,7 @@ def main():
         time.sleep(1.0)
         ns = snapshot(f'04-remaining-{i}-result')
     ns = wait('04-debrief', lambda nodes: matching(nodes, DEBRIEF))
+    debrief_recognized_score = any(x == 'Bestwert' or 'Bestwert' in x for x in labels(ns))
     dismiss_debrief(ns)
     ns = record_home_path(wait('05-heute-after-finish', home), '05')
     next_plan = home_signature('05')
@@ -340,6 +341,7 @@ def main():
         moves=moves, first_home=fresh, partial_before_restart=partial, partial_after_restart=restored_partial,
         durable_progress=after == restored and after != before,
         scored_practice_recorded=after['scored'] > before['scored'],
+        debrief_recognized_score_after_partial_restart=debrief_recognized_score,
         next_cover_changed=next_cover != first_cover,
         next_home_matches_after_restart=restored_next == next_plan,
         next_cover_matches_after_restart=cold_cover == next_cover,
@@ -348,7 +350,8 @@ def main():
     )
     (OUT / 'journey-checks.json').write_text(json.dumps(checks, ensure_ascii=False, indent=2))
     assert all(checks[k] for k in ('durable_progress', 'scored_practice_recorded', 'next_cover_changed',
-                                  'next_home_matches_after_restart', 'next_cover_matches_after_restart')), checks
+                                  'debrief_recognized_score_after_partial_restart', 'next_home_matches_after_restart',
+                                  'next_cover_matches_after_restart')), checks
     print('Daily journey checks passed. Read the persisted score record and compare debrief and next plan captures.')
 
 
