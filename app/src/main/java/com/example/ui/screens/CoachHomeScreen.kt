@@ -193,7 +193,7 @@ fun CoachHomeScreen(
                 beat.writingPrompt != null -> DaylightSkill.SCHREIBEN
                 beat.beatType in setOf(DailyBeatType.BLIND_LISTENING_SCENE, DailyBeatType.NATIVE_MEDIA_IMMERSION, DailyBeatType.NATIVE_SPEED_ECHO) -> DaylightSkill.HOEREN
                 beat.beatType == DailyBeatType.SPONTANEOUS_SPEAKING -> DaylightSkill.SPRECHEN
-                beat.readingPassage != null || beat.sessionPhase == com.example.domain.engine.SessionPhase.INPUT -> DaylightSkill.LESEN
+                beat.readingPassage != null -> DaylightSkill.LESEN
                 else -> null
             }
         }
@@ -242,7 +242,6 @@ fun CoachHomeScreen(
                 "Schritt $number von ${queue.size} · ${stageSkill?.labelDe ?: stageLead?.beatType?.shortSectorLabel.orEmpty()}"
             },
             onResume = onResumeSession,
-            startFreshLabel = if (stageLead != null) "Neu starten" else null,
             dateline = dateline,
             headline = stageLead?.let { SessionStepTitles.cover(it.beatType, it.title) }
                 ?: planDoneLabel

@@ -368,6 +368,7 @@ class MainViewModel internal constructor(
     private val videoPlaybackDataStore = application.videoPlaybackDataStore
     // 12 Dec 2026: progress is kept per length (Kurz / Standard / Lang), so switching length never overwrites it.
     private val _sessionProgress = MutableStateFlow<Map<com.example.domain.engine.SessionLength, SessionResumePlanner.StoredProgress>>(emptyMap())
+    internal val sessionProgress = _sessionProgress.asStateFlow()
     private val _commanderConfig = MutableStateFlow(CommanderOverrideConfig())
 
     /** Latest persisted EVPM predictions, used to calibrate stint selection (feedback loop). */
@@ -1996,18 +1997,19 @@ class MainViewModel internal constructor(
     private fun localEpochDay(nowMs: Long = System.currentTimeMillis()): Long =
         (nowMs + java.util.TimeZone.getDefault().getOffset(nowMs)) / 86_400_000L
 
-    fun restorableSessionBeatIds(): Set<String> {
-        val queue = controlState.value?.dailySessionQueue ?: return emptySet()
-        val stored = SessionResumePlanner.forLength(_sessionProgress.value, _sessionLength.value)
-        return SessionResumePlanner.plan(stored, queue, localEpochDay()).completedBeatIds
-    }
+    internal fun sessionRestorePlan(
+        queue: List<com.example.domain.engine.DailySessionBeat>,
+        length: com.example.domain.engine.SessionLength,
+        progress: Map<com.example.domain.engine.SessionLength, SessionResumePlanner.StoredProgress>
+    ): SessionResumePlanner.RestorePlan =
+        SessionResumePlanner.plan(SessionResumePlanner.forLength(progress, length), queue, localEpochDay())
+
+    fun restorableSessionBeatIds(): Set<String> =
+        sessionRestorePlan(controlState.value?.dailySessionQueue.orEmpty(), _sessionLength.value, _sessionProgress.value).completedBeatIds
 
     /** Skipped beats restored for the same day/queue (navigation only, no evidence). */
-    fun restorableSkippedBeatIds(): Set<String> {
-        val queue = controlState.value?.dailySessionQueue ?: return emptySet()
-        val stored = SessionResumePlanner.forLength(_sessionProgress.value, _sessionLength.value)
-        return SessionResumePlanner.plan(stored, queue, localEpochDay()).skippedBeatIds
-    }
+    fun restorableSkippedBeatIds(): Set<String> =
+        sessionRestorePlan(controlState.value?.dailySessionQueue.orEmpty(), _sessionLength.value, _sessionProgress.value).skippedBeatIds
 
     /** Alias used by MainActivity's session call site (same navigation-only set). */
     fun restorableSessionSkippedBeatIds(): Set<String> = restorableSkippedBeatIds()

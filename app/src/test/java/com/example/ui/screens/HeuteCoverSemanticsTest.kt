@@ -10,6 +10,8 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performSemanticsAction
 import com.example.data.local.DailyActivityEntity
+import com.example.domain.engine.DailyBeatType
+import com.example.domain.engine.DailySessionBeat
 import com.example.domain.engine.ProficiencyProfileSnapshot
 import com.example.ui.theme.GermanC1Theme
 import org.junit.Assert.assertEquals
@@ -76,9 +78,12 @@ class HeuteCoverSemanticsTest {
         onStart: (Int?) -> Unit = {},
         onResume: () -> Unit = {},
         onProfile: () -> Unit = {},
-        opened: MutableList<String> = mutableListOf()
+        opened: MutableList<String> = mutableListOf(),
+        customQueue: List<DailySessionBeat>? = null,
+        completed: Set<String> = emptySet(),
+        skipped: Set<String> = emptySet()
     ) {
-        val queue = if (queueEmpty) emptyList() else listOf(ExamStageTestState.leadBeat())
+        val queue = customQueue ?: if (queueEmpty) emptyList() else listOf(ExamStageTestState.leadBeat())
         compose.setContent {
             GermanC1Theme {
                 CoachHomeScreen(
@@ -88,7 +93,9 @@ class HeuteCoverSemanticsTest {
                     onStartSession = onStart,
                     onOpenProfile = onProfile,
                     resumeAvailable = resume,
-                    onResumeSession = onResume
+                    onResumeSession = onResume,
+                    completedBeatIds = completed,
+                    skippedBeatIds = skipped
                 )
             }
         }
@@ -195,6 +202,32 @@ class HeuteCoverSemanticsTest {
         var resumed = 0
         showHeute(resume = true, onResume = { resumed++ })
         compose.onNodeWithTag("resume_session_btn").assertExists()
+        click("resume_session_btn")
+        compose.runOnIdle { assertEquals(1, resumed) }
+    }
+
+    private fun listeningFirstQueue() = listOf(
+        ExamStageTestState.leadBeat("Im Zug zuhören").copy(id = "listen", beatType = DailyBeatType.BLIND_LISTENING_SCENE, srsCards = emptyList()),
+        ExamStageTestState.leadBeat("Mietpreise in Berlin").copy(id = "phrase"),
+        ExamStageTestState.leadBeat("Im Alltag frei sprechen").copy(id = "speak", beatType = DailyBeatType.SPONTANEOUS_SPEAKING, srsCards = emptyList())
+    )
+
+    @Test
+    fun freshListeningFirstPlanNamesTheSameLessonInItsHeroAndPath() {
+        showHeute(customQueue = listeningFirstQueue())
+        compose.onNodeWithText("SCHRITT 1 VON 3 · HÖREN").assertExists()
+        compose.onNodeWithText("Im Zug zuhören").assertExists()
+        compose.onNodeWithTag("heute_path_headline").assertTextContains("Als Nächstes: Im Zug zuhören")
+    }
+
+    @Test
+    fun resumeNamesTheActualStepAfterACompletionAndASkip() {
+        var resumed = 0
+        showHeute(customQueue = listeningFirstQueue(), completed = setOf("listen"), skipped = setOf("phrase"), onResume = { resumed++ })
+        compose.onNodeWithText("SCHRITT 3 VON 3 · SPRECHEN").assertExists()
+        compose.onNodeWithTag("heute_path_headline").assertTextContains("Als Nächstes: Im Alltag frei sprechen")
+        compose.onNodeWithTag("heute_path_progress").assertTextContains("1 übersprungen", substring = true)
+        compose.onNodeWithText("Neu starten").assertDoesNotExist()
         click("resume_session_btn")
         compose.runOnIdle { assertEquals(1, resumed) }
     }

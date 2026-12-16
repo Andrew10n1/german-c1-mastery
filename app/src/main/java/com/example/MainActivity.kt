@@ -532,6 +532,8 @@ fun GermanC1AppRoot(
                         val heuteDailyActivity by viewModel.dailyActivity.collectAsStateWithLifecycle()
                         val heuteSessionLength by viewModel.sessionLength.collectAsStateWithLifecycle()
                         val heuteSessionLengthNote by viewModel.sessionLengthNote.collectAsStateWithLifecycle()
+                        val progress by viewModel.sessionProgress.collectAsStateWithLifecycle()
+                        val restore = viewModel.sessionRestorePlan(state.dailySessionQueue, heuteSessionLength, progress)
                         // Master spec §41: no mandatory first-run wizard or placement
                         // barrier. Start at Heute; personalization progresses from learner
                         // evidence and remains available through the app.
@@ -552,8 +554,8 @@ fun GermanC1AppRoot(
                             onOpenProfile = { openSubScreen(ROUTE_PROFILE) },
                             storyArcs = storyArcStates,
                             dailyActivity = heuteDailyActivity,
-                            completedBeatIds = viewModel.restorableSessionBeatIds(),
-                            skippedBeatIds = viewModel.restorableSessionSkippedBeatIds(),
+                            completedBeatIds = restore.completedBeatIds,
+                            skippedBeatIds = restore.skippedBeatIds,
                             sessionLength = heuteSessionLength,
                             sessionLengthNote = heuteSessionLengthNote,
                             onSelectSessionLength = viewModel::setSessionLength,
@@ -1655,6 +1657,9 @@ fun GermanC1AppRoot(
                         // articleReaderState is hoisted above (dock decision) — reused here.
                         val postSessionAdaptation by viewModel.postSessionAdaptation.collectAsStateWithLifecycle()
                         val startIndex = backStack.arguments?.getInt("startIndex") ?: 0
+                        val progress by viewModel.sessionProgress.collectAsStateWithLifecycle()
+                        val length by viewModel.sessionLength.collectAsStateWithLifecycle()
+                        val restore = viewModel.sessionRestorePlan(state.dailySessionQueue, length, progress)
                         Box(modifier = Modifier.fillMaxSize()) {
                         SessionPlayerScreen(
                             controlState = state,
@@ -1673,8 +1678,8 @@ fun GermanC1AppRoot(
                             onBeatCompleted = { exId, beat ->
                                 viewModel.recordPersonalizedBeat(exId, beat)
                             },
-                            restoredCompletedBeatIds = viewModel.restorableSessionBeatIds(),
-                            restoredSkippedBeatIds = viewModel.restorableSessionSkippedBeatIds(),
+                            restoredCompletedBeatIds = restore.completedBeatIds,
+                            restoredSkippedBeatIds = restore.skippedBeatIds,
                             onSessionBeatNavigated = viewModel::recordSessionBeatNavigated,
                             onSessionBeatSkipped = viewModel::recordSessionBeatSkipped,
                             onRecordReadingResult = viewModel::recordReadingCardResult,

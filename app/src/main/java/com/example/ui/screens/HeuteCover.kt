@@ -107,8 +107,6 @@ internal fun HeuteCover(
     onResume: () -> Unit = {},
     nextSkill: DaylightSkill? = null,
     lessonStepLabel: String? = null,
-    // Label of the quiet "start over" action shown beside a resume; null = no resume layout.
-    startFreshLabel: String? = null,
     // A second, quiet way in: the native-speed listen-and-say-it-back loop (null = not shown).
     quickLabel: String? = null,
     onQuick: () -> Unit = {},
@@ -323,34 +321,16 @@ internal fun HeuteCover(
                         overflow = TextOverflow.Ellipsis
                     )
                 }
-                if (resumeAvailable && startFreshLabel != null) {
-                    // Resume is THE primary action and says what is resumed; starting over is quiet.
+                if (resumeAvailable) {
+                    // There is no independent restart action. Do not label the same resume path "Neu starten".
                     HeuteResumeRow(
                         onResume = onResume,
                         subtitle = listOfNotNull(headline.takeIf { it.isNotBlank() }, nextSkill?.labelDe).joinToString(" · ")
                             .takeIf { it.isNotEmpty() },
                         color = cardInk
                     )
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            text = startFreshLabel,
-                            style = DaylightButtonText.copy(fontSize = 14.sp),
-                            color = DaylightColors.Ivory.copy(alpha = 0.8f),
-                            maxLines = 1,
-                            modifier = Modifier
-                                .heightIn(min = 48.dp)
-                                .wrapContentHeight(Alignment.CenterVertically)
-                                .editorialPress(onClick = onAction, onClickLabel = startFreshLabel)
-                                .testTag("start_session_btn")
-                                .padding(horizontal = 8.dp)
-                        )
-                        if (durationMinutes != null) {
-                            HeuteDurationChip(minutes = durationMinutes, onClick = onChooseDuration)
-                        }
+                    if (durationMinutes != null) {
+                        HeuteDurationChip(minutes = durationMinutes, onClick = onChooseDuration)
                     }
                 } else {
                     // The one primary action, in the day's skill colour with dark ink:
