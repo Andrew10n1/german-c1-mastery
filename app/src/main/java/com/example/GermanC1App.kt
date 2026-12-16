@@ -3,6 +3,7 @@ package com.example
 import android.app.Application
 import android.os.StrictMode
 import com.example.ai.GeminiApiKeyStore
+import com.example.audio.StudioRetellAudio
 import com.example.diagnostics.CrashCapture
 import com.example.diagnostics.RemoteDiagnostics
 import dagger.hilt.android.HiltAndroidApp
@@ -13,6 +14,9 @@ import kotlin.concurrent.thread
 class GermanC1App : Application() {
     override fun onCreate() {
         super.onCreate()
+        // Force-stop/process death can bypass the exercise's usual disposal. These cache files
+        // never carry over into a new process. Sweep before anyone opens a Studio recorder.
+        StudioRetellAudio.discardOrphanedTakes(cacheDir)
         // Bug-scan fix E-P2-7 (29 Nov 2026): the key store used to be
         // initialised only in MainActivity.onCreate, so any background entry
         // point (worker, service, widget) touching Gemini first would throw.
