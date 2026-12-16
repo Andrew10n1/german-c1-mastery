@@ -20,6 +20,10 @@ on:
         description: "Also verify the Studio recording and two-take replay interaction"
         type: boolean
         default: false
+      probe_heute_reader:
+        description: "Verify the actual in-app native Article Reader route and capture evidence"
+        type: boolean
+        default: false
 
 jobs:
   smoke:
@@ -117,6 +121,7 @@ jobs:
             # and its dock waits time out (6-8 x 30s in runs 49682796534/49685223998/49690259068). The
             # Studio probe walks onboarding itself, so it is self-sufficient on the fresh install.
             if [ '${{ inputs.probe_studio_retell }}' = 'true' ]; then (./gradlew :app:connectedDebugAndroidTest -PallAbis=true -Pandroid.testInstrumentationRunnerArguments.class=com.example.StudioRetellDeviceTest --no-daemon --stacktrace && printf '%s\n' 'STUDIO_RETELL_RESULT: PASS' > emulator-shots/studio_retell_probe.txt) || (adb pull /sdcard/Download/sonare-studio-retell-evidence/ emulator-shots/; exit 1); adb pull /sdcard/Download/sonare-studio-retell-evidence/ emulator-shots/; fi
+            if [ '${{ inputs.probe_heute_reader }}' = 'true' ]; then (./gradlew :app:connectedDebugAndroidTest -PallAbis=true -Pandroid.testInstrumentationRunnerArguments.class=com.example.PrimaryNavigationDeviceTest#redesignedNativeReaderOpensFromAnAuthenticAnchor --no-daemon --stacktrace && printf '%s\n' 'HEUTE_READER_RESULT: PASS' > emulator-shots/heute_reader_probe.txt) || (adb pull /sdcard/Download/sonare-queue-evidence/ emulator-shots/; exit 1); adb pull /sdcard/Download/sonare-queue-evidence/ emulator-shots/; fi
 
       - name: Upload emulator evidence
         if: always()

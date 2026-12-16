@@ -15,6 +15,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToIndex
@@ -402,4 +403,50 @@ class PrimaryNavigationDeviceTest {
         }
         compose.waitUntil(10_000) { !offline() }
     }
+    @Test fun redesignedNativeReaderOpensFromAnAuthenticAnchor() {
+        // Probes run after the broad suite; each connectedDebugAndroidTest invocation uninstalls
+        // the app when it finishes, so this test starts on a fresh install. Walk the visible
+        // onboarding controls first, the same way StudioRetellDeviceTest does.
+        compose.waitUntil(60_000) {
+            val dock = compose.onAllNodesWithTag("nav_explore").fetchSemanticsNodes().isNotEmpty()
+            if (!dock) {
+                for (label in listOf("Sonare öffnen", "Später")) {
+                    if (compose.onAllNodesWithText(label).fetchSemanticsNodes().isNotEmpty()) {
+                        compose.onNodeWithText(label).performClick()
+                        break
+                    }
+                }
+            }
+            dock
+        }
+        await("nav_explore")
+        compose.onNodeWithTag("nav_explore").performClick().assertIsSelected()
+        await("explore_section_index")
+        compose.onNodeWithTag("explore_section_index").performScrollToIndex(1)
+        compose.onNodeWithTag("explore_tab_ARTIKEL").performClick().assertIsSelected()
+        compose.onNodeWithTag("explore_shelves").performScrollToIndex(0)
+        compose.onNodeWithTag("explore_shelf_Lesesaal").performClick()
+        await("anchor_card_s0-diagnose")
+        compose.onNodeWithTag("anchor_card_s0-diagnose").performScrollTo().assertIsDisplayed().performClick()
+        await("article_masthead")
+        compose.onNodeWithTag("article_masthead").assertIsDisplayed()
+        compose.onNodeWithTag("article_progress_track").assertIsDisplayed()
+        compose.onNodeWithTag("article_scroll").assertIsDisplayed()
+        compose.onNodeWithTag("article_failed_state").assertDoesNotExist()
+        capture("redesigned-native-reader-open")
+        // Section headings and body paragraphs share the article_body_paragraph_/article_section_heading_
+        // index space (paragraphs.drop(1).forEachIndexed in ArticleReader), so the first body
+        // paragraph is not necessarily index 0. Wait for whichever index appears first.
+        compose.waitUntil(35_000) {
+            (0..4).any { compose.onAllNodesWithTag("article_body_paragraph_$it").fetchSemanticsNodes().isNotEmpty() }
+        }
+        val firstBody = (0..4).first {
+            compose.onAllNodesWithTag("article_body_paragraph_$it").fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithTag("article_body_paragraph_$firstBody").performScrollTo().assertIsDisplayed()
+        capture("redesigned-native-reader-body")
+        back()
+        await("anchor_card_s0-diagnose")
+    }
+
 }
