@@ -7,6 +7,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.ui.graphics.graphicsLayer
@@ -37,6 +38,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
@@ -347,41 +349,77 @@ fun InteractiveExercise(
                         showOutcomeIcons && answered && picked -> "✗ $option"
                         else -> option
                     }
-                    Row(Modifier.padding(horizontal = 12.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                        // Letter disc: lit by the outcome, glass before it.
-                        Box(
-                            Modifier
-                                .size(28.dp)
-                                .clip(androidx.compose.foundation.shape.CircleShape)
-                                .background(tone?.copy(alpha = 0.28f) ?: com.example.ui.ds.SonareColor.Accent.copy(alpha = 0.16f)),
-                            contentAlignment = Alignment.Center
-                        ) {
+                    BoxWithConstraints(Modifier.fillMaxWidth()) {
+                        if (maxWidth < 280.dp || LocalDensity.current.fontScale >= 1.25f) {
+                            // Keep the same full-width text measure before and after selection.
+                            // A trailing outcome pill took most of the text width at larger type.
+                            Column(
+                                Modifier.fillMaxWidth().padding(12.dp),
+                                verticalArrangement = Arrangement.spacedBy(6.dp)
+                            ) {
+                                Text(
+                                    "${('A'.code + index).toChar()}",
+                                    style = com.example.ui.ds.DaylightLabel,
+                                    color = tone ?: com.example.ui.ds.SonareColor.AccentText
+                                )
+                                Text(
+                                    displayOption,
+                                    style = MaterialTheme.typography.bodyLarge,
+                                    color = com.example.ui.ds.SonareColor.TextPrimary,
+                                    modifier = Modifier.fillMaxWidth()
+                                )
+                                if (answered && (isCorrect || picked)) {
+                                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                                        Icon(
+                                            if (isCorrect) Icons.Rounded.Check else Icons.Rounded.Close,
+                                            contentDescription = null,
+                                            tint = tone ?: com.example.ui.ds.SonareColor.TextPrimary,
+                                            modifier = Modifier.size(18.dp)
+                                        )
+                                        Text(
+                                            if (isCorrect) "Richtig" else "Nicht richtig",
+                                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                            color = tone ?: com.example.ui.ds.SonareColor.TextPrimary
+                                        )
+                                    }
+                                }
+                            }
+                        } else Row(Modifier.padding(horizontal = 12.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                            // Letter disc: lit by the outcome, glass before it.
+                            Box(
+                                Modifier
+                                    .size(28.dp)
+                                    .clip(androidx.compose.foundation.shape.CircleShape)
+                                    .background(tone?.copy(alpha = 0.28f) ?: com.example.ui.ds.SonareColor.Accent.copy(alpha = 0.16f)),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    "${('A'.code + index).toChar()}",
+                                    style = com.example.ui.ds.DaylightLabel,
+                                    color = tone ?: com.example.ui.ds.SonareColor.AccentText
+                                )
+                            }
                             Text(
-                                "${('A'.code + index).toChar()}",
-                                style = com.example.ui.ds.DaylightLabel,
-                                color = tone ?: com.example.ui.ds.SonareColor.AccentText
+                                displayOption,
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = com.example.ui.ds.SonareColor.TextPrimary,
+                                modifier = Modifier.weight(1f).padding(start = 12.dp)
                             )
-                        }
-                        Text(
-                            displayOption,
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = com.example.ui.ds.SonareColor.TextPrimary,
-                            modifier = Modifier.weight(1f).padding(start = 12.dp)
-                        )
-                        // State is never colour alone: icon plus a short word on the answered rows.
-                        if (answered && (isCorrect || picked)) {
-                            androidx.compose.material3.Icon(
-                                if (isCorrect) Icons.Rounded.Check else Icons.Rounded.Close,
-                                contentDescription = null,
-                                tint = tone ?: com.example.ui.ds.SonareColor.TextPrimary,
-                                modifier = Modifier.padding(start = 10.dp).size(18.dp)
-                            )
-                            Text(
-                                if (isCorrect) "Richtig" else "Nicht richtig",
-                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                color = tone ?: com.example.ui.ds.SonareColor.TextPrimary,
-                                modifier = Modifier.padding(start = 4.dp)
-                            )
+                            // State is never colour alone: icon plus a short word on the answered rows.
+                            if (answered && (isCorrect || picked)) {
+                                androidx.compose.material3.Icon(
+                                    if (isCorrect) Icons.Rounded.Check else Icons.Rounded.Close,
+                                    contentDescription = null,
+                                    tint = tone ?: com.example.ui.ds.SonareColor.TextPrimary,
+                                    modifier = Modifier.padding(start = 10.dp).size(18.dp)
+                                )
+                                Text(
+                                    if (isCorrect) "Richtig" else "Nicht richtig",
+                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                    color = tone ?: com.example.ui.ds.SonareColor.TextPrimary,
+                                    modifier = Modifier.padding(start = 4.dp)
+                                )
+                            }
                         }
                     }
                 }
