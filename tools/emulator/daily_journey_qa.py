@@ -12,7 +12,7 @@ PKG = 'com.aistudio.germanc1.vxmqpl.debug'
 OUT = Path('emulator-shots')
 OUT.mkdir(exist_ok=True)
 DUMP = '/sdcard/sonare-daily-journey.xml'
-CTA = ('Jetzt eintauchen', 'Sitzung fortsetzen', 'Sitzung starten')
+CTA = ('Jetzt eintauchen', 'Sitzung fortsetzen', 'Sitzung starten', 'Ziel erreicht · weiter üben?')
 DOCK = {'Heute', 'Studio', 'Entdecken', 'Bibliothek'}
 BEGIN = ('Beginnen',)
 DEBRIEF = ('Sitzung geschafft',)
@@ -57,6 +57,19 @@ def matching(ns, names):
     return next((n for n in ns if label(n).casefold() in names and n.get('enabled') == 'true'), None)
 
 
+
+def cta(ns):
+    # Compose may merge visible subtitle/text into the clickable node.
+    for n in ns:
+        if n.get('enabled') != 'true':
+            continue
+        for value in (n.get('text', ''), n.get('content-desc', '')):
+            line = value.strip().casefold()
+            if any(line == name.casefold() or line.startswith(name.casefold() + sep)
+                   for name in CTA for sep in (' ·', '\n', ', ')):
+                return n
+    return None
+
 def tap(n):
     x0, y0, x1, y1 = map(int, re.findall(r'\d+', n.get('bounds', '')))
     assert x1 > x0 and y1 > y0, 'Target has no visible bounds'
@@ -94,7 +107,7 @@ def record_home_path(ns, stem):
         scroll(ns, 'down')
         ns = snapshot()
     for _ in range(7):
-        if matching(ns, CTA):
+        if cta(ns):
             break
         scroll(ns, 'up')
         ns = snapshot()
@@ -103,7 +116,7 @@ def record_home_path(ns, stem):
 
 def open_today(ns):
     for _ in range(6):
-        node = matching(ns, CTA)
+        node = cta(ns)
         if node is not None:
             tap(node)
             return
@@ -115,7 +128,7 @@ def open_today(ns):
 
 def dismiss_debrief(ns):
     for _ in range(7):
-        node = matching(ns, ('Weiter',))
+        node = matching(ns, ('Weiter', 'Zurück zu Heute'))
         if node is not None:
             tap(node)
             return
