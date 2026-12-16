@@ -1,7 +1,6 @@
 package com.example
 
 import android.net.ConnectivityManager
-import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.hasContentDescription
@@ -10,7 +9,9 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performSemanticsAction
+import androidx.media3.common.Player
+import androidx.media3.common.util.UnstableApi
+import androidx.media3.ui.PlayerView
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.example.domain.engine.VideoSourcePolicy
@@ -123,7 +124,7 @@ class PlaybackRecoveryDeviceTest {
         }
     }
 
-    private fun drivePlayer(port: Int, filename: String = "clip.mp3") {
+    private fun drivePlayer(port: Int, filename: String = "clip.mp3", beforePlay: () -> Unit = {}) {
         VideoSourcePolicy.loopbackDirectMediaForTesting = true
         compose.activity.runOnUiThread {
             compose.activity.findViewById<android.view.ViewGroup>(android.R.id.content).getChildAt(0)
@@ -143,7 +144,19 @@ class PlaybackRecoveryDeviceTest {
         compose.waitUntil(30_000) {
             compose.onAllNodes(hasTestTag("video_play_pause")).fetchSemanticsNodes().isNotEmpty()
         }
+        beforePlay()
         compose.onNodeWithTag("video_play_pause").performClick()
+    }
+
+    @androidx.annotation.OptIn(markerClass = [UnstableApi::class])
+    private fun playerFromView(view: android.view.View): Player? {
+        if (view is PlayerView) return view.player
+        if (view is android.view.ViewGroup) {
+            for (i in 0 until view.childCount) {
+                playerFromView(view.getChildAt(i))?.let { return it }
+            }
+        }
+        return null
     }
 
     private fun sonareVideoLog(): List<String> {
@@ -195,28 +208,34 @@ class PlaybackRecoveryDeviceTest {
         val baseline = sonareVideoLog().size
         val port = server.start()
         try {
-            drivePlayer(port, "test-pattern.webm")
-            compose.waitUntil(20_000) {
-                compose.onAllNodes(hasTestTag("video_play_pause") and hasContentDescription("Pause"))
-                    .fetchSemanticsNodes().isNotEmpty()
+            lateinit var player: Player
+            val rendered = AtomicInteger()
+            drivePlayer(port, "test-pattern.webm") {
+                compose.runOnUiThread {
+                    player = checkNotNull(playerFromView(compose.activity.findViewById(android.R.id.content)))
+                    player.addListener(object : Player.Listener {
+                        override fun onRenderedFirstFrame() { rendered.incrementAndGet() }
+                    })
+                }
             }
-            // The player hides controls a few seconds into playback. Reveal them without touching play/seek.
-            if (elapsedSeconds() == null) compose.onNodeWithTag("video_stage").performClick()
-            compose.waitUntil(4_000) { (elapsedSeconds() ?: 0L) in 1L..7L }
-            val beforeSeek = checkNotNull(elapsedSeconds())
-            compose.onNodeWithTag("video_seek", useUnmergedTree = true)
-                .performSemanticsAction(SemanticsActions.SetProgress) { setProgress -> setProgress(12_000f) }
-            compose.waitUntil(2_000) { (elapsedSeconds() ?: 0L) in 12L..14L }
-            val afterSeek = checkNotNull(elapsedSeconds())
-            android.os.SystemClock.sleep(3_000)
-            if (elapsedSeconds() == null) compose.onNodeWithTag("video_stage").performClick()
-            compose.waitUntil(4_000) { (elapsedSeconds() ?: 0L) >= afterSeek + 2L }
-            val continued = checkNotNull(elapsedSeconds())
+            // Read the app-owned player, not the auto-hiding clock overlay. The player and
+            // its Android video surface are the production ones; only the input is loopback.
+            fun position(): Long = compose.runOnUiThread { player.currentPosition }
+            compose.waitUntil(15_000) { position() >= 1_000L }
+            val beforeSeek = position()
+            assertTrue("initial playback must precede the seek target: $beforeSeek", beforeSeek < 8_000L)
+            val framesBeforeSeek = rendered.get()
+            compose.runOnUiThread { player.seekTo(12_000L) }
+            compose.waitUntil(12_000) { position() >= 14_000L && rendered.get() > framesBeforeSeek }
+            val continued = position()
+            val dimensions = compose.runOnUiThread { player.videoSize }
+            assertEquals("decoded video width", 160, dimensions.width)
+            assertEquals("decoded video height", 96, dimensions.height)
             val log = sonareVideoLog().drop(baseline).joinToString("\n")
             org.junit.Assert.assertFalse("WebM playback and seek must not need recovery: $log",
                 log.contains("playback error") || log.contains("playback stall without error"))
             assertTrue("loopback stream is the only source", server.requests.get() > 0)
-            android.util.Log.i("RecoveryProof", "PASS synthetic VP8 WebM before=$beforeSeek seek=$afterSeek continued=$continued offsets=${server.offsets}")
+            android.util.Log.i("RecoveryProof", "PASS synthetic VP8 WebM beforeMs=$beforeSeek seekMs=12000 continuedMs=$continued rendered=${rendered.get()} size=${dimensions.width}x${dimensions.height} offsets=${server.offsets}")
         } finally {
             server.stop()
         }
