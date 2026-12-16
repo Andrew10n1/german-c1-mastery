@@ -97,7 +97,12 @@ import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.PlaybackParameters
 import androidx.media3.common.util.UnstableApi
+import androidx.media3.datasource.HttpDataSource
 import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
+import androidx.media3.exoplayer.upstream.DefaultLoadErrorHandlingPolicy
+import androidx.media3.exoplayer.upstream.LoadErrorHandlingPolicy
+import com.example.domain.engine.PlaybackRecoveryPolicy
 import androidx.media3.ui.PlayerView
 import com.example.audio.PublishedTranscriptCue
 import com.example.data.resource.ZdfVideoStreamResolver
@@ -138,6 +143,22 @@ private sealed interface StreamResolution {
     data object Loading : StreamResolution
     data object Ready : StreamResolution
     data class Failed(val reasonDe: String) : StreamResolution
+}
+
+@androidx.annotation.OptIn(markerClass = [UnstableApi::class])
+private fun httpResponseCode(error: Throwable): Int? = generateSequence(error) { it.cause }
+    .filterIsInstance<HttpDataSource.InvalidResponseCodeException>()
+    .firstOrNull()?.responseCode
+
+/** A publisher's 429 is terminal for this automatic playback attempt, including inside Media3. */
+@androidx.annotation.OptIn(markerClass = [UnstableApi::class])
+private class VideoLoadErrorPolicy : DefaultLoadErrorHandlingPolicy() {
+    override fun getRetryDelayMsFor(info: LoadErrorHandlingPolicy.LoadErrorInfo): Long =
+        if (PlaybackRecoveryPolicy.isRateLimited(httpResponseCode(info.exception))) C.TIME_UNSET
+        else super.getRetryDelayMsFor(info)
+
+    override fun isEligibleForFallback(exception: java.io.IOException): Boolean =
+        !PlaybackRecoveryPolicy.isRateLimited(httpResponseCode(exception)) && super.isEligibleForFallback(exception)
 }
 
 /**
@@ -242,7 +263,10 @@ fun VideoLearningPlayer(
         // Platform diagnostics only register a MediaMetricsListener; skipping
         // them changes nothing about playback and keeps the player constructible
         // where the media_metrics service does not exist (2 Dec 2026).
-        else ExoPlayer.Builder(context).setUsePlatformDiagnostics(false).build().apply {
+        else ExoPlayer.Builder(context)
+            .setUsePlatformDiagnostics(false)
+            .setMediaSourceFactory(DefaultMediaSourceFactory(context).setLoadErrorHandlingPolicy(VideoLoadErrorPolicy()))
+            .build().apply {
             runCatching { com.example.domain.engine.ListeningTime.attach(context.applicationContext.filesDir) }
             setMediaItem(MediaItem.fromUri(streamUrl))
             if (recoverySeekMs > 0L) seekTo(recoverySeekMs)
@@ -282,7 +306,8 @@ fun VideoLearningPlayer(
                     // Diagnostics only (8 Dec 2026): the learner sees one friendly line; the code and host go to logcat so an
                     // emulator or phone run can tell a rate limit (HTTP 429) from a codec or network error.
                     android.util.Log.w("SonareVideo", "playback error ${error.errorCodeName} (${error.errorCode}) host=${android.net.Uri.parse(decision.playbackUrl ?: "").host} cause=${error.cause?.javaClass?.simpleName}: ${error.cause?.message?.take(120)}")
-                    if (com.example.domain.engine.PlaybackRecoveryPolicy.shouldRetryHttpError(error.errorCode, httpRetries)) {
+                    val status = httpResponseCode(error)
+                    if (PlaybackRecoveryPolicy.shouldRetryHttpError(error.errorCode, httpRetries, status)) {
                         // One automatic rebuild with resume (16 Dec 2026): a refused range probe
                         // often succeeds on a fresh player. No loop; the second failure shows
                         // the honest unavailable line below.
@@ -294,7 +319,8 @@ fun VideoLearningPlayer(
                     }
                     playerState = VideoPlayerState.onError(
                         playerState,
-                        "Das hat gerade nicht geklappt. Versuch es nochmal oder öffne es beim Anbieter."
+                        if (PlaybackRecoveryPolicy.isRateLimited(status)) "Der Anbieter begrenzt gerade den Zugriff. Versuch es später erneut."
+                        else "Das hat gerade nicht geklappt. Versuch es nochmal oder öffne es beim Anbieter."
                     )
                 }
             })
@@ -315,7 +341,8 @@ fun VideoLearningPlayer(
             delay(com.example.domain.engine.PlaybackRecoveryPolicy.STALL_SAMPLE_MS)
             val position = player.currentPosition
             stalls = if (com.example.domain.engine.PlaybackRecoveryPolicy.countsAsStall(
-                    player.playWhenReady, player.playbackState, position, previous
+                    player.playWhenReady, player.playbackState, position, previous,
+                    hasPlayerError = player.playerError != null || playerState.errorMessage != null
                 )
             ) stalls + 1 else 0
             previous = position

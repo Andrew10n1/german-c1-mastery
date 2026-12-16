@@ -29,6 +29,15 @@ class PlaybackRecoveryPolicyTest {
         assertFalse(PlaybackRecoveryPolicy.countsAsStall(true, 3, 2_000L, 1_000L)) // position moved
     }
 
+    @Test fun rateLimitNeverGetsAnAutomaticRetryEvenWithBudgetRemaining() {
+        assertFalse(PlaybackRecoveryPolicy.shouldRetryHttpError(PlaybackRecoveryPolicy.ERROR_IO_BAD_HTTP_STATUS, 0, 429))
+        assertTrue(PlaybackRecoveryPolicy.shouldRetryHttpError(PlaybackRecoveryPolicy.ERROR_IO_BAD_HTTP_STATUS, 0, 416))
+    }
+
+    @Test fun frozenPositionAfterTerminalErrorIsNotAStallEvenWithPlayIntent() {
+        assertFalse(PlaybackRecoveryPolicy.countsAsStall(true, 1, 1_000L, 1_000L, hasPlayerError = true))
+    }
+
     @Test fun stallRetryNeedsEnoughFrozenSamplesAndHappensOnce() {
         assertFalse(PlaybackRecoveryPolicy.shouldRetryStall(2, 0))
         assertTrue(PlaybackRecoveryPolicy.shouldRetryStall(PlaybackRecoveryPolicy.STALL_SAMPLES_BEFORE_RETRY, 0))
