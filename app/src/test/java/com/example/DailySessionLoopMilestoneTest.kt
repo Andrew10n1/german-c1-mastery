@@ -48,6 +48,26 @@ class DailySessionLoopMilestoneTest {
         db.close()
     }
 
+    @Test
+    fun `daily grammar replay keeps the first score and only a new stint can score it again`() = runTest {
+        val pillar = C1Pillar.RHETORIK
+        val dao = db.diagnosticDao()
+        controller.recordVisualSlideProgress(pillar, 0, true, checkpointScope = "daily_first_probe")
+        val original = dao.getValidObservationsForTask("VISUAL_CHECKPOINT").single()
+        assertEquals(100, original.scorePercent)
+        val activityAfterFirst = dao.getControllerConfigOnce()
+
+        val reopened = DiagnosticController(dao, repo, geminiService = GeminiC1Service())
+        reopened.recordVisualSlideProgress(pillar, 0, false, checkpointScope = "daily_first_probe")
+        assertEquals(listOf(original), dao.getValidObservationsForTask("VISUAL_CHECKPOINT"))
+        assertEquals(activityAfterFirst, dao.getControllerConfigOnce())
+
+        reopened.recordVisualSlideProgress(pillar, 0, false, checkpointScope = "daily_next_probe")
+        val both = dao.getValidObservationsForTask("VISUAL_CHECKPOINT")
+        assertEquals(2, both.size)
+        assertEquals(setOf(0, 100), both.map { it.scorePercent }.toSet())
+    }
+
     private suspend fun moduleForPillar(pillar: C1Pillar): String {
         val state = controller.buildMasterControlState(
             pillars = db.diagnosticDao().getAllPillarMasteryOnce(),
