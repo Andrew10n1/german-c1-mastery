@@ -422,6 +422,14 @@ fun ExploreScreen(
                 }
             }
 
+            if (selectedTab == ExploreTab.PODCASTS && searchQuery.isBlank() &&
+                exploreActiveFilterCount(selectedTopic, selectedSource, selectedDifficulty, selectedDuration) == 0
+            ) {
+                item(key = "optional_dw_listening") {
+                    OptionalDwListeningPanel(openExternal = uriHandler::openUri)
+                }
+            }
+
             // Front page (29 Nov 2026, redesign directive §3.2): Entdecken is a
             // publication, not a catalogue. One dominant element — the featured
             // story, composed as a Dweller-style cover in open space (large
