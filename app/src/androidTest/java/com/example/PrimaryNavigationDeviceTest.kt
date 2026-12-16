@@ -418,7 +418,16 @@ class PrimaryNavigationDeviceTest {
         compose.onNodeWithTag("article_scroll").assertIsDisplayed()
         compose.onNodeWithTag("article_failed_state").assertDoesNotExist()
         capture("redesigned-native-reader-open")
-        compose.onNodeWithTag("article_body_paragraph_0").performScrollTo().assertIsDisplayed()
+        // Section headings and body paragraphs share the article_body_paragraph_/article_section_heading_
+        // index space (paragraphs.drop(1).forEachIndexed in ArticleReader), so the first body
+        // paragraph is not necessarily index 0. Wait for whichever index appears first.
+        compose.waitUntil(35_000) {
+            (0..4).any { compose.onAllNodesWithTag("article_body_paragraph_$it").fetchSemanticsNodes().isNotEmpty() }
+        }
+        val firstBody = (0..4).first {
+            compose.onAllNodesWithTag("article_body_paragraph_$it").fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithTag("article_body_paragraph_$firstBody").performScrollTo().assertIsDisplayed()
         capture("redesigned-native-reader-body")
         back()
         await("anchor_card_s0-diagnose")
