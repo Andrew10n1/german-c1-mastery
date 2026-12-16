@@ -78,8 +78,6 @@ jobs:
             # would show the old UI. Kill any leftover process so the fresh build owns the walk.
             adb shell am force-stop com.aistudio.germanc1.vxmqpl.debug
             mkdir -p emulator-shots
-            # Run the optional focused proof before the general walk. Reset app data only for that proof so the baseline walk uses its original start state.
-            if [ '${{ inputs.probe_studio_retell }}' = 'true' ]; then (./gradlew :app:connectedDebugAndroidTest -PallAbis=true -Pandroid.testInstrumentationRunnerArguments.class=com.example.StudioRetellDeviceTest --no-daemon --stacktrace && printf '%s\n' 'STUDIO_RETELL_RESULT: PASS' > emulator-shots/studio_retell_probe.txt) || (adb pull /sdcard/Download/sonare-studio-retell-evidence/ emulator-shots/; exit 1); adb pull /sdcard/Download/sonare-studio-retell-evidence/ emulator-shots/; adb shell pm clear com.aistudio.germanc1.vxmqpl.debug; fi
             nohup bash tools/emulator/monitor.sh > emulator-shots/monitor_stdout.txt 2>&1 &
             adb shell monkey -p com.aistudio.germanc1.vxmqpl.debug -c android.intent.category.LAUNCHER 1
             sleep 30
@@ -106,6 +104,8 @@ jobs:
             # (3 Dec 2026, run 47087933504: tests passed, step failed on this block).
             # Capture logcat first (one line), then let the gradle line's exit code decide.
             adb logcat -d > emulator-shots/logcat_tail.txt 2>&1 || true
+            # The focused route shares the warm app state from the UI walk, but runs before any unrelated instrumented assertions.
+            if [ '${{ inputs.probe_studio_retell }}' = 'true' ]; then (./gradlew :app:connectedDebugAndroidTest -PallAbis=true -Pandroid.testInstrumentationRunnerArguments.class=com.example.StudioRetellDeviceTest --no-daemon --stacktrace && printf '%s\n' 'STUDIO_RETELL_RESULT: PASS' > emulator-shots/studio_retell_probe.txt) || (adb pull /sdcard/Download/sonare-studio-retell-evidence/ emulator-shots/; exit 1); adb pull /sdcard/Download/sonare-studio-retell-evidence/ emulator-shots/; fi
             ./gradlew :app:connectedDebugAndroidTest -PallAbis=true -Pandroid.testInstrumentationRunnerArguments.class=com.example.PodcastPlaybackProbeTest,com.example.GeneratedAudioCacheProbeTest,com.example.WeaknessReviewRouteInstrumentedTest,com.example.WeaknessReviewUiRouteTest,com.example.Sprechen1VortragDeviceTest,com.example.SchreibenRedemittelDeviceTest,com.example.SonareUiHandoffDeviceTest,com.example.SonareNativeTempoDeviceTest,com.example.SonareNativeTempoPlaybackProbeTest,com.example.InstrumentationStaticFramesDeviceTest,com.example.PrimaryNavigationDeviceTest#actualOriginaltexteExerciseAdvancesOnlineAndOffline,com.example.PrimaryNavigationDeviceTest#officialGrammarExamplesAreReachableAndCreditedInRealPractice --no-daemon --stacktrace || (adb pull /sdcard/Download/sonare-ui-handoff-evidence/ emulator-shots/; adb pull /sdcard/Download/sonare-queue-evidence/ emulator-shots/; exit 1)
             adb pull /sdcard/Download/sonare-ui-handoff-evidence/ emulator-shots/
             adb pull /sdcard/Download/sonare-queue-evidence/ emulator-shots/
