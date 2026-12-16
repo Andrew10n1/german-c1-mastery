@@ -1,0 +1,360 @@
+"""Offline scored study journey on a fresh debug install; all learning actions go through visible UI."""
+import json
+import re
+import sqlite3
+import subprocess
+import tempfile
+import time
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+PKG = 'com.aistudio.germanc1.vxmqpl.debug'
+OUT = Path('emulator-shots')
+OUT.mkdir(exist_ok=True)
+DUMP = '/sdcard/sonare-daily-journey.xml'
+CTA = ('Jetzt eintauchen', 'Sitzung fortsetzen', 'Sitzung starten', 'Ziel erreicht · weiter üben?')
+DOCK = {'Heute', 'Studio', 'Entdecken', 'Bibliothek'}
+BEGIN = ('Beginnen',)
+DEBRIEF = ('Sitzung geschafft',)
+MAIN = ('Weiter zum nächsten Schritt',)
+
+
+def adb(*args, timeout=20, check=True):
+    return subprocess.run(['adb', *map(str, args)], capture_output=True, timeout=timeout, check=check).stdout
+
+
+def launch():
+    adb('shell', 'monkey', '-p', PKG, '-c', 'android.intent.category.LAUNCHER', 1)
+
+
+def snapshot(stem=None):
+    for _ in range(3):
+        adb('shell', 'rm', '-f', DUMP)
+        adb('shell', 'uiautomator', 'dump', DUMP, timeout=26, check=False)
+        xml = adb('exec-out', 'cat', DUMP, check=False)
+        try:
+            root = ET.fromstring(xml)
+        except ET.ParseError:
+            time.sleep(1)
+            continue
+        if stem:
+            (OUT / f'{stem}.xml').write_bytes(xml)
+            (OUT / f'{stem}.png').write_bytes(adb('exec-out', 'screencap', '-p'))
+        return list(root.iter('node'))
+    raise AssertionError('Could not inspect current screen')
+
+
+def label(n):
+    return (n.get('text') or n.get('content-desc') or '').strip()
+
+
+def labels(ns):
+    return [label(n) for n in ns if label(n)]
+
+
+def matching(ns, names):
+    names = {x.casefold() for x in names}
+    return next((n for n in ns if label(n).casefold() in names and n.get('enabled') == 'true'), None)
+
+
+
+def cta(ns):
+    # Compose may merge visible subtitle/text into the clickable node.
+    for n in ns:
+        if n.get('enabled') != 'true':
+            continue
+        for value in (n.get('text', ''), n.get('content-desc', '')):
+            line = value.strip().casefold()
+            if any(line == name.casefold() or line.startswith(name.casefold() + sep)
+                   for name in CTA for sep in (' ·', '\n', ', ')):
+                return n
+    return None
+
+def tap(n):
+    x0, y0, x1, y1 = map(int, re.findall(r'\d+', n.get('bounds', '')))
+    assert x1 > x0 and y1 > y0, 'Target has no visible bounds'
+    print('TAP', label(n)[:100], flush=True)
+    adb('shell', 'input', 'tap', (x0+x1)//2, (y0+y1)//2)
+    time.sleep(1.2)
+
+
+def scroll(ns, direction):
+    _, _, w, h = map(int, re.findall(r'\d+', ns[0].get('bounds', '')))
+    y0, y1 = (h * 7 // 10, h * 3 // 10) if direction == 'down' else (h * 3 // 10, h * 7 // 10)
+    adb('shell', 'input', 'swipe', w//2, y0, w//2, y1, 390)
+    time.sleep(0.7)
+
+
+def wait(name, predicate, attempts=12):
+    for _ in range(attempts):
+        ns = snapshot()
+        if predicate(ns):
+            return snapshot(name)
+        time.sleep(1)
+    ns = snapshot(name + '-BLOCKED')
+    raise AssertionError(f'{name}: {labels(ns)[:35]}')
+
+
+def home(ns):
+    return len(DOCK.intersection(labels(ns))) >= 3
+
+
+def record_home_path(ns, stem):
+    for i in range(5):
+        if any('Als Nächstes' in x for x in labels(ns)):
+            snapshot(stem + '-path')
+            break
+        scroll(ns, 'down')
+        ns = snapshot()
+    for _ in range(7):
+        if cta(ns):
+            break
+        scroll(ns, 'up')
+        ns = snapshot()
+    return snapshot(stem + '-hero')
+
+
+def open_today(ns):
+    for _ in range(6):
+        node = cta(ns)
+        if node is not None:
+            tap(node)
+            return
+        scroll(ns, 'down')
+        ns = snapshot()
+    snapshot('today-action-BLOCKED')
+    raise AssertionError('No daily study action exposed on Heute')
+
+
+def dismiss_debrief(ns):
+    for i in range(10):
+        if any(x.casefold() == 'nächste session' for x in labels(ns)):
+            snapshot(f'04-debrief-next-focus-{i}')
+        node = matching(ns, ('Weiter', 'Zurück zu Heute'))
+        if node is not None:
+            tap(node)
+            return
+        scroll(ns, 'down')
+        ns = snapshot()
+    snapshot('debrief-continue-BLOCKED')
+    raise AssertionError('Could not continue from the real debrief')
+
+
+def cover_signature(ns):
+    return [x for x in labels(ns) if x not in {'Zurück', 'Beginnen', 'Sitzung verlassen'}]
+
+
+def daily_db(stem):
+    # Read-only copies on the isolated emulator; never alter Room or preferences.
+    with tempfile.TemporaryDirectory() as directory:
+        base = 'german_c1_diagnostic.db'
+        files = Path(directory)
+        for suffix in ('', '-wal'):
+            content = adb('exec-out', 'run-as', PKG, 'cat', 'databases/' + base + suffix, check=False)
+            if content and (suffix or content.startswith(b'SQLite format 3')):
+                (files / (base + suffix)).write_bytes(content)
+        assert (files / base).exists(), 'Could not read diagnostic database'
+        with sqlite3.connect(files / base) as db:
+            result = dict(
+                active=[list(row) for row in db.execute('SELECT epochDay, activityCount FROM daily_activity ORDER BY epochDay')],
+                progress=[list(row) for row in db.execute('SELECT minutesToday, totalXp FROM controller_config')],
+                scored=db.execute('SELECT COUNT(*) FROM learning_observations WHERE isValid=1 AND scorePercent IS NOT NULL').fetchone()[0],
+                observations=db.execute('SELECT COUNT(*) FROM learning_observations WHERE isValid=1').fetchone()[0],
+                scored_items=[list(row) for row in db.execute('SELECT observationId,taskType,itemVersion,scorePercent FROM learning_observations WHERE isValid=1 AND scorePercent IS NOT NULL ORDER BY observationId')],
+            )
+    (OUT / f'{stem}.json').write_text(json.dumps(result, indent=2))
+    return result
+
+
+
+def step(ns):
+    return next(((int(m[1]), int(m[2])) for text in labels(ns)
+                 if (m := re.match(r'Schritt (\d+) von (\d+)', text, re.I))), None)
+
+
+def require_player(stem):
+    return wait(stem, lambda ns: step(ns) is not None and not home(ns) and not matching(ns, BEGIN))
+
+
+def choose_reading_answer(ns, stem):
+    # Deliberately answer the first visible option in the debug test. Correctness is not assumed;
+    # the requirement is a real first-choice score and persisted evidence, including a score of zero.
+    for i in range(8):
+        button = next((n for n in ns if n.get('enabled') == 'true'
+                       and re.match(r'^A(?:$|[,\n])', label(n))), None)
+        if button is not None:
+            snapshot(f'{stem}-question-{i}')
+            tap(button)
+            return snapshot(f'{stem}-feedback-{i}')
+        scroll(ns, 'down')
+        ns = snapshot(f'{stem}-search-{i}')
+    raise AssertionError(f'No visible assessment answer: {labels(ns)[:40]}')
+
+
+def scored_reading(ns):
+    starters = ('Abruffragen starten', 'Abschnitt abschließen')
+    done = ('Lesemission abschließen', 'Schritt abschließen')
+    for i in range(9):
+        start = matching(ns, starters)
+        if start is not None:
+            snapshot(f'03-practice-entry-{i}')
+            tap(start)
+            break
+        scroll(ns, 'down')
+        ns = snapshot(f'03-practice-find-{i}')
+    else:
+        raise AssertionError(f'No reading assessment entry in the first activity: {labels(ns)[:40]}')
+    ns = snapshot()
+    for question in range(6):
+        ns = choose_reading_answer(ns, f'03-practice-{question}')
+        for swipe in range(6):
+            button = matching(ns, done + ('Nächste Abruffrage',))
+            if button is not None:
+                final = label(button) in done
+                tap(button)
+                break
+            scroll(ns, 'down')
+            ns = snapshot(f'03-advance-{question}-{swipe}')
+        else:
+            raise AssertionError(f'No next action after a visible answer: {labels(ns)[:40]}')
+        if final:
+            return
+        ns = snapshot()
+    raise AssertionError('Reading assessment did not complete within six visible questions')
+
+
+def deliberate_skip(ns, stem, verify_next=True):
+    index = step(ns)
+    target = matching(ns, ('Überspringen',))
+    assert target is not None, f'{stem}: real skip action not visible: {labels(ns)[:30]}'
+    tap(target)
+    ns = snapshot(stem + '-confirm')
+    confirm = matching(ns, ('Wirklich überspringen?',))
+    assert confirm is not None, 'Skip did not arm after the first tap'
+    tap(confirm)
+    if verify_next:
+        return wait(stem + '-advanced', lambda n: step(n) is not None and step(n) != index)
+    return snapshot(stem + '-advanced')
+
+
+def home_signature(stem):
+    def recorded(suffix):
+        path = OUT / f'{stem}-{suffix}.xml'
+        return labels(list(ET.parse(path).iter('node'))) if path.exists() else []
+    path_labels, hero_labels = recorded('path'), recorded('hero')
+    prefix = 'Als Nächstes: '
+    title = next((x[len(prefix):] for x in path_labels if x.startswith(prefix)), '')
+    assert title, f'{stem}: no actual next title in the path: {path_labels[:32]}'
+    assert title in hero_labels, f'{stem}: title {title!r} not present in the hero: {hero_labels[:32]}'
+    hero_step = next((x for x in hero_labels if re.match(r'Schritt \d+ von \d+ · ', x, re.I)), '')
+    assert hero_step, f'{stem}: step and activity missing in hero: {hero_labels[:32]}'
+    return dict(title=title, step=hero_step)
+
+
+def stop_and_restart():
+    adb('shell', 'am', 'force-stop', PKG)
+    assert not adb('shell', 'pidof', PKG, check=False).strip(), 'App process did not stop'
+    launch()
+
+
+def main():
+    launch()
+    for _ in range(20):
+        ns = snapshot()
+        if home(ns):
+            break
+        action = matching(ns, ('Sonare öffnen', 'Später', 'Weiter', 'Beginnen', 'Überspringen', 'Fertig', 'Los'))
+        if action is not None:
+            tap(action)
+        else:
+            time.sleep(2)
+    ns = record_home_path(wait('01-heute', home), '01')
+    fresh = home_signature('01')
+    before = daily_db('01-progress-before')
+    open_today(ns)
+    ns = wait('02-initial-cover', lambda nodes: matching(nodes, BEGIN))
+    first_cover = cover_signature(ns)
+    tap(matching(ns, BEGIN))
+    ns = require_player('03-actual-first-activity')
+    assert step(ns)[0] == 1
+    scored_reading(ns)
+    ns = require_player('03-after-reading')
+    if step(ns)[0] == 1:
+        cont = matching(ns, MAIN)
+        assert cont is not None, 'Scored reading gave no visible way to the next activity'
+        tap(cont)
+        ns = wait('03-after-reading-advance', lambda nodes: step(nodes) is not None and step(nodes)[0] == 2)
+    assert step(ns)[0] == 2 and step(ns)[1] > 2, f'No room to prove a partial skipped-step resume: {step(ns)}'
+    practice = daily_db('03-scored-practice')
+    assert practice['scored'] > before['scored'], 'A visible answer did not produce a persisted score'
+    ns = deliberate_skip(ns, '03-deliberate-skip')
+    expected = step(ns)
+    after_skip = daily_db('03-after-skip')
+    assert after_skip['scored_items'] == practice['scored_items'], 'Skip changed scored items'
+
+    adb('shell', 'input', 'keyevent', 4)
+    ns = wait('04-active-back-confirmation', lambda n: matching(n, ('Verlassen',)))
+    tap(matching(ns, ('Verlassen',)))
+    ns = record_home_path(wait('04-partial-home', home), '04-partial')
+    partial = home_signature('04-partial')
+    assert partial['step'].startswith(f'SCHRITT {expected[0]} VON {expected[1]} · ')
+    stop_and_restart()
+    ns = record_home_path(wait('04-partial-restart-home', home), '04-partial-restart')
+    restored_partial = home_signature('04-partial-restart')
+    assert restored_partial == partial, (partial, restored_partial)
+    assert daily_db('04-partial-restarted-db')['scored_items'] == after_skip['scored_items']
+    open_today(ns)
+    ns = require_player('04-resumed-active-beat')
+    assert step(ns) == expected, (expected, step(ns))
+
+    moves = ['scored reading', 'deliberate skip']
+    for i in range(10):
+        if matching(ns, DEBRIEF) or step(ns) is None:
+            break
+        cont = matching(ns, MAIN)
+        if cont is not None:
+            tap(cont)
+            ns = snapshot(f'04-remaining-{i}-viewed')
+            moves.append('viewed only')
+        else:
+            ns = deliberate_skip(ns, f'04-remaining-{i}-skip', verify_next=False)
+            moves.append('deliberate skip')
+        time.sleep(1.0)
+        ns = snapshot(f'04-remaining-{i}-result')
+    ns = wait('04-debrief', lambda nodes: matching(nodes, DEBRIEF))
+    dismiss_debrief(ns)
+    ns = record_home_path(wait('05-heute-after-finish', home), '05')
+    next_plan = home_signature('05')
+    after = daily_db('05-progress-after')
+    open_today(ns)
+    ns = wait('06-next-cover-pre-restart', lambda nodes: matching(nodes, BEGIN))
+    next_cover = cover_signature(ns)
+    stop_and_restart()
+    ns = record_home_path(wait('07-heute-cold-restart', home), '07')
+    restored = daily_db('07-progress-restored')
+    restored_next = home_signature('07')
+    open_today(ns)
+    ns = wait('08-next-cover-restored', lambda nodes: matching(nodes, BEGIN))
+    cold_cover = cover_signature(ns)
+    checks = dict(
+        moves=moves, first_home=fresh, partial_before_restart=partial, partial_after_restart=restored_partial,
+        durable_progress=after == restored and after != before,
+        scored_practice_recorded=after['scored'] > before['scored'],
+        next_cover_changed=next_cover != first_cover,
+        next_home_matches_after_restart=restored_next == next_plan,
+        next_cover_matches_after_restart=cold_cover == next_cover,
+        next_home=next_plan, restored_home=restored_next,
+        first_cover=first_cover, next_cover=next_cover, restored_cover=cold_cover,
+    )
+    (OUT / 'journey-checks.json').write_text(json.dumps(checks, ensure_ascii=False, indent=2))
+    assert all(checks[k] for k in ('durable_progress', 'scored_practice_recorded', 'next_cover_changed',
+                                  'next_home_matches_after_restart', 'next_cover_matches_after_restart')), checks
+    print('Daily journey checks passed. Read the persisted score record and compare debrief and next plan captures.')
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except Exception as error:
+        (OUT / 'journey_failure.txt').write_text(str(error))
+        raise
