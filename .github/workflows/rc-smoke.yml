@@ -76,4 +76,5 @@ jobs:
 
       - name: Require the local probe verdict
         if: always()
-        run: grep -qx 'PLAYBACK_RECOVERY_RESULT: PASS' emulator-shots/playback_recovery_probe.txt
+        run: |
+          grep -qx 'PLAYBACK_RECOVERY_RESULT: PASS' emulator-shots/playback_recovery_probe.txt
