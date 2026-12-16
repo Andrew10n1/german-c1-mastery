@@ -16,6 +16,12 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import com.example.data.settings.ContentPrefs
+import com.example.data.settings.contentDataStore
+import androidx.datastore.preferences.core.edit
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -39,9 +45,21 @@ class StudioRetellDeviceTest {
     private fun press(tag: String) = compose.onNodeWithTag(tag).performScrollTo().assertIsDisplayed().performClick()
 
     @Test fun sourceTwoRealTakesReplayCollapsedTextAndCleanup() {
+        val app = InstrumentationRegistry.getInstrumentation().targetContext
+        val priorConsent = runBlocking { withTimeout(10_000) { app.contentDataStore.data.first()[ContentPrefs.VOICE_RECORDING_CONSENT] } }
         try { exercise() } catch (error: Throwable) {
             runCatching { capture("studio-retell-failure") }
             throw error
+        } finally {
+            // The probe grants voice-recording consent through the real UI. Restore the prior
+            // value so the broad instrumented suite that reuses this emulator still sees its
+            // expected consent gate (16 Dec 2026: run 49682796534 timed out downstream without this).
+            runBlocking { withTimeout(10_000) {
+                app.contentDataStore.edit {
+                    if (priorConsent == null) it.remove(ContentPrefs.VOICE_RECORDING_CONSENT)
+                    else it[ContentPrefs.VOICE_RECORDING_CONSENT] = priorConsent
+                }
+            } }
         }
     }
 
