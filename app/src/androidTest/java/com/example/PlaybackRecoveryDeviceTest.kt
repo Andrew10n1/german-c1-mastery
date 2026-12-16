@@ -41,6 +41,7 @@ class PlaybackRecoveryDeviceTest {
 
     private class LoopbackMediaServer(private val bytes: ByteArray) {
         val requests = AtomicInteger(0)
+        val offsets = java.util.concurrent.CopyOnWriteArrayList<Int>()
         var responseCodes = emptyList<Int>()
         var stallFirst = false
         private var server: ServerSocket? = null
@@ -72,6 +73,7 @@ class PlaybackRecoveryDeviceTest {
                             offset = header.substringAfter('=').substringBefore('-').toInt()
                         }
                     }
+                    offsets.add(offset)
                     val number = requests.incrementAndGet()
                     val out = client.getOutputStream()
                     val code = responseCodes.getOrNull(number - 1)
@@ -197,8 +199,16 @@ class PlaybackRecoveryDeviceTest {
             if (elapsedSeconds() == null) compose.onNodeWithTag("video_stage").performClick()
             compose.waitUntil(12_000) { (elapsedSeconds() ?: 0L) >= position / 1_000L + 2L }
             val resumedSeconds = checkNotNull(elapsedSeconds())
-            assertEquals("exactly one initial load plus recovered playback", 2, server.requests.get())
-            android.util.Log.i("RecoveryProof", "PASS progressed stall positionMs=$position resumedSeconds=$resumedSeconds requests=${server.requests.get()} watchdog=1")
+            val offsets = server.offsets.toList()
+            // The rebuilt extractor may fetch byte zero to sniff the format before seeking
+            // to the resume position. That nonzero range is not another player rebuild.
+            assertTrue("initial load and bounded resume range expected: $offsets", offsets == listOf(0, 0) ||
+                (offsets.size in 2..3 && offsets.dropLast(1).all { it == 0 } && offsets.last() > 0))
+            val finalLog = sonareVideoLog().drop(baseline).joinToString("\n")
+            assertEquals("one watchdog rebuild throughout the observation: $finalLog", 1,
+                Regex("playback stall without error").findAll(finalLog).count())
+            org.junit.Assert.assertFalse("no HTTP error during recovery: $finalLog", finalLog.contains("playback error"))
+            android.util.Log.i("RecoveryProof", "PASS progressed stall positionMs=$position resumedSeconds=$resumedSeconds offsets=$offsets watchdog=1")
         } finally {
             server.stop()
         }
