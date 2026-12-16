@@ -990,28 +990,6 @@
   "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
  },
  {
-  "id": "wp-257324701-1058",
-  "pillar": "ADJEKTIV_NOMEN",
-  "topic": "partizipialattribut",
-  "type": "cloze_mc",
-  "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Mose bar-Kepha (* um 833 in Balad, Irak; † 903) war ein ____ Theologe der Syrisch-Orthodoxen Kirche des 9.",
-  "answer": "bedeutender",
-  "options": [
-   "grundlegender",
-   "bedeutender",
-   "prägender",
-   "fehlererkennender"
-  ],
-  "source": "de.wikipedia.org",
-  "source_title": "Moses Bar-Kepha",
-  "source_url": "https://de.wikipedia.org/w/index.php?oldid=257324701",
-  "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
- },
- {
   "id": "wp-268323782-1059",
   "pillar": "ADJEKTIV_NOMEN",
   "topic": "partizipialattribut",
@@ -1402,28 +1380,6 @@
   "source": "de.wikipedia.org",
   "source_title": "Caesar A. Rodney",
   "source_url": "https://de.wikipedia.org/w/index.php?oldid=260332921",
-  "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
- },
- {
-  "id": "wp-253056514-1081",
-  "pillar": "ADJEKTIV_NOMEN",
-  "topic": "partizipialattribut",
-  "type": "cloze_mc",
-  "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Um die ____ Prestigezwänge in der portugiesischen Hauptstadt für den wachsenden Eisenbahnverkehr zu erfüllen, ließ die königliche Eisenbahngesellschaft Companhia Real dos Caminhos de Ferro Portugueses zum 1.",
-  "answer": "entsprechende",
-  "options": [
-   "entsprechende",
-   "fliegende",
-   "eingehende",
-   "umgehende"
-  ],
-  "source": "de.wikipedia.org",
-  "source_title": "Bahnhof Lisboa Santa Apolónia",
-  "source_url": "https://de.wikipedia.org/w/index.php?oldid=253056514",
   "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
@@ -2898,28 +2854,6 @@
   "source": "de.wikipedia.org",
   "source_title": "Valentin Michailowitsch Falin",
   "source_url": "https://de.wikipedia.org/w/index.php?oldid=270490436",
-  "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
- },
- {
-  "id": "wp-266874827-1165",
-  "pillar": "ADJEKTIV_NOMEN",
-  "topic": "partizipialattribut",
-  "type": "cloze_mc",
-  "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Nach dem ____ Tod von Erzbischof George Andrew Beck fiel ihm die Aufgabe zu, die fertiggestellte Liverpool Metropolitan Cathedral zu weihen, den ersten römisch-katholischen Kathedralenbau in England im 20.",
-  "answer": "überraschenden",
-  "options": [
-   "lebenden",
-   "sterbenden",
-   "florierenden",
-   "überraschenden"
-  ],
-  "source": "de.wikipedia.org",
-  "source_title": "Augustine Harris",
-  "source_url": "https://de.wikipedia.org/w/index.php?oldid=266874827",
   "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
@@ -4642,28 +4576,6 @@
   "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
  },
  {
-  "id": "wp-272337315-1261",
-  "pillar": "ADJEKTIV_NOMEN",
-  "topic": "partizipialattribut",
-  "type": "cloze_mc",
-  "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Im Grundbuch des Herzogtums Mailand von 1558 und den ____ Aktualisierungen bis zum 17.",
-  "answer": "nachfolgenden",
-  "options": [
-   "stellvertretenden",
-   "nachfolgenden",
-   "aufkommenden",
-   "weitgehenden"
-  ],
-  "source": "de.wikipedia.org",
-  "source_title": "Olgiate Molgora",
-  "source_url": "https://de.wikipedia.org/w/index.php?oldid=272337315",
-  "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
- },
- {
   "id": "wp-267426178-1265",
   "pillar": "ADJEKTIV_NOMEN",
   "topic": "partizipialattribut",
@@ -5736,28 +5648,6 @@
   "source": "de.wikipedia.org",
   "source_title": "Astrolab B",
   "source_url": "https://de.wikipedia.org/w/index.php?oldid=269573903",
-  "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
- },
- {
-  "id": "wp-264440663-1323",
-  "pillar": "ADJEKTIV_NOMEN",
-  "topic": "partizipialattribut",
-  "type": "cloze_mc",
-  "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Des Weiteren tritt Heinrich in den ____ Jahren oft als Zeuge in Urkunden der bayerischen Herzöge auf, unter anderem am 24.",
-  "answer": "folgenden",
-  "options": [
-   "entstehenden",
-   "folgenden",
-   "bleibenden",
-   "fallenden"
-  ],
-  "source": "de.wikipedia.org",
-  "source_title": "Heinrich III. (Ortenburg)",
-  "source_url": "https://de.wikipedia.org/w/index.php?oldid=264440663",
   "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
@@ -6996,28 +6886,6 @@
   "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
  },
  {
-  "id": "wp-266109271-1385",
-  "pillar": "ADJEKTIV_NOMEN",
-  "topic": "partizipialattribut",
-  "type": "cloze_mc",
-  "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Das Betreiben der ____ Radio- und Fernsehsender wurde von der Aktiengesellschaft Teracom übernommen, die Mobiltelefonie und das Datennetz wurden am 1.",
-  "answer": "landesdeckenden",
-  "options": [
-   "dazugehörenden",
-   "landesdeckenden",
-   "rotierenden",
-   "bestehenden"
-  ],
-  "source": "de.wikipedia.org",
-  "source_title": "Televerket (Schweden)",
-  "source_url": "https://de.wikipedia.org/w/index.php?oldid=266109271",
-  "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
- },
- {
   "id": "wp-269141986-1386",
   "pillar": "ADJEKTIV_NOMEN",
   "topic": "partizipialattribut",
@@ -7474,28 +7342,6 @@
   "source": "de.wikipedia.org",
   "source_title": "Josias (Waldeck-Wildungen)",
   "source_url": "https://de.wikipedia.org/w/index.php?oldid=265778332",
-  "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
- },
- {
-  "id": "wp-271842975-1415",
-  "pillar": "ADJEKTIV_NOMEN",
-  "topic": "partizipialattribut",
-  "type": "cloze_mc",
-  "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Aufgelöst wurden die Einwohnerwehren erst nach einem ____ Erlass des preußischen Innenministers Carl Severing am 10.",
-  "answer": "entsprechenden",
-  "options": [
-   "verheerenden",
-   "florierenden",
-   "zunehmenden",
-   "entsprechenden"
-  ],
-  "source": "de.wikipedia.org",
-  "source_title": "Groß Midlum",
-  "source_url": "https://de.wikipedia.org/w/index.php?oldid=271842975",
   "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
@@ -8310,28 +8156,6 @@
   "source": "de.wikipedia.org",
   "source_title": "Mrkonjić Grad",
   "source_url": "https://de.wikipedia.org/w/index.php?oldid=272327525",
-  "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
- },
- {
-  "id": "wp-272087837-1463",
-  "pillar": "ADJEKTIV_NOMEN",
-  "topic": "partizipialattribut",
-  "type": "cloze_mc",
-  "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Im Zweiten Weltkrieg wurde das Gebäude im Zuge der alliierten Bombenangriffe auf Bonn bei dem ____ Luftschlag am 18.",
-  "answer": "verheerenden",
-  "options": [
-   "passenden",
-   "hervorragenden",
-   "verheerenden",
-   "dazugehörenden"
-  ],
-  "source": "de.wikipedia.org",
-  "source_title": "Paul Clemen",
-  "source_url": "https://de.wikipedia.org/w/index.php?oldid=272087837",
   "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",

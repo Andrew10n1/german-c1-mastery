@@ -3696,28 +3696,6 @@
   "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
  },
  {
-  "id": "wp-215413546-1968",
-  "pillar": "NOMEN_VERB",
-  "topic": "funktionsverbgefuege",
-  "type": "cloze_mc",
-  "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Der beigegebene Herren-Titel (her Berhtolt), dessen Authentizität nicht gesichert ist, könnte eine adlige Standeszugehörigkeit zum Ausdruck ____, während der Zusatz „von Herbolzheim“ wohl auf Bertholds Herkunfts- bzw.",
-  "answer": "bringen",
-  "options": [
-   "bringen",
-   "kommen",
-   "nehmen",
-   "geben"
-  ],
-  "source": "de.wikipedia.org",
-  "source_title": "Berthold von Herbolzheim",
-  "source_url": "https://de.wikipedia.org/w/index.php?oldid=215413546",
-  "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
- },
- {
   "id": "wp-270220097-1969",
   "pillar": "NOMEN_VERB",
   "topic": "funktionsverbgefuege",
