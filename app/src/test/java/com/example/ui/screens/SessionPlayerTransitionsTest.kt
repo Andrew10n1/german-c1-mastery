@@ -157,6 +157,22 @@ class SessionPlayerTransitionsTest {
         assertEquals(inherited, SessionPlayerTransitions.visibleBeatObjective(realPassage.copy(sourceLinkedAnchorId = "source-anchor")))
     }
 
+    @Test fun `bundled pragmatic checkpoint previews its question not the slide example`() {
+        val beat = coverBeat().copy(beatType = DailyBeatType.ADAPTIVE_PROBE_BURST)
+        val module = coverModule(microExampleDe = "Ein anderes Thema.")
+        val prompt = "Wie reagieren Sie auf eine Unterbrechung?"
+        val withCheckpoint = module.copy(slides = listOf(module.slides.first().copy(
+            checkpoint = com.example.domain.model.SlideCheckpoint(
+                prompt = prompt,
+                options = listOf("A", "B", "C"),
+                correctIndex = 0,
+                feedback = "Ein begründeter Hinweis.",
+                assessedSkill = com.example.domain.model.C1SkillDomain.PRAGMATICS
+            )
+        )))
+        assertEquals(prompt, SessionPlayerTransitions.coverHeroSentence(beat, withCheckpoint))
+    }
+
     private fun coverBeat(
         title: String = "Leseverstehen: Die Energiewende",
         objective: String? = "Heute schärfst du dein Leseverstehen.",

@@ -239,6 +239,32 @@ class AiTrainingInteractionTest {
     }
 
     @Test
+    fun singleTaskDebriefShowsTakeawayWithoutSkillOrCorrectionCards() {
+        val takeaway = "Eine bewertete Aufgabe: passende Gesprächsreaktion erkannt (100 %)."
+        val debrief = CoachDebrief(
+            sessionTitleDe = "Rhetorik",
+            durationMinutes = 14,
+            feedback = CoachFeedback(takeaway, null, "Keine dauerhafte Aussage.", "Musterbeispiel", null, ""),
+            plan = emptyList(),
+            assessedSkills = listOf(C1SkillDomain.PRAGMATICS),
+            skillScores = mapOf(C1SkillDomain.PRAGMATICS to 100),
+            nextSessionSummaryDe = "",
+            scoredTaskCount = 1
+        )
+        compose.setContent {
+            GermanC1Theme {
+                CoachDebriefScreen(debrief, onAccept = {}, onAdjust = {}, onDisagree = {}, onClose = {},
+                    resolvedNextLessonTitle = "Grammatik: Rhetorik")
+            }
+        }
+        compose.onNodeWithText("EINE BEWERTETE AUFGABE").assertExists()
+        compose.onNodeWithText(takeaway).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Musterbeispiel").assertDoesNotExist()
+        compose.onNodeWithText("FEHLER UND KORREKTUR").assertDoesNotExist()
+        compose.onNodeWithText("Als Nächstes: Grammatik: Rhetorik").assertExists()
+    }
+
+    @Test
     fun debrief_restoredAfterRestart_showsSavedAnswer_notTheQuestionAgain() {
         val debrief = CoachDebrief(
             sessionTitleDe = "Sprachgefühl · Sprechfokus",

@@ -134,7 +134,7 @@ fun SessionCover(
                     Text("Zurück", style = com.example.ui.ds.DaylightLabel, color = ivory.copy(alpha = 0.92f))
                 }
             }
-            // Violet atmosphere behind the headline: a restrained radial glow on a non-text layer, settling
+            // Task accent behind the headline: a restrained radial glow on a non-text layer, settling
             // in once (rememberSonareFill honours LocalSonareReveal; frozen renders show the end state).
             val glow = com.example.ui.ds.rememberSonareFill(1f, durationMs = 600)
             Column(
@@ -145,8 +145,8 @@ fun SessionCover(
                         drawRect(
                             Brush.radialGradient(
                                 listOf(
-                                    com.example.ui.ds.PaletteB.AccentViolet.copy(alpha = 0.34f * glow),
-                                    com.example.ui.ds.PaletteB.AccentViolet.copy(alpha = 0.10f * glow),
+                                    accent.glow.copy(alpha = 0.34f * glow),
+                                    accent.glow.copy(alpha = 0.10f * glow),
                                     Color.Transparent
                                 ),
                                 center = Offset(size.width * 0.28f, size.height * 0.5f),
@@ -161,7 +161,7 @@ fun SessionCover(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(
                         Modifier.width(28.dp).height(1.5.dp)
-                            .background(com.example.ui.ds.PaletteB.AccentVioletLight)
+                            .background(accent.glow)
                     )
                     Spacer(Modifier.width(10.dp))
                     Text(text = kicker, style = com.example.ui.ds.DaylightLabel, color = ivory.copy(alpha = 0.85f))
@@ -169,7 +169,7 @@ fun SessionCover(
                 Spacer(Modifier.height(16.dp))
                 Text(
                     text = heroSentence,
-                    style = com.example.ui.ds.daylightSerif(42.sp, lineHeightEm = 1.08f),
+                    style = com.example.ui.ds.daylightSerif(36.sp, lineHeightEm = 1.15f),
                     color = ivory,
                     modifier = Modifier.testTag("session_cover_hero")
                 )
@@ -196,7 +196,7 @@ fun SessionCover(
                 rail.forEachIndexed { i, title ->
                     val current = i == 0
                     Row(
-                        modifier = Modifier.fillMaxWidth().height(40.dp).testTag("session_cover_step_$i"),
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 40.dp).padding(vertical = 4.dp).testTag("session_cover_step_$i"),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
@@ -208,9 +208,7 @@ fun SessionCover(
                         Text(
                             text = title,
                             style = com.example.ui.ds.daylightSerif(17.sp, lineHeightEm = 1.2f),
-                            color = if (current) ivory else ivory.copy(alpha = 0.78f),
-                            maxLines = 1,
-                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+                            color = if (current) ivory else ivory.copy(alpha = 0.78f)
                         )
                     }
                 }

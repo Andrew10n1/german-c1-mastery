@@ -81,7 +81,14 @@ object SessionPlayerTransitions {
         // Tagesschau objective. The module sentence now only fronts beats without their own text.
         beat.readingPassage?.text?.let { firstSentenceOf(it) }?.let { return it }
         beat.authenticListeningMission?.listeningMissionDe?.takeIf { it.isNotBlank() }?.let { return it }
-        module?.slides?.firstOrNull()?.microExampleDe?.takeIf { it.isNotBlank() }?.let { return it }
+        val firstSlide = module?.slides?.firstOrNull()
+        if (SessionStepTitles.usesGrammarDeckLabel(beat)) {
+            // For the actual pragmatic choice, preview the authored task, not an unrelated slide example.
+            firstSlide?.checkpoint
+                ?.takeIf { it.assessedSkill == com.example.domain.model.C1SkillDomain.PRAGMATICS }
+                ?.prompt?.takeIf { it.isNotBlank() }?.let { return it }
+        }
+        firstSlide?.microExampleDe?.takeIf { it.isNotBlank() }?.let { return it }
         module?.germanSubtitle?.takeIf { it.isNotBlank() }?.let { return it }
         beat.title.takeIf { it.isNotBlank() }?.let { return SessionStepTitles.display(beat.beatType, it) }
         return visibleBeatObjective(beat) ?: ""
