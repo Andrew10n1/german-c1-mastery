@@ -83,7 +83,8 @@ fun UebenHubScreen(
     quizPool: List<com.example.domain.model.C1QuizItem> = emptyList(),
     onQuizAnswer: (com.example.domain.model.C1QuizItem, Int) -> Unit,
     onCheckpointAnswer: (com.example.domain.model.C1Pillar, Int, Boolean) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onTaggedCheckpointAnswer: ((com.example.domain.model.C1Pillar, Int, Boolean, com.example.domain.model.C1SkillDomain) -> Unit)? = null
 ) {
     val palette = LocalVibePalette.current
     var checkModule by remember { mutableStateOf<com.example.domain.model.VisualLessonModule?>(null) }
@@ -245,6 +246,7 @@ fun UebenHubScreen(
                 check = check,
                 onQuizAnswer = onQuizAnswer,
                 onCheckpointAnswer = onCheckpointAnswer,
+                onTaggedCheckpointAnswer = onTaggedCheckpointAnswer,
                 onFinished = { checkModule = null }
             )
             com.example.ui.ds.ImmersiveButton(text = "Check beenden", onClick = { checkModule = null }, primary = false, tag = "uben_check_end")

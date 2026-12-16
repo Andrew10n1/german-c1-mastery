@@ -184,7 +184,7 @@ fun VisualSessionBeat(
     onPilotPuzzleSolved: (String) -> Unit = {},
     onPilotRecallFirstChoice: (String, String, String, String, String, String, Boolean) -> Unit = { _, _, _, _, _, _, _ -> },
     onPilotContextFirstChoice: (String, String, String, String, String, String, String, Boolean) -> Unit = { _, _, _, _, _, _, _, _ -> },
-    onSlideCheckpoint: (C1Pillar, Int, Boolean) -> Unit = { _, _, _ -> },
+    onSlideCheckpoint: (C1Pillar, Int, Boolean, com.example.domain.model.C1SkillDomain) -> Unit = { _, _, _, _ -> },
     onRecordMediaMission: (String, Boolean) -> Unit,
     onSubmitQuizProbe: (com.example.domain.model.C1QuizItem, Int, Long, Boolean) -> Unit,
     onEvaluateSituationReply: (String, String, String, String, C1Pillar) -> Unit,
@@ -573,7 +573,7 @@ internal fun renderVisualLessonBeat(
     onPilotPuzzleSolved: (String) -> Unit = {},
     onPilotRecallFirstChoice: (String, String, String, String, String, String, Boolean) -> Unit = { _, _, _, _, _, _, _ -> },
     onPilotContextFirstChoice: (String, String, String, String, String, String, String, Boolean) -> Unit = { _, _, _, _, _, _, _, _ -> },
-    onSlideCheckpoint: (C1Pillar, Int, Boolean) -> Unit = { _, _, _ -> },
+    onSlideCheckpoint: (C1Pillar, Int, Boolean, com.example.domain.model.C1SkillDomain) -> Unit = { _, _, _, _ -> },
     onOpenLessonArticle: (String) -> Unit = {},
     onRateSrsCard: (C1VocabCard, Int) -> Unit = { _, _ -> },
     onComplete: () -> Unit
@@ -1342,7 +1342,11 @@ internal fun renderVisualLessonBeat(
             finishText = "Lektion abschließen",
             onCheckpoint = { slideId, correct ->
                 val slideIndex = lessonModule.slides.indexOfFirst { it.id == slideId }
-                if (slideIndex >= 0) onSlideCheckpoint(lessonModule.pillar, slideIndex, correct)
+                if (slideIndex >= 0) {
+                    val skill = lessonModule.slides[slideIndex].checkpoint?.assessedSkill
+                        ?: com.example.domain.model.C1SkillDomain.GRAMMAR
+                    onSlideCheckpoint(lessonModule.pillar, slideIndex, correct, skill)
+                }
             },
             // Grammar wiring (29 Nov 2026): the deck host slot is fed the
             // beat's declared support plus the selector's visualisation

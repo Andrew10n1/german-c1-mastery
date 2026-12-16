@@ -294,7 +294,8 @@ data class SlideCheckpoint(
     val prompt: String,
     val options: List<String>,
     val correctIndex: Int,
-    val feedback: String
+    val feedback: String,
+    val assessedSkill: C1SkillDomain = C1SkillDomain.GRAMMAR
 )
 
 data class VisualSlide(

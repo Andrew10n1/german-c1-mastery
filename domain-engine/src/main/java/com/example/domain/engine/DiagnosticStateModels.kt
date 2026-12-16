@@ -457,6 +457,8 @@ data class MasterControlState(
     // Current, playable candidates only; never hold a stale copy of generated content.
     val availableSessionBeats: List<DailySessionBeat> = emptyList(),
     val manualSessionQueueActive: Boolean = false,
+    /** The actual UI queue’s rotation, so a debrief never displays a stale queue as next. */
+    val dailyStintOffset: Int = 0,
     /** Saved vocabulary words, for inline Antique Gold glow in transcripts and readers. (29 Nov 2026: was "lime" — corrected; the words render via TappableGermanText's primaryAccent highlight, Antique Gold #D2A452. Comment only.) */
     val savedVocabularyWords: List<String> = emptyList()
 )

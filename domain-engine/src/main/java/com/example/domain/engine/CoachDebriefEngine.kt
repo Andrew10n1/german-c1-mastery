@@ -75,7 +75,8 @@ object CoachDebriefEngine {
                 ),
                 assessedSkills = emptyList(),
                 skillScores = emptyMap(),
-                nextSessionSummaryDe = "Die nächste Session wird auf neue Evidenz aufbauen."
+                nextSessionSummaryDe = "Die nächste Session wird auf neue Evidenz aufbauen.",
+                scoredTaskCount = 0
             )
         }
 
@@ -110,7 +111,9 @@ object CoachDebriefEngine {
 
         // A single task can describe today's performance, but it must not be
         // promoted to a persistent skill weakness or mastery decision.
-        val strength = "Heute stärkste beobachtete Leistung: ${best.skill.labelDe}: ${best.noteDe.ifBlank { "solide Leistung" }} (${best.scorePercent}%)."
+        val strength = if (valid.size == 1) {
+            "Eine bewertete Aufgabe: ${best.noteDe.ifBlank { best.skill.labelDe }} (${best.scorePercent} %)."
+        } else "Heute stärkste beobachtete Leistung: ${best.skill.labelDe}: ${best.noteDe.ifBlank { "solide Leistung" }} (${best.scorePercent}%)."
         val weakness = worst?.let {
             "${it.skill.labelDe}: ${it.noteDe.ifBlank { "hier gibt es Luft nach oben" }} (${it.scorePercent}%, mehrfach belegt)."
         }
@@ -221,7 +224,8 @@ object CoachDebriefEngine {
             skillScores = observationsBySkill.mapValues { (_, items) ->
                 items.mapNotNull { it.scorePercent }.average().toInt()
             },
-            nextSessionSummaryDe = next
+            nextSessionSummaryDe = next,
+            scoredTaskCount = valid.size
         )
     }
 

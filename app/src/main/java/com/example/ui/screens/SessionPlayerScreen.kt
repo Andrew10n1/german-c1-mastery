@@ -106,8 +106,8 @@ fun SessionPlayerScreen(
     onPilotPuzzleSolved: (String) -> Unit = {},
     onPilotRecallFirstChoice: (String, String, String, String, String, String, Boolean) -> Unit = { _, _, _, _, _, _, _ -> },
     onPilotContextFirstChoice: (String, String, String, String, String, String, String, Boolean) -> Unit = { _, _, _, _, _, _, _, _ -> },
-    onSlideCheckpoint: (C1Pillar, Int, Boolean) -> Unit = { _, _, _ -> },
-    onDailyGrammarCheckpoint: ((List<DailySessionBeat>, DailySessionBeat, C1Pillar, Int, Boolean, Long) -> Unit)? = null,
+    onSlideCheckpoint: (C1Pillar, Int, Boolean, com.example.domain.model.C1SkillDomain) -> Unit = { _, _, _, _ -> },
+    onDailyGrammarCheckpoint: ((List<DailySessionBeat>, DailySessionBeat, C1Pillar, Int, Boolean, Long, com.example.domain.model.C1SkillDomain) -> Unit)? = null,
     restoredAssessmentWindowStartMs: Long = 0L,
     onEvaluateSpontaneous: (PersonalizedExercise, String) -> Unit,
     onResetSpontaneousEval: () -> Unit,
@@ -648,10 +648,10 @@ fun SessionPlayerScreen(
                                             onPilotPuzzleSolved = onPilotPuzzleSolved,
                                             onPilotRecallFirstChoice = onPilotRecallFirstChoice,
                                             onPilotContextFirstChoice = onPilotContextFirstChoice,
-                                            onSlideCheckpoint = { pillar, slide, correct ->
+                                            onSlideCheckpoint = { pillar, slide, correct, skill ->
                                                 if (onDailyGrammarCheckpoint != null && SessionStepTitles.usesGrammarDeckLabel(beatForRender)) {
-                                                    onDailyGrammarCheckpoint(queue, beatForRender, pillar, slide, correct, assessmentWindowStartMs)
-                                                } else onSlideCheckpoint(pillar, slide, correct)
+                                                    onDailyGrammarCheckpoint(queue, beatForRender, pillar, slide, correct, assessmentWindowStartMs, skill)
+                                                } else onSlideCheckpoint(pillar, slide, correct, skill)
                                             },
                                             adaptiveProductionEvalState = adaptiveProductionEvalState,
                                             writingEvalState = writingEvalState,

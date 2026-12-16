@@ -259,7 +259,8 @@ class LearningLoopEvaluatePersistDebriefTest {
         controller.ensureInitialized()
         val originalAssessmentStart = System.currentTimeMillis() - 120L * 60_000L
         controller.recordVisualSlideProgress(
-            com.example.domain.model.C1Pillar.RHETORIK, 0, true, checkpointScope = "daily_restarted"
+            com.example.domain.model.C1Pillar.RHETORIK, 0, true, checkpointScope = "daily_restarted",
+            assessedSkill = com.example.domain.model.C1SkillDomain.PRAGMATICS
         )
         Thread.sleep(10)
         val reopenedAt = System.currentTimeMillis()
@@ -269,7 +270,11 @@ class LearningLoopEvaluatePersistDebriefTest {
         )
         assertEquals(1, summary.scoredAssessmentCount)
         assertEquals(100, summary.averageScorePercent)
-        assertEquals("session-$originalAssessmentStart", checkNotNull(summary.coachDebrief).sessionId)
+        val debrief = checkNotNull(summary.coachDebrief)
+        assertEquals("session-$originalAssessmentStart", debrief.sessionId)
+        assertEquals(1, debrief.scoredTaskCount)
+        assertEquals(listOf(com.example.domain.model.C1SkillDomain.PRAGMATICS), debrief.assessedSkills)
+        assertTrue(debrief.feedback.strength.startsWith("Eine bewertete Aufgabe:"))
         assertEquals(0, summary.elapsedDurationMinutes)
     }
 

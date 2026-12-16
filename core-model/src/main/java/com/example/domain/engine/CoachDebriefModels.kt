@@ -35,5 +35,6 @@ data class CoachDebrief(
     /** Lane B (2 Dec 2026, Instinct): wall-clock minutes the session really took; null for older records. [durationMinutes] stays the planned length. */
     val elapsedDurationMinutes: Int? = null,
     /** Lane B (2 Dec 2026, Instinct): the planned length the session was started with; null for older records. */
-    val plannedDurationMinutes: Int? = null
+    val plannedDurationMinutes: Int? = null,
+    val scoredTaskCount: Int? = null
 )

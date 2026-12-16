@@ -86,7 +86,9 @@ fun CoachDebriefScreen(
     savedResponse: CoachFeedbackRequest? = null,
     modifier: Modifier = Modifier,
     stepsDone: Int? = null,
-    stepsTotal: Int? = null
+    stepsTotal: Int? = null,
+    resolvedNextLessonTitle: String? = null,
+    currentNextLessonPending: Boolean = false
 ) {
     val palette = daylightNightPalette(LocalVibePalette.current)
     var current by remember { mutableStateOf(debrief) }
@@ -137,7 +139,7 @@ fun CoachDebriefScreen(
                 ScoreRing(
                     fraction = best.value.coerceIn(0, 100) / 100f,
                     centerText = "${best.value} %",
-                    caption = "Bestwert"
+                    caption = if (current.scoredTaskCount == 1) "Eine bewertete Aufgabe" else "Bewertete Antworten"
                 )
             }
             Row(
@@ -197,7 +199,7 @@ fun CoachDebriefScreen(
         }
 
         // Skill coverage as flat bars - one per skill, no header.
-        if (current.skillScores.isNotEmpty()) {
+        if ((current.scoredTaskCount ?: 0) > 1 && current.skillScores.isNotEmpty()) {
             val entries = current.skillScores.entries.sortedByDescending { it.value }
             val top = entries.maxOf { it.value }
             Row(
@@ -238,7 +240,19 @@ fun CoachDebriefScreen(
 
         // The plan: summary line, then a drawn timeline of the next steps.
         DaylightSectionHeader(title = "NÄCHSTE SESSION")
-        Text(current.nextSessionSummaryDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+        val chosenNext = when {
+            resolvedNextLessonTitle != null -> "Als Nächstes: $resolvedNextLessonTitle"
+            currentNextLessonPending -> "Dein nächster Schritt wird vorbereitet."
+            else -> null
+        }
+        if (chosenNext != null) {
+            Text(chosenNext, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+        }
+        val advice = current.nextSessionSummaryDe.removePrefix("Als Nächstes: ").takeIf { it.isNotBlank() }
+        // The controller's earlier preview is advice, not a second next-step promise.
+        if (chosenNext == null && advice != null) {
+            Text("Coach-Vorschlag: $advice", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+        }
         if (linkedResponse != null && !adjustmentSummaryDe.isNullOrBlank() && !linkedResponse.isPlainAccept()) {
             Text(
                 adjustmentSummaryDe,
@@ -247,7 +261,10 @@ fun CoachDebriefScreen(
                 modifier = Modifier.padding(top = DsSpace.xs)
             )
         }
-        PlanTimeline(plan = current.plan.take(3))
+        if (current.plan.isNotEmpty()) {
+            DaylightSectionHeader(title = "COACH-VORSCHLÄGE")
+            PlanTimeline(plan = current.plan.take(3))
+        }
 
         // Learner can respond (§7.19). Andrew's call (3 Dec 2026): no section
         // header - the actions speak for themselves.

@@ -34,7 +34,8 @@ fun ModuleCheckCard(
     onQuizAnswer: (C1QuizItem, Int) -> Unit,
     onCheckpointAnswer: (C1Pillar, Int, Boolean) -> Unit,
     onFinished: (Int?) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onTaggedCheckpointAnswer: ((C1Pillar, Int, Boolean, com.example.domain.model.C1SkillDomain) -> Unit)? = null
 ) {
     val palette = LocalVibePalette.current
     var index by remember(check.moduleId) { mutableStateOf(0) }
@@ -84,7 +85,12 @@ fun ModuleCheckCard(
                             when (choice.source) {
                                 ModuleCheckEngine.Source.QUIZ_PROBE -> choice.quizItem?.let { onQuizAnswer(it, picked) }
                                 ModuleCheckEngine.Source.SLIDE_CHECKPOINT -> {
-                                    choice.slideIndex?.let { onCheckpointAnswer(choice.pillar, it, correct) }
+                                    choice.slideIndex?.let { index ->
+                                        val skill = choice.checkpoint?.assessedSkill
+                                        if (skill != null && onTaggedCheckpointAnswer != null) {
+                                            onTaggedCheckpointAnswer(choice.pillar, index, correct, skill)
+                                        } else onCheckpointAnswer(choice.pillar, index, correct)
+                                    }
                                 }
                             }
                         }

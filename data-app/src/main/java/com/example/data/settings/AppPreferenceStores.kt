@@ -126,6 +126,7 @@ object ContentPrefs {
     val LAST_COACH_DEBRIEF = stringPreferencesKey("coach_last_debrief_v1")
     /** "yyyy-MM-dd:n": plan-block (stint) offset of that day, so a process death resumes at the right block. */
     val STINT_OFFSET_V1 = stringPreferencesKey("stint_offset_v1")
+    val LAST_ADVANCED_DEBRIEF = stringPreferencesKey("last_advanced_debrief_v1")
     /** Encoded history of in-app reports for AI-generated content (Play requirement), newest last. */
     val AI_CONTENT_REPORTS = stringPreferencesKey("ai_content_reports_v1")
 }

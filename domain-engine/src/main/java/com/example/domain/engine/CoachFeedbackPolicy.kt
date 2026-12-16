@@ -186,7 +186,8 @@ object CoachDebriefCodec {
         d.plannedDurationMinutes?.toString().orEmpty(),
         // Lane B (2 Dec 2026, Instinct): per-skill scores used to be dropped on save,
         // so a reloaded debrief lost its evidence.
-        d.skillScores.entries.joinToString(LIST_SEP) { "${it.key.id}:${it.value}" }
+        d.skillScores.entries.joinToString(LIST_SEP) { "${it.key.id}:${it.value}" },
+        d.scoredTaskCount?.toString().orEmpty()
     ).joinToString(FIELD_SEP)
 
     fun decode(raw: String?): CoachDebrief? {
@@ -217,6 +218,7 @@ object CoachDebriefCodec {
             sessionId = f.getOrNull(11).orEmpty(),
             elapsedDurationMinutes = f.getOrNull(12)?.toIntOrNull(),
             plannedDurationMinutes = f.getOrNull(13)?.toIntOrNull(),
+            scoredTaskCount = f.getOrNull(15)?.toIntOrNull(),
             skillScores = f.getOrNull(14).orEmpty().split(LIST_SEP).mapNotNull { entry ->
                 val parts = entry.split(":")
                 val skill = C1SkillDomain.fromId(parts.getOrNull(0)) ?: return@mapNotNull null

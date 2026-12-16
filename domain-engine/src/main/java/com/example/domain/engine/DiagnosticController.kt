@@ -1787,17 +1787,18 @@ class DiagnosticController(
         pillar: C1Pillar,
         slideIndex: Int,
         checkpointCorrect: Boolean?,
-        checkpointScope: String? = null
+        checkpointScope: String? = null,
+        assessedSkill: C1SkillDomain = C1SkillDomain.GRAMMAR
     ) {
         if (checkpointScope == null || checkpointCorrect == null) {
-            recordVisualSlideProgressImpl(pillar, slideIndex, checkpointCorrect, null)
+            recordVisualSlideProgressImpl(pillar, slideIndex, checkpointCorrect, null, assessedSkill)
             return
         }
         dailyGrammarCheckpointMutex.withLock {
             ensureInitialized()
             val firstChoiceId = "visual_checkpoint_${pillar.id}_${slideIndex}_$checkpointScope"
             if (!dao.hasLearningObservation(firstChoiceId)) {
-                recordVisualSlideProgressImpl(pillar, slideIndex, checkpointCorrect, firstChoiceId)
+                recordVisualSlideProgressImpl(pillar, slideIndex, checkpointCorrect, firstChoiceId, assessedSkill)
             }
         }
     }
@@ -1806,7 +1807,8 @@ class DiagnosticController(
         pillar: C1Pillar,
         slideIndex: Int,
         checkpointCorrect: Boolean?,
-        firstChoiceId: String?
+        firstChoiceId: String?,
+        assessedSkill: C1SkillDomain
     ) {
         ensureInitialized()
         val now = System.currentTimeMillis()
@@ -1816,7 +1818,7 @@ class DiagnosticController(
                 observationId = firstChoiceId ?: "visual_checkpoint_${pillar.id}_${slideIndex}_$now",
                 taskType = "VISUAL_CHECKPOINT",
                 itemVersion = "${pillar.id}_slide_$slideIndex",
-                pillar = pillar,
+                pillar = pillar.takeIf { assessedSkill == C1SkillDomain.GRAMMAR },
                 scorePercent = if (correct) 100 else 0,
                 dimensionsJson = JSONObject(mapOf("checkpointCorrect" to correct)).toString(),
                 rawEvidenceJson = JSONObject(
@@ -1825,7 +1827,7 @@ class DiagnosticController(
                 evaluatorVersion = "visual-checkpoint-v1",
                 confidence = 0.55f,
                 isValid = true,
-                skillDomain = C1SkillDomain.GRAMMAR
+                skillDomain = assessedSkill
             )
         }
         val afterAssessment = dao.getAllPillarMasteryOnce().firstOrNull { it.pillarId == pillar.id } ?: existing
@@ -2951,7 +2953,10 @@ class DiagnosticController(
                     skill = skill,
                     scorePercent = obs.scorePercent,
                     recurring = recurring,
-                    noteDe = obs.taskType.replace('_', ' ').lowercase()
+                    noteDe = if (obs.taskType == "VISUAL_CHECKPOINT" && skill == C1SkillDomain.PRAGMATICS) {
+                        "passende Gesprächsreaktion erkannt"
+                    } else if (obs.taskType == "VISUAL_CHECKPOINT") "Antwort im Lerncheck"
+                    else obs.taskType.replace('_', ' ').lowercase()
                 )
             }
         // Keep separate observations: CoachDebriefEngine aggregates per skill only after

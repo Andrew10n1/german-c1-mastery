@@ -1060,7 +1060,8 @@ class MainViewModel internal constructor(
             personalisationProfile = profile
         ).let { state ->
             val withSavedGlow = state.copy(
-                savedVocabularyWords = sources.savedWords.map { it.word }.filter { it.isNotBlank() }.distinct()
+                savedVocabularyWords = sources.savedWords.map { it.word }.filter { it.isNotBlank() }.distinct(),
+                dailyStintOffset = sources.stintOffset
             )
             // A recorded answer can reorder the optimizer's candidates and even replace a
             // beat with the same id. Leave the chosen exercise and feedback intact until the stint advances.
@@ -2703,9 +2704,14 @@ class MainViewModel internal constructor(
         }
     }
 
-    fun recordSlideSeen(pillar: C1Pillar, slideIndex: Int, checkpointCorrect: Boolean?) {
+    fun recordSlideSeen(
+        pillar: C1Pillar,
+        slideIndex: Int,
+        checkpointCorrect: Boolean?,
+        skill: C1SkillDomain = C1SkillDomain.GRAMMAR
+    ) {
         launchGuarded {
-            diagnosticController.recordVisualSlideProgress(pillar, slideIndex, checkpointCorrect)
+            diagnosticController.recordVisualSlideProgress(pillar, slideIndex, checkpointCorrect, assessedSkill = skill)
         }
     }
 
@@ -2715,7 +2721,8 @@ class MainViewModel internal constructor(
         pillar: C1Pillar,
         slideIndex: Int,
         correct: Boolean,
-        startedAtMs: Long
+        startedAtMs: Long,
+        skill: C1SkillDomain
     ) {
         val day = stintDayKey()
         val offset = stintOffsetFlow.value
@@ -2731,7 +2738,7 @@ class MainViewModel internal constructor(
         }
         val scope = "daily_${day}_${offset}_${beat.id}"
         launchGuarded {
-            diagnosticController.recordVisualSlideProgress(pillar, slideIndex, correct, checkpointScope = scope)
+            diagnosticController.recordVisualSlideProgress(pillar, slideIndex, correct, checkpointScope = scope, assessedSkill = skill)
         }
     }
 
@@ -3356,6 +3363,41 @@ class MainViewModel internal constructor(
         resetSpontaneousEval()
         resetSituationEval()
         _postSessionAdaptation.value = null
+    }
+
+    /** Persist the next actual rotation before opening its in-flow debrief, without clearing the result. */
+    internal fun prepareNextStintForDebrief(onReady: (Int?) -> Unit) {
+        val sessionId = _postSessionAdaptation.value?.coachDebrief?.sessionId
+        if (sessionId.isNullOrBlank()) {
+            onReady(null)
+            return
+        }
+        launchGuarded {
+            val day = stintDayKey()
+            val receipt = "$day:$sessionId"
+            val prefs = try {
+                contentDataStore.edit {
+                    if (it[ContentPrefs.LAST_ADVANCED_DEBRIEF] != receipt) {
+                        it[ContentPrefs.STINT_OFFSET_V1] = "$day:${stintOffsetFlow.value + 1}"
+                        it[ContentPrefs.LAST_ADVANCED_DEBRIEF] = receipt
+                    }
+                }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                reportFailure("prepareNextStintForDebrief", "Der nächste Schritt konnte noch nicht gespeichert werden.", error)
+                onReady(null)
+                return@launchGuarded
+            }
+            val offset = prefs[ContentPrefs.STINT_OFFSET_V1]
+                ?.takeIf { it.startsWith("$day:") }?.substringAfter(':')?.toIntOrNull()
+            if (offset != null) {
+                sessionQueueOrder.value = null
+                grammarStintPin.value = null
+                stintOffsetFlow.value = offset
+            }
+            onReady(offset)
+        }
     }
 
     fun advanceStintCycle() {

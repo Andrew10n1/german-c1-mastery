@@ -297,7 +297,8 @@ object C1VisualModulesData {
                             "Okay, dann vergesse ich meinen Punkt."
                         ),
                         correctIndex = 0,
-                        feedback = "Wertschätzen + Rederecht sichern + Rückbezug ankündigen = souveränes C1."
+                        feedback = "Wertschätzen + Rederecht sichern + Rückbezug ankündigen = souveränes C1.",
+                        assessedSkill = com.example.domain.model.C1SkillDomain.PRAGMATICS
                     )
                 ),
                 VisualSlide(

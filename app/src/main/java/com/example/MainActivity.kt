@@ -823,7 +823,8 @@ fun GermanC1AppRoot(
                             modules = remember { com.example.data.curriculum.C1CurriculumRepository.getInstance(appContext).getAllModules() },
                             quizPool = remember { com.example.data.curriculum.C1CurriculumRepository.getInstance(appContext).getAllQuizItems() },
                             onQuizAnswer = { item, index -> viewModel.submitEmbeddedQuizProbe(item, index, 1_500L) },
-                            onCheckpointAnswer = { pillar, slideIndex, correct -> viewModel.recordSlideSeen(pillar, slideIndex, correct) }
+                            onCheckpointAnswer = { pillar, slideIndex, correct -> viewModel.recordSlideSeen(pillar, slideIndex, correct) },
+                            onTaggedCheckpointAnswer = { pillar, slideIndex, correct, skill -> viewModel.recordSlideSeen(pillar, slideIndex, correct, skill) }
                         )
                     }
 
@@ -1674,7 +1675,14 @@ fun GermanC1AppRoot(
                             onSaveTappedWord = viewModel::saveTappedWord,
                             onDismissWordSheet = viewModel::dismissWordLookup,
                             postSessionAdaptation = postSessionAdaptation,
-                            onOpenCoachDebrief = { navController.navigate(ROUTE_DEBRIEF) { launchSingleTop = true } },
+                            onOpenCoachDebrief = {
+                                viewModel.prepareNextStintForDebrief { offset ->
+                                    if (navController.currentDestination?.route == ROUTE_SESSION) {
+                                        navController.navigate(ROUTE_DEBRIEF) { launchSingleTop = true }
+                                        if (offset != null) navController.currentBackStackEntry?.savedStateHandle?.set("debrief_next_offset", offset)
+                                    }
+                                }
+                            },
                             onBeatCompleted = { exId, beat ->
                                 viewModel.recordPersonalizedBeat(exId, beat)
                             },
@@ -1707,8 +1715,8 @@ fun GermanC1AppRoot(
                             onPilotContextFirstChoice = { unitId, trackId, pillarId, chosen, correct, scene, hint, isCorrect ->
                                 viewModel.recordPilotContextFirstChoice(unitId, trackId, pillarId, chosen, correct, scene, hint, isCorrect)
                             },
-                            onSlideCheckpoint = { pillar, slideIndex, correct ->
-                                viewModel.recordSlideSeen(pillar, slideIndex, correct)
+                            onSlideCheckpoint = { pillar, slideIndex, correct, skill ->
+                                viewModel.recordSlideSeen(pillar, slideIndex, correct, skill)
                             },
                             onDailyGrammarCheckpoint = viewModel::recordDailyGrammarCheckpoint,
                             restoredAssessmentWindowStartMs = restore.startedAtMs,
@@ -1803,14 +1811,22 @@ fun GermanC1AppRoot(
                         }
                     }
 
-                    composable(ROUTE_DEBRIEF) {
+                    composable(ROUTE_DEBRIEF) { backStack ->
                         val sessionRoute = navController.previousBackStackEntry?.destination?.route
+                        val expectedNextOffset by backStack.savedStateHandle.getStateFlow<Int?>("debrief_next_offset", null).collectAsStateWithLifecycle()
+                        val length by viewModel.sessionLength.collectAsStateWithLifecycle()
+                        val progress by viewModel.sessionProgress.collectAsStateWithLifecycle()
+                        val nextTitle = if (sessionRoute == ROUTE_SESSION && state.dailyStintOffset == expectedNextOffset) {
+                            val resolved = viewModel.sessionRestorePlan(state.dailySessionQueue, length, progress)
+                            com.example.ui.screens.heutePath(state.dailySessionQueue, resolved.completedBeatIds, resolved.skippedBeatIds)
+                                ?.nextBeat?.let(com.example.ui.screens.SessionStepTitles::dailyCover)
+                        } else null
                         val closeDebrief: () -> Unit = {
                             if (sessionRoute == ROUTE_SESSION) {
                                 // A completed in-flow session returns to its caller, not to
                                 // a second completion screen. Debriefs opened from Coach
                                 // or elsewhere still return one destination.
-                                viewModel.advanceStintCycle()
+                                if (expectedNextOffset == null) viewModel.advanceStintCycle() else viewModel.prepareNewSession()
                                 if (!navController.popBackStack(ROUTE_SESSION, inclusive = true)) popOrGoHome()
                             } else popOrGoHome()
                         }
@@ -1828,7 +1844,9 @@ fun GermanC1AppRoot(
                                 onClose = closeDebrief,
                                 adjustmentSummaryDe = adaptation?.coachAdjustmentSummaryDe,
                                 savedResponse = savedResponse,
-                                stepsDone = adaptation?.completedSectorsCount
+                                stepsDone = adaptation?.completedSectorsCount,
+                                resolvedNextLessonTitle = nextTitle,
+                                currentNextLessonPending = sessionRoute == ROUTE_SESSION && expectedNextOffset != null && state.dailyStintOffset != expectedNextOffset
                             )
                         } else {
                             // No debrief evidence yet: return home honestly.
