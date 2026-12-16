@@ -165,7 +165,7 @@ def daily_db(stem):
                 progress=[list(row) for row in db.execute('SELECT minutesToday, totalXp FROM controller_config')],
                 scored=db.execute('SELECT COUNT(*) FROM learning_observations WHERE isValid=1 AND scorePercent IS NOT NULL').fetchone()[0],
                 observations=db.execute('SELECT COUNT(*) FROM learning_observations WHERE isValid=1').fetchone()[0],
-                scored_items=[list(row) for row in db.execute('SELECT observationId,taskType,itemVersion,scorePercent FROM learning_observations WHERE isValid=1 AND scorePercent IS NOT NULL ORDER BY observationId')],
+                scored_items=[list(row) for row in db.execute('SELECT observationId,taskType,itemVersion,scorePercent,skillId FROM learning_observations WHERE isValid=1 AND scorePercent IS NOT NULL ORDER BY observationId')],
             )
     (OUT / f'{stem}.json').write_text(json.dumps(result, indent=2))
     return result
@@ -278,7 +278,7 @@ def main():
     assert step(ns)[0] == 1
     ns = scored_grammar(ns, 'first')
     first = daily_db('03-first-accepted-grammar')
-    assert sum(item[1] == 'VISUAL_CHECKPOINT' and item[3] == 100 for item in first['scored_items'] if item not in before['scored_items']) == 1, first
+    assert sum(item[1] == 'VISUAL_CHECKPOINT' and item[3] == 100 and item[4] == 'PRAGMATICS' for item in first['scored_items'] if item not in before['scored_items']) == 1, first
     adb('shell', 'input', 'keyevent', 4)
     ns = wait('03-reopen-confirm', lambda n: matching(n, ('Verlassen',)))
     tap(matching(ns, ('Verlassen',)))
@@ -297,7 +297,7 @@ def main():
         ns = wait('03-after-grammar-advance', lambda nodes: step(nodes) is not None and step(nodes)[0] == 2)
     assert step(ns)[0] == 2 and step(ns)[1] > 2, f'No room to prove a partial skipped-step resume: {step(ns)}'
     practice = daily_db('03-scored-practice')
-    assert any(item[1] == 'VISUAL_CHECKPOINT' and item[3] == 100 for item in practice['scored_items'] if item not in before['scored_items']), practice
+    assert any(item[1] == 'VISUAL_CHECKPOINT' and item[3] == 100 and item[4] == 'PRAGMATICS' for item in practice['scored_items'] if item not in before['scored_items']), practice
     ns = deliberate_skip(ns, '03-deliberate-skip')
     expected = step(ns)
     after_skip = daily_db('03-after-skip')
@@ -334,8 +334,10 @@ def main():
         ns = snapshot(f'04-remaining-{i}-result')
     ns = wait('04-debrief', lambda nodes: matching(nodes, DEBRIEF))
     debrief_visible = labels(ns)
-    debrief_recognized_score = any('Bestwert' in x for x in debrief_visible) and any('100 %' in x for x in debrief_visible)
+    debrief_recognized_score = any('eine bewertete aufgabe' in x.casefold() for x in debrief_visible) and any('100 %' in x for x in debrief_visible) and not any('bestwert' in x.casefold() for x in debrief_visible)
     dismiss_debrief(ns)
+    debrief_focus = debrief_visible + [text for p in sorted(OUT.glob('04-debrief-next-focus-*.xml')) for text in labels(list(ET.parse(p).iter('node')))]
+    next_recommendations = [x.partition('Als Nächstes: ')[2] for x in debrief_focus if x.startswith('Als Nächstes: ')]
     ns = record_home_path(wait('05-heute-after-finish', home), '05')
     next_plan = home_signature('05')
     after = daily_db('05-progress-after')
@@ -355,6 +357,8 @@ def main():
         scored_practice_recorded=after['scored'] > before['scored'],
         debrief_recognized_score_after_partial_restart=debrief_recognized_score,
         debrief_top_labels=debrief_visible,
+        actual_next_matches_debrief=next_plan['title'] in next_recommendations,
+        debrief_next_recommendations=next_recommendations,
         next_cover_changed=next_cover != first_cover,
         next_home_matches_after_restart=restored_next == next_plan,
         next_cover_matches_after_restart=cold_cover == next_cover,
@@ -363,7 +367,7 @@ def main():
     )
     (OUT / 'journey-checks.json').write_text(json.dumps(checks, ensure_ascii=False, indent=2))
     assert all(checks[k] for k in ('durable_progress', 'scored_practice_recorded', 'next_cover_changed',
-                                  'debrief_recognized_score_after_partial_restart', 'next_home_matches_after_restart',
+                                  'debrief_recognized_score_after_partial_restart', 'actual_next_matches_debrief', 'next_home_matches_after_restart',
                                   'next_cover_matches_after_restart')), checks
     print('Daily journey checks passed. Read the persisted score record and compare debrief and next plan captures.')
 
