@@ -81,15 +81,16 @@ def tap(n):
     time.sleep(1.2)
 
 
-def scroll(ns, direction):
+def scroll(ns, direction, deck=False):
     view = next((x for x in ns if x.get('scrollable') == 'true' and x.get('class') == 'android.widget.ScrollView'), ns[0])
     x0, top, x1, bottom = map(int, re.findall(r'\d+', view.get('bounds', '')))
     h = bottom - top
     start, end = top + h * 8 // 10, top + h * 2 // 10
     if direction == 'up':
         start, end = end, start
-    x = (x0 + x1) // 2
-    adb('shell', 'input', 'swipe', x, start, x, end, 390)
+    # The right gutter avoids child diagrams/controls that own drag gestures.
+    x = x0 + (x1 - x0) * 96 // 100 if deck else (x0 + x1) // 2
+    adb('shell', 'input', 'swipe', x, start, x, end, 335 if deck else 390)
     time.sleep(0.7)
 
 
@@ -206,7 +207,7 @@ def scored_grammar(ns, phase):
     deck_button = ('Verdichten', 'Falle zeigen', 'Weiter')
     reached_prompt = False
     for stage in range(9):
-        for swipe in range(10):
+        for swipe in range(22):
             reached_prompt = reached_prompt or matching(ns, (prompt,)) is not None
             answer = matching(ns, (correct,))
             if answer is not None:
@@ -216,11 +217,11 @@ def scored_grammar(ns, phase):
                 snapshot(f'03-grammar-{phase}-actual-answer')
                 tap(answer)
                 daily_db(f'03-grammar-{phase}-immediate-db')
-                for k in range(5):
+                for k in range(12):
                     ns = snapshot(f'03-grammar-{phase}-feedback-{k}')
                     if any(x.startswith('Richtig · ') for x in labels(ns)):
                         return ns
-                    scroll(ns, 'down')
+                    scroll(ns, 'down', deck=True)
                 raise AssertionError(f'Expected visible feedback after a first correct answer: {labels(ns)[:30]}')
             control = matching(ns, deck_button)
             if control is not None and not reached_prompt:
@@ -228,7 +229,7 @@ def scored_grammar(ns, phase):
                 tap(control)
                 ns = snapshot(f'03-grammar-post-{stage}')
                 break
-            scroll(ns, 'up' if swipe in {0, 7, 8} else 'down')
+            scroll(ns, 'up' if swipe in {0, 16, 17} else 'down', deck=True)
             ns = snapshot(f'03-grammar-stage-{stage}-{swipe}')
         else:
             raise AssertionError(f'No actionable grammar checkpoint or deck controls: {labels(ns)[:38]}')
@@ -238,13 +239,27 @@ def deliberate_skip(ns, stem, verify_next=True):
     index = step(ns)
     target = matching(ns, ('Überspringen',))
     assert target is not None, f'{stem}: real skip action not visible: {labels(ns)[:30]}'
-    # The 4s confirmation is shorter than an adb UI dump followed by a screenshot.
-    # Both observed chip bounds overlap; the same center taps its two intentional states.
+    # The armed control can reflow at any width. Resolve its LIVE bounds without the
+    # expensive screenshot or extra waits used in a normal evidence capture.
     x0, y0, x1, y1 = map(int, re.findall(r'\d+', target.get('bounds', '')))
     assert x1 > x0 and y1 > y0
     x, y = (x0 + x1) // 2, (y0 + y1) // 2
-    print('TAP Skip then confirm within the 4s window', flush=True)
-    adb('shell', f'input tap {x} {y}; sleep 0.50; input tap {x} {y}')
+    for attempt in range(2):
+        adb('shell', 'input', 'tap', x, y)
+        try:
+            armed_xml = adb('shell', f'uiautomator dump {DUMP} && cat {DUMP}', timeout=5)
+            start = armed_xml.find(b'<?xml')
+            armed = matching(list(ET.fromstring(armed_xml[start:]).iter('node')), ('Wirklich überspringen?',)) if start >= 0 else None
+        except (subprocess.TimeoutExpired, subprocess.CalledProcessError, ET.ParseError):
+            armed = None
+        if armed is not None:
+            x0, y0, x1, y1 = map(int, re.findall(r'\d+', armed.get('bounds', '')))
+            adb('shell', 'input', 'tap', (x0+x1)//2, (y0+y1)//2)
+            (OUT / f'{stem}-armed.xml').write_bytes(armed_xml[start:])
+            break
+        time.sleep(4.2)
+    else:
+        raise AssertionError(f'{stem}: no visible armed skip button before its timeout')
     time.sleep(1.2)
     if verify_next:
         return wait(stem + '-advanced', lambda n: step(n) is not None and step(n) != index)
