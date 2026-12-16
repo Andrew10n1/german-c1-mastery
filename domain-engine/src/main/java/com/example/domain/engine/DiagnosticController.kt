@@ -1781,13 +1781,39 @@ class DiagnosticController(
     suspend fun orchestrateWithGemini(currentState: MasterControlState): Result<AiMutationReport> =
         executeGeminiOrchestration(currentState, dao, curriculum, geminiService, learnerProfileProvider)
 
-    suspend fun recordVisualSlideProgress(pillar: C1Pillar, slideIndex: Int, checkpointCorrect: Boolean?) {
+    private val dailyGrammarCheckpointMutex = kotlinx.coroutines.sync.Mutex()
+
+    suspend fun recordVisualSlideProgress(
+        pillar: C1Pillar,
+        slideIndex: Int,
+        checkpointCorrect: Boolean?,
+        checkpointScope: String? = null
+    ) {
+        if (checkpointScope == null || checkpointCorrect == null) {
+            recordVisualSlideProgressImpl(pillar, slideIndex, checkpointCorrect, null)
+            return
+        }
+        dailyGrammarCheckpointMutex.withLock {
+            ensureInitialized()
+            val firstChoiceId = "visual_checkpoint_${pillar.id}_${slideIndex}_$checkpointScope"
+            if (!dao.hasLearningObservation(firstChoiceId)) {
+                recordVisualSlideProgressImpl(pillar, slideIndex, checkpointCorrect, firstChoiceId)
+            }
+        }
+    }
+
+    private suspend fun recordVisualSlideProgressImpl(
+        pillar: C1Pillar,
+        slideIndex: Int,
+        checkpointCorrect: Boolean?,
+        firstChoiceId: String?
+    ) {
         ensureInitialized()
         val now = System.currentTimeMillis()
         val existing = dao.getAllPillarMasteryOnce().find { it.pillarId == pillar.id } ?: return
         checkpointCorrect?.let { correct ->
             recordLearningObservation(
-                observationId = "visual_checkpoint_${pillar.id}_${slideIndex}_$now",
+                observationId = firstChoiceId ?: "visual_checkpoint_${pillar.id}_${slideIndex}_$now",
                 taskType = "VISUAL_CHECKPOINT",
                 itemVersion = "${pillar.id}_slide_$slideIndex",
                 pillar = pillar,

@@ -151,9 +151,10 @@ class SessionPlayerTransitionsTest {
         )
         assertEquals("Grammatik: Konjunktiv", SessionStepTitles.dailyCover(fallback))
         assertEquals(null, SessionPlayerTransitions.visibleBeatObjective(fallback))
-        assertEquals(inherited, SessionPlayerTransitions.visibleBeatObjective(fallback.copy(sourceLinkedAnchorId = "source-anchor")))
+        assertEquals("Du übst mit den Grammatikkarten zu Konjunktiv.", SessionPlayerTransitions.visibleBeatReason(fallback))
         val realPassage = fallback.copy(readingPassage = coverPassage("Ein echter Text. Nächster Satz."))
         assertEquals("Leseverstehen: Die Energiewende", SessionStepTitles.dailyCover(realPassage))
+        assertEquals(inherited, SessionPlayerTransitions.visibleBeatObjective(realPassage.copy(sourceLinkedAnchorId = "source-anchor")))
     }
 
     private fun coverBeat(

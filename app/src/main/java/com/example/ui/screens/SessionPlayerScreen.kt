@@ -49,6 +49,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.audio.rememberGeminiLiveVoiceController
 import com.example.audio.rememberHybridC1AudioController
+import com.example.domain.engine.DailySessionBeat
 import com.example.domain.engine.MasterControlState
 import com.example.domain.engine.SessionController
 import com.example.domain.model.AdaptiveProductionPrompt
@@ -106,6 +107,7 @@ fun SessionPlayerScreen(
     onPilotRecallFirstChoice: (String, String, String, String, String, String, Boolean) -> Unit = { _, _, _, _, _, _, _ -> },
     onPilotContextFirstChoice: (String, String, String, String, String, String, String, Boolean) -> Unit = { _, _, _, _, _, _, _, _ -> },
     onSlideCheckpoint: (C1Pillar, Int, Boolean) -> Unit = { _, _, _ -> },
+    onDailyGrammarCheckpoint: ((List<DailySessionBeat>, DailySessionBeat, C1Pillar, Int, Boolean) -> Unit)? = null,
     onEvaluateSpontaneous: (PersonalizedExercise, String) -> Unit,
     onResetSpontaneousEval: () -> Unit,
     onRateSrsCard: (C1VocabCard, Int) -> Unit,
@@ -644,7 +646,11 @@ fun SessionPlayerScreen(
                                             onPilotPuzzleSolved = onPilotPuzzleSolved,
                                             onPilotRecallFirstChoice = onPilotRecallFirstChoice,
                                             onPilotContextFirstChoice = onPilotContextFirstChoice,
-                                            onSlideCheckpoint = onSlideCheckpoint,
+                                            onSlideCheckpoint = { pillar, slide, correct ->
+                                                if (onDailyGrammarCheckpoint != null && SessionStepTitles.usesGrammarDeckLabel(beatForRender)) {
+                                                    onDailyGrammarCheckpoint(queue, beatForRender, pillar, slide, correct)
+                                                } else onSlideCheckpoint(pillar, slide, correct)
+                                            },
                                             adaptiveProductionEvalState = adaptiveProductionEvalState,
                                             writingEvalState = writingEvalState,
                                             authenticAssessmentState = authenticAssessmentState,

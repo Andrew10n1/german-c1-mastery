@@ -991,6 +991,16 @@ class MainViewModel internal constructor(
     // after an answer renames or drops one of its beats (see SessionResumePlanner.pinnedQueue).
     private val knownSessionBeats = java.util.concurrent.ConcurrentHashMap<String, com.example.domain.engine.DailySessionBeat>()
 
+    private data class GrammarStintPin(
+        val day: String,
+        val offset: Int,
+        val length: com.example.domain.engine.SessionLength,
+        val queue: List<com.example.domain.engine.DailySessionBeat>,
+        val modules: List<com.example.domain.engine.PrioritizedModule>
+    )
+
+    private val grammarStintPin = MutableStateFlow<GrammarStintPin?>(null)
+
     private fun rememberSessionBeats(vararg lists: List<com.example.domain.engine.DailySessionBeat>) {
         if (knownSessionBeats.size > 400) knownSessionBeats.clear()
         for (list in lists) for (beat in list) knownSessionBeats[beat.id] = beat
@@ -1001,7 +1011,7 @@ class MainViewModel internal constructor(
         sessionDurationOverride,
         sessionQueueOrder,
         // _sessionProgress is a source so the queue is pinned as soon as the first beat of the day is recorded.
-        combine(practicePreferencesRevision, _sessionLength, _sessionProgress) { _, length, _ -> length },
+        combine(practicePreferencesRevision, _sessionLength, _sessionProgress, grammarStintPin) { _, length, _, pin -> length to pin },
         combine(_contentInterests, _contentFields, _fieldWeights, _styleWeights) { i, f, w, sw ->
             com.example.data.resource.PersonalisationProfile(
                 fields = f.associateWith { w[it] ?: 50 },
@@ -1009,7 +1019,7 @@ class MainViewModel internal constructor(
                 styles = sw
             )
         }
-    ) { sources, durationOverride, manualOrder, lengthChoice, profile ->
+    ) { sources, durationOverride, manualOrder, (lengthChoice, checkpointPin), profile ->
         val interests = profile.effectiveInterests()
         // Track rotation repeats each field's tracks by weight (one slot per 25 points), so a
         // 75/25 mix spends three of four stints on the heavier field.
@@ -1051,7 +1061,14 @@ class MainViewModel internal constructor(
             val withSavedGlow = state.copy(
                 savedVocabularyWords = sources.savedWords.map { it.word }.filter { it.isNotBlank() }.distinct()
             )
-            if (manualOrder == null) {
+            // A recorded answer can reorder the optimizer's candidates and even replace a
+            // beat with the same id. Leave the chosen exercise and feedback intact until the stint advances.
+            val fixed = checkpointPin?.takeIf {
+                it.day == stintDayKey() && it.offset == sources.stintOffset && it.length == lengthChoice
+            }
+            if (fixed != null) {
+                withSavedGlow.copy(dailySessionQueue = fixed.queue, orderedModules = fixed.modules)
+            } else if (manualOrder == null) {
                 val ordered = practicePreferences().orderOptionalPractice(withSavedGlow.dailySessionQueue)
                 // 8 Dec 2026: trim or extend with the optimizer's own candidates; never adds a beat type.
                 val lengthPlan = com.example.domain.engine.SessionLengthPlanner.plan(
@@ -2690,6 +2707,26 @@ class MainViewModel internal constructor(
         }
     }
 
+    internal fun recordDailyGrammarCheckpoint(
+        queue: List<com.example.domain.engine.DailySessionBeat>,
+        beat: com.example.domain.engine.DailySessionBeat,
+        pillar: C1Pillar,
+        slideIndex: Int,
+        correct: Boolean
+    ) {
+        val day = stintDayKey()
+        val offset = stintOffsetFlow.value
+        val length = _sessionLength.value
+        val moduleOrder = controlState.value?.orderedModules.orEmpty()
+        if (grammarStintPin.value?.let { it.day == day && it.offset == offset && it.length == length } != true) {
+            grammarStintPin.value = GrammarStintPin(day, offset, length, queue.toList(), moduleOrder)
+        }
+        val scope = "daily_${day}_${offset}_${beat.id}"
+        launchGuarded {
+            diagnosticController.recordVisualSlideProgress(pillar, slideIndex, correct, checkpointScope = scope)
+        }
+    }
+
     suspend fun enrollVocabulary(cardIds: Set<String>, delayDays: Int): Int =
         diagnosticController.enrollVocabularyCards(cardIds, delayDays)
 
@@ -3315,6 +3352,7 @@ class MainViewModel internal constructor(
         _postSessionAdaptation.value = null
         sessionQueueOrder.value = null
         stintOffsetFlow.update { it + 1 }
+        grammarStintPin.value = null
     }
 
     override fun onCleared() {

@@ -54,8 +54,14 @@ object SessionPlayerTransitions {
     /** An inherited source objective does not describe a beat that isn't linked to that source. */
     fun visibleBeatObjective(beat: DailySessionBeat): String? =
         beat.sessionObjectiveDe?.takeIf { it.isNotBlank() }?.takeIf {
-            beat.sessionAnchorId.isNullOrBlank() || beat.sessionAnchorId == beat.sourceLinkedAnchorId
+            !SessionStepTitles.usesGrammarDeckLabel(beat) &&
+                (beat.sessionAnchorId.isNullOrBlank() || beat.sessionAnchorId == beat.sourceLinkedAnchorId)
         }
+
+    fun visibleBeatReason(beat: DailySessionBeat): String? =
+        if (SessionStepTitles.usesGrammarDeckLabel(beat)) {
+            "Du übst mit den Grammatikkarten zu ${beat.targetPillar.shortLabel}."
+        } else beat.controllerReason.takeIf { it.isNotBlank() }
 
     /**
      * Hero sentence for the weakness-led session cover (29 Nov 2026,

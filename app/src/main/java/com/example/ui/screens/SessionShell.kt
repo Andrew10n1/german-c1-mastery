@@ -198,7 +198,7 @@ private fun SessionHeader(
     val activeIdx = queue.indexOfFirst { it.id == activeBeat?.id }
     val currentSector = if (activeIdx >= 0) activeIdx + 1 else totalSectors
 
-    val reason = activeBeat?.controllerReason?.takeIf { it.isNotBlank() }
+    val reason = activeBeat?.let(SessionPlayerTransitions::visibleBeatReason)
     val objective = activeBeat?.let(SessionPlayerTransitions::visibleBeatObjective)
 
     Surface(

@@ -131,6 +131,9 @@ interface DiagnosticDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertLearningObservation(entity: LearningObservationEntity)
 
+    @Query("SELECT EXISTS(SELECT 1 FROM learning_observations WHERE observationId = :observationId)")
+    suspend fun hasLearningObservation(observationId: String): Boolean
+
     @Query("SELECT * FROM learning_observations ORDER BY createdAt DESC LIMIT :limit")
     suspend fun getRecentLearningObservations(limit: Int): List<LearningObservationEntity>
 

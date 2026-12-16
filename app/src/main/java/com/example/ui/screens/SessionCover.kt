@@ -86,7 +86,7 @@ fun SessionCover(
     // as a lit course, and one cream pill button. Test tags are unchanged.
     val ivory = Color.White
     val objective = SessionPlayerTransitions.visibleBeatObjective(beat)
-    val reason = beat.controllerReason.takeIf { it.isNotBlank() }
+    val reason = SessionPlayerTransitions.visibleBeatReason(beat)
     val archetypeLabel = controlState.dominantErrorArchetype?.labelDe?.takeIf { it.isNotBlank() }
     val whyLine: String? = objective
         ?: reason
