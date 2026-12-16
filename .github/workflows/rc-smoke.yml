@@ -106,17 +106,17 @@ jobs:
             # (3 Dec 2026, run 47087933504: tests passed, step failed on this block).
             # Capture logcat first (one line), then let the gradle line's exit code decide.
             adb logcat -d > emulator-shots/logcat_tail.txt 2>&1 || true
-            if [ '${{ inputs.probe_heute_reader }}' = 'true' ]; then (./gradlew :app:connectedDebugAndroidTest -PallAbis=true -Pandroid.testInstrumentationRunnerArguments.class=com.example.PrimaryNavigationDeviceTest#redesignedNativeReaderOpensFromAnAuthenticAnchor --no-daemon --stacktrace && printf '%s\n' 'HEUTE_READER_RESULT: PASS' > emulator-shots/heute_reader_probe.txt) || (adb pull /sdcard/Download/sonare-queue-evidence/ emulator-shots/; exit 1); adb pull /sdcard/Download/sonare-queue-evidence/ emulator-shots/; fi
-            # The probe leaves MainActivity (singleTop) on its last in-app route; a following instrumented
-            # launch resumes that task instead of the root, so dock-dependent tests time out (16 Dec 2026,
-            # run 49685223998: 6 x 30s ComposeTimeoutException). Mirror the walk's final cold start.
-            adb shell am force-stop com.aistudio.germanc1.vxmqpl.debug && adb shell monkey -p com.aistudio.germanc1.vxmqpl.debug -c android.intent.category.LAUNCHER 1 && sleep 12
             ./gradlew :app:connectedDebugAndroidTest -PallAbis=true -Pandroid.testInstrumentationRunnerArguments.class=com.example.PodcastPlaybackProbeTest,com.example.GeneratedAudioCacheProbeTest,com.example.WeaknessReviewRouteInstrumentedTest,com.example.WeaknessReviewUiRouteTest,com.example.Sprechen1VortragDeviceTest,com.example.SchreibenRedemittelDeviceTest,com.example.SonareUiHandoffDeviceTest,com.example.SonareNativeTempoDeviceTest,com.example.SonareNativeTempoPlaybackProbeTest,com.example.InstrumentationStaticFramesDeviceTest,com.example.PrimaryNavigationDeviceTest#actualOriginaltexteExerciseAdvancesOnlineAndOffline,com.example.PrimaryNavigationDeviceTest#officialGrammarExamplesAreReachableAndCreditedInRealPractice --no-daemon --stacktrace || (adb pull /sdcard/Download/sonare-ui-handoff-evidence/ emulator-shots/; adb pull /sdcard/Download/sonare-queue-evidence/ emulator-shots/; exit 1)
             adb pull /sdcard/Download/sonare-ui-handoff-evidence/ emulator-shots/
             adb pull /sdcard/Download/sonare-queue-evidence/ emulator-shots/
             adb pull /sdcard/Download/sonare-native-tempo-evidence/ emulator-shots/
             if [ '${{ inputs.probe_curated_clips }}' = 'true' ]; then ./gradlew :app:connectedDebugAndroidTest -PallAbis=true -Pandroid.testInstrumentationRunnerArguments.class=com.example.CuratedColloquialClipDeviceTest --no-daemon --stacktrace && printf '%s\n' 'CURATED_CLIPS_RESULT: PASS' > emulator-shots/curated_clips_probe.txt; fi
             if [ '${{ inputs.probe_live_transcript }}' = 'true' ]; then ./gradlew :app:connectedDebugAndroidTest -PallAbis=true -Pandroid.testInstrumentationRunnerArguments.class=com.example.LiveTranscriptLearningDeviceTest --no-daemon --stacktrace && printf '%s\n' 'LIVE_TRANSCRIPT_RESULT: PASS' > emulator-shots/live_transcript_probe.txt; fi
+            # Probes run AFTER the broad suite: each connectedDebugAndroidTest invocation uninstalls the
+            # app when it finishes (16 Dec 2026, run 49696821270), so a suite following a probe starts on
+            # a fresh install's onboarding and its dock waits time out. The reader probe walks onboarding
+            # itself, so it is self-sufficient on the fresh install.
+            if [ '${{ inputs.probe_heute_reader }}' = 'true' ]; then (./gradlew :app:connectedDebugAndroidTest -PallAbis=true -Pandroid.testInstrumentationRunnerArguments.class=com.example.PrimaryNavigationDeviceTest#redesignedNativeReaderOpensFromAnAuthenticAnchor --no-daemon --stacktrace && printf '%s\n' 'HEUTE_READER_RESULT: PASS' > emulator-shots/heute_reader_probe.txt) || (adb pull /sdcard/Download/sonare-queue-evidence/ emulator-shots/; exit 1); adb pull /sdcard/Download/sonare-queue-evidence/ emulator-shots/; fi
 
       - name: Upload emulator evidence
         if: always()

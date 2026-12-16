@@ -15,6 +15,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToIndex
@@ -403,6 +404,21 @@ class PrimaryNavigationDeviceTest {
         compose.waitUntil(10_000) { !offline() }
     }
     @Test fun redesignedNativeReaderOpensFromAnAuthenticAnchor() {
+        // Probes run after the broad suite; each connectedDebugAndroidTest invocation uninstalls
+        // the app when it finishes, so this test starts on a fresh install. Walk the visible
+        // onboarding controls first, the same way StudioRetellDeviceTest does.
+        compose.waitUntil(60_000) {
+            val dock = compose.onAllNodesWithTag("nav_explore").fetchSemanticsNodes().isNotEmpty()
+            if (!dock) {
+                for (label in listOf("Sonare öffnen", "Später")) {
+                    if (compose.onAllNodesWithText(label).fetchSemanticsNodes().isNotEmpty()) {
+                        compose.onNodeWithText(label).performClick()
+                        break
+                    }
+                }
+            }
+            dock
+        }
         await("nav_explore")
         compose.onNodeWithTag("nav_explore").performClick().assertIsSelected()
         await("explore_section_index")
