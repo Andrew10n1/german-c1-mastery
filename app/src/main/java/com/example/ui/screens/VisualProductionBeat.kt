@@ -33,6 +33,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
@@ -83,6 +84,7 @@ import com.example.ui.components.PublisherMediaPage
 import com.example.ui.components.WordMeaningSheet
 import com.example.ui.SpontaneousEvalUiState
 import com.example.ui.WritingEvalUiState
+import com.example.ui.WritingSubmissionRequest
 import com.example.ui.components.VisualMemoryCard
 import com.example.domain.model.VisualDiagramType
 import com.example.ui.components.VisualStoryModule
@@ -150,9 +152,10 @@ internal fun renderVisualProductionBeat(
     onReset: () -> Unit,
     onComplete: () -> Unit,
     writingEvalState: WritingEvalUiState = WritingEvalUiState.Idle,
-    onEvaluateWriting: (String, String, Boolean, String?) -> Unit = { _, _, _, _ -> },
-    onRetryWriting: ((String?) -> Unit)? = null,
-    onSaveWritingSubmission: (String, String, String, String?, com.example.domain.model.WritingDiagnosticResult) -> Unit = { _, _, _, _, _ -> }
+    onEvaluateWriting: (com.example.ui.WritingSubmissionRequest) -> Unit = {},
+    onRetryWriting: ((com.example.ui.WritingSubmissionRequest) -> Unit)? = null,
+    onInvalidateWriting: (String) -> Unit = {},
+    onSaveWritingSubmission: suspend (String, String, String, String?, com.example.domain.model.WritingDiagnosticResult) -> Boolean = { _, _, _, _, _ -> false }
 ) {
     val palette = LocalVibePalette.current
     beat.writingPrompt?.let { prompt ->
@@ -164,14 +167,12 @@ internal fun renderVisualProductionBeat(
         var revisedDraft by rememberSaveable(prompt.id) { mutableStateOf("") }
         var rewriteMode by rememberSaveable(prompt.id) { mutableStateOf(false) }
         var showModel by rememberSaveable(prompt.id) { mutableStateOf(false) }
-        var initialResult by remember(prompt.id) { mutableStateOf<com.example.domain.model.WritingDiagnosticResult?>(null) }
-        var revisionResult by remember(prompt.id) { mutableStateOf<com.example.domain.model.WritingDiagnosticResult?>(null) }
-        /** Score of the round assessed immediately before the current one; the
-         *  displayed delta compares against this, so round 3 is measured
-         *  against round 2, not against the first draft. */
-        var previousRoundScore by remember(prompt.id) { mutableStateOf<Int?>(null) }
-        /** Saved once when the learner first enters independent revision. */
-        var firstDraftSaved by rememberSaveable(prompt.id) { mutableStateOf(false) }
+        var savedFirstDraft by rememberSaveable(prompt.id) { mutableStateOf<String?>(null) }
+        var finished by rememberSaveable(prompt.id) { mutableStateOf(false) }
+        var saving by remember(prompt.id) { mutableStateOf(false) }
+        var saveFailed by remember(prompt.id) { mutableStateOf(false) }
+        val invalidate by rememberUpdatedState(onInvalidateWriting)
+        DisposableEffect(prompt.id) { onDispose { invalidate(prompt.id) } }
 
         // Draft persistence beyond recreation (30 Nov 2026, Instinct):
         // rememberSaveable covers rotation and process death while the task
@@ -205,6 +206,35 @@ internal fun renderVisualProductionBeat(
         val activeText = if (rewriteMode) revisedDraft else originalDraft
         val wordCount = activeText.trim().split(Regex("\\s+")).count { it.isNotBlank() }
         val isUnchanged = rewriteMode && revisedDraft.trim().equals(originalDraft.trim(), ignoreCase = true)
+        val taskForEvaluator = prompt.topic + "\nAufgabe: " + prompt.promptDe +
+            "\nRegister: " + prompt.requiredRegister + "\nMindestens " + prompt.minWords + " Wörter."
+        val request = WritingSubmissionRequest(prompt.id, taskForEvaluator, activeText, originalDraft.takeIf { rewriteMode }).normalized()
+        val currentFeedback = writingEvalState.takeIf { it.request == request } ?: WritingEvalUiState.Idle
+
+        fun edit(text: String) {
+            if (saving || finished) return
+            saveFailed = false
+            val previous = if (rewriteMode) revisedDraft else originalDraft
+            if (text.trim() != previous.trim()) onInvalidateWriting(prompt.id)
+            if (rewriteMode) {
+                revisedEdited = true
+                revisedDraft = text
+            } else {
+                originalEdited = true
+                originalDraft = text
+            }
+            val key = if (rewriteMode) revisedKey else originalKey
+            draftScope.launch { runCatching { DraftPrefs.writeDraft(draftsStore, key, text) } }
+        }
+        fun switchMode(revision: Boolean) {
+            if (revision && revisedDraft.isBlank()) {
+                // Do not overwrite a preserved revision when a baseline is reassessed.
+                revisedDraft = originalDraft
+                revisedEdited = true
+            }
+            if (rewriteMode != revision) onInvalidateWriting(prompt.id)
+            rewriteMode = revision
+        }
 
         Column(
             modifier = Modifier.fillMaxWidth().beatStage(com.example.ui.ds.SkillAccent.Schreiben).padding(horizontal = DsSpace.lg, vertical = DsSpace.lg),
@@ -250,20 +280,11 @@ internal fun renderVisualProductionBeat(
             )
             OutlinedTextField(
                 value = if (rewriteMode) revisedDraft else originalDraft,
-                onValueChange = {
-                    if (rewriteMode) {
-                        revisedEdited = true
-                        revisedDraft = it
-                    } else {
-                        originalEdited = true
-                        originalDraft = it
-                    }
-                    val key = if (rewriteMode) revisedKey else originalKey
-                    val text = if (rewriteMode) revisedDraft else originalDraft
-                    draftScope.launch { runCatching { DraftPrefs.writeDraft(draftsStore, key, text) } }
-                },
+                onValueChange = ::edit,
+                enabled = !saving && !finished,
                 modifier = Modifier
                     .fillMaxWidth()
+                    .testTag("writing-draft-editor")
                     .height(240.dp)
                     // Premium transformation: a top-lit violet rim, so the page reads as a lit sheet.
                     .border(
@@ -350,8 +371,8 @@ internal fun renderVisualProductionBeat(
             // 1 Dec 2026 (Instinct): honest round cap. The domain loop allows
             // DEFAULT_MAX_ROUNDS rounds; past that, revisionRound's require()
             // would surface as a generic error. Offer completion instead.
-            val revisionSuccess = writingEvalState as? WritingEvalUiState.Success
-            val atRoundCap = rewriteMode && revisionSuccess != null && revisionSuccess.isRevision &&
+            val revisionSuccess = currentFeedback as? WritingEvalUiState.Success
+            val atRoundCap = rewriteMode && revisionSuccess != null && revisionSuccess.request.isRevision &&
                 revisionSuccess.roundNumber >= com.example.domain.engine.WritingRevisionLoop.DEFAULT_MAX_ROUNDS
             if (atRoundCap) {
                 Text(
@@ -364,16 +385,12 @@ internal fun renderVisualProductionBeat(
                 if (!atRoundCap) {
                 BeatPrimary(
                     text = if (rewriteMode) "Überarbeitung bewerten" else "Entwurf bewerten",
-                    onClick = {
-                        val textToEval = if (rewriteMode) revisedDraft else originalDraft
-                        // 7 Dec 2026: the evaluator got only the bare topic; it now also sees the task, register and length.
-                        val taskForEvaluator = prompt.topic + "\nAufgabe: " + prompt.promptDe +
-                            "\nRegister: " + prompt.requiredRegister + "\nMindestens " + prompt.minWords + " Wörter."
-                        onEvaluateWriting(textToEval, taskForEvaluator, rewriteMode, if (rewriteMode) originalDraft else null)
-                    },
+                    onClick = { onEvaluateWriting(request) },
                     modifier = Modifier.fillMaxWidth(),
                     mood = pillarMood(beat.targetPillar),
-                    enabled = wordCount >= prompt.minWords && (!rewriteMode || !isUnchanged)
+                    testTag = "writing-evaluate",
+                    enabled = wordCount >= prompt.minWords && !isUnchanged && !saving && !finished &&
+                        currentFeedback !is WritingEvalUiState.Loading && currentFeedback !is WritingEvalUiState.Success
                 )
                 }
                 // Secondary controls stay quiet: text-level, side by side, never competing with the one primary action.
@@ -387,21 +404,22 @@ internal fun renderVisualProductionBeat(
                     if (rewriteMode) {
                         com.example.ui.ds.AppButton(
                             "Zurück zu Entwurf",
-                            { rewriteMode = false },
+                            { switchMode(false) },
                             Modifier.weight(1f),
-                            com.example.ui.ds.AppButtonStyle.Tertiary
+                            com.example.ui.ds.AppButtonStyle.Tertiary,
+                            enabled = !saving && !finished
                         )
                     }
                 }
             }
 
-            when (writingEvalState) {
+            when (currentFeedback) {
                 is WritingEvalUiState.Loading -> {
                     // Loading state (directive §5.3, 29 Nov 2026): skeleton
                     // lines with a plain-language label, not a spinner.
                     BeatPanel(contentPadding = com.example.ui.ds.DsSpace.xxl) {
                         Text(
-                            "Entwurf wird bewertet …",
+                            if (rewriteMode) "Überarbeitung wird bewertet …" else "Entwurf wird bewertet …",
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                             color = palette.textSecondary
                         )
@@ -412,7 +430,7 @@ internal fun renderVisualProductionBeat(
                 }
                 is WritingEvalUiState.Error -> {
                     Text(
-                        writingEvalState.message,
+                        currentFeedback.message,
                         color = palette.warningRed,
                         // 28 Nov 2026 (worker A): bare over the stage
                         // backdrop; the opaque pill makes it 4.85:1 instead
@@ -422,24 +440,17 @@ internal fun renderVisualProductionBeat(
                             .padding(horizontal = 10.dp, vertical = 6.dp)
                     )
                     // The draft was kept — offer to resubmit the same text instead of retyping.
-                    if (writingEvalState.canRetry) {
-                        val retryTopic = writingEvalState.retryTopic
+                    if (currentFeedback.canRetry && onRetryWriting != null) {
                         BeatGhost(
                             text = "Erneut bewerten",
-                            onClick = { onRetryWriting?.invoke(retryTopic) },
+                            onClick = { onRetryWriting(currentFeedback.request) },
+                            testTag = "writing-retry",
                             background = palette.elevatedSurface
                         )
                     }
                 }
                 is WritingEvalUiState.Success -> {
-                    val result = writingEvalState.result
-                    val scoreBeforeThisRound = previousRoundScore
-                    if (!rewriteMode) {
-                        initialResult = result
-                    } else {
-                        revisionResult = result
-                    }
-                    previousRoundScore = result.c1Score
+                    val result = currentFeedback.result
 
                     // §07 WRITE (29 Nov 2026): the correction box is gone.
                     // Feedback lives in the text: the learner's draft renders
@@ -462,31 +473,14 @@ internal fun renderVisualProductionBeat(
                             .semantics { liveRegion = LiveRegionMode.Polite },
                         verticalArrangement = Arrangement.spacedBy(DsSpace.md)
                     ) {
-                        // Delegated (remember) properties can't be smart-cast; capture values into locals.
-                        val initialScore = initialResult?.c1Score
-                        val revisionScore = revisionResult?.c1Score
-                        val isRevision = rewriteMode && initialScore != null && revisionScore != null
-                        // Feedback is a lesson, not a verdict (directive §3.5,
-                        // 29 Nov 2026): the collapsed c1Score is demoted to a
-                        // quiet line. The five separate dimensions render
-                        // below via WritingStructureCard (planner + revision
-                        // checklist from the diagnostic), never as one
-                        // percentage.
-                        val header = if (isRevision) {
-                            "ÜBERARBEITUNG · RUNDE ${writingEvalState.roundNumber}"
+                        val header = if (request.isRevision) {
+                            "ÜBERARBEITUNG · RUNDE ${currentFeedback.roundNumber}"
                         } else {
                             "STRUKTUR- UND FEHLERFEEDBACK"
                         }
-                        val scoreLine = if (isRevision) {
-                            // initialScore is non-null when isRevision holds,
-                            // but it is a captured local (no smart cast
-                            // through the boolean) — Elvis keeps this safe.
-                            val delta = result.c1Score - (scoreBeforeThisRound ?: result.c1Score)
-                            val deltaPrefix = if (delta >= 0) "+$delta" else "$delta"
-                            "Bewertung (modellgeschätzt, kein Prüfungsurteil): ${result.c1Score}/100 ($deltaPrefix Pkt.)"
-                        } else {
-                            "Bewertung (modellgeschätzt, kein Prüfungsurteil): ${result.c1Score}/100"
-                        }
+                        val delta = currentFeedback.overallDelta?.takeIf { request.isRevision }
+                        val scoreLine = "Bewertung (modellgeschätzt, kein Prüfungsurteil): ${result.c1Score}/100" +
+                            (delta?.let { " (${if (it >= 0) "+" else ""}$it Pkt.)" } ?: "")
 
                         Text(header, style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = pillarColor)
                         Text(result.diagnosticFeedback, style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
@@ -495,9 +489,7 @@ internal fun renderVisualProductionBeat(
                         WritingAnnotatedDraft(
                             draftText = activeText,
                             result = result,
-                            onApplySuggestion = { _, newText ->
-                                if (rewriteMode) revisedDraft = newText else originalDraft = newText
-                            },
+                            onApplySuggestion = { _, newText -> edit(newText) },
                             modifier = Modifier.fillMaxWidth()
                         )
 
@@ -511,47 +503,58 @@ internal fun renderVisualProductionBeat(
                             BeatPrimary(
                                 text = "Jetzt eigenständig überarbeiten",
                                 onClick = {
-                                    // Save the first draft before independent revision (§17 REFINE → REWRITE).
-                                    if (!firstDraftSaved) {
-                                        val initial = initialResult
-                                        if (initial != null) {
-                                            onSaveWritingSubmission(
-                                                prompt.id,
-                                                prompt.writingType,
-                                                originalDraft,
-                                                null,
-                                                initial
-                                            )
-                                            firstDraftSaved = true
+                                    if (!saving) {
+                                        if (savedFirstDraft == request.draft) switchMode(true)
+                                        else {
+                                            saving = true
+                                            saveFailed = false
+                                            draftScope.launch {
+                                                try {
+                                                    val saved = onSaveWritingSubmission(prompt.id, prompt.writingType, originalDraft, null, result)
+                                                    if (saved) {
+                                                        savedFirstDraft = request.draft
+                                                        switchMode(true)
+                                                    } else saveFailed = true
+                                                } finally { saving = false }
+                                            }
                                         }
                                     }
-                                    revisedDraft = originalDraft
-                                    rewriteMode = true
-                                    // Clear prior round results so no stale revision data is shown.
-                                    revisionResult = null
                                 },
+                                testTag = "writing-enter-revision",
+                                enabled = !saving,
                                 mood = pillarMood(beat.targetPillar)
                             )
                         } else {
                             BeatPrimary(
                                 text = "Schreibzyklus abschließen",
                                 onClick = {
-                                    onSaveWritingSubmission(
-                                        prompt.id,
-                                        prompt.writingType,
-                                        originalDraft,
-                                        revisedDraft,
-                                        result
-                                    )
-                                    onComplete()
+                                    if (!finished && !saving) {
+                                        saving = true
+                                        saveFailed = false
+                                        draftScope.launch {
+                                            try {
+                                                val saved = onSaveWritingSubmission(prompt.id, prompt.writingType, originalDraft, revisedDraft, result)
+                                                if (saved) {
+                                                    finished = true
+                                                    onComplete()
+                                                } else saveFailed = true
+                                            } finally { saving = false }
+                                        }
+                                    }
                                 },
-                                enabled = !isUnchanged,
+                                testTag = "writing-finish",
+                                enabled = !isUnchanged && !finished && !saving,
                                 mood = pillarMood(beat.targetPillar)
                             )
                         }
                     }
                 }
                 WritingEvalUiState.Idle -> Unit
+            }
+
+            if (saveFailed) {
+                Text("Der Text konnte nicht gespeichert werden. Versuch es noch einmal.", color = palette.warningRed,
+                    style = MaterialTheme.typography.bodySmall, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
             }
 
             if (showModel) {

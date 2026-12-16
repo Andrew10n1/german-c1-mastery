@@ -867,12 +867,9 @@ fun GermanC1AppRoot(
                             writingEvalState = writingEvalState,
                             onEvaluate = viewModel::evaluateAdaptiveProductionResponse,
                             onReset = viewModel::resetAdaptiveProductionEval,
-                            onEvaluateWriting = { text, topic, isRevision, previous ->
-                                viewModel.evaluateWriting(text, topic, isRevision, previous)
-                            },
-                            onRetryWriting = { topic ->
-                                viewModel.retryLastWritingEvaluation(topic ?: "")
-                            },
+                            onEvaluateWriting = viewModel::evaluateWriting,
+                            onRetryWriting = viewModel::retryLastWritingEvaluation,
+                            onInvalidateWriting = viewModel::invalidateWritingEval,
                             onSaveWritingSubmission = viewModel::saveWritingSubmission,
                             onResetWritingEval = viewModel::resetWritingEval,
                             onBack = { popOrGoHome() }
@@ -1751,14 +1748,9 @@ fun GermanC1AppRoot(
                             onBeginAuthenticStage = viewModel::beginAuthenticLessonStage,
                             onSubmitAuthenticStage = viewModel::submitAuthenticLessonStage,
                             onResetAuthenticAssessment = viewModel::resetAuthenticAssessment,
-                            onEvaluateWriting = { text, topic, isRevision, previous ->
-                                viewModel.evaluateWriting(text, topic, isRevision, previous)
-                            },
-                            onRetryWriting = { topic ->
-                                // Re-evaluate the kept draft: the ViewModel holds the last
-                                // submitted text for exactly this retry path.
-                                viewModel.retryLastWritingEvaluation(topic ?: "")
-                            },
+                            onEvaluateWriting = viewModel::evaluateWriting,
+                            onRetryWriting = viewModel::retryLastWritingEvaluation,
+                            onInvalidateWriting = viewModel::invalidateWritingEval,
                             onSaveWritingSubmission = viewModel::saveWritingSubmission,
                             onResetAdaptiveProductionEval = viewModel::resetAdaptiveProductionEval,
                             onResetSituationEval = {

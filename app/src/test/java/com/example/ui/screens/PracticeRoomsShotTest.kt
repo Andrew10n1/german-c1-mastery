@@ -7,6 +7,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextReplacement
 import com.example.SonareRobolectricTestRunner
 import com.example.domain.engine.DailyBeatType
 import com.example.domain.engine.DailySessionBeat
@@ -23,6 +26,7 @@ import com.example.domain.model.AudioDeliverySpec
 import com.example.domain.model.UnderstandableBaseline
 import com.example.domain.model.VisualSceneType
 import com.example.ui.WritingEvalUiState
+import com.example.ui.WritingSubmissionRequest
 import com.example.ui.theme.GermanC1Theme
 import com.example.ui.theme.LocalVibePalette
 import org.junit.Test
@@ -101,9 +105,14 @@ class PracticeRoomsShotTest : BeatShotTestBase() {
     @Test fun writingFeedback() {
         val b = beat(DailyBeatType.ADAPTIVE_PRODUCTION, w = writing)
         val res = WritingDiagnosticResult("C1", 72, "", "Dein Text ist klar gegliedert. Achte auf Nominalstil und Satzverbindungen im zweiten Absatz.", emptyList(), emptyList(), mapOf("Kohäsion" to 60, "Wortschatz" to 75), 0.8f)
+        val draft = "Flexible Arbeitszeiten können die Mitarbeitenden entlasten."
+        val task = writing.topic + "\nAufgabe: " + writing.promptDe +
+            "\nRegister: " + writing.requiredRegister + "\nMindestens " + writing.minWords + " Wörter."
         show(b) {
-            renderVisualProductionBeat(b, AdaptiveProductionEvalUiState.Idle, Color(0xFFB9A5FF), { _, _, _ -> }, {}, {}, writingEvalState = WritingEvalUiState.Success(res))
+            renderVisualProductionBeat(b, AdaptiveProductionEvalUiState.Idle, Color(0xFFB9A5FF), { _, _, _ -> }, {}, {},
+                writingEvalState = WritingEvalUiState.Success(WritingSubmissionRequest(writing.id, task, draft), res, 1))
         }
+        compose.onNodeWithTag("writing-draft-editor").performScrollTo().performTextReplacement(draft)
         shot("rooms_writing_feedback")
     }
 

@@ -189,8 +189,10 @@ fun VisualSessionBeat(
     onSubmitQuizProbe: (com.example.domain.model.C1QuizItem, Int, Long, Boolean) -> Unit,
     onEvaluateSituationReply: (String, String, String, String, C1Pillar) -> Unit,
     onEvaluateAdaptiveProduction: (com.example.data.local.AdaptiveLearningTaskEntity, com.example.domain.model.AdaptiveProductionPrompt, String) -> Unit,
-    onEvaluateWriting: (String, String, Boolean, String?) -> Unit = { _, _, _, _ -> },
-    onSaveWritingSubmission: (String, String, String, String?, com.example.domain.model.WritingDiagnosticResult) -> Unit = { _, _, _, _, _ -> },
+    onEvaluateWriting: (com.example.ui.WritingSubmissionRequest) -> Unit = {},
+    onRetryWriting: ((com.example.ui.WritingSubmissionRequest) -> Unit)? = null,
+    onInvalidateWriting: (String) -> Unit = {},
+    onSaveWritingSubmission: suspend (String, String, String, String?, com.example.domain.model.WritingDiagnosticResult) -> Boolean = { _, _, _, _, _ -> false },
     onResetAdaptiveProductionEval: () -> Unit,
     onResetSituationEval: () -> Unit,
     onConcludeStint: (Int, Long, Int) -> Unit,
@@ -356,6 +358,8 @@ fun VisualSessionBeat(
                             onComplete = { onBeatCompleted(beat.id, beat.beatType.name) },
                             writingEvalState = writingEvalState,
                             onEvaluateWriting = onEvaluateWriting,
+                            onRetryWriting = onRetryWriting,
+                            onInvalidateWriting = onInvalidateWriting,
                             onSaveWritingSubmission = onSaveWritingSubmission
                         )
                     }

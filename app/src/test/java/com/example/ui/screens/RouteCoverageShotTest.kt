@@ -64,9 +64,9 @@ class RouteCoverageShotTest : BeatShotTestBase() {
                 writingEvalState = WritingEvalUiState.Idle,
                 onEvaluate = { _, _, _ -> },
                 onReset = {},
-                onEvaluateWriting = { _, _, _, _ -> },
+                onEvaluateWriting = {},
                 onRetryWriting = null,
-                onSaveWritingSubmission = { _, _, _, _, _ -> },
+                onSaveWritingSubmission = { _, _, _, _, _ -> false },
                 onResetWritingEval = {},
                 onBack = {}
             )
