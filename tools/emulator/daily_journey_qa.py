@@ -180,7 +180,7 @@ def require_player(stem):
 
 
 
-def scored_grammar(ns):
+def scored_grammar(ns, phase):
     # This is the authored local fallback observed on the exact main device.
     # Require the actual prompt and the exact option to avoid treating generic advancement as an answer.
     prompt = 'Wie fangen Sie eine Unterbrechung im Meeting souverän ab?'
@@ -195,10 +195,11 @@ def scored_grammar(ns):
                 # The prompt can scroll off the viewport, so keep its last visible frame as well.
                 seen_prompt = any(prompt in p.read_text() for p in OUT.glob('03-grammar-*.xml'))
                 assert seen_prompt or matching(ns, (prompt,)) is not None, 'Answer appeared without the expected local prompt'
-                snapshot('03-grammar-actual-answer')
+                snapshot(f'03-grammar-{phase}-actual-answer')
                 tap(answer)
+                daily_db(f'03-grammar-{phase}-immediate-db')
                 for k in range(5):
-                    ns = snapshot(f'03-grammar-feedback-{k}')
+                    ns = snapshot(f'03-grammar-{phase}-feedback-{k}')
                     if any(x.startswith('Richtig · ') for x in labels(ns)):
                         return ns
                     scroll(ns, 'down')
@@ -270,7 +271,19 @@ def main():
     tap(matching(ns, BEGIN))
     ns = require_player('03-actual-first-activity')
     assert step(ns)[0] == 1
-    ns = scored_grammar(ns)
+    ns = scored_grammar(ns, 'first')
+    first = daily_db('03-first-accepted-grammar')
+    assert sum(item[1] == 'VISUAL_CHECKPOINT' and item[3] == 100 for item in first['scored_items'] if item not in before['scored_items']) == 1, first
+    adb('shell', 'input', 'keyevent', 4)
+    ns = wait('03-reopen-confirm', lambda n: matching(n, ('Verlassen',)))
+    tap(matching(ns, ('Verlassen',)))
+    ns = record_home_path(wait('03-reopen-home', home), '03-reopen')
+    open_today(ns)
+    ns = wait('03-reopen-cover', lambda nodes: matching(nodes, BEGIN))
+    tap(matching(ns, BEGIN))
+    ns = scored_grammar(require_player('03-reopened-exercise'), 'replay')
+    replay = daily_db('03-grammar-replay-db')
+    assert replay['scored_items'] == first['scored_items'], (first, replay)
     ns = require_player('03-after-grammar')
     if step(ns)[0] == 1:
         cont = matching(ns, MAIN)
