@@ -88,7 +88,9 @@ def scroll(ns, direction):
 def wait(name, predicate, attempts=12):
     for _ in range(attempts):
         ns = snapshot()
-        if predicate(ns):
+        result = predicate(ns)
+        # XML leaf nodes have false truthiness despite matching an enabled control.
+        if result is True or isinstance(result, ET.Element):
             return snapshot(name)
         time.sleep(1)
     ns = snapshot(name + '-BLOCKED')
@@ -102,12 +104,13 @@ def home(ns):
 def record_home_path(ns, stem):
     for i in range(5):
         if any('Als Nächstes' in x for x in labels(ns)):
-            snapshot(stem + '-path')
+            scroll(ns, 'down')
+            ns = snapshot(stem + '-path')
             break
         scroll(ns, 'down')
         ns = snapshot()
     for _ in range(7):
-        if cta(ns):
+        if cta(ns) is not None:
             break
         scroll(ns, 'up')
         ns = snapshot()
@@ -173,7 +176,7 @@ def step(ns):
 
 
 def require_player(stem):
-    return wait(stem, lambda ns: step(ns) is not None and not home(ns) and not matching(ns, BEGIN))
+    return wait(stem, lambda ns: step(ns) is not None and not home(ns) and matching(ns, BEGIN) is None)
 
 
 def choose_reading_answer(ns, stem):
@@ -310,7 +313,7 @@ def main():
 
     moves = ['scored reading', 'deliberate skip']
     for i in range(10):
-        if matching(ns, DEBRIEF) or step(ns) is None:
+        if matching(ns, DEBRIEF) is not None or step(ns) is None:
             break
         cont = matching(ns, MAIN)
         if cont is not None:
