@@ -28,7 +28,7 @@ run_gradle() {
 }
 # No build task or local user data exists at this phase. The dedicated UID has no direct egress.
 sudo install -d -o sonareqa -g sonareqa -m 0755 "$qa_home" "$qa_home/gradle" "$qa_home/gradle/caches" "$qa_home/.android" "$harness"
-# Stage only the immutable product and the four QA harness files. Source
+# Stage only the immutable product and the enumerated QA harness files. Source
 # checkout and runner-private ancestors remain untouched. The transfer is local only.
 test "$(git -C "$source_product" rev-parse HEAD)" = "$product_sha"
 # Preserve the depth-1 checkout boundary. This file-transport fetch configures no remote.
@@ -36,7 +36,7 @@ sudo git init --quiet "$product"
 sudo env -u GIT_PROTOCOL_FROM_USER GIT_ALLOW_PROTOCOL=file GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0="$source_product"     git -C "$product" fetch --quiet --update-shallow --depth=1 --no-tags "file://$source_product" HEAD
 sudo git -C "$product" checkout --quiet --detach "$product_sha"
 sudo install -o sonareqa -g sonareqa -m 0600 "$source_product/debug.keystore" "$product/debug.keystore"
-for file in daily_journey_qa.py qa_gradle_repo_proxy.py qa_gradle_prefetch.init.gradle qa_gradle_offline_build.sh; do
+for file in daily_journey_qa.py cold_reopen_qa.py AuditColdReopenDeviceFixture.kt qa_gradle_repo_proxy.py qa_gradle_prefetch.init.gradle qa_gradle_offline_build.sh; do
     sudo install -o sonareqa -g sonareqa -m 0644 "$source_harness/$file" "$harness/$file"
 done
 # Stage the already-provisioned, pinned Gradle; the Actions installation parent
@@ -82,7 +82,7 @@ qa_require -r "$product/app/build.gradle.kts"
 qa_require -r "$product/debug.keystore"
 qa_require -w "$product"
 qa_require -w "$qa_home/gradle/caches"
-for f in daily_journey_qa.py qa_gradle_repo_proxy.py qa_gradle_prefetch.init.gradle qa_gradle_offline_build.sh; do
+for f in daily_journey_qa.py cold_reopen_qa.py AuditColdReopenDeviceFixture.kt qa_gradle_repo_proxy.py qa_gradle_prefetch.init.gradle qa_gradle_offline_build.sh; do
     qa_require -r "$harness/$f"
 done
 qa_require -x "$ANDROID_HOME/platform-tools/adb"
@@ -136,4 +136,17 @@ sudo ip6tables -C OUTPUT -m owner --uid-owner "$qa_uid" -j REJECT
 # internal cache file layout. Force real configuration with the proxy stopped.
 run_gradle "$gradle_bin" "${common[@]}" --offline --no-configuration-cache help
 run_gradle "$gradle_bin" "${common[@]}" --offline :app:assembleDebug
+# The immutable debug app is built before any test-only fixture is staged.
+fixture='app/src/androidTest/java/com/example/AuditColdReopenDeviceFixture.kt'
+run_gradle bash -eu -c '
+    test ! -e "$1"
+    cp -- "$2" "$1"
+    [[ $(git status --porcelain --untracked-files=all) == "?? $1" ]]
+' fixture "$fixture" "$harness/AuditColdReopenDeviceFixture.kt"
+sha256sum "$source_harness/AuditColdReopenDeviceFixture.kt" | awk '{print "fixture_sha256=" $1}' >> "$GITHUB_WORKSPACE/offline-evidence/identity.txt"
+app_apk='app/build/outputs/apk/debug/app-debug.apk'
+product_apk_hash=$(run_gradle sha256sum "$app_apk" | cut -d' ' -f1)
+run_gradle "$gradle_bin" "${common[@]}" --offline :app:assembleDebugAndroidTest
+# The test-source addition must not modify the already built, never-uploaded product APK.
+test "$(run_gradle sha256sum "$app_apk" | cut -d' ' -f1)" = "$product_apk_hash"
 run_gradle git diff --exit-code HEAD --

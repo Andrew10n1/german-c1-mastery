@@ -7,8 +7,9 @@ gradle.projectsEvaluated {
             gradle.rootProject.allprojects.each { p ->
                 p.configurations.findAll { c ->
                     def n = c.name.toLowerCase(java.util.Locale.ROOT)
-                    c.canBeResolved && !n.contains('test') && (
+                    c.canBeResolved && (!n.contains('test') || (p.path == ':app' && n.startsWith('debugandroidtest'))) && (
                         n.endsWith('debugcompileclasspath') || n.endsWith('debugruntimeclasspath') ||
+                        n == 'debugandroidtestcompileclasspath' || n == 'debugandroidtestruntimeclasspath' ||
                         n.startsWith('kspdebug') || n == 'kotlincompilerclasspath' || n == 'kotlinbuildtoolsapiclasspath' ||
                         n == 'androidapis' || n == 'androidjdkimage' || n == 'androidaapt2'
                     )

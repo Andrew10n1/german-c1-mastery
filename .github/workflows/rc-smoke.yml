@@ -1,10 +1,10 @@
-name: QA only - exact offline daily UX proof
+name: QA only - exact offline synthetic cold reopen
 
 on:
   workflow_dispatch:
     inputs:
-      probe_daily_journey:
-        description: "Run the offline daily study journey"
+      probe_cold_reopen:
+        description: "Run synthetic cold-reopen proofs"
         type: boolean
         default: false
 
@@ -17,9 +17,9 @@ env:
 
 jobs:
   smoke:
-    if: ${{ inputs.probe_daily_journey && startsWith(github.ref, 'refs/heads/qa/exact-offline-audit-') }}
+    if: ${{ inputs.probe_cold_reopen && startsWith(github.ref, 'refs/heads/qa/exact-cold-reopen-audit-') }}
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 60
     steps:
       - name: Require a pinned audit-build identity before checkout
         shell: bash
@@ -33,6 +33,8 @@ jobs:
           path: harness
           sparse-checkout: |
             tools/emulator/daily_journey_qa.py
+            tools/emulator/cold_reopen_qa.py
+            tools/emulator/AuditColdReopenDeviceFixture.kt
             tools/emulator/qa_gradle_repo_proxy.py
             tools/emulator/qa_gradle_prefetch.init.gradle
             tools/emulator/qa_gradle_offline_build.sh
@@ -95,7 +97,7 @@ jobs:
 
       - name: Resolve from official repositories once, then prove and build offline
         shell: bash
-        timeout-minutes: 25
+        timeout-minutes: 35
         run: |
           sudo useradd --system --user-group --no-create-home --shell /usr/sbin/nologin sonareqa
           bash "$GITHUB_WORKSPACE/harness/tools/emulator/qa_gradle_offline_build.sh"
@@ -121,15 +123,17 @@ jobs:
           adb shell input keyevent 82
           cd "/tmp/sonare-gradle-${SONARE_PRODUCT_SHA:0:8}-${GITHUB_RUN_ID}/product"
           adb install app/build/outputs/apk/debug/app-debug.apk
+          mapfile -t test_apks < <(find app/build/outputs/apk/androidTest -type f -name '*-androidTest.apk' | sort)
+          test "${#test_apks[@]}" = '1'
+          adb install -t "${test_apks[0]}"
           status=0
-          python3 -u "$GITHUB_WORKSPACE/harness/tools/emulator/daily_journey_qa.py" || status=$?
+          python3 -u "$GITHUB_WORKSPACE/harness/tools/emulator/cold_reopen_qa.py" || status=$?
           printf 'exit=%s\n' "$status" > "$GITHUB_WORKSPACE/offline-evidence/verdict.txt"
           # Explicit synthetic-screen allow list. No APK, databases, raw logs or XML.
-          for f in emulator-shots/03-grammar-first-feedback-{0,1,2,3,4}.png \
-              emulator-shots/03-reopen-confirm.png emulator-shots/03-reopen-stay.png \
-              emulator-shots/04-active-back-confirmation.png emulator-shots/04-partial-restart-home.png \
-              emulator-shots/04-resumed-active-beat.png emulator-shots/04-debrief.png \
-              emulator-shots/07-heute-cold-restart.png emulator-shots/08-next-cover-restored.png; do
+          for f in emulator-shots/cold-reviewed-before-{first,cold}-{notice,after-dismissal}.png \
+              emulator-shots/cold-reviewed-after-{first,cold}-{notice,after-dismissal}.png \
+              emulator-shots/cold-legacy-{first,reopen,before-explicit-leave}-receipt.png \
+              emulator-shots/cold-legacy-after-explicit-leave.png; do
             if [ -f "$f" ]; then cp "$f" "$GITHUB_WORKSPACE/offline-evidence/"; fi
           done
           exit "$status"
@@ -153,7 +157,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: exact-offline-daily-ux-${{ env.SONARE_PRODUCT_SHA }}
+          name: exact-offline-cold-reopen-${{ env.SONARE_PRODUCT_SHA }}
           path: |
             offline-evidence/identity.txt
             offline-evidence/verdict.txt
