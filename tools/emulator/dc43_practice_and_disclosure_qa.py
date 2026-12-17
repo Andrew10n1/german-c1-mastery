@@ -52,13 +52,47 @@ def input_field(ns):
                  n.get('package') == PKG and n.get('enabled') == 'true'), None)
 
 
+def field_text(node):
+    return ' '.join(node.get('text', '').split()) if node is not None else ''
+
+
+def keyboard_visible():
+    # An activity-level Back when no IME is open can leave the whole practice route.
+    flags = adb('shell', 'dumpsys', 'input_method', timeout=12).decode('utf-8', errors='replace')
+    return bool(re.search(r'\bm(?:InputShown|IsInputViewShown)\s*=\s*true\b', flags))
+
+
+def wait_for_field(predicate, failure_frame, problem, attempts=6):
+    for _ in range(attempts):
+        ns = snapshot()
+        node = input_field(ns)
+        if node is not None and predicate(node):
+            return node
+        time.sleep(0.25)
+    ns = snapshot(failure_frame)
+    node = input_field(ns)
+    print(f'{problem}; practice={has(ns, "Schreib, was du hörst.")} field={node is not None} '
+          f'focused={node.get("focused") if node is not None else None} chars={len(field_text(node))}', flush=True)
+    raise AssertionError(problem)
+
+
 def enter_input(text):
     require(re.fullmatch(r'[A-Za-z ]+', text), 'QA input must be fixed ASCII dummy text')
     _, node = locate(input_field)
     tap(node)
-    adb('shell', 'input', 'text', text.replace(' ', '%s'))
-    adb('shell', 'input', 'keyevent', 'KEYCODE_BACK')
-    require(has(snapshot(), text), 'Typed dummy text was not present after closing keyboard')
+    wait_for_field(lambda n: n.get('focused') == 'true', 'dc43-practice-input-focus-blocked',
+                   'The actual Sonare dictation field did not receive focus')
+    # Wait for editor focus first. Verify the specific EditText value before
+    # changing IME state; a generic label match can mistake another UI element.
+    adb('shell', 'input', 'text', text.replace(' ', '%s'), timeout=35)
+    wait_for_field(lambda n: field_text(n) == text, 'dc43-practice-input-entry-blocked',
+                   'The focused Sonare EditText did not receive the complete dummy string')
+    ime_was_open = keyboard_visible()
+    print(f'Diktat input entered: {len(text)} chars; IME open={ime_was_open}', flush=True)
+    if ime_was_open:
+        adb('shell', 'input', 'keyevent', 'KEYCODE_BACK')
+        wait_for_field(lambda n: field_text(n) == text, 'dc43-practice-input-ime-blocked',
+                       'Closing the verified IME left the practice route or changed its input')
 
 
 def screenshot_check(stem, enabled):
