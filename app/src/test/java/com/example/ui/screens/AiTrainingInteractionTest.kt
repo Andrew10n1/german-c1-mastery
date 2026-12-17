@@ -194,6 +194,7 @@ class AiTrainingInteractionTest {
     @Test
     fun debrief_showsFeedback_acceptFires() {
         var accepted = false
+        var closed = false
         val debrief = CoachDebrief(
             sessionTitleDe = "Sprachgefühl · Sprechfokus",
             durationMinutes = 14,
@@ -219,7 +220,7 @@ class AiTrainingInteractionTest {
                     onAccept = { accepted = true },
                     onAdjust = {},
                     onDisagree = {},
-                    onClose = {}
+                    onClose = { closed = true }
                 )
             }
         }
@@ -232,10 +233,14 @@ class AiTrainingInteractionTest {
         // the old assert on it was stale; removed rather than weakened.
         compose.onNodeWithText("1. Wiederholung").assertExists()
         compose.onNodeWithText("Coach-Vorschlag: Nächste Session: 15 Min, Schreibfokus").assertExists()
-        compose.onNodeWithText("Weiter").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("debrief_continue").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Zurück").assertExists()
         compose.onNodeWithText("Ja, klingt gut").performScrollTo().assertIsDisplayed().performClick()
         compose.waitForIdle()
+        compose.runOnIdle { assertTrue(accepted) }
         compose.onNodeWithText("Coach-Vorschlag: Nächste Session: 15 Min, Schreibfokus (Plan bestätigt)").assertExists()
+        compose.onNodeWithTag("debrief_continue").performScrollTo().performClick()
+        compose.runOnIdle { assertTrue(closed) }
     }
 
     @Test
