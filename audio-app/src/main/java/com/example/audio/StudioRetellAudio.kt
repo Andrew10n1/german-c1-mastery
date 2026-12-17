@@ -12,7 +12,7 @@ import java.io.File
 /** In-exercise recordings only. All recorder/player methods are called on the main thread. */
 class StudioRetellAudio(context: Context) {
     private val app = context.applicationContext
-    private val root = File(app.cacheDir, "studio-retell")
+    private val root = File(app.cacheDir, CACHE_DIRECTORY)
     private val retained = mutableSetOf<File>()
     private var recorder: MediaRecorder? = null
     private var pending: File? = null
@@ -24,9 +24,7 @@ class StudioRetellAudio(context: Context) {
         stopPlayback()
         return runCatching {
             root.mkdirs()
-            val cutoff = System.currentTimeMillis() - 86_400_000L
-            root.listFiles()?.filter { it.name.startsWith("take-") && it.lastModified() < cutoff }?.forEach { it.delete() }
-            val file = File.createTempFile("take-", ".m4a", root)
+            val file = File.createTempFile(TAKE_PREFIX, TAKE_SUFFIX, root)
             pending = file
             val next = if (Build.VERSION.SDK_INT >= 31) MediaRecorder(app) else MediaRecorder()
             recorder = next
@@ -97,6 +95,21 @@ class StudioRetellAudio(context: Context) {
         stopPlayback()
         retained.forEach { it.delete() }
         retained.clear()
+    }
+
+    companion object {
+        private const val CACHE_DIRECTORY = "studio-retell"
+        private const val TAKE_PREFIX = "take-"
+        private const val TAKE_SUFFIX = ".m4a"
+
+        /** Call once at process startup, before any Studio recorder owns a file. */
+        fun discardOrphanedTakes(cacheDir: File) {
+            File(cacheDir, CACHE_DIRECTORY).listFiles()?.forEach { file ->
+                if (file.isFile && file.name.startsWith(TAKE_PREFIX) && file.name.endsWith(TAKE_SUFFIX)) {
+                    file.delete()
+                }
+            }
+        }
     }
 }
 
