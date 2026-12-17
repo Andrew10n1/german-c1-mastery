@@ -647,29 +647,75 @@ class DiagnosticController(
     suspend fun applyPlacementResult(result: PlacementEngine.PlacementResult) {
         // 7 Dec 2026: a retake used to zero attempts/correct/streak/slides for every pillar (REPLACE
         // upsert), wiping real practice history. Keep the history, only re-measure the mastery.
+        val measured = result.measuredPillars
+        if (measured.isEmpty()) return
         val existing = dao.getAllPillarMasteryOnce().associateBy { it.pillarId }
-        for (placed in result.placedPillars) {
-            val prev = existing[placed.pillar.id]
-            dao.upsertPillarMastery(
-                PillarMasteryEntity(
-                    pillarId = placed.pillar.id,
-                    masteryScore = placed.masteryScore,
-                    confidenceSigma = placed.confidenceSigma,
-                    targetDifficultyTier = placed.targetDifficultyTier,
-                    attemptsCount = prev?.attemptsCount ?: 0,
-                    correctCount = prev?.correctCount ?: 0,
-                    recentStreak = prev?.recentStreak ?: 0,
-                    visualSlidesCompleted = prev?.visualSlidesCompleted ?: 0,
-                    lastPracticedAt = System.currentTimeMillis(),
-                    activityCompletionCount = prev?.activityCompletionCount ?: 0
-                )
-            )
-        }
+        placementUpdates(measured, existing).forEach { dao.upsertPillarMastery(it) }
         recalibrateIrt()
         val config = dao.getControllerConfigOnce()
-        if (config != null) {
-            dao.upsertControllerConfig(config.copy(diagnosticCalibrated = result.calibrated))
+        if (config != null && result.calibrated && !config.diagnosticCalibrated) {
+            dao.upsertControllerConfig(config.copy(diagnosticCalibrated = true))
         }
+    }
+
+    private fun placementUpdates(
+        measured: List<PlacementEngine.PlacedPillar>, existing: Map<String, PillarMasteryEntity>
+    ): List<PillarMasteryEntity> = measured.map { placed ->
+        val prev = existing[placed.pillar.id]
+        PillarMasteryEntity(
+            pillarId = placed.pillar.id, masteryScore = placed.masteryScore,
+            confidenceSigma = placed.confidenceSigma, targetDifficultyTier = placed.targetDifficultyTier,
+            attemptsCount = prev?.attemptsCount ?: 0, correctCount = prev?.correctCount ?: 0,
+            recentStreak = prev?.recentStreak ?: 0, visualSlidesCompleted = prev?.visualSlidesCompleted ?: 0,
+            lastPracticedAt = prev?.lastPracticedAt ?: 0L,
+            activityCompletionCount = prev?.activityCompletionCount ?: 0
+        )
+    }
+
+    private fun checkInUpdates(blended: List<CheckIn.BlendedPillar>, existing: Map<String, PillarMasteryEntity>) = blended.mapNotNull { b ->
+        existing[b.pillar.id]?.let { prev ->
+            prev.copy(
+                masteryScore = b.after,
+                confidenceSigma = b.sigmaAfter,
+                targetDifficultyTier = PsychometricMathEngine.selectDifficultyTier(b.after, b.sigmaAfter, prev.targetDifficultyTier)
+            )
+        }
+    }
+
+    /** Visible completion path: Room mastery + receipt are atomic; each history file uses that receipt as its dedupe key. */
+    suspend fun completePlacementMeasurement(
+        state: PlacementCat.State,
+        result: PlacementEngine.PlacementResult,
+        checkIn: Boolean,
+        historyDir: java.io.File,
+        nowMs: Long = System.currentTimeMillis()
+    ): String? {
+        if (!result.hasMeasuredEvidence) return if (checkIn) CheckIn.blendSentence(emptyList()) else null
+        val stateHash = java.security.MessageDigest.getInstance("SHA-256")
+            .digest(state.encode().toByteArray(Charsets.UTF_8)).joinToString("") { "%02x".format(it.toInt() and 0xff) }
+        val completionId = "placement:${if (checkIn) "check-in" else "initial"}:$stateHash"
+        val known = dao.getControllerDecisionById(completionId)
+        val receipt = known ?: run {
+            val existing = dao.getAllPillarMasteryOnce().associateBy { it.pillarId }
+            val current = result.measuredPillars.mapNotNull { placed ->
+                existing[placed.pillar.id]?.let { placed.pillar to (it.masteryScore to it.confidenceSigma) }
+            }.toMap()
+            val blended = if (checkIn) CheckIn.blend(current, result) else emptyList()
+            val updates = if (checkIn) checkInUpdates(blended, existing) else placementUpdates(result.measuredPillars, existing)
+            val proposed = ControllerDecisionRecordEntity(
+                decisionId = completionId, decisionType = "PLACEMENT_COMPLETION",
+                selectedAction = if (checkIn) "check-in" else "placement",
+                rationale = if (checkIn) CheckIn.blendSentence(blended) else "Answered placement areas only.",
+                evidenceObservationIdsJson = "[]", controllerVersion = "placement-completion-v1", createdAt = nowMs
+            )
+            dao.commitPlacementCompletion(proposed, updates, !checkIn && result.calibrated).also {
+                if (it == proposed && updates.isNotEmpty()) recalibrateIrt()
+            }
+        }
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            CheckInProgress.recordMeasurement(historyDir, result, receipt.createdAt, receipt.decisionId)
+        }
+        return receipt.rationale.takeIf { checkIn }
     }
 
     /**
@@ -683,16 +729,7 @@ class DiagnosticController(
             existing[placed.pillar.id]?.let { placed.pillar to (it.masteryScore to it.confidenceSigma) }
         }.toMap()
         val blended = CheckIn.blend(current, result)
-        for (b in blended) {
-            val prev = existing[b.pillar.id] ?: continue
-            dao.upsertPillarMastery(
-                prev.copy(
-                    masteryScore = b.after,
-                    confidenceSigma = b.sigmaAfter,
-                    targetDifficultyTier = PsychometricMathEngine.selectDifficultyTier(b.after, b.sigmaAfter, prev.targetDifficultyTier)
-                )
-            )
-        }
+        checkInUpdates(blended, existing).forEach { dao.upsertPillarMastery(it) }
         if (blended.isNotEmpty()) recalibrateIrt()
         return blended
     }

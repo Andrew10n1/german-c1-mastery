@@ -224,7 +224,7 @@ class PlacementFourSkillTest {
 
     @Test fun `blend sentence is honest about small moves`() {
         val cur = C1Pillar.entries.associateWith { 50f to 10f }
-        assertTrue(CheckIn.blendSentence(CheckIn.blend(cur, result(placed(C1Pillar.RHETORIK, 50f, 6f, 2)))).contains("bestätigt"))
+        assertTrue(CheckIn.blendSentence(CheckIn.blend(cur, result(placed(C1Pillar.RHETORIK, 50f, 6f, 2)))).contains("keine nennenswerte Änderung"))
         val moved = CheckIn.blendSentence(CheckIn.blend(cur, result(placed(C1Pillar.RHETORIK, 80f, 6f, 2))))
         assertTrue(moved.contains("leicht") && moved.contains("gedämpft"))
     }

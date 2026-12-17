@@ -405,24 +405,10 @@ class MainViewModel internal constructor(
             val bank = if (excludeUnansweredSkills.isEmpty()) _placementItems.value
             else _placementItems.value.filter { it.skill !in excludeUnansweredSkills || it.id in answeredIds }
             val result = PlacementCat.result(bank, state, config)
-            // A Check-in only adds a point to the level history; it never rewrites the learner model or the placement flag.
-            if (!checkIn) diagnosticController.applyPlacementResult(result)
-            // 10 Dec 2026 (owner): a Check-in also nudges the learner model toward the measured level, damped (CheckIn.blend).
-            else _checkInBlendNote.value = runCatching {
-                com.example.domain.engine.CheckIn.blendSentence(diagnosticController.applyCheckInBlend(result))
-            }.getOrNull()
-            // 8 Dec 2026 (Verlauf): one append-only point per finished adaptive placement (never back-filled).
-            result.cat?.let { cat ->
-                kotlinx.coroutines.withContext(Dispatchers.IO) {
-                    com.example.domain.engine.LevelHistoryStore(progressDir()).append(
-                        System.currentTimeMillis(), cat.theta.toDouble(), cat.standardError.toDouble(), cat.band.labelDe, result.calibrated
-                    )
-                    // 12 Dec 2026 (C1-Check): per-skill estimates too, so the next check can say what moved.
-                    com.example.domain.engine.CheckInSkillStore(progressDir()).append(System.currentTimeMillis(), cat.skills)
-                }
-            }
+            val blendNote = diagnosticController.completePlacementMeasurement(state, result, checkIn, progressDir())
+            if (checkIn) _checkInBlendNote.value = blendNote
             _placementResult.value = result
-            if (!checkIn) _placementPending.value = !result.calibrated
+            if (!checkIn) _placementPending.value = diagnosticController.isPlacementPending()
             if (checkIn) {
                 checkInDraft = null
                 checkInDraftSkipSpeaking = false

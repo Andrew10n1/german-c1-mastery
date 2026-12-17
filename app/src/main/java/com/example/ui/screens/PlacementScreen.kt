@@ -65,7 +65,6 @@ import com.example.domain.engine.PlacementEngine
 import com.example.ui.MainViewModel
 import com.example.ui.ds.BigScore
 import com.example.ui.ds.DaylightLabel
-import com.example.ui.ds.DaylightRadar
 import com.example.ui.ds.DsButton
 import com.example.ui.ds.DsButtonTone
 import com.example.ui.ds.DsSkeletonLines
@@ -114,7 +113,12 @@ internal fun PlacementResultScreen(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Spacer(Modifier.height(18.dp))
-        if (cat != null) {
+        if (!r.hasMeasuredEvidence) {
+            Text("KEINE AUSWERTUNG", style = DaylightLabel, color = ac.glow, modifier = Modifier.fillMaxWidth())
+            Spacer(Modifier.height(12.dp))
+            Text("Es wurden keine Antworten ausgewertet. Dein bisheriger Stand bleibt unverändert.",
+                style = LabelBody, color = Color.White, modifier = Modifier.fillMaxWidth().testTag("placement_no_evidence"))
+        } else if (cat != null) {
             Text(if (checkIn) "DEIN CHECK-IN · SCHÄTZUNG" else "DEINE EINSTUFUNG · SCHÄTZUNG", style = DaylightLabel, color = ac.glow, modifier = Modifier.fillMaxWidth())
             Spacer(Modifier.height(18.dp))
             Text(
@@ -123,7 +127,6 @@ internal fun PlacementResultScreen(
                 style = daylightSerif(72.sp),
                 color = Color.White
             )
-            Text(cat.band.hintDe, modifier = Modifier.fillMaxWidth(), style = daylightSerif(22.sp), color = Color.White.copy(alpha = 0.85f))
             Spacer(Modifier.height(14.dp))
             Text(
                 placementBandSentence(cat),
@@ -145,8 +148,8 @@ internal fun PlacementResultScreen(
             PlacementBandStrip(cat, ac)
             Spacer(Modifier.height(14.dp))
             Text(
-                "Eine Schätzung aus ${cat.answered} Fragen, keine GER-Prüfung und kein Zertifikat. " +
-                    "Ein zweiter Durchgang kann etwas anders ausfallen.",
+                "Schätzung zu den bearbeiteten Aufgaben (${cat.answered} Antworten). " +
+                    "Kein allgemeines Sprachniveau, keine GER-Prüfung und kein Zertifikat.",
                 modifier = Modifier.fillMaxWidth(),
                 style = LabelBody,
                 color = Color.White.copy(alpha = 0.75f)
@@ -163,17 +166,17 @@ internal fun PlacementResultScreen(
                 textAlign = TextAlign.Center
             )
         }
-        if (checkIn) {
+        if (checkIn && r.hasMeasuredEvidence) {
             Spacer(Modifier.height(10.dp))
             Text(
-                (blendNote ?: "Das Check-in ergänzt deine Verlaufslinie.") +
+                (blendNote ?: "Das Check-in wertet die bearbeiteten Aufgaben aus.") +
                     " Weil es kürzer ist als die erste Einstufung, ist die Spanne größer.",
                 modifier = Modifier.fillMaxWidth().testTag("checkin_result_note"),
                 style = LabelBody,
                 color = Color.White.copy(alpha = 0.8f)
             )
         }
-        if (checkIn && rangeLines.isNotEmpty()) {
+        if (checkIn && r.hasMeasuredEvidence && rangeLines.isNotEmpty()) {
             Spacer(Modifier.height(22.dp))
             Text("DEIN NIVEAU, VORHER UND JETZT", style = DaylightLabel, color = Color.White.copy(alpha = 0.7f), modifier = Modifier.fillMaxWidth())
             rangeLines.forEach { line ->
@@ -188,7 +191,7 @@ internal fun PlacementResultScreen(
                 color = Color.White.copy(alpha = 0.75f)
             )
         }
-        if (checkIn && comparison.isNotEmpty()) {
+        if (checkIn && r.hasMeasuredEvidence && comparison.isNotEmpty()) {
             Spacer(Modifier.height(22.dp))
             Text("SEIT DEM CHECK DAVOR", style = DaylightLabel, color = Color.White.copy(alpha = 0.7f), modifier = Modifier.fillMaxWidth())
             comparison.forEach { line ->
@@ -203,11 +206,10 @@ internal fun PlacementResultScreen(
                 color = Color.White.copy(alpha = 0.75f)
             )
         }
-        if (!r.calibrated) {
+        if (r.hasMeasuredEvidence && !r.calibrated) {
             Spacer(Modifier.height(10.dp))
             Text(
-                if (checkIn) "Vorläufig. Für mindestens einen Bereich fehlt noch eine Antwort."
-                else "Vorläufig. Je Bereich fehlen noch mindestens zwei Antworten.",
+                "Vorläufig: Nicht alle Grammatikbereiche haben genug Antworten für eine Einstufung.",
                 modifier = Modifier.fillMaxWidth(),
                 style = LabelBody,
                 color = Color.White.copy(alpha = 0.8f)
@@ -216,11 +218,11 @@ internal fun PlacementResultScreen(
         val measuredSkills = cat?.skills.orEmpty().filter { it.answered > 0 }
         if (measuredSkills.isNotEmpty()) {
             Spacer(Modifier.height(24.dp))
-            Text("DEINE FERTIGKEITEN", style = DaylightLabel, color = Color.White.copy(alpha = 0.7f), modifier = Modifier.fillMaxWidth())
+            Text("WAS DIE AUFGABEN MESSEN", style = DaylightLabel, color = Color.White.copy(alpha = 0.7f), modifier = Modifier.fillMaxWidth())
             Spacer(Modifier.height(6.dp))
             measuredSkills.forEach { sk ->
                 Row(Modifier.fillMaxWidth().padding(vertical = 5.dp).testTag("placement_skill_${sk.skill.name.lowercase()}"), verticalAlignment = Alignment.CenterVertically) {
-                    Text(sk.skill.labelDe, modifier = Modifier.weight(1f), style = LabelBody, color = Color.White)
+                    Text(sk.skill.operationDe, modifier = Modifier.weight(1f).padding(end = 12.dp), style = LabelBody, color = Color.White)
                     Text(placementSkillLabel(sk), style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.SemiBold, fontSize = 14.sp), color = Color.White.copy(alpha = 0.75f))
                 }
             }
@@ -228,12 +230,7 @@ internal fun PlacementResultScreen(
         Spacer(Modifier.height(28.dp))
         Text("${r.placedPillars.size} BEREICHE", style = DaylightLabel, color = Color.White.copy(alpha = 0.7f), modifier = Modifier.fillMaxWidth())
         Spacer(Modifier.height(8.dp))
-        DaylightRadar(
-            values = r.placedPillars.sortedBy { it.masteryScore }.map { it.masteryScore / 100f },
-            accent = ac.glow
-        )
-        Spacer(Modifier.height(10.dp))
-        r.placedPillars.sortedBy { it.masteryScore }.forEachIndexed { index, pillar ->
+        r.placedPillars.sortedByDescending { it.answered > 0 }.forEach { pillar ->
             Column(Modifier.fillMaxWidth().padding(vertical = 7.dp)) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text(
@@ -248,12 +245,14 @@ internal fun PlacementResultScreen(
                         color = Color.White.copy(alpha = 0.75f)
                     )
                 }
-                Spacer(Modifier.height(6.dp))
-                Box(Modifier.fillMaxWidth().height(5.dp).clip(RoundedCornerShape(3.dp)).background(Color.White.copy(alpha = 0.14f))) {
-                    Box(
-                        Modifier.fillMaxWidth((pillar.masteryScore / 100f).coerceIn(0f, 1f)).fillMaxHeight()
-                            .background(if (index == 0) Brush.horizontalGradient(listOf(ac.bright, ac.glow)) else Brush.horizontalGradient(listOf(ac.glow, Color.White)))
-                    )
+                if (pillar.answered > 0) {
+                    Spacer(Modifier.height(6.dp))
+                    Box(Modifier.fillMaxWidth().height(5.dp).clip(RoundedCornerShape(3.dp)).background(Color.White.copy(alpha = 0.14f))) {
+                        Box(
+                            Modifier.fillMaxWidth((pillar.masteryScore / 100f).coerceIn(0f, 1f)).fillMaxHeight()
+                                .background(ac.glow)
+                        )
+                    }
                 }
             }
         }
@@ -280,8 +279,11 @@ internal fun PlacementResultScreen(
 }
 
 /** Skill row label: the band, "vorläufig" with a single answer (a skill's estimate rests on a handful of questions). */
-internal fun placementSkillLabel(sk: PlacementCat.SkillEstimate): String =
-    if (sk.answered < 2) "vorläufig, ${sk.band.labelDe}" else sk.band.labelDe
+internal fun placementSkillLabel(sk: PlacementCat.SkillEstimate): String = when {
+    sk.answered == 0 -> "nicht gemessen"
+    sk.answered == 1 -> "1 Antwort"
+    else -> "${sk.answered} Antworten"
+}
 
 /** One honest feedback line after a scored production: how much of the target answer was hit, target form present. */
 internal fun placementProductionFeedback(v: PlacementProduction.Verdict, requiredWords: List<String>): String {
@@ -322,18 +324,19 @@ private fun PlacementSpeakingAnswer(
     if (!speech.isAvailable) {
         // Practically unreachable (Sprechen items are filtered without on-device recognition); never fake a score.
         Text(
-            "Spracherkennung auf dem Gerät ist nicht verfügbar. Diese Aufgabe kann hier nicht bewertet werden.",
+            "Spracherkennung auf dem Gerät ist nicht verfügbar. Es wird kein Transkript bewertet.",
             style = LabelBody.copy(fontSize = 14.sp),
             color = Color.White.copy(alpha = 0.75f),
             modifier = Modifier.testTag("placement_speaking_unavailable")
         )
         if (onSkipSpeaking != null) {
             Spacer(Modifier.height(10.dp))
-            DsButton("Ohne Sprechen-Bewertung fortfahren", onSkipSpeaking, tone = DsButtonTone.Text, tag = "placement_speaking_skip")
+            DsButton("Ohne weitere Transkriptwertung fortfahren", onSkipSpeaking, tone = DsButtonTone.Text, tag = "placement_speaking_skip")
         }
         return
     }
     val transcript = speech.finalTranscription.ifBlank { speech.liveTranscription }
+    val confirmed = if (speech.isListening) null else PlacementProduction.confirmedTranscript(item, speech.finalTranscription, speech.errorMessage)
     if (chosenOption == null) {
         when {
             consent != true -> {
@@ -382,16 +385,12 @@ private fun PlacementSpeakingAnswer(
                 }
                 if (!speech.isListening && speech.finalTranscription.isNotBlank()) {
                     Spacer(Modifier.height(12.dp))
-                    ImmersiveButton("Antwort prüfen", {
-                        val t = speech.finalTranscription
-                        onOptionChosen(
-                            if (item.referenceTextDe != null && item.acceptableAnswersDe.size <= 1) {
-                                PlacementProduction.chosenIndexReadAloud(item.referenceTextDe.orEmpty(), t)
-                            } else {
-                                PlacementProduction.chosenIndex(item.acceptableAnswersDe, item.requiredWordsDe, t)
-                            }
-                        )
-                    }, "placement_speaking_submit", accent = ac)
+                    if (confirmed != null) {
+                        ImmersiveButton("Transkript übernehmen", { onOptionChosen(confirmed) }, "placement_speaking_submit", accent = ac)
+                    } else {
+                        Text("Das Transkript passt nicht eindeutig zur Vorlage. Nimm neu auf oder fahre ohne Wertung fort.",
+                            style = LabelBody, color = Color.White.copy(alpha = 0.8f), modifier = Modifier.testTag("placement_speaking_unmeasured"))
+                    }
                 }
             }
         }
@@ -399,7 +398,7 @@ private fun PlacementSpeakingAnswer(
         if (onSkipSpeaking != null) {
             Spacer(Modifier.height(10.dp))
             DsButton(
-                "Ohne Sprechen-Bewertung fortfahren",
+                "Ohne weitere Transkriptwertung fortfahren",
                 onSkipSpeaking,
                 tone = DsButtonTone.Text,
                 tag = "placement_speaking_skip"
@@ -474,6 +473,7 @@ internal fun placementBandSentence(cat: PlacementCat.Summary): String {
 
 /** Right-hand label of a pillar row: band when measured adaptively, else the legacy "NN / 100". */
 internal fun placementPillarLabel(p: PlacementEngine.PlacedPillar): String {
+    if (p.answered == 0) return "nicht gemessen"
     val band = p.band ?: return "${p.masteryScore.toInt()} / 100"
     return when {
         p.answered < 2 -> "vorläufig"
@@ -628,7 +628,7 @@ internal fun PlacementQuestionContent(
                 Spacer(Modifier.height(12.dp))
                 ImmersiveButton("Antwort prüfen", {
                     onOptionChosen(PlacementDictation.chosenIndex(item.referenceTextDe.orEmpty(), typed))
-                }, "placement_dictation_submit", accent = ac)
+                }, "placement_dictation_submit", accent = ac, enabled = typed.isNotBlank())
             } else if (typed.isNotBlank()) {
                 Spacer(Modifier.height(8.dp))
                 val pct = (PlacementDictation.wordShare(item.referenceTextDe.orEmpty(), typed) * 100).toInt()
@@ -650,7 +650,7 @@ internal fun PlacementQuestionContent(
                 Spacer(Modifier.height(12.dp))
                 ImmersiveButton("Antwort prüfen", {
                     onOptionChosen(PlacementProduction.chosenIndex(item.acceptableAnswersDe, item.requiredWordsDe, typed))
-                }, "placement_production_submit", accent = ac)
+                }, "placement_production_submit", accent = ac, enabled = typed.isNotBlank())
             } else if (typed.isNotBlank()) {
                 Spacer(Modifier.height(8.dp))
                 Text(

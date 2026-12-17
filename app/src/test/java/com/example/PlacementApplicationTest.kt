@@ -180,5 +180,76 @@ class PlacementApplicationTest {
         }
     }
 
+    @Test
+    fun `zero and constrained placement preserve unmeasured rows and restored check-in writes once`() = runTest {
+        controller.ensureInitialized()
+        val dao = db.diagnosticDao()
+        val existing = dao.getAllPillarMasteryOnce().associateBy { it.pillarId }
+        val kept = existing.getValue(C1Pillar.RHETORIK.id).copy(
+            masteryScore = 72f, confidenceSigma = 8f, targetDifficultyTier = 4,
+            attemptsCount = 23, correctCount = 16, recentStreak = 2,
+            visualSlidesCompleted = 6, lastPracticedAt = 91L, activityCompletionCount = 12
+        )
+        val measured = existing.getValue(C1Pillar.KONJUNKTIV.id).copy(masteryScore = 31f, lastPracticedAt = 73L)
+        dao.upsertPillarMastery(kept)
+        dao.upsertPillarMastery(measured)
+        val config = requireNotNull(dao.getControllerConfigOnce()).copy(diagnosticCalibrated = true)
+        dao.upsertControllerConfig(config)
+        val dir = java.nio.file.Files.createTempDirectory("placement-evidence").toFile()
+        try {
+            val levels = com.example.domain.engine.LevelHistoryStore(dir)
+            val skills = com.example.domain.engine.CheckInSkillStore(dir)
+            levels.append(10L, 0.0, 0.7, "B2.2", true)
+            val start = PlacementCat.State(seed = 75L)
+            val noSignal = PlacementCat.result(emptyList(), start)
+            val before = dao.getAllPillarMasteryOnce()
+            val noSignalNote = controller.completePlacementMeasurement(start, noSignal, true, dir, 20L)
+            assertTrue(requireNotNull(noSignalNote).contains("Keine Grammatikbereiche"))
+            assertEquals(before, dao.getAllPillarMasteryOnce())
+            assertEquals(config, dao.getControllerConfigOnce())
+            assertEquals(listOf(10L), levels.load().map { it.timeMs })
+            assertTrue(skills.load().isEmpty())
+            assertTrue(dao.getControllerDecisionRecords().isEmpty())
+
+            val item = PlacementEngine.PlacementItem(
+                "single-fixture", C1Pillar.KONJUNKTIV, 2, "Fixture", listOf("a", "b"), 0, "Fixture"
+            )
+            // A genuinely completed constrained bank, not user abandonment of the normal bank.
+            val truncatedBank = listOf(item)
+            val completed = start.with(PlacementCat.Response(requireNotNull(PlacementCat.nextItem(truncatedBank, start)).id, 0))
+            assertEquals(null, PlacementCat.nextItem(truncatedBank, completed))
+            val partial = PlacementCat.result(truncatedBank, completed)
+            assertEquals(listOf(C1Pillar.KONJUNKTIV), partial.measuredPillars.map { it.pillar })
+            assertFalse(partial.calibrated)
+            controller.completePlacementMeasurement(completed, partial, false, dir, 30L)
+            val afterInitial = dao.getAllPillarMasteryOnce().associateBy { it.pillarId }
+            assertEquals(before.associateBy { it.pillarId } - measured.pillarId, afterInitial - measured.pillarId)
+            assertEquals(measured.lastPracticedAt, afterInitial.getValue(measured.pillarId).lastPracticedAt)
+            assertEquals(config, dao.getControllerConfigOnce())
+            assertFalse(controller.isPlacementPending())
+            assertEquals(listOf(10L, 30L), levels.load().map { it.timeMs })
+            assertEquals(listOf("GRAMMATIK"), skills.load().map { it.skill })
+
+            val checkState = completed.copy(seed = 76L, responses = listOf(PlacementCat.Response(item.id, 1)))
+            val later = PlacementCat.result(truncatedBank, checkState)
+            val note = controller.completePlacementMeasurement(checkState, later, true, dir, 40L)
+            val afterCheckIn = dao.getAllPillarMasteryOnce().associateBy { it.pillarId }
+            assertTrue(afterCheckIn.getValue(measured.pillarId).masteryScore != afterInitial.getValue(measured.pillarId).masteryScore)
+            assertEquals(kept, afterCheckIn.getValue(kept.pillarId))
+            assertEquals(measured.lastPracticedAt, afterCheckIn.getValue(measured.pillarId).lastPracticedAt)
+
+            val restored = requireNotNull(PlacementCat.State.decode(checkState.encode()))
+            val reopened = DiagnosticController(dao, C1CurriculumRepository(context()), geminiService = GeminiC1Service())
+            val repeated = reopened.completePlacementMeasurement(restored, PlacementCat.result(truncatedBank, restored), true, dir, 90L)
+            assertEquals(note, repeated)
+            assertEquals(afterCheckIn, dao.getAllPillarMasteryOnce().associateBy { it.pillarId })
+            assertEquals(listOf(10L, 30L, 40L), levels.load().map { it.timeMs })
+            assertEquals(listOf(30L, 40L), skills.load().map { it.timeMs })
+            assertEquals(2, dao.getControllerDecisionRecords().count { it.decisionType == "PLACEMENT_COMPLETION" })
+        } finally {
+            dir.deleteRecursively()
+        }
+    }
+
     private fun context(): Context = ApplicationProvider.getApplicationContext()
 }

@@ -15,6 +15,14 @@ import java.io.File
 object CheckInProgress {
     private const val Z80 = 1.2816
 
+    /** Record what a completed run actually measured. An empty run adds no history point or due-date reset. */
+    fun recordMeasurement(dir: File, result: PlacementEngine.PlacementResult, timeMs: Long, completionId: String? = null): Boolean {
+        val cat = result.cat?.takeIf { it.answered > 0 && it.theta.isFinite() && it.standardError.isFinite() } ?: return false
+        LevelHistoryStore(dir).append(timeMs, cat.theta.toDouble(), cat.standardError.toDouble(), cat.band.labelDe, result.calibrated, completionId)
+        CheckInSkillStore(dir).append(timeMs, cat.skills, completionId)
+        return true
+    }
+
     enum class Change { UP, DOWN, WITHIN_NOISE }
 
     data class Delta(
@@ -49,7 +57,7 @@ object CheckInProgress {
         if (sorted.size < 2) return null
         val (a, b) = sorted[sorted.size - 2] to sorted.last()
         return Delta(
-            OVERALL, "Gesamt", a.theta, b.theta, a.bandLabelDe, b.bandLabelDe,
+            OVERALL, "Bearbeitete Aufgaben", a.theta, b.theta, a.bandLabelDe, b.bandLabelDe,
             change(a.theta, a.standardError, b.theta, b.standardError)
         )
     }
@@ -70,7 +78,7 @@ object CheckInProgress {
     private val order = listOf("GRAMMATIK", "LESEN", "HOEREN")
 
     fun skillLabel(skill: String): String =
-        PlacementEngine.PlacementSkill.entries.firstOrNull { it.name == skill }?.labelDe ?: skill
+        PlacementEngine.PlacementSkill.entries.firstOrNull { it.name == skill }?.operationDe ?: skill
 
     /** One German line for a delta. Never promises C1; a small change is named as within the range. */
     fun sentence(d: Delta): String = when (d.change) {
@@ -104,7 +112,7 @@ object CheckInProgress {
         if (h.isNotEmpty()) {
             val b = h.last()
             val a = h.getOrNull(h.size - 2)
-            out += rangeLine("Gesamt", a?.let { it.theta to it.standardError }, b.theta to b.standardError)
+            out += rangeLine("Bearbeitete Aufgaben", a?.let { it.theta to it.standardError }, b.theta to b.standardError)
         }
         val measured = rows.filter { it.answered > 0 }
         val latest = measured.maxOfOrNull { it.timeMs }
@@ -122,10 +130,10 @@ object CheckInProgress {
     }
 
     const val RANGE_NOTE =
-        "Die Spannen zeigen, wo dein Niveau mit etwa 80 % Sicherheit liegt, keine einzelne Zahl. Ein kurzer Check ist ungenau."
+        "Die Spannen beschreiben die bearbeiteten Aufgaben mit etwa 80 % Sicherheit. Ein kurzer Check ist ungenau."
 
     const val NOT_MEASURED_NOTE =
-        "Sprechen und Schreiben misst der Check nicht. Wie sie sich entwickeln, zeigen deine Übungen unter Fortschritt."
+        "Der Check bewertet einzelne Aufgabentypen. Er misst weder Aussprache noch freies Sprechen oder Schreiben."
 }
 
 /**
@@ -137,14 +145,23 @@ class CheckInSkillStore(private val dir: File) {
 
     private val file get() = File(dir, FILE_NAME)
 
-    fun append(timeMs: Long, skills: List<PlacementCat.SkillEstimate>) {
-        val lines = skills.filter { it.answered > 0 && it.theta.isFinite() && it.se.isFinite() }
-            .joinToString("") { "$timeMs\t${it.skill.name}\t${it.theta}\t${it.se}\t${it.answered}\n" }
-        if (lines.isEmpty()) return
+    fun append(timeMs: Long, skills: List<PlacementCat.SkillEstimate>, completionId: String? = null) {
+        val measured = skills.filter { it.answered > 0 && it.theta.isFinite() && it.se.isFinite() }
+        if (measured.isEmpty()) return
         synchronized(lock) {
             runCatching {
-                dir.mkdirs()
-                file.appendText(lines)
+                val recorded = if (completionId == null || !file.exists()) emptySet() else file.useLines { lines ->
+                    lines.map { it.split('\t') }.filter { it.getOrNull(5) == completionId }
+                        .mapNotNull { it.getOrNull(1) }.toSet()
+                }
+                val lines = measured.filter { it.skill.name !in recorded }.joinToString("") {
+                    "$timeMs\t${it.skill.name}\t${it.theta}\t${it.se}\t${it.answered}" +
+                        (completionId?.let { id -> "\t$id" } ?: "") + "\n"
+                }
+                if (lines.isNotEmpty()) {
+                    dir.mkdirs()
+                    file.appendText(lines)
+                }
             }
         }
     }
@@ -154,7 +171,7 @@ class CheckInSkillStore(private val dir: File) {
             if (!file.exists()) return@runCatching emptyList<Row>()
             file.readLines().mapNotNull { line ->
                 val p = line.split('\t')
-                if (p.size != 5) return@mapNotNull null
+                if (p.size !in 5..6) return@mapNotNull null
                 Row(
                     p[0].toLongOrNull() ?: return@mapNotNull null,
                     p[1].takeIf { it.isNotBlank() } ?: return@mapNotNull null,

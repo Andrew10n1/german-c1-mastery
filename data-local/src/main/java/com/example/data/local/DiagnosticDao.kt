@@ -366,6 +366,27 @@ interface DiagnosticDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertControllerDecisionRecords(records: List<ControllerDecisionRecordEntity>)
 
+    @Query("SELECT * FROM controller_decision_records WHERE decisionId = :id LIMIT 1")
+    suspend fun getControllerDecisionById(id: String): ControllerDecisionRecordEntity?
+
+    /** A completion receipt and its mastery writes are one transaction, including after process death. */
+    @Transaction
+    suspend fun commitPlacementCompletion(
+        receipt: ControllerDecisionRecordEntity,
+        measured: List<PillarMasteryEntity>,
+        establishCalibration: Boolean
+    ): ControllerDecisionRecordEntity {
+        getControllerDecisionById(receipt.decisionId)?.let { return it }
+        measured.forEach { upsertPillarMastery(it) }
+        if (establishCalibration) {
+            getControllerConfigOnce()?.takeUnless { it.diagnosticCalibrated }?.let {
+                upsertControllerConfig(it.copy(diagnosticCalibrated = true))
+            }
+        }
+        insertControllerDecisionRecord(receipt)
+        return receipt
+    }
+
     @Query("SELECT * FROM controller_decision_records ORDER BY createdAt, decisionId")
     suspend fun getControllerDecisionRecords(): List<ControllerDecisionRecordEntity>
 

@@ -60,12 +60,26 @@ object PlacementProduction {
         }
     }
 
+    private fun negations(words: List<String>): List<String> = words.filter {
+        it == "nicht" || it == "nie" || it == "niemals" || it == "weder" || it == "ohne" ||
+            it in setOf("kein", "keine", "keinen", "keiner", "keinem", "keines")
+    }
+
+    /** A final matching transcript is evidence of the named task, not of pronunciation or fluency. */
+    fun confirmedTranscript(item: PlacementEngine.PlacementItem, transcript: String?, recognitionError: String?): Int? {
+        if (item.skill != PlacementEngine.PlacementSkill.SPRECHEN || recognitionError != null) return null
+        val got = PlacementDictation.words(transcript.orEmpty())
+        if (got.size < MIN_RESPONSE_WORDS) return null
+        val accepted = item.referenceTextDe?.let(::listOf) ?: item.acceptableAnswersDe
+        return RIGHT.takeIf { accepted.any { PlacementDictation.words(it) == got } }
+    }
+
     private fun bestMatch(acceptableAnswers: List<String>, responseWords: List<String>): Pair<Double, Int> {
         var bestShare = 0.0
         var bestCount = 0
         for (answer in acceptableAnswers) {
             val ref = PlacementDictation.words(answer)
-            if (ref.isEmpty()) continue
+            if (ref.isEmpty() || negations(ref) != negations(responseWords)) continue
             val count = PlacementDictation.matchCount(ref, responseWords)
             val share = count.toDouble() / ref.size
             if (share > bestShare) {

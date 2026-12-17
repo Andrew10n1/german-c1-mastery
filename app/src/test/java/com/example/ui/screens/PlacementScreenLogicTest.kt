@@ -31,7 +31,8 @@ class PlacementScreenLogicTest {
         assertEquals("B2.2", placementPillarLabel(pillar(3, false, PlacementCat.Band.B2_2)))
         assertEquals("mind. C1.1", placementPillarLabel(pillar(3, true, PlacementCat.Band.C1_1)))
         assertEquals("vorläufig", placementPillarLabel(pillar(1, false, PlacementCat.Band.B2_2)))
-        assertEquals("61 / 100", placementPillarLabel(pillar(0, false, null)))
+        assertEquals("61 / 100", placementPillarLabel(pillar(2, false, null)))
+        assertEquals("nicht gemessen", placementPillarLabel(pillar(0, false, PlacementCat.Band.B2_2)))
     }
 
     @Test fun provenanceLineSeparatesRealFromModelDraftedItems() {

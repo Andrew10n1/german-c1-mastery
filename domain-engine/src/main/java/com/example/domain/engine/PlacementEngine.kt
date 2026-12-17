@@ -36,12 +36,12 @@ object PlacementEngine {
      * whose bank is missing or whose input channel is unavailable (no microphone / no speech recogniser for SPRECHEN) is
      * simply not measured and the result says so ("Nicht bewertet") — there is no fallback fake score.
      */
-    enum class PlacementSkill(val labelDe: String) {
-        GRAMMATIK("Grammatik und Wortschatz"),
-        LESEN("Lesen"),
-        HOEREN("Hören"),
-        SCHREIBEN("Schreiben"),
-        SPRECHEN("Sprechen")
+    enum class PlacementSkill(val labelDe: String, val operationDe: String) {
+        GRAMMATIK("Grammatik und Wortschatz", "Grammatik und Wortschatz im Auswahltest"),
+        LESEN("Lesen", "Lücken in Lesetexten"),
+        HOEREN("Hören", "Gehörtes aufschreiben"),
+        SCHREIBEN("Schreiben", "Kurze Antworten nach Vorgabe"),
+        SPRECHEN("Sprechen", "Vorlesen oder kurz antworten (Transkript)")
     }
 
     /**
@@ -144,7 +144,10 @@ object PlacementEngine {
         val calibrated: Boolean,
         /** Adaptive placement summary; null for the legacy fixed-form [score]. */
         val cat: PlacementCat.Summary? = null
-    )
+    ) {
+        val measuredPillars: List<PlacedPillar> get() = placedPillars.filter { it.answered > 0 }
+        val hasMeasuredEvidence: Boolean get() = cat?.let { it.answered > 0 } ?: measuredPillars.isNotEmpty()
+    }
 
     /** Floor/ceiling on the mastery scale per band, used to clamp estimates. */
     private const val B1_FLOOR = 25f
@@ -218,7 +221,9 @@ object PlacementEngine {
                     confidenceSigma = sigma,
                     targetDifficultyTier = PsychometricMathEngine.selectDifficultyTier(
                         clamped, sigma, currentTier = 2
-                    )
+                    ),
+                    answered = items.size,
+                    correct = items.count { it.correct }
                 )
             }
         }

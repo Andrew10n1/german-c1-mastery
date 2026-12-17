@@ -156,6 +156,25 @@ class PlacementProductionTest {
         assertEquals(PlacementProduction.WRONG, PlacementProduction.chosenIndexReadAloud(ref, ""))
     }
 
+    @Test fun `shipped transcript tasks reject meaning reversals and unusable recognition without writing a wrong answer`() {
+        val read = sprechen.single { it.id == "spr_vor_01" }
+        val guided = sprechen.single { it.id == "spr_ant_01" }
+        val reference = requireNotNull(read.referenceTextDe)
+        val answer = guided.acceptableAnswersDe.first()
+        val negatedRead = reference.replace("Forschenden angezweifelt", "Forschenden nicht angezweifelt")
+        val negatedAnswer = answer.replace("Fenster zu öffnen", "Fenster nicht zu öffnen")
+        assertTrue(reference != negatedRead)
+        assertTrue(answer != negatedAnswer)
+        assertEquals(PlacementProduction.RIGHT, PlacementProduction.confirmedTranscript(read, reference, null))
+        assertEquals(PlacementProduction.RIGHT, PlacementProduction.confirmedTranscript(guided, answer, null))
+        assertEquals(null, PlacementProduction.confirmedTranscript(read, negatedRead, null))
+        assertEquals(null, PlacementProduction.confirmedTranscript(guided, negatedAnswer, null))
+        assertEquals(null, PlacementProduction.confirmedTranscript(read, null, "Unavailable"))
+        assertEquals(null, PlacementProduction.confirmedTranscript(read, reference, "Recognition interrupted"))
+        assertEquals(null, PlacementProduction.confirmedTranscript(guided, "ich", null))
+        assertEquals(PlacementProduction.WRONG, PlacementProduction.chosenIndex(guided.acceptableAnswersDe, guided.requiredWordsDe, negatedAnswer))
+    }
+
     // ------------------------------------------------------------ CAT with all five skills
 
     private fun simulate(trueTheta: Double, seed: Long, config: PlacementCat.Config = PlacementCat.Config()): Pair<PlacementCat.State, List<PlacementEngine.PlacementItem>> {

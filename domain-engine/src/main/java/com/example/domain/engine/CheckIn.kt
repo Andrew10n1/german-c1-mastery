@@ -4,9 +4,8 @@ package com.example.domain.engine
  * The 4-week "Check-in" (9 Dec 2026, slice placement-checkin): a short re-placement on the same CAT engine, with items the
  * learner already answered de-prioritised, whose result is one more point on the level history line in Fortschritt.
  *
- * Honest by design: it is offered (a card on Fortschritt, never a notification), it does not touch the learner model
- * (pillar masteries stay as the practice engine has them), and its result is an ESTIMATE from about 12-16 questions, so it
- * is wider than the first placement and says so.
+ * It is offered on Fortschritt, not as a notification. Only measured grammar pillars may nudge prior estimates;
+ * check-in is short and is not proof that an unmeasured or unchanged area was confirmed.
  */
 object CheckIn {
     const val INTERVAL_DAYS = 28
@@ -70,7 +69,8 @@ object CheckIn {
     /** German sentence for the check-in result: how many pillars moved, and that the move is small. */
     fun blendSentence(blended: List<BlendedPillar>): String {
         val moved = blended.count { kotlin.math.abs(it.after - it.before) >= 0.5f }
-        return if (moved == 0) "Das Check-in bestätigt deine bisherige Einstufung, es hat nichts verschoben."
+        if (blended.isEmpty()) return "Keine Grammatikbereiche wurden gemessen. Deine Einstufung bleibt unverändert."
+        return if (moved == 0) "In den gemessenen Grammatikbereichen gab es keine nennenswerte Änderung."
         else "Das Check-in hat $moved Bereiche leicht in Richtung des Messwerts verschoben (höchstens ${BLEND_MAX_STEP.toInt()} Punkte je Bereich). " +
             "Es ist eine kurze Messung, deshalb zählt sie nur gedämpft."
     }
