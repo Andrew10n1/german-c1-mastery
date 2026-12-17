@@ -1,0 +1,20 @@
+// QA-only init hook, untracked in the immutable product worktree. No compilation tasks run.
+gradle.projectsEvaluated {
+    gradle.rootProject.tasks.register('qaResolveDebugDependencies') {
+        doLast {
+            gradle.rootProject.allprojects.each { p ->
+                p.configurations.findAll { c ->
+                    def n = c.name.toLowerCase(java.util.Locale.ROOT)
+                    c.canBeResolved && !n.contains('test') && (
+                        n.endsWith('debugcompileclasspath') || n.endsWith('debugruntimeclasspath') ||
+                        n.startsWith('kspdebug') || n == 'kotlincompilerclasspath' || n == 'kotlinbuildtoolsapiclasspath' ||
+                        n == 'androidapis' || n == 'androidjdkimage' || n == 'androidaapt2'
+                    )
+                }.each { c ->
+                    println("QA dependency prefetch: ${p.path}:${c.name}")
+                    c.resolve()
+                }
+            }
+        }
+    }
+}

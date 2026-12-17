@@ -21,7 +21,11 @@ jobs:
         uses: actions/checkout@v4
         with:
           path: harness
-          sparse-checkout: tools/emulator/daily_journey_qa.py
+          sparse-checkout: |
+            tools/emulator/daily_journey_qa.py
+            tools/emulator/qa_gradle_repo_proxy.py
+            tools/emulator/qa_gradle_prefetch.init.gradle
+            tools/emulator/qa_gradle_offline_build.sh
           sparse-checkout-cone-mode: false
           persist-credentials: false
 
@@ -43,10 +47,11 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: 25
 
       - uses: gradle/actions/setup-gradle@v4
         with:
+          gradle-version: "9.3.1"
           cache-read-only: true
 
       - name: Restore the dependency cache used by the last green release-candidate debug build
@@ -78,35 +83,12 @@ jobs:
           test -x "$SDKMANAGER"
           "$SDKMANAGER" --sdk_root="$ANDROID_HOME" 'platforms;android-36' 'platforms;android-36.1' 'build-tools;36.0.0' 'build-tools;36.1.0' 'ndk;28.2.13676358' 'cmake;3.22.1'
 
-      - name: Gate the build on complete Foojay cache entries and offline settings resolution
-        working-directory: product
+      - name: Resolve from official repositories once, then prove and build offline
         shell: bash
-        timeout-minutes: 8
+        timeout-minutes: 25
         run: |
-          set -euo pipefail
-          cache="${GRADLE_USER_HOME:-$HOME/.gradle}/caches"
-          marker='org.gradle.toolchains.foojay-resolver-convention'
-          marker_group_path="$marker/$marker.gradle.plugin/1.0.0"
-          check_cached_file() {
-            local pattern="$1" label="$2" found='' file
-            while IFS= read -r file; do
-              if [[ -s "$file" ]]; then found="$file"; break; fi
-            done < <(compgen -G "$pattern" || true)
-            if [[ -z "$found" ]]; then
-              printf '::error::Offline preflight missing %s\n' "$label"
-              exit 1
-            fi
-            printf 'Offline preflight found %s\n' "$label"
-          }
-          check_cached_file "$cache/modules-*/files-*/$marker_group_path/*/*.pom" 'Foojay 1.0.0 plugin marker POM'
-          check_cached_file "$cache/modules-*/metadata-*/descriptors/$marker_group_path/*/descriptor.bin" 'Foojay 1.0.0 plugin marker descriptor'
-          check_cached_file "$cache/modules-*/metadata-*/descriptors/org.gradle.toolchains/foojay-resolver/1.0.0/*/descriptor.bin" 'Foojay 1.0.0 implementation descriptor'
-          ./gradlew help -PallAbis=true -PskipWhisperClone --offline --no-build-cache --no-daemon --stacktrace
-
-      - name: Build debug APK
-        # x86_64 emulator needs the all-ABIs variant (default is arm64-only for phones).
-        working-directory: product
-        run: ./gradlew :app:assembleDebug -PallAbis=true -PskipWhisperClone --offline --no-build-cache --no-daemon --stacktrace
+          sudo useradd --system --user-group --no-create-home --shell /usr/sbin/nologin sonareqa
+          bash "$GITHUB_WORKSPACE/harness/tools/emulator/qa_gradle_offline_build.sh"
 
       - name: Prepare one fail-closed guest script
         run: |
