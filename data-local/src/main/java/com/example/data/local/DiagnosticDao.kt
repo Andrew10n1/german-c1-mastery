@@ -134,6 +134,12 @@ interface DiagnosticDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertLearningObservationOnce(entity: LearningObservationEntity): Long
 
+    /** Receipt and per-item task evidence must survive cold restart together. */
+    @Transaction
+    suspend fun commitReviewedRepairFirstChoice(observation: LearningObservationEntity, evidence: AdaptiveTaskEvidenceEntity) {
+        if (insertLearningObservationOnce(observation) != -1L) upsertAdaptiveTaskEvidence(evidence)
+    }
+
     @Query("SELECT * FROM learning_observations WHERE observationId = :id LIMIT 1")
     suspend fun getLearningObservationById(id: String): LearningObservationEntity?
 

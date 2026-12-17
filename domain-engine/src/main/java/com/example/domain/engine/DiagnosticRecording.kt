@@ -152,7 +152,7 @@ suspend fun DiagnosticController.recordAdaptiveTaskResponse(
         if (!isLastInBurst) return
 
         val evidence = dao.getAdaptiveTaskEvidence(taskId, stage, cycle)
-        if (evidence.size < 3) return
+        if (evidence.size < ReviewedDailyRepair.REQUIRED_BURST_SIZE) return
         val scoredResults = evidence.map { it.scorePercent ?: if (it.isCorrect) 100 else 0 }
         val correctCount = evidence.count { it.isCorrect }
         val score = scoredResults.average().roundToInt()

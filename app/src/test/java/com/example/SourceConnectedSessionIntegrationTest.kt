@@ -122,18 +122,24 @@ class SourceConnectedSessionIntegrationTest {
             repairReview = com.example.domain.model.RepairProbeReview("fixture/review-r1", com.example.domain.model.RepairProbeOperation.MEETING_REGISTER)
         )
         val decoy = candidate.copy(id = "unreviewed-decoy", repairReview = null)
-        val routed = plan(quizPool = listOf(decoy, candidate), repair = task).orderedBeats.first()
-        assertEquals(listOf(candidate.id), routed.quizProbes.map { it.id })
+        val questions = (1..3).map { i -> candidate.copy(id = "reviewed-text-fixture-$i", promptDe = "Fixture context $i") }
+        for (n in 0..2) {
+            assertTrue(ReviewedDailyRepair.select(task, listOf(decoy) + questions.take(n)).isEmpty())
+            val fallback = plan(quizPool = listOf(decoy) + questions.take(n), repair = task).availableBeats
+                .first { it.beatType == DailyBeatType.ADAPTIVE_PROBE_BURST && it.adaptiveTask?.taskId == task.taskId }
+            assertTrue(fallback.quizProbes.isEmpty())
+            assertTrue(fallback.title.contains("nicht verfügbar"))
+        }
+        assertTrue(ReviewedDailyRepair.select(task, listOf(questions[0], questions[1], questions[1].copy(id = "duplicate-wording"))).isEmpty())
+        val routed = plan(quizPool = listOf(decoy) + questions, repair = task).orderedBeats.first()
+        assertEquals(questions.map { it.id }, routed.quizProbes.map { it.id })
         assertEquals(skill, routed.primarySkill())
-        assertEquals(candidate.id, com.example.ui.screens.reviewedRepairQuestions(routed).single().id)
+        assertEquals(questions.map { it.id }, com.example.ui.screens.reviewedRepairQuestions(routed).map { it.id })
         assertTrue(!com.example.ui.screens.showGenericContinue(routed, false))
         assertTrue(!routed.offersCurriculumModule)
-        val fallback = plan(quizPool = listOf(decoy), repair = task).availableBeats.first { it.adaptiveTask?.taskId == task.taskId }
-        assertTrue(fallback.quizProbes.isEmpty())
-        assertTrue(fallback.title.contains("nicht verfügbar"))
-        val next = candidate.copy(id = "reviewed-alternative", remediationCycle = 2)
-        assertEquals(next.id, plan(quizPool = listOf(decoy, candidate, next), repair = task.copy(cycleNumber = 2))
-            .orderedBeats.first().quizProbes.single().id)
+        val next = questions.map { it.copy(id = "next-${it.id}", remediationCycle = 2) }
+        assertEquals(next.map { it.id }, plan(quizPool = listOf(decoy) + questions + next, repair = task.copy(cycleNumber = 2))
+            .orderedBeats.first().quizProbes.map { it.id })
     }
 
     @Test

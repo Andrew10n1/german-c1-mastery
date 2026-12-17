@@ -115,6 +115,56 @@ class AdaptiveLearningLoopTest {
         assertEquals(task.stage, dao.getAdaptiveLearningTask(task.taskId)?.stage)
     }
 
+    @Test fun `cold restore replays only stage advancement after the atomic repair receipt boundary`() = runTest {
+        controller.ensureInitialized()
+        val dao = db.diagnosticDao()
+        val ctx = ApplicationProvider.getApplicationContext<Context>()
+        val skill = C1SkillDomain.PRAGMATICS
+        val seed = LearningObservationEntity(
+            observationId = "cut-fixture-1", sessionId = null, taskType = "REGISTER_FIXTURE", itemVersion = "fixture-a",
+            pillarId = C1Pillar.RHETORIK.id, scorePercent = 35, dimensionsJson = "{}", rawEvidenceJson = "{}",
+            evaluatorVersion = "fixture-only", confidence = 0.9f, isValid = true, validityReason = null,
+            promptId = null, recordingUri = null, createdAt = 123L, skillId = skill.id
+        )
+        val plan = requireNotNull(AdaptiveRemediationPlanner.createPlan(AdaptiveRemediationPlanner.summarize(
+            listOf(seed, seed.copy(observationId = "cut-fixture-2", itemVersion = "fixture-b"))
+        )))
+        val task = controller.createAdaptiveLearningTask(plan, null)
+        val base = C1CurriculumRepository(ctx).getAllQuizItems().first()
+        val questions = (1..3).map { index -> base.copy(id = "receipt-cut-fixture-$index", promptDe = "Fixture $index",
+            pillar = C1Pillar.RHETORIK, remediationTaskId = task.taskId, remediationStage = task.stage,
+            remediationCycle = task.cycleNumber, assessedSkillId = skill.id, spokenAudioText = null,
+            repairReview = com.example.domain.model.RepairProbeReview("fixture-only", com.example.domain.model.RepairProbeOperation.MEETING_REGISTER)) }
+        assertEquals(3, com.example.domain.engine.ReviewedDailyRepair.select(task, questions).size)
+        questions.take(2).forEach { item ->
+            assertEquals(item.correctIndex, controller.submitReviewedRepairChoice(item, item.correctIndex, 100L, false, task.dueAt))
+        }
+        val last = questions.last()
+        val lastId = com.example.domain.engine.ReviewedDailyRepair.observationId(last)
+        assertNull(controller.reviewedRepairChoice(last))
+        val firstChoiceAt = task.dueAt + 1L
+        // Cut immediately after the application's Room receipt+evidence transaction, before its stage write.
+        dao.commitReviewedRepairFirstChoice(seed.copy(
+            observationId = lastId, taskType = com.example.domain.engine.ReviewedDailyRepair.OBSERVATION_TYPE,
+            itemVersion = "MEETING_REGISTER:fixture-only", pillarId = null, scorePercent = 100,
+            rawEvidenceJson = org.json.JSONObject(mapOf("itemId" to last.id, "selectedIndex" to last.correctIndex,
+                "lastInBurst" to true, "remediationTaskId" to task.taskId)).toString(),
+            confidence = 0.55f, createdAt = firstChoiceAt, promptId = last.id
+        ), com.example.data.local.AdaptiveTaskEvidenceEntity(task.taskId, task.stage, task.cycleNumber,
+            last.id, true, 100, firstChoiceAt))
+        assertEquals(task.stage, dao.getAdaptiveLearningTask(task.taskId)?.stage)
+        assertEquals(3, dao.getAdaptiveTaskEvidence(task.taskId, task.stage, task.cycleNumber).size)
+        val reopened = DiagnosticController(dao, C1CurriculumRepository(ctx), geminiService = GeminiC1Service())
+        assertEquals(last.correctIndex, reopened.reviewedRepairChoice(last))
+        val advanced = requireNotNull(dao.getAdaptiveLearningTask(task.taskId))
+        assertEquals(com.example.domain.engine.ADAPTIVE_STAGE_TRANSFER, advanced.stage)
+        assertEquals(task.cycleNumber + 1, advanced.cycleNumber)
+        assertEquals(firstChoiceAt + task.transferDelayHours * 60L * 60 * 1000, advanced.dueAt)
+        assertEquals(last.correctIndex, reopened.reviewedRepairChoice(last))
+        assertEquals(advanced, dao.getAdaptiveLearningTask(task.taskId))
+        assertEquals(3, dao.getValidObservationsForTask(com.example.domain.engine.ReviewedDailyRepair.OBSERVATION_TYPE).size)
+    }
+
     @Test
     fun `resource discovery to native writing assessment schedules delayed transfer`() = runTest {
         val observation = LearningObservationEntity(

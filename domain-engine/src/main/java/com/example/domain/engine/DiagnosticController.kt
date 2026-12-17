@@ -1819,6 +1819,8 @@ class DiagnosticController(
     suspend fun orchestrateWithGemini(currentState: MasterControlState): Result<AiMutationReport> =
         executeGeminiOrchestration(currentState, dao, curriculum, geminiService, learnerProfileProvider)
 
+    internal val reviewedRepairMutex = kotlinx.coroutines.sync.Mutex()
+
     private val dailyGrammarCheckpointMutex = kotlinx.coroutines.sync.Mutex()
 
     suspend fun recordVisualSlideProgress(

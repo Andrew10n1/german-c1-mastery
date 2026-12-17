@@ -1,20 +1,27 @@
 package com.example.domain.engine
 
 import com.example.data.local.AdaptiveLearningTaskEntity
+import com.example.data.local.AdaptiveTaskEvidenceEntity
 import com.example.data.local.LearningObservationEntity
 import com.example.domain.model.C1QuizItem
 import org.json.JSONObject
+import kotlinx.coroutines.sync.withLock
 
 /** A targeted quiz must carry approval for this specific text operation, not an optimistic quality flag. */
 object ReviewedDailyRepair {
     const val OBSERVATION_TYPE = "REVIEWED_REPAIR_SELECTION"
 
+    const val REQUIRED_BURST_SIZE = 3
+
     fun select(task: AdaptiveLearningTaskEntity, candidates: List<C1QuizItem>): List<C1QuizItem> =
-        candidates.filter {
-            it.remediationTaskId == task.taskId && it.remediationStage == task.stage &&
-                it.remediationCycle == task.cycleNumber && it.assessedSkillId == task.skillId &&
-                it.pillar.id == task.targetPillarId && isEligible(it)
-        }.distinctBy { it.id }.take(3)
+        candidates.filter { matches(task, it) }.distinctBy { it.id }
+            .distinctBy { it.contextSnippet.trim() to it.promptDe.trim() }.take(REQUIRED_BURST_SIZE)
+            .takeIf { it.size == REQUIRED_BURST_SIZE }.orEmpty()
+
+    fun matches(task: AdaptiveLearningTaskEntity, item: C1QuizItem): Boolean =
+        item.remediationTaskId == task.taskId && item.remediationStage == task.stage &&
+            item.remediationCycle == task.cycleNumber && item.assessedSkillId == task.skillId &&
+            item.pillar.id == task.targetPillarId && isEligible(item)
 
     fun isEligible(item: C1QuizItem): Boolean {
         val review = item.repairReview ?: return false
@@ -35,12 +42,23 @@ object ReviewedDailyRepair {
     }
 }
 
-/** The same persisted first choice survives recreating the owner and never moves unrelated pillar mastery. */
-suspend fun DiagnosticController.reviewedRepairChoice(item: C1QuizItem): Int? {
+/** Restore the choice, and replay only the stage transition if a process stopped before it landed. */
+suspend fun DiagnosticController.reviewedRepairChoice(item: C1QuizItem): Int? = reviewedRepairMutex.withLock {
+    restoreReviewedRepairChoice(item)
+}
+
+private suspend fun DiagnosticController.restoreReviewedRepairChoice(item: C1QuizItem): Int? {
     if (!ReviewedDailyRepair.isEligible(item)) return null
-    return dao.getLearningObservationById(ReviewedDailyRepair.observationId(item))?.let {
-        runCatching { JSONObject(it.rawEvidenceJson).getInt("selectedIndex") }.getOrNull()
-    }?.takeIf { it in item.options.indices }
+    val receipt = dao.getLearningObservationById(ReviewedDailyRepair.observationId(item)) ?: return null
+    val raw = runCatching { JSONObject(receipt.rawEvidenceJson) }.getOrNull() ?: return null
+    val selected = raw.optInt("selectedIndex", -1).takeIf { it in item.options.indices } ?: return null
+    val score = receipt.scorePercent ?: return null
+    // The receipt and item evidence are atomic. Stage advancement is retryable and gated by the old task stage/cycle.
+    if (raw.optBoolean("lastInBurst", false)) {
+        recordAdaptiveTaskResponse(requireNotNull(item.remediationTaskId), requireNotNull(item.remediationStage),
+            requireNotNull(item.remediationCycle), item.id, score, true, receipt.createdAt)
+    }
+    return selected
 }
 
 suspend fun DiagnosticController.submitReviewedRepairChoice(
@@ -49,34 +67,28 @@ suspend fun DiagnosticController.submitReviewedRepairChoice(
     responseMs: Long,
     lastInBurst: Boolean,
     now: Long = System.currentTimeMillis()
-): Int? {
-    if (!ReviewedDailyRepair.isEligible(item) || selected !in item.options.indices) return null
+): Int? = reviewedRepairMutex.withLock {
+    if (!ReviewedDailyRepair.isEligible(item) || selected !in item.options.indices) return@withLock null
+    restoreReviewedRepairChoice(item)?.let { return@withLock it }
     val taskId = requireNotNull(item.remediationTaskId)
     val stage = requireNotNull(item.remediationStage)
     val cycle = requireNotNull(item.remediationCycle)
     val review = requireNotNull(item.repairReview)
-    val receipt = ReviewedDailyRepair.observationId(item)
-    val known = reviewedRepairChoice(item)
-    if (known == null) {
-        val task = dao.getAdaptiveLearningTask(taskId) ?: return null
-        if (task.dueAt > now || task.status != ADAPTIVE_TASK_PENDING ||
-            ReviewedDailyRepair.select(task, listOf(item)).isEmpty()) return null
-        dao.insertLearningObservationOnce(
-            LearningObservationEntity(
-                observationId = receipt, sessionId = null, taskType = ReviewedDailyRepair.OBSERVATION_TYPE,
-                itemVersion = "${review.operation.name}:${review.revision}", pillarId = null,
-                scorePercent = if (selected == item.correctIndex) 100 else 0,
-                dimensionsJson = JSONObject(mapOf("operation" to review.operation.name)).toString(),
-                rawEvidenceJson = JSONObject(mapOf("itemId" to item.id, "selectedIndex" to selected,
-                    "remediationTaskId" to taskId, "responseMs" to responseMs.coerceIn(0L, 60_000L))).toString(),
-                evaluatorVersion = "reviewed-first-choice-v1", confidence = 0.55f,
-                isValid = true, validityReason = null, promptId = item.id, recordingUri = null,
-                createdAt = now, skillId = review.operation.skill.id
-            )
-        )
-    }
-    val first = reviewedRepairChoice(item) ?: return null
-    val created = dao.getLearningObservationById(receipt)?.createdAt ?: return null
-    recordAdaptiveTaskResponse(taskId, stage, cycle, item.id, if (first == item.correctIndex) 100 else 0, lastInBurst, created)
-    return first
+    val task = dao.getAdaptiveLearningTask(taskId) ?: return@withLock null
+    if (task.dueAt > now || task.status != ADAPTIVE_TASK_PENDING || !ReviewedDailyRepair.matches(task, item)) return@withLock null
+    val score = if (selected == item.correctIndex) 100 else 0
+    dao.commitReviewedRepairFirstChoice(
+        LearningObservationEntity(
+            observationId = ReviewedDailyRepair.observationId(item), sessionId = null, taskType = ReviewedDailyRepair.OBSERVATION_TYPE,
+            itemVersion = "${review.operation.name}:${review.revision}", pillarId = null, scorePercent = score,
+            dimensionsJson = JSONObject(mapOf("operation" to review.operation.name)).toString(),
+            rawEvidenceJson = JSONObject(mapOf("itemId" to item.id, "selectedIndex" to selected, "lastInBurst" to lastInBurst,
+                "remediationTaskId" to taskId, "responseMs" to responseMs.coerceIn(0L, 60_000L))).toString(),
+            evaluatorVersion = "reviewed-first-choice-v1", confidence = 0.55f,
+            isValid = true, validityReason = null, promptId = item.id, recordingUri = null,
+            createdAt = now, skillId = review.operation.skill.id
+        ),
+        AdaptiveTaskEvidenceEntity(taskId, stage, cycle, item.id, score >= task.minimumScorePercent, score, now)
+    )
+    restoreReviewedRepairChoice(item)
 }
