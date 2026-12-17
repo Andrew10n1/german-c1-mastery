@@ -122,6 +122,12 @@ class SourceConnectedSessionIntegrationTest {
             repairReview = com.example.domain.model.RepairProbeReview("fixture/review-r1", com.example.domain.model.RepairProbeOperation.MEETING_REGISTER)
         )
         val decoy = candidate.copy(id = "unreviewed-decoy", repairReview = null)
+        // Neither a source URL nor an explicit text-operation review is permission to score listening.
+        val listening = task.copy(skillId = C1SkillDomain.LISTENING.id)
+        val provenanceOnly = decoy.copy(assessedSkillId = listening.skillId,
+            sourceResourceTitle = "Fixture recording", sourceResourceUrl = "https://example.org/fixture")
+        assertTrue(ReviewedDailyRepair.select(listening, listOf(provenanceOnly)).isEmpty())
+        assertTrue(!ReviewedDailyRepair.isEligible(provenanceOnly.copy(repairReview = candidate.repairReview)))
         val questions = (1..3).map { i -> candidate.copy(id = "reviewed-text-fixture-$i", promptDe = "Fixture context $i") }
         for (n in 0..2) {
             assertTrue(ReviewedDailyRepair.select(task, listOf(decoy) + questions.take(n)).isEmpty())
