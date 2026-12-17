@@ -161,6 +161,7 @@ jobs:
               emulator-shots/dc43-practice-input-{focus,entry,ime}-blocked.png \
               emulator-shots/cold-legacy-wrong-{kind,digest}-{first,reopen}-question.png \
               emulator-shots/dc43-playback-{before,backgrounded,complete,next-reset}.png \
+              emulator-shots/dc43-playback-{before,backgrounded,complete,complete-attempt,next-reset}-blocked.png \
               emulator-shots/dc43-practice-{keyboard-variant,negation-rejected}.png \
               emulator-shots/dc43-disclosure-{profile-edit,profile-backup,restore}-{normal,larger}.png; do
             if [ -f "$f" ]; then cp "$f" "$GITHUB_WORKSPACE/offline-evidence/"; fi

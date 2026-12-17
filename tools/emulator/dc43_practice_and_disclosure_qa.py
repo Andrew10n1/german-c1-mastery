@@ -41,10 +41,32 @@ def tap_label(*names):
     tap(node)
 
 
+def check_candidates(ns):
+    """Follow the exact label to the enabled button or disabled semantics owner."""
+    parents = {child: parent for parent in ns for child in parent if child.tag == 'node'}
+    seen = set()
+    app_ns = [n for n in ns if n.get('package') == PKG]
+    for leaf in app_ns:
+        if label(leaf) != CHECK and leaf.get('resource-id', '').split('/')[-1] != 'diktat-check':
+            continue
+        owner = leaf
+        for _ in range(4):
+            if owner is None or owner.get('package') != PKG or owner.get('scrollable') == 'true':
+                break
+            if owner not in seen:
+                seen.add(owner)
+                yield owner
+            owner = parents.get(owner)
+
+
 def enabled_check(ns, state):
-    return next((n for n in ns if label(n) == CHECK and
-                 n.get('enabled') == ('true' if state else 'false') and
-                 (not state or n.get('clickable') == 'true')), None)
+    candidates = list(check_candidates(ns))
+    enabled = next((n for n in candidates if n.get('enabled') == 'true' and n.get('clickable') == 'true'), None)
+    if state or enabled is not None:
+        return enabled if state else None
+    # Absence alone never passes: require a positive disabled semantics node that
+    # owns the visible Prüfen text, and no enabled clickable owner for that text.
+    return next((n for n in candidates if n.get('enabled') == 'false' and n.get('clickable') != 'true'), None)
 
 
 def input_field(ns):
@@ -130,8 +152,15 @@ def enter_input(text):
 
 
 def screenshot_check(stem, enabled):
-    locate(lambda n: enabled_check(n, enabled))
-    return wait(stem, lambda n: enabled_check(n, enabled))
+    try:
+        locate(lambda n: enabled_check(n, enabled))
+        return wait(stem, lambda n: enabled_check(n, enabled))
+    except AssertionError as error:
+        ns = snapshot(stem + '-blocked')
+        summary = [(label(n), n.get('resource-id'), n.get('enabled'), n.get('clickable'), n.get('bounds'))
+                   for n in check_candidates(ns)]
+        print(f'{stem} expected enabled={enabled}; candidate ancestry={summary}', flush=True)
+        raise AssertionError(f'{stem}: missing exact expected Prüfen state') from error
 
 
 def clean_home():
@@ -161,7 +190,7 @@ def fast_play_then_background():
 def finish_clip():
     tap_label(PLAY)
     time.sleep(4.5)
-    locate(lambda n: enabled_check(n, True))
+    screenshot_check('dc43-playback-complete-attempt', True)
 
 
 def practice_checks():
