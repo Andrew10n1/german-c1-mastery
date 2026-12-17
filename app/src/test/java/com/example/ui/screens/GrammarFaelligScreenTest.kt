@@ -51,7 +51,7 @@ class GrammarFaelligScreenTest {
         assertEquals(0, GrammarRoundBuilder.build(items, p, 4, seed = 7, exclude = { true }).size)
     }
 
-    @Test fun seededPatternIsDueAndARoundReportsPerPatternTally() {
+    @Test fun seededPatternUsesExplicitSelfRatingRatherThanTheOriginalWordingChoice() {
         val data = GrammarFaelligData(items, emptyMap(), setOf("konjunktiv2"), 1_800_000_000_000L)
         assertEquals(listOf("konjunktiv2"), data.due.map { it.pattern.id })
         var tally: Map<String, Pair<Int, Int>>? = null
@@ -61,10 +61,11 @@ class GrammarFaelligScreenTest {
         compose.onNodeWithTag("grammar_faellig_count").assertExists()
         compose.onNodeWithTag("grammar_pattern_row_konjunktiv2").assertExists()
         compose.onNodeWithTag("grammar_round_start").performScrollTo().performClick()
-        repeat(GRAMMAR_ROUND_PER_PATTERN) {
+        repeat(GRAMMAR_ROUND_PER_PATTERN) { index ->
             compose.onNodeWithTag("grammar_round_sentence").assertExists()
             compose.onNodeWithTag("grammar_round_option_0").performScrollTo().performClick()
             compose.onNodeWithTag("grammar_round_solution").assertExists()
+            if (index == 1) compose.onNodeWithTag("grammar_round_self_repeat").performScrollTo().performClick()
             compose.onNodeWithTag("grammar_round_next").performScrollTo().performClick()
         }
         compose.onNodeWithTag("grammar_round_done").assertExists()
@@ -72,8 +73,7 @@ class GrammarFaelligScreenTest {
         val t = tally
         assertNotNull(t)
         assertEquals(setOf("konjunktiv2"), t!!.keys)
-        assertEquals(GRAMMAR_ROUND_PER_PATTERN, t["konjunktiv2"]!!.second)
-        assertTrue(t["konjunktiv2"]!!.first in 0..GRAMMAR_ROUND_PER_PATTERN)
+        assertEquals(0 to 1, t["konjunktiv2"])
         // Back on the overview afterwards.
         compose.onNodeWithTag("grammar_faellig_count").assertExists()
     }

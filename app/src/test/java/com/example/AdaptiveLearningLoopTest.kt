@@ -60,6 +60,23 @@ class AdaptiveLearningLoopTest {
         db.close()
     }
 
+    @Test fun `original wording comparisons do not persist any diagnostic result`() = runTest {
+        controller.ensureInitialized()
+        val ctx = ApplicationProvider.getApplicationContext<Context>()
+        val item = C1CurriculumRepository(ctx).getRealClozeProbes().first()
+        val dao = db.diagnosticDao()
+        assertTrue(item.originalWordingOnly)
+        val rows = dao.getAllPillarMasteryOnce()
+        val config = dao.getControllerConfigOnce()
+        val alternative = (item.correctIndex + 1) % item.options.size
+        assertFalse(controller.recordQuizAnswer(item, alternative, false, 1500L))
+        assertFalse(controller.recordQuizAnswer(item, item.correctIndex, true, 1500L))
+        assertEquals(rows, dao.getAllPillarMasteryOnce())
+        assertEquals(config, dao.getControllerConfigOnce())
+        assertTrue(dao.getRecentLearningObservations(10).isEmpty())
+        assertTrue(dao.getMistakeLedgerOnce().isEmpty())
+    }
+
     @Test fun `reviewed repair stores just the first observed operation after a restored retry`() = runTest {
         controller.ensureInitialized()
         val dao = db.diagnosticDao()

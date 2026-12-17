@@ -251,7 +251,9 @@ data class C1QuizItem(
     val grammarPatternId: String? = null,
     /** Hand-set tier when [difficulty] was replaced by a measured one (12 Dec 2026, ItemDifficultyCalibrator); null otherwise. */
     val handDifficulty: Int? = null,
-    val repairReview: RepairProbeReview? = null
+    val repairReview: RepairProbeReview? = null,
+    /** The key is the source's wording, not proof that the other choices are grammatically wrong. */
+    val originalWordingOnly: Boolean = false
 )
 
 data class C1VocabCard(

@@ -207,7 +207,7 @@ private fun GrammarOverview(data: GrammarFaelligData, start: (List<GrammarPatter
         }
     }
     InsightNote(
-        "Die Sätze stammen aus echten Quellen, darunter amtliche Texte. Lücken und Antwortoptionen sind regelbasiert gebildet; die Quelle steht bei der Lösung.",
+        "Vergleiche deine Wahl mit dem Original. Andere Formulierungen können ebenfalls richtig sein. Nur deine Selbsteinschätzung plant die Wiederholung.",
         modifier = Modifier.testTag("grammar_faellig_note")
     )
 }
@@ -220,6 +220,7 @@ private fun GrammarRoundRunner(
 ) {
     var index by remember { mutableIntStateOf(0) }
     var picked by remember(index) { mutableIntStateOf(-1) }
+    var selfRated by remember(index) { mutableStateOf<Boolean?>(null) }
     val results = remember { mutableMapOf<String, Pair<Int, Int>>() }
     if (exercises.isEmpty()) {
         InsightEmpty(
@@ -231,13 +232,12 @@ private fun GrammarRoundRunner(
         return
     }
     if (index >= exercises.size) {
-        val right = results.values.sumOf { it.first }
         InsightLead(
             kicker = "Runde beendet",
-            headline = "Geschafft: $right von ${exercises.size} richtig.",
+            headline = if (results.isEmpty()) "Runde ohne Selbsteinschätzung abgeschlossen." else "Selbsteinschätzung zur Wiederholung",
             headlineTag = "grammar_round_done",
         )
-        InsightSection("Nach Muster") {
+        InsightSection("Selbst eingeschätzt") {
             results.forEach { (id, ct) ->
                 InsightBarRow(
                     label = GrammarPatternCatalog.byId(id)?.nameDe ?: id,
@@ -256,36 +256,43 @@ private fun GrammarRoundRunner(
         InsightSteps(total = exercises.size, reached = index + 1)
         Text("Übung ${index + 1} von ${exercises.size}", style = InsightCaptionStyle, color = SonareColor.TextTertiary)
         pattern?.let { Text(it.nameDe, style = SonareType.kicker, color = SonareColor.AccentText, modifier = Modifier.testTag("grammar_round_pattern")) }
+        Text("Welches Wort steht im Original?", style = InsightCaptionStyle, color = SonareColor.TextSecondary)
         Text(e.gapSentence, style = SonareType.readingLg, color = SonareColor.TextPrimary, modifier = Modifier.testTag("grammar_round_sentence"))
         e.options.forEachIndexed { i, option ->
             val answered = picked >= 0
             val label = when {
                 !answered -> option
-                i == e.answerIndex -> "✓ $option"
-                i == picked -> "✗ $option"
+                i == e.answerIndex -> "Original: $option"
+                i == picked -> "Deine Wahl: $option"
                 else -> option
             }
             AppButton(
                 text = label,
-                onClick = {
-                    if (!answered) {
-                        picked = i
-                        val ok = i == e.answerIndex
-                        val prev = results[e.patternId] ?: (0 to 0)
-                        results[e.patternId] = (prev.first + if (ok) 1 else 0) to (prev.second + 1)
-                    }
-                },
+                onClick = { if (!answered) picked = i },
                 style = AppButtonStyle.Secondary,
                 enabled = !answered,
                 tag = "grammar_round_option_$i"
             )
         }
         if (picked >= 0) {
+            Text("Im Original steht:", style = InsightCaptionStyle, color = SonareColor.TextSecondary)
             Text(e.solutionSentence, style = SonareType.readingSm, color = SonareColor.TextPrimary, modifier = Modifier.testTag("grammar_round_solution"))
             val uri = LocalUriHandler.current
             GrammarExampleCredit(e.sourceLabel, e.author, e.licence, e.sourceUrl, e.licenceUrl,
                 tag = "grammar_round_source", onOpenUrl = { runCatching { uri.openUri(it) } })
             ExerciseFeedbackRow(itemId = e.id, band = null, contentColor = SonareColor.TextPrimary)
+            Text("Wie sicher bist du bei diesem Muster? (Selbsteinschätzung, freiwillig)", style = InsightCaptionStyle,
+                color = SonareColor.TextSecondary)
+            fun rate(known: Boolean) {
+                if (selfRated != null) return
+                selfRated = known
+                val previous = results[e.patternId] ?: (0 to 0)
+                results[e.patternId] = (previous.first + if (known) 1 else 0) to (previous.second + 1)
+            }
+            AppButton("Muster verstanden", { rate(true) }, style = AppButtonStyle.Secondary,
+                enabled = selfRated == null, tag = "grammar_round_self_known")
+            AppButton("Muster weiter üben", { rate(false) }, style = AppButtonStyle.Secondary,
+                enabled = selfRated == null, tag = "grammar_round_self_repeat")
             AppButton(text = if (index + 1 < exercises.size) "Weiter" else "Ergebnis", onClick = { index++ }, tag = "grammar_round_next")
         }
     }

@@ -29,6 +29,8 @@ suspend fun DiagnosticController.recordQuizAnswerImpl(
         isLastInBurst: Boolean = false,
         isAssisted: Boolean = false
     ): Boolean {
+        // Rule-made alternatives can be valid German. Wording comparison is practice, not a model or scheduling signal.
+        if (item.originalWordingOnly) return false
         ensureInitialized()
         require(item.options.indices.contains(selectedIndex)) { "Selected option index is invalid." }
         require(isCorrect == (selectedIndex == item.correctIndex)) {

@@ -95,7 +95,8 @@ object GrammarClozeLoader {
             sourceResourceTitle = (if (item.topic == TOPIC_SCHWAEBISCH) "Mundart-Eintrag: " else "Echter Satz: ") + "$credit · ${item.author}",
             sourceResourceUrl = item.sourceUrl,
             sourceResourceAccessNote = item.licence,
-            grammarPatternId = com.example.domain.engine.GrammarPatternCatalog.forClozeItem(item.topic, item.answer)?.id
+            grammarPatternId = com.example.domain.engine.GrammarPatternCatalog.forClozeItem(item.topic, item.answer)?.id,
+            originalWordingOnly = true
         )
     }
 

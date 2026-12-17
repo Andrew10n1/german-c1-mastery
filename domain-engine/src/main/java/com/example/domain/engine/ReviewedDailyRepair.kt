@@ -24,7 +24,7 @@ object ReviewedDailyRepair {
             item.correctIndex in item.options.indices && item.options.size >= 2 &&
             item.options.all(String::isNotBlank) && item.options.toSet().size == item.options.size &&
             item.explanationDe.isNotBlank() && item.spokenAudioText == null &&
-            !item.id.startsWith("cloze_")
+            !item.originalWordingOnly && !item.id.startsWith("cloze_")
     }
 
     fun observationId(item: C1QuizItem): String {
