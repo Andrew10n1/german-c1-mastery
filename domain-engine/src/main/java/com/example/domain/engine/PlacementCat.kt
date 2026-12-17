@@ -95,7 +95,7 @@ object PlacementCat {
     private fun isUnmeasured(item: PlacementEngine.PlacementItem): Boolean =
         item.excludeFromAssessment || item.skill == PlacementEngine.PlacementSkill.SPRECHEN
 
-    /** Source-word cloze and transcript confirmations do not enter the product CAT. */
+    /** Source-word clozes, unreviewed dictations and transcript confirmations do not enter the product CAT. */
     fun assessedBank(bank: List<PlacementEngine.PlacementItem>): List<PlacementEngine.PlacementItem> =
         bank.filterNot(::isUnmeasured)
 
@@ -103,6 +103,12 @@ object PlacementCat {
     fun preClampReceiptState(bank: List<PlacementEngine.PlacementItem>, draft: State): State {
         val speechIds = bank.filter { it.skill == PlacementEngine.PlacementSkill.SPRECHEN }.map { it.id }.toSet()
         return draft.copy(responses = draft.responses.filterNot { it.itemId in speechIds })
+    }
+
+    /** v2 additionally excluded source clozes; it still scored dictations. Receipt lookup only. */
+    fun preDictationHoldReceiptState(bank: List<PlacementEngine.PlacementItem>, draft: State): State {
+        val retiredIds = bank.filter { isUnmeasured(it) && !it.isDictation }.map { it.id }.toSet()
+        return draft.copy(responses = draft.responses.filterNot { it.itemId in retiredIds })
     }
 
     /** Drop only recognized unmeasured responses from legacy drafts; preserve all other responses. */

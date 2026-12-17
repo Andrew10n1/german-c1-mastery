@@ -31,7 +31,7 @@ data class DictationWordResult(
 )
 
 data class DictationResult(
-    /** 0.0–1.0 share of reference words correctly transcribed. */
+    /** 0.0–1.0 match share; extra words count against the score. */
     val score: Double,
     val correctWords: Int,
     val referenceWordCount: Int,
@@ -134,7 +134,7 @@ object DictationScorer {
             }
         }
         val correct = wordResults.count { it.status == DictationWordStatus.CORRECT }
-        val score = correct.toDouble() / ref.size
+        val score = correct.toDouble() / wordResults.size
         return DictationResult(
             score = score,
             correctWords = correct,

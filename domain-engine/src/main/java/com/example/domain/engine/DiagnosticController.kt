@@ -688,10 +688,14 @@ class DiagnosticController(
         return "placement:${if (checkIn) "check-in" else "initial"}:$hash"
     }
 
-    /** A prior pre-clamp receipt proves this saved run already completed. It never supplies a new score. */
-    suspend fun priorPlacementCompletion(oldAssessedState: PlacementCat.State, checkIn: Boolean): ControllerDecisionRecordEntity? =
+    /** A prior receipt proves this saved run already completed. It never supplies a new score. */
+    suspend fun priorPlacementCompletion(
+        oldAssessedState: PlacementCat.State,
+        checkIn: Boolean,
+        expectedVersion: String = "placement-completion-v1"
+    ): ControllerDecisionRecordEntity? =
         dao.getControllerDecisionById(placementCompletionId(oldAssessedState, checkIn))?.takeIf {
-            it.decisionType == "PLACEMENT_COMPLETION" && it.controllerVersion == "placement-completion-v1" &&
+            it.decisionType == "PLACEMENT_COMPLETION" && it.controllerVersion == expectedVersion &&
                 it.selectedAction == (if (checkIn) "check-in" else "placement")
         }
 
@@ -702,9 +706,14 @@ class DiagnosticController(
         checkIn: Boolean,
         historyDir: java.io.File,
         nowMs: Long = System.currentTimeMillis(),
-        oldAssessedState: PlacementCat.State? = null
+        oldAssessedState: PlacementCat.State? = null,
+        preDictationHoldState: PlacementCat.State? = null
     ): String? {
-        oldAssessedState?.let { priorPlacementCompletion(it, checkIn) }?.let { receipt ->
+        val prior = oldAssessedState?.let { priorPlacementCompletion(it, checkIn) }
+            ?: preDictationHoldState?.let {
+                priorPlacementCompletion(it, checkIn, CheckInProgress.PRE_DICTATION_HOLD_COMPLETION_VERSION)
+            }
+        prior?.let { receipt ->
             return receipt.rationale.takeIf { checkIn }
         }
         if (!result.hasMeasuredEvidence) return if (checkIn) CheckIn.blendSentence(emptyList()) else null

@@ -13,16 +13,26 @@ import android.widget.Toast
  * Returns the started player, or null when nothing is playing. The caller keeps the
  * result and releases it before the next play and on dispose, as before.
  */
-internal fun playAssetAudio(context: Context, assetPath: String): MediaPlayer? {
+internal fun playAssetAudio(
+    context: Context,
+    assetPath: String,
+    onCompleted: (MediaPlayer) -> Unit = {},
+    onPlaybackError: (MediaPlayer) -> Unit = {}
+): MediaPlayer? {
     var mp: MediaPlayer? = null
     return try {
         context.assets.openFd(assetPath).use { fd ->
-            mp = MediaPlayer().apply {
-                setDataSource(fd.fileDescriptor, fd.startOffset, fd.length)
-                setOnErrorListener { player, _, _ -> runCatching { player.release() }; true }
-                prepare()
-                start()
+            val player = MediaPlayer()
+            mp = player // Own the instance before setDataSource/prepare can throw.
+            player.setDataSource(fd.fileDescriptor, fd.startOffset, fd.length)
+            player.setOnCompletionListener(onCompleted)
+            player.setOnErrorListener { failed, _, _ ->
+                runCatching { failed.release() }
+                onPlaybackError(failed)
+                true
             }
+            player.prepare()
+            player.start()
         }
         mp?.let { AssetAudioPlayback.track(it) }
         mp

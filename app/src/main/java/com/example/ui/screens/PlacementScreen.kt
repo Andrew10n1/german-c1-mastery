@@ -516,6 +516,9 @@ internal fun PlacementQuestionContent(
     var typed by rememberSaveable(item.id) { mutableStateOf("") }
     val context = LocalContext.current
     var player by remember(item.id) { mutableStateOf<android.media.MediaPlayer?>(null) }
+    // Playback credit is deliberately not restored after process death or reused across items.
+    var heardFullClip by remember(item.id) { mutableStateOf(false) }
+    var playbackError by remember(item.id) { mutableStateOf(false) }
     DisposableEffect(item.id) { onDispose { runCatching { player?.release() }; player = null } }
     Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = 22.dp, vertical = 20.dp)) {
         // Exit and undo (7 Dec 2026, UX audit P1-9): Zurück reopens the previous question read-only
@@ -565,11 +568,35 @@ internal fun PlacementQuestionContent(
         )
         Spacer(Modifier.height(22.dp))
         if (item.isDictation) {
-            // Hören: one real recording, typed answer; scored word by word (PlacementDictation), fed to the CAT as right/wrong.
             DsButton("Aufnahme abspielen", {
                 runCatching { player?.release() }
-                player = item.audioAsset?.let { playAssetAudio(context, it) }
+                player = null
+                heardFullClip = false
+                playbackError = false
+                player = item.audioAsset?.let { asset ->
+                    playAssetAudio(context, asset,
+                        onCompleted = { if (player === it) heardFullClip = true },
+                        onPlaybackError = {
+                            if (player === it) {
+                                player = null
+                                heardFullClip = false
+                                playbackError = true
+                            }
+                        })
+                }
+                playbackError = player == null
             }, tone = DsButtonTone.Text, tag = "placement_audio_play")
+            if (chosenOption == null) {
+                val playbackNote = when {
+                    playbackError -> "Die Aufnahme konnte nicht abgespielt werden. Versuche es erneut oder fahre später fort."
+                    !heardFullClip -> "Höre die Aufnahme bis zum Ende, bevor du deine Antwort prüfst."
+                    else -> null
+                }
+                playbackNote?.let {
+                    Text(it, style = LabelBody.copy(fontSize = 14.sp), color = Color.White.copy(alpha = 0.85f),
+                        modifier = Modifier.testTag("placement_dictation_playback_note"))
+                }
+            }
             Spacer(Modifier.height(10.dp))
             BasicTextField(
                 value = typed,
@@ -583,12 +610,14 @@ internal fun PlacementQuestionContent(
             if (chosenOption == null) {
                 Spacer(Modifier.height(12.dp))
                 ImmersiveButton("Antwort prüfen", {
-                    onOptionChosen(PlacementDictation.chosenIndex(item.referenceTextDe.orEmpty(), typed))
-                }, "placement_dictation_submit", accent = ac, enabled = typed.isNotBlank())
+                    if (heardFullClip && typed.isNotBlank()) {
+                        onOptionChosen(PlacementDictation.chosenIndex(item.referenceTextDe.orEmpty(), typed))
+                    }
+                }, "placement_dictation_submit", accent = ac, enabled = heardFullClip && typed.isNotBlank())
             } else if (typed.isNotBlank()) {
                 Spacer(Modifier.height(8.dp))
                 val pct = (PlacementDictation.wordShare(item.referenceTextDe.orEmpty(), typed) * 100).toInt()
-                Text("$pct % der Wörter erkannt.", style = LabelBody.copy(fontSize = 14.sp), color = Color.White.copy(alpha = 0.75f), modifier = Modifier.testTag("placement_dictation_share"))
+                Text("$pct % Übereinstimmung mit dem gesprochenen Satz.", style = LabelBody.copy(fontSize = 14.sp), color = Color.White.copy(alpha = 0.75f), modifier = Modifier.testTag("placement_dictation_share"))
             }
         } else if (item.skill == PlacementEngine.PlacementSkill.SCHREIBEN) {
             // Schreiben (15 Dec 2026): one short guided production, typed, scored deterministically against the
@@ -633,7 +662,7 @@ internal fun PlacementQuestionContent(
         if (chosenOption != null) {
             Spacer(Modifier.height(20.dp))
             Text(
-                if (chosenOption == item.correctIndex) (if (item.isDictation) "Gut verstanden." else "Richtig.") else "Nicht ganz.",
+                if (chosenOption == item.correctIndex) (if (item.isDictation) "Der Wortlaut stimmt überein." else "Richtig.") else "Nicht ganz.",
                 style = daylightSerif(24.sp),
                 color = Color.White,
                 modifier = Modifier.testTag("placement_verdict")
@@ -656,7 +685,7 @@ internal fun PlacementQuestionContent(
         Text(
             when {
                 item.modelDrafted -> "Diese Frage ist modellgeschätzt: von einem Modell entworfen, nicht von Menschen geprüft."
-                item.isDictation -> "Eine echte Aufnahme aus einer freien Quelle (Tatoeba), unverändert."
+                item.isDictation -> "Originalaufnahme von Tatoeba. Das Diktat prüft den Wortlaut, nicht das allgemeine Hörverstehen."
                 item.skill == PlacementEngine.PlacementSkill.LESEN -> "Ein echter Text aus einer freien Quelle (Wikipedia), nur die Aufgabe ist gesetzt."
                 else -> "Ein echter Satz aus einer freien Quelle, nur die Lücke ist gesetzt."
             },

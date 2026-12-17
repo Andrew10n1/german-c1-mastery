@@ -202,7 +202,8 @@ class PlacementProductionTest {
         val morphology = kept.filter { it.pillar == com.example.domain.model.C1Pillar.ADJEKTIV_NOMEN }
         assertEquals(setOf("plc-adjn-1", "plc-adjn-2"), morphology.map { it.id }.toSet())
         assertEquals(setOf(2, 3), morphology.map { it.difficultyTier }.toSet())
-        listOf(lesen, hoeren, schreiben).forEach { assertTrue(eligible.containsAll(it)) }
+        listOf(lesen, schreiben).forEach { assertTrue(eligible.containsAll(it)) }
+        assertTrue(eligible.none { it.skill == PlacementSkill.HOEREN })
 
         val keptItem = morphology.first()
         val entry = PlacementCat.Response(keptItem.id, keptItem.correctIndex)
@@ -273,18 +274,18 @@ class PlacementProductionTest {
         return state to asked
     }
 
-    @Test fun `every run measures all five skills with no repeats inside the item budget`() {
+    @Test fun `engine simulation fits the other skills without unreviewed hearing items`() {
         for (theta in listOf(-1.2, 0.0, 1.2)) for (seed in 1L..4L) {
             val (state, asked) = simulate(theta, seed)
             val n = asked.size
             assertTrue("n=$n", n in 16..28)
             assertEquals(n, asked.map { it.id }.toSet().size)
-            PlacementSkill.entries.filter { it != PlacementSkill.GRAMMATIK }.forEach { skill ->
+            PlacementSkill.entries.filter { it != PlacementSkill.GRAMMATIK && it != PlacementSkill.HOEREN }.forEach { skill ->
                 assertTrue("$skill missing theta=$theta seed=$seed", asked.count { it.skill == skill } >= 2)
             }
             val est = PlacementCat.estimate(bank, state)
             assertEquals(PlacementSkill.entries.size, est.skills.size)
-            assertTrue(est.skills.all { it.answered > 0 })
+            assertTrue(est.skills.all { if (it.skill == PlacementSkill.HOEREN) it.answered == 0 else it.answered > 0 })
         }
     }
 
@@ -296,7 +297,7 @@ class PlacementProductionTest {
         assertTrue(skillTheta(1.5, PlacementSkill.SPRECHEN) > skillTheta(-1.5, PlacementSkill.SPRECHEN) + 0.5)
     }
 
-    @Test fun `a resumed five skill state asks the same next question`() {
+    @Test fun `a resumed multi-skill state asks the same next question`() {
         val (state, asked) = simulate(0.2, 9)
         for (cut in listOf(0, 3, 7, asked.size - 1)) {
             val resumed = PlacementCat.State.decode(state.truncated(cut).encode())!!

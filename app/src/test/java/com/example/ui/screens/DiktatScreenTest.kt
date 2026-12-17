@@ -1,5 +1,7 @@
 package com.example.ui.screens
 
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.activity.ComponentActivity
@@ -49,6 +51,26 @@ class DiktatScreenTest {
         // If typing did not land, fail HERE with a clear signal instead of
         // later at the result assertions.
         compose.onNode(hasSetTextAction()).assertTextContains(answer)
+    }
+
+    @Test
+    fun recordedPracticeCanOnlyBeCheckedAfterPlaybackCompletes() {
+        val completed = mutableStateOf(false)
+        compose.setContent {
+            GermanC1Theme {
+                DiktatScreen(reference = "Der Zug fährt ab.", onBack = {}, recordedPracticeOnly = true,
+                    canCheck = completed.value,
+                    playbackNote = if (completed.value) null else "Höre den Satz bis zum Ende.")
+            }
+        }
+        typeAnswer("Der Zug fährt nicht ab")
+        compose.onNodeWithTag("diktat-check").performScrollTo().assertIsNotEnabled()
+        compose.onNodeWithTag("diktat-playback-note").assertExists()
+        compose.onNodeWithTag("diktat-solution").assertDoesNotExist()
+        compose.runOnIdle { completed.value = true }
+        compose.onNodeWithTag("diktat-check").performScrollTo().performClick()
+        compose.onNodeWithText("80 % richtig").assertExists()
+        compose.onNodeWithTag("diktat-solution").assertExists()
     }
 
     @Test

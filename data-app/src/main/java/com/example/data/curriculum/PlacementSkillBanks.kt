@@ -122,7 +122,7 @@ object PlacementSkillBanks {
                     options = PlacementDictation.OPTIONS,
                     correctIndex = PlacementDictation.RIGHT,
                     explanationDe = "Gesprochen wurde: „$reference“",
-                    instructionDe = "Sie können die Aufnahme beliebig oft abspielen. Auf Rechtschreibung kommt es nicht an, nur auf die Wörter.",
+                    instructionDe = "Sie können die Aufnahme wiederholen. Großschreibung und Satzzeichen zählen nicht.",
                     modelDrafted = false,
                     sourceLabel = label,
                     sourceUrl = src?.optString("sentenceUrl")?.takeIf { it.startsWith("https://") },
@@ -131,7 +131,10 @@ object PlacementSkillBanks {
                     guessingOverride = 0.03f,
                     skill = PlacementEngine.PlacementSkill.HOEREN,
                     audioAsset = AUDIO_DIR + audio,
-                    referenceTextDe = reference
+                    referenceTextDe = reference,
+                    // This bank is script-screened only. Keep stable IDs for receipt lookup;
+                    // the same audio stays available in “Diktat mit Aufnahmen”, not as CAT evidence.
+                    excludeFromAssessment = true
                 )
             }.onFailure { warn("Skipping Hören placement item '$id': ${it.message}") }
         }

@@ -1,20 +1,13 @@
 package com.example.domain.engine
 
 /**
- * Scoring of the Hören placement items (10 Dec 2026). The learner hears one real sentence and types it. This is
- * a listening measure, not a spelling test, so the comparison is word based and forgiving: case, punctuation and
- * ß/ss are ignored, and a word with one wrong, missing or extra letter still counts (only for words of five or more
- * letters, so "den" and "dem" stay different). The result feeds the CAT as one right/wrong answer, which keeps the
- * adaptive state a plain (item, chosen index) pair: index [RIGHT] when the typed sentence reaches [PASS_SHARE] of the
- * reference words in order, else [WRONG].
- *
- * Pure and deterministic. Pass mark 0.75 is an uncalibrated prior; the response log records every answer so it can be
- * checked against real learners later.
+ * Exact word-order comparison for a controlled transcription, not a listening-level estimate.
+ * Case, punctuation, whitespace and German keyboard spellings of reference letters are ignored.
+ * Shared fuzzy helpers below are used by writing tasks only; they cannot make a changed word pass here.
  */
 object PlacementDictation {
     const val WRONG = 0
     const val RIGHT = 1
-    const val PASS_SHARE = 0.75
 
     /** Answer labels for the two-option adaptive state (the screen shows a text field, not these). */
     val OPTIONS: List<String> = listOf("nicht verstanden", "verstanden")
@@ -67,15 +60,54 @@ object PlacementDictation {
         return dp[ref.size][got.size]
     }
 
-    /** Share of the reference words found in the typed text, in order (longest common subsequence). 0.0 for empty input. */
-    fun wordShare(reference: String, typed: String): Double {
-        val ref = words(reference)
-        val got = words(typed)
-        if (ref.isEmpty() || got.isEmpty()) return 0.0
-        return matchCount(ref, got).toDouble() / ref.size
+    private fun dictationWords(text: String): List<String> =
+        java.text.Normalizer.normalize(text, java.text.Normalizer.Form.NFC).lowercase()
+            .split(Regex("[^\\p{L}\\p{N}]+")).filter { it.isNotEmpty() }
+
+    /** Accept conventional keyboard digraphs only when the reference uses the corresponding letter. */
+    private fun sameDictationWord(expected: String, heard: String): Boolean {
+        if (expected == heard) return true
+        var i = 0
+        for (letter in expected) {
+            if (heard.getOrNull(i) == letter) {
+                i++
+            } else {
+                val alternative = when (letter) {
+                    'ä' -> "ae"
+                    'ö' -> "oe"
+                    'ü' -> "ue"
+                    'ß' -> "ss"
+                    else -> return false
+                }
+                if (!heard.startsWith(alternative, i)) return false
+                i += alternative.length
+            }
+        }
+        return i == heard.length
     }
 
-    /** The adaptive-state answer for a typed sentence: [RIGHT] when it reaches [PASS_SHARE], else [WRONG]. */
-    fun chosenIndex(reference: String, typed: String): Int =
-        if (wordShare(reference, typed) >= PASS_SHARE) RIGHT else WRONG
+    /** Ordered match share against the longer response/reference, so extra words cannot get 100%. */
+    fun wordShare(reference: String, typed: String): Double {
+        val ref = dictationWords(reference)
+        val got = dictationWords(typed)
+        if (ref.isEmpty() || got.isEmpty()) return 0.0
+        // One rolling row keeps space bounded for pasted responses.
+        val counts = IntArray(ref.size + 1)
+        for (heard in got) {
+            var diagonal = 0
+            for (j in ref.indices) {
+                val previous = counts[j + 1]
+                counts[j + 1] = if (sameDictationWord(ref[j], heard)) diagonal + 1 else maxOf(previous, counts[j])
+                diagonal = previous
+            }
+        }
+        return counts.last().toDouble() / maxOf(ref.size, got.size)
+    }
+
+    /** A changed, missing or extra word can change the meaning. Partial match feedback is not a pass. */
+    fun chosenIndex(reference: String, typed: String): Int {
+        val ref = dictationWords(reference)
+        val got = dictationWords(typed)
+        return if (ref.isNotEmpty() && ref.size == got.size && ref.indices.all { sameDictationWord(ref[it], got[it]) }) RIGHT else WRONG
+    }
 }

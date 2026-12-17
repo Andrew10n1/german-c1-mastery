@@ -313,5 +313,47 @@ class PlacementApplicationTest {
         }
     }
 
+    @Test
+    fun `upgrade preserves v2 receipt for a completed mixed dictation check in`() = runTest {
+        controller.ensureInitialized()
+        val dao = db.diagnosticDao()
+        val legit = PlacementEngine.PlacementItem("valid", C1Pillar.KONJUNKTIV, 2,
+            "Fixture", listOf("a", "b"), 0, "Fixture")
+        val cloze = legit.copy(id = "old-cloze", excludeFromAssessment = true)
+        val diktat = legit.copy(id = "old-diktat", skill = PlacementEngine.PlacementSkill.HOEREN,
+            audioAsset = "clip.mp3", excludeFromAssessment = true)
+        val bank = listOf(legit, cloze, diktat)
+        val draft = PlacementCat.State(711L, bank.map { PlacementCat.Response(it.id, 0) })
+        val v2 = draft.copy(responses = listOf(draft.responses[0], draft.responses[2]))
+        assertEquals(v2, PlacementCat.preDictationHoldReceiptState(bank, draft))
+        val hash = java.security.MessageDigest.getInstance("SHA-256")
+            .digest(v2.encode().toByteArray(Charsets.UTF_8)).joinToString("") { "%02x".format(it.toInt() and 0xff) }
+        val receipt = com.example.data.local.ControllerDecisionRecordEntity(
+            "placement:check-in:$hash", "PLACEMENT_COMPLETION", "check-in", "Already completed before dictation hold",
+            "[]", "placement-completion-v2", 12L
+        )
+        dao.commitPlacementCompletion(receipt, emptyList(), false)
+        val dir = java.nio.file.Files.createTempDirectory("placement-dictation-cut").toFile()
+        try {
+            val levels = com.example.domain.engine.LevelHistoryStore(dir)
+            levels.append(12L, 0.1, 0.4, "B2", true, receipt.decisionId, "controlled-tasks-v3:HOEREN=1")
+            val clean = PlacementCat.assessedState(bank, draft)
+            assertEquals(listOf(legit.id), clean.responses.map { it.itemId })
+            val reopened = DiagnosticController(dao, C1CurriculumRepository(context()), geminiService = GeminiC1Service())
+            val current = dao.getAllPillarMasteryOnce()
+            val result = PlacementCat.result(PlacementCat.assessedBank(bank), clean)
+            assertEquals(null, reopened.priorPlacementCompletion(v2, true))
+            assertEquals(null, reopened.priorPlacementCompletion(v2, false, "placement-completion-v2"))
+            assertEquals("Already completed before dictation hold", reopened.completePlacementMeasurement(
+                clean, result, true, dir, 42L, oldAssessedState = PlacementCat.preClampReceiptState(bank, draft),
+                preDictationHoldState = v2))
+            assertEquals(current, dao.getAllPillarMasteryOnce())
+            assertEquals(listOf(receipt), dao.getControllerDecisionRecords())
+            assertEquals(listOf("controlled-tasks-v3:HOEREN=1"), levels.load().map { it.coverageKey })
+        } finally {
+            dir.deleteRecursively()
+        }
+    }
+
     private fun context(): Context = ApplicationProvider.getApplicationContext()
 }

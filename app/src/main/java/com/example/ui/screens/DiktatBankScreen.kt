@@ -33,12 +33,26 @@ fun DiktatBankScreen(
     }
     var index by remember { mutableStateOf(0) }
     val item = loaded.getOrNull(index % loaded.size.coerceAtLeast(1))
-    val player = remember { arrayOfNulls<MediaPlayer>(1) }
-    DisposableEffect(Unit) { onDispose { player[0]?.release(); player[0] = null } }
+    val player = remember(item?.id) { arrayOfNulls<MediaPlayer>(1) }
+    var heardFullClip by remember(item?.id) { mutableStateOf(false) }
+    var playbackError by remember(item?.id) { mutableStateOf(false) }
+    DisposableEffect(item?.id) { onDispose { runCatching { player[0]?.release() }; player[0] = null } }
 
     fun play(it: DiktatItem) {
-        player[0]?.release()
-        player[0] = playAssetAudio(context, "${DiktatBankLoader.AUDIO_DIR}/${it.audioFile}")
+        runCatching { player[0]?.release() }
+        player[0] = null
+        heardFullClip = false
+        playbackError = false
+        player[0] = playAssetAudio(context, "${DiktatBankLoader.AUDIO_DIR}/${it.audioFile}",
+            onCompleted = { if (player[0] === it) heardFullClip = true },
+            onPlaybackError = {
+                if (player[0] === it) {
+                    player[0] = null
+                    heardFullClip = false
+                    playbackError = true
+                }
+            })
+        playbackError = player[0] == null
     }
 
     androidx.compose.runtime.key(item?.id) {
@@ -49,6 +63,13 @@ fun DiktatBankScreen(
             onPlayAudio = { item?.let { play(it) } },
             onMiss = onMiss,
             attributionDe = item?.attributionDe,
+            recordedPracticeOnly = true,
+            canCheck = heardFullClip,
+            playbackNote = when {
+                playbackError -> "Die Aufnahme konnte nicht abgespielt werden. Versuche es erneut."
+                !heardFullClip && item != null -> "Höre den Satz bis zum Ende, bevor du deine Antwort prüfst."
+                else -> null
+            },
             onNext = if (loaded.size > 1) ({ index = (index + 1) % loaded.size }) else null
         )
     }

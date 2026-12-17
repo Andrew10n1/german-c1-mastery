@@ -15,8 +15,9 @@ import java.io.File
 object CheckInProgress {
     private const val Z80 = 1.2816
 
-    const val ASSESSED_REVISION = "controlled-tasks-v3"
-    internal const val COMPLETION_VERSION = "placement-completion-v2"
+    const val ASSESSED_REVISION = "controlled-tasks-v4"
+    const val PRE_DICTATION_HOLD_COMPLETION_VERSION = "placement-completion-v2"
+    internal const val COMPLETION_VERSION = "placement-completion-v3"
 
     fun coverageKey(result: PlacementEngine.PlacementResult): String? {
         val operations = result.cat?.skills.orEmpty().filter { it.answered > 0 }.sortedBy { it.skill.name }

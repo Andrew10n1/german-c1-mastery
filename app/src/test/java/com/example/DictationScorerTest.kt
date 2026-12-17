@@ -43,6 +43,8 @@ class DictationScorerTest {
             reference = "Sie betreffen viele Bereiche",
             answer = "Sie betreffen ganz viele Bereiche",
         )
+        assertEquals(4.0 / 5.0, result.score, 1e-9)
+        assertFalse(result.perfect)
         assertEquals(4, result.correctWords)
         assertEquals(1, result.wordResults.count { it.status == DictationWordStatus.EXTRA })
         assertEquals(4, result.wordResults.count { it.status == DictationWordStatus.CORRECT })

@@ -24,6 +24,8 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.background
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.semantics
 import com.example.ui.ds.ExamInfoRow
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -59,6 +61,11 @@ fun DiktatScreen(
     /** Credit line of the human sentence and recording (Diktat bank), shown with the result. */
     attributionDe: String? = null,
     onNext: (() -> Unit)? = null,
+    /** True only for the original recordings that have not been reviewed for assessment. */
+    recordedPracticeOnly: Boolean = false,
+    /** For the recordings bank, checking requires a clean end-of-playback callback. */
+    canCheck: Boolean = true,
+    playbackNote: String? = null,
 ) {
     var answer by remember { mutableStateOf("") }
     var result by remember { mutableStateOf<DictationResult?>(null) }
@@ -68,7 +75,8 @@ fun DiktatScreen(
         kicker = "Diktat",
         hero = LaneHHero.DIKTAT,
         title = "Schreib, was du hörst.",
-        subtitle = "Satzzeichen egal, Schreibweise zählt.",
+        subtitle = if (recordedPracticeOnly) "Übung ohne Einstufung. Aufnahmen nur technisch geprüft."
+            else "Satzzeichen egal, Schreibweise zählt.",
         onBack = onBack,
         modifier = modifier,
     ) {
@@ -95,6 +103,11 @@ fun DiktatScreen(
             mood = com.example.ui.ds.DsMood.SECONDARY,
             testTag = "diktat-play",
         )
+
+        playbackNote?.let {
+            Text(it, style = MaterialTheme.typography.bodyMedium, color = DaylightColors.Ivory,
+                modifier = Modifier.testTag("diktat-playback-note"))
+        }
 
         GlassPanel {
             Text(
@@ -136,7 +149,7 @@ fun DiktatScreen(
             )
         }
 
-        if (answer.isBlank()) {
+        if (!canCheck || answer.isBlank()) {
             DiktatDisabledCheck()
         } else DaylightPrimaryButton(
             text = "Prüfen",
@@ -160,7 +173,7 @@ fun DiktatScreen(
                     }
                 }
             },
-            enabled = answer.isNotBlank(),
+            enabled = canCheck && answer.isNotBlank(),
             testTag = "diktat-check",
         )
 
@@ -235,6 +248,7 @@ private fun DiktatDisabledCheck() {
         Modifier.fillMaxWidth()
             .heightIn(min = 56.dp)
             .disabledGlass()
+            .semantics { disabled() }
             .testTag("diktat-check"),
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
