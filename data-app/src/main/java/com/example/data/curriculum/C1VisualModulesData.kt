@@ -290,14 +290,14 @@ object C1VisualModulesData {
                     microExampleGloss = "While steady-state simulation matches, torque tips during transients.",
                     commonTrap = "Nach ‚allerdings‘ im Mittelfeld oder Vorfeld auf die Verbposition achten.",
                     checkpoint = SlideCheckpoint(
-                        prompt = "Wie fangen Sie eine Unterbrechung im Meeting souverän ab?",
+                        prompt = "Register im Meeting: Jemand unterbricht Sie. Sie möchten Ihren Gedanken beenden und danach auf den Einwand eingehen. Welche Antwort passt?",
                         options = listOf(
                             "Guter Punkt – lassen Sie mich den Gedanken kurz zu Ende führen, dann gehe ich direkt darauf ein.",
                             "Unterbrechen Sie mich jetzt nicht, ich rede noch.",
                             "Okay, dann vergesse ich meinen Punkt."
                         ),
                         correctIndex = 0,
-                        feedback = "Wertschätzen + Rederecht sichern + Rückbezug ankündigen = souveränes C1.",
+                        feedback = "Diese Antwort erkennt den Einwand an, hält den eigenen Gesprächsbeitrag offen und kündigt an, wann Sie darauf eingehen.",
                         assessedSkill = com.example.domain.model.C1SkillDomain.PRAGMATICS
                     )
                 ),

@@ -56,8 +56,10 @@ class ClozeBatchIntegrityTest {
             "c1_cloze_wikipedia_008_nominalisierung.json",
             "c1_cloze_wikipedia_009_adjektiv_nomen.json"
         ).flatMap { batch(it) }
-        // Exact six-bank total after the reviewed 46-fragment quarantine.
-        assertEquals(2256 - 46, items.size)
+        // Preserve the original 46 exclusions, plus the separately audited agreement defect.
+        assertEquals(2256 - 46 - 1, items.size)
+        assertTrue(items.none { it.getString("id") == "wp-244919819-1216" })
+        assertTrue(GrammarClozeLoader.load(context).none { it.id == "wp-244919819-1216" })
         assertWellFormed(items)
         items.forEach {
             assertEquals("CC BY-SA 4.0", it.getString("licence"))

@@ -3762,28 +3762,6 @@
   "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
  },
  {
-  "id": "wp-244919819-1216",
-  "pillar": "ADJEKTIV_NOMEN",
-  "topic": "partizipialattribut",
-  "type": "cloze_mc",
-  "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Trotz einer ____ Leistungen des russischen Torhüters, stand es am Ende 1:4.",
-  "answer": "überzeugenden",
-  "options": [
-   "anrückenden",
-   "überzeugenden",
-   "rivalisierenden",
-   "leitenden"
-  ],
-  "source": "de.wikipedia.org",
-  "source_title": "Super Series 2007",
-  "source_url": "https://de.wikipedia.org/w/index.php?oldid=244919819",
-  "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
- },
- {
   "id": "wp-270282915-1218",
   "pillar": "ADJEKTIV_NOMEN",
   "topic": "partizipialattribut",
