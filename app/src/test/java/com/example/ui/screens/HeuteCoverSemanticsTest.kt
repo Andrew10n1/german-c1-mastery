@@ -8,7 +8,10 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.assertHeightIsAtLeast
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertWidthIsEqualTo
 import androidx.compose.ui.test.assertWidthIsAtLeast
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
@@ -37,6 +40,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowLooper
 
 /**
@@ -114,10 +118,9 @@ class HeuteCoverSemanticsTest {
         step()
     }
 
-    @Test
-    fun narrowMastheadAtDoubleFontScaleKeepsFullDateAndBothRoutes() {
-        val fullDate = "Donnerstag · 17. Dezember"
-        val opened = mutableListOf<String>()
+    private val narrowDate = "Donnerstag · 17. Dezember"
+
+    private fun showNarrowMasthead(opened: MutableList<String> = mutableListOf()) {
         compose.setContent {
             val narrowConfig = Configuration(LocalConfiguration.current).apply {
                 screenWidthDp = 320
@@ -126,9 +129,9 @@ class HeuteCoverSemanticsTest {
             val density = LocalDensity.current.density
             CompositionLocalProvider(LocalConfiguration provides narrowConfig, LocalDensity provides Density(density, 2f)) {
                 GermanC1Theme {
-                    Box(Modifier.width(320.dp)) {
+                    Box(Modifier.width(320.dp).testTag("test_320dp_viewport")) {
                         HeuteCover(
-                            dateline = fullDate,
+                            dateline = narrowDate,
                             headline = "Rhetorik",
                             standfirst = null,
                             actionLabel = "Beginnen",
@@ -142,12 +145,48 @@ class HeuteCoverSemanticsTest {
             }
         }
         step()
+        compose.onNodeWithTag("test_320dp_viewport").assertWidthIsEqualTo(320.dp)
+    }
+
+    @Test
+    @Config(qualifiers = "w320dp-h700dp-xxhdpi")
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    fun narrowMastheadAtDoubleFontScaleLaysOutTheWholeDate() {
+        showNarrowMasthead()
         val layouts = mutableListOf<TextLayoutResult>()
-        compose.onNodeWithTag("heute_date").assertTextContains(fullDate, substring = false)
-            .performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
-        assertTrue(layouts.isNotEmpty() && layouts.none { it.hasVisualOverflow })
+        var actionReturnedLayout = false
+        compose.onNodeWithTag("heute_date", useUnmergedTree = true)
+            .assertIsDisplayed()
+            .assertTextContains(narrowDate, substring = false)
+            .performSemanticsAction(SemanticsActions.GetTextLayoutResult) { layout ->
+                actionReturnedLayout = layout(layouts)
+            }
+        // Missing layout evidence is a failed verification, not evidence of visual overflow.
+        assertTrue("Date node returned no measured text layout at 320dp/2x: action=$actionReturnedLayout count=${layouts.size}",
+            actionReturnedLayout && layouts.isNotEmpty())
+        layouts.forEach { layout ->
+            val detail = "size=${layout.size} constraints=${layout.layoutInput.constraints} lines=${layout.lineCount} " +
+                "widthOverflow=${layout.didOverflowWidth} heightOverflow=${layout.didOverflowHeight}"
+            assertEquals(narrowDate, layout.layoutInput.text.text)
+            assertTrue("Date did not lay out at 2x: actual=${layout.layoutInput.density.fontScale}",
+                layout.layoutInput.density.fontScale == 2f)
+            assertTrue("Date has no rendered lines: $detail", layout.lineCount > 0)
+            assertTrue("Rendered date is clipped horizontally: $detail", !layout.didOverflowWidth)
+            assertTrue("Rendered date is clipped vertically: $detail", !layout.didOverflowHeight)
+            assertTrue("Rendered date is ellipsized: $detail", (0 until layout.lineCount).none { layout.isLineEllipsized(it) })
+            assertEquals("Rendered date stopped before the final letter: $detail", narrowDate.length,
+                layout.getLineEnd(layout.lineCount - 1, visibleEnd = false))
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "w320dp-h700dp-xxhdpi")
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    fun narrowMastheadAtDoubleFontScaleKeepsBothRoutesIndependent() {
+        val opened = mutableListOf<String>()
+        showNarrowMasthead(opened)
         listOf("heute_action_fortschritt", "heute_action_profil").forEach { tag ->
-            compose.onNodeWithTag(tag).assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
+            compose.onNodeWithTag(tag).assertIsDisplayed().assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
         }
         compose.onNodeWithTag("heute_action_fortschritt").assertContentDescriptionEquals("Fortschritt öffnen")
         compose.onNodeWithTag("heute_action_profil").assertContentDescriptionEquals("Profil öffnen")
