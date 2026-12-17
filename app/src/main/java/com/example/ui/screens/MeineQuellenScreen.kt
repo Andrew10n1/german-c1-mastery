@@ -74,7 +74,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-/** The on-device folder of "Meine Quellen" (own files, outside every backup path; wiped by "Alle Lerndaten löschen"). */
+/** The on-device folder of "Meine Quellen" (own files included in Sonare backup snapshots; wiped by "Alle Lerndaten löschen"). */
 internal fun mySourceStore(context: android.content.Context): MySourceStore =
     MySourceStore(File(context.applicationContext.filesDir, "my-sources"))
 

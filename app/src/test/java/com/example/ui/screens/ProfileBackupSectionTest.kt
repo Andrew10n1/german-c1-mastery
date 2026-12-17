@@ -62,7 +62,7 @@ class ProfileBackupSectionTest {
         var edited = false
         compose.setContent { GermanC1Theme { ProfileIdentityCard(LocalProfile.EMPTY, onEdit = { edited = true }) } }
         compose.onNodeWithText("Dein Name").assertExists()
-        compose.onNodeWithText("Nur auf diesem Gerät. Kein Konto nötig.").assertExists()
+        compose.onNodeWithText("Kein Sonare-Konto nötig.").assertExists()
         compose.onNodeWithTag("profile_edit_btn", useUnmergedTree = true).performClick()
         compose.runOnIdle { assertTrue(edited) }
     }
@@ -73,15 +73,18 @@ class ProfileBackupSectionTest {
         compose.setContent {
             GermanC1Theme { ProfileEditDialog(LocalProfile.EMPTY, onSave = { n, i -> saved = n to i }, onDismiss = {}) }
         }
+        compose.onNodeWithText("Android-Sicherung oder Geräteübertragung", substring = true).assertExists()
         compose.onNodeWithTag("profile_name_field").performTextInput("Andrew")
         compose.onNodeWithTag("profile_edit_dialog_confirm").performClick()
         compose.runOnIdle { assertEquals("Andrew" to "", saved) }
     }
 
     @Test
-    fun groupShowsThePromiseAndBothButtons() {
+    fun groupDistinguishesAndroidFromExportAndShowsBothButtons() {
         compose.setContent { GermanC1Theme { ProfileBackupGroup(BackupUiState.Idle, ProfileBackupActions.NONE) } }
-        compose.onNodeWithText("Kein Konto. Eine Datei, die du selbst aufbewahrst.").assertExists()
+        compose.onNodeWithText("Android kann getrennt davon", substring = true).assertExists()
+        compose.onNodeWithText("nicht die Passphrase der exportierten Datei", substring = true).assertExists()
+        compose.onNodeWithText("eigene Texte, Schreibabgaben und Diskussionen", substring = true).assertExists()
         compose.onNodeWithTag("backup_export_btn", useUnmergedTree = true).assertIsEnabled()
         compose.onNodeWithTag("backup_import_btn", useUnmergedTree = true).assertIsEnabled()
     }
