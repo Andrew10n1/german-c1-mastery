@@ -4,6 +4,9 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -29,6 +32,8 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -36,6 +41,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -225,6 +233,7 @@ fun GrammarRoleLegend(
  * Shared multiple-choice exercise renderer used across lesson decks, unit recall exercises,
  * reading comprehension retrieval checks, and media comprehension quizzes.
  */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun InteractiveExercise(
     prompt: String,
@@ -244,10 +253,21 @@ fun InteractiveExercise(
     wrongMessagePrefix: String = "Noch prüfen · ",
     optionTestTagPrefix: String? = null,
     onRetry: (() -> Unit)? = null,
+    revealExplanationOnAnswer: Boolean = false,
     footer: @Composable (ColumnScope.() -> Unit)? = null
 ) {
     val palette = LocalVibePalette.current
     val answered = selectedIndex != null
+    val explanationLocation = remember { BringIntoViewRequester() }
+    var revealPending by remember(prompt) { mutableStateOf(!answered) }
+    LaunchedEffect(answered, prompt, revealExplanationOnAnswer) {
+        if (answered && revealPending && revealExplanationOnAnswer && !explanation.isNullOrBlank()) {
+            revealPending = false
+            // Scroll once to the rationale's start, without changing focus or revealing it before selection.
+            withFrameNanos { }
+            explanationLocation.bringIntoView(androidx.compose.ui.geometry.Rect(0f, 0f, 1f, 1f))
+        }
+    }
 
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         if (!kicker.isNullOrBlank()) {
@@ -441,6 +461,10 @@ fun InteractiveExercise(
                         drawRect(tone.copy(alpha = 0.85f), size = androidx.compose.ui.geometry.Size(3.dp.toPx(), size.height))
                     }
                     .padding(start = 16.dp, end = 14.dp, top = 12.dp, bottom = 12.dp)
+                    .then(if (revealExplanationOnAnswer) Modifier
+                        .bringIntoViewRequester(explanationLocation)
+                        .semantics { liveRegion = LiveRegionMode.Polite }
+                        .testTag("interactive_exercise_rationale") else Modifier)
             )
         }
         if (answered && selectedIndex != correctIndex && onRetry != null) {

@@ -541,13 +541,16 @@ private fun CheckStage(slide: VisualSlide, chosen: Int?, rewardTrigger: SuccessT
             selectedIndex = chosen,
             explanation = cp.feedback,
             lockAfterSelection = false,
+            revealExplanationOnAnswer = true,
             onSelect = onPick
         )
-        SuccessBurst(
-            trigger = rewardTrigger,
-            accent = palette.primaryAccent,
-            modifier = Modifier.fillMaxWidth(),
-            verdict = "Merke: ${slide.highlightRule}"
-        )
+        if (cp.assessedSkill == com.example.domain.model.C1SkillDomain.GRAMMAR) {
+            SuccessBurst(
+                trigger = rewardTrigger,
+                accent = palette.primaryAccent,
+                modifier = Modifier.fillMaxWidth(),
+                verdict = "Merke: ${slide.highlightRule}"
+            )
+        }
     }
 }
