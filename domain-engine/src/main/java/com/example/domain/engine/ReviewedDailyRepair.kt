@@ -10,6 +10,42 @@ import kotlinx.coroutines.sync.withLock
 /** A targeted quiz must carry approval for this specific text operation, not an optimistic quality flag. */
 object ReviewedDailyRepair {
     const val OBSERVATION_TYPE = "REVIEWED_REPAIR_SELECTION"
+    internal const val EVALUATOR = "reviewed-first-choice-v1"
+    const val BEAT_PREFIX = "beat_reviewed_"
+
+    data class SessionScope(val dayKey: String, val stintOffset: Int, val sessionLengthId: String, val beatId: String)
+
+    /** Recovery only reports a saved response, never a restored prompt, actual score or stage result. */
+    data class Recovery(val receiptId: String, val beatId: String, val savedAt: Long)
+
+    private val receiptIdShape = Regex("reviewed_repair_[0-9a-f]{64}")
+
+    fun recoveryReceipt(
+        observation: LearningObservationEntity,
+        dayKey: String,
+        stintOffset: Int,
+        sessionLengthId: String
+    ): Recovery? {
+        if (observation.taskType != OBSERVATION_TYPE || !observation.isValid ||
+            observation.evaluatorVersion != EVALUATOR || !receiptIdShape.matches(observation.observationId) ||
+            observation.pillarId != null || observation.scorePercent !in listOf(0, 100)) return null
+        val operation = observation.itemVersion.substringBefore(':')
+        val review = observation.itemVersion.substringAfter(':', "")
+        if (review.isBlank() || com.example.domain.model.RepairProbeOperation.entries.none {
+            it.name == operation && it.skill.id == observation.skillId
+        }) return null
+        val raw = runCatching { JSONObject(observation.rawEvidenceJson) }.getOrNull() ?: return null
+        val scope = raw.optJSONObject("sessionScope") ?: return null
+        val itemId = raw.optString("itemId")
+        if (!raw.optBoolean("lastInBurst") || raw.optInt("selectedIndex", -1) < 0 ||
+            raw.optString("remediationTaskId").isBlank() || itemId.isBlank() || itemId != observation.promptId ||
+            scope.optString("dayKey") != dayKey || scope.optInt("stintOffset", -1) != stintOffset ||
+            scope.optString("sessionLengthId") != sessionLengthId) return null
+        val beatId = scope.optString("beatId")
+        if (!beatId.startsWith(BEAT_PREFIX) || !receiptIdShape.matches(beatId.removePrefix(BEAT_PREFIX))) return null
+        return Recovery(observation.observationId, beatId, observation.createdAt)
+    }
+
 
     const val REQUIRED_BURST_SIZE = 3
 
@@ -66,7 +102,8 @@ suspend fun DiagnosticController.submitReviewedRepairChoice(
     selected: Int,
     responseMs: Long,
     lastInBurst: Boolean,
-    now: Long = System.currentTimeMillis()
+    now: Long = System.currentTimeMillis(),
+    sessionScope: ReviewedDailyRepair.SessionScope? = null
 ): Int? = reviewedRepairMutex.withLock {
     if (!ReviewedDailyRepair.isEligible(item) || selected !in item.options.indices) return@withLock null
     restoreReviewedRepairChoice(item)?.let { return@withLock it }
@@ -77,14 +114,19 @@ suspend fun DiagnosticController.submitReviewedRepairChoice(
     val task = dao.getAdaptiveLearningTask(taskId) ?: return@withLock null
     if (task.dueAt > now || task.status != ADAPTIVE_TASK_PENDING || !ReviewedDailyRepair.matches(task, item)) return@withLock null
     val score = if (selected == item.correctIndex) 100 else 0
+    val raw = JSONObject(mapOf("itemId" to item.id, "selectedIndex" to selected, "lastInBurst" to lastInBurst,
+        "remediationTaskId" to taskId, "responseMs" to responseMs.coerceIn(0L, 60_000L)))
+    sessionScope?.let { scope ->
+        raw.put("sessionScope", JSONObject(mapOf("dayKey" to scope.dayKey, "stintOffset" to scope.stintOffset,
+            "sessionLengthId" to scope.sessionLengthId, "beatId" to scope.beatId)))
+    }
     dao.commitReviewedRepairFirstChoice(
         LearningObservationEntity(
             observationId = ReviewedDailyRepair.observationId(item), sessionId = null, taskType = ReviewedDailyRepair.OBSERVATION_TYPE,
             itemVersion = "${review.operation.name}:${review.revision}", pillarId = null, scorePercent = score,
             dimensionsJson = JSONObject(mapOf("operation" to review.operation.name)).toString(),
-            rawEvidenceJson = JSONObject(mapOf("itemId" to item.id, "selectedIndex" to selected, "lastInBurst" to lastInBurst,
-                "remediationTaskId" to taskId, "responseMs" to responseMs.coerceIn(0L, 60_000L))).toString(),
-            evaluatorVersion = "reviewed-first-choice-v1", confidence = 0.55f,
+            rawEvidenceJson = raw.toString(),
+            evaluatorVersion = ReviewedDailyRepair.EVALUATOR, confidence = 0.55f,
             isValid = true, validityReason = null, promptId = item.id, recordingUri = null,
             createdAt = now, skillId = review.operation.skill.id
         ),

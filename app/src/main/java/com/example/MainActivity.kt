@@ -53,6 +53,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -1660,6 +1661,26 @@ fun GermanC1AppRoot(
                         val progress by viewModel.sessionProgress.collectAsStateWithLifecycle()
                         val length by viewModel.sessionLength.collectAsStateWithLifecycle()
                         val restore = viewModel.sessionRestorePlan(state.dailySessionQueue, length, progress)
+                        val repairObservations by viewModel.learningObservations.collectAsStateWithLifecycle()
+                        val savedRepair = remember(state, length, progress, repairObservations) {
+                            viewModel.reviewedRepairReceipt(state, length, progress, repairObservations)
+                        }
+                        var readReceiptId by rememberSaveable { mutableStateOf<String?>(null) }
+                        if (savedRepair != null && savedRepair.receiptId != readReceiptId) {
+                            val dismissReceipt = { readReceiptId = savedRepair.receiptId }
+                            com.example.ui.ds.ImmersiveDialog(
+                                title = "Antwort gespeichert",
+                                onDismiss = dismissReceipt,
+                                tag = "reviewed_repair_recovery",
+                                confirmText = "Weiter",
+                                onConfirm = dismissReceipt
+                            ) {
+                                com.example.ui.ds.DialogText(
+                                    "Deine Antwort aus der geprüften Übung ist gespeichert. Die ursprüngliche " +
+                                        "Aufgabe und ihre Erklärung sind hier nicht mehr verfügbar. Es wird nichts neu bewertet."
+                                )
+                            }
+                        }
                         Box(modifier = Modifier.fillMaxSize()) {
                         SessionPlayerScreen(
                             controlState = state,

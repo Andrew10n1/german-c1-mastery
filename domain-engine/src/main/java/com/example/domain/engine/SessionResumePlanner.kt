@@ -144,4 +144,25 @@ object SessionResumePlanner {
         val beats = ids.map { id -> liveById[id] ?: known[id] ?: return null }
         return if (queueSignature(beats) == stored.queueSignature) beats else null
     }
+
+    /** A matching saved receipt can be displayed without changing the rebuilt queue or its progress. */
+    fun reviewedRepairReceipt(
+        stored: StoredProgress?,
+        live: List<DailySessionBeat>,
+        receipts: List<com.example.data.local.LearningObservationEntity>,
+        dayKey: String,
+        todayEpochDay: Long,
+        stintOffset: Int,
+        length: SessionLength
+    ): ReviewedDailyRepair.Recovery? {
+        if (stored == null || stored.epochDay != todayEpochDay) return null
+        val storedIds = stored.queueSignature.split('|').toSet()
+        val liveIds = live.map { it.id }.toSet()
+        val resolved = stored.completedBeatIds + stored.skippedBeatIds
+        return receipts.asSequence()
+            .mapNotNull { ReviewedDailyRepair.recoveryReceipt(it, dayKey, stintOffset, length.id) }
+            .filter { it.beatId in storedIds && it.beatId !in liveIds && it.beatId !in resolved }
+            .maxWithOrNull(compareBy<ReviewedDailyRepair.Recovery> { it.savedAt }.thenBy { it.receiptId })
+    }
+
 }

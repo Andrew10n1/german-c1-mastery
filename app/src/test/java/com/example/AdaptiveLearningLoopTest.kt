@@ -14,6 +14,9 @@ import com.example.data.resource.GermanResourceFormat
 import com.example.domain.engine.AdaptiveRemediationPlanner
 import com.example.domain.engine.DailyBeatType
 import com.example.domain.engine.DiagnosticController
+import com.example.domain.engine.ReviewedDailyRepair
+import com.example.domain.engine.SessionLength
+import com.example.domain.engine.SessionResumePlanner
 import com.example.domain.model.C1Pillar
 import com.example.domain.model.C1QuizItem
 import com.example.domain.model.C1SkillDomain
@@ -140,7 +143,8 @@ class AdaptiveLearningLoopTest {
             assertEquals(item.correctIndex, controller.submitReviewedRepairChoice(item, item.correctIndex, 100L, false, task.dueAt))
         }
         val last = questions.last()
-        val lastId = com.example.domain.engine.ReviewedDailyRepair.observationId(last)
+        val lastId = ReviewedDailyRepair.observationId(last)
+        val firstBeat = ReviewedDailyRepair.BEAT_PREFIX + ReviewedDailyRepair.observationId(questions.first())
         assertNull(controller.reviewedRepairChoice(last))
         val firstChoiceAt = task.dueAt + 1L
         // Cut immediately after the application's Room receipt+evidence transaction, before its stage write.
@@ -148,12 +152,31 @@ class AdaptiveLearningLoopTest {
             observationId = lastId, taskType = com.example.domain.engine.ReviewedDailyRepair.OBSERVATION_TYPE,
             itemVersion = "MEETING_REGISTER:fixture-only", pillarId = null, scorePercent = 100,
             rawEvidenceJson = org.json.JSONObject(mapOf("itemId" to last.id, "selectedIndex" to last.correctIndex,
-                "lastInBurst" to true, "remediationTaskId" to task.taskId)).toString(),
-            confidence = 0.55f, createdAt = firstChoiceAt, promptId = last.id
+                "lastInBurst" to true, "remediationTaskId" to task.taskId,
+                "sessionScope" to org.json.JSONObject(mapOf("dayKey" to "2026-12-17", "stintOffset" to 2,
+                    "sessionLengthId" to SessionLength.STANDARD.id, "beatId" to firstBeat)))).toString(),
+            evaluatorVersion = "reviewed-first-choice-v1", confidence = 0.55f, createdAt = firstChoiceAt, promptId = last.id
         ), com.example.data.local.AdaptiveTaskEvidenceEntity(task.taskId, task.stage, task.cycleNumber,
             last.id, true, 100, firstChoiceAt))
+        val receiptRows = dao.getValidObservationsForTask(ReviewedDailyRepair.OBSERVATION_TYPE)
+        val stored = SessionResumePlanner.StoredProgress(20_804L, "prior|$firstBeat|next", setOf("prior"))
+        val selected = SessionResumePlanner.reviewedRepairReceipt(stored, emptyList(), receiptRows,
+            "2026-12-17", 20_804L, 2, SessionLength.STANDARD)
+        assertEquals(ReviewedDailyRepair.Recovery(lastId, firstBeat, firstChoiceAt), selected)
+        assertEquals(setOf("prior"), stored.completedBeatIds)
+        assertNull(SessionResumePlanner.reviewedRepairReceipt(stored, emptyList(), receiptRows,
+            "2026-12-17", 20_804L, 0, SessionLength.STANDARD))
+        assertNull(SessionResumePlanner.reviewedRepairReceipt(stored, emptyList(), receiptRows,
+            "2026-12-17", 20_804L, 2, SessionLength.LONG))
+        assertNull(SessionResumePlanner.reviewedRepairReceipt(stored, emptyList(), receiptRows,
+            "2026-12-18", 20_805L, 2, SessionLength.STANDARD))
+        assertNull(SessionResumePlanner.reviewedRepairReceipt(stored.copy(skippedBeatIds = setOf(firstBeat)),
+            emptyList(), receiptRows, "2026-12-17", 20_804L, 2, SessionLength.STANDARD))
+        assertNull(SessionResumePlanner.reviewedRepairReceipt(stored.copy(queueSignature = "prior|next"),
+            emptyList(), receiptRows, "2026-12-17", 20_804L, 2, SessionLength.STANDARD))
         assertEquals(task.stage, dao.getAdaptiveLearningTask(task.taskId)?.stage)
         assertEquals(3, dao.getAdaptiveTaskEvidence(task.taskId, task.stage, task.cycleNumber).size)
+        assertEquals(receiptRows, dao.getValidObservationsForTask(ReviewedDailyRepair.OBSERVATION_TYPE))
         val collision = com.example.data.local.ControllerDecisionRecordEntity(
             "fixture-collision", "TEST_ONLY", "NOT_A_TRANSITION", "Fixture forces the decision insert to fail.",
             "[]", "fixture", firstChoiceAt

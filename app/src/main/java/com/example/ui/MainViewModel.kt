@@ -2001,6 +2001,16 @@ class MainViewModel internal constructor(
     ): SessionResumePlanner.RestorePlan =
         SessionResumePlanner.plan(SessionResumePlanner.forLength(progress, length), queue, localEpochDay())
 
+    internal fun reviewedRepairReceipt(
+        state: MasterControlState,
+        length: com.example.domain.engine.SessionLength,
+        progress: Map<com.example.domain.engine.SessionLength, SessionResumePlanner.StoredProgress>,
+        observations: List<LearningObservationEntity>
+    ): com.example.domain.engine.ReviewedDailyRepair.Recovery? = SessionResumePlanner.reviewedRepairReceipt(
+        SessionResumePlanner.forLength(progress, length), state.dailySessionQueue, observations,
+        stintDayKey(), localEpochDay(), state.dailyStintOffset, length
+    )
+
     fun restorableSessionBeatIds(): Set<String> =
         sessionRestorePlan(controlState.value?.dailySessionQueue.orEmpty(), _sessionLength.value, _sessionProgress.value).completedBeatIds
 
@@ -2732,8 +2742,18 @@ class MainViewModel internal constructor(
         lastInBurst: Boolean,
         startedAtMs: Long
     ): Int? {
+        val beat = queue.firstOrNull { it.adaptiveTask != null && item in it.quizProbes } ?: return null
+        val task = requireNotNull(beat.adaptiveTask)
+        val burst = com.example.domain.engine.ReviewedDailyRepair.select(task, beat.quizProbes)
+        if (item !in burst || lastInBurst != (item == burst.last())) return null
+        val scope = com.example.domain.engine.ReviewedDailyRepair.SessionScope(
+            dayKey = stintDayKey(), stintOffset = stintOffsetFlow.value, sessionLengthId = _sessionLength.value.id,
+            beatId = com.example.domain.engine.ReviewedDailyRepair.BEAT_PREFIX +
+                com.example.domain.engine.ReviewedDailyRepair.observationId(burst.first())
+        )
+        if (scope.beatId != beat.id) return null
         rememberDailyEvidenceWindow(queue, startedAtMs)
-        return submitReviewedQuizProbe(item, selected, durationMs, lastInBurst)
+        return diagnosticController.submitReviewedRepairChoice(item, selected, durationMs, lastInBurst, sessionScope = scope)
     }
 
     suspend fun enrollVocabulary(cardIds: Set<String>, delayDays: Int): Int =
