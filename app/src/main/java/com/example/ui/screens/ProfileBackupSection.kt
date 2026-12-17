@@ -59,7 +59,7 @@ import com.example.ui.ds.daylightSerif
 import com.example.ui.theme.LocalVibePalette
 
 /*
- * Profil: local profile card and the "Sicherung" group (owner decision 7 Dec 2026, no account/cloud).
+ * Profil: local profile card and the "Sicherung" group (no Sonare account).
  * Written without an Android SDK: UNCOMPILED. Art direction: the shared violet accent only; the avatar is
  * a flat violet disc with initials, no photo. See docs/design/backup-format.md.
  */
@@ -87,7 +87,7 @@ internal fun InitialsAvatar(initials: String, size: Dp, modifier: Modifier = Mod
     }
 }
 
-/** Name, initials avatar and creation date. One tap on the action edits; nothing leaves the device. */
+/** Name, initials avatar and creation date. One tap on the action edits the local profile. */
 @Composable
 internal fun ProfileIdentityCard(profile: LocalProfile, onEdit: () -> Unit, modifier: Modifier = Modifier) {
     val named = profile.displayName.isNotBlank()
@@ -112,7 +112,7 @@ internal fun ProfileIdentityCard(profile: LocalProfile, onEdit: () -> Unit, modi
                 modifier = Modifier.testTag("profile_display_name")
             )
             Text(
-                text = if (profile.exists) "Profil erstellt am ${LocalProfile.formatDate(profile.createdAtMs)}" else "Nur auf diesem Gerät. Kein Konto nötig.",
+                text = if (profile.exists) "Profil erstellt am ${LocalProfile.formatDate(profile.createdAtMs)}" else "Kein Sonare-Konto nötig.",
                 style = DaylightLabel,
                 color = Color.White.copy(alpha = 0.78f),
                 maxLines = 2,
@@ -146,7 +146,7 @@ internal fun ProfileEditDialog(profile: LocalProfile, onSave: (String, String) -
         accent = SkillAccent.Lesen
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            DialogText("Dein Name bleibt auf diesem Gerät und in deiner Sicherung. Er wird nirgends hochgeladen.")
+            DialogText("Dein Name und dein Kürzel können in einer exportierten Datei und in einer Android-Sicherung oder Geräteübertragung enthalten sein.")
             OutlinedTextField(
                 value = name,
                 onValueChange = { if (it.length <= LocalProfile.MAX_NAME_LENGTH) name = it },
@@ -204,10 +204,20 @@ internal fun ProfileBackupGroup(state: BackupUiState, actions: ProfileBackupActi
         title = "Sicherung",
         accent = SkillAccent.Lesen,
         modifier = modifier.testTag("backup_group"),
-        subtitle = "Kein Konto. Eine Datei, die du selbst aufbewahrst."
+        subtitle = "Datei exportieren oder wiederherstellen"
     ) {
         Text(
-            text = "Ablegen, wo du willst (Dateien, Drive oder USB). Auf dem neuen Handy importieren. Sonare lädt nichts hoch.",
+            text = "Du wählst, wo du die exportierte Datei speicherst. Beim Export kannst du sie mit einer Passphrase schützen.",
+            style = androidx.compose.material3.MaterialTheme.typography.bodySmall,
+            color = SonareColor.TextSecondary
+        )
+        Text(
+            text = "Android kann getrennt davon automatisch sichern oder Daten auf ein anderes Gerät übertragen. Das hängt von deinen Android-Einstellungen ab. Für diese Kopie gelten die Schutzmechanismen von Android, nicht die Passphrase der exportierten Datei.",
+            style = androidx.compose.material3.MaterialTheme.typography.bodySmall,
+            color = SonareColor.TextSecondary
+        )
+        Text(
+            text = "Beide Sicherungsarten können neben Lernfortschritt auch Profilname, Kürzel, eigene Texte, Schreibabgaben und Diskussionen enthalten. Gemini-Schlüssel und Sprachaufnahmen werden nicht mitgesichert.",
             style = androidx.compose.material3.MaterialTheme.typography.bodySmall,
             color = SonareColor.TextSecondary
         )

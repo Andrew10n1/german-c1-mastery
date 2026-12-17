@@ -53,7 +53,7 @@ internal fun AutoRestorePromptContent(
             dismissText = "Neu beginnen",
             accent = SkillAccent.Lesen
         ) {
-            DialogText("Auf diesem Gerät liegt eine automatische Sicherung deines Fortschritts. Möchtest du sie wiederherstellen oder neu beginnen?")
+            DialogText("Android hat eine Sonare-Sicherung auf dieses Gerät übertragen. Sie kann neben Lernfortschritt auch dein Profil, eigene Texte, Schreibabgaben und Diskussionen enthalten. Möchtest du sie wiederherstellen oder neu beginnen?")
         }
         return
     }
