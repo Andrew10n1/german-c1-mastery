@@ -1,0 +1,178 @@
+"""Exact dc43 synthetic device QA: playback gating and disclosure copy, not Android backup transport."""
+import re
+import sys
+import time
+
+from cold_reopen_qa import (BOOT_ACTIONS, PKG, adb, checkpoint, exact, force_stop,
+                            has, home, instrument,
+                            launch, require, snapshot, status_json, swipe_real_viewport, tap, wait)
+from daily_journey_qa import label
+
+PRACTICE = 'Diktat mit Aufnahmen'
+PLAY = 'Satz anhören'
+CHECK = 'Prüfen'
+NOTE = 'Höre den Satz bis zum Ende, bevor du deine Antwort prüfst.'
+ANSWERS = (
+    'Das ist das dritte Mal dass Tom zu spat ist diese Woche',
+    'Gib nicht Tom die Schuld an dem was Maria getan hat',
+    'Ich kann es gar nicht erwarten zu erfahren was drinnen ist',
+    'Ich wunschte ich hatte eine Moglichkeit es zu Ende zu bringen',
+    'Tom packte einen Stuhl und warf ihn quer durch den Raum',
+    'Ich frage mich wer dieses Gerucht in Umlauf gebracht hat',
+)
+
+
+def locate(predicate, attempts=10):
+    ns = snapshot()
+    for direction, budget in (('up', 4), ('down', attempts)):
+        for _ in range(budget):
+            hit = predicate(ns)
+            if hit is not None:
+                return ns, hit
+            swipe_real_viewport(ns, direction)
+            ns = snapshot()
+    hit = predicate(ns)
+    require(hit is not None, 'Could not find expected visible control')
+    return ns, hit
+
+
+def tap_label(*names):
+    _, node = locate(lambda n: exact(n, *names))
+    tap(node)
+
+
+def enabled_check(ns, state):
+    return next((n for n in ns if label(n) == CHECK and
+                 n.get('enabled') == ('true' if state else 'false') and
+                 (not state or n.get('clickable') == 'true')), None)
+
+
+def input_field(ns):
+    return next((n for n in ns if n.get('class', '').endswith('EditText') and
+                 n.get('package') == PKG and n.get('enabled') == 'true'), None)
+
+
+def enter_input(text):
+    require(re.fullmatch(r'[A-Za-z ]+', text), 'QA input must be fixed ASCII dummy text')
+    _, node = locate(input_field)
+    tap(node)
+    adb('shell', 'input', 'text', text.replace(' ', '%s'))
+    adb('shell', 'input', 'keyevent', 'KEYCODE_BACK')
+    require(has(snapshot(), text), 'Typed dummy text was not present after closing keyboard')
+
+
+def screenshot_check(stem, enabled):
+    locate(lambda n: enabled_check(n, enabled))
+    return wait(stem, lambda n: enabled_check(n, enabled))
+
+
+def clean_home():
+    require(adb('shell', 'pm', 'clear', PKG).strip() == b'Success', 'Failed to clear disposable app')
+    launch()
+    for _ in range(27):
+        ns = snapshot()
+        if home(ns):
+            return
+        action = next((x for word in BOOT_ACTIONS if (x := exact(ns, word)) is not None), None)
+        if action is not None:
+            tap(action)
+    raise AssertionError('Disposable app never reached Heute')
+
+
+def fast_play_then_background():
+    _, node = locate(lambda n: exact(n, PLAY))
+    x0, y0, x1, y1 = map(int, re.findall(r'\d+', node.get('bounds', '')))
+    require(x1 > x0 and y1 > y0, 'Bundled clip play control is not visible')
+    # Single adb scheduling round trip, comfortably inside the 3.07s first asset.
+    adb('shell', f'input tap {(x0+x1)//2} {(y0+y1)//2}; sleep 0.65; input keyevent KEYCODE_HOME')
+    time.sleep(5.0)
+    launch()
+    wait('dc43-playback-return-screen', lambda n: has(n, 'Schreib, was du hörst.'))
+
+
+def finish_clip():
+    tap_label(PLAY)
+    time.sleep(4.5)
+    locate(lambda n: enabled_check(n, True))
+
+
+def practice_checks():
+    clean_home()
+    baseline = checkpoint()
+    launch()
+    wait('dc43-practice-home', home)
+    tap_label('Fortschritt öffnen', 'Fortschritt')
+    tap_label(PRACTICE)
+    wait('dc43-practice-opening', lambda n: has(n, 'Übung ohne Einstufung.') and has(n, NOTE))
+    enter_input(ANSWERS[0])
+    screenshot_check('dc43-playback-before', False)
+    fast_play_then_background()
+    screenshot_check('dc43-playback-backgrounded', False)
+    finish_clip()
+    screenshot_check('dc43-playback-complete', True)
+    tap_label(CHECK)
+    tap_label('Nächster Satz')
+    enter_input(ANSWERS[1])
+    screenshot_check('dc43-playback-next-reset', False)
+    for answer_number in range(1, 5):
+        if answer_number > 1:
+            enter_input(ANSWERS[answer_number])
+        finish_clip()
+        tap_label(CHECK)
+        tap_label('Nächster Satz')
+    enter_input(ANSWERS[5])
+    tap_label('ä = a, ß = ss')
+    finish_clip()
+    tap_label(CHECK)
+    locate(lambda n: exact(n, 'Perfekt.'))
+    wait('dc43-practice-keyboard-variant', lambda n: has(n, 'Perfekt.'))
+    # The exact source asset is sixth in the bundle. The exact result is checked
+    # against its fixed transcript, and the held scorer is tested independently.
+    tap_label('Nochmal')
+    enter_input(ANSWERS[5].removesuffix(' hat') + ' nicht hat')
+    tap_label(CHECK)
+    result = lambda n: next((x for x in n if re.fullmatch(r'[0-9]{1,2} % richtig', label(x))), None)
+    locate(result)
+    ns = wait('dc43-practice-negation-rejected', result)
+    require(not has(ns, 'Perfekt.') and not has(ns, '100 % richtig'), 'Negation received perfect practice credit')
+    force_stop(required_live=True)
+    require(checkpoint() == baseline, 'Recorded practice changed placement evidence, mastery, or Check-in history')
+
+
+def disclosure_checks():
+    for scale, name in (('1.0', 'normal'), ('1.3', 'larger')):
+        adb('shell', 'settings', 'put', 'system', 'font_scale', scale)
+        require(adb('shell', 'settings', 'get', 'system', 'font_scale').strip() == scale.encode(),
+                'Font-scale setting did not take effect')
+        clean_home()
+        tap_label('Profil öffnen')
+        tap_label('Festlegen', 'Ändern')
+        ns = wait(f'dc43-disclosure-profile-edit-{name}', lambda n: has(n, 'Profil bearbeiten') and
+                  has(n, 'Android-Sicherung oder Geräteübertragung'))
+        require(has(ns, 'exportierten Datei'), 'Local edit disclosure omits export state')
+        tap_label('Abbrechen')
+        locate(lambda n: next((x for x in n if label(x).startswith('Android kann getrennt davon automatisch sichern')), None))
+        wait(f'dc43-disclosure-profile-backup-{name}', lambda n: has(n, 'Schutzmechanismen von Android') and
+             has(n, 'Passphrase der exportierten Datei'))
+        force_stop(required_live=True)
+        require(adb('shell', 'pm', 'clear', PKG).strip() == b'Success', 'Failed to clear before isolated restore offer')
+        seeded = status_json(instrument('seedSyntheticAutoRestoreOffer'), 'sonare_fixture')
+        require(seeded == {'mode': 'synthetic-auto-restore', 'setupDone': False,
+                           'snapshotVerified': True, 'osTransport': False},
+                'First-run restore offer was not seeded by the real exporter in isolated mode')
+        force_stop()
+        launch()
+        ns = wait(f'dc43-disclosure-restore-{name}', lambda n: has(n, 'Sicherung gefunden') and
+                  has(n, 'eigene Texte, Schreibabgaben und Diskussionen'))
+        require(exact(ns, 'Neu beginnen') is not None and exact(ns, 'Sicherung wiederherstellen') is not None,
+                'First-run copy did not expose both actions')
+        force_stop(required_live=True)
+    adb('shell', 'settings', 'put', 'system', 'font_scale', '1.0')
+
+
+if __name__ == '__main__':
+    require(len(sys.argv) == 2 and sys.argv[1] in ('practice', 'disclosure'), 'Select one synthetic UI proof')
+    if sys.argv[1] == 'practice':
+        practice_checks()
+    else:
+        disclosure_checks()

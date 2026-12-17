@@ -1,0 +1,29 @@
+import org.gradle.api.artifacts.component.ModuleComponentIdentifier
+
+// QA-only init hook, untracked in the immutable product worktree. No compilation tasks run.
+gradle.projectsEvaluated {
+    gradle.rootProject.tasks.register('qaResolveDebugDependencies') {
+        doLast {
+            gradle.rootProject.allprojects.each { p ->
+                p.configurations.findAll { c ->
+                    def n = c.name.toLowerCase(java.util.Locale.ROOT)
+                    c.canBeResolved && (!n.contains('test') || (p.path == ':app' && n.startsWith('debugandroidtest'))) && (
+                        n.endsWith('debugcompileclasspath') || n.endsWith('debugruntimeclasspath') ||
+                        n == 'debugandroidtestcompileclasspath' || n == 'debugandroidtestruntimeclasspath' ||
+                        n.startsWith('kspdebug') || n == 'kotlincompilerclasspath' || n == 'kotlinbuildtoolsapiclasspath' ||
+                        n == 'androidapis' || n == 'androidjdkimage' || n == 'androidaapt2'
+                    )
+                }.each { c ->
+                    println("QA dependency prefetch: ${p.path}:${c.name}")
+                    // Keep the graph constraints of all modules, but don't pick Android secondary
+                    // artifacts or execute tasks of project dependencies merely to warm the cache.
+                    def external = c.incoming.artifactView { view ->
+                        view.lenient(false)
+                        view.componentFilter { id -> id instanceof ModuleComponentIdentifier }
+                    }.artifacts
+                    println("QA external artifacts: ${external.artifactFiles.files.size()}")
+                }
+            }
+        }
+    }
+}
