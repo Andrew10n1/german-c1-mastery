@@ -261,15 +261,10 @@ object StintSequenceOptimizer {
             val mistakeArchetypeIds = unresolvedMistakes.map { it.archetypeId }.toSet()
             val mistakePillarIds = unresolvedMistakes.map { it.pillarId }.toSet()
 
-            val taskProbes = adaptiveTask?.let { task ->
-                activeQuizPool.filter {
-                    it.remediationTaskId == task.taskId &&
-                        it.remediationStage == task.stage &&
-                        it.remediationCycle == task.cycleNumber
-                }
-            }.orEmpty()
-            val selectedProbes = if (taskProbes.isNotEmpty()) {
-                taskProbes.take(3)
+            val measuredRepairTask = adaptiveTask?.takeIf { it.evidenceCount > 0 }
+            val reviewedQuestion = measuredRepairTask?.let { ReviewedDailyRepair.select(it, activeQuizPool) }
+            val selectedProbes = if (measuredRepairTask != null) {
+                listOfNotNull(reviewedQuestion)
             } else if (unresolvedMistakes.isNotEmpty()) {
                 val exactMatches = activeQuizPool.filter { it.id in mistakeSourceIds }
                 val archetypeMatches = activeQuizPool.filter {
@@ -348,10 +343,15 @@ object StintSequenceOptimizer {
 
             candidates.add(
                 DailySessionBeat(
-                    id = "beat_probe_${if (unresolvedMistakes.isNotEmpty()) "repair_${unresolvedMistakes.size}" else "cat"}_$stintOffset",
+                    id = if (reviewedQuestion == null) "beat_probe_${if (unresolvedMistakes.isNotEmpty()) "repair_${unresolvedMistakes.size}" else "cat"}_$stintOffset"
+                        else "beat_reviewed_${ReviewedDailyRepair.observationId(reviewedQuestion)}",
                     sectorNumber = 1,
                     beatType = DailyBeatType.ADAPTIVE_PROBE_BURST,
-                    title = if (unresolvedMistakes.isNotEmpty()) {
+                    title = if (reviewedQuestion != null) {
+                        reviewedQuestion.repairReview!!.operation.titleDe
+                    } else if (measuredRepairTask != null) {
+                        "Gezielte Übung noch nicht verfügbar"
+                    } else if (unresolvedMistakes.isNotEmpty()) {
                         "Präzisions-Reparatur: ${unresolvedMistakes.size} aktive Fehler"
                     } else if (adaptiveTask?.stage == "DELAYED_TRANSFER" || adaptiveTask?.stage == "WEEKLY_TRANSFER") {
                         "Verzögerter Transfer · ${remediationPlan?.skill?.labelDe ?: topVital.pillar.shortLabel}"
@@ -362,7 +362,10 @@ object StintSequenceOptimizer {
                     } else {
                         "Goethe & C1 Präzisions-Impuls: ${topVital.pillar.shortLabel} (L${topVital.targetDifficultyTier})"
                     },
-                    controllerReason = if (unresolvedMistakes.isNotEmpty()) {
+                    controllerReason = if (measuredRepairTask != null) {
+                        if (reviewedQuestion != null) measuredRepairTask.evidenceSummaryDe
+                        else "Für dieses Lernziel ist keine geprüfte Aufgabe verfügbar. Überspringen ändert deinen Lernstand nicht."
+                    } else if (unresolvedMistakes.isNotEmpty()) {
                         "Wiederkehrende Fehler zuerst: dieser Schritt behebt sie am schnellsten"
                     } else if (remediationPlan != null) {
                         "${remediationPlan.evidenceSummaryDe} · ${remediationPlan.objectiveDe}"
@@ -375,7 +378,8 @@ object StintSequenceOptimizer {
                     adaptation = probeAdaptation,
                     quizProbes = selectedProbes,
                     remediationPlan = remediationPlan,
-                    adaptiveTask = adaptiveTask
+                    adaptiveTask = adaptiveTask,
+                    offersCurriculumModule = measuredRepairTask == null
                 )
             )
         }

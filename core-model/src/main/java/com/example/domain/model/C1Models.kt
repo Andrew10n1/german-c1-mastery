@@ -208,6 +208,14 @@ enum class ContentDomain(val id: String, val labelDe: String, val labelEn: Strin
     EDUCATION("EDUCATION", "Bildung", "Education")
 }
 
+/** Explicit approval of this exact keyed operation. Never inferred from source or generation metadata. */
+data class RepairProbeReview(val revision: String, val operation: RepairProbeOperation)
+
+enum class RepairProbeOperation(val titleDe: String, val skill: C1SkillDomain) {
+    MEETING_REGISTER("Register im Gespräch", C1SkillDomain.PRAGMATICS),
+    GRAMMAR_FORM("Grammatische Form wählen", C1SkillDomain.GRAMMAR)
+}
+
 data class C1QuizItem(
     val id: String,
     val pillar: C1Pillar,
@@ -242,7 +250,8 @@ data class C1QuizItem(
     /** Grammar pattern this item trains (GrammarPatternCatalog id), for real cloze probes; null otherwise (12 Dec 2026). */
     val grammarPatternId: String? = null,
     /** Hand-set tier when [difficulty] was replaced by a measured one (12 Dec 2026, ItemDifficultyCalibrator); null otherwise. */
-    val handDifficulty: Int? = null
+    val handDifficulty: Int? = null,
+    val repairReview: RepairProbeReview? = null
 )
 
 data class C1VocabCard(
