@@ -186,7 +186,8 @@ fun VisualSessionBeat(
     onPilotContextFirstChoice: (String, String, String, String, String, String, String, Boolean) -> Unit = { _, _, _, _, _, _, _, _ -> },
     onSlideCheckpoint: (C1Pillar, Int, Boolean, com.example.domain.model.C1SkillDomain) -> Unit = { _, _, _, _ -> },
     onRecordMediaMission: (String, Boolean) -> Unit,
-    onSubmitQuizProbe: (com.example.domain.model.C1QuizItem, Int, Long, Boolean) -> Unit,
+    onSubmitQuizProbe: suspend (com.example.domain.model.C1QuizItem, Int, Long, Boolean) -> Int?,
+    onRestoreQuizProbe: suspend (com.example.domain.model.C1QuizItem) -> Int? = { null },
     onEvaluateSituationReply: (String, String, String, String, C1Pillar) -> Unit,
     onEvaluateAdaptiveProduction: (com.example.data.local.AdaptiveLearningTaskEntity, com.example.domain.model.AdaptiveProductionPrompt, String) -> Unit,
     onEvaluateWriting: (com.example.ui.WritingSubmissionRequest) -> Unit = {},
@@ -262,7 +263,20 @@ fun VisualSessionBeat(
                     beat,
                     moduleAvailable = beat.offersCurriculumModule && controlState.orderedModules.any { it.module.pillar == beat.targetPillar }
                 )
-                if (isAuthenticStage) {
+                val reviewedProbes = reviewedRepairQuestions(beat)
+                if (reviewedProbes.isNotEmpty()) {
+                    ReviewedRepairProbeCard(reviewedProbes, onRestoreQuizProbe, onSubmitQuizProbe) {
+                        onBeatCompleted(beat.id, beat.beatType.name)
+                    }
+                } else if (isMeasuredRepair(beat)) {
+                    Column(Modifier.fillMaxWidth().padding(DsSpace.lg).testTag("reviewed_repair_unavailable")) {
+                        Text("Für dieses Lernziel ist noch keine geprüfte Aufgabe verfügbar.", style = MaterialTheme.typography.bodyLarge)
+                        Spacer(Modifier.height(DsSpace.md))
+                        onSkipStep?.let { skip ->
+                            com.example.ui.ds.AppButton("Ohne Wertung weiter", skip, tag = "reviewed_repair_skip")
+                        }
+                    }
+                } else if (isAuthenticStage) {
                     // Persisted lesson stages render self-contained from their
                     // prompts — never via mission/exercise-dependent renderers.
                     Column(

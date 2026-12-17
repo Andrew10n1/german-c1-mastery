@@ -72,7 +72,8 @@ class SourceConnectedSessionIntegrationTest {
         mistakes: List<MistakeLedgerEntity> = emptyList(),
         quizPool: List<C1QuizItem> = listOf(quiz("q1", C1Pillar.KONJUNKTIV)),
         placed: PlacementEngine.PlacementResult? = null,
-        srs: List<PrioritizedSrsCard> = emptyList()
+        srs: List<PrioritizedSrsCard> = emptyList(),
+        repair: com.example.data.local.AdaptiveLearningTaskEntity? = null
     ) = StintSequenceOptimizer.buildOptimalStint(
         dailyGoalMinutes = goalMinutes,
         calibrated = placed?.calibrated ?: true,
@@ -97,8 +98,43 @@ class SourceConnectedSessionIntegrationTest {
         declaredInterestTopics = interests,
         readingPassages = reading,
         authenticListeningMissions = missions,
+        adaptiveTask = repair,
+        remediationPlan = repair?.let(com.example.domain.engine.AdaptiveRemediationPlanner::toPlan),
         coachAdjustments = CoachAdjustments()
     )
+
+    @Test fun aReviewedRepairIsTheExactNextBeatAndUnreviewedDecoysCannotSubstituteForIt() {
+        val skill = com.example.domain.model.C1SkillDomain.PRAGMATICS
+        val task = com.example.data.local.AdaptiveLearningTaskEntity(
+            taskId = "text-review-fixture", planId = "fixture-plan", skillId = skill.id,
+            targetPillarId = C1Pillar.RHETORIK.id, evidenceCount = 2,
+            evidenceSummaryDe = "Zwei beobachtete Entscheidungen zum Gesprächsregister", objectiveDe = "Register wählen",
+            scaffoldingLevel = 1, taskConstraintDe = "", successCriteriaDe = "", minimumScorePercent = 70,
+            maxAttempts = 3, retryRuleDe = "", delayedTransferTaskDe = "", transferDelayHours = 24,
+            interventionType = com.example.domain.model.AdaptiveInterventionType.CONTRASTIVE_REPAIR.name,
+            stage = com.example.domain.engine.ADAPTIVE_STAGE_REMEDIATE, cycleNumber = 1, attemptedCount = 0,
+            correctCount = 0, dueAt = 0L, status = com.example.domain.engine.ADAPTIVE_TASK_PENDING,
+            sourceResourceTitle = null, sourceResourceUrl = null, sourceResourceSummary = null, createdAt = 0L, updatedAt = 0L
+        )
+        val candidate = quiz("reviewed-text-fixture", C1Pillar.RHETORIK).copy(
+            remediationTaskId = task.taskId, remediationStage = task.stage, remediationCycle = task.cycleNumber,
+            assessedSkillId = skill.id,
+            repairReview = com.example.domain.model.RepairProbeReview("fixture/review-r1", com.example.domain.model.RepairProbeOperation.MEETING_REGISTER)
+        )
+        val decoy = candidate.copy(id = "unreviewed-decoy", repairReview = null)
+        val routed = plan(quizPool = listOf(decoy, candidate), repair = task).orderedBeats.first()
+        assertEquals(listOf(candidate.id), routed.quizProbes.map { it.id })
+        assertEquals(skill, routed.primarySkill())
+        assertEquals(candidate.id, com.example.ui.screens.reviewedRepairQuestions(routed).single().id)
+        assertTrue(!com.example.ui.screens.showGenericContinue(routed, false))
+        assertTrue(!routed.offersCurriculumModule)
+        val fallback = plan(quizPool = listOf(decoy), repair = task).availableBeats.first { it.adaptiveTask?.taskId == task.taskId }
+        assertTrue(fallback.quizProbes.isEmpty())
+        assertTrue(fallback.title.contains("nicht verfügbar"))
+        val next = candidate.copy(id = "reviewed-alternative", remediationCycle = 2)
+        assertEquals(next.id, plan(quizPool = listOf(decoy, candidate, next), repair = task.copy(cycleNumber = 2))
+            .orderedBeats.first().quizProbes.single().id)
+    }
 
     @Test
     fun `selected source is retained as anchor through the composed session`() {

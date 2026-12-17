@@ -27,6 +27,8 @@ import com.example.data.resource.GermanLearningResource
 import com.example.data.resource.GermanLearningResourceDiscovery
 import com.example.data.resource.GermanResourceFormat
 import com.example.data.resource.ResourceDiscoveryReport
+import com.example.domain.engine.reviewedRepairChoice
+import com.example.domain.engine.submitReviewedRepairChoice
 import com.example.domain.engine.CommanderOverrideConfig
 import com.example.domain.engine.DailyBeatType
 import com.example.domain.engine.createDiagnosticController
@@ -2704,6 +2706,14 @@ class MainViewModel internal constructor(
         startedAtMs: Long,
         skill: C1SkillDomain
     ) {
+        rememberDailyEvidenceWindow(queue, startedAtMs)
+        val scope = "daily_${stintDayKey()}_${stintOffsetFlow.value}_${beat.id}"
+        launchGuarded {
+            diagnosticController.recordVisualSlideProgress(pillar, slideIndex, correct, checkpointScope = scope, assessedSkill = skill)
+        }
+    }
+
+    private fun rememberDailyEvidenceWindow(queue: List<com.example.domain.engine.DailySessionBeat>, startedAtMs: Long) {
         val day = stintDayKey()
         val offset = stintOffsetFlow.value
         val length = _sessionLength.value
@@ -2716,10 +2726,18 @@ class MainViewModel internal constructor(
         if (withWindow !== initialProgress) {
             persistState(length, SessionResumePlanner.forLength(withWindow, length), withWindow, queue.size)
         }
-        val scope = "daily_${day}_${offset}_${beat.id}"
-        launchGuarded {
-            diagnosticController.recordVisualSlideProgress(pillar, slideIndex, correct, checkpointScope = scope, assessedSkill = skill)
-        }
+    }
+
+    internal suspend fun submitDailyReviewedProbe(
+        queue: List<com.example.domain.engine.DailySessionBeat>,
+        item: C1QuizItem,
+        selected: Int,
+        durationMs: Long,
+        lastInBurst: Boolean,
+        startedAtMs: Long
+    ): Int? {
+        rememberDailyEvidenceWindow(queue, startedAtMs)
+        return submitEmbeddedQuizProbe(item, selected, durationMs, lastInBurst)
     }
 
     suspend fun enrollVocabulary(cardIds: Set<String>, delayDays: Int): Int =
@@ -3213,30 +3231,10 @@ class MainViewModel internal constructor(
         }
     }
 
-    fun submitEmbeddedQuizProbe(
-        item: C1QuizItem,
-        selectedIndex: Int,
-        responseTimeMs: Long,
-        markCalibrated: Boolean = false
-    ) {
-        val correct = selectedIndex == item.correctIndex
-        com.example.ui.sound.FocusStageSoundManager.play(
-            if (correct) com.example.ui.sound.FocusStageSoundManager.Cue.CONFIRM
-            else com.example.ui.sound.FocusStageSoundManager.Cue.MISS
-        )
-        launchGuarded {
-            val shouldMutate = diagnosticController.recordQuizAnswer(
-                item = item,
-                selectedIndex = selectedIndex,
-                isCorrect = correct,
-                responseTimeMs = responseTimeMs.coerceIn(500L, 60_000L),
-                markCalibrated = markCalibrated
-            )
-            if (shouldMutate) {
-                maybeTriggerAutonomousAiMutation()
-            }
-        }
-    }
+    suspend fun restoreEmbeddedQuizProbe(item: C1QuizItem): Int? = diagnosticController.reviewedRepairChoice(item)
+
+    suspend fun submitEmbeddedQuizProbe(item: C1QuizItem, selectedIndex: Int, responseTimeMs: Long, lastInBurst: Boolean): Int? =
+        diagnosticController.submitReviewedRepairChoice(item, selectedIndex, responseTimeMs, lastInBurst)
 
     internal fun maybeTriggerAutonomousAiMutation() {
         val now = System.currentTimeMillis()

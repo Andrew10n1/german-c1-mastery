@@ -37,7 +37,7 @@ class LaneJShotTest : RealContentBase() {
                     onRateSrsCard = { _, _ -> },
                     onRecordRepoStep = { _, _ -> },
                     onRecordMediaMission = { _, _ -> },
-                    onSubmitQuizProbe = { _, _, _, _ -> },
+                    onSubmitQuizProbe = { _, _, _, _ -> null },
                     onEvaluateSituationReply = { _, _, _, _, _ -> },
                     onEvaluateAdaptiveProduction = { _, _, _ -> },
                     onResetAdaptiveProductionEval = {},

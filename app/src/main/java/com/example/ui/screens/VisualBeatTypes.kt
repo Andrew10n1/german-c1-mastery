@@ -82,9 +82,17 @@ fun visualBeatTypeForRawName(raw: String): VisualBeatType =
  * gate the session renders chrome over a blank body. A beat that fails the
  * gate gets an honest unavailable state, never empty space.
  */
+internal fun isMeasuredRepair(beat: DailySessionBeat): Boolean =
+    beat.beatType == DailyBeatType.ADAPTIVE_PROBE_BURST && beat.adaptiveTask?.evidenceCount?.let { it > 0 } == true
+
+internal fun reviewedRepairQuestions(beat: DailySessionBeat): List<com.example.domain.model.C1QuizItem> =
+    if (!isMeasuredRepair(beat)) emptyList() else beat.adaptiveTask?.let {
+        com.example.domain.engine.ReviewedDailyRepair.select(it, beat.quizProbes)
+    }.orEmpty()
+
 internal fun beatHasRenderableContent(beat: DailySessionBeat, moduleAvailable: Boolean): Boolean =
     when (resolveVisualBeatType(beat)) {
-        VisualBeatType.VISUAL_LESSON -> beat.readingPassage != null || beat.repoUnit != null || moduleAvailable
+        VisualBeatType.VISUAL_LESSON -> isMeasuredRepair(beat) || beat.readingPassage != null || beat.repoUnit != null || moduleAvailable
         VisualBeatType.VISUAL_STORY -> beat.personalizedExercise != null
         VisualBeatType.VISUAL_MEMORY -> beat.srsCards.isNotEmpty()
         VisualBeatType.VISUAL_PRODUCTION ->
@@ -119,7 +127,7 @@ internal fun beatHasPracticeInteraction(beat: DailySessionBeat): Boolean =
     when (resolveVisualBeatType(beat)) {
         VisualBeatType.VISUAL_LESSON ->
             beat.authenticLessonStageId != null || beat.readingPassage != null ||
-                beat.repoUnit != null || beat.quizProbes.isNotEmpty()
+                beat.repoUnit != null || (if (isMeasuredRepair(beat)) reviewedRepairQuestions(beat).isNotEmpty() else beat.quizProbes.isNotEmpty())
         VisualBeatType.VISUAL_STORY ->
             !beat.personalizedExercise?.comprehensionTasks.isNullOrEmpty()
         VisualBeatType.VISUAL_MEMORY -> beat.srsCards.isNotEmpty()
@@ -150,7 +158,7 @@ internal fun beatHasPracticeInteraction(beat: DailySessionBeat): Boolean =
  * hiding the generic continue cannot dead-end the step.
  */
 internal fun showGenericContinue(beat: DailySessionBeat, authenticStagePassed: Boolean): Boolean =
-    (beat.authenticLessonStageId == null || authenticStagePassed) &&
+    !isMeasuredRepair(beat) && (beat.authenticLessonStageId == null || authenticStagePassed) &&
         resolveVisualBeatType(beat) != VisualBeatType.VISUAL_TRANSFER &&
         // The tempo step owns its completion too: its own "Weiter" after the last line.
         resolveVisualBeatType(beat) != VisualBeatType.VISUAL_TEMPO

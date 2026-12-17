@@ -42,6 +42,8 @@ object WeeklyRhythm {
 
 /** Best-effort primary skill of a beat, for weekly-rhythm weighting. */
 fun DailySessionBeat.primarySkill(): C1SkillDomain = when {
+    beatType == DailyBeatType.ADAPTIVE_PROBE_BURST && quizProbes.firstOrNull()?.repairReview != null ->
+        requireNotNull(quizProbes.first().repairReview).operation.skill
     writingPrompt != null -> C1SkillDomain.WRITING
     readingPassage != null -> C1SkillDomain.READING
     adaptiveProductionPrompts.isNotEmpty() -> adaptiveProductionPrompts.first().skill

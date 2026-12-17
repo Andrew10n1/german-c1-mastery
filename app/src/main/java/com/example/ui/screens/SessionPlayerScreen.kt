@@ -120,7 +120,9 @@ fun SessionPlayerScreen(
     },
     onRecordRepoStep: (String, String) -> Unit,
     onRecordMediaMission: (String, Boolean) -> Unit,
-    onSubmitQuizProbe: (C1QuizItem, Int, Long, Boolean) -> Unit,
+    onSubmitQuizProbe: suspend (C1QuizItem, Int, Long, Boolean) -> Int?,
+    onRestoreQuizProbe: suspend (C1QuizItem) -> Int? = { null },
+    onDailyReviewedProbe: (suspend (List<DailySessionBeat>, C1QuizItem, Int, Long, Boolean, Long) -> Int?)? = null,
     onEvaluateSituationReply: (String, String, String, String, C1Pillar) -> Unit,
     onEvaluateAdaptiveProduction: (AdaptiveLearningTaskEntity, AdaptiveProductionPrompt, String) -> Unit,
     onBeginAuthenticStage: (String, String) -> Unit = { _, _ -> },
@@ -674,7 +676,11 @@ fun SessionPlayerScreen(
                                             onAssessVocabulary = onAssessVocabulary,
                                             onRecordRepoStep = onRecordRepoStep,
                                             onRecordMediaMission = onRecordMediaMission,
-                                            onSubmitQuizProbe = onSubmitQuizProbe,
+                                            onSubmitQuizProbe = { item, selected, timeMs, last ->
+                                                if (onDailyReviewedProbe == null) onSubmitQuizProbe(item, selected, timeMs, last)
+                                                else onDailyReviewedProbe.invoke(queue, item, selected, timeMs, last, assessmentWindowStartMs)
+                                            },
+                                            onRestoreQuizProbe = onRestoreQuizProbe,
                                             onEvaluateSituationReply = onEvaluateSituationReply,
                                             onEvaluateAdaptiveProduction = onEvaluateAdaptiveProduction,
                                             onSubmitAuthenticStage = onSubmitAuthenticStage,

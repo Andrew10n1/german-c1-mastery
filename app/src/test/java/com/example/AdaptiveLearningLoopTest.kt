@@ -37,6 +37,8 @@ import org.junit.runner.RunWith
 import com.example.SonareRobolectricTestRunner
 import org.robolectric.annotation.Config
 import com.example.domain.engine.persistAdaptiveTaskDrills
+import com.example.domain.engine.reviewedRepairChoice
+import com.example.domain.engine.submitReviewedRepairChoice
 
 @RunWith(SonareRobolectricTestRunner::class)
 @Config(sdk = [35])
@@ -56,6 +58,44 @@ class AdaptiveLearningLoopTest {
     @After
     fun tearDown() {
         db.close()
+    }
+
+    @Test fun `reviewed repair stores just the first observed operation after a restored retry`() = runTest {
+        controller.ensureInitialized()
+        val dao = db.diagnosticDao()
+        val skill = C1SkillDomain.PRAGMATICS
+        val now = System.currentTimeMillis()
+        val seed = LearningObservationEntity(
+            observationId = "review-prag-fixture-1", sessionId = null, taskType = "REGISTER_FIXTURE",
+            itemVersion = "fixture-a", pillarId = C1Pillar.RHETORIK.id, scorePercent = 30,
+            dimensionsJson = "{}", rawEvidenceJson = "{}", evaluatorVersion = "test-only", confidence = 0.9f,
+            isValid = true, validityReason = null, promptId = null, recordingUri = null, createdAt = now, skillId = skill.id
+        )
+        val plan = requireNotNull(AdaptiveRemediationPlanner.createPlan(AdaptiveRemediationPlanner.summarize(
+            listOf(seed, seed.copy(observationId = "review-prag-fixture-2", itemVersion = "fixture-b"))
+        )))
+        val task = controller.createAdaptiveLearningTask(plan, null)
+        val ctx = ApplicationProvider.getApplicationContext<Context>()
+        val base = C1CurriculumRepository(ctx).getAllQuizItems().first()
+        val question = base.copy(id = "reviewed-repair-text-fixture", pillar = C1Pillar.RHETORIK,
+            remediationTaskId = task.taskId, remediationStage = task.stage, remediationCycle = task.cycleNumber,
+            assessedSkillId = skill.id, spokenAudioText = null, repairReview = com.example.domain.model.RepairProbeReview(
+                "test-only", com.example.domain.model.RepairProbeOperation.MEETING_REGISTER))
+        val wrong = (question.correctIndex + 1) % question.options.size
+        val before = dao.getAllPillarMasteryOnce()
+        assertNull(controller.reviewedRepairChoice(question))
+        assertNull(controller.submitReviewedRepairChoice(question.copy(repairReview = null), wrong, 25L, true, task.dueAt))
+        assertEquals(wrong, controller.submitReviewedRepairChoice(question, wrong, 25L, true, task.dueAt))
+        val restored = DiagnosticController(dao, C1CurriculumRepository(ctx), geminiService = GeminiC1Service())
+        assertEquals(wrong, restored.reviewedRepairChoice(question))
+        assertEquals(wrong, restored.submitReviewedRepairChoice(question, question.correctIndex, 30L, true, task.dueAt + 100L))
+        val observed = dao.getValidObservationsForTask(com.example.domain.engine.ReviewedDailyRepair.OBSERVATION_TYPE).single()
+        assertEquals(skill.id, observed.skillId)
+        assertEquals(0, observed.scorePercent)
+        assertNull(observed.pillarId)
+        assertEquals(before, dao.getAllPillarMasteryOnce())
+        assertEquals(1, dao.getAdaptiveTaskEvidence(task.taskId, task.stage, task.cycleNumber).size)
+        assertEquals(task.stage, dao.getAdaptiveLearningTask(task.taskId)?.stage)
     }
 
     @Test

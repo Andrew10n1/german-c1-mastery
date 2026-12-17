@@ -256,15 +256,16 @@ object StintSequenceOptimizer {
         val productionTask = adaptiveTask?.takeIf {
             it.skillId == C1SkillDomain.SPEAKING.id || it.skillId == C1SkillDomain.WRITING.id
         }
-        if (activeQuizPool.isNotEmpty() && productionTask == null) {
+        val measuredRepairTask = adaptiveTask?.takeIf { it.evidenceCount > 0 && productionTask == null }
+        if ((activeQuizPool.isNotEmpty() || measuredRepairTask != null) && productionTask == null) {
             val mistakeSourceIds = unresolvedMistakes.map { it.sourceItemId }.toSet()
             val mistakeArchetypeIds = unresolvedMistakes.map { it.archetypeId }.toSet()
             val mistakePillarIds = unresolvedMistakes.map { it.pillarId }.toSet()
 
-            val measuredRepairTask = adaptiveTask?.takeIf { it.evidenceCount > 0 }
-            val reviewedQuestion = measuredRepairTask?.let { ReviewedDailyRepair.select(it, activeQuizPool) }
+            val reviewedQuestions = measuredRepairTask?.let { ReviewedDailyRepair.select(it, activeQuizPool) }.orEmpty()
+            val reviewedQuestion = reviewedQuestions.firstOrNull()
             val selectedProbes = if (measuredRepairTask != null) {
-                listOfNotNull(reviewedQuestion)
+                reviewedQuestions
             } else if (unresolvedMistakes.isNotEmpty()) {
                 val exactMatches = activeQuizPool.filter { it.id in mistakeSourceIds }
                 val archetypeMatches = activeQuizPool.filter {
@@ -1032,11 +1033,10 @@ object StintSequenceOptimizer {
 
         // Guaranteed remediation slot: a beat carrying the active remediation plan
         // must always reach the queue, so weak scored evidence changes the next session.
-        val remediationBeat = adaptiveWeighted
-            .filter { it.remediationPlan != null }
-            .maxByOrNull { it.evPerMinute }
+        val reviewedRepair = ordinaryCandidates.firstOrNull { it.id.startsWith("beat_reviewed_") }
+        val remediationBeat = reviewedRepair ?: adaptiveWeighted.filter { it.remediationPlan != null }.maxByOrNull { it.evPerMinute }
         if (remediationBeat != null && topSelected.isNotEmpty() &&
-            topSelected.none { it.remediationPlan != null }
+            topSelected.none { it.id == remediationBeat.id } && (reviewedRepair != null || topSelected.none { it.remediationPlan != null })
         ) {
             topSelected[topSelected.lastIndex] = remediationBeat
         }
@@ -1247,7 +1247,23 @@ object StintSequenceOptimizer {
             commanderBeatTypes = commanderOverride.enabledBeatTypes,
             recentClipIds = recentTempoClipIds
         )
-        val coveredPhases = withTempo.mapNotNull { it.sessionPhase }.toSet()
+        val targetableRepair = reviewedRepair?.takeUnless {
+            commanderOverride.commanderEnabled || coachAdjustments.skillBonuses.any { (_, weight) -> weight > 0f }
+        }
+        val repairOrdered = if (targetableRepair == null) withTempo else {
+            val existingRepair = withTempo.firstOrNull { it.id == targetableRepair.id }
+            val remaining = if (existingRepair != null) withTempo.filterNot { it.id == targetableRepair.id }
+            else {
+                val replace = withTempo.indexOfLast { it.remediationPlan == null && it.authenticLessonId == null &&
+                    it.beatType != DailyBeatType.ADAPTIVE_PRODUCTION && it.sessionPhase != SessionPhase.DISCOVER }
+                if (replace < 0) null else withTempo.filterIndexed { index, _ -> index != replace }
+            }
+            if (remaining == null) withTempo else {
+                val exactRepair = existingRepair ?: targetableRepair.copy(sessionPhase = naturalPhase(targetableRepair))
+                (listOf(exactRepair) + remaining).mapIndexed { index, beat -> beat.copy(sectorNumber = index + 1) }
+            }
+        }
+        val coveredPhases = repairOrdered.mapNotNull { it.sessionPhase }.toSet()
         val omittedPhases = SessionPhase.LOOP.toSet() - coveredPhases
         // Visual stamping (last step, both paths): every beat that leaves
         // the generator carries the visual support its own payload can
@@ -1256,14 +1272,15 @@ object StintSequenceOptimizer {
         // The ordered queue and the available-candidates list are stamped
         // alike, so a visual beat that loses the top-N cut is still
         // visible to the UI as an available activity.
-        val textBeatIndex = chooseTextBeatIndex(withTempo, realText != null)
-        val stampedBeats = withTempo.mapIndexed { i, beat ->
+        val textBeatIndex = chooseTextBeatIndex(repairOrdered, realText != null)
+        val stampedBeats = repairOrdered.mapIndexed { i, beat ->
             beat.copy(visualSupport = visualSupportFor(beat), realText = if (i == textBeatIndex) realText else beat.realText)
         }
         val stampedAvailable = tunedCandidates.map { it.copy(visualSupport = visualSupportFor(it)) }
         return OptimizedStintPlan(
             orderedBeats = stampedBeats,
-            decisionHeadlineDe = reasonDe,
+            decisionHeadlineDe = targetableRepair?.takeIf { it.id == stampedBeats.firstOrNull()?.id }
+                ?.controllerReason?.takeIf { it.isNotBlank() } ?: reasonDe,
             modificationsCount = modCount,
             availableBeats = stampedAvailable,
             coveredPhases = coveredPhases,
