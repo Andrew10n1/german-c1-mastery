@@ -115,19 +115,8 @@ stop_proxy
 sudo iptables -C OUTPUT -m owner --uid-owner "$qa_uid" -j REJECT
 sudo ip6tables -C OUTPUT -m owner --uid-owner "$qa_uid" -j REJECT
 # Offline preflight and package build keep loopback IPC only, with the repository proxy stopped.
-marker='org.gradle.toolchains.foojay-resolver-convention'
-marker_path="$marker/$marker.gradle.plugin/1.0.0"
-check_cache() {
-    local glob="$1" label="$2" file
-    while IFS= read -r file; do
-        if [[ -s "$file" ]]; then printf 'Offline preflight found %s\n' "$label"; return; fi
-    done < <(compgen -G "$glob" || true)
-    printf '::error::Offline preflight missing %s\n' "$label"; return 1
-}
-cache="$qa_home/gradle/caches"
-check_cache "$cache/modules-*/files-*/$marker_path/*/*.pom" 'Foojay 1.0.0 marker POM'
-check_cache "$cache/modules-*/metadata-*/descriptors/$marker_path/*/descriptor.bin" 'Foojay 1.0.0 marker descriptor'
-check_cache "$cache/modules-*/metadata-*/descriptors/org.gradle.toolchains/foojay-resolver/1.0.0/*/descriptor.bin" 'Foojay 1.0.0 implementation descriptor'
-run_gradle "$gradle_bin" "${common[@]}" --offline help
+# Exercise settings/plugin resolution directly, rather than depending on Gradle's
+# internal cache file layout. Force real configuration with the proxy stopped.
+run_gradle "$gradle_bin" "${common[@]}" --offline --no-configuration-cache help
 run_gradle "$gradle_bin" "${common[@]}" --offline :app:assembleDebug
 run_gradle git diff --exit-code HEAD --
