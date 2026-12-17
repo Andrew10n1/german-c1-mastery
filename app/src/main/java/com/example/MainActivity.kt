@@ -1735,7 +1735,7 @@ fun GermanC1AppRoot(
                             onRecordMediaMission = { missionId, ok ->
                                 viewModel.recordMediaMissionCompleted(missionId, ok)
                             },
-                            onSubmitQuizProbe = viewModel::submitEmbeddedQuizProbe,
+                            onSubmitQuizProbe = viewModel::submitReviewedQuizProbe,
                             onRestoreQuizProbe = viewModel::restoreEmbeddedQuizProbe,
                             onDailyReviewedProbe = viewModel::submitDailyReviewedProbe,
                             onEvaluateSituationReply = { title, prompt, obj, reply, pillar ->

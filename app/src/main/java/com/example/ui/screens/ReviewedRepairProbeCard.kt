@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import android.os.SystemClock
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -32,6 +33,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
 /** Restore persisted first choices before presenting any options. Only the reviewed answer can unlock continue. */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 internal fun ReviewedRepairProbeCard(
     items: List<C1QuizItem>,

@@ -2730,7 +2730,7 @@ class MainViewModel internal constructor(
         startedAtMs: Long
     ): Int? {
         rememberDailyEvidenceWindow(queue, startedAtMs)
-        return submitEmbeddedQuizProbe(item, selected, durationMs, lastInBurst)
+        return submitReviewedQuizProbe(item, selected, durationMs, lastInBurst)
     }
 
     suspend fun enrollVocabulary(cardIds: Set<String>, delayDays: Int): Int =
@@ -3226,8 +3226,33 @@ class MainViewModel internal constructor(
 
     suspend fun restoreEmbeddedQuizProbe(item: C1QuizItem): Int? = diagnosticController.reviewedRepairChoice(item)
 
-    suspend fun submitEmbeddedQuizProbe(item: C1QuizItem, selectedIndex: Int, responseTimeMs: Long, lastInBurst: Boolean): Int? =
+    internal suspend fun submitReviewedQuizProbe(item: C1QuizItem, selectedIndex: Int, responseTimeMs: Long, lastInBurst: Boolean): Int? =
         diagnosticController.submitReviewedRepairChoice(item, selectedIndex, responseTimeMs, lastInBurst)
+
+    fun submitEmbeddedQuizProbe(
+        item: C1QuizItem,
+        selectedIndex: Int,
+        responseTimeMs: Long,
+        markCalibrated: Boolean = false
+    ) {
+        val correct = selectedIndex == item.correctIndex
+        com.example.ui.sound.FocusStageSoundManager.play(
+            if (correct) com.example.ui.sound.FocusStageSoundManager.Cue.CONFIRM
+            else com.example.ui.sound.FocusStageSoundManager.Cue.MISS
+        )
+        launchGuarded {
+            val shouldMutate = diagnosticController.recordQuizAnswer(
+                item = item,
+                selectedIndex = selectedIndex,
+                isCorrect = correct,
+                responseTimeMs = responseTimeMs.coerceIn(500L, 60_000L),
+                markCalibrated = markCalibrated
+            )
+            if (shouldMutate) {
+                maybeTriggerAutonomousAiMutation()
+            }
+        }
+    }
 
     internal fun maybeTriggerAutonomousAiMutation() {
         val now = System.currentTimeMillis()
