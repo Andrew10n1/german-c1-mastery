@@ -155,7 +155,19 @@ class PlacementFourSkillTest {
         assertEquals(PlacementSkill.GRAMMATIK, item.skill)
         val est = PlacementCat.estimate(grammar, st.with(PlacementCat.Response(item.id, item.correctIndex)))
         assertEquals(0, est.skills.first { it.skill == PlacementSkill.LESEN }.answered)
-        assertEquals(PlacementCat.StopReason.BUDGET, PlacementCat.stopReason(grammar, PlacementCat.State(1, (1..28).map { PlacementCat.Response(grammar[it].id, 0) })))
+        val assessed = PlacementCat.assessedBank(grammar).take(28)
+        assertEquals(28, assessed.size)
+        val retired = grammar.filter { it.excludeFromAssessment }.map { PlacementCat.Response(it.id, it.correctIndex) }
+        val actual = assessed.map { PlacementCat.Response(it.id, it.correctIndex) }
+        val rawMixed = PlacementCat.State(1, (1..28).map { PlacementCat.Response(grammar[it].id, 0) })
+        assertEquals(14, PlacementCat.estimate(grammar, rawMixed).answered)
+        assertEquals(null, PlacementCat.stopReason(grammar, rawMixed))
+        val countOnly = PlacementCat.Config(seTarget = 0.0)
+        assertEquals(null, PlacementCat.stopReason(grammar, PlacementCat.State(1, retired + actual.dropLast(1)), countOnly))
+        assertEquals(PlacementCat.StopReason.BUDGET,
+            PlacementCat.stopReason(grammar, PlacementCat.State(1, retired + actual), countOnly))
+        assertEquals(PlacementCat.StopReason.BANK_EXHAUSTED,
+            PlacementCat.stopReason(assessed.take(2), PlacementCat.State(1, actual.take(2)), countOnly))
     }
 
     @Test fun `result carries per skill estimates and counts real items`() {

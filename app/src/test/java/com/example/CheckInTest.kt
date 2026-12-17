@@ -79,7 +79,29 @@ class CheckInTest {
     @Test fun `already seen items are de-prioritised but never required to be unseen`() {
         val first = run(0.2, 11, PlacementCat.Config()).map { it.id }.toSet()
         val asked = run(0.2, 12, CheckIn.config(first))
-        assertTrue("repeated ${asked.count { it.id in first }} of ${asked.size}", asked.none { it.id in first })
+        val eligible = PlacementCat.assessedBank(bank)
+        val alreadyAsked = mutableSetOf<String>()
+        val repeatedIds = mutableSetOf<String>()
+        for (item in asked) {
+            if (item.id in first) {
+                repeatedIds += item.id
+                assertTrue("${item.id} repeated despite an unused unseen ${item.pillar} item",
+                    eligible.none { it.pillar == item.pillar && it.id !in first && it.id !in alreadyAsked })
+            }
+            assertTrue(alreadyAsked.add(item.id))
+        }
+        assertEquals(setOf("plc-adjn-1", "plc-adjn-2"), repeatedIds)
+    }
+
+    @Test fun `unseen morphology is preferred independent of the historical walk seed`() {
+        val only = PlacementCat.assessedBank(bank).filter {
+            it.pillar == com.example.domain.model.C1Pillar.ADJEKTIV_NOMEN
+        }
+        val fresh = PlacementCat.State(125L)
+        val cfg = CheckIn.config(setOf("plc-adjn-2"))
+        assertEquals("plc-adjn-1", PlacementCat.nextItem(only, fresh, cfg)?.id)
+        val beforeRepeat = fresh.with(PlacementCat.Response("plc-adjn-1", only.single { it.id == "plc-adjn-1" }.correctIndex))
+        assertEquals("plc-adjn-2", PlacementCat.nextItem(only, beforeRepeat, cfg)?.id)
     }
 
     @Test fun `a pillar with only seen items left still gets asked`() {
@@ -91,7 +113,7 @@ class CheckInTest {
     }
 
     @Test fun `avoid set does not change the estimate of the same answers`() {
-        val items = bank.take(6)
+        val items = PlacementCat.assessedBank(bank).take(6)
         var s = PlacementCat.State(9)
         items.forEach { s = s.with(PlacementCat.Response(it.id, it.correctIndex)) }
         val a = PlacementCat.estimate(bank, s, PlacementCat.Config())

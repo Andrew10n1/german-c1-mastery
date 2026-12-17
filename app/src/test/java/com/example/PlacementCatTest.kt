@@ -140,9 +140,20 @@ class PlacementCatTest {
         for (theta in listOf(-1.5, -0.3, 0.8)) {
             for (seed in 1L..5L) {
                 val run = simulate(theta, seed)
-                val counts = C1Pillar.entries.map { p -> run.asked.count { it.pillar == p } }
-                assertTrue("theta=$theta seed=$seed counts=$counts", counts.all { it >= 2 })
-                assertTrue("unbalanced $counts", counts.max() - counts.min() <= 1)
+                val eligible = PlacementCat.assessedBank(bank)
+                val available = C1Pillar.entries.associateWith { p -> eligible.count { it.pillar == p } }
+                val counts = C1Pillar.entries.associateWith { p -> run.asked.count { it.pillar == p } }
+                assertTrue("theta=$theta seed=$seed counts=$counts", counts.all { (pillar, asked) ->
+                    asked in minOf(2, available.getValue(pillar))..available.getValue(pillar)
+                })
+                // A lower count is allowed only after every eligible item for that pillar was used.
+                for ((pillar, asked) in counts) if (asked < available.getValue(pillar)) {
+                    assertTrue("unbalanced $counts, $pillar still has eligible items", counts.values.max() - asked <= 1)
+                }
+                assertEquals(setOf("plc-adjn-1", "plc-adjn-2"), run.asked.filter {
+                    it.pillar == C1Pillar.ADJEKTIV_NOMEN
+                }.map { it.id }.toSet())
+                assertTrue(run.asked.none { it.excludeFromAssessment })
             }
         }
     }
