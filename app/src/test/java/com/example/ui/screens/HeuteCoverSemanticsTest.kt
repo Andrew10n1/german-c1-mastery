@@ -1,6 +1,18 @@
 package com.example.ui.screens
 
+import android.content.res.Configuration
 import androidx.activity.ComponentActivity
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.width
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.test.assertHeightIsAtLeast
+import androidx.compose.ui.test.assertWidthIsAtLeast
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertContentDescriptionEquals
 import androidx.compose.ui.test.assertIsSelected
@@ -100,6 +112,48 @@ class HeuteCoverSemanticsTest {
             }
         }
         step()
+    }
+
+    @Test
+    fun narrowMastheadAtDoubleFontScaleKeepsFullDateAndBothRoutes() {
+        val fullDate = "Donnerstag · 17. Dezember"
+        val opened = mutableListOf<String>()
+        compose.setContent {
+            val narrowConfig = Configuration(LocalConfiguration.current).apply {
+                screenWidthDp = 320
+                fontScale = 2f
+            }
+            val density = LocalDensity.current.density
+            CompositionLocalProvider(LocalConfiguration provides narrowConfig, LocalDensity provides Density(density, 2f)) {
+                GermanC1Theme {
+                    Box(Modifier.width(320.dp)) {
+                        HeuteCover(
+                            dateline = fullDate,
+                            headline = "Rhetorik",
+                            standfirst = null,
+                            actionLabel = "Beginnen",
+                            onAction = {},
+                            onOpenProfile = { opened += "Profil" },
+                            onOpenCoach = {},
+                            onOpenFortschritt = { opened += "Fortschritt" },
+                        )
+                    }
+                }
+            }
+        }
+        step()
+        val layouts = mutableListOf<TextLayoutResult>()
+        compose.onNodeWithTag("heute_date").assertTextContains(fullDate, substring = false)
+            .performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
+        assertTrue(layouts.isNotEmpty() && layouts.none { it.hasVisualOverflow })
+        listOf("heute_action_fortschritt", "heute_action_profil").forEach { tag ->
+            compose.onNodeWithTag(tag).assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
+        }
+        compose.onNodeWithTag("heute_action_fortschritt").assertContentDescriptionEquals("Fortschritt öffnen")
+        compose.onNodeWithTag("heute_action_profil").assertContentDescriptionEquals("Profil öffnen")
+        click("heute_action_fortschritt")
+        click("heute_action_profil")
+        compose.runOnIdle { assertEquals(listOf("Fortschritt", "Profil"), opened) }
     }
 
     @Test

@@ -63,6 +63,20 @@ object SessionStepTitles {
         if (usesGrammarDeckLabel(beat)) "Grammatik: ${beat.targetPillar.shortLabel}"
         else cover(beat.beatType, beat.title)
 
+    internal fun isUnavailableRepair(beat: DailySessionBeat): Boolean =
+        isMeasuredRepair(beat) && reviewedRepairQuestions(beat).isEmpty()
+
+    /** The cover must describe the same available content as the real player. */
+    internal fun coverRail(beats: List<DailySessionBeat>): List<String> =
+        friendlyAll(beats.map { it.beatType to it.title }).mapIndexed { index, title ->
+            val beat = beats[index]
+            when {
+                isUnavailableRepair(beat) -> "Geprüfte Übung nicht verfügbar"
+                usesGrammarDeckLabel(beat) -> dailyCover(beat)
+                else -> title
+            }
+        }
+
     /** Friendly titles for a whole queue; a repeated title gets "Teil 2", "Teil 3" so no two rows read the same. */
     fun friendlyAll(items: List<Pair<DailyBeatType, String>>): List<String> {
         val base = items.map { friendly(it.first, it.second) }

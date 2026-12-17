@@ -135,6 +135,7 @@ class SourceConnectedSessionIntegrationTest {
                 .first { it.beatType == DailyBeatType.ADAPTIVE_PROBE_BURST && it.adaptiveTask?.taskId == task.taskId }
             assertTrue(fallback.quizProbes.isEmpty())
             assertTrue(fallback.title.contains("nicht verfügbar"))
+            assertEquals("Geprüfte Übung nicht verfügbar", com.example.ui.screens.SessionStepTitles.coverRail(listOf(fallback)).single())
         }
         assertTrue(ReviewedDailyRepair.select(task, listOf(questions[0], questions[1], questions[1].copy(id = "duplicate-wording"))).isEmpty())
         val routed = plan(quizPool = listOf(decoy) + questions, repair = task).orderedBeats.first()
@@ -143,6 +144,8 @@ class SourceConnectedSessionIntegrationTest {
         assertEquals(questions.map { it.id }, com.example.ui.screens.reviewedRepairQuestions(routed).map { it.id })
         assertTrue(!com.example.ui.screens.showGenericContinue(routed, false))
         assertTrue(!routed.offersCurriculumModule)
+        assertTrue(!com.example.ui.screens.SessionStepTitles.isUnavailableRepair(routed))
+        assertTrue(com.example.ui.screens.SessionStepTitles.coverRail(listOf(routed)).single().startsWith("Kurz testen"))
         val next = questions.map { it.copy(id = "next-${it.id}", remediationCycle = 2) }
         assertEquals(next.map { it.id }, plan(quizPool = listOf(decoy) + questions + next, repair = task.copy(cycleNumber = 2))
             .orderedBeats.first().quizProbes.map { it.id })

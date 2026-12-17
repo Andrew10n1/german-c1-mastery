@@ -115,7 +115,8 @@ internal fun HeuteCover(
     modifier: Modifier = Modifier
 ) {
     val ivory = DaylightColors.Ivory
-    val screenW = LocalConfiguration.current.screenWidthDp
+    val configuration = LocalConfiguration.current
+    val screenW = configuration.screenWidthDp
     val goalReached = heuteGoalReached(minutesToday, goalMinutes)
 
     Column(
@@ -123,35 +124,14 @@ internal fun HeuteCover(
             .fillMaxWidth()
             .background(PaletteB.BgBase)
     ) {
-        // Masthead: dateline left, quiet way-finding right. No poster type above the lesson.
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(start = 18.dp, end = 6.dp, top = 42.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(
-                text = dateline.uppercase(),
-                style = DaylightLabel,
-                color = ivory,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f).padding(end = 8.dp)
-            )
-            CoverPill(
-                icon = Icons.Rounded.TrendingUp,
-                label = if (screenW >= 360) "Fortschritt" else null,
-                description = "Fortschritt öffnen",
-                tag = "heute_action_fortschritt",
-                onClick = onOpenFortschritt
-            )
-            CoverPill(
-                icon = Icons.Rounded.Person,
-                label = null,
-                description = "Profil öffnen",
-                tag = "heute_action_profil",
-                onClick = onOpenProfile
-            )
-        }
-        // Header line: the day, its honest goal state and the small ring on one row.
+        HeuteMasthead(
+            dateline = dateline,
+            stackDate = screenW < 340 || configuration.fontScale >= 1.3f,
+            showProgressLabel = screenW >= 360,
+            onOpenFortschritt = onOpenFortschritt,
+            onOpenProfile = onOpenProfile,
+        )
+
         Row(
             modifier = Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 10.dp),
             verticalAlignment = Alignment.CenterVertically
@@ -402,6 +382,64 @@ internal fun Modifier.bleedWidth(pad: Dp): Modifier = this.layout { measurable, 
     )
     val p = measurable.measure(wide)
     layout(constraints.maxWidth, p.height) { p.place(-pad.roundToPx(), 0) }
+}
+
+/** The date keeps its full spoken text; only the layout adapts around the two independent actions. */
+@Composable
+private fun HeuteMasthead(
+    dateline: String,
+    stackDate: Boolean,
+    showProgressLabel: Boolean,
+    onOpenFortschritt: () -> Unit,
+    onOpenProfile: () -> Unit,
+) {
+    val frame = Modifier.fillMaxWidth().padding(start = 18.dp, end = 6.dp, top = 42.dp)
+    if (stackDate) {
+        Column(frame, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            HeuteDate(dateline)
+            HeuteMastheadActions(showProgressLabel, onOpenFortschritt, onOpenProfile, Modifier.align(Alignment.End))
+        }
+    } else {
+        Row(frame, verticalAlignment = Alignment.CenterVertically) {
+            HeuteDate(dateline, Modifier.weight(1f).padding(end = 8.dp))
+            HeuteMastheadActions(showProgressLabel, onOpenFortschritt, onOpenProfile)
+        }
+    }
+}
+
+@Composable
+private fun HeuteDate(dateline: String, modifier: Modifier = Modifier) {
+    Text(
+        text = dateline,
+        style = DaylightLabel,
+        color = DaylightColors.Ivory,
+        modifier = modifier.testTag("heute_date"),
+    )
+}
+
+@Composable
+private fun HeuteMastheadActions(
+    showProgressLabel: Boolean,
+    onOpenFortschritt: () -> Unit,
+    onOpenProfile: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Row(modifier, verticalAlignment = Alignment.CenterVertically) {
+        CoverPill(
+            icon = Icons.Rounded.TrendingUp,
+            label = if (showProgressLabel) "Fortschritt" else null,
+            description = "Fortschritt öffnen",
+            tag = "heute_action_fortschritt",
+            onClick = onOpenFortschritt,
+        )
+        CoverPill(
+            icon = Icons.Rounded.Person,
+            label = null,
+            description = "Profil öffnen",
+            tag = "heute_action_profil",
+            onClick = onOpenProfile,
+        )
+    }
 }
 
 /** Round-ish control: icon, optional label, 48dp touch area, press feedback. */

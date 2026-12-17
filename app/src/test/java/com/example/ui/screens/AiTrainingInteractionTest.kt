@@ -235,6 +235,12 @@ class AiTrainingInteractionTest {
         compose.onNodeWithText("Coach-Vorschlag: Nächste Session: 15 Min, Schreibfokus").assertExists()
         compose.onNodeWithTag("debrief_continue").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Zurück").assertExists()
+        compose.onNodeWithTag("debrief_continue").performScrollTo().performClick()
+        compose.runOnIdle {
+            assertTrue(closed)
+            assertTrue(!accepted)
+            closed = false
+        }
         compose.onNodeWithText("Ja, klingt gut").performScrollTo().assertIsDisplayed().performClick()
         compose.waitForIdle()
         compose.runOnIdle { assertTrue(accepted) }

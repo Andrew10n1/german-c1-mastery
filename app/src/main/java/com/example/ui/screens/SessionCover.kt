@@ -232,7 +232,12 @@ fun SessionCover(
                 modifier = Modifier.padding(horizontal = 24.dp, vertical = 20.dp).fillMaxWidth(),
                 contentAlignment = Alignment.Center
             ) {
-                com.example.ui.ds.ImmersiveButton("Beginnen", onBegin, "session_cover_begin", accent = accent)
+                com.example.ui.ds.ImmersiveButton(
+                    text = if (SessionStepTitles.isUnavailableRepair(beat)) "Sitzung beginnen" else "Beginnen",
+                    onClick = onBegin,
+                    tag = "session_cover_begin",
+                    accent = accent,
+                )
             }
         }
     }

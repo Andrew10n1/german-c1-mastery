@@ -351,13 +351,14 @@ fun CoachDebriefScreen(
         }
         }
 
-        // Keep Continue in the same scroll as feedback so no action sits under a bar.
-        DsGlowButton(
+        // Leaving does not accept the recommendation. Keep it available, but secondary
+        // while there is still a plan response to make.
+        com.example.ui.ds.ImmersiveButton(
             text = closeLabel,
             onClick = onClose,
-            mood = DsMood.PRIMARY,
-            testTag = "debrief_continue",
-            modifier = Modifier.fillMaxWidth()
+            tag = "debrief_continue",
+            modifier = Modifier.fillMaxWidth(),
+            primary = answered && linkedResponse != null,
         )
     }
 }
