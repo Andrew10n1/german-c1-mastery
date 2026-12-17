@@ -131,19 +131,13 @@ internal fun topDestinationsFor(iconSet: VibeIconSet) = listOf(
     )
 )
 
-/** Sub-screens opened from a tab keep that tab selected (Roadmap belongs to Coach). */
-internal fun shouldReturnToDockRoot(currentRoute: String?, selectedRoute: String): Boolean =
-    currentRoute != null && currentRoute != selectedRoute && dockRouteFor(currentRoute) == selectedRoute
+/** The actual previous tab owns shared screens. Direct launches keep the Studio fallback. */
+internal fun shouldReturnToDockRoot(currentRoute: String?, selectedRoute: String, previousRoute: String? = null): Boolean =
+    currentRoute != null && currentRoute != selectedRoute && dockRouteFor(currentRoute, previousRoute) == selectedRoute
 
-internal fun dockRouteFor(route: String?): String? = when (route) {
-    // Coach, progress and roadmap are branches of Heute (30 Nov 2026): the
-    // coach answers "what should I do next", so Heute stays lit under it.
+internal fun dockRouteFor(route: String?, previousRoute: String? = null): String? = when (route) {
     ROUTE_ROADMAP, ROUTE_FORTSCHRITT, ROUTE_AI_TRAINING -> ROUTE_HUB
-    // 7 Dec 2026 (UX audit P1-5): Coach and Profil are opened from the Studio header buttons
-    // (the Heute cover ignores its profile/coach callbacks), so Studio stays lit under them.
-    // This supersedes the 3 Dec 2026 M4 mapping that lit Heute. Known limit: Coach is also
-    // reachable from Heute's coach card; the dock then shows Studio (mapping is by route only).
-    ROUTE_COACH, ROUTE_PROFILE -> ROUTE_STUDIO
+    ROUTE_COACH, ROUTE_PROFILE -> dockRouteFor(previousRoute).takeIf { it == ROUTE_HUB || it == ROUTE_STUDIO } ?: ROUTE_STUDIO
     // Audit M5 (3 Dec 2026, Instinct, lane I): the Fortschritt > Werkzeuge tools lit no
     // dock item; their parent Fortschritt belongs to Heute.
     ROUTE_FEHLER_JOURNAL, ROUTE_SCHWACHSTELLEN, ROUTE_WORT_SICHTUNGEN, ROUTE_DIKTAT, ROUTE_REGISTER_LEITER,

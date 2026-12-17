@@ -255,6 +255,26 @@ internal fun StintCompletedCard(
             }
         }
 
+        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
+            BeatPrimary(
+                text = "Zurück zu Heute",
+                onClick = onBackToHome,
+                icon = AppIcon.CHEVRON_LEFT,
+                testTag = "finish_session_to_home_btn"
+            )
+            BeatPrimary(
+                text = "Nächste Sitzung direkt starten",
+                onClick = onNextStint,
+                mood = DsMood.SECONDARY,
+                icon = AppIcon.PLAY,
+                testTag = "start_next_stint_btn"
+            )
+            BeatGhost(
+                text = "Sitzungslänge und Planung anpassen",
+                onClick = onOpenEngine
+            )
+        }
+
         // 1. WHAT THE COACH OBSERVED — centerpiece, right after the hero
         BeatPanel(modifier = Modifier.testTag("post_session_diagnostic_card")) {
             Row(
@@ -493,27 +513,6 @@ internal fun StintCompletedCard(
                     modifier = Modifier.weight(1f)
                 )
             }
-        }
-
-        // ACTIONS
-        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.xs)) {
-            BeatPrimary(
-                text = "Zurück zur Übersicht",
-                onClick = onBackToHome,
-                icon = AppIcon.CHEVRON_LEFT,
-                testTag = "finish_session_to_home_btn"
-            )
-            BeatPrimary(
-                text = "Nächste Sitzung direkt starten",
-                onClick = onNextStint,
-                mood = DsMood.SECONDARY,
-                icon = AppIcon.PLAY,
-                testTag = "start_next_stint_btn"
-            )
-            BeatGhost(
-                text = "Sitzungslänge und Planung anpassen",
-                onClick = onOpenEngine
-            )
         }
     }
     }

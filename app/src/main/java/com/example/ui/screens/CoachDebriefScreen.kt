@@ -88,7 +88,8 @@ fun CoachDebriefScreen(
     stepsDone: Int? = null,
     stepsTotal: Int? = null,
     resolvedNextLessonTitle: String? = null,
-    currentNextLessonPending: Boolean = false
+    currentNextLessonPending: Boolean = false,
+    closeLabel: String = "Zurück"
 ) {
     val palette = daylightNightPalette(LocalVibePalette.current)
     var current by remember { mutableStateOf(debrief) }
@@ -352,7 +353,7 @@ fun CoachDebriefScreen(
 
         // Keep Continue in the same scroll as feedback so no action sits under a bar.
         DsGlowButton(
-            text = "Weiter",
+            text = closeLabel,
             onClick = onClose,
             mood = DsMood.PRIMARY,
             testTag = "debrief_continue",

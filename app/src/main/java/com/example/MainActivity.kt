@@ -262,6 +262,8 @@ fun GermanC1AppRoot(
     val navController = rememberNavController()
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
+    val previousRoute = navController.previousBackStackEntry?.destination?.route
+    val activeDockRoute = dockRouteFor(currentRoute, previousRoute)
     // Bug-scan fix E-P1-3 (29 Nov 2026): a reminder tap while the app is
     // already running delivers a new intent to the live activity; route its
     // open_destination into the NavController instead of dropping it.
@@ -327,7 +329,7 @@ fun GermanC1AppRoot(
     fun openSubScreen(route: String) {
         // Keep sub-screen navigation shallow: moving from one menu to another
         // replaces the current branch instead of stacking menus indefinitely.
-        val parentRoute = dockRouteFor(currentRoute) ?: ROUTE_HUB
+        val parentRoute = activeDockRoute ?: ROUTE_HUB
         navController.navigate(route) {
             if (currentRoute != parentRoute) {
                 popUpTo(parentRoute) { saveState = true }
@@ -354,7 +356,7 @@ fun GermanC1AppRoot(
      */
     fun selectDockDestination(route: String) {
         if (currentRoute == route) return
-        if (shouldReturnToDockRoot(currentRoute, route)) {
+        if (shouldReturnToDockRoot(currentRoute, route, previousRoute)) {
             if (navController.popBackStack(route, inclusive = false)) return
         }
         navigateTop(route)
@@ -398,7 +400,7 @@ fun GermanC1AppRoot(
                 if (!useNavigationRail && !isFocusedSubScreen) {
                     FloatingDockNavigationBar(
                         destinations = topDestinations,
-                        currentRoute = dockRouteFor(currentRoute),
+                        currentRoute = activeDockRoute,
                         onSelect = { route -> selectDockDestination(route) }
                     )
                 }
@@ -454,10 +456,10 @@ fun GermanC1AppRoot(
                     ) {
                         val selectedFg = contentColorOnAccent(palette.primaryAccent)
                         topDestinations.forEach { dest ->
-                            val selected = dockRouteFor(currentRoute) == dest.route
+                            val selected = activeDockRoute == dest.route
                             NavigationRailItem(
                                 selected = selected,
-                                onClick = { navigateTop(dest.route) },
+                                onClick = { selectDockDestination(dest.route) },
                                 colors = NavigationRailItemDefaults.colors(
                                     selectedIconColor = selectedFg,
                                     selectedTextColor = palette.primaryAccent,
@@ -1834,6 +1836,7 @@ fun GermanC1AppRoot(
                                 onAdjust = { changes -> viewModel.recordCoachPlanResponse(false, changes, null) },
                                 onDisagree = { text -> viewModel.recordCoachPlanResponse(false, emptyList(), text) },
                                 onClose = closeDebrief,
+                                closeLabel = if (sessionRoute == ROUTE_COACH) "Zurück zum Coach" else "Zurück",
                                 adjustmentSummaryDe = adaptation?.coachAdjustmentSummaryDe,
                                 savedResponse = savedResponse,
                                 stepsDone = adaptation?.completedSectorsCount,
