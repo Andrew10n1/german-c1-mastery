@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.room.Room
+import com.example.data.backup.AutoBackup
 import com.example.data.backup.BackupErrorCode
 import com.example.data.backup.BackupOutcome
 import com.example.data.backup.BackupPayload
@@ -16,6 +17,8 @@ import com.example.data.local.AppDatabase
 import com.example.data.local.SavedWordSenseEntity
 import com.example.data.local.SrsCardStateEntity
 import com.example.data.settings.contentDataStore
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -30,7 +33,11 @@ import org.junit.runner.RunWith
 import com.example.SonareRobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import java.io.File
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicReference
 
 /**
  * Android half of the Sicherung: Room + DataStore + SharedPreferences + files, exported and applied
@@ -44,13 +51,24 @@ class LearnerDataBackupTest {
     private lateinit var context: Context
     private lateinit var db: AppDatabase
     private lateinit var backup: LearnerDataBackup
+    private lateinit var transactions: ExecutorService
+    private val pauseNextTransaction = AtomicReference<Pair<CountDownLatch, CountDownLatch>?>(null)
     private val marker = stringPreferencesKey("test_marker")
 
     @Before
     fun setUp() {
         context = RuntimeEnvironment.getApplication()
+        transactions = Executors.newSingleThreadExecutor()
         db = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java)
-            .setTransactionExecutor(Executors.newSingleThreadExecutor())
+            .setTransactionExecutor { command ->
+                transactions.execute {
+                    pauseNextTransaction.getAndSet(null)?.let { (arrived, resume) ->
+                        arrived.countDown()
+                        check(resume.await(15, TimeUnit.SECONDS)) { "Test transaction was not released" }
+                    }
+                    command.run()
+                }
+            }
             .allowMainThreadQueries()
             .build()
         backup = LearnerDataBackup(context, db)
@@ -61,6 +79,7 @@ class LearnerDataBackupTest {
     fun tearDown() {
         runBlocking { wipeEverything() }
         db.close()
+        transactions.shutdownNow()
     }
 
     private suspend fun wipeEverything() {
@@ -131,6 +150,84 @@ class LearnerDataBackupTest {
         assertFalse(payload.dataStores.getValue("german_c1_content").containsKey("gemini_api_key"))
         assertFalse(text.contains("AIzaSy-must-never-leave"))
         assertNotNull(payload.dataStores.getValue("german_c1_content")["test_marker"])
+    }
+
+    @Test
+    fun automaticSnapshotInventoryAndRestoreUseOnlySyntheticScopedData() = runBlocking {
+        val welcome = context.getSharedPreferences("sonare_first_run", Context.MODE_PRIVATE)
+        val originalWelcome = welcome.getBoolean("welcome_completed", false)
+        val consent = com.example.data.settings.ContentPrefs.VOICE_RECORDING_CONSENT
+        val tsv = File(context.filesDir, "progress/sonare-fixture-progress.tsv")
+        val source = File(context.filesDir, "my-sources/sonare-fixture-source.txt")
+        val audio = File(context.filesDir, "speaking-recordings/sonare-fixture.wav")
+        val card = File(context.filesDir, "sentence_cards/sonare-fixture.json")
+        val clip = File(context.filesDir, "sentence_cards/sonare-fixture.m4a")
+        val draft = "Synthetic writing draft for an isolated backup fixture."
+        try {
+            AutoBackup.delete(context)
+            welcome.edit().putBoolean("welcome_completed", true).commit()
+            seed("synth", "Musterwort", "3,1", "synth\t1000\t3\n")
+            context.contentDataStore.edit { it[consent] = true }
+            db.diagnosticDao().upsertWritingSubmission(com.example.data.local.WritingSubmissionEntity(
+                "synth-submission", "synth-prompt", "fixture", draft, "{}", null, 55, 1, 123L
+            ))
+            listOf(tsv, source, audio, card, clip).forEach { f ->
+                f.parentFile?.mkdirs()
+                f.writeText("synthetic fixture ${f.name}")
+            }
+            assertTrue(AutoBackup.writeIfDue(context, db, "fixture", 5_000L))
+            val snapshot = open(AutoBackup.file(context).readBytes())
+            assertTrue(snapshot.roomTables.getValue("writing_submissions").rows.any { it.contains(draft) })
+            assertTrue("speaking_recordings" !in snapshot.roomTables)
+            assertTrue("speaking-recordings" !in snapshot.files)
+            assertTrue(tsv.name in snapshot.files.getValue("progress"))
+            assertTrue(source.name in snapshot.files.getValue("my-sources"))
+            assertTrue(card.name in snapshot.files.getValue("sentence_cards"))
+            assertTrue(clip.name !in snapshot.files.getValue("sentence_cards"))
+            assertEquals(PrefValue.Bool(true), snapshot.dataStores.getValue("german_c1_content")[consent.name])
+            assertTrue("gemini_api_key" !in snapshot.dataStores.getValue("german_c1_content"))
+            wipeEverything()
+            tsv.delete()
+            source.delete()
+            card.delete()
+            assertTrue(backup.apply(snapshot) is BackupOutcome.Ok)
+            assertEquals("synthetic fixture ${tsv.name}", tsv.readText())
+            assertEquals("synthetic fixture ${source.name}", source.readText())
+            assertEquals("synthetic fixture ${card.name}", card.readText())
+            assertTrue(backup.collect().roomTables.getValue("writing_submissions").rows.any { it.contains(draft) })
+            assertTrue(db.diagnosticDao().getRecentLearningObservations(10).isEmpty())
+        } finally {
+            listOf(tsv, source, audio, card, clip).forEach { it.delete() }
+            AutoBackup.delete(context)
+            welcome.edit().putBoolean("welcome_completed", originalWelcome).commit()
+        }
+    }
+
+    @Test
+    fun deletingTheSnapshotDuringItsRoomReadPreventsFinalFileFromReappearing() = runBlocking {
+        val welcome = context.getSharedPreferences("sonare_first_run", Context.MODE_PRIVATE)
+        val original = welcome.getBoolean("welcome_completed", false)
+        val arrived = CountDownLatch(1)
+        val resume = CountDownLatch(1)
+        try {
+            AutoBackup.delete(context)
+            welcome.edit().putBoolean("welcome_completed", true).commit()
+            seed("synth-race", "Musterwort", "3,1", "fixture\t1000\t3\n")
+            pauseNextTransaction.set(arrived to resume)
+            val queued = async(Dispatchers.IO) { AutoBackup.writeIfDue(context, db, "fixture", 5_000L) }
+            assertTrue("The snapshot reached its real Room export boundary", arrived.await(10, TimeUnit.SECONDS))
+            AutoBackup.delete(context)
+            resume.countDown()
+            assertFalse(queued.await())
+            val target = AutoBackup.file(context)
+            assertFalse(target.exists())
+            assertFalse(File(target.parentFile, "${AutoBackup.FILE_NAME}.tmp").exists())
+        } finally {
+            resume.countDown()
+            pauseNextTransaction.set(null)
+            AutoBackup.delete(context)
+            welcome.edit().putBoolean("welcome_completed", original).commit()
+        }
     }
 
     @Test
