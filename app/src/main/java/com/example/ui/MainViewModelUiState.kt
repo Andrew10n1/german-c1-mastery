@@ -39,19 +39,33 @@ data class ArenaUiState(
     val submissionError: String? = null
 )
 
+data class WritingSubmissionRequest(
+    val promptId: String,
+    val task: String,
+    val draft: String,
+    val originalDraft: String? = null
+) {
+    val isRevision: Boolean get() = originalDraft != null
+
+    fun normalized(): WritingSubmissionRequest = copy(draft = draft.trim(), originalDraft = originalDraft?.trim())
+}
+
 sealed interface WritingEvalUiState {
-    data object Idle : WritingEvalUiState
-    data object Loading : WritingEvalUiState
-    /** A draft/revision was assessed. roundNumber/isRevision let the UI render
-     *  round-appropriate headers (DRAFT→ANALYZE→FEEDBACK→REFINE→REWRITE→REASSESS, §17). */
+    val request: WritingSubmissionRequest?
+
+    data object Idle : WritingEvalUiState { override val request = null }
+    data class Loading(override val request: WritingSubmissionRequest) : WritingEvalUiState
     data class Success(
+        override val request: WritingSubmissionRequest,
         val result: WritingDiagnosticResult,
-        val roundNumber: Int = 1,
-        val isRevision: Boolean = false
+        val roundNumber: Int,
+        val overallDelta: Int? = null
     ) : WritingEvalUiState
-    /** Assessment failed and the learner's text was NOT lost: the draft is kept so
-     *  the same text can be resubmitted without retyping (AI-failure surfacing, §17). */
-    data class Error(val message: String, val canRetry: Boolean = false, val retryTopic: String? = null) : WritingEvalUiState
+    data class Error(
+        override val request: WritingSubmissionRequest,
+        val message: String,
+        val canRetry: Boolean = false
+    ) : WritingEvalUiState
 }
 
 sealed interface NaturalnessCoachUiState {

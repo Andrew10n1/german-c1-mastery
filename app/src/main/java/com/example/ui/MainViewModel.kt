@@ -1121,14 +1121,9 @@ class MainViewModel internal constructor(
 
     internal val _writingState = MutableStateFlow<WritingEvalUiState>(WritingEvalUiState.Idle)
     val writingState: StateFlow<WritingEvalUiState> = _writingState.asStateFlow()
-    /** Tracks the current writing-revision round so a new prompt never inherits a stale result. */
-    private var currentWritingPromptId: String? = null
-
-    /** Last submitted writing draft and its topic, kept so a failed AI
-     *  evaluation can be retried without the learner retyping the text. */
-    private var lastWritingDraft: Pair<String, String>? = null
-    /** The WritingRevisionRound produced by submitWritingDraft, used by submitWritingRevision. */
-    internal var currentWritingRevisionRound: com.example.domain.engine.WritingRevisionRound? = null
+    internal val writingRequests = WritingRequests()
+    private var writingEvaluationJob: kotlinx.coroutines.Job? = null
+    private var writingSaveTicket: WritingEvalUiState.Success? = null
 
     internal val _naturalnessCoachState = MutableStateFlow<NaturalnessCoachUiState>(NaturalnessCoachUiState.Idle)
     val naturalnessCoachState: StateFlow<NaturalnessCoachUiState> = _naturalnessCoachState.asStateFlow()
@@ -1506,7 +1501,6 @@ class MainViewModel internal constructor(
     internal var situationEvalRequestId = 0
     internal var spontaneousEvalRequestId = 0
     internal var adaptiveProductionEvalRequestId = 0
-    internal var writingEvalRequestId = 0
     private var writingFeedbackRequestId = 0
     private var examWritingRequestId = 0
     internal var naturalnessCoachRequestId = 0
@@ -2841,13 +2835,14 @@ class MainViewModel internal constructor(
         _adaptiveProductionEval.value = AdaptiveProductionEvalUiState.Idle
     }
 
-    // GAP-2 option C (29 Nov 2026): the standalone writing route picks a new
-    // prompt after the previous one completes; reset the shared eval state so
-    // no stale feedback leaks across prompts (evaluateWriting only resets
-    // per-prompt round state, not the eval result itself).
     fun resetWritingEval() {
-        writingEvalRequestId++
+        writingRequests.invalidate()
+        writingEvaluationJob?.cancel()
         _writingState.value = WritingEvalUiState.Idle
+    }
+
+    fun invalidateWritingEval(promptId: String) {
+        if (_writingState.value.request?.promptId == promptId) resetWritingEval()
     }
 
     fun completeOnboarding(
@@ -2871,9 +2866,9 @@ class MainViewModel internal constructor(
             _aiOrchestrationState.value = AiOrchestrationUiState.Idle
             _situationEvalState.value = SituationEvalUiState.Idle
             _spontaneousEvalState.value = SpontaneousEvalUiState.Idle
-            _writingState.value = WritingEvalUiState.Idle
-            currentWritingPromptId = null
-            currentWritingRevisionRound = null
+            resetWritingEval()
+            writingRequests.clear()
+            writingSaveTicket = null
             _tutorState.value = TutorStreamUiState.Idle
             _drillGenState.value = DrillGenUiState.Idle
             _lastPruneCount.value = null
@@ -2884,32 +2879,24 @@ class MainViewModel internal constructor(
         }
     }
 
-    /**
-     * Retry path for a failed AI writing evaluation: re-runs assessment on the
-     * kept draft so the learner does not retype their text. No-op when there is
-     * nothing to retry (e.g. process death).
-     */
-    fun retryLastWritingEvaluation(topic: String) {
-        val draft = lastWritingDraft ?: return
-        evaluateWriting(draft.first, topic.ifBlank { draft.second }, isRevision = false, previousDraft = null)
+    fun retryLastWritingEvaluation(request: WritingSubmissionRequest) {
+        val failed = _writingState.value as? WritingEvalUiState.Error ?: return
+        if (failed.canRetry && failed.request == request.normalized()) evaluateWriting(failed.request)
     }
 
-    fun evaluateWriting(userText: String, topic: String, isRevision: Boolean = false, previousDraft: String? = null) {
-        if (userText.isBlank()) {
-            writingEvalRequestId++
-            _writingState.value = WritingEvalUiState.Error("Bitte gib einen deutschen Absatz zur Diagnose ein.")
+    fun evaluateWriting(raw: WritingSubmissionRequest) {
+        val request = raw.normalized()
+        val state = _writingState.value
+        if ((state is WritingEvalUiState.Loading || state is WritingEvalUiState.Success) && state.request == request) return
+        writingEvaluationJob?.cancel()
+        val ticket = writingRequests.begin(request)
+        if (request.draft.isBlank()) {
+            _writingState.value = WritingEvalUiState.Error(request, "Bitte gib einen deutschen Absatz zur Diagnose ein.")
             return
         }
-        val requestId = ++writingEvalRequestId
-        if (currentWritingPromptId != topic) {
-            currentWritingPromptId = topic
-            currentWritingRevisionRound = null
-        }
-        lastWritingDraft = userText.trim() to topic
-        val normalizedDraft = userText.trim()
-        launchGuarded { runWritingEvaluation(requestId, topic, isRevision, previousDraft, normalizedDraft) }
+        _writingState.value = WritingEvalUiState.Loading(request)
+        writingEvaluationJob = launchGuarded { runWritingEvaluation(ticket) }
     }
-
 
     /**
      * Learner responded to the AI Coach Debrief (§7.19). The answer is persisted and
@@ -3128,14 +3115,21 @@ class MainViewModel internal constructor(
         _naturalnessCoachState.value = NaturalnessCoachUiState.Idle
     }
 
-    fun saveWritingSubmission(
+    suspend fun saveWritingSubmission(
         promptId: String,
         writingType: String,
         draftText: String,
         rewrittenText: String?,
         result: WritingDiagnosticResult
-    ) {
-        launchGuarded {
+    ): Boolean {
+        val accepted = _writingState.value as? WritingEvalUiState.Success ?: return false
+        val request = accepted.request
+        val matches = request.promptId == promptId &&
+            (if (rewrittenText == null) !request.isRevision && request.draft == draftText.trim()
+             else request.originalDraft == draftText.trim() && request.draft == rewrittenText.trim())
+        if (!matches || accepted.result != result || writingSaveTicket === accepted) return false
+        writingSaveTicket = accepted
+        return try {
             diagnosticController.saveWritingSubmission(
                 promptId = promptId,
                 writingType = writingType,
@@ -3143,6 +3137,14 @@ class MainViewModel internal constructor(
                 rewrittenText = rewrittenText,
                 result = result
             )
+            true
+        } catch (cancelled: CancellationException) {
+            writingSaveTicket = null
+            throw cancelled
+        } catch (error: Exception) {
+            writingSaveTicket = null
+            com.example.diagnostics.ErrorLog.record("MainViewModel", "writing submission save failed", error)
+            false
         }
     }
 

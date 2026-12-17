@@ -1,147 +1,128 @@
 package com.example.ui
 
-import com.example.domain.model.userFacingGerman
+import com.example.domain.engine.WritingRevisionRound
+import com.example.domain.engine.WritingRevisionStep
+import com.example.domain.model.AdaptiveProductionPrompt
 import com.example.domain.model.C1Pillar
 import com.example.domain.model.C1SkillDomain
-import com.example.domain.model.AdaptiveProductionPrompt
 import com.example.domain.model.WritingDiagnosticResult
+import com.example.domain.model.userFacingGerman
+import java.util.UUID
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 
-internal suspend fun MainViewModel.runWritingEvaluation(
-        requestId: Int,
-        topic: String,
-        isRevision: Boolean,
-        previousDraft: String?,
-        normalizedDraft: String
-    ) {
-        _writingState.value = WritingEvalUiState.Loading
-        try {
-            val adaptivePrompt = AdaptiveProductionPrompt(
-                promptId = "writing-${topic.hashCode()}",
-                promptIndex = 0,
-                skill = C1SkillDomain.WRITING,
-                titleDe = topic,
-                contextDe = topic,
-                instructionDe = "Schreibe einen C1-Text zum Thema.",
-                targetObjectiveDe = "C1-gerechter Text mit klarer Struktur und passendem Register."
-            )
-            if (isRevision && previousDraft != null) {
-                val previousRound = currentWritingRevisionRound
-                    ?: com.example.domain.engine.WritingRevisionRound(
-                        roundNumber = 1,
-                        draft = previousDraft,
-                        assessment = com.example.domain.model.AdaptiveProductionAssessment(
-                            scorePercent = 0,
-                            dimensionScores = emptyMap(),
-                            feedbackDe = "",
-                            nextStepDe = "",
-                            evaluatorVersion = "previous-session",
-                            confidence = 0f
-                        ),
-                        addressedPreviousFeedback = null,
-                        dimensionDeltas = emptyMap(),
-                        overallDelta = null
-                    )
-                val result = diagnosticController.submitWritingRevision(adaptivePrompt, previousRound, normalizedDraft)
-                if (requestId != writingEvalRequestId) return
-                result.fold(
-                    onSuccess = { step ->
-                        currentWritingRevisionRound = step.round
-                        val assessment = step.round.assessment
-                        _writingState.value = WritingEvalUiState.Success(
-                            result = WritingDiagnosticResult(
-                                estimatedLevel = "C1 (Revision ${step.round.roundNumber})",
-                                c1Score = assessment.scorePercent,
-                                upgradedText = step.round.draft,
-                                diagnosticFeedback = assessment.feedbackDe,
-                                detectedArchetypes = emptyList(),
-                                transformations = emptyList(),
-                                dimensionScores = assessment.dimensionScores,
-                                confidence = assessment.confidence
-                            ),
-                            roundNumber = step.round.roundNumber,
-                            isRevision = true
-                        )
-                    },
-                    onFailure = { error ->
-                        if (error is CancellationException) throw error
-                        diagnosticController.recordInvalidEvaluation(
-                            observationId = "writing_revision_failure_${System.currentTimeMillis()}",
-                            taskType = "WRITING_REVISION",
-                            itemVersion = "writing-c1-v1",
-                            pillar = C1Pillar.RHETORIK,
-                            promptId = topic,
-                            rawFailure = error.localizedMessage ?: "AI revision assessment failed"
-                        )
-                        _writingState.value = WritingEvalUiState.Error(
-                            error.userFacingGerman("Die Überarbeitung konnte gerade nicht bewertet werden."),
-                            canRetry = true,
-                            retryTopic = topic
-                        )
-                    }
-                )
-                return
-            }
+/** Owned by the main-thread ViewModel. An identical re-submission is still a new ticket. */
+internal class WritingRequests {
+    data class Baseline(val round: WritingRevisionRound, val cycleId: String)
+    private data class Accepted(val request: WritingSubmissionRequest, val baseline: Baseline)
+    class Ticket(val request: WritingSubmissionRequest, val baseline: Baseline?, val cycleId: String)
 
-            val result = diagnosticController.submitWritingDraft(adaptivePrompt, normalizedDraft)
-            if (requestId != writingEvalRequestId) return
-            result.fold(
-                onSuccess = { step ->
-                    currentWritingRevisionRound = step.round
-                    val assessment = step.round.assessment
-                    val diagnostic = WritingDiagnosticResult(
-                        estimatedLevel = "C1 (Runde ${step.round.roundNumber})",
-                        c1Score = assessment.scorePercent,
-                        upgradedText = assessment.feedbackDe.takeIf { it.isNotBlank() } ?: normalizedDraft,
-                        diagnosticFeedback = assessment.feedbackDe,
-                        detectedArchetypes = emptyList(),
-                        transformations = emptyList(),
-                        dimensionScores = assessment.dimensionScores,
-                        confidence = assessment.confidence
-                    )
-                    diagnosticController.recordWritingDiagnostic(diagnostic)
-                    // Lane H Fehler-Journal write path (3 Dec 2026, Instinct): real phrase pairs only.
-                    diagnostic.transformations
-                        .filter { it.originalValidity == com.example.domain.model.WritingOriginalValidity.INCORRECT }
-                        .forEach { t ->
-                            journalMistake(
-                                com.example.domain.errorjournal.MistakeCategory.GRAMMAR,
-                                com.example.domain.errorjournal.MistakeSkill.WRITING,
-                                t.originalPhrase, t.upgradedPhrase, t.explanation,
-                            )
-                        }
-                    _writingState.value = WritingEvalUiState.Success(
-                        result = diagnostic,
-                        roundNumber = step.round.roundNumber,
-                        isRevision = false
-                    )
-                },
-                onFailure = { error ->
-                    if (error is CancellationException) throw error
-                    diagnosticController.recordInvalidEvaluation(
-                        observationId = "writing_failure_${System.currentTimeMillis()}",
-                        taskType = "WRITING",
-                        itemVersion = "writing-c1-v1",
-                        pillar = C1Pillar.RHETORIK,
-                        promptId = topic,
-                        rawFailure = error.localizedMessage ?: "AI assessment failed"
-                    )
-                    _writingState.value = WritingEvalUiState.Error(
-                        error.userFacingGerman("Der Text konnte gerade nicht bewertet werden."),
-                        canRetry = true,
-                        retryTopic = topic
-                    )
-                }
-            )
-        } catch (cancelled: CancellationException) {
-            throw cancelled
-        } catch (error: Exception) {
-            if (requestId == writingEvalRequestId) {
-                _writingState.value = WritingEvalUiState.Error(
-                    error.userFacingGerman("Der Text konnte gerade nicht bewertet werden."),
-                    canRetry = true,
-                    retryTopic = topic
-                )
-            }
+    private var active: Ticket? = null
+    private var accepted: Accepted? = null
+
+    fun begin(raw: WritingSubmissionRequest): Ticket {
+        val request = raw.normalized()
+        val baseline = accepted?.takeIf {
+            request.isRevision && request.promptId == it.request.promptId && request.task == it.request.task &&
+                request.originalDraft == (it.request.originalDraft ?: it.request.draft)
+        }?.baseline
+        return Ticket(request, baseline, baseline?.cycleId ?: UUID.randomUUID().toString()).also { active = it }
+    }
+
+    fun isCurrent(ticket: Ticket): Boolean = active === ticket
+
+    fun invalidate(promptId: String? = null) {
+        if (promptId == null || active?.request?.promptId == promptId) active = null
+    }
+
+    fun clear() {
+        active = null
+        accepted = null
+    }
+
+    suspend fun accept(ticket: Ticket, step: WritingRevisionStep, persist: suspend () -> Unit): Boolean {
+        currentCoroutineContext().ensureActive()
+        if (!isCurrent(ticket)) return false
+        check(step.round.draft == ticket.request.draft)
+        check(step.round.roundNumber == (ticket.baseline?.round?.roundNumber ?: 0) + 1)
+        persist()
+        currentCoroutineContext().ensureActive()
+        if (!isCurrent(ticket)) return false
+        accepted = Accepted(ticket.request, Baseline(step.round, ticket.cycleId))
+        return true
+    }
+}
+
+internal suspend fun MainViewModel.runWritingEvaluation(ticket: WritingRequests.Ticket) {
+    val request = ticket.request
+    val adaptivePrompt = AdaptiveProductionPrompt(
+        promptId = "writing-${request.promptId}",
+        promptIndex = 0,
+        skill = C1SkillDomain.WRITING,
+        titleDe = request.task,
+        contextDe = request.task,
+        instructionDe = "Schreibe einen C1-Text zum Thema.",
+        targetObjectiveDe = "C1-gerechter Text mit klarer Struktur und passendem Register."
+    )
+    val baseline = ticket.baseline
+    if (request.isRevision && baseline == null) {
+        _writingState.value = WritingEvalUiState.Error(
+            request,
+            "Zu diesem Entwurf fehlt eine passende Bewertung. Geh zurück und lass den ersten Entwurf bewerten. Deine Überarbeitung bleibt erhalten."
+        )
+        return
+    }
+    if (baseline != null && request.draft == baseline.round.draft) {
+        _writingState.value = WritingEvalUiState.Error(request, "Dieser Text wurde schon bewertet. Überarbeite ihn, bevor du ihn erneut bewertest.")
+        return
+    }
+    if (baseline != null && baseline.round.roundNumber >= com.example.domain.engine.WritingRevisionLoop.DEFAULT_MAX_ROUNDS) {
+        _writingState.value = WritingEvalUiState.Error(request, "Die Bewertungsrunde ist abgeschlossen. Bewerte den ersten Entwurf erneut, wenn du mit einem neuen Schreibzyklus fortfahren willst.")
+        return
+    }
+    try {
+        val evaluated = if (baseline == null) diagnosticController.evaluateWritingDraft(adaptivePrompt, request.draft)
+            else diagnosticController.evaluateWritingRevision(adaptivePrompt, baseline.round, request.draft)
+        currentCoroutineContext().ensureActive()
+        if (!writingRequests.isCurrent(ticket)) return
+        val step = evaluated.getOrThrow()
+        val assessment = step.round.assessment
+        val diagnostic = WritingDiagnosticResult(
+            estimatedLevel = if (request.isRevision) "C1 (Revision ${step.round.roundNumber})" else "C1 (Runde ${step.round.roundNumber})",
+            c1Score = assessment.scorePercent,
+            upgradedText = if (request.isRevision) step.round.draft else assessment.feedbackDe.ifBlank { request.draft },
+            diagnosticFeedback = assessment.feedbackDe,
+            detectedArchetypes = emptyList(),
+            transformations = emptyList(),
+            dimensionScores = assessment.dimensionScores,
+            confidence = assessment.confidence
+        )
+        if (!writingRequests.accept(ticket, step) {
+                diagnosticController.recordAcceptedWritingRound(adaptivePrompt, step, ticket.cycleId)
+            }) return
+        if (!request.isRevision) diagnosticController.recordWritingDiagnostic(diagnostic)
+        currentCoroutineContext().ensureActive()
+        if (writingRequests.isCurrent(ticket)) {
+            _writingState.value = WritingEvalUiState.Success(request, diagnostic, step.round.roundNumber, step.round.overallDelta)
+        }
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (error: Exception) {
+        currentCoroutineContext().ensureActive()
+        if (!writingRequests.isCurrent(ticket)) return
+        diagnosticController.recordInvalidEvaluation(
+            observationId = "writing_failure_${UUID.randomUUID()}",
+            taskType = if (request.isRevision) "WRITING_REVISION" else "WRITING",
+            itemVersion = "writing-c1-v1",
+            pillar = C1Pillar.RHETORIK,
+            promptId = request.promptId,
+            rawFailure = error.localizedMessage ?: "Writing assessment failed"
+        )
+        if (writingRequests.isCurrent(ticket)) {
+            val fallback = if (request.isRevision) "Die Überarbeitung konnte gerade nicht bewertet werden."
+                else "Der Text konnte gerade nicht bewertet werden."
+            _writingState.value = WritingEvalUiState.Error(request, error.userFacingGerman(fallback), canRetry = true)
         }
     }
+}

@@ -303,7 +303,7 @@ class DiagnosticController(
     }
 
     /** Round 1 of a writing revision loop: assess the first draft. */
-    suspend fun submitWritingDraft(
+    suspend fun evaluateWritingDraft(
         prompt: AdaptiveProductionPrompt,
         draft: String
     ): Result<WritingRevisionStep> {
@@ -311,7 +311,6 @@ class DiagnosticController(
         if (assessed.isFailure) return Result.failure(assessed.exceptionOrNull()!!)
         val step = WritingRevisionLoop.forProfile(currentDifficultyProfile())
             .firstRound(draft, assessed.getOrThrow())
-        recordWritingRevisionRound(prompt, step)
         return Result.success(step)
     }
 
@@ -319,7 +318,7 @@ class DiagnosticController(
      * Round N: re-assess the revised draft against the previous round. An
      * unchanged resubmission is refused before any evaluator call is spent.
      */
-    suspend fun submitWritingRevision(
+    suspend fun evaluateWritingRevision(
         prompt: AdaptiveProductionPrompt,
         previousRound: WritingRevisionRound,
         revisedDraft: String
@@ -333,17 +332,19 @@ class DiagnosticController(
         if (evaluated.isFailure) return Result.failure(evaluated.exceptionOrNull()!!)
         val step = WritingRevisionLoop.forProfile(currentDifficultyProfile())
             .revisionRound(previousRound, revisedDraft, evaluated.getOrThrow())
-        recordWritingRevisionRound(prompt, step)
         return Result.success(step)
     }
 
-    private suspend fun recordWritingRevisionRound(
+    // Evaluation can finish after a screen edits or leaves. Its caller accepts the current
+    // request before recording. The attempt namespace keeps new cycles from replacing history.
+    suspend fun recordAcceptedWritingRound(
         prompt: AdaptiveProductionPrompt,
-        step: WritingRevisionStep
+        step: WritingRevisionStep,
+        cycleId: String
     ) {
         val assessment = step.round.assessment
         recordLearningObservation(
-            observationId = "writing-revision:${prompt.promptId}:round-${step.round.roundNumber}",
+            observationId = "writing-revision:${prompt.promptId}:$cycleId:round-${step.round.roundNumber}",
             taskType = "WRITING_REVISION_ROUND",
             itemVersion = "writing-revision-v1",
             pillar = null,

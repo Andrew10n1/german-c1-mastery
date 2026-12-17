@@ -280,9 +280,10 @@ fun WritingRouteScreen(
     writingEvalState: WritingEvalUiState,
     onEvaluate: (AdaptiveLearningTaskEntity, AdaptiveProductionPrompt, String) -> Unit,
     onReset: () -> Unit,
-    onEvaluateWriting: (String, String, Boolean, String?) -> Unit,
-    onRetryWriting: ((String?) -> Unit)?,
-    onSaveWritingSubmission: (String, String, String, String?, WritingDiagnosticResult) -> Unit,
+    onEvaluateWriting: (com.example.ui.WritingSubmissionRequest) -> Unit,
+    onRetryWriting: ((com.example.ui.WritingSubmissionRequest) -> Unit)?,
+    onInvalidateWriting: (String) -> Unit = {},
+    onSaveWritingSubmission: suspend (String, String, String, String?, WritingDiagnosticResult) -> Boolean,
     onResetWritingEval: () -> Unit,
     onBack: () -> Unit
 ) {
@@ -368,6 +369,7 @@ fun WritingRouteScreen(
                 writingEvalState = writingEvalState,
                 onEvaluateWriting = onEvaluateWriting,
                 onRetryWriting = onRetryWriting,
+                onInvalidateWriting = onInvalidateWriting,
                 onSaveWritingSubmission = onSaveWritingSubmission
             )
         } else {
