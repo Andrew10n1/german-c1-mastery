@@ -32,9 +32,10 @@ import org.robolectric.annotation.GraphicsMode
 /**
  * The session is immersive, so the only way out used to be the system back gesture.
  * These tests pin the visible exit control in the session chrome: named for screen
- * readers, a 44 dp target (WCAG 2.2 AA 2.5.8), and it actually leaves the session.
- * The narrow case guards the header restructure — eyebrow, exit, phase title and
- * phase counter must all still render at 320 dp.
+ * readers, a 44 dp target (WCAG 2.2 AA 2.5.8), and a confirmation step before an
+ * active stint is left: the first tap asks, Weitermachen stays, Verlassen exits
+ * exactly once. The narrow case guards the header restructure — eyebrow, exit,
+ * phase title and phase counter must all still render at 320 dp.
  *
  * Deliberately standalone (not RealContentBase): that base gates every subclass
  * behind the BEAT_SCREENSHOTS env var, which would skip these behaviour tests in CI.
@@ -111,9 +112,8 @@ abstract class SessionChromeBase {
     }
 
     @Test
-    fun exitControlIsNamedLeavesTheSessionAndMeetsFortyFourDp() {
-        var exits = 0
-        renderSession { exits += 1 }
+    fun exitControlIsNamedAndMeetsFortyFourDp() {
+        renderSession {}
 
         val node = compose.onNode(hasContentDescription(exitLabel)).fetchSemanticsNode()
         val density = compose.density.density
@@ -122,9 +122,47 @@ abstract class SessionChromeBase {
             "exit target ${bounds.width / density} x ${bounds.height / density} dp is under 44 dp",
             bounds.width >= 44f * density - 0.5f && bounds.height >= 44f * density - 0.5f
         )
+    }
+
+    @Test
+    fun tappingExitOpensConfirmationWithoutExiting() {
+        var exits = 0
+        renderSession { exits += 1 }
 
         compose.onNode(hasContentDescription(exitLabel)).performClick()
         settle()
+
+        compose.onNodeWithTag("session_exit_dialog").assertExists()
+        assertEquals("exit must not fire before confirmation", 0, exits)
+        compose.onNodeWithTag("session_header").assertExists()
+    }
+
+    @Test
+    fun cancellingExitConfirmationKeepsTheSessionActive() {
+        var exits = 0
+        renderSession { exits += 1 }
+
+        compose.onNode(hasContentDescription(exitLabel)).performClick()
+        settle()
+        compose.onNodeWithTag("session_exit_stay").performClick()
+        settle()
+
+        compose.onNodeWithTag("session_exit_dialog").assertDoesNotExist()
+        assertEquals("cancelled exit must not fire the callback", 0, exits)
+        compose.onNodeWithTag("session_header").assertExists()
+        compose.onNode(hasContentDescription(exitLabel)).assertExists()
+    }
+
+    @Test
+    fun confirmingExitLeavesTheSessionExactlyOnce() {
+        var exits = 0
+        renderSession { exits += 1 }
+
+        compose.onNode(hasContentDescription(exitLabel)).performClick()
+        settle()
+        compose.onNodeWithTag("session_exit_leave").performClick()
+        settle()
+
         assertEquals("exit callback must fire exactly once", 1, exits)
     }
 

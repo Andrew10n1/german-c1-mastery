@@ -136,11 +136,26 @@ fun CoachDebriefScreen(
             verticalArrangement = Arrangement.spacedBy(DsSpace.sm)
         ) {
             if (best != null) {
-                ScoreRing(
-                    fraction = best.value.coerceIn(0, 100) / 100f,
-                    centerText = "${best.value} %",
-                    caption = if (current.scoredTaskCount == 1) "Eine bewertete Aufgabe" else "Bewertete Antworten"
-                )
+                if (current.scoredTaskCount == 1) {
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        modifier = Modifier.testTag("debrief_single_task_result")
+                    ) {
+                        Text("${best.value} %", style = MaterialTheme.typography.titleMedium, color = ivory)
+                        Text(
+                            "EINE BEWERTETE AUFGABE",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = ivory.copy(alpha = 0.78f),
+                            textAlign = TextAlign.Center
+                        )
+                    }
+                } else {
+                    ScoreRing(
+                        fraction = best.value.coerceIn(0, 100) / 100f,
+                        centerText = "${best.value} %",
+                        caption = "Bewertete Antworten"
+                    )
+                }
             }
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -151,7 +166,6 @@ fun CoachDebriefScreen(
                     "Sitzung geschafft",
                     style = com.example.ui.ds.daylightSerif(20.sp, italic = true),
                     color = ivory,
-                    maxLines = 1,
                     modifier = Modifier.testTag("debrief_title")
                 )
             }
@@ -172,7 +186,6 @@ fun CoachDebriefScreen(
                     stats,
                     style = MaterialTheme.typography.labelMedium,
                     color = ivory.copy(alpha = 0.6f),
-                    maxLines = 1,
                     textAlign = TextAlign.Center
                 )
             }
@@ -193,8 +206,7 @@ fun CoachDebriefScreen(
                 current.feedback.strength,
                 style = com.example.ui.ds.daylightSerif(18.sp, lineHeightEm = 1.3f),
                 color = ivory.copy(alpha = 0.92f),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
+                modifier = Modifier.testTag("debrief_coach_takeaway")
             )
         }
 
@@ -218,22 +230,20 @@ fun CoachDebriefScreen(
             }
         }
 
-        // Four readings of the session just finished (§3.5): visual chips, each with
-        // a drawn glyph, the concept in 1-2 words, the reading cut to one line.
-        DaylightSectionHeader(title = "FEHLER UND KORREKTUR")
-        val readings = listOf(
-            Triple(1, "Grammatisch richtig", current.feedback.correction ?: "Keine Korrektur vermerkt."),
-            Triple(2, "Natürlichkeit", current.feedback.pattern),
-            Triple(3, "Präzision", current.feedback.weakness ?: "Kein Schwachpunkt vermerkt."),
-            Triple(4, "C1-Alternative", current.feedback.retention ?: "Nichts zu wiederholen.")
-        )
-        Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
-            readings.chunked(2).forEach { pair ->
-                Row(horizontalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
-                    pair.forEach { (number, title, text) ->
-                        ErrorChip(number = number, title = title, text = text, modifier = Modifier.weight(1f).sonareSettle(delayMs = 560 + number * 60))
+        // A single scored answer gets its real takeaway above, not a set of skill readings.
+        // Never manufacture a reading merely to fill a slot on this screen.
+        if ((current.scoredTaskCount ?: 2) > 1) {
+            val readings = listOfNotNull(
+                current.feedback.correction?.takeIf { it.isNotBlank() }?.let { Triple(1, "Korrekturhinweis", it) },
+                current.feedback.weakness?.takeIf { it.isNotBlank() }?.let { Triple(3, "Übungsschwerpunkt", it) },
+                current.feedback.retention?.takeIf { it.isNotBlank() }?.let { Triple(4, "Wiederholen", it) }
+            )
+            if (readings.isNotEmpty()) {
+                DaylightSectionHeader(title = "FEHLER UND KORREKTUR")
+                Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+                    readings.forEach { (number, title, text) ->
+                        ErrorChip(number, title, text, Modifier.fillMaxWidth().sonareSettle(delayMs = 560 + number * 60))
                     }
-                    if (pair.size == 1) Spacer(Modifier.weight(1f))
                 }
             }
         }
@@ -443,17 +453,13 @@ private fun ErrorChip(number: Int, title: String, text: String, modifier: Modifi
             Text(
                 title,
                 style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
-                color = palette.textPrimary,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
+                color = palette.textPrimary
             )
         }
         Text(
             text,
-            style = MaterialTheme.typography.labelSmall,
-            color = palette.textSecondary,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
+            style = MaterialTheme.typography.bodySmall,
+            color = palette.textSecondary
         )
     }
 }
