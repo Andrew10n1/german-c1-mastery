@@ -418,28 +418,6 @@
   "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
  },
  {
-  "id": "wp-265682777-1106",
-  "pillar": "NOMINALISIERUNG",
-  "topic": "nominalstil_genitivpraeposition",
-  "type": "cloze_mc",
-  "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Nachdem Riemann bereits beide Klassen des Eisernen Kreuzes erhalten hatte, wurde er ____ seiner Führung in der Winterschlacht in der Champagne am 16.",
-  "answer": "infolge",
-  "options": [
-   "infolge",
-   "mittels",
-   "hinsichtlich",
-   "trotz"
-  ],
-  "source": "de.wikipedia.org",
-  "source_title": "Julius Riemann",
-  "source_url": "https://de.wikipedia.org/w/index.php?oldid=265682777",
-  "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
- },
- {
   "id": "wp-270553453-1124",
   "pillar": "NOMINALISIERUNG",
   "topic": "nominalstil_genitivpraeposition",
@@ -638,28 +616,6 @@
   "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
  },
  {
-  "id": "wp-260917217-1163",
-  "pillar": "NOMINALISIERUNG",
-  "topic": "nominalstil_genitivpraeposition",
-  "type": "cloze_mc",
-  "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Nachdem ____ der Deutschen Wiedervereinigung das 1952 aufgelöste Land Sachsen-Anhalt wiederhergestellt wurde, fand am 14.",
-  "answer": "infolge",
-  "options": [
-   "zwecks",
-   "trotz",
-   "infolge",
-   "mittels"
-  ],
-  "source": "de.wikipedia.org",
-  "source_title": "Kabinett Gies",
-  "source_url": "https://de.wikipedia.org/w/index.php?oldid=260917217",
-  "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
- },
- {
   "id": "wp-255561517-1180",
   "pillar": "NOMINALISIERUNG",
   "topic": "nominalstil_genitivpraeposition",
@@ -830,28 +786,6 @@
   "source": "de.wikipedia.org",
   "source_title": "Kolb von Wartenberg",
   "source_url": "https://de.wikipedia.org/w/index.php?oldid=268913015",
-  "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
- },
- {
-  "id": "wp-215595618-1214",
-  "pillar": "NOMINALISIERUNG",
-  "topic": "nominalstil_genitivpraeposition",
-  "type": "cloze_mc",
-  "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Ebenfalls aus der Ferne hatte sich Carandini ____ anfänglicher Zweifel an den Wahlen zur Verfassunggebenden Nationalversammlung am 2.",
-  "answer": "trotz",
-  "options": [
-   "trotz",
-   "infolge",
-   "seitens",
-   "zwecks"
-  ],
-  "source": "de.wikipedia.org",
-  "source_title": "Nicolò Carandini",
-  "source_url": "https://de.wikipedia.org/w/index.php?oldid=215595618",
   "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
@@ -1496,28 +1430,6 @@
   "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
  },
  {
-  "id": "wp-271109842-1412",
-  "pillar": "NOMINALISIERUNG",
-  "topic": "nominalstil_genitivpraeposition",
-  "type": "cloze_mc",
-  "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Als ____ einer Renovierung auffiel, dass die Form „la peccata“ nicht in die Ausdrucksweise des 14.",
-  "answer": "anlässlich",
-  "options": [
-   "mittels",
-   "infolge",
-   "aufgrund",
-   "anlässlich"
-  ],
-  "source": "de.wikipedia.org",
-  "source_title": "Salvino degli Armati",
-  "source_url": "https://de.wikipedia.org/w/index.php?oldid=271109842",
-  "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
- },
- {
   "id": "wp-271464415-1414",
   "pillar": "NOMINALISIERUNG",
   "topic": "nominalstil_genitivpraeposition",
@@ -1754,28 +1666,6 @@
   "source": "de.wikipedia.org",
   "source_title": "Khara-Khula",
   "source_url": "https://de.wikipedia.org/w/index.php?oldid=225603531",
-  "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
- },
- {
-  "id": "wp-269406519-1469",
-  "pillar": "NOMINALISIERUNG",
-  "topic": "nominalstil_genitivpraeposition",
-  "type": "cloze_mc",
-  "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Doch im Februar 1859 musste Gundert ____ seiner wiederholten Krankheiten diese Tätigkeit aufgeben und machte sich am 12.",
-  "answer": "aufgrund",
-  "options": [
-   "zwecks",
-   "seitens",
-   "aufgrund",
-   "abseits"
-  ],
-  "source": "de.wikipedia.org",
-  "source_title": "Hermann Gundert (Missionar)",
-  "source_url": "https://de.wikipedia.org/w/index.php?oldid=269406519",
   "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
@@ -2216,28 +2106,6 @@
   "source": "de.wikipedia.org",
   "source_title": "Maurer-Schema",
   "source_url": "https://de.wikipedia.org/w/index.php?oldid=271843474",
-  "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
- },
- {
-  "id": "wp-270104948-1513",
-  "pillar": "NOMINALISIERUNG",
-  "topic": "nominalstil_genitivpraeposition",
-  "type": "cloze_mc",
-  "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Um einer möglichen Schließung ____ einer kontinuierlich niedrigen Zahl an Studierenden entgegenzuwirken, wurde am 6.",
-  "answer": "aufgrund",
-  "options": [
-   "aufgrund",
-   "trotz",
-   "abseits",
-   "mittels"
-  ],
-  "source": "de.wikipedia.org",
-  "source_title": "Reinhold-Würth-Hochschule",
-  "source_url": "https://de.wikipedia.org/w/index.php?oldid=270104948",
   "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
@@ -2788,28 +2656,6 @@
   "source": "de.wikipedia.org",
   "source_title": "Marsupialisation",
   "source_url": "https://de.wikipedia.org/w/index.php?oldid=260432964",
-  "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
- },
- {
-  "id": "wp-271775749-1541",
-  "pillar": "NOMINALISIERUNG",
-  "topic": "nominalstil_genitivpraeposition",
-  "type": "cloze_mc",
-  "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Unter anderem ____ des damit einhergehenden Baustopps sank die Einwohnerzahl bis zur Wiedervereinigung auf 212 (Stand 3.",
-  "answer": "aufgrund",
-  "options": [
-   "trotz",
-   "anlässlich",
-   "zwecks",
-   "aufgrund"
-  ],
-  "source": "de.wikipedia.org",
-  "source_title": "Klein Döbbern",
-  "source_url": "https://de.wikipedia.org/w/index.php?oldid=271775749",
   "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
@@ -3564,28 +3410,6 @@
   "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
  },
  {
-  "id": "wp-269737339-1584",
-  "pillar": "NOMINALISIERUNG",
-  "topic": "nominalstil_genitivpraeposition",
-  "type": "cloze_mc",
-  "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Als ____ des Wiener Kongresses die Mittelmosel Teil Preußens wurde, verfügte eine Konsistorialverfügung vom 19.",
-  "answer": "infolge",
-  "options": [
-   "abseits",
-   "infolge",
-   "anlässlich",
-   "mittels"
-  ],
-  "source": "de.wikipedia.org",
-  "source_title": "Kirchenkreis Trarbach",
-  "source_url": "https://de.wikipedia.org/w/index.php?oldid=269737339",
-  "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
- },
- {
   "id": "wp-260784553-1585",
   "pillar": "NOMINALISIERUNG",
   "topic": "nominalstil_genitivpraeposition",
@@ -3954,28 +3778,6 @@
   "source": "de.wikipedia.org",
   "source_title": "Geweihte Jungfrau",
   "source_url": "https://de.wikipedia.org/w/index.php?oldid=271106157",
-  "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
- },
- {
-  "id": "wp-267758556-1606",
-  "pillar": "NOMINALISIERUNG",
-  "topic": "nominalstil_genitivpraeposition",
-  "type": "cloze_mc",
-  "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Die Stadt verlor an Bedeutung und hatte, als sie ____ der 2.",
-  "answer": "infolge",
-  "options": [
-   "trotz",
-   "zwecks",
-   "anlässlich",
-   "infolge"
-  ],
-  "source": "de.wikipedia.org",
-  "source_title": "Ostrzeszów",
-  "source_url": "https://de.wikipedia.org/w/index.php?oldid=267758556",
   "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
@@ -6204,28 +6006,6 @@
   "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
  },
  {
-  "id": "wp-270790984-1718",
-  "pillar": "NOMINALISIERUNG",
-  "topic": "nominalstil_genitivpraeposition",
-  "type": "cloze_mc",
-  "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Klaus Grabinski ist ____ seiner Zuweisung an das Einheitliche Patentgericht, dem er als Präsident des Berufungsgerichts angehört, am 1.",
-  "answer": "infolge",
-  "options": [
-   "infolge",
-   "mittels",
-   "trotz",
-   "zwecks"
-  ],
-  "source": "de.wikipedia.org",
-  "source_title": "X. Zivilsenat des Bundesgerichtshofes",
-  "source_url": "https://de.wikipedia.org/w/index.php?oldid=270790984",
-  "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
- },
- {
   "id": "wp-267404636-1719",
   "pillar": "NOMINALISIERUNG",
   "topic": "nominalstil_genitivpraeposition",
@@ -6858,28 +6638,6 @@
   "source": "de.wikipedia.org",
   "source_title": "Klosterkirche Münsterappel",
   "source_url": "https://de.wikipedia.org/w/index.php?oldid=271969155",
-  "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
- },
- {
-  "id": "wp-268075916-1750",
-  "pillar": "NOMINALISIERUNG",
-  "topic": "nominalstil_genitivpraeposition",
-  "type": "cloze_mc",
-  "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Ferngas ist ein andernorts gewonnenes oder erzeugtes Gas, das ____ Rohrleitungen (Erdgasleitung, Pipelines) über Gasnetze bzw.",
-  "answer": "mittels",
-  "options": [
-   "mittels",
-   "anlässlich",
-   "infolge",
-   "trotz"
-  ],
-  "source": "de.wikipedia.org",
-  "source_title": "Ferngas",
-  "source_url": "https://de.wikipedia.org/w/index.php?oldid=268075916",
   "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
@@ -7964,28 +7722,6 @@
   "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
  },
  {
-  "id": "wp-272580111-1809",
-  "pillar": "NOMINALISIERUNG",
-  "topic": "nominalstil_genitivpraeposition",
-  "type": "cloze_mc",
-  "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Liga Süd erreicht, aus der bereits im Jahr danach, ____ der Einführung einer neuen eingleisigen 2.",
-  "answer": "aufgrund",
-  "options": [
-   "aufgrund",
-   "trotz",
-   "mittels",
-   "zwecks"
-  ],
-  "source": "de.wikipedia.org",
-  "source_title": "EV Regensburg",
-  "source_url": "https://de.wikipedia.org/w/index.php?oldid=272580111",
-  "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
- },
- {
   "id": "wp-271829442-1810",
   "pillar": "NOMINALISIERUNG",
   "topic": "nominalstil_genitivpraeposition",
@@ -8310,28 +8046,6 @@
   "source": "de.wikipedia.org",
   "source_title": "Dibutylphthalat",
   "source_url": "https://de.wikipedia.org/w/index.php?oldid=263602204",
-  "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
- },
- {
-  "id": "wp-272164984-1827",
-  "pillar": "NOMINALISIERUNG",
-  "topic": "nominalstil_genitivpraeposition",
-  "type": "cloze_mc",
-  "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Seine zerrüttete Gesundheit zwang ihn, 1813 ins Vereinigte Königreich zurückzukehren, wo er ____ seiner Erfolge am 24.",
-  "answer": "aufgrund",
-  "options": [
-   "abseits",
-   "zwecks",
-   "aufgrund",
-   "hinsichtlich"
-  ],
-  "source": "de.wikipedia.org",
-  "source_title": "Gilbert Elliot-Murray-Kynynmound, 1. Earl of Minto",
-  "source_url": "https://de.wikipedia.org/w/index.php?oldid=272164984",
   "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",

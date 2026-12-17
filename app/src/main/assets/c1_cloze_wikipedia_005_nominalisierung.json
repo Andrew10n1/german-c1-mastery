@@ -352,28 +352,6 @@
   "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
  },
  {
-  "id": "wp-271863632-87",
-  "pillar": "NOMINALISIERUNG",
-  "topic": "nominalstil_genitivpraeposition",
-  "type": "cloze_mc",
-  "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Heute finden ____ der Streichung der Homosexualität aus dem Diagnoseschlüssel für Krankheiten der WHO am 17.",
-  "answer": "anlässlich",
-  "options": [
-   "angesichts",
-   "anlässlich",
-   "infolge",
-   "hinsichtlich"
-  ],
-  "source": "de.wikipedia.org",
-  "source_title": "§ 175 Strafgesetzbuch (Deutschland)",
-  "source_url": "https://de.wikipedia.org/w/index.php?oldid=271863632",
-  "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
- },
- {
   "id": "wp-271442759-95",
   "pillar": "NOMINALISIERUNG",
   "topic": "nominalstil_genitivpraeposition",
@@ -1094,28 +1072,6 @@
   "source": "de.wikipedia.org",
   "source_title": "Schwäbische Alb",
   "source_url": "https://de.wikipedia.org/w/index.php?oldid=271851210",
-  "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
- },
- {
-  "id": "wp-260717502-235",
-  "pillar": "NOMINALISIERUNG",
-  "topic": "nominalstil_genitivpraeposition",
-  "type": "cloze_mc",
-  "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Bei der Eingemeindung im Jahr 1850 wurde Kaisermühlen ____ seiner Lage ein Teil des neuen 2.",
-  "answer": "aufgrund",
-  "options": [
-   "anlässlich",
-   "seitens",
-   "aufgrund",
-   "trotz"
-  ],
-  "source": "de.wikipedia.org",
-  "source_title": "Kaisermühlen",
-  "source_url": "https://de.wikipedia.org/w/index.php?oldid=260717502",
   "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
@@ -3146,28 +3102,6 @@
   "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
  },
  {
-  "id": "wp-268352272-554",
-  "pillar": "NOMINALISIERUNG",
-  "topic": "nominalstil_genitivpraeposition",
-  "type": "cloze_mc",
-  "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Ein erster großer Erfolg nach Gründung der Unternehmensberatung war für ihn 1968 die Empfehlung, ____ seiner Prognose einer außerordentlichen Zunahme der Charterflüge aus den Firmen Touropa, Scharnow, Hummel und Dr.",
-  "answer": "aufgrund",
-  "options": [
-   "abseits",
-   "trotz",
-   "mittels",
-   "aufgrund"
-  ],
-  "source": "de.wikipedia.org",
-  "source_title": "Roland Berger",
-  "source_url": "https://de.wikipedia.org/w/index.php?oldid=268352272",
-  "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
- },
- {
   "id": "wp-270762428-555",
   "pillar": "NOMINALISIERUNG",
   "topic": "nominalstil_genitivpraeposition",
@@ -4708,28 +4642,6 @@
   "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
  },
  {
-  "id": "wp-263688750-637",
-  "pillar": "NOMINALISIERUNG",
-  "topic": "nominalstil_genitivpraeposition",
-  "type": "cloze_mc",
-  "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "September 1960 verabschiedete die Parlamentarische Versammlung des Europarates die Resolution 189 (1960) ____ des 20.",
-  "answer": "anlässlich",
-  "options": [
-   "anlässlich",
-   "infolge",
-   "seitens",
-   "hinsichtlich"
-  ],
-  "source": "de.wikipedia.org",
-  "source_title": "Litauische Sozialistische Sowjetrepublik",
-  "source_url": "https://de.wikipedia.org/w/index.php?oldid=263688750",
-  "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
- },
- {
   "id": "wp-272386210-638",
   "pillar": "NOMINALISIERUNG",
   "topic": "nominalstil_genitivpraeposition",
@@ -5038,28 +4950,6 @@
   "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
  },
  {
-  "id": "wp-272372135-655",
-  "pillar": "NOMINALISIERUNG",
-  "topic": "nominalstil_genitivpraeposition",
-  "type": "cloze_mc",
-  "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Seine Lehrtätigkeit setzte er zunächst als Volontärassistent des Historischen Seminars bei seinem ehemaligen Lehrer Alexander Cartellieri fort. 1932 bestellte ihn das thüringische Ministerium für Volksbildung ____ des ersten thüringischen Ausgrabungsgesetzes vom 1.",
-  "answer": "aufgrund",
-  "options": [
-   "anlässlich",
-   "aufgrund",
-   "seitens",
-   "abseits"
-  ],
-  "source": "de.wikipedia.org",
-  "source_title": "Gotthard Neumann",
-  "source_url": "https://de.wikipedia.org/w/index.php?oldid=272372135",
-  "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
- },
- {
   "id": "wp-272639313-656",
   "pillar": "NOMINALISIERUNG",
   "topic": "nominalstil_genitivpraeposition",
@@ -5274,28 +5164,6 @@
   "source": "de.wikipedia.org",
   "source_title": "Klausenpass",
   "source_url": "https://de.wikipedia.org/w/index.php?oldid=271620913",
-  "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
- },
- {
-  "id": "wp-269382038-667",
-  "pillar": "NOMINALISIERUNG",
-  "topic": "nominalstil_genitivpraeposition",
-  "type": "cloze_mc",
-  "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Da die CDU ____ der verlorenen Wahl weiterhin die stärkste Fraktion stellt, war grundsätzlich von einer Wahl Busemanns bei der konstituierenden Sitzung des Landtags am 19.",
-  "answer": "trotz",
-  "options": [
-   "zwecks",
-   "trotz",
-   "abseits",
-   "mittels"
-  ],
-  "source": "de.wikipedia.org",
-  "source_title": "Bernd Busemann",
-  "source_url": "https://de.wikipedia.org/w/index.php?oldid=269382038",
   "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
@@ -5698,28 +5566,6 @@
   "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
  },
  {
-  "id": "wp-267805517-687",
-  "pillar": "NOMINALISIERUNG",
-  "topic": "nominalstil_genitivpraeposition",
-  "type": "cloze_mc",
-  "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "April 1998 schloss sich der Bundestag in einer Erklärung ____ des 61.",
-  "answer": "anlässlich",
-  "options": [
-   "abseits",
-   "zwecks",
-   "anlässlich",
-   "mittels"
-  ],
-  "source": "de.wikipedia.org",
-  "source_title": "Gernika",
-  "source_url": "https://de.wikipedia.org/w/index.php?oldid=267805517",
-  "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
- },
- {
   "id": "wp-272562754-688",
   "pillar": "NOMINALISIERUNG",
   "topic": "nominalstil_genitivpraeposition",
@@ -6066,28 +5912,6 @@
   "source": "de.wikipedia.org",
   "source_title": "Demokratische Republik Kongo",
   "source_url": "https://de.wikipedia.org/w/index.php?oldid=272278758",
-  "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
- },
- {
-  "id": "wp-272454929-704",
-  "pillar": "NOMINALISIERUNG",
-  "topic": "nominalstil_genitivpraeposition",
-  "type": "cloze_mc",
-  "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Anschließend wurde die Röhre in Fahrtrichtung Porta Westfalica freigegeben, in Gegenrichtung blieb der Tunnel ____ defekter Sicherheitskameras mehrere Wochen bis zum 26.",
-  "answer": "aufgrund",
-  "options": [
-   "mittels",
-   "aufgrund",
-   "abseits",
-   "anlässlich"
-  ],
-  "source": "de.wikipedia.org",
-  "source_title": "Weserauentunnel",
-  "source_url": "https://de.wikipedia.org/w/index.php?oldid=272454929",
   "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
@@ -7568,28 +7392,6 @@
   "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
  },
  {
-  "id": "wp-271774187-779",
-  "pillar": "NOMINALISIERUNG",
-  "topic": "nominalstil_genitivpraeposition",
-  "type": "cloze_mc",
-  "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Die Uraufführung ____ des ersten Musikfestes des „Kampfbunds für deutsche Kultur“ fand in Bad Pyrmont am 16./17.",
-  "answer": "anlässlich",
-  "options": [
-   "aufgrund",
-   "abseits",
-   "seitens",
-   "anlässlich"
-  ],
-  "source": "de.wikipedia.org",
-  "source_title": "Hugo Distler",
-  "source_url": "https://de.wikipedia.org/w/index.php?oldid=271774187",
-  "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
- },
- {
   "id": "wp-265446283-780",
   "pillar": "NOMINALISIERUNG",
   "topic": "nominalstil_genitivpraeposition",
@@ -7760,28 +7562,6 @@
   "source": "de.wikipedia.org",
   "source_title": "Easy Rider",
   "source_url": "https://de.wikipedia.org/w/index.php?oldid=271141162",
-  "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
- },
- {
-  "id": "wp-259461241-788",
-  "pillar": "NOMINALISIERUNG",
-  "topic": "nominalstil_genitivpraeposition",
-  "type": "cloze_mc",
-  "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Der Ursprung der Plauener Spitze(n) war die Veredlung glatter Baumwollstoffe ____ Plattstich-Stickerei, die Anfang des 19.",
-  "answer": "mittels",
-  "options": [
-   "abseits",
-   "angesichts",
-   "aufgrund",
-   "mittels"
-  ],
-  "source": "de.wikipedia.org",
-  "source_title": "Plauener Spitze",
-  "source_url": "https://de.wikipedia.org/w/index.php?oldid=259461241",
   "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
@@ -8024,28 +7804,6 @@
   "source": "de.wikipedia.org",
   "source_title": "Koalitionsfreiheit",
   "source_url": "https://de.wikipedia.org/w/index.php?oldid=272414878",
-  "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
- },
- {
-  "id": "wp-269268454-800",
-  "pillar": "NOMINALISIERUNG",
-  "topic": "nominalstil_genitivpraeposition",
-  "type": "cloze_mc",
-  "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Die Stereodekodierung wird seit den 1980er Jahren ____ kohärenter Demodulation des Seitensignals und, je nach Kanal, einer Addition bzw.",
-  "answer": "mittels",
-  "options": [
-   "anlässlich",
-   "seitens",
-   "infolge",
-   "mittels"
-  ],
-  "source": "de.wikipedia.org",
-  "source_title": "Pilotton-Multiplexverfahren",
-  "source_url": "https://de.wikipedia.org/w/index.php?oldid=269268454",
   "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",

@@ -56,7 +56,8 @@ class ClozeBatchIntegrityTest {
             "c1_cloze_wikipedia_008_nominalisierung.json",
             "c1_cloze_wikipedia_009_adjektiv_nomen.json"
         ).flatMap { batch(it) }
-        assertEquals(2256, items.size)
+        // Exact six-bank total after the reviewed 46-fragment quarantine.
+        assertEquals(2256 - 46, items.size)
         assertWellFormed(items)
         items.forEach {
             assertEquals("CC BY-SA 4.0", it.getString("licence"))

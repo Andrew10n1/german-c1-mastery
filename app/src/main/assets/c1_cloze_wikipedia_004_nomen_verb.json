@@ -1628,28 +1628,6 @@
   "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
  },
  {
-  "id": "wp-270851703-874",
-  "pillar": "NOMEN_VERB",
-  "topic": "funktionsverbgefuege",
-  "type": "cloze_mc",
-  "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Hersteller und Vertreiber müssen daher ihren Kunden diese Informationen (auf Anfrage) zur Verfügung ____ und seit 5.",
-  "answer": "stellen",
-  "options": [
-   "setzen",
-   "treffen",
-   "stellen",
-   "halten"
-  ],
-  "source": "de.wikipedia.org",
-  "source_title": "Lithiumbatterie",
-  "source_url": "https://de.wikipedia.org/w/index.php?oldid=270851703",
-  "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
- },
- {
   "id": "wp-269700419-875",
   "pillar": "NOMEN_VERB",
   "topic": "funktionsverbgefuege",
@@ -2436,28 +2414,6 @@
   "source": "de.wikipedia.org",
   "source_title": "Rembourskredit",
   "source_url": "https://de.wikipedia.org/w/index.php?oldid=236720609",
-  "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
- },
- {
-  "id": "wp-272495212-911",
-  "pillar": "NOMEN_VERB",
-  "topic": "funktionsverbgefuege",
-  "type": "cloze_mc",
-  "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Gleichzeitig war man bereit, auf die bisherigen Vielfalten Rücksicht zu ____, was in der Folgeverordnung vom 13.",
-  "answer": "nehmen",
-  "options": [
-   "erteilen",
-   "gehen",
-   "nehmen",
-   "leisten"
-  ],
-  "source": "de.wikipedia.org",
-  "source_title": "Rangkrone",
-  "source_url": "https://de.wikipedia.org/w/index.php?oldid=272495212",
   "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
@@ -4900,28 +4856,6 @@
   "source": "de.wikipedia.org",
   "source_title": "AlltheWeb",
   "source_url": "https://de.wikipedia.org/w/index.php?oldid=257274082",
-  "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
- },
- {
-  "id": "wp-271693556-1023",
-  "pillar": "NOMEN_VERB",
-  "topic": "funktionsverbgefuege",
-  "type": "cloze_mc",
-  "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Im Anschluss an diese Bischofsweihen weigerte sich die KPV, von dieser Praxis der nicht päpstlich autorisierten Weihen Abstand zu ____, und führte am 14.",
-  "answer": "nehmen",
-  "options": [
-   "legen",
-   "bringen",
-   "stellen",
-   "nehmen"
-  ],
-  "source": "de.wikipedia.org",
-  "source_title": "Chinesische Katholisch-Patriotische Vereinigung",
-  "source_url": "https://de.wikipedia.org/w/index.php?oldid=271693556",
   "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",

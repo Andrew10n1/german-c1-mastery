@@ -22,28 +22,6 @@
   "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
  },
  {
-  "id": "wp-242727567-2",
-  "pillar": "ADJEKTIV_NOMEN",
-  "topic": "partizipialattribut",
-  "type": "cloze_mc",
-  "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Nachdem die ____ Orte der Region durch das Erdbeben von Lissabon 1755 und den Napoleonischen Invasionen Anfang des 19.",
-  "answer": "umliegenden",
-  "options": [
-   "anfallenden",
-   "kämpfenden",
-   "leerstehenden",
-   "umliegenden"
-  ],
-  "source": "de.wikipedia.org",
-  "source_title": "Ourém (Portugal)",
-  "source_url": "https://de.wikipedia.org/w/index.php?oldid=242727567",
-  "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
- },
- {
   "id": "wp-271391291-3",
   "pillar": "ADJEKTIV_NOMEN",
   "topic": "partizipialattribut",
@@ -610,28 +588,6 @@
   "source": "de.wikipedia.org",
   "source_title": "Tanz",
   "source_url": "https://de.wikipedia.org/w/index.php?oldid=272544439",
-  "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
- },
- {
-  "id": "wp-272404380-39",
-  "pillar": "ADJEKTIV_NOMEN",
-  "topic": "partizipialattribut",
-  "type": "cloze_mc",
-  "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Hans Mayer gehört nach Walter Benjamin, der ebenfalls mit ihm am Collège de Sociologie war, und neben Reinhard Baumgart zu den ____ Literaturkritikern des 20.",
-  "answer": "bedeutenden",
-  "options": [
-   "weiterführenden",
-   "führenden",
-   "bedeutenden",
-   "zusammenhängenden"
-  ],
-  "source": "de.wikipedia.org",
-  "source_title": "Hans Mayer (Literaturwissenschaftler)",
-  "source_url": "https://de.wikipedia.org/w/index.php?oldid=272404380",
   "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
@@ -1474,28 +1430,6 @@
   "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
  },
  {
-  "id": "wp-271758101-82",
-  "pillar": "ADJEKTIV_NOMEN",
-  "topic": "partizipialattribut",
-  "type": "cloze_mc",
-  "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "An deren Ende verlieh der Bürgermeister in Gegenwart des ____ Kommandeurs der 81.",
-  "answer": "stellvertretenden",
-  "options": [
-   "amtierenden",
-   "leerstehenden",
-   "herrschenden",
-   "stellvertretenden"
-  ],
-  "source": "de.wikipedia.org",
-  "source_title": "Emil Ferdinand Fehling",
-  "source_url": "https://de.wikipedia.org/w/index.php?oldid=271758101",
-  "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
- },
- {
   "id": "wp-266466581-83",
   "pillar": "ADJEKTIV_NOMEN",
   "topic": "partizipialattribut",
@@ -1996,28 +1930,6 @@
   "source": "de.wikipedia.org",
   "source_title": "Albrecht Graf von Bernstorff",
   "source_url": "https://de.wikipedia.org/w/index.php?oldid=270390575",
-  "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
- },
- {
-  "id": "wp-272288831-115",
-  "pillar": "ADJEKTIV_NOMEN",
-  "topic": "partizipialattribut",
-  "type": "cloze_mc",
-  "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Zu ehrenamtlichen stellvertretenden Bürgermeistern wählte der Gemeinderat in der ____ Sitzung am 3.",
-  "answer": "konstituierenden",
-  "options": [
-   "geschäftsführenden",
-   "auftretenden",
-   "konstituierenden",
-   "wiederkehrenden"
-  ],
-  "source": "de.wikipedia.org",
-  "source_title": "Wiefelstede",
-  "source_url": "https://de.wikipedia.org/w/index.php?oldid=272288831",
   "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
@@ -3674,28 +3586,6 @@
   "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
  },
  {
-  "id": "wp-263640234-215",
-  "pillar": "ADJEKTIV_NOMEN",
-  "topic": "partizipialattribut",
-  "type": "cloze_mc",
-  "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Für Anhänger der ____ Autonomiehypothese – wie die Prager Schule – oder der vermittelnden Interdependenz- bzw.",
-  "answer": "konkurrierenden",
-  "options": [
-   "grenzüberschreitenden",
-   "konkurrierenden",
-   "begleitenden",
-   "fallenden"
-  ],
-  "source": "de.wikipedia.org",
-  "source_title": "Graphem",
-  "source_url": "https://de.wikipedia.org/w/index.php?oldid=263640234",
-  "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
- },
- {
   "id": "wp-272153496-217",
   "pillar": "ADJEKTIV_NOMEN",
   "topic": "partizipialattribut",
@@ -3822,28 +3712,6 @@
   "source": "de.wikipedia.org",
   "source_title": "Horus",
   "source_url": "https://de.wikipedia.org/w/index.php?oldid=272550423",
-  "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
- },
- {
-  "id": "wp-272065318-223",
-  "pillar": "ADJEKTIV_NOMEN",
-  "topic": "partizipialattribut",
-  "type": "cloze_mc",
-  "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Mit der ____ Bedeutung der Naturwissenschaften wurden in der zweiten Hälfte des 19.",
-  "answer": "wachsenden",
-  "options": [
-   "glühenden",
-   "rotierenden",
-   "angreifenden",
-   "wachsenden"
-  ],
-  "source": "de.wikipedia.org",
-  "source_title": "Universität Basel",
-  "source_url": "https://de.wikipedia.org/w/index.php?oldid=272065318",
   "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
@@ -4812,28 +4680,6 @@
   "source": "de.wikipedia.org",
   "source_title": "James Brooke",
   "source_url": "https://de.wikipedia.org/w/index.php?oldid=267223941",
-  "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
- },
- {
-  "id": "wp-266527794-286",
-  "pillar": "ADJEKTIV_NOMEN",
-  "topic": "partizipialattribut",
-  "type": "cloze_mc",
-  "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Jahrhundert wird der Begriff ebenso synonym verwendet für die ____ Literatur bzw.",
-  "answer": "erzählende",
-  "options": [
-   "prägende",
-   "erzählende",
-   "angrenzende",
-   "darauffolgende"
-  ],
-  "source": "de.wikipedia.org",
-  "source_title": "Prosa",
-  "source_url": "https://de.wikipedia.org/w/index.php?oldid=266527794",
   "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
@@ -5846,28 +5692,6 @@
   "source": "de.wikipedia.org",
   "source_title": "Bruno von Würzburg",
   "source_url": "https://de.wikipedia.org/w/index.php?oldid=272017228",
-  "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
- },
- {
-  "id": "wp-271208071-344",
-  "pillar": "ADJEKTIV_NOMEN",
-  "topic": "partizipialattribut",
-  "type": "cloze_mc",
-  "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Neben der ____ Wirkung auf H1-Rezeptoren besitzen einige Vertreter auch eine antagonistische Wirkung an Muskarin-Rezeptoren (z. B.",
-  "answer": "hemmenden",
-  "options": [
-   "überragenden",
-   "hemmenden",
-   "blühenden",
-   "vorrückenden"
-  ],
-  "source": "de.wikipedia.org",
-  "source_title": "Antihistaminikum",
-  "source_url": "https://de.wikipedia.org/w/index.php?oldid=271208071",
   "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
@@ -7370,28 +7194,6 @@
   "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
  },
  {
-  "id": "wp-267801761-434",
-  "pillar": "ADJEKTIV_NOMEN",
-  "topic": "partizipialattribut",
-  "type": "cloze_mc",
-  "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "Der PRI war die ____ Partei Mexikos in der Mitte und der zweiten Hälfte des 20.",
-  "answer": "dominierende",
-  "options": [
-   "titelgebende",
-   "geltende",
-   "führende",
-   "dominierende"
-  ],
-  "source": "de.wikipedia.org",
-  "source_title": "Partido Revolucionario Institucional",
-  "source_url": "https://de.wikipedia.org/w/index.php?oldid=267801761",
-  "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
- },
- {
   "id": "wp-269850405-435",
   "pillar": "ADJEKTIV_NOMEN",
   "topic": "partizipialattribut",
@@ -8442,28 +8244,6 @@
   "source": "de.wikipedia.org",
   "source_title": "Erstes Laterankonzil",
   "source_url": "https://de.wikipedia.org/w/index.php?oldid=271839709",
-  "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "processing": "deterministic regex cloze from original sentence, wikitext stripped, distractors by rule, no text written"
- },
- {
-  "id": "wp-270283925-509",
-  "pillar": "ADJEKTIV_NOMEN",
-  "topic": "partizipialattribut",
-  "type": "cloze_mc",
-  "prompt": "Welches Wort stand im Originalsatz?",
-  "sentence_gap": "In den ____ Jahrhunderten wuchs die Stadt weiter, sodass sie bereits im 14.",
-  "answer": "folgenden",
-  "options": [
-   "kämpfenden",
-   "existierenden",
-   "herausragenden",
-   "folgenden"
-  ],
-  "source": "de.wikipedia.org",
-  "source_title": "Einwohnerentwicklung von Erfurt",
-  "source_url": "https://de.wikipedia.org/w/index.php?oldid=270283925",
   "author": "Wikipedia-Autoren (Versionsgeschichte unter source_url)",
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
