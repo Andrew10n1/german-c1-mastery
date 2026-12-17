@@ -442,6 +442,16 @@ private fun PlacementLoadingScreen() {
 }
 
 @Composable
+private fun PlacementResumeMessage(title: String, message: String, onLeave: () -> Unit) {
+    BackHandler(onBack = onLeave)
+    Column(Modifier.fillMaxSize().statusBarsPadding().padding(22.dp)) {
+        Text(title, style = daylightSerif(30.sp), color = Color.White, modifier = Modifier.testTag("placement_legacy_receipt"))
+        Text(message, style = LabelBody, color = Color.White.copy(alpha = 0.8f))
+        DsButton("Weiter", onLeave, tone = DsButtonTone.Text, tag = "placement_later")
+    }
+}
+
+@Composable
 private fun PlacementUnmeasuredBankScreen(onLater: () -> Unit) {
     BackHandler(onBack = onLater)
     Column(Modifier.fillMaxSize().statusBarsPadding().padding(22.dp)) {
@@ -693,14 +703,41 @@ private fun PlacementAdaptiveFlow(
         )
         return
     }
-    if (draft != state) {
-        // An old saved feedback index may point to a different answer after filtering.
-        // Normalize only this screen's in-memory draft, leaving existing history intact.
-        LaunchedEffect(saved, state) {
-            viewIndex = -1
-            saved = state.encode()
+    if (draft != null && draft != state) {
+        // Look up the old answer digest before dropping now-retired items from a completed draft.
+        val prior by produceState<Result<Boolean>?>(null, draft, checkIn) {
+            value = null
+            value = try {
+                Result.success(viewModel.wasLegacyPlacementCompleted(draft, checkIn))
+            } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                throw cancelled
+            } catch (failure: Exception) {
+                Result.failure(failure)
+            }
         }
-        PlacementLoadingScreen()
+        val found = prior
+        when {
+            found == null -> PlacementLoadingScreen()
+            found.isFailure -> PlacementResumeMessage(
+                "Gespeicherter Stand nicht verfügbar",
+                "Die alte Einstufung konnte nicht geprüft werden. Deine Antworten wurden nicht verändert.", onLater
+            )
+            found.getOrThrow() -> PlacementResumeMessage(
+                "Bereits abgeschlossen",
+                "Diese Einstufung wurde bereits ausgewertet. Sie wird nicht erneut bewertet."
+            ) {
+                viewModel.savePlacementDraft(null, checkIn)
+                onLater()
+            }
+            else -> {
+                // The old feedback index may point to the wrong item after filtering.
+                LaunchedEffect(saved, state) {
+                    viewIndex = -1
+                    saved = state.encode()
+                }
+                PlacementLoadingScreen()
+            }
+        }
         return
     }
     val answered = state.responses

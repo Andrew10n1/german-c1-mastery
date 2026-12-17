@@ -682,18 +682,33 @@ class DiagnosticController(
         }
     }
 
+    private fun placementCompletionId(state: PlacementCat.State, checkIn: Boolean): String {
+        val hash = java.security.MessageDigest.getInstance("SHA-256")
+            .digest(state.encode().toByteArray(Charsets.UTF_8)).joinToString("") { "%02x".format(it.toInt() and 0xff) }
+        return "placement:${if (checkIn) "check-in" else "initial"}:$hash"
+    }
+
+    /** A prior pre-clamp receipt proves this saved run already completed. It never supplies a new score. */
+    suspend fun priorPlacementCompletion(oldAssessedState: PlacementCat.State, checkIn: Boolean): ControllerDecisionRecordEntity? =
+        dao.getControllerDecisionById(placementCompletionId(oldAssessedState, checkIn))?.takeIf {
+            it.decisionType == "PLACEMENT_COMPLETION" && it.controllerVersion == "placement-completion-v1" &&
+                it.selectedAction == (if (checkIn) "check-in" else "placement")
+        }
+
     /** Visible completion path: Room mastery + receipt are atomic; each history file uses that receipt as its dedupe key. */
     suspend fun completePlacementMeasurement(
         state: PlacementCat.State,
         result: PlacementEngine.PlacementResult,
         checkIn: Boolean,
         historyDir: java.io.File,
-        nowMs: Long = System.currentTimeMillis()
+        nowMs: Long = System.currentTimeMillis(),
+        oldAssessedState: PlacementCat.State? = null
     ): String? {
+        oldAssessedState?.let { priorPlacementCompletion(it, checkIn) }?.let { receipt ->
+            return receipt.rationale.takeIf { checkIn }
+        }
         if (!result.hasMeasuredEvidence) return if (checkIn) CheckIn.blendSentence(emptyList()) else null
-        val stateHash = java.security.MessageDigest.getInstance("SHA-256")
-            .digest(state.encode().toByteArray(Charsets.UTF_8)).joinToString("") { "%02x".format(it.toInt() and 0xff) }
-        val completionId = "placement:${if (checkIn) "check-in" else "initial"}:$stateHash"
+        val completionId = placementCompletionId(state, checkIn)
         val known = dao.getControllerDecisionById(completionId)
         val receipt = known ?: run {
             val existing = dao.getAllPillarMasteryOnce().associateBy { it.pillarId }

@@ -261,5 +261,57 @@ class PlacementApplicationTest {
         }
     }
 
+    @Test
+    fun `upgrade after v1 mixed receipt cannot reblend or record a v3 measurement`() = runTest {
+        controller.ensureInitialized()
+        val dao = db.diagnosticDao()
+        val legit = PlacementEngine.PlacementItem("valid", C1Pillar.KONJUNKTIV, 2,
+            "Fixture", listOf("a", "b"), 0, "Fixture")
+        val retired = legit.copy(id = "old-cloze", excludeFromAssessment = true)
+        val speaking = legit.copy(id = "demo", skill = PlacementEngine.PlacementSkill.SPRECHEN)
+        val bank = listOf(legit, retired, speaking)
+        val legacyDraft = PlacementCat.State(711L, listOf(PlacementCat.Response(legit.id, 0),
+            PlacementCat.Response(speaking.id, 0), PlacementCat.Response(retired.id, 0)))
+        val historicState = legacyDraft.copy(responses = legacyDraft.responses.filterNot { it.itemId == speaking.id })
+        val historicalHash = java.security.MessageDigest.getInstance("SHA-256")
+            .digest(historicState.encode().toByteArray(Charsets.UTF_8)).joinToString("") { "%02x".format(it.toInt() and 0xff) }
+        val oldReceipt = com.example.data.local.ControllerDecisionRecordEntity(
+            "placement:check-in:$historicalHash", "PLACEMENT_COMPLETION", "check-in", "Already completed",
+            "[]", "placement-completion-v1", 12L
+        )
+        val earlier = dao.getAllPillarMasteryOnce().single { it.pillarId == legit.pillar.id }
+        val blendedBeforeCrash = earlier.copy(masteryScore = 54f, lastPracticedAt = 17L)
+        dao.commitPlacementCompletion(oldReceipt, listOf(blendedBeforeCrash), false)
+        val dir = java.nio.file.Files.createTempDirectory("placement-upgrade-cut").toFile()
+        try {
+            val levels = com.example.domain.engine.LevelHistoryStore(dir)
+            val skills = com.example.domain.engine.CheckInSkillStore(dir)
+            levels.append(12L, 0.1, 0.4, "B2", true, oldReceipt.decisionId, "controlled-tasks-v2:GRAMMATIK=2")
+            val loaded = requireNotNull(PlacementCat.State.decode(legacyDraft.encode()))
+            val oldInput = PlacementCat.preClampReceiptState(bank, loaded)
+            val clean = PlacementCat.assessedState(bank, loaded)
+            assertEquals(historicState, oldInput)
+            assertEquals(listOf(legit.id), clean.responses.map { it.itemId })
+            assertTrue(oldInput.encode() != clean.encode())
+            val reopened = DiagnosticController(dao, C1CurriculumRepository(context()), geminiService = GeminiC1Service())
+            assertEquals(oldReceipt, reopened.priorPlacementCompletion(oldInput, true))
+            assertEquals(null, reopened.priorPlacementCompletion(oldInput, false))
+            val before = dao.getAllPillarMasteryOnce()
+            val config = dao.getControllerConfigOnce()
+            val result = PlacementCat.result(PlacementCat.assessedBank(bank), clean)
+            assertTrue(result.hasMeasuredEvidence)
+            assertEquals("Already completed", reopened.completePlacementMeasurement(clean, result, true, dir, 42L,
+                oldAssessedState = oldInput))
+            assertEquals(before, dao.getAllPillarMasteryOnce())
+            assertEquals(config, dao.getControllerConfigOnce())
+            assertEquals(listOf(oldReceipt), dao.getControllerDecisionRecords())
+            assertEquals(listOf(12L), levels.load().map { it.timeMs })
+            assertEquals(listOf("controlled-tasks-v2:GRAMMATIK=2"), levels.load().map { it.coverageKey })
+            assertTrue(skills.load().isEmpty())
+        } finally {
+            dir.deleteRecursively()
+        }
+    }
+
     private fun context(): Context = ApplicationProvider.getApplicationContext()
 }

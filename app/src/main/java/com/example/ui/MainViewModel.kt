@@ -405,7 +405,9 @@ class MainViewModel internal constructor(
             val rawBank = _placementItems.value
             val assessed = PlacementCat.assessedState(rawBank, state)
             val result = PlacementCat.result(PlacementCat.assessedBank(rawBank), assessed, config)
-            val blendNote = diagnosticController.completePlacementMeasurement(assessed, result, checkIn, progressDir())
+            val v1Identity = PlacementCat.preClampReceiptState(rawBank, state).takeUnless { it == assessed }
+            val blendNote = diagnosticController.completePlacementMeasurement(assessed, result, checkIn, progressDir(),
+                oldAssessedState = v1Identity)
             if (checkIn) _checkInBlendNote.value = blendNote
             _placementResult.value = result
             if (!checkIn) _placementPending.value = diagnosticController.isPlacementPending()
@@ -419,6 +421,9 @@ class MainViewModel internal constructor(
             persistPlacementDraft(checkIn)
         }
     }
+
+    internal suspend fun wasLegacyPlacementCompleted(draft: PlacementCat.State, checkIn: Boolean): Boolean =
+        diagnosticController.priorPlacementCompletion(PlacementCat.preClampReceiptState(_placementItems.value, draft), checkIn) != null
 
     private fun progressDir() = com.example.domain.engine.ListeningTime.progressDir(getApplication<Application>().filesDir)
 

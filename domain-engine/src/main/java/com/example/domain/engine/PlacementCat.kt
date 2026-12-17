@@ -99,6 +99,12 @@ object PlacementCat {
     fun assessedBank(bank: List<PlacementEngine.PlacementItem>): List<PlacementEngine.PlacementItem> =
         bank.filterNot(::isUnmeasured)
 
+    /** The exact pre-clamp v1 response sequence for looking up a completion receipt, never for scoring. */
+    fun preClampReceiptState(bank: List<PlacementEngine.PlacementItem>, draft: State): State {
+        val speechIds = bank.filter { it.skill == PlacementEngine.PlacementSkill.SPRECHEN }.map { it.id }.toSet()
+        return draft.copy(responses = draft.responses.filterNot { it.itemId in speechIds })
+    }
+
     /** Drop only recognized unmeasured responses from legacy drafts; preserve all other responses. */
     fun assessedState(bank: List<PlacementEngine.PlacementItem>, state: State): State {
         val unmeasuredIds = bank.filter(::isUnmeasured).map { it.id }.toSet()
