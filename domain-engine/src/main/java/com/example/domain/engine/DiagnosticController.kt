@@ -706,14 +706,17 @@ class DiagnosticController(
                 decisionId = completionId, decisionType = "PLACEMENT_COMPLETION",
                 selectedAction = if (checkIn) "check-in" else "placement",
                 rationale = if (checkIn) CheckIn.blendSentence(blended) else "Answered placement areas only.",
-                evidenceObservationIdsJson = "[]", controllerVersion = "placement-completion-v1", createdAt = nowMs
+                evidenceObservationIdsJson = "[]", controllerVersion = CheckInProgress.COMPLETION_VERSION, createdAt = nowMs
             )
             dao.commitPlacementCompletion(proposed, updates, !checkIn && result.calibrated).also {
                 if (it == proposed && updates.isNotEmpty()) recalibrateIrt()
             }
         }
-        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-            CheckInProgress.recordMeasurement(historyDir, result, receipt.createdAt, receipt.decisionId)
+        // An already-completed legacy receipt cannot backfill today's differently scoped estimate.
+        if (receipt.controllerVersion == CheckInProgress.COMPLETION_VERSION) {
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                CheckInProgress.recordMeasurement(historyDir, result, receipt.createdAt, receipt.decisionId)
+            }
         }
         return receipt.rationale.takeIf { checkIn }
     }

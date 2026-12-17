@@ -105,7 +105,10 @@ object PlacementBankLoader {
                     sourceUrl = p.optString("sourceUrl").takeIf { it.isNotBlank() },
                     betaOverride = if (p.has("b")) p.getDouble("b").toFloat() else null,
                     discriminationOverride = if (p.has("a")) p.getDouble("a").toFloat() else null,
-                    guessingOverride = if (p.has("c")) p.getDouble("c").toFloat() else null
+                    guessingOverride = if (p.has("c")) p.getDouble("c").toFloat() else null,
+                    // Source-word recall does not measure grammar. The one ambiguous authored row
+                    // is also excluded; retain both categories by ID only to reconcile old drafts.
+                    excludeFromAssessment = p.optString("origin") == "cloze" || id == "plc-gen-d09"
                 )
             }.onFailure {
                 Log.w(TAG, "Skipping placement item ${p.optString("id", "?")}: ${it.message}")

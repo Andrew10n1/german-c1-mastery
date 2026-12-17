@@ -66,6 +66,34 @@ class CheckInProgressTest {
     }
 
     @Test
+    fun bankRevisionPreservesOldPointsWithoutCrossRevisionGain() {
+        val dir = Files.createTempDirectory("placement-revisions").toFile()
+        try {
+            val store = com.example.domain.engine.LevelHistoryStore(dir)
+            val skillStore = CheckInSkillStore(dir)
+            val old = "controlled-tasks-v2"
+            val current = CheckInProgress.ASSESSED_REVISION
+            val coverage = "GRAMMATIK=2"
+            fun est(theta: Double) = PlacementCat.SkillEstimate(PlacementSkill.GRAMMATIK, theta, 0.1, 2, 2,
+                PlacementCat.Band.forTheta(theta))
+            store.append(1L, -1.2, 0.1, "B1", true, coverageKey = "$old:$coverage")
+            skillStore.append(1L, listOf(est(-1.2)), revision = old)
+            store.append(2L, 0.2, 0.1, "B2", true, coverageKey = "$current:$coverage")
+            skillStore.append(2L, listOf(est(0.2)), revision = current)
+            assertEquals(listOf("$old:$coverage", "$current:$coverage"), store.load().map { it.coverageKey })
+            assertNull(CheckInProgress.overall(store.load()))
+            assertTrue(CheckInProgress.skills(skillStore.load()).isEmpty())
+            assertTrue(CheckInProgress.rangeLines(store.load(), skillStore.load()).none { "vorher" in it })
+            store.append(3L, 1.2, 0.1, "C1", true, coverageKey = "$current:$coverage")
+            skillStore.append(3L, listOf(est(1.2)), revision = current)
+            assertEquals(Change.UP, CheckInProgress.overall(store.load())?.change)
+            assertEquals(Change.UP, CheckInProgress.skills(skillStore.load()).single().change)
+        } finally {
+            dir.deleteRecursively()
+        }
+    }
+
+    @Test
     fun noteSaysSpeakingIsNotMeasured() {
         assertTrue(CheckInProgress.NOT_MEASURED_NOTE.contains("Sprechen"))
     }

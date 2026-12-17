@@ -383,6 +383,8 @@ class MainViewModel internal constructor(
     val placementPending: StateFlow<Boolean?> = _placementPending.asStateFlow()
     private val _placementItems = MutableStateFlow<List<PlacementEngine.PlacementItem>>(emptyList())
     val placementItems: StateFlow<List<PlacementEngine.PlacementItem>> = _placementItems.asStateFlow()
+    private val _placementBankLoaded = MutableStateFlow(false)
+    val placementBankLoaded: StateFlow<Boolean> = _placementBankLoaded.asStateFlow()
     private val _placementResult = MutableStateFlow<PlacementEngine.PlacementResult?>(null)
     val placementResult: StateFlow<PlacementEngine.PlacementResult?> = _placementResult.asStateFlow()
 
@@ -529,6 +531,7 @@ class MainViewModel internal constructor(
             _placementItems.value = runCatching {
                 com.example.data.curriculum.PlacementBankLoader.load(getApplication())
             }.getOrDefault(emptyList())
+            _placementBankLoaded.value = true
         }
         launchGuarded {
             diagnosticController.observeEvpmPredictions().collect { evpmPredictionState.value = it }

@@ -92,14 +92,17 @@ object PlacementCat {
         val skillSlotEvery: Int = 3
     )
 
-    /** Transcript confirmations are demonstrations. Selecting only recognized positives would bias CAT. */
-    fun assessedBank(bank: List<PlacementEngine.PlacementItem>): List<PlacementEngine.PlacementItem> =
-        bank.filterNot { it.skill == PlacementEngine.PlacementSkill.SPRECHEN }
+    private fun isUnmeasured(item: PlacementEngine.PlacementItem): Boolean =
+        item.excludeFromAssessment || item.skill == PlacementEngine.PlacementSkill.SPRECHEN
 
-    /** Treat legacy voiced answers in an unfinished draft as unmeasured, without changing other responses. */
+    /** Source-word cloze and transcript confirmations do not enter the product CAT. */
+    fun assessedBank(bank: List<PlacementEngine.PlacementItem>): List<PlacementEngine.PlacementItem> =
+        bank.filterNot(::isUnmeasured)
+
+    /** Drop only recognized unmeasured responses from legacy drafts; preserve all other responses. */
     fun assessedState(bank: List<PlacementEngine.PlacementItem>, state: State): State {
-        val demoIds = bank.filter { it.skill == PlacementEngine.PlacementSkill.SPRECHEN }.map { it.id }.toSet()
-        return state.copy(responses = state.responses.filterNot { it.itemId in demoIds })
+        val unmeasuredIds = bank.filter(::isUnmeasured).map { it.id }.toSet()
+        return state.copy(responses = state.responses.filterNot { it.itemId in unmeasuredIds })
     }
 
     /** One answer: which option (index into the bank item's [PlacementEngine.PlacementItem.options]) was chosen. */
@@ -251,7 +254,7 @@ object PlacementCat {
     private class Scored(val item: PlacementEngine.PlacementItem, val params: Params, val correct: Boolean)
 
     private fun scoredResponses(bank: List<PlacementEngine.PlacementItem>, state: State): List<Scored> {
-        val byId = bank.associateBy { it.id }
+        val byId = bank.filterNot { it.excludeFromAssessment }.associateBy { it.id }
         val seen = HashSet<String>()
         return state.responses.mapNotNull { r ->
             val item = byId[r.itemId] ?: return@mapNotNull null
@@ -273,7 +276,8 @@ object PlacementCat {
         val own = grammar.filter { it.item.pillar == pillar }
         val priorSd = sqrt(config.pillarTau * config.pillarTau + others.sd * others.sd)
         val post = posterior(own.map { it.params to it.correct }, others.mean, priorSd)
-        val maxB = bank.filter { it.skill == PlacementEngine.PlacementSkill.GRAMMATIK && it.pillar == pillar }.maxOfOrNull { params(it).b }
+        val maxB = bank.filter { !it.excludeFromAssessment && it.skill == PlacementEngine.PlacementSkill.GRAMMATIK && it.pillar == pillar }
+            .maxOfOrNull { params(it).b }
         PillarEstimate(
             pillar = pillar,
             theta = post.mean,
@@ -347,7 +351,7 @@ object PlacementCat {
     private fun openItems(bank: List<PlacementEngine.PlacementItem>, scored: List<Scored>): List<PlacementEngine.PlacementItem> {
         val answeredIds = scored.map { it.item.id }.toSet()
         val usedTestlets = scored.map { testletOf(it.item) }.toSet()
-        return bank.filter { it.id !in answeredIds && testletOf(it) !in usedTestlets }
+        return bank.filter { !it.excludeFromAssessment && it.id !in answeredIds && testletOf(it) !in usedTestlets }
     }
 
     /**
@@ -384,7 +388,7 @@ object PlacementCat {
         if (openItems(bank, scored).isEmpty()) return StopReason.BANK_EXHAUSTED
         if (n >= config.minItems) {
             val covered = C1Pillar.entries.all { pillar ->
-                val inBank = bank.count { it.skill == PlacementEngine.PlacementSkill.GRAMMATIK && it.pillar == pillar }
+                val inBank = bank.count { !it.excludeFromAssessment && it.skill == PlacementEngine.PlacementSkill.GRAMMATIK && it.pillar == pillar }
                 scored.count { it.item.skill == PlacementEngine.PlacementSkill.GRAMMATIK && it.item.pillar == pillar } >= min(config.minPerPillar, inBank)
             } && skillDeficits(bank, scored, config).isEmpty()
             if (covered && overallPosterior(scored, config).sd <= config.seTarget) return StopReason.PRECISION
@@ -457,7 +461,7 @@ object PlacementCat {
     ): PlacementEngine.PlacementResult {
         val est = estimate(bank, state, config)
         val answeredIds = state.responses.map { it.itemId }.toSet()
-        val answeredItems = bank.filter { it.id in answeredIds }
+        val answeredItems = bank.filter { !it.excludeFromAssessment && it.id in answeredIds }
         val placed = est.pillars.map { pe ->
             val mastery = PsychometricMathEngine.thetaToMastery(pe.theta.toFloat()).coerceIn(25f, 95f)
             val sigma = (pe.se * 22.0).toFloat().coerceIn(5f, 20f)

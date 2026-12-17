@@ -201,9 +201,16 @@ class PlacementApplicationTest {
             val skills = com.example.domain.engine.CheckInSkillStore(dir)
             levels.append(10L, 0.0, 0.7, "B2.2", true)
             val start = PlacementCat.State(seed = 75L)
-            val noSignal = PlacementCat.result(emptyList(), start)
+            val retired = PlacementEngine.PlacementItem(
+                "retired-original-word", C1Pillar.ADJEKTIV_NOMEN, 4, "Fixture", listOf("a", "b"), 0, "Fixture",
+                excludeFromAssessment = true
+            )
+            val legacy = start.with(PlacementCat.Response(retired.id, 0))
+            val retiredOnly = PlacementCat.assessedState(listOf(retired), legacy)
+            assertEquals(start, retiredOnly)
+            val noSignal = PlacementCat.result(PlacementCat.assessedBank(listOf(retired)), retiredOnly)
             val before = dao.getAllPillarMasteryOnce()
-            val noSignalNote = controller.completePlacementMeasurement(start, noSignal, true, dir, 20L)
+            val noSignalNote = controller.completePlacementMeasurement(retiredOnly, noSignal, true, dir, 20L)
             assertTrue(requireNotNull(noSignalNote).contains("Keine Grammatikbereiche"))
             assertEquals(before, dao.getAllPillarMasteryOnce())
             assertEquals(config, dao.getControllerConfigOnce())
@@ -238,7 +245,10 @@ class PlacementApplicationTest {
             assertEquals(kept, afterCheckIn.getValue(kept.pillarId))
             assertEquals(measured.lastPracticedAt, afterCheckIn.getValue(measured.pillarId).lastPracticedAt)
 
-            val restored = requireNotNull(PlacementCat.State.decode(checkState.encode()))
+            val legacyMixed = checkState.copy(responses = listOf(PlacementCat.Response(retired.id, 0)) + checkState.responses)
+            val restored = PlacementCat.assessedState(truncatedBank + retired,
+                requireNotNull(PlacementCat.State.decode(legacyMixed.encode())))
+            assertEquals(checkState, restored)
             val reopened = DiagnosticController(dao, C1CurriculumRepository(context()), geminiService = GeminiC1Service())
             val repeated = reopened.completePlacementMeasurement(restored, PlacementCat.result(truncatedBank, restored), true, dir, 90L)
             assertEquals(note, repeated)

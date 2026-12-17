@@ -103,7 +103,9 @@ object PlacementEngine {
          * Items sharing a testlet (several gaps of one reading text) are not independent. The CAT asks at most one item per
          * testlet so local dependence cannot overstate precision. Null = its own testlet.
          */
-        val testletId: String? = null
+        val testletId: String? = null,
+        /** Kept as a lookup for old drafts, but not askable or usable as placement evidence. */
+        val excludeFromAssessment: Boolean = false
     ) {
         val isDictation: Boolean get() = audioAsset != null
 

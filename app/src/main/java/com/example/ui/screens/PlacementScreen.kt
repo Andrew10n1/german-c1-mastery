@@ -441,6 +441,17 @@ private fun PlacementLoadingScreen() {
     }
 }
 
+@Composable
+private fun PlacementUnmeasuredBankScreen(onLater: () -> Unit) {
+    BackHandler(onBack = onLater)
+    Column(Modifier.fillMaxSize().statusBarsPadding().padding(22.dp)) {
+        Text("Keine bewertbaren Aufgaben verfügbar", style = daylightSerif(30.sp), color = Color.White,
+            modifier = Modifier.testTag("placement_unmeasured_bank"))
+        Text("Es wurde nichts gemessen.", style = LabelBody, color = Color.White.copy(alpha = 0.8f))
+        DsButton("Später", onLater, tone = DsButtonTone.Text, tag = "placement_later")
+    }
+}
+
 /** Shown for the moment between the last answer and the result; "Später" stays available in case scoring fails. */
 @Composable
 private fun PlacementFinishingScreen(onLater: () -> Unit) {
@@ -662,8 +673,13 @@ private fun PlacementAdaptiveFlow(
     var saved by rememberSaveable { mutableStateOf(viewModel.placementDraft(checkIn) ?: PlacementCat.State(System.nanoTime()).encode()) }
     var viewIndex by rememberSaveable { mutableStateOf(-1) }
     val askable = remember(items) { PlacementCat.assessedBank(items) }
+    if (askable.isEmpty()) {
+        PlacementUnmeasuredBankScreen(onLater)
+        return
+    }
     val itemById = remember(askable) { askable.associateBy { it.id } }
-    val state = remember(saved, items) { PlacementCat.State.decode(saved)?.let { PlacementCat.assessedState(items, it) } }
+    val draft = remember(saved) { PlacementCat.State.decode(saved) }
+    val state = remember(draft, items) { draft?.let { PlacementCat.assessedState(items, it) } }
     val usable = state != null && state.responses.all { r ->
         itemById[r.itemId]?.let { r.chosenIndex in it.options.indices } == true
     }
@@ -675,6 +691,16 @@ private fun PlacementAdaptiveFlow(
                 viewModel.savePlacementDraft(null, checkIn)
             }
         )
+        return
+    }
+    if (draft != state) {
+        // An old saved feedback index may point to a different answer after filtering.
+        // Normalize only this screen's in-memory draft, leaving existing history intact.
+        LaunchedEffect(saved, state) {
+            viewIndex = -1
+            saved = state.encode()
+        }
+        PlacementLoadingScreen()
         return
     }
     val answered = state.responses
@@ -737,6 +763,7 @@ fun PlacementScreen(
     checkIn: Boolean = false
 ) {
     val items by viewModel.placementItems.collectAsStateWithLifecycle()
+    val bankLoaded by viewModel.placementBankLoaded.collectAsStateWithLifecycle()
     val result by viewModel.placementResult.collectAsStateWithLifecycle()
     val blendNote by viewModel.checkInBlendNote.collectAsStateWithLifecycle()
     val ac = SkillAccent.Schreiben // violet: Pruefung indigo read as flat navy in renders
@@ -763,7 +790,8 @@ fun PlacementScreen(
                         onFinished()
                     }
                 )
-                items.isEmpty() -> PlacementLoadingScreen()
+                !bankLoaded -> PlacementLoadingScreen()
+                items.isEmpty() -> PlacementUnmeasuredBankScreen(onLater)
                 checkIn -> {
                     // Items from earlier runs come from the response log; wait for it so the order is stable for the whole run.
                     val seen by produceState<Set<String>?>(null, viewModel) {

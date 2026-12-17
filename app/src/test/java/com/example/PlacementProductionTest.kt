@@ -178,7 +178,7 @@ class PlacementProductionTest {
     @Test fun `recognized demonstrations and legacy speech responses never enter the assessed bank or precision`() {
         val item = sprechen.single { it.id == "spr_vor_01" }
         val confirmed = requireNotNull(PlacementProduction.confirmedTranscript(item, item.referenceTextDe, null))
-        val precise = grammar.first()
+        val precise = grammar.first { !it.excludeFromAssessment }
         val scored = PlacementCat.State(301L, listOf(PlacementCat.Response(precise.id, precise.correctIndex)))
         val legacyWithConfirmation = scored.with(PlacementCat.Response(item.id, confirmed))
         val eligible = PlacementCat.assessedBank(bank)
@@ -190,6 +190,68 @@ class PlacementProductionTest {
         assertEquals(1, cat.answered)
         assertTrue(cat.skills.none { it.skill == PlacementSkill.SPRECHEN && it.answered > 0 })
         assertEquals(null, PlacementProduction.confirmedTranscript(item, "ich", "Unavailable"))
+    }
+
+    @Test fun `retired placement rows are not selectable and old mixed drafts match valid-only evidence`() {
+        val eligible = PlacementCat.assessedBank(bank)
+        val retired = grammar.filter { it.excludeFromAssessment }
+        assertEquals(65, retired.size)
+        assertTrue(retired.map { it.id }.containsAll(listOf("wp-265682777-1106", "wp-244919819-1216", "plc-gen-d09")))
+        val kept = eligible.filter { it.skill == PlacementSkill.GRAMMATIK }
+        assertEquals(126, kept.size)
+        val morphology = kept.filter { it.pillar == com.example.domain.model.C1Pillar.ADJEKTIV_NOMEN }
+        assertEquals(setOf("plc-adjn-1", "plc-adjn-2"), morphology.map { it.id }.toSet())
+        assertEquals(setOf(2, 3), morphology.map { it.difficultyTier }.toSet())
+        listOf(lesen, hoeren, schreiben).forEach { assertTrue(eligible.containsAll(it)) }
+
+        val keptItem = morphology.first()
+        val entry = PlacementCat.Response(keptItem.id, keptItem.correctIndex)
+        val clean = PlacementCat.State(301L, listOf(entry))
+        val decoys = retired.map { PlacementCat.Response(it.id, it.correctIndex) }
+        val legacy = requireNotNull(PlacementCat.State.decode(clean.copy(responses = decoys + entry).encode()))
+        val cleaned = PlacementCat.assessedState(bank, legacy)
+        assertEquals(clean, cleaned)
+        val unrecognized = PlacementCat.Response("stale-unknown-fixture", 0)
+        assertEquals(clean.with(unrecognized), PlacementCat.assessedState(bank, legacy.with(unrecognized)))
+        val archivedOnly = PlacementCat.State(clean.seed, decoys)
+        val fresh = PlacementCat.State(clean.seed)
+        assertEquals(fresh, PlacementCat.assessedState(bank, archivedOnly))
+        assertEquals(0, PlacementCat.estimate(retired, archivedOnly).answered)
+        assertEquals(null, PlacementCat.nextItem(retired, archivedOnly))
+        for (cfg in listOf(PlacementCat.Config(), CheckIn.config(emptySet()))) {
+            assertEquals(PlacementCat.estimate(eligible, clean, cfg), PlacementCat.estimate(eligible, cleaned, cfg))
+            assertEquals(PlacementCat.estimate(eligible, clean, cfg), PlacementCat.estimate(PlacementCat.assessedBank(bank) + retired, legacy, cfg))
+            assertEquals(PlacementCat.nextItem(eligible, clean, cfg), PlacementCat.nextItem(eligible, cleaned, cfg))
+            assertEquals(PlacementCat.nextItem(eligible, fresh, cfg), PlacementCat.nextItem(eligible, PlacementCat.assessedState(bank, archivedOnly), cfg))
+            val kind = com.example.domain.engine.PlacementResponseLog.Kind.CHECK_IN
+            val cleanLog = com.example.domain.engine.PlacementResponseLog.entryFor(eligible, fresh, clean, kind, 1L, 1L, cfg)
+            val restoredLog = com.example.domain.engine.PlacementResponseLog.entryFor(eligible, PlacementCat.assessedState(bank, archivedOnly), cleaned, kind, 1L, 1L, cfg)
+            assertEquals(cleanLog, restoredLog)
+        }
+    }
+
+    @Test fun `scarce vetted morphology choices are still reachable under placement and check-in budgets`() {
+        val eligible = PlacementCat.assessedBank(bank)
+        val expected = setOf("plc-adjn-1", "plc-adjn-2")
+        val selectedAcrossChecks = mutableSetOf<String>()
+        listOf(PlacementCat.Config(), CheckIn.config(emptySet()), CheckIn.config(setOf("plc-adjn-2"))).forEach { cfg ->
+            val selectedAcrossSeeds = mutableSetOf<String>()
+            (1L..6L).forEach { seed ->
+                var state = PlacementCat.State(seed)
+                while (true) {
+                    val item = PlacementCat.nextItem(eligible, state, cfg) ?: break
+                    assertTrue(!item.excludeFromAssessment)
+                    state = state.with(PlacementCat.Response(item.id, item.correctIndex))
+                }
+                assertTrue(state.responses.size <= cfg.maxItems)
+                val used = state.responses.map { it.itemId }.filter { it in expected }.toSet()
+                assertTrue("seed=$seed min=${cfg.minPerPillar} used=$used", used.size >= cfg.minPerPillar)
+                selectedAcrossSeeds.addAll(used)
+            }
+            if (cfg.minPerPillar == 2) assertEquals(expected, selectedAcrossSeeds)
+            else selectedAcrossChecks.addAll(selectedAcrossSeeds)
+        }
+        assertEquals(expected, selectedAcrossChecks)
     }
 
     // ------------------------------------------------------------ CAT with all five skills
