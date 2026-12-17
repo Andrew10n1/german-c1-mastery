@@ -269,6 +269,22 @@ internal fun emptyProbesMediaLabel(probeCount: Int): String? =
 private fun MediaProbeCard(probe: com.example.domain.model.C1QuizItem, pillarColor: Color) {
     val palette = LocalVibePalette.current
     var selected by rememberSaveable(probe.id) { mutableStateOf<Int?>(null) }
+    if (probe.isAiGenerated) {
+        Column(Modifier.fillMaxWidth().padding(DsSpace.lg), verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
+            Text("Eigenständige Sprachübung · modellgeschätzt · ohne Wertung", style = MaterialTheme.typography.labelMedium,
+                color = palette.textSecondary)
+            Text(probe.promptDe, style = MaterialTheme.typography.titleMedium, color = palette.textPrimary)
+            probe.options.forEachIndexed { index, option ->
+                com.example.ui.ds.AppButton(if (selected == index) "Gewählt: $option" else option,
+                    { selected = index }, style = com.example.ui.ds.AppButtonStyle.Secondary)
+            }
+            if (selected != null) {
+                probe.options.getOrNull(probe.correctIndex)?.let { Text("Vorgeschlagene Antwort: $it", color = palette.textPrimary) }
+                if (probe.explanationDe.isNotBlank()) Text(probe.explanationDe, color = palette.textSecondary)
+            }
+        }
+        return
+    }
     // Feedback is a lesson, not a verdict (directive §3.5, 29 Nov 2026):
     // correct → the explanation is framed as the WHY; incorrect → the
     // correct form is named and the learner's pick is marked (letter

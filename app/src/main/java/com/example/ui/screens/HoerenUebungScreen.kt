@@ -82,7 +82,7 @@ import kotlinx.coroutines.withContext
 
 /**
  * Hören üben, redesigned 4 Dec 2026 (Instinct; UNCOMPILED until CI). One step per screen: listen,
- * then one question at a time with big answer tiles and instant feedback, then a score. Labels and
+ * then one question at a time with big answer tiles and an ungraded comparison. Labels and
  * the credit sit behind an info row. Step 0 = listen, 1..n = questions, n+1 = result. [initialStep],
  * [previewPicks] and [infoOpen] let renders show a state. Nothing is saved.
  */
@@ -139,7 +139,6 @@ fun HoerenUebungScreen(
                 step <= n -> "Frage $step von $n"
                 else -> "Ergebnis"
             }
-            val rightCount = set.rightCount(picked)
             Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 22.dp, vertical = 14.dp)) {
                 ImmersiveTopBar(label, step.coerceAtMost(n), n, onBack, "hoeren_uebung", onInfo = { sheet = true }, infoTag = "hoeren_uebung_info_btn", accent = ac)
                 Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(top = 18.dp), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -150,7 +149,7 @@ fun HoerenUebungScreen(
                             Spacer(Modifier.height(14.dp))
                             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 // 7 Dec 2026: owner rule, model-drafted items are always labelled on the screen itself.
-                                FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(8.dp)) { GlassChip("$n Fragen"); GlassChip("Fragen modellgeschätzt, Audio echt") }
+                                FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(8.dp)) { GlassChip("$n Fragen"); GlassChip("Ohne Wertung · Fragen modellgeschätzt") }
                             }
                             Spacer(Modifier.height(24.dp))
                             ImmersiveButton("Anhören", { play(set) }, "hoeren_uebung_play", primary = true, accent = ac, icon = Icons.Rounded.PlayArrow)
@@ -170,22 +169,23 @@ fun HoerenUebungScreen(
                                 item.options.forEach { (k, v) ->
                                     val st = when {
                                         chosen == null -> GlassState.Idle
-                                        k == item.answer -> GlassState.Right
-                                        k == chosen -> GlassState.Wrong
+                                        k == chosen -> GlassState.Selected
                                         else -> GlassState.Dim
                                     }
                                     GlassTile(k, v, st, ac, { if (chosen == null) picked[item.n] = k }, "hoeren_uebung_opt_${item.n}_$k")
                                 }
                             }
-                            if (chosen != null && item.evidence.isNotBlank()) {
+                            if (chosen != null) {
+                                val style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 15.sp, lineHeight = 22.sp)
                                 Spacer(Modifier.height(14.dp))
-                                val evidenceLine = if (item.type == HoerenQuestionType.JNN && item.answer == "c") {
-                                    "Dazu sagt der Text nichts. Nächstliegende Stelle: \u201E${item.evidence}\u201C"
-                                } else {
-                                    "Beleg im Text: \u201E${item.evidence}\u201C"
+                                Text("Vorgeschlagene Antwort: ${item.options.getValue(item.answer)}", style = style, color = Color.White,
+                                    modifier = Modifier.fillMaxWidth().testTag("hoeren_uebung_proposed"))
+                                if (item.evidence.isNotBlank()) {
+                                    Text("Vorgeschlagene Belegstelle: „${item.evidence}“", style = style, color = Color.White.copy(alpha = 0.8f),
+                                        modifier = Modifier.fillMaxWidth().sonareSettle().testTag("hoeren_uebung_evidence"))
                                 }
-                                Text(evidenceLine, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 15.sp, lineHeight = 22.sp), color = Color.White.copy(alpha = 0.8f),
-                                    modifier = Modifier.fillMaxWidth().sonareSettle().testTag("hoeren_uebung_evidence"))
+                                Text("Nicht menschlich geprüft. Vergleiche mit der Aufnahme; diese Übung wird nicht bewertet.",
+                                    style = style, color = Color.White.copy(alpha = 0.8f))
                             }
                             Spacer(Modifier.height(12.dp))
                             // Reuses the in-app report path (Profil > KI-Inhalte melden); stored on the device, no backend.
@@ -195,12 +195,12 @@ fun HoerenUebungScreen(
                             Spacer(Modifier.height(16.dp))
                         }
                         else -> {
-                            Text(if (rightCount * 2 >= n) "Stark gehört!" else "Weiter üben", style = daylightSerif(34.sp).copy(fontWeight = FontWeight.Normal), color = Color.White, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().testTag("hoeren_uebung_hero"))
-                            Spacer(Modifier.height(18.dp))
-                            Text("$rightCount", style = daylightSerif(56.sp).copy(fontWeight = FontWeight.Normal), color = Color.White, modifier = Modifier.testTag("hoeren_uebung_score"))
-                            Text("von $n", style = DaylightLabel.copy(letterSpacing = 0.sp, fontSize = 15.sp), color = Color.White.copy(alpha = 0.64f))
-                            Spacer(Modifier.height(8.dp))
-                            Text("Die Fragen sind modellgeschätzt und nicht von Menschen geprüft.", style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 14.sp), color = Color.White.copy(alpha = 0.64f), textAlign = TextAlign.Center, modifier = Modifier.testTag("hoeren_uebung_result_note"))
+                            Text("Übung abgeschlossen", style = daylightSerif(34.sp).copy(fontWeight = FontWeight.Normal), color = Color.White,
+                                textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().testTag("hoeren_uebung_hero"))
+                            Spacer(Modifier.height(12.dp))
+                            Text("Ohne Wertung. Die Fragen und Antwortvorschläge sind modellgeschätzt und nicht von Menschen geprüft.",
+                                style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 14.sp),
+                                color = Color.White.copy(alpha = 0.8f), textAlign = TextAlign.Center, modifier = Modifier.testTag("hoeren_uebung_result_note"))
                             Spacer(Modifier.height(16.dp))
                             if (showText && transcript != null) {
                                 Text(transcript, style = DaylightLabel.copy(letterSpacing = 0.sp, fontWeight = FontWeight.Normal, fontSize = 16.sp, lineHeight = 24.sp), color = Color.White.copy(alpha = 0.92f),
@@ -217,7 +217,7 @@ fun HoerenUebungScreen(
                         val item = set.items[step - 1]
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                             ImmersiveButton("Nochmal", { play(set) }, "hoeren_uebung_replay", Modifier.weight(1f), primary = false, accent = ac)
-                            if (picked[item.n] != null) ImmersiveButton(if (step == n) "Ergebnis" else "Weiter", { step += 1 }, "hoeren_uebung_next_q", Modifier.weight(1f), accent = ac)
+                            if (picked[item.n] != null) ImmersiveButton(if (step == n) "Übung abschließen" else "Weiter", { step += 1 }, "hoeren_uebung_next_q", Modifier.weight(1f), accent = ac)
                         }
                     }
                     else -> {
@@ -234,7 +234,7 @@ fun HoerenUebungScreen(
                 SheetLine("Fragen: ${set.itemsLabelDe}.", "hoeren_uebung_info_line_0")
                 SheetLine("Audio: ${set.audioLabelDe}.", "hoeren_uebung_info_line_1")
                 SheetLine("Quelle: ${set.attributionDe}", "hoeren_uebung_info_line_2")
-                SheetLine("Das sind Übungsfragen zu echten Aufnahmen, kein Prüfungsformat. Zu jeder Antwort zeigen wir die Stelle im Text.", "hoeren_uebung_info_line_3")
+                SheetLine("Die Aufnahme ist echt. Antwort und Belegstelle sind Vorschläge und keine geprüfte Einstufung.", "hoeren_uebung_info_line_3")
             }
             if (reportOpen) {
                 val reported = set.items.getOrNull(step - 1)

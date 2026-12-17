@@ -121,11 +121,11 @@ class HoerenUebungLabelTest {
     @Test fun answeredQuestionShowsEvidence() {
         show(1, mapOf(1 to "a"))
         compose.onNodeWithTag("hoeren_uebung_evidence", useUnmergedTree = true).assertExists()
-        compose.onNodeWithText("Beleg im Text: „Beleg eins“", useUnmergedTree = true).assertExists()
+        compose.onNodeWithText("Vorgeschlagene Belegstelle: „Beleg eins“", useUnmergedTree = true).assertExists()
         compose.onNodeWithTag("hoeren_uebung_report", useUnmergedTree = true).assertExists()
     }
 
-    @Test fun notInTextAnswerSaysTheTextIsSilent() {
+    @Test fun notInTextAnswerStaysAProposalWithoutAClaimAboutTheText() {
         val one = set.copy(items = listOf(items[1].copy(answer = "c")))
         compose.setContent {
             GermanC1Theme {
@@ -135,12 +135,13 @@ class HoerenUebungLabelTest {
             }
         }
         settle()
-        compose.onNodeWithText("Dazu sagt der Text nichts. Nächstliegende Stelle: „Beleg zwei“", useUnmergedTree = true).assertExists()
+        compose.onNodeWithText("Vorgeschlagene Belegstelle: „Beleg zwei“", useUnmergedTree = true).assertExists()
     }
 
-    @Test fun resultCountsRightAnswersAndRepeatsTheLabel() {
+    @Test fun resultDoesNotGradeUnreviewedAnswersAndRepeatsTheLabel() {
         show(3, mapOf(1 to "a", 2 to "c"))
-        compose.onNodeWithTag("hoeren_uebung_score", useUnmergedTree = true).assertTextEquals("1")
+        compose.onNodeWithTag("hoeren_uebung_score", useUnmergedTree = true).assertDoesNotExist()
+        compose.onNodeWithText("Übung abgeschlossen", useUnmergedTree = true).assertExists()
         compose.onNodeWithTag("hoeren_uebung_result_note", useUnmergedTree = true).assertExists()
     }
 
