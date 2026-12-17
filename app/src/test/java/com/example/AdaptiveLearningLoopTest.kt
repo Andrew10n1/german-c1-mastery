@@ -154,6 +154,14 @@ class AdaptiveLearningLoopTest {
             last.id, true, 100, firstChoiceAt))
         assertEquals(task.stage, dao.getAdaptiveLearningTask(task.taskId)?.stage)
         assertEquals(3, dao.getAdaptiveTaskEvidence(task.taskId, task.stage, task.cycleNumber).size)
+        val collision = com.example.data.local.ControllerDecisionRecordEntity(
+            "fixture-collision", "TEST_ONLY", "NOT_A_TRANSITION", "Fixture forces the decision insert to fail.",
+            "[]", "fixture", firstChoiceAt
+        )
+        dao.insertControllerDecisionRecord(collision)
+        val failed = runCatching { dao.commitAdaptiveTaskTransition(task, task.copy(cycleNumber = task.cycleNumber + 1), collision) }
+        assertTrue(failed.isFailure)
+        assertEquals(task, dao.getAdaptiveLearningTask(task.taskId))
         val reopened = DiagnosticController(dao, C1CurriculumRepository(ctx), geminiService = GeminiC1Service())
         assertEquals(last.correctIndex, reopened.reviewedRepairChoice(last))
         val advanced = requireNotNull(dao.getAdaptiveLearningTask(task.taskId))
@@ -162,7 +170,14 @@ class AdaptiveLearningLoopTest {
         assertEquals(firstChoiceAt + task.transferDelayHours * 60L * 60 * 1000, advanced.dueAt)
         assertEquals(last.correctIndex, reopened.reviewedRepairChoice(last))
         assertEquals(advanced, dao.getAdaptiveLearningTask(task.taskId))
-        assertEquals(3, dao.getValidObservationsForTask(com.example.domain.engine.ReviewedDailyRepair.OBSERVATION_TYPE).size)
+        val observed = dao.getValidObservationsForTask(com.example.domain.engine.ReviewedDailyRepair.OBSERVATION_TYPE)
+        assertEquals(3, observed.size)
+        val outcome = dao.getControllerDecisionRecords().single { it.decisionType == "ADAPTIVE_OUTCOME" }
+        val evidenceIds = org.json.JSONArray(outcome.evidenceObservationIdsJson)
+        assertEquals(observed.map { it.observationId }.toSet(), (0 until evidenceIds.length()).map { evidenceIds.getString(it) }.toSet())
+        // A resumed writer that started from the old stage cannot replace the new explanation.
+        assertFalse(dao.commitAdaptiveTaskTransition(task, advanced, outcome.copy(decisionId = "duplicate-outcome")))
+        assertEquals(1, dao.getControllerDecisionRecords().count { it.decisionType == "ADAPTIVE_OUTCOME" })
     }
 
     @Test

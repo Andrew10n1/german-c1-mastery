@@ -381,6 +381,20 @@ interface DiagnosticDao {
     @Query("SELECT * FROM controller_decision_records WHERE decisionId = :id LIMIT 1")
     suspend fun getControllerDecisionById(id: String): ControllerDecisionRecordEntity?
 
+    /** An adaptive stage and the explanation for its change land together or not at all. */
+    @Transaction
+    suspend fun commitAdaptiveTaskTransition(
+        expected: AdaptiveLearningTaskEntity,
+        next: AdaptiveLearningTaskEntity,
+        decision: ControllerDecisionRecordEntity
+    ): Boolean {
+        require(expected.taskId == next.taskId)
+        if (getAdaptiveLearningTask(expected.taskId) != expected) return false
+        upsertAdaptiveLearningTask(next)
+        insertControllerDecisionRecord(decision)
+        return true
+    }
+
     /** A completion receipt and its mastery writes are one transaction, including after process death. */
     @Transaction
     suspend fun commitPlacementCompletion(

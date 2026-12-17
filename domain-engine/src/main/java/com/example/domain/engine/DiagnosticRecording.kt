@@ -201,16 +201,29 @@ suspend fun DiagnosticController.recordAdaptiveTaskResponse(
                 updatedAt = now
             )
         }
-        dao.upsertAdaptiveLearningTask(nextTask)
-        recordControllerDecision(
+        val stageEvidence = evidence.associateBy { it.itemId }
+        val evidenceIds = dao.getRecentLearningObservations(200).filter { observation ->
+            if (!observation.isValid) return@filter false
+            val raw = runCatching { JSONObject(observation.rawEvidenceJson) }.getOrNull()
+            val itemId = raw?.optString("itemId")?.takeIf { it.isNotBlank() } ?: observation.promptId ?: return@filter false
+            val recorded = stageEvidence[itemId] ?: return@filter false
+            // Reviewed quiz receipts share the exact timestamp with the same transaction; typed production may
+            // record its prompt milliseconds before the task evidence. Avoid citing previous rounds of this item.
+            val sameTask = raw?.optString("remediationTaskId").isNullOrBlank() ||
+                raw?.optString("remediationTaskId") == task.taskId
+            val timeMatches = if (observation.taskType == ReviewedDailyRepair.OBSERVATION_TYPE) {
+                observation.createdAt == recorded.observedAt
+            } else (observation.createdAt - recorded.observedAt) in -5_000L..5_000L
+            sameTask && timeMatches
+        }.map { it.observationId }
+        dao.commitAdaptiveTaskTransition(task, nextTask, com.example.data.local.ControllerDecisionRecordEntity(
+            decisionId = java.util.UUID.randomUUID().toString(),
             decisionType = "ADAPTIVE_OUTCOME",
             selectedAction = "${nextTask.stage}:${nextTask.interventionType}:${nextTask.status}",
             rationale = "Stage $stage scored $score% against ${task.minimumScorePercent}% after ${evidence.size} evidence items.",
-            observationIds = dao.getRecentLearningObservations(200)
-                .filter { it.isValid && it.rawEvidenceJson.contains(task.taskId) }
-                .map { it.observationId },
-            createdAt = now
-        )
+            evidenceObservationIdsJson = org.json.JSONArray(evidenceIds).toString(),
+            controllerVersion = "adaptive-controller-v2-irt", createdAt = now
+        ))
     }
 
 suspend fun DiagnosticController.persistAdaptiveTaskProductionPromptsImpl(
