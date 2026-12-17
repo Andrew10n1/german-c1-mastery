@@ -48,7 +48,7 @@ class ProgressChartsTest {
         }
     }
 
-    @Test fun enoughDataDrawsAllThreeCharts() {
+    @Test fun enoughComparableDataDrawsAllThreeCharts() {
         val files = tmpDir()
         val fsrs = FsrsPersonalizationStore(File(files, "fsrs"))
         for (c in 1..12) {
@@ -59,8 +59,8 @@ class ProgressChartsTest {
         val prog = File(files, "progress")
         ListeningTimeStore(prog).apply { add(20_794, 1200); add(20_788, 900) }
         LevelHistoryStore(prog).apply {
-            append(now - 14 * day, -0.2, 0.3, "B2.2", true)
-            append(now, 0.4, 0.3, "C1.1", true)
+            append(now - 14 * day, -0.2, 0.3, "B2.2", true, coverageKey = "controlled-tasks-v2:HOEREN=4")
+            append(now, 0.4, 0.3, "C1.1", true, coverageKey = "controlled-tasks-v2:HOEREN=4")
         }
         val data = VerlaufData.load(files, now, utc)
         compose.setContent { GermanC1Theme { VerlaufContent(data) } }
@@ -70,6 +70,21 @@ class ProgressChartsTest {
             compose.onNodeWithTag("verlauf_${tag}_empty", useUnmergedTree = true).assertDoesNotExist()
         }
         compose.onNodeWithText("Letzte Einstufung: C1.1 (Schätzung)", useUnmergedTree = true).assertExists()
+    }
+
+    @Test fun legacyAndDisjointTasksDoNotDrawAConnectedLevelChart() {
+        val files = tmpDir()
+        val store = LevelHistoryStore(File(files, "progress"))
+        store.append(now - 21 * day, -1.4, 0.1, "B1", true)
+        store.append(now - 14 * day, -0.2, 0.15, "B2.2", true, coverageKey = "controlled-tasks-v2:HOEREN=4")
+        store.append(now, 0.4, 0.2, "C1.1", true, coverageKey = "controlled-tasks-v2:SCHREIBEN=4")
+        val data = VerlaufData.load(files, now, utc)
+        compose.setContent { GermanC1Theme { VerlaufContent(data) } }
+        compose.waitForIdle()
+        assertEquals(3, store.load().size)
+        assertEquals(ProgressSeries.State.NOT_ENOUGH, data.level.state)
+        assertEquals(1, data.level.points.count { it.value != null })
+        compose.onNodeWithTag("verlauf_level_chart", useUnmergedTree = true).assertDoesNotExist()
     }
 
     @Test fun fortschrittEntryRevealsVerlauf() {

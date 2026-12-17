@@ -66,9 +66,11 @@ class HoerenUebungLabelTest {
         settle()
     }
 
-    @Test fun listenStepSaysQuestionsAreModelDraftedAndAudioIsReal() {
-        show(0)
-        compose.onNodeWithText("Fragen modellgeschätzt, Audio echt", useUnmergedTree = true).assertExists()
+    @Test fun listenStepNamesUngradedPracticeSeparatelyFromRecordingProvenance() {
+        show(0, info = true)
+        compose.onNodeWithText("Ohne Wertung · Fragen modellgeschätzt", useUnmergedTree = true).assertExists()
+        compose.onNodeWithText("Audio: Audio echt.", useUnmergedTree = true).assertExists()
+        compose.onNodeWithText("Die Aufnahme ist echt. Antwort und Belegstelle sind Vorschläge und keine geprüfte Einstufung.", useUnmergedTree = true).assertExists()
     }
 
     @Test fun questionsCanStartWithoutPlaybackAndKeepReplayAndAnswerEvidence() {

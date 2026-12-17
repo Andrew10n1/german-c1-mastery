@@ -82,18 +82,44 @@ class CheckInCardTest {
         compose.onNodeWithTag("placement_continue", useUnmergedTree = true).assertExists()
     }
 
-    @Test fun verlaufLevelPanelShowsTheConfidenceRange() {
+    @Test fun verlaufLevelPanelShowsTheConfidenceRangeForKnownCoverage() {
         val day = ProgressSeries.DAY_MS
         val now = 20_795L * day + 12 * 3_600_000L
         val files = java.io.File.createTempFile("verl", "dir").let { it.delete(); it.mkdirs(); it }
         LevelHistoryStore(java.io.File(files, "progress")).apply {
-            append(now - 14 * day, -0.2, 0.3, "B2.2", true)
-            append(now, 0.4, 0.5, "C1.1", true)
+            append(now - 14 * day, -0.2, 0.3, "B2.2", true, coverageKey = "controlled-tasks-v2:LESEN=5")
+            append(now, 0.4, 0.5, "C1.1", true, coverageKey = "controlled-tasks-v2:LESEN=5")
         }
         val data = VerlaufData.load(files, now, java.util.TimeZone.getTimeZone("UTC"))
         compose.setContent { GermanC1Theme { VerlaufContent(data) } }
         compose.waitForIdle()
         compose.onNodeWithTag("verlauf_level_range", useUnmergedTree = true).assertExists()
+    }
+
+    @Test fun legacyLevelRowsStayOnDiskWithoutDisplayingAnUnscopedConfidenceRange() {
+        val now = 20_795L * day + 12 * 3_600_000L
+        val files = java.io.File.createTempFile("verl", "dir").let { it.delete(); it.mkdirs(); it }
+        val store = LevelHistoryStore(java.io.File(files, "progress"))
+        store.append(now - 14 * day, -0.2, 0.3, "B2.2", true)
+        store.append(now, 0.4, 0.5, "C1.1", true)
+        val data = VerlaufData.load(files, now, java.util.TimeZone.getTimeZone("UTC"))
+        compose.setContent { GermanC1Theme { VerlaufContent(data) } }
+        compose.waitForIdle()
+        assertEquals(2, store.load().size)
+        compose.onNodeWithTag("verlauf_level_range", useUnmergedTree = true).assertDoesNotExist()
+        compose.onNodeWithTag("verlauf_level_empty", useUnmergedTree = true).assertExists()
+    }
+
+    @Test fun zeroAnsweredCheckInOffersExitButNoBandOrConfidenceRange() {
+        val result = PlacementCat.result(emptyList(), PlacementCat.State(seed = 90L))
+        compose.setContent {
+            GermanC1Theme { PlacementResultScreen(r = result, palette = LocalVibePalette.current, onFinished = {}, checkIn = true) }
+        }
+        compose.waitForIdle()
+        compose.onNodeWithTag("placement_no_evidence", useUnmergedTree = true).assertExists()
+        compose.onNodeWithTag("placement_band", useUnmergedTree = true).assertDoesNotExist()
+        compose.onNodeWithTag("placement_confidence_range", useUnmergedTree = true).assertDoesNotExist()
+        compose.onNodeWithTag("placement_continue", useUnmergedTree = true).assertExists()
     }
 
     private fun androidx.compose.ui.test.junit4.ComposeContentTestRule.onAllNodesWithTagCount(tag: String): Int =
