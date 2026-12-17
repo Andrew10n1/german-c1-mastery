@@ -219,21 +219,46 @@ def scored_grammar(ns, phase):
             raise AssertionError(f'No actionable grammar checkpoint or deck controls: {labels(ns)[:38]}')
     raise AssertionError('Did not reach the authored grammar checkpoint within nine deck steps')
 
+def bounds_center(node):
+    x0, y0, x1, y1 = map(int, re.findall(r'\d+', node.get('bounds', '')))
+    assert x1 > x0 and y1 > y0, 'Skip target has no visible bounds'
+    return (x0 + x1) // 2, (y0 + y1) // 2
+
+
+def arm_and_confirm_skip(target, stem):
+    x, y = bounds_center(target)
+    # Arm and retrieve just the new semantics in one adb call. Do not capture
+    # pixels or add a round-trip to remove/read the dump inside the 4 s timer.
+    confirmation_path = '/sdcard/sonare-skip-confirmation.xml'
+    start = time.monotonic()
+    command = (f'rm -f {confirmation_path} && input tap {x} {y} && '
+               f'uiautomator dump --compressed {confirmation_path} && cat {confirmation_path}')
+    try:
+        payload = adb('shell', command, timeout=3.55)
+    except subprocess.TimeoutExpired as exc:
+        raise AssertionError(f'{stem}: no semantic dump within the skip confirmation window') from exc
+    # adb shell can prepend a device warning even when a fresh dump succeeded.
+    begin, end = payload.find(b'<?xml'), payload.rfind(b'</hierarchy>')
+    assert begin != -1 and end > begin, f'{stem}: no fresh skip confirmation hierarchy'
+    root = ET.fromstring(payload[begin:end + len(b'</hierarchy>')])
+    confirm = matching(list(root.iter('node')), ('Wirklich überspringen?',))
+    assert confirm is not None, f'{stem}: skip was not visibly armed'
+    cx, cy = bounds_center(confirm)
+    remaining = 3.9 - (time.monotonic() - start)
+    assert remaining > 0.15, f'{stem}: confirmation window expired before the verified tap'
+    print('TAP visible skip confirmation at its own bounds', flush=True)
+    adb('shell', 'input', 'tap', cx, cy, timeout=remaining)
+
+
 def deliberate_skip(ns, stem, verify_next=True):
     index = step(ns)
     target = matching(ns, ('Überspringen',))
     assert target is not None, f'{stem}: real skip action not visible: {labels(ns)[:30]}'
-    # The 4s confirmation is shorter than an adb UI dump followed by a screenshot.
-    # Both observed chip bounds overlap; the same center taps its two intentional states.
-    x0, y0, x1, y1 = map(int, re.findall(r'\d+', target.get('bounds', '')))
-    assert x1 > x0 and y1 > y0
-    x, y = (x0 + x1) // 2, (y0 + y1) // 2
-    print('TAP Skip then confirm within the 4s window', flush=True)
-    adb('shell', f'input tap {x} {y}; sleep 0.50; input tap {x} {y}')
-    time.sleep(1.2)
+    arm_and_confirm_skip(target, stem)
     if verify_next:
         return wait(stem + '-advanced', lambda n: step(n) is not None and step(n) != index)
-    return snapshot(stem + '-advanced')
+    return wait(stem + '-advanced', lambda n: (step(n) is not None and step(n) != index) or
+                matching(n, DEBRIEF) is not None)
 
 
 def home_signature(stem):
