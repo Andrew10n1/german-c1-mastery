@@ -11,12 +11,22 @@ on:
 permissions:
   contents: read
 
+env:
+  # Render this sentinel to the one approved full green product SHA before dispatch.
+  SONARE_PRODUCT_SHA: bf6db837a3b92be6c469ba44c084944f0dfbbc70
+
 jobs:
   smoke:
-    if: ${{ inputs.probe_daily_journey && startsWith(github.ref, 'refs/heads/qa/exact-offline-99ecd419-') }}
+    if: ${{ inputs.probe_daily_journey && startsWith(github.ref, 'refs/heads/qa/exact-offline-audit-') }}
     runs-on: ubuntu-latest
     timeout-minutes: 50
     steps:
+      - name: Require a pinned audit-build identity before checkout
+        shell: bash
+        run: |
+          [[ "$SONARE_PRODUCT_SHA" =~ ^[0-9a-f]{40}$ ]]
+          test "$SONARE_PRODUCT_SHA" != '99ecd419e8c21abd967b67567316fc8d3310f815'
+
       - name: Read the independent QA harness
         uses: actions/checkout@v4
         with:
@@ -32,14 +42,14 @@ jobs:
       - name: Check out the immutable product tree
         uses: actions/checkout@v4
         with:
-          ref: 99ecd419e8c21abd967b67567316fc8d3310f815
+          ref: ${{ env.SONARE_PRODUCT_SHA }}
           path: product
           persist-credentials: false
 
       - name: Verify product tree and runner identity
         working-directory: product
         run: |
-          test "$(git rev-parse HEAD)" = '99ecd419e8c21abd967b67567316fc8d3310f815'
+          test "$(git rev-parse HEAD)" = "$SONARE_PRODUCT_SHA"
           test -z "$(git status --porcelain)"
           mkdir -p "$GITHUB_WORKSPACE/offline-evidence"
           printf 'product=%s\nqa_overlay=%s\n' "$(git rev-parse HEAD)" "$GITHUB_SHA" > "$GITHUB_WORKSPACE/offline-evidence/identity.txt"
@@ -109,7 +119,7 @@ jobs:
           adb shell ip6tables -C OUTPUT '!' -o lo -j REJECT
           test "$(adb shell settings get global airplane_mode_on | tr -d '\r')" = '1'
           adb shell input keyevent 82
-          cd "/tmp/sonare-gradle-99ecd419-${GITHUB_RUN_ID}/product"
+          cd "/tmp/sonare-gradle-${SONARE_PRODUCT_SHA:0:8}-${GITHUB_RUN_ID}/product"
           adb install app/build/outputs/apk/debug/app-debug.apk
           status=0
           python3 -u "$GITHUB_WORKSPACE/harness/tools/emulator/daily_journey_qa.py" || status=$?
@@ -143,7 +153,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: exact-offline-daily-ux-99ecd419
+          name: exact-offline-daily-ux-${{ env.SONARE_PRODUCT_SHA }}
           path: |
             offline-evidence/identity.txt
             offline-evidence/verdict.txt

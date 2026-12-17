@@ -2,14 +2,15 @@
 set -euo pipefail
 source_harness="$GITHUB_WORKSPACE/harness/tools/emulator"
 source_product="$GITHUB_WORKSPACE/product"
-product_sha=99ecd419e8c21abd967b67567316fc8d3310f815
+product_sha=${SONARE_PRODUCT_SHA:?Missing exact product SHA}
+[[ "$product_sha" =~ ^[0-9a-f]{40}$ ]]
 qa_uid=$(id -u sonareqa)
-qa_home="/tmp/sonare-gradle-99ecd419-${GITHUB_RUN_ID}"
+qa_home="/tmp/sonare-gradle-${product_sha:0:8}-${GITHUB_RUN_ID}"
 harness="$qa_home/harness"
 product="$qa_home/product"
 proxy_port=18763
 proxy_pid=''
-base_env=("HOME=$qa_home" "GRADLE_USER_HOME=$qa_home/gradle" "JAVA_HOME=$JAVA_HOME" "ANDROID_HOME=$ANDROID_HOME" "ANDROID_USER_HOME=$qa_home/.android" "ANDROID_SDK_ROOT=$ANDROID_HOME" "PATH=$JAVA_HOME/bin:/usr/bin:/bin")
+base_env=("LANG=C.UTF-8" "LC_ALL=C.UTF-8" "HOME=$qa_home" "GRADLE_USER_HOME=$qa_home/gradle" "JAVA_HOME=$JAVA_HOME" "ANDROID_HOME=$ANDROID_HOME" "ANDROID_USER_HOME=$qa_home/.android" "ANDROID_SDK_ROOT=$ANDROID_HOME" "PATH=$JAVA_HOME/bin:/usr/bin:/bin")
 runner_gradle=$(readlink -f "$(command -v gradle)")
 runner_gradle_dir=$(dirname "$(dirname "$runner_gradle")")
 gradle_bin="$qa_home/gradle-dist/bin/gradle"
@@ -93,6 +94,22 @@ qa_require -r "$ANDROID_HOME/ndk/28.2.13676358/source.properties"
 qa_require -x "$ANDROID_HOME/cmake/3.22.1/bin/cmake"
 precheck 'immutable Git HEAD and clean staged product tree' bash -c '[[ $(git rev-parse HEAD) == "$1" ]] && [[ -z $(git status --porcelain) ]]' precheck "$product_sha"
 precheck 'Java launcher' "$JAVA_HOME/bin/java" -version
+precheck 'UTF-8 locale charmap and JVM native/filesystem encodings' bash -c '
+    set -e
+    [[ $(locale charmap) == UTF-8 ]]
+    props=$("$JAVA_HOME/bin/java" -XshowSettings:properties -version 2>&1)
+    grep -E "^[[:space:]]*native\.encoding[[:space:]]*=[[:space:]]*UTF-8[[:space:]]*$" <<< "$props"
+    grep -E "^[[:space:]]*sun\.jnu\.encoding[[:space:]]*=[[:space:]]*UTF-8[[:space:]]*$" <<< "$props"
+'
+precheck 'open an actual non-ASCII pronunciation asset by its UTF-8 filename' python3 -c '
+import os
+from pathlib import Path
+asset = Path("app/src/main/assets/aussprache/mp3/De-Beh\u00f6rden.mp3")
+assert os.fsdecode(os.fsencode(str(asset))) == str(asset)
+with asset.open("rb") as stream:
+    assert stream.read(16), "Pronunciation asset is empty"
+'
+
 precheck 'Gradle 9.3.1 launcher offline' bash -c 'set -e; v=$("$1" --offline --version); printf "%s\n" "$v"; grep -Fxq "Gradle 9.3.1" <<< "$v"' precheck "$gradle_bin"
 if ((precheck_failures > 0)); then
     printf '::error::%s QA UID prechecks failed; no repository or guest started\n' "$precheck_failures"
