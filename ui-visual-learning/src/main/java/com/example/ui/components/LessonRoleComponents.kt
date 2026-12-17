@@ -263,9 +263,9 @@ fun InteractiveExercise(
     LaunchedEffect(answered, prompt, revealExplanationOnAnswer) {
         if (answered && revealPending && revealExplanationOnAnswer && !explanation.isNullOrBlank()) {
             revealPending = false
-            // Scroll once to the rationale's start, without changing focus or revealing it before selection.
+            // Scroll once to the feedback bounds, without moving focus or revealing it before selection.
             withFrameNanos { }
-            explanationLocation.bringIntoView(androidx.compose.ui.geometry.Rect(0f, 0f, 1f, 1f))
+            explanationLocation.bringIntoView()
         }
     }
 

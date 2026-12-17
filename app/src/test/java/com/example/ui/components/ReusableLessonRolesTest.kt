@@ -2,6 +2,7 @@ package com.example.ui.components
 
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
@@ -23,6 +24,9 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import com.example.data.curriculum.C1CurriculumRepository
 import com.example.domain.model.GrammarRole
@@ -146,6 +150,27 @@ class ReusableLessonRolesTest {
             .visualDeck!!
 
     @androidx.compose.ui.test.ExperimentalTestApi
+    @Test fun scopedRationaleIsHiddenBeforeSubmitThenBroughtIntoTheScrollViewport() {
+        compose.setContent {
+            GermanC1Theme {
+                Column(Modifier.height(180.dp).verticalScroll(rememberScrollState())) {
+                    var chosen by remember { mutableStateOf<Int?>(null) }
+                    InteractiveExercise(prompt = "Welche Gesprächsreaktion passt hier?", options = listOf("A", "B", "C", "D"),
+                        correctIndex = 0, selectedIndex = chosen, onSelect = { chosen = it },
+                        optionTestTagPrefix = "fixture_answer_", explanation = "Der Einwand wird anerkannt, bevor die Person weiterspricht.",
+                        revealExplanationOnAnswer = true)
+                }
+            }
+        }
+        compose.mainClock.advanceTimeBy(500)
+        compose.onNodeWithTag("interactive_exercise_rationale").assertDoesNotExist()
+        compose.onNodeWithTag("fixture_answer_0").performScrollTo().performClick()
+        compose.mainClock.advanceTimeBy(1500)
+        compose.waitForIdle()
+        compose.onNodeWithTag("interactive_exercise_rationale").assertIsDisplayed()
+        compose.onNodeWithText("Der Einwand wird anerkannt", substring = true).assertIsDisplayed()
+    }
+
     @Test
     fun allSevenNamedLessonRolesRenderAndRespond() {
         val deck = funinoDeck()
