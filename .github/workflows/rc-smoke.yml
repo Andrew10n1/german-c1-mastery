@@ -121,11 +121,17 @@ jobs:
           adb shell ip6tables -C OUTPUT '!' -o lo -j REJECT
           test "$(adb shell settings get global airplane_mode_on | tr -d '\r')" = '1'
           adb shell input keyevent 82
-          cd "/tmp/sonare-gradle-${SONARE_PRODUCT_SHA:0:8}-${GITHUB_RUN_ID}/product"
-          adb install app/build/outputs/apk/debug/app-debug.apk
-          mapfile -t test_apks < <(find app/build/outputs/apk/androidTest -type f -name '*-androidTest.apk' | sort)
+          product_dir="/tmp/sonare-gradle-${SONARE_PRODUCT_SHA:0:8}-${GITHUB_RUN_ID}/product"
+          app_apk="$product_dir/app/build/outputs/apk/debug/app-debug.apk"
+          test -r "$app_apk"
+          adb install "$app_apk"
+          mapfile -t test_apks < <(find "$product_dir/app/build/outputs/apk/androidTest" -type f -name '*-androidTest.apk' | sort)
           test "${#test_apks[@]}" = '1'
           adb install -t "${test_apks[0]}"
+          # The Gradle UID owns product_dir; the adb driver writes only to runner-owned scratch.
+          ui_dir=$(mktemp -d "$RUNNER_TEMP/sonare-cold-ui.XXXXXXXX")
+          test -w "$ui_dir"
+          cd "$ui_dir"
           status=0
           python3 -u "$GITHUB_WORKSPACE/harness/tools/emulator/cold_reopen_qa.py" || status=$?
           printf 'exit=%s\n' "$status" > "$GITHUB_WORKSPACE/offline-evidence/verdict.txt"
