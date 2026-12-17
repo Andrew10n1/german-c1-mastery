@@ -53,7 +53,11 @@ def input_field(ns):
 
 
 def field_text(node):
-    return ' '.join(node.get('text', '').split()) if node is not None else ''
+    if node is None:
+        return ''
+    value = node.get('text', '')
+    # Preserve exact spaces for prefix accounting. Visual line wrap is not input.
+    return '' if value == 'Hier tippen …' else value
 
 
 def keyboard_visible():
@@ -76,15 +80,45 @@ def wait_for_field(predicate, failure_frame, problem, attempts=6):
     raise AssertionError(problem)
 
 
+def send_confirmed_chunks(text, max_chunk=6):
+    """Do not concatenate behind an unverified or altered value."""
+    offset = 0
+    for _ in range(len(text) + 1):
+        if offset == len(text):
+            return
+        end = min(offset + max_chunk, len(text))
+        adb('shell', 'input', 'text', text[offset:end].replace(' ', '%s'), timeout=12)
+        for _ in range(5):
+            ns = snapshot()
+            node = input_field(ns)
+            if node is None or node.get('focused') != 'true':
+                snapshot('dc43-practice-input-entry-blocked')
+                raise AssertionError('Sonare EditText lost focus during paced input')
+            actual = field_text(node)
+            if not text.startswith(actual) or len(actual) < offset or len(actual) > end:
+                snapshot('dc43-practice-input-entry-blocked')
+                raise AssertionError(f'Paced input no longer matches the exact synthetic prefix at offset {offset}; got {len(actual)} chars')
+            if len(actual) > offset:
+                if len(actual) != end:
+                    print(f'Diktat input partial chunk confirmed through {len(actual)} of {len(text)} chars', flush=True)
+                offset = len(actual)
+                break
+            time.sleep(0.3)
+        else:
+            snapshot('dc43-practice-input-entry-blocked')
+            raise AssertionError(f'Paced input made no progress at offset {offset} of {len(text)}')
+    raise AssertionError('Paced input exceeded its verified character budget')
+
+
 def enter_input(text):
     require(re.fullmatch(r'[A-Za-z ]+', text), 'QA input must be fixed ASCII dummy text')
     _, node = locate(input_field)
     tap(node)
-    wait_for_field(lambda n: n.get('focused') == 'true', 'dc43-practice-input-focus-blocked',
-                   'The actual Sonare dictation field did not receive focus')
-    # Wait for editor focus first. Verify the specific EditText value before
-    # changing IME state; a generic label match can mistake another UI element.
-    adb('shell', 'input', 'text', text.replace(' ', '%s'), timeout=35)
+    wait_for_field(lambda n: n.get('focused') == 'true' and not field_text(n), 'dc43-practice-input-focus-blocked',
+                   'The actual Sonare dictation field did not receive focus with an empty value')
+    # The slow emulator delivered only a prefix during one long input command.
+    # Pace short chunks and assert exact typed text both before and after IME changes.
+    send_confirmed_chunks(text)
     wait_for_field(lambda n: field_text(n) == text, 'dc43-practice-input-entry-blocked',
                    'The focused Sonare EditText did not receive the complete dummy string')
     ime_was_open = keyboard_visible()
