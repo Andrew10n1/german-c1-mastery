@@ -72,7 +72,7 @@ internal data class VerlaufData(
                 retention = ProgressSeries.retention(reviews, nowMs, tz),
                 listening = ProgressSeries.listening(ListeningTimeStore(dir).load(), nowMs, tz),
                 level = ProgressSeries.level(level, nowMs, tz),
-                latestLevel = level.lastOrNull { it.calibrated },
+                latestLevel = level.lastOrNull { it.calibrated && it.coverageKey != null },
                 speaking = SpeakingProgress.summarize(SpeakingAttemptStore(dir).load(), nowMs, tz)
             )
         }
@@ -210,7 +210,7 @@ private fun LevelPanel(s: ProgressSeries.Series, latest: ProgressSeries.LevelMea
     val grid = PlacementCat.Band.entries.filter { it.lowerTheta.isFinite() && it.lowerTheta in LEVEL_Y_MIN..LEVEL_Y_MAX }
         .map { it.lowerTheta to it.labelDe }
     ChartPanel(
-        title = "Geschätztes Niveau",
+        title = "Vergleichbare Einstufungsaufgaben",
         label = "Schätzung",
         tag = "level",
         series = s,
@@ -222,7 +222,7 @@ private fun LevelPanel(s: ProgressSeries.Series, latest: ProgressSeries.LevelMea
             yMin = LEVEL_Y_MIN,
             yMax = LEVEL_Y_MAX,
             gridLines = grid,
-            description = "Geschätztes Niveau pro Woche aus der Einstufung, Schätzung. " + describe(s.points) { ProgressSeries.bandLabelFor(it) },
+            description = "Schätzung pro Woche für vergleichbare Einstufungsaufgaben. " + describe(s.points) { ProgressSeries.bandLabelFor(it) },
             modifier = Modifier.testTag("verlauf_level_chart")
         )
     }

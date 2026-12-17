@@ -45,9 +45,11 @@ internal fun CheckInCard(onStart: () -> Unit, modifier: Modifier = Modifier) {
 }
 
 /** Comparison lines for the newest check (overall + per skill), honest about the measurement's range. IO. */
-internal fun checkInComparisonLines(dir: java.io.File): List<String> {
-    val overall = com.example.domain.engine.CheckInProgress.overall(LevelHistoryStore(dir).load())
-    val skills = com.example.domain.engine.CheckInProgress.skills(com.example.domain.engine.CheckInSkillStore(dir).load())
+internal fun checkInComparisonLines(dir: java.io.File, latestOnly: Boolean = false): List<String> {
+    val history = LevelHistoryStore(dir).load()
+    val overall = com.example.domain.engine.CheckInProgress.overall(history)
+    val skills = com.example.domain.engine.CheckInProgress.skills(com.example.domain.engine.CheckInSkillStore(dir).load(),
+        history.lastOrNull()?.timeMs?.takeIf { latestOnly })
     return listOfNotNull(overall).plus(skills).map { com.example.domain.engine.CheckInProgress.sentence(it) }
 }
 

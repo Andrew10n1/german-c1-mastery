@@ -67,7 +67,7 @@ class ListeningTimeStore(private val dir: File) {
 class LevelHistoryStore(private val dir: File) {
     private val file get() = File(dir, "level_history.tsv")
 
-    fun append(timeMs: Long, theta: Double, standardError: Double, bandLabelDe: String, calibrated: Boolean, completionId: String? = null) {
+    fun append(timeMs: Long, theta: Double, standardError: Double, bandLabelDe: String, calibrated: Boolean, completionId: String? = null, coverageKey: String? = null) {
         if (!theta.isFinite() || !standardError.isFinite()) return
         synchronized(lockFor(dir)) {
             runCatching {
@@ -77,7 +77,8 @@ class LevelHistoryStore(private val dir: File) {
                     }) return@runCatching
                 val label = bandLabelDe.replace('\t', ' ').replace('\n', ' ')
                 file.appendText("$timeMs\t$theta\t$standardError\t$label\t${if (calibrated) 1 else 0}" +
-                    (completionId?.let { "\t$it" } ?: "") + "\n")
+                    (if (completionId != null || coverageKey != null) "\t${completionId.orEmpty()}" else "") +
+                    (coverageKey?.let { "\t$it" } ?: "") + "\n")
                 if (file.length() > MAX_BYTES) {
                     val kept = file.readLines().takeLast(KEEP_LINES)
                     val tmp = File(dir, "level_history.tsv.tmp")
@@ -94,11 +95,11 @@ class LevelHistoryStore(private val dir: File) {
             if (!file.exists()) return@runCatching emptyList<ProgressSeries.LevelMeasurement>()
             file.readLines().mapNotNull { line ->
                 val p = line.split('\t')
-                if (p.size !in 5..6) return@mapNotNull null
+                if (p.size !in 5..7) return@mapNotNull null
                 val t = p[0].toLongOrNull() ?: return@mapNotNull null
                 val th = p[1].toDoubleOrNull()?.takeIf { it.isFinite() } ?: return@mapNotNull null
                 val se = p[2].toDoubleOrNull()?.takeIf { it.isFinite() } ?: return@mapNotNull null
-                ProgressSeries.LevelMeasurement(t, th, se, p[3], p[4] == "1")
+                ProgressSeries.LevelMeasurement(t, th, se, p[3], p[4] == "1", p.getOrNull(6)?.takeIf { it.isNotBlank() })
             }.sortedBy { it.timeMs }
         }.getOrDefault(emptyList())
     }

@@ -392,22 +392,18 @@ class MainViewModel internal constructor(
     /**
      * Submit the finished adaptive placement: estimate, persist starting mastery per pillar, set
      * calibrated. [state] is the replayable (seed + answers) state of [PlacementCat].
-     * [excludeUnansweredSkills] (15 Dec 2026): skills the learner chose to skip (e.g. Sprechen after a mic
-     * denial). Their unanswered items leave the bank for selection AND scoring, so the run can finish and the
-     * skill is reported as not measured; answers already given in such a skill stay in the bank and still count.
+     * Voice transcript confirmation is ungraded; restored legacy speech answers are omitted from this run.
      */
     fun submitPlacement(
         state: PlacementCat.State,
         config: PlacementCat.Config = PlacementCat.Config(),
-        checkIn: Boolean = false,
-        excludeUnansweredSkills: Set<PlacementEngine.PlacementSkill> = emptySet()
+        checkIn: Boolean = false
     ) {
         launchGuarded {
-            val answeredIds = state.responses.map { it.itemId }.toSet()
-            val bank = if (excludeUnansweredSkills.isEmpty()) _placementItems.value
-            else _placementItems.value.filter { it.skill !in excludeUnansweredSkills || it.id in answeredIds }
-            val result = PlacementCat.result(bank, state, config)
-            val blendNote = diagnosticController.completePlacementMeasurement(state, result, checkIn, progressDir())
+            val rawBank = _placementItems.value
+            val assessed = PlacementCat.assessedState(rawBank, state)
+            val result = PlacementCat.result(PlacementCat.assessedBank(rawBank), assessed, config)
+            val blendNote = diagnosticController.completePlacementMeasurement(assessed, result, checkIn, progressDir())
             if (checkIn) _checkInBlendNote.value = blendNote
             _placementResult.value = result
             if (!checkIn) _placementPending.value = diagnosticController.isPlacementPending()
@@ -435,13 +431,16 @@ class MainViewModel internal constructor(
         responseMs: Long,
         config: PlacementCat.Config = PlacementCat.Config()
     ) {
-        val bank = _placementItems.value
+        val rawBank = _placementItems.value
+        val bank = PlacementCat.assessedBank(rawBank)
+        val assessedBefore = PlacementCat.assessedState(rawBank, before)
+        val assessedAfter = PlacementCat.assessedState(rawBank, after)
         val now = System.currentTimeMillis()
         launchGuarded {
             kotlinx.coroutines.withContext(Dispatchers.IO) {
                 val kind = if (checkIn) com.example.domain.engine.PlacementResponseLog.Kind.CHECK_IN
                 else com.example.domain.engine.PlacementResponseLog.Kind.PLACEMENT
-                com.example.domain.engine.PlacementResponseLog.entryFor(bank, before, after, kind, now, responseMs, config)
+                com.example.domain.engine.PlacementResponseLog.entryFor(bank, assessedBefore, assessedAfter, kind, now, responseMs, config)
                     ?.let { com.example.domain.engine.PlacementResponseLog(progressDir()).append(it) }
             }
         }
@@ -528,13 +527,7 @@ class MainViewModel internal constructor(
         launchGuarded {
             _placementPending.value = diagnosticController.isPlacementPending()
             _placementItems.value = runCatching {
-                val bank = com.example.data.curriculum.PlacementBankLoader.load(getApplication())
-                // Scored placement (15 Dec 2026): Sprechen items need STRICT on-device speech recognition (the
-                // same check the flow and the recogniser use). The regular service would break the "recording
-                // stays on the device" promise, so without on-device recognition the skill is dropped from the
-                // bank and honestly reported as not measured. No fallback to the regular service.
-                if (com.example.audio.isOnDeviceGermanRecognitionAvailable(getApplication())) bank
-                else bank.filter { it.skill != PlacementEngine.PlacementSkill.SPRECHEN }
+                com.example.data.curriculum.PlacementBankLoader.load(getApplication())
             }.getOrDefault(emptyList())
         }
         launchGuarded {

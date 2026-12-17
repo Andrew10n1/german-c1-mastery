@@ -25,12 +25,12 @@ class CheckInProgressTest {
 
     @Test
     fun overallNeedsTwoPoints() {
-        val a = ProgressSeries.LevelMeasurement(1, -0.5, 0.3, "B2.1", true)
-        val b = ProgressSeries.LevelMeasurement(2, 0.5, 0.3, "B2.2", true)
+        val a = ProgressSeries.LevelMeasurement(1, -0.5, 0.3, "B2.1", true, "HOEREN=4")
+        val b = ProgressSeries.LevelMeasurement(2, 0.5, 0.3, "B2.2", true, "HOEREN=4")
         assertNull(CheckInProgress.overall(listOf(a)))
         val d = CheckInProgress.overall(listOf(b, a))!!
         assertEquals(Change.UP, d.change)
-        assertEquals("Gesamt: messbar gestiegen (B2.1 → B2.2).", CheckInProgress.sentence(d))
+        assertEquals("Bearbeitete Aufgaben: messbar gestiegen (B2.1 → B2.2).", CheckInProgress.sentence(d))
     }
 
     @Test
@@ -39,15 +39,30 @@ class CheckInProgressTest {
         val store = CheckInSkillStore(dir)
         fun est(skill: PlacementSkill, theta: Double, answered: Int = 3) =
             PlacementCat.SkillEstimate(skill, theta, 0.5, answered, answered, PlacementCat.Band.forTheta(theta))
-        store.append(1, listOf(est(PlacementSkill.GRAMMATIK, -0.2), est(PlacementSkill.HOEREN, -1.5)))
-        store.append(2, listOf(est(PlacementSkill.GRAMMATIK, 0.0), est(PlacementSkill.HOEREN, 0.0, answered = 0)))
-        store.append(3, listOf(est(PlacementSkill.HOEREN, 0.3)))
+        val revision = CheckInProgress.ASSESSED_REVISION
+        store.append(1, listOf(est(PlacementSkill.GRAMMATIK, -0.2), est(PlacementSkill.HOEREN, -1.5)), revision = revision)
+        store.append(2, listOf(est(PlacementSkill.GRAMMATIK, 0.0), est(PlacementSkill.HOEREN, 0.0, answered = 0)), revision = revision)
+        store.append(3, listOf(est(PlacementSkill.HOEREN, 0.3)), revision = revision)
         val deltas = CheckInProgress.skills(store.load())
         assertEquals(listOf("GRAMMATIK", "HOEREN"), deltas.map { it.key })
         assertEquals(Change.WITHIN_NOISE, deltas[0].change)
         assertEquals(Change.UP, deltas[1].change)
         assertTrue(CheckInProgress.sentence(deltas[0]).contains("Messgenauigkeit"))
-        assertTrue(CheckInProgress.sentence(deltas[1]).startsWith("Hören: messbar gestiegen"))
+        assertTrue(CheckInProgress.sentence(deltas[1]).startsWith("Gehörtes aufschreiben: messbar gestiegen"))
+    }
+
+    @Test
+    fun disjointAndLegacyCoverageDoNotClaimImprovement() {
+        val dictation = ProgressSeries.LevelMeasurement(11L, -1.4, 0.1, "B1", true, "HOEREN=4")
+        val rewrite = ProgressSeries.LevelMeasurement(12L, 1.4, 0.1, "C1.2", true, "SCHREIBEN=4")
+        assertNull(CheckInProgress.overall(listOf(dictation, rewrite)))
+        assertNull(CheckInProgress.overall(listOf(dictation.copy(coverageKey = null), rewrite)))
+        val revision = CheckInProgress.ASSESSED_REVISION
+        val rows = listOf(CheckInSkillStore.Row(11L, "HOEREN", -1.4, 0.1, 4, revision),
+            CheckInSkillStore.Row(12L, "SCHREIBEN", 1.4, 0.1, 4, revision))
+        assertTrue(CheckInProgress.skills(rows).isEmpty())
+        val range = CheckInProgress.rangeLines(listOf(dictation, rewrite), rows)
+        assertTrue(range.none { "vorher" in it || "gestiegen" in it || "Gehörtes" in it })
     }
 
     @Test

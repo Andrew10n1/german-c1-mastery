@@ -15,13 +15,27 @@ import java.io.File
 object CheckInProgress {
     private const val Z80 = 1.2816
 
-    /** Record what a completed run actually measured. An empty run adds no history point or due-date reset. */
+    const val ASSESSED_REVISION = "controlled-tasks-v2"
+
+    fun coverageKey(result: PlacementEngine.PlacementResult): String? {
+        val operations = result.cat?.skills.orEmpty().filter { it.answered > 0 }.sortedBy { it.skill.name }
+        if (operations.isEmpty() || operations.any { it.skill == PlacementEngine.PlacementSkill.SPRECHEN }) return null
+        val pillars = result.measuredPillars.sortedBy { it.pillar.id }
+        return "$ASSESSED_REVISION:" + (operations.map { "${it.skill.name}=${it.answered}" } +
+            pillars.map { "${it.pillar.id}=${it.answered}" }).joinToString(",")
+    }
+
+    /** Empty runs never affect history or when the next check is due. */
     fun recordMeasurement(dir: File, result: PlacementEngine.PlacementResult, timeMs: Long, completionId: String? = null): Boolean {
         val cat = result.cat?.takeIf { it.answered > 0 && it.theta.isFinite() && it.standardError.isFinite() } ?: return false
-        LevelHistoryStore(dir).append(timeMs, cat.theta.toDouble(), cat.standardError.toDouble(), cat.band.labelDe, result.calibrated, completionId)
-        CheckInSkillStore(dir).append(timeMs, cat.skills, completionId)
+        val coverage = coverageKey(result) ?: return false
+        LevelHistoryStore(dir).append(timeMs, cat.theta.toDouble(), cat.standardError.toDouble(), cat.band.labelDe, result.calibrated, completionId, coverage)
+        CheckInSkillStore(dir).append(timeMs, cat.skills, completionId, ASSESSED_REVISION)
         return true
     }
+
+    fun comparable(a: ProgressSeries.LevelMeasurement, b: ProgressSeries.LevelMeasurement): Boolean =
+        !a.coverageKey.isNullOrBlank() && a.coverageKey == b.coverageKey
 
     enum class Change { UP, DOWN, WITHIN_NOISE }
 
@@ -56,6 +70,7 @@ object CheckInProgress {
         val sorted = history.sortedBy { it.timeMs }
         if (sorted.size < 2) return null
         val (a, b) = sorted[sorted.size - 2] to sorted.last()
+        if (!comparable(a, b)) return null
         return Delta(
             OVERALL, "Bearbeitete Aufgaben", a.theta, b.theta, a.bandLabelDe, b.bandLabelDe,
             change(a.theta, a.standardError, b.theta, b.standardError)
@@ -63,11 +78,12 @@ object CheckInProgress {
     }
 
     /** Per skill: the newest check that measured it against the check before that also measured it. */
-    fun skills(rows: List<CheckInSkillStore.Row>): List<Delta> =
-        rows.filter { it.answered > 0 }.groupBy { it.skill }.mapNotNull { (skill, list) ->
+    fun skills(rows: List<CheckInSkillStore.Row>, latestCheckTimeMs: Long? = null): List<Delta> =
+        rows.filter { it.answered > 0 && it.revision == ASSESSED_REVISION && it.skill != "SPRECHEN" }.groupBy { it.skill }.mapNotNull { (skill, list) ->
             val s = list.sortedBy { it.timeMs }
             if (s.size < 2) return@mapNotNull null
             val (a, b) = s[s.size - 2] to s.last()
+            if (latestCheckTimeMs != null && b.timeMs != latestCheckTimeMs) return@mapNotNull null
             Delta(
                 skill, skillLabel(skill), a.theta, b.theta,
                 PlacementCat.Band.forTheta(a.theta).labelDe, PlacementCat.Band.forTheta(b.theta).labelDe,
@@ -111,11 +127,11 @@ object CheckInProgress {
         val h = history.sortedBy { it.timeMs }
         if (h.isNotEmpty()) {
             val b = h.last()
-            val a = h.getOrNull(h.size - 2)
+            val a = h.getOrNull(h.size - 2)?.takeIf { comparable(it, b) }
             out += rangeLine("Bearbeitete Aufgaben", a?.let { it.theta to it.standardError }, b.theta to b.standardError)
         }
-        val measured = rows.filter { it.answered > 0 }
-        val latest = measured.maxOfOrNull { it.timeMs }
+        val measured = rows.filter { it.answered > 0 && it.revision == ASSESSED_REVISION && it.skill != "SPRECHEN" }
+        val latest = h.lastOrNull()?.timeMs ?: measured.maxOfOrNull { it.timeMs }
         if (latest != null) {
             val bySkill = measured.groupBy { it.skill }
             order.forEach { skill ->
@@ -141,11 +157,11 @@ object CheckInProgress {
  * `timeMs \t skill \t theta \t se \t answered`. Append-only, in the backup with the rest of `progress/`.
  */
 class CheckInSkillStore(private val dir: File) {
-    data class Row(val timeMs: Long, val skill: String, val theta: Double, val se: Double, val answered: Int)
+    data class Row(val timeMs: Long, val skill: String, val theta: Double, val se: Double, val answered: Int, val revision: String? = null)
 
     private val file get() = File(dir, FILE_NAME)
 
-    fun append(timeMs: Long, skills: List<PlacementCat.SkillEstimate>, completionId: String? = null) {
+    fun append(timeMs: Long, skills: List<PlacementCat.SkillEstimate>, completionId: String? = null, revision: String? = null) {
         val measured = skills.filter { it.answered > 0 && it.theta.isFinite() && it.se.isFinite() }
         if (measured.isEmpty()) return
         synchronized(lock) {
@@ -156,7 +172,8 @@ class CheckInSkillStore(private val dir: File) {
                 }
                 val lines = measured.filter { it.skill.name !in recorded }.joinToString("") {
                     "$timeMs\t${it.skill.name}\t${it.theta}\t${it.se}\t${it.answered}" +
-                        (completionId?.let { id -> "\t$id" } ?: "") + "\n"
+                        (if (completionId != null || revision != null) "\t${completionId.orEmpty()}" else "") +
+                        (revision?.let { "\t$it" } ?: "") + "\n"
                 }
                 if (lines.isNotEmpty()) {
                     dir.mkdirs()
@@ -171,13 +188,14 @@ class CheckInSkillStore(private val dir: File) {
             if (!file.exists()) return@runCatching emptyList<Row>()
             file.readLines().mapNotNull { line ->
                 val p = line.split('\t')
-                if (p.size !in 5..6) return@mapNotNull null
+                if (p.size !in 5..7) return@mapNotNull null
                 Row(
                     p[0].toLongOrNull() ?: return@mapNotNull null,
                     p[1].takeIf { it.isNotBlank() } ?: return@mapNotNull null,
                     p[2].toDoubleOrNull()?.takeIf { it.isFinite() } ?: return@mapNotNull null,
                     p[3].toDoubleOrNull()?.takeIf { it.isFinite() } ?: return@mapNotNull null,
-                    p[4].toIntOrNull() ?: return@mapNotNull null
+                    p[4].toIntOrNull() ?: return@mapNotNull null,
+                    p.getOrNull(6)?.takeIf { it.isNotBlank() }
                 )
             }.sortedBy { it.timeMs }
         }.getOrDefault(emptyList())

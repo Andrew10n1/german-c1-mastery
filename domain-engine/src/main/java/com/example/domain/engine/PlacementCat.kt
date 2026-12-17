@@ -92,6 +92,16 @@ object PlacementCat {
         val skillSlotEvery: Int = 3
     )
 
+    /** Transcript confirmations are demonstrations. Selecting only recognized positives would bias CAT. */
+    fun assessedBank(bank: List<PlacementEngine.PlacementItem>): List<PlacementEngine.PlacementItem> =
+        bank.filterNot { it.skill == PlacementEngine.PlacementSkill.SPRECHEN }
+
+    /** Treat legacy voiced answers in an unfinished draft as unmeasured, without changing other responses. */
+    fun assessedState(bank: List<PlacementEngine.PlacementItem>, state: State): State {
+        val demoIds = bank.filter { it.skill == PlacementEngine.PlacementSkill.SPRECHEN }.map { it.id }.toSet()
+        return state.copy(responses = state.responses.filterNot { it.itemId in demoIds })
+    }
+
     /** One answer: which option (index into the bank item's [PlacementEngine.PlacementItem.options]) was chosen. */
     data class Response(val itemId: String, val chosenIndex: Int)
 

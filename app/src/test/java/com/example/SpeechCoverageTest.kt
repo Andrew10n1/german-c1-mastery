@@ -77,19 +77,19 @@ class SpeechCoverageTest {
 
     @Test fun rangeLinesShowBeforeAndAfterRangesPerSkill() {
         val h = listOf(
-            ProgressSeries.LevelMeasurement(1, -0.8, 0.3, "B2.1", true),
-            ProgressSeries.LevelMeasurement(2, 0.4, 0.6, "C1.1", true)
+            ProgressSeries.LevelMeasurement(1, -0.8, 0.3, "B2.1", true, "same-mix"),
+            ProgressSeries.LevelMeasurement(2, 0.4, 0.6, "C1.1", true, "same-mix")
         )
         val rows = listOf(
-            CheckInSkillStore.Row(1, "HOEREN", -0.8, 0.3, 4), CheckInSkillStore.Row(2, "HOEREN", 0.4, 0.6, 4),
-            CheckInSkillStore.Row(2, "GRAMMATIK", 0.0, 0.5, 4),
-            CheckInSkillStore.Row(1, "LESEN", 0.0, 0.5, 4)
+            CheckInSkillStore.Row(1, "HOEREN", -0.8, 0.3, 4, CheckInProgress.ASSESSED_REVISION), CheckInSkillStore.Row(2, "HOEREN", 0.4, 0.6, 4, CheckInProgress.ASSESSED_REVISION),
+            CheckInSkillStore.Row(2, "GRAMMATIK", 0.0, 0.5, 4, CheckInProgress.ASSESSED_REVISION),
+            CheckInSkillStore.Row(1, "LESEN", 0.0, 0.5, 4, CheckInProgress.ASSESSED_REVISION)
         )
         val lines = CheckInProgress.rangeLines(h, rows)
         assertEquals(3, lines.size) // Gesamt, Grammatik, Hören; Lesen was not measured by the newest check
-        assertTrue(lines[0].startsWith("Gesamt: vorher "))
+        assertTrue(lines[0].startsWith("Bearbeitete Aufgaben: vorher "))
         assertTrue(lines[0].contains("jetzt"))
-        assertTrue(lines.any { it.startsWith("Grammatik und Wortschatz:") && it.contains("noch kein Vergleich") })
+        assertTrue(lines.any { it.startsWith("Grammatik und Wortschatz im Auswahltest:") && it.contains("noch kein Vergleich") })
         assertTrue(lines.none { it.startsWith("Lesen") })
         assertTrue(lines.any { it.contains(" bis ") })
     }

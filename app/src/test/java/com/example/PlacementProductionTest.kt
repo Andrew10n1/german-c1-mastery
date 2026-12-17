@@ -175,6 +175,23 @@ class PlacementProductionTest {
         assertEquals(PlacementProduction.WRONG, PlacementProduction.chosenIndex(guided.acceptableAnswersDe, guided.requiredWordsDe, negatedAnswer))
     }
 
+    @Test fun `recognized demonstrations and legacy speech responses never enter the assessed bank or precision`() {
+        val item = sprechen.single { it.id == "spr_vor_01" }
+        val confirmed = requireNotNull(PlacementProduction.confirmedTranscript(item, item.referenceTextDe, null))
+        val precise = grammar.first()
+        val scored = PlacementCat.State(301L, listOf(PlacementCat.Response(precise.id, precise.correctIndex)))
+        val legacyWithConfirmation = scored.with(PlacementCat.Response(item.id, confirmed))
+        val eligible = PlacementCat.assessedBank(bank)
+        assertTrue(eligible.none { it.skill == PlacementSkill.SPRECHEN })
+        val stripped = PlacementCat.assessedState(bank, legacyWithConfirmation)
+        assertEquals(scored, stripped)
+        assertEquals(PlacementCat.estimate(eligible, scored), PlacementCat.estimate(eligible, stripped))
+        val cat = requireNotNull(PlacementCat.result(eligible, stripped).cat)
+        assertEquals(1, cat.answered)
+        assertTrue(cat.skills.none { it.skill == PlacementSkill.SPRECHEN && it.answered > 0 })
+        assertEquals(null, PlacementProduction.confirmedTranscript(item, "ich", "Unavailable"))
+    }
+
     // ------------------------------------------------------------ CAT with all five skills
 
     private fun simulate(trueTheta: Double, seed: Long, config: PlacementCat.Config = PlacementCat.Config()): Pair<PlacementCat.State, List<PlacementEngine.PlacementItem>> {

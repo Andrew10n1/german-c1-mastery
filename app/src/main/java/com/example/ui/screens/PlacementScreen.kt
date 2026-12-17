@@ -7,7 +7,6 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.datastore.preferences.core.edit
-import com.example.audio.isOnDeviceGermanRecognitionAvailable
 import com.example.audio.rememberPlacementSpeakingRecognizer
 import com.example.data.settings.ContentPrefs
 import com.example.data.settings.contentDataStore
@@ -104,7 +103,8 @@ internal fun PlacementResultScreen(
     /** Check-in only (12 Dec 2026): what moved since the check before, per [com.example.domain.engine.CheckInProgress]. */
     comparison: List<String> = emptyList(),
     /** Check-in only (14 Dec 2026): before/after level range per skill, never a single number ([com.example.domain.engine.CheckInProgress.rangeLines]). */
-    rangeLines: List<String> = emptyList()
+    rangeLines: List<String> = emptyList(),
+    demonstration: PlacementEngine.PlacementItem? = null
 ) {
     val ac = SkillAccent.Schreiben // violet: Pruefung indigo read as flat navy in renders
     val cat = r.cat
@@ -272,6 +272,17 @@ internal fun PlacementResultScreen(
             color = Color.White.copy(alpha = 0.75f),
             modifier = Modifier.fillMaxWidth()
         )
+        if (demonstration != null) {
+            var showDemonstration by rememberSaveable(demonstration.id) { mutableStateOf(false) }
+            Spacer(Modifier.height(10.dp))
+            DsButton(if (showDemonstration) "Transkript-Demo schließen" else "Vorlesen ausprobieren (ohne Wertung)",
+                { showDemonstration = !showDemonstration }, tone = DsButtonTone.Text, tag = "placement_demo_toggle")
+            if (showDemonstration) {
+                Text(demonstration.referenceTextDe.orEmpty(), style = LabelBody, color = Color.White,
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 10.dp))
+                PlacementSpeakingDemonstration(demonstration, ac)
+            }
+        }
         Spacer(Modifier.height(18.dp))
         ImmersiveButton(if (checkIn) "Zurück zu Fortschritt" else "Weiter zu Heute", onFinished, "placement_continue", accent = ac)
         Spacer(Modifier.height(28.dp))
@@ -292,23 +303,10 @@ internal fun placementProductionFeedback(v: PlacementProduction.Verdict, require
     return base + if (v.requiredPresent) " Die Zielstruktur ist enthalten." else " Die Zielstruktur fehlt."
 }
 
-/**
- * Sprechen answer UI (15 Dec 2026): the learner speaks; the on-device recogniser transcribes; the transcript is
- * scored by [PlacementProduction] against the reference (VORLESEN) or acceptable answers (ANTWORT) and fed to the
- * CAT as right/wrong. Recording needs the same consent and mic permission as the shadowing screens. Items only reach
- * this composable when a recogniser exists (the flow filters them out otherwise); if recognition is unavailable
- * anyway, an honest note shows and no score is faked.
- */
+/** Optional post-result demonstration. No result callback, writes or numerical placement. */
 @Composable
-private fun PlacementSpeakingAnswer(
-    item: PlacementEngine.PlacementItem,
-    chosenOption: Int?,
-    onOptionChosen: (Int) -> Unit,
-    ac: SkillAccent,
-    onSkipSpeaking: (() -> Unit)? = null
-) {
+private fun PlacementSpeakingDemonstration(item: PlacementEngine.PlacementItem, ac: SkillAccent) {
     val context = LocalContext.current
-    // Strictly on-device (never the regular service): the "recording stays on the device" promise is real.
     val speech = rememberPlacementSpeakingRecognizer()
     var consent by remember { mutableStateOf<Boolean?>(null) }
     var hasPerm by remember {
@@ -322,101 +320,40 @@ private fun PlacementSpeakingAnswer(
         }.getOrDefault(false)
     }
     if (!speech.isAvailable) {
-        // Practically unreachable (Sprechen items are filtered without on-device recognition); never fake a score.
-        Text(
-            "Spracherkennung auf dem Gerät ist nicht verfügbar. Es wird kein Transkript bewertet.",
-            style = LabelBody.copy(fontSize = 14.sp),
-            color = Color.White.copy(alpha = 0.75f),
-            modifier = Modifier.testTag("placement_speaking_unavailable")
-        )
-        if (onSkipSpeaking != null) {
-            Spacer(Modifier.height(10.dp))
-            DsButton("Ohne weitere Transkriptwertung fortfahren", onSkipSpeaking, tone = DsButtonTone.Text, tag = "placement_speaking_skip")
-        }
+        Text("Spracherkennung auf dem Gerät ist nicht verfügbar.", style = LabelBody,
+            color = Color.White.copy(alpha = 0.8f), modifier = Modifier.testTag("placement_speaking_unavailable"))
+        return
+    }
+    if (consent != true) {
+        Text("Die Erkennung läuft auf diesem Gerät. Die Aufnahme zählt nicht zur Einstufung.",
+            style = LabelBody, color = Color.White.copy(alpha = 0.8f))
+        ImmersiveButton("Mikrofon erlauben", {
+            scope.launch {
+                context.applicationContext.contentDataStore.edit { it[ContentPrefs.VOICE_RECORDING_CONSENT] = true }
+                consent = true
+                if (!hasPerm) micLauncher.launch(Manifest.permission.RECORD_AUDIO)
+            }
+        }, "placement_speaking_consent", accent = ac)
         return
     }
     val transcript = speech.finalTranscription.ifBlank { speech.liveTranscription }
-    val confirmed = if (speech.isListening) null else PlacementProduction.confirmedTranscript(item, speech.finalTranscription, speech.errorMessage)
-    if (chosenOption == null) {
-        when {
-            consent != true -> {
-                Text(
-                    "Für die Sprechaufgabe nimmt das Mikrofon deine Antwort auf. Die Erkennung läuft auf deinem Gerät, die Aufnahme verlässt es nicht.",
-                    style = LabelBody.copy(fontSize = 14.sp),
-                    color = Color.White.copy(alpha = 0.8f),
-                    modifier = Modifier.testTag("placement_speaking_consent_note")
-                )
-                Spacer(Modifier.height(12.dp))
-                ImmersiveButton("Mikrofon erlauben", {
-                    scope.launch {
-                        context.applicationContext.contentDataStore.edit { it[ContentPrefs.VOICE_RECORDING_CONSENT] = true }
-                        consent = true
-                        if (!hasPerm) micLauncher.launch(Manifest.permission.RECORD_AUDIO)
-                    }
-                }, "placement_speaking_consent", accent = ac)
-            }
-            else -> {
-                if (speech.isListening) {
-                    Text(
-                        "Aufnahme läuft … tippe auf Stop, wenn du fertig bist.",
-                        style = LabelBody.copy(fontSize = 14.sp),
-                        color = Color.White.copy(alpha = 0.8f),
-                        modifier = Modifier.testTag("placement_speaking_listening")
-                    )
-                    Spacer(Modifier.height(12.dp))
-                    ImmersiveButton("Aufnahme stoppen", { speech.stopListening() }, "placement_speaking_stop", accent = ac)
-                } else {
-                    ImmersiveButton(if (transcript.isBlank()) "Aufnahme starten" else "Neu aufnehmen", {
-                        if (hasPerm) speech.startListening() else micLauncher.launch(Manifest.permission.RECORD_AUDIO)
-                    }, "placement_speaking_record", accent = ac)
-                }
-                speech.errorMessage?.let {
-                    Spacer(Modifier.height(8.dp))
-                    Text(it, style = LabelBody.copy(fontSize = 14.sp), color = Color.White.copy(alpha = 0.75f))
-                }
-                if (transcript.isNotBlank()) {
-                    Spacer(Modifier.height(10.dp))
-                    Text(
-                        "Erkannt: „$transcript“",
-                        style = LabelBody.copy(fontSize = 14.sp, lineHeight = 20.sp),
-                        color = Color.White.copy(alpha = 0.85f),
-                        modifier = Modifier.testTag("placement_speaking_transcript")
-                    )
-                }
-                if (!speech.isListening && speech.finalTranscription.isNotBlank()) {
-                    Spacer(Modifier.height(12.dp))
-                    if (confirmed != null) {
-                        ImmersiveButton("Transkript übernehmen", { onOptionChosen(confirmed) }, "placement_speaking_submit", accent = ac)
-                    } else {
-                        Text("Das Transkript passt nicht eindeutig zur Vorlage. Nimm neu auf oder fahre ohne Wertung fort.",
-                            style = LabelBody, color = Color.White.copy(alpha = 0.8f), modifier = Modifier.testTag("placement_speaking_unmeasured"))
-                    }
-                }
-            }
-        }
-        // The way out that never strands the run: skip Sprechen, keep everything already answered (15 Dec 2026).
-        if (onSkipSpeaking != null) {
-            Spacer(Modifier.height(10.dp))
-            DsButton(
-                "Ohne weitere Transkriptwertung fortfahren",
-                onSkipSpeaking,
-                tone = DsButtonTone.Text,
-                tag = "placement_speaking_skip"
-            )
-        }
+    if (speech.isListening) {
+        ImmersiveButton("Aufnahme stoppen", { speech.stopListening() }, "placement_speaking_stop", accent = ac)
     } else {
-        val answers = if (item.referenceTextDe != null && item.acceptableAnswersDe.size <= 1) {
-            listOfNotNull(item.referenceTextDe)
-        } else item.acceptableAnswersDe
-        if (answers.isNotEmpty() && transcript.isNotBlank()) {
-            Spacer(Modifier.height(8.dp))
-            Text(
-                placementProductionFeedback(PlacementProduction.verdict(answers, item.requiredWordsDe, transcript), item.requiredWordsDe),
-                style = LabelBody.copy(fontSize = 14.sp),
-                color = Color.White.copy(alpha = 0.75f),
-                modifier = Modifier.testTag("placement_speaking_share")
-            )
-        }
+        ImmersiveButton(if (transcript.isBlank()) "Aufnahme starten" else "Neu aufnehmen", {
+            if (hasPerm) speech.startListening() else micLauncher.launch(Manifest.permission.RECORD_AUDIO)
+        }, "placement_speaking_record", accent = ac)
+    }
+    speech.errorMessage?.let { Text(it, style = LabelBody, color = Color.White.copy(alpha = 0.8f)) }
+    if (transcript.isNotBlank()) {
+        Text("Erkannt: „$transcript“", style = LabelBody, color = Color.White,
+            modifier = Modifier.testTag("placement_speaking_transcript"))
+    }
+    if (!speech.isListening && speech.finalTranscription.isNotBlank() && speech.errorMessage == null) {
+        val matches = PlacementProduction.confirmedTranscript(item, speech.finalTranscription, null) != null
+        Text(if (matches) "Das Transkript stimmt mit der Vorlage überein. Ohne Wertung."
+            else "Das Transkript stimmt nicht eindeutig mit der Vorlage überein. Ohne Wertung.",
+            style = LabelBody, color = Color.White.copy(alpha = 0.8f), modifier = Modifier.testTag("placement_transcript_demo_result"))
     }
 }
 
@@ -552,9 +489,7 @@ internal fun PlacementQuestionContent(
     onPrevious: (() -> Unit)?,
     onLater: () -> Unit,
     onOptionChosen: (Int) -> Unit,
-    onNext: () -> Unit,
-    /** Sprechen only: the learner declines the microphone; unanswered Sprechen items leave the run. */
-    onSkipSpeaking: (() -> Unit)? = null
+    onNext: () -> Unit
 ) {
     val ac = SkillAccent.Schreiben // violet: Pruefung indigo read as flat navy in renders
     var typed by rememberSaveable(item.id) { mutableStateOf("") }
@@ -660,8 +595,6 @@ internal fun PlacementQuestionContent(
                     modifier = Modifier.testTag("placement_production_share")
                 )
             }
-        } else if (item.skill == PlacementEngine.PlacementSkill.SPRECHEN) {
-            PlacementSpeakingAnswer(item, chosenOption, onOptionChosen, ac, onSkipSpeaking)
         } else Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item.options.forEachIndexed { optionIndex, option ->
                 val state = when {
@@ -728,25 +661,9 @@ private fun PlacementAdaptiveFlow(
 ) {
     var saved by rememberSaveable { mutableStateOf(viewModel.placementDraft(checkIn) ?: PlacementCat.State(System.nanoTime()).encode()) }
     var viewIndex by rememberSaveable { mutableStateOf(-1) }
-    // Scored placement (15 Dec 2026): without an on-device speech recogniser, Sprechen items are not asked and the
-    // skill is honestly reported as not measured. The learner can also decline the microphone mid-run: skipSpeaking
-    // drops every UNANSWERED Sprechen item (answers already given stay and count) and the run goes on; the result
-    // then reports Sprechen as not measured instead of stranding the placement on an unanswerable question.
-    var skipSpeaking by rememberSaveable { mutableStateOf(viewModel.placementDraftSkipSpeaking(checkIn)) }
-    val flowContext = LocalContext.current
-    // Strict on-device recognition only (integrator rule, 15 Dec 2026): the same check gates the bank in the
-    // view model, this flow and the recogniser; without it Sprechen is not measured, with NO fallback to the
-    // regular service.
-    val speakingAvailable = remember { isOnDeviceGermanRecognitionAvailable(flowContext) }
-    val askable = remember(items, speakingAvailable, skipSpeaking, saved) {
-        if (speakingAvailable && !skipSpeaking) items
-        else {
-            val answeredIds = PlacementCat.State.decode(saved)?.responses?.map { it.itemId }?.toSet() ?: emptySet()
-            items.filter { it.skill != PlacementEngine.PlacementSkill.SPRECHEN || it.id in answeredIds }
-        }
-    }
-    val itemById = remember(items) { items.associateBy { it.id } }
-    val state = remember(saved) { PlacementCat.State.decode(saved) }
+    val askable = remember(items) { PlacementCat.assessedBank(items) }
+    val itemById = remember(askable) { askable.associateBy { it.id } }
+    val state = remember(saved, items) { PlacementCat.State.decode(saved)?.let { PlacementCat.assessedState(items, it) } }
     val usable = state != null && state.responses.all { r ->
         itemById[r.itemId]?.let { r.chosenIndex in it.options.indices } == true
     }
@@ -755,9 +672,7 @@ private fun PlacementAdaptiveFlow(
             onRestart = {
                 saved = PlacementCat.State(System.nanoTime()).encode()
                 viewIndex = -1
-                skipSpeaking = false
                 viewModel.savePlacementDraft(null, checkIn)
-                viewModel.savePlacementSkipSpeaking(false, checkIn)
             }
         )
         return
@@ -766,17 +681,10 @@ private fun PlacementAdaptiveFlow(
     val current = remember(saved, askable) { PlacementCat.nextItem(askable, state, config) }
     val estimate = remember(saved, askable) { PlacementCat.estimate(askable, state, config) }
     val reviewing = viewIndex in answered.indices
-    val finished = !reviewing && current == null && answered.isNotEmpty()
+    val finished = !reviewing && current == null
 
     if (finished) {
-        // Idempotent: a restored process submits the same state again. A skipped skill is excluded the same way
-        // as during the run, so the submitted result matches what the learner saw.
-        LaunchedEffect(saved) {
-            viewModel.submitPlacement(
-                state, config, checkIn,
-                excludeUnansweredSkills = if (skipSpeaking || !speakingAvailable) setOf(PlacementEngine.PlacementSkill.SPRECHEN) else emptySet()
-            )
-        }
+        LaunchedEffect(saved) { viewModel.submitPlacement(state, config, checkIn) }
         PlacementFinishingScreen(onLater)
         return
     }
@@ -815,11 +723,7 @@ private fun PlacementAdaptiveFlow(
             viewModel.logPlacementResponse(state, next, checkIn, android.os.SystemClock.elapsedRealtime() - shownAt, config)
             viewIndex = next.responses.size - 1
         },
-        onNext = { viewIndex = if (viewIndex < answered.size - 1) viewIndex + 1 else -1 },
-        onSkipSpeaking = {
-            skipSpeaking = true
-            viewModel.savePlacementSkipSpeaking(true, checkIn)
-        }
+        onNext = { viewIndex = if (viewIndex < answered.size - 1) viewIndex + 1 else -1 }
     )
 }
 
@@ -847,6 +751,7 @@ fun PlacementScreen(
             when {
                 r != null -> PlacementResultScreen(
                     r = r,
+                    demonstration = items.firstOrNull { it.skill == PlacementEngine.PlacementSkill.SPRECHEN && it.referenceTextDe != null },
                     palette = com.example.ui.theme.LocalVibePalette.current,
                     checkIn = checkIn,
                     blendNote = blendNote,
@@ -880,7 +785,7 @@ private fun rememberCheckInComparison(r: PlacementEngine.PlacementResult): List<
     val context = LocalContext.current
     val lines by produceState(emptyList<String>(), r) {
         value = withContext(Dispatchers.IO) {
-            runCatching { checkInComparisonLines(com.example.domain.engine.ListeningTime.progressDir(context.applicationContext.filesDir)) }
+            runCatching { checkInComparisonLines(com.example.domain.engine.ListeningTime.progressDir(context.applicationContext.filesDir), latestOnly = true) }
                 .getOrDefault(emptyList())
         }
     }

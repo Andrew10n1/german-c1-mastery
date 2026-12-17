@@ -52,7 +52,9 @@ object ProgressSeries {
         val theta: Double,
         val standardError: Double,
         val bandLabelDe: String,
-        val calibrated: Boolean
+        val calibrated: Boolean,
+        /** Null in legacy records whose assessment mix was not captured. */
+        val coverageKey: String? = null
     )
 
     /** Band label for a placement theta, using the placement's own cut points. */
@@ -145,18 +147,20 @@ object ProgressSeries {
      * real measurements; no past points are invented, and weeks without a measurement are gaps.
      */
     fun level(measurements: List<LevelMeasurement>, nowMs: Long, tz: TimeZone, weeks: Int = DEFAULT_WEEKS): Series {
-        val usable = measurements.filter { it.calibrated }.sortedBy { it.timeMs }
+        val calibrated = measurements.filter { it.calibrated }.sortedBy { it.timeMs }
+        val currentCoverage = calibrated.lastOrNull()?.coverageKey
+        val usable = if (currentCoverage == null) emptyList() else calibrated.filter { it.coverageKey == currentCoverage }
         if (usable.isEmpty()) {
-            return Series(State.NO_DATA, emptyList(), "Noch keine Einstufung gespeichert. Jede abgeschlossene Einstufung wird ab jetzt als Punkt festgehalten.")
+            return Series(State.NO_DATA, emptyList(), "Noch keine Einstufung mit erfasstem Aufgabenmix. Frühere Ergebnisse bleiben gespeichert, werden aber nicht als Trend verbunden.")
         }
         val starts = weekStarts(nowMs, tz, weeks)
         val byWeek = usable.groupBy { weekStart(epochDay(it.timeMs, tz)) }
         val points = starts.map { s -> WeekPoint(s, byWeek[s]?.last()?.theta, byWeek[s]?.size ?: 0) }
         val filled = points.count { it.value != null }
         return if (filled >= MIN_LEVEL_POINTS) {
-            Series(State.OK, points, "Schätzung aus der adaptiven Einstufung, kein Prüfungsergebnis. Nur echte Messungen; Wochen ohne Einstufung bleiben leer.")
+            Series(State.OK, points, "Schätzung für vergleichbare Aufgaben. Kein Prüfungsergebnis; Wochen ohne vergleichbare Messung bleiben leer.")
         } else {
-            Series(State.NOT_ENOUGH, points, "Zu wenig Daten: Für einen Verlauf brauche ich mindestens $MIN_LEVEL_POINTS Einstufungen in verschiedenen Wochen. Bisher $filled.")
+            Series(State.NOT_ENOUGH, points, "Für einen Verlauf braucht es mindestens $MIN_LEVEL_POINTS Einstufungen mit gleichem Aufgabenmix in verschiedenen Wochen. Bisher $filled.")
         }
     }
 }

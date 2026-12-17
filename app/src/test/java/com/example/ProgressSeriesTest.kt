@@ -99,7 +99,7 @@ class ProgressSeriesTest {
 
     @Test fun levelNeverInventsPointsAndNeedsTwoWeeks() {
         assertEquals(ProgressSeries.State.NO_DATA, ProgressSeries.level(emptyList(), now, utc).state)
-        val one = listOf(ProgressSeries.LevelMeasurement(now, 0.3, 0.2, "C1.1", true))
+        val one = listOf(ProgressSeries.LevelMeasurement(now, 0.3, 0.2, "C1.1", true, "same-mix"))
         val s1 = ProgressSeries.level(one, now, utc)
         assertEquals(ProgressSeries.State.NOT_ENOUGH, s1.state)
         assertEquals(1, s1.points.count { it.value != null })
@@ -107,7 +107,7 @@ class ProgressSeriesTest {
         val uncalibrated = one + ProgressSeries.LevelMeasurement(now - 8 * day, -0.5, 0.5, "B2.1", false)
         assertEquals(ProgressSeries.State.NOT_ENOUGH, ProgressSeries.level(uncalibrated, now, utc).state)
 
-        val two = one + ProgressSeries.LevelMeasurement(now - 15 * day, -0.1, 0.3, "B2.2", true)
+        val two = one + ProgressSeries.LevelMeasurement(now - 15 * day, -0.1, 0.3, "B2.2", true, "same-mix")
         val s2 = ProgressSeries.level(two, now, utc)
         assertEquals(ProgressSeries.State.OK, s2.state)
         assertEquals(2, s2.points.count { it.value != null })
@@ -117,9 +117,9 @@ class ProgressSeriesTest {
 
     @Test fun lastMeasurementOfAWeekWins() {
         val m = listOf(
-            ProgressSeries.LevelMeasurement(now - 1 * day, 0.1, 0.2, "B2.2", true),
-            ProgressSeries.LevelMeasurement(now, 0.5, 0.2, "C1.1", true),
-            ProgressSeries.LevelMeasurement(now - 10 * day, -0.3, 0.2, "B2.2", true)
+            ProgressSeries.LevelMeasurement(now - 1 * day, 0.1, 0.2, "B2.2", true, "same-mix"),
+            ProgressSeries.LevelMeasurement(now, 0.5, 0.2, "C1.1", true, "same-mix"),
+            ProgressSeries.LevelMeasurement(now - 10 * day, -0.3, 0.2, "B2.2", true, "same-mix")
         )
         val s = ProgressSeries.level(m, now, utc)
         assertEquals(0.5, s.points.last().value!!, 1e-9)
