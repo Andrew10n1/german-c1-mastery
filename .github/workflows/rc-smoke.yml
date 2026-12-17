@@ -146,6 +146,7 @@ jobs:
               emulator-shots/cold-legacy-{v1,v2}-{first,reopen,before-explicit-leave}-receipt.png \
               emulator-shots/cold-legacy-{v1,v2}-after-explicit-leave.png \
               emulator-shots/cold-legacy-fortschritt-blocked.png \
+              emulator-shots/dc43-practice-fortschritt-blocked.png \
               emulator-shots/cold-legacy-wrong-{kind,digest}-{first,reopen}-question.png \
               emulator-shots/dc43-playback-{before,backgrounded,complete,next-reset}.png \
               emulator-shots/dc43-practice-{keyboard-variant,negation-rejected}.png \

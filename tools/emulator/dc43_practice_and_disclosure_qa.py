@@ -3,7 +3,7 @@ import re
 import sys
 import time
 
-from cold_reopen_qa import (BOOT_ACTIONS, PKG, adb, checkpoint, exact, force_stop,
+from cold_reopen_qa import (BOOT_ACTIONS, PKG, adb, checkpoint, exact, find_progress_action, force_stop,
                             has, home, instrument,
                             launch, require, snapshot, status_json, swipe_real_viewport, tap, wait)
 from daily_journey_qa import label
@@ -102,7 +102,8 @@ def practice_checks():
     launch()
     wait('dc43-practice-home', home)
     tap_label('Fortschritt öffnen', 'Fortschritt')
-    tap_label(PRACTICE)
+    ns = wait('dc43-practice-fortschritt', lambda n: has(n, 'Wo du gerade stehst.'))
+    tap(find_progress_action(ns, PRACTICE, 'fortschritt_tool_Diktat-Aufnahmen', 'dc43-practice-fortschritt-blocked'))
     wait('dc43-practice-opening', lambda n: has(n, 'Übung ohne Einstufung.') and has(n, NOTE))
     enter_input(ANSWERS[0])
     screenshot_check('dc43-playback-before', False)

@@ -1,6 +1,7 @@
 """Synthetic receipts only. Drive the released UI path outside instrumentation."""
 import hashlib
 import json
+from pathlib import Path
 import re
 import subprocess
 import sys
@@ -186,7 +187,7 @@ def real_viewport(ns):
     return max(boxes, key=lambda b: (b[2]-b[0]) * (b[3]-b[1]), default=None)
 
 
-def swipe_real_viewport(ns, direction):
+def swipe_real_viewport(ns, direction, duration_ms=550, x_fraction=45):
     box = real_viewport(ns)
     require(box is not None, 'Expected a real scrollable app viewport')
     x0, y0, x1, y1 = box
@@ -194,7 +195,8 @@ def swipe_real_viewport(ns, direction):
     start, end = (y0+height*73//100, y0+height*27//100)
     if direction == 'up':
         start, end = end, start
-    adb('shell', 'input', 'swipe', x0+(x1-x0)*45//100, start, x0+(x1-x0)*45//100, end, 550)
+    x = x0 + (x1-x0)*x_fraction//100
+    adb('shell', 'input', 'swipe', x, start, x, end, duration_ms)
     time.sleep(0.7)
 
 
@@ -229,12 +231,76 @@ def find_scrolling(ns, *texts, blocked_frame=None):
     raise AssertionError('Visible control not found in real scroll viewport: ' + texts[0])
 
 
+def progress_action(ns, title, resource_suffix):
+    """Match an actual enabled app control, including a tile's merged title plus detail."""
+    parents = {child: parent for parent in ns for child in parent if child.tag == 'node'}
+    for node in ns:
+        if node.get('package') != PKG or node.get('enabled') != 'true':
+            continue
+        fields = (node.get('text', ''), node.get('content-desc', ''))
+        match_title = any(re.search(r'(?:^|[,\n]\s*)' + re.escape(title) + r'(?:$|[,\n])', field.strip())
+                          for field in fields)
+        if not (match_title or node.get('resource-id', '').split('/')[-1] == resource_suffix):
+            continue
+        target = node
+        while target is not None and target.get('package') == PKG and target.get('enabled') == 'true':
+            if target.get('clickable') == 'true':
+                x0, y0, x1, y1 = node_box(target)
+                if x1 > x0 and y1 > y0:
+                    return target
+            target = parents.get(target)
+    return None
+
+
+def find_progress_action(ns, title, resource_suffix, blocked_frame):
+    # Prior driver switched directions after 18 slow swipes while still near the
+    # start of Werkzeuge. Advance through the actual button region before judging.
+    previous = None
+    stationary = 0
+    crossed_tools = False
+    for _ in range(48):
+        target = progress_action(ns, title, resource_suffix)
+        if target is not None:
+            return target
+        box = real_viewport(ns)
+        if box is None:
+            break
+        x0, y0, x1, y1 = box
+        local = tuple((label(n)[:85], node_box(n)[1]) for n in ns if n.get('package') == PKG
+                      and label(n) and y0 <= node_box(n)[1] < y1)
+        print(f'QA Fortschritt seek {title}: {local[:2]}...{local[-4:]}', flush=True)
+        if progress_action(ns, 'Verlauf ansehen', 'fortschritt_verlauf_entry') is not None:
+            crossed_tools = True
+            break
+        stationary = stationary + 1 if local == previous else 0
+        if stationary >= 3:
+            break
+        previous = local
+        # If a child consumes the gesture, retry along the viewport gutter.
+        swipe_real_viewport(ns, 'down', duration_ms=300, x_fraction=5 if stationary else 45)
+        ns = snapshot()
+    # Preserve this deep viewport, not the shallower position after a reverse scan.
+    snapshot(blocked_frame)
+    if crossed_tools:
+        # Small reverse sweep from the first post-tools anchor, in case the
+        # target was clipped at the viewport edge rather than absent.
+        for _ in range(5):
+            swipe_real_viewport(ns, 'up', duration_ms=450)
+            ns = snapshot()
+            target = progress_action(ns, title, resource_suffix)
+            if target is not None:
+                for suffix in ('png', 'xml'):
+                    Path('emulator-shots', f'{blocked_frame}.{suffix}').unlink(missing_ok=True)
+                return target
+    raise AssertionError(f'Fortschritt control not visible: {title}; reached Verlauf={crossed_tools}')
+
+
 def launch_checkin(stem):
     launch()
     ns = wait(stem + '-heute', home)
     tap(find_scrolling(ns, 'Fortschritt öffnen', 'Fortschritt'))
     ns = wait(stem + '-fortschritt', lambda n: has(n, 'Wo du gerade stehst.'))
-    tap(find_scrolling(ns, 'Check-in starten', blocked_frame='cold-legacy-fortschritt-blocked'))
+    tap(find_progress_action(ns, 'Check-in starten', 'checkin_start_btn', 'cold-legacy-fortschritt-blocked'))
 
 
 def open_legacy(stem):
