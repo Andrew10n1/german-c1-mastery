@@ -9,7 +9,7 @@ harness="$qa_home/harness"
 product="$qa_home/product"
 proxy_port=18763
 proxy_pid=''
-base_env=("HOME=$qa_home" "GRADLE_USER_HOME=$qa_home/gradle" "JAVA_HOME=$JAVA_HOME" "ANDROID_HOME=$ANDROID_HOME" "ANDROID_SDK_ROOT=$ANDROID_HOME" "PATH=$JAVA_HOME/bin:/usr/bin:/bin")
+base_env=("HOME=$qa_home" "GRADLE_USER_HOME=$qa_home/gradle" "JAVA_HOME=$JAVA_HOME" "ANDROID_HOME=$ANDROID_HOME" "ANDROID_USER_HOME=$qa_home/.android" "ANDROID_SDK_ROOT=$ANDROID_HOME" "PATH=$JAVA_HOME/bin:/usr/bin:/bin")
 runner_gradle=$(readlink -f "$(command -v gradle)")
 runner_gradle_dir=$(dirname "$(dirname "$runner_gradle")")
 gradle_bin="$qa_home/gradle-dist/bin/gradle"
@@ -26,7 +26,7 @@ run_gradle() {
     sudo -u sonareqa -- env -i "${base_env[@]}" "$@"
 }
 # No build task or local user data exists at this phase. The dedicated UID has no direct egress.
-sudo install -d -o sonareqa -g sonareqa -m 0755 "$qa_home" "$qa_home/gradle" "$qa_home/gradle/caches" "$harness"
+sudo install -d -o sonareqa -g sonareqa -m 0755 "$qa_home" "$qa_home/gradle" "$qa_home/gradle/caches" "$qa_home/.android" "$harness"
 # Stage only the immutable product and the four QA harness files. Source
 # checkout and runner-private ancestors remain untouched. The transfer is local only.
 test "$(git -C "$source_product" rev-parse HEAD)" = "$product_sha"
