@@ -116,12 +116,31 @@ def navigation_digest():
     return hashlib.sha256(data).hexdigest()
 
 
+def dismissed_cover_signature(ns, expected_stage):
+    # Dismissal is read-only. The live queue has no restored completed or skipped
+    # beats at index zero, so it remains on the real four-step cover until Beginnen.
+    if has(ns, REVIEW_TITLE) or home(ns) or step(ns) is not None or exact(ns, 'Beginnen') is None:
+        return None
+    app_labels = tuple(labels([n for n in ns if n.get('package') == PKG]))
+    if not any(re.search(r'\b4\s+Schritte\b', x) for x in app_labels) or not {'01', '02'}.issubset(app_labels):
+        return None
+    if expected_stage == 'REMEDIATE':
+        if not (any(x.startswith('RHETORIK') for x in app_labels) and
+                has(ns, 'Gezielte Übung noch nicht verfügbar') and
+                has(ns, 'Für dieses Lernziel ist keine geprüfte Aufgabe verfügbar.')):
+            return None
+    # Delayed transfer is not due yet. Its background is the actual ordinary
+    # live plan, not a synthetic scored prompt. Compare exact visible app cover
+    # labels on both launches, and keep persistent nav/evidence checks below.
+    return app_labels
+
+
 def reviewed(stem, method, expected_stage):
     before = clean_and_seed(method)
     require(before.get('taskStage') == expected_stage and before.get('adaptiveEvidenceCount') == 3 and
             before.get('observationsCount', 0) >= 3, 'Reviewed synthetic seed did not establish the exact cut')
     before_nav = navigation_digest()
-    resumed_step = None
+    resumed_cover = None
     for turn in ('first', 'cold'):
         name = stem + '-' + turn
         enter_daily(name)
@@ -129,14 +148,15 @@ def reviewed(stem, method, expected_stage):
         dismiss = exact(ns, 'Weiter')
         require(dismiss is not None, 'Saved-answer notice lacks Weiter')
         tap(dismiss)
-        ns = wait(name + '-after-dismissal', lambda n: not has(n, REVIEW_TITLE) and step(n) is not None)
+        ns = wait(name + '-after-dismissal', lambda n: dismissed_cover_signature(n, expected_stage) is not None)
         require(not has(ns, 'qa-reviewed-repair-item') and not has(ns, 'qa-reviewed-repair-task'),
                 'Internal fixture identifier leaked into visible UI')
-        current_step = step(ns)
-        if resumed_step is None:
-            resumed_step = current_step
+        current_cover = dismissed_cover_signature(ns, expected_stage)
+        require(current_cover is not None, 'Read-only dismissal did not leave the expected daily cover')
+        if resumed_cover is None:
+            resumed_cover = current_cover
         else:
-            require(current_step == resumed_step, 'Dismissing after cold reopen changed the daily step')
+            require(current_cover == resumed_cover, 'Dismissing after cold reopen changed the visible daily cover')
         force_stop(required_live=True)
         require(checkpoint() == before, 'Reviewed receipt, task, evidence, history or mastery changed')
         require(navigation_digest() == before_nav, 'Reviewed recovery changed durable session navigation')
