@@ -1,9 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
-harness="$GITHUB_WORKSPACE/harness/tools/emulator"
-product="$GITHUB_WORKSPACE/product"
+source_harness="$GITHUB_WORKSPACE/harness/tools/emulator"
+source_product="$GITHUB_WORKSPACE/product"
+product_sha=99ecd419e8c21abd967b67567316fc8d3310f815
 qa_uid=$(id -u sonareqa)
 qa_home="/tmp/sonare-gradle-99ecd419-${GITHUB_RUN_ID}"
+harness="$qa_home/harness"
+product="$qa_home/product"
 proxy_port=18763
 proxy_pid=''
 base_env=("HOME=$qa_home" "GRADLE_USER_HOME=$qa_home/gradle" "JAVA_HOME=$JAVA_HOME" "ANDROID_HOME=$ANDROID_HOME" "ANDROID_SDK_ROOT=$ANDROID_HOME" "PATH=$JAVA_HOME/bin:/usr/bin:/bin")
@@ -23,7 +26,18 @@ run_gradle() {
     sudo -u sonareqa -- env -i "${base_env[@]}" "$@"
 }
 # No build task or local user data exists at this phase. The dedicated UID has no direct egress.
-sudo install -d -o sonareqa -g sonareqa "$qa_home" "$qa_home/gradle" "$qa_home/gradle/caches"
+sudo install -d -o sonareqa -g sonareqa -m 0755 "$qa_home" "$qa_home/gradle" "$qa_home/gradle/caches" "$harness"
+# Stage only the immutable product and the four QA harness files. Source
+# checkout and runner-private ancestors remain untouched. The transfer is local only.
+test "$(git -C "$source_product" rev-parse HEAD)" = "$product_sha"
+# Preserve the depth-1 checkout boundary. This file-transport fetch configures no remote.
+sudo git init --quiet "$product"
+sudo env -u GIT_PROTOCOL_FROM_USER GIT_ALLOW_PROTOCOL=file GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0="$source_product"     git -C "$product" fetch --quiet --update-shallow --depth=1 --no-tags "file://$source_product" HEAD
+sudo git -C "$product" checkout --quiet --detach "$product_sha"
+sudo install -o sonareqa -g sonareqa -m 0600 "$source_product/debug.keystore" "$product/debug.keystore"
+for file in daily_journey_qa.py qa_gradle_repo_proxy.py qa_gradle_prefetch.init.gradle qa_gradle_offline_build.sh; do
+    sudo install -o sonareqa -g sonareqa -m 0644 "$source_harness/$file" "$harness/$file"
+done
 # Stage the already-provisioned, pinned Gradle; the Actions installation parent
 # is runner-private. Do not change permissions on the original tooling paths.
 test -x "$runner_gradle_dir/bin/gradle"
@@ -33,7 +47,7 @@ sudo cp -a "$runner_gradle_dir" "$qa_home/gradle-dist"
 # Copy trusted restored cache inputs into a runner-local QA-only Gradle home. Nothing is saved remotely.
 cache="${GRADLE_USER_HOME:-$HOME/.gradle}/caches"
 if [[ -d "$cache/modules-2" ]]; then sudo cp -a "$cache/modules-2" "$qa_home/gradle/caches/"; fi
-sudo chown -R sonareqa:sonareqa "$qa_home" "$product"
+sudo chown -R sonareqa:sonareqa "$qa_home"
 sudo iptables -I OUTPUT 1 -m owner --uid-owner "$qa_uid" -j REJECT
 sudo ip6tables -I OUTPUT 1 -m owner --uid-owner "$qa_uid" -j REJECT
 # Gradle's single-use JVM daemon needs local TCP IPC even with --no-daemon.
@@ -46,27 +60,44 @@ sudo iptables -C OUTPUT -m owner --uid-owner "$qa_uid" -j REJECT
 sudo ip6tables -C OUTPUT -m owner --uid-owner "$qa_uid" -j REJECT
 # Positively test launchers and traversal under the same dropped UID, with
 # off-host egress already blocked and before the repository proxy is opened.
-qa_require() {
-    if ! run_gradle test "$1" "$2"; then
-        printf '::error::QA UID lacks %s access: %s\n' "$1" "$2"
-        exit 1
+precheck_failures=0
+precheck() {
+    local label="$1"; shift
+    printf 'QA UID precheck: %s\n' "$label"
+    if ! run_gradle "$@"; then
+        printf '::error::QA UID precheck failed: %s\n' "$label"
+        precheck_failures=$((precheck_failures + 1))
     fi
 }
+qa_require() { precheck "$1 $2" test "$1" "$2"; }
 qa_require -x "$gradle_bin"
 qa_require -r "$qa_home/gradle-dist/lib/gradle-launcher-9.3.1.jar"
 qa_require -x "$JAVA_HOME/bin/java"
+qa_require -r "$JAVA_HOME/lib/modules"
 qa_require -r "$product/settings.gradle.kts"
-qa_require -r "$harness/qa_gradle_prefetch.init.gradle"
-qa_require -r "$harness/daily_journey_qa.py"
+qa_require -r "$product/gradle/libs.versions.toml"
+qa_require -r "$product/gradle/gradle-daemon-jvm.properties"
+qa_require -r "$product/app/build.gradle.kts"
+qa_require -r "$product/debug.keystore"
+qa_require -w "$product"
+qa_require -w "$qa_home/gradle/caches"
+for f in daily_journey_qa.py qa_gradle_repo_proxy.py qa_gradle_prefetch.init.gradle qa_gradle_offline_build.sh; do
+    qa_require -r "$harness/$f"
+done
+qa_require -x "$ANDROID_HOME/platform-tools/adb"
 qa_require -r "$ANDROID_HOME/platforms/android-36/android.jar"
 qa_require -r "$ANDROID_HOME/platforms/android-36.1/android.jar"
+qa_require -x "$ANDROID_HOME/build-tools/36.0.0/aapt2"
 qa_require -x "$ANDROID_HOME/build-tools/36.1.0/aapt2"
 qa_require -r "$ANDROID_HOME/ndk/28.2.13676358/source.properties"
 qa_require -x "$ANDROID_HOME/cmake/3.22.1/bin/cmake"
-run_gradle "$JAVA_HOME/bin/java" -version
-version=$(run_gradle "$gradle_bin" --offline --version)
-printf '%s\n' "$version"
-grep -Fxq 'Gradle 9.3.1' <<< "$version"
+precheck 'immutable Git HEAD and clean staged product tree' bash -c '[[ $(git rev-parse HEAD) == "$1" ]] && [[ -z $(git status --porcelain) ]]' precheck "$product_sha"
+precheck 'Java launcher' "$JAVA_HOME/bin/java" -version
+precheck 'Gradle 9.3.1 launcher offline' bash -c 'set -e; v=$("$1" --offline --version); printf "%s\n" "$v"; grep -Fxq "Gradle 9.3.1" <<< "$v"' precheck "$gradle_bin"
+if ((precheck_failures > 0)); then
+    printf '::error::%s QA UID prechecks failed; no repository or guest started\n' "$precheck_failures"
+    exit 1
+fi
 ready="$RUNNER_TEMP/sonare-proxy.ready"
 rm -f "$ready"
 python3 "$harness/qa_gradle_repo_proxy.py" "$proxy_port" "$ready" &
