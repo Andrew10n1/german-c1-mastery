@@ -54,7 +54,7 @@ env:
 jobs:
   scripts:
     name: Script checks
-    runs-on: ubuntu-latest
+    runs-on: [bp-ubuntu-24-x64-4x, bp-kvm]
     timeout-minutes: 15
     steps:
       - name: Check out source
@@ -80,7 +80,7 @@ jobs:
 
   unit-tests:
     name: Unit tests (shard ${{ matrix.shard }}/4) and androidTest compile
-    runs-on: ubuntu-latest
+    runs-on: [bp-ubuntu-24-x64-4x, bp-kvm]
     timeout-minutes: 20
     strategy:
       fail-fast: false
@@ -391,7 +391,7 @@ jobs:
     name: Android lint
     if: github.event_name == 'pull_request' || inputs.full
     needs: unit-tests
-    runs-on: ubuntu-latest
+    runs-on: [bp-ubuntu-24-x64-4x, bp-kvm]
     timeout-minutes: 45
     steps:
       - name: Check out source
@@ -464,7 +464,7 @@ jobs:
   benchmark:
     name: Macrobenchmark R8 gate
     if: github.event_name == 'pull_request' || inputs.full
-    runs-on: ubuntu-latest
+    runs-on: [bp-ubuntu-24-x64-4x, bp-kvm]
     timeout-minutes: 60
     steps:
       - name: Check out source
@@ -507,7 +507,7 @@ jobs:
   size-gate:
     name: APK size and dex gate
     if: inputs.full
-    runs-on: ubuntu-latest
+    runs-on: [bp-ubuntu-24-x64-4x, bp-kvm]
     timeout-minutes: 40
     steps:
       - name: Check out source
