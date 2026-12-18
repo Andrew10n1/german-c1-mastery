@@ -304,6 +304,7 @@ fun ProfileScreen(
             accent = SkillAccent.Lesen,
             tag = "archive_library_toggle",
             onClick = { libraryExpanded = !libraryExpanded },
+            sectionExpanded = libraryExpanded,
             trailing = { ArchiveChevron(expanded = libraryExpanded) }
         )
         if (libraryExpanded) {
@@ -360,6 +361,7 @@ fun ProfileScreen(
             accent = SkillAccent.Hoeren,
             tag = "archive_settings_toggle",
             onClick = { settingsExpanded = !settingsExpanded },
+            sectionExpanded = settingsExpanded,
             trailing = { ArchiveChevron(expanded = settingsExpanded) }
         )
 
@@ -1061,7 +1063,8 @@ private fun ArchiveChevron(expanded: Boolean) {
     // Premium pass (12 Dec 2026): one chevron that turns on a spring instead of swapping glyphs.
     val turn by androidx.compose.animation.core.animateFloatAsState(
         targetValue = if (expanded) 180f else 0f,
-        animationSpec = androidx.compose.animation.core.spring(dampingRatio = 0.72f, stiffness = 380f),
+        animationSpec = if (com.example.ui.theme.renderAnimationsStatic || !com.example.ui.ds.LocalSonareReveal.current)
+            androidx.compose.animation.core.snap() else androidx.compose.animation.core.spring(dampingRatio = 0.72f, stiffness = 380f),
         label = "archive_chevron"
     )
     Icon(

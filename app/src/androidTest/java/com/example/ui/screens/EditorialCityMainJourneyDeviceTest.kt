@@ -6,6 +6,8 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
@@ -37,8 +39,15 @@ class EditorialCityMainJourneyDeviceTest {
             dir.resolve("$name.png").outputStream().use { assertTrue(shot.compress(Bitmap.CompressFormat.PNG, 100, it)) }
             return shot
         }
-        // Let launch settle with the normal runner guard. No provider or account is needed for any assertion.
-        compose.waitUntil(30_000) { compose.onAllNodesWithTag("nav_session").fetchSemanticsNodes().isNotEmpty() }
+        // Use first-run UI, not hidden preference injection. Fresh guests genuinely show these routes.
+        fun has(tag: String) = compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
+        compose.waitUntil(30_000) { has("nav_session") || has("sonare_welcome_start") || has("flow_skip") }
+        if (has("sonare_welcome_start")) {
+            compose.onNodeWithTag("sonare_welcome_start").performScrollTo().performClick()
+            compose.waitUntil(20_000) { has("nav_session") || has("flow_skip") }
+        }
+        if (has("flow_skip")) compose.onNodeWithTag("flow_skip").performClick()
+        compose.waitUntil(20_000) { has("nav_session") }
         compose.mainClock.autoAdvance = false
         staticFramesRequestedByTestRunner = false
         try {
@@ -66,12 +75,23 @@ class EditorialCityMainJourneyDeviceTest {
             compose.onNodeWithText("Dein Profil.").assertIsDisplayed()
             compose.onNodeWithTag("sonare_city_world_window").assertIsDisplayed()
             frame("05-profil")
+            val settings = compose.onNodeWithTag("archive_settings_toggle")
+            settings.performScrollTo()
+            settings.performClick()
+            compose.mainClock.advanceTimeBy(380)
+            assertTrue(compose.onAllNodesWithText("Optionaler Lernkontext").fetchSemanticsNodes().isNotEmpty())
+            compose.onNodeWithText("Optionaler Lernkontext").performScrollTo().assertIsDisplayed()
+            frame("05b-profil-settings-open")
+            settings.performScrollTo()
+            settings.performClick()
+            compose.mainClock.advanceTimeBy(380)
+            assertTrue(compose.onAllNodesWithText("Optionaler Lernkontext").fetchSemanticsNodes().isEmpty())
             compose.onNodeWithTag("nav_library").performClick()
             compose.mainClock.advanceTimeBy(650)
             compose.onNodeWithText("Fundstücke").assertIsDisplayed()
             assertEquals(fixed, dockBounds())
             frame("06-bibliothek")
-            println("SONARE_CITY_MAIN_WITNESS=PASS dock=fixed roots=4 ordinary_profile=visible")
+            println("SONARE_CITY_MAIN_WITNESS=PASS dock=fixed roots=4 ordinary_profile_settings=open_close")
         } finally {
             staticFramesRequestedByTestRunner = beforeStatic
             compose.mainClock.autoAdvance = true

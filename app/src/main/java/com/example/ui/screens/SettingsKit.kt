@@ -16,13 +16,16 @@ import com.example.ui.ds.DaylightLabel
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.border
 import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import com.example.ui.ds.SkillAccent
 import com.example.ui.ds.SonareCinema
@@ -102,14 +105,27 @@ internal fun ProfileHubRow(
     tag: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    sectionExpanded: Boolean? = null,
     trailing: @Composable () -> Unit = {}
 ) {
+    val showMotion = com.example.ui.ds.LocalSonareReveal.current && !com.example.ui.theme.renderAnimationsStatic
+    val hinge by androidx.compose.animation.core.animateFloatAsState(
+        if (sectionExpanded == true) 1f else 0f,
+        animationSpec = androidx.compose.animation.core.tween(if (showMotion) 320 else 0,
+            easing = com.example.ui.ds.SonareMotion.EaseEnter), label = "profile_archive_hinge"
+    )
+    val liveSection = if (sectionExpanded == null) Modifier else Modifier
+        .drawBehind {
+            drawDeskPlanes(hinge, com.example.ui.ds.SonareColor.AccentText.copy(alpha = .58f), SonareColor.Surface1)
+        }
+        .semantics { stateDescription = if (sectionExpanded) "Geöffnet" else "Geschlossen" }
     Row(
         modifier = modifier
             .fillMaxWidth()
             .heightIn(min = SonareSize.rowMin)
             .clip(SonareRadius.CardShape)
             .background(SonareColor.Surface1)
+            .then(liveSection)
             .border(1.dp, SonareCinema.rimBrush(), SonareRadius.CardShape)
             .pressScale(onClick)
             .testTag(tag)

@@ -866,6 +866,14 @@ private fun FortschrittHero(
         modifier = Modifier
             .bleedWidth(18.dp)
     ) {
+        val room = LocalEditorialCityFrame.current
+        if (room != null) {
+            // The report is a ruled work surface, not a second copy of the street or a new progress metric.
+            androidx.compose.foundation.layout.Box(Modifier.matchParentSize()) {
+                EditorialDeskPlane(1f, height = 166.dp, tint = com.example.ui.ds.PaletteB.AccentVioletLight,
+                    fadeTo = com.example.ui.ds.PaletteB.BgBase, witnessTag = "fortschritt_editorial_desk", settleOnEntry = true)
+            }
+        }
         // Haze source kept (glass panels below sample it).
         androidx.compose.foundation.layout.Box(Modifier.matchParentSize().haze(hazeState))
         Column(

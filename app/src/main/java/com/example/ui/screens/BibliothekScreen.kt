@@ -106,6 +106,7 @@ fun BibliothekScreen(
     var filter by rememberSaveable { mutableStateOf(0) }
     BibliothekPage(
         modifier = modifier,
+        archivePosition = if (filter == 0) 0f else 1f,
         hero = {
         BibliothekHero(
             summary = when {
@@ -652,6 +653,7 @@ private fun EmptyBibliothek(onExploreMore: () -> Unit) {
 @Composable
 private fun BibliothekPage(
     modifier: Modifier = Modifier,
+    archivePosition: Float,
     hero: @Composable () -> Unit,
     content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit
 ) {
@@ -661,16 +663,20 @@ private fun BibliothekPage(
         Box(modifier = modifier.fillMaxSize().background(SbeColors.Canvas)) {
             Column(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
                 hero()
-                Column(
-                    modifier = Modifier
-                        .align(Alignment.CenterHorizontally)
-                        .widthIn(max = 620.dp)
-                        .fillMaxWidth()
-                        .padding(horizontal = 20.dp)
-                        .padding(top = DsSpace.lg, bottom = 120.dp),
-                    verticalArrangement = Arrangement.spacedBy(DsSpace.sectionGap),
-                    content = content
-                )
+                Box(Modifier.fillMaxWidth()) {
+                    // The moving shelf sits behind the real tabs and collection, with no extra layout height.
+                    EditorialDeskPlane(archivePosition, fadeTo = SbeColors.Canvas, witnessTag = "library_archive_scene")
+                    Column(
+                        modifier = Modifier
+                            .align(Alignment.TopCenter)
+                            .widthIn(max = 620.dp)
+                            .fillMaxWidth()
+                            .padding(horizontal = 20.dp)
+                            .padding(top = DsSpace.lg, bottom = 120.dp),
+                        verticalArrangement = Arrangement.spacedBy(DsSpace.sectionGap),
+                        content = content
+                    )
+                }
             }
         }
     }
@@ -699,7 +705,8 @@ private fun BibliothekFilterChips(selected: Int, onSelect: (Int) -> Unit) {
         val half = (maxWidth - 4.dp) / 2
         val x by androidx.compose.animation.core.animateDpAsState(
             targetValue = if (selected == 0) 0.dp else half + 4.dp,
-            animationSpec = androidx.compose.animation.core.spring(dampingRatio = 0.78f, stiffness = 420f),
+            animationSpec = if (com.example.ui.theme.renderAnimationsStatic || !com.example.ui.ds.LocalSonareReveal.current)
+                androidx.compose.animation.core.snap() else androidx.compose.animation.core.spring(dampingRatio = 0.78f, stiffness = 420f),
             label = "library_segment"
         )
         Box(
