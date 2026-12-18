@@ -57,6 +57,7 @@ fun DiagnosticController.projectAuthenticLesson(
                 if (isRefine && originalResponse.isBlank()) return@mapNotNull null
                 val templatePrompt = template.adaptiveProductionPrompts.first()
                 val context = when {
+                    template.authenticPracticeOnly -> templatePrompt.contextDe
                     isRetain -> ""
                     isRefine -> buildString {
                         append("DEINE ERSTFASSUNG AUS DEM PRODUKTIONS-SCHRITT:\\n")
@@ -78,13 +79,14 @@ fun DiagnosticController.projectAuthenticLesson(
                     else -> payload.optString("contextDe").ifBlank { templatePrompt.contextDe }
                 }
                 val instruction = when {
+                    template.authenticPracticeOnly -> templatePrompt.instructionDe
                     stage.ordinal == SessionPhase.DISCOVER.ordinal ||
                         stage.ordinal == SessionPhase.LISTEN.ordinal ||
                         stage.ordinal == SessionPhase.PRODUCE.ordinal ||
                         isRefine || isRetain -> templatePrompt.instructionDe
                     else -> payload.getString("instructionDe")
                 }
-                val displayTitle = if (isRetain || isRefine ||
+                val displayTitle = if (template.authenticPracticeOnly || isRetain || isRefine ||
                     stage.ordinal == SessionPhase.DISCOVER.ordinal ||
                     stage.ordinal == SessionPhase.LISTEN.ordinal ||
                     stage.ordinal == SessionPhase.PRODUCE.ordinal
@@ -92,6 +94,7 @@ fun DiagnosticController.projectAuthenticLesson(
                 template.copy(
                     title = displayTitle,
                     controllerReason = when {
+                        template.authenticPracticeOnly -> "Vorbereitung auf den Hörbeitrag ohne Wertung"
                         isRetain -> "Geschlossener Abruf ohne vorherige Antworten oder Quellmaterial"
                         else -> "Geordnete, bewertete Lernaufgabe aus einer gemeinsamen authentischen Audioquelle"
                     },
@@ -101,15 +104,22 @@ fun DiagnosticController.projectAuthenticLesson(
                     estimatedMinutes = template.estimatedMinutes,
                     adaptation = template.adaptation?.copy(
                         modifiedConstraintDe = instruction,
-                        adaptationBadge = if (lesson.generationState == "READY") "KI · GEPRÜFTE LERNAUFGABE" else "ORIGINALE LERNAUFGABE"
+                        adaptationBadge = when {
+                            template.authenticPracticeOnly -> "VORBEREITUNG · OHNE WERTUNG"
+                            lesson.generationState == "READY" -> "KI · GEPRÜFTE LERNAUFGABE"
+                            else -> "ORIGINALE LERNAUFGABE"
+                        }
                     ),
                     authenticLessonId = lesson.lessonId, authenticLessonStageId = stage.stageId,
                     authenticLessonStageOrdinal = stage.ordinal,
                     adaptiveProductionPrompts = listOf(AdaptiveProductionPrompt(
-                        stage.stageId, stage.ordinal, skill, displayTitle,
+                        stage.stageId, stage.ordinal, if (template.authenticPracticeOnly) templatePrompt.skill else skill, displayTitle,
                         context, instruction,
-                        payload.optString("objectiveDe", templatePrompt.targetObjectiveDe), lesson.sourceTitle, lesson.sourceUrl,
-                        sourceResourceAccessNote = "Lernaufgabe: " + payload.optString("provenance") + ". Externe Medienquelle separat prüfen."
+                        if (template.authenticPracticeOnly) templatePrompt.targetObjectiveDe
+                            else payload.optString("objectiveDe", templatePrompt.targetObjectiveDe),
+                        lesson.sourceTitle, lesson.sourceUrl,
+                        sourceResourceAccessNote = if (template.authenticPracticeOnly) "Hörvorbereitung ohne Wertung. Die Folge bleibt beim Anbieter."
+                            else "Lernaufgabe: " + payload.optString("provenance") + ". Externe Medienquelle separat prüfen."
                     ))
                 )
             }
@@ -205,6 +215,36 @@ suspend fun DiagnosticController.assessAuthenticLessonStageLocked(lessonId: Stri
         val json = JSONObject(stage.payloadJson)
         val skill = C1SkillDomain.fromId(stage.skillId)
             ?: return Result.failure(IllegalStateException("Unknown stage skill"))
+        val mission = curriculum.getAuthenticListeningMissions().firstOrNull { it.id == lesson.resourceId }
+        if (mission != null && AuthenticLessonEngine.isListenOnlyPreparation(mission, stage.ordinal)) {
+            return Result.failure(IllegalStateException("Diese Hörvorbereitung wird nicht bewertet."))
+        }
+        val publisherText = if (lesson.provenance == "AUTHENTIC_ARTICLE") {
+            runCatching { JSONObject(lesson.validatedPayloadJson) }.getOrNull()?.let { config ->
+                config.optString("sourceExcerptDe").takeIf {
+                    it.trim().length >= 180 && config.optString("sourceEvidenceType") == "PUBLISHER_BODY_EXCERPT"
+                }
+            }
+        } else null
+        val publisherTranscriptContext = if (skill == C1SkillDomain.READING &&
+            stage.ordinal == SessionPhase.INPUT.ordinal && mission != null && AuthenticLessonEngine.hasPublisherTranscript(mission)
+        ) {
+            val duration = runCatching { JSONObject(lesson.validatedPayloadJson).optInt("requestedMinutes", 35) }
+                .getOrDefault(35).coerceIn(5, 60)
+            AuthenticLessonEngine.assembleFromMission(mission, lesson.epochDay, duration).beats
+                .getOrNull(stage.ordinal)?.adaptiveProductionPrompts?.firstOrNull()?.contextDe
+        } else null
+        if (skill == C1SkillDomain.READING) {
+            val anchoredArticle = publisherText != null &&
+                json.optString("sourceEvidenceType") == "PUBLISHER_BODY_EXCERPT" &&
+                json.optString("sourceResourceId") == lesson.resourceId
+            val anchoredTranscript = publisherTranscriptContext != null &&
+                json.optString("contextDe") == publisherTranscriptContext
+            if (!anchoredArticle && !anchoredTranscript) {
+                return Result.failure(IllegalStateException("Ohne verfügbaren Originaltext gibt es keine Lesebewertung."))
+            }
+        }
+        // Validate local provenance here; do not add publisher excerpts to the evaluator payload.
         val prompt = AdaptiveProductionPrompt(
             stage.stageId,
             stage.ordinal,
@@ -222,7 +262,6 @@ suspend fun DiagnosticController.assessAuthenticLessonStageLocked(lessonId: Stri
         if (assessed.isFailure) return assessed
         return try {
             val result = assessed.getOrThrow()
-            val mission = curriculum.getAuthenticListeningMissions().firstOrNull { it.id == lesson.resourceId }
             val targetPillar = C1Pillar.entries.firstOrNull { it.id == json.optString("targetPillar") }
             val observationId = "lesson-evidence:$stageId"
             recordLearningObservation(

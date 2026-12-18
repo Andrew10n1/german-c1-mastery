@@ -35,6 +35,7 @@ internal fun AuthenticStageResponseCard(
     assessmentState: AuthenticAssessmentUiState,
     pillarColor: Color,
     onSubmit: (String) -> Unit,
+    onCompletePreparation: () -> Unit,
     onAdvance: () -> Unit
 ) {
     val palette = LocalVibePalette.current
@@ -42,9 +43,28 @@ internal fun AuthenticStageResponseCard(
     var response by rememberSaveable(stageId) { mutableStateOf("") }
     val stageState = when (assessmentState) {
         is AuthenticAssessmentUiState.Loading -> assessmentState.takeIf { it.stageId == stageId }
+        is AuthenticAssessmentUiState.PreparationComplete -> assessmentState.takeIf { it.stageId == stageId }
         is AuthenticAssessmentUiState.Success -> assessmentState.takeIf { it.stageId == stageId }
         is AuthenticAssessmentUiState.Error -> assessmentState.takeIf { it.stageId == stageId }
         AuthenticAssessmentUiState.Idle -> null
+    }
+    if (beat.authenticPracticeOnly) {
+        val advanceState = stageState as? AuthenticAssessmentUiState.PreparationComplete
+        androidx.compose.runtime.LaunchedEffect(advanceState) {
+            if (advanceState != null) onAdvance()
+        }
+        Column(Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md)) {
+            Text("Diese Vorbereitung zählt nicht zu deinem Lernstand.", style = MaterialTheme.typography.bodyMedium)
+            (stageState as? AuthenticAssessmentUiState.Error)?.let {
+                Text(it.message, color = palette.accentFor(DsMood.DANGER))
+            }
+            com.example.ui.ds.AppButton(
+                "Ohne Wertung weiter", onCompletePreparation,
+                enabled = stageState !is AuthenticAssessmentUiState.Loading && advanceState == null,
+                tag = "authentic_prepare_continue"
+            )
+        }
+        return
     }
     Surface(
         modifier = Modifier

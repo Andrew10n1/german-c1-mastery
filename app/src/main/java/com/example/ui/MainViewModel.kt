@@ -1402,6 +1402,23 @@ class MainViewModel internal constructor(
         }
     }
 
+    fun completeAuthenticLessonPreparation(lessonId: String, stageId: String) {
+        val requestId = ++authenticAssessmentRequestId
+        launchGuarded {
+            _authenticAssessmentState.value = AuthenticAssessmentUiState.Loading(stageId)
+            val completed = try {
+                diagnosticController.completeAuthenticLessonPreparation(lessonId, stageId)
+            } catch (error: CancellationException) {
+                throw error
+            } catch (_: Exception) {
+                false
+            }
+            if (requestId != authenticAssessmentRequestId) return@launchGuarded
+            _authenticAssessmentState.value = if (completed) AuthenticAssessmentUiState.PreparationComplete(stageId)
+                else AuthenticAssessmentUiState.Error(stageId, "Der Schritt konnte nicht gespeichert werden. Versuch es noch einmal.")
+        }
+    }
+
     fun submitAuthenticLessonStage(lessonId: String, stageId: String, response: String) {
         if (response.isBlank()) {
             _authenticAssessmentState.value = AuthenticAssessmentUiState.Error(stageId, "Bitte gib zuerst eine Antwort ein.")
