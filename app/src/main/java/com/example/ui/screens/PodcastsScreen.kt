@@ -21,6 +21,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -49,6 +51,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.UriHandler
 import androidx.compose.ui.platform.testTag
@@ -89,6 +92,7 @@ import com.example.ui.ds.AppButtonStyle
 import com.example.ui.ds.DaylightLabel
 import com.example.ui.ds.StateBlock
 import com.example.ui.ds.StateBlockVariant
+import com.example.ui.ds.screenHeading
 import androidx.compose.runtime.LaunchedEffect
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -183,7 +187,7 @@ fun PodcastsScreen(
     val liveFeed = registryFeeds.firstOrNull { it.id == liveFeedId }
     var selectedId by rememberSaveable { mutableStateOf(initialEntryId) }
     var videoFeedId by rememberSaveable { mutableStateOf<String?>(null) }
-    var ytChannelId by rememberSaveable { mutableStateOf<String?>(null) }
+    var ytChannelId by rememberSaveable { mutableStateOf(initialYouTubeChannelId) }
     var directChannel by rememberSaveable { mutableStateOf(initialYouTubeChannelId != null) }
     LaunchedEffect(initialYouTubeChannelId) {
         if (initialYouTubeChannelId != null) {
@@ -196,6 +200,7 @@ fun PodcastsScreen(
     val ready = state as? PodcastsLoad.Ready
     val selected = ready?.catalogue?.entry(selectedId.orEmpty())
     val videoFeed = videoFeeds.firstOrNull { it.id == videoFeedId }
+    val videoListPosition = rememberLazyListState()
     val keepEditorialCover = continueExploreCover && !videoOnly && videoFeed == null && ytChannel == null && liveFeed == null
 
     // System back steps from a detail view into the list before the screen is left.
@@ -210,7 +215,7 @@ fun PodcastsScreen(
 
     Box(modifier.fillMaxSize().background(SbeColors.Canvas).testTag("podcasts")) {
         // Hören colour world (owner decision 12 Dec 2026): deep harbour blue behind the shows and the player.
-        com.example.ui.ds.SonareRoomStage(com.example.ui.ds.SonareRooms.Hoeren, Modifier.matchParentSize())
+        if (!videoOnly) com.example.ui.ds.SonareRoomStage(com.example.ui.ds.SonareRooms.Hoeren, Modifier.matchParentSize())
         Column(Modifier.fillMaxSize().statusBarsPadding()) {
             PodcastsTopBar(
                 kicker = if (videoOnly || videoFeed != null || ytChannel != null) "Video" else "Podcasts",
@@ -222,20 +227,26 @@ fun PodcastsScreen(
                 keepAboveArtwork = keepEditorialCover
             )
             if (keepEditorialCover) PodcastRoomCover(isEpisode = selected != null)
+            if (videoOnly) VideoCatalogueCover(
+                title = ytChannel?.name ?: videoFeed?.name ?: "Video-Mediathek",
+                label = ytChannel?.categoryDe ?: videoFeed?.categoryDe ?: "Entdecken",
+                depth = when { ytChannel != null -> .76f; videoFeed != null -> .57f; else -> .16f }
+            )
             if (liveFeed != null) {
                 LiveFeedDetail(
                     liveFeed, online = liveOnline, episodesSource = liveEpisodes, player = livePlayer,
                     onWordTapped = onWordTapped, modifier = Modifier.weight(1f)
                 )
             } else if (ytChannel != null) {
-                YouTubeChannelDetail(ytChannel, online = liveOnline, videosSource = youTubeVideos, onWordTapped = onWordTapped, modifier = Modifier.weight(1f))
+                YouTubeChannelDetail(ytChannel, online = liveOnline, videosSource = youTubeVideos, onWordTapped = onWordTapped, modifier = Modifier.weight(1f), showHeading = !videoOnly)
             } else if (videoFeed != null) {
-                VideoFeedDetail(videoFeed, online = liveOnline, episodesSource = videoEpisodes, modifier = Modifier.weight(1f))
+                VideoFeedDetail(videoFeed, online = liveOnline, episodesSource = videoEpisodes, modifier = Modifier.weight(1f), showHeading = !videoOnly)
             } else if (videoOnly) {
                 PodcastList(
                     catalogue = null, online = liveOnline, onOpen = {}, videoFeeds = videoFeeds,
                     onOpenVideoFeed = { videoFeedId = it.id }, youTubeChannels = youTubeChannels,
-                    onOpenYouTubeChannel = { ytChannelId = it.id }, modifier = Modifier.weight(1f)
+                    onOpenYouTubeChannel = { ytChannelId = it.id }, modifier = Modifier.weight(1f),
+                    showHarbourCover = false, dedicatedVideo = true, listPosition = videoListPosition
                 )
             } else when (val s = state) {
                 PodcastsLoad.Loading -> StateBlock(
@@ -397,7 +408,9 @@ private fun PodcastList(
     liveFeeds: List<com.example.audio.LiveFeed> = emptyList(),
     onOpenLiveFeed: (com.example.audio.LiveFeed) -> Unit = {},
     modifier: Modifier = Modifier,
-    showHarbourCover: Boolean = true
+    showHarbourCover: Boolean = true,
+    dedicatedVideo: Boolean = false,
+    listPosition: LazyListState = rememberLazyListState()
 ) {
     var liveFeedsExpanded by rememberSaveable { mutableStateOf(false) }
     val featured = remember(catalogue) { catalogue?.let { podcastFeaturedEntry(it) } }
@@ -410,6 +423,7 @@ private fun PodcastList(
     }
     Box(modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
         LazyColumn(
+            state = listPosition,
             modifier = Modifier.widthIn(max = 620.dp).fillMaxSize().testTag("podcasts_list"),
             contentPadding = androidx.compose.foundation.layout.PaddingValues(
                 start = 20.dp, end = 20.dp, top = 8.dp, bottom = 28.dp
@@ -426,8 +440,10 @@ private fun PodcastList(
                         )
                         Spacer(Modifier.height(14.dp))
                     }
-                    SbeTitle(text = if (catalogue == null) "Video-Mediathek" else "Echtes Deutsch im Gespräch", size = 40.sp, maxLines = 3)
-                    Spacer(Modifier.height(10.dp))
+                    if (!dedicatedVideo) {
+                        SbeTitle(text = if (catalogue == null) "Video-Mediathek" else "Echtes Deutsch im Gespräch", size = 40.sp, maxLines = 3)
+                        Spacer(Modifier.height(10.dp))
+                    }
                     PodBody(
                         if (catalogue == null) "Sendungen und Kanäle aus dem deutschsprachigen Raum."
                         else "Gespräche, Vorträge und Dokus. Zu jeder Folge siehst du die Quelle."
@@ -440,6 +456,9 @@ private fun PodcastList(
                         )
                     }
                 }
+            }
+            if (dedicatedVideo && videoFeeds.isEmpty() && youTubeChannels.isEmpty()) item(key = "empty-video-sources") {
+                InsightEmpty("Keine Videosender verfügbar", "Die Mediathek enthält noch keine Quellen.", tag = "video_catalogue_empty")
             }
             featured?.let { f ->
                 item(key = "featured_${f.id}") {
@@ -1164,6 +1183,26 @@ internal fun OfflineNotice(text: String, tag: String) {
 // ---------------------------------------------------------------------------------------------
 
 @Composable
+private fun VideoCatalogueCover(title: String, label: String, depth: Float) {
+    val compact = LocalDensity.current.fontScale > 1.2f
+    val chapter = rememberSonareCinematicChapter(depth)
+    Box(Modifier.fillMaxWidth().padding(horizontal = 20.dp), contentAlignment = Alignment.TopCenter) {
+        Box(Modifier.widthIn(max = 620.dp).fillMaxWidth().testTag("video_catalogue_stage")) {
+            SonareCinematicBay(chapter, if (compact) 106.dp else 172.dp, if (compact) .49f else .85f,
+                photoRes = com.example.ui.ds.DaylightPlaces.hamburg, textLegibilityFade = if (compact) .87f else .63f)
+            Column(Modifier.fillMaxWidth().heightIn(min = if (compact) 97.dp else 161.dp)
+                .padding(start = 6.dp, end = 8.dp, top = if (compact) 20.dp else 54.dp, bottom = 12.dp),
+                verticalArrangement = Arrangement.Bottom) {
+                Text(label.uppercase(java.util.Locale.GERMAN), style = DaylightLabel.copy(fontSize = 12.sp),
+                    color = SbeColors.AccentText)
+                Text(title, style = com.example.ui.ds.daylightSerif(if (compact) 27.sp else 44.sp, lineHeightEm = 1.02f),
+                    color = Color.White, modifier = Modifier.screenHeading().testTag("video_catalogue_stage_title"))
+            }
+        }
+    }
+}
+
+@Composable
 private fun VideoFeedCard(feed: com.example.audio.PodcastFeedSpec, onClick: () -> Unit) {
     val shape = RoundedCornerShape(16.dp)
     Column(
@@ -1178,8 +1217,9 @@ private fun VideoFeedCard(feed: com.example.audio.PodcastFeedSpec, onClick: () -
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
-        Text(feed.name, style = com.example.ui.ds.daylightSerif(22.sp), color = SbeColors.TextPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        Text(feed.name, style = com.example.ui.ds.daylightSerif(22.sp), color = SbeColors.TextPrimary)
         PodBody(feed.categoryDe, color = SbeColors.TextSecondary, size = 13.sp)
+        PodBody("Folgen anzeigen", color = SbeColors.AccentText, size = 13.sp)
     }
 }
 
@@ -1194,7 +1234,8 @@ private fun VideoFeedDetail(
     feed: com.example.audio.PodcastFeedSpec,
     online: Boolean,
     episodesSource: (suspend (com.example.audio.PodcastFeedSpec) -> Result<List<PodcastEpisodeItem>>)?,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    showHeading: Boolean = true
 ) {
     val context = LocalContext.current
     val uri = LocalUriHandler.current
@@ -1207,7 +1248,8 @@ private fun VideoFeedDetail(
             onFailure = { VideoFeedLoad.Failed }
         )
     }
-    var playing by rememberSaveable(feed.id) { mutableStateOf<String?>(null) }
+    var playing by remember(feed.id) { mutableStateOf<String?>(null) }
+    LaunchedEffect(online) { if (!online) playing = null }
     // StateBlock scrolls on its own, so loading and error states sit outside the scrolling column.
     when (val l = load) {
         VideoFeedLoad.Loading -> {
@@ -1223,7 +1265,7 @@ private fun VideoFeedDetail(
             )
             return
         }
-        is VideoFeedLoad.Ready -> VideoFeedEpisodes(feed, l.episodes, online, playing, { playing = it }, { uri.openSafely(feed.websiteUrl) }, modifier)
+        is VideoFeedLoad.Ready -> VideoFeedEpisodes(feed, l.episodes, online, playing, { playing = it }, { uri.openSafely(feed.websiteUrl) }, modifier, showHeading)
     }
 }
 
@@ -1235,7 +1277,8 @@ private fun VideoFeedEpisodes(
     playing: String?,
     onPlaying: (String?) -> Unit,
     onOpenWebsite: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    showHeading: Boolean = true
 ) {
     Box(modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
         Column(
@@ -1248,28 +1291,32 @@ private fun VideoFeedEpisodes(
                 .testTag("video_feed_detail_${feed.id}"),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            SbeKicker(feed.categoryDe)
-            SbeTitle(text = feed.name, size = 32.sp, maxLines = 3)
+            if (showHeading) {
+                SbeKicker(feed.categoryDe)
+                SbeTitle(text = feed.name, size = 32.sp, maxLines = 3)
+            }
             if (!online) {
                 OfflineNotice("Für das Video brauchst du eine Internetverbindung.", tag = "video_feed_offline")
             }
             if (episodes.isEmpty()) {
-                PodBody("In diesem Feed ist gerade keine Videodatei, die die App abspielen darf.", color = SbeColors.TextSecondary)
+                InsightEmpty("Keine abspielbaren Folgen", "In diesem Feed ist gerade keine Videodatei, die die App abspielen darf.",
+                    tag = "video_feed_empty")
             }
             episodes.forEach { ep ->
-                val isPlaying = playing == ep.videoUrl
+                val isPlaying = online && playing == ep.videoUrl
                 val shape = RoundedCornerShape(16.dp)
                 Column(
                     Modifier.fillMaxWidth()
-                        .sbePress(onClick = { onPlaying(if (isPlaying) null else ep.videoUrl) }, onClickLabel = if (isPlaying) "Video schließen" else "Video abspielen")
+                        .sbePress(onClick = { onPlaying(if (isPlaying) null else ep.videoUrl) }, onClickLabel = if (isPlaying) "Video schließen" else "Video abspielen", enabled = online)
                         .testTag("video_episode_${ep.videoUrl.hashCode().toUInt()}")
                         .clip(shape).background(SbeColors.Surface1).border(1.dp, SbeColors.Hairline, shape).padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    Text(ep.title, style = com.example.ui.ds.daylightSerif(20.sp), color = SbeColors.TextPrimary, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                    Text(ep.title, style = com.example.ui.ds.daylightSerif(20.sp), color = SbeColors.TextPrimary)
                     val meta = listOf(ep.pubDate, ep.durationLabel.takeIf { it != "—" }.orEmpty()).filter { it.isNotBlank() }.joinToString(" · ")
                     if (meta.isNotEmpty()) PodBody(meta, color = SbeColors.TextSecondary, size = 13.sp)
                     if (ep.summaryDe.isNotBlank()) PodBody(ep.summaryDe, color = SbeColors.TextSecondary, size = 14.sp)
+                    VideoPlaybackCaption(online, isPlaying)
                 }
                 if (isPlaying) {
                     com.example.ui.components.VideoLearningPlayer(
@@ -1303,8 +1350,9 @@ private fun YouTubeChannelCard(channel: com.example.youtube.YouTubeChannelSource
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
-        Text(channel.name, style = com.example.ui.ds.daylightSerif(22.sp), color = SbeColors.TextPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        Text(channel.name, style = com.example.ui.ds.daylightSerif(22.sp), color = SbeColors.TextPrimary)
         PodBody(channel.categoryDe, color = SbeColors.TextSecondary, size = 13.sp)
+        PodBody("Videos anzeigen", color = SbeColors.AccentText, size = 13.sp)
     }
 }
 
@@ -1314,7 +1362,8 @@ private fun YouTubeChannelDetail(
     online: Boolean,
     videosSource: (suspend (com.example.youtube.YouTubeChannelSource) -> com.example.data.resource.YouTubeFeedResult)?,
     onWordTapped: (String, String, String, String?) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    showHeading: Boolean = true
 ) {
     val context = LocalContext.current
     val uri = LocalUriHandler.current
@@ -1325,13 +1374,14 @@ private fun YouTubeChannelDetail(
             videosSource?.invoke(channel) ?: com.example.data.resource.YouTubeChannelRepository.load(context, channel, force = tick > 0)
         }
     }
-    var playing by rememberSaveable(channel.id) { mutableStateOf<String?>(null) }
+    var playing by remember(channel.id) { mutableStateOf<String?>(null) }
+    LaunchedEffect(online) { if (!online) playing = null }
     when (val l = load) {
         null -> StateBlock(StateBlockVariant.Loading, modifier, label = "Videos werden geladen …", tag = "yt_loading")
         is com.example.data.resource.YouTubeFeedResult.Failed -> StateBlock(
             StateBlockVariant.Error, modifier,
             title = "Die Videos lassen sich gerade nicht laden",
-            body = if (online) l.reasonDe else "Du bist offline und diese Liste war noch nie geladen.",
+            body = if (online) l.reasonDe else "Du bist offline. Für diesen Kanal ist keine nutzbare Liste gespeichert.",
             onRetry = { tick++ }, tag = "yt_error"
         )
         is com.example.data.resource.YouTubeFeedResult.Loaded -> Box(modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
@@ -1340,22 +1390,26 @@ private fun YouTubeChannelDetail(
                     .padding(horizontal = 20.dp).padding(top = 8.dp, bottom = 120.dp).testTag("yt_detail_${channel.id}"),
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
-                SbeKicker(channel.categoryDe)
-                SbeTitle(text = channel.name, size = 32.sp, maxLines = 3)
+                if (showHeading) {
+                    SbeKicker(channel.categoryDe)
+                    SbeTitle(text = channel.name, size = 32.sp, maxLines = 3)
+                }
                 if (l.stale) OfflineNotice("Gespeicherte Liste; neue Videos erscheinen, sobald du online bist.", tag = "yt_stale")
                 if (!online) OfflineNotice("Für das Video brauchst du eine Internetverbindung.", tag = "yt_offline")
+                if (l.videos.isEmpty()) InsightEmpty("Keine Videos in der Liste", "Der Kanal hat gerade keine Videos für diese Ansicht.", tag = "yt_empty")
                 l.videos.forEach { v ->
-                    val isPlaying = playing == v.videoId
+                    val isPlaying = online && playing == v.videoId
                     val shape = RoundedCornerShape(16.dp)
                     Column(
                         Modifier.fillMaxWidth()
-                            .sbePress(onClick = { playing = if (isPlaying) null else v.videoId }, onClickLabel = if (isPlaying) "Video schließen" else "Video abspielen")
+                            .sbePress(onClick = { playing = if (isPlaying) null else v.videoId }, onClickLabel = if (isPlaying) "Video schließen" else "Video abspielen", enabled = online)
                             .testTag("yt_video_${v.videoId}")
                             .clip(shape).background(SbeColors.Surface1).border(1.dp, SbeColors.Hairline, shape).padding(16.dp),
                         verticalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
-                        Text(v.title, style = com.example.ui.ds.daylightSerif(20.sp), color = SbeColors.TextPrimary, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                        Text(v.title, style = com.example.ui.ds.daylightSerif(20.sp), color = SbeColors.TextPrimary)
                         if (v.published.isNotBlank()) PodBody(v.published.take(10), color = SbeColors.TextSecondary, size = 13.sp)
+                        VideoPlaybackCaption(online, isPlaying)
                     }
                     if (isPlaying) {
                         com.example.ui.components.YouTubeLearningPlayer(
@@ -1370,4 +1424,14 @@ private fun YouTubeChannelDetail(
             }
         }
     }
+}
+
+@Composable
+private fun VideoPlaybackCaption(online: Boolean, expanded: Boolean) {
+    val text = when {
+        !online -> "Offline nicht abspielbar"
+        expanded -> "Video schließen"
+        else -> "Video abspielen"
+    }
+    PodBody(text, color = if (online) SbeColors.AccentText else SbeColors.TextSecondary, size = 13.sp)
 }
