@@ -44,7 +44,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.foundation.clickable
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.text.font.FontWeight
-import com.example.ui.ds.SonareTransitions
 import com.example.ui.ds.DsSpace
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -347,6 +346,11 @@ fun GermanC1AppRoot(
         }
     }
 
+    // A detail in the same room restores its originating tab, field, or open settings on Back.
+    fun openRoomDetail(route: String) {
+        navController.navigate(route) { launchSingleTop = true }
+    }
+
     // Shared text from another app: open Meine Quellen; the screen takes the text and calls onSharedTextConsumed.
     val sharedText by pendingSharedText.collectAsStateWithLifecycle()
     LaunchedEffect(sharedText, currentRoute) {
@@ -376,6 +380,7 @@ fun GermanC1AppRoot(
         }
     }
 
+    val routeReveal = com.example.ui.ds.LocalSonareReveal.current
     val palette = LocalVibePalette.current
     // Redesign directive §5.3: route transitions collapse to instant state
     // changes under reduced motion. Read once per function from the
@@ -505,47 +510,22 @@ fun GermanC1AppRoot(
                     // Item 11: a reminder tap deep-links into the due reviews
                     // (Üben) instead of dropping the learner at the app root.
                     startDestination = ROUTE_HUB,
-                    // Page transitions come from the Sonare tokens (SonareTransitions): top-level crossfade
-                    // 160 ms; push = slide up 8% + fade 240 ms; pop mirrors. Routes and tags are untouched.
+                    // Route motion is the camera's handoff, never extra travel on pinned companion controls.
                     enterTransition = {
-                        if (isListeningRoomHandoff(initialState.destination.route, targetState.destination.route)) {
-                            if (com.example.ui.theme.renderAnimationsStatic) androidx.compose.animation.EnterTransition.None
-                            else androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(190))
-                        } else if (targetState.destination.route in TopLevelRouteSet && initialState.destination.route in TopLevelRouteSet) {
-                            SonareTransitions.topLevelEnter()
-                        } else {
-                            SonareTransitions.pushEnter()
-                        }
+                        sonareRouteEnter(initialState.destination.route, targetState.destination.route, pop = false,
+                            animate = routeReveal && !com.example.ui.theme.renderAnimationsStatic)
                     },
                     exitTransition = {
-                        if (isListeningRoomHandoff(initialState.destination.route, targetState.destination.route)) {
-                            if (com.example.ui.theme.renderAnimationsStatic) androidx.compose.animation.ExitTransition.None
-                            else androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(160))
-                        } else if (targetState.destination.route in TopLevelRouteSet && initialState.destination.route in TopLevelRouteSet) {
-                            SonareTransitions.topLevelExit()
-                        } else {
-                            SonareTransitions.pushExit()
-                        }
+                        sonareRouteExit(initialState.destination.route, targetState.destination.route, pop = false,
+                            animate = routeReveal && !com.example.ui.theme.renderAnimationsStatic)
                     },
                     popEnterTransition = {
-                        if (isListeningRoomHandoff(initialState.destination.route, targetState.destination.route)) {
-                            if (com.example.ui.theme.renderAnimationsStatic) androidx.compose.animation.EnterTransition.None
-                            else androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(190))
-                        } else if (initialState.destination.route in TopLevelRouteSet && targetState.destination.route in TopLevelRouteSet) {
-                            SonareTransitions.topLevelEnter()
-                        } else {
-                            SonareTransitions.popEnter()
-                        }
+                        sonareRouteEnter(initialState.destination.route, targetState.destination.route, pop = true,
+                            animate = routeReveal && !com.example.ui.theme.renderAnimationsStatic)
                     },
                     popExitTransition = {
-                        if (isListeningRoomHandoff(initialState.destination.route, targetState.destination.route)) {
-                            if (com.example.ui.theme.renderAnimationsStatic) androidx.compose.animation.ExitTransition.None
-                            else androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(160))
-                        } else if (initialState.destination.route in TopLevelRouteSet && targetState.destination.route in TopLevelRouteSet) {
-                            SonareTransitions.topLevelExit()
-                        } else {
-                            SonareTransitions.popExit()
-                        }
+                        sonareRouteExit(initialState.destination.route, targetState.destination.route, pop = true,
+                            animate = routeReveal && !com.example.ui.theme.renderAnimationsStatic)
                     },
                     modifier = Modifier.fillMaxSize()
                 ) {
@@ -939,7 +919,7 @@ fun GermanC1AppRoot(
                                 if (day.isRoleplay) openSubScreen(storyRoute(day.contentId))
                                 else openSubScreen(ROUTE_ROADMAP)
                             },
-                            onOpenAiTraining = { openSubScreen(ROUTE_AI_TRAINING) },
+                            onOpenAiTraining = { openRoomDetail(ROUTE_AI_TRAINING) },
                             onOpenPlacement = { openSubScreen(ROUTE_PLACEMENT) }
                         )
                     }
@@ -2170,8 +2150,8 @@ fun GermanC1AppRoot(
                                 quietHoursStart = quietHoursStart,
                                 quietHoursEnd = quietHoursEnd,
                                 onSetQuietHours = viewModel::setQuietHours,
-                                onOpenLegal = { doc -> openSubScreen(legalRoute(doc)) },
-                                onOpenMix = { openSubScreen(ROUTE_PERSONALISATION) },
+                                onOpenLegal = { doc -> openRoomDetail(legalRoute(doc)) },
+                                onOpenMix = { openRoomDetail(ROUTE_PERSONALISATION) },
                                 localProfile = localProfile,
                                 backupState = backupState,
                                 backupActions = viewModel.backup.actions,
@@ -2208,9 +2188,6 @@ private fun editorialCityRoom(route: String?): com.example.ui.screens.EditorialC
             else -> com.example.ui.screens.EditorialCityRoom.TODAY
         }
     }
-
-private fun isListeningRoomHandoff(from: String?, to: String?): Boolean =
-    (from == ROUTE_EXPLORE && to == ROUTE_PODCASTS) || (from == ROUTE_PODCASTS && to == ROUTE_EXPLORE)
 
 /** True when an immersive flow owns the viewport and primary navigation must not overlay it. */
 internal fun shouldHidePrimaryNavigation(route: String?, articleReaderActive: Boolean): Boolean =
