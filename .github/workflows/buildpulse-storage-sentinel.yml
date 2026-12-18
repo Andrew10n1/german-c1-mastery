@@ -1,0 +1,30 @@
+name: Private GitHub artifact sentinel
+on:
+  push:
+    branches: [qa/buildpulse-storage-sentinel-20261218]
+    paths: [.github/workflows/buildpulse-storage-sentinel.yml]
+permissions: {}
+concurrency:
+  group: sonare-buildpulse-storage-sentinel
+  cancel-in-progress: false
+jobs:
+  probe:
+    name: Upload one 1 KiB synthetic file
+    runs-on: [bp-ubuntu-24-x64-4x, bp-kvm]
+    timeout-minutes: 3
+    steps:
+      - name: Create the isolated synthetic sentinel
+        shell: bash
+        run: |
+          set -euo pipefail
+          file="$RUNNER_TEMP/sonare-storage-sentinel.bin"
+          dd if=/dev/zero of="$file" bs=1024 count=1 status=none
+          test "$(stat -c %s "$file")" -eq 1024
+      - name: Attempt the same GitHub Actions artifact upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: sonare-storage-sentinel-20261218
+          path: ${{ runner.temp }}/sonare-storage-sentinel.bin
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
