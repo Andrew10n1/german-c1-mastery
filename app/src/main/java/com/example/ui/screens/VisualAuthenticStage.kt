@@ -54,7 +54,7 @@ internal fun AuthenticStageResponseCard(
             if (advanceState != null) onAdvance()
         }
         Column(Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md)) {
-            Text("Diese Vorbereitung zählt nicht zu deinem Lernstand.", style = MaterialTheme.typography.bodyMedium)
+            Text("Dieser Schritt zählt nicht zu deinem Lernstand.", style = MaterialTheme.typography.bodyMedium)
             (stageState as? AuthenticAssessmentUiState.Error)?.let {
                 Text(it.message, color = palette.accentFor(DsMood.DANGER))
             }
