@@ -155,9 +155,21 @@ private fun ArticleOpeningStage(
     titleStyle: androidx.compose.ui.text.TextStyle,
     visual: ArticleStageVisual,
     fallbackHero: com.example.ui.components.DomainHero?,
-    dateLine: String? = null
+    dateLine: String? = null,
+    useCityCamera: Boolean = true
 ) {
     val palette = LocalVibePalette.current
+    val world = LocalEditorialCityFrame.current.takeIf { useCityCamera }
+    val artCameraPx = with(androidx.compose.ui.platform.LocalDensity.current) { 1850.dp.toPx() }
+    val artLayer = Modifier.graphicsLayer {
+        if (world != null) {
+            // A physical, softly rolled photograph. Credit, body and progress are not painted on this layer.
+            scaleX = 1.02f + .18f * (world.scale.value - 1.18f)
+            scaleY = scaleX
+            rotationY = .21f * world.angle.value
+            cameraDistance = artCameraPx
+        }
+    }
     var publisherImageFailed by remember(visual) { mutableStateOf(false) }
     val appHero = when (visual) {
         is ArticleStageVisual.AppPhoto -> visual.hero
@@ -220,7 +232,7 @@ private fun ArticleOpeningStage(
                     painter = painterResource(appHero.resId),
                     contentDescription = label,
                     contentScale = ContentScale.Crop,
-                    modifier = Modifier.matchParentSize()
+                    modifier = Modifier.matchParentSize().then(artLayer)
                 )
             } else if (publisher != null) {
                 coil.compose.AsyncImage(
@@ -228,7 +240,7 @@ private fun ArticleOpeningStage(
                     contentDescription = label,
                     contentScale = ContentScale.Crop,
                     onError = { publisherImageFailed = true },
-                    modifier = Modifier.matchParentSize()
+                    modifier = Modifier.matchParentSize().then(artLayer)
                 )
             }
             // Quiet floor scrim so the label and credit read on any photograph.
@@ -391,6 +403,9 @@ private fun ArticleReaderHeader(
                                     .heightIn(min = 48.dp),
                                 testTag = "article_open_original_btn"
                             )
+                        } else {
+                            // Hold the two real controls still while the source is loading. No fake action.
+                            Spacer(Modifier.weight(1f).heightIn(min = 48.dp))
                         }
                     }
                     if (readyState != null && onOpenSourceStory != null) {
@@ -1162,31 +1177,25 @@ fun ArticleReaderOverlay(
     // nested composable so the Kotlin FIR data-flow analysis of
     // ArticleReaderOverlay stays within the 7 GB runner heap; behavior,
     // captures and call site are unchanged.
-    // Card grows into the cover (12 Dec 2026): the reader opens by scaling up from card size and fading in,
-    // one finite spring, so a tapped story feels like it expands into the full screen.
-    val growStatic = com.example.ui.theme.renderAnimationsStatic || !com.example.ui.ds.LocalSonareReveal.current
-    val grow = remember { androidx.compose.animation.core.Animatable(if (growStatic) 1f else 0f) }
-    LaunchedEffect(Unit) {
-        if (!growStatic) grow.animateTo(1f, androidx.compose.animation.core.spring(dampingRatio = 0.86f, stiffness = 260f))
-    }
+    val readerWorld = LocalEditorialCityFrame.current
     @Composable
     fun articleChrome() {
     CompositionLocalProvider(LocalVibePalette provides palette) {
     Surface(
-        modifier = Modifier.fillMaxSize().graphicsLayer {
-            val g = grow.value
-            scaleX = 0.94f + 0.06f * g
-            scaleY = 0.94f + 0.06f * g
-            alpha = (g * 1.4f).coerceIn(0f, 1f)
-            shape = androidx.compose.foundation.shape.RoundedCornerShape(((1f - g) * 28f).dp)
-            clip = g < 1f
-        },
+        // This surface owns Back, Original and Kontext. It should not scale or fade along with decoration.
+        modifier = Modifier.fillMaxSize(),
         color = palette.canvasBg
     ) {
         // Box so the contextual drawer can overlay the article without
         // touching its scroll state: opening or closing the drawer never
         // moves the reader's line.
         Box(modifier = Modifier.fillMaxSize()) {
+        if (readerWorld != null && !paperMode && !immersive) {
+            // The room is already there while loading, failed and ready states replace one another.
+            // The quiet strip is not the article hero and never changes the source's label or credit.
+            EditorialCityWindow(readerWorld, Modifier.fillMaxWidth().height(192.dp).testTag("article_editorial_city"), ink = palette.canvasBg,
+                grade = .82f, exposeWitnessTag = false)
+        }
         Column(modifier = Modifier.fillMaxSize()) {
             // Hairline reading progress: the only control that survives immersion.
             Box(
@@ -1258,6 +1267,7 @@ fun ArticleReaderOverlay(
                             readyState.resource.sourceName,
                             readyState.resource.heroDomain
                         ),
+                        useCityCamera = !paperMode && !immersive,
                         dateLine = listOfNotNull(
                             readyState.resource.publishedAt?.takeIf { it.isNotBlank() },
                             readyState.resource.sourceName.takeIf { it.isNotBlank() }

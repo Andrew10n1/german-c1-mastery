@@ -24,7 +24,7 @@ class CityProjectionTest {
     }
 
     @Test fun eachRoomSettlesOnItsOwnLandmark() {
-        listOf(-1.42f,-.60f,.22f,1.04f,1.86f,2.68f).zip(EditorialCityRoom.entries).forEach { (landmark, room) ->
+        listOf(-1.42f,-.60f,.22f,1.04f,1.86f,2.68f,3.50f).zip(EditorialCityRoom.entries).forEach { (landmark, room) ->
             val pose = EditorialCityCamera.mark(room)
             val projected = requireNotNull(CityProjection.point(CityProjection.Point(landmark,.15f,1.62f),
                 CityProjection.View(pose.walk,-.025f+pose.y,pose.focal,pose.gaze)))

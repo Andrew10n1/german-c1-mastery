@@ -492,7 +492,10 @@ fun GermanC1AppRoot(
 
                 com.example.ui.ds.FocusMorphHost(Modifier.weight(1f)) {
                 com.example.ui.screens.EditorialCityCameraHost(
-                    editorialCityRoom(currentRoute),
+                    if (articleReaderState !is ArticleReaderUiState.Idle &&
+                        currentRoute in setOf(ROUTE_EXPLORE, ROUTE_BIBLIOTHEK, ROUTE_LESESAAL)) {
+                        com.example.ui.screens.EditorialCityRoom.READING_ROOM
+                    } else editorialCityRoom(currentRoute),
                     ordinaryWindow = currentRoute in editorialRoomToolEntries
                 ) {
                 NavHost(
@@ -2185,12 +2188,14 @@ fun GermanC1AppRoot(
 }
 
 // The shared backdrop is opt-in. Reading, settings, legal and other content do not inherit a photo by default.
-private val editorialRoomToolEntries = setOf(ROUTE_LESEN_UEBUNG, ROUTE_SPEAK, ROUTE_LISTENING, ROUTE_MEINE_QUELLEN)
+private val editorialRoomToolEntries = setOf(ROUTE_LESEN_UEBUNG, ROUTE_SPEAK, ROUTE_LISTENING, ROUTE_MEINE_QUELLEN,
+    ROUTE_LESETEXTE, ROUTE_HOERBUCH)
 
 private fun editorialCityRoom(route: String?): com.example.ui.screens.EditorialCityRoom =
-    when (route?.takeIf { it == ROUTE_PROFILE || it == ROUTE_LESESAAL } ?: dockRouteFor(route)) {
+    when (route?.takeIf { it == ROUTE_PROFILE || it == ROUTE_LESESAAL || it == ROUTE_LESETEXTE || it == ROUTE_HOERBUCH } ?: dockRouteFor(route)) {
         ROUTE_PROFILE -> com.example.ui.screens.EditorialCityRoom.PROFILE
-        ROUTE_LESESAAL -> com.example.ui.screens.EditorialCityRoom.READING_ROOM
+        ROUTE_LESESAAL, ROUTE_LESETEXTE -> com.example.ui.screens.EditorialCityRoom.READING_ROOM
+        ROUTE_HOERBUCH -> com.example.ui.screens.EditorialCityRoom.AUDIOBOOK_ROOM
         ROUTE_EXPLORE -> com.example.ui.screens.EditorialCityRoom.DISCOVER
         ROUTE_STUDIO -> com.example.ui.screens.EditorialCityRoom.STUDIO
         ROUTE_BIBLIOTHEK -> com.example.ui.screens.EditorialCityRoom.ARCHIVE

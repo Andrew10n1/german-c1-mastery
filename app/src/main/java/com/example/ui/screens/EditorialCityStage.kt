@@ -1,5 +1,7 @@
 package com.example.ui.screens
 
+import android.graphics.BitmapFactory
+
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.updateTransition
@@ -10,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.State
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
@@ -17,9 +20,12 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
@@ -28,12 +34,22 @@ import com.example.ui.ds.LocalEditorialWorldBackdropSlot
 import com.example.ui.ds.LocalSonareReveal
 import com.example.ui.ds.SonareMotion
 import com.example.ui.theme.renderAnimationsStatic
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 internal class EditorialCityFrame(
     val x: State<Float>, val y: State<Float>, val scale: State<Float>, val angle: State<Float>,
-    val walk: State<Float>, val gaze: State<Float>, val focal: State<Float>
+    val walk: State<Float>, val gaze: State<Float>, val focal: State<Float>,
+    val editionPlates: State<List<ImageBitmap?>>
 )
 internal val LocalEditorialCityFrame = staticCompositionLocalOf<EditorialCityFrame?> { null }
+
+// Bundled Pexels photographs already listed in ASSET-LICENSES.md. Do not add remote image models.
+private val cityPlateResources = listOf(
+    DaylightPlaces.berlin, DaylightPlaces.rothenburg, DaylightPlaces.heidelberg,
+    DaylightPlaces.hamburg, DaylightPlaces.heidelberg, DaylightPlaces.rothenburgGasse, DaylightPlaces.hamburg
+)
+
 
 /** One camera outside NavHost: interrupted route changes reframe from the current pose. */
 @Composable
@@ -55,7 +71,19 @@ internal fun EditorialCityCameraHost(
         camera.animateFloat({ lens }, label = "city_camera_gaze") { EditorialCityCamera.mark(it).gaze },
         camera.animateFloat({ lens }, label = "city_camera_focal") { EditorialCityCamera.mark(it).focal }
     )
-    val mark = remember(axes) { EditorialCityFrame(axes[0], axes[1], axes[2], axes[3], axes[4], axes[5], axes[6]) }
+    val resources = LocalContext.current.resources
+    val plates = produceState<List<ImageBitmap?>>(emptyList(), resources) {
+        value = withContext(Dispatchers.IO) {
+            val decoded = cityPlateResources.distinct().associateWith { id ->
+                BitmapFactory.decodeResource(resources, id, BitmapFactory.Options().apply {
+                    inSampleSize = 2
+                    inPreferredConfig = android.graphics.Bitmap.Config.RGB_565
+                })?.asImageBitmap()
+            }
+            cityPlateResources.map(decoded::get)
+        }
+    }
+    val mark = remember(axes, plates) { EditorialCityFrame(axes[0], axes[1], axes[2], axes[3], axes[4], axes[5], axes[6], plates) }
     val backdrop: @Composable (Modifier, Color) -> Unit = { window, ink ->
         EditorialCityWindow(mark, window, ink = ink, grade = .78f, exposeWitnessTag = false)
     }
@@ -96,7 +124,7 @@ internal fun EditorialCityWindow(
         Canvas(Modifier.matchParentSize()) {
             if (size.minDimension <= 0f) return@Canvas
             val view = CityProjection.View(frame.walk.value, -.025f + frame.y.value, frame.focal.value, frame.gaze.value)
-            with(CityArchitecture) { draw(view) }
+            with(CityArchitecture) { draw(view, frame.editionPlates.value) }
             drawRect(shadow)
             val focus = Offset(size.width * (.74f - 1.5f * frame.x.value), size.height * (.17f + .46f * frame.y.value))
             drawRect(Brush.radialGradient(listOf(Color(0xFF9D8CFF).copy(alpha = .15f), Color.Transparent),
