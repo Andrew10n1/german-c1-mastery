@@ -36,13 +36,18 @@ class AuthenticPodcastPreparationHostTest {
         return reader.invoke(YearExpansionLoader, data) as List<AuthenticListeningMission>
     }
 
-    @Test fun allBundledPodcastLessonsKeepTheSameRealSourceAndOnlyPreparationIsUnscored() {
+    @Test fun allBundledPodcastLessonsKeepTheSameRealSourceAndListeningBecomesSelfCheck() {
         val missions = bundled()
         assertEquals(10, missions.size)
         missions.forEach { mission ->
             val plan = AuthenticLessonEngine.assembleFromMission(mission, 20_001L, 35)
-            assertEquals(listOf(0, 1, 2), plan.beats.filter { it.authenticPracticeOnly }.map { it.authenticLessonStageOrdinal })
-            assertEquals(mission, plan.beats[SessionPhase.LISTEN.ordinal].authenticListeningMission)
+            assertEquals(listOf(0, 1, 2, 3), plan.beats.filter { it.authenticPracticeOnly }.map { it.authenticLessonStageOrdinal })
+            val selfCheck = plan.beats[SessionPhase.LISTEN.ordinal]
+            assertEquals(mission, selfCheck.authenticListeningMission)
+            assertTrue(selfCheck.quizProbes.isEmpty())
+            for (phase in listOf(SessionPhase.PRODUCE, SessionPhase.REFINE)) {
+                assertFalse(plan.beats[phase.ordinal].authenticPracticeOnly)
+            }
             assertEquals((0..6).toList(), plan.beats.map { it.authenticLessonStageOrdinal })
         }
     }
@@ -50,27 +55,42 @@ class AuthenticPodcastPreparationHostTest {
     @Test fun unscoredNavigationIsOrderedIdempotentAndNeverInvokesTheEvaluator() = runBlocking {
         val f = Scenario(bundled().first())
         assertFalse(f.controller.completeAuthenticLessonPreparation(f.lesson.lessonId, f.rows[1].stageId))
-        for (i in 0..2) {
+        for (i in 0..3) {
             val stageId = f.rows[i].stageId
             assertTrue(f.controller.assessAuthenticLessonStage(f.lesson.lessonId, stageId, "Keine Wertung").isFailure)
             assertTrue(f.controller.completeAuthenticLessonPreparation(f.lesson.lessonId, stageId))
             assertTrue(f.controller.completeAuthenticLessonPreparation(f.lesson.lessonId, stageId))
             assertNull(f.rows[i].evidenceObservationId)
         }
-        assertEquals(3, f.noScoreWrites)
+        assertEquals(4, f.noScoreWrites)
         assertEquals(0, f.scoredWriteLinks)
         assertEquals(0, f.evaluations)
-        assertFalse(f.controller.completeAuthenticLessonPreparation(f.lesson.lessonId, f.rows[3].stageId))
+        assertFalse(f.controller.completeAuthenticLessonPreparation(f.lesson.lessonId, f.rows[4].stageId))
     }
 
     @Test fun missingTextDoesNotBecomeReadingEvidenceOutsideThePreparationUi() = runBlocking {
         val f = Scenario(bundled().first())
-        f.rows[0] = f.rows[0].copy(ordinal = SessionPhase.LISTEN.ordinal, skillId = "READING")
+        f.rows[0] = f.rows[0].copy(ordinal = SessionPhase.PRODUCE.ordinal, skillId = "READING")
         val r = f.controller.assessAuthenticLessonStage(f.lesson.lessonId, f.rows[0].stageId, "Keine Originalquelle")
         assertTrue(r.isFailure)
         assertTrue(r.exceptionOrNull()?.message.orEmpty().contains("keine Lesebewertung"))
         assertEquals(0, f.evaluations)
         assertEquals(0, f.scoredWriteLinks)
+    }
+
+    @Test fun coldListeningReceiptIsRecoveredWithoutAnotherScore() = runBlocking {
+        val f = Scenario(bundled().first())
+        for (i in 0..2) assertTrue(f.controller.completeAuthenticLessonPreparation(f.lesson.lessonId, f.rows[i].stageId))
+        val listen = f.rows[SessionPhase.LISTEN.ordinal]
+        val receipt = LearningObservationEntity("lesson-evidence:${listen.stageId}", null, "AUTHENTIC_LESSON_STAGE",
+            "old-listen", null, 71, "{}", "{}", "existing", 0.8f, true, null, listen.stageId, null, 15L, "LISTENING")
+        f.receipt = receipt
+        assertTrue(f.controller.completeAuthenticLessonPreparation(f.lesson.lessonId, listen.stageId))
+        assertEquals(receipt.observationId, f.rows[3].evidenceObservationId)
+        assertEquals(receipt, f.receipt)
+        assertEquals(3, f.noScoreWrites)
+        assertEquals(1, f.scoredWriteLinks)
+        assertEquals(0, f.evaluations)
     }
 
     @Test fun publisherReadingUsesTheActualTextRatherThanStoredSummary() = runBlocking {

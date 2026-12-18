@@ -187,7 +187,7 @@ class DiagnosticController(
     val adaptiveProductionAssessmentMutex = kotlinx.coroutines.sync.Mutex()
     private val offlineAssessmentRetryMutex = kotlinx.coroutines.sync.Mutex()
 
-    /** Finish only an admitted listen-only preparation step, never fabricate a receipt. */
+    /** Finish only an admitted listen-only practice step, never fabricate a receipt. */
     suspend fun completeAuthenticLessonPreparation(lessonId: String, stageId: String): Boolean {
         lessonAssessmentMutex.lock()
         return try {
@@ -196,7 +196,7 @@ class DiagnosticController(
             if (lesson.provenance == "AUTHENTIC_ARTICLE") return false
             val mission = curriculum.getAuthenticListeningMissions().firstOrNull { it.id == lesson.resourceId } ?: return false
             val stage = owner.stages(lessonId).firstOrNull { it.stageId == stageId } ?: return false
-            if (!AuthenticLessonEngine.isListenOnlyPreparation(mission, stage.ordinal)) return false
+            if (!AuthenticLessonEngine.isListenOnlyPractice(mission, stage.ordinal)) return false
             if (stage.status == "COMPLETED") return true
             // A real frozen receipt wins over the new unscored policy after a cold cut.
             val saved = owner.evidence("lesson-evidence:$stageId")
