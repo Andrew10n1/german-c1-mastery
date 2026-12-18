@@ -27,10 +27,15 @@ import com.example.ui.ds.pressScale
 
 /** One writing desk and one Back control from prompt selection through assessment states. */
 @Composable
-internal fun EditorialWritingRoom(position: Float, onBack: () -> Unit, content: @Composable () -> Unit) {
+internal fun EditorialWritingRoom(
+    position: Float,
+    onBack: () -> Unit,
+    backTag: String = "writing_back_btn",
+    content: @Composable () -> Unit,
+) {
     val chapter = rememberSonareCinematicChapter(.12f + .73f * position.coerceIn(0f, 1f))
     val compact = LocalDensity.current.fontScale > 1.2f
-    EditorialPinnedPracticeRoom("writing_back_btn", onBack, artwork = {
+    EditorialPinnedPracticeRoom(backTag, onBack, artwork = {
         Box(Modifier.matchParentSize().statusBarsPadding()) {
             SonareCinematicBay(chapter, if (compact) 153.dp else 217.dp, if (compact) .43f else .71f,
                 modifier = Modifier.padding(top = 58.dp, start = 12.dp, end = 12.dp), photoRes = null,

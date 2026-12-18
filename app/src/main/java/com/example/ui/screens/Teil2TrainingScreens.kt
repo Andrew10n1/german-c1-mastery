@@ -1,6 +1,9 @@
 package com.example.ui.screens
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,23 +18,28 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -48,6 +56,11 @@ import com.example.ui.ds.ImmersiveBackdrop
 import com.example.ui.ds.SceneKind
 import com.example.ui.ds.SkillAccent
 import com.example.ui.ds.daylightSerif
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -68,13 +81,18 @@ private fun T2Panel(content: @Composable androidx.compose.foundation.layout.Colu
 }
 
 @Composable
-private fun T2Input(value: String, placeholder: String, tag: String, minHeight: Int, onChange: (String) -> Unit) {
+private fun T2Input(
+    value: String, placeholder: String, tag: String, minHeight: Int,
+    singleLine: Boolean = false, label: String? = null, onChange: (String) -> Unit,
+) {
     BasicTextField(
         value = value,
         onValueChange = onChange,
+        singleLine = singleLine,
+        keyboardOptions = if (singleLine) KeyboardOptions(capitalization = KeyboardCapitalization.None, imeAction = ImeAction.Next) else KeyboardOptions.Default,
         textStyle = T2Body.copy(color = Color.White),
         cursorBrush = SolidColor(Immersive.Violet),
-        modifier = Modifier.fillMaxWidth().heightIn(min = minHeight.dp).clip(RoundedCornerShape(12.dp)).background(Immersive.Surface2).padding(14.dp).testTag(tag),
+        modifier = Modifier.fillMaxWidth().heightIn(min = minHeight.dp).clip(RoundedCornerShape(12.dp)).background(Immersive.Surface2).padding(14.dp).testTag(tag).then(if (label == null) Modifier else Modifier.semantics { contentDescription = label }),
         decorationBox = { inner ->
             Box {
                 if (value.isEmpty()) {
@@ -102,62 +120,126 @@ private fun T2Page(backTag: String, onBack: () -> Unit, content: @Composable and
     }
 }
 
-/** Schreiben Teil 2 Übung: formelle E-Mail (Lückentext), picker then task. */
+/** Schreiben Teil 2: read the two letters, fill the gaps, then check locally. */
 @Composable
 fun Schreiben2TrainingRoute(onBack: () -> Unit) {
     val context = LocalContext.current
     val tasks by produceState<List<GoetheSchreiben2Training>?>(null, context) {
         value = withContext(Dispatchers.IO) { GoetheMockLoader.loadSchreiben2Training(context.applicationContext) }
     }
+    Schreiben2TrainingRoom(tasks = tasks, onBack = onBack)
+}
+
+@Composable
+@OptIn(ExperimentalLayoutApi::class)
+internal fun Schreiben2TrainingRoom(tasks: List<GoetheSchreiben2Training>?, onBack: () -> Unit) {
     var selectedId by rememberSaveable { mutableStateOf<String?>(null) }
-    val loaded = tasks
-    val selected = loaded?.firstOrNull { it.id == selectedId }
-    if (selected == null) {
-        ImmersivePicker(
-            kicker = "SCHREIBEN · TEIL 2", title = "Teil 2 Übung: formelle E-Mail",
-            scene = SceneKind.Schreiben, accent = SkillAccent.Schreiben,
-            backTag = "s2t_back_btn", onBack = onBack,
-            loading = loaded == null, loadingText = "Aufgaben werden geladen …", loadingTag = "s2t_loading",
-            emptyText = "Keine Aufgaben verfügbar.", listTag = "s2t_list",
-            rows = loaded.orEmpty().mapIndexed { i, t ->
-                Triple(t.topicDe.ifBlank { "Aufgabe ${i + 1}" }, "${t.task.items.size} Lücken · ${t.task.minutes} Min. · KI-entworfen (modellgeschätzt)", { selectedId = t.id })
-            },
-        )
-        return
-    }
-    val t = selected.task
-    val ans = remember(selected.id) { mutableStateMapOf<Int, String>() }
-    var checked by remember(selected.id) { mutableStateOf(false) }
-    T2Page(backTag = "s2t_back_btn", onBack = { selectedId = null }) {
-        Text("TEIL 2 · ${t.minutes} MIN.", style = DaylightLabel, color = Immersive.Violet)
-        Text(
-            selected.topicDe,
-            style = daylightSerif(28.sp).copy(fontWeight = FontWeight.Normal, lineHeight = 32.sp),
-            color = Color.White
-        )
-        Text(t.instructionDe, style = T2Body, color = Color.White.copy(alpha = 0.85f))
-        T2Panel { Text(t.letter1De, style = T2Body, color = Color.White, modifier = Modifier.testTag("s2t_letter1")) }
-        T2Panel { Text(t.letter2De, style = T2Body, color = Color.White, modifier = Modifier.testTag("s2t_letter2")) }
-        if (t.exampleAnswer.isNotBlank()) {
-            Text("Beispiel (0): ${t.exampleAnswer}", style = T2Small, color = Color.White.copy(alpha = 0.65f))
-        }
-        t.items.forEach { gap ->
-            Text("Lücke ${gap.n}", style = DaylightLabel, color = Color.White.copy(alpha = 0.7f))
-            T2Input(ans[gap.n].orEmpty(), "Fehlende Wörter", "s2t_input_${gap.n}", 52) { v -> ans[gap.n] = v; checked = false }
-            if (checked && !GoetheMockLoader.isCorrect(ans[gap.n].orEmpty(), gap.answers)) {
-                Text("Lösung: ${gap.answers.joinToString(" / ")}", style = T2Small, color = Color.White.copy(alpha = 0.75f), modifier = Modifier.testTag("s2t_solution_${gap.n}"))
+    val selected = tasks?.firstOrNull { it.id == selectedId }
+    var enterGaps by rememberSaveable(selectedId) { mutableStateOf(false) }
+    val taskStates = rememberSaveableStateHolder()
+    val pickerScroll = rememberScrollState()
+    val goBack = { if (selected != null) selectedId = null else onBack() }
+    BackHandler(enabled = selected != null, onBack = goBack)
+    EditorialWritingRoom(if (selected == null) .29f else if (enterGaps) .92f else .68f, goBack, backTag = "s2t_back_btn") {
+        if (selected == null) {
+            ImmersivePicker(
+                kicker = "SCHREIBEN · TEIL 2", title = "Formelle E-Mail",
+                scene = SceneKind.Schreiben, accent = SkillAccent.Schreiben,
+                backTag = "s2t_back_btn", onBack = onBack,
+                loading = tasks == null, loadingText = "Aufgaben werden geladen …", loadingTag = "s2t_loading",
+                emptyText = "Keine Aufgaben verfügbar.", listTag = "s2t_list",
+                rows = tasks.orEmpty().mapIndexed { i, t ->
+                    Triple(t.topicDe.ifBlank { "Aufgabe ${i + 1}" }, "${t.task.items.size} Lücken · ${t.task.minutes} Min. · KI-entworfen (modellgeschätzt)", { selectedId = t.id })
+                },
+                embedded = true, scrollState = pickerScroll, showRoomScene = false,
+            )
+        } else taskStates.SaveableStateProvider(selected.id) {
+            val task = selected.task
+            var answers by rememberSaveable { mutableStateOf(ArrayList(List(task.items.size) { "" })) }
+            var checked by rememberSaveable { mutableStateOf(false) }
+            val lettersScroll = rememberScrollState()
+            val gapsScroll = rememberScrollState()
+            val compact = LocalDensity.current.fontScale > 1.2f
+            Column(Modifier.fillMaxSize().verticalScroll(if (enterGaps) gapsScroll else lettersScroll)
+                .padding(horizontal = 20.dp).padding(top = if (compact) 50.dp else 76.dp, bottom = 32.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                Text("TEIL 2 · ${task.minutes} MIN.", style = DaylightLabel, color = Immersive.Violet)
+                Text(selected.topicDe, style = daylightSerif(32.sp).copy(lineHeight = 38.sp), color = Color.White,
+                    modifier = Modifier.semantics { heading() })
+                Text(T2_SOURCE_NOTE, style = T2Small, color = Color.White.copy(alpha = .72f), modifier = Modifier.testTag("s2t_authorship"))
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    listOf("Briefe", "Lücken").forEachIndexed { i, label ->
+                        val gaps = i == 1
+                        FilterChip(selected = enterGaps == gaps, onClick = { enterGaps = gaps },
+                            label = { Text(label) }, shape = CircleShape, modifier = Modifier.heightIn(min = 48.dp).testTag(if (gaps) "s2t_gaps_tab" else "s2t_letters_tab"),
+                            colors = FilterChipDefaults.filterChipColors(containerColor = Immersive.Surface2, labelColor = Color.White,
+                                selectedContainerColor = Immersive.Violet, selectedLabelColor = Immersive.Base))
+                    }
+                }
+                if (!enterGaps) {
+                    Text(task.instructionDe, style = T2Body, color = Color.White.copy(alpha = .85f))
+                    T2Panel {
+                        Text("Privater Brief", style = DaylightLabel, color = Immersive.Violet)
+                        Text(task.letter1De, style = T2Body, color = Color.White, modifier = Modifier.testTag("s2t_letter1"))
+                    }
+                    T2Panel {
+                        Text("Formeller Brief", style = DaylightLabel, color = Immersive.Violet)
+                        Text(task.letter2De, style = T2Body, color = Color.White, modifier = Modifier.testTag("s2t_letter2"))
+                    }
+                    AppButton("Zu den Lücken", { enterGaps = true }, tag = "s2t_go_to_gaps")
+                } else {
+                    val entered = answers.count { it.isNotBlank() }
+                    Text("$entered von ${task.items.size} Lücken ausgefüllt", style = T2Small, color = Color.White.copy(alpha = .75f),
+                        modifier = Modifier.testTag("s2t_progress"))
+                    if (task.exampleAnswer.isNotBlank()) Text("Beispiel (0): ${task.exampleAnswer}", style = T2Small, color = Color.White.copy(alpha = .75f))
+                    val contexts = remember(task.letter2De) { schreiben2GapContexts(task.letter2De) }
+                    task.items.forEachIndexed { i, gap ->
+                        val value = answers.getOrNull(i).orEmpty()
+                        val label = "Lücke ${gap.n}"
+                        Text(label, style = DaylightLabel, color = Color.White.copy(alpha = .8f))
+                        contexts[gap.n]?.let { excerpt ->
+                            Text(excerpt, style = T2Small, color = Color.White.copy(alpha = .78f), modifier = Modifier.testTag("s2t_context_${gap.n}"))
+                        }
+                        T2Input(value, "Fehlende Wörter", "s2t_input_${gap.n}", 52, singleLine = true, label = label) { input ->
+                            answers = ArrayList(List(task.items.size) { j -> if (i == j) input else answers.getOrNull(j).orEmpty() })
+                            checked = false
+                        }
+                        if (checked) {
+                            if (GoetheMockLoader.isCorrect(value, gap.answers)) {
+                                Text("Richtig", style = T2Small, color = Immersive.Good, modifier = Modifier.testTag("s2t_correct_${gap.n}"))
+                            } else {
+                                Text("Lösung: ${gap.answers.joinToString(" / ")}", style = T2Small, color = Color.White.copy(alpha = .8f), modifier = Modifier.testTag("s2t_solution_${gap.n}"))
+                            }
+                        }
+                    }
+                    AppButton("Prüfen", { checked = true }, enabled = entered > 0, tag = "s2t_check")
+                    if (checked) {
+                        val right = task.items.indices.count { i -> GoetheMockLoader.isCorrect(answers.getOrNull(i).orEmpty(), task.items[i].answers) }
+                        Text("$right von ${task.items.size} richtig · anhand der hinterlegten Lösungen", style = T2Body.copy(fontWeight = FontWeight.SemiBold), color = Color.White,
+                            modifier = Modifier.testTag("s2t_score"))
+                    }
+                    if (task.scoringNoteDe.isNotBlank()) Text(task.scoringNoteDe, style = T2Small, color = Color.White.copy(alpha = .72f))
+                    AppButton("Zurück zu den Briefen", { enterGaps = false }, style = AppButtonStyle.Secondary, tag = "s2t_return_to_letters")
+                }
             }
         }
-        AppButton("Prüfen", { checked = true }, Modifier.fillMaxWidth(), AppButtonStyle.Primary, tag = "s2t_check")
-        if (checked) {
-            val right = t.items.count { GoetheMockLoader.isCorrect(ans[it.n].orEmpty(), it.answers) }
-            Text("$right von ${t.items.size} richtig", style = T2Body.copy(fontWeight = FontWeight.SemiBold), color = Immersive.Good, modifier = Modifier.testTag("s2t_score"))
-        }
-        if (t.scoringNoteDe.isNotBlank()) {
-            Text(t.scoringNoteDe, style = T2Small, color = Color.White.copy(alpha = 0.6f))
-        }
-        Text(T2_SOURCE_NOTE, style = T2Small, color = Color.White.copy(alpha = 0.6f), modifier = Modifier.testTag("s2t_authorship"))
     }
+}
+
+/** Keep each gap in the context of the app's original letter, without exposing any answers. */
+private fun schreiben2GapContexts(letter: String): Map<Int, String> {
+    val marks = Regex("__\\((\\d+)\\)__")
+    val words = Regex("\\s+")
+    return marks.findAll(letter).mapNotNull { mark ->
+        val n = mark.groupValues[1].toIntOrNull() ?: return@mapNotNull null
+        val before = marks.replace(letter.substring(0, mark.range.first)) { "[${it.groupValues[1].toIntOrNull() ?: "…"}]" }.trim().split(words)
+        val after = marks.replace(letter.substring(mark.range.last + 1)) { "[${it.groupValues[1].toIntOrNull() ?: "…"}]" }.trim().split(words)
+        val leading = if (before.size > 7) "… " else ""
+        val trailing = if (after.size > 7) " …" else ""
+        val excerpt = (before.takeLast(7) + "⟦$n⟧" + after.take(7)).filter { it.isNotEmpty() }.joinToString(" ")
+            .replace(Regex(" +([,.;:!?])"), "$1")
+        n to (leading + excerpt + trailing)
+    }.toMap()
 }
 
 /** Sprechen Teil 2 Gespräch: Partner. Situation first, then six scripted partner turns with a model reply each. */

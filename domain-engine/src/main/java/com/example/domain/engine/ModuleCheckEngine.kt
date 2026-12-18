@@ -80,7 +80,11 @@ object ModuleCheckEngine {
             moduleId = module.id,
             titleDe = module.title,
             tasks = tasks,
-            noteDe = "${tasks.size} Aufgaben aus diesem Modul · dein Ergebnis fließt in deinen Coach ein · kein amtliches Ergebnis."
+            noteDe = when (tasks.size) {
+                0 -> "Für dieses Modul ist kein Ergebnis möglich."
+                1 -> "Eine Aufgabe aus diesem Modul · dein Ergebnis fließt in deinen Coach ein · kein amtliches Ergebnis."
+                else -> "${tasks.size} Aufgaben aus diesem Modul · dein Ergebnis fließt in deinen Coach ein · kein amtliches Ergebnis."
+            }
         )
     }
 

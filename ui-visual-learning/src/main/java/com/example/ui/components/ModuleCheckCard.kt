@@ -2,6 +2,7 @@ package com.example.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
@@ -21,6 +22,7 @@ import com.example.ui.ds.DsGhostAction
 import com.example.ui.ds.DsGlowButton
 import com.example.ui.ds.DsSectionHeader
 import com.example.ui.ds.DsSpace
+import com.example.ui.ds.ImmersiveButton
 import com.example.ui.theme.LocalVibePalette
 
 /**
@@ -35,17 +37,19 @@ fun ModuleCheckCard(
     onCheckpointAnswer: (C1Pillar, Int, Boolean) -> Unit,
     onFinished: (Int?) -> Unit,
     modifier: Modifier = Modifier,
-    onTaggedCheckpointAnswer: ((C1Pillar, Int, Boolean, com.example.domain.model.C1SkillDomain) -> Unit)? = null
+    onTaggedCheckpointAnswer: ((C1Pillar, Int, Boolean, com.example.domain.model.C1SkillDomain) -> Unit)? = null,
+    inWorkshop: Boolean = false,
+    onStageChanged: () -> Unit = {},
+    onCancel: (() -> Unit)? = null,
 ) {
     val palette = LocalVibePalette.current
     var index by remember(check.moduleId) { mutableStateOf(0) }
-    var responseStart by remember(check.moduleId) { mutableStateOf(System.currentTimeMillis()) }
     val firstChoice = remember(check.moduleId) { mutableStateMapOf<String, Boolean>() }
 
     val task = check.tasks.getOrNull(index)
-    DsCard(modifier = modifier.testTag("module_check_card")) {
+    val content: @Composable () -> Unit = {
         Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
-            DsSectionHeader(title = "MODUL-CHECK · ${check.titleDe}")
+            if (!inWorkshop) DsSectionHeader(title = "MODUL-CHECK · ${check.titleDe}")
             Text(check.noteDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
 
             if (check.tasks.isEmpty()) {
@@ -64,7 +68,7 @@ fun ModuleCheckCard(
                 DsGhostAction(text = "Nochmal", onClick = {
                     index = 0
                     firstChoice.clear()
-                    responseStart = System.currentTimeMillis()
+                    onStageChanged()
                 })
                 DsGhostAction(text = "Fertig", onClick = { onFinished(result) })
             } else {
@@ -78,7 +82,11 @@ fun ModuleCheckCard(
                     selectedIndex = selected,
                     explanation = choice.explanation.takeIf { it.isNotBlank() },
                     kicker = null,
+                    lockAfterSelection = inWorkshop,
+                    showLetterPrefixes = inWorkshop,
+                    optionTestTagPrefix = if (inWorkshop) "uben_choice" else null,
                     onSelect = { picked ->
+                        if (inWorkshop && selected != null) return@InteractiveExercise
                         if (selected == null) {
                             val correct = picked == choice.correctIndex
                             firstChoice[choice.id] = correct
@@ -102,13 +110,18 @@ fun ModuleCheckCard(
                                 text = if (index < check.tasks.lastIndex) "Nächste Aufgabe" else "Auswerten",
                                 onClick = {
                                     index++
-                                    responseStart = System.currentTimeMillis()
+                                    onStageChanged()
                                 }
                             )
                         }
                     }
                 )
             }
+            if (onCancel != null && (check.tasks.isEmpty() || task != null)) {
+                ImmersiveButton(text = "Check beenden", onClick = onCancel, primary = false, tag = "uben_check_end")
+            }
         }
     }
+    val card = modifier.fillMaxWidth().testTag("module_check_card")
+    if (inWorkshop) Column(card) { content() } else DsCard(modifier = card) { content() }
 }
