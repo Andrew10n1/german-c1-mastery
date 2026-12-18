@@ -90,6 +90,9 @@ internal fun ExploreHero(
     val cameraY by composition.animateFloat(transitionSpec = { roomSpec }, label = "room_framing_y") { ExploreEditorialRoomFrame.at(it?.ordinal).yFraction }
     val cameraZoom by composition.animateFloat(transitionSpec = { roomSpec }, label = "room_framing_zoom") { ExploreEditorialRoomFrame.at(it?.ordinal).zoom }
     val cameraAngle by composition.animateFloat(transitionSpec = { roomSpec }, label = "room_framing_angle") { ExploreEditorialRoomFrame.at(it?.ordinal).rotationY }
+    val worldOpacity by composition.animateFloat(transitionSpec = { roomSpec }, label = "city_to_listening_plane") {
+        if (it == ExploreTab.PODCASTS) 0f else 1f
+    }
     Box(
         modifier = modifier
             .sbeBleed(18.dp)
@@ -98,6 +101,10 @@ internal fun ExploreHero(
     ) {
         val shareCover = if (selected == ExploreTab.PODCASTS) Modifier.listeningCoverHandoff() else Modifier
         Box(Modifier.matchParentSize().then(shareCover).clipToBounds().testTag("city_explore_photo")) {
+            if (world != null) {
+                EditorialCityWindow(world, Modifier.matchParentSize().graphicsLayer { alpha = worldOpacity },
+                    grade = .18f, exposeWitnessTag = false)
+            }
             Image(
                 painter = painterResource(DaylightPlaces.rothenburgGasse),
                 contentDescription = null,
@@ -105,6 +112,7 @@ internal fun ExploreHero(
                 alignment = BiasAlignment(0f, -0.2f),
                 modifier = Modifier.matchParentSize().graphicsLayer {
                     val layer = depth()
+                    alpha = if (world == null) 1f else 1f - worldOpacity
                     translationX = size.width * (cameraX + (world?.x?.value ?: 0f))
                     translationY = layer.photoTranslationY + heightPx * (cameraY + (world?.y?.value ?: 0f))
                     val cityDepth = world?.scale?.value?.minus(1.18f) ?: 0f

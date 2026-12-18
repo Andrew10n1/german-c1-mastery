@@ -493,7 +493,7 @@ fun GermanC1AppRoot(
                 com.example.ui.ds.FocusMorphHost(Modifier.weight(1f)) {
                 com.example.ui.screens.EditorialCityCameraHost(
                     editorialCityRoom(currentRoute),
-                    ordinaryWindow = currentRoute?.startsWith("session") != true && currentRoute != ROUTE_LEGAL
+                    ordinaryWindow = currentRoute in editorialRoomToolEntries
                 ) {
                 NavHost(
                     navController = navController,
@@ -2183,6 +2183,9 @@ fun GermanC1AppRoot(
         }
     }
 }
+
+// The shared backdrop is opt-in. Reading, settings, legal and other content do not inherit a photo by default.
+private val editorialRoomToolEntries = setOf(ROUTE_LESEN_UEBUNG, ROUTE_SPEAK, ROUTE_LISTENING, ROUTE_MEINE_QUELLEN)
 
 private fun editorialCityRoom(route: String?): com.example.ui.screens.EditorialCityRoom =
     when (route?.takeIf { it == ROUTE_PROFILE || it == ROUTE_LESESAAL } ?: dockRouteFor(route)) {

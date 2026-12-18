@@ -30,7 +30,8 @@ import com.example.ui.ds.SonareMotion
 import com.example.ui.theme.renderAnimationsStatic
 
 internal class EditorialCityFrame(
-    val x: State<Float>, val y: State<Float>, val scale: State<Float>, val angle: State<Float>
+    val x: State<Float>, val y: State<Float>, val scale: State<Float>, val angle: State<Float>,
+    val walk: State<Float>, val gaze: State<Float>, val focal: State<Float>
 )
 internal val LocalEditorialCityFrame = staticCompositionLocalOf<EditorialCityFrame?> { null }
 
@@ -43,17 +44,20 @@ internal fun EditorialCityCameraHost(
 ) {
     val animate = LocalSonareReveal.current && !renderAnimationsStatic
     val camera = updateTransition(room, label = "sonare_city_camera")
-    val duration = if (animate) 460 else 0
+    val duration = if (animate) 590 else 0
     val lens = tween<Float>(duration, easing = SonareMotion.EaseEnter)
     val axes = listOf(
         camera.animateFloat({ lens }, label = "city_camera_horizontal") { EditorialCityCamera.mark(it).x },
         camera.animateFloat({ lens }, label = "city_camera_vertical") { EditorialCityCamera.mark(it).y },
         camera.animateFloat({ lens }, label = "city_camera_depth") { EditorialCityCamera.mark(it).scale },
-        camera.animateFloat({ lens }, label = "city_camera_angle") { EditorialCityCamera.mark(it).angle }
+        camera.animateFloat({ lens }, label = "city_camera_angle") { EditorialCityCamera.mark(it).angle },
+        camera.animateFloat({ lens }, label = "city_camera_walk") { EditorialCityCamera.mark(it).walk },
+        camera.animateFloat({ lens }, label = "city_camera_gaze") { EditorialCityCamera.mark(it).gaze },
+        camera.animateFloat({ lens }, label = "city_camera_focal") { EditorialCityCamera.mark(it).focal }
     )
-    val mark = remember(axes) { EditorialCityFrame(axes[0], axes[1], axes[2], axes[3]) }
+    val mark = remember(axes) { EditorialCityFrame(axes[0], axes[1], axes[2], axes[3], axes[4], axes[5], axes[6]) }
     val backdrop: @Composable (Modifier, Color) -> Unit = { window, ink ->
-        EditorialCityWindow(mark, window, ink = ink, grade = .81f, exposeWitnessTag = false)
+        EditorialCityWindow(mark, window, ink = ink, grade = .78f, exposeWitnessTag = false)
     }
     CompositionLocalProvider(
         LocalEditorialCityFrame provides mark,
@@ -62,7 +66,7 @@ internal fun EditorialCityCameraHost(
     )
 }
 
-/** The master subject is the exact same bundled street; the glow is on a nearer plane than the photograph. */
+/** Three actual scene planes: original far photo, projected solid façades, and foreground arcade. */
 @Composable
 internal fun EditorialCityWindow(
     frame: EditorialCityFrame,
@@ -80,7 +84,8 @@ internal fun EditorialCityWindow(
             painterResource(DaylightPlaces.rothenburgGasse), contentDescription = null,
             alignment = BiasAlignment(0f, -.20f), contentScale = ContentScale.Crop,
             modifier = Modifier.matchParentSize().graphicsLayer {
-                translationX = size.width * frame.x.value
+                alpha = .54f
+                translationX = size.width * (.55f * frame.x.value - .017f * frame.walk.value)
                 translationY = size.height * frame.y.value
                 scaleX = frame.scale.value
                 scaleY = frame.scale.value
@@ -90,6 +95,8 @@ internal fun EditorialCityWindow(
         )
         Canvas(Modifier.matchParentSize()) {
             if (size.minDimension <= 0f) return@Canvas
+            val view = CityProjection.View(frame.walk.value, -.025f + frame.y.value, frame.focal.value, frame.gaze.value)
+            with(CityArchitecture) { draw(view) }
             drawRect(shadow)
             val focus = Offset(size.width * (.74f - 1.5f * frame.x.value), size.height * (.17f + .46f * frame.y.value))
             drawRect(Brush.radialGradient(listOf(Color(0xFF9D8CFF).copy(alpha = .15f), Color.Transparent),

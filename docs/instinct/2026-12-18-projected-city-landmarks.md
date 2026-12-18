@@ -1,0 +1,7 @@
+# City sequence: projected geometry and landmark occlusion
+
+One camera is still held above the NavHost, but the room change now moves a projected spatial scene. Layers from far to near: the existing bundled street photograph; pavement and solid drawn façades with a clock, arch, rehearsal windows, library shelves, balcony and reading-room doors; then the opaque arcade piers that cross and hide the middle layer during pan. Landmark faces, their returns, ground and piers use a perspective divide by transformed depth. Existing cover text, dock, buttons and activity semantics are outside the art. This is new original geometry, not copied reference visuals.
+
+The common quiet tool window opts in only to reading/speaking/listening practice and Meine Quellen, rather than applying a photo to every screen that uses the same wrapper. The older Session and Podcast continuities retain their independent art. Entdecken gives the listening photo precedence when the learner opens Hören, fading the city out locally rather than adding different provider contents.
+
+The desktop plates apply the actual Kotlin projection/draw geometry using a Java2D adapter, with approximate photo crop and mock chrome. They are design evidence only. The included MainActivity witness is aligned to the revised camera timing and must be run on a separately approved private guest before accepting room controls, interrupted navigation or visual feel. All other outstanding criteria and exact candidate pins are unchanged.
