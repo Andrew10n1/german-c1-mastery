@@ -57,14 +57,15 @@ internal fun VocabClozeCard(
     onCheck: () -> Unit, onLearn: () -> Unit, onHome: () -> Unit, onMic: () -> Unit,
     modifier: Modifier = Modifier, micActive: Boolean = false, micMessage: String? = null,
     sentenceTranslation: SentenceTranslationUiState = SentenceTranslationUiState.Hidden,
-    onTranslate: (() -> Unit)? = null
+    onTranslate: (() -> Unit)? = null,
+    insideEditorialRoom: Boolean = false
 ) {
     var expanded by rememberSaveable(content.masked, content.answer) { mutableStateOf(true) }
     var contextExpanded by rememberSaveable(content.masked, content.answer) { mutableStateOf(false) }
     var serif by rememberSaveable { mutableStateOf(true) }
     var menu by remember { mutableStateOf(false) }
     var firstLetter by rememberSaveable(content.masked, content.answer) { mutableStateOf(false) }
-    Column(modifier.fillMaxSize().background(Canvas).imePadding()) {
+    Column(modifier.fillMaxSize().then(if (insideEditorialRoom) Modifier else Modifier.background(Canvas)).imePadding()) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 5.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onHome, modifier = Modifier.size(48.dp).testTag("flashcards_back")) { Icon(Icons.Rounded.Home, "Sitzung beenden", tint = Ivory) }
             Column(Modifier.weight(1f).padding(start = 19.dp, end = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
