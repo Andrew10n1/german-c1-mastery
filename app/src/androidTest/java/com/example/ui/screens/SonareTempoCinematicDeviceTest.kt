@@ -16,6 +16,8 @@ import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 
+import com.example.ui.theme.GermanC1Theme
+
 class SonareTempoCinematicDeviceTest {
     @get:Rule val compose = createComposeRule()
 
@@ -23,12 +25,14 @@ class SonareTempoCinematicDeviceTest {
         val loaded = mutableStateOf<NativeSpeedClips?>(null)
         val clip = NativeSpeedClip("local", "Lokale Probe", "Fixture", "Testfolge", "",
             "file:///nonexistent-tempo-fixture.wav", 0, 4_000, 140, 3.5, 0.0, .99,
-            emptyList(), listOf(NativeSpeedCue("Hier steht ein reiner Probesatz.", 0, 4_000, .99)))
+            emptyList(), listOf(NativeSpeedCue("Hier steht ein schneller Probesatz mit mehreren Wörtern und ohne jede echte Aufnahme.", 0, 3_200, .99)))
         compose.setContent {
             val base = LocalDensity.current
-            CompositionLocalProvider(LocalDensity provides Density(base.density, 2f)) {
-                EditorialCityCameraHost(EditorialCityRoom.TEMPO_HALL) {
-                    SchnellHoerenRoom(data = loaded.value, onBack = {}, onMiss = { _, _ -> error("This witness does not score") })
+            GermanC1Theme {
+                CompositionLocalProvider(LocalDensity provides Density(base.density, 2f)) {
+                    EditorialCityCameraHost(EditorialCityRoom.TEMPO_HALL) {
+                        SchnellHoerenRoom(data = loaded.value, onBack = {}, onMiss = { _, _ -> error("This witness does not score") })
+                    }
                 }
             }
         }

@@ -1,8 +1,9 @@
 package com.example.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
@@ -20,6 +21,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.example.audio.PublishedTranscriptCue
@@ -38,6 +42,7 @@ import kotlinx.coroutines.delay
  * gets the word-by-word result of [DictationScorer]. The line is the publisher's transcript cue; nothing is written by
  * the app. Misses go to [onMiss] (the host journals them as listening mistakes).
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun FastSpeechDiktatSection(
     audioUrl: String,
@@ -57,10 +62,20 @@ internal fun FastSpeechDiktatSection(
     DisposableEffect(player) { onDispose { player.release() } }
     var started by rememberSaveable(seedKey) { mutableStateOf(false) }
     var index by rememberSaveable(seedKey) { mutableIntStateOf(0) }
+    var retry by remember(audioUrl) { mutableIntStateOf(0) }
+    var playbackStarted by remember(seedKey, index, audioUrl) { mutableStateOf(false) }
     var speed by rememberSaveable(seedKey) { mutableFloatStateOf(1.0f) }
     var answer by rememberSaveable(seedKey, index) { mutableStateOf("") }
     var result by remember(seedKey, index) { mutableStateOf<DictationResult?>(null) }
     val line = lines[index % lines.size]
+
+    LaunchedEffect(started, retry, player) {
+        if (started) {
+            ready = false
+            failed = false
+            player.loadUrl(audioUrl) { ready = true }
+        }
+    }
 
     if (started && !renderAnimationsStatic) {
         LaunchedEffect(player) {
@@ -72,26 +87,26 @@ internal fun FastSpeechDiktatSection(
     }
 
     Column(modifier.fillMaxWidth().testTag("fast_diktat"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text("Schnell-Diktat", style = MaterialTheme.typography.titleMedium)
+        val ink = MaterialTheme.colorScheme.onSurface
+        val muted = MaterialTheme.colorScheme.onSurfaceVariant
+        Text("Schnell-Diktat", color = ink, style = MaterialTheme.typography.titleMedium)
         Text(
             noteDe ?: ("Die schnellsten Stellen dieser Folge, mit der Originalstimme. Hör zu, tipp, was gesagt wurde. " +
                 "Text: Transkript des Anbieters."),
             style = MaterialTheme.typography.bodySmall,
+            color = muted,
             modifier = Modifier.testTag("fast_diktat_note")
         )
         if (!started) {
             AppButton(
-                text = "${lines.size} schnelle Sätze üben",
-                onClick = {
-                    started = true
-                    player.loadUrl(audioUrl) { ready = true }
-                },
+                text = if (lines.size == 1) "Einen schnellen Satz üben" else "${lines.size} schnelle Sätze üben",
+                onClick = { started = true },
                 tag = "fast_diktat_start"
             )
             return@Column
         }
-        Text("Satz ${index % lines.size + 1} von ${lines.size}", style = MaterialTheme.typography.labelMedium)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text("Satz ${index % lines.size + 1} von ${lines.size}", color = muted, style = MaterialTheme.typography.labelMedium)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FastSpeechDictation.SPEEDS.forEach { s ->
                 FilterChip(
                     selected = speed == s,
@@ -102,12 +117,23 @@ internal fun FastSpeechDiktatSection(
             }
         }
         when {
-            failed -> Text("Die Aufnahme lässt sich gerade nicht laden.", modifier = Modifier.testTag("fast_diktat_error"))
-            !ready -> Text("Aufnahme lädt …")
+            failed -> {
+                Text("Die Aufnahme lässt sich gerade nicht laden.", color = muted,
+                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }.testTag("fast_diktat_error"))
+                AppButton(text = "Erneut versuchen", style = AppButtonStyle.Secondary, onClick = {
+                    playbackStarted = false
+                    retry += 1
+                }, tag = "fast_diktat_retry")
+            }
+            !ready -> Text("Aufnahme lädt …", color = muted,
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
             else -> AppButton(
                 text = "Abspielen",
                 style = AppButtonStyle.Secondary,
-                onClick = { player.setSpeed(speed); player.playSegment(line.startMs, line.endMs) },
+                onClick = {
+                    player.setSpeed(speed)
+                    if (player.playSegment(line.startMs, line.endMs)) playbackStarted = true else failed = true
+                },
                 tag = "fast_diktat_play"
             )
         }
@@ -121,8 +147,9 @@ internal fun FastSpeechDiktatSection(
         if (r == null) {
             AppButton(
                 text = "Prüfen",
-                enabled = answer.isNotBlank(),
+                enabled = ready && !failed && playbackStarted && answer.isNotBlank(),
                 onClick = {
+                    if (!ready || failed || !playbackStarted || answer.isBlank()) return@AppButton
                     val scored = DictationScorer.score(line.text, answer, DictationScorer.Options(umlautTolerant = true))
                     result = scored
                     // Weekly recap (12 Dec 2026): counts only, so the Wochenbrief can show fast speech understood.
@@ -145,10 +172,11 @@ internal fun FastSpeechDiktatSection(
         } else {
             Text(
                 if (r.perfect) "Alles verstanden." else "${r.correctWords} von ${r.referenceWordCount} Wörtern.",
+                color = ink,
                 style = MaterialTheme.typography.titleSmall,
                 modifier = Modifier.testTag("fast_diktat_result")
             )
-            Text("Gesagt wurde: „${line.text}“", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("fast_diktat_reference"))
+            Text("Gesagt wurde: „${line.text}“", color = ink, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("fast_diktat_reference"))
             if (lines.size > 1) {
                 AppButton(text = "Nächster Satz", onClick = { player.pause(); index = (index + 1) % lines.size }, tag = "fast_diktat_next")
             }
