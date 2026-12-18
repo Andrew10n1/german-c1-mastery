@@ -1,0 +1,145 @@
+name: Sonare exact offline-safe RC UI walk
+on:
+  push:
+    branches: [qa/lane-v-sonare-c9448fae-uiwalk-20261218]
+    paths: [.github/workflows/lane-v-sonare-uiwalk.yml]
+permissions:
+  contents: read
+concurrency:
+  group: lane-v-sonare-c9448fae-uiwalk
+  cancel-in-progress: false
+jobs:
+  verify-ui:
+    runs-on: [bp-ubuntu-24-x64-4x, bp-kvm]
+    timeout-minutes: 50
+    env:
+      EXACT_SHA: c9448faed1a01a16d79073998b53f3273b1c0de9
+      LANG: C.UTF-8
+      LC_ALL: C.UTF-8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c9448faed1a01a16d79073998b53f3273b1c0de9
+          persist-credentials: false
+      - name: Verify source, Android build inputs and KVM
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXACT_SHA"
+          printf 'SONARE_SOURCE sha=%s tree=%s\n' "$EXACT_SHA" "$(git rev-parse HEAD^{tree})"
+          echo 'f8ea29d8ace4efac8a430c3a1089e9e096a1d8c107f5d21948b18441e5495483  tools/emulator/rc_walk.py' | sha256sum -c -
+          test "$(locale charmap)" = UTF-8
+          test -c /dev/kvm
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          test -r /dev/kvm && test -w /dev/kvm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-disabled: true
+      - name: Assemble exact emulator debug package only, using a temporary key
+        shell: bash
+        run: |
+          set -euo pipefail
+          java scripts/ci-checks/CiUtf8AssetPath.java
+          test ! -e debug.keystore
+          keytool -genkeypair -keystore debug.keystore -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 1 -storepass android -keypass android -dname 'CN=Disposable Android Debug,O=Android,C=US'
+          trap 'rm -f debug.keystore' EXIT
+          bash scripts/ci-gradle-retry.sh assembleDebug -PallAbis=true --no-daemon --stacktrace
+          test -s app/build/outputs/apk/debug/app-debug.apk
+      - name: Prepare bounded stock walk with live media playback disabled
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          src=Path('tools/emulator/rc_walk.py').read_text()
+          def replace(old,new):
+              global src
+              assert src.count(old)==1, old
+              src=src.replace(old,new)
+          replace('lambda p: walk_podcasts(p, online)', 'lambda p: walk_podcasts(p, False)')
+          replace("walks.insert(0, ('video', 'Videos', 'Video-Mediathek', walk_tagesschau))", "walks.insert(0, ('video', 'Videos', 'Video-Mediathek', video_catalogue_only))")
+          replace('def walk_explore_media(prefix, online):', '''def video_catalogue_only(prefix):
+              xml = dump(prefix + '_videos_list')
+              no_placeholders(prefix + ' video catalogue', xml)
+              blank_check(prefix + ' video catalogue', xml)
+              check(prefix + ' video catalogue')
+
+          def walk_explore_media(prefix, online):''')
+          replace('def play_and_check(prefix, what):', '''def play_and_check(prefix, what):
+              raise RuntimeError('Live media probe outside this walk scope')''')
+          # Export static, short checkpoint strings only; raw dumps/screens/logs stay in the runner.
+          replace("for x in fails: f.write('FAIL: %s\\n' % x)", "for x in passes: f.write('PASS: %s\\n' % x)\n        for x in fails: f.write('FAIL: %s\\n' % x)")
+          dst=Path(os.environ['RUNNER_TEMP'])/'sonare-uiwalk.py'
+          compile(src,str(dst),'exec')
+          dst.write_text(src)
+          PY
+          cat > "$RUNNER_TEMP/sonare-uiwalk.sh" <<'SH'
+          set -euo pipefail
+          umask 077
+          scratch=$(mktemp -d)
+          apk="$PWD/app/build/outputs/apk/debug/app-debug.apk"
+          trap 'rm -rf -- "$scratch"; rm -f -- "$apk"' EXIT
+          cd "$scratch"
+          test "$(adb devices | awk 'NR>1 && NF {n++;if($1~/^emulator-[0-9]+$/ && $2=="device") ready++} END {print (n==1 && ready==1)?1:0}')" = 1
+          test "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" = 34
+          test "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1
+          test "$(adb shell getprop ro.product.cpu.abi | tr -d '\r')" = x86_64
+          echo 'SONARE_ENV API=34 ABI=x86_64 boot=PASS disposable_emulators=1'
+          adb shell input keyevent 82
+          adb install -t "$apk"
+          adb shell pm clear com.aistudio.germanc1.vxmqpl.debug | grep -Fx Success
+          rc=0
+          timeout --kill-after=15 2050 python3 "$RUNNER_TEMP/sonare-uiwalk.py" > "$scratch/runner-walk.log" 2>&1 || rc=$?
+          python3 - "$rc" <<'PY'
+          from pathlib import Path
+          import html, os, re, struct, sys
+          source=Path('emulator-shots/rc_verdict.txt')
+          raw=source.read_text(errors='replace').splitlines() if source.is_file() else []
+          done={l[6:] for l in raw if l.startswith('PASS: ')}
+          expected=['cold start '+str(i) for i in range(3)]+['dock reached after onboarding']
+          expected += [p+' tab '+t for p in ('rc_a','rc_rot','rc_font','rc_off') for t in ('Heute','Studio','Entdecken','Bibliothek')]
+          expected += ['rc_a session beat 0','rc_a resource open','rc_a_video video catalogue','rc_a_podcasts podcasts catalogue','rc_off_podcasts podcasts catalogue','rc_a_hoerbuch hoerbuch flow','rc_a_original lesetexte flow','rc_off_original lesetexte flow']
+          expected += ['background/resume '+str(i) for i in range(3)]+['process death restore '+str(i) for i in range(2)]+['final cold start']
+          labels=[]
+          for line in raw:
+              if line.startswith('PASS: ') and re.fullmatch(r'[\w /:/().-]{1,125}',line,flags=re.UNICODE):
+                  labels.append(line)
+              elif line.startswith(('FAIL: ','NOTE: ')):
+                  line=re.split(r'; labels:|; last frame=|crash/ANR in logcat:',line,maxsplit=1)[0]
+                  labels.append(line[:160] if re.fullmatch(r'[\w /:().,?!<>=%"-]{1,160}',line[:160],flags=re.UNICODE) else line[:5]+' detail withheld')
+          missing=[s for s in expected if s not in done]
+          labels += ['NOT-REACHED: '+s for s in missing]
+          captures=0
+          for png in Path('emulator-shots').glob('*.png'):
+              with png.open('rb') as f: h=f.read(24)
+              if h[:8]==b'\x89PNG\r\n\x1a\n' and len(h)==24 and all(struct.unpack('>II',h[16:24])): captures+=1
+          labels += ['INFO: local screenshot captures with valid dimensions='+str(captures), 'NOT-VERIFIED: live publisher media, audible sound, true mic recognizer or assessment, physical phone; screenshots not exported or visually assessed']
+          ok=not int(sys.argv[1]) and bool(raw) and raw[0]=='RESULT: PASS' and not missing and captures>0
+          lines=['SONARE_UIWALK RESULT: '+('PASS' if ok else 'FAIL'),'SONARE_UIWALK runner_exit='+sys.argv[1]]+['SONARE_UIWALK '+s for s in labels]
+          print('\n'.join(lines),flush=True)
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f: f.write('## Exact Android UI walk\n\n<pre>'+html.escape('\n'.join(lines))+'</pre>\n')
+          sys.exit(0 if ok else 1)
+          PY
+          SH
+          bash -n "$RUNNER_TEMP/sonare-uiwalk.sh"
+      - name: Walk the real Android UI through launch, navigation, content, lifecycle and offline journeys
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: default
+          arch: x86_64
+          profile: pixel_6
+          ram-size: 4096M
+          heap-size: 512M
+          cores: 4
+          disk-size: 4096M
+          emulator-options: -accel on -no-window -gpu guest -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none
+          emulator-boot-timeout: 240
+          script: bash "$RUNNER_TEMP/sonare-uiwalk.sh"
