@@ -19,6 +19,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.platform.LocalDensity
+import com.example.ui.theme.renderAnimationsStatic
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.Alignment
@@ -64,13 +68,22 @@ internal fun ExploreHero(
     onSearchQuery: (String) -> Unit = {},
     counts: Map<ExploreTab, Int> = emptyMap(),
     selected: ExploreTab? = null,
-    onSelectRoom: (ExploreTab) -> Unit = {}
+    onSelectRoom: (ExploreTab) -> Unit = {},
+    editorialScrollOffsetPx: () -> Int = { 0 }
 ) {
     val issue = remember { java.util.Calendar.getInstance().get(java.util.Calendar.DAY_OF_MONTH) }
+    val coverHeight = if (counts.isEmpty()) 220.dp else 540.dp
+    val density = LocalDensity.current
+    val heightPx = with(density) { coverHeight.toPx() }
+    val perspectiveCameraPx = with(density) { 1800.dp.toPx() }
+    val staticFrame = renderAnimationsStatic || !com.example.ui.ds.LocalSonareReveal.current
+    // Read scrolling in each graphics layer; the room index and buttons never remeasure or move relative to the cover.
+    fun depth() = ExploreEditorialDepth.at(editorialScrollOffsetPx().toFloat(), heightPx, staticFrame)
     Box(
         modifier = modifier
             .sbeBleed(18.dp)
-            .height(if (counts.isEmpty()) 220.dp else 540.dp)
+            .height(coverHeight)
+            .clipToBounds()
             .background(SbeColors.Canvas)
     ) {
         Image(
@@ -78,7 +91,14 @@ internal fun ExploreHero(
             contentDescription = null,
             contentScale = ContentScale.Crop,
             alignment = BiasAlignment(0f, -0.2f),
-            modifier = Modifier.matchParentSize()
+            modifier = Modifier.matchParentSize().graphicsLayer {
+                val layer = depth()
+                translationY = layer.photoTranslationY
+                scaleX = layer.photoScale
+                scaleY = layer.photoScale
+                rotationX = layer.photoRotationX
+                cameraDistance = perspectiveCameraPx
+            }
         )
         // The photograph reads at the top; the bottom third becomes ink for the index.
         Box(
@@ -102,6 +122,12 @@ internal fun ExploreHero(
             modifier = Modifier
                 .align(Alignment.CenterEnd)
                 .offset(x = 46.dp, y = (-40).dp)
+                .graphicsLayer {
+                    val layer = depth()
+                    translationY = layer.issueTranslationY
+                    rotationY = layer.issueRotationY
+                    cameraDistance = perspectiveCameraPx
+                }
                 .clearAndSetSemantics { }
         )
         Row(

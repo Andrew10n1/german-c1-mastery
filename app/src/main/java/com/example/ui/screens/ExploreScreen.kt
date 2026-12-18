@@ -364,7 +364,10 @@ fun ExploreScreen(
                             ).size
                         },
                         selected = selectedTab,
-                        onSelectRoom = { selectedTab = it }
+                        onSelectRoom = { selectedTab = it },
+                        editorialScrollOffsetPx = {
+                            if (lazyListState.firstVisibleItemIndex == 0) lazyListState.firstVisibleItemScrollOffset else 0
+                        }
                     )
                     // 6 Dec 2026 (worker 3, rc-3 critique): the filter row touched the title band's
                     // edge; one 12dp breath under the band.
