@@ -95,7 +95,8 @@ internal fun ExploreHero(
             .height(coverHeight)
             .background(SbeColors.Canvas)
     ) {
-        Box(Modifier.matchParentSize().clipToBounds()) {
+        val shareCover = if (selected == ExploreTab.PODCASTS) Modifier.listeningCoverHandoff() else Modifier
+        Box(Modifier.matchParentSize().then(shareCover).clipToBounds()) {
             Image(
                 painter = painterResource(DaylightPlaces.rothenburgGasse),
                 contentDescription = null,
@@ -161,6 +162,7 @@ internal fun ExploreHero(
             Box(
                 modifier = Modifier
                     .size(48.dp)
+                    .then(if (selected == ExploreTab.PODCASTS) Modifier.editorialChromeAboveArt() else Modifier)
                     .sbePress(
                         onClick = onToggleSearch,
                         onClickLabel = if (searchOpen) "Suche schließen" else "Suche öffnen"

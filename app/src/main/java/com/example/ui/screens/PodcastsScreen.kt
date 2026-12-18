@@ -145,7 +145,8 @@ fun PodcastsScreen(
     /** Test seam: episodes for a live feed instead of a network fetch. */
     liveEpisodes: (suspend (com.example.audio.LiveFeed) -> Result<List<PodcastEpisodeItem>>)? = null,
     /** Test seam: replaces the heavy player card under a live episode. */
-    livePlayer: (@Composable (com.example.audio.LiveFeed, PodcastEpisodeItem) -> Unit)? = null
+    livePlayer: (@Composable (com.example.audio.LiveFeed, PodcastEpisodeItem) -> Unit)? = null,
+    continueExploreCover: Boolean = false
 ) {
     val context = LocalContext.current
     var loadTick by rememberSaveable { mutableIntStateOf(0) }
@@ -195,6 +196,7 @@ fun PodcastsScreen(
     val ready = state as? PodcastsLoad.Ready
     val selected = ready?.catalogue?.entry(selectedId.orEmpty())
     val videoFeed = videoFeeds.firstOrNull { it.id == videoFeedId }
+    val keepEditorialCover = continueExploreCover && !videoOnly && videoFeed == null && ytChannel == null && liveFeed == null
 
     // System back steps from a detail view into the list before the screen is left.
     fun backFromDetail() {
@@ -216,8 +218,10 @@ fun PodcastsScreen(
                     if (ytChannel != null || videoFeed != null || selected != null || liveFeed != null) backFromDetail()
                     else onBack()
                 },
-                backLabel = if (selected != null || videoFeed != null || liveFeed != null || ytChannel != null && !directChannel) "Zurück zur Liste" else "Zurück"
+                backLabel = if (selected != null || videoFeed != null || liveFeed != null || ytChannel != null && !directChannel) "Zurück zur Liste" else "Zurück",
+                keepAboveArtwork = keepEditorialCover
             )
+            if (keepEditorialCover) PodcastRoomCover(isEpisode = selected != null)
             if (liveFeed != null) {
                 LiveFeedDetail(
                     liveFeed, online = liveOnline, episodesSource = liveEpisodes, player = livePlayer,
@@ -265,7 +269,7 @@ fun PodcastsScreen(
                         onOpenYouTubeChannel = { ytChannelId = it.id },
                         liveFeeds = registryFeeds,
                         onOpenLiveFeed = { liveFeedId = it.id },
-                        modifier = Modifier.weight(1f)
+                        modifier = Modifier.weight(1f), showHarbourCover = !keepEditorialCover
                     )
                 }
             }
@@ -346,9 +350,11 @@ internal fun UriHandler.openSafely(url: String) {
 // ---------------------------------------------------------------------------------------------
 
 @Composable
-private fun PodcastsTopBar(kicker: String, onBack: () -> Unit, backLabel: String) {
+private fun PodcastsTopBar(kicker: String, onBack: () -> Unit, backLabel: String, keepAboveArtwork: Boolean = false) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(start = 12.dp, end = 20.dp, top = 8.dp, bottom = 4.dp),
+        modifier = Modifier.fillMaxWidth()
+            .then(if (keepAboveArtwork) Modifier.editorialChromeAboveArt() else Modifier)
+            .padding(start = 12.dp, end = 20.dp, top = 8.dp, bottom = 4.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(
@@ -390,7 +396,8 @@ private fun PodcastList(
     onOpenYouTubeChannel: (com.example.youtube.YouTubeChannelSource) -> Unit = {},
     liveFeeds: List<com.example.audio.LiveFeed> = emptyList(),
     onOpenLiveFeed: (com.example.audio.LiveFeed) -> Unit = {},
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    showHarbourCover: Boolean = true
 ) {
     var liveFeedsExpanded by rememberSaveable { mutableStateOf(false) }
     val featured = remember(catalogue) { catalogue?.let { podcastFeaturedEntry(it) } }
@@ -412,11 +419,13 @@ private fun PodcastList(
             item(key = "intro") {
                 Column(Modifier.fillMaxWidth().testTag("podcasts_intro")) {
                     // Hören world masthead: glowing harbour line art over the deep blue (12 Dec 2026).
-                    com.example.ui.ds.SonareHarbourLineArt(
-                        world = com.example.ui.ds.SonareRooms.Hoeren,
-                        modifier = Modifier.fillMaxWidth().height(170.dp)
-                    )
-                    Spacer(Modifier.height(14.dp))
+                    if (showHarbourCover) {
+                        com.example.ui.ds.SonareHarbourLineArt(
+                            world = com.example.ui.ds.SonareRooms.Hoeren,
+                            modifier = Modifier.fillMaxWidth().height(170.dp)
+                        )
+                        Spacer(Modifier.height(14.dp))
+                    }
                     SbeTitle(text = if (catalogue == null) "Video-Mediathek" else "Echtes Deutsch im Gespräch", size = 40.sp, maxLines = 3)
                     Spacer(Modifier.height(10.dp))
                     PodBody(

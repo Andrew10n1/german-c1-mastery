@@ -1,0 +1,5 @@
+# Sonare listening room continuity, 18 Dec 2026 (Instinct)
+
+A learner chooses Hören on Entdecken, enters Podcast-Mediathek, and opens an episode. One bundled street artwork uses a shared Compose identity across the route boundary. Inside the listening room it remains mounted while the episode brings the same scene closer and changes its angle; the catalogue and episode keep their real authored text. The app dock stays outside the moving art and Back stays above it. Only the coming-from-Entdecken listening route participates. Direct catalog visits, video and unrelated routes retain their former path. Neither the motion nor test plays anything or makes a new provider request.
+
+Device acceptance: the focused witness must show an active matched native transition, changed intermediate/settled pixels, unchanged Back bounds from list to episode, the actual title and successful return to discovery. Only the synthetic catalogue and a no-play player seam are used. Existing tests are static by default, so this one steps its own animation clock and restores runner state. No native result yet.

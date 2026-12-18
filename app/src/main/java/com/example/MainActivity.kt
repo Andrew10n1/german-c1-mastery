@@ -181,6 +181,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+@OptIn(androidx.compose.animation.ExperimentalSharedTransitionApi::class)
 @Composable
 fun GermanC1AppRoot(
     viewModel: MainViewModel = viewModel(),
@@ -489,6 +490,7 @@ fun GermanC1AppRoot(
                     }
                 }
 
+                com.example.ui.ds.FocusMorphHost(Modifier.weight(1f)) {
                 NavHost(
                     navController = navController,
                     // Item 11: a reminder tap deep-links into the due reviews
@@ -497,34 +499,46 @@ fun GermanC1AppRoot(
                     // Page transitions come from the Sonare tokens (SonareTransitions): top-level crossfade
                     // 160 ms; push = slide up 8% + fade 240 ms; pop mirrors. Routes and tags are untouched.
                     enterTransition = {
-                        if (targetState.destination.route in TopLevelRouteSet && initialState.destination.route in TopLevelRouteSet) {
+                        if (isListeningRoomHandoff(initialState.destination.route, targetState.destination.route)) {
+                            if (com.example.ui.theme.renderAnimationsStatic) androidx.compose.animation.EnterTransition.None
+                            else androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(190))
+                        } else if (targetState.destination.route in TopLevelRouteSet && initialState.destination.route in TopLevelRouteSet) {
                             SonareTransitions.topLevelEnter()
                         } else {
                             SonareTransitions.pushEnter()
                         }
                     },
                     exitTransition = {
-                        if (targetState.destination.route in TopLevelRouteSet && initialState.destination.route in TopLevelRouteSet) {
+                        if (isListeningRoomHandoff(initialState.destination.route, targetState.destination.route)) {
+                            if (com.example.ui.theme.renderAnimationsStatic) androidx.compose.animation.ExitTransition.None
+                            else androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(160))
+                        } else if (targetState.destination.route in TopLevelRouteSet && initialState.destination.route in TopLevelRouteSet) {
                             SonareTransitions.topLevelExit()
                         } else {
                             SonareTransitions.pushExit()
                         }
                     },
                     popEnterTransition = {
-                        if (initialState.destination.route in TopLevelRouteSet && targetState.destination.route in TopLevelRouteSet) {
+                        if (isListeningRoomHandoff(initialState.destination.route, targetState.destination.route)) {
+                            if (com.example.ui.theme.renderAnimationsStatic) androidx.compose.animation.EnterTransition.None
+                            else androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(190))
+                        } else if (initialState.destination.route in TopLevelRouteSet && targetState.destination.route in TopLevelRouteSet) {
                             SonareTransitions.topLevelEnter()
                         } else {
                             SonareTransitions.popEnter()
                         }
                     },
                     popExitTransition = {
-                        if (initialState.destination.route in TopLevelRouteSet && targetState.destination.route in TopLevelRouteSet) {
+                        if (isListeningRoomHandoff(initialState.destination.route, targetState.destination.route)) {
+                            if (com.example.ui.theme.renderAnimationsStatic) androidx.compose.animation.ExitTransition.None
+                            else androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(160))
+                        } else if (initialState.destination.route in TopLevelRouteSet && targetState.destination.route in TopLevelRouteSet) {
                             SonareTransitions.topLevelExit()
                         } else {
                             SonareTransitions.popExit()
                         }
                     },
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.fillMaxSize()
                 ) {
                     composable(ROUTE_HUB) {
                         val learningObservations by viewModel.learningObservations.collectAsStateWithLifecycle()
@@ -584,7 +598,8 @@ fun GermanC1AppRoot(
                         androidx.compose.runtime.CompositionLocalProvider(
                             com.example.ui.screens.LocalFieldContextTrack provides fieldTrack,
                             com.example.ui.screens.LocalExploreLevels provides exploreLevels,
-                            com.example.ui.screens.LocalLevelCalibration provides levelCalibration
+                            com.example.ui.screens.LocalLevelCalibration provides levelCalibration,
+                            com.example.ui.ds.LocalNavAnimatedVisibilityScope provides this
                         ) {
                         ExploreScreen(
                             state = exploreUiState,
@@ -1257,12 +1272,16 @@ fun GermanC1AppRoot(
                     // Podcasts (8 Dec 2026): curated free German podcasts, streamed (never copied), with
                     // licence and transcript status on every card. 4-arg word tap carries the source page.
                     listOf(ROUTE_PODCASTS, ROUTE_VIDEO_CATALOGUE).forEach { route ->
-                    composable(route) {
+                    composable(route) { entry ->
                         val video = route == ROUTE_VIDEO_CATALOGUE
+                        val cameFromExplore = remember(entry) {
+                            !video && navController.previousBackStackEntry?.destination?.route == ROUTE_EXPLORE
+                        }
                         val wordLookupState by viewModel.wordLookupState.collectAsStateWithLifecycle()
                         val sentenceTranslationState by viewModel.sentenceTranslationState.collectAsStateWithLifecycle()
                         // 12 Dec 2026: answers to the rule-made transcript exercises count as listening evidence.
                         androidx.compose.runtime.CompositionLocalProvider(
+                            com.example.ui.ds.LocalNavAnimatedVisibilityScope provides this.takeIf { cameFromExplore },
                             com.example.ui.screens.LocalTranscriptExerciseAnswered provides { ex, picked, ok ->
                                 if (ok) viewModel.journalCorrectForm(ex.answer)
                                 else viewModel.journalMistake(
@@ -1290,7 +1309,8 @@ fun GermanC1AppRoot(
                                 youTubeChannels = if (video) com.example.youtube.YouTubeChannelRegistry.channels else emptyList(),
                                 initialYouTubeChannelId = pendingYouTubeChannel.takeIf { video },
                                 videoOnly = video,
-                                onYouTubeChannelConsumed = { pendingYouTubeChannel = null }
+                                onYouTubeChannelConsumed = { pendingYouTubeChannel = null },
+                                continueExploreCover = cameFromExplore
                             )
                         }
                     }
@@ -2152,11 +2172,16 @@ fun GermanC1AppRoot(
                     }
 
                 }
+                }
             }
             }
         }
     }
 }
+
+private fun isListeningRoomHandoff(from: String?, to: String?): Boolean =
+    (from == ROUTE_EXPLORE && to == ROUTE_PODCASTS) || (from == ROUTE_PODCASTS && to == ROUTE_EXPLORE)
+
 /** True when an immersive flow owns the viewport and primary navigation must not overlay it. */
 internal fun shouldHidePrimaryNavigation(route: String?, articleReaderActive: Boolean): Boolean =
     (articleReaderActive && (route == ROUTE_EXPLORE || route == ROUTE_BIBLIOTHEK)) ||
