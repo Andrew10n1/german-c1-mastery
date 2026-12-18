@@ -1,22 +1,43 @@
 package com.example.legal
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.runtime.remember
-import androidx.compose.ui.platform.LocalContext
 import com.example.R
+import com.example.ui.ds.DsBackAction
+import com.example.ui.ds.Immersive
+import com.example.ui.ds.LocalSonareReveal
+import com.example.ui.ds.SonareColor
+import com.example.ui.ds.SonareMotion
+import com.example.ui.ds.daylightSerif
+import com.example.ui.screens.EditorialCityWindow
+import com.example.ui.screens.LocalEditorialCityFrame
 import com.example.ui.theme.SpectralReadingFamily
+import com.example.ui.theme.renderAnimationsStatic
 
 /**
  * Static legal documents shipped in the app: privacy policy, Impressum (required
@@ -149,20 +170,11 @@ fun parseCreditsMarkdown(markdown: String): List<CreditsLine> =
 fun CreditsDocumentScreen(onBack: () -> Unit) {
     val context = LocalContext.current
     val markdown = remember(context) { loadCreditsMarkdown(context.resources) }
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
-    ) {
-        Text(
-            "Bildnachweise",
-            style = MaterialTheme.typography.headlineSmall.copy(fontFamily = SpectralReadingFamily)
-        )
+    LegalReadingFrame("Bildnachweise", "credits", onBack) {
         if (markdown == null) {
             Text(
                 "Das hat gerade nicht geklappt. Versuch es gleich nochmal.",
+                color = SonareColor.TextSecondary,
                 style = MaterialTheme.typography.bodyMedium.copy(
                     fontFamily = SpectralReadingFamily,
                     lineHeight = 26.sp
@@ -172,6 +184,8 @@ fun CreditsDocumentScreen(onBack: () -> Unit) {
             parseCreditsMarkdown(markdown).forEach { line ->
                 Text(
                     line.text,
+                    color = SonareColor.TextPrimary,
+                    modifier = if (line.level > 0) Modifier.semantics { heading() } else Modifier,
                     style = when (line.level) {
                         1 -> MaterialTheme.typography.headlineSmall.copy(fontFamily = SpectralReadingFamily)
                         2 -> MaterialTheme.typography.titleLarge.copy(fontFamily = SpectralReadingFamily)
@@ -184,7 +198,6 @@ fun CreditsDocumentScreen(onBack: () -> Unit) {
                 )
             }
         }
-        Button(onClick = onBack) { Text("Zurück") }
     }
 }
 
@@ -195,24 +208,33 @@ fun LegalDocumentScreen(documentId: String, onBack: () -> Unit) {
         return
     }
     val doc = legalDoc(documentId)
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
-    ) {
-        Text(
-            doc.title,
-            style = MaterialTheme.typography.headlineSmall.copy(fontFamily = SpectralReadingFamily)
-        )
-        Text(
-            doc.body,
-            style = MaterialTheme.typography.bodyMedium.copy(
-                fontFamily = SpectralReadingFamily,
-                lineHeight = 26.sp
-            )
-        )
-        Button(onClick = onBack) { Text("Zurück") }
+    LegalReadingFrame(doc.title, documentId, onBack) {
+        Text(doc.body, style = MaterialTheme.typography.bodyMedium.copy(
+            fontFamily = SpectralReadingFamily, lineHeight = 26.sp), color = SonareColor.TextPrimary)
+    }
+}
+
+/** Keep the way back in view, but let text and large type dictate the document length. */
+@Composable
+private fun LegalReadingFrame(title: String, documentId: String, onBack: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
+    val camera = LocalEditorialCityFrame.current
+    val scroll = rememberScrollState()
+    val reveal = LocalSonareReveal.current && !renderAnimationsStatic
+    val depth = animateFloatAsState(if (scroll.value > 12) .66f else .34f,
+        tween(if (reveal) 420 else 0, easing = SonareMotion.EaseEnter), label = "sonare_legal_edition_depth")
+    Box(Modifier.fillMaxSize().background(Immersive.Base).testTag("legal_document")) {
+        if (camera != null) {
+            EditorialCityWindow(camera, Modifier.fillMaxWidth().height(196.dp), ink = Immersive.Base,
+                grade = .83f, exposeWitnessTag = false, chapterDepth = depth)
+        }
+        Column(Modifier.align(Alignment.TopCenter).widthIn(max = 620.dp).fillMaxSize().statusBarsPadding()) {
+            DsBackAction(text = "Zurück", onClick = onBack, testTag = "legal_back")
+            Column(Modifier.fillMaxWidth().weight(1f).verticalScroll(scroll).padding(horizontal = 24.dp, vertical = 16.dp)
+                .testTag("legal_text_$documentId"), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                Text(title, style = daylightSerif(39.sp, lineHeightEm = 1.08f), color = SonareColor.TextPrimary,
+                    modifier = Modifier.semantics { heading() }.testTag("legal_heading"))
+                content()
+            }
+        }
     }
 }
