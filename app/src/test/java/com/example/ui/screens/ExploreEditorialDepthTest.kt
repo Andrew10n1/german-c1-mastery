@@ -29,4 +29,17 @@ class ExploreEditorialDepthTest {
             assertTrue(kotlin.math.abs(frame.photoRotationX) <= 3.2f)
         }
     }
+    @Test fun eachRoomReframesTheSamePlaneWithinItsOverscan() {
+        val base = ExploreEditorialRoomFrame.at(0)
+        assertEquals(base, ExploreEditorialRoomFrame.at(null))
+        val rooms = (1..4).map { ExploreEditorialRoomFrame.at(it) }
+        assertEquals(4, rooms.toSet().size)
+        assertTrue(rooms.none { it == base })
+        for (room in rooms) {
+            assertTrue(room.zoom / 2 > kotlin.math.abs(room.xFraction))
+            assertTrue(room.zoom / 2 > kotlin.math.abs(room.yFraction))
+            assertTrue(kotlin.math.abs(room.rotationY) <= 3.5f)
+        }
+    }
+
 }

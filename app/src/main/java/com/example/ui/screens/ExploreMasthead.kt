@@ -1,5 +1,8 @@
 package com.example.ui.screens
 
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.updateTransition
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -35,6 +38,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.selected as roomSelected
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.ui.components.ThemeIcon
@@ -79,6 +83,12 @@ internal fun ExploreHero(
     val staticFrame = renderAnimationsStatic || !com.example.ui.ds.LocalSonareReveal.current
     // Read scrolling in each graphics layer; the room index and buttons never remeasure or move relative to the cover.
     fun depth() = ExploreEditorialDepth.at(editorialScrollOffsetPx().toFloat(), heightPx, staticFrame)
+    val composition = updateTransition(selected, label = "entdecken_room_camera")
+    val roomSpec = tween<Float>(if (staticFrame) 0 else 340, easing = com.example.ui.ds.SonareMotion.EaseEnter)
+    val cameraX by composition.animateFloat(transitionSpec = { roomSpec }, label = "room_framing_x") { ExploreEditorialRoomFrame.at(it?.ordinal).xFraction }
+    val cameraY by composition.animateFloat(transitionSpec = { roomSpec }, label = "room_framing_y") { ExploreEditorialRoomFrame.at(it?.ordinal).yFraction }
+    val cameraZoom by composition.animateFloat(transitionSpec = { roomSpec }, label = "room_framing_zoom") { ExploreEditorialRoomFrame.at(it?.ordinal).zoom }
+    val cameraAngle by composition.animateFloat(transitionSpec = { roomSpec }, label = "room_framing_angle") { ExploreEditorialRoomFrame.at(it?.ordinal).rotationY }
     Box(
         modifier = modifier
             .sbeBleed(18.dp)
@@ -93,10 +103,12 @@ internal fun ExploreHero(
                 alignment = BiasAlignment(0f, -0.2f),
                 modifier = Modifier.matchParentSize().graphicsLayer {
                     val layer = depth()
-                    translationY = layer.photoTranslationY
-                    scaleX = layer.photoScale
-                    scaleY = layer.photoScale
+                    translationX = size.width * cameraX
+                    translationY = layer.photoTranslationY + heightPx * cameraY
+                    scaleX = layer.photoScale + cameraZoom
+                    scaleY = layer.photoScale + cameraZoom
                     rotationX = layer.photoRotationX
+                    rotationY = cameraAngle
                     cameraDistance = perspectiveCameraPx
                 }
             )
@@ -168,7 +180,8 @@ internal fun ExploreHero(
                 .fillMaxWidth()
                 .padding(start = 18.dp, end = 18.dp, bottom = 10.dp)
         ) {
-            SbeKicker("Entdecken")
+            SbeKicker(selected?.takeUnless { it == ExploreTab.MAGAZIN }
+                ?.let { "Entdecken · ${exploreCoverWord(it)}" } ?: "Entdecken")
             Spacer(Modifier.height(2.dp))
             SbeTitle(text = "Neu heute", size = 44.sp, maxLines = 1)
             if (counts.isNotEmpty()) {
@@ -189,6 +202,7 @@ internal fun ExploreHero(
                             .fillMaxWidth()
                             .heightIn(min = 48.dp)
                             .sbePress(onClick = { onSelectRoom(tab) }, onClickLabel = "${tab.label} zeigen")
+                            .semantics { roomSelected = on }
                             .testTag("explore_cover_${tab.name}"),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
