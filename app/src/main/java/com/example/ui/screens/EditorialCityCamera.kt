@@ -1,7 +1,7 @@
 package com.example.ui.screens
 
 /** Camera marks in one city scene. Dock selection remains owned by NavigationRoutes. */
-internal enum class EditorialCityRoom { TODAY, DISCOVER, STUDIO, ARCHIVE, PROFILE, READING_ROOM, AUDIOBOOK_ROOM, FIRST_DOOR, FIRST_LENS, COACH_ROOM, COACH_WORKBENCH, PROGRESS_ATLAS, PROGRESS_WORKBENCH, PROGRESS_GRAMMAR, STORY_STAGE, CHECK_IN_ROOM, EVERYDAY_STREET, EVERYDAY_DAY, TEMPO_HALL, VOCABULARY_ATLAS, CURRICULUM_PASSAGE, VIDEO_GALLERY, RETELL_STUDIO, SHADOW_STUDIO }
+internal enum class EditorialCityRoom { TODAY, DISCOVER, STUDIO, ARCHIVE, PROFILE, READING_ROOM, AUDIOBOOK_ROOM, FIRST_DOOR, FIRST_LENS, COACH_ROOM, COACH_WORKBENCH, PROGRESS_ATLAS, PROGRESS_WORKBENCH, PROGRESS_GRAMMAR, STORY_STAGE, CHECK_IN_ROOM, EVERYDAY_STREET, EVERYDAY_DAY, TEMPO_HALL, VOCABULARY_ATLAS, CURRICULUM_PASSAGE, VIDEO_GALLERY, RETELL_STUDIO, SHADOW_STUDIO, LISTENING_WORKSHOP, WRITING_WORKSHOP }
 
 internal data class EditorialCityMark(val x: Float, val y: Float, val scale: Float, val angle: Float, val walk: Float, val gaze: Float, val focal: Float)
 
@@ -16,6 +16,8 @@ internal object EditorialCityCamera {
         EditorialCityRoom.AUDIOBOOK_ROOM -> EditorialCityMark(-.065f, .041f, 1.35f, 3f, 3.49f, 1f, 1.02f)
         EditorialCityRoom.FIRST_DOOR -> EditorialCityMark(.04f, .02f, 1.25f, -2f, -1.98f, -7f, .83f)
         EditorialCityRoom.PROGRESS_ATLAS -> EditorialCityMark(-.014f, .037f, 1.34f, -2f, 1.26f, -2f, .94f)
+        EditorialCityRoom.LISTENING_WORKSHOP -> EditorialCityMark(.060f, -.008f, 1.48f, -3f, .15f, -1f, 1.05f)
+        EditorialCityRoom.WRITING_WORKSHOP -> EditorialCityMark(-.061f, .027f, 1.47f, 4f, .87f, 2f, 1.07f)
         EditorialCityRoom.SHADOW_STUDIO -> EditorialCityMark(-.068f, -.027f, 1.53f, 3f, .43f, -1f, 1.11f)
         EditorialCityRoom.RETELL_STUDIO -> EditorialCityMark(-.087f, -.012f, 1.46f, 5f, .48f, -2f, 1.08f)
         EditorialCityRoom.VIDEO_GALLERY -> EditorialCityMark(.055f, .005f, 1.42f, -3f, -.37f, 1f, 1.02f)

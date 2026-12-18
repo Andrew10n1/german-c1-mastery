@@ -1,5 +1,8 @@
 package com.example.ui.screens
 
+import androidx.activity.compose.BackHandler
+import androidx.compose.ui.platform.LocalDensity
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -136,18 +139,21 @@ fun ListeningRouteScreen(
     }
 
     val pickerScroll = rememberScrollState()
+    var practicePhase by remember(authenticMission?.id) { mutableStateOf(0) }
     val position = when {
-        authenticMission != null -> 1f
+        authenticMission != null -> .61f + .13f * practicePhase
         mediaMission != null -> .72f
         else -> 0f
     }
-    EditorialListeningRoom(position, onBack = {
+    val returnFromMission: () -> Unit = {
         when {
             selectedAuthenticId != null -> selectedAuthenticId = null
             selectedMediaId != null -> selectedMediaId = null
             else -> onBack()
         }
-    }) {
+    }
+    BackHandler(enabled = selectedAuthenticId != null || selectedMediaId != null, onBack = returnFromMission)
+    EditorialListeningRoom(position, onBack = returnFromMission) {
         if (authenticMission == null && mediaMission == null) {
             val la = authenticMissions
             val lm = mediaMissions
@@ -192,7 +198,8 @@ fun ListeningRouteScreen(
                     audioController = audioController,
                     savedVocabularyWords = savedVocabularyWords,
                     onListeningFreeResponse = onListeningFreeResponse,
-                    onComplete = { selectedAuthenticId = null }
+                    onComplete = { selectedAuthenticId = null },
+                    onPracticePhase = { practicePhase = it }
                 )
             }
             // N-A-15: the same one-read rule as above for the media mission.
@@ -265,6 +272,9 @@ fun WritingRouteScreen(
 
     val pickerScroll = rememberScrollState()
     var teil2Open by rememberSaveable { mutableStateOf(false) }
+    BackHandler(enabled = selectedPromptId != null || teil2Open) {
+        if (teil2Open) teil2Open = false else selectedPromptId = null
+    }
     if (selected == null && teil2Open) {
         Schreiben2TrainingRoute(onBack = { teil2Open = false })
         return
@@ -274,7 +284,7 @@ fun WritingRouteScreen(
         WritingEvalUiState.Loading -> .81f
         else -> .62f
     }
-    EditorialWritingRoom(roomPosition, onBack = { if (selected != null) selectedPromptId = null else onBack() }) {
+    EditorialWritingRoom(roomPosition, onBack = { if (selectedPromptId != null) selectedPromptId = null else onBack() }) {
         if (selected == null) {
             val lp = prompts
             ImmersivePicker(
@@ -285,7 +295,7 @@ fun WritingRouteScreen(
                 emptyText = "Keine Schreibaufgaben verfügbar.", listTag = "writing_prompt_list",
                 rows = (if (lp.isNullOrEmpty()) emptyList() else listOf(Triple("Teil 2 Übung: formelle E-Mail", "Lückentext-Aufgaben · KI-entworfen (modellgeschätzt)", { teil2Open = true }))) +
                     lp.orEmpty().map { w -> Triple(w.topic, "${w.requiredRegister} · mindestens ${w.minWords} Wörter", { selectedPromptId = w.id }) },
-                embedded = true, scrollState = pickerScroll
+                embedded = true, scrollState = pickerScroll, showRoomScene = false
             )
         } else Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
             val prompt = selected
@@ -317,7 +327,8 @@ fun WritingRouteScreen(
                 writingEvalState = writingEvalState,
                 onEvaluateWriting = onEvaluateWriting,
                 onRetryWriting = onRetryWriting,
-                onSaveWritingSubmission = onSaveWritingSubmission
+                onSaveWritingSubmission = onSaveWritingSubmission,
+                editorialRoom = true
             )
         }
     }
@@ -343,6 +354,7 @@ internal fun ImmersivePicker(
     showRoomScene: Boolean = true
 ) {
     val scroll = scrollState ?: rememberScrollState()
+    val compact = LocalDensity.current.fontScale > 1.2f
     val body: @Composable () -> Unit = {
         val screenInsets = if (embedded) Modifier else Modifier.statusBarsPadding().navigationBarsPadding()
         Column(
@@ -355,7 +367,7 @@ internal fun ImmersivePicker(
                 contentAlignment = Alignment.Center
             ) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Zurück", tint = Color.White, modifier = Modifier.size(24.dp)) }
             if (showRoomScene) SkillScene(scene, accent, Modifier.fillMaxWidth().height(168.dp))
-            else Spacer(Modifier.height(152.dp))
+            else Spacer(Modifier.height(if (compact) 76.dp else 124.dp))
             Text(kicker, style = DaylightLabel, color = accent.glow)
             Text(
                 title,
@@ -392,9 +404,9 @@ private fun SkillPickerRow(title: String, meta: String, accent: SkillAccent = Sk
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(Modifier.weight(1f)) {
-            Text(title, style = TextStyle(fontSize = 17.sp, lineHeight = 22.sp, fontWeight = FontWeight.SemiBold), color = Color.White, maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+            Text(title, style = TextStyle(fontSize = 17.sp, lineHeight = 22.sp, fontWeight = FontWeight.SemiBold), color = Color.White, softWrap = true)
             Spacer(Modifier.height(2.dp))
-            Text(meta, style = MaterialTheme.typography.bodyMedium, color = Color.White.copy(alpha = 0.75f), maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+            Text(meta, style = MaterialTheme.typography.bodyMedium, color = Color.White.copy(alpha = 0.75f), softWrap = true)
         }
         Spacer(Modifier.size(12.dp))
         Icon(Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = null, tint = Color.White.copy(alpha = 0.6f), modifier = Modifier.size(20.dp))

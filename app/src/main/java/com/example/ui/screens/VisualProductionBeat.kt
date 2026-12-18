@@ -152,7 +152,8 @@ internal fun renderVisualProductionBeat(
     writingEvalState: WritingEvalUiState = WritingEvalUiState.Idle,
     onEvaluateWriting: (String, String, Boolean, String?) -> Unit = { _, _, _, _ -> },
     onRetryWriting: ((String?) -> Unit)? = null,
-    onSaveWritingSubmission: (String, String, String, String?, com.example.domain.model.WritingDiagnosticResult) -> Unit = { _, _, _, _, _ -> }
+    onSaveWritingSubmission: (String, String, String, String?, com.example.domain.model.WritingDiagnosticResult) -> Unit = { _, _, _, _, _ -> },
+    editorialRoom: Boolean = false
 ) {
     val palette = LocalVibePalette.current
     beat.writingPrompt?.let { prompt ->
@@ -164,6 +165,7 @@ internal fun renderVisualProductionBeat(
         var revisedDraft by rememberSaveable(prompt.id) { mutableStateOf("") }
         var rewriteMode by rememberSaveable(prompt.id) { mutableStateOf(false) }
         var showModel by rememberSaveable(prompt.id) { mutableStateOf(false) }
+        var showOutline by rememberSaveable(prompt.id) { mutableStateOf(!editorialRoom) }
         var initialResult by remember(prompt.id) { mutableStateOf<com.example.domain.model.WritingDiagnosticResult?>(null) }
         var revisionResult by remember(prompt.id) { mutableStateOf<com.example.domain.model.WritingDiagnosticResult?>(null) }
         /** Score of the round assessed immediately before the current one; the
@@ -207,7 +209,8 @@ internal fun renderVisualProductionBeat(
         val isUnchanged = rewriteMode && revisedDraft.trim().equals(originalDraft.trim(), ignoreCase = true)
 
         Column(
-            modifier = Modifier.fillMaxWidth().beatStage(com.example.ui.ds.SkillAccent.Schreiben).padding(horizontal = DsSpace.lg, vertical = DsSpace.lg),
+            modifier = Modifier.fillMaxWidth().then(if (editorialRoom) Modifier else Modifier.beatStage(com.example.ui.ds.SkillAccent.Schreiben))
+                .padding(horizontal = DsSpace.lg, vertical = DsSpace.lg),
             verticalArrangement = Arrangement.spacedBy(DsSpace.md)
         ) {
             // §07 WRITE (29 Nov 2026): the document surface, not a stage
@@ -215,7 +218,7 @@ internal fun renderVisualProductionBeat(
             // line, the word count as a quiet meta line. No Surface, no
             // border: the text is the interface.
             Text("SCHREIBZYKLUS", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = com.example.ui.ds.SkillAccent.Schreiben.glow)
-            Text(prompt.topic, style = BeatHeadlineStyle, color = Color.White)
+            Text(prompt.topic, style = BeatHeadlineStyle, color = Color.White, modifier = Modifier.testTag("writing_prompt_title"))
             Text(prompt.promptDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
             // Live counter: quiet until the minimum is reached, then it lights up in the room accent.
             val minReached = wordCount >= prompt.minWords
@@ -229,7 +232,12 @@ internal fun renderVisualProductionBeat(
             // planner for this writing prompt (blocks, register note, rubric
             // checklist). The draft field and evaluation below are unchanged.
             if (beat.visualSupport == VisualSupportKind.ARGUMENT_MAP) {
-                WritingStructureCard(data = writingStructureFromPrompt(prompt))
+                if (editorialRoom) {
+                    com.example.ui.ds.AppButton(if (showOutline) "Aufbau ausblenden" else "Aufbau und Formulierungen",
+                        { showOutline = !showOutline }, style = com.example.ui.ds.AppButtonStyle.Secondary,
+                        tag = "writing_outline_toggle")
+                }
+                if (showOutline) WritingStructureCard(data = writingStructureFromPrompt(prompt))
             }
 
             // Original draft reference when in rewrite mode: plain text
@@ -265,6 +273,7 @@ internal fun renderVisualProductionBeat(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(240.dp)
+                    .testTag("writing_document_input")
                     // Premium transformation: a top-lit violet rim, so the page reads as a lit sheet.
                     .border(
                         1.dp,

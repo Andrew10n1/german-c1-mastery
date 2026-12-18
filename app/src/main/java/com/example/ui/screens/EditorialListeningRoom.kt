@@ -1,44 +1,25 @@
 package com.example.ui.screens
 
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import com.example.ui.ds.LocalSonareReveal
-import com.example.ui.ds.SonareHarbourLineArt
-import com.example.ui.ds.SonareMotion
-import com.example.ui.ds.SonareRooms
-import com.example.ui.theme.renderAnimationsStatic
+import com.example.ui.ds.DaylightPlaces
 
-/** An existing harbor shape reappears in the mission; this is not a waveform or playback state. */
+/** One real scene across loading, catalogue and listening mission. It does not imply playback. */
 @Composable
 internal fun EditorialListeningRoom(position: Float, onBack: () -> Unit, content: @Composable () -> Unit) {
-    val animate = LocalSonareReveal.current && !renderAnimationsStatic
-    val focus = animateFloatAsState(position.coerceIn(0f, 1f),
-        tween(if (animate) 425 else 0, easing = SonareMotion.EaseEnter), label = "listening_harbour_camera")
-    val cameraPx = with(LocalDensity.current) { 1900.dp.toPx() }
+    val chapter = rememberSonareCinematicChapter(.18f + .64f * position.coerceIn(0f, 1f))
+    val compact = LocalDensity.current.fontScale > 1.2f
     EditorialPinnedPracticeRoom("listening_back_btn", onBack, artwork = {
         Box(Modifier.matchParentSize().statusBarsPadding().clipToBounds()) {
-            EditorialDeskPlane(position, height = 200.dp, tint = SonareRooms.Hoeren.glow,
-                witnessTag = "listening_harbour_desk")
-            // Keep pitch and focus shifts on the original art, not the reader or audio controls.
-            SonareHarbourLineArt(SonareRooms.Hoeren, modifier = Modifier.matchParentSize().testTag("listening_harbour_plane").graphicsLayer {
-                val t = focus.value
-                alpha = .40f - .24f * t
-                translationX = size.width * (.02f - .13f * t)
-                translationY = size.height * (-.44f - .10f * t)
-                scaleX = 1f + .22f * t
-                scaleY = .72f + .11f * t
-                rotationY = -5f * t
-                cameraDistance = cameraPx
-            })
+            SonareCinematicBay(chapter, if (compact) 164.dp else 226.dp, if (compact) .51f else .75f,
+                modifier = Modifier.padding(top = 58.dp, start = 12.dp, end = 12.dp), photoRes = DaylightPlaces.hamburg,
+                surfaceTag = "listening_harbour_plane", textLegibilityFade = if (compact) .88f else .71f)
         }
     }, content = content)
 }

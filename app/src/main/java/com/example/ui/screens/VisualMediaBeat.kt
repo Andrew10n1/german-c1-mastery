@@ -57,7 +57,9 @@ internal fun MediaBeatAudioSection(
     savedVocabularyWords: List<String>
 ) {
     val palette = LocalVibePalette.current
-    if (audioController != null && mission.podcastFeedId.isNotBlank()) {
+    val publisherFeed = com.example.audio.PodcastFeedCatalog.feedForId(mission.podcastFeedId) != null
+    val synthetic = mission.transcriptOrigin == "AI_GENERATED" && mission.transcriptDe.isNotBlank()
+    if (audioController != null && publisherFeed) {
         PodcastPlayerCard(
             mission = com.example.domain.model.asLiveMediaMission(mission),
             audioController = audioController,
@@ -81,7 +83,7 @@ internal fun MediaBeatAudioSection(
         // No real feed: offer AI-generated speech from the (fictional)
         // transcript so the learner can still listen, then tap words in
         // the transcript for translation + vocab saving. Honest label.
-        if (audioController != null) {
+        if (audioController != null && synthetic) {
             Surface(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(palette.visualStyle.largeRadiusDp.dp),
@@ -119,11 +121,21 @@ internal fun MediaBeatAudioSection(
         // the stage backdrop; the opaque pill makes them 12.53:1
         // (textPrimary on elevatedSurface) instead of 3.62:1 at the
         // top of the stage (scrim 0.55).
+        if (!synthetic && !publisherFeed && phase < 3) {
+            Text("Für diese Aufgabe ist keine Aufnahme verfügbar.", style = MaterialTheme.typography.bodyMedium,
+                color = palette.textSecondary, modifier = Modifier.testTag("listening_audio_unavailable"))
+            return
+        }
         when (phase) {
             0 -> Text("Hör zuerst blind: Thema, Sprecherrolle, drei Belege und Unsicherheiten.", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary, modifier = Modifier.background(palette.elevatedSurface, RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp)).padding(horizontal = 10.dp, vertical = 6.dp))
             1 -> Text("Dann hörst du mit Notizen bei normaler Geschwindigkeit. Prüfe Namen, Zahlen und Argumentstruktur.", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary, modifier = Modifier.background(palette.elevatedSurface, RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp)).padding(horizontal = 10.dp, vertical = 6.dp))
             2 -> Text("Antworte jetzt laut – ohne Vorlage. Erst im nächsten Schritt zeigst du dir das Transkript.", style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary, modifier = Modifier.background(palette.elevatedSurface, RoundedCornerShape(palette.visualStyle.smallRadiusDp.dp)).padding(horizontal = 10.dp, vertical = 6.dp))
             else -> {
+                if (mission.transcriptDe.isBlank() || (!synthetic && mission.transcriptOrigin != "PUBLISHER")) {
+                    Text("Kein bestätigtes Transkript verfügbar.", style = MaterialTheme.typography.bodyMedium,
+                        color = palette.textSecondary, modifier = Modifier.testTag("listening_transcript_unavailable"))
+                    return
+                }
                 TappableGermanText(
                     text = mission.transcriptDe,
                     onWordTapped = { word, sentence -> onWordTapped(word, sentence, mission.title, null) },

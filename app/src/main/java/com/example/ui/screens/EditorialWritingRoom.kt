@@ -20,18 +20,21 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import com.example.ui.ds.Immersive
-import com.example.ui.ds.PaletteB
 import com.example.ui.ds.pressScale
 
 /** One writing desk and one Back control from prompt selection through assessment states. */
 @Composable
 internal fun EditorialWritingRoom(position: Float, onBack: () -> Unit, content: @Composable () -> Unit) {
+    val chapter = rememberSonareCinematicChapter(.12f + .73f * position.coerceIn(0f, 1f))
+    val compact = LocalDensity.current.fontScale > 1.2f
     EditorialPinnedPracticeRoom("writing_back_btn", onBack, artwork = {
         Box(Modifier.matchParentSize().statusBarsPadding()) {
-            EditorialDeskPlane(position, height = 230.dp, tint = PaletteB.AccentVioletLight,
-                fadeTo = Immersive.Base, witnessTag = "writing_room_scene")
+            SonareCinematicBay(chapter, if (compact) 153.dp else 217.dp, if (compact) .43f else .71f,
+                modifier = Modifier.padding(top = 58.dp, start = 12.dp, end = 12.dp), photoRes = null,
+                surfaceTag = "writing_room_scene", textLegibilityFade = .76f)
         }
     }, content = content)
 }

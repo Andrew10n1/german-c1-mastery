@@ -6,6 +6,8 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
@@ -46,6 +48,7 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
@@ -1527,6 +1530,7 @@ internal fun practiceDiagramFor(pillar: C1Pillar): Triple<VisualDiagramType, Str
 private fun MediaBeatPhaseChips(phase: Int, onPhaseSelected: (Int) -> Unit) {
     val palette = LocalVibePalette.current
     FlowRow(
+        modifier = Modifier.selectableGroup(),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
@@ -1536,14 +1540,13 @@ private fun MediaBeatPhaseChips(phase: Int, onPhaseSelected: (Int) -> Unit) {
                 shape = DsShape.pill,
                 color = if (active) palette.primaryAccent else palette.elevatedSurface,
                 border = null,
-                modifier = Modifier.clip(DsShape.pill).clickable { onPhaseSelected(index) }
+                modifier = Modifier.clip(DsShape.pill).selectable(selected = active, role = Role.Tab, onClick = { onPhaseSelected(index) })
+                    .testTag("listening_phase_$index")
             ) {
                 Text(
                     label,
                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                     color = if (active) com.example.ui.theme.contentColorOnAccent(palette.primaryAccent) else palette.textPrimary,
-                    maxLines = 1,
-                    softWrap = false,
                     modifier = Modifier.padding(horizontal = 14.dp, vertical = DsSpace.sm)
                 )
             }
@@ -1643,11 +1646,21 @@ internal fun renderVisualMediaBeat(
     audioController: HybridC1AudioController? = null,
     savedVocabularyWords: List<String> = emptyList(),
     onListeningFreeResponse: (String, String, String) -> Unit = { _, _, _ -> },
-    onComplete: () -> Unit
+    onComplete: () -> Unit,
+    onPracticePhase: ((Int) -> Unit)? = null
 ) {
     val palette = LocalVibePalette.current
     beat.authenticListeningMission?.let { mission ->
         var phase by rememberSaveable(mission.id) { mutableIntStateOf(0) }
+        LaunchedEffect(mission.id, phase) { onPracticePhase?.invoke(phase) }
+        val publisherFeed = com.example.audio.PodcastFeedCatalog.feedForId(mission.podcastFeedId) != null
+        val synthetic = mission.transcriptOrigin == "AI_GENERATED" && mission.transcriptDe.isNotBlank()
+        val sourceLabel = when {
+            publisherFeed && mission.authenticityVerified -> "Sender-Feed · authentische Quelle"
+            publisherFeed -> "Sender-Feed · nicht unabhängig verifiziert"
+            synthetic -> "KI-Übungsstimme"
+            else -> "Keine Aufnahme verfügbar"
+        }
         Column(modifier = Modifier.fillMaxWidth().padding(horizontal = DsSpace.lg, vertical = DsSpace.md), verticalArrangement = Arrangement.spacedBy(DsSpace.md)) {
             // Anchor article's topic image as the mission header (16:9); only
             // when the engine carried a credited image, never a substitute.
@@ -1660,9 +1673,10 @@ internal fun renderVisualMediaBeat(
             // Lane J (3 Dec 2026 Berlin, Instinct): flat listening header, no box, neutral labels.
             Box(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(vertical = DsSpace.sm), verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
-                    Text(if (mission.authenticityVerified && mission.audioUrl.isNotBlank()) "ECHTES HÖRVERSTEHEN" else "HÖRVERSTEHEN (externer Feed)", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.textSecondary)
+                    Text(if (publisherFeed && mission.authenticityVerified) "ECHTES HÖRVERSTEHEN" else "HÖRVERSTEHEN", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold), color = palette.textSecondary)
                     Text(mission.title, style = com.example.ui.ds.daylightSerif(26.sp), color = palette.textPrimary)
-                    Text("${mission.sourceName} · ${if (mission.authenticityVerified) "Authentizität geprüft" else "Externe Quelle, nicht unabhängig verifiziert"}${if (mission.audioUrl.isBlank()) " · kein eingebettetes Audio" else ""}", style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
+                    Text(if (publisherFeed || synthetic) "${mission.sourceName} · $sourceLabel" else mission.sourceName,
+                        style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
                     Text(mission.listeningConditions, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
                     Text(mission.listeningMissionDe, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
                 }
@@ -1678,13 +1692,16 @@ internal fun renderVisualMediaBeat(
             // focus cues, replay controls, selective transcript reveal and the
             // post-attempt key-phrase strip. The phase-gated transcript below
             // (phase >= 3) is unchanged.
-            if (beat.visualSupport == VisualSupportKind.LISTENING_FOCUS) {
+            if (beat.visualSupport == VisualSupportKind.LISTENING_FOCUS && (publisherFeed || synthetic)) {
                 ListeningSupportCard(
                     data = listeningSupportFromMission(mission),
-                    audioController = audioController
+                    audioController = audioController,
+                    audioSourceLabel = sourceLabel,
+                    showReplay = publisherFeed || synthetic,
+                    showTranscript = phase >= 3 && !publisherFeed && (synthetic || mission.transcriptOrigin == "PUBLISHER")
                 )
             }
-            if (phase == 2) {
+            if (phase == 2 && (publisherFeed || synthetic)) {
                 MediaBeatSpeakingCard(mission = mission, pillarColor = pillarColor, onRecordMission = onRecordMission)
             }
             MediaBeatAudioSection(mission = mission, phase = phase, pillarColor = pillarColor, audioController = audioController, onWordTapped = onWordTapped, savedVocabularyWords = savedVocabularyWords)

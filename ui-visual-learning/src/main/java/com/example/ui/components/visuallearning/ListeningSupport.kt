@@ -228,7 +228,7 @@ fun listeningSupportFromExercise(exercise: PersonalizedExercise): ListeningSuppo
 
 /** Speaker / context identification card — rendered before any playback. */
 @Composable
-fun ListeningSpeakerCard(data: ListeningSupportData, modifier: Modifier = Modifier) {
+fun ListeningSpeakerCard(data: ListeningSupportData, modifier: Modifier = Modifier, audioSourceLabel: String? = null) {
     val palette = LocalVibePalette.current
     DsCard(modifier = modifier.testTag("listening_speaker_card")) {
         Column(verticalArrangement = Arrangement.spacedBy(DsSpace.sm)) {
@@ -273,7 +273,7 @@ fun ListeningSpeakerCard(data: ListeningSupportData, modifier: Modifier = Modifi
                 Text(text = data.listeningConditionsDe, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
             }
             DsPill(
-                text = if (data.isAuthenticAudio) "Echtes Audio" else "KI-Stimme / Studio-Audio",
+                text = audioSourceLabel ?: if (data.isAuthenticAudio) "Echtes Audio" else "KI-Stimme / Studio-Audio",
                 mood = if (data.isAuthenticAudio) DsMood.SUCCESS else DsMood.NEUTRAL
             )
         }
@@ -531,16 +531,21 @@ fun ListeningKeyPhraseStrip(
 fun ListeningSupportCard(
     data: ListeningSupportData,
     audioController: HybridC1AudioController? = null,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    audioSourceLabel: String? = null,
+    showReplay: Boolean = true,
+    showTranscript: Boolean = true
 ) {
     Column(
         modifier = modifier.testTag("listening_support"),
         verticalArrangement = Arrangement.spacedBy(DsSpace.md)
     ) {
-        ListeningSpeakerCard(data = data)
-        ListeningFocusCard(data = data)
-        ListeningReplayControls(audioController = audioController)
-        ListeningTranscriptReveal(segments = data.segments)
-        ListeningKeyPhraseStrip(keyPhrases = data.keyPhrases)
+        ListeningSpeakerCard(data = data, audioSourceLabel = audioSourceLabel)
+        if (showReplay) {
+            ListeningFocusCard(data = data)
+            ListeningReplayControls(audioController = audioController)
+            ListeningKeyPhraseStrip(keyPhrases = data.keyPhrases)
+        }
+        if (showTranscript) ListeningTranscriptReveal(segments = data.segments)
     }
 }
