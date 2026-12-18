@@ -1178,6 +1178,7 @@ fun ArticleReaderOverlay(
     // ArticleReaderOverlay stays within the 7 GB runner heap; behavior,
     // captures and call site are unchanged.
     val readerWorld = LocalEditorialCityFrame.current
+    val useEditorialScene = ReaderSceneGate.allow(paperModeLoaded, immersiveLoaded, paperMode, immersive)
     @Composable
     fun articleChrome() {
     CompositionLocalProvider(LocalVibePalette provides palette) {
@@ -1190,7 +1191,7 @@ fun ArticleReaderOverlay(
         // touching its scroll state: opening or closing the drawer never
         // moves the reader's line.
         Box(modifier = Modifier.fillMaxSize()) {
-        if (readerWorld != null && !paperMode && !immersive) {
+        if (readerWorld != null && useEditorialScene) {
             // The room is already there while loading, failed and ready states replace one another.
             // The quiet strip is not the article hero and never changes the source's label or credit.
             EditorialCityWindow(readerWorld, Modifier.fillMaxWidth().height(192.dp).testTag("article_editorial_city"), ink = palette.canvasBg,
@@ -1267,7 +1268,7 @@ fun ArticleReaderOverlay(
                             readyState.resource.sourceName,
                             readyState.resource.heroDomain
                         ),
-                        useCityCamera = !paperMode && !immersive,
+                        useCityCamera = useEditorialScene,
                         dateLine = listOfNotNull(
                             readyState.resource.publishedAt?.takeIf { it.isNotBlank() },
                             readyState.resource.sourceName.takeIf { it.isNotBlank() }
